@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "description": "Where D'thorga Framework saves each kind of place it puts away, for phobos-modkit's place-trips history (python scripts/query-save.py places --history PATTERN; external/phobos-modkit/docs/place-trips.md). Rooms that close (docs/development/rooms-that-close.md, RL9) and places that sleep (docs/development/places-that-sleep.md, PS15). The game leaves a value out of the save when it is its default, so an open room has no PhobosRoom_Closed and a resting place no PhobosPlace_Depth: the empty state is mapped for each.",
+  "places": [
+    {
+      "kind": "room",
+      "select": {"component": "Phobos.Framework.Rooms.GameComponent_PhobosRooms", "list": "PhobosRooms_Ledgers"},
+      "name": ["PhobosRoom_Host", "PhobosRoom_Key"],
+      "state": "PhobosRoom_Closed",
+      "away": ["True"],
+      "states": {"True": "closed", "False": "open", "": "open"},
+      "since": "PhobosRoom_ClosedAt",
+      "held": "PhobosRoom_Held/innerList/li[*]/id",
+      "written": "PhobosRoom_HeldCount"
+    },
+    {
+      "kind": "place",
+      "select": {"component": "Phobos.Framework.Places.GameComponent_PhobosPlaces", "list": "PhobosPlaces_Places"},
+      "name": ["PhobosPlace_Map"],
+      "state": "PhobosPlace_Depth",
+      "away": ["", "Resting", "Asleep"],
+      "states": {"": "resting", "Resting": "resting", "Asleep": "asleep"},
+      "since": "PhobosPlace_Since"
+    }
+  ]
+}

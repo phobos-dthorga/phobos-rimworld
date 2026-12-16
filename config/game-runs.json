@@ -25,6 +25,16 @@
       "timeout": 3600
     },
     {
+      "name": "round-trip",
+      "what": "Rooms that close, step 5 (RL8, SB6): loads the standard save (a copy of the owner's newest) with the whole list, and closes and opens every cabin that closes on it a hundred times, as the Close cabin and Open cabin buttons do, printing it before each closing and after each opening; phobos-modkit's place-trips compares the prints thing by thing. The game stays paused throughout.",
+      "mods": ["all"],
+      "save": true,
+      "timeout": 3600,
+      "trips": [
+        {"key": "cabins", "select": "cabin", "times": 100}
+      ]
+    },
+    {
       "name": "screens",
       "what": "GR3: loads the standard save (a copy of the owner's newest) with the whole list and saves a picture of each screen of ours.",
       "mods": ["all"],

@@ -121,6 +121,21 @@ public static class Submersibles
         return command;
     }
 
+    /// <summary>Rig for quiet (SF7). Presentation only: the action is what the caller says it is. Its picture is the quiet switch's (UA9), ours.</summary>
+    public static Command_Toggle QuietGizmo(bool on, string? refused, Action toggle)
+    {
+        var command = new Command_Toggle
+        {
+            defaultLabel = "PhobosSubmersible_GizmoQuiet".Translate().Resolve(),
+            defaultDesc = "PhobosSubmersible_GizmoQuietDesc".Translate().Resolve(),
+            icon = SystemIcons.EmissionControl,
+            isActive = () => on,
+            toggleAction = toggle,
+        };
+        if (refused != null) command.Disable(refused);
+        return command;
+    }
+
     /// <summary>The standing order to stay under once the air and charge run out. Presentation only: the action is what the caller says it is.</summary>
     public static Command_Toggle StayDownGizmo(bool on, string? refused, Action toggle)
     {

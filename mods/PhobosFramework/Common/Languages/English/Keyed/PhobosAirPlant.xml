@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A sealed place's air and water machines (Framework 0.734.0; docs/development/strategic-submarine-plant.md, SP5 to SP12): what each
+       machine does, and the air monitor's reading of the place. -->
+  <PhobosAirPlant_Electrolyser>Makes oxygen for {PEOPLE} people from {LITRES} litres of water a day, where the air is sealed in.</PhobosAirPlant_Electrolyser>
+  <PhobosAirPlant_Scrubber>Takes out the carbon dioxide of {PEOPLE} people, where the air is sealed in.</PhobosAirPlant_Scrubber>
+  <PhobosAirPlant_Burner>Burns off what the scrubber leaves. Without one running, the electrolysers and scrubbers serve a fifth fewer people.</PhobosAirPlant_Burner>
+  <PhobosAirPlant_Candles>Oxygen for {HOURS} person-hours in its candles, burnt only when the air plant falls short.</PhobosAirPlant_Candles>
+  <PhobosAirPlant_Canisters>Takes up the carbon dioxide of {HOURS} person-hours in its canisters, used only when the scrubbers fall short.</PhobosAirPlant_Canisters>
+  <PhobosAirPlant_Still>Makes {LITRES} litres of fresh water a day from the sea. People drink first; the electrolysers split what is left.</PhobosAirPlant_Still>
+  <PhobosAirPlant_NotRunning>Not running: it has no power.</PhobosAirPlant_NotRunning>
+
+  <PhobosAirPlant_MonitorAir>Air for {SERVED} people; {BREATHING} breathing here.</PhobosAirPlant_MonitorAir>
+  <PhobosAirPlant_MonitorWater>Fresh water: {MADE} litres a day made, {USED} used.</PhobosAirPlant_MonitorWater>
+  <PhobosAirPlant_MonitorBadDay>For a bad day: oxygen for {OXYGEN} person-hours, carbon dioxide taken up for {CO2}.</PhobosAirPlant_MonitorBadDay>
+  <PhobosAirPlant_MonitorPower>Power: {SUPPLY} W made, {DRAW} W drawn, {STORED} Wd in the batteries.</PhobosAirPlant_MonitorPower>
+  <PhobosAirPlant_MonitorNoLimit>Nothing here runs out at this rate.</PhobosAirPlant_MonitorNoLimit>
+  <PhobosAirPlant_DaysFood>{DAYS} days left, until the food in storage runs out.</PhobosAirPlant_DaysFood>
+  <PhobosAirPlant_DaysOxygen>{DAYS} days left, until the candles run out.</PhobosAirPlant_DaysOxygen>
+  <PhobosAirPlant_DaysCarbonDioxide>{DAYS} days left, until the lithium hydroxide is spent.</PhobosAirPlant_DaysCarbonDioxide>
+  <PhobosAirPlant_DaysFuel>{DAYS} days left, until a generator's fuel runs out.</PhobosAirPlant_DaysFuel>
+  <PhobosAirPlant_DaysCharge>{DAYS} days left, until the batteries run flat.</PhobosAirPlant_DaysCharge>
+  <PhobosAirPlant_DaysWater>{DAYS} days left, until the fresh water runs out.</PhobosAirPlant_DaysWater>
+</LanguageData>

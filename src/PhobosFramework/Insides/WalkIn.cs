@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Bridges;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Machines;
 using Phobos.Framework.Rules;
@@ -46,11 +47,33 @@ public class CompProperties_PhobosWalkIn : CompProperties
 }
 
 /// <summary>
-/// The inside itself: a small pocket map made when the first person goes in and removed once nobody is inside. Saves nothing: what it does
-/// is <see cref="WalkIns"/>'s, and the machine's own comp keeps the machine's state.
+/// The inside itself: a small pocket map made when the first person goes in and removed once nobody is inside. What it does is
+/// <see cref="WalkIns"/>'s, and the machine's own comp keeps the machine's state. Since Framework 0.733.0 it is a room on the far side of
+/// the machine's hatch and stores trunk (docs/development/rooms-that-close.md, RL12, RL13): what is stowed on its racks while it is shut is
+/// the one thing of the inside it saves.
 /// </summary>
-public class CompPhobosWalkIn : ThingComp
+public class CompPhobosWalkIn : ThingComp, IPhobosFarSide
 {
+    /// <summary>Goods on the inside's racks while it is shut (Framework 0.733.0). Saved.</summary>
+    PhobosStowage stowage = new();
+
+    public ThingWithComps FarHost => parent;
+
+    public Map? FarMap => Inside;
+
+    public PhobosStowage? Stowage => stowage;
+
+    /// <summary>The inside's stores racks, from its plan (<c>R</c>).</summary>
+    public int RackCells => Props.Plan.Valid ? CabinLayoutRule.Count(Props.Plan, CabinCell.Stores) : 0;
+
+    public IEnumerable<IntVec3> Racks(Map open)
+    {
+        IntVec3 door = WayIn(open);
+        return open.listerThings.ThingsOfDef(WalkInDefOf.PhobosWalkInRack).Select(static rack => rack.Position).OrderBy(cell => cell.DistanceToSquared(door));
+    }
+
+    public IntVec3 WayIn(Map open) => WalkIns.WayOut(open)?.Position ?? open.Center;
+
     /// <summary>The inside's map while it is open (not saved: its way out tells it again after a load).</summary>
     Map? inside;
     /// <summary>The machine's own comp (a cache, not saved).</summary>
@@ -107,6 +130,8 @@ public class CompPhobosWalkIn : ThingComp
         base.PostExposeData();
         Scribe_Values.Look(ref BuildersLockOut, "PhobosWalkIn_BuildersLockOut");
         Scribe_Values.Look(ref LockedOut, "PhobosWalkIn_LockedOut");
+        Scribe_Deep.Look(ref stowage, "PhobosWalkIn_Stowed");
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) stowage ??= new PhobosStowage();
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -129,14 +154,20 @@ public class CompPhobosWalkIn : ThingComp
     {
         base.PostSpawnSetup(respawningAfterLoad);
         MapRegistry<CompPhobosWalkIn>.Add(parent.Map, this);
+        // The game walks up the holders from a stowed thing: through the hatch where the machine has one.
+        stowage.parent ??= parent.GetComp<CompPhobosHatch>();
     }
 
-    /// <summary>The machine has left its map (taken down, destroyed): everyone inside comes out beside where it stood.</summary>
+    /// <summary>
+    /// The machine has left its map (taken down, destroyed): everyone inside comes out beside where it stood, and what was stowed inside is
+    /// set down there too, so nothing is lost with the machine.
+    /// </summary>
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
     {
         base.PostDeSpawn(map, mode);
         MapRegistry<CompPhobosWalkIn>.Remove(map, this);
         if (Inside != null) WalkIns.Evacuate(this, map, parent.Position);
+        RoomBridges.Spill(stowage, map, parent.Position);
     }
 
     public override void CompTick()
@@ -259,6 +290,7 @@ public static class WalkIns
         {
             CabinCell.WorkPoint => points.Count == 0 ? null : points[next++ % points.Count],
             CabinCell.WayOut => WalkInDefOf.PhobosWalkInWayOut,
+            CabinCell.Stores => WalkInDefOf.PhobosWalkInRack,
             _ => null,
         };
         InsideGeneration.Fitted = (thing, _) =>
@@ -271,6 +303,8 @@ public static class WalkIns
             Map map = PocketMapUtility.GeneratePocketMap(size, WalkInDefOf.PhobosWalkInMap, null, machine.Map);
             comp.Attach(map);
             HoldAir(comp, map);
+            // What was stowed while it was shut is on its racks again (RL12, RL13).
+            RoomBridges.Unstow(comp, map);
             if (Seen.Wants("walk-in.opened", machine)) Seen.Note("walk-in.opened", machine, $"{plan.Width} x {plan.Length}, {comp.Hands} hands");
             return map;
         }
@@ -364,10 +398,14 @@ public static class WalkIns
         if (Seen.Wants("walk-in.switched-back-on", machine)) Seen.Note("walk-in.switched-back-on", machine);
     }
 
-    /// <summary>The last one is out: what was left inside is set down beside the machine, and the inside removed.</summary>
+    /// <summary>
+    /// The last one is out: what lies on the inside's racks is stowed in the machine (Framework 0.733.0, RL12 and RL13), the rest left inside
+    /// is set down beside the machine, and the inside removed.
+    /// </summary>
     static void Close(CompPhobosWalkIn comp, Map map)
     {
         ThingWithComps machine = comp.parent;
+        RoomBridges.Stow(comp, map);
         InsidePassage.SetDownLeftovers(map, machine.Map, machine.Position);
         InsidePassage.CloseMap(map);
         comp.Attach(null);
@@ -441,6 +479,7 @@ public static class WalkInDefOf
 {
     public static MapGeneratorDef PhobosWalkInMap = null!;
     public static ThingDef PhobosWalkInWayOut = null!;
+    public static ThingDef PhobosWalkInRack = null!;
     public static JobDef PhobosFramework_EnterWalkIn = null!;
     public static JobDef PhobosFramework_LeaveWalkIn = null!;
     public static JobDef PhobosFramework_WalkInRepair = null!;

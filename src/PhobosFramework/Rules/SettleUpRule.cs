@@ -28,13 +28,16 @@ public enum SettleLines
     PlantsGrow = 64,
     /// <summary>A plant that met a frost it could not bear loses its leaves, as the game's own cold does (PS9).</summary>
     Frost = 128,
+    /// <summary>Generators burn their fuel and batteries charge and drain, hour by hour by the plant's sums, and a room whose coolers and heaters
+    /// lost their power drifts to the weather (Framework 0.734.0; the owner's answer to card settle-indoor-air).</summary>
+    FuelAndCharge = 256,
 
     /// <summary>A room that closes, as built (rooms that close, step 4): its food spoils; its people were held still, so they wait.</summary>
     Room = Spoil,
     /// <summary>Everything that waits only for its people: off when the player's setting holds people still.</summary>
     Living = PeopleEat | AnimalsEat | Healing | Ageing | Gatherables,
     /// <summary>A place that rests (PS7 to PS9).</summary>
-    Place = Spoil | Living | PlantsGrow | Frost,
+    Place = Spoil | Living | PlantsGrow | Frost | FuelAndCharge,
 }
 
 /// <summary>What waits, whichever lines a host picks: a stated limit of settling up, listed by name so nothing waits in secret.</summary>
@@ -48,8 +51,6 @@ public enum WaitingLine
     Wildlife,
     /// <summary>The weather's own fires, lightning, roofs falling.</summary>
     Weather,
-    /// <summary>Fuel and battery charge: they wait until the plant's sums (SB3) can say how long a machine ran.</summary>
-    FuelAndCharge,
     /// <summary>Another mod's machine with its own inner state.</summary>
     OtherMachines,
     /// <summary>Moods, sicknesses and other slow changes of body and mind.</summary>
@@ -136,7 +137,7 @@ public static class SettleUpRule
     static readonly SettleLines[] AllLines =
     {
         SettleLines.Spoil, SettleLines.PeopleEat, SettleLines.AnimalsEat, SettleLines.Healing, SettleLines.Ageing, SettleLines.Gatherables,
-        SettleLines.PlantsGrow, SettleLines.Frost,
+        SettleLines.PlantsGrow, SettleLines.Frost, SettleLines.FuelAndCharge,
     };
 
     /// <summary>Every line, settled or waiting by the host's choice, in a fixed order: what a window lists.</summary>
@@ -258,6 +259,48 @@ public static class SettleUpRule
             wanted -= units * stack.NutritionPerUnit;
         }
         return taken;
+    }
+
+    // ---- Foraging (PS7; the owner's answer to card settle-hunger-kills, "Count foraging too") ----
+
+    /// <summary>The share of a day a forager spends gathering, walking included [A: a third, a working shift].</summary>
+    public const double ForageWorkShare = 1.0 / 3.0;
+
+    /// <summary>Animals one hunter brings in a day at most [A: one, the walk, the stalk and the butchering].</summary>
+    public const double HuntsPerDay = 1.0;
+
+    /// <summary>
+    /// What a forager gathers an hour, in nutrition: the game's own work, by their plant work speed [C: <c>StatDefOf.PlantWorkSpeed</c>, work a
+    /// tick] over the plants' harvest work, times the nutrition that work yields, for the share of the day spent at it.
+    /// </summary>
+    public static double ForageNutritionPerHour(double workSpeed, double nutritionPerWork, double workShare = ForageWorkShare) =>
+        Clean(workSpeed) * ElapsedRule.TicksPerHour * Clean(workShare) * Clean(nutritionPerWork);
+
+    /// <summary>What hunters bring in an hour, in nutrition: each an animal a day at most, of the place's animals' average meat.</summary>
+    public static double HuntNutritionPerHour(int hunters, double averageAnimalNutrition) =>
+        Math.Max(0, hunters) * HuntsPerDay * Clean(averageAnimalNutrition) / 24.0;
+
+    /// <summary>
+    /// What foraging gives in the hours the stores fell short (they forage only once the stores are gone [O: "before they go hungry"]): the
+    /// nutrition taken from the land's pool, at most what the foragers can gather and what the eaters want an hour, and how many hours of
+    /// that feeds them in full, which count as fed hours first [A]. The rest are still short.
+    /// </summary>
+    public static (StockDraw draw, double hoursFed) Forage(double pool, double gatherPerHour, double wantPerHour, double hoursShort)
+    {
+        double rate = Math.Min(Clean(gatherPerHour), Clean(wantPerHour));
+        StockDraw draw = DrawDown(pool, rate, hoursShort);
+        double fed = Clean(wantPerHour) <= 0.0 ? 0.0 : Math.Min(Clean(hoursShort), draw.Drawn / wantPerHour);
+        return (draw, fed);
+    }
+
+    /// <summary>
+    /// What a wild plant yields when gathered, as the game works it out but with no dice [C: <c>Plant.YieldNow</c>, which rounds at random;
+    /// here the whole figure]: its harvest yield by its growth past the least for harvest, by its health, by the gatherer's harvest yield.
+    /// </summary>
+    public static double PlantYield(double harvestYield, double harvestMinGrowth, double growth, double healthShare, double gathererYield)
+    {
+        double grown = InverseLerp(harvestMinGrowth, 1.0, growth);
+        return Clean(harvestYield) * (0.5 + 0.5 * grown) * (0.5 + 0.5 * Math.Min(1.0, Clean(healthShare))) * Clean(gathererYield);
     }
 
     // ---- Healing (PS7) ----

@@ -38,4 +38,22 @@ public class RoomRoundTripRuleTests
     {
         Assert.Equal(RoundTripChange.Moved, Assert.Single(RoomRoundTripRule.Compare(new[] { Bed() }, new[] { Bed() with { Rotation = 1 } })).Change);
     }
+
+    [Fact]
+    public void APrintIsOneLineOfThePlaceTripsFormat()
+    {
+        string line = RoomRoundTripRule.PrintLine("cabins: cabin of \"Osprey\"", 3, RoomRoundTripRule.Before, 120000,
+            new[] { Bed(), new PrintedThing(9, "Human", 1, 1, 2, 1, 80, -1, true) });
+        Assert.Equal("{\"format\": 1, \"place\": \"cabins: cabin of \\\"Osprey\\\"\", \"trip\": 3, \"taken\": \"before\", \"tick\": 120000, \"things\": ["
+                     + "{\"id\": 1, \"def\": \"Bed\", \"cell\": [2, 3], \"turn\": 0, \"stack\": 1, \"hitPoints\": 100, \"quality\": 2, \"person\": false}, "
+                     + "{\"id\": 9, \"def\": \"Human\", \"cell\": [1, 1], \"turn\": 2, \"stack\": 1, \"hitPoints\": 80, \"quality\": -1, \"person\": true}]}", line);
+    }
+
+    [Fact]
+    public void ARefusedPrintSaysWhyInPlaceOfItsThings()
+    {
+        Assert.Equal("{\"format\": 1, \"place\": \"deck\", \"trip\": 1, \"taken\": \"after\", \"tick\": 0, \"refused\": \"a fire\"}",
+            RoomRoundTripRule.PrintLine("deck", 1, RoomRoundTripRule.After, 0, null, "a fire"));
+        Assert.EndsWith("\"things\": []}", RoomRoundTripRule.PrintLine("deck", 1, RoomRoundTripRule.After, 0, null));
+    }
 }

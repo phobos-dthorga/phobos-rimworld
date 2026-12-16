@@ -61,6 +61,9 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
     bool partKitFound;
     int shedDepth;
     bool shed;
+    /// <summary>Whether it is off because its map is rigged for quiet (SF7), not for charge; worked out at each look, not saved.</summary>
+    bool quieted;
+
     bool keepOn;
     bool lastPowered;
     Dictionary<string, int> lastNotice = new();
@@ -378,7 +381,8 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
 
     void WatchBatteries()
     {
-        bool was = shed;
+        bool was = shed, wasQuiet = quieted;
+        quieted = Props.quietRank > 0 && !Props.drawQuantity.NullOrEmpty() && !keepOn && SwitchedOn && parent.Spawned && QuietOrders.IsQuiet(parent.Map);
         if (Props.shedRank <= 0 || Props.drawQuantity.NullOrEmpty() || keepOn || !SwitchedOn
             || MachineShedding.Batteries(power?.PowerNet) is not { } batteries)
         {
@@ -390,11 +394,19 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
             shedDepth = MachineShedding.Depth(batteries.share, batteries.charging, shedDepth);
             shed = ChargeReserveRule.IsOut(Props.shedRank, shedDepth);
         }
-        if (shed == was) return;
+        shed |= quieted;
+        if (shed == was && quieted == wasQuiet) return;
         RecacheStageEffects();
         rest.Break();
         Log.Record(new MachineLine(Find.TickManager.TicksGame, "", "", shed ? MachineLine.ShedStage : MachineLine.BackStage), Find.TickManager.TicksGame);
         if (!shed || parent.Faction != Faction.OfPlayer) return;
+        if (quieted)
+        {
+            if (MayNotify("quiet", MessageCooldown))
+                Messages.Message("PhobosFramework_MachineQuietMessage".Translate(parent.LabelShort.Named("MACHINE")), parent, MessageTypeDefOf.SilentInput);
+            if (Seen.Wants("machines.quiet", parent)) Seen.Note("machines.quiet", parent, Props.quietRank.ToString());
+            return;
+        }
         if (MayNotify("shed", MessageCooldown))
             Messages.Message("PhobosFramework_MachineShedMessage".Translate(parent.LabelShort.Named("MACHINE")), parent, MessageTypeDefOf.CautionInput);
         if (Seen.Wants("machines.shed", parent)) Seen.Note("machines.shed", parent, Props.shedRank.ToString());
@@ -644,7 +656,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
                 if (sentence != null && !into.Contains(sentence)) into.Add(sentence);
             }
         }
-        if (shed) into.Add("PhobosFramework_MachineShedLine".Translate().Resolve());
+        if (shed) into.Add(quieted ? "PhobosFramework_MachineQuietLine".Translate().Resolve() : "PhobosFramework_MachineShedLine".Translate().Resolve());
     }
 
     void IMachineStageWatcher.StageChanged(MachineSystemState state, int q, StageSpec? old, StageSpec? entered, int index)
@@ -845,6 +857,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
     public string? WaitsFor()
     {
         EnsureStates();
+        if (quieted) return "PhobosFramework_MachineQuietLine".Translate().Resolve();
         if (shed) return "PhobosFramework_MachineShedLine".Translate().Resolve();
         for (int s = 0; s < states!.Count; s++)
         {

@@ -4,6 +4,94 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.734.0] - 2026-12-16 - Draft
+
+No setting is new or changed. The strategic submarine's plant, air, water and food (docs/development/strategic-submarine-plant.md, Parts
+C and D), with Part F's reserve from real batteries, shedding and rig for quiet (SF5 to SF7, SF24), and your answers to settle-hunger-kills
+("Count foraging too") and settle-indoor-air. The pieces are general: any mod's generators, batteries and climate machines count.
+
+### Added
+
+- **People in a resting place forage and hunt when the stores run out**: they gather wild plants that are ready (never trees or
+  anything in a growing zone), and those with a gun hunt wild animals. A message says what the land gave. Hunger still stops short of
+  death.
+- **A resting place's power runs for the hours it slept**: generators burn their fuel, batteries charge and drain, and a freezer or a
+  heated room holds only while its power did, then drifts. A message says when power ran out.
+- **Rig for quiet on a submarine**: a button on any hull with a depth ladder. She is held to creep speed and is harder to hear, and
+  it is kept in the save. Press it again to lift it.
+- **Rig for quiet on a map** (a development action for now): machines of ours with a quiet rank switch themselves off, and say why.
+- **A submarine comes up to charge** when her batteries reach the floor, unless told to stay down, once her reserve is read from real
+  batteries.
+- **Air sums for a sealed place**: how many people the air plant serves, how long candles, canisters, food, fuel, charge and water
+  last, and stale air when they fall short. In development mode: Air plant: breathe this map sealed for a day.
+
+### For modders
+
+- New game-free rules: PlantSumsRule (a power net over hours), AirPlantRule (oxygen, carbon dioxide, water, candles and canisters per
+  person) and BoatReserveRule (propulsion by the cube of speed, shedding, rig for quiet, the indiscretion ratio).
+- CompPhobosAirPlant (kinds Electrolyser, Scrubber, Burner, CandleFurnace, CanisterBed, Still, Monitor), SealedAir, QuietOrders and
+  PlacePower. A machine Def takes quietRank (0 stays on when rigged for quiet).
+- DiveReserves in the vehicles' part: a host registers a reader, and the hull's reserve becomes hours of real charge.
+- The settling line FuelAndCharge is no longer waiting.
+
+## [0.733.0] - 2026-12-16 - Draft
+
+The bridges between rooms (docs/development/rooms-that-close.md, RL12, RL13 and RL15), proved first on the generator hall. No setting is
+new. The new pieces borrow the game's own shelf and pump pictures until their own are picked.
+
+### Added
+
+- **Load a generator hall through its hatch**: its new Load through hatch button opens the game's own list of goods, as for a transport
+  pod, and haulers carry what you choose to the hall and put it through. The goods go onto a stores rack inside, beside the hatch, and
+  stay there while nobody is inside, so spares and fuel wait for the next repair. The rack holds three stacks; past that, a message says
+  it is full. Cancel loading stops it.
+- **A stores trunk keeps a hall stocked by itself**: build this small shelf against the hall, set what it takes as on any shelf, and what
+  haulers store on it is passed through onto the rack inside. What the rack cannot take stays on the trunk, and its inspect text says
+  why; forbid something to keep it back.
+- **A fuel feeder fills tanks from what is stowed**: built against the hall, it keeps every tank touching it topped up (the hall's, and any
+  generator's or machine's with a fuel tank) from the fuel stowed inside the hall, with no hauler carrying any. Each tank takes only its
+  own fuel, and only while you leave it to refuel automatically. Both need generator hall research.
+
+### Changed
+
+- **What lies on a walk-in inside's stores rack stays inside** when the last one leaves; anything else left on the floor still comes out
+  beside the machine. Taking the machine down sets what was stowed down where it stood.
+
+### For modders
+
+- A host with a room offers it through Phobos.Framework.Bridges.IPhobosFarSide on one of its comps, and
+  Phobos.Framework.Bridges.CompProperties_PhobosHatch gives it a hatch; a plan's new mark R lays a stores rack. A closed room's ledger
+  keeps goods sent in under a new saved list, PhobosRoom_Stowed, and the walk-in under PhobosWalkIn_Stowed.
+
+### Save compatibility
+
+- Safe to add mid-game: a hall built before has no goods stowed, and its next inside is laid with its rack. Removing the mod with goods
+  stowed in a hall loses them; take them out first by going inside.
+
+## [0.732.0] - 2026-12-16 - Draft
+
+Step 5 of rooms that close, made ready to run (RL8, SB6; docs/development/rooms-that-close.md). No setting is new or changed.
+
+### Added
+
+- **A game run that closes and opens every cabin a hundred times** (the round-trip kind of scripts/game-runs.py, RL8): on a copy
+  of the owner's save, with the game paused, each vehicle cabin on the map is printed (every thing's def, id, cell, turn, stack, hit
+  points, quality and person), closed, opened and printed again, a hundred times over, into the run's trips.jsonl. A cabin already
+  closed is opened first; a refusal is written with its reason in place of the things. phobos-modkit 1.274.0 compares each pair thing
+  by thing and the first print against the last, so a lost, doubled, changed or moved thing, or drift over the trips, is a finding.
+  The run starts only on the owner's word.
+
+### For modders
+
+- **Any place that can be put away can join the round trip**: implement IPhobosRoomTrip (its name, the map it opens, Close and
+  Open, each giving its reason when it refuses) and register a kind with RoomTrips.Register(kind, places). A game run's request
+  asks for one with a line trip KEY select=KIND times=N (GameRunRule.ReadRequest; times from 1 to 1,000, 100 by default), and
+  RoomRoundTripRule.PrintLine writes the print in the place-trips format. Vehicle cabins are registered as kind cabin.
+
+### Save compatibility
+
+- Nothing is saved: the run works on a copy of a save and writes only its own folder.
+
 ## [0.731.1] - 2026-12-16 - Draft
 
 ### Changed

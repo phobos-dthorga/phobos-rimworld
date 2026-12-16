@@ -208,6 +208,14 @@
       ]
     },
     {
+      "line": "VS22",
+      "label": "a depth ladder and a reserve from real batteries, for a submarine whose rooms hold her plant",
+      "status": "planned",
+      "kinds": [],
+      "vehicles": [],
+      "why": "SF24 (docs/development/submarine-finding-and-depth.md; built with her plant, Framework 0.734.0): no hull names it yet, as her own hull Def waits for Part B. Her hull's defName joins 'vehicles' in the change that makes it. What it asks is not a system or a part role but the submersible comp's depthLadder and a DiveReserves reader for the hull, so the audit lists it and checks nothing until then."
+    },
+    {
       "line": "VS6",
       "label": "each engine's own fuel feed and fuel pump",
       "status": "built",

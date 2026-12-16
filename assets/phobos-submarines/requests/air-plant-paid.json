@@ -1,0 +1,43 @@
+[
+ {
+  "name": "air-plant",
+  "title": "The strategic submarine's air plant and its two goods (D'thorga Submarines): electrolyser, scrubber, air burner, still, candle furnace, canister bed, air monitor, chlorate candle, lithium hydroxide canister",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
+    "role": "our approved machine building, the owner's pick of 16 Dec 2026, seen from straight above: match its camera, outline weight, shading and steel only; do not copy its shape or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "her air plant's seven machines and two goods (docs/development/strategic-submarine-plant.md, SP5 to SP11)",
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/AirPlant",
+   "size": "machines of 1 by 1 to 2 by 2 cells, 64 px a cell in game at normal zoom; goods one cell; each piece is about 400 px here",
+   "why": "they stand on her inside's map, so in the game world and the paid route (assets/AGENTS.md)",
+   "note": "nine on one sheet, to spend less; a script cuts them apart. Run only after card sp-on-land is answered and her deck is built: until then the machines borrow the generator hall's insides and are on no build menu",
+   "sheet": [
+    3,
+    3
+   ],
+   "pieces": [
+    {"name": "Electrolyser", "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/AirPlant/Electrolyser.png", "size": 256, "square": true},
+    {"name": "Scrubber", "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/AirPlant/Scrubber.png", "size": 256, "square": false},
+    {"name": "AirBurner", "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/AirPlant/AirBurner.png", "size": 128, "square": true},
+    {"name": "Still", "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/AirPlant/Still.png", "size": 256, "square": false},
+    {"name": "CandleFurnace", "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/AirPlant/CandleFurnace.png", "size": 128, "square": true},
+    {"name": "CanisterBed", "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/AirPlant/CanisterBed.png", "size": 256, "square": false},
+    {"name": "AirMonitor", "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/AirPlant/AirMonitor.png", "size": 128, "square": true},
+    {"name": "ChlorateCandle", "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/AirPlant/ChlorateCandle.png", "size": 128, "square": true},
+    {"name": "LithiumHydroxideCanister", "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/AirPlant/LithiumHydroxideCanister.png", "size": 128, "square": true}
+   ]
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. No perspective, no tilt.\n\nCreate NINE ORIGINAL objects for the inside of a large steel submarine, laid out in a grid of THREE ROWS OF THREE, each object alone in its own cell, separated by wide bands of plain pure white. Image 1 is our approved machine building from the same game: match its camera, outline weight, shading and steel only; draw completely different things.\n\nTOP ROW, left to right: (1) ELECTROLYSER, square: a grey steel cabinet with a stack of many thin flat cell plates in the middle, two thick pipes leaving one edge, one marked by a blue band and one by a white band, and a small square gauge panel in one corner. (2) SCRUBBER, twice as long as wide: a long green-grey steel tank with two round tower caps on top, a fan grille at one end and a pipe at the other. (3) AIR BURNER, square and small: a squat round steel drum with a perforated top and a single pipe.\n\nMIDDLE ROW: (4) STILL, twice as long as wide: a long steel cabinet with a round domed boiler at one end, a coiled pipe in the middle and a small tank at the other end. (5) CANDLE FURNACE, square and small: a heavy round steel canister with a hinged lid closed by a clamp, a short flue pipe and a thin yellow and black hazard band around its rim. (6) CANISTER BED, twice as long as wide: an open steel frame holding a row of six round white canisters standing upright, seen from above as six white circles with dark caps.\n\nBOTTOM ROW: (7) AIR MONITOR, square and small: a wall-mounted grey steel box with three small round dials and a little green screen. (8) CHLORATE CANDLE, square: a single short fat cylinder in dull grey metal foil, its round top with a small pull ring. (9) LITHIUM HYDROXIDE CANISTER, square: a single tall white sealed tin, its round top with a dark screw cap and a thin blue band.\n\nMaterials: grey and green-grey painted steel, white enamel canisters, dull foil, small accents of blue, yellow and black.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read clearly when drawn small.\n\nNo people, floor, walls, shadows outside the objects, text, letters, numbers, labels, logos, damage, rust, steam, fire or smoke. No perspective or tilt."
+ }
+]

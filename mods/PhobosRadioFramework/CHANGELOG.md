@@ -5,6 +5,15 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.500.0] - 2026-12-16 - Draft
+
+No setting is new or changed. Rig for quiet (docs/development/strategic-submarine-plant.md, SP17), with D'thorga Framework 0.734.0.
+
+### Changed
+
+- **Computers switch themselves off when their map is rigged for quiet**, as their fans would be heard through a hull, and come back on
+  when the order is lifted. Their inspect text says why they are off.
+
 ## [0.499.0] - 2026-12-16 - Draft
 
 No setting is new or changed. Submarine Part F, on your answers to sf-coasters and sf-radio-rows (docs/development/submarine-finding-and-depth.md,

@@ -250,6 +250,23 @@ public static class PlaceRest
                 new KeyValuePair<string, double>("healed", report.healed), new KeyValuePair<string, double>("grown", report.plantsGrown),
                 new KeyValuePair<string, double>("filled", report.gatherables), new KeyValuePair<string, double>("spoiled", report.spoiled),
             });
+        if (report.plantsGathered + report.animalsHunted > 0)
+        {
+            if (Seen.Wants("places.foraged"))
+                Seen.Note("places.foraged", null, place + ": " + report.plantsGathered + " plants, " + report.animalsHunted + " animals",
+                    values: new[] { new KeyValuePair<string, double>("foraged", report.foraged), new KeyValuePair<string, double>("hunted", report.hunted) });
+            Messages.Message("PhobosPlaces_Foraged".Translate(place.Named("PLACE"), report.plantsGathered.Named("PLANTS"), report.animalsHunted.Named("ANIMALS")),
+                new LookTargets(map.Parent), MessageTypeDefOf.NeutralEvent, historical: false);
+        }
+        if (report.nets > 0 && Seen.Wants("places.power-settled", null, report.netsFailed > 0 ? "failed" : "held"))
+            Seen.Note("places.power-settled", null, place + ": " + report.nets + " nets", report.netsFailed > 0 ? "failed" : "held", new[]
+            {
+                new KeyValuePair<string, double>("nets", report.nets), new KeyValuePair<string, double>("fuelBurnt", report.fuelBurnt),
+                new KeyValuePair<string, double>("roomsDrifted", report.roomsDrifted),
+            });
+        if (report.netsFailed > 0)
+            Messages.Message("PhobosPlaces_PowerRanOut".Translate(place.Named("PLACE"), report.netsFailed.Named("NETS"), report.roomsDrifted.Named("ROOMS")),
+                new LookTargets(map.Parent), MessageTypeDefOf.NegativeEvent, historical: true);
         if (report.hungry.Count == 0) return;
         if (Seen.Wants("places.went-hungry"))
             Seen.Note("places.went-hungry", null, place + ": " + report.hungry.Count + " hungry",

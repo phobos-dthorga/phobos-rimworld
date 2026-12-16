@@ -36,5 +36,7 @@
   <PhobosPlaces_TabSettled>Made up when it wakes:</PhobosPlaces_TabSettled>
   <PhobosPlaces_TabWaits>Waits until it wakes:</PhobosPlaces_TabWaits>
   <PhobosPlaces_HungryLabel>Hungry at {PLACE}</PhobosPlaces_HungryLabel>
-  <PhobosPlaces_HungryText>The food in storage at {PLACE} ran out while it rested, and {COUNT} went hungry: {NAMES}.\n\nThey are malnourished and need feeding. Before a place rests, its Resting tab and the rest order say how many days of food its storage holds.</PhobosPlaces_HungryText>
+  <PhobosPlaces_Foraged>With the food in storage gone at {PLACE}, its people lived off the land while it rested: {PLANTS} wild plants gathered and {ANIMALS} animals hunted.</PhobosPlaces_Foraged>
+  <PhobosPlaces_PowerRanOut>Power ran out on {NETS} power nets at {PLACE} while it rested, as their fuel or charge gave out. {ROOMS} rooms warmed or cooled towards the weather, and their food spoiled faster.</PhobosPlaces_PowerRanOut>
+  <PhobosPlaces_HungryText>The food in storage at {PLACE} ran out while it rested, and the land around it could not feed everyone: {COUNT} went hungry: {NAMES}.\n\nThey are malnourished and need feeding. Before a place rests, its Resting tab and the rest order say how many days of food its storage holds.</PhobosPlaces_HungryText>
 </LanguageData>

@@ -281,6 +281,8 @@ public static class RoomLedgers
         ledger.closed = false;
         ledger.openMap = map;
         ledger.heldCount = ledger.Held.Count;
+        // Goods sent in while it was closed (RL12) go to its stores: a stockpile or shelf cell that takes them, else its middle.
+        SetDownStowed(ledger.Stowage, map);
         if (kept > 0)
             Messages.Message("PhobosRooms_KeptHeld".Translate(kept.Named("COUNT"), string.Join(", ", ledger.Held.Select(static thing => thing.LabelShort)).Named("THINGS")),
                 new LookTargets(map.Center, map), MessageTypeDefOf.CautionInput, historical: false);
@@ -483,6 +485,18 @@ public static class RoomLedgers
         return null;
     }
 
+    /// <summary>Sets down at opening what was sent in while the room was closed: in the room's best store for each thing, else near its middle.</summary>
+    static void SetDownStowed(Phobos.Framework.Bridges.PhobosStowage stowage, Map map)
+    {
+        foreach (Thing thing in stowage.Things.ToList())
+        {
+            stowage.Things.Remove(thing);
+            IntVec3 near = StoreUtility.TryFindBestBetterStoreCellFor(thing, null, map, StoragePriority.Unstored, Faction.OfPlayer, out IntVec3 store)
+                ? store : map.Center;
+            if (!GenPlace.TryPlaceThing(thing, near, map, ThingPlaceMode.Near)) stowage.Things.TryAdd(thing);
+        }
+    }
+
     // ---- Setting a room ashore: its host gone (RL10) ----
 
     /// <summary>
@@ -514,6 +528,7 @@ public static class RoomLedgers
                 put.Destroy(DestroyMode.Vanish);
             }
         }
+        Phobos.Framework.Bridges.RoomBridges.Spill(ledger.Stowage, map, near);
         ledger.ClearLayers();
         ledger.closed = false;
         ledger.heldCount = 0;

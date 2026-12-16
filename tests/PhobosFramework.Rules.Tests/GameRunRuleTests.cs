@@ -28,6 +28,20 @@ public class GameRunRuleTests
     }
 
     [Fact]
+    public void ATripLineAsksForRoundTripsOfAKind()
+    {
+        RunRequest request = GameRunRule.ReadRequest(new[]
+        {
+            "save\tDthorgaRun", "trip\tcabins\tselect=cabin\ttimes=4", "trip\tcamps\tselect=place*", "trip\tmany\tselect=cabin\ttimes=5000",
+            "trip\tnothing\ttimes=3", "screen\tnews\topen=X",
+        });
+        Assert.Equal("DthorgaRun", request.Save);
+        Assert.Equal(new[] { ("cabins", "cabin", 4), ("camps", "place*", GameRunRule.DefaultTrips), ("many", "cabin", GameRunRule.DefaultTrips) },
+            request.Trips.ConvertAll(t => (t.Key, t.Select, t.Times)));
+        Assert.Single(request.Screens);
+    }
+
+    [Fact]
     public void TextsAreQuotedAsJsonReadsThem()
     {
         Assert.Equal("\"PhobosDthorga.Framework\"", GameRunRule.Quote("PhobosDthorga.Framework"));

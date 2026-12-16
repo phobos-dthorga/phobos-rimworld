@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The bridges between rooms (Framework 0.733.0; docs/development/rooms-that-close.md, RL12, RL13, RL15). -->
+
+  <!-- Why goods cannot go across -->
+  <PhobosBridges_HostGone>{HOST} is not standing here.</PhobosBridges_HostGone>
+  <PhobosBridges_NoRack>Nobody is inside {HOST}, and it has no stores rack to keep goods on until someone is.</PhobosBridges_NoRack>
+  <PhobosBridges_RackFull>The stores rack inside {HOST} is full ({STACKS} stacks) until someone goes in.</PhobosBridges_RackFull>
+
+  <!-- The hatch -->
+  <PhobosHatch_Load>Load through hatch</PhobosHatch_Load>
+  <PhobosHatch_LoadDesc>Choose goods for haulers to carry to {HOST}'s hatch. They go onto the stores rack inside, and stay there while nobody is inside.</PhobosHatch_LoadDesc>
+  <PhobosHatch_CancelLoad>Cancel loading</PhobosHatch_CancelLoad>
+  <PhobosHatch_CancelLoadDesc>Stop loading goods through {HOST}'s hatch. What is already inside stays there.</PhobosHatch_CancelLoadDesc>
+  <PhobosHatch_LoadTitle>Load through {HOST}'s hatch</PhobosHatch_LoadTitle>
+  <PhobosHatch_CountTip>How many your colony has within reach.</PhobosHatch_CountTip>
+  <PhobosHatch_Loading>Loading through the hatch: {COUNT} still to come.</PhobosHatch_Loading>
+  <PhobosHatch_LoadStarted>Haulers will carry {COUNT} things to {HOST}'s hatch.</PhobosHatch_LoadStarted>
+  <PhobosHatch_LoadNothing>Nothing was chosen to load into {HOST}.</PhobosHatch_LoadNothing>
+  <PhobosHatch_LoadCancelled>Loading into {HOST} was cancelled. What is already inside stays there.</PhobosHatch_LoadCancelled>
+  <PhobosHatch_LoadDone>Everything chosen is loaded into {HOST}.</PhobosHatch_LoadDone>
+  <PhobosHatch_CannotTake>{HOST} cannot take more: {REASON}</PhobosHatch_CannotTake>
+  <PhobosHatch_NobodyLoading>Nobody can carry {THING} to {HOST}'s hatch. Check that haulers can reach it and are free to haul.</PhobosHatch_NobodyLoading>
+
+  <!-- The stores trunk -->
+  <PhobosTrunk_NoHost>Build it against something with a hatch: it passes what is put on it through into the room behind.</PhobosTrunk_NoHost>
+  <PhobosTrunk_Sends>Passes what is put on it into {HOST}.</PhobosTrunk_Sends>
+  <PhobosTrunk_CouldNotSend>{THING} could not be passed through, and stays on the shelf.</PhobosTrunk_CouldNotSend>
+
+  <!-- The fuel feeder -->
+  <PhobosFeeder_NoStores>No stores to feed from: stand it against something with a hatch, or inside a room.</PhobosFeeder_NoStores>
+  <PhobosFeeder_NoTanks>Feeds from {HOST}'s stores, but no tank stands beside it.</PhobosFeeder_NoTanks>
+  <PhobosFeeder_Feeds>Keeps {COUNT} tanks beside it topped up from {HOST}'s stores.</PhobosFeeder_Feeds>
+</LanguageData>

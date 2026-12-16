@@ -2,58 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "settle-hunger-kills",
-      "question": "When a resting place runs out of food, may its people starve to death by the sums, or should hunger stop just short?",
-      "context": "docs/development/places-that-sleep.md, PS7 (Framework 0.728.0). People in a resting place eat from its storage by the hours away; when it runs out they go hungry at the game's own rate, and malnutrition grows as it would. Their work does not happen while the place rests, so no hunting, foraging or cooking that might have fed them is counted. As built, malnutrition stops just short of what kills, and a letter names everyone who went hungry. The rest order and the place's tab show the days of food before you leave.",
-      "options": [
-        {
-          "id": "stop-short",
-          "label": "Hunger stops just short of death (as built)",
-          "detail": "They come back badly malnourished, at the last stage before death, and recover once fed. Nobody dies of a sum that left out the food they might have found themselves."
-        },
-        {
-          "id": "may-kill",
-          "label": "The game's own hunger, to the end",
-          "detail": "Malnutrition runs on until it kills, as it would if they stood in an empty room. Real consequences: leave a place without food and its people may be dead when you return."
-        },
-        {
-          "id": "forage",
-          "label": "Count foraging too",
-          "detail": "People with nothing in storage live off the land by the place's wild plants and animals, at a rate drawn from their skills, before they go hungry. More code and more figures to choose."
-        }
-      ],
-      "lean": "stop-short",
-      "why": "The sums leave out every way they could have fed themselves, so a death would be the sums' fault more than the player's. The warning before leaving (the days of food) still makes stocking a place matter, and malnutrition at its worst stage is a serious and visible cost.",
-      "from": "docs/development/places-that-sleep.md",
-      "asked": "2026-12-16"
-    },
-    {
-      "id": "settle-indoor-air",
-      "question": "Indoors, food in a resting place spoils at the room's air as it was. Should a freezer whose power would have run out spoil more?",
-      "context": "docs/development/places-that-sleep.md, PS9 and 'settling up' (Framework 0.728.0). Outdoors, food spoils by the tile's own temperatures hour by hour. Indoors, each room keeps the air it had when the place went to rest, because generators, batteries and fuel wait with everything else: nothing burns or drains while it rests. So a freezer on a chemfuel generator keeps its food for as long as the place rests, though its fuel might have lasted only days.",
-      "options": [
-        {
-          "id": "air-held",
-          "label": "The room's air holds (as built)",
-          "detail": "Simple and the same as the machines: they keep their fuel and their charge, and the freezer keeps its cold. Generous to a fuel-burning freezer."
-        },
-        {
-          "id": "after-sb3",
-          "label": "Air holds now; fuel and charge settle once her sums can say how long a machine ran",
-          "detail": "The submarine's plant sums (SB3) will count fuel burnt and charge drawn by the hour. When they exist, a freezer's power runs out when its fuel does, and the room warms as the cabin's does (eight hours to close two thirds of the gap)."
-        },
-        {
-          "id": "drift-now",
-          "label": "Rooms drift to the outside air now",
-          "detail": "Every indoor room warms or cools to the weather as if its power failed at once. Harsh on a place with solar or geothermal power, which would really have kept running."
-        }
-      ],
-      "lean": "after-sb3",
-      "why": "Holding the air is honest only while fuel and charge hold too; once the plant's sums exist both should run out together, and a solar or geothermal place keeps its cold as it really would.",
-      "from": "docs/development/places-that-sleep.md",
-      "asked": "2026-12-16"
-    },
-    {
       "id": "sf-measure",
       "asked": "2026-12-16",
       "from": "docs/development/submarine-finding-and-depth.md",
@@ -78,6 +26,267 @@
       ],
       "lean": "after-coasters",
       "why": "Until the coasters join, there are almost no vessels to sum, so a recording would show nothing."
+    },
+    {
+      "id": "br-pipe-joint",
+      "question": "Pipes through a bulkhead (RL14): build the joint now, or with the first room that has pipe networks of its own?",
+      "context": "docs/development/rooms-that-close.md, RL14 and 'As built: the bridges' (Framework 0.733.0). Read with query-code: Vanilla Expanded's pipe system keeps one network per map and draws and stores by amount (PipeNet.DrawAmongStorage, DistributeAmongStorage); Rimefeller keeps one per map too (PipelineNet.PullFuel, PushFuel). So a pair of joints, one each side of a wall, can move an amount from one map's network to the other's while both are open, one small tie-in assembly for each pipe mod. But no room has pipe networks yet: the generator hall's inside holds none, and a hall on land fed by a Vanilla Expanded fuel line already fills from it with nothing of ours (AutoLinkRefuelables). The closed half, flow counted by sums, waits for her sums (SB3).",
+      "options": [
+        {
+          "id": "with-first-piped-room",
+          "label": "With the first room that has pipes",
+          "detail": "Build the joint pair and its tie-ins when a room with its own networks exists (her plant room or decks), proved there. Nothing built for pipes now."
+        },
+        {
+          "id": "now-vef-first",
+          "label": "Now, Vanilla Expanded's pipes first",
+          "detail": "Build the joint pair and the Vanilla Expanded tie-in now, proved between the home map and a room laid with pipes by a test plan. Rimefeller and others follow, each read first."
+        },
+        {
+          "id": "feeder-only",
+          "label": "Only as a feeder's source",
+          "detail": "No joint across the wall: a feeder may draw from a pipe network beside it as well as from stores. Simpler, and covers fuel; no water or gas between rooms."
+        }
+      ],
+      "lean": "with-first-piped-room",
+      "why": "A joint with a network on one side only proves nothing, and the plant session is building her plant room now; the reading is written down so that build is small. The hall on land already takes a fuel line by Vanilla Expanded's own code.",
+      "from": "docs/development/rooms-that-close.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "br-watch-bill",
+      "question": "The watch bill (SB20): build it now on the generator hall, or with her posts and watches (SB32)?",
+      "context": "docs/development/strategic-submarine.md, SB20 and SB32; rooms-that-close.md, 'As built: the bridges' (Framework 0.733.0). The watch bill is a job of ours that takes a person to their post in another room and home again, by shifts. The hall's inside has no post worth standing a watch at: people go in only for large repairs, which already have their own job. A watch bill needs posts, shifts and a schedule tab, which her posts (SB32: helm, planes, sonar, plant, signals) are designed to give.",
+      "options": [
+        {
+          "id": "with-posts",
+          "label": "With her posts (SB32)",
+          "detail": "Build the watch bill when her posts exist, generic in the core, so any host's room can have posts and a watch."
+        },
+        {
+          "id": "now-on-hall",
+          "label": "Now, a watchkeeper in the hall",
+          "detail": "A post at the hall's switch panel, kept by a shift while it runs, as the first watch: generic code, a small gameplay gain (an engine watched is caught sooner)."
+        },
+        {
+          "id": "drop",
+          "label": "No watch bill",
+          "detail": "People go between rooms only by the jobs that need them (repairs, hauling); posts are worked by sums."
+        }
+      ],
+      "lean": "with-posts",
+      "why": "A watch with no post to keep is code with nothing to prove it; her posts are the first real ones, and building it there keeps it generic without inventing a post for the hall.",
+      "from": "docs/development/rooms-that-close.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "br-bus",
+      "question": "The bus (SB20), power between rooms: how is it built?",
+      "context": "docs/development/strategic-submarine.md, SB20, SB21 and SB22; rooms-that-close.md (Framework 0.733.0). The game keeps one power net per map, so a room's map has a net of its own. A walk-in hall needs no bus: the hall is on its own map's net, and its inside has no power. A boat's rooms do: her plant room makes the watts and the decks use them.",
+      "options": [
+        {
+          "id": "linked-pair",
+          "label": "A linked pair, open rooms only",
+          "detail": "A switchboard piece on each side whose power comps balance: what one net has spare the other may draw, while both are open. Closed rooms by her sums (SB3)."
+        },
+        {
+          "id": "sums-only",
+          "label": "By sums only",
+          "detail": "Power between rooms is always counted by the census and her sums, never by the game's nets across maps; an open room's machines run from a battery of ours refilled by the sums."
+        },
+        {
+          "id": "with-plant",
+          "label": "Decide with her plant",
+          "detail": "Left to the session building her plant (Parts C and D), which owns her switchboard."
+        }
+      ],
+      "lean": "with-plant",
+      "why": "Her switchboard is part of her plant, being built now by another session, and the bus is its cable between rooms; deciding it there keeps one model of her power.",
+      "from": "docs/development/rooms-that-close.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "br-hall-research",
+      "question": "Behind which research do the stores trunk and the fuel feeder stand?",
+      "context": "docs/development/rooms-that-close.md, 'As built: the bridges' (Framework 0.733.0). As built, both need the generator hall's own research, since the hall is the only thing with a hatch today. A later host (a boat, a far camp) may come by other research.",
+      "options": [
+        {
+          "id": "hall",
+          "label": "The generator hall's research (as built)",
+          "detail": "They arrive with the first thing they work with."
+        },
+        {
+          "id": "none",
+          "label": "No research",
+          "detail": "Always buildable, as a shelf is; they simply say there is nothing to work with until a host stands beside them."
+        },
+        {
+          "id": "own",
+          "label": "A small research of their own",
+          "detail": "One cheap project after electricity, so any later host's players reach them the same way."
+        }
+      ],
+      "lean": "hall",
+      "why": "Nothing else has a hatch yet, so they mean nothing before it; when a second host arrives by other research, the card can be asked again.",
+      "from": "docs/development/rooms-that-close.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "br-walkin-stows",
+      "question": "When the last person leaves a walk-in inside, should what lies on its stores rack stay inside?",
+      "context": "docs/development/walk-in-machines.md, WR1, and rooms-that-close.md, RL12 and RL13 (Framework 0.733.0). Before, everything left inside was set down beside the machine when the last one left. As built now, what lies on the inside's stores rack is stowed in the machine and is there again next time; anything else left on the floor still comes out beside it, as before.",
+      "options": [
+        {
+          "id": "rack-stays",
+          "label": "The rack's goods stay (as built)",
+          "detail": "Spares and fuel loaded through the hatch or the trunk stay with the machine. Taking the machine down or losing it sets them down where it stood."
+        },
+        {
+          "id": "all-out",
+          "label": "Everything comes out, as before",
+          "detail": "Nothing is kept inside; goods loaded while nobody is inside wait in the machine only until the next time someone goes in and leaves."
+        }
+      ],
+      "lean": "rack-stays",
+      "why": "Loading a machine with spares and fuel means nothing if they are thrown out at the first visit, and the feeder draws on them; loose leftovers still come out, so nobody loses a dropped thing inside.",
+      "from": "docs/development/walk-in-machines.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "sp-on-land",
+      "question": "Should her air plant's machines be on the build menu now, or only once her deck is built?",
+      "context": "SP5 to SP10 (D'thorga Submarines 0.2.0). Her electrolyser, scrubber, burner, still, candle furnace, canister bed and air monitor are built and counted, but stand on no build menu: nothing on land is sealed, so on land they would only draw power.",
+      "options": [
+        {
+          "id": "with-deck",
+          "label": "Only with her deck (as built)",
+          "detail": "They come onto the menu with her rooms; until then the dev spawner places them."
+        },
+        {
+          "id": "now",
+          "label": "On the menu now",
+          "detail": "Players may build them at home, where the monitor still reads days of food, fuel and charge."
+        }
+      ],
+      "lean": "with-deck",
+      "why": "On land they cost power and do nothing a player can feel; the monitor's days are the only gain, and they wear borrowed pictures.",
+      "from": "docs/development/strategic-submarine-plant.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "sp-burner",
+      "question": "What should a sealed place lose without an air burner?",
+      "context": "SP7. Real plants burn off hydrogen, carbon monoxide and other traces; ours counts that as a share of the people served.",
+      "options": [
+        {
+          "id": "fifth",
+          "label": "A fifth fewer people served (as built)",
+          "detail": "An electrolyser and scrubber without a burner serve 80% of their rating [A]."
+        },
+        {
+          "id": "warning",
+          "label": "A warning only",
+          "detail": "The monitor says a burner is missing; nobody is served less."
+        },
+        {
+          "id": "nothing",
+          "label": "Nothing",
+          "detail": "The burner is dropped."
+        }
+      ],
+      "lean": "fifth",
+      "why": "It makes the burner a real part of the plant without a gas model of its own, and the figure is easy to read.",
+      "from": "docs/development/strategic-submarine-plant.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "sp-water-limits",
+      "question": "Should her water come from Dubs Bad Hygiene or Water Tap tanks, or stay one figure?",
+      "context": "SP10, SP11. The still makes a figure of litres a day; people drink and wash 25 litres a day each [A] before the electrolyser takes the rest. Without a still, water counts as fed from outside.",
+      "options": [
+        {
+          "id": "one-figure",
+          "label": "One figure until her rooms close (as built)",
+          "detail": "Tanks are read once her plant room is a closed room."
+        },
+        {
+          "id": "tanks-now",
+          "label": "Read the tanks now",
+          "detail": "Where those mods are active, the still fills their tanks and the sums read them."
+        }
+      ],
+      "lean": "one-figure",
+      "why": "Reading two mods' tanks is real work that only matters in a sealed hull, which waits for her deck.",
+      "from": "docs/development/strategic-submarine-plant.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "sp-quiet-where",
+      "question": "Where should the rig-for-quiet order be given?",
+      "context": "SP17. Built as a button on any hull with a depth ladder, and a dev action on a map.",
+      "options": [
+        {
+          "id": "hull-helm",
+          "label": "On the hull and the helm (as built)",
+          "detail": "The hull's button rigs her rooms too, through their host."
+        },
+        {
+          "id": "switchboard",
+          "label": "Also on her switchboard",
+          "detail": "A button on the main switchboard inside rigs her rooms from within."
+        }
+      ],
+      "lean": "hull-helm",
+      "why": "One order in one place is easier to read; the switchboard can follow if inside play wants it.",
+      "from": "docs/development/strategic-submarine-plant.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "sp-forage-crops",
+      "question": "Should people in a resting place take crops from growing zones when the stores run out?",
+      "context": "SP20, the answer to settle-hunger-kills. They gather wild plants and hunt; growing zones are left to grow.",
+      "options": [
+        {
+          "id": "never",
+          "label": "Never (as built)",
+          "detail": "Fields carry on growing as rows 2604 say, and are harvested as usual."
+        },
+        {
+          "id": "ripe-crops",
+          "label": "Ripe crops too",
+          "detail": "Ripe crops in growing zones are eaten before wild food."
+        }
+      ],
+      "lean": "never",
+      "why": "Fields already carry on while a place rests; eating them unripe would undo that and surprise a player.",
+      "from": "docs/development/strategic-submarine-plant.md",
+      "asked": "2026-12-16"
+    },
+    {
+      "id": "sp-candle-source",
+      "question": "Who should make or sell chlorate candles and lithium hydroxide canisters?",
+      "context": "SP8, SP9. Both items exist and are burnt by her air plant; nobody sells or makes them yet (config/trade-stock.json says nobody, waiting on this card).",
+      "options": [
+        {
+          "id": "both",
+          "label": "Traders and D'thorga Chemistry",
+          "detail": "Our merchants stock them by a trade tag, and Chemistry gives recipes when it is active."
+        },
+        {
+          "id": "traders",
+          "label": "Traders only",
+          "detail": "Bought, never made."
+        },
+        {
+          "id": "chemistry",
+          "label": "D'thorga Chemistry only",
+          "detail": "Made, never bought; without Chemistry, a recipe of ours at a bench."
+        }
+      ],
+      "lean": "both",
+      "why": "Real boats carry them as stores; buying keeps a colony without Chemistry able to dive, and making them is honest chemistry.",
+      "from": "docs/development/strategic-submarine-plant.md",
+      "asked": "2026-12-16"
     }
   ]
 }

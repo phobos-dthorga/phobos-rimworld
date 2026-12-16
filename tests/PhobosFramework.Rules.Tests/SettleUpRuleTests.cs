@@ -13,7 +13,7 @@ public class SettleUpRuleTests
     public void ARoomSettlesOnlyItsFoodSpoilingAndSaysTheRestWaits()
     {
         List<SettleEntry> list = SettleUpRule.List(SettleLines.Room);
-        Assert.Equal(8, list.Count);
+        Assert.Equal(9, list.Count);
         Assert.True(list.Single(e => e.Line == SettleLines.Spoil).Settled);
         Assert.All(list.Where(e => e.Line != SettleLines.Spoil), e => Assert.False(e.Settled));
     }
@@ -23,11 +23,49 @@ public class SettleUpRuleTests
     {
         Assert.All(SettleUpRule.List(SettleUpRule.ForPlace(true)), e => Assert.True(e.Settled));
         SettleLines still = SettleUpRule.ForPlace(false);
-        Assert.Equal(SettleLines.Spoil | SettleLines.PlantsGrow | SettleLines.Frost, still);
+        Assert.Equal(SettleLines.Spoil | SettleLines.PlantsGrow | SettleLines.Frost | SettleLines.FuelAndCharge, still);
     }
 
     [Fact]
-    public void SomeThingsAlwaysWait() => Assert.Contains(WaitingLine.FuelAndCharge, SettleUpRule.AlwaysWaiting);
+    public void SomeThingsAlwaysWaitButFuelAndChargeNoLonger()
+    {
+        Assert.Contains(WaitingLine.Work, SettleUpRule.AlwaysWaiting);
+        Assert.DoesNotContain("FuelAndCharge", SettleUpRule.AlwaysWaiting.Select(static w => w.ToString()));
+    }
+
+    // ---- Foraging (card settle-hunger-kills) ----
+
+    [Fact]
+    public void ForagingFeedsTheShortHoursAtTheLesserOfWhatIsGatheredAndWanted()
+    {
+        // Wanted 0.1 an hour, gathered 0.05: 10 hours short take 0.5, worth 5 hours fed in full.
+        (StockDraw draw, double fed) = SettleUpRule.Forage(pool: 10, gatherPerHour: 0.05, wantPerHour: 0.1, hoursShort: 10);
+        Assert.Equal(0.5, draw.Drawn, 6);
+        Assert.Equal(5.0, fed, 6);
+    }
+
+    [Fact]
+    public void ForagingStopsWhenTheLandIsBare()
+    {
+        (StockDraw draw, double fed) = SettleUpRule.Forage(pool: 0.3, gatherPerHour: 1, wantPerHour: 0.1, hoursShort: 10);
+        Assert.Equal(0.3, draw.Drawn, 6);
+        Assert.Equal(3.0, fed, 6);
+    }
+
+    [Fact]
+    public void AForagersRateIsTheGamesWorkOverTheDay()
+    {
+        // Work speed 1, a third of the day: 2,500 ticks an hour times a third, at 0.001 nutrition a work point.
+        Assert.Equal(2500.0 / 3.0 * 0.001, SettleUpRule.ForageNutritionPerHour(1.0, 0.001), 9);
+        Assert.Equal(2 * 1.2 / 24.0, SettleUpRule.HuntNutritionPerHour(2, 1.2), 9);
+    }
+
+    [Fact]
+    public void APlantsYieldHasNoDice()
+    {
+        Assert.Equal(10.0, SettleUpRule.PlantYield(10, 0.5, 1.0, 1.0, 1.0), 9);
+        Assert.Equal(10.0 * 0.5 * 0.75, SettleUpRule.PlantYield(10, 0.5, 0.4, 0.5, 1.0), 9);
+    }
 
     // ---- The hourly frame ----
 

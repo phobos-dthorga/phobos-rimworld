@@ -1,0 +1,143 @@
+# Her plant, air, water and food: Parts C and D of the strategic submarine (16 Dec 2026)
+
+**Status (16 Dec 2026):** **built in Framework 0.734.0 and D'thorga Submarines 0.2.0:** a power net's sums over hours (SP1 to SP4),
+her air plant's machines and sums (SP5 to SP9), water (SP10, SP11), days left by whichever runs out first (SP12), and Part F's waiting
+rows: the reserve from real batteries, shedding, rig for quiet and the vehicle standard's line (SP13 to SP18, which are SF5 to SF7 and
+SF24 of [the finding record](submarine-finding-and-depth.md)). Two answered cards of [places that sleep](places-that-sleep.md) are acted
+on with it (SP19, SP20). **Not built:** what a plant can do to her (SB27: hydrogen, chlorine, a fire in a sealed hull), and the hull
+reading her rooms, which waits for her deck (Part B): until a host registers, the hull keeps its endurance stat, and her machines stand
+on no build menu ([cards](#the-cards)). It is Parts C and D (SB21 to SB31) of [the strategic submarine](strategic-submarine.md); the
+owner opened her for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
+feature-complete as soon as possible"). Rows SP1 to SP20.
+
+Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (the
+game's 1.7 build from the decompile in `.local/`, or our own `src/`), **[S]** a source says so ([sources](#sources)), **[I]** the agent's
+inference.
+
+**The owner's brief, 16 Dec 2026 [O]:** "No reactor of ours: her plant room holds whatever the player builds." Write Parts C and D's own
+record (her plant's sums across rooms; her air: electrolyser, scrubber, candles, lithium hydroxide; water; food) with cards, build it
+with the generic pieces in the Framework core and her own in D'thorga Submarines, include SF5 to SF7 and SF24, and act on two answered
+cards: `settle-hunger-kills` ("Count foraging too") and `settle-indoor-air` ("Air holds now; fuel and charge settle once her sums can
+say how long a machine ran").
+
+## Read this first
+
+- **Her plant is any mod's.** Nothing here asks what a generator is: a power net is read as watts made, watts drawn, fuel held and
+  burnt an hour, sun and charge, from the game's own comps [C: `CompPowerTrader`, `CompPowerBattery`, `CompRefuelable`,
+  `CompPowerPlantSolar`]. Rimatomics, Vanilla Power Expanded or a row of chemfuel generators all count the same way.
+- **The same sums settle a resting place.** Hours a place slept are run through them, so fuel burns, batteries drain and the cold room
+  holds only while its power did (SP19). This is the "how long a machine ran" the owner's answer waited for.
+- **Air is made per person, and the lesser of oxygen and carbon dioxide is what counts.** An electrolyser with no scrubber still poisons
+  the crew; a scrubber with no oxygen still suffocates them.
+- **A bad day is candles and canisters.** They need no power and burn by the person-hour; the monitor says how many days they hold.
+- **Nothing breathes sealed on land.** Her rooms close only on her deck, which is not built. The dev actions try the sums on any map.
+- **Hunger still stops short of death** in a resting place, but people now forage and hunt first (SP20).
+
+## Part C: her plant (SP1 to SP4)
+
+| Row | What | How | Built |
+| --- | --- | --- | --- |
+| SP1 | **A net's sums over hours** [A] | `PlantSumsRule.Run(net, hours)`: each hour, burners burn whatever the load (a generator burns to its rating, as the game's do) [C: `CompRefuelable` burns by `fuelConsumptionRate`, not by load]; our own generators burn by load, as they do on land [C: `CompPhobosMachine.Generator`]; sun follows the day; spare watts charge the batteries at the game's 50% [C: `CompPowerBattery`, efficiency 0.5]; an hour the supply and charge cannot cover is unpowered, and a net can come back at dawn. No dice | Framework 0.734.0 |
+| SP2 | **The census is the cable** (SB22) [A] | `PlantSumsRule.Join` adds several nets into one figure, the lowest charge efficiency standing for all; `SealedAir.PlantOf(map)` reads a map's nets through the power-net ledger [C: `PowerNetLedger.Read`]. Her switchboard will give out this figure when her rooms close | Framework 0.734.0 |
+| SP3 | **A cold room holds while its power does** [A] | `PlantSumsRule.RoomSpell`: hours powered at the held temperature, then drifting as `RoomSpoilRule` already drifts an unheld room [C: `DriftedTemperature`, 8 hours]. Rooms are matched to the climate machines in and beside them | Framework 0.734.0 |
+| SP4 | **Days by charge and by fuel** [A] | `PlantSumsRule.ChargeHours`, `FuelHours`, `DaysLeft`: what is held over what is used, the soonest standing | Framework 0.734.0 |
+
+SB21 (electric drive), SB23 (her reserve) and SB24 (fire needs air) become SP13 to SP16 below. SB25 stays dropped [O]. SB26 (another
+mod's plant as it was left) is how SP1 already reads it: fuel and output are counted, inner state (a reactor's heat, its rods) is not
+touched. SB27 is not built: it waits for a source on chlorine (the hub says why), and the hydrogen and fire chains wait for her rooms.
+
+## Part D: air, water and food (SP5 to SP12)
+
+| Row | What | Figures | Built |
+| --- | --- | --- | --- |
+| SP5 | **The electrolyser** (SB28) | 0.84 kg of oxygen a person-day [S: NASA]; 7 kWh a kg [I: 4.97 kWh thermoneutral, at about 70%], so **245 W a person**; 36/32 kg of water a kg of oxygen. Hers serves 12 people at 2,940 W [A] | Submarines 0.2.0 |
+| SP6 | **The scrubber** (SB28) | 1.0 kg of carbon dioxide a person-day [S: NASA]; an amine bed at 1.1 kWh a kg [I], so **about 46 W a person**. Hers serves 12 at 550 W [A] | Submarines 0.2.0 |
+| SP7 | **The burner** (SB28) | Takes out hydrogen, carbon monoxide and the rest. Without one, the plant serves **a fifth fewer** people [A: card `sp-burner`]. 100 W [A] | Submarines 0.2.0 |
+| SP8 | **Chlorate candles** (SB29) | **6.5 person-hours of oxygen a kg** [S: Wikipedia, a secondary source; pure sodium chlorate would give 12.9 by stoichiometry, so a real candle's iron fuel and casing are counted]. Burnt only when the plant is short. A candle that meets oil is a fire [S: HMS Tireless, 2007]: written down for SB27, not built | Submarines 0.2.0 |
+| SP9 | **Lithium hydroxide** (SB29) | 44/47.9 kg of carbon dioxide a kg in theory, **0.8 of that in use** [A], so **about 17.6 person-hours a kg**; a canister holds 2 kg [A] | Submarines 0.2.0 |
+| SP10 | **The still** (SB30) | **15 Wh a litre** [I: vapour compression]; hers makes 400 litres a day at 250 W [A]. People drink and wash first, **25 litres a person-day** [A]; the electrolyser takes what is left | Submarines 0.2.0 |
+| SP11 | **Water without a still** | Taken as fed from outside, so it never runs out on land. Dubs Bad Hygiene and Water Tap tanks are not read yet (card `sp-water-limits`) | Framework 0.734.0 |
+| SP12 | **Days left, and what ends a patrol** (SB31) | `SealedAir.Read(map)` gives food, oxygen, carbon dioxide, fuel, charge and water in days, and the monitor names the one that ends first. Food comes from the census [C: `Census`] | Framework 0.734.0 |
+
+**Breathing sealed** (`SealedAir.Breathe(map, hours)`): each hour the plant serves who it can, candles and canisters cover the rest,
+and any person-hour still short raises the stale air the hull already gives (`Phobos_StaleAir`), at 0.3 an hour when nothing at all is
+made [A].
+
+## Part F's waiting rows (SP13 to SP18)
+
+| Row | Finding row | What | Built |
+| --- | --- | --- | --- |
+| SP13 | SF5 | **The reserve is her real batteries**: `DiveReserves.Register` lets a host read a hull's rooms; with a reading, the hull's capacity and reserve are hours of charge, not the endurance stat. **No host registers yet**: her rooms' host comes with her deck | Framework 0.734.0 (the hook) |
+| SP14 | SF5 | **Propulsion by the cube of speed** [I]: `BoatReserveRule.PropulsionWatts`, `HoursLeft` | Framework 0.734.0 (the rule; read once a host registers) |
+| SP15 | SF6 | **Shedding before flat**: ranks 1 comforts, 2 work, 3 speed above creep, with a tenth kept back as on land [C: `ChargeReserveRule`]; speed is capped at creep when rank 3 is out; at the floor she **rises to charge** unless told to stay down [O, 10 Nov 2026]. Her air plant is never shed: it is not a ranked load | Framework 0.734.0 |
+| SP16 | SB24 | **Fire needs air** [O]: `BoatReserveRule.PlantRuns`, and the **indiscretion ratio** [S] for the hours charging | Framework 0.734.0 (the rule; read once a host registers) |
+| SP17 | SF7 | **Rig for quiet**: a button on any hull with a depth ladder (our existing quiet-switch icon), saved. It holds her to creep speed, lowers her source level through the finding sums, and tells every host. On a map, `QuietOrders` switches off every machine of ours with a `quietRank` above 0, saying why on its inspect text | Framework 0.734.0 |
+| SP18 | SF24 | **The vehicle standard's line** VS22: a hull with a ladder and a battery reserve shows hours left, charge and the quiet order. Planned, with no hull named until a host registers | Framework 0.734.0 (the line) |
+
+## The two answered cards (SP19, SP20)
+
+| Row | Card and answer | What changed |
+| --- | --- | --- |
+| SP19 | `settle-indoor-air`: "Air holds now; fuel and charge settle once her sums can say how long a machine ran" [O] | A new settling line, **fuel and charge**: a resting place's nets run through SP1 for the hours it slept, fuel is taken from the tanks, charge shared back among the batteries, and rooms held by climate machines drift once their power failed. A room no machine holds keeps its air, as before. A message says when power ran out |
+| SP20 | `settle-hunger-kills`: "Count foraging too" [O] | When the stores are gone, people gather wild plants (not trees, not blighted, not in growing zones, ready now) and those with a gun hunt wild animals, a third of their working hours [A] and one hunt a day each [A]. Yields have no dice. Hunger then still stops short of death [A, kept]. A message says what the land gave |
+
+## What is built
+
+| Piece | Where |
+| --- | --- |
+| `PlantSumsRule`, `AirPlantRule`, `BoatReserveRule` (game-free, with tests) | `src/PhobosFramework/Rules/` |
+| `PlacePower` (a place's nets over hours), foraging in `SettleUp` | `src/PhobosFramework/Settling/` |
+| `CompPhobosAirPlant`, `SealedAir`, `QuietOrders`, the dev actions | `src/PhobosFramework/Machines/` |
+| `quietRank` on a machine Def | `BuildingMachineDefs.cs`, read by `CompPhobosMachine` |
+| `DiveReserves`, the quiet button, rising to charge, the speed cap | `src/PhobosFramework.Vehicles/` |
+| Her seven machines and two goods | `mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/AirPlant.xml` |
+
+**Dev actions** (D'thorga category): "Air plant: breathe this map sealed for a day" and "Air plant: rig this map for quiet, or lift it".
+
+## Settings
+
+**None added, removed or changed.** The fuel-and-charge line is part of the settling lines already listed, and follows the place's
+existing choice.
+
+## Saves and removal
+
+New saved state: the hull's quiet order (`PhobosDiveRiggedQuiet`). `QuietOrders` saves nothing: a rigged map comes back unrigged after a
+load [A]. Removing D'thorga Submarines removes her machines and goods as any mod's removal does; nothing else depends on them.
+
+## Other factions' boats
+
+Every rule is per hull and per net, and costs one sum at a rare tick. An enemy hull with a depth ladder may be rigged for quiet by its
+own AI once that exists (the finding record's rows on hunters); its reserve stays the endurance stat until a host reads its rooms,
+which none has. A hull the player captures keeps its quiet order.
+
+## Cost to run
+
+`SealedAir.Read` is cached at a rare tick per map; the monitor and days lines read the cache. A place's power is summed once, when it
+wakes. Machines check the quiet order where they already check their batteries.
+
+## Limits
+
+- Water is one figure; tanks of other mods are not read (card `sp-water-limits`).
+- A game generator burns at its rating whatever the load, as on land.
+- Crops in growing zones are not foraged (card `sp-forage-crops`).
+- Pictures are borrowed until her own are drawn: `assets/phobos-submarines/requests/air-plant-paid.json`, left for the owner to run.
+
+## The cards
+
+New cards in `config/decisions.json`, each with the agent's lean:
+
+- `sp-on-land`: her air plant on the build menu now, or only with her deck. **Lean: with her deck.**
+- `sp-burner`: no burner costs a fifth of the people served, a warning only, or nothing. **Lean: a fifth.**
+- `sp-water-limits`: read Dubs Bad Hygiene and Water Tap tanks, or keep one figure. **Lean: one figure until her rooms close.**
+- `sp-quiet-where`: the quiet order on the hull and the helm, or also a switchboard. **Lean: the hull and the helm.**
+- `sp-forage-crops`: foraging takes crops from growing zones too, or never. **Lean: never.**
+- `sp-candle-source`: candles and canisters from traders, from D'thorga Chemistry, or both. **Lean: both.**
+
+## Sources
+
+- NASA, the requirements list for a crew's oxygen (0.84 kg a person-day) and carbon dioxide (1.0 kg a person-day):
+  https://ntrs.nasa.gov/api/citations/20120015343/downloads/20120015343.pdf
+- NASA, Baseline Values and Assumptions Document (2022): https://ntrs.nasa.gov/api/citations/20210024855/downloads/BVAD_2.15.22-final.pdf
+- NASA, on air revitalisation: https://ntrs.nasa.gov/api/citations/20090006787/downloads/20090006787.pdf
+- Chemical oxygen generators and the HMS Tireless explosion (a secondary source): https://en.wikipedia.org/wiki/Chemical_oxygen_generator
+- On lithium hydroxide and submarine air: https://apps.dtic.mil/sti/tr/pdf/AD0272580.pdf

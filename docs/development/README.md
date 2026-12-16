@@ -36,6 +36,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Fault-read of the untested vehicle work](fault-read-2026-11-17.md) (17 Nov 2026): 36 faults in untested vehicle code. Fixed in Framework 0.120.5, untested.
 - [Fault-read of the Osprey's first batch](fault-read-2026-11-19.md) (19 Nov 2026): 30 faults in the Osprey, flight and armour work. Part fixed, untested.
 - [Fault-read of the untested work since 21 Nov](fault-read-2026-11-25.md) (25 Nov 2026): 51 faults in six areas. Fixed, untested.
+- [Fault-read of the work since 14 Dec](fault-read-2026-12-16.md) (16 Dec 2026): 95 faults in seven areas and the log. None fixed yet.
 - [Fault-read of D'thorga Farming](fault-read-2026-11-21.md) (21 Nov 2026): 66 faults in farming batches one and two. Fixed, untested; five left open.
 - [Mod consolidation](mod-consolidation.md) (7 Nov 2026): eleven mods into six, how identities and settings were kept. Done.
 
@@ -143,6 +144,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [The strategic submarine](strategic-submarine.md) (15 Dec 2026): a missile boat with rooms that close; hub, SB1-SB74. Open for building; SB2-SB4 built.
 - [Rooms that close](rooms-that-close.md) (15 Dec 2026): rooms held as a ledger off any map, RL1 to RL11. Steps 1, 2, 3 and 6 built: the Osprey's cabin closes.
 - [Her hull and her rooms](strategic-submarine-hull.md) (16 Dec 2026): the submarine's Part B, SH1-SH29. Measuring hull built (Submarines 0.1.0).
+- [Her plant, air, water and food](strategic-submarine-plant.md) (16 Dec 2026): the submarine's Parts C and D, SP1-SP20. Built (Framework 0.734.0); SB27 waits.
 - [Strategic submarine hand-off](strategic-submarine-handoff.md) (15 Dec 2026): starting rooms that close; steps 1 and 2 built, step 3 waits for CB0.
 - [Depth, being found and being hit](submarine-finding-and-depth.md) (15 Dec 2026): Part F: depth ladder, finding by sums. Built (0.729.0); the rest has cards.
 - [Signals and knowing where she is](submarine-signals.md) (15 Dec 2026): Part G: VLF, ELF, her fix; VL1 to VL20. Slices 1 to 3 built; the rest on cards.

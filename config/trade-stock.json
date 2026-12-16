@@ -2619,6 +2619,18 @@
         "PhobosTrader_RadioDealerShop"
       ],
       "note": "by its trade tag RadioGoods (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
+    "PhobosFramework_StoresTrunk": {
+      "nobody": "built at home against a hatch, and packed up only to move it: a part of the room behind the hatch, not a good of its own (agent's choice, 16 Dec 2026, Framework 0.733.0, for the owner to revise)"
+    },
+    "PhobosFramework_FuelFeeder": {
+      "nobody": "built at home against a hatch, and packed up only to move it: a part of the room behind the hatch, not a good of its own (agent's choice, 16 Dec 2026, Framework 0.733.0, for the owner to revise)"
+    },
+    "PhobosSubmarines_ChlorateCandle": {
+      "nobody": "her bad-day oxygen, made for her air plant before anyone sells it: who stocks it waits on the card sp-candle-source (agent's choice, 16 Dec 2026, Submarines 0.2.0, for the owner to revise)"
+    },
+    "PhobosSubmarines_LithiumHydroxideCanister": {
+      "nobody": "her bad-day carbon dioxide absorbent, made for her air plant before anyone sells it: who stocks it waits on the card sp-candle-source (agent's choice, 16 Dec 2026, Submarines 0.2.0, for the owner to revise)"
     }
   }
 }

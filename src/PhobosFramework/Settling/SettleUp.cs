@@ -20,6 +20,12 @@ public sealed class SettleReport
     public float eaten, feedEaten, grazed;
     public readonly List<Pawn> hungry = new();
     public int healed, aged, gatherables, plantsGrown, frostbitten, spoiled;
+    /// <summary>What the people gathered from wild plants and hunted, in nutrition, and how many plants and animals that took (card settle-hunger-kills).</summary>
+    public float foraged, hunted;
+    public int plantsGathered, animalsHunted;
+    /// <summary>The power nets run, those that failed, the fuel burnt, and the rooms that lost their air (card settle-indoor-air).</summary>
+    public int nets, netsFailed, roomsDrifted;
+    public float fuelBurnt;
 
     public bool Nothing => hours <= 0.0;
 }
@@ -136,7 +142,15 @@ public static class SettleUp
             }
         }
 
-        if ((lines & SettleLines.Spoil) != 0) report.spoiled = SpoilPlace(map, hours);
+        PowerReport? power = null;
+        if ((lines & SettleLines.FuelAndCharge) != 0)
+        {
+            power = PlacePower.Settle(map, hours);
+            report.nets = power.nets;
+            report.netsFailed = power.failed;
+            report.fuelBurnt = power.fuelBurnt;
+        }
+        if ((lines & SettleLines.Spoil) != 0) report.spoiled = SpoilPlace(map, hours, power, report);
         return report;
     }
 
@@ -215,8 +229,8 @@ public static class SettleUp
     }
 
     /// <summary>
-    /// Malnutrition stops short of what kills [A, card settle-hunger-kills]: their work did not happen either, so the hunt or the foraging that
-    /// might have fed them is not counted.
+    /// Malnutrition stops short of what kills [A, kept when the owner answered card settle-hunger-kills "Count foraging too": the answer added
+    /// foraging and did not choose death]. Foraging comes first (<see cref="Forage"/>); only what the land could not give is hunger.
     /// </summary>
     static double MalnutritionCap => HediffDefOf.Malnutrition.lethalSeverity > 0f ? HediffDefOf.Malnutrition.lethalSeverity - 0.01 : 0.99;
 
@@ -236,9 +250,91 @@ public static class SettleUp
         var eaters = people.Select(EaterOf).ToList();
         List<Thing> stores = Stores(map, Census.Kind.People);
         double pool = stores.Sum(static thing => (double)Census.Nutrition(thing));
-        StockDraw draw = SettleUpRule.DrawDown(pool, SettleUpRule.NutritionPerHour(eaters), report.hours);
+        double wantPerHour = SettleUpRule.NutritionPerHour(eaters);
+        StockDraw draw = SettleUpRule.DrawDown(pool, wantPerHour, report.hours);
         report.eaten = TakeFrom(stores, draw.Drawn);
-        for (int i = 0; i < people.Count; i++) Fed(people[i], eaters[i], draw.HoursMet, draw.HoursShort, report, fedHours);
+        double met = draw.HoursMet, shortHours = draw.HoursShort;
+        if (shortHours > 0.0)
+        {
+            double fed = Forage(map, people, wantPerHour, shortHours, report);
+            met += fed;
+            shortHours -= fed;
+        }
+        for (int i = 0; i < people.Count; i++) Fed(people[i], eaters[i], met, shortHours, report, fedHours);
+    }
+
+    // ---- Foraging (the owner's answer to card settle-hunger-kills, "Count foraging too") ----
+
+    /// <summary>
+    /// Once the stores are gone, people live off the land: wild plants outside growing zones that people may eat, gathered at their plant work
+    /// speed [C: <c>StatDefOf.PlantWorkSpeed</c>, each plant's harvest work and its yield, by the gatherer's harvest yield], and wild animals,
+    /// one a day for each person with a ranged weapon who may do violence [A]. The land gives up what was taken: plants gathered as the game
+    /// gathers them, animals gone. The hours of full feeding it gave; the rest stay short.
+    /// </summary>
+    static double Forage(Map map, List<Pawn> people, double wantPerHour, double hoursShort, SettleReport report)
+    {
+        var foragers = people.Where(static pawn => !pawn.Downed && !pawn.WorkTagIsDisabled(WorkTags.PlantWork)).ToList();
+        var hunters = people.Where(static pawn => !pawn.Downed && !pawn.WorkTagIsDisabled(WorkTags.Violent)
+            && pawn.equipment?.Primary?.def.IsRangedWeapon == true).ToList();
+        if (foragers.Count == 0 && hunters.Count == 0) return 0.0;
+
+        double gathererYield = foragers.Count == 0 ? 0.0 : foragers.Average(static pawn => (double)pawn.GetStatValue(StatDefOf.PlantHarvestYield));
+        var plants = new List<(Plant plant, double nutrition)>();
+        double plantPool = 0.0, plantWork = 0.0;
+        if (foragers.Count > 0)
+            foreach (Thing thing in map.listerThings.ThingsInGroup(ThingRequestGroup.Plant))
+            {
+                if (thing is not Plant plant || !plant.Spawned || plant.def.plant.IsTree || plant.Blighted || !plant.HarvestableNow) continue;
+                if (plant.def.plant.harvestedThingDef is not { ingestible: { HumanEdible: true } food } yielded || food.preferability <= FoodPreferability.DesperateOnly) continue;
+                if (map.zoneManager.ZoneAt(plant.Position) is Zone_Growing) continue;
+                double each = SettleUpRule.PlantYield(plant.def.plant.harvestYield, plant.def.plant.harvestMinGrowth, plant.Growth,
+                    plant.HitPoints / (double)System.Math.Max(1, plant.MaxHitPoints), gathererYield) * yielded.GetStatValueAbstract(StatDefOf.Nutrition);
+                if (each <= 0.0) continue;
+                plants.Add((plant, each));
+                plantPool += each;
+                plantWork += System.Math.Max(1f, plant.def.plant.harvestWork);
+            }
+        var animals = new List<(Pawn animal, double nutrition)>();
+        double animalPool = 0.0;
+        if (hunters.Count > 0)
+            foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
+            {
+                if (pawn.Faction != null || pawn.Dead || !pawn.RaceProps.Animal || pawn.InAggroMentalState || pawn.RaceProps.meatDef == null) continue;
+                double meat = pawn.GetStatValue(StatDefOf.MeatAmount) * pawn.RaceProps.meatDef.GetStatValueAbstract(StatDefOf.Nutrition);
+                if (meat <= 0.0) continue;
+                animals.Add((pawn, meat));
+                animalPool += meat;
+            }
+        double perWork = plantWork <= 0.0 ? 0.0 : plantPool / plantWork;
+        double gatherPerHour = foragers.Sum(pawn => SettleUpRule.ForageNutritionPerHour(pawn.GetStatValue(StatDefOf.PlantWorkSpeed), perWork));
+        double huntPerHour = animals.Count == 0 ? 0.0 : SettleUpRule.HuntNutritionPerHour(hunters.Count, animalPool / animals.Count);
+        if (plantPool <= 0.0) gatherPerHour = 0.0;
+        (StockDraw draw, double fed) = SettleUpRule.Forage(plantPool + animalPool, gatherPerHour + huntPerHour, wantPerHour, hoursShort);
+        if (draw.Drawn <= 0.0) return 0.0;
+
+        // What was taken, shared between the plants and the hunt by what each could give an hour [A].
+        double fromPlants = draw.Drawn * (gatherPerHour + huntPerHour <= 0.0 ? 0.0 : gatherPerHour / (gatherPerHour + huntPerHour));
+        double fromHunt = draw.Drawn - fromPlants;
+        Pawn gatherer = foragers.Count > 0 ? foragers[0] : hunters[0];
+        double taken = 0.0;
+        foreach ((Plant plant, double nutrition) in plants)
+        {
+            if (taken + nutrition / 2.0 > fromPlants) break;
+            taken += nutrition;
+            report.plantsGathered++;
+            plant.PlantCollected(gatherer, PlantDestructionMode.Smash);
+        }
+        report.foraged = (float)taken;
+        taken = 0.0;
+        foreach ((Pawn animal, double nutrition) in animals.OrderBy(static entry => entry.nutrition))
+        {
+            if (taken + nutrition / 2.0 > fromHunt) break;
+            taken += nutrition;
+            report.animalsHunted++;
+            animal.Destroy(DestroyMode.Vanish);
+        }
+        report.hunted = (float)taken;
+        return fed;
     }
 
     /// <summary>
@@ -352,13 +448,26 @@ public static class SettleUp
     // ---- Spoiling ----
 
     /// <summary>
-    /// Food spoils by the hours away: under open sky or in a room open to the weather, by the tile's hours; indoors, at the room's air as it is
-    /// now, which its machines held while it rested (their fuel and charge wait with the rest, a stated limit) [A]. The number aged.
+    /// Food spoils by the hours away: under open sky or in a room open to the weather, by the tile's hours; indoors, at the air its climate
+    /// machines held while their nets had power, drifting to each hour's weather while they had none (card settle-indoor-air: fuel and charge
+    /// now settle, <see cref="PlacePower"/>), and a room so drifted wakes at the air it drifted to. A room no climate machine holds keeps its
+    /// air, as before [A]. The number aged.
     /// </summary>
-    static int SpoilPlace(Map map, List<SpellHour> hours)
+    static int SpoilPlace(Map map, List<SpellHour> hours, PowerReport? power, SettleReport report)
     {
         int outdoors = (int)Math.Round(SettleUpRule.RotHours(hours) * ElapsedRule.TicksPerHour);
         double total = hours.Sum(static hour => hour.Weight);
+        var byRoom = new Dictionary<Room, int>();
+        if (power != null)
+            foreach ((Room room, List<bool> powered) in power.rooms)
+            {
+                float held = room.Temperature;
+                (double rot, double end) = PlantSumsRule.RoomSpell(held, powered, hours, RoomSpoilRule.DefaultDriftHours);
+                byRoom[room] = (int)Math.Round(rot * ElapsedRule.TicksPerHour);
+                if (Math.Abs(end - held) < 0.5) continue;
+                room.Temperature = (float)end;
+                report.roomsDrifted++;
+            }
         int spoiled = 0;
         foreach (Thing thing in map.listerThings.AllThings.ToList())
         {
@@ -366,6 +475,7 @@ public static class SettleUp
             Room? room = thing.GetRoom();
             int ticks = room == null || room.UsesOutdoorTemperature
                 ? outdoors
+                : byRoom.TryGetValue(room, out int heldTicks) ? heldTicks
                 : (int)Math.Round(total * RoomSpoilRule.RotRate(room.Temperature) * ElapsedRule.TicksPerHour);
             if (ticks <= 0) continue;
             rot.RotProgress += ticks;
@@ -378,5 +488,7 @@ public static class SettleUp
     public static string Describe(SettleReport report) =>
         $"{report.hours:0.#} h: {report.people} people ate {report.eaten:0.##}, {report.animals} animals grazed {report.grazed:0.##} and ate {report.feedEaten:0.##} "
         + $"of feed, {report.hungry.Count} went hungry; {report.healed} healed, {report.aged} aged, {report.gatherables} filled; {report.plantsGrown} plants grew, "
-        + $"{report.frostbitten} met frost; {report.spoiled} things spoiled";
+        + $"{report.frostbitten} met frost; {report.spoiled} things spoiled; foraged {report.foraged:0.##} from {report.plantsGathered} plants and hunted "
+        + $"{report.hunted:0.##} from {report.animalsHunted} animals; {report.nets} nets ran ({report.netsFailed} failed), {report.fuelBurnt:0.#} fuel burnt, "
+        + $"{report.roomsDrifted} rooms drifted";
 }

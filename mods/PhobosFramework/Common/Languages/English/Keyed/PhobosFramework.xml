@@ -268,6 +268,8 @@
   <PhobosFramework_MachineTroubleStage>{READING}: {STAGE}.</PhobosFramework_MachineTroubleStage>
   <PhobosFramework_MachineShedLine>Off to keep the batteries from running flat. It comes back on by itself once they charge again.</PhobosFramework_MachineShedLine>
   <PhobosFramework_MachineShedMessage>{MACHINE} switched itself off to keep the batteries from running flat.</PhobosFramework_MachineShedMessage>
+  <PhobosFramework_MachineQuietLine>Off while rigged for quiet. It comes back on when the order is lifted.</PhobosFramework_MachineQuietLine>
+  <PhobosFramework_MachineQuietMessage>{MACHINE} switched itself off: rigged for quiet.</PhobosFramework_MachineQuietMessage>
   <PhobosFramework_MachineKeepOn>Keep on when batteries are low</PhobosFramework_MachineKeepOn>
   <PhobosFramework_MachineKeepOnDesc>Keeps this machine running however low the batteries on its power line fall. Off, it switches itself off as the batteries run low, so they are never flattened by surprise, and comes back on once they charge again.</PhobosFramework_MachineKeepOnDesc>
   <!-- A machine's readings, a vehicle's or a building's (moved here from the vehicles' words, Framework 0.629.0). -->

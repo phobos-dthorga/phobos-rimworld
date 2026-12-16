@@ -8,7 +8,7 @@ namespace Phobos.Framework.Rules.Tests;
 public class WalkInRuleTests
 {
     // The generator hall's inside, as its Def writes it (6 by 4: two engine flank points, the alternator's end, the switch panel).
-    static readonly string[] Hall = { "WW.W.W", "......", "......", "E....." };
+    static readonly string[] Hall = { "WW.W.W", "......", "......", "ER...." };
 
     [Fact]
     public void AWorkPointReadsAsOne()

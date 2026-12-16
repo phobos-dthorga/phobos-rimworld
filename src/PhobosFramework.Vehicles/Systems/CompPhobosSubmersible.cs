@@ -131,6 +131,10 @@ public class CompPhobosSubmersible : VehicleComp
     bool lostTold;
     bool settled;
     float speedShare = 1f;
+    /// <summary>The order to rig for quiet (SF7, Framework 0.734.0): saved, as an order is.</summary>
+    bool riggedQuiet;
+    /// <summary>How many ranks her batteries' shedding has out (SF6), from the last reading: worked out again at each look, not saved.</summary>
+    int shedDepth;
     /// <summary>A loud moment for the next look of the sums (SF16): until this tick, at this level. Not saved: it lasts at most an hour.</summary>
     int loudUntilTick;
     double loudDb = double.NegativeInfinity;
@@ -250,8 +254,35 @@ public class CompPhobosSubmersible : VehicleComp
     public bool HasBottomingGear => Vehicle.GetStatValue(SubmersibleDefOf.Phobos_DiveBottoming) > 0f;
     /// <summary>Whether it has been ordered to stay and nobody aboard can change that. A later piece of equipment could raise it; nothing aboard can.</summary>
     public bool Lost => DiveRule.Lost(Down ? DivePhase.Submerged : DivePhase.Surfaced, Vehicle.HasEnoughOperators, HeldDown);
-    public float Capacity => Vehicle.GetStatValue(SubmersibleDefOf.Phobos_DiveEndurance);
-    public float Reserve => reserve < 0f ? Capacity : reserve;
+    /// <summary>Her reserve from real batteries, where a host gives one (SF5): null for a hull that keeps the endurance stat, as every hull did before.</summary>
+    public DiveReserveReading? Batteries => DiveReserves.Read(Vehicle);
+
+    /// <summary>Hours of reserve when full: the endurance stat, or for a hull on real batteries what its charge would give at today's draw, full.</summary>
+    public float Capacity => Batteries is { } b ? (float)System.Math.Min(MaxShownHours, b.HoursLeft / System.Math.Max(0.01, b.ChargeShare)) : Vehicle.GetStatValue(SubmersibleDefOf.Phobos_DiveEndurance);
+
+    /// <summary>Hours of reserve left: the reserve's own sum, or for a hull on real batteries its charge over its draw (SF5).</summary>
+    public float Reserve => Batteries is { } b ? (float)System.Math.Min(MaxShownHours, b.HoursLeft) : reserve < 0f ? Capacity : reserve;
+
+    /// <summary>The most hours a reserve on real batteries shows: past this it is as good as unending [A].</summary>
+    const double MaxShownHours = 9999;
+
+    /// <summary>Whether it is rigged for quiet.</summary>
+    public bool RiggedQuiet => riggedQuiet;
+
+    /// <summary>Rigs it for quiet, or lifts the order (SF7), and says so: her machines with a quiet rank go off (on her rooms, through their host), her
+    /// speed is held at creep, and the sums hear her quieter.</summary>
+    public void SetRiggedQuiet(bool on)
+    {
+        if (SurfaceRefusal() is { } refused)
+        {
+            Tell(refused, MessageTypeDefOf.RejectInput);
+            return;
+        }
+        riggedQuiet = on;
+        DiveReserves.Quiet(Vehicle, on);
+        if (on && Seen.Wants("submersible.rigged-quiet", Vehicle)) Seen.Note("submersible.rigged-quiet", Vehicle, Vehicle.def.defName);
+        Tell((on ? "PhobosSubmersible_ToldQuiet" : "PhobosSubmersible_ToldQuietLifted").Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.SilentInput);
+    }
     float Control => Vehicle.GetStatValue(SubmersibleDefOf.Phobos_DiveControl);
     VehicleCaravan? Caravan => Vehicle.GetVehicleCaravan();
     bool Moving => VehicleMotion.Moving(Vehicle);
@@ -385,6 +416,9 @@ public class CompPhobosSubmersible : VehicleComp
     string? MustComeUp()
     {
         if (DiveRule.EmptyForcesUp(Reserve, stayDown)) return "PhobosSubmersible_UpEmpty".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        // On real batteries she rises to charge at the floor, before she is flat (SF6), unless told to stay down.
+        if (Batteries is { } b && BoatReserveRule.MustRiseToCharge(b.ChargeShare, b.Charging, stayDown))
+            return "PhobosSubmersible_UpToCharge".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
         // Nobody left to work the boat: the tanks blow by themselves, unless its orders were to stay down. Then it is lost with all hands, which is the player's decision to make.
         if (DiveRule.CrewLossForcesUp(Vehicle.HasEnoughOperators, stayDown)) return "PhobosSubmersible_UpCrew".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
         if (Control < Props.controlFloor) return "PhobosSubmersible_UpPart".Translate(Vehicle.LabelShort.Named("VEHICLE"), WeakestPartLabel.Named("PART")).Resolve();
@@ -600,8 +634,11 @@ public class CompPhobosSubmersible : VehicleComp
         DivePhase burning = ReservePhase;
         reserve = DiveRule.ReserveAfter(before, Capacity, hours, burning, Moving, Props.moveBurnFactor, Props.rechargeFactor, settled ? Props.settledBurnFactor : 1f);
         bool held = HeldDown;
-        if (DiveRule.BreathingStaleAir(burning, before, held)) BreatheStaleAir(hours);
-        else if (before > 0f && DiveRule.BreathingStaleAir(burning, reserve, held)) Tell("PhobosSubmersible_EmptyStayingDown".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.ThreatSmall);
+        if (Batteries is { } batteries) shedDepth = BoatReserveRule.Depth(batteries.ChargeShare, batteries.Charging, shedDepth);
+        // On real batteries, her air is her air plant's, breathed by her rooms' host; the hull's own stale air is for hulls without (SF5).
+        bool ownAir = Batteries == null;
+        if (ownAir && DiveRule.BreathingStaleAir(burning, before, held)) BreatheStaleAir(hours);
+        else if (ownAir && before > 0f && DiveRule.BreathingStaleAir(burning, reserve, held)) Tell("PhobosSubmersible_EmptyStayingDown".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.ThreatSmall);
         if (MovingRungs && now - phaseStartTick >= TicksToMove) Arrive();
         if (Down && MustComeUp() is { } because)
         {
@@ -723,6 +760,7 @@ public class CompPhobosSubmersible : VehicleComp
         Scribe_Values.Look(ref lostTold, "PhobosDiveLostTold");
         Scribe_Values.Look(ref settled, "PhobosDiveSettled");
         Scribe_Values.Look(ref speedShare, "PhobosDiveSpeedShare", 1f);
+        Scribe_Values.Look(ref riggedQuiet, "PhobosDiveRiggedQuiet");
         Scribe_Values.Look(ref rung, "PhobosDiveRung", UnsetRung);
         Scribe_Values.Look(ref targetRung, "PhobosDiveRungTarget", UnsetRung);
         if (Scribe.mode == LoadSaveMode.PostLoadInit) ReadRungs();
@@ -781,10 +819,10 @@ public class CompPhobosSubmersible : VehicleComp
     public double DepthNow => DepthOf(System.Math.Min(rung, targetRung));
 
     /// <summary>How loud it is now, in dB (SF8): its figure at best speed, at its speed now, less when settled on the bottom.</summary>
-    public double SourceLevelNow => FindingRule.SourceLevel(Props.sourceLevelDb, UnderWay ? SpeedShare : 0f, riggedQuiet: false, settled, LoudNow, SeaFinding.Figures);
+    public double SourceLevelNow => FindingRule.SourceLevel(Props.sourceLevelDb, UnderWay ? SpeedShare : 0f, riggedQuiet, settled, LoudNow, SeaFinding.Figures);
 
     /// <summary>How loud it would be under way at this share of its best speed, in dB, with no loud moment: what the speed slider shows.</summary>
-    double SourceLevelAt(float share) => FindingRule.SourceLevel(Props.sourceLevelDb, share, riggedQuiet: false, settled, double.NegativeInfinity, SeaFinding.Figures);
+    double SourceLevelAt(float share) => FindingRule.SourceLevel(Props.sourceLevelDb, share, riggedQuiet, settled, double.NegativeInfinity, SeaFinding.Figures);
 
     /// <summary>The loud moment it still makes, in dB, or none.</summary>
     double LoudNow => Find.TickManager.TicksGame < loudUntilTick ? loudDb : double.NegativeInfinity;
@@ -825,7 +863,10 @@ public class CompPhobosSubmersible : VehicleComp
     public bool HasSpeedOrder => Ladder != null;
 
     /// <summary>The share of its best speed it runs at, on the map and on the world map alike (the owner's answer to sf-speed-hold): its speed order's, or all of it.</summary>
-    public float SpeedShare => HasSpeedOrder ? DiveRule.SpeedShare(speedShare, Props.slowestSpeedShare) : 1f;
+    public float SpeedShare => HasSpeedOrder ? System.Math.Min(DiveRule.SpeedShare(speedShare, Props.slowestSpeedShare), SpeedCap) : 1f;
+
+    /// <summary>The most of her best speed she may run at now (SF6, SF7): creep while rigged for quiet or with speed shed for charge, else all of it.</summary>
+    public float SpeedCap => (float)BoatReserveRule.SpeedCap(shedDepth, riggedQuiet, SlowestSpeedShare);
 
     /// <summary>The slowest share its speed order may ask for.</summary>
     public float SlowestSpeedShare => DiveRule.SpeedShare(Props.slowestSpeedShare, Props.slowestSpeedShare);
@@ -879,6 +920,7 @@ public class CompPhobosSubmersible : VehicleComp
             else TryDive();
         });
         yield return Submersibles.StayDownGizmo(stayDown, SurfaceRefusal(), () => SetStayDown(!stayDown));
+        yield return Submersibles.QuietGizmo(riggedQuiet, SurfaceRefusal(), () => SetRiggedQuiet(!riggedQuiet));
         if (HasBottomingGear && Vehicle.Spawned) yield return Submersibles.SettleGizmo(settled, settled ? null : SettleRefusal(), ToggleSettled);
     }
 }

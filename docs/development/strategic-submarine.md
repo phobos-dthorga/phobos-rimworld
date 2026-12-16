@@ -5,7 +5,11 @@ Typhoon-like submarine mod as feature-complete as soon as possible"): later slic
 open questions still become cards in `config/decisions.json`. **SB2 to SB4 are built as one game-free service** (Framework 0.728.0,
 `src/PhobosFramework/Settling/` and `Rules/SettleUpRule.cs`, shared with [places that sleep](places-that-sleep.md#what-slice-2-built)): the
 census by effect (food, feed and animals added to RL4's), the hourly sums' frame, and settling up with its settled and waiting list.
-Her own plant sums (power, air, watches) and her hull wait for her mod. On 15 Dec 2026: the first slice, rooms that close, is being built in D'thorga Framework's core: its game-free rules and the
+**Parts C and D are built** (Framework 0.734.0, D'thorga Submarines 0.2.0; [her plant, air, water and food](strategic-submarine-plant.md),
+SP1 to SP20): a net's sums over hours across rooms, her air plant (electrolyser, scrubber, burner, still, candles, lithium hydroxide) and
+days left by whatever runs out first, with Part F's reserve from real batteries, shedding and rig for quiet; her machines stand on no
+build menu until her deck, and SB27 (what a plant can do to her) is not built. **SB20's trunk and hatch are built** (Framework 0.733.0,
+[rooms that close](rooms-that-close.md) as built); the watch bill and the bus wait on cards `br-watch-bill` and `br-bus`. On 15 Dec 2026: the first slice, rooms that close, is being built in D'thorga Framework's core: its game-free rules and the
 ledger service are built (Framework 0.706.0; [rooms that close](rooms-that-close.md), RL1 to RL11), and
 the Osprey's cabin is its first host since Framework 0.713.0 (step 3: Close cabin and Open cabin), built without waiting for the
 recording (CB0) by the owner's word.
@@ -470,7 +474,7 @@ The owner expected "downstream effects onto the rest of our Rimworld mods and ho
 | **Diplomacy** | Gains treaties that are checked by what satellites see, and knowledge that each faction holds with a date |
 | **The rules** | The line "submarines get no walkable interior" now has one exception, in design (`src/PhobosFramework.Vehicles/AGENTS.md`). If rooms that close prove themselves, "every interior is designed closed first" is a rule to propose |
 | **How records are kept** | A hub with a map of what waits on what, and a record for each part, for any design that crosses this many mods |
-| **The kit** | A round-trip check and a replay for any game whose places can be put to sleep |
+| **The kit** | A round-trip check and a replay for any game whose places can be put to sleep. **Built** (phobos-modkit 1.274.0, 16 Dec 2026): `place-trips` compares a place's print before and after, judges a run of many trips, and follows places through a series of saves (`query-save.py places --history`, the RimWorld part as data in `config/place-trips.json`); `game-runs` kinds may list `trips`, for SB6 |
 
 ## Other factions' boats, by the vehicle rule
 

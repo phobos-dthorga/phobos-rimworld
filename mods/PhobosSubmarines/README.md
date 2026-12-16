@@ -5,16 +5,18 @@ missile tubes ahead of the sail. She lies at a berth, modest outside and large i
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.1.0, built 16 December 2026 for House D'thorga.
+Version 0.2.0, built 16 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **There is no boat to build yet.** This version holds only a plain measuring hull, 9 by 45 cells, that is on no build menu. It
-  is there to measure what a hull of her size costs on a map before her pictures are made.
+- **There is no boat to build yet.** This version holds a plain measuring hull, 9 by 45 cells, and her air plant's machines, all on
+  no build menu. The hull is there to measure what a hull of her size costs on a map before her pictures are made; the air plant
+  waits for her deck.
 - **Needs Harmony, D'thorga Framework, Vehicle Framework, D'thorga Vehicles and D'thorga Signals and Society**, all loaded before
   it. **RimWorld 1.7 only.**
 - **She needs a coast.** A colony far from the sea will get her land pieces later, but never the boat.
-- **The measuring hull wears the Seabed Crawler's picture, stretched.** Her own picture comes before she is built.
+- **The measuring hull wears the Seabed Crawler's picture, stretched**, and her air plant wears D'thorga Framework's machine
+  pictures. Their own pictures come before she is built.
 - **Safe to add to a running colony**: nothing exists until it is spawned.
 - **Removing it** takes the measuring hull with it, and anyone aboard is put ashore by Vehicle Framework as with any vehicle that
   goes. Every mod's steps are in [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
@@ -25,11 +27,16 @@ Version 0.1.0, built 16 December 2026 for House D'thorga.
 | Thing | What it is | Where to find it |
 | --- | --- | --- |
 | **Measuring hull, 9 by 45** | A plain submarine hull of her size, with a helmsman's place and room for eight crew, that sails and dives as the X-1 test hull does | Development mode only: the dev action **Vehicle systems: spawn a submersible** |
+| **Electrolyser** and **scrubber** | Make oxygen from water, and take carbon dioxide out of the air, for 12 people each, on power | Development mode only: the spawner |
+| **Air burner**, **still** | Burns off what else gathers in sealed air (without one the plant serves a fifth fewer); makes fresh water from the sea | Development mode only: the spawner |
+| **Candle furnace** and **canister bed**, with **chlorate candles** and **lithium hydroxide canisters** | Air for a bad day, with no power: used only when the plant falls short | Development mode only: the spawner |
+| **Air monitor** | Says how many days of food, oxygen, carbon dioxide, fuel, charge and water are left, and which runs out first | Development mode only: the spawner |
 
 How she is planned, and what comes next, is in the design records:
-[the strategic submarine](../../docs/development/strategic-submarine.md) and [her hull](../../docs/development/strategic-submarine-hull.md).
+[the strategic submarine](../../docs/development/strategic-submarine.md), [her hull](../../docs/development/strategic-submarine-hull.md)
+and [her plant, air, water and food](../../docs/development/strategic-submarine-plant.md).
 
 ## Credits
 
 Code and Defs by Phobos A. D'thorga (House D'thorga), MIT; art and sound CC BY 4.0 (the repository's
-[LICENSE](../../LICENSE)). The measuring hull borrows D'thorga Vehicles' Seabed Crawler picture.
+[LICENSE](../../LICENSE)). The measuring hull borrows D'thorga Vehicles' Seabed Crawler picture, and the air plant D'thorga Framework's machine pictures.

@@ -103,12 +103,14 @@
       </li>
       <!-- Its inside (Framework 0.723.0, WR16): the hall's own 6 by 4, its engine's flank at two points, the alternator's end and the switch panel along the
            far wall, the hatch in a near corner. Four work points: four at work on a large repair at once. -->
+      <!-- Goods go in through its hatch onto its stores rack, R (Framework 0.733.0; rooms-that-close.md, RL12). -->
+      <li Class="Phobos.Framework.Bridges.CompProperties_PhobosHatch" />
       <li Class="Phobos.Framework.Insides.CompProperties_PhobosWalkIn">
         <rows>
           <li>WW.W.W</li>
           <li>......</li>
           <li>......</li>
-          <li>E.....</li>
+          <li>ER....</li>
         </rows>
         <workPoints>
           <li>PhobosFramework_HallEngineFlank</li>
@@ -186,6 +188,8 @@
       </li>
       <!-- Its inside (Framework 0.723.0, WR16): 9 by 6, the two engines' flanks and their alternators' ends along the far wall, the switchboard in the walkway
            between them. Seven work points, but many hands gives a hall this size four at once. -->
+      <!-- Goods go in through its hatch onto its stores rack, R (Framework 0.733.0; rooms-that-close.md, RL12). -->
+      <li Class="Phobos.Framework.Bridges.CompProperties_PhobosHatch" />
       <li Class="Phobos.Framework.Insides.CompProperties_PhobosWalkIn">
         <rows>
           <li>WW.W.WW.W</li>
@@ -193,7 +197,7 @@
           <li>.........</li>
           <li>....W....</li>
           <li>.........</li>
-          <li>E........</li>
+          <li>ER.......</li>
         </rows>
         <workPoints>
           <li>PhobosFramework_HallEngineFlank</li>

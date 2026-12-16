@@ -21,7 +21,9 @@ namespace Phobos.Framework.Runs;
 /// (<see cref="KitPictures"/>, which still answers its own argument as well); and <c>screens</c> (GR3), which loads the save its
 /// request names and saves a picture of each screen on its list (<see cref="RunScreens"/>; the request is FOLDER/request.txt,
 /// <see cref="GameRunRule.ReadRequest"/>), writing FOLDER/screens.json with what was taken and what was passed over; and <c>colony</c>
-/// (gate review item 4), which starts a new colony, runs it, saves it and loads it again (<see cref="RunColony"/>). The tools (phobos-modkit's <c>game-runs</c>) start the
+/// (gate review item 4), which starts a new colony, runs it, saves it and loads it again (<see cref="RunColony"/>); and <c>round-trip</c>
+/// (rooms that close, step 5), which loads the request's save and makes its trip lines' round trips (<see cref="RunTrips"/>), writing
+/// FOLDER/trips.jsonl, and screens.json to say whether the save loaded. The tools (phobos-modkit's <c>game-runs</c>) start the
 /// game with a data folder of its own, so a run never writes the player's saves, settings or mod list.
 /// </remarks>
 [StaticConstructorOnStartup]
@@ -87,6 +89,15 @@ public static class GameRuns
                 var passed = new List<(string key, string why)>();
                 if (loaded) yield return RunScreens.Take(request.Screens, folder, taken, passed);
                 WriteScreens(folder, request.Save, loaded, taken, passed);
+                break;
+            case "round-trip":
+                RunRequest trips = GameRunRule.ReadRequest(File.Exists(Path.Combine(folder, RequestFile))
+                    ? File.ReadAllLines(Path.Combine(folder, RequestFile)) : new string[0]);
+                bool opened = false;
+                if (trips.Save.Length > 0) yield return RunScreens.LoadSave(trips.Save, ok => opened = ok);
+                found["loadedSave"] = opened ? "true" : "false";
+                if (opened) yield return RunTrips.Take(trips.Trips, folder);
+                WriteScreens(folder, trips.Save, opened, new List<string>(), new List<(string key, string why)>());
                 break;
             default:
                 Logger.Error("No run of kind \"" + kind + "\" is known; the game closes without doing one.");

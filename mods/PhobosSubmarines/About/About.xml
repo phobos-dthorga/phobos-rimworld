@@ -4,7 +4,7 @@
   <name>D'thorga Submarines</name>
   <author>Phobos A. D'thorga</author>
   <url>https://github.com/phobos-dthorga/phobos-rimworld</url>
-  <modVersion>0.1.0</modVersion>
+  <modVersion>0.2.0</modVersion>
   <description>A great submarine of your own, in the making: a strategic missile boat inspired by the Typhoon, with two hulls side by side and her missile tubes ahead of the sail. She lies at a berth, modest outside and large inside, and her decks are yours to fit out.
 
 This first version holds no boat yet. It has a plain measuring hull, 9 by 45 cells, that players never build: it is there to measure what a hull of her size costs on a map before her pictures are made.

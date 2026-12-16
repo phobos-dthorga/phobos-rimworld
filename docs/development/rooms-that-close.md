@@ -3,7 +3,8 @@
 **Status (15 Dec 2026):** steps 1 and 2 of [the hand-off](strategic-submarine-handoff.md#the-steps-a-the-agents-proposal-for-you-and-the-owner-to-revise)
 built in D'thorga Framework 0.706.0 (the game-free rules with their tests, and the ledger service in the core), the first slice of
 [the strategic submarine](strategic-submarine.md#part-a-closed-first-sb1-to-sb8-and-sb74), with the owner's go of 15 Dec 2026
-("continue with the start of the implementation"); see [as built](#as-built).
+("continue with the start of the implementation"); see [as built](#as-built). **Step 5 is ready to run** (Framework 0.732.0 and
+phobos-modkit 1.274.0, 16 Dec 2026): `python scripts/game-runs.py take --kind round-trip --apply`, on the owner's yes.
 **Step 3 is built (Framework 0.713.0): the Osprey's cabin is the first host**, with **Close cabin** and **Open
 cabin** on the Osprey, built with the owner's go without the recording (card `rooms-step3-without-cb0`, 15 Dec 2026: "Build it now";
 [as built](#as-built)), so **a player can now close a room**; the recording (row CB0 of [outstanding work](outstanding-work.md)) still
@@ -12,7 +13,11 @@ phobos-modkit 1.264.0): `query-save.py checks` reads every ledger, and finds non
 built** (Framework 0.711.0, [below](#step-4s-rule-food-spoils-by-the-hours-closed-15-dec-2026)), its two figures kept by the owner's
 card ("As built"); its settling at opening comes with step 3. What step 3 must do about the map beneath an open room and who counts
 as aboard is [read and written down](#read-before-step-3-15-dec-2026), with the owner's answer: **no map beneath, with guards**.
-**Goods reach a room four ways** (RL12 to RL15, the owner's choice of all four, 15 Dec 2026), the hatch first.
+**Goods reach a room four ways** (RL12 to RL15, the owner's choice of all four, 15 Dec 2026), the hatch first. **Three are built
+(Framework 0.733.0, 16 Dec 2026), proved on the generator hall's walk-in inside** ([as built: the bridges](#as-built-the-bridges)):
+loading through the hatch (RL12, into a closed room's ledger too), a stores trunk (RL13) and a fuel feeder (RL15). **RL14, pipes
+through the bulkhead, is read and waits on card `br-pipe-joint`**: no room has pipe networks of its own yet. With them, the hub's
+SB20 trunk is built, and its watch bill and bus wait on cards `br-watch-bill` and `br-bus`.
 **The census at closing (RL4) and settling up are one shared service since Framework 0.728.0** (`src/PhobosFramework/Settling/`, with
 [places that sleep](places-that-sleep.md#what-slice-2-built)): the ledger's census now counts food, feed and animals by effect too, and
 the cabin's food spoils through it. A closed room settles its food's spoiling only (`SettleLines.Room`): its held people still wait,
@@ -55,14 +60,14 @@ else notices.
 | RL5 | **What makes closing wait** (WB35) [O for the list's first five, A for the rest] | A fire, a fight (a hostile who can still fight), a mental break, an operation under way, a birth, and a thing that may not be lifted (RL2). The first reason found is shown. **Abandoning waits for nothing** [O: WB35] | **Lets** the player see why. **Stops** closing pulling a patient off the table. **Noticed by** the order's button, greyed with its reason (step 3) | None |
 | RL6 | **The plan key** [A] | A room laid out from a plan (the cabin's rows) keeps a short key of the plan it was closed under. **Opened under the same plan, the map is made bare and everything is set down from the ledger**, the plan's own fixtures among them, so their state (a bed's owner, a door's hold-open) comes back too. **Under a changed plan** (a fitting added since), the plan is laid out afresh and only the free things and the people are set down; the old plan's own fixtures are not set down, since the new plan makes its own | **Lets** a fitting change the room without a lost thing. **Stops** two copies of a fixture. **Noticed by** the player, once fittings change rooms | Low: a free building in the way of a new fixture is set down nearby, packed if it can be, else held and named (RL7) |
 | RL7 | **Nothing is ever in neither place** (WB35) [O] | Written and checked before the map goes: every id lifted must be held, and nothing that should have been lifted may still stand on the map. On opening, **a building that no longer fits is packed (minified) and set down nearby if it can be; if not, it stays held and is named in a message**, never destroyed | **Lets** the owner trust closing. **Stops** the game reporting colonists lost with a map. **Noticed by** the player, by a message when something stayed held | None |
-| RL8 | **The round trip** (SB6) [A] | A room's print (each thing's def, id, cell, turn, stack, hit points and quality) before closing and after opening, compared thing by thing. The comparison is a game-free rule now; **the hundred-times run on a copy of the owner's save is step 5**, run by `scripts/game-runs.py`, and no release of rooms that close goes without it | **Lets** a fault be found before players find it. **Noticed by** the gate, once step 5 exists | None |
+| RL8 | **The round trip** (SB6) [A] | A room's print (each thing's def, id, cell, turn, stack, hit points and quality) before closing and after opening, compared thing by thing. The comparison is a game-free rule now; **the hundred-times run on a copy of the owner's save is step 5**, run by `scripts/game-runs.py` (its kind `round-trip`, built in Framework 0.732.0, compared by phobos-modkit 1.274.0's `place-trips`), and no release of rooms that close goes without it | **Lets** a fault be found before players find it. **Noticed by** the gate, through the run's findings, once it has been run | None |
 | RL9 | **The ledger in a save** (step 6) [A] | `python scripts/query-save.py checks` reads every ledger: the number held must match the number the ledger wrote when it closed, and a closed room must not also name an open map | **Lets** a lost thing be found from a save, without the game. **Noticed by** the Companion's Reports page | None |
 | RL10 | **A host gone with its mod** (the hub's "saves and removal") [A] | Ledgers are saved in the core's own game component, never on the host, so a save whose host mod has gone still loads them. At a game's start, a ledger whose host is not in the game is emptied onto the player's home: people and goods set down, buildings packed where they can be, the rest (walls of a fixed hull) named in a letter | **Lets** the host mod be removed without losing people. **Stops** a silent loss. **Noticed by** the player, by the letter | Low |
 | RL11 | **Another faction's room** (SB7, the vehicle rule) [A] | Only ever a ledger. The service needs no map to hold a room; a host of another faction never offers the order to open. Boarding one (SB59) is a later slice | **Lets** several hostile rooms cost almost nothing. **Stops** the player seeing inside a room their people have not entered | None |
-| RL12 | **Loading through the hatch** [O for all four ways in; A the rest] | The room's way in takes the game's own loading: an order to load, a list of goods picked as for a transport pod, and haulers carrying them to the hatch [C: `MapPortal.leftToLoad`, `AddToTheToLoadList`, the pit gate's and the game's pocket maps' way]. **Loaded into a closed room, goods go straight into its ledger** and are set down in its stores at opening [A], so no map is made for a delivery. First of the four [A]: the least code, and it carries any mod's goods | **Lets** fuel, food and parts reach a room by order. **Stops** nothing. **Changes** a supply run into a list. **Noticed by** haulers | None |
-| RL13 | **A stores trunk** [O; A the rest] | A pair of shelves, one on each side of the hatch, linked: haulers fill the near one as any stockpile, by its storage settings, and what is put in comes out on the far shelf. Each move is an ordinary lift and set-down, held by the ledger while the far side is closed and checked as RL7 checks closing | **Lets** a plant room stay fed without orders. **Noticed by** haulers, the storage settings | Low |
-| RL14 | **Pipes through the bulkhead** [O; A the rest] | A tie-in for each pipe mod installed (Vanilla Expanded's pipe system, Rimefeller and others, each read before its tie-in): a joint on each side of the wall joins the two networks while the room is open; **closed, the flow is counted by the plant's sums** (SB3) and settled at opening | **Lets** fuel flow as on a real boat, where nobody carries diesel. **Noticed by** the pipe networks | Low: each pipe mod's own rules |
-| RL15 | **Fed from the host's own tanks** [O; A the rest] | A feeder of ours in the room fills **any refuelable building beside it** (`CompRefuelable`, the game's and other mods') from the host's own cargo and fuel, loaded at port in the ordinary way [I: a feeder can call a building's refuel as a hauler does] | **Lets** a boat's generators run on what she carries. **Noticed by** the host's cargo, the generators | Low |
+| RL12 | **Loading through the hatch** [O for all four ways in; A the rest]. **Built, Framework 0.733.0** | The room's way in takes the game's own loading: an order to load, a list of goods picked as for a transport pod, and haulers carrying them to the hatch [C: `MapPortal.leftToLoad`, `AddToTheToLoadList`, the pit gate's and the game's pocket maps' way]. **Loaded into a closed room, goods go straight into its ledger** and are set down in its stores at opening [A], so no map is made for a delivery. First of the four [A]: the least code, and it carries any mod's goods | **Lets** fuel, food and parts reach a room by order. **Stops** nothing. **Changes** a supply run into a list. **Noticed by** haulers | None |
+| RL13 | **A stores trunk** [O; A the rest]. **Built, Framework 0.733.0** | A pair of shelves, one on each side of the hatch, linked: haulers fill the near one as any stockpile, by its storage settings, and what is put in comes out on the far shelf. Each move is an ordinary lift and set-down, held by the ledger while the far side is closed and checked as RL7 checks closing | **Lets** a plant room stay fed without orders. **Noticed by** haulers, the storage settings | Low |
+| RL14 | **Pipes through the bulkhead** [O; A the rest]. **Read; waits on card `br-pipe-joint`** | A tie-in for each pipe mod installed (Vanilla Expanded's pipe system, Rimefeller and others, each read before its tie-in): a joint on each side of the wall joins the two networks while the room is open; **closed, the flow is counted by the plant's sums** (SB3) and settled at opening | **Lets** fuel flow as on a real boat, where nobody carries diesel. **Noticed by** the pipe networks | Low: each pipe mod's own rules |
+| RL15 | **Fed from the host's own tanks** [O; A the rest]. **Built, Framework 0.733.0** | A feeder of ours in the room fills **any refuelable building beside it** (`CompRefuelable`, the game's and other mods') from the host's own cargo and fuel, loaded at port in the ordinary way [I: a feeder can call a building's refuel as a hauler does] | **Lets** a boat's generators run on what she carries. **Noticed by** the host's cargo, the generators | Low |
 
 ## Points the hand-off left open, settled here
 
@@ -141,7 +146,7 @@ The closed recording is the owner's to make, saved first.
 | 2 | The ledger service in the core: lift, write, check, remove the map; set it all down again; the census read by effect; the print; orphans at a game's start | `src/PhobosFramework/Rooms/` (`RoomLedgers`, `PhobosRoomLedger`, `GameComponent_PhobosRooms`, `IPhobosRoomHost`, `RoomHosts`) | Built, Framework 0.706.0. No host calls it yet |
 | 3 | The Osprey's cabin as the first host, orders to open and close | `src/PhobosFramework.Vehicles/Cabins/CabinRooms.cs`, `CompPhobosVehicleCabin.cs` (`closes`), `VehicleCabins.cs`; the guard `src/PhobosFramework/Rooms/PocketSourceGuard.cs`; test row 2574 | **Built, Framework 0.713.0** (below) |
 | 4 | Settling up: food spoils by the hours closed (through the shared service since 0.728.0) | The rule: `src/PhobosFramework/Rules/RoomSpoilRule.cs` ([below](#step-4s-rule-food-spoils-by-the-hours-closed-15-dec-2026)); the cabin's settling in `CabinRooms.SetDown` | **Food built** (rule 0.711.0, settling 0.713.0); fuel, charge and stores wait for her sums (SB3) |
-| 5 | The round trip, a hundred times, on a copy of the owner's save | `scripts/game-runs.py` | After step 3; starting the game is asked first |
+| 5 | The round trip, a hundred times, on a copy of the owner's save | `scripts/game-runs.py` kind `round-trip` (`config/game-runs.json`); `src/PhobosFramework/Runs/RunTrips.cs`, `Rooms/RoomTrips.cs`; the cabin's `src/PhobosFramework.Vehicles/Cabins/CabinTrips.cs`; the kit's `place-trips` compares | **Built, Framework 0.732.0**: waits for the owner's yes to run ([game runs](game-runs.md)) |
 | 6 | The ledger read by `query-save.py checks` | `config/checks.json`: `room-held-count`, `room-closed-no-map` | **Built** (kit 1.264.0, 15 Dec 2026): both rules run, and read no ledger until a host closes a room |
 
 **How step 6 was built** (15 Dec 2026): a check's `select` took only things, and a ledger is saved in `GameComponent_PhobosRooms`.
@@ -149,7 +154,10 @@ phobos-modkit 1.264.0 gave `select` a `component` and a `list` (one row for each
 keeping their def, id and stack), and the pin moved here. The two rules: **a closed room holds as many things as `PhobosRoom_HeldCount`
 says** it wrote when it closed (RL7), and **a closed room names no `PhobosRoom_OpenMap`** (RL9). Run on the owner's newest save (PG1)
 the same day, both found nothing, as they must: no host closes a room yet, so no save holds a ledger. **Their first real reading comes
-with step 3.**
+with step 3.** **Save by save since phobos-modkit 1.274.0**: `python scripts/query-save.py places --history "PG*"` follows every
+ledger through a series of saves (where it is saved: `config/place-trips.json`) and finds a thing that left while the room stayed
+closed, a thing in two places, and a count that disagrees. Its first reading (16 Dec 2026, the owner's 25 PG saves): the Osprey's
+cabin in three of them, closed once for 5.7 days with 61 held, nothing lost.
 
 **How step 3 was built** (15 Dec 2026, Framework 0.713.0) [A unless marked]:
 
@@ -170,6 +178,82 @@ with step 3.**
 - **The vehicle gone, or no longer the player's**: a closed cabin is emptied where it was, or at home, with a letter (RL10's way),
   from the vehicle's destruction or the cabins' hourly sweep.
 - **Seen in play**: `vehicles.cabin-room-closed` (by order, or empty) and `vehicles.cabin-room-opened`, against test row 2574.
+
+## As built: the bridges
+
+Built in Framework 0.733.0 (16 Dec 2026): RL12, RL13 and RL15, and the hub's SB20 trunk, as D'thorga Framework core work (`src/PhobosFramework/Bridges/`), with the
+strategic submarine open for building (owner, 16 Dec 2026). **Nothing in it names a submarine, a vehicle or a machine.** It was
+proved first on [the generator hall's walk-in inside](walk-in-machines.md), which already had a host and a room. Every choice is [A]
+unless marked; none is seen in play yet (test rows 2625 to 2627).
+
+### The one picture
+
+- **A room is a far side** (`IPhobosFarSide`): open, it is a map; shut, its goods wait in a **stowage** (`PhobosStowage`, a holder
+  of things the game reaches through the host's hatch, so they count as the colony's). A host's comp is its far side. Today that is
+  the walk-in inside (`CompPhobosWalkIn`). A room that closes keeps its own stowage in its ledger, ready for its first building host.
+- **Goods arrive on a stores rack** (`R` in a plan, `PhobosWalkInRack`, a plain storage building that takes what a shelf takes).
+  With no rack free, they go beside the way in. While shut, a room holds **three stacks for each rack cell**, as the game's shelf
+  holds on a cell (`BridgeRule.StowLimit`). A room with no rack takes nothing while shut, and says so.
+- **Every move is a lift and a set-down, checked** (RL7, `RoomBridges.Send`): after it, the thing is on the room's map or in its
+  stowage, or it is put back where it was. A thing the room refuses stays in the hauler's hands (the game hands it back) or on the
+  trunk's shelf.
+- **Shutting stows the rack's goods; opening sets them down again** (`RoomBridges.Stow`, `Unstow`). Anything else left on the inside's
+  floor still comes out beside the machine, as before (card `br-walkin-stows`). If the machine is taken down or destroyed, what is stowed
+  is set down where it stood (`Spill`).
+- **A closed room's ledger has its own stowage** (`PhobosRoom_Stowed`), apart from what closing lifted, so the held count the save check
+  reads (RL9) stays what closing wrote. Opening sets those goods down in the room's best store, else its middle. Setting a room ashore
+  (RL10) sets them down too, and a ledger holding only stowed goods is never forgotten or left behind.
+
+### The rows as built
+
+| Row | What was built | Where |
+| --- | --- | --- |
+| RL12 | **Load through hatch**, a button on the host (the game's own load picture): the game's own list of goods within reach, as a cave entrance's or a transport pod's. Haulers carry each thing by the game's haul-to-container job, several at once, each taking what nobody else carries, and it goes across at the hatch. **Cancel loading** stops it. The host's inspect text counts what is still to come; messages say when it is started, done, refused (the rack full) or stuck (nobody can reach it). Goods only: people go in by the host's own way in | `Bridges/Hatch.cs` (`CompPhobosHatch`, `HatchProxy`, `Hatches`, `JobDriver_PhobosHaulToHatch`, `WorkGiver_PhobosHaulToHatch` under Hauling, `Dialog_PhobosLoadHatch`) |
+| RL13 | **The stores trunk**, a one-cell shelf built against a host (`PhobosFramework_StoresTrunk`). Haulers fill it by its storage settings; every 250 ticks what is on it goes across. What the room cannot take stays, with the reason in its inspect text, and a forbidden thing stays so the player can keep it back. **Its far shelf is the room's stores rack** | `Bridges/TrunkAndFeeder.cs` (`Building_PhobosTrunk`, `Trunks`) |
+| RL15 | **The fuel feeder** (`PhobosFramework_FuelFeeder`), one cell. Every 250 ticks it fills every tank touching it (the game's `CompRefuelable`: ours, the game's and any mod's) from the stores of the room it stands in, or else of a host it touches. A tank takes only its own fuel filter's fuel, up to full, and only while the player leaves it to be refuelled automatically (`BridgeRule.ShouldFeed`, `FeedCount`) | `Bridges/TrunkAndFeeder.cs` (`CompPhobosFeeder`, `Feeders`) |
+| SB20, trunk | The hatch and the stores trunk are the hub's trunk | as above |
+| The rule | `BridgeRule`: what a shut room may hold, a feeder's pour, and when it pours, with tests; the layout rule's new mark `R` | `Rules/BridgeRule.cs`, `Rules/CabinLayoutRule.cs`; `tests/PhobosFramework.Rules.Tests/BridgeRuleTests.cs` |
+| The hall | Both halls carry a hatch, and their insides a rack beside the way out (`ER....`, `ER.......`) | `GeneratorHall.xml` |
+
+**What a player does on the hall** (rows 2625 to 2627): load chemfuel and spares through the hatch while nobody is inside, and they wait
+on the rack for the next repair; build a stores trunk against it to keep it stocked by storage settings; build a fuel feeder against it,
+and the hall's tank fills from what is stowed inside with no hauler carrying fuel.
+
+**Pictures** [A]: the trunk and the rack borrow the game's small shelf by path, and the feeder the game's moisture pump, tinted; nothing
+of the game's is shipped. Their own pictures are a paid request for the owner (`assets/phobos-framework/requests/bridges-paid.json`, in
+`config/art.json`'s waiting list). The buttons use the game's own load and cancel pictures, as its transport pods do.
+
+**Research and trade** [A]: both buildings need the generator hall's research (card `br-hall-research`). Nobody sells them (their rows in
+`config/trade-stock.json`), and the trunk is filed with miscellaneous buildings, not furniture, so furniture traders do not stock it.
+
+**Settings**: none added.
+
+**What it costs** [I]: nothing while nothing is to load (the hatch looks every 250 ticks only with a list); a trunk and a feeder each look
+every 250 ticks, at the cells touching them. A shut room costs nothing for its stowage. Not measured.
+
+### Read for RL14, pipes through the bulkhead (16 Dec 2026)
+
+Read with `scripts/query-code.py` [C]:
+
+- **Vanilla Expanded's pipe system** (`PipeSystem`) keeps **one network per map** (`PipeNet.map`), and draws and stores by amount
+  (`PipeNet.DrawAmongStorage`, `DistributeAmongStorage`). A joint on each side, each a storage on its own map's network, could move an
+  amount across while both maps are open.
+- **It already fills any building with a fuel tank from a fuel line touching it** (`AutoLinkRefuelables`, by a network's
+  `linkToRefuelables`, as Vanilla Chemfuel Expanded's chemfuel line has). So **a generator hall on land fed by a chemfuel line needs
+  nothing of ours**, as our depot bay does not (`PipeNetLink`'s note).
+- **Rimefeller** keeps one network per map too (`PipelineNet`), with `PullFuel(double)` and `PushFuel(float)`.
+- So the joint is buildable, one small tie-in assembly for each pipe mod, but **no room has pipe networks of its own yet**: the hall's
+  inside holds none. Card `br-pipe-joint` asks whether to build it with the first room that has them (her plant room), which is the lean.
+
+### What waits
+
+| What | Waits on |
+| --- | --- |
+| RL14, the pipe joint and one tie-in per pipe mod | Card `br-pipe-joint` |
+| SB20, the watch bill | Card `br-watch-bill` (lean: with her posts, SB32) |
+| SB20, the bus | Card `br-bus` (lean: with her plant, which owns her switchboard) |
+| A hatch on a room that closes | Its first building host: the ledger's stowage is built, and a host's comp offers `IPhobosFarSide` for it |
+| A shut room's stores read by the census (RL4) | Her sums (SB3): today the census counts what closing lifted, not what was sent in since |
 
 ## Read before step 3 (15 Dec 2026)
 

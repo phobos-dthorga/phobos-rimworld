@@ -4,6 +4,20 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16 - Draft
+
+No setting is new or changed. Her air plant, Part D of the strategic submarine (docs/development/strategic-submarine-plant.md, SP5 to
+SP12), with D'thorga Framework 0.734.0. Her machines are on no build menu until her deck is built (card sp-on-land), and wear borrowed
+pictures until their own are drawn.
+
+### Added
+
+- **Her air plant**: an electrolyser and a scrubber that each serve 12 people, a burner, a still for fresh water, a candle furnace, a
+  canister bed and an air monitor that says how many days of food, oxygen, carbon dioxide, fuel, charge and water are left, and which
+  runs out first. In development mode they can be placed from the spawner.
+- **Chlorate candles and lithium hydroxide canisters**, for a bad day: they make oxygen and take up carbon dioxide with no power at
+  all, burnt only when the plant falls short.
+
 ## [0.1.0] - 2026-12-16 - Draft
 
 The mod's first version: its frame, and a plain hull for measuring (docs/development/strategic-submarine-hull.md). The owner opened

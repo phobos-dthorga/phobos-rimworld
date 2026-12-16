@@ -96,6 +96,8 @@
         <speedQuantity>heatSpeed</speedQuantity>
         <!-- [A] of three: lights and fridges may stay on longer. -->
         <shedRank>2</shedRank>
+        <!-- [A] Its fans are heard through a hull: off when the map is rigged for quiet (Framework 0.734.0, SF7). -->
+        <quietRank>2</quietRank>
       </li>
       <!-- On the data network through its network card (Radio 0.424.0, CK19). -->
       <li Class="Phobos.Framework.Computing.CompProperties_PhobosDataPort" />

@@ -10,6 +10,8 @@
 
   <PhobosSubmersible_GizmoStayDown>Stay down</PhobosSubmersible_GizmoStayDown>
   <PhobosSubmersible_GizmoStayDownDesc>When this is on, the boat stays under after its air and charge run out, instead of coming up. The crew then breathes stale air and gets steadily worse until they die. Once nobody aboard can work the boat, the order can no longer be changed and nothing aboard can bring it up.</PhobosSubmersible_GizmoStayDownDesc>
+  <PhobosSubmersible_GizmoQuiet>Rig for quiet</PhobosSubmersible_GizmoQuiet>
+  <PhobosSubmersible_GizmoQuietDesc>Hold the boat at its slowest speed and switch off its noisy machines, the workshop, galley and laundry among them, so listeners hear it much less far away. The crew eats cold food until the order is lifted.</PhobosSubmersible_GizmoQuietDesc>
 
   <PhobosSubmersible_GizmoSettle>Settle on bottom</PhobosSubmersible_GizmoSettle>
   <PhobosSubmersible_GizmoLiftOff>Lift off</PhobosSubmersible_GizmoLiftOff>
@@ -32,6 +34,8 @@
   <PhobosSubmersible_ToldSurfacing>{VEHICLE} is coming up.</PhobosSubmersible_ToldSurfacing>
   <PhobosSubmersible_ToldStayDown>{VEHICLE} will stay under even when its air and charge run out.</PhobosSubmersible_ToldStayDown>
   <PhobosSubmersible_ToldComeUpWhenEmpty>{VEHICLE} will come up when its air and charge run out.</PhobosSubmersible_ToldComeUpWhenEmpty>
+  <PhobosSubmersible_ToldQuiet>{VEHICLE} is rigged for quiet.</PhobosSubmersible_ToldQuiet>
+  <PhobosSubmersible_ToldQuietLifted>{VEHICLE} is no longer rigged for quiet.</PhobosSubmersible_ToldQuietLifted>
   <PhobosSubmersible_ToldSettled>{VEHICLE} has settled on the bottom.</PhobosSubmersible_ToldSettled>
   <PhobosSubmersible_ToldLiftOff>{VEHICLE} has lifted off the bottom.</PhobosSubmersible_ToldLiftOff>
 
@@ -58,6 +62,7 @@
 
   <!-- Why it had to come up -->
   <PhobosSubmersible_UpEmpty>{VEHICLE} ran out of air and charge and had to surface.</PhobosSubmersible_UpEmpty>
+  <PhobosSubmersible_UpToCharge>{VEHICLE}'s batteries were nearly flat, so it came up to charge them.</PhobosSubmersible_UpToCharge>
   <PhobosSubmersible_UpCrew>{VEHICLE} came up because nobody aboard can work it.</PhobosSubmersible_UpCrew>
   <PhobosSubmersible_UpPart>{VEHICLE} had to surface: its {PART} is too badly damaged to stay under.</PhobosSubmersible_UpPart>
   <PhobosSubmersible_UpShallow>{VEHICLE} ran into shallow water and had to surface.</PhobosSubmersible_UpShallow>

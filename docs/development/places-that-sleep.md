@@ -4,7 +4,10 @@
 (Framework 0.726.0, on the owner's go of 16 Dec 2026: "M1 + M4, then build"; [what slice 1 built](#what-slice-1-built)). M4 is read
 (`config/place-rest.json`) and M3 is a debug action. **The second slice, settling up, is built** (Framework 0.728.0: PS7 to PS9 and
 PS14's days of food and tab; [what slice 2 built](#what-slice-2-built)), through the census and settling-up service it shares with
-rooms that close and the strategic submarine (RL4, SB2 to SB4). Sleep (PS10) is not built. **The owner answered all six cards the same day** ([the owner's answers](#the-owners-answers-16-dec-2026)): rest in place first, homes rest and
+rooms that close and the strategic submarine (RL4, SB2 to SB4). **Framework 0.734.0 acts on two answered cards** ([her plant's
+record](strategic-submarine-plant.md), SP19 and SP20): people forage and hunt once the stores are gone (`settle-hunger-kills`, "Count
+foraging too"), and a place's power runs for the hours it slept, so fuel burns, charge drains and a cold room drifts once its power
+failed (`settle-indoor-air`). Sleep (PS10) is not built. **The owner answered all six cards the same day** ([the owner's answers](#the-owners-answers-16-dec-2026)): rest in place first, homes rest and
 never sleep, people live by sums, and the per-map timer comes before anything else. One measurement waits for the owner's yes (M2,
 [below](#what-is-still-to-measure)).
 
@@ -171,7 +174,10 @@ The shared rule asks every new behaviour to be built for every game from the sta
 **The RimWorld adapter** lives in `src/PhobosFramework/Places/` [A]: taking things off the tick lists and back, the two skipped map
 ticks, the wake hooks, reading the census, the tile's temperatures and the stores, and (for sleep) rooms that close's lifting at a
 map's size. **In phobos-modkit**: the round trip's print as JSON and its comparison, so `game-runs.py` and any game's runner can use
-them, and the save checks of PS15 as `config/checks.json` rules.
+them, and the save checks of PS15 as `config/checks.json` rules. **The print, its comparison and a history are built** (phobos-modkit
+1.274.0, 16 Dec 2026, `place-trips`): a print carries PS11's map figures as `layers`, each compared whole; `python scripts/query-save.py
+places --history PATTERN` follows every resting place and closed room through a series of saves, from `config/place-trips.json`.
+PS11's own run on a place waits for the game's half (a place registered with the round-trip run, as the cabin is for rooms' step 5).
 
 **What another game would need** [A]: a list of its places with their contents (each thing with its kind and what it does, for the
 census), the hours a place was away, the place's weather or temperature by hour where plants or spoiling matter, and two calls of its
@@ -227,12 +233,12 @@ spoils through it) and, later, the strategic submarine.
 | The census (RL4, SB2) | `RoomCensusRule.cs` (food, feed, animals, what they eat a day); `Settling/Census.cs` | Counted by effect: people's food is what they eat outside desperation, the rest of the food is feed [A, from the game's preferability]; fresh, not a drug, not a body; only food **in storage** counts for a place [A]. `Census.Look` is the one place that names a census's saved keys; the ledger keeps its keys of 0.706.0 |
 | Settling up (PS7 to PS9) | `Settling/SettleUp.cs`, called by `PlaceRest.Wake` | In order: plants grow and meet frost; people eat (what rots soonest first, whole units); animals graze the open pasture (wild plants outside growing zones, under open sky, giving up the share eaten) and then eat feed; wounds heal for the hours fed; everyone ages by the game's own world-pawn ageing (`AgeTickMothballed`, birthdays included); milk, wool and eggs fill for the hours fed; food spoils |
 | The hours | `SettleUp.Hours` | The tile's season and day temperature and the sun's light for every hour [C: the game's own functions], **without the weather's swings** [A] |
-| Hunger | `SettleUpRule.Settle` | Fed while the stores last, then their food need falls to empty, then they starve at the game's malnutrition rate, **stopping just short of death** [A, card `settle-hunger-kills`]; a letter names who went hungry |
+| Hunger | `SettleUpRule.Settle` | Fed while the stores last, then their food need falls to empty, then they forage wild plants and hunt wild animals (a third of their working hours, a hunt a day for each with a gun [A]; the owner's answer to `settle-hunger-kills`, "Count foraging too", Framework 0.734.0), then they starve at the game's malnutrition rate, **stopping just short of death** [A, kept]; a letter names who went hungry, and a message what the land gave |
 | What the player sees (PS14) | `PlaceButtons.cs`, `Places/WITab_PhobosPlace.cs`, `Settling/SettleWords.cs`, `Keyed/PhobosSettle.xml` | The rest order and the pane's line give the days of food; the **Resting** tab gives since when, the days of food and feed, what is made up on waking and what waits. **The game has no tab on a map itself**, so "the map tab" of PS14 is this tab on the place's world-map pane [A] |
 | The setting | **People live on in resting places** (General, Performance), on | Off, people and animals stand still; plants and spoiling are made up either way |
 
-**Limits, stated** [A]: plants under a roof wait (their lamps' power waits with everything else); indoor rooms keep the air they had,
-since fuel and charge wait (card `settle-indoor-air`); carnivores eat only feed, not meat from the people's stores; injuries heal at
+**Limits, stated** [A]: plants under a roof wait (their lamps' power waits with everything else); an indoor room no climate machine holds keeps the air it had, and one held by a cooler or heater holds while its power did, then
+drifts (the owner's answer to `settle-indoor-air`, Framework 0.734.0: fuel and charge run for the hours slept); carnivores eat only feed, not meat from the people's stores; injuries heal at
 the standing rate, never the faster rate of lying in bed; a sickness, a pregnancy and a mood do not move. Settling up happens once, on
 waking: its cost is one pass over the place's things and the spell's hours once for each kind of plant. A fault in it is logged and
 the place wakes anyway.

@@ -114,7 +114,7 @@ public sealed class GameComponent_PhobosRooms : GameComponent
     /// <summary>Forgets a room that holds nothing and is not open (a host gone for good, its rooms emptied).</summary>
     public void Forget(PhobosRoomLedger ledger)
     {
-        if (ledger.Held.Count == 0 && !ledger.IsOpen) ledgers.Remove(ledger);
+        if (!ledger.HoldsAnything && !ledger.IsOpen) ledgers.Remove(ledger);
     }
 
     public override void FinalizeInit()
@@ -124,7 +124,7 @@ public sealed class GameComponent_PhobosRooms : GameComponent
             if (RoomHosts.Of(ledger.hostId) is { } host) ledger.host = host;
         // A game's start: a closed room whose host never loaded has lost its mod (or its host was lost without being destroyed). Its people and
         // goods are set down at home, after the maps exist (RL10).
-        if (ledgers.Any(static ledger => ledger.host == null && ledger.closed && ledger.Held.Count > 0))
+        if (ledgers.Any(static ledger => ledger.host == null && ledger.closed && ledger.HoldsAnything))
             LongEventHandler.ExecuteWhenFinished(EmptyOrphans);
     }
 
@@ -132,7 +132,7 @@ public sealed class GameComponent_PhobosRooms : GameComponent
     {
         foreach (PhobosRoomLedger ledger in ledgers.ToList())
         {
-            if (ledger.host != null || !ledger.closed || ledger.Held.Count == 0) continue;
+            if (ledger.host != null || !ledger.closed || !ledger.HoldsAnything) continue;
             if (Find.AnyPlayerHomeMap is not { } home) return;
             RoomLedgers.SetAshore(ledger, home, home.Center, "PhobosRooms_HostGone".Translate().Resolve());
             Forget(ledger);

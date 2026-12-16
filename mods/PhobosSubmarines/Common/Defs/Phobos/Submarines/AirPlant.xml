@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Her air and water (docs/development/strategic-submarine-plant.md, SP5 to SP12; the hub's SB28 to SB30), D'thorga Submarines 0.2.0.
+    Each machine's work is D'thorga Framework's CompPhobosAirPlant, and each power draw is AirPlantRule's figure for what it serves, worked
+    in the comment beside it. NOT on any build menu yet: they stand on her free floor, which waits for her decks (Part B), and their
+    pictures wait for the paid request assets/phobos-submarines/requests/air-plant-paid.json. Until then they borrow D'thorga Framework's
+    own pictures (config/art-audit.json) and appear only by the dev tools' spawn, to try her sums on land with the dev action "Air plant:
+    breathe this map sealed for a day". Every figure not worked from AirPlantRule is authored [A]. Their costs are plain cost lists for
+    now; their parts bills by role come with her deck.
+  -->
+  <ThingDef Name="PhobosSubmarines_AirPlantBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <rotatable>true</rotatable>
+    <techLevel>Industrial</techLevel>
+    <tickerType>Rare</tickerType>
+    <canOverlapZones>false</canOverlapZones>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>2400</WorkToBuild>
+      <Flammability>0.4</Flammability>
+      <Mass>60</Mass>
+    </statBases>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+    </building>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_AirPlantBase">
+    <defName>PhobosSubmarines_Electrolyser</defName>
+    <label>electrolyser</label>
+    <description>Splits fresh water into oxygen and hydrogen with electricity, and pumps the hydrogen overboard. It makes the oxygen of twelve people, from a little under a litre of water each a day, wherever the air is sealed in. It needs a burner beside it to deal with what the air plant leaves behind.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/GeneratorHall/Inside/EngineFlank</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2, 2)</drawSize>
+    </graphicData>
+    <size>(2, 2)</size>
+    <costList>
+      <Steel>120</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <!-- AirPlantRule.ElectrolyserWatts(12): 12 × 0.84 kg a day × 7 kWh a kg ÷ 24 h = 2,940 W. -->
+        <basePowerConsumption>2940</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosAirPlant">
+        <kind>Electrolyser</kind>
+        <people>12</people>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_AirPlantBase">
+    <defName>PhobosSubmarines_Scrubber</defName>
+    <label>carbon dioxide scrubber</label>
+    <description>Draws the air through an amine wash that takes up carbon dioxide, then heats the wash to drive the gas off and pump it overboard. It cleans the air of twelve people.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/GeneratorHall/Inside/AlternatorEnd</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2, 1)</drawSize>
+    </graphicData>
+    <size>(2, 1)</size>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <!-- AirPlantRule.ScrubberWatts(12): 12 × 1 kg a day × 1.1 kWh a kg ÷ 24 h = 550 W. -->
+        <basePowerConsumption>550</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosAirPlant">
+        <kind>Scrubber</kind>
+        <people>12</people>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_AirPlantBase">
+    <defName>PhobosSubmarines_AirBurner</defName>
+    <label>air burner</label>
+    <description>A hot catalyst bed that burns off the carbon monoxide and the traces of hydrogen the rest of the air plant leaves. Without one running, the electrolysers and scrubbers serve a fifth fewer people.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/GeneratorHall/Inside/SwitchPanel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <size>(1, 1)</size>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <!-- Authored [A]: a small heated bed. -->
+        <basePowerConsumption>100</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosAirPlant">
+        <kind>Burner</kind>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_AirPlantBase">
+    <defName>PhobosSubmarines_Still</defName>
+    <label>fresh water still</label>
+    <description>Boils seawater under low pressure and reuses the heat of its own steam, making four hundred litres of fresh water a day: enough for twelve people to drink, cook and wash sparingly, with some over for the electrolyser.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/GeneratorHall/Inside/EngineFlank</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2, 1)</drawSize>
+    </graphicData>
+    <size>(2, 1)</size>
+    <costList>
+      <Steel>90</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <!-- AirPlantRule.StillWatts(400): 400 litres a day × 15 Wh a litre ÷ 24 h = 250 W. -->
+        <basePowerConsumption>250</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosAirPlant">
+        <kind>Still</kind>
+        <litresPerDay>400</litresPerDay>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_AirPlantBase">
+    <defName>PhobosSubmarines_CandleFurnace</defName>
+    <label>oxygen candle furnace</label>
+    <description>A steel can that burns chlorate candles one at a time, each giving off oxygen as it burns, with no power at all. It holds forty candles and burns them only when the air plant falls short. A candle that meets oil can burn fiercely: keep it clean and dry.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/Radioisotope/Cradle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <size>(1, 1)</size>
+    <costList>
+      <Steel>40</Steel>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>1</fuelConsumptionRate>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <fuelCapacity>40</fuelCapacity>
+        <initialFuelPercent>0</initialFuelPercent>
+        <fuelLabel>chlorate candles</fuelLabel>
+        <fuelFilter>
+          <thingDefs>
+            <li>PhobosSubmarines_ChlorateCandle</li>
+          </thingDefs>
+        </fuelFilter>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosAirPlant">
+        <kind>CandleFurnace</kind>
+        <!-- Each candle 1 kg [A]; 6.5 person-hours of oxygen a kg (AirPlantRule.CandlePersonHoursPerKg). -->
+        <kgPerUnit>1</kgPerUnit>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_AirPlantBase">
+    <defName>PhobosSubmarines_CanisterBed</defName>
+    <label>lithium hydroxide bed</label>
+    <description>A rack that spreads lithium hydroxide from its canisters in thin trays for the air to pass over, taking up carbon dioxide with no power at all. It holds twenty-five canisters and uses them only when the scrubbers fall short.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/Radioisotope/Cradle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2, 1)</drawSize>
+    </graphicData>
+    <size>(2, 1)</size>
+    <costList>
+      <Steel>50</Steel>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>1</fuelConsumptionRate>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <fuelCapacity>25</fuelCapacity>
+        <initialFuelPercent>0</initialFuelPercent>
+        <fuelLabel>lithium hydroxide canisters</fuelLabel>
+        <fuelFilter>
+          <thingDefs>
+            <li>PhobosSubmarines_LithiumHydroxideCanister</li>
+          </thingDefs>
+        </fuelFilter>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosAirPlant">
+        <kind>CanisterBed</kind>
+        <!-- Each canister 2 kg [A]; about 17.6 person-hours a kg (AirPlantRule.CanisterPersonHoursPerKg). -->
+        <kgPerUnit>2</kgPerUnit>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_AirPlantBase">
+    <defName>PhobosSubmarines_AirMonitor</defName>
+    <label>air monitor</label>
+    <description>Reads the air, the fresh water, the food in storage and the power of the place it stands in, and says how many people its air serves and how many days are left before the first of them runs out.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/GeneratorHall/Inside/SwitchPanel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1, 1)</drawSize>
+    </graphicData>
+    <size>(1, 1)</size>
+    <passability>Standable</passability>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>20</basePowerConsumption>
+      </li>
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosAirPlant">
+        <kind>Monitor</kind>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- For a bad day (SB29): goods carried in lockers. Both could come from D'thorga Chemistry in time; none is made or sold yet. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosSubmarines_ChlorateCandle</defName>
+    <label>chlorate candle</label>
+    <description>A one-kilogram stick of sodium chlorate and iron powder that, once lit, smoulders for about an hour and gives off oxygen enough for one person for six or seven hours. Burnt in an oxygen candle furnace. Keep it away from oil and grease: a contaminated candle can burn violently.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Phobos/Framework/Goods/Urea</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <stackLimit>20</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <MarketValue>12</MarketValue>
+      <Mass>1</Mass>
+      <Flammability>1.5</Flammability>
+      <DeteriorationRate>2</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosSubmarines_LithiumHydroxideCanister</defName>
+    <label>lithium hydroxide canister</label>
+    <description>A sealed tin of two kilograms of lithium hydroxide granules. Spread in a lithium hydroxide bed, it takes up the carbon dioxide one person breathes out in about a day and a half, with no power. Caustic: keep it sealed and dry until used.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Phobos/Framework/Goods/Quicklime</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+    </graphicData>
+    <stackLimit>25</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>18</MarketValue>
+      <Mass>2.2</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+</Defs>

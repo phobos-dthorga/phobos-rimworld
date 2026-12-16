@@ -23,6 +23,9 @@ public partial class CompPhobosMachine
     /// <summary>What it burned a day at the last look, for its line (a cache, worked out again at each look; not saved).</summary>
     float fuelPerDay;
 
+    /// <summary>What it burned a day at the last look, in its fuel's units: what a resting place's sums burn it at (Framework 0.734.0).</summary>
+    public float FuelPerDay => fuelPerDay;
+
     /// <summary>Whether it gives power: its Def gives it rated watts.</summary>
     public bool IsGenerator => Props.outputWatts > 0f;
 

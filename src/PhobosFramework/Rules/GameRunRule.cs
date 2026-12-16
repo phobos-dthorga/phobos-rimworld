@@ -67,7 +67,9 @@ public static class GameRunRule
     /// fields apart by tabs. <c>save NAME</c> names the save to load (in the run's own data folder), and <c>screen KEY FIELD=VALUE ...</c>
     /// names a screen to open and save as KEY.png. A screen's fields: <c>select</c> (what to select first: a defName, with * for any
     /// letters, a thing's or comp's class, or <c>colonist</c>), <c>tab</c> (an inspect tab's class, opened on what is selected, or on
-    /// the first thing that has it), <c>mainTab</c> (a main button's defName) and <c>open</c> (a window's class, made new, or <c>Class:Method</c>, a static method that opens one). Blank lines,
+    /// the first thing that has it), <c>mainTab</c> (a main button's defName) and <c>open</c> (a window's class, made new, or <c>Class:Method</c>, a static method that opens one).
+    /// <c>trip KEY select=KIND times=N</c> (Framework 0.732.0, rooms that close RL8) asks for N round trips of every place of a kind
+    /// registered with <c>RoomTrips</c> (* for any letters); times is 1 to <see cref="MostTrips"/>, else <see cref="DefaultTrips"/>. Blank lines,
     /// lines starting with #, unknown lines and unknown fields are passed over, so an older game reads a newer request.
     /// </summary>
     public static RunRequest ReadRequest(IEnumerable<string> lines)
@@ -97,9 +99,29 @@ public static class GameRunRule
                 }
                 request.Screens.Add(screen);
             }
+            else if (parts[0] == "trip" && parts.Length > 1 && parts[1].Trim().Length > 0)
+            {
+                var trip = new RunTrip { Key = parts[1].Trim() };
+                for (int i = 2; i < parts.Length; i++)
+                {
+                    int equals = parts[i].IndexOf('=');
+                    if (equals <= 0) continue;
+                    string name = parts[i].Substring(0, equals).Trim(), value = parts[i].Substring(equals + 1).Trim();
+                    if (name == "select") trip.Select = value;
+                    else if (name == "times" && int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int times))
+                        trip.Times = times >= 1 && times <= MostTrips ? times : DefaultTrips;
+                }
+                if (trip.Select.Length > 0) request.Trips.Add(trip);
+            }
         }
         return request;
     }
+
+    /// <summary>The round trips a trip line asks for when it says none, or a number out of range: SB6's "a hundred times".</summary>
+    public const int DefaultTrips = 100;
+
+    /// <summary>The most round trips one line may ask for, as phobos-modkit's game_trips allows.</summary>
+    public const int MostTrips = 1000;
 
     /// <summary>Whether a name matches a pattern with * for any letters, ignoring case ("PhobosRadio_*" matches "PhobosRadio_Station").</summary>
     public static bool Matches(string? name, string? pattern)
@@ -141,6 +163,22 @@ public sealed class RunRequest
 
     /// <summary>The screens to open, in order.</summary>
     public readonly List<RunScreen> Screens = new();
+
+    /// <summary>The round trips to make, in order (Framework 0.732.0).</summary>
+    public readonly List<RunTrip> Trips = new();
+}
+
+/// <summary>One line of round trips a run makes (<see cref="GameRunRule.ReadRequest"/>): every place of a kind, put away and brought back.</summary>
+public sealed class RunTrip
+{
+    /// <summary>The line's key, which starts each print's place name ("cabins: ...").</summary>
+    public string Key = "";
+
+    /// <summary>The kind of place, as hosts register it with <c>RoomTrips</c>; * for any letters.</summary>
+    public string Select = "";
+
+    /// <summary>How many round trips of each place.</summary>
+    public int Times = GameRunRule.DefaultTrips;
 }
 
 /// <summary>One screen a run opens and saves as a picture (<see cref="GameRunRule.ReadRequest"/> says what each field holds).</summary>

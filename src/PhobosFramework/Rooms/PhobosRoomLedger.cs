@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Bridges;
 using Phobos.Framework.Rules;
 using RimWorld;
 using Verse;
@@ -116,6 +117,11 @@ public sealed class PhobosRoomLedger : IExposable, IThingHolder
     public int heldCount;
 
     ThingOwner<Thing> held;
+    /// <summary>
+    /// Goods sent in by a bridge while the room is closed (Framework 0.733.0; rooms-that-close.md, RL12): held apart from what closing
+    /// lifted, so the held count a save check reads (RL9) stays what closing wrote, and set down in the room's stores when it opens.
+    /// </summary>
+    PhobosStowage stowage;
     public List<PhobosHeldPlace> places = new();
     public List<PhobosHeldZone> zones = new();
     public List<PhobosHeldMark> marks = new();
@@ -133,7 +139,11 @@ public sealed class PhobosRoomLedger : IExposable, IThingHolder
     /// <summary>The host while it is in the game: worked out from the host registry, never saved.</summary>
     [Unsaved] internal IPhobosRoomHost? host;
 
-    public PhobosRoomLedger() => held = new ThingOwner<Thing>(this, oneStackOnly: false, LookMode.Deep);
+    public PhobosRoomLedger()
+    {
+        held = new ThingOwner<Thing>(this, oneStackOnly: false, LookMode.Deep);
+        stowage = new PhobosStowage(this);
+    }
 
     public PhobosRoomLedger(string hostId, string roomKey) : this()
     {
@@ -143,6 +153,12 @@ public sealed class PhobosRoomLedger : IExposable, IThingHolder
 
     /// <summary>Everything held while closed.</summary>
     public ThingOwner<Thing> Held => held;
+
+    /// <summary>Goods sent in while closed, to be set down at opening (RL12).</summary>
+    public PhobosStowage Stowage => stowage;
+
+    /// <summary>Whether it holds anything at all: what closing lifted, or what was sent in since.</summary>
+    public bool HoldsAnything => held.Count > 0 || stowage.Count > 0;
 
     /// <summary>Whether the room is open as a map now.</summary>
     public bool IsOpen => openMap is { Disposed: false };
@@ -187,7 +203,11 @@ public sealed class PhobosRoomLedger : IExposable, IThingHolder
 
     public ThingOwner GetDirectlyHeldThings() => held;
 
-    public void GetChildHolders(List<IThingHolder> outChildren) => ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
+    public void GetChildHolders(List<IThingHolder> outChildren)
+    {
+        ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
+        outChildren.Add(stowage);
+    }
 
     public void ExposeData()
     {
@@ -200,6 +220,7 @@ public sealed class PhobosRoomLedger : IExposable, IThingHolder
         Scribe_Values.Look(ref planKey, "PhobosRoom_Plan", "");
         Scribe_Values.Look(ref heldCount, "PhobosRoom_HeldCount");
         Scribe_Deep.Look(ref held, "PhobosRoom_Held", this);
+        Scribe_Deep.Look(ref stowage, "PhobosRoom_Stowed");
         Scribe_Collections.Look(ref places, "PhobosRoom_Places", LookMode.Deep);
         Scribe_Collections.Look(ref zones, "PhobosRoom_Zones", LookMode.Deep);
         Scribe_Collections.Look(ref marks, "PhobosRoom_Marks", LookMode.Deep);
@@ -215,6 +236,8 @@ public sealed class PhobosRoomLedger : IExposable, IThingHolder
         Settling.Census.Look(ref census, "PhobosRoom_");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         held ??= new ThingOwner<Thing>(this, oneStackOnly: false, LookMode.Deep);
+        stowage ??= new PhobosStowage();
+        stowage.parent = this;
         places ??= new List<PhobosHeldPlace>();
         places.RemoveAll(static place => place?.thing == null);
         zones ??= new List<PhobosHeldZone>();

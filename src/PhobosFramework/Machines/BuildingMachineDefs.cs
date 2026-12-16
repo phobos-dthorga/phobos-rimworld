@@ -90,6 +90,13 @@ public class CompProperties_PhobosMachine : CompProperties
     public int shedRank;
 
     /// <summary>
+    /// Where it stands when its map is rigged for quiet (Framework 0.734.0; SF7 in docs/development/submarine-finding-and-depth.md): above
+    /// nought, it switches itself off while the order holds, as the workshop, galley and laundry do aboard a boat hiding from listeners. Nought:
+    /// it stays on. Read only for a building that sets its own draw, as <see cref="shedRank"/> is.
+    /// </summary>
+    public int quietRank;
+
+    /// <summary>
     /// The power it gives at its best, in watts (Framework 0.722.0, MS14: a generator). Its stages' <see cref="Effect_PowerOutput"/> take it
     /// lower; its power comp is a <see cref="CompPowerPlantPhobosMachine"/>. Nought: it gives none.
     /// </summary>
@@ -109,6 +116,7 @@ public class CompProperties_PhobosMachine : CompProperties
         if (systems.Count == 0) yield return "a machine comp with no systems";
         if (parentDef.tickerType == TickerType.Never) yield return "a machine comp on a building that never ticks: its systems would never run";
         if (shedRank < 0 || shedRank > MachineShedding.Ranks) yield return "shedRank runs from 0 (never shed) to " + MachineShedding.Ranks;
+        if (quietRank < 0) yield return "quietRank runs from 0 (stays on when rigged for quiet) up";
         foreach (string? name in new[] { drawQuantity, speedQuantity })
         {
             if (name.NullOrEmpty()) continue;

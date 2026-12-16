@@ -1,0 +1,46 @@
+[
+ {
+  "name": "bridges",
+  "title": "The bridges between rooms: a stores trunk (a shelf against a hatch) and a fuel feeder (one cell each)",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
+    "role": "our approved generator hall, the owner's pick of 16 Dec 2026, seen from above: these two pieces stand against it; match its camera, outline weight, shading, colours and materials; do not draw the hall"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosFramework_StoresTrunk (a one-cell shelf built against a hatch; its picture also serves the stores rack inside, PhobosWalkInRack) and PhobosFramework_FuelFeeder (a one-cell pump that fills the tanks beside it), docs/development/rooms-that-close.md, RL13 and RL15 (Framework 0.733.0)",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Bridges",
+   "size": "one cell each, 64 px in game at normal zoom; each is near 500 px here",
+   "why": "both are built and stand on the map, so in the game world and the paid route (assets/AGENTS.md); until picked they borrow the game's small shelf and moisture pump by path, nothing of the game's shipped",
+   "note": "two on one sheet, to spend less; a script cuts them apart. The trunk turns, so its shipped picture is its south face with the others made by script (Graphic_Multi); the feeder does not turn",
+   "sheet": [
+    2,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "StoresTrunk",
+     "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Bridges/StoresTrunk_south.png",
+     "size": 128,
+     "square": true
+    },
+    {
+     "name": "FuelFeeder",
+     "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Bridges/FuelFeeder.png",
+     "size": 128,
+     "square": true
+    }
+   ]
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nCreate ORIGINAL game sprites of TWO SQUARE OBJECTS, each a single floor tile seen from straight above. Image 1 is our approved generator hall from the same game: these stand against it, so match its camera, outline weight, shading, colours and materials exactly; do not draw the hall.\n\nLandscape canvas, plain pure white background, holding a SHEET OF 2 SEPARATE SQUARE OBJECTS in 2 equal columns in one row. Each object is a square, centred in its own column, fills about 80 percent of its width, and touches no other: wide clear white lies between them. Nothing joins them. LEFT: a low SQUARE STEEL SHELF seen from above: a frame of worn grey steel angle with two flat slatted shelf tops, a raised lip round its edge, an empty open top, and along its top edge a short wide rectangular hatch flap of darker steel with two hinges, as if the shelf feeds through a wall. RIGHT: a small SQUARE FUEL PUMP seen from above: a squat box of steel painted muted amber, a round pump housing in its centre with a black motor cap, two short black hoses coiled on its top ending in brass nozzles, and a narrow faded safety-yellow band along one edge.\n\nMaterials: worn grey steel, darker steel, muted amber paint, black rubber, a little dull brass, one small faded safety-yellow band.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read at once when drawn only 64 pixels wide.\n\nNo goods on the shelf, no smoke, fire, glow, spills, people, text, letters, numbers, logos, dials, gauges, screens, lamps, loose cables or tools. No floor, concrete, slab, grid lines, ground or shadow outside the objects, no perspective or tilt."
+ }
+]
