@@ -32,18 +32,33 @@ public static class CabinRooms
     public static PhobosRoomLedger? Ledger(CompPhobosVehicleCabin comp) => GameComponent_PhobosRooms.Current?.Room(comp, RoomKey);
 
     /// <summary>The cabin's ledger if it is closed now, without making one.</summary>
-    public static PhobosRoomLedger? ClosedLedger(CompPhobosVehicleCabin? comp)
+    public static PhobosRoomLedger? ClosedLedger(CompPhobosVehicleCabin? comp) => LedgerIfAny(comp) is { closed: true } ledger ? ledger : null;
+
+    /// <summary>The cabin's ledger, open or closed, without making one.</summary>
+    static PhobosRoomLedger? LedgerIfAny(CompPhobosVehicleCabin? comp)
     {
         if (comp == null || !comp.Props.closes || GameComponent_PhobosRooms.Current is not { } rooms) return null;
-        string hostId = comp.parent.GetUniqueLoadID();
-        foreach (PhobosRoomLedger ledger in rooms.LedgersOf(hostId))
-            if (ledger.roomKey == RoomKey && ledger.closed) return ledger;
+        string hostId = comp.HostId;
+        foreach (PhobosRoomLedger ledger in rooms.Ledgers)
+            if (ledger.hostId == hostId && ledger.roomKey == RoomKey) return ledger;
         return null;
     }
 
-    /// <summary>The people held in a closed cabin, for those who count who is aboard (weight, oxygen, the seats' shared limit).</summary>
-    public static List<Pawn> HeldPeople(CompPhobosVehicleCabin? comp) =>
-        ClosedLedger(comp) is { } ledger ? ledger.Held.OfType<Pawn>().ToList() : new List<Pawn>();
+    static readonly List<Pawn> nobody = new();
+
+    /// <summary>
+    /// The people held in a closed cabin, for those who count who is aboard (weight, oxygen, the seats' shared limit). A shared empty list when
+    /// none are (A7): it is asked often, and most cabins are open or empty. Read it, never change it.
+    /// </summary>
+    public static IReadOnlyList<Pawn> HeldPeople(CompPhobosVehicleCabin? comp)
+    {
+        if (ClosedLedger(comp) is not { } ledger || ledger.Held.Count == 0) return nobody;
+        var people = new List<Pawn>();
+        ThingOwner<Thing> held = ledger.Held;
+        for (int index = 0; index < held.Count; index++)
+            if (held[index] is Pawn pawn) people.Add(pawn);
+        return people.Count == 0 ? nobody : people;
+    }
 
     /// <summary>The plan the cabin is laid out from now, as a key (RL6).</summary>
     static string PlanNow(CompPhobosVehicleCabin comp) => RoomLedgerRule.PlanKey(comp.Layout.rows);
@@ -109,6 +124,25 @@ public static class CabinRooms
                 new[] { new KeyValuePair<string, double>("kept", kept), new KeyValuePair<string, double>("rotTicks", rotTicks) });
     }
 
+    /// <summary>
+    /// <see cref="SetDown"/>, answering whether the cabin is now open (fault-read 16 Dec 2026, A1). The core's opening runs to its end once it
+    /// begins, so a throw that leaves the ledger still closed came before anything was set down: false, and the caller removes the map again.
+    /// A throw after it opened (in settling the food) is logged, and the cabin stays open.
+    /// </summary>
+    internal static bool TrySetDown(CompPhobosVehicleCabin comp, PhobosRoomLedger ledger, Map cabin, bool bare)
+    {
+        try
+        {
+            SetDown(comp, ledger, cabin, bare);
+            return true;
+        }
+        catch (Exception error)
+        {
+            VehicleSystemsMod.Logger.Error($"the cabin of {comp.Vehicle.LabelShort} did not open cleanly", error);
+            return !ledger.closed;
+        }
+    }
+
     /// <summary>Whether a closed cabin opens bare, set down from its ledger, rather than laid out afresh (RL6).</summary>
     internal static bool OpensBare(CompPhobosVehicleCabin comp, PhobosRoomLedger ledger) => RoomLedgerRule.OpensBare(ledger.planKey, PlanNow(comp));
 
@@ -116,7 +150,14 @@ public static class CabinRooms
     internal static void HostGone(CompPhobosVehicleCabin comp, Map? previousMap, IntVec3 at)
     {
         RoomHosts.Unregister(comp);
-        if (ClosedLedger(comp) is not { } ledger || ledger.Held.Count == 0) return;
+        // Open or closed (fault-read 16 Dec 2026, A6): an open cabin still holds what did not fit when it opened (RL7), and that is set ashore
+        // too. Its map is already emptied and removed by then (VehicleCabins.Evacuate runs first).
+        if (LedgerIfAny(comp) is not { } ledger) return;
+        if (!ledger.HoldsAnything)
+        {
+            GameComponent_PhobosRooms.Current?.Forget(ledger);
+            return;
+        }
         Map? to = previousMap is { Disposed: false } ? previousMap : Find.AnyPlayerHomeMap;
         if (to == null) return;
         RoomLedgers.SetAshore(ledger, to, previousMap == to && at.IsValid ? at : to.Center,
@@ -130,7 +171,8 @@ public static class CabinRooms
         if (GameComponent_PhobosRooms.Current is not { } rooms) return;
         foreach (PhobosRoomLedger ledger in rooms.Ledgers.ToList())
         {
-            if (ledger.roomKey != RoomKey || !ledger.closed || ledger.Held.Count == 0) continue;
+            // Open ledgers too (A6). One still open as a map waits for that map to be emptied by the sweep that follows, then goes next hour.
+            if (ledger.roomKey != RoomKey || ledger.IsOpen) continue;
             if (RoomHosts.Of(ledger.hostId) is not CompPhobosVehicleCabin comp || !orphaned(comp.Vehicle)) continue;
             HostGone(comp, null, IntVec3.Invalid);
         }
@@ -165,8 +207,10 @@ public static class CabinRooms
     public static Gizmo? OrderGizmo(CompPhobosVehicleCabin comp)
     {
         VehiclePawn vehicle = comp.Vehicle;
-        if (!Closes(comp) || !VehicleCabins.Offered(vehicle) || !vehicle.Spawned) return null;
+        if (!comp.Props.closes || comp.Props.deckTent || !vehicle.Spawned || vehicle.Faction != Faction.OfPlayer || vehicle.Dead) return null;
         NamedArgument name = vehicle.LabelShort.Named("VEHICLE");
+        // Open is offered for a closed cabin whatever the "Walk-in cabins" setting says (fault-read 16 Dec 2026, A3), as carrying people out
+        // still works with it off: turning the setting off must never shut anyone in. Only going in and closing wait on the setting.
         if (ClosedLedger(comp) is { } ledger)
         {
             int people = ledger.Held.Count(static thing => thing is Pawn);
@@ -183,7 +227,7 @@ public static class CabinRooms
             if (VehicleCabins.OpenRefusal(comp) is { } refused) open.Disable(refused);
             return open;
         }
-        if (comp.Cabin == null) return null;
+        if (comp.Cabin == null || !Closes(comp) || !VehicleCabins.Offered(vehicle)) return null;
         var close = new Command_Action
         {
             defaultLabel = "PhobosCabinRoom_Close".Translate().Resolve(),

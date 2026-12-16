@@ -125,7 +125,14 @@ public static class VehicleCabins
                 Phobos.Framework.Vehicles.Rules.CabinLayoutRule.MapSide(layout.Plan.Length));
             Map map = PocketMapUtility.GeneratePocketMap(size, VehicleCabinDefOf.PhobosVehicleCabinMap, null, vehicle.Map);
             comp.SetCabin(map);
-            if (closed != null) CabinRooms.SetDown(comp, closed, map, bare);
+            if (closed != null && !CabinRooms.TrySetDown(comp, closed, map, bare))
+            {
+                // The ledger could not even begin to set down (fault-read 16 Dec 2026, A1): the map just made goes again and the cabin stays
+                // closed with everything still in it, rather than standing open and empty while its ledger says closed.
+                comp.SetCabin(null);
+                CloseMap(map);
+                return null;
+            }
             HoldAir(map);
             // A deck tent is noted apart, so its opening is never taken for a cabin's (Framework 0.217.0).
             if (comp.Props.deckTent)
@@ -346,7 +353,9 @@ public static class VehicleCabins
     static void Close(CompPhobosVehicleCabin comp, Map cabin)
     {
         VehiclePawn vehicle = comp.Vehicle;
-        SetDownLeftovers(cabin, vehicle.Map, vehicle.Position);
+        // What had nowhere to go beside the vehicle goes into its cargo (A12).
+        Phobos.Framework.Insides.InsidePassage.SetDownLeftovers(cabin, vehicle.Map, vehicle.Position,
+            thing => vehicle.inventory?.innerContainer is { } cargo && cargo.TryAdd(thing, canMergeWithExistingStacks: true));
         CloseMap(cabin);
         comp.SetCabin(null);
         if (Seen.Wants("vehicles.cabin-closed", vehicle)) Seen.Note("vehicles.cabin-closed", vehicle);

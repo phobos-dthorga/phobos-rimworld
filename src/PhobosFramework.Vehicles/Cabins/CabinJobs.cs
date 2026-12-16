@@ -36,17 +36,19 @@ public class JobDriver_PhobosEnterCabin : JobDriver
                 // time the note below runs (Framework 0.554.1: the Osprey's cabin threw there and its error recovery left the colonist
                 // idle, so the idle walk-out sent them straight back out).
                 VehiclePawn vehicle = Vehicle;
-                if (VehicleCabins.Of(vehicle) is not { } comp || VehicleCabins.Open(comp) is not { } cabin || VehicleCabins.WayOut(cabin) is not { } wayOut)
-                {
-                    Messages.Message("PhobosCabin_CouldNotOpen".Translate(vehicle.LabelShort.Named("VEHICLE")), vehicle, MessageTypeDefOf.RejectInput, historical: false);
-                    return;
-                }
                 bool carrying = pawn.carryTracker?.CarriedThing is Pawn;
-                // Several may walk up together: the last ones find it full at the door (Framework 0.211.1).
+                // Several may walk up together: the last ones find it full at the door (Framework 0.211.1). Asked before the cabin opens, as
+                // the walk-in machine's job does (fault-read 16 Dec 2026, A9), so a full closed cabin is not set down for nobody. A closed
+                // cabin's held people count toward its places (Occupants), so the answer is the same open or closed.
                 if (VehicleCabins.EnterRefusal(vehicle, carrying ? 2 : 1) is string full)
                 {
                     Messages.Message("PhobosCabin_CannotEnter".Translate(vehicle.LabelShort.Named("VEHICLE"), full.Named("REASON")), vehicle, MessageTypeDefOf.RejectInput, historical: false);
                     Seen.Note("vehicles.cabin-full", vehicle);
+                    return;
+                }
+                if (VehicleCabins.Of(vehicle) is not { } comp || VehicleCabins.Open(comp) is not { } cabin || VehicleCabins.WayOut(cabin) is not { } wayOut)
+                {
+                    Messages.Message("PhobosCabin_CouldNotOpen".Translate(vehicle.LabelShort.Named("VEHICLE")), vehicle, MessageTypeDefOf.RejectInput, historical: false);
                     return;
                 }
                 if (!VehicleCabins.Move(pawn, cabin, wayOut.Position, vehicle)) return;

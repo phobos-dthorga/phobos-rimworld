@@ -47,7 +47,7 @@ public sealed class MachineService : IBuildingWork, IExposable
     public bool Inside => Current is { } current && current.spec.inside && comp.WalkIn != null;
 
     /// <summary>A large repair inside is wanted and everything for it is brought: a team may go in and do it.</summary>
-    public bool InsideReady => Inside && Missing().Count == 0 && comp.WalkIn!.MayWork;
+    public bool InsideReady => Inside && AllBrought && comp.WalkIn!.MayWork;
 
     /// <summary>Everything is brought for a large repair inside, but it waits for the player to switch the machine off (card wi-inside-while-running).</summary>
     bool WaitsForSwitchOff => Inside && comp.WalkIn is { MayWork: false };
@@ -66,7 +66,7 @@ public sealed class MachineService : IBuildingWork, IExposable
         if (Current is { } current)
         {
             if (!Wants(current.spec, current.state, current.quantity)) StopWork(comp.parent.Map);
-            else if (WaitsForSwitchOff && Missing().Count == 0 && Seen.Wants("walk-in.waits-for-switch", comp.parent)) Seen.Note("walk-in.waits-for-switch", comp.parent, current.spec.label);
+            else if (WaitsForSwitchOff && AllBrought && Seen.Wants("walk-in.waits-for-switch", comp.parent)) Seen.Note("walk-in.waits-for-switch", comp.parent, current.spec.label);
             return;
         }
         foreach (MachineSystemState state in comp.States)
@@ -117,7 +117,23 @@ public sealed class MachineService : IBuildingWork, IExposable
     public float Progress => Current is { } current ? BuildingUpgradeRule.Progress(workDone, current.spec.work) : 0f;
 
     /// <summary>Ready for the builders at the hatch: a large repair done inside (<see cref="Inside"/>) never is, as its work is the team's inside.</summary>
-    public bool ReadyForWork => Current != null && !Inside && Missing().Count == 0;
+    public bool ReadyForWork => Current != null && !Inside && AllBrought;
+
+    /// <summary>
+    /// Whether everything for the work at hand is brought: <see cref="Missing"/> with nothing missing, without making its lists (fault-read
+    /// 16 Dec 2026, A14), since the work givers and the repair job ask on every pass and every tick.
+    /// </summary>
+    public bool AllBrought
+    {
+        get
+        {
+            if (Current is not { } current) return true;
+            List<ThingDefCountClass> cost = current.spec.costList;
+            for (int i = 0; i < cost.Count; i++)
+                if ((delivered.TryGetValue(cost[i].thingDef, out int count) ? count : 0) < cost[i].count) return false;
+            return true;
+        }
+    }
 
     public List<(ThingDef what, int count)> Missing()
     {

@@ -41,10 +41,20 @@ public static class RoomHosts
     public static IPhobosRoomHost? Of(string hostId) => Live().TryGetValue(hostId, out IPhobosRoomHost? host) ? host : null;
 
     /// <summary>For a host's <see cref="IThingHolder.GetChildHolders"/>: its rooms' ledgers, so the game reaches the people and things they hold.</summary>
+    /// <para>Cost (fault-read 16 Dec 2026, A7): the game asks on every count of a map's people, so this builds no string and no iterator. A
+    /// ledger is matched to its host by reference once it knows it; only one not yet attached (early in a load) is matched by load ID. A ledger
+    /// holding nothing is left out, as it has nothing for the game to reach.</para>
     public static void AppendRooms(IPhobosRoomHost host, List<IThingHolder> outChildren)
     {
         if (GameComponent_PhobosRooms.Current is not { } rooms || host.RoomHost == null) return;
-        foreach (PhobosRoomLedger ledger in rooms.LedgersOf(host.RoomHost.GetUniqueLoadID())) outChildren.Add(ledger);
+        IReadOnlyList<PhobosRoomLedger> ledgers = rooms.Ledgers;
+        string? hostId = null;
+        for (int index = 0; index < ledgers.Count; index++)
+        {
+            PhobosRoomLedger ledger = ledgers[index];
+            if (!ledger.HoldsAnything) continue;
+            if (ledger.host == host || (ledger.host == null && ledger.hostId == (hostId ??= host.RoomHost.GetUniqueLoadID()))) outChildren.Add(ledger);
+        }
     }
 }
 
@@ -124,7 +134,9 @@ public sealed class GameComponent_PhobosRooms : GameComponent
             if (RoomHosts.Of(ledger.hostId) is { } host) ledger.host = host;
         // A game's start: a closed room whose host never loaded has lost its mod (or its host was lost without being destroyed). Its people and
         // goods are set down at home, after the maps exist (RL10).
-        if (ledgers.Any(static ledger => ledger.host == null && ledger.closed && ledger.HoldsAnything))
+        // Open or closed (fault-read 16 Dec 2026, A6): an open room still holds what did not fit when it opened (RL7). One with no host that holds
+        // nothing, is not closed and stands open as no map is forgotten.
+        if (ledgers.Any(static ledger => ledger.host == null && !ledger.IsOpen && (ledger.HoldsAnything || !ledger.closed)))
             LongEventHandler.ExecuteWhenFinished(EmptyOrphans);
     }
 
@@ -132,7 +144,12 @@ public sealed class GameComponent_PhobosRooms : GameComponent
     {
         foreach (PhobosRoomLedger ledger in ledgers.ToList())
         {
-            if (ledger.host != null || !ledger.closed || !ledger.HoldsAnything) continue;
+            if (ledger.host != null || ledger.IsOpen) continue;
+            if (!ledger.HoldsAnything)
+            {
+                if (!ledger.closed) Forget(ledger);
+                continue;
+            }
             if (Find.AnyPlayerHomeMap is not { } home) return;
             RoomLedgers.SetAshore(ledger, home, home.Center, "PhobosRooms_HostGone".Translate().Resolve());
             Forget(ledger);

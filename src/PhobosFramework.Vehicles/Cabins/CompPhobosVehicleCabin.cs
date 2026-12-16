@@ -67,6 +67,11 @@ public class CompPhobosVehicleCabin : ThingComp, IPhobosRoomHost
     static readonly IReadOnlyList<string> roomKeys = new[] { CabinRooms.RoomKey };
 
     public Thing RoomHost => parent;
+
+    [Unsaved] string? hostId;
+
+    /// <summary>The vehicle's load ID, as its rooms' ledgers name it: kept once worked out (A7), since a thing's load ID never changes. Not saved.</summary>
+    public string HostId => hostId ??= parent.GetUniqueLoadID();
     public IReadOnlyList<string> RoomKeys => roomKeys;
     public ThingOwner GetDirectlyHeldThings() => null!;
 

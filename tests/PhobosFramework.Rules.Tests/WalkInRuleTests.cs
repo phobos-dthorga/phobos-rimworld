@@ -69,4 +69,12 @@ public class WalkInRuleTests
         Assert.False(WalkInRule.ShouldSwitchBackOn(false, false));
         Assert.False(WalkInRule.ShouldSwitchBackOn(true, true));
     }
+
+    [Fact]
+    public void ThePlayersTouchOnTheSwitchEndsTheBuildersLockOut()
+    {
+        Assert.True(WalkInRule.LockOutStands(true, false));
+        Assert.False(WalkInRule.LockOutStands(true, true));
+        Assert.False(WalkInRule.LockOutStands(false, false));
+    }
 }

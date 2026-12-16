@@ -99,7 +99,29 @@ public class JobDriver_PhobosWalkInRepair : JobDriver
     /// <summary>The repair finished this job: the service is done then, and that is no failure.</summary>
     bool finished;
 
-    MachineService? Service => WalkIns.InsideOf(pawn.Map)?.Service;
+    /// <summary>The machine whose inside the colonist works in, and the map it was found for: a cache, worked out again when the map changes.</summary>
+    CompPhobosWalkIn? machine;
+    Map? machineFor;
+
+    /// <summary>
+    /// The machine whose inside this is, kept on the job (fault-read 16 Dec 2026, A14): the repair asks for it every tick, and finding it is a
+    /// search of the inside's things for its way out.
+    /// </summary>
+    CompPhobosWalkIn? Machine
+    {
+        get
+        {
+            Map map = pawn.Map;
+            if (map != machineFor)
+            {
+                machine = WalkIns.InsideOf(map);
+                machineFor = map;
+            }
+            return machine;
+        }
+    }
+
+    MachineService? Service => Machine?.Service;
 
     // One at each work point: the point is where one person stands, so the points say how many hands (WR10).
     public override bool TryMakePreToilReservations(bool errorOnFailed) => pawn.Reserve(TargetA, job, 1, -1, null, errorOnFailed);
@@ -122,8 +144,8 @@ public class JobDriver_PhobosWalkInRepair : JobDriver
         Toil work = ToilMaker.MakeToil("PhobosWalkInRepair");
         work.initAction = () =>
         {
-            ThingWithComps? machine = WalkIns.InsideOf(pawn.Map)?.parent;
-            if (machine != null && Seen.Wants("walk-in.many-hands", machine) && AnotherAtIt()) Seen.Note("walk-in.many-hands", machine, pawn.LabelShort + " joined");
+            ThingWithComps? at = Machine?.parent;
+            if (at != null && Seen.Wants("walk-in.many-hands", at) && AnotherAtIt()) Seen.Note("walk-in.many-hands", at, pawn.LabelShort + " joined");
         };
         work.tickIntervalAction = delta =>
         {
@@ -179,7 +201,14 @@ public class WorkGiver_PhobosGoIntoWalkIn : WorkGiver_Scanner
 
     public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForGroup(ThingRequestGroup.Undefined);
 
-    public override bool ShouldSkip(Pawn pawn, bool forced = false) => !Wanting(pawn).Any();
+    /// <summary>Asked on every pass of every builder: a plain loop that stops at the first machine wanting a team (A14).</summary>
+    public override bool ShouldSkip(Pawn pawn, bool forced = false)
+    {
+        IReadOnlyList<CompPhobosWalkIn> all = MapRegistry<CompPhobosWalkIn>.On(pawn.Map);
+        for (int i = 0; i < all.Count; i++)
+            if (WantsTeam(all[i], pawn)) return false;
+        return true;
+    }
 
     public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => Wanting(pawn).Select(comp => (Thing)comp.parent);
 
@@ -188,9 +217,12 @@ public class WorkGiver_PhobosGoIntoWalkIn : WorkGiver_Scanner
         IReadOnlyList<CompPhobosWalkIn> all = MapRegistry<CompPhobosWalkIn>.On(pawn.Map);
         for (int i = 0; i < all.Count; i++)
         {
-            if (all[i].parent.Faction == pawn.Faction && all[i].Service is { InsideReady: true }) yield return all[i];
+            if (WantsTeam(all[i], pawn)) yield return all[i];
         }
     }
+
+    /// <summary>A machine of the colonist's own faction with a large repair ready for a team inside.</summary>
+    static bool WantsTeam(CompPhobosWalkIn comp, Pawn pawn) => comp.parent.Faction == pawn.Faction && comp.Service is { InsideReady: true };
 
     public override Job? JobOnThing(Pawn pawn, Thing thing, bool forced = false)
     {

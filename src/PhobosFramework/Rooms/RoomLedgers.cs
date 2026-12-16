@@ -109,13 +109,21 @@ public static class RoomLedgers
         lift.SortByDescending(SetDownOrder);
         foreach (Thing thing in lift) thing.PreSwapMap();
         var liftedIds = new List<int>(lift.Count);
+        // Lifted off the map but refused by the ledger (fault-read 16 Dec 2026, A10): kept here, so a failed close can put them back too.
+        var notHeld = new List<(Thing Thing, IntVec3 Cell, Rot4 Rotation)>();
         foreach (Thing thing in lift)
         {
             bool drafted = thing is Pawn { drafter.Drafted: true };
+            IntVec3 stood = thing.Position;
+            Rot4 facing = thing.Rotation;
             if (thing.Spawned) thing.DeSpawn(DestroyMode.WillReplace);
             if (thing is Pawn pawn) pawn.playerSettings?.Notify_MapRemoved(map);
             liftedIds.Add(thing.thingIDNumber);
-            if (!ledger.Held.TryAdd(thing, canMergeWithExistingStacks: false)) continue;
+            if (!ledger.Held.TryAdd(thing, canMergeWithExistingStacks: false))
+            {
+                notHeld.Add((thing, stood, facing));
+                continue;
+            }
             ledger.places.Add(new PhobosHeldPlace
             {
                 thing = thing, x = thing.Position.x, z = thing.Position.z, rotation = thing.Rotation.AsInt, drafted = drafted,
@@ -129,6 +137,7 @@ public static class RoomLedgers
         {
             Logger.Warn($"room {ledger.roomKey} of {ledger.hostId} not closed: {missing.Count} lifted but not held, {stray.Count} left on the map; setting everything back");
             SetDownThings(ledger, map, bare: true);
+            PutBack(notHeld, map);
             ledger.ClearLayers();
             why = "PhobosRooms_CheckFailed".Translate((missing.Count + stray.Count).Named("COUNT")).Resolve();
             return false;
@@ -141,6 +150,19 @@ public static class RoomLedgers
         ledger.openMap = null;
         if (map.Parent is PocketMapParent) RemovePocketMap(map);
         return true;
+    }
+
+    /// <summary>A failed close: what the ledger refused goes back where it stood, or nearby (A10).</summary>
+    static void PutBack(List<(Thing Thing, IntVec3 Cell, Rot4 Rotation)> notHeld, Map map)
+    {
+        foreach ((Thing thing, IntVec3 cell, Rot4 rotation) in notHeld)
+        {
+            if (thing.Spawned || thing.Destroyed) continue;
+            if (thing.def.category == ThingCategory.Item) GenPlace.TryPlaceThing(thing, cell, map, ThingPlaceMode.Near);
+            else GenSpawn.Spawn(thing, cell, map, rotation, WipeMode.VanishOrMoveAside);
+            if (thing.Spawned) thing.PostSwapMap();
+            else Logger.Warn($"{thing.LabelShort} could not be put back after a failed close");
+        }
     }
 
     /// <summary>Removes a pocket map the game's way, keeping the world view the player had (as the cabins do).</summary>
@@ -178,8 +200,11 @@ public static class RoomLedgers
                 ledger.temperatures.Add(packed);
                 ledger.temperatures.Add((int)Math.Round(room.Temperature * 100f));
             }
+            // Cell designations only (fault-read 16 Dec 2026, A1): the game's list for a cell also holds those on the things standing there,
+            // which WriteMarks keeps on their things. Set down on a bare cell, one of those made the game throw part-way through opening.
             foreach (Designation designation in map.designationManager.AllDesignationsAt(cell))
-                ledger.marks.Add(new PhobosHeldMark { kind = "designation", cell = packed, designation = designation.def });
+                if (IsCellDesignation(designation.def))
+                    ledger.marks.Add(new PhobosHeldMark { kind = "designation", cell = packed, designation = designation.def });
         }
         foreach (Zone zone in map.zoneManager.AllZones)
         {
@@ -275,7 +300,13 @@ public static class RoomLedgers
     /// </summary>
     public static int Open(PhobosRoomLedger ledger, Map map, bool bare)
     {
-        if (bare) SetDownLayers(ledger, map);
+        // Opening always runs to its end (fault-read 16 Dec 2026, A1): a layer, a thing or a mark that throws is named in the log and passed
+        // over, so the ledger never stays closed with half its room set down on an open map. What could not be set down stays held (RL7).
+        if (bare)
+        {
+            try { SetDownLayers(ledger, map); }
+            catch (Exception error) { Logger.Error($"room {ledger.roomKey} of {ledger.hostId}: its floors, zones or marks were not all set down: {error}"); }
+        }
         int kept = SetDownThings(ledger, map, bare);
         ledger.ClearLayers();
         ledger.closed = false;
@@ -354,12 +385,16 @@ public static class RoomLedgers
         }
         foreach (PhobosHeldMark mark in ledger.marks)
         {
-            if (mark.kind != "designation" || mark.thing != null || mark.designation == null || mark.cell < 0) continue;
+            // A thing's designation saved as a cell mark before the fix of A1 is passed over: its thing's own mark sets it down.
+            if (mark.kind != "designation" || mark.thing != null || !IsCellDesignation(mark.designation) || mark.cell < 0) continue;
             IntVec3 cell = Cell(mark.cell);
             if (cell.InBounds(map) && map.designationManager.DesignationAt(cell, mark.designation) == null)
                 map.designationManager.AddDesignation(new Designation(cell, mark.designation));
         }
     }
+
+    /// <summary>Whether a designation is set on a cell (mining, a floor to smooth) rather than on a thing (haul, deconstruct, uninstall).</summary>
+    static bool IsCellDesignation(DesignationDef? def) => def != null && def.targetType == TargetType.Cell;
 
     /// <summary>Things, then people, then what points at them. The number still held after.</summary>
     static int SetDownThings(PhobosRoomLedger ledger, Map map, bool bare)
@@ -382,7 +417,16 @@ public static class RoomLedgers
             }
             IntVec3 cell = place != null ? new IntVec3(place.x, 0, place.z) : map.Center;
             Rot4 rotation = place != null ? new Rot4(place.rotation) : thing.Rotation;
-            if (SetDown(ledger, thing, cell, rotation, map) is { } down) spawned.Add(down);
+            try
+            {
+                if (SetDown(ledger, thing, cell, rotation, map) is { } down) spawned.Add(down);
+            }
+            catch (Exception error)
+            {
+                // One thing that throws never stops the rest (A1): it stays held, or stands where it got to.
+                Logger.Error($"room {ledger.roomKey} of {ledger.hostId}: {thing.LabelShort} not set down: {error}");
+                KeepIfLost(ledger, thing, spawned);
+            }
         }
         foreach (Pawn pawn in ledger.Held.OfType<Pawn>().ToList())
         {
@@ -390,11 +434,19 @@ public static class RoomLedgers
             IntVec3 cell = place != null ? new IntVec3(place.x, 0, place.z) : map.Center;
             if (!cell.InBounds(map) || !cell.Standable(map)) cell = CellFinder.StandableCellNear(cell.InBounds(map) ? cell : map.Center, map, 8f);
             if (!cell.IsValid) continue;
-            ledger.Held.Remove(pawn);
-            GenSpawn.Spawn(pawn, cell, map, place != null ? new Rot4(place.rotation) : Rot4.South);
-            if (pawn.drafter != null && place != null) pawn.drafter.Drafted = place.drafted;
-            if ((pawn.Downed || pawn.Deathresting) && map.thingGrid.ThingAt<Building_Bed>(pawn.Position) is { } bed) RestUtility.TuckIntoBed(bed, pawn, pawn, rescued: false);
-            spawned.Add(pawn);
+            try
+            {
+                ledger.Held.Remove(pawn);
+                GenSpawn.Spawn(pawn, cell, map, place != null ? new Rot4(place.rotation) : Rot4.South);
+                spawned.Add(pawn);
+                if (pawn.drafter != null && place != null) pawn.drafter.Drafted = place.drafted;
+                if ((pawn.Downed || pawn.Deathresting) && map.thingGrid.ThingAt<Building_Bed>(pawn.Position) is { } bed) RestUtility.TuckIntoBed(bed, pawn, pawn, rescued: false);
+            }
+            catch (Exception error)
+            {
+                Logger.Error($"room {ledger.roomKey} of {ledger.hostId}: {pawn.LabelShort} not set down: {error}");
+                KeepIfLost(ledger, pawn, spawned);
+            }
         }
         SetDownMarks(ledger, map);
         if (bare)
@@ -404,6 +456,17 @@ public static class RoomLedgers
         foreach (Thing thing in spawned)
             if (!thing.Destroyed) thing.PostSwapMap();
         return ledger.Held.Count;
+    }
+
+    /// <summary>After a throw while setting a thing down: one that ended on no map and in no holder goes back into the ledger, never lost.</summary>
+    static void KeepIfLost(PhobosRoomLedger ledger, Thing thing, List<Thing> spawned)
+    {
+        if (thing.Spawned)
+        {
+            if (!spawned.Contains(thing)) spawned.Add(thing);
+            return;
+        }
+        if (!thing.Destroyed && thing.holdingOwner == null) ledger.Held.TryAdd(thing, canMergeWithExistingStacks: false);
     }
 
     /// <summary>One held thing set down at its cell, or nearby; a building that no longer fits packed and set down nearby; null when it stays held.</summary>
@@ -457,22 +520,28 @@ public static class RoomLedgers
         foreach (PhobosHeldMark mark in ledger.marks)
         {
             if (mark.thing is not { Spawned: true } thing || thing.Map != map) continue;
-            switch (mark.kind)
-            {
-                case "bill":
-                case "billCount":
-                    if (thing is not IBillGiver { BillStack: { } bills } || mark.index >= bills.Count || Store(map, mark.text) is not { } store) break;
-                    if (mark.kind == "bill") bills[mark.index].SetStoreMode(BillStoreModeDefOf.SpecificStockpile, store);
-                    else if (bills[mark.index] is Bill_Production production) production.SetIncludeGroup(store);
-                    break;
-                case "power":
-                    if (thing.TryGetComp<CompPowerTrader>() is { } power) power.PowerOn = mark.on;
-                    break;
-                case "designation":
-                    if (mark.designation != null && map.designationManager.DesignationOn(thing, mark.designation) == null)
-                        map.designationManager.AddDesignation(new Designation(thing, mark.designation));
-                    break;
-            }
+            try { SetDownMark(mark, thing, map); }
+            catch (Exception error) { Logger.Error($"room {ledger.roomKey} of {ledger.hostId}: a {mark.kind} mark on {thing.LabelShort} not set down: {error}"); }
+        }
+    }
+
+    static void SetDownMark(PhobosHeldMark mark, Thing thing, Map map)
+    {
+        switch (mark.kind)
+        {
+            case "bill":
+            case "billCount":
+                if (thing is not IBillGiver { BillStack: { } bills } || mark.index >= bills.Count || Store(map, mark.text) is not { } store) break;
+                if (mark.kind == "bill") bills[mark.index].SetStoreMode(BillStoreModeDefOf.SpecificStockpile, store);
+                else if (bills[mark.index] is Bill_Production production) production.SetIncludeGroup(store);
+                break;
+            case "power":
+                if (thing.TryGetComp<CompPowerTrader>() is { } power) power.PowerOn = mark.on;
+                break;
+            case "designation":
+                if (mark.designation is { targetType: TargetType.Thing } && map.designationManager.DesignationOn(thing, mark.designation) == null)
+                    map.designationManager.AddDesignation(new Designation(thing, mark.designation));
+                break;
         }
     }
 

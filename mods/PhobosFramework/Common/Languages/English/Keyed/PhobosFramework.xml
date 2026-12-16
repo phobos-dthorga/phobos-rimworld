@@ -211,6 +211,7 @@
   <PhobosFramework_MachineServiceWaitsOff>A team of builders is ready to go inside to {WORK}, once it is switched off.</PhobosFramework_MachineServiceWaitsOff>
   <!-- Walk-in machines: going in and out of a machine's inside (Framework 0.723.0). -->
   <PhobosInside_NoRoom>There is nowhere for {PAWN} to stand on the other side.</PhobosInside_NoRoom>
+  <PhobosInside_LeftoversLost>Nowhere was free to set these down as the inside was emptied, so they were lost: {THINGS}.</PhobosInside_LeftoversLost>
   <PhobosWalkIn_Enter>Go inside the {MACHINE}</PhobosWalkIn_Enter>
   <PhobosWalkIn_CannotEnter>Cannot go inside the {MACHINE}: {REASON}</PhobosWalkIn_CannotEnter>
   <PhobosWalkIn_Leave>Leave, out beside the {MACHINE}</PhobosWalkIn_Leave>

@@ -42,6 +42,14 @@ public partial class CompPhobosMachine
     /// <summary>The share of its net's supply that was used at the last look, 0 to 1.</summary>
     public double NetLoad => netLoad;
 
+    /// <summary>
+    /// The share of its full heat it gives its room now, 0 to 1 (fault-read 16 Dec 2026, A4): what it burns, as a share of its burn at full
+    /// load, since the fuel's energy is what ends as heat. Nothing while it gives no power (stopped by a stage, stalled, switched off, out of
+    /// fuel or broken down). Read live, with the net's load from the last look. A gameplay simplification: all of a set's waste heat goes to
+    /// its room, in step with its fuel, with no warm-up or cool-down of the engine itself.
+    /// </summary>
+    public float HeatShare => (float)FuelEnergyRule.BurnShare(netLoad, Props.idleBurnShare, Generating);
+
     /// <summary>Burns its fuel for the time since the last look, by the share of what it gives that its net uses.</summary>
     void RunGenerator(double hours)
     {
@@ -97,4 +105,46 @@ public class CompPowerPlantPhobosMachine : CompPowerPlant
     }
 
     protected override float DesiredPowerOutput => machine?.OwnOutput ?? -Props.PowerConsumption;
+}
+
+/// <summary>
+/// The heat a generating machine gives its room (fault-read 16 Dec 2026, A4): the game's powered heat pusher, which also needs the machine to
+/// be giving power, and gives its Def's <c>heatPerSecond</c> by the machine's <see cref="CompPhobosMachine.HeatShare"/>. The game's own asks
+/// only that the power comp is on, and a power plant stays "on" while it gives nothing, so a stalled or overheated hall went on heating at
+/// full and an overheated hall could never cool.
+/// </summary>
+public class CompHeatPusherPhobosMachine : CompHeatPusherPowered
+{
+    /// <summary>The game's rare tick is 250 ticks, against the 60 its heat pushers count a second of heat by (as the game's own comp writes it).</summary>
+    const float RareTickSeconds = GenTicks.TickRareInterval / 60f;
+    const int PushInterval = 60;
+
+    CompPhobosMachine? machine;
+
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        machine = parent.GetComp<CompPhobosMachine>();
+    }
+
+    public override bool ShouldPushHeatNow => base.ShouldPushHeatNow && (machine == null || machine.Generating);
+
+    float Share => machine?.HeatShare ?? 1f;
+
+    // The game's CompHeatPusher pushes its full heat in these two; they are replaced, not extended, so no full push happens besides ours.
+    // ThingComp's own CompTick and CompTickRare are empty, so nothing else is skipped.
+    public override void CompTick()
+    {
+        if (parent.IsHashIntervalTick(PushInterval) && ShouldPushHeatNow) Push(Props.heatPerSecond * Share);
+    }
+
+    public override void CompTickRare()
+    {
+        if (ShouldPushHeatNow) Push(Props.heatPerSecond * RareTickSeconds * Share);
+    }
+
+    void Push(float heat)
+    {
+        if (heat > 0f) GenTemperature.PushHeat(parent.PositionHeld, parent.MapHeld, heat);
+    }
 }

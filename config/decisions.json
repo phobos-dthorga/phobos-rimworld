@@ -156,6 +156,32 @@
       "why": "Keep the field now and forbid building in it later: a real footprint risks overlapping buildings in saves that already have a station.",
       "from": "docs/development/fault-read-2026-12-16.md",
       "asked": "2026-12-16"
+    },
+    {
+      "id": "rtg-dose-cabin",
+      "question": "Loose radioisotope generators carried in a vehicle give a small dose to the people aboard. Should people in the vehicle's walk-in cabin get it too?",
+      "context": "A13 of the fault-read of 16 Dec. Today only the people in the vehicle's seats are dosed; the cabin's people already count as aboard for weight, air and the shared seats.",
+      "options": [
+        {
+          "id": "seats-and-cabin",
+          "label": "Seats and cabin alike",
+          "detail": "Everyone aboard is dosed, a closed cabin's held people included."
+        },
+        {
+          "id": "seats-only",
+          "label": "Seats only, as now",
+          "detail": "The cabin counts as shielded, and the guide says so."
+        },
+        {
+          "id": "cabin-share",
+          "label": "The cabin at a share",
+          "detail": "The cabin's people get an authored part of the dose, such as half, for the distance and the bulkhead."
+        }
+      ],
+      "lean": "seats-and-cabin",
+      "why": "Everywhere else the cabin's people count as aboard, so leaving them out of the dose is the odd one out. It is a two-line change.",
+      "from": "docs/development/fault-read-2026-12-16.md",
+      "asked": "2026-12-16"
     }
   ]
 }

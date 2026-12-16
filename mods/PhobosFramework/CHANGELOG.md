@@ -6,9 +6,11 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [0.735.0] - 2026-12-16 - Draft
 
-No setting is new or changed. The owner's answers of 16 Dec 2026 to the submarine plant's cards (docs/development/strategic-submarine-plant.md,
-SP11 and SP21; sp-water-limits "Read the tanks now"), and the fault-read of 16 Dec 2026 (docs/development/fault-read-2026-12-16.md;
-card fr-1216-fixes, "All now, the serious ones first"), with Signals and Society 0.502.0 and D'thorga Submarines 0.3.0.
+No setting is new or changed. The owner's answers of 16 Dec 2026 to the submarine plant's cards
+(docs/development/strategic-submarine-plant.md, SP11 and SP21; sp-water-limits "Read the tanks now"), and the fault-read of 16 Dec 2026
+(docs/development/fault-read-2026-12-16.md; card fr-1216-fixes, "All now, the serious ones first"), with Signals and Society 0.502.0
+and D'thorga Submarines 0.3.0. The generator halls' new heat source scales a hall's heat by its burn share, what it burns against full
+load from three tenths idle up to the whole (an agent choice, a gameplay simplification; card fr-1216-fixes, A4).
 
 ### Added
 
@@ -39,10 +41,32 @@ card fr-1216-fixes, "All now, the serious ones first"), with Signals and Society
 - **What the colony knew of plans whose faction is gone is forgotten** at the first day's pass after loading.
 - **Less memory and a little less work on the world map**: the territory map no longer keeps the last world in memory after you
   load another save, and a selected town looks up its raids less often.
+- **Reopening a closed cabin no longer stops half-way**: a cabin closed while something in it was marked for hauling or taking down
+  now opens with its walls, fittings and people back where they were, instead of leaving them stuck or piled up later.
+- **The colony is no longer lost while everyone sits in a closed cabin**: people held in a closed cabin count as your colonists, so the
+  game does not end with the whole crew aboard.
+- **A closed cabin can always be opened**: turning off "Walk-in cabins" no longer shuts anyone inside, as the Open button stays.
+- **A stopped generator hall stops heating its room**: a hall heats only while it gives power, and a lightly loaded hall gives less
+  heat, in step with the fuel it burns, so an overheated hall can cool down again.
+- **A hall's power switch shows what it really is during builders' repairs**: while builders have it switched off the button shows
+  Off, and if you take over the switch, the last builder out leaves it as you set it.
+- **Goods left over from a cabin's opening are no longer lost with the vehicle**: if the vehicle is wrecked or lost while its cabin is
+  open, what was still held is set down as well.
+- **A generator hall is switched back on after its team is evacuated**: a hall moved, wrecked or emptied with builders inside no
+  longer stays switched off and locked out.
+- **A full closed cabin stays closed**: a colonist turned away from a full cabin no longer opens it for nothing.
+- **Nothing vanishes when a cabin fails to close**: everything is put back where it stood.
+- **Things built inside a walk-in machine are kept when it empties**: a shelf or lamp you built inside is packed and set down
+  outside, an item with no room outside goes into the machine's stores or the vehicle's cargo, and you are told of anything that truly
+  had nowhere to go.
+- **Counting the colony's people costs less on maps with cabins, and builders inside a hall cost less each tick.**
 
 ### Save compatibility
 
 - Safe both ways: a raid held back by a warning now saves which plan it belongs to; older saves load with none, as before.
+- Halls left switched off and locked out in a save switch back on at their next look, halls in the middle of repairs have their
+  switch matched as the save loads, and a closed cabin holding a bad mark skips it as it opens. The halls' new heat source saves only
+  the game's own switch, so removing the mod is no less safe than before.
 
 ## [0.734.2] - 2026-12-16 - Draft
 

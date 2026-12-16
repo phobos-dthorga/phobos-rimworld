@@ -220,6 +220,7 @@ marked, for the owner to revise.
 | `sub-inland-floor` | C8 | A ladder hull can never dive inland, perhaps not off a shallow coast: change the floor? | **A coast map takes its deepest neighbouring sea, inland stays 30 m** (lean); allow the rungs the water reaches, with a floor per map; keep the rule |
 | `territory-land-cause` | D2 | "A home of yours on their land" never happens: how should it be decided? | **A second spread on the worker thread without the colony's homes** (lean: about twice the territory work, off the main thread, only when the land changes); count a home beside their land and reword; drop the cause |
 | `vlf-aerial-footprint` | F8 | Should the VLF towers become a real footprint with their paid picture? | **Keep the open aerial field** (lean, now; forbidding building in it later); a real footprint (stations in saves may overlap); keep the field and forbid building in it |
+| `rtg-dose-cabin` | A13 | Should people in a vehicle's walk-in cabin get the carried generators' dose too? | **Seats and cabin alike** (lean: they count as aboard everywhere else); seats only, the cabin shielded and the guide saying so; the cabin at an authored share, such as half |
 
 ## Read and found sound
 

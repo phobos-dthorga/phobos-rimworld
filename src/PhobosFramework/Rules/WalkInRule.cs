@@ -38,4 +38,11 @@ public static class WalkInRule
     /// <summary>Whether the last one out switches it back on: only what the builders switched off themselves, never the player's own switch.</summary>
     public static bool ShouldSwitchBackOn(bool lockedOutByBuilders, bool switchedOn) => lockedOutByBuilders && !switchedOn;
 
+    /// <summary>
+    /// Whether the builders' lock-out still stands (fault-read 16 Dec 2026, A5): it ends once the player has touched the switch since, which
+    /// the game shows as a wish the switch does not yet match (<paramref name="playerWantsFlick"/>). From then on the switch is the player's,
+    /// and the last one out leaves it as the player asked.
+    /// </summary>
+    public static bool LockOutStands(bool lockedOutByBuilders, bool playerWantsFlick) => lockedOutByBuilders && !playerWantsFlick;
+
 }

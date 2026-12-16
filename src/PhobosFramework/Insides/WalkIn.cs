@@ -119,11 +119,23 @@ public class CompPhobosWalkIn : ThingComp, IPhobosFarSide
     /// <summary>Whether a team may work on its large repair now, by the player's choice (<see cref="WalkInRule.MayWork"/>).</summary>
     public bool MayWork => WalkInRule.MayWork(SwitchedOn, BuildersLockOut && flick != null);
 
-    /// <summary>Sets its switch, as a builder at its panel does: at once, with nobody sent to flick it.</summary>
+    /// <summary>The game's power switch button shows, and the player's click changes, this wish rather than the switch itself.</summary>
+    static readonly HarmonyLib.AccessTools.FieldRef<CompFlickable, bool> wantSwitchOn = HarmonyLib.AccessTools.FieldRefAccess<CompFlickable, bool>("wantSwitchOn");
+
+    /// <summary>
+    /// Sets its switch, as a builder at its panel does: at once, with nobody sent to flick it. The switch's wish is set with it (fault-read
+    /// 16 Dec 2026, A5), so the game's button shows what the switch is, and no colonist is sent to flick it back.
+    /// </summary>
     internal void SetSwitch(bool on)
     {
-        if ((flick ??= parent.GetComp<CompFlickable>()) is { } f && f.SwitchIsOn != on) f.SwitchIsOn = on;
+        if ((flick ??= parent.GetComp<CompFlickable>()) is not { } f) return;
+        if (f.SwitchIsOn != on) f.SwitchIsOn = on;
+        wantSwitchOn(f) = on;
+        if (parent.Spawned) FlickUtility.UpdateFlickDesignation(parent);
     }
+
+    /// <summary>Whether the player has asked for the switch the other way since it was last set (the game's own flick wish).</summary>
+    internal bool PlayerWantsFlick => (flick ??= parent.GetComp<CompFlickable>()) is { } f && f.WantsFlick();
 
     public override void PostExposeData()
     {
@@ -154,6 +166,10 @@ public class CompPhobosWalkIn : ThingComp, IPhobosFarSide
     {
         base.PostSpawnSetup(respawningAfterLoad);
         MapRegistry<CompPhobosWalkIn>.Add(parent.Map, this);
+        // A save from before the fix of A5 has the builders' switch off with its wish left on: the wish is set to match, so it is not taken
+        // for the player's touch on the switch.
+        if (respawningAfterLoad && LockedOut && !SwitchedOn && PlayerWantsFlick && parent.Map.designationManager.DesignationOn(parent, DesignationDefOf.Flick) == null)
+            wantSwitchOn(flick!) = false;
         // The game walks up the holders from a stowed thing: through the hatch where the machine has one.
         stowage.parent ??= parent.GetComp<CompPhobosHatch>();
     }
@@ -174,13 +190,16 @@ public class CompPhobosWalkIn : ThingComp, IPhobosFarSide
     {
         base.CompTick();
         // Nothing at all while the inside is shut, which is most of its life (WR9); a look each 250 ticks while open, spread by its id.
-        if (inside != null && parent.IsHashIntervalTick(GenTicks.TickRareInterval)) WalkIns.Look(this);
+        if (!parent.IsHashIntervalTick(GenTicks.TickRareInterval)) return;
+        if (inside != null) WalkIns.Look(this);
+        else if (LockedOut) WalkIns.EndStaleLockOut(this);
     }
 
     public override void CompTickRare()
     {
         base.CompTickRare();
         if (inside != null) WalkIns.Look(this);
+        else if (LockedOut) WalkIns.EndStaleLockOut(this);
     }
 
     public override string? CompInspectStringExtra()
@@ -337,6 +356,8 @@ public static class WalkIns
             return;
         }
         HoldAir(comp, map);
+        // The player has taken the switch since the builders locked it out (A5): it is theirs now, and nobody switches it back on.
+        if (comp.LockedOut && !WalkInRule.LockOutStands(comp.LockedOut, comp.PlayerWantsFlick)) comp.LockedOut = false;
         if (Running(comp) && comp.Loud is { } loud)
         {
             foreach (Pawn pawn in inside) loud.HeardInside(pawn);
@@ -378,7 +399,7 @@ public static class WalkIns
     /// </summary>
     public static void LockOutIfWanted(CompPhobosWalkIn comp)
     {
-        if (!WalkInRule.ShouldLockOut(comp.SwitchedOn, comp.BuildersLockOut, comp.Service is { Inside: true } service && service.Missing().Count == 0)) return;
+        if (!WalkInRule.ShouldLockOut(comp.SwitchedOn, comp.BuildersLockOut, comp.Service is { Inside: true, AllBrought: true })) return;
         comp.SetSwitch(false);
         comp.LockedOut = true;
         ThingWithComps machine = comp.parent;
@@ -389,13 +410,25 @@ public static class WalkIns
     /// <summary>The last one is out: what the builders switched off they switch back on; what the player switched off stays off.</summary>
     static void SwitchBackOnIfLockedOut(CompPhobosWalkIn comp)
     {
-        bool back = WalkInRule.ShouldSwitchBackOn(comp.LockedOut, comp.SwitchedOn);
+        bool back = WalkInRule.ShouldSwitchBackOn(WalkInRule.LockOutStands(comp.LockedOut, comp.PlayerWantsFlick), comp.SwitchedOn);
         comp.LockedOut = false;
         if (!back) return;
         comp.SetSwitch(true);
         ThingWithComps machine = comp.parent;
+        // Taken off its map with its team inside (A8): switched back on, as the last one out would, with no message about a machine not there.
+        if (!machine.Spawned) return;
         Messages.Message("PhobosWalkIn_SwitchedBackOn".Translate(machine.LabelShort.Named("MACHINE")), machine, MessageTypeDefOf.NeutralEvent, historical: false);
         if (Seen.Wants("walk-in.switched-back-on", machine)) Seen.Note("walk-in.switched-back-on", machine);
+    }
+
+    /// <summary>
+    /// A lock-out with nobody inside (A8): a save made before the fix, where the team was evacuated or its inside swept and the machine stayed
+    /// switched off and marked locked out. Switched back on as the last one out would have; after that this never runs again.
+    /// </summary>
+    internal static void EndStaleLockOut(CompPhobosWalkIn comp)
+    {
+        if (comp.Inside != null) return;
+        SwitchBackOnIfLockedOut(comp);
     }
 
     /// <summary>
@@ -406,7 +439,8 @@ public static class WalkIns
     {
         ThingWithComps machine = comp.parent;
         RoomBridges.Stow(comp, map);
-        InsidePassage.SetDownLeftovers(map, machine.Map, machine.Position);
+        // What had nowhere to go beside it is kept in its stores, behind its hatch (A12).
+        InsidePassage.SetDownLeftovers(map, machine.Map, machine.Position, thing => comp.Stowage is { } stores && stores.Things.TryAdd(thing, canMergeWithExistingStacks: false));
         InsidePassage.CloseMap(map);
         comp.Attach(null);
         SwitchBackOnIfLockedOut(comp);
@@ -422,6 +456,9 @@ public static class WalkIns
         if (comp.Inside is not { } map) return;
         EvacuateMap(map, comp.parent.LabelShort, to, at);
         comp.Attach(null);
+        // What the builders switched off is switched back on (fault-read 16 Dec 2026, A8), so a hall moved with its team inside is not left off
+        // and marked locked out for ever.
+        SwitchBackOnIfLockedOut(comp);
     }
 
     static void EvacuateMap(Map map, string label, Map? to, IntVec3 at)
@@ -456,7 +493,11 @@ public static class WalkIns
             ThingWithComps? machine = WayOut(map)?.Machine;
             if (machine is { Spawned: true, Destroyed: false }) continue;
             EvacuateMap(map, machine?.LabelShort ?? "PhobosWalkIn_LostMachine".Translate().Resolve(), pocket.sourceMap, IntVec3.Invalid);
-            if (Of(machine) is { } comp) comp.Attach(null);
+            if (Of(machine) is { } comp)
+            {
+                comp.Attach(null);
+                SwitchBackOnIfLockedOut(comp); // A8, as in Evacuate
+            }
         }
     }
 }

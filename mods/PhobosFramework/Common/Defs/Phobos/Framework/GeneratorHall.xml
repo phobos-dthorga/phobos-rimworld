@@ -84,8 +84,9 @@
         <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
         <initialFuelPercent>0</initialFuelPercent>
       </li>
+      <!-- Our own heat pusher (fault-read 16 Dec 2026, A4): heat only while the hall gives power, by the share of its full fuel it burns. -->
       <li Class="CompProperties_HeatPusher">
-        <compClass>CompHeatPusherPowered</compClass>
+        <compClass>Phobos.Framework.Machines.CompHeatPusherPhobosMachine</compClass>
         <heatPerSecond>20</heatPerSecond>
       </li>
       <li Class="CompProperties_Breakdownable" />
@@ -171,7 +172,7 @@
         <initialFuelPercent>0</initialFuelPercent>
       </li>
       <li Class="CompProperties_HeatPusher">
-        <compClass>CompHeatPusherPowered</compClass>
+        <compClass>Phobos.Framework.Machines.CompHeatPusherPhobosMachine</compClass>
         <heatPerSecond>40</heatPerSecond>
       </li>
       <li Class="CompProperties_Breakdownable" />

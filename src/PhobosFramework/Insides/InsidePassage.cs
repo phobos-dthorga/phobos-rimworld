@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
@@ -51,15 +52,34 @@ public static class InsidePassage
         return CellFinder.StandableCellNear(thing.Position, map, 8f);
     }
 
-    /// <summary>Everything movable left on an inside's map is set down near a cell on another map.</summary>
-    public static void SetDownLeftovers(Map inside, Map to, IntVec3 near)
+    /// <summary>
+    /// Everything movable left on an inside's map is set down near a cell on another map. Since the fault-read of 16 Dec 2026 (A12) that
+    /// includes what the player built in there (a shelf, a lamp), packed as the game packs a building to move it; the inside's own fixtures
+    /// are none of the player's to build and stay. A thing with nowhere free near the cell is tried near the map's middle, then handed to
+    /// <paramref name="keep"/> where the caller has somewhere to hold it (a machine's stores, a vehicle's cargo); only what none of those
+    /// takes is lost, and named to the player.
+    /// </summary>
+    public static void SetDownLeftovers(Map inside, Map to, IntVec3 near, System.Func<Thing, bool>? keep = null)
     {
-        foreach (Thing thing in inside.listerThings.AllThings.Where(t => t.def.category == ThingCategory.Item).ToList())
+        List<string>? lost = null;
+        foreach (Thing thing in inside.listerThings.AllThings.Where(static t => t.def.category == ThingCategory.Item || PlayersBuilding(t)).ToList())
         {
-            thing.DeSpawn();
-            GenPlace.TryPlaceThing(thing, near, to, ThingPlaceMode.Near);
+            Thing moving = thing.def.category == ThingCategory.Item ? thing : thing.MakeMinified();
+            if (moving == null) continue;
+            if (moving.Spawned) moving.DeSpawn();
+            if (GenPlace.TryPlaceThing(moving, near, to, ThingPlaceMode.Near)) continue;
+            if (GenPlace.TryPlaceThing(moving, to.Center, to, ThingPlaceMode.Near)) continue;
+            if (keep != null && keep(moving)) continue;
+            (lost ??= new List<string>()).Add(moving.LabelShort);
+            moving.Destroy(DestroyMode.Vanish);
         }
+        if (lost != null)
+            Messages.Message("PhobosInside_LeftoversLost".Translate(string.Join(", ", lost).Named("THINGS")), new TargetInfo(near, to), MessageTypeDefOf.NegativeEvent);
     }
+
+    /// <summary>A building the player put up inside (it could be built and packed), as against the inside's own fixtures, which can be neither.</summary>
+    static bool PlayersBuilding(Thing thing) =>
+        thing.def.category == ThingCategory.Building && thing.def.Minifiable && thing.def.BuildableByPlayer && !thing.Destroyed;
 
     /// <summary>
     /// Closes an inside's map (the game's own way), keeping the view the player had (fault-read 25 Nov 2026, C8): the game's call sets the
