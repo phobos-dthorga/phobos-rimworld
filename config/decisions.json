@@ -2,32 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "sp-candle-chemistry",
-      "question": "How should D'thorga Chemistry make chlorate candles and lithium hydroxide canisters, when the game has no salt or lithium?",
-      "context": "SP21. Your answer to sp-candle-source was Traders and D'thorga Chemistry: the traders half is built (Submarines 0.3.0). A candle is mostly sodium chlorate (made by electrolysing brine); lithium hydroxide is made from lithium carbonate and slaked lime, and Chemistry's lime kiln already makes the quicklime.",
-      "options": [
-        {
-          "id": "drug-lab",
-          "label": "Drug lab recipes from bought chemicals",
-          "detail": "Candles from steel and bought sodium chlorate; canisters from Chemistry's quicklime and bought lithium carbonate. Two new goods to sell, two recipes, no new buildings."
-        },
-        {
-          "id": "plants",
-          "label": "Two small plants of Chemistry's own",
-          "detail": "A chlorate cell (bought salt, or sea water on a coast) and a causticiser fed by the lime kiln. Truest chemistry; paid art and much more work."
-        },
-        {
-          "id": "vanilla",
-          "label": "Recipes from the game's materials only",
-          "detail": "Steel and chemfuel for a candle, quicklime and neutroamine for a canister. Simplest, but not chemistry."
-        }
-      ],
-      "lean": "drug-lab",
-      "why": "It is honest about what a colony can make, costs two recipes and two small goods, and keeps the chemistry real where the game has the materials (the iron, the lime).",
-      "from": "docs/development/strategic-submarine-plant.md",
-      "asked": "2026-12-16"
-    },
-    {
       "id": "sub-surfaced-over-ice",
       "question": "A surfaced submarine can now be routed across the pack ice too. What should it do on thick sea ice?",
       "context": "C1 of the fault-read of 16 Dec. Vehicle Framework plans a route by the kind of vehicle, not by whether the boat is dived, so the sea-ice cost that lets a dived hull sail under the pack also lets a surfaced one sail over it.",

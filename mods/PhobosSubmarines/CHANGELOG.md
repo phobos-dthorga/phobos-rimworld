@@ -7,7 +7,8 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 ## [0.3.0] - 2026-12-16 - Draft
 
 No setting is new or changed. The owner's answer to card sp-candle-source, "Traders and D'thorga Chemistry" (docs/development/strategic-submarine-plant.md,
-SP21): the traders half; how D'thorga Chemistry makes them waits on card sp-candle-chemistry. With D'thorga Framework 0.735.0.
+SP21): the traders half. D'thorga Chemistry will make them both at the drug lab and, in bulk, in two plants of its own (card
+sp-candle-chemistry), a slice of its own. With D'thorga Framework 0.735.0.
 
 ### Added
 

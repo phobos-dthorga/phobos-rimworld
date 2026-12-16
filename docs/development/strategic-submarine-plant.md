@@ -87,7 +87,22 @@ made [A].
 goods carry D'thorga Framework's lab chemicals trade tag, so the game's bulk goods and outlander traders, the orbital bulk goods ships
 and our medical and parts merchants can stock them (`config/trade-stock.json`), as real boats buy them as stores.
 
-**The Chemistry half needs one more choice** (card `sp-candle-chemistry`), because the game has neither salt nor lithium:
+**The Chemistry half: the owner's answer to `sp-candle-chemistry` (16 Dec 2026), "The first two choices? The Chemistry mod could offer a
+bulk solution to the manufacture of these goods".** So both routes, each for its own scale:
+
+- **Small batches at the game's drug lab** (the first option): a candle from steel and bought sodium chlorate, a canister from
+  Chemistry's quicklime and bought lithium carbonate. Two new goods for the same traders to sell (rows in `config/trade-stock.json`).
+- **Bulk in two plants of D'thorga Chemistry's own** (the second option): a **chlorate cell**, an undivided electrolytic cell on the
+  hydrogen cell's pattern, taking brine (bought salt, or sea water on a coastal map) and power, giving sodium chlorate and hydrogen to
+  the gas net; and a **causticiser**, which slakes the lime kiln's quicklime with water and turns bought lithium carbonate into lithium
+  hydroxide, giving back chalk (calcium carbonate, which is limestone, for the kiln again). Each is written as Chemistry's substances,
+  reactions and a plant, as the lime kiln and the urea works are, so their sums come from the reactions rather than from authored rates.
+- **Not built yet.** It needs new substances (brine or salt, sodium chlorate, slaked lime, lithium carbonate, lithium hydroxide), three
+  reactions (chlorate electrolysis, slaking, causticising), the two recipes and the two plants, and **real art before its first test**:
+  pictures for both plants and icons for the new goods, asked for in a night request under `assets/AGENTS.md`'s rules. The build is its
+  own slice, in a session of its own.
+
+The chemistry behind both, and the options the card offered:
 
 - **A chlorate candle** is about 80 to 85% sodium chlorate with a few percent iron powder as fuel [S: NASA and Molecular Products'
   descriptions of oxygen candles; checked only in outline]. Sodium chlorate is made by electrolysing hot brine in an undivided cell,

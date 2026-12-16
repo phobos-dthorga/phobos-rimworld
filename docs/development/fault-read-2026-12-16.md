@@ -11,7 +11,7 @@ worktrees on K: (the D: checkout's paths were too long for them), each folded in
 | F1 to F14 | Signals and Society 0.502.0 | `d5935d67d` |
 | A1 to A10, A12, A14 | Framework 0.735.0 | `9ebd2af70` |
 | B1 to B15, A11 | Framework 0.735.0 | `1cbef3e31` |
-| E1 to E15, G1 to G7, G9 to G15 | Signals and Society 0.502.0, Framework 0.735.0 | this record's status commit |
+| E1 to E15, G1 to G7, G9 to G15 | Signals and Society 0.502.0, Framework 0.735.0 | `b18478252` |
 
 **Not fixed, or fixed only in part:** D8 (a frame's stall when the land changes) waits for a recording with the world map open; D2 and A13
 and G8 wait on their cards; C8 is written into the record and waits on its card. **Fixed with a card for the rest:** C1 (a surfaced boat over
