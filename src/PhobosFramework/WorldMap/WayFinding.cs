@@ -164,6 +164,17 @@ public class KnownGround : WorldComponent
         return WayRule.Known(last, Today, PhobosWayFindingRulesDef.Current.knownDays);
     }
 
+    /// <summary>
+    /// A caravan of the colony's has just entered <paramref name="tile"/> and starts its next step (fault-read of 16 Dec 2026, G14): the ground is marked
+    /// crossed then, so a fast caravan or convoy that crosses more than one tile between the 250-tick looks leaves none of them unknown. Called from the
+    /// game's step and Vehicle Framework's.
+    /// </summary>
+    public static void Entered(Caravan? caravan, PlanetTile tile)
+    {
+        if (!WayFinding.On || caravan == null || caravan.Faction != Faction.OfPlayer || Current is not { } known) return;
+        known.Mark(tile);
+    }
+
     /// <summary>Marks this ground crossed today.</summary>
     public void Mark(PlanetTile tile)
     {
@@ -201,6 +212,63 @@ internal static class WayFindingCaravanStep
     {
         if (!WayFinding.On || caravan == null) return;
         __result = WayFinding.Ticks(__result, caravan, caravan.Faction, start, end, ticksAbs);
+    }
+}
+
+/// <summary>
+/// The game's arrival estimate for a caravan works each step out without the caravan in hand, through the other overload of the step's cost (the
+/// fault-read of 16 Dec 2026, G2): so a caravan on foot showed an arrival time without its loss of pace at night, and came late. While an estimate
+/// is made for a caravan, the caravan is held here, and the step's cost through that overload takes the same loss as the step itself. A prefix and
+/// a finalizer that only hold the caravan; nothing about the estimate is skipped.
+/// </summary>
+[HarmonyPatch]
+internal static class WayFindingArrivalEstimate
+{
+    // The caravan an estimate is being made for, on this thread; null otherwise. Never saved.
+    [ThreadStatic] internal static Caravan? estimating;
+
+    static IEnumerable<System.Reflection.MethodBase> TargetMethods()
+    {
+        yield return AccessTools.Method(typeof(CaravanArrivalTimeEstimator), nameof(CaravanArrivalTimeEstimator.EstimatedTicksToArrive), new[] { typeof(Caravan), typeof(bool) });
+        yield return AccessTools.Method(typeof(CaravanArrivalTimeEstimator), nameof(CaravanArrivalTimeEstimator.EstimatedTicksToArrive),
+            new[] { typeof(PlanetTile), typeof(PlanetTile), typeof(Caravan) });
+    }
+
+    static void Prefix(Caravan caravan, out Caravan? __state)
+    {
+        __state = estimating;
+        if (caravan != null) estimating = caravan;
+    }
+
+    static void Finalizer(Caravan? __state) => estimating = __state;
+}
+
+/// <summary>The step's cost as the arrival estimate asks it, with the caravan's loss of pace put on while an estimate is made for one (G2).</summary>
+[HarmonyPatch(typeof(Caravan_PathFollower), nameof(Caravan_PathFollower.CostToMove), typeof(int), typeof(PlanetTile), typeof(PlanetTile), typeof(int?), typeof(bool),
+    typeof(StringBuilder), typeof(string), typeof(bool))]
+internal static class WayFindingEstimatedStep
+{
+    static void Postfix(PlanetTile start, PlanetTile end, int? ticksAbs, bool perceivedStatic, ref int __result)
+    {
+        if (WayFindingArrivalEstimate.estimating is not { } caravan || perceivedStatic || __result <= 0 || !WayFinding.On) return;
+        // The loss alone, as an estimate is no step: the seen-in-play note stays with the step itself (WayFinding.Ticks).
+        double loss = WayFinding.LossShare(caravan, caravan.Faction, start, end, ticksAbs ?? GenTicks.TicksAbs);
+        if (loss > 0) __result = WayRule.Ticks(__result, loss);
+    }
+}
+
+/// <summary>
+/// A caravan on foot of the colony's marks the ground it has just entered as it starts each step (G14), so no tile crossed between the 250-tick looks
+/// stays unknown. A postfix on the game's start of a step, which has no extension point; it reads the step and changes nothing.
+/// </summary>
+[HarmonyPatch(typeof(Caravan_PathFollower), "SetupMoveIntoNextTile")]
+internal static class WayFindingCaravanEntered
+{
+    static readonly AccessTools.FieldRef<Caravan_PathFollower, Caravan> CaravanOf = AccessTools.FieldRefAccess<Caravan_PathFollower, Caravan>("caravan");
+
+    static void Postfix(Caravan_PathFollower __instance)
+    {
+        if (CaravanOf(__instance) is { } caravan) KnownGround.Entered(caravan, caravan.Tile);
     }
 }
 

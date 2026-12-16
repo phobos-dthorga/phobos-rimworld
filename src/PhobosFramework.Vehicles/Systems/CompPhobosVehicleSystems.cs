@@ -2612,6 +2612,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             recentDamage[key] = damage;
             lastBlowExplosive = damage.isExplosive;
             lastBlowTick = Phobos.Framework.GameNow.Ticks();
+            // A blow may wreck it, and Vehicle Framework drops the cargo before the wreck: what it carries is read now, while it still holds it (G9).
+            CarriedGenerators.BeforeWreck();
         }
         float health = part.Health;
         if (!lastPartHealth.TryGetValue(key, out float last))

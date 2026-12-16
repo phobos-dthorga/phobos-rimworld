@@ -22,6 +22,18 @@ public static class ModGuide
     static Dictionary<string, List<ThingDef>>? thingsOfPage;
     static readonly Dictionary<PhobosGuideDef, string> words = new();
 
+    // The pages and what is worked out from them are kept by Def: after a change of language the Defs are new, so all of it is let go (G11).
+    static ModGuide() => Defs.DefReloads.Cleared += Forget;
+
+    static void Forget()
+    {
+        pages = null;
+        byPage = null;
+        covers = null;
+        thingsOfPage = null;
+        words.Clear();
+    }
+
     static Dictionary<string, string> Read => FrameworkMod.Settings.guideRead;
 
     /// <summary>Every page, in the guide's order (its index), mod by mod in load order where two mods' pages share a place.</summary>

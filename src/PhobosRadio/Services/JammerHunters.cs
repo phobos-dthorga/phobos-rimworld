@@ -165,7 +165,8 @@ public static class JammerHunters
     /// </summary>
     internal static string? LetterLine(IncidentParms parms)
     {
-        if (parms.target is not Map map || parms.faction is not { } faction || !Gather(Jammers.All, RadioRulesDef.Current)) return null;
+        // A sapper or breaching raid keeps its own way in (E2), so it is never named for an emitter and the fix is not spent on it.
+        if (parms.target is not Map map || parms.faction is not { } faction || !AimedLords.StrategyLetsAim(parms) || !Gather(Jammers.All, RadioRulesDef.Current)) return null;
         foreach (Hunted one in hunted)
         {
             if (one.Thing.Map != map || one.Hunt.hunter != faction || one.Hunt.FixedUntil(one.Thing) <= 0) continue;
@@ -197,23 +198,18 @@ public static class JammerHunters
         if (pending is not { } was || was.Parms != parms) return;
         pending = null;
         if (parms.target is not Map map || was.Target is not { Spawned: true } target || target.Map != map || parms.faction is not { } faction) return;
-        var lords = new List<Lord>();
-        foreach (Lord lord in map.lordManager.lords)
-            if (lord.faction == faction && lord.LordJob is LordJob_AssaultColony && lord.ownedPawns.Count > 0 && lord.ticksInToil < 2) lords.Add(lord);
-        foreach (Lord lord in lords)
+        AimedLords.Send(map, faction, assault => new LordJob_PhobosForJammer(faction, new List<Thing> { target }, 1f, assault), raiders =>
         {
-            var pawns = new List<Pawn>(lord.ownedPawns);
-            lord.RemoveAllPawns(interruptPawnJobs: false);
-            map.lordManager.RemoveLord(lord);
-            LordMaker.MakeNewLord(faction, new LordJob_PhobosForJammer(faction, target), map, pawns);
-            string who = faction.Name + ", " + pawns.Count + " raiders";
+            string who = faction.Name + ", " + raiders + " raiders";
             if (was.Kind == Kind.Jammer)
             {
                 if (Seen.Wants("radio.jammer-hunted", target, "goes-for")) Seen.Note("radio.jammer-hunted", target, who, "goes-for");
             }
             else if (Seen.Wants("radio.emitter-hunted", target, "goes-for")) Seen.Note("radio.emitter-hunted", target, was.Kind + ": " + who, "goes-for");
-        }
+        });
     }
+
+    internal static void Forget() => pending = null;
 
     /// <summary>The inspect pane's line for any hunted emitter: who has a bearing or a fix on it. Null when nobody has, or its setting is off.</summary>
     internal static string? InspectLine(EmitterHunt hunt, Thing emitter, bool jammer)
@@ -229,8 +225,10 @@ public static class JammerHunters
 /// station of ours (RD17): they assault it, and once it is wrecked, or gone, they assault the colony as their raid was sent to. Built from the game's own toils (<see cref="LordToil_AssaultThings"/>, then the whole
 /// <see cref="LordJob_AssaultColony"/> graph, as the game's siege attaches it), so after the jammer they give up, kidnap and flee as any raid does.
 /// <b>Simplification</b>: on the way to the jammer they do not give up yet. Saved with the map as any lord is.
+/// <para>Since the fault-read of 16 Dec 2026 (E2) the assault after the jammer is the raid's own, kept whole and saved with it (<see cref="AimedLords"/>);
+/// a lord saved before has none, and assaults with the game's defaults as it did.</para>
 /// </summary>
-public class LordJob_PhobosForJammer : LordJob
+public class LordJob_PhobosForJammer : LordJob, ILordAvoidTraps
 {
     /// <summary>For things a satellite pictured (Radio 0.414.0, RS20): the share of their health, together, before the raiders move on [authored: half].</summary>
     public const float PictureShare = 0.5f;
@@ -238,17 +236,25 @@ public class LordJob_PhobosForJammer : LordJob
     Faction? faction;
     List<Thing> things = new();
     float share = 1f;
+    LordJob_AssaultColony? assault;
 
     public LordJob_PhobosForJammer() { }
 
     /// <summary>Several things at once (Radio 0.414.0, RS20): they go on with their assault once these are wrecked to <paramref name="share"/> of
-    /// their health together, or gone.</summary>
-    public LordJob_PhobosForJammer(Faction faction, List<Thing> things, float share)
+    /// their health together, or gone. <paramref name="assault"/> is the raid's own assault, for after (E2); null for the game's defaults.</summary>
+    public LordJob_PhobosForJammer(Faction faction, List<Thing> things, float share, LordJob_AssaultColony? assault = null)
     {
         this.faction = faction;
         this.things = new List<Thing>(things);
         this.share = share;
+        this.assault = assault;
     }
+
+    /// <summary>The raid's own assault is the game's raid that is the guilty party when downed, as the game's assault says.</summary>
+    public override bool GuiltyOnDowned => true;
+
+    /// <summary>A smart raid keeps away from traps on the way to the jammer too, as its own assault would.</summary>
+    public float AvoidTrapRatio => assault?.AvoidTrapRatio ?? 0f;
 
     public LordJob_PhobosForJammer(Faction faction, Thing jammer)
     {
@@ -262,8 +268,8 @@ public class LordJob_PhobosForJammer : LordJob
         var forJammer = new LordToil_AssaultThings(things);
         graph.AddToil(forJammer);
         // Then the game's own assault, whole, as its siege attaches it: giving up, kidnapping and fleeing as any raid.
-        StateGraph assault = graph.AttachSubgraph(new LordJob_AssaultColony(faction).CreateGraph());
-        var done = new Transition(forJammer, assault.StartingToil);
+        StateGraph then = graph.AttachSubgraph((assault ?? new LordJob_AssaultColony(faction)).CreateGraph());
+        var done = new Transition(forJammer, then.StartingToil);
         done.AddTrigger(new Trigger_ThingsDamageTaken(things, share));
         graph.AddTransition(done);
         return graph;
@@ -274,6 +280,7 @@ public class LordJob_PhobosForJammer : LordJob
         Scribe_References.Look(ref faction, "PhobosFaction");
         Scribe_Collections.Look(ref things, "PhobosThings", LookMode.Reference);
         Scribe_Values.Look(ref share, "PhobosShare", 1f);
+        Scribe_Deep.Look(ref assault, "PhobosAssault");
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             things ??= new List<Thing>();

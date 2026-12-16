@@ -119,7 +119,8 @@ public static class WatcherSightings
     /// when a jammer hunt (which goes first) has already claimed this raid.</summary>
     internal static string? LetterLine(IncidentParms parms)
     {
-        if (parms.target is not Map map || parms.faction is not { } faction || !faction.HostileTo(Faction.OfPlayer) || JammerHunters.Claimed(parms)) return null;
+        if (parms.target is not Map map || parms.faction is not { } faction || !faction.HostileTo(Faction.OfPlayer) || JammerHunters.Claimed(parms)
+            || !AimedLords.StrategyLetsAim(parms)) return null;
         if (Fresh(faction, map) is not { } sighting) return null;
         pending = (parms, sighting);
         int ago = Find.TickManager.TicksGame - sighting.taken;
@@ -138,17 +139,12 @@ public static class WatcherSightings
         if (parms.target is not Map map || parms.faction is not { } faction) return;
         List<Thing> targets = was.Sighting.things.Where(thing => thing is { Spawned: true } && thing.Map == map).ToList();
         if (targets.Count == 0) return;
-        var lords = new List<Lord>();
-        foreach (Lord lord in map.lordManager.lords)
-            if (lord.faction == faction && lord.LordJob is LordJob_AssaultColony && lord.ownedPawns.Count > 0 && lord.ticksInToil < 2) lords.Add(lord);
-        foreach (Lord lord in lords)
+        AimedLords.Send(map, faction, assault => new LordJob_PhobosForJammer(faction, targets, LordJob_PhobosForJammer.PictureShare, assault), raiders =>
         {
-            var pawns = new List<Pawn>(lord.ownedPawns);
-            lord.RemoveAllPawns(interruptPawnJobs: false);
-            map.lordManager.RemoveLord(lord);
-            LordMaker.MakeNewLord(faction, new LordJob_PhobosForJammer(faction, targets, LordJob_PhobosForJammer.PictureShare), map, pawns);
-            if (Seen.Wants("radio.watcher-raid", null)) Seen.Note("radio.watcher-raid", null, faction.Name + ", " + pawns.Count + " raiders for " + targets.Count + " things");
-        }
+            if (Seen.Wants("radio.watcher-raid", null)) Seen.Note("radio.watcher-raid", null, faction.Name + ", " + raiders + " raiders for " + targets.Count + " things");
+        });
     }
+
+    internal static void Forget() => pending = null;
 }
 

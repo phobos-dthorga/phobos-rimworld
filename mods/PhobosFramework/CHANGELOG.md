@@ -89,6 +89,19 @@ that would pass its lifespan keeps the age it had.
 - **A changed tie-in no longer shows a red error at every rest**: it warns once and stays off until the game restarts.
 - **Going to the main menu lets go of resting places**, instead of keeping them in memory until the next game.
 - **The Resting tab lists sleep as waiting**: people wake as rested or as tired as they were.
+- **Reading books as work costs far less**: shelved books are listed once, and a sitting checks its book once a second.
+- **Reading a lesson as Cooking or Doctor work no longer trains Intellectual**: the lesson trains its own skill, and research still
+  trains Intellectual.
+- **A caravan on foot shows an arrival time that counts slower going at night.**
+- **Ground a fast caravan or convoy crosses at night counts as known.**
+- **A convoy's "felt its way" logbook line is written as it happens**, not only while someone had the convoy selected.
+- **Backing out of a new colony's D'thorga page to the main menu puts your settings back.**
+- **A radioisotope generator bought from a trader, or kept packed, ages from when it was made.**
+- **A generator loaded just before a vehicle is wrecked still has its chance to crack.**
+- **A generator in a vehicle's cradle no longer warms the night camp as well as the cab.**
+- **The in-game guide and the news window follow a change of language without a restart.**
+- **Knowledge of what others know no longer causes an hourly hitch with many vessels and listeners.**
+- **A believed bluff or a held fire tells you once for each contact**, instead of every two hours.
 
 ### Save compatibility
 
@@ -96,6 +109,8 @@ that would pass its lifespan keeps the age it had.
 - Halls left switched off and locked out in a save switch back on at their next look, halls in the middle of repairs have their
   switch matched as the save loads, and a closed cabin holding a bad mark skips it as it opens. The halls' new heat source saves only
   the game's own switch, so removing the mod is no less safe than before.
+- An aircraft contact now saves whether its bluff or held fire was told; older saves tell it once more. A radioisotope generator made
+  before this version keeps its old start, at its first placing.
 
 ## [0.734.2] - 2026-12-16 - Draft
 

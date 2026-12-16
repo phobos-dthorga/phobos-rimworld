@@ -3,6 +3,7 @@
   <!-- Diplomacy (slice 7 step 1, Radio 0.480.0): treaties, trust and the Diplomacy page. -->
   <PhobosRadioDiplomacy_NeverTreats>{FACTION} makes no treaties.</PhobosRadioDiplomacy_NeverTreats>
   <PhobosRadioDiplomacy_IsClient>{FACTION} is your client state, bound to you already.</PhobosRadioDiplomacy_IsClient>
+  <PhobosRadioDiplomacy_GoodwillHeld>{FACTION} cannot end their hostility to you now: something else holds their goodwill, such as a quest.</PhobosRadioDiplomacy_GoodwillHeld>
   <PhobosRadioDiplomacy_AtWar>You are at war with {FACTION}: make peace first, from Your colony's wars.</PhobosRadioDiplomacy_AtWar>
   <PhobosRadioDiplomacy_Opposed>{FACTION} stands against you in the world war.</PhobosRadioDiplomacy_Opposed>
   <PhobosRadioDiplomacy_NoTerm>This kind of treaty is not made for that term.</PhobosRadioDiplomacy_NoTerm>

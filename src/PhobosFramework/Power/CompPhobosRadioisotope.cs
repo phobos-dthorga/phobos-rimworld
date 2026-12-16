@@ -78,8 +78,19 @@ public class CompPhobosRadioisotope : CompPowerPlant
         Scribe_Values.Look(ref cracked, "phobosRadioisotopeCracked");
     }
 
+    /// <summary>
+    /// Its age starts when it is made (fault-read of 16 Dec 2026, G6): one bought from a trader, or kept packed, is never spawned until it is put down,
+    /// so it gave full power and heat for ever and started ageing only once installed. A save from before keeps the old start at its first spawn.
+    /// </summary>
+    public override void PostPostMake()
+    {
+        base.PostPostMake();
+        if (builtTick < 0 && Current.Game is { } game) builtTick = game.tickManager.TicksGame;
+    }
+
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
+        // The old start, for one made before the fault-read's fix and kept packed since.
         if (builtTick < 0) builtTick = Find.TickManager.TicksGame;
         base.PostSpawnSetup(respawningAfterLoad);
         UpdateDesiredPowerOutput();

@@ -362,6 +362,30 @@ public static partial class WorldWarKeeper
         return ids.Count == 0 ? new List<Settlement>() : Find.WorldObjects.Settlements.Where(town => ids.Contains(town.ID)).OrderBy(static t => t.Label).ToList();
     }
 
+    // The towns' ids for AnyWaiting, kept between asks so the letter stack's every-frame ask makes nothing new. Never saved.
+    static readonly HashSet<int> waitingIds = new();
+
+    /// <summary>
+    /// Whether any town waits on the colony's word: the same towns as <see cref="Waiting"/>, stopping at the first (fault-read of 16 Dec 2026, E4).
+    /// The peace letter asks it every frame while it stands, so it makes no list and sorts nothing.
+    /// </summary>
+    public static bool AnyWaiting()
+    {
+        waitingIds.Clear();
+        if (Current is { Fought: false } world)
+            foreach (KeyValuePair<int, Faction> held in world.occupiers)
+                if (held.Value.IsPlayer) waitingIds.Add(held.Key);
+        if (Store is { } store)
+            foreach (PhobosWar war in store.Wars)
+                if (!war.Fought)
+                    foreach (KeyValuePair<int, Faction> held in war.occupiers)
+                        if (held.Value.IsPlayer) waitingIds.Add(held.Key);
+        if (waitingIds.Count == 0) return false;
+        foreach (Settlement town in Find.WorldObjects.Settlements)
+            if (waitingIds.Contains(town.ID)) return true;
+        return false;
+    }
+
     /// <summary>The ally of the colony's bloc nearest a town, by its nearest town: never the colony or one of its clients.</summary>
     public static Faction? NearestAlly(Settlement town)
     {
@@ -482,9 +506,14 @@ public sealed class GameComponent_PhobosWarEngine : GameComponent
     /// <summary>Words to factions about a war with the colony on their way by courier (WA7, WA9).</summary>
     internal List<ColonyWarWord> colonyWords = new();
 
-    public GameComponent_PhobosWarEngine(Game game) { }
+    public GameComponent_PhobosWarEngine(Game game)
+    {
+        // A game made or loaded holds none of the last game's raids, so no raid aim may still wait for their lords (fault-read of 16 Dec 2026, E11).
+        RaidAims.Forget();
+    }
 
-    public static GameComponent_PhobosWarEngine? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosWarEngine>();
+    /// <summary>Found once and remembered (fault-read of 16 Dec 2026, E1): asked from a settlement's defeat check and the letter stack.</summary>
+    public static GameComponent_PhobosWarEngine? Current => Phobos.Framework.Persistence.RememberedPart.Of<GameComponent_PhobosWarEngine>(Verse.Current.Game);
 
     /// <summary>A save moved off RimPacts, loaded with RimPacts switched off (MV7): noted once, with what our war list holds, as the move's evidence.</summary>
     public override void FinalizeInit()
@@ -565,7 +594,7 @@ public class ChoiceLetter_PhobosWarTowns : ChoiceLetter_PhobosOffer
 
     public override bool CanDismissWithRightClick => false;
 
-    protected override bool StillOpen => WorldWarKeeper.Waiting().Count > 0;
+    protected override bool StillOpen => WorldWarKeeper.AnyWaiting();
 
     protected override IEnumerable<DiaOption> Answers
     {

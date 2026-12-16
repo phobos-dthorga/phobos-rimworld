@@ -14,7 +14,7 @@ namespace Phobos.Radio.Services;
 /// <list type="bullet">
 /// <item>A recon picture of the sending town taken while it gathered: who gathers, and where (<see cref="Pictured"/>). What stood then (FA23): a plan
 /// that began gathering after the picture is not in it.</item>
-/// <item>The town's net heard from home while it gathers, its traffic up (<see cref="Listen"/>): who, and where. Once a day for each plan gathering,
+/// <item>The town's net made out from home while it gathers, its traffic up (<see cref="Listen"/>): who, and where; a faint one tells nothing. Once a day for each plan gathering,
 /// through the one link budget, with someone on watch, as overheard raiders are heard.</item>
 /// <item>A raid's net overheard on its way in (<see cref="Overheard"/>): who, and which home it goes for.</item>
 /// </list>
@@ -55,7 +55,9 @@ public static class PlanSigns
             LinkOutcome best = LinkOutcome.NoContact;
             foreach (RelayNode station in FactionDoctors.StationEnds(map))
                 if (LinkBudgetService.EvaluateWorld(station, net, rules) is { } link && link.Outcome > best) best = link.Outcome;
-            if (!NetworkRule.Heard(best) || RadioWatch.Reaches(map) is not { } listener) continue;
+            // Only a net made out tells who gathers there (fault-read of 16 Dec 2026, E8, as the town-loss news splits it): one heard only faintly is
+            // busy talk nobody can follow, so it tells nothing, and another home with a better line may still make it out.
+            if (!NetworkRule.MadeOut(best) || RadioWatch.Reaches(map) is not { } listener) continue;
             int now = Find.TickManager.TicksGame;
             string line = "PhobosRadioPlan_HeardNotice".Translate(listener.LabelShort.Named("LISTENER"), faction.Name.Named("FACTION"), town.LabelCap.Named("TOWN")).Resolve();
             if (PlanKnowledge.Learn(plan, RadioKnowledgeDefOf.PhobosRadio_WayTownNetHeard, PlanTold.Sender, PlanStage.Gather, now, line, town))

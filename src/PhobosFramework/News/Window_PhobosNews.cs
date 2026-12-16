@@ -84,9 +84,11 @@ public sealed class Window_PhobosNews : KitDialog
         {
             forModders = KitViews.Strip(new Rect(body.x, y, body.width, KitViews.Height), ViewStrip, Views()) == ModdersView;
             y += KitViews.Height + Gap;
-            if (forModders) Seen.Note("framework.news-for-modders", null, news.defName);
+            // Behind Seen.Wants, as this runs every frame the window is open (fault-read of 16 Dec 2026, G12).
+            if (forModders && Seen.Wants("framework.news-for-modders", null)) Seen.Note("framework.news-for-modders", null, news.defName);
         }
-        if (news.defName.StartsWith(GeneratedPrefix, StringComparison.Ordinal)) Seen.Note("framework.news-from-changelog", null, news.defName);
+        if (Seen.Wants("framework.news-from-changelog", null) && news.defName.StartsWith(GeneratedPrefix, StringComparison.Ordinal))
+            Seen.Note("framework.news-from-changelog", null, news.defName);
 
         var foot = new Rect(body.x, body.yMax - FootHeight, body.width, FootHeight);
         DrawPage(new Rect(body.x, y, body.width, foot.y - Gap - y), news, forModders);
@@ -99,7 +101,12 @@ public sealed class Window_PhobosNews : KitDialog
     const string PlayersView = "players";
     const string ModdersView = "modders";
 
-    static List<KitView> Views() => new()
+    // The two views, made once rather than every frame (G12); made again after a change of language, which reloads the Defs and the words.
+    static List<KitView>? views;
+
+    static Window_PhobosNews() => Defs.DefReloads.Cleared += static () => views = null;
+
+    static List<KitView> Views() => views ??= new List<KitView>
     {
         new KitView(PlayersView, "PhobosNews_ViewPlayers".Translate(), "PhobosNews_ViewPlayersDesc".Translate()),
         new KitView(ModdersView, "PhobosNews_ViewModders".Translate(), "PhobosNews_ViewModdersDesc".Translate()),

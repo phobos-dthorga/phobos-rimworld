@@ -44,6 +44,58 @@ internal static class RaidAims
         JammerHunters.AfterRaid(parms);
         WatcherSightings.AfterRaid(parms);
         StoreAim.AfterRaid(parms);
+        // Whatever this raid was, no earlier letter's aim can still be waiting for its lords (fault-read of 16 Dec 2026, E11): a letter written
+        // for a raid that never came would otherwise hold its raid, and the raid's map, until a raid with the same parameters came.
+        Forget();
+    }
+
+    /// <summary>Drops every aim still waiting for its raid's lords: after each raid, and when a game is made or loaded (E11).</summary>
+    internal static void Forget()
+    {
+        JammerHunters.Forget();
+        WatcherSightings.Forget();
+        StoreAim.Forget();
+    }
+}
+
+/// <summary>
+/// The raid's assault lords an aim may send somewhere first, the same for every aim (fault-read of 16 Dec 2026, E2). <b>The storyteller's choice of
+/// raid strategy stands</b> (src/AGENTS.md): a sapper or breaching raid is left alone, as its way in is the raid's kind, and every other assault keeps
+/// its own lord job, whole, for what comes after the aim, so a smart raid still avoids traps and a raid sent not to flee or kidnap still does not.
+/// Before this each aim made a new assault with the game's default arguments, which turned every planned, hunted or pictured raid into a plain one.
+/// </summary>
+internal static class AimedLords
+{
+    static readonly AccessTools.FieldRef<LordJob_AssaultColony, bool> Sappers = AccessTools.FieldRefAccess<LordJob_AssaultColony, bool>("sappers");
+    static readonly AccessTools.FieldRef<LordJob_AssaultColony, bool> Breachers = AccessTools.FieldRefAccess<LordJob_AssaultColony, bool>("breachers");
+
+    /// <summary>
+    /// Whether a raid's strategy lets an aim send its raiders somewhere first: not the game's sapper or breaching raids (smart breaching is one).
+    /// Asked by each aim's letter line, which is written before the lords are made, so the letter never promises what the raid will not do.
+    /// A modded strategy that makes sappers is still left alone when its lords are made (<see cref="Send"/>).
+    /// </summary>
+    internal static bool StrategyLetsAim(IncidentParms parms) =>
+        parms.raidStrategy?.Worker is not (RaidStrategyWorker_ImmediateAttackSappers or RaidStrategyWorker_ImmediateAttackBreaching);
+
+    /// <summary>
+    /// Each of the faction's newly made assault lords on the map, except sappers and breachers, is replaced by the one <paramref name="aim"/> makes
+    /// from its own assault; <paramref name="sent"/> is told how many raiders each new lord took.
+    /// </summary>
+    internal static void Send(Map map, Faction faction, System.Func<LordJob_AssaultColony, LordJob> aim, System.Action<int> sent)
+    {
+        var lords = new List<Lord>();
+        foreach (Lord lord in map.lordManager.lords)
+            if (lord.faction == faction && lord.LordJob is LordJob_AssaultColony assault && !Sappers(assault) && !Breachers(assault)
+                && lord.ownedPawns.Count > 0 && lord.ticksInToil < 2) lords.Add(lord);
+        foreach (Lord lord in lords)
+        {
+            var assault = (LordJob_AssaultColony)lord.LordJob;
+            var pawns = new List<Pawn>(lord.ownedPawns);
+            lord.RemoveAllPawns(interruptPawnJobs: false);
+            map.lordManager.RemoveLord(lord);
+            LordMaker.MakeNewLord(faction, aim(assault), map, pawns);
+            sent(pawns.Count);
+        }
     }
 }
 
@@ -68,7 +120,8 @@ internal static class StoreAim
     /// <summary>The store a planned raid heads for, held for its lords; the letter's line saying so. Null when it has none.</summary>
     internal static string? LetterLine(IncidentParms parms)
     {
-        if (parms.target is not Map map || parms.faction is not { } faction || JammerHunters.Claimed(parms) || WatcherSightings.Claimed(parms)) return null;
+        if (parms.target is not Map map || parms.faction is not { } faction || JammerHunters.Claimed(parms) || WatcherSightings.Claimed(parms)
+            || !AimedLords.StrategyLetsAim(parms)) return null;
         // The plan becomes the raid when its home is asked (FA3); asked here too, in case nothing asked yet.
         if (RaidHomes.For(parms) == null || AttackPlans.Of(parms) is not { } plan || plan.reason != Hunger && plan.reason != Prize) return null;
         if (GameComponent_PhobosKnowledge.Current?.Known(Known.Of(faction), Known.Of(map), KnowledgeDefOf.PhobosFramework_WayCarriedHome) is not { } fact) return null;
@@ -79,25 +132,20 @@ internal static class StoreAim
         return (plan.reason == Hunger ? "PhobosRadioAim_StoresHunger" : "PhobosRadioAim_StoresPrize").Translate(faction.Name.Named("FACTION")).Resolve();
     }
 
-    /// <summary>After the raid's lords are made: raiders sent to assault the colony go first to the store, then on with their assault.</summary>
+    /// <summary>After the raid's lords are made: raiders sent to assault the colony go first to the store, then on with their own assault.</summary>
     internal static void AfterRaid(IncidentParms parms)
     {
         if (pending is not { } was || was.Parms != parms) return;
         pending = null;
         if (parms.target is not Map map || parms.faction is not { } faction) return;
-        var lords = new List<Lord>();
-        foreach (Lord lord in map.lordManager.lords)
-            if (lord.faction == faction && lord.LordJob is LordJob_AssaultColony && lord.ownedPawns.Count > 0 && lord.ticksInToil < 2) lords.Add(lord);
-        foreach (Lord lord in lords)
+        string variant = (was.Held & (StoreHeld.Food | StoreHeld.Fuel)) != 0 ? "food or fuel" : "riches";
+        AimedLords.Send(map, faction, assault => new LordJob_PhobosForStores(faction, was.Cell, was.Held, assault), raiders =>
         {
-            var pawns = new List<Pawn>(lord.ownedPawns);
-            lord.RemoveAllPawns(interruptPawnJobs: false);
-            map.lordManager.RemoveLord(lord);
-            LordMaker.MakeNewLord(faction, new LordJob_PhobosForStores(faction, was.Cell, was.Held), map, pawns);
-            string variant = (was.Held & (StoreHeld.Food | StoreHeld.Fuel)) != 0 ? "food or fuel" : "riches";
-            if (Seen.Wants("radio.raid-for-stores", null, variant)) Seen.Note("radio.raid-for-stores", null, faction.Name + ", " + pawns.Count + " raiders for " + was.Cell, variant);
-        }
+            if (Seen.Wants("radio.raid-for-stores", null, variant)) Seen.Note("radio.raid-for-stores", null, faction.Name + ", " + raiders + " raiders for " + was.Cell, variant);
+        });
     }
+
+    internal static void Forget() => pending = null;
 }
 
 /// <summary>
@@ -105,8 +153,10 @@ internal static class StoreAim
 /// sent to, with the whole of the game's own assault (giving up, kidnapping and fleeing as any raid). Under fire on the way, or once two hours have
 /// passed, they give up the store and assault at once [A]: raiders walking on through a killing ground would be no raid at all. Saved with the
 /// map as any lord is; its keys are pinned by tests/test_raid_aim_save_keys.py.
+/// <para>Since the fault-read of 16 Dec 2026 (E2) the assault after the store is the raid's own, kept whole and saved with it (<see cref="AimedLords"/>);
+/// a lord saved before has none, and assaults with the game's defaults as it did.</para>
 /// </summary>
-public class LordJob_PhobosForStores : LordJob
+public class LordJob_PhobosForStores : LordJob, ILordAvoidTraps
 {
     /// <summary>How long they keep to the way to the store before they assault anyway [A]: two game hours.</summary>
     const int GiveUpTicks = 2 * GenDate.TicksPerHour;
@@ -114,23 +164,31 @@ public class LordJob_PhobosForStores : LordJob
     Faction? faction;
     IntVec3 cell = IntVec3.Invalid;
     StoreHeld held;
+    LordJob_AssaultColony? assault;
 
     public LordJob_PhobosForStores() { }
 
-    public LordJob_PhobosForStores(Faction faction, IntVec3 cell, StoreHeld held)
+    public LordJob_PhobosForStores(Faction faction, IntVec3 cell, StoreHeld held, LordJob_AssaultColony? assault = null)
     {
         this.faction = faction;
         this.cell = cell;
         this.held = held;
+        this.assault = assault;
     }
+
+    /// <summary>The raid's own assault is the game's raid that is the guilty party when downed, as the game's assault says.</summary>
+    public override bool GuiltyOnDowned => true;
+
+    /// <summary>A smart raid keeps away from traps on the way to the store too, as its own assault would.</summary>
+    public float AvoidTrapRatio => assault?.AvoidTrapRatio ?? 0f;
 
     public override StateGraph CreateGraph()
     {
         var graph = new StateGraph();
         var toStores = new LordToil_Travel(cell);
         graph.AddToil(toStores);
-        StateGraph assault = graph.AttachSubgraph(new LordJob_AssaultColony(faction).CreateGraph());
-        var there = new Transition(toStores, assault.StartingToil);
+        StateGraph then = graph.AttachSubgraph((assault ?? new LordJob_AssaultColony(faction)).CreateGraph());
+        var there = new Transition(toStores, then.StartingToil);
         there.AddTrigger(new Trigger_Memo("TravelArrived"));
         there.AddTrigger(new Trigger_PawnHarmed());
         there.AddTrigger(new Trigger_TicksPassed(GiveUpTicks));
@@ -143,6 +201,7 @@ public class LordJob_PhobosForStores : LordJob
         Scribe_References.Look(ref faction, "PhobosFaction");
         Scribe_Values.Look(ref cell, "PhobosCell", IntVec3.Invalid);
         Scribe_Values.Look(ref held, "PhobosHeld", StoreHeld.None);
+        Scribe_Deep.Look(ref assault, "PhobosAssault");
     }
 }
 

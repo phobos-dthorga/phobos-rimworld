@@ -61,7 +61,8 @@ public static class TownGoods
     {
         if (way == WayTruck) return TownTrucks.Refusal(town, home);
         if (way != WayCaravan) return null;
-        if (town.Faction is not { } faction || faction.def.caravanTraderKinds.NullOrEmpty())
+        // A list of only empty entries (a modded faction whose kinds belong to a mod not loaded) sends no caravan either (fault-read of 16 Dec 2026, E14).
+        if (town.Faction is not { } faction || faction.def.caravanTraderKinds?.Any(static kind => kind != null) != true)
             return "PhobosRadioGoods_NoCaravans".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (!faction.def.allowedArrivalTemperatureRange.ExpandedBy(-4f).Includes(home.mapTemperature.SeasonalTemp)) return "BadTemperature".Translate();
         return null;
@@ -236,7 +237,7 @@ public static class TownGoods
         {
             int arrive = Find.TickManager.TicksGame + TravelTicks(town, home, way);
             (int ambush, Faction? by) = RadioDiplomacy.Ambush(home);
-            SendOn(order, town, home, arrive, ambush, by);
+            if (SendOn(order, town, home, arrive, ambush, by) is { } ended) return ended;
             text = (way == WayTruck ? "PhobosRadioGoods_PlacedTruck" : "PhobosRadioGoods_PlacedCaravan").Translate(town.LabelCap.Named("TOWN"), order.goodsText.Named("GOODS"),
                 (arrive - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve();
         }
@@ -289,16 +290,23 @@ public static class TownGoods
 
     /// <summary>
     /// Puts the order's caravan or truck on the road, to arrive then: a truck's driver sells as the seller does (the town's trader, or since
-    /// Radio 0.477.0 the shop the goods came from), a caravan as one of its caravans.
+    /// Radio 0.477.0 the shop the goods came from), a caravan as one of its caravans. Null, or why the order ended instead.
     /// </summary>
-    static void SendOn(TownGoodsOrder order, Settlement town, Map home, int arrive, int ambush, Faction? by)
+    static string? SendOn(TownGoodsOrder order, Settlement town, Map home, int arrive, int ambush, Faction? by)
     {
         Faction faction = town.Faction;
         TraderKindDef? sells = (TownSellers.Of(town, order.shop) ?? town.trader)?.TraderKind;
-        TraderKindDef kind = order.way == WayTruck && sells != null ? sells
-            : CaravanKinds.Pick(faction)!;
+        // A faction with no caravan kind to send ends the order, saying so, rather than sending one of no kind (E14): the caravan way is refused
+        // for it when ordering, so only a truck whose seller has no kind of its own, or a faction changed since, comes here.
+        if ((order.way == WayTruck && sells != null ? sells : CaravanKinds.Pick(faction)) is not { } kind)
+        {
+            string why = "PhobosRadioGoods_NoCaravans".Translate(town.LabelCap.Named("TOWN")).Resolve();
+            End(order, why, "no caravan kind");
+            return why;
+        }
         GameComponent_PhobosRadioDiplomacy.Current?.Order(new RadioTraderOrder(faction, home, kind, arrive, ambush, by, town.LabelCap)
             { free = true, goodsOrder = order.id, truckFrom = order.way == WayTruck ? town : null });
+        return null;
     }
 
     /// <summary>

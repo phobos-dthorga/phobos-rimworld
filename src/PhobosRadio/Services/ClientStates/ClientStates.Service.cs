@@ -594,7 +594,8 @@ public static class ClientStates
     /// </summary>
     internal static bool TryTake(Settlement town)
     {
-        if (razing || Store is not { } store || RimPactsActive || town.Faction is not { IsPlayer: false } old || town.Map is not { } map || !SettlementDefeatUtility.IsDefeated(map, old)) return false;
+        // The cheap tests first (fault-read of 16 Dec 2026, E1): this runs for every settlement's defeat check, and almost no town has a map.
+        if (razing || town.Map is not { } map || town.Faction is not { IsPlayer: false } old || Store is not { } store || RimPactsActive || !SettlementDefeatUtility.IsDefeated(map, old)) return false;
         // A town the colony holds for its side in a World War of ours (WW5) is kept, not razed.
         if (Asked(town) || TownHolders.OccupierOf(town) is { IsPlayer: true }) return true;
         // A town of one of the colony's own clients (one just given it, with none of its people on the map yet) is never razed by the game's check.
@@ -875,7 +876,20 @@ public class ChoiceLetter_PhobosBeatenTown : ChoiceLetter_PhobosOffer
 
     public override bool CanDismissWithRightClick => false;
 
-    protected override bool StillOpen => ClientStates.StillBeaten(town);
+    // The letter stack asks whether the town is still beaten every frame, and that scans the town's map for its people, who change only as the
+    // game runs: so the answer is kept for the tick (fault-read of 16 Dec 2026, E4). A cache, never saved; a town gone is seen at once.
+    int askedAt = -1;
+    bool open;
+
+    protected override bool StillOpen
+    {
+        get
+        {
+            int now = Find.TickManager.TicksGame;
+            if (now != askedAt || town is not { Destroyed: false }) (askedAt, open) = (now, ClientStates.StillBeaten(town));
+            return open;
+        }
+    }
 
     protected override IEnumerable<DiaOption> Answers
     {

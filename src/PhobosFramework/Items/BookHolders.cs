@@ -186,9 +186,10 @@ public static class BookHolders
         return true;
     }
 
-    /// <summary>Every book of a kind at a home that is in no holder: lying about, or on any shelf. Fogged ones are left out.</summary>
+    /// <summary>Every book of a kind at a home that is in no holder: lying about, or on any shelf (only that kind from the shelves, since the fault-read of
+    /// 16 Dec 2026, G1). Fogged ones are left out.</summary>
     public static IEnumerable<T> At<T>(Map map, ThingDef def) where T : Book =>
-        map.listerThings.ThingsOfDef(def).OfType<T>().Concat(map.listerThings.GetThingsOfType<Building_Bookcase>().SelectMany(shelf => shelf.HeldBooks).OfType<T>()).Where(book => !book.Fogged());
+        map.listerThings.ThingsOfDef(def).OfType<T>().Concat(map.listerThings.GetThingsOfType<Building_Bookcase>().SelectMany(shelf => shelf.HeldBooks).Where(book => book.def == def).OfType<T>()).Where(book => !book.Fogged());
 
     // ---- Putting together, and taking out ----
 

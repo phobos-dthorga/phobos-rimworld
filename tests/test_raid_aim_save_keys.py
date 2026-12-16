@@ -18,7 +18,8 @@ RULE = ROOT / 'src' / 'PhobosFramework' / 'Rules' / 'StorePlaceRule.cs'
 LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+\s*,\s*"(\w+)"')
 
 # Signals and Society 0.494.0, Framework 0.716.0. Never to change.
-LORD_KEYS = {'PhobosFaction', 'PhobosCell', 'PhobosHeld'}
+LORD_KEYS = {'PhobosFaction', 'PhobosCell', 'PhobosHeld',
+             'PhobosAssault'}  # the raid's own assault, added by the fault-read of 16 Dec 2026 (E2): a key added, none changed
 HELD = {'None': 0, 'Food': 1, 'Fuel': 2, 'Riches': 4, 'Richest': 8}
 
 

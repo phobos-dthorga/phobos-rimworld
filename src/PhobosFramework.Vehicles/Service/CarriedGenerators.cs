@@ -13,7 +13,7 @@ namespace Phobos.VehicleSystems;
 /// or loose. What they give now is one <see cref="CarriedSupply"/> (<see cref="CarriedRadioisotopeRule.Split"/>), read by the inputs that charge
 /// its batteries and warm its engine, batteries, cab and cargo, so a carried generator reaches the vehicle through its one systems model.
 /// <para>Cost: the cargo is read again only when cargo comes or goes (Vehicle Framework's own events) or a fitting changes; the supply is worked
-/// out once a tick at most, a few sums for each generator carried. A vehicle carrying none keeps an empty list and the supply
+/// out once a tick at most, a few sums for each generator carried, and at each blow it takes after a cargo change. A vehicle carrying none keeps an empty list and the supply
 /// <see cref="CarriedSupply.None"/>. Derived, never saved: a packed generator keeps its own build tick and whether it cracked.</para>
 /// </summary>
 public sealed class CarriedGenerators
@@ -31,6 +31,16 @@ public sealed class CarriedGenerators
 
     /// <summary>Cargo came or went, or a fitting changed: the cargo is read again at the next ask.</summary>
     public void MarkStale() => stale = true;
+
+    /// <summary>
+    /// A blow has struck the vehicle (fault-read of 16 Dec 2026, G9): a cargo changed since the last read is read now, while the vehicle still holds it,
+    /// so a generator loaded just before a wreck still has its chance to crack. Vehicle Framework drops the cargo before the wreck, and read lazily the
+    /// list was the one from before the load. Nothing is read while the list is fresh.
+    /// </summary>
+    public void BeforeWreck()
+    {
+        if (stale) Read();
+    }
 
     /// <summary>The generators carried now (packed in the cargo), for the inspect line and the wreck.</summary>
     public IReadOnlyList<CompPhobosRadioisotope> Found

@@ -17,7 +17,7 @@ namespace Phobos.Radio.Services;
 /// kept or broken), and fades by halves: every two years, a broken treaty every four. Trust is the sum, held between -100 and 100; a stranger is at
 /// nought. <b>No dice and no drift of its own.</b> The saved entries are on the war list (<see cref="GameComponent_PhobosWars.TrustLedger"/>).
 /// <para>Cost: nothing per tick. A booking is one entry added; trust is a walk of the ledger (dozens of entries), read when a proposal is weighed, a quadrum
-/// turns or the Diplomacy page draws; faded entries are let go once a quadrum.</para>
+/// turns or the Diplomacy page draws; faded entries are let go once a day (the hour's treaty look, in its first hour).</para>
 /// </summary>
 [StaticConstructorOnStartup]
 public static class Trust
@@ -70,7 +70,7 @@ public static class Trust
     /// <summary>A faction's trust in the colony (<see cref="TrustSide.Theirs"/>), or the colony's in them (<see cref="TrustSide.Ours"/>): -100 to 100.</summary>
     public static float Of(Faction faction, TrustSide side) => TreatyRule.Trust(EntriesOf(faction, side).Select(FadedOf));
 
-    /// <summary>Once a quadrum: entries faded away, or whose faction is gone, are let go.</summary>
+    /// <summary>Once a day, from the hour's treaty look: entries faded away, or whose faction is gone, are let go.</summary>
     internal static int Forget() => Store?.Forget(entry => TreatyRule.Forgotten(FadedOf(entry), F)) ?? 0;
 
     /// <summary>

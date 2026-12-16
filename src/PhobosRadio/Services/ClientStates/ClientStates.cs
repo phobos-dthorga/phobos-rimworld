@@ -304,7 +304,9 @@ public sealed class GameComponent_PhobosClients : GameComponent
     /// <summary>Keeps our client faction types out of VEF's "New faction" window, before it looks (<see cref="ClientDiscovery"/>).</summary>
     public override void FinalizeInit() => ClientDiscovery.Hide();
 
-    public static GameComponent_PhobosClients? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosClients>();
+    /// <summary>The game's clients, found once and remembered (fault-read of 16 Dec 2026, E1): asked for every settlement's defeat check, so it must
+    /// not walk every game component each time.</summary>
+    public static GameComponent_PhobosClients? Current => Phobos.Framework.Persistence.RememberedPart.Of<GameComponent_PhobosClients>(Verse.Current.Game);
 
     public IReadOnlyList<ClientState> Clients => clients;
 

@@ -165,7 +165,7 @@ public static class ColonyWars
         if (Treaties.NoWar(player, foe)) return "PhobosRadioDiplomacy_DeclareBound".Translate(name).Resolve();
         if (WorldWarKeeper.Fought is { } world && world.SideOf(player) != 0 && world.SideOf(player) == world.SideOf(foe)) return "PhobosRadioColonyWar_Allied".Translate(name).Resolve();
         if (Causes(foe).Count == 0) return "PhobosRadioColonyWar_NoCause".Translate(name, F.causeDays.Named("DAYS")).Resolve();
-        if (Words(foe).Any()) return "PhobosRadioColonyWar_WordOnTheWay".Translate(name).Resolve();
+        if (WordOnTheWay(foe)) return "PhobosRadioColonyWar_WordOnTheWay".Translate(name).Resolve();
         return null;
     }
 
@@ -317,7 +317,7 @@ public static class ColonyWars
     {
         if (WorldWarKeeper.StandsDown) return "PhobosRadioWar_TensionsStandDown".Translate().Resolve();
         if (WarWith(foe) == null) return "PhobosRadioColonyWar_NotAtWar".Translate(foe.Name.Named("FACTION")).Resolve();
-        if (Words(foe).Any()) return "PhobosRadioColonyWar_WordOnTheWay".Translate(foe.Name.Named("FACTION")).Resolve();
+        if (WordOnTheWay(foe)) return "PhobosRadioColonyWar_WordOnTheWay".Translate(foe.Name.Named("FACTION")).Resolve();
         return null;
     }
 
@@ -413,7 +413,7 @@ public static class ColonyWars
                 has += saved;
             }
         List<Settlement> shops = theirs.Where(static town => town.trader != null).OrderBy(town => WorldPlaces.TilesApart(town.Tile, home.Tile)).Take(F.reparationTowns).ToList();
-        var shopSilver = shops.Select(static town => (Town: town, Silver: town.trader.StockListForReading.Where(static t => t.def == ThingDefOf.Silver).Sum(static t => t.stackCount))).ToList();
+        var shopSilver = shops.Select(static town => (Town: town, Silver: SilverHeld(town).Sum(static t => t.stackCount))).ToList();
         has += shopSilver.Sum(static each => each.Silver);
         int owed = WarTensionRule.Reparations(has, F);
         if (owed <= 0) return 0;
@@ -426,12 +426,19 @@ public static class ColonyWars
             taken += (int)take;
         }
         foreach ((Settlement town, int silver) in shopSilver)
-            taken += Stacks.Spend(town.trader.StockListForReading.Where(static t => t.def == ThingDefOf.Silver).ToList(), Mathf.FloorToInt((float)(silver * share)));
+            taken += Stacks.Spend(SilverHeld(town), Mathf.FloorToInt((float)(silver * share)));
         taken = System.Math.Min(taken, owed);
         if (taken <= 0) return 0;
         DropPodUtility.DropThingsNear(DropCellFinder.TradeDropSpot(home), home, Stacks.Silver(taken), canRoofPunch: false, forbid: false, faction: foe);
         return taken;
     }
+
+    /// <summary>
+    /// The silver a shop town's trader holds now, without making its stock (fault-read of 16 Dec 2026, E15): reading the game's stock list makes a
+    /// new stock where none is, or where the last was thrown away, so winning a war would stock the foe's shops out of turn. None where none is made.
+    /// </summary>
+    static List<Thing> SilverHeld(Settlement town) => town.trader?.GetDirectlyHeldThings() is { } stock
+        ? stock.Where(static t => t.def == ThingDefOf.Silver).ToList() : new List<Thing>();
 
     /// <summary>Lost: the colony pays what it is asked from the silver at its homes (not forbidden, in storage or the home area), as far as it has it. What was paid.</summary>
     static int PayFromColony(int asked)
@@ -512,9 +519,9 @@ public static class ColonyWars
 
     // ---- Sending a word (WA7, WA9; CS12) ----
 
-    /// <summary>The words on their way to a faction by courier.</summary>
-    static IEnumerable<ColonyWarWord> Words(Faction foe) =>
-        GameComponent_PhobosWarEngine.Current?.colonyWords.Where(word => word.foe == foe) ?? Enumerable.Empty<ColonyWarWord>();
+    /// <summary>Whether a word is on its way to a faction: by courier, or with a colonist walking to a desk to say it (E9).</summary>
+    static bool WordOnTheWay(Faction foe) => GameComponent_PhobosWarEngine.Current?.colonyWords.Any(word => word.foe == foe) == true
+        || RadioDeskCall.OnTheWay<ColonyWarErrand>(errand => errand.word?.foe == foe);
 
     /// <summary>
     /// Sends a word: by radio from the best desk where a home's stations reach the faction (the one called there says it when seated, as every desk feature

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using HarmonyLib;
+using Phobos.Framework.Persistence;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -35,30 +36,47 @@ internal static class WayFindingConvoyStep
     }
 }
 
-/// <summary>
-/// A convoy that starts a step losing pace in the dark writes it in its logbook once a night, and its pane says so while it lasts
-/// (way-finding). Vehicle Framework's convoy has a pane of its own, so the caravan's patch does not reach it.
-/// </summary>
+/// <summary>A convoy's pane says while it is losing pace in the dark (way-finding). Vehicle Framework's convoy has a pane of its own, so the caravan's patch does not reach it.</summary>
 [HarmonyPatch(typeof(VehicleCaravan), nameof(VehicleCaravan.GetInspectString))]
 internal static class WayFindingConvoyInspect
 {
-    const int LogGapTicks = GenDate.TicksPerDay / 2;
-    static readonly Dictionary<int, int> loggedAt = new();
-
     static void Postfix(VehicleCaravan __instance, ref string __result)
     {
         if (!WayFinding.On || __instance.vehiclePather is not { Moving: true } pather) return;
         if (WayFinding.InspectLine(__instance, pather.NextTile) is not { } line) return;
         __result = __result.NullOrEmpty() ? line : __result + "\n" + line;
-        Log(__instance);
     }
+}
 
-    /// <summary>Once a night for each convoy of the player's: the pane is what asks, so a convoy nobody looks at writes nothing.</summary>
-    static void Log(VehicleCaravan caravan)
+/// <summary>
+/// A convoy of the player's starting a step marks the ground it has just entered as known (G14), and, losing pace in the dark, writes it in its
+/// logbook, once a night (way-finding). Written from the step
+/// itself since the fault-read of 16 Dec 2026 (G3): it was written from the pane, so only a convoy someone had selected wrote it, dated when the pane
+/// was looked at. A postfix on Vehicle Framework's own start of a step, which has no extension point; it reads the step and changes nothing.
+/// </summary>
+[HarmonyPatch(typeof(VehicleCaravan_PathFollower), "SetupMoveIntoNextTile")]
+internal static class WayFindingConvoyLog
+{
+    /// <summary>The least time between two such lines for one convoy: half a day, so once a night.</summary>
+    const int LogGapTicks = GenDate.TicksPerDay / 2;
+
+    // When each convoy last wrote the line, by its ID: a cache, never saved, emptied in each new game. After a load a convoy may write once more.
+    static readonly Dictionary<int, int> loggedAt = new();
+    static readonly PerGame game = new(static () => loggedAt.Clear());
+
+    static readonly AccessTools.FieldRef<VehicleCaravan_PathFollower, VehicleCaravan> CaravanOf =
+        AccessTools.FieldRefAccess<VehicleCaravan_PathFollower, VehicleCaravan>("caravan");
+
+    static void Postfix(VehicleCaravan_PathFollower __instance)
     {
-        if (caravan.Faction != Faction.OfPlayer) return;
+        if (!WayFinding.On || CaravanOf(__instance) is not { } caravan || caravan.Faction != Faction.OfPlayer) return;
+        // The ground it has just entered is known from now (G14), as a caravan on foot's is.
+        KnownGround.Entered(caravan, caravan.Tile);
+        if (!__instance.NextTile.Valid) return;
+        game.Check();
         int now = Find.TickManager.TicksGame;
         if (loggedAt.TryGetValue(caravan.ID, out int last) && now - last < LogGapTicks && now >= last) return;
+        if (WayFinding.LossShare(caravan, caravan.Faction, caravan.Tile, __instance.NextTile, GenTicks.TicksAbs) <= 0) return;
         loggedAt[caravan.ID] = now;
         VehicleStory.Convoy(caravan, VehicleStoryDefOf.PhobosLog_LostWay);
     }

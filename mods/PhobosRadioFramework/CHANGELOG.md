@@ -8,11 +8,13 @@ published yet. unless an entry says the owner tested it.
 ## [0.502.0] - 2026-12-16 - Draft
 
 No setting is new or changed. The fault-read of 16 Dec 2026 (docs/development/fault-read-2026-12-16.md; card fr-1216-fixes, "All now,
-the serious ones first"; rows F1 to F14, L1 and C9), with D'thorga Framework 0.735.0. New radio rules figures, Defs rather than settings:
-netBudgetMsPerSecond 5, one pool for every map together (an agent default); netWalkerSlackShare 0.2 and netEdgeDb 1 (authored);
-netBudgetMsPerTick keeps 0.5, now the most in any one tick. The VLF stations' aerialField: 2 by 12 for the first, 6 by 16 for the great
-station, north of the hut (authored, from the drawn size); whether it becomes a real footprint waits on card vlf-aerial-footprint. The
-radio net's queue is counted for recordings: radio.net.rounds, waiting, worked and us.
+the serious ones first"; rows F1 to F14, L1 and C9), with D'thorga Framework 0.735.0. New radio rules figures, Defs rather than
+settings: netBudgetMsPerSecond 5, one pool for every map together (an agent default); netWalkerSlackShare 0.2 and netEdgeDb 1
+(authored); netBudgetMsPerTick keeps 0.5, now the most in any one tick. The VLF stations' aerialField: 2 by 12 for the first, 6 by 16
+for the great station, north of the hut (authored, from the drawn size); whether it becomes a real footprint waits on card
+vlf-aerial-footprint. The radio net's queue is counted for recordings: radio.net.rounds, waiting, worked and us. With them the rows E1
+to E15: the 0.475.3 entry on wars with factions already hostile is reworded after its opening to say only factions able to make peace
+qualify.
 
 ### Changed
 
@@ -42,11 +44,28 @@ radio net's queue is counted for recordings: radio.net.rounds, waiting, worked a
   the message.
 - **A beacon's state is right at once after generators are left or taken at its mast**, and when a weather station is fitted there.
 - **The air defence zone window, and the radar with a zone declared, cost less to draw.**
+- **Sapper, breaching and smart raids keep their own way of attacking**: a raid that comes first for your stores, a found radio or a
+  pictured target goes on with its own assault, and sappers and breachers come at you as they were sent.
+- **The beaten-town and peace letters cost less while they stand**: they no longer search every town or map every frame, and a town's
+  defeat check no longer looks through every part of the game first.
+- **Trade-treaty prices no longer slow the trade window**: the treaty is looked up once for each trader.
+- **A client too disloyal to go to war says so on its Declare war button**, instead of saying it will not fight itself.
+- **A no-war treaty is not offered where something else holds a faction's goodwill**: it used to be signed and then lapse within the
+  hour.
+- **The greyed passage treaty says why it waits**: crossing a faction's land costs nothing yet.
+- **A town's net heard only faintly no longer tells you who gathers there**: only a net you can make out does.
+- **Pressing Declare, Ask for peace or Propose twice no longer sends two errands**: the second press says a word is already on its way.
+- **An order by caravan from a faction with no caravans to send is refused, with a reason.**
+- **Winning a war no longer fills the losing side's shops out of turn.**
+- **Raids waiting to be aimed are forgotten when a game is made or loaded**, instead of carrying over from the game you left.
+- **The advice on removing this mod says to do it only with no raid on a home map.**
 
 ### Save compatibility
 
 - Safe both ways: nothing new is saved. A VLF station already built with walls or a roof over its aerial field goes off the air until
   the field is cleared, and a zone with no guard-band station left lapses at the next hour.
+- A raid aimed at your stores, a found radio or a pictured target now saves its own assault; one saved before keeps the game's plain
+  assault, as it had. Removing this mod while such a raid is on a home map still leaves its raiders with no orders.
 
 ## [0.501.0] - 2026-12-16 - Draft
 
@@ -524,8 +543,8 @@ No setting is new or changed. Needs D'thorga Framework 0.688.4. The owner's answ
 
 ### Fixed
 
-- **The colony can declare a war of ours on a faction already hostile to it**, such as raiders, with fronts, a score and a peace. Plain
-  hostility no longer counts as being at war.
+- **The colony can declare a war of ours on a faction already hostile to it**, if it is one able to make peace, with fronts, a score and
+  a peace. Pirates and others who never make peace stay out of it. Plain hostility no longer counts as being at war.
 - **A war of the colony's with a faction in the other bloc ends with the World War's peace, on close terms**: towns back, goodwill back
   and a letter. It ended quietly before, with no goodwill given back.
 - **A faction at war with the colony is never drawn into the colony's bloc** in a World War; it goes to the other side.

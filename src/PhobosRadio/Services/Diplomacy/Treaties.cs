@@ -88,9 +88,15 @@ public static class Treaties
         if (ColonyWars.WarWith(faction) != null) return "PhobosRadioDiplomacy_AtWar".Translate(name).Resolve();
         if (WorldWarKeeper.Fought is { } world && world.Opposed(player, faction)) return "PhobosRadioDiplomacy_Opposed".Translate(name).Resolve();
         if (!kind.terms.Contains(years)) return "PhobosRadioDiplomacy_NoTerm".Translate().Resolve();
+        // A no-war treaty with a faction hostile to the colony ends the hostility as it is signed. Where the game holds that faction's goodwill (a
+        // quest does), it cannot end, and the treaty would lapse within the hour as broken: so it is not offered (fault-read of 16 Dec 2026, E6).
+        if (kind.Binds(TreatyBinds.NoWar) && faction.HostileTo(player) && faction.GoodwillWith(player) is < 0 and var goodwill
+            && !faction.CanChangeGoodwillFor(player, -goodwill)) return "PhobosRadioDiplomacy_GoodwillHeld".Translate(name).Resolve();
         if (InForce(faction, kind) is { } pact && !Renewable(pact))
             return "PhobosRadioDiplomacy_InForce".Translate(name, kind.label.Named("KIND"), EndsText(pact).Named("ENDS")).Resolve();
-        if (Words is { } words && words.words.Any(word => word.faction == faction)) return "PhobosRadioDiplomacy_WordOnTheWay".Translate(name).Resolve();
+        // A word on its way by courier, or with a colonist walking to a desk to say it (fault-read of 16 Dec 2026, E9).
+        if (Words is { } words && words.words.Any(word => word.faction == faction) || RadioDeskCall.OnTheWay<TreatyErrand>(errand => errand.word?.faction == faction))
+            return "PhobosRadioDiplomacy_WordOnTheWay".Translate(name).Resolve();
         return null;
     }
 
@@ -347,7 +353,7 @@ public static class Treaties
     /// </summary>
     internal static float PriceFor(Tradeable row, TradeAction action, float price)
     {
-        if (Store is not { Pacts.Count: > 0 } store || TradeSession.trader?.Faction is not { } faction || !store.Binds(faction, TreatyBinds.Trade)) return price;
+        if (Store is not { Pacts.Count: > 0 } store || TradeSession.trader is not { } trader || !TradeBinds(store, trader)) return price;
         if (action == TradeAction.PlayerBuys) return price * (1f - TradeShare);
         if (action != TradeAction.PlayerSells) return price;
         float better = price * (1f + TradeShare);
@@ -357,6 +363,18 @@ public static class Treaties
 
     /// <summary>A trade treaty's share off and on prices [A].</summary>
     public const float TradeShare = 0.05f;
+
+    // Whether the trader's faction has a trade treaty with the colony, kept for the trader until a treaty is signed or ends (fault-read of
+    // 16 Dec 2026, E3): the price postfix asks it for every row, several times a frame. A cache, never saved.
+    static (ITrader? Trader, GameComponent_PhobosWars? Store, int Version, bool Binds) tradeBinds;
+
+    static bool TradeBinds(GameComponent_PhobosWars store, ITrader trader)
+    {
+        if (tradeBinds.Trader == trader && tradeBinds.Store == store && tradeBinds.Version == store.PactsVersion) return tradeBinds.Binds;
+        bool binds = trader.Faction is { } faction && store.Binds(faction, TreatyBinds.Trade);
+        tradeBinds = (trader, store, store.PactsVersion, binds);
+        return binds;
+    }
 }
 
 /// <summary>A trade treaty's prices in the trade window (DS9), after every other factor but the very last.</summary>
@@ -396,7 +414,8 @@ public sealed class GameComponent_PhobosDiplomacy : GameComponent
 
     public GameComponent_PhobosDiplomacy(Game game) { }
 
-    public static GameComponent_PhobosDiplomacy? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosDiplomacy>();
+    /// <summary>Found once and remembered (fault-read of 16 Dec 2026, E1), as the trade window asks it for every row.</summary>
+    public static GameComponent_PhobosDiplomacy? Current => Phobos.Framework.Persistence.RememberedPart.Of<GameComponent_PhobosDiplomacy>(Verse.Current.Game);
 
     public override void GameComponentTick()
     {

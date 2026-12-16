@@ -40,7 +40,9 @@ Version 0.502.0, built 16 December 2026 for House D'thorga.
 - **Safe to add to a running colony.**
 - **Client states are factions of their own in your save**: with any client founded or taken, removing this mod leaves factions whose type
   no longer exists, and the save may not load. Try them in a temporary game first ([Client states](../../docs/player-guide/client-states.md)).
-- **Safe to remove once you deconstruct every radio building and drop every hand-held.** The first load afterwards shows one harmless
+- **Safe to remove once you deconstruct every radio building and drop every hand-held**, and **no raid is on a home map**: raiders sent
+  first for a radio, a picture's target or your stores are led by this mod, and removing it mid-raid leaves them leaderless, with errors on
+  load. The first load afterwards shows one harmless
   "could not find class" error, and one more while a rare station or DX expedition is on the air (its world mark; its quest closes by
   itself). **With Vanilla Achievements Expanded**, our eight achievements leave empty cards in the save. Every
   mod's steps are in [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).

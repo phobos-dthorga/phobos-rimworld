@@ -121,6 +121,17 @@ public static class ColonySetup
         last = null;
     }
 
+    /// <summary>
+    /// The main menu is showing with no step open: the player backed out of the colony's steps to it (fault-read of 16 Dec 2026, G4), so the page's
+    /// choices go back, unwritten, before a settings window saves them. Costs nothing while no page waits.
+    /// </summary>
+    internal static void BackAtMenu()
+    {
+        if (last == null) return;
+        last.Abandon();
+        last = null;
+    }
+
     /// <summary>Puts the page into the chain of steps starting at <paramref name="first"/>, right after the storyteller's.</summary>
     public static void Insert(Page? first)
     {
@@ -150,4 +161,15 @@ public static class ColonySetup
 public static class Patch_Scenario_GetFirstConfigPage
 {
     public static void Postfix(Page __result) => ColonySetup.Insert(__result);
+}
+
+/// <summary>
+/// The main menu's buttons are drawn only while no dialog is open, and the colony's steps are dialogs: so drawing them while a page of ours waits
+/// means the player has backed out of the steps (<see cref="ColonySetup.BackAtMenu"/>, G4). The game has no event for leaving its steps; a postfix
+/// that reads nothing of the menu.
+/// </summary>
+[HarmonyPatch(typeof(MainMenuDrawer), nameof(MainMenuDrawer.MainMenuOnGUI))]
+public static class Patch_MainMenuDrawer_MainMenuOnGUI_ColonySetup
+{
+    public static void Postfix() => ColonySetup.BackAtMenu();
 }

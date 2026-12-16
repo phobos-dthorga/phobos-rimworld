@@ -77,10 +77,34 @@ public static class StudyAtWork
         resting.Clear();
     });
 
+    // What is kept by Def is let go when the Defs load again, as after a change of language (G11); who is resting stays, by colonist.
+    static StudyAtWork() => Defs.DefReloads.Cleared += static () =>
+    {
+        studied = null;
+        studiedSet = null;
+        shelves = null;
+        defs.Clear();
+        listed.Clear();
+        sorted.Clear();
+    };
+
     static PhobosStudiedAtWorkExtension? Of(ThingDef def) => def.GetModExtension<PhobosStudiedAtWorkExtension>();
 
     /// <summary>Every Def read as some work. Built once, after the Defs have loaded.</summary>
     static List<ThingDef> Studied => studied ??= DefDatabase<ThingDef>.AllDefsListForReading.Where(def => Of(def) != null).ToList();
+
+    static HashSet<ThingDef>? studiedSet;
+    static List<ThingDef>? shelves;
+
+    /// <summary>The same Defs, to test a shelved book against.</summary>
+    static HashSet<ThingDef> StudiedSet => studiedSet ??= new HashSet<ThingDef>(Studied);
+
+    /// <summary>Every kind of bookcase, the game's or a mod's. Built once, after the Defs have loaded, so a home's shelves are found by kind, not by a scan of the map.</summary>
+    static List<ThingDef> Shelves => shelves ??= DefDatabase<ThingDef>.AllDefsListForReading
+        .Where(static def => def.thingClass != null && typeof(Building_Bookcase).IsAssignableFrom(def.thingClass)).ToList();
+
+    // The books found by one listing, so a book counted twice is kept once. Emptied at each listing; never saved.
+    static readonly HashSet<Book> found = new();
 
     /// <summary>The Defs that may be read as this work: those read as it, and those whose books each say.</summary>
     public static IReadOnlyList<ThingDef> DefsFor(WorkTypeDef work)
@@ -102,8 +126,21 @@ public static class StudyAtWork
         if (sorted.TryGetValue((map.uniqueID, work), out var had) && now - had.At < ListTicks) return had.Books;
         if (!listed.TryGetValue(map.uniqueID, out var all) || now - all.At >= ListTicks)
         {
+            // One look for the books lying about, by kind, and one over the shelves, keeping only the books read as work (fault-read of
+            // 16 Dec 2026, G1): before, each kind of book scanned the whole map for bookcases and took every book on them, so a shelf's books
+            // were listed once for each kind.
             var books = new List<Book>();
-            foreach (ThingDef def in Studied) books.AddRange(BookHolders.At<Book>(map, def));
+            found.Clear();
+            foreach (ThingDef def in Studied)
+                foreach (Thing thing in map.listerThings.ThingsOfDef(def))
+                    if (thing is Book book && !book.Fogged() && found.Add(book)) books.Add(book);
+            HashSet<ThingDef> studiedDefs = StudiedSet;
+            foreach (ThingDef def in Shelves)
+                foreach (Thing thing in map.listerThings.ThingsOfDef(def))
+                    if (thing is Building_Bookcase shelf)
+                        foreach (Book book in shelf.HeldBooks)
+                            if (studiedDefs.Contains(book.def) && !book.Fogged() && found.Add(book)) books.Add(book);
+            found.Clear();
             listed[map.uniqueID] = all = (now, books);
         }
         List<Book> these = all.Books.Where(book => StudiedAs(book, work)).ToList();
@@ -111,8 +148,14 @@ public static class StudyAtWork
         return these;
     }
 
-    /// <summary>Whether reading it now would give something: one of its outcome parts says so, for this reader.</summary>
-    public static bool GivesNow(Book book, Pawn reader) => book.BookComp?.Doers.Any(doer => doer.DoesProvidesOutcome(reader)) == true;
+    /// <summary>Whether reading it now would give something: one of its outcome parts says so, for this reader. A plain loop, as a sitting asks it often.</summary>
+    public static bool GivesNow(Book book, Pawn reader)
+    {
+        if (book.BookComp?.Doers is not { } doers) return false;
+        foreach (BookOutcomeDoer doer in doers)
+            if (doer.DoesProvidesOutcome(reader)) return true;
+        return false;
+    }
 
     /// <summary>Whether this colonist may take it to read as this work: as the game's own reading asks, with the colonist's reading policy, and with something in it now.</summary>
     public static bool CanStudy(Book book, Pawn reader, WorkTypeDef work, bool forced) =>
@@ -200,7 +243,14 @@ public class JobDriver_PhobosStudyBook : JobDriver
     /// <summary>The longest one sitting lasts, as the game's own research at a bench; a reader who sits through it rests from study for <see cref="StudyAtWork.RestTicks"/>.</summary>
     const int MostTicks = 4000;
 
+    /// <summary>How often a sitting asks whether the book still gives something and is still read as this work (G13): once a game second.</summary>
+    const int CheckTicks = 60;
+
     int ticks;
+    // The room's reading bonus, kept for the sitting, as the reader does not move (G13): worked out again after a load, never saved. Below 0 until then.
+    float bonus = -1f;
+    // The ticks since the last check, worked out again from nought after a load: not saved.
+    int sinceCheck;
 
     Book? Studied => job.GetTarget(TargetIndex.A).Thing as Book;
     Thing? Seat => job.GetTarget(TargetIndex.B).Thing;
@@ -235,6 +285,15 @@ public class JobDriver_PhobosStudyBook : JobDriver
     /// <summary>Whether the book is still read as the work it was taken up for: one that says so itself may stop (a copy whose research is no longer in hand).</summary>
     bool StillThisWork(Book book) => job.workGiverDef?.workType is not { } work || StudyAtWork.StudiedAs(book, work);
 
+    /// <summary>
+    /// The skill the sitting trains of itself: Intellectual for research, as the game's own research at a bench does; none for any other work
+    /// (fault-read of 16 Dec 2026, G5), as the game's own reading trains only through the book, and a lesson trains its own skill already.
+    /// </summary>
+    SkillDef? Trains => job.workGiverDef?.workType is not { } work || work == WorkTypeDefOf.Research ? SkillDefOf.Intellectual : null;
+
+    /// <summary>The skill the sitting is shown as using: the one it trains, else the work's own (a Cooking lesson is Cooking).</summary>
+    SkillDef ShownSkill => Trains ?? job.workGiverDef?.workType?.relevantSkills?.FirstOrDefault() ?? SkillDefOf.Intellectual;
+
     Toil Read()
     {
         Toil toil = ToilMaker.MakeToil("Phobos_StudyBook");
@@ -248,12 +307,17 @@ public class JobDriver_PhobosStudyBook : JobDriver
         {
             if (Studied is not { } book) return;
             if (Seat is { } seat) pawn.rotationTracker.FaceCell(AtBench ? seat.Position : Cell + seat.Rotation.FacingCell);
-            book.OnBookReadTick(pawn, delta, BookUtility.GetReadingBonus(pawn));
-            pawn.skills?.Learn(SkillDefOf.Intellectual, 0.1f * delta);
+            if (bonus < 0f) bonus = BookUtility.GetReadingBonus(pawn);
+            book.OnBookReadTick(pawn, delta, bonus);
+            if (Trains is { } skill) pawn.skills?.Learn(skill, 0.1f * delta);
             pawn.GainComfortFromCellIfPossible(delta, chairsOnly: true);
             ticks += delta;
-            // Done once it gives nothing more now, or is no longer read as this work; a full sitting, and the reader rests from study a while.
-            if (!StudyAtWork.GivesNow(book, pawn) || !StillThisWork(book)) ReadyForNextToil();
+            sinceCheck += delta;
+            // Done once it gives nothing more now, or is no longer read as this work, asked once a game second; a full sitting, and the reader rests
+            // from study a while.
+            bool check = sinceCheck >= CheckTicks;
+            if (check) sinceCheck = 0;
+            if (check && (!StudyAtWork.GivesNow(book, pawn) || !StillThisWork(book))) ReadyForNextToil();
             else if (ticks >= MostTicks)
             {
                 StudyAtWork.Rest(pawn);
@@ -262,7 +326,7 @@ public class JobDriver_PhobosStudyBook : JobDriver
         };
         toil.handlingFacing = true;
         toil.defaultCompleteMode = ToilCompleteMode.Never;
-        toil.activeSkill = () => SkillDefOf.Intellectual;
+        toil.activeSkill = () => ShownSkill;
         toil.WithEffect(() => AtBench && Seat is Building_ResearchBench ? EffecterDefOf.Research : null, TargetIndex.B);
         toil.WithProgressBar(TargetIndex.B, () => Studied is IPhobosStudyProgress progress ? progress.StudyProgress(pawn) : (float)ticks / MostTicks);
         toil.AddFinishAction(() =>

@@ -31,12 +31,18 @@ public sealed class SkyContact : IExposable
     /// <summary>Whether this site has seen through a bluff already, so the faction claimed hears of it once a contact.</summary>
     public bool caught;
 
+    /// <summary>Whether the player has been told this site believed a bluff, or let the aircraft pass unnamed: once a contact (fault-read of
+    /// 16 Dec 2026, G15), as the site asks again every two hours while the aircraft stays near.</summary>
+    public bool believedTold, letPassTold;
+
     public void ExposeData()
     {
         Scribe_Values.Look(ref site, "site");
         Scribe_Values.Look(ref again, "again");
         Scribe_Values.Look(ref claim, "claim", NotPicked);
         Scribe_Values.Look(ref caught, "caught");
+        Scribe_Values.Look(ref believedTold, "believedTold");
+        Scribe_Values.Look(ref letPassTold, "letPassTold");
     }
 }
 
@@ -144,7 +150,7 @@ public static class EnemySkies
                 BluffLook bluff = GuardBluff.Look(site, answer, look);
                 if (IffRule.Believes(bluff))
                 {
-                    GuardBluff.Believed(flight, vehicle, site, claim, answer, bluff);
+                    GuardBluff.Believed(flight, vehicle, site, met, claim, answer, bluff);
                     continue;
                 }
                 why = GuardBluff.CaughtOut(flight, vehicle, site, met, claim, answer, bluff, look);
@@ -153,7 +159,7 @@ public static class EnemySkies
             {
                 if (!IffRule.Fires(enemy, look))
                 {
-                    Held(vehicle, site, verdict, look);
+                    Held(vehicle, site, met, verdict, look);
                     continue;
                 }
                 why = verdict == IffVerdict.UnknownThreat ? Why(look) : null;
@@ -197,12 +203,15 @@ public static class EnemySkies
         if (!enemy && answer.Reply == GuardReply.Unanswered && !RemoteControl.CrewDrives(vehicle)) GuardChallenge.NobodyHome(flight, vehicle, site);
     }
 
-    /// <summary>A site that held its fire, noted once a contact; a message only where it could not name the aircraft and let it pass, so the player knows how near it came.</summary>
-    static void Held(VehiclePawn vehicle, SkySite site, IffVerdict verdict, IffLook look)
+    /// <summary>
+    /// A site that held its fire, noted once a contact; a message only where it could not name the aircraft and let it pass, so the player knows how near
+    /// it came: once a contact too (G15), as the site asks again every two hours while the aircraft stays near.
+    /// </summary>
+    static void Held(VehiclePawn vehicle, SkySite site, SkyContact met, IffVerdict verdict, IffLook look)
     {
         string variant = verdict == IffVerdict.Identified ? "identified" : "unknown";
         if (Seen.Wants("aircraft.iff-held", vehicle, variant)) Seen.Note("aircraft.iff-held", vehicle, site.Says + ", " + look.Reply, variant);
-        if (verdict == IffVerdict.UnknownHarmless && vehicle.Faction == Faction.OfPlayer)
+        if (verdict == IffVerdict.UnknownHarmless && vehicle.Faction == Faction.OfPlayer && !met.letPassTold && (met.letPassTold = true))
             Messages.Message("PhobosIff_LetPass".Translate(site.Faction.Name.Named("FACTION"), site.Place.Named("PLACE"), vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.NeutralEvent, historical: false);
     }
 

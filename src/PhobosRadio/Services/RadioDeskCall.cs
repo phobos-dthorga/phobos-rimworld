@@ -91,6 +91,27 @@ public static class RadioDeskCall
     /// <summary>The errand for a job just made, read once by its driver, which then saves it itself.</summary>
     static readonly ConditionalWeakTable<Job, DeskErrand> Handed = new();
 
+    /// <summary>The errand handed to a job its driver has not read yet, left in place; null for none.</summary>
+    internal static DeskErrand? Peek(Job job) => Handed.TryGetValue(job, out DeskErrand? errand) ? errand : null;
+
+    /// <summary>
+    /// Whether a colonist is on the way to a desk, or queued to go, with an errand of this kind that <paramref name="match"/> takes (the fault-read
+    /// of 16 Dec 2026, E9): a word sent by desk is on its way as surely as one by courier, so pressing again must not send a second. Read from the
+    /// colonists' own jobs, so nothing is kept that could disagree with them. Cost: a walk of the free colonists of every map when asked.
+    /// </summary>
+    public static bool OnTheWay<T>(System.Func<T, bool> match) where T : DeskErrand
+    {
+        foreach (Map map in Find.Maps)
+            foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned)
+            {
+                if (pawn.jobs is not { } jobs) continue;
+                if (jobs.curDriver is Work.JobDriver_PhobosDeskErrand { Waiting: T now } && match(now)) return true;
+                foreach (QueuedJob queued in jobs.jobQueue)
+                    if (queued.job?.def == RadioDeskCallDefOf.PhobosRadio_DeskErrand && Peek(queued.job) is T later && match(later)) return true;
+            }
+        return false;
+    }
+
     internal static DeskErrand? Take(Job job)
     {
         if (!Handed.TryGetValue(job, out DeskErrand? errand)) return null;

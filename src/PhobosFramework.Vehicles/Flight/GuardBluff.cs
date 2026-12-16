@@ -60,12 +60,12 @@ public static class GuardBluff
     public static BluffLook Look(SkySite site, GuardAnswer answer, IffLook look) =>
         new(answer.Social, BluffClaims.Against(site.Faction), look.Armed, look.Closing, look.RadarHeard || look.AnswersEveryone || look.Jamming);
 
-    /// <summary>The site believed the bluff and holds its fire.</summary>
-    public static void Believed(AerialVehicleInFlight flight, VehiclePawn vehicle, SkySite site, Faction claim, GuardAnswer answer, BluffLook bluff)
+    /// <summary>The site believed the bluff and holds its fire; the player is told once a contact (G15), though the site asks again while the aircraft stays near.</summary>
+    public static void Believed(AerialVehicleInFlight flight, VehiclePawn vehicle, SkySite site, SkyContact met, Faction claim, GuardAnswer answer, BluffLook bluff)
     {
         if (Seen.Wants("aircraft.guard-bluff", vehicle, "believed"))
             Seen.Note("aircraft.guard-bluff", vehicle, site.Says + " as " + claim.Name + ", Social " + bluff.Social + " against " + IffRule.BluffBar(bluff.Against, bluff.Armed, bluff.Closing), "believed");
-        if (vehicle.Faction == Faction.OfPlayer)
+        if (vehicle.Faction == Faction.OfPlayer && !met.believedTold && (met.believedTold = true))
             Messages.Message("PhobosIff_BluffBelieved".Translate(site.Faction.Name.Named("FACTION"), site.Place.Named("PLACE"), vehicle.LabelShort.Named("VEHICLE"), claim.Name.Named("CLAIM"),
                 (answer.Who ?? "").Named("WHO")).Resolve(), new GlobalTargetInfo(flight), MessageTypeDefOf.PositiveEvent, historical: false);
     }

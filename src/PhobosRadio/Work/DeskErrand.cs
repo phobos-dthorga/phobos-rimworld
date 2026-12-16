@@ -16,6 +16,9 @@ public class JobDriver_PhobosDeskErrand : JobDriver_PhobosAtDesk
     DeskErrand? errand;
     bool done;
 
+    /// <summary>The errand while it is still to be done, the colonist on the way or sitting down; null once done (E9).</summary>
+    internal DeskErrand? Waiting => done ? null : errand ?? RadioDeskCall.Peek(job);
+
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
         errand ??= RadioDeskCall.Take(job);

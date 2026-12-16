@@ -1,7 +1,22 @@
 # Fault-read of the work since 14 Dec (16 Dec 2026)
 
-**Status (16 Dec 2026):** 93 faults and smaller points found by reading the code, in seven areas, and 2 more found in the owner's
-`Player.log`. Nothing is fixed yet: which fixes to make now waits on the owner's card `fr-1216-fixes` in `config/decisions.json`.
+**Status (16 Dec 2026): fixed, all but four rows.** 93 faults and smaller points found by reading the code, in seven areas, and 2 more found
+in the owner's `Player.log`. The owner's card `fr-1216-fixes` answered "All now, the serious ones first", and five agents fixed the areas in
+worktrees on K: (the D: checkout's paths were too long for them), each folded into the D: checkout and committed on its own:
+
+| Rows | Versions | Commit |
+| --- | --- | --- |
+| L1, L2 | Signals and Society 0.502.0 (first written as 0.501.1), Framework 0.735.0 | `7252c7f02` |
+| C1 to C11, D1, D3 to D7, D9 | Framework 0.735.0, Signals and Society 0.502.0, Submarines 0.3.0, Vehicles 0.159.1 | `f131dbd41` |
+| F1 to F14 | Signals and Society 0.502.0 | `d5935d67d` |
+| A1 to A10, A12, A14 | Framework 0.735.0 | `9ebd2af70` |
+| B1 to B15, A11 | Framework 0.735.0 | `1cbef3e31` |
+| E1 to E15, G1 to G7, G9 to G15 | Signals and Society 0.502.0, Framework 0.735.0 | this record's status commit |
+
+**Not fixed, or fixed only in part:** D8 (a frame's stall when the land changes) waits for a recording with the world map open; D2 and A13
+and G8 wait on their cards; C8 is written into the record and waits on its card. **Fixed with a card for the rest:** C1 (a surfaced boat over
+the pack), E7 (the passage treaty's words), G5 (the study work trains rightly; where it sits waits), B15 (pocket maps rest by none until
+answered) and F8 (the aerial field; a real footprint waits). Every card is listed under [Cards the fixes raised](#cards-the-fixes-raised).
 
 **What this is.** A read of the gameplay code built from 14 to 16 Dec 2026, in the manner of [the fault-read of 25 Nov](fault-read-2026-11-25.md).
 The owner asked for it (16 Dec 2026). It covers 175 commits, from base `49f2e3470` (13 Dec) to `763ad9f51`. In that time D'thorga Framework went from
@@ -222,6 +237,9 @@ marked, for the owner to revise.
 | `vlf-aerial-footprint` | F8 | Should the VLF towers become a real footprint with their paid picture? | **Keep the open aerial field** (lean, now; forbidding building in it later); a real footprint (stations in saves may overlap); keep the field and forbid building in it |
 | `rtg-dose-cabin` | A13 | Should people in a vehicle's walk-in cabin get the carried generators' dose too? | **Seats and cabin alike** (lean: they count as aboard everywhere else); seats only, the cabin shielded and the guide saying so; the cabin at an authored share, such as half |
 | `places-pocket-rest` | B15 | Which pocket maps may rest by themselves after a day unvisited? | **Only those on a list we read and confirm** (lean); none, as now (the default until answered); every pocket map but our vehicle cabins |
+| `passage-treaty` | E7 | Should the passage treaty be built on the territories now? | **Keep it greyed until land has a crossing cost** (lean: TE14 gives it its own step); build it now with a toll or slower going that the treaty lifts; drop it |
+| `study-giver-place` | G5 | Where should the study work sit in each work type? | **At the bottom of each type** (lean); at the top but ending a sitting when the reader's own work waits (costly); at the top but never in urgent types |
+| `friendly-fire-no-radio` | G8 | What should "Fire at friends by mistake" do without Signals and Society? | **Hold fire when no radio is installed** (lean); keep it and say so in the setting; grey the setting out with a reason |
 
 ## Read and found sound
 

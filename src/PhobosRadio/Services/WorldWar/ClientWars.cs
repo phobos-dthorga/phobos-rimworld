@@ -157,16 +157,28 @@ public static class ClientWars
     public static IEnumerable<Faction> Targets(ClientState client) => Find.FactionManager.AllFactionsVisibleInViewOrder.Where(faction =>
         client.faction != null && faction != client.faction && !faction.IsPlayer && !faction.defeated && faction.def.humanlikeFaction && ClientStates.Of(faction) == null);
 
+    /// <summary>
+    /// Why a client may not be ordered to war on anyone now, or null: what holds whoever the foe would be (the fault-read of 16 Dec 2026, E5). The
+    /// client's "Declare war" button is greyed with it, so a client too disloyal says so, rather than being weighed against itself as a foe.
+    /// </summary>
+    public static string? DeclareRefusal(ClientState client)
+    {
+        if (WorldWarKeeper.StandsDown) return "PhobosRadioWar_TensionsStandDown".Translate().Resolve();
+        if (Store == null || client.faction == null) return "PhobosRadioClients_Off".Translate().Resolve();
+        if (client.loyalty <= F.clientJoinLoyalty)
+            return "PhobosRadioClientWar_OrderLoyalty".Translate(client.Name.Named("CLIENT"), client.loyalty.ToString("0").Named("LOYALTY"),
+                F.clientJoinLoyalty.ToString("0").Named("LINE")).Resolve();
+        return null;
+    }
+
     /// <summary>Why a client may not declare war on a faction now, or null (DS5): weighed when ordered and again when the order arrives.</summary>
     public static string? OrderRefusal(ClientState client, Faction? foe)
     {
-        if (WorldWarKeeper.StandsDown) return "PhobosRadioWar_TensionsStandDown".Translate().Resolve();
+        if (DeclareRefusal(client) is { } no) return no;
         if (Store is not { } store || client.faction is not { } faction) return "PhobosRadioClients_Off".Translate().Resolve();
         if (foe == null || foe.defeated) return "PhobosRadioClients_OrderGone".Translate().Resolve();
         NamedArgument who = client.Name.Named("CLIENT"), them = foe.Name.Named("FOE");
         if (foe.IsPlayer || ClientStates.Of(foe) != null) return "PhobosRadioClientWar_OrderOwnSide".Translate(who, them).Resolve();
-        if (client.loyalty <= F.clientJoinLoyalty)
-            return "PhobosRadioClientWar_OrderLoyalty".Translate(who, client.loyalty.ToString("0").Named("LOYALTY"), F.clientJoinLoyalty.ToString("0").Named("LINE")).Resolve();
         if (store.AtWar(faction, foe)) return "PhobosRadioClientWar_OrderAtWar".Translate(who, them).Resolve();
         if (store.InTruce(faction, foe, Find.TickManager.TicksGame)) return "PhobosRadioClientWar_OrderTruce".Translate(who, them).Resolve();
         if (!faction.CanChangeGoodwillFor(foe, F.warGoodwill - faction.GoodwillWith(foe))) return "PhobosRadioClientWar_OrderHeld".Translate(who, them).Resolve();

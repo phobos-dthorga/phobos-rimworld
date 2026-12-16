@@ -68,13 +68,14 @@ public static class Known
 /// faction that is gone leaves nothing to resolve: a number that finds nothing is simply not there.
 /// <para>In the core, which always loads, so a save never names a class that can vanish (as <c>GameComponent_PhobosPartStore</c>). Its names are
 /// not promised to modders yet.</para>
-/// <para>Cost: nothing ticks. A note walks the facts once; an ask by subject looks up an index worked out again after each change.</para>
+/// <para>Cost: nothing ticks. A note walks the facts once and keeps the index by subject up to date; an ask by subject looks it up. Only a
+/// forgetting by match lets the index go, to be worked out again at the next ask.</para>
 /// </summary>
 public sealed class GameComponent_PhobosKnowledge : GameComponent
 {
     List<PhobosKnownFact> facts = new();
 
-    /// <summary>The facts by subject; a cache, worked out again on the first ask after a change, never saved.</summary>
+    /// <summary>The facts by subject; a cache, built on the first ask and kept up to date by each note, never saved.</summary>
     Dictionary<Subject, List<PhobosKnownFact>>? bySubject;
 
     /// <summary>The game's component, kept once found: a cache, not saved.</summary>
@@ -115,12 +116,35 @@ public sealed class GameComponent_PhobosKnowledge : GameComponent
             until = until ?? (way.LastingTicks == KnowledgeRule.Never ? KnowledgeRule.Never : learned + way.LastingTicks),
         };
         if (detail != null) fresh.detail.AddRange(detail);
-        KnowledgeRule.Note(facts, fresh, way.newer, way.forgetWhenEnded, now, out bool news);
+        // The index is kept up to date in place (fault-read of 16 Dec 2026, G7): emptied at every note, it was built again whole at the next ask,
+        // an hourly hitch that grew with vessels times listeners. The way's ended facts go first, out of the index too, then the rule keeps the fact.
+        if (way.forgetWhenEnded) facts.RemoveAll(one => one.way == fresh.way && !KnowledgeRule.Holds(one, now) && Unindexed(one));
+        PhobosKnownFact? before = Fact(knower, subject, way);
+        PhobosKnownFact held = KnowledgeRule.Note(facts, fresh, way.newer, dropEnded: false, now, out bool news);
+        if (held != before)
+        {
+            if (before != null) Unindexed(before);
+            Indexed(held);
+        }
         if (way.capPerKnower > 0)
             foreach (PhobosKnownFact over in KnowledgeRule.OverCap(facts.FindAll(one => one.way == way.defName && one.Knower == knower), way.capPerKnower, now))
-                facts.Remove(over);
-        bySubject = null;
+                if (facts.Remove(over)) Unindexed(over);
         return news;
+    }
+
+    /// <summary>Takes a fact out of the index, if the index is built. Always true, so it can stand in a removal's test.</summary>
+    bool Unindexed(PhobosKnownFact fact)
+    {
+        if (bySubject != null && bySubject.TryGetValue(fact.Subject, out List<PhobosKnownFact>? of) && of.Remove(fact) && of.Count == 0) bySubject.Remove(fact.Subject);
+        return true;
+    }
+
+    /// <summary>Puts a fact into the index, if the index is built.</summary>
+    void Indexed(PhobosKnownFact fact)
+    {
+        if (bySubject == null) return;
+        if (!bySubject.TryGetValue(fact.Subject, out List<PhobosKnownFact>? of)) bySubject[fact.Subject] = of = new List<PhobosKnownFact>();
+        of.Add(fact);
     }
 
     /// <summary>The fact a knower holds of a subject by a way, ended or not; null when there is none.</summary>
@@ -174,7 +198,7 @@ public sealed class GameComponent_PhobosKnowledge : GameComponent
     public int ForgetAll(Subject subject)
     {
         int gone = facts.RemoveAll(fact => fact.Subject == subject);
-        if (gone > 0) bySubject = null;
+        if (gone > 0) bySubject?.Remove(subject);
         return gone;
     }
 

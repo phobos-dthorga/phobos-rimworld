@@ -132,9 +132,9 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
-| `PhobosFramework` | 52 | 8 | 1 | 0 |
+| `PhobosFramework` | 55 | 9 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
-| `PhobosFramework.Vehicles` | 134 | 21 | 0 | 0 |
+| `PhobosFramework.Vehicles` | 135 | 21 | 0 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Hygiene` | 2 | 0 | 0 | 0 |
 | `PhobosFramework.Vehicles.Rimefeller` | 1 | 0 | 0 | 0 |
@@ -160,7 +160,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
 
-299 patched methods named in attributes, 44 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+303 patched methods named in attributes, 45 patch classes that find their target by name (`TargetMethod`), and 30 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -211,7 +211,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 52 patched methods, 8 by name</summary>
+<details><summary><code>PhobosFramework</code>: 55 patched methods, 9 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -222,6 +222,7 @@ Every HarmonyPatch attribute was read.
 | `Building_Grave.TryAcceptThing` | postfix | `Identity/IdentityPatches.cs` |
 | `Caravan.GetInspectString` | postfix | `WorldMap/WayFinding.cs` |
 | `Caravan_PathFollower.CostToMove` | postfix | `WorldMap/WayFinding.cs` |
+| `Caravan_PathFollower.SetupMoveIntoNextTile` | postfix | `WorldMap/WayFinding.cs` |
 | `CompExplosive.Detonate` | prefix | `Health/RadiationBurstPatches.cs` |
 | `CompRefuelable.Refuel` | prefix | `Items/FuelPerUnit.cs`, `Space/SpaceLaunch.cs` |
 | `Corpse.Destroy` | prefix | `Identity/IdentityPatches.cs` |
@@ -241,6 +242,7 @@ Every HarmonyPatch attribute was read.
 | `Lord.Notify_PawnLost` | postfix | `WorldMap/TownLossPatches.cs` |
 | `LordMaker.MakeNewLord` | postfix | `WorldMap/ColonyHarms.cs` |
 | `LordManager.RemoveLord` | prefix | `WorldMap/ColonyHarms.cs` |
+| `MainMenuDrawer.MainMenuOnGUI` | postfix | `Setup/Page_PhobosColonySetup.cs` |
 | `MainTabWindow_Architect.CacheDesPanels` | postfix | `UI/ArchitectSubTabs.cs` |
 | `Messages.Message` | prefix | `UI/HeldAfterLoad.cs` |
 | `MusicManagerPlay.ChooseNextSong` | prefix | `Sounds/SongChoiceGuard.cs` |
@@ -251,6 +253,7 @@ Every HarmonyPatch attribute was read.
 | `PawnGroupMakerUtility.GeneratePawns` | prefix | `WorldMap/TownLossPatches.cs` |
 | `PawnsFinder.AllCaravansAndTravellingTransporters_AliveOrDead (getter)` | postfix | `WorldMap/Passage.cs` |
 | `Plant.MakeLeafless` | prefix, postfix | `Mail/CropNews.cs` |
+| `PlayDataLoader.ClearAllPlayData` | postfix | `Defs/DefReloads.cs` |
 | `PlaySettings.DoPlaySettingsGlobalControls` | postfix | `Health/FalloutOverlay.cs`, `WorldMap/TerritoryView.cs` |
 | `Projectile_Explosive.Explode` | prefix | `Health/RadiationBurstPatches.cs` |
 | `Region.DangerFor` | postfix | `Gases/BadAirPatches.cs` |
@@ -273,10 +276,11 @@ Every HarmonyPatch attribute was read.
 | by name in TargetMethod | prefix | `Incidents/RaidVehiclesBehind.cs` |
 | by name in TargetMethod | postfix | `WorldMap/TownVehicles.cs` |
 | by name in TargetMethods | postfix | `Gases/BadAirPatches.cs` |
+| by name in TargetMethods | prefix, finalizer | `WorldMap/WayFinding.cs` |
 
 </details>
 
-<details><summary><code>PhobosFramework.Vehicles</code>: 134 patched methods, 21 by name</summary>
+<details><summary><code>PhobosFramework.Vehicles</code>: 135 patched methods, 21 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework.Vehicles/`) |
 | --- | --- | --- |
@@ -363,6 +367,7 @@ Every HarmonyPatch attribute was read.
 | `VehicleCaravan.GetInspectString` | postfix | `Camp/WayFindingConvoys.cs` |
 | `VehicleCaravan.Launch` | prefix | `Flight/EnemySkies.cs` |
 | `VehicleCaravan.Notify_MemberDied` | prefix | `Service/LostConvoys.cs` |
+| `VehicleCaravan_PathFollower.SetupMoveIntoNextTile` | postfix | `Camp/WayFindingConvoys.cs` |
 | `VehicleCaravan_PathFollower.StartPath` | prefix, postfix | `Remote/RoadOrders.cs` |
 | `VehicleCaravanPathingHelper.EstimatedTicksToArrive` | prefix, postfix, finalizer | `Camp/NightDriving.cs` |
 | `VehicleCaravanTicksPerMoveUtility.GetTicksPerMove` | postfix | `Service/Patches.cs` |

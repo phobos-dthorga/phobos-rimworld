@@ -175,6 +175,10 @@ public sealed partial class GameComponent_PhobosWars
     /// <summary>The colony's treaties, in force and lately ended, the oldest first (DS8).</summary>
     public IReadOnlyList<PhobosTreaty> Pacts => pacts;
 
+    /// <summary>Raised whenever a treaty is signed or ends, so an answer kept from the treaties (the trade window's prices) is asked again only then.
+    /// Not saved: it starts again with each game.</summary>
+    public int PactsVersion { get; private set; }
+
     /// <summary>Books an entry of the trust ledger now.</summary>
     public PhobosTrustEntry Book(Faction faction, TrustSide side, TrustDeed deed, float weight, int now, string about = "")
     {
@@ -208,6 +212,7 @@ public sealed partial class GameComponent_PhobosWars
     {
         var pact = new PhobosTreaty { kind = kind, with = with, signed = now, years = years, ends = years > 0 ? now + years * ticksPerYear : -1 };
         pacts.Add(pact);
+        PactsVersion++;
         return pact;
     }
 
@@ -217,6 +222,7 @@ public sealed partial class GameComponent_PhobosWars
         if (!pact.InForce) return;
         pact.end = how;
         pact.ended = now;
+        PactsVersion++;
         int ended = pacts.Count(static each => !each.InForce);
         if (ended > 20) pacts.RemoveAll(each => !each.InForce && each != pact && ended-- > 20);
     }

@@ -496,7 +496,7 @@ static class ClientsPage
         y += 32f;
         // WA11 (Radio 0.480.0, DS5): a client declares war only on the colony's order; each faction in the menu says why it cannot be, where it cannot.
         if (Button(new Rect(w - 150f, y + 1f, 150f, 26f), "PhobosRadioClients_DeclareWar".Translate().Resolve(), ClientIcons.Tensions,
-                client.loyalty <= WarTensions.F.clientJoinLoyalty ? ClientWars.OrderRefusal(client, client.faction) : null, "PhobosRadioClients_DeclareWarTip".Translate(
+                ClientWars.DeclareRefusal(client), "PhobosRadioClients_DeclareWarTip".Translate(
                     WarTensions.F.clientJoinLoyalty.ToString("0").Named("LINE")).Resolve()))
             Find.WindowStack.Add(new FloatMenu(WarOptions(client)));
         y += 32f;

@@ -4,6 +4,7 @@ using Phobos.Framework.Power;
 using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
+using Vehicles;
 using Verse;
 
 namespace Phobos.VehicleSystems;
@@ -43,7 +44,10 @@ public static class CampGenerators
         return (float)CarriedRadioisotopeRule.CampCelsius(air, heat);
     }
 
-    /// <summary>The heat the caravan's carried generators give now, summed at most once a game hour.</summary>
+    /// <summary>
+    /// The heat the caravan's carried generators give the camp now, summed at most once a game hour. A vehicle's own share is only its loose cargo's:
+    /// one in its cradle warms its cab and engine instead (fault-read of 16 Dec 2026, G10), so the same heat is never felt twice.
+    /// </summary>
     static double HeatOf(Caravan caravan)
     {
         Kept held = kept.GetOrCreateValue(caravan);
@@ -51,8 +55,17 @@ public static class CampGenerators
         if (now < held.until) return held.heat;
         held.until = now + GenDate.TicksPerHour;
         double heat = 0;
-        foreach (Thing thing in CaravanInventoryUtility.AllInventoryItems(caravan))
-            if (CompPhobosRadioisotope.In(thing) is { } generator) heat += generator.HeatNow * thing.stackCount;
+        foreach (Pawn pawn in caravan.PawnsListForReading)
+        {
+            if (pawn is VehiclePawn vehicle && CompPhobosVehicleSystems.Anywhere(vehicle) is { } systems)
+            {
+                heat += systems.CarriedGenerators.Supply.LooseHeat;
+                continue;
+            }
+            if (pawn.inventory?.innerContainer is not { } items) continue;
+            foreach (Thing thing in items)
+                if (CompPhobosRadioisotope.In(thing) is { } generator) heat += generator.HeatNow * thing.stackCount;
+        }
         held.heat = heat;
         if (heat > 0 && Seen.Wants("vehicles.camp-warmed", null)) NoteWarmed(caravan, heat);
         return heat;
