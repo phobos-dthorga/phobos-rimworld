@@ -1,0 +1,33 @@
+{
+  "file": "pulse-unplug-2904.png",
+  "sha256": "0ff14da04ab23e26c82e08c592d311e82267bef5699b76c326120d5555f43b96",
+  "date": "2026-12-16T08:30:01",
+  "generator": "ComfyUI 0.41.0, local, FLUX.2 Klein 4B base fp8 (Black Forest Labs, Apache 2.0)",
+  "engine": "klein-base",
+  "model": "flux-2-klein-base-4b-fp8.safetensors",
+  "model_sha256": "44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840",
+  "prompt": "phobosdthorga, A thick black coaxial cable with a round silver plug on its end, pulled a short way out of a round silver socket on a small dark grey metal box, a small gap between them. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "negative_prompt": "",
+  "seed": 2904,
+  "steps": 50,
+  "cfg": 4.0,
+  "sampler": "euler/flux2",
+  "request_file": "assets/phobos-radio/requests/pulse-buttons-icons.json",
+  "size": [
+    1024,
+    1024
+  ],
+  "seconds": 149.6,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+      "sha256": "220cc5e915f4018ad146da041372b8ccefa8cd9ebf0411b90fd11c1a19ea6a89"
+    },
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png",
+      "sha256": "a1bdc8f164fc86594950c97eaf44cb36c321f068647d54bad8dd53b770d17993"
+    }
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "lora_strength": 1.0
+}
