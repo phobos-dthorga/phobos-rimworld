@@ -3,7 +3,9 @@
 **Status (17 Dec 2026):** the pictures (TF1) are done: the owner picked try 1 of each on the Picks page, and they ship in
 D'thorga Chemistry at 512 px, cut by `scripts/art/painted_cutaway.py` with each gauge window clear. **TF2 is built** (Framework
 0.741.0, Chemistry 0.10.0): the fuel tank and the cold sphere, with the hatch both ways ([below](#tf2-as-built)). **TF4 is built**
-(Framework 0.742.0, Chemistry 0.11.0): leaks, fire and bursting for those two ([below](#tf4-as-built)). TF3, TF5 and TF6 wait.
+(Framework 0.742.0, Chemistry 0.11.0): leaks, fire and bursting for those two ([below](#tf4-as-built)). **TF3 is built** (Framework 0.743.0, Chemistry 0.12.0):
+the liquid pipe, from the kerosene still, the crude column and the air plant into the tanks ([below](#tf3-as-built)). TF5 and TF6
+wait.
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)).
 
 Each gauge window, as the cut printed it (left, top, width, height, in shares of the picture from its top left), for the view in XML:
@@ -123,7 +125,7 @@ asphalt tank's heater is the only steady sum; leaks are worked out only while a 
 | --- | --- | --- |
 | TF1 | **The four pictures**, paid, two tries each (US$2.50 cap). **Done** 17 Dec 2026 | The owner's run in Companion |
 | TF2 | **The fuel tank and the cold sphere**, with the hatch both ways. **Built** 17 Dec 2026 | TF1 |
-| TF3 | **The liquid pipe**, and pipes into the tanks from the kerosene still, the column and the air plant | TF2 |
+| TF3 | **The liquid pipe**, and pipes into the tanks from the kerosene still, the column and the air plant. **Built** 17 Dec 2026 | TF2 |
 | TF4 | **Leaks, fire and bursting** for the fuel tank and the cold sphere. **Built** 17 Dec 2026 | TF2 |
 | TF5 | **The heated asphalt tank and the bulk silo**, the silo feeding the lime kiln by hauler | TF1 |
 | TF6 | **Rimefeller's chemfuel network** joined to the fuel tank | TF2 |
@@ -151,6 +153,36 @@ Every figure here is the agent's [A], for the owner to revise, unless marked.
 - **Not yet**: the heavy cut and liquid nitrogen are known to the stores for TF3's pipes, but no flask of either exists, so no hatch
   takes them. Leaks, fire and bursting came with TF4 ([below](#tf4-as-built)).
 - **Test rows** 2640 and 2641 in `docs/development/in-game-test-pass.md`.
+
+## TF3 as built
+
+The owner's card of 17 Dec 2026: "A liquid pipe of its own", thicker and darker than the gas pipe, its tiles drawn by script, never
+joining a gas network, carrying kerosene, chemfuel, the heavy cut and liquid oxygen, and not asphalt. Every figure below is [A]
+unless marked.
+
+- **The pipe** is `PhobosChemistry_LiquidPipe` and `PhobosChemistry_LiquidPipeUnderFloor` (3 and 4 steel; 120 hit points; rocket
+  propellants), class `Building_PhobosLiquidPipe`, a subclass of the gas pipe's so the gas pipe's class name, held in saves, stays.
+  Its tiles come from `scripts/art/draw_gas_pipe.py --only liquid`: a 14-pixel half-width against the gas pipe's 10, in darker greys
+  (the gas tiles were drawn again and are byte for byte as before). On a machine its legs are 38/96 of a cell wide against 28/96.
+- **Two networks** [code]: `MapComponent_PhobosPipes` is the gas pipe's old map component made abstract, with
+  `MapComponent_PhobosGasPipes` and `MapComponent_PhobosLiquidPipes` under it. Each finds runs among its own kind of pipe and its own
+  kind of port only, so the two never join and may cross on one cell. The rules beneath (`PipeNetRule`, `PipeRunRule`) are the same
+  game-free ones.
+- **The goods**: `PhobosLiquidDef`, beside `PhobosGasDef`, both under `PhobosPipedDef`: rocket kerosene (kerosene), chemfuel (naphtha,
+  kerosene and gas oil), the heavy cut (gas oil) and liquid oxygen. A store's good is the **narrowest** def that covers all it holds,
+  so a drum of kerosene alone is kerosene and not chemfuel. The colours are authored.
+- **Ports** [A, flanges measured on the pictures]: the still's blue kerosene drum and red chemfuel drum, the crude column's kerosene
+  drum (with Rimefeller) and the air plant's oxygen flask **give**; each tank **holds** at all four painted nozzles, so a pipe may come
+  from any side. A holder's port names no liquid (`<pipe>Liquid</pipe>`): it takes the run's good, as the gas holder takes its gas,
+  and only one its plant **knows**. Placing a tank on a run of a good it cannot keep is refused ("The fuel tank cannot keep liquid
+  oxygen"); a holder on such a run is left off it, never filled.
+- **A liquid giver sends only its own good**: a still's kerosene drum keeps any naphtha off-cut in it, as its hatch already did. Gas
+  givers send all they hold, as before.
+- **Fixed on the way**: a plant's gauge took its colour from a gas only, so the tanks and the stills' drums drew no bar.
+- **Not done**: the heavy cut is defined but nothing pipes it out yet (no machine makes it apart); liquid nitrogen is known to the
+  sphere but not piped, as the air plant sends its nitrogen out as gas; asphalt is not piped, by the card; the crude column's
+  chemfuel stays on Rimefeller's pipeline (TF6).
+- **Test rows** 2644 and 2645 in `docs/development/in-game-test-pass.md`.
 
 ## TF4 as built
 
@@ -194,4 +226,5 @@ model. Every figure below is the agent's [A], for the owner to revise.
 ## A next game
 
 The tanks are plant blueprints of the Framework's kind, with one store each [code]. A next game's mod would need only its own
-blueprints and pictures; the hatch both ways and the leak rule are written game-free in the plant model.
+blueprints and pictures; the hatch both ways and the leak rule are written game-free in the plant model. The liquid pipe's
+networks are the same rules as the gas pipe's; a next game needs its own pipe thing and its map's hook to find its ports.

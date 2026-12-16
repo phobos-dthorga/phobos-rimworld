@@ -4,6 +4,23 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-17 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.743.0, whose pipes carry liquids. The pipe's costs and the liquids' colours
+are agent-authored.
+
+### Added
+
+- **A liquid pipe carries kerosene, chemfuel and liquid oxygen straight into the tanks**: thicker and darker than the gas pipe, it
+  runs from the kerosene still's drums, the crude column's kerosene drum and the cryogenic air plant's oxygen flask to the fuel tank
+  and the cold sphere, each of which has a flange on every side. Research: rocket propellants.
+- **The kerosene still pipes its chemfuel too**, from the red drum, on a run of its own.
+- **A liquid pipe can be laid under the floor**, as the gas pipe can.
+
+### Save compatibility
+
+- Safe both ways: removing the mod takes the pipes with it.
+
 ## [0.11.0] - 2026-12-17 - Draft
 
 No setting is new or changed: leaking and burning are always on, as a chemfuel stockpile burns. Needs D'thorga Framework 0.742.0.

@@ -99,6 +99,9 @@ public class PhobosPlantDef : Def
         }
     }
 
+    /// <summary>Whether the plant knows every substance of a good, so that a holder of it loses none of what a pipe brings.</summary>
+    public bool Knows(PhobosPipedDef good) => good.substances.All(plant.substances.Contains);
+
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
@@ -120,16 +123,19 @@ public class PhobosPlantDef : Def
         {
             int vessel = plant.Vessel(port.vessel);
             if (vessel < 0 || !plant.vessels[vessel].store) yield return "a port is on " + port.vessel + ", which is no store of the plant";
-            if (port.gas == null)
+            if (port.gas != null && port.liquid != null) yield return "the port on " + port.vessel + " names a gas and a liquid, and a port joins one pipe";
+            if (port.gas != null && port.pipe == PipeKind.Liquid) yield return "the port on " + port.vessel + " names a gas but joins the liquid pipe";
+            if (port.Good == null)
             {
-                if (port.role != PortRole.Holds) yield return "the port on " + port.vessel + " names no gas, and only a holder's may";
-                else foreach (PhobosGasDef gas in DefDatabase<PhobosGasDef>.AllDefsListForReading)
+                if (port.role != PortRole.Holds) yield return "the port on " + port.vessel + " names no good, and only a holder's may";
+                // A liquid holder takes only the liquids its plant knows (a fuel tank no liquid oxygen); a gas holder takes every gas.
+                else if (port.Kind == PipeKind.Gas) foreach (PhobosGasDef gas in DefDatabase<PhobosGasDef>.AllDefsListForReading)
                 {
-                    if (gas.substances.Any(name => !plant.substances.Contains(name))) yield return "the port on " + port.vessel + " takes any gas, but the plant does not know all that comes in " + gas.defName;
+                    if (!Knows(gas)) yield return "the port on " + port.vessel + " takes any gas, but the plant does not know all that comes in " + gas.defName;
                 }
             }
-            // What comes along a pipe is kept by name, so a port that did not know a part of the gas would lose it.
-            else if (port.gas.substances.FirstOrDefault(name => !plant.substances.Contains(name)) is { } unknown) yield return "the port on " + port.vessel + " joins " + port.gas.defName + ", but the plant has no " + unknown;
+            // What comes along a pipe is kept by name, so a port that did not know a part of the good would lose it.
+            else if (port.Good.substances.FirstOrDefault(name => !plant.substances.Contains(name)) is { } unknown) yield return "the port on " + port.vessel + " joins " + port.Good.defName + ", but the plant has no " + unknown;
         }
     }
 }
@@ -157,23 +163,40 @@ public class PhobosPlantChangesExtension : DefModExtension
     }
 }
 
-/// <summary>One gas our pipes carry (Framework 0.425.0): its name, its colour on the pipes, and all it may have in it.</summary>
-public class PhobosGasDef : Def
+/// <summary>Which of our pipes a port or a pipe belongs to (Framework 0.743.0; docs/development/tank-farm.md, TF3). The two never join, so they may cross.</summary>
+public enum PipeKind
+{
+    Gas,
+    Liquid,
+}
+
+/// <summary>
+/// One good our pipes carry: its name, its colour on the pipes, and all it may have in it (Framework 0.425.0 for gases; 0.743.0 for liquids). A store holds the
+/// good of a kind that covers all it holds, the narrowest where several do, so a drum of kerosene holds rocket kerosene, not chemfuel.
+/// </summary>
+public abstract class PhobosPipedDef : Def
 {
     public Color colour = Color.white;
     /// <summary>The defNames of everything that may come along with it: argon in the nitrogen.</summary>
     [NoTranslate] public List<string> substances = new();
 
-    /// <summary>The gas a store holds, by what is in it; null for an empty one.</summary>
-    public static PhobosGasDef? Of(ProcessVessel store)
+    /// <summary>Whether all a store holds is of this good, but for dregs.</summary>
+    public bool Covers(ProcessVessel store) => PipeNetRule.IsAll(store, substances);
+
+    /// <summary>The good of this kind a store holds, by what is in it; null for an empty one, or one that no good of the kind covers.</summary>
+    protected static T? Of<T>(ProcessVessel store) where T : PhobosPipedDef
     {
         if (!PipeNetRule.HoldsAnything(store)) return null;
-        foreach (PhobosGasDef gas in DefDatabase<PhobosGasDef>.AllDefsListForReading)
+        T? best = null;
+        foreach (T good in DefDatabase<T>.AllDefsListForReading)
         {
-            if (PipeNetRule.IsAll(store, gas.substances)) return gas;
+            if (good.Covers(store) && (best == null || good.substances.Count < best.substances.Count)) best = good;
         }
-        return null;
+        return best;
     }
+
+    /// <summary>The good a store holds, gas or liquid: the colour of a gauge.</summary>
+    public static PhobosPipedDef? AnyOf(ProcessVessel store) => (PhobosPipedDef?)PhobosGasDef.Of(store) ?? PhobosLiquidDef.Of(store);
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -186,12 +209,28 @@ public class PhobosGasDef : Def
     }
 }
 
+/// <summary>One gas our gas pipes carry (Framework 0.425.0).</summary>
+public class PhobosGasDef : PhobosPipedDef
+{
+    public static PhobosGasDef? Of(ProcessVessel store) => Of<PhobosGasDef>(store);
+}
+
+/// <summary>One liquid our liquid pipes carry (Framework 0.743.0; docs/development/tank-farm.md, TF3): rocket kerosene, chemfuel, the heavy cut, liquid oxygen.</summary>
+public class PhobosLiquidDef : PhobosPipedDef
+{
+    public static PhobosLiquidDef? Of(ProcessVessel store) => Of<PhobosLiquidDef>(store);
+}
+
 /// <summary>A place on a building where one store joins a pipe: the cell of the building it is on, counted from its middle, and the side it looks out at.</summary>
 public class PlantPort
 {
     [NoTranslate] public string vessel = "";
     /// <summary>The gas it is for. None, for a holder: it takes whatever comes while it is empty, and then is for the gas it holds (Framework 0.432.0).</summary>
     public PhobosGasDef? gas;
+    /// <summary>The liquid it is for, on our liquid pipes (Framework 0.743.0). None, with <see cref="pipe"/> Liquid, for a holder of any liquid its plant knows.</summary>
+    public PhobosLiquidDef? liquid;
+    /// <summary>Which pipe a holder joins when it names no good: the gas pipe unless it says otherwise.</summary>
+    public PipeKind pipe;
     public PortRole role;
     public IntVec2 cell;
     public Rot4 side = Rot4.East;
@@ -200,6 +239,9 @@ public class PlantPort
     public Vector2 flange;
 
     public bool HasLeg => flange != Vector2.zero;
+    public PipeKind Kind => liquid != null ? PipeKind.Liquid : gas != null ? PipeKind.Gas : pipe;
+    /// <summary>The good it is for, gas or liquid; null for a holder.</summary>
+    public PhobosPipedDef? Good => liquid != null ? liquid : gas;
     public IntVec3 At(IntVec3 middle, Rot4 rotation) => middle + cell.ToIntVec3.RotatedBy(rotation);
     public Rot4 Side(Rot4 rotation) => new(side.AsInt + rotation.AsInt);
 }

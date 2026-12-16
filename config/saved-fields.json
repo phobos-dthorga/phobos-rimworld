@@ -95,7 +95,6 @@
     "CompPhobosMachine.workedShare": "Set from the saved worked ticks at each update, before the systems advance.",
     "CompPhobosMechLink.cost": "Lazy cache: read again from the upgrades, props or Def when first asked.",
     "CompPhobosPlant.glower": "Set again from the parent's comps in PostSpawnSetup.",
-    "CompPhobosPlant.held": "A change detector: the first look after a load reports one change, refreshing the pipe net once.",
     "CompPhobosPlant.looks": "Set again from the parent's comps in PostSpawnSetup.",
     "CompPhobosPlant.power": "Set again from the parent's comps in PostSpawnSetup.",
     "CompPhobosPlant.sounds": "Set again from the parent's comps in PostSpawnSetup.",

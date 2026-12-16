@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.743.0] - 2026-12-17 - Draft
+
+No setting is new or changed. With D'thorga Chemistry 0.12.0 (the liquid pipe, the tank farm's TF3). The pipe's widths are
+agent-authored.
+
+### Added
+
+- **A second kind of pipe, for liquids**: it never joins a gas pipe, so the two may cross on one cell. A liquid run carries one good,
+  and a building that would join two goods on one run is refused, with the goods named.
+- **A tank takes from a liquid pipe only what it can keep**: placing it on a run of another good is refused with the reason, and a
+  tank on a run takes the run's good as the gas holder takes its gas.
+- **A drum piped to a tank sends only its own liquid**: a still's kerosene drum keeps any other cut in it, as its hatch does.
+- For modders: a PhobosLiquidDef names a liquid's substances, as a PhobosGasDef a gas's; a plant port takes liquid in place of gas,
+  or pipe Liquid for a holder; Building_PhobosLiquidPipe lays one. Both kinds share PhobosPipedDef and MapComponent_PhobosPipes.
+
+### Fixed
+
+- **A tank's or drum's gauge now shows what it holds**: gauges drew a bar only for gases, so the fuel tank, the cold sphere and the
+  stills' drums showed none.
+
+### Save compatibility
+
+- Safe both ways: pipe networks are worked out again after a load and save nothing.
+
 ## [0.742.0] - 2026-12-17 - Draft
 
 No setting is new or changed. With D'thorga Chemistry 0.11.0 (the tank farm's TF4: leaks, fire and bursting). The rule's figures

@@ -180,6 +180,12 @@
         <goods><li><thing>Chemfuel</thing><kilograms>0.8</kilograms></li></goods>
       </li>
     </hatches>
+    <!-- The liquid pipe (Chemistry 0.12.0, TF3): the blue drum's kerosene out of its foot, the red drum's chemfuel out of its side, on cells apart so that the two
+         runs need not touch. Flanges are where each drum's edge is painted, in cells from the building's middle. -->
+    <ports>
+      <li><vessel>kerosene</vessel><liquid>PhobosLiquid_RocketKerosene</liquid><role>Gives</role><cell>(0,0)</cell><side>South</side><flange>(0.44,-0.66)</flange></li>
+      <li><vessel>ends</vessel><liquid>PhobosLiquid_Chemfuel</liquid><role>Gives</role><cell>(1,0)</cell><side>East</side><flange>(1.14,-0.45)</flange></li>
+    </ports>
     <services>
       <li>
         <part>coil</part><costList><Steel>20</Steel><ComponentIndustrial>2</ComponentIndustrial></costList><work>1800</work><constructionSkill>6</constructionSkill><coolVessel>kettle</coolVessel><coolBelow>60</coolBelow>

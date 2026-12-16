@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the liquid pipe carries (Chemistry 0.12.0; docs/development/tank-farm.md, TF3), one to a run, each with all that may come along in it. A store holds the
+       narrowest that covers what is in it, so a tank of kerosene alone is rocket kerosene, and one with the light and heavy cuts too is chemfuel. Asphalt is not
+       piped: a hot heavy line needs heating of its own. The colours are authored, chosen to tell a run from across a yard: the still's blue and red drums for
+       kerosene and chemfuel. -->
+  <Phobos.Framework.Plants.PhobosLiquidDef>
+    <defName>PhobosLiquid_RocketKerosene</defName>
+    <label>rocket kerosene</label>
+    <description>The middle cut of chemfuel or crude, clean enough to burn in a rocket.</description>
+    <colour>(110, 150, 210)</colour>
+    <substances><li>PhobosMatter_Kerosene</li></substances>
+  </Phobos.Framework.Plants.PhobosLiquidDef>
+  <Phobos.Framework.Plants.PhobosLiquidDef>
+    <defName>PhobosLiquid_Chemfuel</defName>
+    <label>chemfuel</label>
+    <description>Its light, middle and heavy cuts together, as the still leaves them.</description>
+    <colour>(196, 84, 58)</colour>
+    <substances><li>PhobosMatter_Naphtha</li><li>PhobosMatter_Kerosene</li><li>PhobosMatter_GasOil</li></substances>
+  </Phobos.Framework.Plants.PhobosLiquidDef>
+  <Phobos.Framework.Plants.PhobosLiquidDef>
+    <defName>PhobosLiquid_HeavyCut</defName>
+    <label>heavy cut</label>
+    <description>The heaviest cut that boils off, in diesel's range. No machine pipes it out yet.</description>
+    <colour>(176, 122, 50)</colour>
+    <substances><li>PhobosMatter_GasOil</li></substances>
+  </Phobos.Framework.Plants.PhobosLiquidDef>
+  <Phobos.Framework.Plants.PhobosLiquidDef>
+    <defName>PhobosLiquid_LiquidOxygen</defName>
+    <label>liquid oxygen</label>
+    <description>Oxygen cold enough to be a liquid. It boils away wherever it is not kept cold.</description>
+    <colour>(140, 214, 250)</colour>
+    <substances><li>PhobosMatter_LiquidOxygen</li></substances>
+  </Phobos.Framework.Plants.PhobosLiquidDef>
+</Defs>

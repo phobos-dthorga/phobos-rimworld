@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.11.0, built 17 December 2026 for House D'thorga.
+Version 0.12.0, built 17 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -20,7 +20,8 @@ Version 0.11.0, built 17 December 2026 for House D'thorga.
 - **The hydrogen cell sets the pace.** More of the others gains nothing until it has its second stack.
 - **The hottest parts can be mended only once they are cold.** The machine's window says which, and an alert names a machine that
   is badly worn and still hot.
-- **A pipe carries one gas.** A piece that would join two cannot be placed, and says which two.
+- **A pipe carries one gas, or one liquid.** A piece that would join two cannot be placed, and says which two. **Liquid pipe and gas
+  pipe never join**, so they may cross.
 - **Parts wear** by default. To play without it, switch off **Parts of working machines wear** (D'thorga Framework's settings,
   General page).
 - **Quicklime and urea are for D'thorga Farming's fields.** Without that mod they are goods to sell. Rain spoils both: store them
@@ -33,7 +34,8 @@ Version 0.11.0, built 17 December 2026 for House D'thorga.
   **cold sphere** it loses 0.2 % a day.
 - **A fuel tank or cold sphere pulls its goods off the floor as soon as it is built**, leaving 25 about the colony. Set **Leave out**
   in its window before building one beside generators you refuel by hand; switch **Keep by levels** off to leave it alone.
-- **A tank holds one good at a time**: a fuel tank of rocket kerosene takes no chemfuel until it is empty. Nothing pipes into them yet.
+- **A tank holds one good at a time**: a fuel tank of rocket kerosene takes no chemfuel until it is empty. **A liquid pipe** fills them from the kerosene still, the crude column
+  and the cryogenic air plant; a tank cannot be placed on a pipe of something it cannot keep.
 - **Tanks leak and burn, always; there is no setting.** Below half its hit points a tank leaks until it is repaired: a fuel tank
   spills fuel puddles that can catch, a cold sphere vents oxygen that makes fires near it fiercer. Its inspect text says how fast,
   and the **Tank leaking** alert names it. **A fuel tank destroyed with fuel in it bursts into flame**, about 9 cells round when
@@ -61,6 +63,7 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Gas holder** | Keeps one gas for later: about three days of one hydrogen cell | 3 by 3 | 220 steel, 1 component | Nitrogen fixing |
 | **Gas pipe**, and one **under the floor** | Joins the machines; one kind serves for every gas | 1 | 2 or 3 steel | Nitrogen fixing |
 | **Gas valve** | Parts a pipe in two, by a lever somebody goes and turns | 1 | 15 steel, 1 component | Nitrogen fixing |
+| **Liquid pipe**, and one **under the floor** | Kerosene, chemfuel and liquid oxygen from the machines into the tanks; never joins a gas pipe | 1 | 3 or 4 steel | Rocket propellants |
 | **Kerosene still** | Chemfuel to rocket kerosene, about 21 kg a day; the rest back as chemfuel | 3 by 2 | 160 steel, 3 components | Rocket propellants |
 | **Cryogenic air plant** | Air to liquid oxygen, about 31 kg a day; its nitrogen to its pipe | 3 by 3 | 280 steel, 8 components | Rocket propellants |
 | **Fuel tank** | Keeps about 8,000 kg of rocket kerosene, or about 7,000 kg of chemfuel; haulers fill it and take it out by its levels | 4 by 4 | 400 steel, 2 components | Rocket propellants |

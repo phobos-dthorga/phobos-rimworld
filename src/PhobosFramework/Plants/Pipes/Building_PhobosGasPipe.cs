@@ -5,42 +5,52 @@ using Verse;
 
 namespace Phobos.Framework.Plants;
 
-/// <summary>One cell of gas pipe (Framework 0.425.0): it takes the colour of its run's gas and reaches out to the pipes and ports beside it. It saves nothing of its own.</summary>
+/// <summary>
+/// One cell of gas pipe (Framework 0.425.0): it takes the colour of its run's gas and reaches out to the pipes and ports beside it. It saves nothing of its own.
+/// The liquid pipe is the same piece on the other network (<see cref="Building_PhobosLiquidPipe"/>); the class keeps its name, as saves name it.
+/// </summary>
 public class Building_PhobosGasPipe : Building
 {
     /// <summary>A pipe with nothing on it.</summary>
     static readonly Color Unfed = new(0.55f, 0.56f, 0.58f);
 
-    PhobosGasDef? gas, clash;
+    PhobosPipedDef? carried, clash;
     int ports;
     Graphic? linked;
 
-    public PhobosGasDef? Gas => gas;
+    /// <summary>Which pipe it is.</summary>
+    public virtual PipeKind Kind => PipeKind.Gas;
+    /// <summary>What its run carries.</summary>
+    public PhobosPipedDef? Carried => carried;
     /// <summary>It lies under the floor, and is seen only while pipes are being laid.</summary>
     public bool UnderFloor => def.drawerType == DrawerType.None;
 
-    public override Color DrawColor => gas?.colour ?? Unfed;
+    /// <summary>The pipes of its kind on its map.</summary>
+    public MapComponent_PhobosPipes Network(Map map) => MapComponent_PhobosPipes.For(map, Kind);
+
+    protected virtual Color UnfedColour => Unfed;
+    public override Color DrawColor => carried?.colour ?? UnfedColour;
     public override Graphic Graphic => linked ??= base.Graphic is Graphic_Linked own ? new Graphic_PhobosGasPipe(own.SubGraphic) : base.Graphic;
 
     public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
         base.SpawnSetup(map, respawningAfterLoad);
-        map.GetComponent<MapComponent_PhobosGasPipes>().Add(this);
+        Network(map).Add(this);
     }
 
     public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
     {
-        Map.GetComponent<MapComponent_PhobosGasPipes>().Remove(this);
+        Network(Map).Remove(this);
         base.DeSpawn(mode);
     }
 
     /// <summary>What its run carries now.</summary>
-    internal void Carry(PhobosGasDef? now, PhobosGasDef? second, int joined)
+    internal void Carry(PhobosPipedDef? now, PhobosPipedDef? second, int joined)
     {
         ports = joined;
         clash = second;
-        if (gas == now) return;
-        gas = now;
+        if (carried == now) return;
+        carried = now;
         Notify_ColorChanged();
     }
 
@@ -54,11 +64,23 @@ public class Building_PhobosGasPipe : Building
     {
         var text = new StringBuilder(base.GetInspectString());
         if (text.Length > 0) text.AppendLine();
-        if (gas != null && clash != null) text.Append("PhobosPipe_Clash".Translate(gas.LabelCap.Named("ONE"), clash.label.Named("OTHER")));
-        else if (gas != null) text.Append("PhobosPipe_Carries".Translate(gas.LabelCap.Named("GAS"), ports.Named("COUNT")));
+        if (carried != null && clash != null) text.Append("PhobosPipe_Clash".Translate(carried.LabelCap.Named("ONE"), clash.label.Named("OTHER")));
+        else if (carried != null) text.Append("PhobosPipe_Carries".Translate(carried.LabelCap.Named("GAS"), ports.Named("COUNT")));
         else text.Append("PhobosPipe_Unfed".Translate());
         return text.ToString();
     }
+}
+
+/// <summary>
+/// One cell of liquid pipe (Framework 0.743.0; docs/development/tank-farm.md, TF3): rocket kerosene, chemfuel, the heavy cut or liquid oxygen, one to a run. It
+/// never joins a gas pipe, so the two may cross on one cell. Its bare steel is darker than the gas pipe's, as its picture is.
+/// </summary>
+public class Building_PhobosLiquidPipe : Building_PhobosGasPipe
+{
+    static readonly Color Unfed = new(0.50f, 0.51f, 0.53f);
+
+    public override PipeKind Kind => PipeKind.Liquid;
+    protected override Color UnfedColour => Unfed;
 }
 
 /// <summary>The pipe's picture, joined to the pipes beside it and to the ports that look at it.</summary>
@@ -67,5 +89,5 @@ public sealed class Graphic_PhobosGasPipe : Graphic_Linked
     public Graphic_PhobosGasPipe(Graphic subGraphic) : base(subGraphic) { }
 
     public override bool ShouldLinkWith(IntVec3 c, Thing parent) =>
-        parent.Spawned && parent.Map.GetComponent<MapComponent_PhobosGasPipes>().Joined(parent.Position, c);
+        parent.Spawned && parent is Building_PhobosGasPipe pipe && pipe.Network(parent.Map).Joined(parent.Position, c);
 }

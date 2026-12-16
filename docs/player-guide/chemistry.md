@@ -108,7 +108,16 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
 - **It starts at fill to the top, keep nothing and leave out 25**, so a new tank pulls its goods off the floor at once. Switch **Keep by
   levels** off to have haulers leave it alone.
 - **The gauge in its picture** shows how full it is, in the colour of what it holds.
-- No pipe fills them yet.
+
+### The liquid pipe
+
+- **A liquid pipe** (rocket propellants; 3 steel, or 4 under the floor) is thicker and darker than the gas pipe. It carries **rocket
+  kerosene** from the kerosene still's blue drum and the crude column, **chemfuel** from the still's red drum, and **liquid oxygen**
+  from the cryogenic air plant, into a fuel tank or a cold sphere. Each tank takes a pipe on any of its four sides.
+- **One liquid to a run.** A piece that would join two cannot be placed, and says which two; a tank cannot be placed on a pipe of
+  something it cannot keep. A run's tank holds that liquid until it is empty, as with its hatch.
+- **A drum sends only its own liquid**: any other cut in the still's kerosene drum stays there.
+- **Liquid pipe and gas pipe never join**, so they may cross on one cell. Asphalt and bottled gas are not piped this way.
 
 ### Leaks, fire and bursting
 

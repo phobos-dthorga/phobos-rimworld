@@ -105,7 +105,7 @@ public sealed class PlantMapLooks : IFxSource
         Vector3 at = Middle(look.box, Behind);
         Vector2 size = Size(look.box);
         Bar(at, size, EmptyGauge);
-        if (full <= 0f || PhobosGasDef.Of(vessel) is not { } gas) return;
+        if (full <= 0f || PhobosPipedDef.AnyOf(vessel) is not { } gas) return;
         Bar(at + new Vector3((full - 1f) * size.x / 2f, 0.005f, 0f), new Vector2(size.x * full, size.y), gas.colour);
     }
 

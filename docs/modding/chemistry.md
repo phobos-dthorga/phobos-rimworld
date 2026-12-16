@@ -25,7 +25,8 @@ use its substances or join its pipes. Every field of every class is on the refer
 | `PhobosReactionDef` | What goes in, what comes out, how fast at one heat, and how that changes with heat |
 | `PhobosPlantDef` | One building's works: vessels, devices, parts, controls, readings, and its window, map looks, sounds, ports, hatches and services |
 | `CompProperties_PhobosPlant` | On the building: names its plant. Uses the building's own power comp, switch and upgrades where it has them |
-| `PhobosGasDef` | One gas our pipes carry: its colour, and all that may come along in it |
+| `PhobosGasDef` | One gas our gas pipes carry: its colour, and all that may come along in it |
+| `PhobosLiquidDef` | One liquid our liquid pipes carry (Framework 0.743.0), written as a gas is |
 | `PhobosPlantChangesExtension` | On a `PhobosBuildingUpgradeDef`: which figures of which plants it changes while fitted |
 | `CompProperties_PhobosPlantWater` (`Phobos.Framework.Hygiene.`) | With Dubs Bad Hygiene: fills one store from the plumbing |
 
@@ -145,10 +146,19 @@ All that `set` a figure come first, and then all that multiply it.
 
 ## Pipes
 
-- **A port** joins one store to a pipe: `vessel`, `gas`, `role` (`Gives`, `Takes` or `Holds`), the `cell` of the building counted from its middle, and the `side` it looks out at.
-  `flange` draws a short leg where the painting's flange is off the middle of that cell.
+- **A port** joins one store to a pipe: `vessel`, `gas` or `liquid`, `role` (`Gives`, `Takes` or `Holds`), the `cell` of the building counted from its middle,
+  and the `side` it looks out at. `flange` draws a short leg where the painting's flange is off the middle of that cell.
+- **Two pipes that never join** (Framework 0.743.0): the gas pipe and the liquid pipe. A port naming a `liquid` is on the liquid pipe; a holder that names
+  neither is on the gas pipe unless it says `<pipe>Liquid</pipe>`. A gas pipe and a liquid pipe may lie on one cell.
+- **A holder takes the first good that comes and is then for it until it is empty.** A gas holder takes every gas, so its plant must know them all; a liquid
+  holder takes only the liquids its plant knows, and a pipe that would bring it another cannot be laid ("The fuel tank cannot keep liquid oxygen").
+- **A liquid port that gives sends only its liquid's substances**, as a hatch fills flasks with its own substance: a drum's off-cut stays in the drum. A gas port
+  sends all its store holds, so argon goes with the nitrogen.
+- **A store holds the narrowest good that covers it**: a tank of kerosene alone is rocket kerosene, one with the light and heavy cuts too is chemfuel. On a run
+  whose ports name a good, a holder whose store that good covers is for that good.
 - **Show the marks while it is placed**: give the building the place worker `Phobos.Framework.Plants.PlaceWorker_PhobosPlantPorts`.
-- **A gas of your own** is a `PhobosGasDef`. It goes down the same pipes.
+- **A gas or liquid of your own** is a `PhobosGasDef` or a `PhobosLiquidDef`. It goes down the same pipes. A liquid pipe of your own is a ThingDef with
+  `thingClass` `Phobos.Framework.Plants.Building_PhobosLiquidPipe` and the place worker `Phobos.Framework.Plants.PlaceWorker_PhobosGasPipe`, which serves both.
 
 ## Water from Dubs' plumbing
 

@@ -1594,6 +1594,12 @@
       "burst": [{"key": "framework.tank-burst", "detail": "PhobosChemistry_FuelTank"}],
       "split": [{"key": "framework.tank-split", "detail": "PhobosChemistry_ColdSphere"}]
     }},
+    "2644": {"parts": {
+      "kerosene piped": [{"key": "framework.liquid-shared", "variant": "PhobosLiquid_RocketKerosene"}],
+      "oxygen piped": [{"key": "framework.liquid-shared", "variant": "PhobosLiquid_LiquidOxygen"}],
+      "fuel tank takes kerosene": [{"key": "framework.liquid-holder", "variant": "PhobosLiquid_RocketKerosene"}],
+      "cold sphere takes oxygen": [{"key": "framework.liquid-holder", "variant": "PhobosLiquid_LiquidOxygen"}]
+    }},
     "1249": [{"key": "hygiene.plant-water"}],
     "1251": [{"key": "farming.soil-tested"}],
     "1252": {"parts": {

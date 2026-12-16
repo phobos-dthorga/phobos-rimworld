@@ -90,6 +90,69 @@
     </building>
   </ThingDef>
 
+  <!-- The liquid pipe (Chemistry 0.12.0; docs/development/tank-farm.md, TF3; the owner's card of 17 Dec 2026, "A liquid pipe of its own"): thicker and darker
+       than the gas pipe, drawn by scripts/art/draw_gas_pipe.py. It carries rocket kerosene, chemfuel, the heavy cut or liquid oxygen, one to a run, and never
+       joins a gas pipe, so the two may cross on one cell. Costs, work and hit points are authored. -->
+  <ThingDef ParentName="PhobosChemistry_GasPipeBase" Name="PhobosChemistry_LiquidPipeBase" Abstract="True">
+    <thingClass>Phobos.Framework.Plants.Building_PhobosLiquidPipe</thingClass>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Linked/LiquidPipe_Atlas</texPath>
+      <linkFlags Inherit="False">
+        <li>Custom8</li>
+      </linkFlags>
+    </graphicData>
+    <uiIconPath>Phobos/Chemistry/UI/LiquidPipe</uiIconPath>
+    <building>
+      <blueprintGraphicData>
+        <texPath>Phobos/Chemistry/Linked/LiquidPipe_Blueprint_Atlas</texPath>
+      </blueprintGraphicData>
+    </building>
+    <researchPrerequisites Inherit="False">
+      <li>PhobosResearch_RocketPropellants</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_LiquidPipeBase">
+    <defName>PhobosChemistry_LiquidPipe</defName>
+    <label>liquid pipe</label>
+    <description>A thick steel pipe for liquids: rocket kerosene, chemfuel, the heavy cut or liquid oxygen. It takes the colour of what runs in it, carries one liquid at a time and can never be laid where it would join two. It never joins a gas pipe, so the two can cross. It goes under walls and doors, and holds nothing itself, so breaking one spills nothing.</description>
+    <drawerType>MapMeshOnly</drawerType>
+    <uiOrder>102</uiOrder>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>80</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>3</Steel>
+    </costList>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_LiquidPipeBase">
+    <defName>PhobosChemistry_LiquidPipeUnderFloor</defName>
+    <label>liquid pipe under the floor</label>
+    <description>The same liquid pipe, laid in a trench where nobody sees it or trips over it. It shows while liquid pipes or machines with liquid ports are being placed.</description>
+    <drawerType>None</drawerType>
+    <uiOrder>103</uiOrder>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>300</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <costList>
+      <Steel>4</Steel>
+    </costList>
+    <constructEffect>ConstructDirt</constructEffect>
+    <building>
+      <ai_neverTrashThis>true</ai_neverTrashThis>
+      <isTargetable>false</isTargetable>
+      <expandHomeArea>false</expandHomeArea>
+      <canBeDamagedByAttacks>false</canBeDamagedByAttacks>
+    </building>
+  </ThingDef>
+
   <!-- Its picture is a pipe with the valve on it, a cell wide, in a square a quarter wider, so that the lever has room when it stands across. Shut is GasValve_Off. -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosChemistry_GasValve</defName>

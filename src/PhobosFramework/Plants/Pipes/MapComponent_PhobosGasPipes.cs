@@ -8,25 +8,43 @@ using Verse;
 namespace Phobos.Framework.Plants;
 
 /// <summary>
-/// A map's gas pipes (Framework 0.425.0; docs/development/chemistry.md, CH2). Which pieces are joined is worked out again only when one is built or goes, or a machine with
-/// ports does; every 250 ticks each run shares what its ports' stores hold (<see cref="PipeRunRule"/>). Nothing is saved: pipes hold nothing, and a run's gas is its ports'.
+/// A map's pipes of one kind (Framework 0.425.0 for gas, docs/development/chemistry.md, CH2; liquid since 0.743.0, docs/development/tank-farm.md, TF3). Which pieces
+/// are joined is worked out again only when one is built or goes, or a machine with ports does; every 250 ticks each run shares what its ports' stores hold
+/// (<see cref="PipeRunRule"/>). Nothing is saved: pipes hold nothing, and a run's good is its ports'. The gas pipes and the liquid pipes are two of these, and never
+/// join, so a pipe of one may cross a pipe of the other.
 /// </summary>
-public sealed class MapComponent_PhobosGasPipes : MapComponent, ISteadyLook
+public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
 {
     readonly Dictionary<PipeCell, Building_PhobosGasPipe> laid = new();
     readonly List<CompPhobosPlant> machines = new();
     readonly List<(CompPhobosPlant machine, PlantPort port)> ports = new();
     readonly List<PipePort> places = new();
     readonly List<(ProcessVessel store, PortRole role)> sharing = new();
+    readonly List<IReadOnlyCollection<string>?> sharingOnly = new();
     readonly Dictionary<PipeCell, PipeRun> runOf = new();
     List<PipeRun> runs = new();
     bool dirty;
 
-    public MapComponent_PhobosGasPipes(Map map) : base(map) { }
+    protected MapComponent_PhobosPipes(Map map) : base(map) { }
+
+    /// <summary>Which pipe this is.</summary>
+    public abstract PipeKind Kind { get; }
+    /// <summary>A good of this kind, by its defName; null for "".</summary>
+    protected abstract PhobosPipedDef? Good(string name);
+    /// <summary>Notes a run seen sharing its good (each kind with its own key, written out where the evidence check can read it).</summary>
+    protected abstract void NoteShared(PipeRun run);
+    /// <summary>
+    /// Whether a port that names its good gives only that good's substances. A liquid drum keeps its off-cut, as its hatch fills flasks with the drum's own
+    /// liquid alone; a gas goes with all that is mixed in it, so argon arrives with the nitrogen, as it always has.
+    /// </summary>
+    protected abstract bool PortsGiveOnlyTheirOwn { get; }
+
+    /// <summary>The pipes of a kind on a map.</summary>
+    public static MapComponent_PhobosPipes For(Map map, PipeKind kind) =>
+        kind == PipeKind.Liquid ? map.GetComponent<MapComponent_PhobosLiquidPipes>() : map.GetComponent<MapComponent_PhobosGasPipes>();
 
     public static PipeCell Cell(IntVec3 cell) => new(cell.x, cell.z);
     static IntVec3 Cell(PipeCell cell) => new(cell.X, 0, cell.Z);
-    static PhobosGasDef? Gas(string name) => name == "" ? null : DefDatabase<PhobosGasDef>.GetNamedSilentFail(name);
 
     // ---- What is there ----
 
@@ -67,6 +85,8 @@ public sealed class MapComponent_PhobosGasPipes : MapComponent, ISteadyLook
         if (dirty) Build();
     }
 
+    bool IsHolder(int i) => ports[i].port.Good == null;
+
     void Build()
     {
         dirty = false;
@@ -75,24 +95,32 @@ public sealed class MapComponent_PhobosGasPipes : MapComponent, ISteadyLook
         runOf.Clear();
         foreach (CompPhobosPlant machine in machines)
         {
-            foreach (PlantPort port in machine.Ports)
+            foreach (PlantPort port in machine.PortsOf(Kind))
             {
                 ports.Add((machine, port));
-                places.Add(PlaceOf(port, machine.parent.Position, machine.parent.Rotation, machine.GasAt(port)));
+                places.Add(PlaceOf(port, machine.parent.Position, machine.parent.Rotation, machine.GoodAt(port)));
             }
         }
         var cells = new HashSet<PipeCell>(laid.Keys);
-        do runs = PipeNetRule.Runs(cells, places, Open); while (EmptyHoldersTakeTheirRunsGas());
+        var settled = new HashSet<int>();
+        // Bounded: each pass settles at least one holder or stops.
+        for (int pass = 0; pass <= ports.Count; pass++)
+        {
+            runs = PipeNetRule.Runs(cells, places, Open);
+            if (!HoldersTakeTheirRunsGood(settled)) break;
+        }
         foreach (PipeRun run in runs)
         {
-            PhobosGasDef? gas = Gas(run.Gas), clash = Gas(run.Clash);
+            // A holder whose plant does not know the run's good is not joined to it, so nothing of it is lost (a fuel tank and liquid oxygen).
+            if (Good(run.Gas) is { } good) run.Ports.RemoveAll(i => IsHolder(i) && !ports[i].machine.Knows(good));
+            PhobosPipedDef? carried = Good(run.Gas), clash = Good(run.Clash);
             foreach (PipeCell cell in run.Cells)
             {
                 runOf[cell] = run;
-                laid[cell].Carry(gas, clash, run.Ports.Count);
+                laid[cell].Carry(carried, clash, run.Ports.Count);
             }
         }
-        // A machine that came or went changes the arms of the pipes at its ports, whatever their gas.
+        // A machine that came or went changes the arms of the pipes at its ports, whatever their good.
         foreach (PipePort place in places)
         {
             if (laid.ContainsKey(place.Faces)) map.mapDrawer.MapMeshDirty(Cell(place.Faces), MapMeshFlagDefOf.Things);
@@ -100,40 +128,60 @@ public sealed class MapComponent_PhobosGasPipes : MapComponent, ISteadyLook
         // And a pipe that came or went changes the leg of the machine it meets.
         foreach (CompPhobosPlant machine in machines)
         {
-            if (machine.Ports.Any(port => port.HasLeg)) machine.parent.DirtyMapMesh(map);
+            if (machine.PortsOf(Kind).Any(port => port.HasLeg)) machine.parent.DirtyMapMesh(map);
         }
     }
 
-    /// <summary>An empty holder stands between the runs at its ports, so the first gas that comes to one of them is the gas of them all: no second can be laid to its other side.</summary>
-    bool EmptyHoldersTakeTheirRunsGas()
+    /// <summary>
+    /// A holder on a run takes the good the run's own ports name, where it is empty or what it holds is of that good: a fuel tank of kerosene on the still's
+    /// chemfuel pipe holds chemfuel, whose middle cut kerosene is. An empty holder stands between the runs at its ports, so the first good that comes to one of
+    /// them is the good of them all: no second can be laid to its other side. A holder never takes a good its plant does not know.
+    /// </summary>
+    bool HoldersTakeTheirRunsGood(HashSet<int> settled)
     {
         bool changed = false;
         foreach (PipeRun run in runs)
         {
-            if (run.Gas == "") continue;
+            string named = "";
             foreach (int i in run.Ports)
             {
-                if (places[i].Gas != "") continue;
+                if (!IsHolder(i) && places[i].Gas != "")
+                {
+                    named = places[i].Gas;
+                    break;
+                }
+            }
+            foreach (int i in run.Ports)
+            {
+                if (!IsHolder(i) || settled.Contains(i)) continue;
+                string want = places[i].Gas;
+                if (named != "" && named != want && (want == "" || Holds(i, named))) want = named;
+                else if (want == "" && run.Gas != "") want = run.Gas;
+                if (want == places[i].Gas || Good(want) is not { } good || !ports[i].machine.Knows(good)) continue;
                 for (int j = 0; j < ports.Count; j++)
                 {
-                    if (ports[j].machine != ports[i].machine || ports[j].port.vessel != ports[i].port.vessel || places[j].Gas != "") continue;
-                    places[j] = places[j] with { Gas = run.Gas };
-                    changed = true;
+                    if (ports[j].machine != ports[i].machine || ports[j].port.vessel != ports[i].port.vessel || !IsHolder(j)) continue;
+                    places[j] = places[j] with { Gas = want };
+                    settled.Add(j);
                 }
+                changed = true;
             }
         }
         return changed;
     }
 
-    static PipePort PlaceOf(PlantPort port, IntVec3 middle, Rot4 rotation, PhobosGasDef? gas)
+    /// <summary>Whether what a holder's store holds is all of this good.</summary>
+    bool Holds(int i, string good) => Good(good) is { } named && ports[i].machine.Run is { } plant && named.Covers(plant.VesselOf(ports[i].port.vessel));
+
+    static PipePort PlaceOf(PlantPort port, IntVec3 middle, Rot4 rotation, PhobosPipedDef? good)
     {
         IntVec3 at = port.At(middle, rotation);
-        return new PipePort(Cell(at), Cell(at + port.Side(rotation).FacingCell), gas?.defName ?? "");
+        return new PipePort(Cell(at), Cell(at + port.Side(rotation).FacingCell), good?.defName ?? "");
     }
 
     Building_PhobosGasValve? ValveAt(PipeCell cell) => laid.GetValueOrDefault(cell) as Building_PhobosGasValve;
 
-    /// <summary>Whether gas can go from one cell to the one beside it: they meet, and neither is a valve that is shut.</summary>
+    /// <summary>Whether a good can go from one cell to the one beside it: they meet, and neither is a valve that is shut.</summary>
     bool Open(PipeCell a, PipeCell b) => Meet(a, b) && ValveAt(a)?.Shut != true && ValveAt(b)?.Shut != true;
 
     /// <summary>Whether two cells side by side are joined at all: a valve lies along its pipe and meets nothing at its sides.</summary>
@@ -161,52 +209,74 @@ public sealed class MapComponent_PhobosGasPipes : MapComponent, ISteadyLook
     /// <summary>The pipe a machine's port meets, or null.</summary>
     public Building_PhobosGasPipe? PipeAt(PlantPort port, IntVec3 middle, Rot4 rotation)
     {
-        PipePort place = PlaceOf(port, middle, rotation, port.gas);
+        PipePort place = PlaceOf(port, middle, rotation, port.Good);
         return Meet(place.At, place.Faces) ? laid.GetValueOrDefault(place.Faces) : null;
     }
 
     // ---- Where a new piece may go ----
 
-    /// <summary>The two gases a pipe here would bring together, or null.</summary>
+    /// <summary>Whether a pipe may be laid here: never where it would bring two goods together, or a good to a holder that cannot hold it.</summary>
     /// <param name="valve">How a valve would be turned, if it is one: it brings together only what lies at its ends.</param>
-    public (PhobosGasDef one, PhobosGasDef other)? ClashAt(IntVec3 cell, Rot4? valve = null)
+    public AcceptanceReport MayLay(IntVec3 cell, Rot4? valve = null)
     {
         if (dirty) Build();
         PipeCell here = Cell(cell);
-        var gases = new List<string>();
+        var goods = new List<string>();
+        var holders = new List<CompPhobosPlant>();
         bool Ends(PipeCell there) => valve is not { } turned || Building_PhobosGasValve.LiesAlong(turned, cell, Cell(there));
         for (int side = 0; side < 4; side++)
         {
             if (!Ends(here.Beside(side))) continue;
-            if (runOf.TryGetValue(here.Beside(side), out PipeRun? run) && Open(here, here.Beside(side))) gases.Add(run.Gas);
-        }
-        foreach (PipePort place in places)
-        {
-            if (place.Faces == here && Ends(place.At)) gases.Add(place.Gas);
-        }
-        return Named(PipeNetRule.WouldClash(gases));
-    }
-
-    /// <summary>The two gases a machine here would bring together at one of its ports, or null.</summary>
-    public (PhobosGasDef one, PhobosGasDef other)? ClashAt(IReadOnlyList<PlantPort> machine, IntVec3 middle, Rot4 rotation)
-    {
-        if (dirty) Build();
-        // A holder must find one gas, or none, at all its ports together.
-        var held = new List<string>();
-        foreach (PlantPort port in machine)
-        {
-            PipePort place = PlaceOf(port, middle, rotation, port.gas);
-            if (port.gas == null && runOf.TryGetValue(place.Faces, out PipeRun? beside)) held.Add(beside.Gas);
-            if (runOf.TryGetValue(place.Faces, out PipeRun? run) && Named(PipeNetRule.WouldClash(new[] { place.Gas, run.Gas })) is { } clash) return clash;
-            foreach (PipePort other in places)
+            if (!runOf.TryGetValue(here.Beside(side), out PipeRun? run) || !Open(here, here.Beside(side))) continue;
+            goods.Add(run.Gas);
+            foreach (int i in run.Ports)
             {
-                if (other.At == place.Faces && other.Faces == place.At && Named(PipeNetRule.WouldClash(new[] { place.Gas, other.Gas })) is { } meeting) return meeting;
+                if (IsHolder(i)) holders.Add(ports[i].machine);
             }
         }
-        return Named(PipeNetRule.WouldClash(held));
+        for (int i = 0; i < places.Count; i++)
+        {
+            if (places[i].Faces != here || !Ends(places[i].At)) continue;
+            goods.Add(places[i].Gas);
+            if (IsHolder(i)) holders.Add(ports[i].machine);
+        }
+        if (Named(PipeNetRule.WouldClash(goods)) is { } clash) return Report(clash);
+        return Holdable(goods.FirstOrDefault(good => good != ""), holders.Select(machine => machine.Props.plant!));
     }
 
-    static (PhobosGasDef, PhobosGasDef)? Named((string one, string other)? clash) => clash is { } found && Gas(found.one) is { } one && Gas(found.other) is { } other ? (one, other) : null;
+    /// <summary>Whether a machine may stand here: its ports never meet a pipe of another good, a holder finds one good at all its ports, and one it knows.</summary>
+    public AcceptanceReport MayPlace(PhobosPlantDef def, IntVec3 middle, Rot4 rotation)
+    {
+        if (dirty) Build();
+        var held = new List<string>();
+        foreach (PlantPort port in def.ports.Where(port => port.Kind == Kind))
+        {
+            PipePort place = PlaceOf(port, middle, rotation, port.Good);
+            if (port.Good == null && runOf.TryGetValue(place.Faces, out PipeRun? beside)) held.Add(beside.Gas);
+            if (runOf.TryGetValue(place.Faces, out PipeRun? run) && Named(PipeNetRule.WouldClash(new[] { place.Gas, run.Gas })) is { } clash) return Report(clash);
+            for (int i = 0; i < places.Count; i++)
+            {
+                PipePort other = places[i];
+                if (other.At != place.Faces || other.Faces != place.At) continue;
+                if (Named(PipeNetRule.WouldClash(new[] { place.Gas, other.Gas })) is { } meeting) return Report(meeting);
+                if (port.Good == null) held.Add(other.Gas);
+            }
+        }
+        if (Named(PipeNetRule.WouldClash(held)) is { } mixed) return Report(mixed);
+        return Holdable(held.FirstOrDefault(good => good != ""), new[] { def });
+    }
+
+    AcceptanceReport Holdable(string? good, IEnumerable<PhobosPlantDef> holders)
+    {
+        if (good == null || Good(good) is not { } named) return AcceptanceReport.WasAccepted;
+        PhobosPlantDef? cannot = holders.FirstOrDefault(holder => !holder.Knows(named));
+        return cannot == null ? AcceptanceReport.WasAccepted : new AcceptanceReport("PhobosPipe_CannotHold".Translate(cannot.label.Named("HOLDER"), named.label.Named("GOOD")));
+    }
+
+    static AcceptanceReport Report((PhobosPipedDef one, PhobosPipedDef other) clash) =>
+        new("PhobosPipe_WouldJoin".Translate(clash.one.label.Named("ONE"), clash.other.label.Named("OTHER")));
+
+    (PhobosPipedDef, PhobosPipedDef)? Named((string one, string other)? clash) => clash is { } found && Good(found.one) is { } one && Good(found.other) is { } other ? (one, other) : null;
 
     public bool HasPipe(IntVec3 cell) => laid.ContainsKey(Cell(cell));
 
@@ -219,21 +289,25 @@ public sealed class MapComponent_PhobosGasPipes : MapComponent, ISteadyLook
         {
             if (run.Ports.Count < 2 || run.Clash != "") continue;
             sharing.Clear();
+            sharingOnly.Clear();
             foreach (int i in run.Ports)
             {
                 if (ports[i].machine.Run is not { } plant) continue;
-                (ProcessVessel store, PortRole role) end = (plant.VesselOf(ports[i].port.vessel), ports[i].port.role);
+                PlantPort port = ports[i].port;
+                (ProcessVessel store, PortRole role) end = (plant.VesselOf(port.vessel), port.role);
                 // A holder joined to one run at two of its sides is still one holder.
-                if (!sharing.Contains(end)) sharing.Add(end);
+                if (sharing.Contains(end)) continue;
+                sharing.Add(end);
+                sharingOnly.Add(PortsGiveOnlyTheirOwn && port.role == PortRole.Gives ? port.Good?.substances : null);
             }
-            if (PipeRunRule.Share(sharing) <= 0) continue;
+            if (PipeRunRule.Share(sharing, sharingOnly) <= 0) continue;
             foreach (int i in run.Ports) ports[i].machine.Run?.Touch();
-            if (Seen.Wants("framework.gas-shared", null, run.Gas)) Seen.Note("framework.gas-shared", null, run.Ports.Count + " ports, " + run.Cells.Count + " pipes", run.Gas);
+            NoteShared(run);
         }
-        // A holder that was empty is now for the gas that came, or the other way round.
+        // A holder that was empty is now for the good that came, or the other way round.
         foreach (CompPhobosPlant machine in machines)
         {
-            if (machine.HeldGasChanged()) Changed();
+            if (machine.HeldChanged(Kind)) Changed();
         }
     }
 
@@ -257,17 +331,47 @@ public sealed class MapComponent_PhobosGasPipes : MapComponent, ISteadyLook
 
     // ---- What is shown while pipes or machines are placed ----
 
-    /// <summary>Marks every port on the map, and shows the pipes that lie under floors. Call on a frame while something that joins pipes is being placed.</summary>
+    /// <summary>Marks every port of this kind on the map, and shows the pipes that lie under floors. Call on a frame while something that joins pipes is being placed.</summary>
     public void DrawWhilePlacing()
     {
         CellRect view = Find.CameraDriver.CurrentViewRect;
         foreach ((CompPhobosPlant machine, PlantPort port) in ports)
         {
-            if (machine.parent.Spawned && view.Contains(machine.parent.Position)) PipeMarks.Draw(port, machine.parent.Position, machine.parent.Rotation, machine.GasAt(port));
+            if (machine.parent.Spawned && view.Contains(machine.parent.Position)) PipeMarks.Draw(port, machine.parent.Position, machine.parent.Rotation, machine.GoodAt(port));
         }
         foreach (Building_PhobosGasPipe pipe in laid.Values)
         {
             if (pipe.UnderFloor && view.Contains(pipe.Position)) PipeMarks.DrawHidden(pipe);
         }
+    }
+}
+
+/// <summary>A map's gas pipes (Framework 0.425.0).</summary>
+public sealed class MapComponent_PhobosGasPipes : MapComponent_PhobosPipes
+{
+    public MapComponent_PhobosGasPipes(Map map) : base(map) { }
+
+    public override PipeKind Kind => PipeKind.Gas;
+    protected override PhobosPipedDef? Good(string name) => name == "" ? null : DefDatabase<PhobosGasDef>.GetNamedSilentFail(name);
+    protected override bool PortsGiveOnlyTheirOwn => false;
+
+    protected override void NoteShared(PipeRun run)
+    {
+        if (Seen.Wants("framework.gas-shared", null, run.Gas)) Seen.Note("framework.gas-shared", null, run.Ports.Count + " ports, " + run.Cells.Count + " pipes", run.Gas);
+    }
+}
+
+/// <summary>A map's liquid pipes (Framework 0.743.0; docs/development/tank-farm.md, TF3).</summary>
+public sealed class MapComponent_PhobosLiquidPipes : MapComponent_PhobosPipes
+{
+    public MapComponent_PhobosLiquidPipes(Map map) : base(map) { }
+
+    public override PipeKind Kind => PipeKind.Liquid;
+    protected override PhobosPipedDef? Good(string name) => name == "" ? null : DefDatabase<PhobosLiquidDef>.GetNamedSilentFail(name);
+    protected override bool PortsGiveOnlyTheirOwn => true;
+
+    protected override void NoteShared(PipeRun run)
+    {
+        if (Seen.Wants("framework.liquid-shared", null, run.Gas)) Seen.Note("framework.liquid-shared", null, run.Ports.Count + " ports, " + run.Cells.Count + " pipes", run.Gas);
     }
 }

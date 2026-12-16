@@ -115,40 +115,68 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     [Unsaved]
     string?[] linkTrouble = Array.Empty<string?>();
 
-    // ---- A holder of any gas ----
+    // ---- A holder of any gas, or of any liquid it knows ----
 
-    PhobosGasDef? held;
+    /// <summary>What its holder ports were last found to be for, gas and liquid. Worked out again after a load, not saved.</summary>
+    [Unsaved]
+    PhobosPipedDef? heldGas, heldLiquid;
 
-    /// <summary>It has ports for whatever gas comes: a holder.</summary>
-    public bool HoldsAnyGas => Ports.Any(port => port.gas == null);
+    /// <summary>Its ports on one kind of pipe.</summary>
+    public IEnumerable<PlantPort> PortsOf(PipeKind kind) => Ports.Where(port => port.Kind == kind);
 
-    /// <summary>The gas a port is for now: its own, or what its store holds.</summary>
-    public PhobosGasDef? GasAt(PlantPort port) => port.gas ?? (Run is { } plant ? PhobosGasDef.Of(plant.VesselOf(port.vessel)) : null);
+    /// <summary>Its first port that takes whatever gas comes, or null: a gas holder's. A tank of liquids is no gas holder, and is never let out.</summary>
+    PlantPort? GasHolderPort => Ports.FirstOrDefault(port => port.Kind == PipeKind.Gas && port.Good == null);
 
-    /// <summary>Whether what a holder is for has changed since this was last asked.</summary>
-    public bool HeldGasChanged()
+    /// <summary>It has ports for whatever gas comes: a gas holder.</summary>
+    public bool HoldsAnyGas => GasHolderPort != null;
+
+    /// <summary>Whether its plant knows every substance of a good, so a holder of it loses none of what a pipe brings.</summary>
+    public bool Knows(PhobosPipedDef good) => Props.plant?.Knows(good) == true;
+
+    /// <summary>The good a port is for now: its own, or what its store holds, of the port's kind.</summary>
+    public PhobosPipedDef? GoodAt(PlantPort port)
     {
-        if (Ports.Count == 0 || Ports[0].gas != null) return false;
-        PhobosGasDef? now = GasAt(Ports[0]);
-        if (now == held) return false;
-        held = now;
+        if (port.Good is { } own) return own;
+        if (Run is not { } plant) return null;
+        ProcessVessel store = plant.VesselOf(port.vessel);
+        return port.Kind == PipeKind.Liquid ? PhobosLiquidDef.Of(store) : PhobosGasDef.Of(store);
+    }
+
+    /// <summary>Whether what its holder on one kind of pipe is for has changed since this was last asked.</summary>
+    public bool HeldChanged(PipeKind kind)
+    {
+        PlantPort? holder = PortsOf(kind).FirstOrDefault(port => port.Good == null);
+        if (holder == null) return false;
+        PhobosPipedDef? now = GoodAt(holder);
+        if (kind == PipeKind.Liquid)
+        {
+            if (now == heldLiquid) return false;
+            heldLiquid = now;
+            if (now != null && Seen.Wants("framework.liquid-holder", parent, now.defName)) Seen.Note("framework.liquid-holder", parent, now.label, now.defName);
+            return true;
+        }
+        if (now == heldGas) return false;
+        heldGas = now;
         if (now != null && Seen.Wants("framework.gas-holder", parent, "takes a gas")) Seen.Note("framework.gas-holder", parent, now.label, "takes a gas");
         return true;
     }
 
-    /// <summary>Lets all a holder has go to the open air.</summary>
+    /// <summary>Lets all a gas holder has go to the open air.</summary>
     public void LetGasOut()
     {
         if (Run is not { } plant) return;
-        foreach (PlantPort port in Ports)
+        foreach (PlantPort port in PortsOf(PipeKind.Gas))
         {
-            if (port.gas == null) Array.Clear(plant.VesselOf(port.vessel).Moles);
+            if (port.Good == null) Array.Clear(plant.VesselOf(port.vessel).Moles);
         }
         plant.Touch();
         sounds?.Moment(PlantSoundKind.LetOut);
         Seen.Note("framework.gas-holder", parent, null, "let out");
-        if (parent.Spawned && HeldGasChanged()) parent.Map.GetComponent<MapComponent_PhobosGasPipes>().GasChanged();
+        if (parent.Spawned && HeldChanged(PipeKind.Gas)) parent.Map.GetComponent<MapComponent_PhobosGasPipes>().GasChanged();
     }
+
+    /// <summary>Each kind of pipe it has ports on.</summary>
+    IEnumerable<PipeKind> PipeKinds => Ports.Select(port => port.Kind).Distinct();
 
     void Build()
     {
@@ -277,7 +305,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         MapRegistry<ISteadyLook>.Add(parent.Map, this);
         MapRegistry<CompPhobosPlant>.Add(parent.Map, this);
         MapRegistry<IBuildingWork>.Add(parent.Map, Mending);
-        if (Ports.Count > 0) parent.Map.GetComponent<MapComponent_PhobosGasPipes>().Add(this);
+        foreach (PipeKind kind in PipeKinds) MapComponent_PhobosPipes.For(parent.Map, kind).Add(this);
         if (looks is { Puffs: true }) MapComponent_PhobosFx.For(parent.Map)?.AddSource(parent, looks);
     }
 
@@ -288,7 +316,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         MapRegistry<IBuildingWork>.Remove(map, Mending);
         Mending.StopWork(map);
         sounds?.End();
-        if (Ports.Count > 0) map.GetComponent<MapComponent_PhobosGasPipes>().Remove(this);
+        foreach (PipeKind kind in PipeKinds) MapComponent_PhobosPipes.For(map, kind).Remove(this);
         MapComponent_PhobosFx.For(map)?.RemoveSource(parent);
         base.PostDeSpawn(map, mode);
     }
@@ -395,7 +423,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         base.PostPrintOnto(layer);
         foreach (PlantPort port in Ports)
         {
-            if (port.HasLeg && parent.Map.GetComponent<MapComponent_PhobosGasPipes>().PipeAt(port, parent.Position, parent.Rotation) is { } pipe) PipeMarks.PrintLeg(layer, port, parent, pipe);
+            if (port.HasLeg && MapComponent_PhobosPipes.For(parent.Map, port.Kind).PipeAt(port, parent.Position, parent.Rotation) is { } pipe) PipeMarks.PrintLeg(layer, port, parent, pipe);
         }
     }
 
@@ -408,7 +436,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     public override void PostDrawExtraSelectionOverlays()
     {
         base.PostDrawExtraSelectionOverlays();
-        foreach (PlantPort port in Ports) PipeMarks.Draw(port, parent.Position, parent.Rotation, GasAt(port));
+        foreach (PlantPort port in Ports) PipeMarks.Draw(port, parent.Position, parent.Rotation, GoodAt(port));
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -422,7 +450,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
                 defaultLabel = "PhobosPipe_LetOut".Translate(),
                 defaultDesc = "PhobosPipe_LetOutDesc".Translate(),
                 icon = PlantPictures.LetOut,
-                Disabled = GasAt(Ports[0]) == null,
+                Disabled = GoodAt(GasHolderPort!) == null,
                 disabledReason = "PhobosPipe_HolderEmpty".Translate(),
                 action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosPipe_LetOutConfirm".Translate(HeldText().Named("HELD")), LetGasOut, destructive: true)),
             };
@@ -440,8 +468,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     /// <summary>What a holder has, as "12 kg of nitrogen, 40% full".</summary>
     string HeldText()
     {
-        if (Run is not { } plant || GasAt(Ports[0]) is not { } gas) return "PhobosPipe_HolderEmpty".Translate().Resolve();
-        ProcessVessel store = plant.VesselOf(Ports[0].vessel);
+        if (Run is not { } plant || GasHolderPort is not { } holder || GoodAt(holder) is not { } gas) return "PhobosPipe_HolderEmpty".Translate().Resolve();
+        ProcessVessel store = plant.VesselOf(holder.vessel);
         double kilograms = 0;
         for (int i = 0; i < store.Moles.Length; i++) kilograms += store.Substances[i].Kilograms(store.Moles[i]);
         return "PhobosPipe_HolderHolds".Translate(kilograms.ToString(kilograms < 10 ? "0.0" : "0").Named("KG"), gas.label.Named("GAS"), ((float)PlantReading.Full(store)).ToStringPercent().Named("FULL")).Resolve();
@@ -484,15 +512,18 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         }
         if (parent.Spawned && Ports.Count > 0)
         {
-            MapComponent_PhobosGasPipes pipes = parent.Map.GetComponent<MapComponent_PhobosGasPipes>();
+            MapComponent_PhobosPipes gasPipes = parent.Map.GetComponent<MapComponent_PhobosGasPipes>();
             if (HoldsAnyGas)
             {
                 text.AppendLine(HeldText().CapitalizeFirst());
-                if (!Ports.Any(port => pipes.IsJoined(this, port))) text.AppendLine("PhobosPipe_HolderUnjoined".Translate().Resolve());
+                if (!PortsOf(PipeKind.Gas).Any(port => gasPipes.IsJoined(this, port))) text.AppendLine("PhobosPipe_HolderUnjoined".Translate().Resolve());
             }
+            // A port whose store has a hatch, or that holds whatever comes, needs no pipe: haulers see to it.
             else foreach (PlantPort port in Ports)
             {
-                if (!pipes.IsJoined(this, port)) text.AppendLine("PhobosPipe_Unjoined".Translate(plant.Spec.vessels[plant.Spec.Vessel(port.vessel)].label.CapitalizeFirst().Named("PORT")).Resolve());
+                if (port.Good == null || Hatches.Any(hatch => hatch.vessel == port.vessel)) continue;
+                if (!MapComponent_PhobosPipes.For(parent.Map, port.Kind).IsJoined(this, port))
+                    text.AppendLine("PhobosPipe_Unjoined".Translate(plant.Spec.vessels[plant.Spec.Vessel(port.vessel)].label.CapitalizeFirst().Named("PORT")).Resolve());
             }
         }
         return text.ToString().TrimEndNewlines();
