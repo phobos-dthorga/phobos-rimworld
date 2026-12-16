@@ -41,6 +41,13 @@ public sealed class TerritoryFigures
     public float newsShare = 0.1f;
     /// <summary>The least a step of ground costs, so a biome with an unusually low movement difficulty does not let a town reach without end.</summary>
     public float leastStep = 1f;
+    /// <summary>
+    /// How much longer each step on another faction's land takes without a passage treaty (the passage treaty; territories.md, PA2):
+    /// a fifth, keeping off their roads and round their posts. RimPacts' passage zone sped a caravan by the same 1.2 [A].
+    /// </summary>
+    public float crossingSlower = 0.2f;
+    /// <summary>The hours a caravan waits at the border, each time it enters another faction's land without a passage treaty (PA3) [A].</summary>
+    public float borderWaitHours = 2f;
 }
 
 /// <summary>What a node of the graph is: land a town may claim, water that may be claimed only off a coast, or ground never claimed.</summary>
@@ -170,6 +177,34 @@ public sealed class TerritoryFacing
 }
 
 /// <summary>
+/// Whose land a holder's own land would be without it (the fault-read of 16 Dec 2026, D2; the owner's card territory-land-cause): for every node the
+/// map gives to one of the holder's own seeds (held and owned by it), the seed that would hold the node were those seeds not there, or
+/// <see cref="TerritoryMap.Nobody"/>. Seed indices are the full map's, so a caller reads holder, owner and town from it. Read-only once made.
+/// </summary>
+public sealed class TerritoryBeneath
+{
+    /// <summary>Nothing beneath: the holder has no land of its own.</summary>
+    public static readonly TerritoryBeneath None = new(TerritoryMap.Nobody, new Dictionary<int, int>());
+
+    /// <summary>The holder whose own seeds were left out.</summary>
+    public readonly int Holder;
+    /// <summary>For each node of the holder's own land, the full map's seed that would hold it without them, or <see cref="TerritoryMap.Nobody"/>.</summary>
+    public readonly Dictionary<int, int> Under;
+
+    public TerritoryBeneath(int holder, Dictionary<int, int> under)
+    {
+        Holder = holder;
+        Under = under;
+    }
+
+    /// <summary>Whether a node is the holder's own land, worked out here.</summary>
+    public bool Covers(int node) => Under.ContainsKey(node);
+
+    /// <summary>The seed that would hold a node of the holder's own land without it; <see cref="TerritoryMap.Nobody"/> there and off its land.</summary>
+    public int SeedAt(int node) => Under.TryGetValue(node, out int seed) ? seed : TerritoryMap.Nobody;
+}
+
+/// <summary>
 /// Territory, game-free (Framework 0.695.0; docs/development/territories.md): which town's land each node of a graph is. One search from every seed at
 /// once, cheapest ground first (TE2): each node goes to the seed that reaches it at the least cost within its reach (TE3), a tie to the older seed
 /// (TE4); the sea within a few nodes of held coasts goes to that coast's holder (TE2); the gaps between one holder's own pieces of land, and pockets of
@@ -259,6 +294,38 @@ public static class TerritoryRule
         FillGaps(graph, seedOf, seedArray, f);
         ClaimSea(graph, seedOf, seedArray, f);
         return Measure(graph, seedOf, seedArray);
+    }
+
+    /// <summary>
+    /// Whose land a holder's own land would be without it (the fault-read of 16 Dec 2026, D2; the owner's card territory-land-cause, "work out who would
+    /// hold each home's tile without it"): the whole spread again, joins, closing, pockets and sea, with every seed the holder both holds and owns left
+    /// out, read back only on the nodes <paramref name="land"/> gives to those seeds. Its towns held against their owners stay in, so land the holder
+    /// has taken still reads as taken. A seed always holds its own node, so without this a home could never stand on another's land.
+    /// <para>Cost: one more <see cref="Spread"/>, about as long as the first (measured on the owner's world: territories.md), and nothing when the
+    /// holder has no land of its own. Plain arrays only, so it may run on the same worker thread.</para>
+    /// </summary>
+    public static TerritoryBeneath Beneath(TerritoryGraph graph, IReadOnlyList<TerritorySeed> seeds, TerritoryMap land, int holder, TerritoryFigures f)
+    {
+        var kept = new List<TerritorySeed>(seeds.Count);
+        var index = new List<int>(seeds.Count);
+        for (int s = 0; s < seeds.Count; s++)
+        {
+            if (seeds[s].Holder == holder && seeds[s].Owner == holder) continue;
+            kept.Add(seeds[s]);
+            index.Add(s);
+        }
+        if (kept.Count == seeds.Count) return TerritoryBeneath.None;
+        TerritoryMap? without = kept.Count > 0 ? Spread(graph, kept, f) : null;
+        var under = new Dictionary<int, int>();
+        int[] seedOf = land.SeedOf;
+        for (int node = 0; node < seedOf.Length; node++)
+        {
+            int s = seedOf[node];
+            if (s < 0 || land.Seeds[s].Holder != holder || land.Seeds[s].Owner != holder) continue;
+            int other = without == null ? TerritoryMap.Nobody : without.SeedOf[node];
+            under[node] = other < 0 ? TerritoryMap.Nobody : index[other];
+        }
+        return new TerritoryBeneath(holder, under);
     }
 
     /// <summary>

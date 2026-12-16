@@ -1,12 +1,13 @@
 # Territories of ours (15 Dec 2026)
 
-**Status (15 Dec 2026):** part (a) is built (Framework 0.695.0, Signals and Society 0.482.0): TE1 to TE16, the land, its picture and
+**Status (16 Dec 2026):** part (a) is built (Framework 0.695.0, Signals and Society 0.482.0): TE1 to TE16, the land, its picture and
 button, the inspect line, the news and the service, [as built](#as-built-framework-06950). The gaps between a faction's own land are
 filled since Framework 0.699.0 ([TE5](#the-rows), the owner's go of 15 Dec 2026; [the replay's figures](#filling-the-gaps-framework-06990)), and near towns of one faction are joined since 0.717.0 ([the owner's card](#joining-near-towns-framework-07170)). Part (b), fronts and tension on land (TE17), is not
 built yet: [the war replay](#the-war-replay-15-dec-2026) that was to come first is built (Framework 0.698.0, with TE17's rules, which nothing
 in the game reads yet), and it moved TE17's wild land from 6 steps to 20. Designed with the owner's seven answers by card (T1 to T7, [below](#the-cards));
-**the owner gave the go to build** (15 Dec 2026), and [the hand-off](territories-handoff.md) says where things are. Passage (slice 7 of [client states, wars and diplomacy](client-states-wars-diplomacy.md)) is built on
-it afterwards.
+**the owner gave the go to build** (15 Dec 2026), and [the hand-off](territories-handoff.md) says where things are. **Passage** (slice 7 of [client states, wars and diplomacy](client-states-wars-diplomacy.md)) is
+built on it since 16 Dec 2026 (the owner's card passage-treaty, "Build it now"): [PA1 to PA12](#passage-16-dec-2026). **A home on another's land** is worked
+out since the same day (the owner's card territory-land-cause): [below](#whose-land-a-home-is-on-16-dec-2026).
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code or a save.
 
@@ -283,13 +284,78 @@ Built in `TerritoryRule.JoinTowns`, before the closing; the figures `joinSteps` 
 
 With no filling at all the land is 33,585 tiles in 379 pieces. Of the 251 left, 156 are towns held until the peace, kept apart by the owner's card. **The World War fought again hardly moves** (`totals`, fronts by land): 30.4 towns on a front a quadrum against 27.4, and the same 22 towns changing hands. 20 steps holds about two fifths more land than before, some 14,000 more tiles to draw (about 84,000 mesh points), and the working-out adds a search of 20 steps from each town, on the worker thread with the rest [A]; to be measured in the recording this record already waits for.
 
+## Whose land a home is on (16 Dec 2026)
+
+**The fault** (the fault-read of 16 Dec 2026, D2) [C]: the attack cause "a home of yours on their land" (`AttackReasonWorker_Land`) asked whose land each
+home stood on, but every home and outpost of the colony's is itself a seed (TE1), and a seed always holds its own tile, so the answer was always
+the colony and the cause never fired. **The owner's card territory-land-cause: "Work out who would hold each home's tile without it"** [O].
+
+**As built** [A]: `TerritoryRule.Beneath`, game-free, with five tests: the whole spread again (joins, closing, pockets and sea) with every seed the
+colony both holds and owns left out, read back only on the tiles of the colony's own land. Towns the colony holds until the peace stay in, so a
+home on land the colony has taken reads as that town's owner's. It runs on the territory's worker thread after the first spread and the facing,
+only when the land is worked out again (TE10: a changed fingerprint, at most once a game hour), and nothing at all when the colony has no land.
+`Territory.HolderBesideColony(tile)` answers it: the holder elsewhere, the owner on land the colony holds until the peace, and on the colony's own
+land the faction beneath, or nobody. The cause asks that. It holds only the colony's own tiles (a dictionary of a few hundred), and nothing new
+is saved.
+
+**Measured** [C], with `python scripts/war-replay.py tension` on the owner's newest world (357,725 land tiles, 4 homes of the colony's), each step
+timed on its second run, one thread of this PC, outside the game:
+
+| On the worker thread | Time |
+| --- | --- |
+| The spread | 122 ms |
+| The facing (TE17, 20 steps) | 56 ms |
+| **The spread without the colony's homes** | **143 ms** (241 tiles of the colony's own land read back) |
+
+So a working-out's worker time goes from about 180 ms to about 320 ms, all off the main thread; the main thread's share is unchanged (copying the
+seeds, swapping the answer in). **One of the four homes stands on another's land, the Ryūmon Protectorate's**, so the cause now has something to say
+on the owner's world. A recording in the game, on the owner's word, is still owed for the whole of territory ([Cost](#cost-a)).
+
+## Passage (16 Dec 2026)
+
+**The owner's card passage-treaty: "Build it now"** [O] (the fault-read of 16 Dec 2026, E7; the agent had leaned to keep it greyed). Passage was greyed
+since step 1 because crossing a faction's land cost nothing (slice 7's card S1: only the storyteller's ambushes harm caravans, so passage could not
+honestly mean "unharmed on their roads"). Now crossing land without it costs time, read from the land, and the treaty lifts the cost.
+
+**Gotchas first.**
+
+- **Only the colony's own caravans, convoys and boats pay** [A]. Treaties are the colony's alone so far (slice 7's card 2), so no other faction's
+  traveller has one to show.
+- **It slows; it never harms.** No raid, ambush or toll comes of crossing without leave: the storyteller rule (`src/AGENTS.md`) stands, and the
+  record grades the risk low (PA9).
+- **Routes are not planned round it** [C]: the game's world route-finder reads its own path grid, not a step's cost, so a caravan still takes the
+  shortest way and simply takes longer over land it pays on. Its arrival time does count the cost, as way-finding's does.
+- **Aircraft are left out** [A]: a flight takes no steps on the world map. Overflight is a right of its own (the Chicago Convention's), for a
+  later card if wanted.
+
+**History** [the source's findings; our inference marked]. Rights of transit were long bought or treated for: the Danish crown's **Sound Dues** at the
+Øresund, from 1429 until their redemption in 1857, charged every ship passing; and the **freedom of transit** of the League of Nations' Barcelona
+Convention (1921) and of **GATT 1947, Article V** ([WTO legal text](https://www.wto.org/english/docs_e/legal_e/gatt47_01_e.htm)) binds a state to let
+goods through without unnecessary delays or restrictions and free of customs duties on goods in transit. So what a treaty of passage lifts is, above
+all, **the wait at the border and the slower going** of travellers without leave; our reading [A], with the toll left to its own card (PA11).
+
+| Row | What | Label |
+| --- | --- | --- |
+| PA1 | **The four questions** (`external/phobos-modkit/rules/designs.md`). **Lets** the player buy faster, more certain travel through a neighbour's land by a treaty, and gives the treaty a real use. **Stops** free crossing of every nation's land. **Changes** the way the player plans a long caravan: round a faction's land, or by treaty through it. **Who notices**: the caravan's pane says it (PA10), its arrival time counts it, the Diplomacy page offers the treaty, and a partner's trust follows the treaty kept or broken (DS6, DS7) | [A] |
+| PA2 | **Slower going.** Each step onto another faction's land, or its coastal water (TE2), takes **a fifth longer** (`crossingSlower` 0.2): keeping off their roads and round their posts. RimPacts' passage zone sped a caravan by the same 1.2 within 7 tiles of the partner's towns; ours charges the crossing instead and lifts it with the treaty, so land without a treaty is where the difference is | [A] |
+| PA3 | **A wait at the border.** Each step that enters their land from land that is not theirs (nobody's, the colony's, a third faction's) waits **2 hours** more (`borderWaitHours`), the frontier's inspection. A caravan that walks out and back in waits again | [A] |
+| PA4 | **Whose land charges.** The tile's holder now (TE6): a town held until the peace charges by its holder; the colony's own land and nobody's land charge nothing; open sea is nobody's (TE2), so a boat at sea pays only within 2 tiles of a held coast | [A]; coastal water [O, card T6] |
+| PA5 | **What lifts it.** A treaty binding passage with the holder: **the passage treaty**, and **an alliance** (the owner's card S7: "an alliance also binds trade, and passage once built") [O]. **A client state's land** is free to the colony with no treaty, as its own (`Crossing.AddFreeLand`, from Signals and Society) [A] | [O]; clients [A] |
+| PA6 | **Who pays.** The colony's travellers only (gotchas) | [A] |
+| PA7 | **What crosses.** Caravans on foot (the game's step, patched with way-finding's), Vehicle Framework's convoys and its boats (its two step costs, in D'thorga Vehicles' tie-in), and with them every estimate built on those steps (arrival times, a convoy's reach on its fuel, the night-driving arrival). **Not** the skipper's voyage of "Book passage" (the skipper is a local, on his own boat) nor aircraft | [A] |
+| PA8 | **Cost to run.** Each step: one array read for the tile's holder; on another's land, one dictionary read for whether it grants passage, worked out again only when a treaty is signed or ends, or once a game hour (a client founded or lost), held by a weak reference to the game's war store (D5's lesson). No allocation. Off the main thread (none is known to call it there) it asks the treaties directly | [A] |
+| PA9 | **The setting, and its risk.** **Crossing others' land is slower** (on), in D'thorga Framework's settings under Territory, beneath **Factions hold land**. Risk **low**: only hours are lost, the arrival time shows them before setting out, and nothing is taken or hurt. Off, crossing costs nothing and the treaty grants nothing more | [A]; the grade is the agent's proposal |
+| PA10 | **What the player sees.** A moving caravan's or convoy's pane: "On the land of (faction) with no passage treaty: 20% slower", and on the step that enters, "Entering the land of (faction) with no passage treaty: 2 hours at the border, then 20% slower". The treaty's button on the Diplomacy page is no longer greyed; its words say what it grants | [A] |
+| PA11 | **Not built: a toll.** A duty on the goods carried (the Sound Dues' way), or goodwill lost for crossing without leave, would add a cost the treaty also lifts. It takes silver or standing from the player, so it would be riskier and its own setting; **a card** | card `passage-toll` |
+| PA12 | **For other games** (the shared rule). `CrossingRule` is game-free: a step's ticks, whether its land is charged, whether the step crosses a border. A next game supplies its holders (its own territory) and its step hook; the figures live on the territory's rules Def | [A] |
+
 ## What comes next
 
 1. **The build, on the owner's go**, in two parts: (a) the rule and its tests, the service, the working-out, the picture and its button,
    the inspect line, the news; (b) fronts and tension on land (TE17), its own commit, since it changes every war.
 2. **A recording** before and after with `perf.py`, on the owner's word, its figures written into the cost section.
-3. **Passage** (slice 7, DS9's last treaty), on this land: what passing through land with and without the treaty does, under the
-   storyteller rule, designed with its own cards.
+3. **Passage** (slice 7, DS9's last treaty), on this land: built, [PA1 to PA12](#passage-16-dec-2026). A toll on top of the slower going
+   waits on its card (PA11).
 4. **A replay of past wars on land** before (b) ships: built ([above](#the-war-replay-15-dec-2026), Framework 0.698.0). Part (b) now
    reads `TerritoryRule.Facing` from the working-out on its worker thread, passes `faces` to the World War's and the ordinary wars' fronts,
    and counts tension's Border part by `WarTensionRule.BorderByLand`.

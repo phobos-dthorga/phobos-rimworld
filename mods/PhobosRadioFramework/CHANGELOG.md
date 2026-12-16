@@ -7,14 +7,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [0.503.0] - 2026-12-16 - Draft
 
-No setting is new or changed. The owner's card of 16 Dec 2026, "Request by radio" (docs/development/trade-stock.md, "Introductions"); the
-goodwill a request costs is the same as an ally's (an agent default). Needs D'thorga Framework 0.736.0.
+No setting is new or changed. The owner's card of 16 Dec 2026, "Request by radio" (docs/development/trade-stock.md, "Introductions");
+the goodwill a request costs is the same as an ally's (an agent default). Needs D'thorga Framework 0.736.0. With it, the owner's answer
+passage-treaty, "Build it now": the passage treaty can be proposed, and an alliance grants passage as card S7 said it would once
+passage was built.
 
 ### Added
 
 - **Ask a faction at peace for a radio dealer or a parts trader by radio**: on a call, Request a trader caravan now opens for a faction
   that is not at war with you, not only for an ally, and offers the merchants that may be asked; the game's own caravans still need an
   ally. The letter that introduces the new merchants says so.
+- **The passage treaty can be proposed**: it lets your travellers cross that faction's land at full pace, with no wait at the border.
+- **An alliance grants passage too.**
 
 ## [0.502.0] - 2026-12-16 - Draft
 

@@ -84,11 +84,36 @@ public static class Territory
     /// <summary>The faction holding a tile now, or null for nobody's land.</summary>
     public static Faction? HolderAt(PlanetTile tile) => Map?.SeedAt(Node(tile)) is { } seed ? Store!.FactionOf(seed.Holder) : null;
 
+    /// <summary>The load ID of the faction holding a tile now, or <see cref="TerritoryMap.Nobody"/>: one array read, for a cost paid each step.</summary>
+    public static int HolderIdAt(PlanetTile tile) => Map is { } map ? map.HolderAt(Node(tile)) : TerritoryMap.Nobody;
+
+    /// <summary>The faction of a holder's load ID, as the last working-out knew it, or null.</summary>
+    public static Faction? FactionOfHolder(int holder) => holder >= 0 ? Store?.FactionOf(holder) : null;
+
     /// <summary>The faction that owns a tile's town, where that town is held against its owner (the owner's card T3); else its holder.</summary>
     public static Faction? OwnerAt(PlanetTile tile) => Map?.SeedAt(Node(tile)) is { } seed ? Store!.FactionOf(seed.Owner) : null;
 
     /// <summary>The town, home or outpost whose land a tile is, or null.</summary>
     public static WorldObject? TownAt(PlanetTile tile) => Map is { } map && Node(tile) is var node and >= 0 && map.SeedOf[node] >= 0 ? Store!.PlaceOf(map.SeedOf[node]) : null;
+
+    /// <summary>
+    /// Whose land a tile is, apart from the colony's own claim (the fault-read of 16 Dec 2026, D2; the owner's card territory-land-cause): on the land of
+    /// the colony's own homes and outposts, the faction that would hold it without them (worked out with the land, TE10); on land the colony holds
+    /// until the peace, the town's owner; elsewhere its holder. Null for nobody's land, and for land the colony would hold anyway. One array read and,
+    /// on the colony's own land, one lookup.
+    /// </summary>
+    public static Faction? HolderBesideColony(PlanetTile tile)
+    {
+        if (Store is not { Map: { } map } store || Node(tile) is not (var node and >= 0) || map.SeedAt(node) is not { } seed) return null;
+        Faction? holder = store.FactionOf(seed.Holder);
+        if (holder is not { IsPlayer: true }) return holder;
+        if (seed.Occupied) return store.FactionOf(seed.Owner);
+        int under = store.Beneath.SeedAt(node);
+        if (under < 0) return null;
+        TerritorySeed other = map.Seeds[under];
+        Faction? beneath = store.FactionOf(other.Holder);
+        return beneath is { IsPlayer: true } ? store.FactionOf(other.Owner) : beneath;
+    }
 
     /// <summary>Whether a tile's land is a town's held against its owner until the peace.</summary>
     public static bool Occupied(PlanetTile tile) => Map?.SeedAt(Node(tile)) is { Occupied: true };
@@ -206,7 +231,8 @@ public sealed class GameComponent_PhobosTerritory : GameComponent
     int workedAt = -1;
     bool due = true;
     int lastPrint;
-    Task<(TerritoryMap Map, TerritoryFacing? Facing)>? working;
+    TerritoryBeneath beneath = TerritoryBeneath.None;
+    Task<(TerritoryMap Map, TerritoryFacing? Facing, TerritoryBeneath Beneath)>? working;
     WorldObject[] workingPlaces = Array.Empty<WorldObject>();
     readonly List<TerritorySeed> seeds = new();
     readonly List<WorldObject> seedPlaces = new();
@@ -231,6 +257,7 @@ public sealed class GameComponent_PhobosTerritory : GameComponent
 
     internal TerritoryMap? Map => map;
     internal TerritoryFacing? Facing => facing;
+    internal TerritoryBeneath Beneath => beneath;
 
     /// <summary>The seed index of a town, home or outpost in the last working-out, or -1.</summary>
     internal int SeedOfPlace(WorldObject place) => seedOfPlace.TryGetValue(place.ID, out int seed) ? seed : -1;
@@ -278,11 +305,15 @@ public sealed class GameComponent_PhobosTerritory : GameComponent
         TerritoryGraph ready = graph!;
         TerritorySeed[] copied = seeds.ToArray();
         TerritoryFigures figures = Territory.F;
-        // TE11: the search touches the arrays and the copied seeds only, never a game object. TE17's facing, where asked for, on the same thread.
+        int colony = Faction.OfPlayerSilentFail?.loadID ?? TerritoryMap.Nobody;
+        // TE11: the search touches the arrays and the copied seeds only, never a game object. TE17's facing, where asked for, on the same thread; and
+        // (the fault-read of 16 Dec 2026, D2) the land again without the colony's own homes and outposts, so a home can be on another's land.
         working = Task.Run(() =>
         {
             TerritoryMap land = TerritoryRule.Spread(ready, copied, figures);
-            return (land, steps > 0 ? TerritoryRule.Facing(ready, land, steps) : null);
+            TerritoryFacing? faces = steps > 0 ? TerritoryRule.Facing(ready, land, steps) : null;
+            TerritoryBeneath under = colony >= 0 ? TerritoryRule.Beneath(ready, copied, land, colony, figures) : TerritoryBeneath.None;
+            return (land, faces, under);
         });
     }
 
@@ -296,18 +327,19 @@ public sealed class GameComponent_PhobosTerritory : GameComponent
 
     void Swap()
     {
-        Task<(TerritoryMap Map, TerritoryFacing? Facing)> done = working!;
+        Task<(TerritoryMap Map, TerritoryFacing? Facing, TerritoryBeneath Beneath)> done = working!;
         working = null;
         if (done.IsFaulted || done.IsCanceled)
         {
             FrameworkMod.Logger.Warn("Territory could not be worked out, so the land is left as it was: " + (done.Exception?.InnerException?.Message ?? "cancelled"));
             return;
         }
-        (TerritoryMap fresh, TerritoryFacing? freshFacing) = done.Result;
+        (TerritoryMap fresh, TerritoryFacing? freshFacing, TerritoryBeneath freshBeneath) = done.Result;
         TerritoryMap? before = map;
         WorldObject[] placesBefore = places;
         map = fresh;
         facing = freshFacing;
+        beneath = freshBeneath;
         places = workingPlaces;
         seedOfPlace.Clear();
         for (int s = 0; s < places.Length; s++) seedOfPlace.TryAdd(places[s].ID, s);
@@ -356,6 +388,7 @@ public sealed class GameComponent_PhobosTerritory : GameComponent
     {
         map = null;
         facing = null;
+        beneath = TerritoryBeneath.None;
         seedOfPlace.Clear();
         places = Array.Empty<WorldObject>();
         version++;

@@ -285,7 +285,8 @@ to war at the next quadrum's turn (**soon**), and if not, why not; hover over it
   trusts you less too. A break is remembered twice as long as anything else.
 - **Declaring war on a faction you have a treaty with ends the treaty as your break**, at the same cost. You cannot declare war on a
   faction while a non-aggression pact, defence pact or alliance with it holds: end it first.
-- **Passage is not in yet.** It waits for territories, which come in a version of their own.
+- **Without a passage treaty, crossing a faction's land is slower.** Your caravans, convoys and boats take each step there a fifth longer and wait
+  2 hours at the border each time they enter. A passage treaty or an alliance lifts both; your own client states' land is free.
 - **RimPacts' own treaties stay RimPacts'.** With RimPacts installed, its treaties button is still on the page, and treaties of ours bind
   only what our own mods run.
 
@@ -300,9 +301,9 @@ answer to you.
 | --- | --- | --- | --- |
 | **Non-aggression** | none: even a hostile faction | 0 | No war between you. Signed with a hostile faction, their goodwill is lifted to 0 |
 | **Trade** | 15 | 10 | Their traders buy from you and sell to you at a better price, a twentieth either way |
-| **Passage** | 25 | 20 | Not in yet: it waits for territories |
+| **Passage** | 25 | 20 | Your caravans, convoys and boats cross their land and coastal water at full pace, with no wait at the border |
 | **Defence** | 50 | 40 | No war between you; a faction at war with them, or hostile to them, feels more tension with you |
-| **Alliance** | 75 | 60 | Everything a defence pact binds, and trade at the better price |
+| **Alliance** | 75 | 60 | Everything a defence pact binds, trade at the better price, and passage |
 
 **Terms.** One year, two or five; an alliance may also be **until ended**. A longer term needs more trust: two years 5 more, five years 10
 more, until ended 15 more.
@@ -379,6 +380,12 @@ without Signals and Society too.
   turns it off altogether. Nothing is saved, so either is safe to change at any time.
 - **With RimPacts**, its own territory is used instead, and the button is not shown, until you move off RimPacts.
 - **The news**: when a faction's land grows or shrinks by a tenth, the gazette and the radio log tell of it once.
+- **Crossing someone's land.** Your caravans, vehicle convoys and boats on another faction's land, or within 2 tiles of its coast, go **a fifth
+  slower**, and **wait 2 hours at the border** each time they enter it, unless you have a **passage treaty** or an alliance with them. Nobody's
+  land, your own and your client states' land cost nothing. The caravan's pane says when it is paying, and its arrival time counts it; routes
+  are not planned round it. **Crossing others' land is slower** in D'thorga Framework's settings, under Territory, turns it off.
+- **A home of yours on their land.** A home or outpost holds land of its own, but the land beneath it is still read as whoever would hold it
+  without you. A faction whose land your home stands on may count it as a reason to attack.
 
 ## Moving off RimPacts
 
@@ -417,4 +424,4 @@ whom, when it began and when it would have ended. They bind nobody now.
 
 ## What is coming
 
-Fronts and tension read from territory, passage through another's land, peace made at the radio desk, towns that ask to join, breaking away and independence are designed in [the client states record](../development/client-states-wars-diplomacy.md), each built in turn.
+Fronts and tension read from territory, peace made at the radio desk, towns that ask to join, breaking away and independence are designed in [the client states record](../development/client-states-wars-diplomacy.md), each built in turn.

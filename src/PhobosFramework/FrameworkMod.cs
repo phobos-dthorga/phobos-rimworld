@@ -115,6 +115,10 @@ public class FrameworkSettings : ModSettings
     public bool factionsHoldLand = true;
     /// <summary>Territory shaded on the world map (TE8): on from the start, the owner's card T4. The same switch as the world map's button.</summary>
     public bool showTerritory = true;
+    /// <summary>The colony's caravans, convoys and boats cross another faction's land more slowly, and wait at its border, without a passage treaty
+    /// (WorldMap/Crossing; docs/development/territories.md, PA9). On by default: graded low by the record, as only hours are lost and the arrival time
+    /// shows them. Off, crossing land costs nothing and a passage treaty grants nothing more. Nothing is saved, so either way is safe.</summary>
+    public bool crossingSlowed = true;
     /// <summary>Caravans lose pace in the dark with nothing to steer by (WorldMap/WayFinding; docs/development/way-finding.md, Framework 0.715.0). On by
     /// default: graded low by the record, as only hours are lost and the arrival time shows them; the owner's card wf-go. Off, nobody loses their way and
     /// known ground is not marked; what is marked stays saved.</summary>
@@ -294,6 +298,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref landShapesRunningWorlds, "PhobosFramework_LandShapesRunningWorlds", false);
         Scribe_Values.Look(ref factionsHoldLand, "PhobosFramework_FactionsHoldLand", true);
         Scribe_Values.Look(ref showTerritory, "PhobosFramework_ShowTerritory", true);
+        Scribe_Values.Look(ref crossingSlowed, "PhobosFramework_CrossingSlowed", true);
         Scribe_Values.Look(ref travellersLoseWay, "PhobosFramework_TravellersLoseWay", true);
         Scribe_Values.Look(ref territoryShading, "PhobosFramework_TerritoryShading", 0.3f);
         Scribe_Values.Look(ref helpersShotDown, "PhobosFramework_HelpersShotDown", false);
@@ -519,6 +524,9 @@ public class FrameworkMod : SettingsBookMod
         if (!Settings.factionsHoldLand) report.Off(territory, "setting");
         else if (WorldMap.Territory.StandsDown) report.Off(territory, "RimPacts keeps its own");
         else report.On(territory + (Settings.showTerritory ? "" : " (the picture hidden)"));
+        const string crossing = "crossing another faction's land is slower without a passage treaty";
+        if (Settings.factionsHoldLand && Settings.crossingSlowed && !WorldMap.Territory.StandsDown) report.On(crossing);
+        else report.Off(crossing, Settings.crossingSlowed ? "no land of ours" : "setting");
         const string way = "caravans can lose their way in the dark";
         if (Settings.travellersLoseWay) report.On(way);
         else report.Off(way, "setting");
@@ -681,6 +689,10 @@ public class FrameworkMod : SettingsBookMod
             if (s.showTerritory)
                 list.Radio("PhobosFramework_SettingTerritoryShading".Translate(), ref s.territoryShading, Defaults.territoryShading, TerritoryShadings,
                     shading => shading.ToStringPercent(), null, "PhobosFramework_SettingTerritoryShadingDesc".Translate());
+            TerritoryFigures crossing = WorldMap.Territory.F;
+            list.Check("PhobosFramework_SettingCrossingSlowed".Translate(), ref s.crossingSlowed, Defaults.crossingSlowed,
+                "PhobosFramework_SettingCrossingSlowedDesc".Translate(crossing.crossingSlower.ToStringPercent().Named("SHARE"),
+                    crossing.borderWaitHours.ToString("0.#").Named("HOURS")));
             list.Outdent();
         }
         list.Check("PhobosFramework_SettingTravellersLoseWay".Translate(), ref s.travellersLoseWay, Defaults.travellersLoseWay,

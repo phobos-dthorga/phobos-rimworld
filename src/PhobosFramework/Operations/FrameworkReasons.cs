@@ -71,8 +71,10 @@ public class AttackReasonWorker_Wrong : AttackReasonWorker
 }
 
 /// <summary>
-/// Land (Framework 0.701.0; FA14): a home, an outpost or a camp of the colony's standing on this faction's land (<see cref="Territory.HolderAt"/>),
-/// while it stands there. Named by the place. Nothing with the setting "Factions hold land" off.
+/// Land (Framework 0.701.0; FA14): a home, an outpost or a camp of the colony's standing on this faction's land, while it stands there. Named by the
+/// place. Nothing with the setting "Factions hold land" off.
+/// <para>A home is itself a seed of land and always holds its own tile, so "their land" is the land as it would be without the colony's own homes
+/// and outposts (<see cref="Territory.HolderBesideColony"/>; the fault-read of 16 Dec 2026, D2): before, the cause never fired.</para>
 /// </summary>
 public class AttackReasonWorker_Land : AttackReasonWorker
 {
@@ -81,7 +83,7 @@ public class AttackReasonWorker_Land : AttackReasonWorker
         if (!Territory.On) return;
         foreach (WorldObject place in Find.WorldObjects.AllWorldObjects)
         {
-            if (place is not MapParent || place.Faction is not { IsPlayer: true } || Territory.HolderAt(place.Tile) != faction) continue;
+            if (place is not MapParent || place.Faction is not { IsPlayer: true } || Territory.HolderBesideColony(place.Tile) != faction) continue;
             into.Add(new AttackMatter(place.creationGameTicks, place.Tile, "PhobosAttackReason_Land".Translate(place.LabelCap.Named("PLACE")).Resolve()));
         }
     }

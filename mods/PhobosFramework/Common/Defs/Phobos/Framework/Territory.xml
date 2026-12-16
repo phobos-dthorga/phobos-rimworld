@@ -23,6 +23,10 @@
       <joinWiden>0.3</joinWiden>
       <newsShare>0.1</newsShare>
       <leastStep>1</leastStep>
+      <!-- Crossing another faction's land without a passage treaty (territories.md, PA2 and PA3): each step there takes this share longer,
+           and each entry into their land waits this many hours at the border. A passage treaty, an alliance or a client state's land lifts both. -->
+      <crossingSlower>0.2</crossingSlower>
+      <borderWaitHours>2</borderWaitHours>
     </figures>
   </Phobos.Framework.WorldMap.PhobosTerritoryRulesDef>
 </Defs>

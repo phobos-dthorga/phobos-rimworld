@@ -353,6 +353,14 @@ def tension_text(answer, top=30):
                   f"{land['unfilled']:,} without."]
         if 'pieces' in land:
             lines.append(f"Separate pieces of land: {land['pieces']:,}, against {land['piecesUnfilled']:,} with no filling.")
+    beneath = answer.get('beneath')
+    if beneath:
+        homes = beneath.get('homes') or []
+        on = [h['on'] for h in homes if h.get('on')]
+        lines += ['', f"Worker time for one working-out (this PC, one thread): the spread {beneath['spreadMs']:,.1f} ms, the facing "
+                  f"{beneath['facingMs']:,.1f} ms, the spread without the colony's homes {beneath['beneathMs']:,.1f} ms "
+                  f"({beneath['colonyTiles']:,} tiles of the colony's own land read back).",
+                  f"The colony's homes on another's land: {len(on)} of {len(homes)}" + (f" ({', '.join(sorted(set(on)))})." if on else ".")]
     return '\n'.join(lines)
 
 

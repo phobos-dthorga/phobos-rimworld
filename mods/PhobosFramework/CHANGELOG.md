@@ -6,21 +6,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [0.736.0] - 2026-12-16 - Draft
 
-One setting is new: Introduce new merchants, in Other factions, on by default. The owner's cards of 16 Dec 2026, after their colony had
-met none of our merchants a day after they came (docs/development/trade-stock.md, "Introductions"): the letter, the first visit and
-asking by radio (Signals and Society 0.503.0), every industrial outlander faction (replacing card ts-other-mods' answer), and a switch
-that starts on. The letter's wait (a day in a new colony, an hour after a load) and its four nearest towns are agent defaults. With
-Signals and Society 0.503.0. With it, the owner's answers of 16 Dec 2026 to the submarine cards sub-surfaced-over-ice ("Refuse to sail
-onto thick ice surfaced") and sub-inland-floor ("A coast map takes its deepest neighbouring sea"),
-docs/development/submarine-finding-and-depth.md; the description of Boats can be trapped under ice now says a surfaced boat stops at
-thick ice. A boat rising counts as surfaced, every faction's caravan is stopped but only yours is told, and it is not routed round the
-ice (agent choices). With it, the owner's answer to places-pocket-rest, "Only those on a list we read and confirm"
-(docs/development/places-that-sleep.md, "Pocket maps that rest by themselves"): four kinds read and listed, the rest read and left off
-with the reason; MetalHell is left off on judgement (an agent choice). With it, the owner's answers rtg-dose-cabin ("Seats and cabin
-alike"), study-giver-place ("At the bottom of each type") and friendly-fire-no-radio ("Hold fire when no radio is installed"; the
-description of Air defences sometimes fire at friends by mistake now says so); vlf-aerial-footprint ("Make the towers a real
-footprint") waits on the paid pictures and card vlf-footprint-request. Dispatches keep their share of mistakes without the radio (an
-agent choice).
+Two settings are new: Introduce new merchants, in Other factions, on by default; and Crossing others' land is slower, in Territory, on
+by default. The owner's cards of 16 Dec 2026, after their colony had met none of our merchants a day after they came
+(docs/development/trade-stock.md, "Introductions"): the letter, the first visit and asking by radio (Signals and Society 0.503.0),
+every industrial outlander faction (replacing card ts-other-mods' answer), and a switch that starts on. The letter's wait (a day in a
+new colony, an hour after a load) and its four nearest towns are agent defaults. With Signals and Society 0.503.0. With it, the owner's
+answers of 16 Dec 2026 to the submarine cards sub-surfaced-over-ice ("Refuse to sail onto thick ice surfaced") and sub-inland-floor ("A
+coast map takes its deepest neighbouring sea"), docs/development/submarine-finding-and-depth.md; the description of Boats can be
+trapped under ice now says a surfaced boat stops at thick ice. A boat rising counts as surfaced, every faction's caravan is stopped but
+only yours is told, and it is not routed round the ice (agent choices). With it, the owner's answer to places-pocket-rest, "Only those
+on a list we read and confirm" (docs/development/places-that-sleep.md, "Pocket maps that rest by themselves"): four kinds read and
+listed, the rest read and left off with the reason; MetalHell is left off on judgement (an agent choice). With it, the owner's answers
+rtg-dose-cabin ("Seats and cabin alike"), study-giver-place ("At the bottom of each type") and friendly-fire-no-radio ("Hold fire when
+no radio is installed"; the description of Air defences sometimes fire at friends by mistake now says so); vlf-aerial-footprint ("Make
+the towers a real footprint") waits on the paid pictures and card vlf-footprint-request. Dispatches keep their share of mistakes
+without the radio (an agent choice). With it, the owner's answers territory-land-cause ("Work out who would hold each home's tile
+without it") and passage-treaty ("Build it now"; docs/development/territories.md, "Passage", PA1 to PA12): the fifth slower and the 2
+hours at a border, client states' land free, only your travellers paying, and aircraft and booked passage left out are agent defaults;
+whether a toll comes on top waits on card passage-toll.
 
 ### Added
 
@@ -29,6 +32,10 @@ agent choice).
   dealer's shop. The first caravan of each from a faction that sends it, and the first trade ship of each, is that merchant. Your
   storyteller still decides when caravans and ships come and who sends them. Turn it off with Introduce new merchants, in the Framework's
   settings, Other factions.
+- **Crossing another faction's land takes longer without a passage treaty**: your caravans, vehicle convoys and boats on their land or
+  coastal water go a fifth slower and wait 2 hours at the border each time they enter. Your own land, your client states' land and
+  nobody's land cost nothing. The caravan's pane says so, arrival times count it, and the setting **Crossing others' land is slower**
+  (Territory, on) turns it off.
 
 ### Changed
 
@@ -49,6 +56,8 @@ agent choice).
   sitting down to study.
 - **Without D'thorga Signals and Society, friendly air defences never fire at your aircraft by mistake**: nobody can call them on guard,
   so there is no mistake to make. The setting's description says so.
+- **A home of yours can stand on another faction's land**: the land beneath your homes and outposts is read as whoever would hold it
+  without you, so "a home of yours on their land" can now be a reason for them to attack.
 
 ### For modders
 

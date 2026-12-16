@@ -202,16 +202,18 @@ public class KnownGround : WorldComponent
 }
 
 /// <summary>
-/// A caravan's step costs more where it cannot find its way (way-finding). A postfix on the one place the game works a caravan's step out with
-/// the caravan in hand; its arrival estimates call it too. Vehicle Framework's own convoys are patched in its tie-in.
+/// A caravan's step costs more where it cannot find its way (way-finding), and on another's land without passage (<see cref="Crossing"/>). A postfix
+/// on the one place the game works a caravan's step out with the caravan in hand; its arrival estimates call it too. Vehicle Framework's own
+/// convoys are patched in its tie-in.
 /// </summary>
 [HarmonyPatch(typeof(Caravan_PathFollower), nameof(Caravan_PathFollower.CostToMove), typeof(Caravan), typeof(PlanetTile), typeof(PlanetTile), typeof(int?))]
 internal static class WayFindingCaravanStep
 {
     static void Postfix(Caravan caravan, PlanetTile start, PlanetTile end, int? ticksAbs, ref int __result)
     {
-        if (!WayFinding.On || caravan == null) return;
-        __result = WayFinding.Ticks(__result, caravan, caravan.Faction, start, end, ticksAbs);
+        if (caravan == null) return;
+        if (WayFinding.On) __result = WayFinding.Ticks(__result, caravan, caravan.Faction, start, end, ticksAbs);
+        __result = Crossing.Ticks(__result, caravan.Faction, start, end);
     }
 }
 
@@ -250,10 +252,12 @@ internal static class WayFindingEstimatedStep
 {
     static void Postfix(PlanetTile start, PlanetTile end, int? ticksAbs, bool perceivedStatic, ref int __result)
     {
-        if (WayFindingArrivalEstimate.estimating is not { } caravan || perceivedStatic || __result <= 0 || !WayFinding.On) return;
+        if (WayFindingArrivalEstimate.estimating is not { } caravan || perceivedStatic || __result <= 0) return;
         // The loss alone, as an estimate is no step: the seen-in-play note stays with the step itself (WayFinding.Ticks).
-        double loss = WayFinding.LossShare(caravan, caravan.Faction, start, end, ticksAbs ?? GenTicks.TicksAbs);
+        double loss = WayFinding.On ? WayFinding.LossShare(caravan, caravan.Faction, start, end, ticksAbs ?? GenTicks.TicksAbs) : 0;
         if (loss > 0) __result = WayRule.Ticks(__result, loss);
+        // And the crossing of another's land, as the step itself takes it.
+        __result = Crossing.Ticks(__result, caravan.Faction, start, end);
     }
 }
 
@@ -272,13 +276,14 @@ internal static class WayFindingCaravanEntered
     }
 }
 
-/// <summary>A moving caravan's pane says when it is losing pace for not knowing its way (way-finding).</summary>
+/// <summary>A moving caravan's pane says when it is losing pace for not knowing its way (way-finding), or for crossing another's land (<see cref="Crossing"/>).</summary>
 [HarmonyPatch(typeof(Caravan), nameof(Caravan.GetInspectString))]
 internal static class WayFindingCaravanInspect
 {
     static void Postfix(Caravan __instance, ref string __result)
     {
-        if (!WayFinding.On || __instance.pather is not { Moving: true } pather) return;
+        if (__instance.pather is not { Moving: true } pather) return;
         if (WayFinding.InspectLine(__instance, pather.nextTile) is { } line) __result = __result.NullOrEmpty() ? line : __result + "\n" + line;
+        if (Crossing.InspectLine(__instance, pather.nextTile) is { } crossing) __result = __result.NullOrEmpty() ? crossing : __result + "\n" + crossing;
     }
 }

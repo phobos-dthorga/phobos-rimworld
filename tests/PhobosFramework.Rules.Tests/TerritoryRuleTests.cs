@@ -324,6 +324,62 @@ public class TerritoryRuleTests
         Assert.Equal(1, map.SeedAt(5)!.Value.Owner);
     }
 
+    // ---- Whose land a holder's own land would be without it (the fault-read of 16 Dec 2026, D2) ----
+
+    [Fact]
+    public void AHomeOnAnothersLandReadsAsTheirsBeneath()
+    {
+        // A town of faction 2 at 30 reaching 8; a home of the colony (1) at 34, inside that reach. The home holds its own tile in the land as worked
+        // out; without it, faction 2 would.
+        TerritorySeed[] seeds = { Seed(30, 2, 8f, age: 1), Seed(34, 1, 4f, age: 9) };
+        TerritoryMap land = TerritoryRule.Spread(Line(80), seeds, F);
+        Assert.Equal(1, land.HolderAt(34));
+        TerritoryBeneath beneath = TerritoryRule.Beneath(Line(80), seeds, land, 1, F);
+        Assert.True(beneath.Covers(34));
+        Assert.Equal(0, beneath.SeedAt(34));
+        Assert.Equal(2, land.Seeds[beneath.SeedAt(34)].Holder);
+    }
+
+    [Fact]
+    public void AHomeInTheWildHasNobodyBeneath()
+    {
+        TerritorySeed[] seeds = { Seed(10, 2, 4f, age: 1), Seed(60, 1, 4f, age: 9) };
+        TerritoryMap land = TerritoryRule.Spread(Line(80), seeds, F);
+        TerritoryBeneath beneath = TerritoryRule.Beneath(Line(80), seeds, land, 1, F);
+        Assert.True(beneath.Covers(60));
+        Assert.Equal(TerritoryMap.Nobody, beneath.SeedAt(60));
+    }
+
+    [Fact]
+    public void BeneathCoversOnlyTheHoldersOwnLand()
+    {
+        TerritorySeed[] seeds = { Seed(30, 2, 8f, age: 1), Seed(34, 1, 4f, age: 9) };
+        TerritoryMap land = TerritoryRule.Spread(Line(80), seeds, F);
+        TerritoryBeneath beneath = TerritoryRule.Beneath(Line(80), seeds, land, 1, F);
+        Assert.False(beneath.Covers(30));
+        Assert.All(beneath.Under.Keys, node => Assert.Equal(1, land.HolderAt(node)));
+    }
+
+    [Fact]
+    public void AHolderWithNoLandOfItsOwnHasNothingBeneath()
+    {
+        // Faction 1 holds a town of faction 2's until the peace, and nothing of its own: nothing is worked out again.
+        TerritorySeed[] seeds = { Seed(30, holder: 1, reach: 4f, owner: 2) };
+        TerritoryMap land = TerritoryRule.Spread(Line(80), seeds, F);
+        Assert.Same(TerritoryBeneath.None, TerritoryRule.Beneath(Line(80), seeds, land, 1, F));
+    }
+
+    [Fact]
+    public void ATownTheHolderTookStaysInBeneath()
+    {
+        // The colony (1) holds faction 2's town at 30 until the peace; a home of its own at 34. Beneath the home is the taken town's land.
+        TerritorySeed[] seeds = { Seed(30, holder: 1, reach: 8f, age: 1, owner: 2), Seed(34, 1, 4f, age: 9) };
+        TerritoryMap land = TerritoryRule.Spread(Line(80), seeds, F);
+        TerritoryBeneath beneath = TerritoryRule.Beneath(Line(80), seeds, land, 1, F);
+        Assert.Equal(0, beneath.SeedAt(34));
+        Assert.Equal(2, land.Seeds[beneath.SeedAt(34)].Owner);
+    }
+
     [Fact]
     public void TheSameWorldAlwaysGivesTheSameLand()
     {

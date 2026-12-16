@@ -183,7 +183,10 @@ public static class Program
         /// The land now (Territory.Seeds): every town with a kind, held by its holder, and the colony's homes and outposts at a home's reach. The seed
         /// index of each town, or -1 for one that holds no land.
         /// </summary>
-        public TerritoryMap Land(int[] holders, TerritoryFigures f, int[] seedOfTown)
+        public TerritoryMap Land(int[] holders, TerritoryFigures f, int[] seedOfTown) => TerritoryRule.Spread(Graph, Seeds(holders, f, seedOfTown), f);
+
+        /// <summary>The seeds of <see cref="Land"/>, in its order.</summary>
+        public List<TerritorySeed> Seeds(int[] holders, TerritoryFigures f, int[] seedOfTown)
         {
             var seeds = new List<TerritorySeed>();
             for (int i = 0; i < Towns.Count; i++)
@@ -195,7 +198,7 @@ public static class Program
                 seeds.Add(new TerritorySeed(town.Tile, holders[i], town.Owner, town.Id, TerritoryRule.Reach(town.Size, town.People, town.Usual, f)));
             }
             foreach (Town home in Homes) seeds.Add(new TerritorySeed(home.Tile, home.Owner, home.Owner, home.Id, f.homeReach));
-            return TerritoryRule.Spread(Graph, seeds, f);
+            return seeds;
         }
     }
 
@@ -343,8 +346,34 @@ public static class Program
         List<Town> towns = world.Towns;
         var holders = towns.Select(static t => t.Owner).ToArray();
         var seedOfTown = new int[towns.Count];
-        TerritoryMap land = world.Land(holders, territory, seedOfTown);
+        List<TerritorySeed> seeds = world.Seeds(holders, territory, seedOfTown);
+        // What the game's worker thread does each working-out, timed here (the fault-read of 16 Dec 2026, D2): the spread, the facing, and the spread
+        // again without the colony's own homes. Each run twice and the second kept, so the first's start-up is not counted.
+        TerritoryMap land = TerritoryRule.Spread(world.Graph, seeds, territory);
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        land = TerritoryRule.Spread(world.Graph, seeds, territory);
+        double spreadMs = clock.Elapsed.TotalMilliseconds;
         TerritoryFacing facing = TerritoryRule.Facing(world.Graph, land, wars.frontWildSteps);
+        clock.Restart();
+        facing = TerritoryRule.Facing(world.Graph, land, wars.frontWildSteps);
+        double facingMs = clock.Elapsed.TotalMilliseconds;
+        int colony = world.Factions.Values.FirstOrDefault(static each => each.Player)?.Id ?? TerritoryMap.Nobody;
+        TerritoryBeneath beneath = colony >= 0 ? TerritoryRule.Beneath(world.Graph, seeds, land, colony, territory) : TerritoryBeneath.None;
+        clock.Restart();
+        if (colony >= 0) beneath = TerritoryRule.Beneath(world.Graph, seeds, land, colony, territory);
+        double beneathMs = clock.Elapsed.TotalMilliseconds;
+        var homesOn = new JsonArray();
+        foreach (Town home in world.Homes)
+        {
+            int under = beneath.SeedAt(home.Tile);
+            string on = under < 0 ? "" : world.Factions.TryGetValue(land.Seeds[under].Holder == colony ? land.Seeds[under].Owner : land.Seeds[under].Holder, out Faction? whose) ? whose.Name : "";
+            homesOn.Add((JsonNode)new JsonObject { ["home"] = home.Id, ["on"] = on });
+        }
+        answer["beneath"] = new JsonObject
+        {
+            ["spreadMs"] = Math.Round(spreadMs, 1), ["facingMs"] = Math.Round(facingMs, 1), ["beneathMs"] = Math.Round(beneathMs, 1),
+            ["colonyTiles"] = beneath.Under.Count, ["homes"] = homesOn,
+        };
         bool May(int faction) => world.Factions[faction] is { Humanlike: true, PermanentEnemy: false };
         var near = new Dictionary<(int, int), (HashSet<int> A, HashSet<int> B)>();
         for (int i = 0; i < towns.Count; i++)

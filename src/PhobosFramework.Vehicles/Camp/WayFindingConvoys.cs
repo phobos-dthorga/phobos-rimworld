@@ -29,22 +29,24 @@ internal static class WayFindingConvoyStep
 
     static void Postfix(object __0, in TicksPerMoveData data, ref int __result)
     {
-        if (!WayFinding.On || __result <= 0) return;
+        if (__result <= 0) return;
         VehicleCaravan? caravan = __0 is List<VehiclePawn> { Count: > 0 } vehicles ? vehicles[0].GetVehicleCaravan() : null;
         Faction? faction = caravan != null ? caravan.Faction : __0 is List<VehicleDef> ? Faction.OfPlayer : null;
-        __result = WayFinding.Ticks(__result, caravan, faction, data.tile, data.nextTile, data.ticksAbs);
+        if (WayFinding.On) __result = WayFinding.Ticks(__result, caravan, faction, data.tile, data.nextTile, data.ticksAbs);
+        // Crossing another's land without passage (the passage treaty): a convoy or a boat on their land or coastal water, as a caravan on foot.
+        __result = Crossing.Ticks(__result, faction, data.tile, data.nextTile);
     }
 }
 
-/// <summary>A convoy's pane says while it is losing pace in the dark (way-finding). Vehicle Framework's convoy has a pane of its own, so the caravan's patch does not reach it.</summary>
+/// <summary>A convoy's pane says while it is losing pace in the dark (way-finding), or crossing another's land (<see cref="Crossing"/>). Vehicle Framework's convoy has a pane of its own, so the caravan's patch does not reach it.</summary>
 [HarmonyPatch(typeof(VehicleCaravan), nameof(VehicleCaravan.GetInspectString))]
 internal static class WayFindingConvoyInspect
 {
     static void Postfix(VehicleCaravan __instance, ref string __result)
     {
-        if (!WayFinding.On || __instance.vehiclePather is not { Moving: true } pather) return;
-        if (WayFinding.InspectLine(__instance, pather.NextTile) is not { } line) return;
-        __result = __result.NullOrEmpty() ? line : __result + "\n" + line;
+        if (__instance.vehiclePather is not { Moving: true } pather) return;
+        if (WayFinding.InspectLine(__instance, pather.NextTile) is { } line) __result = __result.NullOrEmpty() ? line : __result + "\n" + line;
+        if (Crossing.InspectLine(__instance, pather.NextTile) is { } crossing) __result = __result.NullOrEmpty() ? crossing : __result + "\n" + crossing;
     }
 }
 

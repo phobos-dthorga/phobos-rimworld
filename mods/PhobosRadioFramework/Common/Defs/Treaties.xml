@@ -27,16 +27,15 @@
     <order>20</order>
   </Phobos.Framework.WorldMap.PhobosTreatyKindDef>
 
-  <!-- Passage waits for its own step on the territories (the owner's card S5, 15 Dec 2026): shown greyed until then. Its words since the fault-read of 16 Dec 2026 (E7): factions do hold land now, but crossing it is not yet weighed. -->
+  <!-- Passage, built on the territories (the owner's card passage-treaty, 16 Dec 2026, "Build it now"; docs/development/territories.md, PA1 to PA12): without
+       it, the colony's caravans, convoys and boats cross the faction's land and coastal water more slowly, and wait at its border; with it, neither. -->
   <Phobos.Framework.WorldMap.PhobosTreatyKindDef>
     <defName>PhobosTreaty_Passage</defName>
     <label>passage treaty</label>
-    <description>Free passage for each other's caravans and ships through each other's land.</description>
+    <description>Your caravans, vehicle convoys and boats cross their land and coastal water at full pace, with no wait at their border. Without it, crossing their land is slower.</description>
     <binds><li>passage</li></binds>
     <goodwillLine>25</goodwillLine>
     <trustLine>20</trustLine>
-    <proposable>false</proposable>
-    <waitsFor>Crossing a faction's land costs your caravans and ships nothing yet, so there is nothing for this treaty to grant.</waitsFor>
     <iconPath>UI/Commands/FormCaravan</iconPath>
     <order>30</order>
   </Phobos.Framework.WorldMap.PhobosTreatyKindDef>
@@ -55,8 +54,9 @@
   <Phobos.Framework.WorldMap.PhobosTreatyKindDef>
     <defName>PhobosTreaty_Alliance</defName>
     <label>alliance</label>
-    <description>No war between you, prices 5% better with their traders, and their enemies take note of it.</description>
-    <binds><li>noWar</li><li>trade</li><li>defence</li><li>alliance</li></binds>
+    <description>No war between you, prices 5% better with their traders, free passage over their land, and their enemies take note of it.</description>
+    <!-- Passage too, since passage is built (the owner's card S7, 15 Dec 2026: "an alliance also binds trade, and passage once built"). -->
+    <binds><li>noWar</li><li>trade</li><li>passage</li><li>defence</li><li>alliance</li></binds>
     <goodwillLine>75</goodwillLine>
     <trustLine>60</trustLine>
     <terms><li>1</li><li>2</li><li>5</li><li>0</li></terms>

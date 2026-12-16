@@ -1200,6 +1200,8 @@ waits for the owner's go.**
   harmed only by the storyteller's ambushes, by factions already hostile, and our road parties and coasters "threaten nobody" (LR16). The
   owner's answer: territories of ours, shaded on the world map and growing and shrinking as towns are taken and lost, as RimPacts drew them,
   in a slice of their own; passage is built on them. Step 1 builds the other four kinds; passage is shown on the page, greyed, until then.
+  **Built since 16 Dec 2026** (the owner's card passage-treaty, "Build it now"): crossing another faction's land without it is slower and waits at
+  the border, and the treaty and an alliance lift both ([territories, PA1 to PA12](territories.md#passage-16-dec-2026)).
 - **Today every client state fights on the colony's side automatically** [C]: `WarFronts.OnSide` (`WarFronts.cs`, line 52) and
   `ColonyWars.Fell` count every client. WA11 changes that, so a client that does not join stops being a front of the colony's wars.
 - **A new client starts at loyalty 50** [C, `ClientState.loyalty`], so "above half" means a brand-new client stays out of a war until its

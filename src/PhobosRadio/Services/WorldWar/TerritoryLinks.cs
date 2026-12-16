@@ -8,7 +8,8 @@ namespace Phobos.Radio.Services;
 /// <summary>
 /// What Signals and Society tells the Framework's territory, and what it hears back (Radio 0.482.0; docs/development/territories.md, TE3 and TE13), once
 /// at start-up: a town's people now from the living economy, a client state's town sized by its tier, and a faction's land grown or shrunk told in the
-/// gazette and the radio log; and (Radio 0.496.0, TE17) how far across wild land the wars read two towns' land as facing.
+/// gazette and the radio log; and (Radio 0.496.0, TE17) how far across wild land the wars read two towns' land as facing; and (the passage treaty,
+/// territories.md PA5) that a client state's land is free for the colony to cross.
 /// </summary>
 [StaticConstructorOnStartup]
 public static class TerritoryLinks
@@ -26,6 +27,8 @@ public static class TerritoryLinks
         // TE17 (Radio 0.496.0): the land works out which towns face which, across as much wild land as the wars' figures say.
         Territory.FacingSteps = static () => WarTensions.F.frontWildSteps;
         Territory.Changed += Told;
+        // PA5: the colony's caravans cross its own client states' land as their own, with no treaty.
+        Crossing.AddFreeLand(static faction => ClientStates.Enabled && GameComponent_PhobosClients.Current?.Of(faction) != null);
     }
 
     static TownSize? SizeOf(Settlement town)
