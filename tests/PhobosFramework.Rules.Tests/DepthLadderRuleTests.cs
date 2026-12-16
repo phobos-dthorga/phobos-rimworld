@@ -23,6 +23,12 @@ public class DepthLadderRuleTests
     public void LandHasNoDepth() => Assert.Equal(0, DepthLadderRule.FloorFromElevation(150));
 
     [Fact]
+    public void ACoastTakesItsDeepestNeighbouringSea() => Assert.Equal(120, DepthLadderRule.CoastFloor(new[] { 12.0, 120.0, 40.0 }, 30));
+
+    [Fact]
+    public void InlandWithNoSeaBesideItTakesTheLakeFigure() => Assert.Equal(30, DepthLadderRule.CoastFloor(System.Array.Empty<double>(), 30));
+
+    [Fact]
     public void ADamagedHullHasAShorterLadder() => Assert.Equal(200, DepthLadderRule.HullLimit(400, 0.5));
 
     [Fact]

@@ -111,3 +111,19 @@ public static class SubmersibleCaravanNotATarget
         if (__instance is VehicleCaravan caravan && Submersibles.CaravanHidden(caravan)) __result = Enumerable.Empty<IncidentTargetTagDef>();
     }
 }
+
+/// <summary>
+/// A caravan with a boat on the surface stops at the edge of sea ice thicker than the boat can break, and the player is told why (the owner's answer
+/// to sub-surfaced-over-ice). Vehicle Framework plans a route by the Def, and a diving hull's Def lets it into the pack, dived or not; its pather has
+/// no check of ours to add to. A postfix on its own start of a step, which way-finding already reads: one look at the next tile's biome for each step,
+/// nothing per tick. It runs before way-finding's postfix, so a step refused here is not logged as taken.
+/// </summary>
+[HarmonyPatch(typeof(VehicleCaravan_PathFollower), "SetupMoveIntoNextTile")]
+public static class SubmersibleStopsAtIce
+{
+    [HarmonyPriority(Priority.High)]
+    public static void Postfix(VehicleCaravan_PathFollower __instance, VehicleCaravan ___caravan)
+    {
+        if (___caravan != null && __instance.Moving) Submersibles.StopAtIce(___caravan, __instance);
+    }
+}

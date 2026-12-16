@@ -72,7 +72,8 @@ internal static class WayFindingConvoyLog
         if (!WayFinding.On || CaravanOf(__instance) is not { } caravan || caravan.Faction != Faction.OfPlayer) return;
         // The ground it has just entered is known from now (G14), as a caravan on foot's is.
         KnownGround.Entered(caravan, caravan.Tile);
-        if (!__instance.NextTile.Valid) return;
+        // A step stopped before it began (a boat at the edge of thick ice, SubmersibleStopsAtIce) is no step to log.
+        if (!__instance.Moving || !__instance.NextTile.Valid) return;
         game.Check();
         int now = Find.TickManager.TicksGame;
         if (loggedAt.TryGetValue(caravan.ID, out int last) && now - last < LogGapTicks && now >= last) return;

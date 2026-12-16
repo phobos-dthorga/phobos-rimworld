@@ -80,20 +80,20 @@ public static class SeaFloor
     /// <summary>The floor of deep water on a tile that is not sea itself, with no sea beside it either: a lake (authored: 30 m).</summary>
     public const float InlandDeepMetres = 30f;
 
-    /// <summary>The floor under a world tile: a sea tile's depth, or for a tile of land, the shallowest sea beside it (a coast), or an inland
-    /// lake's figure.</summary>
+    /// <summary>The floor under a world tile: a sea tile's depth, or for a tile of land, the deepest sea beside it (a coast), or an inland lake's
+    /// figure (<see cref="DepthLadderRule.CoastFloor"/>).</summary>
     public static double AtTile(PlanetTile tile)
     {
         if (!tile.Valid) return InlandDeepMetres;
         Tile here = Find.WorldGrid[tile];
         if (here is SurfaceTile { WaterCovered: true }) return DepthLadderRule.FloorFromElevation(here.elevation);
-        double shallowest = double.PositiveInfinity;
         var near = new List<PlanetTile>();
         Find.WorldGrid.GetTileNeighbors(tile, near);
+        var seas = new List<double>(near.Count);
         foreach (PlanetTile n in near)
         {
-            if (Find.WorldGrid[n] is SurfaceTile { WaterCovered: true } sea) shallowest = System.Math.Min(shallowest, DepthLadderRule.FloorFromElevation(sea.elevation));
+            if (Find.WorldGrid[n] is SurfaceTile { WaterCovered: true } sea) seas.Add(DepthLadderRule.FloorFromElevation(sea.elevation));
         }
-        return double.IsPositiveInfinity(shallowest) ? InlandDeepMetres : shallowest;
+        return DepthLadderRule.CoastFloor(seas, InlandDeepMetres);
     }
 }

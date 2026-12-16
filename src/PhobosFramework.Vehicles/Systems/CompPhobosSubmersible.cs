@@ -886,6 +886,17 @@ public class CompPhobosSubmersible : VehicleComp
         return "PhobosSubmersible_RefuseUnderIce".Translate(Vehicle.LabelShort.Named("VEHICLE"), ice.ToString("0.0").Named("ICE"), Props.iceBreakingMetres.ToString("0.0").Named("BREAKS")).Resolve();
     }
 
+    /// <summary>Why it cannot sail onto this tile on the surface, or null (the owner's answer to sub-surfaced-over-ice): the tile's ice is thicker than
+    /// its hull can break. A boat that is under, or on its way down, passes beneath; one on its way up counts as on the surface, as for the ice
+    /// overhead. Through the setting, as the ice overhead is: with "Boats can be trapped under ice" off there is no ice to stop it.</summary>
+    public string? SurfacedIceRefusal(PlanetTile next)
+    {
+        if (Down || !VehicleSystemsMod.Settings.trappedUnderIce) return null;
+        double ice = SeaFinding.IceThicknessAt(next);
+        if (ice <= 0 || FindingRule.BreaksThrough(ice, Props.iceBreakingMetres)) return null;
+        return "PhobosSubmersible_RefuseIceAhead".Translate(Vehicle.LabelShort.Named("VEHICLE"), ice.ToString("0.0").Named("ICE"), Props.iceBreakingMetres.ToString("0.0").Named("BREAKS")).Resolve();
+    }
+
     /// <summary>Whether the ice holds it under: it could not come up here if it had to.</summary>
     public bool TrappedUnderIce => IceRefusal(0) != null;
 

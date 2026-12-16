@@ -371,7 +371,7 @@ Every HarmonyPatch attribute was read.
 | `VehicleCaravan.GetInspectString` | postfix | `Camp/WayFindingConvoys.cs` |
 | `VehicleCaravan.Launch` | prefix | `Flight/EnemySkies.cs` |
 | `VehicleCaravan.Notify_MemberDied` | prefix | `Service/LostConvoys.cs` |
-| `VehicleCaravan_PathFollower.SetupMoveIntoNextTile` | postfix | `Camp/WayFindingConvoys.cs` |
+| `VehicleCaravan_PathFollower.SetupMoveIntoNextTile` | postfix | `Camp/WayFindingConvoys.cs`, `Service/SubmersiblePatches.cs` |
 | `VehicleCaravan_PathFollower.StartPath` | prefix, postfix | `Remote/RoadOrders.cs` |
 | `VehicleCaravanPathingHelper.EstimatedTicksToArrive` | prefix, postfix, finalizer | `Camp/NightDriving.cs` |
 | `VehicleCaravanTicksPerMoveUtility.GetTicksPerMove` | postfix | `Service/Patches.cs` |

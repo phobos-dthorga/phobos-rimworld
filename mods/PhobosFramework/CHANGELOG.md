@@ -6,11 +6,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [0.736.0] - 2026-12-16 - Draft
 
-One setting is new: Introduce new merchants, in Other factions, on by default. The owner's cards of 16 Dec 2026, after their colony had met
-none of our merchants a day after they came (docs/development/trade-stock.md, "Introductions"): the letter, the first visit and asking by
-radio (Signals and Society 0.503.0), every industrial outlander faction (replacing card ts-other-mods' answer), and a switch that starts on.
-The letter's wait (a day in a new colony, an hour after a load) and its four nearest towns are agent defaults. With Signals and Society
-0.503.0.
+One setting is new: Introduce new merchants, in Other factions, on by default. The owner's cards of 16 Dec 2026, after their colony had
+met none of our merchants a day after they came (docs/development/trade-stock.md, "Introductions"): the letter, the first visit and
+asking by radio (Signals and Society 0.503.0), every industrial outlander faction (replacing card ts-other-mods' answer), and a switch
+that starts on. The letter's wait (a day in a new colony, an hour after a load) and its four nearest towns are agent defaults. With
+Signals and Society 0.503.0. With it, the owner's answers of 16 Dec 2026 to the submarine cards sub-surfaced-over-ice ("Refuse to sail
+onto thick ice surfaced") and sub-inland-floor ("A coast map takes its deepest neighbouring sea"),
+docs/development/submarine-finding-and-depth.md; the description of Boats can be trapped under ice now says a surfaced boat stops at
+thick ice. A boat rising counts as surfaced, every faction's caravan is stopped but only yours is told, and it is not routed round the
+ice (agent choices).
 
 ### Added
 
@@ -25,6 +29,11 @@ The letter's wait (a day in a new colony, an hour after a load) and its four nea
 - **Radio dealers and parts traders now come from every industrial outlander faction**, another mod's included, not only the game's
   own: any faction that sends the game's outlander caravans, at Industrial or above. Their towns may keep a radio dealer's shop too.
   Medieval, classical, tribal and pirate factions still send none.
+- **A submarine on the surface stops at the edge of thick sea ice**: on the world map, a caravan with a boat that is not dived will not
+  sail onto ice thicker than her hull can break. It stops at the edge and says why; dive and order it on to pass beneath. With "Boats
+  can be trapped under ice" off, it sails on.
+- **A coast's sea is as deep as its deepest neighbour**: a map beside the sea now dives in the deepest sea tile next to it, not the
+  shallowest, so deep-diving boats can go under off most coasts. Inland, with no sea beside it, nothing changes.
 
 ### For modders
 

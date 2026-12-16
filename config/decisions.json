@@ -2,58 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "sub-surfaced-over-ice",
-      "question": "A surfaced submarine can now be routed across the pack ice too. What should it do on thick sea ice?",
-      "context": "C1 of the fault-read of 16 Dec. Vehicle Framework plans a route by the kind of vehicle, not by whether the boat is dived, so the sea-ice cost that lets a dived hull sail under the pack also lets a surfaced one sail over it.",
-      "options": [
-        {
-          "id": "refuse",
-          "label": "Refuse to sail onto thick ice surfaced",
-          "detail": "A caravan with a surfaced boat will not enter a sea-ice tile whose ice is thicker than the boat can break. One check for each tile it steps onto."
-        },
-        {
-          "id": "dive-or-hold",
-          "label": "Make her dive, or hold her, with a message",
-          "detail": "A surfaced boat that reaches thick ice dives by itself if she can, else stops at the edge and says why."
-        },
-        {
-          "id": "leave",
-          "label": "Leave it as it is",
-          "detail": "A surfaced boat may cross thick ice, as the world map allows today."
-        }
-      ],
-      "lean": "refuse",
-      "why": "It is honest, the choice stays the player's (dive first, then go on), and it costs one check per step.",
-      "from": "docs/development/fault-read-2026-12-16.md",
-      "asked": "2026-12-16"
-    },
-    {
-      "id": "sub-inland-floor",
-      "question": "A map's sea floor is its shallowest neighbouring sea, or 30 m inland, so a hull with a depth ladder can never dive inland and perhaps not off a shallow coast. Change it?",
-      "context": "C8 of the fault-read of 16 Dec. The patrol ladder's first rung under, with its keel clearance, needs 38 m. The rule as it stands is now written in docs/development/submarine-finding-and-depth.md.",
-      "options": [
-        {
-          "id": "deepest-coast",
-          "label": "A coast map takes its deepest neighbouring sea",
-          "detail": "A coast with deep water on any side lets a ladder hull dive; inland stays at 30 m."
-        },
-        {
-          "id": "rungs-reached",
-          "label": "Allow the rungs the water does reach",
-          "detail": "An inland or shallow map gets a floor of its own, and a hull may take every rung that fits under it."
-        },
-        {
-          "id": "keep",
-          "label": "Keep the rule as it is",
-          "detail": "Shallow water is too shallow; the record now says so."
-        }
-      ],
-      "lean": "deepest-coast",
-      "why": "For coasts, the deepest sea beside the map is what a boat would really dive into; inland, a 9 by 45 hull in a 30 m lake should not dive, so the rule stays there.",
-      "from": "docs/development/fault-read-2026-12-16.md",
-      "asked": "2026-12-16"
-    },
-    {
       "id": "territory-land-cause",
       "question": "The war cause \"a home of yours on their land\" never happens, because each of the colony's homes always holds its own tile. How should it be decided?",
       "context": "D2 of the fault-read of 16 Dec. Every home is itself a seed of the territory map, and a seed always holds its own tile.",

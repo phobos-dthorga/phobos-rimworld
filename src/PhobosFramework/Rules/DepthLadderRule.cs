@@ -43,6 +43,15 @@ public static class DepthLadderRule
     /// <summary>The floor's depth from a tile's elevation in metres: sea is at 0 or below, so its depth is the elevation's size; land has none.</summary>
     public static double FloorFromElevation(double elevation) => elevation <= 0 ? -elevation : 0;
 
+    /// <summary>The floor under a map on land, from the depths of the sea tiles beside it (the owner's answer to sub-inland-floor, 16 Dec 2026): a
+    /// coast takes the deepest of them, as the sea off it reaches that deep somewhere; with none beside it, an inland lake's figure.</summary>
+    public static double CoastFloor(IEnumerable<double> neighbouringSeaDepths, double inlandDepth)
+    {
+        double deepest = double.NegativeInfinity;
+        foreach (double depth in neighbouringSeaDepths) deepest = Math.Max(deepest, depth);
+        return double.IsNegativeInfinity(deepest) ? inlandDepth : deepest;
+    }
+
     /// <summary>How deep this hull may go now: its test depth times the health of its pressure hull, from 0 to 1. No test depth (0 or less): no limit of its own.</summary>
     public static double HullLimit(double testDepthMetres, double pressureHullHealth) =>
         testDepthMetres <= 0 ? double.PositiveInfinity : testDepthMetres * Math.Clamp(pressureHullHealth, 0, 1);

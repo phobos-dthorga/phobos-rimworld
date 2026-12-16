@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Sea;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -122,6 +123,26 @@ public static class Submersibles
     public static void SetCaravanStayDown(VehicleCaravan caravan, bool on)
     {
         foreach (CompPhobosSubmersible boat in DivingBoats(caravan)) boat.SetStayDown(on);
+    }
+
+    /// <summary>Why this caravan may not take its next step on the surface, or null (the owner's answer to sub-surfaced-over-ice): a boat of it that is
+    /// not under would sail onto ice thicker than its hull can break. Vehicle Framework routes a diving hull across the pack by its Def, not
+    /// knowing whether it is dived. One look at the tile's biome for every step off sea ice, and nothing per tick.</summary>
+    public static string? SurfacedIceRefusal(VehicleCaravan caravan, PlanetTile next)
+    {
+        if (!SeaFinding.IceAt(next)) return null;
+        foreach (VehiclePawn vehicle in caravan.VehiclesListForReading)
+            if (CompOf(vehicle)?.SurfacedIceRefusal(next) is { } refused) return refused;
+        return null;
+    }
+
+    /// <summary>Stops a caravan at the edge of ice it cannot sail onto, and tells the player why, once for the step refused: it waits there until
+    /// they dive and order it on again. Any faction's caravan stops; only the player's is told.</summary>
+    public static void StopAtIce(VehicleCaravan caravan, VehicleCaravan_PathFollower pather)
+    {
+        if (!pather.NextTile.Valid || pather.NextTile == caravan.Tile || SurfacedIceRefusal(caravan, pather.NextTile) is not { } refused) return;
+        pather.StopDead();
+        if (caravan.Faction == Faction.OfPlayer) VehicleNotices.Send(refused, caravan, MessageTypeDefOf.RejectInput, historical: false);
     }
 
     /// <summary>Rest on the bottom or lift off. Presentation only: the action is what the caller says it is.</summary>
