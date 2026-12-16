@@ -245,7 +245,7 @@ found, none lost), his shipped source, and a decompile of Supplemental Framework
 | Mongoose | 9 Dec | His own crash landing (`HeliCrash`), air-to-air targets, a reworked flare trigger (`IncomingShot`). Nothing we name changed | Nothing yet; our crash and relight design ([airmanship](airmanship.md), design only) must read his `CrashLandingExtension` first |
 | Hind, Transport Helicopters | 9 and 8 Dec | Combat Extended overpenetration floors and flare decoys | Nothing needed |
 | Prowler | 2 Dec | `Evasion.ChanceFor` one line; ours patches the Harrier's, not this one | Nothing needed |
-| Supplemental Framework | 9 Dec | One line (a nozzle flame); start-up cost **grew**: 97 to 195 s a launch, 14 to 16 Dec, in `Takeover.Run` (88 s on 7 Dec) | Card vsf-startup-report-dec17 |
+| Supplemental Framework | 9 Dec | One line (a nozzle flame); start-up cost **grew**: 97 to 195 s a launch, 14 to 16 Dec, in `Takeover.Run` (88 s on 7 Dec) | **Report drafted** in the owner's tracker, 17 Dec 2026 (the owner's answer: "Draft the report", kept there until our mods go public, when the owner posts it): one pass over the patched methods in place of one for each of its 133 takeover targets |
 | C-130 and **C-295** | 16 Dec | **A new aircraft, the C-295** (a lighter transport with search-and-rescue flares and a searchlight); the C-130 still has only our cruise figure (NM1 never built) | **Built** on the owner's card c130-c295-systems ("Both, in one slice"): Vehicles 0.160.0 (loadouts), Framework 0.737.0 (the C-295's cruise, the C-130 mod's own flares read), Patches 0.63.0 (parts bills) |
 | VTOL Raids | 26 Nov | Nothing since the last review | Nothing needed |
 
