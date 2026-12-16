@@ -45,7 +45,8 @@ public class PlantSoundTests
     [Fact]
     public void A_machine_at_work_is_heard_and_one_without_power_is_silent()
     {
-        foreach (string plant in ShippedPlants.Sounds.Keys.Where(plant => plant is not (Holder or Kiln or Tanks)))
+        // A tank is silent: it has nothing at work to hear.
+        foreach (string plant in ShippedPlants.Sounds.Keys.Where(plant => plant is not (Holder or Kiln or Tanks) && ShippedPlants.Sounds[plant].Count > 0))
         {
             (PlantRun run, PlantSoundRun sounds) = Heard(plant);
             int loop = ShippedPlants.Sounds[plant].FindIndex(sound => sound.kind == PlantSoundKind.Works);

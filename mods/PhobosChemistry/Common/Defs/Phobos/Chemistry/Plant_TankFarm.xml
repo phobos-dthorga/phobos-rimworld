@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The tank farm's first two tanks (Chemistry 0.10.0; docs/development/tank-farm.md, TF2). Each is one store and a hatch both ways, and holds one good at a
+       time, as the gas holder holds one gas: the first that comes, until it is empty (Framework 0.741.0). Every size is authored, a gameplay figure (the owner's
+       card of 17 Dec 2026, "Bigger from the start"): a real refinery tank holds thousands of tonnes. Leaks, fire and bursting wait for TF4, pipes for TF3. -->
+
+  <!-- 47,000 mol of dodecane is 8,005 kg of rocket kerosene (10,700 L at 0.75 kg/L). The same room holds about 6,970 kg of chemfuel, whose light cut is
+       lighter molecules: room is counted in moles. The heavy cut is known to the store so that a pipe may bring it later (TF3); no flask of it exists, so the
+       hatch neither takes nor gives it. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_FuelTank</defName>
+    <label>fuel tank</label>
+    <description>A tank for one liquid fuel at a time, between the works that make it and whoever burns it.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Kerosene</li>
+        <li>PhobosMatter_Naphtha</li>
+        <li>PhobosMatter_GasOil</li>
+      </substances>
+      <vessels>
+        <li><key>fuel</key><label>tank</label><litres>10700</litres><store>true</store><room>47000</room></li>
+      </vessels>
+      <readings>
+        <li><key>held</key><label>fuel held</label><kind>Kilograms</kind><vessel>fuel</vessel><least>0</least><most>8000</most></li>
+      </readings>
+    </plant>
+    <!-- Places are pixels of the 512 px picture, from its top left: the gauge window as painted_cutaway.py printed it (0.2979, 0.6504, 0.4033, 0.0342). -->
+    <map>
+      <looks>
+        <li><kind>Gauge</kind><vessel>fuel</vessel><box><x>153</x><y>333</y><w>206</w><h>18</h></box></li>
+      </looks>
+    </map>
+    <sounds />
+    <!-- A flask of rocket kerosene is a kilogram; a unit of chemfuel stands for 0.8 kg, split as the kerosene still splits it (authored). -->
+    <hatches>
+      <li>
+        <vessel>fuel</vessel><substance>PhobosMatter_Kerosene</substance><with><li>PhobosMatter_Naphtha</li><li>PhobosMatter_GasOil</li></with><both>true</both><keepOut>25</keepOut>
+        <goods>
+          <li><thing>PhobosRocketKerosene</thing><kilograms>1</kilograms></li>
+          <li>
+            <thing>Chemfuel</thing><kilograms>0.8</kilograms>
+            <mixture>
+              <li><substance>PhobosMatter_Naphtha</substance><share>0.30</share></li>
+              <li><substance>PhobosMatter_Kerosene</substance><share>0.45</share></li>
+              <li><substance>PhobosMatter_GasOil</substance><share>0.25</share></li>
+            </mixture>
+          </li>
+        </goods>
+      </li>
+    </hatches>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+
+  <!-- 250,000 mol of oxygen is 8,000 kg of liquid oxygen (7,011 L at 1.141 kg/L). It boils off 0.2 % a day (authored), against a flask's 1.5 %: a big sphere has
+       little surface for what it holds, and real spheres of this size lose a few tenths of a percent a day [C]. What boils off is vented to the open air, not
+       added to any room's air: a simplification. A store keeps the weather's heat in the plant's sums, so the liquid is held as a liquid by its lagging, not by
+       a cold its sums work out. Liquid nitrogen is known to the store for a pipe later (TF3); no flask of it exists. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_ColdSphere</defName>
+    <label>cold sphere</label>
+    <description>A lagged sphere for liquid oxygen, which loses far less to boiling than its flasks do.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_LiquidOxygen</li>
+        <li>PhobosMatter_LiquidNitrogen</li>
+      </substances>
+      <vessels>
+        <li><key>cold</key><label>sphere</label><litres>7011</litres><store>true</store><room>250000</room><lossPerDay>0.002</lossPerDay></li>
+      </vessels>
+      <readings>
+        <li><key>held</key><label>liquid held</label><kind>Kilograms</kind><vessel>cold</vessel><least>0</least><most>8000</most></li>
+      </readings>
+    </plant>
+    <!-- The gauge window as painted_cutaway.py printed it (0.2998, 0.6465, 0.3848, 0.0312), in pixels of the 512 px picture. -->
+    <map>
+      <looks>
+        <li><kind>Gauge</kind><vessel>cold</vessel><box><x>153</x><y>331</y><w>197</w><h>16</h></box></li>
+      </looks>
+    </map>
+    <sounds />
+    <hatches>
+      <li>
+        <vessel>cold</vessel><substance>PhobosMatter_LiquidOxygen</substance><both>true</both><keepOut>25</keepOut>
+        <goods><li><thing>PhobosLiquidOxygen</thing><kilograms>1</kilograms></li></goods>
+      </li>
+    </hatches>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

@@ -4,6 +4,22 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-17 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.741.0, whose hatches both take and give. The tanks' sizes, costs and the
+sphere's boil-off of 0.2 % a day are agent-authored gameplay figures; the boil-off is near what large real spheres lose.
+
+### Added
+
+- **A fuel tank keeps rocket kerosene or chemfuel in bulk**: 4 by 4, about 8,000 kg of kerosene, one fuel at a time. Haulers bring
+  it in and take it out again by the levels in its window, and leave some about the colony for generators and the silo.
+- **A cold sphere keeps liquid oxygen for weeks**: 4 by 4, about 8,000 kg, losing 0.2 % a day against a flask's 1.5 %.
+- Both show how full they are through the gauge window in their pictures, in the colour of what they hold.
+
+### Save compatibility
+
+- Safe both ways: removing the mod takes the tanks and what is in them.
+
 ## [0.9.1] - 2026-12-16 - Draft
 
 No setting is new or changed. The owner's picks of 16 Dec 2026 on the Companion's Picks page for the refinery's sounds.

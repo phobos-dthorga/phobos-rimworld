@@ -36,6 +36,7 @@ public static class PlantCheck
         foreach (VesselSpec vessel in spec.vessels)
         {
             if (vessel.litres <= 0) problems.Add("the vessel " + vessel.key + " has no size");
+            if (vessel.lossPerDay < 0 || vessel.lossPerDay >= 1 || (vessel.lossPerDay > 0 && !vessel.store)) problems.Add("the vessel " + vessel.key + " loses a share a day that is not one, or is no store");
             foreach (SubstanceAmount held in vessel.holds) CheckSubstance(spec, held.substance, "the vessel " + vessel.key, problems);
         }
         foreach (DeviceSpec device in spec.devices) CheckDevice(spec, device, air, problems);

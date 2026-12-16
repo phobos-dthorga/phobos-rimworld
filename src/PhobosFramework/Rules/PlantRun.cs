@@ -462,6 +462,23 @@ public sealed class PlantRun
         return held * share;
     }
 
+    /// <summary>Every store that loses a share of what it holds by itself loses it for these hours (Framework 0.741.0, <see cref="StoreLossRule"/>). Returns the kilograms lost.</summary>
+    public double Lose(double hours)
+    {
+        double lost = 0;
+        for (int v = 0; v < Spec.vessels.Count; v++)
+        {
+            double share = Spec.vessels[v].store ? StoreLossRule.Share(Spec.vessels[v].lossPerDay, hours) : 0;
+            if (share <= 0) continue;
+            ProcessVessel store = Plant.Vessels[v];
+            for (int i = 0; i < store.Moles.Length; i++)
+            {
+                if (store.Moles[i] > 0) lost += Plant.Substances[i].Kilograms(store.Take(i, store.Moles[i] * share));
+            }
+        }
+        return lost;
+    }
+
     public void Advance(double hours, double airKelvin, bool hasPower)
     {
         if (hours <= 0) return;

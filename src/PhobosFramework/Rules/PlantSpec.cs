@@ -106,6 +106,8 @@ public class VesselSpec
     /// <summary>A tank, hopper or holder: at the outside's heat, nothing reacts, <see cref="room"/> moles at most.</summary>
     public bool store;
     public double room;
+    /// <summary>For a store, the share of what it holds lost each day by itself (Framework 0.741.0): a cold sphere's boil-off, vented to the open air.</summary>
+    public double lossPerDay;
     /// <summary>For a gas store, the bar it reads when full.</summary>
     public double fullBar = 1;
     public double catalystKg;

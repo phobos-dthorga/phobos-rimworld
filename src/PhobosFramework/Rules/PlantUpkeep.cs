@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Phobos.Framework.Rules;
 
@@ -26,6 +27,92 @@ public static class PlantGoodsRule
         int ready = Whole(held, each);
         return ready > 0 && (forced || ready >= load || Whole(room, each) == 0);
     }
+}
+
+/// <summary>
+/// A hatch that both takes and gives (Framework 0.741.0; docs/development/tank-farm.md, TF2): haulers bring its goods in while the store is below the player's
+/// "fill to" level and more of them than the "keep out" count lie about the map, and take them out again while it is above "keep at least" and fewer than that
+/// count are left. The two never both hold at once, so goods are never carried in and straight back out. Game-free.
+/// </summary>
+public static class TwoWayHatchRule
+{
+    /// <summary>
+    /// How many to bring now: whole things that fit under the fill-to level, of those beyond the keep-out count. An order by hand fills to the top and takes all
+    /// that can be had.
+    /// </summary>
+    public static int ToBring(double held, double room, double each, double fillTo, int outside, int keepOut, bool forced)
+    {
+        int spare = forced ? outside : outside - keepOut;
+        if (spare <= 0) return 0;
+        double wanted = forced ? room : Math.Min(room, (held + room) * Math.Clamp(fillTo, 0, 1) - held);
+        return Math.Min(spare, PlantGoodsRule.Whole(wanted, each));
+    }
+
+    /// <summary>
+    /// How many to take out now: whole things above the keep-at-least level, as many as the map is short of its keep-out count. An order by hand takes out what is
+    /// there, whatever the levels.
+    /// </summary>
+    public static int ToGive(double held, double room, double each, double keepAtLeast, int outside, int keepOut, bool forced)
+    {
+        if (forced) return PlantGoodsRule.Whole(held, each);
+        int wanted = keepOut - outside;
+        if (wanted <= 0) return 0;
+        return Math.Min(wanted, PlantGoodsRule.Whole(held - (held + room) * Math.Clamp(keepAtLeast, 0, 1), each));
+    }
+}
+
+/// <summary>
+/// A store that holds one good at a time (Framework 0.741.0, TF2), as the gas holder holds one gas: it takes the first good that comes and is then for that good
+/// until it is empty. A good is the substances it is made of; the store is for the good that covers all it holds, the narrowest where several do, so a tank of
+/// rocket kerosene is not for chemfuel, whose middle cut is kerosene too. Game-free.
+/// </summary>
+public static class OneGoodRule
+{
+    /// <summary>The store is empty: any good may come.</summary>
+    public const int Any = -1;
+    /// <summary>It holds something none of the goods is made of (a heavy cut brought by pipe): none may come or go.</summary>
+    public const int None = -2;
+
+    /// <param name="moles">What the store holds of each substance.</param>
+    /// <param name="goods">The substances each good is made of, by their place in <paramref name="moles"/>.</param>
+    /// <param name="dregs">What is too little to count, moles.</param>
+    public static int For(IReadOnlyList<double> moles, IReadOnlyList<IReadOnlyList<int>> goods, double dregs)
+    {
+        double all = 0;
+        for (int i = 0; i < moles.Count; i++) all += Math.Max(0, moles[i]);
+        if (all <= dregs) return Any;
+        int best = None;
+        for (int g = 0; g < goods.Count; g++)
+        {
+            bool covers = true;
+            for (int i = 0; i < moles.Count && covers; i++) covers = moles[i] <= dregs || Contains(goods[g], i);
+            if (covers && (best == None || goods[g].Count < goods[best].Count)) best = g;
+        }
+        return best;
+    }
+
+    /// <summary>Whether a good may go into the store now, or come out of it.</summary>
+    public static bool Allows(int heldFor, int good) => heldFor == Any || heldFor == good;
+
+    static bool Contains(IReadOnlyList<int> list, int value)
+    {
+        for (int i = 0; i < list.Count; i++)
+        {
+            if (list[i] == value) return true;
+        }
+        return false;
+    }
+}
+
+/// <summary>
+/// What a store loses each day by itself (Framework 0.741.0, TF2): a cold sphere's boil-off, which the heat leaking through its lagging boils away. The share
+/// compounds, so a day in two halves loses what a whole day does. Game-free.
+/// </summary>
+public static class StoreLossRule
+{
+    /// <summary>The share of what it holds a store loses over these hours, at this share a day.</summary>
+    public static double Share(double perDay, double hours) =>
+        perDay <= 0 || hours <= 0 ? 0 : perDay >= 1 ? 1 : 1 - Math.Pow(1 - perDay, hours / 24);
 }
 
 /// <summary>

@@ -77,7 +77,7 @@ public static class PipeNetRule
     }
 
     /// <summary>Less than this in a store is nothing, moles: a litre or so, which the next gas sweeps out with it.</summary>
-    const double Dregs = 0.05;
+    public const double Dregs = 0.05;
 
     public static bool HoldsAnything(ProcessVessel store) => store.AllMoles() > Dregs;
 

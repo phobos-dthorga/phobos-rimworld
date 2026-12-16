@@ -1577,6 +1577,15 @@
       "the valve opened": [{"key": "framework.gas-valve", "variant": "opened"}]
     }},
     "1247": [{"key": "framework.plant-power-lost"}],
+    "2640": {"parts": {
+      "fuel brought in": [{"key": "framework.hatch-both", "variant": "in"}],
+      "fuel given out": [{"key": "framework.hatch-both", "variant": "out"}],
+      "the window": [{"key": "framework.plant-window", "variant": "PhobosChemistry_FuelTank"}]
+    }},
+    "2641": {"parts": {
+      "boil-off": [{"key": "framework.store-loss", "variant": "PhobosChemistry_ColdSphere"}],
+      "the window": [{"key": "framework.plant-window", "variant": "PhobosChemistry_ColdSphere"}]
+    }},
     "1249": [{"key": "hygiene.plant-water"}],
     "1251": [{"key": "farming.soil-tested"}],
     "1252": {"parts": {

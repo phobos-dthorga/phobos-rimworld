@@ -63,6 +63,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
 
     /// <summary>What the player has changed at the hatches from how they were made: a hatch by its vessel, one of its goods by the vessel and the thing.</summary>
     List<string> switched = new();
+    /// <summary>The player's levels for each store with a hatch both ways, by its vessel; one never changed is not kept.</summary>
+    Dictionary<string, HatchLevels> levels = new();
 
     CompPowerTrader? power;
     PlantMapLooks? looks;
@@ -233,6 +235,31 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         if (!switched.Remove(key)) switched.Add(key);
     }
 
+    /// <summary>The levels haulers keep a hatch both ways by: the player's, or as it was made.</summary>
+    public HatchLevels LevelsOf(PlantHatch hatch) => levels.TryGetValue(hatch.vessel, out HatchLevels? kept) ? kept : new HatchLevels { keepOut = hatch.keepOut };
+
+    public void SetFillTo(PlantHatch hatch, float share) => Kept(hatch).fillTo = share;
+    public void SetKeepAtLeast(PlantHatch hatch, float share) => Kept(hatch).keepAtLeast = share;
+    public void SetKeepOut(PlantHatch hatch, int count) => Kept(hatch).keepOut = count;
+
+    HatchLevels Kept(PlantHatch hatch)
+    {
+        if (!levels.TryGetValue(hatch.vessel, out HatchLevels? kept)) levels[hatch.vessel] = kept = LevelsOf(hatch);
+        return kept;
+    }
+
+    /// <summary>Which of a hatch's goods its store holds (<see cref="OneGoodRule"/>): an index, Any while it is empty, or None.</summary>
+    public int HeldFor(PlantHatch hatch)
+    {
+        if (Run is not { } plant) return OneGoodRule.None;
+        var made = new List<IReadOnlyList<int>>();
+        foreach (PlantGood good in hatch.goods) made.Add(hatch.MadeOf(plant, good));
+        return OneGoodRule.For(plant.VesselOf(hatch.vessel).Moles, made, PipeNetRule.Dregs);
+    }
+
+    /// <summary>The hatch both ways, if the plant has one.</summary>
+    public PlantHatch? TwoWay => Hatches.FirstOrDefault(hatch => hatch.both);
+
     // ---- Its time ----
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -287,6 +314,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         if (linkTrouble.Length != links.Count) linkTrouble = new string?[links.Count];
         // A link's pumps are the plant's own, and stop with its power.
         for (int i = 0; i < links.Count; i++) linkTrouble[i] = hasPower ? links[i].Move(plant, parent, hours) : null;
+        // A cold sphere's boil-off needs no power and goes on whatever else the plant does.
+        if (plant.Lose(hours) > 0 && Seen.Wants("framework.store-loss", parent)) Seen.Note("framework.store-loss", parent, null, parent.def.defName);
         plant.WearFactor = WearFactor;
         plant.Advance(hours, SurroundingsKelvin(), hasPower);
         // With the power off it goes on asking for what it last used, so the grid does not see a works that wants nothing, start it, and fail again.
@@ -398,8 +427,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
                 action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosPipe_LetOutConfirm".Translate(HeldText().Named("HELD")), LetGasOut, destructive: true)),
             };
         }
-        // A holder has nothing at work to look into.
-        if (Props.plant!.plant.devices.Count > 0) yield return new Command_Action
+        // A holder has nothing at work to look into; a tank has its readings and its hatch's levels.
+        if (Props.plant!.plant.devices.Count > 0 || Props.plant.plant.readings.Count > 0 || TwoWay != null) yield return new Command_Action
         {
             defaultLabel = "PhobosPlant_Button".Translate(),
             defaultDesc = "PhobosPlant_ButtonDesc".Translate(),
@@ -418,6 +447,21 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         return "PhobosPipe_HolderHolds".Translate(kilograms.ToString(kilograms < 10 ? "0.0" : "0").Named("KG"), gas.label.Named("GAS"), ((float)PlantReading.Full(store)).ToStringPercent().Named("FULL")).Resolve();
     }
 
+    /// <summary>What a tank with a hatch both ways holds, or what it would take while it is empty.</summary>
+    string TankText(PlantHatch hatch)
+    {
+        int heldFor = HeldFor(hatch);
+        if (heldFor == OneGoodRule.None) return "PhobosPlant_TankOther".Translate().Resolve();
+        if (heldFor == OneGoodRule.Any)
+        {
+            List<string> takes = hatch.goods.Where(good => Uses(hatch, good)).Select(good => good.thing!.label).ToList();
+            return takes.Count == 0 ? "PhobosPlant_TankEmptyNothing".Translate().Resolve() : "PhobosPlant_TankEmpty".Translate(takes.ToCommaListOr().Named("GOODS")).Resolve();
+        }
+        PlantGood held = hatch.goods[heldFor];
+        (double kilograms, double room) = PlantHands.Stock(this, hatch);
+        return "PhobosPlant_TankHolds".Translate(kilograms.ToString("N0").Named("KG"), held.thing!.label.Named("GOOD"), ((float)(kilograms / Math.Max(1e-6, kilograms + room))).ToStringPercent().Named("FULL")).Resolve();
+    }
+
     /// <summary>Each reading that is not as it should be, and whether somebody must light it.</summary>
     public override string CompInspectStringExtra()
     {
@@ -431,6 +475,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
             }
         }
         if (plant.WantsLighting()) text.AppendLine("PhobosPlant_WantsLighting".Translate().Resolve());
+        if (TwoWay is { } tank) text.AppendLine(TankText(tank));
         if (Mending.InspectLine() is { } mending) text.AppendLine(mending);
         if (Tending.InspectLine() is { } tending) text.AppendLine(tending);
         foreach (string? trouble in linkTrouble)
@@ -461,7 +506,12 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         Scribe_Values.Look(ref lookedTick, "PhobosPlant_looked", -1);
         Scribe_Values.Look(ref demandKilowatts, "PhobosPlant_demand");
         Scribe_Collections.Look(ref switched, "PhobosPlant_switched", LookMode.Value);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) switched ??= new List<string>();
+        Scribe_Collections.Look(ref levels, "PhobosPlant_levels", LookMode.Value, LookMode.Deep);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            switched ??= new List<string>();
+            levels ??= new Dictionary<string, HatchLevels>();
+        }
         Mending.ExposeData();
         Tending.ExposeData();
         List<string>? log = Scribe.mode == LoadSaveMode.Saving ? Log.Write() : null;

@@ -36,6 +36,19 @@
   <PhobosPlant_HatchFilledTip>Haulers bring more whenever it is getting low.</PhobosPlant_HatchFilledTip>
   <PhobosPlant_HatchEmptied>Keep emptied</PhobosPlant_HatchEmptied>
   <PhobosPlant_HatchEmptiedTip>Haulers take out what is ready. A full bin stops the machine.</PhobosPlant_HatchEmptiedTip>
+  <!-- A hatch both ways: a tank between the works and whoever uses its goods (Framework 0.741.0). -->
+  <PhobosPlant_HatchKept>Keep by levels</PhobosPlant_HatchKept>
+  <PhobosPlant_HatchKeptTip>Haulers bring goods in and take them out again by the levels below. With this off, they leave it alone.</PhobosPlant_HatchKeptTip>
+  <PhobosPlant_FillTo>Fill to</PhobosPlant_FillTo>
+  <PhobosPlant_FillToTip>Haulers bring goods in until the tank is this full.</PhobosPlant_FillToTip>
+  <PhobosPlant_KeepAtLeast>Keep at least</PhobosPlant_KeepAtLeast>
+  <PhobosPlant_KeepAtLeastTip>Haulers never take the tank below this. An order by hand still can.</PhobosPlant_KeepAtLeastTip>
+  <PhobosPlant_KeepOut>Leave out</PhobosPlant_KeepOut>
+  <PhobosPlant_KeepOutTip>How many of the goods haulers leave about the colony for whoever uses them. They bring in only what is beyond this, and take more out when fewer are left.</PhobosPlant_KeepOutTip>
+  <PhobosPlant_TankHolds>Holds {KG} kg of {GOOD}, {FULL} full</PhobosPlant_TankHolds>
+  <PhobosPlant_TankEmpty>Empty. It takes the first that comes of {GOODS}.</PhobosPlant_TankEmpty>
+  <PhobosPlant_TankEmptyNothing>Empty, and nothing is to be brought to it.</PhobosPlant_TankEmptyNothing>
+  <PhobosPlant_TankOther>Holds something its hatch cannot give out.</PhobosPlant_TankOther>
   <PhobosPlant_GoodTip>{GOOD}, {WEIGHT} kg each. Haulers bring it here while this is lit.</PhobosPlant_GoodTip>
   <PhobosPlant_Mend>Mend</PhobosPlant_Mend>
   <PhobosPlant_MendLeave>Leave it</PhobosPlant_MendLeave>

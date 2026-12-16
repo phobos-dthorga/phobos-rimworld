@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -25,9 +26,96 @@ public static class PlantHands
         }
     }
 
-    /// <summary>What a hatch's store holds of its goods and has room for, of its first goods (Framework 0.669.0: a mixture counts all its substances).</summary>
-    public static (double held, double room) Stock(CompPhobosPlant comp, PlantHatch hatch) =>
-        comp.Run!.Stock(comp.Run.Spec.Vessel(hatch.vessel), hatch.Substances(comp.Run), hatch.Shares(hatch.goods.Count > 0 ? hatch.goods[0] : null));
+    /// <summary>
+    /// What a hatch's store holds of its goods and has room for, of its first goods (Framework 0.669.0: a mixture counts all its substances). A hatch both ways
+    /// counts the good its store holds, or the first it may take while it is empty.
+    /// </summary>
+    public static (double held, double room) Stock(CompPhobosPlant comp, PlantHatch hatch)
+    {
+        if (!hatch.both) return comp.Run!.Stock(comp.Run.Spec.Vessel(hatch.vessel), hatch.Substances(comp.Run), hatch.Shares(hatch.goods.Count > 0 ? hatch.goods[0] : null));
+        int heldFor = comp.HeldFor(hatch);
+        PlantGood? good = heldFor >= 0 ? hatch.goods[heldFor] : hatch.goods.FirstOrDefault(each => comp.Uses(hatch, each)) ?? hatch.goods.FirstOrDefault();
+        return good == null ? (0, 0) : StockOf(comp, hatch, good);
+    }
+
+    /// <summary>What a store holds of one good and has room for.</summary>
+    public static (double held, double room) StockOf(CompPhobosPlant comp, PlantHatch hatch, PlantGood good)
+    {
+        PlantRun run = comp.Run!;
+        List<int> made = hatch.MadeOf(run, good);
+        List<double>? shares = good.mixture.Count == 0 ? null : good.mixture.Select(part => (double)part.share).ToList();
+        return run.Stock(run.Spec.Vessel(hatch.vessel), made, shares);
+    }
+
+    /// <summary>How many of a thing lie about the map for the colony to use: spawned, and not forbidden.</summary>
+    public static int Outside(Map map, ThingDef def)
+    {
+        int count = 0;
+        List<Thing> things = map.listerThings.ThingsOfDef(def);
+        for (int i = 0; i < things.Count; i++)
+        {
+            if (!things[i].IsForbidden(Faction.OfPlayer)) count += things[i].stackCount;
+        }
+        return count;
+    }
+
+    /// <summary>
+    /// The good a hatch both ways is for now: what its store holds, or, while it is empty, what somebody is already bringing, so two haulers never bring two goods
+    /// into one store at once.
+    /// </summary>
+    static int HeldForNow(CompPhobosPlant comp, PlantHatch hatch, Pawn except)
+    {
+        int heldFor = comp.HeldFor(hatch);
+        if (heldFor != OneGoodRule.Any) return heldFor;
+        List<Pawn> pawns = comp.parent.Map.mapPawns.SpawnedPawnsInFaction(comp.parent.Faction);
+        for (int i = 0; i < pawns.Count; i++)
+        {
+            Job? job = pawns[i] == except ? null : pawns[i].CurJob;
+            if (job == null || job.def != PlantJobDefOf.PhobosFramework_FeedPlant || job.targetB.Thing != comp.parent) continue;
+            ThingDef? kind = pawns[i].carryTracker?.CarriedThing?.def ?? job.targetA.Thing?.def;
+            int coming = hatch.goods.FindIndex(good => good.thing == kind);
+            if (coming >= 0) return coming;
+        }
+        return OneGoodRule.Any;
+    }
+
+    /// <summary>The job that brings goods to a hatch both ways, by the player's levels, or null.</summary>
+    static Job? BringBoth(Pawn pawn, CompPhobosPlant comp, PlantHatch hatch, bool forced, ref string? lacking)
+    {
+        int heldFor = HeldForNow(comp, hatch, pawn);
+        HatchLevels levels = comp.LevelsOf(hatch);
+        for (int g = 0; g < hatch.goods.Count; g++)
+        {
+            PlantGood good = hatch.goods[g];
+            if (!comp.Uses(hatch, good) || !OneGoodRule.Allows(heldFor, g)) continue;
+            (double held, double room) = StockOf(comp, hatch, good);
+            (double coming, int fetching) = Coming(comp, hatch, pawn);
+            int count = TwoWayHatchRule.ToBring(held + coming, room - coming, good.Kilograms, levels.fillTo, Outside(pawn.Map, good.thing!) - fetching, levels.keepOut, forced);
+            if (count <= 0) continue;
+            Thing? found = GenClosest.ClosestThingReachable(pawn.Position, pawn.Map, ThingRequest.ForDef(good.thing), PathEndMode.ClosestTouch, TraverseParms.For(pawn), 9999f,
+                x => !x.IsForbidden(pawn) && pawn.CanReserve(x));
+            if (found == null)
+            {
+                lacking ??= good.thing!.label;
+                continue;
+            }
+            Job job = JobMaker.MakeJob(PlantJobDefOf.PhobosFramework_FeedPlant, found, comp.parent);
+            job.count = Mathf.Min(count, found.stackCount, pawn.carryTracker.MaxStackSpaceEver(found.def));
+            if (job.count > 0) return job;
+        }
+        return null;
+    }
+
+    /// <summary>How many a hatch both ways should give out now, of the good its store holds; 0 for none.</summary>
+    public static int ToGive(CompPhobosPlant comp, PlantHatch hatch, bool forced)
+    {
+        int heldFor = comp.HeldFor(hatch);
+        if (heldFor < 0 || !comp.parent.Spawned) return 0;
+        PlantGood good = hatch.goods[heldFor];
+        (double held, double room) = StockOf(comp, hatch, good);
+        HatchLevels levels = comp.LevelsOf(hatch);
+        return TwoWayHatchRule.ToGive(held, room, good.Kilograms, levels.keepAtLeast, Outside(comp.parent.Map, good.thing!), levels.keepOut, forced);
+    }
 
     // ---- In ----
 
@@ -38,8 +126,13 @@ public static class PlantHands
         foreach (PlantHatch hatch in comp.Hatches)
         {
             if (hatch.gives || (!forced && !comp.Keeps(hatch))) continue;
+            if (hatch.both)
+            {
+                if (BringBoth(pawn, comp, hatch, forced, ref lacking) is { } both) return both;
+                continue;
+            }
             (double held, double room) = Stock(comp, hatch);
-            double coming = Coming(comp, hatch, pawn);
+            double coming = Coming(comp, hatch, pawn).kilograms;
             foreach (PlantGood good in hatch.goods)
             {
                 if (!comp.Uses(hatch, good) || !PlantGoodsRule.WorthBringing(held + coming, room - coming, good.Kilograms, hatch.askBelow, forced)) continue;
@@ -60,10 +153,11 @@ public static class PlantHands
         return null;
     }
 
-    /// <summary>The kilograms others are already bringing to a hatch.</summary>
-    static double Coming(CompPhobosPlant comp, PlantHatch hatch, Pawn except)
+    /// <summary>The kilograms others are already bringing to a hatch, and how many of its goods they have still to pick up.</summary>
+    static (double kilograms, int fetching) Coming(CompPhobosPlant comp, PlantHatch hatch, Pawn except)
     {
         double coming = 0;
+        int fetching = 0;
         List<Pawn> pawns = comp.parent.Map.mapPawns.SpawnedPawnsInFaction(comp.parent.Faction);
         for (int i = 0; i < pawns.Count; i++)
         {
@@ -71,9 +165,11 @@ public static class PlantHands
             if (job == null || job.def != PlantJobDefOf.PhobosFramework_FeedPlant || job.targetB.Thing != comp.parent) continue;
             Thing? load = pawns[i].carryTracker?.CarriedThing;
             ThingDef? kind = load?.def ?? job.targetA.Thing?.def;
-            if (hatch.goods.Find(good => good.thing == kind) is { } found) coming += found.Kilograms * (load?.stackCount ?? job.count);
+            if (hatch.goods.Find(good => good.thing == kind) is not { } found) continue;
+            coming += found.Kilograms * (load?.stackCount ?? job.count);
+            if (load == null) fetching += job.count;
         }
-        return coming;
+        return (coming, fetching);
     }
 
     /// <summary>Puts the carried goods into the plant, as many as there is room for, and drops the rest. Returns how many went in.</summary>
@@ -85,7 +181,9 @@ public static class PlantHands
             foreach (PlantHatch hatch in comp.Hatches)
             {
                 if (hatch.gives || hatch.goods.Find(good => good.thing == carried.def) is not { } kind) continue;
-                moved = Math.Min(carried.stackCount, PlantGoodsRule.Whole(Stock(comp, hatch).room, kind.Kilograms));
+                // A store both ways that came to hold another good meanwhile takes none of this one.
+                if (hatch.both && !OneGoodRule.Allows(comp.HeldFor(hatch), hatch.goods.IndexOf(kind))) break;
+                moved = Math.Min(carried.stackCount, PlantGoodsRule.Whole((hatch.both ? StockOf(comp, hatch, kind) : Stock(comp, hatch)).room, kind.Kilograms));
                 if (moved <= 0) break;
                 Thing used = carried.SplitOff(moved);
                 if (!used.Destroyed) used.Destroy();
@@ -93,6 +191,7 @@ public static class PlantHands
                 else foreach (PlantGoodPart part in kind.mixture) run.Put(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(part.substance), moved * kind.Kilograms * part.share);
                 PlantSounds.Play(hatch.sound ?? kind.thing!.soundDrop, comp.parent);
                 if (Seen.Wants("framework.plant-fed", comp.parent)) Seen.Note("framework.plant-fed", comp.parent, moved + " " + kind.thing!.label, comp.parent.def.defName);
+                if (hatch.both && Seen.Wants("framework.hatch-both", comp.parent, "in")) Seen.Note("framework.hatch-both", comp.parent, moved + " " + kind.thing!.label, "in");
                 break;
             }
         }
@@ -107,6 +206,11 @@ public static class PlantHands
     {
         foreach (PlantHatch hatch in comp.Hatches)
         {
+            if (hatch.both)
+            {
+                if ((forced || comp.Keeps(hatch)) && ToGive(comp, hatch, forced) > 0) return hatch;
+                continue;
+            }
             if (!hatch.gives || (!forced && !comp.Keeps(hatch))) continue;
             (double held, double room) = Stock(comp, hatch);
             if (PlantGoodsRule.WorthEmptying(held, room, hatch.goods[0].Kilograms, hatch.load, forced)) return hatch;
@@ -114,15 +218,20 @@ public static class PlantHands
         return null;
     }
 
-    /// <summary>Takes one load out and sets it down by the pawn, who then carries it to a store if there is one.</summary>
-    public static void TakeOut(Pawn pawn, CompPhobosPlant comp)
+    /// <summary>
+    /// Takes one load out and sets it down by the pawn, who then carries it to a store if there is one. A hatch both ways gives what its levels allow, or, by an
+    /// order by hand, a stack of what it holds.
+    /// </summary>
+    public static void TakeOut(Pawn pawn, CompPhobosPlant comp, bool forced)
     {
         if (ToEmpty(comp, forced: true) is not { } hatch || comp.Run is not { } run) return;
-        PlantGood good = hatch.goods[0];
-        int count = Math.Min(PlantGoodsRule.Whole(Stock(comp, hatch).held, good.Kilograms), good.thing!.stackLimit);
-        run.Shovel(run.Spec.Vessel(hatch.vessel), hatch.Substances(run), count * good.Kilograms);
+        PlantGood good = hatch.both ? hatch.goods[comp.HeldFor(hatch)] : hatch.goods[0];
+        int count = Math.Min(hatch.both ? ToGive(comp, hatch, forced) : PlantGoodsRule.Whole(Stock(comp, hatch).held, good.Kilograms), good.thing!.stackLimit);
+        if (count <= 0) return;
+        run.Shovel(run.Spec.Vessel(hatch.vessel), hatch.both ? hatch.MadeOf(run, good) : hatch.Substances(run), count * good.Kilograms);
         PlantSounds.Play(hatch.sound ?? good.thing.soundDrop, comp.parent);
         if (Seen.Wants("framework.plant-emptied", comp.parent)) Seen.Note("framework.plant-emptied", comp.parent, count + " " + good.thing.label, comp.parent.def.defName);
+        if (hatch.both && Seen.Wants("framework.hatch-both", comp.parent, "out")) Seen.Note("framework.hatch-both", comp.parent, count + " " + good.thing.label, "out");
         Thing made = ThingMaker.MakeThing(good.thing);
         made.stackCount = count;
         if (!GenPlace.TryPlaceThing(made, pawn.Position, pawn.Map, ThingPlaceMode.Near, out Thing placed) || placed == null) return;

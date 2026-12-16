@@ -38,7 +38,7 @@ public class ShippedPlantTests
     [Fact]
     public void Every_plant_has_nothing_wrong_with_it()
     {
-        Assert.Equal(10, ShippedPlants.Plants.Count);
+        Assert.Equal(12, ShippedPlants.Plants.Count);
         Assert.All(ShippedPlants.Plants, plant => Assert.Empty(PlantCheck.Problems(plant.Value, Substance, Reaction).Select(problem => plant.Key + ": " + problem)));
     }
 

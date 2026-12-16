@@ -117,7 +117,7 @@ public class JobDriver_PhobosEmptyPlant : JobDriver_PhobosAtPlant
 {
     protected override int Ticks => 180;
     protected override bool Wanted(CompPhobosPlant comp) => PlantHands.ToEmpty(comp, forced: true) != null;
-    protected override void Do(CompPhobosPlant comp) => PlantHands.TakeOut(pawn, comp);
+    protected override void Do(CompPhobosPlant comp) => PlantHands.TakeOut(pawn, comp, job.playerForced);
 }
 
 public class JobDriver_PhobosLightPlant : JobDriver_PhobosAtPlant

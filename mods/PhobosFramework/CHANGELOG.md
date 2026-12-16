@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.741.0] - 2026-12-17 - Draft
+
+No setting is new or changed. With D'thorga Chemistry 0.10.0 (the fuel tank and the cold sphere, the tank farm's TF2). The steps of
+the new levels are agent-authored.
+
+### Added
+
+- **Tanks between the works and whoever uses their goods**: a hatch can now both take goods in and give them out. Its window sets
+  how full haulers fill it, how much they always leave in it, and how many they leave about the colony; they bring in only what is
+  beyond that count and take more out when fewer are left, so nothing is carried in and straight back out.
+- **A tank holds one good at a time**, the first that comes, as the gas holder holds one gas: a tank of rocket kerosene takes no
+  chemfuel until it is empty.
+- **A store can lose a little each day by itself**, as a cold sphere's liquid oxygen boils off.
+- For modders: a plant hatch takes both (and keepOut, the count it leaves out); a store vessel takes lossPerDay, a share a day. A
+  plant with readings or a hatch both ways now has its window button, as a working machine has.
+
+### Save compatibility
+
+- Safe both ways: the levels are saved on the tank and are forgotten if the mod is removed.
+
 ## [0.740.0] - 2026-12-17 - Draft
 
 No setting is new or changed. With D'thorga Vehicles 0.162.0 (the garbage truck's compactor on hydraulics, the owner's word of 17 Dec

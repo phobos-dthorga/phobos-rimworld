@@ -18,7 +18,7 @@ namespace Phobos.Framework.Plants;
 public sealed class Window_PhobosPlant : KitPanel
 {
     const float TitleHeight = KitText.TitleHeight, Gap = 10f, SideWidth = 330f, ControlHeight = 26f, ControlLabelWidth = 120f, OptionWidth = 92f, LeastGraph = 112f, ReadingHeight = 42f, PartHeight = 30f, HatchHeight = 58f, MendWidth = 62f;
-    const float TagHeight = 20f;
+    const float TagHeight = 20f, LevelHeight = 26f, LevelLabelWidth = 110f;
     const int HistoryHours = CompPhobosPlant.HistoryHours;
 
     static readonly Color Ground = new(0.11f, 0.12f, 0.13f), TagGround = new(0.04f, 0.05f, 0.06f, 0.82f), TagEdge = new(1f, 1f, 1f, 0.22f), Faint = KitColours.Quiet;
@@ -273,7 +273,7 @@ public sealed class Window_PhobosPlant : KitPanel
     {
         int vessel = run.Spec.Vessel(hatch.vessel);
         (double held, double room) = PlantHands.Stock(comp, hatch);
-        var row = new Rect(0f, y, width, HatchHeight - 4f);
+        var row = new Rect(0f, y, width, HatchHeight + (hatch.both ? 3 * LevelHeight : 0f) - 4f);
         Widgets.DrawHighlightIfMouseover(row);
         string amount = "PhobosPlant_HatchAmount".Translate(held.ToString("F0").Named("HELD"), (held + room).ToString("F0").Named("MOST")).Resolve();
         float amountWidth;
@@ -288,8 +288,9 @@ public sealed class Window_PhobosPlant : KitPanel
         // What is brought, where there is a choice, and whether haulers see to it at all.
         int buttons = 1 + (hatch.gives || hatch.goods.Count < 2 ? 0 : hatch.goods.Count);
         float each = Mathf.Min(OptionWidth, (width - 14f) / buttons - 4f), x = 8f;
-        if (KitRows.Switch(new Rect(x, row.y + 30f, each, 20f), (hatch.gives ? "PhobosPlant_HatchEmptied" : "PhobosPlant_HatchFilled").Translate(), comp.Keeps(hatch),
-                (hatch.gives ? "PhobosPlant_HatchEmptiedTip" : "PhobosPlant_HatchFilledTip").Translate())) comp.SwitchKeeping(hatch);
+        string keeps = (hatch.both ? "PhobosPlant_HatchKept".Translate() : hatch.gives ? "PhobosPlant_HatchEmptied".Translate() : "PhobosPlant_HatchFilled".Translate()).Resolve();
+        string keepsTip = (hatch.both ? "PhobosPlant_HatchKeptTip".Translate() : hatch.gives ? "PhobosPlant_HatchEmptiedTip".Translate() : "PhobosPlant_HatchFilledTip".Translate()).Resolve();
+        if (KitRows.Switch(new Rect(x, row.y + 30f, each, 20f), keeps, comp.Keeps(hatch), keepsTip)) comp.SwitchKeeping(hatch);
         if (buttons > 1)
         {
             foreach (PlantGood good in hatch.goods)
@@ -304,6 +305,33 @@ public sealed class Window_PhobosPlant : KitPanel
             }
         }
         y += HatchHeight;
+        if (hatch.both) DrawLevels(ref y, width, hatch);
+    }
+
+    /// <summary>A hatch both ways: how full haulers fill its store, how much they leave in it, and how many of its goods they leave about the map.</summary>
+    void DrawLevels(ref float y, float width, PlantHatch hatch)
+    {
+        HatchLevels levels = comp.LevelsOf(hatch);
+        float top = y - 4f;
+        LevelRow(top, width, "PhobosPlant_FillTo".Translate(), "PhobosPlant_FillToTip".Translate(), HatchLevels.FillSteps.Length, i => HatchLevels.FillSteps[i].ToStringPercent(),
+            i => Mathf.Approximately(levels.fillTo, HatchLevels.FillSteps[i]), i => comp.SetFillTo(hatch, HatchLevels.FillSteps[i]));
+        LevelRow(top + LevelHeight, width, "PhobosPlant_KeepAtLeast".Translate(), "PhobosPlant_KeepAtLeastTip".Translate(), HatchLevels.KeepSteps.Length,
+            i => HatchLevels.KeepSteps[i].ToStringPercent(), i => Mathf.Approximately(levels.keepAtLeast, HatchLevels.KeepSteps[i]), i => comp.SetKeepAtLeast(hatch, HatchLevels.KeepSteps[i]));
+        LevelRow(top + 2 * LevelHeight, width, "PhobosPlant_KeepOut".Translate(), "PhobosPlant_KeepOutTip".Translate(), HatchLevels.OutSteps.Length,
+            i => HatchLevels.OutSteps[i].ToString(), i => levels.keepOut == HatchLevels.OutSteps[i], i => comp.SetKeepOut(hatch, HatchLevels.OutSteps[i]));
+        y += 3 * LevelHeight;
+    }
+
+    static void LevelRow(float y, float width, string label, string tip, int steps, Func<int, string> words, Func<int, bool> chosen, Action<int> choose)
+    {
+        var name = new Rect(8f, y, LevelLabelWidth, 22f);
+        using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(name, label.Truncate(LevelLabelWidth));
+        TooltipHandler.TipRegion(name, tip);
+        float x = name.xMax, each = (width - x - 6f) / steps - 4f;
+        for (int i = 0; i < steps; i++, x += each + 4f)
+        {
+            if (KitRows.Toggle(new Rect(x, y, each, 22f), words(i), chosen(i), tip)) choose(i);
+        }
     }
 
     // ---- The parts, and their mending ----

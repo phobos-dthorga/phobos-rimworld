@@ -44,6 +44,13 @@ public class PlantHatch
     public List<PlantGood> goods = new();
     /// <summary>Goods come out here.</summary>
     public bool gives;
+    /// <summary>
+    /// Goods go in and come out here (Framework 0.741.0; docs/development/tank-farm.md, TF2): a tank between the works that fill it and whoever uses its goods.
+    /// Its store holds one of its goods at a time (<see cref="OneGoodRule"/>), and haulers keep it by the player's levels (<see cref="TwoWayHatchRule"/>).
+    /// </summary>
+    public bool both;
+    /// <summary>For a hatch both ways, how many of its goods haulers leave about the map for whoever uses them, until the player says otherwise.</summary>
+    public int keepOut = 25;
     /// <summary>An inlet is filled once it is down to this share.</summary>
     public float askBelow = 0.6f;
     /// <summary>An outlet is emptied once this many are ready, or it is full.</summary>
@@ -59,6 +66,8 @@ public class PlantHatch
         if (!plant.substances.Contains(substance)) yield return who + " is for " + substance + ", which the plant has not";
         if (goods.Count == 0 || goods.Any(good => good.thing == null)) yield return who + " names no goods, or goods that are not there";
         if (gives && goods.Count != 1) yield return who + " gives more than one kind of thing";
+        if (gives && both) yield return who + " gives and is both ways: a hatch both ways gives already";
+        if (both && keepOut < 0) yield return who + " keeps fewer than none out";
         if (goods.Any(good => good.thing != null && good.Kilograms <= 0)) yield return who + " has goods that weigh nothing";
         foreach (string other in with.Where(other => !plant.substances.Contains(other))) yield return who + " counts " + other + ", which the plant has not";
         foreach (PlantGood good in goods.Where(good => good.mixture.Count > 0))
@@ -77,6 +86,15 @@ public class PlantHatch
         return all;
     }
 
+    /// <summary>What one good is made of, by its place in the plant's substances: its mixture's, or the hatch's own substance.</summary>
+    public List<int> MadeOf(PlantRun run, PlantGood good)
+    {
+        if (good.mixture.Count == 0) return new List<int> { run.SubstanceOf(substance) };
+        var made = new List<int>();
+        foreach (PlantGoodPart part in good.mixture) made.Add(run.SubstanceOf(part.substance));
+        return made;
+    }
+
     /// <summary>The shares by mass of one good over <see cref="Substances"/>, or null where it is all the hatch's substance.</summary>
     public List<double>? Shares(PlantGood? good)
     {
@@ -84,6 +102,30 @@ public class PlantHatch
         var shares = new List<double>();
         foreach (string name in new[] { substance }.Concat(with)) shares.Add(good.mixture.Where(part => part.substance == name).Sum(part => (double)part.share));
         return shares;
+    }
+}
+
+/// <summary>
+/// The player's levels for a hatch both ways (Framework 0.741.0, TF2; <see cref="TwoWayHatchRule"/>), kept by its store. The steps are the buttons the window
+/// offers; every one is authored.
+/// </summary>
+public sealed class HatchLevels : IExposable
+{
+    public static readonly float[] FillSteps = { 0.25f, 0.5f, 0.75f, 1f }, KeepSteps = { 0f, 0.1f, 0.25f, 0.5f };
+    public static readonly int[] OutSteps = { 0, 25, 75, 150 };
+
+    /// <summary>Haulers bring goods in while the store is below this share of full.</summary>
+    public float fillTo = 1f;
+    /// <summary>They take goods out only while it holds more than this share.</summary>
+    public float keepAtLeast;
+    /// <summary>How many of its goods they leave about the map.</summary>
+    public int keepOut;
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref fillTo, "PhobosHatch_fillTo", 1f);
+        Scribe_Values.Look(ref keepAtLeast, "PhobosHatch_keepAtLeast");
+        Scribe_Values.Look(ref keepOut, "PhobosHatch_keepOut");
     }
 }
 

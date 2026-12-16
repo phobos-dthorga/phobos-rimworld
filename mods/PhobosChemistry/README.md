@@ -7,11 +7,11 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.9.1, built 16 December 2026 for House D'thorga.
+Version 0.10.0, built 17 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Needs D'thorga Framework** (0.670.0 or later), loaded before it. **RimWorld 1.7 only.**
+- **Needs D'thorga Framework** (0.741.0 or later), loaded before it. **RimWorld 1.7 only.**
 - **The lime kiln stands alone and needs no electricity.** The other four are one chain: none of them is worth building by itself.
 - **The kiln's carbon dioxide is the urea works' feed**, and only its blower draws it off, which does need electricity. A works
   with no working kiln makes no urea.
@@ -29,14 +29,19 @@ Version 0.9.1, built 16 December 2026 for House D'thorga.
   own.
 - **With D'thorga Signals and Society, the launch silo needs propellant**: 40 kg of rocket kerosene and 100 kg of liquid oxygen a launch,
   from the kerosene still and the cryogenic air plant. Without this mod the rocket needs none.
-- **Liquid oxygen boils away**, 1.5 % a day in its flasks: make it near the time it is needed. In the silo's tank it keeps.
+- **Liquid oxygen boils away**, 1.5 % a day in its flasks: make it near the time it is needed. In the silo's tank it keeps, and in a
+  **cold sphere** it loses 0.2 % a day.
+- **A fuel tank or cold sphere pulls its goods off the floor as soon as it is built**, leaving 25 about the colony. Set **Leave out**
+  in its window before building one beside generators you refuel by hand; switch **Keep by levels** off to leave it alone.
+- **A tank holds one good at a time**: a fuel tank of rocket kerosene takes no chemfuel until it is empty. **Tanks do not leak or burn
+  yet**, and nothing pipes into them yet.
 - **The crude column needs Rimefeller**, and is not there without it. It takes crude from Rimefeller's oil pipeline and gives chemfuel
   back to it; **Rimefeller's own refinery is untouched**, and both can work on one pipeline.
 - **The column's gas is flared when no gas pipe takes it**, and the column goes on working.
 - **The column's firing goes up to double**, for twice the crude and power, **and to triple once its taller column upgrade is fitted**.
   **Half saves power but makes little kerosene.**
 - **Safe to add to a running colony.**
-- **Removing it** takes its machines, pipes and holders and all that is in them. Quicklime and urea stay, as they are D'thorga
+- **Removing it** takes its machines, pipes, holders and tanks and all that is in them. Quicklime and urea stay, as they are D'thorga
   Framework's. Every mod's steps are in [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
 
 ## What it adds
@@ -55,6 +60,8 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Gas valve** | Parts a pipe in two, by a lever somebody goes and turns | 1 | 15 steel, 1 component | Nitrogen fixing |
 | **Kerosene still** | Chemfuel to rocket kerosene, about 21 kg a day; the rest back as chemfuel | 3 by 2 | 160 steel, 3 components | Rocket propellants |
 | **Cryogenic air plant** | Air to liquid oxygen, about 31 kg a day; its nitrogen to its pipe | 3 by 3 | 280 steel, 8 components | Rocket propellants |
+| **Fuel tank** | Keeps about 8,000 kg of rocket kerosene, or about 7,000 kg of chemfuel; haulers fill it and take it out by its levels | 4 by 4 | 400 steel, 2 components | Rocket propellants |
+| **Cold sphere** | Keeps about 8,000 kg of liquid oxygen, losing 0.2 % a day | 4 by 4 | 450 steel, 4 components | Rocket propellants |
 | **Crude column** (with Rimefeller) | Rimefeller's crude to chemfuel, rocket kerosene, asphalt and bottled gas | 6 by 4 | 450 steel, 10 components | Crude distillation |
 
 | Upgrade | For | What it is worth | Research |

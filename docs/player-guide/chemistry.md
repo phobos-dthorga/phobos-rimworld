@@ -92,6 +92,24 @@ flowchart LR
   and one air plant fill them in about three days.
 - **The flasks of oxygen boil away**, 1.5 % a day, so a stack of 100 loses one or two a day. In the silo's tank it keeps.
 
+### Keeping fuel in bulk
+
+Two tanks, also under rocket propellants, keep the flasks off the stockpile floor. Neither takes power.
+
+| Tank | Keeps | Size | Costs |
+| --- | --- | --- | --- |
+| **Fuel tank** | About 8,000 kg of rocket kerosene, or about 7,000 kg of chemfuel | 4 by 4 | 400 steel, 2 components |
+| **Cold sphere** | About 8,000 kg of liquid oxygen, losing 0.2 % a day | 4 by 4 | 450 steel, 4 components |
+
+- **A tank holds one thing at a time**, the first that comes, until it is empty: a fuel tank of kerosene takes no chemfuel.
+- **Haulers keep it by three levels in its window.** **Fill to**: they bring goods in until it is this full. **Keep at least**: they never
+  take it below this. **Leave out**: how many they leave about the colony for generators, refuelling and the silo; they bring in only
+  what is beyond it, and take more out of the tank when fewer are left.
+- **It starts at fill to the top, keep nothing and leave out 25**, so a new tank pulls its goods off the floor at once. Switch **Keep by
+  levels** off to have haulers leave it alone.
+- **The gauge in its picture** shows how full it is, in the colour of what it holds.
+- **Tanks do not leak or burn yet**, and no pipe fills them yet.
+
 ### The crude column (with Rimefeller)
 
 **Research crude distillation** (after rocket propellants and Rimefeller's chemfuel refining). The column stands on Rimefeller's oil

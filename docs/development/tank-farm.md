@@ -1,8 +1,9 @@
 # The tank farm: bulk storage for D'thorga Chemistry's fuels, cold liquids, asphalt and dry goods (16 Dec 2026)
 
 **Status (17 Dec 2026):** the pictures (TF1) are done: the owner picked try 1 of each on the Picks page, and they ship in
-D'thorga Chemistry at 512 px, cut by `scripts/art/painted_cutaway.py` with each gauge window clear. No building uses them yet: TF2
-is next. The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)).
+D'thorga Chemistry at 512 px, cut by `scripts/art/painted_cutaway.py` with each gauge window clear. **TF2 is built** (Framework
+0.741.0, Chemistry 0.10.0): the fuel tank and the cold sphere, with the hatch both ways ([below](#tf2-as-built)). TF3 to TF6 wait.
+The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)).
 
 Each gauge window, as the cut printed it (left, top, width, height, in shares of the picture from its top left), for the view in XML:
 
@@ -120,11 +121,35 @@ asphalt tank's heater is the only steady sum; leaks are worked out only while a 
 | # | Slice | Needs first |
 | --- | --- | --- |
 | TF1 | **The four pictures**, paid, two tries each (US$2.50 cap). **Done** 17 Dec 2026 | The owner's run in Companion |
-| TF2 | **The fuel tank and the cold sphere**, with the hatch both ways | TF1 |
+| TF2 | **The fuel tank and the cold sphere**, with the hatch both ways. **Built** 17 Dec 2026 | TF1 |
 | TF3 | **The liquid pipe**, and pipes into the tanks from the kerosene still, the column and the air plant | TF2 |
 | TF4 | **Leaks, fire and bursting** | TF2 |
 | TF5 | **The heated asphalt tank and the bulk silo**, the silo feeding the lime kiln by hauler | TF1 |
 | TF6 | **Rimefeller's chemfuel network** joined to the fuel tank | TF2 |
+
+## TF2 as built
+
+Every figure here is the agent's [A], for the owner to revise, unless marked.
+
+- **The hatch both ways** [code, Framework 0.741.0]: a `PlantHatch` with `both`. Haulers bring its goods in while the store is below
+  **Fill to** (25, 50, 75 or 100 %; 100 % to start) and more of the good lie about the colony than **Leave out** (0, 25, 75 or 150; 25
+  to start, the hatch's `keepOut`); they take goods out while it holds more than **Keep at least** (0, 10, 25 or 50 %; 0 to start) and
+  fewer than Leave out lie about. The two never hold at once, so nothing is carried in and straight back out (`TwoWayHatchRule`,
+  tested over every level). An order by hand ignores the levels. **Keep by levels** off leaves it alone. The levels are per store and
+  saved on the building.
+- **One good at a time** [code]: a store is for the good that covers all it holds, the narrowest where several do (`OneGoodRule`), so a
+  tank of rocket kerosene is not for chemfuel, whose middle cut is kerosene too. While it is empty, a good already on its way claims it,
+  so two haulers never bring two goods at once. A store holding something none of its goods is made of (the heavy cut, once pipes bring
+  it) neither takes nor gives by hand.
+- **"Lie about the colony"** counts every stack of the good on the map that is not forbidden, in stockpiles or on the floor [code].
+- **Fuel tank**: 47,000 mol, which is 8,005 kg of rocket kerosene (dodecane) or about 6,970 kg of chemfuel, since room is counted in
+  moles and chemfuel's light cut is lighter molecules [code]. 400 steel, 2 components, 600 hit points, 12,000 work, construction 6.
+- **Cold sphere**: 250,000 mol, 7,999.5 kg of liquid oxygen, boiling off 0.2 % a day (a store's `lossPerDay`, compounding, vented to the
+  open air and not to any room: a simplification). 450 steel, 4 components, 500 hit points, 14,000 work, construction 7.
+- **Neither takes power**, and neither is heard: they have nothing at work. Each has one reading, what it holds, and its window.
+- **Not yet**: the heavy cut and liquid nitrogen are known to the stores for TF3's pipes, but no flask of either exists, so no hatch
+  takes them. Leaks, fire and bursting are TF4: a tank today burns as any steel building does, and loses nothing when it is destroyed.
+- **Test rows** 2640 and 2641 in `docs/development/in-game-test-pass.md`.
 
 ## A next game
 
