@@ -985,7 +985,7 @@
   </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
 
   <!-- Medium land vehicles: a light vehicle's 12 V electrics with a diesel engine (pickups, light trucks). -->
-  <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutLandLight">
+  <Phobos.VehicleSystems.PhobosVehicleLoadoutDef Name="PhobosVehicleLoadoutLandMedium" ParentName="PhobosVehicleLoadoutLandLight">
     <defName>PhobosVehicleLoadout_LandMedium</defName>
     <label>medium land vehicle</label>
     <selector>

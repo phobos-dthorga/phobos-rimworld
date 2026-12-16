@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **119 tie-in folders across ten mods** (recounted 17 Dec 2026: Vehicles 35, Patches 32, Factory Additions 16, Framework 12,
-  Medical 7, Farming 2, Chemistry 2, Signals and Society 11, Water Tap 1, Weather 1; 158 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **120 tie-in folders across ten mods** (recounted 17 Dec 2026: Vehicles 36, Patches 32, Factory Additions 16, Framework 12,
+  Medical 7, Farming 2, Chemistry 2, Signals and Society 11, Water Tap 1, Weather 1; 159 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -70,6 +70,7 @@ All XML; the code is in the Framework.
 | EA-6B Prowler (`potemkinvillager.ea6bprowler`) | Aircraft loadout and its ICAP upgrades (0.99.0) | `Mods/EA6BProwler` |
 | Close Air Support (`potemkinvillager.CloseAirSupport`) | Loadouts for the A-10 and Su-25, which start as their early versions, and their service-life fittings | `Mods/CloseAirSupport` |
 | UH-60 Black Hawk (`z3nt3.uh60blackhawk`), C-17 Globemaster III (`z3nt3.c17globemaster`), C-130 Hercules and C-295 (`potemkinvillager.c130hercules`, 0.160.0) | Aircraft loadouts | `Mods/UH60Blackhawk`, `Mods/C17Globemaster`, `Mods/C130Hercules` |
+| Vanilla Vehicles Expanded + Progression: Waste (`ferny.progressionwaste`, 0.162.0) | The garbage truck's loadout: hydraulics for its compactor, whose button waits on them | `Mods/ProgressionWaste` |
 | Transport Helicopters: Chinook & Caracal (`potemkinvillager.transporthelicopters`) | Loadouts for both: real turboshafts, rotor drive, avionics, our vehicle hook; our dispensers come with its own Self-Protection Suite node (0.137.0) | `Mods/TransportHelicopters` |
 | GTek L-ATV (`killerbot.jltv`), MaxxPro (`killerbot.navistarmaxxpro`) | Loadouts; the MaxxPro's M2HB and Mk 19 as extra gun ring mounts (Vehicles 0.125.0) | `Mods/GTekLATV`, `Mods/GTekMaxxPro` |
 | Frontline Workshop (`serinairo.frontlineworkshop`), BMP-1 (`turbo.rimworld.bmp1ifv`) | Loadouts; with Combat Extended too, Frontline's six standalone guns as extra gun ring mounts (Vehicles 0.125.0) | `Mods/FrontlineWorkshop`, `Mods/FrontlineWorkshopCE`, `Mods/BMP1` |

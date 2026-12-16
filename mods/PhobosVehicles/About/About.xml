@@ -4,7 +4,7 @@
   <name>D'thorga Vehicles</name>
   <author>Phobos A. D'thorga</author>
   <url>https://github.com/phobos-dthorga/phobos-rimworld</url>
-  <modVersion>0.161.0</modVersion>
+  <modVersion>0.162.0</modVersion>
   <description>Vehicles that keep running only while they are looked after. It adds working vehicles of its own, each with an upgrade tree: the Talus tipper truck, the Ullage bulk tanker for liquids and gases, the Kelly drill rig, the Datum survey truck, the Busbar generator set and the Fathom seabed crawler, a small research submarine. It also gives the vehicles of other mods you already drive the right systems for what they really are.
 
 What it does now:
@@ -49,6 +49,7 @@ Community-created content by House D'thorga (also spelt dthorga). Portions of th
     <li>PhobosDthorga.Framework</li>
     <li>OskarPotocki.VanillaVehiclesExpanded</li>
     <li>OskarPotocki.VanillaVehiclesExpandedTier3</li>
+    <li>ferny.progressionwaste</li>
     <li>hmv.lunartika</li>
     <li>aoba.rimthunder.roca</li>
     <li>rimthunderteams.rimthunder.desertsabre</li>

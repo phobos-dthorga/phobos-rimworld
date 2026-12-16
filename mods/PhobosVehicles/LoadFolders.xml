@@ -6,6 +6,7 @@
     <li>/</li>
     <li IfModActive="OskarPotocki.VanillaVehiclesExpanded">Mods/VanillaVehiclesExpanded</li>
     <li IfModActive="OskarPotocki.VanillaVehiclesExpandedTier3">Mods/VanillaVehiclesExpandedTier3</li>
+    <li IfModActiveAll="ferny.progressionwaste,OskarPotocki.VanillaVehiclesExpanded">Mods/ProgressionWaste</li>
     <li IfModActive="hmv.lunartika">Mods/HUMVEE</li>
     <li IfModActive="aoba.rimthunder.roca">Mods/RimThunderRoaringTiger</li>
     <li IfModActive="rimthunderteams.rimthunder.desertsabre">Mods/RimThunderDesertSabre</li>

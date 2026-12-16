@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.740.0] - 2026-12-17 - Draft
+
+No setting is new or changed. With D'thorga Vehicles 0.162.0 (the garbage truck's compactor on hydraulics, the owner's word of 17 Dec
+2026).
+
+### Added
+
+- **Another mod's vehicle buttons can wait on our systems**: while a part they need is wrecked or their supply is short, they are
+  greyed out with the reason, as our own fittings are. The garbage truck's compactor is the first.
+- For modders: a vehicle loadout's authorWork names another mod's comp by its full type name, the roles its parts must still work and
+  its feed; every button that comp shows waits on them. The medium land loadout now has the name PhobosVehicleLoadoutLandMedium, so a
+  loadout can inherit from it.
+
 ## [0.739.0] - 2026-12-17 - Draft
 
 No setting is new or changed. With D'thorga Vehicles 0.161.0 (the Cherokee, Trawler, Smuggler and Warbird fixes of 17 Dec 2026).

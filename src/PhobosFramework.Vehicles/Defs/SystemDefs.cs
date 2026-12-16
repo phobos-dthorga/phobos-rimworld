@@ -838,6 +838,9 @@ public class PhobosVehicleLoadoutDef : Def
     /// <summary>Another mod's comps whose held things are carried weight, by their full type names (Framework 0.254.0; the owner's card of 23 Nov
     /// 2026: the C-17's hold, whose vehicles our engine model could not see). Read by name, never by reference (HeldMass).</summary>
     public List<string> heldMassComps = new();
+    /// <summary>Another mod's comps whose buttons do work our systems must feed (Framework 0.740.0; the owner, 17 Dec 2026: the garbage truck's
+    /// compactor on its own hydraulics). Each names the comp by its full type name, read by name (AuthorWorkFeeds), never by reference.</summary>
+    public List<AuthorWorkSpec> authorWork = new();
     /// <summary>Each engine's place across the craft, Engine1 first, where the design's parts do not say (Framework 0.255.0: thrusters that
     /// each cover the whole body). Empty: from where each engine's part sits, or one each side for a twin. Authored per craft. One to each
     /// engine role the loadout binds (Engine1 and on, or the one Engine): any other count is a config error, as the code would ignore the

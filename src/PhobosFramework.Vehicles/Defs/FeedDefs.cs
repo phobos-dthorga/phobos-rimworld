@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace Phobos.VehicleSystems;
 
 /// <summary>
@@ -14,4 +16,19 @@ public class FeedSpec
     public float atLeast;
     /// <summary>It works only with the engine running (an engine-driven pump, a power take-off).</summary>
     public bool engineRunning;
+}
+
+/// <summary>
+/// Another mod's comp whose buttons do work on our systems (Framework 0.740.0): while a role it needs is wrecked, or its feed is short, every
+/// button the comp shows is greyed out with the reason. The comp's own code is left as it is.
+/// </summary>
+public class AuthorWorkSpec
+{
+    /// <summary>The comp's full type name, as GarbageTruckCompactor.CompTruckCompactor.</summary>
+    public string comp = "";
+    /// <summary>What the work is called in the reason, as "the compactor".</summary>
+    [Verse.MustTranslate] public string label = "";
+    /// <summary>Roles whose parts must still work; any one wrecked stops it.</summary>
+    public List<string> roles = new();
+    public FeedSpec? feed;
 }

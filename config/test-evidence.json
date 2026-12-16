@@ -1992,6 +1992,7 @@
     "1011": {"parts": {"a convoy called the town": [{"key": "vehicles.town-call", "variant": "asked"}],
       "the trade window opened from the convoy": [{"key": "vehicles.town-call", "variant": "opened"}]}},
     "1012": [{"key": "radio.trade-call", "variant": "shared"}],
+    "2639": ["vehicles.author-work-held"],
     "2638": {"parts": {"the convoy called the guild by radio": [{"key": "vehicles.trader-place", "variant": "call"}],
       "the people there were asked for help": [{"key": "vehicles.trader-place", "variant": "help"}],
       "the gift window opened": [{"key": "framework.trader-gift"}],

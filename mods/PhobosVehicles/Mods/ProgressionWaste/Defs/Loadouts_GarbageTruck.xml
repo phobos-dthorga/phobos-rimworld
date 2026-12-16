@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Progression: Waste's garbage truck (ferny.progressionwaste), D'thorga Vehicles 0.162.0 with D'thorga Framework 0.740.0 (the owner,
+    17 Dec 2026: "Give the garbage truck's compactor its own hydraulics"). The truck itself is the medium land loadout it had before; this
+    adds what a real rear-loader packs with: a hydraulic pump on the engine's power take-off and the packer's rams (general; Wikipedia,
+    "Garbage truck", secondary). The author's Compact trash button is greyed out while the rams or the pump are wrecked, or the fluid has
+    run too low (authorWork, read by name). Health, hit weights and the rams' place at the back are authored.
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutLandMedium">
+    <defName>PhobosVehicleLoadout_GarbageTruck</defName>
+    <label>garbage truck</label>
+    <priority>Vehicle</priority>
+    <selector>
+      <vehicleDefs>
+        <li>GT_GarbageTruckVehicle</li>
+      </vehicleDefs>
+      <massMin>-1</massMin>
+      <massMax>1000000</massMax>
+    </selector>
+    <systems>
+      <li><def>PhobosVehicleSystem_Hydraulics</def></li>
+    </systems>
+    <partRoles>
+      <li>
+        <role>HydraulicPump</role>
+        <find>
+          <li><keyContains>hydraulicpump</keyContains></li>
+        </find>
+        <add>
+          <key>PhobosHydraulicPump</key>
+          <label>hydraulic pump</label>
+          <health>25</health>
+          <hitWeight>0.2</hitWeight>
+          <hitWeightCE>5</hitWeightCE>
+          <cellsOf>Engine</cellsOf>
+          <!-- Appended after every other part, so a garbage truck already in a save keeps each part where it was. -->
+          <late>true</late>
+        </add>
+      </li>
+      <li>
+        <!-- The packer's rams stand for the lines, as on our tipper: a hit on them bleeds the system. They are not bound as an actuator
+             (a role binds only the truck's own parts, never one we add), so a repair takes hydraulic materials, as other lines do. -->
+        <role>HydraulicLines</role>
+        <find>
+          <li><keyContains>compactorrams</keyContains></li>
+        </find>
+        <add>
+          <key>PhobosCompactorRams</key>
+          <label>compactor rams</label>
+          <health>30</health>
+          <hitWeight>0.4</hitWeight>
+          <cells>
+            <li>(0, -2)</li>
+          </cells>
+          <late>true</late>
+        </add>
+      </li>
+    </partRoles>
+    <authorWork>
+      <li>
+        <comp>GarbageTruckCompactor.CompTruckCompactor</comp>
+        <label>the compactor</label>
+        <roles>
+          <li>HydraulicLines</li>
+          <li>HydraulicPump</li>
+        </roles>
+        <!-- The same floor our tipper and drill rig stop at (hydraulicWorkFloor in the rules Def). -->
+        <feed>
+          <quantity>hydraulicSupply</quantity>
+          <atLeast>0.2</atLeast>
+        </feed>
+      </li>
+    </authorWork>
+  </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
+</Defs>

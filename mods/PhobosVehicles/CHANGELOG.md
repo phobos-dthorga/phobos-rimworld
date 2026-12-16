@@ -4,6 +4,17 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.162.0] - 2026-12-17 - Draft
+
+No setting is new or changed. The owner's word of 17 Dec 2026, "Give the garbage truck's compactor its own hydraulics", with D'thorga
+Framework 0.740.0. The parts' health, hit weights and place are authored.
+
+### Added
+
+- **Progression: Waste's garbage truck packs its trash on hydraulics**: it has a hydraulic pump on its engine and compactor rams at its
+  back. With the rams or the pump wrecked, or its hydraulic fluid run too low, its Compact trash button is greyed out and says why; a
+  hit on the rams leaks fluid, as on the tipper. A garbage truck already in a save keeps every part it had.
+
 ## [0.161.0] - 2026-12-17 - Draft
 
 No setting is new or changed. The owner's picks of 17 Dec 2026, from the review of which vehicles fall behind the rest
