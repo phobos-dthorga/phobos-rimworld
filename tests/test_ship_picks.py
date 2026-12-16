@@ -1,9 +1,12 @@
-"""ship_picks.py: a picked try's record opens with how it was made, read from the try's own record. No game art."""
+"""ship_picks.py: a picked try's record opens with how it was made, read from the try's own record, and it ships at the size and
+with the cut its request names. No game art: the pictures are drawn by the test."""
+import json
 import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts', 'art'))
@@ -45,6 +48,84 @@ class ShipPicksTests(unittest.TestCase):
     def test_the_background_ai_is_left_out_only_where_the_request_says(self):
         entry = {'art_plan': {'ships_as': 'a.png', 'ai_off': [1]}}
         self.assertEqual([ship_picks.extra_arguments(entry, pick) for pick in ('1', '2')], [['--ai-off'], []])
+
+
+
+def painted(path, size=(1024, 1024)):
+    """A grey tank on white with one flat magenta window across it, as the paid service draws a cutaway."""
+    from PIL import Image, ImageDraw
+    path.parent.mkdir(parents=True, exist_ok=True)
+    picture = Image.new('RGB', size, 'white')
+    draw = ImageDraw.Draw(picture)
+    w, h = size
+    draw.rectangle((w // 8, h // 8, w * 7 // 8, h * 7 // 8), fill=(70, 80, 70), outline=(20, 20, 20), width=8)
+    draw.rectangle((w // 3, h // 2, w * 2 // 3, h * 5 // 8), fill=(255, 0, 255))
+    picture.save(path)
+    return path
+
+
+class ShipsAsTheRequestSaysTests(unittest.TestCase):
+    """A request entry names its size and cut (art_plan.pixels, art_plan.cut), so a pick put in from the Companion ships as a session
+    would have shipped it (17 Dec 2026: the tank farm's came out at 128 px with their gauge windows solid)."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name).resolve()
+        import painted_cutaway
+        self.painted_cutaway = painted_cutaway
+        for module in (ship_picks, painted_cutaway):
+            patcher = mock.patch.object(module, 'ROOT', self.root)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        self.master = painted(self.root / 'assets/x/generated/tank/tank-1.png')
+        self.master.with_suffix('.json').write_text(json.dumps({'engine': 'openai', 'generator': 'OpenAI'}), encoding='utf-8')
+
+    def entry(self, **plan):
+        return {'name': 'tank', 'width': 1024, 'height': 1024, 'art_plan': {'ships_as': 'mods/X/Tank.png', **plan}}
+
+    def test_the_size_and_cut_default_only_when_the_request_names_none(self):
+        self.assertEqual((ship_picks.cut_of(self.entry()), ship_picks.size_of(self.entry())), ('sprite', None))
+        self.assertEqual(ship_picks.size_of(self.entry(pixels=512)), 512)
+        self.assertEqual(ship_picks.size_of(self.entry(pixels=512), 256), 256, '--size still overrides')
+        with self.assertRaises(ValueError):
+            ship_picks.cut_of(self.entry(cut='scissors'))
+
+    def test_a_cutaway_is_as_wide_as_its_shorter_side_says(self):
+        width_for = self.painted_cutaway.width_for
+        self.assertEqual(width_for(self.entry(pixels=512), (1024, 1024)), 512)
+        self.assertEqual(width_for(self.entry(pixels=1024), (1536, 1024)), 1536, 'the machines\' 3:2 windows ship as they did')
+        self.assertEqual(width_for(self.entry(), (1536, 1024)), self.painted_cutaway.DEFAULT_WIDTH)
+
+    def test_a_painted_cutaway_ships_at_its_pixels_with_its_window_clear(self):
+        from PIL import Image
+        target = ship_picks.ship(self.entry(pixels=512, cut='painted_cutaway'), '1', 'assets/x/requests/r.json', self.master)
+        with Image.open(target) as shipped:
+            self.assertEqual(shipped.size, (512, 512))
+            alpha = shipped.getchannel('A')
+            self.assertEqual(alpha.getpixel((256, 290)), 0, 'the magenta window is clear')
+            self.assertEqual(alpha.getpixel((5, 5)), 0, 'the white outside is clear')
+            self.assertEqual(alpha.getpixel((100, 150)), 255, 'the tank stays')
+        record = json.loads((self.root / 'mods/X/Tank.export.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(record['spaces']), 1)
+        self.assertIn('Cut by `scripts/art/painted_cutaway.py` at 512 px wide', (self.root / 'mods/X/Tank.record.md').read_text(encoding='utf-8'))
+
+    def test_the_picks_card_is_the_very_picture_that_ships(self):
+        """bench.py put refuses a pick unless what it ships is the card the owner picked from."""
+        from PIL import Image
+        import bench
+        entry = self.entry(pixels=512, cut='painted_cutaway')
+        card = bench.cutaway_card(self.master, self.root / 'show/1.png', entry, 512)
+        target = ship_picks.ship(entry, '1', 'assets/x/requests/r.json', self.master, ship_picks.size_of(entry))
+        self.assertTrue(bench.same_picture(card, target))
+        with Image.open(card) as shown:
+            self.assertEqual(shown.size, (512, 512))
+
+    def test_a_sprite_ships_at_its_pixels(self):
+        from PIL import Image
+        target = ship_picks.ship(self.entry(pixels=64), '1', 'assets/x/requests/r.json', self.master)
+        with Image.open(target) as shipped:
+            self.assertEqual(shipped.size, (64, 64))
 
 
 if __name__ == '__main__':

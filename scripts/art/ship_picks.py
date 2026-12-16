@@ -1,6 +1,6 @@
 """Ship the owner's picked tries of a request into the mods, each with its record (27 Nov 2026: replaces a ship script per batch).
 
-    python scripts/art/ship_picks.py REQUEST.json NAME=TRY [NAME=TRY ...] [--size 128] [--note NAME="extra sentence"]
+    python scripts/art/ship_picks.py REQUEST.json NAME=TRY [NAME=TRY ...] [--size PIXELS] [--note NAME="extra sentence"]
 
 Each pick ships where its request entry's art_plan.ships_as says, exported by scripts/art/export_sprite.py (the background AI looked
 at every try when review_cards.py drew its card), with a record under assets/records that opens with how the picture was made, read
@@ -11,6 +11,12 @@ A request entry may say more about how its tries ship (3 Dec 2026): "holes" per 
 the point of the picture the game turns it about, which becomes the sprite's middle ({"1": [x, y]} where each try has its own);
 art_plan.ai_off, the tries whose cut-out the background AI spoils ([1]); and art_plan.ships_tries, {"2": path}, where one try ships
 somewhere else than ships_as because the owner kept two.
+
+A request entry says how big it ships and how it is cut (17 Dec 2026, after the tank farm's picks came out at 128 px with their gauge
+windows solid): art_plan.pixels, along the shorter side (the size bench.py already drew its card at), and art_plan.cut, "sprite" (the
+sprite exporter, the default) or "painted_cutaway" (scripts/art/painted_cutaway.py: flat magenta windows and the white outside made clear,
+by colour alone). --size overrides art_plan.pixels; with neither, a sprite ships at DEFAULT_PIXELS and a cutaway at painted_cutaway's own
+default width. So a pick put in from D'thorga Companion comes out as a session would have made it.
 """
 import argparse
 import hashlib
@@ -25,6 +31,25 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import art_paths  # noqa: E402
 import sort_rules  # noqa: E402
+
+
+DEFAULT_PIXELS = 128  # A sprite's shorter side when neither --size nor art_plan.pixels says.
+CUTS = ('sprite', 'painted_cutaway')  # How a picked try may be cut, as art_plan.cut names it; the first is the default.
+
+
+def cut_of(entry: dict) -> str:
+    """How an entry's tries are cut: art_plan.cut, else a sprite. An unknown cut is refused rather than shipped another way."""
+    cut = (entry.get('art_plan') or {}).get('cut') or CUTS[0]
+    if cut not in CUTS:
+        raise ValueError(f"{entry.get('name')}: art_plan.cut {cut!r} is none of {', '.join(CUTS)}")
+    return cut
+
+
+def size_of(entry: dict, given: int | None = None) -> int | None:
+    """The pixels an entry ships at along its shorter side: `given`, else art_plan.pixels; None when neither says, so each cut takes its
+    own default."""
+    pixels = given or (entry.get('art_plan') or {}).get('pixels')
+    return int(pixels) if pixels else None
 
 
 def sha(path: Path) -> str:
@@ -77,8 +102,14 @@ def extra_arguments(entry: dict, pick: str) -> list[str]:
     return out
 
 
-def ship(entry: dict, pick: str, request: str, master: Path, size: int, note: str = '') -> Path:
-    """Exports one picked try to where it ships, with its record. The files land where art_paths.landing says; the place is returned."""
+def ship(entry: dict, pick: str, request: str, master: Path, size: int | None = None, note: str = '') -> Path:
+    """Exports one picked try to where it ships, cut as its entry says, with its record. `size` overrides art_plan.pixels. The files land
+    where art_paths.landing says; the place is returned."""
+    size = size_of(entry, size)
+    if cut_of(entry) == 'painted_cutaway':
+        import painted_cutaway  # imports this module, so it is imported only when needed
+        return painted_cutaway.ship(entry, pick, request, master, size)[0]
+    size = size or DEFAULT_PIXELS
     target = ROOT / target_of(entry, pick)
     landed = art_paths.landing(target)
     landed.parent.mkdir(parents=True, exist_ok=True)
@@ -101,7 +132,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('request')
     parser.add_argument('picks', nargs='+', metavar='NAME=TRY')
-    parser.add_argument('--size', type=int, default=128)
+    parser.add_argument('--size', type=int, help=f"pixels along the shorter side; by default the entry's art_plan.pixels, else {DEFAULT_PIXELS}")
     parser.add_argument('--note', action='append', default=[], metavar='NAME=TEXT', help='a sentence added to that pick\'s record')
     args = parser.parse_args(argv)
     request_file = Path(args.request).resolve()

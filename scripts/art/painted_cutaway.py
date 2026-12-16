@@ -2,6 +2,8 @@
 
     python scripts/art/painted_cutaway.py REQUEST.json NAME=TRY [--width 1536]
 
+ship_picks.py and bench.py put call it for a request entry whose art_plan.cut is "painted_cutaway", at its art_plan.pixels (17 Dec 2026).
+
 The magenta spaces become clear, so what is in them (fire, stones, levels, glow) is drawn live behind the picture and can never spill
 over its walls (docs/development/building-systems.md, "How it should look"). The white outside becomes clear too, and white the machine
 shuts in, such as between a pipe and a wall. It prints each space as a box, in shares of the picture from its top left, for the plant's
@@ -28,6 +30,7 @@ KEY_FROM, KEY_FULL = 0.12, 0.72  # How magenta a pixel must be to begin clearing
 WHITE_FROM = 238  # Background white, in every channel.
 SHUT_IN_SHARE, SHUT_IN_WHITE = 0.00006, 249  # White the machine shuts in, as between a pump's feet, is background from this share of the picture and this pale; the rest is shine on paint.
 SPACE_SHARE = 0.001  # A magenta patch this large is a space to draw in; less is a gap in a grate.
+DEFAULT_WIDTH = 1536  # Pixels wide a picture ships when its request names no size: the machines' windows (3 and 4 Dec 2026).
 
 
 def spaces_in(clear, least):
@@ -69,41 +72,69 @@ def shares(box, size):
     return [round(left / size[0], 4), round(top / size[1], 4), round((right - left) / size[0], 4), round((bottom - top) / size[1], 4)]
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('request')
-    parser.add_argument('pick', metavar='NAME=TRY')
-    parser.add_argument('--width', type=int, default=1536)
-    args = parser.parse_args(argv)
-    request_file = Path(args.request).resolve()
-    name, pick = args.pick.split('=', 1)
-    entry = next(e for e in json.loads(request_file.read_text(encoding='utf-8')) if e['name'] == name)
-    source = request_file.parent.parent / 'generated' / name / f'{name}-{pick}.png'
+def picture_of(master, width=None, shut_in=True):
+    """The cut picture shrunk to `width` (none: as drawn), and its spaces' boxes in shares of the master. Shrunk premultiplied, so no
+    magenta or white bleeds into an edge. The Picks page's card and the shipped picture are both made here, so they are one picture."""
+    picture, boxes = cut(master, shut_in)
+    if width and width < picture.width:
+        height = round(picture.height * width / picture.width)
+        picture = picture.convert('RGBa').resize((width, height), Image.LANCZOS).convert('RGBA')
+    return picture, [shares(box, master.size) for box in boxes]
+
+
+def width_for(entry, master_size, size=None):
+    """How wide a picture ships: `size`, else its entry's art_plan.pixels, counted along the shorter side as export_sprite.py counts it,
+    turned into a width; DEFAULT_WIDTH when neither is given (the machines' windows of 3 and 4 Dec 2026 shipped at it)."""
+    size = size or (entry.get('art_plan') or {}).get('pixels')
+    return round(int(size) * master_size[0] / min(master_size)) if size else DEFAULT_WIDTH
+
+
+def shut_in_of(entry):
+    """Whether white the thing shuts in is background (art_plan.white_goods says it is the thing's own, as cut_sheet.py reads it)."""
+    return not (entry.get('art_plan') or {}).get('white_goods')
+
+
+def ship(entry, pick, request, source, size=None, width=None):
+    """Cuts one picked try and writes it where it ships, at art_paths.landing (under D'thorga Companion's out folder while bench.py
+    puts a pick in), with its export.json and record. `request` is the request file's place in the repository. Returns the place it
+    ships and the spaces found."""
     target = ROOT / ship_picks.target_of(entry, pick)
-    master = Image.open(source)
-    picture, boxes = cut(master)
-    if args.width < picture.width:
-        # Shrunk premultiplied, so no magenta or white bleeds into an edge.
-        height = round(picture.height * args.width / picture.width)
-        picture = picture.convert('RGBa').resize((args.width, height), Image.LANCZOS).convert('RGBA')
-    target.parent.mkdir(parents=True, exist_ok=True)
-    picture.save(target, optimize=True)
-    found = [shares(box, master.size) for box in boxes]
+    landed = art_paths.landing(target)
+    with Image.open(source) as master:
+        width = width or width_for(entry, master.size, size)
+        picture, found = picture_of(master, width, shut_in_of(entry))
+    landed.parent.mkdir(parents=True, exist_ok=True)
+    picture.save(landed, optimize=True)
     record = {
-        'target': ship_picks.ROOT.joinpath(target).relative_to(ROOT).as_posix(), 'source': source.relative_to(ROOT).as_posix(),
-        'source_sha256': ship_picks.sha(source), 'target_sha256': ship_picks.sha(target), 'size': list(picture.size),
+        'target': target.relative_to(ROOT).as_posix(), 'source': Path(source).resolve().relative_to(ROOT).as_posix(),
+        'source_sha256': ship_picks.sha(source), 'target_sha256': ship_picks.sha(landed), 'size': list(picture.size),
         'spaces': found, 'date': _dt.datetime.now().isoformat(timespec='seconds'),
         'tool': 'painted_cutaway.py: magenta spaces and background white to alpha',
     }
     art_paths.record_path(target.with_suffix('.export.json')).write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
-    made = json.loads(source.with_suffix('.json').read_text(encoding='utf-8'))
-    text = ship_picks.record_text(name, pick, entry, request_file.relative_to(ROOT).as_posix(), made, source, target, args.width)
+    made = json.loads(Path(source).with_suffix('.json').read_text(encoding='utf-8'))
+    text = ship_picks.record_text(entry['name'], pick, entry, request, made, Path(source), landed, width)
     text = text.replace('Exported by `scripts/art/export_sprite.py`', 'Cut by `scripts/art/painted_cutaway.py`').replace(
         ' after the background AI had looked at the master, by `scripts/art/ship_picks.py`.',
         ' wide: its magenta spaces and the white outside are clear, by colour alone.')
     base = target.with_suffix('')
     art_paths.record_path(base.with_name(base.name + '.record.md')).write_text(text, encoding='utf-8')
-    print('wrote', target.relative_to(ROOT).as_posix(), picture.size)
+    return target, found
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('request')
+    parser.add_argument('pick', metavar='NAME=TRY')
+    parser.add_argument('--width', type=int, help=f"pixels wide; by default from the entry's art_plan.pixels, else {DEFAULT_WIDTH}")
+    args = parser.parse_args(argv)
+    request_file = Path(args.request).resolve()
+    name, pick = args.pick.split('=', 1)
+    entry = next(e for e in json.loads(request_file.read_text(encoding='utf-8')) if e['name'] == name)
+    source = request_file.parent.parent / 'generated' / name / f'{name}-{pick}.png'
+    target, found = ship(entry, pick, request_file.relative_to(ROOT).as_posix(), source, width=args.width)
+    with Image.open(art_paths.landing(target)) as shipped:
+        print('wrote', target.relative_to(ROOT).as_posix(), shipped.size)
     for space in found:
         print('space', *space)
     return 0

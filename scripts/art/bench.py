@@ -415,9 +415,22 @@ def look_at_backgrounds(originals: list[Path]) -> None:
     subprocess.run([*command, *(part for path in originals for part in ('--also', str(path)))], check=True, stdout=subprocess.DEVNULL)
 
 
+def cutaway_card(original: Path, out: Path, entry: dict, pixels: int) -> Path:
+    """A try whose request asks for flat magenta windows (art_plan.cut "painted_cutaway"), cut as painted_cutaway.py ships it, so the
+    card is the very picture put would ship (17 Dec 2026)."""
+    from PIL import Image
+    import painted_cutaway
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(original) as master:
+        picture, _ = painted_cutaway.picture_of(master, painted_cutaway.width_for(entry, master.size, pixels), painted_cutaway.shut_in_of(entry))
+    picture.save(out, optimize=True)
+    return out
+
+
 def made(said: dict, root=ROOT, backgrounds=look_at_backgrounds) -> dict:
     """The pictures that came, kept with their records, and each cut out as it would ship, for the Picks page."""
     import review_cards
+    import ship_picks
     art, own, out, show = tools(), said['plan'], Path(said['out']), Path(said['show'])
     entry, seeds, notes, came = own['entry'], own['seeds'], [], []
     folder = out / own['home'] / 'generated' / entry['name']
@@ -452,7 +465,10 @@ def made(said: dict, root=ROOT, backgrounds=look_at_backgrounds) -> dict:
     tries = []
     for number, (seed, path) in enumerate(came, 1):
         say(f'Cutting out try {seed}', number, len(came))
-        shown_as = review_cards.export(path, show / f'{seed}.png', pixels, f'{across}:{up}', review_cards.holes_of(entry, path), review_cards.ai_off(entry, path))
+        if ship_picks.cut_of(entry) == 'painted_cutaway':
+            shown_as = cutaway_card(path, show / f'{seed}.png', entry, pixels)
+        else:
+            shown_as = review_cards.export(path, show / f'{seed}.png', pixels, f'{across}:{up}', review_cards.holes_of(entry, path), review_cards.ai_off(entry, path))
         shown_as.with_suffix('.export.json').unlink(missing_ok=True)  # the record of an export that ships nothing
         shutil.copyfile(path, show / f'{seed}-original.png')
         tries.append({'id': str(seed), 'label': f'Try {seed}', 'file': shown_as.name, 'note': review_cards.edge_note(shown_as),
@@ -597,8 +613,9 @@ def put_picture(pick: dict, file: Path, entry: dict) -> str:
     master = original(file, entry, pick['try'])
     if sort_rules.flagged_in_record(master):
         raise Refused(f"{entry['name']} is too near a picture of somebody else's, so it can't go in.")
+    # The size the request names (art_plan.pixels), else the size its card was shown at; the cut is the request's (art_plan.cut).
     with Image.open(pick['path']) as shown_one:
-        size = min(shown_one.size)
+        size = ship_picks.size_of(entry) or min(shown_one.size)
     target = ship_picks.ship(entry, str(pick['try']), place_of(file), master, size)
     if not same_picture(art_paths.landing(target), Path(pick['path'])):
         raise Refused(f"{pick.get('title') or pick['id']} came out other than the picture you picked: it was prepared another way. A session must put this one in.")

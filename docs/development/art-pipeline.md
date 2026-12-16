@@ -60,8 +60,23 @@ no game: it asks `scripts/art/bench.py`, which uses the same tools as below.
 | What is asked | The owner's words in a style of `config/art.json`, or a request file a session listed there under `waiting`. **The owner sets how many tries when it is planned** (17 Dec 2026), a waiting request's too: fewer of those not made yet, or new numbers after every one used, and its request file is written to say so. **Several can be queued and made one after the other** in one job; two from the same request file each keep their change |
 | A picture | The Companion asks the paid service after the owner's yes, with the owner's key. The original, its record and the request land where a session's would |
 | A sound | `art-run.py generate --cpu`: `sa3-sfx` on the processor, beside the game, as [sound generation](sound-generation.md) allows |
-| The tries | `review_cards.py`'s export and edge check, or `sound_review.py`'s levelled, lowered and drawn copies, on the Picks page |
+| The tries | `review_cards.py`'s export and edge check, or `painted_cutaway.py`'s cut for a request with flat magenta windows, or `sound_review.py`'s levelled, lowered and drawn copies, on the Picks page |
 | The pick, put in | `ship_picks.py` or `export_sound.py`, writing under the folder `PHOBOS_ART_OUT` names; the Companion then puts the files in place. **A picture must come out as the very one picked**, pixel by pixel |
+
+**A request entry says how big its picture ships and how it is cut** (17 Dec 2026, after the tank farm's picks came out of `put` at
+128 px with their gauge windows solid, and a session had to cut them again by hand), so a pick put in from the Companion comes out as a
+session would make it:
+
+| Key in `art_plan` | Means | When it is not given |
+| --- | --- | --- |
+| `pixels` | The shipped size along the shorter side, as `export_sprite.py --size` counts it; a 3:2 cutaway of `1024` ships 1536 by 1024. The Picks page's card is drawn at it too | `put` ships at the card's size; `ship_picks.py` at 128 px for a sprite, 1536 px wide for a cutaway |
+| `cut` | `sprite` (`export_sprite.py`, with the background AI's masks) or `painted_cutaway` (`painted_cutaway.py`: the flat magenta windows and the white outside made clear, by colour alone; `white_goods` keeps shut-in white, as `cut_sheet.py` reads it) | `sprite` |
+
+**Every request that asks for flat magenta names `"cut": "painted_cutaway"` and its `pixels`**: the tank farm's and the gas holder at
+512, the machines' cutaway windows at 1024. `cut_sheet.py` reads the same `cut` for a sheet of parts (`ai`, or else a painted cutaway).
+`ship_picks.py REQUEST.json NAME=TRY` then needs no flags (`--size` still overrides `pixels`), and
+`painted_cutaway.py REQUEST.json NAME=TRY` reads `pixels` too (`--width` overrides it). `tests/test_ship_picks.py` holds both cuts to
+the request, and the card to the shipped picture.
 
 **It commits nothing and knows nothing of Defs.** A session commits what is there, archives the originals, and makes something use a new
 picture. **What it leaves to a session, and says so**: vehicle bodies and anything with several views, what needs a paint mask, icons (they
@@ -101,7 +116,8 @@ wait for night runs from the plugin), a try whose original is not on this PC, an
    building in place; measure the edit's offset and pass `--shift`), framed as the building was so the two line up (21 Nov 2026,
    the fuel pump's charging cable); `scripts/art/lift_layer.py` where something painted in a picture must come and go (the lime in the
    kiln's chute), giving the picture without it and a layer in line with it; `scripts/art/painted_cutaway.py` for a building's window,
-   whose hollow spaces are asked for in flat magenta, cut clear and drawn live behind the painting. Each writes an `.export.json` beside its output. **export_sprite warns when white it kept
+   whose hollow spaces are asked for in flat magenta, cut clear and drawn live behind the painting (its request says `"cut":
+   "painted_cutaway"` and `pixels`, so `ship_picks.py` and the Companion cut it so too: "Asked for from the Companion", above). Each writes an `.export.json` beside its output. **export_sprite warns when white it kept
    inside the object looks like background** (21 Nov 2026: a large enclosed patch in the master's own flat background colour, such
    as a hole showing white); look at the sprite on coloured ground, and if it is a hole, export again with the `--hole X,Y` the
    warning names (that patch only, as far as the outline; `--all-white` clears every pale pixel, pale paint too). The record keeps the
