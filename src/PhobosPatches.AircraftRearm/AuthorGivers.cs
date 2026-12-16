@@ -38,6 +38,8 @@ internal static class AuthorGivers
         "MongooseAttackHelicopter.CompFlareDispenser",
         "EA6BProwler.CompFlareDispenser",
         "TransportHelicopters.CompFlareDispenser",
+        "AV8BHarrier.CompFlareDispenser",
+        "A10Warthog.CompFlareDispenser",
     };
 
     static readonly Phobos.Logging.PhobosLog Logger = Phobos.Framework.Logging.Logs.For("D'thorga Patches", "Aircraft rearming");

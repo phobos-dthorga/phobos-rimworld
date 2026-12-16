@@ -6,6 +6,16 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.62.1] - 2026-12-17 - Draft
+
+With D'thorga Framework 0.736.1: the Harrier's and the A-10's flare dispensers, new in Potemkin Villager's updates of 9 Dec 2026, join
+the classes our rearming fixes watch.
+
+### Fixed
+
+- **The log warns if another mod takes over the Harrier's or A-10's flare dispenser**, as it already did for the other aircraft, so a
+  flare stock that stops being counted is never missed silently.
+
 ## [0.62.0] - 2026-12-10 - Draft
 
 ### Changed

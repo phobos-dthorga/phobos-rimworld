@@ -9,7 +9,8 @@ namespace Phobos.VehicleSystems;
 
 /// <summary>
 /// Potemkin Villager's own flare dispensers, read by name (Framework 0.480.0; ACM16 and ACM17 in docs/development/aircraft-countermeasures.md;
-/// the owner's card of 6 Dec 2026, "One stock: his"). On the Prowler, Hind, Mongoose, Chinook, Caracal and Griffon, once his suite or
+/// the owner's card of 6 Dec 2026, "One stock: his"). On the Prowler, Hind, Mongoose, Chinook, Caracal and Griffon, and from Framework
+/// 0.736.1 the Harrier, A-10 and Su-25, once his suite or
 /// dispenser upgrade is fitted, his flares are the aircraft's one stock: our magazine is not offered (its cartridges go back to the cargo), our
 /// map button is hidden, his map flares stay his, and our world-map side (he has none) reads and spends his count. Without his suite fitted,
 /// ours are offered as before.
@@ -51,6 +52,15 @@ public static class AuthorFlares
         Add(found, AccessTools.TypeByName("TransportHelicopters.CompFlareDispenser"), AccessTools.Field("TransportHelicopters.CompFlareDispenser:flares"),
             AccessTools.PropertyGetter("TransportHelicopters.CompFlareDispenser:Installed"),
             AccessTools.Field("TransportHelicopters.CompProperties_FlareDispenser:flaresPerSalvo"));
+        // The Harrier and the A-10 and Su-25 gained his dispenser on 9 Dec 2026 (read 17 Dec 2026 from the source in each mod's folder,
+        // AV8BHarrier/Flares and A10Warthog/Flares): the same shape. Supplemental Framework swaps the A-10's for its own (below) while its
+        // flare takeover is on, and leaves the Harrier's alone (its TypeSwap list of 9 Dec 2026).
+        Add(found, AccessTools.TypeByName("AV8BHarrier.CompFlareDispenser"), AccessTools.Field("AV8BHarrier.CompFlareDispenser:flares"),
+            AccessTools.PropertyGetter("AV8BHarrier.CompFlareDispenser:Installed"),
+            AccessTools.Field("AV8BHarrier.CompProperties_FlareDispenser:flaresPerSalvo"));
+        Add(found, AccessTools.TypeByName("A10Warthog.CompFlareDispenser"), AccessTools.Field("A10Warthog.CompFlareDispenser:flares"),
+            AccessTools.PropertyGetter("A10Warthog.CompFlareDispenser:Installed"),
+            AccessTools.Field("A10Warthog.CompProperties_FlareDispenser:flaresPerSalvo"));
         // Supplemental Framework for VTOL Vehicle swaps the four mods' dispensers (and the C-130's) for its own copy at start, while its
         // flare takeover is on (NF1 in docs/development/new-mods-review-2026-12-07.md); the same shape, read 7 Dec 2026.
         Add(found, AccessTools.TypeByName("VTOLSupplemental.Transport.CompFlareDispenser"), AccessTools.Field("VTOLSupplemental.Transport.CompFlareDispenser:flares"),

@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.736.1] - 2026-12-17 - Draft
+
+Potemkin Villager's updates of 9 Dec 2026 gave the Harrier and the A-10 and Su-25 his own flare dispensers, which our countermeasures
+did not know (read 17 Dec 2026 from the source in each mod's folder; ACM16 in docs/development/aircraft-countermeasures.md, the owner's
+card of 6 Dec 2026, "One stock: his"). Supplemental Framework for VTOL Vehicle takes over the A-10's dispenser while its flare takeover
+is on, and leaves the Harrier's alone.
+
+### Fixed
+
+- **The Harrier, A-10 and Su-25 no longer carry two stocks of flares**: once their own flare dispenser upgrade is fitted, its flares
+  are the aircraft's only stock, as on the Prowler, Hind and Mongoose. Our chaff and flare magazine empties back into the cargo, our
+  flare button on the map is hidden, and the world map spends their flares instead. Without that upgrade, ours work as before.
+
 ## [0.736.0] - 2026-12-16 - Draft
 
 Two settings are new: Introduce new merchants, in Other factions, on by default; and Crossing others' land is slower, in Territory, on
