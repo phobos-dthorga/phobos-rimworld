@@ -128,6 +128,24 @@ class PlanTests(Repository):
         kept = json.loads((out / 'assets/kettles/requests/left.json').read_text(encoding='utf-8'))
         self.assertEqual([(entry['name'], entry['prompt']) for entry in kept], [('kettle', 'A taller kettle.'), ('icon', 'An icon.')])
 
+    def test_a_waiting_request_makes_as_many_as_the_owner_sets_when_it_is_planned(self):
+        key = 'assets/kettles/requests/left.json#kettle'
+        self.assertEqual(self.plan(key=key, prompt='A kettle.', tries=2)['tries'], [1, 2], 'as it stands, its file is left alone')
+        fewer = self.plan(key=key, prompt='A kettle.', tries=1)
+        self.assertEqual((fewer['tries'], fewer['own']['entry']['seeds']), ([1], [1]))
+        self.assertIn('assets/kettles/requests/left.json', fewer['files'])
+        drawn(self.root / 'assets/kettles/generated/kettle/kettle-1.png')
+        more = self.plan(key=key, prompt='A kettle.', tries=4)
+        self.assertEqual((more['tries'], more['own']['entry']['seeds']), ([2, 3, 4, 5], [1, 2, 3, 4, 5]), 'never a number made before')
+
+    def test_two_requests_of_one_file_in_a_queue_both_keep_their_changes(self):
+        out = self.root / 'out'
+        bench.keep_request(self.plan(key='assets/kettles/requests/left.json#kettle', prompt='A taller kettle.')['own'], out, self.root)
+        bench.keep_request({**self.plan(key='assets/kettles/requests/left.json#kettle', prompt='A kettle.', tries=3)['own'],
+                            'entry': {'name': 'icon', 'prompt': 'A rounder icon.'}}, out, self.root)
+        kept = json.loads((out / 'assets/kettles/requests/left.json').read_text(encoding='utf-8'))
+        self.assertEqual([(entry['name'], entry['prompt']) for entry in kept], [('kettle', 'A taller kettle.'), ('icon', 'A rounder icon.')])
+
     def test_nothing_outside_the_named_folders_is_ever_sent(self):
         drawn(self.root / 'game/Thing.png')
         for path in ('game/Thing.png', 'mods/../game/Thing.png', '/mods/Kettles/Textures/Pot.png', 'mods/Kettles/Textures/Gone.png'):

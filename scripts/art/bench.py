@@ -338,6 +338,11 @@ def plan(said: dict, root=ROOT) -> dict:
         if file is None:
             raise Refused('That request has been made already, or is no longer waiting. Look again.')
         home, changed = place_of(file.parent.parent, root), with_settings(entry, ask)
+        if ask.get('tries') is not None and (wanted := max(1, min(8, int(ask['tries'])))) != len(seeds):
+            # The owner sets how many are made when it is planned: fewer of those not made yet, or new numbers after every one used.
+            made_already = [seed for seed in entry.get('seeds', [1]) if seed not in seeds]
+            seeds = seeds[:wanted] if wanted < len(seeds) else seeds + numbers(place_of(file.parent.parent, root), entry['name'], wanted - len(seeds), root)
+            changed['seeds'] = made_already + seeds
         request, rewrite = place_of(file, root), any(changed.get(key) != entry.get(key) for key in set(changed) | set(entry))
         entry = changed
     else:
@@ -381,13 +386,14 @@ def keep_request(own: dict, out: Path, root=ROOT) -> None:
     """The request as it was asked, at its place: its own file, or changed in the one it waited in."""
     if not own['rewrite']:
         return
-    entries = entries_of(Path(root) / own['request'])
+    target = out / own['request']
+    # Another request of the same file, made earlier in the same queue, has written it here already: this one changes that.
+    entries = entries_of(target if target.is_file() else Path(root) / own['request'])
     at = next((n for n, found in enumerate(entries) if found['name'] == own['entry']['name']), None)
     if at is None:
         entries.append(own['entry'])
     else:
         entries[at] = own['entry']
-    target = out / own['request']
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(entries, indent=1, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
 

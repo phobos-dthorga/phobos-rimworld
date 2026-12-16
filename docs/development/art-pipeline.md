@@ -52,12 +52,12 @@ The other routes weighed (Gemini, fal.ai, Midjourney and others, the view-angle 
 ## Asked for from the Companion
 
 **Since 4 Dec 2026 the owner can do the whole way without a session**, with D'thorga Companion's plugin **D'thorga Art and Sound**
-([its design](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/art-and-sound.md)). **Not tested on screen.** The plugin knows
+([its design](https://github.com/phobos-dthorga/phobos-companion/blob/main/docs/art-and-sound.md)). The plugin knows
 no game: it asks `scripts/art/bench.py`, which uses the same tools as below.
 
 | Step | What does it |
 | --- | --- |
-| What is asked | The owner's words in a style of `config/art.json`, or a request file a session listed there under `waiting` |
+| What is asked | The owner's words in a style of `config/art.json`, or a request file a session listed there under `waiting`. **The owner sets how many tries when it is planned** (17 Dec 2026), a waiting request's too: fewer of those not made yet, or new numbers after every one used, and its request file is written to say so. **Several can be queued and made one after the other** in one job; two from the same request file each keep their change |
 | A picture | The Companion asks the paid service after the owner's yes, with the owner's key. The original, its record and the request land where a session's would |
 | A sound | `art-run.py generate --cpu`: `sa3-sfx` on the processor, beside the game, as [sound generation](sound-generation.md) allows |
 | The tries | `review_cards.py`'s export and edge check, or `sound_review.py`'s levelled, lowered and drawn copies, on the Picks page |
