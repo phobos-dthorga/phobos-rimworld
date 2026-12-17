@@ -66,6 +66,9 @@ flowchart LR
 
 - **A pipe beside a machine, on any side, joins it**, as the game's own conduits do: its whole underside is laid with the pipe it needs, so nothing marks where to connect.
   While you place a pipe or a machine, and while a machine is selected, that pipe is drawn under the machine, joined to the pipes beside it.
+- **Build a machine over a pipe it uses and it takes that pipe up**, as a power building takes up a conduit, and gives back the steel. A
+  pipe of a kind the machine doesn't use passes under it untouched. You can't lay a pipe under a machine that already has its own.
+- **Place a valve over a laid gas pipe to set it in**, or place pipe under the floor over a pipe to sink it: a builder takes the old piece up first.
 - **A machine with several gases joins each pipe to the gas that pipe carries**: on the ammonia converter, a pipe from the hydrogen cell
   joins its hydrogen and a pipe from the air separator its nitrogen. A pipe that carries nothing yet joins what the machine makes, or the
   first gas it takes. Keep two such pipes from touching, or they would join two gases.

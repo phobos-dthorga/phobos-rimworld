@@ -1,0 +1,101 @@
+# One pipe model for vehicles and buildings
+
+**Status (18 Dec 2026):** slice 1 is built (D'thorga Framework 0.775.0, D'thorga Chemistry 0.22.0). A works machine takes up the pipe it
+stands on, its footprint counts as its own pipe, and pieces of one kind replace each other. Slices 2 to 4, the shared model itself, are
+a design waiting on three cards in `config/decisions.json` (`pu-`).
+
+From the owner's report and proposal of 18 Dec 2026: "Building atop of pipes with a manufactory does not displace said pipes nor join
+to them", "we should perhaps be taking inspiration from our vehicle code", and "I therefore propose a unified code model for both
+vehicles and buildings when it comes to pipes ... There were some hard-earned lessons with pipes and our vehicles, and I really do not
+want to go through it all over again."
+
+## Gotchas first
+
+- **A building clears its ground and a vehicle does not.** A works machine takes up the pipes it uses beneath it as building starts,
+  as the game's power buildings take up conduits. A parked vehicle never removes a pipe the player built, because it leaves again.
+  This one difference is on purpose. The rest of the model is shared.
+- **Our own pipes and other mods' pipes work differently underneath.** Other mods' networks (Dubs Bad Hygiene, Vanilla Expanded,
+  Rimefeller, the game's power) only know pieces, so we lay real hidden pieces for them (`PipeUnderlay`). Our own gas, liquid and
+  heated pipes treat a footprint as joined, with no pieces (`MapComponent_PhobosPipes`). Both follow the same rules below.
+- **Old saves keep their pipes.** A pipe left under a machine from before 0.775.0 stays there, hidden, and no longer joins anything.
+  Card `pu-old-pipes` asks whether to take those up once.
+
+## What the owner's save showed (seen, not guessed)
+
+Read from the save PG4 with `query-save.py`, 18 Dec 2026:
+
+- **A cryogenic air plant at (227, 198) stands on a liquid line.** The line ran along row 198 to the cold spheres, and the plant was
+  built over it, with a stub at (227, 197). All four pieces were still under the plant. Nothing in the game said a machine takes up
+  a pipe: its wipe rule (`GenSpawn.SpawningWipes`) knows only power buildings over conduits, edifices over edifices, and pieces that
+  share a replace tag.
+- **Two gas valves share their cells with gas pipes**, at (203, 187) and (203, 193). Placing checked only built pieces, so a valve plan
+  and a pipe plan could wait on one cell, and both got built. The network kept one piece a cell, the last one added at a load, so
+  the valve could count for nothing.
+- Read from the code: with a pipe left under a machine, the run joins the machine's far sides past the machine. For a machine with one
+  good on that pipe it still joins by its edges. For a machine with two goods on one kind of pipe (the launch silo, the still), the
+  goods would meet under it.
+
+## The lessons the vehicles paid for
+
+Each lesson, where it was learnt, and how buildings follow it now.
+
+| Lesson | Learnt | Buildings now |
+| --- | --- | --- |
+| Lay the network's **hidden** piece, never the visible one | Framework 0.108.1, after 0.107.0 and 0.108.0 laid visible ones | Our own pipes lay no piece at all; other mods' get hidden ones (`CompPhobosPipeUnderlay`) |
+| **Laid pieces refund nothing**, or every stop makes steel from nothing | 0.108.1 (`PipeUnderlay.LaidByUs`) | Same class, shared |
+| **Never lay where a piece already is** | 0.108.x, and Dubs' "More than 1 pipe comp in the same cell" | Our pipes: one piece a cell, and pieces of one kind replace each other (0.775.0) |
+| **Nobody lays the network over the host's own** | 17 Nov 2026, a conduit over a vehicle's wiring | A pipe is refused under a machine that has its own (0.775.0) |
+| **Every edge cell joins**, nothing marks where | 9 Nov 2026 for vehicles; 17 Dec 2026 for machines (0.760.0) | Same |
+| **What is derived is worked out after a load, never during it** | 0.107.0's loading fault orphaned every piece | Our network is derived and built lazily, but see slice 4: it once dirtied the map's drawing while the map was still being drawn at a load |
+| **Only what stands on the ground blocks** setting up | 0.270.1, a trailer over underground pipes (`BuildOver`) | Shared: `BuildOver` asks the game's wipe rule, which now includes ours |
+| **Take your pipes with you** when you move | Recovery tow and winch | Buildings don't move; a reinstalled machine clears its new ground as it is built |
+
+## The shared model (design)
+
+Agent's design, for the owner to revise. One idea, the **underside**: anything with a footprint can say, for each network, that its
+footprint *is* that network. Everything else follows from a short list of rules, kept once.
+
+```mermaid
+flowchart TD
+  H[Host: a building or a vehicle, with its footprint] --> U[Underside, one per network]
+  U --> R[UndersideRule: the shared rules, game-free]
+  U --> A{Which network?}
+  A -->|Ours: gas, liquid, heated| V[Footprint counts as joined; no pieces]
+  A -->|Another mod's, or power| P[PipeUnderlay lays hidden pieces]
+  R --> B[Building: clears its pipes as it is built]
+  R --> W[Vehicle: never removes the player's; lays and takes up its own]
+```
+
+The rules, the same for both:
+
+1. Every edge cell joins whatever pipe of the network is beside it.
+2. Nothing of the network is laid by a player inside a host's footprint while the host owns it there.
+3. One piece of a network per cell; a second is refused or replaces the first.
+4. Pieces we lay are hidden and refund nothing.
+5. Everything derived is worked out after a load, at the first look, never while the map loads or draws.
+6. A host that owns a network beneath it never lets that network join its far sides past it.
+
+Where the two differ, and why:
+
+| | Building | Vehicle |
+| --- | --- | --- |
+| A player's pipe already beneath it | Taken up as it is built, with the refund taking apart gives (the game's way for conduits) | Kept, and counted as part of its pipes; never removed |
+| When the underside exists | Always, for its always-open ports | While parked with its engine off, or set up |
+| Ports that need an upgrade | Join once fitted; a pipe already beneath is then ignored, not taken up | Not used |
+
+## Slices
+
+1. **Built, 0.775.0**: machines take up the pipes they use as building starts (a postfix on `GenSpawn.SpawningWipes`, `PipeUndersides`);
+   the network ignores pieces under a machine's footprint; a pipe can't be laid there; our pipes carry a replace tag per kind; a valve
+   on a pipe's cell counts.
+2. **Vehicles join our own pipes** (card `pu-vehicles-our-pipes`): a parked tanker or bowser fills from, or empties into, our liquid
+   pipes the way it already does with Rimefeller's and Vanilla Expanded's, through a `VehiclePipes.ILink` whose underside is virtual.
+3. **The rules in one place** (card `pu-one-rule`): `UndersideRule` in the Framework's `Rules/`, game-free, with tests, read by
+   `PipeUnderlay`, `VehiclePipes`, `MapComponent_PhobosPipes` and `PipeUndersides`, and a code guard so a second copy is refused.
+4. **The load-time drawing fault**: at the owner's load of 18 Dec 2026 the pipes' network was first built while the map was being drawn,
+   and a pipe changing colour then asked the map to redraw too early ("Exception printing PhobosChemistry_LiquidPipe ... at
+   MapDrawer.MapMeshDirty"). The fix is to leave the colour change to the next frame when the network is built during drawing. One
+   red error at load, and nothing lost; it is rule 5's lesson again.
+
+A next game would need: its own wipe question (RimWorld's is `SpawningWipes`) and its own way to lay a hidden piece. The rules in
+slice 3 are game-free.

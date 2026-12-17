@@ -28,6 +28,9 @@
         <li>Custom7</li>
       </linkFlags>
     </graphicData>
+    <replaceTags Inherit="False">
+      <li>PhobosHeatedPipe</li>
+    </replaceTags>
     <uiIconPath>Phobos/Chemistry/UI/HeatedPipe</uiIconPath>
     <building>
       <blueprintGraphicData>

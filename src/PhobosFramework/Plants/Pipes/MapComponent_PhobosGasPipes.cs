@@ -94,15 +94,33 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
 
     // ---- What is there ----
 
+    /// <summary>
+    /// A pipe comes. One cell holds one piece of a kind: where an older save has a pipe and a valve on one cell (Framework 0.775.0; before it the two did not
+    /// replace each other), the valve is the one that counts, as it was put there to part the run, whichever the game puts back first at a load.
+    /// </summary>
     public void Add(Building_PhobosGasPipe pipe)
     {
-        laid[Cell(pipe.Position)] = pipe;
+        PipeCell cell = Cell(pipe.Position);
+        if (!(laid.TryGetValue(cell, out Building_PhobosGasPipe? here) && here != pipe && here.Spawned && here is Building_PhobosGasValve && pipe is not Building_PhobosGasValve))
+            laid[cell] = pipe;
         Changed();
     }
 
+    /// <summary>A pipe goes; another piece of its kind on the same cell, from an older save, takes its place.</summary>
     public void Remove(Building_PhobosGasPipe pipe)
     {
-        if (laid.TryGetValue(Cell(pipe.Position), out Building_PhobosGasPipe? here) && here == pipe) laid.Remove(Cell(pipe.Position));
+        PipeCell cell = Cell(pipe.Position);
+        if (laid.TryGetValue(cell, out Building_PhobosGasPipe? here) && here == pipe)
+        {
+            laid.Remove(cell);
+            if (pipe.Spawned)
+            {
+                foreach (Thing other in pipe.Position.GetThingList(pipe.Map))
+                {
+                    if (other != pipe && other is Building_PhobosGasPipe { Spawned: true } piece && piece.Kind == Kind) { laid[cell] = piece; break; }
+                }
+            }
+        }
         Changed();
     }
 
@@ -141,6 +159,16 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         places.Clear();
         runOf.Clear();
         var cells = new HashSet<PipeCell>(laid.Keys);
+        // A pipe of this kind under a machine with a port on it is no part of any run (Framework 0.775.0): the machine's underside is its own pipe, so one left
+        // under it from before machines took up what they stand on (PipeUndersides) never joins its far sides past it.
+        foreach (CompPhobosPlant machine in machines)
+        {
+            if (!machine.PortsOf(Kind).Any()) continue;
+            foreach (IntVec3 under in machine.parent.OccupiedRect())
+            {
+                if (cells.Remove(Cell(under))) laid[Cell(under)].Carry(null, null, 0);
+            }
+        }
         // The whole underside of each machine is laid with its pipe (Framework 0.760.0, the owner's direction of 17 Dec 2026): each edge cell is a place where it
         // meets a pipe. A machine with one store on this pipe is joined at all of them; one with several, such as the launch silo's kerosene and oxygen, is joined
         // at each edge by the store whose good is on what that edge faces, found once the others are placed.
@@ -527,6 +555,19 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     (PhobosPipedDef, PhobosPipedDef)? Named((string one, string other)? clash) => clash is { } found && Good(found.one) is { } one && Good(found.other) is { } other ? (one, other) : null;
 
     public bool HasPipe(IntVec3 cell) => laid.ContainsKey(Cell(cell));
+
+    /// <summary>The piece of this kind on a cell, or null.</summary>
+    public Building_PhobosGasPipe? PieceAt(IntVec3 cell) => laid.GetValueOrDefault(Cell(cell));
+
+    /// <summary>The machine standing on a cell whose underside is laid with this kind of pipe, or null (Framework 0.775.0).</summary>
+    public CompPhobosPlant? MachineOver(IntVec3 cell)
+    {
+        foreach (CompPhobosPlant machine in machines)
+        {
+            if (machine.parent.OccupiedRect().Contains(cell) && machine.PortsOf(Kind).Any()) return machine;
+        }
+        return null;
+    }
 
     // ---- What flows ----
 

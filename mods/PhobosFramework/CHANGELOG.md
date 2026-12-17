@@ -4,6 +4,35 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.775.0] - 2026-12-18 - Draft
+
+From the owner's report of 18 Dec 2026: a works machine built over pipes left them under it and did not join them. A machine now takes up the
+pipe beneath it as the game's power buildings take up conduits, and the network treats its footprint as its own pipe, as parked vehicles'
+own pipes and conduits already were. The owner's proposal of one model for vehicles' and buildings' pipes is recorded in
+docs/development/pipe-undersides.md. No setting is new or changed.
+
+### Changed
+
+- **A machine built over a pipe it uses takes that pipe up**, as a power building takes up the conduit under it: the pipe goes as building
+  starts and gives back what taking it apart would. A pipe of a kind the machine has no use for passes under it untouched.
+- **A pipe can no longer be laid under a works machine that has its own**: the machine's whole underside already is that pipe, so lay it
+  up to the machine's side and it joins.
+- **A valve can be set into a pipe that is already laid**, and a pipe sunk under the floor or brought back up, by placing it over the old
+  one: a builder takes the old piece up first, as with the game's own walls and conduits.
+
+### Fixed
+
+- **A pipe left under a machine from before no longer joins its far sides past it**, so two goods can never meet under a machine and a
+  machine on a line is joined by its edges, as one placed beside it is.
+- **A valve built on the same cell as a pipe now works**: before, whichever the game put back first at a load counted, and the valve could
+  do nothing.
+
+### For modders
+
+- For modders: a machine with a CompProperties_PhobosPlant takes up our pipes and valves of each kind its always-open ports are on, through a
+  postfix on GenSpawn.SpawningWipes (PipeUndersides). Our pipes carry a replace tag for each kind: PhobosGasPipe, PhobosLiquidPipe and
+  PhobosHeatedPipe.
+
 ## [0.774.0] - 2026-12-18 - Draft
 
 The code behind D'thorga Chemistry 0.21.0's tank farm TF9, from the owner's answers of 17 Dec 2026 to cards tf9-line-holds and

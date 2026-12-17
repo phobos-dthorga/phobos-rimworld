@@ -4,6 +4,22 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-18 - Draft
+
+Needs D'thorga Framework 0.775.0. From the owner's report of 18 Dec 2026: a works machine built over pipes left them under it and did not
+join them. No setting is new or changed.
+
+### Changed
+
+- **Machines built over pipes take them up**, as power buildings take up conduits: the steel comes back, and the machine joins the pipes at
+  its sides.
+- **A valve can be set into a laid gas pipe**, and any pipe sunk under the floor or brought back up, by placing the new piece over it.
+
+### Save compatibility
+
+- Pipes already lying under a machine stay where they are, hidden by it, and no longer join anything: the machine joins the pipes at its
+  sides instead.
+
 ## [0.21.0] - 2026-12-18 - Draft
 
 Needs D'thorga Framework 0.774.0. From the owner's answers of 17 Dec 2026 to cards tf9-line-holds and tf9-asphalt-user (docs/development/tank-farm.md,

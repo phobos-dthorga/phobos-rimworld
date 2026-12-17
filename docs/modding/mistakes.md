@@ -48,6 +48,7 @@ still waiting to be fixed when written up here.
 | Your code acts on another mod's maps after it renames a type | "Type not found" read as "not that mod's" | With the mod active, fall back to the safe side |
 | A caravan at another mod's trader gets the trader's own buttons and none of yours | Not a fault: a case nobody foresaw, as buttons that ask "is a town here?" | Ask "is a trader of another faction here?" |
 | A building turns, but a fan, gauge or light drawn on it stays put | Pieces placed by an offset measured facing north | Turn each offset, and the piece, by the building's facing |
+| A building put over your pipes leaves them under it; two of your pipe pieces end up on one cell | The game's wipe rule knows only its own conduits and its replace tags | Tell the game what your building takes up, and give same-kind pieces a replace tag |
 
 ## Red errors when another mod is missing
 
@@ -592,6 +593,27 @@ given in the building's own frame may be turned by your effects code already, an
 
 **Ours:** D'thorga Framework's plant looks, on the hydrogen cell and air separator, made to turn on 13 Dec 2026, found on 17 Dec 2026
 while making the tank farm's tanks turn.
+
+## Pipes of your own that buildings don't clear
+
+**What you see.** A player builds one of your machines over one of your pipes. The pipe stays under it, so the run passes the machine
+by underneath, and two goods can meet there. Or a valve and a pipe both end up built on the same cell, and only one of them counts.
+
+**Why.** When something is built, the game asks `GenSpawn.SpawningWipes` what it takes up on its cells. That knows its own cases: a
+power building takes up the power conduit under it, an edifice takes up an edifice, and pieces whose Defs share a `replaceTags` entry
+replace each other (that is how a hidden conduit replaces a conduit). A pipe network a mod makes itself is in none of those, and a
+pipe is no edifice, so nothing is taken up. A placement check that only looks at what is already built lets a second plan go on a
+cell where a plan is waiting, and both get built. And a network that keeps one piece per cell in a dictionary then keeps whichever
+was added last.
+
+**The fix.** Give every piece of one network a shared `replaceTags` entry, a tag for each network, so a valve replaces a pipe and a
+pipe under the floor replaces one above, the game's own way. For a building that should clear the pipe beneath it, add to the game's
+answer with a small postfix on `SpawningWipes`: only ever turn a "no" into a "yes", and leave at once for everything else, as it is
+asked often. Follow the game's own order for plans: a building's plan clears only plans of the pipe, and the pipe itself goes as
+building starts, with the refund a deconstruction gives. Then, for saves made before, have the network ignore any piece left under
+such a building, so the fix holds without deleting anything of the player's.
+
+**Ours:** D'thorga Framework's pipes, from the owner's report of 18 Dec 2026, fixed in Framework 0.775.0 (PipeUndersides).
 
 ## Catching these before players do
 

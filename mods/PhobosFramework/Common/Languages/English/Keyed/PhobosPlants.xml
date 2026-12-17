@@ -113,6 +113,8 @@
   <PhobosPipe_Clash>{ONE} and {OTHER} meet here, so nothing flows. Take out a piece between them.</PhobosPipe_Clash>
   <PhobosPipe_WouldJoin>This would join {ONE} to {OTHER}.</PhobosPipe_WouldJoin>
   <PhobosPipe_CannotHold>The {HOLDER} cannot keep {GOOD}.</PhobosPipe_CannotHold>
+  <PhobosPipe_MachineOwnsUnderside>The {MACHINE} has its own pipe beneath it. Lay this one up to its side and it joins.</PhobosPipe_MachineOwnsUnderside>
+  <PhobosPipe_AlreadyHere>There is already a {PIPE} here.</PhobosPipe_AlreadyHere>
   <PhobosPipe_ValveLabel>Open</PhobosPipe_ValveLabel>
   <PhobosPipe_ValveDesc>Whether gas goes through. Somebody goes to turn it. Shut, it parts the pipe in two, and each side may carry a gas of its own.</PhobosPipe_ValveDesc>
   <PhobosPipe_ValveShut>Shut</PhobosPipe_ValveShut>

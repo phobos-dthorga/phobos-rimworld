@@ -49,6 +49,11 @@
     <constructEffect>ConstructMetal</constructEffect>
     <clearBuildingArea>false</clearBuildingArea>
     <tickerType>Never</tickerType>
+    <!-- A piece of one kind replaces another of the same kind, the game's own way (Chemistry 0.22.0): a valve set into a gas pipe, a pipe sunk under the floor.
+         Each kind has its own tag, so a gas pipe never replaces a liquid one. -->
+    <replaceTags>
+      <li>PhobosGasPipe</li>
+    </replaceTags>
   </ThingDef>
 
   <ThingDef ParentName="PhobosChemistry_GasPipeBase">
@@ -102,6 +107,9 @@
       </linkFlags>
     </graphicData>
     <uiIconPath>Phobos/Chemistry/UI/LiquidPipe</uiIconPath>
+    <replaceTags Inherit="False">
+      <li>PhobosLiquidPipe</li>
+    </replaceTags>
     <building>
       <blueprintGraphicData>
         <texPath>Phobos/Chemistry/Linked/LiquidPipe_Blueprint_Atlas</texPath>
@@ -190,6 +198,9 @@
     </placeWorkers>
     <rotatable>true</rotatable>
     <selectable>true</selectable>
+    <replaceTags>
+      <li>PhobosGasPipe</li>
+    </replaceTags>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
     <constructEffect>ConstructMetal</constructEffect>
