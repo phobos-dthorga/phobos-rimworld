@@ -64,3 +64,12 @@ art was used.
 | PintleBowser_eastm | `4cd60e8f333562e728d87fd2e6354e8462030f8f6ca2c2b631385bdeaf3e9089` |
 | PintleBowser_south | `ba8c9c7f2ab97bbdb7734f8ee767373cd2eed86ba0dd55ac965c5fe5b827ba1e` |
 | PintleBowser_southm | `e692886bf2cadb6a191bab1bc8c4d57a28dd15f569dae652d2b8d2a022afa308` |
+
+## Damage pictures (17 Dec 2026)
+
+Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, `bulk-tanker-damage-tank-1`, OpenAI gpt-image-2, 8 Nov 2026): a different crop for each place, fitted with `scripts/art/export_vehicle.py overlay --marks` (darkness only) and clipped to the vehicle's outline, by `assets/phobos-vehicles/export_damage.py`, which lists every crop and box (agent placements, for the owner to revise). Shown by D'thorga Framework's damage looks below 60% part health. No game or other author's art was used. One set for the fuel, water and paste bowsers and the shower trailer, which share this picture.
+
+| Texture | North SHA-256 | East SHA-256 | South SHA-256 |
+| --- | --- | --- | --- |
+| PintleBowser_DamageChassis | `665b9e04fed6f0fc4419a45debf6046589eceba98c05f30c783a4aa04821d232` | `1c37ff661a167d1ee500ac5da66fa232b9a9112aa3fe9916d3ed04254993311a` | `705ced1d6af7df5f6be624311a38e70c4e90512659fce6630ba033ecc5196214` |
+| PintleBowser_DamageTank | `2a7aee26a6adc9cfb91d31747920b7ee08bf48b49834429a4b16f85301f88547` | `240be25a94134568dfdb3b49cc60cb8a8dd615b51f5eb4720ff940259c99aefc` | `a1670f4b0a7017cac88f26317c8ed5d3907b85c86cafceeb88ac15c6c1cd7d44` |

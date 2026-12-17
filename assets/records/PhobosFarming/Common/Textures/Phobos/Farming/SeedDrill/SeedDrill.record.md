@@ -59,3 +59,12 @@ author's art was used.
 | SeedDrill_Wings_north | `74a6e9bea13863cf3acc8b6fa1cfa6f6931eaf9142dc619c5a7126d0680816fa` |
 | SeedDrill_Wings_east | `951ffcb0da42a1cacfb2d61f51cacb2421b0d5d548c4999e7f1328c35d48511c` |
 | SeedDrill_Wings_south | `33e0f13919b58dbba13c72527b4182c7cb8c6ad8fd17b631d6870c812018c7e9` |
+
+## Damage pictures (17 Dec 2026)
+
+Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, `bulk-tanker-damage-tank-1`, OpenAI gpt-image-2, 8 Nov 2026): a different crop for each place, fitted with `scripts/art/export_vehicle.py overlay --marks` (darkness only) and clipped to the vehicle's outline, by `assets/phobos-vehicles/export_damage.py`, which lists every crop and box (agent placements, for the owner to revise). Shown by D'thorga Framework's damage looks below 60% part health. No game or other author's art was used. The hopper takes its marks turned a quarter, to suit its width.
+
+| Texture | North SHA-256 | East SHA-256 | South SHA-256 |
+| --- | --- | --- | --- |
+| SeedDrill_DamageFrame | `1e7d74a160d0c5a36ef2bc6d16726a56b1b80905b96858660b2ee503c0ac546c` | `9f53f319ee66a8f6fa744fa01b563f7ee45fcc343f83660acc3f5aac9287cefc` | `d3c48161091ba5523dc1d8cd6bf259b437daef0da4c07ecfb104292cf651ba66` |
+| SeedDrill_DamageHopper | `bddd0fefabf447fb4bb2e77c46db25829a5c95c0c36f4c9b56aff8142ad92eb1` | `ed0aaa53164a501563e7b99114cc50c9fc05519df3181126ef51645d27f9ce72` | `3ff254952b3edc92980768a8527b8f20826295bdcc058ac2f30114855cd8f979` |

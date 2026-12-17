@@ -50,3 +50,12 @@ shader is plain Cutout. The drawing, its outline and every overlay's fit are unc
 | BillyFieldKitchen_north | `ec94355f92aa85681a11b6df5e9f2b852b6e642c2bd7713732cbe17e0c7d7074` |
 | BillyFieldKitchen_east | `27ff3437007dd8acac7840947d7ecfeaa9f6c50ac3be02e048dd377c6bdc48ba` |
 | BillyFieldKitchen_south | `6aa3217fdcdeeaf248adb9c65fad8474ad9442e7b480f2eb022806d030e190ab` |
+
+## Damage pictures (17 Dec 2026)
+
+Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, `bulk-tanker-damage-tank-1`, OpenAI gpt-image-2, 8 Nov 2026): a different crop for each place, fitted with `scripts/art/export_vehicle.py overlay --marks` (darkness only) and clipped to the vehicle's outline, by `assets/phobos-vehicles/export_damage.py`, which lists every crop and box (agent placements, for the owner to revise). Shown by D'thorga Framework's damage looks below 60% part health. No game or other author's art was used.
+
+| Texture | North SHA-256 | East SHA-256 | South SHA-256 |
+| --- | --- | --- | --- |
+| BillyFieldKitchen_DamageBody | `8a12c2544acd37732843ca9b9aae811cccb921e81561f05fbe5aae09908842ee` | `a00059afd51c4953fa7e80920c9ada4b06aa185796d4777bde712f168fd5a0f5` | `060d725ecc17053c0a8a3fec57553a77d43bbd8e638067ac51d6c25ef5007cf1` |
+| BillyFieldKitchen_DamageChassis | `644bec547aca5fcea717c751a4639cef255d5d3b3c088530a8de6d6d60e2b615` | `cd1e4c3a5b4fce3ddb5c522df3c62950d2c3501d32f0818dacde730292e67dbe` | `92a372c467153d7b4d987b3e4f96acab7269ecb54bb590b77c0e66076aad4c64` |

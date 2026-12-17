@@ -32,11 +32,11 @@ Every mod is RimWorld 1.7 only. These numbers are kept in step with each mod's A
 | Mod | Version | README |
 | --- | --- | --- |
 | **D'thorga Framework** | 0.751.0 | [README](../mods/PhobosFramework/README.md) |
-| **D'thorga Vehicles** | 0.162.0 | [README](../mods/PhobosVehicles/README.md) |
+| **D'thorga Vehicles** | 0.163.0 | [README](../mods/PhobosVehicles/README.md) |
 | **D'thorga Medical** | 0.52.0 | [README](../mods/PhobosMedical/README.md) |
 | **D'thorga Factory Additions** | 0.20.1 | [README](../mods/PhobosFactoryAdditions/README.md) |
 | **D'thorga Patches** | 0.63.0 | [README](../mods/PhobosPatches/README.md) |
-| **D'thorga Farming** | 0.18.0 | [README](../mods/PhobosFarming/README.md) |
+| **D'thorga Farming** | 0.19.0 | [README](../mods/PhobosFarming/README.md) |
 | **D'thorga Chemistry** | 0.17.0 | [README](../mods/PhobosChemistry/README.md) |
 | **D'thorga Weather** | 0.5.0 | [README](../mods/PhobosWeather/README.md) |
 | **D'thorga Submarines** | 0.4.0 | [README](../mods/PhobosSubmarines/README.md) |

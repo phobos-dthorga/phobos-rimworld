@@ -8,9 +8,11 @@ clip a pixel off only ends a crack a pixel early. A windscreen strip takes the w
 the master's cracks in rows at a windscreen's crack size. East is north turned 90 degrees clockwise and south 180 degrees, as our vehicle
 pictures are. Masters are never changed; the outputs are new files.
 
-    python assets/vehicle-systems/lay_cracked_glass.py MASTER.png BODY_north.png OUT_PREFIX
+    python assets/vehicle-systems/lay_cracked_glass.py MASTER.png BODY_north.png OUT_PREFIX [FROM TO]
 
-writes OUT_PREFIX_north.png, _east.png and _south.png on the body's canvas, transparent but for the cracks.
+writes OUT_PREFIX_north.png, _east.png and _south.png on the body's canvas, transparent but for the cracks. FROM and TO, shares of the
+vehicle's length from its front, say where its glass is looked for: a truck's windscreen is at the front (the default, 0 to FRONT_SHARE),
+a tractor's cab sits behind its bonnet (D'thorga Farming 0.19.0, 0.35 to 0.95).
 """
 import sys
 from pathlib import Path
@@ -40,12 +42,12 @@ def panes(rgb: np.ndarray, alpha: np.ndarray) -> tuple[np.ndarray, int]:
     return ndimage.label(inside)
 
 
-def find_box(body: np.ndarray) -> tuple[int, int, int, int]:
-    """The glass's box: the glass-coloured panes within the front of the vehicle, padded."""
+def find_box(body: np.ndarray, within: tuple[float, float] = (0.0, FRONT_SHARE)) -> tuple[int, int, int, int]:
+    """The glass's box: the glass-coloured panes within the given shares of the vehicle's length (its front, by default), padded."""
     rgb, alpha = body[..., :3].astype(int), body[..., 3]
     ys, _ = np.where(alpha > 200)
     front, back = ys.min(), ys.max()
-    limit = front + (back - front) * FRONT_SHARE
+    start, limit = front + (back - front) * within[0], front + (back - front) * within[1]
     labels, count = panes(rgb, alpha)
     boxes = []
     for label in range(1, count + 1):
@@ -53,10 +55,10 @@ def find_box(body: np.ndarray) -> tuple[int, int, int, int]:
         if pane.sum() < SMALLEST_PANE * 4 or not is_glass_colour(rgb[pane].mean(axis=0)):
             continue
         py, px = np.where(pane)
-        if py.mean() <= limit:
+        if start <= py.mean() <= limit:
             boxes.append((px.min(), py.min(), px.max() + 1, py.max() + 1))
     if not boxes:
-        raise SystemExit('no glass found at the front of the picture')
+        raise SystemExit(f'no glass found between {within[0]} and {within[1]} of the picture\'s length')
     h, w = alpha.shape
     return (max(0, int(min(b[0] for b in boxes)) - BOX_PADDING), max(0, int(min(b[1] for b in boxes)) - BOX_PADDING),
             min(w, int(max(b[2] for b in boxes)) + BOX_PADDING), min(h, int(max(b[3] for b in boxes)) + BOX_PADDING))
@@ -120,12 +122,13 @@ def cracks_for(marks: Image.Image, width: int, height: int) -> Image.Image:
 
 
 def main() -> int:
-    if len(sys.argv) != 4:
+    if len(sys.argv) not in (4, 6):
         print(__doc__)
         return 2
     master_path, body_path, out = sys.argv[1], sys.argv[2], sys.argv[3]
+    within = (float(sys.argv[4]), float(sys.argv[5])) if len(sys.argv) == 6 else (0.0, FRONT_SHARE)
     body = np.array(Image.open(body_path).convert('RGBA'))
-    x0, y0, x1, y1 = box = find_box(body)
+    x0, y0, x1, y1 = box = find_box(body, within)
     marks = light_marks_to_alpha(crop_to_glass(Image.open(master_path)).convert('RGB'))
     piece = np.array(cracks_for(marks, x1 - x0, y1 - y0))
     mask = glass_mask(body, box)

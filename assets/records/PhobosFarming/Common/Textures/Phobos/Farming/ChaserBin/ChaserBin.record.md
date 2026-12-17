@@ -31,3 +31,12 @@ author's art was used.
 | ChaserBin_north | `5b423a9c30789ba951b97d51e905e13d9eae77c93826431d4dded3ecf0f37685` |
 | ChaserBin_east | `5dee6b62c1054b723065f4a650cbc30311b4f0531aa20f1e49af4350eb8ca906` |
 | ChaserBin_south | `1f5d2bc66795be00d848bec1e83fd467fd61b334b14d2c7b127d9720d1f33e08` |
+
+## Damage pictures (17 Dec 2026)
+
+Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, `bulk-tanker-damage-tank-1`, OpenAI gpt-image-2, 8 Nov 2026): a different crop for each place, fitted with `scripts/art/export_vehicle.py overlay --marks` (darkness only) and clipped to the vehicle's outline, by `assets/phobos-vehicles/export_damage.py`, which lists every crop and box (agent placements, for the owner to revise). Shown by D'thorga Framework's damage looks below 60% part health. No game or other author's art was used.
+
+| Texture | North SHA-256 | East SHA-256 | South SHA-256 |
+| --- | --- | --- | --- |
+| ChaserBin_DamageChassis | `2a234d968fc5f6c0dfc658baa908c98f642878d65e31fc866e1540b152312869` | `160da84d97a88d9abdddef9b9399b753dd013097f28422261efacb912fa2d909` | `d761d6f8c6c593998458946876b5f87e7500ed86899f042e11024e5f33b7aa41` |
+| ChaserBin_DamageHopper | `614357178125e666673f660f8a518e9768927bd5e79e2aa7519d87c5dee50e19` | `05ee8c402526790974bbcfc6e840c5aed47a4a441c1a4fc3c24b91e524ba937e` | `35b7d1ebb45da75a51b2046638c8116c5b36f70ba70c0e9846e75ab2ba9db21a` |

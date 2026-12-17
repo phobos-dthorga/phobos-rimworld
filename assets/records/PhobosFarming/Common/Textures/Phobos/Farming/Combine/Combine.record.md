@@ -66,3 +66,14 @@ author's art was used.
 | Combine_north | `48caa057c5391835efc5485c2e3a928cc2a67c49b10454256844bf34be6c3ff9` |
 | Combine_east | `692c8c57e079bbe9c2ede043ad747aa22fcd07ac4a09fdb692eba9c82d7ab133` |
 | Combine_south | `3daa52920a2a828eb3a824fc04e6293ecd361a78955fb9dd6417557bef3f26cd` |
+
+## Damage pictures (17 Dec 2026)
+
+Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, `bulk-tanker-damage-tank-1`, OpenAI gpt-image-2, 8 Nov 2026): a different crop for each place, fitted with `scripts/art/export_vehicle.py overlay --marks` (darkness only) and clipped to the vehicle's outline, by `assets/phobos-vehicles/export_damage.py`, which lists every crop and box (agent placements, for the owner to revise). The cracks over the glass (`_DamageGlass`) are laid from our cracked windscreen master (`cracked-windscreen-1`, picked by the owner on 23 Nov 2026) by `assets/vehicle-systems/lay_cracked_glass.py`, kept to the vehicle's own panes. Shown by D'thorga Framework's damage looks below 60% part health, the glass below 70%. No game or other author's art was used. Clipped to the body alone, so no mark falls on a grain front.
+
+| Texture | North SHA-256 | East SHA-256 | South SHA-256 |
+| --- | --- | --- | --- |
+| Combine_DamageCab | `075b63b00d74170afaeadf52bee0963a8457474106c176ea6cb3336a0a9f09ff` | `fc3d78e057be1f81cb7d5f19588503e9b1c029329da90a0c5b5b8231f12642a3` | `7dcb64c619976aaf09206aafce60a1c9c5490b3defe1373e62ab7c44477b85e3` |
+| Combine_DamageChassis | `cb42f5f0beefd9addc917479b6e023375eba48d23d4ae6805cc3eeed4fe332ca` | `f530f3db648db67c98268435a8c8141c21f74c1cb6bc56bd0195e463bcce07ac` | `33bb6ab1bff0adea4efe2b70da187f6a38d22c6a0300581072a74ea7c87e1005` |
+| Combine_DamageGlass | `2bff06ae65e6cab985ed45ebf78dcbd1e1dcf0ba9e2637dfc06fad4d639c79e6` | `dc3792250ee75e9d0f708b4fec584b286cab32e6685998dcb106780717fd122e` | `947e85b3c3f4a6b58c63587348e71522de67e9c1a39c977478e4f207cbc3b78f` |
+| Combine_DamageGrainTank | `e78577f8296eda9400d1a105d42e819afeece0f59dd236ea15b1eae332af3efb` | `91ad2ef35372f099d2a3139ec3875af5c54aaf35b82aa62006ef1c972767125b` | `754d03c13f2933e9b4c8c5851f11605140259cc030f03f7a893e132704a5c2bc` |

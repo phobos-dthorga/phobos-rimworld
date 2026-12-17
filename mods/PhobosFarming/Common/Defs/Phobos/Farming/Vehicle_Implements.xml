@@ -228,6 +228,24 @@
       <li Class="Vehicles.CompProperties_UpgradeTree">
         <def>Phobos_Plough_UpgradeTree</def>
       </li>
+      <!-- Damage looks (D'thorga Farming 0.19.0; docs/development/damage-marks.md): soot, holes and
+           tears over each part below 60 % of its health. Made free by assets/phobos-vehicles/export_damage.py. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">
+        <looks>
+          <li>
+            <part>Frame</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Farming/Plough/Plough_DamageFrame</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(4, 4)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+        </looks>
+      </li>
     </comps>
   </Vehicles.VehicleDef>
 
@@ -329,6 +347,24 @@
           </li>
         </slots>
       </li>
+      <!-- Damage looks (D'thorga Farming 0.19.0; docs/development/damage-marks.md): soot, holes and
+           tears over each part below 60 % of its health. Made free by assets/phobos-vehicles/export_damage.py. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">
+        <looks>
+          <li>
+            <part>Frame</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Farming/Cultivator/Cultivator_DamageFrame</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(4, 4)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+        </looks>
+      </li>
     </comps>
   </Vehicles.VehicleDef>
 
@@ -386,6 +422,24 @@
             </looks>
           </li>
         </slots>
+      </li>
+      <!-- Damage looks (D'thorga Farming 0.19.0; docs/development/damage-marks.md): soot, holes and
+           tears over each part below 60 % of its health. Made free by assets/phobos-vehicles/export_damage.py. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">
+        <looks>
+          <li>
+            <part>Frame</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Farming/CultivatorLight/CultivatorLight_DamageFrame</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(4, 4)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+        </looks>
       </li>
     </comps>
   </Vehicles.VehicleDef>
@@ -566,6 +620,36 @@
             </looks>
           </li>
         </slots>
+      </li>
+      <!-- Damage looks (D'thorga Farming 0.19.0; docs/development/damage-marks.md): soot, holes and
+           tears over each part below 60 % of its health. Made free by assets/phobos-vehicles/export_damage.py. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">
+        <looks>
+          <li>
+            <part>Hopper</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Farming/SeedDrill/SeedDrill_DamageHopper</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(4, 5)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>Frame</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Farming/SeedDrill/SeedDrill_DamageFrame</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(4, 5)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+        </looks>
       </li>
     </comps>
   </Vehicles.VehicleDef>

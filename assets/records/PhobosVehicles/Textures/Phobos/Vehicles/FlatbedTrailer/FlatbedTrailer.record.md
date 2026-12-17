@@ -75,3 +75,12 @@ shader is plain Cutout. The drawing, its outline and every overlay's fit are unc
 | FlatbedTrailer_north | `46005f7edc3ba2d9a74fdd14e79fbef8058818d61e1b32d8b888f4b50ac2241a` |
 | FlatbedTrailer_east | `eaae9ee4badc90b760c2e2f2bb5cb8d18af57bdb1e39ab3bc85cd395cdf89d06` |
 | FlatbedTrailer_south | `6d40c376b5d870549bb5eacc1322e177f23fbd5c5b4bfe8e9c88901596fc5602` |
+
+## Damage pictures (17 Dec 2026)
+
+Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, `bulk-tanker-damage-tank-1`, OpenAI gpt-image-2, 8 Nov 2026): a different crop for each place, fitted with `scripts/art/export_vehicle.py overlay --marks` (darkness only) and clipped to the vehicle's outline, by `assets/phobos-vehicles/export_damage.py`, which lists every crop and box (agent placements, for the owner to revise). Shown by D'thorga Framework's damage looks below 60% part health. No game or other author's art was used.
+
+| Texture | North SHA-256 | East SHA-256 | South SHA-256 |
+| --- | --- | --- | --- |
+| FlatbedTrailer_DamageChassis | `09ad87ad376c49779eadaf938ab4baf372be991c1c11e6497e1191c905af5607` | `c4d309bcad6c310c3538a2d6f6364ca7ac168c391d44040c69ae85cc202081c4` | `7d1a70e62259b50804d604ed30c097b1eb2c5488960241e5f1de9f40426be14b` |
+| FlatbedTrailer_DamageDeck | `6c05b350dd3cc1b9fc3264d428bdebfb7ee37eadc156233e6ca9edf9ed214630` | `da4cf2c1dfff51c3b20df4e0e5f246322e2ab15854097a347bc3d9ed8aee435d` | `b12e3eac17e5f153df3afe8d66e3357bc5af0e3b1d89f8d96f8678eaceff0c0f` |

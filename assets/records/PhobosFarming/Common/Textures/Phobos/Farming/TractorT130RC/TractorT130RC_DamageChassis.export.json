@@ -1,0 +1,21 @@
+{
+  "master": "assets/phobos-vehicles/generated/derived-2026-11-12/bulk-tanker-damage-body-1-crop-0-600-768-1400-on-1024x1792.png",
+  "master_sha256": "1cef9200e522f2b2d483332a9b578c26814c649699d52634c7c2079c49162930",
+  "files": {
+    "TractorT130RC_DamageChassis_north.png": "d136931fad0cb7eb580714e179735b93978de973e2391c7445c076cb60e98ab8",
+    "TractorT130RC_DamageChassis_east.png": "24f32e27ff9ce46729b03fce43c934946b466a2aa25dde1ed9a0b01a8d0d9fe5",
+    "TractorT130RC_DamageChassis_south.png": "830702e03e74c04d02d4040fb465300a048c4dc2cb72036c97692f6e256a2f8b"
+  },
+  "date": "2026-12-17",
+  "tool": "scripts/art/export_vehicle.py",
+  "kind": "marks",
+  "like": "TractorT130RC.transform.json",
+  "fit": [
+    150,
+    80,
+    880,
+    760
+  ],
+  "holes": [],
+  "ai_mask": null
+}

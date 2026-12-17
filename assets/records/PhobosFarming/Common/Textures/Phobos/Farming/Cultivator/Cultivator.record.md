@@ -65,3 +65,11 @@ art was used.
 | Cultivator_north | `1aa8c19ba5d9cadac2d9c7d0d811d9e1d6a3323bcbe8ac4636bb960c5e0b29be` |
 | Cultivator_east | `6c41620bac01eb1e8de97d61aebab26feb8e00ad2f29bba1d957120a3391a638` |
 | Cultivator_south | `ee466caf6210842f6aa23278849b7d31a76fb31dac1bc074e691ceb7eeaae0ed` |
+
+## Damage pictures (17 Dec 2026)
+
+Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, `bulk-tanker-damage-tank-1`, OpenAI gpt-image-2, 8 Nov 2026): a different crop for each place, fitted with `scripts/art/export_vehicle.py overlay --marks` (darkness only) and clipped to the vehicle's outline, by `assets/phobos-vehicles/export_damage.py`, which lists every crop and box (agent placements, for the owner to revise). Shown by D'thorga Framework's damage looks below 60% part health. No game or other author's art was used.
+
+| Texture | North SHA-256 | East SHA-256 | South SHA-256 |
+| --- | --- | --- | --- |
+| Cultivator_DamageFrame | `fa68cd8c23cff3677c0bba5c7cc3a863ccca18461cdc5e56b5d3fb8ae51f078a` | `e6d9c53a6d5131712f2a3a0009695e91efff7a1986cfc29636b4e8034f169447` | `7d901f936130279b614d519dc7e797ec1c15a0313ecef0e62898e231511b4a96` |

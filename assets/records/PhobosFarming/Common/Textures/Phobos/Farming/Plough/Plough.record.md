@@ -80,3 +80,11 @@ author's art was used.
 | Plough_Wings_north | `316fcf405e5ce706c41838dc1a6967d7d5dfedbd2118b5865b7697c61b750184` |
 | Plough_Wings_east | `0c4c0df7b54530294b075466292936a24fa57122be39474f6dc8c259c33da965` |
 | Plough_Wings_south | `4ac3a78998bc5dd4e282ec9a53ef02736b31ab3f8bc43412a5f33fa33459e763` |
+
+## Damage pictures (17 Dec 2026)
+
+Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, `bulk-tanker-damage-tank-1`, OpenAI gpt-image-2, 8 Nov 2026): a different crop for each place, fitted with `scripts/art/export_vehicle.py overlay --marks` (darkness only) and clipped to the vehicle's outline, by `assets/phobos-vehicles/export_damage.py`, which lists every crop and box (agent placements, for the owner to revise). Shown by D'thorga Framework's damage looks below 60% part health. No game or other author's art was used. Clipped to both sides' outlines at once (Plough and Plough_Turned), as only one is drawn at a time: the marks keep to what both share, the beam, the headstock and the mouldboards' roots, so they are light.
+
+| Texture | North SHA-256 | East SHA-256 | South SHA-256 |
+| --- | --- | --- | --- |
+| Plough_DamageFrame | `1fd8a353365e4b48eddb9de48101c399d4ec9aca0868818f3aaac187e132d17b` | `4693ef2794b5da1a1c7870274a8259d29b099738e1e6bea9bb25e5f942defe7f` | `e6d25b1ce5e695b20b0d658f9f616c3dd535c0ca95f3fa8f62cbfe4960de9089` |

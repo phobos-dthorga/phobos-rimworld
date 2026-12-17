@@ -68,3 +68,12 @@ author's art was used.
 | TractorT60F_Weights_north | `2a298c76275fedfe18fb480a8475171017335ccca505c044bb7d8777aab60aa9` |
 | TractorT60F_Weights_east | `3283a5cf7982cc20754225b2cd70394c5192cff178c447c405bea52a8edbe302` |
 | TractorT60F_Weights_south | `98ec8df9ca6daf2057375c04a53ec4dac56d7831321b9378c6d7aaac29394f95` |
+
+## Damage pictures (17 Dec 2026)
+
+Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, `bulk-tanker-damage-tank-1`, OpenAI gpt-image-2, 8 Nov 2026): a different crop for each place, fitted with `scripts/art/export_vehicle.py overlay --marks` (darkness only) and clipped to the vehicle's outline, by `assets/phobos-vehicles/export_damage.py`, which lists every crop and box (agent placements, for the owner to revise). Shown by D'thorga Framework's damage looks below 60% part health. No game or other author's art was used. No glass look: the roof covers the cab from above.
+
+| Texture | North SHA-256 | East SHA-256 | South SHA-256 |
+| --- | --- | --- | --- |
+| TractorT60F_DamageCab | `906ed627597d0890aea95f2f759038387ee52af3d369ad086e03e03c28b4329d` | `30b9df61759a8a925f49e28876698203fec0ba60882cda35f3a82341579c78af` | `b950add047cc70cf87e8e81e507287ca6feeb21308c6926d0f91c97677d5f44a` |
+| TractorT60F_DamageChassis | `60395b5fb803aab4cb959cbb08dcffa5201defe132165938e74438b829708240` | `9ef9467eb445bb6f341616db38dcd8e3fd1bf917ab0efa16fb681576ee9c9e78` | `9f54fd23696c524c9fd88aefc0d08ab26fa7beb8c6042f1e0d271087c3ec192b` |

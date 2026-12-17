@@ -1,0 +1,21 @@
+{
+  "master": "assets/phobos-vehicles/generated/derived-2026-11-12/bulk-tanker-damage-body-1-crop-0-500-768-1200-on-1152x2048.png",
+  "master_sha256": "5bde7aa6294fb6cebe84257a774b5836d4b721b31c2224c9227816997c5fc262",
+  "files": {
+    "TractorT400Front_DamageCab_north.png": "f7c0df9501b5f2a936992ca246c4b9b412b99210dd9be5a94a407001df3a4ffb",
+    "TractorT400Front_DamageCab_east.png": "1b514517e26a27ee1e324960734d0fd391ca9ca8108592c88986eeb83745292b",
+    "TractorT400Front_DamageCab_south.png": "37fdf50fa2f93d0b527eaf8f44948d3ce41549ad8b9877b37f532470b21d3ec8"
+  },
+  "date": "2026-12-17",
+  "tool": "scripts/art/export_vehicle.py",
+  "kind": "marks",
+  "like": "TractorT400Front.transform.json",
+  "fit": [
+    150,
+    640,
+    1000,
+    1160
+  ],
+  "holes": [],
+  "ai_mask": null
+}

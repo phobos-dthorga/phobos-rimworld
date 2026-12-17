@@ -1,0 +1,21 @@
+{
+  "master": "assets/phobos-vehicles/generated/derived-2026-11-12/bulk-tanker-damage-tank-1-crop-0-400-768-1300-on-896x1152.png",
+  "master_sha256": "db72422d12d323fd0314996789d560860cf34fa17597f07a14f7050242845310",
+  "files": {
+    "SeedDrill_DamageFrame_north.png": "bc3be7fc1af1ab2e738302a53dcb47fa0c64c707d1f5340fde72ca095300a4b4",
+    "SeedDrill_DamageFrame_east.png": "21e629ccb3b411fe4e27e899ae53a0dd25bd9eeaf9bcefe13091e5c23d8d3cb0",
+    "SeedDrill_DamageFrame_south.png": "5a02bf0e33499a917eb2c09c07ed6871a7457fff14f29def5d856dd21b30d3d2"
+  },
+  "date": "2026-12-17",
+  "tool": "scripts/art/export_vehicle.py",
+  "kind": "marks",
+  "like": "SeedDrill.transform.json",
+  "fit": [
+    22,
+    25,
+    871,
+    1029
+  ],
+  "holes": [],
+  "ai_mask": null
+}

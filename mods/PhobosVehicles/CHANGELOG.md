@@ -4,6 +4,18 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.163.0] - 2026-12-17 - Draft
+
+No setting is new or changed. The owner's word of 17 Dec 2026, batch 1 of the damage marks' Next list (docs/development/damage-marks.md),
+with D'thorga Framework 0.749.0's shared damage marks. The pictures are made free from the bulk tanker's damage marks; where each mark
+sits is the agent's, for the owner to revise.
+
+### Added
+
+- **The bowsers, the field kitchen and the flatbed and shower trailers show their damage**: below 60% health their tank, kitchen body,
+  deck or chassis is sooted, holed and torn, each on its own part and inside the trailer's outline, and the marks clear once it is
+  repaired. The fuel, water and paste bowsers and the shower trailer share the same marks, as they share one trailer.
+
 ## [0.162.0] - 2026-12-17 - Draft
 
 No setting is new or changed. The owner's word of 17 Dec 2026, "Give the garbage truck's compactor its own hydraulics", with D'thorga

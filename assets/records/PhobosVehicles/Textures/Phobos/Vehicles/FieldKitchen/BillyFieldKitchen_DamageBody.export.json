@@ -1,0 +1,21 @@
+{
+  "master": "assets/phobos-vehicles/generated/derived-2026-11-12/bulk-tanker-damage-body-1-crop-0-0-768-1536-on-896x1792.png",
+  "master_sha256": "0bb16a0e4cb8f0d361a2c82dc38560e81e4c4f8a35cc7ca54bda3b45ca185267",
+  "files": {
+    "BillyFieldKitchen_DamageBody_north.png": "bab71de26b9a4d550c7e34ff760a331e36a6c39a0fc68009379f4fa4c68e6dd0",
+    "BillyFieldKitchen_DamageBody_east.png": "9cd9e1d0056c419c4c82fd57fb8652e1756cb854447d65cf0ea791b40e95ee69",
+    "BillyFieldKitchen_DamageBody_south.png": "a40835fee535af1c12539cd7e0236889b94f55caf7b47bedabfcd8de18650afb"
+  },
+  "date": "2026-12-17",
+  "tool": "scripts/art/export_vehicle.py",
+  "kind": "marks",
+  "like": "BillyFieldKitchen.transform.json",
+  "fit": [
+    250,
+    280,
+    665,
+    1690
+  ],
+  "holes": [],
+  "ai_mask": null
+}

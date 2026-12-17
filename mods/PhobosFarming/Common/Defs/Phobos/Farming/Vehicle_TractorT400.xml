@@ -292,6 +292,49 @@
           </li>
         </slots>
       </li>
+      <!-- Damage looks (D'thorga Farming 0.19.0; docs/development/damage-marks.md): soot, holes and
+           tears over each part below 60 % of its health, and cracks over the glass below 70 %. Made free by assets/phobos-vehicles/export_damage.py. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">
+        <looks>
+          <li>
+            <part>PhobosGlass</part>
+            <belowHealth>0.7</belowHealth>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Farming/TractorT400/TractorT400Front_DamageGlass</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(5, 5)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>3</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>Chassis</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Farming/TractorT400/TractorT400Front_DamageChassis</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(5, 5)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>Cab</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Farming/TractorT400/TractorT400Front_DamageCab</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(5, 5)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+        </looks>
+      </li>
     </comps>
   </Vehicles.VehicleDef>
 
@@ -354,6 +397,49 @@
             </looks>
           </li>
         </slots>
+      </li>
+      <!-- Damage looks (D'thorga Farming 0.19.0; docs/development/damage-marks.md): soot, holes and
+           tears over each part below 60 % of its health, and cracks over the glass below 70 %. Made free by assets/phobos-vehicles/export_damage.py. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">
+        <looks>
+          <li>
+            <part>PhobosGlass</part>
+            <belowHealth>0.7</belowHealth>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Farming/TractorT400B/TractorT400BFront_DamageGlass</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(5, 5)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>3</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>Chassis</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Farming/TractorT400B/TractorT400BFront_DamageChassis</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(5, 5)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>Cab</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Farming/TractorT400B/TractorT400BFront_DamageCab</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(5, 5)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+        </looks>
       </li>
     </comps>
   </Vehicles.VehicleDef>
@@ -514,6 +600,24 @@
         <drawbarPart>Pivot</drawbarPart>
         <drivenAxle>true</drivenAxle>
       </li>
+      <!-- Damage looks (D'thorga Farming 0.19.0; docs/development/damage-marks.md): soot, holes and
+           tears over each part below 60 % of its health. Made free by assets/phobos-vehicles/export_damage.py. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">
+        <looks>
+          <li>
+            <part>Chassis</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Farming/TractorT400/TractorT400Rear_DamageChassis</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(5, 5)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+        </looks>
+      </li>
     </comps>
   </Vehicles.VehicleDef>
 
@@ -545,6 +649,24 @@
         <jackKnifeDegrees>40</jackKnifeDegrees>
         <drawbarPart>Pivot</drawbarPart>
         <drivenAxle>true</drivenAxle>
+      </li>
+      <!-- Damage looks (D'thorga Farming 0.19.0; docs/development/damage-marks.md): soot, holes and
+           tears over each part below 60 % of its health. Made free by assets/phobos-vehicles/export_damage.py. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">
+        <looks>
+          <li>
+            <part>Chassis</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Farming/TractorT400B/TractorT400BRear_DamageChassis</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(5, 5)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+        </looks>
       </li>
     </comps>
   </Vehicles.VehicleDef>

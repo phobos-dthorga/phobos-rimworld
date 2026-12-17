@@ -4,6 +4,24 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-17 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.749.0, whose damage marks these use. The owner's word of 17 Dec 2026, batch 1 of
+the damage marks' Next list (docs/development/damage-marks.md). The pictures are made free from the bulk tanker's damage marks; where each
+mark sits is the agent's, for the owner to revise.
+
+### Added
+
+- **Tractors, the combine, the chaser bin and the implements show their damage**: below 60% health a part is sooted, holed and torn where
+  it sits, a tractor's bonnet or cab, the combine's cab, grain tank or engine deck, a hopper, an implement's frame, and the marks clear once
+  it is repaired. The plough's marks keep to what both its sides share, so they show whichever side is down.
+- **Cab glass cracks**: below 70% the glass of the T130, the T400 and the combine shows cracks over its own panes. The T60's roof covers
+  its glass, so it shows none from above.
+
+### Compatibility and limits
+
+- A vehicle already in a save shows its marks at once, from its parts' health as they are.
+
 ## [0.18.0] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.688.0, which holds the traders' stock lines.

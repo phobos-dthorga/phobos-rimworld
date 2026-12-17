@@ -59,3 +59,13 @@ author's art was used.
 | TractorT130_Tank_north | `149d3d70650e1c27ee790d1d7fd6cd5cd4ef2657027fbb300e3f29497a2c09cd` |
 | TractorT130_Tank_east | `9dd490724268b0908bbd248c098db6a4f8ab513760cc1991b4174f02edb2f98d` |
 | TractorT130_Tank_south | `24716fa6f1750056dde1f4b5f33c108cd2ce792df0f793d119954ed79538a7e3` |
+
+## Damage pictures (17 Dec 2026)
+
+Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, `bulk-tanker-damage-tank-1`, OpenAI gpt-image-2, 8 Nov 2026): a different crop for each place, fitted with `scripts/art/export_vehicle.py overlay --marks` (darkness only) and clipped to the vehicle's outline, by `assets/phobos-vehicles/export_damage.py`, which lists every crop and box (agent placements, for the owner to revise). The cracks over the glass (`_DamageGlass`) are laid from our cracked windscreen master (`cracked-windscreen-1`, picked by the owner on 23 Nov 2026) by `assets/vehicle-systems/lay_cracked_glass.py`, kept to the vehicle's own panes. Shown by D'thorga Framework's damage looks below 60% part health, the glass below 70%. No game or other author's art was used.
+
+| Texture | North SHA-256 | East SHA-256 | South SHA-256 |
+| --- | --- | --- | --- |
+| TractorT130_DamageCab | `301cad52422a365419785b4f4fce508b702b046c0959d2cd85443b353ffbdb09` | `47961ea897ec4c7eba3457c5a73c3bcf52b3162122d9de331fd410149b3392ef` | `40063a6b0571e27c7243bef5590b22eab4509971f42a139a4c6cd8e049b65bc3` |
+| TractorT130_DamageChassis | `35aae6229b2119d2e6e8466ae18614fc9c13de84a52930ab9a667584611e381a` | `71f62f9857b36515468a04c2ec9e35586645c627cfec96fb9572be7688904761` | `68381ab0810c3935fa20f1f593ca9054406ad700478cfcc84cf88aea6a2b54e9` |
+| TractorT130_DamageGlass | `fe4d3489424a71dbc7f13d149ed19b654317f627bfceb8d7bde07e84a58f6f0e` | `4cd491361345298d2b16bd7494c0daed5ad77ce53271086e2fd74bc28a0c5cd1` | `c9099b48e786afcc9bfd831093edc22809d245f003c8e274a397c9bd2c73ebee` |

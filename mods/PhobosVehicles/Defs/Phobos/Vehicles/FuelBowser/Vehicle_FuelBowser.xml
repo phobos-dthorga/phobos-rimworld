@@ -310,6 +310,36 @@
           </li>
         </slots>
       </li>
+      <!-- Damage looks (D'thorga Vehicles 0.163.0; docs/development/damage-marks.md): soot, holes and
+           tears over each part below 60 % of its health. Made free by assets/phobos-vehicles/export_damage.py. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">
+        <looks>
+          <li>
+            <part>TankShell</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/PintleBowser/PintleBowser_DamageTank</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(5, 9)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>Chassis</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Vehicles/PintleBowser/PintleBowser_DamageChassis</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(5, 9)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+        </looks>
+      </li>
     </comps>
   </Vehicles.VehicleDef>
 

@@ -174,6 +174,36 @@
           </li>
         </pourUpgrades>
       </li>
+      <!-- Damage looks (D'thorga Farming 0.19.0; docs/development/damage-marks.md): soot, holes and
+           tears over each part below 60 % of its health. Made free by assets/phobos-vehicles/export_damage.py. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosDamageLooks">
+        <looks>
+          <li>
+            <part>Hopper</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Farming/ChaserBin/ChaserBin_DamageHopper</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(4, 8)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+          <li>
+            <part>Chassis</part>
+            <overlay>
+              <graphicData>
+                <texPath>Phobos/Farming/ChaserBin/ChaserBin_DamageChassis</texPath>
+                <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+                <drawSize>(4, 8)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>2</layer>
+              </graphicData>
+            </overlay>
+          </li>
+        </looks>
+      </li>
     </comps>
   </Vehicles.VehicleDef>
 

@@ -57,3 +57,14 @@ author's art was used.
 | TractorT400BRear_north | `064fbf8f6e95d78d694a01cbddaf34664169495b038ff62d6d60817f494e697e` |
 | TractorT400BRear_east | `389042d17d83fade51ef3e25790e1564f4504619defb213650e910ff59fa2d60` |
 | TractorT400BRear_south | `fa8958aeac94d65fba1f3984830b809d9d708b8d66a2c10cd5202e4a0b14a7ef` |
+
+## Damage pictures (17 Dec 2026)
+
+Made free from our own bulk tanker damage masters (`bulk-tanker-damage-body-1`, `bulk-tanker-damage-tank-1`, OpenAI gpt-image-2, 8 Nov 2026): a different crop for each place, fitted with `scripts/art/export_vehicle.py overlay --marks` (darkness only) and clipped to the vehicle's outline, by `assets/phobos-vehicles/export_damage.py`, which lists every crop and box (agent placements, for the owner to revise). The cracks over the glass (`_DamageGlass`) are laid from our cracked windscreen master (`cracked-windscreen-1`, picked by the owner on 23 Nov 2026) by `assets/vehicle-systems/lay_cracked_glass.py`, kept to the vehicle's own panes. Shown by D'thorga Framework's damage looks below 60% part health, the glass below 70%. No game or other author's art was used. Each half's marks are fitted on the whole tractor's master, through a transform worked out from the whole export and the cut (the script's half_transform).
+
+| Texture | North SHA-256 | East SHA-256 | South SHA-256 |
+| --- | --- | --- | --- |
+| TractorT400BFront_DamageCab | `268bcc6d77b56293f350c77bd454b27fcb63aa277fdee39d4311855c3194cd77` | `d1b329c6a9d58b138d20b5f8226cc1522b1e4608fc3138462b84eebbccfe4ec0` | `ba5dbbffc1bbd7397f19f728ba0e92b58a1a71a8004a43b162c16e604adff951` |
+| TractorT400BFront_DamageChassis | `0614511a68838174e9ebe00761abeabc9fb13e35e0c31eabfc70fc53d2974d44` | `a0a2c87ebc23dc6b11cc3a51bf01f12084dff77a7afcae241af6f15ea36652eb` | `d1542b682639b35ba5ef600714d973eebe8b436a41a14f0de7309293e5046d1f` |
+| TractorT400BFront_DamageGlass | `fd4abfb661df572f777bc3f1b499bebbf8e209a226935f46fa330437b50c6ad2` | `5ce8f510e559344b87c889c87cb6735986a9a1a1acadc04f0681de989bd82319` | `1d41915e243f8a7af305bc4a4dc9343a77038d8f1ca93a224fc0c3d266412fed` |
+| TractorT400BRear_DamageChassis | `8d8ac917b5f7dd91f362513092edf83458ceb202fdeb151c97754b136c0a3aec` | `3e5b8ba5067554304ff19656740702c2f0d0b289b081717e11d220b9aa1dfb70` | `513cb959e2b8d4c0f095621c39630c64295eef47a1341ba5a3dde378ae2cd7f0` |
