@@ -61,6 +61,9 @@ MAKER_TITLES = {
 LEAST_PIXELS = 655_360  # OpenAI's least; every other maker takes as much.
 CANVAS_PIXELS = 1024 * 1024
 DEFAULT_PIXELS = 128
+# The longest line of a plan the Companion takes, in characters: each line of 'does' and a pick's title (phobos-companion,
+# plugin_file.rs, MAX_LINE). A longer one refuses the whole plan, as the submarine's air plant was (screen note of 17 Dec 2026).
+LONGEST_LINE = 200
 PICTURE_MINUTES, SOUND_MINUTES = 30, 60
 # A vehicle's facings and paint masks come from one body by script, and are never put in one at a time.
 OF_A_SET = re.compile(r'(_north|_east|_south|_west)m?\.png$', re.IGNORECASE)
@@ -329,6 +332,12 @@ def problems_of(entry: dict, root=ROOT) -> list[str]:
     return art.provider(entry).request_problems(entry, art.OWN_ART_ROOTS if root == ROOT else None, root)
 
 
+def clipped(text: str, most: int = 0) -> str:
+    """Text cut to fit a line of the Companion's plan, with an ellipsis where it was cut; text that fits is left whole."""
+    most = most or LONGEST_LINE
+    return text if len(text) <= most else text[:most - 1].rstrip() + '…'
+
+
 def plan(said: dict, root=ROOT) -> dict:
     """What a request would make, and the files it would add. Nothing is written."""
     ask, root = said['ask'], Path(root)
@@ -367,13 +376,15 @@ def plan(said: dict, root=ROOT) -> dict:
         raise Refused(f'{bad[0]} is no plain name for a file, so a session must make this one.')
     many = f'{len(seeds)} {"sounds" if sound else "pictures"}' if len(seeds) > 1 else ('1 sound' if sound else '1 picture')
     goes = goes_to(entry)
+    title = entry.get('title') or entry['name']
+    opening = f"{'Make' if sound else 'Have drawn'} {many} of “"
     return {
-        'does': [f"{'Make' if sound else 'Have drawn'} {many} of “{entry.get('title') or entry['name']}”.",
+        'does': [clipped(f"{opening}{clipped(title, LONGEST_LINE - len(opening) - 2)}”."),
                  *(['They are made here, on your processor, beside your game.'] if sound else []),
-                 f"Keep each original and its record in {folder}.",
-                 (f"If you then pick one, it can go in as {goes}." if goes else 'Nothing in the mods is named for it yet, so a session puts the one you pick in.')],
+                 clipped(f"Keep each original and its record in {folder}."),
+                 clipped(f"If you then pick one, it can go in as {goes}." if goes else 'Nothing in the mods is named for it yet, so a session puts the one you pick in.')],
         'files': files + ([request] if rewrite else []), 'minutes': SOUND_MINUTES if sound else PICTURE_MINUTES, 'tries': seeds,
-        'pick': {'id': art_picks.item_id(entry['name'], 'sound' if sound else 'picture'), 'title': entry.get('title') or entry['name']},
+        'pick': {'id': art_picks.item_id(entry['name'], 'sound' if sound else 'picture'), 'title': clipped(title)},
         'ask': {'with': ask.get('with'), 'prompt': entry['prompt'], 'width': entry.get('width'), 'height': entry.get('height'),
                 'quality': entry.get('quality'), 'go_by': [one['image'] for one in entry.get('references', [])]},
         'own': {'entry': entry, 'seeds': seeds, 'request': request, 'rewrite': rewrite, 'home': home},

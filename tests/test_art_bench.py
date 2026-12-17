@@ -128,6 +128,14 @@ class PlanTests(Repository):
         kept = json.loads((out / 'assets/kettles/requests/left.json').read_text(encoding='utf-8'))
         self.assertEqual([(entry['name'], entry['prompt']) for entry in kept], [('kettle', 'A taller kettle.'), ('icon', 'An icon.')])
 
+    def test_a_long_title_is_shortened_to_a_line_the_companion_takes(self):
+        long = 'The kettle and its nine parts: ' + ', '.join(['a spout, a lid, a handle'] * 9)
+        plan = self.plan(title=long)
+        self.assertTrue(all(len(line) <= bench.LONGEST_LINE for line in plan['does']), 'a longer line refuses the whole plan')
+        self.assertLessEqual(len(plan['pick']['title']), bench.LONGEST_LINE)
+        self.assertTrue(plan['does'][0].startswith('Have drawn 2 pictures of “The kettle') and plan['does'][0].endswith('…”.'))
+        self.assertEqual(self.plan()['pick']['title'], 'A copper lid', 'a title that fits is left whole')
+
     def test_a_waiting_request_makes_as_many_as_the_owner_sets_when_it_is_planned(self):
         key = 'assets/kettles/requests/left.json#kettle'
         self.assertEqual(self.plan(key=key, prompt='A kettle.', tries=2)['tries'], [1, 2], 'as it stands, its file is left alone')
