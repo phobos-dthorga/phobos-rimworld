@@ -260,16 +260,27 @@ plan and a working two-way radio to fly into one.
 
 - **Two silos, from the Radio menu, each holding one missile**: a **strike silo** (research: Medium-range missiles, after the
   anti-satellite missile) and an **interceptor silo** (research: Missile defence, after medium-range missiles and long-range air
-  defence). Craft their missiles at the fabrication bench; haulers load one into each silo. Both need power and the open sky, and both
-  throw their missile out cold, so nobody nearby is burnt.
+  defence). Craft their missiles at the fabrication bench. Both need power and the open sky, and both throw their missile out cold, so
+  nobody nearby is burnt.
+- **Choose what each silo keeps loaded** with its **Keep loaded** button: haulers bring that missile whenever the silo is empty, as they
+  top up other machines. **Keep it loaded** switches that off; **Take the missile out** sets it down beside the silo. A silo loaded in an
+  older save keeps its medium-range missile.
 - **Strike silo: press "Launch at a place"** and pick a town or camp on the world map. Over each tile the pointer says why not, or how
-  far and how long. **Only a faction you are already at war with**, within 3,000 km. A camp can be struck only while your people have
-  its map open.
+  far and how long. **Any faction's town or camp**, within the missile's reach. **Striking a faction you are not at war with starts a
+  war**: the pointer warns you, and when the missile lands they become your enemy, as attacking their town would. A camp can be struck
+  only while your people have its map open.
 - **The missile flies by honest sums**: about 7 minutes plus 2.3 for each 1,000 km, game time, so a strike at 3,000 km lands in about
   14 game minutes. You can follow it on the world map, and your radar sees it climb.
 - **What it does**: on an open map, a high-explosive warhead bursts in the map's middle, the game's bomb damage out to 8 cells.
   **Under thick rock roof it bursts on the mountain** and hurts nothing below. **A town with no map open loses 4 of its people**, which
   thins its defenders for a while, and the town remembers being struck. A letter says which happened.
+- **Other warheads** (research: Special warheads, then High-altitude burst), each its own missile for the same silo:
+
+  | Missile | What it does | By sums, no map open |
+  | --- | --- | --- |
+  | **Penetrator missile** | Drives through thick rock roof and bursts below it: a smaller blast, 4.9 cells. Reaches 2,500 km | 3 people lost |
+  | **Submunition missile** | 24 small blasts spread evenly over a ring about 36 cells across; each is stopped by thick rock over the spot it falls on | 6 people lost |
+  | **High-burst missile** | Bursts far overhead and hurts nobody. Its pulse knocks radios off the air on that map, silences towns and relays across the region for days, and the sky soaks up long-range radio for hours. Needs 40 uranium | Nobody lost; the town's radios go quiet |
 - **Interceptor silo: it fires by itself**, at a hostile missile coming down within 200 km, **only once a radar of the colony holds
   it**, and only if more of its flight is left than the interceptor's 2 game minutes. **Build radar first**: without one it never fires,
   and its inspect line says so. **Two silos send two at one warhead**; a warhead engaged is stopped, with no dice. A letter says when one

@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.Health;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
+using UnityEngine;
 using Verse;
 
 namespace Phobos.Framework.Launch;
@@ -18,14 +21,20 @@ public enum StrikeEnd
     BySums,
     /// <summary>Nothing was there to strike.</summary>
     Nothing,
+    /// <summary>A high burst went off above the place (Framework 0.751.0): no blast, but its pulse.</summary>
+    HighBurst,
 }
 
 /// <summary>
-/// What a missile of ours does as it arrives (Framework 0.747.0; docs/development/strategic-submarine-tubes.md, TB6 to TB8). On an open map its
-/// warhead bursts at the map's middle (TB7), with the game's own explosion, unless thick rock roof is over that cell: then it bursts on the
-/// mountain, as the game stops a falling shell there (the cross-map rules, 5). With no map open a town takes it by sums on its record (the
-/// owner's card, SB49): its people killed are a loss of the Framework's town losses, and <see cref="StruckTown"/> tells the Radio Framework, whose
-/// town remembers it. Every end is told by letter, and never by showing what the colony could not see (the cross-map rules, 6).
+/// What a missile of ours does as it arrives (Framework 0.747.0; docs/development/strategic-submarine-tubes.md, TB6 to TB9). On an open map its
+/// warhead bursts at the map's middle (TB7) by its kind (Framework 0.751.0, TB9): a plain blast, stopped by thick rock roof as the game stops a
+/// falling shell (the cross-map rules, 5); a penetrator, which goes through the roof and bursts below; submunitions, small blasts over a ring by
+/// <see cref="WarheadRule.Spread"/>, each stopped by thick roof where it falls; or a high burst, which hurts nobody but sends its pulse through
+/// <see cref="NuclearBursts"/> and <see cref="SkyBlackouts"/>. With no map open a town takes it by sums on its record (the owner's card, SB49):
+/// its people killed are a loss of the Framework's town losses, and <see cref="StruckTown"/> tells the Radio Framework, whose town remembers it.
+/// <para>A strike on a faction not at war with the colony makes it hostile as it lands (the owner's card tb-fire-at-whom, Framework 0.751.0),
+/// as the game's own attack on a settlement does: the game's goodwill, with its "attacked settlement" history event. Every end is told by
+/// letter, and never by showing what the colony could not see (the cross-map rules, 6).</para>
 /// </summary>
 public static class MissileStrikes
 {
@@ -42,37 +51,81 @@ public static class MissileStrikes
             return;
         }
         MapParent? parent = Find.WorldObjects.MapParentAt(missile.To);
+        Faction? struckFaction = parent?.Faction;
+        FactionRelationKind before = struckFaction is { IsPlayer: false } ? struckFaction.PlayerRelationKind : FactionRelationKind.Hostile;
+        string label = missile.Load?.label ?? "missile";
         StrikeEnd end;
         int people = 0;
         if (parent is { HasMap: true } && parent.Map is { } map)
         {
-            IntVec3 cell = map.Center;
-            if (cell.GetRoof(map) is { isThickRoof: true })
-            {
-                end = StrikeEnd.OnMountain;
-            }
-            else
-            {
-                GenExplosion.DoExplosion(cell, map, figures.blastRadius, figures.BlastDamage, null, figures.blastDamage);
-                end = StrikeEnd.OnMap;
-            }
+            end = OnMap(map, figures, label);
         }
         else if (Find.WorldObjects.SettlementAt(missile.To) is { } town)
         {
             people = figures.peopleKilled;
-            TownLosses.Struck(town, people);
+            if (people > 0) TownLosses.Struck(town, people);
             StruckTown?.Invoke(town, missile, people);
-            end = StrikeEnd.BySums;
+            end = figures.warhead == WarheadKind.HighBurst ? StrikeEnd.HighBurst : StrikeEnd.BySums;
         }
         else
         {
             end = StrikeEnd.Nothing;
         }
-        Tell(missile, end, parent, people);
+        if (figures.warhead == WarheadKind.HighBurst) SkyBlackouts.Tell(missile.To, PhobosSkyBlackout.Of(missile.Load), label);
+        TaggedString war = end != StrikeEnd.Nothing && missile.Faction is { IsPlayer: true } ? StartWar(struckFaction, before) : TaggedString.Empty;
+        Tell(missile, end, parent, people, war);
         FrameworkMod.Logger.Info($"A missile ({missile.Load?.defName}) arrived at {missile.ToName}: {end}" + (people > 0 ? $", {people} killed by sums." : "."));
         if (Seen.Wants("framework.missile-strike", null, end.ToString()))
             Seen.Note("framework.missile-strike", null, missile.ToName, end.ToString(),
                 new[] { new KeyValuePair<string, double>("km", missile.GroundKm), new KeyValuePair<string, double>("people", people) });
+    }
+
+    /// <summary>The warhead on an open map, at its middle.</summary>
+    static StrikeEnd OnMap(Map map, PhobosLaunchLoadExtension figures, string label)
+    {
+        IntVec3 centre = map.Center;
+        if (figures.warhead != WarheadKind.Blast && Seen.Wants("framework.missile-warhead", null, figures.warhead.ToString()))
+            Seen.Note("framework.missile-warhead", null, label, figures.warhead.ToString(),
+                new[] { new KeyValuePair<string, double>("bomblets", figures.warhead == WarheadKind.Submunitions ? figures.submunitions : 0) });
+        switch (figures.warhead)
+        {
+            case WarheadKind.HighBurst:
+                NuclearBursts.Tell(map, centre, label);
+                return StrikeEnd.HighBurst;
+            case WarheadKind.Penetrator:
+                Burst(map, centre, figures);
+                return StrikeEnd.OnMap;
+            case WarheadKind.Submunitions:
+                int burst = 0;
+                foreach ((double x, double z) in WarheadRule.Spread(figures.submunitions, figures.spreadRadius))
+                {
+                    IntVec3 cell = centre + new IntVec3(Mathf.RoundToInt((float)x), 0, Mathf.RoundToInt((float)z));
+                    if (!cell.InBounds(map) || cell.GetRoof(map) is { isThickRoof: true }) continue;
+                    Burst(map, cell, figures);
+                    burst++;
+                }
+                return burst > 0 ? StrikeEnd.OnMap : StrikeEnd.OnMountain;
+            default:
+                if (centre.GetRoof(map) is { isThickRoof: true }) return StrikeEnd.OnMountain;
+                Burst(map, centre, figures);
+                return StrikeEnd.OnMap;
+        }
+    }
+
+    static void Burst(Map map, IntVec3 cell, PhobosLaunchLoadExtension figures) =>
+        GenExplosion.DoExplosion(cell, map, figures.blastRadius, figures.BlastDamage, null, figures.blastDamage);
+
+    /// <summary>Makes a faction not at war with the colony hostile, as the game does when its settlement is attacked; the words for the letter.</summary>
+    static TaggedString StartWar(Faction? faction, FactionRelationKind before)
+    {
+        if (faction is not { IsPlayer: false } || before == FactionRelationKind.Hostile) return TaggedString.Empty;
+        Faction.OfPlayer.TryAffectGoodwillWith(faction, Faction.OfPlayer.GoodwillToMakeHostile(faction), canSendMessage: false, canSendHostilityLetter: false,
+            HistoryEventDefOf.AttackedSettlement);
+        TaggedString text = TaggedString.Empty;
+        faction.TryAppendRelationKindChangedInfo(ref text, before, faction.PlayerRelationKind);
+        FrameworkMod.Logger.Info($"Our missile struck {faction.Name}, who were {before}: now {faction.PlayerRelationKind}.");
+        if (Seen.Wants("framework.missile-act-of-war", null)) Seen.Note("framework.missile-act-of-war", null, faction.Name, before.ToString());
+        return text;
     }
 
     /// <summary>A missile defence stopped it before it arrived.</summary>
@@ -87,18 +140,20 @@ public static class MissileStrikes
         if (Seen.Wants("framework.missile-stopped", null)) Seen.Note("framework.missile-stopped", null, missile.ToName, by);
     }
 
-    static void Tell(WorldObject_PhobosMissile missile, StrikeEnd end, MapParent? parent, int people)
+    static void Tell(WorldObject_PhobosMissile missile, StrikeEnd end, MapParent? parent, int people, TaggedString war)
     {
         bool theirs = missile.HostileToPlayer;
         bool home = parent is { Faction: { IsPlayer: true } };
         NamedArgument place = missile.ToName.Named("PLACE");
-        string text = end switch
+        TaggedString text = end switch
         {
             StrikeEnd.OnMap => (theirs ? "PhobosMissile_StruckUs" : "PhobosMissile_StruckMap").Translate(place),
             StrikeEnd.OnMountain => "PhobosMissile_OnMountain".Translate(place),
             StrikeEnd.BySums => "PhobosMissile_StruckTown".Translate(place, people.Named("COUNT")),
+            StrikeEnd.HighBurst => "PhobosMissile_HighBurst".Translate(place),
             _ => "PhobosMissile_StruckNothing".Translate(place),
         };
+        text += war;
         LetterDef kind = theirs && home && end == StrikeEnd.OnMap ? LetterDefOf.ThreatBig : LetterDefOf.NeutralEvent;
         Find.LetterStack.ReceiveLetter("PhobosMissile_ArrivedLabel".Translate(place), text, kind,
             parent is { HasMap: true } ? new GlobalTargetInfo(parent.Map.Center, parent.Map) : new GlobalTargetInfo(missile.To));

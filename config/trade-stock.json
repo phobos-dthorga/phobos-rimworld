@@ -2258,6 +2258,15 @@
     "PhobosRadio_Interceptor": {
       "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB5 and TB20)"
     },
+    "PhobosRadio_PenetratorMissile": {
+      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB9)"
+    },
+    "PhobosRadio_SubmunitionMissile": {
+      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB9)"
+    },
+    "PhobosRadio_HighBurstMissile": {
+      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB9)"
+    },
     "PhobosRadio_SatelliteReconDownlinkX": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },

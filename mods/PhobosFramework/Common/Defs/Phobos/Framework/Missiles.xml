@@ -14,4 +14,16 @@
     <expandingIconPriority>62</expandingIconPriority>
     <selectable>true</selectable>
   </WorldObjectDef>
+
+  <!-- A launch bay keeps the load chosen in it (Framework 0.751.0; docs/development/strategic-submarine-tubes.md, TB1): haulers bring one by the
+       Framework's topping up, as they bring steel to a drone bay, so several silos are loaded at once by several hands. -->
+  <Phobos.Framework.TopUp.PhobosTopUpDef>
+    <defName>PhobosTopUp_LaunchBay</defName>
+    <label>launch bay</label>
+    <compClass>Phobos.Framework.Launch.CompPhobosLaunchBay</compClass>
+    <wantedMember>WantedLoads</wantedMember>
+    <ingredientMember>WantedLoad</ingredientMember>
+    <mechanoids>false</mechanoids>
+    <vehicles>false</vehicles>
+  </Phobos.Framework.TopUp.PhobosTopUpDef>
 </Defs>

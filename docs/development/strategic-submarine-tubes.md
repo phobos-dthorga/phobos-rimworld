@@ -2,7 +2,10 @@
 
 **Status (17 Dec 2026):** the land half is built in Framework 0.747.0 and Signals and Society 0.505.0 (our missile in a strike silo, an
 interceptor silo, the flight on the world map), and her tubes on the measuring hull in Submarines 0.4.0; [as built](#as-built) says where it
-differs from the rows. Two keys, the standing order, the other loads (TB16 to TB19) and the IRBM tie-in's interception (TB25) are not built yet. Part H of
+differs from the rows. **The owner answered the seven cards on 17 Dec 2026** ([the cards](#the-cards)); acting on them, Framework 0.751.0 and
+Signals and Society 0.506.0 let a strike go at anyone, as an act of war, give the silo a real missile of the player's choice, and add three
+warheads (penetrator, submunitions, high burst). Our own nuclear warhead (TB9), two keys (TB16), the standing order (TB17), the other loads
+(TB19) and the IRBM tie-in's interception (TB25) are not built yet. Part H of
 [the strategic submarine](strategic-submarine.md#part-h-her-tubes-sb47-to-sb51) (SB47 to SB51) and its SB62, taken up as one record because
 the boat's tubes and a land silo are the same thing at two sizes. Its cards are the `tb-` entries in `config/decisions.json`.
 
@@ -20,8 +23,13 @@ today, **[S]** a source says so ([sources](#sources)), **[I]** the agent's infer
 - **Our missile carries a plain warhead first** [O, SB48: "plain ones first"]: high explosive, ours, needing no other mod. **Our nuclear
   strike lives in D'thorga Patches' InterRim Ballistic Missile tie-in today** [C: `src/PhobosPatches.Irbm/Strike/`], so a nuclear warhead of
   our own needs that strike moved into the Framework's core first (TB9, card `tb-warhead-next`).
-- **It strikes only a faction already hostile to the colony** [A, card `tb-fire-at-whom`], as the anti-satellite missile does: no goodwill
-  is lost, because the war is already on. Firing as an act that starts a war waits for the diplomacy record's treaties.
+- **Whom it strikes is the player's alone** [O, card `tb-fire-at-whom`, 17 Dec 2026: "Shouldn't this be under the manual control and
+  operation of the player? If they wish to even attack an ally, that's on them XD I don't know their motives nor do I wish to try and
+  predict them"]. A strike may go at any faction's town or camp, not only an enemy's. The targeter warns when a strike would start a war,
+  and a faction not at war with the colony becomes hostile as the strike lands, by the game's own goodwill, as attacking its settlement
+  would [A: the game's `AttackedSettlement` history event, so the game's own memory of it applies]. The owner also asked whether the record
+  was about defending the colony: the strike is the player's own weapon, fired only on their order; the defence against missiles fired *at*
+  the colony is the interceptor silo (TB20), which needs no order.
 - **Nothing of ours shot down a ballistic or cruise missile before this record** [C: the SAMs fire at aircraft, pods and held air raids].
   The missile defence here is a bay loaded with an interceptor. **Today only InterRim Ballistic Missile's missiles, and a dev action's,
   fly at the colony**: no faction of ours fires on the player (SB61 stays open, the owner's word), so the defence is ready before the
@@ -37,7 +45,7 @@ today, **[S]** a source says so ([sources](#sources)), **[I]** the agent's infer
 | | |
 | --- | --- |
 | **What it lets the player do** | Build a silo and a missile of their own, inland or on the coast, and strike a hostile town anywhere in reach; stand interceptors in silos against missiles fired at the colony; later, arm the boat with the same loads |
-| **What it stops them doing** | Striking a town of a faction they are not at war with; striking at all without a loaded, powered silo and research; keeping a missile and an interceptor in the same silo at once |
+| **What it stops them doing** | Striking at all without a loaded, powered silo and research; striking a place of their own; keeping a missile and an interceptor in the same silo at once |
 | **How it changes the way they play** | A war can be carried to a town without a caravan; a colony under missile threat builds radar first, since the interceptor fires only at what the radar holds |
 | **Who else notices** | The struck town and its faction (its people lost, its record), every radar that sees the launch (ours, and the town's memory), the colony's radar watch and its letter, the struck map's own people when it is open |
 
@@ -60,7 +68,7 @@ today, **[S]** a source says so ([sources](#sources)), **[I]** the agent's infer
 | TB6 | **A plain warhead** [O: plain first; figures authored] | 500 kg of high explosive: one blast of the game's bomb damage, 8 cells across from its middle [authored], with the game's own fire and its sound. Where the warhead comes down under thick rock roof it bursts on the mountain and nothing below is hurt, as a mortar's shell is stopped [C: the game's rule; the cross-map rules, 5] | **Lets** a strike that hurts without fallout. **Stops** a strike reaching a mountain base | As any explosion |
 | TB7 | **Where it comes down** [A] | On an open map, at its middle, the place the strike's own ground zero is [C: the IRBM strike's]. Its error is not rolled: a later card may let the player pick the cell | **Noticed by** whoever is there | — |
 | TB8 | **Settled by sums where no map is open** [O, by card, SB49] | For a town with no map: its people killed are a loss on its record (the Framework's town losses, which thin its defenders and fade [C: `TownLosses`]), and the town remembers being struck (Signals and Society's town past [C: `TownHappenings`], as a pulse is remembered). People lost: 4 for a plain warhead [authored]. A site or camp with no map cannot be struck: refused with why | **Lets** a strike count without loading a map. **Noticed by** the town's pane, its defenders when the colony next comes, its radio news | — |
-| TB9 | **Other warheads** [A, card `tb-warhead-next`] | Our own nuclear warhead (once the strike moves to the core), a penetrator for mountain bases, a high burst for the pulse (PU10), submunitions. InterRim Ballistic Missile's and The Dead Man's Switch's warheads as optional loads, never needed [O, SB48] | Per warhead | Per warhead |
+| TB9 | **Other warheads** [O, card `tb-warhead-next`: "We make variants of all of these? ^ ^"] | All four, each its own missile for the same silo and tubes: **a penetrator** (TB9a) goes through thick rock roof and bursts below with a smaller blast (4.9 cells, 3 killed by sums, 2,500 km for its weight [authored]); **a high burst** (TB9b) hurts nobody, but its pulse knocks the map's radios off the air (the Framework's `NuclearBursts`) and the region's towns and relays, and darkens the sky (`SkyBlackouts`: 2,400 km, 40 dB at 10 MHz, an e-fold every 4 hours [authored]), costing 40 uranium for its fission device; **submunitions** (TB9c) fall as 24 small blasts over a ring 18 cells across by a fixed spiral (`WarheadRule`), each stopped by thick roof where it falls, 6 killed by sums [authored]; **our own nuclear warhead** (TB9d) once the strike moves into the core. InterRim Ballistic Missile's and The Dead Man's Switch's warheads as optional loads, never needed [O, SB48] | **Lets** a mountain base be struck, a region be silenced without a death, an open camp be swept. **Noticed by** whoever is there, every radio in the pulse's reach | Per warhead: as any explosion; the pulse puts nothing of the player's at risk beyond what the radio's pulse already does |
 
 ### Launch from the world (SB49)
 
@@ -77,8 +85,8 @@ today, **[S]** a source says so ([sources](#sources)), **[I]** the agent's infer
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
 | --- | --- | --- | --- | --- |
-| TB16 | **Two at the panel** [A; S: real crews need two to agree; card `tb-two-keys`] | A strike launch needs two colonists at the panel, each able and willing: neither in a mental break, neither of a trait that refuses violence. Both are called there, by the same rule our radio desks call the best colonist [C: `RadioDeskCall`]. A defence launch needs nobody: real batteries fire by themselves once released [S] | **Stops** one person, or one break, firing. **Noticed by** the two, who remember it | None |
-| TB17 | **The standing order for a silent home** [A; S: the four choices of the real letters of last resort] | Written before she sails: retaliate, hold fire, the captain's judgement, or put herself under an ally. Read only if home is silent: no word from home by radio for 3 days, which is what her crew could know [A, card `tb-silent-home`] | **Lets** a deterrent work when the colony is gone. **Noticed by** her crew, the ally | None: it only does what the player wrote |
+| TB16 | **Two at the panel** [A; S: real crews need two to agree; O, card `tb-two-keys`: "A setting", for silo and boat alike] | A strike launch needs two colonists at the panel, each able and willing: neither in a mental break, neither of a trait that refuses violence. Both are called there, by the same rule our radio desks call the best colonist [C: `RadioDeskCall`]. A defence launch needs nobody: real batteries fire by themselves once released [S] | **Stops** one person, or one break, firing. **Noticed by** the two, who remember it | None |
+| TB17 | **The standing order for a silent home** [A; S: the four choices of the real letters of last resort] | Written before she sails: retaliate, hold fire, the captain's judgement, or put herself under an ally. Read only if home is silent: no word from home by radio for 3 days, which is what her crew could know [O, card `tb-silent-home`: "No word by radio for 3 days"]. The VLF station it listens for is built (Signals and Society 0.496.0, [her signals](submarine-signals.md)); what "retaliate" strikes, and how "the captain's judgement" decides, are open, in the `tb-standing-` cards | **Lets** a deterrent work when the colony is gone. **Noticed by** her crew, the ally | None: it only does what the player wrote |
 | TB18 | **Afterwards** [A] | Each of the two has a memory of the launch; a kind one a worse one. Ours, by the game's thoughts | **Noticed by** the two, for days | — |
 
 ### Other loads (SB51)
@@ -141,10 +149,17 @@ Stated before it was built [A]; nothing is measured.
 
 ## The cards
 
-In `config/decisions.json`, each with every option and the agent's lean: `tb-fire-at-whom` (whom our missile may strike), `tb-interception`
-(how a battery decides), `tb-warhead-next` (which warhead after the plain one), `tb-two-keys` (two keys on a land silo too, or only the boat),
-`tb-silent-home` (what a silent home is), `tb-hull-tubes` (the measuring hull's tubes now, or after the depth ladder), and `tb-bay-home`
-(which mod the land silo lives in).
+Seven cards, asked and answered by the owner on 17 Dec 2026 [O]:
+
+| Card | The question | The owner's answer | What was done |
+| --- | --- | --- | --- |
+| `tb-fire-at-whom` | Whom may our own missile strike? | "Shouldn't this be under the manual control and operation of the player? If they wish to even attack an ally, that's on them XD" | Anyone; a faction not at war becomes hostile as it lands (Framework 0.751.0) |
+| `tb-interception` | How does a missile defence decide? | By sums, two at each | As built, no change |
+| `tb-warhead-next` | Which warhead after the plain one? | "We make variants of all of these? ^ ^" | Penetrator, submunitions and high burst built (Framework 0.751.0, Signals and Society 0.506.0); nuclear next, once the strike moves to the core |
+| `tb-two-keys` | Two keys on a land silo too, or only the boat? | A setting | Two keys for silo and boat, behind a setting (the next commit) |
+| `tb-silent-home` | When is home silent? | No word by radio for 3 days | Recorded in TB17; the standing order's other questions are new cards |
+| `tb-hull-tubes` | May the measuring hull carry her tubes now? | Keep them on the measuring hull | As built, no change |
+| `tb-bay-home` | Which mod holds the land silos? | D'thorga Signals and Society | As built, no change |
 
 ## What a next game would need
 
@@ -155,11 +170,13 @@ game gives its own distance between places, its own clock, and what its radar ho
 
 What each version delivered is in the mods' changelogs. Where the build differs from the rows above:
 
-- **Two silos, not one bay with a choice of load** [A]. A silo holds its missile as fuel (the game's refuelling, as the satellite
-  missile's launcher does), and fuel keeps no item identity, so a silo that held either load could not say which it holds. The
-  **strike silo** holds our medium-range missile; the **interceptor silo** holds interceptors. TB1's "a bay whose loads are Defs" holds
-  for both: each load is a Def with its figures in a `Phobos.Framework.Launch.PhobosLaunchLoadExtension`, and a bay takes the first
-  load its fuel allows.
+- **Two silos, each holding any load of its kind** [A]. The **strike silo** takes any strike missile, the **interceptor silo** any
+  interceptor; each load is a Def with its figures in a `Phobos.Framework.Launch.PhobosLaunchLoadExtension`. In 0.747.0 a silo held its
+  missile as fuel, which keeps no item identity, so it could hold only one kind. **Since Framework 0.751.0 the bay holds the item itself**
+  (TB1 as written): the player chooses which load to keep in it, and haulers bring it by the Framework's topping up
+  (`PhobosTopUp_LaunchBay`), several at once for several silos. Topping up is behind the Framework's "top up machines" setting (on by
+  default), so with it off silos are not loaded by themselves. A silo loaded as fuel in an older save is found holding its default
+  missile on load (the old `fuel` key is read once).
 - **The satellite missile's launcher is not folded in** (TB4): it keeps its own code until its card is answered.
 - **Her tubes are strike-only** [A]: each tube holds one load by its Def name, loaded from her hold, so a tube could hold an
   interceptor later, but no tube fires one yet.

@@ -32,7 +32,8 @@ public class CompProperties_PhobosLaunchTubes : VehicleCompProperties
 /// <summary>
 /// A vehicle's launch tubes, each a bay holding one load (Framework 0.747.0; TB1 and TB13): for now strike loads only, put in from the vehicle's own
 /// hold and fired at a place on the world map through the same orders as a land silo (<see cref="MissileOrders"/>). It launches on a map or from the
-/// world map, surfaced or at a depth its ladder marks for launching, never deep or moving between depths (SF1's ladder). Every launch is a loud
+/// world map, surfaced or at a depth its ladder marks for launching, never deep or moving between depths (SF1's ladder). With several kinds of
+/// warhead aboard (Framework 0.751.0), the player chooses which to fire. Every launch is a loud
 /// moment for finding her (TB14, SF16). An interceptor in a tube, and the two keys of TB16, wait for their own slices.
 /// <para>Saved: what each tube holds, by defName. Cost: nothing between orders; gizmos read a short list.</para>
 /// </summary>
@@ -75,7 +76,8 @@ public class CompPhobosLaunchTubes : VehicleComp
         return null;
     }
 
-    PhobosLaunchLoadExtension? NextFigures => PhobosLaunchLoadExtension.Of(Tubes.FirstOrDefault(static def => PhobosLaunchLoadExtension.Of(def) is { kind: LaunchLoadKind.Strike }));
+    /// <summary>The kinds of strike load in her tubes now, each once (Framework 0.751.0: she may carry several warheads).</summary>
+    public IEnumerable<ThingDef> LoadedKinds => Tubes.Where(static def => PhobosLaunchLoadExtension.Of(def) is { kind: LaunchLoadKind.Strike }).Distinct()!;
 
     /// <summary>Puts strike loads from her hold into empty tubes, one each. How many went in.</summary>
     public int LoadFromHold()
@@ -108,12 +110,12 @@ public class CompPhobosLaunchTubes : VehicleComp
         return took;
     }
 
-    /// <summary>Fires the first loaded tube at a tile.</summary>
-    public void Strike(PlanetTile tile)
+    /// <summary>Fires the first tube holding this load at a tile.</summary>
+    public void Strike(ThingDef which, PlanetTile tile)
     {
         Fit();
-        int at = tubes.FindIndex(static name => PhobosLaunchLoadExtension.Of(DefDatabase<ThingDef>.GetNamedSilentFail(name)) is { kind: LaunchLoadKind.Strike });
-        if (at < 0 || Refusal() != null || MissileOrders.Refusal(From, NextFigures, tile) != null) return;
+        int at = tubes.IndexOf(which.defName);
+        if (at < 0 || Refusal() != null || MissileOrders.Refusal(From, PhobosLaunchLoadExtension.Of(which), tile) != null) return;
         ThingDef load = DefDatabase<ThingDef>.GetNamed(tubes[at]);
         tubes[at] = "";
         if (Vehicle.Spawned)
@@ -150,7 +152,7 @@ public class CompPhobosLaunchTubes : VehicleComp
             defaultLabel = "PhobosTubes_FireLabel".Translate(loaded.Named("COUNT"), Props.tubes.Named("TUBES")),
             defaultDesc = "PhobosTubes_FireDesc".Translate(),
             icon = TexCommand.Attack,
-            action = () => MissileOrders.Pick(() => From, () => NextFigures, Strike),
+            action = ChooseAndPick,
         };
         if (Refusal() is { } why) fire.Disable(why);
         yield return fire;
@@ -174,6 +176,20 @@ public class CompPhobosLaunchTubes : VehicleComp
         if (loaded == 0) unload.Disable("PhobosTubes_Empty".Translate());
         yield return unload;
     }
+
+    /// <summary>With one kind of load aboard, straight to the targeter; with several, which to fire first.</summary>
+    void ChooseAndPick()
+    {
+        List<ThingDef> kinds = LoadedKinds.ToList();
+        if (kinds.Count == 1)
+        {
+            Pick(kinds[0]);
+            return;
+        }
+        Find.WindowStack.Add(new FloatMenu(kinds.Select(def => new FloatMenuOption(def.LabelCap, () => Pick(def), def, (ThingStyleDef?)null)).ToList()));
+    }
+
+    void Pick(ThingDef which) => MissileOrders.Pick(() => From, () => PhobosLaunchLoadExtension.Of(which), tile => Strike(which, tile));
 
     public override void PostExposeData()
     {

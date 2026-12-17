@@ -89,10 +89,11 @@ sound you can hear, so its noise never gives it away.
 
 ## The measuring hull's tubes
 
-- **Eight tubes, loaded from her hold**: put medium-range missiles (made at the fabrication bench, research from D'thorga Signals and
+- **Eight tubes, loaded from her hold**: put strike missiles of any warhead (made at the fabrication bench, research from D'thorga Signals and
   Society) in her hold, then press **Load tubes from the hold**. **Empty tubes into the hold** takes them back out.
-- **Launch from a tube** picks a town or camp on the world map, as a strike silo does: only a faction you are at war with, within
-  3,000 km. It works on a map and from the world map while she travels.
+- **Launch from a tube** picks a town or camp on the world map, as a strike silo does: any faction's, within the missile's reach, and
+  a faction you are not at war with becomes your enemy when it lands. With more than one kind of missile aboard, it asks which to fire
+  first. It works on a map and from the world map while she travels.
 - **She launches only on the surface or at launch depth (50 m)**, holding steady: deep, or while changing depth, the button is greyed
   and says why. **Every launch is loud**: listeners nearby can hear where she is.
 - What the missile does when it lands, and the missile defence, are in [radar and air defence](radar.md#silos-our-own-missile-and-a-missile-defence).

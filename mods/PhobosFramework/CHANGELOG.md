@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.751.0] - 2026-12-17 - Draft
+
+The owner's seven cards on her tubes, answered 17 Dec 2026 (docs/development/strategic-submarine-tubes.md, "The cards"): a strike may go at
+anyone, as the player's own call, and every warhead gets a variant. No setting is new or changed.
+
+### Added
+
+- **A launch silo holds the missile itself, and you choose which**: its Keep loaded button picks any missile of its kind, and haulers
+  bring it whenever the silo is empty, several silos at once. Keep it loaded switches that off, and Take the missile out sets it down
+  beside the silo.
+- **Three new warheads for the same missile**: a penetrator that bursts under a mountain's rock, submunitions that fall as many small
+  blasts spread evenly over a wide ring, and a high burst far overhead that hurts nobody but knocks radios off the air and darkens the
+  sky. The missiles themselves are in D'thorga Signals and Society.
+- **Her tubes ask which missile to fire** when she carries more than one kind.
+- For modders: PhobosLaunchLoadExtension has a warhead (Blast, Penetrator, Submunitions or HighBurst), with submunitions and
+  spreadRadius for the bomblets; a high burst's pulse figures are a PhobosSkyBlackout on the same Def. CompProperties_PhobosLaunchBay
+  takes loads (Strike or Intercept) and a defaultLoad, and no longer uses CompProperties_Refuelable.
+
+### Changed
+
+- **A strike may go at any faction's town or camp, not only an enemy's.** The pointer warns when it would start a war, and a faction
+  not at war with you becomes hostile as the missile lands, as attacking their town would.
+
+### Save compatibility
+
+- A silo loaded in an older save keeps its missile: it is found holding the medium-range missile on load. Safe to add to a running save.
+
 ## [0.750.0] - 2026-12-17 - Draft
 
 No setting is new or changed. With D'thorga Chemistry 0.17.0 (the tank farm's TF7: the tanks feed the launch silo by pipe). Which

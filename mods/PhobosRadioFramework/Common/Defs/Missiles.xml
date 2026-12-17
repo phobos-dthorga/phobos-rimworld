@@ -9,7 +9,7 @@
   <ResearchProjectDef>
     <defName>PhobosRadio_StrikeMissile</defName>
     <label>medium-range missiles</label>
-    <description>A two-stage missile that climbs out of a silo, flies thousands of kilometres above the air and comes down on a town of a faction you are at war with. Its warhead is plain high explosive. It needs a strike silo and a missile for each shot.</description>
+    <description>A two-stage missile that climbs out of a silo, flies thousands of kilometres above the air and comes down on a town you choose. Its warhead is plain high explosive. It needs a strike silo and a missile for each shot.</description>
     <baseCost>4000</baseCost>
     <techLevel>Spacer</techLevel>
     <prerequisites>
@@ -33,11 +33,9 @@
     <researchViewY>6.40</researchViewY>
   </ResearchProjectDef>
 
-  <ThingDef ParentName="ResourceBase">
-    <defName>PhobosRadio_StrikeMissile</defName>
+  <!-- What every strike missile of ours shares (Framework 0.751.0): one body, one silo, each warhead its own item. -->
+  <ThingDef Name="PhobosRadio_StrikeMissileBase" ParentName="ResourceBase" Abstract="True">
     <techLevel>Spacer</techLevel>
-    <label>medium-range missile</label>
-    <description>A two-stage solid-fuel missile with a 500 kg high-explosive warhead. Loaded into a strike silo, it reaches a town up to 3,000 km away and bursts in its middle. A town with no one watching it from the colony loses some of its people, and remembers it.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/SkyGear/SatelliteMissile</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -54,6 +52,25 @@
       <DeteriorationRate>1</DeteriorationRate>
       <WorkToMake>32000</WorkToMake>
     </statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_StrikeMissileBase">
+    <defName>PhobosRadio_StrikeMissile</defName>
+    <label>medium-range missile</label>
+    <description>A two-stage solid-fuel missile with a 500 kg high-explosive warhead. Loaded into a strike silo, it reaches a town up to 3,000 km away and bursts in its middle. A town with no one watching it from the colony loses some of its people, and remembers it.</description>
     <costList>
       <Plasteel>60</Plasteel>
       <Steel>120</Steel>
@@ -62,21 +79,10 @@
       <Chemfuel>250</Chemfuel>
     </costList>
     <recipeMaker>
-      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-      <workSkill>Crafting</workSkill>
-      <recipeUsers>
-        <li>FabricationBench</li>
-      </recipeUsers>
       <researchPrerequisites>
         <li>PhobosRadio_StrikeMissile</li>
       </researchPrerequisites>
-      <skillRequirements>
-        <Crafting>8</Crafting>
-      </skillRequirements>
     </recipeMaker>
-    <thingCategories>
-      <li>Manufactured</li>
-    </thingCategories>
     <modExtensions>
       <!-- Reach: an intermediate-range missile's class [authored]. The blast: the game's bomb damage, 8 cells from its middle [authored]. With no map
            open, 4 of a town's people killed, settled on its record [authored]. -->
@@ -86,6 +92,131 @@
         <blastRadius>8</blastRadius>
         <blastDamage>120</blastDamage>
         <peopleKilled>4</peopleKilled>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- Other warheads for the same missile (Framework 0.751.0; TB9, the owner's card tb-warhead-next, 17 Dec 2026: "We make variants of all of
+       these"). Our own nuclear warhead waits for the strike to move into the Framework's core. Every figure and cost authored [A]. -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_SpecialWarheads</defName>
+    <label>special warheads</label>
+    <description>Two other warheads for the medium-range missile: a hardened penetrator that drives through a mountain's rock before it bursts, and a dispenser that scatters many small bombs over a wide ring.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_StrikeMissile</li>
+    </prerequisites>
+    <researchViewX>18.00</researchViewX>
+    <researchViewY>5.60</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>PhobosRadio_HighBurst</defName>
+    <label>high-altitude burst</label>
+    <description>A small fission device carried by the medium-range missile and burst far above a place instead of on it. Nobody below is hurt, but the burst's pulse knocks radios off the air across the region and darkens the sky for hours.</description>
+    <baseCost>5000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_SpecialWarheads</li>
+    </prerequisites>
+    <researchViewX>19.00</researchViewX>
+    <researchViewY>5.60</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="PhobosRadio_StrikeMissileBase">
+    <defName>PhobosRadio_PenetratorMissile</defName>
+    <label>penetrator missile</label>
+    <description>A medium-range missile whose hardened steel warhead drives down through rock before it bursts, so it strikes a base dug into a mountain. Its blast is smaller than the plain warhead's. It reaches 2,500 km, carrying more steel.</description>
+    <statBases>
+      <Mass>170</Mass>
+    </statBases>
+    <costList>
+      <Plasteel>100</Plasteel>
+      <Steel>160</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+      <Chemfuel>250</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_SpecialWarheads</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <!-- Heavier, so a shorter reach; a smaller blast, under the roof too; 3 killed by sums [all authored]. -->
+      <li Class="Phobos.Framework.Launch.PhobosLaunchLoadExtension">
+        <kind>Strike</kind>
+        <warhead>Penetrator</warhead>
+        <reachKm>2500</reachKm>
+        <blastRadius>4.9</blastRadius>
+        <blastDamage>150</blastDamage>
+        <peopleKilled>3</peopleKilled>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_StrikeMissileBase">
+    <defName>PhobosRadio_SubmunitionMissile</defName>
+    <label>submunition missile</label>
+    <description>A medium-range missile whose warhead opens high over the place and scatters 24 small bombs in an even ring about 36 cells across. Each bursts where it falls, unless thick rock is overhead there.</description>
+    <costList>
+      <Plasteel>60</Plasteel>
+      <Steel>140</Steel>
+      <ComponentIndustrial>12</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+      <Chemfuel>250</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_SpecialWarheads</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <!-- 24 bomblets, each a small bomb blast 2.9 cells across its middle, over a ring of 18 cells; 6 killed by sums, a wider area [all authored]. -->
+      <li Class="Phobos.Framework.Launch.PhobosLaunchLoadExtension">
+        <kind>Strike</kind>
+        <warhead>Submunitions</warhead>
+        <reachKm>3000</reachKm>
+        <blastRadius>2.9</blastRadius>
+        <blastDamage>60</blastDamage>
+        <submunitions>24</submunitions>
+        <spreadRadius>18</spreadRadius>
+        <peopleKilled>6</peopleKilled>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_StrikeMissileBase">
+    <defName>PhobosRadio_HighBurstMissile</defName>
+    <label>high-burst missile</label>
+    <description>A medium-range missile carrying a small fission device that bursts far above the place. Nobody below is hurt, but its pulse knocks radios off the air there, towns and relays across the region go silent for days, and the sky soaks up long-range radio for hours.</description>
+    <costList>
+      <Plasteel>60</Plasteel>
+      <Steel>120</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <ComponentSpacer>4</ComponentSpacer>
+      <Uranium>40</Uranium>
+      <Chemfuel>250</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_HighBurst</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <!-- No blast and nobody killed. The pulse's darkened sky: 2,400 km across its reach (a burst high up sees far), 40 dB at 10 MHz over it,
+           an e-fold every 4 hours; towns and relays knocked out within a quarter of that reach, by the radio's pulse [all authored]. -->
+      <li Class="Phobos.Framework.Launch.PhobosLaunchLoadExtension">
+        <kind>Strike</kind>
+        <warhead>HighBurst</warhead>
+        <reachKm>3000</reachKm>
+        <peopleKilled>0</peopleKilled>
+      </li>
+      <li Class="Phobos.Framework.Health.PhobosSkyBlackout">
+        <radiusKm>2400</radiusKm>
+        <peakDbAt10MHz>40</peakDbAt10MHz>
+        <fadeHours>4</fadeHours>
       </li>
     </modExtensions>
   </ThingDef>
@@ -184,7 +315,7 @@
   <ThingDef ParentName="PhobosRadio_MissileSiloBase">
     <defName>PhobosRadio_StrikeSilo</defName>
     <label>strike silo</label>
-    <description>A concrete silo under a sliding hatch that holds one medium-range missile. Choose a town of a faction you are at war with, within 3,000 km: a charge of gas throws the missile out, it lights above the ground and climbs away. The warhead comes down in the town's middle minutes later, unless thick rock is overhead there.</description>
+    <description>A concrete silo under a sliding hatch that holds one medium-range missile. Choose which missile it keeps loaded, then a town or camp within the missile's reach (a faction not at war with you becomes your enemy when it lands): a charge of gas throws the missile out, it lights above the ground and climbs away. The warhead comes down in the town's middle minutes later, unless thick rock is overhead there.</description>
     <researchPrerequisites>
       <li>PhobosRadio_StrikeMissile</li>
     </researchPrerequisites>
@@ -196,22 +327,6 @@
       </li>
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
-      <li Class="CompProperties_Refuelable">
-        <fuelLabel>Missile</fuelLabel>
-        <fuelGizmoLabel>Missile loaded</fuelGizmoLabel>
-        <fuelFilter>
-          <thingDefs>
-            <li>PhobosRadio_StrikeMissile</li>
-          </thingDefs>
-        </fuelFilter>
-        <fuelCapacity>1</fuelCapacity>
-        <initialFuelPercent>0</initialFuelPercent>
-        <autoRefuelPercent>1</autoRefuelPercent>
-        <fuelConsumptionRate>0</fuelConsumptionRate>
-        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
-        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
-        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
-      </li>
       <li Class="Phobos.Framework.Launch.CompProperties_PhobosHatch">
         <leafTexPath>Phobos/Radio/Things/SkyGear/SatelliteMissileHatch</leafTexPath>
         <leafSize>(0.8,1.6)</leafSize>
@@ -219,9 +334,12 @@
         <slide>0.7</slide>
         <moveSound>HissSmall</moveSound>
       </li>
+      <!-- Holds one strike missile of any warhead, the one chosen kept loaded by haulers (Framework 0.751.0). -->
       <li Class="Phobos.Framework.Launch.CompProperties_PhobosLaunchBay">
         <look>PhobosLaunch_ColdSilo</look>
         <bodyTexPath>Phobos/Radio/Things/SkyGear/SatelliteMissile</bodyTexPath>
+        <loads>Strike</loads>
+        <defaultLoad>PhobosRadio_StrikeMissile</defaultLoad>
       </li>
     </comps>
   </ThingDef>
@@ -241,22 +359,6 @@
       </li>
       <li Class="CompProperties_Flickable" />
       <li Class="CompProperties_Breakdownable" />
-      <li Class="CompProperties_Refuelable">
-        <fuelLabel>Interceptor</fuelLabel>
-        <fuelGizmoLabel>Interceptor loaded</fuelGizmoLabel>
-        <fuelFilter>
-          <thingDefs>
-            <li>PhobosRadio_Interceptor</li>
-          </thingDefs>
-        </fuelFilter>
-        <fuelCapacity>1</fuelCapacity>
-        <initialFuelPercent>0</initialFuelPercent>
-        <autoRefuelPercent>1</autoRefuelPercent>
-        <fuelConsumptionRate>0</fuelConsumptionRate>
-        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
-        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
-        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
-      </li>
       <li Class="Phobos.Framework.Launch.CompProperties_PhobosHatch">
         <leafTexPath>Phobos/Radio/Things/SkyGear/SatelliteMissileHatch</leafTexPath>
         <leafSize>(0.8,1.6)</leafSize>
@@ -267,6 +369,8 @@
       <li Class="Phobos.Framework.Launch.CompProperties_PhobosLaunchBay">
         <look>PhobosLaunch_ColdSilo</look>
         <bodyTexPath>Phobos/Radio/Things/SkyGear/SatelliteMissile</bodyTexPath>
+        <loads>Intercept</loads>
+        <defaultLoad>PhobosRadio_Interceptor</defaultLoad>
       </li>
     </comps>
   </ThingDef>

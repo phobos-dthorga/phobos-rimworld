@@ -5,6 +5,28 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.506.0] - 2026-12-17 - Draft
+
+The owner's cards on her tubes, answered 17 Dec 2026 (docs/development/strategic-submarine-tubes.md): "We make variants of all of these",
+and whom to strike is the player's call. Costs and figures are the agent's, for the owner to revise. The new missiles borrow the
+anti-satellite missile's picture until their own are drawn. No setting is new or changed. Needs D'thorga Framework 0.751.0.
+
+### Added
+
+- **Three new missiles for the strike silo and her tubes**: a penetrator missile that drives through a mountain's rock before it
+  bursts, a submunition missile that scatters 24 small bombs over a wide ring, and a high-burst missile whose pulse silences radios
+  across a region without hurting anyone. Research: special warheads (after medium-range missiles), then high-altitude burst. The
+  high burst needs 40 uranium.
+
+### Changed
+
+- **The strike silo takes any strike missile**, chosen with its Keep loaded button, and the interceptor silo any interceptor.
+  Striking a faction you are not at war with starts a war with them.
+
+### Save compatibility
+
+- A loaded silo in an older save keeps its missile. Safe to add to a running save.
+
 ## [0.505.0] - 2026-12-17 - Draft
 
 No setting is new or changed. The owner asked for it on 17 Dec 2026: our own missile in a land silo and a missile defence of ours, so

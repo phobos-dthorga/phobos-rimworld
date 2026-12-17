@@ -1616,6 +1616,10 @@
       "oxygen fed": [{"key": "framework.pipe-fed", "variant": "PhobosLiquid_LiquidOxygen", "detail": "PhobosRadio_LaunchSilo"}]
     }},
     "2661": [{"key": "framework.pipe-holder-apart", "variant": "PhobosLiquid_RocketKerosene"}],
+    "2662": {"parts": {
+      "marks shown": [{"key": "framework.damage-mark", "variant": "shown", "detail": "PhobosRadio_*"}],
+      "gone when repaired": [{"key": "framework.damage-mark", "variant": "hidden", "detail": "PhobosRadio_*"}]
+    }},
     "2649": {"parts": {
       "chemfuel in": [{"key": "framework.plant-link-evened", "variant": "in PhobosChemistry_FuelTank"}],
       "chemfuel out": [{"key": "framework.plant-link-evened", "variant": "out PhobosChemistry_FuelTank"}]
@@ -1642,6 +1646,16 @@
       "stopped": [{"key": "framework.missile-stopped"}]
     }},
     "2656": [{"key": "framework.missile-launch", "variant": "tube", "expect": {"km": "> 0"}}],
+    "2663": {"parts": {
+      "penetrator": [{"key": "framework.missile-warhead", "variant": "Penetrator"}],
+      "submunitions": [{"key": "framework.missile-warhead", "variant": "Submunitions", "expect": {"bomblets": ">= 2"}}],
+      "high burst": [{"key": "framework.missile-warhead", "variant": "HighBurst"}],
+      "act of war": [{"key": "framework.missile-act-of-war"}]
+    }},
+    "2664": {"parts": {
+      "another warhead fired": [{"key": "framework.launch-bay-other-load"}],
+      "old silo kept its missile": [{"key": "framework.launch-bay-converted"}]
+    }},
     "2644": {"parts": {
       "kerosene piped": [{"key": "framework.liquid-shared", "variant": "PhobosLiquid_RocketKerosene"}],
       "oxygen piped": [{"key": "framework.liquid-shared", "variant": "PhobosLiquid_LiquidOxygen"}],
