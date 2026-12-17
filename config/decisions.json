@@ -42,27 +42,6 @@
       "why": "It is what the one model is for, it reuses the vehicles' existing pipe links, and it lets the tank farm feed vehicles without hauling.",
       "from": "docs/development/pipe-undersides.md",
       "asked": "2026-12-18"
-    },
-    {
-      "id": "pu-one-rule",
-      "question": "Gather the pipe rules for vehicles and buildings into one place, with tests?",
-      "context": "The rules a vehicle's and a building's pipes follow (every side joins, one piece a cell, nothing laid over a machine's or vehicle's own, hidden pieces refund nothing, worked out only after a load) are written today in four places of the code. Each was learnt the hard way on the vehicles. One rule file, checked by tests and by a guard that refuses a second copy, would keep a later change from losing one of them. Nothing changes in play.",
-      "options": [
-        {
-          "id": "now",
-          "label": "Yes, as the next pipe slice",
-          "detail": "Before vehicles join our pipes, so that slice is built on the shared rules"
-        },
-        {
-          "id": "when-touched",
-          "label": "Only when the pipe code is next changed",
-          "detail": "Each piece moves over when someone works on it"
-        }
-      ],
-      "lean": "now",
-      "why": "You asked not to go through the vehicles' lessons again. One place with tests is how the code stops forgetting them.",
-      "from": "docs/development/pipe-undersides.md",
-      "asked": "2026-12-18"
     }
   ]
 }

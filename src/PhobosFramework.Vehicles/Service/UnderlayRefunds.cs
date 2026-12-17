@@ -22,6 +22,6 @@ public static class UnderlayPiecesRefundNothing
     [HarmonyPriority(Priority.First)]
     public static void Prefix(Thing diedThing, ref DestroyMode mode)
     {
-        if (mode == DestroyMode.Deconstruct && PipeUnderlay.LaidByUs(diedThing)) mode = DestroyMode.Vanish;
+        if (mode == DestroyMode.Deconstruct && !Phobos.Framework.Rules.UndersideRule.RefundsWhenTakenApart(PipeUnderlay.LaidByUs(diedThing))) mode = DestroyMode.Vanish;
     }
 }

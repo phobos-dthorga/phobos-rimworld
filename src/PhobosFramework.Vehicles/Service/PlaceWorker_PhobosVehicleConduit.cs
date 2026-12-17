@@ -22,7 +22,8 @@ public class PlaceWorker_PhobosVehicleConduit : PlaceWorker
         {
             if (!here.def.EverTransmitsPower || !PipeUnderlay.LaidByUs(here)) continue;
             VehiclePawn? vehicle = map.GetDetachedMapComponent<VehiclePositionManager>()?.ClaimedBy(loc);
-            if (vehicle == null) continue;
+            // Rule 2 of UndersideRule: nothing of a network is laid inside a host's footprint while the host owns it there.
+            if (vehicle == null || Phobos.Framework.Rules.UndersideRule.PlayerMayLayUnder(hostOwnsNetworkThere: true)) continue;
             Seen.Note("vehicles.conduit-refused-under-vehicle", vehicle);
             return new AcceptanceReport("PhobosVehicleSystems_ConduitUnderVehicle".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve());
         }

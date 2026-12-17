@@ -130,7 +130,7 @@ none, so a pipe touching any side connects and a run passes through.
   `PlumbingFeed` beside it draws water from any plumbing under or beside a building, reading only, so removing a mod of ours
   leaves no gap in the player's runs.
 - **Vehicles**: a parked vehicle of the player's lays its pieces across its footprint while its engine is off and takes them up
-  the moment it starts or moves (`UnderlayRule`); a vehicle set up for work keeps the pieces its work runs through. How
+  the moment it starts or moves (`UndersideRule`); a vehicle set up for work keeps the pieces its work runs through. How
   vehicles, trailers and the generator set use it is on [camping and life aboard](camping-and-life-aboard.md) and [hitches and
   trailers](hitches-and-trailers.md).
 - **Older saves convert by themselves**: hidden pieces from early versions are adopted once and renewed.
@@ -218,7 +218,7 @@ All under `src/PhobosFramework/` unless named.
 | `Bills/BillDefs.cs`, `Bills/PartsBills.cs`, `Rules/BuildBillRule.cs` | Role supplies and bills; applying them at start-up; the game-free bill |
 | `Research/ResearchGrant.cs`, `Research/SetAsideResearch.cs` | The grant and its game component; set-aside tabs |
 | `Rules/ResearchRules.cs`, `Rules/SetAsideRule.cs` | The grant decision, gate waits, field-laboratory research; set-aside |
-| `Persistence/PipeUnderlay.cs`, `Rules/UnderlayRule.cs` | The pieces a thing laid; when a vehicle lays them |
+| `Persistence/PipeUnderlay.cs`, `Rules/UndersideRule.cs` | The pieces a thing laid; every underside rule, for buildings and vehicles (docs/development/pipe-undersides.md) |
 | `src/PhobosFramework.Hygiene/PipeUnderlays.cs`, `PlumbingFeed.cs` | Dubs' pipes beneath buildings; drawing water |
 | `src/PhobosFramework.Hygiene/BedWater.cs`, `Rules/BedWaterRule.cs` | Water for whoever lies in a linked bed |
 | `Environment/MapComponent_PhobosSteadyLooks.cs`, `Rules/SteadyLookRule.cs` | A turn every 250 ticks for a comp whose building may not tick it |
@@ -340,7 +340,7 @@ Every tie-in is in the [tie-in register](../tie-in-register.md).
 None of these is a test in game.
 
 - **Rule tests** (`tests/PhobosFramework.Rules.Tests`): `StandbyPowerRuleTests`, `TopUpRuleTests`, `BuildBillRuleTests`,
-  `ResearchRulesTests`, `SetAsideRuleTests`, `UnderlayRuleTests`, `BulkHoldRuleTests`, `BulkOrderRuleTests`.
+  `ResearchRulesTests`, `SetAsideRuleTests`, `UndersideRuleTests`, `BulkHoldRuleTests`, `BulkOrderRuleTests`.
 - **Python**: `tests/test_parts_bills.py`, `tests/test_check_research.py`.
 - **Dev actions**: "Framework: list every parts bill", "Why isn't this topped up?" (`TopUpExplain`).
 - **In game** ([the test list](../in-game-test-pass.md)): **passed** 130, 190, 341, 383; **passed in part** 26;

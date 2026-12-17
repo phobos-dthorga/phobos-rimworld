@@ -1,8 +1,9 @@
 # One pipe model for vehicles and buildings
 
-**Status (18 Dec 2026):** slice 1 is built (D'thorga Framework 0.775.0, D'thorga Chemistry 0.22.0). A works machine takes up the pipe it
-stands on, its footprint counts as its own pipe, and pieces of one kind replace each other. Slices 2 to 4, the shared model itself, are
-a design waiting on three cards in `config/decisions.json` (`pu-`).
+**Status (18 Dec 2026):** slices 1 and 3 are built (D'thorga Framework 0.775.0 and 0.776.0, D'thorga Chemistry 0.22.0). A works machine
+takes up the pipe it stands on, its footprint counts as its own pipe, and pieces of one kind replace each other; the rules for both hosts
+live in `UndersideRule`, with tests and four code guards (the owner's card `pu-one-rule`, "Yes, as the next pipe slice"). Slice 2
+(card `pu-vehicles-our-pipes`) and the old pipes (card `pu-old-pipes`) are answered and come next; slice 4 is not built.
 
 From the owner's report and proposal of 18 Dec 2026: "Building atop of pipes with a manufactory does not displace said pipes nor join
 to them", "we should perhaps be taking inspiration from our vehicle code", and "I therefore propose a unified code model for both
@@ -90,8 +91,11 @@ Where the two differ, and why:
    on a pipe's cell counts.
 2. **Vehicles join our own pipes** (card `pu-vehicles-our-pipes`): a parked tanker or bowser fills from, or empties into, our liquid
    pipes the way it already does with Rimefeller's and Vanilla Expanded's, through a `VehiclePipes.ILink` whose underside is virtual.
-3. **The rules in one place** (card `pu-one-rule`): `UndersideRule` in the Framework's `Rules/`, game-free, with tests, read by
-   `PipeUnderlay`, `VehiclePipes`, `MapComponent_PhobosPipes` and `PipeUndersides`, and a code guard so a second copy is refused.
+3. **Built, 0.776.0: the rules in one place** (the owner's card `pu-one-rule`, "Yes, as the next pipe slice"): `UndersideRule` in the
+   Framework's `Rules/`, game-free, with tests (`UndersideRuleTests`), read by `PipeUnderlay`, `PipeUndersides`, `MapComponent_PhobosPipes`,
+   both pipe place workers and the refund patch; `UnderlayRule` only forwards to it now. Four code guards (`underside-` in
+   `config/code-guards.json`) refuse a second copy of the wipe patch, the refund, the valve choice and the piece-beneath check. Rule 5 has
+   no function: it is kept by building each network lazily, and slice 4 is its one known fault.
 4. **The load-time drawing fault**: at the owner's load of 18 Dec 2026 the pipes' network was first built while the map was being drawn,
    and a pipe changing colour then asked the map to redraw too early ("Exception printing PhobosChemistry_LiquidPipe ... at
    MapDrawer.MapMeshDirty"). The fix is to leave the colour change to the next frame when the network is built during drawing. One

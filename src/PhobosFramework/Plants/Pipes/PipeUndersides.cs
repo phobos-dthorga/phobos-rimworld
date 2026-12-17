@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
+using Phobos.Framework.Rules;
 using Verse;
 
 namespace Phobos.Framework.Plants;
@@ -26,6 +27,9 @@ public static class PipeUndersides
 
     /// <summary>Whether a machine of this Def owns the pipe of this kind beneath it.</summary>
     public static bool Owns(ThingDef machine, PipeKind kind) => (OwnedKinds(machine) & Bit(kind)) != 0;
+
+    /// <summary>Whether a machine of this Def takes up a player's pipe of this kind beneath it (UndersideRule, for a building).</summary>
+    public static bool TakesUp(ThingDef machine, PipeKind kind) => UndersideRule.TakesUpPlayersPiece(UndersideHost.Building, Owns(machine, kind));
 
     static int OwnedKinds(ThingDef def)
     {
@@ -63,7 +67,7 @@ public static class PipeUndersides
         int kind = PipeKindOf(pipe);
         if (kind < 0) return false;
         ThingDef? builds = placing.IsBlueprint || placing.IsFrame ? placing.entityDefToBuild as ThingDef : placing;
-        return builds != null && (OwnedKinds(builds) & (1 << kind)) != 0;
+        return builds != null && TakesUp(builds, (PipeKind)kind);
     }
 }
 

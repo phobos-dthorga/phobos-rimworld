@@ -101,7 +101,8 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     public void Add(Building_PhobosGasPipe pipe)
     {
         PipeCell cell = Cell(pipe.Position);
-        if (!(laid.TryGetValue(cell, out Building_PhobosGasPipe? here) && here != pipe && here.Spawned && here is Building_PhobosGasValve && pipe is not Building_PhobosGasValve))
+        if (!(laid.TryGetValue(cell, out Building_PhobosGasPipe? here) && here != pipe && here.Spawned
+              && UndersideRule.ValveCounts(here is Building_PhobosGasValve, pipe is Building_PhobosGasValve)))
             laid[cell] = pipe;
         Changed();
     }
@@ -163,7 +164,7 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         // under it from before machines took up what they stand on (PipeUndersides) never joins its far sides past it.
         foreach (CompPhobosPlant machine in machines)
         {
-            if (!machine.PortsOf(Kind).Any()) continue;
+            if (UndersideRule.PieceBeneathJoins(UndersideHost.Building, machine.PortsOf(Kind).Any())) continue;
             foreach (IntVec3 under in machine.parent.OccupiedRect())
             {
                 if (cells.Remove(Cell(under))) laid[Cell(under)].Carry(null, null, 0);

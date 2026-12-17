@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.776.0] - 2026-12-18 - Draft
+
+On the owner's card pu-one-rule of 18 Dec 2026 ("Yes, as the next pipe slice"): the rules a building's and a vehicle's pipes follow, each
+learnt the hard way on the vehicles, now live in one place with tests, so a later change cannot quietly lose one. Nothing changes in play.
+No setting is new or changed.
+
+### Changed
+
+- **The pipe rules for buildings and vehicles are kept in one place**: one piece of a pipe to a cell, nothing laid under a machine or vehicle
+  that has its own, our hidden pieces refunding nothing, a machine's pipe never joining its far sides past it, a building clearing its ground
+  and a vehicle never removing a pipe you built. Each is now asked of that one place and checked by tests. Nothing you see changes.
+
+### For modders
+
+- For modders: UndersideRule (Rules/UndersideRule.cs) holds every underside rule for buildings and vehicles, read by PipeUnderlay,
+  PipeUndersides, MapComponent_PhobosPipes, PlaceWorker_PhobosGasPipe, PlaceWorker_PhobosVehicleConduit and UnderlayPiecesRefundNothing.
+  UnderlayRule is obsolete and only forwards to it; it goes at the next version that raises the first number. Four code guards
+  (config/code-guards.json, "underside-") refuse a second copy of these rules.
+
 ## [0.775.0] - 2026-12-18 - Draft
 
 From the owner's report of 18 Dec 2026: a works machine built over pipes left them under it and did not join them. A machine now takes up the

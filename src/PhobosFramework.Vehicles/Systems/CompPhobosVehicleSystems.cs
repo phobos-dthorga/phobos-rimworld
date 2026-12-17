@@ -3464,12 +3464,12 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     public string? PipeFuelLine { get; set; }
 
     /// <summary>
-    /// Whether its pipes and conduits lie beneath it now (Framework 0.108.0; owner, 13 Nov 2026, UnderlayRule): the player's, standing on a map, not moving.
+    /// Whether its pipes and conduits lie beneath it now (Framework 0.108.0; owner, 13 Nov 2026, UndersideRule): the player's, standing on a map, not moving.
     /// Framework 0.120.5 (fault-read H5): a vehicle on the recovery tow counts as moving, as a towed trailer does. On a trailer this host lays none
     /// (Framework 0.133.0): the trailer's own comp (CompPhobosTrailer) lays its pipes. Framework 0.618.1 (the owner's answer of 12 Dec 2026, R5): its
     /// engine starting no longer takes them up; only moving does.
     /// </summary>
-    public bool ParkedForPipes => !IsTrailer && Phobos.Framework.Rules.UnderlayRule.Lays(Vehicle.Spawned, Vehicle.Faction == Faction.OfPlayer,
+    public bool ParkedForPipes => !IsTrailer && Phobos.Framework.Rules.UndersideRule.Lays(Vehicle.Spawned, Vehicle.Faction == Faction.OfPlayer,
         Vehicle.vehiclePather is { Moving: true } || Hitches.Towing(Vehicle) != null);
 
     /// <summary>The health of the engine's worst part as a share, or 1 if it has none.</summary>

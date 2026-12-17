@@ -1,0 +1,103 @@
+namespace Phobos.Framework.Rules;
+
+/// <summary>What stands over a network's pieces: a building, which stays, or a vehicle, which leaves again.</summary>
+public enum UndersideHost
+{
+    Building,
+    Vehicle,
+}
+
+/// <summary>What a new piece of a network does on a cell that already has one (rule 3).</summary>
+public enum PieceMeeting
+{
+    /// <summary>Nothing of the same network is there: it goes down beside whatever else is.</summary>
+    Lays,
+    /// <summary>A piece of the same network is there and the new one may take its place: the builder takes the old one up first.</summary>
+    Replaces,
+    /// <summary>A piece of the same network is there and the new one may not take its place.</summary>
+    Refused,
+}
+
+/// <summary>
+/// The rules a building's and a vehicle's undersides follow, kept once (Framework 0.776.0; the owner's card pu-one-rule of 18 Dec 2026, "Yes, as the next pipe
+/// slice"; docs/development/pipe-undersides.md). An underside is a host's footprint counted as one network: our own gas, liquid and heated pipes count it with no
+/// pieces (MapComponent_PhobosPipes), and other mods' networks get our hidden pieces (PipeUnderlay). Each rule here was paid for on the vehicles first, and the
+/// game's side of each asks this class rather than deciding for itself; a code guard (config/code-guards.json, "underside-") refuses a second copy.
+/// <list type="number">
+/// <item>Every edge cell joins whatever of the network is beside it (<see cref="PipeNetRule.Edges"/> finds them).</item>
+/// <item>Nothing of the network is laid by a player inside a host's footprint while the host owns it there (<see cref="PlayerMayLayUnder"/>).</item>
+/// <item>One piece of a network a cell; a second is refused or replaces the first (<see cref="Meets"/>, <see cref="ValveCounts"/>).</item>
+/// <item>Pieces we lay are hidden and refund nothing (<see cref="RefundsWhenTakenApart"/>), and never go where a piece already is (<see cref="WeLay"/>).</item>
+/// <item>Everything derived is worked out after a load, at the first look, never while the map loads: no function, since each network is built lazily, at its first look (slice 4 of the record mends the one fault left).</item>
+/// <item>A host that owns a network beneath it never lets that network join its far sides past it (<see cref="PieceBeneathJoins"/>).</item>
+/// </list>
+/// Where a building and a vehicle differ, and why: a building stays, so it clears its ground as it is built (<see cref="TakesUpPlayersPiece"/>); a vehicle
+/// leaves again, so it never removes a pipe the player built, and that pipe stays part of the network beneath it.
+/// </summary>
+public static class UndersideRule
+{
+    // ---- Rule 2 ----
+
+    /// <summary>Whether a player may lay a piece of a network on a cell of a host's footprint: never while the host owns that network there.</summary>
+    public static bool PlayerMayLayUnder(bool hostOwnsNetworkThere) => !hostOwnsNetworkThere;
+
+    // ---- Rule 3 ----
+
+    /// <summary>What a new piece does on a cell, by whether a piece of the same network is there and whether the game lets the new one replace it.</summary>
+    public static PieceMeeting Meets(bool sameNetworkHere, bool mayReplace) =>
+        !sameNetworkHere ? PieceMeeting.Lays : mayReplace ? PieceMeeting.Replaces : PieceMeeting.Refused;
+
+    /// <summary>
+    /// Which of two pieces left on one cell counts, where an older save has both (Framework 0.775.0): the valve, as it was put there to part the run. True where
+    /// the piece already counted keeps its place over the one that comes now.
+    /// </summary>
+    public static bool ValveCounts(bool countedIsValve, bool comingIsValve) => countedIsValve && !comingIsValve;
+
+    // ---- Rule 4 ----
+
+    /// <summary>Whether a piece gives back materials when taken apart: never one we laid, which would make them from nothing at every stop.</summary>
+    public static bool RefundsWhenTakenApart(bool laidByUs) => !laidByUs;
+
+    /// <summary>
+    /// Whether we lay a hidden piece on a cell of a host's footprint: only where none of the network already is, where the player has not taken one of ours up
+    /// while the host stands there, and where such a piece can stand at all (no conduit on water).
+    /// </summary>
+    public static bool WeLay(bool pieceAlreadyHere, bool playerTookOneUpHere, bool canStandHere) => !pieceAlreadyHere && !playerTookOneUpHere && canStandHere;
+
+    // ---- Rule 6, and where the two hosts differ ----
+
+    /// <summary>
+    /// Whether a piece of a network lying beneath a host counts as part of that network. Under a building that owns the network it does not: the footprint is the
+    /// building's own, and a piece left there would join its far sides past it, or bring two goods together under it. Under a vehicle it does: the player built it,
+    /// and the vehicle will leave again. A host that does not own the network leaves its pieces to it, as a conduit passes under a bed.
+    /// </summary>
+    public static bool PieceBeneathJoins(UndersideHost host, bool hostOwnsNetwork) => host == UndersideHost.Vehicle || !hostOwnsNetwork;
+
+    /// <summary>
+    /// Whether a host takes up a player's piece of a network beneath it as it comes: a building does, for the networks it owns, as the game's power buildings take
+    /// up the conduits under them; a vehicle never does, because it leaves again.
+    /// </summary>
+    public static bool TakesUpPlayersPiece(UndersideHost host, bool hostOwnsNetwork) => host == UndersideHost.Building && hostOwnsNetwork;
+
+    // ---- When a vehicle's pieces lie beneath it (moved here from UnderlayRule, Framework 0.776.0) ----
+
+    /// <summary>
+    /// Whether a vehicle's pieces should lie beneath it now (Framework 0.108.0; owner, 13 Nov 2026): a vehicle of the player's, standing on a map and not moving.
+    /// Framework 0.618.1 (the owner's answer of 12 Dec 2026, R5, "Keep them down until it moves"): starting the engine no longer takes them up.
+    /// </summary>
+    public static bool Lays(bool spawned, bool players, bool moving) => spawned && players && !moving;
+
+    /// <summary>
+    /// Whether a service draws water, so its vehicle lays plumbing: a fixed figure of litres, or a parameter that holds them (Framework 0.296.1: the steam
+    /// locomotives' water stop sets its litres per loadout, and laid none while only the fixed figure was read).
+    /// </summary>
+    public static bool ServiceTakesWater(float litres, string? litresParameter, string? scaledLitresParameter) =>
+        litres > 0f || !string.IsNullOrEmpty(litresParameter) || !string.IsNullOrEmpty(scaledLitresParameter);
+
+    /// <summary>
+    /// Whether a piece found on a thing's own footprint is taken back as the thing's own, once, after a load: only a piece of the old hidden kind earlier versions
+    /// laid, on a cell the thing holds nothing on, by an underlay saved before Framework 0.108.0 (one that never adopted). A loading fault in Framework 0.107.0
+    /// lost track of such pieces; they stood orphaned under the things that laid them.
+    /// </summary>
+    public static bool Adopts(bool adoptedBefore, bool oldHiddenKind, bool cellAlreadyHeld) => !adoptedBefore && oldHiddenKind && !cellAlreadyHeld;
+}

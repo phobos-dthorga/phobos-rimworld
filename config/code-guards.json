@@ -715,6 +715,54 @@
           "why": "the shared line itself"
         }
       ]
+    },
+    {
+      "id": "underside-wipe-patch",
+      "rule": "What a building takes up beneath it as it is built is decided in one place, through one patch on the game's wipe rule; a vehicle never takes up the player's pipe (the owner's card pu-one-rule, 18 Dec 2026).",
+      "use": "PipeUndersides.TakesUp, which asks UndersideRule.TakesUpPlayersPiece (src/PhobosFramework/Plants/Pipes/PipeUndersides.cs)",
+      "pattern": "HarmonyPatch\\s*\\(\\s*typeof\\s*\\(\\s*GenSpawn\\s*\\)\\s*,\\s*nameof\\s*\\(\\s*GenSpawn\\.SpawningWipes\\s*\\)",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework/Plants/Pipes/PipeUndersides.cs",
+          "why": "the one patch itself"
+        }
+      ]
+    },
+    {
+      "id": "underside-refund",
+      "rule": "A piece one of our undersides laid refunds nothing when taken apart, decided once (the owner's card pu-one-rule, 18 Dec 2026; the vehicles' lesson of Framework 0.108.1).",
+      "use": "UndersideRule.RefundsWhenTakenApart, read by UnderlayPiecesRefundNothing (src/PhobosFramework.Vehicles/Service/UnderlayRefunds.cs)",
+      "pattern": "\\bmode\\s*=\\s*DestroyMode\\.Vanish\\s*;",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework.Vehicles/Service/UnderlayRefunds.cs",
+          "why": "the one place that turns a deconstruction of our pieces into a vanish"
+        }
+      ]
+    },
+    {
+      "id": "underside-valve-counts",
+      "rule": "Which of two pieces left on one cell counts (the valve) is decided once (the owner's card pu-one-rule, 18 Dec 2026).",
+      "use": "UndersideRule.ValveCounts (UndersideRule (src/PhobosFramework/Rules/UndersideRule.cs); the record is docs/development/pipe-undersides.md)",
+      "pattern": "is\\s+Building_PhobosGasValve\\s*&&\\s*\\w+\\s+is\\s+not\\s+Building_PhobosGasValve",
+      "files": [
+        "src/**/*.cs"
+      ]
+    },
+    {
+      "id": "underside-piece-beneath",
+      "rule": "Whether a pipe beneath a building or a vehicle counts as part of the network is decided once: never under a building that owns that pipe, always under a vehicle (the owner's card pu-one-rule, 18 Dec 2026).",
+      "use": "UndersideRule.PieceBeneathJoins (UndersideRule (src/PhobosFramework/Rules/UndersideRule.cs); the record is docs/development/pipe-undersides.md)",
+      "pattern": "if\\s*\\(\\s*!\\s*\\w+\\.PortsOf\\(\\s*Kind\\s*\\)\\.Any\\(\\)\\s*\\)\\s*continue",
+      "files": [
+        "src/PhobosFramework/Plants/Pipes/**/*.cs"
+      ]
     }
   ]
 }

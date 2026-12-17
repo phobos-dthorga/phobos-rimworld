@@ -125,8 +125,9 @@ public sealed class PipeUnderlay : IExposable
         NoteGone();
         foreach (IntVec3 cell in footprint)
         {
-            if (!cell.InBounds(map) || declined.Contains(cell) || piped(cell)) continue;
-            if (canLay != null && !canLay(cell)) continue;
+            if (!cell.InBounds(map)) continue;
+            // Rule 4 of UndersideRule: never where a piece already is, nor where the player took one of ours up, nor where none can stand.
+            if (!UndersideRule.WeLay(piped(cell), declined.Contains(cell), canLay == null || canLay(cell))) continue;
             Thing? piece = make();
             if (piece == null) return;
             Add(GenSpawn.Spawn(Own(piece), cell, map), cell);
@@ -154,7 +155,7 @@ public sealed class PipeUnderlay : IExposable
             for (int i = 0; i < things.Count; i++)
             {
                 Thing thing = things[i];
-                if (!UnderlayRule.Adopts(adoptedBefore: false, oldHiddenKind: oldKind(thing), cellAlreadyHeld: Holds(cell)) || pieces.Contains(thing)) continue;
+                if (!UndersideRule.Adopts(adoptedBefore: false, oldHiddenKind: oldKind(thing), cellAlreadyHeld: Holds(cell)) || pieces.Contains(thing)) continue;
                 Add(thing, cell);
                 taken++;
                 break;

@@ -9,7 +9,7 @@ namespace Phobos.VehicleSystems;
 /// <summary>
 /// A parked vehicle's own pipes and conduits (owner, 9 Nov 2026; Framework 0.108.0, owner, 13 Nov 2026: "only appear when the vehicle is powered off" and
 /// "should appear though regardless, so players are not confused"): while it stands with its engine off, it lays the networks it uses across its whole
-/// footprint, whether or not a run touches it, and takes them up the moment its engine starts or it moves (UnderlayRule). A vehicle set up for work keeps
+/// footprint, whether or not a run touches it, and takes them up the moment its engine starts or it moves (UndersideRule). A vehicle set up for work keeps
 /// what its work runs through. The piping mods' tie-ins, and the power conduits, register a link; this one decides nothing about any of their pieces.
 /// </summary>
 public static class VehiclePipes
@@ -61,7 +61,7 @@ public static class VehiclePipes
     /// <summary>Whether the vehicle's own systems use this much water (a service's top-up), for a link deciding whether to lay plumbing.</summary>
     public static bool SystemsTakeWater(IHost host) =>
         host is CompPhobosVehicleSystems systems && systems.Props.systems.Any(system => system.def.service is { } service
-            && Phobos.Framework.Rules.UnderlayRule.ServiceTakesWater(service.waterLitres, service.waterLitresParameter, service.scaledWaterLitresParameter));
+            && Phobos.Framework.Rules.UndersideRule.ServiceTakesWater(service.waterLitres, service.waterLitresParameter, service.scaledWaterLitresParameter));
 
     /// <summary>
     /// Where a parked vehicle lays its pipes: her own footprint, on any ground but water, since the game builds no pipe in water. A boat moored at a post that

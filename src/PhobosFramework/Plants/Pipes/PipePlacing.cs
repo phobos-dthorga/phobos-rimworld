@@ -86,10 +86,10 @@ public class PlaceWorker_PhobosGasPipe : PlaceWorker
         MapComponent_PhobosPipes pipes = MapComponent_PhobosPipes.For(map, KindOf(checkingDef));
         bool valve = typeof(Building_PhobosGasValve).IsAssignableFrom((checkingDef as ThingDef)?.thingClass);
         // A machine's underside is already laid with its pipe (Framework 0.775.0, as a parked vehicle's own wiring refuses a conduit over it).
-        if (pipes.MachineOver(loc) is { } machine) return new AcceptanceReport("PhobosPipe_MachineOwnsUnderside".Translate(machine.parent.LabelShort.Named("MACHINE")));
+        if (pipes.MachineOver(loc) is { } machine && !UndersideRule.PlayerMayLayUnder(hostOwnsNetworkThere: true)) return new AcceptanceReport("PhobosPipe_MachineOwnsUnderside".Translate(machine.parent.LabelShort.Named("MACHINE")));
         // A pipe of the same kind may replace another of its kind, the game's own way (their shared replace tag): a valve set into a pipe, or a pipe sunk under
         // the floor. The same piece over itself is refused.
-        if (pipes.PieceAt(loc) is { } here && !GenConstruct.CanReplace(checkingDef, here.def, null, here.Stuff))
+        if (pipes.PieceAt(loc) is { } here && UndersideRule.Meets(sameNetworkHere: true, GenConstruct.CanReplace(checkingDef, here.def, null, here.Stuff)) == PieceMeeting.Refused)
             return new AcceptanceReport("PhobosPipe_AlreadyHere".Translate(here.LabelShort.Named("PIPE")));
         return pipes.MayLay(loc, valve ? rot : null);
     }
