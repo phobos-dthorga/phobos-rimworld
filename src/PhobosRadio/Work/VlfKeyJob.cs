@@ -22,7 +22,7 @@ public class JobDriver_PhobosVlfKey : JobDriver
     {
         this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         this.FailOn(() => Station is not { OnAir: true });
-        yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
+        yield return Toils_Goto.GotoThing(TargetIndex.A, VlfKey.KeyEnd(job.targetA.Thing));
         double wpm = VlfKey.WordsPerMinute(pawn);
         VlfItem? item = VlfTimetable.Items.FirstOrDefault(i => i.id == job.count);
         double seconds = item == null ? 0 : Physics.VlfRule.AirSeconds(item.Bytes, Physics.VlfRule.MorseBitsPerSecond(wpm));

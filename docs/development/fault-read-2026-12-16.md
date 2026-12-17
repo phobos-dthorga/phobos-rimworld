@@ -256,7 +256,7 @@ marked, for the owner to revise.
 | `rtg-dose-cabin` | A13 | **"Seats and cabin alike"** | `DoseAboard` doses the walk-in cabin's people too, a closed cabin's held people included (`VehicleCabins.Occupants`); [RC7](rtg-carried.md) says so |
 | `study-giver-place` | G5 | **"At the bottom of each type"** | The made "read up on" givers take one below the lowest `priorityInType` in their type (`WorkGiverOrderRule.Bottom`, tested); Research's XML giver is unchanged |
 | `friendly-fire-no-radio` | G8 | **"Hold fire when no radio is installed"** | A site that is no enemy fires by mistake only while a guard source is registered (`EnemySkies.MistakesPossible`); the setting's description says so ([RD35](radar-and-air-defence.md)) |
-| `vlf-aerial-footprint` | F8 | **"Make the towers a real footprint"** (with the paid picture) | **Waits on the paid pictures**: nothing in code changed. The plan, and how the game treats a saved building whose size changed, are in [the VLF record](submarine-signals.md#the-aerials-ground-a-real-footprint-waiting-on-the-paid-pictures-f8) |
+| `vlf-aerial-footprint` | F8 | **"Make the towers a real footprint"** (with the paid picture) | **Waits on the paid pictures**: nothing in code changed. The plan, and how the game treats a saved building whose size changed, are in [the VLF record](submarine-signals.md#the-aerials-ground-a-real-footprint-f8) |
 
 ## Read and found sound
 

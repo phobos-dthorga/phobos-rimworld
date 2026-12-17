@@ -49,6 +49,14 @@ class ShipPicksTests(unittest.TestCase):
         entry = {'art_plan': {'ships_as': 'a.png', 'ai_off': [1]}}
         self.assertEqual([ship_picks.extra_arguments(entry, pick) for pick in ('1', '2')], [['--ai-off'], []])
 
+    def test_enclosed_white_is_cleared_only_where_the_request_says(self):
+        entry = {'art_plan': {'ships_as': 'a.png', 'all_white': [1]}}
+        self.assertEqual([ship_picks.extra_arguments(entry, pick) for pick in ('1', '2')], [['--all-white'], []])
+
+    def test_a_request_may_name_the_cuts_edge(self):
+        entry = {'art_plan': {'ships_as': 'a.png', 'threshold': 225, 'soft': 60}}
+        self.assertEqual(ship_picks.extra_arguments(entry, '1'), ['--threshold', '225', '--soft', '60'])
+
 
 
 def painted(path, size=(1024, 1024)):

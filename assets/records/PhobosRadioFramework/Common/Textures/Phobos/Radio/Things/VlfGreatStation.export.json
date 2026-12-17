@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/VlfGreatStation.png",
+  "source": "assets/phobos-radio/generated/vlf-great-station/vlf-great-station-1.png",
+  "source_sha256": "f90daead692898ff48db9a404189cc7d39379c94e3a9d68ab0d4f0846ade6413",
+  "target_sha256": "a1fcbfb0e936af53b7745e6b7f99333e10a2e33ebea6f684c091e2e9e2000a7c",
+  "size": [
+    1024,
+    2048
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "f90daead692898ff48db9a404189cc7d39379c94e3a9d68ab0d4f0846ade6413",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-17T17:24:06",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

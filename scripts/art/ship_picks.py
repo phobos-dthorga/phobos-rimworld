@@ -99,6 +99,13 @@ def extra_arguments(entry: dict, pick: str) -> list[str]:
         out += ['--centre', f'{about[0]},{about[1]}']
     if pick in map(str, (entry.get('art_plan') or {}).get('ai_off', [])):
         out.append('--ai-off')
+    # A picture whose lattice and wires enclose white the background AI leaves (the first VLF station, 17 Dec 2026) names its tries in all_white.
+    if pick in map(str, (entry.get('art_plan') or {}).get('all_white', [])):
+        out.append('--all-white')
+    # Where the white cut's own edge settings leave a pale rim on thin lines (the same station's wires), the request names its own.
+    for key in ('threshold', 'soft'):
+        if (value := (entry.get('art_plan') or {}).get(key)) is not None:
+            out += [f'--{key}', str(value)]
     return out
 
 

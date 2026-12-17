@@ -32,8 +32,8 @@
     "PhobosRadio_RadarAirSearch": "Its base is drawn from above, but its tower upgrade is drawn standing and its head sits at the tower's top: turned, the tower would lie on its side. Waits on the owner's card rotation-front-pictures, 17 Dec 2026.",
     "PhobosRadio_RadarGapFiller": "Its base is drawn from above, but its tower upgrade is drawn standing and its head sits at the tower's top: turned, the tower would lie on its side. Waits on the owner's card rotation-front-pictures, 17 Dec 2026.",
     "PhobosRadio_RadarLongRange": "Its base is drawn from above, but its tower upgrade is drawn standing and its head sits at the tower's top: turned, the tower would lie on its side. Waits on the owner's card rotation-front-pictures, 17 Dec 2026.",
-    "PhobosRadio_VlfGreatStation": "Its picture has no turned form and its aerial field always lies north of the hut (fault-read F8, 16 Dec 2026): it waits on the paid pictures of its real footprint.",
-    "PhobosRadio_VlfStation": "Its picture has no turned form and its aerial field always lies north of the hut (fault-read F8, 16 Dec 2026): it waits on the paid pictures of its real footprint."
+    "PhobosRadio_VlfGreatStationFull": "Its paid picture (Radio 0.512.0, F8) is drawn once, its hall at the south end; a turned station waits on turned pictures, F8's plan step 5.",
+    "PhobosRadio_VlfStationFull": "Its paid picture (Radio 0.512.0, F8) is drawn once, its hall at the south end; a turned station waits on turned pictures, F8's plan step 5."
   },
   "sameNameAsUpgrade": {
     "PhobosFitting_SuppressionEngine": "The upgrade node is for our armoured trucks and the fitting for other authors' vehicles: FireFighting.cs gives a vehicle with the node the node's part, never the fitting's mount, so the two never meet on one vehicle.",

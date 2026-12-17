@@ -16,6 +16,8 @@
   <PhobosVlf_OffPower>it has no power.</PhobosVlf_OffPower>
   <PhobosVlf_OffAerial>its aerial field behind it is not clear: {COUNT} of its {TOTAL} cells are built on or roofed over. The towers and wire need open ground.</PhobosVlf_OffAerial>
   <PhobosVlf_AerialOffMap>Its aerial field behind it would run off the map.</PhobosVlf_AerialOffMap>
+  <PhobosVlf_OffTowersRoofed>a roof covers its towers: {COUNT} of its {TOTAL} cells under the towers and wire are roofed over. Take the roof off; they need open sky.</PhobosVlf_OffTowersRoofed>
+  <PhobosVlf_TowersUnderRoof>A roof covers the ground its towers would stand on. Take the roof off first: the towers and wire need open sky.</PhobosVlf_TowersUnderRoof>
   <PhobosVlf_OffIce>ice has put every one of its arrays out of use; it is heating them clear.</PhobosVlf_OffIce>
 
   <!-- The button and the window. -->

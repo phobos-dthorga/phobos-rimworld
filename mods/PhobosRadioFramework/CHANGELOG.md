@@ -5,6 +5,29 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.512.0] - 2026-12-17 - Draft
+
+The owner's picks of 17 Dec 2026 and their answers to vlf-aerial-footprint and vlf-footprint-request (docs/development/submarine-signals.md,
+"The aerial's ground", F8). No setting is new or changed. Needs D'thorga Framework 0.756.0. That colonists cross the stations slowly rather
+than walking round them, the great station's picture lifted 0.65 cell, and the hall rows the roof check leaves out, are the agent's, for the
+owner to revise (card vlf-tower-passing).
+
+### Added
+
+- **The VLF stations stand on their towers' own ground, with their own pictures**: the VLF station takes a strip 2 by 14, its brick hall at
+  the south end and six towers in a line, and the great VLF station 6 by 20, its hall and two hexagons of masts. Colonists can pick their way
+  across between the towers, slowly, and a roof over the towers puts a station off the air; placing one under a roof is refused.
+- The colonist keying Morse at the VLF station goes to its hall's south door.
+
+### Changed
+
+- The VLF receiver has its own picture, an olive steel case with a loop aerial in its lid, in place of the slow-scan camera kit's.
+
+### Save compatibility
+
+- Safe to add to a running save. A VLF station or great VLF station already built keeps its old size and picture, as an old-pattern
+  station that works as before and still needs open ground behind it; only the new stations can be built.
+
 ## [0.511.0] - 2026-12-17 - Draft
 
 The owner's card elf-own-line, answered 17 Dec 2026: "Either: a power line, or a line of its own" (docs/development/submarine-signals.md,

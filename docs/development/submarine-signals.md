@@ -9,8 +9,8 @@ built (0.498.0; the sound waits for the owner's pick); **the ELF line (VL14 to V
 boat**; VL11's ties come with each numbers-station row; VL13 is dropped. It is Part G of [the strategic submarine](strategic-submarine.md#part-g-signals-and-knowing-where-she-is-sb43-to-sb46-and-sb73)
 (SB43 to SB46, and SB73), written as rows VL1 to VL20. The owner answered its eight cards on 16 Dec 2026 ([the cards](#the-cards)): two
 stations, the great one at 30,000 W, the wire to 60 m, the bell to about 300 m, the ELF line powered by a hut or by fuel, code groups and
-slow letters, fill traffic as the player's choice, and a navigation chain. **The towers' real footprint** (the owner's card of 16 Dec 2026) **waits on the paid pictures**:
-[the aerial's ground](#the-aerials-ground-a-real-footprint-waiting-on-the-paid-pictures-f8).
+slow letters, fill traffic as the player's choice, and a navigation chain. **The towers' real footprint** (the owner's card of 16 Dec 2026) **is built**, with the stations' paid pictures (Signals and Society
+0.512.0): [the aerial's ground](#the-aerials-ground-a-real-footprint-f8).
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in our code or the
 game's today, **[S]** a source says so ([sources](#sources)), **[I]** the agent's inference from physics or from a source. A figure marked
@@ -370,14 +370,14 @@ day. VL14 to VL16, with what is not built named at the end.
 - **Tests**: rows 2671, 2672 and 2680 in the [test pass](in-game-test-pass.md). The bell's icon shipped in 0.508.1, the owner's pick; the slow letter's in 0.510.1, from a second round of four
   (`assets/phobos-radio/requests/vlf-boat-fittings.json`).
 
-## The aerial's ground: a real footprint, waiting on the paid pictures (F8)
+## The aerial's ground: a real footprint (F8)
 
 **The owner's answer** (card `vlf-aerial-footprint`, 16 Dec 2026): **"Make the towers a real footprint"**, once their paid picture lands
-[O]. **It waits on the paid pictures, and nothing in code has changed for it.** Both stations still draw the coast station's picture as a
-stand-in, and their paid request (`assets/phobos-radio/requests/vlf-stations-paid.json`) is still on `config/art.json`'s waiting list, not
-run. A footprint must match where the picture puts the towers, so it cannot be set before the picture exists.
+[O]. **Built in Signals and Society 0.512.0**, with the owner's picks of the paid pictures (17 Dec 2026): [as built](#the-real-footprint-as-built-radio-05120),
+below. Until then both stations drew the coast station's picture as a stand-in; a footprint must match where the picture puts the towers,
+so it waited for the picture.
 
-**What stands now** (Signals and Society 0.502.0, fault-read F8): the footprint is the hut only, 2 by 2 and 4 by 4. North of it lies an
+**What stood before** (Signals and Society 0.502.0, fault-read F8), and still stands for stations built then: the footprint is the hut only, 2 by 2 and 4 by 4. North of it lies an
 **open aerial field**, 2 by 12 for the first station and 6 by 16 for the great one, centred on the hut (`CompProperties_VlfStation.aerialField`,
 `AerialCells`). The station is off the air, with the reason on its inspect text, while any cell of the field holds a building or a roof, and
 placing is refused where the field would run off the map (`PlaceWorker_VlfAerial`). Neither station turns: there is no turned picture.
@@ -413,6 +413,31 @@ in some saves, with no warning.** That is not done.
 5. **Still not rotatable** until a turned picture exists.
 
 What a next game would need: nothing shared; this is one RimWorld building's ground.
+
+### The real footprint as built (Radio 0.512.0)
+
+The plan above, steps 2 to 5, with these choices [A unless marked; for the owner to revise]:
+
+- **Two new Defs**, `PhobosRadio_VlfStationFull` (2 by 14 [O]) and `PhobosRadio_VlfGreatStationFull` (6 by 20 [O]), drawing the owner's
+  picks, try 1 each. The old `PhobosRadio_VlfStation` and `PhobosRadio_VlfGreatStation` keep their defNames, sizes, field check and
+  stand-in, are labelled "(old pattern)", and have left the build menu. Both patterns share an abstract parent for their costs, power
+  and research, so a figure is written once.
+- **The roof check runs over the footprint's tower rows** (`CompProperties_VlfStation.hallRows`): the north 12 rows of the first station
+  (its hall on the south 2), and the north 12 of the great one (its hall on the south 8: measured from the picture, where the hall drew
+  7.6 rows deep, not the 4 the request planned). The station is no longer the building in its own cells, so only a roof counts there;
+  placing one where a roof already covers the tower rows is refused (`PlaceWorker_VlfAerial`). Cost: one look every 250 ticks, over 24
+  and 72 cells.
+- **The great station's picture is drawn 0.65 cell north** (`drawOffset`), so the hall's foot stands on the footprint's south edge; the
+  hall drew 0.7 cell past it. The first station's picture sits as requested. Both draw over open ground beside their footprint: the
+  first station's cross-arms, guy anchors, hall and helix hut, and the great one's outer masts and copper ground wires.
+- **Step 4, passing**: `PassThroughOnly`, path cost 30, a quarter cover, wind through it: colonists pick their way between the towers.
+  The hall's rows are crossed the same way, as one building has one passability. Card `vlf-tower-passing` asks the owner.
+- **The Morse key is at the hall's south door**: the first station has an interaction cell just south of its footprint, and the key's
+  call and walk both go there (`VlfKey.KeyEnd`); an old station is touched anywhere, as before.
+- **The first station's picture is cut with `--all-white` at threshold 225 and soft 60** (the request's `art_plan`): the ordinary cut left
+  the background's white inside the tower lattices and along the wires, and the default edge a pale rim on the wires. Its white
+  ceramic insulators lose their white with it. The great station's ordinary cut was clean.
+- **Tests**: rows 2684 to 2688 in the [test pass](in-game-test-pass.md); 2619 now covers the old pattern's field.
 
 ## The four questions, for the whole record
 

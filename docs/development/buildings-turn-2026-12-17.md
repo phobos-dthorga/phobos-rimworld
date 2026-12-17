@@ -3,8 +3,8 @@
 **Status (17 Dec 2026):** built: every D'thorga Chemistry machine turns (the four tank-farm tanks among them), 16 top-down buildings
 of Farming, Framework, Medical, Vehicles and Water Tap, and 19 of Signals and Society with the pieces their code draws; a turned
 machine's plant looks now turn with it. The 31 pictures drawn from the front or standing are to get side pictures, all of them, and
-the asphalt tank a heated pipe (the owner's answers of 17 Dec 2026, below); neither is built yet. The VLF stations wait on their paid
-pictures (fault-read F8).
+the asphalt tank a heated pipe (the owner's answers of 17 Dec 2026, below); neither is built yet. The VLF stations have their paid
+pictures and real footprint since Signals and Society 0.512.0 (fault-read F8), and stay unturned until turned pictures exist.
 
 ## Read this first (gotchas)
 
@@ -77,7 +77,7 @@ These stay listed in `notRotatable` until their side pictures are in; **the owne
 - **Towers and masts drawn standing** (11): the four jammers, the HF vertical and Yagi, the mast, the two whips and the two sky
   antennas. Their aim is a setting; turning them gives a player nothing but a different picture.
 - **A standing tower upgrade** (5): the three radars and the two microwave dishes (above).
-- **The VLF stations** (2): their own reason, fault-read F8: no turned picture and an aerial field that always lies north.
+- **The VLF stations** (2): their own reason, fault-read F8: no turned picture and an aerial field that always lies north. Since Signals and Society 0.512.0 the stations built new take their towers' whole ground in two new Defs (4 in all), still unturned: their pictures are drawn once, hall to the south.
 
 ## The owner's answers (17 Dec 2026, by card in the session)
 
@@ -86,4 +86,4 @@ These stay listed in `notRotatable` until their side pictures are in; **the owne
 | `rotation-front-pictures` | How should buildings drawn from the front or side turn? | Paid side pictures for the 15 machines; the 11 towers stay facing north | **Side pictures for all 31** (about 62 paid tries, a little over US$2): the towers drawn from the side too, and the radars' and dishes' heads moved to the turned tower's top |
 | `asphalt-tank-piped` | Should the heated asphalt tank take a pipe after all? | A heated pipe, a new slice of the tank farm | **A heated asphalt pipe**: a pipe that draws a little power per cell to keep asphalt runny, ports on the tank and the crude column, flanges painted on the tank, and a line that sets solid if its power fails, cleared by warming it again |
 
-Both are open work; each is built in a slice of its own, and the VLF stations still wait on F8.
+Both are open work; each is built in a slice of its own, and the VLF stations wait on turned pictures (F8's step 5).

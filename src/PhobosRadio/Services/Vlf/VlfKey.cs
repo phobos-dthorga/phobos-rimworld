@@ -24,6 +24,12 @@ public static class VlfKey
     public static bool Wants(CompVlfStation station, ModeDef mode, VlfItem item) =>
         station.Props.keyed && IsMorse(mode) && item.keyCalledFor != item.sendsLeft;
 
+    /// <summary>
+    /// Where a colonist stands to key a station: at the hall's door, its interaction cell, for a station on its towers' whole ground (Radio 0.512.0); anywhere
+    /// touching an older one. The call's reach check and the job's walk both use it.
+    /// </summary>
+    public static PathEndMode KeyEnd(Thing station) => station.def.hasInteractionCell ? PathEndMode.InteractionCell : PathEndMode.Touch;
+
     /// <summary>Calls the best free colonist on the station's map to key an item, with a message saying who and why. False with nobody to call.</summary>
     public static bool Call(CompVlfStation station, VlfItem item)
     {
@@ -40,7 +46,7 @@ public static class VlfKey
             // F7 (fault-read 16 Dec 2026): one already on the way to a key is not taken off it for another.
             if (pawn.CurJobDef == VlfKeyDefOf.PhobosRadio_VlfKey) continue;
             if (pawn.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation) != true || pawn.WorkTagIsDisabled(WorkTags.Intellectual)) continue;
-            if (!pawn.CanReach(station.parent, PathEndMode.Touch, Danger.Some)) continue;
+            if (!pawn.CanReach(station.parent, KeyEnd(station.parent), Danger.Some)) continue;
             int level = pawn.skills?.GetSkill(SkillDefOf.Intellectual)?.Level ?? 0;
             float apart = pawn.Position.DistanceToSquared(station.parent.Position);
             if (level < bestLevel || (level == bestLevel && apart >= bestApart)) continue;
