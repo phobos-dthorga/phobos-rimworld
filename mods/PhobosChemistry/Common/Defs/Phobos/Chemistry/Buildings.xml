@@ -312,6 +312,21 @@
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_FuelTank</plant></li>
       <!-- Holed below half its hit points it leaks fuel, which can catch; destroyed holding fuel it bursts into flame (TF4; the figures are its plant's). -->
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlantBreaches" />
+      <!-- Its shell shows the holes it leaks by, below the same half (Framework 0.749.0's damage marks; over the game's own scratches). -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosDamageMarks">
+        <marks>
+          <li>
+            <belowHealth>0.5</belowHealth>
+            <graphicData>
+              <texPath>Phobos/Chemistry/Things/FuelTank_DamageShell</texPath>
+              <graphicClass>Graphic_Single</graphicClass>
+              <shaderType>Transparent</shaderType>
+              <drawSize>(4.48,4.48)</drawSize>
+              <drawOffset>(0,0,-0.04)</drawOffset>
+            </graphicData>
+          </li>
+        </marks>
+      </li>
     </comps>
   </ThingDef>
 
@@ -339,6 +354,21 @@
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_ColdSphere</plant></li>
       <!-- Holed below half its hit points it vents its oxygen, and fires near it burn fiercer; it never burns by itself (TF4). -->
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlantBreaches" />
+      <!-- Its shell shows the holes it vents by, below the same half (Framework 0.749.0's damage marks). -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosDamageMarks">
+        <marks>
+          <li>
+            <belowHealth>0.5</belowHealth>
+            <graphicData>
+              <texPath>Phobos/Chemistry/Things/ColdSphere_DamageShell</texPath>
+              <graphicClass>Graphic_Single</graphicClass>
+              <shaderType>Transparent</shaderType>
+              <drawSize>(4.48,4.48)</drawSize>
+              <drawOffset>(0,0,-0.06)</drawOffset>
+            </graphicData>
+          </li>
+        </marks>
+      </li>
     </comps>
   </ThingDef>
 
@@ -367,6 +397,20 @@
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_BulkSilo</plant></li>
       <!-- Holed below half its hit points it spills its goods as dust round its foot (TF5; the figures are its plant's). -->
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlantBreaches" />
+      <!-- Its shell shows the holes it spills by, below the same half (Framework 0.749.0's damage marks). -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosDamageMarks">
+        <marks>
+          <li>
+            <belowHealth>0.5</belowHealth>
+            <graphicData>
+              <texPath>Phobos/Chemistry/Things/BulkSilo_DamageShell</texPath>
+              <graphicClass>Graphic_Single</graphicClass>
+              <shaderType>Transparent</shaderType>
+              <drawSize>(3.36,3.36)</drawSize>
+            </graphicData>
+          </li>
+        </marks>
+      </li>
     </comps>
   </ThingDef>
 

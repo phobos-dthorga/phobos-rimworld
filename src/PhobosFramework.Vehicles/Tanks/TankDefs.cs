@@ -164,14 +164,11 @@ public enum TankDamageScope
 }
 
 /// <summary>Marks drawn over the vehicle while a part is damaged. Drawn by the tank's comp: Vehicle Framework never reads a graphic overlay's
-/// part requirement, so one written on the overlay itself shows all the time.</summary>
-public class TankDamageOverlay
+/// part requirement, so one written on the overlay itself shows all the time. A damage look (<c>part</c>, <c>belowHealth</c>, <c>overlay</c>,
+/// Framework 0.749.0) with one field of its own: which kind of tank it is for.</summary>
+public class TankDamageOverlay : DamageLook
 {
-    public string part = "";
-    /// <summary>Shown while the part's health is below this share (authored).</summary>
-    public float belowHealth = 0.6f;
     public TankDamageScope scope = TankDamageScope.Vehicle;
-    public GraphicDataOverlay? overlay;
 }
 
 /// <summary>Where a tank trailer's electric pump takes its power from now (Framework 0.283.0).</summary>

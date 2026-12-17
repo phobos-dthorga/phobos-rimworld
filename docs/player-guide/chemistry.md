@@ -139,6 +139,8 @@ Tanks always leak and burn when they are badly hit, as a chemfuel stockpile burn
 - **A cold sphere vents fast**, about 1,000 kg of oxygen an hour full and at a quarter of its hit points, and **fires near it burn
   fiercer** while it does. It never burns by itself.
 - **A warning comes first**: the tank's inspect text says it is leaking and how fast, and the **Tank leaking** alert names it.
+- **You can see a holed tank**: below half its hit points its shell shows tears, bullet holes and soot, and repaired past half they go.
+  This holds for the fuel tank, the cold sphere, the bulk silo and the heated asphalt tank.
 - **A fuel tank destroyed with fuel in it bursts into flame**, wider the more it held: about 9 cells round full, 4.5 at 1,000 kg. A
   cold sphere destroyed lets all its oxygen go at once, and any fire near it flares up.
 - **Build the tank farm in the home area, apart from the colony and spaced out**, so one burst does not reach the next tank.

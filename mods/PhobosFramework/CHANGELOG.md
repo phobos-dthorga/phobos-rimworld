@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.749.0] - 2026-12-17 - Draft
+
+No setting is new or changed. The owner asked on 17 Dec 2026 to unify the damage marks of vehicles and buildings, as their card of 11 Dec 2026
+asked for one shared model (docs/development/damage-marks.md). Which share a mark shows below is the agent's choice. With D'thorga Chemistry
+0.16.0, whose tanks are the first buildings to carry marks.
+
+### Added
+
+- **Buildings can show their own damage marks**: a picture over the building while it is damaged below a share of its health, gone again
+  once it is repaired, laid over the game's own scratches. It costs nothing while nothing changes: a building is looked at again only when
+  its hit points change.
+- For modders: CompProperties_PhobosDamageMarks gives a building a list of marks, each a graphicData shown below its belowHealth share of
+  the building's hit points, or, with a part named, of its machine's parts in that role. DamageMark, DamageMarkRule and DamageMarkSet are
+  the one model behind every damage mark of ours, buildings and vehicles alike.
+
+### Changed
+
+- For modders: a vehicle's damage looks and the bulk tanker's tank looks are now drawn by one drawer, DamageLookDrawer; DamageLook and
+  TankDamageOverlay are damage marks. Their XML is unchanged, and they look as they did.
+
+### Save compatibility
+
+- Safe both ways: nothing new is saved. Which marks show is worked out again from health after a load.
+
 ## [0.748.0] - 2026-12-17 - Draft
 
 One setting is new: Heaters in heated tanks, under Machines with working parts, at As built to start. With D'thorga Chemistry 0.15.0. The setting is

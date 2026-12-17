@@ -4,6 +4,20 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-17 - Draft
+
+No setting of this mod is new. Needs D'thorga Framework 0.749.0, whose damage marks these are. The pictures are made from the bulk
+tanker's own damage art, placed by the agent for the owner to revise (docs/development/damage-marks.md).
+
+### Added
+
+- **A badly damaged tank shows the holes it leaks by**: below half its hit points, when it starts to leak, vent or spill, the fuel tank,
+  the cold sphere, the heated asphalt tank and the bulk silo show their shells torn, holed and sooted. Repaired past half, the marks go.
+
+### Save compatibility
+
+- Safe both ways: nothing of this mod's is saved anew.
+
 ## [0.15.0] - 2026-12-17 - Draft
 
 No setting of this mod is new. Needs D'thorga Framework 0.748.0, whose new setting Heaters in heated tanks makes the asphalt tank's

@@ -216,6 +216,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [The tank farm](tank-farm.md) (16 Dec 2026): Chemistry's tanks, cold sphere and bulk silo. TF1 to TF5 built; TF6 waits.
 - [Building systems](building-systems.md) (3 Dec 2026): works with parts, heat and real reactions. Built (Framework 0.438.0), untested.
 - [One systems model for vehicles and buildings](machine-systems.md) (11 Dec 2026): buildings run the vehicles' model, MS1-MS15. Slices 1-2 built.
+- [Damage marks](damage-marks.md) (17 Dec 2026): one damage-mark model for buildings and vehicles, and the tank farm's holed shells. Built; next batches wait.
 - [The weather station](weather-station.md) (3 Dec 2026): forecasts with honest odds, frost warnings, WX1 to WX17. Slice 1 built (0.1.0), untested.
 - [Listening to the ground](ground-listening.md) (5 Dec 2026): seismographs; insects heard digging, far bombs felt, GL1 to GL15. Design only.
 

@@ -1607,6 +1607,10 @@
       "dust spills": [{"key": "framework.tank-leak", "variant": "spills", "detail": "PhobosChemistry_BulkSilo"}]
     }},
     "2657": [{"key": "framework.store-heater", "variant": "5", "detail": "PhobosChemistry_AsphaltTank"}],
+    "2658": {"parts": {
+      "holes shown": [{"key": "framework.damage-mark", "variant": "shown", "detail": "PhobosChemistry_*"}],
+      "gone when repaired": [{"key": "framework.damage-mark", "variant": "hidden", "detail": "PhobosChemistry_*"}]
+    }},
     "2649": {"parts": {
       "chemfuel in": [{"key": "framework.plant-link-evened", "variant": "in PhobosChemistry_FuelTank"}],
       "chemfuel out": [{"key": "framework.plant-link-evened", "variant": "out PhobosChemistry_FuelTank"}]

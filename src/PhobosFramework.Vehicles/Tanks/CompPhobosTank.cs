@@ -137,7 +137,7 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
     bool leaking;
     bool registered;
     /// <summary>Which damage overlays are drawn now. Derived from part health, never saved.</summary>
-    bool[]? damageShown;
+    readonly DamageMarkSet damageShown = new();
 
     /// <summary>Why the pump last did nothing, for the inspect line. Derived, never saved.</summary>
     string? pumpStatus;
@@ -1222,33 +1222,19 @@ public class CompPhobosTank : CompPhobosSetUp, IVehicleCarriedLoad
     /// <summary>Starts the damage overlays again from nothing, after spawning.</summary>
     void RedrawDamage()
     {
-        GraphicOverlayRenderer? renderer = Vehicle.DrawTracker?.overlayRenderer;
-        if (renderer == null) return;
-        for (int i = 0; i < Props.damageOverlays.Count; i++) renderer.RemoveOverlays(DamageOverlayKey + i);
-        damageShown = null;
+        if (Vehicle.DrawTracker?.overlayRenderer == null) return;
+        DamageLookDrawer.Clear(Vehicle, Props.damageOverlays, damageShown, DamageOverlayKey);
         SyncDamage();
     }
 
-    /// <summary>Shows each damage overlay while its part is damaged. Runs on the rare tick because Combat Extended writes part health
-    /// without an event, and after a tank is fitted or removed.</summary>
+    /// <summary>Shows each damage overlay while its part is damaged, and only for the kind of tank it is for. Runs on the rare tick because
+    /// Combat Extended writes part health without an event, and after a tank is fitted or removed. The shared damage-look drawer does the
+    /// showing (Framework 0.749.0); the kind of tank is this comp's own.</summary>
     void SyncDamage()
     {
-        GraphicOverlayRenderer? renderer = Vehicle.DrawTracker?.overlayRenderer;
-        if (renderer == null || !Vehicle.Spawned || Props.damageOverlays.Count == 0) return;
-        damageShown ??= new bool[Props.damageOverlays.Count];
         TankFitting? fitting = Fitted;
-        for (int i = 0; i < Props.damageOverlays.Count; i++)
-        {
-            TankDamageOverlay entry = Props.damageOverlays[i];
-            VehicleComponent? part = Vehicle.statHandler?.GetComponent(entry.part);
-            bool applies = entry.scope == TankDamageScope.Vehicle
-                || (fitting != null && (entry.scope == TankDamageScope.Liquid ? fitting.phase == TankPhase.Liquid : fitting.phase == TankPhase.Gas));
-            bool show = applies && part != null && part.HealthPercent < entry.belowHealth && entry.overlay != null;
-            if (show == damageShown[i]) continue;
-            damageShown[i] = show;
-            if (show) renderer.AddOverlay(DamageOverlayKey + i, GraphicOverlay.Create(entry.overlay!, Vehicle));
-            else renderer.RemoveOverlays(DamageOverlayKey + i);
-        }
+        DamageLookDrawer.Sync(Vehicle, Props.damageOverlays, damageShown, DamageOverlayKey, entry => entry.scope == TankDamageScope.Vehicle
+            || (fitting != null && (entry.scope == TankDamageScope.Liquid ? fitting.phase == TankPhase.Liquid : fitting.phase == TankPhase.Gas)));
     }
 
     void ShowHoses(bool on) => ShowSetUp(on);

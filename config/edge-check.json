@@ -3,6 +3,7 @@
  "accepted": {
   "mods/PhobosVehicles/Textures/Phobos/Vehicles/*/*_Damage*.png": "damage marks: scattered scratches, chips and dents, drawn as many small pieces on purpose",
   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Osprey_Nacelle*Damage*.png": "damage marks on the nacelles, as above",
+  "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/*_DamageShell.png": "damage marks on the tank farm's shells: holes, tears and soot, many small pieces on purpose (assets/phobos-chemistry/export_damage.py, 17 Dec 2026)",
   "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Osprey_RotorSpin.png": "the spinning rotor: a faint disc with blade ghosts, faint and broken on purpose",
   "mods/PhobosMedical/Common/Textures/Phobos/Medical/Things/LiquidOxygenStore_Frost.png": "frost: a scatter of crystals drawn in code, on purpose",
   "mods/PhobosFramework/Common/Textures/Phobos/Plants/Frost.png": "frost for a machine's live window: a patch of crystals drawn in code, on purpose (looked at 4 Dec 2026)",
