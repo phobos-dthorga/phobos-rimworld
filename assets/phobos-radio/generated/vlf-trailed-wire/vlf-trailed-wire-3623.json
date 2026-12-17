@@ -1,0 +1,33 @@
+{
+  "file": "vlf-trailed-wire-3623.png",
+  "sha256": "e424b6c755884d69410fd8373ace65ca723aae05f24d3cb0a51626a5049593c9",
+  "date": "2026-12-17T15:21:18",
+  "generator": "ComfyUI 0.41.0, local, FLUX.2 Klein 4B base fp8 (Black Forest Labs, Apache 2.0)",
+  "engine": "klein-base",
+  "model": "flux-2-klein-base-4b-fp8.safetensors",
+  "model_sha256": "44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840",
+  "prompt": "phobosdthorga, A round wooden cable drum wound with thick orange cable, its loose end trailing away to one side in a long gentle wave. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "negative_prompt": "",
+  "seed": 3623,
+  "steps": 50,
+  "cfg": 4.0,
+  "sampler": "euler/flux2",
+  "request_file": "assets/phobos-radio/requests/vlf-boat-fittings.json",
+  "size": [
+    1024,
+    1024
+  ],
+  "seconds": 146.4,
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/HfHaltWire.png",
+      "sha256": "b5dd936aef71c3265bdcd5e02df7ad82106ecdfc48f4dc53d0fd1d9e250b6e0e"
+    },
+    {
+      "image": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png",
+      "sha256": "b58ae4af2aee7daa5aaea9eb261472edaff0dcd25a3b1fb3038b4904b9198977"
+    }
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "lora_strength": 1.0
+}
