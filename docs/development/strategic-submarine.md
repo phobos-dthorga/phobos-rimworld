@@ -233,12 +233,12 @@ kind is about four times as long as ours is drawn [S].
 
 ## Part E: her people (SB32 to SB37)
 
-**Its own record: [her people](strategic-submarine-people.md)** (18 Dec 2026, design only; PE1 to PE35, ten `pe-` cards waiting):
+**Its own record: [her people](strategic-submarine-people.md)** (18 Dec 2026, design only; PE1 to PE36, its ten `pe-` cards answered by the owner the same day):
 posts and three watches of eight hours, with a Watch hour in the game's schedule and the watch bill as sums while closed; a named
 captain for the standing order; her comforts; holding her riders to her deck's daylight, a daylight room, and air on the casing;
 settling lines for outdoors, rest, recreation and dated memories, so closing her is no holiday; who may be aboard; letters from
 what happened at home, 60 words a week, bad news held, answers at periscope depth; a worsening condition holding her open, and
-sickness in shared air by exposure hours. It found that **the game cures the outdoors need in anyone not on a map**, and that
+sickness in shared air by exposure hours; and, by the owner's own answer, a slow vitamin D condition behind a setting, off unless chosen. It found that **the game cures the outdoors need in anyone not on a map**, and that
 **the game's sun lamp does nothing for it** [C].
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
