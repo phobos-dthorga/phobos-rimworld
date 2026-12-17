@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.748.0] - 2026-12-17 - Draft
+
+One setting is new: Heaters in heated tanks, under Machines with working parts, at As built to start. With D'thorga Chemistry 0.15.0. The setting is
+the owner's choice; its steps between are agent-authored.
+
+### Added
+
+- **A setting makes the heaters in heated tanks stronger**: as built, or twice, three or five times as strong. A stronger heater
+  warms a cold tank sooner after a power cut or a fast fill; once hot, every heater draws only what the tank loses.
+
+### Save compatibility
+
+- Safe: the setting is the game's own, not the save's.
+
 ## [0.747.0] - 2026-12-17 - Draft
 
 No setting is new or changed: the launch kit's Launch smoke and Launch backblasts hurt people apply to every launch here, and a strike

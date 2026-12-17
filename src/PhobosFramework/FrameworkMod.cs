@@ -161,6 +161,11 @@ public class FrameworkSettings : ModSettings
     public bool plantPartsWear = true;
     /// <summary>How fast, against what is written for each part (agent default: as written).</summary>
     public float plantWearPace = 1f;
+    /// <summary>
+    /// How many times its rating a heated store's heater is (Framework 0.748.0; the owner's card tf-asphalt-heater of 17 Dec 2026, "A setting": 2 kW by default,
+    /// up to 10 kW). As built to start; the steps are <see cref="Rules.HeatedStoreRule.HeaterSteps"/>.
+    /// </summary>
+    public float storeHeaterTimes = 1f;
     /// <summary>A machine with a heat system slows from its slowing point and shuts itself down at its stopping point (Framework 0.631.0;
     /// docs/development/computers-kit.md, MH8: on by default [A]). Off, it still warms its room, and never slows or stops for heat.</summary>
     public bool machinesSlowWhenHot = true;
@@ -318,6 +323,7 @@ public class FrameworkSettings : ModSettings
         guideRead ??= new Dictionary<string, string>();
         Scribe_Values.Look(ref plantPartsWear, "PhobosFramework_PlantPartsWear", true);
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
+        Scribe_Values.Look(ref storeHeaterTimes, "PhobosFramework_StoreHeaterTimes", 1f);
         Scribe_Values.Look(ref machinesSlowWhenHot, "PhobosFramework_MachinesSlowWhenHot", true);
         Scribe_Values.Look(ref storeFull, "PhobosFramework_StoreFull", Computing.StoreFull.Waits);
         Scribe_Values.Look(ref powerLinesWear, "PhobosFramework_PowerLinesWear", true);
@@ -348,7 +354,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.747.0";
+    public const string ModVersion = "0.748.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -644,6 +650,11 @@ public class FrameworkMod : SettingsBookMod
                     null, "PhobosFramework_SettingPlantWearPaceDesc".Translate());
                 list.Outdent();
             }
+            // Framework 0.748.0 (tf-asphalt-heater): only where some plant has a store kept hot by a heater of its own (D'thorga Chemistry's asphalt tank).
+            if (DefDatabase<Plants.PhobosPlantDef>.AllDefsListForReading.Any(def => def.plant.vessels.Exists(vessel => vessel.heating != null)))
+                list.Radio("PhobosFramework_SettingStoreHeater".Translate(), ref s.storeHeaterTimes, Defaults.storeHeaterTimes, Rules.HeatedStoreRule.HeaterSteps,
+                    times => times <= 1f ? "PhobosFramework_StoreHeaterAsBuilt".Translate() : "PhobosFramework_StoreHeaterTimes".Translate(times.ToString("0").Named("TIMES")),
+                    null, "PhobosFramework_SettingStoreHeaterDesc".Translate(Rules.HeatedStoreRule.HeaterSteps[^1].ToString("0").Named("MOST")));
             // MH8: only where some machine of ours runs hot (a computer, Framework 0.631.0).
             if (Machines.MachineKinds.AnyHeat)
                 list.Check("PhobosFramework_SettingMachinesSlowWhenHot".Translate(), ref s.machinesSlowWhenHot, Defaults.machinesSlowWhenHot, "PhobosFramework_SettingMachinesSlowWhenHotDesc".Translate());

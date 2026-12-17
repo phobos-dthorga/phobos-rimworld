@@ -171,7 +171,9 @@ and emptied by haulers, by its levels, and never piped.
 - **Asphalt runs only while it is hot.** Below 100 °C nothing can be drawn off, by its levels or by hand, until it is warm again.
 - **Without power it cools over days**: about nine days from 150 to 100 °C when full, sooner when less full or in the cold. Its inspect
   text says how long until it sets.
-- **Warming takes days too**: about twelve days to bring a full tank from cold to 100 °C. Blocks brought in cold take their share of
+- **Warming takes days too**: about twelve days to bring a full tank from cold to 100 °C. D'thorga Framework's setting **Heaters in
+  heated tanks** makes the heater twice, three or five times as strong: at five times (10 kW) a full tank warms in about two days, and
+  once hot it still draws only about 1.6 kW. Blocks brought in cold take their share of
   its heat, so filling it fast cools it. Fill it as the column makes asphalt, rather than all at once from a stockpile.
 - **Holed below half its hit points, it leaks slowly while it is hot**, about 8 kg an hour full at a quarter of its hit points. The
   spill sets hard, is slow to scrape up, and burns only once a fire reaches it. A cold tank does not leak.

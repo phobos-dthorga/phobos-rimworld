@@ -98,10 +98,14 @@ public sealed class CompPhobosHeatedStore : ThingComp, ISteadyLook, IPlantStoreF
                 kelvins[v] = HeatedStoreRule.Mix(before, joules * (1 - share), joules * share, airKelvin);
             }
             heldKilograms[v] = held;
-            double rating = powered ? heating.kilowatts * 1000 : 0, set = PlantSpec.Kelvin(heating.setCelsius);
+            double rating = powered ? Watts(heating) : 0, set = PlantSpec.Kelvin(heating.setCelsius);
             kelvins[v] = HeatedStoreRule.Step(kelvins[v], airKelvin, plant.HeatHeld(v, kelvins[v]), rating, heating.lossWattsPerKelvin, set, seconds, out _);
             // With the power off it goes on asking for its rating, so the grid sees a heater that wants to warm, as the works do.
-            kilowatts += HeatedStoreRule.Wants(kelvins[v], airKelvin, heating.kilowatts * 1000, heating.lossWattsPerKelvin, set) / 1000;
+            kilowatts += HeatedStoreRule.Wants(kelvins[v], airKelvin, Watts(heating), heating.lossWattsPerKelvin, set) / 1000;
+            // Seen in play (row 2657, Framework 0.748.0): a heater made stronger by the setting, warming its store on more than its rating.
+            double times = FrameworkMod.Settings.storeHeaterTimes;
+            if (powered && times > 1f && kelvins[v] < set - 0.5 && Seen.Wants("framework.store-heater", parent, times.ToString("0")))
+                Seen.Note("framework.store-heater", parent, parent.def.defName, times.ToString("0"), new[] { new KeyValuePair<string, double>("kilowatts", Watts(heating) / 1000) });
             bool runs = HeatedStoreRule.Runs(kelvins[v], PlantSpec.Kelvin(heating.flowsCelsius));
             // Seen in play (row 2646): a heated store held hot, warming or gone too cold to run, with its heat.
             string state = runs ? "runs" : "cold";
@@ -118,6 +122,9 @@ public sealed class CompPhobosHeatedStore : ThingComp, ISteadyLook, IPlantStoreF
         if (v < 0 || plant.Spec.vessels[v].heating is not { } heating || HeatedStoreRule.Runs(Kelvin(v), PlantSpec.Kelvin(heating.flowsCelsius))) return null;
         return "PhobosPlant_TooColdToRun".Translate(Celsius(Kelvin(v)).Named("NOW"), Celsius(PlantSpec.Kelvin(heating.flowsCelsius)).Named("RUNS")).Resolve();
     }
+
+    /// <summary>The heater's watts: its rating times the player's setting (Framework 0.748.0; the owner's card tf-asphalt-heater, "A setting").</summary>
+    static double Watts(HeatingSpec heating) => HeatedStoreRule.HeaterWatts(heating.kilowatts, FrameworkMod.Settings.storeHeaterTimes);
 
     static string Celsius(double kelvin) => GenText.ToStringTemperature((float)(kelvin - PlantSpec.ZeroCelsius), "F0");
 
@@ -146,7 +153,7 @@ public sealed class CompPhobosHeatedStore : ThingComp, ISteadyLook, IPlantStoreF
             }
             else
             {
-                double hours = HeatedStoreRule.HoursToWarm(kelvin, flows, airKelvin, joules, heating.kilowatts * 1000, heating.lossWattsPerKelvin);
+                double hours = HeatedStoreRule.HoursToWarm(kelvin, flows, airKelvin, joules, Watts(heating), heating.lossWattsPerKelvin);
                 text.AppendLine(double.IsInfinity(hours)
                     ? "PhobosPlant_HeatedNeverRuns".Translate(label.CapitalizeFirst().Named("STORE"), now, runs).Resolve()
                     : "PhobosPlant_HeatedWarmingCold".Translate(label.CapitalizeFirst().Named("STORE"), now, runs, Duration(hours).Named("TIME")).Resolve());

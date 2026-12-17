@@ -32,6 +32,15 @@ public static class HeatedStoreRule
     const double Close = 0.05;
 
     /// <summary>
+    /// How many times its rating a heated store's heater may be made, the steps the settings window offers (Framework 0.748.0; the owner's card
+    /// tf-asphalt-heater of 17 Dec 2026, "A setting": 2 kW by default, up to 10 kW). The steps between are authored [A].
+    /// </summary>
+    public static readonly float[] HeaterSteps = { 1f, 2f, 3f, 5f };
+
+    /// <summary>A heater's watts at the player's step: its rating times the step, never less than its rating.</summary>
+    public static double HeaterWatts(double ratedKilowatts, double times) => Math.Max(0, ratedKilowatts) * 1000 * Math.Max(1, times);
+
+    /// <summary>
     /// The store's heat after these seconds, from <paramref name="kelvin"/>, with the air at <paramref name="airKelvin"/>. <paramref name="heaterWatts"/> is the
     /// heater's rating while it has power, 0 without. <paramref name="meanWatts"/> is what the heater drew on average over them.
     /// </summary>

@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.14.0, built 17 December 2026 for House D'thorga.
+Version 0.15.0, built 17 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -41,8 +41,9 @@ Version 0.14.0, built 17 December 2026 for House D'thorga.
   and the **Tank leaking** alert names it. **A fuel tank destroyed with fuel in it bursts into flame**, about 9 cells round when
   full: keep the tank farm in the home area, away from the colony, and spaced apart.
 - **The heated asphalt tank needs power all the time** (with Rimefeller only): about 2 kW while it warms, about 1.6 kW to hold it
-  hot. **Without power it cools over days, and below 100 °C nothing can be drawn off** until it is warm again, which takes days for
-  a full tank. Its inspect text says how long. Holed, it leaks slowly while hot and the spill sets hard.
+  hot. **Without power it cools over days, and below 100 °C nothing can be drawn off** until it is warm again, which takes about
+  twelve days for a full tank. Its inspect text says how long. **D'thorga Framework's setting "Heaters in heated tanks"** makes its
+  heater up to five times as strong (10 kW): a full tank then warms in about two days, and still draws about 1.6 kW once hot. Holed, it leaks slowly while hot and the spill sets hard.
 - **The bulk silo holds one dry good at a time**: quicklime, urea, or limestone or marble as blocks or chunks. What goes in as blocks
   comes out as blocks. **It pulls stone and lime off the floor as soon as it is built**, leaving 25 about the colony, as the tanks do.
   What the colony runs short of is carried straight to a lime kiln that wants it.

@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.747.0, built 17 December 2026 for House D'thorga.
+Version 0.748.0, built 17 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -167,6 +167,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Enemies tap power lines | A hostile town takes part of what a line near it carries, and nobody tells you. As often as your storyteller allows | Off |
 | General | Parts of working machines wear | The parts of a lime kiln, a hydrogen cell and the like wear as they work, catalysts age and the machine's adjustment drifts, for builders and researchers to see to; a vehicle's tread, brake pads, clutch, filters, batteries and turbine wear too, and a worn part sometimes breaks. Off: none of it happens, though a vehicle's damage still harms it. Shown while a mod has such a machine, or with Vehicle Framework | On |
 | General | How fast they wear (under the one above) | Slow (half), normal or fast (twice), for buildings and vehicles alike | Normal |
+| General | Heaters in heated tanks | How strong the heater of a heated tank is, such as the asphalt tank's 2 kW: as built, or 2, 3 or 5 times as strong. A stronger one warms a cold tank sooner; once hot, any draws only what the tank loses. Shown while a mod has such a tank | As built |
 | General | Machines slow and stop when too hot | A computer's chips slow themselves from 85 °C and shut it down at 100 °C, starting again once cooler; off, it still warms its room but never slows or stops for heat | On |
 | General | When a home's store is full | What happens when a recon picture, a letter or a copy to print comes to a home whose store (a server rack marked as the home's store) has no room: it waits at the radio station, the oldest files are deleted, or the new file is lost. A picture you asked for, a letter asking you to choose and a set of drawings always wait | It waits at the radio station |
 | General | Weather card | Where the small card with the days ahead stands: top right, top left beside the list of goods, the right edge, or off. Shown while a mod has a weather instrument (D'thorga Weather) | Top right |

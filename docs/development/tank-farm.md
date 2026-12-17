@@ -8,7 +8,8 @@ the liquid pipe, from the kerosene still, the crude column and the air plant int
 (Framework 0.744.0, Chemistry 0.13.0): the heated asphalt tank and the dry bulk silo, the silo feeding the lime kiln
 ([below](#tf5-as-built)). **TF6 is built** (Framework 0.745.0, Chemistry 0.14.0): the fuel tank on Rimefeller's chemfuel
 pipeline, sharing with Rimefeller's own tanks the way each tank's window says ([below](#tf6-as-built)). The owner answered the
-asphalt tank's heater card (`tf-asphalt-heater`) with "A setting", which is built after TF6.
+asphalt tank's heater card (`tf-asphalt-heater`) with **"A setting"**, built in Framework 0.748.0 and Chemistry 0.15.0
+([below](#the-heater-setting-as-built)).
 **Each tank's good by its switches, pipes too, and Empty out are built** (Framework 0.746.0), the owner's asks of 17 Dec 2026
 ([below](#what-a-tank-takes-and-emptying-it)).
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)).
@@ -354,6 +355,22 @@ really hard to trade these kinds of goods otherwise". Every choice below is the 
   by** haulers, stockpiles, traders (the goods are now on the floor to sell), Rimefeller's pipeline and the pipes themselves.
 - **Risk**: none to the player's things beyond what they order; no setting.
 - **Test rows** 2651 and 2652 in `docs/development/in-game-test-pass.md`.
+
+## The heater setting as built
+
+The owner's card `tf-asphalt-heater` of 17 Dec 2026 [O]: **"A setting"**, 2 kW by default and the player's choice up to 10 kW.
+
+- **D'thorga Framework's setting Heaters in heated tanks** (under Machines with working parts, shown only where some plant has a heated store): **As
+  built** to start, then **2 times**, **3 times** and **5 times** its rating (`HeatedStoreRule.HeaterSteps`, the steps between [A]).
+  It is game-wide, as the other machine settings are, and every heated store takes it (`CompPhobosHeatedStore`): its warming, its
+  draw and the hours its inspect text gives.
+- **For the asphalt tank** [code, tested in `AsphaltAndSiloTests`]: 2, 4, 6 or 10 kW. A full cold tank runs again in about twelve
+  days as built and about two at five times. **Once hot, any heater draws what the lagging loses**, about 1.6 kW at 20 °C outside;
+  a stronger one only draws more while it warms. At -20 °C a 2 kW heater holds it above 146 °C; a bigger one holds it at 150 °C.
+- **The four questions**: it **lets** a player who suffers power cuts or fills the tank fast get it running again in days, not weeks;
+  it **stops** nothing; it **changes** how much power a warming tank asks of the grid (up to 10 kW for a while); it is **noticed by**
+  the power grid and the tank's inspect text.
+- **Test row** 2657 in `docs/development/in-game-test-pass.md`.
 
 ## A next game
 

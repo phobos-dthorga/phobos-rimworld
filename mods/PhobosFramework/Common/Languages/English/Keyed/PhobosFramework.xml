@@ -206,6 +206,11 @@
   <PhobosFramework_SettingPlantPartsWearDesc>The parts of machines wear as they work. A lime kiln, a hydrogen cell and the like wear their parts, age their catalysts and drift out of adjustment; builders mend them and researchers set them right. A vehicle wears its tread, brake pads, clutch, filters, batteries and turbine, and now and then a worn part breaks; a service puts them right. Off: nothing wears from use, ages or drifts, and nothing breaks from wear. Damage to a building's machine then spares its parts, but a vehicle's hits, fires and hard landings harm it as before. What is worn already stays so until it is mended or serviced.</PhobosFramework_SettingPlantPartsWearDesc>
   <PhobosFramework_SettingPlantWearPace>How fast they wear</PhobosFramework_SettingPlantWearPace>
   <PhobosFramework_SettingPlantWearPaceDesc>Slow is half as fast as usual, and fast is twice. A vehicle's worn parts break at the same pace. Damage does the same harm at any speed.</PhobosFramework_SettingPlantWearPaceDesc>
+  <!-- Framework 0.748.0: how strong the heaters of heated tanks are (the owner's card tf-asphalt-heater, "A setting"). -->
+  <PhobosFramework_SettingStoreHeater>Heaters in heated tanks</PhobosFramework_SettingStoreHeater>
+  <PhobosFramework_SettingStoreHeaterDesc>How strong the heater is that keeps a heated tank hot, such as an asphalt tank's, against the heater it is built with, up to {MOST} times as strong. A stronger heater warms a cold tank sooner, after a power cut or a fast fill. Once hot, any heater draws only what the tank loses; while warming, it draws all it has.</PhobosFramework_SettingStoreHeaterDesc>
+  <PhobosFramework_StoreHeaterAsBuilt>As built</PhobosFramework_StoreHeaterAsBuilt>
+  <PhobosFramework_StoreHeaterTimes>{TIMES} times</PhobosFramework_StoreHeaterTimes>
   <!-- A building's machine (Framework 0.629.0). -->
   <PhobosFramework_MachineWorkSpeed>Machine's condition</PhobosFramework_MachineWorkSpeed>
   <PhobosFramework_MachineServiceWanted>A builder is wanted to {WORK}.</PhobosFramework_MachineServiceWanted>

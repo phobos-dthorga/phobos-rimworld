@@ -4,6 +4,20 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-17 - Draft
+
+No setting of this mod is new. Needs D'thorga Framework 0.748.0, whose new setting Heaters in heated tanks makes the asphalt tank's
+heater stronger.
+
+### Changed
+
+- **The asphalt tank's heater can be made up to 10 kW** by D'thorga Framework's setting Heaters in heated tanks: a full cold tank
+  then runs again in about two days, rather than about twelve. Once hot it still draws about 1.6 kW.
+
+### Save compatibility
+
+- Safe both ways: nothing of this mod's is saved anew.
+
 ## [0.14.0] - 2026-12-17 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.745.0, whose tanks can even out with another mod's. The pipeline's rate

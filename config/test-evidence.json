@@ -1606,6 +1606,7 @@
       "asphalt leaks": [{"key": "framework.tank-leak", "variant": "spills", "detail": "PhobosChemistry_AsphaltTank"}],
       "dust spills": [{"key": "framework.tank-leak", "variant": "spills", "detail": "PhobosChemistry_BulkSilo"}]
     }},
+    "2657": [{"key": "framework.store-heater", "variant": "5", "detail": "PhobosChemistry_AsphaltTank"}],
     "2649": {"parts": {
       "chemfuel in": [{"key": "framework.plant-link-evened", "variant": "in PhobosChemistry_FuelTank"}],
       "chemfuel out": [{"key": "framework.plant-link-evened", "variant": "out PhobosChemistry_FuelTank"}]

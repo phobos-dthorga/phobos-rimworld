@@ -126,6 +126,32 @@ public class AsphaltAndSiloTests
     }
 
     [Fact]
+    public void A_bigger_heater_warms_the_shipped_asphalt_tank_sooner_and_holds_it_on_the_same_draw()
+    {
+        PlantRun tank = ShippedPlants.Make("PhobosPlant_AsphaltTank");
+        HeatingSpec heating = tank.Spec.vessels[0].heating!;
+        tank.Put(0, tank.SubstanceOf("PhobosMatter_Residue"), 9000);
+        double joules = tank.HeatHeld(0, K(60));
+        // The steps run from as built to the card's 10 kW, and never below as built.
+        Assert.Equal(heating.kilowatts * 1000, HeatedStoreRule.HeaterWatts(heating.kilowatts, HeatedStoreRule.HeaterSteps[0]), 6);
+        Assert.Equal(10000, HeatedStoreRule.HeaterWatts(heating.kilowatts, HeatedStoreRule.HeaterSteps[^1]), 6);
+        Assert.Equal(heating.kilowatts * 1000, HeatedStoreRule.HeaterWatts(heating.kilowatts, 0.2), 6);
+        double last = double.PositiveInfinity;
+        foreach (float times in HeatedStoreRule.HeaterSteps)
+        {
+            double watts = HeatedStoreRule.HeaterWatts(heating.kilowatts, times);
+            double warm = HeatedStoreRule.HoursToWarm(K(20), K(heating.flowsCelsius), K(20), joules, watts, heating.lossWattsPerKelvin);
+            Assert.True(warm < last);
+            last = warm;
+            // Once at its setting, it asks only what the lagging loses, whatever its heater.
+            Assert.Equal(HeatedStoreRule.HoldingWatts(K(20), heating.lossWattsPerKelvin, K(heating.setCelsius)),
+                HeatedStoreRule.Wants(K(heating.setCelsius), K(20), watts, heating.lossWattsPerKelvin, K(heating.setCelsius)), 3);
+        }
+        // At 10 kW a full cold tank runs again in about two days, as the card said.
+        Assert.InRange(last / 24, 1.5, 2.5);
+    }
+
+    [Fact]
     public void A_store_of_alike_goods_gives_back_the_one_that_went_in()
     {
         // Substances: 0 chalk, 1 quicklime. Goods: quicklime, limestone blocks, limestone chunks, marble blocks.
