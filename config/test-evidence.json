@@ -1706,11 +1706,13 @@
     }},
     "2698": {"parts": {
       "came down carrying nothing": [{"key": "framework.missile-decoy", "variant": "arrived"}],
-      "drew the interceptors": [{"key": "framework.missile-decoy", "variant": "stopped"}]
+      "drew the interceptors": [{"key": "framework.missile-decoy", "variant": "stopped"}],
+      "cost goodwill": [{"key": "framework.missile-decoy", "variant": "goodwill", "expect": {"goodwill": "> 0"}}]
     }},
     "2699": [{"key": "framework.tube-orbit"}],
     "2700": {"parts": {
-      "a party out while under": [{"key": "framework.tube-chamber", "expect": {"people": "> 0", "depth": "> 0"}}]
+      "a party out while under": [{"key": "framework.tube-chamber", "expect": {"people": "> 0", "depth": "> 0"}}],
+      "a party back aboard while under": [{"key": "framework.tube-chamber-aboard", "expect": {"people": "> 0", "depth": "> 0"}}]
     }},
     "2664": {"parts": {
       "another warhead fired": [{"key": "framework.launch-bay-other-load"}],

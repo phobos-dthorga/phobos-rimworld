@@ -42,6 +42,7 @@
   <PhobosNuclear_RuinNoFallout>Whatever fallout came down here is gone.</PhobosNuclear_RuinNoFallout>
   <PhobosMissile_HighBurst>A missile burst high above {PLACE}. Nobody below was hurt, but radios there went quiet, and the sky over the region is soaking up long-range radio.</PhobosMissile_HighBurst>
   <PhobosMissile_DecoyOurs>Our decoy came down at {PLACE}, carrying nothing, as it was built to.</PhobosMissile_DecoyOurs>
+  <PhobosMissile_DecoyGoodwill>{FACTION} took being fired on badly, even with nothing aboard: they lost {COUNT} goodwill with us.</PhobosMissile_DecoyGoodwill>
   <PhobosMissile_DecoyTheirs>A missile came down at {PLACE}, but it carried nothing: it was a decoy.</PhobosMissile_DecoyTheirs>
   <PhobosMissile_StruckNothing>The missile came down at {PLACE}, but nobody was there any more.</PhobosMissile_StruckNothing>
   <PhobosMissile_StoppedLabel>Missile stopped</PhobosMissile_StoppedLabel>
@@ -69,12 +70,20 @@
   <PhobosChamber_LandOne>Land {PAWN}</PhobosChamber_LandOne>
   <PhobosChamber_Landed>{COUNT} went out through {BOAT}'s lockout chamber and swam ashore.</PhobosChamber_Landed>
   <PhobosChamber_None>She has no lockout chamber in her tubes.</PhobosChamber_None>
-  <PhobosChamber_NotOnMap>A party can go out only where she is, on a map.</PhobosChamber_NotOnMap>
-  <PhobosChamber_Surfaced>She is on the surface: her people can step out as from any boat.</PhobosChamber_Surfaced>
+  <PhobosChamber_NotOnMap>The chamber works only where she is, on a map.</PhobosChamber_NotOnMap>
+  <PhobosChamber_Surfaced>She is on the surface: her people come and go as on any boat.</PhobosChamber_Surfaced>
   <PhobosChamber_TooDeep>The chamber works at {DEPTH} m or shallower, holding steady.</PhobosChamber_TooDeep>
   <PhobosChamber_Cycling>The chamber is still draining: ready again in {TIME}.</PhobosChamber_Cycling>
   <PhobosChamber_Nobody>Nobody aboard can go out: the helm must stay manned, and the others must be able to swim.</PhobosChamber_Nobody>
   <PhobosChamber_NoShore>There is no ground to stand on within {CELLS} cells of her.</PhobosChamber_NoShore>
+  <PhobosChamber_AboardLabel>Take a party aboard</PhobosChamber_AboardLabel>
+  <PhobosChamber_AboardDesc>Bring people back aboard through her lockout chamber while she stays below: {COUNT} at each cycle, at {DEPTH} m or shallower, holding steady. They swim out to her from within {CELLS} cells. The chamber's cycle is the same one a party goes out by.</PhobosChamber_AboardDesc>
+  <PhobosChamber_AboardAll>Take as many as the chamber takes ({COUNT}), nearest first</PhobosChamber_AboardAll>
+  <PhobosChamber_AboardOne>Take {PAWN} aboard</PhobosChamber_AboardOne>
+  <PhobosChamber_Aboard>{COUNT} swam out to {BOAT} and came aboard through her lockout chamber.</PhobosChamber_Aboard>
+  <PhobosChamber_NobodyNear>None of her people are within {CELLS} cells of her, able to swim out.</PhobosChamber_NobodyNear>
+  <PhobosChamber_NoSeat>There is no room aboard {BOAT} for them.</PhobosChamber_NoSeat>
+  <PhobosChamber_SomeNoSeat>{COUNT} stayed ashore: there was no room aboard.</PhobosChamber_SomeNoSeat>
 
   <!-- A nuclear strike on a map (Framework 0.757.0; moved from D'thorga Patches' missile tie-in with the strike itself). -->
   <PhobosStrike_StillRunning>The blast is still tearing through {PLACE}.</PhobosStrike_StillRunning>

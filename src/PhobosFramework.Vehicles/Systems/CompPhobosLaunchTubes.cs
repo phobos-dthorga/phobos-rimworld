@@ -274,8 +274,8 @@ public partial class CompPhobosLaunchTubes : VehicleComp
         return IntVec3.Invalid;
     }
 
-    /// <summary>Why nobody can go out through her chamber now, or null. On the surface her people step out as from any boat.</summary>
-    public string? LandRefusal()
+    /// <summary>Why her chamber cannot be worked now, either way, or null: none fitted, not on a map, surfaced, too deep, or still cycling.</summary>
+    string? ChamberRefusal()
     {
         if (Chamber is not { } chamber) return "PhobosChamber_None".Translate().Resolve();
         if (!Vehicle.Spawned) return "PhobosChamber_NotOnMap".Translate().Resolve();
@@ -284,9 +284,88 @@ public partial class CompPhobosLaunchTubes : VehicleComp
             return "PhobosChamber_TooDeep".Translate(chamber.lockoutDepthMetres.ToString("0").Named("DEPTH")).Resolve();
         if (CycleRoom <= 0)
             return "PhobosChamber_Cycling".Translate((cycleStart + chamber.cycleTicks - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).Resolve();
-        if (Leavers().Count == 0) return "PhobosChamber_Nobody".Translate().Resolve();
-        if (!Shore(chamber).IsValid) return "PhobosChamber_NoShore".Translate(chamber.swimCells.Named("CELLS")).Resolve();
         return null;
+    }
+
+    /// <summary>Why nobody can go out through her chamber now, or null. On the surface her people step out as from any boat.</summary>
+    public string? LandRefusal()
+    {
+        if (ChamberRefusal() is { } why) return why;
+        if (Leavers().Count == 0) return "PhobosChamber_Nobody".Translate().Resolve();
+        if (!Shore(Chamber!).IsValid) return "PhobosChamber_NoShore".Translate(Chamber!.swimCells.Named("CELLS")).Resolve();
+        return null;
+    }
+
+    /// <summary>Who may come back aboard through the chamber (the owner's card tb-chamber-return): her side's colonists on this map, able to
+    /// swim out to her, standing within the chamber's swimming reach of her.</summary>
+    List<Pawn> Returners()
+    {
+        if (Chamber is not { } chamber || !Vehicle.Spawned) return new List<Pawn>();
+        float reach = chamber.swimCells * chamber.swimCells;
+        return Vehicle.Map.mapPawns.FreeColonistsSpawned
+            .Where(pawn => !pawn.Downed && !pawn.InMentalState && pawn.Faction == Vehicle.Faction && (pawn.Position - Vehicle.Position).LengthHorizontalSquared <= reach)
+            .OrderBy(pawn => (pawn.Position - Vehicle.Position).LengthHorizontalSquared)
+            .ToList();
+    }
+
+    /// <summary>Why nobody can come back aboard through her chamber now, or null. On the surface her people board as on any boat.</summary>
+    public string? BoardRefusal()
+    {
+        if (ChamberRefusal() is { } why) return why;
+        if (Returners().Count == 0) return "PhobosChamber_NobodyNear".Translate(Chamber!.swimCells.Named("CELLS")).Resolve();
+        return null;
+    }
+
+    /// <summary>Starts a fresh cycle of the chamber when the last has run its time.</summary>
+    void BeginCycle(PhobosLaunchLoadExtension chamber)
+    {
+        int now = Find.TickManager.TicksGame;
+        if (cycleStart >= 0 && now < cycleStart + chamber.cycleTicks) return;
+        cycleStart = now;
+        cycleUsed = 0;
+    }
+
+    /// <summary>
+    /// Takes these people back aboard through her lockout chamber while she stays under (the owner's card tb-chamber-return): as many as the cycle
+    /// has room for, each swimming out and in by Vehicle Framework's own way aboard, into the first seat it finds, as boarding on the surface
+    /// would. The cycle is the one the chamber shares with going out. Says how many came aboard.
+    /// </summary>
+    public void TakeAboard(IEnumerable<Pawn> party)
+    {
+        if (BoardRefusal() is { } why)
+        {
+            Messages.Message(why, Vehicle, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        PhobosLaunchLoadExtension chamber = Chamber!;
+        BeginCycle(chamber);
+        var came = new List<string>();
+        int full = 0;
+        foreach (Pawn pawn in party.Where(Returners().Contains).Take(CycleRoom).ToList())
+        {
+            pawn.jobs?.StopAll();
+            if (!Vehicle.TryAddPawn(pawn))
+            {
+                full++;
+                continue;
+            }
+            came.Add(pawn.LabelShort);
+            cycleUsed++;
+        }
+        if (came.Count == 0)
+        {
+            Messages.Message("PhobosChamber_NoSeat".Translate(Vehicle.LabelShort.Named("BOAT")), Vehicle, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        Messages.Message("PhobosChamber_Aboard".Translate(came.Count.Named("COUNT"), Vehicle.LabelShort.Named("BOAT")) +
+            (full > 0 ? " " + "PhobosChamber_SomeNoSeat".Translate(full.Named("COUNT")) : TaggedString.Empty), Vehicle,
+            MessageTypeDefOf.TaskCompletion, historical: false);
+        if (Seen.Wants("framework.tube-chamber-aboard", Vehicle))
+            Seen.Note("framework.tube-chamber-aboard", Vehicle, Vehicle.LabelShort, null, new[]
+            {
+                new KeyValuePair<string, double>("people", came.Count),
+                new KeyValuePair<string, double>("depth", Submersibles.CompOf(Vehicle)?.DepthOf(Submersibles.CompOf(Vehicle)!.Rung) ?? 0),
+            });
     }
 
     /// <summary>
@@ -304,12 +383,7 @@ public partial class CompPhobosLaunchTubes : VehicleComp
         PhobosLaunchLoadExtension chamber = Chamber!;
         Map map = Vehicle.Map;
         IntVec3 shore = Shore(chamber);
-        int now = Find.TickManager.TicksGame;
-        if (cycleStart < 0 || now >= cycleStart + chamber.cycleTicks)
-        {
-            cycleStart = now;
-            cycleUsed = 0;
-        }
+        BeginCycle(chamber);
         var gone = new List<Pawn>();
         foreach (Pawn pawn in party.Where(Leavers().Contains).Take(CycleRoom).ToList())
         {
@@ -397,6 +471,16 @@ public partial class CompPhobosLaunchTubes : VehicleComp
             };
             if (LandRefusal() is { } shut) land.Disable(shut);
             yield return land;
+            var aboard = new Command_Action
+            {
+                defaultLabel = "PhobosChamber_AboardLabel".Translate(),
+                defaultDesc = "PhobosChamber_AboardDesc".Translate((Chamber.perCycle * Chambers).Named("COUNT"), Chamber.lockoutDepthMetres.ToString("0").Named("DEPTH"),
+                    Chamber.swimCells.Named("CELLS")),
+                icon = LaunchIcons.TakeAboard,
+                action = ChooseReturners,
+            };
+            if (BoardRefusal() is { } closed) aboard.Disable(closed);
+            yield return aboard;
         }
         yield return OrderButton();
     }
@@ -435,6 +519,22 @@ public partial class CompPhobosLaunchTubes : VehicleComp
         {
             Pawn one = pawn;
             options.Add(new FloatMenuOption("PhobosChamber_LandOne".Translate(one.LabelShort.Named("PAWN")), () => LandParty(new[] { one })));
+        }
+        Find.WindowStack.Add(new FloatMenu(options));
+    }
+
+    /// <summary>Who comes back aboard: one by one, or as many as the cycle takes, nearest first.</summary>
+    void ChooseReturners()
+    {
+        List<Pawn> returners = Returners();
+        var options = new List<FloatMenuOption>
+        {
+            new("PhobosChamber_AboardAll".Translate(Mathf.Min(returners.Count, CycleRoom).Named("COUNT")), () => TakeAboard(returners)),
+        };
+        foreach (Pawn pawn in returners)
+        {
+            Pawn one = pawn;
+            options.Add(new FloatMenuOption("PhobosChamber_AboardOne".Translate(one.LabelShort.Named("PAWN")), () => TakeAboard(new[] { one })));
         }
         Find.WindowStack.Add(new FloatMenu(options));
     }

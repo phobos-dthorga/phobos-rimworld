@@ -9,7 +9,9 @@ warheads (penetrator, submunitions, high burst). Framework 0.753.0 builds two ke
 moved into the Framework's core, and Framework 0.759.0 with Signals and Society 0.515.0 build the IRBM tie-in's interception (TB25). **The
 owner answered those four cards on 17 Dec 2026**, and Framework 0.765.0 acted on them ([the answers](#cards-answered-tb9d-and-tb25)).
 **The other loads (TB19) are built** in Framework 0.766.0, Signals and Society 0.516.0 and Submarines 0.5.0: a cruise missile, a decoy, a
-tube-launched satellite and a lockout chamber ([as built](#as-built)); their four open questions are cards ([TB19's cards](#tb19s-cards)). Part H of
+tube-launched satellite and a lockout chamber ([as built](#as-built)). **The owner answered their four cards on 17 Dec 2026**, and Framework
+0.767.0 with Signals and Society 0.517.0 acted on them: a decoy costs some goodwill, and a party comes back aboard through the chamber
+([TB19's cards](#tb19s-cards)). Part H of
 [the strategic submarine](strategic-submarine.md#part-h-her-tubes-sb47-to-sb51) (SB47 to SB51) and its SB62, taken up as one record because
 the boat's tubes and a land silo are the same thing at two sizes. Its cards are the `tb-` entries in `config/decisions.json`.
 
@@ -185,14 +187,20 @@ Asked 17 Dec 2026 and answered by the owner the same day:
 
 ### TB19's cards
 
-Four questions TB19 left open, each a card in `config/decisions.json` with the agent's lean, for the owner to answer [A]:
+Four questions TB19 left open, each a card with the agent's lean. **The owner answered all four on 17 Dec 2026** [O], and Framework 0.767.0
+with Signals and Society 0.517.0 acted on them:
 
-| Card | The question | The lean, as built |
-| --- | --- | --- |
-| `tb-decoy-war` | Does our decoy, coming down on a faction not at war with us, start a war? | No: it carries nothing |
-| `tb-cruise-intercept` | May our interceptors meet a cruise missile, or only a ballistic warhead? | Yes, by the same sums: the radar's late sight of it already leaves little time |
-| `tb-chamber-return` | How does a landed party come back aboard while she is under? | Through the chamber, from ground within its reach, at the same depth (not built) |
-| `tb-chamber-world` | May a party go out through the chamber from the world map, as a caravan of its own? | Later, as its own slice; on a map only for now |
+| Card | The question | The owner's answer | What was done |
+| --- | --- | --- | --- |
+| `tb-decoy-war` | Does our decoy, coming down on a faction not at war with us, start a war? | It costs some goodwill (not the lean, "no") | The load's `goodwillLost`, 15 on the decoy [A], through the game's goodwill; enough can still turn them hostile |
+| `tb-cruise-intercept` | May our interceptors meet a cruise missile, or only a ballistic warhead? | Yes, by the same sums (the lean) | Nothing: built so |
+| `tb-chamber-return` | How does a landed party come back aboard while she is under? | Back through the chamber (the lean) | **Take a party aboard**: below |
+| `tb-chamber-world` | May a party go out through the chamber from the world map, as a caravan of its own? | Later, as its own slice (the lean) | Nothing yet: a party goes out on a map only |
+
+**Take a party aboard** (Framework 0.767.0) [C]: the chamber's second button. Her side's colonists on the map, not downed or in a mental
+state, standing within the chamber's 50 cells of her, come aboard nearest first, as many as its cycle has room for, the same cycle going out
+uses, at the same depth. Each goes in by Vehicle Framework's own way aboard (`TryAddPawn`), into the first seat it finds, as boarding on the
+surface would; one with no seat stays ashore and the message says so. Its icon is the game's load-a-transport-pod icon until ours is drawn.
 
 ## What a next game would need
 
@@ -242,7 +250,7 @@ What each version delivered is in the mods' changelogs. Where the build differs 
     reads, so it is held only once it clears that radar's horizon, by the radar's own sums: nothing about it is set. Drawn just above its
     ground track. **Seven to a tube** (the load's `perTube`, after the rebuilt Ohio boats' seven to a tube [S]); a land silo holds one.
   - **A decoy** is a strike load with the warhead `Decoy`. It flies, is seen and is engaged as any missile of ours (TB24 counts it as a
-    warhead, with no code of its own). It comes down with nothing, kills nobody by sums and **starts no war** [A, card `tb-decoy-war`]. A
+    warhead, with no code of its own). It comes down with nothing, kills nobody by sums and **starts no war**, but costs 15 goodwill [O, card `tb-decoy-war`; the figure A]. A
     strike silo takes it too. A standing order's salvo fires decoys first. **Today only our own defence meets missiles**: no town defends
     itself (the vehicle rule's table above), so the decoy matters against missiles fired at a colony, and is ready for when towns do.
   - **A tube-launched satellite** is a load of the kind `Orbit`, and the plain FM satellite once up: fired from a tube on the surface or at
@@ -254,7 +262,7 @@ What each version delivered is in the mods' changelogs. Where the build differs 
     chamber each half-hour cycle go out, the helmsman staying, to the nearest ground within 50 cells [all authored]. Each leaves by Vehicle
     Framework's own way out, let past `SubmersibleNoLandingBelow` by `VehicleAccess.Lockout`, the one exception; Vehicle Framework sets
     someone beside the hull, so the chamber then puts them on the ground it found. Only on a map [A, card `tb-chamber-world`]; how they come
-    back while she is under is card `tb-chamber-return`.
+    back while she is under is **Take a party aboard** (card `tb-chamber-return`, below).
   - **Two kinds still not in a tube**: an interceptor (no tube fires one yet, as before) and a silo's satellite, which keeps its own launch
     silo. A development action, **Missiles: a hostile decoy and missile at this colony**, sends both together, the decoy first.
 - A development action, **Missiles: a hostile missile at this colony**, sends one from the nearest hostile town, so the defence can be

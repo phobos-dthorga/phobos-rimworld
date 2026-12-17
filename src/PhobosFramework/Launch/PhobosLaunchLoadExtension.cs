@@ -71,6 +71,9 @@ public class PhobosLaunchLoadExtension : DefModExtension
     public float spreadRadius = 0f;
     /// <summary>A strike on a town with no map open: how many of its people it kills, settled by sums on the town's record (TB8).</summary>
     public int peopleKilled = 4;
+    /// <summary>A decoy (Framework 0.767.0, the owner's card tb-decoy-war): the goodwill a faction not at war with the colony loses when
+    /// ours comes down on it. It harms nobody, so it starts no war by itself.</summary>
+    public int goodwillLost = 0;
 
     /// <summary>An interceptor's fly-out to the warhead, in ticks.</summary>
     public int flyoutTicks = 83;

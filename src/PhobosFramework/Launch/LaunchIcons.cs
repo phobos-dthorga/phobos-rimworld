@@ -24,6 +24,9 @@ public static class LaunchIcons
     public static readonly Texture2D WarheadHighBurst = Get("WarheadHighBurst", TexCommand.Attack);
     /// <summary>A boat's Land a party button (Framework 0.766.0): the game's own draft icon until ours is drawn.</summary>
     public static readonly Texture2D LandParty = Get("LandParty", TexCommand.Draft);
+    /// <summary>A boat's Take a party aboard button (Framework 0.767.0): the game's own load-a-transport-pod icon until ours is drawn, and the
+    /// draft icon should that ever be missing.</summary>
+    public static readonly Texture2D TakeAboard = Get("TakeAboard", ContentFinder<Texture2D>.Get("UI/Commands/LoadTransporter", reportFailure: false) ?? TexCommand.Draft);
 
     /// <summary>The strike button's icon: two keys while that setting is on.</summary>
     public static Texture2D Fire => Launch.TwoKeys.On ? TwoKeys : TexCommand.Attack;

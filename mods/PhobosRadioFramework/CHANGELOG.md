@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.517.0] - 2026-12-17 - Draft
+
+The owner's answer to the card tb-decoy-war: the decoy costs 15 goodwill where it comes down on a faction not at war with you, a figure
+authored by the agent for the owner to revise. No setting is new or changed. Needs D'thorga Framework 0.767.0.
+
+### Changed
+
+- **The decoy missile costs goodwill where it lands**: a faction not at war with you loses 15 goodwill with you when one comes down on
+  it.
+
 ## [0.516.0] - 2026-12-17 - Draft
 
 TB19 of the submarine's tubes record (docs/development/strategic-submarine-tubes.md): the tubes' other loads. Every cost and figure is

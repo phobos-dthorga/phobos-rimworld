@@ -71,8 +71,9 @@ public static class MissileStrikes
         Map? struckMap = parent is { HasMap: true } ? parent.Map : null;
         if (figures.warhead == WarheadKind.Decoy)
         {
-            // It carries nothing: no blast, no loss on a town's record, and no war (agent's choice, card tb-decoy-war).
+            // It carries nothing: no blast, no loss on a town's record and no war, but some goodwill (the owner's card tb-decoy-war).
             end = StrikeEnd.Decoy;
+            if (missile.Faction is { IsPlayer: true }) more = DecoyGoodwill(struckFaction, before, figures.goodwillLost);
         }
         else if (struckMap != null)
         {
@@ -168,6 +169,19 @@ public static class MissileStrikes
         faction.TryAppendRelationKindChangedInfo(ref text, before, faction.PlayerRelationKind);
         FrameworkMod.Logger.Info($"Our missile struck {faction.Name}, who were {before}: now {faction.PlayerRelationKind}.");
         if (Seen.Wants("framework.missile-act-of-war", null)) Seen.Note("framework.missile-act-of-war", null, faction.Name, before.ToString());
+        return text;
+    }
+
+    /// <summary>Our decoy came down on a faction not at war with us: the goodwill it costs, by the game's own goodwill, and the words for the
+    /// letter. Enough lost goodwill can still turn them hostile, as the game's goodwill always does.</summary>
+    static TaggedString DecoyGoodwill(Faction? faction, FactionRelationKind before, int lost)
+    {
+        if (lost <= 0 || faction is not { IsPlayer: false } || before == FactionRelationKind.Hostile) return TaggedString.Empty;
+        if (!Faction.OfPlayer.TryAffectGoodwillWith(faction, -lost, canSendMessage: false, canSendHostilityLetter: false)) return TaggedString.Empty;
+        TaggedString text = "\n\n" + "PhobosMissile_DecoyGoodwill".Translate(faction.Name.Named("FACTION"), lost.Named("COUNT"));
+        faction.TryAppendRelationKindChangedInfo(ref text, before, faction.PlayerRelationKind);
+        if (Seen.Wants("framework.missile-decoy", null, "goodwill"))
+            Seen.Note("framework.missile-decoy", null, faction.Name, "goodwill", new[] { new KeyValuePair<string, double>("goodwill", lost) });
         return text;
     }
 

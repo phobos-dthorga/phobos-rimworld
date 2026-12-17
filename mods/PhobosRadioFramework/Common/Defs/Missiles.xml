@@ -490,7 +490,7 @@
   <ThingDef ParentName="PhobosRadio_StrikeMissileBase">
     <defName>PhobosRadio_DecoyMissile</defName>
     <label>decoy missile</label>
-    <description>A medium-range missile that carries no warhead, only a body shaped and coated to look like one on a radar. It flies the same path as a real missile, so a missile defence cannot tell it from one and spends its interceptors on it; fired first, it draws them away from the missiles behind it. It comes down harmlessly, and starts no war where it lands.</description>
+    <description>A medium-range missile that carries no warhead, only a body shaped and coated to look like one on a radar. It flies the same path as a real missile, so a missile defence cannot tell it from one and spends its interceptors on it; fired first, it draws them away from the missiles behind it. It comes down harmlessly, but a faction not at war with you still takes being fired on badly.</description>
     <costList>
       <Plasteel>20</Plasteel>
       <Steel>100</Steel>
@@ -509,6 +509,8 @@
         <warhead>Decoy</warhead>
         <reachKm>3000</reachKm>
         <peopleKilled>0</peopleKilled>
+        <!-- What a faction not at war with us thinks of being fired on [authored; the owner's card tb-decoy-war]. -->
+        <goodwillLost>15</goodwillLost>
       </li>
     </modExtensions>
   </ThingDef>

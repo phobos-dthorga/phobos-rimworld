@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.767.0] - 2026-12-17 - Draft
+
+Acting on the owner's answers of 17 Dec 2026 to TB19's four cards (docs/development/strategic-submarine-tubes.md): a decoy costs some
+goodwill, and a party comes back aboard through the lockout chamber. Interceptors keep meeting cruise missiles by the same sums, and a party
+still goes out only on a map, as built. No setting is new or changed. With D'thorga Signals and Society 0.517.0 for the decoy's figure.
+
+### Added
+
+- **A landed party comes back aboard through the lockout chamber**: Take a party aboard brings her people within swimming reach of her
+  back aboard while she stays under, at the same depth and on the same cycle as going out.
+
+### Changed
+
+- **A decoy that comes down on a faction not at war with you costs some goodwill**: it harms nobody, but being fired on still offends.
+  Enough lost goodwill can still turn them hostile, as any loss of goodwill can.
+
 ## [0.766.0] - 2026-12-17 - Draft
 
 TB19 of the submarine's tubes record (docs/development/strategic-submarine-tubes.md): the tubes' other loads, built toward the strategic
