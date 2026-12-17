@@ -320,16 +320,25 @@ public static class Waterways
     static float clearanceAt = -100f;
     static int[] clearance = System.Array.Empty<int>();
 
-    static (Map? map, IntVec3 post, Rot4 facing, int length, int beam, float at) key;
+    static (Map? map, CellRect starts, int length, int beam, float at) key;
     static readonly List<IntVec3> basin = new(), way = new();
     static bool turns, getsOut;
 
     /// <summary>What the last ask found: whether she has room to turn and a way out. Read by the post's pane after <see cref="Look"/>.</summary>
-    public static (bool turns, bool getsOut) Look(IntVec3 post, Rot4 facing, int length, int beam, Map map)
+    public static (bool turns, bool getsOut) Look(IntVec3 post, Rot4 facing, int length, int beam, Map map) =>
+        Ask(MooringBerths.Rect(post, facing, length, beam), length, beam, map, notePost: true);
+
+    /// <summary>
+    /// The same from any strip of water a boat sets out from (Framework 0.773.0): a dry dock's mouth, beyond its gate. Not noted as the post's
+    /// waterway, since no post is asked about.
+    /// </summary>
+    public static (bool turns, bool getsOut) LookFrom(CellRect starts, int length, int beam, Map map) => Ask(starts, length, beam, map, notePost: false);
+
+    static (bool turns, bool getsOut) Ask(CellRect starts, int length, int beam, Map map, bool notePost)
     {
-        if (key.map != map || key.post != post || key.facing != facing || key.length != length || key.beam != beam || key.at != clearanceAt
+        if (key.map != map || key.starts != starts || key.length != length || key.beam != beam || key.at != clearanceAt
             || Time.realtimeSinceStartup - clearanceAt > ClearanceSeconds)
-            Work(post, facing, length, beam, map);
+            Work(starts, length, beam, map, notePost);
         return (turns, getsOut);
     }
 
@@ -349,6 +358,18 @@ public static class Waterways
     public static void Draw(IntVec3 post, Rot4 facing, int length, int beam, Map map)
     {
         Look(post, facing, length, beam, map);
+        DrawFound();
+    }
+
+    /// <summary>The basin to turn in and the way out from a strip of water (Framework 0.773.0): a dry dock's mouth.</summary>
+    public static void DrawFrom(CellRect starts, int length, int beam, Map map)
+    {
+        LookFrom(starts, length, beam, map);
+        DrawFound();
+    }
+
+    static void DrawFound()
+    {
         if (basin.Count > 0) GenDraw.DrawFieldEdges(basin, BasinColour);
         if (way.Count > 0) GenDraw.DrawFieldEdges(way, WayColour);
     }
@@ -364,15 +385,15 @@ public static class Waterways
         clearanceAt = Time.realtimeSinceStartup;
     }
 
-    static void Work(IntVec3 post, Rot4 facing, int length, int beam, Map map)
+    static void Work(CellRect from, int length, int beam, Map map, bool notePost)
     {
         if (clearanceMap != map || Time.realtimeSinceStartup - clearanceAt > ClearanceSeconds) ReadClearance(map);
-        key = (map, post, facing, length, beam, clearanceAt);
+        key = (map, from, length, beam, clearanceAt);
         basin.Clear();
         way.Clear();
         int w = map.Size.x, h = map.Size.z;
         var starts = new List<int>();
-        foreach (IntVec3 cell in MooringBerths.Cells(post, facing, length, beam))
+        foreach (IntVec3 cell in from)
             if (cell.InBounds(map)) starts.Add(cell.z * w + cell.x);
         int pass = WaterwayRule.Needed(beam), turn = WaterwayRule.Needed(length);
         int at = WaterwayRule.Basin(clearance, w, h, starts, pass, turn);
@@ -387,7 +408,7 @@ public static class Waterways
         List<int>? found = WaterwayRule.WayOut(clearance, w, h, turns ? new[] { at } : starts, pass);
         getsOut = found != null;
         if (found != null) foreach (int i in found) way.Add(new IntVec3(i % w, 0, i / w));
-        if (Seen.Wants("vehicles.mooring-post.waterway", null, turns && getsOut ? "clear" : "penned"))
+        if (notePost && Seen.Wants("vehicles.mooring-post.waterway", null, turns && getsOut ? "clear" : "penned"))
             Seen.Note("vehicles.mooring-post.waterway", null, length + " by " + beam, turns && getsOut ? "clear" : "penned");
     }
 }

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The dry dock's gate and pumps (Framework 0.773.0; docs/development/strategic-submarine-yard.md, YD1 and YD8). -->
+
+  <!-- Buttons -->
+  <PhobosDryDock_FloodGizmo>Open the gate</PhobosDryDock_FloodGizmo>
+  <PhobosDryDock_FloodGizmoDesc>Open the gate and let the sea into the dock, the pumps helping it along, about {RATE} cells an hour from the gate inward. Once the dock is full, a boat can sail in or out. Nobody may be on the dock floor, and nothing that would sink may be left there.</PhobosDryDock_FloodGizmoDesc>
+  <PhobosDryDock_DrainGizmo>Close the gate and drain</PhobosDryDock_DrainGizmo>
+  <PhobosDryDock_DrainGizmoDesc>Close the gate and pump the dock dry, about {RATE} cells an hour, from the head toward the gate. The pumps draw {WATTS} W while they work. A boat in the dock settles on the floor, and people can work on her hull.</PhobosDryDock_DrainGizmoDesc>
+  <PhobosDryDock_StopGizmo>Stop the pumps</PhobosDryDock_StopGizmo>
+  <PhobosDryDock_StopGizmoDesc>Stop flooding or draining, and leave the water as it is.</PhobosDryDock_StopGizmoDesc>
+  <PhobosDryDock_AlreadyFlooding>The dock is already filling.</PhobosDryDock_AlreadyFlooding>
+  <PhobosDryDock_AlreadyDraining>The dock is already being pumped out.</PhobosDryDock_AlreadyDraining>
+
+  <!-- Why it will not flood or drain -->
+  <PhobosDryDock_Broken>The gate is badly damaged and would not hold the sea: repair it first.</PhobosDryDock_Broken>
+  <PhobosDryDock_NoPumps>The gate has no pumps fitted yet.</PhobosDryDock_NoPumps>
+  <PhobosDryDock_NoPower>The pumps have no power.</PhobosDryDock_NoPower>
+  <PhobosDryDock_FloorMissing>{COUNT} cells of the basin have no dock floor yet.</PhobosDryDock_FloorMissing>
+  <PhobosDryDock_WallGaps>{COUNT} cells along the dock's sides and head have no wall to hold the water.</PhobosDryDock_WallGaps>
+  <PhobosDryDock_NoSea>The gate does not open onto water.</PhobosDryDock_NoSea>
+  <PhobosDryDock_PersonBelow>{NAME} is on the dock floor.</PhobosDryDock_PersonBelow>
+  <PhobosDryDock_Sinks>{THING} would sink: carry it out of the dock first.</PhobosDryDock_Sinks>
+  <PhobosDryDock_AlreadyFlooded>The dock is already flooded.</PhobosDryDock_AlreadyFlooded>
+  <PhobosDryDock_AlreadyDry>The dock is already dry.</PhobosDryDock_AlreadyDry>
+
+  <!-- Inspect lines -->
+  <PhobosDryDock_StateDry>Dock: dry.</PhobosDryDock_StateDry>
+  <PhobosDryDock_StateFlooded>Dock: flooded. A boat can sail in or out.</PhobosDryDock_StateFlooded>
+  <PhobosDryDock_StatePartly>Dock: {DONE} of {ALL} cells under water.</PhobosDryDock_StatePartly>
+  <PhobosDryDock_StateFlooding>Dock: filling, {DONE} of {ALL} cells under water, about {HOURS} hours to go.</PhobosDryDock_StateFlooding>
+  <PhobosDryDock_StateDraining>Dock: draining, {DONE} of {ALL} cells still under water, about {HOURS} hours to go.</PhobosDryDock_StateDraining>
+  <PhobosDryDock_HeldLine>Waiting: {REASON}</PhobosDryDock_HeldLine>
+  <PhobosDryDock_WaitsLine>Before it can flood: {REASON}</PhobosDryDock_WaitsLine>
+
+  <!-- Messages -->
+  <PhobosDryDock_Held>{DOCK} has stopped filling or draining: {REASON} It carries on once that is put right.</PhobosDryDock_Held>
+  <PhobosDryDock_Flooded>{DOCK}: the dock is flooded. A boat can sail in or out.</PhobosDryDock_Flooded>
+  <PhobosDryDock_Drained>{DOCK}: the dock is dry.</PhobosDryDock_Drained>
+  <PhobosDryDock_GateLost>{DOCK} is gone, and the water has run out of the dock with it.</PhobosDryDock_GateLost>
+
+  <!-- Placing the gate -->
+  <PhobosDryDock_PlaceNoSea>The gate must open onto water: every cell just beyond it must be water.</PhobosDryDock_PlaceNoSea>
+</LanguageData>

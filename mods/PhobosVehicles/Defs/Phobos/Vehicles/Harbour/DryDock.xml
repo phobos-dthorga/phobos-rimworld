@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The dry dock (D'thorga Vehicles 0.164.0, Framework 0.773.0; docs/development/strategic-submarine-yard.md, Part one, YD1, YD2, YD4 and YD8):
+    an open basin at the shore, built in four stages, that any boat may lie in. The owner's cards of 17 Dec 2026: "Open dry dock with a gate; the
+    player roofs it" (yd-dock-kind) and "D'thorga Vehicles, beside the harbour" (yd-dock-home). It never needs D'thorga Submarines.
+
+    The four stages, each the game's own way of building:
+      1. The basin: a dug pit, built cell by cell on ground that can be dug, as a floor is (PhobosVehicles_DockBasin).
+      2. The floor: a heavy floor laid over the basin and only there (PhobosVehicles_DockFloor).
+      3. The gate: an 11-cell steel gate on the dock floor at the basin's seaward end, facing the water (PhobosVehicles_DryDockGate). The basin is
+         the gate's width (11 cells) and 49 cells long from the gate's seaward edge, its two rows included [A: her 9 by 45, a cell each side to
+         work from, two at the head for staging, two for the gate]. The player walls both sides and the head with any wall; the gate's selection
+         and placement draw them green where they hold and red where a wall is wanting. An 11-wide basin takes a roof with no pillar (a roof holds
+         6.9 cells from a wall), so the player roofs it as any room (YD4).
+      4. The pumps: fitted to the gate as an upgrade (PhobosUpgrade_DockPumps). Inside the gate's steel box, so nothing is drawn for them.
+    Flooding and draining lay the dock's water (PhobosVehicles_DockWater) over the floor and take it off again: the game's temporary terrain, as
+    its own floods use. How that was read in code is at the top of src/PhobosFramework.Vehicles/Harbour/DryDock.cs.
+
+    Every cost, work, power and rate figure here is authored [A]. The gate's picture is the steel mooring fender's, stretched, until its own is
+    drawn (assets/phobos-vehicles/requests/dry-dock-gate-paid.json); the terrains use the game's own surfaces by path, nothing of the game's shipped.
+  -->
+
+  <TerrainAffordanceDef>
+    <defName>PhobosVehicles_DockBasin</defName>
+    <label>dock basin</label>
+    <order>3310</order>
+  </TerrainAffordanceDef>
+
+  <TerrainAffordanceDef>
+    <defName>PhobosVehicles_DockFloor</defName>
+    <label>dock floor</label>
+    <order>3320</order>
+  </TerrainAffordanceDef>
+
+  <!-- Stage 1: the basin, dug where the ground can be dug. It takes the ground's place (not layered over it), as digging does. -->
+  <TerrainDef>
+    <defName>PhobosVehicles_DockBasin</defName>
+    <label>dug dock basin</label>
+    <description>Ground dug out at the shore for a dry dock's basin. Lay a dock floor over it, then set a dock gate at its seaward end. A full dock is 11 cells wide and 49 long, gate included; drag it out as a floor is laid.</description>
+    <texturePath>Terrain/Surfaces/PackedDirt</texturePath>
+    <color>(120,104,86)</color>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>330</renderPrecedence>
+    <layerable>false</layerable>
+    <pathCost>6</pathCost>
+    <fertility>0</fertility>
+    <affordances>
+      <li>Walkable</li>
+      <li>PhobosVehicles_DockBasin</li>
+    </affordances>
+    <terrainAffordanceNeeded>Diggable</terrainAffordanceNeeded>
+    <statBases>
+      <WorkToBuild>1000</WorkToBuild>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <constructEffect>ConstructDirt</constructEffect>
+    <designationCategory>PhobosVehicles_MotorPool</designationCategory>
+    <uiOrder>150</uiOrder>
+    <canEverTerraform>false</canEverTerraform>
+  </TerrainDef>
+
+  <!-- Stage 2: the floor, laid over the basin and only there; it carries the gate and anything heavy. -->
+  <TerrainDef ParentName="FloorBase">
+    <defName>PhobosVehicles_DockFloor</defName>
+    <label>dock floor</label>
+    <description>A heavy concrete floor laid in a dug dock basin, for a boat to rest on when the dock is dry. When the dock is flooded it lies under the water, and comes back as the water is pumped out.</description>
+    <texturePath>Terrain/Surfaces/Concrete</texturePath>
+    <color>(112,116,120)</color>
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>72</renderPrecedence>
+    <affordances>
+      <li>PhobosVehicles_DockFloor</li>
+    </affordances>
+    <terrainAffordanceNeeded>PhobosVehicles_DockBasin</terrainAffordanceNeeded>
+    <statBases>
+      <Beauty>-1</Beauty>
+      <WorkToBuild>300</WorkToBuild>
+      <CleaningTimeFactor>0.8</CleaningTimeFactor>
+    </statBases>
+    <costList>
+      <Steel>1</Steel>
+    </costList>
+    <researchPrerequisites>
+      <li>Stonecutting</li>
+    </researchPrerequisites>
+    <designationCategory>PhobosVehicles_MotorPool</designationCategory>
+    <uiOrder>151</uiOrder>
+  </TerrainDef>
+
+  <!-- The dock's water: laid over the floor while flooded. Tagged Water, so boats sail it and land vehicles refuse it; deep, so people cannot
+       walk it; it never freezes, and nothing but the dock's pumps takes it away. -->
+  <TerrainDef ParentName="WaterDeepBase">
+    <defName>PhobosVehicles_DockWater</defName>
+    <label>dock water</label>
+    <description>Sea water let into a dry dock through its gate. Boats float on it; people cannot wade it.</description>
+    <renderPrecedence>396</renderPrecedence>
+    <temporary>true</temporary>
+    <tempTerrain>
+      <removedByExplosions>false</removedByExplosions>
+      <replaceableByBridge>false</replaceableByBridge>
+      <destroysFloors>false</destroysFloors>
+    </tempTerrain>
+    <waterBodyType>Saltwater</waterBodyType>
+    <canFreeze>false</canFreeze>
+  </TerrainDef>
+
+  <!-- Stage 3: the gate, and with it the dock. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosVehicles_DryDockGate</defName>
+    <label>dry dock gate</label>
+    <description>A steel gate across the seaward end of a dry dock, 11 cells wide. Build it on dock floor with the water just beyond it; the basin runs 49 cells back from its seaward edge, its own two rows included, and needs a wall along both sides and across its head, which the gate shows green where they hold and red where one is wanting. Roof the dock as any room if you want it hidden or lit for night work: 11 cells needs no pillar.\n\nOnce its pumps are fitted, the gate opens to flood the dock so a boat can sail in or out, and closes to pump it dry so people can work on her hull. It will not flood while anyone, or anything that would sink, is on the dock floor, nor while the gate is badly damaged.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Harbour/FenderSteel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(11,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <size>(11,2)</size>
+    <rotatable>true</rotatable>
+    <tickerType>Rare</tickerType>
+    <terrainAffordanceNeeded>PhobosVehicles_DockFloor</terrainAffordanceNeeded>
+    <techLevel>Industrial</techLevel>
+    <costList>
+      <Steel>600</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToBuild>12000</WorkToBuild>
+      <MaxHitPoints>1500</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>Machining</li>
+    </researchPrerequisites>
+    <designationCategory>PhobosVehicles_MotorPool</designationCategory>
+    <uiOrder>152</uiOrder>
+    <placeWorkers>
+      <li>Phobos.VehicleSystems.PlaceWorker_PhobosDryDock</li>
+    </placeWorkers>
+    <comps>
+      <!-- Drawn in full while the pumps work; the gate's lights and controls (the extension's idlePower) while they are still. -->
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>2000</basePowerConsumption>
+        <shortCircuitInRain>false</shortCircuitInRain>
+      </li>
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosDryDock" />
+    </comps>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosDryDockExtension">
+        <basinLength>49</basinLength>
+        <floorTerrain>PhobosVehicles_DockFloor</floorTerrain>
+        <waterTerrain>PhobosVehicles_DockWater</waterTerrain>
+        <!-- About 3 hours to flood 539 cells and 12 to drain them [A]: the sea helps the pumps in, and fights them out. -->
+        <floodCellsPerHour>180</floodCellsPerHour>
+        <drainCellsPerHour>45</drainCellsPerHour>
+        <idlePower>50</idlePower>
+        <largestLength>45</largestLength>
+        <largestBeam>9</largestBeam>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- Stage 4: the pumps, inside the gate's steel box (no picture: gear inside a case needs none, designs.md). -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosUpgrade_DockPumps</defName>
+    <label>dock pumps</label>
+    <description>Electric pumps and sluices fitted inside the gate's steel box. With them the gate can flood the dock in about 3 hours and pump it dry in about 12, drawing 2,000 W while they work.</description>
+    <buildings>
+      <li>PhobosVehicles_DryDockGate</li>
+    </buildings>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <work>6000</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>Electricity</researchPrerequisite>
+    <grants>
+      <li>PhobosDryDockPumps</li>
+    </grants>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

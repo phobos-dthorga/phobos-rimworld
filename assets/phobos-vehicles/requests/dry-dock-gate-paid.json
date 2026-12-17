@@ -1,0 +1,28 @@
+[
+ {
+  "name": "dry-dock-gate",
+  "title": "Dry dock gate: an 11-cell steel caisson gate seen from above",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/FenderSteel.png",
+    "role": "our approved steel fender from the same harbour, the owner's pick of 4 Dec 2026, seen from above: match its camera, outline weight, shading, steel colours and bolts; draw a much larger, different object"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosVehicles_DryDockGate, the dry dock's gate (docs/development/strategic-submarine-yard.md, YD1 and YD8; D'thorga Vehicles 0.164.0)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Harbour/DryDockGate.png",
+   "size": "an 11 by 2 building drawn 11 cells wide and 2 deep, 704 by 128 px at normal zoom; requested at 1536 wide, the gate across the whole width, to be cut to 5.5 to 1 by script",
+   "why": "it stands in the game world, so the paid route (assets/AGENTS.md); until picked it borrows our steel fender, stretched. Its pumps are inside the steel box (an upgrade with no picture of its own)",
+   "note": "the image API caps a picture at 3 to 1, so the gate is drawn as a long band across the middle of a 3 to 2 canvas and cut out; it lies flat, so it is drawn straight down"
+  },
+  "prompt": "STRAIGHT TOP-DOWN VIEW, looking directly down from above, as the game RimWorld draws its floors, conduits and bridges: nothing stands up, nothing is seen from the side.\n\nCreate an ORIGINAL game building sprite of a long steel dry dock gate, a floating caisson gate. Image 1 is our approved steel fender from the same game: match its camera, outline weight, shading, steel colours and bolts only; draw a completely different, much longer object.\n\nWide canvas, plain pure white background. The gate is ONE long horizontal band across the middle of the canvas, filling the whole width from left edge to right edge, about one fifth of the canvas high, five and a half times as long as it is deep. The top of a riveted grey-blue steel box: a flat steel deck with a narrow walkway of chequer plate along its length and a thin handrail along the top edge; heavy rubber seals, black, along both short ends; four square deck hatches spaced evenly along it, each with a bolted lid; two muted orange bollards near the ends; a row of bolts along both long edges. Worn paint, a little rust brown at the seams.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted colours, a few clean large details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when drawn very small.\n\nNo text, letters, numbers, logos, people, animals, birds or boats. No water, concrete, ground or shadow outside the gate."
+ }
+]

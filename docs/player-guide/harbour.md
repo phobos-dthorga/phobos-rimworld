@@ -1,7 +1,8 @@
 # The harbour
 
-**A waterfront for your boats: a board that reads the sea, and mooring posts that hold a boat and can feed her power, water and fuel.** Part of
-D'thorga Vehicles, with D'thorga Framework and Vehicle Framework. Both buildings are on the **Motor pool** tab. [Back to vehicles on the road](vehicles-on-the-road.md).
+**A waterfront for your boats: a board that reads the sea, mooring posts that hold a boat and can feed her power, water and fuel, and a dry
+dock to take a boat out of the water.** Part of D'thorga Vehicles, with D'thorga Framework and Vehicle Framework. Everything here is on the
+**Motor pool** tab. [Back to vehicles on the road](vehicles-on-the-road.md).
 
 ## Read this first (gotchas)
 
@@ -18,8 +19,11 @@ D'thorga Vehicles, with D'thorga Framework and Vehicle Framework. Both buildings
   colonies she comes to; **Register a boat here** on a harbour board moves it.
 - **Boats call only where they can get in**: a free mooring post whose berth is long and wide enough for her, with clear water to the map's edge, and
   a sea she was made for. Otherwise she turns back, and a message says why.
-- **Safe to add to a save and to remove**: neither building saves anything of its own beyond its upgrades, and mooring is read from where the
-  boats stand. A boat keeps her port; removing the mods loses only that and her lettering.
+- **A dry dock is built in four stages**: dig the basin, lay the dock floor, set the gate at the seaward end, fit the pumps. **It will not
+  flood while anyone, or anything that would sink, is on its floor**: the gate's button says who or what.
+- **Safe to add to a save and to remove**: the board and the posts save nothing of their own beyond their upgrades, and mooring is read from
+  where the boats stand. A boat keeps her port; removing the mods loses only that and her lettering. **Before removing D'thorga Vehicles with a
+  dock flooded**, press the vehicle systems' removal button in D'thorga Framework's settings: it drains every dock first.
 
 ## The harbour board
 
@@ -60,6 +64,40 @@ berth to the post. A powered conduit that reaches the post charges her battery, 
 Plumbing and fuel lines work the same way, where your mods give them. When she sails, it is all taken up.
 
 **Another side's boat** stopped on your berth counts as moored too, but only your own boats are fed.
+
+## The dry dock
+
+**A basin at the shore that the sea is let into and pumped out of**, so a boat can sail in, settle on the floor while the water is pumped
+out, and be worked on out of the water. Any boat may use it.
+
+**Building it, in four stages:**
+
+1. **Dig the basin** (**dug dock basin**) where the ground can be dug: soil, sand, gravel. No materials; many people can dig at once, a cell each.
+2. **Lay the dock floor** over the basin, and only there (Stonecutting; a little steel a cell).
+3. **Set the dry dock gate** on the floor at the seaward end, facing the water (Machining). Every cell just beyond it must be water, or it
+   cannot be placed. The dock is the gate's width, **11 cells**, and runs **49 cells** back from its seaward edge, its own two rows included.
+4. **Fit the dock pumps** to the gate, from its Upgrades window (Electricity). They sit inside the gate's steel box.
+
+**Walls:** wall both sides of the basin and across its head with any wall, rock or anything built solid; a door counts as watertight.
+**Placing or selecting the gate draws the dock**: the basin in **blue**, its walls **green** where they hold and **red** where one is missing,
+and, as at a mooring post, a **blue square** where a hull of 45 by 9 could turn and a **white line** out to the map's edge. **Roof it as any
+room** if you like: an 11-cell basin needs no pillar, a roof hides what is in it, and lights keep night work at full pace.
+
+**Flooding and draining**, by the gate's buttons:
+
+- **Open the gate**: the sea comes in from the gate inward, about **180 cells an hour**, so a full dock in about 3 hours. Once full, a boat
+  can sail in or out; people cannot wade it.
+- **Close the gate and drain**: the pumps empty it from the head toward the gate, about **45 cells an hour**, so about 12 hours, drawing
+  **2,000 W** while they work. A boat left in the dock settles on the floor, and cannot move until it is flooded again.
+- **Stop the pumps**: the water stays as it is.
+
+**It will not flood**, and the button says why, while: the gate is badly damaged (below half its strength); the pumps are missing or have no
+power; a cell of the basin has no dock floor; a wall is missing; there is no water beyond the gate; **anyone is on the dock floor**; or
+**anything that would sink is there** (goods, furniture, a land vehicle). A boat on the floor floats, and pipes and cables laid in the floor
+stay under the water. **A flood already under way stops** if any of these comes true, with a message, and goes on once it is put right.
+Draining needs only a sound gate and powered pumps. **If the gate is taken down or destroyed, the water runs out of the dock at once.**
+
+Every figure here (the work, the costs, the power and the rates) is a first choice of ours, to be tuned.
 
 ## Leaving a boat on a far shore
 

@@ -795,6 +795,13 @@
       "gathers": [{"key": "factory.hand-load", "expect": {"stacks": "> 1"}}]
     }},
     "2708": [{"key": "factory.hand-load-together", "expect": {"others": "> 0"}}],
+    "2709": [{"key": "vehicles.dry-dock.flooded", "expect": {"cells": "> 0"}}],
+    "2710": [{"key": "vehicles.dry-dock.drained"}],
+    "2711": {"parts": {
+      "someone below": [{"key": "vehicles.dry-dock.refused", "variant": "PersonBelow"}],
+      "something sinks": [{"key": "vehicles.dry-dock.refused", "variant": "SinkingThing"}],
+      "no power": [{"key": "vehicles.dry-dock.refused", "variant": "NoPower"}]
+    }},
     "2682": {"parts": {
       "sets solid": [{"key": "framework.heated-line", "variant": "set", "detail": "PhobosChemistry_HeatedPipe*"}],
       "runs again": [{"key": "framework.heated-line", "variant": "runs", "detail": "PhobosChemistry_HeatedPipe*"}]

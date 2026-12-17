@@ -1276,6 +1276,11 @@ public class VehicleSystemsMod : SettingsBookMod
     {
         int changed = VehicleSystems.Sweep();
         Messages.Message("PhobosVehicleSystems_RemoveResult".Translate(changed.Named("COUNT")), MessageTypeDefOf.TaskCompletion, historical: false);
+        // Dry docks (Framework 0.773.0): a flooded dock's water is a terrain that goes with D'thorga Vehicles, and a save still holding it would
+        // log an error and load soil over the dock floor in its place, so every dock is drained at once.
+        int docks = DryDocks.DrainAll();
+        if (docks > 0)
+            Messages.Message("PhobosVehicleSystems_RemoveDocks".Translate(docks.Named("COUNT")), MessageTypeDefOf.TaskCompletion, historical: false);
     }
 
     static void Toggle(List<string> off, string key, bool on)

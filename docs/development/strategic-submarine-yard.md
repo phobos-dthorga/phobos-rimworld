@@ -1,6 +1,7 @@
 # Her yard: building her, keeping her, and the tools: Part L of the strategic submarine (17 Dec 2026)
 
-**Status (17 Dec 2026):** **design only; nothing here is built.** It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
+**Status (18 Dec 2026):** **the dry dock is built** (YD1, YD2, YD4 and YD8: D'thorga Vehicles 0.164.0, Framework 0.773.0; [the first
+slice](#the-first-slice-the-dry-dock-18-dec-2026)); **the rest is design only**, the staged build of her (YD3, YD5 on) next. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
 which the owner opened for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
 feature-complete as soon as possible"). Rows YD1 to YD34. **The owner answered all eleven cards on 17 Dec 2026** ([the cards](#the-cards)):
 ten as the agent leaned, and one against it: **her hull sections are also sold by towns with a shipyard hall** (YD25). The rows below
@@ -18,8 +19,8 @@ upkeep), who sells what, what building her does to a region, tools, and a contra
 
 ## Read this first
 
-- **Nothing is built, and no figure is measured.** Every work figure and size here is authored [A]; the real yards' figures are there
-  for scale, never copied.
+- **Only the dry dock is built, and no figure is measured.** Every work figure and size here is authored [A]; the real yards' figures are
+  there for scale, never copied.
 - **Vehicle Framework builds a vehicle in one go** [C]: a vehicle's build Def (`VehicleBuildDef`, a ThingDef with `thingToSpawn`) is one
   frame with one cost and one work figure, and the vehicle appears when it is done. **A build in stages is ours**, in D'thorga
   Framework's core, as the world map's staged places already are (`SiteStage` and `SiteBuild`, `src/PhobosFramework/WorldMap/SiteBuild.cs`
@@ -30,8 +31,8 @@ upkeep), who sells what, what building her does to a region, tools, and a contra
 - **Darkness slows the work by a fifth** [C: the game's `WorkSpeedGlobal` falls to 80% in no light, `StatPart_Glow`]. A lit hall lets
   night shifts work at full pace. Weather does not slow building in the game [I], so a roof's other worth is being hidden (YD4).
 - **A boat floats only on water the game calls water** [C: our land vehicles refuse `Water`-tagged terrain, and boats the reverse]. **How
-  her dock's floor becomes water when it is flooded is the hardest open point** (YD8): swapping the dock's cells to a water terrain of ours
-  and back is the agent's inference [I: to be read before building, in Vehicle Framework's path grid and the game's `TerrainGrid`].
+  her dock's floor becomes water was read before building** (YD8) [C]: the game's own temporary terrain layer lays the dock's water over
+  the floor and takes it off again, and Vehicle Framework's path grid follows by itself ([how it was read](#how-the-dock-becomes-water-c)).
 - **Her hull sections are made at our hull shop, and also sold by towns with a shipyard hall** [O, card `yd-sections-source`, against the
   agent's lean of "made only"], never by a trader's hold: a section is bought where a yard really stands. World industry has no
   shipyard hall yet (its halls, IN9, name a tannery, mill, foundry, cannery and gunsmith), so **that hall is added there first** (YD25).
@@ -113,6 +114,70 @@ flowchart LR
 
 **In all [sum]:** 172 person-days on the dock, and about 120 more at the benches making her parts [A], so about 290: **ten people take
 about 29 days, two quadrums of the game's 15-day quadrums**, less with skill and more without light.
+
+## The first slice: the dry dock (18 Dec 2026)
+
+**Built: YD1, YD2, YD4 and YD8** (D'thorga Vehicles 0.164.0 for the Defs, Framework 0.773.0 for the code in `PhobosFramework.Vehicles`,
+`Harbour/DryDock.cs` and `Rules/DryDockRule.cs`). The staged build of her (YD3, YD5 on) waits for the next slice. Nothing in it names a
+submarine, and D'thorga Vehicles still never needs D'thorga Submarines [O, `yd-dock-home`].
+
+| Stage | What the player builds | How the game builds it [C] | Figures [A] |
+| --- | --- | --- | --- |
+| **Basin** | **Dug dock basin**, cell by cell where the ground can be dug | A terrain of ours that takes the ground's place (not layered), needing the game's `Diggable` affordance and giving our `PhobosVehicles_DockBasin` | 1,000 work a cell, no materials |
+| **Floor** | **Dock floor**, over the basin only | A floor (the game's `FloorBase`) needing the basin's affordance and giving our `PhobosVehicles_DockFloor` with the usual heavy ones | Steel 1 and 300 work a cell; Stonecutting |
+| **Gate** | **Dry dock gate**, 11 by 2, on the floor at the seaward end | A building needing the floor's affordance; its place worker refuses it unless every cell just beyond is water | Steel 600, 6 components, 12,000 work, 1,500 hit points; Machining |
+| **Pumps** | **Dock pumps**, from the gate's Upgrades window | A building upgrade granting `PhobosDryDockPumps`; inside the gate's box, so no picture (designs.md) | Steel 150, 8 components, 6,000 work; Electricity |
+
+**The basin is read from the gate**, never saved: the gate's width (11) by the dock's `basinLength` (49) back from its seaward edge, the
+gate's own rows included; walls one cell outside both sides and the head; the mouth the row just beyond the gate. **The walls are the
+player's** [A, from `yd-dock-kind`: "the player roofs it"]: any edifice that fills its cell (a wall, rock, a door counted as watertight [A]).
+The gate's selection and placement draw the basin blue, its walls green or red, and `Waterways`' turning square and way out for the largest
+hull it takes (45 by 9), from its mouth (`Waterways.LookFrom`, Framework 0.773.0).
+
+**Flooding and draining** [YD8]: the pumps flood about 180 cells an hour from the gate inward (about 3 hours) and drain about 45 an hour
+from the head (about 12), drawing 2,000 W while they work and 50 W still [A, figures on the gate's `PhobosDryDockExtension`; an upgrade's
+`floodCellsPerHour` and `drainCellsPerHour` raise them later]. **Flooding is refused** (`DryDockRule.Flood`, in this order) for a broken
+gate (below half its hit points [A]), no pumps, no power, a cell without dock floor, a wall gap, no water beyond the gate, **someone on the
+floor**, or **something that would sink** (an item, a building standing on the floor, a land vehicle; a boat floats, and pipes and cables
+laid in the floor stay under [A]). **Draining needs only a sound gate and powered pumps**: a boat lying in the dock settles on its floor
+(YD6). A flood or drain under way **holds** with a message while a refusal stands and goes on once it is gone. **A gate taken down or
+destroyed lets the water out at once** [A, a simplification: the sea running in is not modelled], with a message.
+
+**Many hands** [the shared rule]: the basin and floor are cells, so many people dig and lay at once; the gate's frame is the game's own,
+which takes one builder (the game allows one); the pumps are a building upgrade, which takes several (`ManyHandsRule.BySize`).
+
+**The four questions, for the dock alone:** it lets a coastal colony take any boat out of the water; it stops a dock on ground that
+cannot be dug or away from the water, and a flood with anyone below; it changes a shore into a planned work of four stages and a power
+draw; and **who notices** is the power net (2,000 W while pumping), anyone who sees the water come and go, and, roofed, nobody outside
+(YD4: whether recon satellites see under a roof is still to be read in their record).
+
+**Risk: low**, with no setting [A, for the owner to confirm]: a flood is refused while anyone or anything that would sink is below, and a
+boat left in a drained dock is only stranded until it is flooded again.
+
+**Trade stock:** none needed. The gate is not packed up (no `minifiedDef`), and the basin, floor and water are terrains, never goods.
+YD26 (harbour gear sold by a tag) waits for a fitting that is a good.
+
+**Its picture:** the gate borrows our steel mooring fender, stretched, until its own is drawn
+(`assets/phobos-vehicles/requests/dry-dock-gate-paid.json`, waiting in `config/art.json`); the terrains use the game's packed dirt,
+concrete and deep water surfaces by path, nothing of the game's shipped.
+
+### How the dock becomes water [C]
+
+Read on 18 Dec 2026 with `scripts/query-code.py` in the game's 1.7 decompile and Vehicle Framework 1.7, as YD8 asked before building:
+
+- **The game has a temporary terrain layer** over every cell (`TerrainGrid.tempGrid`): `TerrainAt` gives it first, `SetTempTerrain` lays it
+  (its terrain must be `temporary`) and `RemoveTempTerrain` takes it off, giving back the floor beneath. Its own floods, lava and thin ice
+  use it, and it is saved with the map. So the floor is never lost under the water.
+- **Every terrain change ends in the game's `Pathing.RecalculatePerceivedPathCostAt`**, which Vehicle Framework postfixes to recalculate
+  each vehicle's own path grid; its region dirtier and reachability cache listen for the walkability change. Nothing of ours is patched.
+- **A boat sails terrain tagged `Water`**: Vehicle Framework's `BaseSeaVehicle` is impassable everywhere else (`defaultImpassable`
+  Terrain, `AllowTerrainWithTag="Water"`), and our land vehicles refuse `Water`. A standable building that is no door is passable to a
+  boat (`PathGridCalculator.ThingCost`), so the gate stands on the passage and lets her through once its cells are water.
+- **What could take the water away**: the game's freezing lays ice only where the terrain `canFreeze` (ours does not, as deep water does
+  not); explosions remove a temporary terrain only if `removedByExplosions`, a bridge only if `replaceableByBridge`, and floor removal only
+  if it is layerable: ours is none of these.
+- **A save that holds the water after the mod is gone** would log an error, once for the Def, and load soil lying over the dock floor in the water's place (`ExposeTerrainGrid`), so the vehicle
+  systems' removal sweep drains every dock first. The basin and floor, as terrains of the mod, become soil the same way, logged once.
 
 ## Part two: parts and research (SB67; YD11 to YD16)
 
@@ -266,8 +331,9 @@ Every option offered is kept here.
 
 ## Limits and unknowns
 
-- **How the dock's cells become water and back** (YD8) is unread [I]: the first thing to read before building, in Vehicle Framework's
-  path grid and terrain costs and the game's `TerrainGrid`.
+- **How the dock's cells become water and back** (YD8) was read on 18 Dec 2026 [C]: [how it was read](#how-the-dock-becomes-water-c).
+  **A boat lying in a drained dock is on terrain she cannot sail**, which Vehicle Framework allows (she simply cannot move); how it treats
+  her there over a long stay is not yet seen in play.
 - **How one very heavy good is carried** (YD13) is unread [I].
 - **Whether our recon satellites see only under open sky** (YD4) is to be read in [the recon satellites record](recon-satellites.md).
 - **Every work figure is authored**; the bill tree (YD30c) is how they are checked before the owner plays them.

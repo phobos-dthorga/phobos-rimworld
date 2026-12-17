@@ -4,6 +4,34 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.773.0] - 2026-12-18 - Draft
+
+The code behind D'thorga Vehicles 0.164.0's dry dock, the first slice of the strategic submarine's yard
+(docs/development/strategic-submarine-yard.md, rows YD1, YD2, YD4 and YD8, from the owner's answers of 17 Dec 2026). The pumps' rates,
+the power drawn and the hull limits are the agent's figures, for the owner to revise. No setting is new or changed.
+
+### Added
+
+- **A dry dock's gate floods and drains the basin behind it**: flooding lays sea water over the dock floor from the gate inward, and
+  draining takes it away again, through the gate's pumps and its power. Flooding is refused, with its reason, while a person or
+  anything that would sink is on the floor, the gate is badly damaged, or the walls have a gap.
+
+### Changed
+
+- **Removing D'thorga Vehicles drains every flooded dry dock as well**: the removal button in the Framework's settings now does this too,
+  so a boat in a dock is left lying on the dock floor rather than on soil.
+
+### For modders
+
+- For modders: Waterways.LookFrom and Waterways.DrawFrom find and draw the way out to open water from any strip of cells, not only from
+  a mooring post's berth. The dock's gate uses them.
+- For modders: the game-free DryDockRule says whether a dock may flood or drain, why not, and how many cells the pumps move in an hour.
+
+### Save compatibility
+
+- A dock's pumping state is saved with its gate. Its water is a temporary terrain of D'thorga Vehicles: saved with the map, and drained
+  by the removal button before that mod is taken out.
+
 ## [0.772.0] - 2026-12-18 - Draft
 
 The fourth piece of world industry's "watch only" slice (docs/development/world-industry.md, IN10 to IN17, IN25 to IN27, IN47): the

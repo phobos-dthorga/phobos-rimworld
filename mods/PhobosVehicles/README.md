@@ -11,7 +11,7 @@ Framework gives every vehicle.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide**: [working
 vehicles](../../docs/player-guide/working-vehicles.md) and [submarines](../../docs/player-guide/submarines.md).
 
-Version 0.163.1, built 17 December 2026 for House D'thorga. **Seen working in game:** the survey truck and its boom (owner,
+Version 0.164.0, built 18 December 2026 for House D'thorga. **Seen working in game:** the survey truck and its boom (owner,
 9 November 2026), the Busbar's size and look (owner, 13 November 2026), the tanker's electric pump, its upgrade tree and its load
 counting as weight, the Talus gathering by itself, a truck with nobody aboard calling for a driver, the trucks' upgrade trees, and
 the fuel bowser and flatbed sitting on their drawbars.
@@ -49,6 +49,11 @@ the fuel bowser and flatbed sitting on their drawbars.
 - **The Talus never gathers from storage, nor anything forbidden: forbid what you want left.**
 - **A laden helicopter or pod may refuse to lift off** on a hot day or with engines out; the launch button says why. A D'thorga
   Framework setting can allow it at a cost to the engine, or only warn.
+- **The dry dock is built in four stages and walled by you**: the basin, its floor, the gate and its pumps, then a wall down both
+  sides and across the head. **It will not flood while anyone, or anything that would sink, is on its floor**. **Drain every dock
+  before removing this mod**: the vehicle systems' removal button in D'thorga Framework's settings does it. Once removed, the
+  game lays soil where the basin and dock floor were, with one line about it in its log. How it works is on the
+  guide's [harbour](../../docs/player-guide/harbour.md#the-dry-dock) page.
 - **The Fathom seabed crawler is set aside for now**: off the build menu, its research tab shown only in a colony that has already
   researched some of it. A boat already built keeps working.
 - **Every upgrade picture's place on its vehicle is a first placement**, to be adjusted once seen in game. The loading chute's

@@ -4,6 +4,33 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.164.0] - 2026-12-18 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.773.0. The first slice of the strategic submarine's yard
+(docs/development/strategic-submarine-yard.md, YD1, YD2, YD4 and YD8), on the owner's cards of 17 Dec 2026: an open dry dock with a
+gate that the player roofs, in D'thorga Vehicles beside the harbour. Every cost, work, power and rate figure is the agent's, for the
+owner to revise. The gate borrows the steel mooring fender's picture until its own is drawn.
+
+### Added
+
+- **A dry dock, for any boat, built in four stages at the shore**: dig the basin where the ground can be dug, lay a dock floor in it,
+  set a steel dock gate at its seaward end with the water just beyond, and fit the gate's pumps. The basin is 11 cells wide and 49
+  long, gate included. Wall both sides and the head with any wall; selecting or placing the gate shows the basin, its walls green where
+  they hold and red where one is missing, and the way out to the open sea for a hull of 45 by 9.
+- **Open the gate to flood the dock, and close it to pump the dock dry**: it fills in about 3 hours from the gate inward, and drains
+  in about 12 from the head, drawing 2,000 W while the pumps work. Once full, a boat can sail in or out; drained, a boat in the dock
+  settles on the floor for work on her hull.
+- **The dock will not flood while anyone, or anything that would sink, is on its floor**, nor while the gate is badly damaged, the
+  floor or a wall is unfinished, the pumps have no power, or there is no water beyond the gate. The button says why; a flood already
+  under way stops and says why, and goes on once that is put right.
+- **Roof the dock as any room**: an 11-cell basin needs no pillar, and a roofed dock can be lit for night work.
+
+### Save compatibility
+
+- Safe to add to a save. Before removing D'thorga Vehicles, press the vehicle systems' removal button in D'thorga Framework's settings:
+  it drains every flooded dock, so no save holds dock water the game would no longer know. A gate taken down or destroyed lets the
+  water out at once. Once the mod is removed, the game lays soil where the basin and dock floor were, and says so once in its log.
+
 ## [0.163.1] - 2026-12-17 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.753.1.
