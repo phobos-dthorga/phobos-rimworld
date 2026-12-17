@@ -1,0 +1,209 @@
+[
+ {
+  "name": "launch-chooseload",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A slim white missile standing upright beside a small round dial with a black pointer. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a slim white missile standing upright beside a small round dial with a black pointer",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3601,
+   3602,
+   3603
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/ChooseLoad.png",
+   "why": "docs/development/strategic-submarine-tubes.md (the owner's cards of 17 Dec 2026): the button to choose which missile a silo or tube keeps loaded; built now, on a game icon until this exists. Asked for by another session for the 17 Dec 2026 run"
+  }
+ },
+ {
+  "name": "launch-keeploaded",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A slim white missile going nose-up down into a round open hatch in a grey deck, a small curved loop arrow beside it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a slim white missile going nose-up down into a round open hatch in a grey deck, a small curved loop arrow beside it",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3611,
+   3612,
+   3613
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/KeepLoaded.png",
+   "why": "docs/development/strategic-submarine-tubes.md (the owner's cards of 17 Dec 2026): keep a silo or tube loaded; built now. Asked for by another session for the 17 Dec 2026 run"
+  }
+ },
+ {
+  "name": "launch-unload",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A slim white missile rising out of a round open hatch in a grey deck, a small arrow beside it pointing outward. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a slim white missile rising out of a round open hatch in a grey deck, a small arrow beside it pointing outward",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3621,
+   3622,
+   3623
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/Unload.png",
+   "why": "docs/development/strategic-submarine-tubes.md (the owner's cards of 17 Dec 2026): take the load out; built now. Asked for by another session for the 17 Dec 2026 run"
+  }
+ },
+ {
+  "name": "launch-twokeys",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Two brass keys side by side, each in its own round keyhole on a grey metal panel. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "two brass keys side by side, each in its own round keyhole on a grey metal panel",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3631,
+   3632,
+   3633
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/TwoKeys.png",
+   "why": "docs/development/strategic-submarine-tubes.md (the owner's cards of 17 Dec 2026): two people turn keys to launch; next slice, TB16. Asked for by another session for the 17 Dec 2026 run"
+  }
+ },
+ {
+  "name": "launch-standingorder",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A sealed cream paper envelope with a round red wax seal in its middle. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a sealed cream paper envelope with a round red wax seal in its middle",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3641,
+   3642,
+   3643
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/StandingOrder.png",
+   "why": "docs/development/strategic-submarine-tubes.md (the owner's cards of 17 Dec 2026): the sealed standing order written before she sails, read only if home falls silent; later slice, TB17. Asked for by another session for the 17 Dec 2026 run"
+  }
+ },
+ {
+  "name": "launch-actofwar",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A warning triangle with red and white diagonal stripes round its border and a small dark missile inside it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a warning triangle with red and white diagonal stripes round its border and a small dark missile inside it",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3651,
+   3652,
+   3653
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/ActOfWar.png",
+   "why": "docs/development/strategic-submarine-tubes.md (the owner's cards of 17 Dec 2026): the targeter's warning that a strike starts a war; built now as text, an icon may follow. Asked for by another session for the 17 Dec 2026 run"
+  }
+ },
+ {
+  "name": "launch-warheadpenetrator",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A pointed dark grey dart driving straight down into layers of grey and brown rock, small cracks spreading. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a pointed dark grey dart driving straight down into layers of grey and brown rock, small cracks spreading",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3661,
+   3662,
+   3663
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/WarheadPenetrator.png",
+   "why": "docs/development/strategic-submarine-tubes.md (the owner's cards of 17 Dec 2026): warhead mark on the choose menu; a few generations ahead. Asked for by another session for the 17 Dec 2026 run"
+  }
+ },
+ {
+  "name": "launch-warheadsubmunitions",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, The nose of a white missile split open, scattering many small dark round pellets outward in a wide fan. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "the nose of a white missile split open, scattering many small dark round pellets outward in a wide fan",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3671,
+   3672,
+   3673
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/WarheadSubmunitions.png",
+   "why": "docs/development/strategic-submarine-tubes.md (the owner's cards of 17 Dec 2026): warhead mark on the choose menu; a few generations ahead. Asked for by another session for the 17 Dec 2026 run"
+  }
+ },
+ {
+  "name": "launch-warheadhighburst",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small bright yellow starburst high above a gently curved horizon line, faint thin rings spreading round it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small bright yellow starburst high above a gently curved horizon line, faint thin rings spreading round it",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3681,
+   3682,
+   3683
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/WarheadHighBurst.png",
+   "why": "docs/development/strategic-submarine-tubes.md (the owner's cards of 17 Dec 2026): warhead mark on the choose menu; a few generations ahead. Asked for by another session for the 17 Dec 2026 run"
+  }
+ }
+]
