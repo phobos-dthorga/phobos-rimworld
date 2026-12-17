@@ -1,0 +1,21 @@
+{
+  "file": "hero-submarine-deep-zimage-382.png",
+  "sha256": "fef177e3c43b95b5243bce4840e6f15653dee43fb4f8227c08e8fa83854e9d98",
+  "date": "2026-12-17T13:27:58",
+  "generator": "ComfyUI 0.41.0, local, Z-Image base int8 (Alibaba Tongyi lab, Apache 2.0; Comfy-Org packaging)",
+  "engine": "zimage",
+  "model": "z_image_int8_convrot.safetensors",
+  "model_sha256": "eb2b470694fbd9778f15efd309000ea0091312c018c10a352c120b1da9bf4279",
+  "prompt": "Painted illustration: Deep under the sea, the long dark shape of an enormous submarine with a very wide, flat, rounded back glides slowly over a rocky seabed, her tall narrow conning tower toward the rear. Faint green rings of light spread out from her nose through the dark blue water like ripples. Shafts of pale light come down from the far surface above, tiny silver fish scatter, the seabed below is dark rock and sand. Painterly but clean, flat shapes with dark outlines, deep blues and teals with a faint green glow, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no flags, no watermark.",
+  "negative_prompt": "",
+  "seed": 382,
+  "steps": 25,
+  "cfg": 4.0,
+  "sampler": "res_multistep/simple",
+  "request_file": "assets/phobos-previews/requests/night-36-submarine-heroes.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 22.0
+}

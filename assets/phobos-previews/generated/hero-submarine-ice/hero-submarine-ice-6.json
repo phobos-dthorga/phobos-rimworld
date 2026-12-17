@@ -1,0 +1,21 @@
+{
+  "file": "hero-submarine-ice-6.png",
+  "sha256": "ecc785477e97aa9e3be923f657ba3e0ca055407a9a735fd4f0fcda89bba0cb32",
+  "date": "2026-12-17T13:21:17",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: An enormous black submarine with a very wide, flat, rounded back breaks up through a field of cracked white sea ice, slabs of ice sliding off her broad deck. Her tall narrow conning tower stands toward the rear of the deck, and in front of it two rows of closed round hatches run along the flat back. Grey water churns black between the broken plates of ice. Low winter sun on the horizon, pale gold light on the ice, dark blue-grey sky, a few tiny figures in heavy coats on the ice for scale. Painterly but clean, flat shapes with dark outlines, muted cold tones with amber light, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no flags, no watermark.",
+  "negative_prompt": "",
+  "seed": 6,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-36-submarine-heroes.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 8.8
+}

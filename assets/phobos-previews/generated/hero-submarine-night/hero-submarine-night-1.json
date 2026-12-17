@@ -1,0 +1,21 @@
+{
+  "file": "hero-submarine-night-1.png",
+  "sha256": "484775df91ca9cd63e4ee6478b6c39329a0759c61bd6ef30144d918ff590c162",
+  "date": "2026-12-17T13:25:08",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: At night on a calm black sea an enormous black submarine with a very wide, flat, rounded back has just surfaced, sea water pouring off her broad deck in white streams. Her tall narrow conning tower stands toward the rear, one small amber lamp lit on top of it. Above, pale green curtains of aurora ripple across a deep navy sky full of stars, their light shining on the wet black hull and the water. Painterly but clean, flat shapes with dark outlines, deep navy and black with soft green and amber light, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no flags, no watermark.",
+  "negative_prompt": "",
+  "seed": 1,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-36-submarine-heroes.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 8.1
+}
