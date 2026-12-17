@@ -772,6 +772,7 @@
     "2680": [{"key": "framework.power-line", "variant": "planned", "detail": "*ELF aerial wire*"}],
     "2681": [{"key": "framework.heated-shared", "variant": "PhobosLiquid_Asphalt"}],
     "2693": [{"key": "framework.heated-spare", "variant": "spare-only", "detail": "PhobosChemistry_HeatedPipe*", "expect": {"spareWatts": "> 0", "gridWatts": "= 0"}}],
+    "2713": [{"key": "framework.pipe-old-taken-up", "variant": "Liquid"}, {"key": "framework.pipe-old-taken-up", "variant": "Gas"}],
     "2712": {"parts": {"fills from the pipe": [{"key": "framework.pipe-vehicle", "variant": "in", "detail": "PhobosLiquid_Chemfuel"}], "empties into it": [{"key": "framework.pipe-vehicle", "variant": "out", "detail": "PhobosLiquid_Chemfuel"}]}},
     "2691": [{"key": "framework.pipe-any-edge", "variant": "PhobosPlant_FuelTank*"}, {"key": "framework.pipe-any-edge", "variant": "PhobosChemistry_GasHolder*"}],
     "2692": {"parts": {

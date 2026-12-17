@@ -86,6 +86,13 @@ public static class UndersideRule
     /// </summary>
     public static bool VehicleMeetsPipe(bool parked, bool tankTakesGood) => parked && tankTakesGood;
 
+    /// <summary>
+    /// Whether, once, at the first load of a save from before Framework 0.775.0, a player's piece beneath a host is taken up (the owner's card pu-old-pipes of 18
+    /// Dec 2026: "Take them up once, at the next load: Only for buildings though, not for vehicles of any kind"). The same as the rule a new host follows as it is
+    /// built, applied to what an older save left, and never again after.
+    /// </summary>
+    public static bool TakesUpOldPiece(UndersideHost host, bool hostOwnsNetwork, bool alreadyDone) => !alreadyDone && TakesUpPlayersPiece(host, hostOwnsNetwork);
+
     // ---- When a vehicle's pieces lie beneath it (moved here from UnderlayRule, Framework 0.776.0) ----
 
     /// <summary>

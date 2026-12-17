@@ -124,4 +124,14 @@ public class UndersideRuleTests
         Assert.False(UndersideRule.VehicleMeetsPipe(parked: true, tankTakesGood: false));
         Assert.False(UndersideRule.VehicleMeetsPipe(parked: false, tankTakesGood: true));
     }
+
+    // The owner's card pu-old-pipes: "Take them up once, at the next load: Only for buildings though, not for vehicles of any kind".
+    [Fact]
+    public void OldPipesAreTakenUpOnceAndOnlyUnderBuildings()
+    {
+        Assert.True(UndersideRule.TakesUpOldPiece(UndersideHost.Building, hostOwnsNetwork: true, alreadyDone: false));
+        Assert.False(UndersideRule.TakesUpOldPiece(UndersideHost.Building, hostOwnsNetwork: true, alreadyDone: true));
+        Assert.False(UndersideRule.TakesUpOldPiece(UndersideHost.Vehicle, hostOwnsNetwork: true, alreadyDone: false));
+        Assert.False(UndersideRule.TakesUpOldPiece(UndersideHost.Building, hostOwnsNetwork: false, alreadyDone: false));
+    }
 }

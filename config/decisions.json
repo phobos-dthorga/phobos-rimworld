@@ -2,27 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "pu-old-pipes",
-      "question": "Pipes left under machines in saves from before: take them up once, or leave them?",
-      "context": "From now on a works machine takes up the pipe it is built over. In your save, the cryogenic air plant at 227, 198 still has the liquid line you laid under it, from before. It is hidden by the plant and joins nothing now, so the plant works as it should, joined to the pipes at its sides. The pieces just sit there.",
-      "options": [
-        {
-          "id": "leave",
-          "label": "Leave them",
-          "detail": "Nothing of yours is removed. They stay hidden and joined to nothing, and go when the machine is taken down and the pipe deconstructed"
-        },
-        {
-          "id": "take-up-once",
-          "label": "Take them up once, at the next load",
-          "detail": "Each such pipe goes with its steel left beside the machine, and one message says how many and where, so nothing happens silently"
-        }
-      ],
-      "lean": "leave",
-      "why": "They do no harm now, and the rule is never to remove the player's things to enforce a new rule unless there is a reason. Taking them up would only tidy the ground.",
-      "from": "docs/development/pipe-undersides.md",
-      "asked": "2026-12-18"
-    },
-    {
       "id": "perf-vehicle-weighing",
       "question": "Loading vehicles costs about 6% of the game's time while it happens. Should we fix it ourselves, or report it?",
       "context": "While people load a vehicle, Vehicle Framework keeps asking whether the vehicle is too heavy, and weighs all its cargo again each time. In your recording of 18 December that took about 1.3 ms of each 23 ms tick. It only costs this while a vehicle is being loaded. The mod's author is active: it was updated on 18 November, for 1.7.",

@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.777.1] - 2026-12-18 - Draft
+
+On the owner's card pu-old-pipes of 18 Dec 2026 ("Take them up once, at the next load: Only for buildings though, not for vehicles of any
+kind"). No setting is new or changed.
+
+### Fixed
+
+- **Pipes an older save left under works machines are taken up once**, at the first moment the save plays, as a machine built today
+  takes up the pipe it stands on: what each gives back lies beside its machine, and one message says how many and under how many
+  machines. Only pipes of a kind the machine uses go; nothing under a vehicle is touched.
+
+### Save compatibility
+
+- Done once for each map and kind of pipe, and remembered in the save, so it never happens again.
+
 ## [0.777.0] - 2026-12-18 - Draft
 
 On the owner's card pu-vehicles-our-pipes of 18 Dec 2026 ("Yes, for vehicles with a tank that can hold the good"): a parked vehicle's tank

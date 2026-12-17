@@ -10,18 +10,20 @@ namespace Phobos.Framework.Plants;
 /// <summary>
 /// A map's pipes of one kind (Framework 0.425.0 for gas, docs/development/chemistry.md, CH2; liquid since 0.743.0, docs/development/tank-farm.md, TF3). Which pieces
 /// are joined is worked out again only when one is built or goes, or a machine with ports does; every 250 ticks each run shares what its ports' stores hold
-/// (<see cref="PipeRunRule"/>). Nothing is saved: pipes hold nothing, and a run's good is its ports'. The gas pipes and the liquid pipes are two of these, and never
+/// (<see cref="PipeRunRule"/>). Nothing of the network is saved: pipes hold nothing, and a run's good is its ports'; only whether an older save's pipes under
+/// machines were taken up (Framework 0.777.1) is. The gas pipes and the liquid pipes are two of these, and never
 /// join, so a pipe of one may cross a pipe of the other.
 /// </summary>
 public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
 {
-    readonly Dictionary<PipeCell, Building_PhobosGasPipe> laid = new();
-    readonly List<CompPhobosPlant> machines = new();
-    readonly List<(CompPhobosPlant machine, PlantPort port)> ports = new();
-    readonly List<PipePort> places = new();
-    readonly List<(ProcessVessel store, PortRole role)> sharing = new();
-    readonly List<IReadOnlyCollection<string>?> sharingOnly = new();
-    readonly List<double> sharingFloors = new();
+    // The network is derived, worked out again after a load at the first look ([Unsaved] below); only oldPipesTakenUp is saved.
+    [Unsaved] readonly Dictionary<PipeCell, Building_PhobosGasPipe> laid = new();
+    [Unsaved] readonly List<CompPhobosPlant> machines = new();
+    [Unsaved] readonly List<(CompPhobosPlant machine, PlantPort port)> ports = new();
+    [Unsaved] readonly List<PipePort> places = new();
+    [Unsaved] readonly List<(ProcessVessel store, PortRole role)> sharing = new();
+    [Unsaved] readonly List<IReadOnlyCollection<string>?> sharingOnly = new();
+    [Unsaved] readonly List<double> sharingFloors = new();
     /// <summary>Who each sharing store is, and what it held before the share, kilograms, where arrivals are told (<see cref="TellsArrivals"/>). Derived, never saved.</summary>
     readonly List<(CompPhobosPlant machine, string vessel)> sharingWho = new();
     readonly List<double> sharingBefore = new();
@@ -147,6 +149,8 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
 
     public override void MapComponentUpdate()
     {
+        // Once a save is playing, never while it loads (UndersideRule, rule 5): the pipes an older save left under machines.
+        if (!oldPipesTakenUp && machines.Count > 0 && Current.ProgramState == ProgramState.Playing) TakeUpOldPipes();
         if (dirty) Build();
         if (machines.Count > 0 && map == Find.CurrentMap) DrawSelectedUndersides();
     }
@@ -307,12 +311,12 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         }
     }
 
-    readonly List<PlantPort> portScratch = new();
-    readonly HashSet<CompPhobosPlant> machineScratch = new();
-    readonly List<CompPhobosPlant> severalScratch = new();
-    readonly List<string> goodScratch = new();
-    readonly List<bool> givesScratch = new();
-    readonly HashSet<(CompPhobosPlant, string, CompPhobosPlant, string)> touchingSeen = new();
+    [Unsaved] readonly List<PlantPort> portScratch = new();
+    [Unsaved] readonly HashSet<CompPhobosPlant> machineScratch = new();
+    [Unsaved] readonly List<CompPhobosPlant> severalScratch = new();
+    [Unsaved] readonly List<string> goodScratch = new();
+    [Unsaved] readonly List<bool> givesScratch = new();
+    [Unsaved] readonly HashSet<(CompPhobosPlant, string, CompPhobosPlant, string)> touchingSeen = new();
 
     /// <summary>The places around a building's cells where it meets a pipe.</summary>
     static IEnumerable<(PipeCell at, PipeCell faces)> EdgesOf(CellRect rect) => PipeNetRule.Edges(rect.minX, rect.minZ, rect.maxX, rect.maxZ);
@@ -772,6 +776,71 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         // Seen in play (Framework 0.777.0): a parked vehicle's tank emptied into our pipe, once for each good.
         if (Seen.Wants("framework.pipe-vehicle", vehicle, "out")) Seen.Note("framework.pipe-vehicle", vehicle, good.defName, "out");
         return given;
+    }
+
+    // ---- Pipes an older save left under machines (Framework 0.778.0; the owner's card pu-old-pipes) ----
+
+    /// <summary>
+    /// Whether this map's pipes of this kind have had their one look for pipes a save from before Framework 0.775.0 left under machines. Saved, so it is done
+    /// once and never again; missing from an older save, so such a save looks once.
+    /// </summary>
+    bool oldPipesTakenUp;
+    const string OldPipesKey = "PhobosOldPipesTakenUp";
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Values.Look(ref oldPipesTakenUp, OldPipesKey, false);
+    }
+
+    /// <summary>
+    /// Once, at the first look after a load (never while the map loads): takes up every pipe and valve of this kind a save from before machines took up what
+    /// they stand on left under a machine that owns this kind of pipe, as the machine would have taken it as it was built (the owner's card pu-old-pipes of
+    /// 18 Dec 2026: "Take them up once, at the next load: Only for buildings though, not for vehicles of any kind"). What taking each apart gives back is left
+    /// beside its machine, and one message says how many and where, so nothing happens silently. Pipes under a vehicle are never touched.
+    /// </summary>
+    void TakeUpOldPipes()
+    {
+        bool done = oldPipesTakenUp;
+        oldPipesTakenUp = true;
+        int count = 0;
+        var where = new List<Thing>();
+        var here = new List<Thing>();
+        foreach (CompPhobosPlant machine in machines.ToList())
+        {
+            if (!machine.parent.Spawned || !UndersideRule.TakesUpOldPiece(UndersideHost.Building, PipeUndersides.Owns(machine.parent.def, Kind), done)) continue;
+            int before = count;
+            foreach (IntVec3 cell in machine.parent.OccupiedRect())
+            {
+                if (!cell.InBounds(map)) continue;
+                here.Clear();
+                here.AddRange(cell.GetThingList(map));
+                foreach (Thing thing in here)
+                {
+                    if (thing is not Building_PhobosGasPipe { Spawned: true } pipe || pipe.Kind != Kind) continue;
+                    // The game's own refund for taking it apart, left beside the machine rather than under it.
+                    GenLeaving.DoLeavingsFor(pipe, map, DestroyMode.Deconstruct, CellRect.SingleCell(Beside(machine.parent)));
+                    pipe.Destroy(DestroyMode.Vanish);
+                    count++;
+                }
+            }
+            if (count > before) where.Add(machine.parent);
+        }
+        if (count == 0) return;
+        // Seen in play (Framework 0.778.0): an older save's pipes under machines taken up, once for each kind of pipe.
+        if (Seen.Wants("framework.pipe-old-taken-up", where[0], Kind.ToString())) Seen.Note("framework.pipe-old-taken-up", where[0], count + " pieces", Kind.ToString());
+        Messages.Message("PhobosPipe_OldPipesTakenUp".Translate(count.Named("COUNT"), where.Count.Named("MACHINES")), new LookTargets(where), MessageTypeDefOf.NeutralEvent, false);
+    }
+
+    /// <summary>Where a machine's refund goes: the cell its people stand on to work it, or the first open cell at its side.</summary>
+    IntVec3 Beside(Thing machine)
+    {
+        if (machine.def.hasInteractionCell && machine.InteractionCell.InBounds(map) && machine.InteractionCell.Standable(map)) return machine.InteractionCell;
+        foreach (IntVec3 cell in GenAdj.CellsAdjacentCardinal(machine))
+        {
+            if (cell.InBounds(map) && cell.Standable(map)) return cell;
+        }
+        return machine.Position;
     }
 
     // ---- What is shown while pipes or machines are placed ----

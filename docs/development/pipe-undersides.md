@@ -3,8 +3,8 @@
 **Status (18 Dec 2026):** slices 1, 2 and 3 are built (D'thorga Framework 0.775.0 to 0.777.0, D'thorga Vehicles 0.165.0, D'thorga
 Chemistry 0.22.0 and 0.23.0). A works machine takes up the pipe it stands on, its footprint counts as its own pipe, and pieces of one kind
 replace each other; the rules for both hosts live in `UndersideRule`, with tests and four code guards (card `pu-one-rule`); a parked
-tanker set to chemfuel fills from and empties into our chemfuel pipe (card `pu-vehicles-our-pipes`). The old pipes (card `pu-old-pipes`)
-are answered and come next; slice 4 is not built.
+tanker set to chemfuel fills from and empties into our chemfuel pipe (card `pu-vehicles-our-pipes`); an older save's pipes under
+machines are taken up once (card `pu-old-pipes`, Framework 0.777.1). Slice 4 is not built.
 
 From the owner's report and proposal of 18 Dec 2026: "Building atop of pipes with a manufactory does not displace said pipes nor join
 to them", "we should perhaps be taking inspiration from our vehicle code", and "I therefore propose a unified code model for both
@@ -19,8 +19,10 @@ want to go through it all over again."
 - **Our own pipes and other mods' pipes work differently underneath.** Other mods' networks (Dubs Bad Hygiene, Vanilla Expanded,
   Rimefeller, the game's power) only know pieces, so we lay real hidden pieces for them (`PipeUnderlay`). Our own gas, liquid and
   heated pipes treat a footprint as joined, with no pieces (`MapComponent_PhobosPipes`). Both follow the same rules below.
-- **Old saves keep their pipes.** A pipe left under a machine from before 0.775.0 stays there, hidden, and no longer joins anything.
-  Card `pu-old-pipes` asks whether to take those up once.
+- **Old saves' pipes under machines are taken up once** (Framework 0.777.1; the owner's card `pu-old-pipes`, "Take them up once, at
+  the next load: Only for buildings though, not for vehicles of any kind"). At the first moment a save plays, each map's pipes of each kind
+  under a machine that uses that kind go, as a machine built today takes them; what each gives back is left beside its machine, one message
+  says how many, and the save remembers it is done. Pipes under vehicles are never touched.
 
 ## What the owner's save showed (seen, not guessed)
 
@@ -107,6 +109,9 @@ Where the two differ, and why:
    both pipe place workers and the refund patch; `UnderlayRule` only forwards to it now. Four code guards (`underside-` in
    `config/code-guards.json`) refuse a second copy of the wipe patch, the refund, the valve choice and the piece-beneath check. Rule 5 has
    no function: it is kept by building each network lazily, and slice 4 is its one known fault.
+- **Built, 0.777.1: the old pipes** (card `pu-old-pipes`). `MapComponent_PhobosPipes.TakeUpOldPipes`, asked through
+  `UndersideRule.TakesUpOldPiece`, with the game's own refund for taking a piece apart (`GenLeaving.DoLeavingsFor`) placed beside the machine.
+  Only always-open ports count (`PipeUndersides.Owns`), as for a machine built today. Saved per map and kind as `PhobosOldPipesTakenUp`.
 4. **The load-time drawing fault**: at the owner's load of 18 Dec 2026 the pipes' network was first built while the map was being drawn,
    and a pipe changing colour then asked the map to redraw too early ("Exception printing PhobosChemistry_LiquidPipe ... at
    MapDrawer.MapMeshDirty"). The fix is to leave the colour change to the next frame when the network is built during drawing. One
