@@ -1,0 +1,28 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/VlfStationHall.png",
+  "source": "assets/phobos-radio/generated/vlf-station/vlf-station-1.png",
+  "source_sha256": "707b1f67b06cd0cb56219d774a90942de1244d8eedc3c5dcf2962988df3f3e8e",
+  "target_sha256": "636f70744b0122c47accf66d5eac56c493c4961b92c55f29fffe364e52c7417e",
+  "size": [
+    1024,
+    512
+  ],
+  "white_threshold": 225,
+  "soft_edge": 60,
+  "all_white": true,
+  "silhouette": false,
+  "ai_mask": null,
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-17T18:11:14",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale",
+  "cut_from": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/VlfStation.png",
+  "keeps_rows": [
+    1612,
+    2048
+  ],
+  "canvas_rows": [
+    1536,
+    2048
+  ]
+}

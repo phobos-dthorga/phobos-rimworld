@@ -136,5 +136,27 @@ class ShipsAsTheRequestSaysTests(unittest.TestCase):
             self.assertEqual(shipped.size, (64, 64))
 
 
+    def test_a_picture_drawn_as_two_things_ships_as_its_parts(self):
+        """A VLF station's hall and towers are two buildings (the owner's card vlf-tower-passing, 17 Dec 2026): one pick, two pictures,
+        each keeping its own rows, laid where they were in the whole; the whole is not shipped."""
+        from PIL import Image
+        parts = [{'as': 'mods/X/TankTop.png', 'keep': [0, 40], 'canvas': [0, 48]},
+                 {'as': 'mods/X/TankFoot.png', 'keep': [40, 64], 'canvas': [32, 64]}]
+        target = ship_picks.ship(self.entry(pixels=64, parts=parts), '1', 'assets/x/requests/r.json', self.master)
+        self.assertEqual(target, self.root / 'mods/X/TankTop.png')
+        self.assertFalse((self.root / 'mods/X/Tank.png').exists())
+        self.assertFalse((self.root / 'mods/X/Tank.record.md').exists())
+        with Image.open(self.root / 'mods/X/TankTop.png') as top, Image.open(self.root / 'mods/X/TankFoot.png') as foot:
+            self.assertEqual((top.size, foot.size), ((64, 48), (64, 32)))
+            self.assertEqual(top.getchannel('A').getpixel((32, 44)), 0, 'the top part leaves the foot\'s rows clear')
+            self.assertEqual(foot.getchannel('A').getpixel((32, 4)), 0, 'the foot leaves the top\'s rows clear')
+            self.assertEqual(top.getchannel('A').getpixel((32, 20)), 255)
+            self.assertEqual(foot.getchannel('A').getpixel((32, 12)), 255)
+        record = (self.root / 'mods/X/TankFoot.record.md').read_text(encoding='utf-8')
+        self.assertTrue(record.startswith('# TankFoot\n'))
+        self.assertIn('keeps its rows 40 to 64 on a canvas of its rows 32 to 64', record)
+        self.assertTrue((self.root / 'mods/X/TankFoot.export.json').exists())
+
+
 if __name__ == '__main__':
     unittest.main()

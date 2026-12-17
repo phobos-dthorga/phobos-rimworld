@@ -132,7 +132,43 @@ def ship(entry: dict, pick: str, request: str, master: Path, size: int | None = 
     text = record_text(entry['name'], pick, entry, request, try_record, master, landed, size, note)
     base = target.with_suffix('')
     art_paths.record_path(base.with_name(base.name + '.record.md')).write_text(text, encoding='utf-8')
+    if parts := (entry.get('art_plan') or {}).get('parts'):
+        return split_parts(parts, target, landed, text)
     return target
+
+
+def split_parts(parts: list, target: Path, landed: Path, text: str) -> Path:
+    """Cuts a shipped picture into the parts its request names, for a building the game draws as two things (the VLF stations' hall
+    and towers, 17 Dec 2026): each part keeps the rows `keep` ([top, bottom), shipped pixels) of the whole, clear elsewhere, on the rows
+    `canvas` of it, so the parts laid where they were make the whole again. Each part gets the whole's record, with a line saying which
+    rows it keeps; the whole, its record and its export record are taken away, as nothing draws it. The first part's place is returned."""
+    from PIL import Image
+    with Image.open(landed) as opened:  # closed before the whole is taken away
+        whole = opened.convert('RGBA')
+    export = art_paths.record_path(target.with_suffix('.export.json'))
+    for part in parts:
+        (top, bottom), (c_top, c_bottom) = part['keep'], part['canvas']
+        piece = Image.new('RGBA', (whole.width, c_bottom - c_top), (0, 0, 0, 0))
+        piece.paste(whole.crop((0, top, whole.width, bottom)), (0, top - c_top))
+        place = ROOT / part['as']
+        out = art_paths.landing(place)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        piece.save(out)
+        stem = place.with_suffix('')
+        own = text.replace(f'# {target.stem}\n', f'# {place.stem}\n', 1).replace(f'- `{target.name}`: SHA-256 `{sha(landed)}`',
+                                                                              f'- `{place.name}`: SHA-256 `{sha(out)}`')
+        own += (f'\nCut by `ship_picks.py` from the whole, `{target.relative_to(ROOT).as_posix()}`, which is not shipped: this part keeps '
+                f'its rows {top} to {bottom} on a canvas of its rows {c_top} to {c_bottom}.\n')
+        art_paths.record_path(stem.with_name(stem.name + '.record.md')).write_bytes(own.encode('utf-8'))  # LF on every system, as git keeps it
+        if export.exists():
+            made = json.loads(export.read_text(encoding='utf-8'))
+            made.update(target=part['as'], target_sha256=sha(out), size=list(piece.size), cut_from=made.get('target'), keeps_rows=[top, bottom],
+                        canvas_rows=[c_top, c_bottom])
+            art_paths.record_path(place.with_suffix('.export.json')).write_bytes((json.dumps(made, indent=2) + '\n').encode('utf-8'))
+    base = target.with_suffix('')
+    for gone in (landed, art_paths.record_path(base.with_name(base.name + '.record.md')), export):
+        gone.unlink(missing_ok=True)
+    return ROOT / parts[0]['as']
 
 
 def main(argv=None) -> int:

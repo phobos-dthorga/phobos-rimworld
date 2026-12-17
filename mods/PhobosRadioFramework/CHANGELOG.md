@@ -5,6 +5,26 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.514.0] - 2026-12-17 - Draft
+
+The owner's answer to vlf-tower-passing, 17 Dec 2026: "Split the hall from the towers" (docs/development/submarine-signals.md, "The aerial's
+ground", F8). No setting is new or changed. How the cost is split between the hall and its towers is the agent's, for the owner to revise.
+
+### Changed
+
+- **A VLF station is a hall with its towers behind it**: the VLF station's 2 by 2 hall and the great VLF station's 6 by 8 hall are solid,
+  and colonists walk round them; their towers, the **VLF station towers** (2 by 12) and the **great VLF station arrays** (6 by 12), are
+  buildings of their own just north of the hall, crossed slowly between the masts. Placing a hall shows its towers and lays them out too, so
+  both are built; towers stand only just behind a hall of theirs. A hall is off the air until its towers stand, and while a roof covers them,
+  and its inspect text says which. The cost and work of each station are shared between its hall and its towers, as much as before in all.
+- Each station's picture is the one the owner picked, cut in two where only the aerial's leads cross, so hall and towers each draw their own
+  part of it.
+
+### Save compatibility
+
+- Safe to add to a running save. A VLF station or great VLF station built before 0.512.0 keeps its old size and picture, as an old-pattern
+  station that works as before. The stations of 0.512.0, which no save holds, are replaced by the halls and their towers.
+
 ## [0.513.0] - 2026-12-17 - Draft
 
 Our own nuclear warhead, the fourth the owner asked for (card tb-warhead-next; docs/development/strategic-submarine-tubes.md, TB9d), with

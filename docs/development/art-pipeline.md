@@ -73,6 +73,7 @@ session would make it:
 | `cut` | `sprite` (`export_sprite.py`, with the background AI's masks) or `painted_cutaway` (`painted_cutaway.py`: the flat magenta windows and the white outside made clear, by colour alone; `white_goods` keeps shut-in white, as `cut_sheet.py` reads it) | `sprite` |
 | `all_white` | The tries cut with `--all-white`, every pale pixel cleared, for a lattice or a web of wire that shuts in white the background AI leaves (the first VLF station, 17 Dec 2026). White paint goes too: its insulators lost their white | The ordinary cut |
 | `threshold`, `soft` | The white cut's edge, as `export_sprite.py` takes them, where the default 235 and 30 leave a pale rim on thin lines (the same station's wires: 225 and 60, the edge check's fringe from 11% to 1%) | 235 and 30 |
+| `parts` | A picture the game draws as two buildings, cut in parts after export: each `{"as": PATH, "keep": [TOP, BOTTOM], "canvas": [TOP, BOTTOM]}` keeps those rows of the shipped picture on a canvas of those rows, clear elsewhere, with its own record and export record; the whole is not shipped (the VLF stations' halls and towers, 17 Dec 2026). The Companion's put refuses such a pick, as the shipped part is not the card: a session ships it | One picture |
 
 **Every request that asks for flat magenta names `"cut": "painted_cutaway"` and its `pixels`**: the tank farm's and the gas holder at
 512, the machines' cutaway windows at 1024. `cut_sheet.py` reads the same `cut` for a sheet of parts (`ai`, or else a painted cutaway).

@@ -124,33 +124,38 @@
     </comps>
   </ThingDef>
 
-  <!-- The first station on its towers' whole ground (Radio 0.512.0; docs/development/submarine-signals.md, "The aerial's ground", F8): 2 by 14
-       cells [O: the owner's answers to vlf-aerial-footprint and vlf-footprint-request, 16 and 17 Dec 2026], the hall on the south two rows and the
-       line of six towers on the twelve north of it, drawn by its own paid picture (the owner's pick, 17 Dec 2026). The cross-arms and guy anchors
-       reach three cells either side over open ground, as the wire does overhead. Colonists cross it slowly between the towers [A: decision card
-       vlf-tower-passing], and its key is at the hall's south door. -->
+  <!-- The first station's hall (Radio 0.514.0; docs/development/submarine-signals.md, "The aerial's ground", F8): 2 by 2 cells, solid, its Morse key
+       at its south door, with its towers a building of their own on the 2 by 12 cells just north of it [O: the owner's card vlf-tower-passing, 17 Dec
+       2026: "Split the hall from the towers"; the 2 by 14 of the answers to vlf-aerial-footprint and vlf-footprint-request, 16 and 17 Dec 2026, kept
+       whole]. Placing the hall lays the towers' blueprint behind it (Services/Vlf/VlfTowers.cs). The cost of Radio 0.512.0's one building is split
+       between the two [A: the components in the hall, the steel mostly in the towers]. Its picture is the hall cut from the owner's pick of 17 Dec 2026,
+       drawn on the hall alone. -->
   <ThingDef ParentName="PhobosRadio_VlfStationBase">
-    <defName>PhobosRadio_VlfStationFull</defName>
+    <defName>PhobosRadio_VlfStationHall</defName>
     <label>VLF station</label>
-    <description>An alternator hall at the foot of a line of six tall steel towers that carry a long flat-top of wire, earthed through copper buried beneath. It sends Morse from punched tape on 17.2 kHz, one way, to every VLF receiver of yours in reach: across much of the world, and a few tens of metres into the sea. Nothing can answer it on these waves, so you never learn who heard. It takes a long strip of ground, which people can pick their way across between the towers, and the towers need open sky: a roof over them puts it off the air. It draws a great deal of power.</description>
+    <description>An alternator hall that feeds a line of six tall steel towers behind it, which carry a long flat-top of wire, earthed through copper buried beneath. It sends Morse from punched tape on 17.2 kHz, one way, to every VLF receiver of yours in reach: across much of the world, and a few tens of metres into the sea. Nothing can answer it on these waves, so you never learn who heard. Its towers are built on their own, on a long strip of ground just north of the hall, which people can pick their way across; placing the hall lays them out. It is off the air until they stand, and while a roof covers them. It draws a great deal of power.</description>
     <graphicData>
-      <texPath>Phobos/Radio/Things/VlfStation</texPath>
+      <texPath>Phobos/Radio/Things/VlfStationHall</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(8,16)</drawSize>
+      <drawSize>(8,4)</drawSize>
       <shadowData>
-        <volume>(3,0.6,1.6)</volume>
-        <offset>(0,0,-5.5)</offset>
+        <volume>(1.8,0.6,1.8)</volume>
       </shadowData>
     </graphicData>
-    <size>(2,14)</size>
-    <!-- Towers and wire overhead, not a wall [A: decision card vlf-tower-passing]: slow to cross, low cover, the wind through it. -->
-    <passability>PassThroughOnly</passability>
-    <pathCost>30</pathCost>
-    <fillPercent>0.25</fillPercent>
-    <blockWind>false</blockWind>
-    <!-- The hall's south door, where a colonist keys Morse: the cell south of the footprint (its south row is 6 below its centre cell). -->
+    <size>(2,2)</size>
+    <passability>Impassable</passability>
+    <fillPercent>0.75</fillPercent>
+    <blockWind>true</blockWind>
+    <!-- The hall's south door, where a colonist keys Morse: the cell just south of it. -->
     <hasInteractionCell>true</hasInteractionCell>
-    <interactionCellOffset>(0,0,-7)</interactionCellOffset>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <statBases>
+      <WorkToBuild>10000</WorkToBuild>
+    </statBases>
+    <costList Inherit="False">
+      <Steel>250</Steel>
+      <ComponentIndustrial>12</ComponentIndustrial>
+    </costList>
     <designationCategory>PhobosRadio_Architect</designationCategory>
     <uiOrder>2115</uiOrder>
     <comps>
@@ -165,20 +170,64 @@
         </modes>
         <!-- Radio 0.498.0, the owner's card vl-morse-key: a colonist at the key when one is free, tape otherwise. -->
         <keyed>true</keyed>
-        <!-- The hall stands on the south two rows, as the picture draws it (measured: its roof's ridge to its wall foot, 1.5 rows); the twelve rows north are
-             the towers' ground, which must stay unroofed. -->
-        <hallRows>2</hallRows>
+        <towers>PhobosRadio_VlfStationTowers</towers>
       </li>
     </comps>
   </ThingDef>
 
+  <!-- The first station's towers (Radio 0.514.0): six lattice towers in a line under the wire, 2 by 12 cells, standing only just north of a hall of theirs
+       (PlaceWorker_VlfTowers). Towers and wire overhead, not a wall [A: the lean of card vlf-tower-passing, kept for the towers]: slow to cross, low
+       cover, the wind through it. The cross-arms and guy anchors reach three cells either side over open ground, as the wire does overhead. Its picture
+       is the towers cut from the owner's pick, drawn half a cell north of the towers' centre, where they stood in the whole. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosRadio_VlfStationTowers</defName>
+    <label>VLF station towers</label>
+    <description>A line of six tall steel lattice towers, each with a wide cross-arm, carrying a VLF station's long flat-top of wire. They stand only just north of a VLF station's hall, as wide as it, which feeds them; the station is off the air without them, and while a roof covers them. People can pick their way between them, slowly.</description>
+    <thingClass>Building</thingClass>
+    <altitudeLayer>Building</altitudeLayer>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/VlfStationTowers</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(8,13)</drawSize>
+      <drawOffset>(0,0,0.5)</drawOffset>
+    </graphicData>
+    <size>(2,12)</size>
+    <rotatable>false</rotatable>
+    <canOverlapZones>false</canOverlapZones>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <blockWind>false</blockWind>
+    <placeWorkers>
+      <li>Phobos.Radio.UI.PlaceWorker_VlfTowers</li>
+    </placeWorkers>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <WorkToBuild>12000</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <costList>
+      <Steel>350</Steel>
+    </costList>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <researchPrerequisites>
+      <li>PhobosRadio_VlfRadio</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <uiOrder>2115.5</uiOrder>
+  </ThingDef>
+
   <!-- The first station as built before Radio 0.512.0, kept for saves that hold one (F8's plan, step 2): its 2 by 2 hut with the open aerial field
-       behind it, 2 by 12, checked as before, and the coast station's picture as its stand-in. It has left the build menu: a station built now takes
-       the towers' whole ground. Its defName stays, so a save keeps every one where it stood. -->
+       behind it, 2 by 12, checked as before, and the coast station's picture as its stand-in. It has left the build menu: a station built now is a hall
+       with towers of its own (Radio 0.514.0). Its defName stays, so a save keeps every one where it stood. -->
   <ThingDef ParentName="PhobosRadio_VlfStationBase">
     <defName>PhobosRadio_VlfStation</defName>
     <label>VLF station (old pattern)</label>
-    <description>An alternator hall at the foot of a line of tall steel towers that carry a long flat-top of wire, earthed through copper buried beneath, of an older pattern whose towers stand on open ground behind the hall. It sends Morse from punched tape on 17.2 kHz, one way, to every VLF receiver of yours in reach: across much of the world, and a few tens of metres into the sea. Nothing can answer it on these waves, so you never learn who heard. The ground behind it must be kept clear and unroofed. No more are built to this pattern: a new VLF station takes its towers' whole ground. It draws a great deal of power.</description>
+    <description>An alternator hall at the foot of a line of tall steel towers that carry a long flat-top of wire, earthed through copper buried beneath, of an older pattern whose towers stand on open ground behind the hall. It sends Morse from punched tape on 17.2 kHz, one way, to every VLF receiver of yours in reach: across much of the world, and a few tens of metres into the sea. Nothing can answer it on these waves, so you never learn who heard. The ground behind it must be kept clear and unroofed. No more are built to this pattern: a new VLF station's towers are built on their own, behind its hall. It draws a great deal of power.</description>
     <graphicData>
       <texPath>Phobos/Radio/Things/CoastStation</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -277,31 +326,34 @@
     </comps>
   </ThingDef>
 
-  <!-- The great station on its towers' whole ground (Radio 0.512.0; F8): 6 by 20 cells [O: the owner's answers to vlf-aerial-footprint and
-       vlf-footprint-request, 16 and 17 Dec 2026], drawn by its own paid picture (the owner's pick, 17 Dec 2026): the hall on the south eight rows
-       and two arrays, each a centre mast in a hexagon of six, on the twelve north of it. The picture is lifted 0.65 cell so the hall's foot stands on
-       the footprint's south edge [A: measured, the hall drew 0.7 cell past it]; the hexagons' outer masts and the copper ground wires reach a cell or
-       so either side over open ground. Colonists cross it slowly between the masts [A: decision card vlf-tower-passing]. -->
+  <!-- The great station's hall (Radio 0.514.0; F8): 6 by 8 cells, solid, with its two arrays a building of their own on the 6 by 12 cells just north of it
+       [O: the owner's card vlf-tower-passing, 17 Dec 2026; the 6 by 20 of vlf-aerial-footprint and vlf-footprint-request kept whole]. Placing the hall
+       lays the arrays' blueprint behind it. The cost of Radio 0.512.0's one building is split between the two [A]. Its picture is the hall cut from the
+       owner's pick of 17 Dec 2026, lifted 0.65 cell so the hall's foot stands on its south edge [A: measured in Radio 0.512.0]. -->
   <ThingDef ParentName="PhobosRadio_VlfGreatStationBase">
-    <defName>PhobosRadio_VlfGreatStationFull</defName>
+    <defName>PhobosRadio_VlfGreatStationHall</defName>
     <label>great VLF station</label>
-    <description>Two rings of tall steel masts, each round a taller one, a web of wire slung between them and a field of copper buried beneath, with a transmitter hall run by a computer. It sends fast keyed data on 19.8 kHz, one way, to every VLF receiver of yours in reach, which on most worlds is all of it, and deeper into the sea than the first stations. In freezing rain or wet snow its two arrays ice up and are heated clear one at a time, sending at half power on the other meanwhile, and the heating draws more power than sending does. It can keep sending filler with nothing to say, so nobody listening can count its traffic, or stand by between messages to save power. It takes a wide strip of ground, which people can pick their way across between the masts, and the masts need open sky: a roof over them puts it off the air.</description>
+    <description>A transmitter hall run by a computer, feeding two rings of tall steel masts behind it, each round a taller one, with a web of wire slung between them and a field of copper buried beneath. It sends fast keyed data on 19.8 kHz, one way, to every VLF receiver of yours in reach, which on most worlds is all of it, and deeper into the sea than the first stations. In freezing rain or wet snow its two arrays ice up and are heated clear one at a time, sending at half power on the other meanwhile, and the heating draws more power than sending does. It can keep sending filler with nothing to say, so nobody listening can count its traffic, or stand by between messages to save power. Its arrays are built on their own, on a wide strip of ground just north of the hall, which people can pick their way across; placing the hall lays them out. It is off the air until they stand, and while a roof covers them.</description>
     <graphicData>
-      <texPath>Phobos/Radio/Things/VlfGreatStation</texPath>
+      <texPath>Phobos/Radio/Things/VlfGreatStationHall</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(12,24)</drawSize>
+      <drawSize>(12,12)</drawSize>
       <drawOffset>(0,0,0.65)</drawOffset>
       <shadowData>
-        <volume>(2.2,0.8,7.6)</volume>
-        <offset>(0,0,-6.2)</offset>
+        <volume>(5.6,0.8,7.6)</volume>
       </shadowData>
     </graphicData>
-    <size>(6,20)</size>
-    <!-- Masts and wire overhead, not a wall [A: decision card vlf-tower-passing]: slow to cross, low cover, the wind through it. -->
-    <passability>PassThroughOnly</passability>
-    <pathCost>30</pathCost>
-    <fillPercent>0.25</fillPercent>
-    <blockWind>false</blockWind>
+    <size>(6,8)</size>
+    <passability>Impassable</passability>
+    <fillPercent>0.75</fillPercent>
+    <blockWind>true</blockWind>
+    <statBases>
+      <WorkToBuild>40000</WorkToBuild>
+    </statBases>
+    <costList Inherit="False">
+      <Steel>1000</Steel>
+      <ComponentIndustrial>40</ComponentIndustrial>
+    </costList>
     <designationCategory>PhobosRadio_Architect</designationCategory>
     <uiOrder>2116</uiOrder>
     <comps>
@@ -316,11 +368,55 @@
         </modes>
         <arrays>2</arrays>
         <deIceWatts>32000</deIceWatts>
-        <!-- The hall stands on the south eight rows, as the lifted picture draws it (measured: 7.6 rows); the twelve rows north are the arrays' ground,
-             which must stay unroofed. -->
-        <hallRows>8</hallRows>
+        <towers>PhobosRadio_VlfGreatStationTowers</towers>
       </li>
     </comps>
+  </ThingDef>
+
+  <!-- The great station's arrays (Radio 0.514.0): two, each a centre mast in a hexagon of six, 6 by 12 cells, standing only just north of a hall of theirs.
+       Masts and wire overhead, not a wall [A: the lean of card vlf-tower-passing, kept for the masts]. The hexagons' outer masts and the copper ground wires
+       reach a cell or so either side over open ground. Its picture is the arrays cut from the owner's pick, drawn 1.15 cells north of their centre,
+       where they stood in the whole. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosRadio_VlfGreatStationTowers</defName>
+    <label>great VLF station arrays</label>
+    <description>Two rings of tall steel masts, each round a taller one, with a web of wire slung between them and copper buried beneath: a great VLF station's arrays. They stand only just north of a great VLF station's hall, as wide as it, which feeds them; the station is off the air without them, and while a roof covers them. People can pick their way between the masts, slowly.</description>
+    <thingClass>Building</thingClass>
+    <altitudeLayer>Building</altitudeLayer>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/VlfGreatStationTowers</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(12,15)</drawSize>
+      <drawOffset>(0,0,1.15)</drawOffset>
+    </graphicData>
+    <size>(6,12)</size>
+    <rotatable>false</rotatable>
+    <canOverlapZones>false</canOverlapZones>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <blockWind>false</blockWind>
+    <placeWorkers>
+      <li>Phobos.Radio.UI.PlaceWorker_VlfTowers</li>
+    </placeWorkers>
+    <statBases>
+      <MaxHitPoints>1500</MaxHitPoints>
+      <WorkToBuild>50000</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <costList>
+      <Steel>1400</Steel>
+    </costList>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <researchPrerequisites>
+      <li>PhobosRadio_VlfGreat</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <uiOrder>2116.5</uiOrder>
   </ThingDef>
 
   <!-- The great station as built before Radio 0.512.0, kept for saves that hold one (F8's plan, step 2): its 4 by 4 hall with the open aerial field

@@ -10,7 +10,8 @@ boat**; VL11's ties come with each numbers-station row; VL13 is dropped. It is P
 (SB43 to SB46, and SB73), written as rows VL1 to VL20. The owner answered its eight cards on 16 Dec 2026 ([the cards](#the-cards)): two
 stations, the great one at 30,000 W, the wire to 60 m, the bell to about 300 m, the ELF line powered by a hut or by fuel, code groups and
 slow letters, fill traffic as the player's choice, and a navigation chain. **The towers' real footprint** (the owner's card of 16 Dec 2026) **is built**, with the stations' paid pictures (Signals and Society
-0.512.0): [the aerial's ground](#the-aerials-ground-a-real-footprint-f8).
+0.512.0), and each station is a hall with its towers as a building of their own since 0.514.0 (the owner's card vlf-tower-passing):
+[the aerial's ground](#the-aerials-ground-a-real-footprint-f8).
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in our code or the
 game's today, **[S]** a source says so ([sources](#sources)), **[I]** the agent's inference from physics or from a source. A figure marked
@@ -373,7 +374,7 @@ day. VL14 to VL16, with what is not built named at the end.
 ## The aerial's ground: a real footprint (F8)
 
 **The owner's answer** (card `vlf-aerial-footprint`, 16 Dec 2026): **"Make the towers a real footprint"**, once their paid picture lands
-[O]. **Built in Signals and Society 0.512.0**, with the owner's picks of the paid pictures (17 Dec 2026): [as built](#the-real-footprint-as-built-radio-05120),
+[O]. **Built in Signals and Society 0.512.0**, with the owner's picks of the paid pictures (17 Dec 2026), and split into a hall and its towers in 0.514.0 ([the split](#the-hall-and-its-towers-split-radio-05140)): [as built](#the-real-footprint-as-built-radio-05120),
 below. Until then both stations drew the coast station's picture as a stand-in; a footprint must match where the picture puts the towers,
 so it waited for the picture.
 
@@ -431,13 +432,42 @@ The plan above, steps 2 to 5, with these choices [A unless marked; for the owner
   hall drew 0.7 cell past it. The first station's picture sits as requested. Both draw over open ground beside their footprint: the
   first station's cross-arms, guy anchors, hall and helix hut, and the great one's outer masts and copper ground wires.
 - **Step 4, passing**: `PassThroughOnly`, path cost 30, a quarter cover, wind through it: colonists pick their way between the towers.
-  The hall's rows are crossed the same way, as one building has one passability. Card `vlf-tower-passing` asks the owner.
+  The hall's rows are crossed the same way, as one building has one passability. Card `vlf-tower-passing` asked the owner, who chose to split
+  the hall from the towers (0.514.0, below).
 - **The Morse key is at the hall's south door**: the first station has an interaction cell just south of its footprint, and the key's
   call and walk both go there (`VlfKey.KeyEnd`); an old station is touched anywhere, as before.
 - **The first station's picture is cut with `--all-white` at threshold 225 and soft 60** (the request's `art_plan`): the ordinary cut left
   the background's white inside the tower lattices and along the wires, and the default edge a pale rim on the wires. Its white
   ceramic insulators lose their white with it. The great station's ordinary cut was clean.
 - **Tests**: rows 2684 to 2688 in the [test pass](in-game-test-pass.md); 2619 now covers the old pattern's field.
+
+### The hall and its towers, split (Radio 0.514.0)
+
+The owner's answer to card `vlf-tower-passing`, 17 Dec 2026: **"Split the hall from the towers: No save has made use of v0.512.0 yet."** So
+0.512.0's two Defs were replaced with no save conversion. The choices are the agent's [A], for the owner to revise:
+
+- **Four Defs in place of two**: `PhobosRadio_VlfStationHall` (2 by 2) with `PhobosRadio_VlfStationTowers` (2 by 12), and
+  `PhobosRadio_VlfGreatStationHall` (6 by 8) with `PhobosRadio_VlfGreatStationTowers` (6 by 12), the "great VLF station arrays". The
+  halls keep the station comp, the power and the Morse key (its door now the cell just south of the 2 by 2 hall); the towers carry no comp.
+  The hall's comp names its towers (`CompProperties_VlfStation.towers`, in place of 0.512.0's `hallRows`), and `TowersRect` puts them just
+  north of the hall, centred across it, as the old field was.
+- **The hall is solid, the towers are crossed**: a hall is `Impassable`, three-quarters cover and blocks the wind; the towers keep
+  0.512.0's `PassThroughOnly`, path cost 30, a quarter cover and the wind through them.
+- **One placing, two buildings**: placing a hall shows its towers as a ghost and lays their blueprint (`VlfTowers.LayFor`, called from the
+  hall's place worker after placing; in god mode it builds them, as the game does the hall). Where their ground is not free, the hall is laid
+  alone, a message gives the game's reason, and the towers are built from the Architect menu later. Towers stand only just north of a hall
+  of theirs, built or laid out, and as wide as it, and never under a roof (`PlaceWorker_VlfTowers`, `VlfTowers.MayStand`).
+- **Off the air without its towers**: at its look every 250 ticks, the hall finds towers of its Def standing on exactly that ground (the
+  things in one cell), then counts the roofed cells under them (24 and 72). Missing, it is off the air and its inspect text says its towers
+  are not built behind it. Destroyed towers leave the hall standing; a deconstructed hall leaves its towers, which the player may take down.
+- **The cost is shared** [A]: the first station's hall 250 steel, 12 components and 10,000 work, its towers 350 steel and 12,000 work; the
+  great hall 1,000 steel, 40 components and 40,000 work, its arrays 1,400 steel and 50,000 work. The totals are 0.512.0's. Hit points: the
+  halls keep theirs (700 and 2,000); the towers have 500 and 1,500, and do not burn.
+- **The pictures are cut from the one pick** (`ship_picks.py`, the request's `art_plan.parts`): the first station at shipped row 1612 and
+  the great one at 1262, where only the aerial's leads cross. Each part keeps its own rows on a canvas the size of the part, clear elsewhere,
+  and draws where it stood in the whole: the first hall at (8, 4) with no offset, its towers at (8, 13) half a cell north; the great hall at
+  (12, 12) 0.65 cell north, as before, its arrays at (12, 15) 1.15 cells north. The whole is no longer shipped.
+- **Tests**: rows 2684 to 2687 rewritten for the split, and row 2689 for towers missing and towers with no hall.
 
 ## The four questions, for the whole record
 

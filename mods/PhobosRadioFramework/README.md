@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.513.0, built 17 December 2026 for House D'thorga.
+Version 0.514.0, built 17 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -144,8 +144,8 @@ figures in their chapters.
 | Yagi beam | Architect → D'thorga → Radio, 220 steel + 5 components, after HF radio | 1 × 1, an 18 m lattice tower; 20, 17, 15, 12 and 10 m; about 7 dBi where it points, 3 dB down at 33° off, 20 dB down behind; its rotator turns it to the latest or weakest far call, or sweeps |
 | Long wire | Architect → D'thorga → Radio, 30 steel + 3 components, after HF radio | 15 × 1, an automatic tuner on a post to a 10 m pole, every HF band at −3 dBi; its own tuner matches it, for 0.5 dB |
 | Heavy linear amplifier | Architect → D'thorga → Radio, 80 steel + 4 components + 1 advanced component | The same, up to 400 W; 40 W on standby, four times the draw and heat while sending |
-| VLF station | Architect → D'thorga → Radio, 600 steel + 12 components, after VLF radio | 2 × 14, hall at the south end and six towers in a line; people cross it slowly, and a roof over the towers puts it off the air. 6,000 W. Morse and teleprinter text on 17.2 kHz, one way, across much of the world and a few tens of metres into the sea; Send by VLF puts a broadcast or a letter on its timetable, sent three times, eight hours apart. Nothing answers. One built before 0.512.0 stays at 2 × 2 as an old-pattern station, working as before with open ground kept behind it |
-| Great VLF station | Architect → D'thorga → Radio, 2,400 steel + 40 components, after great VLF station (needs computers) | 6 × 20, hall at the south end and two hexagons of masts; crossed slowly, and off the air under a roof over the masts. 30,000 W, and 32,000 W more while it heats an iced array. Fast keyed data on 19.8 kHz, heard across the whole of most worlds; two arrays, so one iced still leaves half power. Send filler (on at first) keeps it at full power; off, it stands by at a tenth between messages. One built before 0.512.0 stays at 4 × 4 as an old-pattern station |
+| VLF station | Architect → D'thorga → Radio, 250 steel + 12 components for the hall and 350 steel for its towers, after VLF radio | A solid 2 × 2 hall, and the VLF station towers on the 2 × 12 just north of it, six in a line, laid out with the hall and crossed slowly; off the air until the towers stand, and under a roof over them. 6,000 W. Morse and teleprinter text on 17.2 kHz, one way, across much of the world and a few tens of metres into the sea; Send by VLF puts a broadcast or a letter on its timetable, sent three times, eight hours apart. Nothing answers. One built before 0.512.0 stays at 2 × 2 as an old-pattern station, working as before with open ground kept behind it |
+| Great VLF station | Architect → D'thorga → Radio, 1,000 steel + 40 components for the hall and 1,400 steel for its arrays, after great VLF station (needs computers) | A solid 6 × 8 hall, and the great VLF station arrays on the 6 × 12 just north of it, two hexagons of masts, laid out with the hall and crossed slowly; off the air until they stand, and under a roof over them. 30,000 W, and 32,000 W more while it heats an iced array. Fast keyed data on 19.8 kHz, heard across the whole of most worlds; two arrays, so one iced still leaves half power. Send filler (on at first) keeps it at full power; off, it stands by at a tenth between messages. One built before 0.512.0 stays at 4 × 4 as an old-pattern station |
 | VLF receiver | Machining table, 15 steel + 2 components, after VLF radio | An item: in a caravan's goods, the caravan hears your VLF stations while it has stopped. As an upgrade (10 steel + 2 components) a radio station at another home hears them, with no aerial to fit |
 
 **What decides a link**, with its figures:

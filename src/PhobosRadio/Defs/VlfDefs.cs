@@ -72,14 +72,14 @@ public class CompProperties_VlfStation : CompProperties
     public IntVec2 aerialField = IntVec2.Zero;
 
     /// <summary>
-    /// For a station whose own footprint carries its towers (Radio 0.512.0, F8's plan): how many of its footprint's rows, from its south edge, its hall
-    /// stands on. The rows north of them are the towers' ground, which must stay unroofed, or the station is off the air; the game itself keeps other
-    /// buildings off a footprint. 0 for a station with no towers on its footprint.
+    /// The building its towers and wire are, for a hall whose towers are a building of their own (Radio 0.514.0; the owner's card vlf-tower-passing,
+    /// 17 Dec 2026: "Split the hall from the towers"). They stand north of the hall, centred across it, as <see cref="TowersRect"/> says: off the air
+    /// until they are built there, and while a roof covers them. Null for a station with an aerial field instead.
     /// </summary>
-    public int hallRows;
+    public ThingDef? towers;
 
-    /// <summary>Whether its towers stand on its own footprint, so only a roof over them can put it off the air.</summary>
-    public bool TowersOnFootprint => hallRows > 0;
+    /// <summary>Whether its towers are a building of their own, north of its hall.</summary>
+    public bool HasTowers => towers != null;
 
     /// <summary>Whether ice on its arrays is modelled: only where it has heaters to shed it.</summary>
     public bool Ices => deIceWatts > 0f;
@@ -102,27 +102,27 @@ public class CompProperties_VlfStation : CompProperties
         if (deIceWatts < 0f || standbyShare is < 0f or > 1f) yield return $"{parentDef.defName}: deIceWatts must not be negative, standbyShare between 0 and 1";
         if (parentDef.tickerType == TickerType.Never) yield return $"{parentDef.defName}: a VLF station needs a rare ticker to set its draw and watch its arrays";
         if (aerialField.x < 0 || aerialField.z < 0) yield return $"{parentDef.defName}: aerialField must not be negative";
-        if (hallRows < 0 || hallRows >= parentDef.size.z) yield return $"{parentDef.defName}: hallRows must leave rows for its towers on its footprint";
-        if (TowersOnFootprint && aerialField != IntVec2.Zero) yield return $"{parentDef.defName}: a station has its towers on its footprint or a field behind it, not both";
+        if (HasTowers && aerialField != IntVec2.Zero) yield return $"{parentDef.defName}: a station has towers of its own or a field behind it, not both";
+        if (towers is { rotatable: true } || parentDef.rotatable && HasTowers) yield return $"{parentDef.defName}: a hall and its towers stand north and south, so neither turns";
     }
 
     /// <summary>
-    /// The cells its towers and wire stand on: for a station with its towers on its footprint, the footprint's rows north of its hall; otherwise the
-    /// aerial field behind the hut, centred across it, starting just past its far (north) edge.
+    /// The ground its towers and wire stand on, behind the hut: its towers' own footprint, or its aerial field; centred across the hut, starting just
+    /// past its far (north) edge. Empty for neither.
     /// </summary>
+    public CellRect TowersRect(CellRect hut)
+    {
+        IntVec2 size = towers?.size ?? aerialField;
+        return new CellRect(hut.minX + (hut.Width - size.x) / 2, hut.maxZ + 1, size.x, size.z);
+    }
+
+    /// <summary>The cells of <see cref="TowersRect"/>.</summary>
     public List<IntVec3> AerialCells(CellRect hut)
     {
-        if (TowersOnFootprint)
-        {
-            var own = new List<IntVec3>(hut.Width * (hut.Height - hallRows));
-            for (int z = hut.minZ + hallRows; z <= hut.maxZ; z++)
-                for (int x = hut.minX; x <= hut.maxX; x++) own.Add(new IntVec3(x, 0, z));
-            return own;
-        }
-        var cells = new List<IntVec3>(aerialField.x * aerialField.z);
-        int minX = hut.minX + (hut.Width - aerialField.x) / 2;
-        for (int z = hut.maxZ + 1; z <= hut.maxZ + aerialField.z; z++)
-            for (int x = minX; x < minX + aerialField.x; x++) cells.Add(new IntVec3(x, 0, z));
+        CellRect rect = TowersRect(hut);
+        var cells = new List<IntVec3>(rect.Area);
+        for (int z = rect.minZ; z <= rect.maxZ; z++)
+            for (int x = rect.minX; x <= rect.maxX; x++) cells.Add(new IntVec3(x, 0, z));
         return cells;
     }
 }

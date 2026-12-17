@@ -69,9 +69,9 @@ public class CompVlfStation : ThingComp
         if (parent.TryGetComp<CompBreakdownable>() is { BrokenDown: true }) return "PhobosVlf_OffBroken".Translate();
         if (parent.TryGetComp<CompFlickable>() is { SwitchIsOn: false }) return "PhobosVlf_OffSwitched".Translate();
         if (RadioFlare.Works(parent) && AerialBlocked > 0)
-            return Props.TowersOnFootprint
-                ? "PhobosVlf_OffTowersRoofed".Translate(AerialBlocked.Named("COUNT"), aerialCells.Count.Named("TOTAL"))
-                : "PhobosVlf_OffAerial".Translate(AerialBlocked.Named("COUNT"), aerialCells.Count.Named("TOTAL"));
+            return !Props.HasTowers ? "PhobosVlf_OffAerial".Translate(AerialBlocked.Named("COUNT"), aerialCells.Count.Named("TOTAL"))
+                : towersMissing ? "PhobosVlf_OffNoTowers".Translate(Props.towers!.label.Named("TOWERS"))
+                : "PhobosVlf_OffTowersRoofed".Translate(AerialBlocked.Named("COUNT"), aerialCells.Count.Named("TOTAL"));
         if (RadioFlare.Works(parent) && ArraysInUse == 0) return "PhobosVlf_OffIce".Translate();
         return "PhobosVlf_OffPower".Translate();
     }
@@ -79,18 +79,22 @@ public class CompVlfStation : ThingComp
     // ---- Its aerial field (fault-read 16 Dec 2026, F8) ----
     // Until then only the hut took cells: colonists walked through the towers, walls went up under them, and a station built indoors radiated in full.
     // The field stays where the picture draws it, behind the hut, and is not a footprint, so a save keeps its stations as they stood; it must lie open.
-    // The stations of Radio 0.512.0 stand on their towers' ground (F8's plan): the game keeps other buildings off it, so only a roof there counts.
+    // The halls of Radio 0.514.0 have towers of their own north of them (the owner's card vlf-tower-passing): off the air until those stand there, and
+    // while a roof covers them; the game keeps other buildings off the towers' footprint.
 
     /// <summary>The field's cells, found again at spawn: not saved.</summary>
     List<IntVec3> aerialCells = new();
     int aerialBlocked, aerialLookedAt = int.MinValue;
+    /// <summary>Whether its own towers were missing at the last look: worked out again, not saved.</summary>
+    bool towersMissing;
 
     /// <summary>How long a look at the field stands, in ticks: a rare tick, as walls and roofs go up no faster.</summary>
     const int AerialLookTicks = 250;
 
     /// <summary>
-    /// How many of the field's cells are built on (any building but the station itself standing in the cell) or roofed over now; 0 when the field is
-    /// open. Cost: at most one look every 250 ticks, over 78 cells at most (the great station's tower rows, 6 by 13).
+    /// How many of the field's cells are built on (any building standing in the cell) or roofed over now; 0 when the field is open. For a hall with
+    /// towers of its own: every cell while they are missing, else the cells roofed over. Cost: at most one look every 250 ticks, over 96 cells at most
+    /// (the old great station's field, 6 by 16), and for towers of its own a look at the things in one cell first.
     /// </summary>
     public int AerialBlocked
     {
@@ -101,9 +105,12 @@ public class CompVlfStation : ThingComp
             if (now >= aerialLookedAt && now - aerialLookedAt < AerialLookTicks) return aerialBlocked;
             aerialLookedAt = now;
             int blocked = 0;
-            foreach (IntVec3 cell in aerialCells)
-                if (!cell.InBounds(map) || cell.Roofed(map) || cell.GetEdifice(map) is { } edifice && edifice != parent) blocked++;
-            string ground = Props.TowersOnFootprint ? "towers" : "field";
+            towersMissing = Props.HasTowers && VlfTowers.StandingFor(parent, Props) == null;
+            if (towersMissing) blocked = aerialCells.Count;
+            else
+                foreach (IntVec3 cell in aerialCells)
+                    if (!cell.InBounds(map) || cell.Roofed(map) || !Props.HasTowers && cell.GetEdifice(map) != null) blocked++;
+            string ground = !Props.HasTowers ? "field" : towersMissing ? "no-towers" : "towers";
             if (blocked > 0 && Seen.Wants("radio.vlf-aerial", parent, ground))
                 Seen.Note("radio.vlf-aerial", parent, blocked + " of " + aerialCells.Count + " cells", ground);
             return aerialBlocked = blocked;

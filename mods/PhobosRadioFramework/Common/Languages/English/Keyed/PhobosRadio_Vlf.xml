@@ -15,9 +15,12 @@
   <PhobosVlf_OffSwitched>it is switched off.</PhobosVlf_OffSwitched>
   <PhobosVlf_OffPower>it has no power.</PhobosVlf_OffPower>
   <PhobosVlf_OffAerial>its aerial field behind it is not clear: {COUNT} of its {TOTAL} cells are built on or roofed over. The towers and wire need open ground.</PhobosVlf_OffAerial>
-  <PhobosVlf_AerialOffMap>Its aerial field behind it would run off the map.</PhobosVlf_AerialOffMap>
+  <PhobosVlf_AerialOffMap>The ground behind it, where its towers stand, would run off the map.</PhobosVlf_AerialOffMap>
   <PhobosVlf_OffTowersRoofed>a roof covers its towers: {COUNT} of its {TOTAL} cells under the towers and wire are roofed over. Take the roof off; they need open sky.</PhobosVlf_OffTowersRoofed>
   <PhobosVlf_TowersUnderRoof>A roof covers the ground its towers would stand on. Take the roof off first: the towers and wire need open sky.</PhobosVlf_TowersUnderRoof>
+  <PhobosVlf_OffNoTowers>its {TOWERS} are not built behind it. Placing the hall lays them out; where they were not, build them from the Architect menu, just north of the hall.</PhobosVlf_OffNoTowers>
+  <PhobosVlf_TowersNeedHall>The {TOWERS} stand only just behind (north of) a VLF station hall of theirs, built or laid out, and as wide as it.</PhobosVlf_TowersNeedHall>
+  <PhobosVlf_TowersNotLaid>The station's towers could not be laid out behind it: {REASON} Build them from the Architect menu once their ground is free.</PhobosVlf_TowersNotLaid>
   <PhobosVlf_OffIce>ice has put every one of its arrays out of use; it is heating them clear.</PhobosVlf_OffIce>
 
   <!-- The button and the window. -->
