@@ -290,11 +290,11 @@
       </li>
     </hatches>
     <ports>
-      <li><vessel>gas</vessel><gas>PhobosGas_BottledGas</gas><role>Gives</role><cell>(-2,0)</cell><side>West</side><flange>(-2.6,0.1)</flange></li>
-      <!-- The liquid pipe (Chemistry 0.12.0, TF3): rocket kerosene out of the foot of the blue drum. Its chemfuel goes back into Rimefeller's pipeline. -->
-      <li><vessel>kerosene</vessel><liquid>PhobosLiquid_RocketKerosene</liquid><role>Gives</role><cell>(2,-1)</cell><side>South</side><flange>(1.16,-1.48)</flange></li>
-      <!-- The heated asphalt pipe (Chemistry 0.18.0, TF8): asphalt out of the foot of the black drum, measured as the blue drum's was. Its hatch still gives blocks. -->
-      <li><vessel>residue</vessel><liquid>PhobosLiquid_Asphalt</liquid><role>Gives</role><cell>(3,-1)</cell><side>South</side><flange>(2.62,-1.48)</flange></li>
+      <li><vessel>gas</vessel><gas>PhobosGas_BottledGas</gas><role>Gives</role></li>
+      <!-- The liquid pipe (Chemistry 0.12.0, TF3): the blue drum's rocket kerosene, at any edge. Its chemfuel goes back into Rimefeller's pipeline. -->
+      <li><vessel>kerosene</vessel><liquid>PhobosLiquid_RocketKerosene</liquid><role>Gives</role></li>
+      <!-- The heated asphalt pipe (Chemistry 0.18.0, TF8): the black drum's asphalt, at any edge. Its hatch still gives blocks. -->
+      <li><vessel>residue</vessel><liquid>PhobosLiquid_Asphalt</liquid><role>Gives</role></li>
     </ports>
     <services>
       <li>

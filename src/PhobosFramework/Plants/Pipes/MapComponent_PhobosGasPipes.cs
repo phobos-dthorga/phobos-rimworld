@@ -139,15 +139,30 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         ports.Clear();
         places.Clear();
         runOf.Clear();
+        var cells = new HashSet<PipeCell>(laid.Keys);
+        // The whole underside of each machine is laid with its pipe (Framework 0.760.0, the owner's direction of 17 Dec 2026): each edge cell is a place where it
+        // meets a pipe. A machine with one store on this pipe is joined at all of them; one with several, such as the launch silo's kerosene and oxygen, is joined
+        // at each edge by the store whose good is on what that edge faces, found once the others are placed.
+        severalScratch.Clear();
         foreach (CompPhobosPlant machine in machines)
         {
-            foreach (PlantPort port in machine.PortsOf(Kind))
+            portScratch.Clear();
+            portScratch.AddRange(machine.PortsOf(Kind));
+            if (portScratch.Count == 0) continue;
+            if (portScratch.Count > 1)
+            {
+                severalScratch.Add(machine);
+                continue;
+            }
+            PlantPort port = portScratch[0];
+            string good = machine.GoodAt(port)?.defName ?? "";
+            foreach ((PipeCell at, PipeCell faces) in EdgesOf(machine.parent.OccupiedRect()))
             {
                 ports.Add((machine, port));
-                places.Add(PlaceOf(port, machine.parent.Position, machine.parent.Rotation, machine.GoodAt(port)));
+                places.Add(new PipePort(at, faces, good));
             }
         }
-        var cells = new HashSet<PipeCell>(laid.Keys);
+        if (severalScratch.Count > 0) PlaceMachinesOfSeveral(cells);
         var settled = new HashSet<int>();
         refused.Clear();
         runs = PipeNetRule.Runs(cells, places, Open);
@@ -160,6 +175,9 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
             runs = PipeNetRule.Runs(cells, places, Open);
             if (!HoldersTakeTheirRunsGood(settled)) break;
         }
+        // Two machines side by side meet at each pair of edge cells that touch, but are one join, as one pipe between them would be.
+        touchingSeen.Clear();
+        runs.RemoveAll(OneMoreTouching);
         foreach (PipeRun run in runs)
         {
             // A holder whose plant does not know the run's good is not joined to it, so nothing of it is lost (a fuel tank and liquid oxygen); nor is one whose
@@ -167,10 +185,18 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
             run.Ports.RemoveAll(refused.Contains);
             if (Good(run.Gas) is { } good) run.Ports.RemoveAll(i => IsHolder(i) && !ports[i].machine.PipeTakes(good, ports[i].port.vessel));
             PhobosPipedDef? carried = Good(run.Gas), clash = Good(run.Clash);
+            // A machine meets a run at each edge cell beside it, so its machines are counted, not its places.
+            machineScratch.Clear();
+            foreach (int i in run.Ports)
+            {
+                // Seen in play (Framework 0.760.0): a machine joined to another by a pipe at its edges, once for each kind of machine.
+                if (machineScratch.Add(ports[i].machine) && run.Ports.Count > 1 && Seen.Wants("framework.pipe-any-edge", ports[i].machine.parent, ports[i].machine.parent.def.defName))
+                    Seen.Note("framework.pipe-any-edge", ports[i].machine.parent, Kind.ToString(), ports[i].machine.parent.def.defName);
+            }
             foreach (PipeCell cell in run.Cells)
             {
                 runOf[cell] = run;
-                laid[cell].Carry(carried, clash, run.Ports.Count);
+                laid[cell].Carry(carried, clash, machineScratch.Count);
             }
         }
         // A machine that came or went changes the arms of the pipes at its ports, whatever their good.
@@ -178,11 +204,69 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         {
             if (laid.ContainsKey(place.Faces)) map.mapDrawer.MapMeshDirty(Cell(place.Faces), MapMeshFlagDefOf.Things);
         }
-        // And a pipe that came or went changes the leg of the machine it meets.
-        foreach (CompPhobosPlant machine in machines)
+    }
+
+    readonly List<PlantPort> portScratch = new();
+    readonly HashSet<CompPhobosPlant> machineScratch = new();
+    readonly List<CompPhobosPlant> severalScratch = new();
+    readonly List<string> goodScratch = new();
+    readonly List<bool> givesScratch = new();
+    readonly HashSet<(CompPhobosPlant, string, CompPhobosPlant, string)> touchingSeen = new();
+
+    /// <summary>The places around a building's cells where it meets a pipe.</summary>
+    static IEnumerable<(PipeCell at, PipeCell faces)> EdgesOf(CellRect rect) => PipeNetRule.Edges(rect.minX, rect.minZ, rect.maxX, rect.maxZ);
+
+    /// <summary>
+    /// Places the machines with several stores on this pipe, once those with one are placed: at each edge, the store whose good is on the pipe it faces, or on
+    /// the port of the machine it touches; where that has no good yet, the machine's first store that gives. An edge that meets nothing is left out, as is one
+    /// that meets a good none of its stores is for.
+    /// </summary>
+    void PlaceMachinesOfSeveral(HashSet<PipeCell> cells)
+    {
+        List<PipeRun> first = PipeNetRule.Runs(cells, places, Open);
+        var goodOf = new Dictionary<PipeCell, string>();
+        foreach (PipeRun run in first)
         {
-            if (machine.PortsOf(Kind).Any(port => port.HasLeg)) machine.parent.DirtyMapMesh(map);
+            foreach (PipeCell cell in run.Cells) goodOf[cell] = run.Gas;
         }
+        var portOf = new Dictionary<(PipeCell at, PipeCell faces), string>();
+        foreach (PipePort place in places) portOf[(place.At, place.Faces)] = place.Gas;
+        foreach (CompPhobosPlant machine in severalScratch)
+        {
+            portScratch.Clear();
+            portScratch.AddRange(machine.PortsOf(Kind));
+            goodScratch.Clear();
+            givesScratch.Clear();
+            foreach (PlantPort port in portScratch)
+            {
+                goodScratch.Add(machine.GoodAt(port)?.defName ?? "");
+                givesScratch.Add(port.role == PortRole.Gives);
+            }
+            foreach ((PipeCell at, PipeCell faces) in EdgesOf(machine.parent.OccupiedRect()))
+            {
+                if (!Meet(at, faces)) continue;
+                string there;
+                if (cells.Contains(faces)) there = goodOf.GetValueOrDefault(faces, "");
+                else if (portOf.TryGetValue((faces, at), out string? touching)) there = touching;
+                else continue;
+                int chosen = PipeNetRule.PortForEdge(goodScratch, givesScratch, there);
+                if (chosen < 0) continue;
+                // Seen in play (Framework 0.760.0): an edge of a machine with several goods on a pipe joined the store for the good beside it, once for each store.
+                if (Seen.Wants("framework.pipe-edge-store", machine.parent, portScratch[chosen].vessel))
+                    Seen.Note("framework.pipe-edge-store", machine.parent, there == "" ? "first store, nothing on the pipe yet" : there, portScratch[chosen].vessel);
+                ports.Add((machine, portScratch[chosen]));
+                places.Add(new PipePort(at, faces, goodScratch[chosen]));
+            }
+        }
+    }
+
+    /// <summary>Whether a run is a second touching of the same two stores, which are already joined by another.</summary>
+    bool OneMoreTouching(PipeRun run)
+    {
+        if (run.Cells.Count > 0 || run.Ports.Count != 2) return false;
+        (CompPhobosPlant machine, PlantPort port) a = ports[run.Ports[0]], b = ports[run.Ports[1]];
+        if (a.machine.parent.thingIDNumber > b.machine.parent.thingIDNumber) (a, b) = (b, a);
+        return !touchingSeen.Add((a.machine, a.port.vessel, b.machine, b.port.vessel));
     }
 
     /// <summary>
@@ -259,18 +343,15 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     public PhobosPipedDef? GoodOnPipeAt(CompPhobosPlant machine, PlantPort port)
     {
         if (dirty) Build();
-        PipePort place = PlaceOf(port, machine.parent.Position, machine.parent.Rotation, port.Good);
-        return Meet(place.At, place.Faces) && runOf.TryGetValue(place.Faces, out PipeRun? run) ? Good(run.Gas) : null;
+        foreach ((PipeCell at, PipeCell faces) in EdgesOf(machine.parent.OccupiedRect()))
+        {
+            if (Meet(at, faces) && runOf.TryGetValue(faces, out PipeRun? run) && Good(run.Gas) is { } good) return good;
+        }
+        return null;
     }
 
     /// <summary>Whether what a holder's store holds is all of this good.</summary>
     bool Holds(int i, string good) => Good(good) is { } named && ports[i].machine.Run is { } plant && named.Covers(plant.VesselOf(ports[i].port.vessel));
-
-    static PipePort PlaceOf(PlantPort port, IntVec3 middle, Rot4 rotation, PhobosPipedDef? good)
-    {
-        IntVec3 at = port.At(middle, rotation);
-        return new PipePort(Cell(at), Cell(at + port.Side(rotation).FacingCell), good?.defName ?? "");
-    }
 
     Building_PhobosGasValve? ValveAt(PipeCell cell) => laid.GetValueOrDefault(cell) as Building_PhobosGasValve;
 
@@ -293,17 +374,9 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         if (dirty) Build();
         for (int i = 0; i < places.Count; i++)
         {
-            // A port with a leg of its own meets the pipe at the pipe's middle.
-            if (places[i].At == b && places[i].Faces == a && !ports[i].port.HasLeg) return true;
+            if (places[i].At == b && places[i].Faces == a) return true;
         }
         return false;
-    }
-
-    /// <summary>The pipe a machine's port meets, or null.</summary>
-    public Building_PhobosGasPipe? PipeAt(PlantPort port, IntVec3 middle, Rot4 rotation)
-    {
-        PipePort place = PlaceOf(port, middle, rotation, port.Good);
-        return Meet(place.At, place.Faces) ? laid.GetValueOrDefault(place.Faces) : null;
     }
 
     // ---- Where a new piece may go ----
@@ -337,22 +410,32 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         return Holdable(goods.FirstOrDefault(good => good != ""), holders.Select(machine => machine.Props.plant!));
     }
 
-    /// <summary>Whether a machine may stand here: its ports never meet a pipe of another good, a holder finds one good at all its ports, and one it knows.</summary>
-    public AcceptanceReport MayPlace(PhobosPlantDef def, IntVec3 middle, Rot4 rotation)
+    /// <summary>
+    /// Whether a machine may stand here: where it has one store on this pipe, its edges never meet a pipe of another good, and a holder finds one good all round,
+    /// and one it knows. A machine with several stores on it joins each edge by the good it meets there, so it is never refused for one.
+    /// </summary>
+    public AcceptanceReport MayPlace(ThingDef thing, PhobosPlantDef def, IntVec3 middle, Rot4 rotation)
     {
         if (dirty) Build();
+        List<PlantPort> mine = def.ports.Where(port => port.Kind == Kind).ToList();
+        if (mine.Count != 1) return AcceptanceReport.WasAccepted;
+        PlantPort port = mine[0];
+        string own = port.Good?.defName ?? "";
         var held = new List<string>();
-        foreach (PlantPort port in def.ports.Where(port => port.Kind == Kind))
+        foreach ((PipeCell at, PipeCell faces) in EdgesOf(GenAdj.OccupiedRect(middle, rotation, thing.size)))
         {
-            PipePort place = PlaceOf(port, middle, rotation, port.Good);
-            if (port.Good == null && runOf.TryGetValue(place.Faces, out PipeRun? beside)) held.Add(beside.Gas);
-            if (runOf.TryGetValue(place.Faces, out PipeRun? run) && Named(PipeNetRule.WouldClash(new[] { place.Gas, run.Gas })) is { } clash) return Report(clash);
+            if (!Meet(at, faces)) continue;
+            if (runOf.TryGetValue(faces, out PipeRun? run))
+            {
+                if (port.Good == null) held.Add(run.Gas);
+                else if (Named(PipeNetRule.WouldClash(new[] { own, run.Gas })) is { } clash) return Report(clash);
+            }
             for (int i = 0; i < places.Count; i++)
             {
                 PipePort other = places[i];
-                if (other.At != place.Faces || other.Faces != place.At) continue;
-                if (Named(PipeNetRule.WouldClash(new[] { place.Gas, other.Gas })) is { } meeting) return Report(meeting);
+                if (other.At != faces || other.Faces != at) continue;
                 if (port.Good == null) held.Add(other.Gas);
+                else if (Named(PipeNetRule.WouldClash(new[] { own, other.Gas })) is { } meeting) return Report(meeting);
             }
         }
         if (Named(PipeNetRule.WouldClash(held)) is { } mixed) return Report(mixed);
@@ -458,14 +541,10 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
 
     // ---- What is shown while pipes or machines are placed ----
 
-    /// <summary>Marks every port of this kind on the map, and shows the pipes that lie under floors. Call on a frame while something that joins pipes is being placed.</summary>
+    /// <summary>Shows the pipes of this kind that lie under floors. Call on a frame while something that joins pipes is being placed.</summary>
     public void DrawWhilePlacing()
     {
         CellRect view = Find.CameraDriver.CurrentViewRect;
-        foreach ((CompPhobosPlant machine, PlantPort port) in ports)
-        {
-            if (machine.parent.Spawned && view.Contains(machine.parent.Position)) PipeMarks.Draw(port, machine.parent.Position, machine.parent.Rotation, machine.GoodAt(port));
-        }
         foreach (Building_PhobosGasPipe pipe in laid.Values)
         {
             if (pipe.UnderFloor && view.Contains(pipe.Position)) PipeMarks.DrawHidden(pipe);

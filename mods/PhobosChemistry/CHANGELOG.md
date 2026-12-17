@@ -4,6 +4,24 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-17 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.760.0, which joins a machine's pipes at any edge. From the owner's direction of 17 Dec 2026 (docs/development/tank-farm.md, "Any edge, as built"); which store a pipe joins on a machine with several goods on one pipe is the agent's choice, for the owner to revise.
+
+### Changed
+
+- **A pipe laid against any side of a tank or machine joins it**, as the game's own conduits do: the whole underside of every tank,
+  silo, gas holder, still, kiln and column is laid with the pipe it needs, gas, liquid or heated. No marks show where to connect,
+  because there is nowhere in particular.
+- **The launch silo takes its kerosene and its liquid oxygen on any side**: each pipe joins the tank for what it carries.
+- **The ammonia converter, urea works and kerosene still join each pipe to the good it carries**: a pipe from the hydrogen cell feeds
+  the converter's hydrogen wherever it touches. A pipe that carries nothing yet joins what the machine makes.
+- **The heated asphalt tank takes its pipe on any side**, its heater's side too.
+
+### Save compatibility
+
+- Safe both ways. Pipes already laid still join; a pipe beside a side that had no port before now joins too, so look over a pipe that
+  runs past a machine it should not feed.
 ## [0.18.0] - 2026-12-17 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.758.0, which brings the heated pipe. The tank farm's TF8, from the owner's card asphalt-tank-piped (docs/development/tank-farm.md); every figure, the pipe's look and drawing its power through the machines it joins are the agent's, for the owner to revise.

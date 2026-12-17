@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- The heated asphalt tank (Chemistry 0.13.0; docs/development/tank-farm.md, TF5), with Rimefeller only, as the crude column that makes asphalt is. Filled and
-       emptied by its hatch, and since Chemistry 0.18.0 (TF8) by the heated asphalt pipe too, at its three painted nozzles. A heater of about 2 kW keeps it hot (the owner's figure); without power it
+       emptied by its hatch, and since Chemistry 0.18.0 (TF8) by the heated asphalt pipe too, which joins it at any edge (Chemistry 0.19.0). A heater of about 2 kW keeps it hot (the owner's figure); without power it
        cools, and below about 100 °C asphalt will not run [C, figure A], so nothing is drawn off and a hole lets nothing out until it is warm again.
 
        Every figure is authored [A], a gameplay figure for the owner to revise. 18,900 mol of residue (stood for by triacontane, C30H62) is 7,991 kg. Its thermostat
@@ -46,13 +46,11 @@
         <goods><li><thing>PhobosAsphalt</thing><kilograms>1</kilograms></li></goods>
       </li>
     </hatches>
-    <!-- The heated asphalt pipe (Chemistry 0.18.0, TF8; the owner's card asphalt-tank-piped, "flanges painted on the tank"): a holder at each of the three lagged
-         nozzles the picture already has, north, east and south; the west side is the heater's box. Flanges are each nozzle's tip, in cells from the middle,
-         measured on the 512 px picture (4.48 cells across, drawn 0.04 low). A cold tank gives nothing to its pipe, as its hatch gives nothing. -->
+    <!-- The heated asphalt pipe (Chemistry 0.18.0, TF8; the owner's card asphalt-tank-piped): a holder, its whole underside laid with the heated pipe
+         (Chemistry 0.19.0, the owner's direction of 17 Dec 2026), so a heated pipe beside any edge joins it. A cold tank gives nothing to its pipe, as its hatch
+         gives nothing. -->
     <ports>
-      <li><vessel>asphalt</vessel><pipe>Heated</pipe><role>Holds</role><cell>(0,2)</cell><side>North</side><flange>(-0.01,2.17)</flange></li>
-      <li><vessel>asphalt</vessel><pipe>Heated</pipe><role>Holds</role><cell>(2,1)</cell><side>East</side><flange>(2.13,0.07)</flange></li>
-      <li><vessel>asphalt</vessel><pipe>Heated</pipe><role>Holds</role><cell>(0,-1)</cell><side>South</side><flange>(-0.01,-2.22)</flange></li>
+      <li><vessel>asphalt</vessel><pipe>Heated</pipe><role>Holds</role></li>
     </ports>
   </Phobos.Framework.Plants.PhobosPlantDef>
 
@@ -60,7 +58,7 @@
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_AsphaltTank</defName>
     <label>heated asphalt tank</label>
-    <description>A lagged steel tank for asphalt, kept hot by an electric heater, since asphalt runs only while it is hot. Haulers bring blocks in and take them out again by the levels set in its window, and a heated asphalt pipe can join it at any of its three nozzles. Without power it cools over days, and once it is too cold to run nothing can be drawn off until it has been warmed again, which takes days for a full tank: its line says how long. Holed, it leaks slowly, and the spill sets hard. The gauge in its roof shows how full it is.</description>
+    <description>A lagged steel tank for asphalt, kept hot by an electric heater, since asphalt runs only while it is hot. Haulers bring blocks in and take them out again by the levels set in its window, and a heated asphalt pipe laid beside it joins it on any side. Without power it cools over days, and once it is too cold to run nothing can be drawn off until it has been warmed again, which takes days for a full tank: its line says how long. Holed, it leaks slowly, and the spill sets hard. The gauge in its roof shows how full it is.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/AsphaltTank</texPath>
       <graphicClass>Graphic_Single</graphicClass>

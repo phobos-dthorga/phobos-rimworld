@@ -558,25 +558,10 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         return part < 0 ? null : (Tending.Is(line.Key) ? "PhobosPlant_LogTended" : "PhobosPlant_LogMended").Translate(spec.parts[part].label.Named("PART")).Resolve();
     }
 
-    public override void PostPrintOnto(SectionLayer layer)
-    {
-        base.PostPrintOnto(layer);
-        foreach (PlantPort port in Ports)
-        {
-            if (port.HasLeg && MapComponent_PhobosPipes.For(parent.Map, port.Kind).PipeAt(port, parent.Position, parent.Rotation) is { } pipe) PipeMarks.PrintLeg(layer, port, parent, pipe);
-        }
-    }
-
     public override void PostDraw()
     {
         base.PostDraw();
         if (looks != null && Run is { } plant) looks.Draw(plant);
-    }
-
-    public override void PostDrawExtraSelectionOverlays()
-    {
-        base.PostDrawExtraSelectionOverlays();
-        foreach (PlantPort port in Ports) PipeMarks.Draw(port, parent.Position, parent.Rotation, GoodAt(port));
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()

@@ -30,10 +30,7 @@
       <li><kind>LetOut</kind><restHours>0</restHours><sound>PhobosChemistry_GasLetOut</sound></li>
     </sounds>
     <ports>
-      <li><vessel>gas</vessel><role>Holds</role><cell>(1,0)</cell><side>East</side></li>
-      <li><vessel>gas</vessel><role>Holds</role><cell>(-1,0)</cell><side>West</side></li>
-      <li><vessel>gas</vessel><role>Holds</role><cell>(0,1)</cell><side>North</side></li>
-      <li><vessel>gas</vessel><role>Holds</role><cell>(0,-1)</cell><side>South</side></li>
+      <li><vessel>gas</vessel><role>Holds</role></li>
     </ports>
   </Phobos.Framework.Plants.PhobosPlantDef>
 </Defs>

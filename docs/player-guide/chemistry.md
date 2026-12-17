@@ -21,7 +21,7 @@ look inside and watch. [Back to the guide](README.md).
   General).
 - **With Dubs Bad Hygiene, the hydrogen cell must be on your plumbing**, with a water tower. Without it, the cell has a shallow well of its own.
 - **Rain spoils quicklime and urea.** Store them under a roof.
-- **With D'thorga Signals and Society, the launch silo needs propellant**: 40 kg of rocket kerosene and 100 kg of liquid oxygen for each launch. Without this mod it needs none. **A liquid pipe from a fuel tank to the middle of its west side, and from a cold sphere to the middle of its east side, refills it after every launch.**
+- **With D'thorga Signals and Society, the launch silo needs propellant**: 40 kg of rocket kerosene and 100 kg of liquid oxygen for each launch. Without this mod it needs none. **A liquid pipe from a fuel tank, and one from a cold sphere, laid against any side of it, refill it after every launch.**
 - **Liquid oxygen boils away in its flasks**, 1.5 % a day. Make it near the time it is needed; in the silo's tank it keeps.
 - **The crude column needs Rimefeller.** It leaves **Rimefeller's own refinery untouched**: build either, or both on one pipeline.
 
@@ -64,7 +64,10 @@ flowchart LR
 | **Urea works** | Ammonia, and the kiln's carbon dioxide | **Urea**, about 10 kg a day | 260 steel, 7 components |
 <!-- end generated -->
 
-- **Where the pipes go** shows as coloured marks while you place a pipe or a machine. The machines are not turned: plan their places by those marks.
+- **A pipe beside a machine, on any side, joins it**, as the game's own conduits do: its whole underside is laid with the pipe it needs, so nothing marks where to connect.
+- **A machine with several gases joins each pipe to the gas that pipe carries**: on the ammonia converter, a pipe from the hydrogen cell
+  joins its hydrogen and a pipe from the air separator its nitrogen. A pipe that carries nothing yet joins what the machine makes, or the
+  first gas it takes. Keep two such pipes from touching, or they would join two gases.
 - **One kind of pipe serves for every gas** and takes the colour of what is in it. A piece that would join two gases cannot be placed, and says which two.
 - **Pipe goes under walls and doors.** **Gas pipe under the floor** is hidden, and shows only while you are placing pipes or machines.
 - **A pipe holds nothing**, so breaking one lets nothing out.
@@ -120,14 +123,14 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
 
 - **A liquid pipe** (rocket propellants; 3 steel, or 4 under the floor) is thicker and darker than the gas pipe. It carries **rocket
   kerosene** from the kerosene still's blue drum and the crude column, **chemfuel** from the still's red drum, and **liquid oxygen**
-  from the cryogenic air plant, into a fuel tank or a cold sphere. Each tank takes a pipe on any of its four sides.
+  from the cryogenic air plant, into a fuel tank or a cold sphere. A pipe against any side of a tank or a machine joins it.
 - **One liquid to a run.** A piece that would join two cannot be placed, and says which two; a tank cannot be placed on a pipe of
   something it cannot keep. A run's tank holds that liquid until it is empty, as with its hatch.
 - **A tank takes only the liquids lit in its window from its pipes too.** With chemfuel switched off, a fuel tank piped to both of the
   still's drums takes kerosene alone, says "Takes no chemfuel from its pipe", and the chemfuel pipe goes on filling any other tank on it.
 - **A drum sends only its own liquid**: any other cut in the still's kerosene drum stays there.
-- **A tank feeds the launch silo by pipe.** The silo takes rocket kerosene at the middle of its west side and liquid oxygen at the
-  middle of its east side. A tank on the pipe fills the silo's own tank to full after every launch, however little it holds, but never
+- **A tank feeds the launch silo by pipe.** Lay a pipe of rocket kerosene and a pipe of liquid oxygen against the silo, on any side:
+  each joins the silo's own tank for what it carries. A pipe that carries nothing yet joins its kerosene. A tank on the pipe fills the silo's own tank to full after every launch, however little it holds, but never
   goes below its **Keep at least**. Several tanks on one pipe give at once, each by what it can spare above its level.
 - **A tank holding chemfuel never fuels a launch**: on a pipe of rocket kerosene it gives nothing, and says so; the tanks of rocket
   kerosene on the same pipe go on giving.
@@ -171,7 +174,7 @@ same three levels as the tanks.
 ### The heated asphalt tank (with Rimefeller)
 
 **Research crude distillation.** A lagged tank, 4 by 4, of 420 steel and 3 components, for the crude column's asphalt. It is filled
-and emptied by haulers, by its levels, and by the heated asphalt pipe at any of its three lagged nozzles.
+and emptied by haulers, by its levels, and by a heated asphalt pipe laid against any side of it.
 
 - **It holds about 8,000 kg of asphalt, kept at 150 °C by a heater** of about 2 kW. Once hot it draws about 1.6 kW to stay hot, a
   little more in winter.
@@ -191,9 +194,9 @@ asphalt tank's heater is many times bigger, so it warms in hours rather than day
 ### The heated asphalt pipe (with Rimefeller)
 
 **Research crude distillation.** A lagged pipe with a heating cable along it (4 steel a length, or 5 under the floor), drawn pale with
-straps. It carries **asphalt** from the foot of the crude column's black drum into a heated asphalt tank, and between tanks.
+straps. It carries **asphalt** from the crude column's black drum into a heated asphalt tank, and between tanks.
 
-- **Lay it from the column's black drum to one of the tank's three lagged nozzles** (north, east or south; the west side is its heater).
+- **Lay it from the crude column to the tank**, against any side of each.
   It never joins a gas pipe or a liquid pipe, so it can cross them.
 - **It takes a little power for each length**: about 60 W while it warms and about 45 W once warm, drawn through the machines it joins
   (the column and the tanks), shared between them. A line of 20 lengths draws about 0.9 kW once warm.
@@ -219,7 +222,7 @@ pipeline: lay a pipe to any part of it.
 
 - **Chemfuel goes back into the pipeline**, to Rimefeller's tanks. With no tank to take it, haulers carry it out as chemfuel.
 - **Asphalt burns in the wood-fired generator**, a block for a log, and sells. Haulers carry it out by forties.
-- **Bottled gas goes out of the port on its west side** into a gas pipe, and a gas holder keeps it. Nothing burns it yet. **With no pipe, the
+- **Bottled gas goes out into a gas pipe** laid against any side of it, and a gas holder keeps it. Nothing burns it yet. **With no pipe, the
   column flares it** and goes on working.
 - **Set its firing in its window**: off, half, full, one and a half or double. Each step up works more crude through it for more power;
   double makes about 72 kg of kerosene and 279 blocks of asphalt a day at about 10 kW. **Half saves power, but makes only a quarter of the kerosene.**

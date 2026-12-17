@@ -101,7 +101,7 @@
       <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
     </sounds>
     <ports>
-      <li><vessel>gas</vessel><gas>PhobosGas_Hydrogen</gas><role>Gives</role><cell>(1,1)</cell><side>East</side><flange>(1.47,0.19)</flange></li>
+      <li><vessel>gas</vessel><gas>PhobosGas_Hydrogen</gas><role>Gives</role></li>
     </ports>
     <!-- Its own shallow well and pump (authored), so that it works on any ground and with no plumbing. -->
     <wells>
@@ -237,7 +237,7 @@
       <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
     </sounds>
     <ports>
-      <li><vessel>gas</vessel><gas>PhobosGas_Nitrogen</gas><role>Gives</role><cell>(1,0)</cell><side>East</side></li>
+      <li><vessel>gas</vessel><gas>PhobosGas_Nitrogen</gas><role>Gives</role></li>
     </ports>
     <!-- Nitrogen works use a sieve of charcoal, as most real ones do: its finest pores let oxygen in and keep nitrogen out, so it is the oxygen that is held back.
          It is made from wood, with a little tar or fuel cracked in its pores to narrow them. -->

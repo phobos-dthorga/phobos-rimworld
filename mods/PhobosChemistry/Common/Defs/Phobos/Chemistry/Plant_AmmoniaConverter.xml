@@ -140,9 +140,9 @@
       <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
     </sounds>
     <ports>
-      <li><vessel>hydrogen</vessel><gas>PhobosGas_Hydrogen</gas><role>Takes</role><cell>(-1,1)</cell><side>West</side><flange>(-1.57,0.64)</flange></li>
-      <li><vessel>nitrogen</vessel><gas>PhobosGas_Nitrogen</gas><role>Takes</role><cell>(-1,-1)</cell><side>West</side><flange>(-1.57,-0.61)</flange></li>
-      <li><vessel>ammonia</vessel><gas>PhobosGas_Ammonia</gas><role>Gives</role><cell>(1,1)</cell><side>East</side><flange>(1.6,0.66)</flange></li>
+      <li><vessel>hydrogen</vessel><gas>PhobosGas_Hydrogen</gas><role>Takes</role></li>
+      <li><vessel>nitrogen</vessel><gas>PhobosGas_Nitrogen</gas><role>Takes</role></li>
+      <li><vessel>ammonia</vessel><gas>PhobosGas_Ammonia</gas><role>Gives</role></li>
     </ports>
     <services>
       <li>

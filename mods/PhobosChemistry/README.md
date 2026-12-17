@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.18.0, built 17 December 2026 for House D'thorga.
+Version 0.19.0, built 17 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -29,8 +29,8 @@ Version 0.18.0, built 17 December 2026 for House D'thorga.
 - **With Dubs Bad Hygiene, the hydrogen cell needs plumbing** joined to a water tower. Without it, it has a shallow well of its
   own.
 - **With D'thorga Signals and Society, the launch silo needs propellant**: 40 kg of rocket kerosene and 100 kg of liquid oxygen a launch,
-  from the kerosene still and the cryogenic air plant. Without this mod the rocket needs none. **Pipe it from the tank farm**: a fuel tank
-  to the middle of its west side, a cold sphere to the middle of its east side, and it fills itself again after every launch.
+  from the kerosene still and the cryogenic air plant. Without this mod the rocket needs none. **Pipe it from the tank farm**: a pipe from a fuel tank
+  and one from a cold sphere, against any side of the silo, and it fills itself again after every launch.
 - **Liquid oxygen boils away**, 1.5 % a day in its flasks: make it near the time it is needed. In the silo's tank it keeps, and in a
   **cold sphere** it loses 0.2 % a day.
 - **A fuel tank or cold sphere pulls its goods off the floor as soon as it is built**, leaving 25 about the colony. Set **Leave out**

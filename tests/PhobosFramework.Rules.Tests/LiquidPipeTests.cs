@@ -31,10 +31,11 @@ public class LiquidPipeTests
         Assert.Contains(("kerosene", "PhobosLiquid_RocketKerosene", PortRole.Gives), ShippedPlants.LiquidPorts["PhobosPlant_KeroseneStill"]);
         Assert.Contains(("oxygen", "PhobosLiquid_LiquidOxygen", PortRole.Gives), ShippedPlants.LiquidPorts["PhobosPlant_CryogenicAirPlant"]);
         Assert.Contains(("kerosene", "PhobosLiquid_RocketKerosene", PortRole.Gives), ShippedPlants.LiquidPorts["PhobosPlant_CrudeColumn"]);
-        Assert.All(new[] { "PhobosPlant_FuelTank", "PhobosPlant_ColdSphere" }, tank => Assert.Equal(4, ShippedPlants.LiquidPorts[tank].Count(port => port is { liquid: "", role: PortRole.Holds })));
-        // The heated asphalt pipe (TF8): the column's black drum gives asphalt, and the tank holds it at its three painted nozzles.
+        // One holder port each: the whole underside joins the pipe (Framework 0.760.0), so a pipe beside any edge reaches it.
+        Assert.All(new[] { "PhobosPlant_FuelTank", "PhobosPlant_ColdSphere" }, tank => Assert.Equal(1, ShippedPlants.LiquidPorts[tank].Count(port => port is { liquid: "", role: PortRole.Holds })));
+        // The heated asphalt pipe (TF8): the column's black drum gives asphalt, and the tank holds it.
         Assert.Contains(("residue", "PhobosLiquid_Asphalt", PortRole.Gives), ShippedPlants.LiquidPorts["PhobosPlant_CrudeColumn"]);
-        Assert.Equal(3, ShippedPlants.LiquidPorts["PhobosPlant_AsphaltTank"].Count(port => port is { vessel: "asphalt", liquid: "", role: PortRole.Holds }));
+        Assert.Equal(1, ShippedPlants.LiquidPorts["PhobosPlant_AsphaltTank"].Count(port => port is { vessel: "asphalt", liquid: "", role: PortRole.Holds }));
     }
 
     [Fact]

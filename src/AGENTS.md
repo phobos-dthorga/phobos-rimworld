@@ -92,6 +92,11 @@ for word; the root's rules apply here too.
 - **Anything that takes water or piping has its own pipes beneath it** (owner, 9 Nov 2026: "like how the vanilla game and pretty much most other mods do"). Every cell of its footprint joins the
   network, so a pipe touching any side connects and a run passes through: a building through `CompPhobosPipeUnderlay` or the piping mod's own comp; a vehicle, like a gravship, while it is parked, taking them
   with it when it moves (`VehiclePipes`). `PipeUnderlay` lays the piping mod's own hidden pipe only where none is, never touches another pipe, and is applied at the next look, so saves convert by themselves.
+  **This holds for our own gas, liquid and heated pipes too** (owner, 17 Dec 2026: "the entire underside of it is laid out with the appropriate
+  piping ... You build a gas and/or liquid pipe next to the silo, it connects to the ones underneath, end of story"; the same of refineries and
+  every plant, as of the vehicles before them). A plant's `<ports>` say which store joins which pipe, never where: no cell, side or flange,
+  no arrows or marks showing where to connect, and every edge cell joins (`MapComponent_PhobosPipes`). Where a plant has several goods on
+  one pipe, each edge joins the store whose good is on the pipe beside it.
 - **What a thing of ours is built from is a parts bill, by role** (owner, 11 Nov 2026; `docs/development/parts-bills.md`): a vehicle or
   a placed building lists its roles in a `PhobosBillDef`, keeps only its shell in its own `costList`, and each role is filled at start-up
   by an installed mod's part where it suits and ours otherwise, from the same table repairs use. Never swap a cost with patch folders per

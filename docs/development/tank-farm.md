@@ -16,7 +16,7 @@ asphalt tank's heater card (`tf-asphalt-heater`) with **"A setting"**, built in 
 solid without power and clears once warmed again (the owner's card `asphalt-tank-piped`, 17 Dec 2026; [below](#tf8-as-built)).
 **Each tank's good by its switches, pipes too, and Empty out are built** (Framework 0.746.0), the owner's asks of 17 Dec 2026
 ([below](#what-a-tank-takes-and-emptying-it)).
-The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)).
+The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)). **Every plant now joins its pipes at any edge** (Framework 0.760.0, Chemistry 0.19.0, the owner's direction of 17 Dec 2026), with no ports, marks or flange legs ([below](#any-edge-as-built)); the sides and flanges TF3, TF7 and TF8 record are gone.
 
 Each gauge window, as the cut printed it (left, top, width, height, in shares of the picture from its top left), for the view in XML:
 
@@ -467,6 +467,35 @@ solid if its power fails, cleared by warming it again". Every figure and choice 
 - **Not done**: a pipe holds nothing, so a set line keeps no asphalt in it and breaking one spills nothing; a line has no rate, as
   before; the cable's heat does not warm the room; no machine but the tank takes asphalt by pipe.
 - **Test rows** 2681 and 2682 in `docs/development/in-game-test-pass.md`.
+
+## Any edge, as built
+
+The owner's direction (17 Dec 2026, of the storage silos first): "When a storage silo of ours is constructed, whether it takes gas or
+fluid, the entire underside of it is laid out with the appropriate piping of what you would expect. There's no need for printing arrows
+on each side instructing the player where to connect, nada, absolutely nothing like that. You build a gas and/or liquid pipe next to the
+silo, it connects to the ones underneath, end of story. The same also applies to our refinery buildings and the like just as equally."
+It brings our own pipes under the rule the vehicles and other mods' pipes already kept (`src/AGENTS.md`, "Anything that takes water or
+piping has its own pipes beneath it", 9 Nov 2026). It replaces the sides and flanges of TF3, TF7 and TF8, and the owner's TF8 wording
+"flanges painted on the tank". Framework 0.760.0, Chemistry 0.19.0.
+
+- **A port says which store joins which pipe, never where** [O]: `PlantPort` has no `cell`, `side` or `flange`, and a store has one
+  port on a pipe (a config error says so where it has more). The tanks' and the gas holder's four ports and the asphalt tank's three
+  became one each.
+- **Every edge cell joins** [O]: `PipeNetRule.Edges` gives each edge cell of the footprint and the cell outside it, a corner twice. A
+  machine with one store on a pipe is joined at all of them, so its store links the runs on its different sides, as the four nozzles did.
+- **A machine with several goods on one pipe** [A]: the launch silo (kerosene and oxygen), the kerosene still (kerosene and chemfuel), the
+  ammonia converter and the urea works. At each edge it joins the store whose good is already on the pipe it faces, found once the
+  machines with one store are placed (`PipeNetRule.PortForEdge`). A pipe with no good yet joins the machine's first store that gives,
+  or else its first listed: the converter's ammonia, the silo's kerosene. An edge facing a good none of its stores is for stands apart.
+  Such a machine is never refused a place for a pipe beside it, and does not let a run through from one side to another, so two goods
+  never meet in it. Two such machines touching with no pipe between them do not join each other (agent's choice; none ships that way).
+- **What it changes in counting** [A]: two machines side by side meet at every pair of touching edges, which the map's pipes count as
+  one join, so a store is not shared twice; a pipe's inspect line counts the machines its run joins ("joining 3 machines"), not their
+  edge places. Sharing already took each store once a run.
+- **What went** [O]: the port arrows while placing and on a selected machine, the flange legs and their seven pictures (`Port`, and
+  the gas, liquid and heated `PipeLeg` and `PipeJoint`), and the measured flanges in the plants' XML.
+- **Save effects**: nothing about a run is saved, so a save loads with every plant joined at any edge. A pipe that met a machine's
+  side before still meets it; a pipe laid beside a side that had no port now joins too.
 
 ## A next game
 

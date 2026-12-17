@@ -11,6 +11,52 @@ public class PipeNetRuleTests
     static PipePort Port(int x, int z, int side, string gas) => new(new PipeCell(x, z), new PipeCell(x, z).Beside(side), gas);
 
     [Fact]
+    public void A_building_meets_the_cells_all_round_it_and_a_corner_twice()
+    {
+        // A 2 by 3 building at (0,0)..(1,2): two cells on each of its short sides, three on each long side.
+        List<(PipeCell at, PipeCell faces)> edges = PipeNetRule.Edges(0, 0, 1, 2).ToList();
+        Assert.Equal(2 * (2 + 3), edges.Count);
+        Assert.Equal(edges.Count, edges.Distinct().Count());
+        Assert.All(edges, edge => Assert.Equal(1, System.Math.Abs(edge.at.X - edge.faces.X) + System.Math.Abs(edge.at.Z - edge.faces.Z)));
+        Assert.All(edges, edge => Assert.False(edge.faces.X is >= 0 and <= 1 && edge.faces.Z is >= 0 and <= 2));
+        Assert.Contains((new PipeCell(0, 0), new PipeCell(-1, 0)), edges);
+        Assert.Contains((new PipeCell(0, 0), new PipeCell(0, -1)), edges);
+        // A pipe on any of those cells joins the building at that edge.
+        PipePort[] ports = PipeNetRule.Edges(0, 0, 1, 2).Select(edge => new PipePort(edge.at, edge.faces, "kerosene")).ToArray();
+        PipeRun run = Assert.Single(PipeNetRule.Runs(new HashSet<PipeCell> { new(3, 1), new(2, 1) }, ports));
+        Assert.Equal("kerosene", run.Gas);
+        Assert.Single(run.Ports);
+    }
+
+    [Fact]
+    public void An_edge_of_a_building_with_several_goods_joins_the_one_on_its_pipe()
+    {
+        // The launch silo's two inlets, both taking: the pipe's own good decides, and a pipe with none yet takes the first listed.
+        string[] silo = { "kerosene", "oxygen" };
+        bool[] takes = { false, false };
+        Assert.Equal(1, PipeNetRule.PortForEdge(silo, takes, "oxygen"));
+        Assert.Equal(0, PipeNetRule.PortForEdge(silo, takes, "kerosene"));
+        Assert.Equal(0, PipeNetRule.PortForEdge(silo, takes, ""));
+        Assert.Equal(-1, PipeNetRule.PortForEdge(silo, takes, "chemfuel"));
+        // The ammonia converter: an empty pipe is for what it makes.
+        Assert.Equal(2, PipeNetRule.PortForEdge(new[] { "hydrogen", "nitrogen", "ammonia" }, new[] { false, false, true }, ""));
+        // An empty holder among them takes a good none of the others is for.
+        Assert.Equal(1, PipeNetRule.PortForEdge(new[] { "kerosene", "" }, new[] { false, false }, "chemfuel"));
+    }
+
+    [Fact]
+    public void Machines_side_by_side_meet_at_each_pair_of_touching_edges()
+    {
+        // Two 1 by 2 buildings side by side touch along two cells: two short runs, which the map's pipes count as one join.
+        var ports = new List<PipePort>();
+        ports.AddRange(PipeNetRule.Edges(0, 0, 0, 1).Select(edge => new PipePort(edge.at, edge.faces, "nitrogen")));
+        ports.AddRange(PipeNetRule.Edges(1, 0, 1, 1).Select(edge => new PipePort(edge.at, edge.faces, "nitrogen")));
+        List<PipeRun> runs = PipeNetRule.Runs(new HashSet<PipeCell>(), ports);
+        Assert.Equal(2, runs.Count);
+        Assert.All(runs, run => Assert.Empty(run.Cells));
+    }
+
+    [Fact]
     public void A_run_takes_its_gas_from_its_ports_and_one_with_none_has_no_gas()
     {
         PipeRun run = Assert.Single(PipeNetRule.Runs(Row(1, 5), new[] { Port(0, 0, 1, "hydrogen"), Port(6, 0, 3, "hydrogen") }));

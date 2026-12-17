@@ -120,6 +120,11 @@ public class PhobosPlantDef : Def
         {
             if (part.key != care?.part && !services.Any(service => service.part == part.key)) yield return "nothing says what mending the part " + part.key + " takes";
         }
+        // The whole underside joins each pipe, so one port is all a store needs on it (Framework 0.760.0).
+        foreach (IGrouping<(string, PipeKind), PlantPort> same in ports.GroupBy(port => (port.vessel, port.Kind)).Where(group => group.Count() > 1))
+        {
+            yield return "the store " + same.Key.Item1 + " has " + same.Count() + " ports on the " + same.Key.Item2.ToString().ToLowerInvariant() + " pipe, and one is enough: its whole underside joins it";
+        }
         foreach (PlantPort port in ports)
         {
             int vessel = plant.Vessel(port.vessel);
@@ -234,7 +239,10 @@ public class PhobosLiquidDef : PhobosPipedDef
     public static PhobosLiquidDef? Of(ProcessVessel store) => Of<PhobosLiquidDef>(store);
 }
 
-/// <summary>A place on a building where one store joins a pipe: the cell of the building it is on, counted from its middle, and the side it looks out at.</summary>
+/// <summary>
+/// One store's join to a pipe. The whole underside of the building is laid with that pipe (Framework 0.760.0, the owner's direction of 17 Dec 2026, as the game's
+/// own conduits and pipes are): a pipe beside any of its edge cells joins it, and nothing marks where (<see cref="MapComponent_PhobosPipes"/>).
+/// </summary>
 public class PlantPort
 {
     [NoTranslate] public string vessel = "";
@@ -245,16 +253,8 @@ public class PlantPort
     /// <summary>Which pipe a holder joins when it names no good: the gas pipe unless it says otherwise.</summary>
     public PipeKind pipe;
     public PortRole role;
-    public IntVec2 cell;
-    public Rot4 side = Rot4.East;
-    /// <summary>Where the flange painted on the machine ends, in cells from the machine's middle, when that is not the middle of the port's cell: a short leg
-    /// of pipe is drawn from it to the pipe. None, and the pipe comes straight in.</summary>
-    public Vector2 flange;
 
-    public bool HasLeg => flange != Vector2.zero;
     public PipeKind Kind => liquid != null ? (liquid.heated ? PipeKind.Heated : PipeKind.Liquid) : gas != null ? PipeKind.Gas : pipe;
     /// <summary>The good it is for, gas or liquid; null for a holder.</summary>
     public PhobosPipedDef? Good => liquid != null ? liquid : gas;
-    public IntVec3 At(IntVec3 middle, Rot4 rotation) => middle + cell.ToIntVec3.RotatedBy(rotation);
-    public Rot4 Side(Rot4 rotation) => new(side.AsInt + rotation.AsInt);
 }

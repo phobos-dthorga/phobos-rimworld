@@ -6,7 +6,7 @@ using Verse;
 namespace Phobos.Framework.Plants;
 
 /// <summary>
-/// One cell of gas pipe (Framework 0.425.0): it takes the colour of its run's gas and reaches out to the pipes and ports beside it. It saves nothing of its own.
+/// One cell of gas pipe (Framework 0.425.0): it takes the colour of its run's gas and reaches out to the pipes and machines beside it. It saves nothing of its own.
 /// The liquid pipe is the same piece on the other network (<see cref="Building_PhobosLiquidPipe"/>); the class keeps its name, as saves name it.
 /// </summary>
 public class Building_PhobosGasPipe : Building
@@ -15,7 +15,8 @@ public class Building_PhobosGasPipe : Building
     static readonly Color Unfed = new(0.55f, 0.56f, 0.58f);
 
     PhobosPipedDef? carried, clash;
-    int ports;
+    /// <summary>How many machines its run joins (Framework 0.760.0: machines, not the edge cells they meet it at).</summary>
+    int machines;
     Graphic? linked;
 
     /// <summary>Which pipe it is.</summary>
@@ -47,7 +48,7 @@ public class Building_PhobosGasPipe : Building
     /// <summary>What its run carries now.</summary>
     internal void Carry(PhobosPipedDef? now, PhobosPipedDef? second, int joined)
     {
-        ports = joined;
+        machines = joined;
         clash = second;
         if (carried == now) return;
         carried = now;
@@ -65,7 +66,7 @@ public class Building_PhobosGasPipe : Building
         var text = new StringBuilder(base.GetInspectString());
         if (text.Length > 0) text.AppendLine();
         if (carried != null && clash != null) text.Append("PhobosPipe_Clash".Translate(carried.LabelCap.Named("ONE"), clash.label.Named("OTHER")));
-        else if (carried != null) text.Append("PhobosPipe_Carries".Translate(carried.LabelCap.Named("GAS"), ports.Named("COUNT")));
+        else if (carried != null) text.Append("PhobosPipe_Carries".Translate(carried.LabelCap.Named("GAS"), machines.Named("COUNT")));
         else text.Append("PhobosPipe_Unfed".Translate());
         return text.ToString();
     }
@@ -83,7 +84,7 @@ public class Building_PhobosLiquidPipe : Building_PhobosGasPipe
     protected override Color UnfedColour => Unfed;
 }
 
-/// <summary>The pipe's picture, joined to the pipes beside it and to the ports that look at it.</summary>
+/// <summary>The pipe's picture, joined to the pipes beside it and to the machines whose edges it lies against.</summary>
 public sealed class Graphic_PhobosGasPipe : Graphic_Linked
 {
     public Graphic_PhobosGasPipe(Graphic subGraphic) : base(subGraphic) { }

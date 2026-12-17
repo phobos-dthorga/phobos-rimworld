@@ -4,6 +4,31 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.760.0] - 2026-12-17 - Draft
+
+For D'thorga Chemistry 0.19.0, from the owner's direction of 17 Dec 2026 that our storage silos, tanks and refineries take their pipes as the game's own conduits do (docs/development/tank-farm.md, "Any edge, as built"). No setting is new or changed. Which store a pipe joins on a machine with several goods on one pipe is the agent's choice, for the owner to revise.
+
+### Changed
+
+- **A pipe beside any side of a machine joins it**: every edge cell of a machine is laid with the gas, liquid or heated pipe it needs,
+  as the game's own conduits are, so there is no particular place to connect.
+- **A machine with several goods on one pipe joins each pipe to its own good**: at each edge it takes the store whose good is already
+  on the pipe beside it, and a pipe with nothing on it yet joins what the machine makes. Such a machine never lets one pipe through to
+  another, so two goods never meet in it.
+- **A pipe's inspect line counts the machines its run joins**, not the places it meets them.
+- **No arrows mark where a machine takes its pipes**, neither while placing nor on a selected machine, and no short legs of pipe are
+  drawn from a machine's painted flange any more.
+
+### For modders
+
+- For modders: PlantPort no longer has cell, side or flange; a store has one port on each pipe, and a config error says so where it has
+  more. PipeNetRule.Edges gives a footprint's edge cells and PipeNetRule.PortForEdge chooses a port at an edge.
+  MapComponent_PhobosPipes.MayPlace now takes the ThingDef too, and PipeAt and PipeMarks.Draw and PrintLeg are gone.
+
+### Save compatibility
+
+- Safe both ways. Nothing about a run is saved, so a save loads with every machine joined at any edge.
+
 ## [0.759.0] - 2026-12-17 - Draft
 
 For D'thorga Signals and Society 0.515.0's interceptors against InterRim Ballistic Missile's warheads (docs/development/strategic-submarine-tubes.md,

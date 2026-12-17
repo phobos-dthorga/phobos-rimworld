@@ -55,13 +55,10 @@
         </goods>
       </li>
     </hatches>
-    <!-- The liquid pipe (Chemistry 0.12.0, TF3): a holder at each of the four painted nozzles, so a pipe may come from any side. It takes the first liquid that
-         comes that it can keep and is then for that one until it is empty, as its hatch is. Flanges are each nozzle's tip, in cells from the middle. -->
+    <!-- The liquid pipe (Chemistry 0.12.0, TF3): a holder, its whole underside laid with the liquid pipe (Chemistry 0.19.0), so a pipe beside any edge joins
+         it. It takes the first liquid that comes that it can keep and is then for that one until it is empty, as its hatch is. -->
     <ports>
-      <li><vessel>fuel</vessel><pipe>Liquid</pipe><role>Holds</role><cell>(-1,1)</cell><side>West</side><flange>(-2.15,0.14)</flange></li>
-      <li><vessel>fuel</vessel><pipe>Liquid</pipe><role>Holds</role><cell>(2,1)</cell><side>East</side><flange>(2.14,0.14)</flange></li>
-      <li><vessel>fuel</vessel><pipe>Liquid</pipe><role>Holds</role><cell>(0,2)</cell><side>North</side><flange>(-0.01,2.22)</flange></li>
-      <li><vessel>fuel</vessel><pipe>Liquid</pipe><role>Holds</role><cell>(0,-1)</cell><side>South</side><flange>(-0.01,-2.15)</flange></li>
+      <li><vessel>fuel</vessel><pipe>Liquid</pipe><role>Holds</role></li>
     </ports>
   </Phobos.Framework.Plants.PhobosPlantDef>
 
@@ -104,13 +101,10 @@
         <goods><li><thing>PhobosLiquidOxygen</thing><kilograms>1</kilograms></li></goods>
       </li>
     </hatches>
-    <!-- The liquid pipe (Chemistry 0.12.0, TF3): a holder at each of the four painted nozzles, so a pipe may come from any side. It takes the first liquid that
-         comes that it can keep and is then for that one until it is empty, as its hatch is. Flanges are each nozzle's tip, in cells from the middle. -->
+    <!-- The liquid pipe (Chemistry 0.12.0, TF3): a holder, its whole underside laid with the liquid pipe (Chemistry 0.19.0), so a pipe beside any edge joins
+         it. It takes the first liquid that comes that it can keep and is then for that one until it is empty, as its hatch is. -->
     <ports>
-      <li><vessel>cold</vessel><pipe>Liquid</pipe><role>Holds</role><cell>(-1,1)</cell><side>West</side><flange>(-2.15,0.14)</flange></li>
-      <li><vessel>cold</vessel><pipe>Liquid</pipe><role>Holds</role><cell>(2,1)</cell><side>East</side><flange>(2.14,0.14)</flange></li>
-      <li><vessel>cold</vessel><pipe>Liquid</pipe><role>Holds</role><cell>(0,2)</cell><side>North</side><flange>(-0.01,2.22)</flange></li>
-      <li><vessel>cold</vessel><pipe>Liquid</pipe><role>Holds</role><cell>(0,-1)</cell><side>South</side><flange>(-0.01,-2.15)</flange></li>
+      <li><vessel>cold</vessel><pipe>Liquid</pipe><role>Holds</role></li>
     </ports>
   </Phobos.Framework.Plants.PhobosPlantDef>
 

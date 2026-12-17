@@ -170,7 +170,7 @@
     </sounds>
     <lightSound>PhobosChemistry_KilnLight</lightSound>
     <ports>
-      <li><vessel>gas</vessel><gas>PhobosGas_CarbonDioxide</gas><role>Gives</role><cell>(1,0)</cell><side>East</side><flange>(1.71,0.44)</flange></li>
+      <li><vessel>gas</vessel><gas>PhobosGas_CarbonDioxide</gas><role>Gives</role></li>
     </ports>
     <!-- A log stands for 1.5 kg of dry wood, not the game's 0.4 (authored): a whole tree weighs more than the game's logs from it. Marble is limestone that has been
          squeezed and baked, and burns to the same lime. -->

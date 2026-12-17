@@ -51,6 +51,9 @@ public static class PipeNetRule
             runs.Add(run);
         }
         foreach (KeyValuePair<PipeCell, int> cell in groupOf) of[cell.Key] = runs[cell.Value];
+        // A port on each edge cell of a building (Framework 0.760.0) makes many more of them, so those that may meet another port are found by their cells, not by
+        // going through them all for each.
+        var looking = new Dictionary<(PipeCell at, PipeCell faces), List<int>>();
         for (int i = 0; i < ports.Count; i++)
         {
             PipePort port = ports[i];
@@ -62,18 +65,66 @@ public static class PipeNetRule
                 continue;
             }
             // Two ports that look straight at each other: one short run with no pipe in it, noted once.
-            for (int j = i + 1; j < ports.Count; j++)
+            if (looking.TryGetValue((port.Faces, port.At), out List<int>? facing))
             {
-                if (ports[j].At != port.Faces || ports[j].Faces != port.At) continue;
-                var touching = new PipeRun();
-                touching.Ports.Add(i);
-                touching.Ports.Add(j);
-                touching.Take(port.Gas);
-                touching.Take(ports[j].Gas);
-                runs.Add(touching);
+                foreach (int j in facing)
+                {
+                    var touching = new PipeRun();
+                    touching.Ports.Add(j);
+                    touching.Ports.Add(i);
+                    touching.Take(ports[j].Gas);
+                    touching.Take(port.Gas);
+                    runs.Add(touching);
+                }
             }
+            if (!looking.TryGetValue((port.At, port.Faces), out List<int>? mine)) looking[(port.At, port.Faces)] = mine = new List<int>();
+            mine.Add(i);
         }
         return runs;
+    }
+
+    /// <summary>
+    /// Where a building of these cells meets the cells around it (Framework 0.760.0): each edge cell and each cell beside it outside the building, a corner
+    /// twice. The whole underside is laid with the building's pipe, as the game's own conduits are, so a pipe on any of them joins it.
+    /// </summary>
+    public static IEnumerable<(PipeCell at, PipeCell faces)> Edges(int minX, int minZ, int maxX, int maxZ)
+    {
+        for (int x = minX; x <= maxX; x++)
+        {
+            yield return (new PipeCell(x, maxZ), new PipeCell(x, maxZ + 1));
+            yield return (new PipeCell(x, minZ), new PipeCell(x, minZ - 1));
+        }
+        for (int z = minZ; z <= maxZ; z++)
+        {
+            yield return (new PipeCell(maxX, z), new PipeCell(maxX + 1, z));
+            yield return (new PipeCell(minX, z), new PipeCell(minX - 1, z));
+        }
+    }
+
+    /// <summary>
+    /// Which of a building's ports on one pipe an edge joins, where it has more than one there (Framework 0.760.0): the one for the good already on what the edge
+    /// faces; where that has none yet, the building's first that gives, or else its first. -1 where the good there is none of its ports', so it stands apart.
+    /// </summary>
+    /// <param name="goods">The good each port is for now, "" for an empty holder.</param>
+    /// <param name="gives">Whether each port gives.</param>
+    /// <param name="there">The good on the pipe or port the edge faces, "" for none yet.</param>
+    public static int PortForEdge(IReadOnlyList<string> goods, IReadOnlyList<bool> gives, string there)
+    {
+        if (there != "")
+        {
+            int empty = -1;
+            for (int i = 0; i < goods.Count; i++)
+            {
+                if (goods[i] == there) return i;
+                if (goods[i] == "" && empty < 0) empty = i;
+            }
+            return empty;
+        }
+        for (int i = 0; i < gives.Count; i++)
+        {
+            if (gives[i]) return i;
+        }
+        return goods.Count > 0 ? 0 : -1;
     }
 
     /// <summary>Less than this in a store is nothing, moles: a litre or so, which the next gas sweeps out with it.</summary>

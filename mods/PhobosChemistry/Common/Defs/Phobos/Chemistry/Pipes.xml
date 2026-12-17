@@ -70,7 +70,7 @@
   <ThingDef ParentName="PhobosChemistry_GasPipeBase">
     <defName>PhobosChemistry_GasPipeUnderFloor</defName>
     <label>gas pipe under the floor</label>
-    <description>The same pipe, laid in a trench where nobody sees it or trips over it. It shows while gas pipes or machines with gas ports are being placed.</description>
+    <description>The same pipe, laid in a trench where nobody sees it or trips over it. It shows while gas pipes or machines that join them are being placed.</description>
     <drawerType>None</drawerType>
     <statBases>
       <MaxHitPoints>100</MaxHitPoints>
@@ -132,7 +132,7 @@
   <ThingDef ParentName="PhobosChemistry_LiquidPipeBase">
     <defName>PhobosChemistry_LiquidPipeUnderFloor</defName>
     <label>liquid pipe under the floor</label>
-    <description>The same liquid pipe, laid in a trench where nobody sees it or trips over it. It shows while liquid pipes or machines with liquid ports are being placed.</description>
+    <description>The same liquid pipe, laid in a trench where nobody sees it or trips over it. It shows while liquid pipes or machines that join them are being placed.</description>
     <drawerType>None</drawerType>
     <uiOrder>103</uiOrder>
     <statBases>

@@ -61,7 +61,7 @@
   <ThingDef ParentName="PhobosChemistry_HeatedPipeBase">
     <defName>PhobosChemistry_HeatedPipeUnderFloor</defName>
     <label>heated asphalt pipe under the floor</label>
-    <description>The same heated asphalt pipe, laid in a trench where nobody sees it or trips over it. It shows while heated pipes or machines with asphalt ports are being placed.</description>
+    <description>The same heated asphalt pipe, laid in a trench where nobody sees it or trips over it. It shows while heated pipes or machines that join them are being placed.</description>
     <drawerType>None</drawerType>
     <uiOrder>105</uiOrder>
     <statBases>
