@@ -158,6 +158,22 @@ public static class TownLosses
     }
 
     /// <summary>
+    /// A town struck by a missile while no map of it is open, settled by sums (Framework 0.747.0; docs/development/strategic-submarine-tubes.md,
+    /// TB7): the people its warhead's figures say, lost as a beaten raid's are. Others hear of it through <see cref="Lost"/>. The town, or
+    /// null when the setting is off.
+    /// </summary>
+    public static Settlement? Struck(Settlement town, int count)
+    {
+        if (!On || count <= 0 || town == null || Read() is not { } lists) return null;
+        Add(lists, town, count);
+        if (Seen.Wants("world.town-losses-struck", null))
+            Seen.Note("world.town-losses-struck", null, town.LabelCap + ": " + count, null,
+                new[] { new KeyValuePair<string, double>("count", count), new KeyValuePair<string, double>("felt", Felt(town)) });
+        Lost?.Invoke(town, count);
+        return town;
+    }
+
+    /// <summary>
     /// The home town of a raid, from its people (Framework 0.543.0, for VehicleRaid's vehicles, VR13 and VR15): the town the first of them still watched was noted against,
     /// else the latest raid of this faction still watched. Null with none.
     /// </summary>

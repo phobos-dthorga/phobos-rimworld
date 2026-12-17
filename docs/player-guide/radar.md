@@ -256,6 +256,28 @@ an enemy's scout over your zone. Tribal and medieval factions never do. **Whoeve
 The real thing: North America's first air defence identification zones date from 1950, and the US rule today asks for a filed flight
 plan and a working two-way radio to fly into one.
 
+## Silos: our own missile, and a missile defence
+
+- **Two silos, from the Radio menu, each holding one missile**: a **strike silo** (research: Medium-range missiles, after the
+  anti-satellite missile) and an **interceptor silo** (research: Missile defence, after medium-range missiles and long-range air
+  defence). Craft their missiles at the fabrication bench; haulers load one into each silo. Both need power and the open sky, and both
+  throw their missile out cold, so nobody nearby is burnt.
+- **Strike silo: press "Launch at a place"** and pick a town or camp on the world map. Over each tile the pointer says why not, or how
+  far and how long. **Only a faction you are already at war with**, within 3,000 km. A camp can be struck only while your people have
+  its map open.
+- **The missile flies by honest sums**: about 7 minutes plus 2.3 for each 1,000 km, game time, so a strike at 3,000 km lands in about
+  14 game minutes. You can follow it on the world map, and your radar sees it climb.
+- **What it does**: on an open map, a high-explosive warhead bursts in the map's middle, the game's bomb damage out to 8 cells.
+  **Under thick rock roof it bursts on the mountain** and hurts nothing below. **A town with no map open loses 4 of its people**, which
+  thins its defenders for a while, and the town remembers being struck. A letter says which happened.
+- **Interceptor silo: it fires by itself**, at a hostile missile coming down within 200 km, **only once a radar of the colony holds
+  it**, and only if more of its flight is left than the interceptor's 2 game minutes. **Build radar first**: without one it never fires,
+  and its inspect line says so. **Two silos send two at one warhead**; a warhead engaged is stopped, with no dice. A letter says when one
+  was stopped.
+- **Who fires at you today**: no other faction fires these missiles yet. InterRim Ballistic Missile's missiles are not met by our interceptors yet.
+  In development mode, "Missiles: a hostile missile at this colony" sends one from the nearest hostile town, to try the defence.
+- No setting is new: **Launch smoke** and **Launch backblasts hurt people** (D'thorga Framework, General page) apply as to every launch.
+
 ## Seeing over the horizon
 
 **A radar that bounces its beam off the sky.** It sees aircraft, pods and shuttles **17 to 100 tiles away** on one side, and warns of drop and air raids **up to a day ahead**.

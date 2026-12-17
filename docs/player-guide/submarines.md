@@ -87,6 +87,16 @@ sound you can hear, so its noise never gives it away.
   working on the colony's own project, and both show as in progress. **With Nice Research Tab, choose it directly** rather than
   queueing it ahead of others, or the queue waits for it.
 
+## The measuring hull's tubes
+
+- **Eight tubes, loaded from her hold**: put medium-range missiles (made at the fabrication bench, research from D'thorga Signals and
+  Society) in her hold, then press **Load tubes from the hold**. **Empty tubes into the hold** takes them back out.
+- **Launch from a tube** picks a town or camp on the world map, as a strike silo does: only a faction you are at war with, within
+  3,000 km. It works on a map and from the world map while she travels.
+- **She launches only on the surface or at launch depth (50 m)**, holding steady: deep, or while changing depth, the button is greyed
+  and says why. **Every launch is loud**: listeners nearby can hear where she is.
+- What the missile does when it lands, and the missile defence, are in [radar and air defence](radar.md#silos-our-own-missile-and-a-missile-defence).
+
 ## The two refits
 
 **Choose one: they exclude each other**, and each gives the hull a different picture. To change your mind, remove one in the

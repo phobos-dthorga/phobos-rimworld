@@ -73,7 +73,7 @@ clear water at its end.
 | **Regions** | A set for each hull width on a map. **The large workboat is 9 wide too**, so the two share one set [I] |
 | **On the world map** | One icon. Her size costs nothing there, and that is where she spends her life |
 | **Depth of water** | None is read. The game's sea is never deeper than 500 metres in any case [C, from [Part F](submarine-finding-and-depth.md)] |
-| **Her depths** | Part F's ladder, built in D'thorga Framework 0.729.0: her submersible comp will name `Phobos_DepthLadder_Patrol` (surfaced, periscope 18 m, launch 50 m, deep 200 m) with a `testDepthMetres` of 400, a Typhoon's [S], and a `pressureHullPart` of her pressure hulls. The measuring hull names no ladder or depth of its own and takes the comp's defaults: it is for one recording |
+| **Her depths** | Part F's ladder, built in D'thorga Framework 0.729.0: her submersible comp will name `Phobos_DepthLadder_Patrol` (surfaced, periscope 18 m, launch 50 m, deep 200 m) with a `testDepthMetres` of 400, a Typhoon's [S], and a `pressureHullPart` of her pressure hulls. The measuring hull names the same ladder and test depth since Submarines 0.4.0 [A], so her tubes launch only surfaced or at launch depth ([her tubes](strategic-submarine-tubes.md), TB13) |
 
 ### Her look: Typhoon-inspired [O], our own [A]
 

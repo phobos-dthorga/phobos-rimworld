@@ -205,6 +205,17 @@
       </li>
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosSubmersible">
         <spottedSound>PhobosVehicles_SonarPing</spottedSound>
+        <!-- Her ladder and test depth (Submarines 0.4.0), so her tubes launch only surfaced or at launch depth
+             (docs/development/strategic-submarine-tubes.md, TB13). 400 m is a Typhoon's test depth [S]. -->
+        <depthLadder>Phobos_DepthLadder_Patrol</depthLadder>
+        <testDepthMetres>400</testDepthMetres>
+      </li>
+      <!-- Her eight tubes (SB47's eight [A]), each holding one missile loaded from her hold. The launch picture borrows the satellite
+           missile's body until her own is drawn. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosLaunchTubes">
+        <tubes>8</tubes>
+        <look>PhobosLaunch_ColdSilo</look>
+        <bodyTexPath>Phobos/Radio/Things/SkyGear/SatelliteMissile</bodyTexPath>
       </li>
     </comps>
   </Vehicles.VehicleDef>

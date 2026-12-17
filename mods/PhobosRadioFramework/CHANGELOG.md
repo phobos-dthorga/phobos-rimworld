@@ -5,6 +5,29 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.505.0] - 2026-12-17 - Draft
+
+No setting is new or changed. The owner asked for it on 17 Dec 2026: our own missile in a land silo and a missile defence of ours, so
+inland colonies have them too (docs/development/strategic-submarine-tubes.md). The silos and missiles borrow the anti-satellite launcher's pictures until their own are drawn. Needs D'thorga
+Framework 0.747.0.
+
+### Added
+
+- **A strike silo launches our own medium-range missile at a town or camp of a faction at war with you**, up to 3,000 km away. Pick
+  the place on the world map: the pointer says why a place is refused, or how far it is and how long the missile will take. The
+  hatch opens, the missile is thrown clear and lights above the silo, and it shows on the world map and on your radar until it lands.
+  A town with no map open loses people, and remembers being struck from the air, with one of its radios knocked out.
+- **An interceptor silo stops missiles coming down on the colony**, once a radar of yours holds them: two interceptors at each
+  warhead, fired by themselves when they can still meet it, each silo saying what it waits for. Without a working radar they wait.
+- Research: medium-range missiles (after the anti-satellite missile) and missile defence (after it and long-range air defence). Both
+  missiles are made at the fabrication bench, and no trader sells them.
+- **A missile in flight is a radar contact**: your own are shown as ours, and one flying at the colony sends the incoming warning as
+  soon as a radar sees it.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
 ## [0.504.0] - 2026-12-17 - Draft
 
 No setting is new or changed. The owner's report of 17 Dec 2026, a C-17 landed at a Merchant's Guild with buttons missing, and their pick

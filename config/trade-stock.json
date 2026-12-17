@@ -2252,6 +2252,12 @@
       ],
       "note": "owner, 14 Dec 2026, card ts-satellites: only our parts trader's ship sells it, rarely (Signals and Society's Traders_Stock.xml)"
     },
+    "PhobosRadio_StrikeMissile": {
+      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB5 and TB20)"
+    },
+    "PhobosRadio_Interceptor": {
+      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB5 and TB20)"
+    },
     "PhobosRadio_SatelliteReconDownlinkX": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },

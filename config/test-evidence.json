@@ -1616,6 +1616,22 @@
       "carried out": [{"key": "framework.store-emptying", "variant": "PhobosChemistry_FuelTank"}],
       "emptied": [{"key": "framework.store-emptied", "variant": "PhobosChemistry_FuelTank"}]
     }},
+    "2653": {"parts": {
+      "launched": [{"key": "framework.missile-launch", "variant": "strike", "expect": {"km": "> 0"}}]
+    }},
+    "2654": {"parts": {
+      "by sums": [{"key": "framework.missile-strike", "variant": "BySums"}],
+      "the town's losses": [{"key": "world.town-losses-struck", "expect": {"count": "> 0"}}],
+      "on a map": [{"key": "framework.missile-strike", "variant": "OnMap"}],
+      "on the mountain": [{"key": "framework.missile-strike", "variant": "OnMountain"}]
+    }},
+    "2655": {"parts": {
+      "warned": [{"key": "radio.radar-inbound", "variant": "Missile"}],
+      "two sent": [{"key": "framework.missile-engaged", "variant": "2"}],
+      "interceptor launched": [{"key": "framework.missile-launch", "variant": "intercept"}],
+      "stopped": [{"key": "framework.missile-stopped"}]
+    }},
+    "2656": [{"key": "framework.missile-launch", "variant": "tube", "expect": {"km": "> 0"}}],
     "2644": {"parts": {
       "kerosene piped": [{"key": "framework.liquid-shared", "variant": "PhobosLiquid_RocketKerosene"}],
       "oxygen piped": [{"key": "framework.liquid-shared", "variant": "PhobosLiquid_LiquidOxygen"}],

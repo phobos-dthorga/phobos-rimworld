@@ -4,6 +4,32 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.747.0] - 2026-12-17 - Draft
+
+No setting is new or changed: the launch kit's Launch smoke and Launch backblasts hurt people apply to every launch here, and a strike
+on a town with no map open counts against it only with A beaten raid weakens the town it came from on. The owner asked for it on 17 Dec 2026: the strategic
+submarine's tubes and a missile defence of ours, the land half first (docs/development/strategic-submarine-tubes.md, TB1 to TB27). The
+silos and their missiles are in D'thorga Signals and Society 0.505.0, and her tubes in D'thorga Submarines 0.4.0.
+
+### Added
+
+- **Missiles fly across the world map**: a missile launched from a silo or a submarine's tube is seen on the world map along its whole
+  way, takes the time a real ballistic flight would (about half an hour to cross 10,000 km), and arrives where it was sent. On a map
+  that is open, its warhead bursts in the middle, or harmlessly on the rock where a mountain roofs the middle; on a town with no map
+  open, the town loses people as a beaten raid's town does.
+- **A missile coming down on the colony can be stopped**: interceptors fire at it once a radar holds it, two at each warhead, and
+  stop it if they can meet it before it lands. No other faction fires missiles yet, so a development action, Missiles: a hostile
+  missile at this colony, sends one to see it working.
+- For modders: a launch bay (CompProperties_PhobosLaunchBay) fires any load named by a PhobosLaunchLoadExtension, its figures in XML;
+  WorldObject_PhobosMissile flies them, MissileStrikes settles where they land, and MissileDefence answers incoming missiles from any
+  IIncomingMissileSource. BallisticRule and MissileDefenceRule hold the sums; TownLosses.Struck counts a town's losses from a strike.
+- For modders: CompPhobosLaunchTubes gives a vehicle tubes loaded from its hold, and CompPhobosSubmersible.TubesMayLaunch says
+  whether a submarine is at a depth to fire them.
+
+### Save compatibility
+
+- Safe to add to a running save. A missile in flight, and what each tube holds, are kept across a save.
+
 ## [0.746.0] - 2026-12-17 - Draft
 
 No setting is new or changed. The owner asked for both on 17 Dec 2026: a fuel tank told which fuel it takes, and a way to empty a

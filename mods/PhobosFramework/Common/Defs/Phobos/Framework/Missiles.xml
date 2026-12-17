@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A missile of ours in flight across the world (Framework 0.747.0; docs/development/strategic-submarine-tubes.md, TB10). Its mark is the game's own
+       travelling-pods texture until one of ours is drawn. Saved, so a missile in flight lands on time after a load. -->
+  <WorldObjectDef>
+    <defName>PhobosFramework_Missile</defName>
+    <label>missile</label>
+    <description>A missile in flight, high above the air, on its way to where it was fired.</description>
+    <worldObjectClass>Phobos.Framework.Launch.WorldObject_PhobosMissile</worldObjectClass>
+    <texture>World/WorldObjects/TravelingTransportPods</texture>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/WorldObjects/Expanding/TravelingTransportPods</expandingIconTexture>
+    <expandingIconPriority>62</expandingIconPriority>
+    <selectable>true</selectable>
+  </WorldObjectDef>
+</Defs>

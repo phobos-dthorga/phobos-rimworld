@@ -1,0 +1,58 @@
+using System.Collections.Generic;
+using Phobos.Framework.Launch;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+
+namespace Phobos.Radio.Services;
+
+/// <summary>
+/// Our missiles with our radars (Radio 0.505.0; docs/development/strategic-submarine-tubes.md, TB8, TB12 and TB21). Every missile of ours in flight
+/// is a radar target of kind Missile, flying as high as its sums say, so it is seen far and comes over the horizon as it climbs; the player's own
+/// answers as a friend, and another faction's flying at the colony is inbound, so the first radar to see it sends the warning letter. The
+/// Framework's missile defence asks this mod whether a map's radar holds a missile (<see cref="MissileDefence.Holds"/>): without a radar that
+/// does, no interceptor fires. A town struck with no map open remembers it, in its past.
+/// <para>Cost: one radar target a missile in flight, at the radar's own look; one look at a map's contacts for each warhead a ready battery weighs,
+/// every 250 ticks while a hostile one flies; nothing with none in the air.</para>
+/// </summary>
+[StaticConstructorOnStartup]
+public static class RadioMissiles
+{
+    /// <summary>A warhead's radar size, in m² [authored]: a re-entry body is small, smaller than a fighter (the same figure as InterRim Ballistic
+    /// Missile's missiles are given).</summary>
+    public const double MissileSquareMetres = 0.1;
+
+    static RadioMissiles()
+    {
+        RadarTargets.Register(new Targets());
+        MissileDefence.Holds = Holds;
+        // The town remembers it as the living sky's crossfire does (LR11): struck from the air, with a radio of its knocked out.
+        MissileStrikes.StruckTown += static (town, _, _) => TownHappenings.Happen(town, SkyTrafficDefOf.PhobosRadio_PastPlayStruck);
+    }
+
+    /// <summary>Whether this map's radar picture holds the missile now: by its own radars, another colony's over the data link, or a report.</summary>
+    static bool Holds(Map map, object key)
+    {
+        if (map.GetComponent<MapComponent_PhobosRadar>() is not { AnyEyes: true } picture) return false;
+        foreach (RadarContact contact in picture.Contacts())
+            if (contact.Key == key && !contact.Ais) return true;
+        return false;
+    }
+
+    sealed class Targets : IRadarTargetSource
+    {
+        public void Collect(List<RadarTarget> into)
+        {
+            foreach (WorldObject_PhobosMissile missile in WorldObject_PhobosMissile.InAir)
+            {
+                if (missile.Stopped) continue;
+                PlanetTile tile = RadarTargets.TileUnder(missile, missile.DrawPos, missile.From);
+                if (!tile.Valid) continue;
+                bool ours = missile.Faction == Faction.OfPlayer;
+                bool inbound = missile.HostileToPlayer && Find.WorldObjects.MapParentAt(missile.To) is { Faction: { IsPlayer: true } };
+                string label = missile.Load?.LabelCap ?? missile.def.LabelCap;
+                into.Add(new RadarTarget(missile, tile, missile.HeightMetres, MissileSquareMetres, missile.Faction, label, RadarContactKind.Missile, ours, inbound));
+            }
+        }
+    }
+}

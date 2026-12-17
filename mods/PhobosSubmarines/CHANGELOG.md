@@ -4,6 +4,24 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-17 - Draft
+
+No setting is new or changed. The owner asked for her tubes on 17 Dec 2026, on the measuring hull until her own art arrives
+(docs/development/strategic-submarine-tubes.md, TB13 and TB14). Her launch borrows the anti-satellite missile's picture. Needs D'thorga
+Framework 0.747.0 and D'thorga Signals and Society 0.505.0.
+
+### Added
+
+- **The measuring hull has eight missile tubes**: load them from her hold, then launch at a town or camp of a faction at war with
+  you, on a map or from the world map, as a strike silo does. She launches only on the surface or at launch depth, holding steady,
+  and every launch is loud enough to give her away. Unload the tubes into her hold at any time.
+- **The measuring hull dives by the patrol boat's depths**: surfaced, periscope depth, launch depth and deep, down to a test depth of
+  400 m.
+
+### Save compatibility
+
+- Safe to add to a running save. A measuring hull already at sea takes her ladder and tubes, empty, at the next load.
+
 ## [0.3.0] - 2026-12-16 - Draft
 
 No setting is new or changed. The owner's answer to card sp-candle-source, "Traders and D'thorga Chemistry" (docs/development/strategic-submarine-plant.md,

@@ -281,6 +281,9 @@ authored, as the radio's rules ask.
 
 ## Part H: her tubes (SB47 to SB51)
 
+**Part H has its own record, [her tubes, our missile and a missile defence](strategic-submarine-tubes.md)** (17 Dec 2026, TB1 to TB27,
+with SB62): a tube is one launch bay of the Framework's core, a land silo another, and the land half is built first.
+
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
 | --- | --- | --- | --- | --- |
 | SB47 | **A tube is a bay** [A] | Eight tubes [A; the real boat had twenty, S], each a bay of the vehicle standard that takes one load. What a tube may hold is a Def, so another mod can add a load in XML | **Lets** one boat be several, by what she carries. **Stops** her carrying everything at once. **Noticed by** the weight budget, and anyone who counts tubes (SB54) | None |

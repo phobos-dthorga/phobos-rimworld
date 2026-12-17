@@ -5,7 +5,7 @@ missile tubes ahead of the sail. She lies at a berth, modest outside and large i
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.3.0, built 16 December 2026 for House D'thorga.
+Version 0.4.0, built 17 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -26,7 +26,7 @@ Version 0.3.0, built 16 December 2026 for House D'thorga.
 
 | Thing | What it is | Where to find it |
 | --- | --- | --- |
-| **Measuring hull, 9 by 45** | A plain submarine hull of her size, with a helmsman's place and room for eight crew, that sails and dives as the X-1 test hull does | Development mode only: the dev action **Vehicle systems: spawn a submersible** |
+| **Measuring hull, 9 by 45** | A plain submarine hull of her size, with a helmsman's place and room for eight crew, that sails and dives by the patrol boat's four depths, with eight missile tubes loaded from her hold ([her tubes](../../docs/player-guide/submarines.md#the-measuring-hulls-tubes)) | Development mode only: the dev action **Vehicle systems: spawn a submersible** |
 | **Electrolyser** and **scrubber** | Make oxygen from water, and take carbon dioxide out of the air, for 12 people each, on power | Development mode only: the spawner |
 | **Air burner**, **still** | Burns off what else gathers in sealed air (without one the plant serves a fifth fewer); makes fresh water from the sea | Development mode only: the spawner |
 | **Candle furnace** and **canister bed**, with **chlorate candles** and **lithium hydroxide canisters** | Air for a bad day, with no power: used only when the plant falls short | Development mode only: the spawner |

@@ -162,6 +162,9 @@ public class CompPhobosSubmersible : VehicleComp
     public int TargetRung => targetRung;
     /// <summary>Whether it is moving between rungs now.</summary>
     public bool MovingRungs => rung != targetRung;
+    /// <summary>Whether her tubes may fire now (docs/development/strategic-submarine-tubes.md, TB13): on the surface, or held at a rung the
+    /// ladder marks for launching; never while changing depth.</summary>
+    public bool TubesMayLaunch => !MovingRungs && (rung == 0 || RungAt(rung).Launch);
     /// <summary>Its ladder, or null for the two-rung default.</summary>
     public PhobosDepthLadderDef? Ladder => Props.depthLadder is { Count: >= 2 } ladder ? ladder : null;
     /// <summary>How many rungs it has.</summary>
