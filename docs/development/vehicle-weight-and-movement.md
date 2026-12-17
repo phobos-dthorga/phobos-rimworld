@@ -46,7 +46,10 @@ flattens trees, rams walls and people, and rocks when its gun fires. Players lov
 | Cramped places and route finding are its weak spots; its author agrees route finding is hard | [players] | The thing to avoid copying |
 | It is days old | its page | Everything above may change |
 
-**A player may still run both.** We do not break it on purpose, and one small fix of ours would help them (`trailer-moved-notice` in `config/decisions.json`).
+**A player may still run both.** We do not break it on purpose, and one small fix of ours would help them: telling other mods that
+a towed trailer has moved. **The owner's answer (18 Dec 2026): "Yes, the next time someone works on towing"**; the other option offered was "Only if a player reports it". Not built.
+Whoever next works on towing adds Vehicle Framework's own "this vehicle was moved" message where we set a towed vehicle's place (`Hitch/CompPhobosHitch.cs` and
+`Hitch/TowTravel.cs`), and checks towing again afterwards, because the same message also stops the vehicle's own driving.
 If someone reports a clash, the table above is where to look first. An author's XML hook exists for the figures of a vehicle (tracked or wheeled, braking,
 turning) [code], should the owner ever change the choice.
 

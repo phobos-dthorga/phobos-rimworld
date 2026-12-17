@@ -1,26 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {
-      "id": "trailer-moved-notice",
-      "question": "Towed trailers: may we add one small step so other mods notice when a trailer moves?",
-      "context": "When a truck tows a trailer, our mod moves the trailer along behind it. Other mods are not told that it moved. With our mods alone this looks right. In the mod Vehicle Physics, which draws vehicles itself, the trailer's picture would probably stay behind while the truck drives off. That is worked out from its code, and nobody has reported it. Vehicle Physics is switched off in your list, so today this would only help other players who use both.",
-      "options": [
-        {
-          "id": "when-touched",
-          "label": "Yes, the next time someone works on towing",
-          "detail": "One line in the hitch, using Vehicle Framework's own 'this vehicle was moved' message. Towing is checked again afterwards, because the same message also stops the vehicle's own driving"
-        },
-        {
-          "id": "if-reported",
-          "label": "Only if a player reports it",
-          "detail": "Nothing changes now. Towing works today, and the record says where to look"
-        }
-      ],
-      "lean": "when-touched",
-      "why": "It is small, names no other mod, and should help any mod that draws or follows vehicles.",
-      "from": "docs/development/vehicle-weight-and-movement.md",
-      "asked": "2026-12-18"
-    }
-  ]
+  "decisions": []
 }

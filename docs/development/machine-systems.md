@@ -367,6 +367,8 @@ From the owner's recordings since the one this record was planned on (`python sc
 - **The recording of 18 Dec is the one to compare step 1 against**: the owner made it for that, on the day of this plan.
 - **The look costs about what it did before the move.** The saving for a vehicle at rest (U1, U2, Framework 0.625.0, 12 Dec) does not show. Which version each recording ran, and how many
   vehicles stood on the maps, were not checked, so this says "not better", not "the saving failed".
+- **A selected vehicle costs extra, apart from the look above.** In the 18 Dec recording, 85 of the 211 ms spent updating vehicles' systems came from `CanDraft` (63) and
+  `JumpStartNeed` (22), nearly all of it while the frame was drawn. That they are the buttons of one selected vehicle is inferred from the callers.
 - **The budget is 0.05 ms a tick for the whole vehicle model.** The look alone is nearly twice that. It is still a small part of the game's ticking, about 0.3 % of the main thread.
 - **Plants have their first figure**: their resting look (`CompPhobosPlant.SteadyLook`) took 34 ms of the 18 Dec recording, about 0.02 ms a tick. No line of the building comp or the
   ledger showed, so the chipper, computers and halls were too small to see or not on the map.
