@@ -90,14 +90,22 @@ public class MapComponent_PhobosFallout : MapComponent
     public IReadOnlyList<Field> Fields => fields;
 
     /// <summary>Lays a fall: <paramref name="shape"/>'s numbers, lying until its hottest cell is negligible.</summary>
-    public Field Add(float graysPerHourAtFirstHour, FalloutShape shape, string source)
+    public Field Add(float graysPerHourAtFirstHour, FalloutShape shape, string source) =>
+        Add(graysPerHourAtFirstHour, shape, source, Find.TickManager.TicksGame)!;
+
+    /// <summary>
+    /// Lays a fall that came down at <paramref name="startTick"/>, which may be in the past (Framework 0.765.0: a ruin's fallout, as old as its
+    /// strike), so it is as weak now as its age makes it; null where it would already be negligible.
+    /// </summary>
+    public Field? Add(float graysPerHourAtFirstHour, FalloutShape shape, string source, int startTick)
     {
-        int now = Find.TickManager.TicksGame;
         double hours = FalloutRule.HoursUntil(FalloutRule.NegligibleGraysPerHour, graysPerHourAtFirstHour * FalloutPatternRule.Most(shape));
+        int endTick = startTick + (int)Math.Min(int.MaxValue / 2, Math.Ceiling(hours * TicksPerHour));
+        if (endTick <= Find.TickManager.TicksGame) return null;
         var field = new Field
         {
-            startTick = now,
-            endTick = now + (int)Math.Min(int.MaxValue / 2, Math.Ceiling(hours * TicksPerHour)),
+            startTick = startTick,
+            endTick = endTick,
             graysPerHour = graysPerHourAtFirstHour,
             source = source,
             shaped = true,
@@ -285,6 +293,23 @@ public static class FalloutFields
         {
             Seen.Note("health.fallout-laid", null, source + ", drifting to compass point " + FalloutPatternRule.CompassPoint(heading), "ground zero");
         }
+    }
+
+    /// <summary>
+    /// Lays fallout that came down at <paramref name="startTick"/>, in the past, round <paramref name="centre"/> on a map made since (Framework
+    /// 0.765.0: what a nuclear strike left on a town's ruin, met by whoever goes there), as weak as its age makes it. Nobody saw it come down, so
+    /// there is no message: whoever makes the map says so. False where it is negligible by now.
+    /// </summary>
+    public static bool LaySince(Map? map, float graysPerHourAtFirstHour, IntVec3 centre, PhobosFalloutPattern? pattern, float edge, string source, int startTick)
+    {
+        if (map == null || Persistence.RememberedPart.Of<MapComponent_PhobosFallout>(map) is not { } fallout || graysPerHourAtFirstHour <= 0f) return false;
+        FalloutShape shape = (pattern ?? PhobosFalloutPattern.Default).Shape(centre, Rand.Range(0f, 360f), Math.Max(1f, edge), Rand.Int);
+        if (fallout.Add(graysPerHourAtFirstHour, shape, source, startTick) is null) return false;
+        int age = Find.TickManager.TicksGame - startTick;
+        Logged(map, graysPerHourAtFirstHour, shape, source, "at " + centre + ", laid " + age.ToStringTicksToPeriod() + " ago");
+        if (Seen.Wants("health.fallout-laid", null, "aged"))
+            Seen.Note("health.fallout-laid", null, source + ", " + (age / (float)GenDate.TicksPerDay).ToString("0.#") + " days old", "aged");
+        return true;
     }
 
     /// <summary>

@@ -10,6 +10,14 @@
   <PhobosFramework_SettingBackblastHurts>Launch backblasts hurt people</PhobosFramework_SettingBackblastHurts>
   <PhobosFramework_SettingMissilesNeedTwoKeys>Two keys to launch a strike</PhobosFramework_SettingMissilesNeedTwoKeys>
   <PhobosFramework_SettingMissilesNeedTwoKeysDesc>A strike missile fires only when two of your people turn their keys at the panel, each awake, calm and willing to do violence. At a silo the two nearest are called to it; aboard a submarine two of her crew must be able. Interceptors still fire by themselves. Off, a strike fires on your order alone.</PhobosFramework_SettingMissilesNeedTwoKeysDesc>
+  <PhobosFramework_SettingNuclearTown>What our nuclear warhead does to a town you cannot see</PhobosFramework_SettingNuclearTown>
+  <PhobosFramework_SettingNuclearTownDesc>When one of our nuclear missiles comes down on a town with no map open. A town you have a map of always takes the strike itself.</PhobosFramework_SettingNuclearTownDesc>
+  <PhobosFramework_NuclearTownHeavyLosses>Heavy losses</PhobosFramework_NuclearTownHeavyLosses>
+  <PhobosFramework_NuclearTownHeavyLossesDesc>The town stands, but loses many of its people, and is slow to make that good. The default.</PhobosFramework_NuclearTownHeavyLossesDesc>
+  <PhobosFramework_NuclearTownDestroyed>Destroyed</PhobosFramework_NuclearTownDestroyed>
+  <PhobosFramework_NuclearTownDestroyedDesc>The town is gone from the world map, and its faction loses it. If it was their last, the faction is no more.</PhobosFramework_NuclearTownDestroyedDesc>
+  <PhobosFramework_NuclearTownRuin>A ruin</PhobosFramework_NuclearTownRuin>
+  <PhobosFramework_NuclearTownRuinDesc>The town is gone, as when destroyed, but its ruin stays on the world map. A caravan can go there for what is left, through the wreckage and the fallout, which grows weaker the longer you wait.</PhobosFramework_NuclearTownRuinDesc>
   <PhobosFramework_SettingBackblastHurtsDesc>A missile that lights in its launcher throws flame and hot gas around it. Anyone close is burnt and stunned, less the further away they stand, and plants close by catch fire. Buildings are not harmed. A launcher's reach is drawn around it while it is selected. Off, launches harm no one.</PhobosFramework_SettingBackblastHurtsDesc>
   <PhobosLaunch_BackblastNote>Its backblast at launch reaches {CELLS} cells around it.</PhobosLaunch_BackblastNote>
 </LanguageData>

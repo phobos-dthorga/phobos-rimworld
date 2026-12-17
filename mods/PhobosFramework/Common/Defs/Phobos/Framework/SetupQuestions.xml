@@ -120,6 +120,20 @@
     <setting>framework.rainSoaksFields</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
+  <!-- The owner's card tb-nuclear-town (Framework 0.765.0): "from the main menu and through our setup wizard". Only with a mod that brings our
+       nuclear missile: D'thorga Signals and Society's. -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_NuclearTown</defName>
+    <label>What should our nuclear missile do to a town you cannot see?</label>
+    <description>When one of our nuclear missiles comes down on a town with no map open. A town you have a map of always takes the strike itself.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>90</order>
+    <whenAnyMod>
+      <li>PhobosDthorga.RadioFramework</li>
+    </whenAnyMod>
+    <setting>framework.nuclearTown</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_FrameworkMarkWhatIsNew</defName>
     <label>Should our windows mark what changed since you last looked?</label>

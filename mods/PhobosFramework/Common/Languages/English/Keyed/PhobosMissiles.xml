@@ -32,6 +32,14 @@
   <PhobosMissile_StruckUs>A missile came down at {PLACE}, and its warhead burst in the middle of it.</PhobosMissile_StruckUs>
   <PhobosMissile_OnMountain>The missile came down on the mountain over the middle of {PLACE}. Its warhead burst on the rock, and nothing below it was hurt.</PhobosMissile_OnMountain>
   <PhobosMissile_StruckTown>Our missile came down on {PLACE}. Word is that {COUNT} of its people were killed. The town will be slow to make that loss good.</PhobosMissile_StruckTown>
+  <PhobosMissile_TownDestroyed>Our missile came down on {PLACE}. Nothing of the town is left.</PhobosMissile_TownDestroyed>
+  <PhobosMissile_TownRuined>Our missile came down on {PLACE}. The town is gone, and only its ruin is left, deep in fallout.</PhobosMissile_TownRuined>
+  <PhobosMissile_NeighboursStruck>Its heat reached {COUNT} of the places nearby where you are, and fallout drifts onto them.</PhobosMissile_NeighboursStruck>
+  <PhobosNuclear_RuinLabel>ruin of {TOWN}</PhobosNuclear_RuinLabel>
+  <PhobosNuclear_RuinInspect>All that is left of {TOWN}, a town of {FACTION}, struck by a nuclear missile {AGO} ago.</PhobosNuclear_RuinInspect>
+  <PhobosNuclear_RuinArrived>You have reached the ruin of {TOWN}, struck {AGO} ago. Some of what stood is still there, broken, with steel and parts to salvage.</PhobosNuclear_RuinArrived>
+  <PhobosNuclear_RuinFallout>Fallout still lies on the ground here, worst near the middle. Every hour outside in it adds to your people's dose.</PhobosNuclear_RuinFallout>
+  <PhobosNuclear_RuinNoFallout>Whatever fallout came down here is gone.</PhobosNuclear_RuinNoFallout>
   <PhobosMissile_HighBurst>A missile burst high above {PLACE}. Nobody below was hurt, but radios there went quiet, and the sky over the region is soaking up long-range radio.</PhobosMissile_HighBurst>
   <PhobosMissile_StruckNothing>The missile came down at {PLACE}, but nobody was there any more.</PhobosMissile_StruckNothing>
   <PhobosMissile_StoppedLabel>Missile stopped</PhobosMissile_StoppedLabel>

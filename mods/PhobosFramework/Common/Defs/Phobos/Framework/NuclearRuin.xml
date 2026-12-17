@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The ruin a nuclear warhead of ours leaves of a town with no map open, when the player's setting asks for one (Framework 0.765.0;
+       docs/development/strategic-submarine-tubes.md, TB9d; the owner's card tb-nuclear-town). NuclearTowns.End puts it on the world map; it goes
+       once a caravan has been and left, as the game's own sites do. Its icon is the game's own for a destroyed settlement. -->
+  <WorldObjectDef ParentName="Site">
+    <defName>PhobosNuclear_Ruin</defName>
+    <label>ruin</label>
+    <worldObjectClass>Phobos.Framework.Strikes.WorldObject_PhobosNuclearRuin</worldObjectClass>
+  </WorldObjectDef>
+
+  <SitePartDef>
+    <defName>PhobosNuclear_RuinPart</defName>
+    <label>ruin</label>
+    <description>What is left of a town struck by a nuclear missile: broken buildings, steel and parts to salvage, and fallout that grows weaker with time.</description>
+    <workerClass>Phobos.Framework.Strikes.SitePartWorker_PhobosNuclearRuin</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/DestroyedSettlement</expandingIconTexture>
+    <requiresFaction>false</requiresFaction>
+    <approachOrderString>Go to the {0}</approachOrderString>
+    <approachingReportString>Going to the {0}.</approachingReportString>
+    <arrivedLetter>You have reached the ruin.</arrivedLetter>
+    <arrivedLetterDef>NeutralEvent</arrivedLetterDef>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+  </SitePartDef>
+
+  <!-- What stood: the game's own scattered ruins, more of them than on open ground (authored), then the strike's marks over them. -->
+  <GenStepDef>
+    <defName>PhobosNuclear_RuinBuildings</defName>
+    <linkWithSite>PhobosNuclear_RuinPart</linkWithSite>
+    <order>750</order>
+    <genStep Class="GenStep_ScatterRuinsSimple">
+      <allowInWaterBiome>false</allowInWaterBiome>
+      <countPer10kCellsRange>6~10</countPer10kCellsRange>
+      <canBeOnEdge>false</canBeOnEdge>
+      <ignoreUsedRects>true</ignoreUsedRects>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef>
+    <defName>PhobosNuclear_RuinMarks</defName>
+    <linkWithSite>PhobosNuclear_RuinPart</linkWithSite>
+    <order>1600</order>
+    <genStep Class="Phobos.Framework.Strikes.GenStep_PhobosNuclearRuin"/>
+  </GenStepDef>
+</Defs>

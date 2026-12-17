@@ -4,6 +4,36 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.765.0] - 2026-12-17 - Draft
+
+For our nuclear missile, from the owner's answers to the cards tb-nuclear-town ("Provide each of the three as a setting for the player to
+customize, from the main menu and through our setup wizard") and tb-nuclear-neighbours ("Heat and drifting fallout on open neighbouring maps
+too"); docs/development/strategic-submarine-tubes.md, TB9d. One setting is new: What our nuclear warhead does to a town you cannot see, in
+the Launches section, default Heavy losses. What a ruin holds (its salvage, its slag, how many ruins) is authored by the agent, for the
+owner to revise.
+
+### Added
+
+- **You choose what our nuclear missile does to a town you cannot see**: heavy losses, as before, with the town still standing; destroyed,
+  so the town is gone and its faction loses it (the last town of a faction ends it); or a ruin, where the town is gone but its ruin stays
+  on the world map. The choice is in the settings, under Launches, and in the setup questions.
+- **A ruin can be salvaged, at a cost**: a caravan that goes there finds broken buildings, slag, steel, components and plasteel, and the
+  strike's fallout still on the ground, weaker the longer you wait. The ruin goes once your caravan has left.
+- **Places beside the target take the strike too**: an open map within a tile of where our nuclear missile comes down feels its heat
+  and gets fallout drifting in from that side, as InterRim Ballistic Missile's warheads do, whether or not the target itself is open. The
+  letter says how many were reached.
+
+### For modders
+
+- For modders: PhobosNuclearBlast has neighbourTiles (1 by default; 0 for none), how far in world tiles an open map takes the heat and
+  drifting fallout. NuclearStrikes.StrikeNeighbours strikes them; NuclearTowns.End destroys a town or leaves its ruin.
+- For modders: MapComponent_PhobosFallout.Add and FalloutFields.LaySince lay a fall that came down in the past, as weak as its age makes it.
+
+### Save compatibility
+
+- Safe to add. The setting is saved with the Framework's settings, and a ruin saves its town, its owners, the warhead and when it was
+  struck. Removing the Framework with a ruin on the world map loses the ruin, as with any of our world places.
+
 ## [0.764.0] - 2026-12-17 - Draft
 
 For D'thorga Chemistry 0.20.0's heated asphalt pipe, from the owner's answers to cards tf8-line-power and tf8-heater-setting (docs/development/tank-farm.md,

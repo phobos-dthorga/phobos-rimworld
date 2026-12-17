@@ -206,6 +206,9 @@ public class FrameworkSettings : ModSettings
     /// <summary>Framework 0.753.0 (docs/development/strategic-submarine-tubes.md, TB16; the owner's card tb-two-keys: "A setting"): a strike
     /// launch needs two able people at the panel, on a land silo and aboard a boat alike.</summary>
     public bool missilesNeedTwoKeys = true;
+    /// <summary>Framework 0.765.0 (docs/development/strategic-submarine-tubes.md, TB9d; the owner's card tb-nuclear-town: "Provide each of the three as
+    /// a setting"): what a nuclear warhead of ours does to a town with no map open. Heavy losses by default, as built.</summary>
+    public Strikes.NuclearTownEnd nuclearTown = Strikes.NuclearTownEnd.HeavyLosses;
     /// <summary>"Seen in play" notes for testing (Framework 0.118.0; owner, 17 Nov 2026: off by default): Debug/SeenInPlay.cs.</summary>
     public bool noteSeenInPlay;
     /// <summary>With dev mode on, a message when a note stands for a test row still waiting (Framework 0.138.0; owner, 18 Nov 2026; off by
@@ -299,6 +302,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref launchSmoke, "PhobosFramework_LaunchSmoke", Rules.LaunchSmoke.Normal);
         Scribe_Values.Look(ref backblastHurts, "PhobosFramework_BackblastHurts", true);
         Scribe_Values.Look(ref missilesNeedTwoKeys, "PhobosFramework_MissilesNeedTwoKeys", true);
+        Scribe_Values.Look(ref nuclearTown, "PhobosFramework_NuclearTown", Strikes.NuclearTownEnd.HeavyLosses);
         Scribe_Values.Look(ref rescues, "PhobosFramework_Rescues", true);
         Scribe_Values.Look(ref rescueMechanics, "PhobosFramework_RescueMechanics", true);
         Scribe_Values.Look(ref beatenRaidsWeaken, "PhobosFramework_BeatenRaidsWeaken", true);
@@ -358,7 +362,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.764.0";
+    public const string ModVersion = "0.765.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -408,6 +412,9 @@ public class FrameworkMod : SettingsBookMod
             Defaults.billPartsSource, new[] { Bills.BillPartsSource.OthersWhereInstalled, Bills.BillPartsSource.AlwaysOurs },
             v => v == Bills.BillPartsSource.AlwaysOurs ? "PhobosFramework_BillPartsOurs".Translate() : "PhobosFramework_BillPartsOthers".Translate(),
             restart: true);
+        Setup.SetupSettings.Choice("framework.nuclearTown", this, () => "PhobosFramework_SettingNuclearTown".Translate(),
+            () => "PhobosFramework_SettingNuclearTownDesc".Translate(), () => Settings.nuclearTown, v => Settings.nuclearTown = v,
+            Defaults.nuclearTown, (Strikes.NuclearTownEnd[])System.Enum.GetValues(typeof(Strikes.NuclearTownEnd)), v => ("PhobosFramework_NuclearTown" + v).Translate());
         Setup.SetupSettings.Choice("framework.gasSourceMode", this, () => "PhobosFramework_SettingGasSourceMode".Translate(),
             () => "PhobosFramework_SettingGasSourceModeDesc".Translate(), () => Settings.gasSourceMode, v => Settings.gasSourceMode = v,
             Defaults.gasSourceMode, (GasSourceMode[])System.Enum.GetValues(typeof(GasSourceMode)), v => ("PhobosFramework_GasSourceMode" + v).Translate());
@@ -825,6 +832,9 @@ public class FrameworkMod : SettingsBookMod
         list.Check("PhobosFramework_SettingBackblastHurts".Translate(), ref s.backblastHurts, Defaults.backblastHurts, "PhobosFramework_SettingBackblastHurtsDesc".Translate());
         list.Check("PhobosFramework_SettingMissilesNeedTwoKeys".Translate(), ref s.missilesNeedTwoKeys, Defaults.missilesNeedTwoKeys,
             "PhobosFramework_SettingMissilesNeedTwoKeysDesc".Translate());
+        list.Radio("PhobosFramework_SettingNuclearTown".Translate(), ref s.nuclearTown, Defaults.nuclearTown,
+            (Strikes.NuclearTownEnd[])System.Enum.GetValues(typeof(Strikes.NuclearTownEnd)), end => ("PhobosFramework_NuclearTown" + end).Translate(),
+            end => ("PhobosFramework_NuclearTown" + end + "Desc").Translate(), "PhobosFramework_SettingNuclearTownDesc".Translate());
 
         list.Section("PhobosFramework_SectionWindows".Translate());
         list.Check("PhobosFramework_SettingMarkWhatIsNew".Translate(), ref s.markWhatIsNew, Defaults.markWhatIsNew, "PhobosFramework_SettingMarkWhatIsNewDesc".Translate());

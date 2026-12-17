@@ -28,6 +28,9 @@ public class PhobosNuclearBlast : DefModExtension
     /// Ballistic Missile's warheads take that mod's own figures instead.</summary>
     public float coreDamage = 10000f;
     public float armourPenetration = 200f;
+    /// <summary>A warhead of ours: how far, in world tiles, an open map takes its heat and drifting fallout (Framework 0.765.0, the owner's card
+    /// tb-nuclear-neighbours). Authored: 1, the tiles beside the target; 0 for none.</summary>
+    public float neighbourTiles = 1f;
 
     public static PhobosNuclearBlast? Of(Def? def) => def?.GetModExtension<PhobosNuclearBlast>();
 
@@ -93,7 +96,7 @@ public class PhobosNuclearStrikeRulesDef : PhobosRulesDef
 /// <summary>
 /// The player's choices for one strike (Framework 0.757.0): read by <see cref="NuclearStrikeWork"/>, filled by whoever fires it. D'thorga Patches'
 /// InterRim Ballistic Missile tie-in fills them from its settings, and while it is loaded a warhead of ours takes the same choices
-/// (<see cref="NuclearStrikes.OptionsSource"/>); otherwise a warhead of ours takes these defaults, the tie-in's own (agent's choice, card
+/// (<see cref="NuclearStrikes.OptionsSource"/>); otherwise a warhead of ours takes these defaults, the tie-in's own (the owner's choice, card
 /// tb-nuclear-settings).
 /// </summary>
 public sealed class NuclearStrikeOptions

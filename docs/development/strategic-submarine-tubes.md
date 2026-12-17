@@ -169,23 +169,16 @@ Seven cards, asked and answered by the owner on 17 Dec 2026 [O]:
 | `tb-hull-tubes` | May the measuring hull carry her tubes now? | Keep them on the measuring hull | As built, no change |
 | `tb-bay-home` | Which mod holds the land silos? | D'thorga Signals and Society | As built, no change |
 
-### Cards waiting (TB9d)
+### Cards answered (TB9d and TB25)
 
-Asked 17 Dec 2026, built with the agent's lean [A] for the owner to revise:
+Asked 17 Dec 2026 and answered by the owner the same day:
 
-| Card | The question | Built as |
-| --- | --- | --- |
-| `tb-nuclear-settings` | Which choices does our nuclear missile's strike follow? | D'thorga Patches' strike settings while its InterRim Ballistic Missile part is loaded; the same defaults otherwise |
-| `tb-nuclear-town` | What does it do to a town with no map open? | The town stands and loses 40 people by sums |
-| `tb-nuclear-neighbours` | Does it reach neighbouring maps? | Only the struck map |
-
-### Cards waiting (TB25)
-
-Asked 17 Dec 2026, built with the agent's lean [A] for the owner to revise:
-
-| Card | The question | Built as |
-| --- | --- | --- |
-| `tb-irbm-alongside` | Do ours also go at a warhead that mod's own interceptors are after? | Yes, regardless: whichever meets it first takes it out |
+| Card | The question | The owner's answer | As built |
+| --- | --- | --- | --- |
+| `tb-nuclear-settings` | Which choices does our nuclear missile's strike follow? | "Keep it: the tie-in's settings when loaded, its defaults otherwise" | As built in Framework 0.757.0 |
+| `tb-nuclear-town` | What does it do to a town with no map open? | "Keep it: heavy losses, the town stands: Provide each of the three as a setting for the player to customize, from the main menu and through our setup wizard" | Framework 0.765.0: the setting "What our nuclear warhead does to a town you cannot see" (Launches section and the setup questions), Heavy losses by default; Destroyed takes the town off the world map as the game's defeat of a town does (its faction defeated with its last town, the game's +20 goodwill with that faction's enemies when ours); A ruin leaves a world place with the game's ruins, slag, salvage [A] and the strike's fallout at its age (`NuclearTowns`) |
+| `tb-nuclear-neighbours` | Does it reach neighbouring maps? | "Heat and drifting fallout on open neighbouring maps too" | Framework 0.765.0: every open map within the warhead's `neighbourTiles` (1 [A]) of the target, whether or not the target's map is open, takes the heat at the rules' neighbour distance and fallout drifting in at the neighbour share (`NuclearStrikes.StrikeNeighbours`) |
+| `tb-irbm-alongside` | Do ours also go at a warhead InterRim Ballistic Missile's own interceptors are after? | "Ours go regardless" | As built in Signals and Society 0.515.0: whichever meets it first takes it out |
 
 ## What a next game would need
 

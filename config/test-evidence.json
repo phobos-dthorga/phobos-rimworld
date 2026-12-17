@@ -1692,6 +1692,15 @@
       "fallout laid": [{"key": "health.fallout-laid", "variant": "ground zero", "detail": "nuclear missile*"}],
       "by sums": [{"key": "framework.nuclear-strike", "variant": "by sums", "expect": {"people": "> 0"}}]
     }},
+    "2694": {"parts": {
+      "destroyed": [{"key": "framework.nuclear-town", "variant": "destroyed"}],
+      "left a ruin": [{"key": "framework.nuclear-town", "variant": "ruin"}],
+      "the ruin's map": [{"key": "framework.nuclear-ruin-map", "expect": {"days": ">= 0"}}],
+      "the ruin's fallout, as old as the strike": [{"key": "health.fallout-laid", "variant": "aged"}]
+    }},
+    "2695": {"parts": {
+      "a neighbouring map struck": [{"key": "framework.nuclear-strike", "variant": "neighbour", "expect": {"tiles": "> 0"}}]
+    }},
     "2664": {"parts": {
       "another warhead fired": [{"key": "framework.launch-bay-other-load"}],
       "old silo kept its missile": [{"key": "framework.launch-bay-converted"}]
