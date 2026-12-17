@@ -138,7 +138,7 @@ missing materials that in a lot of instances, can simply be brought to them by a
   can switch a machine on and let haulers fill the gaps, and watch the stockpile instead of the hopper.
 - **What outside the machine notices**: the colony's haulers (Hauling work, after Pipe System's own loading), the stockpiles it
   draws from, and the machine's inspect line. Nothing beyond the colony: a choice, since it moves only the player's own goods.
-- **Risk: low** (agent's grade, for the owner to confirm). Goods move from the player's stockpiles into a machine the player chose,
+- **Risk: low** (agent's grade, confirmed by the owner on 18 Dec 2026). Goods move from the player's stockpiles into a machine the player chose,
   and nothing is lost; the most a player can be surprised by is a stockpile drawn down for a bill they queued. So no mod setting:
   the per-machine switch, off by default, is the control.
 
