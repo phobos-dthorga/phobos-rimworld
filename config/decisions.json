@@ -1,11 +1,6 @@
 {
   "schemaVersion": 1,
   "decisions": [
-    {"id": "tf-feed-order", "question": "When several tanks are piped to the launch silo, which gives first, and should Keep at least hold the pipe back?",
-     "context": "Built (Framework 0.750.0, Chemistry 0.17.0): a fuel tank or cold sphere on the silo's pipe fills the silo's own tank to full after each launch (44 kg of kerosene, 106 kg of oxygen), however little it holds itself. Every tank on the pipe gives at once, each in proportion to what it can spare above its Keep at least; with Keep by levels off it keeps nothing back.",
-     "options": [{"id": "together", "label": "All at once, by what each can spare", "detail": "As built: no tank is drawn dry while another stands full; Keep at least is each tank's launch reserve"}, {"id": "fullest", "label": "The fullest tank first", "detail": "Draws down one tank at a time, so the others stay full for another use"}, {"id": "no-floor", "label": "All at once, ignoring Keep at least", "detail": "Keep at least would hold back haulers only; the pipe could draw a tank dry"}],
-     "lean": "together", "why": "Needs no idea of which tank is nearer or longer piped, treats every tank alike, and makes Keep at least mean the same by hand and by pipe, which the level's tip now says.",
-     "from": "docs/development/tank-farm.md", "asked": "2026-12-17"},
     {"id": "tb-standing-retaliate", "question": "When her standing order says 'retaliate', what does she strike?",
      "context": "TB17, the standing order for a silent home (your card: home is silent after no word by radio for 3 days). Before she sails the player writes the order; she reads it only once home is silent. 'Retaliate' needs a target nobody can pick for her then.",
      "options": [{"id": "named", "label": "A place named before she sails", "detail": "The player picks a town or camp when writing the order, as with any strike; she fires there"}, {"id": "last-attacker", "label": "Whoever struck home last", "detail": "The faction that last raided or struck the colony, at its nearest town in reach; only what her crew heard by radio before the silence"}, {"id": "both", "label": "Named, or else the last attacker", "detail": "The named place if one was given, otherwise the last attacker"}],

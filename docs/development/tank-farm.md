@@ -11,7 +11,7 @@ pipeline, sharing with Rimefeller's own tanks the way each tank's window says ([
 asphalt tank's heater card (`tf-asphalt-heater`) with **"A setting"**, built in Framework 0.748.0 and Chemistry 0.15.0
 ([below](#the-heater-setting-as-built)).
 **TF7 is built** (Framework 0.750.0, Chemistry 0.17.0): the fuel tank and the cold sphere feed the launch silo by liquid pipe
-([below](#tf7-as-built)); which tank gives first is card `tf-feed-order`.
+([below](#tf7-as-built)); every tank on the run gives at once, by what it can spare (the owner's card `tf-feed-order`, 17 Dec 2026).
 **Each tank's good by its switches, pipes too, and Empty out are built** (Framework 0.746.0), the owner's asks of 17 Dec 2026
 ([below](#what-a-tank-takes-and-emptying-it)).
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)).
@@ -388,8 +388,9 @@ as chemfuel. Every choice below is the agent's [A] unless marked.
 - **Keep at least bounds the pipe** [A] (`PipeRunRule.Spare`, `CompPhobosPlant.PipeFloor`): a tank never gives a taker what would take it
   below its own **Keep at least**, as haulers never do; with **Keep by levels** off it keeps nothing back. A share of its room in moles
   stands for the same share of its weight, as a tank holds one good. The level's tip now says so.
-- **Which tank gives first** [A, card `tf-feed-order`]: none; every tank on the run gives at once, each in proportion to what it can
-  spare above its level. No tank is drawn dry while another stands full, and no rule about nearness or order needs a pipe's length.
+- **Which tank gives first** [owner's choice, card `tf-feed-order`, 17 Dec 2026: "All at once, by what each can spare"]:
+  none; every tank on the run gives at once, each in proportion to what it can spare above its level. No tank is drawn dry
+  while another stands full, and no rule about nearness or order needs a pipe's length.
 - **The silo's inlets** [A]: `PhobosPlant_SiloTanks` gains two `Takes` ports, rocket kerosene at the middle of the west side and liquid
   oxygen at the middle of the east, where the Radio's picture has a seam; no flange is painted, so the pipe comes straight in. The
   patch gives the silo `PlaceWorker_PhobosPlantPorts`, so it shows its inlets while placed and refuses a spot where one would meet a
