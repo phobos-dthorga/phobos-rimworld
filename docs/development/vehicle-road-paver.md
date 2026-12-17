@@ -1,7 +1,7 @@
-# The road paver: a vehicle that lays asphalt roads on the world map (17 Dec 2026)
+# The road paver and roller: vehicles that lay asphalt roads on the world map (17 Dec 2026)
 
-**Status (17 Dec 2026):** a design only, with its questions as `rp-` cards in `config/decisions.json` for the owner; not built, and no
-art asked for. The owner's answer to the tank farm's card `tf9-asphalt-user` left paving to this record, with the generator hall and a
+**Status (17 Dec 2026):** designed, and **the owner answered its seven cards the same day** ([below](#the-owners-answers)): a paver and a
+roller, two vehicles. One new question waits as card `rp-roller`. Not built, and no art asked for. The owner's answer to the tank farm's card `tf9-asphalt-user` left paving to this record, with the generator hall and a
 lime kiln burner as the other uses of piped asphalt ([TF9 options](tank-farm.md#tf9-options)).
 
 **Where it came from** [O, 17 Dec 2026]: "a vehicle that did everything necessary to lay asphalt road in as few passes as possible,
@@ -14,11 +14,13 @@ general knowledge, unsourced; **[S]** a named source, linked; **[code]** read in
 
 ## Read this first
 
+- **Two vehicles, a paver and a roller** [O, card `rp-machines`]: the paver mixes, lays and gives a first pressing; the roller follows
+  it and finishes the road. Each has its own picture.
 - **It needs Rails and Roads of the Rim** (`mlie.railsandroadsoftherim`, on the owner's list [code]), the mod that builds roads on the
   world map from a caravan. Vanilla RimWorld builds no roads. The paver joins that mod's road crews and makes them faster; it never
   builds a road by itself.
 - **Its asphalt comes from D'thorga Chemistry's crude column, which needs Rimefeller.** Without our asphalt it still works, paying
-  the road's chemfuel as Rails and Roads asks (card `rp-without-asphalt`).
+  the road's chemfuel as Rails and Roads asks [O, card `rp-without-asphalt`].
 - **Two patches on Rails and Roads' code would be needed**, as its figures cannot be changed in XML [code]: one so the paver adds
   work, and one so asphalt stands in for the chemfuel. Each would need an entry in `config/patch-watch.json`.
 - **Cargo inside a vehicle already counts for a road site** [code, not yet seen in game]: Rails and Roads takes a tile's materials from
@@ -34,30 +36,33 @@ general knowledge, unsourced; **[S]** a named source, linked; **[code]** read in
 
 | Machine | What it does | What it gives this design |
 | --- | --- | --- |
-| A paver and rollers | The usual way: the paver spreads hot mix through its heated screed, and a steel-drum roller and a rubber-tyred roller press it after ([Wirtgen Group](https://www.wirtgen-group.com/en-lk/applications/road-construction/new-road-construction/asphalt-paving), [Wikipedia](https://en.wikipedia.com/wiki/Asphalt_paver)) | The baseline: three machines |
-| **Vögele's high-compaction screed** | Pressure bars pulse at about 68 times a second on the mat; Vögele's own claim is **up to 98 % compaction without rolling** ([Wirtgen Group](https://www.wirtgen-group.com/en-sk/products/voegele/technologies/screed-technology/high-compaction-technology/), [parts guide](https://parts.wirtgen-group.com/en-br/parts-guide/voegele/facts-voegele-screeds)) | One machine that lays and presses: the owner's "as few passes as possible" |
+| A paver and rollers | The usual way: the paver spreads hot mix through its heated screed, and a steel-drum roller and a rubber-tyred roller press it after ([Wirtgen Group](https://www.wirtgen-group.com/en-lk/applications/road-construction/new-road-construction/asphalt-paving), [Wikipedia](https://en.wikipedia.com/wiki/Asphalt_paver)) | **The owner's choice**: a paver and a roller [O]; one roller stands for the real pair [A] |
+| **Vögele's high-compaction screed** | Pressure bars pulse at about 68 times a second on the mat; Vögele's own claim is **up to 98 % compaction without rolling** ([Wirtgen Group](https://www.wirtgen-group.com/en-sk/products/voegele/technologies/screed-technology/high-compaction-technology/), [parts guide](https://parts.wirtgen-group.com/en-br/parts-guide/voegele/facts-voegele-screeds)) | One machine that lays and presses; offered as one machine, and not chosen [O] |
 | **The Python 5000 pothole patcher** | One person cleans a hole, coats it, fills it with hot asphalt, rakes and rolls it, from the cab; the S5000 adds a generator to keep its asphalt warm overnight ([Roads & Bridges](https://www.roadsbridges.com/maintenance/pothole-patching/product/10592249/superiorroads-solutions-python-5000-pothole-patcher), [Equipment World](https://www.equipmentworld.com/roadbuilding/article/14960714/python-manufacturing-introduces-the-python-s5000)) | Everything in one machine, and a hopper kept hot |
-| A paver with a roller built in | Patents only, no product found; they note the drum and the tyres do different jobs and the widths may not match ([US 7334964](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7334964), [paving machine](https://patents.justia.com/patent/20170260702)) | Why the design keeps one screed, not a roller underneath |
-| Bitumen in blocks | Bitumen was long shipped in blocks or drums and melted in kettles on site [C] | How a paver far from home can melt our blocks (card `rp-supply`) |
+| A paver with a roller built in | Patents only, no product found; they note the drum and the tyres do different jobs and the widths may not match ([US 7334964](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7334964), [paving machine](https://patents.justia.com/patent/20170260702)) | Why the roller is a vehicle of its own, not a roller underneath the paver |
+| Bitumen in blocks | Bitumen was long shipped in blocks or drums and melted in kettles on site [C] | How a paver far from home melts our blocks [O, card `rp-supply`] |
 
-## What it is [A]
+## What they are [A unless marked]
 
-A tracked paver with a heated hopper, a mixer and a high-compaction screed: **mix, lay and press in one pass**.
+**A tracked paver** with a heated hopper, a mixer and a tamping screed: it mixes, lays and gives the first pressing in one pass. **A
+roller** follows it with a vibrating steel drum, front and back, and finishes the road [O: "A paver and a roller"]. A steel tandem
+roller stands for the real breakdown and finishing rollers [A, a simplification: real crews add a rubber-tyred roller too [S, above]].
 
 ```mermaid
 flowchart LR
     tank[Heated asphalt tank] -- heated pipe --> hopper[Paver's heated hopper]
     blocks[Asphalt blocks in the caravan] -. melted, card rp-supply .-> hopper
     stone[Stone blocks in the caravan] --> mixer[Mixer]
-    hopper --> mixer --> screed[High-compaction screed] --> site[Rails and Roads' road site]
+    hopper --> mixer --> screed[Tamping screed] --> roller[Roller] --> site[Rails and Roads' road site]
 ```
 
 | Part | What it does in play |
 | --- | --- |
-| **Heated hopper** | Holds hot asphalt, 1,000 kg [A]: about four road tiles. Filled at home from the heated asphalt tank by heated pipe, as the launch silo is fed by the liquid pipe (TF7) [code: a machine may take a heated line's good]. **Left cold, it sets** (card `rp-hopper-sets`) |
-| **Mixer** (a pugmill) | Takes the road's stone blocks from the caravan, as Rails and Roads already does [code] |
-| **High-compaction screed** | Lays and presses at once, so the road crew works faster (card `rp-work`) |
-| **Engine** | Drives it, and keeps the hopper hot while it runs, its spare heat first, as the heated line takes the crude column's (TF8) [A] |
+| **Paver: heated hopper** | Holds hot asphalt, 1,000 kg [A]: about four road tiles. Filled at home from the heated asphalt tank by heated pipe, as the launch silo is fed by the liquid pipe (TF7) [code: a machine may take a heated line's good]. **Left cold, it sets, and is warmed again as the line is** [O, card `rp-hopper-sets`] |
+| **Paver: mixer** (a pugmill) | Takes the road's stone blocks from the caravan, as Rails and Roads already does [code] |
+| **Paver: tamping screed** | Lays and gives the first pressing; with its driver the paver adds the work of three colonists [O, card `rp-work`] |
+| **Roller** | Finishes the road behind the paver; what it adds is card `rp-roller` |
+| **Paver: engine** | Drives it, and keeps the hopper hot while it runs, its spare heat first, as the heated line takes the crude column's (TF8) [A] |
 
 ## How it meets Rails and Roads [code, read in its 1.6 folder]
 
@@ -79,8 +84,8 @@ flowchart LR
 
 - **Asphalt a tile**: 240 kg, the mass of the 300 chemfuel it replaces (0.8 kg a unit [code]). One crude column at full firing (139 kg a
   day) supplies a tile about every two days; at triple (418 kg) about one and a half a day.
-- **Work**: the paver adds the work of three colonists at construction speed 1.0, while a crew member with the road's minimum
-  construction skill drives it (card `rp-work`).
+- **Work** [O, card `rp-work`; the figure A]: the paver adds the work of three colonists at construction speed 1.0, while a crew member
+  with the road's minimum construction skill drives it. The roller's share is card `rp-roller`.
 - **Heat**: the hopper holds 150 °C and runs from 100 °C, as the asphalt tank does [code]; lagged, it sets in about a day without heat,
   so a night's rest does not set it, as Rails and Roads stops crews at night [code].
 
@@ -88,7 +93,7 @@ flowchart LR
 
 - **Lets**: pave the routes the colony's trucks use, and use the crude column's asphalt for something lasting.
 - **Stops**: a road crew with no driver, no stone or a cold hopper getting the paver's speed.
-- **Changes**: what a road crew is (colonists, a paver, a stone wagon such as the tipper), and makes the heated tank and pipe the start
+- **Changes**: what a road crew is (colonists, a paver, a roller, a stone wagon such as the tipper), and makes the heated tank and pipe the start
   of a supply chain.
 - **Noticed by**: Rails and Roads' road sites and their messages; every later caravan on the road, ours and others'; the world travel
   speeds, once built ([WT2](world-travel-speeds.md): an asphalt road keeps 80 % of a vehicle's road speed against 55 % for dirt); towns
@@ -99,7 +104,7 @@ flowchart LR
 - **In a raid on us**: no faction brings a paver, so nothing (agent's choice: pavers are not fighting vehicles).
 - **Parked at a base we attack**: none stand there, as no faction is given one.
 - **Captured or bought**: works as ours, as every vehicle mechanic does.
-- **Cost with several**: nothing on a map; on the world map, one figure a road crew at its work.
+- **Cost with several**: nothing on a map; on the world map, one figure a road crew at its work, whether it has one machine or both.
 
 ## Upgrade tree (sketch) [A]
 
@@ -109,38 +114,45 @@ pictures). It is checked against the vehicle standard and `check-upgrade-trees.p
 | Node | Link | What it moves | Drawn |
 | --- | --- | --- | --- |
 | Screed extensions | Free-standing | More work: a wider strip at a pass | Yes, at the screed's ends |
-| Second pressure bar | Needs the screed (the base) | More work, on top of the base | No: inside the screed |
 | Hopper lagging | Free-standing | Hours before a cold hopper sets | Yes |
-| Melting kettle | Free-standing | Melts asphalt blocks from the caravan into the hopper (card `rp-supply`) | Yes, behind the cab |
-| Work lights | Free-standing | Paving at night, which Rails and Roads does not allow today: a third patch, and only if the owner wants it | Yes |
+| Melting kettle | Free-standing | Melts asphalt blocks from the caravan into the hopper [O, card `rp-supply`] | Yes, behind the cab |
+| Roller: vibration | Free-standing, on the roller | More of the roller's share | No: inside the drums |
+| Roller: water spray | Free-standing, on the roller | Keeps hot asphalt off its drums [C]; a water tank refilled by people (the accessory rule) | Yes, the tank |
+| Work lights, on either | Free-standing | Paving at night, which Rails and Roads does not allow today: a third patch, and only if the owner wants it | Yes |
 
 ## Parts [A]
 
 Ours first, other mods' as stand-ins (the vehicles' rule): the tracks, engine and hydraulics as on our heavy vehicles; new for the
-paver, the screed plates (they wear as it works), the hopper's heater and the mixer's paddles.
+paver, the screed plates (they wear as it works), the hopper's heater and the mixer's paddles; for the roller, its two drums and their
+vibrators.
 
 ## Art [A]
 
-The paid route, as for every vehicle in the game world (no stand-in art for vehicles): the bare paver, with each drawn node as its own
-overlay, planned before the first picture. None is asked for until the owner answers the cards.
+The paid route, as for every vehicle in the game world (no stand-in art for vehicles): **two pictures**, the bare paver and the bare
+roller, with each drawn node as its own overlay, planned before the first picture [O: two vehicles]. None is asked for until the build
+has the owner's go.
 
-## Questions for the owner
+## The owner's answers
 
-Each is a card in `config/decisions.json` with its options, costs and the agent's lean:
+The owner answered all seven cards on 17 Dec 2026 [O]; each took the agent's lean but the first.
 
-| Card | Asks | Lean |
+| Card | Asked | The owner's answer |
 | --- | --- | --- |
-| `rp-machines` | One machine, a paver and a roller, or a train with a mixer trailer | **One machine** |
+| `rp-machines` | One machine, a paver and a roller, or a train with a mixer trailer | **A paver and a roller** (the lean was one machine) |
 | `rp-asphalt` | How our asphalt meets the road's chemfuel | **It stands in for the chemfuel** |
 | `rp-work` | How much faster the paver makes a road crew | **The work of three colonists, with a skilled driver** |
 | `rp-hopper-sets` | What a hopper that sets solid costs | **As the line: warm it again** |
 | `rp-supply` | How a paver far from home gets more asphalt | **Melt blocks the caravan carries; a heated tanker later** |
-| `rp-without-asphalt` | What it does in a game without our asphalt | **Pays the road's chemfuel and only adds work** |
+| `rp-without-asphalt` | What it does in a game without our asphalt | **It pays the road's chemfuel, and adds its work** |
 | `rp-home-map` | Whether it also lays asphalt floors on a map | **Later, after the world map** |
+
+**Still open**: card `rp-roller`, what the roller adds to a road crew. The answers above are carried into this record; the cards are gone
+from `config/decisions.json`.
 
 ## Who chose what
 
-- **The owner** [O]: a vehicle; every step of laying asphalt in as few passes as possible; its value on the world map.
+- **The owner** [O]: a vehicle; every step of laying asphalt in as few passes as possible; its value on the world map; and the seven
+  answers above, a paver and a roller among them.
 - **The agent** [A]: everything else here, for the owner to revise: Rails and Roads as the road builder, the parts, the figures, the
   tree and the leans.
 
