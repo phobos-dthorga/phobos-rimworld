@@ -1,0 +1,34 @@
+{
+  "file": "item-vlf-receiver-1.png",
+  "sha256": "20e2cb446c13a23ed730056d33bd24c200caa30af059bafa408c9a5e22642741",
+  "date": "2026-12-17T10:00:54",
+  "prompt": "GAME ITEM SPRITE. One single object seen from above at a slight angle, centred, like an item lying on the ground in a top-down strategy game.\n\nCreate an ORIGINAL game item sprite for a portable long-wave radio receiver. Image 1 is our approved item from the same game: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nDraw ONLY the object, alone on a plain pure white background, filling about 75 percent of the canvas. Square canvas.\n\nAn olive-drab steel field case with its lid open: inside, a front panel with one large round tuning dial, two small knobs, a small round meter with a needle, and a pair of headphones resting on the panel; clipped into the open lid, a flat square loop aerial wound with many turns of copper wire, and a coiled black cable.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted olive, black, steel and copper colours, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo text, letters, numbers, logos, labels, people, animals or ground. No shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-radio/requests/vlf-stations-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "asked_by": "D'thorga Companion's art and sound plugin, with the owner's own key",
+  "cost_usd": null,
+  "cost_is_estimate": true,
+  "cost_note": "what it cost is in the Companion, under what plugins did and in the month's sum",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/SSTVKit.png",
+      "sha256": "6cf28dd0a2a067e8d10831c4ddec4579d0a530cc38a0ee987f676124fc4751ea",
+      "role": "our approved radio item from the same mod (the slow-scan camera kit, whose picture this item uses until its own is made): match its outline weight, shading, palette and finish only; do not copy its shape"
+    }
+  ]
+}
