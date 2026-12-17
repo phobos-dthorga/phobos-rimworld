@@ -1,4 +1,68 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "pu-old-pipes",
+      "question": "Pipes left under machines in saves from before: take them up once, or leave them?",
+      "context": "From now on a works machine takes up the pipe it is built over. In your save, the cryogenic air plant at 227, 198 still has the liquid line you laid under it, from before. It is hidden by the plant and joins nothing now, so the plant works as it should, joined to the pipes at its sides. The pieces just sit there.",
+      "options": [
+        {
+          "id": "leave",
+          "label": "Leave them",
+          "detail": "Nothing of yours is removed. They stay hidden and joined to nothing, and go when the machine is taken down and the pipe deconstructed"
+        },
+        {
+          "id": "take-up-once",
+          "label": "Take them up once, at the next load",
+          "detail": "Each such pipe goes with its steel left beside the machine, and one message says how many and where, so nothing happens silently"
+        }
+      ],
+      "lean": "leave",
+      "why": "They do no harm now, and the rule is never to remove the player's things to enforce a new rule unless there is a reason. Taking them up would only tidy the ground.",
+      "from": "docs/development/pipe-undersides.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "pu-vehicles-our-pipes",
+      "question": "Should parked vehicles join our own gas and liquid pipes, as they already join Rimefeller's and Vanilla Expanded's?",
+      "context": "A parked tanker or bowser lays the pipes it uses under itself for other mods' networks, so a run touching it fills or empties it. Our own gas, liquid and heated pipes from the tank farm are not among them yet. With this, a fuel truck parked against a liquid pipe could fill with rocket kerosene or chemfuel straight from a fuel tank, by the same rules the machines now use: every side joins, and the truck never removes a pipe you built.",
+      "options": [
+        {
+          "id": "yes-tanks",
+          "label": "Yes, for vehicles with a tank that can hold the good",
+          "detail": "Only a vehicle whose tank can take what the pipe carries joins it. A truck with no tank, or the wrong load, ignores the pipe"
+        },
+        {
+          "id": "not-now",
+          "label": "Not now",
+          "detail": "Vehicles keep joining only other mods' pipes. Our pipes stay for buildings"
+        }
+      ],
+      "lean": "yes-tanks",
+      "why": "It is what the one model is for, it reuses the vehicles' existing pipe links, and it lets the tank farm feed vehicles without hauling.",
+      "from": "docs/development/pipe-undersides.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "pu-one-rule",
+      "question": "Gather the pipe rules for vehicles and buildings into one place, with tests?",
+      "context": "The rules a vehicle's and a building's pipes follow (every side joins, one piece a cell, nothing laid over a machine's or vehicle's own, hidden pieces refund nothing, worked out only after a load) are written today in four places of the code. Each was learnt the hard way on the vehicles. One rule file, checked by tests and by a guard that refuses a second copy, would keep a later change from losing one of them. Nothing changes in play.",
+      "options": [
+        {
+          "id": "now",
+          "label": "Yes, as the next pipe slice",
+          "detail": "Before vehicles join our pipes, so that slice is built on the shared rules"
+        },
+        {
+          "id": "when-touched",
+          "label": "Only when the pipe code is next changed",
+          "detail": "Each piece moves over when someone works on it"
+        }
+      ],
+      "lean": "now",
+      "why": "You asked not to go through the vehicles' lessons again. One place with tests is how the code stops forgetting them.",
+      "from": "docs/development/pipe-undersides.md",
+      "asked": "2026-12-18"
+    }
+  ]
 }
