@@ -1,6 +1,6 @@
 # Performance savings, December 2026
 
-**Status (15 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built and [measured in the owner's game](#what-the-recordings-after-say-5-dec-2026): **our own code fell from 11.9% of ticking to about 6%**, and the lock's setting gains something like a tenth of a tick. [The constant lag](#the-constant-lag-5-dec-2026) was read next: Framework 0.455.1 and Patches 0.57.0 are built for it, not measured on their own. [Round two](#round-two-the-recordings-of-10-dec-2026-11-dec-2026), read from the recording of 10 Dec when ours had risen to 2.60 ms a tick, is [built in part](#what-round-two-built-12-dec-2026) (Framework 0.617.1, Radio Framework 0.402.1, Factory Additions 0.19.1: R1, R2, R4, R6, R10, R11, R12; R5 and R7 in Framework 0.618.1, on the owner's answers of 12 Dec 2026), not yet measured; R3 waits on a design; U1 to U7 come with one systems model. [Round three](#round-three-the-recording-of-15-dec-2026), read from the recording of 15 Dec 2026, built S1 to S3 (Signals and Society 0.480.1), not yet measured; [the radio net kept and spread](#the-radio-net-kept-and-spread-design-15-dec-2026) (N1 to N4) is built on the owner's word (Signals and Society 0.481.0), not yet measured.
+**Status (18 Dec 2026):** the first round (Framework 0.442.1, Radio 0.189.1) and the game's lock (Framework 0.442.2) are built and [measured in the owner's game](#what-the-recordings-after-say-5-dec-2026): **our own code fell from 11.9% of ticking to about 6%**, and the lock's setting gains something like a tenth of a tick. [The constant lag](#the-constant-lag-5-dec-2026) was read next: Framework 0.455.1 and Patches 0.57.0 are built for it, not measured on their own. [Round two](#round-two-the-recordings-of-10-dec-2026-11-dec-2026), read from the recording of 10 Dec when ours had risen to 2.60 ms a tick, is [built in part](#what-round-two-built-12-dec-2026) (Framework 0.617.1, Radio Framework 0.402.1, Factory Additions 0.19.1: R1, R2, R4, R6, R10, R11, R12; R5 and R7 in Framework 0.618.1, on the owner's answers of 12 Dec 2026), not yet measured; R3 waits on a design; U1 to U7 come with one systems model. [Round three](#round-three-the-recording-of-15-dec-2026), read from the recording of 15 Dec 2026, built S1 to S3 (Signals and Society 0.480.1), not yet measured; [the radio net kept and spread](#the-radio-net-kept-and-spread-design-15-dec-2026) (N1 to N4) is built on the owner's word (Signals and Society 0.481.0), not yet measured. [Round four](#round-four-the-recording-of-18-dec-2026), read from the recording of 18 Dec 2026, found ours at about 1.2 ms a tick and the larger savings in other mods: two cards wait for the owner, and its own savings are still to do.
 
 The owner asked on 4 Dec 2026: "Are there any performance savings we can make throughout our code?" This record keeps the figures from before, what
 was changed, and what was left alone and why, so the next recording has something to stand against.
@@ -331,6 +331,49 @@ microwave links between tiles, not on the map, but the build lists every input b
   station switched off, unplugged or broken drops out of the round with its links. Nothing else is done again.
 - **N4**: `PhobosTiming` "radio net", around the whole tick (the round and the queue).
 - **Memory**: one small record a link met in the last round; links whose radio or antenna is gone are dropped at the round's end.
+
+## Round four: the recording of 18 Dec 2026
+
+The owner asked on 18 Dec 2026: "Is there any optimizations to be made?", and added "However small". **Listed here; none of it is built.**
+
+**Read from** the owner's recording `20261218-043440` ("before the new vehicle systems"): save PG3, 409 mods, 317 pawns, one map, 31 ticks a second, 23.03 ms a tick.
+Tools: `python scripts/perf.py report`, `savings` and `callers`.
+
+**Ours is about 1.2 ms a tick, 5 to 6% of ticking.** The tool says 3.25 ms (14.1%), but 2.07 ms of that is our own game meter (`GameMeterMaps`), which runs only while a
+recording listens. On 10 Dec ours was 2.60 ms, on two maps and another save, so the two are not like for like.
+
+### Larger savings, in other mods' code
+
+| # | What | ms a tick | Why | Whose, and how it stands |
+| --- | --- | --- | --- | --- |
+| P1 | **Combat Extended's loadout search** (`JobGiver_UpdateLoadout.FindPickup`) | 1.48 (6.4%) | It looks over the map for what a loadout lacks when a person's next job is chosen; 63% of it is asking whether a thing can be reached | Active. **Nothing to patch yet.** Worth trying first: loadouts that ask for things the colony does not have, inferred to repeat the search and not confirmed |
+| P2 | **Weighing a vehicle while it is loaded** (`JobDriver_LoadVehicle.ShouldFailJob`, Vehicle Framework) | 1.34 (5.8%), only while loading | Each loader's job asks whether the vehicle is overweight every time the job checks itself, and each answer weighs the vehicle's cargo again | Updated 18 Nov 2026, marked for 1.7. **The owner's card** `perf-vehicle-weighing` |
+| P3 | **The close-in guns' power check** (`Building_CIWS.HasSufficientPower`, InterRim Ballistic Missile) | 0.60 (2.6%) | Every gun, every tick, goes through every powered thing on its grid to find the other guns, before it looks for anything to shoot at | Updated 30 June 2026, marked for 1.6 only; the uploader answers none of the newest 50 comments, several of which ask for 1.7. **The owner's card** `perf-ciws-power` |
+
+- **How P2 would be fixed**: keep the answer for each vehicle about half a second. A loader might then carry on for that long after the vehicle fills. The build checks first what
+  putting the load in does with a full vehicle.
+- **How P3 would be fixed**: keep what the guns on a grid need together for about half a second, and read the grid's stored power fresh each tick as now. A gun just built or cut off
+  would be counted up to half a second late; a drained grid would still stop them at once.
+- **Both figures are the most a fix could save**, not what it would. How many people were loading, and how many guns stand on the grid, was not counted.
+
+### Small savings, in ours
+
+| # | What | ms a tick, at most | What to do |
+| --- | --- | --- | --- |
+| P4 | Vehicles' regular look (`CompTickRare`) | 0.09 | Step 1 of [the machine model's finishing plan](machine-systems.md#the-finishing-plan-18-dec-2026) |
+| P5 | Belts finding the storage beside them (`BeltAccess.StorageAt`) | 0.04 | Keep the answer, as R2 does for the pull's prefix |
+| P6 | The record of unfinished work (`GameComponent_PhobosResumableWork.Current`) | 0.03 | It is looked for among the game's components on every ask; remember it for the game in play. `GameComponent_PhobosCreditUnion.Current` is the same, and is asked every frame |
+
+**Together about 0.16 ms, under 1% of a tick**: done when someone is in that code already, not for their own sake.
+
+**Looked at again and left alone:** triage (0.06 ms, R8) and the comp lookups' shortcut (0.05 ms, R9), both settled in round two; waking stuck belts (0.03 ms), already cut by R4;
+the radio net (0.25 ms), part of which is the budget it was given.
+
+### Two things the recording does not mean
+
+- **The game's health tick (14% of ticking) is not a fault to fix.** 99.7% of its samples land on copying the list of a pawn's conditions, which would fit a pawn with thousands
+  of them. A save from the same day (`Autosave-9`) has none: 315 pawns on maps hold 923 conditions, about three each. The samples most likely land beside the real work, not on it [A].
+- **The meter makes our share look worse than it is in play.** A lighter meter would give truer recordings, not a faster game.
 
 ## Measuring it
 
