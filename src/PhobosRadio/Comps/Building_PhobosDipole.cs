@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Machines;
 using Phobos.Framework.Upgrades;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -23,8 +24,11 @@ public class DipoleExtension : DefModExtension
 /// placement ghost and the menu icon.
 /// <para>Cost: printed with the map's mesh, as any building; nothing per frame. A picture for every dipole, mast and facing would hold
 /// about 160 MB of graphics memory; the parts hold under 1 MB.</para>
+/// <para>Damage (Signals and Society 0.507.0; docs/development/damage-marks.md): the game's scratches are off on these, as they fell on the
+/// grass beneath the wire, and the shared mark of D'thorga Framework's CompPhobosDamageMarks is printed here on the masts, the tuner and the
+/// feed box instead (<see cref="IPrintsDamageMarks"/>), so it follows every mast, shape and facing. Damage does nothing to the signal.</para>
 /// </summary>
-public class Building_PhobosDipole : Building, IPhobosUpgradePicture
+public class Building_PhobosDipole : Building, IPhobosUpgradePicture, IPrintsDamageMarks
 {
     public const string MastKindFigure = "mastKind";
     const string Parts = "Phobos/Radio/Things/HfParts/";
@@ -42,6 +46,18 @@ public class Building_PhobosDipole : Building, IPhobosUpgradePicture
 
     static Material Mat(string path) =>
         materials.TryGetValue(path, out Material? held) && held != null ? held : materials[path] = MaterialPool.MatFrom(Parts + path, ShaderDatabase.Cutout);
+
+    /// <summary>A standing part's damage marks (Signals and Society 0.507.0; docs/development/damage-marks.md): its own picture's name with
+    /// "_Damage", soot that fades, so drawn see-through rather than cut out.</summary>
+    static Material DamageMat(string path)
+    {
+        string key = path + DamageSuffix;
+        return materials.TryGetValue(key, out Material? held) && held != null ? held : materials[key] = MaterialPool.MatFrom(Parts + key, ShaderDatabase.Transparent);
+    }
+
+    const string DamageSuffix = "_Damage";
+    /// <summary>How far above its part a damage mark is printed: over the part, under the next part drawn over it (pieces step 0.002 an order).</summary>
+    const float DamageLift = 0.001f;
 
     static Material Tinted(string key, Color colour) =>
         materials.TryGetValue(key, out Material? held) && held != null ? held
@@ -85,8 +101,9 @@ public class Building_PhobosDipole : Building, IPhobosUpgradePicture
         return fans;
     }
 
-    /// <summary>One piece as drawn: its material, its texture's tint, and where it goes.</summary>
-    readonly record struct Drawn(Material Material, Color Colour, DipolePiece Piece);
+    /// <summary>One piece as drawn: its material, its texture's tint, where it goes, and for a part that stands (a mast, the tuner, the feed
+    /// box) the damage marks laid over it while the antenna is damaged.</summary>
+    readonly record struct Drawn(Material Material, Color Colour, DipolePiece Piece, Material? Damage = null);
 
     /// <summary>
     /// Its pieces with a set of upgrades (Radio 0.167.0): the mast each names, its fan wires, and what else they add. The map and the upgrades' window both
@@ -128,7 +145,14 @@ public class Building_PhobosDipole : Building, IPhobosUpgradePicture
                 "ground" => (Tinted("ground", Copper), Copper),
                 _ => (Tinted("wireDark", WireDark), WireDark),
             };
-            drawn.Add(new Drawn(material, colour, piece));
+            Material? damage = piece.Part switch
+            {
+                "mast" => DamageMat(MastPaths[kind]),
+                "feed" => DamageMat("HfFeed"),
+                "tuner" => DamageMat("HfAutoTuner"),
+                _ => null,
+            };
+            drawn.Add(new Drawn(material, colour, piece, damage));
         }
         return drawn;
     }
@@ -151,6 +175,9 @@ public class Building_PhobosDipole : Building, IPhobosUpgradePicture
             Seen.Note("radio.hf-mast", this, def.label + " on " + MastPaths[kind], MastPaths[kind]);
         Vector3 centre = DrawPos;
         float baseAlt = AltitudeLayer.BuildingOnTop.AltitudeFor(), groundAlt = AltitudeLayer.FloorEmplacement.AltitudeFor();
+        // Signals and Society 0.507.0 (the owner's pick of 17 Dec 2026): marks on the parts that stand, below half its hit points, as D'thorga
+        // Framework's shared damage marks say (its one mark, watched by CompPhobosDamageMarks, which has the mesh made again when it changes).
+        bool damaged = GetComp<CompPhobosDamageMarks>() is { } marks && marks.IsShown(0);
         foreach (Drawn drawn in Pieces(UpgradeView.Now(this)))
         {
             DipolePiece piece = drawn.Piece;
@@ -160,6 +187,8 @@ public class Building_PhobosDipole : Building, IPhobosUpgradePicture
             // The game turns a plane clockwise by its angle; the layout's angles run anticlockwise from east.
             float rot = -(float)piece.AngleDegrees;
             Printer_Plane.PrintPlane(layer, at, size, drawn.Material, rot);
+            if (damaged && drawn.Damage != null)
+                Printer_Plane.PrintPlane(layer, at + new Vector3(0, DamageLift, 0), size, drawn.Damage, rot);
             if (piece.Part == "wire")
                 Printer_Plane.PrintPlane(layer, at + new Vector3(0, 0.001f, 0), new Vector2(size.x, size.y * 0.4f), Tinted("wireCore", WireCore), rot);
         }

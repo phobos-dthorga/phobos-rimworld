@@ -25,10 +25,21 @@ public class DamageMark
     public float belowHealth = 0.6f;
 }
 
-/// <summary>A building's damage mark: a picture laid over the building while the mark shows, as its graphicData says (size, offset, shader).</summary>
+/// <summary>A building's damage mark: a picture laid over the building while the mark shows, as its graphicData says (size, offset, shader).
+/// A building that prints its own marks (<see cref="IPrintsDamageMarks"/>) needs none: it draws each where its own parts stand.</summary>
 public class BuildingDamageMark : DamageMark
 {
     public GraphicData? graphicData;
+}
+
+/// <summary>
+/// A building that prints its damage marks onto its own parts (Framework 0.752.0; the HF wire antennas, whose masts move with their upgrades and
+/// whose picture turns with their facing, so one picture laid over the whole building cannot sit on them). <see cref="CompPhobosDamageMarks"/>
+/// still watches the health, keeps which marks show and has the map's mesh made again when that changes; the building asks
+/// <see cref="CompPhobosDamageMarks.IsShown"/> while it prints itself, and the comp lays no picture of its own for a mark with no graphicData.
+/// </summary>
+public interface IPrintsDamageMarks
+{
 }
 
 /// <summary>Damage pictures over a building of ours while it is damaged (<see cref="CompPhobosDamageMarks"/>). Over the game's own scratches,
@@ -44,9 +55,13 @@ public class CompProperties_PhobosDamageMarks : CompProperties
         foreach (string error in base.ConfigErrors(parentDef)) yield return error;
         if (!parentDef.useHitPoints) yield return parentDef.defName + ": CompProperties_PhobosDamageMarks is on a building with no hit points, which is never damaged";
         if (parentDef.drawerType == DrawerType.RealtimeOnly) yield return parentDef.defName + ": CompProperties_PhobosDamageMarks prints into the map's mesh, which a RealtimeOnly building never draws";
+        bool printsOwn = typeof(IPrintsDamageMarks).IsAssignableFrom(parentDef.thingClass);
         for (int i = 0; i < marks.Count; i++)
         {
-            if (marks[i].graphicData is not { } graphic) yield return parentDef.defName + ": damage mark " + i + " has no graphicData";
+            if (marks[i].graphicData is not { } graphic)
+            {
+                if (!printsOwn) yield return parentDef.defName + ": damage mark " + i + " has no graphicData";
+            }
             else if (graphic.graphicClass == null) yield return parentDef.defName + ": damage mark " + i + "'s graphicData names no graphicClass";
             if (!string.IsNullOrEmpty(marks[i].part) && parentDef.GetCompProperties<CompProperties_PhobosMachine>() == null)
                 yield return parentDef.defName + ": damage mark " + i + " watches the role \"" + marks[i].part + "\", but the building has no machine";
@@ -74,6 +89,10 @@ public sealed class CompPhobosDamageMarks : ThingComp, ISteadyLook
     IMachineHost? machine;
 
     CompProperties_PhobosDamageMarks Props => (CompProperties_PhobosDamageMarks)props;
+
+    /// <summary>Whether mark <paramref name="index"/> (its place in the Def's list) shows now: for a building that prints its own
+    /// (<see cref="IPrintsDamageMarks"/>).</summary>
+    public bool IsShown(int index) => shown.IsShown(index);
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {

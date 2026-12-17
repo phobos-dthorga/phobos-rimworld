@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.752.0] - 2026-12-17 - Draft
+
+No setting is new or changed. For D'thorga Signals and Society's wire antennas (docs/development/damage-marks.md).
+
+### For modders
+
+- For modders: a building whose class implements IPrintsDamageMarks prints its damage marks on its own parts. CompPhobosDamageMarks
+  still watches its health and has the map's mesh made again when a mark appears or goes; the building asks IsShown(index) as it prints
+  itself, and its marks need no graphicData.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
 ## [0.751.0] - 2026-12-17 - Draft
 
 The owner's seven cards on her tubes, answered 17 Dec 2026 (docs/development/strategic-submarine-tubes.md, "The cards"): a strike may go at

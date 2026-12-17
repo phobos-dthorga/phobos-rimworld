@@ -165,8 +165,18 @@
     <!-- Radio 0.64.0: drawn from its parts into the map's mesh, with the mast its upgrade names (Building_PhobosDipole); the Def's picture
          is only the placement ghost and the menu icon. -->
     <thingClass>Phobos.Radio.Building_PhobosDipole</thingClass>
+    <!-- Signals and Society 0.507.0 (the owner's pick of 17 Dec 2026; docs/development/damage-marks.md, the HF antennas): the game's own
+         scratches spread along the one-cell footprint, which is the ground row of the mast feet three cells below the drawn wire, so they lay
+         on the grass like litter. Off, and marks of our own on the masts, the tuner and the feed box instead, below half the antenna's hit
+         points (agent choice, as the tank farm's), drawn by the antenna from its own layout so they follow every mast, shape and facing. -->
+    <drawDamagedOverlay>false</drawDamagedOverlay>
     <comps>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosDamageMarks">
+        <marks>
+          <li><belowHealth>0.5</belowHealth></li>
+        </marks>
+      </li>
     </comps>
     <altitudeLayer>BuildingOnTop</altitudeLayer>
     <passability>Standable</passability>

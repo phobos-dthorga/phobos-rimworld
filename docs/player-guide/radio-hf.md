@@ -48,6 +48,8 @@
 - **Along the ground, only an upright antenna reaches**, a tile or two, much further over sea.
 - **Height**: on the short bands a low dipole serves the region and a high one far places. On 160 m and 80 m every metre helps everywhere.
 - **The station's pane shows each antenna's SWR** by band. Beyond the tuner, power comes back and is lost.
+- **Damage**: below half its hit points, a wire antenna shows soot and tears on its masts, its tuner and its feed box, gone again once it is
+  repaired past half. Damage does not weaken its signal; a destroyed antenna is gone, and its link with it.
 - **The manpack radio** is worn like a hand-held: 20 W and a tall whip. Fair on 20 m to 10 m, weak on 40 m, hardly there below.
 
 ### Antenna upgrades

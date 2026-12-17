@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.507.0] - 2026-12-17 - Draft
+
+No setting is new or changed. The owner asked for it on 17 Dec 2026: damage on the HF wire antennas shown on the antenna, not on the ground
+beneath it (docs/development/damage-marks.md). Needs D'thorga Framework 0.752.0.
+
+### Changed
+
+- **A damaged wire antenna shows soot and tears on its masts**, its tuner and its feed box once it is below half its hit points, and they go
+  again when it is repaired past half. The dipoles, inverted Vs, shortened dipoles, long wire and inverted L all show them, on every mast and
+  facing. Damage still does nothing to the signal until the antenna is destroyed.
+- The game's own scratches no longer lie in a row on the grass under a wire antenna.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
 ## [0.506.0] - 2026-12-17 - Draft
 
 The owner's cards on her tubes, answered 17 Dec 2026 (docs/development/strategic-submarine-tubes.md): "We make variants of all of these",
