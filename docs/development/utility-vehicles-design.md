@@ -274,13 +274,13 @@ already do it (IDs in the mechanics record); the lean is the agent's.
 
 | Family | Vehicle | What it does | Reuses | Job stat and key parts | Tie-ins | Prior art | Lean |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Extraction | Quarry excavator | Mines mountain and rock faces from a cab, faster than a pick | The mining job and skill | Phobos_DigRate: boom, bucket, slew ring, hydraulics | | none | High: nobody has it |
+| Extraction | Quarry excavator | Mines mountain and rock faces from a cab, faster than a pick | The mining job and skill | Phobos_DigRate: boom, bucket, slew ring, hydraulics | | none | **Designed 18 Dec 2026**: the [Fossor excavator](vehicle-excavator.md) (not built) |
 | Extraction | Water-well rig | Drills a well head in a dry biome | Dubs Bad Hygiene wells | Phobos_DrillRate | DBH | none | Medium: needs DBH |
 | Extraction | Gas-well rig | Taps helixien gas where the survey finds it | Vanilla Helixien Gas Expanded | Phobos_DrillRate | VHGE | none | Low until VHGE is on the owner's list |
 | Haulage | Flatbed | Carries bulky things and a disabled vehicle | CargoCapacity | Deck, winch | Recovery | Caravan Hauler, Forklift Logistics | Medium |
 | Haulage | Bulk tanker | In the family (8 Nov 2026) | | | | | In the family |
 | Haulage | Refrigerated van | Keeps food cold on the road | VVE's refrigerator comp | | | VVE | Skip: exists |
-| Construction | Bulldozer | Smooths and clears terrain, pushes rubble | The game's smoothing and clearing jobs | Phobos_BladeRate: blade, tracks, hydraulics | Rails and Roads of the Rim | none | High |
+| Construction | Bulldozer | Smooths and clears terrain, pushes rubble | The game's smoothing and clearing jobs | Phobos_BladeRate: blade, tracks, hydraulics | Rails and Roads of the Rim | none | High; [sketched](vehicle-excavator.md#bulldozer) 18 Dec 2026 |
 | Construction | Road paver | Lays road tiles as it drives | Rails and Roads of the Rim | Phobos_PaveRate | RRotR | none | Medium |
 | Construction | Crane | Lifts and places heavy things, gravship parts | The hauling job; VGE parts | Phobos_LiftRate: boom, winch, outriggers | VGE | an R3 Capraia add-on mentions a crane | Medium |
 | Agriculture | Tractor with implements | Ploughs, sows, harvests into cargo | The growing jobs | Phobos_FieldRate: PTO, implement | | Tractor: Industrial Age (1.6) | **Its own mod and records since 19 Nov 2026**: [farm machines](farming-machines.md) (owner's request; not built) |

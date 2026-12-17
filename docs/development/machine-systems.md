@@ -1,8 +1,7 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (12 Dec 2026):** slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); noise, the rest of slice 3, and slices 4 and 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
-agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring. The wood chipper
-(the [colony gazette's](colony-gazette.md) GZ22) is built next as its hand-off says, and joins this model when slice 3 lands.
+**Status (18 Dec 2026):** partly carried out: [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); noise, the rest of slice 3, and slices 4 and 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
+agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring.
 
 **The owner's words**, 11 Dec 2026: "I wish to explore the idea of giving buildings the ability to work much like our vehicles do already with
 regards to their sim layer and their in-depth mechanics where everything is not only visible to the player, but how every system is
@@ -310,6 +309,99 @@ have room is the ledger's (a bank counts as full from 99.9%, where the set's own
 
 **Still to come in slice 3** [A]: the radioisotope generators and standby batteries on the ledger; a cost line for the ledger from a
 recording on the owner's save (MS15).
+
+## The audit of 18 Dec 2026
+
+The owner asked whether the move to one model was ever finished: "I'm not sure if the migration was ever fully carried out either." **It was not.**
+Vehicles run on the shared core, and three kinds of building have joined. This is every machine of ours, found by reading every building Def in
+`mods/` for power, fuel, heat or a comp of ours [code].
+
+### Where it stands
+
+| Piece | State |
+| --- | --- |
+| Core, host, building comp, parts, shedding, tab, alert (slices 1 and 2) | **Built** |
+| Power-net ledger, generator hall (slice 3) | **Built** |
+| Radioisotope generators and standby batteries (slice 3, MS14) | **Not moved** |
+| One upgrade vocabulary, two thin Defs (the owner's card of 12 Dec 2026) | **Not built**: a building upgrade has only named grants and figures, and nothing in `Machines/` reads an upgrade, so fitting one cannot change a machine's systems |
+| Sound, sound loop and fleck effects; noise (MS6) | **Vehicle-only** |
+| Reactions as one system kind (slice 4, MS12) | **Not moved**: plants keep their own comp, log, window and mending |
+| Cost figures (slice 0's plants, MS15) | **Vehicles: measured, the look alone nearly twice the budget** ([below](#what-it-costs-now)). Plants at rest: a first figure. Buildings: none yet |
+| Hydraulics, set-up, operator work | **Vehicle-only** |
+
+### Each machine's verdict [A]
+
+**Joins** means it gains something a player can see. **After measuring** means it probably does, and its cost must be known first. **Stays** means joining would
+add cost and nothing else. The last column is the [look ahead](#looking-a-few-generations-ahead).
+
+| Machines | Today | Verdict | A later generation |
+| --- | --- | --- | --- |
+| Wood chipper, computers (all kinds), generator halls | On the model | **Done** | – |
+| Radioisotope generators (4) | Own comp | **Joins** (step 2): slow decline, heat, one line with the net | A reactor of another mod's stays theirs |
+| Standby batteries on stations | Own comp | **Joins** (step 2): ageing, cold, shedding in one place | Lithium banks fit as a second body |
+| Chemistry's machines and tanks (13, with the silo's and hall's tanks by patch) | `CompPhobosPlant` | **Joins as slice 4** (step 3) | Any new plant arrives already on it |
+| Dry dock gate and its pumps | Own comp | **Joins once hydraulics are shared** (step 1's first building) | A lock or lift uses the same |
+| Submarine air and water machines (7) | `CompPhobosAirPlant` beside the model | **Joins before they get wear**, so it is never written twice | The strategic submarine needs it |
+| Fuel pump, depot bay, tuning rig | Own comps | **Joins** when next touched: pump wear, hoses | Chargers for electric machines |
+| Pulp vat, stencil duplicator (motors by upgrade), rotary press | Own comps | **After measuring**: motor, rollers that wear | – |
+| Line transformers | Own comp | **After measuring**: oil heat by load suits it well | Longer lines want it |
+| Oxygen concentrator, electrolyser, liquid oxygen store, ventilator, hyperbaric chamber, anaesthesia machine | Own comps | **After measuring**. Filters and compressors wear; **a patient's machine warns long before it slows, and is never stopped by wear** | – |
+| Radio amplifiers, jammers, ELF and VLF transmitters | Own comps; jammers keep their own heat | **After measuring, last**: heat by power sent is the real limit. Performance is the radio's first rule | Solid-state sets only change figures |
+| Radars, fire control, launchers, silos, steered dishes and beams, great telescopes | Own comps | **After measuring, last**: turning gear and cooling | – |
+| Radio stations' sets, data switch, consoles | Own comps | **Stays**: nothing wears, heats or fills that a player would act on | Only if a set gains a part that can fail |
+| Grain silo, harbour board, gas alarm, burn unit bed, nebuliser, oxygen stand and trolley, camp heaters and lanterns, parts and coating benches | Plain | **Stays** | – |
+
+### What it costs now
+
+From the owner's recordings since the one this record was planned on (`python scripts/perf.py mod "D'thorga Framework*"`, 18 Dec 2026). Each ran 60 seconds.
+
+| Recording | Ticks a second | Vehicles' look (`CompTickRare`) | A tick on average |
+| --- | --- | --- | --- |
+| 10 Dec, the one planned on | 18 | 108 ms | about 0.10 ms |
+| 12 Dec, two maps | 31 | 194 ms | about 0.10 ms |
+| 15 Dec, two maps | 18 | 122 ms | about 0.11 ms |
+| 16 Dec, the Osprey's cabin, first | 27 | 168 ms | about 0.10 ms |
+| 16 Dec, the same, second | 31 | 181 ms | about 0.10 ms |
+| **18 Dec, "before the new vehicle systems (with new hydraulics)"** | 31 | 159 ms | about 0.09 ms |
+
+- **The recording of 18 Dec is the one to compare step 1 against**: the owner made it for that, on the day of this plan.
+- **The look costs about what it did before the move.** The saving for a vehicle at rest (U1, U2, Framework 0.625.0, 12 Dec) does not show. Which version each recording ran, and how many
+  vehicles stood on the maps, were not checked, so this says "not better", not "the saving failed".
+- **The budget is 0.05 ms a tick for the whole vehicle model.** The look alone is nearly twice that. It is still a small part of the game's ticking, about 0.3 % of the main thread.
+- **Plants have their first figure**: their resting look (`CompPhobosPlant.SteadyLook`) took 34 ms of the 18 Dec recording, about 0.02 ms a tick. No line of the building comp or the
+  ledger showed, so the chipper, computers and halls were too small to see or not on the map.
+- **Read our total share with care since Framework 0.725.0**: the game meter (`GameMeterMaps`) times every thing while a recording listens, and was itself about 2.0 ms a tick of
+  the 18 Dec recording, 8.9% of ticking out of the 13.9% our mods show. It is out of the game when nothing records, so a player never pays it.
+- **So step 1 must pay its own way**: find why the look has not fallen before four more readings go on every heavy vehicle.
+
+### The finishing plan (18 Dec 2026)
+
+The owner, the same day: "You know me, I always go all-in where it's reasonable". **All-in where reasonable still leaves the last two rows out** [A].
+
+| Step | What | Waits for | Done when |
+| --- | --- | --- | --- |
+| **1. What the excavator needs** | **The look's cost first** ([above](#what-it-costs-now)); then sound, sound loop and fleck effects into the core; hydraulics as [one body for both sides](vehicle-working-machines.md#one-body-two-kinds-of-machine); wearing tools; the balance rule; one question for *power to work* in place of reading hydraulic supply | Nothing | Talus, Kelly and Datum work as before on the shared body, and one building (the dock gate) carries it too |
+| **2. Finish slice 3** | Radioisotope generators, standby batteries; **building upgrades that can change a machine's parameters**, by the words fittings already use, every saved name kept | Nothing; the upgrade part helps every later row | An upgrade moves a reading on a building's Machine tab |
+| **3. Slice 4** | Plants as one kind of system: one log, one alert, one mending rule; the painted cutaway stays | The tank farm's current work to settle | The plant tests pass unchanged, and a save from before loads the same |
+| **4. Measure** | A cost line for each kind of machine. **The starting recording is made** (18 Dec 2026); the kinds it lacks need another | The owner's go for each new recording | Figures in this record |
+| **5. The candidates** | The "after measuring" rows, in their order above, radio last | Step 4 | Each has a cost line, or a reason it was dropped |
+
+- **The excavator waits for step 1 only.** Steps 2 and 3 can run beside it in other sessions.
+- **Step 4 may come first at any time**, and the sooner the better. The next recording wants a chipper at work, a running computer and a generator hall on the map, and a Chemistry works
+  at work, since those are the kinds with no figure.
+- **Each step moves its own saved names carefully**: read the old key, write the new place, never drop a reading.
+
+### Looking a few generations ahead
+
+The owner: "Should we be looking a few generations ahead too? Is that a reasonable thing to do?" **Yes, on paper; code is built only for a machine that uses it
+now** [A]. This record shows why both halves hold. The core was kept free of vehicle words, and buildings could join it. Hydraulics was not, and now has to
+move.
+
+| Settle early, because it hurts to change | Leave until a machine needs it |
+| --- | --- |
+| Saved names; which layer code lives in; what a system may ask of its host; sizes that things must fit | Figures, stages, extra fields, options, art, and any hook with nothing on it |
+
+The questions to ask of any new system: **would it still hold with no engine, no driver, no air, and on a building?**
 
 ## Answered on the Decisions page
 

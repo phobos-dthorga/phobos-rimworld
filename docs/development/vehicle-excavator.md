@@ -1,0 +1,308 @@
+# The Fossor excavator, and the machines that work beside it (18 Dec 2026)
+
+**Status (18 Dec 2026):** design only, with the owner's choices [below](#the-owners-choices). No code, Defs or art asked for. Its first slice
+waits for step 1 of the [shared machine model's finishing plan](machine-systems.md#the-finishing-plan-18-dec-2026), and for nothing else.
+
+**Where it came from** [O, 18 Dec 2026]: "something I've desired for a while; an excavator! And I think too with our asphalt layer we've been
+designing, this gives us the right motive to perhaps design some more unique systems/parts for our vehicles".
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]**
+general knowledge, unsourced; **[S]** a named source, linked; **[code]** read in our code, the game's or another mod's, in our own words.
+
+**The name:** *fossor* is Latin for digger; the fossors dug the Roman catacombs [C]. The name is the owner's choice [O].
+
+## Read this first
+
+- **It is slow.** A real machine of this class travels at about 5.7 km/h [S]. On a map that is fine. On the world map it needs the
+  [low loader](#low-loader-trailer), which is why that sketch should be built soon after it [A].
+- **Digging is one job, not many** [A]. The dry dock's basin, a grave and a ditch are all ordinary build orders on ground that can be dug. The
+  Fossor adds its work to the order, whatever it is for, so none of those things needs to know an excavator exists.
+- **Digging only.** In the dock it finishes the basin. The floor after it takes steel and a builder's hands (confirmed by the dock's own
+  session, 18 Dec 2026 [code]).
+- **Thick mountain roof can still come down.** Mining out support collapses a roof for an excavator as for a pick. It warns before starting on
+  a marked cell that would leave a roof unheld; it does not stop the player [A].
+- **The arm turns but never lifts** towards the camera: an overlay can only turn flat ([animation research](vehicle-animation-research.md)
+  [code]). The design reads as an arm swinging between the face and the truck, which is what is seen from above anyway.
+- **It carries no weapon.** An excavator is unarmed in reality, so it stays unarmed.
+- **New systems are not written here.** Hydraulics, wearing tools, balance and tracks are in
+  [working machines' shared systems](vehicle-working-machines.md), for every machine that wants them.
+
+## The owner's choices
+
+By question card, 18 Dec 2026. Every option offered is listed.
+
+| Question | Options | Answer [O] |
+| --- | --- | --- |
+| **Which machine** | 21-tonne tracked · Wheeled military engineer · Tracked now, wheeled later · Small 8-tonne | **Tracked now, wheeled later** |
+| **First jobs** | Quarry rock and load tippers · Dig the dry dock and ground · Earthworks for defence · Demolish and clear | **All four** |
+| **Changing tools** | Quick coupler in the field · Upgrade tree, one at a time · All fitted at once | **Quick coupler in the field** |
+| **Sketches beside it** | Bulldozer · Mobile crane · Low loader trailer · Floodlight tower trailer | **All four** |
+| **Name** | Dipper · Fossor · Spoil · Berm | **Fossor excavator** |
+| **Whose skill sets ore yield** | The driver's, with a machine loss · The driver's, as with a pick · Fixed by the machine | **The driver's, with a machine loss** |
+| **Raiders with one** | Not yet, look again later · Yes, with a setting · Never | **Yes, with a setting** |
+
+## The four questions
+
+| Question | Answer |
+| --- | --- |
+| **What does it let the player do?** | Quarry a hillside into waiting trucks, dig a dry dock in about a day instead of weeks, put up earth banks before a raid, clear a ruin by lunchtime |
+| **What does it stop?** | Work that size being a colony's whole season. It also ties up one driver, fuel, tools and a machine too slow to rescue in a hurry |
+| **What does it change?** | Where a base can go, how stone is gathered, and what a tipper is for: the Talus finally has something that can fill it |
+| **Who outside it notices?** | The Talus beside it, the builders whose orders shrink, the raiders who meet a ditch, the people it wakes at night, and the mountain overhead |
+
+## The real machine
+
+The Caterpillar 320 stands for its class [A]. The figures came through web search summaries of these pages on 18 Dec 2026, and variants differ:
+**check each on the page before it is shown to players.**
+
+| Figure | Value | Source |
+| --- | --- | --- |
+| Weight | 21,300 kg | [Caterpillar 320, Tier 3](https://www.cat.com/en_MX/products/new/equipment/excavators/medium-excavators/126534.html) [S] |
+| Engine | 117 kW | the same [S] |
+| Force at the bucket, at the arm | 150 kN, 106 kN (ISO) | the same [S] |
+| Deepest dig | 6.72 m | the same [S] |
+| Turning of the house | about 11 turns a minute | [Caterpillar 320](https://www.cat.com/en_AU/products/new/equipment/excavators/medium-excavators/126532.html) [S] |
+| Hydraulic flow, oil, fuel | about 429 L/min, 234 L, 345 L | Caterpillar's pages and dealers' copies; not traced to one sheet, **unverified** |
+| Travel | 5.7 km/h | a dealer's listing, **unverified** |
+| Bucket | 1 to 1.2 m³ | [Zeppelin's copy of a Cat 320 sheet](https://zeppelin.sk/userfiles/dokumenty/cat_320_specs.pdf) [S] |
+| Fuel at work | about 15 L an hour | [C] |
+
+**How much it moves.** The teaching formula is bucket volume × fill × cycles an hour × efficiency
+([King Saud University, CE 419](https://faculty.ksu.edu.sa/sites/default/files/3.CE419-Ch3.1_0.pdf) [S]). Fill is about 100 to 110 % in moist loam,
+60 to 75 % in well-blasted rock and 40 to 50 % in poorly blasted rock
+([a Caterpillar-based table](https://www.slideshare.net/example43/construction-equpment-chapter-2pdf) [S]). **That ratio is the design**: the same machine
+is twice as good in soil as in rock, unless the rock is broken first.
+
+### Work rates in play [A]
+
+Against one ordinary worker at full speed. Real machines beat a spade by hundreds of times [C]; these are far gentler, so that people still matter.
+
+| Ground | Digging bucket | Rock breaker | Ripper |
+| --- | --- | --- | --- |
+| Soil, sand, gravel, mud | × 12 | – | × 4 |
+| Packed dirt, old asphalt, rubble | × 6 | × 5 | × 10 |
+| Soft stone (sandstone, limestone) | × 2 | × 6 | × 5 |
+| Hard stone (granite, slate, marble) and ore | × 1 | × 5 | × 1.5 |
+| Walls marked for deconstruction | × 2 | × 4 | – (shear: × 8) |
+
+**The dock as a check.** The basin is 11 by 49 cells at 1,000 work a cell [code]: 539,000 work, or about 216 hours of one person's unbroken
+digging. At × 12 that is **about 18 hours**: a hard day and night for one machine and a relief driver.
+
+## The jobs, in build order
+
+### 1. Quarry rock and load tippers
+
+- **Orders are the game's own**: it works cells marked with Mine or Mine Vein [code]. No second kind of order.
+- **How rock is finished**: its work goes in as mining damage through `Mineable.Notify_TookMiningDamage`, and the last blow through
+  `DestroyMined`, so ore counts, yield and "struck ore" letters all come out as the game's own [code].
+- **Yield** [O]: the driver's own mining yield, times 0.9 [A], because a bucket is less careful than a pick. Good miners stay valuable, and picks
+  still win on rare ore.
+- **Loading**: what falls goes into a vehicle beside it if one has room, under the Talus's own limits (`GrabRule` in
+  `src/PhobosFramework/Rules/TipRule.cs`, `VehicleLoadOut`) [code]. No truck, and it falls where it would have.
+- **The pair**: one Fossor and two Taluses keep each other busy. Every ninety or so chunks a truck leaves and the next pulls in, which the
+  depots and autodrive already do ([Talus](vehicle-tipper-hauler.md)).
+
+### 2. Dig ground
+
+- **Anything built by digging**, held as a list in data: the dock basin, graves, ditches, and any other mod's dug terrain a row names. It
+  adds work to the order's frame, up to finishing it; the dock's code reads only the terrain left behind, so nothing there changes [code].
+- **Graves after a raid** come with this for nothing: mark the plots as always and it digs the row. Burying stays people's work.
+- **Topsoil**, later: strip and lay good soil, if [farming soil](farming-soil.md) wants it.
+
+### 3. Demolish and clear
+
+- Works **Deconstruct** orders with the same refunds as a builder [A], chunks and rubble into the truck beside it.
+- Tears up floors marked for removal, old roads and broken asphalt first among them.
+- Knocking down another faction's ruin works the same; a wall someone still holds is the game's attack, not a job, and it does not do that.
+
+### 4. Earthworks for defence
+
+Last, because these are new things on the map where the other three use what exists.
+
+| Piece [A] | What it does | Cost |
+| --- | --- | --- |
+| **Ditch** | Slow to cross on foot; a wheeled vehicle must go round, a tracked one crosses slowly | Digging only |
+| **Earth bank** | Good cover, stops no one; needs the soil from a ditch or a pit beside it | Digging only |
+| **Firing position** | A three-sided bank a vehicle backs into: its sides are covered, its front and turret are not | Digging only |
+| **Bund** | A low bank round tanks that holds a spill and a pool of fire inside it ([tank farm](tank-farm.md)) | Digging only |
+
+People can dig all four by hand at the ordinary rate. **The machine is faster, never the only way** [A].
+
+**Real use**: the US Army's wheeled excavator is described as the main tool for digging individual fighting positions (an Army engineer
+publication, through a search summary of 18 Dec 2026; the article itself was not traced, **unverified**).
+
+## Its tools
+
+Real items, in a weight the crew notices. One on the arm; others in its own rack (two at most [A]), on a truck, or on a shelf.
+
+| Tool | For | What it uses up |
+| --- | --- | --- |
+| **Digging bucket** (comes with it) | Soil, loading | Teeth |
+| **Ditching bucket**, wide and smooth | Ditches and banks at × 1.5; useless in rock | Its edge, slowly |
+| **Rock breaker** | Stone, concrete | Its point, quickly; runs the oil hot |
+| **Ripper** | Frozen and packed ground, old asphalt | Its tip |
+| **Grapple** | Chunks, logs, wrecks; loads twice as fast, digs nothing | Little |
+| **Demolition shear** | Walls, steel, wrecks for scrap | Blades |
+| **Auger** | Post holes, footings [later] | Its bit |
+| **Plate compactor** | Road and dock ground before laying [later, with the paver] | Little |
+
+- **The quick coupler** is an upgrade. With it the driver swaps a tool from the seat in about a minute of game time; without it, a swap is
+  work at the machine that several people can share [A].
+- **Two fitting sizes, set now because changing them later would hurt**: light and heavy. The Fossor takes heavy; the wheeled sister and a
+  farm tractor would take light. A tool names its size and what it does, never the machine [A].
+- **Breaking rock is hard on the machine in real life too**: a breaker heats the oil and shakes the arm [C], so it is the tool that makes
+  the oil cooler worth buying.
+
+## What it reuses, extends and adds
+
+| Piece | Verdict | Why |
+| --- | --- | --- |
+| Vehicle systems (engine, cooling, oil, electrics, driver) | **As they are** | It is a heavy diesel |
+| Hydraulics, tool wear, balance | **Extended in the core**, as rows of the one machine model | [Working machines](vehicle-working-machines.md) |
+| `CompPhobosSetUp`, `HingeRule` | **As they are** | A set-up vehicle with parts that swing |
+| `CompPhobosRigWork` | **Extended**: work done from the seat | Today its worker stands beside it [code]; here the driver is in the cab |
+| `CompPhobosFieldRun`, `IVehicleFieldWorker` | **Reused in shape** | They already drive a vehicle through a list of cells with its driver aboard, and stop for enemies or a full hold [code] |
+| `GrabRule`, `VehicleLoadOut`, depots | **As they are** | The Talus's loading |
+| `ResumableWork`, `ManyHandsRule` | **As they are** | Work left is held on the order; people may dig the same trench beside it |
+| `PhobosTool` items and the coupler | **New, in the core** | A fixed crane or a tractor could hold them later |
+| The house and arm as overlays | **New, vehicle-side** | Only it has them |
+
+**One seat, one driver**: the digging is truly one pair of hands at the levers. Everything round it (swaps without a coupler, servicing, refuelling)
+is shared.
+
+## Parts, by role
+
+Ours first; other mods' parts stand in where a row of the supply table says so.
+
+| Role | Part | If it fails |
+| --- | --- | --- |
+| Engine, cooling, fuel, electrics | The heavy diesel's existing roles | As any heavy vehicle |
+| Hydraulic pump, lines, **cooler, filter** | Pump and lines exist; cooler and filter are new with the shared system | Slower, then no digging |
+| Boom, arm and bucket rams | Hydraulic actuators (exists) | Digging slows; none left, none done |
+| **Slew ring and motor** | New | It can dig but not swing, so it no longer loads |
+| Tracks, left and right | Existing, with wear from the shared system | A thrown track stops it, as today |
+| Counterweight | Steel and concrete, nothing to fail | – |
+
+## Upgrade tree [A]
+
+Every node moves a figure and, where it can be seen, is drawn. Links only where one does nothing without the other.
+
+```mermaid
+flowchart TB
+  QC[Quick coupler] --> TR[Tool rack: two tools aboard]
+  QC --> TILT[Tilting coupler: banks and ditches faster]
+  AUX[Auxiliary hydraulic circuit: breaker, shear, grapple] --> COOL[Oil cooler: breaker all day]
+  LONG[Long arm: reach 4 cells, lifts less] ---|either/or| SHORT[Mass arm: reach 2, digs harder]
+  CW[Heavy counterweight: lifts more, slower]
+  WIDE[Wide tracks: soft ground] ---|either/or| ROCK[Rock tracks: stony ground wears less]
+  CAB[Falling-object guard: cab survives a roof fall]
+  LAMP[Work lamps on arm and cab]
+  GRADE[Grade control: needs no skill to dig true]
+  GREASE[Automatic greasing: joints wear half as fast]
+```
+
+- **Auxiliary circuit first** is physical: powered tools have nothing to run from without it.
+- **The falling-object guard** is the upgrade for mountain bases.
+- **Armour** comes from the existing vehicle armour kits, as on our service trucks.
+
+## Other factions' vehicles
+
+| Case | What happens |
+| --- | --- |
+| **In a raid on us** | **They may bring one to dig through a wall** [O], in slice F6, behind its own setting: [below](#raiders-who-dig) |
+| **Parked at a base we attack** | A base with one is a prize: slow to drive off, worth a low loader. Its tool is whatever it was left with |
+| **Captured** | Works as ours from the first day; its tools and wear come with it |
+| **Cost with several** | Nothing while idle. At work, one look a job step; no search of the map each tick, since marked cells come from the game's own lists [A] |
+
+### Raiders who dig
+
+The owner's card of 18 Dec 2026: "Yes, with a setting".
+
+- **The storyteller still chooses everything.** Only a raid it has already made a digging one (the game's sappers) may arrive with a digger, in place of some of
+  its people and at the same strength. We never add, swap or enlarge a raid.
+- **Slow, loud and worth taking** [A]: it crawls in at walking pace, is heard from far off, goes for the wall the sappers would have chosen, and digs at
+  the same rates as ours. Stop the driver and it stops; take it and it is yours.
+- **A ditch or a thrown track beats it**, so the defences of job 4 have a purpose.
+- **Who has one**: industrial factions and up that the raid's own vehicles would suit. Raiders' vehicles come through VehicleRaid Framework, which stays optional:
+  without it this does nothing. That mod has a wall-breaching way of its own, by gunfire, so **its code is to be read first**.
+- **Setting**: "Raiders may bring digging machines", **off by default** [A], as the shared rule has it for high-risk behaviour.
+
+## Art
+
+- Paid pictures, with no stand-in. **The undercarriage, the house, the arm and each tool are separate pictures**, because the house turns on
+  the tracks: bare body first, then each upgrade as its own overlay.
+- The house turns in one-degree steps on one pivot, the arm is fixed to the house, and a tool sits on the arm's end. Reach is shown by two or
+  three arm pictures (tucked, working, stretched), the way round the "cannot lift" limit [A].
+- [Moving Parts: Core](https://steamcommunity.com/sharedfiles/filedetails/?id=3837406060) (Enzo) draws vehicles as 3D models, where an arm could truly rise. Its
+  turning joints serve building turrets only today [code], it needs models we do not have, and it is switched off in the owner's list. **Noted, not planned.**
+
+## Sketches for later
+
+Short on purpose: each needs its own record and the owner's go.
+
+### Wheeled engineer
+
+The Fossor's sister [O]. Modelled on the JCB HMEE: up to about 60 mph on a road, with crew protection kits
+([Wikipedia](https://en.wikipedia.org/wiki/JCB_HMEE), [JCB](https://jcb.com/en-us/products/defence-products/high-mobility-engineer-excavator) [S]).
+Loader bucket in front, small arm behind. Digs at half the Fossor's rate, takes light tools, **keeps up with a convoy** and digs its firing
+positions at a camp. Wheels, so none of the track system.
+
+### Bulldozer
+
+Pushes rather than lifts: a strip three cells wide, clearing trees, rubble and snow, spreading banks, ripping packed ground with a rear ripper. It
+shares tracks, blade edges (a wearing tool) and hydraulics. **The best second machine** [A]: the Fossor digs, the dozer spreads, and the
+[paver](vehicle-road-paver.md) lays on what they leave. An armoured one is the classic breaching machine.
+
+### Mobile crane
+
+Lifts whole things: a wreck, a minifiable building, a gravship part, a hull section into the [dry dock](strategic-submarine-yard.md). It is the
+balance rule's real home, with outriggers and a load chart. **Wait until something heavy needs lifting** [A]: without that it is a slow hauler.
+
+### Low loader trailer
+
+Carries one tracked machine behind a truck, so that a 5.7 km/h excavator crosses the world at the truck's speed. Uses the existing hitch and the
+flatbed's pattern. New: driving a vehicle onto a trailer, weight passed to the tractor, and keeping the carried machine safe as a held vehicle.
+**Recommended straight after the Fossor's first slice** [A].
+
+### Floodlight tower trailer
+
+A mast, four lamps and a small generator. Lights a work site at night so nobody digs at a darkness penalty, and burns fuel doing it. With Directional
+Lights Framework its lamps throw real cones; without, round pools ([headlights](vehicle-headlights.md#directional-lights-framework-18-dec-2026)).
+The smallest of the five to build, and it draws on the generator set's parts.
+
+## Build slices [A]
+
+| Slice | What | Done when |
+| --- | --- | --- |
+| **F0** | Step 1 of the machine model's finishing plan: hydraulics, tool wear, balance in the core | The Talus, Kelly and Datum run on them with nothing lost |
+| **F1** | The vehicle, the bucket, digging by order (job 2) | It finishes a dock basin cell and a grave |
+| **F2** | Quarrying and loading a Talus (job 1); the breaker and the auxiliary circuit | A marked hillside goes into trucks |
+| **F3** | Quick coupler, rack, remaining tools; demolition (job 3) | A ruin comes down into a truck |
+| **F4** | Ditches, banks, firing positions, bunds (job 4) | A raid meets a ditch |
+| **F5** | World map: quarry halts and contracts ([road work](vehicle-road-work.md)), and world industry's mines ([world industry](world-industry.md)) | A contract names it |
+| **F6** (after F4) | Raiders who dig, behind its setting | A sapper raid brings one |
+
+Digging comes before quarrying because it is the smaller half and pays off at once in the dock.
+
+## A few generations ahead
+
+What must hold if its successors come: **an electric Fossor** (no engine, rams driven by motors), **a crewless one** ([autonomous
+vehicles](autonomous-vehicles.md)), and one working in vacuum or on the seabed. So from the first slice [A]:
+
+- the job asks "can it work, and how fast", never "is the engine on" or "is there a driver";
+- tools name a size and a purpose, never a machine;
+- saved names say what a thing is, not what drives it.
+
+None of the three is built, and no empty hook is added for them.
+
+## Who chose what
+
+- **Owner**: the machine, its name, all four jobs, the field coupler, the sketches, the driver's yield with a loss, raiders allowed one behind a
+  setting; records only in this session.
+- **Agent**: every rate, weight and cost here, the slices and their order, two tool sizes, separate house and arm pictures, the warning before
+  a roof falls, the 0.9 yield, and raiders' diggers off by default.
+
+## What a next game would need
+
+The rules (rate by ground and tool, fill, loading, balance) are game-free. A next game brings its own ground, its own orders and its own way of
+drawing an arm.

@@ -91,11 +91,26 @@ The owner's colony runs at 36 to 50 ticks a second, and every move of a light ma
   free.
 - **One we capture:** it becomes ours and follows our rule (switch, night, engine).
 
+## Directional Lights Framework (18 Dec 2026)
+
+A study for later, no code. [Directional Lights Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3856055888) by Sugarcube (1.0.2, updated 17 Dec 2026) and its
+[Lamps](https://steamcommunity.com/sharedfiles/filedetails/?id=3856057600) are in the owner's game. It makes true cones of light that stop at walls, on the game's own light grid.
+
+- **Optional only** [agent's lean]. It is a few days old, and our lights must work without it.
+- **It cannot make our headlights cones today** [read in its code]. It works on **things with the game's own glower**. Our beams are lights at a cell with
+  nothing behind them (`VehicleLight`), and it has no support for those or for vehicles.
+- **Where it fits now: lamps that stand still.** A parked [excavator](vehicle-excavator.md), the [floodlight tower](vehicle-excavator.md#floodlight-tower-trailer), the survey truck and the rig
+  set up for work. Each already puts down, or could, a small unseen building when set up; that building can carry a glower, and a `MayRequire` line in
+  XML makes it a cone when the mod is there. Without it, the same lamp is today's round pool.
+- **Where it would need its author**: lights on a moving vehicle. A hook taking "a cell, a heading, an angle, a reach" would do. Worth asking politely, since a moving cone
+  also costs more: it is worked out again for each cell moved, where a pool is only shifted.
+- **What a cone changes for the player**: light where the work is and darkness behind it, so a lit site no longer lights up the people guarding it.
+
 ## Not done
 
 - **No headlight part.** No loadout names a part that carries the headlights, so a vehicle's lights do not go out when its front is
   shot up. A loadout role for them would let them.
-- **No cone.** One pool stands for the beam. Two or three smaller pools along the heading would look more like a beam and cost two or
+- **No cone** (see [Directional Lights Framework](#directional-lights-framework-18-dec-2026) for when one could come). One pool stands for the beam. Two or three smaller pools along the heading would look more like a beam and cost two or
   three times the work: worth trying only if the owner finds one pool too round.
 - **No dazzle or detection.** The light lifts the game's darkness penalties where it falls, and nothing more: a lit raider is easier to
   see only because the player can see it.
