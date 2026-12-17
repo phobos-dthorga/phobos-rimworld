@@ -1,0 +1,295 @@
+# Her yard: building her, keeping her, and the tools: Part L of the strategic submarine (17 Dec 2026)
+
+**Status (17 Dec 2026):** **design only; nothing here is built.** It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
+which the owner opened for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
+feature-complete as soon as possible"). Rows YD1 to YD34. **Eleven questions wait as cards** in `config/decisions.json` (`yd-` ids,
+[the cards](#the-cards)); the build follows their answers. This is what makes her buildable and playable in an ordinary colony: today
+she exists only as a measuring hull on no build menu (D'thorga Submarines 0.1.0, [her hull](strategic-submarine-hull.md#the-measuring-hull)).
+
+Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (the
+game's 1.7 build and Vehicle Framework from the decompiles in `.local/`, read with `scripts/query-code.py` and `scripts/query-defs.py`, or
+our own `src/`), **[S]** a source says so ([sources](#sources)), **[I]** the agent's inference, **[sum]** worked out by hand from our own
+figures.
+
+**The brief, 17 Dec 2026 [O]:** write Part L's record: a dry dock and a build in stages, parts and research, keeping her (refits, wear,
+upkeep), who sells what, what building her does to a region, tools, and a contract for other authors; research real boatyards first
+(Sevmash, Electric Boat, Barrow), and put every open question on a card.
+
+## Read this first
+
+- **Nothing is built, and no figure is measured.** Every work figure and size here is authored [A]; the real yards' figures are there
+  for scale, never copied.
+- **Vehicle Framework builds a vehicle in one go** [C]: a vehicle's build Def (`VehicleBuildDef`, a ThingDef with `thingToSpawn`) is one
+  frame with one cost and one work figure, and the vehicle appears when it is done. **A build in stages is ours**, in D'thorga
+  Framework's core, as the world map's staged places already are (`SiteStage` and `SiteBuild`, `src/PhobosFramework/WorldMap/SiteBuild.cs`
+  [C], used by power stations and radar sites since Framework 0.457.0).
+- **Her dock is 11 cells wide inside, and that is not chosen at random**: a roof holds up to 6.9 cells from a wall or pillar [C:
+  `RoofCollapseUtility.RoofMaxSupportDistance`], so a hall over an 11-wide basin, walled each side, needs no pillar where her hull lies
+  [sum: the middle row is 6 cells from each wall]. A 13-wide basin would need pillars down its middle.
+- **Darkness slows the work by a fifth** [C: the game's `WorkSpeedGlobal` falls to 80% in no light, `StatPart_Glow`]. A lit hall lets
+  night shifts work at full pace. Weather does not slow building in the game [I], so a roof's other worth is being hidden (YD4).
+- **A boat floats only on water the game calls water** [C: our land vehicles refuse `Water`-tagged terrain, and boats the reverse]. **How
+  her dock's floor becomes water when it is flooded is the hardest open point** (YD8): swapping the dock's cells to a water terrain of ours
+  and back is the agent's inference [I: to be read before building, in Vehicle Framework's path grid and the game's `TerrainGrid`].
+- **Her hull sections are made, never bought, unless the owner says otherwise** (card `yd-sections-source`): they are too large and too
+  telling to sit in a trader's hold.
+- **The contract for other authors** (YD32 to YD34) **is promised on the [stability page](../modding/stability.md) only once she is
+  public**, as the hub says (SB72).
+
+## How the real yards did it
+
+Read on 17 Dec 2026; the [sources](#sources) say which pages were opened and which were only seen in search results. **What we take from
+each is our inference [I]**, set beside what the source says.
+
+| Yard | What a source says | What we take [I] |
+| --- | --- | --- |
+| **Sevmash, Severodvinsk** (the Typhoons) | Russia's largest shipbuilding enterprise; its capacity doubled in the mid-1970s, when it had "Russia's largest covered slipway installed" [S: Wikipedia, Sevmash]; a building hall was added "specifically for the Typhoon class, which is the largest covered shipway in the world" [S: Wikipedia, TK-208]. About 27,000 people worked there in 2009 [S]. The last Typhoon, TK-208, was laid down on 30 June 1976, launched on 23 September 1980 and commissioned on 29 December 1981 [S] | **The boat came after the hall**: a yard had to grow before it could build her. Four years from keel to launch, and another fifteen months of fitting out and trials before she counted |
+| **Sevmash again, keeping her** | TK-208 went back to Sevmash in October 1990 to refuel her reactors and be modified; work stopped, resumed in 1996, and was not finished until 2002; further refits in 2008 and from 2018 [S: Wikipedia, TK-208] | **A refit can take longer than a build**, when the money or the parts are not there. A boat is kept, not only made |
+| **Electric Boat, Quonset Point and Groton** | Quonset Point (opened 1973 to support Groton) cuts, shapes and welds steel into **hull cylinders**, and outfits them with tanks, propulsion, piping and wiring; the cylinders go **by barge** to Groton or to Newport News [S: Electric Boat, Quonset Point]. Groton's land-level facility joins the sections and modules into a whole boat and prepares her for launch [S: search results, Electric Boat's Groton page not opened] | **Sections are made in one place and joined in another, already fitted.** The heavy making is a bench's work; the dock is where they meet |
+| **Barrow-in-Furness, Devonshire Dock Hall** (the Vanguards) | An indoor hall 260 by 58 metres and 51 high, built 1982 to 1986, where all four Vanguards and the Astutes were built; outside it a **shiplift of 24,300 tonnes lowers a finished boat into the water** independently of the tide, and can lift one out back into the hall; a £300 million redevelopment began in late 2014 [S: Wikipedia, Devonshire Dock Hall] | **The hall is a building of its own and the lift is what reaches the sea.** A new class needs the yard rebuilt round it |
+| **Kings Bay, the Trident Refit Facility** (the Ohios) | Each boat has **two crews, Blue and Gold**, who take her on patrol in turn; the Navy gives an average of about **77 days at sea and 35 in port for maintenance** [S: search results from navy.mil, page not opened; the two crews also in the hub's source, Wikipedia, Ballistic missile submarine]; the refit facility has a dry dock for work out of the water [S: search results from USNI News; the page refused us] | **Most upkeep happens alongside; the dock is for what is under the water.** A boat is out about two-thirds of the time only because she has two crews |
+
+**What none of them says:** how many hours a section takes, or what a boat's build costs in steel. Our figures are authored [A].
+
+## The four questions, for the whole
+
+| | |
+| --- | --- |
+| **What it lets the player do** | Build her in an ordinary colony: dig and fit a dry dock on their coast, make her sections at a hull shop, join them stage by stage, fit her out while she lies in the dock, flood it and float her out, take her through trials, and bring her back between patrols for her refit |
+| **What it stops them doing** | Having a strategic submarine by next week, or for nothing: she takes a yard first, then about two quadrums of ten people's work [A], and then her upkeep. And keeping her at sea forever: wear, stores and a tired crew bring her home |
+| **How it changes the way they play** | A coastal colony is planned round a yard: a basin, a hull shop at its head, a road for the sections, power for the pumps. Its trade turns to steel and components for a season, and its people's work is a great work everyone can see growing |
+| **Who else notices** | Every visitor and recon satellite that sees the dock, unless it is roofed (SB52); the traders and towns who sell the steel, and so learn that something large is being built (SB70); raiders, for whom a half-built hull is a target; the gazette; and, once she is commissioned, every faction's war tension (SB53) |
+
+## The idea in one picture
+
+```mermaid
+flowchart LR
+    R["Research: a yard, her sections, her plan"] --> D["The dry dock: dug and fitted, 11 by 49 cells"]
+    R --> S["The hull shop: sections and parts, by parts bill"]
+    D --> L1["Stage 1: laying down"]
+    S --> L2
+    L1 --> L2["Stage 2: her pressure hulls joined"]
+    L2 --> L3["Stage 3: outer hull, sail, tubes"]
+    L3 --> L4["Stage 4: her fixed pieces inside; she is a vehicle"]
+    L4 --> F["Fitting out her free floor, in the dock"]
+    L4 --> L5["Stage 5: machinery and systems"]
+    L5 --> L6["Stage 6: flood the dock, float her out"]
+    F --> L6
+    L6 --> T["Trials at sea, then commissioned"]
+    T --> P["Patrols"] --> K["Refit at her berth; in the dock for what is under water"] --> P
+```
+
+## Part one: the dry dock and a build in stages (SB66; YD1 to YD10)
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| YD1 | **The dry dock** [A; card `yd-dock-kind`] | A building of ours on the coast: a basin **11 by 49 cells inside** [A: her 9 by 45, a cell each side to work from, two at the head for staging, two for the gate], walled along both sides, a gate at its seaward end. Built in stages itself (the basin dug, the floor laid, the gate, the pumps). The gate end must open onto water her hull can sail [A: the harbour's basin and way out, `WaterwayRule`, already draw any hull's size, C as her hull record read it] | **Lets** a coastal colony build anything long that floats. **Stops** building her inland or on a cove that cannot take her length. **Noticed by** every visitor, and recon satellites unless roofed | None |
+| YD2 | **Where it lives** [A; card `yd-dock-home`] | **The rule for a build in stages goes in D'thorga Framework's core** (any long vehicle may use it: the large workboat, another author's ship). **The dock's Def goes in D'thorga Vehicles**, beside the harbour, so any boat can be docked; D'thorga Vehicles never needs D'thorga Submarines [O, the hub's needs] | **Lets** the workboat and other boats be docked and mended out of the water too. **Noticed by** nobody: where code lives | None |
+| YD3 | **A build in stages, on a map** [A] | A frame of ours stands in the dock, and holds its stages as the world map's `SiteBuild` does [C]: each stage has its cost (by parts bill, YD11), its work in person-days, the Construction skill it needs, and its own picture over the dock. A stage's goods are hauled to the frame as the game's frames take theirs; its work starts once they are all there. Stages are data (YD32), so another hull has other stages | **Lets** her be "the colony's great work, seen growing" (SB66). **Stops** a boat by next week. **Changes** a build from one click into a season's plan | None |
+| YD4 | **A hall over the dock: the player's own** [A; card `yd-dock-kind`] | No hall Def of ours: **the player walls and roofs the dock as any room**, and the 11-wide basin needs no pillar [C, above]. A roofed dock **hides the stage from a recon picture** (SB52) [I: our recon satellites already see only what is under open sky, to be read], and its lights keep night work at full pace [C: 80% in darkness]. The real halls kept out Arctic and Cumbrian weather [I]; the game's weather does not slow building [I], so that is not modelled | **Lets** a secret build be a choice with a cost (a large roof, power for lights). **Noticed by** recon satellites, which see less | None |
+| YD5 | **Her stages** [A, the work figures authored] | The table [below](#her-stages-a). Six on the dock, then trials. The order follows Groton's and Barrow's: sections made elsewhere and joined, then fitted, then into the water [S, read as I] | **Lets** the player see exactly what the next stage needs. **Noticed by** the frame's inspect pane and its picture | None |
+| YD6 | **She becomes a vehicle at stage 4** [A; card `yd-vehicle-when`] | When her fixed pieces stand (her plan, SB13), the frame gives way to her vehicle, lying in the drained dock and unable to move (her dock floor is not water). From then she **can be opened and fitted out** (her free floor, SB14) while stage 5 goes on round her, as real boats are outfitted before and after launch [I] | **Lets** fitting out overlap the build, so her people can move in early. **Stops** her sailing before the dock is flooded. **Noticed by** her window, which shows "In dock" | None |
+| YD7 | **Many hands** [the shared rule of 7 Dec 2026] | Every stage is one shared figure of work (`ResumableWork`, `ManyHandsRule` [C]). **Up to 12 at once** [A], one for each four cells of her length, past the rule's "large" of 4, since the dock has room along both sides | **Lets** a large colony throw its builders at her. **Changes** a small colony's build into a long one, never an impossible one | None |
+| YD8 | **Flooding and draining** [A; I for the means] | Opening the gate floods the dock in hours, by pumps run backwards [A]; the dock's cells become a water terrain of ours that her hull floats on, and draining (power and hours, by the dock's pumps) turns them back to dock floor [I: the means to be read first]. **Flooding is refused with its reason** while a person or a thing that cannot float is on the dock floor, and while the gate is broken | **Lets** her float out, and come back in for work under water (YD19). **Stops** a drowned work party. **Noticed by** the power net (the pumps), the dock's own picture | Low: refused while anyone is below |
+| YD9 | **Trials** [A; card `yd-trials`] | Once afloat, a short list done at sea: dive to each rung of her ladder (SB38) once, run the plant and the air plant for a day sealed, read the five budgets (SB15). **Until her trials are done she is "fitting out", not "in commission"**, and counts for nothing in deterrence (SB53), as TK-208 counted only fifteen months after her launch [S] | **Lets** a first patrol start from a boat that is known to work. **Changes** her launch from an end into a beginning. **Noticed by** the commissioning letter, the gazette, every faction's war tension (SB53) | Low: she may be found while on trials (SB40) |
+| YD10 | **A half-built hull can be hit** [A] | The frame has hit points by its stages done; a hit takes work back off the stage under way, never a finished stage, and a fire in the dock burns what will burn (staging, wooden blocks) [A]. Raiders may choose her as their goal, by [faction attacks](faction-attacks.md)'s own aims | **Lets** a yard need guarding. **Stops** nothing. **Noticed by** raiders, the colony's defences | Moderate, on (the vanilla raid is the risk; a stage is lost by part, never whole) |
+
+### Her stages [A]
+
+**The work is authored**, set so that **ten people of middling skill build her in about two quadrums, benches included** [A; card
+`yd-build-scale`]. A real one took over four years to launch [S].
+
+| Stage | What is done | Goods, by parts bill (YD11) | Work on the dock [A] | Its picture over the dock |
+| --- | --- | --- | --- | --- |
+| **1. Laying down** | Keel blocks set, her first section placed | Keel blocks; 2 pressure hull sections | 10 person-days | Blocks and one ring |
+| **2. Her pressure hulls** | Both hulls joined from their sections, side by side, with her centre hulls | 16 more pressure hull sections; bulkhead rings | 50 | Two long hulls |
+| **3. Outer hull, sail and tubes** | The light outer hull and its tiles, the sail, her tube sections between the hulls (Part H) | Outer hull panels; sail section; tube sections | 40 | Her shape, plain |
+| **4. Her fixed pieces** | Her plan's pieces inside (SB13): bulkheads and watertight doors, control room stations, switchboard, hatches. **She becomes a vehicle** (YD6) | Bulkhead and door sets; station consoles; switchboard | 40 | Her bare hull's own picture |
+| **5. Machinery** | Her motors and shaft, ballast and trim tanks and pumps, battery cells, masts | Electric motors; shaft and propeller set; ballast pumps; battery cells; masts | 30 | Masts up, propeller fitted |
+| **6. Floating out** | Gate opened, dock flooded (YD8) | None | 2, then hours of flooding | Water in the dock |
+| **Trials** | At sea (YD9) | Her stores | No dock work | None |
+
+**In all [sum]:** 172 person-days on the dock, and about 120 more at the benches making her parts [A], so about 290: **ten people take
+about 29 days, two quadrums of the game's 15-day quadrums**, less with skill and more without light.
+
+## Part two: parts and research (SB67; YD11 to YD16)
+
+**Intermediate parts over raw cost** [O, the owner's standing rule]: her cost is the parts bench's and the hull shop's work, not a heap
+of steel.
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| YD11 | **Her bill, by role** [A, the parts bill rule] | A `PhobosBillDef` for each stage [C: the type exists, `src/PhobosFramework/Bills/BillDefs.cs`], by role: our parts first, another mod's where it suits (`PhobosVehiclePartSupplyDef`, `MayRequire`, never in C#). Her own parts are hers; the general ones come from the parts bench's 27 roles where one fits (electric motor, battery, wiring, hose) [C: the role list, [upgrades and fittings](systems/upgrades-and-fittings.md#parts-the-parts-bench-and-parts-bills)] | **Lets** a colony with Vanilla Vehicles Expanded or RimThunder use their parts. **Noticed by** the benches | None |
+| YD12 | **The hull shop** [A] | A large bench of ours, at the dock's head or anywhere: it makes **pressure hull sections, outer hull panels, sail and tube sections, keel blocks and bulkhead rings**, from steel, plasteel and components, by long bills that several people share (the many-hands rule). Quonset Point's work, on a colony's scale [S, read as I] | **Lets** the heavy making be planned apart from the dock. **Changes** where steel goes for a season. **Noticed by** the work tab | None |
+| YD13 | **Her own parts** [A, a first list] | Pressure hull section (18 for her, two hulls of 9) [A]; outer hull panel with tiles (her quiet, SH24); sail section (strengthened for ice as an upgrade); tube section (Part H); bulkhead and watertight door set; station console; switchboard; shaft and propeller set; ballast pump; her battery cells (denser than the game's, the hub's list). **Each is a heavy good** [A] that a person or a vehicle carries to the dock; how one very heavy good is carried is to be read [I: the game's carrying by mass] | **Lets** every stage say what it waits for, by name. **Noticed by** haulers | None |
+| YD14 | **Her research** [A] | Three steps on the Submarines tab: **Dry docks** (the dock, the hull shop, docking any boat), **Pressure hulls** (her sections), **Strategic submarine** (her plan, her stages). They follow the research her tubes and silos already need (Part H) and the game's own industrial steps [A: which ones, chosen when built] | **Lets** the yard come before the boat, as it did at Sevmash [S]. **Noticed by** the research tab | None |
+| YD15 | **Her research's field** [A; card `yd-research-field`] | In [joint research](radio-data-links.md) (DL63), projects fall in a field by what they unlock; the dock and hull shop fall in **making**, her plan in **arms** by its tubes, unless the owner wants a field of their own. Towns that share research then learn of it (SB52) | **Changes** what neighbours know before she is launched. **Noticed by** the towns that share the field | None |
+| YD16 | **Her tech level** [A] | Industrial, the game's level for her real decade (the 1970s and 1980s), as her trade rows' `requireTech` reads it | **Lets** tribal traders never carry her goods. **Noticed by** the trade stock check | None |
+
+## Part three: keeping her (SB68; YD17 to YD23)
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| YD17 | **Wear by the machine model** [A] | Each of her systems (motors, shaft seals, ballast pumps, masts, sonar, the air plant, the switchboard) is a machine of [the shared model](machine-systems.md), wearing by hours run and failing by its own rules. Closed, the hours come from her sums (SB3); opened, from the running machines | **Lets** a long patrol cost her something real. **Noticed by** her window's systems list, the refit list | Low: worn parts warn first |
+| YD18 | **Her hull tires by dives** [A; card `yd-hull-fatigue`] | Every dive and surfacing is a cycle, and her hull has a number of cycles before it needs its inspection in the dock [I: pressure hulls are rated so; no source opened, our figure authored]. Deep dives count more. Ignored, her test depth falls a rung | **Lets** the dock matter after her build. **Changes** how often she dives. **Noticed by** her window | Low: warned well before |
+| YD19 | **A refit between patrols** [A; card `yd-refit-where`] | After each patrol, a refit list made from her wear: **most of it is done at her berth** (filters, pumps, stores, the air plant), **and what lies under the water needs the dock** (shaft seals, propeller, tiles, the hull's inspection), as Kings Bay's refit facility does its out-of-water work in its dry dock [S, search results]. A refit runs about half as long as the patrol before it [A: the Navy's average is 35 days in port to 77 at sea, S, search results] | **Lets** a refit be planned. **Stops** a boat at sea forever (SB68). **Changes** the colony's work between patrols. **Noticed by** SB53's gap: she deters nobody from her berth | None |
+| YD20 | **Upkeep: stores, fuel, air** [A] | Loaded through her stores trunk and pipe joints ([rooms that close, RL12 to RL15](rooms-that-close.md#the-rows)); shore power, water and fuel at a steel post (`VehiclePipes.Ground`) [C, as her hull record read it]; candles and canisters from traders or D'thorga Chemistry (SP21) [O] | **Lets** a patrol be packed. **Noticed by** haulers, the power net | None |
+| YD21 | **A long overhaul** [A] | After many patrols, or to change her grade or her tubes' loads, a refit in the dock that rebuilds her worn systems and fits new upgrades. **It can stall for want of parts**, as TK-208's ran from 1990 to 2002 [S]: the overhaul is a staged build of its own (YD3), and waits for its goods like any stage | **Lets** an old boat become a new one. **Changes** a season's work again. **Noticed by** every faction: she is not at sea | None |
+| YD22 | **Two crews** [A; card `yd-second-crew`] | A second watch bill, Gold beside Blue, as every US missile boat has [S]: the second crew takes her out while the first rests ashore and does the refit. No new code past naming the lists: any colonist may be in either | **Lets** a large colony keep her out more of the year. **Changes** the deterrence gap (SB53) from a rule into a choice of people. **Noticed by** moods (a crew home from a patrol), the watch bill | None |
+| YD23 | **A boat left too long** [A] | No refit for too long and her systems fail one by one, by the machine model; nothing breaks her at once | **Stops** a boat being forgotten for free. **Noticed by** her window, a letter | Low |
+
+## Part four: who sells what (SB69; YD24 to YD26)
+
+**The shared rule** (`external/phobos-modkit/rules/trade.md`): every item gets its row in `config/trade-stock.json` **in the commit that
+makes it**. None is made by this record; this is the plan [A].
+
+| # | Goods | Who sells them [A] | Why |
+| --- | --- | --- | --- |
+| YD24 | Her general parts (electric motors, batteries, wiring, hose) | Whoever sells them now: they are the parts bench's roles, already in the table | Nothing new |
+| YD25 | **Pressure hull sections, outer hull panels, sail and tube sections, keel blocks, bulkhead sets, station consoles, switchboard, shaft set** (card `yd-sections-source`) | **Nobody: made only**, in the lean. Or **towns with a shipyard hall** of [world industry](world-industry.md) (IN9), once halls exist, so a section is bought where a yard really stands (honest data), dear and rare. Or our parts traders, by a trade tag of their own | Too large and too telling for an ordinary hold; a real boat's sections came from her own yard [S] |
+| YD26 | The dock's own fittings (gate, pumps, keel blocks for any boat) | Our parts traders, by a new tag for harbour gear [A] | A dock is useful for any boat; nothing strategic about it |
+
+Missiles and warheads stay sold by nobody (the hub's SB69); candles and canisters keep their rows (SP21).
+
+## Part five: what building her does to a region (SB70; YD27 to YD29)
+
+**The real yards were towns of their own**: Severodvinsk round Sevmash's 27,000 people, Barrow round its hall [S]. In the game the colony
+is the yard, and what it buys and builds is honest data the region can read.
+
+| # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
+| --- | --- | --- | --- | --- |
+| YD27 | **Her steel is bought somewhere** [A] | What the colony buys for her (steel, plasteel, components) is trade that really happened, and [the living economy](living-region.md) and [world industry](world-industry.md)'s prices and deals read it (IN16, IN23): the towns that sold run short and their prices rise, within the owner's 0.8 to 1.2 span (EC8) [O, that record's] | **Lets** a colony's great work move a region's prices. **Changes** where its neighbours buy. **Noticed by** prices, the towns' cards | None |
+| YD28 | **Towns come to the yard** [A] | A town with a foundry or a shipyard hall may offer a deal to supply sections or steel for the season (world industry's IN37, "towns come to you") | **Lets** the build make a trading friend. **Noticed by** that town, the letter | None |
+| YD29 | **How the world learns of her build** [A; card `yd-region-notice`] | Each faction learns from what it saw, with its date (SB52): **a recon picture of an open dock**, by stage; **a visitor or trader who walked past it**; and **the size of the colony's steel buying**, which traders talk about [A: a threshold, authored]. A roofed dock hides only the first. Treaties may count docks, as real treaties were checked by satellite pictures [S: the hub's source on national technical means; that halls were watched is our inference, I] | **Lets** secrecy be played even before launch. **Changes** a roof from comfort into strategy. **Noticed by** the gazette, war tension (SB53 starts only with her commissioned) | None |
+
+## Part six: tools (SB71; YD30, YD31)
+
+**Tools before reading, and game-free where they can be** (the owner's rules): each is written in phobos-modkit with a RimWorld adapter,
+or here only where it reads this game's saves.
+
+| # | Tool [A] | What it answers |
+| --- | --- | --- |
+| YD30a | **`query-save.py` reads a build in stages**: every staged frame on every map (stage, work left, goods in place) and every boat's refit list and wear | "Where is her build up to, and what does it wait for?" |
+| YD30b | **Checks for states the build must never hold**: a stage done with its goods missing; a frame and her vehicle both present; a flooded dock with no gate; a boat on a dock floor that is water with the gate shut and dry beside it | `query-save.py checks`, beside the ledger's checks (step 6 of rooms that close) |
+| YD30c | **A bill tree, game-free** (`phobos_modkit bills tree`): a staged build's every stage, each part's own bill opened down to raw goods and bench hours | "What does she really cost, and which bench is the bottleneck?" before the owner plays it, so the two-quadrum figure (YD5) is checked by sums, not by guessing |
+| YD30d | **Dev actions**: finish a stage, flood and drain, age her by a number of patrols | Trying each stage's picture and the refit list without a season's work |
+| YD31a | **`game-runs.py` pictures of each stage**, on a copy of the owner's save (GR3), against the accepted ones | That each stage's picture shows what is built, and only that (the shared rule on upgrades and pictures, both ways) |
+| YD31b | **A Companion page, "Works in stages"**, game-free: every staged build in a save (her, power stations, radar sites), its stage and what it waits for; her refit list beside it [A] | The owner sees the yard without opening the game |
+| YD31c | **The patrol replay** (SB71's first tool) | **Belongs to Part F's record** ([finding and depth](submarine-finding-and-depth.md)), where SB40's figures are set; named here so it is not lost |
+
+## Part seven: a contract for other authors (SB72; YD32 to YD34)
+
+| # | Row | What it is [A] |
+| --- | --- | --- |
+| YD32 | **A staged build is a Def** | `PhobosStagedBuildDef` in the Framework's core: its stages (label, parts bill, person-days, skill, picture, most hands), and what it gives at each (a frame, then a vehicle, as YD6 says); the world map's `SiteStage` shape kept where it fits, so one idea has one shape [I: the two to be joined or kept apart when built, by the one-place rule] |
+| YD33 | **A dock is a Def extension** | On any building: its basin's size, its gate's cells, its pumps' rate, and which hull sizes it takes, so another author's dock, or a dock for a larger ship, needs no code |
+| YD34 | **A vehicle names its build** | A mod extension on a `VehicleDef`: "built in a dock, by this staged build". Another author's long ship can then be built in our dock in stages; a vehicle without it keeps Vehicle Framework's one-frame build [C] |
+
+**Names promised on the [stability page](../modding/stability.md) once she is public** (SB72), together with her hull plan's fields
+([her hull](strategic-submarine-hull.md#her-plan-as-data-sb13-sb72)), tube loads (Part H), walk-in machines and census marks.
+
+## Other factions' boats, by the vehicle rule
+
+| Mechanic | In a raid on us | At a base we attack | Captured |
+| --- | --- | --- | --- |
+| The dock and a build in stages | A half-built hull is a target; a hit takes work off the stage under way (YD10) | Another faction's yard is world-map data (a shipyard hall of world industry), and **its boats come from its yards**, so hunting boats has an honest source (SB58) [A]. A base with a dock on its map shows it, half-built hull and all [A: only where that faction has one] | A half-built hull on a map we take stays as it stood; finishing it needs our research and our parts [A] |
+| Wear and refits | A raiding boat's wear is her ledger's sums, never a map's | The same | Captured with her wear and refit list as found |
+| Cost with several about | Frames tick rarely, as the game's frames do; a hostile boat's wear is one sum an hour (SB7) | The same | A second boat of ours |
+
+## Settings with their risk [A, grades for the owner to confirm]
+
+| Behaviour | What the player can lose | Grade | Setting [A] |
+| --- | --- | --- | --- |
+| A half-built hull hit by raiders (YD10) | Some of a stage's work, never a stage | Moderate | None of ours: the vanilla raid is the risk. Raiders aiming for her are faction attacks' own setting |
+| Wear and hull fatigue (YD17, YD18) | A failed system, warned before | Low | On; hull fatigue's own switch if the card says yes |
+| A boat left too long (YD23) | Systems, one by one | Low | On, with wear |
+| **Build work** (YD5) | Nothing: a pace | None | **A proposed preset setting**, "Submarine build work": half, normal, double (card `yd-build-scale`); added only with the build, and then reported to the owner as every new setting is |
+
+## Cost to run [A, nothing measured]
+
+| Work | How often |
+| --- | --- |
+| A staged frame | As the game's frames: only while someone works on it |
+| Flooding and draining | Once each: some 540 cells' terrain changed [sum: 11 by 49], then the region and path grid redone once |
+| Wear | Her sums at each look, closed (SB3); the machine model's own rare tick, open |
+| The refit list | Made once when she berths; read when shown |
+| Region effects | The living economy's own looks; nothing of ours each tick |
+
+## Saves and removal
+
+- **The staged frame's Def name, its stage index and its work left are saved keys** once a save holds them, never renamed after release.
+- **Removing D'thorga Submarines with her half-built**: the frame is gone with the mod; the goods already put into finished stages are
+  lost [A: the game drops a removed mod's things], and the uninstall sweep says so first. The dock is D'thorga Vehicles' and stays.
+- **Removing D'thorga Vehicles** removes the dock, so D'thorga Submarines cannot be kept without it: it is a hard need already [O].
+- **A flooded dock** saves as its terrain; with our water terrain gone, the game falls back to its own [I: to be checked], so the uninstall
+  sweep drains it first.
+
+## What another game would need
+
+Under [every game from the start](https://github.com/phobos-dthorga/phobos-modkit/blob/main/rules/every-session.md#every-game-from-the-start): **a build in stages, a
+bill tree and a "Works in stages" page are game-free**; a next game needs an adapter that reads its own frames or construction sites into
+the same stages (Ostranauts' ship parts, Project Zomboid's multi-stage carpentry), and the bill tree reads any game's recipes as data.
+The dock and her flooding are RimWorld's own.
+
+## The cards
+
+Eleven, in `config/decisions.json`, asked 17 Dec 2026; every option offered is kept here and on the card.
+
+| Card | Options offered | The agent's lean [A] | Why |
+| --- | --- | --- | --- |
+| `yd-dock-kind` | An open dry dock with a gate, roofed by the player as any room; a covered building hall of ours with a lift (one building, roof included); a slipway she slides down; a floating dock | **Open dry dock, the player roofs it** | One building, and the 11-wide basin takes a roof with no pillar; a hall of ours would be a second huge picture for what walls already do |
+| `yd-dock-home` | Dock in D'thorga Vehicles, rule in the core; dock in D'thorga Submarines; both in the core | **D'thorga Vehicles** | Any boat can be docked; Vehicles never needs Submarines |
+| `yd-vehicle-when` | At stage 4, so she is fitted out in the dock; only when the whole build is done; only once afloat | **At stage 4** | Fitting out overlaps building, as in real yards, and her people move in early |
+| `yd-build-scale` | About two quadrums for ten people, with a half/normal/double setting; about a year for ten; a few weeks for ten | **Two quadrums, with the setting** | A season's great work without stalling a colony's story; the setting lets players choose |
+| `yd-sections-source` | Made only; also sold by towns with a shipyard hall (world industry); also sold by our parts traders | **Made only** | Nobody sells a strategic boat's hull, and a hull shop is the point of the yard. Shipyard towns can come later |
+| `yd-research-field` | Dock and shop in making, her plan in arms; all in making; a new sixteenth field for strategic works | **Making, and arms for her plan** | It follows DL63's own sorting by what a project unlocks; a new field would hold three projects |
+| `yd-refit-where` | At her berth, and in the dock only for what is under water; everything in the dock; everything at her berth | **Berth, dock for under water** | As Kings Bay does; the dock stays worth having without making every refit a flood and drain |
+| `yd-second-crew` | Two named crews, Blue and Gold; one crew only | **Two crews** | Costs only names on a list, and turns the deterrence gap into a choice of people |
+| `yd-region-notice` | Recon pictures, visitors and the colony's steel buying; recon pictures and visitors only; nothing until she is launched | **All three** | Each is honest data the game holds, and trade volume is how a real build was noticed by its neighbours [I] |
+| `yd-hull-fatigue` | Dives tire her hull, inspected in the dock; no hull fatigue | **Dives tire her hull** | Keeps the dock in use after her build and makes a deep dive a choice |
+| `yd-trials` | Trials before she counts as commissioned; no trials, she counts once afloat | **Trials** | A known boat before a first patrol, and a commissioning that the world can notice |
+
+## Who chose what
+
+- **The owner [O]:** the brief of 17 Dec 2026; everything this builds on from the hub, her hull and her plant (a scaled hull at a berth,
+  fixed hull and free decks, her own mod, posts joined into one long berth, D'thorga Vehicles as a hard need, intermediate parts over raw
+  cost, many hands, candles and canisters from traders and D'thorga Chemistry).
+- **The agent [A]:** every row's design, the dock's size, the stages and their work figures, the parts list, the research steps, the
+  refit ratio's use, the tools, the contract's shape, every card's lean.
+
+## Limits and unknowns
+
+- **How the dock's cells become water and back** (YD8) is unread [I]: the first thing to read before building, in Vehicle Framework's
+  path grid and terrain costs and the game's `TerrainGrid`.
+- **How one very heavy good is carried** (YD13) is unread [I].
+- **Whether our recon satellites see only under open sky** (YD4) is to be read in [the recon satellites record](recon-satellites.md).
+- **Every work figure is authored**; the bill tree (YD30c) is how they are checked before the owner plays them.
+- **The Navy's 77 and 35 days, Groton's role and Kings Bay's dry dock were seen in search results only**, and are used for a ratio and a
+  shape, never as a figure of ours.
+- **No figure for building a real boat in hours, or in tonnes of steel, was found.** An Ohio built in 88 months was seen in a search
+  result only and is **unverified**; it is not used.
+
+## Sources
+
+Read on 17 Dec 2026. "Wikipedia" is a secondary source and is named as such; nothing here implies any of these authors or organisations
+endorses our design.
+
+- **Sevmash**: [Wikipedia, Sevmash](https://en.wikipedia.org/wiki/Sevmash) (opened: the covered slipway of the mid-1970s, the workforce of
+  2009). [Wikipedia, Russian submarine Dmitry Donskoy (TK-208)](https://en.wikipedia.org/wiki/Russian_submarine_Dmitry_Donskoy_(TK-208))
+  (opened: the hall built for the Typhoons, her dates, the refit of 1990 to 2002 and later ones).
+- **Electric Boat**: [General Dynamics Electric Boat, Quonset Point](https://www.gdeb.com/about/locations/quonset/) (opened: hull
+  cylinders made and outfitted, barged to Groton or Newport News). Groton's land-level facility: [Electric Boat, Groton](https://www.gdeb.com/about/locations/groton/)
+  (**seen in search results only, not opened**).
+- **Barrow**: [Wikipedia, Devonshire Dock Hall](https://en.wikipedia.org/wiki/Devonshire_Dock_Hall) (opened: its size, its years, the
+  Vanguards and Astutes, the shiplift, the redevelopment from 2014).
+- **Kings Bay and two crews**: [US Navy fact file, ballistic missile submarines](https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169580/ballistic-missile-submarines-ssbn/)
+  (**seen in search results only, not opened**: 77 days at sea, 35 in port, Blue and Gold crews);
+  [USNI News, 3 Aug 2020, Sub Base Kings Bay](https://news.usni.org/2020/08/03/sub-base-kings-bay-keeping-current-ohio-subs-ready-prepping-for-incoming-columbia-class)
+  (**refused our reader; seen in search results only**: the refit facility's dry dock). Two crews also in the hub's source,
+  [Wikipedia, Ballistic missile submarine](https://en.wikipedia.org/wiki/Ballistic_missile_submarine).
+- **Unverified, not used:** an Ohio delivered in 88 months (a GAO summary seen in search results); Columbia's suppliers counted at more
+  than 5,000 in 48 states, and a submarine supplier base shrunk from about 17,000 in 1980 to 3,500 in 2020 (search results quoting a Navy
+  official and the Department of Defense).
+- **Code**: the game's 1.7 build (`RoofCollapseUtility.RoofMaxSupportDistance`, `StatPart_Glow` on `WorkSpeedGlobal`) and Vehicle
+  Framework (`VehicleBuildDef`) read with `scripts/query-code.py` and `scripts/query-defs.py` from decompiles kept in `.local/`, never
+  committed, and described in our own words.

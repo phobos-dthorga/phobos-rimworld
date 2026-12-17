@@ -147,6 +147,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Her hull and her rooms](strategic-submarine-hull.md) (16 Dec 2026): the submarine's Part B, SH1-SH29. Measuring hull built (Submarines 0.1.0).
 - [Her plant, air, water and food](strategic-submarine-plant.md) (16 Dec 2026): the submarine's Parts C and D, SP1-SP20. Built (Framework 0.734.0); SB27 waits.
 - [Her tubes, our missile and a missile defence](strategic-submarine-tubes.md) (17 Dec 2026): Part H and SB62, TB1-TB27. Silos, defence and her tubes built.
+- [Her yard: building her, keeping her, and the tools](strategic-submarine-yard.md) (17 Dec 2026): the submarine's Part L, YD1-YD34. Design only; 11 cards.
 - [Strategic submarine hand-off](strategic-submarine-handoff.md) (15 Dec 2026): starting rooms that close; steps 1 and 2 built, step 3 waits for CB0.
 - [Depth, being found and being hit](submarine-finding-and-depth.md) (15 Dec 2026): Part F: depth ladder, finding by sums. Built (0.729.0); the rest has cards.
 - [Signals and knowing where she is](submarine-signals.md) (15 Dec 2026): Part G: VLF, ELF, her fix; VL1 to VL20. Slices 1 to 3 built; the rest on cards.
@@ -175,7 +176,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [VehicleRaid Framework tie-in](vehicleraid-tie-in.md) (8 Dec 2026): VehicleRaid with our radar, towns and radios (NM15). VR1-VR15 built but VR8.
 - [Raiders' and other people's radios](npc-radios.md) (8 Dec 2026): raids' nets from their towns, and our jamming. NR1-NR3, NR5 built.
 - [NPC radio uses and evidence](npc-radio-uses-and-evidence.md) (8 Dec 2026): roles, cross-mod uses and visible consequences. Trader call 1a built.
-- [Trade price mods](trade-price-mods.md) (8 Dec 2026): active price/window hooks and options for trader call 1b. Research only.
+- [Trade price mods](trade-price-mods.md) (8 and 17 Dec 2026): price and stock mods, their order, where EC8 and EC9 go. Research only.
 - [Settlement stock](settlement-stock-study.md) (8 Dec 2026): restocking, held goods and the trade window for MD17. Research only.
 - [VTE banking study](vte-banking-study.md) (8 Dec 2026): accounts, loans, contracts and wanted notices for MD17/MD18. Research only.
 - [Claude: NPC radio handoff](npc-radio-claude-handoff.md) (8 Dec 2026): scope, proposed slices and implementation boundaries. Record only.
