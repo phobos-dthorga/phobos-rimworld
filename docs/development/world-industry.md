@@ -1,9 +1,12 @@
 # World industry: halls, mines and towns that act for themselves (17 Dec 2026)
 
-**Status (17 Dec 2026):** research and design only, as the owner asked ("strictly a research and record purview"). No code, Def or art
-exists for it. Every choice under [the owner's answers](#the-owners-answers-17-dec-2026) is made, the twelve cards among them; no card is
-open. The first [slice](#slices-proposed-a), "watch only", is being built in four pieces, each on the owner's go as they start its session (goods
-families, the ground sheet, deals, then joining them up); the later slices wait for theirs.
+**Status (17 Dec 2026):** the first [slice](#slices-proposed-a), "watch only", is being built in four pieces, each on the owner's go as they
+start its session (goods families, the ground sheet, deals, then joining them up); the later slices wait for theirs. Every choice under
+[the owner's answers](#the-owners-answers-17-dec-2026) is made, the twelve cards among them; no card is open.
+**Built so far: the deals' sums** (IN16, IN17, IN20 to IN22; D'thorga Framework 0.768.0): game-free rules (`IndustryDealRule`,
+`CarriageRule`) for partners, deals, carriage, breaks and the spread of a shortage by EC4's own spill. Nothing in the game calls them
+yet, so no price or trip moves; the fourth piece wires them. At the owner's size (469 towns, 20 families) a test measured about 1.4 ms
+for the partner lists and 3.4 ms for a quadrum's settling and deliveries, on the agent's machine [measured].
 
 **Where it came from:** the owner, 17 Dec 2026: "setting up manufacturing halls (and related) as a player-oriented initiative via the
 world atlas and through NPCs doing it themselves when the economy is more in their favour", with "some kind of unified framework that

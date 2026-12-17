@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.768.0] - 2026-12-18 - Draft
+
+The first piece of world industry's "watch only" slice (docs/development/world-industry.md, IN16, IN17, IN20 to IN22): the sums for towns'
+deals, written by the session "World industry watch-only deal sums", which ended before committing; checked and committed by another session
+on the owner's word. Every figure is the agent's, for the owner to revise. No setting is new or changed.
+
+### For modders
+
+- **For modders: IndustryDealRule and CarriageRule, the game-free sums behind towns' deals**: who can be a town's partner, a deal of a
+  year, what carriage costs over distance, when a deal breaks, and how a shortage spreads from one town to its partners. Nothing in the
+  game calls them yet, so no price or trade trip changes; a later version joins them up.
+
+### Save compatibility
+
+- Nothing is saved yet; safe to add to and remove from a running save.
+
 ## [0.767.0] - 2026-12-17 - Draft
 
 Acting on the owner's answers of 17 Dec 2026 to TB19's four cards (docs/development/strategic-submarine-tubes.md): a decoy costs some
