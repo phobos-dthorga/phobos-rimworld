@@ -6,6 +6,28 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.64.0] - 2026-12-17 - Draft
+
+With D'thorga Framework 0.757.0 and D'thorga Signals and Society 0.513.0 (docs/development/strategic-submarine-tubes.md, TB9d). No setting is
+new or changed, and InterRim Ballistic Missile's strikes play as before.
+
+### Changed
+
+- **Our strike for InterRim Ballistic Missile's warheads now lives in D'thorga Framework**, so D'thorga's own nuclear missile shares it. This
+  part keeps what is that mod's: its warheads' damage, Dubs Rimatomics' dose, flash blindness and fallout clouds, and the strike settings,
+  which our own nuclear missile follows too while this part is loaded.
+
+### For modders
+
+- For modders: PhobosStrikeExtension and PhobosStrikeRulesDef keep their names and XML, now derived from the Framework's PhobosNuclearBlast
+  and PhobosNuclearStrikeRulesDef. The strike rules, the shelter and hit rules, and Combat Extended's fragments moved to the Framework
+  (Phobos.Framework.Rules, Phobos.Framework.Strikes); FireMode is the Framework's StrikeFireMode, saved under the same values.
+
+### Save compatibility
+
+- Safe to add to a running save; the strike settings carry over unchanged.
+
+
 ## [0.63.0] - 2026-12-17 - Draft
 
 The owner's card c130-c295-systems of 17 Dec 2026, "Both, in one slice", with D'thorga Vehicles 0.160.0. Part counts and the shells'

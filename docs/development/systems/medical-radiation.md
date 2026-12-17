@@ -281,8 +281,9 @@ again. Each condition is removed as it is converted.
 
 ### Doses from a nuclear strike
 
-D'thorga Patches' strike on InterRim Ballistic Missile's warheads (`src/PhobosPatches.Irbm/Strike/StrikeWork.cs`) gives its dose
-through the Framework's door. Only the dose path is here; the blast, heat, flash and vehicles are on [vehicle
+D'thorga's nuclear strike (`src/PhobosFramework/Strikes/NuclearStrikeWork.cs` since Framework 0.757.0; D'thorga Patches'
+`Strike/StrikeWork.cs` derives from it for InterRim Ballistic Missile's warheads, and our own nuclear missile runs it as it is) gives its
+dose through the Framework's door. Only the dose path is here; the blast, heat, flash and vehicles are on [vehicle
 damage](vehicle-damage.md) and in the [strike record](../nuclear-strike-effects.md).
 
 - **The dose**: **10 Gy at the fireball's edge** (`radiationGraysAtFireballEdge`, authored), falling with the strike's own
@@ -397,7 +398,7 @@ All under `src/PhobosMedical/` unless named.
 | `Radiation/Debug/RadiationDebugActions.cs` | The five dev actions |
 | `Protection/ProtectionPart.cs` | The radiation area's designators, the line's step and allowed-area patches, its load report |
 | `src/PhobosFramework/Health/RadiationDoses.cs` | The Framework's dose door ([health layer](health-layer.md#radiation-doses)) |
-| `src/PhobosPatches.Irbm/Strike/StrikeWork.cs`, `Rules/StrikeShelterRule.cs` | The strike's dose, shelter shares and letter |
+| `src/PhobosFramework/Strikes/NuclearStrikeWork.cs`, `src/PhobosFramework/Rules/NuclearStrikeRule.cs` (`StrikeShelterRule`) | The strike's dose, shelter shares and letter |
 
 ## Defs and XML
 

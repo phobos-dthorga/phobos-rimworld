@@ -179,7 +179,8 @@
       "options": {
         "game": "rimworld",
         "sources": [
-          "src/PhobosPatches.*"
+          "src/PhobosPatches.*",
+          "src/PhobosFramework/Rules/NuclearStrikeRule.cs"
         ],
         "mod": "mods/PhobosPatches",
         "listedIn": "mods/PhobosPatches/README.md"

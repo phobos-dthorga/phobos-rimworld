@@ -1666,6 +1666,11 @@
       "act of war": [{"key": "framework.missile-act-of-war"}]
     }},
     "2665": [{"key": "framework.two-keys"}],
+    "2690": {"parts": {
+      "on a map": [{"key": "framework.nuclear-strike", "variant": "on a map", "expect": {"reach": "> 0"}}],
+      "fallout laid": [{"key": "health.fallout-laid", "variant": "ground zero", "detail": "nuclear missile*"}],
+      "by sums": [{"key": "framework.nuclear-strike", "variant": "by sums", "expect": {"people": "> 0"}}]
+    }},
     "2664": {"parts": {
       "another warhead fired": [{"key": "framework.launch-bay-other-load"}],
       "old silo kept its missile": [{"key": "framework.launch-bay-converted"}]

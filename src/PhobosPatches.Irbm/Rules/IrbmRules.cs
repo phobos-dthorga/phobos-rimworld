@@ -1,42 +1,7 @@
 namespace Phobos.MissilePatches.Rules;
 
-/// <summary>What shelters a thing from a strategic blast (a setting; owner, 7 November 2026: Rimatomics-like by default).</summary>
-public enum ShelterMode
-{
-    /// <summary>Any natural rock roof, thin or thick: Dubs Rimatomics' rule. Mountain interiors survive and are never swept.</summary>
-    AnyRockRoof,
-    /// <summary>Only thick rock roof: the missile mod's own rule.</summary>
-    ThickRockOnly,
-    /// <summary>Nothing shelters.</summary>
-    Nothing,
-}
-
-/// <summary>Combat Extended's wall fragments during a strike (a setting; owner's request, 7 November 2026).</summary>
-public enum FragmentMode
-{
-    None,
-    /// <summary>A tenth of Combat Extended's own intensity.</summary>
-    Reduced,
-    AsCombatExtended,
-}
-
-/// <summary>What becomes of a pawn the blast kills.</summary>
-public enum CorpseMode
-{
-    Vaporised,
-    LeftAsTheyFall,
-}
-
-/// <summary>How one thing is hit.</summary>
-public enum ThingHit
-{
-    /// <summary>The missile mod's own way: TakeDamage, with every mod's damage and death handling.</summary>
-    Damage,
-    /// <summary>Gone without trace: Destroy(Vanish). No leavings, filth, effects or Combat Extended fragments.</summary>
-    Vanish,
-    /// <summary>Destroyed with leavings and rubble: Destroy(KillFinalize), without the damage path.</summary>
-    KillFinalize,
-}
+// ShelterMode, FragmentMode, CorpseMode, ThingHit, ShelterRule and HitRule moved to D'thorga Framework's core in Patches 0.64.0
+// (Framework 0.757.0, Phobos.Framework.Rules.NuclearStrikeRule), shared with a warhead of ours.
 
 /// <summary>Frame budgets of a strategic blast. Game-free.</summary>
 public static class IrbmBudgetRule
@@ -67,44 +32,6 @@ public static class IrbmBudgetRule
         float normal = setting < MinFrameBudgetMs ? MinFrameBudgetMs : setting > MaxFrameBudgetMs ? MaxFrameBudgetMs : setting;
         if (whiteScreenBudget && secondsSinceStart < WhiteScreenSeconds && normal < WhiteScreenBudgetMs) return WhiteScreenBudgetMs;
         return normal;
-    }
-}
-
-/// <summary>Whether a cell's roof shelters what stands under it. Game-free.</summary>
-public static class ShelterRule
-{
-    /// <summary>A warhead the missile mod marks as penetrating thick roof ignores every shelter.</summary>
-    public static ShelterMode Effective(ShelterMode setting, bool warheadPenetratesThickRoof) =>
-        warheadPenetratesThickRoof ? ShelterMode.Nothing : setting;
-
-    /// <summary>Constructed roofs never shelter: the blast takes them first.</summary>
-    public static bool Sheltered(ShelterMode mode, bool roofed, bool naturalRoof, bool thickRoof) => mode switch
-    {
-        ShelterMode.AnyRockRoof => roofed && naturalRoof,
-        ShelterMode.ThickRockOnly => roofed && thickRoof,
-        _ => false,
-    };
-}
-
-/// <summary>
-/// How one thing is hit, so that the result is the missile mod's (whatever its damage would destroy is destroyed) at a fraction of
-/// the cost. Game-free.
-/// </summary>
-public static class HitRule
-{
-    /// <summary>
-    /// Pawns always take the damage, to die properly. So does anything the damage could not destroy: harmless damage (EMP, stun),
-    /// things without hit points or not destroyable, and hit points above the amount; the missile mod's own rule then decides. A
-    /// building takes the damage too while Combat Extended's fragments are live, since they come only from damage. Everything else
-    /// vanishes, or with the rubble setting is destroyed with its leavings.
-    /// </summary>
-    public static ThingHit Choose(bool isPawn, bool isBuilding, bool harmsHealth, bool useHitPoints, bool destroyable, int hitPoints,
-        float amount, bool rubble, bool fragmentsLive)
-    {
-        if (isPawn || !harmsHealth || !useHitPoints || !destroyable || amount < hitPoints) return ThingHit.Damage;
-        if (isBuilding && fragmentsLive) return ThingHit.Damage;
-        if (isBuilding && rubble) return ThingHit.KillFinalize;
-        return ThingHit.Vanish;
     }
 }
 

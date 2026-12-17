@@ -84,5 +84,4 @@
   <!-- Shadow and shelter (Patches 0.36.0). -->
   <PhobosMissilePatches_SettingShadow>Shadow and shelter from the strike</PhobosMissilePatches_SettingShadow>
   <PhobosMissilePatches_SettingShadowDesc>On by default: the light, heat and radiation reach people before the blast, so what stood over them counts. Anyone under any roof is spared burns and flash blindness; the dose is cut by mass, almost none in a frame house, to a sixth or so behind stone walls, to almost nothing deep in rock. Flash blindness is likelier and lasts longer at night. Doses taken by your people are told on a letter. Off: everyone not under rock takes the burns, the blindness and the whole dose.</PhobosMissilePatches_SettingShadowDesc>
-  <PhobosMissilePatches_DoseLetterLabel>Radiation from the strike</PhobosMissilePatches_DoseLetterLabel>
 </LanguageData>

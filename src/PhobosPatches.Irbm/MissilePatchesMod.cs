@@ -1,6 +1,8 @@
 using System;
 using HarmonyLib;
 using Phobos.Framework;
+using Phobos.Framework.Rules;
+using Phobos.Framework.Strikes;
 using Phobos.Framework.Work;
 using Phobos.MissilePatches.Rules;
 using Phobos.MissilePatches.Strike;
@@ -24,7 +26,7 @@ public class MissilePatchesSettings : ModSettings
     public bool messages = true;
     public bool blastModel = true;
     public bool fullStrikeEverywhere;
-    public FireMode fires = FireMode.Moderate;
+    public StrikeFireMode fires = StrikeFireMode.Moderate;
     public FalloutMode fallout = FalloutMode.Automatic;
     public int falloutClouds = MaxFalloutClouds;
     public bool radiation = true;
@@ -59,7 +61,7 @@ public class MissilePatchesSettings : ModSettings
         Scribe_Values.Look(ref messages, "PhobosMissilePatches_Messages", true);
         Scribe_Values.Look(ref blastModel, "PhobosMissilePatches_BlastModel", true);
         Scribe_Values.Look(ref fullStrikeEverywhere, "PhobosMissilePatches_FullStrikeEverywhere", false);
-        Scribe_Values.Look(ref fires, "PhobosMissilePatches_Fires", FireMode.Moderate);
+        Scribe_Values.Look(ref fires, "PhobosMissilePatches_Fires", StrikeFireMode.Moderate);
         Scribe_Values.Look(ref fallout, "PhobosMissilePatches_Fallout", FalloutMode.Automatic);
         Scribe_Values.Look(ref falloutClouds, "PhobosMissilePatches_FalloutClouds", MaxFalloutClouds);
         Scribe_Values.Look(ref radiation, "PhobosMissilePatches_Radiation", true);
@@ -106,7 +108,38 @@ public class MissilePatchesMod : SettingsBookMod
         // Patches 0.43.0 (docs/development/airdrop.md, "Air defence against drops"): IRBM's CIWS marks a falling load as intercepted and
         // applies its effect only in the game's skyfaller impact, which D'thorga's parachute loads never call; Framework asks this instead.
         SkyfallerInterception.Check = thing => thing is RimWorld.Skyfaller skyfaller && IRBM.SkyfallerInterceptionUtility.IsIntercepted(skyfaller);
+        // Patches 0.64.0 (TB9d): a nuclear warhead of D'thorga's own takes the same strike choices as the missile mod's while this is loaded.
+        NuclearStrikes.OptionsSource = () => StrikeOptions(null);
         LongEventHandler.ExecuteWhenFinished(LogLoaded);
+    }
+
+    /// <summary>
+    /// The player's strike choices for D'thorga Framework's strike (Patches 0.64.0). For one of the missile mod's warheads, its own: Dubs
+    /// Rimatomics may take the dose where D'thorga Medical's model does not. For a warhead of ours (<paramref name="zones"/> null), only ours.
+    /// </summary>
+    public static NuclearStrikeOptions StrikeOptions(Strike.PhobosStrikeExtension? zones)
+    {
+        MissilePatchesSettings s = Settings;
+        bool rimatomics = zones != null && s.fallout == Strike.FalloutMode.Automatic && zones.fallout && Strike.RimatomicsTieIn.Active
+            && Strike.RimatomicsTieIn.CanIrradiate;
+        return new NuclearStrikeOptions
+        {
+            shelter = s.shelter,
+            rubble = s.rubble,
+            corpses = s.corpses,
+            fragments = s.fragments,
+            fires = s.fires,
+            radiation = s.radiation && (Phobos.Framework.Health.RadiationDoses.Active || rimatomics),
+            fallout = s.fallout != Strike.FalloutMode.None,
+            emp = s.emp,
+            pollution = s.pollution,
+            vehicles = s.vehiclesInStrike,
+            shadowAndShelter = s.shadowAndShelter,
+            holdRoomRebuilds = s.holdRoomRebuilds,
+            messages = s.messages,
+            whiteScreenBudget = s.whiteScreenBudget,
+            frameBudgetMs = BudgetMs(float.MaxValue),
+        };
     }
 
     /// <summary>The frame budget for a blast that started <paramref name="secondsSinceStart"/> seconds ago.</summary>
@@ -219,9 +252,9 @@ public class MissilePatchesMod : SettingsBookMod
         {
             list.Check("PhobosMissilePatches_SettingFullStrike".Translate(), ref s.fullStrikeEverywhere, d.fullStrikeEverywhere, "PhobosMissilePatches_SettingFullStrikeDesc".Translate());
             list.Warning(s.fullStrikeEverywhere ? "PhobosMissilePatches_WarnFullStrike".Translate().ToString() : null);
-            list.Choice("PhobosMissilePatches_SettingFires".Translate(), s.fires, d.fires, (FireMode[])Enum.GetValues(typeof(FireMode)),
+            list.Choice("PhobosMissilePatches_SettingFires".Translate(), s.fires, d.fires, (StrikeFireMode[])Enum.GetValues(typeof(StrikeFireMode)),
                 mode => ("PhobosMissilePatches_Fires" + mode).Translate(), mode => Settings.fires = mode, "PhobosMissilePatches_SettingFiresDesc".Translate());
-            list.Warning(s.fires >= FireMode.Moderate ? "PhobosMissilePatches_WarnFires".Translate().ToString() : null);
+            list.Warning(s.fires >= StrikeFireMode.Moderate ? "PhobosMissilePatches_WarnFires".Translate().ToString() : null);
             list.Choice("PhobosMissilePatches_SettingFallout".Translate(), s.fallout, d.fallout, (FalloutMode[])Enum.GetValues(typeof(FalloutMode)),
                 mode => ("PhobosMissilePatches_Fallout" + mode).Translate(), mode => Settings.fallout = mode, "PhobosMissilePatches_SettingFalloutDesc".Translate());
             if (s.fallout == FalloutMode.Automatic && RimatomicsTieIn.Active)

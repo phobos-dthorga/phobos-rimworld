@@ -51,4 +51,9 @@
   <PhobosTubes_Full>Every tube is loaded.</PhobosTubes_Full>
   <PhobosTubes_NoneInHold>There is no missile in her hold.</PhobosTubes_NoneInHold>
   <PhobosTubes_NotAtDepth>She can launch only on the surface or at launch depth, and not while changing depth.</PhobosTubes_NotAtDepth>
+
+  <!-- A nuclear strike on a map (Framework 0.757.0; moved from D'thorga Patches' missile tie-in with the strike itself). -->
+  <PhobosStrike_StillRunning>The blast is still tearing through {PLACE}.</PhobosStrike_StillRunning>
+  <PhobosStrike_Spent>The blast over {PLACE} has spent itself.</PhobosStrike_Spent>
+  <PhobosStrike_DoseLetterLabel>Radiation from the strike</PhobosStrike_DoseLetterLabel>
 </LanguageData>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- D'thorga's nuclear strike, for a warhead of ours (Framework 0.757.0; docs/development/strategic-submarine-tubes.md, TB9d): the figures to tune
+       in play. One Def; the first loaded wins. The same figures as D'thorga Patches' strike for InterRim Ballistic Missile's warheads
+       (Mods/IRBM/Defs/Phobos/Strike/Rules.xml), which keeps its own copy with Dubs Rimatomics' figures beside them. Every figure is authored (a
+       gameplay choice for the owner to tune) unless the comment beside it names a source. At one metre per cell a real warhead's fireball would
+       cover the whole map; the zones and curves exist for play, as Dubs Rimatomics' do. The zone radii are on each warhead's Def. -->
+  <Phobos.Framework.Strikes.PhobosNuclearStrikeRulesDef>
+    <defName>PhobosFramework_NuclearStrikeRules</defName>
+    <label>nuclear strike rules</label>
+
+    <!-- People in the blast zone take the falloff as Bomb damage times this, as Dubs Rimatomics' blast wave does (NuclearStrike.BlastWavePawn,
+         read 7 Nov 2026). Beyond the blast zone, times the thermal factor. -->
+    <pawnBlastFactor>1</pawnBlastFactor>
+    <pawnThermalBlastFactor>0.3</pawnThermalBlastFactor>
+    <!-- Burns: the falloff times this, split into hits of at most maxBurnPerHit over the skin, at most maxBurnHits of them. Their armour
+         penetration is above every Combat Extended heat rating (power armour 0.54), as a flash hot enough to burn skin sets clothing alight. -->
+    <burnFactor>0.25</burnFactor>
+    <maxBurnPerHit>12</maxBurnPerHit>
+    <maxBurnHits>10</maxBurnHits>
+    <burnArmourPenetration>1</burnArmourPenetration>
+    <!-- Buildings and items beyond the blast zone take the falloff as Bomb damage times this. -->
+    <buildingThermalFactor>1</buildingThermalFactor>
+    <neighbourDistance>200</neighbourDistance>
+
+    <!-- The chance a cell catches fire in the blast zone, by the fires choice, falling to edge factor times that at the reach. -->
+    <sparseFireChance>0.02</sparseFireChance>
+    <moderateFireChance>0.08</moderateFireChance>
+    <firestormFireChance>0.3</firestormFireChance>
+    <fireEdgeFactor>0.15</fireEdgeFactor>
+    <fireSize>0.5</fireSize>
+
+    <!-- In the blast zone, the chance of ash on a cell and of the ground being polluted (Biotech). The fireball zone gets both on every cell. -->
+    <blastAshChance>0.5</blastAshChance>
+    <blastPollutionChance>0.35</blastPollutionChance>
+
+    <!-- The pulse: EMP damage to every powered building and mechanoid left standing outside shelter. The game stuns for 30 ticks per point of
+         EMP damage (StunHandler.StunDurationTicksPerDamage), so 400 is about three in-game hours. -->
+    <empAmount>400</empAmount>
+
+    <!-- With D'thorga Medical's radiation model on, the dose in grays: 10 Gy at the fireball's edge, falling with the same curve. Below about 4
+         to 6 Gy people mostly live with care; above about 8 few do. No game flash blindness exists, so the chance is read only where a mod
+         gives one. -->
+    <radiationGraysAtFireballEdge>10</radiationGraysAtFireballEdge>
+    <flashBlindChance>0.6</flashBlindChance>
+    <!-- Our fallout: the dose rate in the open at the first hour, in grays an hour, falling by the 7:10 rule (Glasstone and Dolan, 9.16): about 5
+         Gy over the first day, 7 over two weeks. A real ground burst gives far more near ground zero; this is squeezed onto a map. Authored. Where
+         it lies is D'thorga Framework's default pattern, round ground zero and downwind (docs/development/ground-fallout.md). -->
+    <falloutGraysPerHour>1.5</falloutGraysPerHour>
+    <neighbourFalloutShare>0.3</neighbourFalloutShare>
+
+    <!-- The struck map's screen stays white until the fireball and blast zones are done, but never longer than this. While it is white or fading
+         back, a slice may take this many milliseconds. -->
+    <holdWhiteMaxSeconds>8</holdWhiteMaxSeconds>
+    <whiteScreenBudgetMs>40</whiteScreenBudgetMs>
+  </Phobos.Framework.Strikes.PhobosNuclearStrikeRulesDef>
+</Defs>

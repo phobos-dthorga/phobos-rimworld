@@ -5,8 +5,9 @@ interceptor silo, the flight on the world map), and her tubes on the measuring h
 differs from the rows. **The owner answered the seven cards on 17 Dec 2026** ([the cards](#the-cards)); acting on them, Framework 0.751.0 and
 Signals and Society 0.506.0 let a strike go at anyone, as an act of war, give the silo a real missile of the player's choice, and add three
 warheads (penetrator, submunitions, high burst). Framework 0.753.0 builds two keys (TB16), behind its own setting, and Framework 0.755.0 with Signals and Society 0.509.0 the standing order
-(TB17). Our own nuclear warhead (TB9), the other loads
-(TB19) and the IRBM tie-in's interception (TB25) are not built yet. Part H of
+(TB17). Framework 0.757.0 with Signals and Society 0.513.0 and Patches 0.64.0 build our own nuclear warhead (TB9d), with D'thorga's strike
+moved into the Framework's core; its three open questions are cards. The other loads (TB19) and the IRBM tie-in's interception (TB25) are not
+built yet. Part H of
 [the strategic submarine](strategic-submarine.md#part-h-her-tubes-sb47-to-sb51) (SB47 to SB51) and its SB62, taken up as one record because
 the boat's tubes and a land silo are the same thing at two sizes. Its cards are the `tb-` entries in `config/decisions.json`.
 
@@ -22,8 +23,9 @@ today, **[S]** a source says so ([sources](#sources)), **[I]** the agent's infer
   its warhead, an interceptor, later a satellite, a decoy or a chamber) is a Def. The land silo is one bay; the boat has eight. The code is
   written once.
 - **Our missile carries a plain warhead first** [O, SB48: "plain ones first"]: high explosive, ours, needing no other mod. **Our nuclear
-  strike lives in D'thorga Patches' InterRim Ballistic Missile tie-in today** [C: `src/PhobosPatches.Irbm/Strike/`], so a nuclear warhead of
-  our own needs that strike moved into the Framework's core first (TB9, card `tb-warhead-next`).
+  strike lived in D'thorga Patches' InterRim Ballistic Missile tie-in**; since Framework 0.757.0 it is in the Framework's core
+  [C: `src/PhobosFramework/Strikes/`, its rules in `Rules/NuclearStrikeRule.cs`], the tie-in deriving from it, so our own nuclear warhead
+  uses the same strike (TB9d, card `tb-warhead-next`).
 - **Whom it strikes is the player's alone** [O, card `tb-fire-at-whom`, 17 Dec 2026: "Shouldn't this be under the manual control and
   operation of the player? If they wish to even attack an ally, that's on them XD I don't know their motives nor do I wish to try and
   predict them"]. A strike may go at any faction's town or camp, not only an enemy's. The targeter warns when a strike would start a war,
@@ -69,7 +71,9 @@ today, **[S]** a source says so ([sources](#sources)), **[I]** the agent's infer
 | TB6 | **A plain warhead** [O: plain first; figures authored] | 500 kg of high explosive: one blast of the game's bomb damage, 8 cells across from its middle [authored], with the game's own fire and its sound. Where the warhead comes down under thick rock roof it bursts on the mountain and nothing below is hurt, as a mortar's shell is stopped [C: the game's rule; the cross-map rules, 5] | **Lets** a strike that hurts without fallout. **Stops** a strike reaching a mountain base | As any explosion |
 | TB7 | **Where it comes down** [A] | On an open map, at its middle, the place the strike's own ground zero is [C: the IRBM strike's]. Its error is not rolled: a later card may let the player pick the cell | **Noticed by** whoever is there | — |
 | TB8 | **Settled by sums where no map is open** [O, by card, SB49] | For a town with no map: its people killed are a loss on its record (the Framework's town losses, which thin its defenders and fade [C: `TownLosses`]), and the town remembers being struck (Signals and Society's town past [C: `TownHappenings`], as a pulse is remembered). People lost: 4 for a plain warhead [authored]. A site or camp with no map cannot be struck: refused with why | **Lets** a strike count without loading a map. **Noticed by** the town's pane, its defenders when the colony next comes, its radio news | — |
-| TB9 | **Other warheads** [O, card `tb-warhead-next`: "We make variants of all of these? ^ ^"] | All four, each its own missile for the same silo and tubes: **a penetrator** (TB9a) goes through thick rock roof and bursts below with a smaller blast (4.9 cells, 3 killed by sums, 2,500 km for its weight [authored]); **a high burst** (TB9b) hurts nobody, but its pulse knocks the map's radios off the air (the Framework's `NuclearBursts`) and the region's towns and relays, and darkens the sky (`SkyBlackouts`: 2,400 km, 40 dB at 10 MHz, an e-fold every 4 hours [authored]), costing 40 uranium for its fission device; **submunitions** (TB9c) fall as 24 small blasts over a ring 18 cells across by a fixed spiral (`WarheadRule`), each stopped by thick roof where it falls, 6 killed by sums [authored]; **our own nuclear warhead** (TB9d) once the strike moves into the core. InterRim Ballistic Missile's and The Dead Man's Switch's warheads as optional loads, never needed [O, SB48] | **Lets** a mountain base be struck, a region be silenced without a death, an open camp be swept. **Noticed by** whoever is there, every radio in the pulse's reach | Per warhead: as any explosion; the pulse puts nothing of the player's at risk beyond what the radio's pulse already does |
+| TB9 | **Other warheads** [O, card `tb-warhead-next`: "We make variants of all of these? ^ ^"] | All four, each its own missile for the same silo and tubes: **a penetrator** (TB9a) goes through thick rock roof and bursts below with a smaller blast (4.9 cells, 3 killed by sums, 2,500 km for its weight [authored]); **a high burst** (TB9b) hurts nobody, but its pulse knocks the map's radios off the air (the Framework's `NuclearBursts`) and the region's towns and relays, and darkens the sky (`SkyBlackouts`: 2,400 km, 40 dB at 10 MHz, an e-fold every 4 hours [authored]), costing 40 uranium for its fission device; **submunitions** (TB9c) fall as 24 small blasts over a ring 18 cells across by a fixed spiral (`WarheadRule`), each stopped by thick roof where it falls, 6 killed by sums [authored]; **our own nuclear warhead** (TB9d) bursts on the ground at the middle by D'thorga's strike, moved into the core: a fireball of 12 cells,
+a blast of 45 and a reach of 120 [authored], fires, burns, the dose and fallout downwind as the player chose, its pulse knocking the map's
+radios off the air, 40 killed by sums [authored], 120 uranium [authored]. InterRim Ballistic Missile's and The Dead Man's Switch's warheads as optional loads, never needed [O, SB48] | **Lets** a mountain base be struck, a region be silenced without a death, an open camp be swept. **Noticed by** whoever is there, every radio in the pulse's reach | Per warhead: as any explosion; the pulse puts nothing of the player's at risk beyond what the radio's pulse already does |
 
 ### Launch from the world (SB49)
 
@@ -156,7 +160,7 @@ Seven cards, asked and answered by the owner on 17 Dec 2026 [O]:
 | --- | --- | --- | --- |
 | `tb-fire-at-whom` | Whom may our own missile strike? | "Shouldn't this be under the manual control and operation of the player? If they wish to even attack an ally, that's on them XD" | Anyone; a faction not at war becomes hostile as it lands (Framework 0.751.0) |
 | `tb-interception` | How does a missile defence decide? | By sums, two at each | As built, no change |
-| `tb-warhead-next` | Which warhead after the plain one? | "We make variants of all of these? ^ ^" | Penetrator, submunitions and high burst built (Framework 0.751.0, Signals and Society 0.506.0); nuclear next, once the strike moves to the core |
+| `tb-warhead-next` | Which warhead after the plain one? | "We make variants of all of these? ^ ^" | Penetrator, submunitions and high burst built (Framework 0.751.0, Signals and Society 0.506.0); nuclear built (Framework 0.757.0, Signals and Society 0.513.0) |
 | `tb-two-keys` | Two keys on a land silo too, or only the boat? | A setting | Two keys for silo and boat, behind a setting (the next commit) |
 | `tb-silent-home` | When is home silent? | No word by radio for 3 days | Recorded in TB17; the standing order's other questions are new cards |
 | `tb-standing-retaliate` | What does "retaliate" strike? | A place named before she sails | Built in TB17 (Framework 0.755.0) |
@@ -165,9 +169,21 @@ Seven cards, asked and answered by the owner on 17 Dec 2026 [O]:
 | `tb-hull-tubes` | May the measuring hull carry her tubes now? | Keep them on the measuring hull | As built, no change |
 | `tb-bay-home` | Which mod holds the land silos? | D'thorga Signals and Society | As built, no change |
 
+### Cards waiting (TB9d)
+
+Asked 17 Dec 2026, built with the agent's lean [A] for the owner to revise:
+
+| Card | The question | Built as |
+| --- | --- | --- |
+| `tb-nuclear-settings` | Which choices does our nuclear missile's strike follow? | D'thorga Patches' strike settings while its InterRim Ballistic Missile part is loaded; the same defaults otherwise |
+| `tb-nuclear-town` | What does it do to a town with no map open? | The town stands and loses 40 people by sums |
+| `tb-nuclear-neighbours` | Does it reach neighbouring maps? | Only the struck map |
+
 ## What a next game would need
 
-The flight's sums (`BallisticRule`) and the defence's (`MissileDefenceRule`) are game-free, in the Framework's `Rules/` with tests. Another
+The flight's sums (`BallisticRule`) and the defence's (`MissileDefenceRule`) are game-free, in the Framework's `Rules/` with tests, and so
+are the nuclear strike's zones, falloff, shelter and hit rules (`NuclearStrikeRule.cs`). The strike on a map (`NuclearStrikeWork`) is
+RimWorld's: another game gives its own things, cells, roofs and damage. Another
 game gives its own distance between places, its own clock, and what its radar holds.
 
 ## As built
@@ -190,6 +206,14 @@ What each version delivered is in the mods' changelogs. Where the build differs 
 - **A strike settles by sums on a town with no map open** (TB7): the town loses people as a beaten raid's losses do, in the same
   `TownLosses` lists, and remembers being struck in its past by the living sky's own "struck from the air" (LR11), which knocks out
   one of its radios.
+- **Our nuclear warhead is D'thorga's strike, moved into the core** (TB9d, Framework 0.757.0) [C]. `NuclearStrikeWork` is the strike on
+  one map; D'thorga Patches' `StrikeWork` derives from it, adding InterRim Ballistic Missile's damage context and weapon, Dubs Rimatomics'
+  dose and flash blindness, and RimPacts' memory of the garrison, and its Defs (`PhobosStrikeExtension`, `PhobosStrikeRulesDef`) derive from
+  the Framework's (`PhobosNuclearBlast`, `PhobosNuclearStrikeRulesDef`), so their XML is unchanged. Our warhead's strike: the screen flashes
+  white only for a player watching that map; it hits only the struck map; it tells its burst to `NuclearBursts`, so the map's radios go off
+  the air as for any nuclear burst [A]; our fallout is laid where the dose is on (D'thorga Medical's radiation model). No game flash
+  blindness exists, so ours blinds nobody without Dubs Rimatomics' through the tie-in [C]. Its choices follow D'thorga Patches' strike
+  settings while that part is loaded, otherwise the same defaults (`NuclearStrikes.OptionsSource`; card `tb-nuclear-settings`).
 - A development action, **Missiles: a hostile missile at this colony**, sends one from the nearest hostile town, so the defence can be
   seen without waiting for a war.
 
@@ -203,3 +227,7 @@ What each version delivered is in the mods' changelogs. Where the build differs 
   knowledge, **unverified** here.
 - **The letters of last resort and two keys**: as given in the hub record's [sources](strategic-submarine.md#sources).
 - **The game's rules**: RimWorld 1.7 by Ludeon Studios, read from our decompile (`Verse.Projectile`, `GenExplosion`).
+- **Our nuclear warhead's figures** (TB9d) are all authored: at one metre a cell no real yield fits on a map, so none is claimed. That an
+  intermediate-range missile of the Cold War carried a warhead of tens to hundreds of kilotons is the agent's knowledge, **unverified** here,
+  and sets nothing. The fallout's 7:10 rule and its dose are those of D'thorga's strike, with their sources in its rules
+  (`mods/PhobosFramework/Common/Defs/Phobos/Framework/NuclearStrike.xml`: Glasstone and Dolan, 9.16).

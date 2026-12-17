@@ -4,6 +4,37 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.757.0] - 2026-12-17 - Draft
+
+For D'thorga Signals and Society 0.513.0's nuclear missile, the fourth warhead the owner asked for (card tb-warhead-next; docs/development/strategic-submarine-tubes.md,
+TB9d), with D'thorga Patches 0.64.0. No setting is new or changed. What the missile does to a town with no map open, whose settings its strike
+follows, and that it hits only the struck map are the agent's choices for the owner to revise (cards tb-nuclear-town, tb-nuclear-settings and
+tb-nuclear-neighbours). Every figure of its strike is authored.
+
+### Added
+
+- **A missile can carry a nuclear warhead**: it bursts on the ground in the middle of the place, its fireball takes everything near it and
+  every roof over it, its blast and heat reach across the map with fires and burns, mountain rock further out shelters those beneath, the
+  map's radios go off the air, and fallout lies downwind. With D'thorga Medical, people take the dose by where they stood.
+
+### Changed
+
+- **D'thorga's nuclear strike is part of the Framework now**, moved from D'thorga Patches, so every nuclear strike of ours is the same one.
+  While D'thorga Patches' InterRim Ballistic Missile part is loaded, our warhead follows its strike settings; otherwise their defaults.
+
+### For modders
+
+- For modders: WarheadKind.Nuclear, with a PhobosNuclearBlast (Phobos.Framework.Strikes) on the same Def for its zones in cells.
+  NuclearStrikeWork is the strike on one map, with hooks for a caller's own mods; NuclearStrikes.Strike fires one, and its OptionsSource
+  lets a mod supply the player's choices. Its figures are a PhobosNuclearStrikeRulesDef (PhobosFramework_NuclearStrikeRules). The rules
+  StrikeRule, ShelterRule, HitRule and StrikeShelterRule are in Phobos.Framework.Rules, and CombatExtendedFragments and BlastHeldThings in
+  Phobos.Framework.Strikes.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
+
 ## [0.756.0] - 2026-12-17 - Draft
 
 No setting is new or changed. For D'thorga Signals and Society's ELF aerial wire (docs/development/submarine-signals.md, VL14).

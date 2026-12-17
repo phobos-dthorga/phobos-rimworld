@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Phobos.Framework.Health;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Strikes;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -30,7 +31,8 @@ public enum StrikeEnd
 /// warhead bursts at the map's middle (TB7) by its kind (Framework 0.751.0, TB9): a plain blast, stopped by thick rock roof as the game stops a
 /// falling shell (the cross-map rules, 5); a penetrator, which goes through the roof and bursts below; submunitions, small blasts over a ring by
 /// <see cref="WarheadRule.Spread"/>, each stopped by thick roof where it falls; or a high burst, which hurts nobody but sends its pulse through
-/// <see cref="NuclearBursts"/> and <see cref="SkyBlackouts"/>. With no map open a town takes it by sums on its record (the owner's card, SB49):
+/// <see cref="NuclearBursts"/> and <see cref="SkyBlackouts"/>; or our own nuclear warhead (Framework 0.757.0, TB9d), D'thorga's strike through
+/// <see cref="NuclearStrikes"/>, which no roof stops. With no map open a town takes it by sums on its record (the owner's card, SB49):
 /// its people killed are a loss of the Framework's town losses, and <see cref="StruckTown"/> tells the Radio Framework, whose town remembers it.
 /// <para>A strike on a faction not at war with the colony makes it hostile as it lands (the owner's card tb-fire-at-whom, Framework 0.751.0),
 /// as the game's own attack on a settlement does: the game's goodwill, with its "attacked settlement" history event. Every end is told by
@@ -58,7 +60,7 @@ public static class MissileStrikes
         int people = 0;
         if (parent is { HasMap: true } && parent.Map is { } map)
         {
-            end = OnMap(map, figures, label);
+            end = OnMap(map, figures, missile.Load, label);
         }
         else if (Find.WorldObjects.SettlementAt(missile.To) is { } town)
         {
@@ -66,6 +68,8 @@ public static class MissileStrikes
             if (people > 0) TownLosses.Struck(town, people);
             StruckTown?.Invoke(town, missile, people);
             end = figures.warhead == WarheadKind.HighBurst ? StrikeEnd.HighBurst : StrikeEnd.BySums;
+            if (figures.warhead == WarheadKind.Nuclear && Seen.Wants("framework.nuclear-strike", null, "by sums"))
+                Seen.Note("framework.nuclear-strike", null, missile.ToName, "by sums", new[] { new KeyValuePair<string, double>("people", people) });
         }
         else
         {
@@ -81,7 +85,7 @@ public static class MissileStrikes
     }
 
     /// <summary>The warhead on an open map, at its middle.</summary>
-    static StrikeEnd OnMap(Map map, PhobosLaunchLoadExtension figures, string label)
+    static StrikeEnd OnMap(Map map, PhobosLaunchLoadExtension figures, ThingDef? load, string label)
     {
         IntVec3 centre = map.Center;
         if (figures.warhead != WarheadKind.Blast && Seen.Wants("framework.missile-warhead", null, figures.warhead.ToString()))
@@ -94,6 +98,15 @@ public static class MissileStrikes
                 return StrikeEnd.HighBurst;
             case WarheadKind.Penetrator:
                 Burst(map, centre, figures);
+                return StrikeEnd.OnMap;
+            case WarheadKind.Nuclear:
+                // A ground burst: its fireball takes every roof over it, mountain or not, so it is never stopped on the mountain.
+                if (PhobosNuclearBlast.Of(load) is not { } blast)
+                {
+                    FrameworkMod.Logger.Warn($"A nuclear warhead ({load?.defName ?? "none"}) has no PhobosNuclearBlast on its Def; it does nothing.");
+                    return StrikeEnd.Nothing;
+                }
+                NuclearStrikes.Strike(map, blast, load, label);
                 return StrikeEnd.OnMap;
             case WarheadKind.Submunitions:
                 int burst = 0;

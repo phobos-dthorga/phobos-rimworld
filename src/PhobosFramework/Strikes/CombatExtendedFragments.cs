@@ -1,10 +1,10 @@
 using System.Reflection;
-using Phobos.Framework;
-using Phobos.MissilePatches.Rules;
+using Phobos.Framework.Rules;
 
-namespace Phobos.MissilePatches;
+namespace Phobos.Framework.Strikes;
 
 /// <summary>
+/// Moved into the Framework core from D'thorga Patches in Framework 0.757.0, so every strike of ours shares it (TB9d).
 /// Combat Extended's wall fragments during a strike, by name: no reference to Combat Extended's assembly. CE's prefix on
 /// DamageWorker.Apply spawns up to a hundred medium fragments for every building that takes heavy damage, and drains them at once
 /// (CombatExtended.HarmonyCE.Harmony_DamageWorker_Apply, read 7 Nov 2026). The missile mod pauses the game for a strike, so the
@@ -13,7 +13,7 @@ namespace Phobos.MissilePatches;
 /// fragmentsFromWallsIntensity) is changed in memory for the length of one slice and put back after; it is never written to CE's
 /// settings file.
 /// </summary>
-internal static class CombatExtendedFragments
+public static class CombatExtendedFragments
 {
     const string ControllerType = "CombatExtended.Controller";
     const string EnabledField = "fragmentsFromWalls";

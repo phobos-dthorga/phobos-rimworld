@@ -274,13 +274,14 @@ plan and a working two-way radio to fly into one.
 - **What it does**: on an open map, a high-explosive warhead bursts in the map's middle, the game's bomb damage out to 8 cells.
   **Under thick rock roof it bursts on the mountain** and hurts nothing below. **A town with no map open loses 4 of its people**, which
   thins its defenders for a while, and the town remembers being struck. A letter says which happened.
-- **Other warheads** (research: Special warheads, then High-altitude burst), each its own missile for the same silo:
+- **Other warheads** (research: Special warheads, then High-altitude burst, then Nuclear warhead), each its own missile for the same silo:
 
   | Missile | What it does | By sums, no map open |
   | --- | --- | --- |
   | **Penetrator missile** | Drives through thick rock roof and bursts below it: a smaller blast, 4.9 cells. Reaches 2,500 km | 3 people lost |
   | **Submunition missile** | 24 small blasts spread evenly over a ring about 36 cells across; each is stopped by thick rock over the spot it falls on | 6 people lost |
   | **High-burst missile** | Bursts far overhead and hurts nobody. Its pulse knocks radios off the air on that map, silences towns and relays across the region for days, and the sky soaks up long-range radio for hours. Needs 40 uranium | Nobody lost; the town's radios go quiet |
+  | **Nuclear missile** | Bursts on the ground in the middle: its fireball takes everything within about 12 cells and every roof over it, a mountain's too; its blast reaches about 45 cells and its heat about 120, starting fires and burning people in the open, while mountain rock further out shelters those under it. The map's radios go off the air, and fallout lies downwind (with D'thorga Medical, people take its dose). Needs 120 uranium | 40 people lost |
 - **Interceptor silo: it fires by itself**, at a hostile missile coming down within 200 km, **only once a radar of the colony holds
   it**, and only if more of its flight is left than the interceptor's 2 game minutes. **Build radar first**: without one it never fires,
   and its inspect line says so. **Two silos send two at one warhead**; a warhead engaged is stopped, with no dice. A letter says when one

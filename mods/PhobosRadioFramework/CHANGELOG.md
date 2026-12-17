@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.513.0] - 2026-12-17 - Draft
+
+Our own nuclear warhead, the fourth the owner asked for (card tb-warhead-next; docs/development/strategic-submarine-tubes.md, TB9d), with
+D'thorga Framework 0.757.0. No setting is new or changed. Its zones, cost, research and the 40 people a town loses are authored; three
+of its choices are cards for the owner (tb-nuclear-settings, tb-nuclear-town, tb-nuclear-neighbours).
+
+### Added
+
+- **A nuclear missile for the strike silo**: research Nuclear warhead after High-altitude burst, and make it at a fabrication bench with
+  120 uranium. It bursts on the ground in the middle of the place: everything near it is gone, roofs and mountain rock included, its blast
+  and heat reach across the map with fires and burns, the map's radios go off the air, and fallout lies downwind. A town with no one
+  watching it loses 40 of its people.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
 ## [0.512.0] - 2026-12-17 - Draft
 
 The owner's picks of 17 Dec 2026 and their answers to vlf-aerial-footprint and vlf-footprint-request (docs/development/submarine-signals.md,

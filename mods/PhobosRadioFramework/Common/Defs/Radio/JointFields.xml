@@ -249,7 +249,7 @@
     <order>45</order>
     <commonality>0.5</commonality>
     <leastTech>Industrial</leastTech>
-    <projects><li>PhobosRadio_SatelliteMissile</li><li>PhobosRadio_SatelliteDazzler</li><li>PhobosRadio_StrikeMissile</li><li>PhobosRadio_MissileDefence</li><li>PhobosRadio_SpecialWarheads</li><li>PhobosRadio_HighBurst</li></projects>
+    <projects><li>PhobosRadio_SatelliteMissile</li><li>PhobosRadio_SatelliteDazzler</li><li>PhobosRadio_StrikeMissile</li><li>PhobosRadio_MissileDefence</li><li>PhobosRadio_SpecialWarheads</li><li>PhobosRadio_HighBurst</li><li>PhobosRadio_NuclearWarhead</li></projects>
     <hills>1.4</hills>
     <figure>Scatter</figure>
     <samples><li>ResourcesRaw</li></samples>

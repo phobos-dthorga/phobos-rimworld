@@ -1,3 +1,5 @@
+using Phobos.Framework.Rules;
+using Phobos.Framework.Strikes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -207,12 +209,12 @@ public sealed class IrbmSweep : FrameWork
         switch (hit)
         {
             case ThingHit.Vanish:
-                EmptyHeldThings(thing);
+                BlastHeldThings.Empty(thing);
                 thing.Destroy(DestroyMode.Vanish);
                 Vaporised++;
                 break;
             case ThingHit.KillFinalize:
-                KillHeldPawns(thing);
+                BlastHeldThings.KillPawns(thing);
                 thing.Destroy(DestroyMode.KillFinalize);
                 Wrecked++;
                 break;
@@ -220,41 +222,6 @@ public sealed class IrbmSweep : FrameWork
                 thing.TakeDamage(damage);
                 Damaged++;
                 break;
-        }
-    }
-
-    /// <summary>
-    /// A container's contents vanish with it, as in Dubs Rimatomics' nuke; a living pawn inside (a sleeper in a casket) is killed
-    /// first, so it dies rather than being sent off the map alive.
-    /// </summary>
-    internal static void EmptyHeldThings(Thing thing)
-    {
-        KillHeldPawns(thing);
-        if (thing is IThingHolder holder) holder.GetDirectlyHeldThings()?.ClearAndDestroyContents();
-    }
-
-    /// <summary>
-    /// Whoever is alive inside dies with the building (owner, 9 Nov 2026: a casket is no blast shelter). Without this a wrecked casket would
-    /// throw its sleeper out alive beside the crater, past the point the blast has already looked. What else the building held is left to it.
-    /// </summary>
-    internal static void KillHeldPawns(Thing thing)
-    {
-        if (thing is not IThingHolder holder) return;
-        ThingOwner? owner = holder.GetDirectlyHeldThings();
-        if (owner == null || owner.Count == 0) return;
-        foreach (Thing held in owner.ToList())
-        {
-            if (held is Pawn { Dead: false } pawn)
-            {
-                try
-                {
-                    pawn.Kill(null);
-                }
-                catch (Exception error)
-                {
-                    MissilePatchesMod.Logger.Warn("A pawn in " + thing.LabelShort + " could not be killed: " + error.Message);
-                }
-            }
         }
     }
 

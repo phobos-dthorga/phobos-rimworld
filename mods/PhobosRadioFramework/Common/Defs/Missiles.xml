@@ -97,7 +97,8 @@
   </ThingDef>
 
   <!-- Other warheads for the same missile (Framework 0.751.0; TB9, the owner's card tb-warhead-next, 17 Dec 2026: "We make variants of all of
-       these"). Our own nuclear warhead waits for the strike to move into the Framework's core. Every figure and cost authored [A]. -->
+       these"). Our own nuclear warhead since Signals and Society 0.513.0 (TB9d), once the strike moved into the Framework's core. Every figure and
+       cost authored [A]. -->
   <ResearchProjectDef>
     <defName>PhobosRadio_SpecialWarheads</defName>
     <label>special warheads</label>
@@ -217,6 +218,61 @@
         <radiusKm>2400</radiusKm>
         <peakDbAt10MHz>40</peakDbAt10MHz>
         <fadeHours>4</fadeHours>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- Our own nuclear warhead (Signals and Society 0.513.0, Framework 0.757.0; TB9d). Its research follows the high-altitude burst, whose small
+       fission device it grows from. -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_NuclearWarhead</defName>
+    <label>nuclear warhead</label>
+    <description>A nuclear warhead for the medium-range missile that bursts on the ground in a town's middle. Its fireball takes everything near it and every roof over it, even a mountain's; its blast and heat reach across the map, start fires and burn the people caught in the open; and it leaves fallout lying downwind.</description>
+    <baseCost>8000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_HighBurst</li>
+    </prerequisites>
+    <researchViewX>20.00</researchViewX>
+    <researchViewY>5.60</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="PhobosRadio_StrikeMissileBase">
+    <defName>PhobosRadio_NuclearMissile</defName>
+    <label>nuclear missile</label>
+    <description>A medium-range missile carrying a nuclear warhead, which bursts on the ground in the middle of the place. Its fireball takes everything near it, mountain rock over it included; its blast and heat reach across the map, setting fires and burning anyone in the open, while mountain rock overhead shelters those beneath it further out. Fallout lies downwind afterwards. A town with no one watching it from the colony loses many of its people.</description>
+    <costList>
+      <Plasteel>60</Plasteel>
+      <Steel>120</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <ComponentSpacer>6</ComponentSpacer>
+      <Uranium>120</Uranium>
+      <Chemfuel>250</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_NuclearWarhead</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <!-- The same reach as the plain missile; 40 of a town's people killed by sums [authored]. Its zones on a map, in cells: a fireball of 12,
+           a blast of 45 and a reach of 120, about half a standard map [authored], between InterRim Ballistic Missile's Silent Surgical (15, 60,
+           150) and its plain extinction-class warhead (25, 110, 250) as D'thorga Patches gives them. At one metre a cell no real yield fits on a
+           map, so no yield is claimed. Its fallout and dose are D'thorga's strike's own (Common/Defs/Phobos/Framework/NuclearStrike.xml in D'thorga
+           Framework). -->
+      <li Class="Phobos.Framework.Launch.PhobosLaunchLoadExtension">
+        <kind>Strike</kind>
+        <warhead>Nuclear</warhead>
+        <reachKm>3000</reachKm>
+        <peopleKilled>40</peopleKilled>
+      </li>
+      <li Class="Phobos.Framework.Strikes.PhobosNuclearBlast">
+        <fireballRadius>12</fireballRadius>
+        <blastRadius>45</blastRadius>
+        <reach>120</reach>
+        <fallout>true</fallout>
+        <emp>true</emp>
+        <pollution>true</pollution>
       </li>
     </modExtensions>
   </ThingDef>

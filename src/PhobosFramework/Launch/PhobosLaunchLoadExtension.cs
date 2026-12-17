@@ -24,12 +24,16 @@ public enum WarheadKind
     Submunitions,
     /// <summary>Bursts high above: no blast, but its pulse knocks radios off the air and darkens the sky (TB9b, the pulse record's PU10).</summary>
     HighBurst,
+    /// <summary>A nuclear warhead bursting on the ground at the middle (Framework 0.757.0, TB9d): D'thorga's strike, with its zones in a
+    /// <see cref="Phobos.Framework.Strikes.PhobosNuclearBlast"/> on the same Def, its pulse, and fallout as the player chose.</summary>
+    Nuclear,
 }
 
 /// <summary>
 /// A load for a launch bay, on the load's own item (Framework 0.747.0, TB2): what it is, how far it reaches, and its warhead or its fly-out.
 /// Data, so another mod adds a missile in XML. Every figure is authored unless its Def says otherwise. A high burst's pulse figures are a
-/// <see cref="Phobos.Framework.Health.PhobosSkyBlackout"/> on the same Def, as a nuclear weapon's are.
+/// <see cref="Phobos.Framework.Health.PhobosSkyBlackout"/> on the same Def, as a nuclear weapon's are; a nuclear warhead's zones are a
+/// <see cref="Phobos.Framework.Strikes.PhobosNuclearBlast"/>.
 /// </summary>
 public class PhobosLaunchLoadExtension : DefModExtension
 {
@@ -70,7 +74,7 @@ public class PhobosLaunchLoadExtension : DefModExtension
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (reachKm <= 0f) yield return "reachKm must be above 0";
-        if (kind == LaunchLoadKind.Strike && warhead != WarheadKind.HighBurst && blastRadius <= 0f) yield return "a strike needs a blastRadius above 0";
+        if (kind == LaunchLoadKind.Strike && warhead is WarheadKind.Blast or WarheadKind.Penetrator or WarheadKind.Submunitions && blastRadius <= 0f) yield return "a strike needs a blastRadius above 0";
         if (kind == LaunchLoadKind.Strike && warhead == WarheadKind.Submunitions && (submunitions < 2 || spreadRadius <= 0f))
             yield return "submunitions need at least 2 and a spreadRadius above 0";
         if (kind == LaunchLoadKind.Intercept && flyoutTicks <= 0) yield return "an interceptor needs a flyoutTicks above 0";

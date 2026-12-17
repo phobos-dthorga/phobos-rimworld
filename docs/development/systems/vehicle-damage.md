@@ -250,7 +250,7 @@ All under `src/PhobosFramework.Vehicles/` unless named.
 | `Presentation/Alert_PhobosGlassGone.cs`, `Alert_PhobosLinerSpent.cs`, `Alert_PhobosCrewInDanger.cs` | Alerts |
 | `Service/Patches.cs` | Thrown track, free repair, liner and glass out of health, the systems reactor |
 | `src/PhobosFramework/Environment/AttachedFires.cs`, `LargeBlasts.cs` | Fires on things; the blast hook |
-| `src/PhobosPatches.VehicleFramework/`, `src/PhobosPatches.Irbm/Strike/StrikeWork.cs` | Stuck fires; a strike's vehicle route |
+| `src/PhobosPatches.VehicleFramework/`, `src/PhobosFramework/Strikes/NuclearStrikeWork.cs` | Stuck fires; a strike's vehicle route |
 
 ## Defs and XML
 

@@ -683,6 +683,8 @@ To be asked as cards once this record has been read; the agent's recommendation 
 
 **Re-read by the agent writing this record:**
 
+- (Since Framework 0.757.0 the strike, its rules and the hit rule are in the Framework core, `src/PhobosFramework/Strikes/` and
+  `Rules/NuclearStrikeRule.cs`; the lines below are as they were read.)
 - Ours: `src/PhobosPatches.Irbm/Strike/StrikeWork.cs` (lines 131-140, 156-181, 210-254, 312-386); `IrbmSweep.cs` (121-259);
   `Rules/IrbmRules.cs` (81-107); `Strike/RimatomicsTieIn.cs` (82-98);
   `mods/PhobosPatches/Mods/IRBM/Defs/Phobos/Strike/Rules.xml`; `src/PhobosFramework.Vehicles/Service/Spall.cs` (120-175),
