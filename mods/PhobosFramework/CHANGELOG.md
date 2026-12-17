@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.763.0] - 2026-12-17 - Draft
+
+For D'thorga Chemistry's tanks, silos and refineries, after the owner saw Rimefeller's chemfuel pipe drawn under our buildings while
+our own pipes stopped at their edges (docs/development/tank-farm.md, "Any edge, as built"). No setting is new or changed.
+
+### Added
+
+- **Our own pipes show under every machine that takes them**: while a gas, liquid or heated pipe, or a machine that takes one, is
+  being placed, and while such a machine is selected, the pipe is drawn across the machine's whole underside, joined to the pipes
+  beside it, in the colour of what it carries. A machine with several goods on one pipe shows each side in the good it joins there.
+
+### For modders
+
+- For modders: PipeMarks.DrawUnderside draws one cell of a machine's underside in a pipe kind's own picture. It is only a picture:
+  no pipe thing is laid under a machine, so a machine with several goods on one pipe still keeps them apart.
+
+### Save compatibility
+
+- Safe both ways. Nothing is saved; the picture is worked out again whenever the pipes are.
+
 ## [0.760.0] - 2026-12-17 - Draft
 
 For D'thorga Chemistry 0.19.0, from the owner's direction of 17 Dec 2026 that our storage silos, tanks and refineries take their pipes as the game's own conduits do (docs/development/tank-farm.md, "Any edge, as built"). No setting is new or changed. Which store a pipe joins on a machine with several goods on one pipe is the agent's choice, for the owner to revise.

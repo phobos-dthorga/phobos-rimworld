@@ -776,6 +776,10 @@
       "kerosene": [{"key": "framework.pipe-edge-store", "variant": "kerosene", "detail": "PhobosLiquid_RocketKerosene"}],
       "oxygen": [{"key": "framework.pipe-edge-store", "variant": "oxygen", "detail": "PhobosLiquid_LiquidOxygen"}]
     }},
+    "2696": {"parts": {
+      "liquid": [{"key": "framework.pipe-underside", "variant": "Liquid"}],
+      "gas": [{"key": "framework.pipe-underside", "variant": "Gas"}]
+    }},
     "2682": {"parts": {
       "sets solid": [{"key": "framework.heated-line", "variant": "set", "detail": "PhobosChemistry_HeatedPipe*"}],
       "runs again": [{"key": "framework.heated-line", "variant": "runs", "detail": "PhobosChemistry_HeatedPipe*"}]

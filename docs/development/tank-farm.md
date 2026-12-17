@@ -494,6 +494,12 @@ piping has its own pipes beneath it", 9 Nov 2026). It replaces the sides and fla
   edge places. Sharing already took each store once a run.
 - **What went** [O]: the port arrows while placing and on a selected machine, the flange legs and their seven pictures (`Port`, and
   the gas, liquid and heated `PipeLeg` and `PipeJoint`), and the measured flanges in the plants' XML.
+- **The underside is drawn** [O, A] (Framework 0.763.0): the owner saw Rimefeller's chemfuel pipe drawn under our buildings while
+  our own pipes seemed to stop at the edge. Each plant's footprint is now drawn in the pipe's own picture, joined to its own cells and to
+  each pipe or touching machine it meets, while a pipe or machine of that kind is placed and while the plant is selected
+  (`PipeMarks.DrawUnderside`, worked out with the runs). A plant with one store on the pipe is drawn in its good; one with several has
+  each edge in the good it joins there and the rest bare (agent's choice). No pipe thing is laid under a plant: on the launch silo, the
+  kerosene still, the ammonia converter and the urea works the goods would merge into one run.
 - **Save effects**: nothing about a run is saved, so a save loads with every plant joined at any edge. A pipe that met a machine's
   side before still meets it; a pipe laid beside a side that had no port now joins too.
 

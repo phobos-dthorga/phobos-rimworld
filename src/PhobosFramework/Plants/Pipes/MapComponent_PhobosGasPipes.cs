@@ -129,6 +129,7 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     public override void MapComponentUpdate()
     {
         if (dirty) Build();
+        if (machines.Count > 0 && map == Find.CurrentMap) DrawSelectedUndersides();
     }
 
     bool IsHolder(int i) => ports[i].port.Good == null;
@@ -203,6 +204,77 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         foreach (PipePort place in places)
         {
             if (laid.ContainsKey(place.Faces)) map.mapDrawer.MapMeshDirty(Cell(place.Faces), MapMeshFlagDefOf.Things);
+        }
+        LayUndersides();
+    }
+
+    /// <summary>
+    /// The picture of each machine's underside, cell by cell (Framework 0.763.0): joined to its own cells and to each pipe or machine it meets at its edges, in
+    /// the good of its one store on this pipe, or, on a machine with several, each edge in the good it joins there and the rest bare. Derived, never saved.
+    /// </summary>
+    readonly List<(CompPhobosPlant machine, IntVec3 cell, LinkDirections links, PhobosPipedDef? good)> undersides = new();
+
+    void LayUndersides()
+    {
+        undersides.Clear();
+        var meets = new HashSet<(PipeCell at, PipeCell faces)>();
+        var goodAt = new Dictionary<(CompPhobosPlant, PipeCell), string>();
+        for (int i = 0; i < places.Count; i++)
+        {
+            meets.Add((places[i].At, places[i].Faces));
+            if (places[i].Gas != "") goodAt.TryAdd((ports[i].machine, places[i].At), places[i].Gas);
+        }
+        foreach (CompPhobosPlant machine in machines)
+        {
+            portScratch.Clear();
+            portScratch.AddRange(machine.PortsOf(Kind));
+            if (portScratch.Count == 0) continue;
+            CellRect rect = machine.parent.OccupiedRect();
+            // One store on this pipe: the whole underside is its good, or the good its run brings it while it is empty.
+            PhobosPipedDef? whole = null;
+            if (portScratch.Count == 1)
+            {
+                whole = machine.GoodAt(portScratch[0]);
+                if (whole == null)
+                {
+                    foreach (IntVec3 edge in rect.EdgeCells)
+                    {
+                        if (goodAt.TryGetValue((machine, Cell(edge)), out string? brought) && Good(brought) is { } good) { whole = good; break; }
+                    }
+                }
+            }
+            foreach (IntVec3 cell in rect)
+            {
+                PipeCell at = Cell(cell);
+                int links = 0;
+                for (int i = 0, bit = 1; i < 4; i++, bit *= 2)
+                {
+                    IntVec3 next = cell + GenAdj.CardinalDirections[i];
+                    PipeCell faces = Cell(next);
+                    if (rect.Contains(next) || (next.InBounds(map) && Meet(at, faces) && meets.Contains((at, faces)) && (laid.ContainsKey(faces) || meets.Contains((faces, at)))))
+                        links += bit;
+                }
+                PhobosPipedDef? good = portScratch.Count == 1 ? whole : Good(goodAt.GetValueOrDefault((machine, at), ""));
+                undersides.Add((machine, cell, (LinkDirections)links, good));
+            }
+        }
+    }
+
+    /// <summary>Draws the underside of each selected machine with a port of this kind.</summary>
+    void DrawSelectedUndersides()
+    {
+        List<object> selected = Find.Selector.SelectedObjectsListForReading;
+        if (selected.Count == 0) return;
+        foreach (object one in selected)
+        {
+            if (one is not ThingWithComps thing || thing.Map != map || thing.GetComp<CompPhobosPlant>() is not { } machine || !machines.Contains(machine)) continue;
+            if (dirty) Build();
+            // Seen in play (Framework 0.763.0): a selected machine showed the pipe under it, once for each kind of pipe and machine.
+            if (Seen.Wants("framework.pipe-underside", thing, Kind.ToString())) Seen.Note("framework.pipe-underside", thing, thing.def.defName, Kind.ToString());
+            foreach ((CompPhobosPlant owner, IntVec3 cell, LinkDirections links, PhobosPipedDef? good) in undersides)
+            {
+                if (owner == machine) PipeMarks.DrawUnderside(Kind, cell, links, good);
+            }
         }
     }
 
@@ -541,13 +613,21 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
 
     // ---- What is shown while pipes or machines are placed ----
 
-    /// <summary>Shows the pipes of this kind that lie under floors. Call on a frame while something that joins pipes is being placed.</summary>
+    /// <summary>
+    /// Shows the pipes of this kind that lie under floors, and the pipe under every machine with a port of this kind (Framework 0.763.0). Call on a frame while
+    /// something that joins pipes is being placed.
+    /// </summary>
     public void DrawWhilePlacing()
     {
+        if (dirty) Build();
         CellRect view = Find.CameraDriver.CurrentViewRect;
         foreach (Building_PhobosGasPipe pipe in laid.Values)
         {
             if (pipe.UnderFloor && view.Contains(pipe.Position)) PipeMarks.DrawHidden(pipe);
+        }
+        foreach ((CompPhobosPlant _, IntVec3 cell, LinkDirections links, PhobosPipedDef? good) in undersides)
+        {
+            if (view.Contains(cell)) PipeMarks.DrawUnderside(Kind, cell, links, good);
         }
     }
 }
