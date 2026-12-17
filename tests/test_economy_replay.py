@@ -106,5 +106,24 @@ class Own(unittest.TestCase):
             replay.own({'figures': {'a/b': 1}}, ROOT)
 
 
+    def test_an_industry_figure_is_never_written_as_an_economy_figure(self):
+        # The replay's industry figures are set as industry.NAME; the owner's own file holds economy figures only (Framework 0.772.0).
+        with self.assertRaises(replay.ReplayInputsError):
+            replay.own({'figures': {'industry.partnerTiles': 40}}, ROOT)
+
+
+class IndustryInputsTests(unittest.TestCase):
+    """World industry's part of the history (Framework 0.772.0): the families as the rules know them, with the ground yields that feed them."""
+
+    def test_the_families_carry_their_shares_and_ground_yields(self):
+        goods = replay._script('goods-report.py', 'goods_report_for_test')
+        found = replay.industry_families(goods, {'PhobosGoods_Metals': 4.0})
+        families = {family['key']: family for family in found['families']}
+        self.assertEqual(len(families), 20)
+        self.assertEqual(families['PhobosGoods_Metals']['groundYields'], ['Ore'])
+        self.assertEqual(families['PhobosGoods_Components']['groundYields'], [])
+        self.assertEqual(found['worthPerKg'], {'PhobosGoods_Metals': 4.0})
+
+
 if __name__ == '__main__':
     unittest.main()

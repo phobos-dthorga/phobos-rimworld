@@ -19,6 +19,17 @@ public sealed class GoodsTownFigures
     public double NeedPerPerson = 10.0;
     /// <summary>How fast a town learns its usual share met, as the share of the gap it moves by each quadrum: about four years' memory, as for frost (IN13).</summary>
     public double UsualLearn = 0.25;
+    /// <summary>
+    /// What the ground does to a family it feeds (IN25 to IN27, Framework 0.772.0): a town on ground that gives none of the family's yields weighs it by
+    /// <see cref="GroundBare"/>, one on the richest by <see cref="GroundRich"/>, in between by the yield's share. So an ore valley makes metal and a salt
+    /// flat makes chemicals, and neither makes from nothing: <see cref="GoodsTownRule.Makes"/> still divides the same output [A].
+    /// </summary>
+    public double GroundBare = 0.25, GroundRich = 2.0;
+    /// <summary>
+    /// How far a town's own price for a family moves with its own spare or lack, either way, as a share of its usual worth (Framework 0.772.0): the 0.8 to
+    /// 1.2 span the owner chose for EC8. Watch only: it decides only which deal settles first in the sums, never a price in the trade window.
+    /// </summary>
+    public double PriceSpan = 0.2;
 }
 
 /// <summary>
@@ -116,6 +127,39 @@ public static class GoodsTownRule
         return met;
     }
 
+    /// <summary>
+    /// The ground's factor for each family (Framework 0.772.0), for <see cref="Makes"/>: 1 for a family no ground yield feeds; for one it does, from
+    /// <see cref="GoodsTownFigures.GroundBare"/> to <see cref="GoodsTownFigures.GroundRich"/> by the best share among the yields <paramref name="yields"/>
+    /// names (a ground sheet's yield name to its share, 0 to 1).
+    /// </summary>
+    public static double[] GroundFactors(IReadOnlyList<GoodsFamilyFigures> families, IReadOnlyDictionary<string, double> yields, GoodsTownFigures figures)
+    {
+        var factors = new double[families.Count];
+        for (int i = 0; i < families.Count; i++)
+        {
+            List<string> fed = families[i].GroundYields;
+            if (fed.Count == 0) { factors[i] = 1.0; continue; }
+            double best = 0.0;
+            foreach (string name in fed)
+                if (yields.TryGetValue(name, out double share)) best = Math.Max(best, Math.Clamp(Clean(share), 0.0, 1.0));
+            factors[i] = Clean(figures.GroundBare) + (Clean(figures.GroundRich) - Clean(figures.GroundBare)) * best;
+        }
+        return factors;
+    }
+
+    /// <summary>
+    /// A town's own price for a family, as a share of its usual worth (Framework 0.772.0): cheaper where it makes more than it needs, dearer where it
+    /// lacks, by at most <see cref="GoodsTownFigures.PriceSpan"/> either way; 1 where it neither makes nor needs it.
+    /// </summary>
+    public static double PriceShare(double made, double need, GoodsTownFigures figures)
+    {
+        made = Clean(made);
+        need = Clean(need);
+        double scale = Math.Max(made, need);
+        if (scale <= 0.0) return 1.0;
+        return 1.0 - Math.Clamp(figures.PriceSpan, 0.0, 0.99) * Math.Clamp((made - need) / scale, -1.0, 1.0);
+    }
+
     static double Clean(double value) => double.IsNaN(value) || double.IsInfinity(value) ? 0.0 : Math.Max(0.0, value);
 }
 
@@ -137,6 +181,23 @@ public sealed class GoodsUsual
         if (keys == null || values == null) return made;
         for (int i = 0; i < Math.Min(keys.Count, values.Count); i++)
             if (!string.IsNullOrEmpty(keys[i]) && !double.IsNaN(values[i])) made.usual[keys[i]] = Math.Clamp(values[i], 0.0, 1.0);
+        return made;
+    }
+
+    /// <summary>The usual as one saved line, "family=share;..." in key order, invariant figures (Framework 0.772.0).</summary>
+    public string ToLine() => string.Join(";", usual.OrderBy(pair => pair.Key, StringComparer.Ordinal)
+        .Select(pair => pair.Key + "=" + pair.Value.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture)));
+
+    /// <summary>Back from <see cref="ToLine"/>; a pair that does not read is passed over.</summary>
+    public static GoodsUsual FromLine(string? line)
+    {
+        var made = new GoodsUsual();
+        foreach (string pair in (line ?? "").Split(';'))
+        {
+            int at = pair.IndexOf('=');
+            if (at > 0 && double.TryParse(pair.Substring(at + 1), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double value)
+                && !double.IsNaN(value)) made.usual[pair.Substring(0, at)] = Math.Clamp(value, 0.0, 1.0);
+        }
         return made;
     }
 

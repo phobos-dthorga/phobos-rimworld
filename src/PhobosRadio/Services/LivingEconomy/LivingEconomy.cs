@@ -168,6 +168,8 @@ public sealed class GameComponent_PhobosEconomy : GameComponent
             Changed();
         }
         LivingEconomy.Hourly(this);
+        // World industry, watch only (Radio 0.518.0): one step of its quadrum pass an hour, after the turn.
+        WorldIndustry.Hourly(this);
         // The weekly market report on the trade net (EC7), at midday of every seventh day.
         if (GenDate.DaysPassed % 7 == 0 && Verse.Find.TickManager.TicksGame / GenDate.TicksPerHour % GenDate.HoursPerDay == 12) LivingEconomy.Weekly();
     }

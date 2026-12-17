@@ -422,6 +422,10 @@ public class RadioSettings : ModSettings
     public bool livingEconomy = true;
     /// <summary>EC6: every town's economy shown on the Ledger, not only those heard on the radio or told of (the owner's card 9). Off.</summary>
     public bool economyAllKnown;
+    /// <summary>World industry (Radio 0.518.0; docs/development/world-industry.md, slice 1, "watch only"): each quadrum, every town's goods made and lacked
+    /// by family, and deals between towns, worked out as sums and shown on the Ledger's Industry page. It moves no price, verdict, stock or trip. No risk:
+    /// on. Runs only with the living economy.</summary>
+    public bool worldIndustry = true;
     /// <summary>How many years the almanac keeps (Radio 0.401.0; the owner's card of 11 Dec 2026: it was a fixed 20); the colony gazette's
     /// archive is to follow it (docs/development/colony-gazette.md, GZ6). Fewer years let the oldest go at the next year's end.</summary>
     public int almanacYears = 20; // AlmanacRule.YearsKept, written out so the settings reference can read it
@@ -581,6 +585,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref marketsRemember, "marketsRemember", true);
         Scribe_Values.Look(ref livingEconomy, "livingEconomy", true);
         Scribe_Values.Look(ref economyAllKnown, "economyAllKnown");
+        Scribe_Values.Look(ref worldIndustry, "worldIndustry", true);
         Scribe_Values.Look(ref almanacYears, "almanacYears", 20);
         Scribe_Values.Look(ref gazetteStencils, "gazetteStencils", true);
         Scribe_Values.Look(ref clientStates, "clientStates", true);
@@ -1000,6 +1005,8 @@ public class RadioMod : SettingsBookMod
         // Radio 0.367.0: the living economy (slice 1), on; every town's figures shown, off.
         list.Check("PhobosRadio_SettingLivingEconomy".Translate(), ref s.livingEconomy, Defaults.livingEconomy, "PhobosRadio_SettingLivingEconomyDesc".Translate());
         list.Check("PhobosRadio_SettingEconomyAllKnown".Translate(), ref s.economyAllKnown, Defaults.economyAllKnown, "PhobosRadio_SettingEconomyAllKnownDesc".Translate());
+        // Radio 0.518.0: world industry, watch only (slice 1), on.
+        list.Check("PhobosRadio_SettingWorldIndustry".Translate(), ref s.worldIndustry, Defaults.worldIndustry, "PhobosRadio_SettingWorldIndustryDesc".Translate());
         // Radio 0.401.0: the almanac's years, by preset (the owner's card of 11 Dec 2026).
         list.Radio("PhobosRadio_SettingAlmanacYears".Translate(), ref s.almanacYears, Defaults.almanacYears,
             Phobos.Framework.Rules.AlmanacRule.YearsKeptPresets, n => "PhobosRadio_SettingAlmanacYearsN".Translate(n.Named("YEARS")), tip: "PhobosRadio_SettingAlmanacYearsDesc".Translate());

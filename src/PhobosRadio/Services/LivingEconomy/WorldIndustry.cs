@@ -1,0 +1,320 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Radio.Services;
+
+/// <summary>
+/// World industry's saved book (Radio 0.518.0; docs/development/world-industry.md, slice 1, "watch only"): each town's usual share met by family (IN13)
+/// and the deals in force with the shortages they pass on (IN16, IN22). Saved as one readable line each; everything else is worked out again.
+/// </summary>
+public sealed class GameComponent_PhobosIndustry : GameComponent
+{
+    internal readonly IndustryWorld world = new();
+    /// <summary>The last closed quadrum the pass finished, and the one it is working through with its next step (1 to 4; 0 when idle).</summary>
+    internal int doneFor = -1, passFor = -1, step;
+    List<string> usualKeys = new(), usualLines = new(), dealLines = new(), pendingLines = new();
+
+    public GameComponent_PhobosIndustry(Game game)
+    {
+    }
+
+    public static GameComponent_PhobosIndustry? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosIndustry>();
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        if (Scribe.mode == LoadSaveMode.Saving)
+        {
+            usualKeys = world.Usual.Keys.ToList();
+            usualLines = usualKeys.Select(key => world.Usual[key].ToLine()).ToList();
+            dealLines = world.Deals.Deals.Select(IndustryDealLines.Line).ToList();
+            pendingLines = world.Deals.Pending.Select(IndustryDealLines.Line).ToList();
+        }
+        Scribe_Values.Look(ref doneFor, "PhobosIndustry_DoneFor", -1);
+        Scribe_Values.Look(ref passFor, "PhobosIndustry_PassFor", -1);
+        Scribe_Values.Look(ref step, "PhobosIndustry_Step");
+        Scribe_Collections.Look(ref usualKeys!, "PhobosIndustry_UsualTowns", LookMode.Value);
+        Scribe_Collections.Look(ref usualLines!, "PhobosIndustry_Usual", LookMode.Value);
+        Scribe_Collections.Look(ref dealLines!, "PhobosIndustry_Deals", LookMode.Value);
+        Scribe_Collections.Look(ref pendingLines!, "PhobosIndustry_Pending", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            world.Usual.Clear();
+            for (int i = 0; i < System.Math.Min(usualKeys?.Count ?? 0, usualLines?.Count ?? 0); i++)
+                if (!string.IsNullOrEmpty(usualKeys![i])) world.Usual[usualKeys[i]] = GoodsUsual.FromLine(usualLines![i]);
+            world.Deals.Restore((dealLines ?? new List<string>()).Select(IndustryDealLines.Deal).OfType<IndustryDeal>(),
+                (pendingLines ?? new List<string>()).Select(IndustryDealLines.Shortfall).OfType<IndustryShortfall>());
+        }
+        if (Scribe.mode is LoadSaveMode.Saving or LoadSaveMode.PostLoadInit)
+            (usualKeys, usualLines, dealLines, pendingLines) = (new List<string>(), new List<string>(), new List<string>(), new List<string>());
+    }
+}
+
+/// <summary>
+/// World industry's "watch only" pass (Radio 0.518.0; docs/development/world-industry.md, slice 1: IN10 to IN17, IN25 to IN27, IN47), on the living
+/// economy's own quadrum pass. After each quadrum turn, one step an hour: (1) every town's goods made and lacked by family, from its output, people, size,
+/// tech and ground (<see cref="GoodsTownRule"/>, <see cref="GoodsFamilies"/>, <see cref="GroundSheets"/>), set against its usual; (2) the partner lists,
+/// rebuilt only when towns or relations change, with each pair's way of carriage asked only then; (3) the deals settled; (4) delivered, each broken deal
+/// told once. The sums are the Framework's <see cref="IndustryWorld"/>, which the tuning replay runs too.
+/// <para><b>Watch only: nothing here moves a price, a verdict, stock or a trip</b> (tests/test_world_industry_watch_only.py holds it). What it finds is
+/// read by the Ledger's Industry page, for the towns the colony has heard of.</para>
+/// <para>Cost: nothing per tick. Each game hour, the ground sheets of the 24th of towns whose hour it is, the first time only (one an hour while
+/// [SR]Realistic Ore Generation is active, whose first answer is dear). Once a quadrum, four steps on four hours: 469 towns by 20 families; about
+/// 110,000 distances only when the towns or relations changed (about 1.4 ms measured in a test); the settling and deliveries (about 3.4 ms together in a
+/// test, on two hours here). To be recorded with perf.py on the owner's game.</para>
+/// </summary>
+public static class WorldIndustry
+{
+    static readonly Phobos.Logging.PhobosLog Logger = Phobos.Framework.Logging.Logs.For("D'thorga Signals and Society", "World industry");
+
+    /// <summary>The most broken deals the radio log names in one quadrum; the rest are counted in one line [A].</summary>
+    public const int BrokenLinesMost = 5;
+    /// <summary>New ground sheets worked out an hour: the 24th of towns whose hour it is, or one while Realistic Ore Generation is active [A].</summary>
+    public const int GroundPerHour = 24, GroundPerHourDear = 1;
+
+    static IndustryDealFigures DealFigures => RadioRulesDef.Current.industryDeals;
+    static GoodsTownFigures TownFigures => RadioRulesDef.Current.industryTowns;
+
+    /// <summary>Whether world industry runs: its own setting, on the living economy.</summary>
+    public static bool Enabled => RadioMod.Settings.worldIndustry && RadioMod.Settings.livingEconomy;
+
+    // Per session, never saved (derived): each town's ground factors and carriage facts, by town id, and what the colony has heard of each town's goods.
+    static readonly Dictionary<int, double[]> ground = new();
+    static readonly Dictionary<int, (bool Coast, bool Road, bool River)> ways = new();
+    static readonly Dictionary<string, Faction> factions = new();
+    static readonly Dictionary<(Faction, Faction), bool> hostile = new();
+    static readonly Dictionary<string, Settlement> towns = new();
+    static readonly Dictionary<string, IndustryHeard> heard = new();
+    static World? session;
+
+    /// <summary>Raised when what the Ledger's Industry page shows changes, so it rebuilds only then.</summary>
+    public static int Version { get; private set; }
+
+    /// <summary>What the colony has heard of each town's goods, by town key: the figures of the last pass it heard of the town in, and that quadrum.</summary>
+    public static IReadOnlyDictionary<string, IndustryHeard> Heard => heard;
+
+    /// <summary>One game hour, called from the living economy's own hourly pass after its turn.</summary>
+    internal static void Hourly(GameComponent_PhobosEconomy economy)
+    {
+        if (!Enabled || GameComponent_PhobosIndustry.Current is not { } store || GoodsFamilies.Figures.Count == 0) return;
+        if (session != Find.World)
+        {
+            session = Find.World;
+            ground.Clear();
+            ways.Clear();
+            heard.Clear();
+            Version++;
+        }
+        int hour = Find.TickManager.TicksGame / GenDate.TicksPerHour % GenDate.HoursPerDay;
+        WarmGround(hour);
+        int closed = economy.Quadrum - 1;
+        if (store.step == 0 && closed > store.doneFor && closed >= 0) (store.passFor, store.step) = (closed, 1);
+        if (store.step == 0) return;
+        try
+        {
+            Step(store, economy);
+        }
+        catch (System.Exception e)
+        {
+            // Watch only: a fault costs this quadrum's figures and nothing else.
+            Logger.Error($"World industry's pass for quadrum {store.passFor} stopped at step {store.step}; it waits for the next quadrum. Nothing else moves.", e);
+            (store.doneFor, store.step) = (store.passFor, 0);
+        }
+    }
+
+    static void Step(GameComponent_PhobosIndustry store, GameComponent_PhobosEconomy economy)
+    {
+        IndustryWorld world = store.world;
+        // After a load part-way through, the towns of step 1 are gone with the session: summed again, learning nothing a second time.
+        if (store.step > 1 && world.Towns.Count == 0) Sum(store, learn: false);
+        switch (store.step)
+        {
+            case 1:
+                Sum(store, learn: true);
+                store.step = 2;
+                break;
+            case 2:
+                world.UpdatePartners(Hostile, Way, Relations(), DealFigures);
+                store.step = 3;
+                break;
+            case 3:
+                IndustrySettled settled = world.Settle(GoodsFamilies.WorthPerKg, store.passFor, DealFigures);
+                if (Logger.DebugEnabled)
+                    Logger.Debug($"Quadrum {store.passFor}: {settled.made.Count} deals made from {settled.offers} offers, {settled.expired.Count} ran out their year; unpriced: {string.Join(", ", settled.unpriced)}.");
+                store.step = 4;
+                break;
+            default:
+                IndustryDelivered delivered = world.Deliver(Hostile, Embargo, store.passFor, LivingEconomy.F, DealFigures);
+                TellBroken(delivered);
+                Listen(store, economy);
+                (store.doneFor, store.step) = (store.passFor, 0);
+                if (Seen.Wants("radio.industry-quadrum", null))
+                    Seen.Note("radio.industry-quadrum", null, store.passFor.ToString(), null, new[]
+                    {
+                        new KeyValuePair<string, double>("towns", world.Towns.Count), new KeyValuePair<string, double>("deals", world.Deals.Deals.Count),
+                    });
+                break;
+        }
+    }
+
+    /// <summary>Step 1: each counted town's facts, handed to the Framework's sums.</summary>
+    static void Sum(GameComponent_PhobosIndustry store, bool learn)
+    {
+        towns.Clear();
+        factions.Clear();
+        hostile.Clear();
+        var facts = new List<IndustryTownFacts>();
+        float size = Find.WorldGrid.AverageTileSize;
+        foreach (Settlement town in Find.WorldObjects.Settlements)
+        {
+            if (!LivingEconomy.Counts(town) || LivingEconomy.Of(town) is not { outputs.Count: >= 1 } place) continue;
+            Faction holder = TownHolders.OfOthers(town) ?? town.Faction;
+            string key = LivingEconomy.KeyOf(town), faction = LivingEconomy.KeyOf(holder);
+            towns[key] = town;
+            factions[faction] = holder;
+            Vector3 at = Find.WorldGrid.GetTileCenter(town.Tile) / System.Math.Max(0.0001f, size);
+            facts.Add(new IndustryTownFacts
+            {
+                Key = key, Faction = faction, X = at.x, Y = at.y, Z = at.z, Output = place.Output, People = LivingEconomy.PeopleOf(town),
+                // A town of no known kind counts as a town, the middle of the sizes [A].
+                Place = (int)(TownKinds.Of(town)?.Size ?? TownSize.Town), Tech = (int)town.Faction.def.techLevel,
+                Ground = ground.TryGetValue(town.ID, out double[]? factors) ? factors : null,
+            });
+        }
+        store.world.SumTowns(facts, GoodsFamilies.Figures, GoodsFamilies.WorthPerKg, store.passFor, TownFigures, learn);
+    }
+
+    /// <summary>The ground sheets of the towns whose hour it is, the first time only, mapped onto the families by their Defs' ground yields.</summary>
+    static void WarmGround(int hour)
+    {
+        int most = RealisticOres.Active ? GroundPerHourDear : GroundPerHour, done = 0;
+        foreach (Settlement town in Find.WorldObjects.Settlements)
+        {
+            if (done >= most) return;
+            if (town.ID % GenDate.HoursPerDay != hour && !RealisticOres.Active || ground.ContainsKey(town.ID) || !LivingEconomy.Counts(town)) continue;
+            GroundSheet? sheet = GroundSheets.Of(town.Tile);
+            done++;
+            var yields = new Dictionary<string, double>(System.StringComparer.Ordinal);
+            foreach (GroundYield yield in sheet?.Yields ?? System.Array.Empty<GroundYield>())
+                yields[yield.Yield] = System.Math.Max(yields.TryGetValue(yield.Yield, out double had) ? had : 0.0, yield.Share);
+            ground[town.ID] = GoodsTownRule.GroundFactors(GoodsFamilies.Figures, yields, TownFigures);
+            var surface = Find.WorldGrid[town.Tile] as SurfaceTile;
+            ways[town.ID] = (Find.World.CoastDirectionAt(town.Tile).IsValid || yields.ContainsKey(HarbourYield), surface?.Roads is { Count: > 0 },
+                surface?.Rivers is { Count: > 0 });
+        }
+    }
+
+    /// <summary>The ground sheet's yield for a harbour (Odyssey's feature): it counts as a coast for carriage.</summary>
+    const string HarbourYield = "Harbour";
+
+    /// <summary>Whether two factions, by key, are hostile or at war: kept for the pass.</summary>
+    static bool Hostile(string a, string b)
+    {
+        if (a == b || !factions.TryGetValue(a, out Faction? x) || !factions.TryGetValue(b, out Faction? y)) return false;
+        if (hostile.TryGetValue((x, y), out bool known)) return known;
+        bool is_ = x.HostileTo(y) || FactionWars.Listed && FactionWars.AtWar(x, y);
+        hostile[(x, y)] = hostile[(y, x)] = is_;
+        return is_;
+    }
+
+    /// <summary>Whether a treaty forbids trade between two factions, by key (<see cref="TreatyBinds.Embargo"/>).</summary>
+    static bool Embargo(string a, string b) => a != b && factions.TryGetValue(a, out Faction? x) && factions.TryGetValue(b, out Faction? y)
+        && GameComponent_PhobosWars.Current?.BindsEitherWay(x, y, TreatyBinds.Embargo) == true;
+
+    /// <summary>
+    /// The factions' relations as one number, so the partner lists are rebuilt when any pair turns hostile or friendly: every pair's hostility, and every
+    /// embargo, mixed in key order.
+    /// </summary>
+    static int Relations()
+    {
+        List<string> keys = factions.Keys.OrderBy(static key => key, System.StringComparer.Ordinal).ToList();
+        unchecked
+        {
+            int h = 17;
+            for (int i = 0; i < keys.Count; i++)
+                for (int j = i + 1; j < keys.Count; j++)
+                    h = h * 31 + (Hostile(keys[i], keys[j]) ? 1 : 0) + (Embargo(keys[i], keys[j]) ? 2 : 0);
+            return h;
+        }
+    }
+
+    /// <summary>
+    /// How goods go between two towns (IN20), asked only when the partner lists are rebuilt: the cheapest way both ends have, harbour to harbour, river to
+    /// river, road to road, else overland. An approximation by the two ends, labelled so: no route between them is walked.
+    /// </summary>
+    static CarriageWay Way(string a, string b)
+    {
+        if (!towns.TryGetValue(a, out Settlement? x) || !towns.TryGetValue(b, out Settlement? y)
+            || !ways.TryGetValue(x.ID, out var p) || !ways.TryGetValue(y.ID, out var q)) return CarriageWay.Overland;
+        if (p.Coast && q.Coast) return CarriageWay.Harbour;
+        if (p.River && q.River) return CarriageWay.River;
+        return p.Road && q.Road ? CarriageWay.Road : CarriageWay.Overland;
+    }
+
+    /// <summary>Each broken deal told once (IN21), in the radio log's world news, where the colony knows a town of it; the rest counted in one line.</summary>
+    static void TellBroken(IndustryDelivered delivered)
+    {
+        var told = new HashSet<(string, string, DealBreak)>();
+        int lines = 0, more = 0;
+        foreach ((IndustryDeal deal, DealBreak reason) in delivered.broken)
+        {
+            if (!told.Add((deal.buyer, deal.seller, reason))) continue;
+            towns.TryGetValue(deal.buyer, out Settlement? buyer);
+            towns.TryGetValue(deal.seller, out Settlement? seller);
+            if (!(buyer != null && LivingEconomy.Known(buyer)) && !(seller != null && LivingEconomy.Known(seller))) continue;
+            if (lines >= BrokenLinesMost) { more++; continue; }
+            lines++;
+            string families = string.Join(", ", delivered.broken.Where(b => b.Deal.buyer == deal.buyer && b.Deal.seller == deal.seller && b.Reason == reason)
+                .Select(b => FamilyLabel(b.Deal.family)).Distinct());
+            RadioLog.Add(RadioLogKind.World, "PhobosIndustry_DealBroken".Translate((buyer?.LabelCap ?? "?").Named("BUYER"), (seller?.LabelCap ?? "?").Named("SELLER"),
+                families.Named("GOODS"), ReasonText(reason).Named("REASON")).Resolve());
+        }
+        if (more > 0) RadioLog.Add(RadioLogKind.World, "PhobosIndustry_DealsBrokenMore".Translate(more.Named("COUNT")).Resolve());
+        if (lines > 0 && Seen.Wants("radio.industry-broken", null)) Seen.Note("radio.industry-broken", null, delivered.broken[0].Reason.ToString());
+    }
+
+    public static string ReasonText(DealBreak reason) => reason switch
+    {
+        DealBreak.War => "PhobosIndustry_BreakWar".Translate().Resolve(),
+        DealBreak.Embargo => "PhobosIndustry_BreakEmbargo".Translate().Resolve(),
+        DealBreak.Fallen => "PhobosIndustry_BreakFallen".Translate().Resolve(),
+        DealBreak.Occupied => "PhobosIndustry_BreakOccupied".Translate().Resolve(),
+        _ => "PhobosIndustry_BreakFailed".Translate().Resolve(),
+    };
+
+    /// <summary>A family's label, by its Def's name.</summary>
+    public static string FamilyLabel(string family) => DefDatabase<PhobosGoodsFamilyDef>.GetNamedSilentFail(family)?.label ?? family;
+
+    /// <summary>
+    /// What the colony heard (IN47, as EC6): a town's figures from this pass are kept for the page when the colony has heard of the town this quadrum or
+    /// since (or every town by the economy's setting); a town not heard keeps the figures of the last pass it was, so a far town's figures are old.
+    /// </summary>
+    static void Listen(GameComponent_PhobosIndustry store, GameComponent_PhobosEconomy economy)
+    {
+        IndustryWorld world = store.world;
+        var buys = new Dictionary<string, int>();
+        var sells = new Dictionary<string, int>();
+        foreach (IndustryDeal deal in world.Deals.Deals)
+        {
+            buys[deal.buyer] = (buys.TryGetValue(deal.buyer, out int b) ? b : 0) + 1;
+            sells[deal.seller] = (sells.TryGetValue(deal.seller, out int s) ? s : 0) + 1;
+        }
+        foreach (string gone in heard.Keys.Where(key => !towns.ContainsKey(key)).ToList()) heard.Remove(gone);
+        foreach (KeyValuePair<string, IndustryTownSums> each in world.Sums)
+        {
+            if (!towns.TryGetValue(each.Key, out Settlement? town) || LivingEconomy.Of(town) is not { } place) continue;
+            if (!RadioMod.Settings.economyAllKnown && place.heardTo < store.passFor) continue;
+            heard[each.Key] = new IndustryHeard(store.passFor, each.Value, buys.TryGetValue(each.Key, out int b) ? b : 0, sells.TryGetValue(each.Key, out int s) ? s : 0);
+        }
+        Version++;
+    }
+}
+
+/// <summary>A town's goods as the colony last heard of them (IN47): the quadrum, its sums, and how many deals it buys and sells by.</summary>
+public sealed record IndustryHeard(int Quadrum, IndustryTownSums Sums, int Buys, int Sells);

@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.772.0] - 2026-12-18 - Draft
+
+The fourth piece of world industry's "watch only" slice (docs/development/world-industry.md, IN10 to IN17, IN25 to IN27, IN47): the
+game-free sums D'thorga Signals and Society 0.518.0 runs each quadrum. Every figure is the agent's, for the owner to revise. No setting
+is new or changed.
+
+### For modders
+
+- **For modders: a goods family names the ground that feeds it**: PhobosGoodsFamilyDef's new groundYields list names the ground sheet's
+  yields that feed it (fields and fertile soil for crops, ore for metals, oil for fuels, and so on), and GoodsTownRule.GroundFactors
+  turns a tile's sheet into how much more or less of each family its town makes.
+- For modders: GoodsFamilies.WorthPerKg gives each family's middle worth a kilogram, from the goods sorted into it
+  (GoodsInputRule.FamilyWorths).
+- For modders: the game-free IndustryWorld sums a quadrum for every town (made, needed, met, against its usual), rebuilds partners,
+  settles deals and delivers them, with GoodsTownRule.PriceShare for each family's price share. IndustryDealLines and GoodsUsual's
+  lines write the deals book and the usual shares into a save, and IndustryDeals.Restore reads them back.
+- For modders: a treaty bind named embargo (TreatyBinds.Embargo) is read by world industry, and GameComponent_PhobosWars.BindsEitherWay
+  says whether either of two factions is bound by one. No treaty kind binds an embargo yet.
+
+### Save compatibility
+
+- Nothing new is saved by the Framework; safe to add to and remove from a running save.
+
 ## [0.771.0] - 2026-12-18 - Draft
 
 The tank farm's TF9 (docs/development/tank-farm.md), from the owner's four answers of 17 Dec 2026 (cards tf9-asphalt-user, tf9-line-holds,

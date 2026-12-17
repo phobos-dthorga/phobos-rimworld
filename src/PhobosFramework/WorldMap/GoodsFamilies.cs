@@ -24,6 +24,10 @@ public static class GoodsFamilies
     static readonly Dictionary<ThingDef, GoodsSortReason> reasonOf = new();
     static Dictionary<string, GoodsInputRow> table = new(StringComparer.Ordinal);
     static List<GoodsFamilyFigures> figures = new();
+    static Dictionary<string, double> worths = new(StringComparer.Ordinal);
+
+    /// <summary>Each family's usual worth in silver a kilogram, by its Def's name (Framework 0.772.0): the middle of its goods' (<see cref="GoodsInputRule.FamilyWorths"/>).</summary>
+    public static IReadOnlyDictionary<string, double> WorthPerKg => worths;
 
     /// <summary>How many goods were sorted, how many were left over, and how long the work took at start-up, in milliseconds.</summary>
     public static int Sorted { get; private set; }
@@ -57,6 +61,7 @@ public static class GoodsFamilies
             familyOf.Clear();
             reasonOf.Clear();
             table = new Dictionary<string, GoodsInputRow>(StringComparer.Ordinal);
+            worths = new Dictionary<string, double>(StringComparer.Ordinal);
             Logger.Error("The goods families could not be sorted. Nothing reads them yet, so the game plays on as before.", e);
         }
         Milliseconds = watch.ElapsedMilliseconds;
@@ -114,6 +119,7 @@ public static class GoodsFamilies
             else LeftOver++;
         }
         table = GoodsInputRule.Build(Recipes(recipes, goods), Look);
+        worths = GoodsInputRule.FamilyWorths(familyOf.Select(pair => (pair.Value.defName, (double)Worth(pair.Key), (double)pair.Key.BaseMass)));
     }
 
     static bool IsGood(ThingDef def) => GoodsSort.IsGood(def.tradeability != Tradeability.None, def.category == ThingCategory.Item, def.Minifiable,

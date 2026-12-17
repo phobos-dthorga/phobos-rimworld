@@ -15,5 +15,13 @@
     <Compile Include="../../src/PhobosFramework/Rules/EconomyRule.cs" Link="Rules/EconomyRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/PeopleLeavingRule.cs" Link="Rules/PeopleLeavingRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/InsuranceRule.cs" Link="Rules/InsuranceRule.cs" />
+    <!-- World industry, watch only (Framework 0.772.0): the goods families' town sums and the deals, run after each quadrum's turn as the game runs them. -->
+    <Compile Include="../../src/PhobosFramework/Rules/CargoRule.cs" Link="Rules/CargoRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/GoodsFamilyRule.cs" Link="Rules/GoodsFamilyRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/GoodsInputRule.cs" Link="Rules/GoodsInputRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/GoodsTownRule.cs" Link="Rules/GoodsTownRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/CarriageRule.cs" Link="Rules/CarriageRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/IndustryDealRule.cs" Link="Rules/IndustryDealRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/IndustryWorldRule.cs" Link="Rules/IndustryWorldRule.cs" />
   </ItemGroup>
 </Project>

@@ -62,6 +62,8 @@ public sealed class GoodsFamilyFigures
     public int LeastPlace;
     /// <summary>The least tech level that makes or wants it in full, as RimWorld's TechLevel numbers it (Neolithic 2, Medieval 3, Industrial 4).</summary>
     public int LeastTech;
+    /// <summary>The ground sheet's yields that feed it, by name (Framework 0.772.0); none, and the ground does not matter (<see cref="GoodsTownRule.GroundFactors"/>).</summary>
+    public List<string> GroundYields = new();
 }
 
 /// <summary>What the sort knows of one good: read from the game by the framework, or from the patched Defs by the report (tools/GoodsReport).</summary>

@@ -148,6 +148,21 @@ public static class GoodsInputRule
         if (!double.IsNaN(value) && !double.IsInfinity(value)) list.Add(value);
     }
 
+    /// <summary>
+    /// Each family's usual worth in silver a kilogram (Framework 0.772.0): the middle of its goods' worth over their mass, so one dear oddment does not
+    /// set a family's price. A good with no worth or no mass is passed over; a family with none left has no figure, and cannot be carried in a deal.
+    /// </summary>
+    public static Dictionary<string, double> FamilyWorths(IEnumerable<(string Family, double Worth, double Mass)> goods)
+    {
+        var lists = new Dictionary<string, List<double>>(StringComparer.Ordinal);
+        foreach (var (family, worth, mass) in goods)
+            if (!string.IsNullOrEmpty(family) && worth > 0.0 && mass > 0.0) Add(lists, family, worth / mass);
+        var worths = new Dictionary<string, double>(StringComparer.Ordinal);
+        foreach (var pair in lists)
+            if (pair.Value.Count > 0) worths[pair.Key] = Middle(pair.Value);
+        return worths;
+    }
+
     /// <summary>The middle value (the mean of the two middle ones for an even count), or 0 for none.</summary>
     public static double Middle(IReadOnlyCollection<double> values)
     {

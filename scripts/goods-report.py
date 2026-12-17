@@ -82,6 +82,7 @@ def read_families(path=FAMILIES_FILE, extra=()):
             'needShare': float(e.findtext('needShare') or 0),
             'leastPlace': TOWN_SIZES.index((e.findtext('leastPlace') or 'Village').strip()),
             'leastTech': TECH_LEVELS.index((e.findtext('leastTech') or 'Undefined').strip()),
+            'groundYields': items('groundYields'),
         })
     return families
 

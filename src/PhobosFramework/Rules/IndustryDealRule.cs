@@ -197,6 +197,18 @@ public sealed class IndustryDeals
 
     public IReadOnlyList<IndustryDeal> Deals => deals;
 
+    /// <summary>The shortages passed on and not yet due (Framework 0.772.0), for a game to save beside the deals.</summary>
+    public IReadOnlyList<IndustryShortfall> Pending => pending;
+
+    /// <summary>The book back from a save (Framework 0.772.0): what was in it is replaced, deals and shortages as given.</summary>
+    public void Restore(IEnumerable<IndustryDeal> book, IEnumerable<IndustryShortfall> due)
+    {
+        deals.Clear();
+        deals.AddRange(book);
+        pending.Clear();
+        pending.AddRange(due);
+    }
+
     /// <summary>
     /// A quadrum's settling (IN16). Deals whose year is out end first. Then, family by family in key order, every buyer's remaining lack is offered
     /// to its partners' remaining spare where carriage lets the good go that far (IN20), and the offers settle cheapest landed price first, a tie by

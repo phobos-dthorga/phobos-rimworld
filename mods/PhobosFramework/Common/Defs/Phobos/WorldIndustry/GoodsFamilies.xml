@@ -25,6 +25,8 @@
     <makeShare>0.16</makeShare>
     <needShare>0.16</needShare>
     <leastPlace>Village</leastPlace>
+    <!-- The ground sheet's yields that feed it (Framework 0.772.0) [A]. -->
+    <groundYields><li>Fields</li><li>Fertile soil</li><li>Irrigation</li><li>Well water</li></groundYields>
   </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
 
   <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
@@ -124,6 +126,8 @@
     <makeShare>0.04</makeShare>
     <needShare>0.03</needShare>
     <leastPlace>Village</leastPlace>
+    <!-- The ground sheet's yields that feed it (Framework 0.772.0) [A]. -->
+    <groundYields><li>Stone</li><li>Obsidian</li></groundYields>
   </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
 
   <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
@@ -143,6 +147,8 @@
     <makeShare>0.05</makeShare>
     <needShare>0.04</needShare>
     <leastPlace>Village</leastPlace>
+    <!-- The ground sheet's yields that feed it (Framework 0.772.0) [A]. -->
+    <groundYields><li>Ore</li></groundYields>
   </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
 
   <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
@@ -190,6 +196,8 @@
     <needShare>0.05</needShare>
     <leastPlace>Town</leastPlace>
     <leastTech>Medieval</leastTech>
+    <!-- The ground sheet's yields that feed it (Framework 0.772.0) [A]. -->
+    <groundYields><li>Oil</li></groundYields>
   </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
 
   <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
@@ -215,6 +223,8 @@
     <needShare>0.02</needShare>
     <leastPlace>Town</leastPlace>
     <leastTech>Medieval</leastTech>
+    <!-- The ground sheet's yields that feed it (Framework 0.772.0) [A]. -->
+    <groundYields><li>Lime</li><li>Salt</li><li>Sulphur</li></groundYields>
   </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
 
   <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
@@ -434,6 +444,8 @@
     <makeShare>0.05</makeShare>
     <needShare>0.03</needShare>
     <leastPlace>Village</leastPlace>
+    <!-- The ground sheet's yields that feed it (Framework 0.772.0) [A]. -->
+    <groundYields><li>Salvage</li></groundYields>
   </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
 
 </Defs>

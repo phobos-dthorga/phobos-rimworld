@@ -22,6 +22,7 @@ sampled at, and the check below.
 sums for the same days are set against them, and the result is a line of every report, so a change in the game's weather rules or
 in ours shows at once.
 """
+import importlib.util
 import io
 import json
 from pathlib import Path
@@ -175,7 +176,87 @@ def inputs(save=None):
     climate = _save(['climate', '--hour', 'own', '--days', str(CHECK_DAYS), '--daily'], save)
     lines = [row[0] for row in _rows(_save(['sql', ECONOMY_LINES, '--top', '100000'], save))]
     route_rows = _rows(_save(['sql', ROUTE_VALUES, '--top', '100000'], save))
-    return build_inputs(climate, lines, route_rows, climate['data'].get('save', save or ''))
+    found = build_inputs(climate, lines, route_rows, climate['data'].get('save', save or ''))
+    industry, notes = industry_inputs(save, [int(place['key'][1:]) for place in found['places']])
+    found['notes'] += notes
+    if industry:
+        found['industry'] = industry
+    return found
+
+
+def _script(name, module):
+    """Another of this folder's scripts, as a module: its readers are used, never written twice."""
+    spec = importlib.util.spec_from_file_location(module, Path(__file__).resolve().parent / name)
+    loaded = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(loaded)
+    return loaded
+
+
+def industry_families(goods, worth):
+    """The families as the rules know them, with each one's worth a kilogram as the goods report works it out."""
+    return {'families': [{key: family[key] for key in ('key', 'makeShare', 'needShare', 'leastPlace', 'leastTech', 'groundYields')}
+                         for family in goods.read_families()],
+            'worthPerKg': worth}
+
+
+def industry_inputs(save, ids):
+    """World industry's part of the history (Framework 0.772.0; docs/development/world-industry.md, watch only): the goods families, each family's
+    worth a kilogram from the patched Defs (goods-report.py's own reading, through tools/GoodsReport), and each town's place on the planet in tiles,
+    its owner and its owner's tech level, so the runner can run the same pass the game runs after each quadrum. Answers (industry or None, notes)."""
+    notes = ['**World industry** runs after each quadrum as in the game, watch only. **Not in it**: the ground (every town\'s counts as neutral, '
+             'as no ground sheet is worked out here), relations (every faction at peace, so no deal breaks for war), and town sizes (each counts '
+             'as a town).']
+    goods = _script('goods-report.py', 'goods_report')
+    war = _script('war-replay.py', 'war_replay')
+    from phobos_modkit.games.rimworld import paths
+    dump = Path(paths.patched_defs_path(settings_file=deploy.SETTINGS_FILE))
+    worth = {}
+    if dump.is_file():
+        jf = goods._patched_defs()
+        defs = jf.Defs(dump)
+        extra = [defs.merged(goods.FAMILY_TAG, n) for n in defs.by_type.get(goods.FAMILY_TAG, {})]
+        worth = goods.run_tool(goods.World(defs, jf, goods.read_families(extra=extra)).input()).get('worthPerKg', {})
+    else:
+        notes.append('No patched-Defs file, so no family has a worth a kilogram and no deal is settled; the towns\' goods are still summed.')
+    try:
+        towns = industry_towns(war, save, set(ids))
+    except war.ReplayInputsError as missing:
+        notes.append(f'World industry is left out: {missing}')
+        return None, notes
+    return {**industry_families(goods, worth), 'towns': towns}, notes
+
+
+def industry_towns(war, save, ids):
+    """{key: {centre, faction, place, tech}} for the towns the replay counts: the centre in tiles, as the game's GetTileCenter over its average tile
+    size, from the save's planet grid (war-replay.py's reading)."""
+    from phobos_modkit import cache
+    from phobos_modkit.games.rimworld import planet
+    layers = war._sql("SELECT element, data FROM planet_grid WHERE element IN ('tileElevation', 'tileElevationDeflate') ORDER BY id", save)
+    elevation = next((planet.decode(data, element.endswith('Deflate'), 'H') for element, data in layers), None)
+    if elevation is None:
+        raise war.ReplayInputsError("this save holds no elevation layer for its planet's surface, so its towns cannot be placed.")
+    subdivisions = planet.subdivisions_for(len(elevation))
+    if subdivisions is None:
+        raise war.ReplayInputsError(f'this world has {len(elevation):,} surface tiles, which is not a whole planet.')
+    shape = planet.load_shape(cache.folder(planet.CACHE_FOLDER, settings_file=deploy.SETTINGS_FILE), subdivisions)
+    size = shape.tile_size()
+    source, connections, _ = war._def_source()
+    try:
+        tech = {f'Faction_{int(war._number(load_id))}': war.faction_figures(source, def_name)['tech']
+                for load_id, def_name in war._sql('SELECT load_id, def FROM faction', save)}
+    finally:
+        for connection in connections:
+            connection.close()
+    towns = {}
+    for object_id, ref, tile in war._sql("SELECT object_id, faction, tile FROM world_object_view WHERE class = 'Settlement' "
+                                         "AND faction LIKE 'Faction_%' ORDER BY object_id", save):
+        number, _, on_layer = str(tile or '').partition(',')
+        town = int(war._number(object_id))
+        if town not in ids or not number.isdigit() or (on_layer or '0') != '0':
+            continue
+        towns[f't{town}'] = {'centre': [round(v / size, 5) for v in shape.centre(int(number))], 'faction': ref, 'place': 1,
+                             'tech': tech.get(ref, 4)}
+    return towns
 
 
 # The owner's own figures (WI3, 10 Dec 2026): a patch of the rules Def's economy block, laid over the installed Radio by deploy.py from

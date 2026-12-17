@@ -1,0 +1,138 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Text.Json.Nodes;
+using Phobos.Framework.Rules;
+
+namespace Phobos.Tools.EconomyReplay;
+
+/// <summary>
+/// World industry's watch-only pass in the replay (Framework 0.772.0; docs/development/world-industry.md, "Replayed before it ships"): after each quadrum's
+/// turn, the same <see cref="IndustryWorld"/> the game runs (Signals and Society's <c>WorldIndustry</c>), over the towns' outputs and people as the replay
+/// made them. What the history cannot hold is said in its notes: the ground (every town's counts as neutral), relations (all at peace), and town sizes.
+/// <para>Its figures are the town sums' (<see cref="GoodsTownFigures"/>), the deals' (<see cref="IndustryDealFigures"/>) and carriage's, set by name with
+/// <see cref="Prefix"/> before it (<c>--set industry.partnerTiles=40</c>), so none can be taken for a living-economy figure.</para>
+/// </summary>
+sealed class IndustryReplay
+{
+    public const string Prefix = "industry.";
+
+    readonly GoodsTownFigures town = new();
+    readonly IndustryDealFigures deals = new();
+    readonly IndustryWorld world = new();
+    readonly List<GoodsFamilyFigures> families = new();
+    readonly Dictionary<string, double> worth = new(StringComparer.Ordinal);
+    readonly Dictionary<string, (string Faction, double X, double Y, double Z, int Place, int Tech)> places = new(StringComparer.Ordinal);
+    double[] neutral = Array.Empty<double>();
+
+    /// <summary>What each period's pass did, for the answer.</summary>
+    public readonly List<int> Deals = new(), Made = new(), Expired = new(), PassedOn = new(), Unpriced = new(), Partners = new();
+    public readonly Dictionary<string, List<int>> Broken = Enum.GetNames<DealBreak>().ToDictionary(static name => name, static _ => new List<int>());
+
+    /// <summary>Each figure by its name as set: the object holding it, and its field.</summary>
+    IEnumerable<(string Name, object Owner, FieldInfo Field)> Fields() =>
+        Of(town).Concat(Of(deals)).Concat(Of(deals.carriage));
+
+    static IEnumerable<(string, object, FieldInfo)> Of(object owner) => owner.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance)
+        .Where(static f => f.FieldType == typeof(double) || f.FieldType == typeof(int)).OrderBy(static f => f.MetadataToken)
+        .Select(f => (Prefix + char.ToLowerInvariant(f.Name[0]) + f.Name.Substring(1), owner, f));
+
+    public List<KeyValuePair<string, double>> Figures() =>
+        Fields().Where(static f => f.Field.Name != nameof(IndustryDealFigures.seed))
+            .Select(f => KeyValuePair.Create(f.Name, Convert.ToDouble(f.Field.GetValue(f.Owner)))).ToList();
+
+    /// <summary>Sets a figure by its name; false for a name it does not have.</summary>
+    public bool Set(string name, double value)
+    {
+        foreach (var (each, owner, field) in Fields())
+        {
+            if (each != name) continue;
+            field.SetValue(owner, field.FieldType == typeof(int) ? (int)Math.Round(value) : (object)value);
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>The history's industry: its families, each family's worth a kilogram, and each town's place, faction, size and tech; none, no pass.</summary>
+    public bool Read(JsonObject inputs)
+    {
+        if (inputs["industry"] is not JsonObject given) return false;
+        foreach (JsonNode? node in given["families"]?.AsArray() ?? new JsonArray())
+        {
+            if (node is not JsonObject f) continue;
+            families.Add(new GoodsFamilyFigures
+            {
+                Key = (string?)f["key"] ?? "", MakeShare = (double?)f["makeShare"] ?? 0, NeedShare = (double?)f["needShare"] ?? 0,
+                LeastPlace = (int?)f["leastPlace"] ?? 0, LeastTech = (int?)f["leastTech"] ?? 0,
+                GroundYields = f["groundYields"]?.AsArray().Select(static y => (string?)y ?? "").Where(static y => y.Length > 0).ToList() ?? new List<string>(),
+            });
+        }
+        foreach (var pair in given["worthPerKg"]?.AsObject() ?? new JsonObject())
+            if (pair.Value != null) worth[pair.Key] = pair.Value.GetValue<double>();
+        foreach (var pair in given["towns"]?.AsObject() ?? new JsonObject())
+        {
+            if (pair.Value is not JsonObject t || t["centre"] is not JsonArray c || c.Count < 3) continue;
+            places[pair.Key] = ((string?)t["faction"] ?? "", c[0]!.GetValue<double>(), c[1]!.GetValue<double>(), c[2]!.GetValue<double>(),
+                (int?)t["place"] ?? 1, (int?)t["tech"] ?? 4);
+        }
+        // The replay has no ground sheets: every family's ground factor is 1, as for a family no ground feeds. Learning goes on as in the game.
+        neutral = Enumerable.Repeat(1.0, families.Count).ToArray();
+        return families.Count > 0;
+    }
+
+    /// <summary>
+    /// One quadrum's pass, all four steps at once (the game spreads them over four hours): the towns measured this quadrum, by key, with their output and
+    /// people. Answers each town's series figures: its share met weighed by need, its largest fall from the usual, and the deals it buys and sells by.
+    /// </summary>
+    public Dictionary<string, (double Met, double Fall, int Buys, int Sells)> Turn(int period, IEnumerable<(string Key, double Output, int People)> measured,
+        EconomyFigures economy)
+    {
+        var facts = new List<IndustryTownFacts>();
+        foreach (var (key, output, people) in measured)
+        {
+            if (!places.TryGetValue(key, out var at)) continue;
+            facts.Add(new IndustryTownFacts
+            {
+                Key = key, Faction = at.Faction, X = at.X, Y = at.Y, Z = at.Z, Output = output, People = people, Place = at.Place, Tech = at.Tech, Ground = neutral,
+            });
+        }
+        world.SumTowns(facts, families, worth, period, town);
+        world.UpdatePartners(static (a, b) => false, null, 0, deals);
+        IndustrySettled settled = world.Settle(worth, period, deals);
+        IndustryDelivered delivered = world.Deliver(static (a, b) => false, null, period, economy, deals);
+        Partners.Add(facts.Count == 0 ? 0 : (int)Math.Round(facts.Average(f => world.Partners.Of(f.Key).Count)));
+        Deals.Add(world.Deals.Deals.Count);
+        Made.Add(settled.made.Count);
+        Expired.Add(settled.expired.Count);
+        PassedOn.Add(delivered.passedOn.Count);
+        Unpriced.Add(settled.unpriced.Count);
+        foreach (var each in Broken) each.Value.Add(delivered.broken.Count(b => b.Reason.ToString() == each.Key));
+
+        var buys = world.Deals.Deals.GroupBy(static d => d.buyer).ToDictionary(static g => g.Key, static g => g.Count());
+        var sells = world.Deals.Deals.GroupBy(static d => d.seller).ToDictionary(static g => g.Key, static g => g.Count());
+        var answer = new Dictionary<string, (double, double, int, int)>(StringComparer.Ordinal);
+        foreach (var pair in world.Sums)
+        {
+            IndustryTownSums s = pair.Value;
+            double need = s.Needs.Sum();
+            double met = need <= 0 ? 1.0 : s.Needs.Select((n, i) => n * s.Met[i]).Sum() / need;
+            double fall = s.Change.Length == 0 ? 0.0 : Math.Max(0.0, -s.Change.Min());
+            answer[pair.Key] = (met, fall, buys.TryGetValue(pair.Key, out int b) ? b : 0, sells.TryGetValue(pair.Key, out int c) ? c : 0);
+        }
+        return answer;
+    }
+
+    static JsonArray Counts(List<int> values) => new(values.Select(static v => (JsonNode)v).ToArray());
+
+    /// <summary>The pass over the whole history, for the answer's "industry" block.</summary>
+    public JsonObject Summary() => new()
+    {
+        ["families"] = families.Count,
+        ["priced"] = families.Count(f => worth.ContainsKey(f.Key)),
+        ["towns"] = places.Count,
+        ["partners"] = Counts(Partners), ["deals"] = Counts(Deals), ["made"] = Counts(Made), ["expired"] = Counts(Expired),
+        ["passedOn"] = Counts(PassedOn), ["unpriced"] = Counts(Unpriced),
+        ["broken"] = new JsonObject(Broken.Select(pair => KeyValuePair.Create(pair.Key, (JsonNode?)Counts(pair.Value)))),
+    };
+}

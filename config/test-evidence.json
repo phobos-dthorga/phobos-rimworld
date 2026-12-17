@@ -785,6 +785,11 @@
       "tank": [{"key": "framework.heated-room", "variant": "store", "detail": "PhobosChemistry_AsphaltTank", "expect": {"watts": "> 0"}}],
       "line": [{"key": "framework.heated-room", "variant": "line", "detail": "PhobosChemistry_HeatedPipe*", "expect": {"watts": "> 0"}}]
     }},
+    "2705": {"parts": {
+      "pass": [{"key": "radio.industry-quadrum", "expect": {"towns": "> 0"}}],
+      "page": [{"key": "radio.industry-page", "expect": {"towns": "> 0"}}]
+    }},
+    "2706": [{"key": "radio.industry-broken"}],
     "2682": {"parts": {
       "sets solid": [{"key": "framework.heated-line", "variant": "set", "detail": "PhobosChemistry_HeatedPipe*"}],
       "runs again": [{"key": "framework.heated-line", "variant": "runs", "detail": "PhobosChemistry_HeatedPipe*"}]

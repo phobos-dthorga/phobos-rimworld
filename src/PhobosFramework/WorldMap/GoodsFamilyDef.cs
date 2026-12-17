@@ -48,6 +48,11 @@ public class PhobosGoodsFamilyDef : Def
     public TownSize leastPlace = TownSize.Village;
     /// <summary>The least tech level that makes or wants it in full.</summary>
     public TechLevel leastTech = TechLevel.Undefined;
+    /// <summary>
+    /// The ground sheet's yields that feed this family (world industry IN25 to IN27, Framework 0.772.0), by the names a sheet gives ("Ore", "Stone",
+    /// "Fields", "Lime"): a town on ground that gives one makes more of it, on ground that gives none less. Empty: the ground does not matter.
+    /// </summary>
+    public List<string> groundYields = new();
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -74,6 +79,7 @@ public class PhobosGoodsFamilyDef : Def
         NeedShare = needShare,
         LeastPlace = (int)leastPlace,
         LeastTech = (int)leastTech,
+        GroundYields = groundYields.ToList(),
     };
 }
 

@@ -18,6 +18,11 @@ public static class TreatyBinds
     public const string Passage = "passage";
     public const string Defence = "defence";
     public const string Alliance = "alliance";
+    /// <summary>
+    /// Forbids trade between the pair (Framework 0.772.0; world industry IN21): their towns' deals break, told once. No kind of ours binds it yet, so it is
+    /// read and never found until a Def adds a kind that does.
+    /// </summary>
+    public const string Embargo = "embargo";
 }
 
 /// <summary>
@@ -206,6 +211,23 @@ public sealed partial class GameComponent_PhobosWars
 
     /// <summary>Whether a treaty in force binds the pair of two factions, either of which may be the colony.</summary>
     public bool Binds(Faction x, Faction y, string bind) => x.IsPlayer ? Binds(y, bind) : y.IsPlayer && Binds(x, bind);
+
+    /// <summary>
+    /// Whether a treaty in force between two factions binds this (Framework 0.772.0), the colony's own and, unlike <see cref="Binds(Faction, Faction, string)"/>,
+    /// those between two other factions (<see cref="PhobosTreaty.by"/>) too.
+    /// </summary>
+    public bool BindsEitherWay(Faction x, Faction y, string bind)
+    {
+        for (int i = 0; i < pacts.Count; i++)
+        {
+            PhobosTreaty pact = pacts[i];
+            if (!pact.InForce || pact.kind?.Binds(bind) != true) continue;
+            bool xIn = pact.with == x || (pact.by == null ? x.IsPlayer : pact.by == x);
+            bool yIn = pact.with == y || (pact.by == null ? y.IsPlayer : pact.by == y);
+            if (xIn && yIn && x != y) return true;
+        }
+        return false;
+    }
 
     /// <summary>A treaty signed now between the colony and a faction.</summary>
     public PhobosTreaty Sign(PhobosTreatyKindDef kind, Faction with, int years, int now, int ticksPerYear)

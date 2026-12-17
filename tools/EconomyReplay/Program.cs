@@ -30,6 +30,8 @@ public static class Program
         public readonly EconomyPlace Place = new();
         public readonly List<double> Values = new(), Trends = new(), Hardship = new(), People = new(), Cover = new();
         public readonly List<int> States = new(), Causes = new();
+        // World industry's figures a period (goodsMet, goodsFall, dealsBought, dealsSold), NaN where the town was not measured.
+        public readonly Dictionary<string, List<double>> Industry = new();
     }
 
     sealed class Sum
@@ -54,8 +56,11 @@ public static class Program
         }
         var figures = new EconomyFigures();
         var defaults = Figures(figures);
+        var industry = new IndustryReplay();
+        defaults.AddRange(industry.Figures());
         foreach (KeyValuePair<string, JsonNode?> set in root?["figures"]?.AsObject() ?? new JsonObject())
         {
+            if (set.Key.StartsWith(IndustryReplay.Prefix, StringComparison.Ordinal) && set.Value != null && industry.Set(set.Key, set.Value.GetValue<double>())) continue;
             if (typeof(EconomyFigures).GetField(set.Key) is not { } field || set.Value == null)
             {
                 Console.Error.WriteLine("No figure is named " + set.Key + ". The figures: " + string.Join(", ", defaults.Select(static pair => pair.Key)) + ".");
@@ -82,6 +87,7 @@ public static class Program
             towns.Add(town);
         }
         var byKey = towns.ToDictionary(static town => town.Key);
+        bool industryOn = industry.Read(inputs);
         var groups = new Dictionary<string, Sum>();
         var world = new Sum { Key = "w", Name = "" };
         var arrivals = Events(inputs["arrivals"], periods);
@@ -164,6 +170,7 @@ public static class Program
             foreach (KeyValuePair<int, double> each in spill) towns[each.Key].Place.now.spill += each.Value;
             Insure(towns, groups, period, figures, insurance);
             Move(towns, period, figures);
+            if (industryOn) Industry(industry, towns, period, figures);
             foreach (KeyValuePair<string, double> each in sums)
             {
                 if (!groups.TryGetValue(each.Key, out Sum? group)) groups[each.Key] = group = new Sum { Key = each.Key, Name = each.Key };
@@ -185,12 +192,12 @@ public static class Program
         {
             ["states"] = new JsonArray(Enum.GetNames<EconomyVerdict>().Select(static name => (JsonNode)name).ToArray()),
             ["causes"] = new JsonArray(Enum.GetNames<EconomyCause>().Select(static name => (JsonNode)name).ToArray()),
-            ["figures"] = Object(Figures(figures)),
+            ["figures"] = Object(Figures(figures).Concat(industry.Figures()).ToList()),
             ["defaults"] = Object(defaults),
             ["places"] = new JsonArray(towns.Select(static town => (JsonNode)new JsonObject
             {
                 ["key"] = town.Key, ["values"] = Numbers(town.Values), ["trends"] = Numbers(town.Trends), ["states"] = Whole(town.States),
-                ["causes"] = Whole(town.Causes), ["series"] = new JsonObject { ["hardship"] = Numbers(town.Hardship), ["people"] = Numbers(town.People), ["cover"] = Numbers(town.Cover) },
+                ["causes"] = Whole(town.Causes), ["series"] = Series(town),
                 ["insurance"] = new JsonObject { ["insured"] = town.Place.insured, ["paidIn"] = Math.Round(town.Place.paidIn, 1), ["paidOut"] = Math.Round(town.Place.paidOut, 1) },
             }).ToArray()),
             ["groups"] = new JsonArray(groups.Values.OrderBy(static group => group.Key, StringComparer.Ordinal).Select(static group => (JsonNode)new JsonObject
@@ -199,6 +206,7 @@ public static class Program
             }).ToArray()),
             ["whole"] = new JsonObject { ["values"] = Numbers(world.Values), ["trends"] = Numbers(world.Trends), ["states"] = Whole(world.States) },
             // Crop insurance (CI1 to CI5): every pool's quadrum summed, so a sweep can be held to "no value from nothing".
+            ["industry"] = industryOn ? industry.Summary() : null,
             ["insurance"] = new JsonObject
             {
                 ["premiums"] = Numbers(insurance.Select(static turn => turn.Premiums).ToList()), ["claims"] = Numbers(insurance.Select(static turn => turn.Claims).ToList()),
@@ -217,6 +225,37 @@ public static class Program
     /// <summary>
     /// People leaving hard times and coming back (LivingEconomy.PeopleMove), through the rule's own Leave, Return and Rebase. The history keeps no town's place,
     /// so a town's leavers go to every town of its faction in better times alike, not the nearest three by nearness, and none to the colony.
+    /// <summary>World industry's watch-only pass after the quadrum's turn (Framework 0.772.0), for every town measured this quadrum; its figures go in
+    /// each town's series. It moves no output, verdict or trade here, as in the game.</summary>
+    static void Industry(IndustryReplay industry, List<Town> towns, int period, EconomyFigures f)
+    {
+        var measured = towns.Where(town => town.Values.Count > period && !double.IsNaN(town.Values[period]))
+            .Select(town => (town.Key, town.Place.Output, PeopleLeavingRule.People(town.Place, (int)At(town, "people", period, f.peopleUnknown)))).ToList();
+        var answer = industry.Turn(period, measured, f);
+        foreach (Town town in towns)
+        {
+            bool has = answer.TryGetValue(town.Key, out var each);
+            Add(town, "goodsMet", has ? each.Met : double.NaN);
+            Add(town, "goodsFall", has ? each.Fall : double.NaN);
+            Add(town, "dealsBought", has ? each.Buys : double.NaN);
+            Add(town, "dealsSold", has ? each.Sells : double.NaN);
+        }
+    }
+
+    static void Add(Town town, string name, double value)
+    {
+        if (!town.Industry.TryGetValue(name, out List<double>? list)) town.Industry[name] = list = new List<double>();
+        list.Add(value);
+    }
+
+    /// <summary>A town's series: the economy's, and world industry's where it ran.</summary>
+    static JsonObject Series(Town town)
+    {
+        var series = new JsonObject { ["hardship"] = Numbers(town.Hardship), ["people"] = Numbers(town.People), ["cover"] = Numbers(town.Cover) };
+        foreach (var pair in town.Industry) series[pair.Key] = Numbers(pair.Value);
+        return series;
+    }
+
     /// </summary>
     static void Move(List<Town> towns, int period, EconomyFigures f)
     {

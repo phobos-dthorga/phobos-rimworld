@@ -1,6 +1,6 @@
 # World industry: halls, mines and towns that act for themselves (17 Dec 2026)
 
-**Status (17 Dec 2026):** the first [slice](#slices-proposed-a), "watch only", is being built in four pieces, each on the owner's go as they
+**Status (18 Dec 2026):** the first [slice](#slices-proposed-a), "watch only", is built, in four pieces, each on the owner's go as they
 start its session (goods families, the ground sheet, deals, then joining them up); the later slices wait for theirs. Every choice under
 [the owner's answers](#the-owners-answers-17-dec-2026) is made, the twelve cards among them; no card is open.
 **Built so far: the deals' sums** (IN16, IN17, IN20 to IN22; D'thorga Framework 0.768.0): game-free rules (`IndustryDealRule`,
@@ -14,6 +14,19 @@ nothing reads them yet. `python scripts/goods-report.py` shows the sort over the
 dug, grown, powered or salvaged there, from the base game, tile features by name, Planetsmith's climate and [SR]Realistic Ore Generation's
 ore, each layer working without the next (`GroundSheetRule`, `OreFieldRule`, `GroundSheets`). Worked out per tile when first asked; watch
 only. The development action "World industry: the ground sheet of the selected tile" logs one.
+**Built: the pieces joined up, so slice 1 is whole** (IN10 to IN17, IN25 to IN27, IN47; D'thorga Framework 0.772.0, Signals and Society
+0.518.0). On the living economy's quadrum turn, `WorldIndustry` (Signals and Society) runs four steps, one an in-game hour: each town's
+goods made and lacked from the game (`IndustryWorld.SumTowns`: position, faction, fallen, size, people, tech, ground; spare, short and a
+price share by family), the partner lists (rebuilt only when towns, factions or wars change; hostility from the game's relations and
+`FactionWars`, embargo from `TreatyBinds.Embargo`, a carriage way per pair asked only then), the settling, then the deliveries with what
+is arriving added to the buyers' lack. The ground sheet's yields map to families by each family's `groundYields`, a few towns' sheets an
+hour (one an hour with SR Realistic Ore Generation). The first quadrum only sets each town's usual (IN13). The save keeps the deals book,
+the usuals and how far the pass got. Broken deals between known towns are told once in the radio log (five lines at most, then a count).
+The Ledger's Industry page, registered through `LedgerPages.Register`, shows towns heard from since the pass (IN47). The setting **World
+industry (watch only)**, on, turns it off. **Watch only**: `tests/test_world_industry_watch_only.py` holds that nothing it runs writes a
+price, verdict, stock or trip. `python scripts/economy-replay.py` runs families and deals over a save's past through the same rules: on
+the owner's newest save, 469 towns, about 11 partners each, deals in force rising from 391 in the first quadrum to between 800 and 920,
+and a town's goods met 0.87 on the mean [measured, agent's run of 18 Dec 2026]. Every figure is the agent's [A].
 
 **Where it came from:** the owner, 17 Dec 2026: "setting up manufacturing halls (and related) as a player-oriented initiative via the
 world atlas and through NPCs doing it themselves when the economy is more in their favour", with "some kind of unified framework that

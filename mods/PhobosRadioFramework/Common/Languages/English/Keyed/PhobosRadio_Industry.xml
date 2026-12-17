@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- World industry, watch only (Signals and Society 0.518.0; docs/development/world-industry.md, slice 1, IN47). -->
+<LanguageData>
+  <PhobosRadio_SettingWorldIndustry>World industry (watch only)</PhobosRadio_SettingWorldIndustry>
+  <PhobosRadio_SettingWorldIndustryDesc>Each quadrum, works out what every town makes and lacks by kind of goods, from its people, size, level and ground, and the deals towns settle with their neighbours to cover what they lack. Shown on the Ledger's Industry page for the towns you have heard of. For now it only watches: it changes no price, no trader's stock, no trip and no town's fortunes. Needs the living economy.</PhobosRadio_SettingWorldIndustryDesc>
+
+  <PhobosIndustry_PageLabel>Industry</PhobosIndustry_PageLabel>
+  <PhobosIndustry_PageTip>What the towns you have heard of make and lack, and the deals they trade by. A far town's figures are as old as the last news of it.</PhobosIndustry_PageTip>
+  <PhobosIndustry_Off>World industry is switched off. It needs both "A living economy" and "World industry (watch only)" on, in Signals and Society's settings.</PhobosIndustry_Off>
+  <PhobosIndustry_None>Nothing is known yet. Towns' goods are first worked out on the day after a quadrum ends, and shown here for the towns you have heard of on the radio, by letter or from a trader.</PhobosIndustry_None>
+  <PhobosIndustry_RowMakes>Makes {MADE}</PhobosIndustry_RowMakes>
+  <PhobosIndustry_RowMakesLacks>Makes {MADE}; lacks {LACKS}</PhobosIndustry_RowMakesLacks>
+  <PhobosIndustry_HeardNow>Heard of this quadrum.</PhobosIndustry_HeardNow>
+  <PhobosIndustry_HeardOld>Last heard of {QUADRUMS} quadrums ago: these figures are as old.</PhobosIndustry_HeardOld>
+  <PhobosIndustry_Deals>It buys by {BUYS} deals and sells by {SELLS}.</PhobosIndustry_Deals>
+  <PhobosIndustry_ColFamily>Goods</PhobosIndustry_ColFamily>
+  <PhobosIndustry_ColMakes>Makes a quadrum</PhobosIndustry_ColMakes>
+  <PhobosIndustry_ColNeeds>Needs</PhobosIndustry_ColNeeds>
+  <PhobosIndustry_ColMet>Met</PhobosIndustry_ColMet>
+  <PhobosIndustry_ColUsual>Against its usual</PhobosIndustry_ColUsual>
+  <PhobosIndustry_UsualLearning>still learning its usual</PhobosIndustry_UsualLearning>
+  <PhobosIndustry_UsualSame>as usual</PhobosIndustry_UsualSame>
+  <PhobosIndustry_UsualBetter>{SHARE} better met than usual</PhobosIndustry_UsualBetter>
+  <PhobosIndustry_UsualWorse>{SHARE} worse met than usual</PhobosIndustry_UsualWorse>
+  <PhobosIndustry_WatchOnly>For now these figures only watch: they change no price, no trader's stock, no trip and no town's fortunes.</PhobosIndustry_WatchOnly>
+
+  <PhobosIndustry_DealBroken>{BUYER} no longer buys {GOODS} from {SELLER}: {REASON}.</PhobosIndustry_DealBroken>
+  <PhobosIndustry_DealsBrokenMore>{COUNT} more deals between towns you know of broke this quadrum.</PhobosIndustry_DealsBrokenMore>
+  <PhobosIndustry_BreakWar>their peoples are at war</PhobosIndustry_BreakWar>
+  <PhobosIndustry_BreakEmbargo>a treaty forbids their trade</PhobosIndustry_BreakEmbargo>
+  <PhobosIndustry_BreakFallen>one of the towns has fallen</PhobosIndustry_BreakFallen>
+  <PhobosIndustry_BreakOccupied>one of the towns has a new master</PhobosIndustry_BreakOccupied>
+  <PhobosIndustry_BreakFailed>the seller failed to deliver twice</PhobosIndustry_BreakFailed>
+</LanguageData>

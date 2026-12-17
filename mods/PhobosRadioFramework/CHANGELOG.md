@@ -5,6 +5,37 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.518.0] - 2026-12-18 - Draft
+
+The fourth and last piece of world industry's "watch only" slice (docs/development/world-industry.md, IN10 to IN17, IN25 to IN27, IN47).
+Every figure is the agent's, for the owner to revise. One setting is new: World industry (watch only), on by default. Needs D'thorga
+Framework 0.772.0.
+
+### Added
+
+- **The Ledger has an Industry page: what each town you have heard from makes and lacks**: each quadrum every town works out what it
+  makes and needs of twenty kinds of goods, from its size, its people and the ground around it, and how that compares with its usual.
+  The page shows the towns your radio has heard from since, with the deals each buys and sells. It only watches: no price, stock,
+  trade or caravan changes because of it.
+- Towns strike deals for what they lack with partners near enough to carry it, by sea, river, road or overland, and a deal breaks
+  when war, an embargo, a fallen town or a long shortfall ends it. A broken deal between towns you know of is told once, in the
+  radio log.
+- A setting, World industry (watch only), in Signals and Society's settings beside the living economy, turns it all off. On by
+  default.
+- The economy replay now runs the goods and the deals over a save's past too, through the same rules, and reports each town's goods
+  met and deals made.
+
+### Performance
+
+- The quadrum's work is spread over four in-game hours, one step an hour, and the ground around towns is read a few towns an hour
+  (one an hour with SR Realistic Ore Generation, whose sheet costs more). Partners and their carriage are worked out again only when
+  the list of towns, factions or wars changes.
+
+### Save compatibility
+
+- Saves the deals book, each town's usual goods and how far the quadrum's pass got. Safe to add to a running save; removing it drops
+  only what it saved.
+
 ## [0.517.0] - 2026-12-17 - Draft
 
 The owner's answer to the card tb-decoy-war: the decoy costs 15 goodwill where it comes down on a faction not at war with you, a figure

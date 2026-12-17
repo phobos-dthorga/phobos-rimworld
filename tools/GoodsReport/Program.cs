@@ -90,6 +90,9 @@ public static class Program
             recipes.Add(made);
         }
         Dictionary<string, GoodsInputRow> table = GoodsInputRule.Build(recipes, Look);
+        // Each family's usual worth a kilogram (Framework 0.772.0), as the game works it out at start-up (GoodsFamilies.WorthPerKg).
+        Dictionary<string, double> worths = GoodsInputRule.FamilyWorths(input.Goods.Where(g => sorted[g.Name].Family != null && input.Things.ContainsKey(g.Name))
+            .Select(g => (sorted[g.Name].Family!, input.Things[g.Name].Worth, input.Things[g.Name].Mass)));
 
         var output = new JsonObject
         {
@@ -101,6 +104,7 @@ public static class Program
             }).ToArray()),
             ["recipes"] = recipes.Count,
             ["choices"] = chosen,
+            ["worthPerKg"] = new JsonObject(worths.OrderBy(kv => kv.Key, StringComparer.Ordinal).Select(kv => KeyValuePair.Create(kv.Key, (JsonNode?)Math.Round(kv.Value, 3)))),
             ["table"] = new JsonArray(table.Values.OrderBy(r => r.Family, StringComparer.Ordinal).Select(r => (JsonNode)new JsonObject
             {
                 ["family"] = r.Family,
