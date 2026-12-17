@@ -59,6 +59,10 @@ public static class HeatedLineRule
         HeatedStoreRule.Step(kelvin, airKelvin, spec.kjPerKelvin * 1000, Math.Max(0, heatWatts), spec.lossWattsPerKelvin, PlantSpec.Kelvin(spec.setCelsius),
             seconds, out meanWatts);
 
+    /// <summary>The heat one cell gave the air round it over one <see cref="Step(HeatedLineSpec, double, double, double, double, out double)"/>, joules (TF9, card tf9-room-heat).</summary>
+    public static double Lost(HeatedLineSpec spec, double kelvinBefore, double kelvinAfter, double meanWatts, double seconds) =>
+        HeatedStoreRule.Lost(kelvinBefore, kelvinAfter, spec.kjPerKelvin * 1000, meanWatts, seconds);
+
     /// <summary>What one cell takes now, given at most <paramref name="heatWatts"/>: all of it while below its setting, then what holding it takes.</summary>
     public static double Takes(HeatedLineSpec spec, double kelvin, double airKelvin, double heatWatts) =>
         HeatedStoreRule.Wants(kelvin, airKelvin, Math.Max(0, heatWatts), spec.lossWattsPerKelvin, PlantSpec.Kelvin(spec.setCelsius));

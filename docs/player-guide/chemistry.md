@@ -179,6 +179,8 @@ and emptied by haulers, by its levels, and by a heated asphalt pipe laid against
 
 - **It holds about 8,000 kg of asphalt, kept at 150 °C by a heater** of about 2 kW. Once hot it draws about 1.6 kW to stay hot, a
   little more in winter.
+- **The heat it loses warms the room it stands in**, about as much as one of the game's heaters while it is held hot, and less as it
+  cools without power. Outdoors it warms nothing. Keep it out of a freezer.
 - **Asphalt runs only while it is hot.** Below 100 °C nothing can be drawn off, by its levels or by hand, until it is warm again.
 - **Without power it cools over days**: about nine days from 150 to 100 °C when full, sooner when less full or in the cold. Its inspect
   text says how long until it sets.
@@ -205,6 +207,8 @@ straps. It carries **asphalt** from the crude column's black drum into a heated 
   works, enough for about 30 lengths), and its cable draws only what that leaves; the room round the column gets that much less heat.
   So a line from a working column usually draws no power, and after a power cut it keeps warm for a while as the column cools. A tank
   gives it no spare heat.
+- **The heat a line loses warms the rooms it runs through**, under the floor too: about 45 W a length once warm, so about 36 lengths
+  warm a room as much as one of the game's heaters. Outdoors it warms nothing. Lay it round a freezer, not through it.
 - **A new line is cold.** It must warm before asphalt runs: about ten hours from 20 °C. A length added to a warm line is cold too, and
   holds up the whole line until it has warmed.
 - **Without power it sets solid**: in about eight hours from warm at 20 °C outside, sooner in the cold. It is then drawn darker, a

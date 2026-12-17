@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.771.0] - 2026-12-18 - Draft
+
+The tank farm's TF9 (docs/development/tank-farm.md), from the owner's four answers of 17 Dec 2026 (cards tf9-asphalt-user, tf9-line-holds,
+tf9-room-heat and tf9-line-rate), the first of its slices: the room heat. No setting is new or changed.
+
+### Added
+
+- **A heated tank and a heated pipe warm the room they are in**: the heat their lagging loses goes into the room, as a heater's does.
+  A heated asphalt tank held hot warms its room about as much as one of the game's heaters, and about 36 lengths of heated pipe do the
+  same, under the floor too. Outdoors nothing changes.
+
+### Save compatibility
+
+- Nothing new is saved; safe to add to and remove from a running save.
+
 ## [0.770.0] - 2026-12-18 - Draft
 
 The third piece of world industry's "watch only" slice (docs/development/world-industry.md, Part D, IN25 to IN27, IN30, IN31): the ground

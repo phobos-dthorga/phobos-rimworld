@@ -85,6 +85,13 @@ public static class HeatedStoreRule
         return setKelvin;
     }
 
+    /// <summary>
+    /// The heat a store gave the air round it over one <see cref="Step"/>, joules (Framework 0.771.0; docs/development/tank-farm.md, TF9, the owner's card
+    /// tf9-room-heat, "Lines and the tank both"): what its heater put in, less what it kept, so the sum is whole. Negative where the air was hotter and warmed it.
+    /// </summary>
+    public static double Lost(double kelvinBefore, double kelvinAfter, double joulesPerKelvin, double meanWatts, double seconds) =>
+        seconds <= 0 ? 0 : Math.Max(0, meanWatts) * seconds + Math.Max(LeastHeld, joulesPerKelvin) * (kelvinBefore - kelvinAfter);
+
     /// <summary>What the heater draws to hold the store at its setting: what the lagging loses there.</summary>
     public static double HoldingWatts(double airKelvin, double lossWattsPerKelvin, double setKelvin) => Math.Max(0, lossWattsPerKelvin * (setKelvin - airKelvin));
 

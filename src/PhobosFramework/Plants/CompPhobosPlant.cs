@@ -20,7 +20,10 @@ public class CompProperties_PhobosPlant : CompProperties
     /// The game's heat units given to the room for each watt-second the plant gives off. As the game's own electric smelter, which draws 700 W and gives 9 a
     /// second: a works is a machine in a shed, not the little heater beside it, which the game makes nearly ten times as strong for its power.
     /// </summary>
-    public float roomHeatPerWattSecond = 9f / 700f;
+    public float roomHeatPerWattSecond = RoomHeatPerWattSecond;
+
+    /// <summary>The default of <see cref="roomHeatPerWattSecond"/>, which the heated pipes use too (Framework 0.771.0, TF9), so one figure sets both.</summary>
+    public const float RoomHeatPerWattSecond = 9f / 700f;
 
     public CompProperties_PhobosPlant() => compClass = typeof(CompPhobosPlant);
 

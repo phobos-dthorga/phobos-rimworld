@@ -151,6 +151,37 @@ public class HeatedLineTests
         Assert.Equal(HeatedLineRule.Takes(Line, K(150), K(20), 60), HeatedLineRule.Takes(Line, K(150), K(20), 300), 6);
     }
 
+    /// <summary>
+    /// Card tf9-room-heat (Framework 0.771.0): what a length and the tank lose through their lagging is the heat the room gets. The balance (heat put in less heat
+    /// kept) must agree with the lagging's own loss added up in small steps, held, cooling and warming.
+    /// </summary>
+    [Fact]
+    public void What_a_length_and_the_tank_lose_is_what_their_room_gets()
+    {
+        // Held at 150 °C in 20 °C air: about 45 W a length, all to the room.
+        double held = HeatedLineRule.Step(Line, K(150), K(20), 60, 3600, out double mean);
+        Assert.Equal(45.5, HeatedLineRule.Lost(Line, K(150), held, mean, 3600) / 3600, 1);
+        // Without power it cools, and the heat it had goes to the room; by small steps of the lagging's own loss it is the same.
+        foreach ((double heat, double from) in new[] { (0.0, 150.0), (60.0, 20.0), (30.0, 140.0) })
+        {
+            double after = HeatedLineRule.Step(Line, K(from), K(20), heat, 8 * 3600, out double took);
+            double balance = HeatedLineRule.Lost(Line, K(from), after, took, 8 * 3600), summed = 0, kelvin = K(from);
+            for (int i = 0; i < 8 * 3600; i++)
+            {
+                double next = HeatedLineRule.Step(Line, kelvin, K(20), heat, 1, out _);
+                summed += Line.lossWattsPerKelvin * ((kelvin + next) / 2 - K(20));
+                kelvin = next;
+            }
+            output.WriteLine($"from {from} C with {heat} W: {balance / 1000:F1} kJ to the room by the balance, {summed / 1000:F1} kJ by steps");
+            Assert.Equal(summed, balance, summed * 1e-3 + 1);
+        }
+        // The full tank held hot: about 1.6 kW to its room, from its heater.
+        double tankHeld = 18_800_000, tank = HeatedStoreRule.Step(K(150), K(20), tankHeld, 2000, 12, K(150), 3600, out double heater);
+        Assert.Equal(1560, HeatedStoreRule.Lost(K(150), tank, tankHeld, heater, 3600) / 3600, 0);
+        // A store in hotter air takes heat from the room: the sum is negative.
+        Assert.True(HeatedStoreRule.Lost(K(20), HeatedStoreRule.Step(K(20), K(40), tankHeld, 0, 12, K(150), 3600, out _), tankHeld, 0, 3600) < 0);
+    }
+
     [Fact]
     public void Figures_that_could_not_work_are_named()
     {

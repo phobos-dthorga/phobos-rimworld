@@ -84,7 +84,15 @@ public sealed class CompPhobosHeatedStore : ThingComp, ISteadyLook, IPlantStoreF
         airKelvin = PlantSpec.Kelvin(parent.AmbientTemperature);
         powered = comp.HasPower;
         comp.SideKilowatts = Look(plant, hours * SecondsPerHour);
+        // What its lagging lost warms the room it stands in (Framework 0.771.0, TF9; the owner's card tf9-room-heat, "Lines and the tank both"); outdoors the game
+        // takes it nowhere, as it does a heater's.
+        if (LostJoules != 0) GenTemperature.PushHeat(parent, (float)LostJoules * comp.Props.roomHeatPerWattSecond);
+        if (LostJoules > 0 && Seen.Wants("framework.heated-room", parent, "store"))
+            Seen.Note("framework.heated-room", parent, parent.def.defName, "store", new[] { new KeyValuePair<string, double>("watts", LostJoules / Math.Max(1e-9, hours * SecondsPerHour)) });
     }
+
+    /// <summary>The heat its heated stores gave the air round them at the last look, joules (TF9). Worked out again at each look, so not saved.</summary>
+    public double LostJoules { get; private set; }
 
     /// <summary>At each look: what came in is mixed in, and each heated store warms or cools over these seconds. Returns the kilowatts the heaters ask of the grid.</summary>
     public double Look(PlantRun plant, double seconds)
@@ -93,6 +101,7 @@ public sealed class CompPhobosHeatedStore : ThingComp, ISteadyLook, IPlantStoreF
         while (kelvins.Count < vessels.Count) kelvins.Add(airKelvin);
         while (heldKilograms.Count < vessels.Count) heldKilograms.Add(0);
         double kilowatts = 0;
+        LostJoules = 0;
         for (int v = 0; v < vessels.Count; v++)
         {
             if (vessels[v].heating is not { } heating) continue;
@@ -109,8 +118,9 @@ public sealed class CompPhobosHeatedStore : ThingComp, ISteadyLook, IPlantStoreF
             }
             if (v < pipedKilograms.Count) pipedKilograms[v] = pipedKelvinKilograms[v] = 0;
             heldKilograms[v] = held;
-            double rating = powered ? Watts(heating) : 0, set = PlantSpec.Kelvin(heating.setCelsius);
-            kelvins[v] = HeatedStoreRule.Step(kelvins[v], airKelvin, plant.HeatHeld(v, kelvins[v]), rating, heating.lossWattsPerKelvin, set, seconds, out _);
+            double rating = powered ? Watts(heating) : 0, set = PlantSpec.Kelvin(heating.setCelsius), start = kelvins[v], capacity = plant.HeatHeld(v, start);
+            kelvins[v] = HeatedStoreRule.Step(start, airKelvin, capacity, rating, heating.lossWattsPerKelvin, set, seconds, out double heaterWatts);
+            LostJoules += HeatedStoreRule.Lost(start, kelvins[v], capacity, heaterWatts, seconds);
             // With the power off it goes on asking for its rating, so the grid sees a heater that wants to warm, as the works do.
             kilowatts += HeatedStoreRule.Wants(kelvins[v], airKelvin, Watts(heating), heating.lossWattsPerKelvin, set) / 1000;
             // Seen in play (row 2657, Framework 0.748.0): a heater made stronger by the setting, warming its store on more than its rating.

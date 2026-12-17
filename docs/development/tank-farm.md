@@ -17,7 +17,7 @@ solid without power and clears once warmed again (the owner's card `asphalt-tank
 **Each tank's good by its switches, pipes too, and Empty out are built** (Framework 0.746.0), the owner's asks of 17 Dec 2026
 ([below](#what-a-tank-takes-and-emptying-it)).
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)). **Every plant now joins its pipes at any edge** (Framework 0.760.0, Chemistry 0.19.0, the owner's direction of 17 Dec 2026), with no ports, marks or flange legs ([below](#any-edge-as-built)); the sides and flanges TF3, TF7 and TF8 record are gone.
-**TF9 is chosen, not built**: the owner answered its four cards on 17 Dec 2026 ([below](#tf9-options)), and they are off `config/decisions.json`; the build waits for the owner's go. Paving has a record of its own, [the road paver](vehicle-road-paver.md).
+**TF9 is being built** (the owner's go, 18 Dec 2026: "Go ahead and build TF9"), from the owner's four answers of 17 Dec 2026 ([options](#tf9-options)): **room heat is built** (Framework 0.771.0; [below](#tf9-as-built)); a line that holds its asphalt, the generator hall and the lime kiln burner are not yet. Paving has a record of its own, [the road paver](vehicle-road-paver.md).
 
 Each gauge window, as the cut printed it (left, top, width, height, in shares of the picture from its top left), for the view in XML:
 
@@ -143,7 +143,7 @@ asphalt tank's heater is the only steady sum; leaks are worked out only while a 
 | TF6 | **Rimefeller's chemfuel network** joined to the fuel tank. **Built** 17 Dec 2026 | TF2 |
 | TF7 | **The launch silo fed by pipe** from the fuel tank and the cold sphere. **Built** 17 Dec 2026 | TF3 |
 | TF8 | **The heated asphalt pipe**, from the crude column to the asphalt tank, set solid without power (the owner's card `asphalt-tank-piped`). **Built** 17 Dec 2026 | TF3, TF5 |
-| TF9 | **Chosen 17 Dec 2026**: the generator hall and a lime kiln burner on piped asphalt, a line that holds its asphalt and spills, heat into the room, no flow rate ([options](#tf9-options)) | The owner's go to build |
+| TF9 | **Chosen 17 Dec 2026**: the generator hall and a lime kiln burner on piped asphalt, a line that holds its asphalt and spills, heat into the room, no flow rate ([options](#tf9-options)). **Being built** from 18 Dec 2026: room heat built ([as built](#tf9-as-built)) | TF5, TF8 |
 
 ## TF2 as built
 
@@ -282,7 +282,7 @@ kiln's research. Every figure below is the agent's [A] unless marked.
   it **stops** asphalt being drawn off from a tank left without power; it **changes** how power is planned (a steady 1.6 kW) and
   how fast a tank is filled; it is **noticed by** the power grid, haulers, the lime kiln, raiders' fire and the alert.
 - **Not done**: a destroyed asphalt tank or silo loses what it holds, with no pool or heap; quicklime dust is not yet a hazard to
-  skin (a later tie-in with D'thorga Medical); the heat a tank loses does not warm the room it stands in.
+  skin (a later tie-in with D'thorga Medical). The heat a tank loses warms its room since Framework 0.771.0 ([TF9](#tf9-as-built)).
 - **Test rows** 2646, 2647 and 2648 in `docs/development/in-game-test-pass.md`.
 
 ## TF6 as built
@@ -477,7 +477,7 @@ solid if its power fails, cleared by warming it again". Every figure and choice 
   that must not be cut) and where the tank stands (within a line's reach); it is **noticed by** the power grid, the column and the tank,
   the messages, and the pipes' colour.
 - **Not done**: a pipe holds nothing, so a set line keeps no asphalt in it and breaking one spills nothing; a line has no rate, as
-  before; the cable's heat does not warm the room; no machine but the tank takes asphalt by pipe.
+  before; no machine but the tank takes asphalt by pipe. The cable's heat warms the room since Framework 0.771.0 ([TF9](#tf9-as-built)).
 - **Test rows** 2681, 2682 and 2693 in `docs/development/in-game-test-pass.md`.
 
 ## Any edge, as built
@@ -580,6 +580,31 @@ time clear it, as TF8's words say.
 **stop** a hot line being broken without a mess, or run through a freezer without warming it; they **change** where a line is laid (under
 the floor, away from fighting and cold rooms) and what asphalt is kept for; they are **noticed by** haulers and builders, the cleaners, the
 rooms' heat and the power grid. Each is answered again in its own record when it is built.
+
+## TF9 as built
+
+The owner's go, 18 Dec 2026: "Go ahead and build TF9", on the four answers above [O]. Every figure and choice below is the agent's [A]
+unless marked. Card `tf9-line-rate`, "Keep it: no rate" [O], needs no build: a line still moves all there is at its next look.
+
+### Heat into the room (Framework 0.771.0)
+
+- **What is lost is what the room gets** [code, `HeatedStoreRule.Lost`, `HeatedLineRule.Lost`; tested in `HeatedLineTests`]: at each look a
+  heated store or a length of heated pipe gives its room the heat its heater or cable put in, less the heat it kept. That is the same
+  Newton cooling the heat was worked out by, so it agrees with the lagging's loss added up second by second. Negative where the air is
+  hotter, which takes heat from the room.
+- **Into the game's own room heat** [code]: `GenTemperature.PushHeat`, at the plants' own measure (9 of the game's heat units for each
+  700 W, `CompProperties_PhobosPlant.RoomHeatPerWattSecond`, now one figure for the plants and the pipes). A tank pushes at its own place;
+  a length at its own cell, under the floor too [O: the card's words, "under the floor too"]. Outdoors the game takes it nowhere.
+- **The sum is whole** [code]: since Framework 0.764.0 a line takes up some of the crude column's spare heat, which the column's room no
+  longer gets; it now reaches the rooms the line runs through.
+- **The figures**: the full tank held hot gives about 1.6 kW (about 20 of the game's units a second, against 21 for its heater); a length
+  held hot about 45 W, so about 36 lengths give what one heater does.
+- **Cost** [code]: one room lookup for each length at the heated pipes' look every 250 ticks, and one for each heated tank at its own.
+- **Risk**: low, as the card said: a line through a freezer warms it. No setting.
+- **The four questions**: it **lets** the heat a colony pays for keep a room warm; it **stops** a hot tank or line standing in a freezer
+  for free; it **changes** where tanks and lines go (in a workshop that wants the warmth, round a cold room); it is **noticed by** the
+  rooms' heat, and so by colonists, crops and food in them.
+- **Test row** 2701 in `docs/development/in-game-test-pass.md`.
 
 ## A next game
 

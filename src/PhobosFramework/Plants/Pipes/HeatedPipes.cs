@@ -69,12 +69,20 @@ public class Building_PhobosHeatedPipe : Building_PhobosGasPipe
     /// <summary>Its cable's rating now, watts, at the player's heater step (the setting Heaters in heated tanks and pipes; card tf8-heater-setting).</summary>
     public double CableWatts => HeatedLineRule.CableWatts(Line, FrameworkMod.Settings.storeHeaterTimes);
 
-    /// <summary>Warms or cools it over these seconds, given at most <paramref name="heatWatts"/>: its cable's, or the spare heat it has without power.</summary>
-    internal void Look(double heatWatts, double airKelvin, double seconds)
+    /// <summary>
+    /// Warms or cools it over these seconds, given at most <paramref name="heatWatts"/>: its cable's, or the spare heat it has without power. What it lost through its
+    /// lagging warms the room over it, under the floor too (Framework 0.771.0, TF9; the owner's card tf9-room-heat, "Lines and the tank both"); outdoors the game
+    /// takes it nowhere. Returns the joules it gave.
+    /// </summary>
+    internal double Look(double heatWatts, double airKelvin, double seconds)
     {
         bool was = Warm;
-        kelvin = HeatedLineRule.Step(Line, Kelvin, airKelvin, heatWatts, seconds, out _);
+        double before = Kelvin;
+        kelvin = HeatedLineRule.Step(Line, before, airKelvin, heatWatts, seconds, out double took);
         if (Warm != was) Notify_ColorChanged();
+        double lost = HeatedLineRule.Lost(Line, before, kelvin, took, seconds);
+        if (lost != 0) GenTemperature.PushHeat(Position, Map, (float)lost * CompProperties_PhobosPlant.RoomHeatPerWattSecond);
+        return lost;
     }
 
     public override string GetInspectString()
@@ -200,12 +208,12 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
                 if (run.Ports.Count > 0 && run.Cells.Count > 0) Told(run, ranBefore, Flows(run));
                 continue;
             }
-            double spare = SpareOf(run, first.Line), watts = 0, taken = 0;
+            double spare = SpareOf(run, first.Line), watts = 0, taken = 0, lost = 0;
             foreach (PipeCell cell in run.Cells)
             {
                 if (PipeOn(cell) is not Building_PhobosHeatedPipe pipe) continue;
                 double air = PlantSpec.Kelvin(GridsUtility.GetTemperature(pipe.Position, map)), cable = pipe.CableWatts;
-                pipe.Look(HeatedLineRule.Heat(cable, powered, spare), air, seconds);
+                lost += pipe.Look(HeatedLineRule.Heat(cable, powered, spare), air, seconds);
                 // Spare heat goes first, and the cable draws only what it leaves. With the power off its cables go on asking for the rest, so the grid sees a
                 // line that wants warming, as a heated tank's heater does.
                 double takes = HeatedLineRule.Takes(pipe.Line, pipe.Kelvin, air, cable);
@@ -214,6 +222,9 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
             }
             drawn[run] = watts;
             spared[run] = (spare, taken);
+            // Seen in play (row 2701, Framework 0.771.0): a line's lost heat went to the rooms it runs through.
+            if (lost > 0 && seconds > 0 && Seen.Wants("framework.heated-room", first, "line"))
+                Seen.Note("framework.heated-room", first, first.def.defName, "line", new[] { new KeyValuePair<string, double>("watts", lost / seconds) });
             double share = HeatedLineRule.Share(watts, feeders.Count) / 1000;
             foreach (CompPhobosPlant feeder in feeders) feeder.LineKilowatts += share;
             // Each machine gives its part of what the line took, by what it offered.
