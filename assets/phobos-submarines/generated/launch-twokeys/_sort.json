@@ -1,0 +1,27 @@
+[
+  {
+    "file": "launch-twokeys-3631.png",
+    "sharpness": 275.9,
+    "border_white": 1.0,
+    "content": 0.515,
+    "hash": 129703669268270097,
+    "score": 0.907
+  },
+  {
+    "file": "launch-twokeys-3633.png",
+    "sharpness": 274.5,
+    "border_white": 1.0,
+    "content": 0.617,
+    "hash": 17351468644333046996,
+    "score": 0.906
+  },
+  {
+    "file": "launch-twokeys-3632.png",
+    "sharpness": 262.0,
+    "border_white": 1.0,
+    "content": 0.492,
+    "hash": 1354682768449915905,
+    "score": 0.897,
+    "duplicate_of": "launch-twokeys-3631.png"
+  }
+]
