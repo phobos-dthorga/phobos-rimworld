@@ -3,24 +3,25 @@
   "name": "vlf-receiver",
   "engine": "klein-base",
   "lora_comparison": false,
-  "prompt": "phobosdthorga, A small dark grey metal radio receiver box with one round dial on its front and a ring of copper wire standing on top like a hoop. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
-  "subject": "a small dark grey metal radio receiver box with one round dial on its front and a ring of copper wire standing on top like a hoop",
+  "prompt": "phobosdthorga, A flat rectangular dark grey radio set seen from the front, a row of three small black knobs and a narrow glowing green window on its face, and behind it a thin black wire bent into a tall square frame standing upright. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a flat rectangular dark grey radio set seen from the front, a row of three small black knobs and a narrow glowing green window on its face, and behind it a thin black wire bent into a tall square frame standing upright",
   "references": [
-   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/HfHaltWire.png",
-   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/HfCompactSet.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/DualBandRadio.png"
   ],
   "width": 1024,
   "height": 1024,
   "seeds": [
-   3611,
-   3612,
-   3613,
-   3614
+   3711,
+   3712,
+   3713,
+   3714
   ],
   "lora": "phobos-private-house-v2.safetensors",
   "art_plan": {
    "ships_as": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/VlfReceiver.png",
-   "why": "docs/development/submarine-signals.md, VL6 and VL17: a submarine's VLF fitting (Signals and Society 0.508.0; the owner's card vl-elf-when, 'With the boat's first receiver'). A fitting icon, so local (assets/AGENTS.md)"
+   "why": "docs/development/submarine-signals.md, VL6 and VL17: a submarine's VLF fitting (Signals and Society 0.508.0; the owner's card vl-elf-when, 'With the boat's first receiver'). A fitting icon, so local (assets/AGENTS.md)",
+   "retry": "the owner picked none of the first four (17 Dec 2026): new wording and new references, as assets/AGENTS.md asks"
   }
  },
  {
@@ -75,24 +76,25 @@
   "name": "elf-letter",
   "engine": "klein-base",
   "lora_comparison": false,
-  "prompt": "phobosdthorga, A narrow strip of cream paper tape with a row of small round punched holes along it, curling at one end. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
-  "subject": "a narrow strip of cream paper tape with a row of small round punched holes along it, curling at one end",
+  "prompt": "phobosdthorga, A small grey teleprinter machine seen from the side, a long strip of cream paper tape with a row of black dots coming out of its front and curling down onto the ground. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small grey teleprinter machine seen from the side, a long strip of cream paper tape with a row of black dots coming out of its front and curling down onto the ground",
   "references": [
-   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/StandingOrders.png",
-   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Ledger.png"
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Ledger.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
   ],
   "width": 1024,
   "height": 1024,
   "seeds": [
-   3641,
-   3642,
-   3643,
-   3644
+   3741,
+   3742,
+   3743,
+   3744
   ],
   "lora": "phobos-private-house-v2.safetensors",
   "art_plan": {
    "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/ElfLetter.png",
-   "why": "docs/development/submarine-signals.md, VL16: a button of the ELF transmitter (Signals and Society 0.508.0). A button icon, so local (assets/AGENTS.md)"
+   "why": "docs/development/submarine-signals.md, VL16: a button of the ELF transmitter (Signals and Society 0.508.0). A button icon, so local (assets/AGENTS.md)",
+   "retry": "the owner picked none of the first four (17 Dec 2026): new wording and new references, as assets/AGENTS.md asks"
   }
  }
 ]
