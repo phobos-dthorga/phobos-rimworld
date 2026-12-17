@@ -276,6 +276,7 @@ greyed, with the reason (research not done, the part destroyed). Parts of **othe
 | **Radar**, **weather radar**, **early-warning dome** | radar bay (one of them) | [Avionics](aircraft-and-sling-loads.md#avionics) |
 | **Ground surveillance mast** | radar mast mount (land vehicles) | This page, above |
 | **Marine radar** | radar scanner mount (boats, never submarines): sees other boats and low aircraft on the boat's radar scope | This page |
+| **VLF receiver**, **VLF receiver and trailed wire** | VLF receiver bay (submarines only): hears home on the long wave while she sails; the trailed wire hears from just under the surface down to 60 m, at a third of her speed or less | This page |
 | **Weather mast** | weather mast mount (land vehicles and boats) | [The weather](weather.md#setting-it-up) |
 | **Self-protection jamming pod**, **radio jamming pod** | pod pylon | [Avionics](aircraft-and-sling-loads.md#avionics) |
 | **Landing lights** | landing lights | [Lights](aircraft-and-sling-loads.md#lights-and-searchlights) |

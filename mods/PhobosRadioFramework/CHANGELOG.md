@@ -5,6 +5,43 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.508.0] - 2026-12-17 - Draft
+
+The owner's card on the ELF line, "With the boat's first receiver", and their word of 17 Dec 2026 to carry on with the submarine
+(docs/development/submarine-signals.md, VL6, VL14 to VL17). The four code groups' wording, the costs and the figures are the agent's,
+for the owner to revise, and using the colony's power line as the aerial waits on a card. The ELF transmitters borrow the coast
+station's picture, and the new fittings and buttons have no icons of their own yet. No setting is new or changed. Needs D'thorga
+Framework 0.754.0.
+
+### Added
+
+- **A submarine can hear home on the long wave while she sails**. Fit a VLF receiver in her new receiver bay and her crew read
+  broadcasts and letters under way, as deep as the signal reaches. A VLF receiver and trailed wire hears from just under the surface
+  while she is no deeper than 60 m and goes no faster than a third of her speed.
+- **The ELF line reaches a boat deep under the sea, anywhere on the planet**. After the new research ELF line, build an ELF
+  transmitter on the home's power, or the fuelled one that burns chemfuel. Its aerial is the colony's own world power line, two tiles
+  long or more, and the rock under it sets how deep it is heard: about 300 m over granite, less over other rock.
+- Ring a code group from the transmitter: come up and listen, come up now, stay deep, or go home, each a quarter of an hour on the line.
+  Or send a slow letter of up to 24 letters, about 12 an hour.
+- Each hour the line is on the air, every boat in reach hears that home is still there.
+
+### Changed
+
+- A VLF letter or broadcast now reaches a listener only as deep as the signal carries. A station picking where to send a letter
+  counts a boat too deep as not reached.
+
+### For modders
+
+- For modders: VlfEars.Register lets another assembly say how a caravan listens (a fitted receiver, how deep its aerial is, who reads
+  what comes). VlfListener gains AerialDepthMetres, ListensUnderWay, Aboard and Hulls.
+- For modders: GameComponent_PhobosHomeHeard keeps when each vehicle last heard home and since when it has listened; Silent(hull,
+  hours) says whether home has fallen quiet. ElfLines.All lists every ELF transmitter, and CompProperties_ElfTransmitter runs on power
+  or on fuel.
+
+### Save compatibility
+
+- Safe to add to a running save. Home-heard times are saved by the vehicle; the rest is worked out afresh.
+
 ## [0.507.1] - 2026-12-17 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.753.1, which turns a building's pieces with it. The towers, masts and front-drawn machines wait on the owner's card rotation-front-pictures (docs/development/buildings-turn-2026-12-17.md).

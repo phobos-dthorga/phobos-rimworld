@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The ELF line (Radio 0.508.0; docs/development/submarine-signals.md, VL14 to VL16). -->
+  <PhobosElf_Line>Aerial: {COUNT} tiles of power line out from this home. Its rock gives {SHARE} of the best, so the bell is heard to about {METRES} m down.</PhobosElf_Line>
+  <PhobosElf_Rock>Rock at the line's far end: {ROCKS}.</PhobosElf_Rock>
+  <PhobosElf_FuelDays>Fuel for {DAYS} days of sending.</PhobosElf_FuelDays>
+  <PhobosElf_NothingWaiting>Nothing waits on the line: it rings its steady bell.</PhobosElf_NothingWaiting>
+  <PhobosElf_Waiting>Sending next: {NEXT}. {COUNT} waiting, all gone out in about {TIME}.</PhobosElf_Waiting>
+  <PhobosElf_OffFuel>It has no fuel.</PhobosElf_OffFuel>
+  <PhobosElf_OffLine>It needs a standing power line of at least {COUNT} tiles running out from this home.</PhobosElf_OffLine>
+
+  <PhobosElf_BellLabel>Ring a code group</PhobosElf_BellLabel>
+  <PhobosElf_BellDesc>Send a code group from the short book to every boat of yours that hears the line: come up and listen, come up now, stay deep or go home. Each takes {MINUTES} minutes on the line, and they go out in turn.</PhobosElf_BellDesc>
+  <PhobosElf_LetterButton>Send a slow letter</PhobosElf_LetterButton>
+  <PhobosElf_LetterDesc>Spell out a few words to every boat of yours that hears the line: at most {MOST} letters, at about {RATE} letters an hour. Nobody can answer.</PhobosElf_LetterDesc>
+
+  <PhobosElf_DialogTitle>A slow letter from {STATION}</PhobosElf_DialogTitle>
+  <PhobosElf_DialogIntro>The line spells out about {RATE} letters an hour, so a letter holds at most {MOST}. Every boat of yours that hears the line takes it down. Spaces and marks cost nothing.</PhobosElf_DialogIntro>
+  <PhobosElf_DialogCount>{COUNT} of {MOST} letters: about {TIME} on the line.</PhobosElf_DialogCount>
+  <PhobosElf_SendButton>Put it on the line</PhobosElf_SendButton>
+  <PhobosElf_LetterLabel>a slow letter, "{TEXT}"</PhobosElf_LetterLabel>
+
+  <PhobosElf_RefuseOffAir>The line cannot send: {WHY}</PhobosElf_RefuseOffAir>
+  <PhobosElf_RefuseFull>{COUNT} things already wait on the line. Let some go out first.</PhobosElf_RefuseFull>
+  <PhobosElf_RefuseEmpty>Write a few words first.</PhobosElf_RefuseEmpty>
+  <PhobosElf_RefuseLong>That is {COUNT} letters; the line takes at most {MOST}.</PhobosElf_RefuseLong>
+  <PhobosElf_RefuseNoGame>There is no game in play.</PhobosElf_RefuseNoGame>
+
+  <PhobosElf_LogPosted>Put on the ELF line: {WHAT}, about {TIME} to send.</PhobosElf_LogPosted>
+  <PhobosElf_LogSent>{STATION} has sent {WHAT} on the ELF line. Places of ours that heard it: {COUNT}.</PhobosElf_LogSent>
+  <PhobosElf_CodeHeard>{PLACE} heard the ELF bell ring "{CODE}": {MEANING}</PhobosElf_CodeHeard>
+  <PhobosElf_CodeTitle>{PLACE}: "{CODE}"</PhobosElf_CodeTitle>
+  <PhobosElf_LetterTitle>A slow letter for {PLACE}</PhobosElf_LetterTitle>
+  <PhobosElf_LetterText>{PLACE} took down a slow letter from home on the ELF line, one letter every few minutes:\n\n"{TEXT}"\n\nNobody can answer on that line, but every word was worth the wait.</PhobosElf_LetterText>
+</LanguageData>

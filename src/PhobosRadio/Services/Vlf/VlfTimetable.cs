@@ -190,7 +190,7 @@ public sealed class VlfTimetable : GameComponent
                 new[] { new KeyValuePair<string, double>("seconds", seconds), new KeyValuePair<string, double>("bytes", item.Bytes) });
         foreach (VlfListener listener in listeners)
             if (For(item, listener) && listener.Listening && Reaches(station, listener) && !item.heardBy.Contains(listener.Id)
-                && LinkBudgetService.Vlf(station, listener.Tile, mode) is { Heard: true } heard)
+                && LinkBudgetService.Vlf(station, listener.Tile, mode) is { } heard && listener.DeepEnough(heard))
                 Heard(item, listener, heard);
         if (item.sendsLeft <= 0) items.Remove(item);
     }
@@ -231,7 +231,7 @@ public sealed class VlfTimetable : GameComponent
             if (to != null && !Reaches(station, to)) continue;
             foreach (ModeDef mode in station.Props.modes)
             {
-                double margin = to != null && LinkBudgetService.Vlf(station, to.Tile, mode) is { } heard ? heard.MarginDb
+                double margin = to != null && LinkBudgetService.Vlf(station, to.Tile, mode) is { } heard ? Reached(to, heard)
                     : to == null ? LinkBudgetService.VlfReachKm(station, mode) : double.NegativeInfinity;
                 double bps = LinkBudgetService.VlfBitsPerSecond(station.Props, mode, to != null ? System.Math.Max(0.0, margin) : 0.0);
                 double seconds = Physics.VlfRule.AirSeconds(bytes, bps);
@@ -248,17 +248,32 @@ public sealed class VlfTimetable : GameComponent
         return best;
     }
 
+    /// <summary>
+    /// What a letter has to spare at its listener, in dB, for the choice of station: below nought where its aerial is deeper than the station is heard
+    /// (Radio 0.508.0, VL17), by the metres too deep at the sea's loss, so the station that comes nearest is chosen and the letter goes blind, as for one out of reach.
+    /// </summary>
+    static double Reached(VlfListener to, VlfHeard heard)
+    {
+        if (to.DeepEnough(heard) || !heard.Heard) return heard.MarginDb;
+        return -System.Math.Max(1e-3, to.AerialDepthMetres - heard.DepthMetres);
+    }
+
     /// <summary>A place of the colony's heard an item: its people are glad of the word from home. What was done stands under the radio log, never told back.</summary>
     static void Heard(VlfItem item, VlfListener listener, VlfHeard heard)
     {
         item.heardBy.Add(listener.Id);
+        // Radio 0.508.0 (VL16): a boat that hears home by VLF is not silent.
+        if (listener.Hulls is { Count: > 0 } hulls) GameComponent_PhobosHomeHeard.Current?.Heard(hulls);
         ThoughtDef thought = VlfDefOf.PhobosRadio_WordByVlf;
         int stage = item.Broadcast ? 0 : 1;
         foreach (Pawn pawn in listener.People.ToList())
             pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(ThoughtMaker.MakeThought(thought, stage));
-        if (Seen.Wants("radio.vlf-heard", null, listener.Caravan != null ? "caravan" : "home"))
-            Seen.Note("radio.vlf-heard", null, listener.Label, listener.Caravan != null ? "caravan" : "home",
-                new[] { new KeyValuePair<string, double>("marginDb", heard.MarginDb), new KeyValuePair<string, double>("km", heard.Km) });
+        // Radio 0.508.0: a boat's ears (a fitted receiver, her crew aboard) are their own case, with how deep her aerial was.
+        string kind = listener.Aboard != null && listener.ListensUnderWay ? "boat" : listener.Caravan != null ? "caravan" : "home";
+        if (Seen.Wants("radio.vlf-heard", null, kind))
+            Seen.Note("radio.vlf-heard", null, listener.Label, kind,
+                new[] { new KeyValuePair<string, double>("marginDb", heard.MarginDb), new KeyValuePair<string, double>("km", heard.Km),
+                    new KeyValuePair<string, double>("aerialMetres", listener.AerialDepthMetres) });
     }
 
     // ---- Words for the station ----

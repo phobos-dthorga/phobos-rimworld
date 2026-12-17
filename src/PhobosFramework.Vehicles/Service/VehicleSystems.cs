@@ -162,6 +162,7 @@ public static class VehicleSystems
             // Sling loads stand down for a mod with its own airlift on this aircraft: no hook mount to fit a hook to.
             if (slingStandsDown && role.role == SlingRoles.HookMount) continue;
             if (submersible && role.notOnSubmersibles) continue;
+            if (!submersible && role.onlyOnSubmersibles) continue;
             // The first finder that matches anything decides: its first match, or every match for a role marked "all".
             var keys = new List<string>();
             foreach (PartFinder finder in role.find)

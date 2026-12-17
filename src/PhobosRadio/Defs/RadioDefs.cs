@@ -1514,6 +1514,8 @@ public class RadioRulesDef : Def
     public Phobos.Framework.Rules.TreatyFigures treaties = new();
     /// <summary>The VLF band's figures (Radio 0.496.0; docs/development/submarine-signals.md), each labelled where it is set.</summary>
     public VlfFigures vlf = new();
+    /// <summary>The ELF line's figures (Radio 0.508.0; docs/development/submarine-signals.md, VL14 to VL16), each labelled where it is set.</summary>
+    public ElfFigures elf = new();
 
     public Physics.MarginBands MarginBands => new(marginalDb, workableDb, cleanDb);
 

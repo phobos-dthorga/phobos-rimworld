@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A submarine's VLF ears (Radio 0.508.0; docs/development/submarine-signals.md, VL6 and VL17; the owner's card vl-elf-when, "With the boat's
+       first receiver"). Both go in the VLF receiver bay that D'thorga Framework gives every design that dives (Loadouts_Default.xml,
+       VlfReceiverMount), one or the other. BoatVlf.cs reads them: the plain receiver hears through a loop on her hull, so as deep as she is; the
+       second adds a trailed wire that floats near the surface while she is no deeper than 60 m and no faster than a third of her speed (the
+       owner's card of 16 Dec 2026, "60 m, at a third of her speed"). Costs, load, weight, work and skill are the agent's proposals [A], beside the
+       receiver in a case (Vlf.xml in the Defs); the wire's drum and its winch make it the dearer. -->
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_VlfReceiver</defName>
+    <iconPath>Phobos/Radio/Fittings/VlfReceiver</iconPath>
+    <label>VLF receiver</label>
+    <description>A receiver for the very low frequencies, heard through a loop on the hull. The boat hears the colony's VLF broadcasts and letters while she is no deeper than the station's signal still reaches, under way or not. It hears only: nobody can answer on VLF. It draws a little on the battery.</description>
+    <roles><li>VlfReceiverMount</li></roles>
+    <materials><Steel>10</Steel><ComponentIndustrial>2</ComponentIndustrial></materials>
+    <kilograms>4</kilograms>
+    <work>1200</work>
+    <fittedSound>PhobosRadio_CoaxConnector</fittedSound>
+    <minSkill>4</minSkill>
+    <researchPrerequisite>PhobosRadio_VlfRadio</researchPrerequisite>
+    <grants><li>RadioVlfReceiver</li></grants>
+    <loads>
+      <li>
+        <!-- A receiver that only listens: about half an amp at 12 V [authored]. Shed early: losing it only leaves her deaf to home. -->
+        <name>vlfReceiver</name>
+        <label>VLF receiver</label>
+        <description>The VLF receiver. With power, the boat hears the colony's VLF stations.</description>
+        <amps>0.5</amps>
+        <shedOrder>7</shedOrder>
+        <iconPath>Phobos/Radio/Fittings/VlfReceiver</iconPath>
+        <ampsInputs>
+          <li Class="Phobos.VehicleSystems.Input_TwelveVoltShare" />
+        </ampsInputs>
+      </li>
+    </loads>
+    <feed>
+      <load>vlfReceiver</load>
+    </feed>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+
+  <Phobos.VehicleSystems.PhobosVehicleFittingDef>
+    <defName>PhobosFitting_VlfTrailedWire</defName>
+    <iconPath>Phobos/Radio/Fittings/VlfTrailedWire</iconPath>
+    <label>VLF receiver and trailed wire</label>
+    <description>The VLF receiver, with a long buoyant wire paid out from a drum behind the boat. The wire floats just under the surface, so while she is no deeper than 60 m and running no faster than a third of her best speed, she hears VLF as if she were on the surface. Deeper or faster, she hears only through the loop on her hull. It draws a little on the battery.</description>
+    <roles><li>VlfReceiverMount</li></roles>
+    <materials><Steel>25</Steel><ComponentIndustrial>3</ComponentIndustrial></materials>
+    <kilograms>18</kilograms>
+    <work>2400</work>
+    <fittedSound>PhobosRadio_CoaxConnector</fittedSound>
+    <minSkill>5</minSkill>
+    <researchPrerequisite>PhobosRadio_VlfRadio</researchPrerequisite>
+    <grants>
+      <li>RadioVlfReceiver</li>
+      <li>RadioVlfTrailedWire</li>
+    </grants>
+    <loads>
+      <li>
+        <!-- The receiver and the wire's winch at rest: about one amp at 12 V on average [authored]. Shed early, as the plain receiver. -->
+        <name>vlfReceiver</name>
+        <label>VLF receiver and wire</label>
+        <description>The VLF receiver and its trailed wire. With power, the boat hears the colony's VLF stations.</description>
+        <amps>1</amps>
+        <shedOrder>7</shedOrder>
+        <iconPath>Phobos/Radio/Fittings/VlfTrailedWire</iconPath>
+        <ampsInputs>
+          <li Class="Phobos.VehicleSystems.Input_TwelveVoltShare" />
+        </ampsInputs>
+      </li>
+    </loads>
+    <feed>
+      <load>vlfReceiver</load>
+    </feed>
+    <modExtensions>
+      <li Class="Phobos.Radio.Vehicles.VlfWireExtension">
+        <deepestMetres>60</deepestMetres>
+        <fastestSpeedShare>0.3333</fastestSpeedShare>
+        <floatsAtMetres>1</floatsAtMetres>
+      </li>
+    </modExtensions>
+  </Phobos.VehicleSystems.PhobosVehicleFittingDef>
+</Defs>

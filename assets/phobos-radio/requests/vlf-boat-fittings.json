@@ -1,0 +1,98 @@
+[
+ {
+  "name": "vlf-receiver",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small dark grey metal radio receiver box with one round dial on its front and a ring of copper wire standing on top like a hoop. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small dark grey metal radio receiver box with one round dial on its front and a ring of copper wire standing on top like a hoop",
+  "references": [
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/HfHaltWire.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3611,
+   3612,
+   3613,
+   3614
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/VlfReceiver.png",
+   "why": "docs/development/submarine-signals.md, VL6 and VL17: a submarine's VLF fitting (Signals and Society 0.508.0; the owner's card vl-elf-when, 'With the boat's first receiver'). A fitting icon, so local (assets/AGENTS.md)"
+  }
+ },
+ {
+  "name": "vlf-trailed-wire",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A round wooden cable drum wound with thick orange cable, its loose end trailing away to one side in a long gentle wave. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a round wooden cable drum wound with thick orange cable, its loose end trailing away to one side in a long gentle wave",
+  "references": [
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/HfHaltWire.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3621,
+   3622,
+   3623,
+   3624
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/VlfTrailedWire.png",
+   "why": "docs/development/submarine-signals.md, VL6 and VL17: a submarine's VLF fitting (Signals and Society 0.508.0; the owner's card vl-elf-when, 'With the boat's first receiver'). A fitting icon, so local (assets/AGENTS.md)"
+  }
+ },
+ {
+  "name": "elf-bell",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A round brass hand bell with a dark wooden handle, three short curved lines beside it as if it is ringing. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a round brass hand bell with a dark wooden handle, three short curved lines beside it as if it is ringing",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/StandingOrders.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Ledger.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3631,
+   3632,
+   3633,
+   3634
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/ElfBell.png",
+   "why": "docs/development/submarine-signals.md, VL16: a button of the ELF transmitter (Signals and Society 0.508.0). A button icon, so local (assets/AGENTS.md)"
+  }
+ },
+ {
+  "name": "elf-letter",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A narrow strip of cream paper tape with a row of small round punched holes along it, curling at one end. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a narrow strip of cream paper tape with a row of small round punched holes along it, curling at one end",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/StandingOrders.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Ledger.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3641,
+   3642,
+   3643,
+   3644
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/ElfLetter.png",
+   "why": "docs/development/submarine-signals.md, VL16: a button of the ELF transmitter (Signals and Society 0.508.0). A button icon, so local (assets/AGENTS.md)"
+  }
+ }
+]

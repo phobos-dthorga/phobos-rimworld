@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.WorldMap;
@@ -61,13 +62,48 @@ public sealed class VlfListener
     public PlanetTile Tile;
     public Map? Map;
     public Caravan? Caravan;
+    /// <summary>How far under the sea its aerial is, in metres (Radio 0.508.0, VL17): nought on land and on the surface; a boat under, her hull's depth, or
+    /// her trailed wire's while it streams. It hears only what the depth rule still carries that deep.</summary>
+    public double AerialDepthMetres;
+    /// <summary>A receiver fitted to a boat hears under way (Radio 0.508.0); a receiver in a case among a caravan's goods only at a halt.</summary>
+    public bool ListensUnderWay;
+    /// <summary>Those who read what came, where they are not the caravan's own walkers: a boat's crew, aboard her.</summary>
+    public List<Pawn>? Aboard;
+    /// <summary>The hulls that hear, for when each last heard home (Radio 0.508.0, VL16): a caravan's boats with a receiver fitted.</summary>
+    public List<Thing>? Hulls;
 
-    /// <summary>Whether it hears now: a home always, a caravan only at a halt, where someone can set the loop up and listen.</summary>
-    public bool Listening => Caravan == null || !Caravan.pather.MovingNow;
+    /// <summary>Whether it hears now: a home always, a fitted receiver always, a caravan's case only at a halt, where someone can set the loop up and listen.</summary>
+    public bool Listening => Caravan == null || ListensUnderWay || !Caravan.pather.MovingNow;
+
+    /// <summary>Whether its aerial is shallow enough for a signal heard so: the depth rule's reach against how deep it is.</summary>
+    public bool DeepEnough(VlfHeard heard) => heard.Heard && AerialDepthMetres <= heard.DepthMetres + 1e-9;
 
     /// <summary>The colony's own people there, who read what came.</summary>
     public IEnumerable<Pawn> People => Map != null ? Map.mapPawns.FreeColonistsSpawned
-        : Caravan?.PawnsListForReading.Where(static pawn => pawn.IsColonist && pawn.needs?.mood != null) ?? Enumerable.Empty<Pawn>();
+        : Aboard?.Where(static pawn => pawn.IsColonist && pawn.needs?.mood != null)
+          ?? Caravan?.PawnsListForReading.Where(static pawn => pawn.IsColonist && pawn.needs?.mood != null) ?? Enumerable.Empty<Pawn>();
+}
+
+/// <summary>
+/// What a caravan's own gear says of its listening, from a mod that knows the vehicles it is made of (Radio 0.508.0; docs/development/submarine-signals.md,
+/// VL6 and VL17): whether a receiver is fitted, how deep its aerial is, and who is aboard to read what comes. Null from a source that has nothing to say.
+/// </summary>
+public readonly record struct VlfEar(bool Receiver, double AerialDepthMetres, bool ListensUnderWay, List<Pawn>? Aboard, List<Thing>? Hulls = null);
+
+/// <summary>The sources of <see cref="VlfEar"/>, registered at start-up by the vehicles' side of the radio. Empty without Vehicle Framework: one empty loop.</summary>
+public static class VlfEars
+{
+    static readonly List<Func<Caravan, VlfEar?>> sources = new();
+
+    public static void Register(Func<Caravan, VlfEar?> source) => sources.Add(source);
+
+    /// <summary>The first thing a source says of a caravan, or null.</summary>
+    public static VlfEar? Of(Caravan caravan)
+    {
+        foreach (Func<Caravan, VlfEar?> source in sources)
+            if (source(caravan) is { } ear) return ear;
+        return null;
+    }
 }
 
 /// <summary>
@@ -97,8 +133,17 @@ public static class VlfListeners
         }
         foreach (Caravan caravan in Find.WorldObjects.Caravans)
         {
-            if (!caravan.IsPlayerControlled || !CarriesReceiver(caravan) || !caravan.PawnsListForReading.Any(CanListen)) continue;
-            list.Add(new VlfListener { Id = caravan.ID, Label = caravan.LabelCap, Tile = caravan.Tile, Caravan = caravan });
+            if (!caravan.IsPlayerControlled) continue;
+            // Radio 0.508.0 (VL17): a boat's fitted receiver, her depth, and her crew aboard, from the vehicles' side; a case in her hold is as deep as she is.
+            VlfEar? ear = VlfEars.Of(caravan);
+            if (!(ear is { Receiver: true } || CarriesReceiver(caravan))) continue;
+            List<Pawn>? aboard = ear?.Aboard;
+            if (!(aboard ?? caravan.PawnsListForReading).Any(CanListen)) continue;
+            list.Add(new VlfListener
+            {
+                Id = caravan.ID, Label = caravan.LabelCap, Tile = caravan.Tile, Caravan = caravan, Aboard = aboard, Hulls = ear?.Hulls,
+                AerialDepthMetres = ear?.AerialDepthMetres ?? 0.0, ListensUnderWay = ear is { Receiver: true, ListensUnderWay: true },
+            });
         }
         return list;
     }

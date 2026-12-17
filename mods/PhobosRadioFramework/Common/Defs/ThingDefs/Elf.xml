@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The ELF line (Radio 0.508.0; docs/development/submarine-signals.md, VL14 to VL16; the owner's cards of 16 Dec 2026, and vl-elf-when, "With the
+       boat's first receiver"). Not a building on its own: its aerial is the colony's power line running out from the hut's home, as D'thorga
+       Framework lays power lines across the world map, earthed at its far end (CompElfTransmitter, ElfLines). Its rock sets how deep the bell is
+       heard, about 300 m over all-granite [O, by card]. Its power comes two ways, the player's choice [O, by card: "Offer both a hut and fuel as two
+       choices to the player?"]: the home's grid, or fuel the hut burns while it sends. -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_ElfLine</defName>
+    <label>ELF line</label>
+    <description>A transmitter that drives the very lowest frequencies into a power line tens of kilometres long, earthed at both ends, so the ground between becomes part of the aerial. It is heard across the whole planet and hundreds of metres down into the sea, deepest over hard rock such as granite. It carries no conversation: a few code groups from a short book, and slow letters of a few words. Build an ELF transmitter.</description>
+    <baseCost>2500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_VlfGreat</li>
+    </prerequisites>
+    <researchViewX>15.00</researchViewX>
+    <researchViewY>6.40</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- The hut on the grid. It draws 20,000 W of the game's power while switched on [A: on our scale, as the VLF stations' are, between the first
+       station's 6,000 W and the great station's 30,000 W; the real line took 2.6 MW and radiated about 8 W, S]. It rings without a break, so it has
+       no standby. **A stand-in** picture until the paid one is picked: the coast station's, as the VLF stations have
+       (assets/phobos-radio/requests/elf-huts-paid.json). Costs, work and hit points authored [A]. -->
+  <ThingDef ParentName="BuildingBase" Name="PhobosRadio_ElfTransmitterBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/CoastStation</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4,8)</drawSize>
+      <drawOffset>(0.18,0,2.93)</drawOffset>
+      <shadowData>
+        <volume>(1.8,0.6,1.8)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <fillPercent>0.75</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <size>(2,2)</size>
+    <tickerType>Rare</tickerType>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <WorkToBuild>18000</WorkToBuild>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>PhobosRadio_Architect</designationCategory>
+    <researchPrerequisites>
+      <li>PhobosRadio_ElfLine</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_ElfTransmitterBase">
+    <defName>PhobosRadio_ElfTransmitter</defName>
+    <label>ELF transmitter</label>
+    <description>A transmitter hall that drives the very lowest frequencies, 76 Hz, into the colony's power line where it runs out from this home, so the line and the ground beneath it become one enormous aerial. While it works, every boat of yours with a VLF receiver hears its steady ringing anywhere on the planet, hundreds of metres down: deepest when the line runs over hard rock such as granite. It also sends code groups and slow letters of a few words, at a crawl. It needs a standing power line of at least two tiles from this home, and draws a great deal of power from the grid.</description>
+    <costList>
+      <Steel>400</Steel>
+      <ComponentIndustrial>10</ComponentIndustrial>
+    </costList>
+    <uiOrder>2117</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>20000</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_ElfTransmitter" />
+    </comps>
+  </ThingDef>
+
+  <!-- The hut that burns fuel: the same transmitter with its own generator, so a home whose grid cannot spare 20,000 W can still ring the bell
+       while its fuel lasts [O, by card: fuel as the second choice; A for the form: the record's "a fuel store at the line, filled by caravan" is
+       here a store at the hut, and a store out at the line waits]. It burns 60 chemfuel a day while it sends [A: about a chemfuel generator's rate
+       for its output], holds 300 (five days), and says how many days are left. With its fuel gone the bell falls silent. -->
+  <ThingDef ParentName="PhobosRadio_ElfTransmitterBase">
+    <defName>PhobosRadio_ElfTransmitterFuelled</defName>
+    <label>ELF transmitter, fuelled</label>
+    <description>The ELF transmitter with its own generator, burning chemfuel while it sends instead of drawing on the grid. It drives the colony's power line where it runs out from this home as one enormous aerial, so every boat of yours with a VLF receiver hears its steady ringing anywhere on the planet, hundreds of metres down, deepest over hard rock such as granite. It also sends code groups and slow letters of a few words. It needs a standing power line of at least two tiles from this home. When its fuel runs out, the ringing stops.</description>
+    <costList>
+      <Steel>480</Steel>
+      <ComponentIndustrial>12</ComponentIndustrial>
+    </costList>
+    <uiOrder>2118</uiOrder>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelCapacity>300</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="Phobos.Radio.CompProperties_ElfTransmitter">
+        <fuelPerDay>60</fuelPerDay>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- VL16: the short book of code groups [A for the four; S for the form: the real line sent short code groups]. Each takes 15 game minutes. -->
+  <Phobos.Radio.PhobosElfCodeDef>
+    <defName>PhobosRadio_ElfComeUpAndListen</defName>
+    <label>come up and listen</label>
+    <description>Home has something for them: come up to where the VLF broadcast reaches, and listen.</description>
+    <order>1</order>
+  </Phobos.Radio.PhobosElfCodeDef>
+  <Phobos.Radio.PhobosElfCodeDef>
+    <defName>PhobosRadio_ElfComeUpNow</defName>
+    <label>come up now</label>
+    <description>Something urgent waits for them: come up at once and listen for it.</description>
+    <urgent>true</urgent>
+    <order>2</order>
+  </Phobos.Radio.PhobosElfCodeDef>
+  <Phobos.Radio.PhobosElfCodeDef>
+    <defName>PhobosRadio_ElfStayDeep</defName>
+    <label>stay deep</label>
+    <description>Stay deep and quiet: there is nothing to come up for.</description>
+    <order>3</order>
+  </Phobos.Radio.PhobosElfCodeDef>
+  <Phobos.Radio.PhobosElfCodeDef>
+    <defName>PhobosRadio_ElfGoHome</defName>
+    <label>go home</label>
+    <description>The patrol is over: make for home.</description>
+    <order>4</order>
+  </Phobos.Radio.PhobosElfCodeDef>
+</Defs>

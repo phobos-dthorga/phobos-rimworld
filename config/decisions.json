@@ -20,6 +20,11 @@
      "context": "TB17. The real fourth choice is to place the boat under an ally's command. In the game the colony may be gone, or only cut off.",
      "options": [{"id": "sails-to-ally", "label": "She sails to an allied town and waits", "detail": "She stays the player's, with her crew; if home speaks again she answers it. Nothing is given away"}, {"id": "handed-over", "label": "She becomes the ally's", "detail": "Handed to the ally's faction with her loads, and the ally's goodwill rises a great deal; lost to the player"}, {"id": "both", "label": "Waits, and is handed over if home stays silent long", "detail": "Waits at the ally's town; after a set time more (say 30 days) she is handed over"}],
      "lean": "sails-to-ally", "why": "A silent home may only be cut off: nothing of the player's is lost for good unless they choose it.",
-     "from": "docs/development/strategic-submarine-tubes.md", "asked": "2026-12-17"}
+     "from": "docs/development/strategic-submarine-tubes.md", "asked": "2026-12-17"},
+    {"id": "elf-own-line", "question": "Should the ELF transmitter's aerial be the colony's own world power line?",
+     "context": "VL14. Built that way in Signals and Society 0.508.0: the longest run of the colony's live power line leading out from home, 2 to 12 tiles, scored by the rock under it. The record had a line of poles as a place of its own on the world map.",
+     "options": [{"id": "power-line", "label": "Keep it: the colony's own power line", "detail": "No new kind of place; the line's goodwill cost and cutting come from the Framework's lines, and one line serves both"}, {"id": "own-place", "label": "A line of its own on the world map", "detail": "Laid tile by tile as its own thing, carrying no power, so it can run where no power line is wanted"}, {"id": "either", "label": "Either: a power line, or a line of its own", "detail": "Both kinds count as the aerial; more to build and to explain"}],
+     "lean": "power-line", "why": "It reuses what is built, and a real ELF line was a long power line too, on ordinary poles.",
+     "from": "docs/development/submarine-signals.md", "asked": "2026-12-17"}
   ]
 }

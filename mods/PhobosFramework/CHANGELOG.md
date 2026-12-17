@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.754.0] - 2026-12-17 - Draft
+
+No setting is new or changed. For D'thorga Signals and Society's submarine receivers (docs/development/submarine-signals.md, VL17).
+
+### Added
+
+- **A submarine has a VLF receiver bay**, for the long-wave receiver that lets her hear home while she sails. Boats that stay on the
+  surface do not have one.
+
+### For modders
+
+- For modders: a loadout's part role may say onlyOnSubmersibles, the mirror of notOnSubmersibles, so it is added only to a design that
+  dives.
+
+### Save compatibility
+
+- Safe to add to a running save. A submarine already built gains the bay at the next load.
+
 ## [0.753.1] - 2026-12-17 - Draft
 
 No setting is new or changed. The owner asked on 17 Dec 2026 that everything of ours that should turn can; which buildings turn and why the rest wait is in docs/development/buildings-turn-2026-12-17.md, each choice the agent's for the owner to revise.

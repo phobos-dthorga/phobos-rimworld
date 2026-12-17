@@ -359,6 +359,9 @@ public class PartRoleSpec
     /// <summary>Left off a design that dives (one with CompProperties_PhobosSubmersible), Framework 0.359.0: submarine work is on the
     /// owner's back burner (20 Nov 2026), so what is added for boats in general is not added to them.</summary>
     public bool notOnSubmersibles;
+    /// <summary>Added only to a design that dives (Framework 0.754.0; docs/development/submarine-signals.md, VL6 and VL17): a boat's VLF
+    /// receiver bay, which a boat on the surface has no need of.</summary>
+    public bool onlyOnSubmersibles;
     /// <summary>Added only to a design on which this other role is bound (Framework 0.366.0: a searchlight mount only where there is a rotor
     /// drive). Read for a part added <see cref="PartToAdd.last"/>, when every other role is bound; elsewhere it is reported as a problem.</summary>
     public string? onlyWithRole;

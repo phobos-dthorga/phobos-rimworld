@@ -1,6 +1,6 @@
 # Signals and knowing where she is: the VLF band, the ELF line and her fix (15 Dec 2026)
 
-**Status (16 Dec 2026):** **every row is built or waits on a card.** **Slices 1 to 3 are built**: the VLF band, its sums, the depth rule,
+**Status (17 Dec 2026):** **every row is built or waits on a card.** **The boat's first receiver and the ELF line are built** (VL6's boat row, the first half of VL17, and VL14 to VL16; Signals and Society 0.508.0 with Framework 0.754.0: [the receiver](#the-boats-first-receiver-as-built-radio-05080-framework-07540), [the line](#the-elf-line-as-built-radio-05080)). **Slices 1 to 3 are built**: the VLF band, its sums, the depth rule,
 the receivers, the first station, the broadcast and one-way letters (VL1 to VL7, VL9, VL10; Signals and Society 0.496.0,
 [as built](#slice-1-and-2-as-built-radio-04960)), and the great station with its ice, filler and the flare (VL8, VL11 in part, VL12 in
 part; 0.497.0 with Framework 0.730.0, [as built](#slice-3-as-built-radio-04970)). **The owner answered the six vl- cards the same day**
@@ -302,6 +302,68 @@ Built 16 Dec 2026, under the same go as slices 1 and 2. What differs from the ro
 - **Saved**: each station's ice on each array, the array being heated, and its filler choice (`PhobosVlf_IceMm`, `PhobosVlf_Heating`,
   `PhobosVlf_Fill`). Safe to add to a running colony, as before.
 - **Tests**: rows 2613 to 2616 in the [test pass](in-game-test-pass.md); the ice in `tests/PhobosFramework.Rules.Tests/IcingRuleTests.cs`.
+
+## The boat's first receiver as built (Radio 0.508.0, Framework 0.754.0)
+
+Built 17 Dec 2026, on the owner's word that day ("If there's another strategic submarine slice or two after this one, you are welcome to
+continue"), as the first half of VL17 and VL6's boat row. It comes first because the owner's card `vl-elf-when` puts the ELF line "with
+the boat's first receiver". Masts at periscope depth, the repeater in the air, her fix and other factions' stations (the rest of VL17, and
+VL18 to VL20) are not built.
+
+- **A bay that only a submarine has** [A]: D'thorga Framework's boat loadout gains a **VLF receiver bay** (`VlfReceiverMount`, appended
+  last as lastOrder 5), marked with the new `onlyOnSubmersibles`, the mirror of `notOnSubmersibles`. A boat on the surface hears VLF on a
+  station's receiver like any place, so it has no such bay.
+- **Two fittings for it, one or the other** [A]: **VLF receiver** (a loop on the hull) and **VLF receiver and trailed wire**
+  (`Vlf.xml` in the Signals and Society vehicles folder), after VLF radio. Costs, weight, load and work are authored [A].
+- **Every listener now has a depth** [A; C for the rule]: `VlfListener.AerialDepthMetres`. A letter or broadcast is heard only where the
+  depth rule (VL5) still carries the station's signal that deep (`DeepEnough`); before this, a submerged boat carrying a receiver case
+  heard at any depth, which nothing had tested because no boat could carry one yet. Nought on land, so no home or caravan changes.
+- **Where her aerial is** [O for the wire's figures; A for the rest]: with the plain receiver, as deep as she is (her rung's depth, read
+  from `CompPhobosSubmersible`); with the wire, **1 m** (authored: the wire floats just under the surface) while she is no deeper than
+  **60 m** and no faster than **a third of her speed** (the owner's card, "60 m, at a third of her speed"), and her hull's depth otherwise.
+  The figures are the fitting's `VlfWireExtension`, so another boat may carry a longer wire. A receiver case in her hold listens from
+  her hull, as deep as the deepest boat of her caravan.
+- **A fitted receiver hears under way**, and her crew aboard read what comes (`VlfEar.Aboard`): a case among a caravan's goods still
+  hears only at a halt, as before.
+- **The choice of station for a letter** counts a boat too deep as not reached, by her metres too deep, so the letter goes to the station
+  that comes nearest and is sent as for one out of reach: she hears it if she is shallow enough at one of its sendings.
+- **The hook**: `VlfEars.Register` in the radio core, filled by `BoatVlf` in the vehicles' assembly, so the core never names a vehicle.
+- **Cost** (stated, not measured): nothing more by the tick. Once a game hour while the timetable has something waiting, one look at each
+  of the player's vehicle caravans' fittings; none for a caravan with no vehicle.
+- **Saved**: nothing new. The listener is made afresh at each look; the fittings are saved as every fitting is.
+- **Tests**: row 2670 in the [test pass](in-game-test-pass.md). The fitting icons wait on the local night run
+  (`assets/phobos-radio/requests/vlf-boat-fittings.json`).
+
+## The ELF line as built (Radio 0.508.0)
+
+Built 17 Dec 2026 with the boat's first receiver, on the owner's card `vl-elf-when` ("With the boat's first receiver") and their word that
+day. VL14 to VL16, with what is not built named at the end.
+
+- **The aerial is the colony's own world power line** [A, for the owner to revise: card `elf-own-line`]: rather than a new place on the
+  world map, the transmitter uses the longest run of live D'thorga Framework power line leading out from its home tile (`ElfLines`), at
+  least **2 tiles** and counted to at most **12** [A]. The Framework's lines already cost goodwill where they cross a town's land and can be
+  cut, so VL16's objecting towns and anyone who cuts the line come with it. Worked out once for each change to the power lines (their
+  `Version`), by a walk held to 512 steps.
+- **The rock decides its depth** (VL15) [O for 300 m; A for the weights]: each tile scores the mean of its rocks (granite 1, marble and
+  slate 0.6, sandstone and limestone 0.3, any other 0.5), the line the mean of its tiles; that share of the budget an all-granite line has
+  (300 m at 76 Hz's loss a metre, by VL5's rule) is how deep it is heard. `ElfRule`, game-free, with its tests.
+- **Two transmitters, the player's choice** (VL14) [O]: the **ELF transmitter**, 20,000 W from the home's power net, and the **ELF
+  transmitter, fuelled**, which carries 300 chemfuel and burns 60 a day while on the air; its inspect text gives the days left [A for the
+  figures]. Both after the new research **ELF line** (after the great station, 2500). Both use the coast station's picture as a stand-in;
+  their own pictures wait on the paid run (`assets/phobos-radio/requests/elf-huts-paid.json`, in the art list's waiting set).
+- **The bell** (VL16) [A for the book's wording]: **Ring a code group** offers four from a short book: come up and listen, come up now (sent
+  as a letter, the rest as messages), stay deep, go home. Each takes **15 minutes** on the line. **Send a slow letter** [O] takes free text
+  at **12 letters an hour**, at most **24** letters, and at most **6** items wait at once. Every boat whose aerial is within the line's depth
+  hears it, anywhere on the planet; land caravans hear it too.
+- **The heartbeat** (VL16) [A]: each game hour on the air, every vehicle in a listening caravan is marked as listening, and those in reach
+  as having heard home. `GameComponent_PhobosHomeHeard` keeps both (saved, by the hull's ID) for the boat's silence (TB17, in
+  [the tubes record](strategic-submarine-tubes.md)): `Silent(hull, hours)`. A VLF letter or broadcast she hears marks her too.
+- **Cost** (stated, not measured): nothing by the tick. Once a game hour for each transmitter on the air, one pass over the VLF listeners;
+  the line's tiles once for each change to the power lines.
+- **Not built**: a world-map view of each tile's rock before the player commits (VL15's planning view), recon satellites seeing the line,
+  and the boat's own answer to a long silence (TB17's).
+- **Tests**: rows 2671 and 2672 in the [test pass](in-game-test-pass.md). The two button icons wait on the local run
+  (`assets/phobos-radio/requests/vlf-boat-fittings.json`).
 
 ## The aerial's ground: a real footprint, waiting on the paid pictures (F8)
 

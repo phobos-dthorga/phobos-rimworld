@@ -1,0 +1,52 @@
+[
+ {
+  "name": "elf-transmitter",
+  "title": "ELF transmitter, a transmitter hall where a power line leaves it (PhobosRadio_ElfTransmitter)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 2048,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CoastStation.png",
+    "role": "our approved coast station from the same mod: match its outline weight, steel palette, lattice and wire drawing only; do not copy its viewpoint or shape: this station is seen almost straight down, its towers in a long line"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_ElfTransmitter: the ELF transmitter (Signals and Society 0.508.0; docs/development/submarine-signals.md, VL14), whose aerial is the colony's power line running out from it",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/ElfTransmitter.png",
+   "size": "a 2 by 2 footprint; drawSize (4, 8) as the stand-in has, the hall in the bottom half of the canvas, the pole and wires above it. Requested and shipped at 1024 by 2048; exported with --all-white for the white the insulators and wires enclose",
+   "why": "in the game world, so the paid route (assets/AGENTS.md); one try (the owner, 5 Dec 2026); it replaces the stand-in, the coast station's picture"
+  },
+  "prompt": "ALMOST STRAIGHT-DOWN VIEW, LIKE A MAP: the camera looks nearly straight down from high above, tipped only a little.\n\nCreate an ORIGINAL game building sprite of an extremely-low-frequency radio transmitter. In the bottom half of the canvas: a square concrete transmitter hall seen from above, its flat grey roof with two large square cooling vents and a small red warning lamp. A thick black cable and a row of heavy grey ceramic insulators lead out of the top of the hall toward the top edge of the canvas, where a single tall wooden pole stands with three wires running on off the top edge.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted steel greys, brick red and copper, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nDraw ONLY the station, alone on a plain pure white background. No text, letters, numbers, logos, people, animals, trees, roads or ground. No shadow outside the object."
+ },
+ {
+  "name": "elf-transmitter-fuelled",
+  "title": "ELF transmitter, fuelled: the same hall with its own generator and fuel tank (PhobosRadio_ElfTransmitterFuelled)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 2048,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CoastStation.png",
+    "role": "our approved coast station from the same mod: match its outline weight, steel palette, lattice and wire drawing only; do not copy its viewpoint or shape: this station is seen almost straight down, its towers in a long line"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosRadio_ElfTransmitterFuelled: the ELF transmitter (Signals and Society 0.508.0; docs/development/submarine-signals.md, VL14), whose aerial is the colony's power line running out from it",
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/ElfTransmitterFuelled.png",
+   "size": "a 2 by 2 footprint; drawSize (4, 8) as the stand-in has, the hall in the bottom half of the canvas, the pole and wires above it. Requested and shipped at 1024 by 2048; exported with --all-white for the white the insulators and wires enclose",
+   "why": "in the game world, so the paid route (assets/AGENTS.md); one try (the owner, 5 Dec 2026); it replaces the stand-in, the coast station's picture"
+  },
+  "prompt": "ALMOST STRAIGHT-DOWN VIEW, LIKE A MAP: the camera looks nearly straight down from high above, tipped only a little.\n\nCreate an ORIGINAL game building sprite of an extremely-low-frequency radio transmitter. In the bottom half of the canvas: a square concrete transmitter hall seen from above, its flat grey roof with two large square cooling vents and a small red warning lamp. Beside the hall on its right, a squat green diesel generator housing with a short black exhaust stack, and a round grey fuel tank on two concrete saddles. A thick black cable and a row of heavy grey ceramic insulators lead out of the top of the hall toward the top edge of the canvas, where a single tall wooden pole stands with three wires running on off the top edge.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted steel greys, brick red and copper, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nDraw ONLY the station, alone on a plain pure white background. No text, letters, numbers, logos, people, animals, trees, roads or ground. No shadow outside the object."
+ }
+]

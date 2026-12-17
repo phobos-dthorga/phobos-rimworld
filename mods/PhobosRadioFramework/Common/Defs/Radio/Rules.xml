@@ -735,5 +735,27 @@
       <hoursBetweenSends>8</hoursBetweenSends>
       <mostBytes>400</mostBytes>
     </vlf>
+    <!-- The ELF line (Radio 0.508.0; docs/development/submarine-signals.md, VL14 to VL16). 76 Hz [S: the American line]; about 300 m over the
+         best rock [O, by card]. The rocks' weights are an authored stand-in [A]: crystalline rock conducts worse than wet sedimentary rock, so a
+         line over it is the bigger antenna (I). Code groups 15 minutes [S: reportedly 15 minutes for three letters]; 12 letters an hour
+         (arithmetic); the rest authored [A]. -->
+    <elf>
+      <frequencyHz>76</frequencyHz>
+      <fullDepthMetres>300</fullDepthMetres>
+      <rocks>
+        <li><rock>Granite</rock><weight>1</weight></li>
+        <li><rock>Marble</rock><weight>0.6</weight></li>
+        <li><rock>Slate</rock><weight>0.6</weight></li>
+        <li><rock>Sandstone</rock><weight>0.3</weight></li>
+        <li><rock>Limestone</rock><weight>0.3</weight></li>
+      </rocks>
+      <otherRockWeight>0.5</otherRockWeight>
+      <leastTiles>2</leastTiles>
+      <mostTiles>12</mostTiles>
+      <codeGroupMinutes>15</codeGroupMinutes>
+      <lettersPerHour>12</lettersPerHour>
+      <mostLetters>24</mostLetters>
+      <mostWaiting>6</mostWaiting>
+    </elf>
   </Phobos.Radio.RadioRulesDef>
 </Defs>

@@ -1780,6 +1780,25 @@
           <lastOrder>4</lastOrder>
         </add>
       </li>
+      <li>
+        <!-- Framework 0.754.0 (docs/development/submarine-signals.md, VL6 and VL17; the owner's card vl-elf-when, "With the boat's first
+             receiver"): a bay inside a submarine for the Radio Framework's VLF receiver and, beside it, the drum of its trailed wire. Only
+             on a design that dives: a boat on the surface hears VLF on a station's receiver like any place. Appended last, lastOrder 5,
+             so a saved boat keeps its parts where they were. Health and hit weights the voice radio bay's [authored]. -->
+        <role>VlfReceiverMount</role>
+        <onlyOnSubmersibles>true</onlyOnSubmersibles>
+        <add>
+          <key>PhobosVlfReceiverMount</key>
+          <countsTowardDestruction>false</countsTowardDestruction>
+          <label>VLF receiver bay</label>
+          <health>15</health>
+          <depth>Internal</depth>
+          <hitWeight>0.05</hitWeight>
+          <cellsOf>Engine</cellsOf>
+          <last>true</last>
+          <lastOrder>5</lastOrder>
+        </add>
+      </li>
     </partRoles>
     <factoryFittings>
       <li MayRequire="PhobosDthorga.RadioFramework">PhobosFitting_MarineRadio</li>
