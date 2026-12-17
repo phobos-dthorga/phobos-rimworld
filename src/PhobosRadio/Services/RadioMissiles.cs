@@ -26,6 +26,8 @@ public static class RadioMissiles
     {
         RadarTargets.Register(new Targets());
         MissileDefence.Holds = Holds;
+        // A boat's standing order opens on what her crew heard (Radio 0.509.0; TB17): home's ELF heartbeat and VLF traffic, by hull.
+        StandingOrders.HomeSilent = static (hull, hours) => GameComponent_PhobosHomeHeard.Current?.Silent(hull, hours) == true;
         // The town remembers it as the living sky's crossfire does (LR11): struck from the air, with a radio of its knocked out.
         MissileStrikes.StruckTown += static (town, _, _) => TownHappenings.Happen(town, SkyTrafficDefOf.PhobosRadio_PastPlayStruck);
     }

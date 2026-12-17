@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.509.0] - 2026-12-17 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.755.0.
+
+### Added
+
+- **A submarine's standing order opens on what her crew heard**: once home's ELF bell and long-wave traffic have gone unheard for 3
+  days, her sealed order for a silent home is opened (docs/development/strategic-submarine-tubes.md, TB17).
+
+### Fixed
+
+- **A submarine's crew notice home has gone quiet even when the colony has no ELF line**: a boat with a VLF receiver counts her
+  silence from when she first listens.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
 ## [0.508.1] - 2026-12-17 - Draft
 
 The owner's picks of 17 Dec 2026. No setting is new or changed. Needs D'thorga Framework 0.754.0.

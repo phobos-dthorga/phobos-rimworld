@@ -355,8 +355,9 @@ day. VL14 to VL16, with what is not built named at the end.
   as a letter, the rest as messages), stay deep, go home. Each takes **15 minutes** on the line. **Send a slow letter** [O] takes free text
   at **12 letters an hour**, at most **24** letters, and at most **6** items wait at once. Every boat whose aerial is within the line's depth
   hears it, anywhere on the planet; land caravans hear it too.
-- **The heartbeat** (VL16) [A]: each game hour on the air, every vehicle in a listening caravan is marked as listening, and those in reach
-  as having heard home. `GameComponent_PhobosHomeHeard` keeps both (saved, by the hull's ID) for the boat's silence (TB17, in
+- **The heartbeat** (VL16) [A]: each game hour on the air, every boat in reach is marked as having heard home. Each game hour, with or
+  without a line, every vehicle with a fitted receiver is marked as listening, which starts her silence (0.509.0: before, only a
+  colony with an ELF line started it). `GameComponent_PhobosHomeHeard` keeps both (saved, by the hull's ID) for the boat's silence (TB17, in
   [the tubes record](strategic-submarine-tubes.md)): `Silent(hull, hours)`. A VLF letter or broadcast she hears marks her too.
 - **Cost** (stated, not measured): nothing by the tick. Once a game hour for each transmitter on the air, one pass over the VLF listeners;
   the line's tiles once for each change to the power lines.

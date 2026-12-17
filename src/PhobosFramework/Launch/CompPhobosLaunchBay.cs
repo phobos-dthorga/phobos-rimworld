@@ -157,7 +157,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel
             {
                 defaultLabel = "PhobosLaunchBay_FireLabel".Translate(),
                 defaultDesc = "PhobosLaunchBay_FireDesc".Translate(figures.reachKm.ToString("#,0").Named("REACH")),
-                icon = TexCommand.Attack,
+                icon = LaunchIcons.Fire,
                 action = Pick,
             };
             if (Refusal() is { } why) fire.Disable(why);
@@ -167,14 +167,14 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel
         {
             defaultLabel = "PhobosLaunchBay_ChooseLabel".Translate((Chosen?.LabelCap ?? "").Named("LOAD")),
             defaultDesc = "PhobosLaunchBay_ChooseDesc".Translate(),
-            icon = Chosen != null ? Widgets.GetIconFor(Chosen) : TexCommand.Install,
+            icon = LaunchIcons.ChooseLoad,
             action = OfferChoices,
         };
         yield return new Command_Toggle
         {
             defaultLabel = "PhobosLaunchBay_KeepLoadedLabel".Translate(),
             defaultDesc = "PhobosLaunchBay_KeepLoadedDesc".Translate(),
-            icon = TexCommand.RearmTrap,
+            icon = LaunchIcons.KeepLoaded,
             isActive = () => keepLoaded,
             toggleAction = () => keepLoaded = !keepLoaded,
         };
@@ -182,7 +182,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel
         {
             defaultLabel = "PhobosLaunchBay_UnloadLabel".Translate(),
             defaultDesc = "PhobosLaunchBay_UnloadDesc".Translate(),
-            icon = TexCommand.ClearPrioritizedWork,
+            icon = LaunchIcons.Unload,
             action = () => Messages.Message(Unload() ? "PhobosLaunchBay_Unloaded".Translate() : "PhobosLaunchBay_NotLoaded".Translate(), parent,
                 MessageTypeDefOf.TaskCompletion, historical: false),
         };
@@ -196,7 +196,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel
         foreach (ThingDef load in PhobosLaunchLoadExtension.AllOfKind(Props.loads))
         {
             ThingDef one = load;
-            options.Add(new FloatMenuOption(one.LabelCap, () => Choose(one), one, (ThingStyleDef?)null));
+            options.Add(LaunchIcons.Option(one, () => Choose(one)));
         }
         Find.WindowStack.Add(new FloatMenu(options));
     }

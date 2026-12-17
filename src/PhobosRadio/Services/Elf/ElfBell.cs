@@ -125,8 +125,6 @@ public sealed class GameComponent_PhobosElfBell : GameComponent
         List<VlfListener> hearing = Hearing(reach);
         // The heartbeat: every boat in reach heard home this hour.
         var home = GameComponent_PhobosHomeHeard.Current;
-        foreach (VlfListener listener in VlfListeners.All())
-            if (listener.Hulls is { Count: > 0 } hulls) home?.Listening(hulls);
         foreach (VlfListener listener in hearing)
             if (listener.Hulls is { Count: > 0 } hulls) home?.Heard(hulls);
         if (hearing.Count > 0 && Seen.Wants("radio.elf-heartbeat", line.parent))

@@ -96,6 +96,16 @@ sound you can hear, so its noise never gives it away.
   first. It works on a map and from the world map while she travels.
 - **She launches only on the surface or at launch depth (50 m)**, holding steady: deep, or while changing depth, the button is greyed
   and says why. **Every launch is loud**: listeners nearby can hear where she is.
+- **Standing order** (her button, on a map or at sea): the sealed order she carries for a silent home, opened only once her crew has
+  heard nothing from home by radio for 3 days (home's ELF bell and long-wave traffic, with D'thorga Signals and Society). Choose one:
+  - **Retaliate**: you name a town or camp on the world map as you write it (load a strike missile first); she fires everything she
+    can at it, through the same tubes, depth and two keys as by hand, and keeps trying each hour until she can.
+  - **Hold fire**: she waits at sea for word.
+  - **The captain's judgement**: whoever has her helm decides. A kind captain, or one low enough to break, holds fire; one with
+    bloodlust or a psychopath fires on the named place, if you named one; any other captain puts her under an ally.
+  - **Put herself under an ally**: once at sea on the world map, she sails to the nearest allied town by the sea and waits there,
+    still yours. With no ally in reach she holds fire.
+  - A letter tells you when she opens it, and when she hears home again it is sealed once more.
 - What the missile does when it lands, and the missile defence, are in [radar and air defence](radar.md#silos-our-own-missile-and-a-missile-defence).
 
 ## The two refits

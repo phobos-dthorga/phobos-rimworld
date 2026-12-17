@@ -1,0 +1,42 @@
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Framework.Launch;
+
+/// <summary>
+/// The launch buttons' own icons (Framework 0.755.0; the owner's picks of 17 Dec 2026, night 36), in
+/// <c>Textures/Phobos/Framework/UI/Launch/</c>. Each falls back to a game icon that always exists, never the red X.
+/// </summary>
+[StaticConstructorOnStartup]
+public static class LaunchIcons
+{
+    const string Folder = "Phobos/Framework/UI/Launch/";
+
+    public static readonly Texture2D ChooseLoad = Get("ChooseLoad", TexCommand.Install);
+    public static readonly Texture2D KeepLoaded = Get("KeepLoaded", TexCommand.RearmTrap);
+    public static readonly Texture2D Unload = Get("Unload", TexCommand.ClearPrioritizedWork);
+    public static readonly Texture2D TwoKeys = Get("TwoKeys", TexCommand.Attack);
+    public static readonly Texture2D StandingOrder = Get("StandingOrder", TexCommand.Draft);
+    public static readonly Texture2D ActOfWar = Get("ActOfWar", TexCommand.Attack);
+    public static readonly Texture2D WarheadPenetrator = Get("WarheadPenetrator", TexCommand.Attack);
+    public static readonly Texture2D WarheadSubmunitions = Get("WarheadSubmunitions", TexCommand.Attack);
+    public static readonly Texture2D WarheadHighBurst = Get("WarheadHighBurst", TexCommand.Attack);
+
+    /// <summary>The strike button's icon: two keys while that setting is on.</summary>
+    public static Texture2D Fire => Launch.TwoKeys.On ? TwoKeys : TexCommand.Attack;
+
+    /// <summary>A load's icon in a menu of loads: its warhead's, or the item's own for a plain blast or an interceptor.</summary>
+    public static Texture2D For(ThingDef load) => PhobosLaunchLoadExtension.Of(load)?.warhead switch
+    {
+        WarheadKind.Penetrator => WarheadPenetrator,
+        WarheadKind.Submunitions => WarheadSubmunitions,
+        WarheadKind.HighBurst => WarheadHighBurst,
+        _ => Widgets.GetIconFor(load),
+    };
+
+    /// <summary>A menu line for a load, with its icon.</summary>
+    public static FloatMenuOption Option(ThingDef load, System.Action action) => new(load.LabelCap, action, For(load), Color.white);
+
+    static Texture2D Get(string name, Texture2D fallback) => ContentFinder<Texture2D>.Get(Folder + name, reportFailure: false) ?? fallback;
+}

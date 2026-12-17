@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.755.0] - 2026-12-17 - Draft
+
+The owner's three cards of 17 Dec 2026 on the standing order (docs/development/strategic-submarine-tubes.md, TB17), and the owner's
+picks of the launch icons. No setting is new or changed. Who counts as her captain, and how the ally is chosen, are the agent's
+choices for the owner to revise. A silent home is known from D'thorga Signals and Society 0.509.0; without it no order is opened.
+
+### Added
+
+- **A submarine carries a standing order for a silent home**: retaliate on a place you name, hold fire, the captain's judgement,
+  or put herself under an ally. She opens it only after her crew has heard nothing from home by radio for 3 days, does only what you
+  wrote, and seals it again when home is heard.
+- **The launch buttons have their own icons**: choose the missile, keep it loaded, take it out, two keys, the standing order, and
+  each warhead in the menus. Over a place a strike would turn into an enemy, the pointer shows an act-of-war mark.
+- For modders: StandingOrderRule (Phobos.Framework.Rules) decides what an opened order does, StandingOrders.HomeSilent says whether a
+  hull's home is silent, and LaunchIcons holds the launch icons.
+
+### Save compatibility
+
+- Safe to add to a running save. A boat's order, its named place and whether it is open are saved with her.
+
 ## [0.754.0] - 2026-12-17 - Draft
 
 No setting is new or changed. For D'thorga Signals and Society's submarine receivers (docs/development/submarine-signals.md, VL17).

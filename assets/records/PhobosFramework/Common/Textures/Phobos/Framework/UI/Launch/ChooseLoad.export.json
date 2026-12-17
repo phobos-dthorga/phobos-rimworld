@@ -1,0 +1,28 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/ChooseLoad.png",
+  "source": "assets/phobos-submarines/generated/launch-chooseload/launch-chooseload-3602.png",
+  "source_sha256": "b1ebdac1aa7438e2defc877a0a7fe1eb25498eb5c85b42cd1f863a6f6546ba3b",
+  "target_sha256": "73f6162d664bb83bf35f25741d4977b7b823f7559a39350fc66784115c902609",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "b1ebdac1aa7438e2defc877a0a7fe1eb25498eb5c85b42cd1f863a6f6546ba3b",
+  "holes": [],
+  "white_left": [
+    {
+      "share": 0.011,
+      "flat": 0.84,
+      "at": [
+        371,
+        113
+      ]
+    }
+  ],
+  "date": "2026-12-17T16:07:40",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/TwoKeys.png",
+  "source": "assets/phobos-submarines/generated/launch-twokeys/launch-twokeys-3633.png",
+  "source_sha256": "c91ce9fb8a42f3a74dfff5b43f72b5b76cfda4f2af997f17a8d8df1ffee30717",
+  "target_sha256": "393b367d9d733c14d1c3fdddd74d129b3b0375034a84f40534112d957af3c363",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "c91ce9fb8a42f3a74dfff5b43f72b5b76cfda4f2af997f17a8d8df1ffee30717",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-17T16:07:49",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

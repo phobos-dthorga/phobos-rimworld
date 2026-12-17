@@ -1,0 +1,44 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/ActOfWar.png",
+  "source": "assets/phobos-submarines/generated/launch-actofwar/launch-actofwar-3653.png",
+  "source_sha256": "20dc4916b79b29b1c9778eaec2a0c43f2184043da19d4056dbe8e4be2248bd81",
+  "target_sha256": "c891c71c3a8915d4a0391b3c5f9d5086eb49227845da56c69e032ecf5c3a814b",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "20dc4916b79b29b1c9778eaec2a0c43f2184043da19d4056dbe8e4be2248bd81",
+  "holes": [],
+  "white_left": [
+    {
+      "share": 0.0036,
+      "flat": 0.91,
+      "at": [
+        308,
+        632
+      ]
+    },
+    {
+      "share": 0.0032,
+      "flat": 0.91,
+      "at": [
+        467,
+        340
+      ]
+    },
+    {
+      "share": 0.0032,
+      "flat": 0.9,
+      "at": [
+        389,
+        487
+      ]
+    }
+  ],
+  "date": "2026-12-17T16:07:54",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

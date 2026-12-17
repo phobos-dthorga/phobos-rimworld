@@ -771,6 +771,10 @@
     "2670": [{"key": "radio.vlf-heard", "variant": "boat", "expect": {"marginDb": ">= 0", "aerialMetres": "<= 60"}}],
     "2671": [{"key": "radio.elf-heartbeat", "expect": {"tiles": ">= 2", "reachMetres": "> 0"}}, {"key": "radio.elf-sent", "variant": "code"}],
     "2672": [{"key": "radio.elf-sent", "variant": "letter"}],
+    "2673": {"parts": {
+      "strike opened": [{"key": "framework.standing-order", "variant": "Strike"}],
+      "ally opened": [{"key": "framework.standing-order", "variant": "Ally"}]
+    }},
     "2613": {"parts": {"an array is heated": [{"key": "radio.vlf-ice", "variant": "heating", "expect": {"iceMm": ">= 6", "inUse": "= 1"}}], "it is cleared": [{"key": "radio.vlf-ice", "variant": "cleared"}]}},
     "2614": ["radio.vlf-standby"],
     "2615": ["radio.vlf-flare"],

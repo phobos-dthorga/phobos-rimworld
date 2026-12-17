@@ -33,11 +33,12 @@ public class CompProperties_PhobosLaunchTubes : VehicleCompProperties
 /// A vehicle's launch tubes, each a bay holding one load (Framework 0.747.0; TB1 and TB13): for now strike loads only, put in from the vehicle's own
 /// hold and fired at a place on the world map through the same orders as a land silo (<see cref="MissileOrders"/>). It launches on a map or from the
 /// world map, surfaced or at a depth its ladder marks for launching, never deep or moving between depths (SF1's ladder). With several kinds of
-/// warhead aboard (Framework 0.751.0), the player chooses which to fire. Every launch is a loud
-/// moment for finding her (TB14, SF16). An interceptor in a tube, and the two keys of TB16, wait for their own slices.
+/// warhead aboard (Framework 0.751.0), the player chooses which to fire; her standing order for a silent home is the other file of this class
+/// (Framework 0.755.0, TB17). Every launch is a loud
+/// moment for finding her (TB14, SF16). An interceptor in a tube waits for its own slice.
 /// <para>Saved: what each tube holds, by defName. Cost: nothing between orders; gizmos read a short list.</para>
 /// </summary>
-public class CompPhobosLaunchTubes : VehicleComp
+public partial class CompPhobosLaunchTubes : VehicleComp
 {
     List<string> tubes = new();
 
@@ -153,7 +154,7 @@ public class CompPhobosLaunchTubes : VehicleComp
         {
             defaultLabel = "PhobosTubes_FireLabel".Translate(loaded.Named("COUNT"), Props.tubes.Named("TUBES")),
             defaultDesc = "PhobosTubes_FireDesc".Translate(),
-            icon = TexCommand.Attack,
+            icon = LaunchIcons.Fire,
             action = ChooseAndPick,
         };
         if (Refusal() is { } why) fire.Disable(why);
@@ -162,7 +163,7 @@ public class CompPhobosLaunchTubes : VehicleComp
         {
             defaultLabel = "PhobosTubes_LoadLabel".Translate(),
             defaultDesc = "PhobosTubes_LoadDesc".Translate(),
-            icon = TexCommand.Install,
+            icon = LaunchIcons.ChooseLoad,
             action = () => Messages.Message("PhobosTubes_Loaded".Translate(LoadFromHold().Named("COUNT")), MessageTypeDefOf.TaskCompletion, historical: false),
         };
         if (!InHold.Any()) load.Disable("PhobosTubes_NoneInHold".Translate());
@@ -172,11 +173,12 @@ public class CompPhobosLaunchTubes : VehicleComp
         {
             defaultLabel = "PhobosTubes_UnloadLabel".Translate(),
             defaultDesc = "PhobosTubes_UnloadDesc".Translate(),
-            icon = TexCommand.ClearPrioritizedWork,
+            icon = LaunchIcons.Unload,
             action = () => Messages.Message("PhobosTubes_Unloaded".Translate(UnloadToHold().Named("COUNT")), MessageTypeDefOf.TaskCompletion, historical: false),
         };
         if (loaded == 0) unload.Disable("PhobosTubes_Empty".Translate());
         yield return unload;
+        yield return OrderButton();
     }
 
     /// <summary>With one kind of load aboard, straight to the targeter; with several, which to fire first.</summary>
@@ -188,7 +190,7 @@ public class CompPhobosLaunchTubes : VehicleComp
             Pick(kinds[0]);
             return;
         }
-        Find.WindowStack.Add(new FloatMenu(kinds.Select(def => new FloatMenuOption(def.LabelCap, () => Pick(def), def, (ThingStyleDef?)null)).ToList()));
+        Find.WindowStack.Add(new FloatMenu(kinds.Select(def => LaunchIcons.Option(def, () => Pick(def))).ToList()));
     }
 
     void Pick(ThingDef which) => MissileOrders.Pick(() => From, () => PhobosLaunchLoadExtension.Of(which), tile => Strike(which, tile));
@@ -197,6 +199,7 @@ public class CompPhobosLaunchTubes : VehicleComp
     {
         base.PostExposeData();
         Scribe_Collections.Look(ref tubes, "PhobosTubes", LookMode.Value);
+        ExposeOrder();
         if (Scribe.mode == LoadSaveMode.PostLoadInit) tubes ??= new List<string>();
     }
 }

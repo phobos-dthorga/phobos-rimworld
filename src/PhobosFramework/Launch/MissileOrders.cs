@@ -3,6 +3,7 @@ using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
+using UnityEngine;
 using Verse;
 
 namespace Phobos.Framework.Launch;
@@ -50,6 +51,20 @@ public static class MissileOrders
         return WouldStartWar(to) is { } faction ? line + "\n" + "PhobosLaunchBay_StartsWar".Translate(faction.Name.Named("FACTION")).Resolve() : line;
     }
 
+    /// <summary>
+    /// The targeter's line, and the act-of-war mark beside the cursor over a place the strike would turn into an enemy. The game asks for the
+    /// line from inside its own drawing of the targeter, so the mark is drawn there, beside the game's own pointer icon (32 px, 8 px off the cursor).
+    /// </summary>
+    static string LookAndMark(PlanetTile from, PhobosLaunchLoadExtension? figures, PlanetTile to)
+    {
+        if (to.Valid && WouldStartWar(to) != null && Event.current is { type: EventType.Repaint })
+        {
+            Vector2 mouse = Event.current.mousePosition;
+            GUI.DrawTexture(new Rect(mouse.x + 44f, mouse.y + 8f, 32f, 32f), LaunchIcons.ActOfWar);
+        }
+        return Look(from, figures, to);
+    }
+
     /// <summary>Opens the world map's targeter for a strike from <paramref name="from"/>; <paramref name="fire"/> runs on a tile that passes.</summary>
     public static void Pick(Func<PlanetTile> from, Func<PhobosLaunchLoadExtension?> figures, Action<PlanetTile> fire)
     {
@@ -64,6 +79,6 @@ public static class MissileOrders
                 fire(target.Tile);
                 return true;
             }, canTargetTiles: true, mouseAttachment: TexCommand.Attack, closeWorldTabWhenFinished: true, onUpdate: null,
-            extraLabelGetter: target => Look(from(), figures(), target.Tile), canSelectTarget: null, originForClosest: null, showCancelButton: true);
+            extraLabelGetter: target => LookAndMark(from(), figures(), target.Tile), canSelectTarget: null, originForClosest: null, showCancelButton: true);
     }
 }

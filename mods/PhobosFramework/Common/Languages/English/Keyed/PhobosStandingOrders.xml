@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A boat's standing order for a silent home (Framework 0.755.0; docs/development/strategic-submarine-tubes.md, TB17). -->
+  <PhobosStanding_Label>Standing order: {ORDER}</PhobosStanding_Label>
+  <PhobosStanding_Desc>The sealed order she carries for a silent home. It is opened only once her crew has heard nothing from home by radio for {HOURS} hours, and it does only what you write here. When home is heard again it closes, and she answers to you as before.</PhobosStanding_Desc>
+  <PhobosStanding_OrderNone>none</PhobosStanding_OrderNone>
+  <PhobosStanding_OrderRetaliate>retaliate</PhobosStanding_OrderRetaliate>
+  <PhobosStanding_OrderHoldFire>hold fire</PhobosStanding_OrderHoldFire>
+  <PhobosStanding_OrderJudgement>the captain's judgement</PhobosStanding_OrderJudgement>
+  <PhobosStanding_OrderAlly>put herself under an ally</PhobosStanding_OrderAlly>
+  <PhobosStanding_RetaliateNeedsLoad>{ORDER} (load a strike missile first, to name its place)</PhobosStanding_RetaliateNeedsLoad>
+  <PhobosStanding_Written>{BOAT}'s standing order is now: {ORDER}. {PLACE}</PhobosStanding_Written>
+  <PhobosStanding_Sealed>The order is sealed: home is still heard.</PhobosStanding_Sealed>
+  <PhobosStanding_Opened>The order is open: {ACT}</PhobosStanding_Opened>
+  <PhobosStanding_Waits>It waits: {WHY}</PhobosStanding_Waits>
+  <PhobosStanding_WaitsAtSea>she sails once she is at sea on the world map.</PhobosStanding_WaitsAtSea>
+  <PhobosStanding_NoAllyReach>no allied town by the sea is in reach.</PhobosStanding_NoAllyReach>
+  <PhobosStanding_ActStrike>she fires on {PLACE}.</PhobosStanding_ActStrike>
+  <PhobosStanding_ActHold>she holds fire and waits at sea for word.</PhobosStanding_ActHold>
+  <PhobosStanding_ActAlly>she sails to the nearest allied town by the sea and waits there, still yours.</PhobosStanding_ActAlly>
+  <PhobosStanding_Captain>Her captain, {CAPTAIN}, {LEANING}</PhobosStanding_Captain>
+  <PhobosStanding_LeaningSteady>weighs it coolly, and puts her under an ally.</PhobosStanding_LeaningSteady>
+  <PhobosStanding_LeaningGentle>will not fire on a guess.</PhobosStanding_LeaningGentle>
+  <PhobosStanding_LeaningBloodthirsty>wants blood for the silence.</PhobosStanding_LeaningBloodthirsty>
+  <PhobosStanding_OpenLabel>{BOAT} opens her orders</PhobosStanding_OpenLabel>
+  <PhobosStanding_OpenText>{BOAT}'s crew has heard nothing from home by radio for {HOURS} hours, and she has opened her standing order: {ORDER}.\n\n{ACT}\n\n{WHY}</PhobosStanding_OpenText>
+  <PhobosStanding_HeardLabel>{BOAT} hears home again</PhobosStanding_HeardLabel>
+  <PhobosStanding_HeardText>{BOAT}'s crew hears home again. Her standing order is sealed once more, and she answers to you.</PhobosStanding_HeardText>
+  <PhobosStanding_Sails>{BOAT} sails for {TOWN}, an ally, to wait there.</PhobosStanding_Sails>
+</LanguageData>
