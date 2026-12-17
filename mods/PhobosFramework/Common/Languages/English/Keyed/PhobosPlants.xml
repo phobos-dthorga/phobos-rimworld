@@ -8,6 +8,9 @@
   <PhobosPlant_LinkEmpty>Nothing to take from {NETWORK}.</PhobosPlant_LinkEmpty>
   <PhobosPlant_LinkFull>No room in {NETWORK}.</PhobosPlant_LinkFull>
   <PhobosPlant_RimefellerPipeline>Rimefeller's oil pipeline</PhobosPlant_RimefellerPipeline>
+  <!-- A store joined both ways to another mod's tanks that holds another of its goods (Framework 0.745.0, TF6): it stays apart. -->
+  <PhobosPlant_LinkKeptApart>Holds {GOOD}: kept apart from {NETWORK}.</PhobosPlant_LinkKeptApart>
+  <PhobosPlant_LinkOtherSomething>something else</PhobosPlant_LinkOtherSomething>
 
   <!-- The window (Framework 0.424.0): the machine cut open, its readings and its parts. -->
   <PhobosPlant_Button>Look inside</PhobosPlant_Button>
@@ -38,18 +41,27 @@
   <PhobosPlant_HatchEmptiedTip>Haulers take out what is ready. A full bin stops the machine.</PhobosPlant_HatchEmptiedTip>
   <!-- A hatch both ways: a tank between the works and whoever uses its goods (Framework 0.741.0). -->
   <PhobosPlant_HatchKept>Keep by levels</PhobosPlant_HatchKept>
-  <PhobosPlant_HatchKeptTip>Haulers bring goods in and take them out again by the levels below. With this off, they leave it alone.</PhobosPlant_HatchKeptTip>
+  <PhobosPlant_HatchKeptTip>Haulers bring goods in and take them out again by the levels below, and so does a pipeline it is joined to. With this off, it is left alone.</PhobosPlant_HatchKeptTip>
   <PhobosPlant_FillTo>Fill to</PhobosPlant_FillTo>
   <PhobosPlant_FillToTip>Haulers bring goods in until the tank is this full.</PhobosPlant_FillToTip>
   <PhobosPlant_KeepAtLeast>Keep at least</PhobosPlant_KeepAtLeast>
   <PhobosPlant_KeepAtLeastTip>Haulers never take the tank below this. An order by hand still can.</PhobosPlant_KeepAtLeastTip>
+  <!-- A tank joined both ways to a pipeline's own tanks (Framework 0.745.0, TF6): how it shares with them. -->
+  <PhobosPlant_Pipeline>Pipeline</PhobosPlant_Pipeline>
+  <PhobosPlant_PipelineTip>How this tank shares with the pipeline's own tanks, always within the levels above.</PhobosPlant_PipelineTip>
+  <PhobosPlant_PipelineEven>Even out</PhobosPlant_PipelineEven>
+  <PhobosPlant_PipelineEvenTip>Takes while the pipeline's tanks are fuller than this one and gives while they are emptier, so each serves the other.</PhobosPlant_PipelineEvenTip>
+  <PhobosPlant_PipelineOverflow>Overflow</PhobosPlant_PipelineOverflow>
+  <PhobosPlant_PipelineOverflowTip>Takes only what the pipeline's tanks have no room for, and gives back only when they are nearly dry.</PhobosPlant_PipelineOverflowTip>
+  <PhobosPlant_PipelineOnlyGive>Only give</PhobosPlant_PipelineOnlyGive>
+  <PhobosPlant_PipelineOnlyGiveTip>Never takes from the pipeline, and fills the pipeline's tanks while they have room.</PhobosPlant_PipelineOnlyGiveTip>
   <PhobosPlant_KeepOut>Leave out</PhobosPlant_KeepOut>
   <PhobosPlant_KeepOutTip>How many of the goods haulers leave about the colony for whoever uses them. They bring in only what is beyond this, and take more out when fewer are left.</PhobosPlant_KeepOutTip>
   <PhobosPlant_TankHolds>Holds {KG} kg of {GOOD}, {FULL} full</PhobosPlant_TankHolds>
   <PhobosPlant_TankEmpty>Empty. It takes the first that comes of {GOODS}.</PhobosPlant_TankEmpty>
   <PhobosPlant_TankEmptyNothing>Empty, and nothing is to be brought to it.</PhobosPlant_TankEmptyNothing>
   <PhobosPlant_TankOther>Holds something its hatch cannot give out.</PhobosPlant_TankOther>
-  <PhobosPlant_GoodTip>{GOOD}, {WEIGHT} kg each. Haulers bring it here while this is lit.</PhobosPlant_GoodTip>
+  <PhobosPlant_GoodTip>{GOOD}, {WEIGHT} kg each. Haulers bring it here, and a pipeline it is joined to sends it, only while this is lit.</PhobosPlant_GoodTip>
   <PhobosPlant_Mend>Mend</PhobosPlant_Mend>
   <PhobosPlant_MendLeave>Leave it</PhobosPlant_MendLeave>
   <PhobosPlant_MendBelow>Mend below</PhobosPlant_MendBelow>

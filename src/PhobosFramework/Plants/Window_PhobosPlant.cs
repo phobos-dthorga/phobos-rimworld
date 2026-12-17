@@ -273,7 +273,7 @@ public sealed class Window_PhobosPlant : KitPanel
     {
         int vessel = run.Spec.Vessel(hatch.vessel);
         (double held, double room) = PlantHands.Stock(comp, hatch);
-        var row = new Rect(0f, y, width, HatchHeight + (hatch.both ? 3 * LevelHeight : 0f) - 4f);
+        var row = new Rect(0f, y, width, HatchHeight + (hatch.both ? LevelRows(hatch) * LevelHeight : 0f) - 4f);
         Widgets.DrawHighlightIfMouseover(row);
         string amount = "PhobosPlant_HatchAmount".Translate(held.ToString("F0").Named("HELD"), (held + room).ToString("F0").Named("MOST")).Resolve();
         float amountWidth;
@@ -319,10 +319,23 @@ public sealed class Window_PhobosPlant : KitPanel
             i => HatchLevels.KeepSteps[i].ToStringPercent(), i => Mathf.Approximately(levels.keepAtLeast, HatchLevels.KeepSteps[i]), i => comp.SetKeepAtLeast(hatch, HatchLevels.KeepSteps[i]));
         LevelRow(top + 2 * LevelHeight, width, "PhobosPlant_KeepOut".Translate(), "PhobosPlant_KeepOutTip".Translate(), HatchLevels.OutSteps.Length,
             i => HatchLevels.OutSteps[i].ToString(), i => levels.keepOut == HatchLevels.OutSteps[i], i => comp.SetKeepOut(hatch, HatchLevels.OutSteps[i]));
-        y += 3 * LevelHeight;
+        // Joined both ways to another mod's tanks (Framework 0.745.0, TF6): how it shares with them, the owner's "A switch per tank".
+        if (comp.JoinedBothWays(hatch) != null)
+        {
+            LinkShare[] ways = { LinkShare.Even, LinkShare.Overflow, LinkShare.OnlyGive };
+            string[] words = { "PhobosPlant_PipelineEven".Translate(), "PhobosPlant_PipelineOverflow".Translate(), "PhobosPlant_PipelineOnlyGive".Translate() };
+            string[] tips = { "PhobosPlant_PipelineEvenTip".Translate(), "PhobosPlant_PipelineOverflowTip".Translate(), "PhobosPlant_PipelineOnlyGiveTip".Translate() };
+            LevelRow(top + 3 * LevelHeight, width, "PhobosPlant_Pipeline".Translate(), "PhobosPlant_PipelineTip".Translate(), ways.Length, i => words[i],
+                i => levels.pipeline == ways[i], i => comp.SetPipeline(hatch, ways[i]), i => tips[i]);
+        }
+        y += LevelRows(hatch) * LevelHeight;
     }
 
-    static void LevelRow(float y, float width, string label, string tip, int steps, Func<int, string> words, Func<int, bool> chosen, Action<int> choose)
+    /// <summary>The level rows a hatch both ways shows: three, and a fourth where it is joined both ways to another mod's tanks.</summary>
+    int LevelRows(PlantHatch hatch) => comp.JoinedBothWays(hatch) != null ? 4 : 3;
+
+    static void LevelRow(float y, float width, string label, string tip, int steps, Func<int, string> words, Func<int, bool> chosen, Action<int> choose,
+        Func<int, string>? tips = null)
     {
         var name = new Rect(8f, y, LevelLabelWidth, 22f);
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft)) Widgets.Label(name, label.Truncate(LevelLabelWidth));
@@ -330,7 +343,7 @@ public sealed class Window_PhobosPlant : KitPanel
         float x = name.xMax, each = (width - x - 6f) / steps - 4f;
         for (int i = 0; i < steps; i++, x += each + 4f)
         {
-            if (KitRows.Toggle(new Rect(x, y, each, 22f), words(i), chosen(i), tip)) choose(i);
+            if (KitRows.Toggle(new Rect(x, y, each, 22f), words(i), chosen(i), tips?.Invoke(i) ?? tip)) choose(i);
         }
     }
 

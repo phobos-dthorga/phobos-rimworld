@@ -63,7 +63,7 @@ public static class PlantHands
     /// The good a hatch both ways is for now: what its store holds, or, while it is empty, what somebody is already bringing, so two haulers never bring two goods
     /// into one store at once.
     /// </summary>
-    static int HeldForNow(CompPhobosPlant comp, PlantHatch hatch, Pawn except)
+    internal static int HeldForNow(CompPhobosPlant comp, PlantHatch hatch, Pawn? except)
     {
         int heldFor = comp.HeldFor(hatch);
         if (heldFor != OneGoodRule.Any) return heldFor;

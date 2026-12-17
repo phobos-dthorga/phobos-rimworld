@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.745.0] - 2026-12-17 - Draft
+
+No mod setting is new or changed; each tank's window has a new Pipeline row. With D'thorga Chemistry 0.14.0 (the tank farm's TF6:
+the fuel tank on Rimefeller's chemfuel pipeline). A switch per tank is the owner's choice; the rule's figures are agent-authored.
+
+### Added
+
+- **A tank can share with another mod's tanks, the way its window says**: Even out (as it starts) takes while they are fuller and
+  gives while they are emptier; Overflow takes only what they have no room for and gives back only when they are nearly dry; Only
+  give never takes. It never goes above its Fill to level nor below its Keep at least. A tank holding another good stays apart, and
+  its line says so.
+- For modders: a plant link takes both and good, the good being one of its store's hatch both ways (PlantLinkRule.Share, LinkShare).
+
+### Save compatibility
+
+- Safe: each tank saves its Pipeline choice; older saves start on Even out.
+
 ## [0.744.0] - 2026-12-17 - Draft
 
 No setting is new or changed. With D'thorga Chemistry 0.13.0 (the tank farm's TF5: the heated asphalt tank and the dry bulk silo).

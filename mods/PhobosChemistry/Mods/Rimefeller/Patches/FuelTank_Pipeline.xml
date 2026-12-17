@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The fuel tank on Rimefeller's chemfuel pipeline (Chemistry 0.14.0; docs/development/tank-farm.md, TF6), loaded only with Rimefeller: either mod's tanks serve
+       the other. The tank gets Rimefeller's own pipe part, as the crude column has, so a Rimefeller pipe touching it joins it. Joined, a tank of chemfuel shares
+       with the pipeline's own tanks (Framework 0.745.0, a link both ways) the way its window's Pipeline row says (the owner's card of 17 Dec 2026, "A switch
+       per tank"): evening out, keeping their overflow, or only giving, never above its Fill to level nor below its Keep at least. A tank of rocket kerosene keeps apart, and says so. Rimefeller's own users draw only on
+       Rimefeller's tanks, so a pipeline needs one of them for ours to serve it. Authored [A]: a unit of the pipeline's chemfuel is 0.8 kg, split 30/45/25 into
+       the light, middle and heavy cuts as the tank's hatch splits a can; 200 units an hour, which is 160 kg. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_FuelTank"]/comps</xpath>
+    <value>
+      <li Class="Rimefeller.CompProperties_Pipe" />
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_FuelTank"]</xpath>
+    <value>
+      <links>
+        <li>
+          <vessel>fuel</vessel><network>Rimefeller:chemfuel</network><both>true</both><good>Chemfuel</good>
+          <substance>PhobosMatter_Naphtha</substance><with><li>PhobosMatter_Kerosene</li><li>PhobosMatter_GasOil</li></with>
+          <mixture>
+            <li><substance>PhobosMatter_Naphtha</substance><share>0.30</share></li>
+            <li><substance>PhobosMatter_Kerosene</substance><share>0.45</share></li>
+            <li><substance>PhobosMatter_GasOil</substance><share>0.25</share></li>
+          </mixture>
+          <kilograms>0.8</kilograms><unitsPerHour>200</unitsPerHour>
+        </li>
+      </links>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="PhobosChemistry_FuelTank"]/description</xpath>
+    <value>
+      <description>A big steel tank for one liquid fuel at a time: rocket kerosene or chemfuel. It takes the first that comes, and is then for that fuel until it is empty. Haulers bring the fuel in and take it out again by the levels set in its window, leaving some about the colony for whoever burns it. Laid on the oil pipeline, a tank of chemfuel shares with the pipeline's own tanks as its window says: evening out with them, keeping their overflow, or only giving to them. A tank of rocket kerosene keeps apart. The gauge in its roof shows how full it is, in the colour of the fuel.</description>
+    </value>
+  </Operation>
+</Patch>

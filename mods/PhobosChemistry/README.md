@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.13.0, built 17 December 2026 for House D'thorga.
+Version 0.14.0, built 17 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -48,6 +48,12 @@ Version 0.13.0, built 17 December 2026 for House D'thorga.
   What the colony runs short of is carried straight to a lime kiln that wants it.
 - **The crude column needs Rimefeller**, and is not there without it. It takes crude from Rimefeller's oil pipeline and gives chemfuel
   back to it; **Rimefeller's own refinery is untouched**, and both can work on one pipeline.
+- **A fuel tank on Rimefeller's pipeline evens out with Rimefeller's own tanks** (with Rimefeller only): lay a Rimefeller pipe to it,
+  and choose in the tank's window under **Pipeline**: **Even out** (as it starts) takes while they are fuller and gives while they
+  run low, **Overflow** keeps only what they have no room for, **Only give** never takes; all within its **Fill to** and **Keep at
+  least** levels. **An empty tank fills with chemfuel from the pipeline**: untick chemfuel in its window, or keep the pipe
+  away, to keep it for rocket kerosene. A tank of rocket kerosene keeps apart. **Rimefeller's machines draw only on Rimefeller's
+  tanks**, so keep at least one of them on the pipeline.
 - **The column's gas is flared when no gas pipe takes it**, and the column goes on working.
 - **The column's firing goes up to double**, for twice the crude and power, **and to triple once its taller column upgrade is fitted**.
   **Half saves power but makes little kerosene.**

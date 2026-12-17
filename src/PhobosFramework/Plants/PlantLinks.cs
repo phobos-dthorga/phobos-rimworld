@@ -55,6 +55,15 @@ public class PlantLink
     public float kilograms = 1f;
     /// <summary>Out of the plant into the network; otherwise into the plant.</summary>
     public bool gives;
+    /// <summary>
+    /// Both ways (Framework 0.745.0; docs/development/tank-farm.md, TF6): the store shares with the network's own tanks the way the player chose for it
+    /// (<see cref="PlantLinkRule.Share"/>: evening out, keeping their overflow, or only giving), within its hatch both ways' levels. It is for one of that hatch's goods, <see cref="good"/>,
+    /// and stands idle while the store holds another, so a tank of rocket kerosene never takes chemfuel nor gives its kerosene as chemfuel. A store off the
+    /// network says nothing: joining it is the player's choice.
+    /// </summary>
+    public bool both;
+    /// <summary>For a link both ways, the thing its hatch both ways counts this network's goods as (Chemfuel).</summary>
+    [NoTranslate] public string good = "";
     public float unitsPerHour = 10f;
 
     public IEnumerable<string> ConfigErrors(PlantSpec plant)
@@ -69,6 +78,17 @@ public class PlantLink
             if (!plant.substances.Contains(name)) yield return who + " is for " + name + ", which the plant has not";
         }
         if (mixture.Count > 0 && Math.Abs(mixture.Sum(part => part.share) - 1f) > 0.001f) yield return who + " has a mixture whose shares do not make one";
+        if (both && gives) yield return who + " gives and is both ways: a link both ways gives already";
+        if (both && good == "") yield return who + " is both ways and names no good of its hatch";
+    }
+
+    /// <summary>A link both ways needs a hatch both ways on its store with its good: the levels it keeps and the good it is for are that hatch's.</summary>
+    public IEnumerable<string> HatchErrors(IEnumerable<PlantHatch> hatches)
+    {
+        if (!both) yield break;
+        PlantHatch? hatch = hatches.FirstOrDefault(each => each.both && each.vessel == vessel);
+        if (hatch == null) yield return "the link on " + vessel + " is both ways, but its store has no hatch both ways";
+        else if (!hatch.goods.Any(each => each.thing?.defName == good)) yield return "the link on " + vessel + " is for " + good + ", which its hatch has not";
     }
 
     List<int> Substances(PlantRun run) => new[] { substance }.Concat(with).Select(run.SubstanceOf).ToList();
@@ -81,6 +101,7 @@ public class PlantLink
     {
         if (PlantNetworks.Of(network) is not { } net) return null;
         if (!net.Joined(building)) return "PhobosPlant_LinkUnjoined".Translate(net.Label.Named("NETWORK")).Resolve();
+        if (both) return Even(run, building, hours, net);
         int store = run.Spec.Vessel(vessel);
         if (gives)
         {
@@ -103,6 +124,57 @@ public class PlantLink
         else foreach (PlantGoodPart part in mixture) run.Put(store, run.SubstanceOf(part.substance), taken * kilograms * part.share);
         Noted(building, net, taken, "in");
         return null;
+    }
+
+    /// <summary>
+    /// A link both ways (TF6): shares the store with the network's tanks, the way the player chose. Idle, and saying why, while the store holds another of its hatch's goods; idle and
+    /// quiet while haulers are told to leave it alone, while the player has this good switched off for it, or while its goods do not run.
+    /// </summary>
+    string? Even(PlantRun run, Thing building, double hours, IPlantNetwork net)
+    {
+        if (!net.Joined(building) || building.TryGetComp<CompPhobosPlant>() is not { } comp) return null;
+        if (comp.Hatches.FirstOrDefault(each => each.both && each.vessel == vessel) is not { } hatch) return null;
+        int at = hatch.goods.FindIndex(each => each.thing?.defName == good);
+        if (at < 0) return null;
+        PlantGood ours = hatch.goods[at];
+        int heldFor = PlantHands.HeldForNow(comp, hatch, null);
+        if (!OneGoodRule.Allows(heldFor, at))
+        {
+            string other = heldFor >= 0 ? hatch.goods[heldFor].thing!.label : "PhobosPlant_LinkOtherSomething".Translate().Resolve();
+            // Seen in play (Framework 0.745.0, TF6): a store holding another good stayed off the network.
+            if (heldFor >= 0 && Seen.Wants("framework.plant-link-apart", building, hatch.goods[heldFor].thing!.defName))
+                Seen.Note("framework.plant-link-apart", building, network, hatch.goods[heldFor].thing!.defName);
+            return "PhobosPlant_LinkKeptApart".Translate(other.Named("GOOD"), net.Label.Named("NETWORK")).Resolve();
+        }
+        if (!comp.Keeps(hatch) || !comp.Uses(hatch, ours) || comp.NotFlowing(vessel) != null) return null;
+        (double held, double room) = PlantHands.StockOf(comp, hatch, ours);
+        HatchLevels levels = comp.LevelsOf(hatch);
+        double units = PlantLinkRule.Share(levels.pipeline, held / kilograms, room / kilograms, net.Has(building), net.Room(building), levels.fillTo, levels.keepAtLeast,
+            unitsPerHour, hours);
+        int store = run.Spec.Vessel(vessel);
+        if (units > 0)
+        {
+            double taken = net.Take(building, units);
+            if (taken <= 0) return null;
+            if (mixture.Count == 0) run.Put(store, run.SubstanceOf(substance), taken * kilograms);
+            else foreach (PlantGoodPart part in mixture) run.Put(store, run.SubstanceOf(part.substance), taken * kilograms * part.share);
+            comp.Filled(hatch, ours);
+            Evened(building, taken, "in");
+        }
+        else if (units < 0)
+        {
+            double stored = net.Give(building, -units);
+            if (stored > 0) run.Shovel(store, Substances(run), stored * kilograms);
+            Evened(building, stored, "out");
+        }
+        return null;
+    }
+
+    /// <summary>Seen in play (Framework 0.745.0, TF6): a store both ways took from, or gave to, another mod's tanks; one note for each way of each building's Def.</summary>
+    void Evened(Thing building, double units, string way)
+    {
+        if (units > 0 && Seen.Wants("framework.plant-link-evened", building, way + " " + building.def.defName))
+            Seen.Note("framework.plant-link-evened", building, units.ToString("0.#") + " " + way + ", " + network, way + " " + building.def.defName);
     }
 
     /// <summary>Seen in play (Framework 0.670.0, FD4): something came in from, or went out to, another mod's network; one note for each way of each network.</summary>

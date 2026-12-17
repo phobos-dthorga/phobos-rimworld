@@ -6,7 +6,9 @@ D'thorga Chemistry at 512 px, cut by `scripts/art/painted_cutaway.py` with each 
 (Framework 0.742.0, Chemistry 0.11.0): leaks, fire and bursting for those two ([below](#tf4-as-built)). **TF3 is built** (Framework 0.743.0, Chemistry 0.12.0):
 the liquid pipe, from the kerosene still, the crude column and the air plant into the tanks ([below](#tf3-as-built)). **TF5 is built**
 (Framework 0.744.0, Chemistry 0.13.0): the heated asphalt tank and the dry bulk silo, the silo feeding the lime kiln
-([below](#tf5-as-built)). TF6 waits. One card waits on the asphalt tank's heater (`tf-asphalt-heater`).
+([below](#tf5-as-built)). **TF6 is built** (Framework 0.745.0, Chemistry 0.14.0): the fuel tank on Rimefeller's chemfuel
+pipeline, sharing with Rimefeller's own tanks the way each tank's window says ([below](#tf6-as-built)). The owner answered the
+asphalt tank's heater card (`tf-asphalt-heater`) with "A setting", which is built after TF6.
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)).
 
 Each gauge window, as the cut printed it (left, top, width, height, in shares of the picture from its top left), for the view in XML:
@@ -129,7 +131,7 @@ asphalt tank's heater is the only steady sum; leaks are worked out only while a 
 | TF3 | **The liquid pipe**, and pipes into the tanks from the kerosene still, the column and the air plant. **Built** 17 Dec 2026 | TF2 |
 | TF4 | **Leaks, fire and bursting** for the fuel tank and the cold sphere. **Built** 17 Dec 2026 | TF2 |
 | TF5 | **The heated asphalt tank and the bulk silo**, the silo feeding the lime kiln by hauler. **Built** 17 Dec 2026 | TF1 |
-| TF6 | **Rimefeller's chemfuel network** joined to the fuel tank | TF2 |
+| TF6 | **Rimefeller's chemfuel network** joined to the fuel tank. **Built** 17 Dec 2026 | TF2 |
 
 ## TF2 as built
 
@@ -270,6 +272,48 @@ kiln's research. Every figure below is the agent's [A] unless marked.
 - **Not done**: a destroyed asphalt tank or silo loses what it holds, with no pool or heap; quicklime dust is not yet a hazard to
   skin (a later tie-in with D'thorga Medical); the heat a tank loses does not warm the room it stands in.
 - **Test rows** 2646, 2647 and 2648 in `docs/development/in-game-test-pass.md`.
+
+## TF6 as built
+
+The ask [O, 17 Dec 2026]: the fuel tank joined to Rimefeller's chemfuel network, with Rimefeller only, so either mod's tanks serve
+the other; a tank of rocket kerosene must never take chemfuel nor give its kerosene as chemfuel. Which way it flows was asked on
+card `tf-pipeline-flow` (17 Dec 2026), and the owner answered **"A switch per tank"** [O]: each tank chooses in its window to even
+out, keep the overflow, or only give. Every figure below is [A] unless marked.
+
+- **Why it must move chemfuel at all** [code, Rimefeller's `PipelineNet`]: Rimefeller's machines draw only on its own tanks
+  (`FuelStorage`, through `PullFuel`), and its refinery pushes only into them. Our tank is not one of them, so it serves them by
+  moving chemfuel into and out of them, through the plant link the crude column already uses (`Rimefeller:chemfuel`, one unit a
+  chemfuel, 0.8 kg). A pipeline with no Rimefeller tank on it has nothing to serve, and the link moves nothing.
+- **A switch per tank** [O] (`PlantLinkRule.Share`, tested in `PlantLinkRuleTests`): the tank's window shows a fourth level row,
+  **Pipeline**, only while it has a link both ways and Rimefeller is loaded, saved on the tank (`PhobosHatch_pipeline`). Each way
+  moves at most 200 units an hour (160 kg), and only the pipeline's tanks not set to drain count:
+  - **Even out** (to start, the agent's pick): the tank and the pipeline's tanks are held at one share of full between them. It takes
+    while they are fuller and gives while they are emptier; nothing moves while the two shares are within 2 points of each other,
+    so a busy pipeline does not send a little back and forth at every look.
+  - **Overflow**: it takes only what leaves the pipeline's tanks fuller than 95 %, and gives back only to keep them at 10 %; between
+    the two, nothing moves.
+  - **Only give**: it never takes, and fills the pipeline's tanks while they have room.
+  - **The tank's own levels bound every way**: it never takes above **Fill to** nor gives below **Keep at least**, and a tank already
+    past a level moves nothing that way.
+- **One good** [code]: the link is both ways (`PlantLink.both`) and for one of the hatch both ways' goods (`good`: Chemfuel). It
+  asks the hatch which good the store is for now (`OneGoodRule`, and a hauler already on the way with rocket kerosene claims an
+  empty tank as before). A tank of rocket kerosene stays apart, and its line says **Holds rocket kerosene: kept apart from
+  Rimefeller's oil pipeline**. What comes in is split 30/45/25 into the light, middle and heavy cuts, as the hatch splits a can;
+  what goes out is the three cuts together, as the crude column's chemfuel drum gives them.
+- **The player's switches** [code]: **Keep by levels** off leaves the tank alone by pipeline as well as by hand, and **Chemfuel**
+  unticked in its window keeps the pipeline from filling it, so an empty tank on the pipeline can be kept for rocket kerosene. The
+  two tips in the window say so now. A tank off the pipeline says nothing: joining it is the player's choice.
+- **The tie-in** [code]: `mods/PhobosChemistry/Mods/Rimefeller/Patches/FuelTank_Pipeline.xml`, loaded only with Rimefeller, gives
+  the fuel tank Rimefeller's own pipe part (as the crude column has), its plant the link, and its description a sentence about it.
+  The Framework's core holds the rule and the link; it references no Rimefeller code, which stays in `PhobosFramework.Plants.Rimefeller`.
+- **Risk**: none new. Chemfuel moves between tanks the player owns; nothing is lost or made. No setting.
+- **The four questions**: it **lets** a Rimefeller colony keep its chemfuel in our bigger tank and still run its generators from the
+  pipeline, as a shared store, an overflow or a supply, tank by tank; it **stops** an empty tank on the pipeline staying empty for rocket
+  kerosene unless chemfuel is unticked; it **changes** where the fuel tank is built (on the pipeline, beside a Rimefeller tank); it is
+  **noticed by** Rimefeller's tanks, refinery and machines on the pipeline, the tank's inspect line and its gauge.
+- **Not done**: Rimefeller's tanks see our tank only through what it moves, so its overlay and totals do not count our chemfuel; the
+  cold sphere and the asphalt tank join nothing of Rimefeller's (it has no liquid oxygen or asphalt network).
+- **Test rows** 2649 and 2650 in `docs/development/in-game-test-pass.md`.
 
 ## A next game
 

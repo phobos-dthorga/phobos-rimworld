@@ -113,6 +113,7 @@ public class PhobosPlantDef : Def
         foreach (string problem in NeededUpgradeProblems()) yield return problem;
         foreach (string problem in wells.SelectMany(well => well.ConfigErrors(plant))) yield return problem;
         foreach (string problem in links.SelectMany(link => link.ConfigErrors(plant))) yield return problem;
+        foreach (string problem in links.SelectMany(link => link.HatchErrors(hatches))) yield return problem;
         foreach (string problem in services.SelectMany(service => service.ConfigErrors(plant))) yield return problem;
         foreach (string problem in care?.ConfigErrors(plant) ?? Enumerable.Empty<string>()) yield return problem;
         foreach (PartSpec part in plant.parts)

@@ -276,6 +276,11 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     public void SetFillTo(PlantHatch hatch, float share) => Kept(hatch).fillTo = share;
     public void SetKeepAtLeast(PlantHatch hatch, float share) => Kept(hatch).keepAtLeast = share;
     public void SetKeepOut(PlantHatch hatch, int count) => Kept(hatch).keepOut = count;
+    public void SetPipeline(PlantHatch hatch, LinkShare way) => Kept(hatch).pipeline = way;
+
+    /// <summary>The link both ways on a hatch's store whose network's tie-in is loaded (Framework 0.745.0, TF6), or null: the window offers its switch only then.</summary>
+    public PlantLink? JoinedBothWays(PlantHatch hatch) =>
+        Props.plant?.links.FirstOrDefault(link => link.both && link.vessel == hatch.vessel && PlantNetworks.Of(link.network) != null);
 
     HatchLevels Kept(PlantHatch hatch)
     {

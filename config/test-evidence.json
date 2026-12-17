@@ -1606,6 +1606,11 @@
       "asphalt leaks": [{"key": "framework.tank-leak", "variant": "spills", "detail": "PhobosChemistry_AsphaltTank"}],
       "dust spills": [{"key": "framework.tank-leak", "variant": "spills", "detail": "PhobosChemistry_BulkSilo"}]
     }},
+    "2649": {"parts": {
+      "chemfuel in": [{"key": "framework.plant-link-evened", "variant": "in PhobosChemistry_FuelTank"}],
+      "chemfuel out": [{"key": "framework.plant-link-evened", "variant": "out PhobosChemistry_FuelTank"}]
+    }},
+    "2650": [{"key": "framework.plant-link-apart", "variant": "PhobosRocketKerosene"}],
     "2644": {"parts": {
       "kerosene piped": [{"key": "framework.liquid-shared", "variant": "PhobosLiquid_RocketKerosene"}],
       "oxygen piped": [{"key": "framework.liquid-shared", "variant": "PhobosLiquid_LiquidOxygen"}],

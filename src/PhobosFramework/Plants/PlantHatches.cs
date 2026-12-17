@@ -120,12 +120,18 @@ public sealed class HatchLevels : IExposable
     public float keepAtLeast;
     /// <summary>How many of its goods they leave about the map.</summary>
     public int keepOut;
+    /// <summary>
+    /// How the store shares with another mod's tanks it is joined to both ways (Framework 0.745.0, TF6; the owner's card tf-pipeline-flow, "A switch per
+    /// tank"): evening out with them until the player says otherwise.
+    /// </summary>
+    public LinkShare pipeline = LinkShare.Even;
 
     public void ExposeData()
     {
         Scribe_Values.Look(ref fillTo, "PhobosHatch_fillTo", 1f);
         Scribe_Values.Look(ref keepAtLeast, "PhobosHatch_keepAtLeast");
         Scribe_Values.Look(ref keepOut, "PhobosHatch_keepOut");
+        Scribe_Values.Look(ref pipeline, "PhobosHatch_pipeline", LinkShare.Even);
     }
 }
 

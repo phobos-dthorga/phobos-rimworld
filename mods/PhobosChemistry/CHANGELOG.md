@@ -4,6 +4,22 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-17 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.745.0, whose tanks can even out with another mod's. The pipeline's rate
+and its split of chemfuel into cuts are agent-authored.
+
+### Added
+
+- **The fuel tank joins Rimefeller's chemfuel pipeline**, with Rimefeller only. Lay a Rimefeller pipe to it and choose in its
+  window how a tank of chemfuel shares with the pipeline's own tanks: even out with them, keep their overflow, or only give to them,
+  always by the levels set there. A tank of rocket kerosene keeps apart and says so. Rimefeller's own machines draw only on Rimefeller's
+  tanks, so keep one of them on the pipeline.
+
+### Save compatibility
+
+- Safe both ways: a fuel tank already built joins the pipeline as soon as a pipe touches it.
+
 ## [0.13.0] - 2026-12-17 - Draft
 
 No setting is new or changed: leaking is always on, as for the other tanks. Needs D'thorga Framework 0.744.0, which keeps a store
