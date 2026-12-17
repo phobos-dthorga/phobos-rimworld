@@ -46,7 +46,7 @@
     "PhobosFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.765.0",
+      "value": "0.766.0",
       "description": "D'thorga Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -190,7 +190,7 @@
     "PhobosRadioFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.515.0",
+      "value": "0.516.0",
       "description": "D'thorga Radio Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -366,7 +366,7 @@
     "PhobosSubmarines.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.4.1",
+      "value": "0.5.0",
       "description": "D'thorga Submarines' version: About.xml, its project, its ModVersion constant, both READMEs and its Workshop page",
       "targets": [
         {

@@ -228,6 +228,10 @@ public static class VehicleAccess
     /// <summary>The aircraft whose hoist is putting someone aboard now (Framework 0.155.0): its own boarding and loading guards let it.</summary>
     public static VehiclePawn? Lines;
 
+    /// <summary>The boat whose lockout chamber is letting someone out now (Framework 0.766.0; docs/development/strategic-submarine-tubes.md,
+    /// TB19): the one exception to "nobody lands while under", set only around its own call to the way out.</summary>
+    public static VehiclePawn? Lockout;
+
     /// <summary>Whether a hit of this kind reaches an aircraft in the air: shots and blasts do, blows, fire on the ground and the like do not.</summary>
     public static bool ReachesInAir(DamageInfo dinfo) => dinfo.Def != null && (dinfo.Def.isRanged || dinfo.Def.isExplosive);
 

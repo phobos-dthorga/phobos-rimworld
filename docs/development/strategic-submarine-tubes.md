@@ -6,8 +6,10 @@ differs from the rows. **The owner answered the seven cards on 17 Dec 2026** ([t
 Signals and Society 0.506.0 let a strike go at anyone, as an act of war, give the silo a real missile of the player's choice, and add three
 warheads (penetrator, submunitions, high burst). Framework 0.753.0 builds two keys (TB16), behind its own setting, and Framework 0.755.0 with Signals and Society 0.509.0 the standing order
 (TB17). Framework 0.757.0 with Signals and Society 0.513.0 and Patches 0.64.0 build our own nuclear warhead (TB9d), with D'thorga's strike
-moved into the Framework's core; its three open questions are cards. Framework 0.759.0 with Signals and Society 0.515.0 build the IRBM
-tie-in's interception (TB25); its open question is a card. The other loads (TB19) are not built yet. Part H of
+moved into the Framework's core, and Framework 0.759.0 with Signals and Society 0.515.0 build the IRBM tie-in's interception (TB25). **The
+owner answered those four cards on 17 Dec 2026**, and Framework 0.765.0 acted on them ([the answers](#cards-answered-tb9d-and-tb25)).
+**The other loads (TB19) are built** in Framework 0.766.0, Signals and Society 0.516.0 and Submarines 0.5.0: a cruise missile, a decoy, a
+tube-launched satellite and a lockout chamber ([as built](#as-built)); their four open questions are cards ([TB19's cards](#tb19s-cards)). Part H of
 [the strategic submarine](strategic-submarine.md#part-h-her-tubes-sb47-to-sb51) (SB47 to SB51) and its SB62, taken up as one record because
 the boat's tubes and a land silo are the same thing at two sizes. Its cards are the `tb-` entries in `config/decisions.json`.
 
@@ -71,9 +73,7 @@ today, **[S]** a source says so ([sources](#sources)), **[I]** the agent's infer
 | TB6 | **A plain warhead** [O: plain first; figures authored] | 500 kg of high explosive: one blast of the game's bomb damage, 8 cells across from its middle [authored], with the game's own fire and its sound. Where the warhead comes down under thick rock roof it bursts on the mountain and nothing below is hurt, as a mortar's shell is stopped [C: the game's rule; the cross-map rules, 5] | **Lets** a strike that hurts without fallout. **Stops** a strike reaching a mountain base | As any explosion |
 | TB7 | **Where it comes down** [A] | On an open map, at its middle, the place the strike's own ground zero is [C: the IRBM strike's]. Its error is not rolled: a later card may let the player pick the cell | **Noticed by** whoever is there | — |
 | TB8 | **Settled by sums where no map is open** [O, by card, SB49] | For a town with no map: its people killed are a loss on its record (the Framework's town losses, which thin its defenders and fade [C: `TownLosses`]), and the town remembers being struck (Signals and Society's town past [C: `TownHappenings`], as a pulse is remembered). People lost: 4 for a plain warhead [authored]. A site or camp with no map cannot be struck: refused with why | **Lets** a strike count without loading a map. **Noticed by** the town's pane, its defenders when the colony next comes, its radio news | — |
-| TB9 | **Other warheads** [O, card `tb-warhead-next`: "We make variants of all of these? ^ ^"] | All four, each its own missile for the same silo and tubes: **a penetrator** (TB9a) goes through thick rock roof and bursts below with a smaller blast (4.9 cells, 3 killed by sums, 2,500 km for its weight [authored]); **a high burst** (TB9b) hurts nobody, but its pulse knocks the map's radios off the air (the Framework's `NuclearBursts`) and the region's towns and relays, and darkens the sky (`SkyBlackouts`: 2,400 km, 40 dB at 10 MHz, an e-fold every 4 hours [authored]), costing 40 uranium for its fission device; **submunitions** (TB9c) fall as 24 small blasts over a ring 18 cells across by a fixed spiral (`WarheadRule`), each stopped by thick roof where it falls, 6 killed by sums [authored]; **our own nuclear warhead** (TB9d) bursts on the ground at the middle by D'thorga's strike, moved into the core: a fireball of 12 cells,
-a blast of 45 and a reach of 120 [authored], fires, burns, the dose and fallout downwind as the player chose, its pulse knocking the map's
-radios off the air, 40 killed by sums [authored], 120 uranium [authored]. InterRim Ballistic Missile's and The Dead Man's Switch's warheads as optional loads, never needed [O, SB48] | **Lets** a mountain base be struck, a region be silenced without a death, an open camp be swept. **Noticed by** whoever is there, every radio in the pulse's reach | Per warhead: as any explosion; the pulse puts nothing of the player's at risk beyond what the radio's pulse already does |
+| TB9 | **Other warheads** [O, card `tb-warhead-next`: "We make variants of all of these? ^ ^"] | All four, each its own missile for the same silo and tubes: **a penetrator** (TB9a) goes through thick rock roof and bursts below with a smaller blast (4.9 cells, 3 killed by sums, 2,500 km for its weight [authored]); **a high burst** (TB9b) hurts nobody, but its pulse knocks the map's radios off the air (the Framework's `NuclearBursts`) and the region's towns and relays, and darkens the sky (`SkyBlackouts`: 2,400 km, 40 dB at 10 MHz, an e-fold every 4 hours [authored]), costing 40 uranium for its fission device; **submunitions** (TB9c) fall as 24 small blasts over a ring 18 cells across by a fixed spiral (`WarheadRule`), each stopped by thick roof where it falls, 6 killed by sums [authored]; **our own nuclear warhead** (TB9d) bursts on the ground at the middle by D'thorga's strike, moved into the core: a fireball of 12 cells, a blast of 45 and a reach of 120 [authored], fires, burns, the dose and fallout downwind as the player chose, its pulse knocking the map's radios off the air, 40 killed by sums [authored], 120 uranium [authored]. InterRim Ballistic Missile's and The Dead Man's Switch's warheads as optional loads, never needed [O, SB48] | **Lets** a mountain base be struck, a region be silenced without a death, an open camp be swept. **Noticed by** whoever is there, every radio in the pulse's reach | Per warhead: as any explosion; the pulse puts nothing of the player's at risk beyond what the radio's pulse already does |
 
 ### Launch from the world (SB49)
 
@@ -98,7 +98,7 @@ radios off the air, 40 killed by sums [authored], 120 uranium [authored]. InterR
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
 | --- | --- | --- | --- | --- |
-| TB19 | **A cruise missile; a chamber for a landing party; a small satellite; a decoy** [A; S: rebuilt American boats carry 154 cruise missiles] | Each a load kind. The satellite reuses the satellite kit's launch [C: `SpaceLaunch`]; the chamber is the one exception to "nobody lands while under". A decoy soaks up interceptors (TB24 counts it as a warhead) | **Lets** a boat with no war earn her keep. **Noticed by** the coast, orbit, a defence | Per load |
+| TB19 | **A cruise missile; a chamber for a landing party; a small satellite; a decoy** [A; S: rebuilt American boats carry 154 cruise missiles] | Each a load kind. The satellite reuses the satellite kit's launch [C: `SpaceLaunch`]; the chamber is the one exception to "nobody lands while under". A decoy soaks up interceptors (TB24 counts it as a warhead). **Built, Framework 0.766.0, Signals and Society 0.516.0, Submarines 0.5.0** [C]: see [as built](#as-built) | **Lets** a boat with no war earn her keep. **Noticed by** the coast, orbit, a defence | Per load |
 
 ### A missile defence of ours (SB62)
 
@@ -132,6 +132,8 @@ Stated before it was built [A]; nothing is measured.
 | A battery | Every 250 ticks, only while a hostile missile is in the air: its map's contacts, a short list. Nothing otherwise |
 | Settling a strike by sums | Once, at its arrival |
 | A launch on the map | The launch kit's, as for the anti-satellite missile |
+| A cruise missile in flight (TB19) | As any missile of ours: one world object, flying for hours rather than minutes, so it stays in the radar's sources longer |
+| A lockout chamber (TB19) | Nothing between presses; one radial search for ground within its reach when the button is drawn or pressed |
 | Nobody has a missile | **Nothing** |
 
 ## Settings with their risk
@@ -141,6 +143,7 @@ Stated before it was built [A]; nothing is measured.
 | Our strike on a hostile town | Nothing of the player's | None | None |
 | The defence firing | An interceptor, only at a hostile missile | None | None |
 | A launch's backblast (TB3) | As the kit's | Low | The kit's **Launch backblasts hurt people** |
+| A party out of the lockout chamber (TB19) | Nothing beyond what going ashore risks: they go only on the player's order, to ground within reach | None | None |
 | Another faction firing on the player | SB61, open on the owner's word | — | — |
 
 **No new setting**: the owner is told so in the reply that delivers it.
@@ -179,6 +182,17 @@ Asked 17 Dec 2026 and answered by the owner the same day:
 | `tb-nuclear-town` | What does it do to a town with no map open? | "Keep it: heavy losses, the town stands: Provide each of the three as a setting for the player to customize, from the main menu and through our setup wizard" | Framework 0.765.0: the setting "What our nuclear warhead does to a town you cannot see" (Launches section and the setup questions), Heavy losses by default; Destroyed takes the town off the world map as the game's defeat of a town does (its faction defeated with its last town, the game's +20 goodwill with that faction's enemies when ours); A ruin leaves a world place with the game's ruins, slag, salvage [A] and the strike's fallout at its age (`NuclearTowns`) |
 | `tb-nuclear-neighbours` | Does it reach neighbouring maps? | "Heat and drifting fallout on open neighbouring maps too" | Framework 0.765.0: every open map within the warhead's `neighbourTiles` (1 [A]) of the target, whether or not the target's map is open, takes the heat at the rules' neighbour distance and fallout drifting in at the neighbour share (`NuclearStrikes.StrikeNeighbours`) |
 | `tb-irbm-alongside` | Do ours also go at a warhead InterRim Ballistic Missile's own interceptors are after? | "Ours go regardless" | As built in Signals and Society 0.515.0: whichever meets it first takes it out |
+
+### TB19's cards
+
+Four questions TB19 left open, each a card in `config/decisions.json` with the agent's lean, for the owner to answer [A]:
+
+| Card | The question | The lean, as built |
+| --- | --- | --- |
+| `tb-decoy-war` | Does our decoy, coming down on a faction not at war with us, start a war? | No: it carries nothing |
+| `tb-cruise-intercept` | May our interceptors meet a cruise missile, or only a ballistic warhead? | Yes, by the same sums: the radar's late sight of it already leaves little time |
+| `tb-chamber-return` | How does a landed party come back aboard while she is under? | Through the chamber, from ground within its reach, at the same depth (not built) |
+| `tb-chamber-world` | May a party go out through the chamber from the world map, as a caravan of its own? | Later, as its own slice; on a map only for now |
 
 ## What a next game would need
 
@@ -222,6 +236,27 @@ What each version delivered is in the mods' changelogs. Where the build differs 
   the air as for any nuclear burst [A]; our fallout is laid where the dose is on (D'thorga Medical's radiation model). No game flash
   blindness exists, so ours blinds nobody without Dubs Rimatomics' through the tie-in [C]. Its choices follow D'thorga Patches' strike
   settings while that part is loaded, otherwise the same defaults (`NuclearStrikes.OptionsSource`; card `tb-nuclear-settings`).
+- **The other loads (TB19), Framework 0.766.0, Signals and Society 0.516.0 and Submarines 0.5.0** [C]. Each is a load Def, as TB2 asks:
+  - **A cruise missile** is a strike load that flies by `MissileCruiseRule` (game-free, in the Framework's `Rules/` with tests): 880 km an
+    hour at 50 m, so 2,500 km takes about 2.8 game hours [S for the class, unverified here; figures authored]. Its height is what the radar
+    reads, so it is held only once it clears that radar's horizon, by the radar's own sums: nothing about it is set. Drawn just above its
+    ground track. **Seven to a tube** (the load's `perTube`, after the rebuilt Ohio boats' seven to a tube [S]); a land silo holds one.
+  - **A decoy** is a strike load with the warhead `Decoy`. It flies, is seen and is engaged as any missile of ours (TB24 counts it as a
+    warhead, with no code of its own). It comes down with nothing, kills nobody by sums and **starts no war** [A, card `tb-decoy-war`]. A
+    strike silo takes it too. A standing order's salvo fires decoys first. **Today only our own defence meets missiles**: no town defends
+    itself (the vehicle rule's table above), so the decoy matters against missiles fired at a colony, and is ready for when towns do.
+  - **A tube-launched satellite** is a load of the kind `Orbit`, and the plain FM satellite once up: fired from a tube on the surface or at
+    launch depth, it goes up over where she is through `OrbitLoads.PutUp`, which Signals and Society sets to `Satellites.LaunchFromTube` (the
+    satellite kit's launch, with its own call sign and letter). It needs no keys. Its heading is random, as a silo's is when no plan chose one
+    (the satellites' existing exception).
+  - **A lockout chamber** (D'thorga Submarines, made at a machining table, no research [A]) is a load of the kind `Chamber`, never fired.
+    With one in a tube she has **Land a party**: held steady at 40 m or shallower (periscope depth on the patrol ladder), up to 4 people a
+    chamber each half-hour cycle go out, the helmsman staying, to the nearest ground within 50 cells [all authored]. Each leaves by Vehicle
+    Framework's own way out, let past `SubmersibleNoLandingBelow` by `VehicleAccess.Lockout`, the one exception; Vehicle Framework sets
+    someone beside the hull, so the chamber then puts them on the ground it found. Only on a map [A, card `tb-chamber-world`]; how they come
+    back while she is under is card `tb-chamber-return`.
+  - **Two kinds still not in a tube**: an interceptor (no tube fires one yet, as before) and a silo's satellite, which keeps its own launch
+    silo. A development action, **Missiles: a hostile decoy and missile at this colony**, sends both together, the decoy first.
 - A development action, **Missiles: a hostile missile at this colony**, sends one from the nearest hostile town, so the defence can be
   seen without waiting for a war.
 

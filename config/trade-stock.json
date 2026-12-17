@@ -2270,6 +2270,18 @@
     "PhobosRadio_NuclearMissile": {
       "nobody": "a nuclear weapon: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB9d)"
     },
+    "PhobosRadio_CruiseMissile": {
+      "nobody": "a weapon of war: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB19)"
+    },
+    "PhobosRadio_DecoyMissile": {
+      "nobody": "a weapon of war's decoy: made at the fabrication bench once researched, never stocked by a trader [A] (docs/development/strategic-submarine-tubes.md, TB19)"
+    },
+    "PhobosRadio_TubeSatellite": {
+      "nobody": "made only to fit a submarine's launch tube, at the fabrication bench once researched [A]; the plain satellite for a silo is the one traders carry (docs/development/strategic-submarine-tubes.md, TB19)"
+    },
+    "PhobosSubmarines_LockoutChamber": {
+      "nobody": "a part only made, at a machining table, to fit a submarine's launch tube [A] (docs/development/strategic-submarine-tubes.md, TB19)"
+    },
     "PhobosRadio_SatelliteReconDownlinkX": {
       "nobody": "never on a map: the radio inside a building, vehicle, satellite or far station, read by the code"
     },

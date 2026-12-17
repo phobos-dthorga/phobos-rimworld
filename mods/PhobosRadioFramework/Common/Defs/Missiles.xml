@@ -431,4 +431,146 @@
       </li>
     </comps>
   </ThingDef>
+  <!--
+    The tubes' other loads (Signals and Society 0.516.0, Framework 0.766.0; docs/development/strategic-submarine-tubes.md, TB19): a cruise missile,
+    a decoy and a small satellite. The lockout chamber is D'thorga Submarines' (TubeLoads.xml there). Every figure and cost authored [A] unless
+    its comment names a source; they borrow the anti-satellite missile's and the satellite's pictures until their own are made.
+  -->
+  <ResearchProjectDef>
+    <defName>PhobosRadio_CruiseMissile</defName>
+    <label>cruise missiles</label>
+    <description>A small winged missile that flies low over land and sea all the way to its target, below most radars' sight until it is close. It is slow beside a ballistic missile, taking hours to cross what that does in minutes, but a submarine's tube holds seven of them.</description>
+    <baseCost>3500</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>PhobosRadio_StrikeMissile</li>
+    </prerequisites>
+    <researchViewX>18.00</researchViewX>
+    <researchViewY>7.20</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="PhobosRadio_StrikeMissileBase">
+    <defName>PhobosRadio_CruiseMissile</defName>
+    <label>cruise missile</label>
+    <description>A winged missile with a small jet engine and a 450 kg high-explosive warhead. It flies about 50 m above the ground at 880 km an hour to a town up to 2,500 km away, so it takes hours to arrive, and a radar sees it only once it comes over the radar's horizon, close in. A submarine's tube holds seven; a strike silo holds one.</description>
+    <statBases>
+      <Mass>90</Mass>
+      <WorkToMake>20000</WorkToMake>
+    </statBases>
+    <costList>
+      <Plasteel>30</Plasteel>
+      <Steel>80</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+      <Chemfuel>120</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_CruiseMissile</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <!-- Speed, height and reach after the published figures for American cruise missiles of the Tomahawk class: about 880 km an hour, flying
+           low, reaching 1,600 to 2,500 km [S, unverified here]. Seven to a tube, as the rebuilt Ohio boats carry them, 22 tubes making 154 [S].
+           Its blast: a smaller warhead than the medium-range missile's, 5.9 cells; 3 killed by sums [authored]. -->
+      <li Class="Phobos.Framework.Launch.PhobosLaunchLoadExtension">
+        <kind>Strike</kind>
+        <flight>Cruise</flight>
+        <cruiseKmh>880</cruiseKmh>
+        <cruiseHeightMetres>50</cruiseHeightMetres>
+        <reachKm>2500</reachKm>
+        <blastRadius>5.9</blastRadius>
+        <blastDamage>100</blastDamage>
+        <peopleKilled>3</peopleKilled>
+        <perTube>7</perTube>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosRadio_StrikeMissileBase">
+    <defName>PhobosRadio_DecoyMissile</defName>
+    <label>decoy missile</label>
+    <description>A medium-range missile that carries no warhead, only a body shaped and coated to look like one on a radar. It flies the same path as a real missile, so a missile defence cannot tell it from one and spends its interceptors on it; fired first, it draws them away from the missiles behind it. It comes down harmlessly, and starts no war where it lands.</description>
+    <costList>
+      <Plasteel>20</Plasteel>
+      <Steel>100</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <Chemfuel>250</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>PhobosRadio_SpecialWarheads</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <modExtensions>
+      <!-- The medium-range missile's reach and flight; nothing aboard, nobody killed [authored]. -->
+      <li Class="Phobos.Framework.Launch.PhobosLaunchLoadExtension">
+        <kind>Strike</kind>
+        <warhead>Decoy</warhead>
+        <reachKm>3000</reachKm>
+        <peopleKilled>0</peopleKilled>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- A small satellite fired from a submarine's tube, after the small satellites real missile boats have put up on converted missiles [S]. Once
+       up it is the plain FM communications satellite, so everything a satellite does is as for one launched from the silo. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosRadio_TubeSatellite</defName>
+    <techLevel>Spacer</techLevel>
+    <label>tube-launched satellite</label>
+    <description>A small FM communications satellite on the upper stage of a converted missile, made to fit a submarine's launch tube. Fired from her tube, on the surface or at launch depth, it climbs into orbit over where she is and works as a communications satellite does: two stations it passes over can talk through it.</description>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/Satellites/Satellite</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>110</Mass>
+      <Flammability>0.6</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+      <WorkToMake>36000</WorkToMake>
+    </statBases>
+    <costList>
+      <Plasteel>60</Plasteel>
+      <Steel>60</Steel>
+      <Gold>8</Gold>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <ComponentSpacer>3</ComponentSpacer>
+      <Chemfuel>200</Chemfuel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>PhobosRadio_Satellites</li>
+        <li>PhobosRadio_StrikeMissile</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <modExtensions>
+      <li Class="Phobos.Radio.Services.PhobosSatellitePayload">
+        <kind>PhobosRadio_SpaceKindSatellite</kind>
+        <transponder>PhobosRadio_SatelliteTransponder</transponder>
+        <channels>1</channels>
+      </li>
+      <li Class="Phobos.Framework.Launch.PhobosLaunchLoadExtension">
+        <kind>Orbit</kind>
+        <!-- Not a range: a satellite goes up over where it is fired. The figure is the extension's own check. -->
+        <reachKm>1</reachKm>
+      </li>
+    </modExtensions>
+  </ThingDef>
 </Defs>

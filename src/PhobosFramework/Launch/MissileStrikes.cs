@@ -28,6 +28,8 @@ public enum StrikeEnd
     TownDestroyed,
     /// <summary>No map was open, and a nuclear warhead left the town a ruin (Framework 0.765.0, by the player's setting).</summary>
     TownRuined,
+    /// <summary>A decoy came down, carrying nothing (Framework 0.766.0, TB19).</summary>
+    Decoy,
 }
 
 /// <summary>
@@ -67,7 +69,12 @@ public static class MissileStrikes
         int people = 0;
         TaggedString more = TaggedString.Empty;
         Map? struckMap = parent is { HasMap: true } ? parent.Map : null;
-        if (struckMap != null)
+        if (figures.warhead == WarheadKind.Decoy)
+        {
+            // It carries nothing: no blast, no loss on a town's record, and no war (agent's choice, card tb-decoy-war).
+            end = StrikeEnd.Decoy;
+        }
+        else if (struckMap != null)
         {
             end = OnMap(struckMap, figures, missile.Load, label);
         }
@@ -97,7 +104,9 @@ public static class MissileStrikes
             && NuclearStrikes.StrikeNeighbours(missile.To, struckMap, nuclear, missile.Load, label) is var neighbours and > 0)
             more += "\n\n" + "PhobosMissile_NeighboursStruck".Translate(neighbours.Named("COUNT"));
         if (figures.warhead == WarheadKind.HighBurst) SkyBlackouts.Tell(missile.To, PhobosSkyBlackout.Of(missile.Load), label);
-        TaggedString war = end != StrikeEnd.Nothing && missile.Faction is { IsPlayer: true } ? StartWar(struckFaction, before) : TaggedString.Empty;
+        TaggedString war = end is not (StrikeEnd.Nothing or StrikeEnd.Decoy) && missile.Faction is { IsPlayer: true } ? StartWar(struckFaction, before) : TaggedString.Empty;
+        if (end == StrikeEnd.Decoy && Seen.Wants("framework.missile-decoy", null, "arrived"))
+            Seen.Note("framework.missile-decoy", null, missile.ToName, "arrived");
         Tell(missile, end, parent, people, war + more);
         FrameworkMod.Logger.Info($"A missile ({missile.Load?.defName}) arrived at {missile.ToName}: {end}" + (people > 0 ? $", {people} killed by sums." : "."));
         if (Seen.Wants("framework.missile-strike", null, end.ToString()))
@@ -167,6 +176,9 @@ public static class MissileStrikes
     {
         MissileDefence.TellStopped(missile.ToName, by, new GlobalTargetInfo(missile.To), missile.HostileToPlayer);
         if (Seen.Wants("framework.missile-stopped", null)) Seen.Note("framework.missile-stopped", null, missile.ToName, by);
+        // A decoy met (TB24 counts it as a warhead): the letter is the same, since nobody at the battery could tell it from one.
+        if (missile.Figures is { warhead: WarheadKind.Decoy } && Seen.Wants("framework.missile-decoy", null, "stopped"))
+            Seen.Note("framework.missile-decoy", null, missile.ToName + ", " + by, "stopped");
     }
 
     static void Tell(WorldObject_PhobosMissile missile, StrikeEnd end, MapParent? parent, int people, TaggedString war)
@@ -182,6 +194,7 @@ public static class MissileStrikes
             StrikeEnd.HighBurst => "PhobosMissile_HighBurst".Translate(place),
             StrikeEnd.TownDestroyed => "PhobosMissile_TownDestroyed".Translate(place),
             StrikeEnd.TownRuined => "PhobosMissile_TownRuined".Translate(place),
+            StrikeEnd.Decoy => (theirs ? "PhobosMissile_DecoyTheirs" : "PhobosMissile_DecoyOurs").Translate(place),
             _ => "PhobosMissile_StruckNothing".Translate(place),
         };
         text += war;

@@ -1701,6 +1701,17 @@
     "2695": {"parts": {
       "a neighbouring map struck": [{"key": "framework.nuclear-strike", "variant": "neighbour", "expect": {"tiles": "> 0"}}]
     }},
+    "2697": {"parts": {
+      "fired low from a tube": [{"key": "framework.tube-cruise", "expect": {"hours": "> 1", "metres": "< 200"}}]
+    }},
+    "2698": {"parts": {
+      "came down carrying nothing": [{"key": "framework.missile-decoy", "variant": "arrived"}],
+      "drew the interceptors": [{"key": "framework.missile-decoy", "variant": "stopped"}]
+    }},
+    "2699": [{"key": "framework.tube-orbit"}],
+    "2700": {"parts": {
+      "a party out while under": [{"key": "framework.tube-chamber", "expect": {"people": "> 0", "depth": "> 0"}}]
+    }},
     "2664": {"parts": {
       "another warhead fired": [{"key": "framework.launch-bay-other-load"}],
       "old silo kept its missile": [{"key": "framework.launch-bay-converted"}]

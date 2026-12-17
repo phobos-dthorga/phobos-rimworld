@@ -41,24 +41,40 @@
   <PhobosNuclear_RuinFallout>Fallout still lies on the ground here, worst near the middle. Every hour outside in it adds to your people's dose.</PhobosNuclear_RuinFallout>
   <PhobosNuclear_RuinNoFallout>Whatever fallout came down here is gone.</PhobosNuclear_RuinNoFallout>
   <PhobosMissile_HighBurst>A missile burst high above {PLACE}. Nobody below was hurt, but radios there went quiet, and the sky over the region is soaking up long-range radio.</PhobosMissile_HighBurst>
+  <PhobosMissile_DecoyOurs>Our decoy came down at {PLACE}, carrying nothing, as it was built to.</PhobosMissile_DecoyOurs>
+  <PhobosMissile_DecoyTheirs>A missile came down at {PLACE}, but it carried nothing: it was a decoy.</PhobosMissile_DecoyTheirs>
   <PhobosMissile_StruckNothing>The missile came down at {PLACE}, but nobody was there any more.</PhobosMissile_StruckNothing>
   <PhobosMissile_StoppedLabel>Missile stopped</PhobosMissile_StoppedLabel>
   <PhobosMissile_StoppedTheirs>Interceptors from {BY} met the missile bound for {PLACE}, high above it, and smashed it.</PhobosMissile_StoppedTheirs>
   <PhobosMissile_StoppedOurs>Our missile bound for {PLACE} was met by interceptors from {BY}, and smashed.</PhobosMissile_StoppedOurs>
   <PhobosMissile_Engaged>Interceptors away from {PLACE}: {COUNT} sent at a missile coming down on us.</PhobosMissile_Engaged>
-  <!-- A vehicle's launch tubes (TB13). -->
+  <!-- A vehicle's launch tubes (TB13), and their other loads (Framework 0.766.0, TB19). -->
   <PhobosTubes_FireLabel>Launch from a tube ({COUNT} of {TUBES})</PhobosTubes_FireLabel>
-  <PhobosTubes_FireDesc>Choose which missile to fire, if she carries more than one kind, then a town or camp within its reach. A faction we are not at war with becomes our enemy when it lands. She must be on the surface or at launch depth, holding steady. A launch is loud: anyone listening may learn where she is.</PhobosTubes_FireDesc>
+  <PhobosTubes_FireDesc>Choose what to fire, if she carries more than one kind. A missile or decoy then needs a town or camp within its reach: a faction we are not at war with becomes our enemy when a missile lands. A satellite goes straight up into orbit over where she is. She must be on the surface or at launch depth, holding steady. A launch is loud: anyone listening may learn where she is.</PhobosTubes_FireDesc>
   <PhobosTubes_LoadLabel>Load tubes from the hold</PhobosTubes_LoadLabel>
-  <PhobosTubes_LoadDesc>Put missiles from her hold into her empty tubes, one in each.</PhobosTubes_LoadDesc>
+  <PhobosTubes_LoadDesc>Put missiles, satellites and lockout chambers from her hold into her tubes: one in each, except cruise missiles, which go several to a tube.</PhobosTubes_LoadDesc>
   <PhobosTubes_UnloadLabel>Empty tubes into the hold</PhobosTubes_UnloadLabel>
-  <PhobosTubes_UnloadDesc>Take every missile out of her tubes and back into her hold.</PhobosTubes_UnloadDesc>
-  <PhobosTubes_Loaded>{COUNT} missile(s) loaded into her tubes.</PhobosTubes_Loaded>
-  <PhobosTubes_Unloaded>{COUNT} missile(s) taken back into her hold.</PhobosTubes_Unloaded>
-  <PhobosTubes_Empty>Her tubes are empty.</PhobosTubes_Empty>
-  <PhobosTubes_Full>Every tube is loaded.</PhobosTubes_Full>
-  <PhobosTubes_NoneInHold>There is no missile in her hold.</PhobosTubes_NoneInHold>
+  <PhobosTubes_UnloadDesc>Take everything out of her tubes and back into her hold, lockout chambers too.</PhobosTubes_UnloadDesc>
+  <PhobosTubes_Loaded>{COUNT} load(s) put into her tubes.</PhobosTubes_Loaded>
+  <PhobosTubes_Unloaded>{COUNT} load(s) taken back into her hold.</PhobosTubes_Unloaded>
+  <PhobosTubes_Empty>She has nothing in her tubes to fire.</PhobosTubes_Empty>
+  <PhobosTubes_Full>Every tube is full.</PhobosTubes_Full>
+  <PhobosTubes_NoneInHold>There is nothing in her hold that fits a tube.</PhobosTubes_NoneInHold>
   <PhobosTubes_NotAtDepth>She can launch only on the surface or at launch depth, and not while changing depth.</PhobosTubes_NotAtDepth>
+  <PhobosTubes_NoOrbit>Nothing here knows how to put it in orbit.</PhobosTubes_NoOrbit>
+  <PhobosTubes_OrbitNotHere>A satellite can go up only from the planet's surface.</PhobosTubes_OrbitNotHere>
+  <PhobosChamber_LandLabel>Land a party</PhobosChamber_LandLabel>
+  <PhobosChamber_LandDesc>Send people out through her lockout chamber while she stays below: {COUNT} at each cycle, at {DEPTH} m or shallower, holding steady. They swim to the nearest ground they can stand on, within {CELLS} cells. Whoever has her helm stays aboard.</PhobosChamber_LandDesc>
+  <PhobosChamber_LandAll>Land as many as the chamber takes ({COUNT})</PhobosChamber_LandAll>
+  <PhobosChamber_LandOne>Land {PAWN}</PhobosChamber_LandOne>
+  <PhobosChamber_Landed>{COUNT} went out through {BOAT}'s lockout chamber and swam ashore.</PhobosChamber_Landed>
+  <PhobosChamber_None>She has no lockout chamber in her tubes.</PhobosChamber_None>
+  <PhobosChamber_NotOnMap>A party can go out only where she is, on a map.</PhobosChamber_NotOnMap>
+  <PhobosChamber_Surfaced>She is on the surface: her people can step out as from any boat.</PhobosChamber_Surfaced>
+  <PhobosChamber_TooDeep>The chamber works at {DEPTH} m or shallower, holding steady.</PhobosChamber_TooDeep>
+  <PhobosChamber_Cycling>The chamber is still draining: ready again in {TIME}.</PhobosChamber_Cycling>
+  <PhobosChamber_Nobody>Nobody aboard can go out: the helm must stay manned, and the others must be able to swim.</PhobosChamber_Nobody>
+  <PhobosChamber_NoShore>There is no ground to stand on within {CELLS} cells of her.</PhobosChamber_NoShore>
 
   <!-- A nuclear strike on a map (Framework 0.757.0; moved from D'thorga Patches' missile tie-in with the strike itself). -->
   <PhobosStrike_StillRunning>The blast is still tearing through {PLACE}.</PhobosStrike_StillRunning>

@@ -5,6 +5,26 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.516.0] - 2026-12-17 - Draft
+
+TB19 of the submarine's tubes record (docs/development/strategic-submarine-tubes.md): the tubes' other loads. Every cost and figure is
+authored by the agent, for the owner to revise; the cruise missile's speed, height and seven to a tube follow published figures for
+the American missiles and boats, and the small satellite the ones real missile boats have put up. No setting is new or changed. Needs
+D'thorga Framework 0.766.0.
+
+### Added
+
+- **A cruise missile** (research: Cruise missiles, after medium-range missiles): a winged missile with a 450 kg warhead that flies about
+  50 m up at 880 km an hour to a town up to 2,500 km away. A submarine's tube holds seven of them; a strike silo holds one.
+- **A decoy missile** (research: Special warheads): it carries no warhead, but flies and looks like a missile on a radar, so a missile
+  defence spends its interceptors on it. It comes down harmlessly.
+- **A tube-launched satellite** (research: communications satellites and medium-range missiles): a small FM satellite fired from a
+  submarine's tube, which once in orbit works as one launched from the silo does, with its own letter.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
 ## [0.515.0] - 2026-12-17 - Draft
 
 TB25 of the submarine's tubes record (docs/development/strategic-submarine-tubes.md), on the owner's card tb-interception: by sums, two at

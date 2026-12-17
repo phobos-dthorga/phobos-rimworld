@@ -9,6 +9,7 @@
   <PhobosRadioSat_NoPower>The silo has no power.</PhobosRadioSat_NoPower>
   <PhobosRadioSat_Roofed>The silo needs open sky: something roofs it over.</PhobosRadioSat_Roofed>
   <PhobosRadioSat_CallSign>DO-{NUMBER}</PhobosRadioSat_CallSign>
+  <PhobosRadioSat_TubeLaunched>The satellite {CALL}, fired from {BOAT}'s tube, is in orbit. Its path over the ground moves west each lap as the planet turns, and repeats each day; select it on the world map to see when it next passes over your homes. Two stations it is over can talk through it.</PhobosRadioSat_TubeLaunched>
   <PhobosRadioSat_LaunchedLabel>{CALL} in orbit</PhobosRadioSat_LaunchedLabel>
   <PhobosRadioSat_Launched>The satellite {CALL} is in orbit. Its path over the ground moves west each lap as the planet turns, and repeats each day; select it on the world map to see when it next passes over your homes. If it passes calls on, two stations it is over can talk through it, and satellites in sight of each other pass calls on. If it carries mail, a station's Mail and data button sends some.</PhobosRadioSat_Launched>
   <PhobosRadioSat_LaunchedGeo>The satellite {CALL} is in its place, far out over the equator. It never moves in the sky: wherever it is up, it is up at every hour. Select it on the world map to see which of your homes it stands over, and whom it hears.</PhobosRadioSat_LaunchedGeo>

@@ -47,7 +47,7 @@ public static class MissileOrders
     {
         if (Refusal(from, figures, to) is { } why) return why;
         double km = Km(from, to);
-        string line = "PhobosLaunchBay_TargetLine".Translate(km.ToString("#,0").Named("KM"), BallisticRule.FlightTicks(km).ToStringTicksToPeriod().Named("TIME")).Resolve();
+        string line = "PhobosLaunchBay_TargetLine".Translate(km.ToString("#,0").Named("KM"), figures!.FlightTicks(km).ToStringTicksToPeriod().Named("TIME")).Resolve();
         return WouldStartWar(to) is { } faction ? line + "\n" + "PhobosLaunchBay_StartsWar".Translate(faction.Name.Named("FACTION")).Resolve() : line;
     }
 

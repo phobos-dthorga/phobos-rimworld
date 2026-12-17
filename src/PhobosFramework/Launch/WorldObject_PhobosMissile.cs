@@ -48,8 +48,10 @@ public class WorldObject_PhobosMissile : WorldObject
     public double GroundKm => WorldScaleRule.Kilometres(WorldPlaces.TilesApart(from, to));
     /// <summary>Its share of the flight done now.</summary>
     public double Progress => BallisticRule.Progress(Find.TickManager.TicksGame, launched, arrives);
-    /// <summary>How high it is now, in metres.</summary>
-    public double HeightMetres => BallisticRule.HeightKm(GroundKm, Progress) * 1000.0;
+    /// <summary>How high it is now, in metres, by how it flies (Framework 0.766.0: a cruise missile stays low).</summary>
+    public double HeightMetres => (Figures?.HeightKm(GroundKm, Progress) ?? BallisticRule.HeightKm(GroundKm, Progress)) * 1000.0;
+    /// <summary>Whether it flies low all the way (Framework 0.766.0).</summary>
+    public bool Cruising => Figures is { flight: LaunchFlight.Cruise };
     /// <summary>Ticks left before it arrives; never below 0.</summary>
     public int TicksLeft => Mathf.Max(0, arrives - Find.TickManager.TicksGame);
     /// <summary>Whether it is hostile to the player: another faction's, fired at the colony's side.</summary>
@@ -71,7 +73,7 @@ public class WorldObject_PhobosMissile : WorldObject
         missile.Tile = from;
         missile.SetFaction(faction);
         missile.launched = Find.TickManager.TicksGame;
-        missile.arrives = missile.launched + BallisticRule.FlightTicks(missile.GroundKm);
+        missile.arrives = missile.launched + (PhobosLaunchLoadExtension.Of(load)?.FlightTicks(missile.GroundKm) ?? BallisticRule.FlightTicks(missile.GroundKm));
         Find.WorldObjects.Add(missile);
         FrameworkMod.Logger.Info($"A missile ({load.defName}) left {WorldPlaces.Describe(from)} for {WorldPlaces.Describe(to)}: {missile.GroundKm:0} km, "
             + $"{missile.arrives - missile.launched} ticks, {faction?.Name ?? "no faction"}.");
@@ -123,7 +125,9 @@ public class WorldObject_PhobosMissile : WorldObject
             float radius = a.magnitude;
             Vector3 along = Vector3.Slerp(a.normalized, b.normalized, (float)Progress);
             // Lifted a little for its height, only so it reads as flying: the globe's own scale would put a 750 km top far off the planet.
-            return along * (radius * (1f + 0.02f * (float)(4.0 * Progress * (1.0 - Progress))));
+            // A cruise missile is drawn just above its ground track: it never leaves the air (Framework 0.766.0).
+            float lift = Cruising ? 0.002f : 0.02f * (float)(4.0 * Progress * (1.0 - Progress));
+            return along * (radius * (1f + lift));
         }
     }
 

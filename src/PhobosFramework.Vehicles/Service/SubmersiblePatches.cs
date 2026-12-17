@@ -84,6 +84,7 @@ public static class SubmersibleTurretsHeld
 /// Nobody steps out of a hull that is under, or of an aircraft of ours in the air (Framework 0.147.0). A prefix that skips the original, and needs
 /// to: it would put the person in the water beside the boat, or on the ground beneath the aircraft, and disembarking has no check to add to.
 /// A vehicle being destroyed lets its people out (Framework 0.147.0, row CR8: before, a submarine destroyed while under took its crew with it).
+/// So does a boat's lockout chamber (Framework 0.766.0, TB19), the one exception while she is under: its own code names her for its call.
 /// </summary>
 [HarmonyPatch(typeof(VehiclePawn), nameof(VehiclePawn.DisembarkPawn))]
 public static class SubmersibleNoLandingBelow
@@ -91,6 +92,7 @@ public static class SubmersibleNoLandingBelow
     public static bool Prefix(VehiclePawn __instance)
     {
         if (VehicleAccess.Destroying.Count > 0 && VehicleAccess.Destroying.Contains(__instance)) return true;
+        if (VehicleAccess.Lockout != null && VehicleAccess.Lockout == __instance) return true;
         if (FlightRegistry.Any && FlightRegistry.InAir(__instance))
         {
             VehicleAccess.RefuseInAir(__instance, "PhobosFlight_RefuseStepOut");

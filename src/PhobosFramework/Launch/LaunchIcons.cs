@@ -22,6 +22,8 @@ public static class LaunchIcons
     public static readonly Texture2D WarheadPenetrator = Get("WarheadPenetrator", TexCommand.Attack);
     public static readonly Texture2D WarheadSubmunitions = Get("WarheadSubmunitions", TexCommand.Attack);
     public static readonly Texture2D WarheadHighBurst = Get("WarheadHighBurst", TexCommand.Attack);
+    /// <summary>A boat's Land a party button (Framework 0.766.0): the game's own draft icon until ours is drawn.</summary>
+    public static readonly Texture2D LandParty = Get("LandParty", TexCommand.Draft);
 
     /// <summary>The strike button's icon: two keys while that setting is on.</summary>
     public static Texture2D Fire => Launch.TwoKeys.On ? TwoKeys : TexCommand.Attack;

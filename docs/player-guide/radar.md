@@ -282,6 +282,18 @@ plan and a working two-way radio to fly into one.
   | **Submunition missile** | 24 small blasts spread evenly over a ring about 36 cells across; each is stopped by thick rock over the spot it falls on | 6 people lost |
   | **High-burst missile** | Bursts far overhead and hurts nobody. Its pulse knocks radios off the air on that map, silences towns and relays across the region for days, and the sky soaks up long-range radio for hours. Needs 40 uranium | Nobody lost; the town's radios go quiet |
   | **Nuclear missile** | Bursts on the ground in the middle: its fireball takes everything within about 12 cells and every roof over it, a mountain's too; its blast reaches about 45 cells and its heat about 120, starting fires and burning people in the open, while mountain rock further out shelters those under it. The map's radios go off the air, and fallout lies downwind (with D'thorga Medical, people take its dose). Any open map on a tile beside it feels its heat, with fallout drifting in. Needs 120 uranium | By the setting **What our nuclear warhead does to a town you cannot see**: 40 people lost (the default), the town destroyed, or a ruin left for a caravan to salvage through its fallout |
+- **Cruise missile** (research: Cruise missiles): a 450 kg warhead (a 5.9-cell blast; 3 people lost by sums) that flies about 50 m up at
+  880 km an hour, to 2,500 km. **It takes hours, not minutes**, and a radar sees it only once it comes over that radar's horizon, close
+  in, so a defence has little time to answer it. A strike silo holds one; **a submarine's tube holds seven**.
+- **Decoy missile** (research: Special warheads): it carries nothing, but **a radar and a missile defence take it for a missile** and
+  spend interceptors on it. **Fire it first** and it draws them from the missiles behind. It comes down harmlessly and **starts no war**.
+  No other faction defends against missiles yet, so today it matters against a defence of ours.
+- **A submarine's tubes take more than missiles.** Load any of these from her hold with **Load tubes from the hold**:
+  - **Tube-launched satellite** (research: communications satellites and medium-range missiles): **Launch from a tube** and choose it.
+    It goes straight up over where she is, on the surface or at launch depth, and works as a silo's communications satellite does.
+  - **Lockout chamber** (made at a machining table, no research): it stays in its tube and gives her **Land a party**, the **only way
+    anyone leaves her while she is under**. Hold her steady at **periscope depth** (it works at 40 m or shallower); **4 people go out
+    each half-hour cycle** and swim to the nearest ground within about **50 cells**. **Whoever has her helm stays aboard.**
 - **Interceptor silo: it fires by itself**, at a hostile missile coming down within 200 km, **only once a radar of the colony holds
   it**, and only if more of its flight is left than the interceptor's 2 game minutes. **Build radar first**: without one it never fires,
   and its inspect line says so. **Two silos send two at one warhead**; a warhead engaged is stopped, with no dice. A letter says when one
@@ -289,7 +301,8 @@ plan and a working two-way radio to fly into one.
 - **Who fires at you today**: no other faction fires these missiles yet. **With InterRim Ballistic Missile, its warheads are met too**:
   an enemy's missile coming down near your colony is engaged by the same rules, two at a warhead, once your radar holds it. It is
   stopped where they meet it, never lands, and our letter says so; that mod's own anti-air missiles keep working beside ours, and
-  whichever reaches it first takes it out. In development mode, "Missiles: a hostile missile at this colony" sends one from the
+  whichever reaches it first takes it out. In development mode, "Missiles: a hostile decoy and missile at this colony" sends both
+  together, the decoy first, and "Missiles: a hostile missile at this colony" sends one from the
   nearest hostile town, to try the defence.
 - **Two keys** (setting **Two keys to launch a strike**, D'thorga Framework, General page, on by default): pressing Fire at a strike
   silo calls the two nearest colonists who are awake, calm and willing to do violence; the missile goes once both have turned their

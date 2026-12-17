@@ -4,6 +4,22 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-17 - Draft
+
+TB19 of the submarine's tubes record (docs/development/strategic-submarine-tubes.md). Its figures are authored by the agent, for the owner
+to revise; the rebuilt Ohio boats gave two of their tubes over to chambers for swimmers. No setting is new or changed. Needs D'thorga
+Framework 0.766.0.
+
+### Added
+
+- **A lockout chamber for her tubes**, made at a machining table: loaded into a tube from her hold, it lets a landing party out while she
+  stays hidden below at periscope depth, four people at each half-hour cycle, if there is ground to stand on within about 50 cells. The
+  helmsman stays aboard.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
 ## [0.4.1] - 2026-12-17 - Draft
 
 The owner's picks of 17 Dec 2026: her painted scenes, made locally. No setting is new or changed. Needs D'thorga Framework 0.747.0 and

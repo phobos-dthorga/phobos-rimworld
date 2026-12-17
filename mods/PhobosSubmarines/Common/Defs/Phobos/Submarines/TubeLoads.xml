@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A lockout chamber for a launch tube (Submarines 0.5.0, Framework 0.766.0; docs/development/strategic-submarine-tubes.md, TB19). Fitted in a tube
+    like any load, it is never fired: it lets a party out while she is under, the one exception to "nobody lands while under". The rebuilt Ohio
+    boats gave two of their tubes over to chambers for swimmers [S]. Made at a machining table, with no research of its own [A]. Every figure
+    authored [A]. It borrows the missile silo's hatch for its picture until its own is made.
+  -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosSubmarines_LockoutChamber</defName>
+    <label>lockout chamber</label>
+    <description>A steel chamber built to fit a submarine's launch tube, with a hatch inside and another out to the sea. A few people climb in, it floods, the outer hatch opens and they swim out; then it drains for the next. Loaded into one of her tubes, it lets a landing party out while she stays hidden below, at periscope depth or shallower, four at each half-hour cycle, if there is ground to stand on within about 50 cells.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/SkyGear/SatelliteMissileHatch</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>true</healthAffectsPrice>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Mass>60</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <WorkToMake>12000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>120</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <modExtensions>
+      <!-- 40 m: deep enough for periscope depth on the patrol ladder (18 m), not launch depth (50 m); four people a cycle; half a game hour a
+           cycle; 50 cells of swimming [all authored]. -->
+      <li Class="Phobos.Framework.Launch.PhobosLaunchLoadExtension">
+        <kind>Chamber</kind>
+        <reachKm>1</reachKm>
+        <lockoutDepthMetres>40</lockoutDepthMetres>
+        <perCycle>4</perCycle>
+        <cycleTicks>1250</cycleTicks>
+        <swimCells>50</swimCells>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

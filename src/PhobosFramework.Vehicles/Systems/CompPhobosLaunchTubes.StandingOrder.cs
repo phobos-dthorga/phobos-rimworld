@@ -93,15 +93,18 @@ public partial class CompPhobosLaunchTubes
         switch (orderAct)
         {
             case StandingAct.Strike:
+                // Strike loads only, decoys first, so they draw a defence's fire ahead of the warheads (Framework 0.766.0, TB19); a satellite or a
+                // chamber stays in its tube.
                 int fired = 0;
-                foreach (ThingDef kind in LoadedKinds.ToList())
-                    while (Tubes.Contains(kind) && Refusal() == null && MissileOrders.Refusal(From, PhobosLaunchLoadExtension.Of(kind), orderPlace) == null)
+                List<ThingDef> strikes = StrikeKinds.ToList();
+                foreach (ThingDef kind in strikes)
+                    while (Tubes.Contains(kind) && Refusal(kind) == null && MissileOrders.Refusal(From, PhobosLaunchLoadExtension.Of(kind), orderPlace) == null)
                     {
                         Strike(kind, orderPlace);
                         fired++;
                     }
-                if (fired == 0 && Loaded > 0)
-                    orderWaits = Refusal() ?? LoadedKinds.Select(kind => MissileOrders.Refusal(From, PhobosLaunchLoadExtension.Of(kind), orderPlace)).FirstOrDefault(static why => why != null);
+                if (fired == 0 && strikes.Count > 0)
+                    orderWaits = Refusal(strikes[0]) ?? strikes.Select(kind => MissileOrders.Refusal(From, PhobosLaunchLoadExtension.Of(kind), orderPlace)).FirstOrDefault(static why => why != null);
                 break;
             case StandingAct.Ally when !sailed:
                 if (Vehicle.GetVehicleCaravan() is not { } caravan)
@@ -177,7 +180,8 @@ public partial class CompPhobosLaunchTubes
         {
             if (kind == StandingOrderKind.Retaliate)
             {
-                ThingDef? first = LoadedKinds.FirstOrDefault();
+                // The reach shown is a warhead's, not a decoy's, where she carries one (Framework 0.766.0).
+                ThingDef? first = StrikeKinds.LastOrDefault();
                 options.Add(first == null
                     ? new FloatMenuOption("PhobosStanding_RetaliateNeedsLoad".Translate(OrderLabel(kind).Named("ORDER")), null)
                     : new FloatMenuOption(OrderLabel(kind), () => MissileOrders.Pick(() => From, () => PhobosLaunchLoadExtension.Of(first), tile => WriteOrder(StandingOrderKind.Retaliate, tile))));

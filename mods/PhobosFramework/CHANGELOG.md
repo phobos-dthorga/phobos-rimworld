@@ -4,6 +4,41 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.766.0] - 2026-12-17 - Draft
+
+TB19 of the submarine's tubes record (docs/development/strategic-submarine-tubes.md): the tubes' other loads, built toward the strategic
+submarine's feature-complete on the owner's word of 16 Dec 2026. Every figure is authored by the agent, for the owner to revise, and the open
+questions are the cards tb-decoy-war, tb-cruise-intercept, tb-chamber-return and tb-chamber-world. No setting is new or changed. With
+D'thorga Signals and Society 0.516.0 for the missiles and the satellite, and D'thorga Submarines 0.5.0 for the lockout chamber.
+
+### Added
+
+- **A submarine's tubes take cruise missiles, decoys, small satellites and lockout chambers**, as well as missiles: load them from her hold
+  as before. A tube holds seven cruise missiles, or one of anything else.
+- **A cruise missile flies low and slow**: it takes hours to arrive where a ballistic missile takes minutes, and a radar sees it only once
+  it comes over the radar's horizon, close in, so a missile defence has little time to answer it.
+- **A decoy draws a missile defence's fire**: it flies as a missile does, so interceptors spend themselves on it as on a warhead, and it
+  comes down harmlessly, starting no war. Fired first, it draws them away from the missiles behind it. A strike silo takes them too.
+- **A satellite goes up from a submarine's tube**: fired on the surface or at launch depth, it climbs into orbit over where she is, with no
+  target to choose.
+- **A lockout chamber lands a party while she stays below**: with one in a tube, Land a party sends people out at periscope depth, a few
+  at each half-hour cycle, and they swim to the nearest ground within reach. It is the one way anyone leaves a submarine that is under.
+- A development action, **Missiles: a hostile decoy and missile at this colony**, sends a decoy and a missile together from the nearest
+  hostile town, so a defence with two interceptors can be seen spending both on the decoy.
+
+### For modders
+
+- For modders: PhobosLaunchLoadExtension has the load kinds Orbit and Chamber, the warhead Decoy, flight (Ballistic or Cruise, with
+  cruiseKmh and cruiseHeightMetres, by the game-free MissileCruiseRule), perTube for a boat's tube, and a chamber's lockoutDepthMetres, perCycle,
+  cycleTicks and swimCells. OrbitLoads.PutUp is the hook a mod that makes satellites sets, so a tube can put one up.
+- For modders: VehicleAccess.Lockout names the vehicle whose chamber is letting people out now, past the rule that nobody leaves a hull
+  that is under.
+
+### Save compatibility
+
+- Safe to add to a running save. A boat's tubes from an older save hold one load each, as they did. What each tube holds, how many, and
+  the chamber's cycle are saved with her.
+
 ## [0.765.0] - 2026-12-17 - Draft
 
 For our nuclear missile, from the owner's answers to the cards tb-nuclear-town ("Provide each of the three as a setting for the player to

@@ -376,6 +376,21 @@ public static class Satellites
             slotDegrees, prepare: sat => sat.Prepare(call, payload));
     }
 
+    /// <summary>
+    /// A satellite fired from a boat's launch tube (Signals and Society 0.516.0, Framework 0.766.0; docs/development/strategic-submarine-tubes.md,
+    /// TB19), set as the Framework's <see cref="Phobos.Framework.Launch.OrbitLoads.PutUp"/>: it goes up over where she is as a silo's does, with the
+    /// next call sign, heading a random way as a silo's does when no plan chose one, and its own letter. False, and nothing made, for an item that
+    /// is no satellite.
+    /// </summary>
+    public static bool LaunchFromTube(ThingDef payload, PlanetTile from, string by)
+    {
+        if (payload.GetModExtension<PhobosSatellitePayload>() == null || PhobosSatellitePayload.Of(payload).Kind == null) return false;
+        WorldObject_PhobosSatellite sat = PutInOrbit(from, payload);
+        Find.LetterStack.ReceiveLetter("PhobosRadioSat_LaunchedLabel".Translate(sat.Label.Named("CALL")),
+            "PhobosRadioSat_TubeLaunched".Translate(sat.Label.Named("CALL"), by.Named("BOAT")), LetterDefOf.PositiveEvent, new GlobalTargetInfo(sat));
+        return true;
+    }
+
     /// <summary>Launches the loaded satellite: it is spent from the silo and circles the planet over it, heading a random way, or the way a
     /// planned launch chose (Radio 0.240.0, SPL11 and SPL12), into its geostationary slot (SPL13).</summary>
     public static void Launch(Building silo, float? headingRadians = null, float slotDegrees = 0f)
