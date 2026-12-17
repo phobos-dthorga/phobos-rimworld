@@ -1,7 +1,9 @@
 # Her yard: building her, keeping her, and the tools: Part L of the strategic submarine (17 Dec 2026)
 
 **Status (18 Dec 2026):** **the dry dock is built** (YD1, YD2, YD4 and YD8: D'thorga Vehicles 0.164.0, Framework 0.773.0; [the first
-slice](#the-first-slice-the-dry-dock-18-dec-2026)); **the rest is design only**, the staged build of her (YD3, YD5 on) next. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
+slice](#the-first-slice-the-dry-dock-18-dec-2026)), **and her build in stages** (YD3, YD5's first four stages, YD7 and YD10: Framework
+0.778.0, D'thorga Submarines 0.6.0; [the second slice](#the-second-slice-her-stages-18-dec-2026)), laid down by a dev button until she
+becomes a vehicle (YD6, next) and has her research (YD14); **the rest is designed, not yet built**. Five cards of the second slice wait for the owner. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
 which the owner opened for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
 feature-complete as soon as possible"). Rows YD1 to YD34. **The owner answered all eleven cards on 17 Dec 2026** ([the cards](#the-cards)):
 ten as the agent leaned, and one against it: **her hull sections are also sold by towns with a shipyard hall** (YD25). The rows below
@@ -179,6 +181,94 @@ Read on 18 Dec 2026 with `scripts/query-code.py` in the game's 1.7 decompile and
 - **A save that holds the water after the mod is gone** would log an error, once for the Def, and load soil lying over the dock floor in the water's place (`ExposeTerrainGrid`), so the vehicle
   systems' removal sweep drains every dock first. The basin and floor, as terrains of the mod, become soil the same way, logged once.
 
+## The second slice: her stages (18 Dec 2026)
+
+**Built: YD3, YD5's first four stages, YD7 and YD10** (Framework 0.778.0 for the code, in the core's `Buildings/StagedBuild.cs` and
+`Rules/StagedBuildRule.cs` with tests, and the dock gate's dev button in `PhobosFramework.Vehicles`; D'thorga Submarines 0.6.0 for her
+frame, `HerStages.xml`, and the setting). **YD6 and YD9 are left for the next slice**: YD3 needs neither, since a build in stages ends when
+its last stage stands. The choices this slice settles by the agent's lean are on five cards in `config/decisions.json`
+([below](#the-second-slices-cards)); each is easy to turn the other way.
+
+### How it is built [C, from our own code]
+
+- **The frame is D'thorga Framework's** (`Building_PhobosStagedBuild`, a building class, and `PhobosStagedBuildExtension` on its
+  ThingDef), game-free in its figures (`StagedBuildRule`) and naming no dock or submarine, as YD2 asked: power stations and radar sites on a
+  map, or another author's ship, use it with Defs alone. **YD32 named a `PhobosStagedBuildDef`; it is a Def extension on the frame's ThingDef**
+  [A], since the frame is the thing placed and needs no second Def to find its stages. Its stages are **the world map's `SiteStage` with
+  what a map adds** (`PhobosMapStage`: hit points and a picture), so one idea keeps one shape (YD32's question, joined).
+- **Her stages hold their goods, then their work**, as `SiteBuild` does: the stage under way lists what is still to be brought; once all of
+  it is there, builders work it; a finished stage's goods are built in and the next stage waits for its own.
+- **The hauling and the work are the Framework's own building-work jobs** (`IBuildingWork`, as building upgrades and a plant's parts use):
+  several haulers bring goods at once, and several builders share the stage's one figure of work. **Its work is kept on the frame, not in
+  `ResumableWork`** [A]: ResumableWork forgets work left untouched for a day, and a stage's work must keep for a season. The rule's "one
+  shared figure" holds all the same.
+- **Up to 12 builders at once** (YD7): `ManyHandsRule.ByLength`, one for each four cells of her 45, never fewer than a large thing's four, never
+  more than 12. The building-work jobs ask a work how many it takes (`IBuildingWorkHands`), else go by size as before.
+- **A person-day is 51,000 of the game's frame work** [A]: a builder of construction speed 1 does 1.7 a tick (the game's frame rate), for half
+  of a 60,000-tick day, the rest going on sleep, meals and walking. So her first four stages, 140 person-days, take twelve builders about
+  12 days [sum, tested], and the whole of YD5 (290) about two quadrums for ten, as card `yd-build-scale` set.
+- **The work is saved as the share of the stage built**, so the setting **Submarine build work** (half, normal, double; the owner's
+  `yd-build-scale`) moves only the work still to do. Saved keys: `PhobosStagedBuild_Done`, `_Share` and `_Brought`.
+- **Hits** (YD10): every hit is taken by the frame, never by the game's hit points, so it is never destroyed. A hit takes work off the stage
+  under way in proportion to that stage's hit points (her stages 1,000, 4,000, 3,000 and 2,000 [A], 10,000 in all), never below the stage's
+  start; a stage waiting for its goods loses nothing; goods brought are kept. The frame's hit points follow what is built. **It is not
+  repairable** (the game would mend hit points without the work behind them): the lost work is built again as stage work. Steel does not
+  burn (flammability 0); other things in the dock burn as the game burns them. A message says when a hit undid a noticeable share, once an
+  hour at most.
+- **The dock will not flood while she lies in it**: the dock's own refusal (YD8) counts her as a building that would sink, and names her.
+- **Taking her down** gives back what was brought for the stage under way, whole, and the game's own deconstruction share of what the
+  finished stages used (`resourcesFractionWhenDeconstructed`) [A, card `yd-frame-down`].
+- **Her picture is the game's own frame look** (its underfield, corners and tiles, from `Frame.DrawAt` read on 18 Dec 2026, filling by how
+  much of the whole build stands), printed once into the map's mesh and again only when another tile is due: nothing a frame. A stage may
+  name its own picture (`graphicData`) for when her art is drawn (card `sh-outside-drawing`); none does yet, so nothing shows gear she does
+  not have.
+- **How she is laid down**: a dev button on a dry dock's gate, **DEV: Lay down** (any frame built in stages that fits the basin), lays her
+  right behind the gate, in the middle of its width, facing as the dock faces, leaving the two rows at the head for staging. It refuses a
+  dock holding water, a basin without floor and a place where something stands.
+
+### Her first four stages [A]
+
+| Stage | Goods now (card `yd-stage-goods`) | Work | Construction | Hit points |
+| --- | --- | --- | --- | --- |
+| **1. Laying down** | Steel 800, components 10 | 10 person-days | 6 | 1,000 |
+| **2. Her pressure hulls** | Steel 4,000, plasteel 600, components 60 | 50 | 8 | 4,000 |
+| **3. Outer hull, sail and tubes** | Steel 2,400, plasteel 200, components 40 | 40 | 8 | 3,000 |
+| **4. Her fixed pieces** | Steel 1,000, components 120 | 40 | 8 | 2,000 |
+
+**The goods stand in for her own parts** (YD13's pressure hull sections, panels, sail and tube sections, keel blocks, bulkhead sets,
+consoles, switchboard), which Part two's hull shop makes. Stage 5 (machinery, 30 person-days) is worked round her once she is a vehicle
+(YD6), and stage 6 is the dock's flooding (YD8).
+
+### The four questions, for her stages
+
+It **lets** a colony build her as a season's great work, seen growing tile by tile, with as many as twelve builders; it **stops** her being
+built in a day, or with goods not yet brought, and stops the dock flooding over her; it **changes** a build from one order into four, each
+waiting first for its goods; and **who notices** is the haulers and builders, raiders' guns (a hit undoes work), the dock's flood refusal,
+and anyone who sees the frame fill. Recon pictures of an open dock (YD29) are not built yet.
+
+**Risk: moderate, no setting of ours** (as the table [below](#settings-with-their-risk-a-grades-for-the-owner-to-confirm) has it): a raid
+can undo some of one stage's work, never a stage. **Raiders do not yet aim for her** (card `yd-raid-aim`): they hit her as any building.
+
+**Trade stock: none needed.** The frame is no good: it is never packed up (no `minifiedDef`), and its goods are the game's own.
+
+**Seen in play:** `framework.staged-build.stage` (a stage built; rows 2715, 2717) and `framework.staged-build.hit` (row 2716), with the
+many-hands note builders already leave (`framework.many-hands-building`).
+
+**What another game would need:** `StagedBuildRule` is game-free; a next game's frame or construction site reads its stages into the same
+shares and goods, as [what another game would need](#what-another-game-would-need) says.
+
+### The second slice's cards
+
+Asked on 18 Dec 2026, in `config/decisions.json`; the build follows each lean until the owner answers.
+
+| Card | Options offered | The agent's lean [A] | Why |
+| --- | --- | --- | --- |
+| `yd-frame-menu` | A dev button on the dock's gate until she becomes a vehicle and has her research; on the build menu now, with no research; a button on the gate for players now | **Dev button until YD6 and YD14** | On the menu now, her build would stop at stage 4 with a frame that never becomes a boat |
+| `yd-frame-end` | The frame carries stages 1 to 4 and waits, finished, for the vehicle (YD6); it carries stage 5 too; build YD6 in this slice | **Stages 1 to 4, then wait** | YD6 puts her vehicle at stage 4, so stage 5 is worked round the vehicle; carrying it on the frame would be undone next slice |
+| `yd-stage-goods` | Steel, plasteel and components now, swapped for her own parts by parts bill in Part two; nothing until her own parts exist | **Stand-ins now** | The stages and their hauling can be tried now; the swap changes only the stage Defs' goods |
+| `yd-raid-aim` | Raiders hit her as any building for now, an aim of faction attacks later; add her as an aim of faction attacks now | **As any building for now** | A new aim belongs to faction attacks' own order of aims (`RaidAims`), in D'thorga Signals and Society, and needs her to be buildable first |
+| `yd-frame-down` | All of the stage under way's goods back and the game's share of the finished stages'; only the stage under way's goods; the game's share of everything | **Stage under way whole, the game's share of the rest** | Goods not yet built in are still lying there; what is built in comes back as any building's does |
+
 ## Part two: parts and research (SB67; YD11 to YD16)
 
 **Intermediate parts over raw cost** [O, the owner's standing rule]: her cost is the parts bench's and the hull shop's work, not a heap
@@ -239,7 +329,7 @@ or here only where it reads this game's saves.
 | YD30a | **`query-save.py` reads a build in stages**: every staged frame on every map (stage, work left, goods in place) and every boat's refit list and wear | "Where is her build up to, and what does it wait for?" |
 | YD30b | **Checks for states the build must never hold**: a stage done with its goods missing; a frame and her vehicle both present; a flooded dock with no gate; a boat on a dock floor that is water with the gate shut and dry beside it | `query-save.py checks`, beside the ledger's checks (step 6 of rooms that close) |
 | YD30c | **A bill tree, game-free** (`phobos_modkit bills tree`): a staged build's every stage, each part's own bill opened down to raw goods and bench hours | "What does she really cost, and which bench is the bottleneck?" before the owner plays it, so the two-quadrum figure (YD5) is checked by sums, not by guessing |
-| YD30d | **Dev actions**: finish a stage, flood and drain, age her by a number of patrols | Trying each stage's picture and the refit list without a season's work |
+| YD30d | **Dev actions**: finish a stage (built in the second slice, with laying her down), flood and drain, age her by a number of patrols | Trying each stage's picture and the refit list without a season's work |
 | YD31a | **`game-runs.py` pictures of each stage**, on a copy of the owner's save (GR3), against the accepted ones | That each stage's picture shows what is built, and only that (the shared rule on upgrades and pictures, both ways) |
 | YD31b | **A Companion page, "Works in stages"**, game-free: every staged build in a save (her, power stations, radar sites), its stage and what it waits for; her refit list beside it [A] | The owner sees the yard without opening the game |
 | YD31c | **The patrol replay** (SB71's first tool) | **Belongs to Part F's record** ([finding and depth](submarine-finding-and-depth.md)), where SB40's figures are set; named here so it is not lost |

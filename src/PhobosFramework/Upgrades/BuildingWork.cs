@@ -37,6 +37,15 @@ public interface IBuildingWorkReadsItem
     void Reading(Thing item);
 }
 
+/// <summary>
+/// Building work that says how many builders may be at it at once (Framework 0.778.0), in place of the building's size alone: a hull in a dry dock
+/// has room along both sides for more than a large building's four (YD7 of docs/development/strategic-submarine-yard.md).
+/// </summary>
+public interface IBuildingWorkHands
+{
+    int Hands { get; }
+}
+
 /// <summary>The buildings' work on a map, as the builders' jobs see it.</summary>
 public static class BuildingWorks
 {
@@ -67,6 +76,17 @@ public static class BuildingWorks
             if (all[i].Building == building && (ready ? all[i].ReadyForWork : all[i].Missing().Count > 0)) return all[i];
         }
         return null;
+    }
+
+    /// <summary>How many builders may be at a building's work at once: what its work says (<see cref="IBuildingWorkHands"/>), else by its size.</summary>
+    public static int HandsAt(Thing building)
+    {
+        IReadOnlyList<IBuildingWork> all = MapRegistry<IBuildingWork>.On(building.MapHeld);
+        for (int i = 0; i < all.Count; i++)
+        {
+            if (all[i].Building == building && all[i] is IBuildingWorkHands hands) return System.Math.Max(1, hands.Hands);
+        }
+        return Phobos.Framework.Rules.ManyHandsRule.BySize(System.Math.Max(1, building.def.size.x * building.def.size.z));
     }
 
     /// <summary>Puts the carried material into whatever work of the building wants it, no more than is wanted, and drops the rest. Returns how many went in.</summary>

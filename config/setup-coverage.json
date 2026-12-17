@@ -12,6 +12,7 @@
     "radio.worldWarsMayBegin": "A world war of ours is part of client states and is being tried with them, without RimPacts; the wizard asks once client states are settled. Agent's choice, for the owner to revise.",
     "radio.warsMayBegin": "Wars of ours are part of client states and are being tried with them, without RimPacts (slice 6, Radio 0.458.0); the wizard asks once client states are settled. Agent's choice, for the owner to revise.",
     "radio.warlike": "How warlike the world is goes with wars of ours (slice 6, Radio 0.458.0), tried with client states; the wizard asks once they are settled. Agent's choice, for the owner to revise.",
+    "submarines.buildPace": "How much work the strategic submarine's stages take; she is laid down only in development mode until she becomes a boat (card yd-frame-menu), so nothing a new colony is planned round yet. The wizard asks once she is on the build menu. Agent's choice of 18 Dec 2026, for the owner to revise.",
     "radio.factionsMayDeclareOnColony": "Whether other factions declare war on the colony goes with wars of ours (slice 6, Radio 0.468.0), tried with client states; the wizard asks once they are settled. Agent's choice, for the owner to revise."
   }
 }

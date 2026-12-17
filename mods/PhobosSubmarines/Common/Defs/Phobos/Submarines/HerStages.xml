@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Her frame and her stages (D'thorga Submarines 0.6.0; docs/development/strategic-submarine-yard.md, YD3, YD5, YD7 and YD10): the strategic
+    submarine built stage by stage in a dry dock of D'thorga Vehicles, by D'thorga Framework's build in stages. She lies 9 by 45, as her
+    measuring hull does.
+
+    Her first four stages are the frame's (YD5's table); stage 5, her machinery, is done round her once she is a vehicle at stage 4 (YD6, the
+    next slice), and stage 6 is the dock's own flooding. Until then her frame is laid down only by a dev button on a dock's gate (cards
+    yd-frame-menu and yd-frame-end).
+
+    Every figure is authored [A]: the person-days are YD5's; the goods stand in for her own parts, which Part two's hull shop will make (YD11 to
+    YD13; card yd-stage-goods); the hit points are a stage's share of the hull. Her stage pictures wait for her own art: the frame draws the
+    game's own frame look, filling as she is built.
+  -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosSubmarines_HerFrame</defName>
+    <label>strategic submarine on the blocks</label>
+    <description>The strategic submarine, built stage by stage on her keel blocks in a dry dock. The goods for each stage are brought first, then up to twelve builders work on her at once. A hit undoes only some of the stage being worked on; finished stages stand. Once her fixed pieces stand inside her, she waits to become a boat.</description>
+    <thingClass>Phobos.Framework.Buildings.Building_PhobosStagedBuild</thingClass>
+    <graphicData>
+      <texPath>Things/Building/BuildingFrame/Underfield</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(9, 45)</drawSize>
+    </graphicData>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.75</fillPercent>
+    <size>(9, 45)</size>
+    <rotatable>true</rotatable>
+    <tickerType>Never</tickerType>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <!-- The sum of her stages' hit points: the frame's hit points follow what is built (YD10). -->
+      <MaxHitPoints>10000</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <building>
+      <!-- Never repaired as a building: her hit points are her work, and a hit's lost work is built again as stage work. -->
+      <repairable>false</repairable>
+    </building>
+    <modExtensions>
+      <li Class="Phobos.Framework.Buildings.PhobosStagedBuildExtension">
+        <cellsPerHand>4</cellsPerHand>
+        <mostHands>12</mostHands>
+        <color>(0.78, 0.8, 0.84)</color>
+        <stages>
+          <li>
+            <label>laying down</label>
+            <personDays>10</personDays>
+            <skill>6</skill>
+            <hitPoints>1000</hitPoints>
+            <cost>
+              <Steel>800</Steel>
+              <ComponentIndustrial>10</ComponentIndustrial>
+            </cost>
+          </li>
+          <li>
+            <label>her pressure hulls</label>
+            <personDays>50</personDays>
+            <skill>8</skill>
+            <hitPoints>4000</hitPoints>
+            <cost>
+              <Steel>4000</Steel>
+              <Plasteel>600</Plasteel>
+              <ComponentIndustrial>60</ComponentIndustrial>
+            </cost>
+          </li>
+          <li>
+            <label>outer hull, sail and tubes</label>
+            <personDays>40</personDays>
+            <skill>8</skill>
+            <hitPoints>3000</hitPoints>
+            <cost>
+              <Steel>2400</Steel>
+              <Plasteel>200</Plasteel>
+              <ComponentIndustrial>40</ComponentIndustrial>
+            </cost>
+          </li>
+          <li>
+            <label>her fixed pieces</label>
+            <personDays>40</personDays>
+            <skill>8</skill>
+            <hitPoints>2000</hitPoints>
+            <cost>
+              <Steel>1000</Steel>
+              <ComponentIndustrial>120</ComponentIndustrial>
+            </cost>
+          </li>
+        </stages>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

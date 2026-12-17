@@ -108,6 +108,24 @@ sound you can hear, so its noise never gives it away.
   - A letter tells you when she opens it, and when she hears home again it is sealed once more.
 - What the missile does when it lands, and the missile defence, are in [radar and air defence](radar.md#silos-our-own-missile-and-a-missile-defence).
 
+## Building her in stages
+
+**Not on a build menu yet**: her last stages, where she becomes a boat, come in a later version. In development mode, a drained dry
+dock's gate (D'thorga Vehicles) has the button **DEV: Lay down strategic submarine on the blocks**, which lays her frame right behind
+the gate.
+
+- **Four stages, one after another**: laying down, her pressure hulls, her outer hull with the sail and tubes, and her fixed pieces
+  inside. The inspect pane names the stage and the one thing it waits for: its goods, or its builders.
+- **Goods first, then work.** Haulers bring each stage's steel, plasteel and components; once all of it is there, **up to twelve
+  builders** work on her at once, from Construction 6 for the first stage and 8 after it. The work is kept on her, so a builder
+  called away loses nothing.
+- **A hit undoes only some of the stage being worked on**, never a finished stage, and she cannot be destroyed. She is not repaired
+  as a building: the lost work is built again as stage work. Steel does not burn.
+- **The dock will not flood while she lies in it**: she would sink. Taking her down gives back what was brought for the stage under
+  way, and part of what the finished stages used.
+- **How long**: ten builders of middling skill take about two quadrums for the whole boat, benches included. The setting **Submarine
+  build work** halves or doubles it.
+
 ## The two refits
 
 **Choose one: they exclude each other**, and each gives the hull a different picture. To change your mind, remove one in the

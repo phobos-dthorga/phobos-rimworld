@@ -46,7 +46,7 @@
     "PhobosFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.777.2",
+      "value": "0.778.0",
       "description": "D'thorga Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -366,7 +366,7 @@
     "PhobosSubmarines.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.5.0",
+      "value": "0.6.0",
       "description": "D'thorga Submarines' version: About.xml, its project, its ModVersion constant, both READMEs and its Workshop page",
       "targets": [
         {

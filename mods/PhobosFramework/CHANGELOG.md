@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.778.0] - 2026-12-18 - Draft
+
+YD3, YD7 and YD10 of the strategic submarine's yard record (docs/development/strategic-submarine-yard.md, "The second slice"). Its figures
+are authored by the agent, for the owner to revise. No setting of the Framework's is new or changed.
+
+### Added
+
+- **Things can be built in stages on a map**: each stage's goods are hauled first, then several builders share its work, and a hit
+  undoes only some of the stage under way, never a finished one. The strategic submarine of D'thorga Submarines is the first; power
+  stations and radar sites on a map can follow.
+- **A dry dock's gate can lay down a hull built in stages**, with a dev button, in a drained dock.
+
+### For modders
+
+- For modders: Building_PhobosStagedBuild (Buildings/) with PhobosStagedBuildExtension on its ThingDef, whose stages are PhobosMapStage, the
+  world map's SiteStage with hitPoints and a graphicData. Figures in Rules/StagedBuildRule; ManyHandsRule.ByLength gives builders by
+  length. A building work may say how many builders it takes through IBuildingWorkHands, which BuildingWorks.HandsAt reads.
+
 ## [0.777.2] - 2026-12-18 - Draft
 
 Slice 4 of docs/development/pipe-undersides.md, from the owner's load of 18 Dec 2026. No setting is new or changed.

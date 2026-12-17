@@ -147,7 +147,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Her hull and her rooms](strategic-submarine-hull.md) (16 Dec 2026): the submarine's Part B, SH1-SH29. Measuring hull built (Submarines 0.1.0).
 - [Her plant, air, water and food](strategic-submarine-plant.md) (16 Dec 2026): the submarine's Parts C and D, SP1-SP20. Built (Framework 0.734.0); SB27 waits.
 - [Her tubes, our missile and a missile defence](strategic-submarine-tubes.md) (17 Dec 2026): Part H and SB62, TB1-TB27. Silos, defence and her tubes built.
-- [Her yard: building her, keeping her, and the tools](strategic-submarine-yard.md) (17 Dec 2026): the submarine's Part L, YD1-YD34. Design; cards answered.
+- [Her yard: building her, keeping her, and the tools](strategic-submarine-yard.md) (17 Dec 2026): Part L, YD1-YD34. Dock, four stages built.
 - [Her people](strategic-submarine-people.md) (18 Dec 2026): the submarine's Part E, PE1-PE36: watches, comforts, daylight, mail, sickness. Design, answered.
 - [Strategic submarine hand-off](strategic-submarine-handoff.md) (15 Dec 2026): starting rooms that close; steps 1 and 2 built, step 3 waits for CB0.
 - [Depth, being found and being hit](submarine-finding-and-depth.md) (15 Dec 2026): Part F: depth ladder, finding by sums. Built (0.729.0); the rest has cards.

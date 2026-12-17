@@ -202,6 +202,19 @@
       "name": "settings-PhobosRadioFramework"
     },
     {
+      "doc": "docs/development/settings-reference.md",
+      "kind": "mod-settings",
+      "options": {
+        "game": "rimworld",
+        "sources": [
+          "src/PhobosSubmarines"
+        ],
+        "mod": "mods/PhobosSubmarines",
+        "listedIn": "mods/PhobosSubmarines/README.md"
+      },
+      "name": "settings-PhobosSubmarines"
+    },
+    {
       "doc": "docs/player-guide/radio.md",
       "kind": "fact-cells",
       "name": "radio-build",

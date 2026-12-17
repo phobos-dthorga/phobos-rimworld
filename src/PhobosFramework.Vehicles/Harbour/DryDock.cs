@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text;
+using Phobos.Framework.Buildings;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Upgrades;
 using Phobos.Framework.Vehicles.Rules;
@@ -104,6 +105,20 @@ public readonly struct DockBasin
     };
 
     public int Cells => width * length;
+
+    /// <summary>How many of the basin's rows the gate stands on, from its seaward edge.</summary>
+    public int GateDepth => facing.IsHorizontal ? gate.Width : gate.Height;
+
+    /// <summary>
+    /// Where a hull of <paramref name="beam"/> by <paramref name="hullLength"/> lies in the basin (YD3): right behind the gate, in the middle of its
+    /// width, which leaves the rows at the head for staging [A: her 45 in a 49-row basin with a 2-row gate leaves 2]. Null when it does not fit.
+    /// </summary>
+    public CellRect? HullRect(int beam, int hullLength)
+    {
+        if (beam > width || hullLength > length - GateDepth) return null;
+        int column = (width - beam) / 2;
+        return CellRect.FromLimits(At(GateDepth, column), At(GateDepth + hullLength - 1, column + beam - 1));
+    }
 
     /// <summary>The cells that must hold a wall: both sides and the head, one cell outside the basin. The mouth, beyond the gate, is the sea's.</summary>
     public IEnumerable<IntVec3> WallCells()
@@ -465,6 +480,20 @@ public sealed class CompPhobosDryDock : ThingComp
         if (pumping == DockPumping.Draining) drain.Disable("PhobosDryDock_AlreadyDraining".Translate());
         else if (canDrain != DockRefusal.None) drain.Disable(Reason(canDrain));
         yield return drain;
+        // Dev only, until a hull's own build reaches players (cards yd-frame-menu and yd-frame-end): lay a staged hull down in this dock.
+        if (DebugSettings.ShowDevGizmos)
+        {
+            foreach (ThingDef hull in DryDocks.StagedHulls())
+            {
+                ThingDef laid = hull;
+                yield return new Command_Action
+                {
+                    defaultLabel = "DEV: Lay down " + laid.label,
+                    icon = laid.uiIcon,
+                    action = () => Messages.Message(DryDocks.LayDown(this, laid), parent, MessageTypeDefOf.SilentInput, historical: false),
+                };
+            }
+        }
         // Stop shows only while the pumps run, where open or drain shows otherwise (the strong reasons for hiding, designs.md: a state the thing is
         // not in, where its partner shows).
         if (pumping != DockPumping.Still)
@@ -531,6 +560,42 @@ public static class DryDocks
                 if (dock.DrainAtOnce(map) > 0) docks++;
         }
         return docks;
+    }
+
+    /// <summary>The frames built in stages (D'thorga Framework's Building_PhobosStagedBuild) that a dock could take: any long one.</summary>
+    public static IEnumerable<ThingDef> StagedHulls()
+    {
+        foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
+            if (def.thingClass != null && typeof(Building_PhobosStagedBuild).IsAssignableFrom(def.thingClass) && def.HasModExtension<PhobosStagedBuildExtension>())
+                yield return def;
+    }
+
+    /// <summary>
+    /// Lays a staged hull down in a drained dock, right behind its gate and facing as the dock faces (the dev button's service; YD3). What it did,
+    /// or why it would not, in words for the dev's message.
+    /// </summary>
+    public static string LayDown(CompPhobosDryDock dock, ThingDef hull)
+    {
+        ThingWithComps gate = dock.parent;
+        Map map = gate.Map;
+        DockBasin basin = dock.Basin;
+        if (dock.Look().FloodedCells > 0) return "The dock holds water: drain it first.";
+        if (basin.HullRect(Mathf.Min(hull.size.x, hull.size.z), Mathf.Max(hull.size.x, hull.size.z)) is not { } rect) return hull.label + " does not fit this basin.";
+        foreach (IntVec3 c in rect)
+        {
+            if (!c.InBounds(map)) return "The basin runs off the map.";
+            if (map.terrainGrid.TerrainAt(c) != dock.Shape.floorTerrain) return "Some of the basin has no dock floor yet.";
+            if (c.GetEdifice(map) != null || c.GetFirstPawn(map) != null) return "Something stands where the hull would lie.";
+        }
+        Thing laid = ThingMaker.MakeThing(hull);
+        laid.SetFaction(gate.Faction);
+        GenSpawn.Spawn(laid, rect.CenterCell, map, gate.Rotation);
+        if (!laid.OccupiedRect().Equals(rect))
+        {
+            laid.Destroy();
+            return hull.label + " would not lie square in the basin (an even size?).";
+        }
+        return hull.label + " laid down in " + gate.LabelShort + ".";
     }
 
     /// <summary>The basin in blue, its walls green where they hold and red where a wall is wanting, and the way out for its largest hull.</summary>

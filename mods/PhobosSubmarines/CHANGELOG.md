@@ -4,6 +4,24 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-18 - Draft
+
+YD3, YD5, YD7 and YD10 of the submarine's yard record (docs/development/strategic-submarine-yard.md, "The second slice"). Her stages'
+figures and goods are authored by the agent, for the owner to revise; five cards on the Decisions page ask about the choices made. One
+setting is new: Submarine build work. Needs D'thorga Framework 0.778.0.
+
+### Added
+
+- **She can be built in stages in a dry dock**: laying down, her pressure hulls, her outer hull with the sail and tubes, and her fixed
+  pieces. Haulers bring each stage's goods, then up to twelve builders work on her at once, and the frame fills as she grows. A hit undoes
+  only some of the stage being worked on, never a finished one. For now she is laid down only by a dev button on a drained dock's gate,
+  and stops after her fourth stage: becoming a boat comes next.
+- **Submarine build work**, a setting: half, normal or double the work her stages take. Normal is about two quadrums for ten builders.
+
+### Save compatibility
+
+- Safe to add to a running save. Removing the mod takes a frame being built with it, and the goods built into it.
+
 ## [0.5.0] - 2026-12-17 - Draft
 
 TB19 of the submarine's tubes record (docs/development/strategic-submarine-tubes.md). Its figures are authored by the agent, for the owner

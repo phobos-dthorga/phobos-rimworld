@@ -22,4 +22,15 @@ public static class ManyHandsRule
 
     /// <summary>The colonists one task takes at once: by size, moved by the player's <paramref name="adjust"/>, and never fewer than one.</summary>
     public static int Workers(int cells, int adjust = 0) => Math.Max(1, BySize(cells) + adjust);
+
+    /// <summary>
+    /// The colonists at a long thing with room along both sides, such as a hull in a dry dock (YD7 of docs/development/strategic-submarine-yard.md,
+    /// Framework 0.778.0): one for each <paramref name="cellsPerHand"/> cells of its length, never fewer than a large thing takes, never more than
+    /// <paramref name="most"/>. Her 45 cells at one for each four give 12, her design's most [A].
+    /// </summary>
+    public static int ByLength(int lengthCells, int cellsPerHand, int most)
+    {
+        int byLength = cellsPerHand <= 0 ? Large : (lengthCells + cellsPerHand - 1) / cellsPerHand;
+        return Math.Max(1, Math.Min(Math.Max(Large, most), Math.Max(Large, byLength)));
+    }
 }

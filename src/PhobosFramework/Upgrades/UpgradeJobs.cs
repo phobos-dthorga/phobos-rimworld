@@ -121,9 +121,10 @@ public class JobDriver_PhobosFitBuildingUpgrade : JobDriver
     /// <summary>
     /// How many builders may work on one building's upgrade at once, by its size (many hands, the owner's rule of 7 Dec 2026;
     /// docs/development/many-hands.md). The work left is the order's own, so each builder adds to the same figure. Reserved with a stack
-    /// count of nothing: the game logs an error for more than one claimant reserving a whole thing.
+    /// count of nothing: the game logs an error for more than one claimant reserving a whole thing. Since Framework 0.778.0 a work may say its
+    /// own number (<see cref="IBuildingWorkHands"/>: a staged hull's twelve).
     /// </summary>
-    public static int Workers(Thing building) => Phobos.Framework.Rules.ManyHandsRule.BySize(System.Math.Max(1, building.def.size.x * building.def.size.z));
+    public static int Workers(Thing building) => BuildingWorks.HandsAt(building);
 
     public override bool TryMakePreToilReservations(bool errorOnFailed) => pawn.Reserve(TargetA, job, Workers(TargetA.Thing), 0, null, errorOnFailed);
 

@@ -508,3 +508,15 @@ Generated from the mod's source code and language files by `python scripts/doc-t
 
 Saved, but not found drawn in the window by the reader (kept by the window itself, or drawn by code it cannot follow): `adviceOff`, `ownCallsign`, `logbookColumns`.
 <!-- end generated -->
+
+## D'thorga Submarines
+
+<!-- generated: table settings-PhobosSubmarines -->
+Generated from the mod's source code and language files by `python scripts/doc-tables.py --write`: change those files, not this table.
+
+| Setting | What it does | Default | Section |
+| --- | --- | --- | --- |
+| Submarine build work | How much work each stage of building her takes. As designed, ten builders of middling skill build her in about two quadrums, benches included. A change applies at once, to the work still to do. | `Normal` | Her yard |
+
+1 setting, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
+<!-- end generated -->

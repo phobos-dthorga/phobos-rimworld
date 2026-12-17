@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- D'thorga Submarines' settings (0.6.0; docs/development/strategic-submarine-yard.md, "Settings with their risk"). -->
+  <PhobosSubmarines_SettingsCategory>D'thorga Submarines</PhobosSubmarines_SettingsCategory>
+  <PhobosSubmarines_PageGeneral>General</PhobosSubmarines_PageGeneral>
+  <PhobosSubmarines_SectionYard>Her yard</PhobosSubmarines_SectionYard>
+  <PhobosSubmarines_SettingBuildPace>Submarine build work</PhobosSubmarines_SettingBuildPace>
+  <PhobosSubmarines_SettingBuildPaceDesc>How much work each stage of building her takes. As designed, ten builders of middling skill build her in about two quadrums, benches included. A change applies at once, to the work still to do.</PhobosSubmarines_SettingBuildPaceDesc>
+  <PhobosSubmarines_BuildPaceHalf>Half</PhobosSubmarines_BuildPaceHalf>
+  <PhobosSubmarines_BuildPaceHalfDesc>Half the work: about one quadrum for ten builders.</PhobosSubmarines_BuildPaceHalfDesc>
+  <PhobosSubmarines_BuildPaceNormal>Normal</PhobosSubmarines_BuildPaceNormal>
+  <PhobosSubmarines_BuildPaceNormalDesc>The work as designed: about two quadrums for ten builders.</PhobosSubmarines_BuildPaceNormalDesc>
+  <PhobosSubmarines_BuildPaceDouble>Double</PhobosSubmarines_BuildPaceDouble>
+  <PhobosSubmarines_BuildPaceDoubleDesc>Twice the work: about four quadrums for ten builders.</PhobosSubmarines_BuildPaceDoubleDesc>
+</LanguageData>

@@ -5,13 +5,13 @@ missile tubes ahead of the sail. She lies at a berth, modest outside and large i
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.5.0, built 17 December 2026 for House D'thorga.
+Version 0.6.0, built 18 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **There is no boat to build yet.** This version holds a plain measuring hull, 9 by 45 cells, and her air plant's machines, all on
-  no build menu. The hull is there to measure what a hull of her size costs on a map before her pictures are made; the air plant
-  waits for her deck.
+- **There is no boat to build yet.** This version holds a plain measuring hull, 9 by 45 cells, her air plant's machines and her
+  first four building stages, all on no build menu. The hull is there to measure what a hull of her size costs on a map before her
+  pictures are made; the air plant waits for her deck; her stages wait for the step where she becomes a boat.
 - **Needs Harmony, D'thorga Framework, Vehicle Framework, D'thorga Vehicles and D'thorga Signals and Society**, all loaded before
   it. **RimWorld 1.7 only.**
 - **She needs a coast.** A colony far from the sea will get her land pieces later, but never the boat.
@@ -20,7 +20,7 @@ Version 0.5.0, built 17 December 2026 for House D'thorga.
 - **Safe to add to a running colony**: nothing exists until it is spawned.
 - **Removing it** takes the measuring hull with it, and anyone aboard is put ashore by Vehicle Framework as with any vehicle that
   goes. Every mod's steps are in [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
-- **No settings yet.**
+- **One setting to decide before you build her**: **Submarine build work** (Normal). What it does is under [Settings](#settings).
 
 ## What it adds
 
@@ -30,11 +30,20 @@ Version 0.5.0, built 17 December 2026 for House D'thorga.
 | **Electrolyser** and **scrubber** | Make oxygen from water, and take carbon dioxide out of the air, for 12 people each, on power | Development mode only: the spawner |
 | **Air burner**, **still** | Burns off what else gathers in sealed air (without one the plant serves a fifth fewer); makes fresh water from the sea | Development mode only: the spawner |
 | **Candle furnace** and **canister bed**, with **chlorate candles** and **lithium hydroxide canisters** | Air for a bad day, with no power: used only when the plant falls short | Development mode only: the spawner |
+| **Strategic submarine on the blocks** | Her first four building stages in a drained dry dock of D'thorga Vehicles: laying down, her pressure hulls, her outer hull with the sail and tubes, and her fixed pieces inside. Each stage's goods are brought, then up to twelve builders work on her at once; a hit undoes only some of the stage being worked on. Once all four stand she waits to become a boat, which comes in a later version | Development mode only: the button **DEV: Lay down strategic submarine on the blocks** on a dry dock's gate |
 | **Air monitor** | Says how many days of food, oxygen, carbon dioxide, fuel, charge and water are left, and which runs out first | Development mode only: the spawner |
 
 How she is planned, and what comes next, is in the design records:
-[the strategic submarine](../../docs/development/strategic-submarine.md), [her hull](../../docs/development/strategic-submarine-hull.md)
-and [her plant, air, water and food](../../docs/development/strategic-submarine-plant.md).
+[the strategic submarine](../../docs/development/strategic-submarine.md), [her hull](../../docs/development/strategic-submarine-hull.md),
+[her plant, air, water and food](../../docs/development/strategic-submarine-plant.md) and [her yard](../../docs/development/strategic-submarine-yard.md).
+
+## Settings
+
+In **Options > Mod settings > D'thorga Submarines**.
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| Submarine build work | How much work each stage of building her takes: **Half** (about one quadrum for ten builders), **Normal** (about two quadrums, benches included) or **Double** (about four). A change applies at once, to the work still to do | Normal |
 
 ## Credits
 
