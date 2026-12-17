@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.20.1] - 2026-12-17 - Draft
+
+No setting is new or changed.
+
+### Fixed
+
+- **The automated fabrication bay names the ingredient it is really missing**: a bill made from several items (the geostationary
+  satellite's plasteel, gold, components and chemfuel) said "Missing inputs: (Gold): 0/120" while it waited for 120 plasteel, as
+  VFE's Pipe System named every missing ingredient after the last one loaded on bills that may not mix kinds. Only bills with an
+  "any textile" or "any leather" ingredient keep that rule now, where it belongs. VFE Factory's own machining bay bills keep the
+  wrong name, as that is VFE's code.
+
+### Save compatibility
+
+- Safe both ways. A bill already queued takes the change at the next load.
+
 ## [0.20.0] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.683.0. Agent-authored text in this version: the first-steps letter, for

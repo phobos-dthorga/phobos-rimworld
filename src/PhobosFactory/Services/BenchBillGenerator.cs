@@ -161,7 +161,10 @@ public static class BenchBillGenerator
         bill.autoExtract = true;
         bill.onlyGrabAndOutputToFactoryHoppers = true;
         bill.spawnOnInteractionCell = template.spawnOnInteractionCell;
-        bill.disallowMixing = true;
+        // Only a category ingredient (any textile, any leather) can mix kinds. Pipe System applies the flag to the whole
+        // bill, so on a bill of fixed items it names every missing ingredient after the last one stored ("Gold 0/120"
+        // for missing plasteel) and has colonists bring only that one.
+        bill.disallowMixing = ingredients.Any(i => i.thingCategory != null);
         bill.useFirstIngredientAsOutputStuff = item.MadeFromStuff;
         // A limit makes the machine wait when its output cell is full instead of dropping items around itself;
         // TrySpawnAtCellPatch keeps a batch that would not fit from being lost.
