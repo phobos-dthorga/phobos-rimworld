@@ -17,6 +17,7 @@ solid without power and clears once warmed again (the owner's card `asphalt-tank
 **Each tank's good by its switches, pipes too, and Empty out are built** (Framework 0.746.0), the owner's asks of 17 Dec 2026
 ([below](#what-a-tank-takes-and-emptying-it)).
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)). **Every plant now joins its pipes at any edge** (Framework 0.760.0, Chemistry 0.19.0, the owner's direction of 17 Dec 2026), with no ports, marks or flange legs ([below](#any-edge-as-built)); the sides and flanges TF3, TF7 and TF8 record are gone.
+**TF9 is options only**: four cards wait for the owner's choice before any of it is made ([below](#tf9-options)).
 
 Each gauge window, as the cut printed it (left, top, width, height, in shares of the picture from its top left), for the view in XML:
 
@@ -142,6 +143,7 @@ asphalt tank's heater is the only steady sum; leaks are worked out only while a 
 | TF6 | **Rimefeller's chemfuel network** joined to the fuel tank. **Built** 17 Dec 2026 | TF2 |
 | TF7 | **The launch silo fed by pipe** from the fuel tank and the cold sphere. **Built** 17 Dec 2026 | TF3 |
 | TF8 | **The heated asphalt pipe**, from the crude column to the asphalt tank, set solid without power (the owner's card `asphalt-tank-piped`). **Built** 17 Dec 2026 | TF3, TF5 |
+| TF9 | **Not chosen yet**: something that uses piped asphalt, a line that holds its asphalt, heat into the room, a flow rate ([options](#tf9-options)) | The owner's answers to the four `tf9-` cards |
 
 ## TF2 as built
 
@@ -512,6 +514,67 @@ piping has its own pipes beneath it", 9 Nov 2026). It replaces the sides and fla
   kerosene still, the ammonia converter and the urea works the goods would merge into one run.
 - **Save effects**: nothing about a run is saved, so a save loads with every plant joined at any edge. A pipe that met a machine's
   side before still meets it; a pipe laid beside a side that had no port now joins too.
+
+## TF9 options
+
+**These are options, waiting for the owner.** On 17 Dec 2026 the four things TF8 left out were put to the owner as cards (`config/decisions.json`). Every
+figure is the agent's [A] unless marked, and so is every lean.
+
+| Card | Asks | Lean | Saves | Work while playing | The pipes' shared base (`MapComponent_PhobosPipes`) |
+| --- | --- | --- | --- | --- | --- |
+| `tf9-asphalt-user` | What uses piped asphalt besides the tank | **A paving plant, and asphalt floors** | The plant's stores; laid floors, lost if the mod is taken out | One more plant, idle without work | None: a `Takes` port on the heated pipe works today [code] |
+| `tf9-line-holds` | Whether a line holds asphalt, and spills | **It holds asphalt, and colonists can warm it by hand too** | One number a pipe, beside its heat; older saves start empty | One sum a line at each look | One new step, unused by the gas and liquid pipes |
+| `tf9-room-heat` | Whether lines and tanks warm their room | **Lines and the tank both** | None | One room lookup a length at each look | None: it stays in the heated pipe and the heated store |
+| `tf9-line-rate` | Whether a line has a flow rate | **Keep it: no rate** | None | Little | A limit in `PipeRunRule.Share`, which every pipe uses |
+
+**The first two matter most**: a user of piped asphalt gives the line a purpose, and a line that holds its asphalt makes a power cut
+something to deal with.
+
+### What uses piped asphalt
+
+- **The floors are already the owner's choice** [O, 13 Dec 2026: "All four offered", asphalt floors and roads among them]: the crude
+  column's slice FD5 ([fractional distillation](fractional-distillation.md)), never built. Real paving is about 5 % asphalt by weight, the
+  rest stone [C]. At about 6 kg a tile [A], a column at full firing (139 kg a day) would pave about 23 tiles a day.
+- **The generator hall** burns any fuel by its energy [code] and needs no new picture. It is no plant of the pipes' kind, so it would carry
+  a small day tank, as the launch silo does. At about 40 MJ a kilogram [C], a full column's 139 kg would run nearly four large halls (42
+  chemfuel of 34.2 MJ a day for 12 kW each [code]), about 46 kW for the column's own 5. As a log, as a block burns today, it is about 6 kW.
+  **Against it**: the owner has "an extreme over-abundance of electricity" [O, 14 Dec 2026]. Asphalt stands in for heavy fuel oil, which
+  is thinner: a simplification.
+- **A burner for the lime kiln** would be an upgrade with its part drawn on the kiln (the shared rule on upgrades and pictures), and a
+  small use.
+
+### A line that holds its asphalt
+
+- **2 kg a length** [A]: a metre of pipe of 50 mm bore holds about 2 litres. 30 lengths hold 60 kg, about ten hours of the column at full
+  firing, and the line fills before anything reaches the tank. The heat sums stay as they are, since a cell's 20 kJ a kelvin already
+  counts the asphalt standing in it [code].
+- **Kept on each pipe, not on the line**: lines are found again whenever a pipe is built or goes, and are never saved [code].
+- **A break spills only its own length** [A, a simplification]: one puddle of `PhobosFilth_Asphalt`, whose description names a holed tank
+  today. A real open end would drain the line and the tank behind it, but the game cannot tell a break from a line being built. A set
+  length, or one dismantled, gives its asphalt back as blocks. Attacks cannot damage a pipe under the floor [code], so it would spill only
+  if something else destroyed it.
+- **Warming by hand**: at 2 kW of torch [A], a length goes from 20 to 100 °C in about 13 minutes of game time, so 30 lengths are about
+  seven hours for one colonist and under two for four, against about ten for the cable. Several may work at once (the many-hands rule).
+  It is never needed: "cleared by warming it again" [O] stays true. The card's last option, by hand only, would change those words.
+- **Risk** [A]: low. A few kilograms, and a set line is already announced by a message. No setting.
+
+### Heat into the room
+
+- A length loses about 45 W and the tank about 1.6 kW at 20 °C outside. By the plants' own measure (9 to the game for each 700 W [code])
+  that is 0.6 and 20 a second, against 21 for the game's heater [code]: about 36 lengths, or one tank, to a heater.
+- **A gap it closes**: since Framework 0.764.0 the spare heat a line takes from the crude column is kept from the column's room [code]
+  and reaches no other. This lean is firmer than the last session's, which put room heat low: it is small, and makes the sum whole.
+- **Risk** [A]: low; a line through a freezer warms it.
+
+### A flow rate
+
+- The column makes about 6 kg an hour at full firing and 17 at triple, so a believable rate, 300 kg an hour [A], would show only when two
+  tanks even out. A rate on every pipe would be felt, and would change the gas pipes and the launch silo's feed (TF7), which work now.
+
+**The four questions, for the leans together**: they **let** a colony pave its ground from its own crude, and hurry a set line; they
+**stop** a hot line being broken without a mess, or run through a freezer without warming it; they **change** where a line is laid (under
+the floor, away from fighting and cold rooms) and what asphalt is kept for; they are **noticed by** haulers and builders, the cleaners, the
+rooms' heat and the power grid. Each is answered again in its own record when it is built.
 
 ## A next game
 
