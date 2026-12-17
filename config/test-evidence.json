@@ -781,6 +781,12 @@
       "liquid": [{"key": "framework.pipe-underside", "variant": "Liquid"}],
       "gas": [{"key": "framework.pipe-underside", "variant": "Gas"}]
     }},
+    "2702": {"parts": {
+      "fills": [{"key": "framework.heated-fill", "variant": "full", "detail": "PhobosChemistry_HeatedPipe*", "expect": {"kilograms": "> 0"}}],
+      "spills": [{"key": "framework.heated-giveback", "variant": "spill", "detail": "PhobosChemistry_HeatedPipe*", "expect": {"kilograms": "> 0"}}],
+      "blocks": [{"key": "framework.heated-giveback", "variant": "blocks", "detail": "PhobosChemistry_HeatedPipe*", "expect": {"blocks": ">= 1"}}]
+    }},
+    "2703": [{"key": "framework.piped-fuel", "detail": "PhobosFramework_GeneratorHall*", "expect": {"kilograms": "> 0"}}],
     "2701": {"parts": {
       "tank": [{"key": "framework.heated-room", "variant": "store", "detail": "PhobosChemistry_AsphaltTank", "expect": {"watts": "> 0"}}],
       "line": [{"key": "framework.heated-room", "variant": "line", "detail": "PhobosChemistry_HeatedPipe*", "expect": {"watts": "> 0"}}]

@@ -219,7 +219,11 @@ straps. It carries **asphalt** from the crude column's black drum into a heated 
   sooner.
 - **Asphalt piped in comes at the line's heat**, so a tank fed by pipe stays hot, unlike one filled with cold blocks.
 - **A cold tank gives nothing to its pipe**, as it gives nothing to haulers; it still takes what the column sends.
-- **Breaking it spills nothing**: a pipe holds nothing of its own.
+- **A line holds asphalt**: about 2 kg a length. A new length is filled before any asphalt reaches the far end, so a long new line
+  takes a few hours of the column's asphalt first; its inspect text says how much more it takes. When the line sets, the asphalt stays in
+  it.
+- **Broken while it runs, a length spills** what it holds as a patch of spilt asphalt. **Taken up by a builder, or broken once set**, it
+  gives back two asphalt blocks.
 
 All of these figures are gameplay figures for a lagged line traced with a heating cable, as real asphalt lines are.
 
@@ -234,6 +238,9 @@ pipeline: lay a pipe to any part of it.
 
 - **Chemfuel goes back into the pipeline**, to Rimefeller's tanks. With no tank to take it, haulers carry it out as chemfuel.
 - **Asphalt burns in the wood-fired generator**, a block for a log, and sells. Haulers carry it out by forties.
+- **A generator hall burns asphalt too**, by its heat: a kilogram does about what 1.2 units of chemfuel do, so the large hall at full
+  load takes about 36 kg a day. Carry blocks to it, or **lay a heated asphalt pipe against any side of it** from a hot asphalt tank: its
+  small day tank fills, and it feeds the hall's fuel by itself. A column at full firing keeps nearly four large halls running.
 - **Bottled gas goes out into a gas pipe** laid against any side of it, and a gas holder keeps it. Nothing burns it yet. **With no pipe, the
   column flares it** and goes on working.
 - **Set its firing in its window**: off, half, full, one and a half or double. Each step up works more crude through it for more power;

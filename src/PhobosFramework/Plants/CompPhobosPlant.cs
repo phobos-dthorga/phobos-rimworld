@@ -443,7 +443,9 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
-        power = parent.GetComp<CompPowerTrader>();
+        // A plant on a power plant (a generator hall's day tank, Framework 0.774.0, TF9) never sets its output, which is the generator's: it counts as a plant with
+        // no power connection of its own, so it runs whatever needs none and feeds no heated pipe's cable.
+        power = parent.GetComp<CompPowerTrader>() is { } trader and not CompPowerPlant ? trader : null;
         upgrades = parent.GetComp<CompPhobosBuildingUpgrades>();
         glower = parent.GetComp<CompPhobosPlantGlower>();
         flows = parent.AllComps.OfType<IPlantStoreFlow>().ToList();

@@ -17,7 +17,7 @@ solid without power and clears once warmed again (the owner's card `asphalt-tank
 **Each tank's good by its switches, pipes too, and Empty out are built** (Framework 0.746.0), the owner's asks of 17 Dec 2026
 ([below](#what-a-tank-takes-and-emptying-it)).
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)). **Every plant now joins its pipes at any edge** (Framework 0.760.0, Chemistry 0.19.0, the owner's direction of 17 Dec 2026), with no ports, marks or flange legs ([below](#any-edge-as-built)); the sides and flanges TF3, TF7 and TF8 record are gone.
-**TF9 is being built** (the owner's go, 18 Dec 2026: "Go ahead and build TF9"), from the owner's four answers of 17 Dec 2026 ([options](#tf9-options)): **room heat is built** (Framework 0.771.0; [below](#tf9-as-built)); a line that holds its asphalt, the generator hall and the lime kiln burner are not yet. Paving has a record of its own, [the road paver](vehicle-road-paver.md).
+**TF9 is being built** (the owner's go, 18 Dec 2026: "Go ahead and build TF9"), from the owner's four answers of 17 Dec 2026 ([options](#tf9-options)): **room heat is built** (Framework 0.771.0), and **a line that holds its asphalt** and **the generator hall on piped asphalt** (Framework 0.774.0, Chemistry 0.21.0; [below](#tf9-as-built)); the lime kiln's oil burner is not yet. How the hall counts asphalt's energy waits on card `tf9-asphalt-energy`. Paving has a record of its own, [the road paver](vehicle-road-paver.md).
 
 Each gauge window, as the cut printed it (left, top, width, height, in shares of the picture from its top left), for the view in XML:
 
@@ -143,7 +143,7 @@ asphalt tank's heater is the only steady sum; leaks are worked out only while a 
 | TF6 | **Rimefeller's chemfuel network** joined to the fuel tank. **Built** 17 Dec 2026 | TF2 |
 | TF7 | **The launch silo fed by pipe** from the fuel tank and the cold sphere. **Built** 17 Dec 2026 | TF3 |
 | TF8 | **The heated asphalt pipe**, from the crude column to the asphalt tank, set solid without power (the owner's card `asphalt-tank-piped`). **Built** 17 Dec 2026 | TF3, TF5 |
-| TF9 | **Chosen 17 Dec 2026**: the generator hall and a lime kiln burner on piped asphalt, a line that holds its asphalt and spills, heat into the room, no flow rate ([options](#tf9-options)). **Being built** from 18 Dec 2026: room heat built ([as built](#tf9-as-built)) | TF5, TF8 |
+| TF9 | **Chosen 17 Dec 2026**: the generator hall and a lime kiln burner on piped asphalt, a line that holds its asphalt and spills, heat into the room, no flow rate ([options](#tf9-options)). **Being built** from 18 Dec 2026: room heat, a line that holds its asphalt and the generator hall built ([as built](#tf9-as-built)) | TF5, TF8 |
 
 ## TF2 as built
 
@@ -476,7 +476,8 @@ solid if its power fails, cleared by warming it again". Every figure and choice 
   moving along a line whose power has failed, until it is warmed again; it **changes** how a works is powered (a line is a steady draw
   that must not be cut) and where the tank stands (within a line's reach); it is **noticed by** the power grid, the column and the tank,
   the messages, and the pipes' colour.
-- **Not done**: a pipe holds nothing, so a set line keeps no asphalt in it and breaking one spills nothing; a line has no rate, as
+- **Not done**: a pipe held nothing, so a set line kept no asphalt in it and breaking one spilt nothing, until Framework 0.774.0
+  ([TF9](#a-line-that-holds-its-asphalt-framework-07740-chemistry-0210)); a line has no rate, as
   before; no machine but the tank takes asphalt by pipe. The cable's heat warms the room since Framework 0.771.0 ([TF9](#tf9-as-built)).
 - **Test rows** 2681, 2682 and 2693 in `docs/development/in-game-test-pass.md`.
 
@@ -528,7 +529,7 @@ same day** [O]. Their answers are carried into the table below and the cards are
 | `tf9-line-rate` | Whether a line has a flow rate | [O] **Keep it: no rate** | None | Little | A limit in `PipeRunRule.Share`, which every pipe uses |
 
 **Still to settle when it is built** [A]: how the hall counts asphalt's energy (the figures below show it can run nearly four large halls
-from one column), and the kiln burner's picture, as an upgrade drawn on the kiln. Warming a set line by hand was not chosen: power and
+from one column; built at its real heat, card `tf9-asphalt-energy`), and the kiln burner's picture, as an upgrade drawn on the kiln. Warming a set line by hand was not chosen: power and
 time clear it, as TF8's words say.
 
 ### What uses piped asphalt
@@ -605,6 +606,47 @@ unless marked. Card `tf9-line-rate`, "Keep it: no rate" [O], needs no build: a l
   for free; it **changes** where tanks and lines go (in a workshop that wants the warmth, round a cold room); it is **noticed by** the
   rooms' heat, and so by colonists, crops and food in them.
 - **Test row** 2701 in `docs/development/in-game-test-pass.md`.
+
+### A line that holds its asphalt (Framework 0.774.0, Chemistry 0.21.0)
+
+- **2 kg a length** (`HeatedLineSpec.kilogramsPerCell`), saved on each pipe (`PhobosHeatedPipe_held`), as the record proposed: lines are found
+  again whenever a pipe is built or goes, and are never saved [code]. A length saved before this holds nothing, so an older line fills once.
+- **It fills first** [code, `MapComponent_PhobosHeatedPipes.Fill`, `HeatedLineRule.Spread`]: at each look a running line with empty lengths
+  takes asphalt from the stores on it, the machines that give first (the crude column's drum), then the tanks, each only above its **Keep
+  at least**, and never from a store too cold to run. The lengths fill one after another in the line's order. **Nothing moves along the
+  line until every length is full** (`Moves`): 30 lengths take 60 kg, about ten hours of a column at full firing. With no rate (card
+  `tf9-line-rate` [O]) a line fills from the tank at once, if the tank is hot and above its level.
+- **When it sets, the asphalt stays in it** [code]; the heat sums are unchanged, as a cell's 20 kJ a kelvin already counted the asphalt in it.
+- **When a length goes** [code, `Building_PhobosHeatedPipe.Destroy`, `HeatedLineRule.GivesBack`]: broken (its hit points gone) while the line
+  runs, one patch of `PhobosFilth_Asphalt` on its cell; broken once set, or taken up by a builder for any reason, its asphalt as whole 1 kg
+  blocks of `PhobosAsphalt`, two from a full length (agent's choice: set asphalt comes out in lumps, and a builder drains a length into
+  blocks). **A simplification**, as the record said: a real open end would drain the line and the tank behind it, but the game cannot tell
+  a break from a line being rebuilt. A pipe under the floor cannot be hit by attacks [code], so it spills only if something else destroys it.
+- **Its inspect text** says what the line holds, and while it fills, how many kilograms more before any reaches the far end.
+- **Cost** [code]: at the heated pipes' look, one sum over a line's lengths; a full line, the usual case, takes nothing more.
+- **Risk**: low. A few kilograms, a patch of spilt asphalt that sets and burns only once a fire reaches it. No setting.
+- **The four questions**: it **lets** a set line keep its asphalt rather than lose it; it **stops** a new line delivering at once, and a hot
+  line being broken without a mess; it **changes** how much asphalt a long line ties up, and makes builders' blocks out of a taken-up line;
+  it is **noticed by** cleaners (the spill), haulers (the blocks), the tank's gauge and the line's inspect text.
+- **Test row** 2702 in `docs/development/in-game-test-pass.md`.
+
+### The generator hall on piped asphalt (Framework 0.774.0, Chemistry 0.21.0)
+
+- **A day tank in each hall** [code, `PhobosPlant_HallDayTank`, patched onto both halls with Rimefeller only, as asphalt is]: 40 kg (95 mol of
+  residue), about a day of the large hall at full load and two of the small. A heated asphalt pipe laid against any side joins it, as the
+  plants' pipes all do; it is a taker, so a heated tank on the line fills it, above the tank's **Keep at least**.
+- **Into the hall's fuel tank by its energy** [code, `CompPhobosPipedFuel`, `PipedFuelRule`; tested in `PipedFuelRuleTests`]: at each look what the
+  day tank holds goes into the hall's own fuel tank, as far as that has room, each kilogram counted as asphalt blocks are by hand: by the halls'
+  energy rule, 40 MJ a kilogram [C, heavy fuel oil's heat; card `tf9-asphalt-energy`] against 34.2 for a unit of chemfuel. So the large hall at full
+  load burns about 36 kg a day, and a column at full firing (139 kg a day) keeps nearly four running. The day tank holds only what the fuel tank has
+  no room for yet. Asphalt blocks still go in by hand.
+- **A simplification**, said in the Def: a real heavy fuel day tank is warmed by the engine's cooling water [C]; ours never sets.
+- **A plant never sets a generator's output** [code, `CompPhobosPlant`]: a plant comp on a building whose power part makes power leaves that part
+  alone, so the hall's output stays the hall's own.
+- **Cost** [code]: one look of the day tank's plant and one sum each 250 ticks a hall. **Risk**: balance only, the card's subject. No setting.
+- **The four questions**: it **lets** a column's asphalt run the colony's halls with no one carrying it; it **stops** nothing; it **changes** what a
+  column is worth (power, as well as blocks to sell); it is **noticed by** the hall's fuel gauge, the tank's gauge and the power grid.
+- **Test row** 2703 in `docs/development/in-game-test-pass.md`.
 
 ## A next game
 

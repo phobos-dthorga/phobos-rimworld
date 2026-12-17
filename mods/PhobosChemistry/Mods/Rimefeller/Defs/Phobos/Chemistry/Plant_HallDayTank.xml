@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A generator hall's asphalt day tank (Chemistry 0.21.0; docs/development/tank-farm.md, TF9, the owner's card tf9-asphalt-user: "Generator Hall burns it"),
+       patched onto D'thorga Framework's two halls by Patches/GeneratorHall_Asphalt.xml, with Rimefeller only, as asphalt is. A heated asphalt pipe laid against
+       any side of a hall fills it, and the hall's piped fuel part moves what it holds into the hall's fuel tank, counted by asphalt's energy, as far as that has
+       room. Blocks still go into the fuel tank by hand.
+
+       Every figure is authored [A]. 95 mol of residue (stood for by triacontane, C30H62) is 40 kg: about a day of the large hall at full load, about two of the
+       small. A simplification: real heavy fuel day tanks are warmed by the engine's cooling water [C]; this one is taken to stay warm enough to run, so it never
+       sets, and holds only what the fuel tank has no room for yet. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_HallDayTank</defName>
+    <label>asphalt day tank</label>
+    <description>A small tank beside the engine that takes asphalt from a heated pipe and feeds it to the engine's fuel tank.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Residue</li>
+      </substances>
+      <vessels>
+        <li><key>asphalt</key><label>asphalt day tank</label><litres>45</litres><store>true</store><room>95</room></li>
+      </vessels>
+      <readings>
+        <li><key>held</key><label>asphalt in the day tank</label><kind>Kilograms</kind><vessel>asphalt</vessel><least>0</least><most>40</most></li>
+      </readings>
+    </plant>
+    <!-- Nothing of its own on the map: it is inside the hall, whose picture is the Framework's; and nothing heard but the hall. -->
+    <map><looks /></map>
+    <sounds />
+    <!-- The heated asphalt pipe: the whole underside is laid with it (the owner's direction of 17 Dec 2026), so a heated pipe beside any edge joins it. A taker,
+         so a heated asphalt tank on its line fills it to full, keeping the tank's own Keep at least. -->
+    <ports>
+      <li><vessel>asphalt</vessel><liquid>PhobosLiquid_Asphalt</liquid><role>Takes</role></li>
+    </ports>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+</Defs>

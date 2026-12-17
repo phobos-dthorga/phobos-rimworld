@@ -4,6 +4,36 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.774.0] - 2026-12-18 - Draft
+
+The code behind D'thorga Chemistry 0.21.0's tank farm TF9, from the owner's answers of 17 Dec 2026 to cards tf9-line-holds and
+tf9-asphalt-user (docs/development/tank-farm.md, "TF9 as built"). How much asphalt a length holds, and what a broken length leaves, are the
+agent's figures; how the halls count asphalt's energy is the agent's default, on card tf9-asphalt-energy for the owner. No setting is new or
+changed.
+
+### Added
+
+- **A heated pipe holds what it carries**: each length takes up to its share before anything reaches the far end of the line, keeps it
+  when the line sets, and gives it back when it goes: spilt where it breaks while hot, as blocks once set or when a builder takes it up.
+  A line's inspect text says what it holds, and while it fills, how much more it takes.
+- **A burner can take its fuel by pipe**: a generator hall given a small day tank fills its own fuel tank from it, counted by the fuel's
+  heat, as far as the fuel tank has room.
+
+### Changed
+
+- **A machine with works of its own never changes a generator's output**: only a building that draws power is powered by its works.
+
+### For modders
+
+- For modders: PhobosHeatedPipeExtension takes kilogramsPerCell, spill (a filth) and blocks (an item); HeatedLineRule.Spread, Full and
+  GivesBack are the game-free sums.
+- For modders: CompProperties_PhobosPipedFuel (a store of the building's plant and the fuel item it stands for) feeds a CompRefuelable by
+  pipe, through the game-free PipedFuelRule.
+
+### Save compatibility
+
+- Safe to add. A heated pipe saved before this holds nothing, so an older line fills once. Removing the mod: a pipe's asphalt is lost with it.
+
 ## [0.773.0] - 2026-12-18 - Draft
 
 The code behind D'thorga Vehicles 0.164.0's dry dock, the first slice of the strategic submarine's yard

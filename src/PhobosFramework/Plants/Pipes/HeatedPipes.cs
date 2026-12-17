@@ -13,11 +13,16 @@ namespace Phobos.Framework.Plants;
 public class PhobosHeatedPipeExtension : DefModExtension
 {
     public HeatedLineSpec line = new();
+    /// <summary>The puddle a length leaves when it is broken while what it holds runs (Framework 0.774.0, TF9, card tf9-line-holds): a patch of spilt asphalt.</summary>
+    public ThingDef? spill;
+    /// <summary>What a length gives back when it goes set solid, or is taken up by a builder (TF9): asphalt blocks, as many as its kilograms make whole.</summary>
+    public ThingDef? blocks;
 
     public override IEnumerable<string> ConfigErrors()
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (HeatedLineRule.Problem(line) is { } problem) yield return "PhobosHeatedPipeExtension " + problem;
+        if (line.kilogramsPerCell > 0 && (spill == null || blocks == null)) yield return "PhobosHeatedPipeExtension holds asphalt in each length but names no spill or blocks to give it back as";
     }
 }
 
@@ -37,6 +42,25 @@ public class Building_PhobosHeatedPipe : Building_PhobosGasPipe
 
     /// <summary>Its heat, kelvin; NaN until it is first set down, when it takes the air's.</summary>
     double kelvin = double.NaN;
+    /// <summary>
+    /// What it holds of what its line carries, kilograms (Framework 0.774.0, TF9; the owner's card tf9-line-holds, "It holds asphalt, and spills"). A length laid
+    /// new, or saved before this, holds nothing, and its line fills it before anything reaches the far end.
+    /// </summary>
+    double heldKilograms;
+
+    /// <summary>What it holds, kilograms.</summary>
+    public double HeldKilograms => heldKilograms;
+
+    /// <summary>The kilograms more it can hold.</summary>
+    public double Room => HeatedLineRule.Room(Line, heldKilograms);
+
+    /// <summary>Puts this many kilograms into it, no more than its room. Returns what went in.</summary>
+    internal double Fill(double kilograms)
+    {
+        double into = Math.Min(Math.Max(0, kilograms), Room);
+        heldKilograms += into;
+        return into;
+    }
 
     public override PipeKind Kind => PipeKind.Heated;
     protected override Color UnfedColour => Unfed;
@@ -92,10 +116,39 @@ public class Building_PhobosHeatedPipe : Building_PhobosGasPipe
         return text.ToString();
     }
 
+    /// <summary>
+    /// What it held comes out where it lay (TF9, card tf9-line-holds): broken while the asphalt runs, a puddle; set solid, or taken up by a builder, as blocks. A
+    /// simplification: a real open end would drain the line and the tank behind it, but the game cannot tell a break from a line being rebuilt.
+    /// </summary>
+    public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
+    {
+        if (Spawned && heldKilograms > HeatedLineRule.FullWithin && def.GetModExtension<PhobosHeatedPipeExtension>() is { } figures) GiveBack(figures, mode, Map, Position);
+        base.Destroy(mode);
+    }
+
+    void GiveBack(PhobosHeatedPipeExtension figures, DestroyMode mode, Map map, IntVec3 cell)
+    {
+        float blockMass = figures.blocks?.GetStatValueAbstract(StatDefOf.Mass) ?? 0f;
+        int blocks = HeatedLineRule.GivesBack(heldKilograms, blockMass, mode == DestroyMode.KillFinalize, Warm, out bool spills);
+        string how = spills ? "spill" : "blocks";
+        if (spills && figures.spill != null) FilthMaker.TryMakeFilth(cell, map, figures.spill);
+        else if (blocks > 0 && figures.blocks != null)
+        {
+            Thing made = ThingMaker.MakeThing(figures.blocks);
+            made.stackCount = blocks;
+            GenPlace.TryPlaceThing(made, cell, map, ThingPlaceMode.Near);
+        }
+        // Seen in play (row 2702, Framework 0.774.0): a length that held asphalt went, and gave it back as a puddle or as blocks.
+        if (Seen.Wants("framework.heated-giveback", this, how))
+            Seen.Note("framework.heated-giveback", this, def.defName, how, new[] { new KeyValuePair<string, double>("kilograms", heldKilograms), new KeyValuePair<string, double>("blocks", blocks) });
+        heldKilograms = 0;
+    }
+
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Values.Look(ref kelvin, "PhobosHeatedPipe_kelvin", double.NaN);
+        Scribe_Values.Look(ref heldKilograms, "PhobosHeatedPipe_held", 0d);
     }
 }
 
@@ -139,7 +192,79 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
         return true;
     }
 
-    protected override bool Moves(PipeRun run) => Flows(run);
+    /// <summary>A line moves its asphalt only while it runs and every length of it is full (TF9): what comes in first fills the line.</summary>
+    protected override bool Moves(PipeRun run) => Flows(run) && Full(run);
+
+    /// <summary>Whether every length of a line holds all it can (TF9, card tf9-line-holds). A line of no lengths is always full.</summary>
+    public bool Full(PipeRun run)
+    {
+        foreach (PipeCell cell in run.Cells)
+        {
+            if (PipeOn(cell) is Building_PhobosHeatedPipe { Room: > HeatedLineRule.FullWithin }) return false;
+        }
+        return true;
+    }
+
+    readonly List<Building_PhobosHeatedPipe> lengths = new();
+    readonly List<double> rooms = new();
+    readonly List<double> takes = new();
+    readonly List<int> goodScratch = new();
+    readonly HashSet<(CompPhobosPlant, string)> drawnFrom = new();
+
+    /// <summary>
+    /// Fills a running line's empty lengths from the stores on it (Framework 0.774.0; TF9, card tf9-line-holds): first those that give, then the holders, each
+    /// above its floor, as a pipe never takes a tank below its Keep at least. Nothing goes into the pipe from a store too cold to run. What goes in stays there,
+    /// set solid with the line, until the length goes and gives it back.
+    /// </summary>
+    void Fill(PipeRun run)
+    {
+        if (run.Clash != "" || !Flows(run) || Good(run.Gas) is not { } good) return;
+        lengths.Clear();
+        rooms.Clear();
+        double wanted = 0;
+        foreach (PipeCell cell in run.Cells)
+        {
+            if (PipeOn(cell) is not Building_PhobosHeatedPipe pipe || pipe.Room <= HeatedLineRule.FullWithin) continue;
+            lengths.Add(pipe);
+            rooms.Add(pipe.Room);
+            wanted += pipe.Room;
+        }
+        if (wanted <= HeatedLineRule.FullWithin) return;
+        double got = 0;
+        drawnFrom.Clear();
+        foreach (PortRole role in FillOrder)
+        {
+            foreach (int i in run.Ports)
+            {
+                if (got >= wanted - HeatedLineRule.FullWithin) break;
+                (CompPhobosPlant machine, PlantPort port) = PortAt(i);
+                if (port.role != role || !drawnFrom.Add((machine, port.vessel)) || machine.Run is not { } plant || machine.NotFlowing(port.vessel) != null) continue;
+                int vessel = plant.Spec.Vessel(port.vessel);
+                goodScratch.Clear();
+                foreach (string substance in good.substances)
+                {
+                    if (plant.SubstanceOf(substance) is var index and >= 0) goodScratch.Add(index);
+                }
+                if (vessel < 0 || goodScratch.Count == 0) continue;
+                double held = plant.Stock(vessel, goodScratch).held, all = plant.VesselOf(port.vessel).AllMoles();
+                // A holder's floor is in moles of its room: the same share of what it holds by weight, as it holds one good.
+                double floor = role == PortRole.Holds && all > 0 ? machine.PipeFloor(port.vessel) / all * held : 0;
+                double give = Math.Min(HeatedLineRule.Givable(held, floor), wanted - got);
+                if (give > HeatedLineRule.FullWithin) got += plant.Shovel(vessel, goodScratch, give);
+            }
+        }
+        if (got <= 0) return;
+        takes.Clear();
+        for (int k = 0; k < rooms.Count; k++) takes.Add(0);
+        HeatedLineRule.Spread(rooms, got, takes);
+        for (int k = 0; k < lengths.Count; k++) lengths[k].Fill(takes[k]);
+        // Seen in play (row 2702, Framework 0.774.0): a line took asphalt into its lengths before any reached its far end.
+        if (Seen.Wants("framework.heated-fill", lengths[0], Full(run) ? "full" : "filling"))
+            Seen.Note("framework.heated-fill", lengths[0], lengths[0].def.defName, Full(run) ? "full" : "filling", new[] { new KeyValuePair<string, double>("kilograms", got) });
+    }
+
+    /// <summary>Who fills a line first: what a machine makes, then what a tank holds.</summary>
+    static readonly PortRole[] FillOrder = { PortRole.Gives, PortRole.Holds };
 
     /// <summary>The machines on a line with power of their own, each once, into <see cref="feeders"/>; and whether any has its power now.</summary>
     bool FeedersOf(PipeRun run)
@@ -237,6 +362,7 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
                 Seen.Note("framework.heated-spare", first, first.def.defName, watts > 0 ? "with-power" : "spare-only",
                     new[] { new KeyValuePair<string, double>("spareWatts", taken), new KeyValuePair<string, double>("gridWatts", watts) });
             if (run.Ports.Count > 0 && run.Cells.Count > 0) Told(run, ranBefore, Flows(run));
+            Fill(run);
         }
     }
 
@@ -302,6 +428,21 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
         if (spare.taken > 0) text.AppendLine().Append("PhobosHeatedPipe_Spare".Translate(((float)spare.taken).ToString("N0").Named("WATTS")).Resolve());
         if (feeders.Count > 0 && drawn.TryGetValue(run, out double watts) && watts > 0)
             text.AppendLine().Append("PhobosHeatedPipe_Draws".Translate(((float)watts).ToString("N0").Named("WATTS"), run.Cells.Count.Named("CELLS")).Resolve());
+        // What the line holds (TF9, card tf9-line-holds): full, or how much more it takes before anything reaches its far end.
+        double held = 0, room = 0;
+        foreach (PipeCell cell in run.Cells)
+        {
+            if (PipeOn(cell) is not Building_PhobosHeatedPipe length) continue;
+            held += length.HeldKilograms;
+            room += length.Room;
+        }
+        if (spec.kilogramsPerCell > 0)
+        {
+            NamedArgument good = (Good(run.Gas)?.label ?? pipe.def.label).Named("GOOD"), heldNamed = ((float)held).ToString("0.#").Named("HELD");
+            text.AppendLine().Append((room > HeatedLineRule.FullWithin
+                ? "PhobosHeatedPipe_Filling".Translate(heldNamed, good, ((float)room).ToString("0.#").Named("LEFT"))
+                : "PhobosHeatedPipe_Holds".Translate(heldNamed, good)).Resolve());
+        }
         return text.ToString();
     }
 

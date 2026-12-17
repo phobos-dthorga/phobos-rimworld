@@ -182,10 +182,45 @@ public class HeatedLineTests
         Assert.True(HeatedStoreRule.Lost(K(20), HeatedStoreRule.Step(K(20), K(40), tankHeld, 0, 12, K(150), 3600, out _), tankHeld, 0, 3600) < 0);
     }
 
+    /// <summary>
+    /// Card tf9-line-holds (Framework 0.774.0): a length holds 2 kg, a line fills length by length before anything reaches its far end, a tank gives no more
+    /// than what lies above its floor, and a length that goes gives back a puddle or blocks.
+    /// </summary>
+    [Fact]
+    public void A_line_holds_its_asphalt_fills_first_and_gives_it_back()
+    {
+        Assert.Equal(2, HeatedLineRule.Room(Line, 0), 6);
+        Assert.Equal(0, HeatedLineRule.Room(Line, 2.5), 6);
+        // Three lengths, one half full: 3.5 kg fills the empty one, then the half one, and leaves nothing over for the far end.
+        var taken = new double[3];
+        double left = HeatedLineRule.Spread(new[] { 2.0, 1.0, 2.0 }, 3.5, taken);
+        Assert.Equal(new[] { 2.0, 1.0, 0.5 }, taken);
+        Assert.Equal(0, left, 6);
+        Assert.False(HeatedLineRule.Full(Line, new[] { 2.0, 2.0, 0.5 }));
+        Assert.True(HeatedLineRule.Full(Line, new[] { 2.0, 2.0, 2.0 }));
+        Assert.True(HeatedLineRule.Full(Line, Array.Empty<double>()));
+        Assert.Equal(5, HeatedLineRule.Spread(new[] { 2.0 }, 7, new double[1]), 6);
+        // A tank keeps its floor; a store that gives has none.
+        Assert.Equal(300, HeatedLineRule.Givable(1000, 700), 6);
+        Assert.Equal(0, HeatedLineRule.Givable(500, 700), 6);
+        // Broken while it runs: one puddle, no blocks. Set solid, or taken up: whole blocks of 1 kg.
+        Assert.Equal(0, HeatedLineRule.GivesBack(2, 1, broken: true, runs: true, out bool spills));
+        Assert.True(spills);
+        Assert.Equal(2, HeatedLineRule.GivesBack(2, 1, broken: true, runs: false, out spills));
+        Assert.False(spills);
+        Assert.Equal(2, HeatedLineRule.GivesBack(2, 1, broken: false, runs: true, out spills));
+        Assert.Equal(1, HeatedLineRule.GivesBack(1.6, 1, broken: false, runs: true, out _));
+        Assert.Equal(0, HeatedLineRule.GivesBack(0, 1, broken: true, runs: true, out spills));
+        Assert.False(spills);
+        // Thirty lengths hold 60 kg: about ten hours of the column at full firing (139 kg a day).
+        Assert.Equal(10.4, 30 * Line.kilogramsPerCell / (139.0 / 24), 1);
+    }
+
     [Fact]
     public void Figures_that_could_not_work_are_named()
     {
         Assert.Null(HeatedLineRule.Problem(Line));
+        Assert.NotNull(HeatedLineRule.Problem(new HeatedLineSpec { kilogramsPerCell = -1 }));
         Assert.NotNull(HeatedLineRule.Problem(new HeatedLineSpec { wattsPerCell = 0 }));
         Assert.NotNull(HeatedLineRule.Problem(new HeatedLineSpec { lossWattsPerKelvin = 0 }));
         Assert.NotNull(HeatedLineRule.Problem(new HeatedLineSpec { kjPerKelvin = 0 }));

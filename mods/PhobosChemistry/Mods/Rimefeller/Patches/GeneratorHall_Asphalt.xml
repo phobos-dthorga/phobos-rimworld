@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The generator halls burn piped asphalt (Chemistry 0.21.0; docs/development/tank-farm.md, TF9, the owner's card tf9-asphalt-user: "Generator Hall burns it"),
+       with Rimefeller only, as asphalt is: an asphalt day tank (PhobosPlant_HallDayTank) that a heated pipe fills, and the Framework's piped fuel part, which moves
+       it into the hall's fuel tank by asphalt's energy. Asphalt blocks join the halls' fuel by hand through their energy (CrudeColumn.xml) with no patch here.
+       Each hall gets the plant ports' place worker too, so it refuses a place where its edges would meet a pipe of another good, as the tanks do. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="PhobosFramework_GeneratorHall" or defName="PhobosFramework_GeneratorHallLarge"]/comps</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="PhobosFramework_GeneratorHall" or defName="PhobosFramework_GeneratorHallLarge"]/comps</xpath>
+      <value>
+        <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_HallDayTank</plant></li>
+        <li Class="Phobos.Framework.Plants.CompProperties_PhobosPipedFuel"><vessel>asphalt</vessel><good>PhobosAsphalt</good></li>
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="PhobosFramework_GeneratorHall" or defName="PhobosFramework_GeneratorHallLarge"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="PhobosFramework_GeneratorHall" or defName="PhobosFramework_GeneratorHallLarge"]</xpath>
+      <value><placeWorkers><li>Phobos.Framework.Plants.PlaceWorker_PhobosPlantPorts</li></placeWorkers></value>
+    </match>
+  </Operation>
+</Patch>

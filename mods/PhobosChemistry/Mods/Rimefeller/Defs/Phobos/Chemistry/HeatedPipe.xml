@@ -7,7 +7,10 @@
        Every figure is authored [A], a gameplay figure for the owner to revise. Real asphalt lines are lagged and traced with a heating cable, held near 150 °C [C].
        A cell's cable is 60 W; its lagging loses 0.35 W a kelvin (about 45 W a cell to hold 150 °C at 20 °C outside, as a lagged line of this size loses a few tens
        of watts a metre [C]); it holds 20 kJ a kelvin, its steel, lagging and the asphalt standing in it. Without power it sets below 100 °C in about eight hours
-       at 20 °C outside, and its cable warms it from cold to running in about ten. The cable draws through the machines the line joins. -->
+       at 20 °C outside, and its cable warms it from cold to running in about ten. The cable draws through the machines the line joins.
+
+       Since Chemistry 0.21.0 (TF9, the owner's card tf9-line-holds, "It holds asphalt, and spills") a length holds 2 kg of asphalt, about two litres of a
+       pipe of 50 mm bore [C, figure A]. Broken while it runs it leaves one patch of spilt asphalt; set solid, or taken up, it gives back two blocks. -->
   <Phobos.Framework.Plants.PhobosLiquidDef>
     <defName>PhobosLiquid_Asphalt</defName>
     <label>asphalt</label>
@@ -36,7 +39,9 @@
     </researchPrerequisites>
     <modExtensions>
       <li Class="Phobos.Framework.Plants.PhobosHeatedPipeExtension">
-        <line><wattsPerCell>60</wattsPerCell><setCelsius>150</setCelsius><flowsCelsius>100</flowsCelsius><lossWattsPerKelvin>0.35</lossWattsPerKelvin><kjPerKelvin>20</kjPerKelvin><spareHeatShare>0.3</spareHeatShare></line>
+        <line><wattsPerCell>60</wattsPerCell><setCelsius>150</setCelsius><flowsCelsius>100</flowsCelsius><lossWattsPerKelvin>0.35</lossWattsPerKelvin><kjPerKelvin>20</kjPerKelvin><spareHeatShare>0.3</spareHeatShare><kilogramsPerCell>2</kilogramsPerCell></line>
+        <spill>PhobosFilth_Asphalt</spill>
+        <blocks>PhobosAsphalt</blocks>
       </li>
     </modExtensions>
   </ThingDef>
@@ -44,7 +49,7 @@
   <ThingDef ParentName="PhobosChemistry_HeatedPipeBase">
     <defName>PhobosChemistry_HeatedPipe</defName>
     <label>heated asphalt pipe</label>
-    <description>A lagged steel pipe with a heating cable along it, for asphalt, which runs only while it is hot. It joins the crude column's asphalt drum to the heated asphalt tank, and tanks to each other. Its cable draws a little power for each length of pipe through the machines it joins. Without power it cools, and within hours the asphalt in it sets solid: nothing runs along it until it has been warmed again, which takes hours more. A length laid new is cold, and must warm before the line runs. It never joins a gas pipe or a liquid pipe, so it can cross them.</description>
+    <description>A lagged steel pipe with a heating cable along it, for asphalt, which runs only while it is hot. It joins the crude column's asphalt drum to the heated asphalt tank, and tanks to each other. Its cable draws a little power for each length of pipe through the machines it joins. Without power it cools, and within hours the asphalt in it sets solid: nothing runs along it until it has been warmed again, which takes hours more. A length laid new is cold and empty: it must warm before the line runs, and the line fills each length before any asphalt reaches its far end. Broken while it runs, a length spills what it holds; taken up, or broken once set, it gives it back as blocks. It never joins a gas pipe or a liquid pipe, so it can cross them.</description>
     <drawerType>MapMeshOnly</drawerType>
     <uiOrder>104</uiOrder>
     <statBases>

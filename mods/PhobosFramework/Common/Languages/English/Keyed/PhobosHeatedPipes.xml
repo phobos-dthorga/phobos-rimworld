@@ -11,5 +11,7 @@
   <PhobosHeatedPipe_Spare>It takes {WATTS} W of spare heat from the machines it joins.</PhobosHeatedPipe_Spare>
   <PhobosHeatedPipe_Draws>Its heating cable draws {WATTS} W over {CELLS} lengths, through the machines it joins, for what their spare heat does not give.</PhobosHeatedPipe_Draws>
   <PhobosHeatedPipe_SetMessage>A line of {GOOD} has gone cold and set solid. Nothing runs along it until it has been warmed again.</PhobosHeatedPipe_SetMessage>
+  <PhobosHeatedPipe_Holds>The line holds {HELD} kg of {GOOD}, all it can. Broken while it runs, a length spills its share; taken up, or broken once set, it gives it back as blocks.</PhobosHeatedPipe_Holds>
+  <PhobosHeatedPipe_Filling>The line holds {HELD} kg of {GOOD} and is filling: {LEFT} kg more before any reaches the far end.</PhobosHeatedPipe_Filling>
   <PhobosHeatedPipe_RunsMessage>A line of {GOOD} is warm enough to run.</PhobosHeatedPipe_RunsMessage>
 </LanguageData>

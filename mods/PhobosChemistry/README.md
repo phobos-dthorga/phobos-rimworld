@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.20.0, built 17 December 2026 for House D'thorga.
+Version 0.21.0, built 18 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -49,7 +49,10 @@ Version 0.20.0, built 17 December 2026 for House D'thorga.
   and the tanks it joins, but only for what the working column's spare heat does not give: a line from a working column usually
   draws nothing. **A new line takes about ten hours to warm before asphalt runs, and without power it sets solid in about
   eight**: nothing runs along it until it is powered and warm again, which it does by itself. Keep the column's and the tank's power
-  steady.
+  steady. A line holds about 2 kg of asphalt a length and fills before any reaches the tank; a length broken while it runs spills it.
+  The heat the tank and the line lose warms the rooms they are in.
+- **Generator halls burn asphalt** (with Rimefeller only), by hand as blocks or from a heated asphalt pipe laid against any side, counted
+  by its heat: a column at full firing keeps nearly four large halls running.
 - **The bulk silo holds one dry good at a time**: quicklime, urea, or limestone or marble as blocks or chunks. What goes in as blocks
   comes out as blocks. **It pulls stone and lime off the floor as soon as it is built**, leaving 25 about the colony, as the tanks do.
   What the colony runs short of is carried straight to a lime kiln that wants it.

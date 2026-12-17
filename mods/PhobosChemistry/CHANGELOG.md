@@ -4,6 +4,23 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-18 - Draft
+
+Needs D'thorga Framework 0.774.0. From the owner's answers of 17 Dec 2026 to cards tf9-line-holds and tf9-asphalt-user (docs/development/tank-farm.md,
+TF9). A length's 2 kg and a hall's 40 kg day tank are the agent's figures; asphalt's 40 MJ a kilogram is heavy fuel oil's, and how far the halls
+count it waits on card tf9-asphalt-energy. No setting is new or changed. Both need Rimefeller, as asphalt does.
+
+### Added
+
+- **Generator halls burn asphalt**, by hand as blocks or from a heated asphalt pipe laid against any side, counted by its heat: a column
+  at full firing keeps nearly four large halls running.
+- **A heated asphalt line holds asphalt**, about 2 kg a length, and fills before any reaches the tank. A length broken while the line runs
+  spills a patch of asphalt; one taken up, or broken once set, gives back two blocks.
+
+### Save compatibility
+
+- Safe to add. Lines you already have start empty and fill once.
+
 ## [0.20.0] - 2026-12-17 - Draft
 
 Needs D'thorga Framework 0.764.0. From the owner's answers to cards tf8-line-power and tf8-heater-setting (docs/development/tank-farm.md, TF8). D'thorga

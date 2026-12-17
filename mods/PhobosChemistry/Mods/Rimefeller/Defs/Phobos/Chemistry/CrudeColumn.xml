@@ -31,6 +31,14 @@
     <thingCategories>
       <li>Manufactured</li>
     </thingCategories>
+    <modExtensions>
+      <!-- Chemistry 0.21.0 (docs/development/tank-farm.md, TF9, the owner's card tf9-asphalt-user, "Generator Hall burns it"): its energy, so a generator hall
+           (D'thorga Framework) burns it by what it holds, as a block by hand or by heated pipe. Bitumen gives about 40 MJ a kilogram [C], against a unit of
+           chemfuel's 34.2: a block runs a hall about a sixth longer than a unit of chemfuel. A simplification: asphalt stands for heavy fuel oil, which is thinner. -->
+      <li Class="Phobos.Framework.Items.PhobosFuelEnergyExtension">
+        <megajoules>40</megajoules>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="PhobosChemistry_MachineBase">

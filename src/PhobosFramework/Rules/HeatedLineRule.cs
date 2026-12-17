@@ -24,6 +24,11 @@ public class HeatedLineSpec
     /// machine's own hot jacket (Framework 0.764.0; the owner's answer to card tf8-line-power). The room round the machine gets that much less.
     /// </summary>
     public double spareHeatShare = 0.3;
+    /// <summary>
+    /// What a length holds of what it carries, kilograms (Framework 0.774.0; docs/development/tank-farm.md, TF9, the owner's card tf9-line-holds, "It holds
+    /// asphalt, and spills"): about two litres, a metre of pipe of 50 mm bore. A line is filled before anything reaches its far end, and keeps it when it sets.
+    /// </summary>
+    public double kilogramsPerCell = 2;
 }
 
 /// <summary>
@@ -106,6 +111,55 @@ public static class HeatedLineRule
     public static double HoursToRun(HeatedLineSpec spec, double coldestKelvin, double airKelvin, double heatWatts) =>
         HeatedStoreRule.HoursToWarm(coldestKelvin, PlantSpec.Kelvin(spec.flowsCelsius), airKelvin, spec.kjPerKelvin * 1000, Math.Max(0, heatWatts), spec.lossWattsPerKelvin);
 
+    /// <summary>Within this of full, kilograms, a length counts as full: a sum of shares never lands exactly.</summary>
+    public const double FullWithin = 1e-6;
+
+    /// <summary>The kilograms more a length can hold.</summary>
+    public static double Room(HeatedLineSpec spec, double heldKilograms) => Math.Max(0, spec.kilogramsPerCell - Math.Max(0, heldKilograms));
+
+    /// <summary>
+    /// What a store on a line may give to fill it, kilograms (TF9): all it holds of the good for a store that gives, and for a holder only what is above its floor,
+    /// as it never gives a machine on its pipe what would take it below that.
+    /// </summary>
+    public static double Givable(double heldKilograms, double floorKilograms) => Math.Max(0, heldKilograms - Math.Max(0, floorKilograms));
+
+    /// <summary>
+    /// Shares <paramref name="kilograms"/> out among a line's lengths, in their order, each up to its room (TF9): asphalt fills a line from where it comes in, and
+    /// a length is full before the next takes any. Writes what each takes into <paramref name="taken"/> and returns what is left over.
+    /// </summary>
+    public static double Spread(IReadOnlyList<double> room, double kilograms, IList<double> taken)
+    {
+        double left = Math.Max(0, kilograms);
+        for (int i = 0; i < room.Count; i++)
+        {
+            double each = Math.Min(left, Math.Max(0, room[i]));
+            taken[i] = each;
+            left -= each;
+        }
+        return left;
+    }
+
+    /// <summary>Whether every length of a line is full, so what comes in now reaches its far end.</summary>
+    public static bool Full(HeatedLineSpec spec, IEnumerable<double> heldKilograms)
+    {
+        foreach (double held in heldKilograms)
+        {
+            if (Room(spec, held) > FullWithin) return false;
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// What a length gives back when it goes (TF9): broken while it runs, a puddle; set solid, or taken up by a builder, its asphalt as whole blocks of
+    /// <paramref name="blockKilograms"/> each, the rest lost. Returns the blocks; <paramref name="spills"/> says whether it spills instead.
+    /// </summary>
+    public static int GivesBack(double heldKilograms, double blockKilograms, bool broken, bool runs, out bool spills)
+    {
+        spills = broken && runs && heldKilograms > FullWithin;
+        if (spills || blockKilograms <= 0) return 0;
+        return (int)Math.Floor(Math.Max(0, heldKilograms) / blockKilograms + FullWithin);
+    }
+
     /// <summary>The problems with a heated line's figures, or none.</summary>
     public static string? Problem(HeatedLineSpec spec)
     {
@@ -114,6 +168,7 @@ public static class HeatedLineRule
         if (spec.kjPerKelvin <= 0) return "holds no heat, so it would warm and set at once";
         if (spec.flowsCelsius >= spec.setCelsius) return "runs only above the heat its thermostat holds it at";
         if (spec.spareHeatShare < 0 || spec.spareHeatShare > 1) return "takes a share of a machine's spare heat outside 0 to 1";
+        if (spec.kilogramsPerCell < 0) return "holds less than nothing in each length";
         return null;
     }
 }
