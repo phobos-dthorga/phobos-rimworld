@@ -7,6 +7,8 @@ feel "eventually ... and soon".
 different mix to that. Also, depending on what RADAR you have setup, you might start to notice some local aircraft traffic in your region, for example, or even crossfire of missiles between one faction who is enemies with another. That's the sort of feel I wish to eventually go with, and soon." And then: "I think once again, we are
 approaching completely new territory." [O]
 
+**What its parties would carry**, and which trip sets out, is designed in [world industry](world-industry.md) (17 Dec 2026, IN16 to IN23).
+
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in the game's code, our code, the Defs or another mod's code; **[sum]** worked out by hand from our own rules. No outside source is cited here: the real-world figures are in the records linked.
 
 ## Read this first

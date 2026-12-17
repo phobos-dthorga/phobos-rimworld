@@ -49,6 +49,9 @@ etc.?", and whether the record should also propose moving existing code onto tho
 The same day, to the air zones session [O]: "I'll get another session working on further implementing NPC factions attacking the player
 and being more emergent about it."
 
+**The peaceful half**, towns that build, dig and trade of their own accord, is designed in [world industry](world-industry.md) (17 Dec 2026);
+it shares this record's plan with a life and can never send a threat.
+
 ## Read this first
 
 - **Nothing here is built, and nothing here adds a raid by default.** Every row that would let a faction strike by its own choice is

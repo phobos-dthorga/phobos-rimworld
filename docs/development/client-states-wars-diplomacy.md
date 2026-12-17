@@ -37,6 +37,9 @@ missing warring with other factions, diplomacy, and most importantly, having cli
 client states first."** [O] It carries on the owner's plan of 9 Dec 2026 to retire RimPacts "as soon as ours becomes greater than it",
 with "a migration module of some sort too" ([living-economy.md](living-economy.md), EC18 and EC19).
 
+**Works for every town, not only clients,** and your own halls in a client's town are designed in [world industry](world-industry.md)
+(17 Dec 2026).
+
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]**
 read in the game's code, our code, another mod's code or the owner's save. Every figure marked [A] is a ballpark to tune in play.
 

@@ -19,6 +19,9 @@ Then, the same day, on seeing that the economy already in their game is a dice r
 Recession) to NOT be random but instead be driven by real, honest, data."** And: **"That should be the case wherever possible and in cases
 where it's the exception, there should be a strong, valid, reason."** [O]
 
+**Goods by family, halls, mines and deals between towns** are designed in [world industry](world-industry.md) (17 Dec 2026), which needs EC8, EC9
+and EC12 built first.
+
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read
 in the game's code, our code or another mod's code; **[sum]** worked out by hand. Every figure marked [A] is a ballpark to tune in play.
 

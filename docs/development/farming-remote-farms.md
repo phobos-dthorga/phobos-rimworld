@@ -10,6 +10,8 @@ to observe when they wish but otherwise, 'run in the backround' via our simulati
 as possible while maintaining good performance track records". This record is the research and the design it leads to. Its
 companions are [farm machines](farming-machines.md) and [soil rules](farming-soil.md).
 
+**Halls, mines and mills on other tiles** follow this record's ledger-and-map way in [world industry](world-industry.md) (17 Dec 2026).
+
 **How to read the marks:** **[code]** was read in code on 19 Nov 2026 by research helpers, never run; **[tool]** comes from the
 Workshop tool; **[S]** a secondary source; **[I]** our inference; **[A]** an authored figure or choice for the owner to revise.
 **None of it is tested in game.**
