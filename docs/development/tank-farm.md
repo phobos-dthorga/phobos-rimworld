@@ -17,7 +17,7 @@ solid without power and clears once warmed again (the owner's card `asphalt-tank
 **Each tank's good by its switches, pipes too, and Empty out are built** (Framework 0.746.0), the owner's asks of 17 Dec 2026
 ([below](#what-a-tank-takes-and-emptying-it)).
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)). **Every plant now joins its pipes at any edge** (Framework 0.760.0, Chemistry 0.19.0, the owner's direction of 17 Dec 2026), with no ports, marks or flange legs ([below](#any-edge-as-built)); the sides and flanges TF3, TF7 and TF8 record are gone.
-**TF9 is options only**: four cards wait for the owner's choice before any of it is made ([below](#tf9-options)).
+**TF9 is chosen, not built**: the owner answered its four cards on 17 Dec 2026 ([below](#tf9-options)); paving has a record of its own, [the road paver](vehicle-road-paver.md).
 
 Each gauge window, as the cut printed it (left, top, width, height, in shares of the picture from its top left), for the view in XML:
 
@@ -143,7 +143,7 @@ asphalt tank's heater is the only steady sum; leaks are worked out only while a 
 | TF6 | **Rimefeller's chemfuel network** joined to the fuel tank. **Built** 17 Dec 2026 | TF2 |
 | TF7 | **The launch silo fed by pipe** from the fuel tank and the cold sphere. **Built** 17 Dec 2026 | TF3 |
 | TF8 | **The heated asphalt pipe**, from the crude column to the asphalt tank, set solid without power (the owner's card `asphalt-tank-piped`). **Built** 17 Dec 2026 | TF3, TF5 |
-| TF9 | **Not chosen yet**: something that uses piped asphalt, a line that holds its asphalt, heat into the room, a flow rate ([options](#tf9-options)) | The owner's answers to the four `tf9-` cards |
+| TF9 | **Chosen 17 Dec 2026**: the generator hall and a lime kiln burner on piped asphalt, a line that holds its asphalt and spills, heat into the room, no flow rate ([options](#tf9-options)) | The owner's go to build |
 
 ## TF2 as built
 
@@ -517,21 +517,26 @@ piping has its own pipes beneath it", 9 Nov 2026). It replaces the sides and fla
 
 ## TF9 options
 
-**These are options, waiting for the owner.** On 17 Dec 2026 the four things TF8 left out were put to the owner as cards (`config/decisions.json`). Every
-figure is the agent's [A] unless marked, and so is every lean.
+On 17 Dec 2026 the four things TF8 left out were put to the owner as cards (`config/decisions.json`), and **the owner answered all four the
+same day** [O]. The cards stay in the file until the session that builds them removes them. Every figure is the agent's [A] unless marked.
 
-| Card | Asks | Lean | Saves | Work while playing | The pipes' shared base (`MapComponent_PhobosPipes`) |
+| Card | Asks | The owner's answer | Saves | Work while playing | The pipes' shared base (`MapComponent_PhobosPipes`) |
 | --- | --- | --- | --- | --- | --- |
-| `tf9-asphalt-user` | What uses piped asphalt besides the tank | **A paving plant, and asphalt floors** | The plant's stores; laid floors, lost if the mod is taken out | One more plant, idle without work | None: a `Takes` port on the heated pipe works today [code] |
-| `tf9-line-holds` | Whether a line holds asphalt, and spills | **It holds asphalt, and colonists can warm it by hand too** | One number a pipe, beside its heat; older saves start empty | One sum a line at each look | One new step, unused by the gas and liquid pipes |
+| `tf9-asphalt-user` | What uses piped asphalt besides the tank | **"Generator Hall burns it" and "An oil burner for the lime kiln"**, with paving worked out apart ([the road paver](vehicle-road-paver.md)) | A small asphalt tank in each hall, and the kiln's burner store | Each machine's own look | None: a `Takes` port on the heated pipe works today [code] |
+| `tf9-line-holds` | Whether a line holds asphalt, and spills | **It holds asphalt, and spills** (not the warming by hand) | One number a pipe, beside its heat; older saves start empty | One sum a line at each look | One new step, unused by the gas and liquid pipes |
 | `tf9-room-heat` | Whether lines and tanks warm their room | **Lines and the tank both** | None | One room lookup a length at each look | None: it stays in the heated pipe and the heated store |
 | `tf9-line-rate` | Whether a line has a flow rate | **Keep it: no rate** | None | Little | A limit in `PipeRunRule.Share`, which every pipe uses |
 
-**The first two matter most**: a user of piped asphalt gives the line a purpose, and a line that holds its asphalt makes a power cut
-something to deal with.
+**Still to settle when it is built** [A]: how the hall counts asphalt's energy (the figures below show it can run nearly four large halls
+from one column), and the kiln burner's picture, as an upgrade drawn on the kiln. Warming a set line by hand was not chosen: power and
+time clear it, as TF8's words say.
 
 ### What uses piped asphalt
 
+- **The road paver** [O, 17 Dec 2026: "a vehicle that did everything necessary to lay asphalt road in as few passes as possible ... on
+  the world atlas"]: it replaces the paving plant this card first offered. It is filled from the heated tank by heated pipe and joins
+  Rails and Roads of the Rim's road crews, its asphalt standing in for the road's chemfuel. Its design and seven `rp-` cards are in
+  [the road paver](vehicle-road-paver.md).
 - **The floors are already the owner's choice** [O, 13 Dec 2026: "All four offered", asphalt floors and roads among them]: the crude
   column's slice FD5 ([fractional distillation](fractional-distillation.md)), never built. Real paving is about 5 % asphalt by weight, the
   rest stone [C]. At about 6 kg a tile [A], a column at full firing (139 kg a day) would pave about 23 tiles a day.
@@ -553,7 +558,7 @@ something to deal with.
   today. A real open end would drain the line and the tank behind it, but the game cannot tell a break from a line being built. A set
   length, or one dismantled, gives its asphalt back as blocks. Attacks cannot damage a pipe under the floor [code], so it would spill only
   if something else destroyed it.
-- **Warming by hand**: at 2 kW of torch [A], a length goes from 20 to 100 °C in about 13 minutes of game time, so 30 lengths are about
+- **Warming by hand, not chosen** [O: the owner answered "It holds asphalt, and spills"], kept for the record: at 2 kW of torch [A], a length goes from 20 to 100 °C in about 13 minutes of game time, so 30 lengths are about
   seven hours for one colonist and under two for four, against about ten for the cable. Several may work at once (the many-hands rule).
   It is never needed: "cleared by warming it again" [O] stays true. The card's last option, by hand only, would change those words.
 - **Risk** [A]: low. A few kilograms, and a set line is already announced by a message. No setting.
