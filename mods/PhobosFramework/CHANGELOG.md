@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.764.0] - 2026-12-17 - Draft
+
+For D'thorga Chemistry 0.20.0's heated asphalt pipe, from the owner's answers to cards tf8-line-power and tf8-heater-setting (docs/development/tank-farm.md,
+TF8). The setting Heaters in heated tanks is relabelled Heaters in heated tanks and pipes, and now makes a heated pipe's cable stronger too; its default is
+unchanged. The share of spare heat a line takes up is authored.
+
+### Changed
+
+- **A heated pipe keeps warm on the spare heat of the machines it joins first**, and draws power only for what that leaves: a line from a
+  working crude column usually draws none, and after a power cut it keeps warm for a while as the column cools. The room round the
+  machine gets that much less heat. Its inspect text says how much spare heat it takes.
+- **The setting Heaters in heated tanks and pipes makes a heated pipe's cable stronger too**, as it does a heated tank's heater, so a
+  cold line warms sooner.
+
+### For modders
+
+- For modders: HeatedLineSpec.spareHeatShare, CompPhobosPlant.LostWatts and LineSpareWatts, and HeatedLineRule's Heat, Takes, FromSpare,
+  FromGrid, Spare and CableWatts. Building_PhobosHeatedPipe.Look now takes the heat a cell is given, not whether it has power.
+
+### Save compatibility
+
+- Safe both ways. Nothing new is saved.
+
 ## [0.763.0] - 2026-12-17 - Draft
 
 For D'thorga Chemistry's tanks, silos and refineries, after the owner saw Rimefeller's chemfuel pipe drawn under our buildings while

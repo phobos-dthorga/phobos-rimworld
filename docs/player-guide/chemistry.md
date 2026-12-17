@@ -201,11 +201,18 @@ straps. It carries **asphalt** from the crude column's black drum into a heated 
   It never joins a gas pipe or a liquid pipe, so it can cross them.
 - **It takes a little power for each length**: about 60 W while it warms and about 45 W once warm, drawn through the machines it joins
   (the column and the tanks), shared between them. A line of 20 lengths draws about 0.9 kW once warm.
+- **A working crude column warms it for free first.** The line takes up some of the heat the column loses (about 1.5 kW while it
+  works, enough for about 30 lengths), and its cable draws only what that leaves; the room round the column gets that much less heat.
+  So a line from a working column usually draws no power, and after a power cut it keeps warm for a while as the column cools. A tank
+  gives it no spare heat.
 - **A new line is cold.** It must warm before asphalt runs: about ten hours from 20 °C. A length added to a warm line is cold too, and
   holds up the whole line until it has warmed.
 - **Without power it sets solid**: in about eight hours from warm at 20 °C outside, sooner in the cold. It is then drawn darker, a
   message says so, and nothing runs along it. **Power it again and it clears by itself** once warm, and a message says it runs.
-- **Its inspect text** gives its coldest length's heat, whether it runs, how long until it sets or runs again, and what it draws.
+- **Its inspect text** gives its coldest length's heat, whether it runs, how long until it sets or runs again, the spare heat it
+  takes and what it draws.
+- **D'thorga Framework's setting Heaters in heated tanks and pipes** makes its cable stronger too, up to five times: a cold line warms
+  sooner.
 - **Asphalt piped in comes at the line's heat**, so a tank fed by pipe stays hot, unlike one filled with cold blocks.
 - **A cold tank gives nothing to its pipe**, as it gives nothing to haulers; it still takes what the column sends.
 - **Breaking it spills nothing**: a pipe holds nothing of its own.

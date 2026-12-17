@@ -207,8 +207,8 @@
   <PhobosFramework_SettingPlantWearPace>How fast they wear</PhobosFramework_SettingPlantWearPace>
   <PhobosFramework_SettingPlantWearPaceDesc>Slow is half as fast as usual, and fast is twice. A vehicle's worn parts break at the same pace. Damage does the same harm at any speed.</PhobosFramework_SettingPlantWearPaceDesc>
   <!-- Framework 0.748.0: how strong the heaters of heated tanks are (the owner's card tf-asphalt-heater, "A setting"). -->
-  <PhobosFramework_SettingStoreHeater>Heaters in heated tanks</PhobosFramework_SettingStoreHeater>
-  <PhobosFramework_SettingStoreHeaterDesc>How strong the heater is that keeps a heated tank hot, such as an asphalt tank's, against the heater it is built with, up to {MOST} times as strong. A stronger heater warms a cold tank sooner, after a power cut or a fast fill. Once hot, any heater draws only what the tank loses; while warming, it draws all it has.</PhobosFramework_SettingStoreHeaterDesc>
+  <PhobosFramework_SettingStoreHeater>Heaters in heated tanks and pipes</PhobosFramework_SettingStoreHeater>
+  <PhobosFramework_SettingStoreHeaterDesc>How strong the heater is that keeps a heated tank hot, such as an asphalt tank's, and the heating cable along a heated pipe, against what they are built with, up to {MOST} times as strong. A stronger heater warms a cold tank or a set line sooner, after a power cut or a fast fill. Once hot, any heater draws only what is lost; while warming, it draws all it has.</PhobosFramework_SettingStoreHeaterDesc>
   <PhobosFramework_StoreHeaterAsBuilt>As built</PhobosFramework_StoreHeaterAsBuilt>
   <PhobosFramework_StoreHeaterTimes>{TIMES} times</PhobosFramework_StoreHeaterTimes>
   <!-- A building's machine (Framework 0.629.0). -->

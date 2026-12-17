@@ -19,13 +19,20 @@ public class HeatedLineSpec
     public double lossWattsPerKelvin = 0.35;
     /// <summary>The heat each cell holds, kilojoules a kelvin: its steel, its lagging and the asphalt standing in it.</summary>
     public double kjPerKelvin = 20;
+    /// <summary>
+    /// The share of a joined machine's spare heat, the heat it loses through its walls, that the line takes up where it joins, as a trace fed from the
+    /// machine's own hot jacket (Framework 0.764.0; the owner's answer to card tf8-line-power). The room round the machine gets that much less.
+    /// </summary>
+    public double spareHeatShare = 0.3;
 }
 
 /// <summary>
 /// How a heated line keeps warm and when it sets (Framework 0.758.0; docs/development/tank-farm.md, TF8). Each cell warms and cools by itself, by Newton's law
 /// of cooling [C] (<see cref="HeatedStoreRule"/>'s sums with a cell's figures), so a length laid new and cold must warm before the line runs, and a line runs only
 /// while every cell of it is warm enough: one cold length stops the whole. The cable draws its power through the machines the line joins, shared evenly among
-/// those with power of their own, as a real trace is fed from a panel at one end. Game-free.
+/// those with power of their own, as a real trace is fed from a panel at one end. Since Framework 0.764.0 (the owner's answer to card tf8-line-power, "through the
+/// machines it joins and then only consume electricity if that is not sufficient") the line first takes spare heat from those machines, spread evenly over its cells
+/// as the hot asphalt in it carries it along [S], and its cables draw only what that leaves; a cell is never given more heat than its cable could give it. Game-free.
 /// </summary>
 public static class HeatedLineRule
 {
@@ -37,6 +44,30 @@ public static class HeatedLineRule
     /// <summary>What one cell's cable asks of the grid now: all its rating while below its setting, then what holding it takes.</summary>
     public static double Wants(HeatedLineSpec spec, double kelvin, double airKelvin) =>
         HeatedStoreRule.Wants(kelvin, airKelvin, spec.wattsPerCell, spec.lossWattsPerKelvin, PlantSpec.Kelvin(spec.setCelsius));
+
+    /// <summary>One cell's cable rating at the player's heater step, watts (the setting Heaters in heated tanks and pipes; card tf8-heater-setting).</summary>
+    public static double CableWatts(HeatedLineSpec spec, double times) => HeatedStoreRule.HeaterWatts(spec.wattsPerCell / 1000, times);
+
+    /// <summary>The spare heat a line takes up from a joined machine losing these watts through its walls.</summary>
+    public static double Spare(HeatedLineSpec spec, double lostWatts) => Math.Max(0, lostWatts) * Math.Clamp(spec.spareHeatShare, 0, 1);
+
+    /// <summary>The heat a cell can be given now, watts: its cable's while the line has power, else its share of the spare heat, no more than its cable's.</summary>
+    public static double Heat(double cableWatts, bool powered, double spareWatts) => powered ? Math.Max(0, cableWatts) : Math.Clamp(spareWatts, 0, Math.Max(0, cableWatts));
+
+    /// <summary>One cell's heat after these seconds, given at most <paramref name="heatWatts"/>; <paramref name="meanWatts"/> is what it took on average.</summary>
+    public static double Step(HeatedLineSpec spec, double kelvin, double airKelvin, double heatWatts, double seconds, out double meanWatts) =>
+        HeatedStoreRule.Step(kelvin, airKelvin, spec.kjPerKelvin * 1000, Math.Max(0, heatWatts), spec.lossWattsPerKelvin, PlantSpec.Kelvin(spec.setCelsius),
+            seconds, out meanWatts);
+
+    /// <summary>What one cell takes now, given at most <paramref name="heatWatts"/>: all of it while below its setting, then what holding it takes.</summary>
+    public static double Takes(HeatedLineSpec spec, double kelvin, double airKelvin, double heatWatts) =>
+        HeatedStoreRule.Wants(kelvin, airKelvin, Math.Max(0, heatWatts), spec.lossWattsPerKelvin, PlantSpec.Kelvin(spec.setCelsius));
+
+    /// <summary>Of what a cell takes, what its spare heat gives: spare heat is used first.</summary>
+    public static double FromSpare(double takes, double spareWatts) => Math.Min(Math.Max(0, takes), Math.Max(0, spareWatts));
+
+    /// <summary>Of what a cell takes, what its cable draws from the grid: only what its spare heat does not give.</summary>
+    public static double FromGrid(double takes, double spareWatts) => Math.Max(0, takes - FromSpare(takes, spareWatts));
 
     /// <summary>Whether a line runs: every one of its cells is at or above the heat its goods run at. A line of no cells runs, as a port joined straight does.</summary>
     public static bool Runs(HeatedLineSpec spec, IEnumerable<double> kelvins) => Coldest(kelvins) >= PlantSpec.Kelvin(spec.flowsCelsius);
@@ -57,8 +88,19 @@ public static class HeatedLineRule
         HeatedStoreRule.HoursToWarm(coldestKelvin, PlantSpec.Kelvin(spec.flowsCelsius), airKelvin, spec.kjPerKelvin * 1000, spec.wattsPerCell, spec.lossWattsPerKelvin);
 
     /// <summary>Hours until a line without power sets solid, as its coldest cell cools; 0 if it has, infinity where the air is warm enough to keep it running.</summary>
-    public static double HoursToSet(HeatedLineSpec spec, double coldestKelvin, double airKelvin) =>
-        HeatedStoreRule.HoursToCool(coldestKelvin, PlantSpec.Kelvin(spec.flowsCelsius), airKelvin, spec.kjPerKelvin * 1000, spec.lossWattsPerKelvin);
+    public static double HoursToSet(HeatedLineSpec spec, double coldestKelvin, double airKelvin) => HoursToSet(spec, coldestKelvin, airKelvin, 0);
+
+    /// <summary>
+    /// Hours until a line sets solid given only this much heat a cell, watts; 0 if it has, infinity where that heat and the air keep it running. With a steady
+    /// heat a cell cools towards the air and that heat over its loss, so that is where it ends.
+    /// </summary>
+    public static double HoursToSet(HeatedLineSpec spec, double coldestKelvin, double airKelvin, double heatWatts) =>
+        HeatedStoreRule.HoursToCool(coldestKelvin, PlantSpec.Kelvin(spec.flowsCelsius), airKelvin + Math.Max(0, heatWatts) / Math.Max(1e-9, spec.lossWattsPerKelvin),
+            spec.kjPerKelvin * 1000, spec.lossWattsPerKelvin);
+
+    /// <summary>Hours until a line's coldest cell is warm enough to run, given this much heat a cell; 0 if it runs, infinity where that could never warm it so far.</summary>
+    public static double HoursToRun(HeatedLineSpec spec, double coldestKelvin, double airKelvin, double heatWatts) =>
+        HeatedStoreRule.HoursToWarm(coldestKelvin, PlantSpec.Kelvin(spec.flowsCelsius), airKelvin, spec.kjPerKelvin * 1000, Math.Max(0, heatWatts), spec.lossWattsPerKelvin);
 
     /// <summary>The problems with a heated line's figures, or none.</summary>
     public static string? Problem(HeatedLineSpec spec)
@@ -67,6 +109,7 @@ public static class HeatedLineRule
         if (spec.lossWattsPerKelvin <= 0) return "loses no heat through its lagging, so it would never set";
         if (spec.kjPerKelvin <= 0) return "holds no heat, so it would warm and set at once";
         if (spec.flowsCelsius >= spec.setCelsius) return "runs only above the heat its thermostat holds it at";
+        if (spec.spareHeatShare < 0 || spec.spareHeatShare > 1) return "takes a share of a machine's spare heat outside 0 to 1";
         return null;
     }
 }

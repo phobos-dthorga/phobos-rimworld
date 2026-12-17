@@ -358,7 +358,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.763.0";
+    public const string ModVersion = "0.764.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -654,8 +654,10 @@ public class FrameworkMod : SettingsBookMod
                     null, "PhobosFramework_SettingPlantWearPaceDesc".Translate());
                 list.Outdent();
             }
-            // Framework 0.748.0 (tf-asphalt-heater): only where some plant has a store kept hot by a heater of its own (D'thorga Chemistry's asphalt tank).
-            if (DefDatabase<Plants.PhobosPlantDef>.AllDefsListForReading.Any(def => def.plant.vessels.Exists(vessel => vessel.heating != null)))
+            // Framework 0.748.0 (tf-asphalt-heater): only where some plant has a store kept hot by a heater of its own (D'thorga Chemistry's asphalt tank), or,
+            // since 0.764.0 (card tf8-heater-setting), some pipe has a heating cable.
+            if (DefDatabase<Plants.PhobosPlantDef>.AllDefsListForReading.Any(def => def.plant.vessels.Exists(vessel => vessel.heating != null))
+                || DefDatabase<ThingDef>.AllDefsListForReading.Any(def => def.HasModExtension<Plants.PhobosHeatedPipeExtension>()))
                 list.Radio("PhobosFramework_SettingStoreHeater".Translate(), ref s.storeHeaterTimes, Defaults.storeHeaterTimes, Rules.HeatedStoreRule.HeaterSteps,
                     times => times <= 1f ? "PhobosFramework_StoreHeaterAsBuilt".Translate() : "PhobosFramework_StoreHeaterTimes".Translate(times.ToString("0").Named("TIMES")),
                     null, "PhobosFramework_SettingStoreHeaterDesc".Translate(Rules.HeatedStoreRule.HeaterSteps[^1].ToString("0").Named("MOST")));

@@ -4,6 +4,22 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-17 - Draft
+
+Needs D'thorga Framework 0.764.0. From the owner's answers to cards tf8-line-power and tf8-heater-setting (docs/development/tank-farm.md, TF8). D'thorga
+Framework's setting Heaters in heated tanks is now Heaters in heated tanks and pipes, with the same default. The share of the column's spare heat a line takes
+up, 30 %, is authored.
+
+### Changed
+
+- **The heated asphalt pipe is kept warm by the working crude column first**: it takes up some of the heat the column loses, about 1.5 kW
+  while it works, and its cable draws power only for what that leaves. A line from a working column usually draws no power at all.
+- **Heaters in heated tanks and pipes makes the pipe's cable stronger too**, up to five times, so a new or set line warms sooner.
+
+### Save compatibility
+
+- Safe both ways.
+
 ## [0.19.0] - 2026-12-17 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.760.0, which joins a machine's pipes at any edge. From the owner's direction of 17 Dec 2026 (docs/development/tank-farm.md, "Any edge, as built"); which store a pipe joins on a machine with several goods on one pipe is the agent's choice, for the owner to revise.

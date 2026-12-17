@@ -1,5 +1,6 @@
 using System;
 using Xunit;
+using Xunit.Abstractions;
 
 namespace Phobos.Framework.Rules.Tests;
 
@@ -12,6 +13,33 @@ public class HeatedLineTests
     static double K(double celsius) => PlantSpec.Kelvin(celsius);
 
     static readonly HeatedLineSpec Line = new();
+
+    readonly ITestOutputHelper output;
+    public HeatedLineTests(ITestOutputHelper output) => this.output = output;
+
+    /// <summary>
+    /// Card tf8-line-power (Framework 0.764.0): the crude column at work loses heat through its walls, and a line joined to it takes up a share of that before it
+    /// draws power. Run as the shipped column is in its own tests, two days to warm and one counted, with the air at 15 °C.
+    /// </summary>
+    [Fact]
+    public void A_working_crude_column_spares_a_line_some_heat()
+    {
+        const string Column = "PhobosPlant_CrudeColumn";
+        const double Look = 0.1;
+        PlantRun run = ShippedPlants.Make(Column);
+        double lost = 0;
+        int looks = (int)Math.Round(3 * 24 / Look), from = (int)Math.Round(2 * 24 / Look);
+        for (int i = 0; i < looks; i++)
+        {
+            if (i % 240 == 0) ShippedPlants.Tend(run);
+            run.Advance(Look, K(15), true);
+            if (i >= from) lost += run.GivenOff;
+            ShippedPlants.Feed(Column, run);
+        }
+        double watts = lost / (24 * 3600), spare = HeatedLineRule.Spare(Line, watts), held = Line.lossWattsPerKelvin * (150 - 15);
+        output.WriteLine($"the column loses {watts:F0} W through its walls; a line takes {spare:F0} W of it, enough to hold {spare / held:F1} lengths at 15 C");
+        Assert.True(spare > held, $"spare {spare:F0} W holds less than one length");
+    }
 
     [Fact]
     public void A_warm_line_is_held_on_less_than_its_rating()
@@ -80,6 +108,50 @@ public class HeatedLineTests
     }
 
     [Fact]
+    public void Spare_heat_goes_first_and_the_cable_draws_only_the_rest()
+    {
+        // Card tf8-line-power (Framework 0.764.0): a warm cell takes about 45 W; 30 W of spare heat leaves the grid about 15 W, and 100 W leaves it nothing.
+        double takes = HeatedLineRule.Takes(Line, K(150), K(20), 60);
+        Assert.Equal(0.35 * 130, takes, 6);
+        Assert.Equal(30, HeatedLineRule.FromSpare(takes, 30), 6);
+        Assert.Equal(0.35 * 130 - 30, HeatedLineRule.FromGrid(takes, 30), 6);
+        Assert.Equal(0, HeatedLineRule.FromGrid(takes, 100), 6);
+        // A machine losing 1 kW through its walls offers the line 30 % of it.
+        Assert.Equal(300, HeatedLineRule.Spare(Line, 1000), 6);
+        Assert.Equal(0, HeatedLineRule.Spare(Line, -50));
+    }
+
+    [Fact]
+    public void Without_power_spare_heat_alone_warms_it_but_never_past_its_cable()
+    {
+        Assert.Equal(60, HeatedLineRule.Heat(60, true, 500));
+        Assert.Equal(30, HeatedLineRule.Heat(60, false, 30));
+        Assert.Equal(60, HeatedLineRule.Heat(60, false, 500));
+        Assert.Equal(0, HeatedLineRule.Heat(60, false, 0));
+        // 30 W a cell keeps a line at 20 °C outside above 20 + 30 / 0.35, about 106 °C: it runs without power. At 0 °C it ends near 86 °C and sets, later than with none.
+        Assert.True(double.IsPositiveInfinity(HeatedLineRule.HoursToSet(Line, K(150), K(20), 30)));
+        double spared = HeatedLineRule.HoursToSet(Line, K(150), K(0), 30), bare = HeatedLineRule.HoursToSet(Line, K(150), K(0));
+        Assert.True(spared > bare);
+        double after = HeatedLineRule.Step(Line, K(150), K(0), 30, spared * 3600, out double mean);
+        Assert.Equal(K(100), after, 6);
+        Assert.Equal(30, mean, 6);
+    }
+
+    [Fact]
+    public void The_heater_setting_makes_its_cable_stronger_too()
+    {
+        // Card tf8-heater-setting: the same steps as a heated tank's heater.
+        Assert.Equal(60, HeatedLineRule.CableWatts(Line, 1), 6);
+        Assert.Equal(300, HeatedLineRule.CableWatts(Line, 5), 6);
+        Assert.Equal(60, HeatedLineRule.CableWatts(Line, 0.5), 6);
+        double asBuilt = HeatedLineRule.HoursToRun(Line, K(20), K(20), 60), five = HeatedLineRule.HoursToRun(Line, K(20), K(20), 300);
+        Assert.Equal(HeatedLineRule.HoursToRun(Line, K(20), K(20)), asBuilt, 6);
+        Assert.True(five < asBuilt / 4);
+        // Once warm, a stronger cable takes no more than holding it does.
+        Assert.Equal(HeatedLineRule.Takes(Line, K(150), K(20), 60), HeatedLineRule.Takes(Line, K(150), K(20), 300), 6);
+    }
+
+    [Fact]
     public void Figures_that_could_not_work_are_named()
     {
         Assert.Null(HeatedLineRule.Problem(Line));
@@ -87,5 +159,6 @@ public class HeatedLineTests
         Assert.NotNull(HeatedLineRule.Problem(new HeatedLineSpec { lossWattsPerKelvin = 0 }));
         Assert.NotNull(HeatedLineRule.Problem(new HeatedLineSpec { kjPerKelvin = 0 }));
         Assert.NotNull(HeatedLineRule.Problem(new HeatedLineSpec { flowsCelsius = 160 }));
+        Assert.NotNull(HeatedLineRule.Problem(new HeatedLineSpec { spareHeatShare = 1.5 }));
     }
 }

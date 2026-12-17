@@ -36,7 +36,7 @@
     </researchPrerequisites>
     <modExtensions>
       <li Class="Phobos.Framework.Plants.PhobosHeatedPipeExtension">
-        <line><wattsPerCell>60</wattsPerCell><setCelsius>150</setCelsius><flowsCelsius>100</flowsCelsius><lossWattsPerKelvin>0.35</lossWattsPerKelvin><kjPerKelvin>20</kjPerKelvin></line>
+        <line><wattsPerCell>60</wattsPerCell><setCelsius>150</setCelsius><flowsCelsius>100</flowsCelsius><lossWattsPerKelvin>0.35</lossWattsPerKelvin><kjPerKelvin>20</kjPerKelvin><spareHeatShare>0.3</spareHeatShare></line>
       </li>
     </modExtensions>
   </ThingDef>

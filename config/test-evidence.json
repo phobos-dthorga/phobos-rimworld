@@ -771,6 +771,7 @@
     "2670": [{"key": "radio.vlf-heard", "variant": "boat", "expect": {"marginDb": ">= 0", "aerialMetres": "<= 60"}}],
     "2680": [{"key": "framework.power-line", "variant": "planned", "detail": "*ELF aerial wire*"}],
     "2681": [{"key": "framework.heated-shared", "variant": "PhobosLiquid_Asphalt"}],
+    "2693": [{"key": "framework.heated-spare", "variant": "spare-only", "detail": "PhobosChemistry_HeatedPipe*", "expect": {"spareWatts": "> 0", "gridWatts": "= 0"}}],
     "2691": [{"key": "framework.pipe-any-edge", "variant": "PhobosPlant_FuelTank*"}, {"key": "framework.pipe-any-edge", "variant": "PhobosChemistry_GasHolder*"}],
     "2692": {"parts": {
       "kerosene": [{"key": "framework.pipe-edge-store", "variant": "kerosene", "detail": "PhobosLiquid_RocketKerosene"}],

@@ -407,6 +407,15 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     /// </summary>
     public double LineKilowatts { get; set; }
 
+    /// <summary>
+    /// The heat it loses through its walls, watts, over its last look (Framework 0.764.0; card tf8-line-power): what the heated pipes joined to it may take up
+    /// before they draw power. Kept from the last look that worked anything out, as a plant at rest loses what it did; worked out again, so not saved.
+    /// </summary>
+    public double LostWatts { get; private set; }
+
+    /// <summary>The share of <see cref="LostWatts"/> the heated pipes joined to it took at their last look, watts, which the room round it does not get. Not saved.</summary>
+    public double LineSpareWatts { get; set; }
+
     /// <summary>Whether it has a power connection of its own, so the heated pipes joined to it may draw through it (TF8).</summary>
     public bool FeedsLines => power != null;
 
@@ -489,7 +498,11 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         // With the power off it goes on asking for what it last used, so the grid does not see a works that wants nothing, start it, and fail again.
         if (hasPower) demandKilowatts = plant.Resting ? 0 : plant.Plant.Kilowatts();
         if (power != null) power.PowerOutput = -(power.Props.PowerConsumption + (float)((demandKilowatts + SideKilowatts + LineKilowatts) * 1000 / PowerUnits.RealWattsPerGameWatt));
-        if (plant.GivenOff != 0) GenTemperature.PushHeat(parent, (float)plant.GivenOff * Props.roomHeatPerWattSecond);
+        double seconds = hours * 3600;
+        if (!plant.Resting || plant.GivenOff != 0) LostWatts = Math.Max(0, plant.GivenOff / seconds);
+        // What the heated pipes took of its spare heat went into them, not the room (card tf8-line-power).
+        double toRoom = plant.GivenOff - Math.Min(Math.Max(0, plant.GivenOff), LineSpareWatts * seconds);
+        if (toRoom != 0) GenTemperature.PushHeat(parent, (float)toRoom * Props.roomHeatPerWattSecond);
         for (int i = 0; i < readings.Length; i++) Look(plant, i);
         sounds?.Look(hours);
         Mending.Look();

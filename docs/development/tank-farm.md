@@ -367,7 +367,7 @@ really hard to trade these kinds of goods otherwise". Every choice below is the 
 
 The owner's card `tf-asphalt-heater` of 17 Dec 2026 [O]: **"A setting"**, 2 kW by default and the player's choice up to 10 kW.
 
-- **D'thorga Framework's setting Heaters in heated tanks** (under Machines with working parts, shown only where some plant has a heated store): **As
+- **D'thorga Framework's setting Heaters in heated tanks** (Heaters in heated tanks and pipes since Framework 0.764.0, TF8; under Machines with working parts, shown only where some plant has a heated store): **As
   built** to start, then **2 times**, **3 times** and **5 times** its rating (`HeatedStoreRule.HeaterSteps`, the steps between [A]).
   It is game-wide, as the other machine settings are, and every heated store takes it (`CompPhobosHeatedStore`): its warming, its
   draw and the hours its inspect text gives.
@@ -443,6 +443,15 @@ solid if its power fails, cleared by warming it again". Every figure and choice 
   beside `SideKilowatts`), as a real trace is fed from a panel at one end [C]. The line is warmed while any of them has power. With
   none it asks on, so the grid sees a line that wants warming, as the tank's heater does. A line that no machine with power joins
   is never warmed, and its inspect text says so.
+- **Spare heat first, then power** (Framework 0.764.0, Chemistry 0.20.0; the owner's answer to card `tf8-line-power`, 17 Dec 2026:
+  [O] "Through the machines it joins and then only consume electricity if that is not sufficient"). Each look, the line takes up
+  **30 %** [A] of the heat each machine it joins loses through its walls (`CompPhobosPlant.LostWatts`, from the plant's own losses),
+  spread evenly over its cells [S: the hot asphalt carries it along], never more a cell than its cable could give. Its cables draw
+  only what that leaves, and the room round the machine gets that much less heat (`LineSpareWatts`). Without power the spare heat
+  alone warms it. **The shipped crude column at work loses about 5 kW**, so a line joined to it takes about 1.5 kW, enough to hold
+  about 32 lengths at 15 °C (`HeatedLineTests`): a line from a working column draws no power, and its cable takes over while the
+  column stands idle. A heated tank gives none: its heat is its heater's, already drawn from the grid. Its inspect text says what
+  spare heat it takes.
 - **"Sets solid if its power fails, cleared by warming it again"** [O]: a line below its running heat moves nothing at all
   (`MapComponent_PhobosPipes.Moves`). A **message** says when a line with a machine on it sets ("A line of asphalt has set solid
   without power") and when it runs ("... is warm enough to run"), pointing at it. Nothing more is needed to clear it: power and time.
@@ -459,14 +468,15 @@ solid if its power fails, cleared by warming it again". Every figure and choice 
 - **Cost** [code]: at the heated pipes' look every 250 ticks, one cooling sum per cell and one share per line; nothing for a map
   without them.
 - **Risk**: low, by the shared rule's grade. A line that sets loses no asphalt, only time, and says so in a message and its line; no
-  setting. The **Heaters in heated tanks** setting does not make the line's cable stronger (card `tf8-heater-setting`).
+  setting. **The setting Heaters in heated tanks and pipes** (relabelled from Heaters in heated tanks) makes the line's cable as much
+  stronger as a tank's heater, up to five times (Framework 0.764.0; the owner's answer to card `tf8-heater-setting`, "Pipes too").
 - **The four questions**: it **lets** a colony feed its asphalt tank straight from the column with no hauling; it **stops** asphalt
   moving along a line whose power has failed, until it is warmed again; it **changes** how a works is powered (a line is a steady draw
   that must not be cut) and where the tank stands (within a line's reach); it is **noticed by** the power grid, the column and the tank,
   the messages, and the pipes' colour.
 - **Not done**: a pipe holds nothing, so a set line keeps no asphalt in it and breaking one spills nothing; a line has no rate, as
   before; the cable's heat does not warm the room; no machine but the tank takes asphalt by pipe.
-- **Test rows** 2681 and 2682 in `docs/development/in-game-test-pass.md`.
+- **Test rows** 2681, 2682 and 2693 in `docs/development/in-game-test-pass.md`.
 
 ## Any edge, as built
 

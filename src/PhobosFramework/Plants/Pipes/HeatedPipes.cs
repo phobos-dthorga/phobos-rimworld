@@ -66,13 +66,15 @@ public class Building_PhobosHeatedPipe : Building_PhobosGasPipe
         base.SpawnSetup(map, respawningAfterLoad);
     }
 
-    /// <summary>Warms or cools it over these seconds. Returns the watts its cable asks of the grid now.</summary>
-    internal double Look(bool powered, double airKelvin, double seconds)
+    /// <summary>Its cable's rating now, watts, at the player's heater step (the setting Heaters in heated tanks and pipes; card tf8-heater-setting).</summary>
+    public double CableWatts => HeatedLineRule.CableWatts(Line, FrameworkMod.Settings.storeHeaterTimes);
+
+    /// <summary>Warms or cools it over these seconds, given at most <paramref name="heatWatts"/>: its cable's, or the spare heat it has without power.</summary>
+    internal void Look(double heatWatts, double airKelvin, double seconds)
     {
         bool was = Warm;
-        kelvin = HeatedLineRule.Step(Line, Kelvin, airKelvin, powered, seconds, out _);
+        kelvin = HeatedLineRule.Step(Line, Kelvin, airKelvin, heatWatts, seconds, out _);
         if (Warm != was) Notify_ColorChanged();
-        return HeatedLineRule.Wants(Line, kelvin, airKelvin);
     }
 
     public override string GetInspectString()
@@ -91,8 +93,8 @@ public class Building_PhobosHeatedPipe : Building_PhobosGasPipe
 
 /// <summary>
 /// A map's heated pipes (Framework 0.758.0; docs/development/tank-farm.md, TF8): asphalt from the crude column's drum to the heated asphalt tank, and between
-/// tanks. At each look its cells warm or cool first (<see cref="HeatedLineRule"/>), their cables drawing through the machines each line joins that have power of
-/// their own, shared evenly; then a line that runs shares as the liquid pipe does, and one that has set solid moves nothing. What it brings into a heated
+/// tanks. At each look its cells warm or cool first (<see cref="HeatedLineRule"/>): each line takes a share of the spare heat its machines lose through their walls
+/// first (Framework 0.764.0, card tf8-line-power), and its cables draw only the rest through the machines it joins that have power of their own, shared evenly; then a line that runs shares as the liquid pipe does, and one that has set solid moves nothing. What it brings into a heated
 /// tank comes in at the line's heat. Lines are the runs the base finds, so nothing of a line is saved but each cell's heat.
 /// </summary>
 public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
@@ -105,7 +107,11 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
     int lookedTick = -1;
     /// <summary>What each line's cables asked of the grid at the last look, watts. Derived, never saved.</summary>
     readonly Dictionary<PipeRun, double> drawn = new();
+    /// <summary>The spare heat each line was offered for each cell, and what it took in all, watts, at the last look. Derived, never saved.</summary>
+    readonly Dictionary<PipeRun, (double perCell, double taken)> spared = new();
     readonly List<CompPhobosPlant> feeders = new();
+    readonly List<CompPhobosPlant> joined = new();
+    readonly List<double> offered = new();
 
     public MapComponent_PhobosHeatedPipes(Map map) : base(map) { }
 
@@ -142,26 +148,83 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
         return powered;
     }
 
+    /// <summary>
+    /// The spare heat a line is offered for each of its cells, watts (card tf8-line-power): a share of what each machine it joins loses through its walls, less
+    /// what other lines took of it first, into <see cref="joined"/> and <see cref="offered"/>, spread over its cells.
+    /// </summary>
+    double SpareOf(PipeRun run, HeatedLineSpec spec)
+    {
+        joined.Clear();
+        offered.Clear();
+        double all = 0;
+        foreach (int i in run.Ports)
+        {
+            CompPhobosPlant machine = PortAt(i).machine;
+            if (joined.Contains(machine)) continue;
+            double spare = Math.Max(0, HeatedLineRule.Spare(spec, machine.LostWatts) - machine.LineSpareWatts);
+            joined.Add(machine);
+            offered.Add(spare);
+            all += spare;
+        }
+        int cells = run.Cells.Count(cell => PipeOn(cell) is Building_PhobosHeatedPipe);
+        return cells == 0 ? 0 : all / cells;
+    }
+
+    /// <summary>A line's figures: its first heated cell's. A line of no cells has none.</summary>
+    Building_PhobosHeatedPipe? FirstOf(PipeRun run)
+    {
+        foreach (PipeCell cell in run.Cells)
+        {
+            if (PipeOn(cell) is Building_PhobosHeatedPipe pipe) return pipe;
+        }
+        return null;
+    }
+
     protected override void BeforeSharing()
     {
         int now = Find.TickManager.TicksGame;
         double seconds = ElapsedRule.Hours(now, lookedTick, MostHours) * SecondsPerHour;
         lookedTick = now;
-        foreach (CompPhobosPlant machine in Machines) machine.LineKilowatts = 0;
+        foreach (CompPhobosPlant machine in Machines)
+        {
+            machine.LineKilowatts = 0;
+            machine.LineSpareWatts = 0;
+        }
         drawn.Clear();
+        spared.Clear();
         foreach (PipeRun run in Runs)
         {
             bool powered = FeedersOf(run), ranBefore = Flows(run);
-            double watts = 0;
+            if (FirstOf(run) is not { } first)
+            {
+                if (run.Ports.Count > 0 && run.Cells.Count > 0) Told(run, ranBefore, Flows(run));
+                continue;
+            }
+            double spare = SpareOf(run, first.Line), watts = 0, taken = 0;
             foreach (PipeCell cell in run.Cells)
             {
                 if (PipeOn(cell) is not Building_PhobosHeatedPipe pipe) continue;
-                // With the power off its cables go on asking for their rating, so the grid sees a line that wants warming, as a heated tank's heater does.
-                watts += pipe.Look(powered, PlantSpec.Kelvin(GridsUtility.GetTemperature(pipe.Position, map)), seconds);
+                double air = PlantSpec.Kelvin(GridsUtility.GetTemperature(pipe.Position, map)), cable = pipe.CableWatts;
+                pipe.Look(HeatedLineRule.Heat(cable, powered, spare), air, seconds);
+                // Spare heat goes first, and the cable draws only what it leaves. With the power off its cables go on asking for the rest, so the grid sees a
+                // line that wants warming, as a heated tank's heater does.
+                double takes = HeatedLineRule.Takes(pipe.Line, pipe.Kelvin, air, cable);
+                taken += HeatedLineRule.FromSpare(takes, spare);
+                watts += HeatedLineRule.FromGrid(takes, spare);
             }
             drawn[run] = watts;
+            spared[run] = (spare, taken);
             double share = HeatedLineRule.Share(watts, feeders.Count) / 1000;
             foreach (CompPhobosPlant feeder in feeders) feeder.LineKilowatts += share;
+            // Each machine gives its part of what the line took, by what it offered.
+            double all = offered.Sum();
+            for (int i = 0; i < joined.Count; i++)
+            {
+                if (all > 0) joined[i].LineSpareWatts += taken * offered[i] / all;
+            }
+            if (taken > 0 && Seen.Wants("framework.heated-spare", first, watts > 0 ? "with-power" : "spare-only"))
+                Seen.Note("framework.heated-spare", first, first.def.defName, watts > 0 ? "with-power" : "spare-only",
+                    new[] { new KeyValuePair<string, double>("spareWatts", taken), new KeyValuePair<string, double>("gridWatts", watts) });
             if (run.Ports.Count > 0 && run.Cells.Count > 0) Told(run, ranBefore, Flows(run));
         }
     }
@@ -208,20 +271,24 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
         double air = PlantSpec.Kelvin(GridsUtility.GetTemperature(pipe.Position, map));
         bool powered = FeedersOf(run), runs = Flows(run);
         NamedArgument now = Celsius(coldest).Named("NOW"), flows = Celsius(PlantSpec.Kelvin(spec.flowsCelsius)).Named("RUNS");
+        spared.TryGetValue(run, out (double perCell, double taken) spare);
+        // The heat each cell has now: its cable's with power, else its share of the machines' spare heat (card tf8-line-power).
+        double heat = HeatedLineRule.Heat(pipe.CableWatts, powered, spare.perCell);
         var text = new StringBuilder();
-        if (feeders.Count == 0) text.AppendLine("PhobosHeatedPipe_NoFeeder".Translate().Resolve());
-        if (runs && powered) text.Append("PhobosHeatedPipe_Held".Translate(now).Resolve());
-        else if (runs)
+        if (feeders.Count == 0 && spare.perCell <= 0) text.AppendLine("PhobosHeatedPipe_NoFeeder".Translate().Resolve());
+        if (runs)
         {
-            double hours = HeatedLineRule.HoursToSet(spec, coldest, air);
-            text.Append(double.IsInfinity(hours) ? "PhobosHeatedPipe_NoPowerWarm".Translate(now).Resolve() : "PhobosHeatedPipe_Cooling".Translate(now, flows, Duration(hours).Named("TIME")).Resolve());
+            double hours = HeatedLineRule.HoursToSet(spec, coldest, air, heat);
+            if (!double.IsInfinity(hours)) text.Append("PhobosHeatedPipe_Cooling".Translate(now, flows, Duration(hours).Named("TIME")).Resolve());
+            else text.Append((heat > 0 ? "PhobosHeatedPipe_Held".Translate(now) : "PhobosHeatedPipe_NoPowerWarm".Translate(now)).Resolve());
         }
-        else if (powered)
+        else if (heat > 0)
         {
-            double hours = HeatedLineRule.HoursToRun(spec, coldest, air);
+            double hours = HeatedLineRule.HoursToRun(spec, coldest, air, heat);
             text.Append(double.IsInfinity(hours) ? "PhobosHeatedPipe_TooCold".Translate(now, flows).Resolve() : "PhobosHeatedPipe_Warming".Translate(now, flows, Duration(hours).Named("TIME")).Resolve());
         }
         else text.Append("PhobosHeatedPipe_SetNoPower".Translate(now, flows).Resolve());
+        if (spare.taken > 0) text.AppendLine().Append("PhobosHeatedPipe_Spare".Translate(((float)spare.taken).ToString("N0").Named("WATTS")).Resolve());
         if (feeders.Count > 0 && drawn.TryGetValue(run, out double watts) && watts > 0)
             text.AppendLine().Append("PhobosHeatedPipe_Draws".Translate(((float)watts).ToString("N0").Named("WATTS"), run.Cells.Count.Named("CELLS")).Resolve());
         return text.ToString();
