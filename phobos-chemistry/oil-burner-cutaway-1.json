@@ -1,0 +1,34 @@
+{
+  "file": "oil-burner-cutaway-1.png",
+  "sha256": "d0f8a085977eb2b9d56c8130f2e250a9cf3591b757f94fd652c34845b36eab72",
+  "date": "2026-12-18T03:24:58",
+  "prompt": "SIDE ELEVATION VIEW, straight on, no perspective. Image 1 is our approved lime kiln cut open from the side. Draw ONLY a new OIL BURNER, alone, as it would stand against the LEFT outside wall of the kiln's fire box at the lower left of Image 1, with the same view, outline weight, shading and steel as Image 1.\n\nSquare canvas, plain pure white background, one object centred, about 80 percent of the canvas wide and 60 percent tall. From left to right: (1) a round steel BLOWER housing seen face on, a steel disc with a wire guard over a dark round intake, no fan blades, on a small steel foot; (2) the burner's BODY, a fat steel cylinder lying left to right with two bands round it and one small faded safety-orange band; (3) a square steel MOUNTING PLATE standing upright with four bolts, which would be fixed to the wall; (4) beyond the plate, a short steel NOZZLE pointing right, ending in a dark open round mouth. Above the body, a short thick FEED PIPE wrapped in pale cream LAGGING with thin steel bands comes down from the top edge of the canvas into the body, with a small round steel VALVE and a red handwheel on it.\n\nMaterials: worn grey steel, dark grey steel for the plate, pale cream lagging, one red handwheel.\n\nStyle: a sprite for the game RimWorld, exactly as Image 1: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo brick, kiln, wall, chimney, ground, floor, concrete, people, text, letters, numbers, logos, dials, gauges, lamps, fire, flame, glow, smoke or shadow.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-chemistry/requests/oil-burner-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "asked_by": "D'thorga Companion's art and sound plugin, with the owner's own key",
+  "cost_usd": null,
+  "cost_is_estimate": true,
+  "cost_note": "what it cost is in the Companion, under what plugins did and in the month's sum",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "references": [
+    {
+      "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LimeKiln.png",
+      "sha256": "c7b4a276ce02c86f55b50ed96215754cee557a58ed8dfe6e3e166a35f082d298",
+      "role": "our approved lime kiln cut open, seen from the side: match its view, outline weight, shading, brick and steel; the burner goes through the fire box's left wall, at the lower left"
+    }
+  ]
+}
