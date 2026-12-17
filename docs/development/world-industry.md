@@ -422,7 +422,8 @@ For the owner to pick over; none is in a slice.
 1. **Watch only**: families, the recipes table, the ground sheet, partners and deals as sums; the replay learns them; the Ledger's page.
    **Nothing moves a price or a verdict**, so a mistake costs nothing (IN10 to IN17, IN25 to IN27, IN47).
 2. **Goods matter**: prices, stock and trips by goods; parties carry real loads (IN18 to IN23, with EC8, EC9 and EC12).
-3. **Towns act**: the kit, with halls inside towns (IN1 to IN9, IN46). **D'thorga Industry begins here.**
+3. **Towns act**: the kit, with halls inside towns (IN1 to IN9, IN46). **D'thorga Industry begins here.** Its build plan:
+   [world-industry-slice-3.md](world-industry-slice-3.md) (18 Dec 2026).
 4. **Places**: mines, farms, mills and salvage yards; smoke (IN24, IN28 to IN32, IN42 to IN45).
 5. **Your halls** as ledgers, the four ways to found (IN33 to IN36, IN38, IN39), with each hall's workers and
    share set in the Ledger.

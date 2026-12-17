@@ -52,6 +52,178 @@
       "why": "The author seems to be away, though that is not certain, and our Patches mod already has fixes for this mod. The guns are always on, so the saving is there all the time.",
       "from": "docs/development/performance-savings.md",
       "asked": "2026-12-18"
+    },
+    {
+      "id": "wi3-purse",
+      "question": "When a town builds a hall, where does its money come from?",
+      "context": "World industry slice 3 (towns act). Today towns save money only for their next radio. If halls spent that money, radios and halls would starve each other. Client works are paid differently: from the goods a client could give you that year, and built by its people.",
+      "options": [
+        {
+          "id": "own-purse",
+          "label": "A purse of its own",
+          "detail": "Each quadrum a town puts by about 2 in 100 of its output for works, less in hard times, and holds at most two years of it. A middle-sized town could afford a first hall in about five quadrums. Radios keep their own savings"
+        },
+        {
+          "id": "share-radio",
+          "label": "Share the radio savings",
+          "detail": "One pot for radios and halls. Simpler, but a town that builds a hall gets its next radio later, and the other way round"
+        },
+        {
+          "id": "labour-only",
+          "label": "Labour only, as client works",
+          "detail": "No money: a hall costs its people's days, at the town's pace. Rich and poor towns build alike"
+        }
+      ],
+      "lean": "own-purse",
+      "why": "The record's IN4 says halls are paid from savings, so a poor town waits and a rich one takes turns. Keeping it apart from the radio money means installing D'thorga Industry changes nothing about radios.",
+      "from": "docs/development/world-industry-slice-3.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "wi3-hall-count",
+      "question": "How many halls may one town have at once?",
+      "context": "World industry slice 3. All of a town's halls together never add more than 25 in 100 of its output, whatever the count. The count decides how varied a town's trade looks.",
+      "options": [
+        {
+          "id": "by-size",
+          "label": "By its size",
+          "detail": "A village 1, a town 2, a city 3. Big places make more kinds of goods, as Christaller's central places say (IN14)"
+        },
+        {
+          "id": "flat-three",
+          "label": "Three for every town",
+          "detail": "Simple. A village could end up with three small halls"
+        },
+        {
+          "id": "one",
+          "label": "One each",
+          "detail": "Every town is known for one thing. Easy to read, less variety"
+        }
+      ],
+      "lean": "by-size",
+      "why": "It follows IN14, which slice 1 already uses for what each size of place makes, so the numbers agree with what players see.",
+      "from": "docs/development/world-industry-slice-3.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "wi3-close-line",
+      "question": "When does a town close one of its halls by itself?",
+      "context": "World industry slice 3. War and a fallen town already end a hall. This is about a hall that is doing badly. Until slice 2, there are no prices by goods, so a hall cannot yet go broke on its price.",
+      "options": [
+        {
+          "id": "short-or-unsold",
+          "label": "Inputs short or nobody buys, three quadrums running",
+          "detail": "Under its line for three quadrums in a row. The reason is told: 'closed: no hides for nine months'"
+        },
+        {
+          "id": "inputs-only",
+          "label": "Only when its inputs fail",
+          "detail": "A hall nobody buys from stays open. Fewer closings"
+        },
+        {
+          "id": "never",
+          "label": "Never by itself",
+          "detail": "Only war or a fallen town ends a hall. Halls pile up to the town's limit"
+        }
+      ],
+      "lean": "short-or-unsold",
+      "why": "The record's diagram closes a plan after three bad quadrums, and the owner chose that towns may close halls. Both causes are facts slice 1 already keeps.",
+      "from": "docs/development/world-industry-slice-3.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "wi3-reasons-shown",
+      "question": "Where does a town show why it built a hall, or why it can't yet?",
+      "context": "World industry slice 3, IN5: the reason is always kept and told, for example 'would build a mill; 340 silver short'. Only towns your radio has heard from show anything.",
+      "options": [
+        {
+          "id": "page-and-inspect",
+          "label": "The Ledger's Industry page and the world map",
+          "detail": "The page lists a town's halls, reasons and 'why not'. Selecting the town on the world map adds one line about its halls. That costs a little only while it is selected"
+        },
+        {
+          "id": "page-only",
+          "label": "The Ledger's Industry page only",
+          "detail": "Everything in one place. Nothing on the world map"
+        }
+      ],
+      "lean": "page-and-inspect",
+      "why": "The record says the town's card notices a hall (IN9), and a line on the selected town is what players look at first. It costs nothing unless the town is selected.",
+      "from": "docs/development/world-industry-slice-3.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "wi3-gazette",
+      "question": "How much news about halls does the gazette print?",
+      "context": "World industry slice 3, IN46: the gazette prints openings, closings and shortages with their reasons. In a world of 469 towns, a year could bring dozens of openings.",
+      "options": [
+        {
+          "id": "heard-capped",
+          "label": "Heard towns only, at most three stories an issue",
+          "detail": "The ones nearest you first. The rest are a count: 'and four other towns opened halls'"
+        },
+        {
+          "id": "heard-all",
+          "label": "Every heard town's news",
+          "detail": "Nothing is left out. An issue could fill up with halls"
+        },
+        {
+          "id": "near-only",
+          "label": "Only towns near you",
+          "detail": "Within your radio's usual reach. Quieter"
+        }
+      ],
+      "lean": "heard-capped",
+      "why": "It follows slice 1's rule for broken deals in the radio log (a few lines, then a count), and keeps the gazette about more than industry.",
+      "from": "docs/development/world-industry-slice-3.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "wi3-push",
+      "question": "In slice 3, how can you help a town build a hall?",
+      "context": "World industry slice 3, IN8: you can push, for example with a gift towards a work, a treaty that asks for one, or telling a client to build one. Client works already exist and stay as they are.",
+      "options": [
+        {
+          "id": "gift-fills-purse",
+          "label": "A gift fills its purse",
+          "detail": "Part of a gift goes into the town's purse for works. When a hall opens sooner because of it, the reason names you"
+        },
+        {
+          "id": "gift-chooses",
+          "label": "A gift for one hall you choose",
+          "detail": "You pick the kind of hall when you give. More control, one more window"
+        },
+        {
+          "id": "later",
+          "label": "Leave pushing to slice 6",
+          "detail": "Slice 3 has towns acting only by themselves"
+        }
+      ],
+      "lean": "gift-fills-purse",
+      "why": "Gifts already exist and already go to a town's radio savings, so this is one small change with no new window. Choosing the hall can come in slice 6 with offers.",
+      "from": "docs/development/world-industry-slice-3.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "wi3-before-slice-2",
+      "question": "May world industry slice 3 (towns act) be built before slice 2 (goods matter)?",
+      "context": "Slice 3's halls change what towns make and what deals they settle. Until slice 2 is built, that changes no price, trader's stock or caravan, so a hall is seen on the Ledger and in the gazette but not felt in trade.",
+      "options": [
+        {
+          "id": "either-order",
+          "label": "Yes, either order",
+          "detail": "Whichever is ready first is built. Halls are felt in trade once slice 2 lands, with no extra work"
+        },
+        {
+          "id": "wait",
+          "label": "After slice 2's prices and fortunes",
+          "detail": "Slice 3 waits for slice 2's piece 1 (prices by goods) and piece 6 (deals felt in towns' fortunes), as slice 2's plan proposes. Halls then matter for trade from the first day"
+        }
+      ],
+      "lean": "either-order",
+      "why": "No piece of slice 3 needs slice 2's code, and slice 3's first three pieces change nothing in play anyway. Building them side by side gives the replay longer to set the figures for halls. Slice 2's plan leans the other way, for halls that are felt at once.",
+      "from": "docs/development/world-industry-slice-3.md",
+      "asked": "2026-12-18"
     }
   ]
 }
