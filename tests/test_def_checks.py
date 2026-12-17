@@ -4,7 +4,9 @@ Each guards a fault that once reached the owner:
 
 - **Every inspect tab of ours is listed somewhere**: in a Def's or patch's inspectorTabs, or added by our code (its name beside
   inspectorTabs or InspectTabManager). The HF station's bands tab was left off its list (Radio Framework 0.64.0).
-- **A building that is not square, or has an interaction cell, can be turned**: the QSL wall could not be (Radio Framework 0.113.1).
+- **A building a player places can be turned**: the QSL wall could not be (Radio Framework 0.113.1). Until 17 Dec 2026 only one that
+  is not square or has an interaction cell was held to it, and the tank farm's tanks and seventy other square ones slipped by
+  (owner, 17 Dec 2026: "Check for anything else in our mods that cannot be rotated and should be able to be rotated").
   **And a building that turns turns its upgrade looks too**: the fifteen made to turn on 13 Dec 2026 had looks drawn one way.
 - **Nothing is offered twice**: a fitting that names the upgrade nodes it replaced (replacesUpgradeNodes) while a tree still offers
   one, or a fitting with the same name as an upgrade node. The remote control kit was both on five trucks (Vehicles 0.136.2).
@@ -90,14 +92,16 @@ def tab_problems(code, listed):
 
 
 def worth_turning(node):
-    """A building a player turns to fit a room: one not square, or with an interaction cell."""
-    size = [part.strip() for part in text(node, 'size', '(1,1)').strip('()').split(',')]
-    square = len(size) == 2 and size[0] == size[1]
-    return not square or text(node, 'hasInteractionCell') == 'true' or node.find('interactionCellOffset') is not None
+    """A building a player places, from the architect menu or by installing it, whose picture is its own and not joined to its
+    neighbours' (a pipe, a cable or a wall has no facing): a player turns it to fit a room, a wall or a run of pipe. Square ones too
+    (owner, 17 Dec 2026); one set out only by code, as a camp's pieces are, is never placed by hand."""
+    placed = text(node, 'designationCategory') is not None or text(node, 'minifiedDef') is not None
+    linked = text(node, 'graphicData/linkType', 'None') != 'None'
+    return placed and not linked
 
 
 def unturnable(things):
-    """defNames of buildings set not to rotate though they are not square or have an interaction cell."""
+    """defNames of buildings a player places that are set not to rotate."""
     return [text(node, 'defName') for node in things if text(node, 'rotatable') == 'false' and worth_turning(node)]
 
 
@@ -157,13 +161,13 @@ class DefChecks(unittest.TestCase):
         self.assertEqual({}, tab_problems(code, self.tabs),
                          'inspect tabs that no Def lists in its inspectorTabs and no code of ours adds: players never see them')
 
-    def test_a_building_that_is_not_square_or_has_an_interaction_cell_turns(self):
+    def test_a_building_a_player_places_turns(self):
         allowed = accepted('notRotatable')
         found = unturnable(self.defs.get('ThingDef', []))
         self.assertEqual([], sorted(set(found) - set(allowed)),
-                         'buildings set <rotatable>false</rotatable> though they are not square or have an interaction cell: a '
-                         'player cannot turn them to fit a room (the QSL wall). Let them turn, or list them in '
-                         'config/def-checks.json\'s notRotatable with why')
+                         'buildings a player places, set <rotatable>false</rotatable>: a player cannot turn them to fit a room or a '
+                         'run of pipe (the QSL wall; the tank farm). Let them turn, or list them in config/def-checks.json\'s '
+                         'notRotatable with why')
         self.assertEqual([], sorted(set(allowed) - set(found)), 'listed in notRotatable, and now turning or gone: take them out')
 
     def test_a_turning_building_turns_its_upgrade_looks(self):
@@ -190,13 +194,16 @@ class DefCheckRules(unittest.TestCase):
                         'static class Add { void A(ThingDef d) { d.inspectorTabs.Add(typeof(ITab_Added)); } }\n'}
         self.assertEqual({'Mod.ITab_Left': 'a.cs'}, tab_problems(code, {'Mod.ITab_Listed'}))
 
-    def test_an_unturnable_oblong_or_one_with_a_cell_is_found(self):
+    def test_an_unturnable_building_a_player_places_is_found(self):
+        menu, fixed = '<designationCategory>Misc</designationCategory>', '<rotatable>false</rotatable>'
         things = [ET.fromstring(f'<ThingDef><defName>{name}</defName>{body}</ThingDef>') for name, body in (
-            ('Oblong', '<rotatable>false</rotatable><size>(2,1)</size>'),
-            ('Square', '<rotatable>false</rotatable><size>(2,2)</size>'),
-            ('Cell', '<rotatable>false</rotatable><hasInteractionCell>true</hasInteractionCell>'),
-            ('Turns', '<size>(3,1)</size>'))]
-        self.assertEqual(['Oblong', 'Cell'], unturnable(things))
+            ('Oblong', fixed + menu + '<size>(2,1)</size>'),
+            ('Square', fixed + menu + '<size>(2,2)</size>'),
+            ('Installed', fixed + '<minifiedDef>MinifiedThing</minifiedDef>'),
+            ('Pipe', fixed + menu + '<graphicData><linkType>Basic</linkType></graphicData>'),
+            ('SetOutByCode', fixed + '<size>(1,1)</size>'),
+            ('Turns', menu + '<size>(3,1)</size>'))]
+        self.assertEqual(['Oblong', 'Square', 'Installed'], unturnable(things))
 
     def test_a_replaced_node_still_offered_and_a_namesake_are_found(self):
         tree = ET.fromstring('<Vehicles.UpgradeTreeDef><defName>T</defName><nodes><li><key>Kit</key><label>Remote kit</label></li>'

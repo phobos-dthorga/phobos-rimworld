@@ -25,7 +25,7 @@
     <uiIconPath>Phobos/Radio/Things/RemoteTurretTop</uiIconPath>
     <altitudeLayer>Building</altitudeLayer>
     <stealable>false</stealable>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
     <size>(1, 1)</size>
     <passability>PassThroughOnly</passability>
     <pathCost>50</pathCost>

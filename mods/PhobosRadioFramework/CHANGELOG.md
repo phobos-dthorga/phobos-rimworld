@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.507.1] - 2026-12-17 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.753.1, which turns a building's pieces with it. The towers, masts and front-drawn machines wait on the owner's card rotation-front-pictures (docs/development/buildings-turn-2026-12-17.md).
+
+### Fixed
+
+- **Air defence, sky dishes and silos can be turned**: the three missile launchers and fire control posts, the strike and interceptor
+  silos, the anti-satellite launcher, the dazzler, the two linear amplifiers, the remote turret, the tracking beams, the satellite dish,
+  the bounce array, the great dish and the great bowl. Racked missiles, cameras, dish heads, hatches, cables and lamps turn with them;
+  where a dish or launcher points is still its own aim.
+
+### Save compatibility
+
+- Safe both ways. Buildings already built face north, as they always did, and stay as they are; an older version draws a turned one facing north.
+
 ## [0.507.0] - 2026-12-17 - Draft
 
 No setting is new or changed. The owner asked for it on 17 Dec 2026: damage on the HF wire antennas shown on the antenna, not on the ground

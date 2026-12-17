@@ -221,7 +221,7 @@
       <Mass>30</Mass>
     </statBases>
     <size>(2,2)</size>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
     <designationCategory>PhobosVehicles_MotorPool</designationCategory>
     <uiOrder>110</uiOrder>
     <passability>PassThroughOnly</passability>

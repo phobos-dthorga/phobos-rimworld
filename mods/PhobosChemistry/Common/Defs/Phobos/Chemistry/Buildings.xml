@@ -13,7 +13,7 @@
     <canOverlapZones>false</canOverlapZones>
     <drawerType>MapMeshAndRealTime</drawerType>
     <tickerType>Normal</tickerType>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
     <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
     <designationCategory>PhobosChemistry_Architect</designationCategory>
     <statBases>
@@ -40,6 +40,9 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3.33,3.33)</drawSize>
       <drawOffset>(0.081,0,-0.042)</drawOffset>
+      <drawOffsetEast>(-0.042,0,-0.081)</drawOffsetEast>
+      <drawOffsetSouth>(-0.081,0,0.042)</drawOffsetSouth>
+      <drawOffsetWest>(0.042,0,0.081)</drawOffsetWest>
       <ignoreThingDrawColor>true</ignoreThingDrawColor>
     </graphicData>
     <size>(3,3)</size>
@@ -65,8 +68,8 @@
     <modExtensions>
       <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
         <looks>
-          <li><with><li>PhobosChemistry_UpgradeKilnBrick</li></with><texPath>Phobos/Chemistry/Upgrades/Map/KilnBrick</texPath><drawSize>(1.951,1.944)</drawSize><drawOffset>(0.387,0,0.595)</drawOffset><altitude>0.02</altitude></li>
-          <li><with><li>PhobosChemistry_UpgradeFlueHeater</li></with><texPath>Phobos/Chemistry/Upgrades/Map/FlueHeater</texPath><drawSize>(0.793,0.962)</drawSize><drawOffset>(-0.992,0,0.543)</drawOffset><altitude>0.03</altitude></li>
+          <li><with><li>PhobosChemistry_UpgradeKilnBrick</li></with><texPath>Phobos/Chemistry/Upgrades/Map/KilnBrick</texPath><turns>true</turns><drawSize>(1.951,1.944)</drawSize><drawOffset>(0.387,0,0.595)</drawOffset><altitude>0.02</altitude></li>
+          <li><with><li>PhobosChemistry_UpgradeFlueHeater</li></with><texPath>Phobos/Chemistry/Upgrades/Map/FlueHeater</texPath><turns>true</turns><drawSize>(0.793,0.962)</drawSize><drawOffset>(-0.992,0,0.543)</drawOffset><altitude>0.03</altitude></li>
         </looks>
       </li>
     </modExtensions>
@@ -86,7 +89,6 @@
       <drawOffsetWest>(0.014,0,0.025)</drawOffsetWest>
     </graphicData>
     <size>(3,2)</size>
-    <rotatable>true</rotatable>
     <statBases>
       <MaxHitPoints>250</MaxHitPoints>
       <WorkToBuild>12000</WorkToBuild>
@@ -125,7 +127,6 @@
       <drawOffsetWest>(0.006,0,0.068)</drawOffsetWest>
     </graphicData>
     <size>(3,2)</size>
-    <rotatable>true</rotatable>
     <statBases>
       <MaxHitPoints>250</MaxHitPoints>
       <WorkToBuild>10000</WorkToBuild>
@@ -151,6 +152,9 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3.315,3.315)</drawSize>
       <drawOffset>(0.016,0,-0.016)</drawOffset>
+      <drawOffsetEast>(-0.016,0,-0.016)</drawOffsetEast>
+      <drawOffsetSouth>(-0.016,0,0.016)</drawOffsetSouth>
+      <drawOffsetWest>(0.016,0,0.016)</drawOffsetWest>
     </graphicData>
     <size>(3,3)</size>
     <statBases>
@@ -171,9 +175,9 @@
     <modExtensions>
       <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
         <looks>
-          <li><with><li>PhobosChemistry_UpgradeIronBed</li></with><texPath>Phobos/Chemistry/Upgrades/Map/IronCollar</texPath><drawSize>(1.735,1.729)</drawSize><drawOffset>(-0.489,0,0.605)</drawOffset><altitude>0.02</altitude></li>
-          <li><with><li>PhobosChemistry_UpgradeRefrigerator</li></with><texPath>Phobos/Chemistry/Upgrades/Map/Refrigerator</texPath><drawSize>(0.502,0.595)</drawSize><drawOffset>(1.097,0,-0.948)</drawOffset><altitude>0.02</altitude></li>
-          <li><with><li>PhobosChemistry_UpgradeGasRecovery</li></with><texPath>Phobos/Chemistry/Upgrades/Map/GasRecovery</texPath><drawSize>(0.451,0.725)</drawSize><drawOffset>(1.188,0,-0.275)</drawOffset><altitude>0.02</altitude></li>
+          <li><with><li>PhobosChemistry_UpgradeIronBed</li></with><texPath>Phobos/Chemistry/Upgrades/Map/IronCollar</texPath><turns>true</turns><drawSize>(1.735,1.729)</drawSize><drawOffset>(-0.489,0,0.605)</drawOffset><altitude>0.02</altitude></li>
+          <li><with><li>PhobosChemistry_UpgradeRefrigerator</li></with><texPath>Phobos/Chemistry/Upgrades/Map/Refrigerator</texPath><turns>true</turns><drawSize>(0.502,0.595)</drawSize><drawOffset>(1.097,0,-0.948)</drawOffset><altitude>0.02</altitude></li>
+          <li><with><li>PhobosChemistry_UpgradeGasRecovery</li></with><texPath>Phobos/Chemistry/Upgrades/Map/GasRecovery</texPath><turns>true</turns><drawSize>(0.451,0.725)</drawSize><drawOffset>(1.188,0,-0.275)</drawOffset><altitude>0.02</altitude></li>
         </looks>
       </li>
     </modExtensions>
@@ -188,6 +192,9 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3.453,3.453)</drawSize>
       <drawOffset>(0.02,0,-0.03)</drawOffset>
+      <drawOffsetEast>(-0.03,0,-0.02)</drawOffsetEast>
+      <drawOffsetSouth>(-0.02,0,0.03)</drawOffsetSouth>
+      <drawOffsetWest>(0.03,0,0.02)</drawOffsetWest>
     </graphicData>
     <size>(3,3)</size>
     <statBases>
@@ -215,6 +222,9 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3.36,3.36)</drawSize>
       <drawOffset>(0.003,0,-0.049)</drawOffset>
+      <drawOffsetEast>(-0.049,0,-0.003)</drawOffsetEast>
+      <drawOffsetSouth>(-0.003,0,0.049)</drawOffsetSouth>
+      <drawOffsetWest>(0.049,0,0.003)</drawOffsetWest>
     </graphicData>
     <size>(3,3)</size>
     <statBases>
@@ -242,7 +252,6 @@
       <drawSize>(3.2,2.133)</drawSize>
     </graphicData>
     <size>(3,2)</size>
-    <rotatable>true</rotatable>
     <statBases>
       <MaxHitPoints>250</MaxHitPoints>
       <WorkToBuild>9000</WorkToBuild>
@@ -268,6 +277,9 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3.4,3.4)</drawSize>
       <drawOffset>(-0.023,0,-0.017)</drawOffset>
+      <drawOffsetEast>(-0.017,0,0.023)</drawOffsetEast>
+      <drawOffsetSouth>(0.023,0,0.017)</drawOffsetSouth>
+      <drawOffsetWest>(0.017,0,-0.023)</drawOffsetWest>
     </graphicData>
     <size>(3,3)</size>
     <statBases>
@@ -297,6 +309,9 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(4.48,4.48)</drawSize>
       <drawOffset>(0,0,-0.04)</drawOffset>
+      <drawOffsetEast>(-0.04,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,0.04)</drawOffsetSouth>
+      <drawOffsetWest>(0.04,0,0)</drawOffsetWest>
     </graphicData>
     <size>(4,4)</size>
     <statBases>
@@ -323,6 +338,9 @@
               <shaderType>Transparent</shaderType>
               <drawSize>(4.48,4.48)</drawSize>
               <drawOffset>(0,0,-0.04)</drawOffset>
+              <drawOffsetEast>(-0.04,0,0)</drawOffsetEast>
+              <drawOffsetSouth>(0,0,0.04)</drawOffsetSouth>
+              <drawOffsetWest>(0.04,0,0)</drawOffsetWest>
             </graphicData>
           </li>
         </marks>
@@ -339,6 +357,9 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(4.48,4.48)</drawSize>
       <drawOffset>(0,0,-0.06)</drawOffset>
+      <drawOffsetEast>(-0.06,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,0.06)</drawOffsetSouth>
+      <drawOffsetWest>(0.06,0,0)</drawOffsetWest>
     </graphicData>
     <size>(4,4)</size>
     <statBases>
@@ -365,6 +386,9 @@
               <shaderType>Transparent</shaderType>
               <drawSize>(4.48,4.48)</drawSize>
               <drawOffset>(0,0,-0.06)</drawOffset>
+              <drawOffsetEast>(-0.06,0,0)</drawOffsetEast>
+              <drawOffsetSouth>(0,0,0.06)</drawOffsetSouth>
+              <drawOffsetWest>(0.06,0,0)</drawOffsetWest>
             </graphicData>
           </li>
         </marks>

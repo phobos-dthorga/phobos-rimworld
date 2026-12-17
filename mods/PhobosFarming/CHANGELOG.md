@@ -4,6 +4,18 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.19.1] - 2026-12-17 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.753.1.
+
+### Fixed
+
+- **The grain silo and the field bin can be turned**: press the rotate key while placing one.
+
+### Save compatibility
+
+- Safe both ways. Buildings already built face north, as they always did, and stay as they are; an older version draws a turned one facing north.
+
 ## [0.19.0] - 2026-12-17 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.749.0, whose damage marks these use. The owner's word of 17 Dec 2026, batch 1 of

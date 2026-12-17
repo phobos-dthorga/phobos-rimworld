@@ -47,6 +47,7 @@ still waiting to be fixed when written up here.
 | Pawns walk through towers; walls go up under them | Art bigger than the footprint | Give the drawn parts real cells |
 | Your code acts on another mod's maps after it renames a type | "Type not found" read as "not that mod's" | With the mod active, fall back to the safe side |
 | A caravan at another mod's trader gets the trader's own buttons and none of yours | Not a fault: a case nobody foresaw, as buttons that ask "is a town here?" | Ask "is a trader of another faction here?" |
+| A building turns, but a fan, gauge or light drawn on it stays put | Pieces placed by an offset measured facing north | Turn each offset, and the piece, by the building's facing |
 
 ## Red errors when another mod is missing
 
@@ -572,6 +573,25 @@ the trader.
 
 **Ours:** D'thorga Framework's convoy buttons at Vanilla Factions Expanded - Medieval 2's Merchant's Guild (17 Dec 2026). They were built
 on 3 Dec 2026, when a town was the only place a convoy could stop to trade; our aircraft could reach the guild only from 16 Dec 2026.
+
+## Pieces that stay put when their building turns
+
+**What you see.** You let a building turn. Its picture turns, but something your code draws on it (a spinning fan, a gauge, a glow, a
+camera, a dish head) stays where it sits when the building faces north, and floats off the turned picture.
+
+**Why.** The game turns the building's own picture for you: a `Graphic_Single` is drawn turned by the building's facing unless its
+`drawRotated` is off. It does not know about anything else you draw. An offset like `(0.8, 0, -0.4)` added to `DrawPos` is a place on
+the map, not a place on the building. The building's own `drawOffset` is not turned either: the game uses `drawOffsetEast`, `South`
+and `West` where you give them, and the plain one for every side where you don't.
+
+**The fix.** Turn each offset by the facing before adding it (`offset.RotatedBy(parent.Rotation)`, or a `Quaternion.AngleAxis` of
+`Rotation.AsAngle` about up), turn the piece's picture by the same angle, and take the building's offset with
+`graphicData.DrawOffsetForRot(parent.Rotation)`. Give a picture with an offset its own offset for each side. Leave an aim alone: a dish
+that points at a satellite points there whichever way its base faces. And check whether something already turns for you: effects
+given in the building's own frame may be turned by your effects code already, and turning them again sends them the wrong way.
+
+**Ours:** D'thorga Framework's plant looks, on the hydrogen cell and air separator, made to turn on 13 Dec 2026, found on 17 Dec 2026
+while making the tank farm's tanks turn.
 
 ## Catching these before players do
 

@@ -12,7 +12,9 @@ namespace Phobos.Framework.Plants;
 /// <summary>
 /// Draws what a plant shows on the map (Framework 0.432.0; docs/development/building-systems.md, BS11), from its <see cref="PlantMapSpec"/> and what its vessels and devices do now.
 /// Looks only: nothing in play reads it and nothing is saved. Drawn with the building, and its smoke made by <see cref="MapComponent_PhobosFx"/>, so a machine nobody is
-/// looking at costs nothing.
+/// looking at costs nothing. Its boxes are measured on the picture facing north; on a building whose picture the game turns, every look turns with it
+/// (before, a turned hydrogen cell's fan and gauges stayed where they sit facing north). Puffs are given in the building's own frame, which the effects
+/// turn by its facing themselves.
 /// </summary>
 public sealed class PlantMapLooks : IFxSource
 {
@@ -32,13 +34,14 @@ public sealed class PlantMapLooks : IFxSource
     /// <summary>A pixel of the picture in cells, and where the picture's middle lies from the building's.</summary>
     readonly Vector2 pixel;
     readonly Vector3 off;
+    readonly GraphicData drawn;
     readonly TurningPart?[] fans;
 
     public PlantMapLooks(CompPhobosPlant comp, PlantMapSpec spec)
     {
         this.comp = comp;
         this.spec = spec;
-        GraphicData drawn = comp.parent.def.graphicData;
+        drawn = comp.parent.def.graphicData;
         pixel = new Vector2(drawn.drawSize.x / (float)spec.width, drawn.drawSize.y / (float)spec.height);
         off = drawn.drawOffset;
         fans = spec.looks.Select(look => look.kind == MapLookKind.Fan ? new TurningPart() : null).ToArray();
@@ -66,14 +69,14 @@ public sealed class PlantMapLooks : IFxSource
                     Heap(look, shown);
                     break;
                 case MapLookKind.Frost when shown > 0f:
-                    Plane(PlantPictures.Of(ScenePicture.Frost), Middle(look.box, FrostOver), Size(look.box), 0f, Faded(Ice, shown));
+                    Plane(PlantPictures.Of(ScenePicture.Frost), Middle(look.box, FrostOver), Size(look.box), Angle, Faded(Ice, shown));
                     break;
                 case MapLookKind.Glow when shown > 0f:
                     Glow(look, shown, run.VesselOf(look.vessel).Kelvin, i);
                     break;
                 case MapLookKind.Fan:
                     float turn = shown > 0f ? fans[i]!.Spin(comp.parent, 0f, FanTurns * (0.3f + 0.7f * shown)) : fans[i]!.Rest(0f);
-                    Plane(PlantPictures.Of(ScenePicture.Wheel), Middle(look.box, FanOver), Size(look.box), turn, Blades);
+                    Plane(PlantPictures.Of(ScenePicture.Wheel), Middle(look.box, FanOver), Size(look.box), turn + Angle, Blades);
                     break;
             }
         }
@@ -88,7 +91,7 @@ public sealed class PlantMapLooks : IFxSource
             double shown = look.Shown(run);
             int count = shown <= 0 ? 0 : FxRule.Count(look.puffs * (0.35 + 0.65 * shown), ticks, Rand.Value);
             if (count == 0) continue;
-            Vector3 at = Middle(look.box, 0f) - comp.parent.DrawPos;
+            Vector3 at = off + Local(look.box, 0f);
             FxEmission puff = FxEmission.Of(FleckDefOf.Smoke, 0f, Size(look.box).x * (look.kind == MapLookKind.Smoke ? 2.6f : 1.9f));
             puff.colour = look.kind == MapLookKind.Steam ? Steam : Color.Lerp(ColdSmoke, HotSmoke, look.vessel == "" ? 1f : (float)PlantScene.Glow(run.VesselOf(look.vessel).Kelvin) * 1.6f);
             puff.forward = at.z;
@@ -104,9 +107,10 @@ public sealed class PlantMapLooks : IFxSource
     {
         Vector3 at = Middle(look.box, Behind);
         Vector2 size = Size(look.box);
-        Bar(at, size, EmptyGauge);
+        Quaternion turned = Turned;
+        Bar(at, size, turned, EmptyGauge);
         if (full <= 0f || GaugeColour(look, vessel) is not { } colour) return;
-        Bar(at + new Vector3((full - 1f) * size.x / 2f, 0.005f, 0f), new Vector2(size.x * full, size.y), colour);
+        Bar(at + turned * new Vector3((full - 1f) * size.x / 2f, 0.005f, 0f), new Vector2(size.x * full, size.y), turned, colour);
     }
 
     /// <summary>
@@ -125,8 +129,8 @@ public sealed class PlantMapLooks : IFxSource
         return most < 0 ? null : DefDatabase<PhobosSubstanceDef>.GetNamedSilentFail(vessel.Substances[most].Key)?.colour;
     }
 
-    static void Bar(Vector3 at, Vector2 size, Color colour) =>
-        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, Quaternion.identity, new Vector3(size.x, 1f, size.y)), SolidColorMaterials.SimpleSolidColorMaterial(colour), 0);
+    static void Bar(Vector3 at, Vector2 size, Quaternion turned, Color colour) =>
+        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(at, turned, new Vector3(size.x, 1f, size.y)), SolidColorMaterials.SimpleSolidColorMaterial(colour), 0);
 
     /// <summary>The heat itself in the opening, seen by day too, and its light on what is round it, over the night's darkness.</summary>
     void Glow(MapLook look, float glow, double kelvin, int seed)
@@ -135,7 +139,7 @@ public sealed class PlantMapLooks : IFxSource
         float flicker = 1f - Flicker * Mathf.PerlinNoise(Find.TickManager.TicksGame * 0.035f, comp.parent.thingIDNumber % 997 + seed * 7.3f);
         float strength = Mathf.Sqrt(glow) * flicker;
         Vector2 size = Size(look.box);
-        Plane(PlantPictures.Of(ScenePicture.GlowRound), Middle(look.box, GlowOver), size, 0f, Colour(hot, strength));
+        Plane(PlantPictures.Of(ScenePicture.GlowRound), Middle(look.box, GlowOver), size, Angle, Colour(hot, strength));
         PhobosGlow.Draw(Middle(look.box, 0f), Mathf.Sqrt(size.x * size.y) * Halo, Colour(hot, strength * HaloStrength));
     }
 
@@ -146,7 +150,7 @@ public sealed class PlantMapLooks : IFxSource
         if (!heaps.TryGetValue((look, step), out Mesh? mesh)) heaps[(look, step)] = mesh = HeapMesh(look.box, (float)step / HeapSteps);
         block.SetColor(ColourId, Color.white);
         Vector2 size = Size(look.box);
-        Graphics.DrawMesh(mesh, Matrix4x4.TRS(Middle(look.box, HeapOver), Quaternion.identity, new Vector3(size.x, 1f, size.y)), MaterialPool.MatFrom(look.picture, ShaderDatabase.Transparent), 0, null, 0, block);
+        Graphics.DrawMesh(mesh, Matrix4x4.TRS(Middle(look.box, HeapOver), Turned, new Vector3(size.x, 1f, size.y)), MaterialPool.MatFrom(look.picture, ShaderDatabase.Transparent), 0, null, 0, block);
     }
 
     /// <summary>A flat piece of a box a cell across, as high as the share, with that much of the top of the box's part of the picture on it.</summary>
@@ -174,9 +178,16 @@ public sealed class PlantMapLooks : IFxSource
 
     Vector2 Size(ViewBox box) => new((float)box.w * pixel.x, (float)box.h * pixel.y);
 
-    /// <summary>Where the middle of a box of the picture lies on the map.</summary>
-    Vector3 Middle(ViewBox box, float above) => comp.parent.DrawPos + off + new Vector3(
+    /// <summary>How far the building's picture is turned, in degrees: its facing where the game turns its picture, else none.</summary>
+    float Angle => Phobos.Framework.Buildings.BuildingFacing.Angle(comp.parent);
+    Quaternion Turned => Quaternion.AngleAxis(Angle, Vector3.up);
+
+    /// <summary>Where the middle of a box of the picture lies from the picture's middle, on the picture facing north.</summary>
+    Vector3 Local(ViewBox box, float above) => new(
         (float)(box.x + box.w / 2 - spec.width / 2) * pixel.x, above, (float)(spec.height / 2 - box.y - box.h / 2) * pixel.y);
+
+    /// <summary>Where the middle of a box of the picture lies on the map, turned with the picture and offset as the game offsets it for that facing.</summary>
+    Vector3 Middle(ViewBox box, float above) => comp.parent.DrawPos + drawn.DrawOffsetForRot(comp.parent.Rotation) + Turned * Local(box, above);
 }
 
 /// <summary>

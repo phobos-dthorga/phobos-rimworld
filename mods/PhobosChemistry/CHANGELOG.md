@@ -4,6 +4,20 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.17.1] - 2026-12-17 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.753.1, whose plant looks turn with their machine. Each picture is turned as it is, lit from one side, the agent's choice for the owner to revise (docs/development/buildings-turn-2026-12-17.md).
+
+### Fixed
+
+- **Every machine and tank of the works can be turned**: press the rotate key while placing the lime kiln, ammonia converter, urea works,
+  gas holder, cryogenic air plant, fuel tank, cold sphere, bulk silo or heated asphalt tank, to fit it along a wall or a pipe run. Its pipe
+  ports, upgrade pictures, damage marks, fires, fans and gauges turn with it.
+
+### Save compatibility
+
+- Safe both ways. Buildings already built face north, as they always did, and stay as they are; an older version draws a turned one facing north.
+
 ## [0.17.0] - 2026-12-17 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.750.0, whose tanks feed what they are piped to. Where the silo's two

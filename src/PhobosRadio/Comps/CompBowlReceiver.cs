@@ -1,3 +1,4 @@
+using Phobos.Framework.Buildings;
 using System.Collections.Generic;
 using Phobos.Framework.Effects;
 using Phobos.Radio.Services;
@@ -53,27 +54,29 @@ public class CompBowlReceiver : ThingComp
         high = moves ? down.Follow(parent, high, Props.degreesPerTick) : down.Rest(high);
         Vector3 middle = parent.DrawPos;
         middle.y = AltitudeLayer.BuildingOnTop.AltitudeFor();
-        for (int i = 0; i < Props.towers.Count && i < corners.Length; i++) Cable(middle, Props.towers[i], corners[i] * Props.platformSize);
+        // The towers, the platform they hold and the lamps are on the picture and turn with the building (Radio 0.507.1); the arm and dome follow the aim.
+        float facing = BuildingFacing.Angle(parent);
+        for (int i = 0; i < Props.towers.Count && i < corners.Length; i++) Cable(middle, Props.towers[i], corners[i] * Props.platformSize, facing);
         float sine = Mathf.Cos(high * Mathf.Deg2Rad);
         // What comes from one side is gathered on the other.
         Vector3 away = Quaternion.AngleAxis(at + 180f, Vector3.up) * Vector3.forward;
-        Plane(middle, 1, Vector3.zero, new Vector2(Props.platformSize, Props.platformSize), 0f, Picture(ref platform, Props.platform));
+        Plane(middle, 1, Vector3.zero, new Vector2(Props.platformSize, Props.platformSize), facing, Picture(ref platform, Props.platform));
         Plane(middle, 2, Vector3.zero, Props.armSize, at, Picture(ref arm, Props.arm));
         Plane(middle, 3, away * (sine * Props.slide), new Vector2(Props.domeSize, Props.domeSize), at, Picture(ref dome, Props.dome));
-        if (parent.Map.skyManager.CurSkyGlow < 0.45f && moves) Lamps(middle);
+        if (parent.Map.skyManager.CurSkyGlow < 0.45f && moves) Lamps(middle, facing);
     }
 
-    void Lamps(Vector3 middle)
+    void Lamps(Vector3 middle, float facing)
     {
         glow ??= MaterialPool.MatFrom(Props.glow, ShaderDatabase.MoteGlow, Props.glowColour);
-        foreach (Vector2 lamp in Props.lamps) Plane(middle, 4, new Vector3(lamp.x, 0f, lamp.y), new Vector2(Props.glowSize, Props.glowSize), 0f, glow);
+        foreach (Vector2 lamp in Props.lamps) Plane(middle, 4, BuildingFacing.Place(new Vector3(lamp.x, 0f, lamp.y), facing), new Vector2(Props.glowSize, Props.glowSize), 0f, glow);
     }
 
-    void Cable(Vector3 middle, Vector2 from, Vector2 to)
+    void Cable(Vector3 middle, Vector2 from, Vector2 to, float facing)
     {
-        Vector2 along = to - from;
-        Vector2 half = (from + to) / 2f;
-        Plane(middle, 0, new Vector3(half.x, 0f, half.y), new Vector2(Props.cableWidth, along.magnitude), Mathf.Atan2(along.x, along.y) * Mathf.Rad2Deg, Picture(ref cable, Props.cable));
+        Vector3 start = BuildingFacing.Place(new Vector3(from.x, 0f, from.y), facing), end = BuildingFacing.Place(new Vector3(to.x, 0f, to.y), facing);
+        Vector3 along = end - start;
+        Plane(middle, 0, (start + end) / 2f, new Vector2(Props.cableWidth, along.magnitude), Mathf.Atan2(along.x, along.z) * Mathf.Rad2Deg, Picture(ref cable, Props.cable));
     }
 
     static void Plane(Vector3 middle, int layer, Vector3 at, Vector2 size, float turned, Material picture)

@@ -141,6 +141,8 @@
   <!-- The stand is the building's picture and the beams are drawn over it, turned and foreshortened each frame while on screen (CompSkyMount). -->
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_TrackingBeam</defName>
+    <!-- Drawn from above, so it turns; its head stays aimed at the sky (Radio 0.507.1). -->
+    <rotatable>true</rotatable>
     <techLevel>Industrial</techLevel>
     <tradeTags>
       <li>DThorga_Antennas</li>
@@ -212,11 +214,13 @@
           <li>
             <with><li>PhobosRadio_UpgradeAntennaPreamp</li></with>
             <texPath>Phobos/Radio/Things/SkyGear/TrackingBeamPreamp</texPath>
+            <turns>true</turns>
             <drawSize>(2,2)</drawSize>
           </li>
           <li>
             <with><li>PhobosRadio_UpgradeCooledPreamp</li></with>
             <texPath>Phobos/Radio/Things/SkyGear/TrackingBeamCooler</texPath>
+            <turns>true</turns>
             <drawSize>(2,2)</drawSize>
           </li>
         </looks>
@@ -226,6 +230,8 @@
 
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_TrackingBeamHeavy</defName>
+    <!-- Drawn from above, so it turns; its head stays aimed at the sky (Radio 0.507.1). -->
+    <rotatable>true</rotatable>
     <techLevel>Spacer</techLevel>
     <tradeTags>
       <li>DThorga_Antennas</li>
@@ -298,11 +304,13 @@
           <li>
             <with><li>PhobosRadio_UpgradeAntennaPreamp</li></with>
             <texPath>Phobos/Radio/Things/SkyGear/TrackingBeamHeavyPreamp</texPath>
+            <turns>true</turns>
             <drawSize>(3,3)</drawSize>
           </li>
           <li>
             <with><li>PhobosRadio_UpgradeCooledPreamp</li></with>
             <texPath>Phobos/Radio/Things/SkyGear/TrackingBeamHeavyCooler</texPath>
+            <turns>true</turns>
             <drawSize>(3,3)</drawSize>
           </li>
         </looks>
@@ -318,6 +326,8 @@
   -->
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_SatelliteDish</defName>
+    <!-- Drawn from above, so it turns; its head stays aimed at the sky (Radio 0.507.1). -->
+    <rotatable>true</rotatable>
     <techLevel>Spacer</techLevel>
     <tradeTags>
       <li>DThorga_Antennas</li>
@@ -453,11 +463,13 @@
           <li>
             <with><li>PhobosRadio_UpgradeAntennaPreamp</li></with>
             <texPath>Phobos/Radio/Things/SkyGear/SatelliteDishPreamp</texPath>
+            <turns>true</turns>
             <drawSize>(3,3)</drawSize>
           </li>
           <li>
             <with><li>PhobosRadio_UpgradeCooledPreamp</li></with>
             <texPath>Phobos/Radio/Things/SkyGear/SatelliteDishCooler</texPath>
+            <turns>true</turns>
             <drawSize>(3,3)</drawSize>
           </li>
         </looks>
@@ -467,6 +479,8 @@
 
   <ThingDef ParentName="PhobosRadio_AntennaBase">
     <defName>PhobosRadio_BounceArray</defName>
+    <!-- Drawn from above, so it turns; its head stays aimed at the sky (Radio 0.507.1). -->
+    <rotatable>true</rotatable>
     <techLevel>Spacer</techLevel>
     <tradeTags>
       <li>DThorga_Antennas</li>
@@ -591,11 +605,13 @@
           <li>
             <with><li>PhobosRadio_UpgradeAntennaPreamp</li></with>
             <texPath>Phobos/Radio/Things/SkyGear/SatelliteDishPreamp</texPath>
+            <turns>true</turns>
             <drawSize>(3,3)</drawSize>
           </li>
           <li>
             <with><li>PhobosRadio_UpgradeCooledPreamp</li></with>
             <texPath>Phobos/Radio/Things/SkyGear/SatelliteDishCooler</texPath>
+            <turns>true</turns>
             <drawSize>(3,3)</drawSize>
           </li>
         </looks>

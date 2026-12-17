@@ -282,7 +282,8 @@
     <passability>PassThroughOnly</passability>
     <pathCost>50</pathCost>
     <fillPercent>0.4</fillPercent>
-    <rotatable>false</rotatable>
+    <!-- Drawn from above, so it turns, its hatch leaves with it (Signals and Society 0.507.1). -->
+    <rotatable>true</rotatable>
     <size>(3,3)</size>
     <tickerType>Rare</tickerType>
     <graphicData>

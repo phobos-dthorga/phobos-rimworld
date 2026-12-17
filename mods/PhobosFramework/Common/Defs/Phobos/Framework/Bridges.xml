@@ -143,7 +143,7 @@
     <pathCost>42</pathCost>
     <tickerType>Rare</tickerType>
     <size>(1,1)</size>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
     <canOverlapZones>false</canOverlapZones>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>

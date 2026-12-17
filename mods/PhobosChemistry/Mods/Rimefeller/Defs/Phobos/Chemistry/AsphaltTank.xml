@@ -58,6 +58,9 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(4.48,4.48)</drawSize>
       <drawOffset>(0,0,-0.04)</drawOffset>
+      <drawOffsetEast>(-0.04,0,0)</drawOffsetEast>
+      <drawOffsetSouth>(0,0,0.04)</drawOffsetSouth>
+      <drawOffsetWest>(0.04,0,0)</drawOffsetWest>
     </graphicData>
     <size>(4,4)</size>
     <statBases>
@@ -88,6 +91,9 @@
               <shaderType>Transparent</shaderType>
               <drawSize>(4.48,4.48)</drawSize>
               <drawOffset>(0,0,-0.04)</drawOffset>
+              <drawOffsetEast>(-0.04,0,0)</drawOffsetEast>
+              <drawOffsetSouth>(0,0,0.04)</drawOffsetSouth>
+              <drawOffsetWest>(0.04,0,0)</drawOffsetWest>
             </graphicData>
           </li>
         </marks>

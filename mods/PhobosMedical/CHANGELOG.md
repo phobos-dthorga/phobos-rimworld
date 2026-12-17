@@ -6,6 +6,18 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.52.1] - 2026-12-17 - Draft
+
+No setting is new or changed. The other machines are drawn from the front and wait on side pictures (docs/development/buildings-turn-2026-12-17.md).
+
+### Fixed
+
+- **The safety shower can be turned**: press the rotate key while placing it.
+
+### Save compatibility
+
+- Safe both ways. Buildings already built face north, as they always did, and stay as they are; an older version draws a turned one facing north.
+
 ## [0.52.0] - 2026-12-14 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.688.0, which holds the traders' stock lines.

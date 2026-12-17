@@ -44,7 +44,7 @@
     <passability>Impassable</passability>
     <!-- Open frames that shots pass and are seen through: the game's own switch for that (NF4). -->
     <disableImpassableShotOverConfigError>true</disableImpassableShotOverConfigError>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
     <blockWind>true</blockWind>
     <canOverlapZones>false</canOverlapZones>
     <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>

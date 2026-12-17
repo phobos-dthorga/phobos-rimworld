@@ -1,3 +1,4 @@
+using Phobos.Framework.Buildings;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Effects;
@@ -155,7 +156,8 @@ public class CompSkyMount : ThingComp, IPhobosUpgradePicture
         headMat ??= MaterialPool.MatFrom(Props.headTexPath, ShaderDatabase.Cutout);
         (float at, float high) = Turn();
         (double onScreen, double length) = SkyAim.OnScreen(at, high);
-        Vector3 pos = parent.DrawPos + Props.headOffset;
+        // The head stands where the picture has it, turned with the building (Radio 0.507.1); where it points is the sky's.
+        Vector3 pos = parent.DrawPos + BuildingFacing.Place(parent, Props.headOffset);
         pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor();
         // Never drawn so short that it cannot be seen.
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.AngleAxis((float)onScreen, Vector3.up),
@@ -220,7 +222,7 @@ public class CompSkyMount : ThingComp, IPhobosUpgradePicture
             // A picture seen from its front would be a mirror image as the head's own sides run, so its right is turned round.
             drawn.Insert(place, (plate, part.Picture(behind, parent.thingIDNumber), plate.Area < 0));
         }
-        Vector3 middle = parent.DrawPos + Props.headOffset;
+        Vector3 middle = parent.DrawPos + BuildingFacing.Place(parent, Props.headOffset);
         float height = AltitudeLayer.BuildingOnTop.AltitudeFor();
         for (int i = 0; i < drawn.Count; i++)
         {

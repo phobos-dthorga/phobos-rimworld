@@ -673,7 +673,7 @@
     <passability>PassThroughOnly</passability>
     <pathCost>30</pathCost>
     <fillPercent>0.3</fillPercent>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
     <tickerType>Normal</tickerType>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
@@ -952,7 +952,7 @@
     <altitudeLayer>Building</altitudeLayer>
     <passability>Standable</passability>
     <fillPercent>0.1</fillPercent>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
     <tickerType>Normal</tickerType>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>

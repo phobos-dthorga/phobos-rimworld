@@ -440,7 +440,7 @@
     <passability>PassThroughOnly</passability>
     <pathCost>50</pathCost>
     <fillPercent>0.4</fillPercent>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
     <size>(2,2)</size>
     <tickerType>Rare</tickerType>
     <graphicData>
@@ -557,7 +557,7 @@
     <passability>PassThroughOnly</passability>
     <pathCost>50</pathCost>
     <fillPercent>0.5</fillPercent>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
     <size>(3,3)</size>
     <tickerType>Rare</tickerType>
     <graphicData>
@@ -641,6 +641,7 @@
           <li>
             <with><li>PhobosRadio_UpgradeMissileSilo</li></with>
             <texPath>Phobos/Radio/Things/SkyGear/SatelliteMissileSilo</texPath>
+            <turns>true</turns>
             <drawSize>(3,3)</drawSize>
             <replaces>true</replaces>
           </li>

@@ -360,7 +360,7 @@
     <disableImpassableShotOverConfigError>true</disableImpassableShotOverConfigError>
     <fillPercent>0.5</fillPercent>
     <canOverlapZones>false</canOverlapZones>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
     <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
     <designationCategory>PhobosRadio_Architect</designationCategory>
     <tickerType>Rare</tickerType>
@@ -401,6 +401,7 @@
           <li>
             <with><li>PhobosRadio_UpgradeReadyRack</li></with>
             <texPath>Phobos/Radio/Things/AirDefence/ReadyRackShortRange</texPath>
+            <turns>true</turns>
             <drawSize>(1.5,0.6171875)</drawSize>
             <drawOffset>(0,0,-0.95)</drawOffset>
           </li>
@@ -513,6 +514,7 @@
           <li>
             <with><li>PhobosRadio_UpgradeOpticalTracker</li></with>
             <texPath>Phobos/Radio/Things/AirDefence/OpticalTrackerStand</texPath>
+            <turns>true</turns>
             <drawSize>(0.75,0.75)</drawSize>
             <drawOffset>(0.85,0,-0.85)</drawOffset>
           </li>
@@ -581,12 +583,14 @@
           <li>
             <with><li>PhobosRadio_UpgradeReadyRack</li></with>
             <texPath>Phobos/Radio/Things/AirDefence/ReadyRackMediumRange</texPath>
+            <turns>true</turns>
             <drawSize>(0.6171875,2.09375)</drawSize>
             <drawOffset>(-1.2,0,0)</drawOffset>
           </li>
           <li>
             <with><li>PhobosRadio_UpgradeReadyRack</li></with>
             <texPath>Phobos/Radio/Things/AirDefence/ReadyRackMediumRange</texPath>
+            <turns>true</turns>
             <drawSize>(0.6171875,2.09375)</drawSize>
             <drawOffset>(1.2,0,0)</drawOffset>
           </li>
@@ -697,12 +701,14 @@
           <li>
             <with><li>PhobosRadio_UpgradePhasedArray</li></with>
             <texPath>Phobos/Radio/Things/AirDefence/PhasedArrayMediumRange</texPath>
+            <turns>true</turns>
             <drawSize>(2.1953125,2.1953125)</drawSize>
             <drawOffset>(0,0,0)</drawOffset>
           </li>
           <li>
             <with><li>PhobosRadio_UpgradeOpticalTracker</li></with>
             <texPath>Phobos/Radio/Things/AirDefence/OpticalTrackerStand</texPath>
+            <turns>true</turns>
             <drawSize>(0.75,0.75)</drawSize>
             <drawOffset>(1.25,0,-1.25)</drawOffset>
           </li>
@@ -771,6 +777,7 @@
           <li>
             <with><li>PhobosRadio_UpgradeReadyRack</li></with>
             <texPath>Phobos/Radio/Things/AirDefence/ReadyRackLongRange</texPath>
+            <turns>true</turns>
             <drawSize>(0.796875,2.8984375)</drawSize>
             <drawOffset>(-1.5,0,0)</drawOffset>
           </li>
@@ -878,12 +885,14 @@
           <li>
             <with><li>PhobosRadio_UpgradePhasedArray</li></with>
             <texPath>Phobos/Radio/Things/AirDefence/PhasedArrayLongRange</texPath>
+            <turns>true</turns>
             <drawSize>(2.3984375,2.3984375)</drawSize>
             <drawOffset>(0,0,0.4)</drawOffset>
           </li>
           <li>
             <with><li>PhobosRadio_UpgradeOpticalTracker</li></with>
             <texPath>Phobos/Radio/Things/AirDefence/OpticalTrackerStand</texPath>
+            <turns>true</turns>
             <drawSize>(0.75,0.75)</drawSize>
             <drawOffset>(1.4,0,-1.2)</drawOffset>
           </li>

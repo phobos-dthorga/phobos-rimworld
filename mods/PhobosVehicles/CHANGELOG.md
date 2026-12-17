@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.163.1] - 2026-12-17 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.753.1.
+
+### Fixed
+
+- **A turned mooring post shows its iron or steel bollard turned with it**: the bollards were drawn facing north whichever way the
+  post faced.
+
+### Save compatibility
+
+- Safe both ways. Buildings already built face north, as they always did, and stay as they are; an older version draws a turned one facing north.
+
 ## [0.163.0] - 2026-12-17 - Draft
 
 No setting is new or changed. The owner's word of 17 Dec 2026, batch 1 of the damage marks' Next list (docs/development/damage-marks.md),

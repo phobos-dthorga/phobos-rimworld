@@ -89,8 +89,10 @@ public class CompPhobosHatch : ThingComp, IPhobosUpgradePicture
         Vector3 centre = parent.DrawPos;
         centre.y += 0.03f;
         float out_ = Props.shutOffset + Props.slide * Openness;
-        DrawLeaf(centre + new Vector3(out_, 0f, 0f), 0f);
-        DrawLeaf(centre + new Vector3(-out_, 0f, 0f), 180f);
+        // The leaves slide across the picture's width, which turns with the building (Framework 0.753.1).
+        float facing = Phobos.Framework.Buildings.BuildingFacing.Angle(parent);
+        DrawLeaf(centre + Phobos.Framework.Buildings.BuildingFacing.Place(new Vector3(out_, 0f, 0f), facing), facing);
+        DrawLeaf(centre + Phobos.Framework.Buildings.BuildingFacing.Place(new Vector3(-out_, 0f, 0f), facing), facing + 180f);
     }
 
     void DrawLeaf(Vector3 at, float angle) =>

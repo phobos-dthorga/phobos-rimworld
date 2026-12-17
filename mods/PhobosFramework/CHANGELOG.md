@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.753.1] - 2026-12-17 - Draft
+
+No setting is new or changed. The owner asked on 17 Dec 2026 that everything of ours that should turn can; which buildings turn and why the rest wait is in docs/development/buildings-turn-2026-12-17.md, each choice the agent's for the owner to revise.
+
+### Fixed
+
+- **A turned machine draws its fans, gauges, glows and heaps in the right place**: they stayed where they sit facing north, on the hydrogen
+  cell and the air separator among others.
+- **More buildings can be turned**: the power line transformer, the four radioisotope generators and the fuel feeder; with Vehicle
+  Framework, the camp heater and lantern, the cargo net, the tuning rig and the drop zone marker. A launch silo's hatch opens across its
+  turned picture.
+
+### For modders
+
+- BuildingFacing.Angle and BuildingFacing.Place turn a piece drawn on a building with the building's picture. Every building a
+  player places is now held by the Def check to turning, or listed with why.
+
+### Save compatibility
+
+- Safe both ways. Buildings already built face north, as they always did, and stay as they are; an older version draws a turned one facing north.
+
 ## [0.753.0] - 2026-12-17 - Draft
 
 One new setting, **Two keys to launch a strike** (General page, Launches), on by default: the default is the agent's choice for the

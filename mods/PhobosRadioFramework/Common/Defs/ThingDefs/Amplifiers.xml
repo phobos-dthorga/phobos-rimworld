@@ -11,7 +11,7 @@
     <passability>PassThroughOnly</passability>
     <pathCost>40</pathCost>
     <fillPercent>0.4</fillPercent>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
     <size>(1,1)</size>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <designationCategory>PhobosRadio_Architect</designationCategory>

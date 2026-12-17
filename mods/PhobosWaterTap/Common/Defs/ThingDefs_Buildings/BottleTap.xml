@@ -31,7 +31,7 @@
       <drawRotated>false</drawRotated>
       <allowFlip>false</allowFlip>
     </graphicData>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
     <fillPercent>0.4</fillPercent>

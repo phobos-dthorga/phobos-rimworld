@@ -20,7 +20,7 @@ A shower uses a lot of water: about 1,100 litres a rinse, or about 23 litres whe
     </graphicData>
     <altitudeLayer>Building</altitudeLayer>
     <passability>Standable</passability>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
     <statBases>
       <MaxHitPoints>100</MaxHitPoints>
       <WorkToBuild>1500</WorkToBuild>

@@ -13,7 +13,7 @@
     <pathCost>50</pathCost>
     <castEdgeShadows>true</castEdgeShadows>
     <canOverlapZones>false</canOverlapZones>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
     <tickerType>Rare</tickerType>
     <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
     <designationCategory>PhobosDthorga</designationCategory>

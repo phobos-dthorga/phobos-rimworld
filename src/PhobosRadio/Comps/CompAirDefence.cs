@@ -1,3 +1,4 @@
+using Phobos.Framework.Buildings;
 using System;
 using System.Collections.Generic;
 using Phobos.Framework.Effects;
@@ -204,9 +205,10 @@ public class CompFireControlRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpg
         DrawTurned(cameraMat, Props.cameraOffset, Props.cameraDrawSize, cameraTurning.Follow(parent, aimAngle, AimDegreesPerTick));
     }
 
+    /// <summary>A piece at its place on the picture, turned with the building (Radio 0.507.1); its angle is its own aim, never the building's.</summary>
     private void DrawTurned(Material mat, Vector3 offset, Vector2 size, float angle)
     {
-        Vector3 pos = parent.DrawPos + offset;
+        Vector3 pos = parent.DrawPos + BuildingFacing.Place(parent, offset);
         pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor();
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.AngleAxis(angle, Vector3.up), new Vector3(size.x, 1f, size.y)), mat, 0);
     }
@@ -463,7 +465,9 @@ public class CompSamLauncher : ThingComp, IPhobosUpgradePicture
         if (Props.railsTexPath.NullOrEmpty()) return;
         railsMat ??= MaterialPool.MatFrom(Props.railsTexPath, ShaderDatabase.Cutout);
         Quaternion turn = Quaternion.AngleAxis(turning.Follow(parent, aimAngle, CompFireControlRadar.AimDegreesPerTick), Vector3.up);
-        Vector3 pos = parent.DrawPos + Props.railsOffset;
+        // Places on the picture turn with the building (Radio 0.507.1); the rails' aim is their own.
+        float facing = BuildingFacing.Angle(parent);
+        Vector3 pos = parent.DrawPos + BuildingFacing.Place(Props.railsOffset, facing);
         pos.y = AltitudeLayer.BuildingOnTop.AltitudeFor();
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, turn, new Vector3(Props.railsDrawSize.x, 1f, Props.railsDrawSize.y)), railsMat, 0);
         int held = Missiles;
@@ -474,9 +478,9 @@ public class CompSamLauncher : ThingComp, IPhobosUpgradePicture
         for (int i = 0; i < racked; i++)
         {
             // On the rack, which is in the map's own mesh just over the launcher, and under the rails.
-            Vector3 place = parent.DrawPos + Props.rackOffsets[i];
+            Vector3 place = parent.DrawPos + BuildingFacing.Place(Props.rackOffsets[i], facing);
             place.y = parent.DrawPos.y + 0.05f;
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(place, Quaternion.AngleAxis(Props.rackAngle, Vector3.up),
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(place, Quaternion.AngleAxis(Props.rackAngle + facing, Vector3.up),
                 new Vector3(Props.rackMissileDrawSize.x, 1f, Props.rackMissileDrawSize.y)), missileMat, 0);
         }
         var size = new Vector3(Props.missileDrawSize.x, 1f, Props.missileDrawSize.y);
