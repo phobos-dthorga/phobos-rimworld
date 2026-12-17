@@ -7,4 +7,6 @@
   <PhobosPlant_BeingEmptied>Being emptied out: haulers are carrying everything out, and nothing comes in.</PhobosPlant_BeingEmptied>
   <PhobosPlant_Emptied>{TANK} is empty, and can take any of its goods again.</PhobosPlant_Emptied>
   <PhobosPlant_PipeGoodOff>Takes no {GOOD} from its pipe: it is switched off in its window.</PhobosPlant_PipeGoodOff>
+  <!-- A tank that holds another liquid than its pipe carries stands apart from it (D'thorga Framework 0.750.0). -->
+  <PhobosPlant_PipeHoldsOther>Gives nothing to its {GOOD} pipe: it holds a different liquid, which must not go in as {GOOD}.</PhobosPlant_PipeHoldsOther>
 </LanguageData>

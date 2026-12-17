@@ -1611,6 +1611,11 @@
       "holes shown": [{"key": "framework.damage-mark", "variant": "shown", "detail": "PhobosChemistry_*"}],
       "gone when repaired": [{"key": "framework.damage-mark", "variant": "hidden", "detail": "PhobosChemistry_*"}]
     }},
+    "2660": {"parts": {
+      "kerosene fed": [{"key": "framework.pipe-fed", "variant": "PhobosLiquid_RocketKerosene", "detail": "PhobosRadio_LaunchSilo"}],
+      "oxygen fed": [{"key": "framework.pipe-fed", "variant": "PhobosLiquid_LiquidOxygen", "detail": "PhobosRadio_LaunchSilo"}]
+    }},
+    "2661": [{"key": "framework.pipe-holder-apart", "variant": "PhobosLiquid_RocketKerosene"}],
     "2649": {"parts": {
       "chemfuel in": [{"key": "framework.plant-link-evened", "variant": "in PhobosChemistry_FuelTank"}],
       "chemfuel out": [{"key": "framework.plant-link-evened", "variant": "out PhobosChemistry_FuelTank"}]

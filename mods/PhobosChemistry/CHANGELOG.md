@@ -4,6 +4,21 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-17 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.750.0, whose tanks feed what they are piped to. Where the silo's two
+inlets sit is the agent's choice.
+
+### Added
+
+- **The launch silo takes its rocket kerosene and liquid oxygen by pipe**: run a liquid pipe from a fuel tank to the middle of its
+  west side, and from a cold sphere to the middle of its east side, and the silo is filled again after every launch, with no
+  flasks to carry. Flasks still come by hand as before.
+
+### Save compatibility
+
+- Safe both ways: nothing new is saved. A silo already built shows its inlets at once.
+
 ## [0.16.0] - 2026-12-17 - Draft
 
 No setting of this mod is new. Needs D'thorga Framework 0.749.0, whose damage marks these are. The pictures are made from the bulk

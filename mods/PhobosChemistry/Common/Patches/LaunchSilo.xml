@@ -20,4 +20,15 @@
       </value>
     </match>
   </Operation>
+  <!-- Chemistry 0.17.0 (docs/development/tank-farm.md, TF7): its tanks take rocket kerosene and liquid oxygen by liquid pipe, so it shows its two inlets while
+       it is placed, and refuses a place where one would meet a pipe of another liquid, as the tanks do. The silo writes no place workers of its own, and the game
+       patches before it inherits, so the whole node is added to the Def; inheritance then joins it to the parent's list. Without the Radio there is no silo, and
+       nothing is added. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>/Defs/ThingDef[defName="PhobosRadio_LaunchSilo"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="PhobosRadio_LaunchSilo"]</xpath>
+      <value><placeWorkers><li>Phobos.Framework.Plants.PlaceWorker_PhobosPlantPorts</li></placeWorkers></value>
+    </match>
+  </Operation>
 </Patch>

@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.750.0] - 2026-12-17 - Draft
+
+No setting is new or changed. With D'thorga Chemistry 0.17.0 (the tank farm's TF7: the tanks feed the launch silo by pipe). Which
+tank gives first, and that Keep at least bounds a pipe too, are the agent's choices for the owner to revise.
+
+### Added
+
+- **A tank on a liquid pipe fills the machine at its other end**: a fuel tank or a cold sphere tops up the launch silo's own
+  tanks to full after each launch, however little it holds itself, and never goes below its own Keep at least. Several tanks on one
+  pipe give at once, each by what it can spare.
+- **A tank holding another liquid stands apart from the pipe**: a tank of chemfuel gives none of its kerosene to a pipe that wants
+  rocket kerosene, and its line says so, while the tanks of rocket kerosene on the same pipe go on giving.
+- For modders: PipeRunRule.Share takes floors and holdersFill; a liquid holder gives only the run's good (PipeRunRule.Spare,
+  CompPhobosPlant.PipeFloor and HoldsOtherThan). Gas pipes level holders with takers as before.
+
+### Save compatibility
+
+- Safe both ways: nothing new is saved.
+
 ## [0.749.0] - 2026-12-17 - Draft
 
 No setting is new or changed. The owner asked on 17 Dec 2026 to unify the damage marks of vehicles and buildings, as their card of 11 Dec 2026

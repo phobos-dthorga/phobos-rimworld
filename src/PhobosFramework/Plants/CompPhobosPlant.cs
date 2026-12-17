@@ -298,6 +298,25 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         return at < 0 || Uses(hatch, hatch.goods[at]);
     }
 
+    /// <summary>
+    /// The moles a store keeps back from the machines its pipes feed (Framework 0.750.0; docs/development/tank-farm.md, TF7): its hatch's <b>Keep at least</b>
+    /// while it keeps by levels, as haulers never take it below that either; 0 for a store with no hatch both ways, or one left alone. Moles stand for
+    /// kilograms here: a store holds one good, so a share of its room is the same share of its weight.
+    /// </summary>
+    public double PipeFloor(string vessel)
+    {
+        if (Run is not { } plant || Hatches.FirstOrDefault(each => each.both && each.vessel == vessel) is not { } hatch || !Keeps(hatch)) return 0;
+        double room = plant.VesselOf(vessel).Room;
+        return double.IsInfinity(room) ? 0 : LevelsOf(hatch).keepAtLeast * room;
+    }
+
+    /// <summary>
+    /// Whether a store holds something other than a good (Framework 0.750.0, TF7): a fuel tank of chemfuel holds more than rocket kerosene, so it gives
+    /// none of its kerosene cut to a pipe that wants rocket kerosene. An empty store holds nothing else.
+    /// </summary>
+    public bool HoldsOtherThan(PhobosPipedDef good, string vessel) =>
+        Run is { } plant && PipeNetRule.HoldsAnything(plant.VesselOf(vessel)) && !good.Covers(plant.VesselOf(vessel));
+
     /// <summary>What a store takes from its pipes has changed: its pipes are joined again.</summary>
     void PipesChanged()
     {
@@ -625,6 +644,18 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         return null;
     }
 
+    /// <summary>A liquid on a pipe at one of the store's ports that it stands apart from, as it holds something else (Framework 0.750.0, TF7); or null.</summary>
+    PhobosPipedDef? ApartOnPipe(PlantHatch hatch)
+    {
+        if (!parent.Spawned) return null;
+        foreach (PlantPort port in Ports)
+        {
+            if (port.vessel != hatch.vessel || port.Good != null || port.Kind != PipeKind.Liquid) continue;
+            if (MapComponent_PhobosPipes.For(parent.Map, port.Kind).GoodOnPipeAt(this, port) is { } good && HoldsOtherThan(good, port.vessel)) return good;
+        }
+        return null;
+    }
+
     /// <summary>Each reading that is not as it should be, and whether somebody must light it.</summary>
     public override string CompInspectStringExtra()
     {
@@ -643,6 +674,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
             text.AppendLine(TankText(tank));
             if (Emptying(tank)) text.AppendLine("PhobosPlant_BeingEmptied".Translate().Resolve());
             else if (RefusedOnPipe(tank) is { } refused) text.AppendLine("PhobosPlant_PipeGoodOff".Translate(refused.label.Named("GOOD")).Resolve());
+            else if (ApartOnPipe(tank) is { } apart) text.AppendLine("PhobosPlant_PipeHoldsOther".Translate(apart.label.Named("GOOD")).Resolve());
         }
         if (Mending.InspectLine() is { } mending) text.AppendLine(mending);
         if (Tending.InspectLine() is { } tending) text.AppendLine(tending);

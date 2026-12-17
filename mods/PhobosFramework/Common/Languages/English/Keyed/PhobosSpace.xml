@@ -5,7 +5,7 @@
   <PhobosSpace_NoMap>It is not standing anywhere.</PhobosSpace_NoMap>
   <PhobosSpace_NotOnGround>It must launch from the ground.</PhobosSpace_NotOnGround>
   <PhobosSpace_NotLoaded>Nothing is loaded. Colonists load it when there is something to launch in stock.</PhobosSpace_NotLoaded>
-  <PhobosSpace_NotFuelled>Short of {PROPELLANT}: {HELD} kg of the {NEED} kg a launch takes. Colonists bring it when there is some in stock.</PhobosSpace_NotFuelled>
+  <PhobosSpace_NotFuelled>Short of {PROPELLANT}: {HELD} kg of the {NEED} kg a launch takes. Colonists bring it when there is some in stock, or a tank piped to it sends it.</PhobosSpace_NotFuelled>
   <PhobosSpace_Propellant>Propellant:</PhobosSpace_Propellant>
   <PhobosSpace_PropellantHeld>{PROPELLANT} {HELD} of {NEED} kg</PhobosSpace_PropellantHeld>
   <PhobosSpace_NoPower>It has no power.</PhobosSpace_NoPower>

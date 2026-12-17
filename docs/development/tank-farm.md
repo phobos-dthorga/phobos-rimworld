@@ -10,6 +10,8 @@ the liquid pipe, from the kerosene still, the crude column and the air plant int
 pipeline, sharing with Rimefeller's own tanks the way each tank's window says ([below](#tf6-as-built)). The owner answered the
 asphalt tank's heater card (`tf-asphalt-heater`) with **"A setting"**, built in Framework 0.748.0 and Chemistry 0.15.0
 ([below](#the-heater-setting-as-built)).
+**TF7 is built** (Framework 0.750.0, Chemistry 0.17.0): the fuel tank and the cold sphere feed the launch silo by liquid pipe
+([below](#tf7-as-built)); which tank gives first is card `tf-feed-order`.
 **Each tank's good by its switches, pipes too, and Empty out are built** (Framework 0.746.0), the owner's asks of 17 Dec 2026
 ([below](#what-a-tank-takes-and-emptying-it)).
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)).
@@ -135,6 +137,7 @@ asphalt tank's heater is the only steady sum; leaks are worked out only while a 
 | TF4 | **Leaks, fire and bursting** for the fuel tank and the cold sphere. **Built** 17 Dec 2026 | TF2 |
 | TF5 | **The heated asphalt tank and the bulk silo**, the silo feeding the lime kiln by hauler. **Built** 17 Dec 2026 | TF1 |
 | TF6 | **Rimefeller's chemfuel network** joined to the fuel tank. **Built** 17 Dec 2026 | TF2 |
+| TF7 | **The launch silo fed by pipe** from the fuel tank and the cold sphere. **Built** 17 Dec 2026 | TF3 |
 
 ## TF2 as built
 
@@ -371,6 +374,43 @@ The owner's card `tf-asphalt-heater` of 17 Dec 2026 [O]: **"A setting"**, 2 kW b
   it **stops** nothing; it **changes** how much power a warming tank asks of the grid (up to 10 kW for a while); it is **noticed by**
   the power grid and the tank's inspect text.
 - **Test row** 2657 in `docs/development/in-game-test-pass.md`.
+
+## TF7 as built
+
+The ask [O, 17 Dec 2026]: the fuel tank and the cold sphere feed the launch silo's propellant tanks by liquid pipe, so a launch draws
+rocket kerosene and liquid oxygen from the farm, not hauled flasks; a tank must give to a taker on its run, and kerosene never feeds
+as chemfuel. Every choice below is the agent's [A] unless marked.
+
+- **Why a new step** [code, `PipeRunRule`]: a run already levelled its holders with its takers, "as full as each other". That suits a
+  gas holder and a converter's intake, but a fuel tank a tenth full would have left the silo's 44 kg tank a tenth full, never enough
+  for a launch. So on the **liquid pipe only**, the third step is now a **feed** (`PipeRunRule.Share` with `holdersFill`): the holders
+  fill every taker to full. Gas pipes are as before, so the ammonia converter and the urea works draw exactly as they did.
+- **Keep at least bounds the pipe** [A] (`PipeRunRule.Spare`, `CompPhobosPlant.PipeFloor`): a tank never gives a taker what would take it
+  below its own **Keep at least**, as haulers never do; with **Keep by levels** off it keeps nothing back. A share of its room in moles
+  stands for the same share of its weight, as a tank holds one good. The level's tip now says so.
+- **Which tank gives first** [A, card `tf-feed-order`]: none; every tank on the run gives at once, each in proportion to what it can
+  spare above its level. No tank is drawn dry while another stands full, and no rule about nearness or order needs a pipe's length.
+- **The silo's inlets** [A]: `PhobosPlant_SiloTanks` gains two `Takes` ports, rocket kerosene at the middle of the west side and liquid
+  oxygen at the middle of the east, where the Radio's picture has a seam; no flange is painted, so the pipe comes straight in. The
+  patch gives the silo `PlaceWorker_PhobosPlantPorts`, so it shows its inlets while placed and refuses a spot where one would meet a
+  pipe of the other liquid. Flasks still come to its hatches by hand: the two ways are not exclusive.
+- **Kerosene never feeds as chemfuel** [code]: the silo's inlet names rocket kerosene, so its run is rocket kerosene. A liquid holder
+  now gives only the run's good (its `only` is the run's substances), and a holder whose store holds anything else (a fuel tank of
+  chemfuel, `CompPhobosPlant.HoldsOtherThan`) **stands apart from the run**, as a tank with a good switched off does since 0.746.0.
+  Before, such a tank made the run a clash, and the tanks of rocket kerosene on it stopped too; now they go on giving, and the
+  chemfuel tank's line says "Gives nothing to its pipe of rocket kerosene: what it holds is not rocket kerosene". The pipe still
+  refuses to be laid from a chemfuel tank to the silo; the case arises when a tank on the pipe is filled with chemfuel by hand, its
+  rocket kerosene switched off for a while.
+- **Cost** [code]: nothing new is worked out except at the pipes' look every 250 ticks, one sum per run; a floor is one lookup.
+- **Risk**: none new. Fuel moves only between the player's own tanks and the silo; nothing is lost or made. No setting.
+- **The four questions**: it **lets** a colony launch again and again from the farm with no flasks carried, and keep a reserve in each
+  tank by its level; it **stops** a tank of chemfuel ever fuelling a launch, and a tank being drawn below its level by the silo; it
+  **changes** where the silo and the farm are built (within a pipe's run of each other) and makes **Keep at least** a launch reserve;
+  it is **noticed by** the silo's inspect text and its launches, the tanks' gauges and lines, and the pipes.
+- **Not done**: the pipe has no rate, as before, so the silo fills at the next look; the tanks feed only the silo, as no other machine
+  takes a liquid yet (a generator hall fed by pipe would need its own `Takes` port); **Fill to** does not bound what a pipe brings into a
+  tank, as before; the silo's inlets are not painted on its picture (a Radio picture, not this mod's).
+- **Test rows** 2660 and 2661 in `docs/development/in-game-test-pass.md`.
 
 ## A next game
 

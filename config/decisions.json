@@ -35,6 +35,11 @@
      "context": "Built: the launch bay, the missile in flight and the missile defence's rules are in D'thorga Framework's core; the strike and interceptor silos, their missiles and research are in D'thorga Signals and Society, beside the anti-satellite launcher and the SAMs, since the defence fires only at what its radar holds.",
      "options": [{"id": "signals", "label": "D'thorga Signals and Society", "detail": "As built: beside the radar and air defence"}, {"id": "submarines", "label": "D'thorga Submarines", "detail": "With her tubes; an inland player would need the submarine mod"}, {"id": "framework", "label": "D'thorga Framework", "detail": "Usable with no radar, but the defence would never fire"}],
      "lean": "signals", "why": "Inland players get both without the submarine mod, and the defence needs the radar picture, which is Signals and Society's.",
-     "from": "docs/development/strategic-submarine-tubes.md", "asked": "2026-12-17"}
+     "from": "docs/development/strategic-submarine-tubes.md", "asked": "2026-12-17"},
+    {"id": "tf-feed-order", "question": "When several tanks are piped to the launch silo, which gives first, and should Keep at least hold the pipe back?",
+     "context": "Built (Framework 0.750.0, Chemistry 0.17.0): a fuel tank or cold sphere on the silo's pipe fills the silo's own tank to full after each launch (44 kg of kerosene, 106 kg of oxygen), however little it holds itself. Every tank on the pipe gives at once, each in proportion to what it can spare above its Keep at least; with Keep by levels off it keeps nothing back.",
+     "options": [{"id": "together", "label": "All at once, by what each can spare", "detail": "As built: no tank is drawn dry while another stands full; Keep at least is each tank's launch reserve"}, {"id": "fullest", "label": "The fullest tank first", "detail": "Draws down one tank at a time, so the others stay full for another use"}, {"id": "no-floor", "label": "All at once, ignoring Keep at least", "detail": "Keep at least would hold back haulers only; the pipe could draw a tank dry"}],
+     "lean": "together", "why": "Needs no idea of which tank is nearer or longer piped, treats every tank alike, and makes Keep at least mean the same by hand and by pipe, which the level's tip now says.",
+     "from": "docs/development/tank-farm.md", "asked": "2026-12-17"}
   ]
 }

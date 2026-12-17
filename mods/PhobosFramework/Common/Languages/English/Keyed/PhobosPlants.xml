@@ -45,7 +45,7 @@
   <PhobosPlant_FillTo>Fill to</PhobosPlant_FillTo>
   <PhobosPlant_FillToTip>Haulers bring goods in until the tank is this full.</PhobosPlant_FillToTip>
   <PhobosPlant_KeepAtLeast>Keep at least</PhobosPlant_KeepAtLeast>
-  <PhobosPlant_KeepAtLeastTip>Haulers never take the tank below this. An order by hand still can.</PhobosPlant_KeepAtLeastTip>
+  <PhobosPlant_KeepAtLeastTip>Haulers never take the tank below this, nor do the pipes that feed other machines from it. An order by hand still can.</PhobosPlant_KeepAtLeastTip>
   <!-- A tank joined both ways to a pipeline's own tanks (Framework 0.745.0, TF6): how it shares with them. -->
   <PhobosPlant_Pipeline>Pipeline</PhobosPlant_Pipeline>
   <PhobosPlant_PipelineTip>How this tank shares with the pipeline's own tanks, always within the levels above.</PhobosPlant_PipelineTip>

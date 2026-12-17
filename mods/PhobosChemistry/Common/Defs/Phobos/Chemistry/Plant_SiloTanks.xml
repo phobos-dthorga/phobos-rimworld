@@ -25,5 +25,12 @@
       <li><vessel>kerosene</vessel><substance>PhobosMatter_Kerosene</substance><goods><li><thing>PhobosRocketKerosene</thing><kilograms>1</kilograms></li></goods></li>
       <li><vessel>oxygen</vessel><substance>PhobosMatter_LiquidOxygen</substance><goods><li><thing>PhobosLiquidOxygen</thing><kilograms>1</kilograms></li></goods></li>
     </hatches>
+    <!-- The liquid pipe (Chemistry 0.17.0; docs/development/tank-farm.md, TF7): an inlet for each tank, kerosene at the middle of the west side and oxygen at the
+         middle of the east, where the silo's picture has a seam; the pipe comes straight in, as no flange is painted (agent's choice). A tank of the farm on
+         either run fills it to full after each launch, keeping its own Keep at least; flasks still come by hand as before. -->
+    <ports>
+      <li><vessel>kerosene</vessel><liquid>PhobosLiquid_RocketKerosene</liquid><role>Takes</role><cell>(-1,0)</cell><side>West</side></li>
+      <li><vessel>oxygen</vessel><liquid>PhobosLiquid_LiquidOxygen</liquid><role>Takes</role><cell>(1,0)</cell><side>East</side></li>
+    </ports>
   </Phobos.Framework.Plants.PhobosPlantDef>
 </Defs>

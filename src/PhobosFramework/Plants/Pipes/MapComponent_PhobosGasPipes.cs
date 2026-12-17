@@ -21,6 +21,7 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     readonly List<PipePort> places = new();
     readonly List<(ProcessVessel store, PortRole role)> sharing = new();
     readonly List<IReadOnlyCollection<string>?> sharingOnly = new();
+    readonly List<double> sharingFloors = new();
     readonly Dictionary<PipeCell, PipeRun> runOf = new();
     /// <summary>Holder ports standing apart from the run they meet, as they will not take its good now. Derived, never saved.</summary>
     readonly HashSet<int> refused = new();
@@ -40,6 +41,11 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     /// liquid alone; a gas goes with all that is mixed in it, so argon arrives with the nitrogen, as it always has.
     /// </summary>
     protected abstract bool PortsGiveOnlyTheirOwn { get; }
+    /// <summary>
+    /// Whether the holders on a run fill its takers to full, each keeping its floor (Framework 0.750.0; docs/development/tank-farm.md, TF7): a fuel tank fills
+    /// the launch silo's kerosene tank. Gas holders are levelled with their takers instead, as they always have been.
+    /// </summary>
+    protected abstract bool HoldersFillTakers { get; }
 
     /// <summary>The pipes of a kind on a map.</summary>
     public static MapComponent_PhobosPipes For(Map map, PipeKind kind) =>
@@ -193,10 +199,18 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
             if (Good(NamedBy(run)) is not { } good) continue;
             foreach (int i in run.Ports)
             {
-                if (!IsHolder(i) || ports[i].machine.PipeTakes(good, ports[i].port.vessel)) continue;
-                refused.Add(i);
+                if (!IsHolder(i)) continue;
+                CompPhobosPlant machine = ports[i].machine;
+                if (machine.PipeTakes(good, ports[i].port.vessel))
+                {
+                    // A liquid goes only as itself (Framework 0.750.0, TF7): a tank of chemfuel stands apart from a pipe of rocket kerosene, so its kerosene cut never
+                    // feeds a launch, and the run is not made a clash for the tanks of kerosene on it.
+                    if (!PortsGiveOnlyTheirOwn || !machine.HoldsOtherThan(good, ports[i].port.vessel)) continue;
+                    if (Seen.Wants("framework.pipe-holder-apart", machine.parent, good.defName)) Seen.Note("framework.pipe-holder-apart", machine.parent, null, good.defName);
+                }
                 // Seen in play (Framework 0.746.0): a tank kept a good off by its switch or while being emptied, once for each good.
-                if (Seen.Wants("framework.pipe-refused", ports[i].machine.parent, good.defName)) Seen.Note("framework.pipe-refused", ports[i].machine.parent, null, good.defName);
+                else if (Seen.Wants("framework.pipe-refused", machine.parent, good.defName)) Seen.Note("framework.pipe-refused", machine.parent, null, good.defName);
+                refused.Add(i);
                 settled.Add(i);
                 places[i] = places[i] with { Gas = "" };
             }
@@ -331,6 +345,10 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
             if (run.Ports.Count < 2 || run.Clash != "") continue;
             sharing.Clear();
             sharingOnly.Clear();
+            sharingFloors.Clear();
+            IReadOnlyCollection<string>? runGood = Good(run.Gas)?.substances;
+            CompPhobosPlant? fed = null;
+            double fedBefore = 0;
             foreach (int i in run.Ports)
             {
                 if (ports[i].machine.Run is not { } plant) continue;
@@ -339,11 +357,24 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
                 // A holder joined to one run at two of its sides is still one holder.
                 if (sharing.Contains(end)) continue;
                 sharing.Add(end);
-                sharingOnly.Add(PortsGiveOnlyTheirOwn && port.role == PortRole.Gives ? port.Good?.substances : null);
+                // A liquid giver sends its own good, and a liquid holder only the run's (TF7): a tank of rocket kerosene with dregs of another cut keeps them.
+                sharingOnly.Add(!PortsGiveOnlyTheirOwn ? null : port.role == PortRole.Gives ? port.Good?.substances : port.role == PortRole.Holds ? runGood : null);
+                sharingFloors.Add(HoldersFillTakers && port.role == PortRole.Holds ? ports[i].machine.PipeFloor(port.vessel) : 0);
+                if (HoldersFillTakers && port.role == PortRole.Takes)
+                {
+                    fed ??= ports[i].machine;
+                    fedBefore += end.store.AllMoles();
+                }
             }
-            if (PipeRunRule.Share(sharing, sharingOnly) <= 0) continue;
+            if (PipeRunRule.Share(sharing, sharingOnly, sharingFloors, HoldersFillTakers) <= 0) continue;
             foreach (int i in run.Ports) ports[i].machine.Run?.Touch();
             NoteShared(run);
+            // Seen in play (Framework 0.750.0, TF7): a tank fed a machine by pipe, such as the launch silo's propellant tanks.
+            if (fed != null && Seen.Wants("framework.pipe-fed", fed.parent, run.Gas))
+            {
+                double now = sharing.Where(end => end.role == PortRole.Takes).Sum(end => end.store.AllMoles());
+                if (now > fedBefore + PipeNetRule.Dregs) Seen.Note("framework.pipe-fed", fed.parent, fed.parent.def.defName, run.Gas);
+            }
         }
         // A holder that was empty is now for the good that came, or the other way round.
         foreach (CompPhobosPlant machine in machines)
@@ -395,6 +426,7 @@ public sealed class MapComponent_PhobosGasPipes : MapComponent_PhobosPipes
     public override PipeKind Kind => PipeKind.Gas;
     protected override PhobosPipedDef? Good(string name) => name == "" ? null : DefDatabase<PhobosGasDef>.GetNamedSilentFail(name);
     protected override bool PortsGiveOnlyTheirOwn => false;
+    protected override bool HoldersFillTakers => false;
 
     protected override void NoteShared(PipeRun run)
     {
@@ -410,6 +442,7 @@ public sealed class MapComponent_PhobosLiquidPipes : MapComponent_PhobosPipes
     public override PipeKind Kind => PipeKind.Liquid;
     protected override PhobosPipedDef? Good(string name) => name == "" ? null : DefDatabase<PhobosLiquidDef>.GetNamedSilentFail(name);
     protected override bool PortsGiveOnlyTheirOwn => true;
+    protected override bool HoldersFillTakers => true;
 
     protected override void NoteShared(PipeRun run)
     {
