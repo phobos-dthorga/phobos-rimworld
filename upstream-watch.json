@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16T07:41:48Z",
+ "checked": "2026-12-17T20:33:02Z",
  "clonesRead": 24,
  "days": 30,
  "findings": [
@@ -12,36 +12,6 @@
    "ours": "src/PhobosFramework.Vehicles/Service/AirborneEvasion.cs:158",
    "repository": "https://github.com/CombatExtended-Continued/CombatExtended",
    "subject": "add core changes from vge patch"
-  },
-  {
-   "commit": "f44e40b",
-   "date": "2026-11-17",
-   "link": "https://github.com/CH4ACKO3/SearchAndRescue/commit/f44e40b",
-   "member": "SearchAndRescueCoordinator.EdgeWeight",
-   "mod": "Search and Rescue",
-   "ours": "src/PhobosMedical/Triage/Patches/NearestHelpsPatches.cs:84",
-   "repository": "https://github.com/CH4ACKO3/SearchAndRescue",
-   "subject": "Support cross-floor rescue with Strata and As Above, So Below II"
-  },
-  {
-   "commit": "f44e40b",
-   "date": "2026-11-17",
-   "link": "https://github.com/CH4ACKO3/SearchAndRescue/commit/f44e40b",
-   "member": "SearchAndRescueCoordinator.IsFieldResponder",
-   "mod": "Search and Rescue",
-   "ours": "src/PhobosMedical/Triage/Patches/NearestHelpsPatches.cs:85",
-   "repository": "https://github.com/CH4ACKO3/SearchAndRescue",
-   "subject": "Support cross-floor rescue with Strata and As Above, So Below II"
-  },
-  {
-   "commit": "f44e40b",
-   "date": "2026-11-17",
-   "link": "https://github.com/CH4ACKO3/SearchAndRescue/commit/f44e40b",
-   "member": "CompatibilityRegistry.Initialize",
-   "mod": "Search and Rescue",
-   "ours": "src/PhobosFramework/Health/SearchAndRescueRoles.cs:86",
-   "repository": "https://github.com/CH4ACKO3/SearchAndRescue",
-   "subject": "Support cross-floor rescue with Strata and As Above, So Below II"
   },
   {
    "commit": "85d3f525",
