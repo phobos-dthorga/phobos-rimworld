@@ -1,7 +1,7 @@
 # The road paver and roller: vehicles that lay asphalt roads on the world map (17 Dec 2026)
 
 **Status (17 Dec 2026):** designed, and **the owner answered its seven cards the same day** ([below](#the-owners-answers)): a paver and a
-roller, two vehicles. One new question waits as card `rp-roller`. Not built, and no art asked for. The owner's answer to the tank farm's card `tf9-asphalt-user` left paving to this record, with the generator hall and a
+roller, two vehicles. The roller's card `rp-roller` is answered too: the paver's work counts in full only with the roller. Not built, and no art asked for. The owner's answer to the tank farm's card `tf9-asphalt-user` left paving to this record, with the generator hall and a
 lime kiln burner as the other uses of piped asphalt ([TF9 options](tank-farm.md#tf9-options)).
 
 **Where it came from** [O, 17 Dec 2026]: "a vehicle that did everything necessary to lay asphalt road in as few passes as possible,
@@ -61,7 +61,7 @@ flowchart LR
 | **Paver: heated hopper** | Holds hot asphalt, 1,000 kg [A]: about four road tiles. Filled at home from the heated asphalt tank by heated pipe, as the launch silo is fed by the liquid pipe (TF7) [code: a machine may take a heated line's good]. **Left cold, it sets, and is warmed again as the line is** [O, card `rp-hopper-sets`] |
 | **Paver: mixer** (a pugmill) | Takes the road's stone blocks from the caravan, as Rails and Roads already does [code] |
 | **Paver: tamping screed** | Lays and gives the first pressing; with its driver the paver adds the work of three colonists [O, card `rp-work`] |
-| **Roller** | Finishes the road behind the paver; what it adds is card `rp-roller` |
+| **Roller** | Finishes the road behind the paver. **The paver's work counts in full only with the roller** [O, card `rp-roller`]: without it the paver adds half its work, as an unrolled road is not finished. It needs a driver of its own, any colonist |
 | **Paver: engine** | Drives it, and keeps the hopper hot while it runs, its spare heat first, as the heated line takes the crude column's (TF8) [A] |
 
 ## How it meets Rails and Roads [code, read in its 1.6 folder]
@@ -85,7 +85,9 @@ flowchart LR
 - **Asphalt a tile**: 240 kg, the mass of the 300 chemfuel it replaces (0.8 kg a unit [code]). One crude column at full firing (139 kg a
   day) supplies a tile about every two days; at triple (418 kg) about one and a half a day.
 - **Work** [O, card `rp-work`; the figure A]: the paver adds the work of three colonists at construction speed 1.0, while a crew member
-  with the road's minimum construction skill drives it. The roller's share is card `rp-roller`.
+  with the road's minimum construction skill drives it. **Without the roller the paver adds half that, one and a half colonists** [O, card
+  `rp-roller`; the half is A]; the roller adds nothing of its own, but needs any colonist to drive it. A crew that loses its roller slows
+  rather than stops.
 - **Heat**: the hopper holds 150 °C and runs from 100 °C, as the asphalt tank does [code]; lagged, it sets in about a day without heat,
   so a night's rest does not set it, as Rails and Roads stops crews at night [code].
 
@@ -134,7 +136,8 @@ has the owner's go.
 
 ## The owner's answers
 
-The owner answered all seven cards on 17 Dec 2026 [O]; each took the agent's lean but the first.
+The owner answered all seven cards on 17 Dec 2026 [O]; each took the agent's lean but the first. The eighth, `rp-roller`, asked after
+the first answers, was answered the same day with the agent's lean [O].
 
 | Card | Asked | The owner's answer |
 | --- | --- | --- |
@@ -145,13 +148,14 @@ The owner answered all seven cards on 17 Dec 2026 [O]; each took the agent's lea
 | `rp-supply` | How a paver far from home gets more asphalt | **Melt blocks the caravan carries; a heated tanker later** |
 | `rp-without-asphalt` | What it does in a game without our asphalt | **It pays the road's chemfuel, and adds its work** |
 | `rp-home-map` | Whether it also lays asphalt floors on a map | **Later, after the world map** |
+| `rp-roller` | What the roller adds to a road crew with the paver | **The paver's work counts in full only with the roller** |
 
-**Still open**: card `rp-roller`, what the roller adds to a road crew. The answers above are carried into this record; the cards are gone
-from `config/decisions.json`.
+**No card is open.** The answers above are carried into this record; the cards are gone from `config/decisions.json`. The build, and
+any art, waits for the owner's go.
 
 ## Who chose what
 
-- **The owner** [O]: a vehicle; every step of laying asphalt in as few passes as possible; its value on the world map; and the seven
+- **The owner** [O]: a vehicle; every step of laying asphalt in as few passes as possible; its value on the world map; and the eight
   answers above, a paver and a roller among them.
 - **The agent** [A]: everything else here, for the owner to revise: Rails and Roads as the road builder, the parts, the figures, the
   tree and the leans.
