@@ -44,9 +44,12 @@ public class CompProperties_PhobosLaunchBay : CompProperties
 /// default load (an idempotent conversion: it reads the old "fuel" key only while loading).</para>
 /// <para>Cost: a strike bay, nothing between orders. An interceptor bay, a rare tick that asks one short list while nothing hostile flies.</para>
 /// </summary>
-public class CompPhobosLaunchBay : ThingComp, IThingHolder
+public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel
 {
     ThingOwner<Thing> held;
+    /// <summary>A strike ordered and waiting for its two keys (TB16), and who has turned one.</summary>
+    PlanetTile awaiting = PlanetTile.Invalid;
+    List<Pawn> keys = new();
     ThingDef? chosen;
     bool keepLoaded = true;
     float oldFuel;
@@ -138,7 +141,17 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (parent.Faction != Faction.OfPlayer) yield break;
-        if (Props.loads == LaunchLoadKind.Strike && Figures is { } figures)
+        if (AwaitingKeys)
+        {
+            yield return new Command_Action
+            {
+                defaultLabel = "PhobosTwoKeys_CancelLabel".Translate(),
+                defaultDesc = "PhobosTwoKeys_CancelDesc".Translate(),
+                icon = TexCommand.ClearPrioritizedWork,
+                action = CancelKeys,
+            };
+        }
+        else if (Props.loads == LaunchLoadKind.Strike && Figures is { } figures)
         {
             var fire = new Command_Action
             {
@@ -188,7 +201,58 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder
         Find.WindowStack.Add(new FloatMenu(options));
     }
 
-    void Pick() => MissileOrders.Pick(() => parent.Map?.Tile ?? PlanetTile.Invalid, () => Figures, Strike);
+    void Pick() => MissileOrders.Pick(() => parent.Map?.Tile ?? PlanetTile.Invalid, () => Figures, Order);
+
+    /// <summary>Whether a strike waits for its keys now.</summary>
+    public bool AwaitingKeys => awaiting.Valid;
+
+    /// <summary>The player's order: at once, or, with two keys on, once two have turned theirs (TB16).</summary>
+    public void Order(PlanetTile tile)
+    {
+        if (!TwoKeys.On)
+        {
+            Strike(tile);
+            return;
+        }
+        (List<Pawn> two, string? refused) = TwoKeys.Choose(parent);
+        if (refused != null)
+        {
+            Messages.Message(refused, parent, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        awaiting = tile;
+        keys.Clear();
+        TwoKeys.Call(parent, two);
+    }
+
+    public void TurnKey(Pawn pawn)
+    {
+        if (!AwaitingKeys || keys.Contains(pawn)) return;
+        keys.Add(pawn);
+        keys.RemoveAll(static one => one == null || !TwoKeys.Able(one));
+        if (keys.Count < TwoKeys.Needed)
+        {
+            Messages.Message("PhobosTwoKeys_OneTurned".Translate(pawn.LabelShort.Named("PAWN")), parent, MessageTypeDefOf.SilentInput, historical: false);
+            return;
+        }
+        PlanetTile tile = awaiting;
+        awaiting = PlanetTile.Invalid;
+        if (Seen.Wants("framework.two-keys", parent)) Seen.Note("framework.two-keys", parent, keys[0].LabelShort + ", " + keys[1].LabelShort);
+        keys.Clear();
+        if ((Refusal() ?? TargetRefusal(tile)) is { } why)
+        {
+            Messages.Message(why, parent, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
+        Strike(tile);
+    }
+
+    void CancelKeys()
+    {
+        awaiting = PlanetTile.Invalid;
+        keys.Clear();
+        Messages.Message("PhobosTwoKeys_Cancelled".Translate(), parent, MessageTypeDefOf.TaskCompletion, historical: false);
+    }
 
     /// <summary>Fires the strike load at a tile: spends it, plays the launch, and hands the missile to the world.</summary>
     public void Strike(PlanetTile tile)
@@ -223,6 +287,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder
     public override string? CompInspectStringExtra()
     {
         if (Figures is not { } figures) return null;
+        if (AwaitingKeys) return "PhobosTwoKeys_Waiting".Translate(keys.Count.Named("TURNED"), TwoKeys.Needed.Named("NEEDED")).Resolve();
         if (!Loaded)
             return keepLoaded ? "PhobosLaunchBay_WaitingFor".Translate((Chosen?.label ?? "").Named("LOAD")).Resolve() : "PhobosLaunchBay_NotLoaded".Translate().Resolve();
         if (Refusal() is { } why) return why;
@@ -237,10 +302,14 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder
         Scribe_Deep.Look(ref held, "PhobosLaunchBayHeld", this);
         Scribe_Defs.Look(ref chosen, "PhobosLaunchBayChosen");
         Scribe_Values.Look(ref keepLoaded, "PhobosLaunchBayKeepLoaded", true);
+        Scribe_Values.Look(ref awaiting, "PhobosLaunchBayAwaiting", PlanetTile.Invalid);
+        Scribe_Collections.Look(ref keys, "PhobosLaunchBayKeys", LookMode.Reference);
         // Before Framework 0.751.0 the bay was loaded as fuel, saved by the game's refuelling under "fuel" on the same building.
         if (Scribe.mode == LoadSaveMode.LoadingVars) Scribe_Values.Look(ref oldFuel, "fuel", 0f);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         held ??= new ThingOwner<Thing>(this, oneStackOnly: true);
+        keys ??= new List<Pawn>();
+        keys.RemoveAll(static one => one == null);
         if (oldFuel >= 1f && held.Count == 0 && Props.defaultLoad != null)
         {
             held.TryAdd(ThingMaker.MakeThing(Props.defaultLoad));

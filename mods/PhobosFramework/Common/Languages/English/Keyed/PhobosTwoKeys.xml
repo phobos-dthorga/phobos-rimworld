@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Two keys at the panel (Framework 0.753.0; docs/development/strategic-submarine-tubes.md, TB16). -->
+  <PhobosTwoKeys_Nobody>Two people must turn their keys, and there are not two here awake, calm and willing to do violence who can reach it.</PhobosTwoKeys_Nobody>
+  <PhobosTwoKeys_NotAboard>Two of her crew must turn their keys, and fewer than two aboard are awake, calm and willing to do violence.</PhobosTwoKeys_NotAboard>
+  <PhobosTwoKeys_Called>{FIRST} and {SECOND} are going to {PANEL} to turn their launch keys.</PhobosTwoKeys_Called>
+  <PhobosTwoKeys_OneTurned>{PAWN} has turned a launch key. It waits for the second.</PhobosTwoKeys_OneTurned>
+  <PhobosTwoKeys_Waiting>Launch ordered: {TURNED} of {NEEDED} keys turned.</PhobosTwoKeys_Waiting>
+  <PhobosTwoKeys_CancelLabel>Stand down</PhobosTwoKeys_CancelLabel>
+  <PhobosTwoKeys_CancelDesc>Call off the launch ordered here. Keys already turned are turned back.</PhobosTwoKeys_CancelDesc>
+  <PhobosTwoKeys_Cancelled>The launch is called off.</PhobosTwoKeys_Cancelled>
+</LanguageData>

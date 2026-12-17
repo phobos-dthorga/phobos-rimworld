@@ -287,7 +287,11 @@ plan and a working two-way radio to fly into one.
   was stopped.
 - **Who fires at you today**: no other faction fires these missiles yet. InterRim Ballistic Missile's missiles are not met by our interceptors yet.
   In development mode, "Missiles: a hostile missile at this colony" sends one from the nearest hostile town, to try the defence.
-- No setting is new: **Launch smoke** and **Launch backblasts hurt people** (D'thorga Framework, General page) apply as to every launch.
+- **Two keys** (setting **Two keys to launch a strike**, D'thorga Framework, General page, on by default): pressing Fire at a strike
+  silo calls the two nearest colonists who are awake, calm and willing to do violence; the missile goes once both have turned their
+  keys, and **Stand down** calls it off. A submarine fires only with two such people aboard. Interceptors still fire by themselves.
+  Off, a strike fires on your order alone.
+- **Launch smoke** and **Launch backblasts hurt people** (D'thorga Framework, General page) apply as to every launch.
 
 ## Seeing over the horizon
 

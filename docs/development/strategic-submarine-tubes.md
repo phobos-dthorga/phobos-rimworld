@@ -4,7 +4,7 @@
 interceptor silo, the flight on the world map), and her tubes on the measuring hull in Submarines 0.4.0; [as built](#as-built) says where it
 differs from the rows. **The owner answered the seven cards on 17 Dec 2026** ([the cards](#the-cards)); acting on them, Framework 0.751.0 and
 Signals and Society 0.506.0 let a strike go at anyone, as an act of war, give the silo a real missile of the player's choice, and add three
-warheads (penetrator, submunitions, high burst). Our own nuclear warhead (TB9), two keys (TB16), the standing order (TB17), the other loads
+warheads (penetrator, submunitions, high burst). Framework 0.753.0 builds two keys (TB16), behind its own setting. Our own nuclear warhead (TB9), the standing order (TB17), the other loads
 (TB19) and the IRBM tie-in's interception (TB25) are not built yet. Part H of
 [the strategic submarine](strategic-submarine.md#part-h-her-tubes-sb47-to-sb51) (SB47 to SB51) and its SB62, taken up as one record because
 the boat's tubes and a land silo are the same thing at two sizes. Its cards are the `tb-` entries in `config/decisions.json`.
@@ -85,7 +85,7 @@ today, **[S]** a source says so ([sources](#sources)), **[I]** the agent's infer
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
 | --- | --- | --- | --- | --- |
-| TB16 | **Two at the panel** [A; S: real crews need two to agree; O, card `tb-two-keys`: "A setting", for silo and boat alike] | A strike launch needs two colonists at the panel, each able and willing: neither in a mental break, neither of a trait that refuses violence. Both are called there, by the same rule our radio desks call the best colonist [C: `RadioDeskCall`]. A defence launch needs nobody: real batteries fire by themselves once released [S] | **Stops** one person, or one break, firing. **Noticed by** the two, who remember it | None |
+| TB16 | **Two at the panel** [A; S: real crews need two to agree; O, card `tb-two-keys`: "A setting", for silo and boat alike] | A strike launch needs two colonists at the panel, each able and willing: neither in a mental break, neither of a trait that refuses violence. Both are called there, by the same rule our radio desks call the best colonist [C: `RadioDeskCall`]. A defence launch needs nobody: real batteries fire by themselves once released [S]. **Built, Framework 0.753.0**: the setting "Two keys to launch a strike", on by default [C]; at a silo the two nearest able colonists are called and Stand down calls it off; aboard, two able crew must be there, with no walk [C] | **Stops** one person, or one break, firing. **Noticed by** the two, who remember it | None |
 | TB17 | **The standing order for a silent home** [A; S: the four choices of the real letters of last resort] | Written before she sails: retaliate, hold fire, the captain's judgement, or put herself under an ally. Read only if home is silent: no word from home by radio for 3 days, which is what her crew could know [O, card `tb-silent-home`: "No word by radio for 3 days"]. The VLF station it listens for is built (Signals and Society 0.496.0, [her signals](submarine-signals.md)); what "retaliate" strikes, and how "the captain's judgement" decides, are open, in the `tb-standing-` cards | **Lets** a deterrent work when the colony is gone. **Noticed by** her crew, the ally | None: it only does what the player wrote |
 | TB18 | **Afterwards** [A] | Each of the two has a memory of the launch; a kind one a worse one. Ours, by the game's thoughts | **Noticed by** the two, for days | — |
 

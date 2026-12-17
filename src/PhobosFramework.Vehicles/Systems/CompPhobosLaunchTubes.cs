@@ -73,6 +73,8 @@ public class CompPhobosLaunchTubes : VehicleComp
         if (Loaded == 0) return "PhobosTubes_Empty".Translate().Resolve();
         if (Submersibles.CompOf(Vehicle) is { } diving && !diving.TubesMayLaunch) return "PhobosTubes_NotAtDepth".Translate().Resolve();
         if (!From.Valid) return "PhobosLaunchBay_NotHere".Translate().Resolve();
+        // Two keys (TB16): her crew is at the panel already, so two able and willing aboard suffice.
+        if (TwoKeys.AboardRefusal(Vehicle.AllPawnsAboard) is { } keys) return keys;
         return null;
     }
 

@@ -8,6 +8,8 @@
   <PhobosFramework_LaunchSmokeNormal>Normal</PhobosFramework_LaunchSmokeNormal>
   <PhobosFramework_LaunchSmokeHigh>High</PhobosFramework_LaunchSmokeHigh>
   <PhobosFramework_SettingBackblastHurts>Launch backblasts hurt people</PhobosFramework_SettingBackblastHurts>
+  <PhobosFramework_SettingMissilesNeedTwoKeys>Two keys to launch a strike</PhobosFramework_SettingMissilesNeedTwoKeys>
+  <PhobosFramework_SettingMissilesNeedTwoKeysDesc>A strike missile fires only when two of your people turn their keys at the panel, each awake, calm and willing to do violence. At a silo the two nearest are called to it; aboard a submarine two of her crew must be able. Interceptors still fire by themselves. Off, a strike fires on your order alone.</PhobosFramework_SettingMissilesNeedTwoKeysDesc>
   <PhobosFramework_SettingBackblastHurtsDesc>A missile that lights in its launcher throws flame and hot gas around it. Anyone close is burnt and stunned, less the further away they stand, and plants close by catch fire. Buildings are not harmed. A launcher's reach is drawn around it while it is selected. Off, launches harm no one.</PhobosFramework_SettingBackblastHurtsDesc>
   <PhobosLaunch_BackblastNote>Its backblast at launch reaches {CELLS} cells around it.</PhobosLaunch_BackblastNote>
 </LanguageData>

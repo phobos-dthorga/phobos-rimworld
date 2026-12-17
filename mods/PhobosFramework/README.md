@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.752.0, built 17 December 2026 for House D'thorga.
+Version 0.753.0, built 17 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -157,6 +157,7 @@ offers to restart). RimWorld saves only what you change.
 | General | Air defences sometimes fire at friends by mistake (with one of the two on) | Air defences that cannot tell whose an aircraft is may fire at it, though it is a friend's. First they call it on guard: an answer from aboard (or, with nobody aboard, from home or a subpersona) names it, and so does a transponder answering everyone. One they cannot name fires only when it jams or comes in close. Your own batteries do the same to friends flying in, unless somebody is on radio watch at a station with the aviation transceiver. Hold fire rules yours out | **Off** |
 | General | Launch smoke | How much smoke a missile or rocket leaves as it launches: Low, Normal or High. More makes thicker columns that stay longer. When a map holds a lot of launch smoke, new launches lay less, so a salvo never slows the game | Normal |
 | General | Launch backblasts hurt people | A missile that lights in its launcher burns and stuns anyone close, less the further away, and sets plants close by alight; buildings are not harmed, and the reach is drawn round a selected launcher. A launcher with a silo throws its missile out cold and has none. Off: launches harm no one | On |
+| General | Two keys to launch a strike | A strike missile fires only once two of your people, each awake, calm and willing to do violence, have turned their keys at the silo; the two nearest are called to it, and Stand down calls the launch off. Aboard a submarine two of her crew must be able. Interceptors still fire by themselves. Off: a strike fires on your order alone | On |
 | General | Mark what changed since you last looked | A small yellow dot beside a row that says something else than when you last had its window or tab open, with what it said before in the tooltip. It is gone the next time. The radar scope's strip and towns' Radio tabs have it, with D'thorga Signals and Society | On |
 | General | Show a mod's big news when it updates | When a mod you have brings big news, such as a new feature or something to do before you carry on with a colony, it opens by itself on the main menu, once. Off, it waits for you under **News** on the main menu and **Read the news** beside **Setup and introduction**, which show every mod's news at any time | On |
 | General | Offer the D'thorga setup when starting a colony | A page among a new colony's steps, after the storyteller, with the play style and the setup's questions. Next passes it by and changes nothing; **Keep my settings** goes on without changes. The settings are the same for every colony, and answers that need a restart are greyed there, set from the main menu | On |

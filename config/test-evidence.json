@@ -1652,6 +1652,7 @@
       "high burst": [{"key": "framework.missile-warhead", "variant": "HighBurst"}],
       "act of war": [{"key": "framework.missile-act-of-war"}]
     }},
+    "2665": [{"key": "framework.two-keys"}],
     "2664": {"parts": {
       "another warhead fired": [{"key": "framework.launch-bay-other-load"}],
       "old silo kept its missile": [{"key": "framework.launch-bay-converted"}]

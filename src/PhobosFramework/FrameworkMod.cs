@@ -203,6 +203,9 @@ public class FrameworkSettings : ModSettings
     /// <summary>Whether a hot launch's backblast burns and stuns people nearby and lights plants (Framework 0.634.0, LK6). On by default: a moderate
     /// risk the player sees (its reach is drawn) and controls (they order each launch), agent's grade.</summary>
     public bool backblastHurts = true;
+    /// <summary>Framework 0.753.0 (docs/development/strategic-submarine-tubes.md, TB16; the owner's card tb-two-keys: "A setting"): a strike
+    /// launch needs two able people at the panel, on a land silo and aboard a boat alike.</summary>
+    public bool missilesNeedTwoKeys = true;
     /// <summary>"Seen in play" notes for testing (Framework 0.118.0; owner, 17 Nov 2026: off by default): Debug/SeenInPlay.cs.</summary>
     public bool noteSeenInPlay;
     /// <summary>With dev mode on, a message when a note stands for a test row still waiting (Framework 0.138.0; owner, 18 Nov 2026; off by
@@ -295,6 +298,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref placesPeopleLiveBySums, "PhobosFramework_PlacesPeopleLiveBySums", true);
         Scribe_Values.Look(ref launchSmoke, "PhobosFramework_LaunchSmoke", Rules.LaunchSmoke.Normal);
         Scribe_Values.Look(ref backblastHurts, "PhobosFramework_BackblastHurts", true);
+        Scribe_Values.Look(ref missilesNeedTwoKeys, "PhobosFramework_MissilesNeedTwoKeys", true);
         Scribe_Values.Look(ref rescues, "PhobosFramework_Rescues", true);
         Scribe_Values.Look(ref rescueMechanics, "PhobosFramework_RescueMechanics", true);
         Scribe_Values.Look(ref beatenRaidsWeaken, "PhobosFramework_BeatenRaidsWeaken", true);
@@ -354,7 +358,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.752.0";
+    public const string ModVersion = "0.753.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -817,6 +821,8 @@ public class FrameworkMod : SettingsBookMod
             (Rules.LaunchSmoke[])System.Enum.GetValues(typeof(Rules.LaunchSmoke)), level => ("PhobosFramework_LaunchSmoke" + level).Translate(), null,
             "PhobosFramework_SettingLaunchSmokeDesc".Translate());
         list.Check("PhobosFramework_SettingBackblastHurts".Translate(), ref s.backblastHurts, Defaults.backblastHurts, "PhobosFramework_SettingBackblastHurtsDesc".Translate());
+        list.Check("PhobosFramework_SettingMissilesNeedTwoKeys".Translate(), ref s.missilesNeedTwoKeys, Defaults.missilesNeedTwoKeys,
+            "PhobosFramework_SettingMissilesNeedTwoKeysDesc".Translate());
 
         list.Section("PhobosFramework_SectionWindows".Translate());
         list.Check("PhobosFramework_SettingMarkWhatIsNew".Translate(), ref s.markWhatIsNew, Defaults.markWhatIsNew, "PhobosFramework_SettingMarkWhatIsNewDesc".Translate());

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Two keys at the panel (Framework 0.753.0; docs/development/strategic-submarine-tubes.md, TB16): a colonist called to a silo walks to it
+       and turns a launch key. An ordered job, so it is the player's order that sends them. -->
+  <JobDef>
+    <defName>PhobosFramework_TurnLaunchKey</defName>
+    <driverClass>Phobos.Framework.Launch.JobDriver_PhobosTurnLaunchKey</driverClass>
+    <reportString>turning a launch key at TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+</Defs>

@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.753.0] - 2026-12-17 - Draft
+
+One new setting, **Two keys to launch a strike** (General page, Launches), on by default: the default is the agent's choice for the
+owner to revise. The owner's card tb-two-keys, 17 Dec 2026: "A setting" (docs/development/strategic-submarine-tubes.md, TB16).
+
+### Added
+
+- **Two people turn keys before a strike missile goes**: pressing Fire at a strike silo calls the two nearest colonists who are awake,
+  calm and willing to do violence, and the missile goes once both have turned their keys. Stand down calls the launch off. A
+  submarine fires only with two such people aboard. Interceptors still fire by themselves.
+- For modders: ITwoKeyPanel and TwoKeys (Phobos.Framework.Launch) let any launcher wait for two keys, and the job
+  PhobosFramework_TurnLaunchKey walks a colonist to it.
+
+### Save compatibility
+
+- Safe to add to a running save. A launch waiting for keys is saved, with the keys already turned.
+
 ## [0.752.0] - 2026-12-17 - Draft
 
 No setting is new or changed. For D'thorga Signals and Society's wire antennas (docs/development/damage-marks.md).
