@@ -23,27 +23,6 @@
       "asked": "2026-12-18"
     },
     {
-      "id": "pu-vehicles-our-pipes",
-      "question": "Should parked vehicles join our own gas and liquid pipes, as they already join Rimefeller's and Vanilla Expanded's?",
-      "context": "A parked tanker or bowser lays the pipes it uses under itself for other mods' networks, so a run touching it fills or empties it. Our own gas, liquid and heated pipes from the tank farm are not among them yet. With this, a fuel truck parked against a liquid pipe could fill with rocket kerosene or chemfuel straight from a fuel tank, by the same rules the machines now use: every side joins, and the truck never removes a pipe you built.",
-      "options": [
-        {
-          "id": "yes-tanks",
-          "label": "Yes, for vehicles with a tank that can hold the good",
-          "detail": "Only a vehicle whose tank can take what the pipe carries joins it. A truck with no tank, or the wrong load, ignores the pipe"
-        },
-        {
-          "id": "not-now",
-          "label": "Not now",
-          "detail": "Vehicles keep joining only other mods' pipes. Our pipes stay for buildings"
-        }
-      ],
-      "lean": "yes-tanks",
-      "why": "It is what the one model is for, it reuses the vehicles' existing pipe links, and it lets the tank farm feed vehicles without hauling.",
-      "from": "docs/development/pipe-undersides.md",
-      "asked": "2026-12-18"
-    },
-    {
       "id": "perf-vehicle-weighing",
       "question": "Loading vehicles costs about 6% of the game's time while it happens. Should we fix it ourselves, or report it?",
       "context": "While people load a vehicle, Vehicle Framework keeps asking whether the vehicle is too heavy, and weighs all its cargo again each time. In your recording of 18 December that took about 1.3 ms of each 23 ms tick. It only costs this while a vehicle is being loaded. The mod's author is active: it was updated on 18 November, for 1.7.",

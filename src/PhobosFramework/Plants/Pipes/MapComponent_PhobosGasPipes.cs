@@ -653,6 +653,127 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         return false;
     }
 
+    // ---- A parked vehicle's tank (Framework 0.777.0; the owner's card pu-vehicles-our-pipes, docs/development/pipe-undersides.md, slice 2) ----
+
+    /// <summary>
+    /// The runs of this kind a vehicle's footprint meets: a pipe beneath it, which stays the player's and part of its run (UndersideRule, rule 6), or one beside any
+    /// of its edge cells (rule 1). The vehicle meets each run, but joins no two runs into one through itself: it is a tank on a hose, not a length of pipe.
+    /// </summary>
+    List<PipeRun> RunsMeeting(CellRect footprint)
+    {
+        if (dirty) Build();
+        var found = new List<PipeRun>();
+        if (UndersideRule.PieceBeneathJoins(UndersideHost.Vehicle, hostOwnsNetwork: false))
+        {
+            foreach (IntVec3 cell in footprint)
+            {
+                if (runOf.TryGetValue(Cell(cell), out PipeRun? run) && !found.Contains(run)) found.Add(run);
+            }
+        }
+        foreach ((PipeCell at, PipeCell faces) in EdgesOf(footprint))
+        {
+            if (Meet(at, faces) && runOf.TryGetValue(faces, out PipeRun? run) && !found.Contains(run)) found.Add(run);
+        }
+        return found;
+    }
+
+    /// <summary>
+    /// What a vehicle's tank meets on our pipes for a good, before anything moves: <see cref="VehiclePipeMeet.NoPipe"/> where no run of this kind meets its
+    /// footprint, <see cref="VehiclePipeMeet.OtherGood"/> (with the good named) where every run carries another or two at once, and otherwise the runs of its good.
+    /// </summary>
+    VehiclePipeMeet RunsOfGood(CellRect footprint, PhobosPipedDef good, bool giving, List<PipeRun> runsOfGood, out PhobosPipedDef? other)
+    {
+        other = null;
+        List<PipeRun> met = RunsMeeting(footprint);
+        if (met.Count == 0) return VehiclePipeMeet.NoPipe;
+        foreach (PipeRun run in met)
+        {
+            // A run of nothing yet takes the good it is given, as an empty holder takes the first good that comes.
+            if (run.Clash == "" && Moves(run) && (run.Gas == good.defName || giving && run.Gas == "")) runsOfGood.Add(run);
+            else other ??= Good(run.Clash != "" ? run.Clash : run.Gas);
+        }
+        return runsOfGood.Count > 0 ? VehiclePipeMeet.Moved : VehiclePipeMeet.OtherGood;
+    }
+
+    /// <summary>
+    /// Takes up to <paramref name="kilograms"/> of a good for a parked vehicle's tank from the stores on the runs its footprint meets: givers and holders, each
+    /// above its floor, never one whose goods do not run now. Returns the kilograms taken, and what stood in the way where none were.
+    /// </summary>
+    public double TakeForVehicle(Thing vehicle, CellRect footprint, PhobosPipedDef good, double kilograms, out VehiclePipeMeet meet, out PhobosPipedDef? other)
+    {
+        var mine = new List<PipeRun>();
+        meet = RunsOfGood(footprint, good, giving: false, mine, out other);
+        if (meet != VehiclePipeMeet.Moved) return 0;
+        var stores = new List<ProcessVessel>();
+        var floors = new List<double>();
+        var touched = new List<CompPhobosPlant>();
+        foreach (PipeRun run in mine)
+        {
+            foreach (int i in run.Ports)
+            {
+                (CompPhobosPlant machine, PlantPort port) = ports[i];
+                if (port.role == PortRole.Takes || refused.Contains(i) || machine.Run is not { } plant || machine.NotFlowing(port.vessel) != null) continue;
+                ProcessVessel store = plant.VesselOf(port.vessel);
+                if (stores.Contains(store)) continue;
+                stores.Add(store);
+                floors.Add(port.role == PortRole.Holds ? machine.PipeFloor(port.vessel) : 0);
+                touched.Add(machine);
+            }
+        }
+        double taken = PipeDrawRule.Take(stores, floors, PortsGiveOnlyTheirOwn ? good.substances : null, kilograms);
+        if (taken <= 0)
+        {
+            meet = VehiclePipeMeet.Empty;
+            return 0;
+        }
+        foreach (CompPhobosPlant machine in touched) machine.Run?.Touch();
+        // Seen in play (Framework 0.777.0): a parked vehicle's tank filled from our pipe, once for each good.
+        if (Seen.Wants("framework.pipe-vehicle", vehicle, "in")) Seen.Note("framework.pipe-vehicle", vehicle, good.defName, "in");
+        return taken;
+    }
+
+    /// <summary>
+    /// Gives up to <paramref name="kilograms"/> of a good from a parked vehicle's tank into the stores on the runs its footprint meets that take it: holders that
+    /// may hold it and takers for it, each by its room. Returns the kilograms given, and what stood in the way where none were.
+    /// </summary>
+    public double GiveFromVehicle(Thing vehicle, CellRect footprint, PhobosPipedDef good, double kilograms, out VehiclePipeMeet meet, out PhobosPipedDef? other)
+    {
+        var mine = new List<PipeRun>();
+        meet = RunsOfGood(footprint, good, giving: true, mine, out other);
+        if (meet != VehiclePipeMeet.Moved) return 0;
+        IReadOnlyList<(string substance, double share)> mixture = PipeDrawRule.MixtureOf(good.substances, good.Mixture);
+        var stores = new List<ProcessVessel>();
+        var touched = new List<CompPhobosPlant>();
+        foreach (PipeRun run in mine)
+        {
+            foreach (int i in run.Ports)
+            {
+                (CompPhobosPlant machine, PlantPort port) = ports[i];
+                if (port.role == PortRole.Gives || refused.Contains(i) || machine.Run is not { } plant) continue;
+                if (port.role == PortRole.Holds ? !machine.PipeTakes(good, port.vessel) : port.Good != good) continue;
+                ProcessVessel store = plant.VesselOf(port.vessel);
+                if (stores.Contains(store)) continue;
+                stores.Add(store);
+                touched.Add(machine);
+            }
+        }
+        double given = PipeDrawRule.Give(stores, mixture, kilograms);
+        if (given <= 0)
+        {
+            meet = VehiclePipeMeet.Full;
+            return 0;
+        }
+        foreach (CompPhobosPlant machine in touched)
+        {
+            machine.Run?.Touch();
+            // An empty holder is now for the good that came, as after a share.
+            if (machine.HeldChanged(Kind)) Changed();
+        }
+        // Seen in play (Framework 0.777.0): a parked vehicle's tank emptied into our pipe, once for each good.
+        if (Seen.Wants("framework.pipe-vehicle", vehicle, "out")) Seen.Note("framework.pipe-vehicle", vehicle, good.defName, "out");
+        return given;
+    }
+
     // ---- What is shown while pipes or machines are placed ----
 
     /// <summary>
@@ -672,6 +793,21 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
             if (view.Contains(cell)) PipeMarks.DrawUnderside(Kind, cell, links, good);
         }
     }
+}
+
+/// <summary>What a parked vehicle's tank met on our pipes (Framework 0.777.0).</summary>
+public enum VehiclePipeMeet
+{
+    /// <summary>Something moved.</summary>
+    Moved,
+    /// <summary>No pipe of the kind is under or beside it.</summary>
+    NoPipe,
+    /// <summary>Every pipe it meets carries another good, or two at once.</summary>
+    OtherGood,
+    /// <summary>Its good's pipe has nothing to spare.</summary>
+    Empty,
+    /// <summary>Its good's pipe has no store with room.</summary>
+    Full,
 }
 
 /// <summary>A map's gas pipes (Framework 0.425.0).</summary>

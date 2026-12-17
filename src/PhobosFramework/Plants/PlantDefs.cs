@@ -204,6 +204,15 @@ public abstract class PhobosPipedDef : Def
     public Color colour = Color.white;
     /// <summary>The defNames of everything that may come along with it: argon in the nitrogen.</summary>
     [NoTranslate] public List<string> substances = new();
+    /// <summary>
+    /// What it is made of by mass where it is more than one substance (Framework 0.777.0): what a vehicle's tank pumps into a pipe is given as this, as a hatch
+    /// takes in an item of it. Chemfuel is its light, middle and heavy cuts, as the still's hatch takes them. None, for a good of one substance.
+    /// </summary>
+    public List<PlantGoodPart> mixture = new();
+
+    /// <summary>The <see cref="mixture"/> as substance and share.</summary>
+    public IReadOnlyList<(string substance, double share)> Mixture => mixtureShares ??= mixture.ConvertAll(part => (part.substance, (double)part.share));
+    List<(string substance, double share)>? mixtureShares;
 
     /// <summary>Whether all a store holds is of this good, but for dregs.</summary>
     public bool Covers(ProcessVessel store) => PipeNetRule.IsAll(store, substances);
@@ -230,6 +239,10 @@ public abstract class PhobosPipedDef : Def
         foreach (string name in substances)
         {
             if (PhobosSubstanceDef.FiguresOf(name) == null) yield return "no substance is called " + name;
+        }
+        foreach (PlantGoodPart part in mixture)
+        {
+            if (!substances.Contains(part.substance)) yield return "its mixture names " + part.substance + ", which is not among its substances";
         }
     }
 }

@@ -4,6 +4,16 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-18 - Draft
+
+Needs D'thorga Framework 0.777.0. On the owner's card pu-vehicles-our-pipes of 18 Dec 2026. No setting is new or changed. The chemfuel's
+cuts by mass are the agent's, the same as the still's and the fuel tank's hatches already use.
+
+### Added
+
+- **A fuel truck parked against a chemfuel pipe fills from the fuel tanks on it, or empties into them** (with D'thorga Vehicles): a load
+  piped in is made of the same cuts as chemfuel handed in at a tank's hatch, so nothing is made or lost on the way.
+
 ## [0.22.0] - 2026-12-18 - Draft
 
 Needs D'thorga Framework 0.775.0. From the owner's report of 18 Dec 2026: a works machine built over pipes left them under it and did not

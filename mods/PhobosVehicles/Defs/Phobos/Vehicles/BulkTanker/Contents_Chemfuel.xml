@@ -22,6 +22,11 @@
       <li Class="Phobos.VehicleSystems.Port_RefuelableBuildings">
         <thing>Chemfuel</thing>
       </li>
+      <!-- D'thorga Chemistry's liquid pipe beneath or beside the parked truck (Framework 0.777.0, the owner's card pu-vehicles-our-pipes): it fills from a fuel
+           tank's chemfuel, or empties into one, one unit to 0.8 kg as the still's hatch counts a chemfuel. Named by text, so without D'thorga Chemistry it does nothing. -->
+      <li Class="Phobos.VehicleSystems.Port_PhobosPipe">
+        <good>PhobosLiquid_Chemfuel</good>
+      </li>
       <li Class="Phobos.VehicleSystems.Port_Items">
         <thing>Chemfuel</thing>
       </li>

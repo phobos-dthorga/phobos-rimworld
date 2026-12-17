@@ -115,4 +115,13 @@ public class UndersideRuleTests
         Assert.False(UndersideRule.TakesUpPlayersPiece(UndersideHost.Building, hostOwnsNetwork: false));
         Assert.False(UndersideRule.TakesUpPlayersPiece(UndersideHost.Vehicle, hostOwnsNetwork: true));
     }
+
+    // The owner's card pu-vehicles-our-pipes: "Yes, for vehicles with a tank that can hold the good".
+    [Fact]
+    public void OnlyAParkedVehicleWhoseTankTakesTheGoodMeetsOurPipe()
+    {
+        Assert.True(UndersideRule.VehicleMeetsPipe(parked: true, tankTakesGood: true));
+        Assert.False(UndersideRule.VehicleMeetsPipe(parked: true, tankTakesGood: false));
+        Assert.False(UndersideRule.VehicleMeetsPipe(parked: false, tankTakesGood: true));
+    }
 }

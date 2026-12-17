@@ -138,6 +138,11 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
   goes below its **Keep at least**. Several tanks on one pipe give at once, each by what it can spare above its level.
 - **A tank holding chemfuel never fuels a launch**: on a pipe of rocket kerosene it gives nothing, and says so; the tanks of rocket
   kerosene on the same pipe go on giving.
+- **A fuel truck parked against a chemfuel pipe fills from it, or empties into it** (with D'thorga Vehicles: the fuel bowser, or a
+  bulk tanker set to chemfuel). Park it with its engine off against the pipe's end, beside it, or over it, and set its tank to fill or
+  empty: it draws from the fuel tanks on that pipe, never below their **Keep at least**, and pumps into the ones with room. A pipe you
+  built under the truck stays yours when it drives off. A truck with no tank, or set to another load, ignores the pipe, and beside a
+  pipe of another liquid it moves nothing and says what that pipe carries.
 - **Liquid pipe and gas pipe never join**, so they may cross on one cell. Asphalt goes along a heated pipe of its own (below), and
   bottled gas along the gas pipe.
 

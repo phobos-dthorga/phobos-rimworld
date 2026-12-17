@@ -36,6 +36,7 @@
   <PhobosVehicleSystems_TankNoPipe>There is no matching pipe under or beside the truck.</PhobosVehicleSystems_TankNoPipe>
   <PhobosVehicleSystems_TankPipeEmpty>The pipes hold nothing to draw.</PhobosVehicleSystems_TankPipeEmpty>
   <PhobosVehicleSystems_TankPipeFull>The storage on those pipes is full.</PhobosVehicleSystems_TankPipeFull>
+  <PhobosVehicleSystems_TankPipeOtherGood>The pipe beside the truck carries {GOOD}.</PhobosVehicleSystems_TankPipeOtherGood>
   <!-- A parked vehicle filling its tank from a fuel line touching it (Framework 0.107.0). {LINE} is the line's fuel, such as chemfuel. -->
   <PhobosVehicleSystems_PipeFuelFilling>Filling from the {LINE} line: {FUEL} of {CAPACITY}.</PhobosVehicleSystems_PipeFuelFilling>
   <PhobosVehicleSystems_PipeFuelEngineOn>On the {LINE} line: switch the engine off to fill the tank.</PhobosVehicleSystems_PipeFuelEngineOn>

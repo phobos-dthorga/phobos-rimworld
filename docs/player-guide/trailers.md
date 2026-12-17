@@ -45,7 +45,7 @@ stay at a camp while the truck that brought them leaves.
 | Bowser | Stripe | Takes from | Gives to |
 | --- | --- | --- | --- |
 | **Water** (Dubs Bad Hygiene; also needs Dubs' **plumbing** research) | Blue | Plumbing with a water tower on it; a tanker of water | The water towers on the plumbing it touches |
-| **Fuel** | Orange | Chemfuel stacks beside it; a chemfuel pipe (Vanilla Chemfuel Expanded, Rimefeller); a tanker | Vehicles and fuelled buildings within its hose's 10 cells; a tanker |
+| **Fuel** | Orange | Chemfuel stacks beside it; a chemfuel pipe (D'thorga Chemistry, Vanilla Chemfuel Expanded, Rimefeller); a tanker | Vehicles and fuelled buildings within its hose's 10 cells; a D'thorga Chemistry chemfuel pipe; a tanker |
 | **Paste** (Vanilla Nutrient Paste Expanded) | Green | Paste pipes, paste meals, a tanker | Paste pipes, paste meals, a tanker; the [Billy's paste tap](field-kitchen.md#paste) |
 
 1. **Park it** where the load is wanted, unhitched, and press **Set up**. A colonist chocks the wheels, lowers the legs and runs the

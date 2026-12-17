@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.777.0] - 2026-12-18 - Draft
+
+On the owner's card pu-vehicles-our-pipes of 18 Dec 2026 ("Yes, for vehicles with a tank that can hold the good"): a parked vehicle's tank
+meets our own gas, liquid and heated pipes, as it already meets Rimefeller's and Vanilla Expanded's. No setting is new or changed.
+
+### Added
+
+- **A parked tanker fills from our pipes and empties into them**: with its engine off against a pipe's end, beside it or over it, a tank set
+  to a load the pipe carries draws from the tanks and machines on that pipe, never below a tank's Keep at least, and pumps into those with
+  room. A pipe you built under it stays yours when it drives off, and a tank with another load, or none, ignores the pipe.
+
+### For modders
+
+- For modders: a tank load names Port_PhobosPipe with a good (a PhobosLiquidDef or PhobosGasDef, by defName) to meet our pipes. The underside
+  is virtual: nothing is laid, and the vehicle meets each run but joins no two through itself. MapComponent_PhobosPipes.TakeForVehicle and
+  GiveFromVehicle move the good through PipeDrawRule (Rules/), by mass. A PhobosPipedDef may give a mixture, by mass, for a good of several
+  substances; one with several and none is never pumped in.
+
 ## [0.776.0] - 2026-12-18 - Draft
 
 On the owner's card pu-one-rule of 18 Dec 2026 ("Yes, as the next pipe slice"): the rules a building's and a vehicle's pipes follow, each

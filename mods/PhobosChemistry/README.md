@@ -7,11 +7,11 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.22.0, built 18 December 2026 for House D'thorga.
+Version 0.23.0, built 18 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Needs D'thorga Framework** (0.741.0 or later), loaded before it. **RimWorld 1.7 only.**
+- **Needs D'thorga Framework** (0.777.0 or later), loaded before it. **RimWorld 1.7 only.**
 - **The lime kiln stands alone and needs no electricity.** The other four are one chain: none of them is worth building by itself.
 - **The kiln's carbon dioxide is the urea works' feed**, and only its blower draws it off, which does need electricity. A works
   with no working kiln makes no urea.

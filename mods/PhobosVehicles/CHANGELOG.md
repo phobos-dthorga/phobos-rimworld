@@ -4,6 +4,15 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.165.0] - 2026-12-18 - Draft
+
+Needs D'thorga Framework 0.777.0. On the owner's card pu-vehicles-our-pipes of 18 Dec 2026. No setting is new or changed.
+
+### Added
+
+- **The fuel bowser and the bulk tanker fill from D'thorga Chemistry's chemfuel pipe, and empty into it**: park against the pipe with the
+  engine off and set the tank to fill or empty. Without D'thorga Chemistry nothing changes.
+
 ## [0.164.0] - 2026-12-18 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.773.0. The first slice of the strategic submarine's yard

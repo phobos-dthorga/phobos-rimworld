@@ -1,9 +1,10 @@
 # One pipe model for vehicles and buildings
 
-**Status (18 Dec 2026):** slices 1 and 3 are built (D'thorga Framework 0.775.0 and 0.776.0, D'thorga Chemistry 0.22.0). A works machine
-takes up the pipe it stands on, its footprint counts as its own pipe, and pieces of one kind replace each other; the rules for both hosts
-live in `UndersideRule`, with tests and four code guards (the owner's card `pu-one-rule`, "Yes, as the next pipe slice"). Slice 2
-(card `pu-vehicles-our-pipes`) and the old pipes (card `pu-old-pipes`) are answered and come next; slice 4 is not built.
+**Status (18 Dec 2026):** slices 1, 2 and 3 are built (D'thorga Framework 0.775.0 to 0.777.0, D'thorga Vehicles 0.165.0, D'thorga
+Chemistry 0.22.0 and 0.23.0). A works machine takes up the pipe it stands on, its footprint counts as its own pipe, and pieces of one kind
+replace each other; the rules for both hosts live in `UndersideRule`, with tests and four code guards (card `pu-one-rule`); a parked
+tanker set to chemfuel fills from and empties into our chemfuel pipe (card `pu-vehicles-our-pipes`). The old pipes (card `pu-old-pipes`)
+are answered and come next; slice 4 is not built.
 
 From the owner's report and proposal of 18 Dec 2026: "Building atop of pipes with a manufactory does not displace said pipes nor join
 to them", "we should perhaps be taking inspiration from our vehicle code", and "I therefore propose a unified code model for both
@@ -80,7 +81,7 @@ Where the two differ, and why:
 
 | | Building | Vehicle |
 | --- | --- | --- |
-| A player's pipe already beneath it | Taken up as it is built, with the refund taking apart gives (the game's way for conduits) | Kept, and counted as part of its pipes; never removed |
+| A player's pipe already beneath it | Taken up as it is built, with the refund taking apart gives (the game's way for conduits) | Kept, and counted as part of its run; never removed |
 | When the underside exists | Always, for its always-open ports | While parked with its engine off, or set up |
 | Ports that need an upgrade | Join once fitted; a pipe already beneath is then ignored, not taken up | Not used |
 
@@ -89,8 +90,18 @@ Where the two differ, and why:
 1. **Built, 0.775.0**: machines take up the pipes they use as building starts (a postfix on `GenSpawn.SpawningWipes`, `PipeUndersides`);
    the network ignores pieces under a machine's footprint; a pipe can't be laid there; our pipes carry a replace tag per kind; a valve
    on a pipe's cell counts.
-2. **Vehicles join our own pipes** (card `pu-vehicles-our-pipes`): a parked tanker or bowser fills from, or empties into, our liquid
-   pipes the way it already does with Rimefeller's and Vanilla Expanded's, through a `VehiclePipes.ILink` whose underside is virtual.
+2. **Built, 0.777.0: vehicles join our own pipes** (the owner's card `pu-vehicles-our-pipes`, "Yes, for vehicles with a tank that can
+   hold the good"). A tank load names `Port_PhobosPipe` with its good, so only a tank set to that load meets the pipe; it moves only when
+   the tank's pump runs, by the load's kilograms to one unit (`PipeDrawRule`, with tests), as with Rimefeller's pipeline. The fuel bowser
+   and the bulk tanker's chemfuel load name `PhobosLiquid_Chemfuel`, which now gives its cuts by mass (the same as the hatches').
+   Agent's choices, for the owner to revise:
+   - **No `VehiclePipes.ILink` after all.** The underside is virtual, so nothing is laid or taken up as the vehicle comes and goes; the
+     port reads the network directly, and the vehicle's "parked for pipes" (`ParkedForPipes`) decides, as for its other pipes.
+   - **A vehicle meets each run but joins no two runs through itself**: it is a tank on a hose, not a length of pipe, so two pipes ending
+     at either side of a parked truck stay two runs.
+   - **Only through a pipe**: a tank machine standing right against the truck, with no pipe between, does not pump with it.
+   - **Liquids only, for now**: the port takes a gas too, but no tanker load of ours carries one of our pipe gases yet (the oxygen load is
+     Vanilla Gravship Expanded's own net), so none names one.
 3. **Built, 0.776.0: the rules in one place** (the owner's card `pu-one-rule`, "Yes, as the next pipe slice"): `UndersideRule` in the
    Framework's `Rules/`, game-free, with tests (`UndersideRuleTests`), read by `PipeUnderlay`, `PipeUndersides`, `MapComponent_PhobosPipes`,
    both pipe place workers and the refund patch; `UnderlayRule` only forwards to it now. Four code guards (`underside-` in

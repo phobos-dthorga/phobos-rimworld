@@ -79,6 +79,13 @@ public static class UndersideRule
     /// </summary>
     public static bool TakesUpPlayersPiece(UndersideHost host, bool hostOwnsNetwork) => host == UndersideHost.Building && hostOwnsNetwork;
 
+    /// <summary>
+    /// Whether a vehicle meets our own pipes of a good at all (the owner's card pu-vehicles-our-pipes of 18 Dec 2026: "Yes, for vehicles with a tank that can hold
+    /// the good"): parked as its other pipes are (<see cref="Lays"/>), with a tank set to a load that names the good the run carries. A truck with no tank, or the
+    /// wrong load, ignores the pipe.
+    /// </summary>
+    public static bool VehicleMeetsPipe(bool parked, bool tankTakesGood) => parked && tankTakesGood;
+
     // ---- When a vehicle's pieces lie beneath it (moved here from UnderlayRule, Framework 0.776.0) ----
 
     /// <summary>

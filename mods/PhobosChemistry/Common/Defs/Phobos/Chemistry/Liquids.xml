@@ -17,6 +17,13 @@
     <description>Its light, middle and heavy cuts together, as the still leaves them.</description>
     <colour>(196, 84, 58)</colour>
     <substances><li>PhobosMatter_Naphtha</li><li>PhobosMatter_Kerosene</li><li>PhobosMatter_GasOil</li></substances>
+    <!-- What a tanker's chemfuel is when it is pumped into a pipe (Framework 0.777.0): the same cuts by mass as the still's and the fuel tank's hatches take
+         in a chemfuel, so a load piped in and handed out again as chemfuel comes to the same. Authored, as those shares are. -->
+    <mixture>
+      <li><substance>PhobosMatter_Naphtha</substance><share>0.30</share></li>
+      <li><substance>PhobosMatter_Kerosene</substance><share>0.45</share></li>
+      <li><substance>PhobosMatter_GasOil</substance><share>0.25</share></li>
+    </mixture>
   </Phobos.Framework.Plants.PhobosLiquidDef>
   <Phobos.Framework.Plants.PhobosLiquidDef>
     <defName>PhobosLiquid_HeavyCut</defName>
