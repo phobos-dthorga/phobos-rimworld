@@ -3,7 +3,8 @@
 **Status (24 Nov 2026):** living; written from the code at D'thorga Factory Additions 0.14.2. Built: the "Belts may take from
 here" switch, belts that obey a storage filter, stuck belts woken, the output guard and batches placed in parts, bill repair and
 bills set aside, the automated fabrication bay with generated bills, the deep factory hopper, new and corrected factory bills for
-sixteen mods, and piped water with food poisoning under Dubs Bad Hygiene. **Passed in game by the owner:** the human-meat bill (28
+sixteen mods, and piped water with food poisoning under Dubs Bad Hygiene. **Since 0.21.0 (18 Dec 2026)** the "Bring missing
+materials" switch ([below](#bring-missing-materials)). **Passed in game by the owner:** the human-meat bill (28
 Oct 2026), the drug lab bills on their machines (29 Oct), belts taking from switched-on storage only from behind (29 and 30 Oct),
 a bill with no recipe taken off a machine (10 Nov), and row 194 (a deep hopper takes four stacks of output). **Not yet tested in
 game:** everything else, including rows P3, 25, 97 and 169.
@@ -18,9 +19,10 @@ is this way is in the [decision log](../decisions/factory.md) and the [records](
 
 ## Read this first (gotchas)
 
-- **A VFE Factory machine draws only from its input cells, and nobody stocks them.** Pawns never carry ingredients to a machine
-  that feeds from hoppers. Feed each ingredient by belt, or raise the input hoppers' priority, and tick the ingredient in the
-  hopper's filter. This is VFE Factory's design; we change only what is named below.
+- **A VFE Factory machine draws only from its input cells, and nobody stocks them**, unless its **Bring missing materials**
+  switch is on (off on every machine to start with): then haulers carry it what its current bill lacks. Otherwise feed each
+  ingredient by belt, or raise the input hoppers' priority, and tick the ingredient in the hopper's filter. This is VFE Factory's
+  design; we change only what is named below.
 - **Machines wait at a full output hopper** instead of destroying the finished batch. A machine that used to eat its inputs
   silently may now stand idle: run a belt out of every output hopper.
 - **A corpse gives its meat once.** Oversized batches are placed in parts until all is out, so the old endless meat is gone.
@@ -122,6 +124,48 @@ label, with labels made unique on each machine. A generated bill appears in the 
 bench's own recipe for the item is available now (`ProcessesOptionsPatch`); an empty menu says why. The work factor of four and
 the cap are authored.
 
+### Bring missing materials
+
+The owner's request of 18 Dec 2026: factory machines are "excellent at mass production but what stalls them much of the time is
+missing materials that in a lot of instances, can simply be brought to them by an idle pawn or several". A switch on each machine,
+**disabled by default** (the owner's words), makes haulers carry it what its hoppers lack. Built in 0.21.0.
+
+- **What it lets the player do**: keep a factory line running from ordinary stockpiles, a machine at a time, without a belt or a
+  high-priority hopper for every ingredient.
+- **What it stops them doing**: nothing they could do before. A machine with the switch on can still be fed by hoppers and belts,
+  which come first: haulers bring only what the hoppers do not hold.
+- **How it changes the way they play**: a rare ingredient (plasteel, components) no longer needs a belt of its own; the player
+  can switch a machine on and let haulers fill the gaps, and watch the stockpile instead of the hopper.
+- **What outside the machine notices**: the colony's haulers (Hauling work, after Pipe System's own loading), the stockpiles it
+  draws from, and the machine's inspect line. Nothing beyond the colony: a choice, since it moves only the player's own goods.
+- **Risk: low** (agent's grade, for the owner to confirm). Goods move from the player's stockpiles into a machine the player chose,
+  and nothing is lost; the most a player can be surprised by is a stockpile drawn down for a bill they queued. So no mod setting:
+  the per-machine switch, off by default, is the control.
+
+**How it works.** Pipe System already has colonists load machines that take no hoppers: its `WorkGiver_BringToProcessor` serves
+the machines it lists as awaiting ingredients, and a machine with `autoGrabFromHoppers` is never listed (`Process.Tick`, read in
+Vanilla Expanded Framework's [public source](https://github.com/Vanilla-Expanded/VanillaExpandedFramework) by the Vanilla Expanded team, at afb6a8f4). So `WorkGiver_PhobosHandLoad` and `JobDriver_PhobosHandLoad` are our own,
+and the job puts what it brings in through Pipe System's own `AdvancedProcessorsManager.AddIngredient`, the call a hopper's
+contents go through.
+
+- **What to bring**: for the bill the machine is on (`CompAdvancedResourceProcessor.Process`, which must `ShouldDoNow`), each
+  ingredient owner that is not piped and still `Require`s: its `Required`, less what its input hoppers hold (read as
+  `CheckInputSlots` reads them, our switched-on storage included) and what other haulers carry, by the Framework's
+  `TopUpRule.ToBring`.
+- **Where from**: the nearest stack a hauler may take (not forbidden, reservable, and passing Pipe System's own ingredient test,
+  `HandLoading.Matches`), then more of the same within 12 cells (authored) up to a full load. **Never from any factory machine's
+  input cell**: a per-map cache of every such cell, worked out again when a machine spawns or goes.
+- **Many hands**: the machine is not held, so several haulers carry at once, up to `ManyHandsRule.Workers` for its size (2, 3 or
+  4); each counts what the others carry before setting out, as the Framework's top-up does.
+- **Forever bills**: Pipe System's `ShouldDoNow` for a hopper-only bill set to repeat forever is "its hoppers hold some of every
+  ingredient" (`AreIngredientsInInputHoppers`). Until then it is not the machine's bill, so haulers never start it, and once its
+  hoppers have some of each they top it up. This is what keeps an endless bill from emptying the colony's stockpile.
+- **Left alone**: a machine switched off (`CompFlickable`), forbidden, burning or marked for deconstruction. The wait at the machine
+  is Pipe System's own `ticksToFill`. Whatever the hauler still holds when the job ends is set down.
+- **Which machines**: every ThingDef with Pipe System's processor comp gets `CompHandLoad` at start-up; its button shows only where
+  a process takes from hoppers (`HandLoading.TakesFromHoppers`), so VFE Factory's machines, ours and other mods' alike, and not
+  Pipe System's vats, which colonists load already.
+
 ### The deep factory hopper
 
 `PhobosFactory_DeepFactoryHopper` holds four stacks in its cell (35 steel and a component, 800 work; authored). It inherits
@@ -199,6 +243,9 @@ Bad Hygiene, the water draw on a bill that needs water.
 **About once a second per belt** (VFE Factory's own cache check): our postfix's one lookup, only while the belt has no hopper
 behind.
 
+**When haulers look for work**: with no machine switched on, one list read. With some on, each machine's bill and hopper cells
+are read, and the colony's pawns once per ingredient to count what is on the way; a stack search only for what is still wanted.
+
 **On events**: the output guard at each finished batch; ghost bills when a machine spawns; the menu filter when the Add process
 menu opens; generated bills and switches once at start-up.
 
@@ -222,6 +269,7 @@ Under `src/PhobosFactory/` unless named.
 | `Patches/DefGeneratorPatch.cs`, `Services/BenchBillGenerator.cs` | Generated bills and the switches at start-up |
 | `Patches/ProcessesOptionsPatch.cs`, `Services/BillAvailability.cs` | Hiding generated bills until their recipe is available |
 | `Defs/BenchBillTemplateDef.cs`, `Defs/Extensions.cs` | The template Def; `GeneratedBillExtension`, `BeltFilterExtension` |
+| `Comps/CompHandLoad.cs`, `Services/HandLoading.cs`, `Jobs/HandLoadJobs.cs` | Bring missing materials: the switch, what to bring and from where, the work giver and job |
 | `Rules/BeltRule.cs`, `OutputRule.cs`, `WaterRule.cs` | Game-free rules, compiled into the rule tests |
 | `Seen.cs` | Seen-in-play notes |
 | `src/PhobosFactory.Hygiene/CompFactoryWater.cs`, `FactoryWater.cs` | The oven's water tally; drawing water, poisoning, cause 101 |
@@ -264,7 +312,7 @@ reference](../settings-reference.md#dthorga-factory-additions).
 | Factory bills need piped water | On | Off: wet bills run without water |
 | Contaminated water can poison food | On | Shown only while the first is on |
 
-"Belts may take from here" is a button on each building, not a setting. Testing notes use D'thorga Framework's seen-in-play
+"Belts may take from here" and "Bring missing materials" are buttons on each building, not settings. Testing notes use D'thorga Framework's seen-in-play
 setting.
 
 ## Saved data and removal
@@ -272,6 +320,7 @@ setting.
 | Key | Where | Written |
 | --- | --- | --- |
 | `PhobosFactory_BeltsMayTake` | Each storage building's switch | Only when it differs from where it started |
+| `PhobosFactory_HandLoad` | Each factory machine's Bring missing materials switch | Only while on |
 | `PhobosFactory_BatchLeftThing`, `PhobosFactory_BatchLeftCount` | A Pipe System process | Only while a batch is part-way out |
 | `PhobosSetAsideBills` (recipe, repeat mode, target count, quality choices) | A machine's process stack | Only while it holds set-aside bills |
 | `PhobosFactory_WaterBatchLitres`, `PhobosFactory_WaterBatchRiskLitres` | The conveyor oven (with Dubs Bad Hygiene) | Always on such ovens |
@@ -314,7 +363,9 @@ Every tie-in is in the [tie-in register](../tie-in-register.md); each loads from
 - **The fabrication bay and the deep hopper have no art of their own.**
 - **Generated bills copy a bench's items, not its recipes' extras**: an item made of stuff plus parts is skipped, and a stuff item
   falls back to steel, cloth or leather when no fitting stuff is named.
-- **Machines still draw only from their input cells.** Nothing here makes colonists stock them.
+- **Machines still draw only from their input cells unless Bring missing materials is on.** Nothing stocks their hoppers.
+- **Bring missing materials carries one ingredient kind per trip**, and for an "any textile" kind of ingredient only one material
+  per trip, as the machine may refuse mixing.
 - **VFE Factory's own hoppers and taps take no filter**; only storage we mark obeys one.
 - **The output guard covers only hopper-only bills** whose output is not made from stuff and lands on a walkable cell.
 - **The patches for Pipe System's and VFE Factory's faults** are temporary by intent; each needs checking against an author's
@@ -332,7 +383,7 @@ None of these is a test in game, bar the rows marked passed.
 - **Rule tests** (`tests/PhobosFactory.Rules.Tests`): `BeltRuleTests`, `OutputRuleTests`, `WaterRuleTests`.
 - **Python**: `tests/test_check_factory_patches.py` (for `scripts/check-factory-patches.py`).
 - **Seen-in-play notes**: `factory.deep-hopper-output-stacks` and others, tied to rows by `config/test-evidence.json`.
-- **In game** ([the test list](../in-game-test-pass.md)): **passed** 194; **waiting** P3, 25, 97, 169. Rows 82, 87 and 88 (pipes
+- **In game** ([the test list](../in-game-test-pass.md)): **passed** 194; **waiting** P3, 25, 97, 169, 2707, 2708. Rows 82, 87 and 88 (pipes
   under the ovens) belong to the Framework's pipes beneath.
 
 ## Why it is this way

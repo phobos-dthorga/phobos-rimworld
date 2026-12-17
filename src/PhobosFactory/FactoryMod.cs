@@ -16,6 +16,9 @@ public class FactoryMod : Mod
 
     public static FactorySettings Settings { get; private set; } = null!;
 
+    /// <summary>The mod's log, through the shared logger (0.21.0; the older lines through the game's Log move when next touched).</summary>
+    public static readonly Phobos.Logging.PhobosLog Logger = Phobos.Framework.Logging.Logs.For("D'thorga Factory Additions");
+
     public FactoryMod(ModContentPack content) : base(content)
     {
         Settings = GetSettings<FactorySettings>();

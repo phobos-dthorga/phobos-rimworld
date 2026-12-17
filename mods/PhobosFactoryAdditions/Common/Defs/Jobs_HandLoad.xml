@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    "Bring missing materials" (0.21.0; the owner's request of 18 Dec 2026; docs/development/systems/factory.md, "Bring missing materials"): colonists carry to a
+    factory machine whose switch is on what its hoppers lack. Hauling work, just after Pipe System's own "bring ingredient to processor"
+    (priority 97), which loads the machines that take no hoppers.
+  -->
+  <JobDef>
+    <defName>PhobosFactory_HandLoad</defName>
+    <driverClass>Phobos.Factory.JobDriver_PhobosHandLoad</driverClass>
+    <reportString>bringing TargetA to TargetB.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosFactory_HandLoad</defName>
+    <label>bring factory machines their missing materials</label>
+    <giverClass>Phobos.Factory.WorkGiver_PhobosHandLoad</giverClass>
+    <workType>Hauling</workType>
+    <verb>bring materials to</verb>
+    <gerund>bringing materials to</gerund>
+    <priorityInType>96</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

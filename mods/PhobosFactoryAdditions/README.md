@@ -3,13 +3,13 @@
 ![A brick factory with a conveyor running up to it at dusk](About/Preview.png)
 
 Additions to **Vanilla Furniture Expanded - Factory**: a **"Belts may take from here" switch** on every storage building and
-factory hopper; an **automated fabrication bay** for bionics, spacer gear and vehicle parts; a **fix for every factory machine**,
+factory hopper; a **"Bring missing materials" switch** on every factory machine, so haulers carry it what its hoppers lack; an **automated fabrication bay** for bionics, spacer gear and vehicle parts; a **fix for every factory machine**,
 which no longer destroys a finished batch; a **deep factory hopper**; **piped water** for the conveyor oven with Dubs Bad Hygiene;
 and new bills, from neutroamine out of human meat to other mods' drug lab recipes, each switched on only while its mod is active.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.20.1, built 17 December 2026 for House D'thorga. **Seen working in game:** the human-meat bill (owner, 28 October 2026),
+Version 0.21.0, built 18 December 2026 for House D'thorga. **Seen working in game:** the human-meat bill (owner, 28 October 2026),
 the drug lab bills appearing on their machines (29 October 2026), belts taking from switched-on storage only when they point away
 from it (29 and 30 October 2026), a bill with no recipe taken off a machine (10 November 2026), and a deep hopper taking four
 stacks of output. Two of these passed only in part.
@@ -23,9 +23,14 @@ stacks of output. Two of these passed only in part.
 - **RimWorld 1.7 only.**
 - **Each tie-in loads only while its mod is active**: without a mod you see none of its bills. The list is under [What it
   adds](#what-it-adds).
-- **A machine draws only from its three input cells, and nobody stocks them for it.** Pawns never carry ingredients to a machine
-  that feeds from hoppers, and a hopper at its default **Low** priority is never stocked from better storage. **Feed each
-  ingredient by belt, or raise the input hoppers' priority** (Critical works), and tick the ingredient in the hopper's filter.
+- **A machine draws only from its three input cells, and nobody stocks them for it** unless you switch on **Bring missing
+  materials** on the machine (off on every machine to start with): then haulers carry it what its current bill needs and its
+  hoppers lack. Without it, a hopper at its default **Low** priority is never stocked from better storage. **Feed each
+  ingredient by belt, raise the input hoppers' priority** (Critical works) **or switch Bring missing materials on**, and tick the
+  ingredient in the hopper's filter.
+- **Bring missing materials never starts a bill set to repeat forever**: such a bill waits until its hoppers hold some of every
+  material, as VFE Factory has it, and haulers then top it up. Haulers never take from a hopper or storage on any machine's
+  input cell.
 - **Machines wait at a full output hopper** instead of destroying the batch, so they may sit idle where they used to lose items
   silently: **run a belt out of every output hopper.**
 - **The "Belts may take from here" switch starts off on storage** (including what you have already built) **and on for hoppers.**
@@ -40,7 +45,8 @@ stacks of output. Two of these passed only in part.
   cooked with contaminated water can poison. Both are settings, on by default ([Settings](#settings)).
 - **Safe to add to a running colony.** Bills whose recipe changed in an update bring themselves up to date.
 - **Before removing it:** take every bill this mod added off each machine's **Processes** tab, let running batches finish, and
-  **deconstruct every deep factory hopper and fabrication bay**; items on a hopper stay where they are. Otherwise the first load
+  **deconstruct every deep factory hopper and fabrication bay**; items on a hopper stay where they are. A hauler caught
+  mid-delivery by the save may log an error about a missing job at the next load and drop what it carries. Otherwise the first load
   afterwards should log an error about a missing process and drop that bill (expected, not yet checked). Bills set aside for a
   missing recipe are lost, and pipes laid under ovens stay as ordinary hidden pipe. Every mod's steps are in [Removing a
   mod](../../docs/player-guide/getting-started.md#removing-a-mod).
@@ -54,6 +60,9 @@ How to use each part, with its tables, is in the player guide's [Factory chapter
   start again by themselves.
 - **The output guard**: every factory machine waits at a full output hopper instead of losing its batch, and a batch bigger than
   one stack comes out in parts.
+- **Bring missing materials**: a switch on every factory machine (VFE Factory's, ours and any other mod's that take from
+  hoppers), off to start with. On, haulers carry the machine what its current bill still needs and its hoppers don't hold,
+  several at once on a big machine.
 - **The machining bay fills a whole stack** of anything that stacks (hand-held radios, for one), where VFE Factory stopped it at two.
 - **The automated fabrication bay**: what the fabrication bench, bioferrite shaper, Rimatomics machining table and vehicle parts
   bench make, built as bills when the game loads. The vehicle parts bills need Vehicle Framework.

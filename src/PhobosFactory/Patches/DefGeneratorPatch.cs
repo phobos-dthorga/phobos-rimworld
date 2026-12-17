@@ -43,5 +43,13 @@ public static class DefGeneratorPatch
         {
             Log.Error($"[D'thorga Factory Additions] Could not add the \"Belts may take from here\" switch; storage works as before. {error}");
         }
+        try
+        {
+            HandLoading.AddSwitches();
+        }
+        catch (Exception error)
+        {
+            Log.Error($"[D'thorga Factory Additions] Could not add the \"Bring missing materials\" switch; machines take only from their hoppers. {error}");
+        }
     }
 }

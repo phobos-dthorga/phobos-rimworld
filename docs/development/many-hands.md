@@ -66,6 +66,7 @@ Read from every job driver in `src/` (7 Dec 2026). "Several" means it lets sever
 | Spreading on a field | Farming | Already: each takes their own cells |
 | Fighting a vehicle fire with extinguishers | Framework (vehicles) | Already: each with their own extinguisher |
 | Printing at the rotary press | Radio (D'thorga Framework's crew at a bill) | From the start (Radio Framework 0.406.0, GZ20): the colonist at the bill feeds the paper; a second, sent by the Framework's crew work giver (`CompPhobosBillCrew`), stands beside the press and takes the same bill's work figure down (`JobDriver_DoBill.workLeft`, the game's own), so two print a batch in half the time. How many: `ManyHandsRule` by the press's size, 3 by 2, two. One alone still prints, at half the pace |
+| Bringing a factory machine its missing materials | Factory Additions | From the start (0.21.0): the machine is not held; each hauler counts what the others carry and what the hoppers hold, up to `ManyHandsRule` by the machine's size |
 | Moving cargo between parked vehicles | Framework (vehicles) | From the start (0.568.0): each hauler takes a share of the order, counted against the shares others are fetching. Only the player's vehicles: an order is the player's, from the Move cargo window |
 
 ### Still to switch over

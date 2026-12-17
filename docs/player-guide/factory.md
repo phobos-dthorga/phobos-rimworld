@@ -10,9 +10,10 @@ oven, and other mods' drug lab recipes as factory bills. [Back to the guide](REA
 
 - **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#factory), for this chapter.
 - **Needs Harmony, D'thorga Framework, Vanilla Expanded Framework and VFE - Factory**, loaded before it.
-- **A machine draws only from its three input cells, and nobody stocks them for it.** Pawns never carry ingredients to a machine
-  that feeds from hoppers, and a hopper at its default **Low** priority is never stocked from better storage. **Feed an ingredient
-  by belt, or raise the input hoppers' priority** (Critical works) so colonists fill them. A bill reads "Missing inputs" until fed.
+- **A machine draws only from its three input cells, and nobody stocks them for it**, unless you switch on its **Bring missing
+  materials** button ([below](#bring-missing-materials)), which starts off. Otherwise a hopper at its default **Low** priority is
+  never stocked from better storage. **Feed an ingredient by belt, raise the input hoppers' priority** (Critical works) so
+  colonists fill them, **or switch Bring missing materials on**. A bill reads "Missing inputs" until fed.
 - **Tick the ingredient in the hopper's storage filter.**
 - **Machines wait when their output hopper is full**, instead of destroying the batch. They may sit idle where they used to eat
   inputs silently: **run a belt out of every output hopper.**
@@ -93,6 +94,23 @@ given. Hoppers and chemfuel taps hand belts whatever is on them, whatever their 
 - **With Vanilla Chemfuel Expanded**, the chemfuel tap works as a factory hopper (a belt touching it pulls chemfuel; a machine whose
   input cell sits on it takes chemfuel directly), and the refinery's astrofuel bill runs on piped chemfuel, even with Combat Extended
   and Vanilla Factions Expanded - Deserters active, whose clash had switched both off.
+
+## Bring missing materials
+
+A button on every factory machine that takes from hoppers: VFE Factory's, the automated fabrication bay, and any other mod's built
+the same way. **It starts off on every machine**, including those you have already built.
+
+- **On, haulers carry the machine what its current bill still needs**, less what its input hoppers already hold and what other
+  haulers are already carrying, so nobody brings what a hopper has. It is ordinary **Hauling** work.
+- **Several haulers can carry to one machine at once**: up to 2 on a small machine, 3 on a medium one and 4 on a large one (the
+  same counts every task of ours uses). Each gathers a full load from stacks lying close together.
+- **They never take from a hopper or other storage on any factory machine's input cell**, where it waits for that machine. Output
+  hoppers and ordinary stockpiles are fair game, so one machine's output can feed the next.
+- **A bill set to repeat forever is never started by hand.** VFE Factory runs such a bill only while its hoppers hold some of every
+  material; once they do, haulers top it up. This keeps haulers from carrying off a whole stockpile for an endless bill.
+- **A machine switched off is left alone**, and so is one marked for deconstruction.
+- **The machine says what is happening**: "Haulers bring missing materials", with how many are on the way. Right-click the machine
+  with a colonist to see why none comes (no such material they may take, or enough haulers there already).
 
 ## Machines and their output
 

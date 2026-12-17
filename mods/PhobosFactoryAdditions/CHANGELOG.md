@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-18 - Draft
+
+No mod setting is new or changed: the new switch is a button on each machine. The owner's request of 18 December 2026; the design is
+docs/development/systems/factory.md, "Bring missing materials".
+
+### Added
+
+- **Haulers can bring a factory machine the materials its hoppers lack**: a "Bring missing materials" button on every factory
+  machine that takes from hoppers, VFE Factory's, the fabrication bay and other mods' alike, off to start with. On, haulers carry it
+  what its current bill still needs, several at once on a big machine, and never from a hopper on any machine's input cell. A bill
+  set to repeat forever still waits until its hoppers hold some of everything.
+
+### Save compatibility
+
+- Safe to add: every machine starts with the button off. Safe to remove, though a hauler caught mid-delivery may log an error at
+  the next load and drop what it carries.
+
 ## [0.20.1] - 2026-12-17 - Draft
 
 No setting is new or changed.

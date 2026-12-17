@@ -41,4 +41,16 @@
   <!-- The cause in the game's food poisoning message. -->
   <PhobosFactory_FoodPoisonCause_ContaminatedWater>contaminated water</PhobosFactory_FoodPoisonCause_ContaminatedWater>
   <PhobosFactory_BillRebuilt>The bill {BILL} at {MACHINE} was brought up to its recipe; anything it had counted was set down beside the machine.</PhobosFactory_BillRebuilt>
+
+  <!-- The "Bring missing materials" switch on factory machines (0.21.0). -->
+  <PhobosFactory_HandLoad>Bring missing materials</PhobosFactory_HandLoad>
+  <PhobosFactory_HandLoadDesc>When on, haulers carry this machine what its current bill still needs and its input hoppers do not hold, so it does not stand idle waiting for them. Several haulers can carry to it at once. They never take from a hopper or other storage on any factory machine's input cell.\n\nA bill set to repeat forever still waits until its hoppers hold some of every material; haulers then top it up.\n\nOff for new machines.</PhobosFactory_HandLoadDesc>
+  <PhobosFactory_HandLoadOn>Haulers will now bring the selected machines their missing materials.</PhobosFactory_HandLoadOn>
+  <PhobosFactory_HandLoadOff>The selected machines now take materials only from their hoppers.</PhobosFactory_HandLoadOff>
+  <PhobosFactory_HandLoadInspect>Haulers bring missing materials.</PhobosFactory_HandLoadInspect>
+  <PhobosFactory_HandLoadInspectBringing>Haulers bring missing materials: {COUNT} on the way.</PhobosFactory_HandLoadInspectBringing>
+  <PhobosFactory_HandLoadInspectWaiting>Haulers bring missing materials: waiting for a free hauler, or for materials they may take.</PhobosFactory_HandLoadInspectWaiting>
+  <PhobosFactory_HandLoadSwitchedOff>The machine is switched off.</PhobosFactory_HandLoadSwitchedOff>
+  <PhobosFactory_HandLoadEnoughHands>{COUNT} haulers are already bringing materials here.</PhobosFactory_HandLoadEnoughHands>
+  <PhobosFactory_HandLoadNoneToFetch>No {MATERIAL} that haulers may take.</PhobosFactory_HandLoadNoneToFetch>
 </LanguageData>

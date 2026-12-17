@@ -790,6 +790,11 @@
       "page": [{"key": "radio.industry-page", "expect": {"towns": "> 0"}}]
     }},
     "2706": [{"key": "radio.industry-broken"}],
+    "2707": {"parts": {
+      "loads": [{"key": "factory.hand-load", "expect": {"count": "> 0"}}],
+      "gathers": [{"key": "factory.hand-load", "expect": {"stacks": "> 1"}}]
+    }},
+    "2708": [{"key": "factory.hand-load-together", "expect": {"others": "> 0"}}],
     "2682": {"parts": {
       "sets solid": [{"key": "framework.heated-line", "variant": "set", "detail": "PhobosChemistry_HeatedPipe*"}],
       "runs again": [{"key": "framework.heated-line", "variant": "runs", "detail": "PhobosChemistry_HeatedPipe*"}]
