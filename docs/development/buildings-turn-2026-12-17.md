@@ -2,8 +2,9 @@
 
 **Status (17 Dec 2026):** built: every D'thorga Chemistry machine turns (the four tank-farm tanks among them), 16 top-down buildings
 of Farming, Framework, Medical, Vehicles and Water Tap, and 19 of Signals and Society with the pieces their code draws; a turned
-machine's plant looks now turn with it. 31 pictures drawn from the front or standing wait on the owner's card
-`rotation-front-pictures`; the VLF stations wait on their paid pictures (fault-read F8).
+machine's plant looks now turn with it. The 31 pictures drawn from the front or standing are to get side pictures, all of them, and
+the asphalt tank a heated pipe (the owner's answers of 17 Dec 2026, below); neither is built yet. The VLF stations wait on their paid
+pictures (fault-read F8).
 
 ## Read this first (gotchas)
 
@@ -14,8 +15,8 @@ machine's plant looks now turn with it. 31 pictures drawn from the front or stan
   facing (`PlantPort.At` and `Side` take its `Rot4`), drawn while placing and while selected. The fuel tank and the cold sphere have
   four flanged ports each; the launch silo takes kerosene and liquid oxygen from Chemistry 0.17.0 (TF7).
 - **The asphalt tank has no ports on purpose**: the owner's words of 17 Dec 2026 in the tank-farm record, "about 8,000 kg by hatch and
-  never piped", as a hot heavy line needs its own heating. The bulk silo holds dry goods. Their missing pipe marks are as designed; the
-  card `asphalt-tank-piped` asks whether that should change.
+  never piped", as a hot heavy line needs its own heating. The bulk silo holds dry goods. **The owner changed this on 17 Dec 2026**:
+  the asphalt tank takes a heated pipe (below).
 - **Why so many slipped by**: the gate's check (`tests/test_def_checks.py`) held only buildings that are not square or have a work
   spot to turning, since the QSL wall. It now holds every building a player places, from the architect menu or by installing it,
   whose picture is not joined to its neighbours'; one that cannot turn yet is listed in `config/def-checks.json`'s `notRotatable`
@@ -68,7 +69,7 @@ standing, with the head at its top, so turned it would lie on its side.
 ## Waiting on the owner: pictures drawn from the front or side
 
 A single picture drawn from the front, turned by the game, lies on its side facing east or west and stands on its head facing south.
-These are listed in `notRotatable` until the card `rotation-front-pictures` is answered:
+These stay listed in `notRotatable` until their side pictures are in; **the owner chose side pictures for all 31** (below):
 
 - **Machines with a front** (15): the anaesthesia machine, bedside oxygen stand, electrolyser, gas alarm, liquid oxygen store,
   nebuliser, oxygen concentrator, oxygen trolley, steriliser and ventilator (Medical); barometer and weather screen (Weather); the camp
@@ -78,9 +79,11 @@ These are listed in `notRotatable` until the card `rotation-front-pictures` is a
 - **A standing tower upgrade** (5): the three radars and the two microwave dishes (above).
 - **The VLF stations** (2): their own reason, fault-read F8: no turned picture and an aerial field that always lies north.
 
-## Cards
+## The owner's answers (17 Dec 2026, by card in the session)
 
-| Card | Question | Agent's lean |
-| --- | --- | --- |
-| `rotation-front-pictures` | How should buildings drawn from the front or side turn? | Paid side pictures for the 15 machines; the 11 towers stay facing north |
-| `asphalt-tank-piped` | Should the heated asphalt tank take a pipe after all? | A heated pipe, a new slice of the tank farm |
+| Card | Question | Agent's lean | **Owner's answer** |
+| --- | --- | --- | --- |
+| `rotation-front-pictures` | How should buildings drawn from the front or side turn? | Paid side pictures for the 15 machines; the 11 towers stay facing north | **Side pictures for all 31** (about 62 paid tries, a little over US$2): the towers drawn from the side too, and the radars' and dishes' heads moved to the turned tower's top |
+| `asphalt-tank-piped` | Should the heated asphalt tank take a pipe after all? | A heated pipe, a new slice of the tank farm | **A heated asphalt pipe**: a pipe that draws a little power per cell to keep asphalt runny, ports on the tank and the crude column, flanges painted on the tank, and a line that sets solid if its power fails, cleared by warming it again |
+
+Both are open work; each is built in a slice of its own, and the VLF stations still wait on F8.
