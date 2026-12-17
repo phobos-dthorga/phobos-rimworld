@@ -20,19 +20,26 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts' / 'art'))
 from export_vehicle import clip_marks, damage_marks  # noqa: E402
 
-PARTS = Path('mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/HfParts')
+THINGS = Path('mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things')
+PARTS = THINGS / 'HfParts'
+SKY_GEAR = THINGS / 'SkyGear'
 TANK_MARKS = Path('assets/phobos-vehicles/generated/bulk-tanker-damage-tank/bulk-tanker-damage-tank-1.png')
 PIXELS_PER_CELL = 128  # Every HF part is drawn at 128 picture pixels a cell (Building_PhobosDipole's MastCells, TunerCells and feed width).
 SOFT_EDGE = 1.2  # How softly a mark fades at the part's edge, picture pixels [A].
 
-# (part, pixels shrunk off its outline, share of its height from the top below which marks may fall, where the marks' crop starts: a
-# point, or for a small part the share of its outline the marks should cover, found by densest())
+# (folder, part, pixels a cell it is drawn at, pixels shrunk off its outline, share of its height from the top below which marks may
+# fall, where the marks' crop starts: a point, or for a small part the share of its outline the marks should cover, found by densest())
 PART_LIST = [
-    ('HfMastPole', 7, 0.40, (0, 0)),
-    ('HfMastTelescopic', 7, 0.45, (300, 200)),
-    ('HfMastLattice', 3, 0.40, (100, 500)),
-    ('HfAutoTuner', 3, 0.0, 0.12),
-    ('HfFeed', 1, 0.0, 0.15),
+    (PARTS, 'HfMastPole', PIXELS_PER_CELL, 7, 0.40, (0, 0)),
+    (PARTS, 'HfMastTelescopic', PIXELS_PER_CELL, 7, 0.45, (300, 200)),
+    (PARTS, 'HfMastLattice', PIXELS_PER_CELL, 3, 0.40, (100, 500)),
+    (PARTS, 'HfAutoTuner', PIXELS_PER_CELL, 3, 0.0, 0.12),
+    (PARTS, 'HfFeed', PIXELS_PER_CELL, 1, 0.0, 0.15),
+    # The tracking beams' open stands (batch 2 of damage-marks.md's Next, Signals and Society 0.510.0): struts on the grass, where the
+    # game's scratches fell between them, so they are off and these lie on the feet, hub and box. Each picture is the whole stand, drawn
+    # 256 px across its footprint (2 and 3 cells); the head turns above it, drawn by the sky mount.
+    (SKY_GEAR, 'TrackingBeamStand', 128, 5, 0.0, 0.30),
+    (SKY_GEAR, 'TrackingBeamHeavyStand', 256 / 3, 4, 0.0, 0.30),
 ]
 
 
@@ -68,16 +75,16 @@ def densest(marks, mask, box, goal, step=16):
     return best
 
 
-def export(name, shrink, below, start):
-    picture = Image.open(PARTS / f'{name}.png').convert('RGBA')
-    marks = damage_marks(TANK_MARKS, 1, pixels_per_cell=PIXELS_PER_CELL)
+def export(folder, name, pixels_per_cell, shrink, below, start):
+    picture = Image.open(folder / f'{name}.png').convert('RGBA')
+    marks = damage_marks(TANK_MARKS, 1, pixels_per_cell=pixels_per_cell)
     box = (0, 0, picture.width, picture.height)
     mask = part_mask(picture, shrink, below)
     if isinstance(start, float):
         start = densest(marks, mask, box, start)
     clipped = clip_marks(marks, mask, box, start)
     print(f'{name}: marks from {start}, covering {covered(clipped, mask):.0%} of its outline')
-    out = PARTS / f'{name}_Damage.png'
+    out = folder / f'{name}_Damage.png'
     clipped.save(out)
     print('wrote', out)
     return picture, clipped

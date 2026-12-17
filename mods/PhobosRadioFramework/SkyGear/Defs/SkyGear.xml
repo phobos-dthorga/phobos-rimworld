@@ -25,6 +25,8 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1.3,1.95)</drawSize>
       <drawOffset>(0,0,0.55)</drawOffset>
+      <!-- The game's scratches kept on its base plate, off the bare ground round it (damage-marks.md, batch 2; scripts/art/damage_rect.py measured it). -->
+      <damageData><rect>(0.35,0.3,0.3,0.3)</rect></damageData>
     </graphicData>
     <statBases>
       <MaxHitPoints>80</MaxHitPoints>
@@ -88,6 +90,8 @@
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1.9,2.85)</drawSize>
       <drawOffset>(0,0,0.85)</drawOffset>
+      <!-- The game's scratches kept on its base plate, off the bare ground round it (damage-marks.md, batch 2; scripts/art/damage_rect.py measured it). -->
+      <damageData><rect>(0.25,0.2,0.5,0.5)</rect></damageData>
     </graphicData>
     <statBases>
       <MaxHitPoints>120</MaxHitPoints>
@@ -159,6 +163,9 @@
         <volume>(1.2,0.6,1.2)</volume>
       </shadowData>
     </graphicData>
+    <!-- An open stand on the grass, where the game's scratches fell between the struts: they are off, and our own marks lie on its feet, hub
+         and box instead (the damage marks comp below; damage-marks.md, batch 2). -->
+    <drawDamagedOverlay>false</drawDamagedOverlay>
     <size>(2,2)</size>
     <fillPercent>0.3</fillPercent>
     <pathCost>50</pathCost>
@@ -207,6 +214,20 @@
         <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <!-- Soot and tears on the stand below half its hit points, as the wire antennas' masts (Framework 0.749.0's damage marks). -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosDamageMarks">
+        <marks>
+          <li>
+            <belowHealth>0.5</belowHealth>
+            <graphicData>
+              <texPath>Phobos/Radio/Things/SkyGear/TrackingBeamStand_Damage</texPath>
+              <graphicClass>Graphic_Single</graphicClass>
+              <shaderType>Transparent</shaderType>
+              <drawSize>(2,2)</drawSize>
+            </graphicData>
+          </li>
+        </marks>
+      </li>
     </comps>
     <modExtensions>
       <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
@@ -248,6 +269,8 @@
         <volume>(1.9,0.8,1.9)</volume>
       </shadowData>
     </graphicData>
+    <!-- An open stand, as the light tracking beam's: the game's scratches off, our own marks on its feet, hub and box (damage-marks.md, batch 2). -->
+    <drawDamagedOverlay>false</drawDamagedOverlay>
     <size>(3,3)</size>
     <fillPercent>0.3</fillPercent>
     <pathCost>50</pathCost>
@@ -297,6 +320,20 @@
         <pipeNet>PhobosRadio_FeedlineNet</pipeNet>
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
+      <!-- Soot and tears on the stand below half its hit points, as the light one's. -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosDamageMarks">
+        <marks>
+          <li>
+            <belowHealth>0.5</belowHealth>
+            <graphicData>
+              <texPath>Phobos/Radio/Things/SkyGear/TrackingBeamHeavyStand_Damage</texPath>
+              <graphicClass>Graphic_Single</graphicClass>
+              <shaderType>Transparent</shaderType>
+              <drawSize>(3,3)</drawSize>
+            </graphicData>
+          </li>
+        </marks>
+      </li>
     </comps>
     <modExtensions>
       <li Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension">
@@ -343,6 +380,8 @@
       <shadowData>
         <volume>(2.2,0.8,2.2)</volume>
       </shadowData>
+      <!-- The game's scratches kept on its round turntable, off the bare ground round it (damage-marks.md, batch 2; scripts/art/damage_rect.py measured it). -->
+      <damageData><rect>(0.5,0.52,2,1.95)</rect></damageData>
     </graphicData>
     <size>(3,3)</size>
     <fillPercent>0.4</fillPercent>
@@ -496,6 +535,8 @@
       <shadowData>
         <volume>(2.2,0.8,2.2)</volume>
       </shadowData>
+      <!-- The game's scratches kept on its round turntable, off the bare ground round it (damage-marks.md, batch 2; scripts/art/damage_rect.py measured it). -->
+      <damageData><rect>(0.5,0.52,2,1.95)</rect></damageData>
     </graphicData>
     <size>(3,3)</size>
     <fillPercent>0.4</fillPercent>

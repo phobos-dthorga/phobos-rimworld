@@ -16,6 +16,8 @@
       <texPath>Phobos/Farming/FieldBin/FieldBin</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3, 3)</drawSize>
+      <!-- The game's scratches kept on its round roof, off the bare ground round it (damage-marks.md, batch 2; scripts/art/damage_rect.py measured it). -->
+      <damageData><rect>(0.57,0.58,1.85,1.88)</rect></damageData>
     </graphicData>
     <size>(3, 3)</size>
     <altitudeLayer>Building</altitudeLayer>
@@ -58,6 +60,8 @@
       <texPath>Phobos/Farming/Silo/Silo</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(4, 4)</drawSize>
+      <!-- The game's scratches kept on its round roof, off the bare ground round it (damage-marks.md, batch 2; scripts/art/damage_rect.py measured it). -->
+      <damageData><rect>(1.23,1.05,2,2)</rect></damageData>
     </graphicData>
     <size>(4, 4)</size>
     <altitudeLayer>Building</altitudeLayer>

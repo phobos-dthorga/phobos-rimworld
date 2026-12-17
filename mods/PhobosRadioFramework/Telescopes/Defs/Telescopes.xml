@@ -83,6 +83,8 @@ The colony's own machines drown what it listens for, so build it well away from 
       <shadowData>
         <volume>(6,2.4,6)</volume>
       </shadowData>
+      <!-- The game's scratches kept on its round tower, off the bare ground round it (damage-marks.md, batch 2; scripts/art/damage_rect.py measured it). -->
+      <damageData><rect>(1.12,1.12,4.72,4.75)</rect></damageData>
     </graphicData>
     <uiIconPath>Phobos/Radio/Things/Telescopes/GreatDishIcon</uiIconPath>
     <uiOrder>2113.7</uiOrder>
@@ -200,6 +202,8 @@ Its walls keep out most of the colony's own noise, which a telescope in the open
       <texPath>Phobos/Radio/Things/Telescopes/GreatBowl</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(28.5,28.5)</drawSize>
+      <!-- The game's scratches kept on its round bowl, off the bare ground round it (damage-marks.md, batch 2; scripts/art/damage_rect.py measured it). -->
+      <damageData><rect>(3.9,3.65,17.18,17.77)</rect></damageData>
     </graphicData>
     <uiIconPath>Phobos/Radio/Things/Telescopes/GreatBowlIcon</uiIconPath>
     <uiOrder>2113.8</uiOrder>

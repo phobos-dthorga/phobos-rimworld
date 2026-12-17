@@ -5,6 +5,27 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.510.0] - 2026-12-17 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.755.0. Batch 2 of the damage marks' Next list (docs/development/damage-marks.md).
+Where each building's scratches may fall, and the tracking beams' marks, are the agent's, measured from the pictures, for the owner to revise.
+
+### Added
+
+- **The tracking beams show their damage on the stand**: below half their hit points, soot and tears show on the feet, the hub and the box,
+  turning with the stand, and they clear once it is repaired. The scattered scratches that fell on the grass between the struts are gone.
+
+### Changed
+
+- **Scratches stay on round and odd-shaped buildings**: on the great dish, the great bowl, the satellite dish, the bounce array, the
+  medium-range launcher and the long-range fire control, a damaged building's scratches now fall on the building itself, never on the bare
+  ground in its corners or beside it, in every facing. The sky antennas' scratches keep to their base plate. The radars, the microwave
+  dishes, the silos and the other launchers stand on square pads and are unchanged.
+
+### Save compatibility
+
+- Safe both ways. Nothing is saved: a building already damaged shows the new placing at once.
+
 ## [0.509.0] - 2026-12-17 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.755.0.

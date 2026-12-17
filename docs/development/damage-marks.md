@@ -3,7 +3,8 @@
 **Status (17 Dec 2026):** built in D'thorga Framework 0.749.0 and D'thorga Chemistry 0.16.0: the shared mark and its rule, the building drawer, the
 vehicles' two drawers made one, and the tank farm's four round stores marked. Batch 1 of "Next", our vehicles with no damage looks, is built in
 D'thorga Vehicles 0.163.0 and D'thorga Farming 0.19.0, but for the submarine hulls. Batch 3, the HF wire antennas, is built in D'thorga Framework
-0.752.0 and D'thorga Signals and Society 0.507.0. Batches 2 and 4 are not built.
+0.752.0 and D'thorga Signals and Society 0.507.0. Batch 2, the round and odd-shaped buildings, is built in D'thorga Signals and Society 0.510.0
+and D'thorga Farming 0.20.0. Batch 4, the machine parts, is not built: it waits until parts carry roles.
 
 The owner asked on 17 Dec 2026 whether the new chemical silos had damage marks, and what else would gain from them, and then "Maybe it's worthwhile
 unifying this code too", and "Go ahead, build the shared damage-marks model". It follows their card of 11 Dec 2026 on the machine model
@@ -124,6 +125,59 @@ real wire, which mostly keeps working until it parts. The marks show only soot a
 The only extra work is the comp's look when the game reports the antenna's hit points changed, and one mesh rebuild of its section each time
 the antenna crosses half its hit points, either way.
 
+## Round and odd-shaped buildings (batch 2)
+
+**Built on 17 Dec 2026 in D'thorga Signals and Society 0.510.0 and D'thorga Farming 0.20.0**, from the owner's list: the radio's dishes and
+radars, the launch silo and the missile launchers, the gas holder, the lime kiln, the grain silo and the field bin. A look through the Defs
+found more of the radio's sky gear and air defence of the same kind, and those were judged too.
+
+**What the game does, from its code** (`SectionLayer_BuildingsDamage` and `BuildingsDamageSectionLayerUtility`): with no `damageData`, a
+building gets only scratches (corners and edges need their own pictures in `damageData`). It has 3, plus one for every 1.85 cells of area
+past four, each a square up to a cell across (half the shorter side of its rectangle, at most 1), and they are spread evenly over a rectangle
+that is the whole footprint unless `damageData`'s `rect` narrows it. The rect is in cells from the footprint's lower-left corner, and the
+game turns it with the building (the `rect` itself for north, mirrored or swapped for the other facings). A `Graphic_Single` picture turns
+too, so one rect follows the picture in all four facings. So the fault on a round picture is scratches on the bare ground in its
+corners, never corner marks.
+
+**How each was judged**: each picture laid on its footprint's cells, then, for those that needed it, `scripts/art/damage_rect.py`. That
+script finds the largest rectangle inside the picture's solid outline (kept 0.12 cells inside its rim) and draws it on the building, with
+the scratches the game would place for three buildings of different ID at their last hit point, all shown. Every result was looked at laid on
+its building before it shipped. The rects are agent placements, measured from the pictures, for the owner to revise; run the script again
+after a picture changes, and it says whether each Def still carries its figure.
+
+| Building | What its picture is | What it got |
+| --- | --- | --- |
+| Gap filler, air search and long-range radars | A square concrete pad, filled | Nothing |
+| Microwave dish, large microwave dish | A square pad | Nothing |
+| Launch silo, strike and interceptor silos, the anti-satellite launcher | A square pad | Nothing |
+| Short- and long-range air-defence launchers | A square pad with cut corners | Nothing |
+| Short- and medium-range fire control | A solid box with corner feet | Nothing |
+| Gas holder, lime kiln | A square pad; a brick slab filling its cells | Nothing (Chemistry unchanged) |
+| Great dish (7 by 7) | A round tower | Rect (1.12,1.12,4.72,4.75) |
+| Great bowl (25 by 25) | A round bowl: about 340 scratches, many of them on the corners' grass | Rect (3.9,3.65,17.18,17.77) |
+| Satellite dish, bounce array | A round turntable on corner feet (one picture) | Rect (0.5,0.52,2,1.95) |
+| Sky antenna, large sky antenna | A tall picture lifted off its cell: the cell's top half is the bare pole over grass | Rect on the base plate: (0.35,0.3,0.3,0.3) and (0.25,0.2,0.5,0.5) |
+| Medium-range launcher | A trailer bed with legs and wheels standing out | Rect on the bed: (0.72,0.67,1.57,1.55) |
+| Long-range fire control | Two cabins, with bare ground beside the small one | Rect on the big cabin: (0.5,1.7,3,1.77) |
+| Field bin (3 by 3) | A round roof | Rect (0.57,0.58,1.85,1.88) |
+| Grain silo (4 by 4) | A round roof set right, with its fan box on the left | Rect (1.23,1.05,2,2) |
+| Tracking beam, heavy tracking beam | An open stand of struts on the grass, under a turning head | The game's scratches off, our own mark on |
+
+**The tracking beams are the HF wire antennas' case on a small scale**: a rectangle cannot follow the struts, and the head turns as it tracks,
+so it covers nothing for certain. So, as for the wire antennas, `drawDamagedOverlay` is off, and one shared mark shows below half their hit
+points (agent choice, as the tank farm's and the antennas', for the owner to revise). It is a picture laid over the whole stand
+(`CompProperties_PhobosDamageMarks` with a `graphicData`, as the tank farm's), made free from the bulk tanker's damage masters by
+`assets/phobos-radio/export_damage.py`, clipped to the stand's outline shrunk by a few pixels, so the marks lie on its feet, hub, box and
+thicker struts, never on the grass. It turns with the stand.
+
+**Agent choices, for the owner to revise**: a rect, and none of our own marks, for every round building with a solid outline, since the game's
+scratches then sit on it and cost nothing new; the small cabin of the long-range fire control and the corner feet of the satellite dish take
+no scratches. **The radio's other upright antennas** keep the game's marks, as batch 3 found (their footprints sit under their pictures).
+
+**Cost** (the radio's rule that a design states its cost): a rect costs nothing. It only moves where the game prints scratches it prints
+already. The tracking beams' mark is the shared one: nothing a frame or a tick, one comp look when the game reports their hit points
+changed, and one mesh rebuild of their section when they cross half, either way.
+
 ## Other factions
 
 A mark is presentation only and works on any faction's building or vehicle: a raider's damaged truck and an enemy base's holed tank show the same marks.
@@ -133,9 +187,9 @@ A building with no marks costs one comp lookup when its hit points change.
 
 1. **Vehicles with no damage looks yet**: built for all but the submarine hulls (above, "The vehicles with none"). The hulls' pictures can be made
    the same free way once their art is drawn: the strategic submarine's waits on the card sh-outside-drawing.
-2. **Round or odd-shaped buildings without a fitted rect** (`damageData`), where the game's corner marks may not sit on the picture: the radio's dishes
-   and radars, the launch silo and the missile launchers, the gas holder, the lime kiln, the grain silo and the field bin. Each wants a look at its
-   picture first: a square pad, as the tanks have, needs nothing.
+2. ~~**Round or odd-shaped buildings without a fitted rect**~~: built (Signals and Society 0.510.0, Farming 0.20.0), "Round and odd-shaped
+   buildings" above. Ten got a rect, the two tracking beams our own mark, and the rest stand on square pads and need nothing. A new
+   round building gets its rect from `scripts/art/damage_rect.py` (add it to the script's table).
 3. ~~**The HF antennas**~~: built (Framework 0.752.0, Signals and Society 0.507.0), "The HF wire antennas" above. The upright antennas (the trap
    vertical, the Yagis and the masts of the radio's other bands) keep the game's marks, as their footprints sit under their pictures.
 4. **Machine parts**: the chemistry works' machines could show a worn part's mark once their parts carry roles worth showing.

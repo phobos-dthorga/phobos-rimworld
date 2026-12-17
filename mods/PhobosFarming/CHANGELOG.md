@@ -4,6 +4,20 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-17 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.753.1. Batch 2 of the damage marks' Next list (docs/development/damage-marks.md);
+where the scratches may fall is the agent's, measured from the pictures, for the owner to revise.
+
+### Changed
+
+- **Scratches stay on the grain silo and the field bin**: a damaged one's scratches now fall on its round roof, never on the bare ground in
+  its corners, in every facing.
+
+### Save compatibility
+
+- Safe both ways. Nothing is saved: a silo already damaged shows the new placing at once.
+
 ## [0.19.1] - 2026-12-17 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.753.1.

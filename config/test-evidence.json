@@ -1627,6 +1627,10 @@
       "marks shown": [{"key": "framework.damage-mark", "variant": "shown", "detail": "PhobosRadio_*"}],
       "gone when repaired": [{"key": "framework.damage-mark", "variant": "hidden", "detail": "PhobosRadio_*"}]
     }},
+    "2674": {"parts": {
+      "marks shown": [{"key": "framework.damage-mark", "variant": "shown", "detail": "PhobosRadio_TrackingBeam*"}],
+      "gone when repaired": [{"key": "framework.damage-mark", "variant": "hidden", "detail": "PhobosRadio_TrackingBeam*"}]
+    }},
     "2649": {"parts": {
       "chemfuel in": [{"key": "framework.plant-link-evened", "variant": "in PhobosChemistry_FuelTank"}],
       "chemfuel out": [{"key": "framework.plant-link-evened", "variant": "out PhobosChemistry_FuelTank"}]
