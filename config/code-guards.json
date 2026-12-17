@@ -126,6 +126,10 @@
         {
           "path": "src/PhobosFramework.Vehicles/SetOut/CaravanCooking.cs",
           "why": "kept inside the world component, so it goes with the game, and guarded against the clock going back"
+        },
+        {
+          "path": "src/PhobosRadio.Irbm/IrbmInterception.cs",
+          "why": "not an answer kept by tick: the tick an engaged warhead is to be stopped, saved on InterRim Ballistic Missile's own missile and read back as it loads, so emptying it on load as TickCache does would lose the stop; keyed by the missile, and an earlier game's are let go when the world changes (TB25)"
         }
       ]
     },

@@ -144,12 +144,7 @@ public static class MissileStrikes
     /// <summary>A missile defence stopped it before it arrived.</summary>
     public static void Stopped(WorldObject_PhobosMissile missile, string by)
     {
-        bool theirs = missile.HostileToPlayer;
-        Find.LetterStack.ReceiveLetter(
-            "PhobosMissile_StoppedLabel".Translate(),
-            (theirs ? "PhobosMissile_StoppedTheirs" : "PhobosMissile_StoppedOurs").Translate(missile.ToName.Named("PLACE"), by.Named("BY")),
-            theirs ? LetterDefOf.PositiveEvent : LetterDefOf.NegativeEvent, new GlobalTargetInfo(missile.To));
-        FrameworkMod.Logger.Info($"A missile bound for {missile.ToName} was stopped by {by}.");
+        MissileDefence.TellStopped(missile.ToName, by, new GlobalTargetInfo(missile.To), missile.HostileToPlayer);
         if (Seen.Wants("framework.missile-stopped", null)) Seen.Note("framework.missile-stopped", null, missile.ToName, by);
     }
 

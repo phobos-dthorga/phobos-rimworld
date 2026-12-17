@@ -20,7 +20,9 @@ public sealed class IncomingMissile
     public Action<int, string> Stop = null!;
 }
 
-/// <summary>Another mod's missiles in flight, for our defence to meet (TB25: InterRim Ballistic Missile's, from the Radio Framework's tie-in).</summary>
+/// <summary>Another mod's missiles in flight, for our defence to meet (TB25: InterRim Ballistic Missile's, from the Radio Framework's tie-in,
+/// Signals and Society 0.515.0). A source lists only warheads flying at the colony's side and not yet stopped; one it has been told to stop
+/// must leave its list, or the next look would send more at it.</summary>
 public interface IIncomingMissileSource
 {
     /// <summary>Whether any could be in the air now: a cheap check, asked before <see cref="Collect"/>.</summary>
@@ -132,6 +134,17 @@ public static class MissileDefence
                 Seen.Note("framework.missile-engaged", null, by, sent.ToString(),
                     new[] { new KeyValuePair<string, double>("sent", sent), new KeyValuePair<string, double>("ticksLeft", left) });
         }
+    }
+
+    /// <summary>The letter for a missile a defence stopped (Framework 0.759.0): one for every source, ours and another mod's, so a stopped
+    /// warhead reads the same whoever made it. <paramref name="theirs"/>: it was hostile to the player, so its stopping is good news.</summary>
+    public static void TellStopped(string place, string by, GlobalTargetInfo at, bool theirs)
+    {
+        Find.LetterStack.ReceiveLetter(
+            "PhobosMissile_StoppedLabel".Translate(),
+            (theirs ? "PhobosMissile_StoppedTheirs" : "PhobosMissile_StoppedOurs").Translate(place.Named("PLACE"), by.Named("BY")),
+            theirs ? LetterDefOf.PositiveEvent : LetterDefOf.NegativeEvent, at);
+        FrameworkMod.Logger.Info($"A missile bound for {place} was stopped by {by}.");
     }
 
     /// <summary>Why a ready interceptor bay is not firing now, for its inspect line; null when it has nothing to say.</summary>

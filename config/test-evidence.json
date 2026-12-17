@@ -1667,6 +1667,9 @@
       "stopped": [{"key": "framework.missile-stopped"}]
     }},
     "2656": [{"key": "framework.missile-launch", "variant": "tube", "expect": {"km": "> 0"}}],
+    "2683": {"parts": {
+      "stopped where met": [{"key": "radio.irbm-missile-stopped", "variant": "met"}]
+    }},
     "2663": {"parts": {
       "penetrator": [{"key": "framework.missile-warhead", "variant": "Penetrator"}],
       "submunitions": [{"key": "framework.missile-warhead", "variant": "Submunitions", "expect": {"bomblets": ">= 2"}}],

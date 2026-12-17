@@ -286,8 +286,11 @@ plan and a working two-way radio to fly into one.
   it**, and only if more of its flight is left than the interceptor's 2 game minutes. **Build radar first**: without one it never fires,
   and its inspect line says so. **Two silos send two at one warhead**; a warhead engaged is stopped, with no dice. A letter says when one
   was stopped.
-- **Who fires at you today**: no other faction fires these missiles yet. InterRim Ballistic Missile's missiles are not met by our interceptors yet.
-  In development mode, "Missiles: a hostile missile at this colony" sends one from the nearest hostile town, to try the defence.
+- **Who fires at you today**: no other faction fires these missiles yet. **With InterRim Ballistic Missile, its warheads are met too**:
+  an enemy's missile coming down near your colony is engaged by the same rules, two at a warhead, once your radar holds it. It is
+  stopped where they meet it, never lands, and our letter says so; that mod's own anti-air missiles keep working beside ours, and
+  whichever reaches it first takes it out. In development mode, "Missiles: a hostile missile at this colony" sends one from the
+  nearest hostile town, to try the defence.
 - **Two keys** (setting **Two keys to launch a strike**, D'thorga Framework, General page, on by default): pressing Fire at a strike
   silo calls the two nearest colonists who are awake, calm and willing to do violence; the missile goes once both have turned their
   keys, and **Stand down** calls it off. A submarine fires only with two such people aboard. Interceptors still fire by themselves.

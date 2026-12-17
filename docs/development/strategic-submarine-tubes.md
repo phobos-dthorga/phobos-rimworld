@@ -6,8 +6,8 @@ differs from the rows. **The owner answered the seven cards on 17 Dec 2026** ([t
 Signals and Society 0.506.0 let a strike go at anyone, as an act of war, give the silo a real missile of the player's choice, and add three
 warheads (penetrator, submunitions, high burst). Framework 0.753.0 builds two keys (TB16), behind its own setting, and Framework 0.755.0 with Signals and Society 0.509.0 the standing order
 (TB17). Framework 0.757.0 with Signals and Society 0.513.0 and Patches 0.64.0 build our own nuclear warhead (TB9d), with D'thorga's strike
-moved into the Framework's core; its three open questions are cards. The other loads (TB19) and the IRBM tie-in's interception (TB25) are not
-built yet. Part H of
+moved into the Framework's core; its three open questions are cards. Framework 0.759.0 with Signals and Society 0.515.0 build the IRBM
+tie-in's interception (TB25); its open question is a card. The other loads (TB19) are not built yet. Part H of
 [the strategic submarine](strategic-submarine.md#part-h-her-tubes-sb47-to-sb51) (SB47 to SB51) and its SB62, taken up as one record because
 the boat's tubes and a land silo are the same thing at two sizes. Its cards are the `tb-` entries in `config/decisions.json`.
 
@@ -109,7 +109,7 @@ radios off the air, 40 killed by sums [authored], 120 uranium [authored]. InterR
 | TB22 | **The warning is the sums'** [S: a boat close to a coast gives little] | How long is left when the radar first holds it follows from where it was launched, how high it flies and the radar's reach, all already summed. Nothing is set | **Changes** the value of a far-seeing radar | — |
 | TB23 | **Reach and fly-out** [authored] | The interceptor meets a warhead coming down within 200 km of the battery [authored, a terminal-defence class], flying 2 game minutes (83 ticks) to it [authored]; a warhead first held with less than that left arrives | **Stops** a warning too late being enough | — |
 | TB24 | **Two at a warhead, no dice** [A, card `tb-interception`] | Each warhead that one interceptor would meet is stopped by it, and a battery with two ready sends two, as real batteries fire a pair [S] where the real outcome is uncertain. A decoy is a warhead to it. More warheads than interceptors: the rest come through, first come first served | **Lets** a colony see why one got through. **Noticed by** the letter, which says what was stopped and what was not | — |
-| TB25 | **Against IRBM's missiles** [C: its missiles are world objects; our radar sees them] | The same battery stops InterRim Ballistic Missile's warheads flying at the colony, through the Radio Framework's tie-in for it; that mod's own interceptors keep working beside ours | **Noticed by** that mod's letters (it never sends one for a missile that did not arrive) | — |
+| TB25 | **Against IRBM's missiles** [C: its missiles are world objects; our radar sees them] | The same battery stops InterRim Ballistic Missile's warheads flying at the colony, through the Radio Framework's tie-in for it; that mod's own interceptors keep working beside ours | **Noticed by** our letter saying it was stopped; that mod sends none, as it never sends one for a missile that did not arrive | — |
 | TB26 | **A treaty that limits batteries** [S: the 1972 treaty limited each side to few sites] | A treaty kind for the Diplomacy page, when treaties are built | **Noticed by** the trust ledger | — |
 | TB27 | **The colony's own missiles are never targets** [A] | It reads only missiles hostile to the player | — | — |
 
@@ -179,6 +179,14 @@ Asked 17 Dec 2026, built with the agent's lean [A] for the owner to revise:
 | `tb-nuclear-town` | What does it do to a town with no map open? | The town stands and loses 40 people by sums |
 | `tb-nuclear-neighbours` | Does it reach neighbouring maps? | Only the struck map |
 
+### Cards waiting (TB25)
+
+Asked 17 Dec 2026, built with the agent's lean [A] for the owner to revise:
+
+| Card | The question | Built as |
+| --- | --- | --- |
+| `tb-irbm-alongside` | Do ours also go at a warhead that mod's own interceptors are after? | Yes, regardless: whichever meets it first takes it out |
+
 ## What a next game would need
 
 The flight's sums (`BallisticRule`) and the defence's (`MissileDefenceRule`) are game-free, in the Framework's `Rules/` with tests, and so
@@ -200,8 +208,15 @@ What each version delivered is in the mods' changelogs. Where the build differs 
 - **The satellite missile's launcher is not folded in** (TB4): it keeps its own code until its card is answered.
 - **Her tubes are strike-only** [A]: each tube holds one load by its Def name, loaded from her hold, so a tube could hold an
   interceptor later, but no tube fires one yet.
-- **TB25 is not built**: the defence stops missiles of ours (any faction's launch of our missile), through one source of incoming
-  missiles that another mod's tie-in can add to (`IIncomingMissileSource`); the IRBM tie-in's source waits.
+- **InterRim Ballistic Missile's warheads are a second source of incoming missiles** (TB25, Signals and Society 0.515.0) [C]: its
+  tie-in (`PhobosRadio.Irbm`, `IrbmInterception`) gives the defence every warhead of a faction hostile to the colony that the mod itself
+  counts as incoming, leaving out its anti-air missiles. Its missiles fly in stages of steady acceleration with no fixed arrival time,
+  so the time left is worked out from where each is and how fast it goes, over its own stages (`StagedFlightRule`, game-free, in the
+  Framework's `Rules/` with tests). An engaged warhead is taken out of the world when our interceptors meet it, or as it would arrive if
+  the sums ran short, as that mod's own interceptors take one out, so its arrival letter never comes; ours (`MissileDefence.TellStopped`,
+  shared with our own missiles) says so. The stop is saved on that mod's own missile, in two keys of ours. Our radar's hold on its
+  missiles was already there (`IrbmRadar`, Radio 0.74.0). A development action, **Missiles: an InterRim Ballistic Missile warhead at
+  this colony**, launches one through that mod's own launch.
 - **Radar holds a missile through Signals and Society** (TB21): without it, a silo says it waits for a radar and never fires.
 - **A strike settles by sums on a town with no map open** (TB7): the town loses people as a beaten raid's losses do, in the same
   `TownLosses` lists, and remembers being struck in its past by the living sky's own "struck from the air" (LR11), which knocks out

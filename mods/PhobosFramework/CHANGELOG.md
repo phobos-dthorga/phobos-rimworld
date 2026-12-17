@@ -4,6 +4,21 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.759.0] - 2026-12-17 - Draft
+
+For D'thorga Signals and Society 0.515.0's interceptors against InterRim Ballistic Missile's warheads (docs/development/strategic-submarine-tubes.md,
+TB25). No setting is new or changed.
+
+### For modders
+
+- For modders: StagedFlightRule (Rules) gives the time left of a flight in stages of steady acceleration, for a warhead with no fixed
+  arrival time. MissileDefence.TellStopped sends the letter for a stopped missile from any source, so another mod's warheads read as ours
+  do; our own missiles' stopping now sends it through the same call.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
 ## [0.758.0] - 2026-12-17 - Draft
 
 For D'thorga Chemistry 0.18.0's heated asphalt pipe, the tank farm's TF8, from the owner's card asphalt-tank-piped (docs/development/tank-farm.md).

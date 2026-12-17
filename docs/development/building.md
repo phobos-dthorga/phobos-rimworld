@@ -158,9 +158,9 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio` | 32 | 3 | 0 | 0 |
 | `PhobosRadio.CombatExtended` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
-| `PhobosRadio.Irbm` | 1 | 0 | 0 | 0 |
+| `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-307 patched methods named in attributes, 45 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+311 patched methods named in attributes, 45 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -667,11 +667,15 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosRadio.Irbm</code>: 1 patched method</summary>
+<details><summary><code>PhobosRadio.Irbm</code>: 5 patched methods</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosRadio.Irbm/`) |
 | --- | --- | --- |
 | `RadarUtility.IsMissileDetected` | postfix | `IrbmRadar.cs` |
+| `WorldObject_Missile.OnArrived` | prefix | `IrbmInterception.cs` |
+| `WorldObject_Missile.PostAdd` | postfix | `IrbmInterception.cs` |
+| `WorldObjectComp_Missile.CompTick` | prefix | `IrbmInterception.cs` |
+| `WorldObjectComp_Missile.PostExposeData` | postfix | `IrbmInterception.cs` |
 
 </details>
 <!-- end generated -->

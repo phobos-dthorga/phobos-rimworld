@@ -5,6 +5,31 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.515.0] - 2026-12-17 - Draft
+
+TB25 of the submarine's tubes record (docs/development/strategic-submarine-tubes.md), on the owner's card tb-interception: by sums, two at
+each. Whether ours also go at a warhead that mod's own interceptors are already after is the agent's choice for the owner to revise (card
+tb-irbm-alongside). No setting is new or changed. Needs D'thorga Framework 0.759.0.
+
+### Added
+
+- **Our interceptor silos meet InterRim Ballistic Missile's warheads too**: an enemy's missile from that mod, coming down near the colony,
+  is engaged by the same rules as ours (two at a warhead, once a radar holds it, no dice). It is stopped where the interceptors meet it
+  and never lands, so that mod sends no letter for it; our letter says it was stopped. That mod's own anti-air missiles keep working
+  beside ours, and whichever reaches it first takes it out.
+- A development action, **Missiles: an InterRim Ballistic Missile warhead at this colony**, launches one of that mod's tactical missiles
+  from the nearest hostile town through its own launch, so the defence can be tried.
+
+### For modders
+
+- For modders: the InterRim Ballistic Missile tie-in (PhobosRadio.Irbm) registers an IIncomingMissileSource with the Framework's missile
+  defence; its missiles' time left comes from the Framework's StagedFlightRule over their own stages.
+
+### Save compatibility
+
+- Safe to add to a running save. A warhead engaged but not yet met is saved on that mod's own missile, in two keys of ours that it
+  ignores if this mod is removed.
+
 ## [0.514.0] - 2026-12-17 - Draft
 
 The owner's answer to vlf-tower-passing, 17 Dec 2026: "Split the hall from the towers" (docs/development/submarine-signals.md, "The aerial's
