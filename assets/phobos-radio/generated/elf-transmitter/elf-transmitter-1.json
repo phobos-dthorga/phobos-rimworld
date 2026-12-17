@@ -1,0 +1,34 @@
+{
+  "file": "elf-transmitter-1.png",
+  "sha256": "6705705b25920b5ed1f58d00fb24afbef8e14c10381572ce66ee4f61c8c4f9dc",
+  "date": "2026-12-17T16:01:41",
+  "prompt": "ALMOST STRAIGHT-DOWN VIEW, LIKE A MAP: the camera looks nearly straight down from high above, tipped only a little.\n\nCreate an ORIGINAL game building sprite of an extremely-low-frequency radio transmitter. In the bottom half of the canvas: a square concrete transmitter hall seen from above, its flat grey roof with two large square cooling vents and a small red warning lamp. A thick black cable and a row of heavy grey ceramic insulators lead out of the top of the hall toward the top edge of the canvas, where a single tall wooden pole stands with three wires running on off the top edge.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, muted steel greys, brick red and copper, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nDraw ONLY the station, alone on a plain pure white background. No text, letters, numbers, logos, people, animals, trees, roads or ground. No shadow outside the object.",
+  "seed": 1,
+  "size": [
+    1024,
+    2048
+  ],
+  "request_file": "assets/phobos-radio/requests/elf-huts-paid.json",
+  "generator": "OpenAI gpt-image-2 through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "asked_by": "D'thorga Companion's art and sound plugin, with the owner's own key",
+  "cost_usd": null,
+  "cost_is_estimate": true,
+  "cost_note": "what it cost is in the Companion, under what plugins did and in the month's sum",
+  "returned_size": [
+    1024,
+    2048
+  ],
+  "references": [
+    {
+      "image": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/CoastStation.png",
+      "sha256": "4f56827916016153b6a1ee4b2c533ab2da691727ee67b342fc958edcde900686",
+      "role": "our approved coast station from the same mod: match its outline weight, steel palette, lattice and wire drawing only; do not copy its viewpoint or shape: this station is seen almost straight down, its towers in a long line"
+    }
+  ]
+}
