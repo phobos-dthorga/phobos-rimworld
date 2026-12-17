@@ -17,6 +17,9 @@ public static class PlantPictures
     /// <summary>The button that empties a gas holder.</summary>
     public static readonly Texture2D LetOut = KitIcons.Get("Phobos/Plants/LetOut");
 
+    /// <summary>The button that has a tank or silo emptied out (Framework 0.746.0).</summary>
+    public static readonly Texture2D EmptyOut = KitIcons.Get("Phobos/Plants/EmptyOut");
+
     static readonly Texture2D[] Pictures = Load();
 
     /// <summary>One of the little pictures, for what is drawn on the map.</summary>

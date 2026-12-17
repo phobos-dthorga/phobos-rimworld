@@ -9,6 +9,8 @@ the liquid pipe, from the kerosene still, the crude column and the air plant int
 ([below](#tf5-as-built)). **TF6 is built** (Framework 0.745.0, Chemistry 0.14.0): the fuel tank on Rimefeller's chemfuel
 pipeline, sharing with Rimefeller's own tanks the way each tank's window says ([below](#tf6-as-built)). The owner answered the
 asphalt tank's heater card (`tf-asphalt-heater`) with "A setting", which is built after TF6.
+**Each tank's good by its switches, pipes too, and Empty out are built** (Framework 0.746.0), the owner's asks of 17 Dec 2026
+([below](#what-a-tank-takes-and-emptying-it)).
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)).
 
 Each gauge window, as the cut printed it (left, top, width, height, in shares of the picture from its top left), for the view in XML:
@@ -314,6 +316,44 @@ out, keep the overflow, or only give. Every figure below is [A] unless marked.
 - **Not done**: Rimefeller's tanks see our tank only through what it moves, so its overlay and totals do not count our chemfuel; the
   cold sphere and the asphalt tank join nothing of Rimefeller's (it has no liquid oxygen or asphalt network).
 - **Test rows** 2649 and 2650 in `docs/development/in-game-test-pass.md`.
+
+## What a tank takes, and emptying it
+
+The owner's words of 17 Dec 2026 [O]: the fuel tank should be told whether it takes kerosene, chemfuel or both, "because right now,
+due to the randomness of it, it is really hard to plan things throughout one's plant design"; and there should be a way to dump all a
+tank holds as goods onto the ground nearby, "applicable too for any of our other silos where this would be fitting", since "it's
+really hard to trade these kinds of goods otherwise". Every choice below is the agent's [A] unless marked.
+
+- **What it takes was already a switch at its hatch** [code, since TF2]: the tank's window has a switch for each good beside **Keep
+  by levels** (Rocket kerosene, Chemfuel), and haulers bring a good only while it is lit. Both lit is the old "first that comes". The
+  owner's save of 17 Dec 2026 held no switch changed on any of its three tanks, so they were easy to miss. What was missing was the
+  **liquid pipe**: it filled a tank with whatever its run carried. **Now a pipe brings only what is lit too**, so a tank with chemfuel
+  switched off stays off the still's chemfuel drum and takes from its kerosene drum alone.
+- **How a pipe's good is matched to the switch** [code, `OneGoodRule.Match`]: a piped good is the hatch good made of just the same
+  substances, so the still's chemfuel is the tank's chemfuel and its kerosene the tank's rocket kerosene. A good no hatch good is made
+  as (the heavy cut) has no switch and is never kept off.
+- **A tank that will not take a pipe's good stands apart from that run** [code, `MapComponent_PhobosPipes`]: it names nothing at that
+  nozzle, so taking another good at its other nozzles never makes the first run a clash, and the still's chemfuel goes on to any other
+  tank on it. A tank kept off a run neither takes from it nor gives to it. Its inspect text says "Takes no chemfuel from its pipe: it is
+  switched off in its window".
+- **Empty out** [code, `CompPhobosPlant.EmptyCommand`]: a button on every store with a hatch both ways: the fuel tank, the cold
+  sphere, the heated asphalt tank and the bulk silo. Haulers carry every whole good out, whatever **Keep at least** and **Leave out**
+  say, one stack at a time, to a stockpile, or set it down beside the tank where no stockpile will take it. Nothing comes in meanwhile,
+  by hand, by pipe or by Rimefeller's pipeline. A cold asphalt tank waits until it is warm again, as its hatch does. Once less than one
+  good is left, the rest drains away, the button switches itself off, a message says so, and the tank is free to take any of its goods.
+  The button is greyed while there is nothing a hauler could carry out, with the reason.
+- **Not a building of its own**: the owner offered "some kind of additional furniture item" as another way; a button on the tank
+  itself needs no room, no art and no second store [A]. A drum-filling stand would be a building to draw (the paid route), and could
+  come later if the button proves too slow.
+- **One hauler at a time**: the hatch is one place to stand, as the many-hands rule allows; emptying a full fuel tank is 320 stacks
+  of flasks.
+- **Saved** [code]: the order is `PhobosPlant_emptying` on the building, so a save keeps a tank half emptied.
+- **The four questions**: it **lets** a player choose which fuel a tank keeps, by hand and by pipe alike, and turn a tank's contents
+  back into goods to trade, carry by caravan or move to another tank; it **stops** a tank silently filling with the wrong fuel from a
+  pipe; it **changes** how a tank farm is planned (one tank per fuel, each fed from its own drum) and how fuel is sold; it is **noticed
+  by** haulers, stockpiles, traders (the goods are now on the floor to sell), Rimefeller's pipeline and the pipes themselves.
+- **Risk**: none to the player's things beyond what they order; no setting.
+- **Test rows** 2651 and 2652 in `docs/development/in-game-test-pass.md`.
 
 ## A next game
 

@@ -146,7 +146,8 @@ public class PlantLink
                 Seen.Note("framework.plant-link-apart", building, network, hatch.goods[heldFor].thing!.defName);
             return "PhobosPlant_LinkKeptApart".Translate(other.Named("GOOD"), net.Label.Named("NETWORK")).Resolve();
         }
-        if (!comp.Keeps(hatch) || !comp.Uses(hatch, ours) || comp.NotFlowing(vessel) != null) return null;
+        // Nor while it is being emptied out (Framework 0.746.0): the player wants its goods carried out, not evened with the network.
+        if (!comp.Keeps(hatch) || !comp.Uses(hatch, ours) || comp.Emptying(hatch) || comp.NotFlowing(vessel) != null) return null;
         (double held, double room) = PlantHands.StockOf(comp, hatch, ours);
         HatchLevels levels = comp.LevelsOf(hatch);
         double units = PlantLinkRule.Share(levels.pipeline, held / kilograms, room / kilograms, net.Has(building), net.Room(building), levels.fillTo, levels.keepAtLeast,

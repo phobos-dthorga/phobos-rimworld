@@ -1611,6 +1611,11 @@
       "chemfuel out": [{"key": "framework.plant-link-evened", "variant": "out PhobosChemistry_FuelTank"}]
     }},
     "2650": [{"key": "framework.plant-link-apart", "variant": "PhobosRocketKerosene"}],
+    "2651": [{"key": "framework.pipe-refused", "variant": "PhobosLiquid_Chemfuel"}],
+    "2652": {"parts": {
+      "carried out": [{"key": "framework.store-emptying", "variant": "PhobosChemistry_FuelTank"}],
+      "emptied": [{"key": "framework.store-emptied", "variant": "PhobosChemistry_FuelTank"}]
+    }},
     "2644": {"parts": {
       "kerosene piped": [{"key": "framework.liquid-shared", "variant": "PhobosLiquid_RocketKerosene"}],
       "oxygen piped": [{"key": "framework.liquid-shared", "variant": "PhobosLiquid_LiquidOxygen"}],

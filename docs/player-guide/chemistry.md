@@ -101,7 +101,14 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
 | **Fuel tank** | About 8,000 kg of rocket kerosene, or about 7,000 kg of chemfuel | 4 by 4 | 400 steel, 2 components |
 | **Cold sphere** | About 8,000 kg of liquid oxygen, losing 0.2 % a day | 4 by 4 | 450 steel, 4 components |
 
-- **A tank holds one thing at a time**, the first that comes, until it is empty: a fuel tank of kerosene takes no chemfuel.
+- **A tank holds one thing at a time**, until it is empty: a fuel tank of kerosene takes no chemfuel.
+- **Choose what it takes with the switches in its window**, one for each good beside **Keep by levels** (on a fuel tank, **Rocket
+  kerosene** and **Chemfuel**; on a bulk silo, each of its six). Haulers bring, and pipes send, only what is lit. With every switch
+  lit, it takes whichever comes first.
+- **Empty out** (its button) has haulers carry everything out, whatever its levels, to a stockpile, or onto the ground beside it
+  where no stockpile takes it, ready to sell or carry off. Nothing comes in meanwhile. Once it is empty the button switches itself
+  off and the tank can take any of its goods again: this is how to switch a tank from one fuel to another. One hauler works at its
+  hatch at a time, so a full tank takes a while.
 - **Haulers keep it by three levels in its window.** **Fill to**: they bring goods in until it is this full. **Keep at least**: they never
   take it below this. **Leave out**: how many they leave about the colony for generators, refuelling and the silo; they bring in only
   what is beyond it, and take more out of the tank when fewer are left.
@@ -116,6 +123,8 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
   from the cryogenic air plant, into a fuel tank or a cold sphere. Each tank takes a pipe on any of its four sides.
 - **One liquid to a run.** A piece that would join two cannot be placed, and says which two; a tank cannot be placed on a pipe of
   something it cannot keep. A run's tank holds that liquid until it is empty, as with its hatch.
+- **A tank takes only the liquids lit in its window from its pipes too.** With chemfuel switched off, a fuel tank piped to both of the
+  still's drums takes kerosene alone, says "Takes no chemfuel from its pipe", and the chemfuel pipe goes on filling any other tank on it.
 - **A drum sends only its own liquid**: any other cut in the still's kerosene drum stays there.
 - **Liquid pipe and gas pipe never join**, so they may cross on one cell. Asphalt and bottled gas are not piped this way: haulers
   carry asphalt to the heated asphalt tank.

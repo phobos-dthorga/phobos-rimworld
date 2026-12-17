@@ -283,10 +283,46 @@ def let_out():
     return big.resize((shapes.SIZE, shapes.SIZE), Image.LANCZOS)
 
 
+def empty_out():
+    """The button that empties a tank or silo out: a tank with a tap at its foot, a drop falling from it, and flasks stood on the ground beside it."""
+    big, d = shapes.canvas()
+    s = shapes.SCALE
+    body = (206, 204, 194, 255)
+    steel = (150, 154, 160, 255)
+    # The tank, upright, on the left.
+    d.rounded_rectangle((6 * s, 6 * s, 60 * s, 106 * s), radius=15 * s, fill=shapes.OUTLINE)
+    d.rounded_rectangle((11 * s, 11 * s, 55 * s, 101 * s), radius=11 * s, fill=body)
+    # Its gauge window, as the tanks have, part full.
+    d.rounded_rectangle((20 * s, 24 * s, 32 * s, 88 * s), radius=4 * s, fill=shapes.OUTLINE)
+    d.rectangle((23 * s, 56 * s, 29 * s, 85 * s), fill=(214, 112, 52, 255))
+    # The tap: a short pipe out of its foot, turned down, its red handle on a stem.
+    d.rectangle((54 * s, 80 * s, 82 * s, 94 * s), fill=shapes.OUTLINE)
+    d.rectangle((54 * s, 84 * s, 78 * s, 90 * s), fill=steel)
+    d.rectangle((70 * s, 84 * s, 82 * s, 102 * s), fill=shapes.OUTLINE)
+    d.rectangle((73 * s, 88 * s, 79 * s, 99 * s), fill=steel)
+    d.rectangle((61 * s, 70 * s, 69 * s, 82 * s), fill=shapes.OUTLINE)
+    d.rectangle((63.5 * s, 72 * s, 66.5 * s, 82 * s), fill=steel)
+    d.rounded_rectangle((52 * s, 64 * s, 78 * s, 74 * s), radius=4 * s, fill=shapes.OUTLINE)
+    d.rounded_rectangle((55 * s, 66.5 * s, 75 * s, 71.5 * s), radius=2 * s, fill=(196, 52, 40, 255))
+    # A drop falling from the spout.
+    d.polygon([(76 * s, 104 * s), (71 * s, 114 * s), (81 * s, 114 * s)], fill=shapes.OUTLINE)
+    d.ellipse((70 * s, 108 * s, 82 * s, 121 * s), fill=shapes.OUTLINE)
+    d.polygon([(76 * s, 109 * s), (73.5 * s, 114 * s), (78.5 * s, 114 * s)], fill=(214, 112, 52, 255))
+    d.ellipse((73 * s, 111 * s, 79 * s, 118 * s), fill=(214, 112, 52, 255))
+    # Flasks stood on the ground to its right: one behind, two in front.
+    for left, top in ((100, 70), (88, 88), (106, 88)):
+        right = left + 14
+        d.rounded_rectangle(((left - 3) * s, (top - 3) * s, (right + 3) * s, 124 * s), radius=4 * s, fill=shapes.OUTLINE)
+        d.rounded_rectangle((left * s, top * s, right * s, 121 * s), radius=3 * s, fill=(196, 52, 40, 255))
+        d.rectangle(((left + 4) * s, (top - 8) * s, (right - 4) * s, top * s), fill=shapes.OUTLINE)
+        d.rectangle((left * s, (top + 10) * s, right * s, (top + 14) * s), fill=(236, 230, 214, 255))
+    return big.resize((shapes.SIZE, shapes.SIZE), Image.LANCZOS)
+
+
 PIECES = {
     'GlowUp': glow_up, 'GlowRound': glow_round, 'Lump1': lambda: lump(21), 'Lump2': lambda: lump(34), 'Lump3': lambda: lump(57), 'Lump4': lambda: lump(90), 'Log': log,
     'Flame1': lambda: flame(2), 'Flame2': lambda: flame(8), 'Puff': puff, 'Bubble': bubble, 'Mark': mark, 'Wheel': wheel, 'Grain': grain, 'Frost': frost, 'Crack': crack,
-    'Ripple': ripple, 'Atom': atom, 'Ring': ring, 'Button': button, 'Port': port, 'LetOut': let_out,
+    'Ripple': ripple, 'Atom': atom, 'Ring': ring, 'Button': button, 'Port': port, 'LetOut': let_out, 'EmptyOut': empty_out,
 }
 
 
@@ -299,7 +335,7 @@ def main(argv=None):
         path = args.out / f'{name}.png'
         draw().save(path, optimize=True)
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        use = 'The button that opens a plant\'s window.' if name == 'Button' else 'The button that lets the gas out of a holder.' if name == 'LetOut' else 'The mark of a port of a machine, while pipes are laid.' if name == 'Port' else 'One of the little pictures a plant\'s live window is made of, tinted by the game.'
+        use = 'The button that opens a plant\'s window.' if name == 'Button' else 'The button that lets the gas out of a holder.' if name == 'LetOut' else 'The button that has a tank or silo emptied out.' if name == 'EmptyOut' else 'The mark of a port of a machine, while pipes are laid.' if name == 'Port' else 'One of the little pictures a plant\'s live window is made of, tinted by the game.'
         text = (f'# {name}\n\nDrawn by `scripts/art/draw_plant_pieces.py`, every shape from that script: no AI and no other picture. {use}\n\n'
                 f'- `{path.name}`: SHA-256 `{digest}`\n')
         art_paths.record_path(path.with_name(name + '.record.md')).write_text(text, encoding='utf-8')

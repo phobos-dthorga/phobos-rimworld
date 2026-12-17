@@ -59,6 +59,12 @@ public static class TwoWayHatchRule
         if (wanted <= 0) return 0;
         return Math.Min(wanted, PlantGoodsRule.Whole(held - (held + room) * Math.Clamp(keepAtLeast, 0, 1), each));
     }
+
+    /// <summary>
+    /// Whether a store being emptied out is done (Framework 0.746.0): less than one whole thing is left, so no hauler can take more. What is left is drained
+    /// away, so the store is empty and free for another good.
+    /// </summary>
+    public static bool Emptied(double held, double each) => PlantGoodsRule.Whole(held, each) <= 0;
 }
 
 /// <summary>
@@ -96,6 +102,20 @@ public static class OneGoodRule
         // A good made just as the best is, and the one that went in, is the good it holds.
         if (best >= 0 && remembered >= 0 && remembered < goods.Count && remembered != best && Same(goods[remembered], goods[best])) return remembered;
         return best;
+    }
+
+    /// <summary>
+    /// Which of the goods is made of just these substances, or -1 (Framework 0.746.0): what a pipe brings is one of a hatch's goods when it is made as that good
+    /// is, so the still's chemfuel down a pipe is the tank's chemfuel, and its kerosene the tank's rocket kerosene. A pipe's good no hatch good is made as (the
+    /// heavy cut) is none of them.
+    /// </summary>
+    public static int Match(IReadOnlyList<IReadOnlyList<int>> goods, IReadOnlyList<int> piped)
+    {
+        for (int g = 0; g < goods.Count; g++)
+        {
+            if (Same(goods[g], piped)) return g;
+        }
+        return -1;
     }
 
     /// <summary>Whether two goods are made of the same substances.</summary>

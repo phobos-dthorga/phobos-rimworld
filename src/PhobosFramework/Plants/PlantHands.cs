@@ -82,6 +82,8 @@ public static class PlantHands
     /// <summary>The job that brings goods to a hatch both ways, by the player's levels, or null.</summary>
     static Job? BringBoth(Pawn pawn, CompPhobosPlant comp, PlantHatch hatch, bool forced, ref string? lacking)
     {
+        // A store being emptied out takes nothing in, even by an order by hand (Framework 0.746.0).
+        if (comp.Emptying(hatch)) return null;
         int heldFor = HeldForNow(comp, hatch, pawn);
         HatchLevels levels = comp.LevelsOf(hatch);
         for (int g = 0; g < hatch.goods.Count; g++)
@@ -106,9 +108,13 @@ public static class PlantHands
         return null;
     }
 
-    /// <summary>How many a hatch both ways should give out now, of the good its store holds; 0 for none, and for one whose goods do not run now (cold asphalt).</summary>
+    /// <summary>
+    /// How many a hatch both ways should give out now, of the good its store holds; 0 for none, and for one whose goods do not run now (cold asphalt). A store
+    /// being emptied out gives all it holds, as by an order by hand (Framework 0.746.0).
+    /// </summary>
     public static int ToGive(CompPhobosPlant comp, PlantHatch hatch, bool forced)
     {
+        forced |= comp.Emptying(hatch);
         int heldFor = comp.HeldFor(hatch);
         if (heldFor < 0 || !comp.parent.Spawned || comp.NotFlowing(hatch.vessel) != null) return 0;
         PlantGood good = hatch.goods[heldFor];
@@ -238,7 +244,7 @@ public static class PlantHands
         {
             if (hatch.both)
             {
-                if ((forced || comp.Keeps(hatch)) && ToGive(comp, hatch, forced) > 0) return hatch;
+                if ((forced || comp.Keeps(hatch) || comp.Emptying(hatch)) && ToGive(comp, hatch, forced) > 0) return hatch;
                 continue;
             }
             if (!hatch.gives || (!forced && !comp.Keeps(hatch))) continue;
@@ -262,11 +268,16 @@ public static class PlantHands
         PlantSounds.Play(hatch.sound ?? good.thing.soundDrop, comp.parent);
         if (Seen.Wants("framework.plant-emptied", comp.parent)) Seen.Note("framework.plant-emptied", comp.parent, count + " " + good.thing.label, comp.parent.def.defName);
         if (hatch.both && Seen.Wants("framework.hatch-both", comp.parent, "out")) Seen.Note("framework.hatch-both", comp.parent, count + " " + good.thing.label, "out");
+        bool emptying = hatch.both && comp.Emptying(hatch);
+        // Seen in play (Framework 0.746.0): goods carried out of a store being emptied out, once for each kind of store.
+        if (emptying && Seen.Wants("framework.store-emptying", comp.parent, comp.parent.def.defName))
+            Seen.Note("framework.store-emptying", comp.parent, count + " " + good.thing.label, comp.parent.def.defName);
         Thing made = ThingMaker.MakeThing(good.thing);
         made.stackCount = count;
         if (!GenPlace.TryPlaceThing(made, pawn.Position, pawn.Map, ThingPlaceMode.Near, out Thing placed) || placed == null) return;
-        // Straight to a plant that wants it, as limestone from the silo to the kiln; else to a stockpile.
-        if ((FeedJob(pawn, placed, comp) ?? HaulAIUtility.HaulToStorageJob(pawn, placed, forced: false)) is { } haul) pawn.jobs.jobQueue.EnqueueFirst(haul);
+        // Straight to a plant that wants it, as limestone from the silo to the kiln; else to a stockpile. What is emptied out goes to a stockpile, or stays
+        // where it was set down, never into another tank: the player wants it out, to sell or to use.
+        if (((emptying ? null : FeedJob(pawn, placed, comp)) ?? HaulAIUtility.HaulToStorageJob(pawn, placed, forced: false)) is { } haul) pawn.jobs.jobQueue.EnqueueFirst(haul);
     }
 
     // ---- The fire ----

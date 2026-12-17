@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Emptying a tank or silo out, and the goods it takes by pipe (D'thorga Framework 0.746.0). -->
+  <PhobosPlant_EmptyOut>Empty out</PhobosPlant_EmptyOut>
+  <PhobosPlant_EmptyOutDesc>Haulers carry everything out of it, whatever its levels, to a stockpile, or set it down beside it where no stockpile will take it. Nothing comes in, by hand or by pipe, until it is empty. Then this switches itself off, and it can take any of its goods again.</PhobosPlant_EmptyOutDesc>
+  <PhobosPlant_EmptyOutNothing>There is nothing in it to carry out.</PhobosPlant_EmptyOutNothing>
+  <PhobosPlant_BeingEmptied>Being emptied out: haulers are carrying everything out, and nothing comes in.</PhobosPlant_BeingEmptied>
+  <PhobosPlant_Emptied>{TANK} is empty, and can take any of its goods again.</PhobosPlant_Emptied>
+  <PhobosPlant_PipeGoodOff>Takes no {GOOD} from its pipe: it is switched off in its window.</PhobosPlant_PipeGoodOff>
+</LanguageData>

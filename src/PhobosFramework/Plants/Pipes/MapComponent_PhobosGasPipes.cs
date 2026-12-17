@@ -22,6 +22,8 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     readonly List<(ProcessVessel store, PortRole role)> sharing = new();
     readonly List<IReadOnlyCollection<string>?> sharingOnly = new();
     readonly Dictionary<PipeCell, PipeRun> runOf = new();
+    /// <summary>Holder ports standing apart from the run they meet, as they will not take its good now. Derived, never saved.</summary>
+    readonly HashSet<int> refused = new();
     List<PipeRun> runs = new();
     bool dirty;
 
@@ -103,6 +105,11 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         }
         var cells = new HashSet<PipeCell>(laid.Keys);
         var settled = new HashSet<int>();
+        refused.Clear();
+        runs = PipeNetRule.Runs(cells, places, Open);
+        // A holder that will not take what a run's givers send stands apart from that run, naming nothing at that port, so it never makes the run a clash
+        // when it takes another good at its other ports (Framework 0.746.0: a fuel tank with chemfuel switched off, between the still's two drums).
+        RefuseWhatHoldersWillNotTake(settled);
         // Bounded: each pass settles at least one holder or stops.
         for (int pass = 0; pass <= ports.Count; pass++)
         {
@@ -111,8 +118,10 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         }
         foreach (PipeRun run in runs)
         {
-            // A holder whose plant does not know the run's good is not joined to it, so nothing of it is lost (a fuel tank and liquid oxygen).
-            if (Good(run.Gas) is { } good) run.Ports.RemoveAll(i => IsHolder(i) && !ports[i].machine.Knows(good));
+            // A holder whose plant does not know the run's good is not joined to it, so nothing of it is lost (a fuel tank and liquid oxygen); nor is one whose
+            // player switched that good off at its hatch, or is emptying it (Framework 0.746.0).
+            run.Ports.RemoveAll(refused.Contains);
+            if (Good(run.Gas) is { } good) run.Ports.RemoveAll(i => IsHolder(i) && !ports[i].machine.PipeTakes(good, ports[i].port.vessel));
             PhobosPipedDef? carried = Good(run.Gas), clash = Good(run.Clash);
             foreach (PipeCell cell in run.Cells)
             {
@@ -135,32 +144,25 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     /// <summary>
     /// A holder on a run takes the good the run's own ports name, where it is empty or what it holds is of that good: a fuel tank of kerosene on the still's
     /// chemfuel pipe holds chemfuel, whose middle cut kerosene is. An empty holder stands between the runs at its ports, so the first good that comes to one of
-    /// them is the good of them all: no second can be laid to its other side. A holder never takes a good its plant does not know.
+    /// them is the good of them all: no second can be laid to its other side. A holder never takes a good its plant does not know, or one its player has switched
+    /// off at its hatch.
     /// </summary>
     bool HoldersTakeTheirRunsGood(HashSet<int> settled)
     {
         bool changed = false;
         foreach (PipeRun run in runs)
         {
-            string named = "";
-            foreach (int i in run.Ports)
-            {
-                if (!IsHolder(i) && places[i].Gas != "")
-                {
-                    named = places[i].Gas;
-                    break;
-                }
-            }
+            string named = NamedBy(run);
             foreach (int i in run.Ports)
             {
                 if (!IsHolder(i) || settled.Contains(i)) continue;
                 string want = places[i].Gas;
                 if (named != "" && named != want && (want == "" || Holds(i, named))) want = named;
                 else if (want == "" && run.Gas != "") want = run.Gas;
-                if (want == places[i].Gas || Good(want) is not { } good || !ports[i].machine.Knows(good)) continue;
+                if (want == places[i].Gas || Good(want) is not { } good || !ports[i].machine.PipeTakes(good, ports[i].port.vessel)) continue;
                 for (int j = 0; j < ports.Count; j++)
                 {
-                    if (ports[j].machine != ports[i].machine || ports[j].port.vessel != ports[i].port.vessel || !IsHolder(j)) continue;
+                    if (ports[j].machine != ports[i].machine || ports[j].port.vessel != ports[i].port.vessel || !IsHolder(j) || refused.Contains(j)) continue;
                     places[j] = places[j] with { Gas = want };
                     settled.Add(j);
                 }
@@ -168,6 +170,45 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
             }
         }
         return changed;
+    }
+
+    /// <summary>The good a run's givers name, or "" where none does.</summary>
+    string NamedBy(PipeRun run)
+    {
+        foreach (int i in run.Ports)
+        {
+            if (!IsHolder(i) && places[i].Gas != "") return places[i].Gas;
+        }
+        return "";
+    }
+
+    /// <summary>
+    /// Marks each holder port on a run whose givers send a good its machine will not take now (<see cref="CompPhobosPlant.PipeTakes"/>), and clears what it
+    /// names there, so the port is as if no pipe met it.
+    /// </summary>
+    void RefuseWhatHoldersWillNotTake(HashSet<int> settled)
+    {
+        foreach (PipeRun run in runs)
+        {
+            if (Good(NamedBy(run)) is not { } good) continue;
+            foreach (int i in run.Ports)
+            {
+                if (!IsHolder(i) || ports[i].machine.PipeTakes(good, ports[i].port.vessel)) continue;
+                refused.Add(i);
+                // Seen in play (Framework 0.746.0): a tank kept a good off by its switch or while being emptied, once for each good.
+                if (Seen.Wants("framework.pipe-refused", ports[i].machine.parent, good.defName)) Seen.Note("framework.pipe-refused", ports[i].machine.parent, null, good.defName);
+                settled.Add(i);
+                places[i] = places[i] with { Gas = "" };
+            }
+        }
+    }
+
+    /// <summary>The good on the pipe a machine's port meets, whether or not the port is joined to it; null where no pipe of a good meets it.</summary>
+    public PhobosPipedDef? GoodOnPipeAt(CompPhobosPlant machine, PlantPort port)
+    {
+        if (dirty) Build();
+        PipePort place = PlaceOf(port, machine.parent.Position, machine.parent.Rotation, port.Good);
+        return Meet(place.At, place.Faces) && runOf.TryGetValue(place.Faces, out PipeRun? run) ? Good(run.Gas) : null;
     }
 
     /// <summary>Whether what a holder's store holds is all of this good.</summary>

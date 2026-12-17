@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.746.0] - 2026-12-17 - Draft
+
+No setting is new or changed. The owner asked for both on 17 Dec 2026: a fuel tank told which fuel it takes, and a way to empty a
+tank or silo out as goods, to trade them. The Empty out button's picture is drawn by script.
+
+### Added
+
+- **Empty out: a tank or silo can be emptied of everything it holds**, with a button on the fuel tank, the cold sphere, the heated
+  asphalt tank and the bulk silo. Haulers carry it all out, whatever its levels, to a stockpile, or set it down beside the tank where
+  no stockpile will take it, so it can be sold or carried off. Nothing comes in meanwhile. Once it is empty the button switches itself
+  off, a message says so, and the tank can take any of its goods again.
+- For modders: CompPhobosPlant.PipeTakes says whether a pipe may fill a store now, and OneGoodRule.Match finds the hatch good a
+  piped good is.
+
+### Changed
+
+- **A pipe fills a tank only with the goods switched on in its window**, as haulers already did. A fuel tank with chemfuel switched
+  off takes only kerosene from the kerosene still's pipes. A tank kept off one pipe still takes its good from another nozzle, and the
+  pipe it refuses goes on serving the rest of its run. Its inspect text says when it is refusing a pipe's good.
+
+### Save compatibility
+
+- Safe to add to a running save. A tank being emptied out stays so across a save.
+
 ## [0.745.0] - 2026-12-17 - Draft
 
 No mod setting is new or changed; each tank's window has a new Pipeline row. With D'thorga Chemistry 0.14.0 (the tank farm's TF6:

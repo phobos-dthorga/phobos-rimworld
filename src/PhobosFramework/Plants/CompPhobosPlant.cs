@@ -70,6 +70,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     /// (limestone blocks and chunks), what is in it cannot say which went in.
     /// </summary>
     Dictionary<string, string> filledWith = new();
+    /// <summary>The stores with a hatch both ways the player has ordered emptied out, by their vessel (Framework 0.746.0): until each is empty.</summary>
+    List<string> emptying = new();
     /// <summary>What sibling comps say of whether a store's goods run now (a heated store's asphalt), found when it is set down, so not saved.</summary>
     List<IPlantStoreFlow> flows = new();
 
@@ -263,7 +265,73 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     /// <summary>Whether these goods are brought to it.</summary>
     public bool Uses(PlantHatch hatch, PlantGood good) => good.startOff == switched.Contains(KeyOf(hatch, good));
     public void SwitchKeeping(PlantHatch hatch) => Switch(hatch.vessel);
-    public void SwitchUse(PlantHatch hatch, PlantGood good) => Switch(KeyOf(hatch, good));
+    public void SwitchUse(PlantHatch hatch, PlantGood good)
+    {
+        Switch(KeyOf(hatch, good));
+        // A pipe sends only the goods switched on too.
+        if (hatch.both) PipesChanged();
+    }
+
+    /// <summary>Whether haulers are emptying this store out (Framework 0.746.0): every whole thing goes out, whatever the levels, and nothing comes in.</summary>
+    public bool Emptying(PlantHatch hatch) => emptying.Contains(hatch.vessel);
+
+    /// <summary>Orders a store with a hatch both ways emptied out, or takes the order back.</summary>
+    public void SwitchEmptying(PlantHatch hatch)
+    {
+        if (!emptying.Remove(hatch.vessel)) emptying.Add(hatch.vessel);
+        PipesChanged();
+    }
+
+    /// <summary>
+    /// Whether a pipe may bring this good into a store now (Framework 0.746.0): its plant knows it, and, for a store with a hatch both ways, it is not being
+    /// emptied and the player has not switched that good off at the hatch. A piped good none of the hatch's goods is made as (the heavy cut) is never
+    /// switched off.
+    /// </summary>
+    public bool PipeTakes(PhobosPipedDef good, string vessel)
+    {
+        if (!Knows(good)) return false;
+        if (Run is not { } plant || Hatches.FirstOrDefault(each => each.both && each.vessel == vessel) is not { } hatch) return true;
+        if (Emptying(hatch)) return false;
+        var made = new List<IReadOnlyList<int>>();
+        foreach (PlantGood each in hatch.goods) made.Add(hatch.MadeOf(plant, each));
+        int at = OneGoodRule.Match(made, good.substances.Select(plant.SubstanceOf).ToList());
+        return at < 0 || Uses(hatch, hatch.goods[at]);
+    }
+
+    /// <summary>What a store takes from its pipes has changed: its pipes are joined again.</summary>
+    void PipesChanged()
+    {
+        if (!parent.Spawned) return;
+        foreach (PipeKind kind in PipeKinds) MapComponent_PhobosPipes.For(parent.Map, kind).GasChanged();
+    }
+
+    /// <summary>
+    /// Each store being emptied out that is done: less than one whole good is left, so what is left drains away, the store is free for another good, and the
+    /// player is told.
+    /// </summary>
+    void SeeEmptied(PlantRun plant)
+    {
+        foreach (PlantHatch hatch in Hatches)
+        {
+            if (!hatch.both || !Emptying(hatch)) continue;
+            int heldFor = HeldFor(hatch);
+            // What none of its goods is made of cannot be carried out, so the order could never finish: the button refuses it, and so does this.
+            if (heldFor == OneGoodRule.None) continue;
+            if (heldFor >= 0)
+            {
+                PlantGood good = hatch.goods[heldFor];
+                if (!TwoWayHatchRule.Emptied(PlantHands.StockOf(this, hatch, good).held, good.Kilograms)) continue;
+                double left = PlantHands.Stock(this, hatch).held;
+                if (left > 0) plant.Shovel(plant.Spec.Vessel(hatch.vessel), hatch.Substances(plant), left);
+            }
+            emptying.Remove(hatch.vessel);
+            filledWith.Remove(hatch.vessel);
+            PipesChanged();
+            Messages.Message("PhobosPlant_Emptied".Translate(parent.LabelCap.Named("TANK")), parent, MessageTypeDefOf.TaskCompletion, historical: false);
+            if (Seen.Wants("framework.store-emptied", parent)) Seen.Note("framework.store-emptied", parent, null, parent.def.defName);
+            return;
+        }
+    }
 
     void Switch(string key)
     {
@@ -375,6 +443,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         if (linkTrouble.Length != links.Count) linkTrouble = new string?[links.Count];
         // A link's pumps are the plant's own, and stop with its power.
         for (int i = 0; i < links.Count; i++) linkTrouble[i] = hasPower ? links[i].Move(plant, parent, hours) : null;
+        if (emptying.Count > 0) SeeEmptied(plant);
         // A cold sphere's boil-off needs no power and goes on whatever else the plant does.
         if (plant.Lose(hours) > 0 && Seen.Wants("framework.store-loss", parent)) Seen.Note("framework.store-loss", parent, null, parent.def.defName);
         plant.WearFactor = WearFactor;
@@ -496,6 +565,27 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
             icon = PlantPictures.Button,
             action = () => Window_PhobosPlant.Toggle(this),
         };
+        if (TwoWay is { } tank) yield return EmptyCommand(tank);
+    }
+
+    /// <summary>
+    /// Empty out (Framework 0.746.0): haulers take every whole good out, whatever the levels, to a stockpile or the ground beside it, and nothing comes in by hand
+    /// or by pipe, until it is empty. Greyed with its reason while there is nothing a hauler could carry out.
+    /// </summary>
+    Command_Toggle EmptyCommand(PlantHatch hatch)
+    {
+        int heldFor = HeldFor(hatch);
+        bool on = Emptying(hatch);
+        return new Command_Toggle
+        {
+            defaultLabel = "PhobosPlant_EmptyOut".Translate(),
+            defaultDesc = "PhobosPlant_EmptyOutDesc".Translate(),
+            icon = PlantPictures.EmptyOut,
+            isActive = () => Emptying(hatch),
+            toggleAction = () => SwitchEmptying(hatch),
+            Disabled = !on && heldFor < 0,
+            disabledReason = heldFor == OneGoodRule.None ? "PhobosPlant_TankOther".Translate().Resolve() : "PhobosPlant_EmptyOutNothing".Translate().Resolve(),
+        };
     }
 
     /// <summary>What a holder has, as "12 kg of nitrogen, 40% full".</summary>
@@ -523,6 +613,18 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         return "PhobosPlant_TankHolds".Translate(kilograms.ToString("N0").Named("KG"), held.thing!.label.Named("GOOD"), ((float)(kilograms / Math.Max(1e-6, kilograms + room))).ToStringPercent().Named("FULL")).Resolve();
     }
 
+    /// <summary>A good on a pipe at one of the store's ports that it will not take, because the player switched it off at its hatch; or null.</summary>
+    PhobosPipedDef? RefusedOnPipe(PlantHatch hatch)
+    {
+        if (!parent.Spawned) return null;
+        foreach (PlantPort port in Ports)
+        {
+            if (port.vessel != hatch.vessel || port.Good != null) continue;
+            if (MapComponent_PhobosPipes.For(parent.Map, port.Kind).GoodOnPipeAt(this, port) is { } good && Knows(good) && !PipeTakes(good, port.vessel)) return good;
+        }
+        return null;
+    }
+
     /// <summary>Each reading that is not as it should be, and whether somebody must light it.</summary>
     public override string CompInspectStringExtra()
     {
@@ -536,7 +638,12 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
             }
         }
         if (plant.WantsLighting()) text.AppendLine("PhobosPlant_WantsLighting".Translate().Resolve());
-        if (TwoWay is { } tank) text.AppendLine(TankText(tank));
+        if (TwoWay is { } tank)
+        {
+            text.AppendLine(TankText(tank));
+            if (Emptying(tank)) text.AppendLine("PhobosPlant_BeingEmptied".Translate().Resolve());
+            else if (RefusedOnPipe(tank) is { } refused) text.AppendLine("PhobosPlant_PipeGoodOff".Translate(refused.label.Named("GOOD")).Resolve());
+        }
         if (Mending.InspectLine() is { } mending) text.AppendLine(mending);
         if (Tending.InspectLine() is { } tending) text.AppendLine(tending);
         foreach (string? trouble in linkTrouble)
@@ -572,11 +679,13 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         Scribe_Collections.Look(ref switched, "PhobosPlant_switched", LookMode.Value);
         Scribe_Collections.Look(ref levels, "PhobosPlant_levels", LookMode.Value, LookMode.Deep);
         Scribe_Collections.Look(ref filledWith, "PhobosPlant_filledWith", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref emptying, "PhobosPlant_emptying", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             switched ??= new List<string>();
             levels ??= new Dictionary<string, HatchLevels>();
             filledWith ??= new Dictionary<string, string>();
+            emptying ??= new List<string>();
         }
         Mending.ExposeData();
         Tending.ExposeData();
