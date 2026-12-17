@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.769.0] - 2026-12-18 - Draft
+
+The second piece of world industry's "watch only" slice (docs/development/world-industry.md, IN10 to IN14): the goods families, written by
+the session "World industry watch-only goods families", which ended before committing; checked and committed by another session on the
+owner's word. The twenty families are the owner's number; the list and every figure are the agent's, for the owner to revise. No setting
+is new or changed.
+
+### For modders
+
+- **For modders: every tradeable good is sorted into one of twenty goods families at start-up**, from its categories, its stuff and its
+  recipes, with an input table drawn from the game's recipes (PhobosGoodsFamilyDef, the game-free GoodsFamilyRule, GoodsInputRule and
+  GoodsTownRule). A modder's PhobosGoodsFamilyExtension on a ThingDef wins over the sort. Nothing reads the families yet, so no price,
+  stock or trade trip changes.
+
+### Save compatibility
+
+- Nothing is saved; safe to add to and remove from a running save.
+
 ## [0.768.0] - 2026-12-18 - Draft
 
 The first piece of world industry's "watch only" slice (docs/development/world-industry.md, IN16, IN17, IN20 to IN22): the sums for towns'

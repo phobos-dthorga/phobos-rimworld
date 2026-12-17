@@ -1,0 +1,164 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Phobos.Framework.Rules;
+
+/// <summary>The town sums' figures (world industry IN11 to IN14). Every one is the agent's proposal [A], for the owner to revise and the replay to tune.</summary>
+public sealed class GoodsTownFigures
+{
+    /// <summary>What a family makes in a place each size smaller than its least (IN14), as a share of what it would make there in full.</summary>
+    public double PlaceStepShare = 0.25;
+    /// <summary>What a town below a family's least tech level makes of it, as a share of the full figure: it trades for such goods instead.</summary>
+    public double TechShortMake = 0.0;
+    /// <summary>What a town below a family's least tech level wants of it, as a share of the full figure: a medieval town wants few components.</summary>
+    public double TechShortNeed = 0.25;
+    /// <summary>The most all of a town's halls together add to its output, as a share of it: what a client's workshop gives today (IN11).</summary>
+    public double HallCap = 0.25;
+    /// <summary>What a person needs in a quadrum, in silver: the economy's crafts and ordinary harvest together (6 + 4, <see cref="EconomyFigures"/>).</summary>
+    public double NeedPerPerson = 10.0;
+    /// <summary>How fast a town learns its usual share met, as the share of the gap it moves by each quadrum: about four years' memory, as for frost (IN13).</summary>
+    public double UsualLearn = 0.25;
+}
+
+/// <summary>
+/// What a town makes and needs, by family (world industry IN11 to IN14; Framework 0.769.0), game-free. <b>Nothing here moves a price, a verdict,
+/// stock or a trip</b>: these are the sums a later slice feeds the living economy, and the first slice only watches them.
+/// <para>Every array is by family, in the order of the <see cref="GoodsFamilyFigures"/> list given, in silver a quadrum.</para>
+/// </summary>
+public static class GoodsTownRule
+{
+    /// <summary>
+    /// What a town makes (IN11): its present output, <b>divided</b> among the families by each one's share of an ordinary town, its size against the
+    /// family's least place (IN14), its tech level against the family's least, and its ground (<paramref name="ground"/>, a factor by family, 1 where
+    /// none is given). Then its halls (<paramref name="hallWork"/>: the worth of each family's halls' work) are added, all of them together never
+    /// more than <see cref="GoodsTownFigures.HallCap"/> of the output, so no silver comes from nothing. Without halls the sum is the output exactly.
+    /// </summary>
+    public static double[] Makes(double output, int place, int tech, IReadOnlyList<GoodsFamilyFigures> families, GoodsTownFigures figures,
+        IReadOnlyList<double>? ground = null, IReadOnlyList<double>? hallWork = null)
+    {
+        int n = families.Count;
+        var made = new double[n];
+        output = Clean(output);
+        if (n == 0 || output <= 0.0) return made;
+        var weights = new double[n];
+        for (int i = 0; i < n; i++)
+        {
+            GoodsFamilyFigures family = families[i];
+            double weight = Clean(family.MakeShare) * PlaceFactor(place, family.LeastPlace, figures) * (tech < family.LeastTech ? Clean(figures.TechShortMake) : 1.0);
+            weights[i] = weight * (ground != null && i < ground.Count ? Clean(ground[i]) : 1.0);
+        }
+        double sum = weights.Sum();
+        if (sum <= 0.0)
+        {
+            // A town whose ground and level rule out every family still makes its output: spread by the ordinary shares alone.
+            for (int i = 0; i < n; i++) weights[i] = Clean(families[i].MakeShare);
+            sum = weights.Sum();
+        }
+        if (sum <= 0.0) return made;
+        for (int i = 0; i < n; i++) made[i] = output * weights[i] / sum;
+        if (hallWork == null) return made;
+        double halls = 0.0;
+        for (int i = 0; i < n && i < hallWork.Count; i++) halls += Clean(hallWork[i]);
+        if (halls <= 0.0) return made;
+        double scale = Math.Min(1.0, Clean(figures.HallCap) * output / halls);
+        for (int i = 0; i < n && i < hallWork.Count; i++) made[i] += Clean(hallWork[i]) * scale;
+        return made;
+    }
+
+    /// <summary>A family's factor for a place's size (IN14): full at or above its least place, <see cref="GoodsTownFigures.PlaceStepShare"/> for each size short of it.</summary>
+    public static double PlaceFactor(int place, int leastPlace, GoodsTownFigures figures) =>
+        place >= leastPlace ? 1.0 : Math.Pow(Math.Clamp(figures.PlaceStepShare, 0.0, 1.0), leastPlace - place);
+
+    /// <summary>
+    /// What a town needs (IN12): a basket by its people and tech level (each family's share of <see cref="GoodsTownFigures.NeedPerPerson"/>, less for
+    /// goods above its level), plus its halls' inputs (<paramref name="hallInputs"/>, from <see cref="HallInputs"/>).
+    /// </summary>
+    public static double[] Needs(int people, int tech, IReadOnlyList<GoodsFamilyFigures> families, GoodsTownFigures figures, IReadOnlyList<double>? hallInputs = null)
+    {
+        int n = families.Count;
+        var needs = new double[n];
+        double basket = Math.Max(0, people) * Clean(figures.NeedPerPerson);
+        for (int i = 0; i < n; i++)
+        {
+            GoodsFamilyFigures family = families[i];
+            needs[i] = basket * Clean(family.NeedShare) * (tech < family.LeastTech ? Clean(figures.TechShortNeed) : 1.0);
+            if (hallInputs != null && i < hallInputs.Count) needs[i] += Clean(hallInputs[i]);
+        }
+        return needs;
+    }
+
+    /// <summary>
+    /// What a hall's work of <paramref name="workWorth"/> silver needs in inputs, by family, from its family's row of the input table: the product's
+    /// worth is the work over the share the work adds, and the rest of it is inputs, split as the row's shares say. Inputs no family sorts are left out.
+    /// </summary>
+    public static double[] HallInputs(double workWorth, GoodsInputRow? row, IReadOnlyList<GoodsFamilyFigures> families)
+    {
+        var inputs = new double[families.Count];
+        workWorth = Clean(workWorth);
+        if (row == null || workWorth <= 0.0 || row.WorkShare <= 0.0) return inputs;
+        double product = workWorth / row.WorkShare;
+        double material = product - workWorth;
+        for (int i = 0; i < families.Count; i++)
+            if (row.Shares.TryGetValue(families[i].Key, out double share)) inputs[i] = material * Clean(share);
+        return inputs;
+    }
+
+    /// <summary>The share of each family's need that is met (1 where nothing is needed, never above 1): <paramref name="has"/> is what is at hand, made or brought.</summary>
+    public static double[] Met(IReadOnlyList<double> has, IReadOnlyList<double> needs)
+    {
+        var met = new double[needs.Count];
+        for (int i = 0; i < needs.Count; i++)
+        {
+            double need = Clean(needs[i]);
+            met[i] = need <= 0.0 ? 1.0 : Math.Clamp(Clean(i < has.Count ? has[i] : 0.0) / need, 0.0, 1.0);
+        }
+        return met;
+    }
+
+    static double Clean(double value) => double.IsNaN(value) || double.IsInfinity(value) ? 0.0 : Math.Max(0.0, value);
+}
+
+/// <summary>
+/// A town's usual share met for each family (world industry IN13: only change counts), as its harvest has a usual. The first quadrum watched sets
+/// the usual and counts nothing, so adding the mod, or a family new to the list, starts no recession; after that the usual moves towards each
+/// quadrum's share by <see cref="GoodsTownFigures.UsualLearn"/>. Keyed by family, so a family added or removed by a mod costs no other its usual.
+/// </summary>
+public sealed class GoodsUsual
+{
+    readonly Dictionary<string, double> usual = new(StringComparer.Ordinal);
+
+    public IReadOnlyDictionary<string, double> Values => usual;
+
+    /// <summary>Back from saved keys and values; a key with no value, or two lists of different lengths, keeps what pairs.</summary>
+    public static GoodsUsual FromLists(IReadOnlyList<string>? keys, IReadOnlyList<double>? values)
+    {
+        var made = new GoodsUsual();
+        if (keys == null || values == null) return made;
+        for (int i = 0; i < Math.Min(keys.Count, values.Count); i++)
+            if (!string.IsNullOrEmpty(keys[i]) && !double.IsNaN(values[i])) made.usual[keys[i]] = Math.Clamp(values[i], 0.0, 1.0);
+        return made;
+    }
+
+    /// <summary>
+    /// This quadrum's change from the usual for each family (the share met now less the usual; 0 for a family seen the first time), then learns.
+    /// </summary>
+    public double[] Turn(IReadOnlyList<GoodsFamilyFigures> families, IReadOnlyList<double> met, GoodsTownFigures figures)
+    {
+        var change = new double[families.Count];
+        double learn = Math.Clamp(figures.UsualLearn, 0.0, 1.0);
+        for (int i = 0; i < families.Count; i++)
+        {
+            string key = families[i].Key;
+            double now = i < met.Count && !double.IsNaN(met[i]) ? Math.Clamp(met[i], 0.0, 1.0) : 1.0;
+            if (!usual.TryGetValue(key, out double was))
+            {
+                usual[key] = now;
+                continue;
+            }
+            change[i] = now - was;
+            usual[key] = was + (now - was) * learn;
+        }
+        return change;
+    }
+}

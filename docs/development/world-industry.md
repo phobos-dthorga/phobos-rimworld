@@ -7,6 +7,9 @@ start its session (goods families, the ground sheet, deals, then joining them up
 `CarriageRule`) for partners, deals, carriage, breaks and the spread of a shortage by EC4's own spill. Nothing in the game calls them
 yet, so no price or trip moves; the fourth piece wires them. At the owner's size (469 towns, 20 families) a test measured about 1.4 ms
 for the partner lists and 3.4 ms for a quadrum's settling and deliveries, on the agent's machine [measured].
+**Built so far: the goods families** (IN10 to IN14; D'thorga Framework 0.769.0): twenty `PhobosGoodsFamilyDef`s, every tradeable good
+sorted into one at start-up, and the input table from the recipes (`GoodsFamilyRule`, `GoodsInputRule`, `GoodsTownRule`). Watch only:
+nothing reads them yet. `python scripts/goods-report.py` shows the sort over the owner's mod list.
 
 **Where it came from:** the owner, 17 Dec 2026: "setting up manufacturing halls (and related) as a player-oriented initiative via the
 world atlas and through NPCs doing it themselves when the economy is more in their favour", with "some kind of unified framework that

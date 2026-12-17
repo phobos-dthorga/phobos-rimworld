@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The twenty families of goods (world industry IN10, docs/development/world-industry.md; Framework 0.769.0). The number is the owner's, the list and
+     every figure the agent's [A]. Each family names one of the five kinds ships reckon in (cargo). Names in the lists are plain strings: one no installed
+     mod has is nothing. makeShare: the share of an ordinary town's output; needShare: of a person's needs; leastPlace and leastTech: the smallest place
+     and the least tech level that make it in full (IN14). A modder's PhobosGoodsFamilyExtension on a ThingDef wins over all of this.
+     Watch only: nothing reads these yet to move a price, a verdict, stock or a trip. -->
+<Defs>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef Name="PhobosGoodsFamilyBase" Abstract="True" />
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_Crops</defName>
+    <label>crops</label>
+    <description>Grain, fruit, vegetables, hay, trees and the leaves of plants grown for drink, smoke or drugs.</description>
+    <cargo>Food</cargo>
+    <categories>
+      <li>FoodRaw</li>
+      <li>PlantFoodRaw</li>
+      <li>PlantMatter</li>
+      <li>Plants</li>
+    </categories>
+    <claims>
+      <li>PhobosFarming_Seed</li>
+    </claims>
+    <makeShare>0.16</makeShare>
+    <needShare>0.16</needShare>
+    <leastPlace>Village</leastPlace>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_AnimalGoods</defName>
+    <label>animal goods</label>
+    <description>Meat, fish, eggs and milk.</description>
+    <cargo>Food</cargo>
+    <categories>
+      <li>MeatRaw</li>
+      <li>AnimalProductRaw</li>
+    </categories>
+    <makeShare>0.08</makeShare>
+    <needShare>0.08</needShare>
+    <leastPlace>Village</leastPlace>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_Meals</defName>
+    <label>meals and preserves</label>
+    <description>Cooked meals, packaged and preserved food, and kitchen goods made from crops and meat.</description>
+    <cargo>Food</cargo>
+    <categories>
+      <li>Foods</li>
+      <li>FoodMeals</li>
+      <li>VCE_Condiments</li>
+    </categories>
+    <makeShare>0.05</makeShare>
+    <needShare>0.08</needShare>
+    <leastPlace>Town</leastPlace>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_DrinkAndDrugs</defName>
+    <label>drink, smoke and drugs</label>
+    <description>Beer, wort, joints, tea and the harder drugs.</description>
+    <cargo>Made</cargo>
+    <categories>
+      <li>Drugs</li>
+    </categories>
+    <claims>
+      <li>Wort</li>
+    </claims>
+    <makeShare>0.04</makeShare>
+    <needShare>0.05</needShare>
+    <leastPlace>Town</leastPlace>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_Timber</defName>
+    <label>timber</label>
+    <description>Logs and wood.</description>
+    <cargo>Raw</cargo>
+    <stuffCategories>
+      <li>Woody</li>
+    </stuffCategories>
+    <claims>
+      <li>PhobosFarming_WoodChips</li>
+      <li>PhobosFramework_WoodPulp</li>
+    </claims>
+    <standIns>
+      <li>
+        <stuff>Woody</stuff>
+        <good>WoodLog</good>
+      </li>
+    </standIns>
+    <makeShare>0.06</makeShare>
+    <needShare>0.05</needShare>
+    <leastPlace>Village</leastPlace>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_Stone</defName>
+    <label>stone, brick and glass</label>
+    <description>Stone blocks, bricks, clay and glass.</description>
+    <cargo>Raw</cargo>
+    <categories>
+      <li>StoneBlocks</li>
+    </categories>
+    <stuffCategories>
+      <li>Stony</li>
+      <li>Glass</li>
+      <li>Glassy</li>
+    </stuffCategories>
+    <claims>
+      <li>CS_RawClay</li>
+      <li>PhobosGlassPane</li>
+      <li>PhobosLaminatedPane</li>
+      <li>PhobosArmouredPane</li>
+      <li>PhobosVisionBlock</li>
+    </claims>
+    <standIns>
+      <li>
+        <stuff>Stony</stuff>
+        <good>BlocksGranite</good>
+      </li>
+    </standIns>
+    <makeShare>0.04</makeShare>
+    <needShare>0.03</needShare>
+    <leastPlace>Village</leastPlace>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_Metals</defName>
+    <label>metals</label>
+    <description>Steel, plasteel, gold, silver, uranium and the alloys.</description>
+    <cargo>Raw</cargo>
+    <stuffCategories>
+      <li>Metallic</li>
+    </stuffCategories>
+    <standIns>
+      <li>
+        <stuff>Metallic</stuff>
+        <good>Steel</good>
+      </li>
+    </standIns>
+    <makeShare>0.05</makeShare>
+    <needShare>0.04</needShare>
+    <leastPlace>Village</leastPlace>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_FibreAndLeather</defName>
+    <label>fibre and leather</label>
+    <description>Cloth, wool, synthetic fabrics and leather.</description>
+    <cargo>Raw</cargo>
+    <categories>
+      <li>Textiles</li>
+    </categories>
+    <stuffCategories>
+      <li>Fabric</li>
+      <li>Leathery</li>
+    </stuffCategories>
+    <standIns>
+      <li>
+        <stuff>Fabric</stuff>
+        <good>Cloth</good>
+      </li>
+      <li>
+        <stuff>Leathery</stuff>
+        <good>Leather_Plain</good>
+      </li>
+    </standIns>
+    <makeShare>0.06</makeShare>
+    <needShare>0.05</needShare>
+    <leastPlace>Town</leastPlace>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_Fuels</defName>
+    <label>fuels</label>
+    <description>Chemfuel, oil and its products, and nuclear fuel: anything a machine burns.</description>
+    <cargo>Raw</cargo>
+    <fuels>true</fuels>
+    <categories>
+      <li>NuclearFuel</li>
+    </categories>
+    <claims>
+      <li>Chemfuel</li>
+      <li>PhobosRocketKerosene</li>
+      <li>PhobosLiquidOxygen</li>
+    </claims>
+    <makeShare>0.03</makeShare>
+    <needShare>0.05</needShare>
+    <leastPlace>Town</leastPlace>
+    <leastTech>Medieval</leastTech>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_Chemicals</defName>
+    <label>chemicals</label>
+    <description>Neutroamine, lime, potash, soda ash, plastics and the other raw stuff of industry.</description>
+    <cargo>Raw</cargo>
+    <weakCategories>
+      <li>ResourcesRaw</li>
+    </weakCategories>
+    <claims>
+      <li>Neutroamine</li>
+      <li>Synthylene</li>
+      <li>PhobosPlasticFilm</li>
+      <li>PhobosQuicklime</li>
+      <li>PhobosUrea</li>
+      <li>PhobosRadio_Lampblack</li>
+      <li>PhobosRadio_ParaffinWax</li>
+      <li>PhobosRadio_PrintingInk</li>
+      <li>PhobosSoilTestKit</li>
+    </claims>
+    <makeShare>0.03</makeShare>
+    <needShare>0.02</needShare>
+    <leastPlace>Town</leastPlace>
+    <leastTech>Medieval</leastTech>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_Components</defName>
+    <label>components</label>
+    <description>Components, chips, cores and the other small works of industry.</description>
+    <cargo>Made</cargo>
+    <categories>
+      <li>DMS_Components</li>
+      <li>PhobosRadio_ComputerParts</li>
+    </categories>
+    <weakCategories>
+      <li>Manufactured</li>
+    </weakCategories>
+    <makeShare>0.03</makeShare>
+    <needShare>0.04</needShare>
+    <leastPlace>City</leastPlace>
+    <leastTech>Industrial</leastTech>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_Parts</defName>
+    <label>parts</label>
+    <description>Engines, wheels, vehicle parts and fitted modules.</description>
+    <cargo>Made</cargo>
+    <categories>
+      <li>PhobosCategory_VehicleParts</li>
+      <li>VVE_CarParts</li>
+      <li>Engine</li>
+      <li>DMS_Mods</li>
+    </categories>
+    <weakCategories>
+      <li>MF_Module</li>
+      <li>RimatomicsProduct</li>
+    </weakCategories>
+    <makeShare>0.03</makeShare>
+    <needShare>0.03</needShare>
+    <leastPlace>Town</leastPlace>
+    <leastTech>Industrial</leastTech>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_Machines</defName>
+    <label>machines</label>
+    <description>Work benches, generators, heaters, coolers, turrets and other buildings that pack up.</description>
+    <cargo>Made</cargo>
+    <buildings>true</buildings>
+    <categories>
+      <li>BuildingsProduction</li>
+      <li>BuildingsPower</li>
+      <li>BuildingsTemperature</li>
+      <li>BuildingsHygiene</li>
+      <li>BuildingsNuclear</li>
+      <li>BuildingsSpecial</li>
+      <li>BuildingsSecurity</li>
+      <li>PhobosCategory_MedicalEquipment</li>
+      <li>RoadEquipment</li>
+    </categories>
+    <weakCategories>
+      <li>BuildingsMisc</li>
+      <li>Buildings</li>
+    </weakCategories>
+    <claims>
+      <li>PhobosRadio_Satellite</li>
+      <li>PhobosRadio_SatelliteBigDish</li>
+      <li>PhobosRadio_SatelliteGeo</li>
+      <li>PhobosRadio_SatelliteLinear</li>
+      <li>PhobosRadio_SatelliteMail</li>
+      <li>PhobosRadio_SatelliteRecon</li>
+      <li>PhobosRadio_SatelliteTelescope</li>
+      <li>PhobosRadio_SSTVKit</li>
+    </claims>
+    <makeShare>0.04</makeShare>
+    <needShare>0.03</needShare>
+    <leastPlace>Town</leastPlace>
+    <leastTech>Medieval</leastTech>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_FurnitureArtBooks</defName>
+    <label>furniture, art and books</label>
+    <description>Beds, tables, chairs, sculptures, games, books and household goods.</description>
+    <cargo>Made</cargo>
+    <categories>
+      <li>BuildingsFurniture</li>
+      <li>BuildingsArt</li>
+      <li>BuildingsJoy</li>
+      <li>Books</li>
+    </categories>
+    <claims>
+      <li>PhobosRadio_Newsprint</li>
+      <li>PhobosRadio_CarbonPaper</li>
+      <li>PhobosRadio_WetPaper</li>
+      <li>PhobosRadio_StencilSheet</li>
+    </claims>
+    <weakCategories>
+      <li>CS_Cookware</li>
+    </weakCategories>
+    <makeShare>0.06</makeShare>
+    <needShare>0.05</needShare>
+    <leastPlace>Town</leastPlace>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_Clothing</defName>
+    <label>clothing</label>
+    <description>Clothes, hats, belts, packs and protective suits.</description>
+    <cargo>Made</cargo>
+    <categories>
+      <li>Apparel</li>
+    </categories>
+    <makeShare>0.07</makeShare>
+    <needShare>0.08</needShare>
+    <leastPlace>Town</leastPlace>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_Armour</defName>
+    <label>armour</label>
+    <description>Armour, helmets and shields.</description>
+    <cargo>Weapons</cargo>
+    <categories>
+      <li>ApparelArmor</li>
+      <li>Shields</li>
+      <li>VFEC_Shields</li>
+    </categories>
+    <makeShare>0.03</makeShare>
+    <needShare>0.02</needShare>
+    <leastPlace>Town</leastPlace>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_Weapons</defName>
+    <label>weapons and ammunition</label>
+    <description>Guns, blades, grenades, shells, rounds and bombs.</description>
+    <cargo>Weapons</cargo>
+    <explosives>true</explosives>
+    <categories>
+      <li>Weapons</li>
+      <li>MortarShells</li>
+      <li>SabotRounds</li>
+    </categories>
+    <claims>
+      <li>PhobosRadio_MissileShortRange</li>
+      <li>PhobosRadio_MissileMediumRange</li>
+      <li>PhobosRadio_MissileLongRange</li>
+      <li>PhobosRadio_SatelliteMissile</li>
+      <li>PhobosBombMk82Case</li>
+      <li>PhobosBombMk84Case</li>
+      <li>PhobosBombCoilEMP</li>
+      <li>PhobosBombFillToxGas</li>
+      <li>PhobosBombFillIncendiary</li>
+      <li>PhobosBombFillSmoke</li>
+      <li>PhobosMissileSeekerHead</li>
+    </claims>
+    <makeShare>0.04</makeShare>
+    <needShare>0.03</needShare>
+    <leastPlace>Town</leastPlace>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_Medicine</defName>
+    <label>medicine</label>
+    <description>Medicine, clinical supplies, medical devices and samples for the laboratory.</description>
+    <cargo>Medicine</cargo>
+    <categories>
+      <li>Medicine</li>
+      <li>PhobosCategory_ClinicalSupplies</li>
+      <li>MedicalDevice</li>
+      <li>AG_GeneTools</li>
+    </categories>
+    <weakCategories>
+      <li>USH_Samples</li>
+      <li>USH_Pathogens</li>
+    </weakCategories>
+    <claims>
+      <li>PhobosRadio_MedicalChest</li>
+    </claims>
+    <makeShare>0.04</makeShare>
+    <needShare>0.07</needShare>
+    <leastPlace>Town</leastPlace>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_BodyParts</defName>
+    <label>body parts</label>
+    <description>Prosthetic, bionic and natural body parts, and implants.</description>
+    <cargo>Medicine</cargo>
+    <categories>
+      <li>BodyParts</li>
+      <li>MSE2Modules</li>
+    </categories>
+    <makeShare>0.01</makeShare>
+    <needShare>0.01</needShare>
+    <leastPlace>City</leastPlace>
+    <leastTech>Industrial</leastTech>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+  <Phobos.Framework.WorldMap.PhobosGoodsFamilyDef ParentName="PhobosGoodsFamilyBase">
+    <defName>PhobosGoods_Salvage</defName>
+    <label>salvage and waste</label>
+    <description>Scrap, relics, oddments and the waste of industry.</description>
+    <cargo>Raw</cargo>
+    <categories>
+      <li>Waste</li>
+      <li>VRecyclingE_SpecializedPacks</li>
+    </categories>
+    <claims>
+      <li>Wastepack</li>
+    </claims>
+    <weakCategories>
+      <li>ItemsMisc</li>
+      <li>InertRelics</li>
+      <li>Artifacts</li>
+      <li>Items</li>
+    </weakCategories>
+    <makeShare>0.05</makeShare>
+    <needShare>0.03</needShare>
+    <leastPlace>Village</leastPlace>
+  </Phobos.Framework.WorldMap.PhobosGoodsFamilyDef>
+
+</Defs>

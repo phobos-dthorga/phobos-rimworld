@@ -22,6 +22,7 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
 | Which mod defines or patches a Def, and the Def as patched | `query-defs.py` | `rimworld-defs.md` |
 | Which machines would make radio noise, and which of the four layers catches each | `machine-noise.py` | `docs/development/radio-machine-noise.md` (this repository) |
 | Which joint research field each project in the owner's game falls in, by the vote and the old cascade, graded against the pinned projects (`explain NAME` for one project's votes; `--set NAME=NUMBER` to try a weight). **Run it before changing a field's words or a weight**, from the patched Defs | `joint-fields.py` | `docs/development/radio-data-links.md`, DL89 (this repository) |
+| How the goods families (world industry IN10, IN12) sort the owner's tradeable goods, by what placed each, what is left over, and the input table the recipes give (`--family NAME` for one family's goods, `--left 0` for every good left over). **Run it before changing a family's Def or the sort**, from the patched Defs; it runs the real rules through `tools/GoodsReport` | `goods-report.py` | `docs/development/world-industry.md`, "What the recipes say" (this repository) |
 | The game's or another mod's code; what changed between builds | `query-code.py` (`compare`) | `rimworld-code.md`, `code.md` |
 | Where another author's public source lives; cloning it | `source-repos.py` | `rimworld-sources.md` |
 | What an update of the game or a tied mod changed | `assembly-archive.py compare` | `rimworld-archive.md` |

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The goods families' report (docs/development/world-industry.md, IN10 and IN12): a console program that compiles the game-free goods rules
+       straight from src/, as the rule tests do, and runs them over goods and recipes handed to it. It needs no RimWorld and ships in no mod.
+       python scripts/goods-report.py runs it. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Phobos.Tools.GoodsReport</RootNamespace>
+    <OutputPath>bin/</OutputPath>
+    <GenerateDependencyFile>true</GenerateDependencyFile>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- CargoRule for the five kinds of goods, and the economy rules it reads. -->
+    <Compile Include="../../src/PhobosFramework/Rules/CargoRule.cs" Link="Rules/CargoRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/EconomyRule.cs" Link="Rules/EconomyRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/PeopleLeavingRule.cs" Link="Rules/PeopleLeavingRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/InsuranceRule.cs" Link="Rules/InsuranceRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/GoodsFamilyRule.cs" Link="Rules/GoodsFamilyRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/GoodsInputRule.cs" Link="Rules/GoodsInputRule.cs" />
+  </ItemGroup>
+</Project>
