@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/Things/ElfTransmitter.png",
+  "source": "assets/phobos-radio/generated/elf-transmitter/elf-transmitter-1.png",
+  "source_sha256": "6705705b25920b5ed1f58d00fb24afbef8e14c10381572ce66ee4f61c8c4f9dc",
+  "target_sha256": "574ee587f90758663a914af8abcdde97649143b67913deb44f4b0479e2a45a05",
+  "size": [
+    1024,
+    2048
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "6705705b25920b5ed1f58d00fb24afbef8e14c10381572ce66ee4f61c8c4f9dc",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-17T16:42:28",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

@@ -4,6 +4,19 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-17 - Draft
+
+The owner's picks of 17 Dec 2026: her painted scenes, made locally. No setting is new or changed. Needs D'thorga Framework 0.747.0 and
+D'thorga Signals and Society 0.505.0.
+
+### Changed
+
+- **D'thorga Submarines has its own picture in the mod list**: she surfaces at night under the aurora.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
 ## [0.4.0] - 2026-12-17 - Draft
 
 No setting is new or changed. The owner asked for her tubes on 17 Dec 2026, on the measuring hull until her own art arrives

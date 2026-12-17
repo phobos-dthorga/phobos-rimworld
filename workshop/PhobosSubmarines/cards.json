@@ -1,0 +1,40 @@
+{
+  "changelog": "mods/PhobosSubmarines/CHANGELOG.md",
+  "doc": "D'thorga Submarines' Workshop page pictures, drawn by phobos-modkit's workshop-cards draw (the owner's choice of 30 Nov 2026: pictures first, text behind). Scene sources are the owner's picks of 17 Dec 2026 from night 36's local tries (assets/phobos-previews/requests/night-36-submarine-heroes.json); their masters are on the art-masters branch, so a fresh clone draws again after fetching them from there.",
+  "crest": "docs/reference/images/dthorga-crest.png",
+  "folder": "images",
+  "cards": [
+    {
+      "name": "header",
+      "layout": "header",
+      "source": "assets/phobos-previews/generated/hero-submarine-night-zimage/hero-submarine-night-zimage-391.png",
+      "made": "AI-generated (local: Z-Image base on ComfyUI), the owner's pick of 17 Dec 2026 (try 391), with the house crest (the owner's pick of 29 Nov 2026).",
+      "title": "Submarines",
+      "line": "Deep, quiet and far from home"
+    },
+    {
+      "name": "tubes",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/hero-submarine-ice/hero-submarine-ice-8.png",
+      "made": "AI-generated (local: FLUX.1 schnell on ComfyUI), the owner's pick of 17 Dec 2026 (try 8).",
+      "headline": "Eight missile tubes",
+      "line": "Load them from her hold, launch on the surface"
+    },
+    {
+      "name": "depths",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/hero-submarine-deep/hero-submarine-deep-1.png",
+      "made": "AI-generated (local: FLUX.1 schnell on ComfyUI), the owner's pick of 17 Dec 2026 (try 1).",
+      "headline": "Four depths, down to 400 m",
+      "line": "Surfaced, periscope, launch depth and deep"
+    },
+    {
+      "name": "berth",
+      "layout": "section",
+      "source": "assets/phobos-previews/generated/hero-submarine-berth/hero-submarine-berth-7.png",
+      "made": "AI-generated (local: FLUX.1 schnell on ComfyUI), the owner's pick of 17 Dec 2026 (try 7).",
+      "headline": "In the making",
+      "line": "Her berth and her decks are still to come"
+    }
+  ]
+}

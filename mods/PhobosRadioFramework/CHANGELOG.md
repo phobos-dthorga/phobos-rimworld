@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.510.1] - 2026-12-17 - Draft
+
+The owner's picks of 17 Dec 2026. No setting is new or changed. Needs D'thorga Framework 0.755.0.
+
+### Changed
+
+- **Both ELF transmitters have their own pictures**: a concrete transmitter hall with the line's pole and insulators, and the fuelled one
+  with its generator and fuel tank beside it, in place of the coast station's.
+- The VLF receiver fitting and the Send a slow letter button have their own icons.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
 ## [0.510.0] - 2026-12-17 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.755.0. Batch 2 of the damage marks' Next list (docs/development/damage-marks.md).

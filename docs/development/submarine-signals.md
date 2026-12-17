@@ -331,7 +331,7 @@ VL18 to VL20) are not built.
 - **Cost** (stated, not measured): nothing more by the tick. Once a game hour while the timetable has something waiting, one look at each
   of the player's vehicle caravans' fittings; none for a caravan with no vehicle.
 - **Saved**: nothing new. The listener is made afresh at each look; the fittings are saved as every fitting is.
-- **Tests**: row 2670 in the [test pass](in-game-test-pass.md). The trailed wire's icon shipped in 0.508.1, the owner's pick; the plain receiver's is drawn again, as none of its four tries was picked
+- **Tests**: row 2670 in the [test pass](in-game-test-pass.md). The trailed wire's icon shipped in 0.508.1, the owner's pick; the plain receiver's in 0.510.1, from a second round of four
   (`assets/phobos-radio/requests/vlf-boat-fittings.json`).
 
 ## The ELF line as built (Radio 0.508.0)
@@ -349,8 +349,8 @@ day. VL14 to VL16, with what is not built named at the end.
   (300 m at 76 Hz's loss a metre, by VL5's rule) is how deep it is heard. `ElfRule`, game-free, with its tests.
 - **Two transmitters, the player's choice** (VL14) [O]: the **ELF transmitter**, 20,000 W from the home's power net, and the **ELF
   transmitter, fuelled**, which carries 300 chemfuel and burns 60 a day while on the air; its inspect text gives the days left [A for the
-  figures]. Both after the new research **ELF line** (after the great station, 2500). Both use the coast station's picture as a stand-in;
-  their own pictures wait on the paid run (`assets/phobos-radio/requests/elf-huts-paid.json`, in the art list's waiting set).
+  figures]. Both after the new research **ELF line** (after the great station, 2500). Their own pictures are the owner's picks of 17 Dec 2026
+  (`assets/phobos-radio/requests/elf-huts-paid.json`), shipped in 0.510.1.
 - **The bell** (VL16) [A for the book's wording]: **Ring a code group** offers four from a short book: come up and listen, come up now (sent
   as a letter, the rest as messages), stay deep, go home. Each takes **15 minutes** on the line. **Send a slow letter** [O] takes free text
   at **12 letters an hour**, at most **24** letters, and at most **6** items wait at once. Every boat whose aerial is within the line's depth
@@ -363,7 +363,7 @@ day. VL14 to VL16, with what is not built named at the end.
   the line's tiles once for each change to the power lines.
 - **Not built**: a world-map view of each tile's rock before the player commits (VL15's planning view), recon satellites seeing the line,
   and the boat's own answer to a long silence (TB17's).
-- **Tests**: rows 2671 and 2672 in the [test pass](in-game-test-pass.md). The bell's icon shipped in 0.508.1, the owner's pick; the slow letter's is drawn again, as none of its four tries was picked
+- **Tests**: rows 2671 and 2672 in the [test pass](in-game-test-pass.md). The bell's icon shipped in 0.508.1, the owner's pick; the slow letter's in 0.510.1, from a second round of four
   (`assets/phobos-radio/requests/vlf-boat-fittings.json`).
 
 ## The aerial's ground: a real footprint, waiting on the paid pictures (F8)

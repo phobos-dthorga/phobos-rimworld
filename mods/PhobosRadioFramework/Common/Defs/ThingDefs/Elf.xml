@@ -20,15 +20,16 @@
 
   <!-- The hut on the grid. It draws 20,000 W of the game's power while switched on [A: on our scale, as the VLF stations' are, between the first
        station's 6,000 W and the great station's 30,000 W; the real line took 2.6 MW and radiated about 8 W, S]. It rings without a break, so it has
-       no standby. **A stand-in** picture until the paid one is picked: the coast station's, as the VLF stations have
-       (assets/phobos-radio/requests/elf-huts-paid.json). Costs, work and hit points authored [A]. -->
+       no standby. Its picture is the owner's pick of 17 Dec 2026 (assets/phobos-radio/requests/elf-huts-paid.json): the hall on its 2 by 2
+       footprint, the pole and wires drawn above it; the offset puts the hall's middle on the footprint's (measured from the shipped picture,
+       256 px a cell). Costs, work and hit points authored [A]. -->
   <ThingDef ParentName="BuildingBase" Name="PhobosRadio_ElfTransmitterBase" Abstract="True">
     <thingClass>Building</thingClass>
     <graphicData>
-      <texPath>Phobos/Radio/Things/CoastStation</texPath>
+      <texPath>Phobos/Radio/Things/ElfTransmitter</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(4,8)</drawSize>
-      <drawOffset>(0.18,0,2.93)</drawOffset>
+      <drawOffset>(0,0,2.59)</drawOffset>
       <shadowData>
         <volume>(1.8,0.6,1.8)</volume>
       </shadowData>
@@ -83,6 +84,10 @@
   <ThingDef ParentName="PhobosRadio_ElfTransmitterBase">
     <defName>PhobosRadio_ElfTransmitterFuelled</defName>
     <label>ELF transmitter, fuelled</label>
+    <graphicData>
+      <texPath>Phobos/Radio/Things/ElfTransmitterFuelled</texPath>
+      <drawOffset>(0.05,0,2.15)</drawOffset>
+    </graphicData>
     <description>The ELF transmitter with its own generator, burning chemfuel while it sends instead of drawing on the grid. It drives the colony's power line where it runs out from this home as one enormous aerial, so every boat of yours with a VLF receiver hears its steady ringing anywhere on the planet, hundreds of metres down, deepest over hard rock such as granite. It also sends code groups and slow letters of a few words. It needs a standing power line of at least two tiles from this home. When its fuel runs out, the ringing stops.</description>
     <costList>
       <Steel>480</Steel>

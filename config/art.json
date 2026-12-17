@@ -6,7 +6,7 @@
     "assets",
     "mods"
   ],
-  "waiting": ["assets/phobos-submarines/requests/hull-paid.json", "assets/phobos-radio/requests/vlf-stations-paid.json", "assets/phobos-radio/requests/elf-huts-paid.json", "assets/phobos-framework/requests/bridges-paid.json", "assets/phobos-submarines/requests/air-plant-paid.json"],
+  "waiting": ["assets/phobos-submarines/requests/hull-paid.json", "assets/phobos-radio/requests/vlf-stations-paid.json", "assets/phobos-framework/requests/bridges-paid.json", "assets/phobos-submarines/requests/air-plant-paid.json"],
   "sets": [
     {
       "id": "phobos-radio",
