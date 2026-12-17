@@ -1,10 +1,11 @@
 # One pipe model for vehicles and buildings
 
-**Status (18 Dec 2026):** slices 1, 2 and 3 are built (D'thorga Framework 0.775.0 to 0.777.0, D'thorga Vehicles 0.165.0, D'thorga
+**Status (18 Dec 2026):** slices 1 to 4 are built (D'thorga Framework 0.775.0 to 0.777.2, D'thorga Vehicles 0.165.0, D'thorga
 Chemistry 0.22.0 and 0.23.0). A works machine takes up the pipe it stands on, its footprint counts as its own pipe, and pieces of one kind
 replace each other; the rules for both hosts live in `UndersideRule`, with tests and four code guards (card `pu-one-rule`); a parked
 tanker set to chemfuel fills from and empties into our chemfuel pipe (card `pu-vehicles-our-pipes`); an older save's pipes under
-machines are taken up once (card `pu-old-pipes`, Framework 0.777.1). Slice 4 is not built.
+machines are taken up once (card `pu-old-pipes`, Framework 0.777.1); and a network first worked out while the map is drawn redraws at
+the next frame (slice 4, Framework 0.777.2).
 
 From the owner's report and proposal of 18 Dec 2026: "Building atop of pipes with a manufactory does not displace said pipes nor join
 to them", "we should perhaps be taking inspiration from our vehicle code", and "I therefore propose a unified code model for both
@@ -50,7 +51,7 @@ Each lesson, where it was learnt, and how buildings follow it now.
 | **Never lay where a piece already is** | 0.108.x, and Dubs' "More than 1 pipe comp in the same cell" | Our pipes: one piece a cell, and pieces of one kind replace each other (0.775.0) |
 | **Nobody lays the network over the host's own** | 17 Nov 2026, a conduit over a vehicle's wiring | A pipe is refused under a machine that has its own (0.775.0) |
 | **Every edge cell joins**, nothing marks where | 9 Nov 2026 for vehicles; 17 Dec 2026 for machines (0.760.0) | Same |
-| **What is derived is worked out after a load, never during it** | 0.107.0's loading fault orphaned every piece | Our network is derived and built lazily, but see slice 4: it once dirtied the map's drawing while the map was still being drawn at a load |
+| **What is derived is worked out after a load, never during it** | 0.107.0's loading fault orphaned every piece | Our network is derived and built lazily; where it is first built from the map's drawing, it redraws at the next frame (slice 4, 0.777.2) |
 | **Only what stands on the ground blocks** setting up | 0.270.1, a trailer over underground pipes (`BuildOver`) | Shared: `BuildOver` asks the game's wipe rule, which now includes ours |
 | **Take your pipes with you** when you move | Recovery tow and winch | Buildings don't move; a reinstalled machine clears its new ground as it is built |
 
@@ -107,15 +108,23 @@ Where the two differ, and why:
 3. **Built, 0.776.0: the rules in one place** (the owner's card `pu-one-rule`, "Yes, as the next pipe slice"): `UndersideRule` in the
    Framework's `Rules/`, game-free, with tests (`UndersideRuleTests`), read by `PipeUnderlay`, `PipeUndersides`, `MapComponent_PhobosPipes`,
    both pipe place workers and the refund patch; `UnderlayRule` only forwards to it now. Four code guards (`underside-` in
-   `config/code-guards.json`) refuse a second copy of the wipe patch, the refund, the valve choice and the piece-beneath check. Rule 5 has
-   no function: it is kept by building each network lazily, and slice 4 is its one known fault.
+   `config/code-guards.json`) refuse a second copy of the wipe patch, the refund, the valve choice and the piece-beneath check. Rule 5
+   had no function until slice 4 gave it two.
 - **Built, 0.777.1: the old pipes** (card `pu-old-pipes`). `MapComponent_PhobosPipes.TakeUpOldPipes`, asked through
   `UndersideRule.TakesUpOldPiece`, with the game's own refund for taking a piece apart (`GenLeaving.DoLeavingsFor`) placed beside the machine.
   Only always-open ports count (`PipeUndersides.Owns`), as for a machine built today. Saved per map and kind as `PhobosOldPipesTakenUp`.
-4. **The load-time drawing fault**: at the owner's load of 18 Dec 2026 the pipes' network was first built while the map was being drawn,
-   and a pipe changing colour then asked the map to redraw too early ("Exception printing PhobosChemistry_LiquidPipe ... at
-   MapDrawer.MapMeshDirty"). The fix is to leave the colour change to the next frame when the network is built during drawing. One
-   red error at load, and nothing lost; it is rule 5's lesson again.
+4. **Built, 0.777.2: the load-time drawing fault.** At the owner's load of 18 Dec 2026 the pipes' network was first built while the map
+   was being drawn, and a pipe changing colour then asked the map to redraw too early ("Exception printing PhobosChemistry_LiquidPipe
+   ... at MapDrawer.MapMeshDirty"). One red error at load, and nothing lost; it is rule 5's lesson again. Seen, not guessed: the stack in
+   the owner's `Player-prev.log` (02:39:50) runs from Loading Progress's `RegenerateMapEverythingNow`, through a liquid pipe's
+   `Graphic_PhobosGasPipe.ShouldLinkWith`, to `MapComponent_PhobosPipes.Joined`, the first `Build`, `Building_PhobosGasPipe.Carry` and
+   `Notify_ColorChanged`. The game's `MapDrawer.RegenerateEverythingNow` makes the map's sections one at a time, so `MapMeshDirty` met a
+   section not yet made (`SectionAt` gave null). Agent's fix, for the owner to revise:
+   - **Only a build asked by the drawing waits** (`Joined` builds through `BuildWhileDrawing`); a build at any other moment redraws at once,
+     as before. `UndersideRule.RedrawsNow` and `RedrawsLeftOver` decide, with tests.
+   - **What waits is redrawn at the next `MapComponentUpdate`**, which the game runs only once no long event is going (`Root_Play.Update`), so
+     the drawing is over by then: each pipe whose colour changed, still on the map, and each cell beside a machine's edge.
+   - Test row 2714; the seen-in-play key `framework.pipe-redrawn-later`.
 
 A next game would need: its own wipe question (RimWorld's is `SpawningWipes`) and its own way to lay a hidden piece. The rules in
 slice 3 are game-free.

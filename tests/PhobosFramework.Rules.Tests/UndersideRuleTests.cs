@@ -134,4 +134,20 @@ public class UndersideRuleTests
         Assert.False(UndersideRule.TakesUpOldPiece(UndersideHost.Vehicle, hostOwnsNetwork: true, alreadyDone: false));
         Assert.False(UndersideRule.TakesUpOldPiece(UndersideHost.Building, hostOwnsNetwork: false, alreadyDone: false));
     }
+
+    // Slice 4: at the owner's load of 18 Dec 2026 a pipe printed while the map was drawn built its network, and its colour change asked for a redraw too early.
+    [Fact]
+    public void ANetworkWorkedOutWhileDrawingRedrawsAtTheNextFrame()
+    {
+        Assert.True(UndersideRule.RedrawsNow(whileDrawing: false));
+        Assert.False(UndersideRule.RedrawsNow(whileDrawing: true));
+    }
+
+    [Fact]
+    public void LeftOverRedrawsWaitUntilDrawingIsOver()
+    {
+        Assert.True(UndersideRule.RedrawsLeftOver(waiting: 3, whileDrawing: false));
+        Assert.False(UndersideRule.RedrawsLeftOver(waiting: 3, whileDrawing: true));
+        Assert.False(UndersideRule.RedrawsLeftOver(waiting: 0, whileDrawing: false));
+    }
 }

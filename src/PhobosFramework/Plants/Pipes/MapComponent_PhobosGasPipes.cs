@@ -34,6 +34,13 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     readonly HashSet<int> refused = new();
     List<PipeRun> runs = new();
     bool dirty;
+    /// <summary>
+    /// Whether the network is being worked out for the map's drawing: a pipe's picture asks <see cref="Joined"/> as it prints, and at a load that can be the first
+    /// look (Framework 0.777.2). Its redraws then wait in the two lists below for the next frame (UndersideRule rule 5). A moment's state, never saved.
+    /// </summary>
+    [Unsaved] bool whileDrawing;
+    [Unsaved] readonly HashSet<Building_PhobosGasPipe> recolourLater = new();
+    [Unsaved] readonly HashSet<IntVec3> redrawLater = new();
 
     protected MapComponent_PhobosPipes(Map map) : base(map) { }
 
@@ -149,6 +156,8 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
 
     public override void MapComponentUpdate()
     {
+        // The game updates maps only once no long event runs, so the drawing that left these is over (Root_Play.Update).
+        RedrawLeftOver();
         // Once a save is playing, never while it loads (UndersideRule, rule 5): the pipes an older save left under machines.
         if (!oldPipesTakenUp && machines.Count > 0 && Current.ProgramState == ProgramState.Playing) TakeUpOldPipes();
         if (dirty) Build();
@@ -171,7 +180,7 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
             if (UndersideRule.PieceBeneathJoins(UndersideHost.Building, machine.PortsOf(Kind).Any())) continue;
             foreach (IntVec3 under in machine.parent.OccupiedRect())
             {
-                if (cells.Remove(Cell(under))) laid[Cell(under)].Carry(null, null, 0);
+                if (cells.Remove(Cell(under))) Recolour(laid[Cell(under)], null, null, 0);
             }
         }
         // The whole underside of each machine is laid with its pipe (Framework 0.760.0, the owner's direction of 17 Dec 2026): each edge cell is a place where it
@@ -230,15 +239,50 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
             foreach (PipeCell cell in run.Cells)
             {
                 runOf[cell] = run;
-                laid[cell].Carry(carried, clash, machineScratch.Count);
+                Recolour(laid[cell], carried, clash, machineScratch.Count);
             }
         }
         // A machine that came or went changes the arms of the pipes at its ports, whatever their good.
         foreach (PipePort place in places)
         {
-            if (laid.ContainsKey(place.Faces)) map.mapDrawer.MapMeshDirty(Cell(place.Faces), MapMeshFlagDefOf.Things);
+            if (laid.ContainsKey(place.Faces)) Redraw(Cell(place.Faces));
         }
         LayUndersides();
+    }
+
+    /// <summary>Gives a pipe what its run carries, and redraws it where its colour changed: now, or at the next frame while the map is drawn (UndersideRule rule 5).</summary>
+    void Recolour(Building_PhobosGasPipe pipe, PhobosPipedDef? now, PhobosPipedDef? second, int joined)
+    {
+        if (!pipe.Carry(now, second, joined)) return;
+        if (UndersideRule.RedrawsNow(whileDrawing)) pipe.Notify_ColorChanged();
+        else recolourLater.Add(pipe);
+    }
+
+    /// <summary>Asks the map to redraw a cell's things: now, or at the next frame while the map is drawn (UndersideRule rule 5).</summary>
+    void Redraw(IntVec3 cell)
+    {
+        if (UndersideRule.RedrawsNow(whileDrawing)) map.mapDrawer.MapMeshDirty(cell, MapMeshFlagDefOf.Things);
+        else redrawLater.Add(cell);
+    }
+
+    /// <summary>The redraws a network worked out while the map was drawn left for now (Framework 0.777.2): only pipes still on this map, and cells on it.</summary>
+    void RedrawLeftOver()
+    {
+        if (!UndersideRule.RedrawsLeftOver(recolourLater.Count + redrawLater.Count, whileDrawing)) return;
+        foreach (Building_PhobosGasPipe pipe in recolourLater)
+        {
+            if (!pipe.Spawned || pipe.Map != map) continue;
+            // Seen in play (Framework 0.777.2): a network worked out while the map was drawn redrew its pipes at the next frame, once for each kind.
+            if (Seen.Wants("framework.pipe-redrawn-later", pipe, Kind.ToString()))
+                Seen.Note("framework.pipe-redrawn-later", pipe, (recolourLater.Count + redrawLater.Count) + " redraws", Kind.ToString());
+            pipe.Notify_ColorChanged();
+        }
+        foreach (IntVec3 cell in redrawLater)
+        {
+            if (cell.InBounds(map)) map.mapDrawer.MapMeshDirty(cell, MapMeshFlagDefOf.Things);
+        }
+        recolourLater.Clear();
+        redrawLater.Clear();
     }
 
     /// <summary>
@@ -470,13 +514,24 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     bool SameGround(PipeCell a, PipeCell b) =>
         !ModsConfig.OdysseyActive || (map.terrainGrid.FoundationAt(Cell(a))?.IsSubstructure ?? false) == (Cell(b).InBounds(map) && (map.terrainGrid.FoundationAt(Cell(b))?.IsSubstructure ?? false));
 
-    /// <summary>Whether the pipe on a cell has an arm towards the cell beside it.</summary>
+    /// <summary>
+    /// Works the network out for a pipe's picture as it prints (Framework 0.777.2): at the owner's load of 18 Dec 2026 this was the first look, made while the
+    /// game was still making the map's drawing sections, and a colour change asked for a redraw in one not yet made. What it changes is redrawn at the next frame.
+    /// </summary>
+    void BuildWhileDrawing()
+    {
+        whileDrawing = true;
+        try { Build(); }
+        finally { whileDrawing = false; }
+    }
+
+    /// <summary>Whether the pipe on a cell has an arm towards the cell beside it. A pipe's picture asks it as it prints, so it may work the network out while drawing.</summary>
     public bool Joined(IntVec3 from, IntVec3 to)
     {
         PipeCell a = Cell(from), b = Cell(to);
         if (!to.InBounds(map) || !Meet(a, b)) return false;
         if (laid.ContainsKey(b)) return true;
-        if (dirty) Build();
+        if (dirty) BuildWhileDrawing();
         for (int i = 0; i < places.Count; i++)
         {
             if (places[i].At == b && places[i].Faces == a) return true;

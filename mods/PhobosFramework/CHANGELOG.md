@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.777.2] - 2026-12-18 - Draft
+
+Slice 4 of docs/development/pipe-undersides.md, from the owner's load of 18 Dec 2026. No setting is new or changed.
+
+### Fixed
+
+- **Loading a save no longer gives a red error about drawing a pipe**: "Exception printing PhobosChemistry_LiquidPipe ... at
+  MapDrawer.MapMeshDirty". As the map was first drawn, a pipe worked out what its line carries and asked for a redraw before that part
+  of the map was ready. Its colour is now redrawn a moment later instead. Nothing was ever lost.
+
+### For modders
+
+- For modders: UndersideRule.RedrawsNow and RedrawsLeftOver (Rules/) give rule 5 its functions. When MapComponent_PhobosPipes is
+  worked out from a pipe's picture as it prints (Joined), its colour changes and MapMeshDirty calls wait for its next
+  MapComponentUpdate; Building_PhobosGasPipe.Carry now returns whether the colour changed and no longer redraws by itself.
+
 ## [0.777.1] - 2026-12-18 - Draft
 
 On the owner's card pu-old-pipes of 18 Dec 2026 ("Take them up once, at the next load: Only for buildings though, not for vehicles of any

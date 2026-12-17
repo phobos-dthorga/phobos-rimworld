@@ -48,6 +48,7 @@ still waiting to be fixed when written up here.
 | Your code acts on another mod's maps after it renames a type | "Type not found" read as "not that mod's" | With the mod active, fall back to the safe side |
 | A caravan at another mod's trader gets the trader's own buttons and none of yours | Not a fault: a case nobody foresaw, as buttons that ask "is a town here?" | Ask "is a trader of another faction here?" |
 | A building turns, but a fan, gauge or light drawn on it stays put | Pieces placed by an offset measured facing north | Turn each offset, and the piece, by the building's facing |
+| "Exception printing ... at MapDrawer.MapMeshDirty" once, as a save loads | Work started from drawing asked for a redraw while the map was still being drawn | Note the redraw, and ask for it at the next frame |
 | A building put over your pipes leaves them under it; two of your pipe pieces end up on one cell | The game's wipe rule knows only its own conduits and its replace tags | Tell the game what your building takes up, and give same-kind pieces a replace tag |
 
 ## Red errors when another mod is missing
@@ -614,6 +615,26 @@ building starts, with the refund a deconstruction gives. Then, for saves made be
 such a building, so the fix holds without deleting anything of the player's.
 
 **Ours:** D'thorga Framework's pipes, from the owner's report of 18 Dec 2026, fixed in Framework 0.775.0 (PipeUndersides).
+
+## A redraw asked for while the map is being drawn
+
+**What you see.** One red error as a save loads, "Exception printing <your thing> at (x, 0, z): System.NullReferenceException", with
+`MapDrawer.MapMeshDirty` at the top of its stack and your thing's `Print` or its graphic's `ShouldLinkWith` further down. Nothing is
+lost, and the map looks right once it plays.
+
+**Why.** When a map first appears, `MapDrawer.RegenerateEverythingNow` makes its drawing sections one at a time and prints each as it
+goes. `MapMeshDirty` looks up the section of the cell it is given, and for a section not yet made that is null. So anything that asks
+for a redraw from inside printing, such as a linked graphic whose `ShouldLinkWith` works out a lazy cache, which then calls
+`Notify_ColorChanged` on a thing whose colour it changed, can land on a section that does not exist yet. `MapMeshDirty` does nothing
+before the game counts as playing, but that is no guard here: at a load, `Game.FinalizeInit` sets the game playing, and `Map.FinalizeInit`
+leaves the drawing to run once loading finishes (`ExecuteWhenFinished`). Mods that change how loading runs, such as Loading Progress,
+do the same drawing in their own steps.
+
+**The fix.** Never ask for a redraw from work that printing started. Note what would need redrawing, and ask for it at the next frame,
+from a `MapComponentUpdate` or a tick: the game runs neither while a long event such as loading is going, so the drawing is over by
+then. Keep the work itself, so the picture printed now is as right as it can be; only the redraw waits.
+
+**Ours:** D'thorga Framework's pipes, at the owner's load of 18 Dec 2026, fixed in Framework 0.777.2 (`UndersideRule.RedrawsNow`).
 
 ## Catching these before players do
 

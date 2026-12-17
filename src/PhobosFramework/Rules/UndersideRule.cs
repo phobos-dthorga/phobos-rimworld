@@ -28,7 +28,8 @@ public enum PieceMeeting
 /// <item>Nothing of the network is laid by a player inside a host's footprint while the host owns it there (<see cref="PlayerMayLayUnder"/>).</item>
 /// <item>One piece of a network a cell; a second is refused or replaces the first (<see cref="Meets"/>, <see cref="ValveCounts"/>).</item>
 /// <item>Pieces we lay are hidden and refund nothing (<see cref="RefundsWhenTakenApart"/>), and never go where a piece already is (<see cref="WeLay"/>).</item>
-/// <item>Everything derived is worked out after a load, at the first look, never while the map loads: no function, since each network is built lazily, at its first look (slice 4 of the record mends the one fault left).</item>
+/// <item>Everything derived is worked out after a load, at the first look, never while the map loads or draws: each network is built lazily, at its first look, and
+/// where that look comes from the map's drawing, what it changes is redrawn at the next frame (<see cref="RedrawsNow"/>, <see cref="RedrawsLeftOver"/>; Framework 0.777.2).</item>
 /// <item>A host that owns a network beneath it never lets that network join its far sides past it (<see cref="PieceBeneathJoins"/>).</item>
 /// </list>
 /// Where a building and a vehicle differ, and why: a building stays, so it clears its ground as it is built (<see cref="TakesUpPlayersPiece"/>); a vehicle
@@ -63,6 +64,19 @@ public static class UndersideRule
     /// while the host stands there, and where such a piece can stand at all (no conduit on water).
     /// </summary>
     public static bool WeLay(bool pieceAlreadyHere, bool playerTookOneUpHere, bool canStandHere) => !pieceAlreadyHere && !playerTookOneUpHere && canStandHere;
+
+    // ---- Rule 5 ----
+
+    /// <summary>
+    /// Whether a network worked out now asks the map to redraw what it changed (a pipe's colour, the arms beside a machine) at once (Framework 0.777.2; slice 4 of
+    /// docs/development/pipe-undersides.md). Never while the map is being drawn: at a load the game makes its drawing sections one by one, and a pipe printed in
+    /// one of them can be the first to ask for its network, so a redraw asked then can fall in a section not yet made (the owner's load of 18 Dec 2026, "Exception
+    /// printing PhobosChemistry_LiquidPipe ... at MapDrawer.MapMeshDirty"). What it would have asked waits for the next frame instead.
+    /// </summary>
+    public static bool RedrawsNow(bool whileDrawing) => !whileDrawing;
+
+    /// <summary>Whether the redraws left from a network worked out while drawing are asked for now: at the next frame, once drawing is over.</summary>
+    public static bool RedrawsLeftOver(int waiting, bool whileDrawing) => waiting > 0 && RedrawsNow(whileDrawing);
 
     // ---- Rule 6, and where the two hosts differ ----
 

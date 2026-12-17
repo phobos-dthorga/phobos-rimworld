@@ -45,14 +45,17 @@ public class Building_PhobosGasPipe : Building
         base.DeSpawn(mode);
     }
 
-    /// <summary>What its run carries now.</summary>
-    internal void Carry(PhobosPipedDef? now, PhobosPipedDef? second, int joined)
+    /// <summary>
+    /// What its run carries now. True where its colour changed: its network then redraws it, at once or, where the network was worked out while the map was being
+    /// drawn, at the next frame (Framework 0.777.2, UndersideRule rule 5).
+    /// </summary>
+    internal bool Carry(PhobosPipedDef? now, PhobosPipedDef? second, int joined)
     {
         machines = joined;
         clash = second;
-        if (carried == now) return;
+        if (carried == now) return false;
         carried = now;
-        Notify_ColorChanged();
+        return true;
     }
 
     public override void Notify_ColorChanged()
