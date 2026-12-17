@@ -1,0 +1,52 @@
+[
+ {
+  "name": "oil-burner-map",
+  "title": "Oil burner upgrade: the lime kiln's fire box, from above",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/LimeKiln.png",
+    "role": "our approved lime kiln seen from above: match its camera, outline weight, shading, brick, steel straps and fire door; the burner is bolted over the fire door at the lower left, on the fire box's brick roof"
+   }
+  ],
+  "art_plan": {
+   "item": "the lime kiln's oil burner upgrade (tank farm TF9; the owner's answer \"An oil burner for the lime kiln\", 17 Dec 2026), which burns piped asphalt in the fire box: drawn over the fire box on the map",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/OilBurner.png",
+   "size": "laid over the lower left of the kiln, along the fire door, about 1.4 cells wide in game; requested at 1024 by 1024",
+   "why": "drawn on a building in the game world, so the paid service (assets/AGENTS.md); drawn alone on white and laid on by script",
+   "note": "from straight above, what shows is the burner's round body and its blower lying along the fire door, a short lagged feed pipe and its valve; its flame is the game's own fire glow at the door"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Rectangular edges run horizontally and vertically on the canvas. Show no vertical front or side faces.\n\nImage 1 is our approved lime kiln building seen from above. Draw ONLY a new OIL BURNER that is bolted onto its fire box, alone, with the same camera, outline weight, shading and steel as Image 1. It will be laid over the lower left of Image 1, along the fire door.\n\nSquare canvas, plain pure white background, one compact object centred, about 70 percent of the canvas wide and 45 percent tall. From left to right: (1) a square steel MOUNTING PLATE with a bolt at each corner; (2) on it, the burner's BODY: a fat steel cylinder lying left to right, seen from above as a long rounded rectangle with two bands round it; (3) at its left end a round BLOWER housing, a steel disc with a wire guard over a dark round intake, no fan blades; (4) from the body's top edge a short thick FEED PIPE wrapped in pale cream LAGGING with thin steel bands, bending once and ending at a small round steel VALVE with a red handwheel; (5) a thin black electric CABLE from the blower to the plate's corner, ending there.\n\nMaterials: worn grey steel, dark grey steel for the plate, pale cream lagging, one red handwheel, one small faded safety-orange band on the body.\n\nStyle: a sprite for the game RimWorld, exactly as Image 1: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo brick, kiln, chimney, ground, concrete, people, text, letters, numbers, logos, dials, gauges, lamps, fire, flame, glow, smoke or shadow. No perspective or tilt."
+ },
+ {
+  "name": "oil-burner-cutaway",
+  "title": "Oil burner upgrade: the lime kiln's fire box, cut open",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Cutaways/LimeKiln.png",
+    "role": "our approved lime kiln cut open, seen from the side: match its view, outline weight, shading, brick and steel; the burner goes through the fire box's left wall, at the lower left"
+   }
+  ],
+  "art_plan": {
+   "item": "the same oil burner in the lime kiln's window, laid over the fire box's left wall; its flame is the window's own live fire (BS9)",
+   "ships_as": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Cutaway/OilBurner.png",
+   "size": "about 260 by 200 px in a painting 1536 px wide; requested at 1024 by 1024",
+   "why": "part of D'thorga Chemistry, seen in the game, so the paid service; drawn alone on white and laid on by script",
+   "note": "the nozzle ends in a dark open mouth pointing right, into the fire box: the live fire is drawn beyond it"
+  },
+  "prompt": "SIDE ELEVATION VIEW, straight on, no perspective. Image 1 is our approved lime kiln cut open from the side. Draw ONLY a new OIL BURNER, alone, as it would stand against the LEFT outside wall of the kiln's fire box at the lower left of Image 1, with the same view, outline weight, shading and steel as Image 1.\n\nSquare canvas, plain pure white background, one object centred, about 80 percent of the canvas wide and 60 percent tall. From left to right: (1) a round steel BLOWER housing seen face on, a steel disc with a wire guard over a dark round intake, no fan blades, on a small steel foot; (2) the burner's BODY, a fat steel cylinder lying left to right with two bands round it and one small faded safety-orange band; (3) a square steel MOUNTING PLATE standing upright with four bolts, which would be fixed to the wall; (4) beyond the plate, a short steel NOZZLE pointing right, ending in a dark open round mouth. Above the body, a short thick FEED PIPE wrapped in pale cream LAGGING with thin steel bands comes down from the top edge of the canvas into the body, with a small round steel VALVE and a red handwheel on it.\n\nMaterials: worn grey steel, dark grey steel for the plate, pale cream lagging, one red handwheel.\n\nStyle: a sprite for the game RimWorld, exactly as Image 1: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo brick, kiln, wall, chimney, ground, floor, concrete, people, text, letters, numbers, logos, dials, gauges, lamps, fire, flame, glow, smoke or shadow."
+ }
+]

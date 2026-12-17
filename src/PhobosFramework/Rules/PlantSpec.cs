@@ -130,6 +130,11 @@ public class DeviceSpec
     public string from = "", to = "";
     /// <summary>Kilowatts for a heater, cell, burner or chiller; kilowatts a kelvin for a wall; moles an hour for a mover; moles an hour a bar for a valve.</summary>
     public double rating;
+    /// <summary>
+    /// An upgrade it comes with (Framework 0.774.0): until that is fitted it is not there, so its rating may be 0, and the upgrade sets it. The lime kiln's oil
+    /// burner. None, always there.
+    /// </summary>
+    public string needs = "";
     /// <summary>1 works, 0 does not until something sets it.</summary>
     public double working = 1;
     /// <summary>It needs no electricity: a chute, a hand-worked gate. Heaters, cells, chillers and movers need it otherwise.</summary>

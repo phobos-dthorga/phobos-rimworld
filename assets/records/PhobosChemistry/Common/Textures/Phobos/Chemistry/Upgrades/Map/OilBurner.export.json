@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Upgrades/Map/OilBurner.png",
+  "source": "assets/phobos-chemistry/generated/oil-burner-map/oil-burner-map-1.png",
+  "source_sha256": "32fb530e5c3f90ebfc4f3df30d801cee2eb86133389329239c3b3f34fa85e055",
+  "target_sha256": "35b36a3d2804a16cd7ef2a531876eec1a4782880313eec276090dbf580417114",
+  "size": [
+    256,
+    256
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "32fb530e5c3f90ebfc4f3df30d801cee2eb86133389329239c3b3f34fa85e055",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-18T03:38:11",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

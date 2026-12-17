@@ -117,7 +117,7 @@ public static class PlantCheck
     static void CheckDevice(PlantSpec spec, DeviceSpec device, double air, List<string> problems)
     {
         string who = "the device " + device.key;
-        if (device.rating <= 0) problems.Add(who + " has no rating");
+        if (device.rating < 0 || (device.rating == 0 && device.needs == "")) problems.Add(who + " has no rating");
         CheckPlace(spec, device.from, who, problems);
         CheckPlace(spec, device.to, who, problems);
         if (device.watch != "" && spec.Vessel(device.watch) < 0) problems.Add(who + " watches no vessel of the plant");

@@ -369,7 +369,8 @@ public sealed class PlantRun
 
     bool Lightable(ProcessDevice device)
     {
-        if (device.Kind != ProcessDeviceKind.Burner || device.Working <= 0) return false;
+        // A burner with no size is not there yet (an upgrade gives the lime kiln's oil burner its size, Framework 0.774.0), so nobody is asked to light it.
+        if (device.Kind != ProcessDeviceKind.Burner || device.Working <= 0 || device.Rating <= 0) return false;
         foreach (ReactionTerm term in Plant.Reactions[device.Reaction].Terms)
         {
             if (term.Count < 0 && Plant.Air[term.Substance] <= 0 && Plant.Vessels[device.From].Moles[term.Substance] <= 0) return false;

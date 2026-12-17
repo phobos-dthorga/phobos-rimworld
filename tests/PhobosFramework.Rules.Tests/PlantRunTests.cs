@@ -122,6 +122,57 @@ public class ShippedPlantTests
         Assert.True(brickWood < 0.8 * wood && flueWood < 0.8 * wood && bothWood < Math.Min(brickWood, flueWood));
     }
 
+    // ---- The lime kiln's oil burner (Framework 0.774.0, Chemistry 0.21.0; tank farm TF9), laid on by its Rimefeller patch ----
+
+    static void Oil(PlantRun kiln) => Fill(kiln, "oil", "PhobosMatter_Residue", 50);
+
+    [Fact]
+    public void Without_its_upgrade_the_oil_burner_never_burns_nor_wants_lighting()
+    {
+        PlantRun kiln = ShippedPlants.Make(Kiln);
+        Oil(kiln);
+        Assert.False(kiln.WantsLighting());
+        kiln.Light();
+        Run(kiln, 6, each: Oil);
+        Assert.Equal(50, kiln.VesselOf("oil").Moles[kiln.SubstanceOf("PhobosMatter_Residue")], 6);
+        Assert.True(kiln.VesselOf("fire").Kelvin < PlantSpec.Kelvin(100));
+    }
+
+    [Fact]
+    public void With_its_upgrade_asphalt_alone_fires_the_kiln_at_about_eleven_kilograms_a_day()
+    {
+        PlantRun kiln = Fitted(Kiln, "OilBurner");
+        Fill(kiln, "stone", "PhobosMatter_Limestone", 900);
+        Oil(kiln);
+        Assert.True(kiln.WantsLighting());
+        kiln.Light();
+        Run(kiln, 24, each: run => { Fill(run, "stone", "PhobosMatter_Limestone", 900); Oil(run); });
+        Assert.True(kiln.VesselOf("fire").Kelvin > PlantSpec.Kelvin(850));
+        double burned = 0;
+        for (int i = 0; i < 240; i++)
+        {
+            Fill(kiln, "stone", "PhobosMatter_Limestone", 900);
+            Oil(kiln);
+            kiln.Advance(Look, PlantSpec.Kelvin(15), true);
+            burned += 50 - kiln.VesselOf("oil").Moles[kiln.SubstanceOf("PhobosMatter_Residue")];
+        }
+        // 0.4228 kg a mole of triacontane; held hot by the fire box's watch, it burns at most its 5.5 kW: about 10.9 kg a day.
+        Assert.InRange(burned * 0.4228, 3, 11.5);
+        Assert.True(kiln.VesselOf("lime").Moles[kiln.SubstanceOf("PhobosMatter_Quicklime")] > 1);
+    }
+
+    [Fact]
+    public void Putting_the_fire_out_puts_the_oil_burner_out_too()
+    {
+        PlantRun kiln = Fitted(Kiln, "OilBurner");
+        Oil(kiln);
+        Set(kiln, "fire", "out");
+        Assert.False(kiln.WantsLighting());
+        Assert.Equal(0, kiln.DeviceOf("oilBurner").Working);
+        Set(kiln, "fire", "banked");
+        Assert.Equal(5.5 * 0.545, kiln.DeviceOf("oilBurner").Rating, 6);
+    }
+
     [Fact]
     public void A_second_stack_makes_twice_the_hydrogen_for_twice_the_power_and_stays_as_cool()
     {

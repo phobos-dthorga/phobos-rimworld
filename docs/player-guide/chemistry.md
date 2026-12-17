@@ -310,12 +310,14 @@ Each is seen on the machine and cut open in its window.
 | --- | --- | --- |
 | **Firebrick coat** (kiln) | Always | A third less wood for the same lime |
 | **Flue heater** (kiln) | Always | Half the wood; with the coat, little over a third |
+| **Oil burner** (kiln; with Rimefeller) | With a heated asphalt line to the kiln | Fires it on asphalt, about 11 kg a day, with no wood or beside it |
 | **Second cell stack** (cell) | **First of the rest**, with 2.4 kW more to give | Twice the hydrogen |
 | **Cold separator refrigerator** (converter) | Once there is hydrogen to spare, or in a hot country | A third more ammonia |
 | **Longer iron bed** (converter) | Once there is hydrogen to spare | A seventh more |
 | **Gas recovery pack** (converter) | With the purge wide and one cell | A fifth more; little otherwise |
 
-The kiln's two need lime burning; the others need **works refinement**.
+The kiln's three need lime burning; the others need **works refinement**. **The oil burner takes asphalt only once fitted**: lay a heated
+asphalt pipe against any side of the kiln, and light it when asked.
 
 ## Honest exaggerations
 

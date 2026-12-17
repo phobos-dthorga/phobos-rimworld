@@ -78,7 +78,9 @@ public class PlantSceneTests
         Assert.All(OnMap(cold, Kiln, MapLookKind.Glow).Concat(OnMap(cold, Kiln, MapLookKind.Smoke)), shown => Assert.Equal(0, shown));
         Assert.False(ShippedPlants.Maps[Kiln].Shines(cold));
         Assert.All(OnMap(hot, Kiln, MapLookKind.Glow), shown => Assert.InRange(shown, 0.4, 1));
-        Assert.All(OnMap(hot, Kiln, MapLookKind.Smoke), shown => Assert.True(shown > 0));
+        // The wood fire's smoke, first; the oil burner's (its Rimefeller patch, laid on last) stays still without its upgrade.
+        Assert.True(OnMap(hot, Kiln, MapLookKind.Smoke).First() > 0);
+        Assert.Equal(0, OnMap(hot, Kiln, MapLookKind.Smoke).Last());
         Assert.True(ShippedPlants.Maps[Kiln].Shines(hot));
         // Nobody has taken the lime away.
         Assert.InRange(Assert.Single(OnMap(hot, Kiln, MapLookKind.Heap)), 0.02, 1);

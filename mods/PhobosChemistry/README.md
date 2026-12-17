@@ -53,6 +53,8 @@ Version 0.21.0, built 18 December 2026 for House D'thorga.
   The heat the tank and the line lose warms the rooms they are in.
 - **Generator halls burn asphalt** (with Rimefeller only), by hand as blocks or from a heated asphalt pipe laid against any side, counted
   by its heat: a column at full firing keeps nearly four large halls running.
+- **The lime kiln's oil burner** (an upgrade, with Rimefeller only) fires it on asphalt from a heated pipe, about 11 kg a day, with no
+  wood. It takes asphalt only once fitted.
 - **The bulk silo holds one dry good at a time**: quicklime, urea, or limestone or marble as blocks or chunks. What goes in as blocks
   comes out as blocks. **It pulls stone and lime off the floor as soon as it is built**, leaving 25 about the colony, as the tanks do.
   What the colony runs short of is carried straight to a lime kiln that wants it.

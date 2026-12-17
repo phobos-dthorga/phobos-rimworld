@@ -17,7 +17,7 @@ solid without power and clears once warmed again (the owner's card `asphalt-tank
 **Each tank's good by its switches, pipes too, and Empty out are built** (Framework 0.746.0), the owner's asks of 17 Dec 2026
 ([below](#what-a-tank-takes-and-emptying-it)).
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)). **Every plant now joins its pipes at any edge** (Framework 0.760.0, Chemistry 0.19.0, the owner's direction of 17 Dec 2026), with no ports, marks or flange legs ([below](#any-edge-as-built)); the sides and flanges TF3, TF7 and TF8 record are gone.
-**TF9 is being built** (the owner's go, 18 Dec 2026: "Go ahead and build TF9"), from the owner's four answers of 17 Dec 2026 ([options](#tf9-options)): **room heat is built** (Framework 0.771.0), and **a line that holds its asphalt** and **the generator hall on piped asphalt** (Framework 0.774.0, Chemistry 0.21.0; [below](#tf9-as-built)); the lime kiln's oil burner is not yet. How the hall counts asphalt's energy waits on card `tf9-asphalt-energy`. Paving has a record of its own, [the road paver](vehicle-road-paver.md).
+**TF9 is built** (the owner's go, 18 Dec 2026: "Go ahead and build TF9"), from the owner's four answers of 17 Dec 2026 ([options](#tf9-options)): **room heat is built** (Framework 0.771.0), and **a line that holds its asphalt** and **the generator hall on piped asphalt** and **the lime kiln's oil burner**, with the pictures the owner picked (Framework 0.774.0, Chemistry 0.21.0; [below](#tf9-as-built)). How the hall counts asphalt's energy waits on card `tf9-asphalt-energy`. Paving has a record of its own, [the road paver](vehicle-road-paver.md).
 
 Each gauge window, as the cut printed it (left, top, width, height, in shares of the picture from its top left), for the view in XML:
 
@@ -143,7 +143,7 @@ asphalt tank's heater is the only steady sum; leaks are worked out only while a 
 | TF6 | **Rimefeller's chemfuel network** joined to the fuel tank. **Built** 17 Dec 2026 | TF2 |
 | TF7 | **The launch silo fed by pipe** from the fuel tank and the cold sphere. **Built** 17 Dec 2026 | TF3 |
 | TF8 | **The heated asphalt pipe**, from the crude column to the asphalt tank, set solid without power (the owner's card `asphalt-tank-piped`). **Built** 17 Dec 2026 | TF3, TF5 |
-| TF9 | **Chosen 17 Dec 2026**: the generator hall and a lime kiln burner on piped asphalt, a line that holds its asphalt and spills, heat into the room, no flow rate ([options](#tf9-options)). **Being built** from 18 Dec 2026: room heat, a line that holds its asphalt and the generator hall built ([as built](#tf9-as-built)) | TF5, TF8 |
+| TF9 | **Chosen 17 Dec 2026**: the generator hall and a lime kiln burner on piped asphalt, a line that holds its asphalt and spills, heat into the room, no flow rate ([options](#tf9-options)). **Built** 18 Dec 2026: room heat, a line that holds its asphalt, the generator hall and the kiln's oil burner ([as built](#tf9-as-built)) | TF5, TF8 |
 
 ## TF2 as built
 
@@ -647,6 +647,28 @@ unless marked. Card `tf9-line-rate`, "Keep it: no rate" [O], needs no build: a l
 - **The four questions**: it **lets** a column's asphalt run the colony's halls with no one carrying it; it **stops** nothing; it **changes** what a
   column is worth (power, as well as blocks to sell); it is **noticed by** the hall's fuel gauge, the tank's gauge and the power grid.
 - **Test row** 2703 in `docs/development/in-game-test-pass.md`.
+
+### The lime kiln's oil burner (Framework 0.774.0, Chemistry 0.21.0)
+
+- **An upgrade, as the record said** [code, `PhobosChemistry_UpgradeOilBurner`, with Rimefeller only, as asphalt is]: 50 steel and 2 components,
+  1,800 work, Construction 6, lime burning research. Its pictures are the owner's picks of 18 Dec 2026 [O], paid, one try each
+  (`assets/phobos-chemistry/requests/oil-burner-paid.json`): on the map along the fire door, in the window on the fire box's wall with its
+  nozzle into the fire.
+- **A second burner in the kiln's works** [code, `Patches/LimeKiln_OilBurner.xml`]: from its own 30-litre store (24 kg) into the fire box,
+  burning residue by a reaction of its own, so its heat is the residue's own figures: about 43.7 MJ a kilogram, near heavy fuel oil's 40 to 41
+  [C]. At the wood fire's 5.5 kW it burns at most about 11 kg a day (tested in `PlantRunTests`), a small use of a column's 139 kg, as the record
+  said. Air to spare 1.2, against wood's 1.5 [A, within heavy oil's usual 1.1 to 1.3]. It burns beside the wood fire when there is wood, each held
+  back by the fire box's own watch.
+- **Not there until fitted** [code]: the burner's size is 0 until the upgrade sets it (a device's `needs` lets the check pass a size of 0 only
+  then), and a burner of size 0 is never waiting to be lit. Its pipe joins only once fitted (a port's `needs`): before, the kiln takes no asphalt.
+- **The fire control works it** [code]: out puts it out; banked keeps it at the wood fire's banked share, 3 of 5.5 kW.
+- **A simplification**: its store sits on the hot fire box, so the asphalt in it never sets.
+- **The tests read the kiln as it ships with Rimefeller** [code, `ShippedPlants`]: our own patches that add to a plant's Def are laid on before
+  the plants are read, so every plant test now checks the patched kiln.
+- **Cost**: one more device in the kiln's sums. **Risk**: low. No setting.
+- **The four questions**: it **lets** a colony burn lime with no wood, on a column's asphalt; it **stops** nothing; it **changes** where a kiln
+  goes (on the asphalt line); it is **noticed by** colonists who light it, the tank's gauge and the kiln's window.
+- **Test row** 2704 in `docs/development/in-game-test-pass.md`.
 
 ## A next game
 

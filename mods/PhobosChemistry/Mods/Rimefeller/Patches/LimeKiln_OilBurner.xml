@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The lime kiln's oil burner (Defs/Phobos/Chemistry/OilBurner.xml; tank farm TF9). The burner stands in the kiln's works with no size until its upgrade gives it
+       one, so a kiln without it never burns oil and is never waiting to be lit for it; its pipe joins only once it is fitted. The fire control works it as it works
+       the wood fire: out puts it out, banked keeps it at the same share the wood fire is banked to (3 of 5.5 kW). Its store sits on the hot fire box, so the asphalt
+       in it is taken never to set: a simplification. -->
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_LimeKiln"]/plant/substances</xpath>
+        <value><li>PhobosMatter_Residue</li></value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_LimeKiln"]/plant/reactions</xpath>
+        <value><li>PhobosReaction_ResidueBurning</li></value>
+      </li>
+      <!-- 30 litres hold about 24 kg, two days of the burner. -->
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_LimeKiln"]/plant/vessels</xpath>
+        <value><li><key>oil</key><label>burner's oil tank</label><litres>30</litres><store>true</store><room>57</room></li></value>
+      </li>
+      <!-- An oil flame needs less air to spare than a wood fire: 1.2 (authored, within the usual 1.1 to 1.3 for heavy oil). -->
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_LimeKiln"]/plant/devices</xpath>
+        <value>
+          <li>
+            <key>oilBurner</key><kind>Burner</kind><from>oil</from><to>fire</to><rating>0</rating><needs>PhobosChemistry_UpgradeOilBurner</needs><reaction>PhobosReaction_ResidueBurning</reaction>
+            <excessAir>1.2</excessAir><watch>fire</watch><watchBelow>1065</watchBelow>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_LimeKiln"]/plant/controls/li[key="fire"]/options/li[key="out"]/changes</xpath>
+        <value><li><at>oilBurner</at><figure>Working</figure><set>0</set></li></value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_LimeKiln"]/plant/controls/li[key="fire"]/options/li[key="banked"]/changes</xpath>
+        <value><li><at>oilBurner</at><figure>Rating</figure><times>0.545</times></li></value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_LimeKiln"]/ports</xpath>
+        <value><li><vessel>oil</vessel><liquid>PhobosLiquid_Asphalt</liquid><role>Takes</role><needs>PhobosChemistry_UpgradeOilBurner</needs></li></value>
+      </li>
+      <!-- In the window: the burner on the fire box's wall, with its flame where the wood fire's is. -->
+      <li Class="PatchOperationInsert">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_LimeKiln"]/view/layers/li[kind="Fire"]</xpath>
+        <value>
+          <li><kind>Picture</kind><picture>Phobos/Chemistry/Upgrades/Cutaway/OilBurner</picture><with>PhobosChemistry_UpgradeOilBurner</with><box><x>4</x><y>645</y><w>200</w><h>200</h></box></li>
+          <li><kind>Fire</kind><device>oilBurner</device><box><x>156</x><y>624</y><w>428</w><h>194</h></box></li>
+          <li><kind>Smoke</kind><device>oilBurner</device><box><x>200</x><y>0</y><w>92</w><h>640</h></box></li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_LimeKiln"]/map/looks</xpath>
+        <value><li><kind>Smoke</kind><device>oilBurner</device><vessel>fire</vessel><puffs>240</puffs><box><x>64</x><y>129</y><w>54</w><h>54</h></box></li></value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/Phobos.Framework.Plants.PhobosPlantDef[defName="PhobosPlant_LimeKiln"]/sounds/li[kind="Works"]/devices</xpath>
+        <value><li>oilBurner</li></value>
+      </li>
+      <!-- On the map: the burner along the fire door. -->
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="PhobosChemistry_LimeKiln"]/modExtensions/li[@Class="Phobos.Framework.Upgrades.PhobosUpgradeLooksExtension"]/looks</xpath>
+        <value>
+          <li><with><li>PhobosChemistry_UpgradeOilBurner</li></with><texPath>Phobos/Chemistry/Upgrades/Map/OilBurner</texPath><turns>true</turns><drawSize>(1.66,1.66)</drawSize><drawOffset>(-0.543,0,-0.835)</drawOffset><altitude>0.03</altitude></li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

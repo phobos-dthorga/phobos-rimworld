@@ -18,6 +18,8 @@ changed.
   A line's inspect text says what it holds, and while it fills, how much more it takes.
 - **A burner can take its fuel by pipe**: a generator hall given a small day tank fills its own fuel tank from it, counted by the fuel's
   heat, as far as the fuel tank has room.
+- **A machine's upgrade can add a whole burner and its pipe**: until it is fitted the burner is not there and the pipe does not join, so
+  nobody is asked to light it and nothing flows in. The lime kiln's oil burner is the first.
 
 ### Changed
 
@@ -27,6 +29,8 @@ changed.
 
 - For modders: PhobosHeatedPipeExtension takes kilogramsPerCell, spill (a filth) and blocks (an item); HeatedLineRule.Spread, Full and
   GivesBack are the game-free sums.
+- For modders: a plant's port and device take needs, an upgrade: the port joins its pipe only once that is fitted, and the device may have a
+  rating of 0 until the upgrade sets one. A burner of rating 0 is never lightable.
 - For modders: CompProperties_PhobosPipedFuel (a store of the building's plant and the fuel item it stands for) feeds a CompRefuelable by
   pipe, through the game-free PipedFuelRule.
 

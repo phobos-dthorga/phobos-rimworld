@@ -97,6 +97,19 @@ public class PhobosPlantDef : Def
                 if (option.key == control.start) yield return where + " needs an upgrade, so the control cannot start at it";
             }
         }
+        foreach (DeviceSpec device in plant.devices.Where(device => device.needs != ""))
+        {
+            PhobosBuildingUpgradeDef? upgrade = DefDatabase<PhobosBuildingUpgradeDef>.GetNamedSilentFail(device.needs);
+            if (upgrade == null) yield return "the device " + device.key + " needs an upgrade no Def is called: " + device.needs;
+            else if (upgrade.GetModExtension<PhobosPlantChangesExtension>()?.changes.Any(change => change.at == device.key && change.figure == PlantFigure.Rating) != true)
+                yield return "the device " + device.key + " needs " + device.needs + ", which never gives it a rating";
+        }
+        foreach (PlantPort port in ports.Where(port => port.needs != ""))
+        {
+            PhobosBuildingUpgradeDef? upgrade = DefDatabase<PhobosBuildingUpgradeDef>.GetNamedSilentFail(port.needs);
+            if (upgrade == null) yield return "the port of " + port.vessel + " needs an upgrade no Def is called: " + port.needs;
+            else if (upgrade.GetModExtension<PhobosPlantChangesExtension>()?.plants.Contains(this) != true) yield return "the port of " + port.vessel + " needs " + port.needs + ", which does not change this plant";
+        }
     }
 
     /// <summary>Whether the plant knows every substance of a good, so that a holder of it loses none of what a pipe brings.</summary>
@@ -253,6 +266,8 @@ public class PlantPort
     /// <summary>Which pipe a holder joins when it names no good: the gas pipe unless it says otherwise.</summary>
     public PipeKind pipe;
     public PortRole role;
+    /// <summary>An upgrade the store joins its pipe only with (Framework 0.774.0): the lime kiln's oil burner takes asphalt only once it is fitted. None, always.</summary>
+    [NoTranslate] public string needs = "";
 
     public PipeKind Kind => liquid != null ? (liquid.heated ? PipeKind.Heated : PipeKind.Liquid) : gas != null ? PipeKind.Gas : pipe;
     /// <summary>The good it is for, gas or liquid; null for a holder.</summary>

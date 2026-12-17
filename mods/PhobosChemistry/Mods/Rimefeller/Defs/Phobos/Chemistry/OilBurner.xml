@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The lime kiln's oil burner (tank farm TF9: the owner's answer of 17 Dec 2026, "An oil burner for the lime kiln"; docs/development/tank-farm.md). It burns the
+       crude column's residue, fed hot by a heated asphalt pipe, beside the wood fire or in place of it. Its heat comes from the residue's own figures: about 43.7 MJ
+       a kilogram, near heavy fuel oil's 40 to 41 (residue stands in for it, as triacontane stands in for residue). The burner, its port and its pictures are added
+       to the kiln by Patches/LimeKiln_OilBurner.xml, as only Rimefeller makes asphalt. Cost, work, skill and the burner's size are authored. -->
+
+  <Phobos.Framework.Plants.PhobosReactionDef>
+    <defName>PhobosReaction_ResidueBurning</defName>
+    <label>burning heavy oil</label>
+    <description>Heavy oil sprayed into a fire with air to spare. It happens only in a burner somebody has lit.</description>
+    <source>The balance of triacontane and oxygen; a burner's speed is its own, not the reaction's.</source>
+    <figures>
+      <uses>
+        <li><substance>PhobosMatter_Residue</substance></li>
+        <li><substance>PhobosMatter_Oxygen</substance><amount>45.5</amount></li>
+      </uses>
+      <makes>
+        <li><substance>PhobosMatter_CarbonDioxide</substance><amount>30</amount></li>
+        <li><substance>PhobosMatter_Steam</substance><amount>31</amount></li>
+      </makes>
+    </figures>
+  </Phobos.Framework.Plants.PhobosReactionDef>
+
+  <!-- 5.5 kW, the wood fire's own size, burns about 11 kg of asphalt a day: a small use of a column's 139 kg. -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosChemistry_UpgradeOilBurner</defName>
+    <label>oil burner</label>
+    <description>A burner bolted over the fire door, with its own blower. It sprays hot asphalt from a heated pipe into the fire box, so the kiln can be fired without wood. It burns beside the wood fire when there is wood too.</description>
+    <buildings><li>PhobosChemistry_LimeKiln</li></buildings>
+    <costList><Steel>50</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <work>1800</work>
+    <constructionSkill>6</constructionSkill>
+    <researchPrerequisite>PhobosResearch_LimeBurning</researchPrerequisite>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPlantChangesExtension">
+        <plants><li>PhobosPlant_LimeKiln</li></plants>
+        <changes>
+          <li><at>oilBurner</at><figure>Rating</figure><set>5.5</set></li>
+        </changes>
+      </li>
+    </modExtensions>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+</Defs>

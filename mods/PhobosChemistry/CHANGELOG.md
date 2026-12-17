@@ -8,7 +8,8 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 Needs D'thorga Framework 0.774.0. From the owner's answers of 17 Dec 2026 to cards tf9-line-holds and tf9-asphalt-user (docs/development/tank-farm.md,
 TF9). A length's 2 kg and a hall's 40 kg day tank are the agent's figures; asphalt's 40 MJ a kilogram is heavy fuel oil's, and how far the halls
-count it waits on card tf9-asphalt-energy. No setting is new or changed. Both need Rimefeller, as asphalt does.
+count it waits on card tf9-asphalt-energy. The oil burner's pictures are paid, the owner's picks of 18 Dec 2026; its cost, store and air are the
+agent's figures. No setting is new or changed. All three need Rimefeller, as asphalt does.
 
 ### Added
 
@@ -16,6 +17,8 @@ count it waits on card tf9-asphalt-energy. No setting is new or changed. Both ne
   at full firing keeps nearly four large halls running.
 - **A heated asphalt line holds asphalt**, about 2 kg a length, and fills before any reaches the tank. A length broken while the line runs
   spills a patch of asphalt; one taken up, or broken once set, gives back two blocks.
+- **The lime kiln takes an oil burner**, an upgrade of 50 steel and 2 components: it fires the kiln on asphalt from a heated pipe, about
+  11 kg a day, with no wood or beside it. Its pipe joins only once it is fitted.
 
 ### Save compatibility
 

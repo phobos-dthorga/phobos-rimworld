@@ -110,7 +110,13 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     }
 
     public IReadOnlyList<ReadingSpec> Readings => Props.plant?.plant.readings ?? (IReadOnlyList<ReadingSpec>)Array.Empty<ReadingSpec>();
-    public IReadOnlyList<PlantPort> Ports => Props.plant?.ports ?? (IReadOnlyList<PlantPort>)Array.Empty<PlantPort>();
+    /// <summary>Its ports that are open: every one its blueprint has, less those whose upgrade is not fitted (Framework 0.774.0).</summary>
+    public IReadOnlyList<PlantPort> Ports => open ??= OpenPorts();
+    /// <summary>The open ports, worked out again whenever its upgrades change or it is set down; not saved.</summary>
+    [Unsaved]
+    List<PlantPort>? open;
+
+    List<PlantPort> OpenPorts() => (Props.plant?.ports ?? new List<PlantPort>()).Where(port => port.needs == "" || Fitted(port.needs)).ToList();
     public IReadOnlyList<PlantHatch> Hatches => Props.plant?.hatches ?? (IReadOnlyList<PlantHatch>)Array.Empty<PlantHatch>();
     /// <summary>How often the plant has been looked at since the game was loaded: what is shown need be made again only when this changes.</summary>
     public int Looks { get; private set; }
@@ -195,7 +201,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     }
 
     /// <summary>Each kind of pipe it has ports on.</summary>
-    IEnumerable<PipeKind> PipeKinds => Ports.Select(port => port.Kind).Distinct();
+    IEnumerable<PipeKind> PipeKinds => (Props.plant?.ports ?? new List<PlantPort>()).Select(port => port.Kind).Distinct();
 
     void Build()
     {
@@ -222,6 +228,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     /// <summary>Gives the plant what the fitted upgrades change, all together.</summary>
     void Refit()
     {
+        OpenPortsAgain();
         if (run == null) return;
         var changes = new List<PlantChange>();
         foreach (PhobosBuildingUpgradeDef def in upgrades?.Fitted ?? (IReadOnlyList<PhobosBuildingUpgradeDef>)Array.Empty<PhobosBuildingUpgradeDef>())
@@ -230,6 +237,18 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         }
         run.Fit(changes);
         KeepAllowed();
+    }
+
+    /// <summary>Works out again which ports are open; where that changed on the map, its pipes look again, so a port an upgrade opens joins at once.</summary>
+    void OpenPortsAgain()
+    {
+        int before = open?.Count ?? -1;
+        open = null;
+        if (before < 0 || !parent.Spawned || Ports.Count == before) return;
+        foreach (PipeKind kind in PipeKinds) MapComponent_PhobosPipes.For(parent.Map, kind).Add(this);
+        // Seen in play (row 2704, Framework 0.774.0): an upgrade opened a port, as the lime kiln's oil burner opens its asphalt pipe.
+        if (Ports.Count > before && Seen.Wants("framework.upgrade-port", parent, parent.def.defName))
+            Seen.Note("framework.upgrade-port", parent, Ports.Count + " ports", parent.def.defName);
     }
 
     /// <summary>
@@ -447,6 +466,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         // no power connection of its own, so it runs whatever needs none and feeds no heated pipe's cable.
         power = parent.GetComp<CompPowerTrader>() is { } trader and not CompPowerPlant ? trader : null;
         upgrades = parent.GetComp<CompPhobosBuildingUpgrades>();
+        open = null;
         glower = parent.GetComp<CompPhobosPlantGlower>();
         flows = parent.AllComps.OfType<IPlantStoreFlow>().ToList();
         looks = Props.plant is { map.looks.Count: > 0 } def ? new PlantMapLooks(this, def.map) : null;

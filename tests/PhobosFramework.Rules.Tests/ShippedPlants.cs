@@ -7,12 +7,14 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Xml.Linq;
+using System.Xml.XPath;
 
 namespace Phobos.Framework.Rules.Tests;
 
 /// <summary>
 /// The substances, reactions and plants our mods ship, read from their own XML as the game would read them: so what is tested is what ships. A field the
-/// classes have not, or a number that is not one, fails the read.
+/// classes have not, or a number that is not one, fails the read. Our own patches that add to a plant's Def are laid on first (Framework 0.774.0), so a plant
+/// that a tie-in gives more to (the lime kiln's oil burner, with Rimefeller) is tested as it ships with that mod; a patch that removes or replaces is not.
 /// </summary>
 public static class ShippedPlants
 {
@@ -49,13 +51,39 @@ public static class ShippedPlants
     static ShippedPlants()
     {
         // A mod being built waits beside the finished ones (mods-in-progress/README.md), and its figures are held to the same.
-        foreach (string file in new[] { "mods", "mods-in-progress" }.Select(folder => Path.Combine(Root(), folder)).Where(Directory.Exists)
-                     .SelectMany(folder => Directory.EnumerateFiles(folder, "*.xml", SearchOption.AllDirectories)))
+        string[] files = new[] { "mods", "mods-in-progress" }.Select(folder => Path.Combine(Root(), folder)).Where(Directory.Exists)
+            .SelectMany(folder => Directory.EnumerateFiles(folder, "*.xml", SearchOption.AllDirectories)).ToArray();
+        var defs = new XDocument(new XElement("Defs"));
+        foreach (string file in files)
         {
             if (!file.Contains(Path.DirectorySeparatorChar + "Defs" + Path.DirectorySeparatorChar)) continue;
             string text = File.ReadAllText(file);
             if (!text.Contains("Phobos.Framework.Plants.") && !text.Contains("<SoundDef ")) continue;
-            foreach (XElement def in XDocument.Parse(text).Root!.Elements()) Def(def);
+            defs.Root!.Add(XDocument.Parse(text).Root!.Elements());
+        }
+        foreach (string file in files.Where(file => file.Contains(Path.DirectorySeparatorChar + "Patches" + Path.DirectorySeparatorChar)))
+        {
+            string text = File.ReadAllText(file);
+            if (text.Contains("Phobos.Framework.Plants.PhobosPlantDef[")) Patch(defs, XDocument.Parse(text).Root!);
+        }
+        foreach (XElement def in defs.Root!.Elements()) Def(def);
+    }
+
+    /// <summary>Lays a patch file's adds and inserts on the plants' Defs, as the game would with its mod active.</summary>
+    static void Patch(XDocument defs, XElement patch)
+    {
+        foreach (XElement operation in patch.DescendantsAndSelf().Where(element => element.Attribute("Class") is { } kind && kind.Value is "PatchOperationAdd" or "PatchOperationInsert"))
+        {
+            string xpath = operation.Element("xpath")?.Value.Trim().TrimStart('/') ?? "";
+            if (!xpath.StartsWith("Defs/Phobos.Framework.Plants.", StringComparison.Ordinal) || operation.Element("value") is not { } value) continue;
+            List<XElement> found = defs.XPathSelectElements("/" + xpath).ToList();
+            if (found.Count == 0) throw new InvalidOperationException("A patch finds nothing at " + xpath);
+            foreach (XElement at in found)
+            {
+                IEnumerable<XElement> added = value.Elements().Select(element => new XElement(element));
+                if (operation.Attribute("Class")!.Value == "PatchOperationAdd") at.Add(added);
+                else at.AddBeforeSelf(added);
+            }
         }
     }
 
