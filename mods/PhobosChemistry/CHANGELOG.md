@@ -7,8 +7,8 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 ## [0.21.0] - 2026-12-18 - Draft
 
 Needs D'thorga Framework 0.774.0. From the owner's answers of 17 Dec 2026 to cards tf9-line-holds and tf9-asphalt-user (docs/development/tank-farm.md,
-TF9). A length's 2 kg and a hall's 40 kg day tank are the agent's figures; asphalt's 40 MJ a kilogram is heavy fuel oil's, and how far the halls
-count it waits on card tf9-asphalt-energy. The oil burner's pictures are paid, the owner's picks of 18 Dec 2026; its cost, store and air are the
+TF9). A length's 2 kg and a hall's 40 kg day tank are the agent's figures; asphalt's 40 MJ a kilogram is heavy fuel oil's, kept at its real heat
+by the owner's answer to card tf9-asphalt-energy. The oil burner's pictures are paid, the owner's picks of 18 Dec 2026; its cost, store and air are the
 agent's figures. No setting is new or changed. All three need Rimefeller, as asphalt does.
 
 ### Added

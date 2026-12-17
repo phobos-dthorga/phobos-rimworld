@@ -8,7 +8,7 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 The code behind D'thorga Chemistry 0.21.0's tank farm TF9, from the owner's answers of 17 Dec 2026 to cards tf9-line-holds and
 tf9-asphalt-user (docs/development/tank-farm.md, "TF9 as built"). How much asphalt a length holds, and what a broken length leaves, are the
-agent's figures; how the halls count asphalt's energy is the agent's default, on card tf9-asphalt-energy for the owner. No setting is new or
+agent's figures; the halls count asphalt at its real heat, the owner's answer to card tf9-asphalt-energy. No setting is new or
 changed.
 
 ### Added

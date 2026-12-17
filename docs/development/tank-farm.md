@@ -17,7 +17,7 @@ solid without power and clears once warmed again (the owner's card `asphalt-tank
 **Each tank's good by its switches, pipes too, and Empty out are built** (Framework 0.746.0), the owner's asks of 17 Dec 2026
 ([below](#what-a-tank-takes-and-emptying-it)).
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)). **Every plant now joins its pipes at any edge** (Framework 0.760.0, Chemistry 0.19.0, the owner's direction of 17 Dec 2026), with no ports, marks or flange legs ([below](#any-edge-as-built)); the sides and flanges TF3, TF7 and TF8 record are gone.
-**TF9 is built** (the owner's go, 18 Dec 2026: "Go ahead and build TF9"), from the owner's four answers of 17 Dec 2026 ([options](#tf9-options)): **room heat is built** (Framework 0.771.0), and **a line that holds its asphalt** and **the generator hall on piped asphalt** and **the lime kiln's oil burner**, with the pictures the owner picked (Framework 0.774.0, Chemistry 0.21.0; [below](#tf9-as-built)). How the hall counts asphalt's energy waits on card `tf9-asphalt-energy`. Paving has a record of its own, [the road paver](vehicle-road-paver.md).
+**TF9 is built** (the owner's go, 18 Dec 2026: "Go ahead and build TF9"), from the owner's four answers of 17 Dec 2026 ([options](#tf9-options)): **room heat is built** (Framework 0.771.0), and **a line that holds its asphalt** and **the generator hall on piped asphalt** and **the lime kiln's oil burner**, with the pictures the owner picked (Framework 0.774.0, Chemistry 0.21.0; [below](#tf9-as-built)). The hall counts asphalt at its real heat [O, 18 Dec 2026, card `tf9-asphalt-energy`: "Keep it: its real heat, about 40 MJ"]. Paving has a record of its own, [the road paver](vehicle-road-paver.md).
 
 Each gauge window, as the cut printed it (left, top, width, height, in shares of the picture from its top left), for the view in XML:
 
@@ -529,7 +529,7 @@ same day** [O]. Their answers are carried into the table below and the cards are
 | `tf9-line-rate` | Whether a line has a flow rate | [O] **Keep it: no rate** | None | Little | A limit in `PipeRunRule.Share`, which every pipe uses |
 
 **Still to settle when it is built** [A]: how the hall counts asphalt's energy (the figures below show it can run nearly four large halls
-from one column; built at its real heat, card `tf9-asphalt-energy`), and the kiln burner's picture, as an upgrade drawn on the kiln. Warming a set line by hand was not chosen: power and
+from one column; built at its real heat, which the owner kept [O, card `tf9-asphalt-energy`]), and the kiln burner's picture, as an upgrade drawn on the kiln. Warming a set line by hand was not chosen: power and
 time clear it, as TF8's words say.
 
 ### What uses piped asphalt
@@ -637,7 +637,7 @@ unless marked. Card `tf9-line-rate`, "Keep it: no rate" [O], needs no build: a l
   plants' pipes all do; it is a taker, so a heated tank on the line fills it, above the tank's **Keep at least**.
 - **Into the hall's fuel tank by its energy** [code, `CompPhobosPipedFuel`, `PipedFuelRule`; tested in `PipedFuelRuleTests`]: at each look what the
   day tank holds goes into the hall's own fuel tank, as far as that has room, each kilogram counted as asphalt blocks are by hand: by the halls'
-  energy rule, 40 MJ a kilogram [C, heavy fuel oil's heat; card `tf9-asphalt-energy`] against 34.2 for a unit of chemfuel. So the large hall at full
+  energy rule, 40 MJ a kilogram [C, heavy fuel oil's heat; kept by the owner, 18 Dec 2026, card `tf9-asphalt-energy`: "Keep it: its real heat, about 40 MJ" [O]] against 34.2 for a unit of chemfuel. So the large hall at full
   load burns about 36 kg a day, and a column at full firing (139 kg a day) keeps nearly four running. The day tank holds only what the fuel tank has
   no room for yet. Asphalt blocks still go in by hand.
 - **A simplification**, said in the Def: a real heavy fuel day tank is warmed by the engine's cooling water [C]; ours never sets.

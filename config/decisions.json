@@ -2,32 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "tf9-asphalt-energy",
-      "question": "How much should a kilogram of asphalt count for in a generator hall?",
-      "context": "As built (Framework 0.774.0), the hall counts asphalt by its real heat: about 40 MJ a kilogram, as heavy fuel oil gives (general knowledge), against the 34.2 MJ the halls count for a unit of chemfuel. So one kilogram of asphalt stands for about 1.17 chemfuel. At full firing a crude column makes 139 kg a day, enough for nearly four large halls at full load (about 46 kW), against the column's own 5 kW. On 14 Dec 2026 you said you have an extreme over-abundance of electricity. Asphalt blocks carried by hand count the same.",
-      "options": [
-        {
-          "id": "real",
-          "label": "Keep it: its real heat, about 40 MJ",
-          "detail": "As built, no cost. A column that runs well gives a lot of power, as heavy oil does at a real works"
-        },
-        {
-          "id": "half",
-          "label": "Half, about 20 MJ",
-          "detail": "A column at full runs about two large halls. One figure changed in the Def; the guide and the record say why it is not real"
-        },
-        {
-          "id": "as-a-log",
-          "label": "As much as a log, as the wood-fired generator counts it",
-          "detail": "About 6 kW from a whole column: asphalt becomes barely worth piping to a hall"
-        }
-      ],
-      "lean": "real",
-      "why": "Our rule is honest chemistry, and you have power to spare already, so the risk is small; if it ever makes power too easy, halving it is one figure.",
-      "from": "docs/development/tank-farm.md",
-      "asked": "2026-12-18"
-    },
-    {
       "id": "trailer-moved-notice",
       "question": "Towed trailers: may we add one small step so other mods notice when a trailer moves?",
       "context": "When a truck tows a trailer, our mod moves the trailer along behind it. Other mods are not told that it moved. With our mods alone this looks right. In the mod Vehicle Physics, which draws vehicles itself, the trailer's picture would probably stay behind while the truck drives off. That is worked out from its code, and nobody has reported it. Vehicle Physics is switched off in your list, so today this would only help other players who use both.",
