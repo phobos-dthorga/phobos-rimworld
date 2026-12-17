@@ -50,6 +50,12 @@ public sealed class CompPhobosHeatedStore : ThingComp, ISteadyLook, IPlantStoreF
     bool powered;
     /// <summary>The air round it at the last look, kelvin: read again from the weather when it is set down and at each look, so not saved.</summary>
     double airKelvin = PlantSpec.Kelvin(20);
+    /// <summary>
+    /// What came in by heated pipe since the last look, kilograms and its heat times them, by vessel (Framework 0.758.0, TF8): it is mixed in at the line's heat,
+    /// not the air's. Taken up at the next look, a few seconds later, so not saved: a save between loses only that much of the warmth.
+    /// </summary>
+    [Unsaved]
+    readonly List<double> pipedKilograms = new(), pipedKelvinKilograms = new();
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
@@ -91,12 +97,17 @@ public sealed class CompPhobosHeatedStore : ThingComp, ISteadyLook, IPlantStoreF
         {
             if (vessels[v].heating is not { } heating) continue;
             double held = plant.Held(v), before = kelvins[v];
-            // What came in since is at the air's heat (blocks off a stockpile): it takes its share of the store's heat.
+            // What came in since is at the air's heat (blocks off a stockpile), but what a heated pipe brought, which comes at the line's (TF8): each takes its
+            // share of the store's heat.
+            double piped = v < pipedKilograms.Count ? pipedKilograms[v] : 0;
             if (held > heldKilograms[v])
             {
-                double joules = plant.HeatHeld(v, before), share = (held - heldKilograms[v]) / Math.Max(1e-9, held);
-                kelvins[v] = HeatedStoreRule.Mix(before, joules * (1 - share), joules * share, airKelvin);
+                double added = held - heldKilograms[v], hot = Math.Min(piped, added), joules = plant.HeatHeld(v, before);
+                double cold = (added - hot) / Math.Max(1e-9, held), warm = hot / Math.Max(1e-9, held);
+                double mixed = HeatedStoreRule.Mix(before, joules * (1 - cold - warm), joules * cold, airKelvin);
+                kelvins[v] = hot > 0 ? HeatedStoreRule.Mix(mixed, joules * (1 - warm), joules * warm, pipedKelvinKilograms[v] / piped) : mixed;
             }
+            if (v < pipedKilograms.Count) pipedKilograms[v] = pipedKelvinKilograms[v] = 0;
             heldKilograms[v] = held;
             double rating = powered ? Watts(heating) : 0, set = PlantSpec.Kelvin(heating.setCelsius);
             kelvins[v] = HeatedStoreRule.Step(kelvins[v], airKelvin, plant.HeatHeld(v, kelvins[v]), rating, heating.lossWattsPerKelvin, set, seconds, out _);
@@ -115,6 +126,21 @@ public sealed class CompPhobosHeatedStore : ThingComp, ISteadyLook, IPlantStoreF
         return kilowatts;
     }
 
+    /// <summary>A heated pipe brought this many kilograms into a store at this heat (TF8); mixed in at the next look.</summary>
+    public void Piped(string vessel, double kilograms, double kelvin)
+    {
+        if (comp?.Run is not { } plant || kilograms <= 0) return;
+        int v = plant.Spec.Vessel(vessel);
+        if (v < 0) return;
+        while (pipedKilograms.Count <= v)
+        {
+            pipedKilograms.Add(0);
+            pipedKelvinKilograms.Add(0);
+        }
+        pipedKilograms[v] += kilograms;
+        pipedKelvinKilograms[v] += kilograms * kelvin;
+    }
+
     public string? NotFlowing(string vessel)
     {
         if (comp?.Run is not { } plant) return null;
@@ -126,7 +152,7 @@ public sealed class CompPhobosHeatedStore : ThingComp, ISteadyLook, IPlantStoreF
     /// <summary>The heater's watts: its rating times the player's setting (Framework 0.748.0; the owner's card tf-asphalt-heater, "A setting").</summary>
     static double Watts(HeatingSpec heating) => HeatedStoreRule.HeaterWatts(heating.kilowatts, FrameworkMod.Settings.storeHeaterTimes);
 
-    static string Celsius(double kelvin) => GenText.ToStringTemperature((float)(kelvin - PlantSpec.ZeroCelsius), "F0");
+    internal static string Celsius(double kelvin) => GenText.ToStringTemperature((float)(kelvin - PlantSpec.ZeroCelsius), "F0");
 
     /// <summary>Each heated store's line: its heat, and whether it is held, warming or cooling, and how long until it runs or sets.</summary>
     public override string CompInspectStringExtra()
@@ -162,7 +188,7 @@ public sealed class CompPhobosHeatedStore : ThingComp, ISteadyLook, IPlantStoreF
         return text.ToString().TrimEndNewlines();
     }
 
-    static string Duration(double hours) => ((int)Math.Min(int.MaxValue, Math.Ceiling(hours * GenDate.TicksPerHour))).ToStringTicksToPeriod(allowSeconds: false);
+    internal static string Duration(double hours) => ((int)Math.Min(int.MaxValue, Math.Ceiling(hours * GenDate.TicksPerHour))).ToStringTicksToPeriod(allowSeconds: false);
 
     public override void PostExposeData()
     {

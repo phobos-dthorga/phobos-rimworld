@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The heated asphalt pipe (Chemistry 0.18.0; docs/development/tank-farm.md, TF8; the owner's card asphalt-tank-piped of 17 Dec 2026): "a pipe that draws a
+       little power per cell to keep asphalt runny, ports on the tank and the crude column, flanges painted on the tank, and a line that sets solid if its power
+       fails, cleared by warming it again". With Rimefeller only, as asphalt is. It never joins a gas pipe or the plain liquid pipe, so it may cross either.
+
+       Every figure is authored [A], a gameplay figure for the owner to revise. Real asphalt lines are lagged and traced with a heating cable, held near 150 °C [C].
+       A cell's cable is 60 W; its lagging loses 0.35 W a kelvin (about 45 W a cell to hold 150 °C at 20 °C outside, as a lagged line of this size loses a few tens
+       of watts a metre [C]); it holds 20 kJ a kelvin, its steel, lagging and the asphalt standing in it. Without power it sets below 100 °C in about eight hours
+       at 20 °C outside, and its cable warms it from cold to running in about ten. The cable draws through the machines the line joins. -->
+  <Phobos.Framework.Plants.PhobosLiquidDef>
+    <defName>PhobosLiquid_Asphalt</defName>
+    <label>asphalt</label>
+    <description>The residue of crude oil, which runs only while it is hot.</description>
+    <colour>(124, 104, 84)</colour>
+    <heated>true</heated>
+    <substances><li>PhobosMatter_Residue</li></substances>
+  </Phobos.Framework.Plants.PhobosLiquidDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasPipeBase" Name="PhobosChemistry_HeatedPipeBase" Abstract="True">
+    <thingClass>Phobos.Framework.Plants.Building_PhobosHeatedPipe</thingClass>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Linked/HeatedPipe_Atlas</texPath>
+      <linkFlags Inherit="False">
+        <li>Custom7</li>
+      </linkFlags>
+    </graphicData>
+    <uiIconPath>Phobos/Chemistry/UI/HeatedPipe</uiIconPath>
+    <building>
+      <blueprintGraphicData>
+        <texPath>Phobos/Chemistry/Linked/HeatedPipe_Blueprint_Atlas</texPath>
+      </blueprintGraphicData>
+    </building>
+    <researchPrerequisites Inherit="False">
+      <li>PhobosResearch_CrudeDistillation</li>
+    </researchPrerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosHeatedPipeExtension">
+        <line><wattsPerCell>60</wattsPerCell><setCelsius>150</setCelsius><flowsCelsius>100</flowsCelsius><lossWattsPerKelvin>0.35</lossWattsPerKelvin><kjPerKelvin>20</kjPerKelvin></line>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_HeatedPipeBase">
+    <defName>PhobosChemistry_HeatedPipe</defName>
+    <label>heated asphalt pipe</label>
+    <description>A lagged steel pipe with a heating cable along it, for asphalt, which runs only while it is hot. It joins the crude column's asphalt drum to the heated asphalt tank, and tanks to each other. Its cable draws a little power for each length of pipe through the machines it joins. Without power it cools, and within hours the asphalt in it sets solid: nothing runs along it until it has been warmed again, which takes hours more. A length laid new is cold, and must warm before the line runs. It never joins a gas pipe or a liquid pipe, so it can cross them.</description>
+    <drawerType>MapMeshOnly</drawerType>
+    <uiOrder>104</uiOrder>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>120</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>4</Steel>
+    </costList>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_HeatedPipeBase">
+    <defName>PhobosChemistry_HeatedPipeUnderFloor</defName>
+    <label>heated asphalt pipe under the floor</label>
+    <description>The same heated asphalt pipe, laid in a trench where nobody sees it or trips over it. It shows while heated pipes or machines with asphalt ports are being placed.</description>
+    <drawerType>None</drawerType>
+    <uiOrder>105</uiOrder>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>360</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <costList>
+      <Steel>5</Steel>
+    </costList>
+    <constructEffect>ConstructDirt</constructEffect>
+    <building>
+      <ai_neverTrashThis>true</ai_neverTrashThis>
+      <isTargetable>false</isTargetable>
+      <expandHomeArea>false</expandHomeArea>
+      <canBeDamagedByAttacks>false</canBeDamagedByAttacks>
+    </building>
+  </ThingDef>
+</Defs>

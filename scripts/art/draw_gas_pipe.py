@@ -1,11 +1,13 @@
-"""Draws the gas pipe's and the liquid pipe's linked atlases, their blueprints, buttons and legs (docs/development/chemistry.md, CH2; tank-farm.md, TF3).
+"""Draws the gas, liquid and heated pipes' linked atlases, their blueprints, buttons and legs (docs/development/chemistry.md, CH2; tank-farm.md, TF3, TF8).
 
-    python scripts/art/draw_gas_pipe.py [--out FOLDER] [--only gas|liquid]
+    python scripts/art/draw_gas_pipe.py [--out FOLDER] [--only gas|liquid|heated]
 
 By script, as the coax is: the arms of sixteen tiles must meet exactly, which no image model can promise. Each pipe is drawn in greys, with its dark
 outline in it, for the game to tint with the run's good. The game shows only the middle three quarters of each tile, so every arm runs on to the
 tile's edge and the joint's collar stands where the shown part ends: two halves meet as one. The liquid pipe (the owner's card of 17 Dec 2026, "A
-liquid pipe of its own") is thicker, with heavier collars, and its steel darker, so the two can be told apart where they cross. Every shape is ours.
+liquid pipe of its own") is thicker, with heavier collars, and its steel darker, so the two can be told apart where they cross. The heated pipe (the owner's
+card asphalt-tank-piped of 17 Dec 2026) is as thick as the liquid pipe, in pale lagging held by straps, with its heating cable running along it, as the
+asphalt tank's own lagged nozzles are painted. Every shape is ours.
 """
 import argparse
 import hashlib
@@ -42,10 +44,13 @@ class Pipe:
     corner: int
     fills: tuple
     leg_size: tuple
+    straps: int = 0
 
 
 GAS = Pipe('Gas', 10, 4, 15, 7, 7, 4, ((206, 206, 206, 255), (246, 246, 246, 255), (160, 160, 160, 255)), (64, 56))
 LIQUID = Pipe('Liquid', 14, 5, 20, 9, 9, 5, ((150, 152, 156, 255), (196, 198, 202, 255), (104, 106, 110, 255)), (64, 76))
+# Pale so the run's good tints it plainly; a strap every 16 pixels of an arm, and the cable along its lower side.
+HEATED = Pipe('Heated', 14, 5, 20, 9, 9, 5, ((200, 196, 188, 255), (236, 232, 224, 255), (152, 148, 142, 255)), (64, 76), straps=16)
 
 
 def arm(pipe, size, fills):
@@ -62,12 +67,24 @@ def arm(pipe, size, fills):
     d.rectangle((c, c - half * S, size * S, c + half * S - 1), fill=body)
     d.rectangle((c, c - (half - 3) * S, size * S, c - (half - 8) * S), fill=light)
     d.rectangle((c, c + (half - 5) * S, size * S, c + half * S - 1), fill=shade)
+    if pipe.straps:
+        straps(d, pipe, c, size * S)
     x = (size - EDGE) * S
     d.rectangle((x - long_ * S, c - (collar + line) * S, size * S, c + (collar + line) * S - 1), fill=DARK)
     d.rectangle((x - (long_ - line) * S, c - collar * S, size * S, c + collar * S - 1), fill=body)
     d.rectangle((x - (long_ - line) * S, c - (collar - 4) * S, size * S, c - (collar - 9) * S), fill=light)
     d.rectangle((x - (long_ - line) * S, c + (collar - 6) * S, size * S, c + collar * S - 1), fill=shade)
     return image
+
+
+def straps(d, pipe, c, end):
+    """The heated pipe's lagging straps across an arm, and its heating cable along its lower side, from the tile's middle c (across and along) to the end."""
+    half = pipe.half
+    d.rectangle((c, c + (half - 9) * S, end, c + (half - 7) * S - 1), fill=DARK)
+    x = c + pipe.straps * S // 2
+    while x + 2 * S <= end:
+        d.rectangle((x, c - half * S, x + 2 * S - 1, c + half * S - 1), fill=DARK)
+        x += pipe.straps * S
 
 
 def tile(pipe, bits, fills, size=TILE):
@@ -109,6 +126,11 @@ def leg(pipe):
     d = ImageDraw.Draw(plain)
     for low, high, fill in ((-half, half, pipe.fills[0]), (-(half - 3), -(half - 8), pipe.fills[1]), (half - 5, half, pipe.fills[2])):
         d.rectangle((0, (half + line + low) * S, plain.width, (half + line + high) * S - 1), fill=fill)
+    if pipe.straps:
+        mid = (half + line) * S
+        d.rectangle((0, mid + (half - 9) * S, plain.width, mid + (half - 7) * S - 1), fill=DARK)
+        for x in range(pipe.straps * S // 2, plain.width - 2 * S, pipe.straps * S):
+            d.rectangle((x, mid - half * S, x + 2 * S - 1, mid + half * S - 1), fill=DARK)
     joint = tile(pipe, 0, pipe.fills)
     box = joint.getbbox()
     return plain.resize(pipe.leg_size, Image.LANCZOS), joint.crop((box[0] - 1, box[1] - 1, box[2] + 1, box[3] + 1)).resize((64, 64), Image.LANCZOS)
@@ -130,9 +152,9 @@ def pictures(pipe, out):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--out', type=Path, default=OUT)
-    parser.add_argument('--only', choices=('gas', 'liquid'))
+    parser.add_argument('--only', choices=('gas', 'liquid', 'heated'))
     args = parser.parse_args(argv)
-    for pipe in (GAS, LIQUID):
+    for pipe in (GAS, LIQUID, HEATED):
         if args.only and args.only != pipe.name.lower():
             continue
         for out, name, picture, what in pictures(pipe, args.out):

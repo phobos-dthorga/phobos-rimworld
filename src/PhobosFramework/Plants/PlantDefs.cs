@@ -125,7 +125,8 @@ public class PhobosPlantDef : Def
             int vessel = plant.Vessel(port.vessel);
             if (vessel < 0 || !plant.vessels[vessel].store) yield return "a port is on " + port.vessel + ", which is no store of the plant";
             if (port.gas != null && port.liquid != null) yield return "the port on " + port.vessel + " names a gas and a liquid, and a port joins one pipe";
-            if (port.gas != null && port.pipe == PipeKind.Liquid) yield return "the port on " + port.vessel + " names a gas but joins the liquid pipe";
+            if (port.gas != null && port.pipe != PipeKind.Gas) yield return "the port on " + port.vessel + " names a gas but joins the " + port.pipe.ToString().ToLowerInvariant() + " pipe";
+            if (port.liquid != null && port.pipe != PipeKind.Gas && port.pipe != port.Kind) yield return "the port on " + port.vessel + " names " + port.liquid.defName + ", which goes along the " + port.Kind.ToString().ToLowerInvariant() + " pipe, but says it joins the " + port.pipe.ToString().ToLowerInvariant() + " pipe";
             if (port.Good == null)
             {
                 if (port.role != PortRole.Holds) yield return "the port on " + port.vessel + " names no good, and only a holder's may";
@@ -164,11 +165,16 @@ public class PhobosPlantChangesExtension : DefModExtension
     }
 }
 
-/// <summary>Which of our pipes a port or a pipe belongs to (Framework 0.743.0; docs/development/tank-farm.md, TF3). The two never join, so they may cross.</summary>
+/// <summary>
+/// Which of our pipes a port or a pipe belongs to (Framework 0.743.0; docs/development/tank-farm.md, TF3; the heated pipe since 0.758.0, TF8). They never join
+/// one another, so they may cross.
+/// </summary>
 public enum PipeKind
 {
     Gas,
     Liquid,
+    /// <summary>The heated pipe, for a liquid that runs only while it is hot: asphalt (TF8).</summary>
+    Heated,
 }
 
 /// <summary>
@@ -219,6 +225,12 @@ public class PhobosGasDef : PhobosPipedDef
 /// <summary>One liquid our liquid pipes carry (Framework 0.743.0; docs/development/tank-farm.md, TF3): rocket kerosene, chemfuel, the heavy cut, liquid oxygen.</summary>
 public class PhobosLiquidDef : PhobosPipedDef
 {
+    /// <summary>
+    /// It runs only while hot, so it goes along the heated pipe and never the plain liquid pipe (Framework 0.758.0; docs/development/tank-farm.md, TF8):
+    /// asphalt. A port that names it joins the heated pipe.
+    /// </summary>
+    public bool heated;
+
     public static PhobosLiquidDef? Of(ProcessVessel store) => Of<PhobosLiquidDef>(store);
 }
 
@@ -240,7 +252,7 @@ public class PlantPort
     public Vector2 flange;
 
     public bool HasLeg => flange != Vector2.zero;
-    public PipeKind Kind => liquid != null ? PipeKind.Liquid : gas != null ? PipeKind.Gas : pipe;
+    public PipeKind Kind => liquid != null ? (liquid.heated ? PipeKind.Heated : PipeKind.Liquid) : gas != null ? PipeKind.Gas : pipe;
     /// <summary>The good it is for, gas or liquid; null for a holder.</summary>
     public PhobosPipedDef? Good => liquid != null ? liquid : gas;
     public IntVec3 At(IntVec3 middle, Rot4 rotation) => middle + cell.ToIntVec3.RotatedBy(rotation);

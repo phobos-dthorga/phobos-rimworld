@@ -770,6 +770,11 @@
     "2612": [{"key": "radio.vlf-heard", "variant": "home", "expect": {"marginDb": ">= 0", "km": "> 0"}}],
     "2670": [{"key": "radio.vlf-heard", "variant": "boat", "expect": {"marginDb": ">= 0", "aerialMetres": "<= 60"}}],
     "2680": [{"key": "framework.power-line", "variant": "planned", "detail": "*ELF aerial wire*"}],
+    "2681": [{"key": "framework.heated-shared", "variant": "PhobosLiquid_Asphalt"}],
+    "2682": {"parts": {
+      "sets solid": [{"key": "framework.heated-line", "variant": "set", "detail": "PhobosChemistry_HeatedPipe*"}],
+      "runs again": [{"key": "framework.heated-line", "variant": "runs", "detail": "PhobosChemistry_HeatedPipe*"}]
+    }},
     "2671": [{"key": "radio.elf-heartbeat", "expect": {"tiles": ">= 2", "reachMetres": "> 0"}}, {"key": "radio.elf-sent", "variant": "code"}],
     "2672": [{"key": "radio.elf-sent", "variant": "letter"}],
     "2673": {"parts": {

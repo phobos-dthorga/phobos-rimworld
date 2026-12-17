@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.17.1, built 17 December 2026 for House D'thorga.
+Version 0.18.0, built 17 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -45,6 +45,10 @@ Version 0.17.1, built 17 December 2026 for House D'thorga.
   hot. **Without power it cools over days, and below 100 °C nothing can be drawn off** until it is warm again, which takes about
   twelve days for a full tank. Its inspect text says how long. **D'thorga Framework's setting "Heaters in heated tanks"** makes its
   heater up to five times as strong (10 kW): a full tank then warms in about two days, and still draws about 1.6 kW once hot. Holed, it leaks slowly while hot and the spill sets hard.
+- **The heated asphalt pipe needs power too** (with Rimefeller only): about 45 W a length once warm, drawn through the crude column
+  and the tanks it joins. **A new line takes about ten hours to warm before asphalt runs, and without power it sets solid in about
+  eight**: nothing runs along it until it is powered and warm again, which it does by itself. Keep the column's and the tank's power
+  steady.
 - **The bulk silo holds one dry good at a time**: quicklime, urea, or limestone or marble as blocks or chunks. What goes in as blocks
   comes out as blocks. **It pulls stone and lime off the floor as soon as it is built**, leaving 25 about the colony, as the tanks do.
   What the colony runs short of is carried straight to a lime kiln that wants it.
@@ -84,6 +88,7 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Cold sphere** | Keeps about 8,000 kg of liquid oxygen, losing 0.2 % a day | 4 by 4 | 450 steel, 4 components | Rocket propellants |
 | **Bulk silo** | Keeps about 8,000 kg of limestone or marble, as blocks or chunks, or about 4,500 kg of quicklime or 4,800 kg of urea | 3 by 3 | 250 steel | Lime burning |
 | **Heated asphalt tank** (with Rimefeller) | Keeps about 8,000 kg of asphalt hot, on about 2 kW | 4 by 4 | 420 steel, 3 components | Crude distillation |
+| **Heated asphalt pipe**, and one **under the floor** (with Rimefeller) | Asphalt from the crude column into the heated asphalt tank, kept warm on about 45 W a length; sets solid without power | 1 | 4 or 5 steel | Crude distillation |
 | **Crude column** (with Rimefeller) | Rimefeller's crude to chemfuel, rocket kerosene, asphalt and bottled gas | 6 by 4 | 450 steel, 10 components | Crude distillation |
 
 | Upgrade | For | What it is worth | Research |

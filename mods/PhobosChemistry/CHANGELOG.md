@@ -4,6 +4,24 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-17 - Draft
+
+No setting is new or changed. Needs D'thorga Framework 0.758.0, which brings the heated pipe. The tank farm's TF8, from the owner's card asphalt-tank-piped (docs/development/tank-farm.md); every figure, the pipe's look and drawing its power through the machines it joins are the agent's, for the owner to revise.
+
+### Added
+
+- **A heated asphalt pipe carries asphalt from the crude column to the heated asphalt tank**: lay it from the foot of the column's
+  black drum to any of the tank's three lagged nozzles, and the column's asphalt goes straight into the tank, at the line's heat, with
+  no blocks to carry. Research crude distillation; with Rimefeller.
+- **The line keeps itself warm on a little power for each length**, about 45 W once warm, drawn through the machines it joins. A new
+  line takes about ten hours to warm before asphalt runs.
+- **Without power the line sets solid within hours**: it turns dark, a message says so, and nothing runs along it. Power it again and
+  it clears by itself once warm. Its inspect text says how long either takes.
+
+### Save compatibility
+
+- Safe to add. Taking it out loses the heated pipes laid; the tank and column keep what they hold.
+
 ## [0.17.1] - 2026-12-17 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.753.1, whose plant looks turn with their machine. Each picture is turned as it is, lit from one side, the agent's choice for the owner to revise (docs/development/buildings-turn-2026-12-17.md).

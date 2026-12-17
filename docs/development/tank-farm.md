@@ -12,6 +12,8 @@ asphalt tank's heater card (`tf-asphalt-heater`) with **"A setting"**, built in 
 ([below](#the-heater-setting-as-built)).
 **TF7 is built** (Framework 0.750.0, Chemistry 0.17.0): the fuel tank and the cold sphere feed the launch silo by liquid pipe
 ([below](#tf7-as-built)); every tank on the run gives at once, by what it can spare (the owner's card `tf-feed-order`, 17 Dec 2026).
+**TF8 is built** (Framework 0.758.0, Chemistry 0.18.0): the heated asphalt pipe from the crude column to the asphalt tank, which sets
+solid without power and clears once warmed again (the owner's card `asphalt-tank-piped`, 17 Dec 2026; [below](#tf8-as-built)).
 **Each tank's good by its switches, pipes too, and Empty out are built** (Framework 0.746.0), the owner's asks of 17 Dec 2026
 ([below](#what-a-tank-takes-and-emptying-it)).
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)).
@@ -81,7 +83,8 @@ general knowledge, unsourced; **[code]** read in our code or Defs.
   own [O, card of 17 Dec 2026: "A liquid pipe of its own"]: a **liquid pipe**, drawn thicker and darker than the gas pipe, for kerosene,
   chemfuel, the heavy cut and liquid oxygen. The two never join, so a gas network and a liquid network can cross. Its tiles are drawn
   by script, as the gas pipe's are (`scripts/art/draw_gas_pipe.py`, no AI), so it costs nothing of the art cap [A]. Asphalt is not piped:
-  the crude column's residue goes to the asphalt tank by hatch [A], as a hot heavy line needs its own heating.
+  the crude column's residue goes to the asphalt tank by hatch [A], as a hot heavy line needs its own heating. **Since TF8** it is, by a
+  heated pipe of its own ([below](#tf8-as-built)).
 - **With Rimefeller**, the fuel tank may join Rimefeller's chemfuel network through the plant links the crude column already uses
   (`Rimefeller:chemfuel`) [code], so either mod's tanks serve the other [A].
 
@@ -138,6 +141,7 @@ asphalt tank's heater is the only steady sum; leaks are worked out only while a 
 | TF5 | **The heated asphalt tank and the bulk silo**, the silo feeding the lime kiln by hauler. **Built** 17 Dec 2026 | TF1 |
 | TF6 | **Rimefeller's chemfuel network** joined to the fuel tank. **Built** 17 Dec 2026 | TF2 |
 | TF7 | **The launch silo fed by pipe** from the fuel tank and the cold sphere. **Built** 17 Dec 2026 | TF3 |
+| TF8 | **The heated asphalt pipe**, from the crude column to the asphalt tank, set solid without power (the owner's card `asphalt-tank-piped`). **Built** 17 Dec 2026 | TF3, TF5 |
 
 ## TF2 as built
 
@@ -413,8 +417,60 @@ as chemfuel. Every choice below is the agent's [A] unless marked.
   tank, as before; the silo's inlets are not painted on its picture (a Radio picture, not this mod's).
 - **Test rows** 2660 and 2661 in `docs/development/in-game-test-pass.md`.
 
+## TF8 as built
+
+The owner's answer to card `asphalt-tank-piped` [O, 17 Dec 2026; `docs/development/buildings-turn-2026-12-17.md`]: "a pipe that draws a
+little power per cell to keep asphalt runny, ports on the tank and the crude column, flanges painted on the tank, and a line that sets
+solid if its power fails, cleared by warming it again". Every figure and choice below is the agent's [A] unless marked.
+
+- **A third pipe** [code]: `PipeKind.Heated`, with `MapComponent_PhobosHeatedPipes` beside the gas and liquid ones, under the same
+  `MapComponent_PhobosPipes` and the same game-free `PipeNetRule` and `PipeRunRule`, so it never joins a gas or a plain liquid pipe and
+  may cross either. Its good is `PhobosLiquid_Asphalt`, a `PhobosLiquidDef` with `heated`: a port naming it joins the heated pipe, and
+  the plain liquid pipe will not carry it. The pipe is `PhobosChemistry_HeatedPipe` and `PhobosChemistry_HeatedPipeUnderFloor` (4 and
+  5 steel, 120 hit points, crude distillation), class `Building_PhobosHeatedPipe`, in Chemistry's Rimefeller folder, as asphalt is.
+- **Its pictures** are drawn by `scripts/art/draw_gas_pipe.py --only heated`, no AI and no cost: the liquid pipe's width, in pale
+  lagging so the asphalt's brown tints it plainly, with dark straps every quarter tile and the heating cable along its lower side, as
+  the tank's own lagged nozzles are painted. A line that has set solid is drawn at 55 % of its colour, near black.
+- **The heat** [code, `Rules/HeatedLineRule.cs`, tested in `HeatedLineTests`]: each cell keeps its own heat, saved on the pipe
+  (`PhobosHeatedPipe_kelvin`), and follows `HeatedStoreRule`'s Newton cooling with a cell's figures (`PhobosHeatedPipeExtension`): a
+  60 W cable, held at 150 °C, runs from 100 °C, 0.35 W a kelvin through its lagging, 20 kJ a kelvin held. So it holds 150 °C on about
+  45 W at 20 °C outside; without power it sets in about eight hours; its cable warms it from 20 °C to running in about ten; at
+  -80 °C it could never warm it to run. **A line runs only while every one of its cells is warm enough**, so a length laid new, which
+  starts at the air's heat, holds the line up until it warms [A, honest: it really is cold]. A line of no cells (two ports face to face)
+  always runs.
+- **"A little power per cell"** [O] **through the machines it joins** [A; card `tf8-line-power`]: each look, the cells' wants are
+  summed and shared evenly among the machines on the line that have a power connection of their own (`CompPhobosPlant.LineKilowatts`,
+  beside `SideKilowatts`), as a real trace is fed from a panel at one end [C]. The line is warmed while any of them has power. With
+  none it asks on, so the grid sees a line that wants warming, as the tank's heater does. A line that no machine with power joins
+  is never warmed, and its inspect text says so.
+- **"Sets solid if its power fails, cleared by warming it again"** [O]: a line below its running heat moves nothing at all
+  (`MapComponent_PhobosPipes.Moves`). A **message** says when a line with a machine on it sets ("A line of asphalt has set solid
+  without power") and when it runs ("... is warm enough to run"), pointing at it. Nothing more is needed to clear it: power and time.
+- **Ports** [O: "ports on the tank and the crude column, flanges painted on the tank"]: **the picked tank picture already has three
+  lagged nozzles with flanges** (north, east and south; the west side is its heater box), so the ports were measured on it and no paid
+  run was needed: holders at (0,2) North, (2,1) East and (0,-1) South, flanges (-0.01,2.17), (2.13,0.07) and (-0.01,-2.22). The crude
+  column gives at the foot of its black asphalt drum, (3,-1) South, flange (2.62,-1.48), measured as its blue drum's was. Its hatch
+  still gives blocks.
+- **A cold tank gives nothing to its pipe** [code]: a store whose `NotFlowing` says why gives no substance to a run, as its hatch gives
+  nothing, but still takes. This holds for every pipe, and only a heated store ever says it.
+- **Piped asphalt comes in at the line's heat** [code]: what a heated store takes from a heated line is told to it
+  (`MapComponent_PhobosPipes.Arrived`, `CompPhobosHeatedStore.Piped`) and mixed in at the line's mean heat, not the air's. Without
+  this, a tank fed all day by pipe would be cooled as if by cold blocks.
+- **Cost** [code]: at the heated pipes' look every 250 ticks, one cooling sum per cell and one share per line; nothing for a map
+  without them.
+- **Risk**: low, by the shared rule's grade. A line that sets loses no asphalt, only time, and says so in a message and its line; no
+  setting. The **Heaters in heated tanks** setting does not make the line's cable stronger (card `tf8-heater-setting`).
+- **The four questions**: it **lets** a colony feed its asphalt tank straight from the column with no hauling; it **stops** asphalt
+  moving along a line whose power has failed, until it is warmed again; it **changes** how a works is powered (a line is a steady draw
+  that must not be cut) and where the tank stands (within a line's reach); it is **noticed by** the power grid, the column and the tank,
+  the messages, and the pipes' colour.
+- **Not done**: a pipe holds nothing, so a set line keeps no asphalt in it and breaking one spills nothing; a line has no rate, as
+  before; the cable's heat does not warm the room; no machine but the tank takes asphalt by pipe.
+- **Test rows** 2681 and 2682 in `docs/development/in-game-test-pass.md`.
+
 ## A next game
 
 The tanks are plant blueprints of the Framework's kind, with one store each [code]. A next game's mod would need only its own
 blueprints and pictures; the hatch both ways and the leak rule are written game-free in the plant model. The liquid pipe's
-networks are the same rules as the gas pipe's; a next game needs its own pipe thing and its map's hook to find its ports.
+networks are the same rules as the gas pipe's; a next game needs its own pipe thing and its map's hook to find its ports. The heated
+line's sums are game-free (`HeatedLineRule`); a next game needs a place to keep each cell's heat and a way to draw its power.

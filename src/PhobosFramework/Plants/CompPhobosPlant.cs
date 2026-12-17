@@ -128,7 +128,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
 
     /// <summary>What its holder ports were last found to be for, gas and liquid. Worked out again after a load, not saved.</summary>
     [Unsaved]
-    PhobosPipedDef? heldGas, heldLiquid;
+    PhobosPipedDef? heldGas, heldLiquid, heldHeated;
 
     /// <summary>Its ports on one kind of pipe.</summary>
     public IEnumerable<PlantPort> PortsOf(PipeKind kind) => Ports.Where(port => port.Kind == kind);
@@ -148,7 +148,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         if (port.Good is { } own) return own;
         if (Run is not { } plant) return null;
         ProcessVessel store = plant.VesselOf(port.vessel);
-        return port.Kind == PipeKind.Liquid ? PhobosLiquidDef.Of(store) : PhobosGasDef.Of(store);
+        return port.Kind == PipeKind.Gas ? PhobosGasDef.Of(store) : PhobosLiquidDef.Of(store);
     }
 
     /// <summary>Whether what its holder on one kind of pipe is for has changed since this was last asked.</summary>
@@ -157,6 +157,13 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         PlantPort? holder = PortsOf(kind).FirstOrDefault(port => port.Good == null);
         if (holder == null) return false;
         PhobosPipedDef? now = GoodAt(holder);
+        if (kind == PipeKind.Heated)
+        {
+            if (now == heldHeated) return false;
+            heldHeated = now;
+            if (now != null && Seen.Wants("framework.liquid-holder", parent, now.defName)) Seen.Note("framework.liquid-holder", parent, now.label, now.defName);
+            return true;
+        }
         if (kind == PipeKind.Liquid)
         {
             if (now == heldLiquid) return false;
@@ -394,6 +401,18 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     /// <summary>Kilowatts a sibling comp draws through the building's power, beside the works' own (Framework 0.744.0): a heated store's heater.</summary>
     public double SideKilowatts { get; set; }
 
+    /// <summary>
+    /// Kilowatts the heated pipes joined to it draw through its power, its share of their cable's (Framework 0.758.0; docs/development/tank-farm.md, TF8): set at
+    /// each look of the heated pipes, worked out again from them, so not saved.
+    /// </summary>
+    public double LineKilowatts { get; set; }
+
+    /// <summary>Whether it has a power connection of its own, so the heated pipes joined to it may draw through it (TF8).</summary>
+    public bool FeedsLines => power != null;
+
+    /// <summary>Whether its own power is on now, so the heated pipes joined to it are warmed (TF8). A building with no power connection feeds none.</summary>
+    public bool LinesPowered => power is { PowerOn: true };
+
     /// <summary>Why a store's goods cannot be drawn off or run out now, or null (Framework 0.744.0): asphalt gone too cold to run.</summary>
     public string? NotFlowing(string vessel)
     {
@@ -469,7 +488,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         plant.Advance(hours, SurroundingsKelvin(), hasPower);
         // With the power off it goes on asking for what it last used, so the grid does not see a works that wants nothing, start it, and fail again.
         if (hasPower) demandKilowatts = plant.Resting ? 0 : plant.Plant.Kilowatts();
-        if (power != null) power.PowerOutput = -(power.Props.PowerConsumption + (float)((demandKilowatts + SideKilowatts) * 1000 / PowerUnits.RealWattsPerGameWatt));
+        if (power != null) power.PowerOutput = -(power.Props.PowerConsumption + (float)((demandKilowatts + SideKilowatts + LineKilowatts) * 1000 / PowerUnits.RealWattsPerGameWatt));
         if (plant.GivenOff != 0) GenTemperature.PushHeat(parent, (float)plant.GivenOff * Props.roomHeatPerWattSecond);
         for (int i = 0; i < readings.Length; i++) Look(plant, i);
         sounds?.Look(hours);
@@ -650,7 +669,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         if (!parent.Spawned) return null;
         foreach (PlantPort port in Ports)
         {
-            if (port.vessel != hatch.vessel || port.Good != null || port.Kind != PipeKind.Liquid) continue;
+            if (port.vessel != hatch.vessel || port.Good != null || port.Kind == PipeKind.Gas) continue;
             if (MapComponent_PhobosPipes.For(parent.Map, port.Kind).GoodOnPipeAt(this, port) is { } good && HoldsOtherThan(good, port.vessel)) return good;
         }
         return null;

@@ -4,6 +4,34 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.758.0] - 2026-12-17 - Draft
+
+For D'thorga Chemistry 0.18.0's heated asphalt pipe, the tank farm's TF8, from the owner's card asphalt-tank-piped (docs/development/tank-farm.md).
+No setting is new or changed. Drawing the line's power through the machines it joins, and leaving the heater setting to the tanks alone, are the
+agent's choices for the owner to revise (cards tf8-line-power and tf8-heater-setting). Every figure of the line is authored.
+
+### Added
+
+- **A pipe can be heated, for a good that sets solid when cold**: each length draws a little power to keep warm, taken through the machines
+  the line joins. Nothing runs along it until every length is warm, and without power it cools and sets solid, turning dark, with a message;
+  power it again and it clears by itself. Its inspect text says how warm it is and how long until it runs or sets.
+- **What a heated pipe brings into a heated store arrives at the line's heat**, so a tank fed straight from a still stays hot.
+
+### Changed
+
+- **A heated store that has gone cold gives nothing to its pipes**, as it gives nothing out by hand, though it still takes in.
+
+### For modders
+
+- For modders: PipeKind.Heated, and PhobosLiquidDef.heated for a liquid that only travels in heated pipe; a port of such a liquid is a
+  heated port by itself. Building_PhobosHeatedPipe with a PhobosHeatedPipeExtension (its HeatedLineSpec) makes a pipe Def heated, and
+  MapComponent_PhobosHeatedPipes is its network. HeatedLineRule (Phobos.Framework.Rules) holds the line's warming, cooling and power share.
+  CompPhobosPlant.LineKilowatts is the line power a machine carries; CompPhobosHeatedStore.Piped mixes piped mass at its own heat.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
 ## [0.757.0] - 2026-12-17 - Draft
 
 For D'thorga Signals and Society 0.513.0's nuclear missile, the fourth warhead the owner asked for (card tb-warhead-next; docs/development/strategic-submarine-tubes.md,

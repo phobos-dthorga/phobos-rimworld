@@ -3,7 +3,7 @@
 **Status (17 Dec 2026):** built: every D'thorga Chemistry machine turns (the four tank-farm tanks among them), 16 top-down buildings
 of Farming, Framework, Medical, Vehicles and Water Tap, and 19 of Signals and Society with the pieces their code draws; a turned
 machine's plant looks now turn with it. The 31 pictures drawn from the front or standing are to get side pictures, all of them, and
-the asphalt tank a heated pipe (the owner's answers of 17 Dec 2026, below); neither is built yet. The VLF stations have their paid
+the asphalt tank a heated pipe (the owner's answers of 17 Dec 2026, below). The heated pipe is built (Framework 0.758.0, Chemistry 0.18.0, the tank farm's TF8); the side pictures are not yet. The VLF stations have their paid
 pictures and real footprint since Signals and Society 0.512.0 (fault-read F8), and stay unturned until turned pictures exist.
 
 ## Read this first (gotchas)
@@ -16,7 +16,7 @@ pictures and real footprint since Signals and Society 0.512.0 (fault-read F8), a
   four flanged ports each; the launch silo takes kerosene and liquid oxygen from Chemistry 0.17.0 (TF7).
 - **The asphalt tank has no ports on purpose**: the owner's words of 17 Dec 2026 in the tank-farm record, "about 8,000 kg by hatch and
   never piped", as a hot heavy line needs its own heating. The bulk silo holds dry goods. **The owner changed this on 17 Dec 2026**:
-  the asphalt tank takes a heated pipe (below).
+  the asphalt tank takes a heated pipe (below), built as the tank farm's TF8 in Chemistry 0.18.0.
 - **Why so many slipped by**: the gate's check (`tests/test_def_checks.py`) held only buildings that are not square or have a work
   spot to turning, since the QSL wall. It now holds every building a player places, from the architect menu or by installing it,
   whose picture is not joined to its neighbours'; one that cannot turn yet is listed in `config/def-checks.json`'s `notRotatable`

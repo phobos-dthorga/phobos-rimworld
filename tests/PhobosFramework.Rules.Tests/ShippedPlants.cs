@@ -33,7 +33,7 @@ public static class ShippedPlants
     public static readonly Dictionary<string, List<(string vessel, string gas, PortRole role)>> Ports = new();
     /// <summary>For each liquid of the pipes (Framework 0.743.0, TF3), everything that may come along in it.</summary>
     public static readonly Dictionary<string, List<string>> Liquids = new();
-    /// <summary>For each plant, the stores that join a liquid pipe, and which liquid; "" for a holder's, which takes any its plant knows.</summary>
+    /// <summary>For each plant, the stores that join a liquid pipe or the heated pipe (TF8), and which liquid; "" for a holder's, which takes any its plant knows.</summary>
     public static readonly Dictionary<string, List<(string vessel, string liquid, PortRole role)>> LiquidPorts = new();
     /// <summary>For each plant, its hatches and wells: the store, the substance and whether goods come out of it.</summary>
     public static readonly Dictionary<string, List<(string vessel, string substance, bool gives)>> Hatches = new();
@@ -75,7 +75,7 @@ public static class ShippedPlants
                 break;
             case "Phobos.Framework.Plants.PhobosPlantDef":
                 Plants[name] = Read<PlantSpec>(def.Element("plant")!);
-                bool Liquid(XElement li) => li.Element("liquid") != null || li.Element("pipe")?.Value == "Liquid";
+                bool Liquid(XElement li) => li.Element("liquid") != null || li.Element("pipe")?.Value is "Liquid" or "Heated";
                 Ports[name] = def.Elements("ports").Elements("li").Where(li => !Liquid(li)).Select(li => (li.Element("vessel")!.Value, li.Element("gas")?.Value ?? "", Enum.Parse<PortRole>(li.Element("role")!.Value))).ToList();
                 LiquidPorts[name] = def.Elements("ports").Elements("li").Where(Liquid).Select(li => (li.Element("vessel")!.Value, li.Element("liquid")?.Value ?? "", Enum.Parse<PortRole>(li.Element("role")!.Value))).ToList();
                 Hatches[name] = def.Elements("hatches").Concat(def.Elements("wells")).Elements("li")

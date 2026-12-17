@@ -131,8 +131,8 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
   goes below its **Keep at least**. Several tanks on one pipe give at once, each by what it can spare above its level.
 - **A tank holding chemfuel never fuels a launch**: on a pipe of rocket kerosene it gives nothing, and says so; the tanks of rocket
   kerosene on the same pipe go on giving.
-- **Liquid pipe and gas pipe never join**, so they may cross on one cell. Asphalt and bottled gas are not piped this way: haulers
-  carry asphalt to the heated asphalt tank.
+- **Liquid pipe and gas pipe never join**, so they may cross on one cell. Asphalt goes along a heated pipe of its own (below), and
+  bottled gas along the gas pipe.
 
 ### Leaks, fire and bursting
 
@@ -171,7 +171,7 @@ same three levels as the tanks.
 ### The heated asphalt tank (with Rimefeller)
 
 **Research crude distillation.** A lagged tank, 4 by 4, of 420 steel and 3 components, for the crude column's asphalt. It is filled
-and emptied by haulers, by its levels, and never piped.
+and emptied by haulers, by its levels, and by the heated asphalt pipe at any of its three lagged nozzles.
 
 - **It holds about 8,000 kg of asphalt, kept at 150 °C by a heater** of about 2 kW. Once hot it draws about 1.6 kW to stay hot, a
   little more in winter.
@@ -187,6 +187,26 @@ and emptied by haulers, by its levels, and never piped.
 
 All of these figures are gameplay figures. The heat follows the tank's lagging and what is in it, as a real tank's does; a real
 asphalt tank's heater is many times bigger, so it warms in hours rather than days.
+
+### The heated asphalt pipe (with Rimefeller)
+
+**Research crude distillation.** A lagged pipe with a heating cable along it (4 steel a length, or 5 under the floor), drawn pale with
+straps. It carries **asphalt** from the foot of the crude column's black drum into a heated asphalt tank, and between tanks.
+
+- **Lay it from the column's black drum to one of the tank's three lagged nozzles** (north, east or south; the west side is its heater).
+  It never joins a gas pipe or a liquid pipe, so it can cross them.
+- **It takes a little power for each length**: about 60 W while it warms and about 45 W once warm, drawn through the machines it joins
+  (the column and the tanks), shared between them. A line of 20 lengths draws about 0.9 kW once warm.
+- **A new line is cold.** It must warm before asphalt runs: about ten hours from 20 °C. A length added to a warm line is cold too, and
+  holds up the whole line until it has warmed.
+- **Without power it sets solid**: in about eight hours from warm at 20 °C outside, sooner in the cold. It is then drawn darker, a
+  message says so, and nothing runs along it. **Power it again and it clears by itself** once warm, and a message says it runs.
+- **Its inspect text** gives its coldest length's heat, whether it runs, how long until it sets or runs again, and what it draws.
+- **Asphalt piped in comes at the line's heat**, so a tank fed by pipe stays hot, unlike one filled with cold blocks.
+- **A cold tank gives nothing to its pipe**, as it gives nothing to haulers; it still takes what the column sends.
+- **Breaking it spills nothing**: a pipe holds nothing of its own.
+
+All of these figures are gameplay figures for a lagged line traced with a heating cable, as real asphalt lines are.
 
 ### The crude column (with Rimefeller)
 

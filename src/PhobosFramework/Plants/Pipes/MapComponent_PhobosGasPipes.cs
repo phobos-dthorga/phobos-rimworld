@@ -22,6 +22,11 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     readonly List<(ProcessVessel store, PortRole role)> sharing = new();
     readonly List<IReadOnlyCollection<string>?> sharingOnly = new();
     readonly List<double> sharingFloors = new();
+    /// <summary>Who each sharing store is, and what it held before the share, kilograms, where arrivals are told (<see cref="TellsArrivals"/>). Derived, never saved.</summary>
+    readonly List<(CompPhobosPlant machine, string vessel)> sharingWho = new();
+    readonly List<double> sharingBefore = new();
+    /// <summary>A store whose goods do not run now gives nothing, though it may still take (TF8: a cold asphalt tank).</summary>
+    static readonly IReadOnlyCollection<string> GivesNothing = System.Array.Empty<string>();
     readonly Dictionary<PipeCell, PipeRun> runOf = new();
     /// <summary>Holder ports standing apart from the run they meet, as they will not take its good now. Derived, never saved.</summary>
     readonly HashSet<int> refused = new();
@@ -47,9 +52,42 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     /// </summary>
     protected abstract bool HoldersFillTakers { get; }
 
+    /// <summary>
+    /// Whether what a store takes from a run is told to <see cref="Arrived"/> (Framework 0.758.0, TF8): the heated pipe says at what heat its asphalt comes in,
+    /// so a heated tank fed by it is not cooled as if by blocks off a stockpile.
+    /// </summary>
+    protected virtual bool TellsArrivals => false;
+    /// <summary>Whether a run moves anything at this look (TF8: a heated line set solid moves nothing). Every run does, but for the heated pipe's.</summary>
+    protected virtual bool Moves(PipeRun run) => true;
+    /// <summary>At the start of each look, before any run shares (TF8: the heated pipes warm or cool).</summary>
+    protected virtual void BeforeSharing() { }
+    /// <summary>A store took this many kilograms from a run at this look (TF8).</summary>
+    protected virtual void Arrived(CompPhobosPlant machine, string vessel, double kilograms, PipeRun run) { }
+
+    /// <summary>The runs found at the last build, for a kind's own sums. Derived, never saved.</summary>
+    protected IReadOnlyList<PipeRun> Runs => runs;
+    /// <summary>The machine and port at a run's port index.</summary>
+    protected (CompPhobosPlant machine, PlantPort port) PortAt(int i) => ports[i];
+    /// <summary>The pipe laid on a cell, or null.</summary>
+    protected Building_PhobosGasPipe? PipeOn(PipeCell cell) => laid.GetValueOrDefault(cell);
+    /// <summary>Every pipe of this kind on the map.</summary>
+    protected IEnumerable<Building_PhobosGasPipe> Laid => laid.Values;
+    /// <summary>Every machine with a port of this kind on the map.</summary>
+    protected IReadOnlyList<CompPhobosPlant> Machines => machines;
+    /// <summary>The run a pipe is on, or null where it is on none yet.</summary>
+    public PipeRun? RunOf(Building_PhobosGasPipe pipe)
+    {
+        if (dirty) Build();
+        return runOf.GetValueOrDefault(Cell(pipe.Position));
+    }
+
     /// <summary>The pipes of a kind on a map.</summary>
-    public static MapComponent_PhobosPipes For(Map map, PipeKind kind) =>
-        kind == PipeKind.Liquid ? map.GetComponent<MapComponent_PhobosLiquidPipes>() : map.GetComponent<MapComponent_PhobosGasPipes>();
+    public static MapComponent_PhobosPipes For(Map map, PipeKind kind) => kind switch
+    {
+        PipeKind.Liquid => map.GetComponent<MapComponent_PhobosLiquidPipes>(),
+        PipeKind.Heated => map.GetComponent<MapComponent_PhobosHeatedPipes>(),
+        _ => map.GetComponent<MapComponent_PhobosGasPipes>(),
+    };
 
     public static PipeCell Cell(IntVec3 cell) => new(cell.x, cell.z);
     static IntVec3 Cell(PipeCell cell) => new(cell.X, 0, cell.Z);
@@ -340,12 +378,15 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     public void SteadyLook()
     {
         if (dirty) Build();
+        BeforeSharing();
         foreach (PipeRun run in runs)
         {
-            if (run.Ports.Count < 2 || run.Clash != "") continue;
+            if (run.Ports.Count < 2 || run.Clash != "" || !Moves(run)) continue;
             sharing.Clear();
             sharingOnly.Clear();
             sharingFloors.Clear();
+            sharingWho.Clear();
+            sharingBefore.Clear();
             IReadOnlyCollection<string>? runGood = Good(run.Gas)?.substances;
             CompPhobosPlant? fed = null;
             double fedBefore = 0;
@@ -358,7 +399,14 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
                 if (sharing.Contains(end)) continue;
                 sharing.Add(end);
                 // A liquid giver sends its own good, and a liquid holder only the run's (TF7): a tank of rocket kerosene with dregs of another cut keeps them.
-                sharingOnly.Add(!PortsGiveOnlyTheirOwn ? null : port.role == PortRole.Gives ? port.Good?.substances : port.role == PortRole.Holds ? runGood : null);
+                // A store whose goods do not run now (a cold asphalt tank, Framework 0.758.0) gives nothing to its pipe, as its hatch gives nothing; it may still take.
+                sharingOnly.Add(ports[i].machine.NotFlowing(port.vessel) != null ? GivesNothing
+                    : !PortsGiveOnlyTheirOwn ? null : port.role == PortRole.Gives ? port.Good?.substances : port.role == PortRole.Holds ? runGood : null);
+                if (TellsArrivals)
+                {
+                    sharingWho.Add((ports[i].machine, port.vessel));
+                    sharingBefore.Add(plant.Held(plant.Spec.Vessel(port.vessel)));
+                }
                 sharingFloors.Add(HoldersFillTakers && port.role == PortRole.Holds ? ports[i].machine.PipeFloor(port.vessel) : 0);
                 if (HoldersFillTakers && port.role == PortRole.Takes)
                 {
@@ -368,6 +416,13 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
             }
             if (PipeRunRule.Share(sharing, sharingOnly, sharingFloors, HoldersFillTakers) <= 0) continue;
             foreach (int i in run.Ports) ports[i].machine.Run?.Touch();
+            for (int k = 0; k < sharingWho.Count; k++)
+            {
+                (CompPhobosPlant machine, string vessel) = sharingWho[k];
+                if (machine.Run is not { } plant) continue;
+                double gained = plant.Held(plant.Spec.Vessel(vessel)) - sharingBefore[k];
+                if (gained > 0) Arrived(machine, vessel, gained, run);
+            }
             NoteShared(run);
             // Seen in play (Framework 0.750.0, TF7): a tank fed a machine by pipe, such as the launch silo's propellant tanks.
             if (fed != null && Seen.Wants("framework.pipe-fed", fed.parent, run.Gas))

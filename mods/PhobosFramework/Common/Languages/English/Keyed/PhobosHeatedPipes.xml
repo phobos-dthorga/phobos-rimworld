@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The heated pipe, which keeps asphalt warm enough to run (Framework 0.758.0; docs/development/tank-farm.md, TF8). {NOW} is the coldest length of the line. -->
+  <PhobosHeatedPipe_NoFeeder>No machine with power of its own joins this line, so nothing keeps it warm.</PhobosHeatedPipe_NoFeeder>
+  <PhobosHeatedPipe_Held>Line at {NOW}: warm enough to run.</PhobosHeatedPipe_Held>
+  <PhobosHeatedPipe_NoPowerWarm>Line at {NOW}, with no power to its heating, but the air keeps it warm enough to run.</PhobosHeatedPipe_NoPowerWarm>
+  <PhobosHeatedPipe_Cooling>Line at {NOW}, with no power to its heating. Cooling: it sets solid below {RUNS} in about {TIME}.</PhobosHeatedPipe_Cooling>
+  <PhobosHeatedPipe_Warming>Set solid at {NOW}. Warming: it runs again at {RUNS}, in about {TIME}.</PhobosHeatedPipe_Warming>
+  <PhobosHeatedPipe_TooCold>Set solid at {NOW}, and in this cold its heating cannot warm it to {RUNS}.</PhobosHeatedPipe_TooCold>
+  <PhobosHeatedPipe_SetNoPower>Set solid at {NOW}, with no power to its heating: it runs again once warmed to {RUNS}.</PhobosHeatedPipe_SetNoPower>
+  <PhobosHeatedPipe_Draws>Its heating draws {WATTS} W over {CELLS} lengths, through the machines it joins.</PhobosHeatedPipe_Draws>
+  <PhobosHeatedPipe_SetMessage>A line of {GOOD} has set solid without power. Nothing runs along it until it has been warmed again.</PhobosHeatedPipe_SetMessage>
+  <PhobosHeatedPipe_RunsMessage>A line of {GOOD} is warm enough to run.</PhobosHeatedPipe_RunsMessage>
+</LanguageData>

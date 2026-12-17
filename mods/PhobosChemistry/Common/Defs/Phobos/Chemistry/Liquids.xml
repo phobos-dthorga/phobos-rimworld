@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
   <!-- What the liquid pipe carries (Chemistry 0.12.0; docs/development/tank-farm.md, TF3), one to a run, each with all that may come along in it. A store holds the
-       narrowest that covers what is in it, so a tank of kerosene alone is rocket kerosene, and one with the light and heavy cuts too is chemfuel. Asphalt is not
-       piped: a hot heavy line needs heating of its own. The colours are authored, chosen to tell a run from across a yard: the still's blue and red drums for
-       kerosene and chemfuel. -->
+       narrowest that covers what is in it, so a tank of kerosene alone is rocket kerosene, and one with the light and heavy cuts too is chemfuel.
+       The colours are authored, chosen to tell a run from across a yard: the still's blue and red drums for
+       kerosene and chemfuel. Asphalt goes along the heated pipe of its own since Chemistry 0.18.0 (TF8, HeatedPipe.xml with Rimefeller), never this one. -->
   <Phobos.Framework.Plants.PhobosLiquidDef>
     <defName>PhobosLiquid_RocketKerosene</defName>
     <label>rocket kerosene</label>
