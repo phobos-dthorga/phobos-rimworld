@@ -55,6 +55,9 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 | Dubs Rimatomics (`Dubwise.Rimatomics`) | The radioisotope generators (0.441.0) are made with its plutonium in place of uranium, and weigh less ([radioisotope power](rtg.md)) | XML | `Mods/Rimatomics` |
 | Fortified Features Framework (`AOBA.Framework`) | One hold per raid (0.383.0): its radars catch no drop pods of a raid already held (a postfix on `MapComponent_AirDefense.ResolveDefender`, by name) | C#, by name | `src/PhobosFramework/Incidents/RaidHolds.cs` |
 | Any mod with a cough sound | Our coughs stand down when another mod sounds one (the list is empty today) | C# | `src/PhobosFramework/Sounds/PhobosSounds.cs` |
+| Planetsmith (`aspctt.planetsmith`) | A world tile's ground sheet takes its dryness, drainage, distance from the sea, monsoon, coldest and warmest season and prevailing wind, on a world it made with 1.3.0 or later (`PlanetsmithClimateCache.IsValid`); each figure falls back alone to our own sum (0.770.0, [world industry](world-industry.md), Part D). GPL: read by name, nothing copied | C#, by name | `src/PhobosFramework/WorldMap/PlanetsmithClimate.cs` |
+| [SR]Realistic Ore Generation (Continued) (`Mlie.SRRealisticOreGeneration`) | Its surface and deep ore shares for a tile win over the world seed's ore field in the ground sheet, asked one tile at a time when that tile's sheet is first asked (0.770.0, [world industry](world-industry.md), Part D) | C#, by name | `src/PhobosFramework/WorldMap/RealisticOres.cs` |
+| Odyssey (`Ludeon.RimWorld.Odyssey`), or any mod with tile features | Tile features by defName feed the ground sheet (mineral rich, quarry, junkyard, geothermal, dry lake and others); without them, nothing (0.770.0) | XML, by name | `Common/Defs/Phobos/WorldIndustry/GroundSheet.xml` |
 
 ## D'thorga Vehicles
 

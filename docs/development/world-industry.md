@@ -10,6 +10,10 @@ for the partner lists and 3.4 ms for a quadrum's settling and deliveries, on the
 **Built so far: the goods families** (IN10 to IN14; D'thorga Framework 0.769.0): twenty `PhobosGoodsFamilyDef`s, every tradeable good
 sorted into one at start-up, and the input table from the recipes (`GoodsFamilyRule`, `GoodsInputRule`, `GoodsTownRule`). Watch only:
 nothing reads them yet. `python scripts/goods-report.py` shows the sort over the owner's mod list.
+**Built so far: the ground sheet** (Part D, IN25 to IN27, IN30, IN31; D'thorga Framework 0.770.0): a world tile's sheet of what can be
+dug, grown, powered or salvaged there, from the base game, tile features by name, Planetsmith's climate and [SR]Realistic Ore Generation's
+ore, each layer working without the next (`GroundSheetRule`, `OreFieldRule`, `GroundSheets`). Worked out per tile when first asked; watch
+only. The development action "World industry: the ground sheet of the selected tile" logs one.
 
 **Where it came from:** the owner, 17 Dec 2026: "setting up manufacturing halls (and related) as a player-oriented initiative via the
 world atlas and through NPCs doing it themselves when the economy is more in their favour", with "some kind of unified framework that

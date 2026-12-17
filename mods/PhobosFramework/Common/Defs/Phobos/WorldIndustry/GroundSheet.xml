@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What rocks and tile features give a world tile's ground sheet (docs/development/world-industry.md, IN25 to IN27).
+  Rocks and features are named by defName: one that no mod has is simply nothing, so nothing here needs a DLC or a mod.
+  Another mod adds its own with a PhobosGroundSheetDef of its own. Every share and digging figure is authored [A], for the
+  owner to revise; the geology behind the rocks is the record's "Real geology, where it fits".
+  Nothing acts on the sheet yet: this slice only watches.
+-->
+<Defs>
+  <Phobos.Framework.WorldMap.PhobosGroundSheetDef>
+    <defName>PhobosGroundSheet_Base</defName>
+    <label>ground sheet</label>
+    <rocks>
+      <!-- Limestone: the main source of lime. -->
+      <li>
+        <defName>Limestone</defName>
+        <gives>
+          <li><use>Dig</use><yield>Lime</yield><share>1</share></li>
+        </gives>
+      </li>
+      <!-- Marble: metamorphosed limestone; fine building stone, and lime as limestone gives. -->
+      <li>
+        <defName>Marble</defName>
+        <gives>
+          <li><use>Dig</use><yield>Lime</yield><share>0.5</share></li>
+        </gives>
+      </li>
+      <!-- Sandstone: aquifers and oil reservoirs. -->
+      <li>
+        <defName>Sandstone</defName>
+        <gives>
+          <li><use>Dig</use><yield>Oil</yield><share>0.5</share></li>
+          <li><use>Grow</use><yield>Well water</yield><share>0.5</share></li>
+        </gives>
+      </li>
+      <!-- Granite: tin and tungsten in the world; in the game, its dense metals. -->
+      <li>
+        <defName>Granite</defName>
+        <ores>
+          <li><ore>Uranium</ore><by>1.5</by></li>
+          <li><ore>Plasteel</ore><by>1.25</by></li>
+        </ores>
+      </li>
+    </rocks>
+    <features>
+      <!-- The game adds two scatters of the tile's own mineral. -->
+      <li>
+        <defName>MineralRich</defName>
+        <digging>1.5</digging>
+      </li>
+      <li>
+        <defName>ObsidianDeposits</defName>
+        <digging>1.1</digging>
+        <gives>
+          <li><use>Dig</use><yield>Obsidian</yield><share>1</share></li>
+        </gives>
+      </li>
+      <li>
+        <defName>AncientQuarry</defName>
+        <digging>1.25</digging>
+        <gives>
+          <li><use>Dig</use><yield>Stone</yield><share>1</share></li>
+        </gives>
+      </li>
+      <li>
+        <defName>Junkyard</defName>
+        <gives>
+          <li><use>Salvage</use><yield>Salvage</yield><share>1</share></li>
+        </gives>
+      </li>
+      <li>
+        <defName>Stockpile</defName>
+        <gives>
+          <li><use>Salvage</use><yield>Salvage</yield><share>0.75</share></li>
+        </gives>
+      </li>
+      <li>
+        <defName>AncientWarehouse</defName>
+        <gives>
+          <li><use>Salvage</use><yield>Salvage</yield><share>1</share></li>
+        </gives>
+      </li>
+      <!-- High geothermal activity: steam power, and sulphur from its vents. -->
+      <li>
+        <defName>SteamGeysers_Increased</defName>
+        <gives>
+          <li><use>Power</use><yield>Steam power</yield><share>1</share></li>
+          <li><use>Dig</use><yield>Sulphur</yield><share>0.5</share></li>
+        </gives>
+      </li>
+      <!-- A dry lake: salt and borax. -->
+      <li>
+        <defName>DryLake</defName>
+        <gives>
+          <li><use>Dig</use><yield>Salt</yield><share>1</share></li>
+        </gives>
+      </li>
+      <li>
+        <defName>Fertile</defName>
+        <gives>
+          <li><use>Grow</use><yield>Fertile soil</yield><share>1</share></li>
+        </gives>
+      </li>
+      <li>
+        <defName>Headwater</defName>
+        <gives>
+          <li><use>Grow</use><yield>Irrigation</yield><share>0.5</share></li>
+          <li><use>Power</use><yield>Water power</yield><share>0.5</share></li>
+        </gives>
+      </li>
+      <li>
+        <defName>Harbor</defName>
+        <gives>
+          <li><use>Carry</use><yield>Harbour</yield><share>1</share></li>
+        </gives>
+      </li>
+      <!-- Not in the record's list: the agent's addition, for windmills. -->
+      <li>
+        <defName>WindyMutator</defName>
+        <gives>
+          <li><use>Power</use><yield>Wind power</yield><share>1</share></li>
+        </gives>
+      </li>
+    </features>
+  </Phobos.Framework.WorldMap.PhobosGroundSheetDef>
+</Defs>

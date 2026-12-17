@@ -1,0 +1,117 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Phobos.Framework.Rules;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.Framework.WorldMap;
+
+/// <summary>
+/// A world tile's ground sheet: what can be dug, grown, powered or salvaged there (Framework 0.770.0; docs/development/world-industry.md, Part D, IN25 to
+/// IN27, IN30, IN31), from four layers, each working without the next: the base game; tile features by name (<see cref="PhobosGroundSheetDef"/>);
+/// Planetsmith's climate (<see cref="PlanetsmithClimate"/>); and [SR]Realistic Ore Generation's ore (<see cref="RealisticOres"/>). The sums are
+/// <see cref="GroundSheetRule"/>'s.
+/// <para>**Watch only**: nothing acts on a sheet yet. **Cost**: worked out for a tile when first asked and kept for the session; nothing saved, and never
+/// for all tiles. A new world clears it.</para>
+/// <para>**Rocks are the game's answer** (IN31): <c>World.NaturalRockTypesIn</c>, which Worldbuilder may replace, so the sheet never disagrees with the map
+/// you land on. **A mine founded later saves what it digs by name** (IN30): an ore's name here is the defName of the thing mined (Steel, Silver), which a
+/// new ore mod cannot move, though it may change a tile's shares.</para>
+/// </summary>
+public static class GroundSheets
+{
+    static readonly Dictionary<PlanetTile, GroundSheet> sheets = new();
+    static World? world;
+    static List<GroundOre>? ores;
+    static Dictionary<string, string>? oreNames;
+
+    /// <summary>A tile's ground sheet; null in orbit, in space, or where the tile has no biome.</summary>
+    public static GroundSheet? Of(PlanetTile tile)
+    {
+        if (!tile.Valid || Find.World == null || Find.WorldGrid == null || tile.LayerDef == null || tile.LayerDef.isSpace) return null;
+        if (world != Find.World)
+        {
+            world = Find.World;
+            sheets.Clear();
+        }
+        if (sheets.TryGetValue(tile, out GroundSheet? known)) return known;
+        Tile? data = Find.WorldGrid[tile];
+        if (data?.PrimaryBiome == null) return null;
+        var surface = data as SurfaceTile;
+        Vector3 centre = Find.WorldGrid.GetTileCenter(tile);
+        Vector2 longLat = Find.WorldGrid.LongLatOf(tile);
+        var facts = new GroundTileFacts
+        {
+            Rocks = Find.World.NaturalRockTypesIn(tile).Select(rock => rock.defName).ToList(),
+            Hills = (int)data.HillinessForOreGeneration,
+            River = surface?.Rivers is { Count: > 0 },
+            Coast = Find.World.CoastDirectionAt(tile).IsValid,
+            Caves = Find.World.HasCaves(tile),
+            RainfallMm = data.rainfall,
+            AverageTempC = data.temperature,
+            Swampiness = data.swampiness,
+            ElevationM = data.elevation,
+            LatitudeDeg = longLat.y,
+            WinterMinC = GenTemperature.MinTemperatureAtTile(tile),
+            SummerMaxC = GenTemperature.MaxTemperatureAtTile(tile),
+            X = centre.x,
+            Y = centre.y,
+            Z = centre.z,
+            WorldSeed = Find.World.info.Seed,
+            Features = data.Mutators.Select(feature => feature.defName).ToList(),
+        };
+        (IReadOnlyDictionary<string, double>? surfaceOre, IReadOnlyDictionary<string, double>? deepOre) = RealisticOres.At(tile);
+        GroundSheet sheet = GroundSheetRule.Of(facts, PhobosGroundSheetDef.Rocks, PhobosGroundSheetDef.Features, Ores, PlanetsmithClimate.At(tile), surfaceOre, deepOre);
+        sheets[tile] = sheet;
+        return sheet;
+    }
+
+    /// <summary>
+    /// The ores the world has: every resource rock's mined thing, by its defName, with how common the game makes it; the rocks the game's own
+    /// mineral-rich feature leaves out (its <c>resourceBlacklist</c>) are left out here too.
+    /// </summary>
+    static List<GroundOre> Ores
+    {
+        get
+        {
+            if (ores != null) return ores;
+            HashSet<ThingDef> left = DefDatabase<TileMutatorDef>.GetNamedSilentFail("MineralRich")?.resourceBlacklist?.ToHashSet() ?? new HashSet<ThingDef>();
+            ores = DefDatabase<ThingDef>.AllDefs
+                .Where(def => def.building is { isResourceRock: true, mineableThing: not null } && !left.Contains(def))
+                .GroupBy(def => def.building.mineableThing.defName)
+                .Select(group => new GroundOre(group.Key, group.Sum(def => def.building.mineableScatterCommonality)))
+                .OrderBy(ore => ore.Ore, System.StringComparer.Ordinal)
+                .ToList();
+            return ores;
+        }
+    }
+
+    /// <summary>An ore's name as the sheet keeps it: a resource rock's name becomes the thing it gives (MineableSteel to Steel); any other name stays.</summary>
+    public static string OreNameOf(string name)
+    {
+        oreNames ??= DefDatabase<ThingDef>.AllDefs.Where(def => def.building is { isResourceRock: true, mineableThing: not null })
+            .ToDictionary(def => def.defName, def => def.building.mineableThing.defName);
+        return oreNames.TryGetValue(name, out string? mined) ? mined : name;
+    }
+
+    /// <summary>The sheet in plain English, for the dev-mode readout only: never shown in play.</summary>
+    public static string Describe(PlanetTile tile, GroundSheet sheet)
+    {
+        static string Figure(GroundFigure figure, string format = "0.00") => $"{figure.Value.ToString(format)} ({figure.Source})";
+        var text = new StringBuilder();
+        text.AppendLine($"Ground sheet of tile {tile} ({Find.WorldGrid.LongLatOf(tile).y:0.0}° latitude):");
+        text.AppendLine($"  Rocks: {(sheet.Rocks.Count == 0 ? "none" : string.Join(", ", sheet.Rocks))}; hills {(Hilliness)sheet.Hills}");
+        text.AppendLine($"  Ore: {Figure(sheet.OreRichness, "0.#")} lumps for every 10,000 cells; which, by {sheet.OreSource}: "
+            + (sheet.Ores.Count == 0 ? "none" : string.Join(", ", sheet.Ores.Take(5).Select(ore => $"{ore.Ore} {ore.Share:P0}"))));
+        if (sheet.DeepOres.Count > 0) text.AppendLine("  Deep ore: " + string.Join(", ", sheet.DeepOres.Take(5).Select(ore => $"{ore.Ore} {ore.Share:P0}")));
+        text.AppendLine($"  Dryness {Figure(sheet.Dryness)}; water {Figure(sheet.Water)}; inland {Figure(sheet.Inland)}");
+        text.AppendLine($"  Wind from {Figure(sheet.WindFrom, "0")}°; coldest {Figure(sheet.WinterMinC, "0")} °C, warmest {Figure(sheet.SummerMaxC, "0")} °C"
+            + (sheet.Monsoon is { } monsoon ? $"; monsoon {monsoon:0.00}" : ""));
+        foreach (IGrouping<GroundUse, GroundYield> use in sheet.Yields.GroupBy(one => one.Use))
+            text.AppendLine($"  {use.Key}: " + string.Join("; ", use.Select(one => $"{one.Yield} {one.Share:0.##} ({one.From})")));
+        text.Append($"  Layers: Planetsmith {(PlanetsmithClimate.Valid ? "read" : "none in this world")}; Realistic Ore Generation {(RealisticOres.Active ? "read" : "not active")}");
+        return text.ToString();
+    }
+}

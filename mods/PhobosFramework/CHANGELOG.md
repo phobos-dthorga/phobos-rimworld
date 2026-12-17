@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.770.0] - 2026-12-18 - Draft
+
+The third piece of world industry's "watch only" slice (docs/development/world-industry.md, Part D, IN25 to IN27, IN30, IN31): the ground
+sheet, written by the session "World tile ground sheet", which ended before committing; checked and committed by another session on the
+owner's word. Every figure is the agent's, for the owner to revise. No setting is new or changed.
+
+### For modders
+
+- **For modders: every world tile has a ground sheet, what can be dug, grown, powered or salvaged there**: its rocks as the game gives
+  them, ore from a field fixed by the world's seed, and what its tile features add (PhobosGroundSheetDef, the game-free GroundSheetRule
+  and OreFieldRule). A tile's sheet is worked out when first asked and kept for the session. Nothing acts on a sheet yet.
+- A development action, **World industry: the ground sheet of the selected tile**, writes the sheet of the tile selected on the world
+  map, or of the map in view, to the log.
+
+### Compatibility and limits
+
+- With Planetsmith, a tile's sheet takes Planetsmith's own dryness, drainage, distance from the sea, monsoon, seasons and wind, on a world
+  it made with its version 1.3.0 or later. With SR Realistic Ore Generation (Continued), its ore shares win over our own. Odyssey's tile
+  features, or any mod's, add to a sheet by name. Without them, our own sums stand alone.
+
+### Save compatibility
+
+- Nothing is saved; safe to add to and remove from a running save.
+
 ## [0.769.0] - 2026-12-18 - Draft
 
 The second piece of world industry's "watch only" slice (docs/development/world-industry.md, IN10 to IN14): the goods families, written by
