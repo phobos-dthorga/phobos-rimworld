@@ -1,8 +1,9 @@
 # World industry: halls, mines and towns that act for themselves (17 Dec 2026)
 
 **Status (17 Dec 2026):** research and design only, as the owner asked ("strictly a research and record purview"). No code, Def or art
-exists for it. The eight choices under [the owner's answers](#the-owners-answers-17-dec-2026) are made; twelve more wait as cards
-(`in-` in `config/decisions.json`). Each [slice](#slices-proposed-a) waits for the owner's go.
+exists for it. Every choice under [the owner's answers](#the-owners-answers-17-dec-2026) is made, the twelve cards among them; no card is
+open. The first [slice](#slices-proposed-a), "watch only", is being built in four pieces, each on the owner's go as they start its session (goods
+families, the ground sheet, deals, then joining them up); the later slices wait for theirs.
 
 **Where it came from:** the owner, 17 Dec 2026: "setting up manufacturing halls (and related) as a player-oriented initiative via the
 world atlas and through NPCs doing it themselves when the economy is more in their favour", with "some kind of unified framework that
@@ -24,7 +25,7 @@ It builds on [the living economy](living-economy.md) (EC rows), [the living regi
 
 - **Towns hardly trade today.** Only **4 of 469 towns** have any trade partner on record in the owner's world [measured]: the economy
   counts only the few road parties and ships near the colony. A chain of halls needs goods moving everywhere, so **most trade has to be
-  worked out by sums, unseen**, and the parties on the roads become the part of it you can see (IN18, card `in-unseen-trade`).
+  worked out by sums, unseen**, and the parties on the roads become the part of it you can see (IN18, the owner's choice, with a setting for how far it reaches).
 - **Odyssey's features are prizes, not the backbone.** In 590,492 tiles there are **36 "Mineral rich" tiles**, 23 ancient quarries and 20
   dry lakes; **18 of 470 towns** have a mineral-rich tile within 10 tiles [measured]. Junkyards (4,930) and high geothermal activity
   (5,444) are common: 9 towns in 10 have one within 10 tiles. **So ore must come from the base game's own ground, with or without the DLC.**
@@ -47,13 +48,30 @@ By question card, and while the plan was reviewed. [O]
 | Question | Answer |
 | --- | --- |
 | Its own mod? | **Yes: D'thorga Industry**, with D'thorga Framework and Signals and Society as hard dependencies |
-| Its description line | To be reworded (card `in-description-line`) |
+| Its description line | **"Manufacturing, trade and enterprise across a living world."** The owner's own words |
 | Where other factions' halls are | **Inside towns, plus a few real places** |
 | How your halls run | **A ledger first; visits to a real map later** |
 | Where you may found one | **All four**: empty land, client states' towns, friendly towns, beside an existing outpost |
 | How goods are divided | **About 20 families**; a hall works in one, or names one good in it |
 | What towns may do by themselves | **All four**: build, grow and close halls; open mines, farms and camps; make deals; come to you with offers |
 | The ground | Use each tile's features; work without the DLC; **Planetsmith as a soft dependency, in addition to any DLC** |
+
+**The other eleven cards, answered the same day** (the twelfth is the description line above). [O] The options not taken are kept, so a
+choice can be looked at again.
+
+| Question | Answer | Not taken |
+| --- | --- | --- |
+| What is built first | **Watch only** | Goods and prices together; your own halls first |
+| Towns far from you | **Trade by sums, everywhere**, and "Have this be a somewhat configurable setting for the player too" | Only near you; more real parties |
+| How quickly towns act | **Ordinary**, about every two game years, and "Up to the player what they desire as a setting" | Slow, four years; busy, every year |
+| Other factions' places on the map | **About 40**, and "Up to the player what they desire as a setting" | About 20; about 80 |
+| What a friendly town keeps | **A share that follows your standing**, and "Can this be configurable via the Ledger?" Yes: IN35a | A fixed share; a yearly rent |
+| Who works in your halls | **Your own people and hired hands**, and "Another setting for the Ledger?" Yes: IN34a | Only your own; only hired |
+| Where ore comes from | **A smooth field from the world's seed**: the owner's yes to this exception to "honest data, not dice" | Only the rock types; only features |
+| Whether you must survey | **Roughly known; a survey gives figures** | A survey for anything; all shown |
+| Whether mines run out | **Yes, with a warning**; a mine lasts about 5 to 15 game years | They slow and never end; never |
+| How much halls pollute | **Light** | Off; as the game's own machines |
+| Whether smoke follows the wind | **Yes, by the best wind the world has** | Only with Planetsmith's; spread evenly |
 
 **Why a new mod**, as "Fewer, broader mods" asks [A]: its art (halls, mines, mills, their world icons and later whole maps) is weight that a
 radio player should not carry, and its audience is the player who wants a world economy. The owner chose it. **The parts every mod
@@ -142,7 +160,7 @@ flowchart LR
 | IN1 | **The kit**: actors, choices, stages and ends as Defs with a small worker class [A]. It takes the attack kit's shape (reason, means, stages, end) **so there is never a third planner**: what the two share moves into one rule when this is built | **Lets** any mod give towns something to do. **Noticed by** everything below | Nothing per tick | None |
 | IN2 | **One look a quadrum**, each town on its own day, ten or so choices scored from facts already kept [A] | **Changes** a town from a figure into somebody | 4,690 scores a quadrum, about 13 an hour [sum] | None |
 | IN3 | **No dice** [O, the shared rule]. The highest score wins; a tie falls by a seed from the world and the town | **Stops** a hall appearing for no reason | - | None |
-| IN4 | **Paid from its own savings** (`TownSavings`), **one piece of work at a time** [A, card `in-town-pace`] | **Stops** a poor town building; a rich one takes turns | - | None |
+| IN4 | **Paid from its own savings** (`TownSavings`), **one piece of work at a time** [A]; how often is the owner's "ordinary", a setting [O] | **Stops** a poor town building; a rich one takes turns | - | None |
 | IN5 | **The reason is always kept and told**: "Bonna opened a tannery: hides to spare, and Evene short of leather two quadrums." **And why not**: "would build a mill; 340 silver short" | **Lets** you predict a town, and help or hinder it. **Noticed by** the town's card | One short line a town | None |
 | IN6 | **It can never send a threat.** A choice Def has no way to ask for one, and a test holds it | **Stops** a second storyteller | - | None |
 | IN7 | **First users**: halls (IN9), places (IN24), deals (IN16), offers (IN37). **Radios and client works move onto it later**, one at a time, with no change in behaviour [A] | **Stops** three separate ways of buying things | - | None |
@@ -171,7 +189,7 @@ second grouping.
 | --- | --- | --- | --- | --- |
 | IN16 | **Deals**: a town short of a family settles with the nearest towns that have it to spare, by price and carriage, for a year at a time | **Lets** a chain form: mine, foundry, gunsmith. **Noticed by** both towns | IN17's lists only, once a quadrum | None |
 | IN17 | **Who can be a partner**: the 12 nearest not hostile, within 60 tiles [A]. **Measured:** at 25 tiles, today's trip length, 40 towns have nobody and the middle one 3; at 60 all have somebody and the middle one 14 | **Stops** every town weighing every other | About 110,000 distances when towns change [sum], then kept | None |
-| IN18 | **Unseen trade by sums** [A, card `in-unseen-trade`]: deals far from you move as figures. **Near you, parties and ships carry them**: which trip sets out is the delivery longest due, in place of the random pick (this builds EC12) | **Stops** dice choosing the traffic. **Lets** you read the economy off your radar | No more parties than the setting allows now | None |
+| IN18 | **Unseen trade by sums** [O]: deals far from you move as figures, **as far out as the player's setting says** ([settings](#settings-saves-and-removal-a)). **Near you, parties and ships carry them**: which trip sets out is the delivery longest due, in place of the random pick (this builds EC12) | **Stops** dice choosing the traffic. **Lets** you read the economy off your radar | No more parties than the setting allows now | None |
 | IN19 | **A party carries real goods**: its family and worth in place of the flat 150 silver. Robbed, struck or lost, **that** shipment is missing at **that** hall | **Changes** what a raided caravan means: "the foundry at Evene goes cold" | One manifest a party, as ships have | None |
 | IN20 | **Carriage by weight**: worth per kilogram decides how far a good travels; roads, rivers and harbours make it cheaper. A good road widens a market | **Changes** what a road is for. Ties to the roads office (CS9) | In IN16's sum | None |
 | IN21 | **What breaks a deal**: war, an embargo treaty, a fallen or occupied town, a partner that failed twice. It is told once | **Lets** a war be felt by towns that are not in it | On the event | None |
@@ -191,12 +209,12 @@ second grouping.
 
 | Row | What | Lets, stops, changes, noticed by | Cost | Risk |
 | --- | --- | --- | --- | --- |
-| IN24 | **Mines, farms, mills and salvage yards** as real places on the world map, owned by a town, built in stages, **only on land its faction holds** (`Territory.HolderAt`) [A] | **Lets** you see, visit, buy from or cut off a source. **Noticed by** wars: a mine on a border is worth fighting over | Capped, 40 at first (card `in-place-count`) | Low |
+| IN24 | **Mines, farms, mills and salvage yards** as real places on the world map, owned by a town, built in stages, **only on land its faction holds** (`Territory.HolderAt`) [A] | **Lets** you see, visit, buy from or cut off a source. **Noticed by** wars: a mine on a border is worth fighting over | Capped, 40 at first, a setting [O] | Low |
 | IN25 | **Hills set how much** by the game's own ore figures (flat 4, small hills 8, large hills 11, mountains 15) [C]; **rock sets what**, by [real geology](#real-geology-where-it-fits) | **Lets** you read the land before you settle | One sum, when a tile is first asked | None |
-| IN26 | **Which ore, from the world's seed** [A, card `in-ore-source`]: a smooth field, so neighbouring tiles share a metal and the world has ore country. **The exception's reason** under "honest data, not dice": the game holds no ore figure for a tile, and picks a mineral-rich tile's mineral in just this way [C]. It is drawn once by the seed and never rolls again | **Lets** there be a steel valley and a silver range | As above | None |
+| IN26 | **Which ore, from the world's seed** [O]: a smooth field, so neighbouring tiles share a metal and the world has ore country. **The exception's reason** under "honest data, not dice", which the owner accepted: the game holds no ore figure for a tile, and picks a mineral-rich tile's mineral in just this way [C]. It is drawn once by the seed and never rolls again | **Lets** there be a steel valley and a silver range | As above | None |
 | IN27 | **Features by name in a Def**, as `PowerGround` does. No DLC or mod: simply nothing. Mineral rich, obsidian and quarry raise digging; junkyard, stockpile and warehouse feed salvage; geothermal gives power and sulphur; dry lake gives salt; fertile and headwater suit farms and mills; harbour cuts carriage | **Lets** a modder add a feature in XML | - | None |
-| IN28 | **What you know** [A, card `in-survey`]: rock and hills are plain to see; which ore, and how much, needs a survey on foot, from the air or by a satellite picture | **Lets** a surveyor earn their keep. Ties to the satellite kit | On your order | None |
-| IN29 | **Deposits run down** [A, card `in-deposits`]: a mine has a size and slows as it goes deeper. **So a mining camp has an end, warned of a year ahead** | **Lets** there be a boom town and an empty one, each with a cause | One figure a mine | Low: told early |
+| IN28 | **What you know** [O]: rock and hills are plain to see, and the map says "metal country"; which ore, and how much, needs a survey on foot, from the air or by a satellite picture | **Lets** a surveyor earn their keep. Ties to the satellite kit | On your order | None |
+| IN29 | **Deposits run down** [O]: a mine has a size, about 5 to 15 game years of work, and slows as it goes deeper. **So a mining camp has an end, warned of a year ahead** | **Lets** there be a boom town and an empty one, each with a cause | One figure a mine | Low: told early |
 | IN30 | **A founded mine saves what it digs**, by name | **Stops** a new ore mod from changing it: a mineral-rich tile's mineral depends on the list of ores [C] | One word a mine | None |
 | IN31 | **Worldbuilder may replace a tile's rocks** [C], so we read the game's answer (`World.NaturalRockTypesIn`) and never keep our own copy of its sum | **Stops** us disagreeing with the map you land on | - | None |
 | IN32 | **An abandoned mine or hall stays as a place to salvage** for a year [A] | **Lets** a dead industry be worth a trip | Within IN24's cap | None |
@@ -265,8 +283,10 @@ stand there is our inference**; the pages read say both things but not the link 
 | Row | What | Lets, stops, changes, noticed by | Cost | Risk |
 | --- | --- | --- | --- | --- |
 | IN33 | **Your hall is a ledger**: its family or good, inputs in store, hands, output, costs, shown by the quadrum with graphs [O, ledger first]. **What it pays** is worth out less worth in, carriage, wages and upkeep | **Lets** you run an industry with no second map open | One sum a day a hall | Low |
-| IN34 | **Who works there** [A, card `in-hall-workers`]. **Your own people** work at their real skill and speed, held as outposts hold theirs: they earn what they would at home, so **the gain is the place, not the pawn** (cheap inputs, no smoke, no room). **Hired hands** earn at the town's rate, inside IN11's limit | **Stops** the money loop at its root | - | Low |
-| IN35 | **The four ways to found** [O]: **empty land** (by caravan, in stages: `SiteBuild`); **a client's town** (an order that travels, CS12); **a friendly town** (a lease and a share, card `in-friendly-share`); **beside an outpost** (Vanilla Outposts Expanded's people and stores next door) | **Changes** what a client or a friend is worth | On your order | Low |
+| IN34 | **Who works there** [O: both kinds]. **Your own people** work at their real skill and speed, held as outposts hold theirs: they earn what they would at home, so **the gain is the place, not the pawn** (cheap inputs, no smoke, no room). **Hired hands** earn at the town's rate, inside IN11's limit | **Stops** the money loop at its root | - | Low |
+| IN34a | **Set in the Ledger, hall by hall** [O that it is set there, A how]: own people only, hired hands only, or both, and how many hands to hire. Where both are allowed, your own people take the places first. A new hall starts at "both" | **Lets** you keep colonists home in a raid season, or close a hall to strangers. **Noticed by** the town, whose people gain or lose the wage | On your order | None |
+| IN35 | **The four ways to found** [O]: **empty land** (by caravan, in stages: `SiteBuild`); **a client's town** (an order that travels, CS12); **a friendly town** (a lease and a share, IN35a); **beside an outpost** (Vanilla Outposts Expanded's people and stores next door) | **Changes** what a client or a friend is worth | On your order | Low |
+| IN35a | **The town's share** [O]: your standing sets **the least it will take**, from about a third of the profit for a new friend to a tenth for an old ally. **In the Ledger you may offer more, hall by hall** [A], never less, and what is over the least comes back as goodwill, slowly. A loss is yours: the town takes a share of profit, and nothing in a bad quadrum | **Lets** you buy friendship with a good year. **Stops** the share being a free slider to nothing | One sum a quadrum a hall | Low: the goodwill is held under what a gift of that silver would buy |
 | IN36 | **Refusals say why**, and the button stays in view, greyed [O, the shared rule]: "Evene's people will not work for you at -20 goodwill" | - | - | None |
 | IN37 | **Towns come to you**: short of steel for a year at a good price; will you buy a share in our foundry; may we dig on your land. By letter that answers back, or by radio | **Lets** the world start the story | At most one a quadrum [A] | None |
 | IN38 | **Returns stay under the vanilla economy's**, as MD18's rule asks. **Vanilla Outposts Expanded's farm (about 1,800 rice a year from two good growers) is the yardstick** | **Stops** colonists being idle for ever | Tuned by the replay | None |
@@ -278,8 +298,8 @@ stand there is our inference**; the pages read say both things but not the link 
 
 | Row | What | Lets, stops, changes, noticed by | Cost | Risk |
 | --- | --- | --- | --- | --- |
-| IN42 | **Halls dirty their ground** [A, card `in-pollution-strength`], through the game's own world pollution where it is on (`WorldPollutionUtility.PolluteWorldAtTile`) [C]. EC1 already lowers a town's harvest by its tile's pollution, **so a factory town can starve itself** | **Changes** what growth costs. **Noticed by** the harvest, the neighbours | A few tiles a quadrum | Moderate near your home: told first; a setting, on |
-| IN43 | **Downwind** [A, card `in-wind`], by the table above | **Lets** where you settle matter, and a neighbour complain | With IN42 | With IN42 |
+| IN42 | **Halls dirty their ground** [O: light], through the game's own world pollution where it is on (`WorldPollutionUtility.PolluteWorldAtTile`) [C]. EC1 already lowers a town's harvest by its tile's pollution, **so a factory town can starve itself** | **Changes** what growth costs. **Noticed by** the harvest, the neighbours | A few tiles a quadrum | Moderate near your home: told first; a setting, on |
+| IN43 | **Downwind** [O], by the table above | **Lets** where you settle matter, and a neighbour complain | With IN42 | With IN42 |
 | IN44 | **Wasters' salvage**: their camps turn junkyards, scrap and wastepacks into metal, parts and fuel. **They take what others pay to be rid of** | **Lets** waster areas be needed, not only feared | As any hall | None |
 | IN45 | **A clean-up is a work too**: a town made ill enough by its own smoke may choose it (IN1) | **Lets** a story have a turn in it | - | None |
 
@@ -290,7 +310,7 @@ Pollution needs Biotech to show in the game [gen, to check at the build]. Withou
 | Row | What |
 | --- | --- |
 | IN46 | **The gazette** prints openings, closures and shortages with their reasons; the almanac may name a year for one |
-| IN47 | **The Ledger** gains an Industry page: what each heard-of town makes and lacks, and your halls. **Found out by listening**, as EC6 is: a far town's figures are old |
+| IN47 | **The Ledger** gains an Industry page: what each heard-of town makes and lacks, and your halls, **with each hall's workers and share set on its own row** (IN34a, IN35a). **Found out by listening**, as EC6 is: a far town's figures are old |
 | IN48 | **The radio**: halls order their goods over the air, so a trade can be overheard; a hall's machines raise the radio noise round them, by the machine-noise rule |
 | IN49 | **From above**: working halls and mines show in a satellite's picture |
 | IN50 | **Wars**: a hall or mine is a reason and a target in the attack kit, as a Def. **Between factions only**; aimed at you, only as the storyteller and FA110 allow |
@@ -329,12 +349,18 @@ Pollution needs Biotech to show in the game [gen, to check at the build]. Withou
 | Setting | Default |
 | --- | --- |
 | World industry (the master switch) | On |
-| How busy towns are: off, slow, ordinary, busy | Ordinary |
-| Places on the world map: none to 100 | 40 |
+| Unseen trade reaches: everywhere, near you only, off [O that it is a setting, A its steps] | Everywhere |
+| How busy towns are: off, slow (about four game years), ordinary (two), busy (one) [O] | Ordinary |
+| Places on the world map: none to 100, with buttons for 20, 40 and 80 [O] | 40 |
 | Halls pollute: off, light, as the game's machines | Light |
 | A hall in a hostile town is shut | On |
 | Raids on your halls | **Off** (high risk) |
 
+- **Two choices are not here but in the Ledger**, because they belong to one hall and not to the game: who works in it, and what share its town
+  keeps (IN34a, IN35a) [O].
+- **Turned down while playing**: deals beyond the new reach end at the quadrum, told once and not as a fault, and the towns in them take that day's
+  supply as their usual (IN13), so a change of setting starts no recession. Places already standing over a lowered cap stay until they close
+  by themselves; nothing new opens.
 - **Safe to add to a running game**: the first quadrum only watches (IN13).
 - **Removal**: places and halls are world objects and saved lines of ours. An uninstall step closes your halls first and sends home their
   people and stores, as our other mods' do. **Never remove it with people in a hall.**
@@ -375,7 +401,8 @@ For the owner to pick over; none is in a slice.
 2. **Goods matter**: prices, stock and trips by goods; parties carry real loads (IN18 to IN23, with EC8, EC9 and EC12).
 3. **Towns act**: the kit, with halls inside towns (IN1 to IN9, IN46). **D'thorga Industry begins here.**
 4. **Places**: mines, farms, mills and salvage yards; smoke (IN24, IN28 to IN32, IN42 to IN45).
-5. **Your halls** as ledgers, the four ways to found (IN33 to IN36, IN38, IN39).
+5. **Your halls** as ledgers, the four ways to found (IN33 to IN36, IN38, IN39), with each hall's workers and
+   share set in the Ledger.
 6. **Dealings**: offers, shares, undercutting, the kits' other users (IN37, IN41, IN48 to IN54).
 7. **Visits** on a real map, with raids behind their setting (IN40), after farms on other tiles have proved the ledger-and-map way.
 
