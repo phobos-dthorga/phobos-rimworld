@@ -44,8 +44,13 @@ public class WorkGiver_PhobosFeedPlant : WorkGiver_PhobosPlant
 /// <summary>Hauling work: takes what a plant has made out of its bin.</summary>
 public class WorkGiver_PhobosEmptyPlant : WorkGiver_PhobosPlant
 {
-    protected override Job? JobAt(Pawn pawn, CompPhobosPlant comp, bool forced) =>
-        PlantHands.ToEmpty(comp, forced) == null ? null : Hold(pawn, comp, PlantJobDefOf.PhobosFramework_EmptyPlant, forced);
+    protected override Job? JobAt(Pawn pawn, CompPhobosPlant comp, bool forced)
+    {
+        if (PlantHands.ToEmpty(comp, forced) != null) return Hold(pawn, comp, PlantJobDefOf.PhobosFramework_EmptyPlant, forced);
+        // An order by hand at a store whose goods do not run says why (asphalt gone cold).
+        if (forced && comp.TwoWay is { } hatch && comp.NotFlowing(hatch.vessel) is { } why) JobFailReason.Is(why);
+        return null;
+    }
 }
 
 /// <summary>Basic work: lights a plant's fire that has fuel and has gone out.</summary>

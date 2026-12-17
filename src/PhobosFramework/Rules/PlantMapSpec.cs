@@ -37,6 +37,11 @@ public class MapLook
     public string picture = "";
     /// <summary>Smoke and steam: puffs a game hour at full work.</summary>
     public double puffs = 100;
+    /// <summary>
+    /// A gauge's colour, as "(r, g, b)" from 0 to 255, where its vessel holds no good of our pipes (Framework 0.744.0, TF5): asphalt's own black would not show
+    /// against an empty gauge. None, and it takes the colour of what the vessel holds most of.
+    /// </summary>
+    public string colour = "";
     /// <summary>The upgrade that must be fitted for it to show, and the one that must not be, by their defNames.</summary>
     public string with = "", without = "";
 

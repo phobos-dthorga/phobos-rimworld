@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.744.0] - 2026-12-17 - Draft
+
+No setting is new or changed. With D'thorga Chemistry 0.13.0 (the tank farm's TF5: the heated asphalt tank and the dry bulk silo).
+The rules' figures are agent-authored.
+
+### Added
+
+- **A store can be kept hot by a heater of its own**: the heater warms it to its setting, then draws only what the lagging loses.
+  Without power the store cools towards the air, and goods brought in cold take their share of its heat. Below the heat its goods
+  run at, nothing is drawn off and a hole lets nothing out. Its inspect text gives its heat and how long until it runs or sets.
+- **A store remembers which good went in where several are made alike**: limestone blocks and chunks and marble are all chalk, so
+  a silo gives back what it was given, and twenty blocks never come out as a chunk.
+- **Goods taken out of a store go straight to a plant that wants them**, as limestone from a silo to a lime kiln, without a stop at
+  a stockpile.
+- **A dry store spills as fast however full it is**, as grain runs from a holed bin. Its spill lies about as dust.
+- For modders: a store vessel takes heating (HeatedStoreRule, with CompProperties_PhobosHeatedStore beside the plant) and a dry
+  breach; a gauge look takes a colour for a store no pipe good covers; OneGoodRule.For takes the good last put in.
+
+### Changed
+
+- **A gauge shows the colour of what its store holds** where no pipe carries it, as lime in a silo.
+
+### Save compatibility
+
+- Safe to add: what a store was filled with is saved from now on. A store filled before this version gives the first of its
+  alike goods.
+
 ## [0.743.0] - 2026-12-17 - Draft
 
 No setting is new or changed. With D'thorga Chemistry 0.12.0 (the liquid pipe, the tank farm's TF3). The pipe's widths are

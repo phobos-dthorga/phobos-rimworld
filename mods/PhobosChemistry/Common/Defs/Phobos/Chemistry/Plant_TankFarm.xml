@@ -113,4 +113,53 @@
       <li><vessel>cold</vessel><pipe>Liquid</pipe><role>Holds</role><cell>(0,-1)</cell><side>South</side><flange>(-0.01,-2.15)</flange></li>
     </ports>
   </Phobos.Framework.Plants.PhobosPlantDef>
+
+  <!-- The dry bulk silo (Chemistry 0.13.0; docs/development/tank-farm.md, TF5). One dry good at a time, by its hatch both ways: quicklime, urea, and the lime kiln's
+       feed, limestone and marble as blocks or chunks (the owner's card of 17 Dec 2026, "Ours, plus the kiln's feed"). Blocks and chunks, and marble, are all chalk
+       to the store, so it remembers which went in and gives that back: twenty blocks never come out as a chunk. Dry, so nothing is lost by itself. Room is counted
+       in moles, as the tanks' is: 80,000 mol is 8,007 kg of limestone, 4,486 kg of quicklime or 4,805 kg of urea, near what their bulk weights would fill alike
+       (about 1.5, 0.9 and 0.75 t a cubic metre [C]). Sizes and figures are authored [A]. Its gauge window is the cut's (0.3564, 0.6631, 0.2783, 0.0254). -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_BulkSilo</defName>
+    <label>bulk silo</label>
+    <description>A silo for one dry good at a time, between the works that make it and whoever uses it.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Limestone</li>
+        <li>PhobosMatter_Quicklime</li>
+        <li>PhobosMatter_Urea</li>
+      </substances>
+      <vessels>
+        <li>
+          <key>bulk</key><label>silo</label><litres>5400</litres><store>true</store><room>80000</room>
+          <!-- Holed below half its hit points it spills what it holds as dust round its foot, as grain runs from a holed bin: as fast however full it is, up to
+               0.5 % of a full silo an hour with no hit points left (about 20 kg an hour at a quarter of them). 20 kg makes a patch of dust, which never catches. -->
+          <breach><kind>Spills</kind><dry>true</dry><below>0.5</below><fullPerHour>0.005</fullPerHour><spill>PhobosFilth_BulkDust</spill><kilogramsPerPuddle>20</kilogramsPerPuddle></breach>
+        </li>
+      </vessels>
+      <readings>
+        <li><key>held</key><label>goods held</label><kind>Kilograms</kind><vessel>bulk</vessel><least>0</least><most>8000</most></li>
+      </readings>
+    </plant>
+    <map>
+      <looks>
+        <li><kind>Gauge</kind><vessel>bulk</vessel><box><x>182</x><y>340</y><w>142</w><h>13</h></box></li>
+      </looks>
+    </map>
+    <sounds />
+    <!-- Each good weighs what the game says it does, as the lime kiln's do; quicklime and urea are each all of one substance. -->
+    <hatches>
+      <li>
+        <vessel>bulk</vessel><substance>PhobosMatter_Limestone</substance><with><li>PhobosMatter_Quicklime</li><li>PhobosMatter_Urea</li></with><both>true</both><keepOut>25</keepOut>
+        <goods>
+          <li><thing>PhobosQuicklime</thing><mixture><li><substance>PhobosMatter_Quicklime</substance><share>1</share></li></mixture></li>
+          <li><thing>PhobosUrea</thing><mixture><li><substance>PhobosMatter_Urea</substance><share>1</share></li></mixture></li>
+          <li><thing>BlocksLimestone</thing></li>
+          <li><thing>ChunkLimestone</thing></li>
+          <li><thing>BlocksMarble</thing></li>
+          <li><thing>ChunkMarble</thing></li>
+        </goods>
+      </li>
+    </hatches>
+  </Phobos.Framework.Plants.PhobosPlantDef>
 </Defs>

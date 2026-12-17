@@ -65,6 +65,13 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     List<string> switched = new();
     /// <summary>The player's levels for each store with a hatch both ways, by its vessel; one never changed is not kept.</summary>
     Dictionary<string, HatchLevels> levels = new();
+    /// <summary>
+    /// The good each store with a hatch both ways was last filled with, by its vessel and the thing's defName (Framework 0.744.0, TF5): where goods are made alike
+    /// (limestone blocks and chunks), what is in it cannot say which went in.
+    /// </summary>
+    Dictionary<string, string> filledWith = new();
+    /// <summary>What sibling comps say of whether a store's goods run now (a heated store's asphalt), found when it is set down, so not saved.</summary>
+    List<IPlantStoreFlow> flows = new();
 
     CompPowerTrader? power;
     PlantMapLooks? looks;
@@ -282,7 +289,27 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         if (Run is not { } plant) return OneGoodRule.None;
         var made = new List<IReadOnlyList<int>>();
         foreach (PlantGood good in hatch.goods) made.Add(hatch.MadeOf(plant, good));
-        return OneGoodRule.For(plant.VesselOf(hatch.vessel).Moles, made, PipeNetRule.Dregs);
+        int remembered = filledWith.TryGetValue(hatch.vessel, out string? thing) ? hatch.goods.FindIndex(good => good.thing?.defName == thing) : OneGoodRule.Any;
+        return OneGoodRule.For(plant.VesselOf(hatch.vessel).Moles, made, PipeNetRule.Dregs, remembered);
+    }
+
+    /// <summary>A store with a hatch both ways has had this good put in: it holds that one until it is empty, even where another is made alike.</summary>
+    public void Filled(PlantHatch hatch, PlantGood good)
+    {
+        if (hatch.both && good.thing != null) filledWith[hatch.vessel] = good.thing.defName;
+    }
+
+    /// <summary>Kilowatts a sibling comp draws through the building's power, beside the works' own (Framework 0.744.0): a heated store's heater.</summary>
+    public double SideKilowatts { get; set; }
+
+    /// <summary>Why a store's goods cannot be drawn off or run out now, or null (Framework 0.744.0): asphalt gone too cold to run.</summary>
+    public string? NotFlowing(string vessel)
+    {
+        for (int i = 0; i < flows.Count; i++)
+        {
+            if (flows[i].NotFlowing(vessel) is { } why) return why;
+        }
+        return null;
     }
 
     /// <summary>The hatch both ways, if the plant has one.</summary>
@@ -296,6 +323,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         power = parent.GetComp<CompPowerTrader>();
         upgrades = parent.GetComp<CompPhobosBuildingUpgrades>();
         glower = parent.GetComp<CompPhobosPlantGlower>();
+        flows = parent.AllComps.OfType<IPlantStoreFlow>().ToList();
         looks = Props.plant is { map.looks.Count: > 0 } def ? new PlantMapLooks(this, def.map) : null;
         if (tried) Refit();
         sounds = Props.plant is { sounds.Count: > 0 } heard && Run is { } plant ? new PlantSounds(parent, heard.sounds, plant) : null;
@@ -348,7 +376,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         plant.Advance(hours, SurroundingsKelvin(), hasPower);
         // With the power off it goes on asking for what it last used, so the grid does not see a works that wants nothing, start it, and fail again.
         if (hasPower) demandKilowatts = plant.Resting ? 0 : plant.Plant.Kilowatts();
-        if (power != null) power.PowerOutput = -(power.Props.PowerConsumption + (float)(demandKilowatts * 1000 / PowerUnits.RealWattsPerGameWatt));
+        if (power != null) power.PowerOutput = -(power.Props.PowerConsumption + (float)((demandKilowatts + SideKilowatts) * 1000 / PowerUnits.RealWattsPerGameWatt));
         if (plant.GivenOff != 0) GenTemperature.PushHeat(parent, (float)plant.GivenOff * Props.roomHeatPerWattSecond);
         for (int i = 0; i < readings.Length; i++) Look(plant, i);
         sounds?.Look(hours);
@@ -538,10 +566,12 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         Scribe_Values.Look(ref demandKilowatts, "PhobosPlant_demand");
         Scribe_Collections.Look(ref switched, "PhobosPlant_switched", LookMode.Value);
         Scribe_Collections.Look(ref levels, "PhobosPlant_levels", LookMode.Value, LookMode.Deep);
+        Scribe_Collections.Look(ref filledWith, "PhobosPlant_filledWith", LookMode.Value, LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             switched ??= new List<string>();
             levels ??= new Dictionary<string, HatchLevels>();
+            filledWith ??= new Dictionary<string, string>();
         }
         Mending.ExposeData();
         Tending.ExposeData();

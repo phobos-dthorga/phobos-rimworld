@@ -105,8 +105,24 @@ public sealed class PlantMapLooks : IFxSource
         Vector3 at = Middle(look.box, Behind);
         Vector2 size = Size(look.box);
         Bar(at, size, EmptyGauge);
-        if (full <= 0f || PhobosPipedDef.AnyOf(vessel) is not { } gas) return;
-        Bar(at + new Vector3((full - 1f) * size.x / 2f, 0.005f, 0f), new Vector2(size.x * full, size.y), gas.colour);
+        if (full <= 0f || GaugeColour(look, vessel) is not { } colour) return;
+        Bar(at + new Vector3((full - 1f) * size.x / 2f, 0.005f, 0f), new Vector2(size.x * full, size.y), colour);
+    }
+
+    /// <summary>
+    /// A gauge's colour: the good of our pipes its vessel holds; else the look's own (Framework 0.744.0); else that of the substance it holds most of, as lime in a
+    /// silo. None for an empty vessel.
+    /// </summary>
+    Color? GaugeColour(MapLook look, ProcessVessel vessel)
+    {
+        if (PhobosPipedDef.AnyOf(vessel) is { } good) return good.colour;
+        if (look.colour != "") return ParseHelper.FromString<Color>(look.colour);
+        int most = -1;
+        for (int i = 0; i < vessel.Moles.Length; i++)
+        {
+            if (vessel.Moles[i] > PipeNetRule.Dregs && (most < 0 || vessel.Moles[i] > vessel.Moles[most])) most = i;
+        }
+        return most < 0 ? null : DefDatabase<PhobosSubstanceDef>.GetNamedSilentFail(vessel.Substances[most].Key)?.colour;
     }
 
     static void Bar(Vector3 at, Vector2 size, Color colour) =>

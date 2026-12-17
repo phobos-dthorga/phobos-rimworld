@@ -160,6 +160,23 @@ All that `set` a figure come first, and then all that multiply it.
 - **A gas or liquid of your own** is a `PhobosGasDef` or a `PhobosLiquidDef`. It goes down the same pipes. A liquid pipe of your own is a ThingDef with
   `thingClass` `Phobos.Framework.Plants.Building_PhobosLiquidPipe` and the place worker `Phobos.Framework.Plants.PlaceWorker_PhobosGasPipe`, which serves both.
 
+## Tanks and silos
+
+The tank farm's buildings (Chemistry's fuel tank, cold sphere, heated asphalt tank and bulk silo) are plants with one store each.
+
+- **A hatch both ways** (`<both>true</both>`, with `keepOut`) takes goods in and gives them out by the player's levels. Its store holds one of its goods at a
+  time. Goods made of the same substances (limestone blocks and chunks) are told apart by the one last put in, so what went in comes out.
+- **A store that loses by itself** gives `lossPerDay`, a share a day (the cold sphere's boil-off).
+- **A store that leaks when holed** gives `breach`: `kind` `Spills` or `Vents`, `below` (a share of hit points), `fullPerHour`, and for a spill `spill` (a
+  filth) and `kilogramsPerPuddle`; `bursts` with `burstKilograms`, `burstRadius` and `burstMost` for one that bursts into flame; `dry` for dry goods, which spill
+  as fast however full the store is. Add `Phobos.Framework.Plants.CompProperties_PhobosPlantBreaches` to the building.
+- **A store kept hot** (Framework 0.744.0) gives `heating`: `kilowatts`, `setCelsius`, `flowsCelsius` and `lossWattsPerKelvin`, with the vessel's `wallKj`.
+  Add `Phobos.Framework.Plants.CompProperties_PhobosHeatedStore` and a power comp to the building. Below `flowsCelsius` its hatch gives nothing and a hole lets
+  nothing out.
+- **A gauge** (`<kind>Gauge</kind>` in the map's looks) takes the colour of the pipe good its store holds, else its own `colour` as "(r,g,b)", else that of the
+  substance the store holds most of.
+- **Goods given out go straight to a plant that wants them**, before a stockpile: no field is needed.
+
 ## Water from Dubs' plumbing
 
 In a folder that loads only with Dubs Bad Hygiene, as `mods/PhobosChemistry/Mods/DubsBadHygiene` does: take the plant's `wells` away, and add to the building

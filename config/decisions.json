@@ -1,4 +1,12 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {"id": "tf-asphalt-heater", "question": "Keep the asphalt tank's heater at 2 kW, though a full cold tank then takes about twelve days to warm?",
+     "context": "TF5 built the heated asphalt tank with your 2 kW heater. Honest heat sums give: about 1.6 kW to hold 8,000 kg at 150 °C; about nine days to cool from 150 to 100 °C without power; about twelve days to warm a full tank from cold to 100 °C, and filling it fast from a stockpile cools it below 100 °C. Real asphalt tanks have heaters of hundreds of kilowatts.",
+     "options": [{"id": "keep", "label": "Keep 2 kW", "detail": "As built: a slow, cheap heater; fill it as the column makes asphalt"},
+                 {"id": "ten", "label": "10 kW", "detail": "A full cold tank warms to 100 °C in about two days; about 1.6 kW once hot, as now"},
+                 {"id": "rated", "label": "A setting", "detail": "2 kW by default, the player chooses up to 10 kW"}],
+     "lean": "keep", "why": "Once hot it draws the same whichever heater it has. The slow warm-up only matters after a long power cut or a fast fill, and it shows the time on the tank. It is your figure.",
+     "from": "docs/development/tank-farm.md", "asked": "2026-12-17"}
+  ]
 }

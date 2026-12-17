@@ -76,7 +76,12 @@ public static class OneGoodRule
     /// <param name="moles">What the store holds of each substance.</param>
     /// <param name="goods">The substances each good is made of, by their place in <paramref name="moles"/>.</param>
     /// <param name="dregs">What is too little to count, moles.</param>
-    public static int For(IReadOnlyList<double> moles, IReadOnlyList<IReadOnlyList<int>> goods, double dregs)
+    /// <param name="remembered">
+    /// The good the store was last filled with, or <see cref="Any"/> (Framework 0.744.0, TF5): where goods are made of the same substances (limestone as blocks and
+    /// as chunks, and marble, all chalk), what is in the store cannot say which it is, so it is the one that went in. Without it, the first of them, never another
+    /// at random, so twenty blocks put in never come out as a chunk.
+    /// </param>
+    public static int For(IReadOnlyList<double> moles, IReadOnlyList<IReadOnlyList<int>> goods, double dregs, int remembered = Any)
     {
         double all = 0;
         for (int i = 0; i < moles.Count; i++) all += Math.Max(0, moles[i]);
@@ -88,7 +93,20 @@ public static class OneGoodRule
             for (int i = 0; i < moles.Count && covers; i++) covers = moles[i] <= dregs || Contains(goods[g], i);
             if (covers && (best == None || goods[g].Count < goods[best].Count)) best = g;
         }
+        // A good made just as the best is, and the one that went in, is the good it holds.
+        if (best >= 0 && remembered >= 0 && remembered < goods.Count && remembered != best && Same(goods[remembered], goods[best])) return remembered;
         return best;
+    }
+
+    /// <summary>Whether two goods are made of the same substances.</summary>
+    static bool Same(IReadOnlyList<int> a, IReadOnlyList<int> b)
+    {
+        if (a.Count != b.Count) return false;
+        for (int i = 0; i < a.Count; i++)
+        {
+            if (!Contains(b, a[i])) return false;
+        }
+        return true;
     }
 
     /// <summary>Whether a good may go into the store now, or come out of it.</summary>

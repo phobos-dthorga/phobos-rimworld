@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A store kept hot by its own heater, as the asphalt tank is (Framework 0.744.0; docs/development/tank-farm.md, TF5). -->
+  <PhobosPlant_HeatedHeld>{STORE} held hot at {NOW}.</PhobosPlant_HeatedHeld>
+  <PhobosPlant_HeatedWarming>{STORE} at {NOW}, warming.</PhobosPlant_HeatedWarming>
+  <PhobosPlant_HeatedWarmingCold>{STORE} at {NOW}: too cold to run until {RUNS}. Warming, about {TIME} to go.</PhobosPlant_HeatedWarmingCold>
+  <PhobosPlant_HeatedNeverRuns>{STORE} at {NOW}: too cold to run until {RUNS}, and in this cold the heater cannot warm it that far.</PhobosPlant_HeatedNeverRuns>
+  <PhobosPlant_HeatedCooling>{STORE} at {NOW}, with no power to its heater. Cooling: too cold to run below {RUNS}, in about {TIME}.</PhobosPlant_HeatedCooling>
+  <PhobosPlant_HeatedNoPowerWarm>{STORE} at {NOW}, with no power to its heater.</PhobosPlant_HeatedNoPowerWarm>
+  <PhobosPlant_HeatedNoPowerCold>{STORE} at {NOW}, with no power to its heater: too cold to run until {RUNS}.</PhobosPlant_HeatedNoPowerCold>
+  <PhobosPlant_TooColdToRun>Too cold to run: {NOW}, and it runs from {RUNS}.</PhobosPlant_TooColdToRun>
+</LanguageData>

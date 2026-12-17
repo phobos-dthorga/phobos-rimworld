@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The heated asphalt tank (Chemistry 0.13.0; docs/development/tank-farm.md, TF5), with Rimefeller only, as the crude column that makes asphalt is. Filled and
+       emptied by its hatch, never piped: a hot heavy line needs heating of its own. A heater of about 2 kW keeps it hot (the owner's figure); without power it
+       cools, and below about 100 °C asphalt will not run [C, figure A], so nothing is drawn off and a hole lets nothing out until it is warm again.
+
+       Every figure is authored [A], a gameplay figure for the owner to revise. 18,900 mol of residue (stood for by triacontane, C30H62) is 7,991 kg. Its thermostat
+       holds 150 °C, where real bitumen tanks are kept [C]. Its lagging loses 12 W a kelvin, which is about 180 mm of mineral wool over a tank of this size [C]: it
+       holds 150 °C on about 1.6 kW at 20 °C outside, and still keeps above 140 °C at -20 °C. Its walls hold 1,000 kJ a kelvin (about two tonnes of steel). Full,
+       it holds about 18,800 kJ a kelvin, its residue's 2.2 kJ/(kg K) and its walls': without power it takes about nine days to cool from 150 to 100 °C at 20 °C
+       outside, and the heater about twelve days to warm a full tank from 20 to 100 °C. A simplification: asphalt goes soft over a range and has no one melting point,
+       and the blocks are taken to melt into it as they warm, with no heat of melting. -->
+  <Phobos.Framework.Plants.PhobosPlantDef>
+    <defName>PhobosPlant_AsphaltTank</defName>
+    <label>heated asphalt tank</label>
+    <description>A lagged, heated tank for asphalt, which runs only while it is hot.</description>
+    <plant>
+      <substances>
+        <li>PhobosMatter_Residue</li>
+      </substances>
+      <vessels>
+        <li>
+          <key>asphalt</key><label>asphalt</label><litres>9900</litres><wallKj>1000</wallKj><store>true</store><room>18900</room>
+          <heating><kilowatts>2</kilowatts><setCelsius>150</setCelsius><flowsCelsius>100</flowsCelsius><lossWattsPerKelvin>12</lossWattsPerKelvin></heating>
+          <!-- Holed below half its hit points, it leaks slowly while hot: thick, so at most 0.2 % of a full tank an hour with no hit points left (about 8 kg an hour
+               full at a quarter of them). Each 10 kg sets hard as a patch of spilt asphalt, which burns only once a fire reaches it. It never bursts: asphalt is
+               far from boiling at 150 °C [C]. -->
+          <breach><kind>Spills</kind><below>0.5</below><fullPerHour>0.002</fullPerHour><spill>PhobosFilth_Asphalt</spill><kilogramsPerPuddle>10</kilogramsPerPuddle></breach>
+        </li>
+      </vessels>
+      <readings>
+        <li><key>held</key><label>asphalt held</label><kind>Kilograms</kind><vessel>asphalt</vessel><least>0</least><most>8000</most></li>
+      </readings>
+    </plant>
+    <!-- The gauge window as painted_cutaway.py printed it (0.3027, 0.6416, 0.3887, 0.0332), in pixels of the 512 px picture. Asphalt's own black would not show
+         against an empty gauge, so its bar is drawn a warm dark brown (authored). -->
+    <map>
+      <looks>
+        <li><kind>Gauge</kind><vessel>asphalt</vessel><colour>(124,104,84)</colour><box><x>155</x><y>329</y><w>199</w><h>17</h></box></li>
+      </looks>
+    </map>
+    <sounds />
+    <hatches>
+      <li>
+        <vessel>asphalt</vessel><substance>PhobosMatter_Residue</substance><both>true</both><keepOut>25</keepOut>
+        <goods><li><thing>PhobosAsphalt</thing><kilograms>1</kilograms></li></goods>
+      </li>
+    </hatches>
+  </Phobos.Framework.Plants.PhobosPlantDef>
+
+  <!-- 4 by 4, its 512 px picture drawn a little wider, as the fuel tank's is. Costs, work and hit points are authored. Its power is its heater's alone. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_AsphaltTank</defName>
+    <label>heated asphalt tank</label>
+    <description>A lagged steel tank for asphalt, kept hot by an electric heater, since asphalt runs only while it is hot. Haulers bring blocks in and take them out again by the levels set in its window. Without power it cools over days, and once it is too cold to run nothing can be drawn off until it has been warmed again, which takes days for a full tank: its line says how long. Holed, it leaks slowly, and the spill sets hard. The gauge in its roof shows how full it is.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/AsphaltTank</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(4.48,4.48)</drawSize>
+      <drawOffset>(0,0,-0.04)</drawOffset>
+    </graphicData>
+    <size>(4,4)</size>
+    <statBases>
+      <MaxHitPoints>550</MaxHitPoints>
+      <WorkToBuild>13000</WorkToBuild>
+      <Mass>1700</Mass>
+    </statBases>
+    <costList><Steel>420</Steel><ComponentIndustrial>3</ComponentIndustrial></costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_CrudeDistillation</li></researchPrerequisites>
+    <uiOrder>110</uiOrder>
+    <comps>
+      <li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>0</basePowerConsumption><shortCircuitInRain>false</shortCircuitInRain></li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_AsphaltTank</plant></li>
+      <!-- Its heater: the figures are its plant's store's. -->
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosHeatedStore" />
+      <!-- Holed below half its hit points it leaks slowly while hot, and the spill sets hard (TF5). -->
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlantBreaches" />
+    </comps>
+  </ThingDef>
+
+  <!-- What a holed asphalt tank leaks (Chemistry 0.13.0, TF5): hot asphalt that sets hard as it cools. It burns once a fire reaches it but is hard to light, the rain
+       never washes it, and it is slow to scrape up. The game's own puddle picture, tinted near black (authored). -->
+  <ThingDef ParentName="BaseFilth">
+    <defName>PhobosFilth_Asphalt</defName>
+    <label>spilt asphalt</label>
+    <description>Hot asphalt run out of a holed tank and set hard as it cooled. It is slow to scrape up, and it burns once a fire reaches it.</description>
+    <useHitPoints>true</useHitPoints>
+    <graphicData>
+      <texPath>Things/Filth/LiquidFuel</texPath>
+      <color>(34,30,28,230)</color>
+    </graphicData>
+    <statBases>
+      <Beauty>-10</Beauty>
+      <Cleanliness>-10</Cleanliness>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <filth>
+      <cleaningWorkToReduceThickness>400</cleaningWorkToReduceThickness>
+      <canFilthAttach>true</canFilthAttach>
+      <maxThickness>2</maxThickness>
+    </filth>
+  </ThingDef>
+</Defs>

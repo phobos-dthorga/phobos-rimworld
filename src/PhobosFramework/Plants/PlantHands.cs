@@ -106,11 +106,11 @@ public static class PlantHands
         return null;
     }
 
-    /// <summary>How many a hatch both ways should give out now, of the good its store holds; 0 for none.</summary>
+    /// <summary>How many a hatch both ways should give out now, of the good its store holds; 0 for none, and for one whose goods do not run now (cold asphalt).</summary>
     public static int ToGive(CompPhobosPlant comp, PlantHatch hatch, bool forced)
     {
         int heldFor = comp.HeldFor(hatch);
-        if (heldFor < 0 || !comp.parent.Spawned) return 0;
+        if (heldFor < 0 || !comp.parent.Spawned || comp.NotFlowing(hatch.vessel) != null) return 0;
         PlantGood good = hatch.goods[heldFor];
         (double held, double room) = StockOf(comp, hatch, good);
         HatchLevels levels = comp.LevelsOf(hatch);
@@ -131,12 +131,10 @@ public static class PlantHands
                 if (BringBoth(pawn, comp, hatch, forced, ref lacking) is { } both) return both;
                 continue;
             }
-            (double held, double room) = Stock(comp, hatch);
-            double coming = Coming(comp, hatch, pawn).kilograms;
             foreach (PlantGood good in hatch.goods)
             {
-                if (!comp.Uses(hatch, good) || !PlantGoodsRule.WorthBringing(held + coming, room - coming, good.Kilograms, hatch.askBelow, forced)) continue;
-                int fits = PlantGoodsRule.Whole(room - coming, good.Kilograms);
+                int fits = Wants(pawn, comp, hatch, good, forced);
+                if (fits <= 0) continue;
                 Thing? found = GenClosest.ClosestThingReachable(pawn.Position, pawn.Map, ThingRequest.ForDef(good.thing), PathEndMode.ClosestTouch, TraverseParms.For(pawn), 9999f,
                     x => !x.IsForbidden(pawn) && pawn.CanReserve(x));
                 if (found == null)
@@ -150,6 +148,37 @@ public static class PlantHands
             }
         }
         if (lacking != null) JobFailReason.Is("PhobosUpgrade_NoMaterial".Translate(lacking.Named("MATERIAL")));
+        return null;
+    }
+
+    /// <summary>How many of a good an inlet (a hatch that only takes) wants brought now, beside what others are already bringing; 0 for none.</summary>
+    static int Wants(Pawn pawn, CompPhobosPlant comp, PlantHatch hatch, PlantGood good, bool forced)
+    {
+        if (!comp.Uses(hatch, good)) return 0;
+        (double held, double room) = Stock(comp, hatch);
+        double coming = Coming(comp, hatch, pawn).kilograms;
+        return PlantGoodsRule.WorthBringing(held + coming, room - coming, good.Kilograms, hatch.askBelow, forced) ? PlantGoodsRule.Whole(room - coming, good.Kilograms) : 0;
+    }
+
+    /// <summary>
+    /// The job that carries goods just taken out of a store straight to another plant of the colony whose inlet wants them, or null (Framework 0.744.0,
+    /// docs/development/tank-farm.md, TF5): limestone from the bulk silo to the lime kiln, without a stop at a stockpile.
+    /// </summary>
+    static Job? FeedJob(Pawn pawn, Thing goods, CompPhobosPlant from)
+    {
+        foreach (CompPhobosPlant comp in On(pawn.Map, pawn.Faction))
+        {
+            if (comp == from || !comp.parent.Spawned || comp.parent.IsForbidden(pawn) || comp.parent.IsBurning()) continue;
+            foreach (PlantHatch hatch in comp.Hatches)
+            {
+                if (hatch.gives || hatch.both || !comp.Keeps(hatch) || hatch.goods.Find(good => good.thing == goods.def) is not { } good) continue;
+                int fits = Wants(pawn, comp, hatch, good, forced: false);
+                if (fits <= 0 || !pawn.CanReach(comp.parent, PathEndMode.Touch, Danger.Some)) continue;
+                Job job = JobMaker.MakeJob(PlantJobDefOf.PhobosFramework_FeedPlant, goods, comp.parent);
+                job.count = Mathf.Min(fits, goods.stackCount, pawn.carryTracker.MaxStackSpaceEver(goods.def));
+                if (job.count > 0) return job;
+            }
+        }
         return null;
     }
 
@@ -187,6 +216,7 @@ public static class PlantHands
                 if (moved <= 0) break;
                 Thing used = carried.SplitOff(moved);
                 if (!used.Destroyed) used.Destroy();
+                comp.Filled(hatch, kind);
                 if (kind.mixture.Count == 0) run.Put(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(hatch.substance), moved * kind.Kilograms);
                 else foreach (PlantGoodPart part in kind.mixture) run.Put(run.Spec.Vessel(hatch.vessel), run.SubstanceOf(part.substance), moved * kind.Kilograms * part.share);
                 PlantSounds.Play(hatch.sound ?? kind.thing!.soundDrop, comp.parent);
@@ -235,7 +265,8 @@ public static class PlantHands
         Thing made = ThingMaker.MakeThing(good.thing);
         made.stackCount = count;
         if (!GenPlace.TryPlaceThing(made, pawn.Position, pawn.Map, ThingPlaceMode.Near, out Thing placed) || placed == null) return;
-        if (HaulAIUtility.HaulToStorageJob(pawn, placed, forced: false) is { } haul) pawn.jobs.jobQueue.EnqueueFirst(haul);
+        // Straight to a plant that wants it, as limestone from the silo to the kiln; else to a stockpile.
+        if ((FeedJob(pawn, placed, comp) ?? HaulAIUtility.HaulToStorageJob(pawn, placed, forced: false)) is { } haul) pawn.jobs.jobQueue.EnqueueFirst(haul);
     }
 
     // ---- The fire ----

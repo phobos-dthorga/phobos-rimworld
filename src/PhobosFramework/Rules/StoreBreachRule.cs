@@ -25,6 +25,11 @@ public class BreachSpec
     /// <summary>For a store that spills: the filth its spill leaves, by defName, and how many kilograms make one puddle.</summary>
     public string spill = "";
     public double kilogramsPerPuddle = 10;
+    /// <summary>
+    /// For a store that spills: what it holds is dry and runs out as grain does (Framework 0.744.0, TF5: the bulk silo), as fast however full it is, since a
+    /// heap's weight bears on the walls and not on the hole (Beverloo's law [C]). Otherwise a liquid's leak slows as the store empties.
+    /// </summary>
+    public bool dry;
     /// <summary>For a store that spills: whether it bursts into flame when destroyed with something in it, and how far, for this much held.</summary>
     public bool bursts;
     public double burstKilograms = 1000, burstRadius = 4, burstMost = 9;
@@ -50,14 +55,16 @@ public static class StoreBreachRule
     /// <summary>
     /// Kilograms an hour out of a store holding <paramref name="heldKilograms"/>, <paramref name="full"/> of its room. A hole lets out what stands above it as
     /// fast as the square root of its height (Torricelli's law [C]), so a full store holed alike loses most and a nearly empty one hardly any: the rate is
-    /// <paramref name="fullPerHour"/> of a full store, times how holed it is, times the square root of how full. A simplification: a hole is taken to be low
-    /// on the wall, and the store's shape is not counted.
+    /// <paramref name="fullPerHour"/> of a full store, times how holed it is, times the square root of how full. A <paramref name="dry"/> store runs out as grain
+    /// does, as fast whatever is above the hole (Beverloo's law [C]), so its rate is not slowed by how full it is, only stopped once it is empty. A
+    /// simplification: a hole is taken to be low on the wall, and the store's shape is not counted.
     /// </summary>
-    public static double KilogramsPerHour(double heldKilograms, double full, double holed, double fullPerHour)
+    public static double KilogramsPerHour(double heldKilograms, double full, double holed, double fullPerHour, bool dry = false)
     {
         if (heldKilograms <= 0 || full <= 0 || holed <= 0 || fullPerHour <= 0) return 0;
         // The full store's weight is what it holds over how full it is.
-        return holed * fullPerHour * heldKilograms / Math.Sqrt(Math.Min(1, full));
+        double whole = heldKilograms / Math.Min(1, full);
+        return holed * fullPerHour * whole * (dry ? 1 : Math.Sqrt(Math.Min(1, full)));
     }
 
     /// <summary>The whole puddles a spill of <paramref name="kilograms"/> makes, with what is over carried to the next.</summary>
@@ -94,6 +101,7 @@ public static class StoreBreachRule
         if (spec.fullPerHour <= 0 || spec.fullPerHour > 1) return "loses a share an hour when holed that is not one";
         if (spec.kind == BreachKind.Spills && (spec.spill == "" || spec.kilogramsPerPuddle <= 0)) return "spills, but names no filth or no kilograms a puddle";
         if (spec.kind == BreachKind.Vents && spec.bursts) return "vents, and so never bursts into flame";
+        if (spec.dry && (spec.kind != BreachKind.Spills || spec.bursts)) return "is dry, and so only spills: it neither vents nor bursts into flame";
         if (spec.bursts && (spec.burstKilograms <= 0 || spec.burstRadius <= 0 || spec.burstMost < spec.burstRadius)) return "bursts with no figures to say how far";
         if (spec.kind == BreachKind.Vents && (spec.fireKilograms <= 0 || spec.fireRadius <= 0 || spec.fireMost < spec.fireRadius || spec.fireGrowthPerTonne <= 0)) return "vents with no figures to say how fires grow";
         return null;

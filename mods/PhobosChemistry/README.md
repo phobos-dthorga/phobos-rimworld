@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.12.0, built 17 December 2026 for House D'thorga.
+Version 0.13.0, built 17 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -40,6 +40,12 @@ Version 0.12.0, built 17 December 2026 for House D'thorga.
   spills fuel puddles that can catch, a cold sphere vents oxygen that makes fires near it fiercer. Its inspect text says how fast,
   and the **Tank leaking** alert names it. **A fuel tank destroyed with fuel in it bursts into flame**, about 9 cells round when
   full: keep the tank farm in the home area, away from the colony, and spaced apart.
+- **The heated asphalt tank needs power all the time** (with Rimefeller only): about 2 kW while it warms, about 1.6 kW to hold it
+  hot. **Without power it cools over days, and below 100 °C nothing can be drawn off** until it is warm again, which takes days for
+  a full tank. Its inspect text says how long. Holed, it leaks slowly while hot and the spill sets hard.
+- **The bulk silo holds one dry good at a time**: quicklime, urea, or limestone or marble as blocks or chunks. What goes in as blocks
+  comes out as blocks. **It pulls stone and lime off the floor as soon as it is built**, leaving 25 about the colony, as the tanks do.
+  What the colony runs short of is carried straight to a lime kiln that wants it.
 - **The crude column needs Rimefeller**, and is not there without it. It takes crude from Rimefeller's oil pipeline and gives chemfuel
   back to it; **Rimefeller's own refinery is untouched**, and both can work on one pipeline.
 - **The column's gas is flared when no gas pipe takes it**, and the column goes on working.
@@ -68,6 +74,8 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Cryogenic air plant** | Air to liquid oxygen, about 31 kg a day; its nitrogen to its pipe | 3 by 3 | 280 steel, 8 components | Rocket propellants |
 | **Fuel tank** | Keeps about 8,000 kg of rocket kerosene, or about 7,000 kg of chemfuel; haulers fill it and take it out by its levels | 4 by 4 | 400 steel, 2 components | Rocket propellants |
 | **Cold sphere** | Keeps about 8,000 kg of liquid oxygen, losing 0.2 % a day | 4 by 4 | 450 steel, 4 components | Rocket propellants |
+| **Bulk silo** | Keeps about 8,000 kg of limestone or marble, as blocks or chunks, or about 4,500 kg of quicklime or 4,800 kg of urea | 3 by 3 | 250 steel | Lime burning |
+| **Heated asphalt tank** (with Rimefeller) | Keeps about 8,000 kg of asphalt hot, on about 2 kW | 4 by 4 | 420 steel, 3 components | Crude distillation |
 | **Crude column** (with Rimefeller) | Rimefeller's crude to chemfuel, rocket kerosene, asphalt and bottled gas | 6 by 4 | 450 steel, 10 components | Crude distillation |
 
 | Upgrade | For | What it is worth | Research |

@@ -117,7 +117,8 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
 - **One liquid to a run.** A piece that would join two cannot be placed, and says which two; a tank cannot be placed on a pipe of
   something it cannot keep. A run's tank holds that liquid until it is empty, as with its hatch.
 - **A drum sends only its own liquid**: any other cut in the still's kerosene drum stays there.
-- **Liquid pipe and gas pipe never join**, so they may cross on one cell. Asphalt and bottled gas are not piped this way.
+- **Liquid pipe and gas pipe never join**, so they may cross on one cell. Asphalt and bottled gas are not piped this way: haulers
+  carry asphalt to the heated asphalt tank.
 
 ### Leaks, fire and bursting
 
@@ -136,6 +137,38 @@ Tanks always leak and burn when they are badly hit, as a chemfuel stockpile burn
 All of these figures are gameplay figures, worked out from what the tank holds. A leak follows how high the liquid stands over the
 hole, as water runs faster from a full barrel than a nearly empty one; a real tank's leak also depends on where it is holed, which is
 not counted.
+
+### The bulk silo
+
+**Research lime burning.** A tall silo, 3 by 3, of 250 steel, that keeps one dry good at a time and takes no power. It keeps the
+same three levels as the tanks.
+
+- **It takes quicklime, urea, and limestone or marble as blocks or chunks**: about 8,000 kg of stone, about 4,500 kg of quicklime or
+  4,800 kg of urea, which take more room for their weight.
+- **What goes in as blocks comes out as blocks**, and chunks as chunks: it is for the first good that comes until it is empty.
+- **Nothing in it goes off.**
+- **It feeds the lime kiln**: when the colony has fewer of its good about than **Leave out**, haulers take more out, and carry them
+  straight to a lime kiln that wants them.
+- **Holed below half its hit points, it spills its goods as dust** round its foot, as fast however full it is, about 20 kg an hour at a
+  quarter of its hit points. The dust never catches, and the rain washes it away.
+
+### The heated asphalt tank (with Rimefeller)
+
+**Research crude distillation.** A lagged tank, 4 by 4, of 420 steel and 3 components, for the crude column's asphalt. It is filled
+and emptied by haulers, by its levels, and never piped.
+
+- **It holds about 8,000 kg of asphalt, kept at 150 °C by a heater** of about 2 kW. Once hot it draws about 1.6 kW to stay hot, a
+  little more in winter.
+- **Asphalt runs only while it is hot.** Below 100 °C nothing can be drawn off, by its levels or by hand, until it is warm again.
+- **Without power it cools over days**: about nine days from 150 to 100 °C when full, sooner when less full or in the cold. Its inspect
+  text says how long until it sets.
+- **Warming takes days too**: about twelve days to bring a full tank from cold to 100 °C. Blocks brought in cold take their share of
+  its heat, so filling it fast cools it. Fill it as the column makes asphalt, rather than all at once from a stockpile.
+- **Holed below half its hit points, it leaks slowly while it is hot**, about 8 kg an hour full at a quarter of its hit points. The
+  spill sets hard, is slow to scrape up, and burns only once a fire reaches it. A cold tank does not leak.
+
+All of these figures are gameplay figures. The heat follows the tank's lagging and what is in it, as a real tank's does; a real
+asphalt tank's heater is many times bigger, so it warms in hours rather than days.
 
 ### The crude column (with Rimefeller)
 

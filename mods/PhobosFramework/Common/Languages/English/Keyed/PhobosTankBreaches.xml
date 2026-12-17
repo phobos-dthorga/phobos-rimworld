@@ -3,8 +3,12 @@
   <!-- A holed tank's leak, fire and burst (Framework 0.742.0; docs/development/tank-farm.md, TF4). -->
   <PhobosPlant_Leaking>Leaking about {KG} kg of {GOOD} an hour until it is repaired. The spill can catch fire.</PhobosPlant_Leaking>
   <PhobosPlant_Venting>Venting about {KG} kg of {GOOD} an hour until it is repaired. Fires near it burn fiercer.</PhobosPlant_Venting>
+  <!-- Framework 0.744.0 (TF5): a dry silo's spill, a hot tank's spill that sets, and any other. -->
+  <PhobosPlant_LeakingDust>Spilling about {KG} kg of {GOOD} an hour as dust until it is repaired.</PhobosPlant_LeakingDust>
+  <PhobosPlant_LeakingSets>Leaking about {KG} kg of hot {GOOD} an hour until it is repaired. The spill sets hard as it cools.</PhobosPlant_LeakingSets>
+  <PhobosPlant_LeakingPlain>Leaking about {KG} kg of {GOOD} an hour until it is repaired.</PhobosPlant_LeakingPlain>
   <PhobosPlant_AlertLeaking>Tank leaking</PhobosPlant_AlertLeaking>
-  <PhobosPlant_AlertLeakingDesc>These tanks are holed and losing what they hold until they are repaired. A fuel tank's spill can catch fire, and a fuel tank destroyed with fuel in it bursts into flame. A cold sphere's oxygen makes fires near it burn fiercer.</PhobosPlant_AlertLeakingDesc>
+  <PhobosPlant_AlertLeakingDesc>These tanks and silos are holed and losing what they hold until they are repaired. A fuel tank's spill can catch fire, and a fuel tank destroyed with fuel in it bursts into flame. A cold sphere's oxygen makes fires near it burn fiercer. Hot asphalt sets hard where it runs, and a silo's goods lie about as dust.</PhobosPlant_AlertLeakingDesc>
   <PhobosPlant_TankBurst>The {BUILDING} burst into flame with the {GOOD} it held.</PhobosPlant_TankBurst>
   <PhobosPlant_SphereSplit>The {BUILDING} split, and its {GOOD} boiled away at once. Fires near it burn fiercer.</PhobosPlant_SphereSplit>
 </LanguageData>

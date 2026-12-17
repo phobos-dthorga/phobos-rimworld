@@ -1594,6 +1594,18 @@
       "burst": [{"key": "framework.tank-burst", "detail": "PhobosChemistry_FuelTank"}],
       "split": [{"key": "framework.tank-split", "detail": "PhobosChemistry_ColdSphere"}]
     }},
+    "2646": {"parts": {
+      "held hot": [{"key": "framework.heated-store", "variant": "runs", "detail": "PhobosChemistry_AsphaltTank"}],
+      "gone cold": [{"key": "framework.heated-store", "variant": "cold", "detail": "PhobosChemistry_AsphaltTank"}]
+    }},
+    "2647": {"parts": {
+      "filled": [{"key": "framework.plant-fed", "variant": "PhobosChemistry_BulkSilo"}],
+      "gives out": [{"key": "framework.plant-emptied", "variant": "PhobosChemistry_BulkSilo"}]
+    }},
+    "2648": {"parts": {
+      "asphalt leaks": [{"key": "framework.tank-leak", "variant": "spills", "detail": "PhobosChemistry_AsphaltTank"}],
+      "dust spills": [{"key": "framework.tank-leak", "variant": "spills", "detail": "PhobosChemistry_BulkSilo"}]
+    }},
     "2644": {"parts": {
       "kerosene piped": [{"key": "framework.liquid-shared", "variant": "PhobosLiquid_RocketKerosene"}],
       "oxygen piped": [{"key": "framework.liquid-shared", "variant": "PhobosLiquid_LiquidOxygen"}],

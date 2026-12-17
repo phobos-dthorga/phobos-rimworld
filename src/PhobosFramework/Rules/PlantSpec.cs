@@ -110,6 +110,8 @@ public class VesselSpec
     public double lossPerDay;
     /// <summary>For a store, what it does once holed (Framework 0.742.0, <see cref="StoreBreachRule"/>): leaks, or vents; none, and it loses nothing to blows.</summary>
     public BreachSpec? breach;
+    /// <summary>For a store, a heater of its own that keeps it hot (Framework 0.744.0, <see cref="HeatedStoreRule"/>): an asphalt tank. None, and it keeps the weather's heat.</summary>
+    public HeatingSpec? heating;
     /// <summary>For a gas store, the bar it reads when full.</summary>
     public double fullBar = 1;
     public double catalystKg;

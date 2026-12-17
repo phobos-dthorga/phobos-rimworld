@@ -4,8 +4,9 @@
 D'thorga Chemistry at 512 px, cut by `scripts/art/painted_cutaway.py` with each gauge window clear. **TF2 is built** (Framework
 0.741.0, Chemistry 0.10.0): the fuel tank and the cold sphere, with the hatch both ways ([below](#tf2-as-built)). **TF4 is built**
 (Framework 0.742.0, Chemistry 0.11.0): leaks, fire and bursting for those two ([below](#tf4-as-built)). **TF3 is built** (Framework 0.743.0, Chemistry 0.12.0):
-the liquid pipe, from the kerosene still, the crude column and the air plant into the tanks ([below](#tf3-as-built)). TF5 and TF6
-wait.
+the liquid pipe, from the kerosene still, the crude column and the air plant into the tanks ([below](#tf3-as-built)). **TF5 is built**
+(Framework 0.744.0, Chemistry 0.13.0): the heated asphalt tank and the dry bulk silo, the silo feeding the lime kiln
+([below](#tf5-as-built)). TF6 waits. One card waits on the asphalt tank's heater (`tf-asphalt-heater`).
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)).
 
 Each gauge window, as the cut printed it (left, top, width, height, in shares of the picture from its top left), for the view in XML:
@@ -127,7 +128,7 @@ asphalt tank's heater is the only steady sum; leaks are worked out only while a 
 | TF2 | **The fuel tank and the cold sphere**, with the hatch both ways. **Built** 17 Dec 2026 | TF1 |
 | TF3 | **The liquid pipe**, and pipes into the tanks from the kerosene still, the column and the air plant. **Built** 17 Dec 2026 | TF2 |
 | TF4 | **Leaks, fire and bursting** for the fuel tank and the cold sphere. **Built** 17 Dec 2026 | TF2 |
-| TF5 | **The heated asphalt tank and the bulk silo**, the silo feeding the lime kiln by hauler | TF1 |
+| TF5 | **The heated asphalt tank and the bulk silo**, the silo feeding the lime kiln by hauler. **Built** 17 Dec 2026 | TF1 |
 | TF6 | **Rimefeller's chemfuel network** joined to the fuel tank | TF2 |
 
 ## TF2 as built
@@ -222,6 +223,53 @@ model. Every figure below is the agent's [A], for the owner to revise.
 - **Not done**: a tank in a fire is not heated by it beyond the hit points fire takes from any building (Flammability 0.2); the asphalt
   tank and the silo come with TF5; a tank taken down loses what it holds without a spill, as before.
 - **Test rows** 2642 and 2643 in `docs/development/in-game-test-pass.md`.
+
+## TF5 as built
+
+The owner's words of 17 Dec 2026 [O]: the asphalt tank 4 by 4, about 8,000 kg by hatch and never piped, held hot by a heater of
+about 2 kW, cooling without power and drawing nothing off below about 100 °C until warmed; a slow leak whose spill sets hard and
+burns only in a fire already going; the crude column's research, with Rimefeller only. The silo 3 by 3, about 8,000 kg of quicklime,
+urea, limestone and marble as blocks or chunks, dry, no loss, feeding the lime kiln by hauler and spilling dust when holed; the lime
+kiln's research. Every figure below is the agent's [A] unless marked.
+
+- **The heat** [code, `Rules/HeatedStoreRule.cs`, tested in `AsphaltAndSiloTests`]: a store vessel may carry `heating` (kilowatts,
+  the thermostat's `setCelsius`, the `flowsCelsius` it runs from, and the lagging's `lossWattsPerKelvin`). A store in the plant
+  model keeps the weather's heat, so this one's heat lives beside it, in `CompPhobosHeatedStore`, and follows Newton's law of
+  cooling [C], worked out exactly over each look. What it holds is what is in it (its substances' own heat capacity) and its walls'
+  `wallKj`. What comes in is taken to come at the air's heat and is mixed in. The heater's draw goes through the building's power
+  comp, beside the works' own (`SideKilowatts`).
+- **The asphalt tank** (`PhobosChemistry_AsphaltTank`, in Chemistry's Rimefeller folder): 18,900 mol of residue, 7,991 kg; 2 kW
+  [O], held at 150 °C, runs from 100 °C [O]; 12 W a kelvin, which holds it on about 1.6 kW at 20 °C outside and above 146 °C at
+  -20 °C; walls of 1,000 kJ a kelvin. Full, it cools from 150 to 100 °C in about nine days, and the heater warms it from cold to
+  100 °C in about twelve. 420 steel, 3 components, 550 hit points, 13,000 work, construction 6. Its gauge is drawn a warm dark
+  brown, as asphalt's own black would not show.
+- **Too cold to run** [code]: below `flowsCelsius` its hatch gives nothing, an order by hand is refused with the reason, and a hole
+  lets nothing out (`IPlantStoreFlow`, asked by the hatches and the breaches). Its inspect text gives its heat, and how long until
+  it runs again or sets.
+- **Its leak**: `Spills`, 0.2 % of a full tank an hour at no hit points (about 8 kg an hour full at a quarter of them), as
+  `PhobosFilth_Asphalt`: the game's puddle picture tinted near black, flammability 0.5, slow to clean (400 work against fuel's 70),
+  never washed by rain. It never bursts. **A simplification**: asphalt goes soft over a range, and the blocks are taken to melt
+  into it with no heat of melting.
+- **The silo** (`PhobosChemistry_BulkSilo`): 80,000 mol, which is 8,007 kg of limestone, 4,486 kg of quicklime or 4,805 kg of
+  urea; room in moles happens to land near what their bulk weights fill alike [C]. 250 steel, 450 hit points, 8,000 work,
+  construction 5, no power. Its gauge takes the colour of what it holds (a gauge's colour now falls back to the substance's).
+- **One good, remembered** [code]: blocks, chunks and marble are all chalk, so a store remembers the good it was filled with
+  (`OneGoodRule.For`'s `remembered`, saved as `PhobosPlant_filledWith`). Without that, the store would have given back the first
+  of them, and twenty blocks could have come out as a chunk: free stonecutting.
+- **Feeding the kiln** [code]: what a hatch both ways takes out (when the colony has fewer than **Leave out**) is carried by the
+  same hauler straight to another plant whose inlet wants it, before a stockpile (`PlantHands.FeedJob`). The kiln's own haulers
+  still fetch whatever lies about.
+- **Its spill**: `Spills` with `dry`, 0.5 % of a full silo an hour at no hit points, as fast however full it is, since a heap's
+  weight bears on the walls and not on the hole (Beverloo's law [C]): about 20 kg an hour at a quarter of its hit points, as
+  `PhobosFilth_BulkDust`, which never catches and the rain washes.
+- **Risk** [A]: low to moderate by the shared rule's grade: slow losses, said in the inspect text and the **Tank leaking** alert,
+  and a cold tank loses its use, not its goods. On, with no setting, by the owner's exception for leaks.
+- **The four questions**: it **lets** a colony keep asphalt and dry goods in bulk, off the floor, and feed the kiln from a store;
+  it **stops** asphalt being drawn off from a tank left without power; it **changes** how power is planned (a steady 1.6 kW) and
+  how fast a tank is filled; it is **noticed by** the power grid, haulers, the lime kiln, raiders' fire and the alert.
+- **Not done**: a destroyed asphalt tank or silo loses what it holds, with no pool or heap; quicklime dust is not yet a hazard to
+  skin (a later tie-in with D'thorga Medical); the heat a tank loses does not warm the room it stands in.
+- **Test rows** 2646, 2647 and 2648 in `docs/development/in-game-test-pass.md`.
 
 ## A next game
 

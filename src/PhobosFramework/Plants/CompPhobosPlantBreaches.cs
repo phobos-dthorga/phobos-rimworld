@@ -111,7 +111,8 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
         double share = HitPointShare;
         for (int v = 0; v < vessels.Count; v++)
         {
-            rates[v] = vessels[v].breach == null ? 0 : plant.LeakRate(v, share);
+            // What has gone too cold to run (asphalt) stays in, holed or not.
+            rates[v] = vessels[v].breach == null || comp!.NotFlowing(vessels[v].key) != null ? 0 : plant.LeakRate(v, share);
             if (rates[v] <= 0 || hours <= 0) continue;
             BreachSpec breach = vessels[v].breach!;
             double lost = plant.Drain(v, rates[v] * hours);
@@ -241,9 +242,20 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
         {
             if (rates[v] <= 0 || plant.Spec.vessels[v].breach is not { } breach) continue;
             string rate = rates[v].ToString(rates[v] < 10 ? "0.0" : "N0");
-            yield return (breach.kind == BreachKind.Spills ? "PhobosPlant_Leaking" : "PhobosPlant_Venting")
-                .Translate(rate.Named("KG"), Holding(plant, v).Named("GOOD")).Resolve();
+            yield return LineKey(breach, plant.Spec.vessels[v]).Translate(rate.Named("KG"), Holding(plant, v).Named("GOOD")).Resolve();
         }
+    }
+
+    /// <summary>
+    /// What a leak's line says it does (Framework 0.744.0): a vent feeds fires; a spill of something that catches can catch fire; a dry store spills dust; a hot
+    /// store's spill sets hard as it cools; any other just runs out.
+    /// </summary>
+    static string LineKey(BreachSpec breach, VesselSpec vessel)
+    {
+        if (breach.kind == BreachKind.Vents) return "PhobosPlant_Venting";
+        if (breach.dry) return "PhobosPlant_LeakingDust";
+        if (vessel.heating != null) return "PhobosPlant_LeakingSets";
+        return DefDatabase<ThingDef>.GetNamedSilentFail(breach.spill)?.thingClass is { } kind && typeof(LiquidFuel).IsAssignableFrom(kind) ? "PhobosPlant_Leaking" : "PhobosPlant_LeakingPlain";
     }
 
     public override void PostExposeData()

@@ -4,6 +4,27 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-17 - Draft
+
+No setting is new or changed: leaking is always on, as for the other tanks. Needs D'thorga Framework 0.744.0, which keeps a store
+hot by a heater of its own. The heater's 2 kW is the owner's figure. The two buildings' sizes, costs, heat and leak figures and the
+spills' tints are agent-authored.
+
+### Added
+
+- **A heated asphalt tank holds about 8,000 kg of asphalt off the floor**, with Rimefeller only. Haulers bring blocks in and take
+  them out again by the levels set in its window. A heater of about 2 kW keeps it at 150 °C. Without power it cools over days, and
+  below 100 °C nothing can be drawn off until it is warm again. Its line says how long that will take. Research: crude distillation.
+- **A dry bulk silo holds about 8,000 kg of limestone or marble, as blocks or chunks, or less of quicklime or urea**, one good at
+  a time, and nothing in it goes off. What goes in as blocks comes out as blocks. What the colony runs short of is carried straight
+  to a lime kiln that wants it. Research: lime burning.
+- **Holed, the asphalt tank leaks slowly while it is hot**, and the spill sets hard. The spill is slow to scrape up and burns only
+  once a fire reaches it. A holed silo spills its goods as dust, which never catches.
+
+### Save compatibility
+
+- Safe both ways: removing the mod takes the buildings and what they hold with it.
+
 ## [0.12.0] - 2026-12-17 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.743.0, whose pipes carry liquids. The pipe's costs and the liquids' colours

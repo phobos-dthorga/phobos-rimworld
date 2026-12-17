@@ -491,7 +491,22 @@ public sealed class PlantRun
         if (holed <= 0) return 0;
         ProcessVessel store = Plant.Vessels[vessel];
         double full = double.IsInfinity(store.Room) || store.Room <= 0 ? 0 : store.AllMoles() / store.Room;
-        return StoreBreachRule.KilogramsPerHour(Held(vessel), full, holed, breach.fullPerHour);
+        return StoreBreachRule.KilogramsPerHour(Held(vessel), full, holed, breach.fullPerHour, breach.dry);
+    }
+
+    /// <summary>
+    /// The heat a store and all in it hold, joules a kelvin, at this heat (Framework 0.744.0, <see cref="HeatedStoreRule"/>): its walls' and each substance's, by
+    /// its own heat capacity there.
+    /// </summary>
+    public double HeatHeld(int vessel, double kelvin)
+    {
+        ProcessVessel store = Plant.Vessels[vessel];
+        double joules = Spec.vessels[vessel].wallKj * 1000;
+        for (int i = 0; i < store.Moles.Length; i++)
+        {
+            if (store.Moles[i] > 0) joules += store.Moles[i] * Plant.Substances[i].Cp(kelvin);
+        }
+        return joules;
     }
 
     /// <summary>The kilograms of everything a vessel holds.</summary>

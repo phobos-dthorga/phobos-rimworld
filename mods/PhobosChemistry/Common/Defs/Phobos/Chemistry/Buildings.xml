@@ -341,4 +341,55 @@
       <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlantBreaches" />
     </comps>
   </ThingDef>
+
+  <!-- The dry bulk silo (Chemistry 0.13.0; docs/development/tank-farm.md, TF5): 3 by 3, its 512 px picture drawn a little wider, as the gas holder's is. Costs,
+       work and hit points are authored. It takes no power: its hatch is worked by hand. -->
+  <ThingDef ParentName="PhobosChemistry_MachineBase">
+    <defName>PhobosChemistry_BulkSilo</defName>
+    <label>bulk silo</label>
+    <description>A tall steel silo for one dry good at a time: quicklime, urea, or limestone or marble as blocks or chunks. It takes the first that comes, and is then for that good until it is empty, so what goes in as blocks comes out as blocks. Haulers bring it in and take it out again by the levels set in its window, and what the colony runs short of is carried straight to a lime kiln that wants it. Nothing keeps going off in it. Holed, it spills what it holds as dust. The gauge on its side shows how full it is.</description>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Things/BulkSilo</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.36,3.36)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <statBases>
+      <MaxHitPoints>450</MaxHitPoints>
+      <WorkToBuild>8000</WorkToBuild>
+      <Mass>900</Mass>
+    </statBases>
+    <costList><Steel>250</Steel></costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <researchPrerequisites><li>PhobosResearch_LimeBurning</li></researchPrerequisites>
+    <uiOrder>120</uiOrder>
+    <comps>
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlant"><plant>PhobosPlant_BulkSilo</plant></li>
+      <!-- Holed below half its hit points it spills its goods as dust round its foot (TF5; the figures are its plant's). -->
+      <li Class="Phobos.Framework.Plants.CompProperties_PhobosPlantBreaches" />
+    </comps>
+  </ThingDef>
+
+  <!-- What a holed bulk silo spills (Chemistry 0.13.0, TF5): grit, lime or urea gone to dust. It never catches, the rain washes it, and it is swept up quickly. The
+       game's own grainy filth picture, tinted pale (authored). Quicklime on bare skin burns [C]: a tie-in with D'thorga Medical later, not here. -->
+  <ThingDef ParentName="BaseFilth">
+    <defName>PhobosFilth_BulkDust</defName>
+    <label>spilt dust</label>
+    <description>Dry goods run out of a holed silo: stone grit, lime or urea, lying as dust on the ground.</description>
+    <graphicData>
+      <texPath>Things/Filth/Grainy</texPath>
+      <color>(226,222,210,140)</color>
+    </graphicData>
+    <statBases>
+      <Beauty>-5</Beauty>
+      <Cleanliness>-5</Cleanliness>
+    </statBases>
+    <filth>
+      <disappearsInDays>20~25</disappearsInDays>
+      <rainWashes>true</rainWashes>
+      <cleaningWorkToReduceThickness>30</cleaningWorkToReduceThickness>
+      <canFilthAttach>true</canFilthAttach>
+      <cleaningSound>Interact_CleanFilth_Dirt</cleaningSound>
+    </filth>
+  </ThingDef>
 </Defs>
