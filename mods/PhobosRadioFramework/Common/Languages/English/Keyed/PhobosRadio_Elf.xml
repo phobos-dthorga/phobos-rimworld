@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <!-- The ELF line (Radio 0.508.0; docs/development/submarine-signals.md, VL14 to VL16). -->
-  <PhobosElf_Line>Aerial: {COUNT} tiles of power line out from this home. Its rock gives {SHARE} of the best, so the bell is heard to about {METRES} m down.</PhobosElf_Line>
+  <PhobosElf_Line>Aerial: {COUNT} tiles of line out from this home. Its rock gives {SHARE} of the best, so the bell is heard to about {METRES} m down.</PhobosElf_Line>
   <PhobosElf_Rock>Rock at the line's far end: {ROCKS}.</PhobosElf_Rock>
   <PhobosElf_FuelDays>Fuel for {DAYS} days of sending.</PhobosElf_FuelDays>
   <PhobosElf_NothingWaiting>Nothing waits on the line: it rings its steady bell.</PhobosElf_NothingWaiting>
   <PhobosElf_Waiting>Sending next: {NEXT}. {COUNT} waiting, all gone out in about {TIME}.</PhobosElf_Waiting>
   <PhobosElf_OffFuel>It has no fuel.</PhobosElf_OffFuel>
-  <PhobosElf_OffLine>It needs a standing power line of at least {COUNT} tiles running out from this home.</PhobosElf_OffLine>
+  <PhobosElf_OffLine>It needs a standing line of at least {COUNT} tiles running out from this home: a power line, or an ELF aerial wire laid with the world map's line tools.</PhobosElf_OffLine>
 
   <PhobosElf_BellLabel>Ring a code group</PhobosElf_BellLabel>
   <PhobosElf_BellDesc>Send a code group from the short book to every boat of yours that hears the line: come up and listen, come up now, stay deep or go home. Each takes {MINUTES} minutes on the line, and they go out in turn.</PhobosElf_BellDesc>

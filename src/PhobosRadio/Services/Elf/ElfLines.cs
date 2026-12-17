@@ -37,12 +37,19 @@ public sealed class ElfAntenna
 }
 
 /// <summary>
-/// The colony's ELF transmitters, and the aerial each has (Radio 0.508.0; VL14, VL15). <b>The line is the colony's own power line</b> [A: the agent's choice, for the
-/// owner's card <c>elf-own-line</c>]: the longest unbroken run of standing wire out from the hut's home, as D'thorga Framework's power lines lay it, earthed at its
+/// The colony's ELF transmitters, and the aerial each has (Radio 0.508.0; VL14, VL15). <b>The line is any line of the colony's</b> [O, by card <c>elf-own-line</c>, 17 Dec 2026:
+/// "Either: a power line, or a line of its own"; Radio 0.511.0]: a power line, or the ELF aerial wire, which carries no power; the longest unbroken run of standing wire out from the hut's home, as D'thorga Framework's power lines lay it, earthed at its
 /// far end. So it is laid, mended, cut by enemies and objected to by the towns whose land it crosses as every power line is, and a fallen stretch shortens it.
 /// <para>Cost: the walk follows at most <see cref="ElfFigures.mostTiles"/> stretches out from one tile, and reads two or three rocks a tile; it is kept for each home
 /// until the power lines change (their version) or the rules do. Nothing runs by the tick.</para>
 /// </summary>
+[StaticConstructorOnStartup]
+static class ElfLinesStartup
+{
+    // Radio 0.511.0 (card elf-own-line): with an ELF transmitter built, the world map offers Plan for its aerial even before any power place stands.
+    static ElfLinesStartup() => Phobos.Framework.PowerLines.WorldComponent_PhobosPowerLines.RegisterLineUser(static () => ElfLines.All.Count > 0);
+}
+
 public static class ElfLines
 {
     static readonly List<CompElfTransmitter> all = new();

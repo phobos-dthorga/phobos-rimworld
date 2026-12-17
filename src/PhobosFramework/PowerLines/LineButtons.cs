@@ -295,8 +295,11 @@ public static class LinePlanner
         var text = new System.Text.StringBuilder("PhobosLine_Route".Translate(PowerLinePlaces.Name(route[0]).Named("FROM"), PowerLinePlaces.Name(route[route.Count - 1]).Named("TO"),
             first.Tiles.Named("TILES"), WorldPlaces.DistanceText(route.Count - 1).Named("DISTANCE"), (first.Hours / HandsDay).ToString("0.#").Named("DAYS")).Resolve());
         foreach ((PhobosPowerWireDef wire, RouteFigures figures) in wires)
-            text.Append("\n\n").Append("PhobosLine_RouteWire".Translate(wire.LabelCap.Named("WIRE"), LineText.Cost(figures.Cost).Named("COST"),
-                new[] { 1000, 5000, 20000 }.Select(sent => LineText.Watts(sent) + " → " + LineText.Watts((float)Rules.PowerLineRule.Arrives(sent, figures.Ohms, volts))).ToCommaList().Named("ARRIVES")).Resolve());
+            if (!wire.carriesPower)
+                text.Append("\n\n").Append("PhobosLine_RouteWireNoPower".Translate(wire.LabelCap.Named("WIRE"), LineText.Cost(figures.Cost).Named("COST")).Resolve());
+            else
+                text.Append("\n\n").Append("PhobosLine_RouteWire".Translate(wire.LabelCap.Named("WIRE"), LineText.Cost(figures.Cost).Named("COST"),
+                    new[] { 1000, 5000, 20000 }.Select(sent => LineText.Watts(sent) + " → " + LineText.Watts((float)Rules.PowerLineRule.Arrives(sent, figures.Ohms, volts))).ToCommaList().Named("ARRIVES")).Resolve());
         if (first.Neutral.Count > 0) text.Append("\n\n").Append("PhobosLine_RouteAsk".Translate(first.Neutral.Select(static town => (string)town.LabelCap).ToCommaList(useAnd: true).Named("TOWNS"),
             (-PhobosPowerLineRulesDef.Current.crossedGoodwill).Named("GOODWILL")).Resolve());
         if (first.Hostile.Count > 0) text.Append("\n\n").Append("PhobosLine_RouteHostile".Translate(first.Hostile.Select(static town => (string)town.LabelCap).ToCommaList(useAnd: true).Named("TOWNS")).Resolve());

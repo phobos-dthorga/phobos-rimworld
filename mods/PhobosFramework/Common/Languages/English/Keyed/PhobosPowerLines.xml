@@ -43,6 +43,7 @@
   <PhobosLine_RouteTitle>A power line</PhobosLine_RouteTitle>
   <PhobosLine_Route>From {FROM} to {TO}: {DISTANCE}, and {TILES} tiles of new line. Three good builders lay it in about {DAYS} days of work, and the walk is on top of that.</PhobosLine_Route>
   <PhobosLine_RouteWire>{WIRE}: {COST}.\nSent and arriving: {ARRIVES}.</PhobosLine_RouteWire>
+  <PhobosLine_RouteWireNoPower>{WIRE}: {COST}.\nIt carries no power.</PhobosLine_RouteWireNoPower>
   <PhobosLine_RouteAsk>It passes close by {TOWNS}. Ask them first, for some silver: built without a word, it costs {GOODWILL} goodwill.</PhobosLine_RouteAsk>
   <PhobosLine_RouteHostile>It passes close by {TOWNS}, who are your enemies.</PhobosLine_RouteHostile>
   <PhobosLine_RoutePlan>Plan it with {WIRE}</PhobosLine_RoutePlan>

@@ -1,10 +1,5 @@
 {
   "schemaVersion": 1,
   "decisions": [
-    {"id": "elf-own-line", "question": "Should the ELF transmitter's aerial be the colony's own world power line?",
-     "context": "VL14. Built that way in Signals and Society 0.508.0: the longest run of the colony's live power line leading out from home, 2 to 12 tiles, scored by the rock under it. The record had a line of poles as a place of its own on the world map.",
-     "options": [{"id": "power-line", "label": "Keep it: the colony's own power line", "detail": "No new kind of place; the line's goodwill cost and cutting come from the Framework's lines, and one line serves both"}, {"id": "own-place", "label": "A line of its own on the world map", "detail": "Laid tile by tile as its own thing, carrying no power, so it can run where no power line is wanted"}, {"id": "either", "label": "Either: a power line, or a line of its own", "detail": "Both kinds count as the aerial; more to build and to explain"}],
-     "lean": "power-line", "why": "It reuses what is built, and a real ELF line was a long power line too, on ordinary poles.",
-     "from": "docs/development/submarine-signals.md", "asked": "2026-12-17"}
   ]
 }

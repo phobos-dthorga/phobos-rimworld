@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.511.0] - 2026-12-17 - Draft
+
+The owner's card elf-own-line, answered 17 Dec 2026: "Either: a power line, or a line of its own" (docs/development/submarine-signals.md,
+VL14). The wire's cost is the agent's, for the owner to revise. No setting is new or changed. Needs D'thorga Framework 0.756.0.
+
+### Added
+
+- **An ELF transmitter's aerial can be a wire of its own**: lay an ELF aerial wire across the world map with the line tools, as a power
+  line is laid. It carries no power and costs less, and the transmitter counts it as it counts a power line.
+- With an ELF transmitter built, the world map offers Plan for its aerial even before any power station stands.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
+
 ## [0.510.1] - 2026-12-17 - Draft
 
 The owner's picks of 17 Dec 2026. No setting is new or changed. Needs D'thorga Framework 0.755.0.

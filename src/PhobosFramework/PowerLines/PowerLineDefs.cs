@@ -18,6 +18,9 @@ public class PhobosPowerWireDef : Def
     public int partEvery = 5;
     /// <summary>The order in menus, the lowest first.</summary>
     public int order;
+    /// <summary>Whether power flows along it (Framework 0.756.0). False for a wire that is only an aerial, as Signals and Society's ELF aerial wire: it stands,
+    /// costs goodwill where it crosses a town's land and can be cut like any line, but the power sums leave it out.</summary>
+    public bool carriesPower = true;
 
     public double OhmsPerTile => PowerLineRule.TileOhms(ohmsPerKilometre);
 

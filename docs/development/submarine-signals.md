@@ -339,11 +339,15 @@ VL18 to VL20) are not built.
 Built 17 Dec 2026 with the boat's first receiver, on the owner's card `vl-elf-when` ("With the boat's first receiver") and their word that
 day. VL14 to VL16, with what is not built named at the end.
 
-- **The aerial is the colony's own world power line** [A, for the owner to revise: card `elf-own-line`]: rather than a new place on the
-  world map, the transmitter uses the longest run of live D'thorga Framework power line leading out from its home tile (`ElfLines`), at
-  least **2 tiles** and counted to at most **12** [A]. The Framework's lines already cost goodwill where they cross a town's land and can be
-  cut, so VL16's objecting towns and anyone who cuts the line come with it. Worked out once for each change to the power lines (their
-  `Version`), by a walk held to 512 steps.
+- **The aerial is a line of the colony's: a power line, or a wire of its own** [O, by card `elf-own-line`, 17 Dec 2026: "Either: a power
+  line, or a line of its own"; the power line alone in 0.508.0, the wire of its own in Signals and Society 0.511.0 with Framework 0.756.0]:
+  the transmitter uses the longest run of live D'thorga Framework line leading out from its home tile (`ElfLines`), at least **2 tiles** and
+  counted to at most **12** [A]. **The ELF aerial wire** (`PhobosRadio_ElfAerialWire`) is a wire of the Framework's line tools that carries
+  no power (the wire Def's new `carriesPower`, false): the power sums leave it out, the route says so, and it costs 30 steel and 20 wood a
+  tile [A], under the steel wire's. Both kinds cost goodwill where they cross a town's land and can be cut, so VL16's objecting towns and
+  anyone who cuts the line come with it, and the data that rides power lines (`WireWays`) rides it too [A]. **With an ELF transmitter
+  built, the world map offers Plan before any power place stands** (`RegisterLineUser`). Worked out once for each change to the lines
+  (their `Version`), by a walk held to 512 steps.
 - **The rock decides its depth** (VL15) [O for 300 m; A for the weights]: each tile scores the mean of its rocks (granite 1, marble and
   slate 0.6, sandstone and limestone 0.3, any other 0.5), the line the mean of its tiles; that share of the budget an all-granite line has
   (300 m at 76 Hz's loss a metre, by VL5's rule) is how deep it is heard. `ElfRule`, game-free, with its tests.
@@ -363,7 +367,7 @@ day. VL14 to VL16, with what is not built named at the end.
   the line's tiles once for each change to the power lines.
 - **Not built**: a world-map view of each tile's rock before the player commits (VL15's planning view), recon satellites seeing the line,
   and the boat's own answer to a long silence (TB17's).
-- **Tests**: rows 2671 and 2672 in the [test pass](in-game-test-pass.md). The bell's icon shipped in 0.508.1, the owner's pick; the slow letter's in 0.510.1, from a second round of four
+- **Tests**: rows 2671, 2672 and 2680 in the [test pass](in-game-test-pass.md). The bell's icon shipped in 0.508.1, the owner's pick; the slow letter's in 0.510.1, from a second round of four
   (`assets/phobos-radio/requests/vlf-boat-fittings.json`).
 
 ## The aerial's ground: a real footprint, waiting on the paid pictures (F8)

@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.756.0] - 2026-12-17 - Draft
+
+No setting is new or changed. For D'thorga Signals and Society's ELF aerial wire (docs/development/submarine-signals.md, VL14).
+
+### Added
+
+- **A line on the world map can be a wire that carries no power**: its route says so, and the power sums leave it out.
+
+### For modders
+
+- For modders: PhobosPowerWireDef has carriesPower (true by default); a wire with it false stands, costs goodwill and can be cut, but
+  carries no power. WorldComponent_PhobosPowerLines.RegisterLineUser lets another mod offer Plan before any power place stands.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
+
 ## [0.755.0] - 2026-12-17 - Draft
 
 The owner's three cards of 17 Dec 2026 on the standing order (docs/development/strategic-submarine-tubes.md, TB17), and the owner's

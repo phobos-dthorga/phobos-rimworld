@@ -769,6 +769,7 @@
     "2611": [{"key": "radio.vlf-sent", "detail": "letter", "expect": {"bytes": "> 0"}}],
     "2612": [{"key": "radio.vlf-heard", "variant": "home", "expect": {"marginDb": ">= 0", "km": "> 0"}}],
     "2670": [{"key": "radio.vlf-heard", "variant": "boat", "expect": {"marginDb": ">= 0", "aerialMetres": "<= 60"}}],
+    "2680": [{"key": "framework.power-line", "variant": "planned", "detail": "*ELF aerial wire*"}],
     "2671": [{"key": "radio.elf-heartbeat", "expect": {"tiles": ">= 2", "reachMetres": "> 0"}}, {"key": "radio.elf-sent", "variant": "code"}],
     "2672": [{"key": "radio.elf-sent", "variant": "letter"}],
     "2673": {"parts": {
