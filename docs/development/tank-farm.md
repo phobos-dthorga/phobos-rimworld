@@ -17,7 +17,7 @@ solid without power and clears once warmed again (the owner's card `asphalt-tank
 **Each tank's good by its switches, pipes too, and Empty out are built** (Framework 0.746.0), the owner's asks of 17 Dec 2026
 ([below](#what-a-tank-takes-and-emptying-it)).
 The owner's three cards are answered ([below](#the-owners-cards-of-17-dec-2026)). **Every plant now joins its pipes at any edge** (Framework 0.760.0, Chemistry 0.19.0, the owner's direction of 17 Dec 2026), with no ports, marks or flange legs ([below](#any-edge-as-built)); the sides and flanges TF3, TF7 and TF8 record are gone.
-**TF9 is chosen, not built**: the owner answered its four cards on 17 Dec 2026 ([below](#tf9-options)); paving has a record of its own, [the road paver](vehicle-road-paver.md).
+**TF9 is chosen, not built**: the owner answered its four cards on 17 Dec 2026 ([below](#tf9-options)), and they are off `config/decisions.json`; the build waits for the owner's go. Paving has a record of its own, [the road paver](vehicle-road-paver.md).
 
 Each gauge window, as the cut printed it (left, top, width, height, in shares of the picture from its top left), for the view in XML:
 
@@ -518,14 +518,14 @@ piping has its own pipes beneath it", 9 Nov 2026). It replaces the sides and fla
 ## TF9 options
 
 On 17 Dec 2026 the four things TF8 left out were put to the owner as cards (`config/decisions.json`), and **the owner answered all four the
-same day** [O]. The cards stay in the file until the session that builds them removes them. Every figure is the agent's [A] unless marked.
+same day** [O]. Their answers are carried into the table below and the cards are gone from the file. Every figure is the agent's [A] unless marked.
 
 | Card | Asks | The owner's answer | Saves | Work while playing | The pipes' shared base (`MapComponent_PhobosPipes`) |
 | --- | --- | --- | --- | --- | --- |
-| `tf9-asphalt-user` | What uses piped asphalt besides the tank | **"Generator Hall burns it" and "An oil burner for the lime kiln"**, with paving worked out apart ([the road paver](vehicle-road-paver.md)) | A small asphalt tank in each hall, and the kiln's burner store | Each machine's own look | None: a `Takes` port on the heated pipe works today [code] |
-| `tf9-line-holds` | Whether a line holds asphalt, and spills | **It holds asphalt, and spills** (not the warming by hand) | One number a pipe, beside its heat; older saves start empty | One sum a line at each look | One new step, unused by the gas and liquid pipes |
-| `tf9-room-heat` | Whether lines and tanks warm their room | **Lines and the tank both** | None | One room lookup a length at each look | None: it stays in the heated pipe and the heated store |
-| `tf9-line-rate` | Whether a line has a flow rate | **Keep it: no rate** | None | Little | A limit in `PipeRunRule.Share`, which every pipe uses |
+| `tf9-asphalt-user` | What uses piped asphalt besides the tank | [O] **"Generator Hall burns it" and "An oil burner for the lime kiln"**, with paving worked out apart: "I'm working on a paving solution with another session" ([the road paver](vehicle-road-paver.md)) | A small asphalt tank in each hall, and the kiln's burner store | Each machine's own look | None: a `Takes` port on the heated pipe works today [code] |
+| `tf9-line-holds` | Whether a line holds asphalt, and spills | [O] **It holds asphalt, and spills** (not the warming by hand) | One number a pipe, beside its heat; older saves start empty | One sum a line at each look | One new step, unused by the gas and liquid pipes |
+| `tf9-room-heat` | Whether lines and tanks warm their room | [O] **Lines and the tank both** | None | One room lookup a length at each look | None: it stays in the heated pipe and the heated store |
+| `tf9-line-rate` | Whether a line has a flow rate | [O] **Keep it: no rate** | None | Little | A limit in `PipeRunRule.Share`, which every pipe uses |
 
 **Still to settle when it is built** [A]: how the hall counts asphalt's energy (the figures below show it can run nearly four large halls
 from one column), and the kiln burner's picture, as an upgrade drawn on the kiln. Warming a set line by hand was not chosen: power and
