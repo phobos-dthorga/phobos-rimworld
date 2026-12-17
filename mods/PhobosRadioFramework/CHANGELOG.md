@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.508.1] - 2026-12-17 - Draft
+
+The owner's picks of 17 Dec 2026. No setting is new or changed. Needs D'thorga Framework 0.754.0.
+
+### Changed
+
+- **The ELF transmitter's Ring a code group button and the VLF receiver and trailed wire have their own icons.** The plain VLF
+  receiver and the slow letter button are drawn again first.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
 ## [0.508.0] - 2026-12-17 - Draft
 
 The owner's card on the ELF line, "With the boat's first receiver", and their word of 17 Dec 2026 to carry on with the submarine

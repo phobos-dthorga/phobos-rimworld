@@ -331,7 +331,7 @@ VL18 to VL20) are not built.
 - **Cost** (stated, not measured): nothing more by the tick. Once a game hour while the timetable has something waiting, one look at each
   of the player's vehicle caravans' fittings; none for a caravan with no vehicle.
 - **Saved**: nothing new. The listener is made afresh at each look; the fittings are saved as every fitting is.
-- **Tests**: row 2670 in the [test pass](in-game-test-pass.md). The fitting icons wait on the local night run
+- **Tests**: row 2670 in the [test pass](in-game-test-pass.md). The trailed wire's icon shipped in 0.508.1, the owner's pick; the plain receiver's is drawn again, as none of its four tries was picked
   (`assets/phobos-radio/requests/vlf-boat-fittings.json`).
 
 ## The ELF line as built (Radio 0.508.0)
@@ -362,7 +362,7 @@ day. VL14 to VL16, with what is not built named at the end.
   the line's tiles once for each change to the power lines.
 - **Not built**: a world-map view of each tile's rock before the player commits (VL15's planning view), recon satellites seeing the line,
   and the boat's own answer to a long silence (TB17's).
-- **Tests**: rows 2671 and 2672 in the [test pass](in-game-test-pass.md). The two button icons wait on the local run
+- **Tests**: rows 2671 and 2672 in the [test pass](in-game-test-pass.md). The bell's icon shipped in 0.508.1, the owner's pick; the slow letter's is drawn again, as none of its four tries was picked
   (`assets/phobos-radio/requests/vlf-boat-fittings.json`).
 
 ## The aerial's ground: a real footprint, waiting on the paid pictures (F8)

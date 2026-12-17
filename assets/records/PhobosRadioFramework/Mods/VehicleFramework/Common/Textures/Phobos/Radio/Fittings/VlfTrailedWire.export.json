@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/VlfTrailedWire.png",
+  "source": "assets/phobos-radio/generated/vlf-trailed-wire/vlf-trailed-wire-3622.png",
+  "source_sha256": "b8eedf72f2528566a8c470586d9a9309800e3a3fcbc1ea7e0288acd924c57aeb",
+  "target_sha256": "52a5f65c0447fa7cee37642d384bf26b1673c1c0f2ac3dddf3c41950dae41b80",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "b8eedf72f2528566a8c470586d9a9309800e3a3fcbc1ea7e0288acd924c57aeb",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-17T16:01:27",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

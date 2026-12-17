@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/ElfBell.png",
+  "source": "assets/phobos-radio/generated/elf-bell/elf-bell-3632.png",
+  "source_sha256": "f6ecf1ac8e13708c8852692949a4362fe2c3393b8918c947fa1a2656867f12b1",
+  "target_sha256": "7607afd624b72d63224a7ebe0a77f62caeed4a755e91697c817dbcaf7e23e259",
+  "size": [
+    128,
+    128
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "f6ecf1ac8e13708c8852692949a4362fe2c3393b8918c947fa1a2656867f12b1",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-17T16:01:30",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}
