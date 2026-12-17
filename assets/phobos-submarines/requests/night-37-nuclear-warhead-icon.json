@@ -1,0 +1,30 @@
+[
+ {
+  "name": "launch-warheadnuclear",
+  "title": "The nuclear warhead's mark on the choose-a-load menu, beside the other three warheads' (local icon, three tries)",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A tall rounded mushroom-shaped cloud, a broad billowing orange and grey cap on a thick pale stem, rising from a low flat ring of dust on a flat ground line. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a tall rounded mushroom-shaped cloud, a broad billowing orange and grey cap on a thick pale stem, rising from a low flat ring of dust on a flat ground line",
+  "references": [
+   "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/SupplyRun/Depot.png",
+   "mods/PhobosRadioFramework/Mods/VehicleFramework/Common/Textures/Phobos/Radio/Fittings/SlowScanConsole.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   3691,
+   3692,
+   3693
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "item": "WarheadKind.Nuclear, the warhead mark LaunchIcons.For gives the nuclear strike missile (PhobosRadio_NuclearMissile) on the choose-a-load menu; until picked it shows the missile's own picture",
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/WarheadNuclear.png",
+   "pixels": 128,
+   "cut": "sprite",
+   "why": "docs/development/strategic-submarine-tubes.md, TB9d (Framework 0.757.0): the fourth warhead, the owner's yes of 17 Dec 2026 to an icon of its own like the other three. An icon only, so a local night run (assets/AGENTS.md); same style, references and wording pattern as night 36's three warhead marks",
+   "note": "three tries, as night 36's warhead marks had; the owner sets the number, so change the seeds before the run if fewer or more are wanted. Worded by plain shapes; the high-burst mark is a starburst above a horizon, so this one stays on the ground to read apart from it"
+  }
+ }
+]
