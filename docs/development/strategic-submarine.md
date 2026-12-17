@@ -347,7 +347,7 @@ of how often a faction would have had the boat, the war and the wish.
 ## Part L: building her, keeping her, and the tools (SB66 to SB72)
 
 **Part L has its own record, [her yard: building her, keeping her, and the tools](strategic-submarine-yard.md)** (17 Dec 2026, YD1 to YD34,
-design only, eleven `yd-` cards waiting). Each row below names its part of it.
+design only; the owner answered its eleven `yd-` cards the same day). Each row below names its part of it.
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
 | --- | --- | --- | --- | --- |
