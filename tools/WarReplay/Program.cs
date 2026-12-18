@@ -437,6 +437,7 @@ public static class Program
             };
         }
         answer["unheld"] = unheld;
+        answer["enclosed"] = Enclosed(world, holders, territory, land);
         answer["neighbours"] = Neighbours(world, land, seedOfTown);
         answer["borderWeight"] = wars.borderWeight;
         answer["borderFull"] = wars.borderFull;
@@ -449,6 +450,118 @@ public static class Program
         answer["places"] = new JsonArray();
         answer["groups"] = new JsonArray();
         answer["whole"] = new JsonObject { ["values"] = new JsonArray(), ["trends"] = new JsonArray(), ["states"] = new JsonArray() };
+    }
+
+    /// <summary>
+    /// What TE19 gives on TE18's land (territories.md, "TE19 as built"; the owner's card te-fill-ground): the land worked out three ways, without
+    /// TE19, with its enclosed ground alone (impassable ground and lakes) and with its narrow sea too, and for each the impassable ground and the
+    /// water held. Water held without TE19 is TE2's coastal water; what the enclosed ground adds is lakes (and the coastal water they swallow), and
+    /// what the narrow sea adds on top, straits and bays. With the factions that gained the most.
+    /// </summary>
+    static JsonObject Enclosed(World world, int[] holders, TerritoryFigures territory, TerritoryMap land)
+    {
+        TerritoryGraph graph = world.Graph;
+        var plain = Copy(territory);
+        plain.encloseGround = false;
+        plain.narrowSeaWidth = 0;
+        var groundOnly = Copy(territory);
+        groundOnly.narrowSeaWidth = 0;
+        TerritoryMap before = world.Land(holders, plain, new int[world.Towns.Count]);
+        TerritoryMap enclosed = world.Land(holders, groundOnly, new int[world.Towns.Count]);
+        int Held(TerritoryMap map, TerritoryGround ground) => Enumerable.Range(0, graph.Count).Count(n => map.SeedOf[n] >= 0 && graph.Ground[n] == ground);
+        JsonObject Stage(TerritoryMap map) => new()
+        {
+            ["impassable"] = Held(map, TerritoryGround.Impassable), ["water"] = Held(map, TerritoryGround.Water),
+        };
+        // Who gained: impassable ground and water held now and not before, by holder.
+        var gained = new Dictionary<int, (int Impassable, int Water)>();
+        for (int n = 0; n < graph.Count; n++)
+        {
+            if (land.SeedOf[n] < 0 || before.SeedOf[n] >= 0 || graph.Ground[n] == TerritoryGround.Land) continue;
+            int holder = land.Seeds[land.SeedOf[n]].Holder;
+            (int i, int w) = gained.GetValueOrDefault(holder);
+            gained[holder] = graph.Ground[n] == TerritoryGround.Impassable ? (i + 1, w) : (i, w + 1);
+        }
+        string Name(int holder) => world.Factions.TryGetValue(holder, out Faction? f) ? f.Name : "?";
+        return new JsonObject
+        {
+            ["stretches"] = Stretches(world, before),
+            ["encloseGround"] = territory.encloseGround, ["narrowSeaWidth"] = territory.narrowSeaWidth,
+            ["impassableTiles"] = graph.Ground.Count(static g => g == TerritoryGround.Impassable),
+            ["waterTiles"] = graph.Ground.Count(static g => g == TerritoryGround.Water),
+            ["before"] = Stage(before), ["enclosed"] = Stage(enclosed), ["after"] = Stage(land),
+            ["areaBefore"] = before.Held, ["areaAfter"] = land.Held,
+            ["factions"] = new JsonArray(gained.OrderByDescending(static p => p.Value.Impassable + p.Value.Water).ThenBy(static p => p.Key).Select(p => (JsonNode)new JsonObject
+            {
+                ["name"] = Name(p.Key), ["impassable"] = p.Value.Impassable, ["water"] = p.Value.Water,
+            }).ToArray()),
+        };
+    }
+
+    /// <summary>The kinds of stretch <see cref="Stretches"/> sorts by, in its order.</summary>
+    static readonly string[] StretchKinds = { "open", "one", "sworn", "wild", "two", "none" };
+
+    /// <summary>
+    /// Why ground no town may claim is or is not enclosed (TE19), on the land without it: each connected stretch of impassable ground and water
+    /// together (as TE19 joins them), the largest, the world's open sea, counted apart ("open"), the rest by the land beside them: one land group's
+    /// alone ("one", what TE19 holds), a sworn enemy's alone ("sworn"), any nobody's land among it ("wild"), two or more groups' ("two"), or no land
+    /// at all ("none"). A report of shape, worked out here, not the rule's own search; with each kind's stretches, impassable tiles and water tiles.
+    /// </summary>
+    static JsonObject Stretches(World world, TerritoryMap map)
+    {
+        TerritoryGraph graph = world.Graph;
+        int count = graph.Count;
+        var stretchOf = new int[count];
+        Array.Fill(stretchOf, -1);
+        var found = new List<(int Impassable, int Water, string Kind)>();
+        var stack = new Stack<int>();
+        (int, int) Group(int node) => (map.Seeds[map.SeedOf[node]].Holder, map.Seeds[map.SeedOf[node]].Owner);
+        for (int start = 0; start < count; start++)
+        {
+            if (graph.Ground[start] == TerritoryGround.Land || stretchOf[start] >= 0) continue;
+            int id = found.Count, impassable = 0, water = 0;
+            bool wild = false, mixed = false, sworn = false, any = false;
+            (int, int) group = default;
+            stretchOf[start] = id;
+            stack.Push(start);
+            while (stack.Count > 0)
+            {
+                int at = stack.Pop();
+                if (graph.Ground[at] == TerritoryGround.Impassable) impassable++;
+                else water++;
+                for (int i = graph.Offsets[at], end = graph.Offsets[at + 1]; i < end; i++)
+                {
+                    int next = graph.Neighbours[i];
+                    if (graph.Ground[next] != TerritoryGround.Land)
+                    {
+                        if (stretchOf[next] < 0)
+                        {
+                            stretchOf[next] = id;
+                            stack.Push(next);
+                        }
+                        continue;
+                    }
+                    if (map.SeedOf[next] < 0) { wild = true; continue; }
+                    if (!any) { group = Group(next); any = true; }
+                    else if (Group(next) != group) mixed = true;
+                    if (map.Seeds[map.SeedOf[next]].Sworn) sworn = true;
+                }
+            }
+            string kind = !any && !wild ? "none" : wild ? "wild" : mixed ? "two" : sworn ? "sworn" : "one";
+            found.Add((impassable, water, kind));
+        }
+        int largest = found.Count == 0 ? -1 : found.Select((s, i) => (Size: s.Impassable + s.Water, i)).Max().i;
+        var tally = StretchKinds.ToDictionary(static k => k, static _ => (Stretches: 0, Impassable: 0, Water: 0));
+        for (int s = 0; s < found.Count; s++)
+        {
+            string kind = s == largest ? "open" : found[s].Kind;
+            (int n, int i, int w) = tally[kind];
+            tally[kind] = (n + 1, i + found[s].Impassable, w + found[s].Water);
+        }
+        return new JsonObject(StretchKinds.Select(k => new KeyValuePair<string, JsonNode?>(k, new JsonObject
+        {
+            ["stretches"] = tally[k].Stretches, ["impassable"] = tally[k].Impassable, ["water"] = tally[k].Water,
+        })));
     }
 
     /// <summary>
@@ -698,13 +811,13 @@ public static class Program
 
     // ---- Figures by name ----
 
-    /// <summary>Every number field of the three figure sets, by its name, the first set's where two share one.</summary>
+    /// <summary>Every number field of the three figure sets, by its name, the first set's where two share one; a switch (TE19's encloseGround) as 1 or 0.</summary>
     static Dictionary<string, double> Figures(params object[] sets)
     {
         var all = new Dictionary<string, double>(StringComparer.Ordinal);
         foreach (object set in sets)
             foreach (FieldInfo field in set.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance))
-                if ((field.FieldType == typeof(float) || field.FieldType == typeof(int)) && !all.ContainsKey(field.Name))
+                if ((field.FieldType == typeof(float) || field.FieldType == typeof(int) || field.FieldType == typeof(bool)) && !all.ContainsKey(field.Name))
                     all[field.Name] = Convert.ToDouble(field.GetValue(set), System.Globalization.CultureInfo.InvariantCulture);
         return all;
     }
@@ -714,6 +827,7 @@ public static class Program
         FieldInfo? field = set.GetType().GetField(name, BindingFlags.Public | BindingFlags.Instance);
         if (field?.FieldType == typeof(float)) field.SetValue(set, (float)value);
         else if (field?.FieldType == typeof(int)) field.SetValue(set, (int)Math.Round(value));
+        else if (field?.FieldType == typeof(bool)) field.SetValue(set, value != 0);
     }
 
     static JsonObject Numbers(Dictionary<string, double> figures)

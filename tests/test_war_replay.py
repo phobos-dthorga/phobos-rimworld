@@ -41,6 +41,10 @@ class TerritoryFigures(unittest.TestCase):
         self.assertIn('flatSteps', figures)
         self.assertIn('cityReach', figures)
 
+    def test_a_switch_is_read_as_one_or_zero(self):
+        figures = war.territory_figures()
+        self.assertIn(figures['encloseGround'], (0.0, 1.0))
+
 
 class Totals(unittest.TestCase):
     def result(self, fronts, falls, held, words='goes on'):
@@ -108,6 +112,20 @@ class Unheld(unittest.TestCase):
         text = war.land_text(answer)
         self.assertIn('Before the sharing of gaps (up to 30 tiles across), held 150 (15.0%): of its fringe, 60 of 60 tiles', text)
         self.assertIn('deep wild 319 of 320.', text)
+
+    def test_enclosed_ground_and_water_are_counted_at_each_stage(self):
+        answer = self.answer()
+        answer['enclosed'] = {
+            'encloseGround': True, 'narrowSeaWidth': 6, 'impassableTiles': 50, 'waterTiles': 400, 'areaBefore': 260, 'areaAfter': 300,
+            'before': {'impassable': 0, 'water': 60}, 'enclosed': {'impassable': 20, 'water': 70}, 'after': {'impassable': 20, 'water': 80},
+            'factions': [{'name': 'Esdio', 'impassable': 15, 'water': 12}],
+            'stretches': {'open': {'stretches': 1, 'impassable': 5, 'water': 300}, 'one': {'stretches': 3, 'impassable': 20, 'water': 10}}}
+        text = war.land_text(answer)
+        self.assertIn("| One faction's land alone: held by TE19 | 3 | 20 | 10 |", text)
+        self.assertIn('narrow sea up to 6 tiles across), of 50 impassable tiles and 400 of water', text)
+        self.assertIn('| With enclosed ground (impassable ground, and lakes past the coastal tiles) | 20 | 70 |', text)
+        self.assertIn('| With narrow sea too (adds straits and bays) | 20 | 80 |', text)
+        self.assertIn('| Esdio | 15 | 12 |', text)
 
     def test_an_answer_without_the_figures_says_so(self):
         self.assertIn('no unheld-land figures', war.land_text({}))

@@ -2,16 +2,18 @@
 
 **Status (18 Dec 2026):** part (a) is built (Framework 0.695.0, Signals and Society 0.482.0): TE1 to TE16, the land, its picture and
 button, the inspect line, the news and the service, [as built](#as-built-framework-06950). The gaps between a faction's own land are
-filled since Framework 0.699.0 ([TE5](#the-rows), the owner's go of 15 Dec 2026; [the replay's figures](#filling-the-gaps-framework-06990)), and near towns of one faction are joined since 0.717.0 ([the owner's card](#joining-near-towns-framework-07170)). Part (b), fronts and tension on land (TE17), is not
-built yet: [the war replay](#the-war-replay-15-dec-2026) that was to come first is built (Framework 0.698.0, with TE17's rules, which nothing
-in the game reads yet), and it moved TE17's wild land from 6 steps to 20. Designed with the owner's seven answers by card (T1 to T7, [below](#the-cards));
+filled since Framework 0.699.0 ([TE5](#the-rows), the owner's go of 15 Dec 2026; [the replay's figures](#filling-the-gaps-framework-06990)), and near towns of one faction are joined since 0.717.0 ([the owner's card](#joining-near-towns-framework-07170)). Part (b), fronts and tension on land (TE17), is built
+too: [the war replay](#the-war-replay-15-dec-2026) came first (Framework 0.698.0, with TE17's rules) and moved TE17's wild land from 6 steps to
+20, and since Framework 0.718.0 the working-out says which towns' land faces which, read in the game by Signals and Society's `WarFronts`,
+`WorldWarKeeper` and `WarTensions` through `Territory.Faces` and `Territory.SharedBorder` (carried into main with Framework 0.721.0 and Signals
+and Society 0.495.0, 16 Dec 2026). Designed with the owner's seven answers by card (T1 to T7, [below](#the-cards));
 **the owner gave the go to build** (15 Dec 2026), and [the hand-off](territories-handoff.md) says where things are. **Passage** (slice 7 of [client states, wars and diplomacy](client-states-wars-diplomacy.md)) is
 built on it since 16 Dec 2026 (the owner's card passage-treaty, "Build it now"): [PA1 to PA12](#passage-16-dec-2026). **A home on another's land** is worked
 out since the same day (the owner's card territory-land-cause): [below](#whose-land-a-home-is-on-16-dec-2026). **Filling between towns and
 factions** (the owner's words with card `wi4-land`, 18 Dec 2026) is designed with the owner's four answers, and **the owner gave the go to build
 it** (18 Dec 2026, after [the second look](#a-second-look-18-dec-2026)): **TE18, sharing the gap, is built** (Framework 0.786.0), replayed on
-the owner's save before shipping ([as built](#te18-as-built-framework-07860)); TE19, enclosed ground and water, is not built yet and comes in
-a later session.
+the owner's save before shipping ([as built](#te18-as-built-framework-07860)); **TE19, enclosed ground and water, is built** (Framework
+0.791.0), counted and replayed before shipping ([as built](#te19-as-built-framework-07910)).
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code or a save.
 
@@ -180,7 +182,7 @@ gives it in play), and the recording before and after with `perf.py`, on the own
 `python scripts/war-replay.py` (tools/WarReplay, phobos-modkit's `replay`) fights the owner's World War again from its start, through the
 real rules: each quadrum the land is worked out (`TerritoryRule.Spread`), the fronts weighed (`WorldWarRule.Fronts`, by distance or by land
 through `TerritoryRule.Facing`), the falls made, and the war's end judged, as `WorldWarKeeper.Turn` does. `tension` gives each pair's border
-part now, both ways. Built in Framework 0.698.0 with TE17's rules, which the game does not read yet. **A replay shows what a rule does with a
+part now, both ways. Built in Framework 0.698.0 with TE17's rules, which the game reads since (the status line above). **A replay shows what a rule does with a
 history, never that it works in play.**
 
 **Read this first.**
@@ -356,7 +358,7 @@ all, **the wait at the border and the slower going** of travellers without leave
 ## Filling between towns and factions (18 Dec 2026)
 
 **Designed, with the owner's four answers (18 Dec 2026); the owner gave the go the same day.** TE18 is built (Framework 0.786.0,
-[as built](#te18-as-built-framework-07860)); TE19 is not built yet.
+[as built](#te18-as-built-framework-07860)); TE19 is built (Framework 0.791.0, [as built](#te19-as-built-framework-07910)).
 
 The owner, answering world industry's card `wi4-land` (18 Dec 2026) [O]: "We need to fix the longstanding issue of borders/territory not
 filling out in-between the towns/cities/factions/etc, with some exceptions, of course." It matters beyond the look: a town of
@@ -495,8 +497,7 @@ word means is the agent's, A]. Worked out after TE18, on its land:
 - **Held water is the group's waters**, as TE2's coastal water is: the inspect line says "Waters of", and passage at sea charges a boat
   there without a treaty (PA4).
 - **Never for a sworn enemy** (TE18's exception): enclosed ground inside pirate land stays nobody's.
-- **Not counted yet**: how much ground and water this takes on the owner's world needs TE18's land first, so the build counts it with the
-  `land` report before the picture is judged.
+- **Counted at the build** on TE18's land, with the `land` report: [TE19 as built](#te19-as-built-framework-07910).
 
 **What it costs** [A, to be measured]: one search from the edges of held land, at most half the fill width deep, over the same arrays on the
 worker thread; the `land` report does the same search, unbounded, in well under a second outside the game. The picture draws about six
@@ -562,6 +563,69 @@ thread. **A recording before and after**, on the owner's word, as the rest of te
 **Not news on the first look** [C]: the first working-out after a load has nothing to compare against (`GameComponent_PhobosTerritory.Swap`),
 so the update's larger land does not set off a gazette item for every faction.
 
+### TE19 as built (Framework 0.791.0)
+
+The owner's go (18 Dec 2026) and card `te-fill-ground` [O]. Built in `TerritoryRule.EncloseGround` and `TerritoryRule.NarrowSea`, after TE18's
+sharing and before TE2's coastal sea; two figures on `PhobosTerritoryRulesDef`, `encloseGround` (true) and `narrowSeaWidth` (6) [A: the names
+and the 6]. Tests in `TerritoryRuleTests` (the "TE19" block); the tests of the earlier steps, TE18's included, run with both off.
+
+- **Enclosed ground** [A, how "enclosed" is read]: impassable ground and water are taken **as one stretch**, so a lake ringed by mountains inside
+  one nation is theirs, and a mountain range on a coast joins the open sea, which touches many nations and the wild, so it stays nobody's: the
+  record's "touches the sea stays nobody's" falls out of the rule rather than being a test of its own. A stretch is theirs when every land tile
+  beside it is held by one land group, not a sworn enemy of all; each tile goes to the seed of the nearest held shore, counted in steps through
+  the stretch, the older seed on a tie, so `Territory.TownAt` names a town for it.
+- **Narrow sea** [A, how "narrow" is found]: not the gap search between two pieces the rule first named, since a bay has **one** coast on both
+  sides, and after TE18 most of a nation is one piece. Instead TE5's closing over water: each group's coast grown 3 steps over unheld water
+  (`narrowSeaWidth` halved, rounded up), then shrunk back 3 from open water, water two groups both reach, a wild coast or anyone else's land.
+  What is left is straits and bays up to about 6 across between the group's own shores; the shrinking also trims a strait near where its held
+  coast ends, so a strait must have a held shore for a few tiles along it to be held. Sworn enemies grow none.
+- **The coastal sea runs on past held water** [A]: TE2's coastal tiles now grow from water TE19 gave as well as from land. The first count
+  found the narrow sea holding 5 tiles **fewer** than none at all, because where it took the first ring of coastal water the second ring beyond
+  was never reached; with no TE19 water held, TE2 is exactly as it was.
+- **What the game does with it** [C]: the inspect line already says "Waters of" on any held water tile (`TerritoryView.Line` reads the tile's
+  water), and passage charges a boat on held water without a treaty (PA4) through the tile's holder, so neither needed a change. Impassable
+  ground held reads "Land of" there and is shaded on the picture; **no caravan steps on it** (the game's own path grid) and **no code founds a
+  place yet**: world industry slice 4's founding (its piece 4) must refuse a tile whose ground is not land, as places need land.
+
+**The count, on TE18's land** (`war-replay.py land`, newest save PG4) [C]: of the world's 14,388 impassable tiles and 218,379 of water:
+
+| Worked out | Impassable ground held | Water held |
+| --- | --- | --- |
+| Without TE19 (TE2's coastal tiles) | 0 | 5,017 |
+| With enclosed ground | **865** | 5,017 |
+| With narrow sea too | 865 | **5,062** |
+
+All tiles held, land and water: 181,517 without TE19, **182,427** with it (0.5% more). **Why the rest stays nobody's**, each stretch of
+impassable ground and water together, by the land beside it, on the land without TE19:
+
+| The land beside it | Stretches | Impassable tiles | Water tiles |
+| --- | --- | --- | --- |
+| The open sea (the largest stretch) | 1 | 1,895 | 105,654 |
+| **One faction's land alone: held by TE19** | **140** | **865** | **157** |
+| A sworn enemy's alone | 0 | 0 | 0 |
+| Some nobody's land | 324 | 11,486 | 112,542 |
+| Two or more factions' land | 9 | 142 | 26 |
+
+What it says [A]:
+
+- **TE19 is small on this world.** 865 tiles of impassable ground (6% of it) in 140 stretches become someone's, Esdio the most (229), then
+  Anlium (138) and The Cannibal Lineup (126). Four in five impassable tiles touch nobody's land somewhere, the half of the world TE18 left as
+  the wild (card T1, "Bounded by town size"), so they stay holes in the wild, not in a nation.
+- **No lake was left to take**: the 157 tiles of water in stretches one faction encloses were all already its coastal water, every such lake
+  lying within TE2's 2 tiles of a shore. So "lakes" adds nothing here; on a world with larger lakes it would.
+- **The narrow sea adds 45 tiles** of water: on a world of 590,492 tiles, straits and bays under 6 tiles across between two shores of one
+  nation are few, and most of their water was coastal already.
+- **The 18 pairs of towns still apart** after TE18 (sea or impassable ground between) are not joined by TE19: their land is counted as land
+  only, and enclosed ground touches its own faction's land alone, so no pair meets that did not.
+
+**The replay before shipping** (`war-replay.py totals` and `tension`, each run with and without, `--set encloseGround=0 --set
+narrowSeaWidth=0`) [C]: **nothing in the wars moves**. Fronts by land 68.6 towns a quadrum, 22 towns changing hands, 22 held by the enemy at the
+end, with TE19 and without; tension 26 pairs meeting by land, their border parts summed 7.72, every pair's shared edges the same. Enclosed
+ground touches one faction's land only, so it adds no edge between two factions, and facing searches cross nobody's land, never held water.
+**Worker time** of one spread [C, noisy]: about 320 ms without TE19 and a median of 365 ms with it, three runs each, on this PC while other
+sessions were building (TE18's 242 ms was measured on a quieter machine); some tens of milliseconds more, within the noise. **A recording
+before and after**, on the owner's word, as the rest of territory still waits for.
+
 ### The filling cards
 
 Four, put in `config/decisions.json` on 18 Dec 2026 (from this record) and answered by the owner the same day, with no words added:
@@ -600,7 +664,8 @@ The options as they were offered, the lean first:
 ## What comes next
 
 1. **The build, on the owner's go**, in two parts: (a) the rule and its tests, the service, the working-out, the picture and its button,
-   the inspect line, the news; (b) fronts and tension on land (TE17), its own commit, since it changes every war.
+   the inspect line, the news; (b) fronts and tension on land (TE17), its own commit, since it changes every war. **Both built** (the
+   status line).
 2. **A recording** before and after with `perf.py`, on the owner's word, its figures written into the cost section.
 3. **Passage** (slice 7, DS9's last treaty), on this land: built, [PA1 to PA12](#passage-16-dec-2026). No toll comes on top of the
    slower going (PA11, the owner's answer of 17 Dec 2026).
@@ -609,5 +674,6 @@ The options as they were offered, the lean first:
    and counts tension's Border part by `WarTensionRule.BorderByLand`.
 5. **Filling between towns and factions** (TE18 and TE19, [above](#filling-between-towns-and-factions-18-dec-2026)): answered by the
    owner's four cards and the owner's go of 18 Dec 2026. **TE18 is built** (Framework 0.786.0, [as built](#te18-as-built-framework-07860)),
-   replayed before it shipped; **TE19, enclosed ground and water, comes next**, in a later session, counted with the `land` report on TE18's
-   land first. TE18 comes before world industry slice 4's founding (its piece 4), which may put a place only on a town's own land.
+   replayed before it shipped; **TE19 is built** (Framework 0.791.0, [as built](#te19-as-built-framework-07910)), counted and replayed
+   before it shipped. TE18 comes before world industry slice 4's founding (its piece 4), which may put a place only on a town's own land,
+   and only on land: TE19's impassable ground is held for the look alone.

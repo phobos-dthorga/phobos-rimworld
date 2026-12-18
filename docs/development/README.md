@@ -341,7 +341,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Wars of ours hand-off](wars-of-ours-handoff.md) (14 Dec 2026): building slice 6 (WA1 to WA13) in six steps; steps 1-5 built, WA11 moved to diplomacy.
 - [Diplomacy hand-off](diplomacy-handoff.md) (15 Dec 2026): slice 7's step 1 (WA11, trust, five treaties, the page). Built (Radio 0.480.0).
 - [A home with a client state](settling-people-with-clients.md) (15 Dec 2026): refugees and your own people settle at its towns, NC1 to NC12, answered. Design.
-- [Territories of ours](territories.md) (15 Dec 2026): faction land, TE1 to TE19. Part (a) built (0.695.0); TE18 built (0.786.0); TE17 and TE19 not yet.
+- [Territories of ours](territories.md) (15 Dec 2026): faction land, TE1 to TE19. Built: part (a) 0.695.0, TE17 0.718.0, TE18 0.786.0, TE19 0.791.0.
 - [Territories hand-off](territories-handoff.md) (15 Dec 2026): for the session that builds territories; where things are, gotchas. Part (a) built.
 - [Factions that plan their attacks](faction-attacks.md) (15 Dec 2026): attacks with a reason and stages; FA1 to FA124. Slices 1 to 3 built.
 - [Faction attacks hand-off](faction-attacks-handoff.md) (15 Dec 2026): for the session that starts slice 1, the knowledge kit; done.

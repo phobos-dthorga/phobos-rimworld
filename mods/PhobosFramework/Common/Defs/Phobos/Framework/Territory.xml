@@ -25,6 +25,12 @@
            this many tiles across, between two pieces of land, goes to the nearer piece, the older town on a tie, so the two meet. A sworn enemy of all
            is never grown: its neighbour takes the whole gap. Counted in plain tiles, never over the sea, impassable ground or anyone's land; 0 turns it off. -->
       <fillWidth>30</fillWidth>
+      <!-- TE19 (0.791.0; the owner's card te-fill-ground of 18 Dec 2026, "That, and lakes and narrow sea enclosed by one faction's land"): impassable ground
+           and lakes, every land tile beside which is one faction's, are theirs (for the look and the inspect line: no place stands on impassable ground and
+           no caravan crosses it); and water up to about narrowSeaWidth tiles across between two of their shores, a strait or a bay. Never for a sworn
+           enemy of all. false and 0 turn each off. -->
+      <encloseGround>true</encloseGround>
+      <narrowSeaWidth>6</narrowSeaWidth>
       <newsShare>0.1</newsShare>
       <leastStep>1</leastStep>
       <!-- Crossing another faction's land without a passage treaty (territories.md, PA2 and PA3): each step there takes this share longer,

@@ -43,6 +43,19 @@ public sealed class TerritoryFigures
     /// in plain tiles over nobody's land, never ground cost. 0 turns it off.
     /// </summary>
     public int fillWidth = 30;
+    /// <summary>
+    /// Whether ground no town may claim is held where one land group's land encloses it (TE19, the owner's card te-fill-ground of 18 Dec 2026, "That,
+    /// and lakes and narrow sea enclosed by one faction's land"): a stretch of impassable ground and inland water, every land tile beside which is
+    /// that group's, is theirs. For the look and the inspect line only: no place stands on impassable ground and no caravan crosses it. Never for a
+    /// sworn enemy of all. False turns it off.
+    /// </summary>
+    public bool encloseGround = true;
+    /// <summary>
+    /// The widest water between two shores of one land group that is theirs (TE19, card te-fill-ground: "narrow sea"): a strait or a bay. Their land
+    /// is grown half this far over the water, rounded up, then shrunk back as far from open water, wild coast and anyone else's land, so water up to
+    /// about this wide between their shores is left theirs. Never for a sworn enemy of all. 0 turns it off.
+    /// </summary>
+    public int narrowSeaWidth = 6;
     /// <summary>A faction's land that grows or shrinks by this share in one working-out is world news (TE13).</summary>
     public float newsShare = 0.1f;
     /// <summary>The least a step of ground costs, so a biome with an unusually low movement difficulty does not let a town reach without end.</summary>
@@ -215,7 +228,8 @@ public sealed class TerritoryBeneath
 /// Territory, game-free (Framework 0.695.0; docs/development/territories.md): which town's land each node of a graph is. One search from every seed at
 /// once, cheapest ground first (TE2): each node goes to the seed that reaches it at the least cost within its reach (TE3), a tie to the older seed
 /// (TE4); the sea within a few nodes of held coasts goes to that coast's holder (TE2); the gaps between one holder's own pieces of land, and pockets of
-/// nobody's land touching only one holder's, are filled (TE5); and the gap left between any two pieces of land is shared to a line (TE18). Nothing is rolled, so the same world always gives the same land.
+/// nobody's land touching only one holder's, are filled (TE5); the gap left between any two pieces of land is shared to a line (TE18); and impassable
+/// ground, lakes and narrow sea enclosed by one holder's land are theirs (TE19). Nothing is rolled, so the same world always gives the same land.
 /// <para>Cost: each node inside some seed's reach is pushed onto a heap a few times; nodes beyond every reach are never looked at, apart from the sea,
 /// the closing's few steps from the edges of held land, and the pockets next to held land. Every array is the caller's or made here; nothing else
 /// is touched, so it may run on a worker thread.</para>
@@ -300,6 +314,8 @@ public static class TerritoryRule
         CloseGaps(graph, seedOf, seedArray, f);
         FillGaps(graph, seedOf, seedArray, f);
         ShareGaps(graph, seedOf, seedArray, f);
+        EncloseGround(graph, seedOf, seedArray, f);
+        NarrowSea(graph, seedOf, seedArray, f);
         ClaimSea(graph, seedOf, seedArray, f);
         return Measure(graph, seedOf, seedArray);
     }
@@ -734,8 +750,199 @@ public static class TerritoryRule
     }
 
     /// <summary>
+    /// TE19, enclosed ground (the owner's card te-fill-ground of 18 Dec 2026, "That, and lakes and narrow sea enclosed by one faction's land"; what
+    /// "enclosed" means is the agent's): after the sharing of gaps, each connected stretch of unheld ground no town may claim, impassable ground and
+    /// water together, every land node beside which is held by one land group (a holder and an owner), is theirs. Impassable ground and water are one
+    /// stretch, so a lake ringed by mountains inside one nation's land is theirs, and a mountain range that touches the sea joins the open sea, which
+    /// touches many nations' coasts and nobody's, so it stays nobody's. A stretch beside any nobody's land, or beside two groups' land, stays nobody's,
+    /// and so does one a sworn enemy of all encloses (TE18's exception). Each node goes to the seed of the nearest held land beside the stretch, counted
+    /// in steps through it, the older seed first on a tie, so <c>TownAt</c> names a town. Nothing is rolled.
+    /// <para>For the look and the inspect line only: impassable ground holds no place and carries no caravan, whoever holds it.</para>
+    /// <para>Cost: one pass over every node of unheld ground no town may claim, the open sea included, marked in one array; and for an enclosed
+    /// stretch one more search through it. Arrays made here; nothing else is touched.</para>
+    /// </summary>
+    static void EncloseGround(TerritoryGraph graph, int[] seedOf, TerritorySeed[] seeds, TerritoryFigures f)
+    {
+        if (!f.encloseGround || seeds.Length == 0) return;
+        int count = graph.Count;
+        int[] groupOf = Groups(seeds, out _);
+        var stretchOf = new int[count];
+        Array.Fill(stretchOf, NotGrown);
+        var stretch = new List<int>();
+        var shore = new List<int>();
+        var stack = new Stack<int>();
+        var wave = new Queue<int>();
+        int id = 0;
+        for (int start = 0; start < count; start++)
+        {
+            if (graph.Ground[start] == TerritoryGround.Land || seedOf[start] >= 0 || stretchOf[start] != NotGrown) continue;
+            stretch.Clear();
+            shore.Clear();
+            int group = NotGrown;
+            bool enclosed = true;
+            stretchOf[start] = id;
+            stack.Push(start);
+            // The whole stretch is marked even once it is known open, so none of it is walked again from another start.
+            while (stack.Count > 0)
+            {
+                int at = stack.Pop();
+                stretch.Add(at);
+                for (int i = graph.Offsets[at], end = graph.Offsets[at + 1]; i < end; i++)
+                {
+                    int next = graph.Neighbours[i];
+                    if (graph.Ground[next] != TerritoryGround.Land)
+                    {
+                        if (seedOf[next] < 0 && stretchOf[next] == NotGrown)
+                        {
+                            stretchOf[next] = id;
+                            stack.Push(next);
+                        }
+                        continue;
+                    }
+                    if (!enclosed) continue;
+                    int s = seedOf[next];
+                    if (s < 0 || group != NotGrown && groupOf[s] != group || seeds[s].Sworn) enclosed = false;
+                    else
+                    {
+                        group = groupOf[s];
+                        shore.Add(next);
+                    }
+                }
+            }
+            id++;
+            if (!enclosed || group == NotGrown) continue;
+            // Each node to the seed of the nearest held land beside the stretch, the older seed first where two are as near.
+            shore.Sort((a, b) =>
+            {
+                int byAge = seeds[seedOf[a]].Age.CompareTo(seeds[seedOf[b]].Age);
+                return byAge != 0 ? byAge : a.CompareTo(b);
+            });
+            wave.Clear();
+            foreach (int node in shore) wave.Enqueue(node);
+            int mine = id - 1;
+            while (wave.TryDequeue(out int at))
+            {
+                for (int i = graph.Offsets[at], end = graph.Offsets[at + 1]; i < end; i++)
+                {
+                    int next = graph.Neighbours[i];
+                    if (stretchOf[next] != mine || seedOf[next] >= 0) continue;
+                    seedOf[next] = seedOf[at];
+                    wave.Enqueue(next);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// TE19, narrow sea (card te-fill-ground: "narrow sea enclosed by one faction's land"; the width is the agent's): the closing of TE5, over water. Each
+    /// land group's coast, sworn enemies of all left out, is grown <see cref="TerritoryFigures.narrowSeaWidth"/> halved, rounded up, steps over unheld
+    /// water, then shrunk back as many from wherever the growth meets water it did not grow over, water two groups both grew over, unheld land (a wild
+    /// coast), or anyone else's land; what is left is the straits and bays between the group's own shores, up to about that width across, and it is
+    /// theirs. Impassable ground beside the water neither grows nor stops it. Wider water keeps TE2's coastal tiles and is nobody's beyond. A node goes
+    /// to the seed whose coast first reached it, the older first in the same step. Nothing is rolled.
+    /// <para>Cost: a wave of a few steps out from every held coast, and back. Arrays made here; nothing else is touched.</para>
+    /// </summary>
+    static void NarrowSea(TerritoryGraph graph, int[] seedOf, TerritorySeed[] seeds, TerritoryFigures f)
+    {
+        int steps = (f.narrowSeaWidth + 1) / 2;
+        if (steps <= 0 || seeds.Length == 0) return;
+        int count = graph.Count;
+        int[] groupOf = Groups(seeds, out int groups);
+
+        // Grow: from every held coast of a group that may be grown, over unheld water only, the older seeds first so a tie in steps goes to them.
+        var grownBy = new int[count];
+        Array.Fill(grownBy, NotGrown);
+        var heir = new int[count];
+        var reached = new HashSet<long>();
+        var starts = new List<int>();
+        for (int node = 0; node < count; node++)
+        {
+            if (seedOf[node] < 0 || graph.Ground[node] != TerritoryGround.Land || seeds[seedOf[node]].Sworn) continue;
+            for (int i = graph.Offsets[node], end = graph.Offsets[node + 1]; i < end; i++)
+            {
+                int next = graph.Neighbours[i];
+                if (graph.Ground[next] != TerritoryGround.Water || seedOf[next] >= 0) continue;
+                starts.Add(node);
+                break;
+            }
+        }
+        if (starts.Count == 0) return;
+        starts.Sort((a, b) =>
+        {
+            int byAge = seeds[seedOf[a]].Age.CompareTo(seeds[seedOf[b]].Age);
+            return byAge != 0 ? byAge : a.CompareTo(b);
+        });
+        var wave = new Queue<(int Node, int Group, int Seed, int Steps)>();
+        foreach (int node in starts) wave.Enqueue((node, groupOf[seedOf[node]], seedOf[node], 0));
+        while (wave.TryDequeue(out (int Node, int Group, int Seed, int Steps) at))
+        {
+            if (at.Steps >= steps) continue;
+            for (int i = graph.Offsets[at.Node], end = graph.Offsets[at.Node + 1]; i < end; i++)
+            {
+                int next = graph.Neighbours[i];
+                if (seedOf[next] >= 0 || graph.Ground[next] != TerritoryGround.Water || !reached.Add((long)next * groups + at.Group)) continue;
+                if (grownBy[next] == NotGrown)
+                {
+                    grownBy[next] = at.Group;
+                    heir[next] = at.Seed;
+                }
+                else if (grownBy[next] != at.Group) grownBy[next] = Contested;
+                wave.Enqueue((next, at.Group, at.Seed, at.Steps + 1));
+            }
+        }
+
+        // Shrink: from every grown node beside open water, contested water, a wild coast or another's land, as many steps back through the growth.
+        var shrunk = new bool[count];
+        var back = new Queue<(int Node, int Steps)>();
+        for (int node = 0; node < count; node++)
+        {
+            if (grownBy[node] < 0 || !BesideOpenWater(graph, seedOf, groupOf, grownBy, node)) continue;
+            shrunk[node] = true;
+            back.Enqueue((node, 1));
+        }
+        while (back.TryDequeue(out (int Node, int Steps) at))
+        {
+            if (at.Steps >= steps) continue;
+            int group = grownBy[at.Node];
+            for (int i = graph.Offsets[at.Node], end = graph.Offsets[at.Node + 1]; i < end; i++)
+            {
+                int next = graph.Neighbours[i];
+                if (grownBy[next] != group || shrunk[next]) continue;
+                shrunk[next] = true;
+                back.Enqueue((next, at.Steps + 1));
+            }
+        }
+
+        for (int node = 0; node < count; node++)
+            if (grownBy[node] >= 0 && !shrunk[node]) seedOf[node] = heir[node];
+    }
+
+    /// <summary>
+    /// Whether a node of water a group grew over stands beside what is not its own shore or its own growth: water it did not grow over (open or
+    /// contested), unheld land, or anyone else's land or water. Impassable ground nobody holds counts as neither.
+    /// </summary>
+    static bool BesideOpenWater(TerritoryGraph graph, int[] seedOf, int[] groupOf, int[] grownBy, int node)
+    {
+        int group = grownBy[node];
+        for (int i = graph.Offsets[node], end = graph.Offsets[node + 1]; i < end; i++)
+        {
+            int next = graph.Neighbours[i];
+            int s = seedOf[next];
+            if (s >= 0)
+            {
+                if (groupOf[s] != group) return true;
+                continue;
+            }
+            TerritoryGround ground = graph.Ground[next];
+            if (ground == TerritoryGround.Land || ground == TerritoryGround.Water && grownBy[next] != group) return true;
+        }
+        return false;
+    }
+
+    /// <summary>
     /// TE2's coastal water: the sea within <see cref="TerritoryFigures.seaTiles"/> nodes of held land goes to the holder of the nearest held coast, a tie
-    /// to the older seed. Open sea beyond is nobody's.
+    /// to the older seed. Open sea beyond is nobody's. Water TE19 already gave (lakes, straits and bays) counts as coast too, so the coastal tiles
+    /// run on past a strait's held water rather than stopping short behind it.
     /// </summary>
     static void ClaimSea(TerritoryGraph graph, int[] seedOf, TerritorySeed[] seeds, TerritoryFigures f)
     {
@@ -743,7 +950,7 @@ public static class TerritoryRule
         var frontier = new List<int>();
         int count = graph.Count;
         for (int node = 0; node < count; node++)
-            if (seedOf[node] >= 0 && graph.Ground[node] == TerritoryGround.Land) frontier.Add(node);
+            if (seedOf[node] >= 0 && graph.Ground[node] != TerritoryGround.Impassable) frontier.Add(node);
         var reached = new Dictionary<int, int>();
         for (int ring = 0; ring < f.seaTiles && frontier.Count > 0; ring++)
         {

@@ -119,8 +119,13 @@ def territory_figures(path=TERRITORY):
     found = ElementTree.parse(path).getroot().find('.//figures')
     figures = {}
     for element in found if found is not None else []:
+        text = (element.text or '').strip()
+        # A switch (TE19's encloseGround) is read as 1 or 0, as the runner takes every figure as a number.
+        if text.lower() in ('true', 'false'):
+            figures[element.tag] = 1.0 if text.lower() == 'true' else 0.0
+            continue
         try:
-            figures[element.tag] = float((element.text or '').strip())
+            figures[element.tag] = float(text)
         except ValueError:
             continue
     return figures
@@ -395,6 +400,7 @@ def land_text(answer, top=15):
         lines += ['', f"Before the sharing of gaps (up to {outer['fillWidth']} tiles across), held {share(outer['heldBefore'])}: of its fringe, "
                   f"{outer['fringeKept']:,} of {outer['fringeBefore']:,} tiles are still nobody's, and of its deep wild {outer['deepKept']:,} "
                   f"of {outer['deepBefore']:,}."]
+    lines += enclosed_lines(answer.get('enclosed'), top)
     bands = (answer.get('neighbours') or {}).get('bands') or []
     if bands:
         lines += ['', 'Pairs of towns standing near each other, and whether their land meets (one piece, or two that touch); each band counts '
@@ -426,6 +432,42 @@ def land_text(answer, top=15):
         if len(pairs) > top:
             lines.append(f'| {len(pairs) - top} more | |')
     return '\n'.join(lines)
+
+
+STRETCH_LABELS = (('open', 'The open sea (the largest stretch)'), ('one', "One faction's land alone: held by TE19"),
+                  ('sworn', "A sworn enemy's alone: never held"), ('wild', "Some nobody's land"), ('two', "Two or more factions' land"),
+                  ('none', 'No land at all'))
+
+
+def enclosed_lines(e, top=15):
+    """What TE19 gives on TE18's land: impassable ground and water held without it, with its enclosed ground alone, and with its narrow sea."""
+    if not e:
+        return []
+    switch = 'on' if e['encloseGround'] else 'off'
+    lines = ['', f"Enclosed ground and water (TE19: enclosed ground {switch}, narrow sea up to {e['narrowSeaWidth']} tiles across), of "
+             f"{e['impassableTiles']:,} impassable tiles and {e['waterTiles']:,} of water on the world:", '',
+             '| Worked out | Impassable ground held | Water held |', '| --- | --- | --- |']
+    for label, key in (('Without TE19 (water: the coastal tiles)', 'before'), ('With enclosed ground (impassable ground, and lakes past the coastal tiles)', 'enclosed'),
+                       ('With narrow sea too (adds straits and bays)', 'after')):
+        stage = e[key]
+        lines.append(f"| {label} | {stage['impassable']:,} | {stage['water']:,} |")
+    lines += ['', f"All tiles held, land and water: {e['areaBefore']:,} without TE19, {e['areaAfter']:,} with it."]
+    stretches = e.get('stretches') or {}
+    if stretches:
+        lines += ['', "Why the rest stays nobody's: each stretch of impassable ground and water together (as TE19 joins them), by the land "
+                  'beside it, on the land without TE19:', '', '| The land beside it | Stretches | Impassable tiles | Water tiles |',
+                  '| --- | --- | --- | --- |']
+        for key, label in STRETCH_LABELS:
+            row = stretches.get(key)
+            if row:
+                lines.append(f"| {label} | {row['stretches']:,} | {row['impassable']:,} | {row['water']:,} |")
+    factions = e.get('factions') or []
+    if factions:
+        lines += ['', 'Who gained them:', '', '| Faction | Impassable ground | Water |', '| --- | --- | --- |']
+        lines += [f"| {f['name']} | {f['impassable']:,} | {f['water']:,} |" for f in factions[:top]]
+        if len(factions) > top:
+            lines.append(f'| {len(factions) - top} more | | |')
+    return lines
 
 
 def _figures(argv):

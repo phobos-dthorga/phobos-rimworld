@@ -4,6 +4,37 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.791.0] - 2026-12-18 - Draft
+
+TE19 of the territories record (docs/development/territories.md, "TE19 as built"), on the owner's go of 18 Dec 2026 and their card for
+impassable ground and the sea: "That, and lakes and narrow sea enclosed by one faction's land". Counted and replayed on the owner's newest save
+before shipping: 865 tiles of impassable ground in 140 stretches become someone's, and 45 of water; the wars' fronts and border tension do not
+move. No setting is new or has a new default; the two figures are on the territory rules Def.
+
+### Added
+
+- **Mountains and lakes inside a nation are theirs**: impassable ground and lakes with only one faction's land around them are shaded as
+  theirs, and the world map's tile info names them. Nobody can travel over impassable ground or build there, whoever holds it. A mountain range
+  that reaches the open sea, the wild, or another faction's land stays nobody's, and pirates and other factions sworn to be everyone's enemy
+  never gain any this way.
+- **Narrow straits and bays are a nation's waters**: water up to about 6 tiles across between two of one faction's shores is theirs, so a boat
+  there without a passage treaty goes slower, as in their coastal waters.
+
+### Fixed
+
+- **Coastal waters run on past a held strait**: the two tiles of sea off a held coast now reach out from a nation's straits and lakes as well
+  as from its land, so a strait's waters never leave a gap of open sea behind them.
+
+### For modders
+
+- TerritoryRule.EncloseGround and TerritoryRule.NarrowSea run after ShareGaps and before the coastal sea; their figures are encloseGround
+  (true) and narrowSeaWidth (6) on PhobosTerritoryRulesDef, false and 0 to turn each off. Held impassable ground is in TerritoryMap.SeedOf like
+  any held tile: a place founded on a town's land must also check the tile's ground is land.
+
+### Save compatibility
+
+- Nothing is saved: the land is worked out again after a load, so adding or removing this version is safe at any time.
+
 ## [0.790.0] - 2026-12-18 - Draft
 
 The owner's answers to the tracks' cards (docs/development/vehicle-working-machines.md, "Tracks as built"). This entry's first part is the card
