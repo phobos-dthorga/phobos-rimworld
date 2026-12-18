@@ -1150,6 +1150,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
                 {
                     if (states != null) SweepPartHealth();
                     UpdateLiteQuantities();
+                    AdvanceLiteSystems();
                 }
                 Beams.Update();
                 // Any faction's burning vehicle cooks off its ammunition (G13): cheap, read only while it burns.
@@ -1204,6 +1205,30 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         if (!changed) return;
         RecacheStatFactors();
         if (StatFactor(VehicleStatDefOf.MoveSpeed) < 1f && Seen.Wants("vehicles.lite-tier-slowed", Vehicle)) Seen.Note("vehicles.lite-tier-slowed", Vehicle, StatFactor(VehicleStatDefOf.MoveSpeed).ToString("0.##"));
+    }
+
+    /// <summary>
+    /// The systems another faction's vehicle advances quietly on the light tier (Framework 0.793.0; the owner's card wm-track-captured-age of
+    /// 19 Dec 2026, "Only what we saw it drive"): the rules Def's <c>liteTierSystems</c>, today the tracks and their pins. While it moves on a
+    /// map, a rare tick's worth of hours of their flows runs, as the player's would; no stage is judged, so none of theirs takes effect, and a
+    /// captured vehicle takes its stages quietly at its first full look (stagesSettled is never saved). A parked vehicle costs one pather read;
+    /// a moving one, the listed systems' flows.
+    /// </summary>
+    void AdvanceLiteSystems()
+    {
+        List<string> names = Rules.liteTierSystems;
+        if (names.Count == 0 || !Usable || Current.Game == null || !MovingNow) return;
+        EnsureStates();
+        if (states == null) return;
+        double hours = GenTicks.TickRareInterval / (double)GenDate.TicksPerHour;
+        bool any = false;
+        foreach (SystemState state in states)
+        {
+            if (!names.Contains(state.Def.defName) || !Enabled(state)) continue;
+            state.Def.Worker.Advance(ReadingContext(state), hours);
+            any = true;
+        }
+        if (any && Seen.Wants("vehicles.lite-tier-tracks", Vehicle)) Seen.Note("vehicles.lite-tier-tracks", Vehicle);
     }
 
     /// <summary>

@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.793.0] - 2026-12-19 - Draft
+
+The owner's card wm-track-captured-age, "Only what we saw it drive" (docs/development/vehicle-working-machines.md, "Captured tracks"): a
+captured tank's tracks start from what it was seen to drive on the player's maps, with no figure of ours. How another faction's pace and turns
+are counted is the agent's. No setting is new or has a new default.
+
+### Added
+
+- **A captured tank's tracks carry what it was seen to drive**: another faction's tracked vehicle now wears its track pins and stretches its
+  tracks while it drives about your map, as yours do, but none of it shows while it is theirs: it never slows for its tracks, warns or throws
+  one. Capture it and its Systems tab shows what it drove, with no message at the capture. One that only stood still starts as new.
+
+### For modders
+
+- PhobosVehicleRulesDef gains **liteTierSystems** (Rules_VehicleSystems.xml: PhobosVehicleSystem_TrackPins and PhobosVehicleSystem_Tracks): the
+  systems another faction's vehicle advances on the light tier while it moves on a map, their stages never judged. Input_TrackTravel reads
+  MovingNow, and counts an unmeasured speed (the light tier's) at the vehicle's own pace. New seen-in-play key vehicles.lite-tier-tracks.
+
+### Save compatibility
+
+- Safe to add mid-game. Another faction's tracked vehicles already on a map start counting from the first rare look; nothing else changes.
+
 ## [0.792.0] - 2026-12-18 - Draft
 
 Slice F1 of the Fossor excavator, its last part (docs/development/vehicle-excavator.md, "F1 as built"): where a digging arm's pictures sit,

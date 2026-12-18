@@ -1,31 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {
-      "id": "wm-track-captured-age",
-      "question": "A captured tank's tracks start from how far it drove for its owners: what should say how far that was?",
-      "context": "You chose \"by how far it drove for its owners\" (card wm-track-captured). Nothing in the game records that: our trips follow your own vehicles only, other factions' vehicles run no wear, and the game's own records kept on a vehicle count no driving (checked on your save PG5, on another faction's Mongoose). The one figure that grows with how long its faction had it is its age, which Vehicle Framework gives every vehicle it makes and shows on its Health tab. It is drawn at random when the vehicle is made: from about a week to about two years of the game's 60-day years, most near one year. How much of that time it drove would be a figure of ours. Worked through the as-built rules for a war vehicle on soil: at a tenth driven, a typical tank arrives about a tenth worn and a third slack, the oldest a quarter worn and too slack; at a quarter, a typical one a quarter worn and too slack. In both, the slack would be held just below too slack, so no captured tank loses track health the moment it is driven off; taking it up is free.",
-      "options": [
-        {
-          "id": "age-tenth",
-          "label": "Its age, a tenth of it driven",
-          "detail": "Its age as its Health tab shows it, one hour in ten of it on the move on ordinary ground, through the same rules as yours; the slack held below too slack"
-        },
-        {
-          "id": "age-quarter",
-          "label": "Its age, a quarter of it driven",
-          "detail": "One hour in four: most captured tanks want their slack taken up at once, and old ones come with worn pins; the slack held below too slack"
-        },
-        {
-          "id": "seen-only",
-          "label": "Only what we saw it drive",
-          "detail": "No figure of ours: only the hours it drove on your maps before you took it count, so most captured tanks start nearly new"
-        }
-      ],
-      "lean": "age-tenth",
-      "why": "It is the only reading that grows with how long its owners had it, as you chose; the share is one figure of ours, labelled, and gives a captured tank a mechanic's job now and then without ever arriving about to throw a track",
-      "from": "docs/development/vehicle-working-machines.md",
-      "asked": "2026-12-18"
-    }
-  ]
+  "decisions": []
 }

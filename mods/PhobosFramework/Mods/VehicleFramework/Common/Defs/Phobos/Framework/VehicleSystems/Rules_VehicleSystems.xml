@@ -490,6 +490,13 @@
       <li>driverFitness</li>
       <li>darkDriving</li>
     </liteTierQuantities>
+    <!-- Framework 0.793.0 (the owner's card wm-track-captured-age, "Only what we saw it drive"): the systems another faction's vehicle advances
+         quietly while it moves on one of the player's maps. Their readings count, their stages do nothing until it is captured, so a captured
+         tank's tracks carry the hours it was seen to drive, and no raider's tracks slow it or are thrown. -->
+    <liteTierSystems>
+      <li>PhobosVehicleSystem_TrackPins</li>
+      <li>PhobosVehicleSystem_Tracks</li>
+    </liteTierSystems>
   </Phobos.VehicleSystems.PhobosVehicleRulesDef>
 
   <!-- The service: supplies loaded into the vehicle's cargo (hauling), then the work at the vehicle (construction). -->

@@ -1449,4 +1449,10 @@ public class PhobosVehicleRulesDef : PhobosRulesDef
     /// <summary>The quantities another faction's vehicle keeps up on the light tier, by name (Framework 0.123.0; owner, 17 Nov 2026): derived
     /// ones only, read from their inputs on the rare tick, whose stat factors then reach the vehicle (CompPhobosVehicleSystems.UpdateLiteQuantities).</summary>
     public List<string> liteTierQuantities = new();
+    /// <summary>The systems another faction's vehicle advances quietly on the light tier while it moves on a map, by defName (Framework 0.793.0;
+    /// the owner's card wm-track-captured-age of 19 Dec 2026, "Only what we saw it drive"): their flows run as the player's do, but no stage is
+    /// judged, so nothing of theirs takes effect (no slowing, no damage, no message) until the vehicle is the player's and its stages are taken,
+    /// quietly, at its first full look. Today the tracks and their pins: a captured tank's tracks carry what it was seen to drive
+    /// (CompPhobosVehicleSystems.AdvanceLiteSystems).</summary>
+    public List<string> liteTierSystems = new();
 }

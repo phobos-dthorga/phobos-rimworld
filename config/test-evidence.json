@@ -834,6 +834,7 @@
     "2746": [{"key": "vehicles.stage.trackSlack", "variant": "too slack"}],
     "2747": {"parts": {"worn pins": [{"key": "vehicles.stage.trackWear", "variant": "worn"}]}},
     "2760": {"parts": {"a mechanic fits new track pins": ["saved.vehicle-service.PhobosVehicleSystem_TrackPins"]}},
+    "2762": ["vehicles.lite-tier-tracks"],
     "2682": {"parts": {
       "sets solid": [{"key": "framework.heated-line", "variant": "set", "detail": "PhobosChemistry_HeatedPipe*"}],
       "runs again": [{"key": "framework.heated-line", "variant": "runs", "detail": "PhobosChemistry_HeatedPipe*"}]

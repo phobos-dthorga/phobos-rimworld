@@ -215,7 +215,7 @@ So every track in play today wears at the war third, and the figures were chosen
 | **Stony ground** | The tread's own reading (`Input_GroundPathCost`, its curve) | A road 1, soil 1.2, mud, marsh or soft sand 2.5, the worst 3; "Rough ground wears tyres and suspension" off makes all ground a road, as for tread |
 | **Tight turns** | The steering's own reading (`Input_SteeringWork`) | A tracked vehicle steers by skidding its tracks, so a turn at walking pace grinds the pins hardest: up to twice |
 | **War vehicles** | `Input_WarVehicle`, `TrackWearRule.WarShare` | A design of the Military class (as the factory radios and the standard judge it) wears at a third, other authors' tanks included |
-| **Raiders** | The light tier | Another faction's vehicle runs no flows, so its tracks never wear. A captured one starts as new (card below) |
+| **Raiders** | The light tier | Since 0.793.0 (card `wm-track-captured-age`) another faction's vehicle runs its tracks' and pins' flows quietly while it moves on a map, and no stage of theirs is judged: its tracks never slow it, warn or are thrown. A captured one carries what it was seen to drive |
 | **The wear settings** | `MachineWear`, and since 0.790.0 `Input_TrackPace` | Both readings are wear that rises, so "Parts of working machines wear" off stops them and "How fast they wear" scales them. Since 0.790.0 (card `wm-track-figures`) **How fast tracks wear** (D'thorga Framework, General: gentler, as built or harsher, as built by default) halves or doubles both flows as well, the two multiplied together; asked by the setup wizard too, only with Vehicle Framework |
 
 | Reading | Stage | What it does |
@@ -275,6 +275,14 @@ typical one a quarter worn and too slack. The slack would be held just below too
 off; taking it up is free. **Card `wm-track-captured-age`** asks the share (a tenth, the lean; a quarter; or only what we saw it drive) before a figure
 is written. Until it is answered, captured tracks start as new, as built.
 
+**Answered and built (Framework 0.793.0)**: the owner chose **only what we saw it drive** (19 Dec 2026), so no figure of ours. Another faction's
+vehicle advances the systems in the rules Def's new `liteTierSystems` (the tracks and their pins) on the light tier's rare look while it moves on
+a map, through the same flows as the player's: its pace counts as its own (nobody measures it), the ground is read as for the player's, and a
+turn counts as straight (the steering's reading is the full look's). No stage is judged, so raiders' tracks still slow nothing and are never
+thrown (the owner's "raiders none" holds for every effect). Once captured, the first full look takes the stages its readings give, quietly, so
+no message greets the capture. A raid lasts hours against the hundreds a track takes to slacken, so most captured tanks start nearly new. Cost:
+one pather read a rare tick for a parked vehicle, the two systems' flows for a moving one. Seen in play: `vehicles.lite-tier-tracks`, row 2762.
+
 ## The owner's answers (18 Dec 2026)
 
 Asked by question cards on D'thorga Companion's Decisions page the day step 1 was built. Every option offered is kept here. [O]
@@ -287,7 +295,8 @@ Asked by question cards on D'thorga Companion's Decisions page the day step 1 wa
 | `wm-hydraulic-figures` | Keep them as built; halve the heat, dirt and hose ageing; double them | As built | **Keep them as built, as a setting for the player with as built the default** | Framework 0.785.0: **How hard hydraulics run**, gentler, as built or harsher, a factor on the three flows (`Input_HydraulicPace` in `Machines/MachineDrive.cs`, `HydraulicsRule.Pace`); dirt and hoses still follow "How fast they wear" too |
 | `wm-track-figures` | As built (about 500 hours to worn, 100 to slack on a road); half as fast; twice as fast; as built, as a setting for the player | As built | **As built, as a setting for the player** | Framework 0.790.0: **How fast tracks wear**, gentler, as built or harsher, a factor on the pins' wear and the tracks' stretch (`Input_TrackPace`, `TrackFiguresRule.Pace`), the same half and twice as **How hard hydraulics run** (`FigureSteps`); "How fast they wear" still multiplies with it. The setup wizard asks it with Vehicle Framework (`PhobosSetupQ_TrackFigures`: gentle picks Gentler, harsh Harsher) |
 | `wm-track-renewal` | The tyre set, with the pads, as built; a track set of its own (steel and components), a new part; steel and components, raw, with no part | The tyre set | **A track set of its own** | Framework 0.790.0: the **track set** (`PhobosVehicles_TrackSet`, parts bench, sold by the vehicle-parts traders), renewed by **new track pins**, the one service of a new **track pins** system that holds the pins' wear; the slack's service stays free, and the tyres' service renews the tread alone ([tracks as built](#tracks-as-built-18-dec-2026)). Its picture borrows the tyre set's until the owner picks one (`assets/phobos-framework/requests/track-set-paid.json`) |
-| `wm-track-captured` | As new, as built; part worn, as a used machine; by how far it drove for its owners | As new for now | **By how far it drove for its owners** | Not yet: nothing records how far another faction's vehicle drove (below, [Captured tracks](#captured-tracks-what-records-their-use)), so the smallest honest reading went to the owner as card `wm-track-captured-age` before any figure is written; captured tracks start as new until it is answered |
+| `wm-track-captured` | As new, as built; part worn, as a used machine; by how far it drove for its owners | As new for now | **By how far it drove for its owners** | Not yet: nothing records how far another faction's vehicle drove (below, [Captured tracks](#captured-tracks-what-records-their-use)), so the smallest honest reading went to the owner as card `wm-track-captured-age` before any figure is written |
+| `wm-track-captured-age` | Its age, a tenth of it driven; its age, a quarter of it driven; only what we saw it drive | A tenth | **Only what we saw it drive** | Framework 0.793.0: other factions' tracks and pins count their driving on a map quietly (`liteTierSystems`, `AdvanceLiteSystems`), with no effect until captured ([Captured tracks](#captured-tracks-what-records-their-use)) |
 | `wm-ground-wear` | Read the ground with the Fossor; read it now for the Kelly's bit; hours only | With the Fossor | **Read the ground with the Fossor** | **Built**, Framework 0.787.0: the Fossor's digging reads each cell, and the Kelly's bit and the hydraulics' dirt take that reading ([F1 as built](vehicle-excavator.md#f1-as-built-18-dec-2026)) |
 
 ## Who chose what
@@ -300,6 +309,8 @@ Asked by question cards on D'thorga Companion's Decisions page the day step 1 wa
   `onlyWithRole` and the running gear's `comesWith` to reach every tracked design.
 - **Agent, for the track set (0.790.0)**: the pins as a system of their own rather than a second service; its cost (25 steel, 2 components), mass (30 kg),
   value and the pins' service's 3,000 ticks; the slack taken up with the new pins; the tyre set's picture until one is picked.
+- **Agent, for what we saw it drive (0.793.0)**: the light tier advancing whole systems by a rules list rather than per quantity; an unmeasured
+  pace and a straight course for another faction's vehicle; stages taken quietly at capture.
 
 ## What a next game would need
 
