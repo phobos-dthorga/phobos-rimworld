@@ -7,13 +7,15 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 ## [0.785.0] - 2026-12-18 - Draft
 
 The owner's answers to the working machines' cards of 18 Dec 2026 (docs/development/vehicle-working-machines.md, "The owner's answers"),
-for D'thorga Vehicles' dry dock gate and the vehicles of 0.784.0. Settings: one new, "Fault signs on buildings" (General, on), and "Vehicle
-effects" no longer covers buildings.
+for D'thorga Vehicles' dry dock gate and the vehicles of 0.784.0. Settings: "Fault signs on buildings" (General, on) and "How hard hydraulics
+run" (General, as built) are new, and "Vehicle effects" no longer covers buildings.
 
 ### Added
 
 - **Fault signs on buildings have a setting of their own**: "Fault signs on buildings" in D'thorga Framework's General settings turns a
   machine building's smoke and drips on or off, with or without Vehicle Framework. On by default. "Vehicle effects" now covers vehicles only.
+- **Choose how hard hydraulics run**: "How hard hydraulics run" in D'thorga Framework's General settings sets a working machine's oil heat, filter
+  dirt and hose ageing at half, as built (the default) or twice, on vehicles and the dry dock's gate alike.
 
 ## [0.784.0] - 2026-12-18 - Draft
 

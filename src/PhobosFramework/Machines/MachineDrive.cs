@@ -44,3 +44,14 @@ public static class MachineWorkPower
     /// <summary>The machine's power to work, or 1 for a machine whose systems do not say.</summary>
     public static float Of(IMachineHost? host) => host != null && host.TryGetQuantity(Quantity, out float share) ? share : 1f;
 }
+
+/// <summary>
+/// The player's "How hard hydraulics run" step as a factor: 0.5 gentler, 1 as built, 2 harsher (Framework 0.785.0; the owner's card
+/// wm-hydraulic-figures of 18 Dec 2026; <see cref="Phobos.Framework.Rules.HydraulicsRule.Pace"/>). An input of the hydraulics body's working heat,
+/// dirt and hose ageing, so a vehicle and a building follow it alike, without a branch in the body.
+/// </summary>
+public class Input_HydraulicPace : MachineInput
+{
+    protected override float Raw(MachineContext context) =>
+        (float)Phobos.Framework.Rules.HydraulicsRule.Pace(Phobos.Framework.FrameworkMod.Settings.hydraulicFigures);
+}

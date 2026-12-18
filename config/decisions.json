@@ -52,32 +52,6 @@
       "why": "No machine of ours can run two hydraulic jobs at once yet, so building it now changes nothing a player sees and costs a reading on every look.",
       "from": "docs/development/vehicle-working-machines.md",
       "asked": "2026-12-18"
-    },
-    {
-      "id": "wm-hydraulic-figures",
-      "question": "Working machines' hydraulics: are the authored figures right for play?",
-      "context": "Built [A]: steady work holds the oil about 45 degrees above the air (it heats 45 degrees an hour of work and cools toward the air), so it runs hot only in weather above about 37 degrees; over 82 degrees work at 75 %, at 95 rest until cool. A filter wants changing after about 80 hours of work, hoses after about 600 (twice as fast hot). The dock gate's pumps work at its power to work.",
-      "options": [
-        {
-          "id": "as-built",
-          "label": "Keep them as built",
-          "detail": "Heat matters in hot climates and summers; dirt and hoses everywhere"
-        },
-        {
-          "id": "gentler",
-          "label": "Halve the heat, dirt and hose ageing",
-          "detail": "Pauses and services come half as often"
-        },
-        {
-          "id": "harsher",
-          "label": "Double them",
-          "detail": "Oil runs hot even below freezing outside, so hydraulics need watching on every long job"
-        }
-      ],
-      "lean": "as-built",
-      "why": "They follow the real makers' figures in spirit, and 'How fast they wear' already lets a player halve or double the dirt and hose wear without a new setting.",
-      "from": "docs/development/vehicle-working-machines.md",
-      "asked": "2026-12-18"
     }
   ]
 }

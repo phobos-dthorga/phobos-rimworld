@@ -267,6 +267,8 @@
         <factor>45</factor>
         <inputs>
           <li Class="Phobos.VehicleSystems.Input_Work" />
+          <!-- The player's "How hard hydraulics run" (Framework 0.785.0): half, as built or twice. -->
+          <li Class="Phobos.VehicleSystems.Input_HydraulicPace" />
         </inputs>
       </li>
       <li>
@@ -283,6 +285,7 @@
         <factor>0.009</factor>
         <inputs>
           <li Class="Phobos.VehicleSystems.Input_Work" />
+          <li Class="Phobos.VehicleSystems.Input_HydraulicPace" />
         </inputs>
       </li>
       <li>
@@ -292,6 +295,7 @@
         <factor>0.0012</factor>
         <inputs>
           <li Class="Phobos.VehicleSystems.Input_Work" />
+          <li Class="Phobos.VehicleSystems.Input_HydraulicPace" />
           <li Class="Phobos.VehicleSystems.Input_Quantity">
             <quantity>hydraulicOilTemperature</quantity>
             <curve>

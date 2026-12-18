@@ -196,6 +196,14 @@
   <PhobosFramework_SettingMachinesSlowWhenHotDesc>A computer's chips slow themselves from 85 °C and shut it down at 100 °C, and it starts again by itself once cooler. Off, it still warms its room, but never slows or stops for heat.</PhobosFramework_SettingMachinesSlowWhenHotDesc>
   <PhobosFramework_SettingBuildingSigns>Fault signs on buildings</PhobosFramework_SettingBuildingSigns>
   <PhobosFramework_SettingBuildingSignsDesc>On (the default): a machine building shows its faults on the map, as smoke in the colour of what burns, oil smoke from hydraulics run too hot, and drips from a weeping hose. Off: none are drawn, and its faults still show on its tabs and in its messages. Vehicles have their own "Vehicle effects" setting.</PhobosFramework_SettingBuildingSignsDesc>
+  <PhobosFramework_SettingHydraulicFigures>How hard hydraulics run</PhobosFramework_SettingHydraulicFigures>
+  <PhobosFramework_SettingHydraulicFiguresDesc>How fast a working machine's hydraulic oil heats, its filter fills with dirt and its hoses age, on vehicles and buildings alike. The dirt and the hoses follow "How fast they wear" too. It changes at once.</PhobosFramework_SettingHydraulicFiguresDesc>
+  <PhobosFramework_HydraulicFiguresGentler>Gentler</PhobosFramework_HydraulicFiguresGentler>
+  <PhobosFramework_HydraulicFiguresGentlerDesc>Half the heat, dirt and hose ageing: the oil runs hot only in fierce heat, and filters and hoses want changing half as often.</PhobosFramework_HydraulicFiguresGentlerDesc>
+  <PhobosFramework_HydraulicFiguresAsBuilt>As built</PhobosFramework_HydraulicFiguresAsBuilt>
+  <PhobosFramework_HydraulicFiguresAsBuiltDesc>The default: steady work holds the oil about 45 °C above the air, so it runs hot in hot weather; a filter wants changing after about 80 hours of work, the hoses after about 600.</PhobosFramework_HydraulicFiguresAsBuiltDesc>
+  <PhobosFramework_HydraulicFiguresHarsher>Harsher</PhobosFramework_HydraulicFiguresHarsher>
+  <PhobosFramework_HydraulicFiguresHarsherDesc>Twice the heat, dirt and hose ageing: the oil runs hot on a long job even below freezing outside, and filters and hoses want changing twice as often.</PhobosFramework_HydraulicFiguresHarsherDesc>
   <PhobosFramework_SettingStoreFull>When a home's store is full</PhobosFramework_SettingStoreFull>
   <PhobosFramework_SettingStoreFullDesc>What happens when a recon picture, a letter or a copy to print comes to a home whose store (a server rack marked as the home's store) has no room left for it. A home with no store keeps everything at its radio station, and this does not apply.</PhobosFramework_SettingStoreFullDesc>
   <PhobosFramework_StoreFullWaits>It waits at the radio station</PhobosFramework_StoreFullWaits>

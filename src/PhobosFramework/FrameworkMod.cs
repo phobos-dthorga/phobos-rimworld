@@ -173,6 +173,10 @@ public class FrameworkSettings : ModSettings
     /// the owner's card wm-effects-setting-buildings of 18 Dec 2026, "A setting of its own for buildings": until then they followed the vehicles'
     /// "Vehicle effects". On or off only, since a fault's sign is never thinned (FxRule.Density). On by default [A], as the signs were.</summary>
     public bool buildingSigns = true;
+    /// <summary>How hard hydraulics run: the working heat, the filter's dirt and the hoses' ageing at half, as built or twice (Framework 0.785.0, the
+    /// owner's card wm-hydraulic-figures of 18 Dec 2026: "A setting to be decided by the player, with keep them as built, to be the default").
+    /// Dirt and hoses follow "How fast they wear" as well, multiplied together.</summary>
+    public Rules.HydraulicFigures hydraulicFigures = Rules.HydraulicFigures.AsBuilt;
     /// <summary>
     /// What a home's store does when a new file will not fit (Framework 0.640.0; docs/development/computers-kit.md, CK14; the owner's card of 13 Dec 2026,
     /// "Offer all three as settings, in the appropriate areas"). The file waits at the radio station by default [A, the card's lean], so nothing is lost.
@@ -338,6 +342,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref storeHeaterTimes, "PhobosFramework_StoreHeaterTimes", 1f);
         Scribe_Values.Look(ref machinesSlowWhenHot, "PhobosFramework_MachinesSlowWhenHot", true);
         Scribe_Values.Look(ref buildingSigns, "PhobosFramework_BuildingSigns", true);
+        Scribe_Values.Look(ref hydraulicFigures, "PhobosFramework_HydraulicFigures", Rules.HydraulicFigures.AsBuilt);
         Scribe_Values.Look(ref storeFull, "PhobosFramework_StoreFull", Computing.StoreFull.Waits);
         Scribe_Values.Look(ref powerLinesWear, "PhobosFramework_PowerLinesWear", true);
         Scribe_Values.Look(ref powerLinesBurn, "PhobosFramework_PowerLinesBurn");
@@ -676,6 +681,11 @@ public class FrameworkMod : SettingsBookMod
             // MH8: only where some machine of ours runs hot (a computer, Framework 0.631.0).
             if (Machines.MachineKinds.AnyHeat)
                 list.Check("PhobosFramework_SettingMachinesSlowWhenHot".Translate(), ref s.machinesSlowWhenHot, Defaults.machinesSlowWhenHot, "PhobosFramework_SettingMachinesSlowWhenHotDesc".Translate());
+            // Framework 0.785.0 (wm-hydraulic-figures): where something can carry hydraulics, a vehicle or the dry dock's gate.
+            if (OptionalMods.IsActive(OptionalMods.VehicleFramework) || Machines.MachineKinds.Any)
+                list.Radio("PhobosFramework_SettingHydraulicFigures".Translate(), ref s.hydraulicFigures, Defaults.hydraulicFigures,
+                    (Rules.HydraulicFigures[])System.Enum.GetValues(typeof(Rules.HydraulicFigures)), x => ("PhobosFramework_HydraulicFigures" + x).Translate(),
+                    x => ("PhobosFramework_HydraulicFigures" + x + "Desc").Translate(), "PhobosFramework_SettingHydraulicFiguresDesc".Translate());
             // Framework 0.785.0 (wm-effects-setting-buildings): only where some building runs on the machine model.
             if (Machines.MachineKinds.Any)
                 list.Check("PhobosFramework_SettingBuildingSigns".Translate(), ref s.buildingSigns, Defaults.buildingSigns, "PhobosFramework_SettingBuildingSignsDesc".Translate());

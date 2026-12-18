@@ -18,7 +18,7 @@ systems/parts for our vehicles", and then: "Are we reusing our unified kits wher
 - **Saved names stay.** `hydraulicFluid`, `hydraulicPressure` and `hydraulicSupply` keep their names and meanings [code], so older saves load as
   they are. New readings start in good order on an old vehicle.
 - **All of it counts as wear**, so the existing settings "Parts of working machines wear" and "How fast they wear" already govern it [code].
-  **No new setting is needed** [A].
+  **No new setting was needed** [A]; the owner chose one all the same, for how hard hydraulics run ([the answers](#the-owners-answers-18-dec-2026)).
 
 ## Who gets what
 
@@ -200,6 +200,7 @@ Asked by question cards on D'thorga Companion's Decisions page the day step 1 wa
 | Card | Options offered | The agent's lean [A] | The owner chose [O] | Built |
 | --- | --- | --- | --- | --- |
 | `wm-effects-setting-buildings` | One setting for both, as built (relabelled "Machine effects" later); a setting of its own for buildings | Its own | **A setting of its own for buildings** | Framework 0.785.0: **Fault signs on buildings**, on or off (a fault's sign is never thinned, so Light would do nothing on a building) |
+| `wm-hydraulic-figures` | Keep them as built; halve the heat, dirt and hose ageing; double them | As built | **Keep them as built, as a setting for the player with as built the default** | Framework 0.785.0: **How hard hydraulics run**, gentler, as built or harsher, a factor on the three flows (`Input_HydraulicPace` in `Machines/MachineDrive.cs`, `HydraulicsRule.Pace`); dirt and hoses still follow "How fast they wear" too |
 | `wm-ground-wear` | Read the ground with the Fossor; read it now for the Kelly's bit; hours only | With the Fossor | **Read the ground with the Fossor** | Waits for the Fossor's digging |
 
 ## Who chose what
