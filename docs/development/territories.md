@@ -1,13 +1,15 @@
 # Territories of ours (15 Dec 2026)
 
-**Status (16 Dec 2026):** part (a) is built (Framework 0.695.0, Signals and Society 0.482.0): TE1 to TE16, the land, its picture and
+**Status (18 Dec 2026):** part (a) is built (Framework 0.695.0, Signals and Society 0.482.0): TE1 to TE16, the land, its picture and
 button, the inspect line, the news and the service, [as built](#as-built-framework-06950). The gaps between a faction's own land are
 filled since Framework 0.699.0 ([TE5](#the-rows), the owner's go of 15 Dec 2026; [the replay's figures](#filling-the-gaps-framework-06990)), and near towns of one faction are joined since 0.717.0 ([the owner's card](#joining-near-towns-framework-07170)). Part (b), fronts and tension on land (TE17), is not
 built yet: [the war replay](#the-war-replay-15-dec-2026) that was to come first is built (Framework 0.698.0, with TE17's rules, which nothing
 in the game reads yet), and it moved TE17's wild land from 6 steps to 20. Designed with the owner's seven answers by card (T1 to T7, [below](#the-cards));
 **the owner gave the go to build** (15 Dec 2026), and [the hand-off](territories-handoff.md) says where things are. **Passage** (slice 7 of [client states, wars and diplomacy](client-states-wars-diplomacy.md)) is
 built on it since 16 Dec 2026 (the owner's card passage-treaty, "Build it now"): [PA1 to PA12](#passage-16-dec-2026). **A home on another's land** is worked
-out since the same day (the owner's card territory-land-cause): [below](#whose-land-a-home-is-on-16-dec-2026).
+out since the same day (the owner's card territory-land-cause): [below](#whose-land-a-home-is-on-16-dec-2026). **Filling between towns and
+factions** (the owner's words with card `wi4-land`, 18 Dec 2026) is designed, not built: [the count on the owner's save, TE18 and four
+cards](#filling-between-towns-and-factions-18-dec-2026); it waits for the owner's answers and go.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code or a save.
 
@@ -349,6 +351,126 @@ all, **the wait at the border and the slower going** of travellers without leave
 | PA11 | **No toll: the slower going is enough** (the owner's answer to `passage-toll`, 17 Dec 2026) [O]. A duty on the goods carried (the Sound Dues' way), or goodwill lost for crossing without leave, was offered as a cost the treaty would also lift; neither is built, so crossing takes only time from the player | card `passage-toll`, answered |
 | PA12 | **For other games** (the shared rule). `CrossingRule` is game-free: a step's ticks, whether its land is charged, whether the step crosses a border. A next game supplies its holders (its own territory) and its step hook; the figures live on the territory's rules Def | [A] |
 
+## Filling between towns and factions (18 Dec 2026)
+
+**Design only, waiting for the owner's four cards and then their go.** Nothing here is built.
+
+The owner, answering world industry's card `wi4-land` (18 Dec 2026) [O]: "We need to fix the longstanding issue of borders/territory not
+filling out in-between the towns/cities/factions/etc, with some exceptions, of course." It matters beyond the look: a town of
+[world industry, slice 4](world-industry-slice-4.md) may found a mine or a farm **only on its own land**, so land that stays nobody's is
+ground no town can use.
+
+**Read this first.**
+
+- **Today 86 tiles in 100 of the owner's land are nobody's.** Held: 50,661 of 357,725 land tiles (14.2%) [C].
+- **A wider join cannot fix it** [C]. Joins (`joinSteps`) only fill gaps *inside one faction's land*. The land *between two factions*
+  stays nobody's whatever the figure is, because the rule keeps a join off ground two factions' joins both reach (TE5). Filling between
+  factions needs a new step in the rule, not a new figure.
+- **Fronts and tension read the land** (TE17). Land that fills to a shared line changes how far apart two factions are, so the war
+  replay (`totals`, `tension`) is run on the chosen design **before** anything ships, as it was for TE17 and TE5.
+- **Every figure below is the agent's proposal [A], for the owner's cards**; the counts are read from the owner's newest save [C].
+
+### The count (newest save, 18 Dec 2026)
+
+Made with **`python scripts/war-replay.py land`**, new in this change: from every separate piece of held land at once, a search over
+nobody's land only (never over water, impassable ground or anyone's land), keeping each unheld tile's two nearest pieces. A tile with two
+pieces near it lies in a **gap**: as wide as its two distances added, less one, counted in tiles. Both pieces held by one faction (towns it
+holds until the peace included) is a gap **inside one faction's land**; pieces of two factions is a gap **between two factions**. A tile
+near only one piece is that piece's **fringe**; one far from all is **deep wild**. It counts in plain tiles, not ground cost: a measure of
+shape, not of the rule [A].
+
+| Gap up to (tiles across) | Inside one faction's land | Between two factions' | With pirates or another sworn enemy on one side | Land held if all were filled |
+| --- | --- | --- | --- | --- |
+| 6 | 10 | 779 | 92 | 51,450 (14.4%) |
+| 10 | 1,411 | 2,302 | 224 | 54,374 (15.2%) |
+| 20 | 33,235 | 16,206 | 1,162 | 100,102 (28.0%) |
+| 30 | 82,947 | 42,892 | 2,657 | 176,500 (49.3%) |
+| 40 | 133,715 | 64,675 | 3,401 | 249,051 (69.6%) |
+
+Each row includes the narrower ones. Beyond a 40-tile gap: **12,869** tiles within 10 tiles of one piece only (fringe), **90,381** deep
+wild, and **5,424** on ground no held land reaches (islands and cut-off valleys with no town). **Impassable ground**, never anyone's land
+today: **14,388** tiles more [C].
+
+**Gaps up to 30 tiles, inside one faction's land** (the largest; `land` lists all 14): Esdio 15,125 nobody's tiles in its gaps (its land
+now 8,667), Mil'Tannek Coalition 13,519 (6,348), The Cannibal Lineup 11,958 (8,288), The Fallen Empire 9,020 (4,960), Anlium 5,823
+(4,111), Moinmoil 5,659 (5,036). For most factions the gaps inside their own land are **larger than the land they hold**.
+
+**Gaps up to 30 tiles, between two factions** (30 pairs; the largest): Moinmoil and the 688th Logistic Division 4,092, Hinistia and The
+Cannibal Lineup 3,248, Hinistia and Anlium 2,539, Mil'Tannek Coalition and Thobel Nation 2,442, The Cannibal Lineup and the Western
+Republic 2,348.
+
+**Why the joins leave so much** [C, `TerritoryRule.JoinTowns`]: a join counts tiles from one town's own tile to the other's, so towns more
+than 20 tiles apart are never joined (a quarter of same-faction neighbours stand further than 19.9 tiles, 15 Dec 2026), and it takes only a
+narrow lens between the two (each tile whose distances to both add to no more than 1.3 times theirs), so three towns in a triangle leave
+the middle open, and the wide land beside a lens stays nobody's. The 6- and 10-tile rows show what the closing and the pockets
+already do: gaps that narrow are nearly all filled.
+
+**The same count with a wider join** (`land --set joinSteps=N`) [C]:
+
+| joinSteps | Land held | Gaps up to 30 inside one faction | Gaps up to 30 between two | Fringe | Worker time of the spread |
+| --- | --- | --- | --- | --- | --- |
+| **20 (now)** | **50,661 (14.2%)** | **82,947** | **42,892** | **12,869** | **130 ms** |
+| 30 | 98,276 (27.5%) | 31,038 | 47,349 | 28,688 | 244 ms |
+| 40 | 155,309 (43.4%) | 13,421 | 44,030 | 31,383 | (not timed) |
+
+Wider joins fill a faction's own gaps, but **the gap between factions does not shrink** (42,892 to 47,349 to 44,030), and the fringe more
+than doubles: lenses between far towns bulge out into open wild land, which is not "in between" anything. So the agent does not propose a
+wider join [A].
+
+### The proposed rule (TE18) [A]
+
+**TE18, sharing the gap.** After the joins, the closing and the pockets (TE5), every tile of nobody's land that lies in a gap **no wider
+than the fill width** (card `te-fill-width`) goes to the **nearer** of its two pieces of land, the older town on a tie, so nothing is
+rolled. Counted in tiles over nobody's land only, as the `land` report counts, so a fill never crosses the sea, impassable ground or
+another's land. A tile goes to the town whose piece reached it, so `Territory.TownAt` names a town for every filled tile and world
+industry can found a place there.
+
+- **Inside one faction's land** the gap closes: the faction's towns become one land.
+- **Between two factions** the gap is shared out to a line halfway, so the two meet and a border is drawn between them, as RimPacts'
+  claims do (card `te-fill-between` offers a strip of nobody's land along that line instead, or no filling between factions at all).
+- **A town held until the peace** stays its own piece (the owner's card of 15 Dec 2026: "Keep them apart"): a gap between it and its
+  holder's land is shared to a line, as between two factions, never closed [A].
+- **Fringe and deep wild stay nobody's**: land beyond the fill width, and land no second piece is near, is the wild between nations the
+  owner chose with card T1 ("Bounded by town size").
+- **Exceptions** are the owner's to say (cards `te-fill-sworn`, `te-fill-ground`): pirates and other sworn enemies, impassable ground
+  inside a faction's land, and the sea.
+
+**What it costs** [A, to be measured]: one search from the edges of held land, at most half the fill width deep, over the same arrays on the
+worker thread; the `land` report does the same search, unbounded, in well under a second outside the game. The picture draws about six
+mesh points a held tile, so at a fill width of 30 about 176,000 held tiles is about a million points, against 300,000 today and two million
+for the whole world (TE1's note). **A recording before and after**, on the owner's word, as the rest of territory still waits for.
+
+**What it changes elsewhere** [A]: fronts by land already reach across 20 steps of nobody's land (TE17), so most pairs that meet over a
+shared gap already face each other; their shared-edge counts rise where they now touch. Passage (PA2, PA3) charges more of a caravan's way,
+since more land is someone's. World industry gains ground for places. Each is replayed (`war-replay.py totals`, `tension`) before the build
+ships.
+
+### The filling cards
+
+Four, put in `config/decisions.json` on 18 Dec 2026 (from this record), each with the agent's lean first.
+
+- **`te-fill-width`, how wide a gap fills.**
+  - *Up to 30 tiles across* (the lean): about half the land held (49%); nearly every pair of neighbouring towns is joined, and the wild
+    stays wild between distant ones.
+  - *Up to 20 tiles*: 28% held; a faction's close towns become one land, but many still stand apart.
+  - *Up to 40 tiles*: 70% held; little wild land is left between nations.
+  - *The whole reachable world, as RimPacts*: every tile a town can reach is someone's (98%); goes back on card T1's "bounded" answer,
+    and doubles the picture's cost again.
+- **`te-fill-between`, where two factions' gaps meet.**
+  - *Shared to a line halfway, so they meet* (the lean): the look the owner asked for; a border drawn between them.
+  - *Shared, keeping a strip of nobody's land 2 tiles wide along the line*: a visible no man's land between nations.
+  - *Not filled between factions*: only each faction's own gaps close; about 43,000 tiles stay nobody's between them.
+- **`te-fill-sworn`, pirates and other sworn enemies.**
+  - *Their land is never grown by the fill* (the lean): pirate holds stay small strongholds, not nations, as RimPacts' 5 steps keep
+    them; a neighbour's fill reaches up to their land. 2,657 tiles of gaps up to 30 have one on a side.
+  - *Filled like anyone else's*.
+- **`te-fill-ground`, impassable ground and the sea.**
+  - *Never anyone's, as now* (the lean): no town can use either, and a caravan never crosses impassable ground, so the picture's holes
+    are honest. The sea keeps TE2's 2 tiles off a held coast.
+  - *Impassable ground surrounded by one faction's land is shaded as theirs*: the picture without holes; it gives nothing else, since no
+    place may stand there. Not counted yet; the build would count it first.
+  - *That, and lakes and narrow sea surrounded by one faction's land too*.
+
 ## What comes next
 
 1. **The build, on the owner's go**, in two parts: (a) the rule and its tests, the service, the working-out, the picture and its button,
@@ -359,3 +481,6 @@ all, **the wait at the border and the slower going** of travellers without leave
 4. **A replay of past wars on land** before (b) ships: built ([above](#the-war-replay-15-dec-2026), Framework 0.698.0). Part (b) now
    reads `TerritoryRule.Facing` from the working-out on its worker thread, passes `faces` to the World War's and the ordinary wars' fronts,
    and counts tension's Border part by `WarTensionRule.BorderByLand`.
+5. **Filling between towns and factions** (TE18, [above](#filling-between-towns-and-factions-18-dec-2026)): the owner's four cards
+   (`te-fill-width`, `te-fill-between`, `te-fill-sworn`, `te-fill-ground`), then the war replay on the chosen design, then the build on
+   the owner's go. It comes before world industry slice 4's founding (its piece 4), which may put a place only on a town's own land.

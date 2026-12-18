@@ -343,9 +343,10 @@ before slice 4's founding (piece 4): a town may found a place only on its own la
 town can use. Since Framework 0.699.0 and 0.717.0, territory fills gaps up to about 6 tiles across, joins near towns of one faction
 within 20 steps, and gives a faction pockets of 30 tiles or fewer ([TE5](territories.md#the-rows)). **The owner sees land still not
 filling out between towns, factions and cities.** What "with some exceptions" means (impassable ground, the sea, the wild land between two
-factions' borders, pirates' short reach) is the owner's to say, and **is held for the morning** (the owner's word of 18 Dec 2026, through
-another session: "Hold any new questions for the morning"). The work goes in [the territories record](territories.md), with
-`war-replay.py` and a copy of the owner's save to count what is left unheld before and after.
+factions' borders, pirates' short reach) is the owner's to say. **Counted and designed the same day**, in [the territories
+record](territories.md#filling-between-towns-and-factions-18-dec-2026): 86 land tiles in 100 are nobody's on the owner's newest save
+(`war-replay.py land`), a wider join cannot fill between two factions, and TE18 (sharing each gap to the nearer town) waits on four
+`te-fill-` cards and the owner's go.
 
 ## What another game would need
 

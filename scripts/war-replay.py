@@ -13,6 +13,8 @@ really stands.
     python scripts/war-replay.py totals                          fronts by distance and by land side by side, with the war as it stands
     python scripts/war-replay.py totals --set frontWildSteps=4   the same, with a changed figure in the land run
     python scripts/war-replay.py tension                         each pair's border part now: facing towns against shared edges
+    python scripts/war-replay.py land                            where the land nobody holds lies: gaps inside a faction, between two, wild
+    python scripts/war-replay.py land --set joinSteps=30         the same with a changed territory figure
     python scripts/war-replay.py inputs --save PG1               only print the history, as JSON
 
 A thin caller for phobos-modkit's `replay` command (the pinned submodule; its guide is docs/replay.md there), which joins this script's
@@ -364,6 +366,44 @@ def tension_text(answer, top=30):
     return '\n'.join(lines)
 
 
+def land_text(answer, top=15):
+    """Where the land nobody holds lies (card wi4-land, 18 Dec 2026): gaps within one faction's land, between two factions', fringe and deep wild."""
+    u = answer.get('unheld')
+    if not u:
+        return 'The replay gave no unheld-land figures.'
+    tiles, held = u['landTiles'], u['held']
+
+    def share(n):
+        return f'{n:,} ({100 * n / tiles:.1f}%)'
+
+    lines = [f"Land tiles: {tiles:,}; held {share(held)}; nobody's {share(u['unheld'])}. Impassable ground, never land of anyone's: "
+             f"{u['impassableTiles']:,} tiles more.", '',
+             "Nobody's land in a gap between two separate pieces of held land, by the gap's width (tiles across, counted in steps over nobody's "
+             "land, never across water, impassable ground or another's land); each row includes the narrower ones:", '',
+             "| Gap up to | Inside one faction's land | Between two factions' | of which a sworn enemy's (pirates and the like) on one side | "
+             "Held if all were filled |", '| --- | --- | --- | --- | --- |']
+    for row in u['widths']:
+        lines.append(f"| {row['width']} | {row['withinOne']:,} | {row['betweenTwo']:,} | {row['betweenSworn']:,} | "
+                     f"{share(held + row['withinOne'] + row['betweenTwo'])} |")
+    widest = u['widths'][-1]['width'] if u['widths'] else 0
+    lines += ['', f"Beyond a {widest}-tile gap: {u['fringe']:,} tiles within {u['fringeSteps']} steps of one piece only (its fringe), "
+              f"{u['deep']:,} deeper in the wild, and {u['noTown']:,} on ground no held land reaches (islands, cut-off valleys)."]
+    factions, pairs = u.get('factions') or [], u.get('pairs') or []
+    if factions:
+        lines += ['', f"Gaps up to {u['tableWidth']} tiles inside one faction's land, by faction:", '',
+                  '| Faction | Nobody\'s tiles in its gaps | Its land now |', '| --- | --- | --- |']
+        lines += [f"| {f['name']}{' (sworn enemy)' if f['sworn'] else ''} | {f['tiles']:,} | {f['area']:,} |" for f in factions[:top]]
+        if len(factions) > top:
+            lines.append(f'| {len(factions) - top} more | | |')
+    if pairs:
+        lines += ['', f"Gaps up to {u['tableWidth']} tiles between two factions' land, by pair:", '', '| Pair | Nobody\'s tiles between |',
+                  '| --- | --- |']
+        lines += [f"| {p['a']} and {p['b']}{' (a sworn enemy)' if p['sworn'] else ''} | {p['tiles']:,} |" for p in pairs[:top]]
+        if len(pairs) > top:
+            lines.append(f'| {len(pairs) - top} more | |')
+    return '\n'.join(lines)
+
+
 def _figures(argv):
     figures = {}
     for i, word in enumerate(argv):
@@ -396,10 +436,11 @@ def main(argv=None, out=None):
         if argv[:1] == ['inputs']:
             out.write(json.dumps(build_inputs(save)) + '\n')
             return 0
-        if argv[:1] == ['tension']:
+        if argv[:1] in (['tension'], ['land']):
             inputs = build_inputs(save)
             inputs['mode'] = 'tension'
-            out.write(tension_text(_run_runner({'figures': _figures(argv), 'inputs': inputs})) + '\n')
+            answer = _run_runner({'figures': _figures(argv), 'inputs': inputs})
+            out.write((tension_text(answer) if argv[0] == 'tension' else land_text(answer)) + '\n')
             return 0
     except (ReplayInputsError, subprocess.CalledProcessError) as problem:
         print(problem, file=sys.stderr)

@@ -149,7 +149,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Her tubes, our missile and a missile defence](strategic-submarine-tubes.md) (17 Dec 2026): Part H and SB62, TB1-TB27. Silos, defence and her tubes built.
 - [Her yard: building her, keeping her, and the tools](strategic-submarine-yard.md) (17 Dec 2026): Part L, YD1-YD34. Dock, four stages built.
 - [Her people](strategic-submarine-people.md) (18 Dec 2026): the submarine's Part E, PE1-PE36: watches, comforts, daylight, mail, sickness. Design, answered.
-- [Loss, escape and raising her](strategic-submarine-loss.md) (18 Dec 2026): Part K, LS1-LS34: loss, escape, rescue, the wreck. Design; nine cards.
+- [Loss, escape and raising her](strategic-submarine-loss.md) (18 Dec 2026): Part K, LS1-LS34: loss, escape, rescue, the wreck. Design, answered.
 - [What the world makes of her](strategic-submarine-world.md) (18 Dec 2026): Part I, WM1-WM38: deterrence, treaties, ports, strikes. Design; eight cards.
 - [Strategic submarine hand-off](strategic-submarine-handoff.md) (15 Dec 2026): starting rooms that close; steps 1 and 2 built, step 3 waits for CB0.
 - [Depth, being found and being hit](submarine-finding-and-depth.md) (15 Dec 2026): Part F: depth ladder, finding by sums. Built (0.729.0); the rest has cards.
@@ -341,7 +341,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Wars of ours hand-off](wars-of-ours-handoff.md) (14 Dec 2026): building slice 6 (WA1 to WA13) in six steps; steps 1-5 built, WA11 moved to diplomacy.
 - [Diplomacy hand-off](diplomacy-handoff.md) (15 Dec 2026): slice 7's step 1 (WA11, trust, five treaties, the page). Built (Radio 0.480.0).
 - [A home with a client state](settling-people-with-clients.md) (15 Dec 2026): refugees and your own people settle at its towns, NC1 to NC12, answered. Design.
-- [Territories of ours](territories.md) (15 Dec 2026): faction land on the world map, TE1 to TE17. Part (a) built (Framework 0.695.0); TE17 not yet.
+- [Territories of ours](territories.md) (15 Dec 2026): faction land, TE1 to TE18. Part (a) built (Framework 0.695.0); TE17 and TE18 not yet.
 - [Territories hand-off](territories-handoff.md) (15 Dec 2026): for the session that builds territories; where things are, gotchas. Part (a) built.
 - [Factions that plan their attacks](faction-attacks.md) (15 Dec 2026): attacks with a reason and stages; FA1 to FA124. Slices 1 to 3 built.
 - [Faction attacks hand-off](faction-attacks-handoff.md) (15 Dec 2026): for the session that starts slice 1, the knowledge kit; done.

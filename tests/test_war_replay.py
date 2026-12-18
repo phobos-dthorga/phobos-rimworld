@@ -70,5 +70,31 @@ class Tension(unittest.TestCase):
         self.assertIn('Pairs meeting: 1 by facing towns, 1 by land.', text)
 
 
+class Unheld(unittest.TestCase):
+    def answer(self):
+        return {'unheld': {
+            'landTiles': 1000, 'impassableTiles': 50, 'held': 200, 'unheld': 800, 'fringe': 40, 'deep': 300, 'noTown': 10, 'fringeSteps': 10,
+            'tableWidth': 30,
+            'widths': [{'width': 10, 'withinOne': 100, 'betweenTwo': 50, 'betweenSworn': 5},
+                       {'width': 40, 'withinOne': 300, 'betweenTwo': 150, 'betweenSworn': 20}],
+            'factions': [{'name': 'North', 'sworn': False, 'tiles': 120, 'area': 90}],
+            'pairs': [{'a': 'North', 'b': 'Raiders', 'sworn': True, 'tiles': 30}]}}
+
+    def test_each_gap_width_says_what_filling_it_would_hold(self):
+        text = war.land_text(self.answer())
+        self.assertIn("held 200 (20.0%); nobody's 800 (80.0%)", text)
+        self.assertIn('| 10 | 100 | 50 | 5 | 350 (35.0%) |', text)
+        self.assertIn('| 40 | 300 | 150 | 20 | 650 (65.0%) |', text)
+        self.assertIn('Beyond a 40-tile gap: 40 tiles within 10 steps', text)
+
+    def test_factions_and_pairs_are_named_with_sworn_enemies_marked(self):
+        text = war.land_text(self.answer())
+        self.assertIn('| North | 120 | 90 |', text)
+        self.assertIn('| North and Raiders (a sworn enemy) | 30 |', text)
+
+    def test_an_answer_without_the_figures_says_so(self):
+        self.assertIn('no unheld-land figures', war.land_text({}))
+
+
 if __name__ == '__main__':
     unittest.main()

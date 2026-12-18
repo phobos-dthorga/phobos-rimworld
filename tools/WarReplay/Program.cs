@@ -409,6 +409,7 @@ public static class Program
             ["closeSteps"] = territory.closeSteps, ["gapMost"] = territory.gapMost, ["joinSteps"] = territory.joinSteps,
             ["pieces"] = Pieces(world.Graph, land), ["piecesUnfilled"] = Pieces(world.Graph, bare),
         };
+        answer["unheld"] = Unheld(world, land);
         answer["borderWeight"] = wars.borderWeight;
         answer["borderFull"] = wars.borderFull;
         answer["borderEdgesFull"] = wars.borderEdgesFull;
@@ -426,18 +427,22 @@ public static class Program
     /// How many separate pieces the land falls into (0.716.0): land tiles of one land group (a holder and an owner) joined through each other, so a
     /// faction whose towns stand as separate blobs counts one piece for each.
     /// </summary>
-    static int Pieces(TerritoryGraph graph, TerritoryMap map)
+    static int Pieces(TerritoryGraph graph, TerritoryMap map) => PieceIds(graph, map, out _);
+
+    /// <summary>Each held land tile's piece (as <see cref="Pieces"/> counts them), -1 elsewhere; the count of pieces is returned.</summary>
+    static int PieceIds(TerritoryGraph graph, TerritoryMap map, out int[] piece)
     {
         int count = graph.Count, pieces = 0;
-        var seen = new bool[count];
+        piece = new int[count];
+        Array.Fill(piece, -1);
         var stack = new Stack<int>();
         (int, int) Group(int node) => (map.Seeds[map.SeedOf[node]].Holder, map.Seeds[map.SeedOf[node]].Owner);
         for (int start = 0; start < count; start++)
         {
-            if (seen[start] || map.SeedOf[start] < 0 || graph.Ground[start] != TerritoryGround.Land) continue;
-            pieces++;
+            if (piece[start] >= 0 || map.SeedOf[start] < 0 || graph.Ground[start] != TerritoryGround.Land) continue;
+            int id = pieces++;
             (int, int) group = Group(start);
-            seen[start] = true;
+            piece[start] = id;
             stack.Push(start);
             while (stack.Count > 0)
             {
@@ -445,13 +450,125 @@ public static class Program
                 for (int i = graph.Offsets[at], end = graph.Offsets[at + 1]; i < end; i++)
                 {
                     int next = graph.Neighbours[i];
-                    if (seen[next] || map.SeedOf[next] < 0 || graph.Ground[next] != TerritoryGround.Land || Group(next) != group) continue;
-                    seen[next] = true;
+                    if (piece[next] >= 0 || map.SeedOf[next] < 0 || graph.Ground[next] != TerritoryGround.Land || Group(next) != group) continue;
+                    piece[next] = id;
                     stack.Push(next);
                 }
             }
         }
         return pieces;
+    }
+
+    /// <summary>The widths of gap the unheld-land report sorts by, in tiles across.</summary>
+    static readonly int[] GapWidths = { 6, 10, 20, 30, 40 };
+
+    /// <summary>The gap width the per-faction and per-pair tables count to.</summary>
+    const int TableWidth = 30;
+
+    /// <summary>How near held land a tile counts as its fringe, in steps, when no second piece is near.</summary>
+    const int FringeSteps = 10;
+
+    /// <summary>
+    /// Where the land nobody holds lies (card wi4-land, 18 Dec 2026): from every piece of held land at once, a search in steps over unheld land
+    /// only (never across water, impassable ground or anyone's land), keeping for each unheld tile its two nearest separate pieces. A tile with two
+    /// pieces near enough lies in a gap between them, as wide as its two distances less one: within one faction's land (both pieces held by it,
+    /// towns it holds until the peace included) or between two factions'. A tile near only one piece is its fringe; one far from all is deep wild;
+    /// one no held land reaches stands on ground with no town (an island, a cut-off valley). Steps, not ground cost: a report of shape, not the
+    /// rule's own measure.
+    /// </summary>
+    static JsonObject Unheld(World world, TerritoryMap land)
+    {
+        TerritoryGraph graph = world.Graph;
+        int count = graph.Count;
+        int pieces = PieceIds(graph, land, out int[] piece);
+        var label1 = new int[count];
+        var label2 = new int[count];
+        var dist1 = new int[count];
+        var dist2 = new int[count];
+        Array.Fill(label1, -1);
+        Array.Fill(label2, -1);
+        var queue = new Queue<(int Node, int Label, int Dist)>();
+        for (int n = 0; n < count; n++)
+            if (piece[n] >= 0) queue.Enqueue((n, piece[n], 0));
+        while (queue.Count > 0)
+        {
+            (int at, int label, int dist) = queue.Dequeue();
+            for (int i = graph.Offsets[at], end = graph.Offsets[at + 1]; i < end; i++)
+            {
+                int next = graph.Neighbours[i];
+                if (land.SeedOf[next] >= 0 || graph.Ground[next] != TerritoryGround.Land || label1[next] == label || label2[next] == label) continue;
+                if (label1[next] < 0) { label1[next] = label; dist1[next] = dist + 1; }
+                else if (label2[next] < 0) { label2[next] = label; dist2[next] = dist + 1; }
+                else continue;
+                queue.Enqueue((next, label, dist + 1));
+            }
+        }
+        // Each piece's holder (who has it now), and whether that faction is a sworn enemy of all (pirates and the like).
+        var holderOf = new int[pieces];
+        for (int n = 0; n < count; n++)
+            if (piece[n] >= 0) holderOf[piece[n]] = land.Seeds[land.SeedOf[n]].Holder;
+        bool Sworn(int holder) => world.Factions.TryGetValue(holder, out Faction? f) && f.PermanentEnemy;
+        string Name(int holder) => world.Factions.TryGetValue(holder, out Faction? f) ? f.Name : "?";
+        int widest = GapWidths[^1];
+        var withinOne = new int[GapWidths.Length];
+        var betweenTwo = new int[GapWidths.Length];
+        var betweenSworn = new int[GapWidths.Length];
+        int fringe = 0, deep = 0, noTown = 0, unheld = 0;
+        var byFaction = new Dictionary<int, int>();
+        var byPair = new Dictionary<(int, int), int>();
+        for (int n = 0; n < count; n++)
+        {
+            if (graph.Ground[n] != TerritoryGround.Land || land.SeedOf[n] >= 0) continue;
+            unheld++;
+            if (label1[n] < 0) { noTown++; continue; }
+            int width = label2[n] >= 0 ? dist1[n] + dist2[n] - 1 : int.MaxValue;
+            if (width <= widest)
+            {
+                int a = holderOf[label1[n]], b = holderOf[label2[n]];
+                for (int w = 0; w < GapWidths.Length; w++)
+                {
+                    if (width > GapWidths[w]) continue;
+                    if (a == b) withinOne[w]++;
+                    else
+                    {
+                        betweenTwo[w]++;
+                        if (Sworn(a) || Sworn(b)) betweenSworn[w]++;
+                    }
+                }
+                if (width <= TableWidth)
+                {
+                    if (a == b) byFaction[a] = byFaction.GetValueOrDefault(a) + 1;
+                    else
+                    {
+                        var key = a < b ? (a, b) : (b, a);
+                        byPair[key] = byPair.GetValueOrDefault(key) + 1;
+                    }
+                }
+                continue;
+            }
+            if (dist1[n] <= FringeSteps) fringe++;
+            else deep++;
+        }
+        return new JsonObject
+        {
+            ["landTiles"] = graph.Ground.Count(static g => g == TerritoryGround.Land),
+            ["impassableTiles"] = graph.Ground.Count(static g => g == TerritoryGround.Impassable),
+            ["held"] = Enumerable.Range(0, count).Count(n => land.SeedOf[n] >= 0 && graph.Ground[n] == TerritoryGround.Land),
+            ["unheld"] = unheld, ["fringe"] = fringe, ["deep"] = deep, ["noTown"] = noTown, ["fringeSteps"] = FringeSteps,
+            ["tableWidth"] = TableWidth,
+            ["widths"] = new JsonArray(GapWidths.Select((w, i) => (JsonNode)new JsonObject
+            {
+                ["width"] = w, ["withinOne"] = withinOne[i], ["betweenTwo"] = betweenTwo[i], ["betweenSworn"] = betweenSworn[i],
+            }).ToArray()),
+            ["factions"] = new JsonArray(byFaction.OrderByDescending(static p => p.Value).Select(p => (JsonNode)new JsonObject
+            {
+                ["name"] = Name(p.Key), ["sworn"] = Sworn(p.Key), ["tiles"] = p.Value, ["area"] = land.AreaOf(p.Key),
+            }).ToArray()),
+            ["pairs"] = new JsonArray(byPair.OrderByDescending(static p => p.Value).Select(p => (JsonNode)new JsonObject
+            {
+                ["a"] = Name(p.Key.Item1), ["b"] = Name(p.Key.Item2), ["sworn"] = Sworn(p.Key.Item1) || Sworn(p.Key.Item2), ["tiles"] = p.Value,
+            }).ToArray()),
+        };
     }
 
     /// <summary>A copy of the territory figures, every field, so one run can work out the land a second way.</summary>
