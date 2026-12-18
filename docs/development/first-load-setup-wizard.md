@@ -296,3 +296,6 @@ round one. The rules could move to phobos-modkit's C# side if a second C# game t
 - **19 Dec 2026**: D'thorga Medical next (0.53.0): of the 76 settings of burns and smoke, dosing, triage and radiation, the twelve that
   shape how a colony goes are asked under Health, 64 kept to the settings window with reasons, the agent's choices for the owner to
   revise; the backlog is 148.
+- **19 Dec 2026**: Vehicle Systems next (Framework 0.794.0): of its 111, the 59 that shape how a colony goes (wear, aircraft engines,
+  dangers, crews, workshop, enemies, airdrops, sling loads, depots) are asked in nine grouped questions under Vehicles and travel, each
+  Lighter, As built or Harsher; 52 kept to the settings window with reasons, the agent's choices for the owner to revise; the backlog is 37.

@@ -770,6 +770,67 @@ public class VehicleSystemsMod : SettingsBookMod
         Phobos.Framework.Setup.SetupSettings.Tick("vehicles.keepVfHealthTab", this, () => "PhobosVehicleSystems_SettingKeepVfHealthTab".Translate(),
             () => "PhobosVehicleSystems_SettingKeepVfHealthTabDesc".Translate(), () => Settings.keepVehicleFrameworkHealthTab,
             x => Settings.keepVehicleFrameworkHealthTab = x, Defaults.keepVehicleFrameworkHealthTab, restart: true);
+        // Framework 0.794.0: the settings that shape how a colony goes, asked in nine grouped questions (wear, aircraft engines,
+        // dangers, crews, workshop, enemies, airdrops, sling loads, depots); the rest are kept to the settings window with reasons.
+        Tick("vehicles.loadDependentFuel", "PhobosVehicleSystems_SettingLoadFuel", () => Settings.loadDependentFuel, x => Settings.loadDependentFuel = x, Defaults.loadDependentFuel);
+        Tick("vehicles.accessoriesLoadEngine", "PhobosVehicleSystems_SettingAccessoryLoad", () => Settings.accessoriesLoadEngine, x => Settings.accessoriesLoadEngine = x, Defaults.accessoriesLoadEngine);
+        Tick("vehicles.brakeFade", "PhobosVehicleSystems_SettingBrakeFade", () => Settings.brakeFade, x => Settings.brakeFade = x, Defaults.brakeFade);
+        Tick("vehicles.roughGroundWear", "PhobosVehicleSystems_SettingRoughGround", () => Settings.roughGroundWear, x => Settings.roughGroundWear = x, Defaults.roughGroundWear);
+        Tick("vehicles.weatherGrip", "PhobosVehicleSystems_SettingWeatherGrip", () => Settings.weatherGrip, x => Settings.weatherGrip = x, Defaults.weatherGrip);
+        Tick("vehicles.thinAir", "PhobosVehicleSystems_SettingThinAir", () => Settings.thinAir, x => Settings.thinAir = x, Defaults.thinAir);
+        Tick("vehicles.fuelFilters", "PhobosVehicleSystems_SettingFuelFilters", () => Settings.fuelFilters, x => Settings.fuelFilters = x, Defaults.fuelFilters);
+        Tick("vehicles.turboFailureDamagesEngine", "PhobosVehicleSystems_SettingTurboFailureDamagesEngine", () => Settings.turboFailureDamagesEngine, x => Settings.turboFailureDamagesEngine = x, Defaults.turboFailureDamagesEngine);
+        Tick("vehicles.fuelFilterStarves", "PhobosVehicleSystems_SettingFuelFilterStarves", () => Settings.fuelFilterStarves, x => Settings.fuelFilterStarves = x, Defaults.fuelFilterStarves);
+        Tick("vehicles.fuelGelling", "PhobosVehicleSystems_SettingFuelGelling", () => Settings.fuelGelling, x => Settings.fuelGelling = x, Defaults.fuelGelling);
+        Tick("vehicles.aircraftFuel", "PhobosVehicleSystems_SettingAircraftFuel", () => Settings.aircraftFuel, x => Settings.aircraftFuel = x, Defaults.aircraftFuel);
+        Tick("vehicles.cruiseHeight", "PhobosVehicleSystems_SettingCruiseHeight", () => Settings.cruiseHeight, x => Settings.cruiseHeight = x, Defaults.cruiseHeight);
+        Tick("vehicles.damagedEnginesWeaker", "PhobosVehicleSystems_SettingDamagedEnginesWeaker", () => Settings.damagedEnginesWeaker, x => Settings.damagedEnginesWeaker = x, Defaults.damagedEnginesWeaker);
+        Tick("vehicles.lopsidedThrust", "PhobosVehicleSystems_SettingLopsidedThrust", () => Settings.lopsidedThrust, x => Settings.lopsidedThrust = x, Defaults.lopsidedThrust);
+        Tick("vehicles.enginesStartInTurn", "PhobosVehicleSystems_SettingEnginesStartInTurn", () => Settings.enginesStartInTurn, x => Settings.enginesStartInTurn = x, Defaults.enginesStartInTurn);
+        Tick("vehicles.aircraftEngineFaults", "PhobosVehicleSystems_SettingAircraftEngineFaults", () => Settings.aircraftEngineFaults, x => Settings.aircraftEngineFaults = x, Defaults.aircraftEngineFaults);
+        Tick("vehicles.compressorFouling", "PhobosVehicleSystems_SettingCompressorFouling", () => Settings.compressorFouling, x => Settings.compressorFouling = x, Defaults.compressorFouling);
+        Tick("vehicles.intakeSeparators", "PhobosVehicleSystems_SettingIntakeSeparators", () => Settings.intakeSeparators, x => Settings.intakeSeparators = x, Defaults.intakeSeparators);
+        Tick("vehicles.roughLandings", "PhobosVehicleSystems_SettingRoughLandings", () => Settings.roughLandings, x => Settings.roughLandings = x, Defaults.roughLandings);
+        Tick("vehicles.blindFlightWarnOnly", "PhobosVehicleSystems_SettingBlindFlightWarnOnly", () => Settings.blindFlightWarnOnly, x => Settings.blindFlightWarnOnly = x, Defaults.blindFlightWarnOnly);
+        Tick("vehicles.altitudeHypoxia", "PhobosVehicleSystems_SettingAltitudeHypoxia", () => Settings.altitudeHypoxia, x => Settings.altitudeHypoxia = x, Defaults.altitudeHypoxia);
+        Tick("vehicles.ammoCookOff", "PhobosVehicleSystems_SettingAmmoCookOff", () => Settings.ammoCookOff, x => Settings.ammoCookOff = x, Defaults.ammoCookOff);
+        Tick("vehicles.tankExplosions", "PhobosVehicleSystems_SettingTankExplosions", () => Settings.tankExplosions, x => Settings.tankExplosions = x, Defaults.tankExplosions);
+        Tick("vehicles.tyresRelight", "PhobosVehicleSystems_SettingTyresRelight", () => Settings.tyresRelight, x => Settings.tyresRelight = x, Defaults.tyresRelight);
+        Tick("vehicles.shockSpall", "PhobosVehicleSystems_SettingShockSpall", () => Settings.shockSpall, x => Settings.shockSpall = x, Defaults.shockSpall);
+        Tick("vehicles.glassSplinters", "PhobosVehicleSystems_SettingGlassSplinters", () => Settings.glassSplinters, x => Settings.glassSplinters = x, Defaults.glassSplinters);
+        Tick("vehicles.trappedUnderIce", "PhobosVehicleSystems_SettingTrappedUnderIce", () => Settings.trappedUnderIce, x => Settings.trappedUnderIce = x, Defaults.trappedUnderIce);
+        Tick("vehicles.spallInsideVehicles", "PhobosVehicleSystems_SettingSpall", () => Settings.spallInsideVehicles, x => Settings.spallInsideVehicles = x, Defaults.spallInsideVehicles);
+        Tick("vehicles.spallOnOtherVehicles", "PhobosVehicleSystems_SettingSpallOthers", () => Settings.spallOnOtherVehicles, x => Settings.spallOnOtherVehicles = x, Defaults.spallOnOtherVehicles);
+        Tick("vehicles.fireWearOthers", "PhobosVehicleSystems_SettingFireWearOthers", () => Settings.fireWearOthers, x => Settings.fireWearOthers = x, Defaults.fireWearOthers);
+        Tick("vehicles.fireWearUnderFireproof", "PhobosVehicleSystems_SettingFireWearUnderFireproof", () => Settings.fireWearUnderFireproof, x => Settings.fireWearUnderFireproof = x, Defaults.fireWearUnderFireproof);
+        Tick("vehicles.fuelFeedsFire", "PhobosVehicleSystems_SettingFuelFeedsFire", () => Settings.fuelFeedsFire, x => Settings.fuelFeedsFire = x, Defaults.fuelFeedsFire);
+        Tick("vehicles.tyreBursts", "PhobosVehicleSystems_SettingTyreBursts", () => Settings.tyreBursts, x => Settings.tyreBursts = x, Defaults.tyreBursts);
+        Tick("vehicles.batteryFires", "PhobosVehicleSystems_SettingBatteryFires", () => Settings.batteryFires, x => Settings.batteryFires = x, Defaults.batteryFires);
+        Tick("vehicles.flaresStartFires", "PhobosVehicleSystems_SettingFlaresStartFires", () => Settings.flaresStartFires, x => Settings.flaresStartFires = x, Defaults.flaresStartFires);
+        Tick("vehicles.cabMoods", "PhobosVehicleSystems_SettingCabMoods", () => Settings.cabMoods, x => Settings.cabMoods = x, Defaults.cabMoods);
+        Tick("vehicles.climateControlAll", "PhobosVehicleSystems_SettingClimateAll", () => Settings.climateControlAll, x => Settings.climateControlAll = x, Defaults.climateControlAll);
+        Tick("vehicles.houseBatteryFreezes", "PhobosVehicleSystems_SettingHouseBatteryFreezes", () => Settings.houseBatteryFreezes, x => Settings.houseBatteryFreezes = x, Defaults.houseBatteryFreezes);
+        Tick("vehicles.houseBatteryWear", "PhobosVehicleSystems_SettingHouseBatteryWear", () => Settings.houseBatteryWear, x => Settings.houseBatteryWear = x, Defaults.houseBatteryWear);
+        Tick("vehicles.bogging", "PhobosVehicleSystems_SettingBogging", () => Settings.bogging, x => Settings.bogging = x, Defaults.bogging);
+        Tick("vehicles.trailerFaults", "PhobosVehicleSystems_SettingTrailerFaults", () => Settings.trailerFaults, x => Settings.trailerFaults = x, Defaults.trailerFaults);
+        Tick("vehicles.visitorsFlattenBattery", "PhobosVehicleSystems_SettingVisitorsFlattenBattery", () => Settings.visitorsFlattenBattery, x => Settings.visitorsFlattenBattery = x, Defaults.visitorsFlattenBattery);
+        Tick("vehicles.testHoleInsects", "PhobosVehicleSystems_SettingTestHoleInsects", () => Settings.testHoleInsects, x => Settings.testHoleInsects = x, Defaults.testHoleInsects);
+        Tick("vehicles.tuningNeedsRig", "PhobosVehicleSystems_SettingTuningNeedsRig", () => Settings.tuningNeedsRig, x => Settings.tuningNeedsRig = x, Defaults.tuningNeedsRig);
+        Tick("vehicles.tankCompartmentsNeedUpgrades", "PhobosVehicleSystems_SettingTankCompartments", () => Settings.tankCompartmentsNeedUpgrades, x => Settings.tankCompartmentsNeedUpgrades = x, Defaults.tankCompartmentsNeedUpgrades);
+        Tick("vehicles.fitCostScalesWithWeight", "PhobosVehicleSystems_SettingFitByWeight", () => Settings.fitCostScalesWithWeight, x => Settings.fitCostScalesWithWeight = x, Defaults.fitCostScalesWithWeight);
+        Tick("vehicles.fieldFixes", "PhobosVehicleSystems_SettingFieldFixes", () => Settings.fieldFixes, x => Settings.fieldFixes = x, Defaults.fieldFixes);
+        Tick("vehicles.raidersArriveByAir", "PhobosVehicleSystems_SettingRaidersFly", () => Settings.raidersArriveByAir, x => Settings.raidersArriveByAir = x, Defaults.raidersArriveByAir);
+        Tick("vehicles.enemyFitSets", "PhobosVehicleSystems_SettingEnemyFitSets", () => Settings.enemyFitSets, x => Settings.enemyFitSets = x, Defaults.enemyFitSets);
+        Tick("vehicles.contractSiteDanger", "PhobosVehicleSystems_SettingContractSiteDanger", () => Settings.contractSiteDanger, x => Settings.contractSiteDanger = x, Defaults.contractSiteDanger);
+        Tick("vehicles.airdropLandingRisk", "PhobosAirdrop_SettingLandingRisk", () => Settings.airdropLandingRisk, x => Settings.airdropLandingRisk = x, Defaults.airdropLandingRisk);
+        Tick("vehicles.airdropPackerSkill", "PhobosAirdrop_SettingPackerSkill", () => Settings.airdropPackerSkill, x => Settings.airdropPackerSkill = x, Defaults.airdropPackerSkill);
+        Tick("vehicles.slingHeatDerating", "PhobosSling_SettingHeat", () => Settings.slingHeatDerating, x => Settings.slingHeatDerating = x, Defaults.slingHeatDerating);
+        Tick("vehicles.slingWeather", "PhobosSling_SettingWeather", () => Settings.slingWeather, x => Settings.slingWeather = x, Defaults.slingWeather);
+        Tick("vehicles.slingSlowFlight", "PhobosSling_SettingSlowFlight", () => Settings.slingSlowFlight, x => Settings.slingSlowFlight = x, Defaults.slingSlowFlight);
+        Tick("vehicles.slingGroundCrew", "PhobosSling_SettingCrew", () => Settings.slingGroundCrew, x => Settings.slingGroundCrew = x, Defaults.slingGroundCrew);
+        Tick("vehicles.depotFuelAgeing", "PhobosDepot_SettingFuelAgeing", () => Settings.depotFuelAgeing, x => Settings.depotFuelAgeing = x, Defaults.depotFuelAgeing);
+        Tick("vehicles.depotWeather", "PhobosDepot_SettingWeather", () => Settings.depotWeather, x => Settings.depotWeather = x, Defaults.depotWeather);
+        Tick("vehicles.depotHostileNeighbours", "PhobosDepot_SettingHostile", () => Settings.depotHostileNeighbours, x => Settings.depotHostileNeighbours = x, Defaults.depotHostileNeighbours);
     }
 
     void Tick(string id, string key, System.Func<bool> get, System.Action<bool> set, bool byDefault) =>

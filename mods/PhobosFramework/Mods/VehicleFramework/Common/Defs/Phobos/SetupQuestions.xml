@@ -244,4 +244,490 @@
     <order>80</order>
     <setting>vehicles.keepVfHealthTab</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <!-- Framework 0.794.0: the settings that shape how a colony goes, grouped (registered in VehicleSystemsMod.RegisterSetup). Each
+       question's middle answer is every default; Lighter and Harsher lean their way. The groups and their leanings are the agent's
+       choice of 19 Dec 2026, for the owner to revise. -->
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_VehicleRunningWear</defName>
+    <label>How hard should engines and running gear be on you?</label>
+    <description>Engines take power for what they drive, brakes heat on long descents, rough ground and weather wear tyres and grip, fuel filters clog and thin air saps power.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>100</order>
+    <answers>
+      <li>
+        <key>lighter</key>
+        <label>Lighter</label>
+        <description>Fuel and power follow the load, but brakes never fade, rough ground wears nothing, fuel filters never clog and a failing turbocharger harms only itself.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>vehicles.loadDependentFuel</setting><value>true</value></li>
+          <li><setting>vehicles.accessoriesLoadEngine</setting><value>true</value></li>
+          <li><setting>vehicles.brakeFade</setting><value>false</value></li>
+          <li><setting>vehicles.roughGroundWear</setting><value>false</value></li>
+          <li><setting>vehicles.weatherGrip</setting><value>true</value></li>
+          <li><setting>vehicles.thinAir</setting><value>true</value></li>
+          <li><setting>vehicles.fuelFilters</setting><value>false</value></li>
+          <li><setting>vehicles.turboFailureDamagesEngine</setting><value>false</value></li>
+          <li><setting>vehicles.fuelFilterStarves</setting><value>false</value></li>
+          <li><setting>vehicles.fuelGelling</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>standard</key>
+        <label>As built</label>
+        <description>Everything wears as it does by default; a clogged filter only weakens an engine, and diesel never gels.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>vehicles.loadDependentFuel</setting><value>true</value></li>
+          <li><setting>vehicles.accessoriesLoadEngine</setting><value>true</value></li>
+          <li><setting>vehicles.brakeFade</setting><value>true</value></li>
+          <li><setting>vehicles.roughGroundWear</setting><value>true</value></li>
+          <li><setting>vehicles.weatherGrip</setting><value>true</value></li>
+          <li><setting>vehicles.thinAir</setting><value>true</value></li>
+          <li><setting>vehicles.fuelFilters</setting><value>true</value></li>
+          <li><setting>vehicles.turboFailureDamagesEngine</setting><value>true</value></li>
+          <li><setting>vehicles.fuelFilterStarves</setting><value>false</value></li>
+          <li><setting>vehicles.fuelGelling</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>harsher</key>
+        <label>Harsher</label>
+        <description>As built, and a blocked fuel filter stops the engine until it is changed, and diesel gels in deep cold. Either can strand a vehicle.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>vehicles.loadDependentFuel</setting><value>true</value></li>
+          <li><setting>vehicles.accessoriesLoadEngine</setting><value>true</value></li>
+          <li><setting>vehicles.brakeFade</setting><value>true</value></li>
+          <li><setting>vehicles.roughGroundWear</setting><value>true</value></li>
+          <li><setting>vehicles.weatherGrip</setting><value>true</value></li>
+          <li><setting>vehicles.thinAir</setting><value>true</value></li>
+          <li><setting>vehicles.fuelFilters</setting><value>true</value></li>
+          <li><setting>vehicles.turboFailureDamagesEngine</setting><value>true</value></li>
+          <li><setting>vehicles.fuelFilterStarves</setting><value>true</value></li>
+          <li><setting>vehicles.fuelGelling</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_AircraftEngines</defName>
+    <label>How much should aircraft engines ask of you?</label>
+    <description>Aircraft burn fuel by what their engines do and climb to their own heights. Their engines can foul, clog, fault and lose power when damaged.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>101</order>
+    <answers>
+      <li>
+        <key>lighter</key>
+        <label>Lighter</label>
+        <description>No fuel or oil faults stop an engine, compressors and intake filters never clog, landings are never rough, and an aircraft with broken instruments takes off at night with a warning.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>vehicles.aircraftFuel</setting><value>true</value></li>
+          <li><setting>vehicles.cruiseHeight</setting><value>true</value></li>
+          <li><setting>vehicles.damagedEnginesWeaker</setting><value>true</value></li>
+          <li><setting>vehicles.lopsidedThrust</setting><value>true</value></li>
+          <li><setting>vehicles.enginesStartInTurn</setting><value>true</value></li>
+          <li><setting>vehicles.aircraftEngineFaults</setting><value>false</value></li>
+          <li><setting>vehicles.compressorFouling</setting><value>false</value></li>
+          <li><setting>vehicles.intakeSeparators</setting><value>false</value></li>
+          <li><setting>vehicles.roughLandings</setting><value>false</value></li>
+          <li><setting>vehicles.blindFlightWarnOnly</setting><value>true</value></li>
+          <li><setting>vehicles.altitudeHypoxia</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>standard</key>
+        <label>As built</label>
+        <description>Every engine fault and wear as it is by default; broken instruments keep an aircraft down at night and in fog.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>vehicles.aircraftFuel</setting><value>true</value></li>
+          <li><setting>vehicles.cruiseHeight</setting><value>true</value></li>
+          <li><setting>vehicles.damagedEnginesWeaker</setting><value>true</value></li>
+          <li><setting>vehicles.lopsidedThrust</setting><value>true</value></li>
+          <li><setting>vehicles.enginesStartInTurn</setting><value>true</value></li>
+          <li><setting>vehicles.aircraftEngineFaults</setting><value>true</value></li>
+          <li><setting>vehicles.compressorFouling</setting><value>true</value></li>
+          <li><setting>vehicles.intakeSeparators</setting><value>true</value></li>
+          <li><setting>vehicles.roughLandings</setting><value>true</value></li>
+          <li><setting>vehicles.blindFlightWarnOnly</setting><value>false</value></li>
+          <li><setting>vehicles.altitudeHypoxia</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>harsher</key>
+        <label>Harsher</label>
+        <description>As built, and losing the oxygen up high leaves everyone aboard short of breath.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>vehicles.aircraftFuel</setting><value>true</value></li>
+          <li><setting>vehicles.cruiseHeight</setting><value>true</value></li>
+          <li><setting>vehicles.damagedEnginesWeaker</setting><value>true</value></li>
+          <li><setting>vehicles.lopsidedThrust</setting><value>true</value></li>
+          <li><setting>vehicles.enginesStartInTurn</setting><value>true</value></li>
+          <li><setting>vehicles.aircraftEngineFaults</setting><value>true</value></li>
+          <li><setting>vehicles.compressorFouling</setting><value>true</value></li>
+          <li><setting>vehicles.intakeSeparators</setting><value>true</value></li>
+          <li><setting>vehicles.roughLandings</setting><value>true</value></li>
+          <li><setting>vehicles.blindFlightWarnOnly</setting><value>false</value></li>
+          <li><setting>vehicles.altitudeHypoxia</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_VehicleDangers</defName>
+    <label>How dangerous should a hit or burning vehicle be?</label>
+    <description>Ammunition can cook off, fuel tanks explode, armour throws spall inside, glass splinters and burning tyres relight. Some worse dangers are off by default.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>102</order>
+    <risk>moderate</risk>
+    <answers>
+      <li>
+        <key>lighter</key>
+        <label>Lighter</label>
+        <description>No cook-off or tank explosions, no spall from hits the plate stops, no glass splinters, tyres stay out once put out, and a submarine is never trapped under ice.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>vehicles.ammoCookOff</setting><value>false</value></li>
+          <li><setting>vehicles.tankExplosions</setting><value>false</value></li>
+          <li><setting>vehicles.tyresRelight</setting><value>false</value></li>
+          <li><setting>vehicles.shockSpall</setting><value>false</value></li>
+          <li><setting>vehicles.glassSplinters</setting><value>false</value></li>
+          <li><setting>vehicles.trappedUnderIce</setting><value>false</value></li>
+          <li><setting>vehicles.spallInsideVehicles</setting><value>true</value></li>
+          <li><setting>vehicles.spallOnOtherVehicles</setting><value>true</value></li>
+          <li><setting>vehicles.fireWearOthers</setting><value>true</value></li>
+          <li><setting>vehicles.fireWearUnderFireproof</setting><value>true</value></li>
+          <li><setting>vehicles.fuelFeedsFire</setting><value>false</value></li>
+          <li><setting>vehicles.tyreBursts</setting><value>false</value></li>
+          <li><setting>vehicles.batteryFires</setting><value>false</value></li>
+          <li><setting>vehicles.flaresStartFires</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>standard</key>
+        <label>As built</label>
+        <description>The dangers on by default: cook-off, tank explosions, spall, splinters, relighting tyres and sea ice.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>vehicles.ammoCookOff</setting><value>true</value></li>
+          <li><setting>vehicles.tankExplosions</setting><value>true</value></li>
+          <li><setting>vehicles.tyresRelight</setting><value>true</value></li>
+          <li><setting>vehicles.shockSpall</setting><value>true</value></li>
+          <li><setting>vehicles.glassSplinters</setting><value>true</value></li>
+          <li><setting>vehicles.trappedUnderIce</setting><value>true</value></li>
+          <li><setting>vehicles.spallInsideVehicles</setting><value>true</value></li>
+          <li><setting>vehicles.spallOnOtherVehicles</setting><value>true</value></li>
+          <li><setting>vehicles.fireWearOthers</setting><value>true</value></li>
+          <li><setting>vehicles.fireWearUnderFireproof</setting><value>true</value></li>
+          <li><setting>vehicles.fuelFeedsFire</setting><value>false</value></li>
+          <li><setting>vehicles.tyreBursts</setting><value>false</value></li>
+          <li><setting>vehicles.batteryFires</setting><value>false</value></li>
+          <li><setting>vehicles.flaresStartFires</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>harsher</key>
+        <label>Harsher</label>
+        <description>As built, and leaking fuel feeds a fire, burning tyres burst, batteries can catch fire and flares can start fires where they land.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>vehicles.ammoCookOff</setting><value>true</value></li>
+          <li><setting>vehicles.tankExplosions</setting><value>true</value></li>
+          <li><setting>vehicles.tyresRelight</setting><value>true</value></li>
+          <li><setting>vehicles.shockSpall</setting><value>true</value></li>
+          <li><setting>vehicles.glassSplinters</setting><value>true</value></li>
+          <li><setting>vehicles.trappedUnderIce</setting><value>true</value></li>
+          <li><setting>vehicles.spallInsideVehicles</setting><value>true</value></li>
+          <li><setting>vehicles.spallOnOtherVehicles</setting><value>true</value></li>
+          <li><setting>vehicles.fireWearOthers</setting><value>true</value></li>
+          <li><setting>vehicles.fireWearUnderFireproof</setting><value>true</value></li>
+          <li><setting>vehicles.fuelFeedsFire</setting><value>true</value></li>
+          <li><setting>vehicles.tyreBursts</setting><value>true</value></li>
+          <li><setting>vehicles.batteryFires</setting><value>true</value></li>
+          <li><setting>vehicles.flaresStartFires</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_VehicleCrews</defName>
+    <label>How much should crews and their vehicles need on the road?</label>
+    <description>Riders have moods in their cabs, a house battery freezes and wears, heavy vehicles bog in soft ground and a trailer on broken gear crawls.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>103</order>
+    <answers>
+      <li>
+        <key>lighter</key>
+        <label>Lighter</label>
+        <description>No cab moods, every closed cab has climate control, house batteries never freeze or wear, nothing bogs and a damaged trailer is towed at full speed.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>vehicles.cabMoods</setting><value>false</value></li>
+          <li><setting>vehicles.climateControlAll</setting><value>true</value></li>
+          <li><setting>vehicles.houseBatteryFreezes</setting><value>false</value></li>
+          <li><setting>vehicles.houseBatteryWear</setting><value>false</value></li>
+          <li><setting>vehicles.bogging</setting><value>false</value></li>
+          <li><setting>vehicles.trailerFaults</setting><value>false</value></li>
+          <li><setting>vehicles.visitorsFlattenBattery</setting><value>false</value></li>
+          <li><setting>vehicles.testHoleInsects</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>standard</key>
+        <label>As built</label>
+        <description>Cab moods, battery wear and cold, bogging and trailer faults, as by default.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>vehicles.cabMoods</setting><value>true</value></li>
+          <li><setting>vehicles.climateControlAll</setting><value>false</value></li>
+          <li><setting>vehicles.houseBatteryFreezes</setting><value>true</value></li>
+          <li><setting>vehicles.houseBatteryWear</setting><value>true</value></li>
+          <li><setting>vehicles.bogging</setting><value>true</value></li>
+          <li><setting>vehicles.trailerFaults</setting><value>true</value></li>
+          <li><setting>vehicles.visitorsFlattenBattery</setting><value>false</value></li>
+          <li><setting>vehicles.testHoleInsects</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>harsher</key>
+        <label>Harsher</label>
+        <description>As built, and nobody watches a parked vehicle's battery while the radio plays, and insects may come out of a test hole.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>vehicles.cabMoods</setting><value>true</value></li>
+          <li><setting>vehicles.climateControlAll</setting><value>false</value></li>
+          <li><setting>vehicles.houseBatteryFreezes</setting><value>true</value></li>
+          <li><setting>vehicles.houseBatteryWear</setting><value>true</value></li>
+          <li><setting>vehicles.bogging</setting><value>true</value></li>
+          <li><setting>vehicles.trailerFaults</setting><value>true</value></li>
+          <li><setting>vehicles.visitorsFlattenBattery</setting><value>true</value></li>
+          <li><setting>vehicles.testHoleInsects</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_VehicleWorkshop</defName>
+    <label>How much should tuning and repairs ask?</label>
+    <description>A tune or a regrade waits for a dyno bay, a tank holds one fluid until its compartments are fitted, and colonists can patch leaks and tracks away from base.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>104</order>
+    <answers>
+      <li>
+        <key>lighter</key>
+        <label>Lighter</label>
+        <description>Tunes need no dyno bay, and every liquid tank has three compartments free.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>vehicles.tuningNeedsRig</setting><value>false</value></li>
+          <li><setting>vehicles.tankCompartmentsNeedUpgrades</setting><value>false</value></li>
+          <li><setting>vehicles.fitCostScalesWithWeight</setting><value>true</value></li>
+          <li><setting>vehicles.fieldFixes</setting><value>true</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>standard</key>
+        <label>As built</label>
+        <description>Tunes need a dyno bay, compartments are fitted, and field fixes are allowed.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>vehicles.tuningNeedsRig</setting><value>true</value></li>
+          <li><setting>vehicles.tankCompartmentsNeedUpgrades</setting><value>true</value></li>
+          <li><setting>vehicles.fitCostScalesWithWeight</setting><value>true</value></li>
+          <li><setting>vehicles.fieldFixes</setting><value>true</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>harsher</key>
+        <label>Harsher</label>
+        <description>As built, but nothing is patched away from a base: a broken vehicle is towed or carried home.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>vehicles.tuningNeedsRig</setting><value>true</value></li>
+          <li><setting>vehicles.tankCompartmentsNeedUpgrades</setting><value>true</value></li>
+          <li><setting>vehicles.fitCostScalesWithWeight</setting><value>true</value></li>
+          <li><setting>vehicles.fieldFixes</setting><value>false</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_VehicleEnemies</defName>
+    <label>How much should other factions' vehicles threaten you?</label>
+    <description>Raiders may arrive by aircraft, and vehicles of other factions come fitted for their faction.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>105</order>
+    <risk>moderate</risk>
+    <answers>
+      <li>
+        <key>lighter</key>
+        <label>Lighter</label>
+        <description>Raiders never arrive by aircraft.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>vehicles.raidersArriveByAir</setting><value>false</value></li>
+          <li><setting>vehicles.enemyFitSets</setting><value>true</value></li>
+          <li><setting>vehicles.contractSiteDanger</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>standard</key>
+        <label>As built</label>
+        <description>Raiders may fly in; a contract's waiting vehicle or traveller is always somewhere quiet.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>vehicles.raidersArriveByAir</setting><value>true</value></li>
+          <li><setting>vehicles.enemyFitSets</setting><value>true</value></li>
+          <li><setting>vehicles.contractSiteDanger</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>harsher</key>
+        <label>Harsher</label>
+        <description>As built, and enemies, turrets or angry animals may wait where a contract sends you, where your storyteller allows violent quests.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>vehicles.raidersArriveByAir</setting><value>true</value></li>
+          <li><setting>vehicles.enemyFitSets</setting><value>true</value></li>
+          <li><setting>vehicles.contractSiteDanger</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_Airdrops</defName>
+    <label>How risky should airdrops be?</label>
+    <description>People, cargo and vehicles dropped by parachute can land hard, and a parachute is only as good as whoever packed it.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>106</order>
+    <answers>
+      <li>
+        <key>lighter</key>
+        <label>Lighter</label>
+        <description>Airdrops always land safely.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>vehicles.airdropLandingRisk</setting><value>false</value></li>
+          <li><setting>vehicles.airdropPackerSkill</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>standard</key>
+        <label>As built</label>
+        <description>Landings can injure and damage; parachutes never fail.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>vehicles.airdropLandingRisk</setting><value>true</value></li>
+          <li><setting>vehicles.airdropPackerSkill</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>harsher</key>
+        <label>Harsher</label>
+        <description>As built, and a badly packed parachute can fail, by its packer's Crafting skill.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>vehicles.airdropLandingRisk</setting><value>true</value></li>
+          <li><setting>vehicles.airdropPackerSkill</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_SlingLoads</defName>
+    <label>How much should a helicopter's slung load ask?</label>
+    <description>A hook lifts less in heat, no lift starts in a gale, a slung load slows the flight and costs fuel, and a colonist hooks it on.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>107</order>
+    <answers>
+      <li>
+        <key>lighter</key>
+        <label>Lighter</label>
+        <description>A hook lifts its rated load in any heat and weather, and a slung flight costs no more than an empty one.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>vehicles.slingHeatDerating</setting><value>false</value></li>
+          <li><setting>vehicles.slingWeather</setting><value>false</value></li>
+          <li><setting>vehicles.slingSlowFlight</setting><value>false</value></li>
+          <li><setting>vehicles.slingGroundCrew</setting><value>true</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>standard</key>
+        <label>As built</label>
+        <description>Heat, wind and drag all count, as by default.</description>
+        <styles><li>standard</li><li>harsh</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>vehicles.slingHeatDerating</setting><value>true</value></li>
+          <li><setting>vehicles.slingWeather</setting><value>true</value></li>
+          <li><setting>vehicles.slingSlowFlight</setting><value>true</value></li>
+          <li><setting>vehicles.slingGroundCrew</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_FuelDepots</defName>
+    <label>How much should a fuel depot ask?</label>
+    <description>Fuel in a depot ages, and weather wears the depot.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>108</order>
+    <answers>
+      <li>
+        <key>lighter</key>
+        <label>Lighter</label>
+        <description>Depot fuel never ages and weather leaves a depot alone.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>vehicles.depotFuelAgeing</setting><value>false</value></li>
+          <li><setting>vehicles.depotWeather</setting><value>false</value></li>
+          <li><setting>vehicles.depotHostileNeighbours</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>standard</key>
+        <label>As built</label>
+        <description>Fuel ages and weather counts; neighbours leave a depot alone.</description>
+        <styles><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>vehicles.depotFuelAgeing</setting><value>true</value></li>
+          <li><setting>vehicles.depotWeather</setting><value>true</value></li>
+          <li><setting>vehicles.depotHostileNeighbours</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>harsher</key>
+        <label>Harsher</label>
+        <description>As built, and hostile neighbours may raid a depot.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>vehicles.depotFuelAgeing</setting><value>true</value></li>
+          <li><setting>vehicles.depotWeather</setting><value>true</value></li>
+          <li><setting>vehicles.depotHostileNeighbours</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

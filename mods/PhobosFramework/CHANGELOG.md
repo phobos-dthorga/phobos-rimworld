@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.794.0] - 2026-12-19 - Draft
+
+The setup wizard catches up with Vehicle Systems' settings, after the Framework's own (0.789.0). Of 111 settings it never knew, 59 that
+shape how a colony goes are now asked in nine questions; the other 52 stay in the settings window, each with its reason. The groups, and
+how far Lighter and Harsher lean, are the agent's choice, for the owner to revise. No setting is new or has a new default. Players who
+finished the wizard before are asked only the new questions.
+
+### Added
+
+- **The setup wizard asks nine more questions about vehicles**: how hard engines and running gear are on you, what aircraft engines ask,
+  how dangerous a hit or burning vehicle is, what crews need on the road, what tuning and repairs ask, how much other factions' vehicles
+  threaten you, how risky airdrops are, what a helicopter's slung load asks, and what a fuel depot asks. Each offers Lighter, As built and
+  Harsher: As built is every default, and the Gentle and Harsh styles pick the other two. The dangers and the enemies are marked as a
+  moderate risk.
+
+### For modders
+
+- The setup coverage backlog holds no Vehicle Systems key now (config/setup-coverage.json, 111 fewer; the coverage test holds it so).
+  The new settings are registered in VehicleSystemsMod.RegisterSetup with the mod's Tick helper, each id being vehicles. and its field's name.
+
+### Save compatibility
+
+- Safe mid-game. Answering a question changes the same settings the settings window does; nothing in a save changes.
+
 ## [0.793.0] - 2026-12-19 - Draft
 
 The owner's card wm-track-captured-age, "Only what we saw it drive" (docs/development/vehicle-working-machines.md, "Captured tracks"): a
