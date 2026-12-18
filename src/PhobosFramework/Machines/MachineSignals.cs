@@ -116,9 +116,9 @@ public static class MachineFx
     /// <summary>How long a stage's puffs last after its last look: a little more than the rare tick that renews them.</summary>
     public const int HoldTicks = 300;
 
-    /// <summary>How much of the signs are drawn. The core has no setting of its own; D'thorga Framework's vehicles point it at the player's
-    /// "Vehicle effects" setting as they load, so a building's signs follow it too where Vehicle Framework is installed.</summary>
-    public static Func<FxLevel> Level = static () => FxLevel.Full;
+    /// <summary>Whether a building's signs are drawn: the player's "Fault signs on buildings" (Framework 0.785.0, card
+    /// wm-effects-setting-buildings), read with or without Vehicle Framework. A vehicle's signs follow "Vehicle effects" (VehicleFx).</summary>
+    public static bool Shown => Phobos.Framework.FrameworkMod.Settings.buildingSigns;
 
     /// <summary>A place on a machine: cells ahead of its middle, cells to its right, and how far a puff may land from it, from half its
     /// length and half its width along its heading.</summary>
@@ -156,14 +156,14 @@ public static class MachineFx
     /// <summary>Keeps a sign going on a thing while its stage lasts, unless the player switched signs off.</summary>
     public static void Hold(Thing thing, object key, FxEmission emission)
     {
-        if (Level() == FxLevel.Off || !thing.Spawned) return;
+        if (!Shown || !thing.Spawned) return;
         MapComponent_PhobosFx.For(thing.Map)?.Hold(thing, key, emission, HoldTicks);
     }
 
     /// <summary>A sign at once on a thing, unless the player switched signs off.</summary>
     public static void Burst(Thing thing, FxEmission emission, int count)
     {
-        if (Level() == FxLevel.Off || !thing.Spawned) return;
+        if (!Shown || !thing.Spawned) return;
         MapComponent_PhobosFx.For(thing.Map)?.Burst(thing, emission, count);
     }
 }

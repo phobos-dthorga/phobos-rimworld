@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.785.0] - 2026-12-18 - Draft
+
+The owner's answers to the working machines' cards of 18 Dec 2026 (docs/development/vehicle-working-machines.md, "The owner's answers"),
+for D'thorga Vehicles' dry dock gate and the vehicles of 0.784.0. Settings: one new, "Fault signs on buildings" (General, on), and "Vehicle
+effects" no longer covers buildings.
+
+### Added
+
+- **Fault signs on buildings have a setting of their own**: "Fault signs on buildings" in D'thorga Framework's General settings turns a
+  machine building's smoke and drips on or off, with or without Vehicle Framework. On by default. "Vehicle effects" now covers vehicles only.
+
 ## [0.784.0] - 2026-12-18 - Draft
 
 Step 1 of the shared machine model's finishing plan (docs/development/machine-systems.md, "Step 1, as built"; docs/development/vehicle-working-machines.md),

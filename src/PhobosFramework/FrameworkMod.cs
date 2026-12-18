@@ -169,6 +169,10 @@ public class FrameworkSettings : ModSettings
     /// <summary>A machine with a heat system slows from its slowing point and shuts itself down at its stopping point (Framework 0.631.0;
     /// docs/development/computers-kit.md, MH8: on by default [A]). Off, it still warms its room, and never slows or stops for heat.</summary>
     public bool machinesSlowWhenHot = true;
+    /// <summary>A building's fault signs show (smoke, drips, oil smoke from hot hydraulics: Machines/MachineSignals.cs, MachineFx). Framework 0.785.0,
+    /// the owner's card wm-effects-setting-buildings of 18 Dec 2026, "A setting of its own for buildings": until then they followed the vehicles'
+    /// "Vehicle effects". On or off only, since a fault's sign is never thinned (FxRule.Density). On by default [A], as the signs were.</summary>
+    public bool buildingSigns = true;
     /// <summary>
     /// What a home's store does when a new file will not fit (Framework 0.640.0; docs/development/computers-kit.md, CK14; the owner's card of 13 Dec 2026,
     /// "Offer all three as settings, in the appropriate areas"). The file waits at the radio station by default [A, the card's lean], so nothing is lost.
@@ -333,6 +337,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Values.Look(ref storeHeaterTimes, "PhobosFramework_StoreHeaterTimes", 1f);
         Scribe_Values.Look(ref machinesSlowWhenHot, "PhobosFramework_MachinesSlowWhenHot", true);
+        Scribe_Values.Look(ref buildingSigns, "PhobosFramework_BuildingSigns", true);
         Scribe_Values.Look(ref storeFull, "PhobosFramework_StoreFull", Computing.StoreFull.Waits);
         Scribe_Values.Look(ref powerLinesWear, "PhobosFramework_PowerLinesWear", true);
         Scribe_Values.Look(ref powerLinesBurn, "PhobosFramework_PowerLinesBurn");
@@ -362,7 +367,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.784.0";
+    public const string ModVersion = "0.785.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -671,6 +676,9 @@ public class FrameworkMod : SettingsBookMod
             // MH8: only where some machine of ours runs hot (a computer, Framework 0.631.0).
             if (Machines.MachineKinds.AnyHeat)
                 list.Check("PhobosFramework_SettingMachinesSlowWhenHot".Translate(), ref s.machinesSlowWhenHot, Defaults.machinesSlowWhenHot, "PhobosFramework_SettingMachinesSlowWhenHotDesc".Translate());
+            // Framework 0.785.0 (wm-effects-setting-buildings): only where some building runs on the machine model.
+            if (Machines.MachineKinds.Any)
+                list.Check("PhobosFramework_SettingBuildingSigns".Translate(), ref s.buildingSigns, Defaults.buildingSigns, "PhobosFramework_SettingBuildingSignsDesc".Translate());
             // Framework 0.640.0 (computers kit, CK14): only where some mod brings a machine that can be a home's store.
             if (Computing.DataStores.AnyRack)
                 list.Radio("PhobosFramework_SettingStoreFull".Translate(), ref s.storeFull, Defaults.storeFull,

@@ -78,27 +78,6 @@
       "why": "They follow the real makers' figures in spirit, and 'How fast they wear' already lets a player halve or double the dirt and hose wear without a new setting.",
       "from": "docs/development/vehicle-working-machines.md",
       "asked": "2026-12-18"
-    },
-    {
-      "id": "wm-effects-setting-buildings",
-      "question": "Should the vehicles' 'Vehicle effects' setting also set how much buildings' fault signs show?",
-      "context": "Built: building signs (smoke, drips) follow 'Vehicle effects' in D'thorga Framework's vehicle settings when Vehicle Framework is installed, and show in full without it. A building has no setting of its own for them.",
-      "options": [
-        {
-          "id": "one-setting",
-          "label": "One setting for both, as built",
-          "detail": "Relabel it 'Machine effects' later, so it says what it covers"
-        },
-        {
-          "id": "own-setting",
-          "label": "A setting of its own for buildings",
-          "detail": "On the core's settings page, read with or without Vehicle Framework"
-        }
-      ],
-      "lean": "own-setting",
-      "why": "A player without Vehicle Framework has no way to turn the signs down today, and a setting on the vehicles' page is an odd place to look for a building's smoke.",
-      "from": "docs/development/vehicle-working-machines.md",
-      "asked": "2026-12-18"
     }
   ]
 }

@@ -401,7 +401,8 @@ Framework 0.784.0, D'thorga Vehicles 0.166.0, Signals and Society 0.521.0.
 
 - **Sound, sound loop and fleck effects are the core's** (`Machines/MachineSignals.cs`): a machine says how it plays a sound or shows a sign
   (`IMachineSignals`), so a building's stage can sound or smoke as a vehicle's does. Their class names did not change, so every Def naming them reads as before.
-  The colours of signs moved to the core's `PhobosMachineFxRules`. The vehicles' **Vehicle effects** setting now also sets how much a building shows.
+  The colours of signs moved to the core's `PhobosMachineFxRules`. The vehicles' **Vehicle effects** setting now also sets how much a building shows; since Framework 0.785.0 a building's signs have their own
+  **Fault signs on buildings** instead (the owner's card `wm-effects-setting-buildings`).
 - **Hydraulics are one body** (`Common/Defs/Phobos/Framework/Hydraulics.xml`), inherited by the vehicles' `PhobosVehicleSystem_Hydraulics` and the dry dock
   gate's `PhobosVehicles_DockGateHydraulics`. **The first build proved it**: the game read both. The kit's Def check still takes a parent to be of the same
   kind, so `config/def-check.json` accepts that one finding, with why.

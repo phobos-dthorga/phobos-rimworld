@@ -193,6 +193,15 @@ Framework 0.784.0 and D'thorga Vehicles 0.166.0, the finishing plan's step 1. Ev
 - **Not built yet**: two jobs sharing the pump's flow; the ground read for dirt and tool wear (dust and rock wear alike for now); a burst hose's oil as burning filth; the
   balance rule's shading and refusals, which wait for the grapple and the crane. Their questions are cards in `config/decisions.json`.
 
+## The owner's answers (18 Dec 2026)
+
+Asked by question cards on D'thorga Companion's Decisions page the day step 1 was built. Every option offered is kept here. [O]
+
+| Card | Options offered | The agent's lean [A] | The owner chose [O] | Built |
+| --- | --- | --- | --- | --- |
+| `wm-effects-setting-buildings` | One setting for both, as built (relabelled "Machine effects" later); a setting of its own for buildings | Its own | **A setting of its own for buildings** | Framework 0.785.0: **Fault signs on buildings**, on or off (a fault's sign is never thinned, so Light would do nothing on a building) |
+| `wm-ground-wear` | Read the ground with the Fossor; read it now for the Kelly's bit; hours only | With the Fossor | **Read the ground with the Fossor** | Waits for the Fossor's digging |
+
 ## Who chose what
 
 - **Owner**: all four systems; one model, extended rather than copied; the look ahead.
