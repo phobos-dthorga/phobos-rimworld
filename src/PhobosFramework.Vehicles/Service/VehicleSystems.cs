@@ -178,6 +178,9 @@ public static class VehicleSystems
             if (keys.Count > 0) props.roleKeys[role.role] = keys;
             else if (role.add != null) pending.Add(role);
         }
+        // Framework 0.788.0: a system that runs only where a role is bound (onlyWithRole: the tracks' wear and tension, which the running gear
+        // brings) is left off a design whose own parts gave that role nothing, so a wheeled truck carries no tracks system.
+        props.systems.RemoveAll(s => s.def.onlyWithRole != null && !props.roleKeys.ContainsKey(s.def.onlyWithRole));
         // Parts added one for each part of another role (Framework 0.250.0, brakes at each wheel): the first goes here, the rest last.
         var waiting = new List<(string role, PartToAdd add, List<string> targets)>();
         // Framework 0.258.0: parts added to designs that saves already hold, appended after every other part we add.

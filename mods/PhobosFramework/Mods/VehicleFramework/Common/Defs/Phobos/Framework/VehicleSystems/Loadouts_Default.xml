@@ -273,6 +273,20 @@
         </find>
       </li>
       <li>
+        <!-- Framework 0.788.0: the tracks, for their wear and tension (PhobosVehicleSystem_Tracks): the parts that feed speed with Track in their
+             key, as the knock-out rules find them. A wheeled design finds none, and its tracks system is left off. Nothing is added. -->
+        <role>Tracks</role>
+        <all>true</all>
+        <find>
+          <li>
+            <keyContains>Track</keyContains>
+            <categories>
+              <li>MoveSpeed</li>
+            </categories>
+          </li>
+        </find>
+      </li>
+      <li>
         <role>Brakes</role>
         <find>
           <li>

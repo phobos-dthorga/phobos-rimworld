@@ -1,7 +1,7 @@
 # Working machines' shared systems: hydraulics, wearing tools, balance and tracks (18 Dec 2026)
 
 **Status (18 Dec 2026):** hydraulics, wearing tools and the balance rule **built** as the finishing plan's step 1 (Framework 0.784.0, D'thorga Vehicles 0.166.0;
-[as built](#as-built-18-dec-2026)); tracks are not built yet. The owner chose all four systems by card the same day, and answered step 1's five
+[as built](#as-built-18-dec-2026)); **tracks' wear and tension built** the same day (Framework 0.788.0; [tracks as built](#tracks-as-built-18-dec-2026)). The owner chose all four systems by card the same day, and answered step 1's five
 cards that day too: four are built in Framework 0.785.0, and the ground is read with the Fossor ([the answers](#the-owners-answers-18-dec-2026)). They are rows of the
 [one machine model](machine-systems.md), and the first step of its [finishing plan](machine-systems.md#the-finishing-plan-18-dec-2026).
 
@@ -128,6 +128,7 @@ Vehicle-side, since only vehicles have tracks. Caterpillar says a badly kept und
 | **Tension** | Slackens with wear; a service tightens it | Too slack: **the track's health falls towards the thrown track we already have** (`Mobility.ThrownTrack` [code]) |
 
 - A thrown track stays the one way a track stops a vehicle. Wear gives it a cause the player can see coming.
+- **Built in Framework 0.788.0**: [tracks as built](#tracks-as-built-18-dec-2026), below.
 - A tracked machine carried on a low loader wears nothing. That is the real reason low loaders exist, beside speed [C].
 - **Tanks would feel it too**, including other authors'. So tracked war vehicles get it at a third of the rate [A], and raiders' vehicles not at all.
 
@@ -197,6 +198,59 @@ Framework 0.784.0 and D'thorga Vehicles 0.166.0, the finishing plan's step 1. Ev
   refusals, which wait for the grapple and the crane. **Two jobs sharing the pump's flow and a burst hose's oil on the ground** came in Framework 0.785.0
   ([the owner's answers](#the-owners-answers-18-dec-2026)).
 
+## Tracks as built (18 Dec 2026)
+
+Framework 0.788.0, section 4, on the owner's brief of 18 Dec 2026. Vehicle-side only. Every figure is authored [A]; the three cards below ask about them.
+
+**Who has tracks in the owner's game** (`python scripts/vehicle-bindings.py tracks`, a new command, on the report of 18 Dec 2026): **16 vehicles, all war
+vehicles, two tracks each**: RimThunder's M113, M113(M), M1A2, M48H, M10 Booker, M1A2 Abrams and M2A3 Bradley; Vanilla Vehicles Expanded's Bulldog,
+Bunsen, Roadkill, Tango, Badger, Marshal and Udar; Frontline Workshop's T-55 and Wiesel. None of ours yet: the Fossor and the paver bring the first.
+So every track in play today wears at the war third, and the figures were chosen so a tank is serviced now and then, never often.
+
+| Piece | Where | What it does |
+| --- | --- | --- |
+| **The system** | `Systems_Chassis.xml`, `PhobosVehicleSystem_Tracks` | Two readings, **track wear** (the pins and bushings) and **track slack**; their stages; the tension service |
+| **Who gets it** | The running gear's `comesWith`, and the land base's new **Tracks** role | Every design whose own parts include a part that feeds speed with Track in its key (as the knock-out rules find tracks), whatever systems list its loadout writes. A new field, `onlyWithRole`, leaves it off every design with none, so a wheeled truck has no tracks system |
+| **Distance** | `Input_TrackTravel`, `TrackWearRule.Travel` | Hours on the move times its speed against its own design speed (a quarter to one and a half), so a crawl wears less than flat out. **Distance in its own terms**, since the map's cells and the world's tiles are not to one scale; 1 on the world map. 0 parked, and 0 **carried** (off the map and in no caravan: on a low loader, or in another vehicle's hold) |
+| **Stony ground** | The tread's own reading (`Input_GroundPathCost`, its curve) | A road 1, soil 1.2, mud, marsh or soft sand 2.5, the worst 3; "Rough ground wears tyres and suspension" off makes all ground a road, as for tread |
+| **Tight turns** | The steering's own reading (`Input_SteeringWork`) | A tracked vehicle steers by skidding its tracks, so a turn at walking pace grinds the pins hardest: up to twice |
+| **War vehicles** | `Input_WarVehicle`, `TrackWearRule.WarShare` | A design of the Military class (as the factory radios and the standard judge it) wears at a third, other authors' tanks included |
+| **Raiders** | The light tier | Another faction's vehicle runs no flows, so its tracks never wear. A captured one starts as new (card below) |
+| **The wear settings** | `MachineWear` | Both readings are wear that rises, so "Parts of working machines wear" off stops them and "How fast they wear" scales them. **No new setting** |
+
+| Reading | Stage | What it does |
+| --- | --- | --- |
+| **Track wear**, 0.002 an hour at its own pace on a road (about 500 hours to worn through; 1,500 for a war vehicle) | Worn, from 0.6 | Moves at 95 %; a message that the pins are worn and the track will stretch sooner |
+| | Worn through, from 0.9 | Moves at 85 % |
+| **Track slack**, 0.01 an hour, times half on new pins to three times on worn-through ones (a new track wants taking up after about 100 hours on a road; 300 for a war vehicle) | Slack, from 0.5 | A message; the **tension service** falls due |
+| | Too slack, from 0.8 | Moves at 90 %; **each track loses 4 % of its health an hour on the move**, towards the thrown track (`Mobility.ThrownTrack`, health 0): about a day of driving from whole to thrown. Damage, not wear: it stops when the vehicle stops |
+
+- **Nothing breaks by surprise**: slack warns at 0.5, the service is due from then, and too slack takes a day of driving to throw a track.
+- **Two services**: **take up the track slack** (an hour's work, nothing used up, so it can be done in the field) sets the slack back to nothing; the running
+  gear's **new tyres or track pads** now also falls due at worn pins and renews the pins and the slack with the pads, from the same tyre set [A: the set
+  stands in for pads, pins and bushings; card below].
+- **Cost**: two readings and two flows on a tracked vehicle that is moving or idling with its engine on, each starting with the travel input, which is 0
+  standing still, so the flow stops at that one read ([the core's flows stop at the first 0](machine-systems.md)). The ground is the tread's cached
+  reading, read again only when the vehicle has moved a cell; the turn is the steering's, worked out already. **No new per-tick work, and nothing on a
+  parked vehicle at rest.** Not recorded yet: the next recording's "vehicles' look" will show it.
+- **For the low loader** (a sketch in [the Fossor's record](vehicle-excavator.md#low-loader-trailer)): it must hold its machine off the map, as a held
+  vehicle, for the machine to wear nothing; a machine drawn on the trailer while spawned would wear as driven.
+- **For the Fossor and the paver**: a loadout of their own gets the system through its running gear, as long as its track parts feed speed and have Track in
+  their keys. The Fossor's "Rock tracks: stony ground wears less" upgrade would be a figure on the ground input.
+- **Seen in play**: the stages note themselves (`vehicles.stage.trackWear`, `vehicles.stage.trackSlack`), the service through the saves' histories, and
+  the thrown track as before (`vehicles.track-thrown`): test rows 2744 to 2747.
+- **The vehicle standard** gains VS23, tracks' wear and tension on every tracked vehicle ([the standard](vehicle-standard.md)).
+
+### Questions for the owner (Tracks)
+
+Cards on D'thorga Companion's Decisions page, each with the agent's lean [A]:
+
+| Card | Question | Options | Lean |
+| --- | --- | --- | --- |
+| `wm-track-figures` | How fast should tracks wear and slacken? | As built (about 500 hours to worn, 100 to slack on a road) · Half as fast · Twice as fast · As built, as a setting for the player | As built: every track in play is a war vehicle's, at a third, and a tank should want a mechanic now and then, never often |
+| `wm-track-renewal` | What renews worn track pins? | The running gear's tyre set, with the pads, as built · A track set of its own (steel and components), a new part · Steel and components, raw, with no part | As built: one service for the running gear, no new item; a track set can follow when the Fossor's own parts are drawn |
+| `wm-track-captured` | How should a captured tracked vehicle's tracks start? | As new, as built · Part worn, as a used machine (the record's "Captured" line) · By how far it drove for its owners | As new for now: other factions' vehicles keep no wear, so a "used" figure would be invented; the captured-figures rule can set it for every reading at once |
+
 ## The owner's answers (18 Dec 2026)
 
 Asked by question cards on D'thorga Companion's Decisions page the day step 1 was built. Every option offered is kept here. [O]
@@ -213,6 +267,10 @@ Asked by question cards on D'thorga Companion's Decisions page the day step 1 wa
 
 - **Owner**: all four systems; one model, extended rather than copied; the look ahead.
 - **Agent**: every stage, figure and service; balance coming last; tracks worn at a third on war vehicles; the smaller pieces.
+- **Owner's brief for tracks (18 Dec 2026)**: wear with distance, stony ground and tight turns; slack from wear, a service to tighten it; too slack moving
+  the track's health towards the thrown track; the existing wear settings; nothing on a low loader; war vehicles at a third and raiders none.
+- **Agent, for tracks**: distance as hours times pace against design speed; the steering reading for tight turns; the figures and stages; two services;
+  `onlyWithRole` and the running gear's `comesWith` to reach every tracked design.
 
 ## What a next game would need
 

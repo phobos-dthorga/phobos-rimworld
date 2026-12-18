@@ -8,6 +8,7 @@ tabs disagreed on many aircraft). Reads the file only. Its path comes from --fil
     python scripts/vehicle-bindings.py                      the audit: what looks wrong, by kind, with the vehicles each touches
     python scripts/vehicle-bindings.py show C17_Globemaster  one vehicle: its systems, the parts each covers, and parts no role binds
     python scripts/vehicle-bindings.py --json               the audit as JSON
+    python scripts/vehicle-bindings.py tracks               every tracked vehicle: how many tracks, war or not, whose mod (--json too)
 
 The audit's kinds:
   - unbound system: a system that names roles, none bound on the vehicle (the Systems tab shows readings with no part).
@@ -33,6 +34,9 @@ REPORT = ('PhobosPatchedDefs', 'VehicleBindings.json')   # where D'thorga Framew
 COVER_WORDS = re.compile(r'(?<!re)cover|door|hatch|panel|window|armou?r(?!ed)', re.IGNORECASE)
 EXPECTED = Path(__file__).resolve().parents[1] / 'config' / 'vehicle-bindings.json'
 STANDARD = Path(__file__).resolve().parents[1] / 'config' / 'vehicle-standard.json'
+# Which parts are tracks is the knock-out rules' Def (Mobility.Apply: a part feeding MoveSpeed whose key ends with a suffix), read from it.
+KNOCK_OUT = (Path(__file__).resolve().parents[1] / 'mods' / 'PhobosFramework' / 'Mods' / 'VehicleFramework' / 'Common' / 'Defs' / 'Phobos'
+             / 'Framework' / 'VehicleSystems' / 'KnockOut.xml')
 
 
 def expected(path: Path = EXPECTED) -> dict:
@@ -103,6 +107,8 @@ def below_standard(data: dict, std: dict | None = None) -> dict:
     """
     std = standard() if std is None else std
     powered_systems = set(std.get('powered', []))
+    # Framework 0.788.0 (VS23): a line for tracked vehicles only, judged by the tracks the knock-out rules would find.
+    tracked = {item['vehicle'] for item in tracks(data)} if any(line.get('trackedOnly') for line in std.get('lines', [])) else set()
     excused = {(e.get('vehicle'), e.get('line')) for e in std.get('except', [])}
     kinds: dict[str, int] = {}
     missing, planned = [], []
@@ -122,6 +128,8 @@ def below_standard(data: dict, std: dict | None = None) -> dict:
             # Framework 0.368.0 (VS11): a line for military vehicles only, judged by the report's own "military" (a report from before has
             # none, and such a line then waits for a game start).
             if line.get('militaryOnly') and not vehicle.get('military'):
+                continue
+            if line.get('trackedOnly') and vehicle['def'] not in tracked:
                 continue
             # Framework 0.382.0 (VS16): a line asking for a systems schematic page, judged by the report's own "schematic" (the page the game
             # chose, empty for none); a report from before has none, and such a line then waits for a game start.
@@ -250,6 +258,39 @@ def print_standard(found: dict, out) -> None:
     print('', file=out)
 
 
+def track_suffixes(path: Path = KNOCK_OUT) -> list:
+    """The track key suffixes the knock-out rules name (Track as built), read from their Def."""
+    import xml.etree.ElementTree as ElementTree
+    found = [li.text.strip() for group in ElementTree.parse(path).getroot().iter('trackKeySuffixes') for li in group if li.text]
+    return found or ['Track']
+
+
+def tracks(data: dict, suffixes: list | None = None) -> list:
+    """Every vehicle with tracks, as Mobility.Apply finds them (a part feeding MoveSpeed whose key ends with a suffix): its tracks, whether
+    it is a war vehicle (the report's military, as the track wear's third reads it), its class and its mod."""
+    suffixes = [s.lower() for s in (suffixes if suffixes is not None else track_suffixes())]
+    found = []
+    for vehicle in data.get('vehicles', []):
+        keys = [part['key'] for part in vehicle.get('parts', []) if 'MoveSpeed' in (part.get('categories') or [])
+                and any(part['key'].lower().endswith(suffix) for suffix in suffixes if suffix)]
+        if keys:
+            found.append({'vehicle': vehicle['def'], 'label': vehicle.get('label', ''), 'mod': vehicle.get('mod', ''),
+                          'military': bool(vehicle.get('military')), 'class': vehicle.get('class', ''), 'tracks': keys})
+    return sorted(found, key=lambda item: (not item['military'], item['mod'], item['vehicle']))
+
+
+def print_tracks(found: list, out) -> None:
+    war = sum(1 for item in found if item['military'])
+    print(f"# Tracked vehicles: {len(found)} ({war} war vehicles, {len(found) - war} others)\n", file=out)
+    counts: dict[int, int] = {}
+    for item in found:
+        counts[len(item['tracks'])] = counts.get(len(item['tracks']), 0) + 1
+    print('Tracks each: ' + (', '.join(f"{n} on {c}" for n, c in sorted(counts.items())) or 'none') + '\n', file=out)
+    print('| Vehicle | Mod | Class | Tracks |\n| --- | --- | --- | --- |', file=out)
+    for item in found:
+        print(f"| {item['label'] or item['vehicle']} ({item['vehicle']}) | {item['mod']} | {item['class']} | {', '.join(item['tracks'])} |", file=out)
+
+
 def print_vehicle(data: dict, name: str, out) -> int:
     matches = [v for v in data.get('vehicles', []) if v['def'].lower() == name.lower() or v.get('label', '').lower() == name.lower()]
     if not matches:
@@ -281,7 +322,7 @@ def main(argv=None, out=None) -> int:
     if hasattr(out, 'reconfigure'):
         out.reconfigure(encoding='utf-8', errors='replace')
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', nargs='?', default='audit', choices=['audit', 'show'])
+    parser.add_argument('command', nargs='?', default='audit', choices=['audit', 'show', 'tracks'])
     parser.add_argument('vehicle', nargs='?', help='for show: the vehicle, by defName or label')
     parser.add_argument('--file', help='the report to read (default: the one D\'thorga Framework writes)')
     parser.add_argument('--json', action='store_true', help='the audit as JSON')
@@ -304,6 +345,13 @@ def main(argv=None, out=None) -> int:
             print('show needs a vehicle.', file=sys.stderr)
             return 2
         return print_vehicle(data, args.vehicle, out)
+    if args.command == 'tracks':
+        found_tracks = tracks(data)
+        if args.json:
+            print(json.dumps(found_tracks, indent=2), file=out)
+        else:
+            print_tracks(found_tracks, out)
+        return 0
     found = full_audit(data)
     if args.json:
         print(json.dumps(found, indent=2), file=out)

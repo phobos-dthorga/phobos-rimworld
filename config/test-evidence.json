@@ -828,6 +828,9 @@
     "2751": [{"key": "vehicles.dig-finished", "variant": "Grave"}],
     "2752": {"parts": {"a run starts": ["vehicles.dig-run.start"], "a run ends with its reason": ["vehicles.dig-run.end"]}},
     "2753": ["vehicles.tool-renewed"],
+    "2745": {"parts": {"slack tracks warn": [{"key": "vehicles.stage.trackSlack", "variant": "slack"}], "a mechanic takes up the slack": ["saved.vehicle-service.PhobosVehicleSystem_Tracks"]}},
+    "2746": [{"key": "vehicles.stage.trackSlack", "variant": "too slack"}],
+    "2747": {"parts": {"worn pins": [{"key": "vehicles.stage.trackWear", "variant": "worn"}]}},
     "2682": {"parts": {
       "sets solid": [{"key": "framework.heated-line", "variant": "set", "detail": "PhobosChemistry_HeatedPipe*"}],
       "runs again": [{"key": "framework.heated-line", "variant": "runs", "detail": "PhobosChemistry_HeatedPipe*"}]
@@ -4126,6 +4129,9 @@
     }}
   },
   "order": [
+    {"name": "tracks warn of slack before they are too slack", "row": "2746",
+     "first": {"key": "vehicles.stage.trackSlack", "variant": "slack"},
+     "then": {"key": "vehicles.stage.trackSlack", "variant": "too slack"}},
     {"name": "a machine's inside is open before a repair is done in it", "row": "2593",
      "first": {"key": "walk-in.opened"},
      "then": {"key": "walk-in.repaired"}},

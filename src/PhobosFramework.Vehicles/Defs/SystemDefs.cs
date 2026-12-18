@@ -195,6 +195,9 @@ public class PhobosVehicleSystemDef : PhobosMachineSystemDef
     /// <summary>Systems that always come with this one (Framework 0.300.0: the gas turbine brings its compressor wash), added once to every
     /// vehicle whose loadout names this system, after the loadout's own list.</summary>
     public List<PhobosVehicleSystemDef> comesWith = new();
+    /// <summary>The system is left off a design whose loadout binds this role to none of its parts (Framework 0.788.0: the tracks' wear and
+    /// tension, which the running gear brings, run only where tracks are found). Null: it goes wherever it is named.</summary>
+    public string? onlyWithRole;
     public JumpStartSpec? jumpStart;
     /// <summary>The part roles the system reads; the schema check warns when a loadout binds none of them.</summary>
     public List<string> roles = new();

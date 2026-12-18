@@ -177,6 +177,29 @@ class VehicleStandardTests(unittest.TestCase):
         found = vehicle_bindings.below_standard({'vehicles': [paged, bare, old]}, std)
         self.assertEqual([('Test_Tank', ['a schematic page'])], [(f['vehicle'], f['lacks']) for f in found['belowStandard']])
 
+    def test_tracks_are_the_parts_feeding_speed_with_a_track_key(self):
+        # Framework 0.788.0: as Mobility.Apply finds them, from the knock-out rules' suffixes.
+        tank = _vehicle('Test_Tank', 'PhobosVehicleLoadout_Heavy', ['RunningGear'], [])
+        tank['military'] = True
+        tank['parts'] = [{'key': 'LeftTrack', 'categories': ['MoveSpeed']}, {'key': 'RightTrack', 'categories': ['MoveSpeed']},
+                         {'key': 'SkirtOverTrack', 'categories': []}, {'key': 'LeftRoadWheels', 'categories': ['MoveSpeed']}]
+        truck = _vehicle('Test_Truck', 'PhobosVehicleLoadout_Truck', ['RunningGear'], [])
+        truck['parts'] = [{'key': 'FrontWheels', 'categories': ['MoveSpeed']}]
+        found = vehicle_bindings.tracks({'vehicles': [truck, tank]}, ['Track'])
+        self.assertEqual([('Test_Tank', True, ['LeftTrack', 'RightTrack'])], [(f['vehicle'], f['military'], f['tracks']) for f in found])
+
+    def test_the_shipped_track_suffixes_read(self):
+        self.assertIn('Track', vehicle_bindings.track_suffixes())
+
+    def test_a_tracked_only_line_asks_only_of_tracked_vehicles(self):
+        std = {**STANDARD, 'lines': [{'line': 'VS23', 'label': 'tracks', 'status': 'built', 'kinds': ['land'], 'trackedOnly': True,
+                                      'systems': ['PhobosVehicleSystem_Tracks'], 'roles': ['Tracks']}]}
+        tank = _vehicle('Test_Tank', 'PhobosVehicleLoadout_Heavy', ['Electrical'], [])
+        tank['parts'] = [{'key': 'LeftTrack', 'categories': ['MoveSpeed']}]
+        truck = _vehicle('Test_Truck', 'PhobosVehicleLoadout_Truck', ['Electrical'], [])
+        found = vehicle_bindings.below_standard({'vehicles': [tank, truck]}, std)
+        self.assertEqual([('Test_Tank', ['PhobosVehicleSystem_Tracks', 'Tracks'])], [(f['vehicle'], f['lacks']) for f in found['belowStandard']])
+
     def test_the_shipped_standard_reads(self):
         std = vehicle_bindings.standard()
         self.assertTrue(std['lines'])

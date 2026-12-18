@@ -4,6 +4,42 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.788.0] - 2026-12-18 - Draft
+
+Tracks' wear and tension, the fourth working-machine system (docs/development/vehicle-working-machines.md, "Tracks as built"), on the owner's
+brief of 18 Dec 2026. It reaches every tracked vehicle, other authors' included: in the owner's game today sixteen, all of them war vehicles,
+which wear at a third. No setting is new or has a new default: "Parts of working machines wear" and "How fast they wear" govern it. Three
+questions wait on the Decisions page (wm-track-figures, wm-track-renewal, wm-track-captured).
+
+### Added
+
+- **Tracks wear and hang slack**: a tracked vehicle's Systems tab gains **tracks**, with **track wear** (its pins and bushings) and **track
+  slack**. Both rise with the ground it covers at its own pace, faster over rough ground and in tight turns at a crawl, and the slack faster
+  the more worn the pins are. Worn pins slow it a little; a slack track warns, and a mechanic takes up the slack in about an hour with
+  nothing used up. Left **too slack**, its tracks lose health while it moves, about a day of driving from whole to thrown, so a thrown track
+  always gives warning first. Parked, nothing wears or is lost.
+- **War vehicles' tracks wear at a third**, tanks from any mod included; other factions' vehicles never wear, and a vehicle carried off the
+  map (in another vehicle's hold, or on the low loader to come) covers no ground of its own.
+
+### Changed
+
+- **New tyres or track pads also renews worn track pins**: on a tracked vehicle the running gear's service falls due at worn pins too, and
+  renews the pins and the slack with the pads, from the same tyre set.
+
+### For modders
+
+- PhobosVehicleSystem_Tracks (Systems_Chassis.xml) reads a new **Tracks** role, bound on the land base to the parts that feed MoveSpeed with
+  Track in their key; the running gear brings it (comesWith), so a loadout that writes its own systems list still has it. A new
+  PhobosVehicleSystemDef field, **onlyWithRole**, leaves a system off any design whose own parts bind that role to nothing. New inputs
+  Input_TrackTravel and Input_WarVehicle, and the game-free TrackWearRule.
+- python scripts/vehicle-bindings.py tracks lists every tracked vehicle from the bindings report, and the vehicle standard's new line VS23
+  (trackedOnly) asks each for the tracks system.
+
+### Save compatibility
+
+- Safe to add mid-game: an existing tank's tracks start as new, and the readings are saved with its other systems. Removing this version
+  drops the two readings and keeps everything else.
+
 ## [0.787.0] - 2026-12-18 - Draft
 
 Slice F1 of the Fossor excavator (docs/development/vehicle-excavator.md, "F1 as built"), the Framework half: digging by order, a tool on a

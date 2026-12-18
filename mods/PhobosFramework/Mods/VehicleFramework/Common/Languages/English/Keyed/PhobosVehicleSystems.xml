@@ -392,6 +392,10 @@
   <PhobosVehicleSystems_MsgCookOff>Ammunition aboard the {VEHICLE} is cooking off in the fire! Keep clear, or get the fire out.</PhobosVehicleSystems_MsgCookOff>
   <PhobosVehicleSystems_MsgTyresWorn>The {VEHICLE}'s tyres or tracks are worn.</PhobosVehicleSystems_MsgTyresWorn>
   <PhobosVehicleSystems_MsgTyreFailed>The {VEHICLE}'s worn-out {PART} has failed on the move.</PhobosVehicleSystems_MsgTyreFailed>
+  <!-- Framework 0.788.0: tracks' wear and tension. -->
+  <PhobosVehicleSystems_MsgTracksWorn>The {VEHICLE}'s track pins are worn: its tracks will stretch slack sooner. New track pads renew them.</PhobosVehicleSystems_MsgTracksWorn>
+  <PhobosVehicleSystems_MsgTracksSlack>The {VEHICLE}'s tracks are hanging slack. A mechanic should take up the slack before they ride off their wheels.</PhobosVehicleSystems_MsgTracksSlack>
+  <PhobosVehicleSystems_MsgTracksTooSlack>The {VEHICLE}'s tracks are too slack and are riding off their wheels: each hour on the move damages them, until one is thrown. Take up the slack.</PhobosVehicleSystems_MsgTracksTooSlack>
   <PhobosVehicleSystems_MsgBrakesWorn>The {VEHICLE}'s brakes are worn; its driver is taking it gently.</PhobosVehicleSystems_MsgBrakesWorn>
   <PhobosVehicleSystems_MsgBrakesFading>The {VEHICLE}'s brakes are fading from the heat of the descent; its driver is slowing down to keep hold of it.</PhobosVehicleSystems_MsgBrakesFading>
   <PhobosVehicleSystems_MsgBrakesFadingHotAir>The heat around the {VEHICLE} is cooking its brakes: they are fading, and will hold less until they cool.</PhobosVehicleSystems_MsgBrakesFadingHotAir>

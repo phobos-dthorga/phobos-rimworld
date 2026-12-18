@@ -824,3 +824,39 @@ public class Input_FuelAir : VehicleSystemInput
         return (float)(air + EngineFeedRule.RamRise(air, mach));
     }
 }
+
+/// <summary>
+/// The ground a track covers now, as a share of an hour at the vehicle's own design speed (Framework 0.788.0; tracks' wear and tension,
+/// docs/development/vehicle-working-machines.md, section 4): 0 standing still or carried (on a low loader, or in another vehicle's hold), the
+/// speed the drivetrain measured against its design speed on a map, 1 on the world map (<see cref="TrackWearRule.Travel"/>). Put first among a
+/// flow's inputs, so a parked vehicle's track flows stop at this one read.
+/// </summary>
+public class Input_TrackTravel : VehicleSystemInput
+{
+    public float least = (float)TrackWearRule.LeastPace;
+    public float most = (float)TrackWearRule.MostPace;
+
+    protected override float Raw(SystemContext context)
+    {
+        if (!context.Comp.Moving) return 0f;
+        VehiclePawn vehicle = context.Vehicle;
+        bool carried = TrackWearRule.Carried(vehicle.Spawned, vehicle.ParentHolder is RimWorld.Planet.Caravan || vehicle.GetVehicleCaravan() != null);
+        Powertrain? train = context.Comp.Powertrain;
+        double speed = vehicle.Spawned && train != null ? train.LastMovingSpeed : 0;
+        double design = train?.Spec.DesignSpeed ?? 0;
+        return (float)TrackWearRule.Travel(true, carried, speed, design, least, most);
+    }
+}
+
+/// <summary>
+/// <c>war</c> for a war vehicle (its class Military, as the vehicle standard and the factory radios judge it), <c>other</c> for anything else
+/// (Framework 0.788.0): tracked war vehicles, other authors' included, wear their tracks at a third of a working machine's rate
+/// (<see cref="TrackWearRule.WarShare"/>).
+/// </summary>
+public class Input_WarVehicle : VehicleSystemInput
+{
+    public float war = (float)TrackWearRule.WarShare;
+    public float other = 1f;
+
+    protected override float Raw(SystemContext context) => context.Comp.Props.vehicleClass == VehicleClass.Military ? war : other;
+}
