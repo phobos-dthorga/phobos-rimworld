@@ -95,7 +95,9 @@ same thing on an item.
 | Screed plates (paver) | Distance laid | A rougher road: a little less from each pass | New plates |
 
 - **Wear belongs to the tool, not the machine**: a worn bucket lent to another machine is still worn.
-- **Judged by the ground**, read once for each cell worked. No wear while parked or driving.
+- **Judged by the ground**, read once for each cell worked. No wear while parked or driving. **The ground is read with the Fossor** [O, card
+  `wm-ground-wear`, 18 Dec 2026: "Read the ground with the Fossor"]: its digging reads each cell anyway, and the Kelly's bit and the hydraulics'
+  dirt take the same reading then; until it is built they wear by hours alone.
 - Better steel is a tool's material, not an upgrade: plasteel teeth last longer.
 
 ## 3. Balance and tipping

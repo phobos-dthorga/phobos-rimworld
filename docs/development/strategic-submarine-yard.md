@@ -285,8 +285,11 @@ Asked on 18 Dec 2026 and **answered by the owner the same day, all five as the a
   picture (`assets/phobos-submarines/requests/hull-paid.json`), since no vehicle of ours ships with stand-in art. Both are 9 by 45.
 - **Lying in the drained dock** she cannot move (the floor is not water) and can be gone aboard and fitted out at once. Her window says
   "In dock" while she lies in a dock's basin, read from the dock without changing it.
-- **Not built yet**: stage 5 (her machinery) worked round her vehicle, and with it whether the dock holds its flooding until stage 5 stands
-  (card yd-flood-before-machinery); today flooding floats her as any boat. What she becomes until she is drawn is card yd-becomes-which.
+- **She stays the measuring hull until her own vehicle is drawn** [O, card `yd-becomes-which`, 18 Dec 2026: "The measuring hull, for now"];
+  her own Def takes its place in `becomes` then, one line.
+- **Not built yet**: stage 5 (her machinery) worked round her vehicle. **The dock holds its flooding until stage 5 stands** [O, card
+  `yd-flood-before-machinery`, 18 Dec 2026]: with her lying in it and stage 5 unfinished, the gate's Open is greyed with the reason. It is built
+  with stage 5, since until then nothing can finish it; today flooding floats her as any boat.
 
 ## Part two: parts and research (SB67; YD11 to YD16)
 
@@ -425,6 +428,13 @@ Every option offered is kept here.
 | `yd-region-notice` | Recon pictures, visitors and the colony's steel buying; recon pictures and visitors only; nothing until she is launched | **All three** | Each is honest data the game holds, and trade volume is how a real build was noticed by its neighbours [I] | **Recon pictures, visitors and the colony's steel buying** |
 | `yd-hull-fatigue` | Dives tire her hull, inspected in the dock; no hull fatigue | **Dives tire her hull** | Keeps the dock in use after her build and makes a deep dive a choice | **Dives tire her hull, inspected in the dock** |
 | `yd-trials` | Trials before she counts as commissioned; no trials, she counts once afloat | **Trials** | A known boat before a first patrol, and a commissioning that the world can notice | **Trials before she counts as commissioned** |
+
+**Two later cards, from YD6, answered on the Decisions page on 18 Dec 2026**, both as the agent leaned.
+
+| Card | Options offered | The agent's lean [A] | Why | The owner chose [O] |
+| --- | --- | --- | --- | --- |
+| `yd-becomes-which` | The measuring hull, for now; stay a finished frame until she is drawn | **The measuring hull** | The whole path from laying down to fitting out can be played now, at her size and plan; her own Def later is one line | **The measuring hull, for now** |
+| `yd-flood-before-machinery` | The dock holds its flooding until stage 5 stands; she floats once flooded, whatever is built | **Hold until stage 5** | Her machinery is what makes her a working boat | **The dock holds its flooding until stage 5 stands** (built with stage 5) |
 
 ## Who chose what
 

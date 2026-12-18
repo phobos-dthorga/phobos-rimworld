@@ -3,8 +3,8 @@
 **Status (18 Dec 2026):** **pieces 1 and 6 are built**, each on the owner's go of 18 Dec 2026. Piece 1 (Signals and Society 0.519.0,
 Framework 0.779.0) is the price table, shown on the Ledger's Industry page and used by nothing, with the two settings. **Piece 6** (Signals and
 Society 0.520.0, Framework 0.783.0) is deals felt in towns' fortunes, built ahead of pieces 2 to 5 since it needs none of them, so slice 3 can
-start ([as built](#piece-6-as-built-18-dec-2026)). Both replays passed. Pieces 2 to 5 each wait for the owner's go. One card is open,
-`wi2-world-line`. **The owner answered all six of its cards the same day, each with the agent's lean** ([the answers](#the-owners-answers-18-dec-2026)); no card is open.
+start ([as built](#piece-6-as-built-18-dec-2026)). Both replays passed. Pieces 2 to 5 each wait for the owner's go. **The owner answered all seven of its cards the same day, each with the agent's lean**
+([the answers](#the-owners-answers-18-dec-2026)), the last, `wi2-world-line`, keeping the world's hard-times line at 0.077 as built; no card is open.
 
 **The answer, in short:** slice 2 turns world industry's sums into things a player meets, in six pieces, one at a time:
 
@@ -139,7 +139,8 @@ load lost on the road, as a shortfall), which this piece then feels with no chan
 - **Deal partners join the spill** by each deal's worth a quadrum, in `EconomyPlace.partners`, without adding to trade.
 - **The world's hard-times line moved from 0.07 to 0.077** [A]. With piece 6 the share of town-quadrums in hard times rises a little, but the
   world's verdict by breadth is very sensitive to it: once in hard times the world stays there while towns making half the line are in them.
-  The first full run doubled the world's quadrums in hard times. 0.077 holds them where they were; card `wi2-world-line` puts it to the owner.
+  The first full run doubled the world's quadrums in hard times. 0.077 holds them where they were, and **the owner kept it** [O, card `wi2-world-line`, 18 Dec 2026: "Keep 7.7, as built"]. The
+  knife edge itself (the half-line rule holding the world in hard times) is worth a replay of its own later [A].
 - `tests/test_world_industry_watch_only.py` lifted one line, in its own commit: the pass may call `LivingEconomy.Felt`, and nothing else
   that moves the game.
 - **Replay [measured, PG4.rws, 469 towns, 82 quadrums]** (`economy-replay.py`, switch `industry.feel`: 0 without piece 6, 1 with it, 2 the goods
@@ -390,3 +391,4 @@ Asked by question cards on D'thorga Companion's Decisions page; the owner took t
 | `wi2-ship-holds` | Ships' holds by family in this slice | **Yes, in this slice** | Later, on its own |
 | `wi2-route-dice` | The road runs' dice, now that piece 5 touches them | **Honest: real causes and seeds** | Keep the missed week with a reason written; leave them for the living region |
 | `wi2-verdicts` | How deals reach towns' fortunes | **Only the change from its usual** | Each deal's whole worth as trade; not in slice 2 |
+| `wi2-world-line` | Where the world's hard-times line sits, now towns feel their deals | **Keep 7.7 in 100, as built** | Back to 7 (the world in hard times 60 of 82 quadrums); rework the world's verdict |

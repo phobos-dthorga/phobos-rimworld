@@ -2,95 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "wi2-world-line",
-      "question": "Now that towns feel their trade deals, where should the world's hard-times line sit?",
-      "context": "18 Dec 2026, world industry slice 2 piece 6 (Signals and Society 0.520.0). With deals felt, the economy replay over PG4 put the world in hard times for 60 of 82 quadrums at the old line (7 in 100 of the world's output), against 31 before: the world's verdict sat on a knife edge, held by its half-line rule. The agent raised the line to 7.7, which brings it back to 31. Towns' own hard times rise a little either way (4.9 to 5.5 in 100 town-quadrums), and the longest a town stays in them grows from 5 quadrums to 15.",
-      "options": [
-        {
-          "id": "keep",
-          "label": "Keep 7.7, as built",
-          "detail": "The world spends about as long in hard times as before deals were felt"
-        },
-        {
-          "id": "back",
-          "label": "Back to 7",
-          "detail": "The world in hard times for 60 of 82 quadrums: deals make the world's troubles longer"
-        },
-        {
-          "id": "rework",
-          "label": "Rework the world's verdict",
-          "detail": "Look again at how the half-line rule holds the world in hard times, so a small change in towns cannot double it"
-        }
-      ],
-      "lean": "keep",
-      "why": "It keeps the world where the owner already saw it play, while towns still feel their deals; the knife edge is worth a look later, with a replay of its own.",
-      "from": "docs/development/world-industry-slice-2.md",
-      "asked": "2026-12-18"
-    },
-    {
-      "id": "yd-becomes-which",
-      "question": "Strategic submarine, her yard: what should her frame become at stage 4 until her own vehicle is drawn?",
-      "context": "Her own vehicle needs her outside picture, a paid request you run after the 9 by 45 recording, and no vehicle of ours ships with stand-in art. The measuring hull is the same 9 by 45, carries her rooms and budgets, and has a plain look for measuring.",
-      "options": [
-        {
-          "id": "measuring-hull",
-          "label": "The measuring hull, for now",
-          "detail": "Built as YD6 today: the frame gives way to the measuring hull, which can be gone aboard and fitted out in the dock. Her own vehicle takes its place in the Def once she is drawn"
-        },
-        {
-          "id": "wait-finished",
-          "label": "Stay a finished frame until she is drawn",
-          "detail": "Nothing becomes a boat yet: the frame stands finished, as before, and her rooms are tried only on a measuring hull spawned by dev tool"
-        }
-      ],
-      "lean": "measuring-hull",
-      "why": "It lets the whole path from laying down to fitting out be played now, the hull is the same size and plan, and swapping in her own Def later is one line.",
-      "from": "docs/development/strategic-submarine-yard.md",
-      "asked": "2026-12-18"
-    },
-    {
-      "id": "yd-flood-before-machinery",
-      "question": "Strategic submarine, her yard: may the dock be flooded under her before stage 5, her machinery, stands?",
-      "context": "At stage 4 she becomes a boat lying in the drained dock. Stage 5 is to be worked round her vehicle (not built yet). Today, flooding the dock floats her as any boat, and she could sail without her machinery being built.",
-      "options": [
-        {
-          "id": "hold-until-five",
-          "label": "The dock holds its flooding until stage 5 stands",
-          "detail": "Open the gate is greyed with the reason while she lies in it with stage 5 unfinished; built with stage 5"
-        },
-        {
-          "id": "float-at-four",
-          "label": "She floats once flooded, whatever is built",
-          "detail": "As today: stage 5 is then work done round her afloat or in dock, as real boats are outfitted after launch"
-        }
-      ],
-      "lean": "hold-until-five",
-      "why": "Her machinery is what makes her a working boat; a dock that will not flood over an unfinished hull is how YD6 says she cannot sail before she is ready. Until stage 5 is built, nothing can hold it.",
-      "from": "docs/development/strategic-submarine-yard.md",
-      "asked": "2026-12-18"
-    },
-    {
-      "id": "sh-side-room-place",
-      "question": "Strategic submarine, her hull: where does the weight in her plant room count for her trim and list?",
-      "context": "Her budgets count each thing's mass where it stands on her deck's plan. Her plant room is a room of its own with no place along her yet, so for now its weight counts at the deck's hatch that leads to it, near her stern.",
-      "options": [
-        {
-          "id": "at-the-hatch",
-          "label": "At the hatch that leads to it",
-          "detail": "As built: no new figure, and her plant room sits under that hatch in her design anyway"
-        },
-        {
-          "id": "own-place",
-          "label": "Each side room gives its own place along her in the Def",
-          "detail": "A column and row of her deck's plan for the room's middle, so a room under her bow or beside her counts where it lies"
-        }
-      ],
-      "lean": "at-the-hatch",
-      "why": "Her only side room lies under its hatch, so the two give the same answer today; the own-place figure is worth adding when a second side room comes.",
-      "from": "docs/development/strategic-submarine-hull.md",
-      "asked": "2026-12-18"
-    },
-    {
       "id": "wm-burst-oil-burns",
       "question": "Working machines' hydraulics: should a burst hose leave burning oil on the ground?",
       "context": "Built: a burst hose loses a quarter of the oil at once and more each hour, with a drip of dark puffs. The design says the oil burns as fuel does, which needs no setting by your rule of 16 Dec 2026. Not built yet.",
@@ -139,32 +50,6 @@
       ],
       "lean": "with-fossor",
       "why": "No machine of ours can run two hydraulic jobs at once yet, so building it now changes nothing a player sees and costs a reading on every look.",
-      "from": "docs/development/vehicle-working-machines.md",
-      "asked": "2026-12-18"
-    },
-    {
-      "id": "wm-ground-wear",
-      "question": "Working machines: should the ground worked change how fast oil dirties and tools wear?",
-      "context": "Built: oil dirties and the drill bit wears by hours of work alone, dust and rock alike. The design reads the ground once for each cell worked: rock ten times as fast as soil for bucket teeth.",
-      "options": [
-        {
-          "id": "with-fossor",
-          "label": "Read the ground with the Fossor",
-          "detail": "Its digging reads each cell anyway; the Kelly's bit and the hydraulics take the same reading then"
-        },
-        {
-          "id": "now",
-          "label": "Read it now for the Kelly's bit",
-          "detail": "A road contract on a mountain tile wears the bit faster than one on a plain"
-        },
-        {
-          "id": "hours-only",
-          "label": "Hours only, as built",
-          "detail": "Simpler; the ground never matters"
-        }
-      ],
-      "lean": "with-fossor",
-      "why": "The Fossor is the first machine that works cell by cell; reading the ground there once serves every system, where a reading for the Kelly alone would be thrown away later.",
       "from": "docs/development/vehicle-working-machines.md",
       "asked": "2026-12-18"
     },

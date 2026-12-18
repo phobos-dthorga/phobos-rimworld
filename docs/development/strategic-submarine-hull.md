@@ -210,7 +210,8 @@ waits on her outside picture (no stand-in vehicle art):
   dictionary look-up a placement on every other map.
 - **The census** runs at her rare look every tenth time (an in-game hour) and when a room closes: every item, building and person in her
   rooms, open or closed (a closed room's from its ledger), less her fixed pieces. A thing's mass sits at its cell on her plan; a side room's
-  at the hatch that leads to it from her deck (a simplification until each room has its place along her). Power is what powered machines
+  at the hatch that leads to it from her deck [O, card `sh-side-room-place`, 18 Dec 2026: "At the hatch that leads to it"]: her one
+  side room lies under that hatch, so it gives the same answer as its own place; a place of its own in the Def comes with a second side room [A]. Power is what powered machines
   draw and make, air what running air plants serve, noise the running loud machines heard together, cooling her figure in the sea's
   temperature. Her figures in her Def: lift 150 t, trim reach 1,500,000 kg cells, list reach 200,000, cooling 250 kW, air for 6, quiet
   40 dB, all [A].
@@ -355,6 +356,7 @@ depend on her length.
 | `sh-over-budget` | She still sails and does less, with the figure and the reason; the building refused; a warning only | She still sails | **She still sails and does less, with the figure and the reason** |
 | `sh-trim` | Weight alone; weight and trim; weight, trim and list | Weight and trim | **Weight, trim and list**: against the lean |
 | `sh-free-floor` | Her deck plating stays, rugs and furniture on it; any floor over her plating; only floors of ours made for her | Plating stays | **Only floors of ours made for her**: against the lean |
+| `sh-side-room-place` (18 Dec 2026) | At the hatch that leads to it; each side room gives its own place along her in the Def | At the hatch | **At the hatch that leads to it** |
 
 ## Who chose what
 
