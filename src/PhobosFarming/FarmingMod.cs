@@ -48,7 +48,7 @@ public class FarmingMod : SettingsBookMod
     const string DmsLegionPackageId = "srxf.deadmanswitch.legion";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.20.0";
+    public const string ModVersion = "0.21.0";
     public const string LogPrefix = "[D'thorga Farming]";
 
     public static readonly Phobos.Logging.PhobosLog Logger = Framework.Logging.Logs.For("D'thorga Farming");
@@ -86,6 +86,9 @@ public class FarmingMod : SettingsBookMod
             (SoilRules[])System.Enum.GetValues(typeof(SoilRules)), x => ("PhobosFarming_SoilRules" + x).Translate());
         Tick("farming.soilEverywhere", "PhobosFarming_SettingSoilEverywhere", () => Settings.soilEverywhere, x => Settings.soilEverywhere = x,
             d.soilEverywhere);
+        // Farming 0.21.0: asked only while Dead Man's Switch - Legion is loaded (its question's whenMods).
+        Tick("farming.frameHayFromStrawCrops", "PhobosFarming_SettingFrameHay", () => Settings.frameHayFromStrawCrops,
+            x => Settings.frameHayFromStrawCrops = x, d.frameHayFromStrawCrops);
     }
 
     void Tick(string id, string key, System.Func<bool> get, System.Action<bool> set, bool byDefault) =>

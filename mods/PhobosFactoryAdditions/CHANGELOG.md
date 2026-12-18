@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-19 - Draft
+
+No setting is new or changed; two are now asked in D'thorga Framework's setup wizard. The question's wording and how each play style
+answers it are the agent's choices of 19 Dec 2026, for the owner to revise (docs/development/first-load-setup-wizard.md).
+
+### Added
+
+- **The setup wizard asks whether factory bills need piped water**, only while Dubs Bad Hygiene is loaded: no water (Gentle), piped water of
+  any quality, or piped water with dirty water able to poison the food (Standard and Harsh, as before).
+
+### For modders
+
+- The two settings register with the wizard as factory.waterRequired and factory.dirtyWaterPoisons, and leave the setup coverage test's
+  backlog.
+
 ## [0.21.0] - 2026-12-18 - Draft
 
 No mod setting is new or changed: the new switch is a button on each machine. The owner's request of 18 December 2026; the design is

@@ -41,6 +41,7 @@ public class BiotechPatchesMod : SettingsBookMod
     {
         Settings = GetSettings<BiotechPatchesSettings>();
         AddSettingsPages();
+        RegisterSetup();
         HarmonyPatchApplier.ApplyEach(new Harmony(PatchesPart.PackageId), typeof(BiotechPatchesMod).Assembly, PatchesPart.LogPrefix);
         LongEventHandler.ExecuteWhenFinished(LogLoaded);
     }
@@ -58,6 +59,16 @@ public class BiotechPatchesMod : SettingsBookMod
     static readonly BiotechPatchesSettings Defaults = new();
     static readonly float[] Scales = { BiotechPatchesSettings.ScaleStandard, BiotechPatchesSettings.ScaleLarge, BiotechPatchesSettings.ScaleHuge };
     protected override SettingsBook Book => SettingsPages;
+
+    /// <summary>The settings D'thorga Framework's setup wizard offers (Patches 0.65.0), with the labels the settings window shows.</summary>
+    void RegisterSetup()
+    {
+        Phobos.Framework.Setup.SetupSettings.Tick("biotech.mechsDrawRealPower", this, () => "PhobosBiotechPatches_SettingRealPower".Translate(), null,
+            () => Settings.mechsDrawRealPower, x => { Settings.mechsDrawRealPower = x; MechCharging.ResetAllRechargers(); }, Defaults.mechsDrawRealPower);
+        Phobos.Framework.Setup.SetupSettings.Choice("biotech.batteryScale", this, () => "PhobosBiotechPatches_SettingBatteryScale".Translate(),
+            () => "PhobosBiotechPatches_SettingBatteryScaleDesc".Translate(), () => Settings.batteryScale,
+            x => { Settings.batteryScale = x; MechCharging.ResetAllRechargers(); }, Defaults.batteryScale, Scales, ScaleLabel);
+    }
 
     void AddSettingsPages() =>
         SettingsPages.Join(this).Add(new SettingsPage("biotech", 5f, () => "PhobosBiotechPatches_Page".Translate(), DrawSettings));

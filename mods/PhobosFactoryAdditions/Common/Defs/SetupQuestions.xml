@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- D'thorga Factory Additions' question in the setup wizard (0.22.0; docs/development/first-load-setup-wizard.md). Its two settings matter
+       only with Dubs Bad Hygiene's plumbing, so it is asked only while that mod is loaded. -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_FactoryWater</defName>
+    <label>Do factory bills need piped water?</label>
+    <description>Soup and mass-produced meals on the conveyor oven can draw water from your plumbing, and dirty water can make the food unsafe.</description>
+    <topic>PhobosSetupTopic_Basics</topic>
+    <order>70</order>
+    <whenMods><li>Dubwise.DubsBadHygiene</li></whenMods>
+    <answers>
+      <li>
+        <key>noWater</key>
+        <label>No water needed</label>
+        <description>Factory bills run without water.</description>
+        <styles><li>gentle</li></styles>
+        <sets>
+          <li><setting>factory.waterRequired</setting><value>false</value></li>
+          <li><setting>factory.dirtyWaterPoisons</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>cleanWater</key>
+        <label>Piped water, any quality</label>
+        <description>Bills that use water pause while there is none, but dirty water does no harm.</description>
+        <sets>
+          <li><setting>factory.waterRequired</setting><value>true</value></li>
+          <li><setting>factory.dirtyWaterPoisons</setting><value>false</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>dirtyPoisons</key>
+        <label>Piped water, and dirty water poisons</label>
+        <description>Bills that use water pause while there is none, and food cooked with contaminated water may give food poisoning.</description>
+        <styles><li>standard</li><li>harsh</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>factory.waterRequired</setting><value>true</value></li>
+          <li><setting>factory.dirtyWaterPoisons</setting><value>true</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+</Defs>

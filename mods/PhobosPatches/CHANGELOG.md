@@ -6,6 +6,23 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.65.0] - 2026-12-19 - Draft
+
+No setting is new or changed. Which settings the setup wizard asks, its question's wording and how each play style answers it are the
+agent's choices of 19 Dec 2026, for the owner to revise (docs/development/first-load-setup-wizard.md).
+
+### Added
+
+- **The setup wizard asks how much power mech rechargers draw**, while Biotech is loaded: the game's own figure (Gentle and Standard), by
+  the mech's size (Harsh), or by size with large batteries.
+
+### For modders
+
+- The Biotech settings register with the wizard as biotech.mechsDrawRealPower and biotech.batteryScale. The other 31 settings of this mod
+  are kept to the settings window, each with its reason in config/setup-coverage.json: fixes to other authors' mods, the missile strike's
+  speed budgets and aftermath, and how aircraft handle, all found in play rather than planned at a colony's start. None is left in the
+  setup coverage test's backlog.
+
 ## [0.64.1] - 2026-12-18 - Draft
 
 The owner's card perf-ciws-power of 18 Dec 2026, "Patch it" (docs/development/performance-savings.md, P3; temporary-patches.md row 32).

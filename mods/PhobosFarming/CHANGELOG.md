@@ -4,6 +4,20 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-19 - Draft
+
+No setting is new or changed; one is now asked in D'thorga Framework's setup wizard. The question's wording and how each play style
+answers it are the agent's choices of 19 Dec 2026, for the owner to revise (docs/development/first-load-setup-wizard.md).
+
+### Added
+
+- **The setup wizard asks which crops give the Agricultural Frame its extra hay**, only while Dead Man's Switch - Legion is loaded: only
+  crops that leave straw behind (Standard and Harsh), or every plant, as its author made it (Gentle).
+
+### For modders
+
+- The setting registers with the wizard as farming.frameHayFromStrawCrops, and leaves the setup coverage test's backlog.
+
 ## [0.20.0] - 2026-12-17 - Draft
 
 No setting is new or changed. Needs D'thorga Framework 0.753.1. Batch 2 of the damage marks' Next list (docs/development/damage-marks.md);

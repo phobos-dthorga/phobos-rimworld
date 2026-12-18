@@ -24,6 +24,18 @@ public class FactoryMod : Mod
         Settings = GetSettings<FactorySettings>();
         // Mods are constructed before the game loads Defs, so the patches are in place for DefGeneratorPatch.
         ApplyPatches(new Harmony(HarmonyId), typeof(FactoryMod).Assembly);
+        RegisterSetup();
+    }
+
+    /// <summary>The settings D'thorga Framework's setup wizard offers (0.22.0); its question is asked only while Dubs Bad Hygiene is loaded.</summary>
+    void RegisterSetup()
+    {
+        var d = new FactorySettings();
+        Phobos.Framework.Setup.SetupSettings.Tick("factory.waterRequired", this, () => "PhobosFactory_SettingWaterRequired".Translate(),
+            () => "PhobosFactory_SettingWaterRequiredDesc".Translate(), () => Settings.waterRequired, x => Settings.waterRequired = x, d.waterRequired);
+        Phobos.Framework.Setup.SetupSettings.Tick("factory.dirtyWaterPoisons", this, () => "PhobosFactory_SettingDirtyWaterPoisons".Translate(),
+            () => "PhobosFactory_SettingDirtyWaterPoisonsDesc".Translate(), () => Settings.dirtyWaterPoisons, x => Settings.dirtyWaterPoisons = x,
+            d.dirtyWaterPoisons);
     }
 
     /// <summary>

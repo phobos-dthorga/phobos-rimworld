@@ -82,4 +82,17 @@
       </li>
     </answers>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <!-- Farming 0.21.0: only while Dead Man's Switch - Legion is loaded, whose Agricultural Frame drops the hay. -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_FarmingFrameHay</defName>
+    <label>Which crops give the Agricultural Frame its extra hay?</label>
+    <description>Only crops that leave straw behind, such as grains and haygrass, or every plant it harvests, as its author made it.</description>
+    <topic>PhobosSetupTopic_Land</topic>
+    <order>40</order>
+    <whenMods><li>Srxf.DeadManSwitch.Legion</li></whenMods>
+    <gentle>false</gentle>
+    <harsh>true</harsh>
+    <setting>farming.frameHayFromStrawCrops</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

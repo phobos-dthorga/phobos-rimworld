@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- D'thorga Patches' Biotech question in the setup wizard (Patches 0.65.0; docs/development/first-load-setup-wizard.md). This folder loads
+       only while Biotech is active, so the question is asked only then. -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_BiotechMechPower</defName>
+    <label>How much power do mech rechargers draw?</label>
+    <description>The game's own small, flat figure, or power by the size of the mech charging, so a big mech can strain a small grid.</description>
+    <topic>PhobosSetupTopic_Basics</topic>
+    <order>75</order>
+    <answers>
+      <li>
+        <key>gameFigure</key>
+        <label>The game's own figure</label>
+        <description>Rechargers work as the game made them.</description>
+        <styles><li>gentle</li><li>standard</li></styles>
+        <recommended>true</recommended>
+        <sets>
+          <li><setting>biotech.mechsDrawRealPower</setting><value>false</value></li>
+          <li><setting>biotech.batteryScale</setting><value>1</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>bySize</key>
+        <label>By the mech's size</label>
+        <description>A recharger draws more for a bigger mech while it charges.</description>
+        <styles><li>harsh</li></styles>
+        <sets>
+          <li><setting>biotech.mechsDrawRealPower</setting><value>true</value></li>
+          <li><setting>biotech.batteryScale</setting><value>1</value></li>
+        </sets>
+      </li>
+      <li>
+        <key>bySizeLarge</key>
+        <label>By size, with large batteries</label>
+        <description>As above, with every mech's battery three times the size, so its recharger draws three times as much.</description>
+        <sets>
+          <li><setting>biotech.mechsDrawRealPower</setting><value>true</value></li>
+          <li><setting>biotech.batteryScale</setting><value>3</value></li>
+        </sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+</Defs>

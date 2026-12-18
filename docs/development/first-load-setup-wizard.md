@@ -299,3 +299,7 @@ round one. The rules could move to phobos-modkit's C# side if a second C# game t
 - **19 Dec 2026**: Vehicle Systems next (Framework 0.794.0): of its 111, the 59 that shape how a colony goes (wear, aircraft engines,
   dangers, crews, workshop, enemies, airdrops, sling loads, depots) are asked in nine grouped questions under Vehicles and travel, each
   Lighter, As built or Harsher; 52 kept to the settings window with reasons, the agent's choices for the owner to revise; the backlog is 37.
+- **19 Dec 2026**: the rest last (Farming 0.21.0, Factory Additions 0.22.0, Patches 0.65.0): of the 37, five are asked, each only while
+  the mod it concerns is loaded (the Agricultural Frame's hay with Dead Man's Switch - Legion, factory water with Dubs Bad Hygiene, mech
+  recharger power with Biotech); 32 kept to the settings window with reasons (fixes to other authors' mods, missile strikes and their
+  speed budgets, aircraft handling, the save bridge's list), the agent's choices for the owner to revise. The backlog is empty.
