@@ -3,7 +3,7 @@
 **Status (18 Dec 2026):** **the dry dock is built** (YD1, YD2, YD4 and YD8: D'thorga Vehicles 0.164.0, Framework 0.773.0; [the first
 slice](#the-first-slice-the-dry-dock-18-dec-2026)), **and her build in stages** (YD3, YD5's first four stages, YD7 and YD10: Framework
 0.778.0, D'thorga Submarines 0.6.0; [the second slice](#the-second-slice-her-stages-18-dec-2026)), laid down by a dev button until she
-becomes a vehicle (YD6, next) and has her research (YD14); **the rest is designed, not yet built**. Five cards of the second slice wait for the owner. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
+becomes a vehicle (YD6, next) and has her research (YD14); **the rest is designed, not yet built**. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
 which the owner opened for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
 feature-complete as soon as possible"). Rows YD1 to YD34. **The owner answered all eleven cards on 17 Dec 2026** ([the cards](#the-cards)):
 ten as the agent leaned, and one against it: **her hull sections are also sold by towns with a shipyard hall** (YD25). The rows below
@@ -217,7 +217,7 @@ its last stage stands. The choices this slice settles by the agent's lean are on
   hour at most.
 - **The dock will not flood while she lies in it**: the dock's own refusal (YD8) counts her as a building that would sink, and names her.
 - **Taking her down** gives back what was brought for the stage under way, whole, and the game's own deconstruction share of what the
-  finished stages used (`resourcesFractionWhenDeconstructed`) [A, card `yd-frame-down`].
+  finished stages used (`resourcesFractionWhenDeconstructed`) [O, card `yd-frame-down`].
 - **Her picture is the game's own frame look** (its underfield, corners and tiles, from `Frame.DrawAt` read on 18 Dec 2026, filling by how
   much of the whole build stands), printed once into the map's mesh and again only when another tile is due: nothing a frame. A stage may
   name its own picture (`graphicData`) for when her art is drawn (card `sh-outside-drawing`); none does yet, so nothing shows gear she does
@@ -259,9 +259,9 @@ shares and goods, as [what another game would need](#what-another-game-would-nee
 
 ### The second slice's cards
 
-Asked on 18 Dec 2026, in `config/decisions.json`; the build follows each lean until the owner answers.
+Asked on 18 Dec 2026 and **answered by the owner the same day, all five as the agent leaned**, so the build stands as it was made.
 
-| Card | Options offered | The agent's lean [A] | Why |
+| Card | Options offered | The owner's answer [O] (the agent's lean) | Why the agent leaned so |
 | --- | --- | --- | --- |
 | `yd-frame-menu` | A dev button on the dock's gate until she becomes a vehicle and has her research; on the build menu now, with no research; a button on the gate for players now | **Dev button until YD6 and YD14** | On the menu now, her build would stop at stage 4 with a frame that never becomes a boat |
 | `yd-frame-end` | The frame carries stages 1 to 4 and waits, finished, for the vehicle (YD6); it carries stage 5 too; build YD6 in this slice | **Stages 1 to 4, then wait** | YD6 puts her vehicle at stage 4, so stage 5 is worked round the vehicle; carrying it on the frame would be undone next slice |
