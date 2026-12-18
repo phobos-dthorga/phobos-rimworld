@@ -345,8 +345,8 @@ within 20 steps, and gives a faction pockets of 30 tiles or fewer ([TE5](territo
 filling out between towns, factions and cities.** What "with some exceptions" means (impassable ground, the sea, the wild land between two
 factions' borders, pirates' short reach) is the owner's to say. **Counted and designed the same day**, in [the territories
 record](territories.md#filling-between-towns-and-factions-18-dec-2026): 86 land tiles in 100 are nobody's on the owner's newest save
-(`war-replay.py land`), a wider join cannot fill between two factions, and TE18 (sharing each gap to the nearer town) waits on four
-`te-fill-` cards and the owner's go.
+(`war-replay.py land`), a wider join cannot fill between two factions, and TE18 (sharing each gap to the nearer town) and TE19 (enclosed
+ground and water) are answered by the owner's four `te-fill-` cards and wait for their go.
 
 ## What another game would need
 

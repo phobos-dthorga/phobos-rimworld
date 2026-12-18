@@ -8,8 +8,8 @@ in the game reads yet), and it moved TE17's wild land from 6 steps to 20. Design
 **the owner gave the go to build** (15 Dec 2026), and [the hand-off](territories-handoff.md) says where things are. **Passage** (slice 7 of [client states, wars and diplomacy](client-states-wars-diplomacy.md)) is
 built on it since 16 Dec 2026 (the owner's card passage-treaty, "Build it now"): [PA1 to PA12](#passage-16-dec-2026). **A home on another's land** is worked
 out since the same day (the owner's card territory-land-cause): [below](#whose-land-a-home-is-on-16-dec-2026). **Filling between towns and
-factions** (the owner's words with card `wi4-land`, 18 Dec 2026) is designed, not built: [the count on the owner's save, TE18 and four
-cards](#filling-between-towns-and-factions-18-dec-2026); it waits for the owner's answers and go.
+factions** (the owner's words with card `wi4-land`, 18 Dec 2026) is designed with the owner's four answers, not built: [the count on the
+owner's save and TE18](#filling-between-towns-and-factions-18-dec-2026); it waits for the owner's go.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code or a save.
 
@@ -353,7 +353,7 @@ all, **the wait at the border and the slower going** of travellers without leave
 
 ## Filling between towns and factions (18 Dec 2026)
 
-**Design only, waiting for the owner's four cards and then their go.** Nothing here is built.
+**Designed, with the owner's four answers (18 Dec 2026); waiting for their go to build.** Nothing here is built.
 
 The owner, answering world industry's card `wi4-land` (18 Dec 2026) [O]: "We need to fix the longstanding issue of borders/territory not
 filling out in-between the towns/cities/factions/etc, with some exceptions, of course." It matters beyond the look: a town of
@@ -368,7 +368,10 @@ ground no town can use.
   factions needs a new step in the rule, not a new figure.
 - **Fronts and tension read the land** (TE17). Land that fills to a shared line changes how far apart two factions are, so the war
   replay (`totals`, `tension`) is run on the chosen design **before** anything ships, as it was for TE17 and TE5.
-- **Every figure below is the agent's proposal [A], for the owner's cards**; the counts are read from the owner's newest save [C].
+- **The owner's answers [O]**: gaps up to **30 tiles** fill; between two factions the gap is **shared to a line halfway**; pirates and
+  other sworn enemies are **never grown by the fill**; impassable ground, **lakes and narrow sea enclosed by one faction's land are
+  theirs**. What "enclosed" and "narrow" mean, and every other figure, is the agent's [A]; the counts are read from the owner's newest
+  save [C].
 
 ### The count (newest save, 18 Dec 2026)
 
@@ -417,23 +420,42 @@ Wider joins fill a faction's own gaps, but **the gap between factions does not s
 than doubles: lenses between far towns bulge out into open wild land, which is not "in between" anything. So the agent does not propose a
 wider join [A].
 
-### The proposed rule (TE18) [A]
+### The rule (TE18), with the owner's answers
 
-**TE18, sharing the gap.** After the joins, the closing and the pockets (TE5), every tile of nobody's land that lies in a gap **no wider
-than the fill width** (card `te-fill-width`) goes to the **nearer** of its two pieces of land, the older town on a tie, so nothing is
-rolled. Counted in tiles over nobody's land only, as the `land` report counts, so a fill never crosses the sea, impassable ground or
-another's land. A tile goes to the town whose piece reached it, so `Territory.TownAt` names a town for every filled tile and world
-industry can found a place there.
+**TE18, sharing the gap.** After the joins, the closing and the pockets (TE5), every tile of nobody's land that lies in a gap **up to 30
+tiles across** [O, card `te-fill-width`] goes to the **nearer** of its two pieces of land, the older town on a tie, so nothing is rolled.
+Counted in tiles over nobody's land only, as the `land` report counts, so a fill never crosses the sea, impassable ground or another's land.
+A tile goes to the town whose piece reached it, so `Territory.TownAt` names a town for every filled tile and world industry can found a
+place there. The width is a figure on `PhobosTerritoryRulesDef`, `fillWidth` (30) [A: the name].
 
 - **Inside one faction's land** the gap closes: the faction's towns become one land.
-- **Between two factions** the gap is shared out to a line halfway, so the two meet and a border is drawn between them, as RimPacts'
-  claims do (card `te-fill-between` offers a strip of nobody's land along that line instead, or no filling between factions at all).
+- **Between two factions** the gap is **shared out to a line halfway** [O, card `te-fill-between`], so the two meet and a border is drawn
+  between them, as RimPacts' claims do. A tile exactly halfway goes to the older town.
 - **A town held until the peace** stays its own piece (the owner's card of 15 Dec 2026: "Keep them apart"): a gap between it and its
   holder's land is shared to a line, as between two factions, never closed [A].
-- **Fringe and deep wild stay nobody's**: land beyond the fill width, and land no second piece is near, is the wild between nations the
-  owner chose with card T1 ("Bounded by town size").
-- **Exceptions** are the owner's to say (cards `te-fill-sworn`, `te-fill-ground`): pirates and other sworn enemies, impassable ground
-  inside a faction's land, and the sea.
+- **Pirates and other sworn enemies are never grown by the fill** [O, card `te-fill-sworn`]: a faction whose Def is a permanent enemy of
+  all keeps only the land its towns' reach gives it (TE3). **In a gap between such a faction and another, the other takes the whole gap**,
+  up to the pirates' own land [A, the card's option as offered: "a neighbour's fill reaches right up to them"]; a gap between two sworn
+  enemies stays nobody's.
+- **Fringe and deep wild stay nobody's**: land beyond the 30 tiles, and land no second piece is near, is the wild between nations the owner
+  chose with card T1 ("Bounded by town size").
+
+**TE19, enclosed ground and water** [O, card `te-fill-ground`: "That, and lakes and narrow sea enclosed by one faction's land"; what each
+word means is the agent's, A]. Worked out after TE18, on its land:
+
+- **Impassable ground enclosed**: a connected stretch of impassable ground whose every neighbouring land tile is held by one land group (a
+  holder and an owner) is theirs, each tile going to the nearest of the group's towns. A mountain range that touches nobody's land, the
+  sea or a second faction stays nobody's. **It gives the look and the inspect line only**: no place may stand on it (world industry's
+  places need land), and no caravan crosses it.
+- **A lake**: a connected stretch of water touching no open sea, whose every shore tile is held by one land group, is theirs.
+- **Narrow sea**: water in a gap **up to 6 tiles across between two shores of one land group** (`narrowSeaWidth`, 6 [A]), found by the same
+  gap search run over water, is theirs: a strait or a bay between two coasts of one nation. Wider water keeps TE2's 2 tiles off a held coast
+  and is nobody's beyond.
+- **Held water is the group's waters**, as TE2's coastal water is: the inspect line says "Waters of", and passage at sea charges a boat
+  there without a treaty (PA4).
+- **Never for a sworn enemy** (TE18's exception): enclosed ground inside pirate land stays nobody's.
+- **Not counted yet**: how much ground and water this takes on the owner's world needs TE18's land first, so the build counts it with the
+  `land` report before the picture is judged.
 
 **What it costs** [A, to be measured]: one search from the edges of held land, at most half the fill width deep, over the same arrays on the
 worker thread; the `land` report does the same search, unbounded, in well under a second outside the game. The picture draws about six
@@ -447,7 +469,16 @@ ships.
 
 ### The filling cards
 
-Four, put in `config/decisions.json` on 18 Dec 2026 (from this record), each with the agent's lean first.
+Four, put in `config/decisions.json` on 18 Dec 2026 (from this record) and answered by the owner the same day, with no words added:
+
+| Card | The owner's answer | The agent's lean |
+| --- | --- | --- |
+| `te-fill-width` | **Gaps up to 30 tiles across** | the same |
+| `te-fill-between` | **Shared to a line halfway, so they meet** | the same |
+| `te-fill-sworn` | **Never grown by the fill** | the same |
+| `te-fill-ground` | **That, and lakes and narrow sea enclosed by one faction's land** | never anyone's, as now |
+
+The options as they were offered, the lean first:
 
 - **`te-fill-width`, how wide a gap fills.**
   - *Up to 30 tiles across* (the lean): about half the land held (49%); nearly every pair of neighbouring towns is joined, and the wild
@@ -481,6 +512,7 @@ Four, put in `config/decisions.json` on 18 Dec 2026 (from this record), each wit
 4. **A replay of past wars on land** before (b) ships: built ([above](#the-war-replay-15-dec-2026), Framework 0.698.0). Part (b) now
    reads `TerritoryRule.Facing` from the working-out on its worker thread, passes `faces` to the World War's and the ordinary wars' fronts,
    and counts tension's Border part by `WarTensionRule.BorderByLand`.
-5. **Filling between towns and factions** (TE18, [above](#filling-between-towns-and-factions-18-dec-2026)): the owner's four cards
-   (`te-fill-width`, `te-fill-between`, `te-fill-sworn`, `te-fill-ground`), then the war replay on the chosen design, then the build on
-   the owner's go. It comes before world industry slice 4's founding (its piece 4), which may put a place only on a town's own land.
+5. **Filling between towns and factions** (TE18 and TE19, [above](#filling-between-towns-and-factions-18-dec-2026)): answered by the
+   owner's four cards; **the build waits for the owner's go**. In order: the rule and its tests (Framework `Rules/`, game-free); the
+   `land`, `totals` and `tension` replays on it, their figures written here, **before** it ships; then the game's side. It comes before
+   world industry slice 4's founding (its piece 4), which may put a place only on a town's own land.

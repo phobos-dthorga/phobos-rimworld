@@ -260,5 +260,6 @@ D'thorga Companion. Neither waits on `dp-s1`.
 
 **A third gap, found while acting on the answers** [C]: one session claimed `config/decisions.json`, the others
 `phobos-rimworld config/decisions.json`, and the board matches a claim by its words, so both were held at once. DP8 relies on
-claims, so card `claims-one-name` asks whether the kit should give a repository's file one name whichever way it is written. The
-agent leans to yes.
+claims, so card `claims-one-name` asked whether the kit should give a repository's file one name whichever way it is written.
+**The owner answered yes the same day, as the agent leaned** [O]: `claims take`, run inside a repository, turns a path into the
+repository's name and the path, so both spellings meet. A small kit fix of its own, like the two above.
