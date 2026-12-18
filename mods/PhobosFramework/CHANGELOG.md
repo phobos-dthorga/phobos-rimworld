@@ -7,8 +7,8 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 ## [0.785.0] - 2026-12-18 - Draft
 
 The owner's answers to the working machines' cards of 18 Dec 2026 (docs/development/vehicle-working-machines.md, "The owner's answers"),
-for D'thorga Vehicles' dry dock gate and the vehicles of 0.784.0. Settings: "Fault signs on buildings" (General, on) and "How hard hydraulics
-run" (General, as built) are new, and "Vehicle effects" no longer covers buildings.
+for D'thorga Vehicles' dry dock gate and the vehicles of 0.784.0. Settings: "Fault signs on buildings" (General, on), "How hard hydraulics
+run" (General, as built) and "Oil from a burst hose" (General, a puddle that burns) are new, and "Vehicle effects" no longer covers buildings.
 
 ### Added
 
@@ -16,6 +16,8 @@ run" (General, as built) are new, and "Vehicle effects" no longer covers buildin
   machine building's smoke and drips on or off, with or without Vehicle Framework. On by default. "Vehicle effects" now covers vehicles only.
 - **Choose how hard hydraulics run**: "How hard hydraulics run" in D'thorga Framework's General settings sets a working machine's oil heat, filter
   dirt and hose ageing at half, as built (the default) or twice, on vehicles and the dry dock's gate alike.
+- **A burst hydraulic hose leaves oil on the ground**: puddles by the machine while its oil runs out, which catch fire as spilt chemfuel does.
+  "Oil from a burst hose" in D'thorga Framework's General settings chooses a puddle that burns (the default), one only to clean up, or none.
 - **Two hydraulic jobs at once share the pump**: a machine working two of its rams or motors at once runs each at half speed, and one at a
   time at full. No machine of ours works two at once yet, so nothing changes today.
 

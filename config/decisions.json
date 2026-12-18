@@ -1,31 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {
-      "id": "wm-burst-oil-burns",
-      "question": "Working machines' hydraulics: should a burst hose leave burning oil on the ground?",
-      "context": "Built: a burst hose loses a quarter of the oil at once and more each hour, with a drip of dark puffs. The design says the oil burns as fuel does, which needs no setting by your rule of 16 Dec 2026. Not built yet.",
-      "options": [
-        {
-          "id": "puddle-burns",
-          "label": "A puddle of oil that burns, as spilt chemfuel does",
-          "detail": "A burst near a fire or a hot exhaust can start one; cleaned like any filth"
-        },
-        {
-          "id": "puddle-only",
-          "label": "A puddle that only needs cleaning",
-          "detail": "No fire risk; a mess and the oil lost"
-        },
-        {
-          "id": "as-built",
-          "label": "No puddle, as built",
-          "detail": "The loss shows in the reading and the drip only"
-        }
-      ],
-      "lean": "puddle-burns",
-      "why": "It is what the design promised and what real hydraulic oil does near heat; RimWorld already burns spilt fuel, so it adds danger without a new rule.",
-      "from": "docs/development/vehicle-working-machines.md",
-      "asked": "2026-12-18"
-    }
-  ]
+  "decisions": []
 }

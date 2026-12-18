@@ -211,6 +211,15 @@
                 <quantity>hydraulicFluid</quantity>
                 <perHour>-0.2</perHour>
               </li>
+              <!-- Framework 0.785.0 (the owner's card wm-burst-oil-burns of 18 Dec 2026): the oil lost lands as puddles by the machine while any is
+                   left to lose; which kind is the player's "Oil from a burst hose" (a puddle that burns, the default; one only to clean; none). -->
+              <li Class="Phobos.VehicleSystems.Effect_Spill">
+                <filth>PhobosFramework_Filth_HydraulicOil</filth>
+                <burningFilth>PhobosFramework_Filth_HydraulicOilBurning</burningFilth>
+                <burst>3</burst>
+                <perHour>3</perHour>
+                <whileQuantity>hydraulicFluid</whileQuantity>
+              </li>
               <li Class="Phobos.VehicleSystems.Effect_Fleck">
                 <fleck>DustPuff</fleck>
                 <tint>Fuel</tint>
@@ -309,4 +318,62 @@
       </li>
     </flows>
   </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+
+  <!--
+    What a burst hose leaves (Framework 0.785.0; the owner's card wm-burst-oil-burns of 18 Dec 2026: "A puddle of oil that burns, as spilt chemfuel
+    does ... a setting to be decided by the player"). Drawn with the game's own fuel puddle, tinted amber as mineral hydraulic oil is.
+    The burning one is a LiquidFuel as the game's chemfuel puddle is, with its flammability: it catches from a fire that reaches it and dries away
+    after about 1,500 ticks unless more lands on it, as spilt chemfuel does [game code: RimWorld.LiquidFuel]. A simplification [A]: real hydraulic
+    oil is harder to light than chemfuel, and the machine's own heat never lights it. The other only needs cleaning and never burns.
+  -->
+  <ThingDef ParentName="BaseFilth">
+    <defName>PhobosFramework_Filth_HydraulicOilBurning</defName>
+    <label>hydraulic oil puddle</label>
+    <description>A puddle of hydraulic oil from a burst hose. It catches fire as spilt fuel does: keep flames away until it is cleaned up or has soaked away.</description>
+    <thingClass>LiquidFuel</thingClass>
+    <useHitPoints>true</useHitPoints>
+    <tickerType>Normal</tickerType>
+    <graphicData>
+      <texPath>Things/Filth/LiquidFuel</texPath>
+      <color>(170,110,45,220)</color>
+    </graphicData>
+    <statBases>
+      <Beauty>-10</Beauty>
+      <Cleanliness>-15</Cleanliness>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Flammability>2.0</Flammability>
+    </statBases>
+    <filth>
+      <ignoreFilthMultiplierStat>true</ignoreFilthMultiplierStat>
+      <disappearsInDays>35~40</disappearsInDays>
+      <rainWashes>true</rainWashes>
+      <cleaningWorkToReduceThickness>70</cleaningWorkToReduceThickness>
+      <canFilthAttach>true</canFilthAttach>
+      <maxThickness>1</maxThickness>
+      <cleaningSound>Interact_CleanFilth_Fluid</cleaningSound>
+    </filth>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseFilth">
+    <defName>PhobosFramework_Filth_HydraulicOil</defName>
+    <label>hydraulic oil puddle</label>
+    <description>A puddle of hydraulic oil from a burst hose. It makes a mess until it is cleaned up.</description>
+    <graphicData>
+      <texPath>Things/Filth/LiquidFuel</texPath>
+      <color>(170,110,45,220)</color>
+    </graphicData>
+    <statBases>
+      <Beauty>-10</Beauty>
+      <Cleanliness>-15</Cleanliness>
+    </statBases>
+    <filth>
+      <ignoreFilthMultiplierStat>true</ignoreFilthMultiplierStat>
+      <disappearsInDays>35~40</disappearsInDays>
+      <rainWashes>true</rainWashes>
+      <cleaningWorkToReduceThickness>70</cleaningWorkToReduceThickness>
+      <allowsFire>false</allowsFire>
+      <maxThickness>2</maxThickness>
+      <cleaningSound>Interact_CleanFilth_Fluid</cleaningSound>
+    </filth>
+  </ThingDef>
 </Defs>

@@ -204,6 +204,14 @@
   <PhobosFramework_HydraulicFiguresAsBuiltDesc>The default: steady work holds the oil about 45 °C above the air, so it runs hot in hot weather; a filter wants changing after about 80 hours of work, the hoses after about 600.</PhobosFramework_HydraulicFiguresAsBuiltDesc>
   <PhobosFramework_HydraulicFiguresHarsher>Harsher</PhobosFramework_HydraulicFiguresHarsher>
   <PhobosFramework_HydraulicFiguresHarsherDesc>Twice the heat, dirt and hose ageing: the oil runs hot on a long job even below freezing outside, and filters and hoses want changing twice as often.</PhobosFramework_HydraulicFiguresHarsherDesc>
+  <PhobosFramework_SettingSpiltOil>Oil from a burst hose</PhobosFramework_SettingSpiltOil>
+  <PhobosFramework_SettingSpiltOilDesc>What a burst hydraulic hose leaves on the ground while its oil runs out, on vehicles and buildings alike. It changes at once; puddles already down stay as they are.</PhobosFramework_SettingSpiltOilDesc>
+  <PhobosFramework_SpiltOilBurns>A puddle that burns</PhobosFramework_SpiltOilBurns>
+  <PhobosFramework_SpiltOilBurnsDesc>The default: puddles of oil that catch fire as spilt chemfuel does when a fire reaches them, and soak away soon unless more lands on them. Clean them up like any mess.</PhobosFramework_SpiltOilBurnsDesc>
+  <PhobosFramework_SpiltOilCleansOnly>A puddle to clean up</PhobosFramework_SpiltOilCleansOnly>
+  <PhobosFramework_SpiltOilCleansOnlyDesc>Puddles of oil that make a mess until cleaned, and never burn.</PhobosFramework_SpiltOilCleansOnlyDesc>
+  <PhobosFramework_SpiltOilNone>No puddle</PhobosFramework_SpiltOilNone>
+  <PhobosFramework_SpiltOilNoneDesc>The oil is lost, and shows only in the machine's readings and the drips beneath it.</PhobosFramework_SpiltOilNoneDesc>
   <PhobosFramework_SettingStoreFull>When a home's store is full</PhobosFramework_SettingStoreFull>
   <PhobosFramework_SettingStoreFullDesc>What happens when a recon picture, a letter or a copy to print comes to a home whose store (a server rack marked as the home's store) has no room left for it. A home with no store keeps everything at its radio station, and this does not apply.</PhobosFramework_SettingStoreFullDesc>
   <PhobosFramework_StoreFullWaits>It waits at the radio station</PhobosFramework_StoreFullWaits>

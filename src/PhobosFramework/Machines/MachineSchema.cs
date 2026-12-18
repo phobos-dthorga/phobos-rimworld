@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Machines;
 using Phobos.Framework.Rules;
@@ -315,4 +316,76 @@ public class Effect_RateQuantity : MachineEffect
     public float perHour;
     public override bool Consequential => false;
     public override void Apply(MachineContext context, float hours) => context.Host.AddToQuantity(quantity, MachineWear.Scale(context, quantity, perHour * hours));
+}
+
+/// <summary>What a burst hose's oil leaves on the ground: the player's "Oil from a burst hose" (Framework 0.785.0, card wm-burst-oil-burns).</summary>
+public enum SpiltOil
+{
+    /// <summary>The default: a puddle that burns, as spilt chemfuel does.</summary>
+    Burns,
+
+    /// <summary>A puddle that only needs cleaning.</summary>
+    CleansOnly,
+
+    /// <summary>No puddle: the oil is lost, and shows in the readings and the drips only.</summary>
+    None,
+}
+
+/// <summary>
+/// Lays puddles by the machine while its stage lasts (Framework 0.785.0; the owner's card wm-burst-oil-burns of 18 Dec 2026): <c>burst</c> when the
+/// stage starts, then <c>perHour</c> while <c>whileQuantity</c> (if named) stays above <c>above</c>, so a hose stops spilling once its oil is gone.
+/// Which puddle is the player's "Oil from a burst hose": <c>burningFilth</c>, <c>filth</c>, or none. A consequence, so the figures-only setting
+/// stands it down. The first look after a load lays nothing, since the stage was not entered then and nothing may be spawned while a machine is set
+/// up (src/AGENTS.md: never spawn a thing from PostSpawnSetup).
+/// </summary>
+public class Effect_Spill : MachineEffect
+{
+    public ThingDef? filth;
+    public ThingDef? burningFilth;
+    public int burst = 3;
+    public float perHour = 3f;
+    public string? whileQuantity;
+    public float above = 0.02f;
+    /// <summary>How far from the machine's middle a puddle may land, in cells.</summary>
+    public float radius = 1.5f;
+
+    /// <summary>The share of a puddle each machine has carried over from its last look, so the long-run rate is exact without a roll.</summary>
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Thing, System.Runtime.CompilerServices.StrongBox<float>> carried = new();
+
+    ThingDef? Puddle => FrameworkMod.Settings.spiltOil switch
+    {
+        SpiltOil.Burns => burningFilth ?? filth,
+        SpiltOil.CleansOnly => filth,
+        _ => null,
+    };
+
+    public override void OnEnter(MachineContext context)
+    {
+        if (context.Machine.staged) Lay(context, burst);
+    }
+
+    public override void Apply(MachineContext context, float hours)
+    {
+        if (perHour <= 0f || hours <= 0f || !context.Machine.staged || !Leaking(context)) return;
+        System.Runtime.CompilerServices.StrongBox<float> box = carried.GetValue(context.Host.Thing, static _ => new System.Runtime.CompilerServices.StrongBox<float>());
+        box.Value += perHour * hours;
+        int whole = (int)box.Value;
+        if (whole <= 0) return;
+        box.Value -= whole;
+        Lay(context, whole);
+    }
+
+    bool Leaking(MachineContext context) =>
+        whileQuantity == null || (context.Host.TryGetQuantity(whileQuantity, out float left) && left > above);
+
+    void Lay(MachineContext context, int count)
+    {
+        ThingDef? puddle = Puddle;
+        Thing thing = context.Host.Thing;
+        if (puddle == null || count <= 0 || !thing.Spawned || !Leaking(context)) return;
+        Map map = thing.Map;
+        List<IntVec3> cells = GenRadial.RadialCellsAround(thing.Position, radius, useCenter: true).Where(cell => cell.InBounds(map)).ToList();
+        if (cells.Count == 0) return;
+        for (int i = 0; i < count; i++) FilthMaker.TryMakeFilth(cells.RandomElement(), map, puddle);
+    }
 }

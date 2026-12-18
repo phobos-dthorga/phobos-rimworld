@@ -177,6 +177,9 @@ public class FrameworkSettings : ModSettings
     /// owner's card wm-hydraulic-figures of 18 Dec 2026: "A setting to be decided by the player, with keep them as built, to be the default").
     /// Dirt and hoses follow "How fast they wear" as well, multiplied together.</summary>
     public Rules.HydraulicFigures hydraulicFigures = Rules.HydraulicFigures.AsBuilt;
+    /// <summary>What a burst hose's oil leaves on the ground (Framework 0.785.0, the owner's card wm-burst-oil-burns of 18 Dec 2026: "Leave this as a
+    /// setting to be decided by the player; a puddle of oil that burns, as spilt chemfuel does, is the default"). Machines/MachineSchema.cs, Effect_Spill.</summary>
+    public Phobos.VehicleSystems.SpiltOil spiltOil = Phobos.VehicleSystems.SpiltOil.Burns;
     /// <summary>
     /// What a home's store does when a new file will not fit (Framework 0.640.0; docs/development/computers-kit.md, CK14; the owner's card of 13 Dec 2026,
     /// "Offer all three as settings, in the appropriate areas"). The file waits at the radio station by default [A, the card's lean], so nothing is lost.
@@ -343,6 +346,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref machinesSlowWhenHot, "PhobosFramework_MachinesSlowWhenHot", true);
         Scribe_Values.Look(ref buildingSigns, "PhobosFramework_BuildingSigns", true);
         Scribe_Values.Look(ref hydraulicFigures, "PhobosFramework_HydraulicFigures", Rules.HydraulicFigures.AsBuilt);
+        Scribe_Values.Look(ref spiltOil, "PhobosFramework_SpiltOil", Phobos.VehicleSystems.SpiltOil.Burns);
         Scribe_Values.Look(ref storeFull, "PhobosFramework_StoreFull", Computing.StoreFull.Waits);
         Scribe_Values.Look(ref powerLinesWear, "PhobosFramework_PowerLinesWear", true);
         Scribe_Values.Look(ref powerLinesBurn, "PhobosFramework_PowerLinesBurn");
@@ -686,6 +690,11 @@ public class FrameworkMod : SettingsBookMod
                 list.Radio("PhobosFramework_SettingHydraulicFigures".Translate(), ref s.hydraulicFigures, Defaults.hydraulicFigures,
                     (Rules.HydraulicFigures[])System.Enum.GetValues(typeof(Rules.HydraulicFigures)), x => ("PhobosFramework_HydraulicFigures" + x).Translate(),
                     x => ("PhobosFramework_HydraulicFigures" + x + "Desc").Translate(), "PhobosFramework_SettingHydraulicFiguresDesc".Translate());
+            // Framework 0.785.0 (wm-burst-oil-burns): shown with the figures above.
+            if (OptionalMods.IsActive(OptionalMods.VehicleFramework) || Machines.MachineKinds.Any)
+                list.Radio("PhobosFramework_SettingSpiltOil".Translate(), ref s.spiltOil, Defaults.spiltOil,
+                    (Phobos.VehicleSystems.SpiltOil[])System.Enum.GetValues(typeof(Phobos.VehicleSystems.SpiltOil)), x => ("PhobosFramework_SpiltOil" + x).Translate(),
+                    x => ("PhobosFramework_SpiltOil" + x + "Desc").Translate(), "PhobosFramework_SettingSpiltOilDesc".Translate());
             // Framework 0.785.0 (wm-effects-setting-buildings): only where some building runs on the machine model.
             if (Machines.MachineKinds.Any)
                 list.Check("PhobosFramework_SettingBuildingSigns".Translate(), ref s.buildingSigns, Defaults.buildingSigns, "PhobosFramework_SettingBuildingSignsDesc".Translate());
