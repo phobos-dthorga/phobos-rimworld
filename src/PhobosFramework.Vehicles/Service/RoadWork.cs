@@ -426,6 +426,9 @@ public static class RoadWork
     /// <summary>The drill bit's health lost an hour of drilling at the plain pace (agent's figure: about a dozen bores from a new 25-health bit;
     /// drilling on a map wears it only in overdrive).</summary>
     public const float BitWearPerDrillHour = 0.25f;
+    /// <summary>The ground the bit's wear figure is for (Framework 0.787.0, the owner's card wm-ground-wear): soft stone, so it keeps its 0.25 an
+    /// hour through sandstone and limestone, and wears twice as fast through granite, slate and marble [A].</summary>
+    static PhobosGroundKindDef DrillBitGround => PhobosGroundKindDefOf.PhobosGround_SoftStone;
     /// <summary>The Kelly's drill bit, by its part key.</summary>
     public const string DrillBitKey = "DrillBit";
     /// <summary>Mixed with a tile's number so a tile's reading is its own, and not the same draw as other rules seeded by tile.</summary>
@@ -523,7 +526,8 @@ public static class RoadWork
     /// <summary>A step of drilling at the Mining hand's pace, by day only: wears the bit, teaches Mining, burns the rig's fuel. Returns the
     /// hours drilled at the plain pace, or 0 when the crew rests. Framework 0.784.0: the bit is a wearing tool (ToolWearRule): its wear keeps
     /// its figure and follows the wear settings, as every other machine's does, and a blunt bit drills slower (75 % below half its health, half
-    /// below a quarter [A]).</summary>
+    /// below a quarter [A]). Framework 0.787.0 (the owner's card wm-ground-wear): its wear reads the ground, the stone under the tile, as the
+    /// Fossor's bucket and the hydraulics' dirt do.</summary>
     static float Drill(Caravan caravan, VehiclePawn rig, float hours)
     {
         if (caravan.NightResting) return 0f;
@@ -533,7 +537,8 @@ public static class RoadWork
         if (Bit(rig) is { } bit)
         {
             sharpness = (float)ToolWearRule.WorkFactor(ToolWearRule.Share(bit.Health, bit.MaxHealth));
-            float loss = (float)ToolWearRule.Loss(BitWearPerDrillHour, hours, pace, 1, MachineWear.Factor);
+            double hardness = Digging.HardnessFor(Digging.KindOfTile(caravan.Tile), DrillBitGround);
+            float loss = (float)ToolWearRule.Loss(BitWearPerDrillHour, hours, pace, hardness, MachineWear.Factor);
             if (loss > 0f) bit.SetHealth(Mathf.Max(0f, bit.Health - loss));
         }
         hand.skills.Learn(SkillDefOf.Mining, LearnPerTick * Interval);

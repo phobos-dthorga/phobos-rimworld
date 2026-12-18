@@ -1,7 +1,7 @@
 # The Fossor excavator, and the machines that work beside it (18 Dec 2026)
 
-**Status (18 Dec 2026):** design only, with the owner's choices [below](#the-owners-choices). No code, Defs or art asked for. Its first slice
-waits for step 1 of the [shared machine model's finishing plan](machine-systems.md#the-finishing-plan-18-dec-2026), and for nothing else.
+**Status (18 Dec 2026):** slice F1 is being built ([F1 as built](#f1-as-built-18-dec-2026)): its Framework half is in (Framework 0.787.0),
+and the excavator itself waits for its paid pictures. F0 is built. The owner's choices are [below](#the-owners-choices).
 
 **Where it came from** [O, 18 Dec 2026]: "something I've desired for a while; an excavator! And I think too with our asphalt layer we've been
 designing, this gives us the right motive to perhaps design some more unique systems/parts for our vehicles".
@@ -275,7 +275,7 @@ The smallest of the five to build, and it draws on the generator set's parts.
 | Slice | What | Done when |
 | --- | --- | --- |
 | **F0** (**built** 18 Dec 2026, Framework 0.784.0: [as built](vehicle-working-machines.md#as-built-18-dec-2026)) | Step 1 of the machine model's finishing plan: hydraulics, tool wear, balance in the core | The Talus, Kelly and Datum run on them with nothing lost |
-| **F1** | The vehicle, the bucket, digging by order (job 2) | It finishes a dock basin cell and a grave |
+| **F1** (Framework half **built** 18 Dec 2026, 0.787.0: [as built](#f1-as-built-18-dec-2026); the vehicle waits for its pictures) | The vehicle, the bucket, digging by order (job 2) | It finishes a dock basin cell and a grave |
 | **F2** | Quarrying and loading a Talus (job 1); the breaker and the auxiliary circuit | A marked hillside goes into trucks |
 | **F3** | Quick coupler, rack, remaining tools; demolition (job 3) | A ruin comes down into a truck |
 | **F4** | Ditches, banks, firing positions, bunds (job 4) | A raid meets a ditch |
@@ -294,6 +294,24 @@ vehicles](autonomous-vehicles.md)), and one working in vacuum or on the seabed. 
 - saved names say what a thing is, not what drives it.
 
 None of the three is built, and no empty hook is added for them.
+
+## F1 as built (18 Dec 2026)
+
+**The Framework half, Framework 0.787.0.** Built by the agent on the owner's brief of 18 Dec 2026; every figure is [A].
+
+| Piece | Where | What it does |
+| --- | --- | --- |
+| Digging rules | `src/PhobosFramework/Rules/DigRule.cs` (tests: `DigRuleTests`) | Work over a stretch of ticks = a builder's 1.7 a tick x the tool's rate on this ground x the driver's pace x power to work (up to 1) x sharpness (up to 1). Reach, arm pose (tucked, working, stretched), heading and the house's turn |
+| Ground kinds | `mods/PhobosFramework/Common/Defs/Phobos/Framework/Digging.xml`, `src/PhobosFramework/Machines/Digging.cs` | Soil (hardness 1, dust 1), packed (2, 1.25), soft stone (5, 1.6), hard stone (10, 2). Terrain and rock rows say which is which; a terrain with no row is soil if it is diggable, soft stone otherwise |
+| What counts as digging | `PhobosDiggingDef` lists: the game's grave here; the dock basin in D'thorga Vehicles' `DockDigging.xml` | A data list, so another mod adds its own dug order in XML |
+| Tools | `PhobosToolExtension` on the tool's ThingDef | A size (light, heavy) and a purpose (digging, ditching, breaking ...), wear an hour on its own ground, a rate per ground kind, blunt stages, and what renewing it takes |
+| The arm | `CompPhobosToolArm` | Holds the tool, turns the house, picks the arm's picture by distance, wears the tool by `ToolWearRule.Loss` times `ToolWearRule.GroundFactor`, and offers a renewal button |
+| Renewing | `WorkGiver_PhobosRenewTool`, `JobDriver_PhobosRenewTool` | Construction work; a builder brings the steel and fits new teeth. **One builder at a time**: the teeth are at one place, the arm's end, with room for one pair of hands |
+| Digging by order (job 2) | `CompPhobosDigRun` | A self-driving errand on `CompPhobosVehicleRun`: drive to stand within reach, turn, dig every order in reach, move on. Asks "can it work, how fast" (tool, purpose, sharpness, `HydraulicRefusal`, `PowerToWorkEach`), never whether the engine is on. Builders can dig the same order beside it: both add to the same frame |
+| Ground read for wear | the Kelly's bit (`RoadWork.Drill`), the hydraulics' dirt (`Input_GroundDust`) | The owner's card wm-ground-wear: the bit is made for soft stone, so hard stone wears it twice as fast; the oil's dirt follows the dustiest ground a hydraulic job works |
+
+**Still to come in F1:** the Fossor's Defs (vehicle, bucket item, research, bill, loadout, upgrade tree), its paid pictures, and the in-game
+test rows. Its finish line stays as written: it finishes a dock basin cell and a grave.
 
 ## Who chose what
 

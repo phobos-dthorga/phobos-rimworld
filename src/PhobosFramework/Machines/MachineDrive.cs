@@ -19,6 +19,18 @@ public interface IMachineDrive
     /// <summary>How many hydraulic jobs its working gear runs at once, sharing the pump's flow (Framework 0.785.0, card wm-flow-sharing): a vehicle's
     /// mast, boom, body or grab each count while they work. One by default, as a building's single job is.</summary>
     int JobsAtOnce => 1;
+
+    /// <summary>How dusty the ground its working gear worked over the last look is, against soil at 1 (Framework 0.787.0; the owner's card
+    /// wm-ground-wear, "Read the ground with the Fossor"): a digger in stone reads its ground kind's dust. 1 for a machine whose work reads no
+    /// ground (a building, a tipping body), so its oil dirties as before.</summary>
+    float GroundDust => 1f;
+}
+
+/// <summary>How dusty the ground the machine works is, against soil at 1 (<see cref="IMachineDrive.GroundDust"/>): an input of the hydraulics'
+/// dirt (Framework 0.787.0).</summary>
+public class Input_GroundDust : MachineInput
+{
+    protected override float Raw(MachineContext context) => context.Host is IMachineDrive drive ? drive.GroundDust : 1f;
 }
 
 /// <summary>Whether the machine's drive runs: <c>running</c> if so, else <c>off</c> (1 and 0 by default). A vehicle's engine, a building's power.</summary>

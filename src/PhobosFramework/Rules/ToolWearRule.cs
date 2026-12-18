@@ -49,6 +49,14 @@ public static class ToolWearRule
         return factor;
     }
 
+    /// <summary>
+    /// The hardness a tool's wear is multiplied by on this ground (Framework 0.787.0; the owner's card wm-ground-wear, "Read the ground with the
+    /// Fossor"): the ground's hardness against that of the ground the tool is made for, so a tool keeps its own figure on its own ground. A bucket
+    /// made for soil wears ten times as fast in rock; a drill bit made for soft stone, twice as fast in granite. 1 where either is not known.
+    /// </summary>
+    public static double GroundFactor(double groundHardness, double ordinaryHardness) =>
+        groundHardness > 0 && ordinaryHardness > 0 ? groundHardness / ordinaryHardness : 1;
+
     /// <summary>A tool's health share, from its health and its whole health; a tool with no whole health reads as worn out.</summary>
     public static double Share(double health, double maxHealth) => maxHealth > 0 ? Math.Clamp(health / maxHealth, 0, 1) : 0;
 }

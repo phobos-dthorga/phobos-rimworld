@@ -598,4 +598,8 @@ public interface IVehicleEngineDemand
     /// <summary>Whether the work runs on the vehicle's hydraulics (Framework 0.784.0): its demand heats their oil, dirties it and ages their
     /// hoses. True for a mast, a boom or a tipping body; false for work that only turns a shaft (the generator set).</summary>
     bool WorksHydraulics => true;
+
+    /// <summary>How dusty the ground this work works is, against soil at 1 (Framework 0.787.0; the owner's card wm-ground-wear): a digger reads the
+    /// kind of ground in the cell it digs. 1 for work that reads no ground, so its oil dirties as before.</summary>
+    float GroundDust => 1f;
 }

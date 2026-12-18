@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What working machines may dig, and what kind of ground each terrain and rock is (D'thorga Framework 0.787.0; docs/development/vehicle-excavator.md,
+    "2. Dig ground"; the owner's card wm-ground-wear of 18 Dec 2026, "Read the ground with the Fossor"). The kind of ground is the one reading every
+    machine's wear and dirt take: a bucket's teeth, the hydraulic oil's dirt and the Kelly's drill bit.
+
+    Any mod adds to these lists with a PhobosDiggingDef of its own (its dug terrain, its soils, its rocks), naming another mod's things with MayRequire;
+    D'thorga Vehicles adds the dry dock's basin that way. Every figure is authored [A]: soil is the measure (1), and rock wears a bucket's teeth about
+    ten times as fast as soil, as the design has it.
+  -->
+
+  <Phobos.Framework.Machines.PhobosGroundKindDef>
+    <defName>PhobosGround_Soil</defName>
+    <label>soil</label>
+    <description>Loose earth, sand and mud: the easiest ground to dig.</description>
+    <hardness>1</hardness>
+    <dust>1</dust>
+  </Phobos.Framework.Machines.PhobosGroundKindDef>
+
+  <Phobos.Framework.Machines.PhobosGroundKindDef>
+    <defName>PhobosGround_Packed</defName>
+    <label>packed ground</label>
+    <description>Stony soil, packed dirt, ice and old asphalt: firm ground that takes twice the work of soil and is harder on a tool.</description>
+    <hardness>2</hardness>
+    <dust>1.25</dust>
+  </Phobos.Framework.Machines.PhobosGroundKindDef>
+
+  <Phobos.Framework.Machines.PhobosGroundKindDef>
+    <defName>PhobosGround_SoftStone</defName>
+    <label>soft stone</label>
+    <description>Sandstone and limestone: rock that a bucket can only scrape at, and that wears its teeth fast.</description>
+    <hardness>5</hardness>
+    <dust>1.6</dust>
+  </Phobos.Framework.Machines.PhobosGroundKindDef>
+
+  <Phobos.Framework.Machines.PhobosGroundKindDef>
+    <defName>PhobosGround_HardStone</defName>
+    <label>hard stone</label>
+    <description>Granite, slate and marble: the hardest rock, which wears a bucket's teeth about ten times as fast as soil does.</description>
+    <hardness>10</hardness>
+    <dust>2</dust>
+  </Phobos.Framework.Machines.PhobosGroundKindDef>
+
+  <Phobos.Framework.Machines.PhobosDiggingDef>
+    <defName>PhobosDigging_Game</defName>
+    <label>the game's own digging and ground</label>
+    <!-- A grave is dug: a machine digs the plot, and burying stays people's work. -->
+    <dug>
+      <li>Grave</li>
+    </dug>
+    <!-- Every terrain the game counts as diggable, by kind; another mod's diggable soil reads as soil, and anything else as soft stone. -->
+    <diggableOtherwise>PhobosGround_Soil</diggableOtherwise>
+    <otherwise>PhobosGround_SoftStone</otherwise>
+    <grounds>
+      <li><terrain>Soil</terrain><kind>PhobosGround_Soil</kind></li>
+      <li><terrain>SoilRich</terrain><kind>PhobosGround_Soil</kind></li>
+      <li><terrain>Sand</terrain><kind>PhobosGround_Soil</kind></li>
+      <li><terrain>SoftSand</terrain><kind>PhobosGround_Soil</kind></li>
+      <li><terrain>Mud</terrain><kind>PhobosGround_Soil</kind></li>
+      <li><terrain>MarshyTerrain</terrain><kind>PhobosGround_Soil</kind></li>
+      <li><terrain>MossyTerrain</terrain><kind>PhobosGround_Soil</kind></li>
+      <li><terrain>Riverbank</terrain><kind>PhobosGround_Soil</kind></li>
+      <li><terrain>Gravel</terrain><kind>PhobosGround_Packed</kind></li>
+      <li><terrain>PackedDirt</terrain><kind>PhobosGround_Packed</kind></li>
+      <li><terrain>BrokenAsphalt</terrain><kind>PhobosGround_Packed</kind></li>
+      <li><terrain>Ice</terrain><kind>PhobosGround_Packed</kind></li>
+      <li><rock>Sandstone</rock><kind>PhobosGround_SoftStone</kind></li>
+      <li><rock>Limestone</rock><kind>PhobosGround_SoftStone</kind></li>
+      <li><rock>Granite</rock><kind>PhobosGround_HardStone</kind></li>
+      <li><rock>Slate</rock><kind>PhobosGround_HardStone</kind></li>
+      <li><rock>Marble</rock><kind>PhobosGround_HardStone</kind></li>
+    </grounds>
+  </Phobos.Framework.Machines.PhobosDiggingDef>
+</Defs>

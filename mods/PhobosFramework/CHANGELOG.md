@@ -4,6 +4,41 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.787.0] - 2026-12-18 - Draft
+
+Slice F1 of the Fossor excavator (docs/development/vehicle-excavator.md, "F1 as built"), the Framework half: digging by order, a tool on a
+machine's arm, and the ground read for wear, on the owner's card wm-ground-wear ("read the ground with the Fossor"). The excavator itself comes
+with D'thorga Vehicles once its paid pictures are picked. Every rate, hardness and wear figure here is the agent's, for the owner to revise.
+No setting is new or has a new default.
+
+### Added
+
+- **Machines that dig by order**: a vehicle with a digging arm can be sent to dig every grave, dock basin and other dug order laid out on the
+  map. It drives until an order is in reach, turns its house, digs everything it can reach from there, then moves on; builders can dig beside
+  it. Its pace is its driver's construction speed, its power to work and how sharp its tool is, and it stops with a message saying why.
+- **Tools on an arm wear, and builders renew them**: teeth wear as they dig, faster in harder ground, and a blunt tool digs slower. A button
+  orders new teeth; a builder brings the steel and fits them, as Construction work.
+- **The ground is read**: soil, packed ground, soft stone and hard stone, from the cell's terrain or the rock beneath it. Which terrains are
+  which, and which orders count as digging, are lists in the Defs.
+
+### Changed
+
+- **The Kelly's drill bit wears by the rock it drills**: as before through sandstone and limestone, twice as fast through granite, slate and
+  marble.
+- **Hydraulic oil dirties by the ground worked**: digging in stone fills the filter faster than in soil; every other machine's oil dirties as
+  before.
+
+### For modders
+
+- New Def types PhobosGroundKindDef (hardness, dust) and PhobosDiggingDef (dug orders, terrain and rock rows), and PhobosToolExtension on a tool's
+  ThingDef (size, purpose, wear an hour, rates by ground, blunt stages, what renewing it takes). Comps CompProperties_PhobosToolArm and
+  CompProperties_PhobosDigRun for a vehicle. DigRule and ToolWearRule.GroundFactor are game-free rules with tests. IVehicleEngineDemand and
+  IMachineDrive gain GroundDust (default 1), read by the new hydraulics input Input_GroundDust.
+
+### Save compatibility
+
+- Safe to add mid-game. A tool on an arm is saved with its vehicle; nothing else is saved.
+
 ## [0.786.0] - 2026-12-18 - Draft
 
 TE18 of the territories record (docs/development/territories.md, "TE18 as built"), on the owner's go of 18 Dec 2026 and their four cards

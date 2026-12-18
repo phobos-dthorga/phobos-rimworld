@@ -824,6 +824,10 @@
     "2730": {"parts": {"laid out": [{"key": "vehicles.hull-room-laid", "variant": "deck"}], "boarded": ["vehicles.hull-room-boarded"], "through a hatch": [{"key": "vehicles.hull-room-through", "variant": "plant"}], "out": ["vehicles.hull-room-out"], "the empty room closes": [{"key": "vehicles.hull-room-closed", "variant": "empty"}], "opened as it was": [{"key": "vehicles.hull-room-opened", "variant": "same-plan"}]}},
     "2732": {"parts": {"the census": [{"key": "vehicles.hull-census", "expect": {"massKg": "> 0"}}], "the dive held": [{"key": "vehicles.hull-census", "variant": "NotLevelTrim", "expect": {"trimShare": "> 1"}}]}},
     "2733": [{"key": "framework.staged-build.became", "variant": "PhobosSubmarines_MeasuringHull"}],
+    "2750": [{"key": "vehicles.dig-finished", "variant": "PhobosVehicles_DockBasin"}],
+    "2751": [{"key": "vehicles.dig-finished", "variant": "Grave"}],
+    "2752": {"parts": {"a run starts": ["vehicles.dig-run.start"], "a run ends with its reason": ["vehicles.dig-run.end"]}},
+    "2753": ["vehicles.tool-renewed"],
     "2682": {"parts": {
       "sets solid": [{"key": "framework.heated-line", "variant": "set", "detail": "PhobosChemistry_HeatedPipe*"}],
       "runs again": [{"key": "framework.heated-line", "variant": "runs", "detail": "PhobosChemistry_HeatedPipe*"}]

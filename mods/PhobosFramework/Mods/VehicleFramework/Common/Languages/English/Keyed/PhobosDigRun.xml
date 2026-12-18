@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Digging by order and the tool on a machine's arm (D'thorga Framework 0.787.0; docs/development/vehicle-excavator.md, job 2). -->
+  <PhobosDigRun_OrderLabel>Dig marked ground</PhobosDigRun_OrderLabel>
+  <PhobosDigRun_OrderDesc>Have {VEHICLE} dig every grave, dock basin and other dug order laid out on the map, the nearest first. It drives until an order is in reach of its arm, digs everything it can reach from there, then moves on. Builders can dig beside it.</PhobosDigRun_OrderDesc>
+  <PhobosDigRun_GizmoStop>Stop digging</PhobosDigRun_GizmoStop>
+  <PhobosDigRun_Started>{VEHICLE} sets off to dig {COUNT} marked orders.</PhobosDigRun_Started>
+  <PhobosDigRun_Ended>{VEHICLE} has stopped digging after finishing {COUNT}. {REASON}</PhobosDigRun_Ended>
+  <PhobosDigRun_EndDone>Everything marked is dug.</PhobosDigRun_EndDone>
+  <PhobosDigRun_EndNoWay>What is left could not be reached from anywhere it can stand.</PhobosDigRun_EndNoWay>
+  <PhobosDigRun_EndStopped>You stopped it.</PhobosDigRun_EndStopped>
+  <PhobosDigRun_EndNoDriver>Nobody is at the levers.</PhobosDigRun_EndNoDriver>
+  <PhobosDigRun_EndCannotWork>It cannot work now.</PhobosDigRun_EndCannotWork>
+  <PhobosDigRun_NotOnMap>{VEHICLE} must be on a map to dig.</PhobosDigRun_NotOnMap>
+  <PhobosDigRun_NothingMarked>Nothing is marked to dig: lay out a grave, a dock basin or another dug order first.</PhobosDigRun_NothingMarked>
+  <PhobosDigRun_NoTool>{VEHICLE} has no tool on its arm.</PhobosDigRun_NoTool>
+  <PhobosDigRun_NotADiggingTool>The {TOOL} on {VEHICLE}'s arm does not dig.</PhobosDigRun_NotADiggingTool>
+  <PhobosDigRun_ToolWornOut>The {TOOL} on {VEHICLE}'s arm is worn out: renew it before digging.</PhobosDigRun_ToolWornOut>
+  <PhobosDigRun_GroundTooHard>{VEHICLE}'s tool cannot dig {GROUND}: it leaves this order to builders.</PhobosDigRun_GroundTooHard>
+  <PhobosDigRun_LineToStand>Driving to dig.</PhobosDigRun_LineToStand>
+  <PhobosDigRun_LineDigging>Digging {WHAT} in {GROUND}: {DONE}.</PhobosDigRun_LineDigging>
+  <PhobosDigRun_LineReaching>Reaching for the next order.</PhobosDigRun_LineReaching>
+
+  <PhobosToolArm_NoTool>No tool on the arm.</PhobosToolArm_NoTool>
+  <PhobosToolArm_ToolLine>On the arm: {TOOL}, {HEALTH} of its teeth left.</PhobosToolArm_ToolLine>
+  <PhobosToolArm_Blunt>The {TOOL} is blunt and digs at {PACE}.</PhobosToolArm_Blunt>
+  <PhobosToolArm_WornOut>The {TOOL} is worn out and digs nothing until it is renewed.</PhobosToolArm_WornOut>
+  <PhobosToolArm_RenewWaiting>Waiting for a builder to fit {WHAT}: {DONE} done.</PhobosToolArm_RenewWaiting>
+  <PhobosToolArm_Renew>Fit {WHAT}</PhobosToolArm_Renew>
+  <PhobosToolArm_RenewDesc>Have a builder fit the {TOOL} with {WHAT}, bringing {COUNT} {STUFF}. Teeth wear as it digs, faster in harder ground, and a blunt tool digs slower. Click again to call it off.</PhobosToolArm_RenewDesc>
+  <PhobosToolArm_RenewNotNeeded>The {TOOL} is as good as new.</PhobosToolArm_RenewNotNeeded>
+  <PhobosToolArm_Renewed>{VEHICLE}'s {TOOL} has {WHAT}.</PhobosToolArm_Renewed>
+</LanguageData>

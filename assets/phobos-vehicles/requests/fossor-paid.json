@@ -1,0 +1,174 @@
+[
+ {
+  "name": "fossor-undercarriage",
+  "title": "The Fossor's tracks and lower frame from above (D'thorga Vehicles), 3 by 4 cells",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1536,
+  "height": 2048,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the Fossor excavator's undercarriage: two tracks and the frame between them, with the round turning ring on top and nothing above it (docs/development/vehicle-excavator.md, Art)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Fossor",
+   "size": "3 by 4 cells, 384 by 512 px in game at 128 a cell; requested at 1,536 by 2,048",
+   "why": "seen in the game world, so the paid route (assets/AGENTS.md); the owner's brief of 18 Dec 2026: paid pictures, no stand-in",
+   "note": "drawn with the tracks running up and down the canvas; the export makes north, south and east from it, as it is a plan seen from straight above. The house, arm and bucket are separate pieces laid on by code, so the turning ring is left bare"
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Show no vertical side faces, no tilt and no perspective.\n\nCreate an ORIGINAL game vehicle sprite: the LOWER HALF ONLY of a large tracked digging machine, seen from straight above. Image 1 is our approved truck from the same game: match its camera, outline weight, shading and finish only.\n\nTall portrait canvas. The object fills about 94 percent of the canvas's height and about 75 percent of its width, centred. It is made of THREE things: (1) TWO TRACKS, one down each side, each a long straight band with rounded ends running the full height, made of many short near-black steel plates across its width, each plate with one raised bar; (2) BETWEEN THEM a flat grey steel FRAME, lower than the tracks, joining them at the middle; (3) IN THE CENTRE of the frame a large flat ROUND RING, a wide grey steel circle about as wide as the gap between the tracks, with a ring of small bolt heads round its edge and a dark round hole in its middle. Nothing stands on the ring: no cab, no engine, no arm. A small yellow-painted cover sits at each end of the frame between the tracks.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ },
+ {
+  "name": "fossor-house",
+  "title": "The Fossor's turning house from above: cab, engine deck and counterweight, 3 by 3 cells",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1536,
+  "height": 1536,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the Fossor's house, the part that turns on the ring: cab at the front left, engine deck behind, a heavy counterweight at the back, and the arm's foot at the front middle",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Fossor_House",
+   "size": "3 by 3 cells, 384 by 384 px in game; requested at 1,536 by 1,536",
+   "why": "seen in the game world, so the paid route (assets/AGENTS.md); the owner's brief of 18 Dec 2026: paid pictures, no stand-in",
+   "note": "drawn with its front at the TOP of the canvas; the code turns it in one-degree steps on its centre, so the turning point is the canvas's centre. The arm is a separate piece fixed at the front middle"
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Show no vertical side faces, no tilt and no perspective.\n\nCreate an ORIGINAL game vehicle sprite: the TOP HALF ONLY of a large tracked digging machine, the body that turns, seen from straight above with its FRONT AT THE TOP of the canvas. Image 1 is our approved truck from the same game: match its camera, outline weight, shading and finish only.\n\nSquare canvas. The body fills about 85 percent of the canvas, its centre exactly at the canvas's centre. Its outline from above: a broad rectangle with rounded back corners, the BACK EDGE a wide smooth curve. On it: (1) FRONT LEFT, a CAB, a box with a flat roof and a large dark glass skylight panel, a thin grey rail round its roof; (2) FRONT MIDDLE, right of the cab, a short sturdy steel FOOT, two thick grey brackets side by side with a round pin across them at the very front edge, where an arm would hang (no arm is drawn); (3) BEHIND, across the middle, a flat ENGINE DECK, yellow-painted panels with rows of short dark slots for air and one short black exhaust pipe seen as a small dark circle; (4) AT THE BACK, a heavy smooth curved COUNTERWEIGHT, a thick yellow-painted slab following the back edge.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ },
+ {
+  "name": "fossor-arm",
+  "title": "The Fossor's arm, three ways: tucked, working and stretched",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the Fossor's arm (boom and stick, with their rams) in three poses, as seen from straight above, without a bucket",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Arm",
+   "size": "one cell wide; tucked about 2 cells long, working 3.5, stretched 5, at 128 px a cell",
+   "why": "seen in the game world, so the paid route (assets/AGENTS.md); the owner's brief of 18 Dec 2026: paid pictures, no stand-in",
+   "note": "three on one sheet, in rows; exported as three pieces. Each lies with its foot at the LEFT, where it meets the house, and its end at the right, where the bucket goes; the code turns it with the house",
+   "sheet": [
+    1,
+    3
+   ],
+   "pieces": [
+    {
+     "name": "Fossor/Arm_Tucked",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Arm_Tucked.png"
+    },
+    {
+     "name": "Fossor/Arm_Working",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Arm_Working.png"
+    },
+    {
+     "name": "Fossor/Arm_Stretched",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Arm_Stretched.png"
+    }
+   ]
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Show no vertical side faces, no tilt and no perspective.\n\nCreate ORIGINAL game sprites: the long ARM of a digging machine, seen from straight above, in THREE POSES, one above another. Image 1 is our approved truck from the same game: match its camera, outline weight, shading and finish only.\n\nLandscape canvas holding THREE SEPARATE ARMS in THREE EQUAL ROWS, one above another, with wide clear white between them. In every row the arm's FOOT, two round pin bosses side by side, is at the LEFT of its row, all three feet lined up one above another. Each arm is a narrow yellow-painted steel beam seen from above, about one tenth as wide as the canvas is tall, with a thick grey steel RAM, a shiny round rod in a tube, lying along its top, and it ends at the right in a plain round PIN where a bucket would hang (no bucket is drawn). TOP ROW, TUCKED: short, reaching only 40 percent of the way across, the beam folded back on itself so two beams lie side by side. MIDDLE ROW, WORKING: reaching 70 percent of the way across, the second part of the beam angled a little. BOTTOM ROW, STRETCHED: reaching 96 percent of the way across, both parts in one long straight line.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ },
+ {
+  "name": "fossor-bucket",
+  "title": "The Fossor's digging bucket on the arm, from above",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the heavy digging bucket as it hangs on the arm's end, seen from straight above (the arm's tool look, purpose Digging)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Bucket",
+   "size": "about 1 cell, 128 px in game; requested at 1,024",
+   "why": "seen in the game world, so the paid route (assets/AGENTS.md); the owner's brief of 18 Dec 2026: paid pictures, no stand-in",
+   "note": "drawn with its teeth pointing to the RIGHT and its hinge at the LEFT, where it meets the arm's end"
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Show no vertical side faces, no tilt and no perspective.\n\nCreate an ORIGINAL game sprite: a heavy steel DIGGING BUCKET seen from straight above, its open mouth facing up at the camera. Image 1 is our approved truck from the same game: match its camera, outline weight, shading and finish only.\n\nSquare canvas, the bucket centred and filling about 70 percent of it. From above it is a wide U shape: a deep dark open scoop inside, worn grey steel, with yellow-painted sides. Along its RIGHT edge, its lip, FIVE short thick pointed steel TEETH stick out to the right in a row. At its LEFT edge, two round hinge bosses side by side.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ },
+ {
+  "name": "fossor-bucket-item",
+  "title": "The heavy digging bucket lying in a stockpile",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the heavy digging bucket as an item lying on the ground (PhobosTool_DiggingBucketHeavy), when it is off the arm",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/DiggingBucketHeavy",
+   "size": "an item, drawn at about 1.5 cells, 192 px in game",
+   "why": "an item lying in a stockpile is in the game world, so the paid route (assets/AGENTS.md)"
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL item sprite of a heavy steel DIGGING BUCKET from a digging machine, sitting on the ground, seen from a high three-quarter view as items lying on the ground are drawn in the game RimWorld. Image 1 is our approved truck from the same game: match its outline weight, shading and finish only.\n\nSquare canvas, the bucket centred and filling about 70 percent of it. A wide deep steel scoop, yellow-painted on its curved back and sides and worn grey steel inside, resting on its back with its row of FIVE short thick pointed teeth along the front lip, and two round hinge bosses with a pin hole each at the top.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ },
+ {
+  "name": "fossor-grade-control",
+  "title": "The grade control upgrade on the Fossor's house, from above",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the Grade control upgrade's look: a small satellite aerial on a short mast at the cab's back corner and a sensor box, laid on the house (the upgrade tree's GradeControl node)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Fossor_GradeControl",
+   "size": "about half a cell, laid on the house picture; drawn alone on white",
+   "why": "drawn on a vehicle, so the paid route; a part that sits on a vehicle and stands alone is drawn alone on white and laid on by script (assets/AGENTS.md)"
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Show no vertical side faces, no tilt and no perspective.\n\nCreate an ORIGINAL game sprite of a small add-on for a digging machine, seen from straight above. Image 1 is our approved truck from the same game: match its camera, outline weight, shading and finish only.\n\nSquare canvas, the object centred and filling about 50 percent of it: a small round flat white SATELLITE AERIAL DISC on a short grey pole, beside a small dark grey rectangular SENSOR BOX with one tiny green light, joined by a thin black cable.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ }
+]

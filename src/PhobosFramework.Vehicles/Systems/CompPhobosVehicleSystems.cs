@@ -1473,6 +1473,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         float workPower = 0f;
         float hydraulicWork = 0f;
         int hydraulicJobs = 0;
+        float groundDust = 1f;
         foreach (IVehicleEngineDemand demand in engineDemands)
         {
             if (demand.WantsEngine) workWanted = true;
@@ -1487,12 +1488,15 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
                 hydraulicWork = Mathf.Max(hydraulicWork, demand.EngineDemand);
                 // Framework 0.785.0 (card wm-flow-sharing): each such job working now shares the pump's flow.
                 hydraulicJobs++;
+                // Framework 0.787.0 (card wm-ground-wear): the dustiest ground a hydraulic job works, 1 for work that reads none.
+                groundDust = Mathf.Max(groundDust, demand.GroundDust);
             }
             workByModel &= demand.FuelFromModel;
         }
         WorkPowerShare = WorkTurningEngine ? workPower : 0f;
         HydraulicWork = WorkTurningEngine ? hydraulicWork : 0f;
         HydraulicJobs = WorkTurningEngine ? hydraulicJobs : 0;
+        HydraulicGroundDust = WorkTurningEngine ? groundDust : 1f;
         WorkFuelFromModel = WorkTurningEngine && workByModel && ModelBurnsWorkFuel;
         // T6 (Framework 0.106.0): whether the engine turned at the last look that still found fuel; frozen once the tank is empty, so a
         // tank that ran dry under a running engine is told from one drained while parked. Derived, never saved.
@@ -1595,6 +1599,10 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     /// <summary>How many of its hydraulic jobs worked at the last look (Framework 0.785.0, card wm-flow-sharing): they share the pump's flow.</summary>
     public int HydraulicJobs { get; private set; }
+
+    /// <summary>How dusty the ground its hydraulic jobs worked at the last look is, against soil at 1 (Framework 0.787.0, card wm-ground-wear):
+    /// the dustiest of them. Derived each look, never saved.</summary>
+    public float HydraulicGroundDust { get; private set; } = 1f;
 
     /// <summary>Whether a reading means anything on this vehicle, for the tabs and the diagnosis: a ground-only one does not on an aircraft.</summary>
     public bool Shows(QuantitySpec quantity) => !quantity.groundOnly || Powertrain?.IsAircraft != true;
@@ -3706,6 +3714,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     float IMachineDrive.WorkShare => HydraulicWork;
 
     int IMachineDrive.JobsAtOnce => Mathf.Max(1, HydraulicJobs);
+
+    float IMachineDrive.GroundDust => HydraulicGroundDust;
 
     void IMachineSignals.PlayOnce(SoundDef? sound) => VehicleSystemSounds.PlayOnce(this, sound);
 
