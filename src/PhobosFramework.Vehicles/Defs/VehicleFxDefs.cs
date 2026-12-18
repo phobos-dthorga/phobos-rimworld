@@ -4,45 +4,8 @@ using Verse;
 
 namespace Phobos.VehicleSystems;
 
-/// <summary>What a puff of a vehicle's is, for its colour (Framework 0.321.0): smoke's colour says what burns (docs/development/vehicle-effects.md).</summary>
-public enum FxTint
-{
-    /// <summary>The fleck's own colour.</summary>
-    Plain,
-    /// <summary>Blue-grey: oil burning (a worn turbo or engine).</summary>
-    OilSmoke,
-    /// <summary>Black: more fuel than air (high boost, a clogged filter, a cold diesel, a seizing engine).</summary>
-    RichSmoke,
-    /// <summary>White: water (boiling coolant, the boiler, cold-morning condensation, unburnt fuel cranked through).</summary>
-    Steam,
-    /// <summary>Pale grey: hot brake linings.</summary>
-    BrakeSmoke,
-    /// <summary>Brownish grey: a slipping clutch's lining.</summary>
-    Acrid,
-    /// <summary>Dark: fuel dripping from a leak.</summary>
-    Fuel,
-    /// <summary>Light grey: tyre rubber.</summary>
-    TyreSmoke,
-    /// <summary>Earthy: bits thrown from a burst tyre.</summary>
-    Debris,
-}
-
-/// <summary>Where on a vehicle a puff comes from, worked out from its size and heading (Framework 0.321.0).</summary>
-public enum FxSpot
-{
-    /// <summary>Anywhere over the body.</summary>
-    Body,
-    /// <summary>The back, a little to one side.</summary>
-    Exhaust,
-    /// <summary>The engine bay, toward the front.</summary>
-    Engine,
-    /// <summary>The front (the radiator).</summary>
-    Front,
-    /// <summary>Around the wheels, low.</summary>
-    Wheels,
-    /// <summary>Under the middle.</summary>
-    Under,
-}
+// FxTint and FxSpot, and the colours of a fault's signs by tint, moved into the core with Framework 0.784.0 (src/PhobosFramework/Machines/
+// MachineSignals.cs, PhobosMachineFxRulesDef), keeping their names, so a building's signs share them.
 
 /// <summary>
 /// The figures and colours of vehicles' visual effects (Framework 0.321.0; docs/development/vehicle-effects.md; the owner's cards of 26 Nov
@@ -51,15 +14,6 @@ public enum FxSpot
 public class PhobosVehicleFxRulesDef : PhobosRulesDef
 {
     public static PhobosVehicleFxRulesDef Rules => Current<PhobosVehicleFxRulesDef>();
-
-    public Color oilSmoke = new(0.55f, 0.64f, 0.85f, 0.75f);
-    public Color richSmoke = new(0.12f, 0.12f, 0.12f, 0.8f);
-    public Color steam = new(1f, 1f, 1f, 0.55f);
-    public Color brakeSmoke = new(0.85f, 0.85f, 0.85f, 0.6f);
-    public Color acrid = new(0.6f, 0.55f, 0.45f, 0.7f);
-    public Color fuel = new(0.15f, 0.12f, 0.08f, 0.7f);
-    public Color tyreSmoke = new(0.9f, 0.9f, 0.9f, 0.7f);
-    public Color debris = new(0.35f, 0.3f, 0.25f, 0.9f);
 
     /// <summary>The share of what moving vehicles throw up drawn at the Light setting; a fault's own sign is never thinned.</summary>
     public float lightShare = 0.4f;

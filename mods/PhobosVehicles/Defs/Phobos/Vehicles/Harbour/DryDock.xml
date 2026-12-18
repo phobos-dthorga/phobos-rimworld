@@ -152,6 +152,12 @@
       </li>
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
       <li Class="Phobos.VehicleSystems.CompProperties_PhobosDryDock" />
+      <!-- Vehicles 0.166.0: the gate's sluices and rams run on hydraulics, the same body the working vehicles carry (Framework's Hydraulics.xml). -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <systems>
+          <li>PhobosVehicles_DockGateHydraulics</li>
+        </systems>
+      </li>
     </comps>
     <modExtensions>
       <li Class="Phobos.VehicleSystems.PhobosDryDockExtension">
@@ -187,4 +193,54 @@
       <li>PhobosDryDockPumps</li>
     </grants>
   </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <!-- Vehicles 0.166.0: the gate's hydraulics, the shared body (PhobosMachineBody_Hydraulics) with a builder's services in place of a mechanic's.
+       The pumps work at its power to work and hold while it cannot work. Services, their work and costs are authored [A]. -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef ParentName="PhobosMachineBody_Hydraulics">
+    <defName>PhobosVehicles_DockGateHydraulics</defName>
+    <label>gate hydraulics</label>
+    <description>The rams that swing the dry dock gate and the sluices that let the sea in. Their oil heats while the pumps work and cools when they rest; it dirties the filter over time, and its hoses age, faster when run hot.</description>
+    <services>
+      <li>
+        <quantity>hydraulicDirt</quantity>
+        <above>0.7</above>
+        <value>0</value>
+        <label>change the gate's hydraulic filter</label>
+        <work>600</work>
+        <constructionSkill>4</constructionSkill>
+        <costList>
+          <ComponentIndustrial>1</ComponentIndustrial>
+        </costList>
+      </li>
+      <li>
+        <quantity>hydraulicHoseWear</quantity>
+        <above>0.7</above>
+        <value>0</value>
+        <alsoRestores>
+          <li>
+            <quantity>hydraulicFluid</quantity>
+            <value>1</value>
+          </li>
+        </alsoRestores>
+        <label>replace the gate's hydraulic hoses</label>
+        <work>1500</work>
+        <constructionSkill>5</constructionSkill>
+        <costList>
+          <Steel>10</Steel>
+          <Chemfuel>8</Chemfuel>
+        </costList>
+      </li>
+      <li>
+        <quantity>hydraulicFluid</quantity>
+        <below>0.6</below>
+        <value>1</value>
+        <label>top up the gate's hydraulic oil</label>
+        <work>300</work>
+        <constructionSkill>2</constructionSkill>
+        <costList>
+          <Chemfuel>8</Chemfuel>
+        </costList>
+      </li>
+    </services>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
 </Defs>

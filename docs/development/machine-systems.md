@@ -376,13 +376,48 @@ From the owner's recordings since the one this record was planned on (`python sc
   the 18 Dec recording, 8.9% of ticking out of the 13.9% our mods show. It is out of the game when nothing records, so a player never pays it.
 - **So step 1 must pay its own way**: find why the look has not fallen before four more readings go on every heavy vehicle.
 
+#### Where the look's time goes, and what step 1 cut (18 Dec 2026)
+
+Read from the 18 Dec recording's own call tree (`perf.py savings`, `callers CompPhobosVehicleSystems.CompTickRare`, and the recording's index read
+directly for what each call spends below it). **No new recording was made**: the next one needs the owner's go.
+
+| Inside the look (159 ms in 60 s) | Time | What it was | Step 1 |
+| --- | --- | --- | --- |
+| **Comms reading** (`Input_Comms` → `VehicleComms.LinkOf` → `CrossBand.ToStation`) | 45.6 ms | Every look of every vehicle with a radio walked each station's feedline again (`RadioNet.StationEndpoints`, 29.8 ms) | **Cut**: the radio net now keeps each station's ends from its own round (`RadioNet.EndpointsOf`, Radio 0.521.0), so the walk happens once a round, not once a look |
+| Refreshing what each system reads (`RefreshCaches`) | 21.0 ms | The engine's sample (7.8), the loads list rebuilt (5.9) | Kept: a destroyed part drops its fittings without telling anyone, so the list is rebuilt each look |
+| Part health sweep | 12.8 ms | | Kept |
+| Pipes beneath a parked vehicle | 10.4 ms | | Kept |
+| Noticing a stop (`Mobility.Stopped` → Vehicle Framework's stat) | 10.0 ms | Vehicle Framework's own stat lookup | Kept: another author's cost |
+| Engine oil | 8.9 ms | | Kept |
+| History keys | 5.2 ms | A string joined for every reading of every look | **Cut**: each key is made once and kept (Framework 0.784.0) |
+
+- **What the cuts should save** [A, worked from the tree, not measured]: about 35 of the 159 ms, a fifth of the look. The four new hydraulic readings run only on
+  machines that have hydraulics, at the same look, and a parked machine rests as before.
+- **The game meter** (`GameMeterMaps`) still costs about 2 ms a tick while a recording listens, and nothing when none does.
+
+#### Step 1, as built
+
+Framework 0.784.0, D'thorga Vehicles 0.166.0, Signals and Society 0.521.0.
+
+- **Sound, sound loop and fleck effects are the core's** (`Machines/MachineSignals.cs`): a machine says how it plays a sound or shows a sign
+  (`IMachineSignals`), so a building's stage can sound or smoke as a vehicle's does. Their class names did not change, so every Def naming them reads as before.
+  The colours of signs moved to the core's `PhobosMachineFxRules`. The vehicles' **Vehicle effects** setting now also sets how much a building shows.
+- **Hydraulics are one body** (`Common/Defs/Phobos/Framework/Hydraulics.xml`), inherited by the vehicles' `PhobosVehicleSystem_Hydraulics` and the dry dock
+  gate's `PhobosVehicles_DockGateHydraulics`. **The first build proved it**: the game read both. The kit's Def check still takes a parent to be of the same
+  kind, so `config/def-check.json` accepts that one finding, with why.
+- **One question for power to work** (`MachineWorkPower.Of`): the Talus, the Kelly and the Datum's boom and the dock gate ask it in place of reading
+  hydraulic supply. It is the supply, less for hot oil or a blocked filter.
+- **Wearing tools** (`Rules/ToolWearRule.cs`) and **the balance rule** (`Rules/BalanceRule.cs`) are game-free rules with tests. The Kelly's drill bit wears by
+  the first, its figure kept; nothing reads the second yet.
+- **Saved names**: none renamed. The three hydraulic readings keep their names; the three new ones start in good order on an old machine.
+
 ### The finishing plan (18 Dec 2026)
 
 The owner, the same day: "You know me, I always go all-in where it's reasonable". **All-in where reasonable still leaves the last two rows out** [A].
 
 | Step | What | Waits for | Done when |
 | --- | --- | --- | --- |
-| **1. What the excavator needs** | **The look's cost first** ([above](#what-it-costs-now)); then sound, sound loop and fleck effects into the core; hydraulics as [one body for both sides](vehicle-working-machines.md#one-body-two-kinds-of-machine); wearing tools; the balance rule; one question for *power to work* in place of reading hydraulic supply | Nothing | Talus, Kelly and Datum work as before on the shared body, and one building (the dock gate) carries it too |
+| **1. What the excavator needs** (**built**, Framework 0.784.0: [as built](#step-1-as-built)) | **The look's cost first** ([above](#what-it-costs-now)); then sound, sound loop and fleck effects into the core; hydraulics as [one body for both sides](vehicle-working-machines.md#one-body-two-kinds-of-machine); wearing tools; the balance rule; one question for *power to work* in place of reading hydraulic supply | Nothing | Talus, Kelly and Datum work as before on the shared body, and one building (the dock gate) carries it too |
 | **2. Finish slice 3** | Radioisotope generators, standby batteries; **building upgrades that can change a machine's parameters**, by the words fittings already use, every saved name kept | Nothing; the upgrade part helps every later row | An upgrade moves a reading on a building's Machine tab |
 | **3. Slice 4** | Plants as one kind of system: one log, one alert, one mending rule; the painted cutaway stays | The tank farm's current work to settle | The plant tests pass unchanged, and a save from before loads the same |
 | **4. Measure** | A cost line for each kind of machine. **The starting recording is made** (18 Dec 2026); the kinds it lacks need another | The owner's go for each new recording | Figures in this record |

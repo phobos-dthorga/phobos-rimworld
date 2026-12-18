@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Hydraulics as one body for vehicles and buildings (D'thorga Framework 0.784.0; docs/development/vehicle-working-machines.md, "1. Hydraulics" and
+    "One body, two kinds of machine"; the finishing plan's step 1 in docs/development/machine-systems.md). The game finds an XML parent by its name
+    alone, whatever kind of Def it is (Verse.XmlInheritance.GetBestParentFor, read in the game's code on 18 Dec 2026), so this abstract body holds the
+    readings, flows and stages, and a vehicle's system Def (PhobosVehicleSystem_Hydraulics) and a building's (the dry dock gate's) each inherit it,
+    adding only their own: a vehicle its roles, part hits and mechanic's service; a building its builders' services. The one difference between them,
+    what drives the pump, is one input (Input_Drive): a vehicle's engine, a building's power.
+
+    Saved names kept: hydraulicFluid, hydraulicPressure and hydraulicSupply keep their names and meanings, so older saves load as they are. The three
+    readings that are new here start in good order on an old machine: the oil at the air's temperature, the oil clean and the hoses new.
+
+    Every figure is authored [A]. The real numbers behind it (makers' and trade-press figures, read through search summaries on 18 Dec 2026): most
+    hydraulic failures come from dirty oil; above 82 degrees seals degrade faster; a hose's life halves at 10 degrees over its limit. Simplifications
+    [A]: the oil heats, dirties and ages its hoses only while the working gear works, not while a machine merely drives or idles; the ground worked is
+    not read yet (dust and rock wear it alike), and two jobs at once do not yet share the pump's flow.
+  -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef Name="PhobosMachineBody_Hydraulics" Abstract="True">
+    <label>hydraulics</label>
+    <quantities>
+      <li>
+        <name>hydraulicFluid</name>
+        <description>Oil for the rams and motors. Low fluid weakens everything it drives.</description>
+        <label>hydraulic fluid</label>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Full</startsAt>
+        <stages>
+          <li>
+            <to>0.5</to>
+            <label>low</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosFramework_MsgHydraulicsLow</message>
+                <type>CautionInput</type>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+      <li>
+        <name>hydraulicPressure</name>
+        <description>What the hydraulic pump is holding for the working gear.</description>
+        <label>hydraulic pressure</label>
+        <unit>Fraction</unit>
+        <derivedFrom>
+          <!-- The drive: a vehicle's engine, a building's power (Framework 0.784.0; until then the vehicles' Input_EngineRunning, read the same). -->
+          <li Class="Phobos.VehicleSystems.Input_Drive" />
+          <li Class="Phobos.VehicleSystems.Input_PartEfficiency">
+            <role>HydraulicPump</role>
+          </li>
+          <li Class="Phobos.VehicleSystems.Input_Quantity">
+            <quantity>hydraulicFluid</quantity>
+            <curve>
+              <points>
+                <li>(0, 0)</li>
+                <li>(0.4, 0.5)</li>
+                <li>(0.7, 1)</li>
+                <li>(1, 1)</li>
+              </points>
+            </curve>
+          </li>
+        </derivedFrom>
+      </li>
+      <li>
+        <!-- What the fluid can give the work (Framework 0.73.0, T1 of docs/development/vehicle-crosslinks.md): the same curve on the fluid alone.
+             The pump's health is left out on purpose: a damaged pump already slows a vehicle's work through its own work stat. -->
+        <name>hydraulicSupply</name>
+        <description>Whether the hydraulics can do their work now: fluid, pump and lines together.</description>
+        <label>hydraulic supply</label>
+        <unit>Fraction</unit>
+        <hidden>true</hidden>
+        <derivedFrom>
+          <li Class="Phobos.VehicleSystems.Input_Quantity">
+            <quantity>hydraulicFluid</quantity>
+            <curve>
+              <points>
+                <li>(0, 0)</li>
+                <li>(0.4, 0.5)</li>
+                <li>(0.7, 1)</li>
+                <li>(1, 1)</li>
+              </points>
+            </curve>
+          </li>
+        </derivedFrom>
+        <stages>
+          <li>
+            <to>0.2</to>
+            <label>too low to work</label>
+            <notable>true</notable>
+          </li>
+        </stages>
+      </li>
+      <li>
+        <!-- New in 0.784.0. The oil heats while the gear works and its cooler brings it back toward the air: working flat out it settles about 45
+             degrees above the air [A], so it runs hot only in hot air or under hard work. Over 82 degrees the work goes at three quarters and the
+             hoses age twice as fast; over 95 it rests, working nothing until it is back below. -->
+        <name>hydraulicOilTemperature</name>
+        <label>hydraulic oil temperature</label>
+        <description>How hot the hydraulic oil is. It warms while the rams and motors work and cools toward the air. Hot oil works slower and ages the hoses; too hot, the work rests until it cools.</description>
+        <unit>Celsius</unit>
+        <min>-100</min>
+        <max>200</max>
+        <startsAt>Ambient</startsAt>
+        <stages>
+          <li>
+            <from>82</from>
+            <to>95</to>
+            <label>running hot</label>
+            <notable>true</notable>
+          </li>
+          <li>
+            <from>95</from>
+            <label>too hot to work</label>
+            <notable>true</notable>
+            <effects>
+              <!-- Hot oil smokes blue-grey from the pump. -->
+              <li Class="Phobos.VehicleSystems.Effect_Fleck">
+                <fleck>Smoke</fleck>
+                <tint>OilSmoke</tint>
+                <at>Engine</at>
+                <perHour>12</perHour>
+                <scale>0.6</scale>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+      <li>
+        <!-- New in 0.784.0. Dirt and wear metal the filter holds back: it fills with work, and a new filter empties it. Full of it, the oil passes
+             slower; left so, the dirt gets past and wears the pump. About 80 hours of work to "clogging" [A], at the normal wear pace. -->
+        <name>hydraulicDirt</name>
+        <wears>Rises</wears>
+        <label>dirt in the hydraulic oil</label>
+        <description>How much dirt and wear metal the hydraulic filter is holding back. It fills while the machine works. Clogged, the work goes slower; blocked, the dirt gets past and wears the pump. A new filter clears it.</description>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.7</from>
+            <to>0.9</to>
+            <label>filter clogging</label>
+            <notable>true</notable>
+          </li>
+          <li>
+            <from>0.9</from>
+            <label>filter blocked</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_DamagePart">
+                <role>HydraulicPump</role>
+                <!-- A hundredth of the pump's health an hour [A]. -->
+                <sharePerHour>0.01</sharePerHour>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+      <li>
+        <!-- New in 0.784.0. The hoses age with hours under working pressure, twice as fast in hot oil. They weep first, which shows as drips and is
+             said by the standing alert; left, one bursts: a quarter of the fluid goes at once and the rest runs out while it lasts. About 600 hours of
+             work to weeping [A], at the normal wear pace. -->
+        <name>hydraulicHoseWear</name>
+        <wears>Rises</wears>
+        <label>hydraulic hose wear</label>
+        <description>How aged the hydraulic hoses are. They age while the machine works, faster in hot oil. Worn, one weeps oil; left, it bursts and the fluid runs out. New hoses put it right.</description>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.7</from>
+            <to>0.95</to>
+            <label>a hose weeping</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosFramework_HoseWeeping</message>
+                <type>CautionInput</type>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Fleck">
+                <fleck>DustPuff</fleck>
+                <tint>Fuel</tint>
+                <at>Under</at>
+                <perHour>8</perHour>
+                <scale>0.3</scale>
+                <drift>false</drift>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>0.95</from>
+            <label>a hose burst</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosFramework_HoseBurst</message>
+                <type>NegativeEvent</type>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_AddQuantity">
+                <quantity>hydraulicFluid</quantity>
+                <amount>-0.25</amount>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_RateQuantity">
+                <quantity>hydraulicFluid</quantity>
+                <perHour>-0.2</perHour>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Fleck">
+                <fleck>DustPuff</fleck>
+                <tint>Fuel</tint>
+                <at>Under</at>
+                <burst>8</burst>
+                <perHour>30</perHour>
+                <scale>0.4</scale>
+                <drift>false</drift>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+      <li>
+        <!-- New in 0.784.0: the one answer to "how much of its power to work does this machine have?" (MachineWorkPower). The supply above, by
+             the oil's heat and the filter. A machine whose new readings are in good order reads exactly its supply, as its work did before. -->
+        <name>powerToWork</name>
+        <label>power to work</label>
+        <description>How much of its working power the machine has now: its fluid, its oil's heat and its filter together.</description>
+        <unit>Fraction</unit>
+        <derivedFrom>
+          <li Class="Phobos.VehicleSystems.Input_Quantity">
+            <quantity>hydraulicSupply</quantity>
+          </li>
+          <li Class="Phobos.VehicleSystems.Input_Quantity">
+            <quantity>hydraulicOilTemperature</quantity>
+            <curve>
+              <points>
+                <li>(82, 1)</li>
+                <li>(84, 0.75)</li>
+                <li>(95, 0.75)</li>
+                <li>(95.5, 0)</li>
+              </points>
+            </curve>
+          </li>
+          <li Class="Phobos.VehicleSystems.Input_Quantity">
+            <quantity>hydraulicDirt</quantity>
+            <curve>
+              <points>
+                <li>(0.7, 1)</li>
+                <li>(0.9, 0.85)</li>
+                <li>(1, 0.7)</li>
+              </points>
+            </curve>
+          </li>
+        </derivedFrom>
+      </li>
+    </quantities>
+    <flows>
+      <li>
+        <name>working heat</name>
+        <quantity>hydraulicOilTemperature</quantity>
+        <kind>Into</kind>
+        <factor>45</factor>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_Work" />
+        </inputs>
+      </li>
+      <li>
+        <name>oil cooler</name>
+        <quantity>hydraulicOilTemperature</quantity>
+        <kind>Toward</kind>
+        <target Class="Phobos.VehicleSystems.Input_Ambient" />
+        <factor>1</factor>
+      </li>
+      <li>
+        <name>dirt</name>
+        <quantity>hydraulicDirt</quantity>
+        <kind>Into</kind>
+        <factor>0.009</factor>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_Work" />
+        </inputs>
+      </li>
+      <li>
+        <name>hose ageing</name>
+        <quantity>hydraulicHoseWear</quantity>
+        <kind>Into</kind>
+        <factor>0.0012</factor>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_Work" />
+          <li Class="Phobos.VehicleSystems.Input_Quantity">
+            <quantity>hydraulicOilTemperature</quantity>
+            <curve>
+              <points>
+                <li>(82, 1)</li>
+                <li>(92, 2)</li>
+              </points>
+            </curve>
+          </li>
+        </inputs>
+      </li>
+    </flows>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+</Defs>

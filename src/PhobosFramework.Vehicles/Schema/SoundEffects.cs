@@ -108,35 +108,5 @@ public static class VehicleSystemSoundDefOf
     static VehicleSystemSoundDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(VehicleSystemSoundDefOf));
 }
 
-/// <summary>Plays a sound once when the stage starts or the event fires (a tyre bursting, air brakes recharging after a stop). A petrol
-/// engine plays <c>soundPetrol</c> when given. Not a consequence, so it plays whatever the player's figures-only setting.</summary>
-public class Effect_Sound : VehicleSystemEffect
-{
-    public SoundDef? sound;
-    public SoundDef? soundPetrol;
-    public override bool Consequential => false;
-
-    public override void OnEnter(SystemContext context) =>
-        VehicleSystemSounds.PlayOnce(context.Comp, VehicleSystemSounds.ForEngine(context.Comp, sound, soundPetrol));
-}
-
-/// <summary>Keeps a sound looping while the stage lasts (coolant boiling, an engine knocking), and with <c>whileEngineRunning</c> only while
-/// the engine runs. With a <c>when</c> it stops at the next update after <c>when</c> turns false and starts again once it turns true, and
-/// the stage ending stops it whatever <c>when</c> says (Framework, the owner's card of 28 Nov 2026: before, a loop left playing as <c>when</c>
-/// turned false could outlive its stage). It picks up again after a load at the next update.</summary>
-public class Effect_SoundLoop : VehicleSystemEffect
-{
-    public SoundDef? sound;
-    public SoundDef? soundPetrol;
-    public bool whileEngineRunning;
-    public override bool Consequential => false;
-    protected override bool ReadsOwnWhen => true;
-
-    public override void OnEnter(SystemContext context) => Update(context);
-    public override void Apply(SystemContext context, float hours) => Update(context);
-    public override void OnExit(SystemContext context) => VehicleSystemSounds.Loop(context.Comp, this, null, false);
-
-    void Update(SystemContext context) =>
-        VehicleSystemSounds.Loop(context.Comp, this, VehicleSystemSounds.ForEngine(context.Comp, sound, soundPetrol),
-            (!whileEngineRunning || context.Comp.EngineRunning) && (when == null || when.Holds(context)));
-}
+// Effect_Sound and Effect_SoundLoop moved into the core with Framework 0.784.0 (src/PhobosFramework/Machines/MachineSignals.cs), keeping their
+// names, so a building sounds as a vehicle does; the vehicle comp answers their questions as IMachineSignals.

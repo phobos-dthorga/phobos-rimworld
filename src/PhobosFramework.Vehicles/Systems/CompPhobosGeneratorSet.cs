@@ -113,6 +113,9 @@ public class CompPhobosGeneratorSet : CompPhobosSetUp, IVehicleEngineDemand, IVe
     public float EngineDemand => load;
     /// <summary>The generator set keeps its own fuel curve (owner, 18 Nov 2026): the engine model never burns for it.</summary>
     public bool FuelFromModel => false;
+
+    /// <summary>It turns a shaft, not the hydraulics (Framework 0.784.0).</summary>
+    public bool WorksHydraulics => false;
     public int CableReach => (int)Vehicle.GetStatValue(GeneratorDefOf.Phobos_CableReach);
     float BufferCapacity => Vehicle.GetStatValue(GeneratorDefOf.Phobos_GeneratorBuffer);
 

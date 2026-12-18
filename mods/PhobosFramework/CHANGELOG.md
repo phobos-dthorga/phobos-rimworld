@@ -4,6 +4,38 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.784.0] - 2026-12-18 - Draft
+
+Step 1 of the shared machine model's finishing plan (docs/development/machine-systems.md, "Step 1, as built"; docs/development/vehicle-working-machines.md),
+which is slice F0 of the Fossor excavator, for D'thorga Vehicles 0.166.0 and D'thorga Signals and Society 0.521.0. Every stage, figure and service is the
+agent's, for the owner to revise. No setting is new or has a new default, but two reach further: "Vehicle effects" now also sets how much a building's
+fault signs show, and "Parts of working machines wear" and "How fast they wear" now also govern the new hydraulic readings and the drill bit.
+
+### Added
+
+- **Hydraulics run hot, dirty their oil and wear their hoses**: the Talus, the Kelly and the Datum's oil warms while they work and cools at rest, its filter
+  clogs over the hours, and its hoses age, faster when hot. Hot oil, a clogged filter or low fluid slow the work; too hot or blocked, it rests until the oil
+  cools or a mechanic's hydraulic service puts it right. A worn hose weeps first, then bursts and loses oil.
+- **A blunt drill bit drills slower**: the Kelly's bit drills at 75 % below half its health and at half below a quarter, and its wear now follows the wear
+  settings as every other part's does.
+
+### Changed
+
+- **The hydraulic service does the whole job**: oil, filter and hoses at once, where it was a top-up.
+- **The look at a vehicle's systems costs less**: a radio's link reads each station's aerials once a round instead of at every look, and the systems' history
+  makes each name once (about a fifth of the look, worked out from the owner's recording of 18 Dec 2026; the next recording measures it).
+
+### For modders
+
+- Hydraulics are one abstract body, PhobosMachineBody_Hydraulics (Common/Defs/Phobos/Framework/Hydraulics.xml), inherited by a vehicle's
+  PhobosVehicleSystemDef and a building's PhobosBuildingSystemDef alike: the game finds an XML parent by name, whatever its kind. New readings
+  hydraulicOilTemperature, hydraulicDirt, hydraulicHoseWear and powerToWork; hydraulicFluid, hydraulicPressure and hydraulicSupply keep their names and
+  meanings. Input_Drive and Input_Work (Machines/MachineDrive.cs) read a machine's drive and work, a vehicle's or a building's.
+- Effect_Sound, Effect_SoundLoop and Effect_Fleck moved to the core (Machines/MachineSignals.cs) with their class names kept, through IMachineSignals, so a
+  building's stage can sound or smoke. Sign colours moved to PhobosMachineFxRules; FxTint and FxSpot moved to the core, namespace unchanged.
+- MachineWorkPower.Of(host): the one question for "power to work" in place of reading hydraulicSupply. A loadout's authorWork feed may name powerToWork.
+- A building's services take below and alsoRestores. New game-free rules ToolWearRule and BalanceRule (ISO 10567's load chart), with tests.
+
 ## [0.783.0] - 2026-12-18 - Draft
 
 Piece 6 of world industry's slice 2 (docs/development/world-industry-slice-2.md, "deals felt in towns' fortunes"), for D'thorga Signals and

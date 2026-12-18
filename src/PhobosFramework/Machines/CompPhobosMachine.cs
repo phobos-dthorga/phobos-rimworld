@@ -162,6 +162,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
         loud = parent.GetComp<Phobos.Framework.Sounds.CompPhobosLoud>();
         EnsureStates();
         MapRegistry<CompPhobosMachine>.Add(parent.Map, this);
+        SettleSignals();
         if (HasServices) MapRegistry<IBuildingWork>.Add(parent.Map, service ??= new MachineService(this));
         if (PartKit != null) MapRegistry<IBuildingWork>.Add(parent.Map, partWork ??= new MachinePartWork(this));
         SetDraw();
@@ -171,6 +172,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
     {
         base.PostDeSpawn(map, mode);
         MapRegistry<CompPhobosMachine>.Remove(map, this);
+        EndSignals();
         if (partWork != null) MapRegistry<IBuildingWork>.Remove(map, partWork);
         if (service == null) return;
         MapRegistry<IBuildingWork>.Remove(map, service);

@@ -57,7 +57,8 @@ public sealed class MachineService : IBuildingWork, IExposable
 
     /// <summary>Whether a reading wants its service: past the level, the way the reading wears.</summary>
     static bool Wants(MachineServiceSpec spec, MachineSystemState state, int quantity) =>
-        state.Spec.quantities[quantity].wears == QuantityWear.Fades ? state.values[quantity] < spec.above : state.values[quantity] > spec.above;
+        !float.IsNaN(spec.below) ? state.values[quantity] < spec.below
+        : state.Spec.quantities[quantity].wears == QuantityWear.Fades ? state.values[quantity] < spec.above : state.values[quantity] > spec.above;
 
     /// <summary>Once a look: keeps the service at work while it is still wanted, or takes up the first that is.</summary>
     public void Look()
@@ -166,6 +167,12 @@ public sealed class MachineService : IBuildingWork, IExposable
         index = -1;
         workDone = 0f;
         comp.Serviced(current.state, current.quantity, current.spec.value);
+        // Framework 0.784.0: what else the service puts right (new hoses come filled).
+        foreach (MachineRestore also in current.spec.alsoRestores)
+        {
+            int other = current.state.Spec.QuantityIndex(also.quantity);
+            if (other >= 0) comp.Serviced(current.state, other, also.value);
+        }
         return true;
     }
 

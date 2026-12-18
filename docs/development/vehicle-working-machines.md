@@ -1,6 +1,7 @@
 # Working machines' shared systems: hydraulics, wearing tools, balance and tracks (18 Dec 2026)
 
-**Status (18 Dec 2026):** design only. The owner chose all four systems by card the same day. They are rows of the
+**Status (18 Dec 2026):** hydraulics, wearing tools and the balance rule **built** as the finishing plan's step 1 (Framework 0.784.0, D'thorga Vehicles 0.166.0;
+[as built](#as-built-18-dec-2026)); tracks are not built yet. The owner chose all four systems by card the same day. They are rows of the
 [one machine model](machine-systems.md), and the first step of its [finishing plan](machine-systems.md#the-finishing-plan-18-dec-2026).
 
 **Where it came from** [O, 18 Dec 2026]: the excavator and the asphalt layer give "the right motive to perhaps design some more unique
@@ -166,6 +167,29 @@ of its power to work does this machine have?*, which hydraulics answers today an
 - **In a raid**: nothing runs; a hit on hydraulic lines leaks as today.
 - **Parked at a base**: dark and at rest.
 - **Captured**: readings start at figures a used machine would have [A], so a captured digger wants a service.
+
+## As built (18 Dec 2026)
+
+Framework 0.784.0 and D'thorga Vehicles 0.166.0, the finishing plan's step 1. Every figure is authored [A].
+
+| Piece | Where | What it does |
+| --- | --- | --- |
+| **The body** | `mods/PhobosFramework/Common/Defs/Phobos/Framework/Hydraulics.xml` (`PhobosMachineBody_Hydraulics`) | Fluid, pressure and supply as before; **oil temperature**, **dirt in the oil** and **hose wear** new; **power to work** worked out from them |
+| **On a vehicle** | `Systems_Fluid.xml`, `PhobosVehicleSystem_Hydraulics` | The body, with its roles, part hits and one mechanic's **hydraulic service** (oil, filter and hoses at once) |
+| **On a building** | `mods/PhobosVehicles/Defs/Phobos/Vehicles/Harbour/DryDock.xml`, `PhobosVehicles_DockGateHydraulics` | The body, with three builders' services: the filter, the hoses (which also refills the oil), and a top-up |
+| **The drive** | `Machines/MachineDrive.cs` (`Input_Drive`, `Input_Work`) | A vehicle's engine running, or a building powered and switched on; and how much of the time its working gear worked |
+| **Power to work** | `MachineWorkPower.Of` | What the Talus's body and grab, the Kelly, the Datum's boom and the dock gate's pumps ask, in place of hydraulic supply |
+| **Wearing tools** | `Rules/ToolWearRule.cs` | Loss by hours, pace, the ground's hardness and the wear setting; a blunt tool at 75 %, then 50 % |
+| **Balance** | `Rules/BalanceRule.cs` | ISO 10567's chart from a machine's weight, counterweight, edges and lift; less over the side and on soft ground; can lift, at its limit, cannot |
+
+- **The stages**: steady work holds the oil about 45 °C above the air, so it runs hot only in weather over about 37 °C. Oil over 82 °C works at 75 % and ages the hoses up to twice as fast; at 95 °C it rests until cool, with oil smoke. Dirt from 0.7 slows the work to 85 %, and
+  blocked from 0.9 to 70 %, and wears the pump. Hoses weep from 0.7 and burst at 0.95, losing a quarter of the oil at once and more each hour.
+- **Heat, dirt and hose age come from work only**: driving or idling adds none. A building's oil cools toward the air round it; a vehicle's too.
+- **What the dock gate does with it**: the pumps flood and drain at the gate's power to work, and hold, saying why, while it is below the hydraulic floor (the vehicles' 0.2).
+- **The drill bit is the first wearing tool**: its 0.25 an hour is kept, now scaled by **"How fast they wear"** and stopped by **"Parts of working machines wear"** off, as every
+  other wear is; a bit below half its health drills at 75 %, below a quarter at half.
+- **Not built yet**: two jobs sharing the pump's flow; the ground read for dirt and tool wear (dust and rock wear alike for now); a burst hose's oil as burning filth; the
+  balance rule's shading and refusals, which wait for the grapple and the crane. Their questions are cards in `config/decisions.json`.
 
 ## Who chose what
 

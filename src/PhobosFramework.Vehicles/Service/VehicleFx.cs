@@ -15,8 +15,8 @@ namespace Phobos.VehicleSystems;
 /// </summary>
 public static class VehicleFx
 {
-    /// <summary>How long a stage's puffs last after its last systems update: a little more than the rare tick that renews them.</summary>
-    public const int HoldTicks = 300;
+    /// <summary>How long a stage's puffs last after its last systems update: the core's (Framework 0.784.0), one figure for every machine.</summary>
+    public const int HoldTicks = MachineFx.HoldTicks;
 
     static PhobosVehicleFxRulesDef Rules => PhobosVehicleFxRulesDef.Rules;
 
@@ -30,18 +30,8 @@ public static class VehicleFx
         MapComponent_PhobosFx.HeadingOf = thing => thing is VehiclePawn v ? v.FullRotation.AsAngle + v.Transform.rotation : before(thing);
     }
 
-    public static Color? ColourOf(FxTint tint) => tint switch
-    {
-        FxTint.OilSmoke => Rules.oilSmoke,
-        FxTint.RichSmoke => Rules.richSmoke,
-        FxTint.Steam => Rules.steam,
-        FxTint.BrakeSmoke => Rules.brakeSmoke,
-        FxTint.Acrid => Rules.acrid,
-        FxTint.Fuel => Rules.fuel,
-        FxTint.TyreSmoke => Rules.tyreSmoke,
-        FxTint.Debris => Rules.debris,
-        _ => null,
-    };
+    /// <summary>A tint's colour: the core's table since Framework 0.784.0, shared with buildings.</summary>
+    public static Color? ColourOf(FxTint tint) => PhobosMachineFxRulesDef.Rules.ColourOf(tint);
 
     /// <summary>Half the vehicle's length and width, in cells, along its heading (Vehicle Framework's size is width by length facing north).</summary>
     public static (float halfLength, float halfWidth) Half(VehiclePawn vehicle)
@@ -54,29 +44,14 @@ public static class VehicleFx
     public static (float forward, float right, float spread) Place(VehiclePawn vehicle, FxSpot spot)
     {
         (float l, float w) = Half(vehicle);
-        return spot switch
-        {
-            FxSpot.Exhaust => (-l + 0.2f, w * 0.4f, 0.15f),
-            FxSpot.Engine => (l * 0.45f, 0f, w * 0.3f),
-            FxSpot.Front => (l - 0.2f, 0f, w * 0.3f),
-            FxSpot.Wheels => (0f, 0f, Mathf.Max(l, w) * 0.8f),
-            FxSpot.Under => (0f, 0f, w * 0.35f),
-            _ => (0f, 0f, Mathf.Max(l, w) * 0.5f),
-        };
+        return MachineFx.Place(l, w, spot);
     }
 
     /// <summary>An emission of this fleck at this place on the vehicle, in this tint.</summary>
     public static FxEmission Emission(VehiclePawn vehicle, FleckDef fleck, FxTint tint, FxSpot spot, float perHour, float scale, bool drift)
     {
-        (float forward, float right, float spread) = Place(vehicle, spot);
-        FxEmission e = FxEmission.Of(fleck, perHour, scale);
-        e.colour = ColourOf(tint);
-        e.forward = forward;
-        e.right = right;
-        e.spread = spread;
-        e.drift = drift;
-        e.speed = drift ? 0.3f : 0.6f;
-        return e;
+        (float l, float w) = Half(vehicle);
+        return MachineFx.Emission(new FxSign(fleck, tint, spot, scale, drift), l, w, perHour);
     }
 
     /// <summary>Keeps a fault's sign going while its stage lasts (renewed at each systems update).</summary>

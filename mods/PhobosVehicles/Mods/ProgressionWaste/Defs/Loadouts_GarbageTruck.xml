@@ -65,9 +65,9 @@
           <li>HydraulicLines</li>
           <li>HydraulicPump</li>
         </roles>
-        <!-- The same floor our tipper and drill rig stop at (hydraulicWorkFloor in the rules Def). -->
+        <!-- The same floor our tipper and drill rig stop at (hydraulicWorkFloor in the rules Def), on the same question, power to work (Framework 0.784.0). -->
         <feed>
-          <quantity>hydraulicSupply</quantity>
+          <quantity>powerToWork</quantity>
           <atLeast>0.2</atLeast>
         </feed>
       </li>

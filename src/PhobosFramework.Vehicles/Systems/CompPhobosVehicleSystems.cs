@@ -125,7 +125,7 @@ public class CompProperties_PhobosVehicleSystems : VehicleCompProperties
 /// ticks, which Vehicle Framework calls on every comp) and on the vehicle's own events, catching up on the hours since it last ran.
 /// Draft and move refusals, stat factors, inspect text and gizmos all read the state; the schema's effects change it.
 /// </summary>
-public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.Framework.Persistence.ILogbookHolder, IVehicleLookSwitch, IMachineHost, IMachineStageWatcher, IMachineNotices
+public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.Framework.Persistence.ILogbookHolder, IVehicleLookSwitch, IMachineHost, IMachineStageWatcher, IMachineNotices, IMachineSignals, IMachineDrive
 {
     // ---- The machine host (Framework 0.625.0; docs/development/machine-systems.md, MS3): what the shared inputs, conditions and effects
     // read. Each answers as the comp's own member of that name did before, so nothing a vehicle does changes.
@@ -234,8 +234,21 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     /// <summary>What the hydraulic fluid can give a vehicle's hydraulic work, 0 to 1; 1 for a vehicle with no hydraulics (T1, Framework 0.73.0).</summary>
     public float HydraulicSupply => TryGetQuantity("hydraulicSupply", out float supply) ? supply : 1f;
 
-    /// <summary>Why hydraulic work cannot go on now, or null: too little fluid left to work it.</summary>
-    public string? HydraulicRefusal() => HydraulicSupply < Rules.hydraulicWorkFloor ? "PhobosVehicleSystems_HydraulicsDry".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve() : null;
+    /// <summary>
+    /// How much of its power to work the vehicle has, 0 to 1 (Framework 0.784.0): the one question its mast, boom and tipping body ask, in place
+    /// of reading its hydraulic supply. The shared hydraulics answer it from their fluid, their oil's heat and their filter; a vehicle with no
+    /// system that says works at full power (<see cref="MachineWorkPower"/>).
+    /// </summary>
+    public float PowerToWork => MachineWorkPower.Of(this);
+
+    /// <summary>Why its working gear cannot work now, or null: too little hydraulic fluid left, or oil too hot or a filter too blocked to work.</summary>
+    public string? HydraulicRefusal()
+    {
+        if (PowerToWork >= Rules.hydraulicWorkFloor) return null;
+        return HydraulicSupply < Rules.hydraulicWorkFloor
+            ? "PhobosVehicleSystems_HydraulicsDry".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve()
+            : "PhobosVehicleSystems_HydraulicsResting".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+    }
 
     VehicleDiagnostics? diagnostics;
 
@@ -1454,6 +1467,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         bool workWanted = false;
         bool workByModel = true;
         float workPower = 0f;
+        float hydraulicWork = 0f;
         foreach (IVehicleEngineDemand demand in engineDemands)
         {
             if (demand.WantsEngine) workWanted = true;
@@ -1462,9 +1476,12 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             WorkTurningEngine = true;
             EngineLoad = Mathf.Max(EngineLoad, demand.EngineDemand);
             workPower = Mathf.Max(workPower, demand.WorkPowerShare);
+            // Framework 0.784.0: how hard the working gear works, for the hydraulics' oil heat, dirt and hoses (not a generator set's turning).
+            if (demand.WorksHydraulics) hydraulicWork = Mathf.Max(hydraulicWork, demand.EngineDemand);
             workByModel &= demand.FuelFromModel;
         }
         WorkPowerShare = WorkTurningEngine ? workPower : 0f;
+        HydraulicWork = WorkTurningEngine ? hydraulicWork : 0f;
         WorkFuelFromModel = WorkTurningEngine && workByModel && ModelBurnsWorkFuel;
         // T6 (Framework 0.106.0): whether the engine turned at the last look that still found fuel; frozen once the tank is empty, so a
         // tank that ran dry under a running engine is told from one drained while parked. Derived, never saved.
@@ -1560,6 +1577,10 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
 
     /// <summary>The share of the engine's rated power standing work takes at the shaft now (Framework 0.131.0); 0 with none. Derived.</summary>
     public float WorkPowerShare { get; private set; }
+
+    /// <summary>How hard its hydraulic working gear works now, 0 to 1 (Framework 0.784.0): the highest demand of a set-up work that runs on the
+    /// hydraulics, 0 at rest. Derived each look, never saved.</summary>
+    public float HydraulicWork { get; private set; }
 
     /// <summary>Whether a reading means anything on this vehicle, for the tabs and the diagnosis: a ground-only one does not on an aircraft.</summary>
     public bool Shows(QuantitySpec quantity) => !quantity.groundOnly || Powertrain?.IsAircraft != true;
@@ -3659,6 +3680,37 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     void IMachineNotices.SaidByAlert(MachineContext context)
     {
         if (Seen.Wants("vehicles.attention-alert", Vehicle, context.StageKey)) Seen.Note("vehicles.attention-alert", Vehicle, context.StageKey);
+    }
+
+    // ---- The machine's sounds and signs (IMachineSignals: Effect_Sound, Effect_SoundLoop and Effect_Fleck in the core since Framework 0.784.0) ----
+    // Each answers as the vehicle's effects did before they moved: the petrol take, the settling after a load, the vehicle's size and heading.
+
+    SoundDef? IMachineSignals.SoundFor(SoundDef? sound, SoundDef? petrol) => VehicleSystemSounds.ForEngine(this, sound, petrol);
+
+    bool IMachineDrive.DriveRunning => EngineRunning;
+
+    float IMachineDrive.WorkShare => HydraulicWork;
+
+    void IMachineSignals.PlayOnce(SoundDef? sound) => VehicleSystemSounds.PlayOnce(this, sound);
+
+    void IMachineSignals.Loop(object key, SoundDef? sound, bool on) => VehicleSystemSounds.Loop(this, key, sound, on);
+
+    void IMachineSignals.BurstSign(FxSign sign, int count)
+    {
+        VehicleFx.BurstSign(Vehicle, VehicleFx.Emission(Vehicle, sign.Fleck, sign.Tint, sign.At, 0f, sign.Scale, sign.Drift), count);
+        NoteSign(sign);
+    }
+
+    void IMachineSignals.HoldSign(object key, FxSign sign, float perHour)
+    {
+        VehicleFx.HoldSign(Vehicle, key, VehicleFx.Emission(Vehicle, sign.Fleck, sign.Tint, sign.At, perHour, sign.Scale, sign.Drift));
+        NoteSign(sign);
+    }
+
+    void NoteSign(FxSign sign)
+    {
+        // Seen in play (Framework 0.321.0, row 578): a fault's sign, by its colour.
+        if (Seen.Wants("vehicles.fx-sign", Vehicle, sign.Tint.ToString())) Seen.Note("vehicles.fx-sign", Vehicle, sign.Fleck.defName + " at " + sign.At, sign.Tint.ToString());
     }
 
     /// <summary>Whether the comp may send the notice of this key now, and if so marks it sent.</summary>

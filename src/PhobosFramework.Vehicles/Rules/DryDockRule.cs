@@ -25,6 +25,9 @@ public enum DockRefusal
     SinkingThing,
     /// <summary>Flooding asked of a dock already full, or draining of one already dry.</summary>
     AlreadyDone,
+    /// <summary>The gate's hydraulics cannot work now (Framework 0.784.0): their fluid is too low, their oil too hot, or their filter blocked.
+    /// Asked only once the pumps run: an order is never refused for it, and the work holds until they can.</summary>
+    HydraulicsResting,
 }
 
 /// <summary>What the game side read of a dock at one look, for <see cref="DryDockRule"/> to decide on.</summary>

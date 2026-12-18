@@ -111,7 +111,8 @@ public static class CrossBand
         foreach (CompRadio station in net.Stations)
         {
             if (!RadioFlare.Works(station.parent)) continue;
-            foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
+            // Radio 0.521.0: the round's own ends for each station, not each feedline followed again for every vehicle's look.
+            foreach (RadioEndpoint end in net.EndpointsOf(station, RadioMod.Settings.metresPerCell))
                 if (LinkBudgetService.Evaluate(v.Map, ours, end, net.Noise, RadioRulesDef.Current, RadioMod.Settings.metresPerCell) is { } link
                     && (best == null || link.MarginDb > best.MarginDb)) best = link;
         }

@@ -94,7 +94,7 @@ public sealed partial class VehicleMotionFx : IFxSource
         bool cold = comp.Ambient < r.exhaustCondensesBelow
             && (!comp.TryGetQuantity("coolantTemperature", out float coolant) || coolant < r.exhaustWarmCoolant);
         FxEmission e = VehicleFx.Emission(v, FleckDefOf.Smoke, FxTint.Plain, FxSpot.Exhaust, 0f, 0.45f + 0.45f * load, drift: true);
-        e.colour = cold ? r.steam : diesel ? r.exhaustDiesel : r.exhaustPetrol;
+        e.colour = cold ? PhobosMachineFxRulesDef.Rules.steam : diesel ? r.exhaustDiesel : r.exhaustPetrol;
         for (int i = 0; i < count; i++) fx.Make(v, e);
         string variant = cold ? "cold" : diesel ? "diesel" : "petrol";
         if (Seen.Wants("vehicles.fx-exhaust", v, variant)) Seen.Note("vehicles.fx-exhaust", v, load.ToString("0.00"), variant);

@@ -244,6 +244,10 @@
   <PhobosWalkIn_ViewMachine>Show the {MACHINE}</PhobosWalkIn_ViewMachine>
   <PhobosWalkIn_ViewMachineDesc>Show the {MACHINE} this hatch belongs to, outside.</PhobosWalkIn_ViewMachineDesc>
   <PhobosFramework_HallBearingsFailed>The {MACHINE}'s main bearings have failed, and it has stopped. A team of builders must go inside to fit new ones.</PhobosFramework_HallBearingsFailed>
+  <!-- The shared hydraulics (Framework 0.784.0): said of a vehicle or a building alike. -->
+  <PhobosFramework_MsgHydraulicsLow>The {MACHINE} is low on hydraulic fluid.</PhobosFramework_MsgHydraulicsLow>
+  <PhobosFramework_HoseWeeping>A hydraulic hose on the {MACHINE} is weeping oil. New hoses put it right before one bursts.</PhobosFramework_HoseWeeping>
+  <PhobosFramework_HoseBurst>A hydraulic hose on the {MACHINE} has burst, and its fluid is running out. It needs new hoses and fluid.</PhobosFramework_HoseBurst>
   <PhobosWalkIn_PeopleInside>Inside: {COUNT} people, with room for {HANDS} at work</PhobosWalkIn_PeopleInside>
   <!-- A machine that gives power: the generator hall (Framework 0.722.0). -->
   <PhobosFramework_GeneratorGives>Giving {WATTS} W of {RATED} W; {USED} of it in use; burning {FUEL} fuel a day</PhobosFramework_GeneratorGives>

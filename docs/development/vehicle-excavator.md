@@ -274,7 +274,7 @@ The smallest of the five to build, and it draws on the generator set's parts.
 
 | Slice | What | Done when |
 | --- | --- | --- |
-| **F0** | Step 1 of the machine model's finishing plan: hydraulics, tool wear, balance in the core | The Talus, Kelly and Datum run on them with nothing lost |
+| **F0** (**built** 18 Dec 2026, Framework 0.784.0: [as built](vehicle-working-machines.md#as-built-18-dec-2026)) | Step 1 of the machine model's finishing plan: hydraulics, tool wear, balance in the core | The Talus, Kelly and Datum run on them with nothing lost |
 | **F1** | The vehicle, the bucket, digging by order (job 2) | It finishes a dock basin cell and a grave |
 | **F2** | Quarrying and loading a Talus (job 1); the breaker and the auxiliary circuit | A marked hillside goes into trucks |
 | **F3** | Quick coupler, rack, remaining tools; demolition (job 3) | A ruin comes down into a truck |

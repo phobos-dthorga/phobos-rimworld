@@ -97,6 +97,12 @@ power; a cell of the basin has no dock floor; a wall is missing; there is no wat
 stay under the water. **A flood already under way stops** if any of these comes true, with a message, and goes on once it is put right.
 Draining needs only a sound gate and powered pumps. **If the gate is taken down or destroyed, the water runs out of the dock at once.**
 
+**The gate's hydraulics** work its sluices and rams, as a working vehicle's do. While the pumps work, the oil warms (it runs hot only in
+weather over about 37 °C), dirties its filter and ages its hoses. **Hot oil, a clogged filter or low oil slow the pumps**; too hot, blocked or
+nearly empty, they hold, with a message, until the oil cools or a builder sees to it. Builders do it by themselves when it is due: **change
+the filter** (a component), **replace the hoses** (steel and chemfuel; it refills the oil too) or **top up the oil** (chemfuel). The gate's
+Machine tab shows each reading. A hose that wears out bursts and loses oil, so a weeping hose is worth replacing early.
+
 Every figure here (the work, the costs, the power and the rates) is a first choice of ours, to be tuned.
 
 ## Leaving a boat on a far shore

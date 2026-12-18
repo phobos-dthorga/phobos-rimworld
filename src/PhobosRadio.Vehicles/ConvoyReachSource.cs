@@ -200,7 +200,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
                 if (!Phobos.Radio.Services.RadioFlare.Works(station.parent)) continue;
                 if (!RadioUpgrades.HasMorseKey(station.parent)) continue;
                 double metres = Find.WorldGrid.ApproxDistanceInTiles(convoy.Tile, map.Tile) * rules.metresPerWorldTile;
-                foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
+                foreach (RadioEndpoint end in RadioNet.For(map).EndpointsOf(station, RadioMod.Settings.metresPerCell))
                 {
                     double site = RelayNode.SiteOf(map.Tile);
                     foreach (RelayNode from in starts)
@@ -246,7 +246,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
             {
                 if (!Phobos.Radio.Services.RadioFlare.Works(station.parent) || !RadioDigital.Can(station.parent)) continue;
                 double metres = Find.WorldGrid.ApproxDistanceInTiles(convoy.Tile, map.Tile) * rules.metresPerWorldTile;
-                foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
+                foreach (RadioEndpoint end in RadioNet.For(map).EndpointsOf(station, RadioMod.Settings.metresPerCell))
                 {
                     double site = RelayNode.SiteOf(map.Tile);
                     if (LinkBudgetService.EvaluateWorld(start.End, start.Tile, start.SiteMetres, end, map.Tile, site, rules, out _, digital) is not { InTouch: true } link) continue;

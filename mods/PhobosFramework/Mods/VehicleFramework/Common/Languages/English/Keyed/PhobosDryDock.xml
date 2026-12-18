@@ -16,6 +16,7 @@
   <PhobosDryDock_Broken>The gate is badly damaged and would not hold the sea: repair it first.</PhobosDryDock_Broken>
   <PhobosDryDock_NoPumps>The gate has no pumps fitted yet.</PhobosDryDock_NoPumps>
   <PhobosDryDock_NoPower>The pumps have no power.</PhobosDryDock_NoPower>
+  <PhobosDryDock_HydraulicsResting>The gate's hydraulics cannot work: their fluid is low, their oil too hot or their filter blocked. They go on once the oil cools, or once a builder has seen to them.</PhobosDryDock_HydraulicsResting>
   <PhobosDryDock_FloorMissing>{COUNT} cells of the basin have no dock floor yet.</PhobosDryDock_FloorMissing>
   <PhobosDryDock_WallGaps>{COUNT} cells along the dock's sides and head have no wall to hold the water.</PhobosDryDock_WallGaps>
   <PhobosDryDock_NoSea>The gate does not open onto water.</PhobosDryDock_NoSea>

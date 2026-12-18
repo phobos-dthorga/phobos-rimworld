@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Text;
 using Phobos.Framework.Buildings;
 using Phobos.Framework.Environment;
+using Phobos.Framework.Machines;
 using Phobos.Framework.Upgrades;
 using Phobos.Framework.Vehicles.Rules;
 using RimWorld;
@@ -159,6 +160,7 @@ public sealed class CompPhobosDryDock : ThingComp
     // Not saved: the comps are found again after a load, and the look is a cache worked out again from the map.
     CompPhobosBuildingUpgrades? upgrades; // not saved: found again
     CompPowerTrader? power; // not saved: found again
+    CompPhobosMachine? machine; // not saved: found again; the gate's shared hydraulics (Framework 0.784.0)
     int lookedAt = -1; // not saved: a cache
     DockFacts facts; // not saved: a cache
     Thing? blocker; // not saved: a cache
@@ -172,6 +174,9 @@ public sealed class CompPhobosDryDock : ThingComp
     public DockPumping Pumping => pumping;
     public bool PumpsFitted => upgrades?.Grants(Pumps) == true;
     public float FloodRate => upgrades?.Figure(FloodFigure, Shape.floodCellsPerHour) ?? Shape.floodCellsPerHour;
+    /// <summary>Below this power to work the gate's hydraulics hold the pumps: the vehicles' floor, one figure for every hydraulic machine.</summary>
+    static float HydraulicWorkFloor => PhobosVehicleRulesDef.Current<PhobosVehicleRulesDef>().hydraulicWorkFloor;
+
     public float DrainRate => upgrades?.Figure(DrainFigure, Shape.drainCellsPerHour) ?? Shape.drainCellsPerHour;
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -179,6 +184,7 @@ public sealed class CompPhobosDryDock : ThingComp
         base.PostSpawnSetup(respawningAfterLoad);
         upgrades = parent.GetComp<CompPhobosBuildingUpgrades>();
         power = parent.GetComp<CompPowerTrader>();
+        machine = parent.GetComp<CompPhobosMachine>();
         MapRegistry<CompPhobosDryDock>.Add(parent.Map, this);
         SetDraw();
     }
@@ -339,9 +345,24 @@ public sealed class CompPhobosDryDock : ThingComp
             }
             return;
         }
+        // Framework 0.784.0: the gate's sluices and rams run on the shared hydraulics, so the pumps work at the gate's power to work (its fluid, its
+        // oil's heat, its filter), and hold, saying why, while it cannot work at all. The gate's work heats the oil, dirties it and ages its hoses.
+        float powerToWork = MachineWorkPower.Of(machine);
+        if (powerToWork < HydraulicWorkFloor)
+        {
+            if (held != DockRefusal.HydraulicsResting)
+            {
+                held = DockRefusal.HydraulicsResting;
+                Messages.Message("PhobosDryDock_Held".Translate(parent.LabelShort.Named("DOCK"), Reason(DockRefusal.HydraulicsResting).Named("REASON")), parent,
+                    MessageTypeDefOf.CautionInput);
+                NoteRefused(DockRefusal.HydraulicsResting);
+            }
+            return;
+        }
+        machine?.Worked(GenTicks.TickRareInterval);
         held = DockRefusal.None;
         bool flooding = pumping == DockPumping.Flooding;
-        int cells = DryDockRule.Step(flooding ? FloodRate : DrainRate, GenTicks.TickRareInterval, ref carry);
+        int cells = DryDockRule.Step((flooding ? FloodRate : DrainRate) * powerToWork, GenTicks.TickRareInterval, ref carry);
         if (cells <= 0) return;
         Move(cells, flooding);
         Forget();
@@ -448,6 +469,7 @@ public sealed class CompPhobosDryDock : ThingComp
             DockRefusal.PersonBelow => "PhobosDryDock_PersonBelow".Translate((blocker?.LabelShort ?? "?").Named("NAME")).Resolve(),
             DockRefusal.SinkingThing => "PhobosDryDock_Sinks".Translate((blocker?.LabelShort ?? "?").Named("THING")).Resolve(),
             // Flooding is done only when every cell is water, draining only when none is: so any water left means "already flooded".
+            DockRefusal.HydraulicsResting => "PhobosDryDock_HydraulicsResting".Translate().Resolve(),
             DockRefusal.AlreadyDone => f.FloodedCells > 0 ? "PhobosDryDock_AlreadyFlooded".Translate().Resolve() : "PhobosDryDock_AlreadyDry".Translate().Resolve(),
             _ => "",
         };

@@ -69,6 +69,10 @@ public sealed class RadioNet : MapComponent
     private readonly Dictionary<Thing, int> inTouchByStation = new();
     /// <summary>What each station's line about its antennas names: the one its best link here uses, or all of them when it has several.</summary>
     private readonly Dictionary<Thing, (string Label, int Count)> antennasByStation = new();
+    /// <summary>Each station's ends as this round worked them out, and the scale they were worked out at (Radio 0.521.0): read by
+    /// <see cref="EndpointsOf"/>, so a reader outside the round never walks a station's feedlines again.</summary>
+    private readonly Dictionary<CompRadio, List<RadioEndpoint>> endsByStation = new();
+    private float endsMetresPerCell = float.NaN;
     private readonly List<CompRadio> stations = new();
     /// <summary>Every radio that goes with a pawn: worn hand-helds, and radios built into vehicles (Radio 0.10.0), with that pawn.</summary>
     private readonly List<(CompRadio radio, Pawn holder)> mobileRadios = new();
@@ -342,6 +346,18 @@ public sealed class RadioNet : MapComponent
     {
         EnsureFresh();
         return inTouchByStation.TryGetValue(station, out var count) ? count : 0;
+    }
+
+    /// <summary>
+    /// A station's ends (its built-in aerial and every antenna on its coax) as the last round worked them out (Radio 0.521.0), or worked out
+    /// now for a station the round did not count or at another scale. A reader that walks every station from outside the round, such as a
+    /// vehicle's Comms reading, uses this in place of <see cref="StationEndpoints"/>, which follows each feedline again. Read only: the round
+    /// owns the list, and the next round replaces it.
+    /// </summary>
+    public IReadOnlyList<RadioEndpoint> EndpointsOf(CompRadio station, float metresPerCell)
+    {
+        EnsureFresh();
+        return metresPerCell == endsMetresPerCell && endsByStation.TryGetValue(station, out var ends) ? ends : StationEndpoints(station, metresPerCell);
     }
 
     /// <summary>The powered base stations the last pass counted (Radio 0.14.0, for the cover map). Read only; the net owns the list.</summary>
@@ -656,6 +672,7 @@ public sealed class RadioNet : MapComponent
         bestByPawn.Clear();
         inTouchByStation.Clear();
         antennasByStation.Clear();
+        endsByStation.Clear();
         stations.Clear();
         mobileRadios.Clear();
         carriers.Clear();
@@ -720,6 +737,7 @@ public sealed class RadioNet : MapComponent
         }
 
         var metresPerCell = RadioMod.Settings.metresPerCell;
+        endsMetresPerCell = metresPerCell;
         // F1: no longer the map's whole change count and noise, which changed with any wall, frame, roof or machine anywhere: those are weighed
         // link by link (StillGood). What is left is what every link reads alike.
         mapPrint = System.HashCode.Combine(Coverage.GearChanges, noise.JamSignature, metresPerCell, rules);
@@ -741,6 +759,7 @@ public sealed class RadioNet : MapComponent
         foreach (var station in stations)
         {
             var stationEnds = StationEndpoints(station, metresPerCell);
+            endsByStation[station] = stationEnds;
             endPrints.Clear();
             for (int end = 0; end < stationEnds.Count; end++) endPrints.Add(stationEnds[end].Fingerprint());
             foreach (var (handheldEnd, wearer, print) in mobileEnds)

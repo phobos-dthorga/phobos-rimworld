@@ -594,4 +594,8 @@ public interface IVehicleEngineDemand
     /// <summary>Whether the engine model may burn this work's fuel when fuel follows engine load (Framework 0.131.0). False for work that
     /// keeps a fuel rate of its own whatever the setting (the generator set, by the owner's decision of 18 Nov 2026).</summary>
     bool FuelFromModel => true;
+
+    /// <summary>Whether the work runs on the vehicle's hydraulics (Framework 0.784.0): its demand heats their oil, dirties it and ages their
+    /// hoses. True for a mast, a boom or a tipping body; false for work that only turns a shaft (the generator set).</summary>
+    bool WorksHydraulics => true;
 }

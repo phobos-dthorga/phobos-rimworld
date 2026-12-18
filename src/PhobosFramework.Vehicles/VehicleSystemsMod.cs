@@ -708,6 +708,8 @@ public class VehicleSystemsMod : SettingsBookMod
         LongEventHandler.ExecuteWhenFinished(LogLoaded);
         // Framework 0.321.0: the effects emitter reads a vehicle's heading as our flight does.
         VehicleFx.UseVehicleHeadings();
+        // Framework 0.784.0: a building's fault signs follow the same "Vehicle effects" setting where Vehicle Framework is installed.
+        MachineFx.Level = static () => Settings.vehicleEffects;
         Phobos.Framework.Work.PhobosGameEvents.GameLoaded += VehicleSelfTest.AfterLoad;
     }
 

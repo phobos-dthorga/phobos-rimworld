@@ -64,7 +64,13 @@ OUR_NAMESPACE = 'Phobos.VehicleSystems.'
 SCHEMA_SOURCE = 'src/PhobosFramework.Vehicles/Schema'
 EXTRA_CLASS_SOURCES = ('src/PhobosFramework.Vehicles/Defs/PowertrainDefs.cs',  # the flight profile's phase readers
                        'src/PhobosFramework/Machines/MachineSchema.cs',  # the shared inputs, conditions and effects (Framework 0.625.0)
-                       'src/PhobosFramework/Machines/MachineNotices.cs')  # the message and letter effects, moved there (Framework 0.631.0)
+                       'src/PhobosFramework/Machines/MachineNotices.cs',  # the message and letter effects, moved there (Framework 0.631.0)
+                       'src/PhobosFramework/Machines/MachineSignals.cs',  # the sound, sound loop and fleck effects (Framework 0.784.0)
+                       'src/PhobosFramework/Machines/MachineDrive.cs')  # the drive and work inputs (Framework 0.784.0)
+# Framework 0.784.0: a body both kinds of machine inherit (hydraulics) is an abstract building system Def. The game finds an XML parent by its
+# Name alone, whatever kind of Def it is (Verse.XmlInheritance.GetBestParentFor), but the kit's resolve_defs looks among Defs of the child's
+# own kind, so gather() also offers each abstract building system as a vehicle system parent. Until the kit reads parents by name.
+BUILDING_SYSTEM_TAG = 'Phobos.Framework.Machines.PhobosBuildingSystemDef'
 CLASS_LINE = re.compile(r'^public (?:abstract )?class (\w+)', re.M)
 KEY_FIELDS = {'message', 'reason', 'label', 'text', 'hotAirMessage', 'hotAirText'}  # fields of effects that hold translation keys
 PARAMETER_FIELDS = ('factorParameter', 'divideByParameter', 'openAboveParameter', 'openBelowParameter', 'scaleByParameter',
@@ -87,8 +93,17 @@ def gather(root):
         if tree.tag != 'Defs':
             continue
         nodes += [(node, relative) for node in tree if node.tag in SCHEMA_TAGS]
+        nodes += [(as_vehicle_system(node), relative) for node in tree
+                  if node.tag == BUILDING_SYSTEM_TAG and node.attrib.get('Abstract') == 'True' and 'Name' in node.attrib]
     resolved = resolve_defs(nodes, {id(node): 'ours' for node, _ in nodes}, SCHEMA_TAGS)[0]
     return resolved, keys
+
+
+def as_vehicle_system(node):
+    """An abstract building system Def, as a vehicle system parent (see BUILDING_SYSTEM_TAG)."""
+    copy = ET.Element(SYSTEM_TAG, dict(node.attrib))
+    copy.extend(list(node))
+    return copy
 
 
 def our_classes(root):

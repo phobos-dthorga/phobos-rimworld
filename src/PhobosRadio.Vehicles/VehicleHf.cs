@@ -327,7 +327,7 @@ public static class VehicleHf
             foreach (CompRadio station in RadioNet.For(map).Stations)
             {
                 if (!RadioFlare.Works(station.parent) || suits != null && !suits(station)) continue;
-                foreach (RadioEndpoint end in RadioNet.StationEndpoints(station, RadioMod.Settings.metresPerCell))
+                foreach (RadioEndpoint end in RadioNet.For(map).EndpointsOf(station, RadioMod.Settings.metresPerCell))
                 {
                     if (LinkBudgetService.EvaluateWorld(start.End, start.Tile, start.SiteMetres, end, map.Tile, site, rules, out _, mode) is not { } link || !(faint ? link.InTouch : link.Workable)) continue;
                     if (best is { } held && link.MarginDb <= held.Item2.MarginDb) continue;

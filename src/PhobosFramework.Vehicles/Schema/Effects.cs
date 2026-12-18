@@ -180,47 +180,8 @@ public class Effect_ForceUndraft : VehicleSystemEffect
     }
 }
 
-/// <summary>
-/// Puffs from the vehicle while the stage lasts, or once when it starts or the event fires (<c>burst</c>), so its state shows on the map
-/// (Framework 0.321.0, the owner's cards of 26 Nov 2026: vehicles' visual effects). <c>tint</c> colours it by what burns (blue oil, black
-/// fuel, white water); <c>at</c> places it on the vehicle; <c>drift</c> lets the map's wind carry it. The Framework core's emitter draws it
-/// evenly between updates, on screen only, and the player's Vehicle effects setting can switch it off.
-/// </summary>
-public class Effect_Fleck : VehicleSystemEffect
-{
-    public FleckDef? fleck;
-    public float perHour = 20f;
-    public float scale = 1f;
-    public FxTint tint = FxTint.Plain;
-    public FxSpot at = FxSpot.Body;
-    /// <summary>How many at once when the stage starts or the event fires; 0 for none.</summary>
-    public int burst;
-    /// <summary>Carried off by the wind (smoke, steam); false for sparks and drips, thrown from their place.</summary>
-    public bool drift = true;
-    public override bool Consequential => false;
-
-    FxEmission EmissionFor(VehiclePawn vehicle, float rate) => VehicleFx.Emission(vehicle, fleck!, tint, at, rate, scale, drift);
-
-    public override void OnEnter(SystemContext context)
-    {
-        if (fleck == null || burst <= 0) return;
-        VehicleFx.BurstSign(context.Vehicle, EmissionFor(context.Vehicle, 0f), burst);
-        Note(context.Vehicle);
-    }
-
-    public override void Apply(SystemContext context, float hours)
-    {
-        if (fleck == null || perHour <= 0f) return;
-        VehicleFx.HoldSign(context.Vehicle, this, EmissionFor(context.Vehicle, perHour));
-        Note(context.Vehicle);
-    }
-
-    void Note(VehiclePawn vehicle)
-    {
-        // Seen in play (Framework 0.321.0, row 578): a fault's sign, by its colour.
-        if (Seen.Wants("vehicles.fx-sign", vehicle, tint.ToString())) Seen.Note("vehicles.fx-sign", vehicle, fleck?.defName + " at " + at, tint.ToString());
-    }
-}
+// Effect_Fleck moved into the core with Framework 0.784.0 (src/PhobosFramework/Machines/MachineSignals.cs), keeping its name, so a building
+// shows its faults as a vehicle does; the vehicle comp answers its questions as IMachineSignals.
 
 // Effect_Message and Effect_Letter moved into the core with Framework 0.631.0 (src/PhobosFramework/Machines/MachineNotices.cs), keeping their
 // names, so a building says what a vehicle does; the vehicle comp answers their questions as IMachineNotices.

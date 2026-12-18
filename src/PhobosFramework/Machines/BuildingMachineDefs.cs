@@ -27,6 +27,8 @@ public class PhobosBuildingSystemDef : PhobosMachineSystemDef
         {
             if (QuantityIndex(service.quantity) < 0) yield return "service " + service.label + " names no quantity of this system (" + service.quantity + ")";
             if (service.work <= 0f) yield return "service " + service.label + " takes no work";
+            foreach (MachineRestore also in service.alsoRestores)
+                if (QuantityIndex(also.quantity) < 0) yield return "service " + service.label + " also restores " + also.quantity + ", which this system does not have";
         }
     }
 }
@@ -40,8 +42,13 @@ public class MachineServiceSpec
     public string quantity = "";
     /// <summary>The reading past which the service is wanted (for a reading that falls as it wears, below it: <see cref="QuantitySpec.wears"/>).</summary>
     public float above = 0.5f;
+    /// <summary>Wanted while the reading is below this instead (Framework 0.784.0), for a reading that falls without wearing, such as a
+    /// fluid's level that only a leak lowers. NaN: <see cref="above"/> decides.</summary>
+    public float below = float.NaN;
     /// <summary>What the reading is once the service is done.</summary>
     public float value;
+    /// <summary>Other readings of the same system the service puts right as well (Framework 0.784.0): new hoses come filled with fluid.</summary>
+    public List<MachineRestore> alsoRestores = new();
     /// <summary>What the work is called on the machine's line: "sharpen the blades".</summary>
     [MustTranslate] public string label = "";
     public float work = 600f;
@@ -53,6 +60,13 @@ public class MachineServiceSpec
     /// (<see cref="Phobos.Framework.Insides.CompProperties_PhobosWalkIn"/>) it is done at the hatch like any other.
     /// </summary>
     public bool inside;
+}
+
+/// <summary>One more reading a service sets, and the value it sets it to (Framework 0.784.0).</summary>
+public class MachineRestore
+{
+    public string quantity = "";
+    public float value;
 }
 
 /// <summary>Whether any building carries machines, or a machine that runs hot (Framework 0.631.0): for the settings window, which shows a

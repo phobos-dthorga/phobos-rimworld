@@ -196,8 +196,8 @@ research or design with nothing built; **living** means kept current by every ch
 - [Contracts](vehicle-contracts.md) (26 Nov 2026): settlements hire the player's trucks through the quest window; EM45 with EM9. Built.
 - [Work on the road](vehicle-road-work.md) (26 Nov 2026): surveys, bores, RO kit, test holes, tipping, ambushes, wrecked trailers. Built.
 - [The road paver](vehicle-road-paver.md) (17 Dec 2026): an asphalt paver for Rails and Roads' road crews on the world map. Design only.
-- [The Fossor excavator](vehicle-excavator.md) (18 Dec 2026): quarrying, digging, demolition and earthworks; sketches of five machines beside it. Design only.
-- [Working machines' shared systems](vehicle-working-machines.md) (18 Dec 2026): hydraulics, tool wear, balance, tracks. Design only.
+- [The Fossor excavator](vehicle-excavator.md) (18 Dec 2026): quarrying, digging, demolition and earthworks; five machines beside it. F0 built (0.784.0).
+- [Working machines' shared systems](vehicle-working-machines.md) (18 Dec 2026): hydraulics, tool wear, balance, tracks. All but tracks built (0.784.0).
 - [Weight on the move](vehicle-weight-and-movement.md) (18 Dec 2026): a study of Vehicle Physics, and load, grip and corners felt on the grid. Design only.
 - [Traps and vehicles](vehicle-traps.md) (21 Nov 2026): your vehicles pass over your traps when you did not send them; a setting. Built 0.213.0, untested.
 
@@ -224,7 +224,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Fractional distillation](fractional-distillation.md) (13 Dec 2026): crude oil's cuts for rocket fuel, gas, asphalt and hydrogen. FD1 to FD4 built.
 - [The tank farm](tank-farm.md) (16 Dec 2026): Chemistry's tanks, cold sphere and bulk silo. TF1 to TF8 built; plants join pipes at any edge.
 - [Building systems](building-systems.md) (3 Dec 2026): works with parts, heat and real reactions. Built (Framework 0.438.0), untested.
-- [One systems model for vehicles and buildings](machine-systems.md) (11 Dec 2026): MS1-MS15. Part built; audited 18 Dec 2026.
+- [One systems model for vehicles and buildings](machine-systems.md) (11 Dec 2026): MS1-MS15. Part built; audited 18 Dec 2026; step 1 built (Framework 0.784.0).
 - [One pipe model for vehicles and buildings](pipe-undersides.md) (18 Dec 2026): machines clear pipes; tankers join; no load error. Slices 1-4 built.
 - [Damage marks](damage-marks.md) (17 Dec 2026): one damage-mark model for buildings and vehicles. Batches 1 to 3 built; batch 4 (machine parts) waits.
 - [The weather station](weather-station.md) (3 Dec 2026): forecasts with honest odds, frost warnings, WX1 to WX17. Slice 1 built (0.1.0), untested.

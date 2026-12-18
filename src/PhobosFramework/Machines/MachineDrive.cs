@@ -1,0 +1,46 @@
+using Phobos.Framework.Machines;
+
+// Framework 0.784.0 (docs/development/vehicle-working-machines.md, "One body, two kinds of machine", and "A few generations ahead"): what turns a
+// machine's working gear, asked as one input of a system's Def rather than a branch in it, so the same hydraulics serve a vehicle (its engine) and a
+// building (its power); and the one question every job asks of a machine, how much of its power to work it has, which hydraulics answer today and
+// electric rams could answer later.
+namespace Phobos.VehicleSystems;
+
+/// <summary>What drives a machine's working gear, for a system that runs on it (Framework 0.784.0). A host without it reads as stopped.</summary>
+public interface IMachineDrive
+{
+    /// <summary>Whether its drive runs now: a vehicle's engine, or a building switched on with its power and not stopped.</summary>
+    bool DriveRunning { get; }
+
+    /// <summary>How hard its working gear worked over the last look, 0 to 1: a vehicle's set-up work (a mast, a boom, a tipping body), the share
+    /// of the time a building was worked at. Not its drive alone: an engine idling with nothing to lift works nothing.</summary>
+    float WorkShare { get; }
+}
+
+/// <summary>Whether the machine's drive runs: <c>running</c> if so, else <c>off</c> (1 and 0 by default). A vehicle's engine, a building's power.</summary>
+public class Input_Drive : MachineInput
+{
+    public float running = 1f;
+    public float off;
+    protected override float Raw(MachineContext context) => context.Host is IMachineDrive { DriveRunning: true } ? running : off;
+}
+
+/// <summary>How hard the machine's working gear worked over the last look, 0 to 1 (<see cref="IMachineDrive.WorkShare"/>).</summary>
+public class Input_Work : MachineInput
+{
+    protected override float Raw(MachineContext context) => context.Host is IMachineDrive drive ? drive.WorkShare : 0f;
+}
+
+/// <summary>
+/// How much of its power to work a machine has, 0 to 1 (Framework 0.784.0): the one question a job asks of the machine doing it, in place of
+/// reading its hydraulic supply. A system answers it by carrying a reading named <see cref="Quantity"/> (the hydraulics body does: its fluid,
+/// its oil's heat and its filter); a machine with none works at full power.
+/// </summary>
+public static class MachineWorkPower
+{
+    /// <summary>The reading a system gives its answer in.</summary>
+    public const string Quantity = "powerToWork";
+
+    /// <summary>The machine's power to work, or 1 for a machine whose systems do not say.</summary>
+    public static float Of(IMachineHost? host) => host != null && host.TryGetQuantity(Quantity, out float share) ? share : 1f;
+}

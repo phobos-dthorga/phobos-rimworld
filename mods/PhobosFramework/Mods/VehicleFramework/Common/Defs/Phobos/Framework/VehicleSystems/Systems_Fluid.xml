@@ -118,92 +118,20 @@
     </onPartHit>
   </Phobos.VehicleSystems.PhobosVehicleSystemDef>
 
-  <Phobos.VehicleSystems.PhobosVehicleSystemDef>
+  <!--
+    The vehicles' hydraulics (Framework 0.73.0; since 0.784.0 a child of the shared body PhobosMachineBody_Hydraulics, in the core's
+    Common/Defs/Phobos/Framework/Hydraulics.xml, which holds every reading, flow and stage; docs/development/vehicle-working-machines.md). What
+    is only a vehicle's stays here: the pump and lines as Vehicle Framework parts, what a hit on them leaks, and the mechanic's service. The
+    defName and every saved reading's name are as before.
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleSystemDef ParentName="PhobosMachineBody_Hydraulics">
     <defName>PhobosVehicleSystem_Hydraulics</defName>
     <label>hydraulics</label>
-    <description>An engine-driven pump and the fluid it moves. Hit lines leak; low fluid or a damaged pump means low pressure for whatever the vehicle lifts or drives with it.</description>
+    <description>An engine-driven pump and the fluid it moves. Hit lines leak; low fluid or a damaged pump means low pressure for whatever the vehicle lifts or drives with it. The oil heats while the gear works, its filter fills with dirt, and its hoses age.</description>
     <roles>
       <li>HydraulicPump</li>
       <li>HydraulicLines</li>
     </roles>
-    <quantities>
-      <li>
-        <name>hydraulicFluid</name>
-        <description>Oil for the rams and motors. Low fluid weakens everything it drives.</description>
-        <label>hydraulic fluid</label>
-        <unit>Fraction</unit>
-        <min>0</min>
-        <max>1</max>
-        <startsAt>Full</startsAt>
-        <stages>
-          <li>
-            <to>0.5</to>
-            <label>low</label>
-            <notable>true</notable>
-            <effects>
-              <li Class="Phobos.VehicleSystems.Effect_Message">
-                <message>PhobosVehicleSystems_MsgHydraulicsLow</message>
-                <type>CautionInput</type>
-              </li>
-            </effects>
-          </li>
-        </stages>
-      </li>
-      <li>
-        <name>hydraulicPressure</name>
-        <description>What the hydraulic pump is holding for the working gear.</description>
-        <label>hydraulic pressure</label>
-        <unit>Fraction</unit>
-        <derivedFrom>
-          <li Class="Phobos.VehicleSystems.Input_EngineRunning" />
-          <li Class="Phobos.VehicleSystems.Input_PartEfficiency">
-            <role>HydraulicPump</role>
-          </li>
-          <li Class="Phobos.VehicleSystems.Input_Quantity">
-            <quantity>hydraulicFluid</quantity>
-            <curve>
-              <points>
-                <li>(0, 0)</li>
-                <li>(0.4, 0.5)</li>
-                <li>(0.7, 1)</li>
-                <li>(1, 1)</li>
-              </points>
-            </curve>
-          </li>
-        </derivedFrom>
-      </li>
-      <li>
-        <!-- What the fluid can give the work (Framework 0.73.0, T1 of docs/development/vehicle-crosslinks.md): the same curve on the
-             fluid alone. The drill rig, the survey truck and the tipper read it to pace their hydraulic work, and stop below a fifth (the rules
-             Def). The pump's health is left out on purpose: a damaged pump already slows the work through the vehicle's own work stat, and
-             counting it here as well would count it twice. -->
-        <name>hydraulicSupply</name>
-        <description>Whether the hydraulics can do their work now: fluid, pump and lines together.</description>
-        <label>hydraulic supply</label>
-        <unit>Fraction</unit>
-        <hidden>true</hidden>
-        <derivedFrom>
-          <li Class="Phobos.VehicleSystems.Input_Quantity">
-            <quantity>hydraulicFluid</quantity>
-            <curve>
-              <points>
-                <li>(0, 0)</li>
-                <li>(0.4, 0.5)</li>
-                <li>(0.7, 1)</li>
-                <li>(1, 1)</li>
-              </points>
-            </curve>
-          </li>
-        </derivedFrom>
-        <stages>
-          <li>
-            <to>0.2</to>
-            <label>too low to work</label>
-            <notable>true</notable>
-          </li>
-        </stages>
-      </li>
-    </quantities>
     <onPartHit>
       <li>
         <role>HydraulicLines</role>
@@ -217,13 +145,34 @@
       </li>
     </onPartHit>
     <service>
-      <label>a hydraulic top-up</label>
+      <!-- Framework 0.784.0: one service for the whole circuit, as a mechanic does it: fluid topped up, a new filter, and new hoses when they are
+           worn. Due on low fluid as before, or a clogging filter, or a weeping hose. Its supplies are as before [A]: the filter and hoses are
+           counted in the chemfuel they are made from. -->
+      <label>a hydraulic service</label>
       <dueQuantity>hydraulicFluid</dueQuantity>
       <dueBelow>0.6</dueBelow>
+      <alsoDue>
+        <li>
+          <quantity>hydraulicDirt</quantity>
+          <above>0.7</above>
+        </li>
+        <li>
+          <quantity>hydraulicHoseWear</quantity>
+          <above>0.7</above>
+        </li>
+      </alsoDue>
       <restores>
         <li>
           <quantity>hydraulicFluid</quantity>
           <value>1</value>
+        </li>
+        <li>
+          <quantity>hydraulicDirt</quantity>
+          <value>0</value>
+        </li>
+        <li>
+          <quantity>hydraulicHoseWear</quantity>
+          <value>0</value>
         </li>
       </restores>
       <supplies>

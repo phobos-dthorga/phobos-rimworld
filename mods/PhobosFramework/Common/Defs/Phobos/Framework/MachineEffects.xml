@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The colours of a machine's signs by what burns (D'thorga Framework 0.321.0 for vehicles; in the core from 0.784.0, so a building's signs
+    take them with or without Vehicle Framework; docs/development/machine-systems.md, the finishing plan's step 1). Blue-grey for oil, black
+    for more fuel than air, white for water (secondary: engine makers' and mechanics' diagnostic guides as commonly cited; no figure checked).
+    Every colour is authored, a look to tune by eye. The first loaded instance wins; another mod may patch it in XML.
+  -->
+  <Phobos.VehicleSystems.PhobosMachineFxRulesDef>
+    <defName>PhobosMachineFxRules</defName>
+    <oilSmoke>(0.55, 0.64, 0.85, 0.75)</oilSmoke>
+    <richSmoke>(0.12, 0.12, 0.12, 0.8)</richSmoke>
+    <steam>(1, 1, 1, 0.55)</steam>
+    <brakeSmoke>(0.85, 0.85, 0.85, 0.6)</brakeSmoke>
+    <acrid>(0.6, 0.55, 0.45, 0.7)</acrid>
+    <fuel>(0.15, 0.12, 0.08, 0.7)</fuel>
+    <tyreSmoke>(0.9, 0.9, 0.9, 0.7)</tyreSmoke>
+    <debris>(0.35, 0.3, 0.25, 0.9)</debris>
+  </Phobos.VehicleSystems.PhobosMachineFxRulesDef>
+</Defs>

@@ -1,6 +1,7 @@
 using Phobos.Framework.Persistence;
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Machines;
 using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
@@ -520,16 +521,24 @@ public static class RoadWork
     }
 
     /// <summary>A step of drilling at the Mining hand's pace, by day only: wears the bit, teaches Mining, burns the rig's fuel. Returns the
-    /// hours drilled at the plain pace, or 0 when the crew rests.</summary>
+    /// hours drilled at the plain pace, or 0 when the crew rests. Framework 0.784.0: the bit is a wearing tool (ToolWearRule): its wear keeps
+    /// its figure and follows the wear settings, as every other machine's does, and a blunt bit drills slower (75 % below half its health, half
+    /// below a quarter [A]).</summary>
     static float Drill(Caravan caravan, VehiclePawn rig, float hours)
     {
         if (caravan.NightResting) return 0f;
         Pawn hand = Hand(caravan, SkillDefOf.Mining, notDriving: false)!;
         float pace = ContractRule.Pace(hand.skills.GetSkill(SkillDefOf.Mining).Level);
-        if (Bit(rig) is { } bit) bit.SetHealth(Mathf.Max(0f, bit.Health - BitWearPerDrillHour * hours * pace));
+        float sharpness = 1f;
+        if (Bit(rig) is { } bit)
+        {
+            sharpness = (float)ToolWearRule.WorkFactor(ToolWearRule.Share(bit.Health, bit.MaxHealth));
+            float loss = (float)ToolWearRule.Loss(BitWearPerDrillHour, hours, pace, 1, MachineWear.Factor);
+            if (loss > 0f) bit.SetHealth(Mathf.Max(0f, bit.Health - loss));
+        }
         hand.skills.Learn(SkillDefOf.Mining, LearnPerTick * Interval);
         rig.CompFueledTravel?.ConsumeFuel(BoreFuelPerHour * hours);
-        return hours * pace;
+        return hours * pace * sharpness;
     }
 
     /// <summary>Why the rig cannot drill at all here now, or null: the bit, a hand, its fuel.</summary>

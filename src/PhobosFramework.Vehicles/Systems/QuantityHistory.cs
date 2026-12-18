@@ -35,7 +35,17 @@ public sealed class QuantityHistory
     public HistoryRing? WearFor(SystemState state, int quantity) =>
         wearRings.TryGetValue(Key(state.Def, state.Def.quantities[quantity]), out HistoryRing? ring) ? ring : null;
 
-    static string Key(PhobosVehicleSystemDef def, QuantitySpec quantity) => def.defName + "_" + quantity.name;
+    /// <summary>Each Def and quantity's key, built once (Framework 0.784.0): until then it was joined afresh for every quantity at every look,
+    /// about a thirtieth of the vehicles' look in the owner's recording of 18 Dec 2026. Defs live as long as the game, so the table stays small.</summary>
+    static readonly Dictionary<(PhobosVehicleSystemDef, QuantitySpec), string> keys = new();
+
+    static string Key(PhobosVehicleSystemDef def, QuantitySpec quantity)
+    {
+        if (keys.TryGetValue((def, quantity), out string? key)) return key;
+        key = def.defName + "_" + quantity.name;
+        keys[(def, quantity)] = key;
+        return key;
+    }
 
     /// <summary>The ring of a quantity, or null before its first sample.</summary>
     public HistoryRing? For(SystemState state, int quantity) =>

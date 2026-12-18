@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.521.0] - 2026-12-18 - Draft
+
+For D'thorga Framework 0.784.0's cheaper look at a vehicle's systems (docs/development/machine-systems.md, "Where the look's time goes"). No setting is new
+or changed.
+
+### Changed
+
+- **A vehicle's radio link costs less to work out**: each station's aerials are read once a round of the radio net, not each time a vehicle looks.
+
+### For modders
+
+- RadioNet.EndpointsOf(station, metresPerCell): a station's ends from the net's last round, followed again only when the scale differs.
+
 ## [0.520.0] - 2026-12-18 - Draft
 
 Piece 6 of world industry's slice 2, "deals felt in towns' fortunes" (docs/development/world-industry-slice-2.md; IN18, IN22), on the owner's

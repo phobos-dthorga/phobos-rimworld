@@ -4,6 +4,22 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.166.0] - 2026-12-18 - Draft
+
+Needs D'thorga Framework 0.784.0: the shared machine model's step 1 (docs/development/vehicle-working-machines.md, "As built"). The gate's services, their
+work and costs are the agent's, for the owner to revise. No setting is new or changed.
+
+### Added
+
+- **The dry dock gate has hydraulics**: its oil warms while the pumps work, dirties its filter and ages its hoses. Hot oil, a clogged filter or low oil
+  slow the pumps; too hot, blocked or nearly empty, they hold with a message until the oil cools or a builder sees to it. Builders change the filter,
+  replace the hoses or top up the oil when it is due, and the gate's Machine tab shows each reading.
+
+### Changed
+
+- **The garbage truck's compactor works on the same hydraulics as our own vehicles**: it slows and stops with hot oil or a blocked filter too
+  (Vanilla Vehicles Expanded with Progression: Waste).
+
 ## [0.165.0] - 2026-12-18 - Draft
 
 Needs D'thorga Framework 0.777.0. On the owner's card pu-vehicles-our-pipes of 18 Dec 2026. No setting is new or changed.
