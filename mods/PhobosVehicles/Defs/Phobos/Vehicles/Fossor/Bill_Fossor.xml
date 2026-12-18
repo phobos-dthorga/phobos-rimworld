@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the Fossor is made of, by role (docs/development/parts-bills.md; D'thorga Vehicles 0.167.0). Two tracks (the running gear role covers
+       tyres or tracks), the pump and three rams (boom, arm and bucket) with their hoses. Counts authored. -->
+  <Phobos.VehicleSystems.PhobosVehicleBillDef>
+    <defName>PhobosBill_Fossor</defName>
+    <label>excavator parts</label>
+    <target>Phobos_Fossor_Blueprint</target>
+    <parts>
+      <Engine>1</Engine>
+      <Transmission>1</Transmission>
+      <FuelTank>1</FuelTank>
+      <Wheels>2</Wheels>
+      <Alternator>1</Alternator>
+      <Battery>1</Battery>
+      <Wiring>1</Wiring>
+      <Radiator>1</Radiator>
+      <Exhaust>1</Exhaust>
+      <HydraulicPump>1</HydraulicPump>
+      <Frame>1</Frame>
+      <Hose>2</Hose>
+      <Actuator>3</Actuator>
+    </parts>
+  </Phobos.VehicleSystems.PhobosVehicleBillDef>
+</Defs>

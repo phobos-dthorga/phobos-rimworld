@@ -1,0 +1,27 @@
+[
+ {
+  "name": "fossor-house",
+  "title": "The Fossor's turning house from above: cab, engine deck and counterweight, 3 by 3 cells",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1536,
+  "height": 1536,
+  "seeds": [
+   3
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the Fossor's house, the part that turns on the ring: cab at the front left, engine deck behind, a heavy counterweight at the back, and the arm's foot at the front middle",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Fossor_House",
+   "size": "3 by 3 cells, 384 by 384 px in game; requested at 1,536 by 1,536",
+   "why": "seen in the game world, so the paid route (assets/AGENTS.md); the owner's brief of 18 Dec 2026: paid pictures, no stand-in",
+   "note": "drawn with its front at the TOP of the canvas; the code turns it in one-degree steps on its centre, so the turning point is the canvas's centre. The arm is a separate piece fixed at the front middle. Third try, 18 Dec 2026, wording rewritten: the first drew tracks beside the body, the second came out on black with a glow"
+  },
+  "prompt": "ORTHOGRAPHIC TOP-DOWN PLAN VIEW. The camera is directly above, looking straight down. Only top surfaces show: no side faces, no tilt, no perspective, no cast shadow.\n\nBACKGROUND: plain flat PURE WHITE (red 255, green 255, blue 255) from edge to edge. No black, no dark backdrop, no vignette, no gradient, no glow, no halo and no rim light anywhere. The white must touch the object's black outline directly on every side.\n\nSUBJECT: one game sprite of a single flat-topped machine body, alone, centred on the square canvas and filling about 80 percent of it. Its outline from above is a broad rectangle, a little taller than wide, with square front corners and a wide smooth round curve for its whole back edge. Nothing else is in the picture: no tracks, no wheels, no ground, no base, no frame below it.\n\nWHAT IS ON IT, front at the top:\n1. Top left: a box with a flat grey roof holding a large dark blue-grey glass panel with two pale diagonal glints, ringed by a thin round silver rail.\n2. Top middle: a grey steel block with two thick upright grey brackets side by side and one round silver pin across them, the pin at the very top edge of the body.\n3. Top right: a flat yellow panel with a bevelled outer corner.\n4. The middle and lower half: three flat yellow panels side by side, each with rows of short dark slots, and a small black round pipe opening on the right panel.\n5. The back: one thick smooth yellow slab following the curved back edge.\n\nSTYLE: match image 1, our approved truck from the same game, in outline weight, shading and finish only, not in shape. A thick near-black outline round every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Yellow is a plain mid industrial yellow; steel grey; glass dark blue-grey. Not a photograph. No text, letters, numbers, logos or people."
+ }
+]

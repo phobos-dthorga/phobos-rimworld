@@ -828,6 +828,8 @@
     "2751": [{"key": "vehicles.dig-finished", "variant": "Grave"}],
     "2752": {"parts": {"a run starts": ["vehicles.dig-run.start"], "a run ends with its reason": ["vehicles.dig-run.end"]}},
     "2753": ["vehicles.tool-renewed"],
+    "2755": [{"key": "vehicles.tool-arm.drawn", "variant": "Tucked"}, {"key": "vehicles.tool-arm.drawn", "variant": "Working"}, {"key": "vehicles.tool-arm.drawn", "variant": "Stretched"}],
+    "2756": [{"key": "vehicles.house-look.drawn", "variant": "GradeControl"}],
     "2745": {"parts": {"slack tracks warn": [{"key": "vehicles.stage.trackSlack", "variant": "slack"}], "a mechanic takes up the slack": ["saved.vehicle-service.PhobosVehicleSystem_Tracks"]}},
     "2746": [{"key": "vehicles.stage.trackSlack", "variant": "too slack"}],
     "2747": {"parts": {"worn pins": [{"key": "vehicles.stage.trackWear", "variant": "worn"}]}},

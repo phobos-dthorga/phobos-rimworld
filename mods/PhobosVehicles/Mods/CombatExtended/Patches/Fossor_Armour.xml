@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The Fossor excavator's armour with Combat Extended (D'thorga Vehicles 0.167.0; docs/development/vehicle-armour.md). Every part is
+       Skin, as the tipper's (owner, 19 Nov 2026: no source states that a civilian machine stops a bullet): with Combat Extended, 2 mm of
+       steel and 4 MPa. scripts/check-vehicle-armour.py holds each part here to its class in the Def. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Phobos_Fossor"]/components/li/armor</xpath>
+    <value>
+      <armor>
+        <ArmorRating_Sharp>2</ArmorRating_Sharp>
+        <ArmorRating_Blunt>4</ArmorRating_Blunt>
+      </armor>
+    </value>
+  </Operation>
+</Patch>

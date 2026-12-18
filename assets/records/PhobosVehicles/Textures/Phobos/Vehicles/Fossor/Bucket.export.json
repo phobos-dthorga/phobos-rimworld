@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Bucket.png",
+  "source": "assets/phobos-vehicles/generated/fossor-bucket/fossor-bucket-1.png",
+  "source_sha256": "ae32325eb2f30a44fdf3fe4812c6fceabc8ca026d1bca9c0cfef6b0d7423eb06",
+  "target_sha256": "f5c4376e3734e750e807208ba733058fda640252fdafb87ac0cfd4846ace45a4",
+  "size": [
+    117,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-18T18:08:06",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

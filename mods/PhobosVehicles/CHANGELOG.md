@@ -4,6 +4,23 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.167.0] - 2026-12-18 - Draft
+
+Needs D'thorga Framework 0.792.0. Slice F1 of the Fossor excavator (docs/development/vehicle-excavator.md, "F1 as built"), on the owner's
+brief of 18 Dec 2026, written after the picks in one change (card fossor-defs-before-art). Its pictures are the owner's paid picks; every
+cost, work, speed, rate and wear figure is the agent's, for the owner to revise. It has no sounds of its own yet. No setting is new or changed.
+
+### Added
+
+- **The Fossor excavator**: a tracked digger with a house that turns all the way round. Press **Dig marked ground** and it digs every
+  grave, dock basin and other dug order on the map, nearest first, moving on when it has dug all in reach. Builders can dig beside it.
+  Research **tracked excavator** (after tipper hauler) and build it on the motor pool tab. It ships in its own yellow and cannot be
+  repainted, because its turning house and arm cannot take paint.
+- **The heavy digging bucket**, made at a machining table or bought from parts traders. Its teeth wear as it digs, faster in harder
+  ground; a builder fits new ones with a little steel.
+- **Grade control**, the Fossor's first upgrade: it digs true whatever the driver's skill.
+- **The dry dock's basin counts as dug ground**, so the Fossor digs it out.
+
 ## [0.166.0] - 2026-12-18 - Draft
 
 Needs D'thorga Framework 0.784.0: the shared machine model's step 1 (docs/development/vehicle-working-machines.md, "As built"). The gate's services, their

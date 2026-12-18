@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The dry dock's basin is dug (D'thorga Vehicles 0.167.0; docs/development/vehicle-excavator.md, "2. Dig ground"): a digging machine may work its
+    order, as a builder does. The dock reads only the terrain left behind, so nothing of the dock knows a machine dug it. A row of the Framework's
+    digging list, as any mod's dug terrain is.
+  -->
+  <Phobos.Framework.Machines.PhobosDiggingDef>
+    <defName>PhobosDigging_DryDock</defName>
+    <label>the dry dock's digging</label>
+    <dug>
+      <li>PhobosVehicles_DockBasin</li>
+    </dug>
+  </Phobos.Framework.Machines.PhobosDiggingDef>
+</Defs>

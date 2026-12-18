@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.792.0] - 2026-12-18 - Draft
+
+Slice F1 of the Fossor excavator, its last part (docs/development/vehicle-excavator.md, "F1 as built"): where a digging arm's pictures sit,
+and pictures on a turning house for its upgrades, for D'thorga Vehicles 0.167.0. Where each picture sits is the agent's, measured from the
+owner's paid picks. No setting is new or has a new default.
+
+### Added
+
+- **A digging machine's arm sits where its pictures say**: tucked, working or stretched, the arm is drawn from the house's pivot towards the
+  work, with the bucket at its end, in every facing.
+- **Upgrades show on a turning house**: a fitted upgrade can be drawn on the house, and turns with it.
+
+### For modders
+
+- CompProperties_PhobosToolArm gains armTuckedAt, armWorkingAt and armStretchedAt (where each arm picture's middle sits along the heading, in
+  cells from the pivot), toolBeyond (how far past the reach the tool is drawn) and houseLooks (a list of node, x, z and look: a picture on
+  the house while that upgrade node is unlocked, placed by x and z and turned with the house). New seen-in-play keys
+  vehicles.tool-arm.drawn and vehicles.house-look.drawn.
+
 ## [0.791.0] - 2026-12-18 - Draft
 
 TE19 of the territories record (docs/development/territories.md, "TE19 as built"), on the owner's go of 18 Dec 2026 and their card for

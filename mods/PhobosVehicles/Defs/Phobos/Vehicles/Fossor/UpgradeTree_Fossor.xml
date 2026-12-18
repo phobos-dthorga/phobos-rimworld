@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The Fossor's upgrades (docs/development/vehicle-excavator.md, "Upgrade tree"): slice F1 builds the first, grade control; the rest follow
+       with the slices that use them. Figures and costs authored. Node keys are saved in the game: never rename or remove one. -->
+  <Vehicles.UpgradeTreeDef>
+    <defName>Phobos_Fossor_UpgradeTree</defName>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosUpgradeCostsLikeTunes" />
+    </modExtensions>
+    <nodes>
+    <li>
+      <!-- Read by its dig run (gradeControlNode): the operator's pace is never below an ordinary hand's (DigRule.DriverPace). Drawn on the house. -->
+      <key>GradeControl</key>
+      <label>Grade control</label>
+      <displayLabel>true</displayLabel>
+      <description>A satellite aerial and a sensor on the house that show the operator exactly where the bucket is against the marked ground. Anyone at the levers digs at least as fast as a practised hand.</description>
+      <icon>Phobos/Vehicles/Fossor/Fossor_GradeControl</icon>
+      <work>2000</work>
+      <gridCoordinate>(2, 2)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <ingredients>
+        <Steel>30</Steel>
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </ingredients>
+    </li>
+    </nodes>
+  </Vehicles.UpgradeTreeDef>
+</Defs>

@@ -399,4 +399,22 @@
       </li>
     </modExtensions>
   </ResearchProjectDef>
+
+  <!-- The Fossor excavator (D'thorga Vehicles 0.167.0; docs/development/vehicle-excavator.md, F1): after the tipper, as the pair work together. Cost and place authored. -->
+  <ResearchProjectDef ParentName="PhobosResearchTruckBase">
+    <defName>PhobosResearch_Fossor</defName>
+    <label>tracked excavator</label>
+    <description>A digging machine on tracks, with a house that turns all the way round and an arm with a bucket on its end. It digs graves, dock basins and other marked ground many times faster than a team with shovels.</description>
+    <baseCost>2400</baseCost>
+    <researchViewX>2</researchViewX>
+    <researchViewY>3</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_Tipper</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
 </Defs>

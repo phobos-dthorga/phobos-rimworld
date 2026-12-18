@@ -1,0 +1,508 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The Fossor excavator (D'thorga Vehicles 0.167.0; docs/development/vehicle-excavator.md, slice F1): a 21-tonne digger on tracks whose house turns
+    all the way round, with an arm and a heavy bucket. Its first job is digging by order (job 2): graves, dock basins and any marked dug order.
+    Its pictures are the owner's picks of 18 Dec 2026, drawn as separate pieces: the tracks are the body, and the house, the arm in three poses
+    and the bucket are laid on and turned by D'thorga Framework's tool arm. Drawn in its own colours, with no paint (agent choice: the turning
+    pieces cannot take the body's paint mask, so one colour everywhere keeps them matching). Every figure is authored [A], the Caterpillar 320
+    standing for its class. Part keys are saved by position: append only, never reorder. Cells run x -1 to 1, z -1 to 2.
+  -->
+  <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
+    <defName>Phobos_Fossor</defName>
+    <label>Fossor excavator</label>
+    <description>Fossor F1: a heavy digger on tracks. Its house turns all the way round on the tracks, and its arm reaches five cells with a bucket of hard steel teeth. Lay out graves, dock basins or other dug ground and order it to dig: it drives until the work is in reach and digs it many times faster than a team with shovels, slower in packed ground and rock. Builders can dig beside it. The teeth wear as it digs, and builders fit new ones.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Fossor/Fossor</texPath>
+      <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(3, 4)</drawSize>
+    </graphicData>
+    <fillPercent>1</fillPercent>
+    <buildDef>Phobos_Fossor_Blueprint</buildDef>
+    <size>(3, 4)</size>
+    <vehicleCategory>Work</vehicleCategory>
+    <techLevel>Industrial</techLevel>
+    <vehicleType>Land</vehicleType>
+    <statBases>
+      <ArmorRating_Blunt>0.26</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.4</ArmorRating_Sharp>
+      <ArmorRating_Heat>1.0</ArmorRating_Heat>
+      <Flammability>0.4</Flammability>
+      <MarketValue>4200</MarketValue>
+    </statBases>
+    <vehicleStats>
+      <Mass>760</Mass>
+      <!-- A tracked digger walks at about 5.7 km/h: slower than a walking colonist. -->
+      <MoveSpeed>4</MoveSpeed>
+      <CargoCapacity>150</CargoCapacity>
+      <RepairRate>0.5</RepairRate>
+      <AccelerationRate>0.02</AccelerationRate>
+    </vehicleStats>
+    <race>
+      <baseBodySize>9</baseBodySize>
+    </race>
+    <properties>
+      <worldSpeedMultiplier>0.6</worldSpeedMultiplier>
+      <winterSpeedMultiplier>1.2</winterSpeedMultiplier>
+      <visibilityWeight>6</visibilityWeight>
+      <customRoadCosts AssignDefaults="0.5" />
+      <customTerrainCosts DisallowTerrainWithTag="Water" />
+      <roles>
+        <li>
+          <key>driver</key>
+          <label>operator</label>
+          <slots>1</slots>
+          <slotsToOperate>1</slotsToOperate>
+          <handlingTypes>
+            <li>Movement</li>
+          </handlingTypes>
+          <hitbox>
+            <cells>
+              <li>(0, 1)</li>
+            </cells>
+          </hitbox>
+        </li>
+      </roles>
+    </properties>
+    <components>
+      <!-- One outer part to a cell: the tracks down each side, the house over the middle; everything else inside. -->
+    <li>
+      <key>House</key>
+      <label>house</label>
+      <health>170</health>
+      <depth>External</depth>
+      <armor>
+        <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+        <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      </armor>
+      <hitbox>
+        <cells>
+          <li>(0, 2)</li>
+          <li>(0, 1)</li>
+          <li>(0, 0)</li>
+          <li>(0, -1)</li>
+        </cells>
+      </hitbox>
+      <categories>
+        <li>BodyIntegrity</li>
+      </categories>
+    </li>
+    <li>
+      <key>LeftTrack</key>
+      <label>left track</label>
+      <health>90</health>
+      <depth>External</depth>
+      <armor>
+        <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+        <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      </armor>
+      <tags>
+        <li>Wheel</li>
+      </tags>
+      <hitbox>
+        <cells>
+          <li>(-1, 2)</li>
+          <li>(-1, 1)</li>
+          <li>(-1, 0)</li>
+          <li>(-1, -1)</li>
+        </cells>
+      </hitbox>
+      <categories>
+        <li>MoveSpeed</li>
+      </categories>
+    </li>
+    <li>
+      <key>RightTrack</key>
+      <label>right track</label>
+      <health>90</health>
+      <depth>External</depth>
+      <armor>
+        <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+        <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      </armor>
+      <tags>
+        <li>Wheel</li>
+      </tags>
+      <hitbox>
+        <cells>
+          <li>(1, 2)</li>
+          <li>(1, 1)</li>
+          <li>(1, 0)</li>
+          <li>(1, -1)</li>
+        </cells>
+      </hitbox>
+      <categories>
+        <li>MoveSpeed</li>
+      </categories>
+    </li>
+    <li>
+      <key>Cab</key>
+      <label>cab</label>
+      <health>50</health>
+      <depth>Internal</depth>
+      <armor>
+        <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+        <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      </armor>
+      <hitbox>
+        <cells>
+          <li>(0, 1)</li>
+        </cells>
+      </hitbox>
+    </li>
+    <li>
+      <key>Engine</key>
+      <label>engine</label>
+      <health>70</health>
+      <depth>Internal</depth>
+      <armor>
+        <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+        <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      </armor>
+      <priorityStatEfficiency>true</priorityStatEfficiency>
+      <reactors>
+        <li Class="Vehicles.Reactor_Explosive">
+          <indicator>VF_Explosive</indicator>
+          <chance>0.25</chance>
+          <maxHealth>0.2</maxHealth>
+          <radius>3</radius>
+          <damageDef>Flame</damageDef>
+        </li>
+      </reactors>
+      <hitbox>
+        <cells>
+          <li>(0, -1)</li>
+        </cells>
+      </hitbox>
+      <categories>
+        <li>MoveSpeed</li>
+      </categories>
+    </li>
+    <li>
+      <key>Transmission</key>
+      <label>final drives</label>
+      <health>50</health>
+      <depth>Internal</depth>
+      <armor>
+        <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+        <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      </armor>
+      <hitbox>
+        <cells>
+          <li>(0, 0)</li>
+        </cells>
+      </hitbox>
+      <categories>
+        <li>MoveSpeed</li>
+      </categories>
+    </li>
+    <li>
+      <key>FuelTank</key>
+      <label>fuel tank</label>
+      <health>40</health>
+      <depth>Internal</depth>
+      <armor>
+        <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+        <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      </armor>
+      <reactors>
+        <li Class="Vehicles.Reactor_FuelLeak" />
+      </reactors>
+      <hitbox>
+        <cells>
+          <li>(0, -1)</li>
+        </cells>
+      </hitbox>
+    </li>
+    <li>
+      <key>HydraulicPump</key>
+      <label>hydraulic pump</label>
+      <health>40</health>
+      <depth>Internal</depth>
+      <armor>
+        <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+        <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      </armor>
+      <hitbox>
+        <cells>
+          <li>(0, 0)</li>
+        </cells>
+      </hitbox>
+    </li>
+    <li>
+      <key>SlewRing</key>
+      <label>slewing ring</label>
+      <health>60</health>
+      <depth>Internal</depth>
+      <armor>
+        <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+        <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      </armor>
+      <hitbox>
+        <cells>
+          <li>(0, 0)</li>
+        </cells>
+      </hitbox>
+    </li>
+    <li>
+      <key>Boom</key>
+      <label>boom and arm</label>
+      <health>90</health>
+      <depth>Internal</depth>
+      <armor>
+        <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+        <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      </armor>
+      <hitbox>
+        <cells>
+          <li>(0, 2)</li>
+        </cells>
+      </hitbox>
+    </li>
+    <li>
+      <key>BoomRams</key>
+      <label>boom, arm and bucket rams</label>
+      <health>45</health>
+      <depth>Internal</depth>
+      <armor>
+        <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+        <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      </armor>
+      <hitbox>
+        <cells>
+          <li>(0, 2)</li>
+        </cells>
+      </hitbox>
+    </li>
+    <li>
+      <key>Counterweight</key>
+      <label>counterweight</label>
+      <health>200</health>
+      <depth>Internal</depth>
+      <armor>
+        <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+        <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      </armor>
+      <hitbox>
+        <cells>
+          <li>(0, -1)</li>
+        </cells>
+      </hitbox>
+    </li>
+    <li>
+      <key>Wiring</key>
+      <label>wiring</label>
+      <health>25</health>
+      <depth>Internal</depth>
+      <armor>
+        <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+        <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      </armor>
+      <hitbox>
+        <cells>
+          <li>(0, 1)</li>
+        </cells>
+      </hitbox>
+    </li>
+    <li>
+      <key>Lights</key>
+      <label>lights</label>
+      <health>15</health>
+      <depth>Internal</depth>
+      <armor>
+        <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+        <ArmorRating_Blunt>0.08</ArmorRating_Blunt>
+      </armor>
+      <hitbox>
+        <cells>
+          <li>(0, 2)</li>
+        </cells>
+      </hitbox>
+    </li>
+    </components>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosArmourExtension">
+        <hitWidthCells>3</hitWidthCells>
+      </li>
+      <li Class="Phobos.VehicleSystems.PhobosVehicleFiguresExtension">
+        <emptyKilograms>21300</emptyKilograms>
+        <ratedKilowatts>117</ratedKilowatts>
+      </li>
+      <!-- While it digs, the pump growls under its rams (the tipper's pump sound, the same physical thing). A digging sound of its own is still to be
+           made (docs/development/vehicle-excavator.md, F1 as built). -->
+      <li Class="Phobos.VehicleSystems.PhobosVehicleSoundsExtension">
+        <sounds>
+          <li><key>Hydraulics</key><sound>PhobosVehicles_HydraulicPump</sound></li>
+        </sounds>
+        <hydraulicLoops>
+          <li>Dig</li>
+        </hydraulicLoops>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Vehicles.CompProperties_FueledTravel">
+        <fuelType>Chemfuel</fuelType>
+        <leakDef>Filth_Fuel</leakDef>
+        <fuelConsumptionRate>15</fuelConsumptionRate>
+        <fuelConsumptionWorldMultiplier>0.5</fuelConsumptionWorldMultiplier>
+        <fuelCapacity>150</fuelCapacity>
+      </li>
+      <li Class="Vehicles.CompProperties_UpgradeTree">
+        <def>Phobos_Fossor_UpgradeTree</def>
+      </li>
+      <!-- The house, arm and bucket (D'thorga Framework 0.787.0 and 0.792.0). Places are measured from the shipped pictures: the house's pin
+           1.14 cells ahead of the turning point; each arm's middle out along the heading so its foot sits on that pin; the bucket's hinge on the
+           arm's end pin. Reaches follow the arms as drawn. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosToolArm">
+        <takes>Heavy</takes>
+        <startingTool>PhobosTool_DiggingBucketHeavy</startingTool>
+        <pivotX>0</pivotX>
+        <pivotZ>0</pivotZ>
+        <tuckedReach>2.55</tuckedReach>
+        <workingReach>3.9</workingReach>
+        <stretchedReach>4.95</stretchedReach>
+        <armTuckedAt>1.845</armTuckedAt>
+        <armWorkingAt>2.529</armWorkingAt>
+        <armStretchedAt>3.052</armStretchedAt>
+        <toolBeyond>0.37</toolBeyond>
+        <house>
+        <graphicData>
+          <texPath>Phobos/Vehicles/Fossor/Fossor_House</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(2.75, 2.75)</drawSize>
+          <shaderType>Cutout</shaderType>
+          <layer>1</layer>
+        </graphicData>
+        </house>
+        <armTucked>
+        <graphicData>
+          <texPath>Phobos/Vehicles/Fossor/Arm_Tucked</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(0.4375, 1.5703)</drawSize>
+          <shaderType>Cutout</shaderType>
+          <layer>2</layer>
+        </graphicData>
+        </armTucked>
+        <armWorking>
+        <graphicData>
+          <texPath>Phobos/Vehicles/Fossor/Arm_Working</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(0.4219, 2.9375)</drawSize>
+          <shaderType>Cutout</shaderType>
+          <layer>2</layer>
+        </graphicData>
+        </armWorking>
+        <armStretched>
+        <graphicData>
+          <texPath>Phobos/Vehicles/Fossor/Arm_Stretched</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(0.4063, 3.9844)</drawSize>
+          <shaderType>Cutout</shaderType>
+          <layer>2</layer>
+        </graphicData>
+        </armStretched>
+        <toolLooks>
+          <li>
+            <purpose>Digging</purpose>
+            <look>
+              <graphicData>
+                <texPath>Phobos/Vehicles/Fossor/Bucket</texPath>
+                <graphicClass>Graphic_Single</graphicClass>
+                <drawSize>(0.82, 0.9)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>3</layer>
+              </graphicData>
+            </look>
+          </li>
+        </toolLooks>
+        <houseLooks>
+          <li>
+            <node>GradeControl</node>
+            <x>-0.55</x>
+            <z>0.15</z>
+            <look>
+              <graphicData>
+                <texPath>Phobos/Vehicles/Fossor/Fossor_GradeControl</texPath>
+                <graphicClass>Graphic_Single</graphicClass>
+                <drawSize>(0.6, 0.6)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>2</layer>
+              </graphicData>
+            </look>
+          </li>
+        </houseLooks>
+      </li>
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosDigRun">
+        <gradeControlNode>GradeControl</gradeControlNode>
+      </li>
+    </comps>
+  </Vehicles.VehicleDef>
+
+  <Vehicles.VehicleBuildDef ParentName="VehicleBaseBuildable">
+    <defName>Phobos_Fossor_Blueprint</defName>
+    <label>Fossor excavator</label>
+    <description>Fossor F1: a heavy digger on tracks, with a turning house and an arm that reaches five cells.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Fossor/Fossor</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3, 4)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>18000</WorkToBuild>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <researchPrerequisites>
+      <li>PhobosResearch_Fossor</li>
+    </researchPrerequisites>
+    <size>(3, 4)</size>
+    <!-- The shell only: its parts are in Bill_Fossor.xml, filled at start-up (docs/development/parts-bills.md). Steel stays first. -->
+    <costList>
+      <Steel>450</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <designationCategory>PhobosVehicles_MotorPool</designationCategory>
+    <thingToSpawn>Phobos_Fossor</thingToSpawn>
+  </Vehicles.VehicleBuildDef>
+
+  <!-- Tracked, with hydraulics for its rams: the land base's part roles (the tracks among them) are inherited and these added. -->
+  <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutLandHeavy">
+    <defName>PhobosVehicleLoadout_Fossor</defName>
+    <label>tracked excavator</label>
+    <kind>CombustionTracked</kind>
+    <priority>Vehicle</priority>
+    <selector>
+      <vehicleDefs>
+        <li>Phobos_Fossor</li>
+      </vehicleDefs>
+      <massMin>-1</massMin>
+    </selector>
+    <drivetrain>
+      <def>PhobosDrivetrain_TrackedDiesel</def>
+    </drivetrain>
+    <systems>
+      <li><def>PhobosVehicleSystem_Hydraulics</def></li>
+    </systems>
+    <partRoles>
+      <li>
+        <role>Actuator</role>
+        <find>
+          <li><keyContains>boomrams</keyContains></li>
+        </find>
+      </li>
+      <li>
+        <role>HydraulicPump</role>
+        <find>
+          <li><keyContains>hydraulicpump</keyContains></li>
+        </find>
+      </li>
+      <li>
+        <role>HydraulicLines</role>
+        <find>
+          <li><keyContains>boomrams</keyContains></li>
+        </find>
+      </li>
+    </partRoles>
+  </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
+</Defs>

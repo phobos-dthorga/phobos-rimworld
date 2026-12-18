@@ -343,6 +343,17 @@
       ],
       "note": "stocked by PhobosFarming's Traders_Soil.xml"
     },
+    "PhobosTool_DiggingBucketHeavy": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_BulkGoods",
+        "Caravan_Outlander_CombatSupplier",
+        "Orbital_BulkGoods",
+        "PhobosTrader_PartsTraderCaravan",
+        "PhobosTrader_PartsTraderShip"
+      ],
+      "note": "by its trade tag VehicleParts, as a spare for a worn bucket (agent's choice, 18 Dec 2026: teeth wear and a bucket is a part like any other); our merchants by the same tag (slice 5, card ts-merchants)"
+    },
     "PhobosUrea": {
       "sellers": [
         "Base_Outlander_Standard",

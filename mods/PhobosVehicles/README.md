@@ -3,7 +3,7 @@
 ![A drill rig truck with its mast up and a bulk tanker on a ridge at dusk, a colonist reading a sheet beside them](About/Preview.png)
 
 Vehicles that keep running only while they are looked after. It adds working vehicles of its own, the **Talus** tipper truck,
-**Ullage** bulk tanker, **Kelly** drill rig, **Datum** survey truck, **Busbar** generator set and **Fathom** seabed crawler, with
+**Ullage** bulk tanker, **Kelly** drill rig, **Fossor** excavator, **Datum** survey truck, **Busbar** generator set and **Fathom** seabed crawler, with
 the **Pintle** trailers, the **Billy** field kitchen, the **V-22 Osprey** tiltrotor and the **C-27J Spartan** transport, and gives
 the vehicles of other mods you already drive the systems that match what they really are, on top of the general systems D'thorga
 Framework gives every vehicle.
@@ -11,7 +11,7 @@ Framework gives every vehicle.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide**: [working
 vehicles](../../docs/player-guide/working-vehicles.md) and [submarines](../../docs/player-guide/submarines.md).
 
-Version 0.166.0, built 18 December 2026 for House D'thorga. **Seen working in game:** the survey truck and its boom (owner,
+Version 0.167.0, built 18 December 2026 for House D'thorga. **Seen working in game:** the survey truck and its boom (owner,
 9 November 2026), the Busbar's size and look (owner, 13 November 2026), the tanker's electric pump, its upgrade tree and its load
 counting as weight, the Talus gathering by itself, a truck with nobody aboard calling for a driver, the trucks' upgrade trees, and
 the fuel bowser and flatbed sitting on their drawbars.
@@ -70,6 +70,7 @@ vehicles](../../docs/player-guide/working-vehicles.md) is the front page, with a
 | [Datum survey truck](../../docs/player-guide/ore-trucks.md#datum-survey-truck) | 3 x 7 | Finds ore anywhere you can drive, ten times quicker than the game's scanner for a first find |
 | [Kelly drill rig](../../docs/player-guide/ore-trucks.md#kelly-drill-rig) | 3 x 10 | Drills a found deposit at ten to thirty times a deep drill |
 | [Talus tipper truck](../../docs/player-guide/ore-trucks.md#talus-tipper-truck) | 3 x 8 | Hauls 2,400 kg and tips it in one go; with its loading grab it gathers what you choose and delivers it to storage you mark |
+| [Fossor excavator](../../docs/player-guide/excavator.md) | 3 x 4 | Digs graves, dock basins and other marked ground, many times faster than shovels |
 | [Ullage bulk tanker](../../docs/player-guide/bulk-tanker.md) | 3 x 10 | Carries and pumps fluids and gases, and buys them in bulk at settlements |
 | [Busbar generator set](../../docs/player-guide/generator-set.md) | 3 x 8 | A 2,000 W power station you can drive away; a hybrid with its battery buffer |
 | [Fathom seabed crawler](../../docs/player-guide/submarines.md) | 4 x 9 | A small research submarine; set aside for now |

@@ -1,0 +1,40 @@
+{
+  "master": "assets/phobos-vehicles/generated/fossor-undercarriage/fossor-undercarriage-1.png",
+  "master_sha256": "6ff29fd97c3240bfdbbeb1234c4167c48507c21f5d0e8742aa924cd36c85ae24",
+  "files": {
+    "Fossor_north.png": "b9f53bb5a2f9c27905ebaa41cf857bdde665bbf717f51b809f675cd3b867a56e",
+    "Fossor_east.png": "a4905cb0e10579963eaf833b987827a2b79ce9c4bbacb4f74161e4fbe7919e5d",
+    "Fossor_south.png": "1fa9e5a6c4fefdbc140ee37e7fe816ad2bb48217983602c48418bcdc6d356b04",
+    "Fossor_northm.png": "0a3de71865f31137d7cc3d3261d2278616276421fc4f9c7d1ad27213ca4b768a",
+    "Fossor_eastm.png": "39a18eb3f8c39f178e55776ee64d6e421f36f08c6be456b44a056d79d19938e1",
+    "Fossor_southm.png": "0a3de71865f31137d7cc3d3261d2278616276421fc4f9c7d1ad27213ca4b768a",
+    "Fossor_icon.png": "8a538f2af140c553c48e6d98f359b6f841b8cba3207833f9f640279db21fa97b"
+  },
+  "date": "2026-12-18",
+  "tool": "scripts/art/export_vehicle.py",
+  "kind": "body",
+  "cells_long": 4.0,
+  "draw_size": [
+    3,
+    4
+  ],
+  "width_cells": 2.51,
+  "colours": {
+    "color": null,
+    "colorTwo": null
+  },
+  "min_saturation": 0.16,
+  "main_max_saturation": 1.0,
+  "trim": 0,
+  "line": null,
+  "main_hue": [
+    300.0,
+    301.0
+  ],
+  "accent_hue": [
+    302.0,
+    303.0
+  ],
+  "holes": [],
+  "ai_mask": "6ff29fd97c3240bfdbbeb1234c4167c48507c21f5d0e8742aa924cd36c85ae24"
+}

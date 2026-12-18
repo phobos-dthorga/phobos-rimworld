@@ -5,6 +5,14 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.521.1] - 2026-12-18 - Draft
+
+No setting is new or changed. With D'thorga Vehicles 0.167.0.
+
+### Fixed
+
+- **Joint research puts the tracked excavator with the other vehicle projects**, beside the tipper hauler.
+
 ## [0.521.0] - 2026-12-18 - Draft
 
 For D'thorga Framework 0.784.0's cheaper look at a vehicle's systems (docs/development/machine-systems.md, "Where the look's time goes"). No setting is new

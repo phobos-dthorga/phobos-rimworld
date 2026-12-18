@@ -1,7 +1,8 @@
 # The Fossor excavator, and the machines that work beside it (18 Dec 2026)
 
-**Status (18 Dec 2026):** slice F1 is being built ([F1 as built](#f1-as-built-18-dec-2026)): its Framework half is in (Framework 0.787.0),
-and the excavator itself waits for its paid pictures. F0 is built. The owner's choices are [below](#the-owners-choices).
+**Status (18 Dec 2026):** slice F1 is built ([F1 as built](#f1-as-built-18-dec-2026)): the Framework half (Framework 0.787.0), the arm's
+pictures and house upgrades drawn (Framework 0.792.0), and the Fossor itself, its bucket, research, parts and paid pictures (Vehicles 0.167.0).
+Its own sounds are not made yet. F0 is built. The owner's choices are [below](#the-owners-choices).
 
 **Where it came from** [O, 18 Dec 2026]: "something I've desired for a while; an excavator! And I think too with our asphalt layer we've been
 designing, this gives us the right motive to perhaps design some more unique systems/parts for our vehicles".
@@ -205,6 +206,14 @@ flowchart TB
 - **The falling-object guard** is the upgrade for mountain bases.
 - **Armour** comes from the existing vehicle armour kits, as on our service trucks.
 
+**As built (18 Dec 2026, Vehicles 0.167.0):** grade control only; the rest wait for later slices.
+
+<!-- upgrade-tree: Phobos_Fossor_UpgradeTree -->
+```mermaid
+flowchart TB
+  GradeControl["Grade control"]
+```
+
 ## Other factions' vehicles
 
 | Case | What happens |
@@ -310,9 +319,21 @@ None of the three is built, and no empty hook is added for them.
 | Digging by order (job 2) | `CompPhobosDigRun` | A self-driving errand on `CompPhobosVehicleRun`: drive to stand within reach, turn, dig every order in reach, move on. Asks "can it work, how fast" (tool, purpose, sharpness, `HydraulicRefusal`, `PowerToWorkEach`), never whether the engine is on. Builders can dig the same order beside it: both add to the same frame |
 | Ground read for wear | the Kelly's bit (`RoadWork.Drill`), the hydraulics' dirt (`Input_GroundDust`) | The owner's card wm-ground-wear: the bit is made for soft stone, so hard stone wears it twice as fast; the oil's dirt follows the dustiest ground a hydraulic job works |
 
-**Still to come in F1:** the Fossor's Defs (vehicle, bucket item, research, bill, loadout, upgrade tree), its paid pictures, and the in-game
-test rows. Its finish line stays as written: it finishes a dock basin cell and a grave. Two questions wait as cards in `config/decisions.json`:
-when the Defs are written (`fossor-defs-before-art`; the agent leans to after the picks) and the ground hardness figures (`fossor-ground-hardness`).
+**The Fossor itself, Vehicles 0.167.0 and Framework 0.792.0.** Written after the picks, in one change (the owner's card
+fossor-defs-before-art); the ground hardness figures stay as built, soil 1, packed 2, soft stone 5, hard stone 10 (card fossor-ground-hardness).
+
+| Piece | Where | What it is |
+| --- | --- | --- |
+| The vehicle | `mods/PhobosVehicles/Defs/Phobos/Vehicles/Fossor/Vehicle_Fossor.xml` | 3 by 4 cells, 21.3 t and 117 kW as a real machine of its class [S, the record's real machine], move speed 4, 150 litres of chemfuel. Parts: house, two tracks, cab, engine, final drives, fuel tank, hydraulic pump, slewing ring, boom, boom rams, counterweight, wiring, lights. Loadout: tracked diesel, hydraulics. Every game figure [A] |
+| The pictures | `Textures/Phobos/Vehicles/Fossor/` | Paid, the owner's picks of 18 Dec 2026 (house try 3, after the wording was rewritten: `paid-image-generation-rules.md`). Undercarriage as the body; house, three arm poses and the bucket as overlays that turn; grade control drawn on the house once fitted |
+| No paint | the body's `Cutout` shader | **Agent's choice:** the turning overlays cannot take a paint mask, so the whole machine ships in its own yellow, with no paint button, rather than a body that repaints under a house that does not |
+| Arm placement | `CompPhobosToolArm`: `armTuckedAt`, `armWorkingAt`, `armStretchedAt`, `toolBeyond`, `houseLooks` | Where each arm picture's middle sits along the heading, how far past the reach the tool is drawn, and pictures on the house per upgrade node, turned with it |
+| The bucket | `Fossor/DiggingBucket.xml` | Heavy, digging; soil 12, packed 6, soft stone 2, hard stone 1 (times a builder's work); wears 0.5 an hour on soil; blunt below half (x0.75) and a quarter (x0.5); new teeth: 10 steel, 600 work. Made at a machining table, 150 steel; sold by parts traders as a spare (agent's choice) [A] |
+| Research and bill | `Research.xml` (tracked excavator, 2,400, after tipper hauler); `Fossor/Bill_Fossor.xml` | Built from parts by role, as our other vehicles [A] |
+| Upgrade tree | `Fossor/UpgradeTree_Fossor.xml` | Grade control only, for now |
+
+**Not yet:** its own engine and digging sounds (it uses the shared hydraulic pump and the default vehicle sounds); the other upgrade nodes; jobs 1, 3
+and 4.
 
 ## Who chose what
 

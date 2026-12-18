@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Fossor_GradeControl.png",
+  "source": "assets/phobos-vehicles/generated/fossor-grade-control/fossor-grade-control-1.png",
+  "source_sha256": "adedccfb000d3d9bbf704ea5c9f3c20270f591f790a196fc663e0009bac62cfd",
+  "target_sha256": "f1270f13438b165ee7d8128b9e04fc98ee122a379e7652816d8bbc22253960e5",
+  "size": [
+    96,
+    96
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "adedccfb000d3d9bbf704ea5c9f3c20270f591f790a196fc663e0009bac62cfd",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-18T18:07:55",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

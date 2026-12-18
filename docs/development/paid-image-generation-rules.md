@@ -128,6 +128,33 @@ tanker's body and overlays, the survey truck's body, the inspection pit and a se
   shapes that must read at the zoomed-out size. Put the exclusions at the end, and add to them whatever the last attempt
   got wrong. Keep the whole prompt in the request file, never only in a chat.
 
+### A part drawn alone: the Fossor's house (18 Dec 2026)
+
+The owner asked for these notes (18 Dec 2026: "Make notes on why the new wording worked and why the previous did not"). Three tries of
+one picture, the excavator's turning house, which must be drawn alone because it turns on the tracks below it. The request is
+`assets/phobos-vehicles/requests/fossor-house-retry-paid.json`, and the tries are in `assets/phobos-vehicles/generated/fossor-house/`.
+
+| Try | What the prompt said | What came back | Why, as far as can be told |
+| --- | --- | --- | --- |
+| 1 | "the TOP HALF ONLY of a large tracked digging machine, the body that turns", with parts listed in one long sentence and the white background as a line at the very top | A good body, **with tracks drawn down both sides** | Naming the whole machine ("a tracked digging machine") asked for what such machines have. "Top half only" was not enough to hold it off: the model drew the machine and kept the tracks |
+| 2 | Try 1's wording, plus "NO TRACKS ... nothing beside or below the body", and **a second reference: the undercarriage picture itself**, with the role "match its scale and finish; draw none of it" | No tracks, but **on a black background with a yellow glow**, which cannot be cut out | Two changes at once, so not proven. The likelier cause is the new reference: a picture mostly of near-black tracks, given with a role that said both "match it" and "draw none of it". The model seems to have taken its darkness as the backdrop |
+| 3 | **Rewritten from the start**, with only the approved truck as a reference (it sits on white) | **Right first time**: the body alone, on plain white | See below |
+
+What try 3 did differently, each a rule for later requests:
+
+1. **The part is described as a thing of its own**, never as a half of something bigger: "one game sprite of a single flat-topped machine
+   body, alone", with its outline in plain shapes ("a broad rectangle ... a wide smooth round curve for its whole back edge"). This is the
+   same lesson as "word a local picture by its plain shapes" in `assets/AGENTS.md`, and it holds for paid pictures too.
+2. **What must be absent goes in the subject's own paragraph**, straight after the subject: "Nothing else is in the picture: no tracks,
+   no wheels, no ground, no base, no frame below it". An exclusion kept to the end of a long prompt was not kept to.
+3. **The background is its own block, second after the camera**, and names the faults it guards against: "No black, no dark backdrop, no
+   vignette, no gradient, no glow, no halo and no rim light anywhere. The white must touch the object's black outline directly on every
+   side."
+4. **The parts are a numbered list, front to back**, each placed ("Top left ... Top middle ... The back"), not one run-on sentence.
+5. **A reference is for style only, and on white.** Never give a neighbouring part as a reference "to match its scale": the scale is set
+   at export, by the cell sizes in `art_plan`, not by the generator.
+6. **One change per try, or say which one is unproven** (rule 7 of this record). Try 2 broke it, so its cause stays a likely one.
+
 ### What the provider does and does not honour
 
 - **What happened.** The built-in tool returned 1254 x 1254 for 2048 x 2048 requests, and 971 x 1619 for a 3:5 request;

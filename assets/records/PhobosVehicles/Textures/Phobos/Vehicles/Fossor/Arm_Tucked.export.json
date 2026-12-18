@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Arm_Tucked.png",
+  "source": "assets/phobos-vehicles/generated/fossor-arm/fossor-arm-1.png",
+  "source_sha256": "d3f297822ebd3956027f4ed564a06fa51b0a6332f0b01bd7469ac5b45efcb1bc",
+  "target_sha256": "9b79156aca17d741bb3fd4c0cc4ab475a8e9234374b16f5e2533f82fbf558417",
+  "size": [
+    56,
+    201
+  ],
+  "square": 1,
+  "date": "2026-12-18T18:08:04",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}
