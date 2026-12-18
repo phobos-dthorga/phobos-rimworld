@@ -1,10 +1,11 @@
 # Design progress: how far along each design record is (18 Dec 2026)
 
-**Status (18 Dec 2026):** a design only; nothing of it is built. **The owner answered all seven cards the same day, each as the
-agent leaned** ([the cards](#the-cards)): one JSON list per project in `config/designs/`, a Designs page plus a Home row, the active
-records first, and seen in play when every named row has passed. It now waits only on a go for its first slice, `dp-s1`. The two
-gaps found while it was written ([found while writing](#found-while-writing-this-record-18-dec-2026-c)) are answered too: a gate step
-in the kit, and a Decisions page that says why; each is a small fix of its own, outside these slices.
+**Status (18 Dec 2026):** its slices are a design only; none of them is built. **The owner answered all seven cards the same day,
+each as the agent leaned** ([the cards](#the-cards)): one JSON list per project in `config/designs/`, a Designs page plus a Home row,
+the active records first, and seen in play when every named row has passed. It now waits only on a go for its first slice, `dp-s1`.
+The three gaps found while it was written ([found while writing](#found-while-writing-this-record-18-dec-2026-c)) are **built**,
+each a small fix of its own outside these slices: the gate step and one name for a claimed file in phobos-modkit 1.281.0 (pinned
+here), and a Decisions page that says why in D'thorga Companion 0.196.1.
 
 **The answer first.** Every design record splits its work into **slices with stable IDs**, kept in **a list tools can read**. Each
 slice shows **four steps**: designed, answered, built and seen in play. It also shows **what it waits on**: open cards, art picks,
@@ -263,3 +264,14 @@ D'thorga Companion. Neither waits on `dp-s1`.
 claims, so card `claims-one-name` asked whether the kit should give a repository's file one name whichever way it is written.
 **The owner answered yes the same day, as the agent leaned** [O]: `claims take`, run inside a repository, turns a path into the
 repository's name and the path, so both spellings meet. A small kit fix of its own, like the two above.
+
+**All three are built (18 Dec 2026)** [C]:
+
+| Card | Built in | What it does now |
+| --- | --- | --- |
+| `gate-reads-decisions` | phobos-modkit 1.281.0 (13552ab); pinned here in 60559d895 | Every repository's gate adds a "decisions file" and a "picks file" step when it has the file, running the kit's own reader (`decisions check`, `picks check`) and failing with its reason; the commit guard runs them again on what is staged |
+| `claims-one-name` | phobos-modkit 1.281.0 (d984006) | `claims take` and `release`, run inside a repository or its submodule, record a path as "phobos-rimworld config/decisions.json"; a bare path claimed before still clashes with it |
+| `decisions-page-refusal` | phobos-modkit 1.281.0 (0c0770f), D'thorga Companion 0.196.1 (279c5ef) | `decisions list` and `brief` keep a refused file to its own repository; the Decisions page says why on that repository's line, with Ask a session, and shows every other repository's cards |
+
+Nobody has seen the page's refusal on screen yet: the kit tool was run on a copy of card `ls-collapse` beside this repository and
+D'thorga Companion, and the page's unit tests pass.
