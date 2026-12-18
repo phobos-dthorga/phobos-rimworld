@@ -2,199 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "wm-deter-where",
-      "question": "Strategic submarine, what the world makes of her: where does deterrence bite?",
-      "context": "Your card said she deters only while at sea and unfound. A war of ours begins when tension passes your line and the side that would start it has hope: a quarter more strength than the other along the front. Raids stay the storyteller's either way.",
-      "options": [
-        {
-          "id": "hope",
-          "label": "On hope: they need twice your strength",
-          "detail": "A faction she deters must have twice the colony's side's strength to declare on the colony or its client. Its tension and grievances are untouched: they still dislike you, they just dare not"
-        },
-        {
-          "id": "tension",
-          "label": "A part of war tension that lowers it",
-          "detail": "As the hub first drafted: a 'deterred' part takes tension down. It also slows the goodwill fall that tension past half brings, so a deterrent makes enemies a little friendlier"
-        },
-        {
-          "id": "both",
-          "label": "Both",
-          "detail": "Lower tension and a higher bar for hope. Strongest, and the hardest to read in the tension window"
-        }
-      ],
-      "lean": "hope",
-      "why": "Real deterrence stopped wars without ending grievances. On hope, the window shows plainly why a war did not begin, and the old enmity stays honest.",
-      "from": "docs/development/strategic-submarine-world.md",
-      "asked": "2026-12-18"
-    },
-    {
-      "id": "wm-empty-boat",
-      "question": "Strategic submarine, what the world makes of her: does she deter with no strike load aboard?",
-      "context": "Other factions cannot see into her tubes. They learn her loads only if she declares them in port, is held and questioned in their water, or a tube treaty tells them.",
-      "options": [
-        {
-          "id": "by-knowledge",
-          "label": "By what they know: assumed armed",
-          "detail": "A faction that knows of her assumes she is armed until it learns otherwise, so a bluff works until it is found out"
-        },
-        {
-          "id": "real-loads",
-          "label": "Only while a strike load is really aboard",
-          "detail": "Simpler, but uses a fact the other side could not know"
-        }
-      ],
-      "lean": "by-knowledge",
-      "why": "It follows the record's rule that no faction knows what it never saw, and it gives declaring her loads in port a real cost.",
-      "from": "docs/development/strategic-submarine-world.md",
-      "asked": "2026-12-18"
-    },
-    {
-      "id": "wm-deter-shown",
-      "question": "Strategic submarine, what the world makes of her: how is her deterrence shown to you?",
-      "context": "Deterrence ends while a hunter holds her. But a silent listener never tells her crew she was heard (built: what a crew is told), so a live line would tell you something your crew could not know.",
-      "options": [
-        {
-          "id": "steady",
-          "label": "A line that does not change when she is held",
-          "detail": "The tension window says 'Deterred while they cannot find her: they need twice your strength' whenever she is at sea and you know they know of her. The game itself uses the true state"
-        },
-        {
-          "id": "live",
-          "label": "A live line",
-          "detail": "Shows exactly when deterrence is lost, and so tells you she has been found"
-        },
-        {
-          "id": "hidden",
-          "label": "Not shown",
-          "detail": "You see only wars that did not begin"
-        }
-      ],
-      "lean": "steady",
-      "why": "It keeps the rule of never showing what her crew could not know, and still tells you what she is for.",
-      "from": "docs/development/strategic-submarine-world.md",
-      "asked": "2026-12-18"
-    },
-    {
-      "id": "wm-arms-tension",
-      "question": "Strategic submarine, what the world makes of her: does knowing of her raise tension with factions that are not your friends?",
-      "context": "Real neighbours called a rival's first missile boat 'a matter of concern'. With deterrence on hope, this is the stability-instability paradox in small: more unease, fewer wars begun.",
-      "options": [
-        {
-          "id": "yes",
-          "label": "Yes, a small part named arms, up to 0.1",
-          "detail": "A seventh part of war tension, beside border, hunger, losses, faith, goodwill and pact, for factions that know of her and are neither ally nor client. A tube treaty can lift it"
-        },
-        {
-          "id": "no",
-          "label": "No",
-          "detail": "She changes nothing in tension; only deterrence"
-        }
-      ],
-      "lean": "yes",
-      "why": "Building her should have a price in the world as well as a gain, and it gives a tube treaty something to offer.",
-      "from": "docs/development/strategic-submarine-world.md",
-      "asked": "2026-12-18"
-    },
-    {
-      "id": "wm-what-counts",
-      "question": "Strategic submarine, what the world makes of her: what does a treaty that counts tubes count?",
-      "context": "A new treaty kind on the Diplomacy page limits how many launchers the colony may hold. The real treaties counted launchers, which a satellite can see, not missiles in a store, and a whole class of boat counted by its most capable form.",
-      "options": [
-        {
-          "id": "every-bay",
-          "label": "Every bay that can take a strike load, loaded or not",
-          "detail": "Her tubes and every strike silo. Interceptor silos never count. A bay can be sealed so it no longer counts"
-        },
-        {
-          "id": "loaded",
-          "label": "Only loaded bays",
-          "detail": "Easier to meet, and impossible for the other side to check by satellite"
-        },
-        {
-          "id": "tubes-only",
-          "label": "Only her tubes",
-          "detail": "Land silos are outside the treaty"
-        }
-      ],
-      "lean": "every-bay",
-      "why": "It is what the real treaties counted and what the partner's satellites can actually check, so a breach is found by honest means.",
-      "from": "docs/development/strategic-submarine-world.md",
-      "asked": "2026-12-18"
-    },
-    {
-      "id": "wm-roofs",
-      "question": "Strategic submarine, what the world makes of her: under a tube treaty, is a roof over a counted silo or her berth concealment?",
-      "context": "SALT I barred deliberate concealment that impedes the other side's checking. Recon satellites cannot see under a roof (built), and roofing her dock is already your way of building her in secret.",
-      "options": [
-        {
-          "id": "after-signing",
-          "label": "A roof built after signing is",
-          "detail": "Roofs that stood before the treaty stand. A counted bay roofed over while it runs is a breach"
-        },
-        {
-          "id": "any-roof",
-          "label": "Any roof over a counted bay is",
-          "detail": "Signing means opening up your roofs"
-        },
-        {
-          "id": "never",
-          "label": "Roofs never are; only dazzling their satellite is",
-          "detail": "Secrecy under a roof stays free"
-        }
-      ],
-      "lean": "after-signing",
-      "why": "It matches the real practice that existing construction was left alone, and keeps a secret build open to players who never sign.",
-      "from": "docs/development/strategic-submarine-world.md",
-      "asked": "2026-12-18"
-    },
-    {
-      "id": "wm-dived-water",
-      "question": "Strategic submarine, what the world makes of her: is being dived in another faction's coastal water a breach?",
-      "context": "The law of the sea lets a submarine pass through another state's territorial sea only on the surface with her flag shown. On the surface she already pays the slower going without a passage treaty (built). Being forced up in distress is never a breach.",
-      "options": [
-        {
-          "id": "unless-allied",
-          "label": "Yes, unless allied",
-          "detail": "An alliance shares its waters, as allies' boats work in each other's waters by arrangement"
-        },
-        {
-          "id": "unless-passage",
-          "label": "Yes, unless a passage treaty",
-          "detail": "The hub's first draft: a passage treaty covers dived passage too"
-        },
-        {
-          "id": "always",
-          "label": "Always",
-          "detail": "No treaty lets her pass dived"
-        }
-      ],
-      "lean": "unless-allied",
-      "why": "Passage in reality never allowed dived transit, but allies did open their waters to each other's boats.",
-      "from": "docs/development/strategic-submarine-world.md",
-      "asked": "2026-12-18"
-    },
-    {
-      "id": "wm-laid-to",
-      "question": "Strategic submarine, what the world makes of her: whom is a strike laid to?",
-      "context": "Today every strike turns the struck faction hostile to the colony, whoever saw the launch (built with your card tb-fire-at-whom). Radars see that a launch happened and roughly where, not whose boat fired. Other factions have radar sites, and listeners hear a launch.",
-      "options": [
-        {
-          "id": "by-seen",
-          "label": "By what was seen, with suspicion, else nobody",
-          "detail": "A faction that saw the launch lays it to the colony. One that did not, but knows the colony holds such missiles, lays it to the colony by suspicion. One that knows of nobody's missiles lays it to nobody and does not turn hostile. Nothing is ever laid to a faction that did not fire"
-        },
-        {
-          "id": "always-colony",
-          "label": "Always the colony, as built",
-          "detail": "Every strike is known to be yours"
-        }
-      ],
-      "lean": "by-seen",
-      "why": "It follows from facts the game holds, as the honest-data rule asks, and makes a truly unseen strike from an unfound boat possible. It changes built behaviour, so it is yours to choose.",
-      "from": "docs/development/strategic-submarine-world.md",
-      "asked": "2026-12-18"
-    },
-    {
       "id": "dp-where",
       "question": "Where should each design project's slice list live?",
       "context": "Design progress (DP8, DP9): every slice has an ID and a state in a list tools read, changed under a claim in the same commit as its work.",
@@ -374,6 +181,84 @@
       "lean": "say-and-show-rest",
       "why": "A stall looks like the program hanging; the reason tells you, or a session, what to fix, and the other repositories' questions stay answerable.",
       "from": "docs/development/design-progress.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "wm-held",
+      "question": "Strategic submarine, what the world makes of her: what is it for her to be held in another faction's water?",
+      "context": "She can be held only if she cannot leave (surfaced with no charge, damaged, under ice) or you comply at the challenge. A hostile faction never holds her; its hunters see her out, and boarding is behind its own setting. U 137 was held about ten days near Karlskrona in 1981 and then left.",
+      "options": [
+        {
+          "id": "waits-returned",
+          "label": "She waits at their port and is returned",
+          "detail": "She waits at their nearest port with her people aboard; they learn her loads; she is returned after about 10 days at goodwill 0 (fewer when friendly, more when not), at a cost of 10 trust. An apology halves the trust lost, and silver shortens the wait. One new setting: Boats can be held in others' water (Moderate, on)"
+        },
+        {
+          "id": "prize",
+          "label": "Taken as a prize unless goodwill is high",
+          "detail": "Below a goodwill line they keep her. High risk, so its setting would start off"
+        },
+        {
+          "id": "never",
+          "label": "Never held, only seen out",
+          "detail": "Being caught costs trust only, and nothing holds her"
+        }
+      ],
+      "lean": "waits-returned",
+      "why": "It is what happened to U 137, it costs days and trust rather than the boat, and its risk is moderate.",
+      "from": "docs/development/strategic-submarine-world.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "wm-refuse-why",
+      "question": "Strategic submarine, what the world makes of her: what makes a town refuse nuclear-armed ships?",
+      "context": "A town that refuses turns away a boat whose declared loads include a nuclear warhead, and one that will neither confirm nor deny, as New Zealand refused USS Buchanan in 1985. The reason must come from facts the game holds. Nature primacy is the game's meme nearest to a movement against such arms; it is to be read in the game's Defs before building.",
+      "options": [
+        {
+          "id": "struck-fallout-faith",
+          "label": "Struck, under fallout, or a faith of nature primacy",
+          "detail": "Its faction was hit by anyone's nuclear warhead, one of its towns lay under a plume's fallout, or its faith holds nature primacy"
+        },
+        {
+          "id": "faith-only",
+          "label": "Its faith only",
+          "detail": "A town's stance comes from its faith, whatever has happened in the world"
+        },
+        {
+          "id": "struck-by-colony",
+          "label": "Only a faction the colony struck",
+          "detail": "Refusal answers the colony's own deeds only"
+        }
+      ],
+      "lean": "struck-fallout-faith",
+      "why": "Refusal then grows from what was done in the world as well as what a people believes, which is how it grew in reality.",
+      "from": "docs/development/strategic-submarine-world.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "wm-treaty-gives",
+      "question": "Strategic submarine, what the world makes of her: what does the colony gain from a treaty that counts tubes?",
+      "context": "The treaty binds the colony's launchers: it tells the partner where each one is, and a breach costs trust. You chose the arms part of tension (up to 0.1) for factions that know of her and are not friends.",
+      "options": [
+        {
+          "id": "arms-and-trust",
+          "label": "The arms part lifted, and trust when kept",
+          "detail": "While the treaty runs, the partner's arms part of tension with the colony is gone; kept to its end, it books +10 trust as any treaty does"
+        },
+        {
+          "id": "trust-only",
+          "label": "Trust only",
+          "detail": "The arms part stays; the gain is trust when it is kept"
+        },
+        {
+          "id": "goodwill-yearly",
+          "label": "Also goodwill each year it runs",
+          "detail": "The first option, plus a little goodwill with the partner each year"
+        }
+      ],
+      "lean": "arms-and-trust",
+      "why": "The treaty then answers the exact worry it is meant to end, and gives a reason to sign that a player can see in the tension window.",
+      "from": "docs/development/strategic-submarine-world.md",
       "asked": "2026-12-18"
     }
   ]
