@@ -1,0 +1,34 @@
+{
+  "file": "fossor-bucket-1.png",
+  "sha256": "ae32325eb2f30a44fdf3fe4812c6fceabc8ca026d1bca9c0cfef6b0d7423eb06",
+  "date": "2026-12-18T17:20:12",
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Show no vertical side faces, no tilt and no perspective.\n\nCreate an ORIGINAL game sprite: a heavy steel DIGGING BUCKET seen from straight above, its open mouth facing up at the camera. Image 1 is our approved truck from the same game: match its camera, outline weight, shading and finish only.\n\nSquare canvas, the bucket centred and filling about 70 percent of it. From above it is a wide U shape: a deep dark open scoop inside, worn grey steel, with yellow-painted sides. Along its RIGHT edge, its lip, FIVE short thick pointed steel TEETH stick out to the right in a row. At its LEFT edge, two round hinge bosses side by side.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background.",
+  "seed": 1,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-vehicles/requests/fossor-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "asked_by": "D'thorga Companion's art and sound plugin, with the owner's own key",
+  "cost_usd": null,
+  "cost_is_estimate": true,
+  "cost_note": "what it cost is in the Companion, under what plugins did and in the month's sum",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "references": [
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+      "sha256": "491967755b8ca04fd638ef6de946fa1c6b0bcef91129a9a43893f546303ae4c1",
+      "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+    }
+  ]
+}

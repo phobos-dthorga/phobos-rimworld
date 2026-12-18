@@ -1,0 +1,51 @@
+{
+  "file": "fossor-house-3.png",
+  "sha256": "551e32878752c9a2596b25012daf302cc979c2431a6f33fbc0db9bf14362ae85",
+  "date": "2026-12-18T18:00:06",
+  "prompt": "ORTHOGRAPHIC TOP-DOWN PLAN VIEW. The camera is directly above, looking straight down. Only top surfaces show: no side faces, no tilt, no perspective, no cast shadow.\n\nBACKGROUND: plain flat PURE WHITE (red 255, green 255, blue 255) from edge to edge. No black, no dark backdrop, no vignette, no gradient, no glow, no halo and no rim light anywhere. The white must touch the object's black outline directly on every side.\n\nSUBJECT: one game sprite of a single flat-topped machine body, alone, centred on the square canvas and filling about 80 percent of it. Its outline from above is a broad rectangle, a little taller than wide, with square front corners and a wide smooth round curve for its whole back edge. Nothing else is in the picture: no tracks, no wheels, no ground, no base, no frame below it.\n\nWHAT IS ON IT, front at the top:\n1. Top left: a box with a flat grey roof holding a large dark blue-grey glass panel with two pale diagonal glints, ringed by a thin round silver rail.\n2. Top middle: a grey steel block with two thick upright grey brackets side by side and one round silver pin across them, the pin at the very top edge of the body.\n3. Top right: a flat yellow panel with a bevelled outer corner.\n4. The middle and lower half: three flat yellow panels side by side, each with rows of short dark slots, and a small black round pipe opening on the right panel.\n5. The back: one thick smooth yellow slab following the curved back edge.\n\nSTYLE: match image 1, our approved truck from the same game, in outline weight, shading and finish only, not in shape. A thick near-black outline round every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Yellow is a plain mid industrial yellow; steel grey; glass dark blue-grey. Not a photograph. No text, letters, numbers, logos or people.",
+  "seed": 3,
+  "size": [
+    1536,
+    1536
+  ],
+  "request_file": "assets/phobos-vehicles/requests/fossor-house-retry-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 1016,
+    "input_tokens_details": {
+      "image_tokens": 576,
+      "text_tokens": 440
+    },
+    "output_tokens": 2073,
+    "output_tokens_details": {
+      "image_tokens": 2073,
+      "text_tokens": 0
+    },
+    "total_tokens": 3089
+  },
+  "cost_usd": 0.069,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1536x1536",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1536,
+    1536
+  ],
+  "seconds": 24.2,
+  "references": [
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+      "sha256": "491967755b8ca04fd638ef6de946fa1c6b0bcef91129a9a43893f546303ae4c1",
+      "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+    }
+  ]
+}
