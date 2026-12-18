@@ -198,6 +198,10 @@ public class PhobosVehicleSystemDef : PhobosMachineSystemDef
     /// <summary>The system is left off a design whose loadout binds this role to none of its parts (Framework 0.788.0: the tracks' wear and
     /// tension, which the running gear brings, run only where tracks are found). Null: it goes wherever it is named.</summary>
     public string? onlyWithRole;
+    /// <summary>The system that held this system's readings before they moved here (Framework 0.790.0: the track pins' wear, held by the tracks
+    /// until each system kept one service). A reading with no saved value of its own takes the one saved under that system's name with the same
+    /// reading name, once, at load; the next save writes it under this system. Null: no reading moved here.</summary>
+    public string? readingsFormerlyIn;
     public JumpStartSpec? jumpStart;
     /// <summary>The part roles the system reads; the schema check warns when a loadout binds none of them.</summary>
     public List<string> roles = new();

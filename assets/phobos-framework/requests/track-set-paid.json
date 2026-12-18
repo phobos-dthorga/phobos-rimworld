@@ -1,0 +1,28 @@
+[
+ {
+  "name": "item-track-set",
+  "title": "Track set: a tracked vehicle's pins and bushings, as an item in a stockpile",
+  "engine": "openai",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Vehicles/Parts/TyreSet.png",
+    "role": "our approved vehicle part icon from the same family (the tyre set, which this set sits beside on the depot's shelf): match its outline weight, shading, palette and finish only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "item": "PhobosVehicles_TrackSet (ServiceKits.xml), Framework 0.790.0, the owner's card wm-track-renewal of 18 Dec 2026, \"A track set of its own\" (docs/development/vehicle-working-machines.md, \"Tracks as built\")",
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/Vehicles/Parts/TrackSet.png",
+   "size": "drawn at the game's 64 px item size; requested at 16 times that",
+   "why": "an item lying in a stockpile is in the game world, so the paid route, two tries, the owner picking one (assets/AGENTS.md); until picked it borrows the tyre set's picture by path, and the Def's texPath moves to TrackSet once a try is picked"
+  },
+  "prompt": "GAME ITEM ICON. Camera above the object looking down at about sixty degrees, the way the game RimWorld draws loose items on the floor. One tidy bundle, centred, with its long axis level.\n\nCreate an ORIGINAL game item sprite for a set of spare track pins for a tracked vehicle. Image 1 is our approved vehicle part from the same family: match its outline weight, shading, palette and finish only. Do NOT copy its shape.\n\nDraw ONLY the bundle, alone on a plain pure white background, filling about 75 percent of the canvas. Square canvas.\n\nA shallow open wooden crate holding a neat row of long, thick, dark grey steel pins lying side by side, each with a rounded head at one end, and beside them a small heap of short pale steel tubes (bushings). One muted orange strap across the crate.\n\nStyle: a sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, pale panels, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. It must read clearly when shrunk to 64 pixels: three big shapes, few small ones.\n\nNo people, hands, animals, vehicles, tracks, wheels, text, letters, numbers, logos, dials, dust, floor, ground or cast shadow."
+ }
+]

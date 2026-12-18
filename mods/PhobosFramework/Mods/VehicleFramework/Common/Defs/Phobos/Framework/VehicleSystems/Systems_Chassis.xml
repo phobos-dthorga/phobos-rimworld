@@ -13,9 +13,11 @@
     <roles>
       <li>Wheels</li>
     </roles>
-    <!-- Framework 0.788.0: tracks' wear and tension, on every design whose loadout finds tracks (onlyWithRole Tracks). -->
+    <!-- Framework 0.788.0: tracks' wear and tension, on every design whose loadout finds tracks (onlyWithRole Tracks); since 0.790.0 in two
+         systems, the slack and its free service, and the pins with their track set (the owner's card wm-track-renewal). -->
     <comesWith>
       <li>PhobosVehicleSystem_Tracks</li>
+      <li>PhobosVehicleSystem_TrackPins</li>
     </comesWith>
     <parameters>
       <wearPerHour>0.0025</wearPerHour>
@@ -202,25 +204,11 @@
       <label>new tyres or track pads</label>
       <dueQuantity>treadWear</dueQuantity>
       <dueAbove>0.6</dueAbove>
-      <!-- Framework 0.788.0: a tracked vehicle's worn track pins are renewed with its pads (the tracks system's track wear); a vehicle
-           without the tracks system has no such reading, so this never calls it and the restores below pass it by. -->
-      <alsoDue>
-        <li>
-          <quantity>trackWear</quantity>
-          <above>0.6</above>
-        </li>
-      </alsoDue>
+      <!-- Framework 0.790.0 (card wm-track-renewal, "A track set of its own"): worn track pins are no longer this service's; the track pins
+           system renews them with a track set. -->
       <restores>
         <li>
           <quantity>treadWear</quantity>
-          <value>0</value>
-        </li>
-        <li>
-          <quantity>trackWear</quantity>
-          <value>0</value>
-        </li>
-        <li>
-          <quantity>trackSlack</quantity>
           <value>0</value>
         </li>
       </restores>
@@ -265,64 +253,23 @@
     surprise. Real basis: undercarriage wear follows travel more than hours worked, and track slack comes from pitch stretch as the pins wear
     [C]. Every figure is authored. War vehicles wear at a third (Input_WarVehicle); other factions' vehicles run no flows (the light tier),
     and a carried vehicle covers no ground of its own (Input_TrackTravel). Both readings count as wear, so "Parts of working machines wear"
-    and "How fast they wear" govern them. The track pins are renewed with the tyres and track pads (the running gear's service).
+    and "How fast they wear" govern them. Since 0.790.0 (the owner's card wm-track-renewal, "A track set of its own") the pins are a system of
+    their own below, so that each system keeps one service: this one takes up the slack, free; that one renews the pins with a track set.
   -->
   <Phobos.VehicleSystems.PhobosVehicleSystemDef>
     <defName>PhobosVehicleSystem_Tracks</defName>
     <label>tracks</label>
     <!-- Brought by the running gear (its comesWith), whatever list a loadout writes, and left off any design with no track found. -->
     <onlyWithRole>Tracks</onlyWithRole>
-    <description>The tracks' pins and bushings wear as the vehicle drives, fastest over rough ground and in tight turns, and a worn track stretches and hangs slack. A mechanic takes up the slack; left too slack, a track rides off its wheels and is soon thrown.</description>
+    <description>The tracks stretch and hang slack as the vehicle drives, fastest over rough ground, in tight turns and on worn pins. A mechanic takes up the slack with nothing used up; left too slack, a track rides off its wheels and is soon thrown.</description>
     <roles>
       <li>Tracks</li>
     </roles>
     <parameters>
-      <!-- Authored: about 500 hours at its own pace on a road from new pins to worn through (about 1,500 for a war vehicle). -->
-      <trackWearPerHour>0.002</trackWearPerHour>
       <!-- Authored: a new track wants taking up after about 100 hours on a road (300 for a war vehicle); a worn one far sooner. -->
       <trackSlackPerHour>0.01</trackSlackPerHour>
     </parameters>
     <quantities>
-      <li>
-        <name>trackWear</name>
-        <wears>Rises</wears>
-        <description>How worn the tracks' pins and bushings are. They wear as the vehicle moves, faster on rough ground and in tight turns. A worn track is slower, and stretches slack sooner.</description>
-        <wearTrend>true</wearTrend>
-        <label>track wear</label>
-        <unit>Fraction</unit>
-        <min>0</min>
-        <max>1</max>
-        <startsAt>Empty</startsAt>
-        <stages>
-          <li>
-            <from>0.6</from>
-            <to>0.9</to>
-            <label>worn</label>
-            <notable>true</notable>
-            <effects>
-              <li Class="Phobos.VehicleSystems.Effect_StatFactor">
-                <stat>MoveSpeed</stat>
-                <factor>0.95</factor>
-              </li>
-              <li Class="Phobos.VehicleSystems.Effect_Message">
-                <message>PhobosVehicleSystems_MsgTracksWorn</message>
-                <type>CautionInput</type>
-              </li>
-            </effects>
-          </li>
-          <li>
-            <from>0.9</from>
-            <label>worn through</label>
-            <notable>true</notable>
-            <effects>
-              <li Class="Phobos.VehicleSystems.Effect_StatFactor">
-                <stat>MoveSpeed</stat>
-                <factor>0.85</factor>
-              </li>
-            </effects>
-          </li>
-        </stages>
-      </li>
       <li>
         <name>trackSlack</name>
         <wears>Rises</wears>
@@ -373,6 +320,127 @@
     </quantities>
     <flows>
       <li>
+        <name>stretch</name>
+        <quantity>trackSlack</quantity>
+        <kind>Into</kind>
+        <factorParameter>trackSlackPerHour</factorParameter>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_TrackTravel" />
+          <li Class="Phobos.VehicleSystems.Input_WarVehicle" />
+          <li Class="Phobos.VehicleSystems.Input_GroundPathCost">
+            <setting>roughGroundWear</setting>
+            <curve>
+              <points>
+                <li>(0, 1)</li>
+                <li>(2, 1.2)</li>
+                <li>(14, 2.5)</li>
+                <li>(30, 3)</li>
+              </points>
+            </curve>
+          </li>
+          <li Class="Phobos.VehicleSystems.Input_SteeringWork">
+            <curve>
+              <points>
+                <li>(0, 1)</li>
+                <li>(1, 2)</li>
+              </points>
+            </curve>
+          </li>
+          <li Class="Phobos.VehicleSystems.Input_Quantity">
+            <!-- Slack grows with wear: new pins stretch slowly, worn ones fast (authored, x0.5 new to x3 worn through). The track pins
+                 system's reading since 0.790.0; without it, as new pins. -->
+            <quantity>trackWear</quantity>
+            <fallback Class="Phobos.VehicleSystems.Input_Constant"><value>0</value></fallback>
+            <curve>
+              <points>
+                <li>(0, 0.5)</li>
+                <li>(0.6, 1.5)</li>
+                <li>(1, 3)</li>
+              </points>
+            </curve>
+          </li>
+        </inputs>
+      </li>
+    </flows>
+    <service>
+      <label>take up the track slack</label>
+      <dueQuantity>trackSlack</dueQuantity>
+      <dueAbove>0.5</dueAbove>
+      <restores>
+        <li>
+          <quantity>trackSlack</quantity>
+          <value>0</value>
+        </li>
+      </restores>
+      <!-- Authored: an hour or so with a grease gun at the track adjusters; nothing used up. -->
+      <work>600</work>
+    </service>
+  </Phobos.VehicleSystems.PhobosVehicleSystemDef>
+
+  <!--
+    Track pins (Framework 0.790.0; the owner's card wm-track-renewal of 18 Dec 2026, "A track set of its own"; docs/development/vehicle-working-
+    machines.md, "Tracks as built"). The tracks' wear, moved out of the tracks system so that each system has one service: the slack is taken up
+    there with nothing used up, and the pins and bushings are renewed here with a track set from the parts bench. Its reading keeps the tracks'
+    name and figures, and a save from 0.788.0 or 0.789.0 keeps what it had worn (readingsFormerlyIn). Brought by the running gear and left off any
+    design with no track, as the tracks are.
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleSystemDef>
+    <defName>PhobosVehicleSystem_TrackPins</defName>
+    <label>track pins</label>
+    <onlyWithRole>Tracks</onlyWithRole>
+    <readingsFormerlyIn>PhobosVehicleSystem_Tracks</readingsFormerlyIn>
+    <description>The pins and bushings that join a track's links wear as the vehicle drives, fastest over rough ground and in tight turns. Worn pins slow it and let the track stretch slack sooner. A mechanic renews them with a track set loaded aboard.</description>
+    <roles>
+      <li>Tracks</li>
+    </roles>
+    <parameters>
+      <!-- Authored: about 500 hours at its own pace on a road from new pins to worn through (about 1,500 for a war vehicle). -->
+      <trackWearPerHour>0.002</trackWearPerHour>
+    </parameters>
+    <quantities>
+      <li>
+        <name>trackWear</name>
+        <wears>Rises</wears>
+        <description>How worn the tracks' pins and bushings are. They wear as the vehicle moves, faster on rough ground and in tight turns. A worn track is slower, and stretches slack sooner.</description>
+        <wearTrend>true</wearTrend>
+        <label>track wear</label>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.6</from>
+            <to>0.9</to>
+            <label>worn</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_StatFactor">
+                <stat>MoveSpeed</stat>
+                <factor>0.95</factor>
+              </li>
+              <li Class="Phobos.VehicleSystems.Effect_Message">
+                <message>PhobosVehicleSystems_MsgTracksWorn</message>
+                <type>CautionInput</type>
+              </li>
+            </effects>
+          </li>
+          <li>
+            <from>0.9</from>
+            <label>worn through</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.VehicleSystems.Effect_StatFactor">
+                <stat>MoveSpeed</stat>
+                <factor>0.85</factor>
+              </li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <li>
         <name>pin wear</name>
         <quantity>trackWear</quantity>
         <kind>Into</kind>
@@ -405,59 +473,32 @@
           </li>
         </inputs>
       </li>
-      <li>
-        <name>stretch</name>
-        <quantity>trackSlack</quantity>
-        <kind>Into</kind>
-        <factorParameter>trackSlackPerHour</factorParameter>
-        <inputs>
-          <li Class="Phobos.VehicleSystems.Input_TrackTravel" />
-          <li Class="Phobos.VehicleSystems.Input_WarVehicle" />
-          <li Class="Phobos.VehicleSystems.Input_GroundPathCost">
-            <setting>roughGroundWear</setting>
-            <curve>
-              <points>
-                <li>(0, 1)</li>
-                <li>(2, 1.2)</li>
-                <li>(14, 2.5)</li>
-                <li>(30, 3)</li>
-              </points>
-            </curve>
-          </li>
-          <li Class="Phobos.VehicleSystems.Input_SteeringWork">
-            <curve>
-              <points>
-                <li>(0, 1)</li>
-                <li>(1, 2)</li>
-              </points>
-            </curve>
-          </li>
-          <li Class="Phobos.VehicleSystems.Input_Quantity">
-            <!-- Slack grows with wear: new pins stretch slowly, worn ones fast (authored, x0.5 new to x3 worn through). -->
-            <quantity>trackWear</quantity>
-            <curve>
-              <points>
-                <li>(0, 0.5)</li>
-                <li>(0.6, 1.5)</li>
-                <li>(1, 3)</li>
-              </points>
-            </curve>
-          </li>
-        </inputs>
-      </li>
     </flows>
     <service>
-      <label>take up the track slack</label>
-      <dueQuantity>trackSlack</dueQuantity>
-      <dueAbove>0.5</dueAbove>
+      <label>new track pins</label>
+      <dueQuantity>trackWear</dueQuantity>
+      <dueAbove>0.6</dueAbove>
+      <!-- New pins and bushings go in with the track tensioned afresh, so the slack is taken up too. -->
       <restores>
+        <li>
+          <quantity>trackWear</quantity>
+          <value>0</value>
+        </li>
         <li>
           <quantity>trackSlack</quantity>
           <value>0</value>
         </li>
       </restores>
-      <!-- Authored: an hour or so with a grease gun at the track adjusters; nothing used up. -->
-      <work>600</work>
+      <supplies>
+        <PhobosVehicles_TrackSet>1</PhobosVehicles_TrackSet>
+      </supplies>
+      <!-- What the set is made of, for a colony that still accepts raw materials (GameComponent_PhobosServiceKits). -->
+      <rawSupplies>
+        <Steel>25</Steel>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </rawSupplies>
+      <!-- Authored: longer than the tyres' 2000, as every link of both tracks is broken and pinned again. -->
+      <work>3000</work>
     </service>
   </Phobos.VehicleSystems.PhobosVehicleSystemDef>
 

@@ -103,7 +103,7 @@ Everything here is made at the vehicle parts bench.
 | **Hydraulic actuator** | Replaces a destroyed hydraulic ram, or an aircraft's servos |
 | **Electric motor** | Replaces a destroyed traction motor, or a generator truck's generator |
 | **Drivetrain kit**, **electrical kit** | Build a vehicle's running gear and electrics |
-| **Tyre set**, **brake pad set**, **clutch kit** | Services: new tyres; new pads for one axle; a new clutch |
+| **Tyre set**, **track set**, **brake pad set**, **clutch kit** | Services: new tyres; new track pins; new pads for one axle; a new clutch |
 | **Engine service kit**, **drive belt** | Services: the engine's oil, filter and belt |
 | **Hot-section kit** | A turbine's hot-section overhaul, at a dyno bay |
 | **Jump-start kit**, **booster pack** | Starting a flat vehicle (see [jump-starting](vehicle-systems.md#jump-starting)) |

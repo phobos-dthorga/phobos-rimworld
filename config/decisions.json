@@ -33,32 +33,6 @@
       "asked": "2026-12-18"
     },
     {
-      "id": "wm-track-renewal",
-      "question": "What should renew worn track pins?",
-      "context": "As built, the running gear's \"new tyres or track pads\" service also falls due at worn pins and renews the pins and the slack along with the pads, from the same tyre set (or its raw steel, components and chemfuel). Taking up the slack is its own service, an hour's work that uses nothing up.",
-      "options": [
-        {
-          "id": "tyre-set",
-          "label": "The tyre set, with the pads, as built",
-          "detail": "One service for the running gear and no new item; the tyre set stands in for pads, pins and bushings"
-        },
-        {
-          "id": "track-set",
-          "label": "A track set of its own",
-          "detail": "A new part made at the parts bench from steel and components, for the pins and links alone"
-        },
-        {
-          "id": "raw",
-          "label": "Steel and components, with no part",
-          "detail": "The pins' service takes raw materials loaded aboard, as services did before kits"
-        }
-      ],
-      "lean": "tyre-set",
-      "why": "No new item while every tracked vehicle is another author's; a track set can follow when the Fossor's own parts are drawn",
-      "from": "docs/development/vehicle-working-machines.md",
-      "asked": "2026-12-18"
-    },
-    {
       "id": "wm-track-captured",
       "question": "How should a captured tracked vehicle's tracks start?",
       "context": "Other factions' vehicles run no wear (the light tier), so a captured tank's tracks read as new. The working machines' record says a captured machine should start at figures a used machine would have; nothing does that yet for any reading.",

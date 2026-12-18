@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.790.0] - 2026-12-18 - Draft
+
+The owner's answers to the tracks' cards (docs/development/vehicle-working-machines.md, "Tracks as built"). This entry's first part is the card
+wm-track-renewal, "A track set of its own": the track set's cost, mass, value and the pins' work are the agent's, for the owner to revise.
+
+### Added
+
+- **Worn track pins are renewed with a track set**: a tracked vehicle's Systems tab now shows **track pins** beside **tracks**, and worn pins call
+  for **new track pins**, a service that fits a **track set** made at the vehicle parts bench from steel and components and tensions the tracks
+  afresh. Traders who sell vehicle parts stock it. Taking up the slack still uses nothing up.
+
+### Changed
+
+- **New tyres or track pads renews the tread alone**: worn track pins no longer make it due, and it no longer renews the pins or the slack.
+
+### For modders
+
+- PhobosVehicleSystem_TrackPins (Systems_Chassis.xml) holds trackWear and its flow, moved out of PhobosVehicleSystem_Tracks so each system keeps
+  one service; the running gear brings both (comesWith). The tracks' stretch reads trackWear across systems, as new pins without it. A new
+  PhobosVehicleSystemDef field, **readingsFormerlyIn**, names the system a reading was saved under before it moved, read once at load.
+- New item PhobosVehicles_TrackSet (ServiceKits.xml, tag DThorga_VehicleParts); it borrows the tyre set's picture until its own is picked.
+
+### Save compatibility
+
+- Safe to add mid-game. A tracked vehicle's pin wear from 0.788.0 or 0.789.0 carries over into the track pins system at the first load; a tyres
+  service due only because of worn pins stops being due, and the pins' own service is due instead.
+
 ## [0.789.0] - 2026-12-18 - Draft
 
 The setup wizard catches up with the Framework's settings (the owner, 18 Dec 2026: it "doesn't seem to be kept updated nor relevant over

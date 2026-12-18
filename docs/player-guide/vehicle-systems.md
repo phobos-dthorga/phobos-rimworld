@@ -156,7 +156,7 @@ The short version: **service when it is due, keep a kit in the cargo, and park s
 | Oil low, hot or losing pressure | Oil burns as the engine runs, faster when worn; a damaged oil pump | A **service** tops it up |
 | **Chip light** on an engine or a rotor gearbox | Metal from wear inside it has reached its oil: low oil pressure, overheating, over-torque, or running past its service or with a worn hot section. **It harms nothing itself**; it warns before a breakdown | A **service** changes the oil and clears it, but it comes back until the cause is put right |
 | Slower, then failing tyres | Tread wears, up to three times as fast off the roads | A service with a **tyre set** |
-| **Tracks slack**, then **too slack** (tracked vehicles) | Worn track pins stretch the track: faster off the roads, in tight turns at a crawl, and the more worn the pins. A war vehicle's wear a third as fast. Too slack, the tracks lose health on the move until one is thrown | **Take up the track slack** (an hour, nothing used up); worn pins are renewed with the pads, from a **tyre set** |
+| **Tracks slack**, then **too slack** (tracked vehicles) | Worn track pins stretch the track: faster off the roads, in tight turns at a crawl, and the more worn the pins. A war vehicle's wear a third as fast. Too slack, the tracks lose health on the move until one is thrown | **Take up the track slack** (an hour, nothing used up); worn pins want **new track pins**, a service with a **track set** |
 | **Brakes worn**: a tenth slower | The pads wear as it moves; faster laden, towing or fast | A service with a **brake pad set** |
 | **No brakes**: it runs on past where it stops | Pads worn through, or the brakes wrecked | New pads, or repair the brakes |
 | Loses its top gears, slips under load | A damaged gearbox or clutch | Repair the gearbox and clutch |
@@ -196,7 +196,7 @@ More on some of these:
 - **Services start by themselves when due.** The **Service when possible** button asks for one now.
 - **Haulers bring the supplies, then a constructor does the work.** What they bring is laid out on the ground beside the vehicle,
   not loaded into it, so it takes no cargo room (see [the vehicle workshop](vehicle-workshop.md#how-the-work-is-done)).
-- **A service takes kits made at the parts bench**: a **tyre set**, a **brake pad set**, a **clutch kit**, an **engine service
+- **A service takes kits made at the parts bench**: a **tyre set**, a **track set**, a **brake pad set**, a **clutch kit**, an **engine service
   kit** and a **drive belt**; a turbine's overhaul takes a **hot-section kit** and a dyno bay. A colony from before kits existed
   keeps paying in raw materials until you switch off **This colony: services take raw materials instead of kits** in the settings.
 - **The coolant top-up** is due at 60% coolant. It takes water from a plumbing pipe beside the parked vehicle with Dubs Bad

@@ -1251,7 +1251,11 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             system.def.Worker.Initialise(context);
             for (int i = 0; i < state.values.Length; i++)
             {
-                if (savedValues.TryGetValue(ValueKey(state, i), out float saved))
+                // Framework 0.790.0: a reading that moved here from another system (readingsFormerlyIn) takes what was saved under that one,
+                // once; the next save writes it under this system's name, so the conversion holds by itself.
+                if (savedValues.TryGetValue(ValueKey(state, i), out float saved)
+                    || (system.def.readingsFormerlyIn is { } former
+                        && savedValues.TryGetValue(former + "/" + state.Def.quantities[i].name, out saved)))
                 {
                     state.values[i] = SystemIntegrator.Clamp(saved, state.min[i], state.max[i]);
                 }

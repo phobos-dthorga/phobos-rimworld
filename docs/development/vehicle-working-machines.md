@@ -209,8 +209,8 @@ So every track in play today wears at the war third, and the figures were chosen
 
 | Piece | Where | What it does |
 | --- | --- | --- |
-| **The system** | `Systems_Chassis.xml`, `PhobosVehicleSystem_Tracks` | Two readings, **track wear** (the pins and bushings) and **track slack**; their stages; the tension service |
-| **Who gets it** | The running gear's `comesWith`, and the land base's new **Tracks** role | Every design whose own parts include a part that feeds speed with Track in its key (as the knock-out rules find tracks), whatever systems list its loadout writes. A new field, `onlyWithRole`, leaves it off every design with none, so a wheeled truck has no tracks system |
+| **The systems** | `Systems_Chassis.xml`, `PhobosVehicleSystem_Tracks` and, since 0.790.0, `PhobosVehicleSystem_TrackPins` | **Track slack** and the tension service in **tracks**; **track wear** (the pins and bushings) and the pins' renewal in **track pins** (card `wm-track-renewal`, below) |
+| **Who gets them** | The running gear's `comesWith`, and the land base's new **Tracks** role | Every design whose own parts include a part that feeds speed with Track in its key (as the knock-out rules find tracks), whatever systems list its loadout writes. A new field, `onlyWithRole`, leaves it off every design with none, so a wheeled truck has no tracks system |
 | **Distance** | `Input_TrackTravel`, `TrackWearRule.Travel` | Hours on the move times its speed against its own design speed (a quarter to one and a half), so a crawl wears less than flat out. **Distance in its own terms**, since the map's cells and the world's tiles are not to one scale; 1 on the world map. 0 parked, and 0 **carried** (off the map and in no caravan: on a low loader, or in another vehicle's hold) |
 | **Stony ground** | The tread's own reading (`Input_GroundPathCost`, its curve) | A road 1, soil 1.2, mud, marsh or soft sand 2.5, the worst 3; "Rough ground wears tyres and suspension" off makes all ground a road, as for tread |
 | **Tight turns** | The steering's own reading (`Input_SteeringWork`) | A tracked vehicle steers by skidding its tracks, so a turn at walking pace grinds the pins hardest: up to twice |
@@ -226,9 +226,15 @@ So every track in play today wears at the war third, and the figures were chosen
 | | Too slack, from 0.8 | Moves at 90 %; **each track loses 4 % of its health an hour on the move**, towards the thrown track (`Mobility.ThrownTrack`, health 0): about a day of driving from whole to thrown. Damage, not wear: it stops when the vehicle stops |
 
 - **Nothing breaks by surprise**: slack warns at 0.5, the service is due from then, and too slack takes a day of driving to throw a track.
-- **Two services**: **take up the track slack** (an hour's work, nothing used up, so it can be done in the field) sets the slack back to nothing; the running
-  gear's **new tyres or track pads** now also falls due at worn pins and renews the pins and the slack with the pads, from the same tyre set [A: the set
-  stands in for pads, pins and bushings; card below].
+- **Two services, one to each system**: **take up the track slack** (an hour's work, nothing used up, so it can be done in the field) sets the slack back to
+  nothing; **new track pins** (since 0.790.0, the owner's card `wm-track-renewal`, "A track set of its own") falls due at worn pins and renews the pins and
+  the slack from a **track set** made at the parts bench (25 steel and 2 components [A], or those raw while a colony still pays raw), in 3,000 ticks of work
+  [A]. Until 0.790.0 the pins were renewed with the pads by the running gear's service, from the tyre set; the tyres' service now renews the tread alone.
+  **Why the pins became a system of their own**: a system has one service, and the core keys every service by its system (the order to service, the
+  services done, the event log, the yard's trips), so a second service on the tracks would have meant a second service model. Two systems keep one model;
+  the slack's stretch reads the pins' wear across them, as other systems read the driver's. The pins' reading kept its name, `trackWear`, and a save from
+  0.788.0 or 0.789.0 keeps what it had worn: a new field, `readingsFormerlyIn`, lets a system take a reading saved under the system that held it before,
+  once, at load.
 - **Cost**: two readings and two flows on a tracked vehicle that is moving or idling with its engine on, each starting with the travel input, which is 0
   standing still, so the flow stops at that one read ([the core's flows stop at the first 0](machine-systems.md)). The ground is the tread's cached
   reading, read again only when the vehicle has moved a cell; the turn is the steering's, worked out already. **No new per-tick work, and nothing on a
@@ -261,6 +267,7 @@ Asked by question cards on D'thorga Companion's Decisions page the day step 1 wa
 | `wm-burst-oil-burns` | A puddle of oil that burns, as spilt chemfuel does; a puddle that only needs cleaning; no puddle, as built | A puddle that burns | **A puddle that burns as the default, with the choice left to the player as a setting** | Framework 0.785.0: **Oil from a burst hose**, the card's three options (`Effect_Spill` on the burst stage, three puddles at the burst and three an hour while oil is left; two filth Defs drawn with the game's fuel puddle, tinted). The burning one is the game's `LiquidFuel`, so it lights only from a fire that reaches it and soaks away in about 1,500 ticks unless more lands [A: the machine's own heat never lights it]. Where a puddle lands among the cells by the machine is the game's random pick, as its own filth is; how many is exact |
 | `wm-flow-sharing` | Build it with the Fossor; build it now, for every machine; leave it out | With the Fossor | **Build it now, for every machine** | Framework 0.785.0: jobs at once split the pump's flow evenly (`HydraulicsRule.FlowShare`, `MachineWorkPower.Each`); a vehicle counts its hydraulic jobs working at each look, a building runs one. No machine runs two yet |
 | `wm-hydraulic-figures` | Keep them as built; halve the heat, dirt and hose ageing; double them | As built | **Keep them as built, as a setting for the player with as built the default** | Framework 0.785.0: **How hard hydraulics run**, gentler, as built or harsher, a factor on the three flows (`Input_HydraulicPace` in `Machines/MachineDrive.cs`, `HydraulicsRule.Pace`); dirt and hoses still follow "How fast they wear" too |
+| `wm-track-renewal` | The tyre set, with the pads, as built; a track set of its own (steel and components), a new part; steel and components, raw, with no part | The tyre set | **A track set of its own** | Framework 0.790.0: the **track set** (`PhobosVehicles_TrackSet`, parts bench, sold by the vehicle-parts traders), renewed by **new track pins**, the one service of a new **track pins** system that holds the pins' wear; the slack's service stays free, and the tyres' service renews the tread alone ([tracks as built](#tracks-as-built-18-dec-2026)). Its picture borrows the tyre set's until the owner picks one (`assets/phobos-framework/requests/track-set-paid.json`) |
 | `wm-ground-wear` | Read the ground with the Fossor; read it now for the Kelly's bit; hours only | With the Fossor | **Read the ground with the Fossor** | **Built**, Framework 0.787.0: the Fossor's digging reads each cell, and the Kelly's bit and the hydraulics' dirt take that reading ([F1 as built](vehicle-excavator.md#f1-as-built-18-dec-2026)) |
 
 ## Who chose what
@@ -271,6 +278,8 @@ Asked by question cards on D'thorga Companion's Decisions page the day step 1 wa
   the track's health towards the thrown track; the existing wear settings; nothing on a low loader; war vehicles at a third and raiders none.
 - **Agent, for tracks**: distance as hours times pace against design speed; the steering reading for tight turns; the figures and stages; two services;
   `onlyWithRole` and the running gear's `comesWith` to reach every tracked design.
+- **Agent, for the track set (0.790.0)**: the pins as a system of their own rather than a second service; its cost (25 steel, 2 components), mass (30 kg),
+  value and the pins' service's 3,000 ticks; the slack taken up with the new pins; the tyre set's picture until one is picked.
 
 ## What a next game would need
 

@@ -54,6 +54,35 @@
     </costList>
   </ThingDef>
 
+  <!-- Framework 0.790.0 (the owner's card wm-track-renewal, "A track set of its own"): the pins and bushings the track pins system renews, made
+       at the parts bench from what that service took raw. Mass, value and work are authored [A]. Its picture is the tyre set's until its own is
+       picked (assets/phobos-framework/requests/track-set-paid.json). -->
+  <ThingDef ParentName="PhobosServiceKitBase">
+    <defName>PhobosVehicles_TrackSet</defName>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
+    <label>track set</label>
+    <description>Hardened steel pins and bushings for every link of a tracked vehicle's two tracks, with their retaining clips. A mechanic renews a vehicle's worn track pins with one loaded aboard, and tensions the tracks afresh.</description>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Parts/TyreSet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>10</stackLimit>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <MarketValue>120</MarketValue>
+      <Mass>30</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>1500</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>25</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+  </ThingDef>
+
   <ThingDef ParentName="PhobosServiceKitBase">
     <defName>PhobosVehicles_BrakePadSet</defName>
     <techLevel>Industrial</techLevel>

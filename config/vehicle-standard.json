@@ -381,7 +381,7 @@
       ],
       "schematic": true
     },
-    {"line": "VS23", "label": "tracks' wear and tension on every tracked vehicle", "status": "built", "kinds": ["land"], "trackedOnly": true, "systems": ["PhobosVehicleSystem_Tracks"], "roles": ["Tracks"]}
+    {"line": "VS23", "label": "tracks' wear and tension on every tracked vehicle", "status": "built", "kinds": ["land"], "trackedOnly": true, "systems": ["PhobosVehicleSystem_Tracks", "PhobosVehicleSystem_TrackPins"], "roles": ["Tracks"]}
   ],
   "except": [
     {

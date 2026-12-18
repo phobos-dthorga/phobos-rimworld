@@ -6,7 +6,7 @@
     "assets",
     "mods"
   ],
-  "waiting": ["assets/phobos-submarines/requests/hull-paid.json", "assets/phobos-vehicles/requests/dry-dock-gate-paid.json", "assets/phobos-framework/requests/bridges-paid.json", "assets/phobos-submarines/requests/air-plant-paid.json", "assets/phobos-submarines/requests/night-37-nuclear-warhead-icon.json", "assets/phobos-vehicles/requests/fossor-paid.json", "assets/phobos-framework/requests/dig-arm-icons.json"],
+  "waiting": ["assets/phobos-submarines/requests/hull-paid.json", "assets/phobos-vehicles/requests/dry-dock-gate-paid.json", "assets/phobos-framework/requests/bridges-paid.json", "assets/phobos-submarines/requests/air-plant-paid.json", "assets/phobos-submarines/requests/night-37-nuclear-warhead-icon.json", "assets/phobos-vehicles/requests/fossor-paid.json", "assets/phobos-framework/requests/dig-arm-icons.json", "assets/phobos-framework/requests/track-set-paid.json"],
   "sets": [
     {
       "id": "phobos-radio",
