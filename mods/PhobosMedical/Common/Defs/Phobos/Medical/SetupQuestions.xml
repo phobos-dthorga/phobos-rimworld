@@ -39,4 +39,131 @@
     <order>40</order>
     <setting>medical.fireHeatOutdoors</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalSmoke</defName>
+    <label>Should breathing smoke harm the lungs?</label>
+    <description>Smoke from fires damages the lungs for days and can lead to pneumonia.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>50</order>
+    <setting>medical.smoke</setting>
+    <gentle>false</gentle>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalFireHeatIndoors</defName>
+    <label>Should fires heat the air around them in large rooms?</label>
+    <description>The game spreads a fire's heat over its whole room, so a blaze in a hangar barely warms it. On, a fire also heats the cells around it in a large room.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>60</order>
+    <setting>medical.fireHeatIndoors</setting>
+    <gentle>false</gentle>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalDosing</defName>
+    <label>Should doctors give painkillers and sedatives on their own?</label>
+    <description>A patient down or in bed and in severe pain gets the best painkiller within reach, and a sedative in extreme pain when no painkiller can be given.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>70</order>
+    <setting>medical.dosing</setting>
+    <harsh>false</harsh>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalCureMode</defName>
+    <label>Who should give a cure you have in stock?</label>
+    <description>A cure removes a condition outright, such as an antiserum for plague. With nobody, cures wait for your own order.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>80</order>
+    <setting>medical.cureMode</setting>
+    <harsh>Off</harsh>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalPreventionMode</defName>
+    <label>Who should give a preventive when a disease strikes?</label>
+    <description>When plague, malaria or the flu strikes the colony, the others can be made immune with what you have in stock.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>90</order>
+    <setting>medical.preventionMode</setting>
+    <harsh>DoctorsOnly</harsh>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalTriageSlaves</defName>
+    <label>How far may doctors go for your slaves without your orders?</label>
+    <description>The default for slaves you have not set on their own.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>100</order>
+    <setting>medical.triageSlaves</setting>
+    <gentle>LifeSavingAndCrippling</gentle>
+    <harsh>None</harsh>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalTriagePrisoners</defName>
+    <label>How far may doctors go for your prisoners without your orders?</label>
+    <description>The default for prisoners you have not set on their own.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>110</order>
+    <setting>medical.triagePrisoners</setting>
+    <gentle>LifeSavingAndCrippling</gentle>
+    <harsh>None</harsh>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalPartsColonists</defName>
+    <label>Should doctors fit a replacement part to a colonist who lost one?</label>
+    <description>From the parts you have in stock, prosthetic grade or better. Each person also has a button of their own.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>120</order>
+    <setting>medical.partsColonists</setting>
+    <gentle>true</gentle>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalNearestHelps</defName>
+    <label>Should the nearest helper go to someone hurt?</label>
+    <description>Someone far from a patient leaves the rescue to a person clearly nearer who does the same work. If nobody nearer comes before long, anyone may go.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>130</order>
+    <setting>medical.nearestHelps</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalRadiation</defName>
+    <label>Should radiation sickness run its real course?</label>
+    <description>A dose the body slowly repairs; a large one brings early sickness, a spell of feeling well, then the illness proper. Off, the game's own radiation.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>140</order>
+    <setting>medical.radiation</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalRadiationHarshness</defName>
+    <label>How harsh should radiation be?</label>
+    <description>How large a dose kills, and how much care helps. Realistic follows the medical sources.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>150</order>
+    <whenAnswers>
+      <li><question>PhobosSetupQ_MedicalRadiation</question><answers><li>true</li></answers></li>
+    </whenAnswers>
+    <setting>medical.radiationHarshness</setting>
+    <gentle>Gentle</gentle>
+    <harsh>Harsh</harsh>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalFalloutDust</defName>
+    <label>Should fallout dust settle on skin and clothes?</label>
+    <description>Outdoors in fallout, dust keeps giving a small dose until washed off.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>160</order>
+    <whenAnswers>
+      <li><question>PhobosSetupQ_MedicalRadiation</question><answers><li>true</li></answers></li>
+    </whenAnswers>
+    <setting>medical.falloutDust</setting>
+    <gentle>false</gentle>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

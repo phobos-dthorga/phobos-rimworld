@@ -293,3 +293,6 @@ round one. The rules could move to phobos-modkit's C# side if a second C# game t
 - **19 Dec 2026**: the Radio next (Signals and Society 0.522.0): of its 44, the two that shape how the world's towns go are asked
   (World Industry and how far its deals reach), 42 kept to the settings window with reasons, the agent's choices for the owner to
   revise; the backlog is 224.
+- **19 Dec 2026**: D'thorga Medical next (0.53.0): of the 76 settings of burns and smoke, dosing, triage and radiation, the twelve that
+  shape how a colony goes are asked under Health, 64 kept to the settings window with reasons, the agent's choices for the owner to
+  revise; the backlog is 148.

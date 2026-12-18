@@ -6,6 +6,28 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.53.0] - 2026-12-19 - Draft
+
+The setup wizard catches up with this mod's settings. Of 76 settings it never knew, the twelve that shape how a colony goes are now
+asked; the other 64 stay in the settings window, each with its reason. No setting is new or has a new default. Players who finished the
+wizard before are asked only the new questions.
+
+### Added
+
+- **The setup wizard asks twelve more questions**, under Health: whether breathing smoke harms the lungs, whether fires heat the
+  air around them in large rooms, whether doctors give painkillers and sedatives on their own, who gives a cure in stock, who gives a
+  preventive when a disease strikes, how far doctors may go for your slaves and for your prisoners without orders, whether doctors fit
+  a replacement part to a colonist who lost one, whether the nearest helper goes to someone hurt, whether radiation sickness runs its
+  real course, and, if so, how harsh radiation is and whether fallout dust settles on skin and clothes. The Gentle style leaves smoke,
+  fire heat and fallout dust off, lets doctors go further for slaves and prisoners, fits parts, and picks gentle radiation; the Harsh
+  style leaves doctors' own doses and cures to your orders, gives preventives by doctors only, keeps doctors from operating on slaves
+  and prisoners without orders, and picks harsh radiation. These leanings are the agent's choice, for the owner to revise.
+
+### For modders
+
+- For modders: every saved setting of burns and smoke, dosing, triage and radiation is now registered for the wizard or listed in
+  config/setup-coverage.json with its reason, so the setup coverage test holds none of them in its backlog.
+
 ## [0.52.1] - 2026-12-17 - Draft
 
 No setting is new or changed. The other machines are drawn from the front and wait on side pictures (docs/development/buildings-turn-2026-12-17.md).

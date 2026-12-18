@@ -98,8 +98,8 @@ public static class DosingMod
     public const string LogPrefix = "[D'thorga Medical: dosing]";
 
     static readonly MedicalCareCategory[] CareChoices = { MedicalCareCategory.HerbalOrWorse, MedicalCareCategory.NormalOrWorse, MedicalCareCategory.Best };
-    static readonly CareMode[] CureModes = { CareMode.Off, CareMode.DoctorsOnly };
-    static readonly CareMode[] PreventionModes = { CareMode.Off, CareMode.DoctorsOnly, CareMode.DoctorsAndSelf };
+    internal static readonly CareMode[] CureModes = { CareMode.Off, CareMode.DoctorsOnly };
+    internal static readonly CareMode[] PreventionModes = { CareMode.Off, CareMode.DoctorsOnly, CareMode.DoctorsAndSelf };
     /// <summary>Round figures on buttons (the owner's card of 26 Nov 2026).</summary>
     static readonly int[] ReserveChoices = { 0, 5, 10, 20 };
     /// <summary>The rare mark's slider: zero (no medicine kept back) to well past the dearest medicine a mod is likely to add, in steps of 25 silver.</summary>

@@ -49,7 +49,7 @@ public class MedicalMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Medical";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.52.1";
+    public const string ModVersion = "0.53.0";
     public const string LogPrefix = "[D'thorga Medical]";
 
     /// <summary>The five mods this one replaced: package ID, name, settings folder and Mod class (for the one-time import).</summary>
@@ -110,6 +110,41 @@ public class MedicalMod : SettingsBookMod
         Phobos.Framework.Setup.SetupSettings.Choice("medical.displayMode", this, () => "PhobosFramework_SettingDisplayMode".Translate(), null,
             () => Settings.equipment.displayMode, x => Settings.equipment.displayMode = x, d.equipment.displayMode,
             (DisplayMode[])System.Enum.GetValues(typeof(DisplayMode)), x => ("PhobosFramework_DisplayMode" + x).Translate());
+
+        // Medical 0.53.0: the settings that shape how a colony goes, from the backlog of 18 Dec 2026; the rest stay in the settings window
+        // (config/setup-coverage.json says why for each).
+        Tick("medical.smoke", "PhobosBurns_SettingSmoke", () => Settings.burns.smoke, x => Settings.burns.smoke = x, d.burns.smoke);
+        Tick("medical.fireHeatIndoors", "PhobosBurns_SettingFireHeatIndoors", () => Settings.burns.fireHeatIndoors, x => Settings.burns.fireHeatIndoors = x,
+            d.burns.fireHeatIndoors);
+        Tick("medical.dosing", "PhobosDosing_SettingEnabled", () => Settings.dosing.enabled, x => Settings.dosing.enabled = x, d.dosing.enabled);
+        Phobos.Framework.Setup.SetupSettings.Choice("medical.cureMode", this, () => "PhobosDosing_SettingCureMode".Translate(),
+            () => "PhobosDosing_SettingCureModeDesc".Translate(), () => Settings.dosing.cureMode, x => Settings.dosing.cureMode = x, d.dosing.cureMode,
+            DosingMod.CureModes, x => ("PhobosDosing_Mode" + x).Translate());
+        Phobos.Framework.Setup.SetupSettings.Choice("medical.preventionMode", this, () => "PhobosDosing_SettingPreventionMode".Translate(),
+            () => "PhobosDosing_SettingPreventionModeDesc".Translate(), () => Settings.dosing.preventionMode, x => Settings.dosing.preventionMode = x,
+            d.dosing.preventionMode, DosingMod.PreventionModes, x => ("PhobosDosing_Mode" + x).Translate());
+        // The radiation part is reached through RadiationPart, whose name the coverage test does not take for another mod's field.
+        var rd = new Phobos.Radiation.RadiationSettings();
+        var authorities = (Phobos.Triage.Rules.TriageAuthority[])System.Enum.GetValues(typeof(Phobos.Triage.Rules.TriageAuthority));
+        Phobos.Framework.Setup.SetupSettings.Choice("medical.triageSlaves", this, () => "PhobosTriage_GroupSlaves".Translate(),
+            () => "PhobosTriage_SettingDefaultsDesc".Translate(), () => Settings.triage.defaultSlave, x => Settings.triage.defaultSlave = x,
+            d.triage.defaultSlave, authorities, x => ("PhobosTriage_Authority" + x).Translate().Resolve());
+        Phobos.Framework.Setup.SetupSettings.Choice("medical.triagePrisoners", this, () => "PhobosTriage_GroupPrisoners".Translate(),
+            () => "PhobosTriage_SettingDefaultsDesc".Translate(), () => Settings.triage.defaultPrisoner, x => Settings.triage.defaultPrisoner = x,
+            d.triage.defaultPrisoner, authorities, x => ("PhobosTriage_Authority" + x).Translate().Resolve());
+        Phobos.Framework.Setup.SetupSettings.Tick("medical.partsColonists", this, () => "PhobosTriage_GroupColonists".Translate(),
+            () => "PhobosTriage_SettingPartsGroupDesc".Translate(), () => Settings.triage.partsColonist, x => Settings.triage.partsColonist = x,
+            d.triage.partsColonist);
+        Phobos.Framework.Setup.SetupSettings.Tick("medical.nearestHelps", this, () => "PhobosTriage_SettingNearest".Translate(),
+            () => "PhobosTriage_SettingNearestDesc".Translate(), () => Settings.triage.nearestHelps, x => Settings.triage.nearestHelps = x,
+            d.triage.nearestHelps);
+        Tick("medical.radiation", "PhobosRadiation_SettingModel", () => Phobos.Radiation.RadiationPart.Settings.model, x => Phobos.Radiation.RadiationPart.Settings.model = x, rd.model);
+        Phobos.Framework.Setup.SetupSettings.Choice("medical.radiationHarshness", this, () => "PhobosRadiation_SettingHarshness".Translate(),
+            () => "PhobosRadiation_SettingHarshnessDesc".Translate(), () => Phobos.Radiation.RadiationPart.Settings.harshness, x => Phobos.Radiation.RadiationPart.Settings.harshness = x,
+            rd.harshness, (Phobos.Radiation.RadiationHarshness[])System.Enum.GetValues(typeof(Phobos.Radiation.RadiationHarshness)),
+            x => ("PhobosRadiation_Harshness" + x).Translate());
+        Tick("medical.falloutDust", "PhobosRadiation_SettingContamination", () => Phobos.Radiation.RadiationPart.Settings.contamination, x => Phobos.Radiation.RadiationPart.Settings.contamination = x,
+            rd.contamination);
     }
 
     void Tick(string id, string key, System.Func<bool> get, System.Action<bool> set, bool byDefault) =>
