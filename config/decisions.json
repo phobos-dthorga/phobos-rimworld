@@ -1,31 +1,4 @@
 {
   "schemaVersion": 1,
-  "decisions": [
-    {
-      "id": "te-recording-te19",
-      "question": "TE19 (enclosed ground and water, Framework 0.791.0) is built: when should territory's cost be recorded in your game with perf.py?",
-      "context": "TE19 shades impassable ground, lakes and narrow sea enclosed by one faction's land as theirs. Before it shipped, one spread of territory took about 320 ms of worker time without TE19 and a median of 365 ms with it, three runs each, on this PC while other sessions were building, so the difference is within the noise; the war replay moved nothing. That is not a recording in your game. The territory record still owes one recording for all of territory (its Cost section): the picture's mesh, drawn only while the world map is open, is its biggest estimated cost. A recording attaches to your running game and changes nothing in it, but save first. The 'before' leg needs a build with encloseGround false and narrowSeaWidth 0 in the Framework's Territory.xml, which I would prepare for you to install in Companion, then put back.",
-      "options": [
-        {
-          "id": "record-now",
-          "label": "Record TE19 now, before and after",
-          "detail": "On your save, unpaused at your usual speed: 60 seconds with the world map open, then 60 with it closed, once on a build with TE19 off and once as installed; the figures go into the record's Cost section"
-        },
-        {
-          "id": "record-all-later",
-          "label": "One recording for all of territory, later",
-          "detail": "Wait and record territory as a whole (fronts on land TE17, filling TE18, TE19 and the picture) in one sitting, world map open then closed; TE19's share is read from it, so you save and record once instead of twice"
-        },
-        {
-          "id": "skip",
-          "label": "No recording for TE19",
-          "detail": "Keep the figures measured before shipping (about 320 ms against 365, within the noise); record only if the world map feels slow"
-        }
-      ],
-      "lean": "record-all-later",
-      "why": "TE19's measured cost is within the noise and changes no war, so a recording of it alone would likely say little; the picture is the cost that matters, and one sitting for all of territory answers that and TE19 together, with one save and one recording session for you",
-      "from": "docs/development/territories.md",
-      "asked": "2026-12-19"
-    }
-  ]
+  "decisions": []
 }

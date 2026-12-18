@@ -84,7 +84,10 @@ Read in the decompiled copy kept in `.local/` (RimPacts 1.7, 13 Dec 2026), and d
 
 ## Cost [A]
 
-Estimated, **to be measured with `perf.py` on the owner's colony, after asking them**, before and after, and written here.
+Estimated, **to be measured with `perf.py` on the owner's colony, after asking them**, before and after, and written here. **One
+recording for all of territory, later** (the owner's card te-recording-te19, 19 Dec 2026): a single sitting covers fronts on land (TE17),
+filling (TE18), enclosed ground and water (TE19) and the picture, with the world map open, then closed, the owner saving first; TE19 gets
+no recording of its own, its share read from this one.
 
 - **Baking (once a game):** the surface's 590,492 tiles' neighbours (up to 6 each) and movement costs into arrays: about 17 MB of memory
   held while the game runs, and one pass of the world grid at load, spread over the first frames. A world with less coverage costs
@@ -623,8 +626,9 @@ narrowSeaWidth=0`) [C]: **nothing in the wars moves**. Fronts by land 68.6 towns
 end, with TE19 and without; tension 26 pairs meeting by land, their border parts summed 7.72, every pair's shared edges the same. Enclosed
 ground touches one faction's land only, so it adds no edge between two factions, and facing searches cross nobody's land, never held water.
 **Worker time** of one spread [C, noisy]: about 320 ms without TE19 and a median of 365 ms with it, three runs each, on this PC while other
-sessions were building (TE18's 242 ms was measured on a quieter machine); some tens of milliseconds more, within the noise. **A recording
-before and after**, on the owner's word, as the rest of territory still waits for.
+sessions were building (TE18's 242 ms was measured on a quieter machine); some tens of milliseconds more, within the noise. **No recording
+of TE19 alone** (the owner's card te-recording-te19, "One recording for all of territory, later"): its share is read from the one recording
+the [Cost](#cost-a) section waits for.
 
 ### The filling cards
 
@@ -666,7 +670,9 @@ The options as they were offered, the lean first:
 1. **The build, on the owner's go**, in two parts: (a) the rule and its tests, the service, the working-out, the picture and its button,
    the inspect line, the news; (b) fronts and tension on land (TE17), its own commit, since it changes every war. **Both built** (the
    status line).
-2. **A recording** before and after with `perf.py`, on the owner's word, its figures written into the cost section.
+2. **A recording** before and after with `perf.py`, on the owner's word, its figures written into the cost section: **one, later, for all of
+   territory** (TE17, TE18, TE19 and the picture; the owner's card te-recording-te19, 19 Dec 2026), world map open then closed, the owner
+   saving first.
 3. **Passage** (slice 7, DS9's last treaty), on this land: built, [PA1 to PA12](#passage-16-dec-2026). No toll comes on top of the
    slower going (PA11, the owner's answer of 17 Dec 2026).
 4. **A replay of past wars on land** before (b) ships: built ([above](#the-war-replay-15-dec-2026), Framework 0.698.0). Part (b) now
