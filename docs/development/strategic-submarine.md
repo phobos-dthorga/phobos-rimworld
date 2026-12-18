@@ -305,7 +305,7 @@ with SB62): a tube is one launch bay of the Framework's core, a land silo anothe
 **Part I has its own record, [what the world makes of her](strategic-submarine-world.md)** (18 Dec 2026, WM1 to WM38, design only):
 what each faction knows on the knowledge kit, deterrence on hope, a treaty kind that counts launchers, the stages of being caught in
 another's water, port calls and the ports that refuse, and whom a strike is laid to. **The owner answered its eight `wm-` cards on 18 Dec 2026**
-(deterrence on hope, shown live; dived passage under a passage treaty; a strike laid by what was seen); three more wait.
+(deterrence on hope, shown live; dived passage under a passage treaty; a strike laid by what was seen), and its three later cards too, all as the agent leaned.
 
 **Each row is named for what really happened** (the owner's wish for parallels from real periods). The parallels are our reading of the
 sources, and the figures are authored.

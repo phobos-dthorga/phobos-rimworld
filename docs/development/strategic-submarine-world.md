@@ -5,8 +5,8 @@ submarine](strategic-submarine.md#part-i-what-the-world-makes-of-her-sb52-to-sb5
 feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"). Rows
 WM1 to WM38. **The owner answered its eight cards on 18 Dec 2026** ([the cards](#the-cards)): six as the agent leaned, and two not: **deterrence
 is shown live**, so the window tells the player when she has been found (WM12), and **a passage treaty lets her pass dived** (WM21).
-Three more cards, for questions the record named but had not put, wait in `config/decisions.json`: `wm-held`, `wm-refuse-why` and
-`wm-treaty-gives`.
+**The owner answered the three later cards the same day**, all as the agent leaned (`wm-held`, `wm-refuse-why`, `wm-treaty-gives`), so
+no card of this record waits.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (our
 own `src/`, or the game's 1.7 build with `scripts/query-code.py`), **[S]** a source says so ([sources](#sources)), **[I]** the agent's
@@ -102,7 +102,7 @@ results). **What we take from each is our reading, and every figure of ours is a
 | WM17 | **The data exchange** [A; S] | Signing tells the partner what the colony counts, truthfully, from the game: each counted bay's kind and place. In the kit, the partner learns she exists, her tube count, and every silo's place, as a fact of a new way, **told by treaty**, lasting while the treaty runs. **That is the price of signing**: they know where every silo is, and where her berth is | **Lets** a treaty be honest from the first day. **Changes** secrecy into something traded for trust |
 | WM18 | **Checked by their own means** [A; S for the rule against interference and concealment] | The partner checks by what its recon satellites picture (RS20), what its radars see (WM33) and what it hears. **A counted bay beyond the limit that it learns of is a breach by the colony** (DS7's broken treaty, -30 their trust, others hear a fifth). **Dazzling the partner's satellite while the treaty runs is a breach** (the rule against interfering with the other side's means of checking [S]); a dazzler aimed at another faction's satellite is not. **A roof built over a counted bay after signing is concealment, and a breach**; roofs that stood before the treaty stand [O, card `wm-roofs`: "A roof built after signing is"], as SALT I left existing construction alone [S] | **Stops** quiet cheating being free. **Noticed by** the trust ledger, the partner's satellites |
 | WM19 | **Taking a bay out of count** [A; S for converted tubes] | A bay may be **sealed**: an order on the silo, or on one of her tubes from her window, that takes work and steel [A] and leaves it unable to take a load. A sealed bay does not count. Opening one again while the treaty runs is a breach, unless the partner has been told and the limit allows it. Real boats had tubes made unable to launch so they no longer counted [S] | **Lets** a colony keep a boat and meet a lower limit. **Noticed by** the partner, at its next picture |
-| WM20 | **What the colony gains** [A; card `wm-treaty-gives`] | **The lean: the partner's arms part of tension (WM13, the owner's yes) is lifted while the treaty runs**, and the treaty kept to its end books trust as any treaty does (DS7, +10) | **Lets** a feared colony become a trusted one. **Changes** a deterrent into something to bargain with |
+| WM20 | **What the colony gains** [O, card `wm-treaty-gives`: "The arms part lifted, and trust when kept"] | **The partner's arms part of tension (WM13) is lifted while the treaty runs**, and the treaty kept to its end books trust as any treaty does (DS7, +10) | **Lets** a feared colony become a trusted one. **Changes** a deterrent into something to bargain with |
 
 ### Caught in someone's water (SB55)
 
@@ -110,7 +110,7 @@ results). **What we take from each is our reading, and every figure of ours is a
 | --- | --- | --- | --- |
 | WM21 | **Their water, and passing through it** [O for coastal water, card T6; A; S for the rule] | A faction's water is its coastal water (TE2: the sea within 2 tiles of its coastal land [C]); open sea is nobody's. **Surfaced, she passes as any ship may**, paying the slower going without a passage treaty that is already built (PA2 [C]); no incident. **Dived in their water is a breach, unless a passage treaty with them is in force** [O, card `wm-dived-water`: "Yes, unless a passage treaty", against the lean of "unless allied"]. An alliance binds passage too (PA5 [C]), so allies' water is open to her dived as well. The law of the sea lets a submarine pass through another's territorial sea only on the surface with her flag shown [S]; our passage treaty goes further, by the owner's choice. A boat forced up there in distress (her reserve flat, flooding, a fire: facts her plant holds) is no breach, as a ship in distress may stop [unverified: UNCLOS Article 18, not opened] | **Lets** spying on a coast be a risk with a price. **Stops** treating others' water as empty |
 | WM22 | **How she is caught** [A; C for the sums] | Each coastal town of a faction of industrial level or higher **keeps a watch on its own water**: a listener of the finding sums (SF8) for its 2 tiles only, with an authored shore array [A: `arrayGainDb` 10, `thresholdDb` 14, the same family as the built figures], and eyes on the surface by `SeaFinding.Sees` [C]. **Asked only while a vessel is inside some faction's water**, once a game hour with the rest of the sums [C: `GameComponent_PhobosSeaFinding`]. A hunter of theirs at sea (FA59) counts too. A catch is a fact (WM1, WM3), and begins WM23 | **Lets** a quiet boat slip past a watch, and a noisy one be caught. **Noticed by** the town, its faction |
-| WM23 | **The stages** [A; S for the parallel] | **Challenged**: they call her by radio if her mast is up, or ping her if not (a ping is a loud moment, and her crew knows of it, SF14). **Seen out**: she leaves their water within 12 hours [A]: their trust in the colony -3 [A]. **Held**: only if she cannot leave (surfaced and unable to dive or move: reserve flat, damage, ice), or the player chooses to comply at the challenge. Held, she waits at their nearest port as a world object, her people held aboard [A]; **questioned**: they learn her loads and her tube count (WM1). **Returned** after 10 days at goodwill 0, 2 fewer for each 20 goodwill above it, 2 more for each 20 below [A; S for the ten days], with -10 their trust [A]. A hostile faction does not hold her: its hunters see her out or hunt her (FA65), and boarding is SB59's, behind its own setting (High, off). What holding is, is the card `wm-held` | **Lets** a mistake at sea cost days and trust, not the boat. **Noticed by** that faction, the trust ledger (others hear a fifth, DS7), the gazette and the radio news ("A missile boat of the colony held off Crockett") |
+| WM23 | **The stages** [A; S for the parallel] | **Challenged**: they call her by radio if her mast is up, or ping her if not (a ping is a loud moment, and her crew knows of it, SF14). **Seen out**: she leaves their water within 12 hours [A]: their trust in the colony -3 [A]. **Held**: only if she cannot leave (surfaced and unable to dive or move: reserve flat, damage, ice), or the player chooses to comply at the challenge. Held, she waits at their nearest port as a world object, her people held aboard [A]; **questioned**: they learn her loads and her tube count (WM1). **Returned** after 10 days at goodwill 0, 2 fewer for each 20 goodwill above it, 2 more for each 20 below [A; S for the ten days], with -10 their trust [A]. A hostile faction does not hold her: its hunters see her out or hunt her (FA65), and boarding is SB59's, behind its own setting (High, off). Held, she waits at their port and is returned [O, card `wm-held`: "She waits at their port and is returned"; the figures A] | **Lets** a mistake at sea cost days and trust, not the boat. **Noticed by** that faction, the trust ledger (others hear a fifth, DS7), the gazette and the radio news ("A missile boat of the colony held off Crockett") |
 | WM24 | **What the player can do** [A] | At the challenge: leave, comply, or answer by radio (a desk word or her mast, as `ColonyWars`' words travel [C]) with **an apology**, which halves the trust lost (FA19's "a payment or apology by radio"), or **distress**, which is accepted only if her plant's facts show it (WM21). While held: pay to have her back sooner (2 days less per 500 silver [A]), or wait | **Lets** words matter at sea. **Stops** a lie about distress: the facts decide |
 | WM25 | **A wrong remembered** [C for the ledger] | Being caught dived in their water is a wrong of the colony's in that faction's own ledger (FA12, "a ledger of their own"), with a year's shelf life [A], so an attack plan of theirs may name it as its cause. It never adds a raid | **Lets** a spying habit come back as a reason. **Noticed by** their plans, the raid's letter ("for the boat off Crockett") |
 
@@ -122,7 +122,7 @@ results). **What we take from each is our reading, and every figure of ours is a
 | WM27 | **She is seen** [A] | The town's faction learns she exists and where she is, seen in port, until a day after she sails (WM3). Other factions learn of the call through the radio news and the gazette, when the town has a radio [C: town radios and their news]; that is told knowledge (FA27), and waits for generation 2 [A] | **Changes** a call from free into a choice: friendship for secrecy |
 | WM28 | **She warms the town** [A] | A call shows trust in the host: +5 goodwill with its faction [A], once per town a year [A], and the town remembers the visit in its past (`TownHappenings` [C]). A client's town counts too, towards loyalty as a visit does [A] | **Lets** a port call be diplomacy. **Noticed by** goodwill, the town's past |
 | WM29 | **What she carries** [A; S for the policy] | At a call the host may ask. The player answers **declare** (her loads, told truthfully from the game: the faction learns them, WM1) or **neither confirm nor deny**, as navies have answered [S]. A host that does not mind does not ask | **Lets** secrecy be kept at a price. **Changes** what an empty boat (WM11) gives away |
-| WM30 | **Ports that refuse** [A; S for the parallel; card `wm-refuse-why`] | A town may hold that ships with nuclear arms are not welcome, **from facts the game holds**. **The lean**: its faction has been struck by a nuclear warhead (anyone's, `TownHappenings` [C]), or one of its towns lay under a plume's fallout [C: [fallout with a plume](ground-fallout.md)], or its faith holds nature primacy [A: the game's meme closest to a movement against such arms; to be read with `query-defs.py`]. Such a town refuses a boat whose declared loads hold a nuclear warhead, **and one that will neither confirm nor deny**, as a navy that would not say was refused [S] | **Lets** the world turn against such arms because of what was done in it. **Changes** which friends she may visit |
+| WM30 | **Ports that refuse** [O, card `wm-refuse-why`: "Struck, under fallout, or a faith of nature primacy"; S for the parallel] | A town may hold that ships with nuclear arms are not welcome, **from facts the game holds**. Its faction has been struck by a nuclear warhead (anyone's, `TownHappenings` [C]), or one of its towns lay under a plume's fallout [C: [fallout with a plume](ground-fallout.md)], or its faith holds nature primacy [A: the game's meme closest to a movement against such arms; to be read with `query-defs.py`]. Such a town refuses a boat whose declared loads hold a nuclear warhead, **and one that will neither confirm nor deny**, as a navy that would not say was refused [S] | **Lets** the world turn against such arms because of what was done in it. **Changes** which friends she may visit |
 | WM31 | **Refused** [A] | The town's visit is refused before she arrives, greyed with its reason ("Harrow holds that nuclear-armed ships are not welcome, since the strike on Kessel"), by the rule that what is possible stays in view (designs.md). **Nothing else follows by itself**: real alliances cooled over it [S], and here how the colony answers is the player's choice. The radio news and gazette tell the refusal | **Lets** the player decide what a refusal means. **Stops** an automatic grudge on the colony's side |
 
 ### After a strike (SB57)
@@ -162,7 +162,7 @@ at risk has its own setting, on unless the risk is high).
 | Ports that refuse (WM30) | A visit; nothing taken | None | None |
 | Whom a strike is laid to (WM34) | Nothing of the player's beyond what striking already costs | None | None |
 
-**One new setting**, if the cards keep WM23: **Boats can be held in others' water** (Moderate, on), in D'thorga Framework's settings
+**One new setting, when WM23 is built** (the owner kept holding, card `wm-held`): **Boats can be held in others' water** (Moderate, on), in D'thorga Framework's settings
 under Territory, beside **Crossing others' land is slower**. The owner is told of it in the reply that delivers it.
 
 ## Cost to run
@@ -204,9 +204,9 @@ caravan's visit, the game's goodwill) are RimWorld's.
 2. **Deterrence** (WM8 to WM14), as the owner answered `wm-deter-where`, `wm-empty-boat`, `wm-deter-shown` and `wm-arms-tension`.
 3. **After a strike** (WM32 to WM38), as the owner answered `wm-laid-to`: it changes built behaviour, so it goes before the treaties
    that read it.
-4. **Their water** (WM21 to WM25), with `wm-held` and the one setting.
-5. **Port calls** (WM26 to WM31), with `wm-refuse-why`.
-6. **Tube treaties** (WM15 to WM20), as the owner answered `wm-what-counts` and `wm-roofs`, and with `wm-treaty-gives`.
+4. **Their water** (WM21 to WM25), as the owner answered `wm-dived-water` and `wm-held`, with the one setting.
+5. **Port calls** (WM26 to WM31), as the owner answered `wm-refuse-why`.
+6. **Tube treaties** (WM15 to WM20), as the owner answered `wm-what-counts`, `wm-roofs` and `wm-treaty-gives`.
 
 ## The cards
 
@@ -225,13 +225,13 @@ the record had named without a card; they wait in `config/decisions.json`.
 | `wm-dived-water` | Is being dived in another's water a breach? | Yes, unless allied; yes, unless a passage treaty; always | Unless allied | **"Yes, unless a passage treaty"**: against the lean (WM21) |
 | `wm-laid-to` | Whom is a strike laid to? | By what was seen, with suspicion, else nobody; always the colony, as built | By what was seen | **"By what was seen, with suspicion, else nobody"** |
 
-**Waiting** (put 18 Dec 2026):
+**Put later the same day**, for questions the record had named without a card, **and answered by the owner on 18 Dec 2026**:
 
-| Card | The question | Options | Lean [A] |
-| --- | --- | --- | --- |
-| `wm-held` | What is it for her to be held in another's water? | She waits at their nearest port, her people aboard, and is returned in days at a cost in trust; taken as a prize unless goodwill is high; never held, only seen out | Waits at their port, returned |
-| `wm-refuse-why` | What makes a town refuse nuclear-armed ships? | Its faction struck by a nuclear warhead, a plume's fallout on its towns, or a faith of nature primacy; its faith only; only a faction the colony itself struck | Struck, fallout or faith |
-| `wm-treaty-gives` | What does the colony gain from a tube treaty? | The arms part of tension lifted with the partner, and trust when kept; trust only; also goodwill each year it runs | Arms part lifted, and trust |
+| Card | The question | Options | Lean [A] | The owner chose [O] |
+| --- | --- | --- | --- | --- |
+| `wm-held` | What is it for her to be held in another's water? | She waits at their nearest port, her people aboard, and is returned in days at a cost in trust; taken as a prize unless goodwill is high; never held, only seen out | Waits at their port, returned | **"She waits at their port and is returned"** |
+| `wm-refuse-why` | What makes a town refuse nuclear-armed ships? | Its faction struck by a nuclear warhead, a plume's fallout on its towns, or a faith of nature primacy; its faith only; only a faction the colony itself struck | Struck, fallout or faith | **"Struck, under fallout, or a faith of nature primacy"** |
+| `wm-treaty-gives` | What does the colony gain from a tube treaty? | The arms part of tension lifted with the partner, and trust when kept; trust only; also goodwill each year it runs | Arms part lifted, and trust | **"The arms part lifted, and trust when kept"** |
 
 The rest of the rows' open figures (the trust weights of WM23 and WM35, the ten days, the goodwill of a call) are starting values to be
 tried in play, as slice 6's were, and are not cards.
@@ -244,7 +244,9 @@ tried in play, as slice 6's were, and are not cards.
   history (15 Dec 2026); the storyteller never overridden (6 Dec 2026); every submarine mechanic designed for enemy boats (10 Nov 2026).
 - **The owner, by card, 18 Dec 2026:** deterrence on hope; an empty boat deters by what they know; deterrence shown as a live line;
   the arms part of tension; every bay that can take a strike load counts; a roof built after signing is concealment; dived in
-  another's water a breach unless a passage treaty; a strike laid by what was seen, with suspicion, else nobody.
+  another's water a breach unless a passage treaty; a strike laid by what was seen, with suspicion, else nobody; held in another's
+  water, she waits at their port and is returned; a port refuses when struck, under fallout, or of a faith of nature primacy; a tube
+  treaty lifts the arms part of tension and books trust when kept.
 - **The agent, for the owner to revise:** everything marked [A]: the two kinds of knowing, the new ways and their shelf lives, found at
   her berth, the colony's list; the deterred hope margin of 2.0, who can be deterred, the arms part of 0.1; the launcher limit, its lines,
   the count, the data exchange, sealing; the coastal watch's figures, the stages, the 12 hours, the trust weights, the ten days and their
