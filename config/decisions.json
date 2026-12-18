@@ -260,6 +260,110 @@
       "why": "The treaty then answers the exact worry it is meant to end, and gives a reason to sign that a player can see in the tension window.",
       "from": "docs/development/strategic-submarine-world.md",
       "asked": "2026-12-18"
+    },
+    {
+      "id": "te-fill-width",
+      "question": "Territory, filling between towns: how wide a gap of nobody's land fills in?",
+      "context": "On your newest save 86 land tiles in 100 are nobody's. A gap is nobody's land between two separate pieces of held land, measured in tiles across. Nothing past the chosen width fills, so the wild between distant nations stays wild (your card T1: bounded by town size).",
+      "options": [
+        {
+          "id": "30",
+          "label": "Gaps up to 30 tiles across",
+          "detail": "About half the land held (49%); nearly every pair of neighbouring towns meets"
+        },
+        {
+          "id": "20",
+          "label": "Gaps up to 20 tiles across",
+          "detail": "28% held; close towns become one land, many still stand apart"
+        },
+        {
+          "id": "40",
+          "label": "Gaps up to 40 tiles across",
+          "detail": "70% held; little wild land left between nations"
+        },
+        {
+          "id": "whole",
+          "label": "The whole reachable world, as RimPacts",
+          "detail": "98% held; undoes card T1's bounded reach, and the map picture costs about twice as much again"
+        }
+      ],
+      "lean": "30",
+      "why": "The median town's nearest town of its own faction is 13.7 tiles away and a quarter are past 20, so 30 joins nearly all neighbours while keeping real wild land; the picture grows from about 300,000 mesh points to about a million.",
+      "from": "docs/development/territories.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "te-fill-between",
+      "question": "Territory, filling between towns: what happens to a gap between two different factions?",
+      "context": "Gaps up to 30 tiles between two factions hold about 43,000 tiles today. Widening the town joins never fills them: the rule keeps joins off ground two factions both reach. Towns held until the peace count as a separate side here, as you chose (keep them apart).",
+      "options": [
+        {
+          "id": "line",
+          "label": "Shared to a line halfway, so they meet",
+          "detail": "Each tile goes to the nearer town; a border line is drawn where the two meet"
+        },
+        {
+          "id": "strip",
+          "label": "Shared, with a 2-tile strip of nobody's land along the line",
+          "detail": "A visible no man's land between nations"
+        },
+        {
+          "id": "none",
+          "label": "Not filled between factions",
+          "detail": "Only each faction's own gaps close; about 43,000 tiles stay nobody's"
+        }
+      ],
+      "lean": "line",
+      "why": "It is the look you asked for, and it gives every filled tile a town, which world industry's places need. Fronts by land already reach across 20 tiles of wild land, so wars change little; the war replay is run on it before it ships.",
+      "from": "docs/development/territories.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "te-fill-sworn",
+      "question": "Territory, filling between towns: do pirates and other sworn enemies of all grow by the fill too?",
+      "context": "They hold land around their towns today (TE1). 2,657 tiles of gaps up to 30 tiles have a sworn enemy on one side.",
+      "options": [
+        {
+          "id": "never",
+          "label": "Never grown by the fill",
+          "detail": "Pirate holds stay small strongholds; a neighbour's fill reaches right up to them"
+        },
+        {
+          "id": "same",
+          "label": "Filled like anyone else",
+          "detail": "Pirates claim their half of every gap, as nations do"
+        }
+      ],
+      "lean": "never",
+      "why": "They raid rather than govern, never treat with anyone, and RimPacts keeps them to 5 tiles for the same reason; a pirate country would read oddly.",
+      "from": "docs/development/territories.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "te-fill-ground",
+      "question": "Territory, filling between towns: what about impassable ground and the sea?",
+      "context": "Impassable ground (14,388 tiles) is never anyone's today, and the sea is held only 2 tiles off a held coast (your card T6). No town can put a place on either.",
+      "options": [
+        {
+          "id": "as-now",
+          "label": "Never anyone's, as now",
+          "detail": "The map shows honest holes where nobody can go"
+        },
+        {
+          "id": "enclosed-rock",
+          "label": "Impassable ground enclosed by one faction's land shaded as theirs",
+          "detail": "The picture without holes; it gives nothing else. Not counted yet: the build counts it first"
+        },
+        {
+          "id": "enclosed-all",
+          "label": "That, and lakes and narrow sea enclosed by one faction's land",
+          "detail": "Inland water inside a nation is theirs too, for passage at sea"
+        }
+      ],
+      "lean": "as-now",
+      "why": "Neither ground can be used or crossed on foot, so shading it changes nothing but the look; the simplest rule keeps the picture true to what the land does.",
+      "from": "docs/development/territories.md",
+      "asked": "2026-12-18"
     }
   ]
 }
