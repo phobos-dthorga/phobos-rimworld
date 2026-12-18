@@ -3,6 +3,7 @@
   <!-- A build in stages on a map (Framework 0.778.0; docs/development/strategic-submarine-yard.md, YD3, YD7 and YD10). -->
   <PhobosStagedBuild_StageBuilt>{BUILD}: stage {NUMBER} of {ALL}, {STAGE}, is built.</PhobosStagedBuild_StageBuilt>
   <PhobosStagedBuild_AllBuilt>{BUILD}: every stage is built.</PhobosStagedBuild_AllBuilt>
+  <PhobosStagedBuild_Became>{BUILD} is finished, and now stands as {BECOMES}.</PhobosStagedBuild_Became>
   <PhobosStagedBuild_Hit>{BUILD} was hit: some of the work on {STAGE} is undone, and {LEFT} of it still stands. Finished stages are untouched.</PhobosStagedBuild_Hit>
   <PhobosStagedBuild_InspectAllBuilt>All {ALL} stages built.</PhobosStagedBuild_InspectAllBuilt>
   <PhobosStagedBuild_InspectWants>Stage {NUMBER} of {ALL}, {STAGE}: waits for {MISSING}.</PhobosStagedBuild_InspectWants>

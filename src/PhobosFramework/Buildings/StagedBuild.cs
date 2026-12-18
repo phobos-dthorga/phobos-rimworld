@@ -48,6 +48,11 @@ public class PhobosStagedBuildExtension : DefModExtension
     public float workScale = 1f;
     /// <summary>The colour the game's frame look is drawn in.</summary>
     public Color color = Color.white;
+    /// <summary>
+    /// What the frame gives way to once every stage stands (YD6, Framework 0.782.0), set where it stood and turned as it was, with its owner: a
+    /// building, or a vehicle where D'thorga Framework's vehicle tie-in is loaded. None: the frame stays, finished.
+    /// </summary>
+    public ThingDef? becomes;
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -204,6 +209,37 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
             Seen.Note("framework.staged-build.stage", this, stage.label, done.ToString(),
                 new[] { new KeyValuePair<string, double>("stage", done), new KeyValuePair<string, double>("stages", StageCount) });
         FrameworkMod.Logger.Debug($"{LabelShort}: stage {done} of {StageCount} ({stage.label}) stands.");
+        if (AllBuilt && Stages.becomes is { } becomes) GiveWay(becomes);
+    }
+
+    /// <summary>
+    /// Every stage stands: the frame gives way to what it becomes (YD6), as the game's own frames give way to their building when the last work
+    /// is done. The new thing is made before the frame goes, so a failure leaves the frame standing, finished, and says so in the log.
+    /// </summary>
+    void GiveWay(ThingDef becomes)
+    {
+        Map map = Map;
+        IntVec3 at = Position;
+        Rot4 facing = Rotation;
+        Faction? owner = Faction;
+        bool selected = Find.Selector.IsSelected(this);
+        Thing? made;
+        try
+        {
+            made = StagedBuildMakers.Make(becomes, owner);
+        }
+        catch (System.Exception error)
+        {
+            FrameworkMod.Logger.Error($"{LabelShort} could not become {becomes.defName}", error);
+            return;
+        }
+        string was = LabelShort;
+        Destroy(DestroyMode.Vanish);
+        Thing spawned = GenSpawn.Spawn(made, at, map, facing);
+        if (selected) Find.Selector.Select(spawned, playSound: false);
+        Messages.Message("PhobosStagedBuild_Became".Translate(was.Named("BUILD"), spawned.LabelShort.Named("BECOMES")), spawned, MessageTypeDefOf.PositiveEvent);
+        if (Seen.Wants("framework.staged-build.became", spawned, becomes.defName))
+            Seen.Note("framework.staged-build.became", spawned, was + " became " + spawned.LabelShort, becomes.defName);
     }
 
     // ---- Hits (YD10) ----
@@ -356,5 +392,26 @@ public static class StagedFrameLook
             var at = new Vector3(x * 0.5f - (size.x * 0.5f - 0.25f), 0.02f, z * 0.5f - (size.z * 0.5f - 0.25f));
             Printer_Plane.PrintPlane(layer, centre + at, new Vector2(0.5f, 0.5f), tile);
         }
+    }
+}
+
+/// <summary>
+/// Who makes what a frame becomes (YD6): a part of ours that knows a kind of thing the core cannot make itself (D'thorga Framework's vehicle tie-in
+/// makes vehicles) adds a maker at start-up; anything no maker takes is made as the game makes any thing.
+/// </summary>
+public static class StagedBuildMakers
+{
+    static readonly List<System.Func<ThingDef, Faction?, Thing?>> makers = new();
+
+    /// <summary>Adds a maker: it answers null for a kind it does not make.</summary>
+    public static void Add(System.Func<ThingDef, Faction?, Thing?> maker) => makers.Add(maker);
+
+    public static Thing Make(ThingDef def, Faction? owner)
+    {
+        foreach (System.Func<ThingDef, Faction?, Thing?> maker in makers)
+            if (maker(def, owner) is { } made) return made;
+        Thing thing = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
+        if (owner != null && thing.def.CanHaveFaction) thing.SetFaction(owner);
+        return thing;
     }
 }

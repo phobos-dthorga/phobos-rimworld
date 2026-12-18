@@ -17,6 +17,8 @@ own pictures until hers are drawn. No setting is new or changed. Needs D'thorga 
 - **Her own floors**: deck plating under everything, and a rubber mat and a wood deck that can be laid only on her deck.
 - **The measuring hull has her rooms**: go aboard onto her main deck, through the trunk to her plant room, and out by the hatch under her
   sail. Her window shows her weight, trim and list, power, heat, air and noise, and holds her dive when she is too heavy or out of level.
+- **Her frame becomes a boat at stage 4**: once her fixed pieces stand, she lies in the drained dock as a boat, to be gone aboard and fitted
+  out, and floats once the dock is flooded. Her window says "In dock". For now she becomes the measuring hull, until her own is drawn.
 
 ### Save compatibility
 

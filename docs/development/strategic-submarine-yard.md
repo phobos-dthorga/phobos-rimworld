@@ -2,8 +2,9 @@
 
 **Status (18 Dec 2026):** **the dry dock is built** (YD1, YD2, YD4 and YD8: D'thorga Vehicles 0.164.0, Framework 0.773.0; [the first
 slice](#the-first-slice-the-dry-dock-18-dec-2026)), **and her build in stages** (YD3, YD5's first four stages, YD7 and YD10: Framework
-0.778.0, D'thorga Submarines 0.6.0; [the second slice](#the-second-slice-her-stages-18-dec-2026)), laid down by a dev button until she
-becomes a vehicle (YD6, next) and has her research (YD14); **the rest is designed, not yet built**. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
+0.778.0, D'thorga Submarines 0.6.0; [the second slice](#the-second-slice-her-stages-18-dec-2026)), **and her frame becomes a vehicle at
+stage 4** (YD6: Framework 0.782.0, D'thorga Submarines 0.7.0; [as built](#as-built-she-becomes-a-vehicle-yd6-18-dec-2026)), the measuring
+hull until her own vehicle is drawn. She is laid down by a dev button until she has her research (YD14); **the rest is designed, not yet built**. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
 which the owner opened for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
 feature-complete as soon as possible"). Rows YD1 to YD34. **The owner answered all eleven cards on 17 Dec 2026** ([the cards](#the-cards)):
 ten as the agent leaned, and one against it: **her hull sections are also sold by towns with a shipyard hall** (YD25). The rows below
@@ -268,6 +269,24 @@ Asked on 18 Dec 2026 and **answered by the owner the same day, all five as the a
 | `yd-stage-goods` | Steel, plasteel and components now, swapped for her own parts by parts bill in Part two; nothing until her own parts exist | **Stand-ins now** | The stages and their hauling can be tried now; the swap changes only the stage Defs' goods |
 | `yd-raid-aim` | Raiders hit her as any building for now, an aim of faction attacks later; add her as an aim of faction attacks now | **As any building for now** | A new aim belongs to faction attacks' own order of aims (`RaidAims`), in D'thorga Signals and Society, and needs her to be buildable first |
 | `yd-frame-down` | All of the stage under way's goods back and the game's share of the finished stages'; only the stage under way's goods; the game's share of everything | **Stage under way whole, the game's share of the rest** | Goods not yet built in are still lying there; what is built in comes back as any building's does |
+
+## As built: she becomes a vehicle (YD6, 18 Dec 2026)
+
+**Built in Framework 0.782.0 and D'thorga Submarines 0.7.0** [A unless marked]:
+
+- **`PhobosStagedBuildExtension.becomes`** names what a frame gives way to once every stage stands. The frame's last stage makes it, then
+  removes itself and sets it down where it stood, turned as it was, with its owner and still selected, as the game's own frames give way to
+  their building in the builder's last moment of work. It is made before the frame goes, so a failure leaves the finished frame standing and
+  says so in the log. A message and a seen-in-play note say what it became.
+- **The core cannot make a vehicle**, so `StagedBuildMakers` takes a maker from any part that can: the vehicle tie-in's `StagedVehicles`
+  makes one as Vehicle Framework does. Anything no maker takes is made as the game makes any thing.
+- **Her frame becomes `PhobosSubmarines_MeasuringHull` for now**, which carries her rooms and budgets
+  ([the hull record](strategic-submarine-hull.md#as-built-her-rooms-on-the-measuring-hull-18-dec-2026)): her own vehicle waits on her outside
+  picture (`assets/phobos-submarines/requests/hull-paid.json`), since no vehicle of ours ships with stand-in art. Both are 9 by 45.
+- **Lying in the drained dock** she cannot move (the floor is not water) and can be gone aboard and fitted out at once. Her window says
+  "In dock" while she lies in a dock's basin, read from the dock without changing it.
+- **Not built yet**: stage 5 (her machinery) worked round her vehicle, and with it whether the dock holds its flooding until stage 5 stands
+  (card yd-flood-before-machinery); today flooding floats her as any boat. What she becomes until she is drawn is card yd-becomes-which.
 
 ## Part two: parts and research (SB67; YD11 to YD16)
 

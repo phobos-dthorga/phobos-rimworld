@@ -79,6 +79,7 @@ changed.
   beside her, and a room nobody is in closes with everything kept, costing nothing until someone goes in again. Inside, only her own floors
   go down, and nothing the game would not carry on a gravship. Her window shows her budgets, in words in Plain mode; too much weight, or a
   bow, stern or side too heavy, greys her dive with the reason.
+- **A frame built in stages can become something else once its last stage stands**: a building, or a vehicle, set down where the frame stood.
 
 ### For modders
 
@@ -87,6 +88,8 @@ changed.
 - CompProperties_PhobosHullRooms (vehicle tie-in, Hulls/HullRooms.cs): a vehicle's rooms by key and plan, the first boarded from outside, and
   her budget figures. Each room is a room that closes. The core lays a room from its plan (Rooms/HullLayout.cs: GenStep_PhobosHullLayout,
   Building_PhobosHullHatch, IPhobosHullHost) and keeps other floors off it with one postfix on GenConstruct.CanPlaceBlueprintAt_NewTemp.
+- PhobosStagedBuildExtension.becomes names what a frame gives way to; StagedBuildMakers (Buildings/StagedBuild.cs) lets a part make a kind
+  of thing the core cannot, as the vehicle tie-in's StagedVehicles makes vehicles.
 
 ## [0.779.0] - 2026-12-18 - Draft
 
