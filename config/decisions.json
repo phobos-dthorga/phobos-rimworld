@@ -89,6 +89,131 @@
       "why": "Her only side room lies under its hatch, so the two give the same answer today; the own-place figure is worth adding when a second side room comes.",
       "from": "docs/development/strategic-submarine-hull.md",
       "asked": "2026-12-18"
+    },
+    {
+      "id": "wm-burst-oil-burns",
+      "question": "Working machines' hydraulics: should a burst hose leave burning oil on the ground?",
+      "context": "Built: a burst hose loses a quarter of the oil at once and more each hour, with a drip of dark puffs. The design says the oil burns as fuel does, which needs no setting by your rule of 16 Dec 2026. Not built yet.",
+      "options": [
+        {
+          "id": "puddle-burns",
+          "label": "A puddle of oil that burns, as spilt chemfuel does",
+          "detail": "A burst near a fire or a hot exhaust can start one; cleaned like any filth"
+        },
+        {
+          "id": "puddle-only",
+          "label": "A puddle that only needs cleaning",
+          "detail": "No fire risk; a mess and the oil lost"
+        },
+        {
+          "id": "as-built",
+          "label": "No puddle, as built",
+          "detail": "The loss shows in the reading and the drip only"
+        }
+      ],
+      "lean": "puddle-burns",
+      "why": "It is what the design promised and what real hydraulic oil does near heat; RimWorld already burns spilt fuel, so it adds danger without a new rule.",
+      "from": "docs/development/vehicle-working-machines.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "wm-flow-sharing",
+      "question": "Working machines' hydraulics: should two jobs at once share the pump's flow?",
+      "context": "The design's 'flow shared' row: two jobs at once each go slower, one at a time at full speed. Not built: today each job works at the machine's whole power to work. Today only the Fossor would run two jobs at once.",
+      "options": [
+        {
+          "id": "with-fossor",
+          "label": "Build it with the Fossor",
+          "detail": "It first matters when one machine can dig and swing at once"
+        },
+        {
+          "id": "now",
+          "label": "Build it now, for every machine",
+          "detail": "No machine runs two hydraulic jobs at once yet, so nothing would change today"
+        },
+        {
+          "id": "never",
+          "label": "Leave it out",
+          "detail": "Each job at the machine's full power to work"
+        }
+      ],
+      "lean": "with-fossor",
+      "why": "No machine of ours can run two hydraulic jobs at once yet, so building it now changes nothing a player sees and costs a reading on every look.",
+      "from": "docs/development/vehicle-working-machines.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "wm-ground-wear",
+      "question": "Working machines: should the ground worked change how fast oil dirties and tools wear?",
+      "context": "Built: oil dirties and the drill bit wears by hours of work alone, dust and rock alike. The design reads the ground once for each cell worked: rock ten times as fast as soil for bucket teeth.",
+      "options": [
+        {
+          "id": "with-fossor",
+          "label": "Read the ground with the Fossor",
+          "detail": "Its digging reads each cell anyway; the Kelly's bit and the hydraulics take the same reading then"
+        },
+        {
+          "id": "now",
+          "label": "Read it now for the Kelly's bit",
+          "detail": "A road contract on a mountain tile wears the bit faster than one on a plain"
+        },
+        {
+          "id": "hours-only",
+          "label": "Hours only, as built",
+          "detail": "Simpler; the ground never matters"
+        }
+      ],
+      "lean": "with-fossor",
+      "why": "The Fossor is the first machine that works cell by cell; reading the ground there once serves every system, where a reading for the Kelly alone would be thrown away later.",
+      "from": "docs/development/vehicle-working-machines.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "wm-hydraulic-figures",
+      "question": "Working machines' hydraulics: are the authored figures right for play?",
+      "context": "Built [A]: steady work holds the oil about 45 degrees above the air (it heats 45 degrees an hour of work and cools toward the air), so it runs hot only in weather above about 37 degrees; over 82 degrees work at 75 %, at 95 rest until cool. A filter wants changing after about 80 hours of work, hoses after about 600 (twice as fast hot). The dock gate's pumps work at its power to work.",
+      "options": [
+        {
+          "id": "as-built",
+          "label": "Keep them as built",
+          "detail": "Heat matters in hot climates and summers; dirt and hoses everywhere"
+        },
+        {
+          "id": "gentler",
+          "label": "Halve the heat, dirt and hose ageing",
+          "detail": "Pauses and services come half as often"
+        },
+        {
+          "id": "harsher",
+          "label": "Double them",
+          "detail": "Oil runs hot even below freezing outside, so hydraulics need watching on every long job"
+        }
+      ],
+      "lean": "as-built",
+      "why": "They follow the real makers' figures in spirit, and 'How fast they wear' already lets a player halve or double the dirt and hose wear without a new setting.",
+      "from": "docs/development/vehicle-working-machines.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "wm-effects-setting-buildings",
+      "question": "Should the vehicles' 'Vehicle effects' setting also set how much buildings' fault signs show?",
+      "context": "Built: building signs (smoke, drips) follow 'Vehicle effects' in D'thorga Framework's vehicle settings when Vehicle Framework is installed, and show in full without it. A building has no setting of its own for them.",
+      "options": [
+        {
+          "id": "one-setting",
+          "label": "One setting for both, as built",
+          "detail": "Relabel it 'Machine effects' later, so it says what it covers"
+        },
+        {
+          "id": "own-setting",
+          "label": "A setting of its own for buildings",
+          "detail": "On the core's settings page, read with or without Vehicle Framework"
+        }
+      ],
+      "lean": "own-setting",
+      "why": "A player without Vehicle Framework has no way to turn the signs down today, and a setting on the vehicles' page is an odd place to look for a building's smoke.",
+      "from": "docs/development/vehicle-working-machines.md",
+      "asked": "2026-12-18"
     }
   ]
 }
