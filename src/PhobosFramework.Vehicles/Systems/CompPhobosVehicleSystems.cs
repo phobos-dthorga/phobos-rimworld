@@ -241,6 +241,10 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     /// </summary>
     public float PowerToWork => MachineWorkPower.Of(this);
 
+    /// <summary>What one job gets of that power, with its other hydraulic jobs at once sharing the pump's flow (Framework 0.785.0, card
+    /// wm-flow-sharing): what a mast's, boom's, body's or grab's pace reads. The same as <see cref="PowerToWork"/> with one job at a time.</summary>
+    public float PowerToWorkEach => MachineWorkPower.Each(this);
+
     /// <summary>Why its working gear cannot work now, or null: too little hydraulic fluid left, or oil too hot or a filter too blocked to work.</summary>
     public string? HydraulicRefusal()
     {
@@ -1468,6 +1472,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         bool workByModel = true;
         float workPower = 0f;
         float hydraulicWork = 0f;
+        int hydraulicJobs = 0;
         foreach (IVehicleEngineDemand demand in engineDemands)
         {
             if (demand.WantsEngine) workWanted = true;
@@ -1477,11 +1482,17 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
             EngineLoad = Mathf.Max(EngineLoad, demand.EngineDemand);
             workPower = Mathf.Max(workPower, demand.WorkPowerShare);
             // Framework 0.784.0: how hard the working gear works, for the hydraulics' oil heat, dirt and hoses (not a generator set's turning).
-            if (demand.WorksHydraulics) hydraulicWork = Mathf.Max(hydraulicWork, demand.EngineDemand);
+            if (demand.WorksHydraulics)
+            {
+                hydraulicWork = Mathf.Max(hydraulicWork, demand.EngineDemand);
+                // Framework 0.785.0 (card wm-flow-sharing): each such job working now shares the pump's flow.
+                hydraulicJobs++;
+            }
             workByModel &= demand.FuelFromModel;
         }
         WorkPowerShare = WorkTurningEngine ? workPower : 0f;
         HydraulicWork = WorkTurningEngine ? hydraulicWork : 0f;
+        HydraulicJobs = WorkTurningEngine ? hydraulicJobs : 0;
         WorkFuelFromModel = WorkTurningEngine && workByModel && ModelBurnsWorkFuel;
         // T6 (Framework 0.106.0): whether the engine turned at the last look that still found fuel; frozen once the tank is empty, so a
         // tank that ran dry under a running engine is told from one drained while parked. Derived, never saved.
@@ -1581,6 +1592,9 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     /// <summary>How hard its hydraulic working gear works now, 0 to 1 (Framework 0.784.0): the highest demand of a set-up work that runs on the
     /// hydraulics, 0 at rest. Derived each look, never saved.</summary>
     public float HydraulicWork { get; private set; }
+
+    /// <summary>How many of its hydraulic jobs worked at the last look (Framework 0.785.0, card wm-flow-sharing): they share the pump's flow.</summary>
+    public int HydraulicJobs { get; private set; }
 
     /// <summary>Whether a reading means anything on this vehicle, for the tabs and the diagnosis: a ground-only one does not on an aircraft.</summary>
     public bool Shows(QuantitySpec quantity) => !quantity.groundOnly || Powertrain?.IsAircraft != true;
@@ -3690,6 +3704,8 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
     bool IMachineDrive.DriveRunning => EngineRunning;
 
     float IMachineDrive.WorkShare => HydraulicWork;
+
+    int IMachineDrive.JobsAtOnce => Mathf.Max(1, HydraulicJobs);
 
     void IMachineSignals.PlayOnce(SoundDef? sound) => VehicleSystemSounds.PlayOnce(this, sound);
 

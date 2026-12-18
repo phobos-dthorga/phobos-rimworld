@@ -362,7 +362,8 @@ public sealed class CompPhobosDryDock : ThingComp
         machine?.Worked(GenTicks.TickRareInterval);
         held = DockRefusal.None;
         bool flooding = pumping == DockPumping.Flooding;
-        int cells = DryDockRule.Step((flooding ? FloodRate : DrainRate) * powerToWork, GenTicks.TickRareInterval, ref carry);
+        // Framework 0.785.0 (card wm-flow-sharing): the pace is what one job gets of the pump's flow; the gate runs one job, so it is the whole.
+        int cells = DryDockRule.Step((flooding ? FloodRate : DrainRate) * MachineWorkPower.Each(machine), GenTicks.TickRareInterval, ref carry);
         if (cells <= 0) return;
         Move(cells, flooding);
         Forget();

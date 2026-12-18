@@ -359,7 +359,7 @@ public class CompPhobosTipper : CompPhobosSetUp, IVehicleEngineDemand, IVehicleG
         }
         // Just after a load, the run has not yet handed back what it tips: put nothing down until it has.
         if (tipForRun && tipWhich == null) return;
-        int things = TipRule.WholeThings(ref allowance, Vehicle.GetStatValue(TipperDefOf.Phobos_TipRate) * (Systems?.PowerToWork ?? 1f), SecondsPerRareTick);
+        int things = TipRule.WholeThings(ref allowance, Vehicle.GetStatValue(TipperDefOf.Phobos_TipRate) * (Systems?.PowerToWorkEach ?? 1f), SecondsPerRareTick);
         if (things > 0) VehicleWorkSounds.Play(Vehicle, "Slide");
         List<IntVec3> fan = things > 0 ? Fan().ToList() : new List<IntVec3>();
         for (int i = 0; i < things; i++)
@@ -701,7 +701,7 @@ public class CompPhobosTipper : CompPhobosSetUp, IVehicleEngineDemand, IVehicleG
         // Just after a load, the run has not yet handed back what it wants: lift nothing until it has.
         if (grabForRun && grabWanted == null) return;
         float perSecond = Rules.grabSecondsPerLift > 0f ? 1f / Rules.grabSecondsPerLift : 1f;
-        int lifts = TipRule.WholeThings(ref allowance, perSecond * (Systems?.PowerToWork ?? 1f), SecondsPerRareTick);
+        int lifts = TipRule.WholeThings(ref allowance, perSecond * (Systems?.PowerToWorkEach ?? 1f), SecondsPerRareTick);
         for (int i = 0; i < lifts; i++)
         {
             float free = FreeKilograms;

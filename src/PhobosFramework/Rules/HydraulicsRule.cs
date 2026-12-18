@@ -27,4 +27,11 @@ public static class HydraulicsRule
         HydraulicFigures.Harsher => 2.0,
         _ => 1.0,
     };
+
+    /// <summary>
+    /// The share of the pump's flow each job gets with this many running at once (Framework 0.785.0; the owner's card wm-flow-sharing of 18 Dec
+    /// 2026, "Build it now, for every machine"): one job, or none, the whole of it; two jobs half each, three a third. A simplification [A]: a real
+    /// pump's flow is split by the valves to the rams, so jobs together go no faster than one alone, and no job is favoured.
+    /// </summary>
+    public static double FlowShare(int jobsAtOnce) => jobsAtOnce <= 1 ? 1.0 : 1.0 / jobsAtOnce;
 }

@@ -190,8 +190,9 @@ Framework 0.784.0 and D'thorga Vehicles 0.166.0, the finishing plan's step 1. Ev
 - **What the dock gate does with it**: the pumps flood and drain at the gate's power to work, and hold, saying why, while it is below the hydraulic floor (the vehicles' 0.2).
 - **The drill bit is the first wearing tool**: its 0.25 an hour is kept, now scaled by **"How fast they wear"** and stopped by **"Parts of working machines wear"** off, as every
   other wear is; a bit below half its health drills at 75 %, below a quarter at half.
-- **Not built yet**: two jobs sharing the pump's flow; the ground read for dirt and tool wear (dust and rock wear alike for now); a burst hose's oil as burning filth; the
-  balance rule's shading and refusals, which wait for the grapple and the crane. Their questions are cards in `config/decisions.json`.
+- **Not built yet**: the ground read for dirt and tool wear (dust and rock wear alike for now), which waits for the Fossor; a burst hose's oil as burning filth; the
+  balance rule's shading and refusals, which wait for the grapple and the crane. **Two jobs sharing the pump's flow** came in Framework 0.785.0
+  ([the owner's answers](#the-owners-answers-18-dec-2026)).
 
 ## The owner's answers (18 Dec 2026)
 
@@ -200,6 +201,7 @@ Asked by question cards on D'thorga Companion's Decisions page the day step 1 wa
 | Card | Options offered | The agent's lean [A] | The owner chose [O] | Built |
 | --- | --- | --- | --- | --- |
 | `wm-effects-setting-buildings` | One setting for both, as built (relabelled "Machine effects" later); a setting of its own for buildings | Its own | **A setting of its own for buildings** | Framework 0.785.0: **Fault signs on buildings**, on or off (a fault's sign is never thinned, so Light would do nothing on a building) |
+| `wm-flow-sharing` | Build it with the Fossor; build it now, for every machine; leave it out | With the Fossor | **Build it now, for every machine** | Framework 0.785.0: jobs at once split the pump's flow evenly (`HydraulicsRule.FlowShare`, `MachineWorkPower.Each`); a vehicle counts its hydraulic jobs working at each look, a building runs one. No machine runs two yet |
 | `wm-hydraulic-figures` | Keep them as built; halve the heat, dirt and hose ageing; double them | As built | **Keep them as built, as a setting for the player with as built the default** | Framework 0.785.0: **How hard hydraulics run**, gentler, as built or harsher, a factor on the three flows (`Input_HydraulicPace` in `Machines/MachineDrive.cs`, `HydraulicsRule.Pace`); dirt and hoses still follow "How fast they wear" too |
 | `wm-ground-wear` | Read the ground with the Fossor; read it now for the Kelly's bit; hours only | With the Fossor | **Read the ground with the Fossor** | Waits for the Fossor's digging |
 

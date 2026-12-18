@@ -100,7 +100,7 @@ public abstract class CompPhobosRigWork : CompPhobosSetUp, IVehicleEngineDemand
     public float OverdriveFactor => OverdriveRule.Rate(1f, overdrive, RigProps.overdriveFactor);
     /// <summary>What the work rate is multiplied by now: overdrive, and the vehicle's power to work a mast or a boom (T1, Framework 0.73.0; since
     /// 0.784.0 the one question, which the shared hydraulics answer from their fluid, oil heat and filter).</summary>
-    public float WorkPace => OverdriveFactor * (Systems?.PowerToWork ?? 1f);
+    public float WorkPace => OverdriveFactor * (Systems?.PowerToWorkEach ?? 1f);
     /// <summary>What a subclass's engine demand becomes under overdrive: flat out.</summary>
     protected float Demand(float usual) => overdrive ? 1f : usual;
     protected abstract float FuelPerDay { get; }

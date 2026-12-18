@@ -15,6 +15,10 @@ public interface IMachineDrive
     /// <summary>How hard its working gear worked over the last look, 0 to 1: a vehicle's set-up work (a mast, a boom, a tipping body), the share
     /// of the time a building was worked at. Not its drive alone: an engine idling with nothing to lift works nothing.</summary>
     float WorkShare { get; }
+
+    /// <summary>How many hydraulic jobs its working gear runs at once, sharing the pump's flow (Framework 0.785.0, card wm-flow-sharing): a vehicle's
+    /// mast, boom, body or grab each count while they work. One by default, as a building's single job is.</summary>
+    int JobsAtOnce => 1;
 }
 
 /// <summary>Whether the machine's drive runs: <c>running</c> if so, else <c>off</c> (1 and 0 by default). A vehicle's engine, a building's power.</summary>
@@ -43,6 +47,12 @@ public static class MachineWorkPower
 
     /// <summary>The machine's power to work, or 1 for a machine whose systems do not say.</summary>
     public static float Of(IMachineHost? host) => host != null && host.TryGetQuantity(Quantity, out float share) ? share : 1f;
+
+    /// <summary>What one of its jobs gets of that power while it runs as many jobs at once as it says (Framework 0.785.0; the owner's card
+    /// wm-flow-sharing of 18 Dec 2026): two jobs at once each go at half, one at a time at full (<see cref="Phobos.Framework.Rules.HydraulicsRule.FlowShare"/>).
+    /// A job's pace reads this; a refusal to work at all still reads <see cref="Of"/>.</summary>
+    public static float Each(IMachineHost? host) =>
+        Of(host) * (float)Phobos.Framework.Rules.HydraulicsRule.FlowShare(host is IMachineDrive drive ? drive.JobsAtOnce : 1);
 }
 
 /// <summary>

@@ -14,7 +14,7 @@
     Every figure is authored [A]. The real numbers behind it (makers' and trade-press figures, read through search summaries on 18 Dec 2026): most
     hydraulic failures come from dirty oil; above 82 degrees seals degrade faster; a hose's life halves at 10 degrees over its limit. Simplifications
     [A]: the oil heats, dirties and ages its hoses only while the working gear works, not while a machine merely drives or idles; the ground worked is
-    not read yet (dust and rock wear it alike), and two jobs at once do not yet share the pump's flow.
+    not read yet (dust and rock wear it alike). Two jobs at once share the pump's flow, each at its share (Framework 0.785.0: MachineWorkPower.Each).
   -->
   <Phobos.Framework.Machines.PhobosBuildingSystemDef Name="PhobosMachineBody_Hydraulics" Abstract="True">
     <label>hydraulics</label>

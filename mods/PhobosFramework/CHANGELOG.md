@@ -16,6 +16,8 @@ run" (General, as built) are new, and "Vehicle effects" no longer covers buildin
   machine building's smoke and drips on or off, with or without Vehicle Framework. On by default. "Vehicle effects" now covers vehicles only.
 - **Choose how hard hydraulics run**: "How hard hydraulics run" in D'thorga Framework's General settings sets a working machine's oil heat, filter
   dirt and hose ageing at half, as built (the default) or twice, on vehicles and the dry dock's gate alike.
+- **Two hydraulic jobs at once share the pump**: a machine working two of its rams or motors at once runs each at half speed, and one at a
+  time at full. No machine of ours works two at once yet, so nothing changes today.
 
 ## [0.784.0] - 2026-12-18 - Draft
 

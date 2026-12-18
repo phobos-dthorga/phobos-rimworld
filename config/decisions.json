@@ -26,32 +26,6 @@
       "why": "It is what the design promised and what real hydraulic oil does near heat; RimWorld already burns spilt fuel, so it adds danger without a new rule.",
       "from": "docs/development/vehicle-working-machines.md",
       "asked": "2026-12-18"
-    },
-    {
-      "id": "wm-flow-sharing",
-      "question": "Working machines' hydraulics: should two jobs at once share the pump's flow?",
-      "context": "The design's 'flow shared' row: two jobs at once each go slower, one at a time at full speed. Not built: today each job works at the machine's whole power to work. Today only the Fossor would run two jobs at once.",
-      "options": [
-        {
-          "id": "with-fossor",
-          "label": "Build it with the Fossor",
-          "detail": "It first matters when one machine can dig and swing at once"
-        },
-        {
-          "id": "now",
-          "label": "Build it now, for every machine",
-          "detail": "No machine runs two hydraulic jobs at once yet, so nothing would change today"
-        },
-        {
-          "id": "never",
-          "label": "Leave it out",
-          "detail": "Each job at the machine's full power to work"
-        }
-      ],
-      "lean": "with-fossor",
-      "why": "No machine of ours can run two hydraulic jobs at once yet, so building it now changes nothing a player sees and costs a reading on every look.",
-      "from": "docs/development/vehicle-working-machines.md",
-      "asked": "2026-12-18"
     }
   ]
 }
