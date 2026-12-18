@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "dp",
+    "title": "Design progress",
+    "records": ["docs/development/design-progress.md"],
+    "since": {"phobos-modkit": "1.283.0"}
+  },
+  "slices": [
+    {
+      "id": "dp-s1",
+      "name": "The list format and design-progress list, check and brief in the kit",
+      "state": "firm",
+      "go": {"date": "2026-12-18", "words": "Go ahead with dp-s1"},
+      "rows": ["DP1-DP5", "DP9"],
+      "built": [{"mod": "phobos-modkit", "version": "1.283.0"}]
+    },
+    {
+      "id": "dp-s2",
+      "name": "The gate step against the changelogs, and slices on cards and picks",
+      "state": "firm",
+      "go": "waits",
+      "after": ["dp-s1"],
+      "waits": ["card dp-other-repository: how a slice built in another repository names its changelog"],
+      "rows": ["DP6", "DP7"]
+    },
+    {
+      "id": "dp-s3",
+      "name": "D'thorga Companion's Designs page, and a Home \"Needs you\" row per slice waiting on the owner",
+      "state": "firm",
+      "go": "waits",
+      "after": ["dp-s1"],
+      "rows": ["DP10"]
+    },
+    {
+      "id": "dp-s4",
+      "name": "Seen in play from the test-list verdicts: every named row passed, a count until then",
+      "state": "firm",
+      "go": "waits",
+      "after": ["dp-s1"],
+      "rows": ["DP4"]
+    },
+    {
+      "id": "dp-s5",
+      "name": "Converting the records: the strategic submarine, world industry and faction attacks first, the rest when next touched",
+      "state": "firm",
+      "go": "waits",
+      "after": ["dp-s2"],
+      "rows": ["DP11"]
+    }
+  ]
+}

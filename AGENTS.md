@@ -90,6 +90,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | --- | --- |
 | Which of the owner's answers wait to be acted on, by the record that asked (the session-start hook runs it; any session acts on them) | `python -m phobos_modkit decisions brief --root ../../..` (from `external/phobos-modkit/python`); `decisions list` for the answers |
 | Which screen notes the owner left on RimWorld's pages in D'thorga Companion (the session-start hook runs it; raise each with the owner before other work) | `python -m phobos_modkit screen-notes brief --root ../../..` (same folder); `screen-notes show ID`, then `resolve ID --how ...` once dealt with |
+| How far along each design project is, slice by slice, and what each slice waits on (a go, another slice, art); whether a list in `config/designs/` reads and kept every ID | `python -m phobos_modkit design-progress list --root ../../..` (same folder), `brief`, `check`. **A slice's list changes in the commit that builds it** (claim its file first): `docs/development/design-progress.md` |
 | What the test list waits for; the owner's verdicts | `python scripts/test-pass.py report`; `apply --verdict ... --apply` |
 | Anything in a save | `python scripts/query-save.py` |
 | Whether a save, or the running game, holds a state our rules say it never should | `python scripts/query-save.py checks`; `python scripts/perf.py look-check` (ask first) |

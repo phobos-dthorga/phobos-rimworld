@@ -1,4 +1,20 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "dp-other-repository",
+      "question": "How should a design slice built in another repository name the changelog the gate holds it to?",
+      "context": "The dp project's slices are built outside this repository: dp-s1 in phobos-modkit 1.283.0, dp-s3 in D'thorga Companion. Its list records dp-s1 as built in mod \"phobos-modkit\", which is not one of this repository's products, so dp-s2's gate step (DP7: each built version's changelog names the slice) would not find its changelog.",
+      "options": [
+        {"id": "name-repository", "label": "Name the repository", "detail": "A built entry may add \"repository\": \"phobos-modkit\"; the gate reads that repository's changelog when it is on this PC (a submodule or the games list) and reports, never refuses, when it is not"},
+        {"id": "own-only", "label": "Check our own products only", "detail": "The gate holds only this repository's products to their changelogs; a version of another repository is shown as written and never checked"},
+        {"id": "list-where-built", "label": "List it where it is built", "detail": "A slice built in another repository goes in that repository's own config/designs list; this record's project keeps only slices built here"}
+      ],
+      "lean": "name-repository",
+      "why": "It keeps one project's slices together, as the record and DP9 have them, and still checks what can be checked; the kit already finds sibling repositories through the games list",
+      "from": "docs/development/design-progress.md",
+      "asked": "2026-12-18",
+      "slices": ["dp-s2"]
+    }
+  ]
 }

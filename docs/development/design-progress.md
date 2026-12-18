@@ -1,8 +1,13 @@
 # Design progress: how far along each design record is (18 Dec 2026)
 
-**Status (18 Dec 2026):** its slices are a design only; none of them is built. **The owner answered all seven cards the same day,
-each as the agent leaned** ([the cards](#the-cards)): one JSON list per project in `config/designs/`, a Designs page plus a Home row,
-the active records first, and seen in play when every named row has passed. It now waits only on a go for its first slice, `dp-s1`.
+**Status (18 Dec 2026):** **slice `dp-s1` is built** (the owner's go the same day: "Go ahead with dp-s1"), in phobos-modkit
+1.283.0 and pinned here: the format (one JSON list per project in `config/designs/`, the kit's `docs/design-progress.md`) and
+`design-progress list`, `check` and `brief`. This record's own list is `config/designs/dp.json`, the first project. **`dp-s2` to
+`dp-s5` are not built**: each waits on a go, and `dp-s2` also on card `dp-other-repository` (how a slice built in another
+repository, as `dp-s1` was, names its changelog for the gate). Until `dp-s2` and `dp-s4`, "answered" and "seen in play" are
+not worked out, and `list` leaves them empty. **The owner answered all seven cards on 18 Dec 2026, each as the agent leaned**
+([the cards](#the-cards)): one JSON list per project in `config/designs/`, a Designs page plus a Home row, the active records
+first, and seen in play when every named row has passed.
 The three gaps found while it was written ([found while writing](#found-while-writing-this-record-18-dec-2026-c)) are **built**,
 each a small fix of its own outside these slices: the gate step and one name for a claimed file in phobos-modkit 1.281.0 (pinned
 here), and a Decisions page that says why in D'thorga Companion 0.196.1.
@@ -243,6 +248,11 @@ The owner answered every card on 18 Dec 2026, each as the agent leaned [O]; the 
 | `dp-page` | A Designs page, a Home panel, or both? | A Designs page, plus one Home "Needs you" row per slice waiting on the owner |
 | `dp-convert` | How do the old records convert? | The three active ones first, then each record when next touched |
 | `dp-seen` | When does a slice count as seen in play? | When every test row it names has a passed verdict; counts shown otherwise |
+
+**One new card, raised while building `dp-s1` (18 Dec 2026), waits** [A]: `dp-other-repository` asks how a slice built in another
+repository names the changelog that `dp-s2`'s gate step reads. `dp-s1` was built in phobos-modkit, which is not one of this
+repository's products. The lean is a `repository` field on a built entry, checked when that repository is on the PC and reported
+when it is not. The card names `dp-s2` in its `slices` field, ahead of the reader that will read it.
 
 ## Found while writing this record (18 Dec 2026) [C]
 
