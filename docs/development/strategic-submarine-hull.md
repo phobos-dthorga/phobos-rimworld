@@ -3,7 +3,8 @@
 **Status (18 Dec 2026):** **her plan is built as data** (Framework 0.782.0: `PhobosHullPlanDef`, `HullPlanRule`, `HullBudgetRule`;
 D'thorga Submarines 0.7.0: `HerPlan.xml`, her plan, her plant room's plan, her fixed pieces and her three floors; [as built](#as-built-her-plan-18-dec-2026)).
 D'thorga Submarines 0.1.0 built the mod's frame with **the measuring hull**: a plain 9 by 45 hull on no build menu, for the hub's third
-measurement ([below](#the-measuring-hull)). Her rooms on a hull, the budgets' readout and her own vehicle are not built yet. **Her outside and her structure have a
+measurement ([below](#the-measuring-hull)). **Her rooms and budgets are built on the measuring hull** (Framework 0.782.0, D'thorga Submarines 0.7.0:
+`CompPhobosHullRooms`; [as built](#as-built-her-rooms-on-the-measuring-hull-18-dec-2026)). Her own vehicle waits on her outside picture. **Her outside and her structure have a
 paid art request waiting** for the owner ([pictures](#pictures)). **The owner answered all six `sh-` cards on 16 Dec 2026**
 ([the cards](#the-cards)): four as the agent leaned, and two further: **her balance counts list as well as trim**, and **only floors
 of ours made for her** go on her deck, so two floors joined the request. This is Part B (SB9 to SB20) of [the strategic submarine](strategic-submarine.md), opened for building by
@@ -187,8 +188,37 @@ parts to her compartments from it:
   missile tube, helm and planes, ballast panel, sonar station, plot table, fire control, signals station, main switchboard. Each borrows the game's
   own picture by path, tinted, until her paid sheet `hull-structure` is picked (accepted in `config/art-audit.json`).
 - **Her floors**: deck plating (laid by her plan, never by the player) gives an affordance of hers, `PhobosSubmarines_HerDeck`, which her rubber
-  deck mat and wood deck need, so they can be laid only on her deck. Keeping the game's and other mods' floors off her deck is the hull's
-  rooms' work (next).
+  deck mat and wood deck need, so they can be laid only on her deck. The hull's rooms keep the game's and other mods' floors off it (below).
+
+### As built: her rooms on the measuring hull (18 Dec 2026)
+
+**Built in Framework 0.782.0 and D'thorga Submarines 0.7.0** [A unless marked], on `PhobosSubmarines_MeasuringHull`, since her own vehicle
+waits on her outside picture (no stand-in vehicle art):
+
+- **`CompProperties_PhobosHullRooms`** (vehicle tie-in, `src/PhobosFramework.Vehicles/Hulls/HullRooms.cs`) names her rooms by key and plan:
+  `deck` (her main deck, boarded from outside) and `plant` (her plant room). The keys are saved. Each is a room that closes
+  ([rooms that close](rooms-that-close.md)): a pocket map hanging from her own map, laid out from its plan by the core's
+  `GenStep_PhobosHullLayout` the first time, then closed into its ledger once nobody is in it and set down as it was the next time (bare
+  when its plan is unchanged, RL6). Her plan's own pieces and hatches are fixtures, never set down twice.
+- **Going aboard** is a right-click on her (**Go aboard**), which opens her deck and brings the colonist in at the hatch under her sail.
+  **Hatches** (`Building_PhobosHullHatch`, the game's simple door tinted, as the walk-in machines' hatch) join the rooms: right-click one to
+  go through; the room beyond opens on the way, and the colonist comes out at its hatch back. The hatch outside sets them beside her, and
+  refuses while she is off any map. **Look inside** opens her deck and shows it; a room stays open while the player looks at it or anyone is
+  in it, or always with **Keep her rooms open** on.
+- **Only her floors** (SH11, the owner's card sh-free-floor): one postfix on `GenConstruct.CanPlaceBlueprintAt_NewTemp` refuses any floor her
+  plan does not allow, and any thing the game would not carry on a gravship (`bringAlongOnGravship`, SB14), with the reason. It costs one
+  dictionary look-up a placement on every other map.
+- **The census** runs at her rare look every tenth time (an in-game hour) and when a room closes: every item, building and person in her
+  rooms, open or closed (a closed room's from its ledger), less her fixed pieces. A thing's mass sits at its cell on her plan; a side room's
+  at the hatch that leads to it from her deck (a simplification until each room has its place along her). Power is what powered machines
+  draw and make, air what running air plants serve, noise the running loud machines heard together, cooling her figure in the sea's
+  temperature. Her figures in her Def: lift 150 t, trim reach 1,500,000 kg cells, list reach 200,000, cooling 250 kW, air for 6, quiet
+  40 dB, all [A].
+- **Her window** says "In dock" in a dry dock's basin, which rooms are open, and the five budgets as figures; in Plain mode in words, never a
+  decibel. **Only weight, trim and list refuse anything, and only a dive** (the owner's card sh-over-budget): `CompPhobosSubmersible`'s dive
+  and depth orders ask `HullRooms.DiveRefusal` and grey with its reason.
+- **Not built yet**: the slower dive near a limit (the window says her tanks are near their limit; it waits on the dive's own pace), her own vehicle and its berth (SB10,
+  SB11), each room's own place along her for the census, and what Part C's plant adds to heat and power.
 
 ### Her fixed pieces (SB13) [O for fixed, the list A]
 

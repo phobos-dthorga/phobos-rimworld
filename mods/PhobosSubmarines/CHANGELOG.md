@@ -15,6 +15,8 @@ own pictures until hers are drawn. No setting is new or changed. Needs D'thorga 
 - **Her deck is planned**: two pressure hulls side by side with eight tubes and the control room between them, eleven compartments behind
   watertight doors, four cross passages, her hatch under the sail, the switchboard and the trunk to a plant room of her own.
 - **Her own floors**: deck plating under everything, and a rubber mat and a wood deck that can be laid only on her deck.
+- **The measuring hull has her rooms**: go aboard onto her main deck, through the trunk to her plant room, and out by the hatch under her
+  sail. Her window shows her weight, trim and list, power, heat, air and noise, and holds her dive when she is too heavy or out of level.
 
 ### Save compatibility
 

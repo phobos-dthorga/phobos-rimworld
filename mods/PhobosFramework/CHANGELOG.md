@@ -43,11 +43,18 @@ changed.
   from her hatch.
 - **A boat with a plan has five budgets**: weight with trim and list, power, cooling, air and quiet, worked out from what is built and who is
   aboard. Over one she still sails and does less; only too much weight, or a bow, stern or side too heavy, stops a dive.
+- **A vehicle's rooms laid out from plans open as you go aboard and close once empty**: a hatch joins each room to the next and leads out
+  beside her, and a room nobody is in closes with everything kept, costing nothing until someone goes in again. Inside, only her own floors
+  go down, and nothing the game would not carry on a gravship. Her window shows her budgets, in words in Plain mode; too much weight, or a
+  bow, stern or side too heavy, greys her dive with the reason.
 
 ### For modders
 
 - PhobosHullPlanDef (Rooms/HullPlans.cs): rows of one character a cell, pieces and hatches by mark, compartments and places of advice by columns
   and rows, a floor and the only other floors allowed on it. Read by Rules/HullPlanRule; the budgets are Rules/HullBudgetRule.
+- CompProperties_PhobosHullRooms (vehicle tie-in, Hulls/HullRooms.cs): a vehicle's rooms by key and plan, the first boarded from outside, and
+  her budget figures. Each room is a room that closes. The core lays a room from its plan (Rooms/HullLayout.cs: GenStep_PhobosHullLayout,
+  Building_PhobosHullHatch, IPhobosHullHost) and keeps other floors off it with one postfix on GenConstruct.CanPlaceBlueprintAt_NewTemp.
 
 ## [0.779.0] - 2026-12-18 - Draft
 

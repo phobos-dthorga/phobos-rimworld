@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Rooms laid out from a hull plan (Framework 0.782.0; docs/development/strategic-submarine-hull.md, "Her rooms"). -->
+  <PhobosHull_FloorNotHers>{FLOOR} cannot be laid in the {ROOM}: only floors made for it go down here.</PhobosHull_FloorNotHers>
+  <PhobosHull_NotCarried>{THING} cannot go in here: it would not stay put when she moves.</PhobosHull_NotCarried>
+  <PhobosHull_HatchLeads>Leads to {PLACE}.</PhobosHull_HatchLeads>
+  <PhobosHull_GoThrough>Go through to {PLACE}</PhobosHull_GoThrough>
+  <PhobosHull_CannotGoThrough>Cannot go through to {PLACE}: {REASON}</PhobosHull_CannotGoThrough>
+</LanguageData>

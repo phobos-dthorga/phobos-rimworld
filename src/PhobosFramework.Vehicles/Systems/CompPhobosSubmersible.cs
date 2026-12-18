@@ -363,6 +363,8 @@ public class CompPhobosSubmersible : VehicleComp
         if (!Vehicle.HasEnoughOperators) return "PhobosSubmersible_RefuseCrew".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
         if (Control < Props.controlFloor) return "PhobosSubmersible_RefusePart".Translate(WeakestPartLabel.Named("PART")).Resolve();
         if (!DiveRule.EnoughToDive(Reserve, Capacity, Props.minimumReserveShare)) return "PhobosSubmersible_RefuseReserve".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        // A hull with rooms (Framework 0.782.0): her weight, trim and list refuse a dive, and nothing else of her budgets ever does.
+        if (HullRooms.DiveRefusal(Vehicle) is { } loaded) return loaded;
         return DeepestRungHere() > 0 ? null : ReachRefusal(1) ?? Shallow;
     }
 
@@ -376,6 +378,7 @@ public class CompPhobosSubmersible : VehicleComp
         if (!Vehicle.HasEnoughOperators) return "PhobosSubmersible_RefuseCrew".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
         if (Control < Props.controlFloor) return "PhobosSubmersible_RefusePart".Translate(WeakestPartLabel.Named("PART")).Resolve();
         if (!Down && !DiveRule.EnoughToDive(Reserve, Capacity, Props.minimumReserveShare)) return "PhobosSubmersible_RefuseReserve".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        if (!Down && HullRooms.DiveRefusal(Vehicle) is { } loaded) return loaded;
         return ReachRefusal(index);
     }
 

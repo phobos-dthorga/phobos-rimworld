@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Framework 0.782.0 (docs/development/strategic-submarine-hull.md, "Her rooms"): going aboard a vehicle whose inside is drawn as hull plans. -->
+  <JobDef>
+    <defName>PhobosHullRooms_Board</defName>
+    <driverClass>Phobos.VehicleSystems.JobDriver_PhobosBoardHull</driverClass>
+    <reportString>going aboard TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+</Defs>

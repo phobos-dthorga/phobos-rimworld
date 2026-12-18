@@ -821,6 +821,8 @@
     "2718": [{"key": "radio.industry-prices", "expect": {"low": ">= 0.6", "high": "<= 1.6"}}],
     "2719": [{"key": "radio.economy-measured", "variant": "goods"}],
     "2717": [{"key": "framework.staged-build.stage", "variant": "4", "expect": {"stage": "= 4", "stages": "= 4"}}],
+    "2730": {"parts": {"laid out": [{"key": "vehicles.hull-room-laid", "variant": "deck"}], "boarded": ["vehicles.hull-room-boarded"], "through a hatch": [{"key": "vehicles.hull-room-through", "variant": "plant"}], "out": ["vehicles.hull-room-out"], "the empty room closes": [{"key": "vehicles.hull-room-closed", "variant": "empty"}], "opened as it was": [{"key": "vehicles.hull-room-opened", "variant": "same-plan"}]}},
+    "2732": {"parts": {"the census": [{"key": "vehicles.hull-census", "expect": {"massKg": "> 0"}}], "the dive held": [{"key": "vehicles.hull-census", "variant": "NotLevelTrim", "expect": {"trimShare": "> 1"}}]}},
     "2682": {"parts": {
       "sets solid": [{"key": "framework.heated-line", "variant": "set", "detail": "PhobosChemistry_HeatedPipe*"}],
       "runs again": [{"key": "framework.heated-line", "variant": "runs", "detail": "PhobosChemistry_HeatedPipe*"}]

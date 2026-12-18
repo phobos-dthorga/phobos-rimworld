@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A vehicle's rooms laid out from hull plans, and her five budgets (Framework 0.782.0; docs/development/strategic-submarine-hull.md). -->
+  <PhobosHullRooms_Outside>outside, beside {VEHICLE}</PhobosHullRooms_Outside>
+  <PhobosHullRooms_NotHere>{VEHICLE} is not here.</PhobosHullRooms_NotHere>
+  <PhobosHullRooms_NotOurs>{VEHICLE} is not ours to board.</PhobosHullRooms_NotOurs>
+  <PhobosHullRooms_NoPlan>{VEHICLE} has no sound plan for this room.</PhobosHullRooms_NoPlan>
+  <PhobosHullRooms_NotOpen>{PLACE} is not open.</PhobosHullRooms_NotOpen>
+  <PhobosHullRooms_NoGame>There is no game to hold the room in.</PhobosHullRooms_NoGame>
+  <PhobosHullRooms_OutUnderWay>{VEHICLE} is under way: there is nowhere outside to step out to.</PhobosHullRooms_OutUnderWay>
+  <PhobosHullRooms_NoSuchRoom>That hatch leads nowhere now.</PhobosHullRooms_NoSuchRoom>
+  <PhobosHullRooms_CouldNotOpen>{PLACE} could not be opened.</PhobosHullRooms_CouldNotOpen>
+  <PhobosHullRooms_Board>Go aboard {VEHICLE}</PhobosHullRooms_Board>
+  <PhobosHullRooms_CannotBoard>Cannot go aboard {VEHICLE}: {REASON}</PhobosHullRooms_CannotBoard>
+  <PhobosHullRooms_Gone>{VEHICLE} is gone: everyone and everything aboard her was set down here.</PhobosHullRooms_Gone>
+
+  <PhobosHullRooms_InDock>In dock.</PhobosHullRooms_InDock>
+  <PhobosHullRooms_OpenNow>Open now: {PLACES}.</PhobosHullRooms_OpenNow>
+  <PhobosHullRooms_DiveFree>She can dive.</PhobosHullRooms_DiveFree>
+  <PhobosHullRooms_DiveSlow>She can dive, but her tanks are near their limit.</PhobosHullRooms_DiveSlow>
+  <PhobosHullRooms_DiveTooHeavy>{VEHICLE} cannot dive: she is heavier than her ballast tanks can lift. Take weight off her.</PhobosHullRooms_DiveTooHeavy>
+  <PhobosHullRooms_DiveTrim>{VEHICLE} cannot dive: she is too heavy at one end for her trim tanks to level. Move weight toward her middle.</PhobosHullRooms_DiveTrim>
+  <PhobosHullRooms_DiveList>{VEHICLE} cannot dive: she is too heavy on one side for her trim tanks to level. Move weight across.</PhobosHullRooms_DiveList>
+  <PhobosHullRooms_PlainPowerShort>Her machines want more power than she makes.</PhobosHullRooms_PlainPowerShort>
+  <PhobosHullRooms_PlainHot>She makes more heat than her cooling takes away.</PhobosHullRooms_PlainHot>
+  <PhobosHullRooms_PlainAirShort>More people aboard than her air serves.</PhobosHullRooms_PlainAirShort>
+  <PhobosHullRooms_PlainSilent>Silent: no machine running.</PhobosHullRooms_PlainSilent>
+  <PhobosHullRooms_PlainQuiet>Quiet: hard to hear from outside her.</PhobosHullRooms_PlainQuiet>
+  <PhobosHullRooms_PlainHeard>Loud: her machines can be heard from outside her.</PhobosHullRooms_PlainHeard>
+  <PhobosHullRooms_Weight>Weight aboard: {KG} kg, {SHARE} of what her ballast tanks lift.</PhobosHullRooms_Weight>
+  <PhobosHullRooms_Level>Trim: {TRIM} of her tanks' reach, list: {LIST}. {DIVE}</PhobosHullRooms_Level>
+  <PhobosHullRooms_Power>Power: {DRAWN} W drawn, {MADE} W made.</PhobosHullRooms_Power>
+  <PhobosHullRooms_Cooling>Heat: {HEAT} W made, {COOLING} W taken away by the sea.</PhobosHullRooms_Cooling>
+  <PhobosHullRooms_Air>Air: {PEOPLE} people aboard, enough for {SERVES}.</PhobosHullRooms_Air>
+  <PhobosHullRooms_Noise>Heard outside her: {DB} dB.</PhobosHullRooms_Noise>
+
+  <PhobosHullRooms_Look>Look inside: {PLACE}</PhobosHullRooms_Look>
+  <PhobosHullRooms_LookDesc>Open {PLACE} of {VEHICLE} and look inside. It stays open while you look, or while anyone is in it.</PhobosHullRooms_LookDesc>
+  <PhobosHullRooms_KeepOpen>Keep her rooms open</PhobosHullRooms_KeepOpen>
+  <PhobosHullRooms_KeepOpenDesc>While on, the rooms of {VEHICLE} stay open with nobody in them, to be fitted out from a distance. While off, a room nobody is in closes with everything kept, and costs nothing until someone goes in again.</PhobosHullRooms_KeepOpenDesc>
+</LanguageData>

@@ -217,6 +217,30 @@
         <look>PhobosLaunch_ColdSilo</look>
         <bodyTexPath>Phobos/Radio/Things/SkyGear/SatelliteMissile</bodyTexPath>
       </li>
+      <!-- Her rooms (Submarines 0.7.0; docs/development/strategic-submarine-hull.md, SB17 to SB20): her main deck, boarded from outside, and
+           her plant room below it, each a room that closes. The keys are saved: never rename them. Her five budgets' figures are authored [A]:
+           what her ballast tanks lift beyond her own structure, how far her trim tanks level her (kg times cells from her middle), what her
+           sea-water exchangers take away in cold water, how many her air serves with no machine running, and how much her hull quietens. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosHullRooms">
+        <rooms>
+          <li>
+            <key>deck</key>
+            <label>her main deck</label>
+            <plan>PhobosSubmarines_HerPlan</plan>
+          </li>
+          <li>
+            <key>plant</key>
+            <label>her plant room</label>
+            <plan>PhobosSubmarines_PlantRoomPlan</plan>
+          </li>
+        </rooms>
+        <liftKg>150000</liftKg>
+        <trimReachKgCells>1500000</trimReachKgCells>
+        <listReachKgCells>200000</listReachKgCells>
+        <coolingWatts>250000</coolingWatts>
+        <airServesPeople>6</airServesPeople>
+        <hullQuietDecibels>40</hullQuietDecibels>
+      </li>
     </comps>
   </Vehicles.VehicleDef>
 

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Framework 0.782.0 (docs/development/strategic-submarine-hull.md, "Her rooms"): a room laid out from a hull plan (PhobosHullPlanDef). Its map
+    is a pocket map hanging from its host's map, made when the first person comes in and closed into its ledger once nobody is in it. The host
+    is anything with an IPhobosHullHost comp; D'thorga Framework's vehicle tie-in gives a vehicle one.
+  -->
+  <MapGeneratorDef>
+    <defName>PhobosHullRoomMap</defName>
+    <label>hull room</label>
+    <isUnderground>true</isUnderground>
+    <disableCallAid>true</disableCallAid>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <pocketMapProperties>
+      <biome>PhobosVehicleCabinBiome</biome>
+      <temperature>18</temperature>
+      <!-- Never destroyed with the map its host left: it follows the host, and is closed by the host once empty. -->
+      <destroyOnParentMapAbandoned>false</destroyOnParentMapAbandoned>
+    </pocketMapProperties>
+    <genSteps>
+      <li>PhobosHullLayout</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>PhobosHullLayout</defName>
+    <order>10</order>
+    <genStep Class="Phobos.Framework.Rooms.GenStep_PhobosHullLayout" />
+  </GenStepDef>
+
+  <!-- A hatch between a host's rooms, or out of her. Drawn with the game's own simple door, by path, as the walk-in machines' hatch is. -->
+  <ThingDef ParentName="PhobosCabinFixtureBase">
+    <defName>PhobosHullHatch</defName>
+    <label>hatch</label>
+    <description>A hatch in the hull, leading to another of her rooms or out beside her.</description>
+    <thingClass>Phobos.Framework.Rooms.Building_PhobosHullHatch</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Door/DoorSimple_Mover</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <color>(120,130,135)</color>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(240,225,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <JobDef>
+    <defName>PhobosHull_ThroughHatch</defName>
+    <driverClass>Phobos.Framework.Rooms.JobDriver_PhobosThroughHullHatch</driverClass>
+    <reportString>going through the hatch.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+</Defs>
