@@ -1,6 +1,10 @@
 """World industry's slice 1 is "watch only" (docs/development/world-industry.md, slices; Signals and Society 0.518.0): nothing it runs may move a
 price, a verdict, a trader's stock or a trip. This reads its code and refuses any call or write that could, so a later slice that means to move one
-must take it out of this list on purpose, with the owner's go."""
+must take it out of this list on purpose, with the owner's go.
+
+Slice 2's piece 6 (deals felt in towns' fortunes, Signals and Society 0.520.0; docs/development/world-industry-slice-2.md) lifts one line, on the
+owner's go of 18 Dec 2026: the pass may hand what its deals did to each town to LivingEconomy.Felt, the one door to a town's verdict. Everything
+else here still holds: the pass writes no measure, price, stock or trip itself."""
 import os
 import re
 import unittest
@@ -20,8 +24,9 @@ FILES = [
 # colony's supply contracts and towns' savings, and anything placed on a map.
 FORBIDDEN = {
     'a town\'s measures (EconomyPlace.now)': r'\.now\.',
-    # GoodsUsual's own Turn (usual.Turn) only learns a town's usual, kept by this slice; an EconomyPlace's Turn would move a verdict.
-    'a verdict or a turn of the economy': r'\.run\s*=|(?<!usual)\.Turn\(|\.Close\(|\.CloseWorld\(|EconomyRule\.Step',
+    # GoodsUsual's own Turn (usual.Turn, and piece 6's broughtUsual.Turn) only learns a town's usual, kept by this slice; an EconomyPlace's Turn
+    # would move a verdict.
+    'a verdict or a turn of the economy': r'\.run\s*=|(?<![uU]sual)\.Turn\(|\.Close\(|\.CloseWorld\(|EconomyRule\.Step',
     'trade counted for a town': r'LivingEconomy\.(Traded|Arrived|SeaArrived|Robbed|Hit|NewOwner|Lost)\(|Partnered\(',
     'a price in the trade window': r'GetPriceFor|PriceFor\(|TradeSession|Tradeable\b',
     'a trader\'s stock': r'StockGenerator|ThingSetMaker|TraderKindDef|stockGenerators',
@@ -51,8 +56,9 @@ class WatchOnlyTests(unittest.TestCase):
                                              'only, so it may not; a later slice takes this line out on purpose.')
 
     def test_the_pass_only_reads_the_living_economy(self):
-        # The members of LivingEconomy the pass may call: every one only reads (or, for Known, asks what the colony has heard).
-        allowed = {'Counts', 'Of', 'KeyOf', 'PeopleOf', 'Known', 'F'}
+        # The members of LivingEconomy the pass may call: every one only reads (or, for Known, asks what the colony has heard), but for Felt, slice 2's
+        # piece 6: the one door through which what the deals did reaches a town's fortunes.
+        allowed = {'Counts', 'Of', 'KeyOf', 'PeopleOf', 'Known', 'F', 'Felt'}
         for path in FILES[:2]:
             used = set(re.findall(r'LivingEconomy\.(\w+)', code(path)))
             with self.subTest(file=path):
