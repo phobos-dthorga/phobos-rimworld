@@ -1,8 +1,9 @@
 # Her hull and her rooms: Part B of the strategic submarine (16 Dec 2026)
 
-**Status (16 Dec 2026):** D'thorga Submarines 0.1.0 is built as the mod's frame (`mods/PhobosSubmarines`, `src/PhobosSubmarines`)
-with **the measuring hull** only: a plain 9 by 45 hull on no build menu, for the hub's third measurement ([below](#the-measuring-hull)).
-Her own hull, her plan, her fixed pieces and the five budgets are designed here and not built. **Her outside and her structure have a
+**Status (18 Dec 2026):** **her plan is built as data** (Framework 0.782.0: `PhobosHullPlanDef`, `HullPlanRule`, `HullBudgetRule`;
+D'thorga Submarines 0.7.0: `HerPlan.xml`, her plan, her plant room's plan, her fixed pieces and her three floors; [as built](#as-built-her-plan-18-dec-2026)).
+D'thorga Submarines 0.1.0 built the mod's frame with **the measuring hull**: a plain 9 by 45 hull on no build menu, for the hub's third
+measurement ([below](#the-measuring-hull)). Her rooms on a hull, the budgets' readout and her own vehicle are not built yet. **Her outside and her structure have a
 paid art request waiting** for the owner ([pictures](#pictures)). **The owner answered all six `sh-` cards on 16 Dec 2026**
 ([the cards](#the-cards)): four as the agent leaned, and two further: **her balance counts list as well as trim**, and **only floors
 of ours made for her** go on her deck, so two floors joined the request. This is Part B (SB9 to SB20) of [the strategic submarine](strategic-submarine.md), opened for building by
@@ -162,6 +163,32 @@ like.
 **Where it lives [A]: the Def type in D'thorga Framework's core**, beside rooms that close, since any host with a plan (the large
 workboat, a bunker, an orbital station of generation 5) takes one; her own plan is a Def in D'thorga Submarines. This follows the
 hub's rule that anything another mod could use goes to the Framework.
+
+### As built: her plan (18 Dec 2026)
+
+**Built in Framework 0.782.0 and D'thorga Submarines 0.7.0** [A unless marked], so a later session (being hit, SF18 to SF20) can map her hull's
+parts to her compartments from it:
+
+- **The Def is `Phobos.Framework.Rooms.PhobosHullPlanDef`** (`src/PhobosFramework/Rooms/HullPlans.cs`). Where the table above named `size`,
+  `wall`, `fixed` and `hatches` as separate fields, **the plan is one set of rows**, one character a cell, written bow first, the wall among
+  them, so the map's size is the rows' and a reader sees her shape at a glance. `pieces` name each mark's ThingDef and turn, `hatches` each
+  hatch mark's key (`outside` for her way to her berth, else the room it leads to), `compartments` and `places` give spans of columns
+  (from the left) and rows (from the top), 0 first, and each compartment names its `outsidePart`, her hull part's key.
+- **`HullPlanRule` checks a plan as the game starts** (game-free, tests in `HullPlanRuleTests`): every mark named, each hatch once, no two
+  compartments over each other, every cell of free floor in a compartment, every compartment with a door or hatch, and every cell of floor
+  reachable from the hatch outside through floor, doors and hatches. `HerPlanTests` reads her shipped XML through the same rule, so a slip in
+  her rows fails the gate. `HullPlanRule.OutsideCell` stretches a plan row onto her hull's length (64 rows onto 45 cells).
+- **Her plan, `PhobosSubmarines_HerPlan`**: 23 by 64, 1,081 cells of free floor. Each hull is 8 wide counting its inner wall (7 of floor), the
+  middle 5; four compartments in each hull, three in the middle (tube space, control room, aft hatch space); bulkheads with a door at rows 16,
+  32 and 48 in the hulls and 23 and 40 in the middle; four cross passages two wide (rows 9 to 10, 27 to 28, 35 to 36 and 55 to 56); eight tubes;
+  six control room stations; her hatch under the sail at row 42; the switchboard at row 57; the trunk to her plant room at row 60.
+- **Her plant room, `PhobosSubmarines_PlantRoomPlan`**: 15 by 17, one compartment of free floor, its one hatch leading back to her deck.
+- **Her fixed pieces** are ThingDefs that cannot be taken down (the plan's Def refuses one that can): pressure hull, bulkhead, watertight door,
+  missile tube, helm and planes, ballast panel, sonar station, plot table, fire control, signals station, main switchboard. Each borrows the game's
+  own picture by path, tinted, until her paid sheet `hull-structure` is picked (accepted in `config/art-audit.json`).
+- **Her floors**: deck plating (laid by her plan, never by the player) gives an affordance of hers, `PhobosSubmarines_HerDeck`, which her rubber
+  deck mat and wood deck need, so they can be laid only on her deck. Keeping the game's and other mods' floors off her deck is the hull's
+  rooms' work (next).
 
 ### Her fixed pieces (SB13) [O for fixed, the list A]
 

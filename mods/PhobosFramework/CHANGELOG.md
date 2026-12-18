@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.782.0] - 2026-12-18 - Draft
+
+Part B of the strategic submarine's hull record (docs/development/strategic-submarine-hull.md, SB13, SB15 and SB72), for D'thorga Submarines
+0.7.0. The marks, the checks and the budgets' slow-dive share are the agent's, for the owner to revise. No setting of the Framework's is new or
+changed.
+
+### Added
+
+- **A boat's inside can be drawn as a plan**: her wall, bulkheads, doors and stations where the plan puts them, her compartments, and the free
+  floor left for the player. A plan is checked as the game starts: every compartment needs a way in, and every cell of floor must be reachable
+  from her hatch.
+- **A boat with a plan has five budgets**: weight with trim and list, power, cooling, air and quiet, worked out from what is built and who is
+  aboard. Over one she still sails and does less; only too much weight, or a bow, stern or side too heavy, stops a dive.
+
+### For modders
+
+- PhobosHullPlanDef (Rooms/HullPlans.cs): rows of one character a cell, pieces and hatches by mark, compartments and places of advice by columns
+  and rows, a floor and the only other floors allowed on it. Read by Rules/HullPlanRule; the budgets are Rules/HullBudgetRule.
+
 ## [0.779.0] - 2026-12-18 - Draft
 
 Piece 1 of world industry's slice 2 (docs/development/world-industry-slice-2.md), for D'thorga Signals and Society 0.519.0. The third of the

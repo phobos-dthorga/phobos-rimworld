@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Her plan, her fixed pieces and her floors (D'thorga Submarines 0.7.0; docs/development/strategic-submarine-hull.md, SB12 to SB14, SH7 to
+    SH18): her one deck as data, read by D'thorga Framework's PhobosHullPlanDef (HullPlanRule). Every figure and the layout are the agent's [A]:
+    23 by 64 cells with her wall, two pressure hulls each 8 wide (7 of floor and its inner wall) and a middle strip of 5 between them, bulkheads
+    cutting each hull into four compartments and the middle into three, four cross passages two wide, eight tubes in two rows of four ahead of
+    the control room, the hatch to her berth under her sail, the switchboard and the trunk to her plant room aft.
+
+    Marks: # her wall, = a bulkhead, D a watertight door, T a tube, h helm and planes, b ballast panel, s sonar, o the plot, f fire control,
+    g signals, W the switchboard, H her hatch to her berth, P the trunk to her plant room, . her free floor (the player's).
+
+    Pictures: her wall, bulkheads, doors, hatch and deck plating wait for the paid sheet hull-structure, her mat and wood deck for hull-floors
+    (assets/phobos-submarines/requests/hull-paid.json). Until then each borrows the game's own picture by path, tinted (config/art-audit.json):
+    nothing of the game's is shipped. Her stations, tubes and switchboard have no request yet.
+
+    These defNames are saved keys once a save holds her deck: never rename them.
+  -->
+
+  <TerrainAffordanceDef>
+    <defName>PhobosSubmarines_HerDeck</defName>
+    <label>her deck</label>
+    <order>2600</order>
+  </TerrainAffordanceDef>
+
+  <!-- Her deck plating, under every cell of her plan: laid by her plan, never by the player, and never taken up. -->
+  <TerrainDef ParentName="FloorBase">
+    <defName>PhobosSubmarines_DeckPlating</defName>
+    <label>deck plating</label>
+    <description>The strategic submarine's own steel deck plating, laid over her pressure hulls. Only her own floors may be laid over it.</description>
+    <texturePath>Terrain/Surfaces/GenericFloorTile</texturePath>
+    <color>(92, 98, 104)</color>
+    <renderPrecedence>240</renderPrecedence>
+    <layerable>false</layerable>
+    <designationCategory Inherit="False" />
+    <isPaintable>false</isPaintable>
+    <affordances>
+      <li>PhobosSubmarines_HerDeck</li>
+    </affordances>
+    <statBases>
+      <Beauty>0</Beauty>
+      <Cleanliness>0.2</Cleanliness>
+      <WorkToBuild>300</WorkToBuild>
+    </statBases>
+    <uiOrder>2600</uiOrder>
+  </TerrainDef>
+
+  <!-- Her two other floors (SH11, card sh-free-floor: only floors of ours made for her), laid by the player over her plating only. -->
+  <TerrainDef ParentName="FloorBase">
+    <defName>PhobosSubmarines_RubberMat</defName>
+    <label>rubber deck mat</label>
+    <description>Ribbed rubber matting for a submarine's deck: quieter underfoot and easier on the feet than bare plating. It can be laid only on her deck.</description>
+    <texturePath>Terrain/Surfaces/Carpet</texturePath>
+    <color>(48, 50, 54)</color>
+    <renderPrecedence>255</renderPrecedence>
+    <terrainAffordanceNeeded>PhobosSubmarines_HerDeck</terrainAffordanceNeeded>
+    <statBases>
+      <WorkToBuild>200</WorkToBuild>
+      <Beauty>1</Beauty>
+      <Cleanliness>0.1</Cleanliness>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <costList>
+      <Chemfuel>2</Chemfuel>
+    </costList>
+    <constructEffect>ConstructDirt</constructEffect>
+    <uiOrder>2601</uiOrder>
+  </TerrainDef>
+
+  <TerrainDef ParentName="FloorBase">
+    <defName>PhobosSubmarines_WoodDeck</defName>
+    <label>wood deck</label>
+    <description>Varnished wooden decking for a submarine's mess and quarters, a little comfort far from home. It can be laid only on her deck.</description>
+    <texturePath>Terrain/Surfaces/WoodFloor</texturePath>
+    <color>(120, 88, 62)</color>
+    <renderPrecedence>256</renderPrecedence>
+    <terrainAffordanceNeeded>PhobosSubmarines_HerDeck</terrainAffordanceNeeded>
+    <statBases>
+      <WorkToBuild>120</WorkToBuild>
+      <Beauty>2</Beauty>
+      <Flammability>0.22</Flammability>
+    </statBases>
+    <costList>
+      <WoodLog>3</WoodLog>
+    </costList>
+    <constructEffect>ConstructWood</constructEffect>
+    <uiOrder>2602</uiOrder>
+  </TerrainDef>
+
+  <!-- Her fixed pieces (SB13): part of her, never built, moved or taken down by the player. A piece can be broken and mended (SH13 to SH18). -->
+  <ThingDef Name="PhobosSubmarines_FixedPieceBase" ParentName="BuildingBase" Abstract="True">
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <tickerType>Never</tickerType>
+    <neverMultiSelect>false</neverMultiSelect>
+    <techLevel>Industrial</techLevel>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <repairable>true</repairable>
+    </building>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <MarketValue>0</MarketValue>
+      <Mass>0</Mass>
+      <Beauty>0</Beauty>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef Name="PhobosSubmarines_HullWallBase" ParentName="PhobosSubmarines_FixedPieceBase" Abstract="True">
+    <graphicData>
+      <texPath>Things/Building/Linked/Wall</texPath>
+      <graphicClass>Graphic_Appearances</graphicClass>
+      <linkType>CornerFiller</linkType>
+      <linkFlags>
+        <li>Wall</li>
+      </linkFlags>
+    </graphicData>
+    <uiIconPath>Things/Building/Linked/WallSmooth_MenuIcon</uiIconPath>
+    <rotatable>false</rotatable>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <coversFloor>true</coversFloor>
+    <blockWind>true</blockWind>
+    <blockLight>true</blockLight>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>1.0</staticSunShadowHeight>
+    <holdsRoof>true</holdsRoof>
+    <building>
+      <isWall>true</isWall>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HullWallBase">
+    <defName>PhobosSubmarines_HullWall</defName>
+    <label>pressure hull</label>
+    <description>The strategic submarine's pressure hull: her wall, curved to her shape. It can be broken and mended, never taken down.</description>
+    <graphicData>
+      <color>(58, 62, 68)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1200</MaxHitPoints>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HullWallBase">
+    <defName>PhobosSubmarines_Bulkhead</defName>
+    <label>bulkhead</label>
+    <description>A watertight bulkhead across her hull, cutting her into compartments. A compartment shut off holds back water and smoke.</description>
+    <graphicData>
+      <color>(96, 102, 110)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>800</MaxHitPoints>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_FixedPieceBase">
+    <defName>PhobosSubmarines_WatertightDoor</defName>
+    <label>watertight door</label>
+    <description>A heavy watertight door in a bulkhead. Shut, it holds back water and smoke from the next compartment.</description>
+    <thingClass>Building_Door</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Door/DoorSimple_Mover</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+      <color>(110, 116, 124)</color>
+    </graphicData>
+    <uiIconPath>Things/Building/Door/DoorSimple_MenuIcon</uiIconPath>
+    <altitudeLayer>DoorMoveable</altitudeLayer>
+    <fillPercent>1</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <tickerType>Normal</tickerType>
+    <rotatable>false</rotatable>
+    <blockLight>true</blockLight>
+    <drawerType>RealtimeOnly</drawerType>
+    <holdsRoof>true</holdsRoof>
+    <staticSunShadowHeight>1.0</staticSunShadowHeight>
+    <canOverlapZones>false</canOverlapZones>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <!-- Heavy to swing: a little slower than the game's plain door [A]. -->
+      <DoorOpenSpeed>0.8</DoorOpenSpeed>
+    </statBases>
+    <building>
+      <isInert>true</isInert>
+      <canPlaceOverWall>false</canPlaceOverWall>
+      <soundDoorOpenPowered>Door_OpenPowered</soundDoorOpenPowered>
+      <soundDoorClosePowered>Door_ClosePowered</soundDoorClosePowered>
+      <soundDoorOpenManual>Door_OpenManual</soundDoorOpenManual>
+      <soundDoorCloseManual>Door_CloseManual</soundDoorCloseManual>
+      <blueprintClass>Blueprint_Door</blueprintClass>
+      <blueprintGraphicData>
+        <texPath>Things/Building/Door/Door_Blueprint</texPath>
+      </blueprintGraphicData>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <comps>
+      <li Class="CompProperties_Forbiddable">
+        <allowNonPlayer>true</allowNonPlayer>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_FixedPieceBase">
+    <defName>PhobosSubmarines_Tube</defName>
+    <label>missile tube</label>
+    <description>One of her tubes, standing from keel to deck between her two hulls, with a door to load it from her hold.</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Column</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9, 1.25)</drawSize>
+      <color>(80, 86, 92)</color>
+    </graphicData>
+    <passability>Impassable</passability>
+    <fillPercent>0.75</fillPercent>
+    <holdsRoof>true</holdsRoof>
+    <statBases>
+      <MaxHitPoints>800</MaxHitPoints>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef Name="PhobosSubmarines_StationBase" ParentName="PhobosSubmarines_FixedPieceBase" Abstract="True">
+    <graphicData>
+      <texPath>Things/Building/Misc/CommsConsole</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.25, 1)</drawSize>
+    </graphicData>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_StationBase">
+    <defName>PhobosSubmarines_Helm</defName>
+    <label>helm and planes</label>
+    <description>Her helm and her planes, where she is steered and her depth is held. Broken, she cannot be steered.</description>
+    <graphicData>
+      <color>(150, 156, 164)</color>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_StationBase">
+    <defName>PhobosSubmarines_BallastPanel</defName>
+    <label>ballast panel</label>
+    <description>Her ballast and trim panel, where her tanks are flooded and blown to dive, surface and keep her level.</description>
+    <graphicData>
+      <color>(130, 150, 160)</color>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_StationBase">
+    <defName>PhobosSubmarines_SonarStation</defName>
+    <label>sonar station</label>
+    <description>Her sonar station, where her listeners hear the sea around her.</description>
+    <graphicData>
+      <color>(120, 150, 130)</color>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_StationBase">
+    <defName>PhobosSubmarines_PlotTable</defName>
+    <label>plot table</label>
+    <description>Her plot, where contacts and her own track are laid down.</description>
+    <graphicData>
+      <color>(150, 140, 120)</color>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_StationBase">
+    <defName>PhobosSubmarines_FireControl</defName>
+    <label>fire control</label>
+    <description>Her fire control station, where her tubes are readied and fired.</description>
+    <graphicData>
+      <color>(160, 120, 110)</color>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_StationBase">
+    <defName>PhobosSubmarines_SignalsStation</defName>
+    <label>signals station</label>
+    <description>Her signals station, where messages from home are taken down and her own are sent.</description>
+    <graphicData>
+      <color>(130, 130, 160)</color>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_FixedPieceBase">
+    <defName>PhobosSubmarines_Switchboard</defName>
+    <label>main switchboard</label>
+    <description>Her main switchboard, where the watts from her plant room arrive and go out to her decks.</description>
+    <graphicData>
+      <texPath>Things/Building/Power/Battery</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1, 1.4)</drawSize>
+      <color>(110, 120, 110)</color>
+    </graphicData>
+    <passability>Impassable</passability>
+    <fillPercent>0.6</fillPercent>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+    </statBases>
+  </ThingDef>
+
+  <!--
+    Her plan (SB12, SB13): her one deck, bow at the top. Compartments are columns from the left and rows from the top, 0 first, each with the part
+    of her hull outside it answers to (SB42), by the measuring hull's part keys: hull damage by compartment is a later session's (SF18 to SF20).
+    The places are advice only (SB14).
+  -->
+  <Phobos.Framework.Rooms.PhobosHullPlanDef>
+    <defName>PhobosSubmarines_HerPlan</defName>
+    <label>main deck</label>
+    <description>The strategic submarine's one deck: two pressure hulls side by side with her tubes and control room between them.</description>
+    <floor>PhobosSubmarines_DeckPlating</floor>
+    <floors>
+      <li>PhobosSubmarines_RubberMat</li>
+      <li>PhobosSubmarines_WoodDeck</li>
+    </floors>
+    <rows>
+          <li>#######################</li>
+          <li>####....##...##....####</li>
+          <li>###.....#.....#.....###</li>
+          <li>##......#.....#......##</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.T.T.#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......D.T.T.D.......#</li>
+          <li>#.......D.....D.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.T.T.#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#===D===#.....#===D===#</li>
+          <li>#.......#.T.T.#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#==D==#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#..h..#.......#</li>
+          <li>#.......#.b.s.#.......#</li>
+          <li>#.......D.....D.......#</li>
+          <li>#.......D.....D.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.o.f.#.......#</li>
+          <li>#===D===#.....#===D===#</li>
+          <li>#.......#..g..#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......D.....D.......#</li>
+          <li>#.......D.....D.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#==D==#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#..H..#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#===D===#.....#===D===#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......D.....D.......#</li>
+          <li>#.......D.....D.......#</li>
+          <li>#.......#..W..#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>#.......#.....#.......#</li>
+          <li>##......#..P..#......##</li>
+          <li>###.....#.....#.....###</li>
+          <li>####....##...##....####</li>
+          <li>#######################</li>
+    </rows>
+    <pieces>
+      <li><mark>#</mark><thing>PhobosSubmarines_HullWall</thing></li>
+      <li><mark>=</mark><thing>PhobosSubmarines_Bulkhead</thing></li>
+      <li><mark>D</mark><thing>PhobosSubmarines_WatertightDoor</thing></li>
+      <li><mark>T</mark><thing>PhobosSubmarines_Tube</thing></li>
+      <li><mark>h</mark><thing>PhobosSubmarines_Helm</thing></li>
+      <li><mark>b</mark><thing>PhobosSubmarines_BallastPanel</thing></li>
+      <li><mark>s</mark><thing>PhobosSubmarines_SonarStation</thing></li>
+      <li><mark>o</mark><thing>PhobosSubmarines_PlotTable</thing></li>
+      <li><mark>f</mark><thing>PhobosSubmarines_FireControl</thing></li>
+      <li><mark>g</mark><thing>PhobosSubmarines_SignalsStation</thing></li>
+      <li><mark>W</mark><thing>PhobosSubmarines_Switchboard</thing></li>
+    </pieces>
+    <hatches>
+      <li><mark>H</mark><key>outside</key></li>
+      <li><mark>P</mark><key>plant</key></li>
+    </hatches>
+    <compartments>
+      <li><key>port1</key><label>forward port compartment</label><columns>1-7</columns><rows>1-15</rows><outsidePart>PressureHull</outsidePart></li>
+      <li><key>port2</key><label>port compartment, forward of amidships</label><columns>1-7</columns><rows>17-31</rows><outsidePart>PressureHull</outsidePart></li>
+      <li><key>port3</key><label>port compartment, aft of amidships</label><columns>1-7</columns><rows>33-47</rows><outsidePart>PressureHull</outsidePart></li>
+      <li><key>port4</key><label>aft port compartment</label><columns>1-7</columns><rows>49-62</rows><outsidePart>FuelTank</outsidePart></li>
+      <li><key>stbd1</key><label>torpedo room</label><columns>15-21</columns><rows>1-15</rows><outsidePart>PressureHull</outsidePart></li>
+      <li><key>stbd2</key><label>starboard compartment, forward of amidships</label><columns>15-21</columns><rows>17-31</rows><outsidePart>PressureHull</outsidePart></li>
+      <li><key>stbd3</key><label>starboard compartment, aft of amidships</label><columns>15-21</columns><rows>33-47</rows><outsidePart>PressureHull</outsidePart></li>
+      <li><key>stbd4</key><label>aft starboard compartment</label><columns>15-21</columns><rows>49-62</rows><outsidePart>BatteryBank</outsidePart></li>
+      <li><key>tubes</key><label>tube space</label><columns>9-13</columns><rows>1-22</rows><outsidePart>PressureHull</outsidePart></li>
+      <li><key>control</key><label>control room</label><columns>9-13</columns><rows>24-39</rows><outsidePart>PressureHull</outsidePart></li>
+      <li><key>aft</key><label>aft hatch space</label><columns>9-13</columns><rows>41-62</rows><outsidePart>Engine</outsidePart></li>
+    </compartments>
+    <places>
+      <li><label>crew berths</label><kind>Living</kind><columns>1-7</columns><rows>1-15</rows></li>
+      <li><label>mess and berths</label><kind>Living</kind><columns>1-7</columns><rows>17-31</rows></li>
+      <li><label>stores</label><kind>Stores</kind><columns>1-7</columns><rows>33-47</rows></li>
+      <li><label>workshop and galley</label><kind>Working</kind><columns>1-7</columns><rows>49-62</rows></li>
+      <li><label>torpedo room</label><kind>Working</kind><columns>15-21</columns><rows>1-15</rows></li>
+      <li><label>officers' quarters</label><kind>Living</kind><columns>15-21</columns><rows>17-31</rows></li>
+      <li><label>sick bay</label><kind>Living</kind><columns>15-21</columns><rows>33-47</rows></li>
+      <li><label>air plant and still</label><kind>Working</kind><columns>15-21</columns><rows>49-62</rows></li>
+    </places>
+  </Phobos.Framework.Rooms.PhobosHullPlanDef>
+
+  <!--
+    Her plant room (SB17, the owner's idea: "a room of its own for her plant"): a plain hall of free floor for whatever plant the player chooses,
+    reached by the trunk from her main deck (SB20). 15 by 17 cells with its wall [A]; its one hatch leads back to her deck.
+  -->
+  <Phobos.Framework.Rooms.PhobosHullPlanDef>
+    <defName>PhobosSubmarines_PlantRoomPlan</defName>
+    <label>plant room</label>
+    <description>The strategic submarine's plant room: a hall for whatever plant drives her, reached by the trunk from her main deck.</description>
+    <floor>PhobosSubmarines_DeckPlating</floor>
+    <floors>
+      <li>PhobosSubmarines_RubberMat</li>
+    </floors>
+    <rows>
+          <li>###############</li>
+          <li>#.............#</li>
+          <li>#.............#</li>
+          <li>#.............#</li>
+          <li>#.............#</li>
+          <li>#.............#</li>
+          <li>#.............#</li>
+          <li>#.............#</li>
+          <li>#.............#</li>
+          <li>#.............#</li>
+          <li>#.............#</li>
+          <li>#.............#</li>
+          <li>#.............#</li>
+          <li>#.............#</li>
+          <li>#.............#</li>
+          <li>#.............#</li>
+          <li>#######H#######</li>
+    </rows>
+    <pieces>
+      <li><mark>#</mark><thing>PhobosSubmarines_HullWall</thing></li>
+    </pieces>
+    <hatches>
+      <li><mark>H</mark><key>deck</key></li>
+    </hatches>
+    <compartments>
+      <li><key>plant</key><label>plant room</label><columns>1-13</columns><rows>1-15</rows><outsidePart>Engine</outsidePart></li>
+    </compartments>
+    <places>
+      <li><label>her plant</label><kind>Working</kind><columns>1-13</columns><rows>1-15</rows></li>
+    </places>
+  </Phobos.Framework.Rooms.PhobosHullPlanDef>
+</Defs>

@@ -4,6 +4,22 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-18 - Draft
+
+Part B of the submarine's hull record (docs/development/strategic-submarine-hull.md, SH7 to SH18) and YD6 of her yard record. Her layout, her
+compartments and every figure are authored by the agent, for the owner to revise. Her wall, doors, stations, tubes and floors borrow the game's
+own pictures until hers are drawn. No setting is new or changed. Needs D'thorga Framework 0.782.0.
+
+### Added
+
+- **Her deck is planned**: two pressure hulls side by side with eight tubes and the control room between them, eleven compartments behind
+  watertight doors, four cross passages, her hatch under the sail, the switchboard and the trunk to a plant room of her own.
+- **Her own floors**: deck plating under everything, and a rubber mat and a wood deck that can be laid only on her deck.
+
+### Save compatibility
+
+- Safe to add to a running save.
+
 ## [0.6.0] - 2026-12-18 - Draft
 
 YD3, YD5, YD7 and YD10 of the submarine's yard record (docs/development/strategic-submarine-yard.md, "The second slice"). Her stages'

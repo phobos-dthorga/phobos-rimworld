@@ -30,6 +30,8 @@
      "reason": "the Crawler's body on the submarine test hull: kept, dev-only and cannot be built"},
     {"texture": "Phobos/Vehicles/SeabedCrawler/*", "owner": "PhobosSubmarines_MeasuringHull*",
      "reason": "the Crawler's body, stretched, on D'thorga Submarines' 9 by 45 measuring hull: dev-only, cannot be built, and kept only until her own picture is picked (docs/development/strategic-submarine-hull.md)"},
+    {"texture": "Things/Building/*", "owner": "PhobosSubmarines_*",
+     "reason": "the game's own wall, door, column, comms console and battery, by path and tinted, on D'thorga Submarines' fixed pieces inside her (her wall, bulkheads, doors, tubes, stations, switchboard): never built by the player, and kept only until the paid sheet hull-structure is picked (assets/phobos-submarines/requests/hull-paid.json; docs/development/strategic-submarine-hull.md)"},
     {"texture": "Phobos/Framework/GeneratorHall/Inside/*", "owner": "PhobosSubmarines_*",
      "reason": "the generator hall's insides on D'thorga Submarines' air plant machines: off every build menu (card sp-on-land) and kept only until their own pictures are drawn (assets/phobos-submarines/requests/air-plant-paid.json; docs/development/strategic-submarine-plant.md)"},
     {"texture": "Phobos/Framework/Radioisotope/Cradle", "owner": "PhobosSubmarines_*",
