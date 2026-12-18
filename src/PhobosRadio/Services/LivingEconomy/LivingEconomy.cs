@@ -371,6 +371,40 @@ public static partial class LivingEconomy
         }
     }
 
+    /// <summary>
+    /// World industry's deals felt in towns' fortunes (slice 2, piece 6, IN18, IN22; Radio 0.520.0), once a quadrum after its deliveries: each town's
+    /// lack or plenty against its usual goes into the quadrum being gathered, and its deal partners count for the spill, both through the rule's own
+    /// <see cref="IndustryTownFelt.ApplyTo"/>, which the replay runs too. The one door from the industry pass to a town's fortunes
+    /// (tests/test_world_industry_watch_only.py lets it through and nothing else). Cost: once a quadrum, a look-up a town and one a deal.
+    /// </summary>
+    internal static void Felt(GameComponent_PhobosEconomy store, Dictionary<string, IndustryTownFelt> felt)
+    {
+        static int? IdOf(string key) => key.Length > 1 && key[0] == 't' && int.TryParse(key.Substring(1), out int id) ? id : null;
+        foreach (KeyValuePair<string, IndustryTownFelt> each in felt)
+            if (store.Get(each.Key) is { } place) each.Value.ApplyTo(place, IdOf);
+        store.Changed();
+    }
+
+    /// <summary>
+    /// Why its deals moved a town's last quadrum (slice 2, piece 6), for its card on the Ledger: "Short of metals since its deal with Evene broke (war)",
+    /// "short of metals: Evene fell short", or "well supplied with metals". Null where goods were not the last quadrum's cause.
+    /// </summary>
+    public static string? GoodsLine(Settlement town)
+    {
+        if (Of(town) is not { causes.Count: > 0 } place || place.goodsLastFamily.Length == 0) return null;
+        EconomyCause cause = place.causes[place.causes.Count - 1];
+        if (cause is not (EconomyCause.GoodsShort or EconomyCause.GoodsPlenty)) return null;
+        string goods = WorldIndustry.FamilyLabel(place.goodsLastFamily);
+        if (cause == EconomyCause.GoodsPlenty) return "PhobosLedger_EconomyGoodsPlenty".Translate(goods.Named("GOODS")).Resolve();
+        string? from = place.goodsLastFrom >= 0 ? Verse.Find.WorldObjects.Settlements.FirstOrDefault(s => s.ID == place.goodsLastFrom)?.LabelCap : null;
+        string line = from == null ? "PhobosLedger_EconomyGoodsShort".Translate(goods.Named("GOODS")).Resolve()
+            : place.goodsLastBroke >= 0
+                ? "PhobosLedger_EconomyGoodsBroken".Translate(goods.Named("GOODS"), from.Named("TOWN"), WorldIndustry.ReasonText((DealBreak)place.goodsLastBroke).Named("REASON")).Resolve()
+                : "PhobosLedger_EconomyGoodsFellShort".Translate(goods.Named("GOODS"), from.Named("TOWN")).Resolve();
+        if (Seen.Wants("radio.economy-measured", null, "goods")) Seen.Note("radio.economy-measured", null, town.LabelCap, "goods");
+        return line;
+    }
+
     /// <summary>A party of a town's reached another (LR32 to LR36): trade for both, and each the other's partner.</summary>
     internal static void Arrived(WorldObject_PhobosRoadTraveller party)
     {
@@ -617,6 +651,8 @@ public static partial class LivingEconomy
         EconomyCause.Supplied => "PhobosAlmanac_NameSupplied".Translate().Resolve(),
         EconomyCause.Stormbound => "PhobosAlmanac_NameStormbound".Translate().Resolve(),
         EconomyCause.FedBySea => "PhobosAlmanac_NameFedBySea".Translate().Resolve(),
+        EconomyCause.GoodsShort => "PhobosAlmanac_NameGoodsShort".Translate().Resolve(),
+        EconomyCause.GoodsPlenty => "PhobosAlmanac_NameGoodsPlenty".Translate().Resolve(),
         _ => "PhobosAlmanac_NameQuiet".Translate().Resolve(),
     };
 
@@ -779,6 +815,8 @@ public static partial class LivingEconomy
         EconomyCause.Supplied => "PhobosEconomy_CauseSupplied".Translate().Resolve(),
         EconomyCause.Stormbound => "PhobosEconomy_CauseStormbound".Translate().Resolve(),
         EconomyCause.FedBySea => "PhobosEconomy_CauseFedBySea".Translate().Resolve(),
+        EconomyCause.GoodsShort => "PhobosEconomy_CauseGoodsShort".Translate().Resolve(),
+        EconomyCause.GoodsPlenty => "PhobosEconomy_CauseGoodsPlenty".Translate().Resolve(),
         _ => "PhobosEconomy_CauseNone".Translate().Resolve(),
     };
 }

@@ -3,7 +3,8 @@
 **Status (18 Dec 2026):** a plan only; nothing of slice 3 is built. Written on the owner's word of 18 Dec 2026: "Write a plan for world
 industry slice 3, 'Towns act' ... Plan only, no building". Each piece is built on the owner's go. **The owner answered all seven `wi3-`
 cards the same night** ([the answers](#the-owners-answers-18-dec-2026)): six as the agent leaned; **slice 3 is built after slice 2's
-pieces 1 and 6** (prices, and deals felt in towns' fortunes); and halls come in **small, medium and large**.
+pieces 1 and 6** (prices, and deals felt in towns' fortunes); and halls come in **small, medium and large**. **Both are built** (piece 1, Framework
+0.779.0; piece 6, Framework 0.783.0 and Signals and Society 0.520.0, 18 Dec 2026), so slice 3 waits only for the owner's go.
 
 **The answer, in one go:** slice 3 starts **D'thorga Industry** and gives towns a mind of their own. Towns look at their goods once a
 quadrum, and now and then build, grow or close a **hall inside the town** (a tannery, a foundry, a gunsmith), paid from **a purse of their

@@ -225,13 +225,18 @@ public static class Program
     /// <summary>
     /// People leaving hard times and coming back (LivingEconomy.PeopleMove), through the rule's own Leave, Return and Rebase. The history keeps no town's place,
     /// so a town's leavers go to every town of its faction in better times alike, not the nearest three by nearness, and none to the colony.
-    /// <summary>World industry's watch-only pass after the quadrum's turn (Framework 0.772.0), for every town measured this quadrum; its figures go in
-    /// each town's series. It moves no output, verdict or trade here, as in the game.</summary>
+    /// <summary>World industry's pass after the quadrum's turn (Framework 0.772.0), for every town measured this quadrum; its figures go in each town's
+    /// series. Since slice 2's piece 6 (Framework 0.783.0) what its deals did to each town is felt in its next output, through the rule's own
+    /// <see cref="IndustryTownFelt.ApplyTo"/>, as WorldIndustry's step 4 does in the game; <c>industry.feel=0</c> leaves it out.</summary>
     static void Industry(IndustryReplay industry, List<Town> towns, int period, EconomyFigures f)
     {
         var measured = towns.Where(town => town.Values.Count > period && !double.IsNaN(town.Values[period]))
             .Select(town => (town.Key, town.Place.Output, PeopleLeavingRule.People(town.Place, (int)At(town, "people", period, f.peopleUnknown)))).ToList();
-        var answer = industry.Turn(period, measured, f);
+        var answer = industry.Turn(period, measured, f, out var felt);
+        var byKey = towns.ToDictionary(static town => town.Key);
+        int? IdOf(string key) => byKey.TryGetValue(key, out Town? other) ? other.Id : null;
+        foreach (var each in felt)
+            if (byKey.TryGetValue(each.Key, out Town? town)) each.Value.ApplyTo(town.Place, IdOf);
         foreach (Town town in towns)
         {
             bool has = answer.TryGetValue(town.Key, out var each);

@@ -39,6 +39,8 @@
   <PhobosEconomy_CauseSupplied>supplies from your colony</PhobosEconomy_CauseSupplied>
   <PhobosEconomy_CauseStormbound>storms that kept the ships in</PhobosEconomy_CauseStormbound>
   <PhobosEconomy_CauseFedBySea>food landed by ship after a poor harvest</PhobosEconomy_CauseFedBySea>
+  <PhobosEconomy_CauseGoodsShort>goods its trade deals failed to bring</PhobosEconomy_CauseGoodsShort>
+  <PhobosEconomy_CauseGoodsPlenty>more goods than usual from its trade deals</PhobosEconomy_CauseGoodsPlenty>
   <PhobosEconomy_CauseSpill>its trading partners' fortunes</PhobosEconomy_CauseSpill>
 
   <!-- News on the radio and by letter. -->
@@ -66,6 +68,10 @@
   <PhobosLedger_EconomyHarbour>A port with a sheltered harbour.</PhobosLedger_EconomyHarbour>
   <PhobosLedger_EconomyBySea>{SHARE} of its trade this quadrum came by sea.</PhobosLedger_EconomyBySea>
   <PhobosLedger_EconomySeaPartners>{COUNT} of its trading partners are across the water, so their good and hard times reach it by ship.</PhobosLedger_EconomySeaPartners>
+  <PhobosLedger_EconomyGoodsShort>Short of {GOODS}: its trade deals brought less than usual.</PhobosLedger_EconomyGoodsShort>
+  <PhobosLedger_EconomyGoodsBroken>Short of {GOODS} since its deal with {TOWN} broke: {REASON}.</PhobosLedger_EconomyGoodsBroken>
+  <PhobosLedger_EconomyGoodsFellShort>Short of {GOODS}: {TOWN} delivered less than its deal promised.</PhobosLedger_EconomyGoodsFellShort>
+  <PhobosLedger_EconomyGoodsPlenty>Well supplied with {GOODS}: its trade deals brought more than usual.</PhobosLedger_EconomyGoodsPlenty>
   <PhobosLedger_EconomyStormbound>The sea has cost it {SILVER} silver of trade this quadrum, in ships turned back ({COUNT}), held in port for the weather or caught out in it.</PhobosLedger_EconomyStormbound>
   <PhobosLedger_EconomyOutput>Made</PhobosLedger_EconomyOutput>
   <PhobosLedger_EconomyTrend>Usual</PhobosLedger_EconomyTrend>
@@ -98,6 +104,8 @@
   <PhobosAlmanac_NameSupplied>the Wagons</PhobosAlmanac_NameSupplied>
   <PhobosAlmanac_NameStormbound>Storms</PhobosAlmanac_NameStormbound>
   <PhobosAlmanac_NameFedBySea>the Grain Ships</PhobosAlmanac_NameFedBySea>
+  <PhobosAlmanac_NameGoodsShort>Empty Shelves</PhobosAlmanac_NameGoodsShort>
+  <PhobosAlmanac_NameGoodsPlenty>Full Wagons</PhobosAlmanac_NameGoodsPlenty>
   <PhobosAlmanac_NameQuiet>Quiet Fields</PhobosAlmanac_NameQuiet>
   <PhobosAlmanac_World>Of {QUADRUMS} quadrums told, the world spent {HARD} in hard times and {GOOD} in good times.</PhobosAlmanac_World>
   <PhobosAlmanac_Moved>What moved the towns most: {PARTS}.</PhobosAlmanac_Moved>

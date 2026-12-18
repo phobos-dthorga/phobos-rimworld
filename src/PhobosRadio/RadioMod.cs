@@ -423,9 +423,9 @@ public class RadioSettings : ModSettings
     public bool livingEconomy = true;
     /// <summary>EC6: every town's economy shown on the Ledger, not only those heard on the radio or told of (the owner's card 9). Off.</summary>
     public bool economyAllKnown;
-    /// <summary>World industry (Radio 0.518.0; docs/development/world-industry.md, slice 1, "watch only"): each quadrum, every town's goods made and lacked
-    /// by family, and deals between towns, worked out as sums and shown on the Ledger's Industry page. It moves no price, verdict, stock or trip. No risk:
-    /// on. Runs only with the living economy.</summary>
+    /// <summary>World industry (Radio 0.518.0; docs/development/world-industry.md, slice 1): each quadrum, every town's goods made and lacked by family,
+    /// and deals between towns, worked out as sums and shown on the Ledger's Industry page. Since slice 2's piece 6 (Radio 0.520.0) what a town's deals
+    /// bring above or below its usual moves its fortunes; it moves no price, stock or trip yet. On. Runs only with the living economy.</summary>
     public bool worldIndustry = true;
     /// <summary>How far unseen trade reaches (Radio 0.519.0; world industry slice 2, piece 1, IN18): deals between any towns, only those near the colony's
     /// homes, or none, so prices follow each town's own goods alone. The owner made it a setting; the steps are the agent's. Everywhere.</summary>
@@ -1014,7 +1014,7 @@ public class RadioMod : SettingsBookMod
         // Radio 0.367.0: the living economy (slice 1), on; every town's figures shown, off.
         list.Check("PhobosRadio_SettingLivingEconomy".Translate(), ref s.livingEconomy, Defaults.livingEconomy, "PhobosRadio_SettingLivingEconomyDesc".Translate());
         list.Check("PhobosRadio_SettingEconomyAllKnown".Translate(), ref s.economyAllKnown, Defaults.economyAllKnown, "PhobosRadio_SettingEconomyAllKnownDesc".Translate());
-        // Radio 0.518.0: world industry, watch only (slice 1), on.
+        // Radio 0.518.0: world industry (slice 1), on; since 0.520.0 it moves towns' fortunes (slice 2, piece 6), no longer "watch only".
         list.Check("PhobosRadio_SettingWorldIndustry".Translate(), ref s.worldIndustry, Defaults.worldIndustry, "PhobosRadio_SettingWorldIndustryDesc".Translate());
         // Radio 0.519.0: world industry slice 2, piece 1: how far unseen trade reaches, and how strongly prices move.
         list.Radio("PhobosRadio_SettingWorldIndustryReach".Translate(), ref s.worldIndustryReach, Defaults.worldIndustryReach,

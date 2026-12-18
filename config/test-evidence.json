@@ -819,6 +819,7 @@
     "2715": [{"key": "framework.staged-build.stage", "variant": "1", "expect": {"stage": "= 1"}}],
     "2716": [{"key": "framework.staged-build.hit", "expect": {"lost": "> 0"}}],
     "2718": [{"key": "radio.industry-prices", "expect": {"low": ">= 0.6", "high": "<= 1.6"}}],
+    "2719": [{"key": "radio.economy-measured", "variant": "goods"}],
     "2717": [{"key": "framework.staged-build.stage", "variant": "4", "expect": {"stage": "= 4", "stages": "= 4"}}],
     "2682": {"parts": {
       "sets solid": [{"key": "framework.heated-line", "variant": "set", "detail": "PhobosChemistry_HeatedPipe*"}],

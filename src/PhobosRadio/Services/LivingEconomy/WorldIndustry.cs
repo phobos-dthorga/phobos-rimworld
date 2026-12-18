@@ -10,15 +10,17 @@ using Verse;
 namespace Phobos.Radio.Services;
 
 /// <summary>
-/// World industry's saved book (Radio 0.518.0; docs/development/world-industry.md, slice 1, "watch only"): each town's usual share met by family (IN13)
-/// and the deals in force with the shortages they pass on (IN16, IN22). Saved as one readable line each; everything else is worked out again.
+/// World industry's saved book (Radio 0.518.0; docs/development/world-industry.md, slice 1): each town's usual share met by family (IN13), its usual
+/// share brought by its deals (slice 2, piece 6, Radio 0.520.0), and the deals in force with the shortages they pass on (IN16, IN22). Saved as one
+/// readable line each; everything else is worked out again.
 /// </summary>
 public sealed class GameComponent_PhobosIndustry : GameComponent
 {
     internal readonly IndustryWorld world = new();
     /// <summary>The last closed quadrum the pass finished, and the one it is working through with its next step (1 to 4; 0 when idle).</summary>
     internal int doneFor = -1, passFor = -1, step;
-    List<string> usualKeys = new(), usualLines = new(), dealLines = new(), pendingLines = new(), priceKeys = new(), priceLines = new();
+    List<string> usualKeys = new(), usualLines = new(), dealLines = new(), pendingLines = new(), priceKeys = new(), priceLines = new(), broughtKeys = new(),
+        broughtLines = new();
 
     public GameComponent_PhobosIndustry(Game game)
     {
@@ -36,6 +38,8 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
             dealLines = world.Deals.Deals.Select(IndustryDealLines.Line).ToList();
             pendingLines = world.Deals.Pending.Select(IndustryDealLines.Line).ToList();
             (priceKeys, priceLines) = world.Prices.ToLines();
+            broughtKeys = world.BroughtUsual.Keys.ToList();
+            broughtLines = broughtKeys.Select(key => world.BroughtUsual[key].ToLine()).ToList();
         }
         Scribe_Values.Look(ref doneFor, "PhobosIndustry_DoneFor", -1);
         Scribe_Values.Look(ref passFor, "PhobosIndustry_PassFor", -1);
@@ -47,6 +51,9 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
         // Slice 2, piece 1 (Radio 0.519.0): each town's price factors, one line a town. An older save has none: every town starts at 1.
         Scribe_Collections.Look(ref priceKeys!, "PhobosIndustry_PriceTowns", LookMode.Value);
         Scribe_Collections.Look(ref priceLines!, "PhobosIndustry_Prices", LookMode.Value);
+        // Slice 2, piece 6 (Radio 0.520.0): each town's usual share brought by its deals. An older save has none: each town's first deals set it.
+        Scribe_Collections.Look(ref broughtKeys!, "PhobosIndustry_BroughtTowns", LookMode.Value);
+        Scribe_Collections.Look(ref broughtLines!, "PhobosIndustry_Brought", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             world.Usual.Clear();
@@ -55,10 +62,14 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
             world.Deals.Restore((dealLines ?? new List<string>()).Select(IndustryDealLines.Deal).OfType<IndustryDeal>(),
                 (pendingLines ?? new List<string>()).Select(IndustryDealLines.Shortfall).OfType<IndustryShortfall>());
             world.Prices.Restore(priceKeys, priceLines);
+            world.BroughtUsual.Clear();
+            for (int i = 0; i < System.Math.Min(broughtKeys?.Count ?? 0, broughtLines?.Count ?? 0); i++)
+                if (!string.IsNullOrEmpty(broughtKeys![i])) world.BroughtUsual[broughtKeys[i]] = GoodsUsual.FromLine(broughtLines![i]);
         }
         if (Scribe.mode is LoadSaveMode.Saving or LoadSaveMode.PostLoadInit)
-            (usualKeys, usualLines, dealLines, pendingLines, priceKeys, priceLines) =
-                (new List<string>(), new List<string>(), new List<string>(), new List<string>(), new List<string>(), new List<string>());
+            (usualKeys, usualLines, dealLines, pendingLines, priceKeys, priceLines, broughtKeys, broughtLines) =
+                (new List<string>(), new List<string>(), new List<string>(), new List<string>(), new List<string>(), new List<string>(), new List<string>(),
+                    new List<string>());
     }
 }
 
@@ -68,8 +79,9 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
 /// tech and ground (<see cref="GoodsTownRule"/>, <see cref="GoodsFamilies"/>, <see cref="GroundSheets"/>), set against its usual; (2) the partner lists,
 /// rebuilt only when towns or relations change, with each pair's way of carriage asked only then; (3) the deals settled; (4) delivered, each broken deal
 /// told once. The sums are the Framework's <see cref="IndustryWorld"/>, which the tuning replay runs too.
-/// <para><b>Watch only: nothing here moves a price, a verdict, stock or a trip</b> (tests/test_world_industry_watch_only.py holds it). What it finds is
-/// read by the Ledger's Industry page, for the towns the colony has heard of.</para>
+/// <para><b>Nothing here moves a price, stock or a trip</b> (tests/test_world_industry_watch_only.py holds it). <b>Verdicts move through one door</b>
+/// since slice 2's piece 6 (Radio 0.520.0): step 4 hands what the deals did to each town to <see cref="LivingEconomy.Felt"/>, which the living economy
+/// counts in the next output. What it finds is read by the Ledger's Industry page, for the towns the colony has heard of.</para>
 /// <para>Cost: nothing per tick. Each game hour, the ground sheets of the 24th of towns whose hour it is, the first time only (one an hour while
 /// [SR]Realistic Ore Generation is active, whose first answer is dear). Once a quadrum, four steps on four hours: 469 towns by 20 families; about
 /// 110,000 distances only when the towns or relations changed (about 1.4 ms measured in a test); the settling and deliveries (about 3.4 ms together in a
@@ -168,6 +180,8 @@ public static class WorldIndustry
                 IndustryDelivered delivered = world.Deliver(Hostile, Embargo, store.passFor, LivingEconomy.F, DealFigures);
                 TellBroken(delivered);
                 GoodsPrices.Build(store);
+                // Slice 2, piece 6 (Radio 0.520.0): what the deals did to each town, felt in its next output, through the economy's one door.
+                LivingEconomy.Felt(economy, world.Felt(GoodsFamilies.Figures, GoodsFamilies.WorthPerKg, TownFigures));
                 Listen(store, economy);
                 (store.doneFor, store.step) = (store.passFor, 0);
                 if (Seen.Wants("radio.industry-quadrum", null))

@@ -185,8 +185,9 @@ public class EconomyRuleTests
     [Fact]
     public void TheWorldAlsoTurnsByBreadth()
     {
-        // Its own output ordinary, but towns making over 7 in 100 of it in hard times: hard times for the world.
-        Assert.Equal(EconomyVerdict.Recession, EconomyRule.Breadth(EconomyVerdict.Normal, EconomyVerdict.Normal, 0.071, 0, F));
+        // Its own output ordinary, but towns making over 7.7 in 100 of it in hard times (the line since Framework 0.783.0): hard times for the world.
+        Assert.Equal(EconomyVerdict.Recession, EconomyRule.Breadth(EconomyVerdict.Normal, EconomyVerdict.Normal, 0.078, 0, F));
+        Assert.Equal(EconomyVerdict.Normal, EconomyRule.Breadth(EconomyVerdict.Normal, EconomyVerdict.Normal, 0.072, 0, F));
         Assert.Equal(EconomyVerdict.Normal, EconomyRule.Breadth(EconomyVerdict.Normal, EconomyVerdict.Normal, 0.06, 0, F));
         // Once in, it holds while the share stays at half the line.
         Assert.Equal(EconomyVerdict.Recession, EconomyRule.Breadth(EconomyVerdict.Normal, EconomyVerdict.Recession, 0.04, 0, F));

@@ -20,6 +20,18 @@ sealed class IndustryReplay
 
     readonly GoodsTownFigures town = new();
     readonly IndustryDealFigures deals = new();
+    readonly Switches switches = new();
+
+    /// <summary>The replay's own switches, set by name as the figures are: <c>industry.feel=0</c> replays without slice 2's piece 6 (deals felt in
+    /// fortunes), the run its pass is held against; 1 with it whole; 2 with the goods felt but no spill along deals; 3 with the spill along deals alone.</summary>
+    sealed class Switches
+    {
+        public int feel = 1;
+    }
+
+    /// <summary>Deals felt in towns' fortunes (slice 2, piece 6) each period: how many towns felt a lack and plenty, and the silver of each, summed.</summary>
+    public readonly List<int> FeltShort = new(), FeltPlenty = new();
+    public readonly List<double> FeltShortSilver = new(), FeltPlentySilver = new();
     readonly IndustryWorld world = new();
     readonly List<GoodsFamilyFigures> families = new();
     readonly Dictionary<string, double> worth = new(StringComparer.Ordinal);
@@ -38,7 +50,7 @@ sealed class IndustryReplay
 
     /// <summary>Each figure by its name as set: the object holding it, and its field.</summary>
     IEnumerable<(string Name, object Owner, FieldInfo Field)> Fields() =>
-        Of(town).Concat(Of(deals)).Concat(Of(deals.carriage));
+        Of(town).Concat(Of(deals)).Concat(Of(deals.carriage)).Concat(Of(switches));
 
     static IEnumerable<(string, object, FieldInfo)> Of(object owner) => owner.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance)
         .Where(static f => f.FieldType == typeof(double) || f.FieldType == typeof(int)).OrderBy(static f => f.MetadataToken)
@@ -92,7 +104,11 @@ sealed class IndustryReplay
     /// people. Answers each town's series figures: its share met weighed by need, its largest fall from the usual, and the deals it buys and sells by.
     /// </summary>
     public Dictionary<string, (double Met, double Fall, int Buys, int Sells)> Turn(int period, IEnumerable<(string Key, double Output, int People)> measured,
-        EconomyFigures economy)
+        EconomyFigures economy) => Turn(period, measured, economy, out _);
+
+    /// <summary>As the other <c>Turn</c>, with what the deals did to each town's fortunes (slice 2, piece 6), none with the switch <c>industry.feel</c> off.</summary>
+    public Dictionary<string, (double Met, double Fall, int Buys, int Sells)> Turn(int period, IEnumerable<(string Key, double Output, int People)> measured,
+        EconomyFigures economy, out Dictionary<string, IndustryTownFelt> felt)
     {
         var facts = new List<IndustryTownFacts>();
         foreach (var (key, output, people) in measured)
@@ -121,6 +137,16 @@ sealed class IndustryReplay
         PassedOn.Add(delivered.passedOn.Count);
         Unpriced.Add(settled.unpriced.Count);
         foreach (var each in Broken) each.Value.Add(delivered.broken.Count(b => b.Reason.ToString() == each.Key));
+        // Piece 6, as WorldIndustry's step 4 runs it after the deliveries.
+        felt = switches.feel != 0 ? world.Felt(families, worth, town) : new Dictionary<string, IndustryTownFelt>();
+        // The two halves apart, to tell which moves the world: 2 the goods felt alone, 3 the spill along deals alone.
+        foreach (IndustryTownFelt each in felt.Values)
+            if (switches.feel == 2) each.Partners.Clear();
+            else if (switches.feel == 3) each.Silver = 0;
+        FeltShort.Add(felt.Values.Count(static t => t.Silver < 0));
+        FeltPlenty.Add(felt.Values.Count(static t => t.Silver > 0));
+        FeltShortSilver.Add(felt.Values.Where(static t => t.Silver < 0).Sum(static t => -t.Silver));
+        FeltPlentySilver.Add(felt.Values.Where(static t => t.Silver > 0).Sum(static t => t.Silver));
 
         var buys = world.Deals.Deals.GroupBy(static d => d.buyer).ToDictionary(static g => g.Key, static g => g.Count());
         var sells = world.Deals.Deals.GroupBy(static d => d.seller).ToDictionary(static g => g.Key, static g => g.Count());
@@ -147,6 +173,9 @@ sealed class IndustryReplay
         ["partners"] = Counts(Partners), ["deals"] = Counts(Deals), ["made"] = Counts(Made), ["expired"] = Counts(Expired),
         ["passedOn"] = Counts(PassedOn), ["unpriced"] = Counts(Unpriced),
         ["pricesAtEndsPerThousand"] = Counts(PricesAtEnds), ["pricesFromOnePerThousand"] = Counts(PricesFromOne),
+        ["feltShort"] = Counts(FeltShort), ["feltPlenty"] = Counts(FeltPlenty),
+        ["feltShortSilver"] = new JsonArray(FeltShortSilver.Select(static v => (JsonNode)Math.Round(v, 1)).ToArray()),
+        ["feltPlentySilver"] = new JsonArray(FeltPlentySilver.Select(static v => (JsonNode)Math.Round(v, 1)).ToArray()),
         ["broken"] = new JsonObject(Broken.Select(pair => KeyValuePair.Create(pair.Key, (JsonNode?)Counts(pair.Value)))),
     };
 }

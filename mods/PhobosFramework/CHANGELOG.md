@@ -4,6 +4,32 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.783.0] - 2026-12-18 - Draft
+
+Piece 6 of world industry's slice 2 (docs/development/world-industry-slice-2.md, "deals felt in towns' fortunes"), for D'thorga Signals and
+Society 0.520.0. Counting only what deals bring, the caps (a gain of at most 4 in 100 of a town's output, a loss of at most 25) and the world's
+hard-times line of 0.077 are the agent's, for the owner to revise (card wi2-world-line). No setting of the Framework's is new or changed.
+
+### Added
+
+- **A town's fortunes can follow what its trade deals bring**: when its deals bring less than usual, the worth of what is missing comes off its
+  next quadrum's output, and more than usual adds a little. It is counted beside the town's own trade, never as trade, and only a change from
+  the usual moves it, so a deal that has always run moves nothing.
+- Two new causes of good and hard times, goods a town's deals failed to bring and more goods than usual from them, each with the town that
+  sold them and why a deal broke.
+
+### Changed
+
+- The world's hard-times line is 0.077 of its output, where it was 0.07, so the world spends about as long in hard times as it did before
+  towns felt their deals (the economy replay over the owner's newest save: 31 of 82 quadrums both ways).
+
+### For modders
+
+- Rules/GoodsTownRule: GoodsTownRule.OutputChange and BroughtShare, GoodsTownFigures.FeltGainMost and FeltLossMost, and a GoodsUsual.Turn that
+  skips a family not yet seen. Rules/IndustryWorldRule: IndustryWorld.Felt gives each town an IndustryTownFelt (silver, family, seller, why the
+  deal broke, partners by deal worth), applied with ApplyTo through EconomyPlace.Feel; BroughtUsual is saved, BrokenBefore is not.
+- Rules/EconomyRule: EconomyCause.GoodsShort and GoodsPlenty, appended; a saved place line gains two fields, read as empty from older saves.
+
 ## [0.782.0] - 2026-12-18 - Draft
 
 Part B of the strategic submarine's hull record (docs/development/strategic-submarine-hull.md, SB13, SB15 and SB72), for D'thorga Submarines

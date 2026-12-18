@@ -683,7 +683,9 @@
       <boomRun>1</boomRun>
       <growingDaysLeast>3</growingDaysLeast>
       <tradeQuadrums>2</tradeQuadrums>
-      <worldRecessionShare>0.07</worldRecessionShare>
+      <!-- 0.077 since Framework 0.783.0 [A, replayed on PG4]: world industry's deals felt in fortunes (slice 2, piece 6) add a third of a point of
+           towns in hard times, which at 0.07 doubled the world's quadrums in hard times (31 to 60 of 82); 0.077 holds them at 31. -->
+      <worldRecessionShare>0.077</worldRecessionShare>
       <worldBoomShare>0.07</worldBoomShare>
       <!-- Frost (WF1): the game's own rule, not tuning: a crop dies below its own line, spread from -10 to -18 C, and nights run 7 below the day. -->
       <frostKillWarmest>-10</frostKillWarmest>

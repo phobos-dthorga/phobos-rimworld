@@ -30,7 +30,18 @@ public sealed class GoodsTownFigures
     /// 1.2 span the owner chose for EC8. Watch only: it decides only which deal settles first in the sums, never a price in the trade window.
     /// </summary>
     public double PriceSpan = 0.2;
+    /// <summary>
+    /// Deals felt in a town's fortunes (slice 2, piece 6; Framework 0.783.0): the most what its deals bring above its usual adds to a quadrum's output, and
+    /// the most what they fail to bring below it takes away, each as a share of that output. The gain stays below the economy's boom line (0.05), so better
+    /// deals alone never make a boom; the loss is held at the halls' own cap [A, both, for the replay to tune].
+    /// </summary>
+    public double FeltGainMost = 0.04, FeltLossMost = 0.25;
 }
+
+/// <summary>What a town's deals did to its fortunes in a quadrum (slice 2, piece 6): silver above or below its usual, and the family that moved it most.</summary>
+/// <param name="Silver">Silver for its next output: below 0 a lack, above 0 plenty; 0 for nothing felt.</param>
+/// <param name="Family">The index of the family that moved it most, in the direction of <paramref name="Silver"/>; -1 for none.</param>
+public readonly record struct GoodsFelt(double Silver, int Family);
 
 /// <summary>
 /// What a town makes and needs, by family (world industry IN11 to IN14; Framework 0.769.0), game-free. <b>Nothing here moves a price, a verdict,
@@ -158,6 +169,48 @@ public static class GoodsTownRule
         return GoodsPriceRule.Target(made, need, 0.0, new GoodsPriceSpan(span, span));
     }
 
+    /// <summary>
+    /// The share of each family's need its deals bring (slice 2, piece 6): what they bring in silver over the need, never above 1; 0 where nothing is
+    /// needed. What a town makes itself is left out on purpose: it follows the town's own output, which the economy has already counted, so a poor
+    /// harvest is never felt twice.
+    /// </summary>
+    public static double[] BroughtShare(IReadOnlyList<double> brought, IReadOnlyList<double> needs)
+    {
+        var share = new double[needs.Count];
+        for (int i = 0; i < needs.Count; i++)
+        {
+            double need = Clean(needs[i]);
+            share[i] = need <= 0.0 ? 0.0 : Math.Clamp(Clean(i < brought.Count ? brought[i] : 0.0) / need, 0.0, 1.0);
+        }
+        return share;
+    }
+
+    /// <summary>
+    /// Deals felt in fortunes (slice 2, piece 6, IN18; the owner's card <c>wi2-verdicts</c>, "only the change from its usual"): each family's change from
+    /// its usual share brought, times its need, is silver the town has or lacks against its usual. Summed, it is held to
+    /// <see cref="GoodsTownFigures.FeltGainMost"/> of <paramref name="output"/> above and <see cref="GoodsTownFigures.FeltLossMost"/> below. No dice, and
+    /// nothing from nothing: a town whose deals bring what they always did feels nothing.
+    /// </summary>
+    public static GoodsFelt OutputChange(IReadOnlyList<double> change, IReadOnlyList<double> needs, double output, GoodsTownFigures figures)
+    {
+        double sum = 0.0;
+        int n = Math.Min(change.Count, needs.Count);
+        var each = new double[n];
+        for (int i = 0; i < n; i++)
+        {
+            double c = double.IsNaN(change[i]) || double.IsInfinity(change[i]) ? 0.0 : Math.Clamp(change[i], -1.0, 1.0);
+            each[i] = c * Clean(needs[i]);
+            sum += each[i];
+        }
+        output = Clean(output);
+        double silver = Math.Clamp(sum, -Clean(figures.FeltLossMost) * output, Clean(figures.FeltGainMost) * output);
+        if (silver == 0.0) return new GoodsFelt(0.0, -1);
+        int most = -1;
+        for (int i = 0; i < n; i++)
+            if (Math.Sign(each[i]) == Math.Sign(silver) && (most < 0 || Math.Abs(each[i]) > Math.Abs(each[most]))) most = i;
+        return new GoodsFelt(silver, most);
+    }
+
     static double Clean(double value) => double.IsNaN(value) || double.IsInfinity(value) ? 0.0 : Math.Max(0.0, value);
 }
 
@@ -202,7 +255,14 @@ public sealed class GoodsUsual
     /// <summary>
     /// This quadrum's change from the usual for each family (the share met now less the usual; 0 for a family seen the first time), then learns.
     /// </summary>
-    public double[] Turn(IReadOnlyList<GoodsFamilyFigures> families, IReadOnlyList<double> met, GoodsTownFigures figures)
+    public double[] Turn(IReadOnlyList<GoodsFamilyFigures> families, IReadOnlyList<double> met, GoodsTownFigures figures) => Turn(families, met, null, figures);
+
+    /// <summary>
+    /// As <see cref="Turn(IReadOnlyList{GoodsFamilyFigures}, IReadOnlyList{double}, GoodsTownFigures)"/>, but a family not yet known starts its usual
+    /// only where <paramref name="seen"/> says so (slice 2, piece 6: the share its deals bring, first seen when a deal first brings it), so the first
+    /// deal a town ever has sets its usual and counts no gain. A known family learns every quadrum, seen or not.
+    /// </summary>
+    public double[] Turn(IReadOnlyList<GoodsFamilyFigures> families, IReadOnlyList<double> met, IReadOnlyList<bool>? seen, GoodsTownFigures figures)
     {
         var change = new double[families.Count];
         double learn = Math.Clamp(figures.UsualLearn, 0.0, 1.0);
@@ -212,6 +272,7 @@ public sealed class GoodsUsual
             double now = i < met.Count && !double.IsNaN(met[i]) ? Math.Clamp(met[i], 0.0, 1.0) : 1.0;
             if (!usual.TryGetValue(key, out double was))
             {
+                if (seen != null && !(i < seen.Count && seen[i])) continue;
                 usual[key] = now;
                 continue;
             }

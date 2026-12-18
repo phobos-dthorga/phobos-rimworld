@@ -5,6 +5,35 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.520.0] - 2026-12-18 - Draft
+
+Piece 6 of world industry's slice 2, "deals felt in towns' fortunes" (docs/development/world-industry-slice-2.md; IN18, IN22), on the owner's
+go of 18 Dec 2026, built ahead of pieces 2 to 5 since it needs none of them. Only the change from a town's usual counts (the owner's card
+wi2-verdicts); counting only what deals bring, not what a town makes itself, the two caps, and the world's hard-times line raised from 0.07 to
+0.077 to hold the world where it was are the agent's, for the owner to revise (card wi2-world-line). One setting is relabelled: World industry
+(watch only) is now World industry, still on. Needs D'thorga Framework 0.783.0.
+
+### Added
+
+- **Towns now feel their trade deals: a broken deal or a seller who falls short leaves a town poorer**: when what a town's deals bring falls
+  below its usual, its next quadrum's output falls by the worth of what is missing, and its card on the Ledger says what it is short of and
+  why ("Short of metals since its deal with Evene broke: their peoples are at war"). Deals bringing more than usual lift it a little. A town
+  slowly gets used to a lasting change, as it does to its harvests.
+- Towns that trade by deals now share each other's good and hard times, a quadrum late and weaker, as towns linked by trading parties
+  always have. The deals' own worth is not counted as new trade, so nothing jumps on the day it is added.
+
+### Changed
+
+- The setting World industry (watch only) is now called World industry: it moves towns' fortunes, though still no price, trader's stock or
+  trip. It stays on.
+- The world now goes into hard times when towns making 7.7 in 100 of its output are in them (it was 7), so the world spends about as long in
+  hard times as before, now that towns feel their deals.
+
+### Save compatibility
+
+- Saves one more line a town (what its deals usually bring) and two short fields on each town's economy line. Safe to add to a running save:
+  each town's first deals set its usual, so nothing moves on the day it is added, and an older save loads with nothing felt.
+
 ## [0.519.0] - 2026-12-18 - Draft
 
 Piece 1 of world industry's slice 2, "Goods matter" (docs/development/world-industry-slice-2.md; IN18, IN23, EC8), on the owner's go of 18 Dec

@@ -1,8 +1,10 @@
 # World industry slice 2, "Goods matter": the build plan (18 Dec 2026)
 
-**Status (18 Dec 2026):** **piece 1 is built** (Signals and Society 0.519.0, Framework 0.779.0), on the owner's go of 18 Dec 2026: the price
-table, shown on the Ledger's Industry page and used by nothing, and the two settings. Its replay passed ([below](#piece-1-as-built-18-dec-2026)).
-Pieces 2 to 6 each wait for the owner's go. **The owner answered all six of its cards the same day, each with the agent's lean** ([the answers](#the-owners-answers-18-dec-2026)); no card is open.
+**Status (18 Dec 2026):** **pieces 1 and 6 are built**, each on the owner's go of 18 Dec 2026. Piece 1 (Signals and Society 0.519.0,
+Framework 0.779.0) is the price table, shown on the Ledger's Industry page and used by nothing, with the two settings. **Piece 6** (Signals and
+Society 0.520.0, Framework 0.783.0) is deals felt in towns' fortunes, built ahead of pieces 2 to 5 since it needs none of them, so slice 3 can
+start ([as built](#piece-6-as-built-18-dec-2026)). Both replays passed. Pieces 2 to 5 each wait for the owner's go. One card is open,
+`wi2-world-line`. **The owner answered all six of its cards the same day, each with the agent's lean** ([the answers](#the-owners-answers-18-dec-2026)); no card is open.
 
 **The answer, in short:** slice 2 turns world industry's sums into things a player meets, in six pieces, one at a time:
 
@@ -115,6 +117,46 @@ alone. Deals beyond a lowered reach end at the quadrum and are told once, not as
   pairs sit within a hundredth of an end (pass: under 100); the mean distance from 1 settles at **0.065** after about ten quadrums. The fade is the
   rule's own (a third a quadrum, about 70 in 100 of the way after three, held by the tests), since the replay's towns keep their goods.
 - Watch only still: `tests/test_world_industry_watch_only.py` is unchanged, and none of its lines is lifted.
+
+#### Piece 6 as built (18 Dec 2026)
+
+Built before pieces 2 to 5 on the owner's word of 18 Dec 2026, so slice 3 can start (the owner chose slice 3 after pieces 1 and 6). **It needs
+nothing from pieces 2 to 5** [C]: it reads each town's needs and the deals book of slice 1. Piece 4 will later add a second cause of a lack (a
+load lost on the road, as a shortfall), which this piece then feels with no change.
+
+- **Only what deals bring is felt, never what a town makes** [A]. Slice 1's share met counts a town's own makes, which follow its own output,
+  so a poor harvest would have been counted twice: once in the harvest, again as goods met below usual. Each town now has a second usual,
+  `BroughtUsual` (saved as `PhobosIndustry_BroughtTowns` and `PhobosIndustry_Brought`): the share of each need its deals bring. A family's usual
+  starts the first quadrum a deal brings it, so a town's first deals move nothing (IN13), and the same 0.25 a quadrum learning as the share met.
+- **The rule** [C]: `GoodsTownRule.OutputChange` sums each family's change from that usual times its need, held to +0.04 and -0.25 of the
+  output (`FeltGainMost` below the economy's boom line, so better deals alone never make a boom; `FeltLossMost` the halls' cap) [A, both].
+  `IndustryWorld.Felt` answers each town's silver, the family that moved it most, and for a lack the seller whose deal the last deliveries
+  broke (with its reason) or that fell short. `IndustryTownFelt.ApplyTo` and `EconomyPlace.Feel` are the one way it reaches a town, in the
+  game (`LivingEconomy.Felt`, from step 4) and the replay alike.
+- **It counts beside spill, a quadrum late**, in `EconomyQuadrum.goods`; never as trade. Two new causes, `GoodsShort` and `GoodsPlenty`, come
+  after the sea's in `MainCause`, named where the goods are the largest of what is left. A town's card on the Ledger says what it is short of
+  and why.
+- **Deal partners join the spill** by each deal's worth a quadrum, in `EconomyPlace.partners`, without adding to trade.
+- **The world's hard-times line moved from 0.07 to 0.077** [A]. With piece 6 the share of town-quadrums in hard times rises a little, but the
+  world's verdict by breadth is very sensitive to it: once in hard times the world stays there while towns making half the line are in them.
+  The first full run doubled the world's quadrums in hard times. 0.077 holds them where they were; card `wi2-world-line` puts it to the owner.
+- `tests/test_world_industry_watch_only.py` lifted one line, in its own commit: the pass may call `LivingEconomy.Felt`, and nothing else
+  that moves the game.
+- **Replay [measured, PG4.rws, 469 towns, 82 quadrums]** (`economy-replay.py`, switch `industry.feel`: 0 without piece 6, 1 with it, 2 the goods
+  alone, 3 the spill along deals alone):
+
+| Run | Town-quadrums in hard times | In a boom | Never left ordinary | World quadrums in hard times | World's longest stay |
+| --- | --- | --- | --- | --- | --- |
+| Without piece 6, line 0.07 (as before) | 4.9% | 2.0% | 244 of 469 | 31 of 82 | 5 |
+| With piece 6, line 0.07 | 5.5% | 2.0% | 239 of 469 | 60 of 82 | 15 |
+| **With piece 6, line 0.077 (as built)** | **5.5%** | **2.0%** | **239 of 469** | **31 of 82** | **15** |
+
+  The goods alone (switch 2) gave 5.2% and the spill along deals alone (switch 3) 5.3%, so the two halves weigh about the same. Each quadrum
+  about 150 towns feel a lack and 80 plenty, about 150 to 290 silver short and 40 to 190 silver more across the world, against a world output of
+  about 330,000 [measured]: small amounts, felt where deals fail. **Passes**: the share of town-quadrums in hard times is within 2 in 100 of
+  today's (+0.6), booms unchanged, the world's quadrums in hard times held at 31, and the first two quadrums unchanged in every town. **Worth
+  the owner's eye**: once in hard times the world now stays up to 15 quadrums, where it stayed 5.
+- Not in the replay, as before: wars (no deal breaks for war there), the ground, and town sizes.
 
 ### Piece 2: prices in the trade window (EC8, IN23; moves prices)
 

@@ -35,8 +35,12 @@ public enum EconomyCause
     Supplied,
     /// <summary>Storms kept the ships in (ST3): trips the sea turned back cost the port what they would have brought.</summary>
     Stormbound,
-    /// <summary>Food landed by ship eased a failed harvest (living region LR49). Always last: a saved line clamps its causes to it.</summary>
+    /// <summary>Food landed by ship eased a failed harvest (living region LR49).</summary>
     FedBySea,
+    /// <summary>Its deals brought less than usual (world industry slice 2, piece 6): a deal broken or a seller short.</summary>
+    GoodsShort,
+    /// <summary>Its deals brought more than usual (slice 2, piece 6). Always last: a saved line clamps its causes to it.</summary>
+    GoodsPlenty,
 }
 
 /// <summary>
@@ -70,8 +74,9 @@ public sealed class EconomyFigures
     public int tradeQuadrums = 2;
     /// <summary>The world is in hard times, or booming, also when towns making this share of the world's output are (the owner's card of 10 Dec
     /// 2026, "also by breadth": the world's own sum hardly moves, as one town's weather offsets another's). It stays until the share is back below
-    /// half the line. 0 turns either off. The shares are the agent's, tuned by the replay tool.</summary>
-    public float worldRecessionShare = 0.07f, worldBoomShare = 0.07f;
+    /// half the line. 0 turns either off. The shares are the agent's, tuned by the replay tool: the hard times' line raised from 0.07 to 0.077 with world
+    /// industry's deals felt in fortunes (Framework 0.783.0), which held the owner's save at its 31 world quadrums in hard times of 82.</summary>
+    public float worldRecessionShare = 0.077f, worldBoomShare = 0.07f;
     /// <summary>Frost (WF1, docs/development/living-economy-next.md), the game's own rule: a crop dies of cold below a line of its own, spread evenly
     /// from its least growing temperature less 10 to less 18 (RimWorld's Plant.LeaflessTemperatureThresh; the ordinary crop's least is 0), and a
     /// day's night runs this far below the day's mean (GenTemperature.OffsetFromSunCycle, 7 either way). Figures of the game, not tuning.</summary>
@@ -348,6 +353,10 @@ public static class EconomyRule
             return EconomyCause.Stormbound;
         if (q.supplied >= f.causeTrade * scale && q.supplied >= q.fedBySea) return EconomyCause.Supplied;
         if (q.fedBySea >= f.causeTrade * scale) return EconomyCause.FedBySea;
+        // Deals felt (slice 2, piece 6): named where the goods were the largest of what is left, as the sea's cost is.
+        double goods = Math.Abs(q.goods);
+        if (goods >= f.causeTrade * scale && goods >= Math.Abs(q.spill) && goods >= Math.Abs(q.tradeChange))
+            return q.goods < 0 ? EconomyCause.GoodsShort : EconomyCause.GoodsPlenty;
         if (Math.Abs(q.spill) >= f.causeTrade * scale) return EconomyCause.Spill;
         if (q.tradeChange >= f.causeTrade * scale) return EconomyCause.TradeUp;
         if (q.tradeChange <= -f.causeTrade * scale) return EconomyCause.TradeDown;
@@ -390,6 +399,14 @@ public sealed class EconomyQuadrum
     /// <summary>What food landed by ship is worth to the town's recovery this quadrum (LR49), already the rule's share of what came
     /// (<see cref="CargoRule.FoodRecovery"/>).</summary>
     public double fedBySea;
+    /// <summary>
+    /// What its deals brought above (or, below 0, short of) its usual (world industry slice 2, piece 6, <see cref="GoodsTownRule.OutputChange"/>), in
+    /// silver, set once a quadrum a few hours after the turn, so it counts in the next output; and why, for its card: the family that moved it most, and
+    /// for a lack the town (by id, -1 none known) whose deal broke (<see cref="goodsBroke"/> the <see cref="DealBreak"/>, -1 for a seller only short).
+    /// </summary>
+    public double goods;
+    public string goodsFamily = "";
+    public int goodsFrom = -1, goodsBroke = -1;
     public int hits, peopleLost, warDays, neighboursFallen;
     public bool newOwner, nuclear;
 
@@ -431,6 +448,7 @@ public sealed class EconomyQuadrum
         (realGrowth, ordinaryGrowth, days, blight, pollution, frostLost, frostUsual, frostSaved) = (0, 0, 0, 0, 0, 0, 0, 0);
         (trade, robbed, spill, tradeChange, cover, supplied, bySea, stormbound, fedBySea, seaLost) = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         (hits, peopleLost, warDays, neighboursFallen, newOwner, nuclear) = (0, 0, 0, 0, false, false);
+        (goods, goodsFamily, goodsFrom, goodsBroke) = (0, "", -1, -1);
     }
 }
 
@@ -479,6 +497,11 @@ public sealed class EconomyPlace
     /// <summary>The harvest share the last turn kept, or -1 where the quadrum had no days measured. Set by <see cref="Turn"/> and
     /// <see cref="Harvest"/>; never saved, as it is read at that turn.</summary>
     public float shareNow = -1f;
+    /// <summary>Why the last closed quadrum's goods moved it, where its cause was <see cref="EconomyCause.GoodsShort"/> or
+    /// <see cref="EconomyCause.GoodsPlenty"/> (slice 2, piece 6): the quadrum's own <see cref="EconomyQuadrum.goodsFamily"/>, from and broke, kept at the
+    /// turn for its card; empty and -1 otherwise.</summary>
+    public string goodsLastFamily = "";
+    public int goodsLastFrom = -1, goodsLastBroke = -1;
 
     public double Output => outputs.Count > 0 ? outputs[outputs.Count - 1] : 0.0;
 
@@ -558,6 +581,19 @@ public sealed class EconomyPlace
     }
 
     /// <summary>
+    /// Goods felt in this town (world industry slice 2, piece 6, IN18, IN22): <paramref name="silver"/> goes to the quadrum being gathered, so it counts
+    /// in the next output, with its reason for the card (the family, the town by id whose deal broke or fell short, -1 for none, and the break's reason,
+    /// -1 for none); and each deal partner by id counts as a trading partner for the spill (EC4) by the deal's worth, <b>never as trade</b>, so the deals'
+    /// own worth adds nothing to output. Called only through <c>IndustryTownFelt.ApplyTo</c>, which the game and the replay share.
+    /// </summary>
+    public void Feel(double silver, string family, int from, int broke, IEnumerable<(int Id, double Silver)> dealPartners)
+    {
+        if (silver != 0.0) (now.goods, now.goodsFamily, now.goodsFrom, now.goodsBroke) = (now.goods + silver, family, from, broke);
+        foreach ((int id, double worth) in dealPartners)
+            if (worth > 0.0) partners[id] = (partners.TryGetValue(id, out double had) ? had : 0.0) + worth;
+    }
+
+    /// <summary>
     /// A town's quadrum ends (EC2, EC4), the part that needs no game: its trade is averaged over the quadrums set, its output summed and set against
     /// its trend, its verdict stepped, and its gap added to <paramref name="spill"/> for each partner, by the partner's key, for next quadrum; then
     /// the quadrum being gathered is cleared and its partners' trade halved. Returns the output. The game's turn and the replay tool both call it,
@@ -575,12 +611,17 @@ public sealed class EconomyPlace
         double countedBefore = two && outputs.Count > 1 ? (lastTrade + tradeBefore) / 2 : lastTrade;
         q.tradeChange = outputs.Count == 0 ? 0 : counted - countedBefore;
         float share = q.days > 0 ? q.HarvestShare(f) : 1f;
-        double output = EconomyRule.Output(people, share, counted + q.spill + q.cover + q.supplied + q.fedBySea, q.Damage(f), f);
+        // What its deals brought above or below its usual (slice 2, piece 6) counts beside spill: never as trade, so it is not averaged or partnered.
+        double beside = counted + q.spill + q.cover + q.supplied + q.fedBySea + q.goods;
+        double output = EconomyRule.Output(people, share, beside, q.Damage(f), f);
         frostSavedSilver = q.days > 0 && q.frostSaved > 0
             ? Math.Max(0, output - EconomyRule.Output(people, EconomyRule.HarvestShare(q.realGrowth + q.frostUsual - q.frostSaved, q.ordinaryGrowth, q.days,
-                (float)(q.blight / q.days), q.pollution, f), counted + q.spill + q.cover + q.supplied + q.fedBySea, q.Damage(f), f))
+                (float)(q.blight / q.days), q.pollution, f), beside, q.Damage(f), f))
             : 0;
-        Close(output, EconomyRule.MainCause(q, Output, output, f), f.trendQuadrums, f);
+        EconomyCause cause = EconomyRule.MainCause(q, Output, output, f);
+        Close(output, cause, f.trendQuadrums, f);
+        (goodsLastFamily, goodsLastFrom, goodsLastBroke) = cause is EconomyCause.GoodsShort or EconomyCause.GoodsPlenty
+            ? (q.goodsFamily, q.goodsFrom, q.goodsBroke) : ("", -1, -1);
         KeepShare(q.days > 0 ? share : -1f, f);
         double trend = Trend(f), all = 0;
         foreach (double value in partners.Values) all += value;
@@ -683,6 +724,9 @@ public sealed class EconomyPlace
         line.Append('|').Append(N(q.bySea)).Append(';').Append(q.stormbound).Append(';').Append(N(q.seaLost));
         line.Append('|').Append(string.Join(";", seaPartners.Where(partners.ContainsKey).Select(static id => id.ToString(CultureInfo.InvariantCulture))));
         line.Append('|').Append(N(q.fedBySea));
+        // Deals felt (slice 2, piece 6, Framework 0.783.0): the quadrum's goods silver and why, then the last closed quadrum's why.
+        line.Append('|').Append(N(q.goods)).Append(';').Append(q.goodsFamily).Append(';').Append(q.goodsFrom).Append(';').Append(q.goodsBroke);
+        line.Append('|').Append(goodsLastFamily).Append(';').Append(goodsLastFrom).Append(';').Append(goodsLastBroke);
         return line.ToString();
     }
 
@@ -697,7 +741,7 @@ public sealed class EconomyPlace
         string[] run = Part(1);
         if (run.Length >= 3) place.run = new VerdictRun((EconomyVerdict)Math.Clamp(I(run[0]), 0, 2), I(run[1]), I(run[2]));
         place.outputs.AddRange(Part(2).Select(D));
-        place.causes.AddRange(Part(3).Select(static c => (EconomyCause)Math.Clamp(I(c), 0, (int)EconomyCause.FedBySea)));
+        place.causes.AddRange(Part(3).Select(static c => (EconomyCause)Math.Clamp(I(c), 0, (int)EconomyCause.GoodsPlenty)));
         while (place.causes.Count < place.outputs.Count) place.causes.Insert(0, EconomyCause.None);
         while (place.causes.Count > place.outputs.Count) place.causes.RemoveAt(0);
         var q = place.now;
@@ -744,6 +788,9 @@ public sealed class EconomyPlace
             if (place.partners.ContainsKey(I(id))) place.seaPartners.Add(I(id));
         // Food landed by ship (LR49), since Framework 0.652.0.
         if (Part(17) is { Length: >= 1 } fed) q.fedBySea = Math.Max(0, D(fed[0]));
+        // Deals felt (slice 2, piece 6), since Framework 0.783.0: a line from before has none.
+        if (Part(18) is { Length: >= 4 } goods) (q.goods, q.goodsFamily, q.goodsFrom, q.goodsBroke) = (D(goods[0]), goods[1], I(goods[2]), I(goods[3]));
+        if (Part(19) is { Length: >= 3 } last) (place.goodsLastFamily, place.goodsLastFrom, place.goodsLastBroke) = (last[0], I(last[1]), I(last[2]));
         return place;
     }
 }
