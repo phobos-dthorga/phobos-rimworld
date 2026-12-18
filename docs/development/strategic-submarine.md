@@ -350,7 +350,7 @@ of how often a faction would have had the boat, the war and the wish.
 
 ## Part K: loss, escape and salvage (SB63 to SB65)
 
-**In the loss record:** [Part K](strategic-submarine-loss.md), LS1 to LS34: five ways she is lost, all from data; a collapse depth from her hull's health; a forced close so nobody vanishes; air clocks per dry compartment; two rescue chambers, suits to 183 m and the lockout chamber; a bell from the large workboat; the wreck as a ledger, lifted in calm weather to the dry dock. Nine `ls-` cards wait.
+**In the loss record:** [Part K](strategic-submarine-loss.md), LS1 to LS34: five ways she is lost, all from data; a collapse depth from her hull's health; a forced close so nobody vanishes; air clocks per dry compartment; two rescue chambers, suits to 183 m and the lockout chamber; a bell from the large workboat; the wreck as a ledger, lifted in calm weather to the dry dock. The owner answered all nine `ls-` cards on 18 Dec 2026, each as the agent leaned.
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
 | --- | --- | --- | --- | --- |

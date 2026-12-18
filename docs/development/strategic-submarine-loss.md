@@ -3,7 +3,7 @@
 **Status (18 Dec 2026):** design only; nothing in it is built. It is Part K (SB63 to SB65) of [the strategic
 submarine](strategic-submarine.md#part-k-loss-escape-and-salvage-sb63-to-sb65), which the owner opened for building toward
 feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"). Rows
-LS1 to LS34. **Nine `ls-` cards wait for the owner** ([the cards](#the-cards)). It leans on being hit (SF18 to SF21), which is not built
+LS1 to LS34. **The owner answered all nine `ls-` cards on 18 Dec 2026, each as the agent leaned** ([the cards](#the-cards)). It leans on being hit (SF18 to SF21), which is not built
 yet either, so its first slice follows that one.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in our own `src/`
@@ -142,7 +142,7 @@ flowchart TD
 ## Settings with their risk
 
 Grades are the agent's proposals until the owner confirms them (the shared rule on riskier behaviours). **No setting is added**: Part K
-works under one that exists in design (SF21, not built yet), if the owner agrees (`ls-switch`).
+works under one that exists in design (SF21, not built yet), by the owner's answer to `ls-switch`.
 
 | Setting (as the settings window would say) | What can be lost, and how it is seen coming | Grade [A] | Starts |
 | --- | --- | --- | --- |
@@ -185,9 +185,10 @@ own vehicles for rescuers. Ostranauts would need the same air clock for a holed 
 
 ## The cards
 
-Nine questions in `config/decisions.json`, each with the agent's lean and why.
+Nine questions, asked 18 Dec 2026 and **answered by the owner the same day, each as the agent leaned**; acted on here and removed
+from `config/decisions.json`.
 
-| Card | Question | Lean [A] |
+| Card | Question | The owner's answer [O] |
 | --- | --- | --- |
 | `ls-switch` | One setting for every loss, or a second for losses below? | One: SF21's |
 | `ls-collapse` | Her collapse depth: 1.5 times test depth, or test depth itself? | 1.5 times |
@@ -206,6 +207,7 @@ Nine questions in `config/decisions.json`, each with the agent's lean and why.
 | She can be lost, at full price | The owner, 10 Nov 2026 |
 | Flooding and loss starts on | The owner, `sf-flood-risk`, 16 Dec 2026 |
 | No dice | The owner, 9 Dec 2026, a shared rule |
+| One setting (SF21's); collapse at 1.5 times test depth; half her berths in each chamber; the bell first, a rescue submersible later, the Crawler left out of view; the buoy, loud moments and last report; a new heavy lift barge; flooded goods spoiled by kind; rivals as a line now; the player chooses for other factions' survivors | The owner, by card, 18 Dec 2026 (the nine `ls-` cards, each as the agent leaned) |
 | Everything else in this record | The agent, for the owner to revise |
 
 ## Limits and unknowns
