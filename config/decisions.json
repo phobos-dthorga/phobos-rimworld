@@ -397,6 +397,188 @@
       "why": "It follows from facts the game holds, as the honest-data rule asks, and makes a truly unseen strike from an unfound boat possible. It changes built behaviour, so it is yours to choose.",
       "from": "docs/development/strategic-submarine-world.md",
       "asked": "2026-12-18"
+    },
+    {
+      "id": "dp-where",
+      "question": "Where should each design project's slice list live?",
+      "context": "Design progress (DP8, DP9): every slice has an ID and a state in a list tools read, changed under a claim in the same commit as its work.",
+      "options": [
+        {
+          "id": "file-per-project",
+          "label": "One file per project, in config/designs/",
+          "detail": "config/designs/wi.json, config/designs/sub.json: sessions on different projects never queue for one file"
+        },
+        {
+          "id": "one-file",
+          "label": "One file for the repository",
+          "detail": "config/design-progress.json, as decisions.json: one place, but every session queues for it"
+        },
+        {
+          "id": "in-record",
+          "label": "Inside each record",
+          "detail": "A marked table in the record itself, read by the checker"
+        }
+      ],
+      "lean": "file-per-project",
+      "why": "Today four sessions queued for config/decisions.json at once; one file per project keeps them apart, and the record stays readable prose.",
+      "from": "docs/development/design-progress.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "dp-format",
+      "question": "What format should a slice list be written in?",
+      "context": "Design progress (DP1 to DP5): projects, slices, pieces, firm or sketch, built versions, go, after, waits.",
+      "options": [
+        {
+          "id": "json",
+          "label": "JSON",
+          "detail": "As decisions.json, picks.json and every other kit config; strict to read, the gate refuses it whole if malformed"
+        },
+        {
+          "id": "markdown-table",
+          "label": "A Markdown table",
+          "detail": "Easier to read by eye, but loose to parse and easy to break by hand"
+        },
+        {
+          "id": "toml",
+          "label": "TOML",
+          "detail": "Readable and strict, but a format no other kit config uses"
+        }
+      ],
+      "lean": "json",
+      "why": "Every kit list is JSON, the checker and the Companion already read it, and the page is where a person reads it.",
+      "from": "docs/development/design-progress.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "dp-page",
+      "question": "Where should the Companion show design progress?",
+      "context": "Design progress (DP10): one block per project, a row per slice with its four steps (designed, answered, built, seen in play) and what it waits on.",
+      "options": [
+        {
+          "id": "page-and-home-row",
+          "label": "A Designs page, and a Home row for what waits on you",
+          "detail": "The page holds every project; Home's Needs you gets one row per slice waiting on your card or your go"
+        },
+        {
+          "id": "page-only",
+          "label": "A Designs page only",
+          "detail": "Nothing on Home"
+        },
+        {
+          "id": "home-panel",
+          "label": "A panel on Home only",
+          "detail": "No new page; Home grows a projects tab"
+        }
+      ],
+      "lean": "page-and-home-row",
+      "why": "The projects need room a Home panel lacks, and Home's Needs you already gathers everything waiting on you, so a slice waiting on your go belongs there too.",
+      "from": "docs/development/design-progress.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "dp-convert",
+      "question": "How should the existing design records be put into slice lists?",
+      "context": "Design progress (DP11): a record converts by writing its project's list, naming slices on its open cards, and a since version so old changelog prose is not read.",
+      "options": [
+        {
+          "id": "active-first",
+          "label": "Active records first, the rest when next touched",
+          "detail": "The submarine, world industry and faction attacks in the first slice of conversion; others when a session next works on them"
+        },
+        {
+          "id": "all-at-once",
+          "label": "Every record at once",
+          "detail": "One sweep of every record with slices"
+        },
+        {
+          "id": "active-only",
+          "label": "Active records only",
+          "detail": "Finished records never get a list"
+        }
+      ],
+      "lean": "active-first",
+      "why": "The active ones are what you want to follow now; the rest follow the shared habit of changing old work when next touched, not in a sweep.",
+      "from": "docs/development/design-progress.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "dp-seen",
+      "question": "When should a slice count as seen in play?",
+      "context": "Design progress (DP4): seen in play comes only from your verdicts on the test rows the slice names, never from the game's own notes.",
+      "options": [
+        {
+          "id": "all-rows-passed",
+          "label": "When every row it names has passed",
+          "detail": "Otherwise the step shows a count, such as 2 of 3 rows passed"
+        },
+        {
+          "id": "any-row-passed",
+          "label": "When any row it names has passed",
+          "detail": "Quicker to fill, says less"
+        },
+        {
+          "id": "own-word",
+          "label": "Only when you say so for the slice",
+          "detail": "A verdict on the slice itself, beside the rows'"
+        }
+      ],
+      "lean": "all-rows-passed",
+      "why": "It reads only your verdicts, as you asked, and a count shows how far along it is without ever calling anything untested.",
+      "from": "docs/development/design-progress.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "gate-reads-decisions",
+      "question": "Should every repository's gate refuse a decisions or picks file the kit cannot read?",
+      "context": "18 Dec 2026: card ls-collapse had an option id with a dot (x1.5). The gate passed it, the kit's reader then refused the whole config/decisions.json, and the Decisions page went blank for every card in phobos-rimworld.",
+      "options": [
+        {
+          "id": "kit-gate-step",
+          "label": "Yes, a step in the kit's gate",
+          "detail": "Runs the decisions and picks readers on the staged files, in every repository that has them; a fix in phobos-modkit, then a pin move"
+        },
+        {
+          "id": "rimworld-only",
+          "label": "Only in phobos-rimworld's own checks",
+          "detail": "A test here; other repositories stay as they are"
+        },
+        {
+          "id": "leave",
+          "label": "Leave it",
+          "detail": "Sessions check by hand"
+        }
+      ],
+      "lean": "kit-gate-step",
+      "why": "The reader already says exactly what is wrong; running it at commit time stops one card from hiding all the others, in every game.",
+      "from": "docs/development/design-progress.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "decisions-page-refusal",
+      "question": "When a repository's decisions file cannot be read, what should the Companion's Decisions page do?",
+      "context": "18 Dec 2026: the kit refused phobos-rimworld's config/decisions.json with a clear one-line reason, but the page stalled and showed nothing, with no reason.",
+      "options": [
+        {
+          "id": "say-and-show-rest",
+          "label": "Say why, and still show the other repositories",
+          "detail": "The kit's reason on a line for that repository; every other repository's cards as usual"
+        },
+        {
+          "id": "say-only",
+          "label": "Say why, and show nothing else",
+          "detail": "The reason in place of the page"
+        },
+        {
+          "id": "leave",
+          "label": "Leave it",
+          "detail": "As today"
+        }
+      ],
+      "lean": "say-and-show-rest",
+      "why": "A stall looks like the program hanging; the reason tells you, or a session, what to fix, and the other repositories' questions stay answerable.",
+      "from": "docs/development/design-progress.md",
+      "asked": "2026-12-18"
     }
   ]
 }
