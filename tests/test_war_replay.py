@@ -92,6 +92,16 @@ class Unheld(unittest.TestCase):
         self.assertIn('| North | 120 | 90 |', text)
         self.assertIn('| North and Raiders (a sworn enemy) | 30 |', text)
 
+    def test_near_towns_say_whether_their_land_meets_and_whether_land_joins_them(self):
+        answer = self.answer()
+        none = {'met': 0, 'apart': 0, 'noWay': 0}
+        answer['neighbours'] = {'bands': [
+            {'tiles': 10, 'kinds': {'one': {'met': 9, 'apart': 1, 'noWay': 0}, 'two': none, 'sworn': none}},
+            {'tiles': 20, 'kinds': {'one': {'met': 5, 'apart': 4, 'noWay': 2}, 'two': {'met': 1, 'apart': 3, 'noWay': 1}, 'sworn': none}}]}
+        text = war.land_text(answer)
+        self.assertIn('| up to 10 | 9 | 1 / 0 | 0 | 0 / 0 | 0 | 0 / 0 |', text)
+        self.assertIn('| 10 to 20 | 5 | 4 / 2 | 1 | 3 / 1 | 0 | 0 / 0 |', text)
+
     def test_an_answer_without_the_figures_says_so(self):
         self.assertIn('no unheld-land figures', war.land_text({}))
 

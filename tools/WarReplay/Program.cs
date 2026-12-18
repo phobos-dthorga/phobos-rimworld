@@ -410,6 +410,7 @@ public static class Program
             ["pieces"] = Pieces(world.Graph, land), ["piecesUnfilled"] = Pieces(world.Graph, bare),
         };
         answer["unheld"] = Unheld(world, land);
+        answer["neighbours"] = Neighbours(world, land, seedOfTown);
         answer["borderWeight"] = wars.borderWeight;
         answer["borderFull"] = wars.borderFull;
         answer["borderEdgesFull"] = wars.borderEdgesFull;
@@ -457,6 +458,91 @@ public static class Program
             }
         }
         return pieces;
+    }
+
+    /// <summary>The distances between two towns the neighbours report sorts by, in tiles (the game's distance between tile centres).</summary>
+    static readonly int[] NeighbourBands = { 10, 20, 30 };
+
+    /// <summary>
+    /// The owner's words taken as they stand (card wi4-land, 18 Dec 2026: land "not filling out in-between the towns"): every pair of towns with land
+    /// standing within 30 tiles of each other, and whether their land meets: one piece, or two pieces that touch. By distance, and by whether the
+    /// two are held by one faction or two, a sworn enemy of all (pirates and the like) counted apart.
+    /// </summary>
+    static JsonObject Neighbours(World world, TerritoryMap land, int[] seedOfTown)
+    {
+        TerritoryGraph graph = world.Graph;
+        PieceIds(graph, land, out int[] piece);
+        var touching = new HashSet<(int, int)>();
+        for (int n = 0; n < graph.Count; n++)
+        {
+            if (piece[n] < 0) continue;
+            for (int i = graph.Offsets[n], end = graph.Offsets[n + 1]; i < end; i++)
+            {
+                int m = graph.Neighbours[i];
+                if (piece[m] >= 0 && piece[m] != piece[n]) touching.Add(piece[n] < piece[m] ? (piece[n], piece[m]) : (piece[m], piece[n]));
+            }
+        }
+        bool Sworn(int holder) => world.Factions.TryGetValue(holder, out Faction? f) && f.PermanentEnemy;
+        var kinds = new[] { "one", "two", "sworn" };
+        var met = new Dictionary<(string, int), int>();
+        var apart = new Dictionary<(string, int), int>();
+        var noWay = new Dictionary<(string, int), int>();
+        var ways = new Dictionary<int, Dictionary<int, int>>();
+        List<Town> towns = world.Towns;
+        for (int i = 0; i < towns.Count; i++)
+        {
+            if (seedOfTown[i] < 0) continue;
+            for (int j = i + 1; j < towns.Count; j++)
+            {
+                if (seedOfTown[j] < 0) continue;
+                float tiles = world.Apart(towns[i], towns[j]);
+                int band = Array.FindIndex(NeighbourBands, b => tiles <= b);
+                if (band < 0) continue;
+                TerritorySeed a = land.Seeds[seedOfTown[i]], b = land.Seeds[seedOfTown[j]];
+                int pa = piece[a.Node], pb = piece[b.Node];
+                bool meets = pa >= 0 && pb >= 0 && (pa == pb || touching.Contains(pa < pb ? (pa, pb) : (pb, pa)));
+                string kind = Sworn(a.Holder) || Sworn(b.Holder) ? "sworn" : a.Holder == b.Holder ? "one" : "two";
+                var key = (kind, band);
+                if (meets) { met[key] = met.GetValueOrDefault(key) + 1; continue; }
+                apart[key] = apart.GetValueOrDefault(key) + 1;
+                // A way over land between them, no longer than half as far again as they stand apart: none means sea or impassable ground between.
+                if (!ways.TryGetValue(i, out Dictionary<int, int>? steps)) ways[i] = steps = LandSteps(graph, a.Node, (int)(NeighbourBands[^1] * 1.5f) + 2);
+                if (!steps.TryGetValue(b.Node, out int way) || way > tiles * 1.5f + 2) noWay[key] = noWay.GetValueOrDefault(key) + 1;
+            }
+        }
+        return new JsonObject
+        {
+            ["bands"] = new JsonArray(NeighbourBands.Select((tiles, band) => (JsonNode)new JsonObject
+            {
+                ["tiles"] = tiles,
+                ["kinds"] = new JsonObject(kinds.Select(k => new KeyValuePair<string, JsonNode?>(k, new JsonObject
+                {
+                    ["met"] = met.GetValueOrDefault((k, band)), ["apart"] = apart.GetValueOrDefault((k, band)),
+                    ["noWay"] = noWay.GetValueOrDefault((k, band)),
+                }))),
+            }).ToArray()),
+        };
+    }
+
+    /// <summary>Steps over land alone (anyone's or nobody's, never water or impassable ground) from one tile, up to a limit.</summary>
+    static Dictionary<int, int> LandSteps(TerritoryGraph graph, int start, int limit)
+    {
+        var steps = new Dictionary<int, int> { [start] = 0 };
+        var queue = new Queue<int>();
+        queue.Enqueue(start);
+        while (queue.Count > 0)
+        {
+            int at = queue.Dequeue(), next = steps[at] + 1;
+            if (next > limit) continue;
+            for (int i = graph.Offsets[at], end = graph.Offsets[at + 1]; i < end; i++)
+            {
+                int to = graph.Neighbours[i];
+                if (graph.Ground[to] != TerritoryGround.Land || steps.ContainsKey(to)) continue;
+                steps[to] = next;
+                queue.Enqueue(to);
+            }
+        }
+        return steps;
     }
 
     /// <summary>The widths of gap the unheld-land report sorts by, in tiles across.</summary>

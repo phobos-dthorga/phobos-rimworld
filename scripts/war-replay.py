@@ -388,6 +388,23 @@ def land_text(answer, top=15):
     widest = u['widths'][-1]['width'] if u['widths'] else 0
     lines += ['', f"Beyond a {widest}-tile gap: {u['fringe']:,} tiles within {u['fringeSteps']} steps of one piece only (its fringe), "
               f"{u['deep']:,} deeper in the wild, and {u['noTown']:,} on ground no held land reaches (islands, cut-off valleys)."]
+    bands = (answer.get('neighbours') or {}).get('bands') or []
+    if bands:
+        lines += ['', 'Pairs of towns standing near each other, and whether their land meets (one piece, or two that touch); each band counts '
+                  'only the pairs between it and the one before. "Apart" is given as all apart / of those with no way over land half as '
+                  'far again as they stand apart (sea or impassable ground between):', '',
+                  '| Towns apart (tiles) | One faction: meet | One faction: apart | Two factions: meet | Two factions: apart | '
+                  'A sworn enemy: meet | A sworn enemy: apart |', '| --- | --- | --- | --- | --- | --- | --- |']
+        before = 0
+
+        def cell(kind):
+            return f"{kind['apart']:,} / {kind.get('noWay', 0):,}"
+
+        for band in bands:
+            k = band['kinds']
+            lines.append(f"| {f'{before} to ' if before else 'up to '}{band['tiles']} | {k['one']['met']:,} | {cell(k['one'])} | "
+                         f"{k['two']['met']:,} | {cell(k['two'])} | {k['sworn']['met']:,} | {cell(k['sworn'])} |")
+            before = band['tiles']
     factions, pairs = u.get('factions') or [], u.get('pairs') or []
     if factions:
         lines += ['', f"Gaps up to {u['tableWidth']} tiles inside one faction's land, by faction:", '',

@@ -420,6 +420,44 @@ Wider joins fill a faction's own gaps, but **the gap between factions does not s
 than doubles: lenses between far towns bulge out into open wild land, which is not "in between" anything. So the agent does not propose a
 wider join [A].
 
+### A second look (18 Dec 2026)
+
+The owner asked for the question to be looked at again from the start, the code reassessed and the open sessions asked, before any build
+[O]. **Nothing in territory, its figures or the replay had changed** since the count (none of the commits after it touch them [C]), the
+owner's game runs Framework 0.784.0, which has the joins and the closing, the newest save is still PG4, and the four other open sessions
+(Outstanding Companion decisions, Strategic submarine hull build, Part K, the kit's gate fixes) said none of their work reads or touches
+territory or held waters. Two things the first look never measured:
+
+**The owner's words as they stand: towns whose land does not meet.** `land` now counts every pair of towns within 30 tiles of each other
+(the game's distance between tile centres), whether their land meets (one piece, or two pieces that touch), and, where it does not, whether
+any way over land joins them within half as far again (none means sea or impassable ground between) [C]:
+
+| Towns apart (tiles) | One faction: meet | One faction: apart (no way over land) | Two factions: meet | Two factions: apart (no way over land) |
+| --- | --- | --- | --- | --- |
+| up to 10 | 100 | 0 | 6 | 0 |
+| 10 to 20 | 215 | **52** (15) | 12 | **25** (2) |
+| 20 to 30 | 128 | **244** (25) | 15 | **75** (3) |
+
+Pairs with a pirate or another sworn enemy are 6 in all, so few they hardly count. **Towns 10 tiles apart always meet; towns 20 to 30 apart
+mostly do not, two in three of one faction's and five in six of two factions'.** And **the sea and impassable ground explain little**: 45 of
+the 396 pairs apart have no way over land between them. The rest stand apart over open land, which is what the owner sees.
+
+**The simplest lever, a bigger reach for every town (TE3), measured** [C] (`land --set villageReach=... cityReach=... homeReach=...`):
+
+| Every reach | Land held | Deep wild | Pairs 20 to 30 apart, one faction: apart | Two factions: apart |
+| --- | --- | --- | --- | --- |
+| **as now (village 4 to city 8)** | **50,661 (14.2%)** | **90,381** | **244** | **75** |
+| 1.5 times | 72,627 (20.3%) | 70,814 | 234 | 73 |
+| 2 times | 105,165 (29.4%) | 58,102 | 136 | 65 |
+| 2.5 times | 139,910 (39.1%) | 46,396 | 96 | 43 |
+
+**A bigger reach is the wrong lever** [A]: it spends the wild on every side alike, halving deep wild at 2.5 times (against card T1's
+"Bounded by town size"), yet still leaves 40 pairs of two factions apart over open land. Reach is a budget of ground cost, so it stalls
+over forest and hills, where towns stand furthest apart in effect. TE18 counts tiles across, whatever the ground, and only between two pieces,
+so it fills exactly the pairs above and leaves the outer wild alone. **The second look keeps TE18 and TE19 as the owner answered them**; what it
+adds is the measure the build is judged by: after TE18, every pair of towns within 30 tiles with a way over land between them should meet,
+and the outer wild (fringe and deep) should be about what it is now.
+
 ### The rule (TE18), with the owner's answers
 
 **TE18, sharing the gap.** After the joins, the closing and the pockets (TE5), every tile of nobody's land that lies in a gap **up to 30
