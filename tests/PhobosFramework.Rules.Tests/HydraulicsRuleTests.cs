@@ -13,6 +13,17 @@ public class HydraulicsRuleTests
     }
 
     [Fact]
+    public void TrackFiguresHalveKeepOrDoubleAsTheHydraulicsDo()
+    {
+        // Framework 0.790.0 (card wm-track-figures): the same three steps, so the two settings mean the same by the same words.
+        Assert.Equal(0.5, TrackFiguresRule.Pace(TrackFigures.Gentler), 9);
+        Assert.Equal(1.0, TrackFiguresRule.Pace(TrackFigures.AsBuilt), 9);
+        Assert.Equal(2.0, TrackFiguresRule.Pace(TrackFigures.Harsher), 9);
+        Assert.Equal(HydraulicsRule.Pace(HydraulicFigures.Gentler), TrackFiguresRule.Pace(TrackFigures.Gentler), 9);
+        Assert.Equal(HydraulicsRule.Pace(HydraulicFigures.Harsher), TrackFiguresRule.Pace(TrackFigures.Harsher), 9);
+    }
+
+    [Fact]
     public void JobsAtOnceShareThePumpsFlow()
     {
         // One job, or none counted, goes at full speed; two at once each at half, three each at a third: together no faster than one.

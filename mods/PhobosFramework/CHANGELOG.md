@@ -7,13 +7,16 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 ## [0.790.0] - 2026-12-18 - Draft
 
 The owner's answers to the tracks' cards (docs/development/vehicle-working-machines.md, "Tracks as built"). This entry's first part is the card
-wm-track-renewal, "A track set of its own": the track set's cost, mass, value and the pins' work are the agent's, for the owner to revise.
+wm-track-renewal, "A track set of its own": the track set's cost, mass, value and the pins' work are the agent's, for the owner to revise. Its second part is the card
+wm-track-figures, "As built, as a setting": the gentler and harsher steps halve and double, as the hydraulics' do.
 
 ### Added
 
 - **Worn track pins are renewed with a track set**: a tracked vehicle's Systems tab now shows **track pins** beside **tracks**, and worn pins call
   for **new track pins**, a service that fits a **track set** made at the vehicle parts bench from steel and components and tensions the tracks
   afresh. Traders who sell vehicle parts stock it. Taking up the slack still uses nothing up.
+- **Setting: How fast tracks wear** (General, shown with Vehicle Framework): gentler (half), as built or harsher (twice) for how fast
+  track pins wear and tracks stretch; as built by default. The setup wizard asks it too.
 
 ### Changed
 

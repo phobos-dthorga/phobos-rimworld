@@ -23,8 +23,8 @@ public static class HydraulicsRule
     /// steady state moves with it, since the cooler brings the oil back toward the air at its own pace (45 degrees above the air as built).</summary>
     public static double Pace(HydraulicFigures figures) => figures switch
     {
-        HydraulicFigures.Gentler => 0.5,
-        HydraulicFigures.Harsher => 2.0,
+        HydraulicFigures.Gentler => FigureSteps.Gentler,
+        HydraulicFigures.Harsher => FigureSteps.Harsher,
         _ => 1.0,
     };
 

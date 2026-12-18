@@ -204,6 +204,14 @@
   <PhobosFramework_HydraulicFiguresAsBuiltDesc>The default: steady work holds the oil about 45 °C above the air, so it runs hot in hot weather; a filter wants changing after about 80 hours of work, the hoses after about 600.</PhobosFramework_HydraulicFiguresAsBuiltDesc>
   <PhobosFramework_HydraulicFiguresHarsher>Harsher</PhobosFramework_HydraulicFiguresHarsher>
   <PhobosFramework_HydraulicFiguresHarsherDesc>Twice the heat, dirt and hose ageing: the oil runs hot on a long job even below freezing outside, and filters and hoses want changing twice as often.</PhobosFramework_HydraulicFiguresHarsherDesc>
+  <PhobosFramework_SettingTrackFigures>How fast tracks wear</PhobosFramework_SettingTrackFigures>
+  <PhobosFramework_SettingTrackFiguresDesc>How fast a tracked vehicle's track pins wear and its tracks stretch slack, for every tracked vehicle, other mods' tanks included. "How fast they wear" scales it too.</PhobosFramework_SettingTrackFiguresDesc>
+  <PhobosFramework_TrackFiguresGentler>Gentler</PhobosFramework_TrackFiguresGentler>
+  <PhobosFramework_TrackFiguresGentlerDesc>Half the wear and stretch: pins and slack want a mechanic half as often.</PhobosFramework_TrackFiguresGentlerDesc>
+  <PhobosFramework_TrackFiguresAsBuilt>As built</PhobosFramework_TrackFiguresAsBuilt>
+  <PhobosFramework_TrackFiguresAsBuiltDesc>The default: on a road at its own pace, a working machine's pins are worn after about 500 hours and its new tracks want taking up after about 100; a war vehicle's last three times as long.</PhobosFramework_TrackFiguresAsBuiltDesc>
+  <PhobosFramework_TrackFiguresHarsher>Harsher</PhobosFramework_TrackFiguresHarsher>
+  <PhobosFramework_TrackFiguresHarsherDesc>Twice the wear and stretch: pins and slack want a mechanic twice as often.</PhobosFramework_TrackFiguresHarsherDesc>
   <PhobosFramework_SettingSpiltOil>Oil from a burst hose</PhobosFramework_SettingSpiltOil>
   <PhobosFramework_SettingSpiltOilDesc>What a burst hydraulic hose leaves on the ground while its oil runs out, on vehicles and buildings alike. It changes at once; puddles already down stay as they are.</PhobosFramework_SettingSpiltOilDesc>
   <PhobosFramework_SpiltOilBurns>A puddle that burns</PhobosFramework_SpiltOilBurns>

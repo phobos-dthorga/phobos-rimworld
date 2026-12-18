@@ -336,6 +336,21 @@
     <setting>framework.radiationFromAntimatter</setting>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 
+  <!-- Framework 0.790.0 (the owner's card wm-track-figures): only with Vehicle Framework, where tracked vehicles can be. -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_TrackFigures</defName>
+    <label>How fast should tanks' tracks wear?</label>
+    <description>A tracked vehicle's pins wear and its tracks hang slack as it drives, and a mechanic sees to them now and then.</description>
+    <topic>PhobosSetupTopic_Vehicles</topic>
+    <order>85</order>
+    <gentle>Gentler</gentle>
+    <harsh>Harsher</harsh>
+    <whenAnyMod>
+      <li>SmashPhil.VehicleFramework</li>
+    </whenAnyMod>
+    <setting>framework.trackFigures</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_HelpersShotDown</defName>
     <label>Can help from other factions be shot down on its way?</label>

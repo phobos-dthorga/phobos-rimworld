@@ -327,6 +327,8 @@
         <inputs>
           <li Class="Phobos.VehicleSystems.Input_TrackTravel" />
           <li Class="Phobos.VehicleSystems.Input_WarVehicle" />
+          <!-- Framework 0.790.0 (card wm-track-figures): the player's "How fast tracks wear", half, as built or twice. -->
+          <li Class="Phobos.VehicleSystems.Input_TrackPace" />
           <li Class="Phobos.VehicleSystems.Input_GroundPathCost">
             <setting>roughGroundWear</setting>
             <curve>
@@ -449,6 +451,8 @@
           <!-- First, so a parked or carried vehicle stops here. -->
           <li Class="Phobos.VehicleSystems.Input_TrackTravel" />
           <li Class="Phobos.VehicleSystems.Input_WarVehicle" />
+          <!-- Framework 0.790.0 (card wm-track-figures): the player's "How fast tracks wear", half, as built or twice. -->
+          <li Class="Phobos.VehicleSystems.Input_TrackPace" />
           <li Class="Phobos.VehicleSystems.Input_GroundPathCost">
             <!-- The tread's own ground reading and curve (crosslink 6): a road 1, soil 1.2, mud, marsh or soft sand 2.5, the worst 3. -->
             <setting>roughGroundWear</setting>

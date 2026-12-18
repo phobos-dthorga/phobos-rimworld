@@ -860,3 +860,14 @@ public class Input_WarVehicle : VehicleSystemInput
 
     protected override float Raw(SystemContext context) => context.Comp.Props.vehicleClass == VehicleClass.Military ? war : other;
 }
+
+/// <summary>
+/// The player's "How fast tracks wear" step as a factor: 0.5 gentler, 1 as built, 2 harsher (Framework 0.790.0; the owner's card wm-track-figures of
+/// 18 Dec 2026, "As built, as a setting for the player"; <see cref="Phobos.Framework.Rules.TrackFiguresRule.Pace"/>). An input of the pins' wear and
+/// the tracks' stretch, as "How hard hydraulics run" is of the hydraulics' flows.
+/// </summary>
+public class Input_TrackPace : VehicleSystemInput
+{
+    protected override float Raw(SystemContext context) =>
+        (float)Phobos.Framework.Rules.TrackFiguresRule.Pace(Phobos.Framework.FrameworkMod.Settings.trackFigures);
+}

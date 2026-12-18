@@ -177,6 +177,9 @@ public class FrameworkSettings : ModSettings
     /// owner's card wm-hydraulic-figures of 18 Dec 2026: "A setting to be decided by the player, with keep them as built, to be the default").
     /// Dirt and hoses follow "How fast they wear" as well, multiplied together.</summary>
     public Rules.HydraulicFigures hydraulicFigures = Rules.HydraulicFigures.AsBuilt;
+    /// <summary>How fast tracks wear: the pins' wear and the tracks' stretch at half, as built or twice (Framework 0.790.0, the owner's card
+    /// wm-track-figures of 18 Dec 2026: "As built, as a setting for the player"). Both follow "How fast they wear" as well, multiplied together.</summary>
+    public Rules.TrackFigures trackFigures = Rules.TrackFigures.AsBuilt;
     /// <summary>What a burst hose's oil leaves on the ground (Framework 0.785.0, the owner's card wm-burst-oil-burns of 18 Dec 2026: "Leave this as a
     /// setting to be decided by the player; a puddle of oil that burns, as spilt chemfuel does, is the default"). Machines/MachineSchema.cs, Effect_Spill.</summary>
     public Phobos.VehicleSystems.SpiltOil spiltOil = Phobos.VehicleSystems.SpiltOil.Burns;
@@ -346,6 +349,7 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref machinesSlowWhenHot, "PhobosFramework_MachinesSlowWhenHot", true);
         Scribe_Values.Look(ref buildingSigns, "PhobosFramework_BuildingSigns", true);
         Scribe_Values.Look(ref hydraulicFigures, "PhobosFramework_HydraulicFigures", Rules.HydraulicFigures.AsBuilt);
+        Scribe_Values.Look(ref trackFigures, "PhobosFramework_TrackFigures", Rules.TrackFigures.AsBuilt);
         Scribe_Values.Look(ref spiltOil, "PhobosFramework_SpiltOil", Phobos.VehicleSystems.SpiltOil.Burns);
         Scribe_Values.Look(ref storeFull, "PhobosFramework_StoreFull", Computing.StoreFull.Waits);
         Scribe_Values.Look(ref powerLinesWear, "PhobosFramework_PowerLinesWear", true);
@@ -446,6 +450,10 @@ public class FrameworkMod : SettingsBookMod
             () => "PhobosFramework_SettingPlantPartsWearDesc".Translate(), () => Settings.plantPartsWear, v => Settings.plantPartsWear = v, Defaults.plantPartsWear);
         Setup.SetupSettings.Tick("framework.machinesSlowWhenHot", this, () => "PhobosFramework_SettingMachinesSlowWhenHot".Translate(),
             () => "PhobosFramework_SettingMachinesSlowWhenHotDesc".Translate(), () => Settings.machinesSlowWhenHot, v => Settings.machinesSlowWhenHot = v, Defaults.machinesSlowWhenHot);
+        // Framework 0.790.0 (wm-track-figures): its question, PhobosSetupQ_TrackFigures, is asked only with Vehicle Framework.
+        Setup.SetupSettings.Choice("framework.trackFigures", this, () => "PhobosFramework_SettingTrackFigures".Translate(),
+            () => "PhobosFramework_SettingTrackFiguresDesc".Translate(), () => Settings.trackFigures, v => Settings.trackFigures = v, Defaults.trackFigures,
+            (Rules.TrackFigures[])System.Enum.GetValues(typeof(Rules.TrackFigures)), v => ("PhobosFramework_TrackFigures" + v).Translate());
         Setup.SetupSettings.Choice("framework.weatherCard", this, () => "PhobosFramework_SettingWeatherCard".Translate(), () => "PhobosFramework_SettingWeatherCardDesc".Translate(),
             () => Settings.weatherCard, v => Settings.weatherCard = v, Defaults.weatherCard, (Forecasts.WeatherCardPlace[])System.Enum.GetValues(typeof(Forecasts.WeatherCardPlace)),
             place => ("PhobosFramework_WeatherCard" + place).Translate());
@@ -730,6 +738,11 @@ public class FrameworkMod : SettingsBookMod
                 list.Radio("PhobosFramework_SettingHydraulicFigures".Translate(), ref s.hydraulicFigures, Defaults.hydraulicFigures,
                     (Rules.HydraulicFigures[])System.Enum.GetValues(typeof(Rules.HydraulicFigures)), x => ("PhobosFramework_HydraulicFigures" + x).Translate(),
                     x => ("PhobosFramework_HydraulicFigures" + x + "Desc").Translate(), "PhobosFramework_SettingHydraulicFiguresDesc".Translate());
+            // Framework 0.790.0 (wm-track-figures): where tracked vehicles can be, with Vehicle Framework.
+            if (OptionalMods.IsActive(OptionalMods.VehicleFramework))
+                list.Radio("PhobosFramework_SettingTrackFigures".Translate(), ref s.trackFigures, Defaults.trackFigures,
+                    (Rules.TrackFigures[])System.Enum.GetValues(typeof(Rules.TrackFigures)), x => ("PhobosFramework_TrackFigures" + x).Translate(),
+                    x => ("PhobosFramework_TrackFigures" + x + "Desc").Translate(), "PhobosFramework_SettingTrackFiguresDesc".Translate());
             // Framework 0.785.0 (wm-burst-oil-burns): shown with the figures above.
             if (OptionalMods.IsActive(OptionalMods.VehicleFramework) || Machines.MachineKinds.Any)
                 list.Radio("PhobosFramework_SettingSpiltOil".Translate(), ref s.spiltOil, Defaults.spiltOil,

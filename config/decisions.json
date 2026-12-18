@@ -2,37 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "wm-track-figures",
-      "question": "How fast should tracks wear and hang slack?",
-      "context": "Tracks' wear and tension are built (Framework 0.788.0). Every tracked vehicle in your game today is a war vehicle (16 of them, two tracks each), so all of them wear at a third. As built, a war vehicle driving on a road at its own pace has worn track pins after about 1,500 hours and wants its slack taken up after about 300 hours with new pins, much sooner with worn ones; a working machine of ours does it three times as fast. Too slack, a track is thrown after about a day of driving.",
-      "options": [
-        {
-          "id": "as-built",
-          "label": "As built",
-          "detail": "About 500 hours to worn pins and 100 to the first slack on a road for a working machine; three times that for a war vehicle"
-        },
-        {
-          "id": "half",
-          "label": "Half as fast",
-          "detail": "Tracks last twice as long and want taking up half as often"
-        },
-        {
-          "id": "double",
-          "label": "Twice as fast",
-          "detail": "Tracks want a mechanic twice as often"
-        },
-        {
-          "id": "setting",
-          "label": "As built, as a setting for the player",
-          "detail": "A choice of gentler, as built or harsher, as for hydraulics, with as built the default"
-        }
-      ],
-      "lean": "as-built",
-      "why": "A tank should want a mechanic now and then, never often, and the wear settings already slow or stop it for players who want less",
-      "from": "docs/development/vehicle-working-machines.md",
-      "asked": "2026-12-18"
-    },
-    {
       "id": "wm-track-captured",
       "question": "How should a captured tracked vehicle's tracks start?",
       "context": "Other factions' vehicles run no wear (the light tier), so a captured tank's tracks read as new. The working machines' record says a captured machine should start at figures a used machine would have; nothing does that yet for any reading.",
