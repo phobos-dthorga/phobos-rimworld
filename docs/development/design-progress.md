@@ -1,12 +1,14 @@
 # Design progress: how far along each design record is (18 Dec 2026)
 
-**Status (18 Dec 2026):** **slice `dp-s1` is built** (the owner's go the same day: "Go ahead with dp-s1"), in phobos-modkit
+**Status (19 Dec 2026):** **slice `dp-s3` is built** (the owner's go of 19 Dec 2026: "Go ahead with dp-s3"), in phobos-modkit
+1.285.0 (each wait's kind, `needsYou`, `lastChanged`) and D'thorga Companion 0.197.0: a Designs page and one Home "Needs you"
+row per slice waiting on the owner (DP10). **`dp-s4` and `dp-s5` are not built**: each waits on a go. **Slice `dp-s1` is built** (the owner's go the same day: "Go ahead with dp-s1"), in phobos-modkit
 1.283.0 and pinned here: the format (one JSON list per project in `config/designs/`, the kit's `docs/design-progress.md`) and
 `design-progress list`, `check` and `brief`. This record's own list is `config/designs/dp.json`, the first project. **`dp-s2` is
 built** (the owner's go of 18 Dec 2026: "Go ahead with dp-s2"), in phobos-modkit 1.284.0 and pinned here: the gate's "design
 progress" step holds the lists to the changelogs (DP7), cards and picks carry `slices` (DP6), and "answered" is worked out. Card
 `dp-other-repository` was answered "Name the repository": a built entry names it, read from a submodule or the games list.
-**`dp-s3` to `dp-s5` are not built**: each waits on a go. Until `dp-s4`, "seen in play" is not worked out, and `list` leaves it
+Until `dp-s4`, "seen in play" is not worked out, and `list` leaves it
 empty. **The owner answered all seven cards on 18 Dec 2026, each as the agent leaned**
 ([the cards](#the-cards)): one JSON list per project in `config/designs/`, a Designs page plus a Home row, the active records
 first, and seen in play when every named row has passed.

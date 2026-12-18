@@ -28,9 +28,13 @@
       "id": "dp-s3",
       "name": "D'thorga Companion's Designs page, and a Home \"Needs you\" row per slice waiting on the owner",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-19", "words": "Go ahead with dp-s3"},
       "after": ["dp-s1"],
-      "rows": ["DP10"]
+      "rows": ["DP10"],
+      "built": [
+        {"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.285.0"},
+        {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.197.0"}
+      ]
     },
     {
       "id": "dp-s4",
