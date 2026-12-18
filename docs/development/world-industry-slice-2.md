@@ -1,7 +1,8 @@
 # World industry slice 2, "Goods matter": the build plan (18 Dec 2026)
 
-**Status (18 Dec 2026):** plan only; nothing of slice 2 is built. The owner asked for the plan and no building (18 Dec 2026). Each piece waits
-for the owner's go. **The owner answered all six of its cards the same day, each with the agent's lean** ([the answers](#the-owners-answers-18-dec-2026)); no card is open.
+**Status (18 Dec 2026):** **piece 1 is built** (Signals and Society 0.519.0, Framework 0.779.0), on the owner's go of 18 Dec 2026: the price
+table, shown on the Ledger's Industry page and used by nothing, and the two settings. Its replay passed ([below](#piece-1-as-built-18-dec-2026)).
+Pieces 2 to 6 each wait for the owner's go. **The owner answered all six of its cards the same day, each with the agent's lean** ([the answers](#the-owners-answers-18-dec-2026)); no card is open.
 
 **The answer, in short:** slice 2 turns world industry's sums into things a player meets, in six pieces, one at a time:
 
@@ -100,6 +101,20 @@ alone. Deals beyond a lowered reach end at the quadrum and are told once, not as
 | `WorldIndustry.cs` step 4: build the table after deliveries | Watch only still: the test lifts nothing yet |
 | `IndustryPage.cs`: the price column | UI presents; it reads the table |
 | `RadioMod.cs`, `Languages/English/Keyed/PhobosRadio_Industry.xml`: the reach setting and the price-strength setting (piece 2 uses it) | Reported to the owner in the delivering reply, by the rule |
+
+#### Piece 1 as built (18 Dec 2026)
+
+- **[C]** `GoodsPriceRule` and `GoodsPriceTable` (Framework `Rules/GoodsPriceRule.cs`, with tests), kept in `IndustryWorld.Prices` and saved as
+  `PhobosIndustry_PriceTowns` and `PhobosIndustry_Prices`; `GoodsPrices` in Signals and Society is the one place a price is asked for (guard
+  `goods-price`). `GoodsTownRule.PriceShare` now calls the same `Target`, so the settling's order and the table share one rule.
+- **A town's first quadrum in the table holds it at 1** [A]: the first replay run moved prices a third of the way in the very first quadrum (mean
+  0.022 from 1), against the plan's "nothing moves in the first quadrum", so a town new to the table enters at 1 and steps from the next.
+- The reach's "near you only" uses a new deals figure, `reachTiles`, 30 tiles from a home [A, the living region's]. Ended deals take the new
+  break reason `OutOfReach`, told in one radio log line; both towns' usuals are learnt afresh, so the end counts as no change.
+- **Replay [measured, PG4.rws, 469 towns, 82 quadrums, ordinary span]**: nothing moves in the first quadrum; at most **32 in 1,000** town-and-family
+  pairs sit within a hundredth of an end (pass: under 100); the mean distance from 1 settles at **0.065** after about ten quadrums. The fade is the
+  rule's own (a third a quadrum, about 70 in 100 of the way after three, held by the tests), since the replay's towns keep their goods.
+- Watch only still: `tests/test_world_industry_watch_only.py` is unchanged, and none of its lines is lifted.
 
 ### Piece 2: prices in the trade window (EC8, IN23; moves prices)
 
@@ -305,7 +320,8 @@ For the owner's test list (`docs/development/in-game-test-pass.md`), one row eac
 - **Slice 3 ("Towns act", `world-industry-slice-3.md`, being planned beside this one) waits on pieces 1 and 6**: halls change what a town makes,
   so its prices and fortunes must already follow its goods. **Slice 4 ("Places") waits on pieces 4 and 5**: a mine's output reaches
   buyers by deals, carried by parties. **Proposed** to the sessions planning them, 18 Dec 2026; slice 3's plan puts its order to the owner as its own card
-  (`wi3-before-slice-2`), since nothing in slice 3's code calls slice 2's.
+  (`wi3-before-slice-2`), since nothing in slice 3's code calls slice 2's. **The owner chose this order** on that card, 18 Dec 2026: "After
+  slice 2's prices and fortunes".
 - **Versions**: each piece raises the middle number of D'thorga Signals and Society, and of D'thorga Framework where it adds a rule.
 
 ## Owner choices and agent choices

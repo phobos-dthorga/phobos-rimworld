@@ -170,6 +170,22 @@
       ]
     },
     {
+      "id": "goods-price",
+      "rule": "A town's regional price for a family of goods is asked for in one place: GoodsPrices, over the Framework's GoodsPriceRule and GoodsPriceTable (world industry slice 2, piece 1, Radio 0.519.0); never worked out a second way.",
+      "use": "GoodsPrices.Factor (src/PhobosRadio/Services/LivingEconomy/GoodsPrices.cs)",
+      "pattern": "GoodsPriceRule\\.|\\.Prices\\.(?:Factor|Update)\\(|UpdatePrices\\(",
+      "files": [
+        "src/PhobosRadio/**/*.cs",
+        "src/PhobosRadio.*/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosRadio/Services/LivingEconomy/GoodsPrices.cs",
+          "why": "the one place"
+        }
+      ]
+    },
+    {
       "id": "radio-desk-call",
       "rule": "A feature that needs someone at a radio desk calls the most appropriate colonist to one, never refusing because nobody sits there (the owner, 9 Dec 2026).",
       "use": "RadioDeskCall.Choose / Send with a DeskErrand (src/PhobosRadio/Services/RadioDeskCall.cs)",

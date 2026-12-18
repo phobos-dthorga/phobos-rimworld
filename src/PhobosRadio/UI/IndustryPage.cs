@@ -27,6 +27,8 @@ static class IndustryPage
     const int RowFamilies = 3;
     /// <summary>A change from the usual share met smaller than this is "as usual" [A].</summary>
     const double ChangeShown = 0.05;
+    /// <summary>A price factor nearer 1 than this is "usual" (Radio 0.519.0) [A].</summary>
+    const double PriceShown = 0.02;
 
     sealed record RowData(string Key, string Name, IndustryHeard Heard, string Line);
 
@@ -112,14 +114,16 @@ static class IndustryPage
             Widgets.Label(new Rect(0f, y, w, Line), (old <= 0 ? "PhobosIndustry_HeardNow".Translate() : "PhobosIndustry_HeardOld".Translate(old.Named("QUADRUMS")))
                 + " " + "PhobosIndustry_Deals".Translate(data.Heard.Buys.Named("BUYS"), data.Heard.Sells.Named("SELLS")));
         y += Line + 4f;
-        float c1 = w * 0.34f, c2 = w * 0.16f;
+        float c1 = w * 0.26f, c2 = w * 0.13f, cu = w * 0.22f;
+        bool priced = data.Heard.Prices is { Length: > 0 };
         using (new TextBlock(GameFont.Tiny, KitColours.Quiet))
         {
             Widgets.Label(new Rect(0f, y, c1, Line), "PhobosIndustry_ColFamily".Translate());
             Widgets.Label(new Rect(c1, y, c2, Line), "PhobosIndustry_ColMakes".Translate());
             Widgets.Label(new Rect(c1 + c2, y, c2, Line), "PhobosIndustry_ColNeeds".Translate());
             Widgets.Label(new Rect(c1 + c2 * 2, y, c2, Line), "PhobosIndustry_ColMet".Translate());
-            Widgets.Label(new Rect(c1 + c2 * 3, y, w - c1 - c2 * 3, Line), "PhobosIndustry_ColUsual".Translate());
+            Widgets.Label(new Rect(c1 + c2 * 3, y, cu, Line), "PhobosIndustry_ColUsual".Translate());
+            Widgets.Label(new Rect(c1 + c2 * 3 + cu, y, w - c1 - c2 * 3 - cu, Line), "PhobosIndustry_ColPrice".Translate());
         }
         y += Line;
         for (int i = 0; i < count; i++)
@@ -135,12 +139,28 @@ static class IndustryPage
                 Widgets.Label(new Rect(c1, y, c2, Line), ((float)sums.Makes[i]).ToStringMoney());
                 Widgets.Label(new Rect(c1 + c2, y, c2, Line), ((float)sums.Needs[i]).ToStringMoney());
                 using (new TextBlock(met < 0.999 ? KitColours.Caution : Color.white)) Widgets.Label(new Rect(c1 + c2 * 2, y, c2, Line), ((float)met).ToStringPercent());
-                Widgets.Label(new Rect(c1 + c2 * 3, y, w - c1 - c2 * 3, Line), usual);
+                Widgets.Label(new Rect(c1 + c2 * 3, y, cu, Line), usual);
+                if (priced && i < data.Heard.Prices!.Length)
+                    Widgets.Label(new Rect(c1 + c2 * 3 + cu, y, w - c1 - c2 * 3 - cu, Line), PriceText(data.Heard.Prices[i]));
             }
             y += Line;
         }
         y += 6f;
         using (new TextBlock(GameFont.Tiny, KitColours.Quiet)) Widgets.Label(new Rect(0f, y, w, Line * 2), "PhobosIndustry_WatchOnly".Translate());
         Widgets.EndScrollView();
+        if (priced && Seen.Wants("radio.industry-prices", null))
+            Seen.Note("radio.industry-prices", null, RadioMod.Settings.worldIndustryReach.ToString(), null, new[]
+            {
+                new KeyValuePair<string, double>("low", data.Heard.Prices!.Min()), new KeyValuePair<string, double>("high", data.Heard.Prices!.Max()),
+            });
+    }
+
+    /// <summary>A price factor as the page shows it: dear, cheap or usual, with its figure ("dear (1.14)").</summary>
+    static string PriceText(double factor)
+    {
+        string figure = factor.ToString("0.00");
+        if (factor >= 1.0 + PriceShown) return "PhobosIndustry_PriceDear".Translate(figure.Named("FACTOR")).Resolve();
+        if (factor <= 1.0 - PriceShown) return "PhobosIndustry_PriceCheap".Translate(figure.Named("FACTOR")).Resolve();
+        return "PhobosIndustry_PriceUsual".Translate(figure.Named("FACTOR")).Resolve();
     }
 }

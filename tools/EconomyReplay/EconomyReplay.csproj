@@ -20,6 +20,7 @@
     <Compile Include="../../src/PhobosFramework/Rules/GoodsFamilyRule.cs" Link="Rules/GoodsFamilyRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/GoodsInputRule.cs" Link="Rules/GoodsInputRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/GoodsTownRule.cs" Link="Rules/GoodsTownRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/GoodsPriceRule.cs" Link="Rules/GoodsPriceRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/CarriageRule.cs" Link="Rules/CarriageRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/IndustryDealRule.cs" Link="Rules/IndustryDealRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/IndustryWorldRule.cs" Link="Rules/IndustryWorldRule.cs" />

@@ -25,6 +25,8 @@ public sealed class IndustryTownFacts
 public sealed class IndustryTownSums
 {
     public double[] Makes = Array.Empty<double>(), Needs = Array.Empty<double>(), Met = Array.Empty<double>(), Change = Array.Empty<double>();
+    /// <summary>What is at hand by family: made, and brought by its deals in force less what a seller fell short (Framework 0.779.0; the price table reads it).</summary>
+    public double[] Has = Array.Empty<double>();
     /// <summary>Whether the usual learnt from this quadrum: false while the town's ground is not known, so a town's first figures never count as a change.</summary>
     public bool Learnt;
     /// <summary>Kilograms a quadrum its deals in force bring it, by family key.</summary>
@@ -90,6 +92,7 @@ public sealed class IndustryWorld
                 double lack = Math.Max(0.0, -spare) + late;
                 if (lack > 0.0) made.shortOf[family] = lack;
             }
+            sum.Has = has;
             sum.Met = GoodsTownRule.Met(has, needs);
             sum.Learnt = learn && town.Ground != null;
             if (sum.Learnt)
@@ -114,9 +117,34 @@ public sealed class IndustryWorld
     public IndustrySettled Settle(IReadOnlyDictionary<string, double> worthPerKg, int quadrum, IndustryDealFigures f) =>
         Deals.Settle(Towns, Partners, worthPerKg, quadrum, f);
 
+    /// <summary>
+    /// Step 3 within a reach (Framework 0.779.0, IN18): deals with a town beyond it end first, told once by the game, and their towns take this quadrum as
+    /// their usual (their usual is learnt afresh, so the end counts as no change); then the settling, among towns in reach only. Everywhere is the plain
+    /// <see cref="Settle(IReadOnlyDictionary{string, double}, int, IndustryDealFigures)"/>.
+    /// </summary>
+    public (IndustrySettled Settled, List<IndustryDeal> Ended) Settle(IReadOnlyDictionary<string, double> worthPerKg, int quadrum, IndustryDealFigures f,
+        IndustryReach reach, Func<string, bool> nearYou)
+    {
+        if (reach == IndustryReach.Everywhere) return (Settle(worthPerKg, quadrum, f), new List<IndustryDeal>());
+        Func<string, bool> inReach = reach == IndustryReach.Off ? static _ => false : nearYou;
+        List<IndustryDeal> ended = Deals.EndOutside(inReach);
+        foreach (IndustryDeal deal in ended)
+        {
+            Usual.Remove(deal.buyer);
+            Usual.Remove(deal.seller);
+        }
+        return (Deals.Settle(Towns, Partners, worthPerKg, quadrum, f, inReach), ended);
+    }
+
     /// <summary>Step 4: the quadrum's deliveries (IN21, IN22): broken deals with their reasons, and shortages passed on to next quadrum.</summary>
     public IndustryDelivered Deliver(Func<string, string, bool> hostile, Func<string, string, bool>? embargo, int quadrum, EconomyFigures economy,
         IndustryDealFigures f) => Deals.Deliver(Towns, hostile, embargo, quadrum, economy, f);
+
+    /// <summary>Each town's price factors by family (slice 2, piece 1; Framework 0.779.0): saved. Shown, not used, until piece 2.</summary>
+    public readonly GoodsPriceTable Prices = new();
+
+    /// <summary>After the deliveries: every summed town's prices a third of the way to its own goods' target (<see cref="GoodsPriceTable.Update"/>).</summary>
+    public void UpdatePrices(IReadOnlyList<GoodsFamilyFigures> families, GoodsPriceSpan span) => Prices.Update(Sums, families, span);
 
     static void Add<TKey>(Dictionary<TKey, double> to, TKey key, double amount) where TKey : notnull =>
         to[key] = (to.TryGetValue(key, out double had) ? had : 0.0) + amount;

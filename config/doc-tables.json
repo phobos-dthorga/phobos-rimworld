@@ -194,7 +194,9 @@
         "game": "rimworld",
         "sources": [
           "src/PhobosRadio",
-          "src/PhobosFramework/Computing/Rules/StoreRule.cs"
+          "src/PhobosFramework/Computing/Rules/StoreRule.cs",
+          "src/PhobosFramework/Rules/GoodsPriceRule.cs",
+          "src/PhobosFramework/Rules/IndustryDealRule.cs"
         ],
         "mod": "mods/PhobosRadioFramework",
         "listedIn": "mods/PhobosRadioFramework/README.md"

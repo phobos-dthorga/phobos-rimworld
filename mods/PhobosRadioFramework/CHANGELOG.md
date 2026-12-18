@@ -5,6 +5,29 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.519.0] - 2026-12-18 - Draft
+
+Piece 1 of world industry's slice 2, "Goods matter" (docs/development/world-industry-slice-2.md; IN18, IN23, EC8), on the owner's go of 18 Dec
+2026. It moves nothing in the game: the prices are shown, not used. The setting steps and the third of the way a quadrum are the agent's, for the
+owner to revise; the ordinary span is the owner's. Two settings are new: How far unseen trade reaches (Everywhere) and How strongly prices move
+(Ordinary). Needs D'thorga Framework 0.779.0.
+
+### Added
+
+- **Each town now has a price for every kind of goods, shown on the Ledger's Industry page**: cheaper where the town makes more than it needs,
+  dearer where it lacks, with what its deals bring counted as had. A price moves a third of the way to where the town's goods point each
+  quadrum, and fades the same way once the cause has gone. For now it is only shown, as "dear (1.14)" or "cheap (0.88)": the trade
+  window, traders' stock and silver do not use it yet.
+- A setting, How far unseen trade reaches, in Signals and Society's settings beside World industry: Everywhere (the default), Near you only,
+  or Off. Lowering it ends the deals beyond it at the next quadrum, told once in the radio log, and those towns take that day as their usual.
+- A setting, How strongly prices move: None, Gentle (0.9 to 1.1), Ordinary (0.8 to 1.2, the default) or Wide (0.6 to 1.6).
+- The economy replay reports the prices over a save's whole past too: how many sit at the span's ends, and how far they are from the usual.
+
+### Save compatibility
+
+- Saves one line of prices for each town. Safe to add to a running save: every town starts at the usual price, and nothing moves in its first
+  quadrum. Turning World industry off clears the prices at once.
+
 ## [0.518.0] - 2026-12-18 - Draft
 
 The fourth and last piece of world industry's "watch only" slice (docs/development/world-industry.md, IN10 to IN17, IN25 to IN27, IN47).

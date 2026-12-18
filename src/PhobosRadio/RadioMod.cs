@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using HarmonyLib;
 using Phobos.Framework;
 using Phobos.Framework.Computing;
+using Phobos.Framework.Rules;
 using Phobos.Shared;
 using UnityEngine;
 using Verse;
@@ -426,6 +427,12 @@ public class RadioSettings : ModSettings
     /// by family, and deals between towns, worked out as sums and shown on the Ledger's Industry page. It moves no price, verdict, stock or trip. No risk:
     /// on. Runs only with the living economy.</summary>
     public bool worldIndustry = true;
+    /// <summary>How far unseen trade reaches (Radio 0.519.0; world industry slice 2, piece 1, IN18): deals between any towns, only those near the colony's
+    /// homes, or none, so prices follow each town's own goods alone. The owner made it a setting; the steps are the agent's. Everywhere.</summary>
+    public IndustryReach worldIndustryReach = IndustryReach.Everywhere;
+    /// <summary>How strongly prices move with towns' goods (Radio 0.519.0; slice 2, piece 1, EC8): none, gentle, ordinary (0.8 to 1.2, the owner's
+    /// default, EC8's card 10) or wide. Stock and silver are to follow it (wi2-stock-spread). Piece 1 only shows the prices: nothing in the game reads them yet.</summary>
+    public GoodsPriceStrength economyPriceSpan = GoodsPriceStrength.Ordinary;
     /// <summary>How many years the almanac keeps (Radio 0.401.0; the owner's card of 11 Dec 2026: it was a fixed 20); the colony gazette's
     /// archive is to follow it (docs/development/colony-gazette.md, GZ6). Fewer years let the oldest go at the next year's end.</summary>
     public int almanacYears = 20; // AlmanacRule.YearsKept, written out so the settings reference can read it
@@ -586,6 +593,8 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref livingEconomy, "livingEconomy", true);
         Scribe_Values.Look(ref economyAllKnown, "economyAllKnown");
         Scribe_Values.Look(ref worldIndustry, "worldIndustry", true);
+        Scribe_Values.Look(ref worldIndustryReach, "worldIndustryReach", IndustryReach.Everywhere);
+        Scribe_Values.Look(ref economyPriceSpan, "economyPriceSpan", GoodsPriceStrength.Ordinary);
         Scribe_Values.Look(ref almanacYears, "almanacYears", 20);
         Scribe_Values.Look(ref gazetteStencils, "gazetteStencils", true);
         Scribe_Values.Look(ref clientStates, "clientStates", true);
@@ -1007,6 +1016,13 @@ public class RadioMod : SettingsBookMod
         list.Check("PhobosRadio_SettingEconomyAllKnown".Translate(), ref s.economyAllKnown, Defaults.economyAllKnown, "PhobosRadio_SettingEconomyAllKnownDesc".Translate());
         // Radio 0.518.0: world industry, watch only (slice 1), on.
         list.Check("PhobosRadio_SettingWorldIndustry".Translate(), ref s.worldIndustry, Defaults.worldIndustry, "PhobosRadio_SettingWorldIndustryDesc".Translate());
+        // Radio 0.519.0: world industry slice 2, piece 1: how far unseen trade reaches, and how strongly prices move.
+        list.Radio("PhobosRadio_SettingWorldIndustryReach".Translate(), ref s.worldIndustryReach, Defaults.worldIndustryReach,
+            (IndustryReach[])System.Enum.GetValues(typeof(IndustryReach)),
+            x => ("PhobosRadio_IndustryReach" + x).Translate(), x => ("PhobosRadio_IndustryReach" + x + "Desc").Translate(), "PhobosRadio_SettingWorldIndustryReachDesc".Translate());
+        list.Radio("PhobosRadio_SettingEconomyPriceSpan".Translate(), ref s.economyPriceSpan, Defaults.economyPriceSpan,
+            (GoodsPriceStrength[])System.Enum.GetValues(typeof(GoodsPriceStrength)),
+            x => ("PhobosRadio_PriceSpan" + x).Translate(), x => ("PhobosRadio_PriceSpan" + x + "Desc").Translate(), "PhobosRadio_SettingEconomyPriceSpanDesc".Translate());
         // Radio 0.401.0: the almanac's years, by preset (the owner's card of 11 Dec 2026).
         list.Radio("PhobosRadio_SettingAlmanacYears".Translate(), ref s.almanacYears, Defaults.almanacYears,
             Phobos.Framework.Rules.AlmanacRule.YearsKeptPresets, n => "PhobosRadio_SettingAlmanacYearsN".Translate(n.Named("YEARS")), tip: "PhobosRadio_SettingAlmanacYearsDesc".Translate());

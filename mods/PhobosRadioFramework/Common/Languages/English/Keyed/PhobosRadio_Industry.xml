@@ -4,6 +4,25 @@
   <PhobosRadio_SettingWorldIndustry>World industry (watch only)</PhobosRadio_SettingWorldIndustry>
   <PhobosRadio_SettingWorldIndustryDesc>Each quadrum, works out what every town makes and lacks by kind of goods, from its people, size, level and ground, and the deals towns settle with their neighbours to cover what they lack. Shown on the Ledger's Industry page for the towns you have heard of. For now it only watches: it changes no price, no trader's stock, no trip and no town's fortunes. Needs the living economy.</PhobosRadio_SettingWorldIndustryDesc>
 
+  <PhobosRadio_SettingWorldIndustryReach>How far unseen trade reaches</PhobosRadio_SettingWorldIndustryReach>
+  <PhobosRadio_SettingWorldIndustryReachDesc>Which towns settle deals with each other for what they lack. Lowering it ends the deals beyond it at the next quadrum, told once in the radio log; those towns take that day as their usual, so the change brings no hard times by itself.</PhobosRadio_SettingWorldIndustryReachDesc>
+  <PhobosRadio_IndustryReachEverywhere>Everywhere</PhobosRadio_IndustryReachEverywhere>
+  <PhobosRadio_IndustryReachEverywhereDesc>Towns anywhere in the world deal with their neighbours.</PhobosRadio_IndustryReachEverywhereDesc>
+  <PhobosRadio_IndustryReachNearYou>Near you only</PhobosRadio_IndustryReachNearYou>
+  <PhobosRadio_IndustryReachNearYouDesc>Only towns near one of your homes, as near as the trading parties on the roads go, deal with each other.</PhobosRadio_IndustryReachNearYouDesc>
+  <PhobosRadio_IndustryReachOff>Off</PhobosRadio_IndustryReachOff>
+  <PhobosRadio_IndustryReachOffDesc>No deals between towns: each town's prices follow its own goods alone.</PhobosRadio_IndustryReachOffDesc>
+  <PhobosRadio_SettingEconomyPriceSpan>How strongly prices move</PhobosRadio_SettingEconomyPriceSpan>
+  <PhobosRadio_SettingEconomyPriceSpanDesc>How far a town's prices may go from the usual with what it makes and lacks: cheaper where it has goods to spare, dearer where it is short. A town's prices move a third of the way to where its goods point each quadrum. For now they are only shown, on the Ledger's Industry page: the trade window does not use them yet.</PhobosRadio_SettingEconomyPriceSpanDesc>
+  <PhobosRadio_PriceSpanNone>None</PhobosRadio_PriceSpanNone>
+  <PhobosRadio_PriceSpanNoneDesc>Prices stay as the game makes them.</PhobosRadio_PriceSpanNoneDesc>
+  <PhobosRadio_PriceSpanGentle>Gentle</PhobosRadio_PriceSpanGentle>
+  <PhobosRadio_PriceSpanGentleDesc>From 0.9 to 1.1 times the usual price.</PhobosRadio_PriceSpanGentleDesc>
+  <PhobosRadio_PriceSpanOrdinary>Ordinary</PhobosRadio_PriceSpanOrdinary>
+  <PhobosRadio_PriceSpanOrdinaryDesc>From 0.8 to 1.2 times the usual price.</PhobosRadio_PriceSpanOrdinaryDesc>
+  <PhobosRadio_PriceSpanWide>Wide</PhobosRadio_PriceSpanWide>
+  <PhobosRadio_PriceSpanWideDesc>From 0.6 to 1.6 times the usual price: carrying goods between towns pays well.</PhobosRadio_PriceSpanWideDesc>
+
   <PhobosIndustry_PageLabel>Industry</PhobosIndustry_PageLabel>
   <PhobosIndustry_PageTip>What the towns you have heard of make and lack, and the deals they trade by. A far town's figures are as old as the last news of it.</PhobosIndustry_PageTip>
   <PhobosIndustry_Off>World industry is switched off. It needs both "A living economy" and "World industry (watch only)" on, in Signals and Society's settings.</PhobosIndustry_Off>
@@ -18,11 +37,15 @@
   <PhobosIndustry_ColNeeds>Needs</PhobosIndustry_ColNeeds>
   <PhobosIndustry_ColMet>Met</PhobosIndustry_ColMet>
   <PhobosIndustry_ColUsual>Against its usual</PhobosIndustry_ColUsual>
+  <PhobosIndustry_ColPrice>Price</PhobosIndustry_ColPrice>
+  <PhobosIndustry_PriceDear>dear ({FACTOR})</PhobosIndustry_PriceDear>
+  <PhobosIndustry_PriceCheap>cheap ({FACTOR})</PhobosIndustry_PriceCheap>
+  <PhobosIndustry_PriceUsual>usual ({FACTOR})</PhobosIndustry_PriceUsual>
   <PhobosIndustry_UsualLearning>still learning its usual</PhobosIndustry_UsualLearning>
   <PhobosIndustry_UsualSame>as usual</PhobosIndustry_UsualSame>
   <PhobosIndustry_UsualBetter>{SHARE} better met than usual</PhobosIndustry_UsualBetter>
   <PhobosIndustry_UsualWorse>{SHARE} worse met than usual</PhobosIndustry_UsualWorse>
-  <PhobosIndustry_WatchOnly>For now these figures only watch: they change no price, no trader's stock, no trip and no town's fortunes.</PhobosIndustry_WatchOnly>
+  <PhobosIndustry_WatchOnly>For now these figures only watch: they change no price, no trader's stock, no trip and no town's fortunes. The price column is where this town's goods point its prices; the trade window does not use it yet.</PhobosIndustry_WatchOnly>
 
   <PhobosIndustry_DealBroken>{BUYER} no longer buys {GOODS} from {SELLER}: {REASON}.</PhobosIndustry_DealBroken>
   <PhobosIndustry_DealsBrokenMore>{COUNT} more deals between towns you know of broke this quadrum.</PhobosIndustry_DealsBrokenMore>
@@ -31,4 +54,7 @@
   <PhobosIndustry_BreakFallen>one of the towns has fallen</PhobosIndustry_BreakFallen>
   <PhobosIndustry_BreakOccupied>one of the towns has a new master</PhobosIndustry_BreakOccupied>
   <PhobosIndustry_BreakFailed>the seller failed to deliver twice</PhobosIndustry_BreakFailed>
+  <PhobosIndustry_BreakOutOfReach>one of the towns is beyond how far unseen trade reaches</PhobosIndustry_BreakOutOfReach>
+  <PhobosIndustry_ReachNearEnded>Unseen trade now reaches only towns near you: {COUNT} deals between towns further away ended this quadrum.</PhobosIndustry_ReachNearEnded>
+  <PhobosIndustry_ReachOffEnded>Unseen trade is switched off: {COUNT} deals between towns ended this quadrum, and towns' prices now follow their own goods alone.</PhobosIndustry_ReachOffEnded>
 </LanguageData>

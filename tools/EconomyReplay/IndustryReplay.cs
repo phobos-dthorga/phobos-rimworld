@@ -28,6 +28,12 @@ sealed class IndustryReplay
 
     /// <summary>What each period's pass did, for the answer.</summary>
     public readonly List<int> Deals = new(), Made = new(), Expired = new(), PassedOn = new(), Unpriced = new(), Partners = new();
+    /// <summary>
+    /// The price table each period (slice 2, piece 1, Framework 0.779.0), at the ordinary span: in a thousand town-and-family pairs, how many sit within a
+    /// hundredth of the span's ends; and the mean distance of a factor from 1, in thousandths. The plan's pass: fewer than 100 at an end in ordinary times,
+    /// and nothing moved in the first period.
+    /// </summary>
+    public readonly List<int> PricesAtEnds = new(), PricesFromOne = new();
     public readonly Dictionary<string, List<int>> Broken = Enum.GetNames<DealBreak>().ToDictionary(static name => name, static _ => new List<int>());
 
     /// <summary>Each figure by its name as set: the object holding it, and its field.</summary>
@@ -101,6 +107,13 @@ sealed class IndustryReplay
         world.UpdatePartners(static (a, b) => false, null, 0, deals);
         IndustrySettled settled = world.Settle(worth, period, deals);
         IndustryDelivered delivered = world.Deliver(static (a, b) => false, null, period, economy, deals);
+        GoodsPriceSpan span = GoodsPriceRule.Span(GoodsPriceStrength.Ordinary);
+        world.UpdatePrices(families, span);
+        double[] all = world.Sums.Keys.SelectMany(key => world.Prices.Of(key) ?? Array.Empty<double>()).ToArray();
+        // Within a hundredth of an end: where a factor's target sits at the end and it has had time to get there.
+        int ends = all.Count(f => f <= 1.0 - span.Down * 0.99 || f >= 1.0 + span.Up * 0.99);
+        PricesAtEnds.Add(all.Length == 0 ? 0 : (int)Math.Round(1000.0 * ends / all.Length));
+        PricesFromOne.Add(all.Length == 0 ? 0 : (int)Math.Round(1000.0 * all.Average(f => Math.Abs(f - 1.0))));
         Partners.Add(facts.Count == 0 ? 0 : (int)Math.Round(facts.Average(f => world.Partners.Of(f.Key).Count)));
         Deals.Add(world.Deals.Deals.Count);
         Made.Add(settled.made.Count);
@@ -133,6 +146,7 @@ sealed class IndustryReplay
         ["towns"] = places.Count,
         ["partners"] = Counts(Partners), ["deals"] = Counts(Deals), ["made"] = Counts(Made), ["expired"] = Counts(Expired),
         ["passedOn"] = Counts(PassedOn), ["unpriced"] = Counts(Unpriced),
+        ["pricesAtEndsPerThousand"] = Counts(PricesAtEnds), ["pricesFromOnePerThousand"] = Counts(PricesFromOne),
         ["broken"] = new JsonObject(Broken.Select(pair => KeyValuePair.Create(pair.Key, (JsonNode?)Counts(pair.Value)))),
     };
 }

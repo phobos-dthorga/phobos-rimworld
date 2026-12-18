@@ -37,6 +37,8 @@ public sealed class IndustryDealFigures
     public int failuresToBreak = 2;
     /// <summary>The fixed seed ties fall by (no dice: the same world always settles the same way).</summary>
     public int seed = 0x1D16;
+    /// <summary>"Near you only" (Framework 0.779.0): towns within this many tiles of a home, the living region's 30 [A].</summary>
+    public double reachTiles = 30.0;
     public CarriageFigures carriage = new();
 }
 
@@ -56,6 +58,19 @@ public enum DealBreak
     Occupied,
     /// <summary>The seller failed to deliver as many quadrums as the figures allow.</summary>
     FailedTwice,
+    /// <summary>A town of the deal is beyond how far unseen trade reaches, lowered by the player (Framework 0.779.0): not a fault, told once.</summary>
+    OutOfReach,
+}
+
+/// <summary>How far unseen trade reaches (world industry slice 2, piece 1, IN18; Framework 0.779.0): the owner made it a setting, the steps are the agent's [A].</summary>
+public enum IndustryReach
+{
+    /// <summary>Deals between any towns.</summary>
+    Everywhere,
+    /// <summary>Deals only between towns within <see cref="IndustryDealFigures.reachTiles"/> of a home of the player's.</summary>
+    NearYou,
+    /// <summary>No deals: prices follow each town's own goods alone.</summary>
+    Off,
 }
 
 /// <summary>A deal (IN16): a buyer takes so many kilograms a quadrum of a family from a seller, at a landed price, for a year.</summary>
@@ -216,7 +231,7 @@ public sealed class IndustryDeals
     /// named in the answer's unpriced list.
     /// </summary>
     public IndustrySettled Settle(IReadOnlyList<IndustryTown> towns, IndustryPartners partners, IReadOnlyDictionary<string, double> worthPerKg, int quadrum,
-        IndustryDealFigures f)
+        IndustryDealFigures f, Func<string, bool>? inReach = null)
     {
         var done = new IndustrySettled();
         for (int i = deals.Count - 1; i >= 0; i--)
@@ -245,13 +260,13 @@ public sealed class IndustryDeals
             offers.Clear(); need.Clear(); left.Clear();
             foreach (IndustryTown buyer in towns)
             {
-                if (buyer.fallen) continue;
+                if (buyer.fallen || inReach != null && !inReach(buyer.key)) continue;
                 double lack = buyer.Short(family) - Get(covered, (buyer.key, family));
                 if (lack <= Least) continue;
                 need[buyer.key] = lack;
                 foreach (IndustryPartner p in partners.Of(buyer.key))
                 {
-                    if (!byKey.TryGetValue(p.Key, out IndustryTown? seller)) continue;
+                    if (!byKey.TryGetValue(p.Key, out IndustryTown? seller) || inReach != null && !inReach(seller.key)) continue;
                     done.offers++;
                     if (!left.TryGetValue(seller.key, out double has))
                         left[seller.key] = has = seller.Spare(family) - Get(committed, (seller.key, family));
@@ -334,6 +349,19 @@ public sealed class IndustryDeals
             }
         }
         return done;
+    }
+
+    /// <summary>
+    /// The deals with a town beyond a lowered reach, ended at the quadrum (Framework 0.779.0, IN18): not a fault, so no failure and no shortage passed on;
+    /// the shortages passed on to a buyer beyond reach are dropped with them. Answers the deals ended.
+    /// </summary>
+    public List<IndustryDeal> EndOutside(Func<string, bool> inReach)
+    {
+        var ended = new List<IndustryDeal>();
+        for (int i = 0; i < deals.Count; i++)
+            if (!inReach(deals[i].buyer) || !inReach(deals[i].seller)) { ended.Add(deals[i]); deals.RemoveAt(i--); }
+        pending.RemoveAll(due => !inReach(due.Buyer));
+        return ended;
     }
 
     /// <summary>The shortages passed on that fall due by this quadrum, taken from the book: a game adds each to its buyer's lack of the family.</summary>

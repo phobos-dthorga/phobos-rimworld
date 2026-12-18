@@ -18,7 +18,7 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
     internal readonly IndustryWorld world = new();
     /// <summary>The last closed quadrum the pass finished, and the one it is working through with its next step (1 to 4; 0 when idle).</summary>
     internal int doneFor = -1, passFor = -1, step;
-    List<string> usualKeys = new(), usualLines = new(), dealLines = new(), pendingLines = new();
+    List<string> usualKeys = new(), usualLines = new(), dealLines = new(), pendingLines = new(), priceKeys = new(), priceLines = new();
 
     public GameComponent_PhobosIndustry(Game game)
     {
@@ -35,6 +35,7 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
             usualLines = usualKeys.Select(key => world.Usual[key].ToLine()).ToList();
             dealLines = world.Deals.Deals.Select(IndustryDealLines.Line).ToList();
             pendingLines = world.Deals.Pending.Select(IndustryDealLines.Line).ToList();
+            (priceKeys, priceLines) = world.Prices.ToLines();
         }
         Scribe_Values.Look(ref doneFor, "PhobosIndustry_DoneFor", -1);
         Scribe_Values.Look(ref passFor, "PhobosIndustry_PassFor", -1);
@@ -43,6 +44,9 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
         Scribe_Collections.Look(ref usualLines!, "PhobosIndustry_Usual", LookMode.Value);
         Scribe_Collections.Look(ref dealLines!, "PhobosIndustry_Deals", LookMode.Value);
         Scribe_Collections.Look(ref pendingLines!, "PhobosIndustry_Pending", LookMode.Value);
+        // Slice 2, piece 1 (Radio 0.519.0): each town's price factors, one line a town. An older save has none: every town starts at 1.
+        Scribe_Collections.Look(ref priceKeys!, "PhobosIndustry_PriceTowns", LookMode.Value);
+        Scribe_Collections.Look(ref priceLines!, "PhobosIndustry_Prices", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             world.Usual.Clear();
@@ -50,9 +54,11 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
                 if (!string.IsNullOrEmpty(usualKeys![i])) world.Usual[usualKeys[i]] = GoodsUsual.FromLine(usualLines![i]);
             world.Deals.Restore((dealLines ?? new List<string>()).Select(IndustryDealLines.Deal).OfType<IndustryDeal>(),
                 (pendingLines ?? new List<string>()).Select(IndustryDealLines.Shortfall).OfType<IndustryShortfall>());
+            world.Prices.Restore(priceKeys, priceLines);
         }
         if (Scribe.mode is LoadSaveMode.Saving or LoadSaveMode.PostLoadInit)
-            (usualKeys, usualLines, dealLines, pendingLines) = (new List<string>(), new List<string>(), new List<string>(), new List<string>());
+            (usualKeys, usualLines, dealLines, pendingLines, priceKeys, priceLines) =
+                (new List<string>(), new List<string>(), new List<string>(), new List<string>(), new List<string>(), new List<string>());
     }
 }
 
@@ -102,7 +108,14 @@ public static class WorldIndustry
     /// <summary>One game hour, called from the living economy's own hourly pass after its turn.</summary>
     internal static void Hourly(GameComponent_PhobosEconomy economy)
     {
-        if (!Enabled || GameComponent_PhobosIndustry.Current is not { } store || GoodsFamilies.Figures.Count == 0) return;
+        if (GameComponent_PhobosIndustry.Current is not { } store) return;
+        if (!Enabled)
+        {
+            // Turned off: the price table goes at once, so prices are the game's; turned on again, they enter a third of the way a quadrum.
+            if (store.world.Prices.Count > 0) GoodsPrices.Clear(store);
+            return;
+        }
+        if (GoodsFamilies.Figures.Count == 0) return;
         if (session != Find.World)
         {
             session = Find.World;
@@ -144,7 +157,9 @@ public static class WorldIndustry
                 store.step = 3;
                 break;
             case 3:
-                IndustrySettled settled = world.Settle(GoodsFamilies.WorthPerKg, store.passFor, DealFigures);
+                (IndustrySettled settled, List<IndustryDeal> ended) = world.Settle(GoodsFamilies.WorthPerKg, store.passFor, DealFigures,
+                    RadioMod.Settings.worldIndustryReach, NearYou());
+                TellOutOfReach(ended);
                 if (Logger.DebugEnabled)
                     Logger.Debug($"Quadrum {store.passFor}: {settled.made.Count} deals made from {settled.offers} offers, {settled.expired.Count} ran out their year; unpriced: {string.Join(", ", settled.unpriced)}.");
                 store.step = 4;
@@ -152,6 +167,7 @@ public static class WorldIndustry
             default:
                 IndustryDelivered delivered = world.Deliver(Hostile, Embargo, store.passFor, LivingEconomy.F, DealFigures);
                 TellBroken(delivered);
+                GoodsPrices.Build(store);
                 Listen(store, economy);
                 (store.doneFor, store.step) = (store.passFor, 0);
                 if (Seen.Wants("radio.industry-quadrum", null))
@@ -208,6 +224,25 @@ public static class WorldIndustry
             ways[town.ID] = (Find.World.CoastDirectionAt(town.Tile).IsValid || yields.ContainsKey(HarbourYield), surface?.Roads is { Count: > 0 },
                 surface?.Rivers is { Count: > 0 });
         }
+    }
+
+    /// <summary>
+    /// "Near you only" (IN18, Radio 0.519.0): whether a town, by key, lies within the deals' reach of a home of the player's, asked once a quadrum in
+    /// step 3 with the homes found once.
+    /// </summary>
+    static System.Func<string, bool> NearYou()
+    {
+        List<PlanetTile> homes = Find.Maps.Where(static map => map.IsPlayerHome).Select(static map => map.Tile).ToList();
+        float reach = (float)DealFigures.reachTiles;
+        return key => towns.TryGetValue(key, out Settlement? town) && homes.Any(home => WorldPlaces.TilesApart(home, town.Tile) <= reach);
+    }
+
+    /// <summary>Deals ended by a lowered reach, told once in one line of the radio log, not as a fault (IN18).</summary>
+    static void TellOutOfReach(List<IndustryDeal> ended)
+    {
+        if (ended.Count == 0) return;
+        RadioLog.Add(RadioLogKind.World, (RadioMod.Settings.worldIndustryReach == IndustryReach.Off ? "PhobosIndustry_ReachOffEnded" : "PhobosIndustry_ReachNearEnded")
+            .Translate(ended.Count.Named("COUNT")).Resolve());
     }
 
     /// <summary>The ground sheet's yield for a harbour (Odyssey's feature): it counts as a coast for carriage.</summary>
@@ -285,6 +320,7 @@ public static class WorldIndustry
         DealBreak.Embargo => "PhobosIndustry_BreakEmbargo".Translate().Resolve(),
         DealBreak.Fallen => "PhobosIndustry_BreakFallen".Translate().Resolve(),
         DealBreak.Occupied => "PhobosIndustry_BreakOccupied".Translate().Resolve(),
+        DealBreak.OutOfReach => "PhobosIndustry_BreakOutOfReach".Translate().Resolve(),
         _ => "PhobosIndustry_BreakFailed".Translate().Resolve(),
     };
 
@@ -310,11 +346,16 @@ public static class WorldIndustry
         {
             if (!towns.TryGetValue(each.Key, out Settlement? town) || LivingEconomy.Of(town) is not { } place) continue;
             if (!RadioMod.Settings.economyAllKnown && place.heardTo < store.passFor) continue;
-            heard[each.Key] = new IndustryHeard(store.passFor, each.Value, buys.TryGetValue(each.Key, out int b) ? b : 0, sells.TryGetValue(each.Key, out int s) ? s : 0);
+            double[]? prices = GoodsPrices.Of(each.Key);
+            heard[each.Key] = new IndustryHeard(store.passFor, each.Value, buys.TryGetValue(each.Key, out int b) ? b : 0, sells.TryGetValue(each.Key, out int s) ? s : 0,
+                prices == null ? null : (double[])prices.Clone());
         }
         Version++;
     }
 }
 
-/// <summary>A town's goods as the colony last heard of them (IN47): the quadrum, its sums, and how many deals it buys and sells by.</summary>
-public sealed record IndustryHeard(int Quadrum, IndustryTownSums Sums, int Buys, int Sells);
+/// <summary>
+/// A town's goods as the colony last heard of them (IN47): the quadrum, its sums, how many deals it buys and sells by, and its price factors by family as
+/// heard (slice 2, piece 1, Radio 0.519.0; none where the table had none).
+/// </summary>
+public sealed record IndustryHeard(int Quadrum, IndustryTownSums Sums, int Buys, int Sells, double[]? Prices = null);

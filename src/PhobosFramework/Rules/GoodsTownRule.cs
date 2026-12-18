@@ -153,11 +153,9 @@ public static class GoodsTownRule
     /// </summary>
     public static double PriceShare(double made, double need, GoodsTownFigures figures)
     {
-        made = Clean(made);
-        need = Clean(need);
-        double scale = Math.Max(made, need);
-        if (scale <= 0.0) return 1.0;
-        return 1.0 - Math.Clamp(figures.PriceSpan, 0.0, 0.99) * Math.Clamp((made - need) / scale, -1.0, 1.0);
+        // One rule for a regional price (Framework 0.779.0): the price table's target, with this one span both ways.
+        double span = Math.Clamp(figures.PriceSpan, 0.0, 0.99);
+        return GoodsPriceRule.Target(made, need, 0.0, new GoodsPriceSpan(span, span));
     }
 
     static double Clean(double value) => double.IsNaN(value) || double.IsInfinity(value) ? 0.0 : Math.Max(0.0, value);

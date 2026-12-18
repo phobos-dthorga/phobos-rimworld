@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.779.0] - 2026-12-18 - Draft
+
+Piece 1 of world industry's slice 2 (docs/development/world-industry-slice-2.md), for D'thorga Signals and Society 0.519.0. The third of the
+way a quadrum, the setting steps and the 30 tiles of "near you only" are the agent's, for the owner to revise. No setting of the Framework's is
+new or changed.
+
+### Added
+
+- **A town's price for each kind of goods, from what it makes against what it needs**: cheaper where it has goods to spare, dearer where it
+  lacks, moving a third of the way each quadrum, for Signals and Society's Ledger. The order towns settle their deals by uses the same rule.
+- Deals between towns can be limited to those near your homes, or switched off; a deal ended that way is not counted as a failure.
+
+### For modders
+
+- GoodsPriceRule and GoodsPriceTable, kept in IndustryWorld.Prices; IndustryReach and GoodsPriceStrength; a new deal break, OutOfReach;
+  the deals figure reachTiles; and IndustryTownSums.Has, what a town has at hand by family.
+
 ## [0.778.0] - 2026-12-18 - Draft
 
 YD3, YD7 and YD10 of the strategic submarine's yard record (docs/development/strategic-submarine-yard.md, "The second slice"). Its figures
