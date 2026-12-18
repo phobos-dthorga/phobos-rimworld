@@ -1,8 +1,10 @@
 # Design progress: how far along each design record is (18 Dec 2026)
 
-**Status (18 Dec 2026):** a design only; nothing of it is built. It waits on the owner's five cards (`dp-where`, `dp-format`,
-`dp-page`, `dp-convert`, `dp-seen`) and then on a go for its first slice. Two more cards, `gate-reads-decisions` and
-`decisions-page-refusal`, ask about gaps found while it was written ([found while writing](#found-while-writing-this-record-18-dec-2026-c)).
+**Status (18 Dec 2026):** a design only; nothing of it is built. **The owner answered all seven cards the same day, each as the
+agent leaned** ([the cards](#the-cards)): one JSON list per project in `config/designs/`, a Designs page plus a Home row, the active
+records first, and seen in play when every named row has passed. It now waits only on a go for its first slice, `dp-s1`. The two
+gaps found while it was written ([found while writing](#found-while-writing-this-record-18-dec-2026-c)) are answered too: a gate step
+in the kit, and a Decisions page that says why; each is a small fix of its own, outside these slices.
 
 **The answer first.** Every design record splits its work into **slices with stable IDs**, kept in **a list tools can read**. Each
 slice shows **four steps**: designed, answered, built and seen in play. It also shows **what it waits on**: open cards, art picks,
@@ -203,11 +205,11 @@ Listed in the same form, so this record would be the first project, `dp` [A]:
 
 | Slice | What it builds | Waits on |
 | --- | --- | --- |
-| `dp-s1` | The format and `design-progress list`/`check` in the kit, with tests on synthetic lists | Cards `dp-where`, `dp-format`; a go |
+| `dp-s1` | The format (JSON, one file per project in `config/designs/`) and `design-progress list`/`check` in the kit, with tests on synthetic lists | A go |
 | `dp-s2` | The gate step (DP7) and `slices` on cards and picks (DP6) | `dp-s1` |
-| `dp-s3` | The Companion's page (DP10) | Card `dp-page`; `dp-s1` |
-| `dp-s4` | The verdict join, "seen in play" (DP4) | Card `dp-seen`; `dp-s1` |
-| `dp-s5` | Converting the records, in the order card `dp-convert` chooses | `dp-s2` |
+| `dp-s3` | The Companion's Designs page (DP10), and a Home "Needs you" row per slice waiting on the owner | `dp-s1` |
+| `dp-s4` | The verdict join, "seen in play" (DP4): every named row passed, a count until then | `dp-s1` |
+| `dp-s5` | Converting the records: the submarine, world industry and faction attacks first, the rest when next touched | `dp-s2` |
 
 ## The four questions
 
@@ -231,7 +233,9 @@ Companion asks once when the page opens and when a repository changes, as its ot
 
 ## The cards
 
-| Card | The question | The agent's lean |
+The owner answered every card on 18 Dec 2026, each as the agent leaned [O]; the cards are removed from `config/decisions.json`.
+
+| Card | The question | The owner's answer |
 | --- | --- | --- |
 | `dp-where` | Where does a project's list live? | One JSON file per project in `config/designs/` |
 | `dp-format` | What format is the list? | JSON, as every other kit config |
@@ -246,7 +250,15 @@ whose option id `x1.5` breaks the kit's id pattern (lower-case letters, digits a
 file**, so every card in this repository vanished from the page, and **the gate had let it through**. The same check DP7 adds for the
 slice lists belongs on the cards too. The owner asked for both gaps as cards [O]:
 
-| Card | The question | The agent's lean |
+| Card | The question | The owner's answer (18 Dec 2026, as the agent leaned) |
 | --- | --- | --- |
 | `gate-reads-decisions` | Should every repository's gate refuse a decisions or picks file the kit cannot read? | Yes, a step in the kit's gate |
 | `decisions-page-refusal` | What should the Decisions page do with a file it cannot read? | Say why on that repository's line, and show the others |
+
+Each is a small fix of its own, not a slice of design progress: the gate step in phobos-modkit (then a pin move here), the page in
+D'thorga Companion. Neither waits on `dp-s1`.
+
+**A third gap, found while acting on the answers** [C]: one session claimed `config/decisions.json`, the others
+`phobos-rimworld config/decisions.json`, and the board matches a claim by its words, so both were held at once. DP8 relies on
+claims, so card `claims-one-name` asks whether the kit should give a repository's file one name whichever way it is written. The
+agent leans to yes.
