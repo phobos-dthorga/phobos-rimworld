@@ -2,58 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "perf-vehicle-weighing",
-      "question": "Loading vehicles costs about 6% of the game's time while it happens. Should we fix it ourselves, or report it?",
-      "context": "While people load a vehicle, Vehicle Framework keeps asking whether the vehicle is too heavy, and weighs all its cargo again each time. In your recording of 18 December that took about 1.3 ms of each 23 ms tick. It only costs this while a vehicle is being loaded. The mod's author is active: it was updated on 18 November, for 1.7.",
-      "options": [
-        {
-          "id": "report",
-          "label": "Report it to the author",
-          "detail": "We draft the report and you decide whether to post it. Every player of the mod would gain if it is fixed, but nothing gets faster until then"
-        },
-        {
-          "id": "patch-and-report",
-          "label": "Patch it now, and report it too",
-          "detail": "Our patch remembers the answer for about half a second. A loader might carry on for that long after the vehicle is full. The patch goes once the author fixes it"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it",
-          "detail": "Nothing changes. It costs nothing when no vehicle is being loaded"
-        }
-      ],
-      "lean": "report",
-      "why": "Your rule is to patch an active author's mod only when the fault is extreme, and this one slows the game a little, now and then. You did choose to patch Apex Mechanoids' slow search although its author was active, so a patch is open to you here too.",
-      "from": "docs/development/performance-savings.md",
-      "asked": "2026-12-18"
-    },
-    {
-      "id": "perf-ciws-power",
-      "question": "The close-in missile defence guns cost about 3% of the game's time just checking their power. Should we patch that?",
-      "context": "Every tick, each of InterRim Ballistic Missile's close-in guns goes through every powered thing on its grid to see whether there is enough power for all the guns. It does this even with nothing to shoot at. In your recording of 18 December that took about 0.6 ms of each 23 ms tick. The mod was last updated on 30 June and is still marked for 1.6 only. Its uploader answers none of the newest 50 comments, several of which ask for a 1.7 update.",
-      "options": [
-        {
-          "id": "patch",
-          "label": "Patch it",
-          "detail": "Our patch remembers for about half a second what the guns need together, and still reads the stored power every tick. A gun just built or cut off could be counted half a second late. The guns shoot as they do now"
-        },
-        {
-          "id": "report",
-          "label": "Report it to the author only",
-          "detail": "We draft the report and you decide whether to post it. With no sign of the author lately, it may never be fixed"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it",
-          "detail": "Nothing changes. The guns work as they are"
-        }
-      ],
-      "lean": "patch",
-      "why": "The author seems to be away, though that is not certain, and our Patches mod already has fixes for this mod. The guns are always on, so the saving is there all the time.",
-      "from": "docs/development/performance-savings.md",
-      "asked": "2026-12-18"
-    },
-    {
       "id": "wi3-purse",
       "question": "When a town builds a hall, where does its money come from?",
       "context": "World industry slice 3 (towns act). Today towns save money only for their next radio. If halls spent that money, radios and halls would starve each other. Client works are paid differently: from the goods a client could give you that year, and built by its people.",

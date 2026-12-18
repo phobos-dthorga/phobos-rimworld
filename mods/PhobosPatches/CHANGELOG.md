@@ -6,6 +6,17 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.64.1] - 2026-12-18 - Draft
+
+The owner's card perf-ciws-power of 18 Dec 2026, "Patch it" (docs/development/performance-savings.md, P3; temporary-patches.md row 32).
+InterRim Ballistic Missile is abandoned (updated 30 Jun 2026, 1.6 only, no uploader reply in its newest 50 comments). No setting is new or changed.
+
+### Fixed
+
+- **InterRim Ballistic Missile's close-in guns check their power far more cheaply**: each gun no longer goes through every powered thing on
+  its grid every tick to add up what all the guns need. The total is kept for half a second per grid, and the grid's stored power is still
+  read every tick, so a drained grid stops the guns at once. A gun just built or cut off is counted up to half a second late.
+
 ## [0.64.0] - 2026-12-17 - Draft
 
 With D'thorga Framework 0.757.0 and D'thorga Signals and Society 0.513.0 (docs/development/strategic-submarine-tubes.md, TB9d). No setting is

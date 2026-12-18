@@ -147,7 +147,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosPatches.CombatExtended` | 1 | 4 | 1 | 0 |
 | `PhobosPatches.DmsLegion` | 0 | 1 | 0 | 0 |
 | `PhobosPatches.Harrier` | 13 | 5 | 5 | 0 |
-| `PhobosPatches.Irbm` | 7 | 0 | 1 | 0 |
+| `PhobosPatches.Irbm` | 8 | 0 | 1 | 0 |
 | `PhobosPatches.NiceResearchTab` | 1 | 0 | 0 | 0 |
 | `PhobosPatches.Outposts` | 1 | 0 | 0 | 0 |
 | `PhobosPatches.Prowler` | 0 | 2 | 0 | 0 |
@@ -160,7 +160,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-312 patched methods named in attributes, 45 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+313 patched methods named in attributes, 45 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -553,11 +553,12 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosPatches.Irbm</code>: 7 patched methods</summary>
+<details><summary><code>PhobosPatches.Irbm</code>: 8 patched methods</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosPatches.Irbm/`) |
 | --- | --- | --- |
 | `Building_CIWS.FindBestTarget` | postfix | `Patches/CiwsAircraftPatches.cs`, `Patches/CiwsShellsPatches.cs` |
+| `Building_CIWS.HasSufficientPower` | prefix | `Patches/CiwsPowerPatch.cs` |
 | `Building_CIWS.InterceptionSuccess` | prefix, postfix | `Patches/CiwsAircraftPatches.cs`, `Patches/CiwsShellsPatches.cs` |
 | `Building_CIWS.IsTargetValid` | postfix | `Patches/CiwsAircraftPatches.cs`, `Patches/CiwsShellsPatches.cs` |
 | `FogGrid.FloodUnfogAdjacent` | prefix | `Patches/QuietRevealPatches.cs` |

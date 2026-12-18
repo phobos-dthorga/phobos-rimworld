@@ -334,7 +334,7 @@ microwave links between tiles, not on the map, but the build lists every input b
 
 ## Round four: the recording of 18 Dec 2026
 
-The owner asked on 18 Dec 2026: "Is there any optimizations to be made?", and added "However small". **Listed here; none of it is built.**
+The owner asked on 18 Dec 2026: "Is there any optimizations to be made?", and added "However small". **Listed here; only P3 is built** (Patches 0.64.1), and P2 is left alone on the owner's word.
 
 **Read from** the owner's recording `20261218-043440` ("before the new vehicle systems"): save PG3, 409 mods, 317 pawns, one map, 31 ticks a second, 23.03 ms a tick.
 Tools: `python scripts/perf.py report`, `savings` and `callers`.
@@ -347,12 +347,12 @@ recording listens. On 10 Dec ours was 2.60 ms, on two maps and another save, so 
 | # | What | ms a tick | Why | Whose, and how it stands |
 | --- | --- | --- | --- | --- |
 | P1 | **Combat Extended's loadout search** (`JobGiver_UpdateLoadout.FindPickup`) | 1.48 (6.4%) | It looks over the map for what a loadout lacks when a person's next job is chosen; 63% of it is asking whether a thing can be reached | Active. **Nothing to patch yet.** Worth trying first: loadouts that ask for things the colony does not have, inferred to repeat the search and not confirmed |
-| P2 | **Weighing a vehicle while it is loaded** (`JobDriver_LoadVehicle.ShouldFailJob`, Vehicle Framework) | 1.34 (5.8%), only while loading | Each loader's job asks whether the vehicle is overweight every time the job checks itself, and each answer weighs the vehicle's cargo again | Updated 18 Nov 2026, marked for 1.7. **The owner's card** `perf-vehicle-weighing` |
-| P3 | **The close-in guns' power check** (`Building_CIWS.HasSufficientPower`, InterRim Ballistic Missile) | 0.60 (2.6%) | Every gun, every tick, goes through every powered thing on its grid to find the other guns, before it looks for anything to shoot at | Updated 30 June 2026, marked for 1.6 only; the uploader answers none of the newest 50 comments, several of which ask for 1.7. **The owner's card** `perf-ciws-power` |
+| P2 | **Weighing a vehicle while it is loaded** (`JobDriver_LoadVehicle.ShouldFailJob`, Vehicle Framework) | 1.34 (5.8%), only while loading | Each loader's job asks whether the vehicle is overweight every time the job checks itself, and each answer weighs the vehicle's cargo again | Updated 18 Nov 2026, marked for 1.7. **Left alone**: the owner's card `perf-vehicle-weighing`, 18 Dec 2026, "Leave it" (it costs nothing when no vehicle is being loaded) |
+| P3 | **The close-in guns' power check** (`Building_CIWS.HasSufficientPower`, InterRim Ballistic Missile) | 0.60 (2.6%) | Every gun, every tick, goes through every powered thing on its grid to find the other guns, before it looks for anything to shoot at | Updated 30 June 2026, marked for 1.6 only; the uploader answers none of the newest 50 comments, several of which ask for 1.7 (read again 18 Dec 2026 with `workshop-research.py report`). **Built, Patches 0.64.1** (`CiwsPowerPatch`; the owner's card `perf-ciws-power`, 18 Dec 2026, "Patch it"; [temporary patches](temporary-patches.md) row 32) |
 
-- **How P2 would be fixed**: keep the answer for each vehicle about half a second. A loader might then carry on for that long after the vehicle fills. The build checks first what
+- **How P2 would have been fixed** (not built: the owner chose to leave it): keep the answer for each vehicle about half a second. A loader might then carry on for that long after the vehicle fills. The build checks first what
   putting the load in does with a full vehicle.
-- **How P3 would be fixed**: keep what the guns on a grid need together for about half a second, and read the grid's stored power fresh each tick as now. A gun just built or cut off
+- **How P3 is fixed** (Patches 0.64.1): a prefix on `HasSufficientPower` keeps what the guns on a grid need together for about half a second, and read the grid's stored power fresh each tick as now. A gun just built or cut off
   would be counted up to half a second late; a drained grid would still stop them at once.
 - **Both figures are the most a fix could save**, not what it would. How many people were loading, and how many guns stand on the grid, was not counted.
 
