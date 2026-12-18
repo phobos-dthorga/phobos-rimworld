@@ -765,6 +765,10 @@ public class RadioMod : SettingsBookMod
         Tick("radio.debtCollectors", "PhobosRadio_SettingDebtCollectors", () => Settings.debtCollectors, x => Settings.debtCollectors = x, defaults.debtCollectors);
         Tick("radio.marketsRemember", "PhobosRadio_SettingMarketsRemember", () => Settings.marketsRemember, x => Settings.marketsRemember = x, defaults.marketsRemember);
         Tick("radio.livingEconomy", "PhobosRadio_SettingLivingEconomy", () => Settings.livingEconomy, x => Settings.livingEconomy = x, defaults.livingEconomy);
+        Tick("radio.worldIndustry", "PhobosRadio_SettingWorldIndustry", () => Settings.worldIndustry, x => Settings.worldIndustry = x, defaults.worldIndustry);
+        Phobos.Framework.Setup.SetupSettings.Choice("radio.worldIndustryReach", this, () => "PhobosRadio_SettingWorldIndustryReach".Translate(),
+            () => "PhobosRadio_SettingWorldIndustryReachDesc".Translate(), () => Settings.worldIndustryReach, x => Settings.worldIndustryReach = x,
+            defaults.worldIndustryReach, (IndustryReach[])System.Enum.GetValues(typeof(IndustryReach)), x => ("PhobosRadio_IndustryReach" + x).Translate());
         Tick("radio.clientStates", "PhobosRadio_SettingClientStates", () => Settings.clientStates, x => Settings.clientStates = x, defaults.clientStates);
         Tick("radio.worldWarsMayBegin", "PhobosRadio_SettingWorldWarsMayBegin", () => Settings.worldWarsMayBegin, x => Settings.worldWarsMayBegin = x, defaults.worldWarsMayBegin);
         Tick("radio.warsMayBegin", "PhobosRadio_SettingWarsMayBegin", () => Settings.warsMayBegin, x => Settings.warsMayBegin = x, defaults.warsMayBegin);

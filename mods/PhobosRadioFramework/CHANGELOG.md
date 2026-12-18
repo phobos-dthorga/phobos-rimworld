@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.522.0] - 2026-12-19 - Draft
+
+The setup wizard catches up with this mod's settings. Of 44 settings it never knew, the two that shape how the world's towns go are now
+asked; the other 42 stay in the settings window, each with its reason. No setting is new or has a new default. Players who finished the
+wizard before are asked only the new questions.
+
+### Added
+
+- **The setup wizard asks two more questions**, under Trade: whether towns make goods and trade with each other for what they lack
+  (World industry), and, if so, how far that trade reaches: everywhere, near you only, or off. Each uses its settings window's own
+  words; the Gentle style leans to near you only.
+
+### For modders
+
+- For modders: every saved setting of this mod is now registered for the wizard or listed in config/setup-coverage.json with its
+  reason, so the setup coverage test holds none of them in its backlog.
+
 ## [0.521.1] - 2026-12-18 - Draft
 
 No setting is new or changed. With D'thorga Vehicles 0.167.0.

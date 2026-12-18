@@ -290,3 +290,6 @@ round one. The rules could move to phobos-modkit's C# side if a second C# game t
   reads every saved key of every settings class: 340 were never registered, 10 of them state (`notASetting`), 330 the backlog
   (`notYetRegistered` in `config/setup-coverage.json`), which may only shrink [A].
   The Framework went first (0.789.0): 21 of its 62 asked, 41 kept to the settings window with reasons; the backlog is 268.
+- **19 Dec 2026**: the Radio next (Signals and Society 0.522.0): of its 44, the two that shape how the world's towns go are asked
+  (World Industry and how far its deals reach), 42 kept to the settings window with reasons, the agent's choices for the owner to
+  revise; the backlog is 224.

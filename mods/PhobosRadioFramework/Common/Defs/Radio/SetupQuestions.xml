@@ -625,4 +625,47 @@
     <setting>radio.jointGoingQuiet</setting>
     <gentle>false</gentle>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_TradeWorldIndustry</defName>
+    <label>Should towns make goods and trade for what they lack?</label>
+    <description>Each quadrum, every town makes and lacks goods by its people, size and ground, and settles deals with its neighbours for what it lacks. A town's fortunes rise and fall with its deals, and a shortage passes on to its partners. Shown on the Ledger's Industry page. Needs good and hard times above.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>43</order>
+    <setting>radio.worldIndustry</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_TradeWorldIndustryReach</defName>
+    <label>How far should towns' trade with each other reach?</label>
+    <description>Which towns settle deals with each other for what they lack.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>44</order>
+    <whenAnswers>
+      <li><question>PhobosSetupQ_TradeWorldIndustry</question><answers><li>true</li></answers></li>
+    </whenAnswers>
+    <answers>
+      <li>
+        <key>everywhere</key>
+        <label>Everywhere</label>
+        <description>Towns anywhere in the world deal with their neighbours.</description>
+        <styles><li>standard</li><li>harsh</li></styles>
+        <recommended>true</recommended>
+        <sets><li><setting>radio.worldIndustryReach</setting><value>Everywhere</value></li></sets>
+      </li>
+      <li>
+        <key>nearYou</key>
+        <label>Near you only</label>
+        <description>Only towns near one of your homes, as near as trading parties on the roads go, deal with each other.</description>
+        <styles><li>gentle</li></styles>
+        <sets><li><setting>radio.worldIndustryReach</setting><value>NearYou</value></li></sets>
+      </li>
+      <li>
+        <key>off</key>
+        <label>Off</label>
+        <description>No deals between towns: each town's prices follow its own goods alone.</description>
+        <sets><li><setting>radio.worldIndustryReach</setting><value>Off</value></li></sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>
