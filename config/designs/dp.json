@@ -4,7 +4,7 @@
     "id": "dp",
     "title": "Design progress",
     "records": ["docs/development/design-progress.md"],
-    "since": {"phobos-modkit": "1.283.0"}
+    "since": {"Phobos ModKit": "1.283.0"}
   },
   "slices": [
     {
@@ -13,16 +13,16 @@
       "state": "firm",
       "go": {"date": "2026-12-18", "words": "Go ahead with dp-s1"},
       "rows": ["DP1-DP5", "DP9"],
-      "built": [{"mod": "phobos-modkit", "version": "1.283.0"}]
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.283.0"}]
     },
     {
       "id": "dp-s2",
       "name": "The gate step against the changelogs, and slices on cards and picks",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-18", "words": "Go ahead with dp-s2"},
       "after": ["dp-s1"],
-      "waits": ["card dp-other-repository: how a slice built in another repository names its changelog"],
-      "rows": ["DP6", "DP7"]
+      "rows": ["DP6", "DP7"],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.284.0"}]
     },
     {
       "id": "dp-s3",

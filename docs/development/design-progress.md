@@ -2,10 +2,12 @@
 
 **Status (18 Dec 2026):** **slice `dp-s1` is built** (the owner's go the same day: "Go ahead with dp-s1"), in phobos-modkit
 1.283.0 and pinned here: the format (one JSON list per project in `config/designs/`, the kit's `docs/design-progress.md`) and
-`design-progress list`, `check` and `brief`. This record's own list is `config/designs/dp.json`, the first project. **`dp-s2` to
-`dp-s5` are not built**: each waits on a go, and `dp-s2` also on card `dp-other-repository` (how a slice built in another
-repository, as `dp-s1` was, names its changelog for the gate). Until `dp-s2` and `dp-s4`, "answered" and "seen in play" are
-not worked out, and `list` leaves them empty. **The owner answered all seven cards on 18 Dec 2026, each as the agent leaned**
+`design-progress list`, `check` and `brief`. This record's own list is `config/designs/dp.json`, the first project. **`dp-s2` is
+built** (the owner's go of 18 Dec 2026: "Go ahead with dp-s2"), in phobos-modkit 1.284.0 and pinned here: the gate's "design
+progress" step holds the lists to the changelogs (DP7), cards and picks carry `slices` (DP6), and "answered" is worked out. Card
+`dp-other-repository` was answered "Name the repository": a built entry names it, read from a submodule or the games list.
+**`dp-s3` to `dp-s5` are not built**: each waits on a go. Until `dp-s4`, "seen in play" is not worked out, and `list` leaves it
+empty. **The owner answered all seven cards on 18 Dec 2026, each as the agent leaned**
 ([the cards](#the-cards)): one JSON list per project in `config/designs/`, a Designs page plus a Home row, the active records
 first, and seen in play when every named row has passed.
 The three gaps found while it was written ([found while writing](#found-while-writing-this-record-18-dec-2026-c)) are **built**,
