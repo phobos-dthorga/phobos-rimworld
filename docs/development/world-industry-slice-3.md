@@ -1,8 +1,9 @@
 # World industry, slice 3: towns act (plan, 18 Dec 2026)
 
 **Status (18 Dec 2026):** a plan only; nothing of slice 3 is built. Written on the owner's word of 18 Dec 2026: "Write a plan for world
-industry slice 3, 'Towns act' ... Plan only, no building". Each piece is built on the owner's go. Seven questions wait as `wi3-` cards in
-`config/decisions.json` ([the cards](#the-cards)).
+industry slice 3, 'Towns act' ... Plan only, no building". Each piece is built on the owner's go. **The owner answered all seven `wi3-`
+cards the same night** ([the answers](#the-owners-answers-18-dec-2026)): six as the agent leaned; **slice 3 is built after slice 2's
+pieces 1 and 6** (prices, and deals felt in towns' fortunes); and halls come in **small, medium and large**.
 
 **The answer, in one go:** slice 3 starts **D'thorga Industry** and gives towns a mind of their own. Towns look at their goods once a
 quadrum, and now and then build, grow or close a **hall inside the town** (a tannery, a foundry, a gunsmith), paid from **a purse of their
@@ -26,7 +27,7 @@ code or the game's on 18 Dec 2026; **[sum]** worked out by hand; **[measured]** 
   nothing in play**, and both kits use it.
 - **Towns' savings exist only for radios today** [C]. `TownSavings` in Signals and Society keeps what a town puts by towards its next
   radio, keyed to its radio record. **Halls must not spend the radio money**, or radios and halls starve each other. So slice 3 needs a
-  purse of its own (piece 3; card `wi3-purse`).
+  purse of its own (piece 3; the owner's answer to card `wi3-purse`).
 - **Halls change what towns make, not prices.** A hall's work adds to its town's goods by `GoodsTownRule.Makes`'s own `hallWork` slot
   [C], never more than 25 in 100 of the town's output (IN11). Prices, stock and trips move only once slice 2 is built
   ([what waits on slice 2](#what-waits-on-slice-2)).
@@ -117,13 +118,13 @@ in the same change (`src/AGENTS.md`). The gate passes before each commit. Versio
 
 | Piece | Rows | Mods | Changes play? | Waits on |
 | --- | --- | --- | --- | --- |
-| 0. The mod's frame | - | Industry 0.1.0 | No | The owner's go |
+| 0. The mod's frame | - | Industry 0.1.0 | No | The owner's go, **after slice 2's pieces 1 and 6** [O] |
 | 1. One rule for a plan's life | IN1 | Framework | **No**: the attack planner moves onto it | - |
 | 2. The initiative kit | IN1 to IN4, IN6 | Framework | No: no choice exists yet | Piece 1 |
-| 3. A town's purse | IN4 | Framework, Signals and Society | No: it only fills | Piece 2; card `wi3-purse` |
-| 4. Halls in towns | IN9, IN11, IN12, IN15 | Industry, Signals and Society | **Yes**: towns build halls, and make more of a family | Pieces 0 to 3; cards `wi3-hall-count`, `wi3-close-line` |
-| 5. Telling | IN5, IN46 | Industry, Signals and Society | Only what is told | Piece 4; cards `wi3-reasons-shown`, `wi3-gazette` |
-| 6. You can push | IN7, IN8 | Industry, Signals and Society | Yes, on your order | Piece 4; card `wi3-push` |
+| 3. A town's purse | IN4 | Framework, Signals and Society | No: it only fills | Piece 2 |
+| 4. Halls in towns | IN9, IN11, IN12, IN15 | Industry, Signals and Society | **Yes**: towns build halls, and make more of a family | Pieces 0 to 3 |
+| 5. Telling | IN5, IN46 | Industry, Signals and Society | Only what is told | Piece 4 |
+| 6. You can push | IN7, IN8 | Industry, Signals and Society | Yes, on your order | Piece 4 |
 
 ### Piece 0: the mod's frame (D'thorga Industry 0.1.0)
 
@@ -185,23 +186,23 @@ lacks.
 | `src/PhobosFramework/Rules/PurseRule.cs` | Game-free: how much goes in from output and verdict, the most it holds, what a gift adds |
 
 **The figures** [A, for the replay to set]: **2 in 100 of a quadrum's output** goes in, and a purse holds at most **two years of that**.
-So a town of the middle size (about 8,051 silver a quadrum [measured, the record]) puts by about 160 a quadrum, and a first-level hall
-costing about 800 waits five quadrums [sum]. **Card `wi3-purse`** asks whether the purse is its own, shares the radio savings, or is
-labour only, as client works are.
+So a town of the middle size (about 8,051 silver a quadrum [measured, the record]) puts by about 160 a quadrum, and a small hall
+costing about 800 waits five quadrums [sum]. **The purse is its own** (the owner, card `wi3-purse`, 18 Dec 2026): radios keep their
+savings, and installing D'thorga Industry changes nothing about them.
 
 ### Piece 4: halls in towns (IN9, IN11, IN12, IN15)
 
 **What it is:** the first choices that use the kit. A town builds a hall where it has the inputs and a neighbour lacks the goods; grows
-it to level 2 or 3 while it does well; and closes it when it does badly. The hall's work adds to what its town makes, and its inputs to
+it from small to medium to large while it does well; and closes it when it does badly. The hall's work adds to what its town makes, and its inputs to
 what the town needs.
 
 | File | What it holds |
 | --- | --- |
-| `mods/PhobosIndustry/Common/Defs/Phobos/Industry/HallKinds.xml` | About twenty `PhobosHallKindDef`s, one a family (a tannery for fibre and leather, a foundry for metals, a gunsmith for weapons, a cannery for meals and preserves); a kind may name one good. Each says its family, its least place and tech level (IN14), its cost and its work worth by level |
+| `mods/PhobosIndustry/Common/Defs/Phobos/Industry/HallKinds.xml` | About twenty `PhobosHallKindDef`s, one a family (a tannery for fibre and leather, a foundry for metals, a gunsmith for weapons, a cannery for meals and preserves); a kind may name one good. Each says its family, its least place and tech level (IN14), its cost and its work worth for each size: small, medium, large |
 | `mods/PhobosIndustry/Common/Defs/Phobos/Industry/HallChoices.xml` | Three `PhobosInitiativeDef`s: **build a hall**, **grow a hall**, **close a hall**, each with its stages (build: plans, builds, opens) |
 | `src/PhobosIndustry/Halls/PhobosHallKindDef.cs` | The Def, with its config errors (a family that does not exist, a good not in its family) |
 | `src/PhobosIndustry/Halls/HallChoiceWorkers.cs` | The three workers: scores from facts already kept (the town's spare, its partners' short, the ground's factor, its purse) |
-| `src/PhobosFramework/Rules/HallRule.cs` | Game-free, with tests: a hall's work worth by level, its inputs from the recipes table, slowing when inputs fall short (IN15), the score to build, grow or close |
+| `src/PhobosFramework/Rules/HallRule.cs` | Game-free, with tests: a hall's work worth by its size, its inputs from the recipes table, slowing when inputs fall short (IN15), the score to build, grow or close |
 | `src/PhobosIndustry/Halls/GameComponent_PhobosHalls.cs` | The halls book: town, kind, good, level, opened, how its inputs were met these last quadrums. Saved, one line a hall |
 | `src/PhobosFramework/WorldMap/IndustryHalls.cs` | The contract Signals and Society asks: each town's hall work by family, and its halls' inputs. Empty without D'thorga Industry |
 | `src/PhobosRadio/Services/LivingEconomy/WorldIndustry.cs` | Its makes-and-needs step passes the halls' work to `GoodsTownRule.Makes` (`hallWork`) and their inputs to `Needs` (`hallInputs`), both slots that exist today [C] |
@@ -211,7 +212,7 @@ what the town needs.
 | Choice | Scores higher when | Never when |
 | --- | --- | --- |
 | Build a hall | The town has the family's inputs to spare; its partners are short of the family; its ground suits it; its purse can pay | It is below the kind's place or tech level; it already has its most halls; it lacks an input outright |
-| Grow a hall | Its hall met its inputs and sold its goods three quadrums running | It is at level 3; the purse cannot pay |
+| Grow a hall | Its hall met its inputs and sold its goods three quadrums running | It is already large; the purse cannot pay |
 | Close a hall | Its inputs were met under its line for three quadrums, or nobody buys its goods | Never by chance; war and a fallen town end a hall by themselves |
 
 **What it does to the sums:** a hall's work worth is the honest 5 to 35 in 100 a recipe's work adds, by family [measured, the record's
@@ -220,7 +221,11 @@ hall works at the share it got: "working at 60 in 100: no hides since Evene's de
 (`tests/test_world_industry_watch_only.py`) still holds**: halls change makes and needs, never a price, a verdict, stock or a trip, until
 slice 2 says otherwise.
 
-**Cards:** `wi3-hall-count` (how many halls a town may have), `wi3-close-line` (when a hall closes).
+**The owner's answers** (18 Dec 2026): **a town may have halls by its size**, a village 1, a town 2, a city 3 (card `wi3-hall-count`),
+and "I still like the idea though of there being small, medium, and large halls". **So a hall's three levels are its size**, small,
+medium and large, named so on its page and in its texts [A, the agent's reading of that note]: a town grows a hall before it builds
+another. **A hall closes by itself** when its inputs are met under its line, or nobody buys its goods, three quadrums running (card
+`wi3-close-line`), and its reason is told.
 
 ### Piece 5: telling (IN5, IN46)
 
@@ -228,19 +233,21 @@ slice 2 says otherwise.
 
 | Where | What is told | File |
 | --- | --- | --- |
-| The Ledger's Industry page | A town's halls, each with its level and how its inputs are met; what it works on, and why; **why not** ("would build a mill; 340 silver short") | `src/PhobosRadio/UI/IndustryPage.cs` reads `IndustryHalls` and the ledger |
+| The Ledger's Industry page | A town's halls, each with its size (small, medium, large) and how its inputs are met; what it works on, and why; **why not** ("would build a mill; 340 silver short") | `src/PhobosRadio/UI/IndustryPage.cs` reads `IndustryHalls` and the ledger |
 | The radio log | An opening or closing in a town the colony has heard from, once, five lines at most a quadrum, then a count | As slice 1's broken deals do |
 | The gazette (IN46) | Openings, closures and shortages with their reasons, for towns the colony has heard of | `src/PhobosRadio/Services/Gazette/Gazette.cs`: new `GazetteKind`s for halls, one public call D'thorga Industry makes |
 
 **Found out by listening** (IN47's rule): a town the colony has not heard from shows nothing, and a far town's news is as old as what
 was last heard. Every text is in `Languages/English/Keyed`, stays in the game's world (`mods/AGENTS.md`: never a mod's name) and is checked
-with `words list --in mods/PhobosIndustry` (`external/phobos-modkit/rules/words.md`). **Cards:** `wi3-reasons-shown`, `wi3-gazette`.
+with `words list --in mods/PhobosIndustry` (`external/phobos-modkit/rules/words.md`). **The owner's answers** (18 Dec 2026): reasons show on **the Ledger's Industry page and on
+the world map**, as one line for the selected town (card `wi3-reasons-shown`); the gazette prints **heard towns only, at most three hall
+stories an issue**, the nearest first and the rest as a count (card `wi3-gazette`).
 
 ### Piece 6: you can push (IN7, IN8)
 
 **What it is:** your gift can help a town towards a hall, and the reason it opens then names you. **IN7's other users** (radios, client
-works) move onto the kit later, one at a time with no change in behaviour, as the record says: not in slice 3 [A]. **Card `wi3-push`**
-asks what pushing does in this slice.
+works) move onto the kit later, one at a time with no change in behaviour, as the record says: not in slice 3 [A]. **A gift fills the town's purse** (the owner, card `wi3-push`, 18 Dec 2026): part of a gift goes to its purse for works, and a
+hall that opens sooner because of it names you in its reason. Choosing which hall waits for slice 6's offers.
 
 ## Settings
 
@@ -315,7 +322,7 @@ Numbers are claimed when each piece is built (a row's number is used once: `scri
 | 1 | **Raids still come with their plans** | Play until an enemy with a cause raids, with the seen-in-play setting on | The raid names its home town and reason as before; Your colony's wars lists the plan's stages as before |
 | 2 | **The kit loads, and nothing happens** | Load the colony, play a quadrum | No new letter or message; the log has no error from the kit |
 | 3 | **Towns save up** | Play past the turn of a quadrum; open a heard town on the Ledger's Industry page | The town shows what it has put by for works, and its radio savings are as before |
-| 4 | **A town opens a hall** | Play a year at **busy**, with the seen-in-play setting on | At least one heard town opens a hall; its Industry page lists the hall, its level and its inputs; the town makes more of that family |
+| 4 | **A town opens a hall** | Play a year at **busy**, with the seen-in-play setting on | At least one heard town opens a hall; its Industry page lists the hall, its size and its inputs; the town makes more of that family |
 | 4 | **A hall slows when its input is cut** | Find a town whose hall's input comes by a deal; break the deal (an embargo, a war) | The hall shows the share it works at and the input it lacks |
 | 5 | **The gazette prints a hall's news** | Print an issue after a heard town opened or closed a hall | The story names the town, the hall and the reason |
 | 5 | **A town says why it cannot** | Open a heard town that scores a hall but lacks the silver | The page says what it would build and how much it is short |
@@ -330,8 +337,11 @@ and EC12) has six pieces. The two sessions agreed on 18 Dec 2026 that slice 2's 
 **No piece of slice 3 needs slice 2's code** [A]: the kit, the purse and the halls work on slice 1's makes and needs. But until slice 2's
 pieces are built, **a hall is seen and not felt**: it changes what its town makes and what its partners settle for, and nothing a player
 trades. **Slice 2's plan proposes that slice 3 wait for its pieces 1 and 6** (commit 47050e372), so that a hall's town is felt in prices
-and fortunes from the start. That is a choice of order, not of code, so it is card `wi3-before-slice-2`, with both answers. The owner
-answered slice 2's six cards with its leans; its names below are planned, not built.
+and fortunes from the start. **The owner chose that order** (card `wi3-before-slice-2`, 18 Dec 2026: "After slice 2's prices and
+fortunes"), over the agent's lean of either order. **So piece 0 of slice 3 starts only once slice 2's pieces 1 and 6 are built**, and halls
+are felt in trade from their first day. **Slice 2's piece 1 is built** (D'thorga Framework 0.779.0, Signals and Society 0.519.0, 18 Dec
+2026): the price table, `GoodsPriceRule` and `GoodsPrices`. **Piece 6 is still to come**, so slice 3 still waits. The owner answered
+slice 2's six cards with its leans; its other names below are planned, not built.
 
 | Part of the halls' story | Needs slice 2's | What it adds there |
 | --- | --- | --- |
@@ -352,16 +362,17 @@ then on. `tests/test_world_industry_watch_only.py` is retired or narrowed by sli
 money; facts to score (its own goods and neighbours); and somewhere to tell the reason. Ostranauts' stations or Project Zomboid's
 survivor groups would fit [A]. The kit moves to phobos-modkit's shared rules only once a second game uses it.
 
-## The cards
+## The owner's answers (18 Dec 2026)
 
-Seven questions in `config/decisions.json`, each with the agent's lean and why.
+The seven `wi3-` cards, answered on D'thorga Companion's Decisions page the night the plan was written, and removed from
+`config/decisions.json`. [O] The options not taken are kept, so a choice can be looked at again.
 
-| Card | Question | Lean |
-| --- | --- | --- |
-| `wi3-purse` | Where a town's money for works comes from | A purse of its own, from a share of output |
-| `wi3-hall-count` | How many halls one town may have | By its size: a village 1, a town 2, a city 3 |
-| `wi3-close-line` | When a hall closes by itself | Inputs short or no buyers, three quadrums running |
-| `wi3-reasons-shown` | Where a town's reasons and "why not" show | The Ledger's Industry page and the town's inspect text on the world map |
-| `wi3-gazette` | How much hall news the gazette prints | Heard towns only, at most three hall stories an issue |
-| `wi3-push` | What your push does in slice 3 | A gift fills the purse, and the reason names you |
-| `wi3-before-slice-2` | Whether slice 3 may be built before slice 2 | Yes, either order; halls are felt in trade once slice 2's pieces land |
+| Card | Question | Answer | Not taken |
+| --- | --- | --- | --- |
+| `wi3-purse` | Where a town's money for works comes from | **A purse of its own**, from a share of output | Share the radio savings; labour only, as client works |
+| `wi3-hall-count` | How many halls one town may have | **By its size**: a village 1, a town 2, a city 3, and "I still like the idea though of there being small, medium, and large halls" | Three for every town; one each |
+| `wi3-close-line` | When a hall closes by itself | **Inputs short or nobody buys, three quadrums running** | Only when its inputs fail; never by itself |
+| `wi3-reasons-shown` | Where a town's reasons and "why not" show | **The Ledger's Industry page and the world map** | The Ledger's page only |
+| `wi3-gazette` | How much hall news the gazette prints | **Heard towns only, at most three stories an issue** | Every heard town's news; only towns near you |
+| `wi3-push` | What your push does in slice 3 | **A gift fills its purse**, and the reason names you | A gift for one hall you choose; leave pushing to slice 6 |
+| `wi3-before-slice-2` | Whether slice 3 may be built before slice 2 | **After slice 2's prices and fortunes** (its pieces 1 and 6) | Either order (the agent's lean) |
