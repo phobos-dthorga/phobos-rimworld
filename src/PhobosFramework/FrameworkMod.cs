@@ -376,7 +376,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.788.0";
+    public const string ModVersion = "0.789.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -473,6 +473,46 @@ public class FrameworkMod : SettingsBookMod
         Setup.SetupSettings.Choice("framework.crewlessRiskPercent", this, () => "PhobosFramework_SettingCrewlessRisk".Translate(),
             () => "PhobosFramework_SettingCrewlessRiskDesc".Translate(), () => Settings.crewlessRiskPercent, v => Settings.crewlessRiskPercent = v,
             Defaults.crewlessRiskPercent, FrameworkSettings.CrewlessRiskChoices, percent => "PhobosFramework_CrewlessRiskOption".Translate(percent.Named("PERCENT")));
+
+        // Framework 0.789.0: the settings that shape how a colony goes, which the wizard never heard of (the owner, 18 Dec 2026: it "doesn't
+        // seem to be kept updated nor relevant over time"). Each uses its settings window's own label and text; the rest of the Framework's
+        // stay in the settings window, each with its reason in config/setup-coverage.json.
+        void Tick(string id, string key, System.Func<bool> get, System.Action<bool> set, bool byDefault, System.Func<string>? tip = null) =>
+            Setup.SetupSettings.Tick(id, this, () => ("PhobosFramework_Setting" + key).Translate(), tip ?? (() => ("PhobosFramework_Setting" + key + "Desc").Translate()),
+                get, set, byDefault);
+        Tick("framework.beatenRaidsWeaken", "BeatenRaidsWeaken", () => Settings.beatenRaidsWeaken, v => Settings.beatenRaidsWeaken = v, Defaults.beatenRaidsWeaken,
+            () => "PhobosFramework_SettingBeatenRaidsWeakenDesc".Translate(((int)Rules.TownLossRule.RecoverDays).Named("DAYS"),
+                ((int)System.Math.Round(Rules.TownLossRule.LeastDefenderShare * 100)).Named("PERCENT")));
+        Tick("framework.factionsPlanAttacks", "FactionsPlanAttacks", () => Settings.factionsPlanAttacks, v => Settings.factionsPlanAttacks = v, Defaults.factionsPlanAttacks);
+        Tick("framework.landShapesTowns", "LandShapesTowns", () => Settings.landShapesTowns, v => Settings.landShapesTowns = v, Defaults.landShapesTowns);
+        Tick("framework.factionsHoldLand", "FactionsHoldLand", () => Settings.factionsHoldLand, v =>
+        {
+            Settings.factionsHoldLand = v;
+            WorldMap.Territory.MarkStale();
+        }, Defaults.factionsHoldLand);
+        Tick("framework.crossingSlowed", "CrossingSlowed", () => Settings.crossingSlowed, v => Settings.crossingSlowed = v, Defaults.crossingSlowed,
+            () => "PhobosFramework_SettingCrossingSlowedDesc".Translate(WorldMap.Territory.F.crossingSlower.ToStringPercent().Named("SHARE"),
+                WorldMap.Territory.F.borderWaitHours.ToString("0.#").Named("HOURS")));
+        Tick("framework.travellersLoseWay", "TravellersLoseWay", () => Settings.travellersLoseWay, v => Settings.travellersLoseWay = v, Defaults.travellersLoseWay,
+            () => "PhobosFramework_SettingTravellersLoseWayDesc".Translate(WorldMap.PhobosWayFindingRulesDef.Current.maxLoss.ToStringPercent().Named("SHARE")));
+        Tick("framework.rescues", "Rescues", () => Settings.rescues, v => Settings.rescues = v, Defaults.rescues);
+        Tick("framework.keepOutOfBadAir", "KeepOutOfBadAir", () => Settings.keepOutOfBadAir, v => Settings.keepOutOfBadAir = v, Defaults.keepOutOfBadAir);
+        Tick("framework.firesNeedAir", "FiresNeedAir", () => Settings.firesNeedAir, v => Settings.firesNeedAir = v, Defaults.firesNeedAir);
+        Tick("framework.flareUps", "FlareUps", () => Settings.flareUps, v => Settings.flareUps = v, Defaults.flareUps);
+        Tick("framework.radiationFromNuclear", "RadiationFromNuclear", () => Settings.radiationFromNuclear, v => Settings.radiationFromNuclear = v,
+            Defaults.radiationFromNuclear);
+        Tick("framework.radiationFromAntimatter", "RadiationFromAntimatter", () => Settings.radiationFromAntimatter, v => Settings.radiationFromAntimatter = v,
+            Defaults.radiationFromAntimatter);
+        Tick("framework.powerLinesWear", "PowerLinesWear", () => Settings.powerLinesWear, v => Settings.powerLinesWear = v, Defaults.powerLinesWear);
+        Tick("framework.powerLinesBurn", "PowerLinesBurn", () => Settings.powerLinesBurn, v => Settings.powerLinesBurn = v, Defaults.powerLinesBurn);
+        Tick("framework.powerLinesCut", "PowerLinesCut", () => Settings.powerLinesCut, v => Settings.powerLinesCut = v, Defaults.powerLinesCut);
+        Tick("framework.powerLinesTapped", "PowerLinesTapped", () => Settings.powerLinesTapped, v => Settings.powerLinesTapped = v, Defaults.powerLinesTapped);
+        Tick("framework.helpersShotDown", "HelpersShotDown", () => Settings.helpersShotDown, v => Settings.helpersShotDown = v, Defaults.helpersShotDown);
+        Tick("framework.crashEnemies", "CrashEnemies", () => Settings.crashEnemies, v => Settings.crashEnemies = v, Defaults.crashEnemies);
+        Tick("framework.backblastHurts", "BackblastHurts", () => Settings.backblastHurts, v => Settings.backblastHurts = v, Defaults.backblastHurts);
+        Tick("framework.missilesNeedTwoKeys", "MissilesNeedTwoKeys", () => Settings.missilesNeedTwoKeys, v => Settings.missilesNeedTwoKeys = v,
+            Defaults.missilesNeedTwoKeys);
+        Tick("framework.mailPromisesBreak", "MailPromisesBreak", () => Settings.mailPromisesBreak, v => Settings.mailPromisesBreak = v, Defaults.mailPromisesBreak);
     }
 
     static void LogLoaded()

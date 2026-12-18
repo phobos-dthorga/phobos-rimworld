@@ -4,12 +4,19 @@ The wizard asks only what its PhobosSetupQuestionDefs name, so a setting registe
 question is a promise nobody keeps: "the wizard offers the switch" while it never does. This holds the two together
 (docs/development/first-load-setup-wizard.md; failing the gate is the agent's default, for the owner to revise):
 
-- every registered setting is set by some question, or listed in config/setup-coverage.json's settingsWindowOnly with its reason;
+- every registered setting is set by some question, or listed in config/setup-coverage.json's settingsWindowOnly with its reason
+  (which may also name a saved key never registered, kept to the settings window for the reason it gives);
 - every setting a question names is registered, and every listed one is registered and asked by no question;
 - no setting is set by two questions, which would each undo the other's answer.
 
 Settings are read from the C#: the first argument of a Tick or Choice call (SetupSettings' own, and each mod's Tick helper around it).
+
+Since 18 Dec 2026 (the owner: the wizard "doesn't seem to be kept updated nor relevant over time"), every saved key of every
+ModSettings class is held too: it is registered (its key or field named in a Tick or Choice call), or listed in
+config/setup-coverage.json under notASetting (state the mod keeps, never a player's choice) or notYetRegistered (the backlog found
+that day, which may only shrink). So a new setting cannot pass the gate without the wizard hearing of it.
 """
+import importlib.util
 import json
 import re
 import unittest
@@ -35,6 +42,38 @@ def registered():
         for sid in REGISTERED.findall(text):
             found[sid].add(path.relative_to(ROOT).as_posix())
     return found
+
+
+CALL = re.compile(r'\b(?:Tick|Choice)(?:<[^>()]*>)?\(\s*"[a-z]+\.[A-Za-z]+"(.{0,600}?)\)\s*;', re.S)
+
+
+def saved_settings():
+    """{saved key: its field} of every ModSettings class in src/, read by mod-settings.py's reader."""
+    spec = importlib.util.spec_from_file_location('mod_settings', ROOT / 'scripts' / 'mod-settings.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    keys = {}
+    for entries in module.defaults_document()['classes'].values():
+        for key, entry in entries.items():
+            keys[key] = entry.get('field') or key
+    return keys
+
+
+def registration_bodies():
+    """The text of every Tick or Choice call after its setting ID, where its get and set name the field."""
+    bodies = []
+    for path in (ROOT / 'src').rglob('*.cs'):
+        text = path.read_text(encoding='utf-8')
+        if 'Tick' in text or 'Choice' in text:
+            bodies.extend(CALL.findall(text))
+    return bodies
+
+
+def unregistered(keys, bodies):
+    """The saved keys no Tick or Choice call names, by key or by field."""
+    joined = '\n'.join(bodies)
+    return sorted(k for k, field in keys.items()
+                  if not re.search(r'\b(%s|%s)\b' % (re.escape(k), re.escape(field)), joined))
 
 
 def asked():
@@ -70,14 +109,26 @@ class SetupCoverageTests(unittest.TestCase):
         self.assertEqual([], unknown, 'a question names a setting no SetupSettings.Tick or Choice registers')
 
     def test_listed_settings_are_registered_and_unasked(self):
-        stale = sorted(s for s in self.listed if s not in self.registered or s in self.asked)
-        self.assertEqual([], stale, 'config/setup-coverage.json lists a setting that is asked by a question, or no longer registered')
+        saved = saved_settings()
+        stale = sorted(s for s in self.listed if (s not in self.registered and s not in saved) or s in self.asked)
+        self.assertEqual([], stale, 'config/setup-coverage.json lists a setting that is asked by a question, or neither registered nor saved')
         blank = sorted(s for s, why in self.listed.items() if not str(why).strip())
         self.assertEqual([], blank, 'every setting kept to the settings window says why')
 
     def test_no_setting_is_set_by_two_questions(self):
         twice = sorted(f'{s}: {", ".join(sorted(q))}' for s, q in self.asked.items() if len(q) > 1)
         self.assertEqual([], twice, 'two questions set one setting, so the later answer undoes the earlier')
+
+
+    def test_every_saved_setting_is_registered_or_listed(self):
+        coverage = json.loads(COVERAGE.read_text(encoding='utf-8'))
+        known = set(coverage.get('notASetting', {})) | set(coverage.get('notYetRegistered', {})) | set(coverage['settingsWindowOnly'])
+        loose = unregistered(saved_settings(), registration_bodies())
+        missing = [k for k in loose if k not in known]
+        self.assertEqual([], missing, 'a saved setting the wizard never hears of: register it with SetupSettings.Tick or Choice '
+                                      '(then ask it, or list it under settingsWindowOnly), or list it under notASetting with why')
+        stale = sorted(k for k in coverage.get('notYetRegistered', {}) if k not in loose)
+        self.assertEqual([], stale, 'notYetRegistered lists a key now registered or gone: take it off the backlog')
 
 
 if __name__ == '__main__':

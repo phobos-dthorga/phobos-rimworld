@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.789.0] - 2026-12-18 - Draft
+
+The setup wizard catches up with the Framework's settings (the owner, 18 Dec 2026: it "doesn't seem to be kept updated nor relevant over
+time"). Of 62 settings it never knew, 21 that shape how a colony goes are now asked; the other 41 stay in the settings window, each with
+its reason. No setting is new or has a new default. Players who finished the wizard before are asked only the new questions.
+
+### Added
+
+- **The setup wizard asks 21 more questions**: raids planned from enemy towns and beaten raids weakening them, land shaping town sizes,
+  factions holding land and crossing it being slower, losing the way in the dark, help with a breakdown, power lines wearing, burning,
+  being cut and tapped, keeping out of smoke, fires running out of air and flaring up, radiation from nuclear and antimatter blasts, help
+  shot down on its way and enemies going after it, launch backblasts, two keys for a strike, and promises by mail. Each uses its settings
+  window's own words, and the Gentle and Harsh styles lean each one their way.
+
+### For modders
+
+- For modders: the setup coverage test now reads every saved key of every settings class. A new one must be registered for the
+  wizard, or listed in config/setup-coverage.json with its reason, or the gate fails.
+
 ## [0.788.0] - 2026-12-18 - Draft
 
 Tracks' wear and tension, the fourth working-machine system (docs/development/vehicle-working-machines.md, "Tracks as built"), on the owner's

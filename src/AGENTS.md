@@ -185,6 +185,13 @@ for word; the root's rules apply here too.
   compatibility shim.
 - Expose reasonable player preferences as documented mod settings; keep identities and physics rules
   stable rather than configurable. Multiplayer is out of scope until after the public beta.
+- **The setup wizard changes in the same commit as the setting** (owner, 18 Dec 2026: the wizard "doesn't seem to be kept updated
+  nor relevant over time"). A setting added is registered with `SetupSettings.Tick` or `Choice` and asked by a question in its mod's
+  `SetupPages.xml`, or listed in `config/setup-coverage.json` under `settingsWindowOnly` with its reason; a setting removed takes
+  its registration, question and entry with it; a new default or new answers raises its question's `version`, so players who saw
+  it are asked again. `tests/test_setup_coverage.py` holds every saved key of every settings class to this; its
+  `notYetRegistered` list is the backlog of 18 Dec 2026, which only shrinks. A setting kept to the settings window needs no registration:
+  its saved key goes under `settingsWindowOnly` with its reason. The design is `docs/development/first-load-setup-wizard.md`.
 
 ## Builds, installation and checks
 

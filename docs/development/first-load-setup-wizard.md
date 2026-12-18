@@ -286,3 +286,7 @@ round one. The rules could move to phobos-modkit's C# side if a second C# game t
 - **28 Nov 2026**: the owner asked for it as a generic wizard and for this design.
 - **10 Dec 2026**: round two, on the owner's request for questions and pathways built from the mods found, and four cards; built in
   Framework 0.571.0.
+- **18 Dec 2026**: the owner found the wizard falling behind the settings. The rule went into `src/AGENTS.md`, and the coverage check now
+  reads every saved key of every settings class: 340 were never registered, 10 of them state (`notASetting`), 330 the backlog
+  (`notYetRegistered` in `config/setup-coverage.json`), which may only shrink [A].
+  The Framework went first (0.789.0): 21 of its 62 asked, 41 kept to the settings window with reasons; the backlog is 268.
