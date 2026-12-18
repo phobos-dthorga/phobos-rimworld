@@ -8,8 +8,10 @@ in the game reads yet), and it moved TE17's wild land from 6 steps to 20. Design
 **the owner gave the go to build** (15 Dec 2026), and [the hand-off](territories-handoff.md) says where things are. **Passage** (slice 7 of [client states, wars and diplomacy](client-states-wars-diplomacy.md)) is
 built on it since 16 Dec 2026 (the owner's card passage-treaty, "Build it now"): [PA1 to PA12](#passage-16-dec-2026). **A home on another's land** is worked
 out since the same day (the owner's card territory-land-cause): [below](#whose-land-a-home-is-on-16-dec-2026). **Filling between towns and
-factions** (the owner's words with card `wi4-land`, 18 Dec 2026) is designed with the owner's four answers, not built: [the count on the
-owner's save and TE18](#filling-between-towns-and-factions-18-dec-2026); it waits for the owner's go.
+factions** (the owner's words with card `wi4-land`, 18 Dec 2026) is designed with the owner's four answers, and **the owner gave the go to build
+it** (18 Dec 2026, after [the second look](#a-second-look-18-dec-2026)): **TE18, sharing the gap, is built** (Framework 0.786.0), replayed on
+the owner's save before shipping ([as built](#te18-as-built-framework-07860)); TE19, enclosed ground and water, is not built yet and comes in
+a later session.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code or a save.
 
@@ -353,7 +355,8 @@ all, **the wait at the border and the slower going** of travellers without leave
 
 ## Filling between towns and factions (18 Dec 2026)
 
-**Designed, with the owner's four answers (18 Dec 2026); waiting for their go to build.** Nothing here is built.
+**Designed, with the owner's four answers (18 Dec 2026); the owner gave the go the same day.** TE18 is built (Framework 0.786.0,
+[as built](#te18-as-built-framework-07860)); TE19 is not built yet.
 
 The owner, answering world industry's card `wi4-land` (18 Dec 2026) [O]: "We need to fix the longstanding issue of borders/territory not
 filling out in-between the towns/cities/factions/etc, with some exceptions, of course." It matters beyond the look: a town of
@@ -505,6 +508,60 @@ shared gap already face each other; their shared-edge counts rise where they now
 since more land is someone's. World industry gains ground for places. Each is replayed (`war-replay.py totals`, `tension`) before the build
 ships.
 
+### TE18 as built (Framework 0.786.0)
+
+The owner's go (18 Dec 2026), after the second look [O]. Built in `TerritoryRule.ShareGaps`, after the joins, the closing and the pockets and
+before the sea; the width is `fillWidth` (30) on `PhobosTerritoryRulesDef`. Tests in `TerritoryRuleTests` (the "TE18" block); the tests of
+the earlier steps run with `fillWidth = 0`, so each step is still checked alone.
+
+- **How** [A]: the held land is cut into pieces (one land group's land joined through itself, as the `land` report counts them); one search goes
+  out from every piece's edge at once over nobody's land, the older seeds first, and each tile keeps its two nearest pieces, the steps to each
+  and the seed each came from. A tile whose two steps add to no more than the width and one goes to the nearer, the older seed on a tie, so
+  `Territory.TownAt` names a town for every filled tile. No wave goes further than the width, and a second piece is not carried past a tile
+  where the gap is already too wide (every tile beyond would be wider still), so the search is exact and bounded.
+- **Sworn enemies** [O, card `te-fill-sworn`]: a seed carries `Sworn`, set from its **holder's** Def (`permanentEnemy`), so a pirate town taken by
+  another faction grows with its new holder. Their pieces still bound a gap (so the gap is the same gap the report counts) but never take a
+  tile; a gap between two of them stays nobody's.
+- **Exactly the tiles the count named** [C]: the fill takes the tiles that were in gaps up to 30 across as the land stood after the joins, so
+  the land held, **176,500 tiles (49.3%)**, is the figure the count gave for "if all were filled" at 30.
+
+**The replay before shipping** (`war-replay.py land`, `totals`, `tension`, newest save PG4, each run with and without, `--set fillWidth=0`) [C]:
+
+| Measure | Before (fillWidth 0) | After (fillWidth 30) |
+| --- | --- | --- |
+| Land held | 50,661 (14.2%) | **176,500 (49.3%)** |
+| Separate pieces of land | 251 | **89** |
+| Pairs within 30 tiles apart, one faction (all / with no way over land) | 296 / 40 | **16 / 16** |
+| Pairs within 30 tiles apart, two factions (all / with no way over land) | 100 / 5 | **2 / 2** |
+| Pairs within 30 tiles apart, a sworn enemy on one side (all / no way) | 6 / 0 | 3 / 0 |
+| The outer wild of before, still nobody's: fringe | 12,869 | **12,869 of 12,869** |
+| The same: deep wild | 90,381 | **90,381 of 90,381** |
+| World War fought again, fronts by land: towns on a front a quadrum | 30.3 | **68.6** (by distance: 82.2) |
+| The same: towns changing hands; held by the enemy at the end | 22; 22 | **22; 22** |
+| Tension: pairs meeting by land; border parts summed (each out of 0.3) | 23; 6.26 | **26; 7.72** |
+| Worker time of one spread (this PC, one thread) | 130 ms | **242 ms** |
+
+**Judged by the second look's measure, it passes** [C]: every pair of towns within 30 tiles with a way over land between them now meets, save
+three with a sworn enemy on one side (kept small by the owner's card, so their land need not reach); the 18 pairs still apart all have sea
+or impassable ground between them, which is TE19's ground. And **not one tile of the outer wild was taken**: all of the fringe and deep wild
+as they lay before are still nobody's. The `land` report's own fringe and deep rows read 34,150 and 58,773 after, since they are measured
+from the land as it now stands, whose edges lie nearer the wild; the report now prints the before-and-after line too, so the two are not
+confused.
+
+**What it changes in play** [C]: fronts and tension read the land in the game (Signals and Society's `WarFronts`, `WorldWarKeeper` and
+`WarTensions` through `Territory.Faces` and `Territory.SharedBorder`). In the World War fought again, more than twice as many towns stand on a
+front, still fewer than by distance, and the same 22 towns change hands, so the war's course hardly moves. Border tension rises for pairs whose
+land now touches: Hinistia and Thobel Nation from 0 to the full 0.300, The Fallen Empire and Anlium from 0.085 to 0.300, Hinistia and The
+Fallen Empire and The Cannibal Lineup and Anlium from 0 to 0.300; it falls for one, The Cannibal Lineup and House D'thorga, from 0.300 to
+0.295, its shared edges falling from 172 to 59 as the gaps round it were shared (why that pair lost edges is not looked into yet). 26 pairs now meet by land against 23, and three pairs that met only by facing towns (Hinistia and The Red Expanse Pact, The Cannibal Lineup and the 688th Logistic Division,
+Thobel Nation and The Fallen Empire) still do not meet by land. **Passage** charges more of a caravan's way, since about half the land is now
+someone's; **world industry** gains ground for places. The picture draws about 3.5 times the tiles (some 1.06 million mesh points against
+300,000; vanilla's `WorldDrawLayer.GetSubMesh` starts a new sub-mesh as one fills), and the working-out takes about 110 ms more on the worker
+thread. **A recording before and after**, on the owner's word, as the rest of territory still waits for.
+
+**Not news on the first look** [C]: the first working-out after a load has nothing to compare against (`GameComponent_PhobosTerritory.Swap`),
+so the update's larger land does not set off a gazette item for every faction.
+
 ### The filling cards
 
 Four, put in `config/decisions.json` on 18 Dec 2026 (from this record) and answered by the owner the same day, with no words added:
@@ -551,6 +608,6 @@ The options as they were offered, the lean first:
    reads `TerritoryRule.Facing` from the working-out on its worker thread, passes `faces` to the World War's and the ordinary wars' fronts,
    and counts tension's Border part by `WarTensionRule.BorderByLand`.
 5. **Filling between towns and factions** (TE18 and TE19, [above](#filling-between-towns-and-factions-18-dec-2026)): answered by the
-   owner's four cards; **the build waits for the owner's go**. In order: the rule and its tests (Framework `Rules/`, game-free); the
-   `land`, `totals` and `tension` replays on it, their figures written here, **before** it ships; then the game's side. It comes before
-   world industry slice 4's founding (its piece 4), which may put a place only on a town's own land.
+   owner's four cards and the owner's go of 18 Dec 2026. **TE18 is built** (Framework 0.786.0, [as built](#te18-as-built-framework-07860)),
+   replayed before it shipped; **TE19, enclosed ground and water, comes next**, in a later session, counted with the `land` report on TE18's
+   land first. TE18 comes before world industry slice 4's founding (its piece 4), which may put a place only on a town's own land.

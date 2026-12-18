@@ -4,6 +4,34 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.786.0] - 2026-12-18 - Draft
+
+TE18 of the territories record (docs/development/territories.md, "TE18 as built"), on the owner's go of 18 Dec 2026 and their four cards
+for filling: gaps up to 30 tiles, shared to a line halfway, never growing pirates, and a town held until the peace kept apart. Replayed on the
+owner's newest save before shipping: land held rises from 14% to 49%, every pair of towns within 30 tiles with a way over land between them now
+meets, and none of the outer wild is taken. No setting is new or has a new default; the width is a figure on the territory rules Def.
+
+### Added
+
+- **The land between towns fills in**: wild land in a gap up to 30 tiles across between two pieces of land goes to the nearer side, so a
+  faction's towns become one land and two neighbouring factions meet at a line halfway, a tile exactly halfway going to the older town.
+  Pirates and other factions sworn to be everyone's enemy never grow this way: their neighbour takes the whole gap up to them. Wild land
+  further out stays nobody's, and no gap is filled across the sea or impassable ground.
+
+### Changed
+
+- **Wars see more of their neighbours**: with Signals and Society, fronts and border tension read the land, so towns whose land now meets
+  stand on a front sooner, and neighbours whose land now touches feel their border more.
+
+### For modders
+
+- TerritoryRule.ShareGaps runs after the joins, the closing and the pockets; its width is fillWidth (30) on PhobosTerritoryRulesDef, 0 to turn
+  it off. TerritorySeed gains Sworn (default false), which Territory.Seeds sets from the holder's Def permanentEnemy.
+
+### Save compatibility
+
+- Nothing is saved: the land is worked out again after a load, so adding or removing this version is safe at any time.
+
 ## [0.785.0] - 2026-12-18 - Draft
 
 The owner's answers to the working machines' cards of 18 Dec 2026 (docs/development/vehicle-working-machines.md, "The owner's answers"),

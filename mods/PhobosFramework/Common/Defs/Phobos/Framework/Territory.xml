@@ -21,6 +21,10 @@
            as wide as their distance and this share of it again (0.716.0; the owner's card of 15 Dec 2026, "Join near towns"); 0 turns it off. -->
       <joinSteps>20</joinSteps>
       <joinWiden>0.3</joinWiden>
+      <!-- TE18 (0.786.0; the owner's cards te-fill-width, te-fill-between and te-fill-sworn of 18 Dec 2026): what nobody's land is left in a gap up to
+           this many tiles across, between two pieces of land, goes to the nearer piece, the older town on a tie, so the two meet. A sworn enemy of all
+           is never grown: its neighbour takes the whole gap. Counted in plain tiles, never over the sea, impassable ground or anyone's land; 0 turns it off. -->
+      <fillWidth>30</fillWidth>
       <newsShare>0.1</newsShare>
       <leastStep>1</leastStep>
       <!-- Crossing another faction's land without a passage treaty (territories.md, PA2 and PA3): each step there takes this share longer,

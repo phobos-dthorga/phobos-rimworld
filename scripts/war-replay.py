@@ -388,6 +388,13 @@ def land_text(answer, top=15):
     widest = u['widths'][-1]['width'] if u['widths'] else 0
     lines += ['', f"Beyond a {widest}-tile gap: {u['fringe']:,} tiles within {u['fringeSteps']} steps of one piece only (its fringe), "
               f"{u['deep']:,} deeper in the wild, and {u['noTown']:,} on ground no held land reaches (islands, cut-off valleys)."]
+    outer = u.get('outer')
+    if outer:
+        # TE18's measure: the outer wild as it lay before the sharing of gaps, and how much of it is still nobody's. The figures above are
+        # measured from the land as it is now, whose edges stand nearer the wild, so they alone cannot say whether the wild was kept.
+        lines += ['', f"Before the sharing of gaps (up to {outer['fillWidth']} tiles across), held {share(outer['heldBefore'])}: of its fringe, "
+                  f"{outer['fringeKept']:,} of {outer['fringeBefore']:,} tiles are still nobody's, and of its deep wild {outer['deepKept']:,} "
+                  f"of {outer['deepBefore']:,}."]
     bands = (answer.get('neighbours') or {}).get('bands') or []
     if bands:
         lines += ['', 'Pairs of towns standing near each other, and whether their land meets (one piece, or two that touch); each band counts '

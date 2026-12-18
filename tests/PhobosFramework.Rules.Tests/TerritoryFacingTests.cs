@@ -8,7 +8,7 @@ namespace Phobos.Framework.Rules.Tests;
 /// <summary>Fronts and tension on land (TE17): which towns' land faces which, fronts set by it, and the border part by shared edges.</summary>
 public class TerritoryFacingTests
 {
-    static readonly TerritoryFigures F = new();
+    static readonly TerritoryFigures F = new() { fillWidth = 0 };  // the facing of land before TE18's sharing of gaps
 
     /// <summary>A line of nodes, each beside the one before and after: land unless named impassable.</summary>
     static TerritoryGraph Line(int count, IEnumerable<int>? blocked = null)

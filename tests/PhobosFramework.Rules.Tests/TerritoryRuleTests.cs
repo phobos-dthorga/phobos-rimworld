@@ -7,9 +7,12 @@ namespace Phobos.Framework.Rules.Tests;
 
 public class TerritoryRuleTests
 {
-    static readonly TerritoryFigures F = new();
+    /// <summary>The steps before TE18 (the joins, the closing, the pockets and the sea), for their own tests; TE18's have <see cref="Sharing"/>.</summary>
+    static readonly TerritoryFigures F = new() { fillWidth = 0 };
+    /// <summary>Every step, the sharing of gaps (TE18) included, as the game runs.</summary>
+    static readonly TerritoryFigures Sharing = new();
     /// <summary>The closing alone, without the join, for the closing's own tests.</summary>
-    static readonly TerritoryFigures Closing = new() { joinSteps = 0 };
+    static readonly TerritoryFigures Closing = new() { joinSteps = 0, fillWidth = 0 };
 
     /// <summary>A line of nodes, each beside the one before and after: land unless named as water or impassable.</summary>
     static TerritoryGraph Line(int count, float cost = 1f, IEnumerable<int>? water = null, IEnumerable<int>? blocked = null, Dictionary<int, float>? costs = null)
@@ -103,7 +106,7 @@ public class TerritoryRuleTests
         };
         float[] cost = { 1, 1, 1, 1, 1, 1, 50 };
         var ground = Enumerable.Repeat(TerritoryGround.Land, 7).ToArray();
-        var figures = new TerritoryFigures { flatSteps = 0 };
+        var figures = new TerritoryFigures { flatSteps = 0, fillWidth = 0 };
         TerritoryMap map = TerritoryRule.Spread(TerritoryGraph.From(beside, cost, ground), new[] { Seed(0, 1, 3f) }, figures);
         Assert.Equal(1, map.HolderAt(6));
         Assert.Equal(7, map.AreaOf(1));
@@ -208,7 +211,7 @@ public class TerritoryRuleTests
     [Fact]
     public void NoClosingLeavesTheGapOpen()
     {
-        TerritoryMap map = TerritoryRule.Spread(Grid(W, 9), Bands(7), new TerritoryFigures { closeSteps = 0, joinSteps = 0 });
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 9), Bands(7), new TerritoryFigures { closeSteps = 0, joinSteps = 0, fillWidth = 0 });
         Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(20, 4)));
     }
 
@@ -225,7 +228,7 @@ public class TerritoryRuleTests
     {
         // Nodes 3 to 10 are nobody's, between two pieces of holder 1's land. The first look, from node 3, gives up at five nodes; a second, from node
         // 10, must not take the three it has left for a pocket of its own (as it did before 0.699.0).
-        var figures = new TerritoryFigures { closeSteps = 0, gapMost = 4, joinSteps = 0 };
+        var figures = new TerritoryFigures { closeSteps = 0, gapMost = 4, joinSteps = 0, fillWidth = 0 };
         TerritoryMap map = TerritoryRule.Spread(Line(14), new[] { Seed(1, 1, 1f), Seed(12, 1, 1f, age: 1) }, figures);
         Assert.Equal(TerritoryMap.Nobody, map.HolderAt(9));
         Assert.Equal(TerritoryMap.Nobody, map.HolderAt(10));
@@ -248,7 +251,7 @@ public class TerritoryRuleTests
     public void TwoNearTownsOfOneFactionAreJoined()
     {
         TerritoryMap map = TerritoryRule.Spread(Grid(W, 21), TwoTowns(), F);
-        Assert.Equal(TerritoryMap.Nobody, TerritoryRule.Spread(Grid(W, 21), TwoTowns(), new TerritoryFigures { joinSteps = 0 }).HolderAt(At(20, 10)));
+        Assert.Equal(TerritoryMap.Nobody, TerritoryRule.Spread(Grid(W, 21), TwoTowns(), new TerritoryFigures { joinSteps = 0, fillWidth = 0 }).HolderAt(At(20, 10)));
         Assert.Equal(1, map.HolderAt(At(20, 10)));
         Assert.Equal(1, map.HolderAt(At(20, 12)));
     }
@@ -272,7 +275,7 @@ public class TerritoryRuleTests
     [Fact]
     public void TownsFurtherApartThanTheJoinAreNotJoined()
     {
-        TerritoryMap map = TerritoryRule.Spread(Grid(W, 21), TwoTowns(), new TerritoryFigures { joinSteps = 13 });
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 21), TwoTowns(), new TerritoryFigures { joinSteps = 13, fillWidth = 0 });
         Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(20, 10)));
     }
 
@@ -309,7 +312,7 @@ public class TerritoryRuleTests
         {
             Seed(At(13, 6), 1, 2f, age: 1), Seed(At(27, 6), 1, 2f, age: 2), Seed(At(13, 14), 2, 2f, age: 3), Seed(At(27, 14), 2, 2f, age: 4),
         };
-        TerritoryMap map = TerritoryRule.Spread(Grid(W, 21), seeds, new TerritoryFigures { joinWiden = 1f });
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 21), seeds, new TerritoryFigures { joinWiden = 1f, fillWidth = 0 });
         Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(20, 10)));
         Assert.Equal(1, map.HolderAt(At(20, 6)));
         Assert.Equal(2, map.HolderAt(At(20, 14)));
@@ -427,4 +430,108 @@ public class TerritoryRuleTests
     [InlineData(0, 50, 0)]
     [InlineData(50, 0, 0)]
     public void OnlyATenthOrMoreIsNews(int before, int now, int news) => Assert.Equal(news, TerritoryRule.NewsWorthy(before, now, F));
+
+    // ---- TE18, sharing the gap (the owner's go of 18 Dec 2026) ----
+
+    /// <summary>
+    /// Two towns on row 10 of a 41 by 21 grid, at x 5 and x 35, each reaching 4: 30 apart, beyond the join's 20, so their land (x 1 to 9 and 31 to
+    /// 39 along the row) leaves a gap of 21 tiles that only the sharing fills. The first is the older.
+    /// </summary>
+    static TerritorySeed[] FarTowns(int secondHolder = 1, int? secondOwner = null, bool firstSworn = false, bool secondSworn = false) =>
+        new[]
+        {
+            new TerritorySeed(At(5, 10), 1, 1, 1, 4f, firstSworn),
+            new TerritorySeed(At(35, 10), secondHolder, secondOwner ?? secondHolder, 2, 4f, secondSworn),
+        };
+
+    [Fact]
+    public void TheGapBetweenTwoFarTownsOfOneFactionCloses()
+    {
+        Assert.Equal(TerritoryMap.Nobody, TerritoryRule.Spread(Grid(W, 21), FarTowns(), new TerritoryFigures { fillWidth = 0 }).HolderAt(At(20, 10)));
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 21), FarTowns(), Sharing);
+        Assert.Equal(1, map.HolderAt(At(20, 10)));
+        Assert.Equal(1, map.HolderAt(At(20, 14)));
+    }
+
+    [Fact]
+    public void TheGapBetweenTwoFactionsIsSharedToALineHalfway()
+    {
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 21), FarTowns(secondHolder: 2), Sharing);
+        Assert.Equal(1, map.HolderAt(At(19, 10)));
+        Assert.Equal(2, map.HolderAt(At(21, 10)));
+        Assert.True(map.Border(1, 2) > 0);
+    }
+
+    [Fact]
+    public void ATileExactlyHalfwayGoesToTheOlderTown()
+    {
+        // At(20, 10) is 11 steps from both pieces' edges.
+        Assert.Equal(1, TerritoryRule.Spread(Grid(W, 21), FarTowns(secondHolder: 2), Sharing).HolderAt(At(20, 10)));
+        TerritorySeed[] younger = FarTowns(secondHolder: 2);
+        younger[0] = younger[0] with { Age = 3 };
+        Assert.Equal(2, TerritoryRule.Spread(Grid(W, 21), younger, Sharing).HolderAt(At(20, 10)));
+    }
+
+    [Fact]
+    public void AFilledTileNamesTheTownWhoseLandReachedIt()
+    {
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 21), FarTowns(), Sharing);
+        Assert.Equal(At(5, 10), map.SeedAt(At(15, 10))!.Value.Node);
+        Assert.Equal(At(35, 10), map.SeedAt(At(25, 10))!.Value.Node);
+    }
+
+    [Fact]
+    public void ATownHeldUntilThePeaceSharesTheGapWithItsHolderNeverClosesIt()
+    {
+        // Held by 1, owned by 2: both sides are holder 1's, but the gap is shared between two pieces, each tile to its own side's town.
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 21), FarTowns(secondHolder: 1, secondOwner: 2), Sharing);
+        Assert.Equal(At(5, 10), map.SeedAt(At(19, 10))!.Value.Node);
+        Assert.Equal(At(35, 10), map.SeedAt(At(21, 10))!.Value.Node);
+        Assert.Equal(2, map.SeedAt(At(21, 10))!.Value.Owner);
+    }
+
+    [Fact]
+    public void ASwornEnemyIsNeverGrownAndItsNeighbourTakesTheWholeGap()
+    {
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 21), FarTowns(secondHolder: 2, secondSworn: true), Sharing);
+        Assert.Equal(1, map.HolderAt(At(21, 10)));
+        Assert.Equal(1, map.HolderAt(At(30, 10)));
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(40, 10)));
+        TerritoryMap bare = TerritoryRule.Spread(Grid(W, 21), FarTowns(secondHolder: 2, secondSworn: true), new TerritoryFigures { fillWidth = 0 });
+        Assert.Equal(bare.AreaOf(2), map.AreaOf(2));
+    }
+
+    [Fact]
+    public void AGapBetweenTwoSwornEnemiesStaysNobodys()
+    {
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 21), FarTowns(secondHolder: 2, firstSworn: true, secondSworn: true), Sharing);
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(15, 10)));
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(25, 10)));
+    }
+
+    [Fact]
+    public void AGapWiderThanTheFillStaysNobodys()
+    {
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 21), FarTowns(), new TerritoryFigures { fillWidth = 20 });
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(20, 10)));
+    }
+
+    [Fact]
+    public void TheFringeAndTheWildBeyondStayNobodys()
+    {
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 21), FarTowns(secondHolder: 2), Sharing);
+        // Behind each town, near one piece only, and far from both, across the top of the gap.
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(0, 10)));
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(40, 10)));
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(20, 0)));
+    }
+
+    [Fact]
+    public void TheSharingNeverCrossesImpassableGround()
+    {
+        var wall = Enumerable.Range(0, 21).Select(y => At(20, y)).ToArray();
+        TerritoryMap map = TerritoryRule.Spread(Grid(W, 21, blocked: wall), FarTowns(secondHolder: 2), Sharing);
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(19, 10)));
+        Assert.Equal(TerritoryMap.Nobody, map.HolderAt(At(21, 10)));
+    }
 }

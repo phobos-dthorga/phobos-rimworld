@@ -102,6 +102,13 @@ class Unheld(unittest.TestCase):
         self.assertIn('| up to 10 | 9 | 1 / 0 | 0 | 0 / 0 | 0 | 0 / 0 |', text)
         self.assertIn('| 10 to 20 | 5 | 4 / 2 | 1 | 3 / 1 | 0 | 0 / 0 |', text)
 
+    def test_the_outer_wild_before_the_sharing_says_how_much_is_still_nobodys(self):
+        answer = self.answer()
+        answer['unheld']['outer'] = {'heldBefore': 150, 'fringeBefore': 60, 'deepBefore': 320, 'fringeKept': 60, 'deepKept': 319, 'fillWidth': 30}
+        text = war.land_text(answer)
+        self.assertIn('Before the sharing of gaps (up to 30 tiles across), held 150 (15.0%): of its fringe, 60 of 60 tiles', text)
+        self.assertIn('deep wild 319 of 320.', text)
+
     def test_an_answer_without_the_figures_says_so(self):
         self.assertIn('no unheld-land figures', war.land_text({}))
 

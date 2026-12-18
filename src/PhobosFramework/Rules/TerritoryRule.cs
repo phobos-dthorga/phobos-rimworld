@@ -37,6 +37,12 @@ public sealed class TerritoryFigures
     /// it again (at least two steps), a lens, widest halfway.
     /// </summary>
     public float joinWiden = 0.3f;
+    /// <summary>
+    /// The widest gap of nobody's land, in tiles across, that is shared out between the two pieces of land either side of it (TE18, the owner's card
+    /// te-fill-width of 18 Dec 2026, "Gaps up to 30 tiles across"): each tile goes to the nearer piece, the older town on a tie, so the two meet. Counted
+    /// in plain tiles over nobody's land, never ground cost. 0 turns it off.
+    /// </summary>
+    public int fillWidth = 30;
     /// <summary>A faction's land that grows or shrinks by this share in one working-out is world news (TE13).</summary>
     public float newsShare = 0.1f;
     /// <summary>The least a step of ground costs, so a biome with an unusually low movement difficulty does not let a town reach without end.</summary>
@@ -100,9 +106,10 @@ public sealed class TerritoryGraph
 
 /// <summary>
 /// One seed of land (TE1): the node a town stands on, the faction that holds it now and the one that owns it (the same, unless the town is held against
-/// its owner), its age (the older wins a tie, TE4: the town's world-object ID), and its reach, a cost budget in steps of flat ground (TE3).
+/// its owner), its age (the older wins a tie, TE4: the town's world-object ID), its reach, a cost budget in steps of flat ground (TE3), and whether its
+/// holder is a sworn enemy of all (pirates and the like), whose land the sharing of gaps never grows (TE18, the owner's card te-fill-sworn).
 /// </summary>
-public readonly record struct TerritorySeed(int Node, int Holder, int Owner, int Age, float Reach)
+public readonly record struct TerritorySeed(int Node, int Holder, int Owner, int Age, float Reach, bool Sworn = false)
 {
     /// <summary>Whether the town is held by a faction other than its owner (the owner's card T3).</summary>
     public bool Occupied => Holder != Owner;
@@ -208,7 +215,7 @@ public sealed class TerritoryBeneath
 /// Territory, game-free (Framework 0.695.0; docs/development/territories.md): which town's land each node of a graph is. One search from every seed at
 /// once, cheapest ground first (TE2): each node goes to the seed that reaches it at the least cost within its reach (TE3), a tie to the older seed
 /// (TE4); the sea within a few nodes of held coasts goes to that coast's holder (TE2); the gaps between one holder's own pieces of land, and pockets of
-/// nobody's land touching only one holder's, are filled (TE5). Nothing is rolled, so the same world always gives the same land.
+/// nobody's land touching only one holder's, are filled (TE5); and the gap left between any two pieces of land is shared to a line (TE18). Nothing is rolled, so the same world always gives the same land.
 /// <para>Cost: each node inside some seed's reach is pushed onto a heap a few times; nodes beyond every reach are never looked at, apart from the sea,
 /// the closing's few steps from the edges of held land, and the pockets next to held land. Every array is the caller's or made here; nothing else
 /// is touched, so it may run on a worker thread.</para>
@@ -292,6 +299,7 @@ public static class TerritoryRule
         JoinTowns(graph, seedOf, seedArray, f);
         CloseGaps(graph, seedOf, seedArray, f);
         FillGaps(graph, seedOf, seedArray, f);
+        ShareGaps(graph, seedOf, seedArray, f);
         ClaimSea(graph, seedOf, seedArray, f);
         return Measure(graph, seedOf, seedArray);
     }
@@ -619,6 +627,109 @@ public static class TerritoryRule
                 if (tooBig || mixed || heir < 0) continue;
                 foreach (int at in pocket) seedOf[at] = heir;
             }
+        }
+    }
+
+    /// <summary>
+    /// TE18, sharing the gap (the owner's go of 18 Dec 2026; cards te-fill-width, te-fill-between and te-fill-sworn): after the joins, the closing and the
+    /// pockets, every node of nobody's land lying in a gap up to <see cref="TerritoryFigures.fillWidth"/> tiles across, between two separate pieces of
+    /// land, goes to the nearer piece, so the two meet: one land group's pieces close into one land, and two groups' meet at a line halfway. A piece is
+    /// the land of one land group (a holder and an owner) joined through itself, so a town held until the peace stays a piece of its own, and the gap
+    /// between it and its holder's land is shared to a line, never closed. A gap's width is the steps to its two nearest pieces added, less one, counted
+    /// over nobody's land only, so a fill never crosses the sea, impassable ground or anyone's land. A node exactly halfway goes to the older seed. A
+    /// sworn enemy of all (<see cref="TerritorySeed.Sworn"/>) is never grown: in a gap between its land and another's the other takes the whole gap,
+    /// and a gap between two sworn enemies stays nobody's. Land near only one piece (its fringe) and land beyond the width stay nobody's, the wild of
+    /// card T1. A filled node goes to the seed whose land the search set out from, so every filled node names a town. Nothing is rolled.
+    /// <para>Cost: one search from the edges of every piece at once, each node taking at most its two nearest pieces and never further than the
+    /// width from held land: about the nodes within the width of held land, twice. Arrays made here; nothing else is touched.</para>
+    /// </summary>
+    static void ShareGaps(TerritoryGraph graph, int[] seedOf, TerritorySeed[] seeds, TerritoryFigures f)
+    {
+        int width = f.fillWidth;
+        if (width <= 0 || seeds.Length < 2) return;
+        int count = graph.Count;
+        int[] groupOf = Groups(seeds, out _);
+
+        // The pieces: held land of one group, joined through itself.
+        var piece = new int[count];
+        Array.Fill(piece, NotGrown);
+        var pieceSworn = new List<bool>();
+        var stack = new Stack<int>();
+        for (int start = 0; start < count; start++)
+        {
+            if (piece[start] != NotGrown || seedOf[start] < 0 || graph.Ground[start] != TerritoryGround.Land) continue;
+            int id = pieceSworn.Count, group = groupOf[seedOf[start]];
+            pieceSworn.Add(seeds[seedOf[start]].Sworn);
+            piece[start] = id;
+            stack.Push(start);
+            while (stack.Count > 0)
+            {
+                int at = stack.Pop();
+                for (int i = graph.Offsets[at], end = graph.Offsets[at + 1]; i < end; i++)
+                {
+                    int next = graph.Neighbours[i];
+                    if (piece[next] != NotGrown || seedOf[next] < 0 || graph.Ground[next] != TerritoryGround.Land || groupOf[seedOf[next]] != group) continue;
+                    piece[next] = id;
+                    stack.Push(next);
+                }
+            }
+        }
+        if (pieceSworn.Count < 2) return;
+
+        // From every held node beside nobody's land at once, the older seeds first so a tie in steps goes to them: each node of nobody's land keeps
+        // its nearest piece and its second nearest, with the steps to each and the seed each set out from.
+        var piece1 = new int[count];
+        var piece2 = new int[count];
+        Array.Fill(piece1, NotGrown);
+        Array.Fill(piece2, NotGrown);
+        var steps1 = new int[count];
+        var steps2 = new int[count];
+        var seed1 = new int[count];
+        var seed2 = new int[count];
+        var starts = new List<int>();
+        for (int node = 0; node < count; node++)
+            if (piece[node] >= 0 && BesideNobody(graph, seedOf, node)) starts.Add(node);
+        starts.Sort((a, b) =>
+        {
+            int byAge = seeds[seedOf[a]].Age.CompareTo(seeds[seedOf[b]].Age);
+            return byAge != 0 ? byAge : a.CompareTo(b);
+        });
+        var wave = new Queue<(int Node, int Piece, int Seed, int Steps)>();
+        foreach (int node in starts) wave.Enqueue((node, piece[node], seedOf[node], 0));
+        while (wave.TryDequeue(out (int Node, int Piece, int Seed, int Steps) at))
+        {
+            // No node further than the width from held land can lie in a gap that narrow.
+            if (at.Steps >= width) continue;
+            int steps = at.Steps + 1;
+            for (int i = graph.Offsets[at.Node], end = graph.Offsets[at.Node + 1]; i < end; i++)
+            {
+                int next = graph.Neighbours[i];
+                if (seedOf[next] >= 0 || graph.Ground[next] != TerritoryGround.Land || piece1[next] == at.Piece || piece2[next] == at.Piece) continue;
+                if (piece1[next] == NotGrown) (piece1[next], steps1[next], seed1[next]) = (at.Piece, steps, at.Seed);
+                else if (piece2[next] == NotGrown)
+                {
+                    // Too wide a gap here is too wide for every node this wave would reach from here, too.
+                    if (steps1[next] + steps - 1 > width) continue;
+                    (piece2[next], steps2[next], seed2[next]) = (at.Piece, steps, at.Seed);
+                }
+                else continue;
+                wave.Enqueue((next, at.Piece, at.Seed, steps));
+            }
+        }
+
+        // Share: the nearer piece takes the node, the older seed where both are as near; a sworn enemy's piece never takes one, and its neighbour
+        // takes the whole gap.
+        for (int node = 0; node < count; node++)
+        {
+            if (piece2[node] == NotGrown || steps1[node] + steps2[node] - 1 > width) continue;
+            bool sworn1 = pieceSworn[piece1[node]], sworn2 = pieceSworn[piece2[node]];
+            if (sworn1 && sworn2) continue;
+            int heir;
+            if (sworn1) heir = seed2[node];
+            else if (sworn2) heir = seed1[node];
+            else if (steps1[node] != steps2[node]) heir = steps1[node] < steps2[node] ? seed1[node] : seed2[node];
+            else heir = seeds[seed2[node]].Age < seeds[seed1[node]].Age ? seed2[node] : seed1[node];
+            seedOf[node] = heir;
         }
     }
 

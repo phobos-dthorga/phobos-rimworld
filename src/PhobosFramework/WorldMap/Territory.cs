@@ -180,7 +180,8 @@ public static class Territory
             }
             else continue;  // machines, insects and towns of no people hold no land
             Faction holder = TownHolders.Of(town) ?? owner;
-            seeds.Add(new TerritorySeed(town.Tile.tileId, holder.loadID, owner.loadID, town.ID, reach));
+            // TE18 (the owner's card te-fill-sworn): a holder whose Def is a permanent enemy of all, pirates and the like, is never grown by the sharing of gaps.
+            seeds.Add(new TerritorySeed(town.Tile.tileId, holder.loadID, owner.loadID, town.ID, reach, holder.def.permanentEnemy));
             places.Add(town);
         }
         if (OutpostType is { } outposts)

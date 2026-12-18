@@ -195,7 +195,9 @@ public static class Program
                 seedOfTown[i] = -1;
                 if (!town.Kinded) continue;
                 seedOfTown[i] = seeds.Count;
-                seeds.Add(new TerritorySeed(town.Tile, holders[i], town.Owner, town.Id, TerritoryRule.Reach(town.Size, town.People, town.Usual, f)));
+                // TE18: a holder sworn enemy of all (pirates and the like) is never grown by the sharing of gaps, as Territory.Seeds says in the game.
+                bool sworn = Factions.TryGetValue(holders[i], out Faction? holder) && holder.PermanentEnemy;
+                seeds.Add(new TerritorySeed(town.Tile, holders[i], town.Owner, town.Id, TerritoryRule.Reach(town.Size, town.People, town.Usual, f), sworn));
             }
             foreach (Town home in Homes) seeds.Add(new TerritorySeed(home.Tile, home.Owner, home.Owner, home.Id, f.homeReach));
             return seeds;
@@ -401,6 +403,7 @@ public static class Program
         unfilled.closeSteps = 0;
         unfilled.gapMost = 0;
         unfilled.joinSteps = 0;
+        unfilled.fillWidth = 0;
         TerritoryMap bare = world.Land(holders, unfilled, new int[towns.Count]);
         int Land(TerritoryMap map) => Enumerable.Range(0, map.SeedOf.Length).Count(n => map.SeedOf[n] >= 0 && world.Graph.Ground[n] == TerritoryGround.Land);
         answer["land"] = new JsonObject
@@ -409,7 +412,31 @@ public static class Program
             ["closeSteps"] = territory.closeSteps, ["gapMost"] = territory.gapMost, ["joinSteps"] = territory.joinSteps,
             ["pieces"] = Pieces(world.Graph, land), ["piecesUnfilled"] = Pieces(world.Graph, bare),
         };
-        answer["unheld"] = Unheld(world, land);
+        JsonObject unheld = Unheld(world, land);
+        if (territory.fillWidth > 0)
+        {
+            // TE18's own measure (territories.md, "A second look"): the outer wild, fringe and deep, as it lay before the sharing of gaps, and how much
+            // of it is still nobody's after. The fringe and deep figures above are measured from the land as it is now, whose edges stand nearer the
+            // wild once gaps are shared, so they alone cannot say whether the wild was kept.
+            var unshared = Copy(territory);
+            unshared.fillWidth = 0;
+            TerritoryMap before = world.Land(holders, unshared, new int[towns.Count]);
+            var outerOf = new byte[world.Graph.Count];
+            JsonObject was = Unheld(world, before, outerOf);
+            int fringeKept = 0, deepKept = 0;
+            for (int n = 0; n < outerOf.Length; n++)
+            {
+                if (outerOf[n] == 0 || land.SeedOf[n] >= 0) continue;
+                if (outerOf[n] == OuterFringe) fringeKept++;
+                else deepKept++;
+            }
+            unheld["outer"] = new JsonObject
+            {
+                ["heldBefore"] = was["held"]!.GetValue<int>(), ["fringeBefore"] = was["fringe"]!.GetValue<int>(), ["deepBefore"] = was["deep"]!.GetValue<int>(),
+                ["fringeKept"] = fringeKept, ["deepKept"] = deepKept, ["fillWidth"] = territory.fillWidth,
+            };
+        }
+        answer["unheld"] = unheld;
         answer["neighbours"] = Neighbours(world, land, seedOfTown);
         answer["borderWeight"] = wars.borderWeight;
         answer["borderFull"] = wars.borderFull;
@@ -554,15 +581,18 @@ public static class Program
     /// <summary>How near held land a tile counts as its fringe, in steps, when no second piece is near.</summary>
     const int FringeSteps = 10;
 
+    /// <summary>What <see cref="Unheld"/> writes into its outer array for a tile of the fringe, and of the deep wild; 0 for every other tile.</summary>
+    const byte OuterFringe = 1, OuterDeep = 2;
+
     /// <summary>
     /// Where the land nobody holds lies (card wi4-land, 18 Dec 2026): from every piece of held land at once, a search in steps over unheld land
     /// only (never across water, impassable ground or anyone's land), keeping for each unheld tile its two nearest separate pieces. A tile with two
     /// pieces near enough lies in a gap between them, as wide as its two distances less one: within one faction's land (both pieces held by it,
     /// towns it holds until the peace included) or between two factions'. A tile near only one piece is its fringe; one far from all is deep wild;
     /// one no held land reaches stands on ground with no town (an island, a cut-off valley). Steps, not ground cost: a report of shape, not the
-    /// rule's own measure.
+    /// rule's own measure. With <paramref name="outerOf"/>, each tile of the fringe and of the deep wild is marked in it.
     /// </summary>
-    static JsonObject Unheld(World world, TerritoryMap land)
+    static JsonObject Unheld(World world, TerritoryMap land, byte[]? outerOf = null)
     {
         TerritoryGraph graph = world.Graph;
         int count = graph.Count;
@@ -634,6 +664,7 @@ public static class Program
             }
             if (dist1[n] <= FringeSteps) fringe++;
             else deep++;
+            if (outerOf != null) outerOf[n] = dist1[n] <= FringeSteps ? OuterFringe : OuterDeep;
         }
         return new JsonObject
         {

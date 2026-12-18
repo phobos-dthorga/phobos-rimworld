@@ -368,10 +368,14 @@ without Signals and Society too.
   shorten a town's reach, as they slow a caravan (winter does not, so land does not shift with the seasons). Impassable ground is never held.
 - **Where two towns' land meets**, the one that reaches more easily holds the tile; a tie goes to the older town. Land beyond every town's reach
   is **nobody's**, wild land between nations. The **sea within 2 tiles of a coastal town's land** is its holder's too.
-- **Gaps between a faction's own land are filled.** Wild land lying between pieces of one faction's land, up to about 6 tiles across, is
-  theirs, and so is any stretch of up to 30 tiles that touches only their land. Wild land between two different factions is never filled: it
-  stays nobody's, as the border. Impassable ground and open sea are never filled either, and a town held until the peace is not joined to
-  its holder's own land.
+- **The land between towns fills in.** A gap of wild land up to **30 tiles across** between two pieces of land is shared out: each tile goes to
+  the nearer side, so a faction's towns become one land, and **two neighbouring factions meet at a line halfway**, the border drawn between
+  them. A tile exactly halfway goes to the older town. A town held until the peace stays a piece of its own, sharing the gap with its holder's
+  land rather than joining it.
+- **Pirates never grow this way.** A faction sworn to be everyone's enemy keeps only the land its towns reach, and its neighbour takes the whole
+  gap up to it. Between two such factions the gap stays wild.
+- **Wild land stays wild.** Land beyond the 30 tiles, and land near one faction's edge with nobody across from it, is nobody's. Impassable
+  ground and the open sea are never filled, and a gap is never filled across them.
 - **Land follows its town.** A town taken changes the land round it within a game hour. **A town held until the peace** keeps its owner's
   border line, with its land shaded in the holder's colour, paler and faintly cross-hatched, so you see who has it now and whose it was.
 - **Select a tile** and its text says whose land it is: "Land of (faction), from (town)", "Waters of ...", or "Nobody's land".
