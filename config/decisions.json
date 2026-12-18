@@ -443,6 +443,210 @@
       "why": "Goods not yet built in are still lying there; what is built in comes back as any building's does.",
       "from": "docs/development/strategic-submarine-yard.md",
       "asked": "2026-12-18"
+    },
+    {
+      "id": "ls-switch",
+      "question": "Strategic submarine, her loss: one setting for every way she can be lost, or a second one for losses below?",
+      "context": "Being hit has the setting \"Hulls can flood and be lost below their depth\" (SF21), on by your answer. Part K adds losses below: lying on the bottom, breaking up, air running out.",
+      "options": [
+        {
+          "id": "one",
+          "label": "One setting: SF21's",
+          "detail": "Off, a hull that would be lost is left disabled on the bottom with her crew safe"
+        },
+        {
+          "id": "two",
+          "label": "A second setting for losses below",
+          "detail": "Flooding could be on while a loss below is off"
+        }
+      ],
+      "lean": "one",
+      "why": "Flooding with no loss after it means nothing; two switches for one fear only confuse.",
+      "from": "docs/development/strategic-submarine-loss.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "ls-collapse",
+      "question": "Strategic submarine, her loss: how deep before her hull breaks up?",
+      "context": "Her test depth is 400 m (the Typhoon's). The game's sea is never deeper than 500 m. Collapse depth is multiplied by her pressure hull's health.",
+      "options": [
+        {
+          "id": "x1.5",
+          "label": "1.5 times test depth (600 m healthy)",
+          "detail": "A healthy hull always settles whole on the bottom; only a damaged one breaks up"
+        },
+        {
+          "id": "x1",
+          "label": "Test depth itself (400 m healthy)",
+          "detail": "Over the deepest tenth of the sea even a healthy hull breaks up if lost"
+        }
+      ],
+      "lean": "x1.5",
+      "why": "About one and a half times is commonly said of naval practice (no source opened); it keeps survivors possible and makes hull health the deciding figure.",
+      "from": "docs/development/strategic-submarine-loss.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "ls-chambers",
+      "question": "Strategic submarine, escape: how many does each of her two rescue chambers seat?",
+      "context": "The Typhoon's two chambers beside the sail were meant to take her whole crew between them.",
+      "options": [
+        {
+          "id": "half",
+          "label": "Half her berths each",
+          "detail": "Either one alone saves half the crew"
+        },
+        {
+          "id": "whole",
+          "label": "Her whole crew each",
+          "detail": "One chamber reached is everyone saved; generous"
+        },
+        {
+          "id": "fixed",
+          "label": "A fixed number (say 20) each",
+          "detail": "Bigger crews lose places"
+        }
+      ],
+      "lean": "half",
+      "why": "As the real boat had: both together take everyone, and a flooded side really costs.",
+      "from": "docs/development/strategic-submarine-loss.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "ls-rescuer",
+      "question": "Strategic submarine, rescue: who rescues a crew from the bottom?",
+      "context": "The hub named the Seabed Crawler, which you put out of view on 20 Nov 2026. Real rescues used bells from a ship (USS Squalus, 1939) and later rescue submersibles (Mystic, 24 a trip, to about 1,500 m).",
+      "options": [
+        {
+          "id": "bell-then-sub",
+          "label": "A bell from the large workboat first, a rescue submersible of ours later",
+          "detail": "The bell to 200 m; the submersible reaches any game depth"
+        },
+        {
+          "id": "bell",
+          "label": "Only the bell",
+          "detail": "Deep floors stay out of reach"
+        },
+        {
+          "id": "crawler",
+          "label": "Bring the Crawler back into view as the rescuer",
+          "detail": "Reuses a boat that exists"
+        }
+      ],
+      "lean": "bell-then-sub",
+      "why": "It keeps the Crawler out of view as you asked, and the workboat's crane already exists.",
+      "from": "docs/development/strategic-submarine-loss.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "ls-who-knows",
+      "question": "Strategic submarine, rescue: how does the colony learn where she lies?",
+      "context": "With no dice, the colony knows only what something tells it.",
+      "options": [
+        {
+          "id": "three",
+          "label": "Her buoy, her loud moments and her last report",
+          "detail": "An emergency buoy fitting calls on distress frequencies; breaking up is heard as a bearing; her last signal says where she was"
+        },
+        {
+          "id": "exact",
+          "label": "The colony always knows where she went down",
+          "detail": "Simpler, but knows what it could not"
+        }
+      ],
+      "lean": "three",
+      "why": "Honest data: the buoy becomes worth carrying, and other factions who hear it know too.",
+      "from": "docs/development/strategic-submarine-loss.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "ls-lift",
+      "question": "Strategic submarine, raising her: what lifts a wreck?",
+      "context": "The Kursk was lifted by 26 strand jacks on the barge Giant 4 and carried under it to a dry dock.",
+      "options": [
+        {
+          "id": "barge",
+          "label": "A new heavy lift barge, towed by the large workboat",
+          "detail": "Its own build, picture and research"
+        },
+        {
+          "id": "fitting",
+          "label": "A fitting on the large workboat",
+          "detail": "Smaller; lifts less"
+        }
+      ],
+      "lean": "barge",
+      "why": "Her weight is far beyond a workboat's crane; a barge is what really did it, and gives the harbour a great piece of work.",
+      "from": "docs/development/strategic-submarine-loss.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "ls-flooded-goods",
+      "question": "Strategic submarine, raising her: what happens to goods in a flooded compartment?",
+      "context": "Dry compartments settle up as a closed room does. Flooded ones lay in seawater since the loss.",
+      "options": [
+        {
+          "id": "by-kind",
+          "label": "Spoiled by kind",
+          "detail": "Food, medicine and cloth lost; metal and weapons kept"
+        },
+        {
+          "id": "all",
+          "label": "All lost",
+          "detail": "Simpler; a flooded compartment is gone"
+        }
+      ],
+      "lean": "by-kind",
+      "why": "Steel and missiles really came up from the Kursk; it makes a lift worth doing.",
+      "from": "docs/development/strategic-submarine-loss.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "ls-rivals",
+      "question": "Strategic submarine, her wreck: rivals lifting her in secret (as the CIA lifted K-129): build now, or wait for other factions' boats (Part J)?",
+      "context": "Factions that heard her go know roughly where she lies.",
+      "options": [
+        {
+          "id": "line-now",
+          "label": "A line on the wreck now, the act with Part J",
+          "detail": "\"The X know she lies near here\""
+        },
+        {
+          "id": "wait",
+          "label": "Nothing until Part J",
+          "detail": ""
+        }
+      ],
+      "lean": "line-now",
+      "why": "It costs a line and tells the player a race exists, without a half-built rival.",
+      "from": "docs/development/strategic-submarine-loss.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "ls-their-survivors",
+      "question": "Strategic submarine, other factions: survivors of their boat that we fetch from the sea?",
+      "context": "Their crew come up by chambers or suits into the water.",
+      "options": [
+        {
+          "id": "choose",
+          "label": "The player chooses: guests sent home for goodwill, or prisoners",
+          "detail": ""
+        },
+        {
+          "id": "guests",
+          "label": "Always guests, sent home",
+          "detail": ""
+        },
+        {
+          "id": "prisoners",
+          "label": "Always prisoners",
+          "detail": ""
+        }
+      ],
+      "lean": "choose",
+      "why": "A real choice with a price either way; goodwill for sending them home follows from what was done.",
+      "from": "docs/development/strategic-submarine-loss.md",
+      "asked": "2026-12-18"
     }
   ]
 }
