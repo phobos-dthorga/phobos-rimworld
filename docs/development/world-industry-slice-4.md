@@ -3,20 +3,21 @@
 **Status (18 Dec 2026):** a plan only; nothing of it is built (the owner, 18 Dec 2026: "Plan only, no building"). It plans slice 4 of
 [world industry](world-industry.md#slices-proposed-a), **"Places"**: mines, farms, mills and salvage yards as places on the world map, and
 smoke (IN24, IN28 to IN32, IN42 to IN45). **It waits on slice 3** (the initiative kit and D'thorga Industry, [its plan](world-industry-slice-3.md))
-for everything, and **on slice 2** ([its plan](world-industry-slice-2.md)) for a place's goods to reach other towns. Six questions are cards
-(`wi4-` in `config/decisions.json`), each with the agent's lean.
+for everything, and **on slice 2** ([its plan](world-industry-slice-2.md)) for a place's goods to reach other towns. **The owner answered
+its six cards the same day** ([the owner's answers](#the-owners-answers-18-dec-2026)): five as the agent leaned, and one not: **at the cap,
+the weakest place closes for the better one**. With the first answer the owner asked for territory to fill in between towns.
 
 **The answer first.** Slice 4 is **nine pieces**, built in this order, after slice 3:
 
 1. **The rule** (game-free, with tests): where a place may stand, what it gives, how it runs down, where its smoke goes.
 2. **Place kinds as Defs**: mine, farm, mill, salvage yard, and the abandoned place.
 3. **The place on the world map**: a world object with no map, no tick work, a cap of 40 (a setting, 0 to 100).
-4. **Towns found places**: a choice in slice 3's kit, **only on the town's own land** (card `wi4-land`).
-5. **What a place gives**: it moves part of its town's output into its family, never adds silver from nothing (card `wi4-output`).
+4. **Towns found places**: a choice in slice 3's kit, **only on the town's own land** [O, card `wi4-land`].
+5. **What a place gives**: it moves part of its town's output into its family, never adds silver from nothing [O, card `wi4-output`].
 6. **Running down and abandoning** (IN29, IN30, IN32): warned a year ahead; an abandoned place is worth salvaging for a year.
 7. **What you know** (IN28): "metal country" at a glance; which ore and how much needs a survey.
 8. **Smoke** (IN42, IN43, IN45): light, downwind, through the game's own world pollution, and a clean-up as a town's choice.
-9. **Wasters' salvage** (IN44) and **what a caravan may do at a place** (card `wi4-visit`).
+9. **Wasters' salvage** (IN44) and **what a caravan may do at a place**: see and trade [O, card `wi4-visit`].
 
 Labels: **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in the game's code
 or ours on 18 Dec 2026; **[sum]** worked out by hand; **[I]** the agent's inference.
@@ -43,7 +44,7 @@ or ours on 18 Dec 2026; **[sum]** worked out by hand; **[I]** the agent's infere
 - **It never sends a threat** (`src/AGENTS.md`, the storyteller rule; IN6). A place is never a raid's reason or target in this slice; wars
   aiming at places are IN50, slice 6.
 - **Nothing from nothing** (IN11, IN38). A place is where a town's own people work; it changes **what** the town makes, by the ground
-  it stands on, not **how much** silver the world holds (card `wi4-output`).
+  it stands on, not **how much** silver the world holds [O, card `wi4-output`].
 
 ## What slice 4 builds on [C]
 
@@ -134,8 +135,15 @@ Game-free, with tests in `tests/PhobosFramework.Rules.Tests/IndustryPlaceRuleTes
   same lines and the deposit's years left once surveyed. The inspect pane only reads (UI presents, services decide).
 - **The cap** [O: about 40, a setting]: **Places on the world map**, 0 to 100, with buttons for 20, 40 and 80, default 40, in D'thorga
   Industry's settings. Every faction's places count against it, abandoned ones too (IN32: "within IN24's cap"). The cap is checked when
-  a town would found one; places over a lowered cap stay until they close by themselves (the record's rule). **When it is full** a town's
-  choice waits with its reason kept ("would open a mine; the world has its forty places") (card `wi4-cap-full`).
+  a town would found one; places over a lowered cap stay until they close by themselves (the record's rule). **When it is full, the
+  weakest place closes for the better one** [O, card `wi4-cap-full`, against the agent's lean of waiting]:
+  - **Weakest** [A]: the lowest score by piece 1's own sum for a standing place (its yield on its tile, its depth left, and how short its
+    town is of its family). **An abandoned place is weakest of all**, so it goes first and its salvage with it.
+  - **Better by a clear margin** [A: a quarter more], so two places of nearly the same worth never swap back and forth.
+  - **At most two closings of this kind a quadrum** [A], on the quadrum's pass, so the world's places change slowly.
+  - **Told, with the reason**: "Evene closed its copper mine: Bonna's richer iron mine took its place in the world's forty." The closed
+    place's town keeps the reason (IN5), and a town of yours or one you have heard from is told once in the radio log.
+  - **Places over a lowered cap are not closed by this**: only a new place's founding closes one, one for one.
 - **Saves and removal**: the place is a world object of Industry's own Def, so **removing D'thorga Industry with places standing leaves
   the game an object it cannot load**. Industry's uninstall step, through the Framework's uninstall sweep, removes every place first and
   says how many; the README says to run it first. An older save of ours holds no places and loads unchanged.
@@ -149,20 +157,20 @@ One `PhobosInitiativeDef` per kind, `OpenPlace` [A], with an `InitiativeWorker` 
 - **The cause**: the town short of the kind's family against its usual (IN13) for two quadrums, or a partner short of it (slice 2), and
   its land holding ground for it (piece 1's siting). **Why not** is kept too: "would open a mine; 340 silver short", "no metal country on
   its land".
-- **Where**: **only on land the town itself holds** (`Territory.TownAt(tile)` is the town) [A, card `wi4-land`], not occupied
+- **Where**: **only on land the town itself holds** (`Territory.TownAt(tile)` is the town) [O, card `wi4-land`], not occupied
   (`Territory.Occupied` false), not a tile with a settlement, site or place on it. Ground sheets are asked a few an hour, by the budget
   the sheet already keeps (one an hour with Realistic Ore Generation); a choice whose sheets are not ready waits a quadrum and says so.
 - **Paid** from the town's purse (slice 3's `TownPurses`), one piece of work at a time (IN4). **Its stages are slice 3's**, by dates;
   **its end spawns the place** (slice 3's suggestion: "the kit never needs to know about world objects"). Given up when its cause goes,
   a war reaches it or its land is lost, with the reason told (IN1).
 - **When land moves** (`Territory.Changed`, or the version moving at the quadrum's pass): a place whose tile is no longer held by its
-  faction **passes to the town that now holds the land**, as a town's capture does [A, card `wi4-land-lost`]; a tile held only until the
+  faction **passes to the town that now holds the land**, as a town's capture does [O, card `wi4-land-lost`]; a tile held only until the
   peace shuts the place (it gives nothing) until the land returns or the peace settles it. Told once in the radio log, as broken deals are.
 - **Fallen town**: its places are abandoned at once (piece 6).
 
 ### 5. What a place gives (Framework sums; Signals and Society's pass)
 
-- **Its town's output is not raised; part of it is moved** into the place's family [A, card `wi4-output`]. A mine of share 0.6 on a town
+- **Its town's output is not raised; part of it is moved** into the place's family [O, card `wi4-output`]. A mine of share 0.6 on a town
   of 8,000 silver moves up to the kind's figure (about 8 in 100 [A]) of that output into metals, at its stage's share and its depth. The
   town's total is the same, so the world holds no new silver (IN11, IN38). **The gain is the ground**: a town short of metal makes some of
   its own, and its lack (IN12) falls.
@@ -223,8 +231,8 @@ One `PhobosInitiativeDef` per kind, `OpenPlace` [A], with an `InitiativeWorker` 
 
 - **Wasters' yards** [IN44]: a town of a waster faction (the game's pirate-kind factions that `TownKinds` gives people, read by their
   Def's categories, never by name) leans to salvage yards: its score for one is doubled [A]. **They take what lies on their own land**
-  (junkyards, stockpiles, abandoned places) [A, card `wi4-wasters`]; taking other towns' waste across hostility waits for slice 6's dealings.
-- **A caravan at a place** [A, card `wi4-visit`]: **sees** it (survey, inspect), and **trades** with it as with a small settlement of its
+  (junkyards, stockpiles, abandoned places) [O, card `wi4-wasters`]; taking other towns' waste across hostility waits for slice 6's dealings.
+- **A caravan at a place** [O, card `wi4-visit`: "See and trade"]: **sees** it (survey, inspect), and **trades** with it as with a small settlement of its
   town's faction: the place's family only, at its town's price, from a stock by the place's output, through the game's own trade window
   and our trade-stock rows (`config/trade-stock.json`, one row a kind). Goodwill and hostility are the town's. An abandoned place may be
   stripped for a share of its salvage, once. **Attacking a place, or walking it on a map, is slice 7.**
@@ -284,6 +292,7 @@ the same rules (`IndustryPlaceRule`), before anything ships:
 | Check | What must hold | How |
 | --- | --- | --- |
 | **Places founded** | By kind and faction, over the save's past; the cap reached or not, and when | `economy-replay.py totals`, a new places table |
+| **Places closed for better ones** | How many a quadrum once the cap is reached, and that none swaps back within a few years | The same table, with `--sweep` on the margin |
 | **No silver from nothing** | The world's total output with places equals it without, every quadrum | A replay check that fails the run |
 | **Hard times unchanged** | The share of towns in hard times stays where slice 1's replay has it (48 of 469 on the newest save) within a few towns | `--sweep` on the place share figure |
 | **Running down** | Over 15 years of past or a run forward, mines close and abandon as their deposits say, warned four quadrums ahead | A run forward, `--set` the years |
@@ -300,7 +309,7 @@ Proposed for `docs/development/in-game-test-pass.md`, numbered when built, each 
 | Row | What it checks | Seen note [A] |
 | --- | --- | --- |
 | A | **A town opens a place on its own land**, and its reason is told: after a quadrum's turn, a mine, farm, mill or yard on the world map inside its faction's shading, with its inspect text and reason | `industry.place-founded` |
-| B | **The cap holds**: with the setting at 20, no more than 20 places stand; a waiting town says why on its card | `industry.place-cap-waits` |
+| B | **The cap holds, and the weakest place makes way**: with the setting at 20, no more than 20 places stand; a new one closes the weakest, and the radio log or its town's card says which and why | `industry.place-made-way` |
 | C | **What a place gives** shows on the Ledger's Industry page: its town makes more of the family and lacks less; its total output is unchanged | `industry.place-sums` |
 | D | **A place changes hands with its land**: a town taken in a war, its place's owner the new holder at the next working-out | `industry.place-land-moved` |
 | E | **A mine runs down**: the warning four quadrums ahead, then an abandoned mine that is gone a year later (dev action to age it) | `industry.place-run-down` |
@@ -316,19 +325,27 @@ The owner's verdicts go in through `python scripts/test-pass.py apply`.
 - **Industry: age this place a year**, for rows E and G.
 - **Industry: list places**: every place, its kind, town, stage, depth and smoke, in the log.
 
-## The cards
+## The owner's answers (18 Dec 2026)
 
-Six questions, in `config/decisions.json` with the agent's lean. The rest are the agent's defaults above, labelled [A], for the owner to
-revise.
+The six cards, answered by card the same day [O]. The options not taken are kept, so a choice can be looked at again.
 
-| Card | Question | Lean |
-| --- | --- | --- |
-| `wi4-land` | Which land may a town put a place on? | **Only land the town itself holds** |
-| `wi4-land-lost` | When the land under a place changes hands? | **The place passes to the land's new holder** |
-| `wi4-output` | How does a place add to its town's goods? | **It moves part of the town's output into its family** |
-| `wi4-cap-full` | When the world's places are at the cap? | **A town's choice waits, with its reason kept** |
-| `wi4-visit` | What may your caravan do at a place in this slice? | **See and trade** |
-| `wi4-wasters` | What may a waster camp's salvage yard take? | **What lies on its own land** |
+| Card | Question | Answer | Not taken |
+| --- | --- | --- | --- |
+| `wi4-land` | Which land may a town put a place on? | **Only the town's own land**, and "We need to fix the longstanding issue of borders/territory not filling out in-between the towns/cities/factions/etc, with some exceptions, of course." | Any of its faction's land; its faction's land within 10 tiles |
+| `wi4-land-lost` | When the land under a place changes hands? | **It passes to the land's new holder** | Shut until the land returns; abandoned at once |
+| `wi4-output` | How does a place add to its town's goods? | **It moves part of the town's output into its family** | Adds on top within the 25 in 100; both |
+| `wi4-cap-full` | When the world's places are at the cap? | **The weakest place closes for the better one** (the agent leaned to waiting): [piece 3](#3-the-place-on-the-world-map-dthorga-industry-with-one-framework-contract) | It waits, with its reason kept; each faction its share |
+| `wi4-visit` | What may your caravan do at a place in this slice? | **See and trade** | See only; see, trade and enter on a map now |
+| `wi4-wasters` | What may a waster camp's salvage yard take? | **What lies on its own land** | Other towns' waste too, despite hostility |
+
+**Territory filling in between towns** (the owner's words with `wi4-land`). This is territory's work, not slice 4's, and it comes
+before slice 4's founding (piece 4): a town may found a place only on its own land, so the land that stays nobody's is the ground no
+town can use. Since Framework 0.699.0 and 0.717.0, territory fills gaps up to about 6 tiles across, joins near towns of one faction
+within 20 steps, and gives a faction pockets of 30 tiles or fewer ([TE5](territories.md#the-rows)). **The owner sees land still not
+filling out between towns, factions and cities.** What "with some exceptions" means (impassable ground, the sea, the wild land between two
+factions' borders, pirates' short reach) is the owner's to say, and **is held for the morning** (the owner's word of 18 Dec 2026, through
+another session: "Hold any new questions for the morning"). The work goes in [the territories record](territories.md), with
+`war-replay.py` and a copy of the owner's save to count what is left unheld before and after.
 
 ## What another game would need
 
@@ -341,7 +358,7 @@ farms and scrapyards around a survivor camp would fit it [A]; only the world obj
 | Piece | Waits on |
 | --- | --- |
 | 1, the rule | Nothing: can be built and tested first, after slice 3's go |
-| 2, 3, 4 | **Slice 3**: D'thorga Industry, the kit, purses, stages |
+| 2, 3, 4 | **Slice 3**: D'thorga Industry, the kit, purses, stages. Piece 4 also waits on **territory filling in between towns** (the owner's note with `wi4-land`) |
 | 5, its town's sums | Slice 3's pass; slice 1 (built) |
 | 5b, other towns | **Slice 2**'s pieces 4 and 5: `GoodsManifestRule` and `TripDemandRule` (the owner answered its six cards on 18 Dec 2026) |
 | 6 to 9 | Pieces 3 to 5 |
