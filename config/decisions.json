@@ -1,4 +1,31 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "wi2-world-line",
+      "question": "Now that towns feel their trade deals, where should the world's hard-times line sit?",
+      "context": "18 Dec 2026, world industry slice 2 piece 6 (Signals and Society 0.520.0). With deals felt, the economy replay over PG4 put the world in hard times for 60 of 82 quadrums at the old line (7 in 100 of the world's output), against 31 before: the world's verdict sat on a knife edge, held by its half-line rule. The agent raised the line to 7.7, which brings it back to 31. Towns' own hard times rise a little either way (4.9 to 5.5 in 100 town-quadrums), and the longest a town stays in them grows from 5 quadrums to 15.",
+      "options": [
+        {
+          "id": "keep",
+          "label": "Keep 7.7, as built",
+          "detail": "The world spends about as long in hard times as before deals were felt"
+        },
+        {
+          "id": "back",
+          "label": "Back to 7",
+          "detail": "The world in hard times for 60 of 82 quadrums: deals make the world's troubles longer"
+        },
+        {
+          "id": "rework",
+          "label": "Rework the world's verdict",
+          "detail": "Look again at how the half-line rule holds the world in hard times, so a small change in towns cannot double it"
+        }
+      ],
+      "lean": "keep",
+      "why": "It keeps the world where the owner already saw it play, while towns still feel their deals; the knife edge is worth a look later, with a replay of its own.",
+      "from": "docs/development/world-industry-slice-2.md",
+      "asked": "2026-12-18"
+    }
+  ]
 }
