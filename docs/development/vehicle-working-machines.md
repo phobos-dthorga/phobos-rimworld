@@ -257,6 +257,24 @@ Cards on D'thorga Companion's Decisions page, each with the agent's lean [A]:
 | `wm-track-renewal` | What renews worn track pins? | The running gear's tyre set, with the pads, as built · A track set of its own (steel and components), a new part · Steel and components, raw, with no part | As built: one service for the running gear, no new item; a track set can follow when the Fossor's own parts are drawn |
 | `wm-track-captured` | How should a captured tracked vehicle's tracks start? | As new, as built · Part worn, as a used machine (the record's "Captured" line) · By how far it drove for its owners | As new for now: other factions' vehicles keep no wear, so a "used" figure would be invented; the captured-figures rule can set it for every reading at once |
 
+### Captured tracks: what records their use
+
+The owner chose that a captured tracked vehicle's tracks start from how far it drove for its owners (card `wm-track-captured`, 18 Dec 2026). What
+the game and our mods record of that, looked for on 18 Dec 2026 [A]:
+
+- **Our trips** (`VehicleTrips`, the logbook) follow the player's own vehicles only.
+- **Our wear** runs no flows on another faction's vehicle (raiders none, by the owner's brief), so its readings stay as made. On the owner's save PG5,
+  another faction's Mongoose (Faction_39) carries our systems block with no distance in it.
+- **The game's own records** kept on a vehicle count no driving.
+- **Vehicle Framework's age** is the one figure that grows with how long its faction had it: every vehicle it makes is given an age when made, about a
+  week to about two years of the game's 60-day years, most near one year, shown on its Health tab.
+
+So the smallest honest reading is its age, and how much of that time it drove is a figure of ours. Worked through the as-built rules for a war vehicle
+on soil: at a tenth driven, a typical tank arrives about a tenth worn and a third slack, the oldest a quarter worn and too slack; at a quarter, a
+typical one a quarter worn and too slack. The slack would be held just below too slack, so no captured tank loses track health the moment it is driven
+off; taking it up is free. **Card `wm-track-captured-age`** asks the share (a tenth, the lean; a quarter; or only what we saw it drive) before a figure
+is written. Until it is answered, captured tracks start as new, as built.
+
 ## The owner's answers (18 Dec 2026)
 
 Asked by question cards on D'thorga Companion's Decisions page the day step 1 was built. Every option offered is kept here. [O]
@@ -269,6 +287,7 @@ Asked by question cards on D'thorga Companion's Decisions page the day step 1 wa
 | `wm-hydraulic-figures` | Keep them as built; halve the heat, dirt and hose ageing; double them | As built | **Keep them as built, as a setting for the player with as built the default** | Framework 0.785.0: **How hard hydraulics run**, gentler, as built or harsher, a factor on the three flows (`Input_HydraulicPace` in `Machines/MachineDrive.cs`, `HydraulicsRule.Pace`); dirt and hoses still follow "How fast they wear" too |
 | `wm-track-figures` | As built (about 500 hours to worn, 100 to slack on a road); half as fast; twice as fast; as built, as a setting for the player | As built | **As built, as a setting for the player** | Framework 0.790.0: **How fast tracks wear**, gentler, as built or harsher, a factor on the pins' wear and the tracks' stretch (`Input_TrackPace`, `TrackFiguresRule.Pace`), the same half and twice as **How hard hydraulics run** (`FigureSteps`); "How fast they wear" still multiplies with it. The setup wizard asks it with Vehicle Framework (`PhobosSetupQ_TrackFigures`: gentle picks Gentler, harsh Harsher) |
 | `wm-track-renewal` | The tyre set, with the pads, as built; a track set of its own (steel and components), a new part; steel and components, raw, with no part | The tyre set | **A track set of its own** | Framework 0.790.0: the **track set** (`PhobosVehicles_TrackSet`, parts bench, sold by the vehicle-parts traders), renewed by **new track pins**, the one service of a new **track pins** system that holds the pins' wear; the slack's service stays free, and the tyres' service renews the tread alone ([tracks as built](#tracks-as-built-18-dec-2026)). Its picture borrows the tyre set's until the owner picks one (`assets/phobos-framework/requests/track-set-paid.json`) |
+| `wm-track-captured` | As new, as built; part worn, as a used machine; by how far it drove for its owners | As new for now | **By how far it drove for its owners** | Not yet: nothing records how far another faction's vehicle drove (below, [Captured tracks](#captured-tracks-what-records-their-use)), so the smallest honest reading went to the owner as card `wm-track-captured-age` before any figure is written; captured tracks start as new until it is answered |
 | `wm-ground-wear` | Read the ground with the Fossor; read it now for the Kelly's bit; hours only | With the Fossor | **Read the ground with the Fossor** | **Built**, Framework 0.787.0: the Fossor's digging reads each cell, and the Kelly's bit and the hydraulics' dirt take that reading ([F1 as built](vehicle-excavator.md#f1-as-built-18-dec-2026)) |
 
 ## Who chose what
