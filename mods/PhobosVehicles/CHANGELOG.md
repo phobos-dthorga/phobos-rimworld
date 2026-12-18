@@ -4,6 +4,16 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.168.0] - 2026-12-19 - Draft
+
+Needs D'thorga Framework 0.792.0. The owner's word of 19 Dec 2026: "Give the undercarriage paint, keep the house yellow". No setting
+is new or changed.
+
+### Changed
+
+- **The Fossor's undercarriage takes paint**: the paint button now colours the two covers on its track frame, re-exported from the
+  same pick with its paint masks. The house, arm and bucket stay yellow whatever colour is picked.
+
 ## [0.167.0] - 2026-12-18 - Draft
 
 Needs D'thorga Framework 0.792.0. Slice F1 of the Fossor excavator (docs/development/vehicle-excavator.md, "F1 as built"), on the owner's

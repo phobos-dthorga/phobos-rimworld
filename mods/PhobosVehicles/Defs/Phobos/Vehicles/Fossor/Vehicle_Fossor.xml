@@ -4,8 +4,9 @@
     The Fossor excavator (D'thorga Vehicles 0.167.0; docs/development/vehicle-excavator.md, slice F1): a 21-tonne digger on tracks whose house turns
     all the way round, with an arm and a heavy bucket. Its first job is digging by order (job 2): graves, dock basins and any marked dug order.
     Its pictures are the owner's picks of 18 Dec 2026, drawn as separate pieces: the tracks are the body, and the house, the arm in three poses
-    and the bucket are laid on and turned by D'thorga Framework's tool arm. Drawn in its own colours, with no paint (agent choice: the turning
-    pieces cannot take the body's paint mask, so one colour everywhere keeps them matching). Every figure is authored [A], the Caterpillar 320
+    and the bucket are laid on and turned by D'thorga Framework's tool arm. The undercarriage takes paint on its two yellow track-frame covers
+    (owner, 19 Dec 2026: "Give the undercarriage paint, keep the house yellow", Vehicles 0.168.0); the house, arm and bucket keep the
+    Cutout shader, which Vehicle Framework never paints, so they stay yellow whatever colour is picked. Every figure is authored [A], the Caterpillar 320
     standing for its class. Part keys are saved by position: append only, never reorder. Cells run x -1 to 1, z -1 to 2.
   -->
   <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
@@ -15,8 +16,11 @@
     <graphicData>
       <texPath>Phobos/Vehicles/Fossor/Fossor</texPath>
       <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-      <shaderType>Cutout</shaderType>
+      <shaderType>CutoutComplexPattern</shaderType>
       <drawSize>(3, 4)</drawSize>
+      <!-- The colour that reproduces the master (Fossor.transform.json); the mask is main paint only, so colorTwo repeats it. -->
+      <color>(255, 227, 47)</color>
+      <colorTwo>(255, 227, 47)</colorTwo>
     </graphicData>
     <fillPercent>1</fillPercent>
     <buildDef>Phobos_Fossor_Blueprint</buildDef>

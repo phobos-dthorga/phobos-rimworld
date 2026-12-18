@@ -14,7 +14,8 @@ It digs graves, dry dock basins and other marked ground many times faster than a
 - **Its hydraulics must be fit to work.** Hot oil, a clogged filter or low oil slow the arm, and past their limit it stops with a message
   until a builder sees to it. Digging dirties the oil faster in dusty ground.
 - **It is slow on the road** (a real machine of this class does about 5.7 km/h) and carries no weapon.
-- **Its paint can't be changed.** It ships in its own yellow, because the turning house and arm can't take a paint mask.
+- **Only the undercarriage takes paint.** The paint button colours the two covers on the track frame. The house, arm and bucket always
+  stay yellow, whatever colour you pick.
 
 ## Building it
 
