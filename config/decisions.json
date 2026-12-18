@@ -98,6 +98,34 @@
       "why": "A used figure would be invented for one reading alone; the captured-figures rule the record plans can set it for every reading at once",
       "from": "docs/development/vehicle-working-machines.md",
       "asked": "2026-12-18"
+    },
+    {
+      "id": "fossor-defs-before-art",
+      "question": "When should the Fossor excavator's own Defs (vehicle, bucket, research, bill, upgrade tree) be written?",
+      "context": "Framework 0.787.0 built the Fossor's digging, its tool arm and the ground reading, with no vehicle yet. A vehicle cannot load without its pictures (missing textures give load errors and hold the nightly start-up check), and earlier work went art first. The paid request, docs and two tries for six pieces, is queued: assets/phobos-vehicles/requests/fossor-paid.json.",
+      "options": [
+        {"id": "after-picks", "label": "After the picks, in one change", "detail": "The session that applies your picture picks writes the Defs with them, so the vehicle arrives whole, loads cleanly and is checked by the Def check from its first commit"},
+        {"id": "held-folder", "label": "Now, in a folder that does not load", "detail": "The Defs are written now in mods/PhobosVehicles/Held/Fossor/, which LoadFolders.xml does not name, and switched on with the pictures; the Def check does not read that folder until then"},
+        {"id": "now-loaded", "label": "Now, loaded, without pictures", "detail": "The vehicle loads now with no pictures: red errors in the log and an invisible vehicle until the art lands, against the no-stand-in rule"}
+      ],
+      "lean": "after-picks",
+      "why": "It keeps the no-stand-in rule and the start-up check clean, and every check sees the vehicle as players will; nothing in the Framework waits on it",
+      "from": "docs/development/vehicle-excavator.md",
+      "asked": "2026-12-18"
+    },
+    {
+      "id": "fossor-ground-hardness",
+      "question": "Are the four ground kinds' hardness figures right: soil 1, packed 2, soft stone 5, hard stone 10?",
+      "context": "Hardness sets how fast a tool wears on each ground, against the ground the tool is made for: a bucket made for soil wears ten times as fast in hard stone; the Kelly's bit, made for soft stone, twice as fast in granite, slate and marble. Dust (1, 1.25, 1.6, 2) sets how fast the hydraulic filter fills. All agent figures, in mods/PhobosFramework/Common/Defs/Phobos/Framework/Digging.xml.",
+      "options": [
+        {"id": "as-built", "label": "As built: 1, 2, 5, 10", "detail": "Rock is hard on teeth: a bucket digging granite needs new teeth about ten times as often as one in soil"},
+        {"id": "gentler", "label": "Gentler: 1, 1.5, 3, 5", "detail": "Rock wears tools half as hard as built; the Kelly's bit in granite wears about 1.7 times as fast instead of twice"},
+        {"id": "harsher", "label": "Harsher: 1, 3, 8, 20", "detail": "Rock digging is costly in teeth, so breaking rock first (the breaker, slice F2) clearly pays"}
+      ],
+      "lean": "as-built",
+      "why": "It follows the real ratio the record cites, a machine about twice as good in soil as in rock for output, with tooth wear rising far faster than output falls; and it leaves room for the breaker to earn its place",
+      "from": "docs/development/vehicle-excavator.md",
+      "asked": "2026-12-18"
     }
   ]
 }

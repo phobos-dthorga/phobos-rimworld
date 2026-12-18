@@ -311,7 +311,8 @@ None of the three is built, and no empty hook is added for them.
 | Ground read for wear | the Kelly's bit (`RoadWork.Drill`), the hydraulics' dirt (`Input_GroundDust`) | The owner's card wm-ground-wear: the bit is made for soft stone, so hard stone wears it twice as fast; the oil's dirt follows the dustiest ground a hydraulic job works |
 
 **Still to come in F1:** the Fossor's Defs (vehicle, bucket item, research, bill, loadout, upgrade tree), its paid pictures, and the in-game
-test rows. Its finish line stays as written: it finishes a dock basin cell and a grave.
+test rows. Its finish line stays as written: it finishes a dock basin cell and a grave. Two questions wait as cards in `config/decisions.json`:
+when the Defs are written (`fossor-defs-before-art`; the agent leans to after the picks) and the ground hardness figures (`fossor-ground-hardness`).
 
 ## Who chose what
 

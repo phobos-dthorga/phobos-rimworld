@@ -194,8 +194,8 @@ Framework 0.784.0 and D'thorga Vehicles 0.166.0, the finishing plan's step 1. Ev
 - **What the dock gate does with it**: the pumps flood and drain at the gate's power to work, and hold, saying why, while it is below the hydraulic floor (the vehicles' 0.2).
 - **The drill bit is the first wearing tool**: its 0.25 an hour is kept, now scaled by **"How fast they wear"** and stopped by **"Parts of working machines wear"** off, as every
   other wear is; a bit below half its health drills at 75 %, below a quarter at half.
-- **Not built yet**: the ground read for dirt and tool wear (dust and rock wear alike for now), which waits for the Fossor; the balance rule's shading and
-  refusals, which wait for the grapple and the crane. **Two jobs sharing the pump's flow and a burst hose's oil on the ground** came in Framework 0.785.0
+- **Not built yet**: the balance rule's shading and
+  refusals, which wait for the grapple and the crane. **Two jobs sharing the pump's flow and a burst hose's oil on the ground** came in Framework 0.785.0, and **the ground read for dirt and tool wear** in Framework 0.787.0 ([the Fossor's F1](vehicle-excavator.md#f1-as-built-18-dec-2026))
   ([the owner's answers](#the-owners-answers-18-dec-2026)).
 
 ## Tracks as built (18 Dec 2026)
@@ -261,7 +261,7 @@ Asked by question cards on D'thorga Companion's Decisions page the day step 1 wa
 | `wm-burst-oil-burns` | A puddle of oil that burns, as spilt chemfuel does; a puddle that only needs cleaning; no puddle, as built | A puddle that burns | **A puddle that burns as the default, with the choice left to the player as a setting** | Framework 0.785.0: **Oil from a burst hose**, the card's three options (`Effect_Spill` on the burst stage, three puddles at the burst and three an hour while oil is left; two filth Defs drawn with the game's fuel puddle, tinted). The burning one is the game's `LiquidFuel`, so it lights only from a fire that reaches it and soaks away in about 1,500 ticks unless more lands [A: the machine's own heat never lights it]. Where a puddle lands among the cells by the machine is the game's random pick, as its own filth is; how many is exact |
 | `wm-flow-sharing` | Build it with the Fossor; build it now, for every machine; leave it out | With the Fossor | **Build it now, for every machine** | Framework 0.785.0: jobs at once split the pump's flow evenly (`HydraulicsRule.FlowShare`, `MachineWorkPower.Each`); a vehicle counts its hydraulic jobs working at each look, a building runs one. No machine runs two yet |
 | `wm-hydraulic-figures` | Keep them as built; halve the heat, dirt and hose ageing; double them | As built | **Keep them as built, as a setting for the player with as built the default** | Framework 0.785.0: **How hard hydraulics run**, gentler, as built or harsher, a factor on the three flows (`Input_HydraulicPace` in `Machines/MachineDrive.cs`, `HydraulicsRule.Pace`); dirt and hoses still follow "How fast they wear" too |
-| `wm-ground-wear` | Read the ground with the Fossor; read it now for the Kelly's bit; hours only | With the Fossor | **Read the ground with the Fossor** | Waits for the Fossor's digging |
+| `wm-ground-wear` | Read the ground with the Fossor; read it now for the Kelly's bit; hours only | With the Fossor | **Read the ground with the Fossor** | **Built**, Framework 0.787.0: the Fossor's digging reads each cell, and the Kelly's bit and the hydraulics' dirt take that reading ([F1 as built](vehicle-excavator.md#f1-as-built-18-dec-2026)) |
 
 ## Who chose what
 
