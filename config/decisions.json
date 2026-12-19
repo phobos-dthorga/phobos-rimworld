@@ -78,6 +78,32 @@
       "why": "One file, two methods, small; a refusal fixed in one is easily missed in the other",
       "from": "docs/development/mid-work-review-2026-12-20.md",
       "asked": "2026-12-20"
+    },
+    {
+      "id": "ch2-chemfuel-pipe-name",
+      "question": "Should our chemfuel pipe keep the plain label \"chemfuel pipe\", when Vanilla Chemfuel Expanded has a \"chemfuel pipe\" of its own?",
+      "context": "Chemistry 0.24.0 gives every good its own pipe, labelled after the good. A player with Vanilla Chemfuel Expanded sees two Architect buttons both called chemfuel pipe; ours carries chemfuel between our tanks and stills, theirs runs their own network, and the two never join.",
+      "options": [
+        {
+          "id": "keep",
+          "label": "Keep \"chemfuel pipe\"",
+          "detail": "Plain and the same as every other good's pipe; the two buttons sit in different menus and draw in different colours"
+        },
+        {
+          "id": "rename",
+          "label": "Call ours \"chemfuel line\"",
+          "detail": "No two buttons share a name; ours alone breaks the pattern of the other eight"
+        },
+        {
+          "id": "only-with",
+          "label": "Rename only with that mod",
+          "detail": "\"Chemfuel line\" only while Vanilla Chemfuel Expanded is active, a small patch"
+        }
+      ],
+      "lean": "keep",
+      "why": "The plain name says what it does; the menus and colours already tell them apart, and the brand rule asks for plain names",
+      "from": "docs/development/chemistry.md",
+      "asked": "2026-12-20"
     }
   ]
 }

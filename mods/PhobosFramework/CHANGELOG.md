@@ -4,6 +4,37 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.805.0] - 2026-12-20 - Draft
+
+Pipes laid as power conduits are, one pipe for each gas and liquid, from the owner's report of 20 Dec 2026 ("It is an absolute nightmare to
+run pipes in the Chemistry mod right now ... it should be just like the vanilla game in ALL respects. This includes a pipe for every kind of
+liquid, every kind of gas"), and their three answers the same day: copy the game's power conduits, let pipes of any goods cross, and turn
+old pipes into the right pipe (docs/development/chemistry.md, CH2). No setting is new or has a new default.
+
+### Changed
+
+- **Every gas and liquid has a pipe of its own, laid like power conduits**: drag it out, and it joins every pipe of its own kind and every
+  machine it touches, with nothing refused. Pipes of different goods may run side by side or share a cell, and never join each other, so
+  there is nothing to keep apart.
+- **A tank or vessel that holds nothing yet joins the pipe that feeds it**: between pipes of two goods, it joins the one a machine gives
+  into; once it holds something, it joins the pipe of that.
+- **A valve is a valve of one good**, and stops only that good's pipe.
+
+### Save compatibility
+
+- **Old pipes turn into the right pipe when a save loads**: each old run becomes the pipe of the gas or liquid it carried, keeping its
+  place, its damage and, for a valve, whether it was open. A run that carried nothing is taken up and its steel left on the ground. A
+  message names how many were turned and taken up.
+
+### For modders
+
+- A pipe's Def says what it carries with the PhobosFramework.PhobosPipeCarries extension (good: a gas or liquid defName); its kind
+  follows from the good. A pipe without one is an old pipe and is turned at load.
+- The pipe network is one layer per good: Joined(from, to, good) and PieceAt(cell, good) take the good, GoodsBesideNotJoined says
+  which goods lie beside a machine's port unjoined, and MayLay, MayPlace, HasPipe, GoodOnPipeAt and the clash are gone.
+- Which good an empty holder joins is PipeLayerRule.HolderJoins, and what an old run carried is PipeLayerRule.OldRunCarried, both
+  game-free in Rules/.
+
 ## [0.804.7] - 2026-12-20 - Draft
 
 Standby power's cost, read in the owner's performance recording of 20 Dec 2026 ("Requested by the Excavator design record before further

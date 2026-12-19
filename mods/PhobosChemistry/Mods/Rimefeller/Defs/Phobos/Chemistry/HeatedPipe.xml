@@ -2,7 +2,7 @@
 <Defs>
   <!-- The heated asphalt pipe (Chemistry 0.18.0; docs/development/tank-farm.md, TF8; the owner's card asphalt-tank-piped of 17 Dec 2026): "a pipe that draws a
        little power per cell to keep asphalt runny, ports on the tank and the crude column, flanges painted on the tank, and a line that sets solid if its power
-       fails, cleared by warming it again". With Rimefeller only, as asphalt is. It never joins a gas pipe or the plain liquid pipe, so it may cross either.
+       fails, cleared by warming it again". With Rimefeller only, as asphalt is. It never joins a pipe of any other good, so it may cross any of them.
 
        Every figure is authored [A], a gameplay figure for the owner to revise. Real asphalt lines are lagged and traced with a heating cable, held near 150 °C [C].
        A cell's cable is 60 W; its lagging loses 0.35 W a kelvin (about 45 W a cell to hold 150 °C at 20 °C outside, as a lagged line of this size loses a few tens
@@ -19,6 +19,11 @@
     <heated>true</heated>
     <substances><li>PhobosMatter_Residue</li></substances>
   </Phobos.Framework.Plants.PhobosLiquidDef>
+
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesAsphalt</defName>
+    <label>asphalt pipes</label>
+  </DesignatorDropdownGroupDef>
 
   <ThingDef ParentName="PhobosChemistry_GasPipeBase" Name="PhobosChemistry_HeatedPipeBase" Abstract="True">
     <thingClass>Phobos.Framework.Plants.Building_PhobosHeatedPipe</thingClass>
@@ -40,7 +45,11 @@
     <researchPrerequisites Inherit="False">
       <li>PhobosResearch_CrudeDistillation</li>
     </researchPrerequisites>
+    <!-- Its good, as every pipe names one (Chemistry 0.24.0, D'thorga Framework 0.805.0), under one button of its own, as each good's pipes are. -->
+    <uiIconColor>(124, 104, 84)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesAsphalt</designatorDropdown>
     <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_Asphalt</good></li>
       <li Class="Phobos.Framework.Plants.PhobosHeatedPipeExtension">
         <line><wattsPerCell>60</wattsPerCell><setCelsius>150</setCelsius><flowsCelsius>100</flowsCelsius><lossWattsPerKelvin>0.35</lossWattsPerKelvin><kjPerKelvin>20</kjPerKelvin><spareHeatShare>0.3</spareHeatShare><kilogramsPerCell>2</kilogramsPerCell></line>
         <spill>PhobosFilth_Asphalt</spill>
@@ -52,7 +61,7 @@
   <ThingDef ParentName="PhobosChemistry_HeatedPipeBase">
     <defName>PhobosChemistry_HeatedPipe</defName>
     <label>heated asphalt pipe</label>
-    <description>A lagged steel pipe with a heating cable along it, for asphalt, which runs only while it is hot. It joins the crude column's asphalt drum to the heated asphalt tank, and tanks to each other. Its cable draws a little power for each length of pipe through the machines it joins. Without power it cools, and within hours the asphalt in it sets solid: nothing runs along it until it has been warmed again, which takes hours more. A length laid new is cold and empty: it must warm before the line runs, and the line fills each length before any asphalt reaches its far end. Broken while it runs, a length spills what it holds; taken up, or broken once set, it gives it back as blocks. It never joins a gas pipe or a liquid pipe, so it can cross them.</description>
+    <description>A lagged steel pipe with a heating cable along it, for asphalt, which runs only while it is hot. It joins the crude column's asphalt drum to the heated asphalt tank, and tanks to each other. Its cable draws a little power for each length of pipe through the machines it joins. Without power it cools, and within hours the asphalt in it sets solid: nothing runs along it until it has been warmed again, which takes hours more. A length laid new is cold and empty: it must warm before the line runs, and the line fills each length before any asphalt reaches its far end. Broken while it runs, a length spills what it holds; taken up, or broken once set, it gives it back as blocks. It never joins a pipe of anything else, so it can cross them.</description>
     <drawerType>MapMeshOnly</drawerType>
     <uiOrder>104</uiOrder>
     <statBases>

@@ -88,7 +88,7 @@ button: **Slow and thorough**, **Balanced** or **Fast and wasteful**, never a sl
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Kind and cost | Risk |
 | --- | --- | --- | --- | --- | --- |
-| CH2 | **One gas pipe, coloured by its gas** [O] | One kind of pipe joins the vessels. A run takes the gas, and the colour, of what feeds it ([below](#our-own-gas-pipes-ch2)). Solids and liquids go in and out as goods | **Lets** a works be spread out: the hot and smelly parts far from the beds. **Stops** joining two gases, and says why. **Changes** how a works is laid out. **Noticed by** whoever breaks one | C#; a run is worked out when a piece is built, removed or destroyed, then kept | Low, until leaks (CH17) |
+| CH2 | **A pipe for each gas and liquid** [O] | Each good has its own pipe, coloured by it, as the game has one conduit for power (one coloured pipe for every gas until 20 Dec 2026; [below](#our-own-gas-pipes-ch2)). Solids go in and out as goods | **Lets** a works be spread out: the hot and smelly parts far from the beds, with pipes of different goods side by side. **Stops** two goods meeting, since their pipes never join. **Changes** how a works is laid out. **Noticed by** whoever breaks one | C#; a run is worked out when a piece is built, removed or destroyed, then kept | Low, until leaks (CH17) |
 | CH3 | **Lime kiln** | Limestone chunks or blocks, and wood or chemfuel → **quicklime**, and carbon dioxide up the flue. Works with no power, so a tribe can burn lime | **Lets** any colony sweeten sour soil. **Changes** what limestone is worth. **Noticed by** Farming, the glass and concrete trades, anyone breathing beside it indoors (our carbon monoxide) | XML and the plant comp | Low: hot, and bad air indoors, as a stove's |
 | CH4 | **Hydrogen cell** | Water and much power → hydrogen, and oxygen to D'thorga Medical's stores or the air. Or chemfuel and steam → hydrogen and carbon dioxide, cheaper and dirtier [C] | **Lets** fertiliser be made from water and sunlight. **Changes** what spare power is for. **Noticed by** the grid, the hospital, the [weather balloons](weather-station.md) | Comp; the water by Dubs' pipes where active | Low. Hydrogen burns: fire near a damaged one is worse |
 | CH5 | **Air separator** (called an air still at first) | Power → nitrogen out of the air (and a little argon, for later) | As CH4 | Comp | None |
@@ -101,6 +101,34 @@ button: **Slow and thorough**, **Balanced** or **Fast and wasteful**, never a sl
 
 **The owner chose pipes of our own**, over pieces that join by touching (the agent's lean) and over one building that grows; and **one kind of pipe, coloured
 by its gas**, over a pipe for each gas and over pipes whose gases can mix (3 Dec 2026). The rest of this section is the agent's [A].
+
+**Since 20 Dec 2026 there is a pipe for each good** (the owner: "It is an absolute nightmare to run pipes in the Chemistry mod right now. I think to solve this,
+it should be just like the vanilla game in ALL respects. This includes a pipe for every kind of liquid, every kind of gas, etc."). That replaces answer 5 below,
+and the refusals of the list under it. The owner's answers by card the same day:
+
+| Question | Options (the agent's lean first) | Answer |
+| --- | --- | --- |
+| Which "vanilla" should the pipes copy? | **The game's power conduits** · Vanilla Expanded's pipes, copied in our code · Vanilla Expanded Framework's pipe system itself | **The game's power conduits** |
+| May pipes of different goods share a cell? | **Yes, any can cross** · One pipe a cell, as conduits | **Yes, any can cross** |
+| What happens to the pipes already laid in saves? | **Each turns into the pipe its run carried; one that carried nothing is taken up** · The old pipes keep working beside the new · Taken up and refunded | **Turn into the right pipe** |
+
+Built in Framework 0.805.0 and Chemistry 0.24.0 [code]. What it does:
+
+- **Every gas and liquid has a pipe, a pipe under the floor and a valve of its own**, in its colour, under one Architect button that opens to the three (the
+  game's own drop-down buttons). Liquids gained valves. The asphalt pipe, already one good's, names its good the same way. A Def says what it carries
+  (`PhobosPipeCarries`), so another mod adds a good's pipe in XML alone.
+- **A piece joins only the pieces and machines of its good**, so nothing is ever refused for what it would join, and pipes of different goods run side by side or
+  cross on one cell. The only refusals left are the game's own kind: the same piece twice on a cell, and a pipe under a machine whose underside is already its
+  pipe (Framework 0.775.0).
+- **A machine joins each of its stores to that store's good's pipe at every edge**; no edge has to be chosen any more. **A holder that takes whatever comes**
+  (a fuel tank, a gas holder) joins one good: the narrowest that covers what it holds, or, while empty, the first good beside it with something to give, else the
+  first (`PipeLayerRule.HolderJoins`). Its pane says which pipes beside it it stands apart from.
+- **The single pipes of before turn into their goods' pipes** as soon as a save plays: each run, as it joined then, takes the good its stores named, or that its
+  holders held; a run that carried nothing, or two goods, is taken up and its steel left where it lay (`PipeLayerRule.OldRunCarried`). One message says how many
+  of each. Valves keep how they were turned. The old Defs stay, unbuildable, as saves name them.
+- **Labels are plain "hydrogen pipe", "chemfuel pipe"** [A]. Vanilla Chemfuel Expanded also has a "chemfuel pipe", on its own network: a card asks whether ours
+  should be called something else.
+- **Noticed by:** the Architect (one button a good), every pipe's colour, a holder's pane, and the one message after an older save loads.
 
 - **Each vessel has marked ports**, one for each gas: the converter takes hydrogen at one, nitrogen at another, and gives ammonia at a third. The marks show while
   placing it and while the gas view is on.
@@ -356,7 +384,7 @@ Answered by card on 3 Dec 2026. The agent's lean is first in each row.
 | 2 | What should the first slice be? | **Lime and Farming's care steps, then urea** · Lime and urea together, one big first release · The ground first (samples and plumes), then the works | **Lime and urea together** |
 | 3 | How should a plume be shown, at the default preset? | **Drawn once a sample has found it** · Only your own samples, ever · Always drawn once researched | **Drawn once sampled** (the lean) |
 | 4 | The baby and the well (CH39)? | **Record only** · Build it later, off by default · Never | **Record only** (the lean) |
-| 5 | How should our gas pipes work? | **One pipe, coloured by its gas** · A pipe for each gas · One pipe, and gases can mix | **One pipe, coloured by its gas** (the lean) |
+| 5 | How should our gas pipes work? | **One pipe, coloured by its gas** · A pipe for each gas · One pipe, and gases can mix | **One pipe, coloured by its gas** (the lean); **replaced on 20 Dec 2026 by a pipe for each good** ([above](#our-own-gas-pipes-ch2)) |
 | 6 | Of the four records of 3 Dec 2026, which is built first, when the owner gives the word? | **Chemistry: lime and urea** · The weather station · Radio astronomy · The grain mill | **Chemistry: lime and urea** (the lean) |
 
 ## Limits and unknowns

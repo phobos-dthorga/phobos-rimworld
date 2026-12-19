@@ -3,13 +3,13 @@
   <!-- The cryogenic air plant (Chemistry 0.3.0; docs/development/fractional-distillation.md, FD2): the owner's card of 13 Dec 2026, "A cryogenic air plant". A
        compressor squeezes air to 6 bar. It is cooled against the cold nitrogen going out, then chilled in the high-pressure column until part of it turns to a
        liquid rich in oxygen, since oxygen boils at 90 K and nitrogen at 77 K. That liquid runs to the low-pressure column at about 1.2 bar, where heat from the
-       column below boils its nitrogen off, and nearly pure liquid oxygen is left to run to the tank. The nitrogen goes out to the gas pipes, warmed against the
+       column below boils its nitrogen off, and nearly pure liquid oxygen is left to run to the tank. The nitrogen goes out to the nitrogen pipe, warmed against the
        incoming air; what nobody takes is let out. The refrigerator stands for the plant's expansion turbine. Sizes, ratings and wear are authored [A]; where
        each gas boils is its own. Argon has no liquid here and leaves with the nitrogen [A, a simplification]. -->
   <Phobos.Framework.Plants.PhobosPlantDef>
     <defName>PhobosPlant_CryogenicAirPlant</defName>
     <label>cryogenic air plant</label>
-    <description>Chills air until it runs, then boils the nitrogen off it and keeps the liquid oxygen. The nitrogen goes to the gas pipes.</description>
+    <description>Chills air until it runs, then boils the nitrogen off it and keeps the liquid oxygen. The nitrogen goes to the nitrogen pipe.</description>
     <plant>
       <substances>
         <li>PhobosMatter_Nitrogen</li>

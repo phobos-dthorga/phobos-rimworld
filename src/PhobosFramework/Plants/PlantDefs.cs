@@ -266,6 +266,46 @@ public class PhobosLiquidDef : PhobosPipedDef
 }
 
 /// <summary>
+/// What a pipe, a pipe under the floor or a valve carries (Framework 0.805.0; the owner's direction of 20 Dec 2026: pipes "just like the vanilla game in ALL
+/// respects", "a pipe for every kind of liquid, every kind of gas"). Each good has pieces of its own, as the game has one conduit for power: a piece joins only
+/// pieces and machines of its own good, so pipes of different goods may run beside each other or cross on one cell and never meet. A piece that names no good
+/// is one of the single pipes of before, which turns into its good's pipe at the next look (<see cref="MapComponent_PhobosPipes"/>).
+/// </summary>
+public class PhobosPipeCarries : DefModExtension
+{
+    /// <summary>The good, by its defName: a PhobosGasDef or a PhobosLiquidDef.</summary>
+    [NoTranslate] public string good = "";
+
+    PhobosPipedDef? found;
+    bool looked;
+
+    /// <summary>The good named, once the Defs are loaded; null where none is called so.</summary>
+    public PhobosPipedDef? Good
+    {
+        get
+        {
+            if (looked) return found;
+            looked = true;
+            found = (PhobosPipedDef?)DefDatabase<PhobosGasDef>.GetNamedSilentFail(good) ?? DefDatabase<PhobosLiquidDef>.GetNamedSilentFail(good);
+            return found;
+        }
+    }
+
+    /// <summary>The good a pipe Def carries, or null for one of the single pipes of before.</summary>
+    public static PhobosPipedDef? Of(BuildableDef? def) => (def as ThingDef)?.GetModExtension<PhobosPipeCarries>()?.Good;
+
+    /// <summary>Which pipe a good goes along.</summary>
+    public static PipeKind KindOf(PhobosPipedDef good) => good is PhobosLiquidDef liquid ? (liquid.heated ? PipeKind.Heated : PipeKind.Liquid) : PipeKind.Gas;
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (good == "") yield return "PhobosPipeCarries names no good";
+        else if (Good == null) yield return "PhobosPipeCarries names " + good + ", which is no gas or liquid our pipes carry";
+    }
+}
+
+/// <summary>
 /// One store's join to a pipe. The whole underside of the building is laid with that pipe (Framework 0.760.0, the owner's direction of 17 Dec 2026, as the game's
 /// own conduits and pipes are): a pipe beside any of its edge cells joins it, and nothing marks where (<see cref="MapComponent_PhobosPipes"/>).
 /// </summary>

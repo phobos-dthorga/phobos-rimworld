@@ -681,7 +681,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         foreach (PlantPort port in Ports)
         {
             if (port.vessel != hatch.vessel || port.Good != null) continue;
-            if (MapComponent_PhobosPipes.For(parent.Map, port.Kind).GoodOnPipeAt(this, port) is { } good && Knows(good) && !PipeTakes(good, port.vessel)) return good;
+            if (MapComponent_PhobosPipes.For(parent.Map, port.Kind).GoodsBesideNotJoined(this, port).FirstOrDefault(good => !PipeTakes(good, port.vessel)) is { } good) return good;
         }
         return null;
     }
@@ -693,7 +693,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         foreach (PlantPort port in Ports)
         {
             if (port.vessel != hatch.vessel || port.Good != null || port.Kind == PipeKind.Gas) continue;
-            if (MapComponent_PhobosPipes.For(parent.Map, port.Kind).GoodOnPipeAt(this, port) is { } good && HoldsOtherThan(good, port.vessel)) return good;
+            if (MapComponent_PhobosPipes.For(parent.Map, port.Kind).GoodsBesideNotJoined(this, port).FirstOrDefault(good => HoldsOtherThan(good, port.vessel)) is { } good) return good;
         }
         return null;
     }

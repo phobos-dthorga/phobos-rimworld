@@ -5,7 +5,8 @@ using Verse;
 namespace Phobos.Framework.Plants;
 
 /// <summary>
-/// A valve in a gas pipe (Framework 0.432.0; docs/development/chemistry.md, CH2): it joins the pipes at its two ends while it is open, and parts the run in two while it is shut.
+/// A valve in a pipe (Framework 0.432.0; docs/development/chemistry.md, CH2): it joins the pipes of its good at its two ends while it is open, and parts the run
+/// in two while it is shut. Since 0.805.0 each good has a valve of its own, as it has a pipe, gas or liquid by the good its Def names.
 /// Somebody goes and turns it, as they would a switch (the game's own CompFlickable, which saves how it stands). Its picture is the pipe itself with the valve on it, not linked.
 /// </summary>
 public class Building_PhobosGasValve : Building_PhobosGasPipe
@@ -51,7 +52,7 @@ public class Building_PhobosGasValve : Building_PhobosGasPipe
         base.ReceiveCompSignal(signal);
         if (!Spawned || signal is not (CompFlickable.FlickedOnSignal or CompFlickable.FlickedOffSignal)) return;
         PlantSounds.Play(def.GetModExtension<PhobosValveSoundExtension>()?.turned, this);
-        Map.GetComponent<MapComponent_PhobosGasPipes>().GasChanged();
+        Network(Map).GasChanged();
         Seen.Note("framework.gas-valve", this, null, Shut ? "shut" : "opened");
     }
 

@@ -62,7 +62,7 @@ public class Building_PhobosHeatedPipe : Building_PhobosGasPipe
         return into;
     }
 
-    public override PipeKind Kind => PipeKind.Heated;
+    protected override PipeKind ClassKind => PipeKind.Heated;
     protected override Color UnfedColour => Unfed;
 
     /// <summary>Its figures, from its Def.</summary>
@@ -178,6 +178,7 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
 
     public override PipeKind Kind => PipeKind.Heated;
     protected override PhobosPipedDef? Good(string name) => name == "" ? null : DefDatabase<PhobosLiquidDef>.GetNamedSilentFail(name) is { heated: true } good ? good : null;
+    protected override PhobosPipedDef? HeldIn(ProcessVessel store) => PhobosLiquidDef.Of(store) is { heated: true } good ? good : null;
     protected override bool PortsGiveOnlyTheirOwn => true;
     protected override bool HoldersFillTakers => true;
     protected override bool TellsArrivals => true;
@@ -187,7 +188,7 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
     {
         foreach (PipeCell cell in run.Cells)
         {
-            if (PipeOn(cell) is Building_PhobosHeatedPipe { Warm: false }) return false;
+            if (PipeOn(cell, run.Gas) is Building_PhobosHeatedPipe { Warm: false }) return false;
         }
         return true;
     }
@@ -200,7 +201,7 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
     {
         foreach (PipeCell cell in run.Cells)
         {
-            if (PipeOn(cell) is Building_PhobosHeatedPipe { Room: > HeatedLineRule.FullWithin }) return false;
+            if (PipeOn(cell, run.Gas) is Building_PhobosHeatedPipe { Room: > HeatedLineRule.FullWithin }) return false;
         }
         return true;
     }
@@ -218,13 +219,13 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
     /// </summary>
     void Fill(PipeRun run)
     {
-        if (run.Clash != "" || !Flows(run) || Good(run.Gas) is not { } good) return;
+        if (!Flows(run) || Good(run.Gas) is not { } good) return;
         lengths.Clear();
         rooms.Clear();
         double wanted = 0;
         foreach (PipeCell cell in run.Cells)
         {
-            if (PipeOn(cell) is not Building_PhobosHeatedPipe pipe || pipe.Room <= HeatedLineRule.FullWithin) continue;
+            if (PipeOn(cell, run.Gas) is not Building_PhobosHeatedPipe pipe || pipe.Room <= HeatedLineRule.FullWithin) continue;
             lengths.Add(pipe);
             rooms.Add(pipe.Room);
             wanted += pipe.Room;
@@ -299,7 +300,7 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
             offered.Add(spare);
             all += spare;
         }
-        int cells = run.Cells.Count(cell => PipeOn(cell) is Building_PhobosHeatedPipe);
+        int cells = run.Cells.Count(cell => PipeOn(cell, run.Gas) is Building_PhobosHeatedPipe);
         return cells == 0 ? 0 : all / cells;
     }
 
@@ -308,7 +309,7 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
     {
         foreach (PipeCell cell in run.Cells)
         {
-            if (PipeOn(cell) is Building_PhobosHeatedPipe pipe) return pipe;
+            if (PipeOn(cell, run.Gas) is Building_PhobosHeatedPipe pipe) return pipe;
         }
         return null;
     }
@@ -336,7 +337,7 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
             double spare = SpareOf(run, first.Line), watts = 0, taken = 0, lost = 0;
             foreach (PipeCell cell in run.Cells)
             {
-                if (PipeOn(cell) is not Building_PhobosHeatedPipe pipe) continue;
+                if (PipeOn(cell, run.Gas) is not Building_PhobosHeatedPipe pipe) continue;
                 double air = PlantSpec.Kelvin(GridsUtility.GetTemperature(pipe.Position, map)), cable = pipe.CableWatts;
                 lost += pipe.Look(HeatedLineRule.Heat(cable, powered, spare), air, seconds);
                 // Spare heat goes first, and the cable draws only what it leaves. With the power off its cables go on asking for the rest, so the grid sees a
@@ -369,7 +370,7 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
     /// <summary>A line with a machine on it that has just set solid, or run again, says so where the player looks.</summary>
     void Told(PipeRun run, bool ranBefore, bool runsNow)
     {
-        if (ranBefore == runsNow || PipeOn(run.Cells[0]) is not { } pipe || pipe.Faction != Faction.OfPlayer) return;
+        if (ranBefore == runsNow || PipeOn(run.Cells[0], run.Gas) is not { } pipe || pipe.Faction != Faction.OfPlayer) return;
         NamedArgument good = (Good(run.Gas)?.label ?? pipe.def.label).Named("GOOD");
         if (runsNow) Messages.Message("PhobosHeatedPipe_RunsMessage".Translate(good), new TargetInfo(pipe.Position, map), MessageTypeDefOf.PositiveEvent, historical: false);
         else Messages.Message("PhobosHeatedPipe_SetMessage".Translate(good), new TargetInfo(pipe.Position, map), MessageTypeDefOf.NegativeEvent);
@@ -386,7 +387,7 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
         int count = 0;
         foreach (PipeCell cell in run.Cells)
         {
-            if (PipeOn(cell) is not Building_PhobosHeatedPipe pipe) continue;
+            if (PipeOn(cell, run.Gas) is not Building_PhobosHeatedPipe pipe) continue;
             sum += pipe.Kelvin;
             count++;
         }
@@ -403,7 +404,7 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
     {
         if (RunOf(pipe) is not { } run) return "";
         HeatedLineSpec spec = pipe.Line;
-        double coldest = HeatedLineRule.Coldest(run.Cells.Select(PipeOn).OfType<Building_PhobosHeatedPipe>().Select(each => each.Kelvin));
+        double coldest = HeatedLineRule.Coldest(run.Cells.Select(cell => PipeOn(cell, run.Gas)).OfType<Building_PhobosHeatedPipe>().Select(each => each.Kelvin));
         if (double.IsInfinity(coldest)) return "";
         double air = PlantSpec.Kelvin(GridsUtility.GetTemperature(pipe.Position, map));
         bool powered = FeedersOf(run), runs = Flows(run);
@@ -432,7 +433,7 @@ public sealed class MapComponent_PhobosHeatedPipes : MapComponent_PhobosPipes
         double held = 0, room = 0;
         foreach (PipeCell cell in run.Cells)
         {
-            if (PipeOn(cell) is not Building_PhobosHeatedPipe length) continue;
+            if (PipeOn(cell, run.Gas) is not Building_PhobosHeatedPipe length) continue;
             held += length.HeldKilograms;
             room += length.Room;
         }

@@ -39,7 +39,7 @@ Kept at full fire it burns some **20 logs and a chunk and a quarter of limestone
 
 ## Making fertiliser
 
-**Research nitrogen fixing** (after lime burning and microelectronics), and have about **5.3 kW** to spare. Then build the other four and join them with **gas pipe**:
+**Research nitrogen fixing** (after lime burning and microelectronics), and have about **5.3 kW** to spare. Then build the other four and join them with the **pipe of each gas**:
 
 ```mermaid
 flowchart LR
@@ -68,21 +68,26 @@ flowchart LR
   While you place a pipe or a machine, and while a machine is selected, that pipe is drawn under the machine, joined to the pipes beside it.
 - **Build a machine over a pipe it uses and it takes that pipe up**, as a power building takes up a conduit, and gives back the steel. A
   pipe of a kind the machine doesn't use passes under it untouched. You can't lay a pipe under a machine that already has its own.
-- **Place a valve over a laid gas pipe to set it in**, or place pipe under the floor over a pipe to sink it: a builder takes the old piece up first.
-- **A machine with several gases joins each pipe to the gas that pipe carries**: on the ammonia converter, a pipe from the hydrogen cell
-  joins its hydrogen and a pipe from the air separator its nitrogen. A pipe that carries nothing yet joins what the machine makes, or the
-  first gas it takes. Keep two such pipes from touching, or they would join two gases.
-- **One kind of pipe serves for every gas** and takes the colour of what is in it. A piece that would join two gases cannot be placed, and says which two.
-- **Pipe goes under walls and doors.** **Gas pipe under the floor** is hidden, and shows only while you are placing pipes or machines.
+- **Every gas has its own pipe**, as the game has one conduit for power: a **hydrogen pipe**, a **nitrogen pipe**, a **carbon dioxide
+  pipe**, an **ammonia pipe** and a **bottled gas pipe**, each drawn in its gas's colour. Each gas has one button in the Chemistry tab,
+  which opens to its pipe, its pipe under the floor and its valve.
+- **A pipe joins only its own gas's pipes and machines**, so pipes of different gases can run side by side or cross on one cell, and
+  nothing is ever refused for what it would join. On the ammonia converter, the hydrogen pipe joins its hydrogen and the nitrogen pipe
+  its nitrogen, on any side.
+- **Place a valve over a laid pipe of its gas to set it in**, or place pipe under the floor over a pipe to sink it: a builder takes the old piece up first.
+- **Pipe goes under walls and doors.** **Pipe under the floor** is hidden, and shows only while you are placing pipes or machines.
+- **Pipes laid before Chemistry 0.24.0 turn into the pipe of what they carried** when the save is played, valves shut or open as they
+  were; one that carried nothing, or two gases at once, is taken up and its steel left where it lay. One message says how many.
 - **A pipe holds nothing**, so breaking one lets nothing out.
 
 **20 kg of urea feeds a thousand squares of rice**: one works feeds several large fields, with some to sell.
 
 ### A gas holder and a valve
 
-- **A gas holder** keeps one gas for later: about three days of one cell's hydrogen. The first gas that comes is the gas it is for, until it is empty or you press **Let the gas
-  out**. It fills while the machine that uses the gas rests. Then that machine can go on while the other is mended.
-- **A gas valve** has a lever somebody goes and turns. Shut, it parts the pipe in two, and keeps a store for later.
+- **A gas holder** keeps one gas for later: about three days of one cell's hydrogen. While empty it joins the first gas's pipe beside it
+  that has something to give, and then the gas it holds, until it is empty or you press **Let the gas
+  out**. Its pane names the pipes beside it that it stands apart from. It fills while the machine that uses the gas rests. Then that machine can go on while the other is mended.
+- **A valve**, one for each gas, has a lever somebody goes and turns. Shut, it parts the pipe in two, and keeps a store for later.
 
 ## Rocket propellants
 
@@ -125,16 +130,18 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
 
 ### The liquid pipe
 
-- **A liquid pipe** (rocket propellants; 3 steel, or 4 under the floor) is thicker and darker than the gas pipe. It carries **rocket
-  kerosene** from the kerosene still's blue drum and the crude column, **chemfuel** from the still's red drum, and **liquid oxygen**
-  from the cryogenic air plant, into a fuel tank or a cold sphere. A pipe against any side of a tank or a machine joins it.
-- **One liquid to a run.** A piece that would join two cannot be placed, and says which two; a tank cannot be placed on a pipe of
-  something it cannot keep. A run's tank holds that liquid until it is empty, as with its hatch.
+- **Each liquid has its own pipe** (rocket propellants; 3 steel, or 4 under the floor), thicker and darker than the gas pipes, in its
+  colour: a **rocket kerosene pipe** from the kerosene still's blue drum and the crude column, a **chemfuel pipe** from the still's red
+  drum, a **liquid oxygen pipe** from the cryogenic air plant, and a **heavy cut pipe**, into a fuel tank or a cold sphere. A pipe
+  against any side of a tank or a machine joins it. Each liquid has a **valve** too.
+- **A tank joins one liquid's pipe**: the liquid it holds, or, while empty, the first pipe beside it with something to give. It holds
+  that liquid until it is empty, as with its hatch, and its pane names the pipes beside it that it stands apart from. A tank beside a
+  pipe of something it cannot keep does not join it.
 - **A tank takes only the liquids lit in its window from its pipes too.** With chemfuel switched off, a fuel tank piped to both of the
   still's drums takes kerosene alone, says "Takes no chemfuel from its pipe", and the chemfuel pipe goes on filling any other tank on it.
 - **A drum sends only its own liquid**: any other cut in the still's kerosene drum stays there.
 - **A tank feeds the launch silo by pipe.** Lay a pipe of rocket kerosene and a pipe of liquid oxygen against the silo, on any side:
-  each joins the silo's own tank for what it carries. A pipe that carries nothing yet joins its kerosene. A tank on the pipe fills the silo's own tank to full after every launch, however little it holds, but never
+  each joins the silo's own tank for what it carries. A tank on the pipe fills the silo's own tank to full after every launch, however little it holds, but never
   goes below its **Keep at least**. Several tanks on one pipe give at once, each by what it can spare above its level.
 - **A tank holding chemfuel never fuels a launch**: on a pipe of rocket kerosene it gives nothing, and says so; the tanks of rocket
   kerosene on the same pipe go on giving.
@@ -143,8 +150,8 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
   empty: it draws from the fuel tanks on that pipe, never below their **Keep at least**, and pumps into the ones with room. A pipe you
   built under the truck stays yours when it drives off. A truck with no tank, or set to another load, ignores the pipe, and beside a
   pipe of another liquid it moves nothing and says what that pipe carries.
-- **Liquid pipe and gas pipe never join**, so they may cross on one cell. Asphalt goes along a heated pipe of its own (below), and
-  bottled gas along the gas pipe.
+- **Pipes of different goods never join**, so they may run side by side or cross on one cell. Asphalt goes along a heated pipe of
+  its own (below), and bottled gas along the bottled gas pipe.
 
 ### Leaks, fire and bursting
 
@@ -208,7 +215,7 @@ asphalt tank's heater is many times bigger, so it warms in hours rather than day
 straps. It carries **asphalt** from the crude column's black drum into a heated asphalt tank, and between tanks.
 
 - **Lay it from the crude column to the tank**, against any side of each.
-  It never joins a gas pipe or a liquid pipe, so it can cross them.
+  It never joins a pipe of anything else, so it can cross them.
 - **It takes a little power for each length**: about 60 W while it warms and about 45 W once warm, drawn through the machines it joins
   (the column and the tanks), shared between them. A line of 20 lengths draws about 0.9 kW once warm.
 - **A working crude column warms it for free first.** The line takes up some of the heat the column loses (about 1.5 kW while it
@@ -249,7 +256,7 @@ pipeline: lay a pipe to any part of it.
 - **A generator hall burns asphalt too**, by its heat: a kilogram does about what 1.2 units of chemfuel do, so the large hall at full
   load takes about 36 kg a day. Carry blocks to it, or **lay a heated asphalt pipe against any side of it** from a hot asphalt tank: its
   small day tank fills, and it feeds the hall's fuel by itself. A column at full firing keeps nearly four large halls running.
-- **Bottled gas goes out into a gas pipe** laid against any side of it, and a gas holder keeps it. Nothing burns it yet. **With no pipe, the
+- **Bottled gas goes out into a bottled gas pipe** laid against any side of it, and a gas holder keeps it. Nothing burns it yet. **With no pipe, the
   column flares it** and goes on working.
 - **Set its firing in its window**: off, half, full, one and a half or double. Each step up works more crude through it for more power;
   double makes about 72 kg of kerosene and 279 blocks of asphalt a day at about 10 kW. **Half saves power, but makes only a quarter of the kerosene.**

@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- One pipe for every gas: it takes the colour of what its machines put in it (Framework's Building_PhobosGasPipe). Costs, work and hit points are authored. -->
-  <ThingDef ParentName="BuildingBase" Name="PhobosChemistry_GasPipeBase" Abstract="True">
+  <!-- A pipe for every gas and every liquid (Chemistry 0.24.0; the owner's direction of 20 Dec 2026: "just like the vanilla game in ALL respects. This includes a
+       pipe for every kind of liquid, every kind of gas"; docs/development/chemistry.md, CH2). Each good has a pipe, a pipe under the floor and a valve, drawn in its
+       colour, under one button of the Architect tab that opens to the three, as the game's own buttons open to their kinds. A piece joins only the pieces and
+       machines of its own good (D'thorga Framework's PhobosPipeCarries), so pipes of different goods may run side by side or cross on one cell, and nothing is
+       ever refused for what it would join. Costs, work and hit points are authored, the same as the single pipes they replace; the liquid valve's are new.
+       This file was written by a script from the goods' list; edit it by hand from here on. -->
+
+  <!-- What every piece of pipe shares, buildable or not. -->
+  <ThingDef ParentName="BuildingBase" Name="PhobosChemistry_PipeShape" Abstract="True">
     <thingClass>Phobos.Framework.Plants.Building_PhobosGasPipe</thingClass>
     <category>Building</category>
     <noRightClickDraftAttack>true</noRightClickDraftAttack>
@@ -33,11 +40,7 @@
     <passability>Standable</passability>
     <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
     <drawStyleCategory>Conduits</drawStyleCategory>
-    <designationCategory>PhobosChemistry_Architect</designationCategory>
     <uiOrder>100</uiOrder>
-    <researchPrerequisites>
-      <li>PhobosResearch_NitrogenFixing</li>
-    </researchPrerequisites>
     <placeWorkers>
       <li>Phobos.Framework.Plants.PlaceWorker_PhobosGasPipe</li>
     </placeWorkers>
@@ -49,17 +52,17 @@
     <constructEffect>ConstructMetal</constructEffect>
     <clearBuildingArea>false</clearBuildingArea>
     <tickerType>Never</tickerType>
-    <!-- A piece of one kind replaces another of the same kind, the game's own way (Chemistry 0.22.0): a valve set into a gas pipe, a pipe sunk under the floor.
-         Each kind has its own tag, so a gas pipe never replaces a liquid one. -->
-    <replaceTags>
-      <li>PhobosGasPipe</li>
-    </replaceTags>
   </ThingDef>
 
-  <ThingDef ParentName="PhobosChemistry_GasPipeBase">
-    <defName>PhobosChemistry_GasPipe</defName>
-    <label>gas pipe</label>
-    <description>A steel pipe that joins the machines of a works. One pipe serves for every gas: it takes the colour of the gas its machines put in it, and it can never be laid where it would join two. It goes under walls and doors. It holds nothing itself, so breaking one lets nothing out.</description>
+  <!-- A gas pipe that can be built: the heated asphalt pipe (HeatedPipe.xml, with Rimefeller) builds on it too. -->
+  <ThingDef ParentName="PhobosChemistry_PipeShape" Name="PhobosChemistry_GasPipeBase" Abstract="True">
+    <designationCategory>PhobosChemistry_Architect</designationCategory>
+    <researchPrerequisites>
+      <li>PhobosResearch_NitrogenFixing</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasPipeBase" Name="PhobosChemistry_GasPipeVisible" Abstract="True">
     <drawerType>MapMeshOnly</drawerType>
     <statBases>
       <MaxHitPoints>100</MaxHitPoints>
@@ -72,10 +75,7 @@
     </costList>
   </ThingDef>
 
-  <ThingDef ParentName="PhobosChemistry_GasPipeBase">
-    <defName>PhobosChemistry_GasPipeUnderFloor</defName>
-    <label>gas pipe under the floor</label>
-    <description>The same pipe, laid in a trench where nobody sees it or trips over it. It shows while gas pipes or machines that join them are being placed.</description>
+  <ThingDef ParentName="PhobosChemistry_GasPipeBase" Name="PhobosChemistry_GasPipeHidden" Abstract="True">
     <drawerType>None</drawerType>
     <statBases>
       <MaxHitPoints>100</MaxHitPoints>
@@ -95,11 +95,8 @@
     </building>
   </ThingDef>
 
-  <!-- The liquid pipe (Chemistry 0.12.0; docs/development/tank-farm.md, TF3; the owner's card of 17 Dec 2026, "A liquid pipe of its own"): thicker and darker
-       than the gas pipe, drawn by scripts/art/draw_gas_pipe.py. It carries rocket kerosene, chemfuel, the heavy cut or liquid oxygen, one to a run, and never
-       joins a gas pipe, so the two may cross on one cell. Costs, work and hit points are authored. -->
+  <!-- The liquid pipe's picture: thicker and darker than the gas pipe, drawn by scripts/art/draw_gas_pipe.py (Chemistry 0.12.0, TF3). -->
   <ThingDef ParentName="PhobosChemistry_GasPipeBase" Name="PhobosChemistry_LiquidPipeBase" Abstract="True">
-    <thingClass>Phobos.Framework.Plants.Building_PhobosLiquidPipe</thingClass>
     <graphicData>
       <texPath>Phobos/Chemistry/Linked/LiquidPipe_Atlas</texPath>
       <linkFlags Inherit="False">
@@ -107,9 +104,6 @@
       </linkFlags>
     </graphicData>
     <uiIconPath>Phobos/Chemistry/UI/LiquidPipe</uiIconPath>
-    <replaceTags Inherit="False">
-      <li>PhobosLiquidPipe</li>
-    </replaceTags>
     <building>
       <blueprintGraphicData>
         <texPath>Phobos/Chemistry/Linked/LiquidPipe_Blueprint_Atlas</texPath>
@@ -120,12 +114,8 @@
     </researchPrerequisites>
   </ThingDef>
 
-  <ThingDef ParentName="PhobosChemistry_LiquidPipeBase">
-    <defName>PhobosChemistry_LiquidPipe</defName>
-    <label>liquid pipe</label>
-    <description>A thick steel pipe for liquids: rocket kerosene, chemfuel, the heavy cut or liquid oxygen. It takes the colour of what runs in it, carries one liquid at a time and can never be laid where it would join two. It never joins a gas pipe, so the two can cross. It goes under walls and doors, and holds nothing itself, so breaking one spills nothing.</description>
+  <ThingDef ParentName="PhobosChemistry_LiquidPipeBase" Name="PhobosChemistry_LiquidPipeVisible" Abstract="True">
     <drawerType>MapMeshOnly</drawerType>
-    <uiOrder>102</uiOrder>
     <statBases>
       <MaxHitPoints>120</MaxHitPoints>
       <WorkToBuild>80</WorkToBuild>
@@ -137,12 +127,8 @@
     </costList>
   </ThingDef>
 
-  <ThingDef ParentName="PhobosChemistry_LiquidPipeBase">
-    <defName>PhobosChemistry_LiquidPipeUnderFloor</defName>
-    <label>liquid pipe under the floor</label>
-    <description>The same liquid pipe, laid in a trench where nobody sees it or trips over it. It shows while liquid pipes or machines that join them are being placed.</description>
+  <ThingDef ParentName="PhobosChemistry_LiquidPipeBase" Name="PhobosChemistry_LiquidPipeHidden" Abstract="True">
     <drawerType>None</drawerType>
-    <uiOrder>103</uiOrder>
     <statBases>
       <MaxHitPoints>120</MaxHitPoints>
       <WorkToBuild>300</WorkToBuild>
@@ -161,11 +147,9 @@
     </building>
   </ThingDef>
 
-  <!-- Its picture is a pipe with the valve on it, a cell wide, in a square a quarter wider, so that the lever has room when it stands across. Shut is GasValve_Off. -->
-  <ThingDef ParentName="BuildingBase">
-    <defName>PhobosChemistry_GasValve</defName>
-    <label>gas valve</label>
-    <description>A valve in a gas pipe, with a lever somebody must go and turn. Open, the gas goes through it. Shut, it parts the pipe in two, so a store can be kept for later or two runs of one gas kept apart. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+  <!-- A valve's picture is a pipe with the valve on it, a cell wide, in a square a quarter wider, so that the lever has room when it stands across. Shut is
+       GasValve_Off. The liquid valve uses the same picture. -->
+  <ThingDef ParentName="BuildingBase" Name="PhobosChemistry_ValveBase" Abstract="True">
     <thingClass>Phobos.Framework.Plants.Building_PhobosGasValve</thingClass>
     <category>Building</category>
     <graphicData>
@@ -188,19 +172,12 @@
     <drawerType>MapMeshOnly</drawerType>
     <tickerType>Never</tickerType>
     <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
-    <designationCategory>PhobosChemistry_Architect</designationCategory>
     <uiOrder>101</uiOrder>
-    <researchPrerequisites>
-      <li>PhobosResearch_NitrogenFixing</li>
-    </researchPrerequisites>
     <placeWorkers>
       <li>Phobos.Framework.Plants.PlaceWorker_PhobosGasPipe</li>
     </placeWorkers>
     <rotatable>true</rotatable>
     <selectable>true</selectable>
-    <replaceTags>
-      <li>PhobosGasPipe</li>
-    </replaceTags>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
     <constructEffect>ConstructMetal</constructEffect>
@@ -225,5 +202,592 @@
     <modExtensions>
       <li Class="Phobos.Framework.Plants.PhobosValveSoundExtension"><turned>PhobosChemistry_GasValve</turned></li>
     </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_ValveBase" Name="PhobosChemistry_GasValveBase" Abstract="True">
+    <designationCategory>PhobosChemistry_Architect</designationCategory>
+    <researchPrerequisites>
+      <li>PhobosResearch_NitrogenFixing</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_ValveBase" Name="PhobosChemistry_LiquidValveBase" Abstract="True">
+    <designationCategory>PhobosChemistry_Architect</designationCategory>
+    <researchPrerequisites>
+      <li>PhobosResearch_RocketPropellants</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+  </ThingDef>
+
+  <!-- hydrogen -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesHydrogen</defName>
+    <label>hydrogen pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_GasPipeVisible">
+    <defName>PhobosChemistry_PipeHydrogen</defName>
+    <label>hydrogen pipe</label>
+    <description>A steel pipe for hydrogen, painted its colour. It joins only hydrogen pipes and the machines that make, keep or use hydrogen, so it can run beside or across pipes of anything else. It goes under walls and doors, and holds nothing itself, so breaking one lets nothing out.</description>
+    <uiOrder>100</uiOrder>
+    <uiIconColor>(228, 233, 240)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesHydrogen</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Hydrogen</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_Hydrogen</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasPipeHidden">
+    <defName>PhobosChemistry_PipeHydrogenUnderFloor</defName>
+    <label>hydrogen pipe under the floor</label>
+    <description>A hydrogen pipe laid in a trench where nobody sees it or trips over it. It shows while pipes, valves or machines that join them are being placed.</description>
+    <uiOrder>101</uiOrder>
+    <uiIconColor>(228, 233, 240)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesHydrogen</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Hydrogen</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_Hydrogen</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasValveBase">
+    <defName>PhobosChemistry_ValveHydrogen</defName>
+    <label>hydrogen valve</label>
+    <description>A valve in a hydrogen pipe, with a lever somebody must go and turn. Open, hydrogen goes through it. Shut, it parts the pipe in two, so a store can be kept for later or two runs kept apart. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <uiOrder>102</uiOrder>
+    <uiIconColor>(228, 233, 240)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesHydrogen</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Hydrogen</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_Hydrogen</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- nitrogen -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesNitrogen</defName>
+    <label>nitrogen pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_GasPipeVisible">
+    <defName>PhobosChemistry_PipeNitrogen</defName>
+    <label>nitrogen pipe</label>
+    <description>A steel pipe for nitrogen, painted its colour. It joins only nitrogen pipes and the machines that make, keep or use nitrogen, so it can run beside or across pipes of anything else. It goes under walls and doors, and holds nothing itself, so breaking one lets nothing out.</description>
+    <uiOrder>103</uiOrder>
+    <uiIconColor>(104, 150, 196)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesNitrogen</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Nitrogen</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_Nitrogen</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasPipeHidden">
+    <defName>PhobosChemistry_PipeNitrogenUnderFloor</defName>
+    <label>nitrogen pipe under the floor</label>
+    <description>A nitrogen pipe laid in a trench where nobody sees it or trips over it. It shows while pipes, valves or machines that join them are being placed.</description>
+    <uiOrder>104</uiOrder>
+    <uiIconColor>(104, 150, 196)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesNitrogen</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Nitrogen</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_Nitrogen</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasValveBase">
+    <defName>PhobosChemistry_ValveNitrogen</defName>
+    <label>nitrogen valve</label>
+    <description>A valve in a nitrogen pipe, with a lever somebody must go and turn. Open, nitrogen goes through it. Shut, it parts the pipe in two, so a store can be kept for later or two runs kept apart. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <uiOrder>105</uiOrder>
+    <uiIconColor>(104, 150, 196)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesNitrogen</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Nitrogen</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_Nitrogen</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- carbon dioxide -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesCarbonDioxide</defName>
+    <label>carbon dioxide pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_GasPipeVisible">
+    <defName>PhobosChemistry_PipeCarbonDioxide</defName>
+    <label>carbon dioxide pipe</label>
+    <description>A steel pipe for carbon dioxide, painted its colour. It joins only carbon dioxide pipes and the machines that make, keep or use carbon dioxide, so it can run beside or across pipes of anything else. It goes under walls and doors, and holds nothing itself, so breaking one lets nothing out.</description>
+    <uiOrder>106</uiOrder>
+    <uiIconColor>(150, 178, 120)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesCarbonDioxide</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_CarbonDioxide</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_CarbonDioxide</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasPipeHidden">
+    <defName>PhobosChemistry_PipeCarbonDioxideUnderFloor</defName>
+    <label>carbon dioxide pipe under the floor</label>
+    <description>A carbon dioxide pipe laid in a trench where nobody sees it or trips over it. It shows while pipes, valves or machines that join them are being placed.</description>
+    <uiOrder>107</uiOrder>
+    <uiIconColor>(150, 178, 120)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesCarbonDioxide</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_CarbonDioxide</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_CarbonDioxide</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasValveBase">
+    <defName>PhobosChemistry_ValveCarbonDioxide</defName>
+    <label>carbon dioxide valve</label>
+    <description>A valve in a carbon dioxide pipe, with a lever somebody must go and turn. Open, carbon dioxide goes through it. Shut, it parts the pipe in two, so a store can be kept for later or two runs kept apart. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <uiOrder>108</uiOrder>
+    <uiIconColor>(150, 178, 120)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesCarbonDioxide</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_CarbonDioxide</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_CarbonDioxide</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ammonia -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesAmmonia</defName>
+    <label>ammonia pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_GasPipeVisible">
+    <defName>PhobosChemistry_PipeAmmonia</defName>
+    <label>ammonia pipe</label>
+    <description>A steel pipe for ammonia, painted its colour. It joins only ammonia pipes and the machines that make, keep or use ammonia, so it can run beside or across pipes of anything else. It goes under walls and doors, and holds nothing itself, so breaking one lets nothing out.</description>
+    <uiOrder>109</uiOrder>
+    <uiIconColor>(240, 200, 70)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesAmmonia</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Ammonia</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_Ammonia</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasPipeHidden">
+    <defName>PhobosChemistry_PipeAmmoniaUnderFloor</defName>
+    <label>ammonia pipe under the floor</label>
+    <description>A ammonia pipe laid in a trench where nobody sees it or trips over it. It shows while pipes, valves or machines that join them are being placed.</description>
+    <uiOrder>110</uiOrder>
+    <uiIconColor>(240, 200, 70)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesAmmonia</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Ammonia</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_Ammonia</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasValveBase">
+    <defName>PhobosChemistry_ValveAmmonia</defName>
+    <label>ammonia valve</label>
+    <description>A valve in a ammonia pipe, with a lever somebody must go and turn. Open, ammonia goes through it. Shut, it parts the pipe in two, so a store can be kept for later or two runs kept apart. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <uiOrder>111</uiOrder>
+    <uiIconColor>(240, 200, 70)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesAmmonia</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Ammonia</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_Ammonia</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- bottled gas -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesBottledGas</defName>
+    <label>bottled gas pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_GasPipeVisible">
+    <defName>PhobosChemistry_PipeBottledGas</defName>
+    <label>bottled gas pipe</label>
+    <description>A steel pipe for bottled gas, painted its colour. It joins only bottled gas pipes and the machines that make, keep or use bottled gas, so it can run beside or across pipes of anything else. It goes under walls and doors, and holds nothing itself, so breaking one lets nothing out.</description>
+    <uiOrder>112</uiOrder>
+    <uiIconColor>(232, 196, 120)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesBottledGas</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_BottledGas</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_BottledGas</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasPipeHidden">
+    <defName>PhobosChemistry_PipeBottledGasUnderFloor</defName>
+    <label>bottled gas pipe under the floor</label>
+    <description>A bottled gas pipe laid in a trench where nobody sees it or trips over it. It shows while pipes, valves or machines that join them are being placed.</description>
+    <uiOrder>113</uiOrder>
+    <uiIconColor>(232, 196, 120)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesBottledGas</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_BottledGas</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_BottledGas</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_GasValveBase">
+    <defName>PhobosChemistry_ValveBottledGas</defName>
+    <label>bottled gas valve</label>
+    <description>A valve in a bottled gas pipe, with a lever somebody must go and turn. Open, bottled gas goes through it. Shut, it parts the pipe in two, so a store can be kept for later or two runs kept apart. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <uiOrder>114</uiOrder>
+    <uiIconColor>(232, 196, 120)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesBottledGas</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_BottledGas</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosGas_BottledGas</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- rocket kerosene -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesRocketKerosene</defName>
+    <label>rocket kerosene pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_LiquidPipeVisible">
+    <defName>PhobosChemistry_PipeRocketKerosene</defName>
+    <label>rocket kerosene pipe</label>
+    <description>A thick steel pipe for rocket kerosene, painted its colour. It joins only rocket kerosene pipes and the machines that make, keep or use rocket kerosene, so it can run beside or across pipes of anything else. It goes under walls and doors, and holds nothing itself, so breaking one spills nothing.</description>
+    <uiOrder>115</uiOrder>
+    <uiIconColor>(110, 150, 210)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesRocketKerosene</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_RocketKerosene</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_RocketKerosene</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_LiquidPipeHidden">
+    <defName>PhobosChemistry_PipeRocketKeroseneUnderFloor</defName>
+    <label>rocket kerosene pipe under the floor</label>
+    <description>A rocket kerosene pipe laid in a trench where nobody sees it or trips over it. It shows while pipes, valves or machines that join them are being placed.</description>
+    <uiOrder>116</uiOrder>
+    <uiIconColor>(110, 150, 210)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesRocketKerosene</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_RocketKerosene</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_RocketKerosene</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_LiquidValveBase">
+    <defName>PhobosChemistry_ValveRocketKerosene</defName>
+    <label>rocket kerosene valve</label>
+    <description>A valve in a rocket kerosene pipe, with a lever somebody must go and turn. Open, rocket kerosene goes through it. Shut, it parts the pipe in two, so a store can be kept for later or two runs kept apart. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <uiOrder>117</uiOrder>
+    <uiIconColor>(110, 150, 210)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesRocketKerosene</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_RocketKerosene</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_RocketKerosene</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- chemfuel -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesChemfuel</defName>
+    <label>chemfuel pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_LiquidPipeVisible">
+    <defName>PhobosChemistry_PipeChemfuel</defName>
+    <label>chemfuel pipe</label>
+    <description>A thick steel pipe for chemfuel, painted its colour. It joins only chemfuel pipes and the machines that make, keep or use chemfuel, so it can run beside or across pipes of anything else. It goes under walls and doors, and holds nothing itself, so breaking one spills nothing.</description>
+    <uiOrder>118</uiOrder>
+    <uiIconColor>(196, 84, 58)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesChemfuel</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Chemfuel</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_Chemfuel</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_LiquidPipeHidden">
+    <defName>PhobosChemistry_PipeChemfuelUnderFloor</defName>
+    <label>chemfuel pipe under the floor</label>
+    <description>A chemfuel pipe laid in a trench where nobody sees it or trips over it. It shows while pipes, valves or machines that join them are being placed.</description>
+    <uiOrder>119</uiOrder>
+    <uiIconColor>(196, 84, 58)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesChemfuel</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Chemfuel</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_Chemfuel</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_LiquidValveBase">
+    <defName>PhobosChemistry_ValveChemfuel</defName>
+    <label>chemfuel valve</label>
+    <description>A valve in a chemfuel pipe, with a lever somebody must go and turn. Open, chemfuel goes through it. Shut, it parts the pipe in two, so a store can be kept for later or two runs kept apart. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <uiOrder>120</uiOrder>
+    <uiIconColor>(196, 84, 58)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesChemfuel</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_Chemfuel</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_Chemfuel</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- heavy cut -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesHeavyCut</defName>
+    <label>heavy cut pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_LiquidPipeVisible">
+    <defName>PhobosChemistry_PipeHeavyCut</defName>
+    <label>heavy cut pipe</label>
+    <description>A thick steel pipe for heavy cut, painted its colour. It joins only heavy cut pipes and the machines that make, keep or use heavy cut, so it can run beside or across pipes of anything else. It goes under walls and doors, and holds nothing itself, so breaking one spills nothing.</description>
+    <uiOrder>121</uiOrder>
+    <uiIconColor>(176, 122, 50)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesHeavyCut</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_HeavyCut</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_HeavyCut</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_LiquidPipeHidden">
+    <defName>PhobosChemistry_PipeHeavyCutUnderFloor</defName>
+    <label>heavy cut pipe under the floor</label>
+    <description>A heavy cut pipe laid in a trench where nobody sees it or trips over it. It shows while pipes, valves or machines that join them are being placed.</description>
+    <uiOrder>122</uiOrder>
+    <uiIconColor>(176, 122, 50)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesHeavyCut</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_HeavyCut</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_HeavyCut</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_LiquidValveBase">
+    <defName>PhobosChemistry_ValveHeavyCut</defName>
+    <label>heavy cut valve</label>
+    <description>A valve in a heavy cut pipe, with a lever somebody must go and turn. Open, heavy cut goes through it. Shut, it parts the pipe in two, so a store can be kept for later or two runs kept apart. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <uiOrder>123</uiOrder>
+    <uiIconColor>(176, 122, 50)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesHeavyCut</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_HeavyCut</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_HeavyCut</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- liquid oxygen -->
+  <DesignatorDropdownGroupDef>
+    <defName>PhobosChemistry_PipesLiquidOxygen</defName>
+    <label>liquid oxygen pipes</label>
+  </DesignatorDropdownGroupDef>
+  <ThingDef ParentName="PhobosChemistry_LiquidPipeVisible">
+    <defName>PhobosChemistry_PipeLiquidOxygen</defName>
+    <label>liquid oxygen pipe</label>
+    <description>A thick steel pipe for liquid oxygen, painted its colour. It joins only liquid oxygen pipes and the machines that make, keep or use liquid oxygen, so it can run beside or across pipes of anything else. It goes under walls and doors, and holds nothing itself, so breaking one spills nothing.</description>
+    <uiOrder>124</uiOrder>
+    <uiIconColor>(140, 214, 250)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesLiquidOxygen</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_LiquidOxygen</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_LiquidOxygen</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_LiquidPipeHidden">
+    <defName>PhobosChemistry_PipeLiquidOxygenUnderFloor</defName>
+    <label>liquid oxygen pipe under the floor</label>
+    <description>A liquid oxygen pipe laid in a trench where nobody sees it or trips over it. It shows while pipes, valves or machines that join them are being placed.</description>
+    <uiOrder>125</uiOrder>
+    <uiIconColor>(140, 214, 250)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesLiquidOxygen</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_LiquidOxygen</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_LiquidOxygen</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_LiquidValveBase">
+    <defName>PhobosChemistry_ValveLiquidOxygen</defName>
+    <label>liquid oxygen valve</label>
+    <description>A valve in a liquid oxygen pipe, with a lever somebody must go and turn. Open, liquid oxygen goes through it. Shut, it parts the pipe in two, so a store can be kept for later or two runs kept apart. It joins pipes only at its two ends, and it must lie in the open, where its lever can be reached.</description>
+    <uiOrder>126</uiOrder>
+    <uiIconColor>(140, 214, 250)</uiIconColor>
+    <designatorDropdown>PhobosChemistry_PipesLiquidOxygen</designatorDropdown>
+    <replaceTags>
+      <li>PhobosPipe_LiquidOxygen</li>
+    </replaceTags>
+    <modExtensions>
+      <li Class="Phobos.Framework.Plants.PhobosPipeCarries"><good>PhobosLiquid_LiquidOxygen</good></li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- The single pipes of before (Chemistry 0.1.0 to 0.23.0): one gas pipe and one liquid pipe for every good, which took the colour of what their machines put
+       in them. They are no longer built; a save's are turned into their goods' own pieces as soon as it plays (D'thorga Framework 0.805.0), and a run that
+       carried nothing, or two goods at once, is taken up and its steel left where it lay. They keep their defNames, as saves name them. -->
+  <ThingDef ParentName="PhobosChemistry_PipeShape">
+    <defName>PhobosChemistry_GasPipe</defName>
+    <label>old gas pipe</label>
+    <description>A gas pipe from before each gas had pipes of its own. It turns into the pipe of what it carried as soon as the colony is played.</description>
+    <drawerType>MapMeshOnly</drawerType>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>60</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>2</Steel>
+    </costList>
+    <replaceTags>
+      <li>PhobosGasPipe</li>
+    </replaceTags>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_PipeShape">
+    <defName>PhobosChemistry_GasPipeUnderFloor</defName>
+    <label>old gas pipe under the floor</label>
+    <description>A gas pipe under the floor from before each gas had pipes of its own. It turns into the pipe of what it carried as soon as the colony is played.</description>
+    <drawerType>None</drawerType>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>240</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <costList>
+      <Steel>3</Steel>
+    </costList>
+    <replaceTags>
+      <li>PhobosGasPipe</li>
+    </replaceTags>
+    <building>
+      <ai_neverTrashThis>true</ai_neverTrashThis>
+      <isTargetable>false</isTargetable>
+      <expandHomeArea>false</expandHomeArea>
+      <canBeDamagedByAttacks>false</canBeDamagedByAttacks>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_PipeShape">
+    <defName>PhobosChemistry_LiquidPipe</defName>
+    <label>old liquid pipe</label>
+    <description>A liquid pipe from before each liquid had pipes of its own. It turns into the pipe of what it carried as soon as the colony is played.</description>
+    <thingClass>Phobos.Framework.Plants.Building_PhobosLiquidPipe</thingClass>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Linked/LiquidPipe_Atlas</texPath>
+      <linkFlags Inherit="False">
+        <li>Custom8</li>
+      </linkFlags>
+    </graphicData>
+    <uiIconPath>Phobos/Chemistry/UI/LiquidPipe</uiIconPath>
+    <drawerType>MapMeshOnly</drawerType>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>80</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>3</Steel>
+    </costList>
+    <replaceTags>
+      <li>PhobosLiquidPipe</li>
+    </replaceTags>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_PipeShape">
+    <defName>PhobosChemistry_LiquidPipeUnderFloor</defName>
+    <label>old liquid pipe under the floor</label>
+    <description>A liquid pipe under the floor from before each liquid had pipes of its own. It turns into the pipe of what it carried as soon as the colony is played.</description>
+    <thingClass>Phobos.Framework.Plants.Building_PhobosLiquidPipe</thingClass>
+    <graphicData>
+      <texPath>Phobos/Chemistry/Linked/LiquidPipe_Atlas</texPath>
+      <linkFlags Inherit="False">
+        <li>Custom8</li>
+      </linkFlags>
+    </graphicData>
+    <drawerType>None</drawerType>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToBuild>300</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <costList>
+      <Steel>4</Steel>
+    </costList>
+    <replaceTags>
+      <li>PhobosLiquidPipe</li>
+    </replaceTags>
+    <building>
+      <ai_neverTrashThis>true</ai_neverTrashThis>
+      <isTargetable>false</isTargetable>
+      <expandHomeArea>false</expandHomeArea>
+      <canBeDamagedByAttacks>false</canBeDamagedByAttacks>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosChemistry_ValveBase">
+    <defName>PhobosChemistry_GasValve</defName>
+    <label>old gas valve</label>
+    <description>A gas valve from before each gas had pipes of its own. It turns into the valve of what it carried as soon as the colony is played, open or shut as it was.</description>
+    <replaceTags>
+      <li>PhobosGasPipe</li>
+    </replaceTags>
   </ThingDef>
 </Defs>

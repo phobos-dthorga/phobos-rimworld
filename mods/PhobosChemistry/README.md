@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.23.0, built 18 December 2026 for House D'thorga.
+Version 0.24.0, built 20 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -20,8 +20,11 @@ Version 0.23.0, built 18 December 2026 for House D'thorga.
 - **The hydrogen cell sets the pace.** More of the others gains nothing until it has its second stack.
 - **The hottest parts can be mended only once they are cold.** The machine's window says which, and an alert names a machine that
   is badly worn and still hot.
-- **A pipe carries one gas, or one liquid.** A piece that would join two cannot be placed, and says which two. **Liquid pipe and gas
-  pipe never join**, so they may cross.
+- **Every gas and every liquid has its own pipe**, as the game has one conduit for power: a hydrogen pipe, a chemfuel pipe and so
+  on, each in its colour, under one button each in the Chemistry tab (pipe, pipe under the floor, valve). A pipe joins only its own
+  good's pipes and machines, so **pipes of different goods may run side by side or cross**, and nothing is refused for what it would
+  join. **Pipes laid before 0.24.0 turn into the pipe of what they carried** when the save is played; one that carried nothing is
+  taken up and its steel left where it lay.
 - **Parts wear** by default. To play without it, switch off **Parts of working machines wear** (D'thorga Framework's settings,
   General page).
 - **Quicklime and urea are for D'thorga Farming's fields.** Without that mod they are goods to sell. Rain spoils both: store them
@@ -35,8 +38,8 @@ Version 0.23.0, built 18 December 2026 for House D'thorga.
   **cold sphere** it loses 0.2 % a day.
 - **A fuel tank or cold sphere pulls its goods off the floor as soon as it is built**, leaving 25 about the colony. Set **Leave out**
   in its window before building one beside generators you refuel by hand; switch **Keep by levels** off to leave it alone.
-- **A tank holds one good at a time**: a fuel tank of rocket kerosene takes no chemfuel until it is empty. **A liquid pipe** fills them from the kerosene still, the crude column
-  and the cryogenic air plant; a tank cannot be placed on a pipe of something it cannot keep.
+- **A tank holds one good at a time**: a fuel tank of rocket kerosene takes no chemfuel until it is empty. **A pipe of each liquid** fills them from the kerosene still, the crude column
+  and the cryogenic air plant; a tank beside a pipe of something it cannot keep does not join it.
 - **Tanks leak and burn, always; there is no setting.** Below half its hit points a tank leaks until it is repaired: a fuel tank
   spills fuel puddles that can catch, a cold sphere vents oxygen that makes fires near it fiercer. Its inspect text says how fast,
   and the **Tank leaking** alert names it. **A fuel tank destroyed with fuel in it bursts into flame**, about 9 cells round when
@@ -66,7 +69,7 @@ Version 0.23.0, built 18 December 2026 for House D'thorga.
   least** levels. **An empty tank fills with chemfuel from the pipeline**: untick chemfuel in its window, or keep the pipe
   away, to keep it for rocket kerosene. A tank of rocket kerosene keeps apart. **Rimefeller's machines draw only on Rimefeller's
   tanks**, so keep at least one of them on the pipeline.
-- **The column's gas is flared when no gas pipe takes it**, and the column goes on working.
+- **The column's gas is flared when no bottled gas pipe takes it**, and the column goes on working.
 - **The column's firing goes up to double**, for twice the crude and power, **and to triple once its taller column upgrade is fitted**.
   **Half saves power but makes little kerosene.**
 - **Safe to add to a running colony.**
@@ -85,9 +88,10 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Ammonia converter** | Hydrogen and nitrogen to ammonia, over hot iron at 150 times the air's pressure | 3 by 3 | 280 steel, 8 components | Nitrogen fixing |
 | **Urea works** | Ammonia and carbon dioxide to urea | 3 by 3 | 260 steel, 7 components | Nitrogen fixing |
 | **Gas holder** | Keeps one gas for later: about three days of one hydrogen cell | 3 by 3 | 220 steel, 1 component | Nitrogen fixing |
-| **Gas pipe**, and one **under the floor** | Joins the machines; one kind serves for every gas | 1 | 2 or 3 steel | Nitrogen fixing |
-| **Gas valve** | Parts a pipe in two, by a lever somebody goes and turns | 1 | 15 steel, 1 component | Nitrogen fixing |
-| **Liquid pipe**, and one **under the floor** | Kerosene, chemfuel and liquid oxygen from the machines into the tanks; never joins a gas pipe | 1 | 3 or 4 steel | Rocket propellants |
+| **Hydrogen pipe**, and one **under the floor**; the same for nitrogen, carbon dioxide, ammonia and bottled gas | Joins the machines that make, keep or use that gas | 1 | 2 or 3 steel | Nitrogen fixing |
+| **Hydrogen valve**, and one for each other gas | Parts a pipe in two, by a lever somebody goes and turns | 1 | 15 steel, 1 component | Nitrogen fixing |
+| **Chemfuel pipe**, and one **under the floor**; the same for rocket kerosene, the heavy cut and liquid oxygen | That liquid from the machines into the tanks | 1 | 3 or 4 steel | Rocket propellants |
+| **Chemfuel valve**, and one for each other liquid | Parts a liquid pipe in two, as a gas valve does | 1 | 20 steel, 1 component | Rocket propellants |
 | **Kerosene still** | Chemfuel to rocket kerosene, about 21 kg a day; the rest back as chemfuel | 3 by 2 | 160 steel, 3 components | Rocket propellants |
 | **Cryogenic air plant** | Air to liquid oxygen, about 31 kg a day; its nitrogen to its pipe | 3 by 3 | 280 steel, 8 components | Rocket propellants |
 | **Fuel tank** | Keeps about 8,000 kg of rocket kerosene, or about 7,000 kg of chemfuel; haulers fill it and take it out by its levels | 4 by 4 | 400 steel, 2 components | Rocket propellants |

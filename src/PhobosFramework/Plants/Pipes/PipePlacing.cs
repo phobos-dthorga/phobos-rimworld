@@ -54,7 +54,8 @@ public static class PipeMarks
     {
         if (looks.TryGetValue(kind, out (Graphic, Color)? known)) return known;
         (Graphic, Color)? look = null;
-        ThingDef? def = DefDatabase<ThingDef>.AllDefsListForReading.FirstOrDefault(d =>
+        // A single pipe of before, where the kind has one, gives the bare steel: a good's own pipe is drawn in its colour.
+        ThingDef? def = DefDatabase<ThingDef>.AllDefsListForReading.OrderBy(d => PhobosPipeCarries.Of(d) != null).FirstOrDefault(d =>
             d.drawerType != DrawerType.None && d.thingClass != null && typeof(Building_PhobosGasPipe).IsAssignableFrom(d.thingClass)
             && d.graphicData?.Graphic is Graphic_Linked && PlaceWorker_PhobosGasPipe.KindOf(d) == kind);
         if (def?.graphicData.Graphic is Graphic_Linked linked)
@@ -69,14 +70,17 @@ public static class PipeMarks
 }
 
 /// <summary>
-/// Where a pipe may go, gas, liquid or heated by its class: not on another of its kind, never where it would join two goods, and never where it would bring a holder a
-/// good its plant cannot hold. A pipe of the other kind may lie on the same cell: the two never join.
+/// Where a pipe, a pipe under the floor or a valve may go (Framework 0.805.0: as the game's own conduits, nothing is refused for what it would join, since a pipe
+/// joins only pipes and machines of its own good). Only two things are: a piece of a good on a cell that already has that very piece, and a piece under a
+/// machine that has its own pipe of that kind beneath it. A piece of a good may replace another of its good, the game's own way (their shared replace tag): a
+/// valve set into a pipe, or a pipe sunk under the floor. Pipes of other goods may lie on the same cell: they never join.
 /// </summary>
 public class PlaceWorker_PhobosGasPipe : PlaceWorker
 {
-    /// <summary>Which pipe a Def is, by its class.</summary>
+    /// <summary>Which pipe a Def is: by the good it carries, or, for a single pipe of before, by its class.</summary>
     internal static PipeKind KindOf(BuildableDef def)
     {
+        if (PhobosPipeCarries.Of(def) is { } good) return PhobosPipeCarries.KindOf(good);
         Type? type = (def as ThingDef)?.thingClass;
         return typeof(Building_PhobosHeatedPipe).IsAssignableFrom(type) ? PipeKind.Heated : typeof(Building_PhobosLiquidPipe).IsAssignableFrom(type) ? PipeKind.Liquid : PipeKind.Gas;
     }
@@ -84,41 +88,28 @@ public class PlaceWorker_PhobosGasPipe : PlaceWorker
     public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing? thingToIgnore = null, Thing? thing = null)
     {
         MapComponent_PhobosPipes pipes = MapComponent_PhobosPipes.For(map, KindOf(checkingDef));
-        bool valve = typeof(Building_PhobosGasValve).IsAssignableFrom((checkingDef as ThingDef)?.thingClass);
         // A machine's underside is already laid with its pipe (Framework 0.775.0, as a parked vehicle's own wiring refuses a conduit over it).
         if (pipes.MachineOver(loc) is { } machine && !UndersideRule.PlayerMayLayUnder(hostOwnsNetworkThere: true)) return new AcceptanceReport("PhobosPipe_MachineOwnsUnderside".Translate(machine.parent.LabelShort.Named("MACHINE")));
-        // A pipe of the same kind may replace another of its kind, the game's own way (their shared replace tag): a valve set into a pipe, or a pipe sunk under
-        // the floor. The same piece over itself is refused.
-        if (pipes.PieceAt(loc) is { } here && UndersideRule.Meets(sameNetworkHere: true, GenConstruct.CanReplace(checkingDef, here.def, null, here.Stuff)) == PieceMeeting.Refused)
+        if (pipes.PieceAt(loc, PhobosPipeCarries.Of(checkingDef)?.defName ?? "") is { } here && UndersideRule.Meets(sameNetworkHere: true, GenConstruct.CanReplace(checkingDef, here.def, null, here.Stuff)) == PieceMeeting.Refused)
             return new AcceptanceReport("PhobosPipe_AlreadyHere".Translate(here.LabelShort.Named("PIPE")));
-        return pipes.MayLay(loc, valve ? rot : null);
+        return AcceptanceReport.WasAccepted;
     }
 
     public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing? thing = null) =>
         MapComponent_PhobosPipes.For(Find.CurrentMap, KindOf(def)).DrawWhilePlacing();
 }
 
-/// <summary>On a machine with ports: shows the hidden pipes while it is placed, and refuses a place where its edges would meet a pipe with another good.</summary>
+/// <summary>
+/// On a machine with ports: shows the hidden pipes while it is placed. Since Framework 0.805.0 it refuses nothing: each store joins only the pipes of its own
+/// good, so a machine may stand beside any pipe, as the game's own buildings stand beside any conduit.
+/// </summary>
 public class PlaceWorker_PhobosPlantPorts : PlaceWorker
 {
     static PhobosPlantDef? PlantOf(BuildableDef def) => (def as ThingDef)?.GetCompProperties<CompProperties_PhobosPlant>()?.plant;
 
-    static IEnumerable<PipeKind> KindsOf(PhobosPlantDef plant) => plant.ports.Select(port => port.Kind).Distinct();
-
-    public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing? thingToIgnore = null, Thing? thing = null)
-    {
-        if (PlantOf(checkingDef) is not { } plant) return AcceptanceReport.WasAccepted;
-        foreach (PipeKind kind in KindsOf(plant))
-        {
-            AcceptanceReport report = MapComponent_PhobosPipes.For(map, kind).MayPlace((ThingDef)checkingDef, plant, loc, rot);
-            if (!report.Accepted) return report;
-        }
-        return AcceptanceReport.WasAccepted;
-    }
-
     public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing? thing = null)
     {
         if (PlantOf(def) is not { } plant) return;
-        foreach (PipeKind kind in KindsOf(plant)) MapComponent_PhobosPipes.For(Find.CurrentMap, kind).DrawWhilePlacing();
+        foreach (PipeKind kind in plant.ports.Select(port => port.Kind).Distinct()) MapComponent_PhobosPipes.For(Find.CurrentMap, kind).DrawWhilePlacing();
     }
 }

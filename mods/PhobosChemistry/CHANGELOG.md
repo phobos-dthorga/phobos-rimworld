@@ -4,6 +4,25 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-20 - Draft
+
+Needs D'thorga Framework 0.805.0. From the owner's report of 20 Dec 2026 ("It is an absolute nightmare to run pipes in the Chemistry mod
+right now ... a pipe for every kind of liquid, every kind of gas") and their answers the same day (docs/development/chemistry.md, CH2). Each
+pipe's colour is the agent's, from its good's own colour. No setting is new or changed.
+
+### Added
+
+- **A pipe, a pipe under the floor and a valve for each of the nine gases and liquids**: hydrogen, nitrogen, carbon dioxide, ammonia,
+  bottled gas, rocket kerosene, chemfuel, heavy cut and liquid oxygen. Each good's three pieces share one button in the Architect menu,
+  drawn in its own colour.
+- **Liquids have valves too**, as gases always had.
+- **The asphalt pipe has a button of its own** beside the others (with Rimefeller).
+
+### Save compatibility
+
+- Old gas and liquid pipes turn into the pipe of what they carried when the save loads; one that carried nothing is taken up and gives its
+  steel back. The old pieces can no longer be built.
+
 ## [0.23.0] - 2026-12-18 - Draft
 
 Needs D'thorga Framework 0.777.0. On the owner's card pu-vehicles-our-pipes of 18 Dec 2026. No setting is new or changed. The chemfuel's
