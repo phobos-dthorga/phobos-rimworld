@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "pt",
+    "title": "Drawn patterns",
+    "records": [
+      "docs/development/drawn-patterns.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "pt-s1",
+      "name": "The drawer in phobos-modkit: stripes, planks and tread, seamless by construction, for every game",
+      "state": "firm",
+      "go": "waits",
+      "rows": [
+        "PT1",
+        "PT2",
+        "PT7"
+      ],
+      "touches": [
+        {
+          "repository": "phobos-modkit",
+          "path": "python/phobos_modkit/"
+        },
+        {
+          "repository": "phobos-modkit",
+          "path": "docs/"
+        }
+      ]
+    },
+    {
+      "id": "pt-s2",
+      "name": "Her deck plating drawn at three scales, offered on the Picks page and judged in play",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "pt-s1"
+      ],
+      "rows": [
+        "PT4",
+        "PT5",
+        "PT6"
+      ],
+      "touches": [
+        "scripts/art/",
+        "config/art-audit.json",
+        "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/",
+        "assets/records/PhobosSubmarines/",
+        "assets/phobos-submarines/requests/",
+        "mods/PhobosSubmarines/CHANGELOG.md"
+      ]
+    },
+    {
+      "id": "pt-s3",
+      "name": "Colour and grain from an AI try, then her mat and wood deck redrawn with it",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "pt-s2"
+      ],
+      "rows": [
+        "PT3"
+      ],
+      "touches": [
+        {
+          "repository": "phobos-modkit",
+          "path": "python/phobos_modkit/"
+        },
+        "scripts/art/",
+        "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/",
+        "assets/records/PhobosSubmarines/",
+        "mods/PhobosSubmarines/CHANGELOG.md"
+      ]
+    },
+    {
+      "id": "pt-s4",
+      "name": "A next game's floors",
+      "state": "sketch",
+      "rows": [
+        "PT8"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,63 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "pt-first-try",
+      "question": "Try drawn patterns first on her deck plating?",
+      "context": "A surface that repeats, such as a floor, can be drawn by a script so it lays without seams by construction, instead of being trimmed and blended after the AI draws it, as her mat and wood deck were. Her deck plating is pure geometry (a diamond tread), and drawing it at three scales would also answer how many pixels the game draws a cell of floor at: 64 is the agent's guess, used by all three of her floors.",
+      "options": [
+        {
+          "id": "deck-plating",
+          "label": "Her deck plating first",
+          "detail": "Drawn at 48, 64 and 96 pixels a cell, offered on the Picks page and judged on her deck in play; the scale you pick is used for every floor of ours"
+        },
+        {
+          "id": "all-floors",
+          "label": "All three of her floors at once",
+          "detail": "Her deck plating, rubber mat and wood deck drawn together, at the scale used now"
+        },
+        {
+          "id": "not-now",
+          "label": "Not now",
+          "detail": "The record stays as a design, and her floors stay as shipped"
+        }
+      ],
+      "lean": "deck-plating",
+      "why": "It needs no AI picture at all, so it tests the drawing on its own, and its scale question applies to every floor after it",
+      "from": "docs/development/drawn-patterns.md",
+      "asked": "2026-12-19",
+      "slices": [
+        "pt-s2"
+      ]
+    },
+    {
+      "id": "pt-mix",
+      "question": "Should a drawn pattern take its colours and grain from an AI try?",
+      "context": "The script draws the pattern's structure exactly: ribs, planks, seams. Its colours, and the grain of wood or worn metal, can come from an AI try of the same surface, or from the style's palette alone. RimWorld's own floors are hand-painted, so a pattern drawn alone can look too clean beside them.",
+      "options": [
+        {
+          "id": "mix",
+          "label": "The mix",
+          "detail": "Colours sampled from an AI try, and patches of its grain laid into each plank or plate, chosen by a fixed seed so the same picture is drawn every time"
+        },
+        {
+          "id": "drawn-alone",
+          "label": "Drawn alone",
+          "detail": "No AI picture at all: colours from the style's palette, with grain drawn by the script"
+        },
+        {
+          "id": "per-surface",
+          "label": "Decide per surface",
+          "detail": "Each request says which, such as drawn alone for tread plate and the mix for wood"
+        }
+      ],
+      "lean": "mix",
+      "why": "It keeps the hand-painted look the game's own floors have, while the seams and spacing stay exact",
+      "from": "docs/development/drawn-patterns.md",
+      "asked": "2026-12-19",
+      "slices": [
+        "pt-s3"
+      ]
+    }
+  ]
 }
