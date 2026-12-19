@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.806.1] - 2026-12-20 - Draft
+
+From the owner's report of 20 Dec 2026, with a picture of the satellite launch silos: the pipes under them showed rocket kerosene on some
+cells and liquid oxygen on others ("Please fix this so there's a unique layer for each and for everything else that is to exhibit the same
+problem"). No setting is new or has a new default.
+
+### Fixed
+
+- **Each gas and liquid has a layer of its own under a machine**: a machine that takes two goods on one kind of pipe, as a launch silo takes
+  rocket kerosene and liquid oxygen, no longer shows one pipe that is kerosene on some cells and oxygen on the rest. Laying a pipe shows only
+  that good's pipes under floors and machines; placing or selecting a machine shows each of its goods side by side.
+- **Pipes of two goods on the same cell no longer flicker between each other**: each gas and liquid is drawn at a height of its own, so
+  where two cross or share a cell, the same one is always on top.
+
+### For modders
+
+- PipeLayerRule.Lift and LaneOffset give each good's draw height and its lane under a machine; Building_PhobosGasPipe.DrawPos carries the
+  height, and MapComponent_PhobosPipes.DrawWhilePlacing takes the good being laid.
+
 ## [0.806.0] - 2026-12-20 - Draft
 
 Slice fx-s6 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them

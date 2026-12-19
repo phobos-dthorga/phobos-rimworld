@@ -38,6 +38,42 @@ public static class PipeLayerRule
         return best;
     }
 
+    /// <summary>How many goods of one kind of pipe get a height of their own before two share one: more than any kind has (five gases, four liquids).</summary>
+    public const int GoodsPerKind = 8;
+    /// <summary>
+    /// How far one good's height is above the next, in the game's altitude steps. Three kinds of eight goods stay inside a single step, so every pipe stays
+    /// on the conduits' layer, under the things above it.
+    /// </summary>
+    public const float LiftStep = 0.04f;
+    /// <summary>How far apart, in cells, two goods' pipes are drawn under one machine: the pipe picture is about a third of a cell wide.</summary>
+    public const float LaneSpacing = 0.22f;
+    /// <summary>The widest the lanes under one machine may spread, centre to centre, in cells, so they stay inside the cell.</summary>
+    public const float LanesWidest = 0.6f;
+
+    /// <summary>
+    /// How high a good's pipe is drawn above the conduits' layer, in the game's altitude steps (Framework 0.806.1; the owner's report of 20 Dec 2026: kerosene and
+    /// liquid oxygen pipes on the same cells showed some cells of one and some of the other). Every good of every kind has a height of its own, so pipes of two
+    /// goods on one cell always draw in the same order instead of fighting cell by cell. <paramref name="kind"/> is the pipe's kind, <paramref name="good"/> the
+    /// good's place among the goods of its kind; a pipe that names no good (a single pipe of before) is drawn at the layer itself.
+    /// </summary>
+    public static float Lift(int kind, int? good)
+    {
+        if (good is not { } index) return 0f;
+        int slot = kind * GoodsPerKind + ((index % GoodsPerKind) + GoodsPerKind) % GoodsPerKind + 1;
+        return slot * LiftStep;
+    }
+
+    /// <summary>
+    /// How far a good's lane is from the middle of the cell, in cells, under a machine that shows <paramref name="lanes"/> goods of one kind at once: side by
+    /// side, as on a pipe rack, so each good's pipe can be seen (Framework 0.806.1). One lane is the middle, where the pipes laid beside the machine are.
+    /// </summary>
+    public static float LaneOffset(int lane, int lanes)
+    {
+        if (lanes <= 1) return 0f;
+        float spacing = System.Math.Min(LaneSpacing, LanesWidest / (lanes - 1));
+        return (lane - (lanes - 1) / 2f) * spacing;
+    }
+
     /// <summary>
     /// The one good a run of the single pipes of before carried: the good its stores named, or, where none named one, the good its holders held. Null where it
     /// carried nothing or two goods, so nothing flowed along it then.

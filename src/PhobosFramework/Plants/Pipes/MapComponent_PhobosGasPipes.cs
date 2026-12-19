@@ -416,58 +416,53 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     }
 
     /// <summary>
-    /// The picture of each machine's underside, cell by cell (Framework 0.763.0): joined to its own cells and to each pipe or machine it meets at its edges, each
-    /// edge in the good it joins there, and the rest in the good of its first store on this pipe, or bare where that has none yet. Derived, never saved.
+    /// The picture of each machine's underside, cell by cell and good by good (Framework 0.763.0; one layer for each good since 0.806.1, the owner's report of
+    /// 20 Dec 2026 that a silo's underside showed kerosene on some cells and liquid oxygen on the rest). Each good a machine's stores have on this pipe has its
+    /// own underside, in its colour, joined to the machine's own cells and only to that good's pipes and machines at its edges; a store with no good yet has a
+    /// bare one. <c>lane</c> places each good's layer across the cell when all of a machine's goods are shown at once. Derived, never saved.
     /// </summary>
-    readonly List<(CompPhobosPlant machine, IntVec3 cell, LinkDirections links, PhobosPipedDef? good)> undersides = new();
+    readonly List<(CompPhobosPlant machine, IntVec3 cell, LinkDirections links, PhobosPipedDef? good, float lane)> undersides = new();
 
     void LayUndersides()
     {
         undersides.Clear();
         var placed = new HashSet<(PipeCell at, PipeCell faces, string good)>();
         foreach (PipePort place in places) placed.Add((place.At, place.Faces, place.Gas));
-        var joinedAt = new Dictionary<(CompPhobosPlant, PipeCell), string>();
-        foreach (PipeRun run in runs)
-        {
-            if (run.Ports.Count < 2 && run.Cells.Count == 0) continue;
-            foreach (int i in run.Ports) joinedAt.TryAdd((ports[i].machine, places[i].At), places[i].Gas);
-        }
+        var goods = new List<PhobosPipedDef?>();
         foreach (CompPhobosPlant machine in machines)
         {
-            PhobosPipedDef? whole = null;
-            bool any = false;
+            goods.Clear();
             foreach (PlantPort port in machine.PortsOf(Kind))
             {
-                any = true;
-                whole ??= GoodOf(machine, port);
+                PhobosPipedDef? good = GoodOf(machine, port);
+                if (!goods.Contains(good)) goods.Add(good);
             }
-            if (!any) continue;
+            if (goods.Count == 0) continue;
+            // The same order wherever the machine is shown: its goods by their heights, a bare store last.
+            goods.Sort((a, b) => a == null ? (b == null ? 0 : 1) : b == null ? -1 : a.index.CompareTo(b.index));
             CellRect rect = machine.parent.OccupiedRect();
-            foreach (IntVec3 cell in rect)
+            for (int g = 0; g < goods.Count; g++)
             {
-                PipeCell at = Cell(cell);
-                int links = 0;
-                for (int i = 0, bit = 1; i < 4; i++, bit *= 2)
+                PhobosPipedDef? good = goods[g];
+                float lane = PipeLayerRule.LaneOffset(g, goods.Count);
+                foreach (IntVec3 cell in rect)
                 {
-                    IntVec3 next = cell + GenAdj.CardinalDirections[i];
-                    if (rect.Contains(next) || (next.InBounds(map) && JoinsOut(at, Cell(next), placed))) links += bit;
+                    PipeCell at = Cell(cell);
+                    int links = 0;
+                    for (int i = 0, bit = 1; i < 4; i++, bit *= 2)
+                    {
+                        IntVec3 next = cell + GenAdj.CardinalDirections[i];
+                        if (rect.Contains(next) || (good != null && next.InBounds(map) && JoinsOut(at, Cell(next), good.defName, placed))) links += bit;
+                    }
+                    undersides.Add((machine, cell, (LinkDirections)links, good, lane));
                 }
-                PhobosPipedDef? good = joinedAt.TryGetValue((machine, at), out string? there) ? Good(there) : whole;
-                undersides.Add((machine, cell, (LinkDirections)links, good));
             }
         }
     }
 
-    /// <summary>Whether a machine's edge cell joins out to the cell beside it, for any good: a pipe of a store's good there, or a store looking back.</summary>
-    bool JoinsOut(PipeCell at, PipeCell faces, HashSet<(PipeCell at, PipeCell faces, string good)> placed)
-    {
-        foreach ((PipeCell, PipeCell, string good) place in placed)
-        {
-            if (place.Item1 != at || place.Item2 != faces || !Meet(at, faces, place.good)) continue;
-            if (laid.ContainsKey((faces, place.good)) || placed.Contains((faces, at, place.good))) return true;
-        }
-        return false;
-    }
+    /// <summary>Whether a machine's edge cell joins out to the cell beside it for one good: a pipe of that good there, or a store of it looking back.</summary>
+    bool JoinsOut(PipeCell at, PipeCell faces, string good, HashSet<(PipeCell at, PipeCell faces, string good)> placed) =>
+        placed.Contains((at, faces, good)) && Meet(at, faces, good) && (laid.ContainsKey((faces, good)) || placed.Contains((faces, at, good)));
 
     /// <summary>Draws the underside of each selected machine with a port of this kind.</summary>
     void DrawSelectedUndersides()
@@ -480,9 +475,9 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
             if (dirty) Build();
             // Seen in play (Framework 0.763.0): a selected machine showed the pipe under it, once for each kind of pipe and machine.
             if (Seen.Wants("framework.pipe-underside", thing, Kind.ToString())) Seen.Note("framework.pipe-underside", thing, thing.def.defName, Kind.ToString());
-            foreach ((CompPhobosPlant owner, IntVec3 cell, LinkDirections links, PhobosPipedDef? good) in undersides)
+            foreach ((CompPhobosPlant owner, IntVec3 cell, LinkDirections links, PhobosPipedDef? good, float lane) in undersides)
             {
-                if (owner == machine) PipeMarks.DrawUnderside(Kind, cell, links, good);
+                if (owner == machine) PipeMarks.DrawUnderside(Kind, cell, links, good, lane);
             }
         }
     }
@@ -957,19 +952,22 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
 
     /// <summary>
     /// Shows the pipes of this kind that lie under floors, and the pipe under every machine with a port of this kind (Framework 0.763.0). Call on a frame while
-    /// something that joins pipes is being placed.
+    /// something that joins pipes is being placed. With <paramref name="only"/>, the pipe of one good being laid (Framework 0.806.1), only that good's layer is
+    /// shown, each underside in the middle of its cells where the pipe being laid will meet it; without, every good, side by side under each machine.
     /// </summary>
-    public void DrawWhilePlacing()
+    public void DrawWhilePlacing(PhobosPipedDef? only = null)
     {
         if (dirty) Build();
         CellRect view = Find.CameraDriver.CurrentViewRect;
         foreach (Building_PhobosGasPipe pipe in laid.Values)
         {
-            if (pipe.UnderFloor && view.Contains(pipe.Position)) PipeMarks.DrawHidden(pipe);
+            if (pipe.UnderFloor && (only == null || pipe.Good == only) && view.Contains(pipe.Position)) PipeMarks.DrawHidden(pipe);
         }
-        foreach ((CompPhobosPlant _, IntVec3 cell, LinkDirections links, PhobosPipedDef? good) in undersides)
+        foreach ((CompPhobosPlant _, IntVec3 cell, LinkDirections links, PhobosPipedDef? good, float lane) in undersides)
         {
-            if (view.Contains(cell)) PipeMarks.DrawUnderside(Kind, cell, links, good);
+            // A store with no good yet may join the pipe being laid, so its bare underside shows too.
+            if (only != null && good != only && good != null) continue;
+            if (view.Contains(cell)) PipeMarks.DrawUnderside(Kind, cell, links, good, only == null ? lane : 0f);
         }
     }
 }

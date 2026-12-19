@@ -17,20 +17,28 @@ namespace Phobos.Framework.Plants;
 /// </summary>
 public static class PipeMarks
 {
-    /// <summary>A pipe under the floor, drawn over it.</summary>
-    public static void DrawHidden(Building_PhobosGasPipe pipe) => Draw(pipe.Position, pipe.Graphic.MatSingleFor(pipe));
+    /// <summary>
+    /// How high above its layer a good's pipe is drawn, in the game's units (Framework 0.806.1, <see cref="PipeLayerRule.Lift"/>): each good has a height of its
+    /// own, so two goods' pipes on one cell never fight over which shows. Nothing for a pipe that names no good.
+    /// </summary>
+    public static float Lift(PipeKind kind, PhobosPipedDef? good) => PipeLayerRule.Lift((int)kind, good?.index) * Altitudes.AltInc;
+
+    /// <summary>A pipe under the floor, drawn over it, at its good's height.</summary>
+    public static void DrawHidden(Building_PhobosGasPipe pipe) => Draw(pipe.Position, pipe.Graphic.MatSingleFor(pipe), Lift(pipe.Kind, pipe.Good), 0f);
 
     /// <summary>
     /// One cell of a machine's underside: the pipe of this kind, joined towards <paramref name="links"/>, in the colour of <paramref name="good"/>, or bare where
-    /// it has none. Nothing is drawn where no pipe of this kind is installed.
+    /// it has none. Since 0.806.1 each good of a machine has an underside of its own, drawn at the good's height and, where several are shown at once, moved
+    /// <paramref name="lane"/> cells across the cell, so they lie side by side. Nothing is drawn where no pipe of this kind is installed.
     /// </summary>
-    public static void DrawUnderside(PipeKind kind, IntVec3 cell, LinkDirections links, PhobosPipedDef? good)
+    public static void DrawUnderside(PipeKind kind, IntVec3 cell, LinkDirections links, PhobosPipedDef? good, float lane = 0f)
     {
-        if (MaterialFor(kind, good) is { } material) Draw(cell, MaterialAtlasPool.SubMaterialFromAtlas(material, links));
+        if (MaterialFor(kind, good) is { } material) Draw(cell, MaterialAtlasPool.SubMaterialFromAtlas(material, links), Lift(kind, good), lane);
     }
 
-    static void Draw(IntVec3 cell, Material material) =>
-        Graphics.DrawMesh(MeshPool.plane10, cell.ToVector3ShiftedWithAltitude(AltitudeLayer.MetaOverlays), Quaternion.identity, material, 0);
+    /// <summary>A mark on a cell, raised by <paramref name="lift"/> and moved <paramref name="lane"/> cells both across and up, so a lane stays a lane along a run whichever way it turns.</summary>
+    static void Draw(IntVec3 cell, Material material, float lift, float lane) =>
+        Graphics.DrawMesh(MeshPool.plane10, cell.ToVector3ShiftedWithAltitude(AltitudeLayer.MetaOverlays) + new Vector3(lane, lift, lane), Quaternion.identity, material, 0);
 
     /// <summary>Each kind's pipe picture and its bare colour, from the first pipe Def of that kind; null where none is installed. Found once.</summary>
     static readonly Dictionary<PipeKind, (Graphic picture, Color bare)?> looks = new();
@@ -95,8 +103,9 @@ public class PlaceWorker_PhobosGasPipe : PlaceWorker
         return AcceptanceReport.WasAccepted;
     }
 
+    /// <summary>Shows the hidden pipes and machine undersides of the good being placed only (Framework 0.806.1), so laying liquid oxygen shows only liquid oxygen.</summary>
     public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing? thing = null) =>
-        MapComponent_PhobosPipes.For(Find.CurrentMap, KindOf(def)).DrawWhilePlacing();
+        MapComponent_PhobosPipes.For(Find.CurrentMap, KindOf(def)).DrawWhilePlacing(PhobosPipeCarries.Of(def));
 }
 
 /// <summary>

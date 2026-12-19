@@ -47,6 +47,12 @@ public class Building_PhobosGasPipe : Building
     /// <summary>The pipes of its kind on its map.</summary>
     public MapComponent_PhobosPipes Network(Map map) => MapComponent_PhobosPipes.For(map, Kind);
 
+    /// <summary>
+    /// Where it is drawn: its cell's middle, at its good's own height on the conduits' layer (Framework 0.806.1, <see cref="PipeMarks.Lift"/>), so a pipe or valve
+    /// of one good on a cell with another good's always draws on the same side of it. Only the height changes.
+    /// </summary>
+    public override Vector3 DrawPos => base.DrawPos + new Vector3(0f, PipeMarks.Lift(Kind, Good), 0f);
+
     protected virtual Color UnfedColour => Unfed;
     public override Color DrawColor => Good?.colour ?? UnfedColour;
     public override Graphic Graphic => linked ??= base.Graphic is Graphic_Linked own ? new Graphic_PhobosGasPipe(own.SubGraphic) : base.Graphic;
@@ -95,10 +101,26 @@ public class Building_PhobosLiquidPipe : Building_PhobosGasPipe
     protected override Color UnfedColour => Unfed;
 }
 
-/// <summary>The pipe's picture, joined to the pipes of its good beside it and to the machines whose edges it lies against.</summary>
+/// <summary>
+/// The pipe's picture, joined to the pipes of its good beside it and to the machines whose edges it lies against. Since Framework 0.806.1 each good is printed
+/// at a height of its own (<see cref="PipeMarks.Lift"/>), so pipes of two goods on one cell always lie in the same order rather than showing one good on some
+/// cells and the other on the rest.
+/// </summary>
 public sealed class Graphic_PhobosGasPipe : Graphic_Linked
 {
     public Graphic_PhobosGasPipe(Graphic subGraphic) : base(subGraphic) { }
+
+    public override void Print(SectionLayer layer, Thing thing, float extraRotation)
+    {
+        if (thing is not Building_PhobosGasPipe pipe)
+        {
+            base.Print(layer, thing, extraRotation);
+            return;
+        }
+        Material mat = LinkedDrawMatFrom(thing, thing.Position);
+        Printer_Plane.PrintPlane(layer, pipe.DrawPos, new Vector2(1f, 1f), mat, extraRotation);
+        if (ShadowGraphic != null) ShadowGraphic.Print(layer, thing, 0f);
+    }
 
     public override bool ShouldLinkWith(IntVec3 c, Thing parent) =>
         parent.Spawned && parent is Building_PhobosGasPipe pipe && pipe.Network(parent.Map).Joined(parent.Position, c, pipe.GoodName);
