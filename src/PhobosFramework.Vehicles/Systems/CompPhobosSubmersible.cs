@@ -66,6 +66,12 @@ public class CompProperties_PhobosSubmersible : VehicleCompProperties
     public float seenToMetres = 20f;
     /// <summary>How many times easier it is to spot on the move.</summary>
     public float movingSpotFactor = 3f;
+    /// <summary>How many times easier a hull with a ladder is to see while it snorkels (Framework 0.807.0; FX23 of docs/development/more-effects.md, the
+    /// owner's card fx-feather-seen): the haze of its exhaust over the water. Authored [A], a figure to revise.</summary>
+    public float snorkelSpotFactor = 2f;
+    /// <summary>Where its masts stand, as a share of half its length ahead of its middle (behind, negative): the periscope's feather and the snorkel's
+    /// exhaust are drawn from there (Framework 0.807.0, FX21 and FX23). Authored [A]: 0, amidships, as a middle of what boats do.</summary>
+    public float mastsForwardShare;
     /// <summary>What is left of a watcher's sight on the darkest night, as a share of daylight.</summary>
     public float darkSpotFloor = 0.5f;
     /// <summary>How noisy and easy to see this design is: below 1 is quieter. An upgrade or a small hull would lower it.</summary>
@@ -142,6 +148,9 @@ public class CompPhobosSubmersible : VehicleComp
     bool trappedTold;
     // How near the watchers on its map are to spotting it, 0 to 1 (SF9). Not saved: it fades within a minute, and a load starts it at nothing.
     double exposure;
+    // Whether it snorkels now (FX23): charging under with its masts up, by a plant that burns air. Worked out again at each rare tick, not saved,
+    // so the looks read a field rather than the batteries each pass.
+    bool snorkelling;
     // Where it is on its depth ladder, or the rung it is moving from, and the rung it is moving to (Framework 0.729.0). Read from the old phase
     // in a save made before them: a missing key loads as UnsetRung.
     int rung;
@@ -539,10 +548,13 @@ public class CompPhobosSubmersible : VehicleComp
         IntVec3 at = Vehicle.Position;
         bool shallow = ShallowEnoughToSee;
         double noise = DiveRule.Noise(Props.noise, settled, Props.settledNoiseFactor);
+        // What her wake shows (FX21, FX23; the owner's card fx-feather-seen): with a ladder, the feather of masts moving and a snorkel's haze; without,
+        // the move as before.
+        double wake = WakeRule.SeenFactor(Ladder != null, MastsUp, moving, snorkelling, Props.movingSpotFactor, Props.snorkelSpotFactor);
         double gain = 0;
         foreach (IAttackTarget watcher in Vehicle.Map.attackTargetsCache.GetPotentialTargetsFor(Vehicle))
         {
-            double adds = FindingRule.SightGain(Props.exposurePerLook, watcher.Thing.Position.DistanceTo(at), Props.spotRange, visibility, moving, Props.movingSpotFactor, noise, shallow);
+            double adds = FindingRule.SightGain(Props.exposurePerLook, watcher.Thing.Position.DistanceTo(at), Props.spotRange, visibility, wake, noise, shallow);
             if (adds <= 0 || !CanWatch(watcher)) continue;
             gain += adds;
             if (exposure + gain >= 1) break;
@@ -672,7 +684,9 @@ public class CompPhobosSubmersible : VehicleComp
         DivePhase burning = ReservePhase;
         reserve = DiveRule.ReserveAfter(before, Capacity, hours, burning, Moving, Props.moveBurnFactor, Props.rechargeFactor, settled ? Props.settledBurnFactor : 1f);
         bool held = HeldDown;
-        if (Batteries is { } batteries) shedDepth = BoatReserveRule.Depth(batteries.ChargeShare, batteries.Charging, shedDepth);
+        DiveReserveReading? reading = Batteries;
+        if (reading is { } batteries) shedDepth = BoatReserveRule.Depth(batteries.ChargeShare, batteries.Charging, shedDepth);
+        snorkelling = reading is { Charging: true, BurnsAir: true } && MastsUp;
         // On real batteries, her air is her air plant's, breathed by her rooms' host; the hull's own stale air is for hulls without (SF5).
         bool ownAir = Batteries == null;
         if (ownAir && DiveRule.BreathingStaleAir(burning, before, held)) BreatheStaleAir(hours);
@@ -853,6 +867,19 @@ public class CompPhobosSubmersible : VehicleComp
 
     /// <summary>Whether it is under way now: on a map by its own motion, in a caravan by the caravan's.</summary>
     bool UnderWay => Caravan is { } caravan ? caravan.pather.MovingNow : Moving;
+
+    /// <summary>Whether its masts are up (Framework 0.807.0, FX21): under, at a rung where masts can be raised, or moving between two such rungs. A hull
+    /// with no ladder raises none under.</summary>
+    public bool MastsUp => Down && RungAt(rung).Masts && RungAt(targetRung).Masts;
+
+    /// <summary>Whether it snorkels now (FX23): charging under with its masts up, by a plant that burns air. As of the last rare tick.</summary>
+    public bool Snorkelling => snorkelling;
+
+    /// <summary>How far through the move between rungs it is, 0 to 1; 1 when it holds a rung (Framework 0.807.0, FX20: the dive's spray, then the foam).</summary>
+    public float MoveProgress => MovingRungs ? UnityEngine.Mathf.Clamp01((Find.TickManager.TicksGame - phaseStartTick) / (float)System.Math.Max(1, TicksToMove)) : 1f;
+
+    /// <summary>Game ticks since it last arrived at a rung or started a move (FX22: the water streaming off her deck as she reaches the surface).</summary>
+    public int TicksSincePhase => Find.TickManager.TicksGame - phaseStartTick;
 
     /// <summary>How deep it is now for the sums of finding: its rung, or the shallower of the two it moves between.</summary>
     public double DepthNow => DepthOf(System.Math.Min(rung, targetRung));

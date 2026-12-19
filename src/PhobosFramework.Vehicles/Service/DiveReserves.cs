@@ -4,8 +4,10 @@ using Vehicles;
 
 namespace Phobos.VehicleSystems;
 
-/// <summary>A hull's reserve from real batteries (SF5): hours left at today's draw, the charge as a share of full, and whether it is charging.</summary>
-public readonly record struct DiveReserveReading(double HoursLeft, double ChargeShare, bool Charging);
+/// <summary>A hull's reserve from real batteries (SF5): hours left at today's draw, the charge as a share of full, and whether it is charging.
+/// <paramref name="BurnsAir"/> (Framework 0.807.0): whether what charges her burns air, so that charging under at a rung with masts is snorkelling,
+/// with its exhaust to be seen (FX23); a plant that needs no air charges at any rung unseen. A host that does not say is taken to burn air.</summary>
+public readonly record struct DiveReserveReading(double HoursLeft, double ChargeShare, bool Charging, bool BurnsAir = true);
 
 /// <summary>
 /// Where a submersible's reserve comes from when it is real batteries (Framework 0.734.0; SF5 in docs/development/submarine-finding-and-depth.md,

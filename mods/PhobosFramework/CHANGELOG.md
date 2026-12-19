@@ -4,6 +4,38 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.807.0] - 2026-12-20 - Draft
+
+Slice fx-s3 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them
+as new sessions") and their cards fx-s3-scope ("All of it, FX16 to FX23") and fx-feather-seen ("Yes, the feather is what watchers see"). No
+setting is new or has a new default: boats and submarines stay under Vehicle effects. Which look the wake keeps, lines or ripples, is to be
+chosen with the owner on screen.
+
+### Added
+
+- **Boats leave a wake**: two white lines open behind every boat at about 19.5 degrees either side, the angle a real wake keeps at any speed,
+  longer the faster she goes. White water builds at her bow with speed, and foam churns at her stern as she starts, stops or turns hard.
+- **Spray comes over the bow in a rough sea**, from the sea the coasters sail on, or from the wind on a lake or river; more under way.
+- **A submarine is seen diving and surfacing**: water spouts from the vents along her sides as she goes down, then foam closes over her
+  deck; coming up, water streams off her deck for a few seconds.
+- **At periscope depth her masts trail a feather of white water** while she moves, and her snorkel shows a grey haze while she charges.
+
+### Changed
+
+- **Watchers find a submarine at periscope depth by her feather**: moving with her masts up she is seen sooner, as before; on the move
+  with her masts down she is no easier to see than lying still, and her snorkel's haze shows her more while she charges. A boat without
+  depths of her own is seen as before.
+
+### For modders
+
+- WakeRule (the Framework's Rules) holds the Kelvin angle, the arms, churn, spray, feathers and WakeRule.SeenFactor, which
+  FindingRule.SightGain now takes in place of the moving factor (the old overload stays).
+- PhobosWakeFxRulesDef (PhobosWakeFxRules) holds the looks' figures, with its look, Line or Ripples; the dev action "Effects: boats' wakes as
+  lines or ripples" switches it for a session.
+- CompProperties_PhobosSubmersible has snorkelSpotFactor (2) and mastsForwardShare (0); the comp shows MastsUp, Snorkelling, MoveProgress
+  and TicksSincePhase. DiveReserveReading has BurnsAir (true unless said): charging under with masts up by a plant that burns air is
+  snorkelling. Until a host reads a hull's batteries, nothing snorkels.
+
 ## [0.806.1] - 2026-12-20 - Draft
 
 From the owner's report of 20 Dec 2026, with a picture of the satellite launch silos: the pipes under them showed rocket kerosene on some

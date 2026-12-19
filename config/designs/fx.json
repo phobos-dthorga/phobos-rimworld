@@ -57,7 +57,13 @@
       "rows": [
         "FX16-FX23"
       ],
-      "go": "waits"
+      "go": {"date": "2026-12-20", "words": "What slices can be run in unison? If you can propose them as new sessions"},
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.807.0"
+        }
+      ]
     },
     {
       "id": "fx-s4",

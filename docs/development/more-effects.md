@@ -1,11 +1,12 @@
 # More effects: buildings, boats, aircraft and vehicles (20 Dec 2026)
 
-**Status (20 Dec 2026):** slice `fx-s6` is built (below); the rest are designed. Six slices (`fx-s1` to `fx-s6`) in `config/designs/fx.json`, firm since the owner answered
+**Status (20 Dec 2026):** slices `fx-s6` and `fx-s3` are built (below); the rest are designed. Six slices (`fx-s1` to `fx-s6`) in `config/designs/fx.json`, firm since the owner answered
 all ten `fx-` cards the same day ([their choices](#the-owners-choices)). Slice 1 goes first, with slice 6. **The go for slices 6 and 1**
 is the owner's proposal of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions"), which started
 session A. **Slice `fx-s6` is built** (Framework 0.806.0): the **Building effects** setting takes the place of 0.785.0's **Fault signs on
 buildings** (a player who had that off starts at Off), and the emitter makes each pass's flecks at its end, warnings first [A, the
-agent's choice of how: a list a rank, each kept to the cap].
+agent's choice of how: a list a rank, each kept to the cap]. **Slice `fx-s3` is built** (Framework 0.807.0), on the same proposal,
+which started session B: [what it became](#what-fx-s3-became).
 
 **Where it came from:** the owner, 20 Dec 2026 [O]: "Can we get some more FX across our mods? For our buildings, vehicles, aircraft,
 etc.?" The last round, [vehicles' visual effects](vehicle-effects.md) (26 Nov 2026, Framework 0.321.0 and 0.326.0), gave vehicles the
@@ -132,6 +133,27 @@ strategic submarine is open for building toward feature-complete [O, 16 Dec 2026
 
 **The wake's picture** [A]: a soft line drawn in code, as `PhobosGlow`'s core is, laid along the two arms of the wake; or the game's
 own water ripple flecks in a row, if they read well enough. Tried on screen before choosing.
+
+### What fx-s3 became
+
+Built in Framework 0.807.0 [code], every row as written, with these choices and differences:
+
+- **The wake is a rigid V laid again at each look** (four a second) along her heading, its point at her bow and drawn from where each arm
+  clears her side, at `WakeRule.KelvinHalfAngleDegrees` (asin 1/3, 19.47 degrees). A real wake stays in the water where it was made, so on
+  a turn it bends, and this one turns with her [A, a simplification]. The emitter's thrown flecks carry a random spread of about 25
+  degrees, which would blur the angle, so the arms are laid flat at exact places instead (`VehicleMotionFx.Wakes.cs`).
+- **Both looks are built**, lines (the game's dust puff stretched thin, white, as ruts are) and the game's own water ripples, in
+  `PhobosWakeFxRules`' `look` (Line to start). **The choice is the owner's, on screen**: the dev action **Effects: boats' wakes as lines or
+  ripples** switches it for a session. Test row 2830 asks for the pick.
+- **FX19's sea** is `TileSea`'s waves on the map's tile, read once a game hour; a map with no sea beside it takes the wind's waves by the
+  same rule as a lake's. No spray to 1.25 m, all of it from 4 m [A].
+- **FX20 to FX23 read the submersible comp**: the dive's first half spouts at the vents (three a side [A]), the second half foams; the
+  surfacing streams for 6 s [A]; the masts stand at `mastsForwardShare` (0, amidships [A]: her picture may want another).
+- **FX21 and FX23 tie to SF9** ([its record](submarine-finding-and-depth.md#what-is-built)): for a hull with a ladder, the moving factor
+  in the sight sum is her feather, so it counts only with her masts up; snorkelling multiplies a look by `snorkelSpotFactor` (2 [A]).
+  **Snorkelling needs a host that reads her batteries** (`DiveReserves`), and none does yet: until her rooms' host does, no haze shows
+  and nothing is seen by it. `DiveReserveReading.BurnsAir` says whether her charging burns air.
+- **Every boat with our systems, any faction's**, shows all of it on screen; a raider's boat or a hostile submarine too. Nothing is saved.
 
 ## Slice fx-s4: aircraft, round two
 

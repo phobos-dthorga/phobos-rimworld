@@ -227,11 +227,16 @@ public static class FindingRule
 
     /// <summary>What one look by eyes gives (SF9): most right on top of the hull, nothing at the edge of sight, more on the move and with a wake,
     /// scaled by how well the watcher sees now. Only a hull shallow enough to be seen gives any.</summary>
-    public static double SightGain(double perLookAtContact, double distance, double range, double visibility, bool moving, double movingFactor, double noise, bool shallowEnough)
+    public static double SightGain(double perLookAtContact, double distance, double range, double visibility, bool moving, double movingFactor, double noise, bool shallowEnough) =>
+        SightGain(perLookAtContact, distance, range, visibility, moving ? Math.Max(1, movingFactor) : 1, noise, shallowEnough);
+
+    /// <summary>What one look by eyes gives, with what her wake shows already worked out (Framework 0.807.0: <see cref="WakeRule.SeenFactor"/>,
+    /// her feather and her snorkel's haze, FX21 and FX23). Never less than the look gives a still hull.</summary>
+    public static double SightGain(double perLookAtContact, double distance, double range, double visibility, double wakeFactor, double noise, bool shallowEnough)
     {
         if (!shallowEnough || range <= 0 || distance >= range) return 0;
         double closeness = 1 - Math.Max(0, distance) / range;
-        return Math.Max(0, perLookAtContact * closeness * Math.Clamp(visibility, 0, 1) * (moving ? Math.Max(1, movingFactor) : 1) * Math.Max(0, noise));
+        return Math.Max(0, perLookAtContact * closeness * Math.Clamp(visibility, 0, 1) * Math.Max(1, wakeFactor) * Math.Max(0, noise));
     }
 
     /// <summary>Ice's thickness in metres from the cold summed over the days, in degree-days below freezing, by Stefan's law: it grows with the square

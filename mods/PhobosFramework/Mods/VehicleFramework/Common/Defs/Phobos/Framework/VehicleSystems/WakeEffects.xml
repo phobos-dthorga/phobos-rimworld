@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What boats and submarines leave on the water (D'thorga Framework 0.807.0; slice fx-s3 of docs/development/more-effects.md, FX16 to
+       FX23). The wake's half-angle, about 19.5 degrees, is physics and lives in code (WakeRule); every figure here is authored, a look to
+       tune by eye. Speeds are cells a second, rates flecks a game hour. Unset fields keep the defaults in PhobosWakeFxRulesDef. -->
+  <Phobos.VehicleSystems.PhobosWakeFxRulesDef>
+    <defName>PhobosWakeFxRules</defName>
+    <!-- Line or Ripples: to be chosen with the owner on screen (the dev action "Effects: boats' wakes as lines or ripples" switches it
+         for a session). -->
+    <look>Line</look>
+    <leastSpeed>0.3</leastSpeed>
+    <fullSpeed>3</fullSpeed>
+    <lastsSeconds>4</lastsSeconds>
+    <longestCells>18</longestCells>
+    <segments>4</segments>
+  </Phobos.VehicleSystems.PhobosWakeFxRulesDef>
+
+  <!-- A wake's line, laid along each arm and stretched to its segment: the game's own dust puff, white (no new picture), on the water under
+       the hull, laid again at each look of the emitter (four a second), so it lasts just past the next. -->
+  <FleckDef ParentName="FleckBase">
+    <defName>PhobosFleck_WakeLine</defName>
+    <graphicData>
+      <texPath>Things/Mote/DustPuff</texPath>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>Filth</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.25</solidTime>
+    <fadeOutTime>0.35</fadeOutTime>
+  </FleckDef>
+</Defs>

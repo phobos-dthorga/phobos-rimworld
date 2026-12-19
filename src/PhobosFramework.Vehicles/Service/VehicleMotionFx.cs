@@ -74,7 +74,13 @@ public sealed partial class VehicleMotionFx : IFxSource
             Downwash(fx, map, v, density, ticks);
             return;
         }
-        if (kind == "Boat" || airborne) return;
+        // Boats: their wake, bow wave, churn and spray, and a submarine's dive and masts (Framework 0.807.0; VehicleMotionFx.Wakes.cs).
+        if (kind == "Boat")
+        {
+            Water(fx, map, v, speed, jumped, fresh, density, ticks);
+            return;
+        }
+        if (airborne) return;
         if (!comp.Props.trailer) Exhaust(fx, v, density, ticks);
         if (speed < Rules.groundMinSpeed || jumped) return;
         Wheels(fx, map, v, speed, moved, density, level, ticks);
