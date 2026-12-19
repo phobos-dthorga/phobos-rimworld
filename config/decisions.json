@@ -2,30 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "wi-s2-go-words",
-      "question": "World industry slice 2: what was your go, and does it cover the rest of the slice?",
-      "context": "Pieces 1 (prices, shown only) and 6 (deals felt in towns' fortunes) were built on 18 Dec 2026 on your go, but no record or commit quotes your words, so the list shows slice 2 waiting on a go. Its status line says the rest waits for theirs.",
-      "options": [
-        {
-          "id": "pieces-only",
-          "label": "It covered pieces 1 and 6 only",
-          "detail": "The slice keeps waiting for a go for pieces 2 to 5; you may give the words for the record"
-        },
-        {
-          "id": "whole-slice",
-          "label": "Go for the whole slice",
-          "detail": "Recorded as the slice's go, dated today; a session may build pieces 2 to 5"
-        }
-      ],
-      "lean": "pieces-only",
-      "why": "That is what the status line says, and pieces 4 and 5 are also what slice 4 waits on, so their start is yours to choose",
-      "from": "docs/development/world-industry-slice-2.md",
-      "asked": "2026-12-19",
-      "slices": [
-        "wi-s2"
-      ]
-    },
-    {
       "id": "sh-hull-variant",
       "question": "Her outside's second try: how should it be used as a variant?",
       "context": "You picked try 1 of her bare hull on 19 Dec 2026 and asked whether both could be used as variants. Try 1 is now the measuring hull's picture, in its own colours with no paint. Vehicle Framework offers other looks as skins only on a body that takes paint, which needs a paint mask the measuring hull does not have, so try 2 is kept on the art-masters branch for now, not in the game.",

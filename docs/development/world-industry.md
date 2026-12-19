@@ -1,8 +1,9 @@
 # World industry: halls, mines and towns that act for themselves (17 Dec 2026)
 
-**Status (18 Dec 2026):** the first [slice](#slices-proposed-a), "watch only", is built, in four pieces, each on the owner's go as they
+**Status (19 Dec 2026):** the first [slice](#slices-proposed-a), "watch only", is built, in four pieces, each on the owner's go as they
 start its session (goods families, the ground sheet, deals, then joining them up). Slice 2 ([its plan](world-industry-slice-2.md)) has
-pieces 1 (prices, shown only) and 6 (deals felt in towns' fortunes) built, 18 Dec 2026; the rest of it and the later slices wait for theirs. Every choice under
+pieces 1 (prices, shown only) and 6 (deals felt in towns' fortunes) built, 18 Dec 2026; **the owner's go covers the whole of slice 2**
+(card `wi-s2-go-words`, 19 Dec 2026: "Go for the whole slice"), so pieces 2 to 5 may be built; the later slices wait for theirs. Every choice under
 [the owner's answers](#the-owners-answers-17-dec-2026) is made, the twelve cards among them; no card is open. **Since 19 Dec 2026 the slices and how far each has come are kept in `config/designs/wi.json`** (slice dp-s5), which `design-progress list` reads; this line stays for a person.
 **Built so far: the deals' sums** (IN16, IN17, IN20 to IN22; D'thorga Framework 0.768.0): game-free rules (`IndustryDealRule`,
 `CarriageRule`) for partners, deals, carriage, breaks and the spread of a shortage by EC4's own spill. Nothing in the game calls them

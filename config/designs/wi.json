@@ -94,7 +94,10 @@
       "id": "wi-s2",
       "name": "Goods matter: prices, stock and trips by goods; parties carry real loads",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-19",
+        "words": "Go for the whole slice"
+      },
       "after": [
         "wi-s1"
       ],

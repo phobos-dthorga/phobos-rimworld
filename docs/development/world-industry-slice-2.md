@@ -1,9 +1,10 @@
 # World industry slice 2, "Goods matter": the build plan (18 Dec 2026)
 
-**Status (18 Dec 2026):** **pieces 1 and 6 are built**, each on the owner's go of 18 Dec 2026. Piece 1 (Signals and Society 0.519.0,
+**Status (19 Dec 2026):** **pieces 1 and 6 are built**, each on the owner's go of 18 Dec 2026. Piece 1 (Signals and Society 0.519.0,
 Framework 0.779.0) is the price table, shown on the Ledger's Industry page and used by nothing, with the two settings. **Piece 6** (Signals and
 Society 0.520.0, Framework 0.783.0) is deals felt in towns' fortunes, built ahead of pieces 2 to 5 since it needs none of them, so slice 3 can
-start ([as built](#piece-6-as-built-18-dec-2026)). Both replays passed. Pieces 2 to 5 each wait for the owner's go. **The owner answered all seven of its cards the same day, each with the agent's lean**
+start ([as built](#piece-6-as-built-18-dec-2026)). Both replays passed. **Pieces 2 to 5 have the owner's go and are not built yet**: the go covers the whole slice, not only its first
+piece (card `wi-s2-go-words`, 19 Dec 2026: "Go for the whole slice"; [the slice's go](#the-slices-go-19-dec-2026)). **The owner answered all seven of its cards the same day, each with the agent's lean**
 ([the answers](#the-owners-answers-18-dec-2026)), the last, `wi2-world-line`, keeping the world's hard-times line at 0.077 as built; no card is open.
 
 **The answer, in short:** slice 2 turns world industry's sums into things a player meets, in six pieces, one at a time:
@@ -392,3 +393,9 @@ Asked by question cards on D'thorga Companion's Decisions page; the owner took t
 | `wi2-route-dice` | The road runs' dice, now that piece 5 touches them | **Honest: real causes and seeds** | Keep the missed week with a reason written; leave them for the living region |
 | `wi2-verdicts` | How deals reach towns' fortunes | **Only the change from its usual** | Each deal's whole worth as trade; not in slice 2 |
 | `wi2-world-line` | Where the world's hard-times line sits, now towns feel their deals | **Keep 7.7 in 100, as built** | Back to 7 (the world in hard times 60 of 82 quadrums); rework the world's verdict |
+
+### The slice's go (19 Dec 2026)
+
+No record or commit quoted the owner's go for pieces 1 and 6, so a card asked what it was and whether it covered the rest. **The owner's
+answer, card `wi-s2-go-words`: "Go for the whole slice"** [O], not the agent's lean (that it covered pieces 1 and 6 only). So a session
+may build pieces 2 to 5, one at a time and in their order, with no further go.
