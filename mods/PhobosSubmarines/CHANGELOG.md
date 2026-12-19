@@ -4,6 +4,28 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-19 - Draft
+
+Her own vehicle (slice sub-s10.1; docs/development/strategic-submarine-hull.md, SB9): drawn from the owner's pick of 19 Dec 2026, her
+outside's first try. Her parts' places, her first upgrade and every figure but her footprint (the measuring hull's, for now) are the
+agent's, for the owner to revise; three cards on the Decisions page ask about her paint, her figures and her upgrade tree. No setting is
+new or changed. Needs D'thorga Framework 0.798.0.
+
+### Added
+
+- **The strategic submarine is her own boat**: drawn as her own bare hull, with a name of your choosing, her sail, bow and stern planes
+  and two propellers among her parts, her eight tubes, her four depths, and her main deck and plant room to go aboard and fit out.
+- **Larger ballast tanks**, her first upgrade: she can carry 40 tonnes more aboard before she is too heavy to dive.
+
+### Changed
+
+- **Her frame becomes the strategic submarine at stage 4**, in place of the measuring hull. The measuring hull stays, for measuring what
+  so large a hull costs on a map.
+
+### Save compatibility
+
+- Safe mid-game. A measuring hull her frame already became stays a measuring hull.
+
 ## [0.7.2] - 2026-12-19 - Draft
 
 New pictures: the owner's choice of 19 Dec 2026, the rubber mat from one try of the floors' sheet and the wood deck from the other. No

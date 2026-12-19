@@ -87,7 +87,10 @@ sound you can hear, so its noise never gives it away.
   working on the colony's own project, and both show as in progress. **With Nice Research Tab, choose it directly** rather than
   queueing it ahead of others, or the queue waits for it.
 
-## The measuring hull's tubes
+## Her tubes
+
+The strategic submarine and the measuring hull carry the same eight tubes.
+
 
 - **Eight tubes, loaded from her hold**: put strike missiles of any warhead (made at the fabrication bench, research from D'thorga Signals and
   Society) in her hold, then press **Load tubes from the hold**. **Empty tubes into the hold** takes them back out.
@@ -110,9 +113,8 @@ sound you can hear, so its noise never gives it away.
 
 ## Building her in stages
 
-**Not on a build menu yet**: her last stages, where she becomes a boat, come in a later version. In development mode, a drained dry
-dock's gate (D'thorga Vehicles) has the button **DEV: Lay down strategic submarine on the blocks**, which lays her frame right behind
-the gate.
+**Not on a build menu yet**: she waits for her research. In development mode, a drained dry dock's gate (D'thorga Vehicles) has the
+button **DEV: Lay down strategic submarine on the blocks**, which lays her frame right behind the gate.
 
 - **Four stages, one after another**: laying down, her pressure hulls, her outer hull with the sail and tubes, and her fixed pieces
   inside. The inspect pane names the stage and the one thing it waits for: its goods, or its builders.
@@ -121,7 +123,10 @@ the gate.
   called away loses nothing.
 - **A hit undoes only some of the stage being worked on**, never a finished stage, and she cannot be destroyed. She is not repaired
   as a building: the lost work is built again as stage work. Steel does not burn.
-- **The dock will not flood while she lies in it**: she would sink. Taking her down gives back what was brought for the stage under
+- **Once the fourth stage stands she becomes the strategic submarine**, her own boat, lying in the drained dock where the frame was,
+  facing the same way. Name her, go aboard and fit her out while she lies there; she cannot move until the dock is flooded. Her
+  **Upgrades** tab has **Larger ballast tanks**, which let her carry 40 tonnes more before she is too heavy to dive.
+- **The dock will not flood while her frame lies in it**: she would sink. Taking her down gives back what was brought for the stage under
   way, and part of what the finished stages used.
 - **How long**: ten builders of middling skill take about two quadrums for the whole boat, benches included. The setting **Submarine
   build work** halves or doubles it.

@@ -35,10 +35,11 @@
         "vehicles": [
           "Phobos_SeabedCrawler",
           "Phobos_SubmarineTestHull",
-          "PhobosSubmarines_MeasuringHull"
+          "PhobosSubmarines_MeasuringHull",
+          "PhobosSubmarines_StrategicSubmarine"
         ]
       },
-      "why": "Our submarines: no line applies while submarine work is on the owner's back burner (20 Nov 2026); D'thorga Framework leaves the boats' radio bays and the Comms system off them. D'thorga Submarines' measuring hull is a plain hull for one recording, never built by players (docs/development/strategic-submarine-hull.md); the strategic submarine herself takes the standard's lines when her systems exist."
+      "why": "Our submarines: no line applies while submarine work is on the owner's back burner (20 Nov 2026); D'thorga Framework leaves the boats' radio bays and the Comms system off them. D'thorga Submarines' measuring hull is a plain hull for one recording, never built by players (docs/development/strategic-submarine-hull.md); the strategic submarine herself (D'thorga Submarines 0.8.0) is listed here too, and VS22 names her: she takes the standard's other lines when her systems exist (the hub's slices), since no radio bay or Comms system may yet go on a boat with the submersible comp."
     },
     {
       "kind": "boat",
@@ -212,8 +213,10 @@
       "label": "a depth ladder and a reserve from real batteries, for a submarine whose rooms hold her plant",
       "status": "planned",
       "kinds": [],
-      "vehicles": [],
-      "why": "SF24 (docs/development/submarine-finding-and-depth.md; built with her plant, Framework 0.734.0): no hull names it yet, as her own hull Def waits for Part B. Her hull's defName joins 'vehicles' in the change that makes it. What it asks is not a system or a part role but the submersible comp's depthLadder and a DiveReserves reader for the hull, so the audit lists it and checks nothing until then."
+      "vehicles": [
+        "PhobosSubmarines_StrategicSubmarine"
+      ],
+      "why": "SF24 (docs/development/submarine-finding-and-depth.md; built with her plant, Framework 0.734.0): her own hull Def names it since D'thorga Submarines 0.8.0, with her ladder (Phobos_DepthLadder_Patrol); no DiveReserves reader is registered for her until her plant room's batteries are counted (Part C), so the line stays planned. What it asks is not a system or a part role but the submersible comp's depthLadder and a DiveReserves reader for the hull, so the audit lists it and checks nothing until then."
     },
     {
       "line": "VS6",

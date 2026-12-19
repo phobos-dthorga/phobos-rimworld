@@ -666,13 +666,35 @@
         "sub-s8",
         "sub-s9"
       ],
-      "waits": [
-        "her outside picture, pick hull-outside (the paid request assets/phobos-submarines/requests/hull-paid.json)",
-        "her structure's pictures, pick hull-structure"
-      ],
       "rows": [
         "SB8",
         "SB9"
+      ],
+      "pieces": [
+        {
+          "id": "sub-s10.1",
+          "name": "Her own vehicle from her outside picture, given by her frame at stage 4, with her first upgrade (larger ballast tanks)",
+          "rows": [
+            "SB9"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Submarines",
+              "version": "0.8.0"
+            },
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.798.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s10.2",
+          "name": "Her things and her own window (SB8)",
+          "rows": [
+            "SB8"
+          ]
+        }
       ]
     },
     {

@@ -3,8 +3,8 @@
 **Status (18 Dec 2026):** **the dry dock is built** (YD1, YD2, YD4 and YD8: D'thorga Vehicles 0.164.0, Framework 0.773.0; [the first
 slice](#the-first-slice-the-dry-dock-18-dec-2026)), **and her build in stages** (YD3, YD5's first four stages, YD7 and YD10: Framework
 0.778.0, D'thorga Submarines 0.6.0; [the second slice](#the-second-slice-her-stages-18-dec-2026)), **and her frame becomes a vehicle at
-stage 4** (YD6: Framework 0.782.0, D'thorga Submarines 0.7.0; [as built](#as-built-she-becomes-a-vehicle-yd6-18-dec-2026)), the measuring
-hull until her own vehicle is drawn. She is laid down by a dev button until she has her research (YD14); **the rest is designed, not yet built**. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
+stage 4** (YD6: Framework 0.782.0, D'thorga Submarines 0.7.0; [as built](#as-built-she-becomes-a-vehicle-yd6-18-dec-2026)), **her own
+vehicle since D'thorga Submarines 0.8.0** ([her hull](strategic-submarine-hull.md#as-built-her-own-vehicle-19-dec-2026)). She is laid down by a dev button until she has her research (YD14); **the rest is designed, not yet built**. The owner answered the second slice's five cards on 18 Dec 2026, all as the agent leaned. It is Part L (SB66 to SB72) of [the strategic submarine](strategic-submarine.md),
 which the owner opened for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
 feature-complete as soon as possible"). Rows YD1 to YD34. **The owner answered all eleven cards on 17 Dec 2026** ([the cards](#the-cards)):
 ten as the agent leaned, and one against it: **her hull sections are also sold by towns with a shipyard hall** (YD25). The rows below
@@ -280,13 +280,13 @@ Asked on 18 Dec 2026 and **answered by the owner the same day, all five as the a
   says so in the log. A message and a seen-in-play note say what it became.
 - **The core cannot make a vehicle**, so `StagedBuildMakers` takes a maker from any part that can: the vehicle tie-in's `StagedVehicles`
   makes one as Vehicle Framework does. Anything no maker takes is made as the game makes any thing.
-- **Her frame becomes `PhobosSubmarines_MeasuringHull` for now**, which carries her rooms and budgets
-  ([the hull record](strategic-submarine-hull.md#as-built-her-rooms-on-the-measuring-hull-18-dec-2026)): her outside picture is picked
-  (19 Dec 2026), so her own vehicle can now be built from it. Both are 9 by 45.
+- **Her frame becomes `PhobosSubmarines_StrategicSubmarine`**, her own vehicle (D'thorga Submarines 0.8.0;
+  [the hull record](strategic-submarine-hull.md#as-built-her-own-vehicle-19-dec-2026)), with her rooms and budgets. Until then it became
+  `PhobosSubmarines_MeasuringHull` (0.7.0), which stays for the recording; one it already became stays a measuring hull. Both are 9 by 45.
 - **Lying in the drained dock** she cannot move (the floor is not water) and can be gone aboard and fitted out at once. Her window says
   "In dock" while she lies in a dock's basin, read from the dock without changing it.
-- **She stays the measuring hull until her own vehicle is drawn** [O, card `yd-becomes-which`, 18 Dec 2026: "The measuring hull, for now"];
-  her own Def takes its place in `becomes` then, one line.
+- **She was the measuring hull until her own vehicle was drawn** [O, card `yd-becomes-which`, 18 Dec 2026: "The measuring hull, for now"];
+  her own Def took its place in `becomes` in Submarines 0.8.0.
 - **Not built yet**: stage 5 (her machinery) worked round her vehicle. **The dock holds its flooding until stage 5 stands** [O, card
   `yd-flood-before-machinery`, 18 Dec 2026]: with her lying in it and stage 5 unfinished, the gate's Open is greyed with the reason. It is built
   with stage 5, since until then nothing can finish it; today flooding floats her as any boat.

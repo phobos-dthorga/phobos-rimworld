@@ -7,4 +7,52 @@
     <reportString>going aboard TargetA.</reportString>
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
+  <!-- Framework 0.798.0: what a hull's upgrades add to the figures its CompProperties_PhobosHullRooms gives for her budgets, so an upgrade node
+       moves them with Vehicle Framework's StatUpgrade. Each starts at 0 and adds to the Def's figure; no part feeds them, as none feeds the
+       stale air rate. -->
+  <Vehicles.VehicleStatDef>
+    <defName>Phobos_HullLift</defName>
+    <label>extra ballast lift</label>
+    <description>What her upgrades add to the weight her ballast tanks can lift beyond her own structure, so more can be built and carried aboard before she is too heavy to dive.</description>
+    <category>VehicleBasics</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <toStringStyle>Integer</toStringStyle>
+    <formatString>{0} kg</formatString>
+    <operationType>Average</operationType>
+    <upgradeEffectType>Positive</upgradeEffectType>
+    <showOnVehicleTypes>
+      <li>Sea</li>
+      <li>Universal</li>
+    </showOnVehicleTypes>
+  </Vehicles.VehicleStatDef>
+  <Vehicles.VehicleStatDef>
+    <defName>Phobos_HullCooling</defName>
+    <label>extra cooling</label>
+    <description>What her upgrades add to the heat her sea-water exchangers can take away in cold water, so more machines can run aboard before her plant is held back.</description>
+    <category>VehicleBasics</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <toStringStyle>Integer</toStringStyle>
+    <formatString>{0} W</formatString>
+    <operationType>Average</operationType>
+    <upgradeEffectType>Positive</upgradeEffectType>
+    <showOnVehicleTypes>
+      <li>Sea</li>
+      <li>Universal</li>
+    </showOnVehicleTypes>
+  </Vehicles.VehicleStatDef>
+  <Vehicles.VehicleStatDef>
+    <defName>Phobos_HullQuiet</defName>
+    <label>extra quieting</label>
+    <description>What her upgrades add to how much her hull quietens the machines running inside her, so she is harder to hear.</description>
+    <category>VehicleBasics</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <toStringStyle>FloatOne</toStringStyle>
+    <formatString>{0} dB</formatString>
+    <operationType>Average</operationType>
+    <upgradeEffectType>Positive</upgradeEffectType>
+    <showOnVehicleTypes>
+      <li>Sea</li>
+      <li>Universal</li>
+    </showOnVehicleTypes>
+  </Vehicles.VehicleStatDef>
 </Defs>

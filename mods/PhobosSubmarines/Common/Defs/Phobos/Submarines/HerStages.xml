@@ -9,8 +9,8 @@
     the drained dock (YD6, Submarines 0.7.0). Stage 5, her machinery, is to be done round her vehicle, and stage 6 is the dock's own flooding.
     Until her research comes her frame is laid down only by a dev button on a dock's gate (cards yd-frame-menu and yd-frame-end).
 
-    She becomes the measuring hull for now, which carries her rooms and budgets: her own vehicle waits on her outside picture (the paid request
-    hull-paid.json), since no vehicle of ours is drawn with a stand-in.
+    She becomes her own vehicle, PhobosSubmarines_StrategicSubmarine (Her.xml; Submarines 0.8.0), drawn from her outside picture. Until then she
+    became the measuring hull (Submarines 0.7.0), which stays for the recording.
 
     Every figure is authored [A]: the person-days are YD5's; the goods stand in for her own parts, which Part two's hull shop will make (YD11 to
     YD13; card yd-stage-goods); the hit points are a stage's share of the hull. Her stage pictures wait for her own art: the frame draws the
@@ -49,7 +49,7 @@
         <cellsPerHand>4</cellsPerHand>
         <mostHands>12</mostHands>
         <color>(0.78, 0.8, 0.84)</color>
-        <becomes>PhobosSubmarines_MeasuringHull</becomes>
+        <becomes>PhobosSubmarines_StrategicSubmarine</becomes>
         <stages>
           <li>
             <label>laying down</label>

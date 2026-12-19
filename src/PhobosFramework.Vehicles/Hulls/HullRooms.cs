@@ -103,6 +103,24 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
     /// <summary>The last census's budgets, or null before the first.</summary>
     public HullBudgets? Budgets => budgets;
 
+    /// <summary>
+    /// Her figures as fitted (Framework 0.798.0): her Def's, plus what her upgrades add through the three hull stats, so an upgrade node moves
+    /// her lift, cooling or quiet with Vehicle Framework's own <c>StatUpgrade</c>. A stat her Def does not list reads its default, 0.
+    /// </summary>
+    public HullBudgetFigures Figures
+    {
+        get
+        {
+            HullBudgetFigures own = Props.Figures;
+            return own with
+            {
+                LiftKg = own.LiftKg + Vehicle.GetStatValue(HullRoomDefOf.Phobos_HullLift),
+                CoolingWatts = own.CoolingWatts + Vehicle.GetStatValue(HullRoomDefOf.Phobos_HullCooling),
+                HullQuietDecibels = own.HullQuietDecibels + Vehicle.GetStatValue(HullRoomDefOf.Phobos_HullQuiet),
+            };
+        }
+    }
+
     public HullRoomSpec? Spec(string key) => Props.rooms.FirstOrDefault(room => room.key == key);
 
     /// <summary>A room's map while it is open, else null.</summary>
@@ -481,7 +499,13 @@ public static class HullRooms
             }
         }
         float sea = comp.Vehicle.Spawned ? comp.Vehicle.Map.mapTemperature.OutdoorTemp : 15f;
-        HullBudgets worked = HullBudgetRule.Work(comp.Props.Figures, new HullLoad(masses, made, drawn, machineAir, breathers, decibels, sea));
+        HullBudgetFigures figures = comp.Figures;
+        HullBudgets worked = HullBudgetRule.Work(figures, new HullLoad(masses, made, drawn, machineAir, breathers, decibels, sea));
+        if (figures.LiftKg > comp.Props.liftKg && Seen.Wants("vehicles.hull-upgraded-lift", comp.Vehicle))
+            Seen.Note("vehicles.hull-upgraded-lift", comp.Vehicle, $"lift {figures.LiftKg:0} kg", null, new[]
+            {
+                new KeyValuePair<string, double>("liftKg", figures.LiftKg), new KeyValuePair<string, double>("ownLiftKg", comp.Props.liftKg),
+            });
         if (Seen.Wants("vehicles.hull-census", comp.Vehicle, worked.Dive.ToString()))
             Seen.Note("vehicles.hull-census", comp.Vehicle, $"{worked.MassKg:0} kg, dive {worked.Dive}", worked.Dive.ToString(), new[]
             {
@@ -670,6 +694,10 @@ public class FloatMenuOptionProvider_PhobosBoardHull : FloatMenuOptionProvider_P
 public static class HullRoomDefOf
 {
     public static JobDef PhobosHullRooms_Board = null!;
+    // What her upgrades add to her budgets' own figures (Framework 0.798.0; HullRooms.xml).
+    public static VehicleStatDef Phobos_HullLift = null!;
+    public static VehicleStatDef Phobos_HullCooling = null!;
+    public static VehicleStatDef Phobos_HullQuiet = null!;
 
     static HullRoomDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(HullRoomDefOf));
 }

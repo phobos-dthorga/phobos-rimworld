@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Her first upgrade (D'thorga Submarines 0.8.0; docs/development/strategic-submarine-hull.md, "Her own vehicle"): a refit inside her hull that
+    moves her lift through D'thorga Framework's hull stat Phobos_HullLift, which her census adds to her Def's figure, and her lift decides whether
+    she may dive. Larger exchangers (Phobos_HullCooling) and rafted machinery (Phobos_HullQuiet) join once her cooling holds her plant back and her
+    quiet decides how soon she is found; today both are only figures in her window, so a node for either would promise what nothing reads. Nothing
+    here is seen from outside, so no overlay; the visible upgrades the record plans (masts raised, the towed array, the sail strengthened for ice,
+    a snorkel) wait for their own pictures. The rest of her tree is designed with her systems (card sh-her-tree). Figures authored [A]; the goods stand in for her own parts, as her stages' do, until the hull shop makes them
+    (YD11 to YD13). Its icon is ours, borrowed from the tank fittings, until her own are drawn. Node keys are saved in the game: never rename or remove one.
+  -->
+  <Vehicles.UpgradeTreeDef>
+    <defName>PhobosSubmarines_StrategicSubmarine_UpgradeTree</defName>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosUpgradeCostsLikeTunes" />
+    </modExtensions>
+    <nodes>
+      <li>
+        <key>LargerBallastTanks</key>
+        <label>Larger ballast tanks</label>
+        <displayLabel>true</displayLabel>
+        <description>Her ballast tanks are enlarged between her two hulls. She can carry 40 tonnes more of what is built and stored aboard before she is too heavy to dive.</description>
+        <icon>Phobos/VehicleSystems/Tank/TwoCompartments</icon>
+        <work>6000</work>
+        <gridCoordinate>(3, 2)</gridCoordinate>
+        <drawSize>(80, 80)</drawSize>
+        <upgrades>
+          <li Class="Vehicles.StatUpgrade">
+            <vehicleStats>
+              <li>
+                <def>Phobos_HullLift</def>
+                <value>40000</value>
+              </li>
+            </vehicleStats>
+          </li>
+        </upgrades>
+        <ingredients>
+          <Steel>600</Steel>
+          <ComponentIndustrial>8</ComponentIndustrial>
+        </ingredients>
+      </li>
+    </nodes>
+  </Vehicles.UpgradeTreeDef>
+</Defs>

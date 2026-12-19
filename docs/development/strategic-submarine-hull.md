@@ -5,7 +5,9 @@ D'thorga Submarines 0.7.0: `HerPlan.xml`, her plan, her plant room's plan, her f
 D'thorga Submarines 0.1.0 built the mod's frame with **the measuring hull**: a plain 9 by 45 hull on no build menu, for the hub's third
 measurement ([below](#the-measuring-hull)). **Her rooms and budgets are built on the measuring hull** (Framework 0.782.0, D'thorga Submarines 0.7.0:
 `CompPhobosHullRooms`; [as built](#as-built-her-rooms-on-the-measuring-hull-18-dec-2026)). **Her outside and her structure are picked and shipped**
-(the owner's picks of 19 Dec 2026; D'thorga Submarines 0.7.1, [pictures](#pictures)): her own vehicle can now be built from her outside picture. **The owner answered all six `sh-` cards on 16 Dec 2026**
+(the owner's picks of 19 Dec 2026; D'thorga Submarines 0.7.1, [pictures](#pictures)), and **her own vehicle is built from it**, given by her
+frame at stage 4 (D'thorga Submarines 0.8.0, Framework 0.798.0; [as built](#as-built-her-own-vehicle-19-dec-2026)); the measuring hull stays
+for the recording. **The owner answered all six `sh-` cards on 16 Dec 2026**
 ([the cards](#the-cards)): four as the agent leaned, and two further: **her balance counts list as well as trim**, and **only floors
 of ours made for her** go on her deck, so two floors joined the request. This is Part B (SB9 to SB20) of [the strategic submarine](strategic-submarine.md), opened for building by
 the owner on 16 Dec 2026; rows SH1 to SH29.
@@ -219,8 +221,42 @@ waits on her outside picture (no stand-in vehicle art):
 - **Her window** says "In dock" in a dry dock's basin, which rooms are open, and the five budgets as figures; in Plain mode in words, never a
   decibel. **Only weight, trim and list refuse anything, and only a dive** (the owner's card sh-over-budget): `CompPhobosSubmersible`'s dive
   and depth orders ask `HullRooms.DiveRefusal` and grey with its reason.
-- **Not built yet**: the slower dive near a limit (the window says her tanks are near their limit; it waits on the dive's own pace), her own vehicle and its berth (SB10,
+- **Not built yet**: the slower dive near a limit (the window says her tanks are near their limit; it waits on the dive's own pace), her berth (SB10,
   SB11), each room's own place along her for the census, and what Part C's plant adds to heat and power.
+
+### As built: her own vehicle (19 Dec 2026)
+
+**Built in D'thorga Submarines 0.8.0 and Framework 0.798.0** (slice `sub-s10.1`) [A unless marked], from her outside's picture, the owner's
+pick of 19 Dec 2026:
+
+- **`PhobosSubmarines_StrategicSubmarine`** (`Common/Defs/Phobos/Submarines/Her.xml`), "strategic submarine", nameable, 9 by 45 drawn 10 by 46,
+  her picture in its own colours with no paint mask (plain Cutout). Her rooms, budgets, eight tubes and Part F's ladder are the measuring hull's,
+  and her submersible comp names her `pressureHullPart`, as SF24 asked. Her blueprint is on no build menu: **her frame's stage 4 makes her**
+  (`HerStages.xml`'s `becomes`, [her yard](strategic-submarine-yard.md#as-built-she-becomes-a-vehicle-yd6-18-dec-2026)).
+- **Her parts sit where her picture draws them**: the outer casing over her whole footprint; the sail on her centre line (z -10 to 3); bow
+  planes (folded in, so not drawn) and the stern planes' cross (z -19 to -17), both feeding her diving control; two propellers aft (z -22 to
+  -20); and inside, her pressure hulls, ballast tanks, motors, fuel tanks and battery bank. **The four keys her plan's compartments name**
+  (`PressureHull`, `FuelTank`, `BatteryBank`, `Engine`) are kept. Parts are saved by position: append only.
+- **Every figure but her footprint is the measuring hull's for now** (card `sh-her-figures`): her speed, fuel and time under come from her
+  plant (Part C) and her crew from her watch bill (Part E).
+- **Her first upgrade tree** (`HerUpgrades.xml`, the rule that every vehicle of ours is upgradeable from its first Def): one node, **Larger
+  ballast tanks**, 40 t more lift, for Steel and components standing in for her own parts until the hull shop makes them (YD11 to YD13).
+  Framework 0.798.0 gives every hull with rooms three stats an upgrade adds to its Def's figures (`Phobos_HullLift`, `Phobos_HullCooling`,
+  `Phobos_HullQuiet`; `CompPhobosHullRooms.Figures`). **Only lift has a node**, since it alone decides anything (a dive): her cooling holds
+  nothing back and her quiet changes nobody's hearing yet, so a node for either would promise what nothing reads (card `sh-her-tree`). The
+  visible upgrades SH6 plans wait for their overlays.
+
+<!-- upgrade-tree: PhobosSubmarines_StrategicSubmarine_UpgradeTree -->
+```mermaid
+flowchart TB
+  LargerBallastTanks["Larger ballast tanks"]
+```
+
+- **No paint yet** (card `sh-her-paint`): SH5's rust-red band in the game's second colour needs a paint mask made from her picture.
+- **The vehicle standard**: she is listed under the submarine kind in `config/vehicle-standard.json` and named by VS22, which stays planned
+  until a `DiveReserves` reader counts her plant room's batteries. No other line applies to a boat with the submersible comp yet.
+- **Not built yet**: her own sounds (every vehicle of ours sounds like itself; she has Vehicle Framework's sea defaults until a sound request
+  is run), her damage marks, her sister boat (card `sh-hull-variant`), and her things and window (`sub-s10.2`).
 
 ### Her fixed pieces (SB13) [O for fixed, the list A]
 
@@ -310,8 +346,8 @@ with Part F's finding. Each figure from a real relationship is labelled with its
 
 **A sister boat's look** [O, card `sh-hull-variant`, 19 Dec 2026]: another hull of her class, such as another faction's, wears the second
 try of her outside picture (`hull-outside-2`, on `art-masters`), so the two read as sisters, not the same boat. Agent's reading, for the owner
-to revise: the sister is a vehicle Def of its own beside hers, exported from that master as hers was (`scripts/art/ship_submarine_hull.py`),
-when her own vehicle is built.
+to revise: the sister is a vehicle Def of its own beside hers, exported from that master as hers was (`scripts/art/ship_submarine_hull.py`);
+her own vehicle is built (Submarines 0.8.0), so the sister can follow.
 
 ## Cost to run
 

@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.798.0] - 2026-12-19 - Draft
+
+For the strategic submarine's own vehicle (slice sub-s10.1, D'thorga Submarines 0.8.0). No setting is new or changed.
+
+### Added
+
+- **A hull's upgrades can raise her ballast lift, cooling and quieting**: three figures an upgrade adds to what her rooms' census works
+  out, so a refit can let her carry more before she is too heavy to dive.
+
+### For modders
+
+- Three vehicle stats, Phobos_HullLift (kg), Phobos_HullCooling (W) and Phobos_HullQuiet (dB), start at 0 and add to the figures a
+  CompProperties_PhobosHullRooms names; move them with Vehicle Framework's StatUpgrade. CompPhobosHullRooms.Figures gives the sum.
+
+### Save compatibility
+
+- Safe mid-game.
+
 ## [0.797.2] - 2026-12-19 - Draft
 
 New pictures: the owner's picks of 19 Dec 2026 on the Picks page. No setting is new or changed.

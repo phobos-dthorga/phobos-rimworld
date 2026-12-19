@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The strategic submarine herself (D'thorga Submarines 0.8.0; docs/development/strategic-submarine-hull.md, SB9 and "Her own vehicle"): our own
+    Typhoon-inspired boat, two pressure hulls side by side under one casing, her tubes ahead of the sail. Her frame in a dry dock becomes her at
+    stage 4 (HerStages.xml; docs/development/strategic-submarine-yard.md, YD6). The measuring hull (MeasuringHull.xml) stays, for the recording.
+
+    Her picture is her own outside, the owner's pick of 19 Dec 2026 (hull-outside try 1), shipped by scripts/art/ship_submarine_hull.py, bow up, in
+    its own colours with no paint mask, so it draws with plain Cutout and offers no paint (card sh-her-paint). Try 2 is a sister boat's look (card
+    sh-hull-variant), not hers. Every figure but her footprint is the measuring hull's for now, authored [A] (card sh-her-figures).
+
+    9 wide is odd, so her columns run x -4 to 4; 45 long, z -22 (stern) to 22 (bow). Her parts sit where her picture draws them: the tube hatches
+    at about z 7 to 18, the sail on her centre line at about z -10 to 3, the stern planes' cross at about z -18 and her two propellers aft of it.
+    Her plan's compartments name four of these keys (PressureHull, FuelTank, BatteryBank, Engine) as the part outside each: never rename them.
+    Parts are saved by position: append only.
+  -->
+  <Vehicles.VehicleDef ParentName="BaseSeaVehicle">
+    <defName>PhobosSubmarines_StrategicSubmarine</defName>
+    <label>strategic submarine</label>
+    <description>A great missile submarine of our own design: two pressure hulls side by side under one broad casing, eight missile tubes ahead of a long, low sail. Inside is one long deck to walk and fit out as the colony likes, with a plant room below. What is built aboard counts against her weight and balance, power, cooling, air and quiet. She is built in a dry dock, stage by stage.</description>
+    <graphicData>
+      <texPath>Phobos/Submarines/Hull/Hull</texPath>
+      <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(10, 46)</drawSize>
+    </graphicData>
+    <fillPercent>1</fillPercent>
+    <nameable>true</nameable>
+    <buildDef>PhobosSubmarines_StrategicSubmarine_Blueprint</buildDef>
+    <size>(9, 45)</size>
+    <vehicleCategory>Transport</vehicleCategory>
+    <techLevel>Industrial</techLevel>
+    <vehicleType>Sea</vehicleType>
+    <statBases>
+      <ArmorRating_Blunt>0.4</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.6</ArmorRating_Sharp>
+      <ArmorRating_Heat>1.0</ArmorRating_Heat>
+      <Flammability>0.1</Flammability>
+      <MarketValue>20000</MarketValue>
+    </statBases>
+    <vehicleStats>
+      <Mass>4000</Mass>
+      <MoveSpeed>6</MoveSpeed>
+      <CargoCapacity>5000</CargoCapacity>
+      <RepairRate>0.5</RepairRate>
+      <AccelerationRate>0.01</AccelerationRate>
+      <Phobos_DiveEndurance>24</Phobos_DiveEndurance>
+      <Phobos_DiveControl>1</Phobos_DiveControl>
+      <Phobos_HullLift>0</Phobos_HullLift>
+      <Phobos_HullCooling>0</Phobos_HullCooling>
+      <Phobos_HullQuiet>0</Phobos_HullQuiet>
+    </vehicleStats>
+    <race>
+      <baseBodySize>30</baseBodySize>
+    </race>
+    <properties>
+      <worldSpeedMultiplier>1</worldSpeedMultiplier>
+      <winterSpeedMultiplier>1</winterSpeedMultiplier>
+      <riverCost>1</riverCost>
+      <!-- As the measuring hull's: a diving hull may sail on under the pack, at twice open sea's cost [A]. -->
+      <customBiomeCosts>
+        <li>
+          <key>SeaIce</key>
+          <value>2</value>
+        </li>
+      </customBiomeCosts>
+      <visibilityWeight>20</visibilityWeight>
+      <roles>
+        <li>
+          <!-- The helm is in her control room, under the sail's forward end. -->
+          <key>driver</key>
+          <label>helmsman</label>
+          <slots>1</slots>
+          <slotsToOperate>1</slotsToOperate>
+          <handlingTypes>
+            <li>Movement</li>
+          </handlingTypes>
+          <hitbox>
+            <cells>
+              <li>(0, 1)</li>
+            </cells>
+          </hitbox>
+        </li>
+        <li>
+          <key>crew</key>
+          <label>crew</label>
+          <slots>8</slots>
+          <hitbox>
+            <cells>
+              <li>(-2, 0)</li>
+              <li>(2, 0)</li>
+            </cells>
+          </hitbox>
+        </li>
+      </roles>
+    </properties>
+    <components>
+      <li>
+        <key>Hull</key>
+        <label>outer casing</label>
+        <health>900</health>
+        <depth>External</depth>
+        <hitWeight>3</hitWeight>
+        <hitbox>
+          <from>(-4, -22)</from>
+          <to>(4, 22)</to>
+        </hitbox>
+        <categories>
+          <li>BodyIntegrity</li>
+        </categories>
+      </li>
+      <li>
+        <key>Engine</key>
+        <label>motors</label>
+        <health>160</health>
+        <depth>Internal</depth>
+        <priorityStatEfficiency>true</priorityStatEfficiency>
+        <hitbox>
+          <from>(-2, -15)</from>
+          <to>(2, -12)</to>
+        </hitbox>
+        <categories>
+          <li>MoveSpeed</li>
+        </categories>
+      </li>
+      <li>
+        <key>Propeller</key>
+        <label>propellers</label>
+        <health>120</health>
+        <depth>External</depth>
+        <hitbox>
+          <from>(-3, -22)</from>
+          <to>(3, -20)</to>
+        </hitbox>
+        <categories>
+          <li>MoveSpeed</li>
+        </categories>
+      </li>
+      <li>
+        <key>FuelTank</key>
+        <label>fuel tanks</label>
+        <health>120</health>
+        <depth>Internal</depth>
+        <hitbox>
+          <from>(-3, -11)</from>
+          <to>(-2, -9)</to>
+        </hitbox>
+      </li>
+      <li>
+        <key>BallastTanks</key>
+        <label>ballast tanks</label>
+        <health>220</health>
+        <depth>Internal</depth>
+        <hitbox>
+          <cells>
+            <li>(-4, 0)</li>
+            <li>(4, 0)</li>
+            <li>(-4, 10)</li>
+            <li>(4, 10)</li>
+            <li>(-4, -10)</li>
+            <li>(4, -10)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>Phobos_DiveControl</li>
+        </categories>
+      </li>
+      <li>
+        <key>PressureHull</key>
+        <label>pressure hulls</label>
+        <health>500</health>
+        <depth>Internal</depth>
+        <hitbox>
+          <from>(-3, -8)</from>
+          <to>(3, 19)</to>
+        </hitbox>
+        <categories>
+          <li>Phobos_DiveControl</li>
+        </categories>
+      </li>
+      <li>
+        <key>BatteryBank</key>
+        <label>battery bank</label>
+        <health>160</health>
+        <depth>Internal</depth>
+        <hitbox>
+          <from>(2, -11)</from>
+          <to>(3, -9)</to>
+        </hitbox>
+        <categories>
+          <li>Phobos_DiveEndurance</li>
+        </categories>
+      </li>
+      <li>
+        <!-- Her long, low sail, where her masts stow: it takes hits meant for the casing amidships. -->
+        <key>Sail</key>
+        <label>sail</label>
+        <health>300</health>
+        <depth>External</depth>
+        <hitbox>
+          <from>(-1, -10)</from>
+          <to>(1, 3)</to>
+        </hitbox>
+      </li>
+      <li>
+        <!-- Folded into the casing near the bow (SH4), so not drawn. -->
+        <key>BowPlanes</key>
+        <label>bow planes</label>
+        <health>80</health>
+        <depth>External</depth>
+        <hitbox>
+          <cells>
+            <li>(-4, 19)</li>
+            <li>(4, 19)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>Phobos_DiveControl</li>
+        </categories>
+      </li>
+      <li>
+        <key>SternPlanes</key>
+        <label>stern planes</label>
+        <health>120</health>
+        <depth>External</depth>
+        <hitbox>
+          <from>(-4, -19)</from>
+          <to>(4, -17)</to>
+        </hitbox>
+        <categories>
+          <li>Phobos_DiveControl</li>
+        </categories>
+      </li>
+    </components>
+    <comps>
+      <li Class="Vehicles.CompProperties_FueledTravel">
+        <fuelType>Chemfuel</fuelType>
+        <leakDef>Filth_Fuel</leakDef>
+        <fuelConsumptionRate>24</fuelConsumptionRate>
+        <fuelConsumptionWorldMultiplier>0.5</fuelConsumptionWorldMultiplier>
+        <fuelCapacity>2000</fuelCapacity>
+      </li>
+      <li Class="Vehicles.CompProperties_UpgradeTree">
+        <def>PhobosSubmarines_StrategicSubmarine_UpgradeTree</def>
+      </li>
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosSubmersible">
+        <spottedSound>PhobosVehicles_SonarPing</spottedSound>
+        <!-- Part F's ladder (SF24): surfaced, periscope 18 m, launch 50 m, deep 200 m; 400 m is a Typhoon's test depth [S]. Her tubes launch
+             only surfaced or at launch depth (docs/development/strategic-submarine-tubes.md, TB13). Her pressure hulls' health is her depth's. -->
+        <depthLadder>Phobos_DepthLadder_Patrol</depthLadder>
+        <testDepthMetres>400</testDepthMetres>
+        <pressureHullPart>PressureHull</pressureHullPart>
+      </li>
+      <!-- Her eight tubes (SB47's eight [A]). The launch picture borrows the satellite missile's body until her own is drawn. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosLaunchTubes">
+        <tubes>8</tubes>
+        <look>PhobosLaunch_ColdSilo</look>
+        <bodyTexPath>Phobos/Radio/Things/SkyGear/SatelliteMissile</bodyTexPath>
+      </li>
+      <!-- Her rooms (SB17 to SB20): her main deck, boarded from outside, and her plant room below it. The keys are saved: never rename them.
+           Her five budgets' own figures, as the measuring hull's [A]; her upgrades add to lift, cooling and quiet (HerUpgrades.xml). -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosHullRooms">
+        <rooms>
+          <li>
+            <key>deck</key>
+            <label>her main deck</label>
+            <plan>PhobosSubmarines_HerPlan</plan>
+          </li>
+          <li>
+            <key>plant</key>
+            <label>her plant room</label>
+            <plan>PhobosSubmarines_PlantRoomPlan</plan>
+          </li>
+        </rooms>
+        <liftKg>150000</liftKg>
+        <trimReachKgCells>1500000</trimReachKgCells>
+        <listReachKgCells>200000</listReachKgCells>
+        <coolingWatts>250000</coolingWatts>
+        <airServesPeople>6</airServesPeople>
+        <hullQuietDecibels>40</hullQuietDecibels>
+      </li>
+    </comps>
+  </Vehicles.VehicleDef>
+
+  <Vehicles.VehicleBuildDef ParentName="VehicleBaseBuildable">
+    <defName>PhobosSubmarines_StrategicSubmarine_Blueprint</defName>
+    <label>strategic submarine</label>
+    <description>A great missile submarine of our own design. She is built in a dry dock, stage by stage, never from a blueprint.</description>
+    <graphicData>
+      <texPath>Phobos/Submarines/Hull/Hull</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(10, 46)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+      <WorkToBuild>15000</WorkToBuild>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <size>(9, 45)</size>
+    <!-- Vehicle Framework needs a blueprint for every vehicle; hers is on no build menu, since her cost is her stages' (HerStages.xml). -->
+    <costList>
+      <Steel>400</Steel>
+    </costList>
+    <designationCategory Inherit="False" />
+    <thingToSpawn>PhobosSubmarines_StrategicSubmarine</thingToSpawn>
+  </Vehicles.VehicleBuildDef>
+</Defs>
