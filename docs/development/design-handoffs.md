@@ -2,7 +2,10 @@
 
 **Status (19 Dec 2026):** slice `ho-s1` is **built** (phobos-modkit 1.288.0, the owner's go the same day: "Go ahead with ho-s1
 as a new session"): `design-progress handoff ID` gives HO1's prompt and HO2's planning and warning handoffs (the kit's
-`docs/design-progress.md`, "The handoff"). Its slices are listed in `config/designs/ho.json` (`ho-s1` to `ho-s6`).
+`docs/design-progress.md`, "The handoff"). Slice `ho-s2` is **built** (phobos-modkit 1.289.0, the owner's go the same day: "Go
+ahead with ho-s2 as a new session"): a slice's `touches` (HO3) and `design-progress plan`, its ready slices, waves and four clashes
+(HO4), with the handoff's parts 4 and 5 reading from `touches` (the kit's `docs/design-progress.md`, "What a slice touches" and "The
+plan"). Its slices are listed in `config/designs/ho.json` (`ho-s1` to `ho-s6`).
 **The owner answered all five cards the same day, each as the agent leaned** ([the cards](#the-cards)), and added the IDE add-ons to
 how a handoff reaches a session: that is the new slice `ho-s6`. Every other slice still waits for a go.
 
@@ -98,6 +101,10 @@ A new optional field on a slice and on a piece, `touches`: the folders and files
 
 ### HO4. Waves: what can run together
 
+**Built as designed** (phobos-modkit 1.289.0), with three agent choices for the owner to revise [A]: a same-mod clash never
+splits a wave (the sessions share one version); a claim held now is shown but never moves a slice; and "ready" is the handoff's
+"build" mode, so an open pick or a list's own `waits` words hold a slice back as an open card does.
+
 `design-progress plan` (kit) reads every list, **across every repository on the PC that has lists** (the owner's answer to card
 `ho-across-repositories`, 19 Dec 2026, as the agent leaned) [O], and gives [A]:
 
@@ -172,7 +179,7 @@ Listed in `config/designs/ho.json` [A]:
 | Slice | What it builds | Waits on |
 | --- | --- | --- |
 | `ho-s1` | `design-progress handoff ID` in the kit (HO1, HO2), with tests on synthetic lists | Built: phobos-modkit 1.288.0 |
-| `ho-s2` | The `touches` field (HO3) and `design-progress plan`: ready, waves, clashes (HO4) | A go; `ho-s1` |
+| `ho-s2` | The `touches` field (HO3) and `design-progress plan`: ready, waves, clashes (HO4) | Built: phobos-modkit 1.289.0 |
 | `ho-s3` | The git cross-check (HO5) | A go; `ho-s2` |
 | `ho-s4` | Companion: Hand off, Run together, and Ask a session about these (HO6, HO8), with Copy and the queue (HO7) | A go; `ho-s1`, `ho-s2` |
 | `ho-s5` | `touches` on the active lists: the submarine, world industry, faction attacks, low loader, machine model and Fossor | A go; `ho-s2` |

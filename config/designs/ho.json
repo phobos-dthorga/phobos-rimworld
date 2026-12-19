@@ -20,7 +20,8 @@
       "state": "firm",
       "go": {"date": "2026-12-19", "words": "Go ahead with ho-s2 as a new session"},
       "after": ["ho-s1"],
-      "rows": ["HO3", "HO4"]
+      "rows": ["HO3", "HO4"],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.289.0"}]
     },
     {
       "id": "ho-s3",
