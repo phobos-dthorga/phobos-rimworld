@@ -1,0 +1,34 @@
+{
+  "file": "hull-structure-2.png",
+  "sha256": "eee5c6ba8afe259c2007a4dfdf166320f9dbf53e109c0b470bba1dded5083131",
+  "date": "2026-12-17T07:59:25",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Show no vertical side faces, no tilt and no perspective.\n\nCreate SIX ORIGINAL square game tiles for the inside of a large steel submarine, seen from straight above, arranged in a grid of THREE across and TWO down, each tile the same size and separated from the others by a wide band of plain pure white. Image 1 is our approved machine building from the same game: match its camera, outline weight, shading and steel only; draw completely different things.\n\nTop row, left to right: (1) WALL, STRAIGHT: a thick band of the hull's wall running top to bottom down the middle of the square, dark grey-green painted steel with a row of heavy ribs across it and small round rivet heads, its top surface seen from above. (2) WALL, CURVED: the same wall bending through a quarter of a circle, from the bottom edge round to the right edge, the same ribs and rivets. (3) BULKHEAD: a straight thinner steel wall across the square from left to right, pale grey-green, with a raised flat stiffening bar along it.\n\nBottom row, left to right: (4) WATERTIGHT DOOR, SHUT: in the same thin wall from left to right, an oval steel door set into a thick oval frame, with a large round hand wheel at its centre and four short heavy clamp levers round its edge, painted pale grey-green, the hand wheel dark steel. (5) DECK PLATE: a square of dark grey steel floor plate filling the whole tile edge to edge, with a fine raised diamond tread pattern and one thin seam across it, so that tiles laid side by side join without a visible edge. (6) HATCH: a round heavy steel hatch cover lying flat in a square deck plate, with a thick hinge on one side and a small hand wheel in its middle, a thin faded yellow ring painted round it.\n\nMaterials: painted grey-green steel, dark bare steel, one faded safety-yellow ring.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape except where the deck plate meets the tile's edge, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read clearly when drawn small.\n\nNo people, water, rust streaks, dirt, damage, pipes, cables, gauges, dials, lamps, screens, text, letters, numbers, signs, logos or shadows outside each tile. No perspective or tilt.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-submarines/requests/hull-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "asked_by": "D'thorga Companion's art and sound plugin, with the owner's own key",
+  "cost_usd": null,
+  "cost_is_estimate": true,
+  "cost_note": "what it cost is in the Companion, under what plugins did and in the month's sum",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "references": [
+    {
+      "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
+      "sha256": "c2eee2929dcc7d4248d02900b9bb108ec99c564a9e2b8492c6ee3f418a3a35e1",
+      "role": "our approved machine building, the owner's pick of 16 Dec 2026, seen from straight above: match its camera, outline weight, shading and steel only; do not copy its shape or its parts"
+    }
+  ]
+}
