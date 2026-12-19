@@ -1,0 +1,212 @@
+# Sound LoRA pilot: teaching Stable Audio 3 Small SFX one family (20 Dec 2026)
+
+**Status (20 Dec 2026):** design only. Nothing is installed, trained or generated. Five cards (`sl-` ids) wait in
+`config/decisions.json`. The GPU runs only overnight, on the owner's go, with RimWorld closed.
+
+## Read this first (gotchas)
+
+- **Nobody has said whether a LoRA trained on the base model works on the distilled one.** Stability's docs don't say, and
+  their [issue #128](https://github.com/Stability-AI/stable-audio-3/issues/128), which asks exactly this, has had no reply since
+  4 Dec 2026. So **the pilot trains on the base model and tries the LoRA on both**. That comparison is the pilot's first finding.
+- **ComfyUI is not known to load these LoRAs.** No issue, node or note was found. Stability's own `stable-audio` command loads them
+  (`--lora-ckpt-path`, `--lora-strength`). So the pilot generates with Stability's tool, and ComfyUI stays the route for every
+  sound made without a LoRA.
+- **The owner installs it** (shared rule): a clone of Stability's repository with `uv sync --extra lora`. This makes a virtual
+  environment inside the clone's folder and installs nothing system-wide. Even so, agents don't install it. The suggested place is
+  `C:\AI\stable-audio-3`, beside ComfyUI and ai-toolkit.
+- **The LoRA stays private, as house-v2 does.** The licence counts a "low-rank adaptation" as a Derivative Work, so sharing it
+  would bring the licence's notice duties. Sounds made with it are ours, like any output.
+- **What decides the pilot is measured, not only heard.** The family chosen has a known blade-pass rate, so
+  `sound_review.py`'s comb check scores every try against the real aircraft.
+
+## What it lets us do
+
+| Question | Answer |
+| --- | --- |
+| What it lets the owner do | Generate a real machine's missing sounds (a start, a flyover, a ramp) that keep its true character, where no recording of that moment exists |
+| What it stops | A family that no prompt fixes. The C-27J's generated flyovers turned at 77 to 80 Hz against the real 102 Hz (26 Nov 2026, [sound catalogue](sound-catalogue.md)) |
+| How it changes the work | One more engine for a request (`lora` on a sound request), tried only on families where the plain model fails |
+
+## The four checks
+
+### 1. Base or distilled
+
+| Fact | Source |
+| --- | --- |
+| `stable-audio-3-small-sfx` is a finetune of `small-sfx-base`, made by "adversarial post-training to both accelerate inference and improve generation quality" (8 steps, `pingpong` sampler) | [Model card](https://huggingface.co/stabilityai/stable-audio-3-small-sfx) |
+| The base checkpoints are meant for fine-tuning; for direct generation the card points to the post-trained model | Third-party mirror of the base card ([cocktailpeanut](https://huggingface.co/cocktailpeanut/stable-audio-3-small-sfx-base)); the official card did not open |
+| The training docs say a LoRA can "adapt any model", but every example trains `medium-base` | [lora.md](https://github.com/Stability-AI/stable-audio-3/blob/main/docs/workflows/lora.md) |
+| Whether a base-trained LoRA carries over to the post-trained model | **Not stated** ([#128](https://github.com/Stability-AI/stable-audio-3/issues/128), unanswered) |
+| Whether `--model small-sfx-base` is accepted | **Not confirmed**: the script reads its choices from a list the page doesn't print. The local clone answers it |
+
+**Agent's inference:** the two share one architecture and the same starting weights, so the LoRA will very likely *load* on
+the distilled model. Whether it keeps its effect after the adversarial post-training is unknown. On ours, the distilled
+model beat full steps in the pilot of 10 Nov 2026 (no clipping, against 4 of 8, and 7 times faster), and the owner made it the
+default. So switching to the base model for good would cost us something real. The pilot settles it with three arms:
+
+| Arm | Model | LoRA |
+| --- | --- | --- |
+| A, today | `sa3-sfx` (distilled, 8 steps) | none |
+| B | `sa3-sfx` (distilled, 8 steps) | the pilot LoRA |
+| C | `sa3-sfx-base` (50 steps) | the pilot LoRA |
+
+Arm A against arm C shows whether the LoRA teaches the family at all. Arm B shows whether the default model keeps that gain. A
+fourth arm, the base model with no LoRA, separates the LoRA's effect from the base model's own. It is cheap and is included.
+
+### 2. Graphics card memory and the install
+
+| Fact | Source |
+| --- | --- |
+| Training memory: small model about 2.5 GB, or about 2 GB with `--base_precision bf16 --adapter_type lora-xs`; medium about 6.5 GB | [lora.md](https://github.com/Stability-AI/stable-audio-3/blob/main/docs/workflows/lora.md) |
+| Generation memory: small 1.7 to 2.4 GB (measured on an H200) | [README](https://github.com/Stability-AI/stable-audio-3) |
+| Training runs in `bf16-mixed`; the frozen base is cast to bf16, the LoRA kept in fp32 | `scripts/train_lora.py` |
+| Install: `uv sync --extra lora`; it pins `torch==2.7.1` with CUDA 12.6 by default (cu118 and cu128 offered) | README |
+| Windows: the curl bootstrap needs Git Bash or WSL. CUDA training on Windows is **not stated** either way | README |
+
+**Agent's reading:** the 12 GB RTX 4070 Ti has room to spare. The stated figures are probably for batch 1 on short clips, and
+clips of 10 to 30 s may need more, but even several times 2.5 GB fits. **The real risk is Windows**, not memory. If training
+fails natively, WSL is the fallback, and installing WSL is again the owner's to do.
+
+**The install route, for the owner** (card `sl-install`):
+
+1. `git clone https://github.com/Stability-AI/stable-audio-3 C:\AI\stable-audio-3`
+2. In that folder: `uv sync --extra lora`. This needs [uv](https://docs.astral.sh/uv/) (Astral, MIT or Apache 2.0). If uv isn't
+   installed: `winget install astral-sh.uv`.
+3. Accept the licence on Stability's Hugging Face page if the weights are fetched from there. Our ComfyUI copies
+   (`stable_audio_3_small_sfx_base.safetensors`, `stable_audio_3_small_sfx.safetensors`) are Comfy-Org's all-in-one repacks. Whether
+   Stability's tools read them is unknown.
+
+Then an agent records the path as a new key, `stableAudioPath`, in `.local/install-settings.json` (the owner's file, so with their
+yes), and checks the clone with no GPU work: the `--model` list, the Python version, the LICENSE file and the sample rate.
+
+### 3. The licence
+
+The Stability AI Community License Agreement, [last updated 5 July 2024](https://stability.ai/community-license-agreement), read
+again on 20 Dec 2026. This is our reading, not legal advice.
+
+- **A LoRA is a Derivative Work:** the definition names "'fine tune' and 'low-rank adaptation' models derived from a Model or a
+  Model's output".
+- **Sharing one triggers Section IV(a):** give a copy of the agreement, a Notice file ("This Stability AI Model is licensed under the
+  Stability AI Community License."), "Powered by Stability AI" shown prominently, and a statement that we modified it. **So the LoRA
+  is never shared**, never committed, and never put on an art branch (`archive_branch.py` already refuses model files). It lives
+  in `C:\AI\lora-experiments\sound-*`, as house-v2 does.
+- **Outputs stay ours**, and outputs are not Derivative Works, so sounds made with the LoRA ship like any others.
+- **Section IV(b):** no output may "create or improve any foundational generative AI model". A small private LoRA for game sounds
+  isn't a foundational model, and the clause excepts the Models and Derivative Works themselves. So training it on our own picked
+  outputs is allowed. Whether that is *worth* doing is card `sl-own-picks`.
+- **Gemma:** the model card says it contains components under the Gemma Terms of Use (the T5Gemma text encoder), with use
+  restrictions in their Section 3.2. These cover harmful uses. A game-sound LoRA trained without touching the encoder raises
+  nothing there.
+- **A free mod is a Non-Commercial Purpose**, and the free licence covers revenue under US$1M (Section III).
+
+### 4. The training set
+
+**What the script wants:** a folder of clips (`.wav`, `.flac`, `.mp3` or `.ogg`), each beside a `.txt` caption with the same name. It
+refuses a clip without one. The docs ask for "at minimum ~20–50 clips". The sample rate comes from the model. Its defaults are
+rank 16, learning rate 1e-4, batch 1, 10,000 steps, and a checkpoint every 500.
+
+**Where the clips come from** (the sources rule, `assets/AGENTS.md`):
+
+| Source | Licence | Use |
+| --- | --- | --- |
+| DVIDS recordings already fetched and hashed: the Osprey's six videos (`assets/phobos-sounds/recordings/osprey.json`) and the C-27J's (`c27j.json`), kept as FLAC under `K:\phobos-rimworld\art\recordings\` | Public domain (US federal work), credited | **The core.** Many more cuts than shipped: `recordings.py cut` can make 30 to 60 clips of 10 to 20 s |
+| Further DVIDS aircraft videos of the same family, through `recordings.py fetch` | Public domain | To reach about 50 clips, and to vary the microphone and distance |
+| Freesound CC0 recordings, downloaded by the owner (`recordings.py import`) | CC0 | Optional. **CC BY may ship as a sound but stays out of training**: no credit can follow a sound into a LoRA's weights. This is an agent default |
+| Our picked sounds in `assets/phobos-sounds/picks.json` (137) | Our outputs | Card `sl-own-picks`. They mostly teach the model what it already makes |
+
+**Never in the set:** the game's sounds, other mods' sounds, anything non-commercial, no-derivatives or behind a subscription, and
+any clip where a voice is heard (DVIDS air-show footage was filmed beside crowds; every clip is listened to or checked first).
+
+**Captions** follow the prompt style the model already reads (source, material, space, how it changes, "Length: N seconds"), plus
+one trigger word, `dthorgaprop`, so the LoRA's effect is asked for, not always on. This is an agent default, like house-v2's
+`phobosdthorga`. Each caption names the moment (idle on deck, take-off power, passing overhead) and the distance, because the
+comb shifts with Doppler.
+
+**The set's manifest** sits beside the clips: each clip's source, cut times, SHA-256, licence and credit. A sound made with the
+LoRA names the LoRA and its manifest in its record. A shipped sound then carries the credits of the recordings that taught it,
+which is more than the licence asks: an agent default, for honesty.
+
+## The pilot family
+
+**Agent's lean: two-engine military aircraft with a measured blade-pass rate, the C-27J and the Osprey** (card `sl-family`):
+
+- **The model does them badly, and we can measure how badly.** The C-27J's generated flyovers turned at 77 to 80 Hz against the
+  real 102 Hz. A generic helicopter has no 20.55 Hz Osprey comb. `sound_review.py`'s comb check already flags "no comb" and "the
+  wrong comb", calibrated on these very recordings.
+- **The recordings already exist**, fetched and hashed, so the set costs no new research.
+- **The gain is real:** both aircraft have moments with no recording (the Osprey's start, ramp and door; the C-27J's in-flight
+  angles), which today are generated.
+
+Other candidates for the card: a particular engine (the Thane tractors, whose T400 had no open recording and was built from mixed
+stretches), or one of our own house designs, which must stay generated (the sources rule). The house designs have no real sound to
+match, so success there is judged by ear alone.
+
+## How the pilot runs
+
+```mermaid
+flowchart LR
+    M[Set manifest] --> C[recordings.py cut, clips + captions]
+    C --> T[train_lora.py on small-sfx-base, overnight]
+    T --> L[LoRA checkpoints, private]
+    L --> G[Four arms, same prompts and seeds]
+    G --> R[sound_review.py: comb, flags]
+    R --> P[Listening page, owner's ears]
+```
+
+1. **Build the set** (no GPU): cuts, captions and a manifest written by a new `recordings.py dataset MANIFEST` command, with a test on
+   synthetic clips. The set goes in `C:\AI\lora-experiments\sound-aircraft-v1\` (the `loraWorkPath`).
+2. **Train overnight, on the owner's go, with RimWorld closed**: rank 16 and the script's defaults, but stopped at 3,000 steps. At
+   batch 1 on 50 clips that is about 60 passes, ample for a style LoRA (authored). Checkpoints at 1,000, 2,000 and 3,000. No time is
+   estimated: the first run measures it, and `--stop-at` ends it.
+3. **Generate the four arms**: eight prompts (the shipped Osprey and C-27J moments, plus the two with no recording: the Osprey's start
+   and the C-27J's flyover), three seeds each, at LoRA strength 0.8 and 1.0, for the 3,000-step checkpoint. That is 4 arms × 8 × 3
+   sounds, plus the strength sweep, about 130 sounds. The distilled arms take seconds each.
+4. **Score:** the comb check's pass rate and spacing error per arm, plus the usual flags (clip, whine, seam). Arm A's figures are
+   the baseline.
+5. **The owner listens** to the best of each arm, blind, on the listening page.
+
+**The pilot works** (agent's bar, for the owner to revise) if the LoRA arms pass the comb check at least twice as often as arm A
+and stay within the same flag rate, and the owner prefers them by ear. If only arm C works, card `sl-model` asks whether this family
+moves to the base model.
+
+**What the tools need:** `generate-art.py` refuses a LoRA on a sound engine today (it says the sound engines take no LoRA). The
+pilot adds a `stable-audio-lora` engine that drives Stability's `stable-audio` command from the clone (path from
+`stableAudioPath`), writes the same FLAC and record layout, and runs under `art-run.py`'s stop time, game check and records. This
+is game-free and belongs in the kit's art tooling. If ComfyUI later loads these LoRAs, the engine switches to it and the card's
+answer stays.
+
+## Who chose what
+
+| Choice | By |
+| --- | --- |
+| Try a LoRA for the sound model; keep it private like house-v2; GPU only overnight on the owner's go with the game closed | Owner, 20 Dec 2026 |
+| Train on the base model and test on both; the four arms; the comb check as the judge | Agent choice, card `sl-model` |
+| The aircraft family | Agent's lean, card `sl-family` |
+| The install place and route | Agent's lean, card `sl-install` |
+| Real recordings only, or our picks too | Agent's lean, card `sl-own-picks` |
+| How a LoRA sound is generated (Stability's tool, not ComfyUI) | Agent's lean, card `sl-runner` |
+| CC BY kept out of training; the trigger word; 3,000 steps; strengths 0.8 and 1.0; the success bar; credits on LoRA-made sounds | Agent defaults |
+
+## Open questions (answered from the clone, with no GPU)
+
+1. Does `--model` accept `small-sfx-base`?
+2. Do Stability's tools read Comfy-Org's repacked checkpoints, or must the weights be fetched again (about 2.3 GB, to K:)?
+3. The Python version, the LICENSE file (the code shows as MIT on GitHub), and the sample rate.
+4. Does a base-trained LoRA load on `small-sfx` without key errors? (The first overnight run answers this.)
+5. [Issue #129](https://github.com/Stability-AI/stable-audio-3/issues/129) reports a background hum from 8-step Medium "even at
+   lora_strength=0". Watch arm B's whine flag for it.
+
+## Sources
+
+- Stability AI: [stable-audio-3 repository](https://github.com/Stability-AI/stable-audio-3), its
+  [LoRA workflow](https://github.com/Stability-AI/stable-audio-3/blob/main/docs/workflows/lora.md) and `scripts/train_lora.py`;
+  issues [#110](https://github.com/Stability-AI/stable-audio-3/issues/110), [#128](https://github.com/Stability-AI/stable-audio-3/issues/128),
+  [#129](https://github.com/Stability-AI/stable-audio-3/issues/129); the
+  [Small SFX model card](https://huggingface.co/stabilityai/stable-audio-3-small-sfx); the
+  [Community License Agreement](https://stability.ai/community-license-agreement).
+- Comfy-Org: [stable-audio-3 packaging](https://huggingface.co/Comfy-Org/stable-audio-3).
+- Google: Gemma Terms of Use, as the model card names them (not read in full).
+- DVIDS: [copyright and use](https://www.dvidshub.net/about/copyright); the sources and credits are in
+  `assets/phobos-sounds/recordings/osprey.json` and `c27j.json`.
+- Our own: [sound generation](sound-generation.md) (the comb check and the distilled model's results), [sound catalogue](sound-catalogue.md)
+  (the C-27J's measured flyovers), [art pipeline](art-pipeline.md#style-training) (house-v2).

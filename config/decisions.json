@@ -78,6 +78,141 @@
       "why": "One file, two methods, small; a refusal fixed in one is easily missed in the other",
       "from": "docs/development/mid-work-review-2026-12-20.md",
       "asked": "2026-12-20"
+    },
+    {
+      "id": "sl-model",
+      "question": "Which Stable Audio model should the sound LoRA be trained on and used with?",
+      "context": "Stability's docs never say whether a LoRA trained on small-sfx-base works on the distilled small-sfx we use by default (their issue #128 asks, unanswered). The distilled model beat full steps in our own pilot.",
+      "options": [
+        {
+          "id": "both",
+          "label": "Train on base, test on both",
+          "detail": "Four arms: distilled with and without the LoRA, base with and without; keep whichever wins"
+        },
+        {
+          "id": "base",
+          "label": "Switch the family to the base model",
+          "detail": "Train and generate on small-sfx-base at 50 steps; slower, and it clipped more in our pilot"
+        },
+        {
+          "id": "distilled",
+          "label": "Try training on the distilled model",
+          "detail": "Not what Stability's base checkpoints are for, and may not train at all"
+        }
+      ],
+      "lean": "both",
+      "why": "The comparison answers the unknown; switching for good would give up the distilled model's clean, fast output without evidence",
+      "from": "docs/development/sound-lora-pilot.md",
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "sl-family",
+      "question": "Which family of sounds should the pilot LoRA learn?",
+      "context": "The pilot aims at one family the model does badly. Our C-27J's generated flyovers turned at 77 to 80 Hz against the real 102 Hz, and the comb check can score every try.",
+      "options": [
+        {
+          "id": "aircraft",
+          "label": "C-27J and Osprey",
+          "detail": "Public-domain DVIDS recordings already fetched; the comb check measures success; fills their unrecorded moments"
+        },
+        {
+          "id": "osprey",
+          "label": "The Osprey alone",
+          "detail": "Smaller, narrower set; one rotor rate"
+        },
+        {
+          "id": "tractor",
+          "label": "A particular engine (the Thane tractors)",
+          "detail": "Fewer open recordings; judged mostly by ear"
+        },
+        {
+          "id": "house",
+          "label": "One of our own house designs",
+          "detail": "Must stay generated, so trained on our picks only; judged by ear alone"
+        }
+      ],
+      "lean": "aircraft",
+      "why": "The recordings exist, the failure is measured, and a numeric judge keeps the pilot honest",
+      "from": "docs/development/sound-lora-pilot.md",
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "sl-install",
+      "question": "How should Stability's training tools be installed?",
+      "context": "Training needs Stability's stable-audio-3 repository with its LoRA extra. uv makes a virtual environment inside the clone, nothing system-wide; the owner installs it.",
+      "options": [
+        {
+          "id": "clone",
+          "label": "Clone to C:\\AI\\stable-audio-3, then uv sync --extra lora",
+          "detail": "Beside ComfyUI and ai-toolkit; WSL only if native Windows training fails"
+        },
+        {
+          "id": "wsl",
+          "label": "Install in WSL from the start",
+          "detail": "Linux is the tools' home ground, but needs WSL set up and the GPU passed through"
+        },
+        {
+          "id": "wait",
+          "label": "Not yet",
+          "detail": "The pilot waits"
+        }
+      ],
+      "lean": "clone",
+      "why": "The smallest step; the figures suggest about 2.5 GB of the 12 GB card, so Windows support is the only real risk",
+      "from": "docs/development/sound-lora-pilot.md",
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "sl-own-picks",
+      "question": "Should our own picked generated sounds join the training set?",
+      "context": "The licence allows it for a private, non-foundational LoRA. But our picks are the model's own outputs, so they mostly teach it what it already makes.",
+      "options": [
+        {
+          "id": "real",
+          "label": "Real recordings only",
+          "detail": "DVIDS public domain and CC0; CC BY stays out of training"
+        },
+        {
+          "id": "some",
+          "label": "Real recordings plus the family's few picks",
+          "detail": "Adds the generated moments the owner liked, such as the Osprey's start"
+        },
+        {
+          "id": "all",
+          "label": "Every pick (137)",
+          "detail": "A broad house-sound LoRA, a different experiment"
+        }
+      ],
+      "lean": "real",
+      "why": "Real recordings carry what the model lacks; a cleaner test of whether the LoRA helps",
+      "from": "docs/development/sound-lora-pilot.md",
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "sl-runner",
+      "question": "How should sounds be generated with the LoRA?",
+      "context": "ComfyUI is not known to load Stable Audio 3 LoRAs; Stability's own stable-audio command does. generate-art.py refuses a LoRA on sound engines today.",
+      "options": [
+        {
+          "id": "stability",
+          "label": "A new engine driving Stability's command",
+          "detail": "Same records, stop time and game check through art-run.py"
+        },
+        {
+          "id": "comfy",
+          "label": "Test ComfyUI's LoRA loader first",
+          "detail": "Keeps one runner if it works; unknown"
+        },
+        {
+          "id": "both",
+          "label": "Stability's now, ComfyUI tried alongside",
+          "detail": "Switch once ComfyUI is shown to work"
+        }
+      ],
+      "lean": "both",
+      "why": "Stability's route is known to work; a short ComfyUI try costs little and may save a second runner",
+      "from": "docs/development/sound-lora-pilot.md",
+      "asked": "2026-12-20"
     }
   ]
 }
