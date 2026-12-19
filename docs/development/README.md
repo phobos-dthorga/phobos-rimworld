@@ -197,6 +197,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Work on the road](vehicle-road-work.md) (26 Nov 2026): surveys, bores, RO kit, test holes, tipping, ambushes, wrecked trailers. Built.
 - [The road paver](vehicle-road-paver.md) (17 Dec 2026): an asphalt paver for Rails and Roads' road crews on the world map. Design only.
 - [The Fossor excavator](vehicle-excavator.md) (18 Dec 2026): quarrying, digging, demolition and earthworks; five machines beside it. F0 built (0.784.0).
+- [The low loader trailer](vehicle-low-loader.md) (19 Dec 2026): carries the Fossor held off the map, so its tracks wear nothing. Design only.
 - [Working machines' shared systems](vehicle-working-machines.md) (18 Dec 2026): hydraulics, tool wear, balance, tracks. All but tracks built (0.784.0).
 - [Weight on the move](vehicle-weight-and-movement.md) (18 Dec 2026): a study of Vehicle Physics, and load, grip and corners felt on the grid. Design only.
 - [Traps and vehicles](vehicle-traps.md) (21 Nov 2026): your vehicles pass over your traps when you did not send them; a setting. Built 0.213.0, untested.

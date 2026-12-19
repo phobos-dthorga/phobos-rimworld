@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "ll",
+    "title": "Low loader trailer",
+    "records": ["docs/development/vehicle-low-loader.md"]
+  },
+  "slices": [
+    {
+      "id": "ll-s1",
+      "name": "The trailer: a held machine on a tri-axle tag trailer, driven on and off, chained, drawn on its deck, weighed as the hitch weighs; towed vehicles tell other mods they moved",
+      "state": "firm",
+      "go": "waits",
+      "waits": ["the trailer's picture, a paid pick"],
+      "rows": ["LL1-LL12"]
+    },
+    {
+      "id": "ll-s2",
+      "name": "A machine that cannot move, winched aboard; the logbook's carried distance; contracts and mines that reckon the trailer's speed",
+      "state": "firm",
+      "go": "waits",
+      "after": ["ll-s1"],
+      "waits": ["Fossor slice F5, for the contracts"],
+      "rows": ["LL7", "LL13", "LL14"]
+    },
+    {
+      "id": "ll-s3",
+      "name": "A prime mover and a gooseneck low loader on its fifth wheel, the load's weight on its driven axles",
+      "state": "sketch",
+      "waits": ["the owner's word that a second, heavier trailer is wanted"],
+      "rows": ["LL15"]
+    }
+  ]
+}
