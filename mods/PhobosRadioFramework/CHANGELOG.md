@@ -5,6 +5,19 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.524.0] - 2026-12-20 - Draft
+
+Slice fa-s4.1, step 1 of slice fa-s4 (FA37), with D'thorga Framework 0.799.0. No setting is new or has a new default.
+
+### Changed
+
+- **A town's card says how many of its vehicles are at home**, out of all it keeps, once you know the town by letters: fewer after you
+  have destroyed or taken some, more as it replaces them.
+
+### Save compatibility
+
+- Safe mid-game.
+
 ## [0.523.0] - 2026-12-19 - Draft
 
 The radio base station, the radio terminal and the HF station show their standby battery on a Machine tab, through D'thorga Framework

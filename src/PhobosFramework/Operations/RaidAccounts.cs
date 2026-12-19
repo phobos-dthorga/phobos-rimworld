@@ -107,6 +107,8 @@ public sealed class GameComponent_PhobosOperations : GameComponent
     /// <summary>The plans of attack (Framework 0.710.0, FA2), afoot and lately ended, and the number the next plan takes.</summary>
     List<PhobosAttackPlan> plans = new();
     int nextPlan = 1;
+    /// <summary>The towns' kept motor pools (Framework 0.799.0, FA37), one for each town anything has asked about.</summary>
+    List<PhobosMotorPool> pools = new();
     /// <summary>Plans dropped as the save loaded, their faction gone, whose facts the next day's pass forgets (D7). Not saved: filled by the load.</summary>
     readonly List<PhobosAttackPlan> droppedAtLoad = new();
 
@@ -163,10 +165,30 @@ public sealed class GameComponent_PhobosOperations : GameComponent
         }
     }
 
-    /// <summary>The plans' day pass (Framework 0.710.0): one tick a day, a date compared on every other.</summary>
+    /// <summary>The motor pools kept (Framework 0.799.0).</summary>
+    public IReadOnlyList<PhobosMotorPool> Pools => pools;
+
+    internal PhobosMotorPool? PoolOf(int town)
+    {
+        foreach (PhobosMotorPool pool in pools)
+            if (pool.town == town) return pool;
+        return null;
+    }
+
+    internal PhobosMotorPool AddPool(PhobosMotorPool pool)
+    {
+        pools.Add(pool);
+        return pool;
+    }
+
+    internal void DropPools(System.Predicate<PhobosMotorPool> gone) => pools.RemoveAll(gone);
+
+    /// <summary>The plans' day pass (Framework 0.710.0): one tick a day, a date compared on every other. Since 0.799.0 it drops the pools of towns gone too.</summary>
     public override void GameComponentTick()
     {
-        if (Find.TickManager.TicksGame % GenDate.TicksPerDay == AttackPlans.PassOffset) AttackPlans.Pass(this);
+        if (Find.TickManager.TicksGame % GenDate.TicksPerDay != AttackPlans.PassOffset) return;
+        AttackPlans.Pass(this);
+        MotorPools.Prune(this);
     }
 
     public static GameComponent_PhobosOperations? Current
@@ -202,8 +224,11 @@ public sealed class GameComponent_PhobosOperations : GameComponent
         Scribe_Collections.Look(ref accounts, "PhobosOperations_Accounts", LookMode.Deep);
         Scribe_Collections.Look(ref plans, "PhobosOperations_Plans", LookMode.Deep);
         Scribe_Values.Look(ref nextPlan, "PhobosOperations_NextPlan", 1);
+        Scribe_Collections.Look(ref pools, "PhobosOperations_MotorPools", LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
+            pools ??= new List<PhobosMotorPool>();
+            pools.RemoveAll(static each => each == null);
             accounts ??= new List<PhobosRaidAccount>();
             accounts.RemoveAll(static each => each?.faction == null);
             plans ??= new List<PhobosAttackPlan>();

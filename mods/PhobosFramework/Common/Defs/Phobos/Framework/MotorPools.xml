@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A town's kept motor pool (Framework 0.799.0; FA37, FA46 in docs/development/faction-attacks.md, slice fa-s4). One Def; the first loaded wins,
+       so another mod may patch these. Every figure is authored [A], a gameplay choice for the replay to set: no measurement exists yet. A lost
+       vehicle comes back to its town one at a time, each after replaceDays (repaired or bought); a town keeps one of our raider aircraft for each
+       peoplePerAircraft of its people, never more than mostAircraft, the most one air assault brings. -->
+  <Phobos.Framework.WorldMap.PhobosMotorPoolsRulesDef>
+    <defName>PhobosFramework_MotorPools</defName>
+    <label>motor pools</label>
+    <replaceDays>15</replaceDays>
+    <peoplePerAircraft>400</peoplePerAircraft>
+    <mostAircraft>3</mostAircraft>
+  </Phobos.Framework.WorldMap.PhobosMotorPoolsRulesDef>
+</Defs>

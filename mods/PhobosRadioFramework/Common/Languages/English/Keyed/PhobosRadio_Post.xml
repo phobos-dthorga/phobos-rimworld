@@ -271,6 +271,7 @@ They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
   <PhobosRadioSheet_FightersShare>{SHARE} of its usual defenders</PhobosRadioSheet_FightersShare>
   <PhobosRadioSheet_FightersFull>At full strength, as far as is known.</PhobosRadioSheet_FightersFull>
   <PhobosRadioSheet_Vehicles>Keeps about {COUNT} vehicles when it keeps any, {CHANCE} of the time.</PhobosRadioSheet_Vehicles>
+  <PhobosRadioSheet_VehiclesKept>Has {HOME} of its {FULL} vehicles at home.</PhobosRadioSheet_VehiclesKept>
   <PhobosRadioSheet_VehicleKinds>Seen there: {KINDS}.</PhobosRadioSheet_VehicleKinds>
   <PhobosRadioSheet_VehiclesUnknown>Whether it keeps vehicles is not known yet. Letters would tell.</PhobosRadioSheet_VehiclesUnknown>
   <PhobosRadioSheet_Trade>What it has and lacks</PhobosRadioSheet_Trade>

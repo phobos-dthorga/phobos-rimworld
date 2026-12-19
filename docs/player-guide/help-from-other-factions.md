@@ -223,7 +223,7 @@ They are on the General page of **D'thorga Framework**'s settings, under **Other
 | --- | --- | --- |
 | **Other factions can be asked to help with a breakdown** | Off, the offer does not appear, and help already on its way still comes. Supply drops are not part of it | On |
 | **A mechanic may land and work beside it** (under it) | Off, they only bring the parts. Somebody already here finishes | On |
-| **A beaten raid weakens the town it came from** | Off, a town's losses are not counted and its defenders stay whole | On |
+| **A beaten raid weakens the town it came from** | Off, a town's losses are not counted, its defenders stay whole, and the vehicles it keeps are not counted either | On |
 | **Land shapes town sizes** | In a world started with it on, towns on good land are more often big, and on poor land small. Off, sizes are drawn as before | On |
 | **Also in worlds already under way** (under it) | The same in a world you were already playing: towns you know may grow or shrink. Off again, their sizes are back | Off |
 | **Help from other factions can be shot down on its way** | Enemies of those who help you may hit them on the way. Off, everything you ask for gets through | Off |

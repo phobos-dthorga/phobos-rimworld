@@ -23,7 +23,10 @@ public static class RoadPartyVehicles
     {
         public ThingDef? RideAlong(Settlement town)
         {
-            if (!OptionalMods.IsActive(OptionalMods.VehicleRaid) || TownVehicles.Guess(town) is not { } guess || !Rand.Chance(guess.Chance)) return null;
+            if (!OptionalMods.IsActive(OptionalMods.VehicleRaid)) return null;
+            // Framework 0.799.0 (FA37): with the towns' pools kept, it rides along whenever the town has a road vehicle at home; no roll.
+            if (MotorPools.On) return TownTruckRuns.TruckOf(town);
+            if (TownVehicles.Guess(town) is not { } guess || !Rand.Chance(guess.Chance)) return null;
             return TownTruckRuns.TruckOf(town);
         }
 

@@ -824,6 +824,8 @@
     "2730": {"parts": {"laid out": [{"key": "vehicles.hull-room-laid", "variant": "deck"}], "boarded": ["vehicles.hull-room-boarded"], "through a hatch": [{"key": "vehicles.hull-room-through", "variant": "plant"}], "out": ["vehicles.hull-room-out"], "the empty room closes": [{"key": "vehicles.hull-room-closed", "variant": "empty"}], "opened as it was": [{"key": "vehicles.hull-room-opened", "variant": "same-plan"}]}},
     "2732": {"parts": {"the census": [{"key": "vehicles.hull-census", "expect": {"massKg": "> 0"}}], "the dive held": [{"key": "vehicles.hull-census", "variant": "NotLevelTrim", "expect": {"trimShare": "> 1"}}]}},
     "2733": [{"key": "framework.staged-build.became", "variant": "PhobosSubmarines_StrategicSubmarine"}],
+    "2780": ["world.motor-pool-made"],
+    "2781": {"parts": {"lost": ["world.motor-pool-lost"], "back in time": ["world.motor-pool-back"]}},
     "2774": [{"key": "vehicles.hull-upgraded-lift", "expect": {"liftKg": "> 150000"}}],
     "2750": [{"key": "vehicles.dig-finished", "variant": "PhobosVehicles_DockBasin"}],
     "2751": [{"key": "vehicles.dig-finished", "variant": "Grave"}],

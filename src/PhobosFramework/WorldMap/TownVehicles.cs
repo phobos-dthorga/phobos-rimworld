@@ -13,8 +13,10 @@ using Verse.AI.Group;
 
 namespace Phobos.Framework.WorldMap;
 
-/// <summary>What the colony may expect of a town's vehicles (Framework 0.543.0, VR11): about how many it keeps when it keeps any, how likely that is, and of what kinds.</summary>
-public sealed record TownVehicleGuess(int About, float Chance, IReadOnlyList<string> Kinds);
+/// <summary>What the colony may expect of a town's vehicles (Framework 0.543.0, VR11): about how many it keeps when it keeps any, how likely that is, and of what kinds.
+/// Since Framework 0.799.0 (FA37) a town's pool is kept: <paramref name="About"/> is then how many are at home, <paramref name="Chance"/> 1, and <paramref name="Full"/>
+/// how many it keeps in full (-1 for a guess, as before).</summary>
+public sealed record TownVehicleGuess(int About, float Chance, IReadOnlyList<string> Kinds, int Full = -1);
 
 /// <summary>
 /// A town's vehicles under VehicleRaid Framework, and which town a raid vehicle came from (Framework 0.543.0; docs/development/vehicleraid-tie-in.md,
@@ -97,6 +99,15 @@ public static class TownVehicles
     /// </summary>
     public static TownVehicleGuess? Guess(Settlement town)
     {
+        // Framework 0.799.0 (FA37): what is kept, at home now.
+        if (MotorPools.Of(town) is { } pool)
+        {
+            if (pool.Full == 0) return null;
+            var home = new List<string>();
+            foreach (ThingDef def in MotorPools.AtHome(town))
+                if (!home.Contains(def.LabelCap)) home.Add(def.LabelCap);
+            return new TownVehicleGuess(pool.AtHome, 1f, home, pool.Full);
+        }
         if (Roll(town, out float chance) is not { Count: > 0 } defs) return null;
         var kinds = new List<string>();
         foreach (ThingDef def in defs)
@@ -107,10 +118,28 @@ public static class TownVehicles
     /// <summary>
     /// The vehicles a town keeps (Framework 0.553.0, for MD17's truck): the same seeded roll as <see cref="Guess"/>, one def for each vehicle, so what its sheet
     /// promises is what it can send. Empty without VehicleRaid, or when its faction keeps none.
+    /// <para>Since Framework 0.799.0 (FA37), with pools kept: the vehicles at home now.</para>
     /// </summary>
-    public static IReadOnlyList<ThingDef> Keeps(Settlement town) => Roll(town, out _) ?? (IReadOnlyList<ThingDef>)Array.Empty<ThingDef>();
+    public static IReadOnlyList<ThingDef> Keeps(Settlement town) =>
+        MotorPools.On ? MotorPools.AtHome(town) : Roll(town, out _) ?? (IReadOnlyList<ThingDef>)Array.Empty<ThingDef>();
 
-    static List<ThingDef>? Roll(Settlement town, out float chance)
+    /// <summary>
+    /// The vehicles a town's kept pool starts with (Framework 0.799.0, FA37): whether it keeps any, by VehicleRaid's own settlement chance taken once with the
+    /// town's own seed, and then the same seeded roll of its list as <see cref="Guess"/> made, at the town's size before any losses. Null without VehicleRaid
+    /// or when its faction keeps none; empty when the town keeps none. [A] The once-only chance is the seed of the town's first state, as the record says:
+    /// nothing after it rolls.
+    /// </summary>
+    internal static List<ThingDef>? FirstRoll(Settlement town)
+    {
+        if (Roll(town, out float chance, TownVehicleRule.Size(TownKinds.Of(town)?.People ?? RaidHomeRule.UnknownPeople)) is not { } defs) return null;
+        Rand.PushState(Gen.HashCombineInt(town.ID, 104729));
+        bool keeps;
+        try { keeps = Rand.Chance(chance); }
+        finally { Rand.PopState(); }
+        return keeps ? defs : new List<ThingDef>();
+    }
+
+    static List<ThingDef>? Roll(Settlement town, out float chance, double? share = null)
     {
         chance = 0f;
         if (town.Faction is not { IsPlayer: false } faction || !Ready()) return null;
@@ -122,7 +151,7 @@ public static class TownVehicles
             object? config = factionConfig!.Invoke(all, new object[] { faction.def.defName });
             if (config == null || eligible!.Invoke(null, new[] { config, settlementContext! }) is not IList candidates || candidates.Count == 0) return null;
             float wealthBudget = budget!.Invoke(null, new object?[] { config, settlementContext, null, null }) is float b ? b : 0f;
-            float sized = (float)(wealthBudget * (On ? ShareOf(town) : 1.0));
+            float sized = (float)(wealthBudget * (share ?? (On ? ShareOf(town) : 1.0)));
             Rand.PushState(Gen.HashCombineInt(town.ID, 7919));
             IList? list;
             try { list = spawnList!.Invoke(null, new object[] { config, candidates, sized }) as IList; }

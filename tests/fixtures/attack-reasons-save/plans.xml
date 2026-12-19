@@ -46,4 +46,20 @@
     </li>
   </PhobosOperations_Plans>
   <PhobosOperations_NextPlan>3</PhobosOperations_NextPlan>
+  <PhobosOperations_MotorPools>
+    <li>
+      <PhobosPoolTown>48</PhobosPoolTown>
+      <PhobosPoolDefs>
+        <li>PhobosOsprey</li>
+      </PhobosPoolDefs>
+      <PhobosPoolFull>
+        <li>2</li>
+      </PhobosPoolFull>
+      <PhobosPoolHome>
+        <li>1</li>
+      </PhobosPoolHome>
+      <PhobosPoolBackSince>1520000</PhobosPoolBackSince>
+      <PhobosPoolAircraftMade>True</PhobosPoolAircraftMade>
+    </li>
+  </PhobosOperations_MotorPools>
 </li>

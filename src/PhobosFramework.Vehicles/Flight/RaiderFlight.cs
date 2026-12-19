@@ -53,9 +53,42 @@ public class PawnsArrivalModeWorker_PhobosAirAssault : PawnsArrivalModeWorker
     }
 }
 
+/// <summary>
+/// The raider aircraft a town keeps in its motor pool (Framework 0.799.0; FA37, FA46 in docs/development/faction-attacks.md, slice fa-s4): as many as
+/// the core's rule gives for its people, each of the kinds fit for its faction (<see cref="RaiderFlight.Fit"/>), picked by weight with the town's own
+/// seed, once, when the pool is first made. None for a faction whose tech fits none.
+/// </summary>
+[StaticConstructorOnStartup]
+public static class RaiderAircraftPools
+{
+    static RaiderAircraftPools() => Phobos.Framework.WorldMap.MotorPools.AircraftMade = Made;
+
+    static IEnumerable<ThingDef> Made(RimWorld.Planet.Settlement town, int count)
+    {
+        if (town.Faction is not { def.humanlikeFaction: true } faction || RaiderFlight.Fit(faction) is not { Count: > 0 } fit) yield break;
+        for (int i = 0; i < count; i++)
+        {
+            Rand.PushState(Gen.HashCombineInt(town.ID, 31 + i));
+            VehicleDef pick;
+            try { pick = fit.RandomElementByWeight(d => d.GetModExtension<PhobosRaiderAircraftExtension>()!.weight); }
+            finally { Rand.PopState(); }
+            yield return pick;
+        }
+    }
+}
+
 /// <summary>The raiders' aircraft: which to send, how to crew and fill it, and where it puts its people down.</summary>
 public static class RaiderFlight
 {
+    /// <summary>Our aircraft fit for this faction's raids (Framework 0.799.0, for the towns' pools), by tech and by being able to put people
+    /// down; <paramref name="landing"/> for only those that can set down on a spot.</summary>
+    public static List<VehicleDef> Fit(Faction faction, bool landing = false) =>
+        DefDatabase<VehicleDef>.AllDefsListForReading
+            .Where(d => d.GetModExtension<PhobosRaiderAircraftExtension>() is { } ext && faction.def.techLevel >= ext.minTechLevel
+                && d.comps.FirstOrDefault(c => c is CompProperties_PhobosFlight) is CompProperties_PhobosFlight props
+                && (props.canHover || !landing && d.GetModExtension<PhobosAirdropExtension>() is { onlyWithStockSetting: false }))
+            .ToList();
+
     /// <summary>Degrees between the bearings of a raid's aircraft, so they come in side by side (authored).</summary>
     const float SpreadDegrees = 12f;
 
@@ -67,11 +100,7 @@ public static class RaiderFlight
     /// <param name="landing">Only one that can set down on a spot (Framework 0.454.0).</param>
     public static VehicleDef? AircraftFor(Faction faction, bool landing = false)
     {
-        var fit = DefDatabase<VehicleDef>.AllDefsListForReading
-            .Where(d => d.GetModExtension<PhobosRaiderAircraftExtension>() is { } ext && faction.def.techLevel >= ext.minTechLevel
-                && d.comps.FirstOrDefault(c => c is CompProperties_PhobosFlight) is CompProperties_PhobosFlight props
-                && (props.canHover || !landing && d.GetModExtension<PhobosAirdropExtension>() is { onlyWithStockSetting: false }))
-            .ToList();
+        List<VehicleDef> fit = Fit(faction, landing);
         return fit.Count == 0 ? null : fit.RandomElementByWeight(d => d.GetModExtension<PhobosRaiderAircraftExtension>()!.weight);
     }
 

@@ -19,8 +19,11 @@ built** (the owner's go of 15 Dec 2026: "Get another session going with Slice #3
 D'thorga Framework 0.714.0 and Signals and Society 0.492.0, the colony learning of a plan (FA32, FA33), the threats it knows of and each
 faction's last raids in Your colony's wars (FA35, FA84, FA82; the owner's two cards), one aiming step (FA119's first half) and an attack on
 the gathering town spoiling its plan (FA29, FA36, until slice 4). **FA18's aim is built** (card `fa-plan-aim`, owner's choice, 15 Dec 2026: "Go for the
-stores, then assault"; [as built](#fa18s-aim-as-built-15-dec-2026)): D'thorga Framework 0.716.0 and Signals and Society 0.494.0. **Slices 4 to 6
-(the motor pool and the way in, move is the hold, the tools) have the owner's go and are not built yet** (card `fa-later-slices-go`,
+stores, then assault"; [as built](#fa18s-aim-as-built-15-dec-2026)): D'thorga Framework 0.716.0 and Signals and Society 0.494.0. **Slice 4 is
+being built** ([its hand-off](faction-attacks-slice-4-handoff.md); [as built](#slice-4-as-built-19-dec-2026)): step 1, a town's motor pool
+kept (FA37), is built in D'thorga Framework 0.799.0 and Signals and Society 0.524.0; steps 2 to 4 (raid vehicles and air assaults from it,
+means lost slowing a plan) are not yet. **Slices 4 to 6
+(the motor pool and the way in, move is the hold, the tools) have the owner's go** (card `fa-later-slices-go`,
 19 Dec 2026: "They have my go", confirming that the overnight go of 15 Dec 2026, "Slices 2b to 6", covers them; [who chose
 what](#who-chose-what)). **The listening post at a repeater mast (RC11 of [rtg-carried.md](rtg-carried.md)) is no longer part of slice 3**
 (the owner's yes of 19 Dec 2026, to move it out as its own session): it is a slice of its own, `fa-s9`, after slice 3, not built, waiting for
@@ -804,6 +807,38 @@ by the session "faction attacks slice 3", on the owner's card `fa-plan-aim` [O]:
 - **Saved**: the lord job's faction, cell and what the place held (keys pinned in `tests/test_raid_aim_save_keys.py`). **No setting** is new:
   it sits under **Enemies plan their raids**. **Cost**: one walk over the map's stockpiles when a raid's lord ends; one lookup when a raid
   letter is written; nothing per tick.
+
+## Slice 4 as built (19 Dec 2026)
+
+**Built** by the session "fa-s4-motor-pool" under the owner's go of 19 Dec 2026 (card `fa-later-slices-go`: "They have my go"), in four steps
+([its hand-off](faction-attacks-slice-4-handoff.md) has the plan and what is left out).
+
+### Step 1: a town's motor pool is kept (FA37)
+
+**What was built**: D'thorga Framework 0.799.0 and Signals and Society 0.524.0.
+
+- **The pool** [A]: `PhobosMotorPool` on `GameComponent_PhobosOperations`, saved as `PhobosOperations_MotorPools` (keys pinned in
+  `tests/test_attack_plan_save_keys.py`): for each town anything has asked about, each kind of vehicle by Def name, how many it keeps in full
+  and how many are at home, and the tick the clock for the next one back started. Made once, the first time anything asks (`MotorPools.Of`).
+- **What it starts with** [A]: VehicleRaid Framework's part from the same seeded roll of its settlement list the town's card showed
+  (`TownVehicles.FirstRoll`), at the town's size and before any losses, kept or not by VehicleRaid's own settlement chance taken once with the
+  town's seed (the seed of its first state; nothing after it rolls). It is made when VehicleRaid is first seen active, so a pool made before
+  the mod was switched on gains it later. Our raider aircraft: one for each 400 of the town's people, at most 3, of the kinds fit for its
+  faction's tech, picked by weight with the town's seed (`RaiderAircraftPools`, `MotorPoolRule.Aircraft`). A camp or a village keeps none.
+- **Really lost**: a vehicle destroyed or taken (the game's "killed" or "changed faction" as it leaves its group) comes off the pool of the
+  town whose raid it came with (VR13's `TownVehicles.HomeOf`), or of the town whose own map it stood on. An animal or a vehicle the town does
+  not keep changes nothing.
+- **Back over time** [A]: one vehicle every 15 days (`PhobosFramework_MotorPools`), worked out from the time whenever the pool is read. By time
+  only, not from the town's savings, which are its radios' today.
+- **Who reads it**: the town's card in Signals and Society says "Has 2 of its 3 vehicles at home" once the town is known by letters, with the
+  kinds at home once familiar; its truck (MD17) and its traders' vehicle on the road (LR38) are a road vehicle at home, and the road party
+  takes it whenever one is at home, in place of VehicleRaid's settlement chance each time.
+- **Setting**: none new. It sits under **Beaten raids weaken their town**, on; with it off a town's vehicles are the guess they were.
+- **Limits** [A]: a truck left parked by a road party's goods and taken does not come off the pool (it rides in no group); vehicles out on a
+  raid are not marked away. Boats come with the sea's side (slice 5, FA55).
+- **Cost**: when a pool is read, a look along the pools kept; when a vehicle of another faction leaves its group, the same; once a day,
+  the pools of towns gone are dropped. Nothing per tick.
+- **Test rows** 2780 and 2781.
 
 ## The tools that go with the kits
 

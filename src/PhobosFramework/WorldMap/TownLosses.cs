@@ -108,6 +108,8 @@ public static class TownLosses
     /// </summary>
     public static void Left(Pawn pawn, PawnLostCondition how, Lord? group = null)
     {
+        // Framework 0.799.0 (FA37): a town's vehicle destroyed or taken is lost from its kept pool.
+        MotorPools.LeftGroup(pawn, how, group);
         bool lost = how is PawnLostCondition.Incapped or PawnLostCondition.Killed or PawnLostCondition.MadePrisoner;
         if (!lost && how != PawnLostCondition.ExitedMap || pawn == null || Read() is not { } lists) return;
         int at = lists.raiders.IndexOf(pawn.thingIDNumber);

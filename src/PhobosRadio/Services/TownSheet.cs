@@ -99,7 +99,10 @@ public static class TownSheet
     {
         if (TownVehicles.Guess(town) is not { } guess) return "";
         if (tieStage < 1) return "PhobosRadioSheet_VehiclesUnknown".Translate().Resolve();
-        string line = "PhobosRadioSheet_Vehicles".Translate(guess.About.Named("COUNT"), guess.Chance.ToStringPercent().Named("CHANCE")).Resolve();
+        // Radio 0.524.0 (FA37): a town's pool is kept, so the card says what is at home of what it keeps, once the town is known by letters.
+        string line = guess.Full >= 0
+            ? "PhobosRadioSheet_VehiclesKept".Translate(guess.About.Named("HOME"), guess.Full.Named("FULL")).Resolve()
+            : "PhobosRadioSheet_Vehicles".Translate(guess.About.Named("COUNT"), guess.Chance.ToStringPercent().Named("CHANCE")).Resolve();
         if (tieStage >= 2 && guess.Kinds.Count > 0) line += "\n" + "PhobosRadioSheet_VehicleKinds".Translate(string.Join(", ", guess.Kinds).Named("KINDS")).Resolve();
         return line;
     }

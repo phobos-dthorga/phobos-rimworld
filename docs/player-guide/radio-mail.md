@@ -109,6 +109,9 @@
 - **What it saves for**, once you know it a little: the set it is putting silver by for, and a bar of how far along it is, in the same steps as it tells it. Enemies do not say.
 - **With us**: goodwill, how many favours its people owe you, and how close you are by letters, with what the next stage would give.
 - **Its fighters**: the share of its usual defenders it has after a beaten raid, and how long until it is back to full.
+- **Its vehicles**, once you know it by letters: how many of all the vehicles it keeps are at home now, and of what kinds once you know it
+  well. A vehicle of theirs you destroy or take, in a raid or at their town, is gone from that town; it replaces one about every 15 days.
+  Larger towns keep a few aircraft as well.
 - **What it has and lacks**, by the last price list it sent: what it has most of, and goods its trader deals in that it had none of. It says how old the list is.
 - **Its years** across the foot, as on the world map.
 

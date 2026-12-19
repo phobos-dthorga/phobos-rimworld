@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.799.0] - 2026-12-20 - Draft
+
+Slice fa-s4.1, step 1 of slice fa-s4 (FA37 of the faction attacks record): a town's motor pool is kept, with Signals and Society 0.524.0 for its card. The
+figures (one vehicle back every 15 days; a raider aircraft for each 400 people, at most 3) are the agent's, for the owner to revise. No setting
+is new or has a new default: it sits under Beaten raids weaken their town.
+
+### Added
+
+- **A town keeps its own vehicles, and loses them for real**: what a town has is made once, from what its card showed, and stays. A vehicle
+  of theirs destroyed or taken, in a raid on you or on their own map, is gone from that town, and one comes back about every 15 days as
+  they repair or buy. Larger towns keep a few aircraft too; camps and villages keep none.
+
+### Changed
+
+- **A town's traders bring their truck whenever one is at home**, rather than at a chance each time, and its truck run sends a truck it
+  has at home.
+
+### Save compatibility
+
+- Safe mid-game. Each town's vehicles are made the first time anything asks about them after this version, from the same roll its card
+  showed before. Removing the mod loses only what towns keep.
+
+### For modders
+
+- MotorPools (Of, AtHome, Lost, AircraftMade), PhobosMotorPool, PhobosMotorPoolsRulesDef (PhobosFramework_MotorPools), MotorPoolRule;
+  TownVehicleGuess gains Full; TownVehicles.Keeps reads the pool; RaiderFlight.Fit.
+
 ## [0.798.0] - 2026-12-19 - Draft
 
 For the strategic submarine's own vehicle (slice sub-s10.1, D'thorga Submarines 0.8.0). No setting is new or changed.

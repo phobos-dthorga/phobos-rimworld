@@ -22,8 +22,11 @@ RULE = ROOT / 'src' / 'PhobosFramework' / 'Rules' / 'AttackPlanRule.cs'
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'attack-reasons-save' / 'plans.xml'
 LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+\s*,\s*"(\w+)"')
 
-# Framework 0.710.0. Never to change.
-STORE_KEYS = {'PhobosOperations_Accounts', 'PhobosOperations_Plans', 'PhobosOperations_NextPlan'}
+# Framework 0.710.0, and the motor pools from 0.799.0 (FA37). Never to change.
+STORE_KEYS = {'PhobosOperations_Accounts', 'PhobosOperations_Plans', 'PhobosOperations_NextPlan', 'PhobosOperations_MotorPools'}
+POOL_KEYS = {'PhobosPoolTown', 'PhobosPoolDefs', 'PhobosPoolFull', 'PhobosPoolHome', 'PhobosPoolBackSince', 'PhobosPoolVehicleRaidMade',
+             'PhobosPoolAircraftMade'}
+POOLS = ROOT / 'src' / 'PhobosFramework' / 'WorldMap' / 'MotorPools.cs'
 PLAN_KEYS = {'PhobosPlanId', 'PhobosPlanFaction', 'PhobosPlanTown', 'PhobosPlanTownName', 'PhobosPlanTargetKind', 'PhobosPlanTarget',
              'PhobosPlanReason', 'PhobosPlanCause', 'PhobosPlanStage', 'PhobosPlanSince', 'PhobosPlanTiles', 'PhobosPlanStages',
              'PhobosPlanStageTicks', 'PhobosPlanCampaign', 'PhobosPlanCommander'}
@@ -63,6 +66,12 @@ class AttackPlanSaveKeys(unittest.TestCase):
     def test_a_plan_saves_exactly_its_keys(self):
         self.assertEqual(PLAN_KEYS, set(LOOK.findall(class_body(self.plans, 'PhobosAttackPlan'))))
 
+    def test_a_motor_pool_saves_exactly_its_keys(self):
+        pools = POOLS.read_text(encoding='utf-8')
+        self.assertRegex(pools, r'(?m)^namespace\s+Phobos\.Framework\.WorldMap\s*;')
+        self.assertRegex(pools, r'public sealed class PhobosMotorPool\s*:\s*IExposable')
+        self.assertEqual(POOL_KEYS, set(LOOK.findall(class_body(pools, 'PhobosMotorPool'))))
+
     def test_every_stage_a_save_holds_is_still_a_stage(self):
         self.assertTrue(STAGES <= enum_members(self.rule, 'PlanStage'))
 
@@ -77,6 +86,8 @@ class AttackPlanSaveKeys(unittest.TestCase):
             stages = plan.find('PhobosPlanStages')
             for stage in stages if stages is not None else []:
                 self.assertIn(stage.text, STAGES)
+        for pool in root.find('PhobosOperations_MotorPools'):
+            self.assertTrue({child.tag for child in pool} <= POOL_KEYS)
 
 
 if __name__ == '__main__':

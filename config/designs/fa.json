@@ -218,6 +218,47 @@
         "FA46",
         "FA29",
         "FA36"
+      ],
+      "pieces": [
+        {
+          "id": "fa-s4.1",
+          "name": "Step 1: a town's motor pool is kept, really lost and back over time",
+          "rows": [
+            "FA37"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.799.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.524.0"
+            }
+          ]
+        },
+        {
+          "id": "fa-s4.2",
+          "name": "Step 2: by road only with a pool: a raid brings only the vehicles its town has at home",
+          "rows": [
+            "FA38"
+          ]
+        },
+        {
+          "id": "fa-s4.3",
+          "name": "Step 3: by air only from a town with aircraft in range",
+          "rows": [
+            "FA46"
+          ]
+        },
+        {
+          "id": "fa-s4.4",
+          "name": "Step 4: means lost at the sending town shrink or slow a plan",
+          "rows": [
+            "FA29",
+            "FA36"
+          ]
+        }
       ]
     },
     {
