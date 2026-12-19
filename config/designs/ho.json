@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "ho",
+    "title": "Design handoffs",
+    "records": ["docs/development/design-handoffs.md"]
+  },
+  "slices": [
+    {
+      "id": "ho-s1",
+      "name": "design-progress handoff: one ready prompt per slice, and what it does for a slice that is not ready",
+      "state": "firm",
+      "go": "waits",
+      "rows": ["HO1", "HO2"]
+    },
+    {
+      "id": "ho-s2",
+      "name": "What a slice touches, and design-progress plan: ready slices, waves that can run together, and their clashes",
+      "state": "firm",
+      "go": "waits",
+      "after": ["ho-s1"],
+      "rows": ["HO3", "HO4"]
+    },
+    {
+      "id": "ho-s3",
+      "name": "The git cross-check: what built slices really changed, against what the lists said",
+      "state": "firm",
+      "go": "waits",
+      "after": ["ho-s2"],
+      "rows": ["HO5"]
+    },
+    {
+      "id": "ho-s4",
+      "name": "Companion: Hand off, Run together and Ask a session about these on the Designs page",
+      "state": "firm",
+      "go": "waits",
+      "after": ["ho-s1", "ho-s2"],
+      "rows": ["HO6", "HO7", "HO8"]
+    },
+    {
+      "id": "ho-s5",
+      "name": "What each active list's slices touch: the submarine, world industry, faction attacks, low loader, machine model and Fossor",
+      "state": "firm",
+      "go": "waits",
+      "after": ["ho-s2"],
+      "rows": ["HO3"]
+    }
+  ]
+}

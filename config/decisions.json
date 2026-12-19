@@ -52,6 +52,147 @@
       "why": "A room of its own reads well with a look of its own, and it needs nothing more of her main deck's plan",
       "from": "docs/development/strategic-submarine-hull.md",
       "asked": "2026-12-19"
+    },
+    {
+      "id": "ho-delivery",
+      "question": "How should a slice's handoff reach a session in VS Code?",
+      "context": "Each slice on the Designs page gets a Hand off button that makes a ready prompt: what to build, what it still waits on, the rules to read, the claims to take.",
+      "options": [
+        {
+          "id": "copy",
+          "label": "Copy only",
+          "detail": "The button copies the prompt; you paste it into a session"
+        },
+        {
+          "id": "queue",
+          "label": "A handoff queue only",
+          "detail": "The button saves it; the next session hears it at start, as screen notes are heard, and you say which to take"
+        },
+        {
+          "id": "both",
+          "label": "Copy and a queue",
+          "detail": "It is copied, and kept in the queue until a session marks it taken"
+        }
+      ],
+      "lean": "both",
+      "why": "Copy is what you asked for; the queue keeps a handoff given while VS Code is closed, and the claims board can show which session took it",
+      "from": "docs/development/design-handoffs.md",
+      "asked": "2026-12-19",
+      "slices": [
+        "ho-s4"
+      ]
+    },
+    {
+      "id": "ho-blocked",
+      "question": "What should Hand off do for a slice that is not ready yet?",
+      "context": "A slice can still wait on your go, an unanswered card, or a slice before it that is not built.",
+      "options": [
+        {
+          "id": "warn",
+          "label": "Warn and hand off",
+          "detail": "The prompt opens with what is not cleared, in bold, and tells the session to stop there"
+        },
+        {
+          "id": "refuse",
+          "label": "Refuse",
+          "detail": "No prompt until every wait is cleared; the button is greyed with its reason"
+        },
+        {
+          "id": "plan-or-warn",
+          "label": "Plan when there is no go, warn otherwise",
+          "detail": "Without your go, the prompt asks the session to plan the slice and write its cards, not build it; with your go, it warns as the first option"
+        }
+      ],
+      "lean": "plan-or-warn",
+      "why": "A missing go means you have not agreed to the work, so only planning should start; an open card only stops the work at that card",
+      "from": "docs/development/design-handoffs.md",
+      "asked": "2026-12-19",
+      "slices": [
+        "ho-s1"
+      ]
+    },
+    {
+      "id": "ho-touches",
+      "question": "How should a slice say which files and mods it will change?",
+      "context": "To tell which slices can run together, a slice needs a list of what it touches. A slice planned before its code exists can only guess; for slices already built, git knows what they really changed.",
+      "options": [
+        {
+          "id": "hand",
+          "label": "Written by hand",
+          "detail": "A touches list on each slice, written when it is planned"
+        },
+        {
+          "id": "git",
+          "label": "From git only",
+          "detail": "Worked out from what neighbouring built slices changed; nothing written by hand"
+        },
+        {
+          "id": "both",
+          "label": "By hand, checked against git",
+          "detail": "Written by hand, and the kit reports where git shows a guess was wrong"
+        }
+      ],
+      "lean": "both",
+      "why": "Git cannot see a slice that is not built yet, and a hand-written guess drifts unless something checks it",
+      "from": "docs/development/design-handoffs.md",
+      "asked": "2026-12-19",
+      "slices": [
+        "ho-s2",
+        "ho-s3"
+      ]
+    },
+    {
+      "id": "ho-mesh-check",
+      "question": "Who should answer \"do these slices' designs agree?\"",
+      "context": "Order, versions and files are checked by the kit with no AI. Whether two designs agree in meaning needs a reading of the records. Companion's Ask a session button already goes to a session, or to the AI you chose where agent sessions are off.",
+      "options": [
+        {
+          "id": "ask-session",
+          "label": "Ask a session, as it is now",
+          "detail": "A session where agent sessions are on, Companion's AI where they are off"
+        },
+        {
+          "id": "session-only",
+          "label": "A session only",
+          "detail": "The button shows only with agent sessions on"
+        },
+        {
+          "id": "ai-only",
+          "label": "Companion's AI only",
+          "detail": "The chosen AI answers on the page"
+        }
+      ],
+      "lean": "ask-session",
+      "why": "It reuses a button that already works everywhere, and a session here can read the whole records and the code, not only the page",
+      "from": "docs/development/design-handoffs.md",
+      "asked": "2026-12-19",
+      "slices": [
+        "ho-s4"
+      ]
+    },
+    {
+      "id": "ho-across-repositories",
+      "question": "Should Run together plan slices in one repository, or every repository at once?",
+      "context": "Some slices are built in more than one repository: the Designs page's own slices were built in phobos-modkit and D'thorga Companion.",
+      "options": [
+        {
+          "id": "all",
+          "label": "Every repository on the PC",
+          "detail": "One set of waves across every repository with slice lists, so the claims board and shared tools are seen whole"
+        },
+        {
+          "id": "one",
+          "label": "One repository at a time",
+          "detail": "Each repository's slices on their own"
+        }
+      ],
+      "lean": "all",
+      "why": "Clashes cross repositories (a kit change and a game change), and the claims board already covers them all",
+      "from": "docs/development/design-handoffs.md",
+      "asked": "2026-12-19",
+      "slices": [
+        "ho-s2"
+      ]
     }
   ]
 }
