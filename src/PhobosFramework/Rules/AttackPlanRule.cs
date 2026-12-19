@@ -90,6 +90,38 @@ public static class AttackPlanRule
     /// before then. A plan that struck is told by its raid's letter instead.</summary>
     public static bool ToldEnded(PlanStage stage, int learnedFirst, int endedAt) => stage == PlanStage.StoodDown && learnedFirst >= 0 && learnedFirst <= endedAt;
 
+    /// <summary>
+    /// The share of a plan's gathered means its town still has (Framework 0.802.0; FA29 in docs/development/faction-attacks.md, slice fa-s4): the
+    /// smaller of its fighters' share and its vehicles' share, each counted only when it gathered some; 1 when it gathered none of either. Never
+    /// above 1: means come back to what was gathered, not beyond it.
+    /// </summary>
+    public static double MeansLeft(double gatheredFighters, double fightersNow, int gatheredVehicles, int vehiclesNow)
+    {
+        double left = 1.0;
+        if (gatheredFighters > 0) left = Math.Min(left, Math.Max(0.0, fightersNow) / gatheredFighters);
+        if (gatheredVehicles > 0) left = Math.Min(left, Math.Max(0, vehiclesNow) / (double)gatheredVehicles);
+        return Math.Max(0.0, Math.Min(1.0, left));
+    }
+
+    /// <summary>How many ticks a plan slips for a share of its means lost (FA29): that share of its gathering. 0 for none or a gain.</summary>
+    public static int Slip(double shareLost, int gatherTicks) =>
+        shareLost <= 0 || gatherTicks <= 0 || double.IsNaN(shareLost) ? 0 : (int)(Math.Min(1.0, shareLost) * gatherTicks);
+
+    /// <summary>
+    /// When a plan's stage now began, once it slips by <paramref name="slip"/> ticks (FA29): a gathering plan's start moves on by that much, never past
+    /// now; a ripe plan goes back to gathering with only that much left of it. The stage it is in after is <paramref name="stage"/> for a gathering
+    /// plan and Gather for a ripe one.
+    /// </summary>
+    public static int SlippedSince(PlanStage stage, int since, int now, int slip, int gatherTicks)
+    {
+        if (slip <= 0) return since;
+        if (stage == PlanStage.Ripe) return now - Math.Max(0, gatherTicks - slip);
+        return Math.Min(now, since + slip);
+    }
+
+    /// <summary>Whether a plan's town is too weak to go on (FA29): less than <paramref name="below"/> of its gathered means left.</summary>
+    public static bool TooWeak(double meansLeft, double below) => meansLeft < below;
+
     /// <summary>Whether a new plan may be made: none afoot by this faction (FA7: one at a time), and fewer than the world's cap afoot in all.</summary>
     public static bool MayMake(int afootByFaction, int afootInWorld, int worldCap) => afootByFaction == 0 && (worldCap <= 0 || afootInWorld < worldCap);
 }

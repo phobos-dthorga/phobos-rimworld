@@ -4,6 +4,32 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.802.0] - 2026-12-20 - Draft
+
+Slice fa-s4.4, step 4 of slice fa-s4 (FA29 and FA36 of the faction attacks record), which finishes slice fa-s4: what a town loses while it gathers
+sets its plan back or ends it. The figures (a plan ends below half of what it gathered; an attack on its town sets it back a quarter of its
+gathering) are the agent's, for the owner to revise. No setting is new or has a new default: it needs Enemies plan their raids and A beaten raid
+weakens the town it came from, both on to start.
+
+### Changed
+
+- **What a town loses slows its plan, or ends it**: an enemy gathering at a town for a raid on you notes the fighters and vehicles it has. Raids
+  you beat off and vehicles you destroy set the gathering back by the share lost, so its raid comes later (a ready one gathers again); with less
+  than half left, it disperses. If you knew of the gathering, a quiet message says so.
+- **Attacking the town that gathers sets its plan back**, rather than ending it: what you destroy or take there decides whether it still comes.
+  They still count the attack a wrong done to them.
+- **A town's own people lost defending it count as its losses**, so killing or taking its defenders leaves it weaker, as beating its raids does.
+
+### Save compatibility
+
+- Safe mid-game. A plan already gathering notes what its town has at the next day's pass.
+
+### For modders
+
+- AttackPlanRule.MeansLeft, Slip, SlippedSince and TooWeak; PhobosAttackPlansRulesDef gains standDownBelow and attackSlipShare; PhobosAttackPlan
+  gains meansFighters, meansVehicles and meansLeft (saved as PhobosPlanMeansFighters, PhobosPlanMeansVehicles, PhobosPlanMeansLeft); a new
+  notice kind, PhobosOperations_PlanSetBack.
+
 ## [0.801.0] - 2026-12-20 - Draft
 
 Slice fa-s4.3, step 3 of slice fa-s4 (FA46 of the faction attacks record): raids by air come from a town's own aircraft. The strike reach (half a

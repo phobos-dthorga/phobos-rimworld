@@ -74,6 +74,38 @@ public class AttackPlanRuleTests
     }
 
     [Fact]
+    public void MeansLeftIsTheWeakerShare()
+    {
+        Assert.Equal(1.0, AttackPlanRule.MeansLeft(10, 10, 2, 2), 6);
+        Assert.Equal(0.5, AttackPlanRule.MeansLeft(10, 10, 2, 1), 6);
+        Assert.Equal(0.3, AttackPlanRule.MeansLeft(10, 3, 2, 2), 6);
+        Assert.Equal(1.0, AttackPlanRule.MeansLeft(0, 0, 0, 0), 6);
+        Assert.Equal(1.0, AttackPlanRule.MeansLeft(10, 12, 0, 0), 6);
+        Assert.Equal(0.0, AttackPlanRule.MeansLeft(10, -2, 0, 0), 6);
+    }
+
+    [Fact]
+    public void ASlipIsThatShareOfGathering()
+    {
+        Assert.Equal(50, AttackPlanRule.Slip(0.25, 200));
+        Assert.Equal(0, AttackPlanRule.Slip(-0.1, 200));
+        Assert.Equal(200, AttackPlanRule.Slip(3, 200));
+        Assert.Equal(0, AttackPlanRule.Slip(double.NaN, 200));
+    }
+
+    [Fact]
+    public void AGatheringPlanStartsLaterAndARipeOneGathersAgain()
+    {
+        Assert.Equal(1050, AttackPlanRule.SlippedSince(PlanStage.Gather, 1000, 2000, 50, 200));
+        Assert.Equal(2000, AttackPlanRule.SlippedSince(PlanStage.Gather, 1000, 2000, 5000, 200));
+        Assert.Equal(1850, AttackPlanRule.SlippedSince(PlanStage.Ripe, 1000, 2000, 50, 200));
+        Assert.Equal(2000, AttackPlanRule.SlippedSince(PlanStage.Ripe, 1000, 2000, 500, 200));
+        Assert.Equal(1000, AttackPlanRule.SlippedSince(PlanStage.Gather, 1000, 2000, 0, 200));
+        Assert.True(AttackPlanRule.TooWeak(0.4, 0.5));
+        Assert.False(AttackPlanRule.TooWeak(0.5, 0.5));
+    }
+
+    [Fact]
     public void WhatIsToldAddsUp()
     {
         PlanTold told = PlanTold.Sender | PlanTold.Target;

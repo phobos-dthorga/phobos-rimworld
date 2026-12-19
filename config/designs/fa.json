@@ -270,6 +270,12 @@
           "rows": [
             "FA29",
             "FA36"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.802.0"
+            }
           ]
         }
       ]

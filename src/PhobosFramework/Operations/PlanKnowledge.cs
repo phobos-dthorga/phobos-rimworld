@@ -136,6 +136,23 @@ public static class PlanKnowledge
         if (Seen.Wants("world.attack-plan-told-ended", null)) Seen.Note("world.attack-plan-told-ended", null, line);
     }
 
+    /// <summary>
+    /// A plan slipped (Framework 0.802.0; FA29): if the colony knew of it, it is told, through the notice layer. <paramref name="byAttack"/>: by the
+    /// colony's own people coming to its town; else by what its town lost since.
+    /// </summary>
+    internal static void SetBack(PhobosAttackPlan plan, bool byAttack)
+    {
+        if (FirstLearned(plan) < 0) return;
+        Settlement? town = null;
+        foreach (Settlement each in Find.WorldObjects.Settlements)
+            if (each.ID == plan.town && !each.Destroyed) town = each;
+        string line = (byAttack
+            ? "PhobosAttackPlan_SetBackByAttack".Translate((plan.faction?.Name ?? "").Named("FACTION"), plan.townName.Named("TOWN"))
+            : "PhobosAttackPlan_SetBack".Translate((plan.faction?.Name ?? "").Named("FACTION"), plan.townName.Named("TOWN"))).Resolve();
+        PhobosNotices.Send(OperationsNotices.PhobosOperations_PlanSetBack, line, place: town);
+        if (Seen.Wants("world.attack-plan-told-set-back", null)) Seen.Note("world.attack-plan-told-set-back", null, line);
+    }
+
     /// <summary>The plans dropped from the ledger are forgotten by the kit too.</summary>
     internal static void Dropped(PhobosAttackPlan plan) => GameComponent_PhobosKnowledge.Current?.ForgetAll(Of(plan));
 
@@ -158,6 +175,8 @@ public static class OperationsNotices
     public static PhobosNoticeKindDef PhobosOperations_PlanLearned = null!;
     /// <summary>A plan the colony knew of stood down (FA84).</summary>
     public static PhobosNoticeKindDef PhobosOperations_PlanEnded = null!;
+    /// <summary>A plan the colony knew of slipped: set back by an attack on its town, or by what its town lost (Framework 0.802.0; FA29).</summary>
+    public static PhobosNoticeKindDef PhobosOperations_PlanSetBack = null!;
 
     static OperationsNotices() => DefOfHelper.EnsureInitializedInCtor(typeof(OperationsNotices));
 }

@@ -148,6 +148,35 @@
       ]
     },
     {
+      "id": "fa-s4-figures",
+      "question": "Keep the figures slice 4 gave a town's vehicles and its plans?",
+      "context": "Slice 4 (Framework 0.799.0 to 0.802.0) needed five figures nobody has measured: a town gets one lost vehicle back every 15 days; it keeps a raider aircraft for each 400 people, at most 3; an aircraft raids only within half a full tank's flight, so it can go home; a plan ends when its town has less than half the fighters and vehicles it gathered; and attacking the gathering town sets its plan back a quarter of its gathering before what you destroy there counts. All sit in Defs (PhobosFramework_MotorPools, PhobosFramework_AttackPlans), and the attack plan replay can try others on your save.",
+      "options": [
+        {
+          "id": "keep",
+          "label": "Keep them",
+          "detail": "Until play or the replay shows one is wrong"
+        },
+        {
+          "id": "harsher",
+          "label": "Losses bite harder",
+          "detail": "One back every 30 days; a plan ends below two thirds of what it gathered; an attack sets it back half its gathering"
+        },
+        {
+          "id": "softer",
+          "label": "Losses bite less",
+          "detail": "One back every 7 days; a plan ends below a third; an attack sets it back only by what is destroyed there"
+        }
+      ],
+      "lean": "keep",
+      "why": "Each is a plain, middling figure, and the replay of slice 6 can try others on your save before any is changed in play",
+      "from": "docs/development/faction-attacks.md",
+      "asked": "2026-12-20",
+      "slices": [
+        "fa-s4"
+      ]
+    },
+    {
       "id": "fa-s6-figures",
       "question": "Change how long a ripe plan of attack waits, from the replay's reading of your save?",
       "context": "The attack plan replay ran every day's plan pass over PG5's past, from day 914 to day 1,234, against the 65 raids that really came. At the Def's 20 ripe days, two plans in three stand down unused (66 of 103), and 43% of raids come from a plan. At 40 days, 54% do, and 31 plans stand down. A longer wait also gives you more time to find and spoil a ripe plan. The replay counts only factions that raided or planned, and takes every cause to hold throughout, so it is a guide, not a measurement in play.",

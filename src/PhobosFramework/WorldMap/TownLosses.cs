@@ -123,13 +123,24 @@ public static class TownLosses
         }
         else
         {
-            // Not one of the raid's own people: a vehicle's crew, by its group, else nothing.
-            if (!lost || !On || !pawn.RaceProps.Humanlike || group == null || pawn.Faction is not { IsPlayer: false } faction
-                || TownVehicles.HomeOfGroup(group, faction) is not { } home) return;
-            town = home;
-            if (Seen.Wants("world.town-losses-crew", null, how.ToString()))
-                Seen.Note("world.town-losses-crew", null, town.LabelCap + ": " + pawn.LabelShort, how.ToString(),
-                    new[] { new KeyValuePair<string, double>("felt", Felt(town) + 1) });
+            // Not one of the raid's own people: a vehicle's crew, by its group; since Framework 0.802.0 (FA29, slice fa-s4 step 4; LM3) a town's own
+            // people lost on its own map, defending it; else nothing.
+            if (!lost || !On || !pawn.RaceProps.Humanlike || group == null || pawn.Faction is not { IsPlayer: false } faction) return;
+            if (TownVehicles.HomeOfGroup(group, faction) is { } home)
+            {
+                town = home;
+                if (Seen.Wants("world.town-losses-crew", null, how.ToString()))
+                    Seen.Note("world.town-losses-crew", null, town.LabelCap + ": " + pawn.LabelShort, how.ToString(),
+                        new[] { new KeyValuePair<string, double>("felt", Felt(town) + 1) });
+            }
+            else if (group.Map?.Parent is Settlement own && own.Faction == faction)
+            {
+                town = own;
+                if (Seen.Wants("world.town-losses-defender", null, how.ToString()))
+                    Seen.Note("world.town-losses-defender", null, town.LabelCap + ": " + pawn.LabelShort, how.ToString(),
+                        new[] { new KeyValuePair<string, double>("felt", Felt(town) + 1) });
+            }
+            else return;
         }
         Add(lists, town, 1);
         if (how != PawnLostCondition.Killed && !lists.held.Contains(pawn.thingIDNumber))

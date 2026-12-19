@@ -5,7 +5,7 @@ way in; means lost at the sending town shrink or slow a plan" (rows FA37, FA38, 
 [factions that plan their attacks](faction-attacks.md). Written by the session "fa-s4-motor-pool" before it started building, as the slice 3
 one was, so a later session can pick up wherever this one stops.
 
-**Status (19 Dec 2026):** written; no step built yet. Each step's line in the table below says when it is.
+**Status (20 Dec 2026):** all four steps built (Framework 0.799.0 to 0.802.0, Signals and Society 0.524.0); each step's line in the table below says which version.
 
 ## Read this first (gotchas)
 
@@ -30,9 +30,9 @@ one was, so a later session can pick up wherever this one stops.
 | Step | Rows | What it builds | Version |
 | --- | --- | --- | --- |
 | 1 | FA37 | **A town's motor pool is kept**: made once, the first time anything asks, from the same seeded roll VehicleRaid's settlement list gives today (`TownVehicles.Roll`, at the town's size, before losses), and our raider aircraft by the town's people and its faction's tech. Really lost when one of its vehicles is destroyed or taken: a raid vehicle of VehicleRaid's from that town (its home, `TownVehicles.HomeOf`), or one of the town's own on its map. Comes back one at a time over days. The town's card, its traders' vehicle on the road (LR38) and its truck (MD17) read what is at home | Framework 0.799.0, Signals and Society 0.524.0 |
-| 2 | FA38 | **By road only with a pool**: a raid from a known town brings only vehicles that town has at home, as many as it has (VehicleRaid's own chance and list still decide when and from what; a pick the town lacks is refused, and VehicleRaid moves on to the next). A town's own map shows only what is at home. A raid from a town with none brings none | Framework, next |
-| 3 | FA46 | **By air only from a town with aircraft in range**: our air assault can be used only when the raid's home keeps a raider aircraft of ours at home that can fly there and back on a full tank; the aircraft sent are the town's, and one destroyed or taken comes off its pool | Framework, next |
-| 4 | FA29, FA36 | **Means lost shrink or slow a plan**: a plan notes its town's vehicles and fighters when it starts gathering. Each day's pass compares: losses since make it slip (a share of its gathering again; a ripe plan back to gathering), and a town left with less than half of what it gathered stands it down, told if known. The interim of slice 3 (the colony's people coming to the town stand every plan down) becomes a slip by itself; what is lost there decides the rest. A town's own fighters lost on its own map now count as its losses (LM3) | Framework, next |
+| 2 | FA38 | **By road only with a pool**: a raid from a known town brings only vehicles that town has at home, as many as it has (VehicleRaid's own chance and list still decide when and from what; a pick the town lacks is refused, and VehicleRaid moves on to the next). A town's own map shows only what is at home. A raid from a town with none brings none | Framework 0.800.0 |
+| 3 | FA46 | **By air only from a town with aircraft in range**: our air assault can be used only when the raid's home keeps a raider aircraft of ours at home that can fly there and back on a full tank; the aircraft sent are the town's, and one destroyed or taken comes off its pool | Framework 0.801.0 |
+| 4 | FA29, FA36 | **Means lost shrink or slow a plan**: a plan notes its town's vehicles and fighters when it starts gathering. Each day's pass compares: losses since make it slip (a share of its gathering again; a ripe plan back to gathering), and a town left with less than half of what it gathered stands it down, told if known. The interim of slice 3 (the colony's people coming to the town stand every plan down) becomes a slip by itself; what is lost there decides the rest. A town's own fighters lost on its own map now count as its losses (LM3) | Framework 0.802.0 |
 
 **Left out, and why** [A]: fuel bought up (FA29's "buy up the fuel") needs a town's fuel stock, which nothing keeps yet (the living economy
 keeps prices, not stores); boats (the slice table's "and boats") wait for slice 5's sea side and FA55; vehicles out on a raid are not marked

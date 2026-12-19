@@ -348,7 +348,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Faction attacks hand-off](faction-attacks-handoff.md) (15 Dec 2026): for the session that starts slice 1, the knowledge kit; done.
 - [Faction attacks, slice 2 hand-off](faction-attacks-slice-2-handoff.md) (15 Dec 2026): slice 2's first half, a raid's cause in its letter; done.
 - [Faction attacks, slice 3 hand-off](faction-attacks-slice-3-handoff.md) (15 Dec 2026): the rest of slice 3, steps 2 to 5; built, as far as the cards allow.
-- [Faction attacks, slice 4 hand-off](faction-attacks-slice-4-handoff.md) (19 Dec 2026): slice fa-s4, motor pools, the way in and means lost; being built.
+- [Faction attacks, slice 4 hand-off](faction-attacks-slice-4-handoff.md) (19 Dec 2026): slice fa-s4, motor pools, the way in and means lost; built.
 - [How things changed](history-views.md) (5 Dec 2026): trails, rewind, strips of time, what is new; HV1 to HV7. HV1, HV2, HV6 built, untested.
 - [Location Matters: what we learn](location-matters-lessons.md) (6 Dec 2026): raid home towns, their losses, news of them; LM1-LM7, LM11 built, untested.
 - [Radio menus made clear](radio-menus-clear.md) (5 Dec 2026): rare stations as quests, short menus, a calls window; MC1-MC16 built, untested.

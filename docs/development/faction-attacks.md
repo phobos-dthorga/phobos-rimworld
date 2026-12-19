@@ -1,6 +1,6 @@
 # Factions that plan their attacks: a research record (15 Dec 2026)
 
-**Status (19 Dec 2026):** rows FA1 to FA124 designed. The owner's three card answers of 15 Dec 2026 are recorded
+**Status (20 Dec 2026):** rows FA1 to FA124 designed. The owner's three card answers of 15 Dec 2026 are recorded
 [below](#the-owners-choices-15-dec-2026), and so are the seven answers to the cards this record raised ([the cards](#the-cards)); no card
 waits. **Slice 1, the knowledge kit, is built** (the owner's go of 15 Dec 2026: "Create a handoff for another session to start slice 1";
 [the hand-off](faction-attacks-handoff.md); [as built](#slice-1-as-built-15-dec-2026)): D'thorga Framework 0.700.0 and Signals and Society
@@ -20,10 +20,10 @@ D'thorga Framework 0.714.0 and Signals and Society 0.492.0, the colony learning 
 faction's last raids in Your colony's wars (FA35, FA84, FA82; the owner's two cards), one aiming step (FA119's first half) and an attack on
 the gathering town spoiling its plan (FA29, FA36, until slice 4). **FA18's aim is built** (card `fa-plan-aim`, owner's choice, 15 Dec 2026: "Go for the
 stores, then assault"; [as built](#fa18s-aim-as-built-15-dec-2026)): D'thorga Framework 0.716.0 and Signals and Society 0.494.0. **Slice 4 is
-being built** ([its hand-off](faction-attacks-slice-4-handoff.md); [as built](#slice-4-as-built-19-dec-2026)): step 1, a town's motor pool
+built** ([its hand-off](faction-attacks-slice-4-handoff.md); [as built](#slice-4-as-built-19-dec-2026)): step 1, a town's motor pool
 kept (FA37), is built in D'thorga Framework 0.799.0 and Signals and Society 0.524.0; step 2, raid vehicles only from it (FA38), in
-Framework 0.800.0; step 3, air assaults only from a town's aircraft in reach (FA46), in Framework 0.801.0; step 4 (means lost
-slowing a plan) is not yet. **Slice 6, the tools, is built** ([as built](#slice-6-the-tools-as-built-19-dec-2026)): the plans
+Framework 0.800.0; step 3, air assaults only from a town's aircraft in reach (FA46), in Framework 0.801.0; step 4, means lost
+slowing or ending a plan (FA29, FA36), in Framework 0.802.0. **Slice 6, the tools, is built** ([as built](#slice-6-the-tools-as-built-19-dec-2026)): the plans
 report and the save checks' new names in phobos-modkit 1.290.0, seven save checks, the attack plan replay, and the Plans page in D'thorga
 Companion 0.199.0; two cards wait (`fa-s6-figures`, `fa-s6-replay-mark`). **Slices 4 to 6
 (the motor pool and the way in, move is the hold, the tools) have the owner's go** (card `fa-later-slices-go`,
@@ -888,13 +888,36 @@ Built in Framework 0.801.0 (`src/PhobosFramework.Vehicles/Flight/RaiderFlight.cs
   Nothing per tick.
 - **Test rows**: 2784 (seen `world.motor-pool-sent` air) and 2785 (`world.motor-pool-lost` aircraft).
 
+### Step 4: means lost shrink or slow a plan (FA29, FA36)
+
+Built in Framework 0.802.0 (`src/PhobosFramework/Operations/AttackPlans.cs`, `AttackPlanRule`'s `MeansLeft`, `Slip`, `SlippedSince`, `TooWeak`).
+
+- **A plan's means** [A]: when it begins gathering, a plan notes its town's fighters (`TownLossRule.Fighters` of its people, less the losses it
+  still feels) and its vehicles at home (step 1's pool). A plan already gathering when this version loads notes them at the next day's pass.
+  Saved as `PhobosPlanMeansFighters`, `PhobosPlanMeansVehicles` and `PhobosPlanMeansLeft`.
+- **Each day's pass** compares: the share left is the smaller of the fighters' and the vehicles' shares (each only if it gathered some). Below
+  `standDownBelow` (0.5) the plan stands down, told as any stand-down (FA84). A fall since the last pass slips it by that share of its gathering:
+  a gathering plan's start moves on (never past now), and a ripe one gathers again with only that share of gathering left. Means coming back
+  raise the share again but never undo a slip. Told, if the colony knew of the plan, through a new notice kind, `PhobosOperations_PlanSetBack`.
+- **The colony's people coming to the town** (slice 3's interim, which stood every plan there down) now slips each plan afoot from it by
+  `attackSlipShare` (a quarter of its gathering) [A], told, and the wrong is kept as before (FA36). What they destroy or take there decides the
+  rest at the next day's pass. A plan still looking has gathered nothing and goes on. Without raids' means from their towns (either setting
+  off), the interim stands, so row 2580 holds there.
+- **A town's own people lost on its own map** now count as its losses (LM3; `TownLosses.Left`), so a town's defenders killed or taken are
+  fighters it no longer has, here and in its next defence.
+- **Settings**: none new. It needs **Enemies plan their raids** and **A beaten raid weakens the town it came from**, both on to start.
+- **Limits** [A]: fuel and stores are not counted as means (the hand-off's left-out list). A vehicle out on another raid is not marked away.
+- **Cost**: once a day for each plan gathering or ripe, its town's felt losses and pool read; once each time a town's map is made, a walk along
+  the few plans. Nothing per tick.
+- **Test rows**: 2786 (seen `world.attack-plan-weakened` slipped and stood down), 2787 (attacked, and `world.attack-plan-told-set-back`) and
+  2788 (`world.town-losses-defender`); row 2580 now names the setting it needs off.
+
 ## Slice 6, the tools, as built (19 Dec 2026)
 
 Slice fa-s6 (FA121 to FA124), on the owner's go of 19 Dec 2026 (card fa-later-slices-go, "They have my go"). The plans report and the save
 checks' new names are game-free, in phobos-modkit 1.290.0. The replay is this repository's own, as the war and sea replays are. The
-Companion page is in D'thorga Companion. **On the Designs page, fa-s6.1 and fa-s6.2 are not marked built yet**: kit 1.290.0's changelog
-names the slice, not its pieces, so their marks go on once a kit whose changelog names fa-s6.1 and fa-s6.2 is pinned here (asked of the
-session building kit 1.292.0). fa-s6.3, the replay, waits on card `fa-s6-replay-mark`.
+Companion page is in D'thorga Companion. **On the Designs page**, fa-s6.1 and fa-s6.2 are marked built in phobos-modkit 1.290.0 (marked when kit 1.292.0, whose changelog names
+the pieces, was pinned), and fa-s6.4 in D'thorga Companion 0.199.0. fa-s6.3, the replay, waits on card `fa-s6-replay-mark`.
 
 ### FA121: plans and knowledge, from a save
 

@@ -29,7 +29,9 @@ POOL_KEYS = {'PhobosPoolTown', 'PhobosPoolDefs', 'PhobosPoolFull', 'PhobosPoolHo
 POOLS = ROOT / 'src' / 'PhobosFramework' / 'WorldMap' / 'MotorPools.cs'
 PLAN_KEYS = {'PhobosPlanId', 'PhobosPlanFaction', 'PhobosPlanTown', 'PhobosPlanTownName', 'PhobosPlanTargetKind', 'PhobosPlanTarget',
              'PhobosPlanReason', 'PhobosPlanCause', 'PhobosPlanStage', 'PhobosPlanSince', 'PhobosPlanTiles', 'PhobosPlanStages',
-             'PhobosPlanStageTicks', 'PhobosPlanCampaign', 'PhobosPlanCommander'}
+             'PhobosPlanStageTicks', 'PhobosPlanCampaign', 'PhobosPlanCommander',
+             # Framework 0.802.0 (FA29, slice fa-s4 step 4): the means a plan gathered, and the share its town still had.
+             'PhobosPlanMeansFighters', 'PhobosPlanMeansVehicles', 'PhobosPlanMeansLeft'}
 STAGES = {'Look', 'Gather', 'Ripe', 'Struck', 'StoodDown'}
 
 

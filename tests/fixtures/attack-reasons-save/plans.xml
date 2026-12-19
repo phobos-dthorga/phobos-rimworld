@@ -31,6 +31,9 @@
       <PhobosPlanCause>what their raiders saw at Audeamus</PhobosPlanCause>
       <PhobosPlanStage>Struck</PhobosPlanStage>
       <PhobosPlanSince>1800000</PhobosPlanSince>
+      <PhobosPlanMeansFighters>18</PhobosPlanMeansFighters>
+      <PhobosPlanMeansVehicles>2</PhobosPlanMeansVehicles>
+      <PhobosPlanMeansLeft>0.75</PhobosPlanMeansLeft>
       <PhobosPlanStages>
         <li>Look</li>
         <li>Gather</li>
