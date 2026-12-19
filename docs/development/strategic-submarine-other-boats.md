@@ -3,7 +3,9 @@
 **Status (20 Dec 2026):** **the first two pieces of slice `sub-s11` are built** (Framework 0.804.0, D'thorga Submarines 0.11.0): every
 industrial faction with a coast town keeps one of her sisters in a ledger on the world map, graded by its own yards, and she lies moored in
 its town's water when the player comes to it, where she can be taken. **How such a boat decides at sea** (OB10 to OB12) **and boarding her at
-sea** (OB13) **are not built**: each waits on a card and on her finding by sums (`sub-s7`). This record is Part J (SB58 to SB62) of
+sea** (OB13) **are not built**: they wait on her finding by sums (`sub-s7`), as the owner chose for OB10 (card `ob-patrols`, 20 Dec 2026). **Pirates keep
+one too**, as built (card `ob-pirates`, 20 Dec 2026), and **both boats read by her class's name**, given by the colony's first boat (card
+`sh-class-name`; D'thorga Submarines 0.12.0). This record is Part J (SB58 to SB62) of
 [the strategic submarine](strategic-submarine.md); rows OB1 to OB14. Her hull and her sister are in [Part B](strategic-submarine-hull.md).
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (with
@@ -16,10 +18,13 @@ Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for t
   - `sh-sister-differs`: **by the faction that sails her**: "a richer faction's quieter, a poorer one's louder" (against the lean of her
     look only).
   - `sh-sister-name`: **a class name for both**, which the owner gives (against the lean of "strategic submarine (sister)"). Until then
-    both read "strategic submarine", from one line. **The name itself is card `sh-class-name`**.
+    both read "strategic submarine", from one line. **The name itself is the colony's first boat's** (card `sh-class-name`, 20 Dec 2026: "After
+    the colony's first boat"; [Part B](strategic-submarine-hull.md#as-built-her-classs-name-20-dec-2026)).
+  - `ob-pirates`: **pirates keep one too**, as built (as the agent leaned).
+  - `ob-patrols`: **at her berth until her finding is built**, then a design of OB10 (as the agent leaned).
 - **Nobody's boat exists to balance the game** (Part J's rule, and the storyteller rule): a faction has one because it has the tech, a
   coast and yards; nothing here adds a raid, a threat or an incident.
-- **No faction's boat sails yet.** She lies at her berth. One that patrols, trails ours or fires on anyone waits on OB10 to OB12, on her
+- **No faction's boat sails yet, by the owner's choice** (card `ob-patrols`). She lies at her berth. One that patrols, trails ours or fires on anyone waits on OB10 to OB12, on her
   finding by sums, and SB61's firing stays open on the owner's word.
 - **Taking her uses Vehicle Framework's own claim** [C: `VehiclePawn.ClaimableBy`]: once no armed person of her faction is left on the
   map, a colonist can claim her as any vehicle. Our code only notices she changed hands.
@@ -39,7 +44,7 @@ Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for t
 
 | Row | What [A unless marked] | Built |
 | --- | --- | --- |
-| **OB1 Who keeps one** [O, `sh-sister-sails`] | A faction of the world's own, humanlike, not hidden, not beaten, at industrial tech or above, with at least one town on a coast (`FactionVesselRule.Keeps`). Never the player's, never tribes or medieval factions. **Pirates are industrial, so they keep one too** [A, card `ob-pirates`] | Framework 0.804.0 |
+| **OB1 Who keeps one** [O, `sh-sister-sails`] | A faction of the world's own, humanlike, not hidden, not beaten, at industrial tech or above, with at least one town on a coast (`FactionVesselRule.Keeps`). Never the player's, never tribes or medieval factions. **Pirates are industrial, so they keep one too** [O, card `ob-pirates`, 20 Dec 2026: "Pirates keep one too"] | Framework 0.804.0 |
 | **OB2 How many** | One a faction of each kind [A]: a second waits on OB10, when one at sea and one at her berth would mean something | Framework 0.804.0 |
 | **OB3 Where** | Her home is the faction's coast town with the most people, the lowest world ID among equals; she stays at her town while it is still theirs on a coast, so a head count never moves her (`FactionVesselRule.Home`) | Framework 0.804.0 |
 | **OB4 The ledger** | `WorldComponent_PhobosFactionVessels`: one record a faction and kind (her kind's Def name, her faction, her town's world ID, when built, her grade, home, taken or lost, and when). Saved by names and IDs, so a gone town or Def leaves nothing to resolve. A daily pass and one at each load keep it | Framework 0.804.0 |
@@ -48,11 +53,11 @@ Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for t
 | **OB7 Her berth on a map** | On the first tick of a town's map made with her at home, she is set in the nearest open water to the map's middle that takes her 9 by 45 footprint either way round, with a cell of open water round her inside the map (`BerthSpotRule`). Open water is water she may sail by Vehicle Framework's terrain costs for her Def, with no bridge, foundation or building on it. **A town with no such water has her out at sea that day**: nothing is set, and the debug log says so | Framework 0.804.0 |
 | **OB8 Taken or lost** | Every 250 ticks while she lies there: claimed by the player, the ledger marks her taken and a message says she is ours; claimed by anyone else, taken; destroyed, lost. Her faction then builds another after **120 days** [A] (`buildDays`) | Framework 0.804.0 |
 | **OB9 Her grade stays with her** | Her maker and grade are saved on her hull rooms (`builtBy`, `yardQuietDecibels`) and added to her quiet figure, so a captured sister keeps her maker's yard. Her inspect pane and window say whose yards built her (in Plain mode in words, never a decibel) | Framework 0.804.0 |
-| **OB10 At sea** | How such a boat decides: when she leaves her berth, where she patrols as a ledger on the world map, when she dives, trails or comes up (SB58). **A design of its own, card `ob-patrols`**; waits on her finding by sums (`sub-s7`) | No |
+| **OB10 At sea** | How such a boat decides: when she leaves her berth, where she patrols as a ledger on the world map, when she dives, trails or comes up (SB58). **A design of its own, waiting for slice `sub-s7`** [O, card `ob-patrols`, 20 Dec 2026: "At her berth until finding is built"]: until her finding by sums is built she stays at her berth, and OB10 is designed after it | No |
 | **OB11 Hunters** | Their attack boats, patrol aircraft and listening posts hunting ours by the same sums (SB58) | No |
 | **OB12 Firing** | SB61, left open on the owner's word | No |
 | **OB13 Boarding at sea and a crew that changes sides** | SB59's boarding away from her berth, and SB60's crew that talks, from honest data only | No |
-| **OB14 Her class's name** [O, `sh-sister-name`] | Both boats take one class label, written once in her base Def (`Her.xml`); her sister has no label of her own. The name is card `sh-class-name` | Submarines 0.11.0, the label only |
+| **OB14 Her class's name** [O, `sh-sister-name`] | Both boats take one class label, written once in her base Def (`Her.xml`); her sister has no label of her own. **The class takes the name of the colony's first boat** [O, card `sh-class-name`], saved in the world and written into both labels in code ([Part B](strategic-submarine-hull.md#as-built-her-classs-name-20-dec-2026)) | Submarines 0.11.0, the label; Submarines 0.12.0, the name |
 
 ## By the vehicle rule
 
@@ -88,16 +93,17 @@ Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for t
 | `sh-sister-name` (20 Dec 2026) | Strategic submarine (sister); strategic submarine; a class name for both | As shipped, (sister) | **A class name for both**: against the lean |
 | `sh-sister-sails` (20 Dec 2026) | Industrial factions with a coast; hostile factions only; the player too | Industrial with a coast | **Industrial factions with a coast** |
 | `sh-sister-differs` (20 Dec 2026) | Her look only; a few figures of her own; by the faction that sails her | Her look only | **By the faction that sails her**: against the lean |
-| `sh-class-name` (asked 20 Dec 2026) | Audeamus class; Ryuketsu class; named after the colony's first boat; keep "strategic submarine" | Audeamus class | Waiting |
-| `ob-pirates` (asked 20 Dec 2026) | Pirates keep one too, as built; only factions that are not pirates | As built | Waiting |
-| `ob-patrols` (asked 20 Dec 2026) | At her berth until her finding is built, then a design of OB10; a ledger patrol now, with nothing found; never at sea | At her berth until finding | Waiting |
+| `sh-class-name` (20 Dec 2026) | Audeamus class; Ryuketsu class; named after the colony's first boat; keep "strategic submarine" | Audeamus class | **After the colony's first boat**: against the lean. **Answered and done** in D'thorga Submarines 0.12.0; its three follow-up cards are in [Part B](strategic-submarine-hull.md#the-cards) |
+| `ob-pirates` (20 Dec 2026) | Pirates keep one too, as built; only factions that are not pirates | As built | **Pirates keep one too**. **Answered and done**: already as built (Framework 0.804.0), recorded in D'thorga Submarines 0.12.0 |
+| `ob-patrols` (20 Dec 2026) | At her berth until her finding is built, then a design of OB10; a ledger patrol now, with nothing found; never at sea | At her berth until finding | **At her berth until finding is built**. **Answered and done**: as built; OB10 waits for slice `sub-s7` |
 
 ## Who chose what
 
-- **The owner (20 Dec 2026, by card):** industrial factions with a coast; her figures by the faction that built her; one class name for both.
+- **The owner (20 Dec 2026, by card):** industrial factions with a coast; her figures by the faction that built her; one class name for both,
+  the colony's first boat's; pirates keep one too; boats at their berths until her finding is built.
 - **The agent's, for the owner to revise:** one boat a faction; her home its largest coast town; the grade's figures (2 dB a tech step,
   two at most; 3 dB of fortune); her quiet as the one figure graded; the grade fixed when she is built; 120 days to build another; a
-  cell of water round her berth; the map's middle as where her town stands; pirates counted among industrial factions.
+  cell of water round her berth; the map's middle as where her town stands.
 
 ## Limits and unknowns
 

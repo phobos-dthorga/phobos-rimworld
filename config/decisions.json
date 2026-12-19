@@ -2,89 +2,75 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "sh-class-name",
-      "question": "What is the strategic submarine's class called?",
-      "context": "You chose a class name for both her and her sister (card sh-sister-name). Both now read \"strategic submarine\" from one line of her Def (D'thorga Submarines 0.11.0), so the name you give is written once and both take it, as \"<Name>-class submarine\". Each boat still takes a name of her own once she is the colony's. Real navies most often name a class after its first boat.",
+      "id": "sh-class-rename",
+      "question": "Should renaming the strategic submarine her class is named for rename the class too?",
+      "context": "Her class now takes the name you give the colony's first strategic submarine (your answer to sh-class-name; D'thorga Submarines 0.12.0): she and every sister read \"<Name>-class submarine\". As built, while that first boat is still the colony's, renaming her renames the class, so a slip of the keyboard can be put right; taking her name away leaves the class as it was.",
       "options": [
         {
-          "id": "audeamus",
-          "label": "Audeamus class",
-          "detail": "Latin for \"let us dare\", as House D'thorga's motto"
+          "id": "follows",
+          "label": "The class follows her renames",
+          "detail": "As built: while she is the colony's, her newest name is the class's"
         },
         {
-          "id": "ryuketsu",
-          "label": "Ryuketsu class",
-          "detail": "Japanese for \"dragon's lair\""
-        },
-        {
-          "id": "first-boat",
-          "label": "After the colony's first boat",
-          "detail": "The class takes the name the player gives the first one built, as a real class is named; costs a little code, since a Def's label is fixed when the game loads"
-        },
-        {
-          "id": "keep-plain",
-          "label": "Keep \"strategic submarine\"",
-          "detail": "No class name: the plain word stays for both"
+          "id": "first-only",
+          "label": "Fixed at her first name",
+          "detail": "The class keeps the first name she was given, whatever she is called later"
         }
       ],
-      "lean": "audeamus",
-      "why": "A class name is a fixed word in her Def, and the house's motto fits a class whose first boat is the colony's; naming it after the first boat is the real practice, but a label that changes in play is code for a small gain",
+      "lean": "follows",
+      "why": "A typo in the first name would otherwise stay on every boat of her class for the rest of the colony",
       "from": "docs/development/strategic-submarine-hull.md",
       "asked": "2026-12-20",
       "slices": []
     },
     {
-      "id": "ob-pirates",
-      "question": "Should pirate factions keep a strategic submarine too?",
-      "context": "Every industrial faction with a coast town now keeps one of her sisters at its largest coast town (your answer to sh-sister-sails; Framework 0.804.0). Pirates are industrial, so as built they keep one too, moored at a coast town of theirs, where the player can take her when they take the town. Nobody's boat fires on anyone yet.",
+      "id": "sh-class-lost",
+      "question": "When the strategic submarine her class is named for is lost, what happens to the class's name?",
+      "context": "As built (D'thorga Submarines 0.12.0), once the boat the class is named for is sunk or taken, the class keeps her last name for good, as a real navy's class stays named for its first boat. A boat lost before anyone named her names nothing, so the next one the colony names gives the class its name.",
       "options": [
         {
-          "id": "as-built",
-          "label": "Pirates keep one too",
-          "detail": "As built: any industrial faction with a coast, by the rule you chose"
+          "id": "kept",
+          "label": "The class keeps her name",
+          "detail": "As built: named for her for good, as real classes are"
         },
         {
-          "id": "not-pirates",
-          "label": "Only factions that are not pirates",
-          "detail": "A faction that is always hostile keeps none: a missile boat needs a state behind her"
+          "id": "next-boat",
+          "label": "The next boat names it",
+          "detail": "The class takes the name of the colony's next strategic submarine, once it is named"
+        },
+        {
+          "id": "plain-again",
+          "label": "Plain again",
+          "detail": "Both read \"strategic submarine\" until another boat is named"
         }
       ],
-      "lean": "as-built",
-      "why": "Your answer named industrial factions with a coast, and today she only lies at her berth as a prize; it matters more once boats sail and SB61 is decided",
-      "from": "docs/development/strategic-submarine-other-boats.md",
+      "lean": "kept",
+      "why": "A class named for its first boat keeps that name in every real navy, and her loss is part of the colony's story",
+      "from": "docs/development/strategic-submarine-hull.md",
       "asked": "2026-12-20",
-      "slices": [
-        "sub-s11"
-      ]
+      "slices": []
     },
     {
-      "id": "ob-patrols",
-      "question": "When should other factions' strategic submarines leave their berths?",
-      "context": "Each faction's boat lies at her town's berth (slice sub-s11, OB7). A boat at sea is a ledger on the world map, found by the same sums as ours (SB40, SB58), and how she decides (when to sail, dive, trail and come up) is a design of its own, OB10. Her finding by sums is slice sub-s7, not built yet.",
+      "id": "sh-class-sister",
+      "question": "Can a sister taken from another faction give the class its name?",
+      "context": "As built (D'thorga Submarines 0.12.0), only a strategic submarine the colony builds in its own dry dock names the class; a sister taken at another faction's coast town takes the class's name but never gives it, even if she is the colony's first boat of the design.",
       "options": [
         {
-          "id": "after-finding",
-          "label": "At her berth until finding is built",
-          "detail": "Then a record designs OB10 on the finding's sums, with cards"
+          "id": "own-only",
+          "label": "Only a boat the colony builds",
+          "detail": "As built: the class is named for the colony's own first boat"
         },
         {
-          "id": "ledger-now",
-          "label": "A ledger patrol now",
-          "detail": "She sails between her town and the sea on the world map now, found by nobody until finding is built"
-        },
-        {
-          "id": "never",
-          "label": "Never at sea",
-          "detail": "Other factions' boats stay prizes at their berths"
+          "id": "any-first",
+          "label": "Whichever is first, built or taken",
+          "detail": "A sister taken before the colony builds one names the class when named"
         }
       ],
-      "lean": "after-finding",
-      "why": "A patrol nobody can find changes nothing a player sees, and it would be designed again once finding exists",
-      "from": "docs/development/strategic-submarine-other-boats.md",
+      "lean": "own-only",
+      "why": "Your answer named the colony's first boat built, and a taken sister was built by another faction's yards",
+      "from": "docs/development/strategic-submarine-hull.md",
       "asked": "2026-12-20",
-      "slices": [
-        "sub-s11"
-      ]
+      "slices": []
     },
     {
       "id": "fa-s4-figures",

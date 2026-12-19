@@ -4,6 +4,24 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-20 - Draft
+
+Her class's name (docs/development/strategic-submarine-hull.md, "As built: her class's name"), by the owner's answer to card sh-class-name
+on 20 Dec 2026, "After the colony's first boat". What shows before a boat is named, after a rename and after she is lost are the agent's
+choices, for the owner to revise; three cards ask about them (sh-class-rename, sh-class-lost, sh-class-sister). The owner's answers to
+ob-pirates ("Pirates keep one too") and ob-patrols ("At her berth until finding is built") keep other factions' boats as built (docs/development/strategic-submarine-other-boats.md). No setting is
+new or changed.
+
+### Added
+
+- **Your first strategic submarine names her class**: give her a name and she and every boat of her design, other factions' sisters
+  included, read by her name: a first boat named Audeamus makes them all "Audeamus-class submarine". A message says so. Rename her while she is yours and the class follows; once she is lost,
+  the class keeps her name.
+
+### Save compatibility
+
+- Safe mid-game. A boat already named gives the class its name within a few seconds of loading. Each world keeps its own class name.
+
 ## [0.11.0] - 2026-12-20 - Draft
 
 Needs D'thorga Framework 0.804.0 or later. Slice sub-s11.1, toward slice sub-s11, with its berth and her window in the Framework; and slice

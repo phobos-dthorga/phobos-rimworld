@@ -5,7 +5,7 @@ missile tubes ahead of the sail. She lies at a berth, modest outside and large i
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.11.0, built 20 December 2026 for House D'thorga.
+Version 0.12.0, built 20 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -27,7 +27,8 @@ Version 0.11.0, built 20 December 2026 for House D'thorga.
 | Thing | What it is | Where to find it |
 | --- | --- | --- |
 | **Strategic submarine** | Her own boat, drawn as her own bare hull: a helmsman's place and room for eight crew, the patrol boat's four depths, eight missile tubes loaded from her hold ([her tubes](../../docs/player-guide/submarines.md#her-tubes)), her main deck and plant room to go aboard and fit out, and **Larger ballast tanks** on her Upgrades tab | Her frame's fourth stage (below); in development mode also **Vehicle systems: spawn a submersible** |
-| **Her sister** | Another boat of her class, read as "strategic submarine" too: her own picture (ducted propellers, a broad stern cross), every figure, room, tube and depth of the strategic submarine's, and her own Upgrades tab. **Every industrial faction with a coast keeps one** at its largest coast town, a little quieter or louder by the yards that built her; take the town and you can claim her | Moored at an industrial faction's coast town; in development mode also **Vehicle systems: spawn a submersible** |
+| **Her class's name** | The name you give your first strategic submarine becomes her class's: she and every sister then read by it, as "Audeamus-class submarine" for a first boat named Audeamus, yours and other factions' alike. Until then both read "strategic submarine" | Rename her with the pencil button on her inspect pane |
+| **Her sister** | Another boat of her class, read by her class's name too: her own picture (ducted propellers, a broad stern cross), every figure, room, tube and depth of the strategic submarine's, and her own Upgrades tab. **Every industrial faction with a coast keeps one** at its largest coast town, a little quieter or louder by the yards that built her; take the town and you can claim her | Moored at an industrial faction's coast town; in development mode also **Vehicle systems: spawn a submersible** |
 | **Her window** | Her deck from end to end without going aboard: each compartment and who is in it, her rooms, and her weight, balance, power, cooling and air | The **Her window** button on her or her sister |
 | **Measuring hull, 9 by 45** | A plain hull of her size, with her rooms, tubes and depths, for measuring what so large a hull costs on a map. It is not a finished design | Development mode only: the dev action **Vehicle systems: spawn a submersible** |
 | **Electrolyser** and **scrubber** | Make oxygen from water, and take carbon dioxide out of the air, for 12 people each, on power | Development mode only: the spawner |

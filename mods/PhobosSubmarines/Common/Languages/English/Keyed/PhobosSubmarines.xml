@@ -12,4 +12,7 @@
   <PhobosSubmarines_BuildPaceNormalDesc>The work as designed: about two quadrums for ten builders.</PhobosSubmarines_BuildPaceNormalDesc>
   <PhobosSubmarines_BuildPaceDouble>Double</PhobosSubmarines_BuildPaceDouble>
   <PhobosSubmarines_BuildPaceDoubleDesc>Twice the work: about four quadrums for ten builders.</PhobosSubmarines_BuildPaceDoubleDesc>
+  <!-- Her class's name (0.12.0; docs/development/strategic-submarine-hull.md, "As built: her class's name"): the name the colony gives its first boat. -->
+  <PhobosSubmarines_ClassLabel>{NAME}-class submarine</PhobosSubmarines_ClassLabel>
+  <PhobosSubmarines_ClassNamed>Her class is named for {VEHICLE}: she and her sisters, other factions' too, now read as "{LABEL}".</PhobosSubmarines_ClassNamed>
 </LanguageData>

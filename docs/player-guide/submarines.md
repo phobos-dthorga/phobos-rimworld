@@ -127,9 +127,12 @@ button **DEV: Lay down strategic submarine on the blocks**, which lays her frame
   facing the same way. Name her, go aboard and fit her out while she lies there; she cannot move until the dock is flooded. Her
   **Upgrades** tab has **Larger ballast tanks**, which let her carry 40 tonnes more before she is too heavy to dive.
 - **Her sister boat** is another hull of her class, drawn as her own (her propellers in ducts, a broad cross of stern planes), with
-  every figure, room, tube and depth of hers. Both read "strategic submarine"; tell them apart by the names you give them. No dock of
+  every figure, room, tube and depth of hers. Both read by her class's name; tell them apart by the names you give them. No dock of
   yours builds her: other factions do (below). In development mode she is **PhobosSubmarines_SisterBoat** in **Vehicle systems: spawn a
   submersible**.
+- **The name you give your first boat becomes her class's**: name her Audeamus and she and every sister, other factions' included, read
+  "Audeamus-class submarine". Until then both read "strategic submarine". Rename her while she is yours and the class follows; once she is
+  lost, the class keeps her name.
 - **The dock will not flood while her frame lies in it**: she would sink. Taking her down gives back what was brought for the stage under
   way, and part of what the finished stages used.
 - **How long**: ten builders of middling skill take about two quadrums for the whole boat, benches included. The setting **Submarine
