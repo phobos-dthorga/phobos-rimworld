@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.804.7] - 2026-12-20 - Draft
+
+Standby power's cost, read in the owner's performance recording of 20 Dec 2026 ("Requested by the Excavator design record before further
+progress is made") against the one of 18 Dec, in docs/development/machine-systems.md, "Standby power's look, read again". No setting is new
+or has a new default.
+
+### Fixed
+
+- **Standby power checks hydroponics basins for less**: once a second it asks each basin whether anything grows on it, to know whether the
+  basin needs its full power. It now remembers the plant it found and only looks over the basin again once that plant is gone, so a basin
+  in use costs one quick check instead of a look at every cell. Basins go to standby and wake exactly as before.
+
+### Save compatibility
+
+- Safe mid-game; nothing saved changes.
+
 ## [0.804.6] - 2026-12-20 - Draft
 
 The cold-start alert's cost, found in the owner's performance recording of 20 Dec 2026 ("Requested by the Excavator design record before

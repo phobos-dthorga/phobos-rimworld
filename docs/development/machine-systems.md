@@ -450,7 +450,7 @@ the main thread over the 60 s. **No new code ran for this reading.**
 | `CanDraft` | 63 | 191 | Nearly all of it the cold-start alert (above), in the alerts column |
 | `UpdateNow` | 211 | 325 | 191 of it from the alert; the rest the selected vehicle's buttons, as on 18 Dec |
 | The core's systems advancing (`MachineSystemWorker.Advance`) | 84 | 103 | Vehicles and buildings together; this recording does not part them |
-| Stations' standby batteries (`MapComponent_PhobosStandby` and the batteries' own settling) | 65 + 46 | 86 + 87 | Up with step 2's ageing and cold; about 0.1 ms a tick together. **The next cost to look into** |
+| Standby power's look (`MapComponent_PhobosStandby`; first read here as the standby batteries) | 65 | 86 | **Read again below** ([Standby power's look, read again](#standby-powers-look-read-again)): `Settle` and `SetInUse` run inside the look, so the first reading's "65 + 46" and "86 + 87" counted them twice. This is standby *power* (idle draw), not the batteries step 2 aged, which show no line of their own. The rise was the testing notes; Framework 0.804.7 cut a fifth |
 | Chemistry's plants at rest (`SteadyLook`) | 34 | 37 | Flat; a works was running (`ProcessPlant` shows, 23 ms) |
 | The Fossor | none | about 9 | Its arm drawn and turned (`CompPhobosToolArm`); **no digging or quarrying line**, so it stood idle |
 | Chipper, computers, generator halls, radioisotope generators | none seen | none seen | Too small to show, or not on this map |
@@ -460,6 +460,27 @@ the main thread over the 60 s. **No new code ran for this reading.**
   alert meeting a cold map.
 - **What it leaves for step 4**: a Fossor at work (digging or quarrying), the chipper, a running computer and a generator hall still have no line. The
   next recording wants those working, on a cold map too, to see the alert's fix.
+
+#### Standby power's look, read again
+
+The same two recordings (18 and 20 Dec 2026), read with `perf.py savings`, `mod` and `callers` for the "standby batteries" row above. **No new
+code ran for this reading**; the cut it led to is Framework 0.804.7. Figures are ms on the main thread over the 60 s.
+
+- **The row was two mistakes.** `CompPhobosStandby.Settle` (46) runs inside `MapComponent_PhobosStandby.MapComponentTick` (86), and `SetInUse` (41)
+  inside `Settle`, so the whole cost is **86 ms, about 0.05 ms a tick** (`savings`: 0.037 ms a tick of ticking), not 173. And the look is standby
+  *power*, the idle draw of lights, benches, basins and doors (`Power/MapComponent_PhobosStandby.cs`). **The standby batteries** step 2 gave
+  ageing and cold (`CompPhobosStandbyBattery`, `StandbyBatteryWorker`) **show no line of their own in either recording**: they advance inside the
+  machine model's shared `MachineSystemWorker.Advance`, and are too small to show there.
+
+| Where the 86 ms went (20 Dec) | 18 Dec | 20 Dec | What it is | What was done |
+| --- | --- | --- | --- | --- |
+| `Seen.Note` from `SetInUse` | about 2 | **21** | A file line for each building's first wake and first idle of the session, with "Note what is seen in play" on (a testing setting, off by default) | **Kept**: the whole rise from 18 Dec; once a building, so it falls away as a session runs. A line in `config/performance-notes.json` |
+| Relighting a switched light (`CompGlower.UpdateLit`, the glow grid, `MapMeshDirty`, TD Enhancement Pack's and Endless Horizon's patches) | about 8 | about 15 | What a light going dark or lighting again is, and only when one switches | **Kept**, the same line |
+| Each hydroponics basin's `PlantsOnMe` | 18 | 18 | Once a second every basin walked every cell through the game's iterator, to learn whether anything grows | **Cut** (Framework 0.804.7): the plant found is remembered, and while it still stands on the basin the answer holds in one check; the cells are walked again, directly and stopping at the first plant, only once it has gone |
+| The look itself, rooms for lights, facilities, the draw rule | about 37 | about 32 | People walked once a second; each building's want and draw | Left: no one part over 7 ms |
+
+- **What the cut should save**: up to the 18 ms, less a check a basin; nothing changes in play, since a basin with a plant on it is in use
+  either way. **A recording after Framework 0.804.7 checks it**, alongside step 4's next one.
 
 ### The finishing plan (18 Dec 2026)
 

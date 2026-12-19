@@ -103,9 +103,7 @@ public sealed class MapComponent_PhobosStandby : MapComponent
             case StandbyKind.Turret:
                 return building is Building_Turret turret && turret.CurrentTarget.IsValid;
             case StandbyKind.Grower:
-                if (building is not Building_PlantGrower grower) return true;
-                foreach (Plant _ in grower.PlantsOnMe) return true;
-                return false;
+                return building is not Building_PlantGrower grower || comp.Growing(grower);
             case StandbyKind.Door:
                 return building is Building_Door door && door.Open;
             case StandbyKind.Facility:

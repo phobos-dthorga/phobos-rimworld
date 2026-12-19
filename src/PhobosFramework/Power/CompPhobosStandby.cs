@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -49,6 +50,8 @@ public class CompPhobosStandby : ThingComp, IThingGlower
     bool standsDown;
     /// <summary>When a light was last wanted, for its hold after its room empties (StandbyPowerRule.LightStaysOn). Never saved: a light starts lit.</summary>
     int lastWantedTick = int.MinValue / 2;
+    /// <summary>A grower's plant as last found, so the look rests while it still stands there (Framework 0.804.7). Never saved.</summary>
+    Plant? growing;
 
     public CompProperties_PhobosStandby Props => (CompProperties_PhobosStandby)props;
     public StandbyKind Kind => Props.kind;
@@ -70,6 +73,33 @@ public class CompPhobosStandby : ThingComp, IThingGlower
         MapRegistry<CompPhobosStandby>.Remove(map, this);
         inUse = true;
         lastWritten = -1f;
+        growing = null;
+    }
+
+    /// <summary>
+    /// Whether anything grows on this grower (Framework 0.804.7, from the owner's recording of 20 Dec 2026, where asking each basin the
+    /// game's <c>PlantsOnMe</c> once a second was a fifth of standby power's cost). The plant last found answers while it still stands on
+    /// the grower, so a full basin costs one check; only when it has gone are the cells walked again, stopping at the first plant.
+    /// </summary>
+    internal bool Growing(Building_PlantGrower grower)
+    {
+        if (growing is { Spawned: true } plant && plant.Map == grower.Map && grower.OccupiedRect().Contains(plant.Position)) return true;
+        growing = null;
+        if (!grower.Spawned) return false;
+        ThingGrid grid = grower.Map.thingGrid;
+        foreach (IntVec3 cell in grower.OccupiedRect())
+        {
+            List<Thing> things = grid.ThingsListAt(cell);
+            for (int i = 0; i < things.Count; i++)
+            {
+                if (things[i] is Plant found)
+                {
+                    growing = found;
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /// <summary>The game's question to every comp of a light: lit unless this is a light no one is using.</summary>

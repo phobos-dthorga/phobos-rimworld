@@ -9,6 +9,10 @@
       "note": "Only while a tool is recording: the per-map meter's patches go in when a tool reads its counter and come out when it stops, so this is the recording's own cost and no part of ordinary play (src/PhobosFramework/Debug/GameMeterMaps.cs). Take it off our mods' share before comparing with a recording made before Framework 0.725.0."
     },
     {
+      "method": "CompPhobosStandby.SetInUse",
+      "note": "Kept on purpose (Framework 0.804.7; docs/development/machine-systems.md, \"Standby power's look, read again\"). In the owner's recording of 20 Dec 2026 about half its 41 ms a minute was Seen.Note writing each building's first wake and first idle of the session (\"Note what is seen in play\", a testing setting, off by default): once a building, so it falls away as a session goes on. The rest is the game relighting a light that switches on or off (CompGlower.UpdateLit, the glow grid and the map mesh, with TD Enhancement Pack's and Endless Horizon's patches on them), which is what a light going dark is, and only when one switches."
+    },
+    {
       "method": "Phobos.LocalFixes.*",
       "note": "A fix for the owner's own game, kept in .local and not shipped; its code is in no public repository."
     }
