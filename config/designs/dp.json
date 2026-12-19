@@ -40,9 +40,13 @@
       "id": "dp-s4",
       "name": "Seen in play from the test-list verdicts: every named row passed, a count until then",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-19", "words": "Create new sessions for the next lot of work"},
       "after": ["dp-s1"],
-      "rows": ["DP4"]
+      "rows": ["DP4"],
+      "built": [
+        {"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.286.0"},
+        {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.198.0"}
+      ]
     },
     {
       "id": "dp-s5",

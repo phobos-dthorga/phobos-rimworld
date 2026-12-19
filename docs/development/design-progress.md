@@ -1,15 +1,18 @@
 # Design progress: how far along each design record is (18 Dec 2026)
 
-**Status (19 Dec 2026):** **slice `dp-s3` is built** (the owner's go of 19 Dec 2026: "Go ahead with dp-s3"), in phobos-modkit
+**Status (19 Dec 2026):** **slice `dp-s4` is built** (the owner's go of 19 Dec 2026: "Create new sessions for the next lot of
+work"), in phobos-modkit 1.286.0 and D'thorga Companion 0.198.0: "seen in play" is worked out from the owner's test-list verdicts,
+true once every test row a slice names has passed, with a count until then (card `dp-seen`). **A slice names its test rows in a new
+`tests` field** [A: the field's name, since `rows` already holds the record's rows], and the verdicts are read by the kit's
+test-pass code (DP9). The Designs page shows the count beside the mark and each named row as a button for Tests. **Slice `dp-s3` is built** (the owner's go of 19 Dec 2026: "Go ahead with dp-s3"), in phobos-modkit
 1.285.0 (each wait's kind, `needsYou`, `lastChanged`) and D'thorga Companion 0.197.0: a Designs page and one Home "Needs you"
-row per slice waiting on the owner (DP10). **`dp-s4` and `dp-s5` are not built**: each waits on a go. **Slice `dp-s1` is built** (the owner's go the same day: "Go ahead with dp-s1"), in phobos-modkit
+row per slice waiting on the owner (DP10). **`dp-s5` is not built.** **Slice `dp-s1` is built** (the owner's go the same day: "Go ahead with dp-s1"), in phobos-modkit
 1.283.0 and pinned here: the format (one JSON list per project in `config/designs/`, the kit's `docs/design-progress.md`) and
 `design-progress list`, `check` and `brief`. This record's own list is `config/designs/dp.json`, the first project. **`dp-s2` is
 built** (the owner's go of 18 Dec 2026: "Go ahead with dp-s2"), in phobos-modkit 1.284.0 and pinned here: the gate's "design
 progress" step holds the lists to the changelogs (DP7), cards and picks carry `slices` (DP6), and "answered" is worked out. Card
 `dp-other-repository` was answered "Name the repository": a built entry names it, read from a submodule or the games list.
-Until `dp-s4`, "seen in play" is not worked out, and `list` leaves it
-empty. **The owner answered all seven cards on 18 Dec 2026, each as the agent leaned**
+**The owner answered all seven cards on 18 Dec 2026, each as the agent leaned**
 ([the cards](#the-cards)): one JSON list per project in `config/designs/`, a Designs page plus a Home row, the active records
 first, and seen in play when every named row has passed.
 The three gaps found while it was written ([found while writing](#found-while-writing-this-record-18-dec-2026-c)) are **built**,
@@ -114,7 +117,7 @@ The owner's four steps [O], and how each is known [A]:
 | **Designed** | The slice is firm in the list | Yes: `firm` |
 | **Answered** | No open card names the slice: every card in `config/decisions.json` with this slice in its `slices` is gone (acted on) | No: worked out from the cards |
 | **Built** | Every piece names the mod versions it was built in, and each of those changelog versions names the slice | Yes: `built`, checked against the changelogs |
-| **Seen in play** | The owner's verdicts on the test rows the slice names (card `dp-seen` says when it counts) | No: worked out from the verdicts |
+| **Seen in play** | The owner's verdicts on the test rows the slice names in its `tests` (card `dp-seen`: when every one has passed, with a count until then) | No: worked out from the verdicts |
 
 **Only two things are typed, so the list can hardly drift.** "Answered" is the absence of open cards, and "seen in play" is the
 verdicts. Neither is ever written by a session [A].
