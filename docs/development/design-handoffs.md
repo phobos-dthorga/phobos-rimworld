@@ -9,8 +9,10 @@ plan"). Slice `ho-s3` is **built** (phobos-modkit 1.291.0, the owner's go of 19 
 Propose it as a new session if it can then, please"): the git cross-check (HO5), in `plan` and the handoff (the kit's
 `docs/design-progress.md`, "The git cross-check"). Its slices are listed in `config/designs/ho.json` (`ho-s1` to `ho-s6`).
 **The owner answered all five cards the same day, each as the agent leaned** ([the cards](#the-cards)), and added the IDE add-ons to
-how a handoff reaches a session: that is the new slice `ho-s6`. `ho-s5` has its go (19 Dec 2026); `ho-s4` and `ho-s6` still wait
-for one.
+how a handoff reaches a session: that is the new slice `ho-s6`. Slice `ho-s5` is **built** (the owner's go of 19 Dec 2026: "Go
+ahead with ho-s5 as a new session"): `touches` written by hand on the active lists, in commit 240f656e7, marked built by that
+commit as the owner's card `ho-s5-built-where` chose ("Let a slice be built by its commit", 20 Dec 2026; phobos-modkit
+1.292.0). `ho-s4` and `ho-s6` still wait for a go.
 
 **The answer first.** Each slice on D'thorga Companion's Designs page gets a **Hand off** button. It gives a ready prompt the
 owner pastes into a session here, naming the slice, its records and rows, what it still waits on, the rules files to read and the
@@ -191,7 +193,7 @@ Listed in `config/designs/ho.json` [A]:
 | `ho-s2` | The `touches` field (HO3) and `design-progress plan`: ready, waves, clashes (HO4) | Built: phobos-modkit 1.289.0 |
 | `ho-s3` | The git cross-check (HO5) | Built: phobos-modkit 1.291.0 |
 | `ho-s4` | Companion: Hand off, Run together, and Ask a session about these (HO6, HO8), with Copy and the queue (HO7) | A go; `ho-s1`, `ho-s2` |
-| `ho-s5` | `touches` on the active lists: the submarine, world industry, faction attacks, low loader, machine model and Fossor | A go; `ho-s2` |
+| `ho-s5` | `touches` on the active lists: the submarine, world industry, faction attacks, low loader, machine model and Fossor | Built: commit 240f656e7 (the lists) and phobos-modkit 1.292.0 (a slice built by its commit) |
 | `ho-s6` | The queue in the IDE add-ons: a Handoffs view in D'thorga Editor Link for VS Code, and the same list in the Visual Studio add-on (HO7) | A go; `ho-s4` |
 
 ## The four questions

@@ -46,7 +46,8 @@
       "state": "firm",
       "go": {"date": "2026-12-19", "words": "Go ahead with ho-s5 as a new session"},
       "after": ["ho-s2"],
-      "rows": ["HO3"]
+      "rows": ["HO3"],
+      "built": [{"commit": "240f656e7"}, {"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.292.0"}]
     },
     {
       "id": "ho-s6",

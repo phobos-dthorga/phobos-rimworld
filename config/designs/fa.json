@@ -188,6 +188,7 @@
     {
       "id": "fa-s9",
       "name": "The listening post at a repeater mast (RC11 of rtg-carried.md): a post and a working generator at a mast hear a plan's stages",
+      "touches": ["src/PhobosRadio/Services/MastFittings.cs", "src/PhobosRadio/Services/MastGenerators.cs", "src/PhobosFramework/Operations/AttackPlans.cs", "mods/PhobosRadioFramework/Common/Defs/"],
       "state": "firm",
       "go": "waits",
       "after": [
@@ -270,6 +271,7 @@
     {
       "id": "fa-s5",
       "name": "Move is the hold: a warned raid is a column on the world map that can be met",
+      "touches": ["src/PhobosFramework/Operations/", "src/PhobosFramework/Incidents/RaidHolds.cs", "src/PhobosFramework/WorldMap/RoadParties.cs", "src/PhobosFramework/WorldMap/RoadTravellers.cs"],
       "state": "firm",
       "go": {
         "date": "2026-12-19",
@@ -318,14 +320,16 @@
           "name": "Plans and knowledge from a save: query-save.py plans",
           "rows": [
             "FA121"
-          ]
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.290.0"}]
         },
         {
           "id": "fa-s6.2",
           "name": "Checks: seven save rules, and the kit's checks knowing the world's places and factions",
           "rows": [
             "FA122"
-          ]
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.290.0"}]
         },
         {
           "id": "fa-s6.3",
