@@ -118,6 +118,8 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | What the living economy's figures would have made of a save's whole past, and what a changed figure would | `python scripts/economy-replay.py` (`--set`, `--sweep`) |
 | What the sea would have done to coasters near home over a save's past (held in port, turned back, caught out), and what a changed look or limit would | `python scripts/sea-replay.py` (`totals --set`, `--sweep`, `--region`) |
 | What a save's World War would do fought again from its start, fronts by distance or by land, and each pair's border tension both ways; where the land nobody holds lies (gaps inside a faction, between two, wild) | `python scripts/war-replay.py` (`totals`, `tension`, `land`, `--set`, `--sweep`) |
+| Which plans of attack are afoot in a save, each one's stages, and what each side knows of the other | `python scripts/query-save.py plans` |
+| What factions' plans of attack would have made of a save's past raids (how many a plan would have become, the warning a gathering gives, plans ripe in vain), and what a changed plan figure would; whether the save's own plans kept to the rule | `python scripts/attack-replay.py` (`totals --set`, `--sweep`) |
 | Which mods are ready for a game version | `python scripts/version-readiness.py` |
 | The settings the owner plays with | `python scripts/mod-settings.py` |
 | The modders' reference site; types with no summary | `python scripts/reference-site.py` |

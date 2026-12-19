@@ -23,6 +23,8 @@
          "run": ["dotnet", "build", "tools/SeaReplay/SeaReplay.csproj", "--nologo", "-v", "q"]},
         {"name": "build the war replay", "lane": "dotnet", "holds": "build", "parser": "msbuild", "requires": "dotnet",
          "run": ["dotnet", "build", "tools/WarReplay/WarReplay.csproj", "--nologo", "-v", "q"]},
+        {"name": "build the attack plan replay", "lane": "dotnet", "holds": "build", "parser": "msbuild", "requires": "dotnet",
+         "run": ["dotnet", "build", "tools/AttackReplay/AttackReplay.csproj", "--nologo", "-v", "q"]},
         {"name": "build the goods report", "lane": "dotnet", "holds": "build", "parser": "msbuild", "requires": "dotnet",
          "run": ["dotnet", "build", "tools/GoodsReport/GoodsReport.csproj", "--nologo", "-v", "q"]},
         {"name": "Def check", "lane": "dotnet", "cwd": "external/phobos-modkit/python",

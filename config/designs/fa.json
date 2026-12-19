@@ -291,6 +291,57 @@
       ],
       "rows": [
         "FA121-FA124"
+      ],
+      "touches": [
+        "config/operations.json",
+        "config/checks.json",
+        "config/replays.json",
+        "config/gate.json",
+        "scripts/attack-replay.py",
+        "tools/AttackReplay/",
+        "tests/test_attack_replay.py",
+        "AGENTS.md",
+        "scripts/AGENTS.md",
+        "config/decisions.json",
+        "external/phobos-modkit",
+        "record: docs/development/faction-attacks.md"
+      ],
+      "pieces": [
+        {
+          "id": "fa-s6.1",
+          "name": "Plans and knowledge from a save: query-save.py plans",
+          "rows": [
+            "FA121"
+          ]
+        },
+        {
+          "id": "fa-s6.2",
+          "name": "Checks: seven save rules, and the kit's checks knowing the world's places and factions",
+          "rows": [
+            "FA122"
+          ]
+        },
+        {
+          "id": "fa-s6.3",
+          "name": "The attack plan replay",
+          "rows": [
+            "FA123"
+          ]
+        },
+        {
+          "id": "fa-s6.4",
+          "name": "The Plans page in D'thorga Companion",
+          "rows": [
+            "FA124"
+          ],
+          "built": [
+            {
+              "repository": "phobos-companion",
+              "mod": "D'thorga Companion",
+              "version": "0.199.0"
+            }
+          ]
+        }
       ]
     },
     {

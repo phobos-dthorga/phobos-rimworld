@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "description": "Where D'thorga Framework saves its plans of attack and the knowledge kit's facts, for phobos-modkit's rimworld-save plans (external/phobos-modkit/docs/plans.md; docs/development/faction-attacks.md, FA121). The paths are the saved keys PhobosAttackPlan and PhobosKnownFact write, pinned by tests/test_attack_plan_save_keys.py and tests/test_knowledge_save_keys.py; defaults are what the game leaves out of a save when a value equals its default. A key added to a plan or a fact is read here once it is written.",
+  "plans": {
+    "select": {"component": "Phobos.Framework.Operations.GameComponent_PhobosOperations", "list": "PhobosOperations_Plans"},
+    "read": {
+      "id": "PhobosPlanId", "sender": "PhobosPlanFaction", "from": "PhobosPlanTown", "fromName": "PhobosPlanTownName",
+      "targetKind": "PhobosPlanTargetKind", "target": "PhobosPlanTarget", "reason": "PhobosPlanReason", "cause": "PhobosPlanCause",
+      "stage": "PhobosPlanStage", "since": "PhobosPlanSince", "tiles": "PhobosPlanTiles",
+      "stages": "PhobosPlanStages/li[*]", "stageTicks": "PhobosPlanStageTicks/li[*]",
+      "commander": "PhobosPlanCommander", "campaign": "PhobosPlanCampaign"
+    },
+    "defaults": {"id": -1, "from": -1, "targetKind": "Map", "target": -1, "stage": "Look", "since": -1, "tiles": 0, "campaign": -1},
+    "states": {"Look": "afoot", "Gather": "afoot", "Ripe": "afoot", "Struck": "struck", "StoodDown": "ended"}
+  },
+  "facts": {
+    "select": {"component": "Phobos.Framework.Knowledge.GameComponent_PhobosKnowledge", "list": "PhobosKnowledge_Facts"},
+    "read": {
+      "knowerKind": "PhobosKnowerKind", "knower": "PhobosKnower", "subjectKind": "PhobosSubjectKind", "subject": "PhobosSubject",
+      "way": "PhobosWay", "learned": "PhobosLearned", "until": "PhobosUntil", "sure": "PhobosSure", "detail": "PhobosDetail/li[*]"
+    },
+    "defaults": {"knowerKind": "Faction", "knower": 0, "subjectKind": "Thing", "subject": 0, "learned": 0, "until": -1, "sure": 1},
+    "never": -1
+  },
+  "kinds": {
+    "Faction": "faction", "Town": "place", "Site": "place", "Colony": "colony",
+    "Thing": "thing", "WorldObject": "place", "Map": "map", "Tile": "tile", "Kind": "kind", "Plan": "plan"
+  }
+}

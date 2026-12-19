@@ -545,6 +545,83 @@
       "fault": "contains(maps, map)",
       "says": "a sleeping place still has its map {map}",
       "why": "Places that sleep, PS5 and PS15: a place that sleeps is kept as a ledger and its map removed, so a sleeping place whose map is still there could be both played and settled. Slice 1 never puts a place to sleep, so any sleeping record at all is worth a look."
+    },
+    {
+      "id": "plan-no-reason",
+      "title": "Every plan of attack names a reason",
+      "source": "save",
+      "select": {"component": "Phobos.Framework.Operations.GameComponent_PhobosOperations", "list": "PhobosOperations_Plans"},
+      "read": {"plan": "PhobosPlanId", "reason": "PhobosPlanReason", "sender": "PhobosPlanFaction"},
+      "fault": "reason == None",
+      "says": "plan {plan} of {sender} names no reason",
+      "why": "Faction attacks, FA122 (docs/development/faction-attacks.md): a plan is made only from a cause held against a home (FA10, FA12), and factions that live by raiding hold theirs as a reason too (card 3), so a plan with none was made outside the rules."
+    },
+    {
+      "id": "plan-struck-unripe",
+      "title": "A plan becomes an attack only from ripe, when the storyteller sends the raid",
+      "source": "save",
+      "select": {"component": "Phobos.Framework.Operations.GameComponent_PhobosOperations", "list": "PhobosOperations_Plans"},
+      "read": {"plan": "PhobosPlanId", "stages": "PhobosPlanStages/li[*]", "sender": "PhobosPlanFaction"},
+      "when": "contains(stages, \"Struck\")",
+      "fault": "at(stages, -2) != \"Ripe\"",
+      "says": "plan {plan} of {sender} struck from {at(stages, -2)}: a strike of their own choosing",
+      "why": "Faction attacks, FA122 (docs/development/faction-attacks.md): the storyteller keeps the clock, so a plan strikes only when the storyteller's raid by its faction comes while it is ripe (FA3). No strike of their own choosing exists yet: each Ex row (FA40, FA41, FA49, FA52) will have its own setting, off, so a strike from any other stage is one no setting allows."
+    },
+    {
+      "id": "plan-stages-agree",
+      "title": "A plan's stage is the last it reached, and its stages run forward in time",
+      "source": "save",
+      "select": {"component": "Phobos.Framework.Operations.GameComponent_PhobosOperations", "list": "PhobosOperations_Plans"},
+      "read": {"plan": "PhobosPlanId", "stage": "PhobosPlanStage", "since": "PhobosPlanSince", "stages": "PhobosPlanStages/li[*]", "ticks": "PhobosPlanStageTicks/li[*]"},
+      "fault": "count(stages) != count(ticks) or last(stages) != (\"Look\" if stage == None else stage) or since != last(ticks) or min(diffs(ticks)) < 0",
+      "says": "plan {plan} is at {stage} since {since}; its stages are {stages} at {ticks}",
+      "why": "Faction attacks, FA122 (docs/development/faction-attacks.md): a plan reaches each stage once, in order, and keeps its stage, the tick it came to it and the list of stages with their ticks together (PhobosAttackPlan.Reach). The game leaves out the stage at Look, its default."
+    },
+    {
+      "id": "plan-sender-gone",
+      "title": "A plan afoot belongs to a faction still in the world",
+      "source": "save",
+      "level": "look",
+      "select": {"component": "Phobos.Framework.Operations.GameComponent_PhobosOperations", "list": "PhobosOperations_Plans"},
+      "read": {"plan": "PhobosPlanId", "stage": "PhobosPlanStage", "sender": "PhobosPlanFaction"},
+      "when": "(stage == None or stage == \"Look\" or stage == \"Gather\" or stage == \"Ripe\")",
+      "fault": "sender == None or not contains(factions, sender)",
+      "says": "plan {plan} at {stage} belongs to {sender}, which the save does not hold",
+      "why": "Faction attacks, FA122 (docs/development/faction-attacks.md): a plan whose faction is gone is dropped at the next day's pass (GameComponent_PhobosOperations.Prune), so one found in a save made within a day of the faction going is fine; an older one is not."
+    },
+    {
+      "id": "plan-town-gone",
+      "title": "A plan afoot is sent from a town still on the world map",
+      "source": "save",
+      "level": "look",
+      "select": {"component": "Phobos.Framework.Operations.GameComponent_PhobosOperations", "list": "PhobosOperations_Plans"},
+      "read": {"plan": "PhobosPlanId", "stage": "PhobosPlanStage", "town": "PhobosPlanTown", "townName": "PhobosPlanTownName"},
+      "when": "(stage == None or stage == \"Look\" or stage == \"Gather\" or stage == \"Ripe\")",
+      "fault": "not contains(worldObjects, town)",
+      "says": "plan {plan} at {stage} is sent from {townName} ({town}), which is no longer on the world map",
+      "why": "Faction attacks, FA122 (docs/development/faction-attacks.md): a sender must hold the means it sends (FA108); until slice 4 keeps a town's motor pool, its town is all the means a plan has. A plan asks again whether its town stands only when it moves to its next stage or a raid calls on it (FA5), so a ripe plan may keep a razed town for days: worth a look, as the means it would send are gone."
+    },
+    {
+      "id": "plan-target-gone",
+      "title": "A plan afoot is aimed at a home map the save holds",
+      "source": "save",
+      "level": "look",
+      "select": {"component": "Phobos.Framework.Operations.GameComponent_PhobosOperations", "list": "PhobosOperations_Plans"},
+      "read": {"plan": "PhobosPlanId", "stage": "PhobosPlanStage", "kind": "PhobosPlanTargetKind", "target": "PhobosPlanTarget"},
+      "when": "(stage == None or stage == \"Look\" or stage == \"Gather\" or stage == \"Ripe\") and (kind == None or kind == \"Map\")",
+      "fault": "not contains(maps, target)",
+      "says": "plan {plan} at {stage} is aimed at map {target}, which the save does not hold",
+      "why": "Faction attacks, FA122 (docs/development/faction-attacks.md): a plan's target is a home of the colony's, named by its map (FA108). One abandoned stands its plans down when they next move (FA5), so a save shortly after may still hold one: worth a look."
+    },
+    {
+      "id": "fact-ends-before-learned",
+      "title": "A fact ends after it was learned, and how sure is between none and wholly",
+      "source": "save",
+      "select": {"component": "Phobos.Framework.Knowledge.GameComponent_PhobosKnowledge", "list": "PhobosKnowledge_Facts"},
+      "read": {"way": "PhobosWay", "learned": "PhobosLearned", "until": "PhobosUntil", "sure": "PhobosSure"},
+      "fault": "(until != None and until != -1 and until < learned) or (sure != None and (sure < 0 or sure > 1))",
+      "says": "a fact of {way} learned at {learned} ends at {until}, {sure} sure",
+      "why": "Faction attacks, FA122 (docs/development/faction-attacks.md): the knowledge kit keeps a fact's end after its learning, or -1 for one that lasts until replaced, and how sure as a share (KnowledgeRule, FA97); the game leaves out an end of -1, a learning at 0 and a sureness of 1."
     }
   ]
 }

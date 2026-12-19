@@ -22,7 +22,9 @@ the gathering town spoiling its plan (FA29, FA36, until slice 4). **FA18's aim i
 stores, then assault"; [as built](#fa18s-aim-as-built-15-dec-2026)): D'thorga Framework 0.716.0 and Signals and Society 0.494.0. **Slice 4 is
 being built** ([its hand-off](faction-attacks-slice-4-handoff.md); [as built](#slice-4-as-built-19-dec-2026)): step 1, a town's motor pool
 kept (FA37), is built in D'thorga Framework 0.799.0 and Signals and Society 0.524.0; steps 2 to 4 (raid vehicles and air assaults from it,
-means lost slowing a plan) are not yet. **Slices 4 to 6
+means lost slowing a plan) are not yet. **Slice 6, the tools, is built** ([as built](#slice-6-the-tools-as-built-19-dec-2026)): the plans
+report and the save checks' new names in phobos-modkit 1.290.0, seven save checks, the attack plan replay, and the Plans page in D'thorga
+Companion 0.199.0; two cards wait (`fa-s6-figures`, `fa-s6-replay-mark`). **Slices 4 to 6
 (the motor pool and the way in, move is the hold, the tools) have the owner's go** (card `fa-later-slices-go`,
 19 Dec 2026: "They have my go", confirming that the overnight go of 15 Dec 2026, "Slices 2b to 6", covers them; [who chose
 what](#who-chose-what)). **The listening post at a repeater mast (RC11 of [rtg-carried.md](rtg-carried.md)) is no longer part of slice 3**
@@ -840,16 +842,118 @@ by the session "faction attacks slice 3", on the owner's card `fa-plan-aim` [O]:
   the pools of towns gone are dropped. Nothing per tick.
 - **Test rows** 2780 and 2781.
 
+## Slice 6, the tools, as built (19 Dec 2026)
+
+Slice fa-s6 (FA121 to FA124), on the owner's go of 19 Dec 2026 (card fa-later-slices-go, "They have my go"). The plans report and the save
+checks' new names are game-free, in phobos-modkit 1.290.0. The replay is this repository's own, as the war and sea replays are. The
+Companion page is in D'thorga Companion. **On the Designs page, fa-s6.1 and fa-s6.2 are not marked built yet**: kit 1.290.0's changelog
+names the slice, not its pieces, so their marks go on once a kit whose changelog names fa-s6.1 and fa-s6.2 is pinned here (asked of the
+session building kit 1.292.0). fa-s6.3, the replay, waits on card `fa-s6-replay-mark`.
+
+### FA121: plans and knowledge, from a save
+
+`python scripts/query-save.py plans` reads the operations kit's plans and the knowledge kit's facts from a save, through
+`config/operations.json`. That file says where each is saved, which saved names its fields have, and what a value left out means (RimWorld
+leaves out a value equal to its default, so a plan at Look saves no stage). The kit's game-free core (`phobos_modkit.plans`, its guide
+`docs/plans.md`) reads a snapshot any game can write: the plans afoot and ended, each plan's stages with their days, who knows what, every
+fact, and what was learned of plans. Each name is resolved where the save allows: a faction, a town, a map by its place, the colony.
+**Worth a look** lists what should not be: a sender, town, target or knower the save no longer holds, stages out of order, or a fact about a
+plan that is gone. The JSON (`--json`) carries the snapshot for the Companion page.
+
+On the owner's PG5 (day 1,234) it reads 10 plans. 6 are afoot: 2 ripe for 15 and 16 days, 2 gathering, 2 looking. 4 stood down after 20
+days ripe, and none became a raid. It also reads 9 facts held by 7 knowers. Nothing was worth a look.
+
+### FA122: checks
+
+Seven rules in `config/checks.json`, run by `query-save.py checks`. The kit's checks now know the world's places and factions (the names
+`worldObjects` and `factions`), so a rule can ask whether a plan's town or sender is still there.
+
+| Rule | Level | Says |
+| --- | --- | --- |
+| plan-no-reason | fault | A plan with no reason |
+| plan-struck-unripe | fault | A plan that struck without being ripe first |
+| plan-stages-agree | fault | A plan whose stage is not the last of its stages |
+| plan-sender-gone | look | A plan whose faction the world no longer holds |
+| plan-town-gone | look | A plan whose sending town the world no longer holds |
+| plan-target-gone | look | A plan against a map no longer there |
+| fact-ends-before-learned | fault | A fact that ends before it was learned |
+
+On PG5 they find nothing. Run on the same save with every rule turned round, they find 29 faults and 18 looks, so each rule reads what it
+should. **"A plan whose sender has no means" waits for slice 4's means**: until a plan saves what it gathered (fa-s4, step 4), the town-gone
+look stands in for it. **"A strike of their own choosing while its setting is off" waits for FA6's setting**, which no slice has built yet.
+
+### FA123: the attack plan replay
+
+`python scripts/attack-replay.py` runs the plan clock over a save's past: every day's pass, by the real `AttackPlanRule` (compiled from
+`src/PhobosFramework/Rules` by `tools/AttackReplay`), against the storyteller's raids that really came. It goes through phobos-modkit's
+`replay`, as the economy, sea and war replays do. The figures are `PhobosAttackPlansRulesDef`'s, read from `AttackPlans.xml`, and the pass's
+tick is read from `AttackPlans.cs`. `totals` sums the whole past and puts the save's own plans against the rule. `--set` and `--sweep` change
+a figure. The five figures are offered on the Companion's What If page (`config/replays.json`, "attack-plans").
+
+**Its approximations, labelled** [A]:
+- **The raids** are read from UI Rethemed's record of threats where the save has one (enemy raids on a home of the colony's). Otherwise they
+  come from our own raid accounts, which keep only each faction's last five. A raid kind another mod adds is not counted.
+- **Every faction that raided is taken to hold a cause throughout**, and its town and the colony's home to stand. The save keeps no history
+  of goodwill, causes or towns.
+- **Only factions that raided or planned are counted**, so the world's cap is met less often than in the game.
+- **A faction with no town on the colony's layer makes no plan**, as in the game. Its raids all come unplanned (on PG5: the mechanoids, the
+  deserters, the 350th Task Division and the Broken Empire).
+- **Distance** comes from the faction's newest saved plan, else from the home to its nearest town.
+- **A raid is never held back on its way in.**
+
+**On PG5**, from day 914 (when its record of threats begins) to day 1,234, over 13 factions and 65 raids:
+
+| At the Def's figures | |
+| --- | --- |
+| Plans made | 103 |
+| Became the storyteller's raid | 28 |
+| Stood down, ripe too long | 66 |
+| Raids that came from a plan | 43% |
+| Days from gathering to the raid, on average | 20.2 |
+| Days ripe before the raid, on average | 10.3 |
+| Faction-days held by the world's cap of 12 | 0 |
+
+**The save's own plans keep to the rule**: all 18 of their stage changes fell on the day the rule gives.
+
+**The sweeps, each figure across its steps** (share of faction-quadrums with a planned raid, against one with an unplanned raid):
+
+| Figure | Steps | Planned / unplanned |
+| --- | --- | --- |
+| lookDays | 1, 2, 4, 7 | 9.0/9.4, 8.7/9.7, 7.7/10.7, 7.7/10.7 |
+| gatherDays | 1, 3, 5, 10 | 9.7/8.7, 8.7/9.7, 7.7/10.7, 7.4/11.0 |
+| gatherDaysPerHundredTiles | 0, 1, 2, 4 | 12.4/6.0, 8.7/9.7, 8.7/9.7, 6.0/12.4 |
+| ripeDays | 10, 20, 30, 60 | 6.7/11.7, 8.7/9.7, 9.7/8.7, 11.0/7.4 |
+| worldCap | 4, 8, 12, 20 | 6.0/12.4, 7.7/10.7, 8.7/9.7, 8.7/9.7 |
+
+`totals --set ripeDays=40` gives 54% of raids from a plan, against 43% at 20 days, with 31 plans standing down against 66. **Two plans in
+three stand down at the Def's 20 ripe days on PG5**: raids come to each faction less often than a plan lives. This is the replay's reading,
+not a change: **the figures stay as they are until the owner chooses** (card fa-s6-figures). The cap of 12 never held a plan back. Distance
+weighs most: with no gathering days for distance, 12.4% of faction-quadrums have a planned raid; with 4 a hundred tiles, 6.0%.
+
+### FA124: the Companion page
+
+D'thorga Companion 0.199.0's **Plans** page (Shift+I, under Play) shows the game's newest save through the kit's `plans` report, found by the
+manifest's `plans` surface, never by a tool's name. A line of totals counts the plans afoot, ended and struck and the facts, and says when
+anything is worth a look. A game whose tools have no plans report is told so in words. It was checked on two games: RimWorld (PG5: 10 plans,
+9 facts) and Ostranauts, whose tools offer none. It only reads.
+
+### What a next game would need
+
+The plans report and its page need only a snapshot of format 1 (`docs/plans.md` in phobos-modkit): a game's save reader writes one, with
+its own `operations.json` naming where the plans and facts are saved. The checks are this repository's rules in the kit's game-free
+language. The replay is RimWorld's own, as every replay is, since it runs our rule: a next game's replay would reuse the kit's `replay`
+command, with its own inputs and runner.
+
 ## The tools that go with the kits
 
 A kit has a tool side, for every game, in phobos-modkit [A]. Honest data needs checking against a real world before any figure is trusted.
 
 | # | Tool | What it answers |
 | --- | --- | --- |
-| FA121 | **Plans and knowledge, from a save** | Which plans are afoot, at what stage, for what cause; what each faction knows of the colony, since when and how. A report of `query-save.py` |
-| FA122 | **Checks** | States our rules say a save never holds: a plan with no reason; a plan whose sender has no means; a strike of their own choosing while its setting is off. Joins `query-save.py checks` |
-| FA123 | **A replay** | What the planner would have done over a save's whole past, and what a changed figure would, as `economy-replay.py` and `sea-replay.py` do. **Every authored figure in this record is to be set from it**, on the owner's own world first |
-| FA124 | **A page in D'thorga Companion** | The same report, game-free: plans, causes, stages, what was known when |
+| FA121 | **Plans and knowledge, from a save** | Which plans are afoot, at what stage, for what cause; what each faction knows of the colony, since when and how. A report of `query-save.py`. **Built**: `query-save.py plans` (phobos-modkit 1.290.0) |
+| FA122 | **Checks** | States our rules say a save never holds: a plan with no reason; a plan whose sender has no means; a strike of their own choosing while its setting is off. Joins `query-save.py checks`. **Built** (phobos-modkit 1.290.0 and `config/checks.json`): seven rules, the means wait for fa-s4 |
+| FA123 | **A replay** | What the planner would have done over a save's whole past, and what a changed figure would, as `economy-replay.py` and `sea-replay.py` do. **Every authored figure in this record is to be set from it**, on the owner's own world first. **Built**: `scripts/attack-replay.py`, through `tools/AttackReplay` |
+| FA124 | **A page in D'thorga Companion** | The same report, game-free: plans, causes, stages, what was known when. **Built**: the Plans page, D'thorga Companion 0.199.0 |
 
 ## Generations ahead
 
