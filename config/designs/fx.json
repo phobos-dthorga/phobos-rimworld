@@ -18,10 +18,11 @@
         "src/PhobosFarming/",
         "mods/PhobosFramework/Common/Defs/Phobos/Framework/MachineEffects.xml"
       ],
-      "state": "sketch",
+      "state": "firm",
       "rows": [
         "FX1-FX11"
-      ]
+      ],
+      "go": "waits"
     },
     {
       "id": "fx-s2",
@@ -31,9 +32,16 @@
         "src/PhobosRadio/Comps/",
         "src/PhobosFramework.Vehicles/Harbour/DryDock.cs"
       ],
-      "state": "sketch",
+      "state": "firm",
       "rows": [
         "FX12-FX15"
+      ],
+      "go": "waits",
+      "after": [
+        "fx-s1"
+      ],
+      "waits": [
+        "a look at Directional Lights Framework, the owner's note on fx-s2-scope"
       ]
     },
     {
@@ -42,11 +50,16 @@
       "touches": [
         "src/PhobosFramework.Vehicles/Service/VehicleMotionFx.cs",
         "src/PhobosSubmarines/",
-        "record: docs/development/submarine-finding-and-depth.md"
+        "record: docs/development/submarine-finding-and-depth.md",
+        "record: docs/development/submarine-finding-and-depth.md (SF9, the feather seen)"
       ],
-      "state": "sketch",
+      "state": "firm",
       "rows": [
         "FX16-FX23"
+      ],
+      "go": "waits",
+      "after": [
+        "fx-s1"
       ]
     },
     {
@@ -56,9 +69,13 @@
         "src/PhobosFramework.Vehicles/Service/VehicleMotionFx.Lights.cs",
         "src/PhobosFramework.Vehicles/Flight/"
       ],
-      "state": "sketch",
+      "state": "firm",
       "rows": [
         "FX24-FX27"
+      ],
+      "go": "waits",
+      "after": [
+        "fx-s1"
       ]
     },
     {
@@ -68,9 +85,13 @@
         "src/PhobosFramework.Vehicles/Service/VehicleMotionFx.Lights.cs",
         "src/PhobosFramework.Vehicles/Service/"
       ],
-      "state": "sketch",
+      "state": "firm",
       "rows": [
         "FX28-FX31"
+      ],
+      "go": "waits",
+      "after": [
+        "fx-s1"
       ]
     },
     {
@@ -80,10 +101,11 @@
         "src/PhobosFramework/Effects/PhobosFx.cs",
         "src/PhobosFramework/FrameworkMod.cs"
       ],
-      "state": "sketch",
+      "state": "firm",
       "rows": [
         "slice fx-s6"
-      ]
+      ],
+      "go": "waits"
     }
   ]
 }

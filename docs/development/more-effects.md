@@ -1,7 +1,8 @@
 # More effects: buildings, boats, aircraft and vehicles (20 Dec 2026)
 
-**Status (20 Dec 2026):** a design only. Six slices (`fx-s1` to `fx-s6`) in `config/designs/fx.json`, all sketches until the owner
-answers the `fx-` cards on the Decisions page. Nothing is built.
+**Status (20 Dec 2026):** a design only. Six slices (`fx-s1` to `fx-s6`) in `config/designs/fx.json`, firm since the owner answered
+all ten `fx-` cards the same day ([their choices](#the-owners-choices)). Slice 1 goes first, with slice 6; every slice waits on a go.
+Nothing is built.
 
 **Where it came from:** the owner, 20 Dec 2026 [O]: "Can we get some more FX across our mods? For our buildings, vehicles, aircraft,
 etc.?" The last round, [vehicles' visual effects](vehicle-effects.md) (26 Nov 2026, Framework 0.321.0 and 0.326.0), gave vehicles the
@@ -10,6 +11,37 @@ round left out.
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]**
 general knowledge, unsourced; **[code]** read in our code on 20 Dec 2026.
+
+## The owner's choices
+
+By card, 20 Dec 2026, on the Decisions page. Every card's answer was the agent's lean. Every option offered is listed.
+
+| Card | Options | Answer [O] | What it changes |
+| --- | --- | --- | --- |
+| `fx-s1-scope` | All of it, FX1 to FX11 · Warnings only, FX1 to FX5 · Later | **All of it, FX1 to FX11** | Slice 1 as written |
+| `fx-vent-look` | Honest, and always something · Honest only · A coloured puff for each gas | **Honest, and always something** | FX3 and FX4 as written |
+| `fx-s2-scope` | All of it, FX12 to FX15 · Beacons and the shed lamp only · Later | **All of it, FX12 to FX15**, with a note: "We could perhaps use the Directional Lights Framework too." | Slice 2 as written; [the note](#directional-lights-framework-the-owners-note) |
+| `fx-mast-height` | 30 m and taller · 15 m and taller · Every mast | **30 m and taller** | FX12 as written |
+| `fx-s3-scope` | All of it, FX16 to FX23 · Every boat's wake and bow wave first · The submarine's looks first · Later | **All of it, FX16 to FX23** | Slice 3 as written |
+| `fx-feather-seen` | Yes, the feather is what watchers see · Looks only · Decide when SF9 is built | **Yes, the feather is what watchers see** | FX21 and FX23 tie to SF9's seen sum; the risk grade is low (below) |
+| `fx-s4-scope` | All of it, FX24 to FX27 · Landing lights and engine smoke only · Later | **All of it, FX24 to FX27** | Slice 4 as written |
+| `fx-s5-scope` | All of it, FX28 to FX31 · Hazard lamps only · Later | **All of it, FX28 to FX31** | Slice 5 as written |
+| `fx-setting` | A Building effects setting of its own · One Effects setting for everything · No new setting | **A Building effects setting of its own** | Slice 6 as written |
+| `fx-order` | Slice 1, warnings you can see · Slice 3, boats and submarines · Slice 5, vehicles | **Slice 1, warnings you can see** | Slice 1 first, with slice 6 |
+
+### Directional Lights Framework: the owner's note
+
+The owner's note on `fx-s2-scope` [O] names **Directional Lights Framework** (`sugarcube.directionallights.framework`), which is in the
+owner's mod list with its **Directional Lights - Lamps** [code: the mod index, 20 Dec 2026]. Before slice 2 is built, the agent will
+[A]:
+
+- read its published source, or its XML if there is none, and its latest player comments and update date (`workshop-research.py`),
+  to see whether it casts light other mods can use;
+- if it does, use it as an **optional tie-in** (our own rule: only when it is active), so slice 2's lamps cast real light in its
+  direction where it is loaded, and fall back to our own glows (`PhobosGlow`) where it is not;
+- write what it found here, with a card if it changes a slice.
+
+It may suit FX24's landing lights (slice 4) and FX28's hazard lamps (slice 5) as well, and the vehicles' headlamps of the last round.
 
 ## Read this first
 
@@ -127,7 +159,7 @@ Reversing lamps stay out: nothing in Vehicle Framework ever drives a vehicle bac
 
 **None for the looks** [A]: nothing a player owns is touched. **Low, if the feather is seen** [A]: a boat at periscope depth may be
 found sooner, which she can see coming (she chose the rung, and her window would say so). Low risk needs no setting of its own (the
-shared rule); the owner confirms the grade.
+shared rule). The owner chose the feather to be seen (`fx-feather-seen`); the grade stays the agent's until the owner says otherwise.
 
 ## Performance
 
