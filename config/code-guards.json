@@ -803,6 +803,72 @@
           "why": "the shared place itself"
         }
       ]
+    },
+    {
+      "id": "territory-wave",
+      "rule": "Territory grows over the world graph and shrinks back by one grow-and-shrink wave; no new step of the territory rule writes its own wave (card rv-merge-territory-wave: a guard now, the copies as touched).",
+      "use": "One wave in TerritoryRule (src/PhobosFramework/Rules/TerritoryRule.cs), gathered from CloseGaps and NarrowSea when the territory rule next changes, with the territory replay run before and after; the record is docs/development/mid-work-review-2026-12-20.md",
+      "pattern": "new\\s+Queue<\\s*\\(\\s*int\\s+Node\\s*,\\s*int\\s+Group\\s*,\\s*int\\s+Seed\\s*,\\s*int\\s+Steps\\s*\\)\\s*>",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework/Rules/TerritoryRule.cs",
+          "why": "today's two copies, CloseGaps (gaps in land) and NarrowSea (narrow sea), gathered into one wave when this file next changes; exceptions are by file, so a third copy written here is not refused: read the two beside it"
+        }
+      ]
+    },
+    {
+      "id": "role-average",
+      "rule": "A figure averaged over the parts filling one role (health, efficiency, work given), with a fallback when the role has none, is written once for vehicles and buildings, which share one systems model (card rv-merge-role-average: a guard now, the copies as touched).",
+      "use": "One role average beside the systems model's IMachineHost, gathered from VehiclePartWear and CompPhobosMachine when either next changes; the record is docs/development/mid-work-review-2026-12-20.md",
+      "pattern": "count\\s*==\\s*0\\s*\\?\\s*missing\\s*:\\s*sum\\s*/\\s*count\\b",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework.Vehicles/Systems/VehiclePartWear.cs",
+          "why": "today's two vehicle copies, PartEfficiency and PartHealthShare, moved to the one average when this file next changes"
+        },
+        {
+          "path": "src/PhobosFramework/Machines/CompPhobosMachine.cs",
+          "why": "today's two building copies, IMachineHost.PartHealthShare and IMachineHost.RoleEfficiency, moved to the one average when this file next changes"
+        }
+      ]
+    },
+    {
+      "id": "repeater-site-fit",
+      "rule": "A caravan pays for a thing it fits at a repeater site (a relay mast or a relay post) through the shared fitting, never by spending its goods by hand (card rv-merge-repeater-site-fit: a guard now, the copies as touched).",
+      "use": "MastFittings.Refusal and MastFittings.Pay (src/PhobosRadio/Services/MastFittings.cs), as the beacon, the weather station and the cavity combiner fit; the record is docs/development/mid-work-review-2026-12-20.md",
+      "pattern": "Stacks\\.Spend\\s*\\(\\s*Carried\\s*\\(\\s*caravan\\b",
+      "files": [
+        "src/PhobosRadio/**/*.cs",
+        "src/PhobosRadio.*/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosRadio/Services/MastFittings.cs",
+          "why": "the shared place itself"
+        },
+        {
+          "path": "src/PhobosRadio/Services/DataRelays.cs",
+          "why": "today's copy: DataRelays.Fit pays for a data repeater by hand; moves to MastFittings when this file next changes"
+        },
+        {
+          "path": "src/PhobosRadio/Services/MailPlaces.cs",
+          "why": "today's copy: Mailboxes.Fit pays for a mailbox by hand; moves to MastFittings when this file next changes"
+        },
+        {
+          "path": "src/PhobosRadio/Services/SecondRelayRadios.cs",
+          "why": "today's copy: SecondRelayRadios.Fit pays for a mast's second radio by hand (its cavity combiner already uses MastFittings); moves when this file next changes"
+        },
+        {
+          "path": "src/PhobosRadio/Services/GroundStations.cs",
+          "why": "today's copy: GroundStations.Fit pays for a ground station's radio by hand; moves to MastFittings when this file next changes"
+        }
+      ]
     }
   ]
 }

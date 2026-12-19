@@ -165,6 +165,26 @@ repeater-site fitting until their files next change.
 7. `CannotTip` and `CannotGrab`: five shared refusals.
 8. Data relays and mailboxes: one "caravan pays and fits a thing at a repeater site" rule.
 
+### Guards now, the copies as touched (cards 3, 5 and 8)
+
+The owner answered `rv-merge-territory-wave`, `rv-merge-role-average` and `rv-merge-repeater-site-fit` "A guard now, the copies as
+touched" (20 Dec 2026). Each has a code guard in `config/code-guards.json` that refuses a new copy, with today's copies excused by
+file until that file next changes; whoever changes one of those files gathers its copy then. No code changed. The copies were found
+with `code repeats` (and the guard's own pattern, `code guards --all`). [C]
+
+| Guard | Today's copies, excused | Where they go |
+| --- | --- | --- |
+| `territory-wave` | `src/PhobosFramework/Rules/TerritoryRule.cs`: `CloseGaps` (its wave at line 498) and `NarrowSea` (line 875) | One grow-and-shrink wave in `TerritoryRule`, with the territory replay run before and after |
+| `role-average` | `src/PhobosFramework.Vehicles/Systems/VehiclePartWear.cs`: `PartEfficiency` and `PartHealthShare` (lines 153, 167); `src/PhobosFramework/Machines/CompPhobosMachine.cs`: `IMachineHost.PartHealthShare` and `IMachineHost.RoleEfficiency` (lines 822, 835) | One role average beside the systems model's `IMachineHost`, for vehicles and buildings alike |
+| `repeater-site-fit` | `src/PhobosRadio/Services/DataRelays.cs` (`DataRelays.Fit`), `MailPlaces.cs` (`Mailboxes.Fit`), `SecondRelayRadios.cs` (`SecondRelayRadios.Fit`, the second radio; its cavity combiner already pays through the shared place) and `GroundStations.cs` (`GroundStations.Fit`, its radio) | `MastFittings.Refusal` and `MastFittings.Pay` (`src/PhobosRadio/Services/MastFittings.cs`), which the beacon, the weather station and the cavity combiner already use |
+
+- **The repeater-site fitting has four copies, not the card's two** [C]: the finder showed `SecondRelayRadios.Fit` beside
+  `DataRelays.Fit`, and the guard's pattern (a caravan's goods spent by hand, `Stacks.Spend(Carried(caravan ...`) also found
+  `GroundStations.Fit`. The shared place already exists: `MastFittings`, gathered on 16 Dec 2026 (fault-read F12).
+- **The two shared places for the wave and the average are not written yet**: each guard's `use` names where it will go.
+- **Limit**: an exception covers its whole file, so a third wave written inside `TerritoryRule.cs`, or a fifth average inside
+  `VehiclePartWear.cs` or `CompPhobosMachine.cs`, is not refused. Read the copies beside it when changing those files.
+
 ## The pawn saved twice [C]
 
 The game writes every pawn out in the world in full, in its own list. A store of ours that held such a pawn and saved its contents in

@@ -54,32 +54,6 @@
       "asked": "2026-12-20"
     },
     {
-      "id": "rv-merge-territory-wave",
-      "question": "Should the territory rule's CloseGaps and NarrowSea share one grow-and-shrink wave?",
-      "context": "TerritoryRule.cs in Framework's Rules has two near-copies of a wave that grows land over a graph and shrinks it back: CloseGaps, which fills narrow gaps, and NarrowSea, which keeps land from jumping narrow sea. The rule has its own tests.",
-      "options": [
-        {
-          "id": "now",
-          "label": "Gather it now",
-          "detail": "One shared piece, every copy moved to it, a code guard so no new copy appears; no change in play"
-        },
-        {
-          "id": "touched",
-          "label": "A guard now, the copies as touched",
-          "detail": "The guard refuses a third; the two merge when the territory rule next changes"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it",
-          "detail": "Keep the copies; each is read beside its siblings when it changes"
-        }
-      ],
-      "lean": "touched",
-      "why": "Game-free code with tests, so it is safe either way; the territory replay should be run before and after, so it is best done with a territory change",
-      "from": "docs/development/mid-work-review-2026-12-20.md",
-      "asked": "2026-12-20"
-    },
-    {
       "id": "rv-merge-def-workers",
       "question": "Should eight Defs' lazy worker getters around DefWorkers.Make become one shared helper?",
       "context": "Mail, dispatches, correspondence, identity cards, machine systems, computer jobs and main-menu windows each have the same few lines: make the Def's worker class on first use with DefWorkers.Make, and keep it.",
@@ -102,32 +76,6 @@
       ],
       "lean": "now",
       "why": "Small, mechanical and safe; a new Def type is added often, so a shared helper saves a copy each time",
-      "from": "docs/development/mid-work-review-2026-12-20.md",
-      "asked": "2026-12-20"
-    },
-    {
-      "id": "rv-merge-role-average",
-      "question": "Should the four \"average a figure over a role's parts\" loops in the vehicle and machine systems become one?",
-      "context": "CompPhobosVehicleSystems (now split into classes of its own) and CompPhobosMachine have four loops that each average a figure over the parts filling one role.",
-      "options": [
-        {
-          "id": "now",
-          "label": "Gather it now",
-          "detail": "One shared piece, every copy moved to it, a code guard so no new copy appears; no change in play"
-        },
-        {
-          "id": "touched",
-          "label": "A guard now, the copies as touched",
-          "detail": "The guard refuses a fifth; each loop moves when its file next changes"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it",
-          "detail": "Keep the copies; each is read beside its siblings when it changes"
-        }
-      ],
-      "lean": "touched",
-      "why": "The vehicle file was just split and settles first; buildings and vehicles share one systems model, so the merge belongs with the next change to it",
       "from": "docs/development/mid-work-review-2026-12-20.md",
       "asked": "2026-12-20"
     },
@@ -180,32 +128,6 @@
       ],
       "lean": "now",
       "why": "One file, two methods, small; a refusal fixed in one is easily missed in the other",
-      "from": "docs/development/mid-work-review-2026-12-20.md",
-      "asked": "2026-12-20"
-    },
-    {
-      "id": "rv-merge-repeater-site-fit",
-      "question": "Should data repeaters and mailboxes share one \"a caravan pays and fits a thing at a repeater site\" rule?",
-      "context": "Fitting a data repeater and fitting a mailbox at a repeater site each check the caravan is there, take its payment and fit the thing, in two copies of one rule.",
-      "options": [
-        {
-          "id": "now",
-          "label": "Gather it now",
-          "detail": "One shared piece, every copy moved to it, a code guard so no new copy appears; no change in play"
-        },
-        {
-          "id": "touched",
-          "label": "A guard now, the copies as touched",
-          "detail": "The guard refuses a third; each moves when it next changes"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it",
-          "detail": "Keep the copies; each is read beside its siblings when it changes"
-        }
-      ],
-      "lean": "touched",
-      "why": "Two copies only, both working; a third kind of fitting at a site would be the time to gather them",
       "from": "docs/development/mid-work-review-2026-12-20.md",
       "asked": "2026-12-20"
     }
