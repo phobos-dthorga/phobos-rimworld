@@ -4,6 +4,57 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.809.0] - 2026-12-20 - Draft
+
+Slice fx-s5 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them
+as new sessions") and their card fx-s5-scope ("All of it, FX28 to FX31"). Everything here is under the existing Vehicle effects setting; no
+setting is new or changed. The player message about hazard lamps on a low battery is agent-authored, for the owner's review.
+
+### Added
+
+- **A broken-down vehicle flashes its hazard lamps**: all four amber lamps, while a fault stops it, its tank is dry, or it will not start
+  with crew aboard. They draw 2 A and are never switched off to save the battery; if the battery runs low, you are told once to get the
+  vehicle going or tow it home. Not under a roof, and not on trailers.
+- **Vehicles signal their turns**: the amber lamps on the side a vehicle is about to turn to flash before a sharp turn.
+- **A crewed vehicle's cab glows at night**, so you can see which parked vehicles have someone aboard.
+- **Sparks fly while a mechanic welds a vehicle's body**, with a flickering arc; mending a part inside it shows none.
+
+### Save compatibility
+
+- Nothing new is saved: safe to add to a game in progress. Land vehicles gain a hazard lamps load, which appears on their Systems tab.
+
+### For modders
+
+- A new condition, When_BrokenDown, and a new mark on an electrical load, safetyLight: the charge reserve tells the player once when a
+  safety light it never sheds keeps running on a low battery. LampSpec gained indicator, for lamps that also signal turns.
+- New PhobosVehicleFxRules fields for indicators (indicatorOnDegrees, indicatorOffDegrees, indicatorAheadNodes), the cab glow (cabGlow,
+  cabGlowSize, cabForwardLand, cabForwardBoat, cabForwardAircraft) and welding (weldSparksPerHour, weldArc, weldArcSize).
+
+## [0.808.0] - 2026-12-20 - Draft
+
+Slice fx-s4 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them
+as new sessions") and their card fx-s4-scope ("All of it, FX24 to FX27"). Everything here is under the existing Vehicle effects setting; no
+setting is new or changed.
+
+### Added
+
+- **Aircraft landing at night light the ground ahead of them**: with their landing lights on, near the ground, the lamps burn brighter and a
+  pool of light lies where they meet the ground, fading out as the aircraft climbs.
+- **An engine that has failed, or is burning, trails smoke in the air**: grey for a dead engine, thick black for a burning one.
+- **Every turbine start shows a puff of smoke and a short shimmer**, at each engine as it lights in turn.
+- **Wingtips trail faint white curls on a damp approach**: fixed-wing aircraft flying low and slow, near the ground, in wet air.
+
+### Save compatibility
+
+- Nothing is saved: safe to add to a game in progress.
+
+### For modders
+
+- VehicleSignalRule (game-free, with tests) holds the landing pool, engine smoke and vortex rules; FlightStates.NearGround names the phases
+  near the ground. The figures are new fields of PhobosVehicleFxRules, each beginning landingPool, landingLamp, engineSmoke,
+  turbineStart or vortex.
+- An aircraft's engine smoke is ranked a warning (FxRank.Warning), so it is drawn before work and motion when the screen is busy.
+
 ## [0.807.0] - 2026-12-20 - Draft
 
 Slice fx-s3 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them

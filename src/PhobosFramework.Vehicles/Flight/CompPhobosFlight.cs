@@ -61,6 +61,11 @@ public static class FlightStates
 
     /// <summary>Cutting the engines: in the air and not already coming down or on a strip (steady, lifting off or settling).</summary>
     public static bool MayCutEngines(FlightState state) => Steady(state) || state is FlightState.LiftingOff or FlightState.Settling;
+
+    /// <summary>Taking off or landing (Framework 0.808.0, FX24 and FX27 in docs/development/more-effects.md): rolling along a strip either way,
+    /// lifting off, settling onto a spot, or coming down where it is.</summary>
+    public static bool NearGround(FlightState state) =>
+        state is FlightState.TakeoffRoll or FlightState.LiftingOff or FlightState.Settling or FlightState.RollingLanding or FlightState.ComingDown;
 }
 
 /// <summary>

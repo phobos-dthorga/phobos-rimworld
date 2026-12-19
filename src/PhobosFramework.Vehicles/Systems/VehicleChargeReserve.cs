@@ -64,6 +64,10 @@ internal sealed class VehicleChargeReserve
     /// <summary>The labels of the loads kept running for the people aboard though the reserve would hold them, from the last update.</summary>
     readonly List<string> keptForLifeLoads = new();
     bool keptForLifeBefore;
+    /// <summary>The labels of the safety lights burning while the reserve holds other loads out (Framework 0.809.0, the hazard lamps), from the
+    /// last update. Derived, never saved.</summary>
+    readonly List<string> keptAsSafetyLoads = new();
+    bool keptAsSafetyBefore;
 
     /// <summary>Whether the charge reserve holds this load out now: it has a shed rank, its rank is out, the player has not ordered it back
     /// on, and it is not keeping anyone aboard alive (<see cref="ElectricalLoadSpec.keepWhileAboard"/>).</summary>
@@ -94,12 +98,15 @@ internal sealed class VehicleChargeReserve
             Seen.Note("vehicles.charge-reserve", comp.Vehicle, ReserveOnCharge ? "charge" : "start");
         if (ReserveDepth == 0) reserveOverridden.Clear();
         keptForLifeLoads.Clear();
+        keptAsSafetyLoads.Clear();
         if (ReserveDepth == 0) return;
         IReadOnlyList<ElectricalLoadSpec> loads = comp.Switches.Loads;
         for (int i = 0; i < loads.Count; i++)
         {
             ElectricalLoadSpec load = loads[i];
             if (KeptForLife(load) && ChargeReserveRule.IsOut(load.shedOrder, ReserveDepth) && comp.Switches.LoadActive(load.name)) keptForLifeLoads.Add(load.label);
+            // Framework 0.809.0: a safety light is never shed (shed order 0), so it is told while it burns against a low battery.
+            if (load.safetyLight && comp.Switches.LoadActive(load.name)) keptAsSafetyLoads.Add(load.label);
         }
     }
 
@@ -116,12 +123,27 @@ internal sealed class VehicleChargeReserve
     /// <summary>One warning when loads keeping people aboard alive stay on against the reserve, for the player's vehicles.</summary>
     internal void NotifyKeptForLife()
     {
+        NotifyKeptAsSafety();
         bool was = keptForLifeBefore;
         keptForLifeBefore = keptForLifeLoads.Count > 0;
         if (was || !keptForLifeBefore || comp.Vehicle?.Faction != Faction.OfPlayer) return;
         string loads = keptForLifeLoads.ToCommaList(useAnd: true);
         Seen.Note("vehicles.reserve-kept-for-life", comp.Vehicle, loads);
         VehicleNotices.Send("PhobosVehicleSystems_MsgReserveKeptForLife".Translate(comp.Vehicle.LabelShort.Named("VEHICLE"), loads.Named("LOADS")).Resolve(),
+            comp.Vehicle, MessageTypeDefOf.NegativeEvent);
+    }
+
+    /// <summary>One warning when a safety light (the hazard lamps of a broken-down vehicle) burns on against a low battery, for the player's
+    /// vehicles (Framework 0.809.0, FX28; the shared rule: what keeps people safe stays on, and the player is warned instead). Asked with
+    /// <see cref="NotifyKeptForLife"/>, at each update.</summary>
+    void NotifyKeptAsSafety()
+    {
+        bool was = keptAsSafetyBefore;
+        keptAsSafetyBefore = keptAsSafetyLoads.Count > 0;
+        if (was || !keptAsSafetyBefore || comp.Vehicle?.Faction != Faction.OfPlayer) return;
+        string loads = keptAsSafetyLoads.ToCommaList(useAnd: true);
+        Seen.Note("vehicles.reserve-kept-as-safety", comp.Vehicle, loads);
+        VehicleNotices.Send("PhobosVehicleSystems_MsgReserveKeptAsSafety".Translate(comp.Vehicle.LabelShort.Named("VEHICLE"), loads.Named("LOADS")).Resolve(),
             comp.Vehicle, MessageTypeDefOf.NegativeEvent);
     }
 

@@ -248,6 +248,24 @@ public class When_Recovering : VehicleSystemCondition
         && (hitch.Winching != null || hitch.Trailer is { } towed && towed.GetComp<CompPhobosTrailer>() == null);
 }
 
+/// <summary>
+/// The vehicle stands broken down (Framework 0.809.0, FX28 in docs/development/more-effects.md: its hazard lamps flash): a fault stops it, its
+/// tank or charge is dry, or its engine will not start with someone aboard trying; never a trailer, and never under a roof, as in a workshop
+/// (<see cref="VehicleSignalRule.BrokenDown"/>). Read at each update of its systems.
+/// </summary>
+public class When_BrokenDown : VehicleSystemCondition
+{
+    protected override bool HoldsRaw(SystemContext context)
+    {
+        CompPhobosVehicleSystems comp = context.Comp;
+        VehiclePawn? v = comp.Vehicle;
+        if (v == null || !v.Spawned || v.Map is not { } map) return false;
+        bool dry = v.CompFueledTravel is { EmptyTank: true };
+        bool crewed = v.Drafted || v.AllPawnsAboard.Any();
+        return VehicleSignalRule.BrokenDown(comp.MoveRefusal != null, dry, comp.StartRefusal != null, crewed, v.Position.Roofed(map), comp.IsTrailer);
+    }
+}
+
 /// <summary>The design's engine is turbocharged as built (Framework 0.320.0: a built-in turbocharger that fails takes the engine down to a
 /// naturally aspirated one's power, where a fitted one only gives back what it added).</summary>
 public class When_TurbochargedAsBuilt : VehicleSystemCondition

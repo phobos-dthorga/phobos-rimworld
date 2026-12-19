@@ -785,6 +785,23 @@
     "2833": {"parts": {"the periscope's feather": [{"key": "submersible.fx-feather", "variant": "periscope"}],
       "the snorkel's feather": [{"key": "submersible.fx-feather", "variant": "snorkel"}], "the snorkel's haze": ["submersible.fx-snorkel-exhaust"]}},
     "2805": [{"key": "framework.pipe-old-turned", "variant": "Gas"}, {"key": "framework.pipe-old-turned", "variant": "Liquid"}],
+    "2840": [{"key": "aircraft.fx-landing-pool"}],
+    "2841": {"parts": {
+      "a failed engine trails grey": [{"key": "aircraft.fx-engine-smoke", "variant": "failed"}],
+      "a burning engine trails black": [{"key": "aircraft.fx-engine-smoke", "variant": "burning"}]
+    }},
+    "2842": [{"key": "aircraft.fx-turbine-start"}],
+    "2843": [{"key": "aircraft.fx-vortices"}],
+    "2844": {"parts": {
+      "hazard lamps flash on a breakdown": [{"key": "vehicles.fx-lamps", "variant": "hazardLamps"}],
+      "the battery warning": ["vehicles.reserve-kept-as-safety"]
+    }},
+    "2845": {"parts": {
+      "right": [{"key": "vehicles.fx-indicators", "variant": "right"}],
+      "left": [{"key": "vehicles.fx-indicators", "variant": "left"}]
+    }},
+    "2846": [{"key": "vehicles.fx-cab"}],
+    "2847": [{"key": "vehicles.fx-welding"}],
     "2712": {"parts": {"fills from the pipe": [{"key": "framework.pipe-vehicle", "variant": "in", "detail": "PhobosLiquid_Chemfuel"}], "empties into it": [{"key": "framework.pipe-vehicle", "variant": "out", "detail": "PhobosLiquid_Chemfuel"}]}},
     "2691": [{"key": "framework.pipe-any-edge", "variant": "PhobosPlant_FuelTank*"}, {"key": "framework.pipe-any-edge", "variant": "PhobosChemistry_GasHolder*"}],
     "2692": {"parts": {

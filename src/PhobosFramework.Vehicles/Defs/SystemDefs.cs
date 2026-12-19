@@ -448,6 +448,10 @@ public class ElectricalLoadSpec
     /// <summary>The load keeps someone aboard alive or safe (cabin oxygen): while anyone is aboard, the charge reserve never switches it off,
     /// and the player is warned instead (Framework 0.563.0, the shared rule "Stored charge is never flattened by surprise").</summary>
     public bool keepWhileAboard;
+    /// <summary>A safety light (Framework 0.809.0: the hazard lamps of a broken-down vehicle, FX28): give it shed order 0, so neither the
+    /// charging's shedding nor the charge reserve ever switches it off while its <see cref="when"/> holds; while it runs and the reserve is
+    /// holding other loads out, the player is warned once that it stays on and the battery may go flat (the shared rule on stored charge).</summary>
+    public bool safetyLight;
     /// <summary>A standing load of a running engine (Framework 0.243.0: its control, injectors, fuel pump and ignition), which a rated power
     /// and the vehicle author's fuel rate already allow for: the alternator's work for it is counted in the nominal cruise and takes nothing
     /// off driving, as the water pump's does.</summary>

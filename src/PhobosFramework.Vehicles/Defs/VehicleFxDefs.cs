@@ -115,6 +115,61 @@ public class PhobosVehicleFxRulesDef : PhobosRulesDef
     public float chaffWidth = 3f;
     public float chaffDrift = 0.4f;
     public Color chaff = new(0.85f, 0.88f, 0.95f, 0.9f);
+
+    // ---- More effects, slice fx-s4 (Framework 0.808.0; docs/development/more-effects.md, FX24 to FX27): aircraft, round two ----
+
+    /// <summary>FX24: while an aircraft takes off or lands with its landing lights burning, its lamps shine <see cref="landingLampBoost"/>
+    /// times their size at full brightness, and a soft pool lies on the ground <see cref="landingPoolAhead"/> cells ahead of the point beneath
+    /// it, <see cref="landingPoolSize"/> cells across, fading to nothing at <see cref="landingPoolBelowMetres"/>.</summary>
+    public float landingPoolBelowMetres = 150f;
+    public float landingLampBoost = 1.6f;
+    public float landingPoolSize = 4.5f;
+    public float landingPoolAhead = 3f;
+    public Color landingPool = new(1f, 0.97f, 0.9f, 0.35f);
+
+    /// <summary>FX25: a smoke trail behind an engine in the air, an hour: thin and grey from a failed engine, black and thicker from a burning
+    /// one, more again for each unit of the fire's size.</summary>
+    public float engineSmokeFailedPerHour = 300f;
+    public float engineSmokeBurningPerHour = 900f;
+    public float engineSmokePerFireSize = 600f;
+    public float engineSmokeScale = 0.9f;
+    public Color engineSmokeFailed = new(0.32f, 0.32f, 0.32f, 0.5f);
+    public Color engineSmokeBurning = new(0.06f, 0.06f, 0.06f, 0.8f);
+
+    /// <summary>FX26: at each turbine's light-up, this many grey puffs and shimmers at its jet pipe.</summary>
+    public int turbineStartPuffs = 4;
+    public int turbineStartShimmers = 3;
+    public Color turbineStartSmoke = new(0.55f, 0.55f, 0.55f, 0.5f);
+
+    /// <summary>FX27: wingtip vortices, an hour from each wingtip in saturated air, from air at least <see cref="vortexFromHumidity"/> humid,
+    /// below <see cref="vortexBelowMetres"/>, while taking off or landing on a wing (never hovering on rotors).</summary>
+    public float vortexFromHumidity = 0.7f;
+    public float vortexBelowMetres = 60f;
+    public float vortexPerHour = 600f;
+    public float vortexScale = 0.6f;
+    public Color vortex = new(1f, 1f, 1f, 0.3f);
+
+    // ---- More effects, slice fx-s5 (Framework 0.809.0; docs/development/more-effects.md, FX28 to FX31): vehicles, round two ----
+
+    /// <summary>FX29: an indicator lights once the way ahead, <see cref="indicatorAheadNodes"/> cells along the vehicle's path, turns
+    /// <see cref="indicatorOnDegrees"/> or more from its heading, and goes out once the turn left is under <see cref="indicatorOffDegrees"/>.</summary>
+    public float indicatorOnDegrees = 45f;
+    public float indicatorOffDegrees = 15f;
+    public int indicatorAheadNodes = 6;
+
+    /// <summary>FX30: a dim, warm glow in the cab at night while someone is aboard and the electrics have power, this far ahead of the middle
+    /// as a share of half the length (an aircraft's of its drawn length).</summary>
+    public Color cabGlow = new(1f, 0.78f, 0.5f, 0.3f);
+    public float cabGlowSize = 0.8f;
+    public float cabForwardLand = 0.4f;
+    public float cabForwardBoat = 0.1f;
+    public float cabForwardAircraft = 0.75f;
+
+    /// <summary>FX31: while a mechanic welds a vehicle's body or frame, sparks an hour at the weld and a flickering blue-white arc
+    /// <see cref="weldArcSize"/> cells across.</summary>
+    public float weldSparksPerHour = 1500f;
+    public Color weldArc = new(0.75f, 0.85f, 1f, 0.9f);
+    public float weldArcSize = 0.9f;
 }
 
 /// <summary>How a lamp burns (Framework 0.326.0).</summary>
@@ -149,4 +204,7 @@ public class LampSpec
     public bool drawn;
     /// <summary>A brake lamp: also lit, brighter and larger, while the vehicle slows, whether or not its load runs (a tail lamp).</summary>
     public bool brake;
+    /// <summary>An indicator (Framework 0.809.0, FX29): also flashes, by its own pattern, on the side the vehicle turns to (the side its
+    /// <see cref="right"/> is on), whether or not its load runs, while the vehicle's electrics have power. The hazard lamps are the indicators.</summary>
+    public bool indicator;
 }

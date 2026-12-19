@@ -63,6 +63,9 @@ public sealed partial class VehicleMotionFx : IFxDrawn
             anyLampLit = true;
             if (Seen.Wants("vehicles.fx-lamps", v, load.name)) Seen.Note("vehicles.fx-lamps", v, null, load.name);
         }
+        LookAtIndicators(v, onGround);
+        LookAtCab(v);
+        LookAtWelders(v);
         if (hasBrakeLamps && onGround)
         {
             PhobosVehicleFxRulesDef r = Rules;
@@ -81,7 +84,9 @@ public sealed partial class VehicleMotionFx : IFxDrawn
         VehiclePawn v = comp.Vehicle;
         int now = Find.TickManager.TicksGame;
         bool braking = now < brakeUntil;
-        if (anyLampLit || braking) DrawLamps(v, now, braking);
+        if (anyLampLit || braking || indicatorSide != 0) DrawLamps(v, now, braking);
+        if (cabLit) DrawCab(v);
+        if (welds.Count > 0) DrawWelds(now);
     }
 
     void DrawLamps(VehiclePawn v, int now, bool braking)
@@ -94,10 +99,16 @@ public sealed partial class VehicleMotionFx : IFxDrawn
         for (int n = 0; n < lampLoads.Count; n++)
         {
             bool lit = lampLit[n];
+            // Framework 0.808.0 (FX24): the aircraft's landing lights, their beam's load, shine brighter while it takes off or lands, with
+            // their pool on the ground ahead of the point beneath it.
+            bool landing = lit && landingShare > 0f && lampLoads[n].beam != null && comp.Beams.Casts(lampLoads[n]);
+            if (landing) DrawLandingPool(v, heading);
             foreach (LampSpec lamp in lampLoads[n].lamps!)
             {
                 bool braked = lamp.brake && braking;
-                if (!braked && (!lit
+                // Framework 0.809.0 (FX29): an indicator lamp on the side it turns to flashes by its own pattern, its load running or not.
+                bool signalling = lamp.indicator && indicatorSide != 0 && System.Math.Sign(lamp.right) == indicatorSide;
+                if (!braked && (!(lit || signalling)
                     || !FxRule.LampLit(lamp.pattern == LampPattern.Flash, now, lamp.periodSeconds * GenTicks.TicksPerRealSecond, lamp.phase, lamp.litShare)))
                 {
                     continue;
@@ -110,6 +121,11 @@ public sealed partial class VehicleMotionFx : IFxDrawn
                 {
                     colour.a = 1f;
                     size *= brakeScale;
+                }
+                else if (landing)
+                {
+                    colour.a = 1f;
+                    size *= Rules.landingLampBoost;
                 }
                 PhobosGlow.Draw(new Vector3(centre.x + (float)ox, 0f, centre.z + (float)oz), size, colour);
             }
@@ -201,24 +217,22 @@ public sealed partial class VehicleMotionFx : IFxDrawn
     /// exhaust shows instead).</summary>
     void HeatShimmer(MapComponent_PhobosFx fx, VehiclePawn v, float density, int ticks, bool aircraft)
     {
+        TurbineShimmer(fx, v, density, ticks, aircraft);
+        // Framework 0.808.0 (more effects, slice fx-s4): aircraft, round two, after the shimmer at each pass. Called from here rather than
+        // from the pass itself in VehicleMotionFx.cs, which another session was reworking for the boats' wakes (fx-s3) on the same day.
+        AircraftRoundTwo(fx, v, density, ticks, aircraft);
+    }
+
+    void TurbineShimmer(MapComponent_PhobosFx fx, VehiclePawn v, float density, int ticks, bool aircraft)
+    {
         if (!comp.EngineRunning || comp.Powertrain is not { } train) return;
         PhobosVehicleFxRulesDef r = Rules;
         EngineKind kind = train.Spec.Engine;
-        float forwardShare = kind switch
-        {
-            EngineKind.Turbofan => r.shimmerTurbofanForward,
-            EngineKind.Turboshaft => r.shimmerTurboshaftForward,
-            EngineKind.Thruster => r.shimmerThrusterForward,
-            _ => float.NaN,
-        };
+        float forwardShare = PipeShare(kind, r);
         if (float.IsNaN(forwardShare)) return;
-        (float length, float width) = aircraft ? DrawnHalf(v) : VehicleFx.Half(v);
-        float forward = forwardShare * length, plainRight = 0f;
-        if (!aircraft) (forward, plainRight, _) = VehicleFx.Place(v, FxSpot.Exhaust);    // a turbine truck's stack
+        // Framework 0.808.0: where each jet pipe is comes from the one place the turbine starts and smoke trails read too.
+        List<(float forward, float right)> places = EnginePlaces(v, train, aircraft, forwardShare);
         IReadOnlyList<double> outputs = train.EngineOutputs();
-        IReadOnlyList<double>? arms = aircraft && outputs.Count > 1 ? train.EngineArms() : null;
-        double widest = 0;
-        if (arms != null) foreach (double arm in arms) widest = System.Math.Max(widest, System.Math.Abs(arm));
         double perEngine = r.shimmerPerHour * PartLoadRule.Share(r.shimmerIdleShare, comp.EngineLoad) * density;
         int engines = Mathf.Max(1, outputs.Count);
         bool made = false;
@@ -228,8 +242,9 @@ public sealed partial class VehicleMotionFx : IFxDrawn
             int count = Mathf.Min(4, FxRule.Count(perEngine * output, ticks, Rand.Value));
             if (count <= 0) continue;
             FxEmission e = FxEmission.Of(Shimmer, 0f, r.shimmerScale);
+            (float forward, float right) = i < places.Count ? places[i] : places[places.Count - 1];
             e.forward = forward;
-            e.right = arms != null && widest > 0 && i < arms.Count ? (float)(arms[i] / widest) * r.shimmerSpreadShare * width : plainRight;
+            e.right = right;
             e.spread = 0.1f;
             e.towards = 180f;
             e.speed = 0.7f;

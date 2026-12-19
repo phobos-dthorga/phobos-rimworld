@@ -1,12 +1,13 @@
 # More effects: buildings, boats, aircraft and vehicles (20 Dec 2026)
 
-**Status (20 Dec 2026):** slices `fx-s6` and `fx-s3` are built (below); the rest are designed. Six slices (`fx-s1` to `fx-s6`) in `config/designs/fx.json`, firm since the owner answered
+**Status (20 Dec 2026):** slices `fx-s6`, `fx-s3`, `fx-s4` and `fx-s5` are built (below); the rest are designed. Six slices (`fx-s1` to `fx-s6`) in `config/designs/fx.json`, firm since the owner answered
 all ten `fx-` cards the same day ([their choices](#the-owners-choices)). Slice 1 goes first, with slice 6. **The go for slices 6 and 1**
 is the owner's proposal of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions"), which started
 session A. **Slice `fx-s6` is built** (Framework 0.806.0): the **Building effects** setting takes the place of 0.785.0's **Fault signs on
 buildings** (a player who had that off starts at Off), and the emitter makes each pass's flecks at its end, warnings first [A, the
 agent's choice of how: a list a rank, each kept to the cap]. **Slice `fx-s3` is built** (Framework 0.807.0), on the same proposal,
-which started session B: [what it became](#what-fx-s3-became).
+which started session B: [what it became](#what-fx-s3-became). **Slices `fx-s4` and `fx-s5` are built** (Framework 0.808.0 and 0.809.0), on the same proposal, which
+started session C: see "As built" under each.
 
 **Where it came from:** the owner, 20 Dec 2026 [O]: "Can we get some more FX across our mods? For our buildings, vehicles, aircraft,
 etc.?" The last round, [vehicles' visual effects](vehicle-effects.md) (26 Nov 2026, Framework 0.321.0 and 0.326.0), gave vehicles the
@@ -164,6 +165,22 @@ Built in Framework 0.807.0 [code], every row as written, with these choices and 
 | FX26 | **Every turbine start lights up** | A puff of grey and a short shimmer at each start, not only the hot start the last round gave [C] | Engine start | Looks only |
 | FX27 | **Vortices in damp air** | A faint white curl from each wingtip on a humid approach, low and slow [C: the air in a wingtip's vortex cools and its water shows] | Wetness and the flight's phase | Looks only |
 
+**As built** (Framework 0.808.0; the go was the owner's proposal of 20 Dec 2026, "What slices can be run in unison? If you can propose
+them as new sessions", which started session C). The figures are in `PhobosVehicleFxRules` (`VehicleEffects.xml`), the rules in
+`VehicleSignalRule` with tests, the drawing in `VehicleMotionFx.Aircraft.cs`. What differs from the table:
+
+- **FX24 uses the landing lights the aircraft already had** (the `landingLights` load, its switch and its 43 A): while they are lit and
+  the flight is near the ground (taking off, lifting off, settling, rolling out, coming down), the lamps burn brighter and a pool of light
+  lies ahead on the ground, fading out by 150 m [A]. On-map flight stays below 150 m, so near the ground the pool always shows. The pool
+  draws no extra amps [A].
+- **FX25: our flight model holds both states** [code, checked]: an engine is failed when its part works at no more than the share
+  below which a turbine is out (0.2), and burning when the engine bay is on fire. A fire is drawn at the engine with the most work to
+  do, since the bay is one place for all of them [A]. Smoke only in the air; on the ground the fire's own smoke shows.
+- **FX26**: a puff and a shimmer at each engine of a turbine aircraft as it lights in turn (the start sequence).
+- **FX27**: our fixed-wing aircraft only (no rotors), near the ground, below 60 m [A], when the air's dampness reaches 0.7 [A] (the
+  launch rules' measure of rain, rain rate and wet ground).
+- A smoking engine is ranked a warning, drawn first when the screen is busy, as a machine's fault sign is (session A's suggestion) [A]; the rest are motion, the default.
+
 ## Slice fx-s5: vehicles, round two
 
 | # | Row | What is seen | Reads | Lets · Stops · Changes · Who notices |
@@ -174,6 +191,24 @@ Built in Framework 0.807.0 [code], every row as written, with these choices and 
 | FX31 | **Sparks at the mechanic's work** | Sparks and an arc flash while a mechanic welds a vehicle's body or frame; none for bolting on a part [A] | The repair job's work | **Lets** the player see the work is happening. Looks only |
 
 Reversing lamps stay out: nothing in Vehicle Framework ever drives a vehicle backwards [code, as in the last round].
+
+**As built** (Framework 0.809.0; the same go as slice 4). The drawing is in `VehicleMotionFx.Vehicles.cs`, the rules in
+`VehicleSignalRule`. What differs from the table:
+
+- **FX28 is a load of its own**, `hazardLamps`, on every land loadout (the Light, Medium, Heavy, Tracked and Electric bases): 2 A,
+  shed order 0 (never shed), four amber lamps flashing at 0.67 s, half the time lit. Its condition, `When_BrokenDown`, holds when a
+  fault stops the vehicle moving, its tank is dry, or it will not start with crew aboard or drafted [A]; never on a trailer, and
+  never under a roof [A], so a vehicle parked in the garage for repair stays dark. A new mark on a load, `safetyLight`, lets the
+  charge reserve say so: when the battery runs low while the lamps flash, the player hears once that they keep flashing, and to
+  get it going or tow it home (the shared rule on stored charges). Another faction's vehicle shows them where its electrics run
+  that load.
+- **FX29**: the amber lamps on the side it turns to, when its path within the next 6 cells turns 45 degrees or more, and off again
+  below 15 [A]. Any turn, not only at a crossing [A]: the map has no crossings to know of. The same lamps as FX28, so no extra amps.
+- **FX30**: a warm glow at the cab (forward on a land vehicle, about the middle of a boat, near the nose of an aircraft) at night while
+  anyone is aboard and the electrics have power [A]. It draws no amps [A].
+- **FX31**: sparks and a flickering arc where a colonist repairs a vehicle (Vehicle Framework's repair job), while the part next to
+  be mended is its body (an outside part); none for a part inside it [A].
+- **Lamps stay on our own glows** (`PhobosGlow`), so a Directional Lights tie-in may take them later.
 
 ## Slice fx-s6: the setting, and the cap
 

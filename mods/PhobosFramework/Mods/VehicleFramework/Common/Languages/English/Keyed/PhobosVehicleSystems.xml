@@ -360,6 +360,7 @@
   <PhobosVehicleSystems_MsgKeptForStart>The {VEHICLE}'s {LOADS} are off, to keep enough in its battery to start the engine. Run the engine to charge it, or fit a house battery to carry them.</PhobosVehicleSystems_MsgKeptForStart>
   <PhobosVehicleSystems_MsgKeptForCharge>The {VEHICLE}'s {LOADS} are off, to keep its battery from running flat. Charge it to bring them back.</PhobosVehicleSystems_MsgKeptForCharge>
   <PhobosVehicleSystems_MsgReserveOverridden>The {VEHICLE}'s {LOAD} is back on by your order, though its battery is low: it may now run flat.</PhobosVehicleSystems_MsgReserveOverridden>
+  <PhobosVehicleSystems_MsgReserveKeptAsSafety>The {VEHICLE}'s {LOADS} keep flashing to warn others while it stands broken down, though its battery is low: get it going, or tow it home, before the battery goes flat.</PhobosVehicleSystems_MsgReserveKeptAsSafety>
   <PhobosVehicleSystems_MsgReserveKeptForLife>The {VEHICLE}'s {LOADS} stay on for the people aboard, though its battery is low: run the engine or get them out before it goes flat.</PhobosVehicleSystems_MsgReserveKeptForLife>
   <PhobosVehicleSystems_KeptForStartWhy>Dark: its vehicle keeps the rest of its battery to start the engine. Run the engine to charge it, or fit a house battery.</PhobosVehicleSystems_KeptForStartWhy>
   <PhobosVehicleSystems_MsgFridgeNoPower>The fridge in the {VEHICLE} has lost power, and the food it kept cold will warm.</PhobosVehicleSystems_MsgFridgeNoPower>

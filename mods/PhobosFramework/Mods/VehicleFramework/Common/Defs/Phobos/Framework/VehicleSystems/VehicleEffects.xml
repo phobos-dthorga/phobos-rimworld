@@ -91,6 +91,51 @@
     <chaffWidth>3</chaffWidth>
     <chaffDrift>0.4</chaffDrift>
     <chaff>(0.85, 0.88, 0.95, 0.9)</chaff>
+
+    <!-- More effects, slice fx-s4 (Framework 0.808.0; docs/development/more-effects.md, FX24 to FX27): aircraft, round two. Authored, looks
+         to tune by eye. FX24: the landing lights shine brighter while taking off and landing, with a soft pool on the ground ahead of the
+         point beneath, fading out by 150 m (on a map every aircraft of ours flies lower, so the pool fades only as it climbs). -->
+    <landingPoolBelowMetres>150</landingPoolBelowMetres>
+    <landingLampBoost>1.6</landingLampBoost>
+    <landingPoolSize>4.5</landingPoolSize>
+    <landingPoolAhead>3</landingPoolAhead>
+    <landingPool>(1, 0.97, 0.9, 0.35)</landingPool>
+    <!-- FX25: a failed engine trails thin grey smoke in the air, a burning one black smoke, thicker with the fire. -->
+    <engineSmokeFailedPerHour>300</engineSmokeFailedPerHour>
+    <engineSmokeBurningPerHour>900</engineSmokeBurningPerHour>
+    <engineSmokePerFireSize>600</engineSmokePerFireSize>
+    <engineSmokeScale>0.9</engineSmokeScale>
+    <engineSmokeFailed>(0.32, 0.32, 0.32, 0.5)</engineSmokeFailed>
+    <engineSmokeBurning>(0.06, 0.06, 0.06, 0.8)</engineSmokeBurning>
+    <!-- FX26: each turbine's light-up, a puff of grey and a short shimmer at its jet pipe (unburnt fuel before the flame holds: general). -->
+    <turbineStartPuffs>4</turbineStartPuffs>
+    <turbineStartShimmers>3</turbineStartShimmers>
+    <turbineStartSmoke>(0.55, 0.55, 0.55, 0.5)</turbineStartSmoke>
+    <!-- FX27: wingtip vortices in humid air (0.7 and up, the launches' humidity: rain, a wet climate, wet ground) below 60 m while
+         taking off or landing on a wing. The air in a vortex's core cools as its pressure falls and its water shows (general). -->
+    <vortexFromHumidity>0.7</vortexFromHumidity>
+    <vortexBelowMetres>60</vortexBelowMetres>
+    <vortexPerHour>600</vortexPerHour>
+    <vortexScale>0.6</vortexScale>
+    <vortex>(1, 1, 1, 0.3)</vortex>
+
+    <!-- More effects, slice fx-s5 (Framework 0.809.0; FX28 to FX31): vehicles, round two. Authored, looks to tune by eye. The hazard lamps'
+         places and flash are on the land loadouts' hazardLamps load. FX29: an indicator on a turn of 45 degrees or more along the next six
+         cells of the path, out once less than 15 is left. -->
+    <indicatorOnDegrees>45</indicatorOnDegrees>
+    <indicatorOffDegrees>15</indicatorOffDegrees>
+    <indicatorAheadNodes>6</indicatorAheadNodes>
+    <!-- FX30: a lit cab at night with someone aboard. -->
+    <cabGlow>(1, 0.78, 0.5, 0.3)</cabGlow>
+    <cabGlowSize>0.8</cabGlowSize>
+    <cabForwardLand>0.4</cabForwardLand>
+    <cabForwardBoat>0.1</cabForwardBoat>
+    <cabForwardAircraft>0.75</cabForwardAircraft>
+    <!-- FX31: welding sparks and a blue-white arc flash while a mechanic mends the body or frame (an outside part); none for the parts
+         inside, which are bolted on. -->
+    <weldSparksPerHour>1500</weldSparksPerHour>
+    <weldArc>(0.75, 0.85, 1, 0.9)</weldArc>
+    <weldArcSize>0.9</weldArcSize>
   </Phobos.VehicleSystems.PhobosVehicleFxRulesDef>
 
   <!-- A rut, laid flat under vehicles and stretched along the way they went: the game's own dust puff, tinted (no new picture). -->

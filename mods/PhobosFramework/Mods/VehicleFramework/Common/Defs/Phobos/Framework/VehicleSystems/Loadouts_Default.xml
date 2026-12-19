@@ -718,6 +718,33 @@
     <factoryFittingsMilitary>
       <li MayRequire="PhobosDthorga.RadioFramework">PhobosFitting_DualBandRadio</li>
     </factoryFittingsMilitary>
+    <!-- Framework 0.809.0 (docs/development/more-effects.md, FX28 and FX29; slice fx-s5): the hazard lamps, the four amber corner lamps,
+         which every land loadout below takes with its own loads. They flash together, about one and a half times a second (a real flasher's
+         60 to 120 a minute: general), while the vehicle stands broken down (When_BrokenDown), and the pair on one side flashes alone as an
+         indicator on a turn (the lamps' indicator mark; drawn by the vehicle's looks, drawing nothing extra: an indicator's few watts are a
+         simplification left out). 2 A on 12 V as the recovery beacons draw [A]; a safety light, shed order 0, never switched off while it
+         stands broken down, with the battery warning instead (the shared rule on stored charge). Places and sizes authored. -->
+    <loads>
+      <li>
+        <name>hazardLamps</name>
+        <label>hazard lamps</label>
+        <description>The four amber corner lamps flash together while the vehicle stands broken down out in the open, to warn everyone near, and they never go off to save the battery. One side flashes alone as an indicator when it turns.</description>
+        <amps>2</amps>
+        <shedOrder>0</shedOrder>
+        <safetyLight>true</safetyLight>
+        <standbyLabel>waiting for a breakdown</standbyLabel>
+        <when Class="Phobos.VehicleSystems.When_BrokenDown" />
+        <lamps>
+          <li><forward>0.95</forward><right>0.85</right><colour>(1, 0.6, 0.05, 1)</colour><size>0.45</size><pattern>Flash</pattern><periodSeconds>0.67</periodSeconds><litShare>0.5</litShare><indicator>true</indicator></li>
+          <li><forward>0.95</forward><right>-0.85</right><colour>(1, 0.6, 0.05, 1)</colour><size>0.45</size><pattern>Flash</pattern><periodSeconds>0.67</periodSeconds><litShare>0.5</litShare><indicator>true</indicator></li>
+          <li><forward>-0.97</forward><right>0.85</right><colour>(1, 0.6, 0.05, 1)</colour><size>0.45</size><pattern>Flash</pattern><periodSeconds>0.67</periodSeconds><litShare>0.5</litShare><indicator>true</indicator></li>
+          <li><forward>-0.97</forward><right>-0.85</right><colour>(1, 0.6, 0.05, 1)</colour><size>0.45</size><pattern>Flash</pattern><periodSeconds>0.67</periodSeconds><litShare>0.5</litShare><indicator>true</indicator></li>
+        </lamps>
+        <ampsInputs>
+          <li Class="Phobos.VehicleSystems.Input_TwelveVoltShare" />
+        </ampsInputs>
+      </li>
+    </loads>
   </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
 
   <Phobos.VehicleSystems.PhobosVehicleLoadoutDef Name="PhobosVehicleLoadoutLandLight" ParentName="PhobosVehicleLoadoutLandBase">
