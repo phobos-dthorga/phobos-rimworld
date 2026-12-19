@@ -308,6 +308,11 @@ with Part F's finding. Each figure from a real relationship is labelled with its
 | Five budgets | Sums from the ledger made from her plan, at one look an hour (SB7) | The same | Read from what her crew built |
 | Cost with several about | One hull each on a map, at the cost the recording finds; sums only off maps | The same | A second boat of ours |
 
+**A sister boat's look** [O, card `sh-hull-variant`, 19 Dec 2026]: another hull of her class, such as another faction's, wears the second
+try of her outside picture (`hull-outside-2`, on `art-masters`), so the two read as sisters, not the same boat. Agent's reading, for the owner
+to revise: the sister is a vehicle Def of its own beside hers, exported from that master as hers was (`scripts/art/ship_submarine_hull.py`),
+when her own vehicle is built.
+
 ## Cost to run
 
 **Nothing here is measured.**
@@ -335,11 +340,12 @@ with Part F's finding. Each figure from a real relationship is labelled with its
 
 - **Her outside, try 1**: the measuring hull's picture, turned bow up (`scripts/art/ship_submarine_hull.py`), in its own colours with no
   paint [A]: its near-black casing is never paint, and Vehicle Framework offers a second look only as a skin on a body with paint masks.
-  **Try 2** is kept on `art-masters`; the owner asked whether both could be variants, so card `sh-hull-variant` asks how [A, lean: a skin
-  on her own vehicle].
+  **Try 2 is a sister boat's look** (the owner, by card `sh-hull-variant`, 19 Dec 2026: against the lean of a skin): another hull of her
+  class, such as another faction's ([below](#other-factions-boats-by-the-vehicle-rule)). It is kept on `art-masters` until that hull is built.
 - **Her structure, both tries** (`scripts/art/hull_structure.py`, which cuts each sheet and builds the pieces): try 1 is her main deck's
   wall and bulkhead (linked atlases, the curved pieces bent onto the straight beam), watertight door, hatch and deck plating; try 2 is her
-  plant room's own wall, hatch and deck plating, as three new pieces only her plant room's plan lays [A; card `sh-structure-variant`]. The
+  plant room's own wall, hatch and deck plating, as three new pieces only her plant room's plan lays (the owner kept it as built, by card
+  `sh-structure-variant`, 19 Dec 2026). The
   deck plating is tiled at about 64 pixels a cell [I: terrain has no UVs in code, so the scale is read from the shader's world tiling].
   **Pieces already laid keep their old pieces**; a plan laid again lays the new ones.
 - **Her two other floors** (`hull-floors`) were drawn but never offered on the Picks page: they wait for the owner.
@@ -368,6 +374,8 @@ depend on her length.
 | `sh-trim` | Weight alone; weight and trim; weight, trim and list | Weight and trim | **Weight, trim and list**: against the lean |
 | `sh-free-floor` | Her deck plating stays, rugs and furniture on it; any floor over her plating; only floors of ours made for her | Plating stays | **Only floors of ours made for her**: against the lean |
 | `sh-side-room-place` (18 Dec 2026) | At the hatch that leads to it; each side room gives its own place along her in the Def | At the hatch | **At the hatch that leads to it** |
+| `sh-hull-variant` (19 Dec 2026) | A skin on her own vehicle, once it has paint masks; a sister boat's look; kept aside as a reference | A skin | **A sister boat's look**: against the lean |
+| `sh-structure-variant` (19 Dec 2026) | Her plant room's look, as built; some compartments of her main deck too; one look everywhere | Plant room, as built | **Plant room, as built** |
 
 ## Who chose what
 
@@ -376,7 +384,8 @@ depend on her length.
   Framework, Vehicle Framework, D'thorga Vehicles and D'thorga Signals and Society; a list of rooms; open at any time; her opening for
   building toward feature-complete. **By card on 16 Dec 2026:** her outside as one whole hull with overlays; her size decided only if
   the recording calls for it; posts joined into one berth in D'thorga Vehicles; over a budget she still sails and does less; weight,
-  trim and list; only floors of ours on her deck.
+  trim and list; only floors of ours on her deck. **By card on 19 Dec 2026:** her outside's second try as a sister boat's look; her
+  structure's second try as her plant room's.
 - **The agent's, for the owner to revise:** every figure (9 by 45, 10 by 46, 21 by 62, eight tubes, 8 and 5 wide, four cross passages);
   the measuring hull (its stretched borrowed picture until 19 Dec 2026); the plan as a Framework Def; the list of fixed pieces; her floor as structure;
   the budget rows' figures and wording; the placement readout; her balance shown as one picture; the rubber mat and wood deck as her
