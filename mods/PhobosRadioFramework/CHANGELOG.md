@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.526.1] - 2026-12-20 - Draft
+
+Two of the four low faults the mid-work review of 20 Dec 2026 saw and left, fixed (docs/development/mid-work-review-2026-12-20.md, "Faults
+seen and not fixed"); the other two are in D'thorga Framework 0.804.5. No setting is new or has a new default.
+
+### Fixed
+
+- **A radio errand given while the colonist was busy survives a save**: when a colonist was told to send word from a radio station while
+  busy with something else, and the game was saved before they set off, they went to the station after loading and sent nothing. Now the
+  errand is kept and sent. For a save made before this fix, the colonist says they no longer know what to send, and the order can be
+  given again. Pressing the button again while such an errand waits no longer sends a second one.
+- **A runner's request can no longer be accepted once its town is gone**: if the town was destroyed or its people turned hostile after
+  the runner came, the letter still offered to send help, and the request then vanished without a word. Now both ways of helping are
+  greyed out and say why.
+
+### Save compatibility
+
+- Safe mid-game. Errands waiting in a colonist's orders are now saved with the game.
+
 ## [0.526.0] - 2026-12-20 - Draft
 
 Needs D'thorga Framework 0.804.0 or later, for D'thorga Submarines 0.11.0 (toward slice sub-s11; docs/development/strategic-submarine-other-boats.md,

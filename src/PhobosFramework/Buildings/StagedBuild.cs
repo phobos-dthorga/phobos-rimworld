@@ -81,6 +81,8 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
 
     int toldAt = -TellEveryTicks; // not saved: only spaces out the messages of hits
     int tilesPrinted = -1; // not saved: a cache of what the map's mesh shows
+    bool failedToGiveWay; // not saved: only keeps a try that fails again each hour out of the log's errors
+    bool justFinished; // not saved: whether this try comes as the last stage finished, for the seen-in-play note of a later one
 
     public PhobosStagedBuildExtension Stages => def.GetModExtension<PhobosStagedBuildExtension>() ?? Fallback;
     static readonly PhobosStagedBuildExtension Fallback = new();
@@ -107,13 +109,20 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
         base.SpawnSetup(map, respawningAfterLoad);
         MapRegistry<IBuildingWork>.Add(map, this);
         SetHitPoints();
+        // Framework 0.804.5: a frame that stands finished and has not become what it becomes (a failed try, or a save whose Def has since lost
+        // stages) is tried again from the next tick on, never from here.
+        if (WaitsToGiveWay) StagedBuildsGivingWay.Add(this);
     }
 
     public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
     {
         MapRegistry<IBuildingWork>.Remove(Map, this);
+        StagedBuildsGivingWay.Remove(this);
         base.DeSpawn(mode);
     }
+
+    /// <summary>Whether every stage stands and the frame still waits to give way to what it becomes.</summary>
+    public bool WaitsToGiveWay => AllBuilt && Stages.becomes != null;
 
     public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
     {
@@ -209,14 +218,32 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
             Seen.Note("framework.staged-build.stage", this, stage.label, done.ToString(),
                 new[] { new KeyValuePair<string, double>("stage", done), new KeyValuePair<string, double>("stages", StageCount) });
         FrameworkMod.Logger.Debug($"{LabelShort}: stage {done} of {StageCount} ({stage.label}) stands.");
-        if (AllBuilt && Stages.becomes is { } becomes) GiveWay(becomes);
+        justFinished = true;
+        if (WaitsToGiveWay) TryGiveWay();
+    }
+
+    /// <summary>Gives way now, if every stage stands and it becomes something; on failure it is tried again each hour. True once it has.</summary>
+    internal bool TryGiveWay()
+    {
+        if (!Spawned || !WaitsToGiveWay || Stages.becomes is not { } becomes) return false;
+        bool again = failedToGiveWay || !justFinished;
+        justFinished = false;
+        if (GiveWay(becomes))
+        {
+            if (again && Seen.Wants("framework.staged-build.became-later", null, becomes.defName))
+                Seen.Note("framework.staged-build.became-later", null, becomes.label, becomes.defName);
+            return true;
+        }
+        if (Spawned) StagedBuildsGivingWay.Add(this);
+        return false;
     }
 
     /// <summary>
     /// Every stage stands: the frame gives way to what it becomes (YD6), as the game's own frames give way to their building when the last work
-    /// is done. The new thing is made before the frame goes, so a failure leaves the frame standing, finished, and says so in the log.
+    /// is done. The new thing is made before the frame goes, and the frame only steps off the map while it is placed (Framework 0.804.5), so a
+    /// failure at either step leaves the frame standing, finished, says so in the log, and is tried again each hour.
     /// </summary>
-    void GiveWay(ThingDef becomes)
+    bool GiveWay(ThingDef becomes)
     {
         Map map = Map;
         IntVec3 at = Position;
@@ -230,16 +257,41 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
         }
         catch (System.Exception error)
         {
-            FrameworkMod.Logger.Error($"{LabelShort} could not become {becomes.defName}", error);
-            return;
+            Failed(becomes, error);
+            return false;
         }
         string was = LabelShort;
+        // Off the map first, so its cells are free, but kept until what it becomes stands: a failure puts the frame back as it was.
+        DeSpawn(DestroyMode.Vanish);
+        Thing spawned;
+        try
+        {
+            spawned = GenSpawn.Spawn(made, at, map, facing);
+        }
+        catch (System.Exception error)
+        {
+            Failed(becomes, error);
+            if (!made.Spawned)
+            {
+                GenSpawn.Spawn(this, at, map, facing);
+                return false;
+            }
+            spawned = made;
+        }
         Destroy(DestroyMode.Vanish);
-        Thing spawned = GenSpawn.Spawn(made, at, map, facing);
         if (selected) Find.Selector.Select(spawned, playSound: false);
         Messages.Message("PhobosStagedBuild_Became".Translate(was.Named("BUILD"), spawned.LabelShort.Named("BECOMES")), spawned, MessageTypeDefOf.PositiveEvent);
         if (Seen.Wants("framework.staged-build.became", spawned, becomes.defName))
             Seen.Note("framework.staged-build.became", spawned, was + " became " + spawned.LabelShort, becomes.defName);
+        return true;
+    }
+
+    /// <summary>The first failure is an error in the log; the same failure each hour after it, a debug line.</summary>
+    void Failed(ThingDef becomes, System.Exception error)
+    {
+        if (failedToGiveWay) FrameworkMod.Logger.Debug($"{LabelShort} still could not become {becomes.defName}: {error.Message}");
+        else FrameworkMod.Logger.Error($"{LabelShort} could not become {becomes.defName}; it is tried again each hour", error);
+        failedToGiveWay = true;
     }
 
     // ---- Hits (YD10) ----
@@ -328,7 +380,9 @@ public class Building_PhobosStagedBuild : Building, IBuildingWork, IBuildingWork
         }
         if (Stage is not { } stage)
         {
-            Line("PhobosStagedBuild_InspectAllBuilt".Translate(StageCount.Named("ALL")).Resolve());
+            Line(Stages.becomes is { } becomes
+                ? "PhobosStagedBuild_InspectBecomes".Translate(StageCount.Named("ALL"), becomes.label.Named("BECOMES")).Resolve()
+                : "PhobosStagedBuild_InspectAllBuilt".Translate(StageCount.Named("ALL")).Resolve());
             return text.ToString();
         }
         NamedArgument label = stage.label.Named("STAGE"), number = (done + 1).Named("NUMBER"), all = StageCount.Named("ALL");
@@ -413,5 +467,46 @@ public static class StagedBuildMakers
         Thing thing = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
         if (owner != null && thing.def.CanHaveFaction) thing.SetFaction(owner);
         return thing;
+    }
+}
+
+/// <summary>
+/// The finished frames still waiting to give way to what they become (Framework 0.804.5; the mid-work review of 20 Dec 2026): tried at the first
+/// tick after a load or a new game, then once a game hour. A frame's own Def need not tick, so the game component does it for them.
+/// <para>Cost: one check of an empty set a tick; a try per waiting frame an hour, and none wait unless a try has failed.</para>
+/// </summary>
+public static class StagedBuildsGivingWay
+{
+    static readonly HashSet<Building_PhobosStagedBuild> waiting = new();
+
+    internal static void Add(Building_PhobosStagedBuild frame) => waiting.Add(frame);
+
+    internal static void Remove(Building_PhobosStagedBuild frame) => waiting.Remove(frame);
+
+    /// <summary>Tries each waiting frame once; a frame that gave way, or left the map, is no longer waiting.</summary>
+    internal static void TryAll()
+    {
+        if (waiting.Count == 0) return;
+        foreach (Building_PhobosStagedBuild frame in waiting.ToList())
+        {
+            waiting.Remove(frame);
+            // A frame of a game since left, or of a map since gone, is only forgotten.
+            if (frame.Spawned && Find.Maps.Contains(frame.Map)) frame.TryGiveWay();
+        }
+    }
+}
+
+/// <summary>Ticks <see cref="StagedBuildsGivingWay"/>: saves nothing.</summary>
+public sealed class GameComponent_PhobosStagedBuilds : GameComponent
+{
+    bool tried;
+
+    public GameComponent_PhobosStagedBuilds(Game game) { }
+
+    public override void GameComponentTick()
+    {
+        if (tried && Find.TickManager.TicksGame % GenDate.TicksPerHour != 0) return;
+        tried = true;
+        StagedBuildsGivingWay.TryAll();
     }
 }

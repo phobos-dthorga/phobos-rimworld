@@ -107,10 +107,24 @@ public static class RadioDeskCall
                 if (pawn.jobs is not { } jobs) continue;
                 if (jobs.curDriver is Work.JobDriver_PhobosDeskErrand { Waiting: T now } && match(now)) return true;
                 foreach (QueuedJob queued in jobs.jobQueue)
-                    if (queued.job?.def == RadioDeskCallDefOf.PhobosRadio_DeskErrand && Peek(queued.job) is T later && match(later)) return true;
+                    if (Queued(queued.job) is T later && match(later)) return true;
             }
         return false;
     }
+
+    /// <summary>
+    /// The errand of a desk job still waiting in a colonist's queue, or null for any other job (the mid-work review of 20 Dec 2026). An ordered
+    /// job queued behind one that cannot be interrupted has its driver made at once, and the driver takes the errand from <see cref="Handed"/>,
+    /// so the errand is read from the driver the job keeps, or from the table where none was made yet.
+    /// </summary>
+    internal static DeskErrand? Queued(Job? job)
+    {
+        if (job == null || job.def != RadioDeskCallDefOf.PhobosRadio_DeskErrand) return null;
+        return job.GetCachedDriverDirect is Work.JobDriver_PhobosDeskErrand driver ? driver.Waiting : Peek(job);
+    }
+
+    /// <summary>Hands an errand to a job read from a save (<see cref="Work.GameComponent_PhobosQueuedErrands"/>), for its driver to take as it starts.</summary>
+    internal static void HandBack(Job job, DeskErrand errand) => Handed.AddOrUpdate(job, errand);
 
     internal static DeskErrand? Take(Job job)
     {

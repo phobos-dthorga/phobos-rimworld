@@ -18,6 +18,7 @@
   <PhobosRadioWoM_RunnerBuilder>builder</PhobosRadioWoM_RunnerBuilder>
   <PhobosRadioWoM_RunnerYes>Tell them we will come</PhobosRadioWoM_RunnerYes>
   <PhobosRadioWoM_RunnerNo>We cannot spare anyone</PhobosRadioWoM_RunnerNo>
+  <PhobosRadioWoM_RunnerGone>{SETTLEMENT} no longer asks: the town is gone, or {FACTION} is no longer friendly.</PhobosRadioWoM_RunnerGone>
   <!-- The middle way: an hour on the radio (Radio 0.159.0). Agent-authored, for the owner's review. -->
   <PhobosRadioWoM_ByRadio>Talk them through it by radio (about an hour, {GOODWILL} goodwill)</PhobosRadioWoM_ByRadio>
   <PhobosRadioWoM_ByRadioWho>Have {COLONIST} talk them through it by radio (about an hour, {GOODWILL} goodwill)</PhobosRadioWoM_ByRadioWho>

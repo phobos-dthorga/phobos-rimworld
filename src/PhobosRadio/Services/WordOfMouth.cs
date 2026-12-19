@@ -225,9 +225,22 @@ public static class RadioRunners
         return best;
     }
 
+    /// <summary>
+    /// Why a town's request can no longer be taken up, or null while it can: the town destroyed, or its faction no longer friendly (the mid-work
+    /// review of 20 Dec 2026). The same test the hourly look drops a waiting request by, so a yes is never offered for a request it would drop.
+    /// </summary>
+    public static string? Gone(Faction faction, Settlement settlement) => settlement.Destroyed || !WordOfMouth.Friendly(faction)
+        ? "PhobosRadioWoM_RunnerGone".Translate(settlement.LabelCap.Named("SETTLEMENT"), faction.Name.Named("FACTION")).Resolve()
+        : null;
+
     /// <summary>The player said yes: the request waits ten days for a colonist to arrive. From the letter.</summary>
     public static void Accept(Faction faction, Settlement settlement, SkillDef skill, int minLevel)
     {
+        if (Gone(faction, settlement) is { } gone)
+        {
+            Messages.Message(gone, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
         requests.Add(new RunnerRequest { faction = faction, settlement = settlement, skill = skill, minLevel = minLevel, accepted = Find.TickManager.TicksGame });
         RadioLog.Add(RadioLogKind.Neighbour, "PhobosRadioWoM_RunnerAccepted".Translate(faction.Name.Named("FACTION"), settlement.LabelCap.Named("SETTLEMENT"),
             skill.label.Named("SKILL")).Resolve());
@@ -258,6 +271,11 @@ public static class RadioRunners
     /// <summary>The player chose the radio, from the letter: the request waits as after a yes, and someone goes to the radio now.</summary>
     public static void AcceptByRadio(Faction faction, Settlement settlement, SkillDef skill, int minLevel)
     {
+        if (Gone(faction, settlement) is { } gone)
+        {
+            Messages.Message(gone, MessageTypeDefOf.RejectInput, historical: false);
+            return;
+        }
         var request = new RunnerRequest { faction = faction, settlement = settlement, skill = skill, minLevel = minLevel, accepted = Find.TickManager.TicksGame };
         requests.Add(request);
         if (Talk(request, null) is { } refused) Messages.Message(refused, MessageTypeDefOf.RejectInput, historical: false);
@@ -411,12 +429,14 @@ public class ChoiceLetter_PhobosRunner : ChoiceLetter_PhobosOffer
     {
         get
         {
-            yield return Answer("PhobosRadioWoM_RunnerYes".Translate(), () => RadioRunners.Accept(faction!, settlement!, skill!, minLevel));
+            // Radio 0.526.1: a town destroyed or turned hostile since the letter came greys both yeses, with the reason.
+            string? gone = RadioRunners.Gone(faction!, settlement!);
+            yield return Answer("PhobosRadioWoM_RunnerYes".Translate(), () => RadioRunners.Accept(faction!, settlement!, skill!, minLevel), gone);
             // Radio 0.159.0: the middle way, for a town that can be talked to; the runner of one with no radio offers only the journey.
-            if (SettlementRadios.Talks(settlement!))
+            if (!settlement!.Destroyed && SettlementRadios.Talks(settlement!))
             {
                 (Pawn? helper, string? refused) = RadioRunners.ByRadio(faction!, skill!, minLevel);
-                yield return Answer(UI.RadioCallDialog.TalkThroughLabel(helper), () => RadioRunners.AcceptByRadio(faction!, settlement!, skill!, minLevel), refused);
+                yield return Answer(UI.RadioCallDialog.TalkThroughLabel(helper), () => RadioRunners.AcceptByRadio(faction!, settlement!, skill!, minLevel), gone ?? refused);
             }
             yield return Answer("PhobosRadioWoM_RunnerNo".Translate());
         }

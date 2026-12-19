@@ -220,7 +220,10 @@ public sealed class PhobosRoomLedger : IExposable, IThingHolder
         Scribe_Values.Look(ref planKey, "PhobosRoom_Plan", "");
         Scribe_Values.Look(ref heldCount, "PhobosRoom_HeldCount");
         Scribe_Deep.Look(ref held, "PhobosRoom_Held", this);
-        Scribe_Deep.Look(ref stowage, "PhobosRoom_Stowed");
+        Scribe_Deep.Look(ref stowage, "PhobosRoom_Stowed", this);
+        // Framework 0.804.5 (the mid-work review of 20 Dec 2026): a ledger saved before 0.733.0 has no stowage, and the game reads a missing
+        // node as none; it is made here, with its holder, so nothing that asks between loading and the after-load step finds it empty.
+        if (Scribe.mode == LoadSaveMode.LoadingVars) stowage ??= new PhobosStowage(this);
         Scribe_Collections.Look(ref places, "PhobosRoom_Places", LookMode.Deep);
         Scribe_Collections.Look(ref zones, "PhobosRoom_Zones", LookMode.Deep);
         Scribe_Collections.Look(ref marks, "PhobosRoom_Marks", LookMode.Deep);

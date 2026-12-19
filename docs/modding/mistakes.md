@@ -53,6 +53,10 @@ still waiting to be fixed when written up here.
 | A job done with less than it costs | A check that set the refusal's words and did not return | Return `null` when there is not enough |
 | "Exception printing ... at MapDrawer.MapMeshDirty" once, as a save loads | Work started from drawing asked for a redraw while the map was still being drawn | Note the redraw, and ask for it at the next frame |
 | A building put over your pipes leaves them under it; two of your pipe pieces end up on one cell | The game's wipe rule knows only its own conduits and its replace tags | Tell the game what your building takes up, and give same-kind pieces a replace tag |
+| An order given while a colonist was busy is forgotten after a load: they go, and do nothing | What the job is for was held in its driver, and the game saves a queued job without one | Save it yourself, by the job's `loadID`, and hand it back after the load |
+| A letter's "Yes" still works after what it asks about is gone, and then nothing happens | The answer never looks again at what it asks about | Grey the answer with the reason, and refuse in the service as well |
+| Something saved inside your object is `null` for a moment during a load, in a save from before you added it | The game reads a missing node as `null`, and your fallback runs only after the load | Make the fallback while loading, right after the `Scribe_Deep` line |
+| A building that should turn into another thing is simply gone | It was destroyed before the new thing was placed, and placing it failed | Take it off the map first, keep it, and put it back if placing fails; try again later |
 
 ## Red errors when another mod is missing
 
@@ -691,6 +695,70 @@ whatever the stack held. `JobFailReason.Is` only says why; it stops nothing.
 may take from several stacks, queue them, as the game's own hauling to a blueprint does.
 
 **Ours:** renewing a digging tool, found on 20 Dec 2026 by reading it beside its near-copy, and fixed in Framework 0.802.1.
+
+## State held only by a queued job's driver
+
+**What you see.** A player gives an order while the colonist is busy (the order waits behind what they are doing), saves, and loads. The
+colonist then goes where they were sent and does nothing there, or nothing that was asked.
+
+**Why.** An ordered job that cannot start yet goes into the colonist's queue (`Pawn_JobTracker.TryTakeOrderedJob`), and the game makes its
+driver at once, to reserve what it needs (`Job.TryMakePreToilReservations` calls `GetCachedDriver`). If your driver takes extra state when it
+is made (ours took the errand from a table keyed by the job), that state lives only in that cached driver. A save writes a queued job
+(`Job.ExposeData`) but not its driver: only the job being done has its driver saved. After the load the queued job makes a new driver, with
+nothing in it.
+
+**The fix.** Keep what the job is for somewhere the game saves. Ours is a small game component that, as the game saves, walks every map's
+pawns' queues, writes each such job's state by the job's `loadID` (which the job saves), and in `LoadedGame` hands each back to the queued job
+with that ID before any job can start. A job saved before the fix still has nothing, so the driver says so and ends at once rather than
+working for nothing. **Look for it by ordering a job with a colonist mid-way through another, saving, loading and letting them get to it.**
+
+**Ours:** a radio desk errand in D'thorga Signals and Society, found by the mid-work review of 20 Dec 2026 and fixed in Signals and
+Society 0.526.1 (`GameComponent_PhobosQueuedErrands`).
+
+## A letter's answer that never looks again
+
+**What you see.** A letter asks something, and its "Yes" still works after the town it asks about was destroyed or turned hostile. The
+player says yes, and nothing more is ever heard.
+
+**Why.** The letter's answers were made from what was true when it came. Later code dropped the request it made, rightly but silently,
+because the town no longer stood.
+
+**The fix.** Make the answers test the same thing as the code that would drop the request, and grey them out with the reason
+(`DiaOption.Disable`). Refuse in the service too, in case anything else calls it.
+
+**Ours:** a runner's request for help in D'thorga Signals and Society, found by the mid-work review of 20 Dec 2026 and fixed in Signals and
+Society 0.526.1 (`RadioRunners.Gone`).
+
+## A saved object that is empty until the end of the load
+
+**What you see.** Nothing at once. Code that asks about the object while the save loads (another `ExposeData`, a cross-reference step) finds
+`null`, or a holder with no parent, but only for saves made before the object was added.
+
+**Why.** `Scribe_Deep.Look` reads a missing node as `null` (`ScribeExtractor.SaveableFromNode` with no node). A line such as
+`if (Scribe.mode == LoadSaveMode.PostLoadInit) thing ??= new Thing();` puts it right, but only in the last step of the load. Without the
+holder in the constructor arguments, the object's parent is also unset until then.
+
+**The fix.** Pass the holder (`Scribe_Deep.Look(ref stowage, "label", this)`) and make the fallback in `LoadSaveMode.LoadingVars`, right
+after the line, so the object is never missing.
+
+**Ours:** D'thorga Framework's room ledger and walk-in stowage, found by the mid-work review of 20 Dec 2026 and fixed in Framework 0.804.5.
+No code of ours asked in that moment yet.
+
+## A building destroyed before what replaces it is placed
+
+**What you see.** A building that should turn into another thing (here, a finished frame into a vehicle) is gone, and nothing stands in its
+place; or it stays, finished, and never turns.
+
+**Why.** It destroyed itself to free its cells, then placed the new thing. If placing threw, both were lost. And the change was tried only once,
+as the last work finished: a failed try, or a save whose Def later lost a step (so the building loads as already finished), was never tried
+again.
+
+**The fix.** Take the building off the map (`DeSpawn`) instead of destroying it, place the new thing, and only then destroy the old one; if
+placing fails, spawn the old building back. Keep a list of such buildings and try them again after a load and now and then. A building that
+does not tick needs something else to do this: ours is a game component.
+
+**Ours:** D'thorga Framework's staged build, the strategic submarine's frame, found by the mid-work review of 20 Dec 2026 and fixed in
+Framework 0.804.5 (`StagedBuildsGivingWay`).
 
 ## Catching these before players do
 

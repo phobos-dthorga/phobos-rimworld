@@ -1,6 +1,6 @@
 # Mid-work review (20 Dec 2026)
 
-**Status (20 Dec 2026):** done as a narrow review. Ten faults fixed (Framework 0.802.1, Signals and Society 0.524.1), two false alarms
+**Status (20 Dec 2026):** done as a narrow review; the four faults it left were fixed the same day (Signals and Society 0.526.1, Framework 0.804.5). Ten faults fixed (Framework 0.802.1, Signals and Society 0.524.1), two false alarms
 of our own checks put right, and five cards on the Decisions page (`rv-` ids) for what is the owner's to choose. What it did not read is
 listed at the end.
 
@@ -125,13 +125,26 @@ and the code guards pass. Five excuses left `config/saved-fields.json` with thei
 
 ## Faults seen and not fixed [C]
 
+**All four are done** (20 Dec 2026, a session asked to fix them; Signals and Society 0.526.1, Framework 0.804.5; test rows 2796 to
+2798): each was confirmed in the code first, and each is on the modders' mistakes page. What each fix does is under its fault, here and
+in the section below.
+
 Each needs more reading than a narrow review gives, or is a choice.
 
 - **A desk errand still queued when the game is saved is lost without a word** (`Services/RadioDeskCall.cs`, `Work/DeskErrand.cs`): the
   errand is saved only once its job starts. After a load the colonist sits at the desk and nothing is sent. The smallest fix ends the
   job with a "send it again" message.
+  **Done** (Signals and Society 0.526.1) [C]: confirmed in the game's code. An ordered job queued behind one that cannot be interrupted
+  has its driver made at once (`Job.TryMakePreToilReservations` caches it), the driver takes the errand, and a save writes a queued job
+  without its driver. More than the smallest fix: `GameComponent_PhobosQueuedErrands` saves each queued desk job's errand by the job's
+  `loadID` and hands it back in `LoadedGame`, so the errand is sent; a desk job from an older save with no errand ends at once with "no
+  longer knows what to send ... Give the order again". Found beside it: `RadioDeskCall.OnTheWay` looked for a queued errand only in the
+  table the driver had already emptied, so a second press could send a second word; it now reads the queued job's driver too.
 - **A runner's letter still offers "Yes" after its town turned hostile or was destroyed** (`Services/WordOfMouth.cs`, beside
   `RadioRegion.cs`, which greys it). Not traced whether the request is dropped later.
+  **Done** (Signals and Society 0.526.1) [C]: traced; the next hour's `LookAtCaravans` dropped it with no word. `RadioRunners.Gone`, the
+  same test as that drop, greys both "Yes" answers (going, and talking them through by radio) with its reason, and `Accept` and
+  `AcceptByRadio` refuse with a message too. After a load a destroyed town's reference reads as none and the letter only closes, as before.
 
 ## Worth gathering into one place [A]
 
@@ -164,8 +177,16 @@ to the world (a passage landing, or the player buying the animal).
 
 - **A room ledger's stowage is empty between loading and the after-load step** (`Rooms/PhobosRoomLedger.cs`), for a ledger saved on 15
   or 16 Dec. No caller of ours asks in that moment.
+  **Done** (Framework 0.804.5) [C]: confirmed; `Scribe_Deep` reads a missing node as null, and the holder came only at the after-load
+  step. The ledger passes itself to the stowage as it loads and makes a missing one at once, in `LoadingVars`. The walk-in's stowage had
+  the same window and got the same line.
 - **A finished staged frame never tries again to become its vehicle** (`Buildings/StagedBuild.cs`), after a failed try or a Def that
   lost stages; and it destroys the frame before it spawns what it becomes.
+  **Done** (Framework 0.804.5) [C]: confirmed on both counts. The frame now steps off the map (`DeSpawn`) while what it becomes is placed,
+  and is spawned back if placing throws; only then is it destroyed. A frame standing finished with a `becomes` joins
+  `StagedBuildsGivingWay` as it spawns (never acting there), and `GameComponent_PhobosStagedBuilds` tries the waiting ones at the first
+  tick of a game and each game hour after, since the frame's own Def never ticks; the first failure is a log error, later ones debug
+  lines. Its pane says it waits to become her.
 
 ## What it did not read
 

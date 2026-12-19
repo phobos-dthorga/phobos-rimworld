@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.804.5] - 2026-12-20 - Draft
+
+Two of the four low faults the mid-work review of 20 Dec 2026 saw and left, fixed (docs/development/mid-work-review-2026-12-20.md, "Framework's
+saving: two low ones left"); the other two are in D'thorga Signals and Society 0.526.1. No setting is new or has a new default.
+
+### Fixed
+
+- **A finished frame that did not become its vehicle tries again**: a frame built in stages, such as the strategic submarine's in her dry
+  dock, that stood with every stage built and stayed a frame is tried again when the game loads and then every hour, and its pane says it
+  waits to become her. It is now taken off the map before the new thing is placed and put back if placing fails, so the frame can no
+  longer simply vanish.
+- **A closed room's stowed goods are ready as a save loads**: for a room closed in a save from before stowing goods came in, they were
+  missing for a moment while the game loaded. Nothing used them in that moment yet, so nothing was lost.
+
+### Save compatibility
+
+- Safe mid-game; nothing saved changes. A frame already standing finished in a save becomes what it becomes once the save is loaded.
+
 ## [0.804.4] - 2026-12-20 - Draft
 
 The rest of the vehicle systems' largest file split by concern into classes of their own, finishing the owner's request of 20 Dec 2026

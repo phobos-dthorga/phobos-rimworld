@@ -840,6 +840,8 @@
     "2790": [{"key": "vehicles.faction-vessel-berthed"}],
     "2791": ["vehicles.faction-vessel-taken"],
     "2792": ["vehicles.hull-window"],
+    "2796": ["radio.desk-errand.kept"],
+    "2798": ["framework.staged-build.became-later"],
     "2793": {"parts": {"her first name names the class": [{"key": "submarines.class-named", "variant": "first"}], "a rename renames it": [{"key": "submarines.class-named", "variant": "renamed"}]}},
     "2750": [{"key": "vehicles.dig-finished", "variant": "PhobosVehicles_DockBasin"}],
     "2751": [{"key": "vehicles.dig-finished", "variant": "Grave"}],

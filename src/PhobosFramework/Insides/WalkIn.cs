@@ -143,7 +143,8 @@ public class CompPhobosWalkIn : ThingComp, IPhobosFarSide
         Scribe_Values.Look(ref BuildersLockOut, "PhobosWalkIn_BuildersLockOut");
         Scribe_Values.Look(ref LockedOut, "PhobosWalkIn_LockedOut");
         Scribe_Deep.Look(ref stowage, "PhobosWalkIn_Stowed");
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) stowage ??= new PhobosStowage();
+        // Framework 0.804.5: as the room ledger's, made while loading, so it is never empty between loading and the after-load step.
+        if (Scribe.mode is LoadSaveMode.LoadingVars or LoadSaveMode.PostLoadInit) stowage ??= new PhobosStowage();
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
