@@ -57,10 +57,7 @@
       "rows": [
         "FX16-FX23"
       ],
-      "go": "waits",
-      "after": [
-        "fx-s1"
-      ]
+      "go": "waits"
     },
     {
       "id": "fx-s4",
@@ -73,10 +70,7 @@
       "rows": [
         "FX24-FX27"
       ],
-      "go": "waits",
-      "after": [
-        "fx-s1"
-      ]
+      "go": "waits"
     },
     {
       "id": "fx-s5",
@@ -89,10 +83,7 @@
       "rows": [
         "FX28-FX31"
       ],
-      "go": "waits",
-      "after": [
-        "fx-s1"
-      ]
+      "go": "waits"
     },
     {
       "id": "fx-s6",

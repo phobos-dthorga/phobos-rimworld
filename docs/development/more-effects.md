@@ -43,6 +43,20 @@ owner's mod list with its **Directional Lights - Lamps** [code: the mod index, 2
 
 It may suit FX24's landing lights (slice 4) and FX28's hazard lamps (slice 5) as well, and the vehicles' headlamps of the last round.
 
+### Which slices run side by side
+
+The owner asked, 20 Dec 2026 [O]: "What slices can be run in unison?" The agent's plan [A]:
+
+| Session | Slices | Its files | Waits on |
+| --- | --- | --- | --- |
+| A | `fx-s6`, then `fx-s1` | `Effects/PhobosFx.cs` (the ranks), the setting, `Plants/`, Medical's gas alarm, Farming's chipper | Nothing |
+| B | `fx-s3` | A new file beside `VehicleMotionFx.cs` for wakes; the submarine's dive and rungs, read only where another session works | Nothing |
+| C | `fx-s4`, then `fx-s5` | `VehicleMotionFx.Lights.cs` and the flight's engine state | Nothing |
+| D | The look at Directional Lights Framework, then `fx-s2` | The record first; then building lamps on A's building sources | A pushed, for `fx-s2` |
+
+Slices 3 to 5 do not wait on slice 1: until A's ranks are in, their emissions take the lowest rank, motion. Each session takes a
+claim on its version: all four raise D'thorga Framework's number, one after another.
+
 ## Read this first
 
 - **Looks only, no new art.** Every effect here is the game's own flecks, tinted, or the glows we already draw (`PhobosGlow`), as in
