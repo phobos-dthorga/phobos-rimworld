@@ -2,32 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "rv-merge-friendly-town",
-      "question": "Should notices, referrals and work by post share one \"friendly town in reach\" query and one pacing helper?",
-      "context": "Notices.cs, Referrals.cs and WorkByPost.cs in Signals and Society each find a friendly town within reach of a home with a station, and each paces itself. They had already drifted: notices and referrals measured distance across world layers until 0.524.1, and work by post did not.",
-      "options": [
-        {
-          "id": "now",
-          "label": "Gather it now",
-          "detail": "One shared piece, every copy moved to it, a code guard so no new copy appears; no change in play"
-        },
-        {
-          "id": "touched",
-          "label": "A guard now, the copies as touched",
-          "detail": "The guard refuses a fourth copy; each of the three moves to the shared query when it next changes"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it",
-          "detail": "Keep the copies; each is read beside its siblings when it changes"
-        }
-      ],
-      "lean": "now",
-      "why": "This family already caused one fault, and a fourth user of the same question is likely",
-      "from": "docs/development/mid-work-review-2026-12-20.md",
-      "asked": "2026-12-20"
-    },
-    {
       "id": "rv-merge-right-click",
       "question": "Should the five right-click providers share one drafted-or-not block and one \"who can reach\" loop?",
       "context": "Walk-ins, hull hatches, cabins and two talk orders each build their right-click options with the same check of whether the colonist is drafted, then the same loop over who can reach the spot.",
@@ -76,32 +50,6 @@
       ],
       "lean": "now",
       "why": "Small, mechanical and safe; a new Def type is added often, so a shared helper saves a copy each time",
-      "from": "docs/development/mid-work-review-2026-12-20.md",
-      "asked": "2026-12-20"
-    },
-    {
-      "id": "rv-merge-desk-menus",
-      "question": "Should the four desk menus that ask RadioRoutes.AtDesk, show the refusal, or order the job share one helper?",
-      "context": "Four radio desk menus each ask RadioRoutes.AtDesk, show its refusal greyed out, or else order the job. RadioDeskCall already does the calling part once.",
-      "options": [
-        {
-          "id": "now",
-          "label": "Gather it now",
-          "detail": "One shared piece, every copy moved to it, a code guard so no new copy appears; no change in play"
-        },
-        {
-          "id": "touched",
-          "label": "A guard now, the copies as touched",
-          "detail": "The guard refuses a fifth; each menu moves when it next changes"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it",
-          "detail": "Keep the copies; each is read beside its siblings when it changes"
-        }
-      ],
-      "lean": "now",
-      "why": "It sits beside RadioDeskCall, which is held by its own code guard; one helper keeps every desk menu's refusals the same",
       "from": "docs/development/mid-work-review-2026-12-20.md",
       "asked": "2026-12-20"
     },

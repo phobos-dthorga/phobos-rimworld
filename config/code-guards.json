@@ -869,6 +869,26 @@
           "why": "today's copy: GroundStations.Fit pays for a ground station's radio by hand; moves to MastFittings when this file next changes"
         }
       ]
+    },
+    {
+      "id": "radio-friendly-town",
+      "rule": "The friendly town in reach of a home with a station, how a kind of town letter paces itself, and the town a letter came from are asked in one place (the owner's card rv-merge-friendly-town, 20 Dec 2026: three copies had drifted, two measuring across world layers until Signals and Society 0.524.1).",
+      "use": "FriendlyTowns.InReach, FriendlyTowns.OfLetter and LetterPace (src/PhobosRadio/Services/FriendlyTowns.cs)",
+      "pattern": "TownPost\\.Nearest\\(\\w+\\) is \\{ \\} \\w+[^;]*?WorldPlaces\\.TilesApart|\\(lastGame, lastAt\\) = \\(Current\\.Game|Settlements\\.Find\\(town => town\\.ID == id\\) is \\{ Destroyed: false, Faction: \\{ IsPlayer: false \\} faction \\} found\\s*&& !faction\\.HostileTo\\(Faction\\.OfPlayer\\) \\?",
+      "files": ["src/PhobosRadio/**/*.cs", "src/PhobosRadio.*/**/*.cs"],
+      "except": [
+        {
+          "path": "src/PhobosRadio/Services/FriendlyTowns.cs",
+          "why": "the shared place itself"
+        }
+      ]
+    },
+    {
+      "id": "radio-desk-menu",
+      "rule": "A radio desk's right-click option asks the desk's refusal, greys the option with it, or orders the job, in one place beside RadioDeskCall (the owner's card rv-merge-desk-menus, 20 Dec 2026), so every desk menu refuses alike.",
+      "use": "RadioDeskMenu.Option, or Refusal and Shown for a menu of several options (src/PhobosRadio/Services/RadioDeskMenu.cs)",
+      "pattern": "RadioRoutes\\.AtDesk\\s*\\(",
+      "files": ["src/PhobosRadio/Work/**/*.cs", "src/PhobosRadio/UI/**/*.cs", "src/PhobosRadio.*/**/*.cs"]
     }
   ]
 }

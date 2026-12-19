@@ -48,17 +48,8 @@ public static class WorkContestMenu
         if (!pawn.IsColonistPlayerControlled || station.parent.Map != pawn.Map || RadioContests.Current is not { } run) yield break;
         string label = "PhobosRadioContest_Menu".Translate(run.Label.Named("CONTEST")).Resolve();
         // Radio 0.135.0: the route's answer, the same a hand-held gets.
-        string? refused = RadioRoutes.AtDesk(pawn, station.parent, RadioCallNeeds.Contest);
-        if (refused != null)
-        {
-            yield return new FloatMenuOption(label + ": " + refused, null);
-            yield break;
-        }
         Thing desk = station.parent;
-        yield return new FloatMenuOption(label, () =>
-        {
-            if (DefDatabase<JobDef>.GetNamedSilentFail("PhobosRadio_WorkContest") is { } def)
-                pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(def, desk), JobTag.Misc);
-        });
+        yield return RadioDeskMenu.Option(pawn, desk, RadioCallNeeds.Contest, label,
+            () => DefDatabase<JobDef>.GetNamedSilentFail("PhobosRadio_WorkContest") is { } def ? JobMaker.MakeJob(def, desk) : null);
     }
 }

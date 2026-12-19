@@ -5,6 +5,29 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.526.2] - 2026-12-20 - Draft
+
+Two of the code merges the mid-work review of 20 Dec 2026 found worth gathering into one place, done on the owner's answer "Gather it
+now" to cards rv-merge-friendly-town and rv-merge-desk-menus (docs/development/mid-work-review-2026-12-20.md, "Worth gathering into one
+place", items 1 and 6). Nothing changes in play. No setting is new or has a new default.
+
+### For modders
+
+- For modders: FriendlyTowns.InReach(reachTiles, onSurface, also) is the one "friendly town in reach of a home with a station" query,
+  and LetterPace the one pacing of a kind of town letter (days since the last one kept in the mail, then a chance a day); notices,
+  referrals and work by post use both, and FriendlyTowns.OfLetter is the town a letter came from for those three and apprentices. Each
+  town keeps the tests it had: notices and work by post want a town on the ground, work by post a faction with a leader, referrals a
+  town whose doctor knows less than ours. Work by post's own same-layer test went, since the distance already says "never near"
+  across layers. The code guard "radio-friendly-town" refuses a new copy.
+- For modders: RadioDeskMenu.Option is a radio desk's right-click option, beside RadioDeskCall: it asks RadioRoutes.AtDesk, greys the
+  option with the refusal, or orders the job. The rare station, the contest, the expedition, moonbounce, meteor scatter, SSTV and the
+  ship hails use it (the review counted four; meteor scatter, SSTV and the hails were copies too). The code guard "radio-desk-menu"
+  refuses a menu that asks RadioRoutes.AtDesk by itself.
+
+### Save compatibility
+
+- Safe mid-game: nothing saved changed.
+
 ## [0.526.1] - 2026-12-20 - Draft
 
 Two of the four low faults the mid-work review of 20 Dec 2026 saw and left, fixed (docs/development/mid-work-review-2026-12-20.md, "Faults

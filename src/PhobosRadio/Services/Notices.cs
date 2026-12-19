@@ -34,8 +34,7 @@ public static class Notices
     const string FactTown = "noticeTown", FactKind = "noticeKind", FactQuest = "noticeQuest", FactThanked = "noticeThanked";
     const string DoneLook = "noticeLook";
 
-    static long lastAt;
-    static Game? lastGame;
+    static readonly LetterPace Pace = new(static () => NoticeDefOf.PhobosRadio_Notice, EveryDays, DailyChance);
 
     /// <summary>The game's own quest each kind becomes.</summary>
     static QuestScriptDef? ScriptOf(NoticeKind kind) => DefDatabase<QuestScriptDef>.GetNamedSilentFail(kind switch
@@ -48,15 +47,9 @@ public static class Notices
     internal static void Daily()
     {
         Thank();
-        if (lastGame != Current.Game) (lastGame, lastAt) = (Current.Game, LastKept());
-        long now = Find.TickManager.TicksAbs;
-        if (now - lastAt < (long)(EveryDays * GenDate.TicksPerDay) || !Rand.Chance(DailyChance)) return;
-        Settlement? town = Find.WorldObjects.Settlements.Where(static town => town.Faction is { IsPlayer: false } faction && !faction.HostileTo(Faction.OfPlayer) && FactionDoctors.Talks(faction)
-                && WorldPlaces.OnSurface(town.Tile) && TownPost.Nearest(town) is { } home
-                && WorldPlaces.TilesApart(home.Tile, town.Tile) <= ReachTiles).RandomElementWithFallback();
-        if (town == null || TownPost.Nearest(town) is not { } near) return;
+        if (!Pace.Due() || FriendlyTowns.InReach(ReachTiles, onSurface: true) is not (var town, var near)) return;
         var kind = (NoticeKind)Rand.Range(0, 3);
-        lastAt = now;
+        Pace.Sent();
         string data = MailFactsRule.Set("", FactTown, new[] { town.ID.ToString(CultureInfo.InvariantCulture) });
         data = MailFactsRule.Set(data, FactKind, new[] { kind.ToString() });
         (string subject, string words) = kind switch
@@ -73,20 +66,7 @@ public static class Notices
         if (Seen.Wants("radio.notice", null, "posted")) Seen.Note("radio.notice", null, town.LabelCap + ": " + kind, "posted");
     }
 
-    /// <summary>When the last notice kept in the mail came; 0 with none.</summary>
-    static long LastKept()
-    {
-        foreach (PhobosMessage message in PhobosMail.Messages.Reverse())
-            if (message.kind == NoticeDefOf.PhobosRadio_Notice) return message.arrivedAt;
-        return 0;
-    }
-
-    public static Settlement? TownOf(PhobosMessage letter)
-    {
-        if (letter.kind != NoticeDefOf.PhobosRadio_Notice) return null;
-        int id = MailFactsRule.Numbers(letter.data, FactTown).FirstOrDefault();
-        return Find.WorldObjects.Settlements.Find(town => town.ID == id) is { Destroyed: false, Faction: { IsPlayer: false } faction } found && !faction.HostileTo(Faction.OfPlayer) ? found : null;
-    }
+    public static Settlement? TownOf(PhobosMessage letter) => FriendlyTowns.OfLetter(letter, NoticeDefOf.PhobosRadio_Notice, FactTown);
 
     public static NoticeKind KindOf(PhobosMessage letter) =>
         System.Enum.TryParse(MailFactsRule.Get(letter.data, FactKind).FirstOrDefault(), out NoticeKind kind) ? kind : NoticeKind.Lost;

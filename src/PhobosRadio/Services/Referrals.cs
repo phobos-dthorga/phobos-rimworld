@@ -36,20 +36,15 @@ public static class Referrals
     const string FactTown = "referTown", FactAilment = "referAilment", FactTheirs = "referTheirs", FactOurs = "referOurs", FactDue = "referDue", FactFate = "referFate";
     const string DoneAdvise = "referAdvise";
 
-    static long lastAt;
-    static Game? lastGame;
+    static readonly LetterPace Pace = new(static () => ReferralDefOf.PhobosRadio_Referral, EveryDays, DailyChance);
 
     internal static void Daily()
     {
         News();
-        if (lastGame != Current.Game) (lastGame, lastAt) = (Current.Game, LastKept());
-        long now = Find.TickManager.TicksAbs;
-        if (now - lastAt < (long)(EveryDays * GenDate.TicksPerDay) || !Rand.Chance(DailyChance)) return;
-        Settlement? town = Find.WorldObjects.Settlements.Where(static town => town.Faction is { IsPlayer: false } faction && !faction.HostileTo(Faction.OfPlayer) && FactionDoctors.Talks(faction)
-                && TownPost.Nearest(town) is { } home && WorldPlaces.TilesApart(home.Tile, town.Tile) <= ReachTiles
-                && MailedAdvice.LevelAt(town) is > 0 and var theirs && ReferralRule.Writes(MailedAdvice.LevelAt(home), theirs)).RandomElementWithFallback();
-        if (town == null || TownPost.Nearest(town) is not { } near) return;
-        lastAt = now;
+        // A letter only, with no place to go to, so a town need not be on the ground (as before the shared query).
+        if (!Pace.Due() || FriendlyTowns.InReach(ReachTiles, onSurface: false,
+                static (town, home) => MailedAdvice.LevelAt(town) is > 0 and var theirs && ReferralRule.Writes(MailedAdvice.LevelAt(home), theirs)) is not (var town, var near)) return;
+        Pace.Sent();
         var ailment = (ReferralAilment)Rand.Range(0, 4);
         int theirLevel = MailedAdvice.LevelAt(town);
         string data = MailFactsRule.Set("", FactTown, new[] { town.ID.ToString(CultureInfo.InvariantCulture) });
@@ -69,19 +64,7 @@ public static class Referrals
         _ => "PhobosRadioReferral_Lungs".Translate().Resolve(),
     };
 
-    static long LastKept()
-    {
-        foreach (PhobosMessage message in PhobosMail.Messages.Reverse())
-            if (message.kind == ReferralDefOf.PhobosRadio_Referral) return message.arrivedAt;
-        return 0;
-    }
-
-    public static Settlement? TownOf(PhobosMessage letter)
-    {
-        if (letter.kind != ReferralDefOf.PhobosRadio_Referral) return null;
-        int id = MailFactsRule.Numbers(letter.data, FactTown).FirstOrDefault();
-        return Find.WorldObjects.Settlements.Find(town => town.ID == id) is { Destroyed: false, Faction: { IsPlayer: false } faction } found && !faction.HostileTo(Faction.OfPlayer) ? found : null;
-    }
+    public static Settlement? TownOf(PhobosMessage letter) => FriendlyTowns.OfLetter(letter, ReferralDefOf.PhobosRadio_Referral, FactTown);
 
     static int TheirLevel(PhobosMessage letter) => MailFactsRule.Numbers(letter.data, FactTheirs).FirstOrDefault();
 

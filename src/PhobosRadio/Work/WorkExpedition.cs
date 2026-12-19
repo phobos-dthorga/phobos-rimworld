@@ -56,17 +56,8 @@ public static class WorkExpeditionMenu
         if (!pawn.IsColonistPlayerControlled || station.parent.Map != pawn.Map || RadioExpeditions.Current is not { } dx) yield break;
         string label = "PhobosRadioDx_Menu".Translate(dx.Call.Named("CALL"), dx.Place.Named("PLACE")).Resolve();
         // Radio 0.135.0: the route's answer, the same a hand-held gets.
-        string? refused = RadioRoutes.AtDesk(pawn, station.parent, RadioCallNeeds.Expedition);
-        if (refused != null)
-        {
-            yield return new FloatMenuOption(label + ": " + refused, null);
-            yield break;
-        }
         Thing desk = station.parent;
-        yield return new FloatMenuOption(label, () =>
-        {
-            if (DefDatabase<JobDef>.GetNamedSilentFail("PhobosRadio_WorkExpedition") is { } def)
-                pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(def, desk), JobTag.Misc);
-        });
+        yield return RadioDeskMenu.Option(pawn, desk, RadioCallNeeds.Expedition, label,
+            () => DefDatabase<JobDef>.GetNamedSilentFail("PhobosRadio_WorkExpedition") is { } def ? JobMaker.MakeJob(def, desk) : null);
     }
 }

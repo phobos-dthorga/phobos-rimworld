@@ -158,9 +158,7 @@ public static class HailShipMenu
                 yield return Option("PhobosRadioShips_MenuAsk".Translate(ship.name.Named("SHIP")).Resolve(), ShipTalk.Refusal(pawn, ship), () => ShipTalk.Make(desk, ship));
         }
 
-        FloatMenuOption Option(string label, string? refused, System.Func<Job> job) =>
-            (refused ?? RadioRoutes.AtDesk(pawn, desk, RadioCallNeeds.Ship)) is { } why ? new FloatMenuOption(label + ": " + why, null)
-                : new FloatMenuOption(label, () => pawn.jobs.TryTakeOrderedJob(job(), JobTag.Misc));
+        FloatMenuOption Option(string label, string? refused, System.Func<Job?> job) => RadioDeskMenu.Option(pawn, desk, RadioCallNeeds.Ship, label, job, refused);
     }
 
     public static string Label(PassingShip ship) => "PhobosRadioShips_MenuHail".Translate(ship.GetCallLabel().Named("SHIP")).Resolve();

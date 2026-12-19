@@ -157,11 +157,19 @@ each is touched, or to leave it. [A] The agent leans to gathering five now, and 
 repeater-site fitting until their files next change.
 
 1. Notices, referrals and work by post: one "friendly town in reach of a home with a station" query and one pacing helper.
+   **Done** (Signals and Society 0.526.2; the owner's "Gather it now"): `FriendlyTowns.InReach` and `LetterPace` in
+   `Services/FriendlyTowns.cs`, used by all three, and `FriendlyTowns.OfLetter` for their town and apprentices', a fourth copy the
+   repeats report found. Each keeps its own tests; work by post's same-layer test went, as the distance already refuses across
+   layers. Held by the code guard `radio-friendly-town`. No change in play.
 2. Five right-click providers (walk-ins, hull hatches, cabins, two talk orders): one drafted-or-not block and one "who can reach" loop.
 3. `TerritoryRule.CloseGaps` and `NarrowSea`: one grow-and-shrink wave.
 4. Eight Defs' lazy worker getter round `DefWorkers.Make`.
 5. Four "average a figure over a role's parts" loops in `CompPhobosVehicleSystems` and `CompPhobosMachine`.
 6. Four desk menus that ask `RadioRoutes.AtDesk`, show the refusal, else order the job.
+   **Done** (Signals and Society 0.526.2; the owner's "Gather it now"): `RadioDeskMenu` beside `RadioDeskCall`. The repeats
+   report found five single-option copies (the rare station, contest, expedition, moonbounce and meteor scatter), and SSTV and
+   the ship hails were the same in other shapes; all seven use it. Held by the code guard `radio-desk-menu`, which refuses
+   `RadioRoutes.AtDesk` in the radio's Work and UI folders and its tie-ins. No change in play.
 7. `CannotTip` and `CannotGrab`: five shared refusals.
 8. Data relays and mailboxes: one "caravan pays and fits a thing at a repeater site" rule.
 

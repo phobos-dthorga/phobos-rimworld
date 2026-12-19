@@ -74,22 +74,15 @@ public static class SendSstvMenu
         var targets = Targets(pawn, pawn.Map);
         if (targets.Count == 0) yield break;
         // Radio 0.135.0: the route's answer, the same a hand-held gets.
-        string? refused = RadioRoutes.AtDesk(pawn, station.parent, RadioCallNeeds.Sstv);
         Thing desk = station.parent;
+        string? refused = RadioDeskMenu.Refusal(pawn, desk, RadioCallNeeds.Sstv);
         foreach (var target in targets)
-        {
-            if (refused != null)
-            {
-                yield return new FloatMenuOption(target.Label + ": " + refused, null);
-                continue;
-            }
-            yield return new FloatMenuOption(target.Label, () =>
+            yield return RadioDeskMenu.Shown(target.Label, refused, () =>
             {
                 JobDriver_PhobosSendSstv.Pending = (target.Settlement, target.Friend);
                 pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(RadioSstvDefOf.PhobosRadio_SendSstv, desk), JobTag.Misc);
                 JobDriver_PhobosSendSstv.Pending = null;
             });
-        }
     }
 
     /// <summary>Whom a colonist can send a picture to from this map: their radio friend, and the settlements the stations reach (up to six).

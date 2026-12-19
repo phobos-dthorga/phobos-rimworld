@@ -42,13 +42,7 @@ public static class WorkMeteorMenu
         string label = "PhobosRadioMeteor_Menu".Translate(next.Settlement!.LabelCap.Named("SETTLEMENT"), next.Minutes.ToString("0").Named("MINUTES"),
             open.Count.Named("COUNT")).Resolve();
         // The route's answer, as every desk menu gives it; the same needs as a bounce: weak-signal digital at a station.
-        string? refused = RadioRoutes.AtDesk(pawn, station.parent, RadioCallNeeds.Bounce);
-        if (refused != null)
-        {
-            yield return new FloatMenuOption(label + ": " + refused, null);
-            yield break;
-        }
         Thing desk = station.parent;
-        yield return new FloatMenuOption(label, () => pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(RadioMeteorDefOf.PhobosRadio_WorkMeteor, desk), JobTag.Misc));
+        yield return RadioDeskMenu.Option(pawn, desk, RadioCallNeeds.Bounce, label, () => JobMaker.MakeJob(RadioMeteorDefOf.PhobosRadio_WorkMeteor, desk));
     }
 }

@@ -56,16 +56,7 @@ public static class CallRareStationMenu
     {
         if (!pawn.IsColonistPlayerControlled || station.parent.Map != pawn.Map || RareStations.OnAir is not { } rare) yield break;
         string label = RareStations.MenuLabel(rare);
-        string? refused = RadioRoutes.AtDesk(pawn, station.parent, RadioCallNeeds.Rare);
-        if (refused != null)
-        {
-            yield return new FloatMenuOption(label + ": " + refused, null);
-            yield break;
-        }
         Thing desk = station.parent;
-        yield return new FloatMenuOption(label, () =>
-        {
-            if (RareStations.CallJob is { } def) pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(def, desk), JobTag.Misc);
-        });
+        yield return RadioDeskMenu.Option(pawn, desk, RadioCallNeeds.Rare, label, () => RareStations.CallJob is { } def ? JobMaker.MakeJob(def, desk) : null);
     }
 }

@@ -47,13 +47,7 @@ public static class WorkBounceMenu
             ? "PhobosRadioTelescope_BounceMenu".Translate(best.Reflector.Label.Named("OBJECT"), open.Count.Named("COUNT"), valley.LabelCap.Named("VALLEY"))
             : "PhobosRadioEme_Menu".Translate(best.Reflector.Label.Named("OBJECT"), open.Count.Named("COUNT"))).Resolve();
         // Radio 0.135.0: the route's answer, as every desk menu gives it.
-        string? refused = RadioRoutes.AtDesk(pawn, station.parent, RadioCallNeeds.Bounce);
-        if (refused != null)
-        {
-            yield return new FloatMenuOption(label + ": " + refused, null);
-            yield break;
-        }
         Thing desk = station.parent;
-        yield return new FloatMenuOption(label, () => pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(RadioEmeDefOf.PhobosRadio_WorkBounce, desk), JobTag.Misc));
+        yield return RadioDeskMenu.Option(pawn, desk, RadioCallNeeds.Bounce, label, () => JobMaker.MakeJob(RadioEmeDefOf.PhobosRadio_WorkBounce, desk));
     }
 }

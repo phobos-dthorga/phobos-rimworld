@@ -28,26 +28,20 @@ public static class WorkByPost
     const string FactTown = "workTown", FactQuest = "workQuest";
     const string DoneAnswer = "workAnswer";
 
-    static long lastAt;
-    static Game? lastGame;
+    static readonly LetterPace Pace = new(static () => WorkByPostDefOf.PhobosRadio_WorkOffer, EveryDays, DailyChance);
 
     internal static void Daily()
     {
-        if (lastGame != Current.Game) (lastGame, lastAt) = (Current.Game, LastKept());
-        long now = Find.TickManager.TicksAbs;
-        if (now - lastAt < (long)(EveryDays * GenDate.TicksPerDay) || !Rand.Chance(DailyChance)
-            || DefDatabase<QuestScriptDef>.GetNamedSilentFail(ContractQuest) is not { } script) return;
-        Settlement? town = Find.WorldObjects.Settlements.Where(static town => town.Faction is { IsPlayer: false, leader: not null } faction && !faction.HostileTo(Faction.OfPlayer)
-                && FactionDoctors.Talks(faction) && WorldPlaces.OnSurface(town.Tile) && TownPost.Nearest(town) is { } home
-                && WorldPlaces.SameLayer(home.Tile, town.Tile) && WorldPlaces.TilesApart(home.Tile, town.Tile) <= ReachTiles).RandomElementWithFallback();
-        if (town == null || TownPost.Nearest(town) is not { } near) return;
+        // The contract quest wants a town whose faction has a leader.
+        if (!Pace.Due() || DefDatabase<QuestScriptDef>.GetNamedSilentFail(ContractQuest) is not { } script
+            || FriendlyTowns.InReach(ReachTiles, onSurface: true, static (town, _) => town.Faction.leader != null) is not (var town, var near)) return;
         string discovered = "PhobosRadioWork_Discovered".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (TownLeads.MakeOf(new[] { script }, near, town, discovered, slate =>
             {
                 slate.Set("settlement", town);
                 slate.Set("canCaravan", true);
             }) is not { } quest) return;
-        lastAt = now;
+        Pace.Sent();
         string data = MailFactsRule.Set("", FactTown, new[] { town.ID.ToString(CultureInfo.InvariantCulture) });
         data = MailFactsRule.Set(data, FactQuest, new[] { quest.id.ToString(CultureInfo.InvariantCulture) });
         string words = "PhobosRadioWork_Words".Translate(town.LabelCap.Named("TOWN"), quest.description.Resolve().Named("TERMS"),
@@ -58,19 +52,7 @@ public static class WorkByPost
         if (Seen.Wants("radio.work-by-post", null, "offered")) Seen.Note("radio.work-by-post", null, town.LabelCap + ": " + quest.name, "offered");
     }
 
-    static long LastKept()
-    {
-        foreach (PhobosMessage message in PhobosMail.Messages.Reverse())
-            if (message.kind == WorkByPostDefOf.PhobosRadio_WorkOffer) return message.arrivedAt;
-        return 0;
-    }
-
-    public static Settlement? TownOf(PhobosMessage letter)
-    {
-        if (letter.kind != WorkByPostDefOf.PhobosRadio_WorkOffer) return null;
-        int id = MailFactsRule.Numbers(letter.data, FactTown).FirstOrDefault();
-        return Find.WorldObjects.Settlements.Find(town => town.ID == id) is { Destroyed: false, Faction: { IsPlayer: false } faction } found && !faction.HostileTo(Faction.OfPlayer) ? found : null;
-    }
+    public static Settlement? TownOf(PhobosMessage letter) => FriendlyTowns.OfLetter(letter, WorkByPostDefOf.PhobosRadio_WorkOffer, FactTown);
 
     /// <summary>The offer's quest, while the game still keeps it.</summary>
     public static Quest? QuestOf(PhobosMessage letter) => MailFactsRule.Numbers(letter.data, FactQuest).FirstOrDefault() is > 0 and var id

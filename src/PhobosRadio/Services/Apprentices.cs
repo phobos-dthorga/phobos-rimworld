@@ -67,12 +67,7 @@ public static class Apprentices
         if (Seen.Wants("radio.apprentice", null, city ? "offered" : "asked")) Seen.Note("radio.apprentice", null, town.LabelCap + ": " + skill.defName, city ? "offered" : "asked");
     }
 
-    public static Settlement? TownOf(PhobosMessage letter)
-    {
-        if (letter.kind != ApprenticeDefOf.PhobosRadio_Apprentice) return null;
-        int id = MailFactsRule.Numbers(letter.data, FactTown).FirstOrDefault();
-        return Find.WorldObjects.Settlements.Find(town => town.ID == id) is { Destroyed: false, Faction: { IsPlayer: false } faction } found && !faction.HostileTo(Faction.OfPlayer) ? found : null;
-    }
+    public static Settlement? TownOf(PhobosMessage letter) => FriendlyTowns.OfLetter(letter, ApprenticeDefOf.PhobosRadio_Apprentice, FactTown);
 
     public static bool FromCity(PhobosMessage letter) => MailFactsRule.Get(letter.data, FactCity).Count > 0;
 
