@@ -528,14 +528,22 @@ public static class ClientStates
         {
             Pawn carrier = Person(client);
             Find.WorldPawns.PassToWorld(carrier);
-            if (!ComesHere.ToVisit(carrier, home, F.bringVisitTicks, Goods(client, ask.goods))) return false;
+            if (!ComesHere.ToVisit(carrier, home, F.bringVisitTicks, Goods(client, ask.goods)))
+            {
+                ComesHere.LetGo(carrier);
+                return false;
+            }
             ask.goods = 0;
         }
         while (ask.people > 0)
         {
             Pawn pawn = Person(client);
             Find.WorldPawns.PassToWorld(pawn);
-            if (!ComesHere.ToStay(pawn, home)) return false;
+            if (!ComesHere.ToStay(pawn, home))
+            {
+                ComesHere.LetGo(pawn);
+                return false;
+            }
             client.lent.Add(new ClientLent { pawn = pawn, town = ask.town });
             ask.people--;
         }

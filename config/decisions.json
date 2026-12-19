@@ -2,64 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "pt-first-try",
-      "question": "Try drawn patterns first on her deck plating?",
-      "context": "A surface that repeats, such as a floor, can be drawn by a script so it lays without seams by construction, instead of being trimmed and blended after the AI draws it, as her mat and wood deck were. Her deck plating is pure geometry (a diamond tread), and drawing it at three scales would also answer how many pixels the game draws a cell of floor at: 64 is the agent's guess, used by all three of her floors.",
-      "options": [
-        {
-          "id": "deck-plating",
-          "label": "Her deck plating first",
-          "detail": "Drawn at 48, 64 and 96 pixels a cell, offered on the Picks page and judged on her deck in play; the scale you pick is used for every floor of ours"
-        },
-        {
-          "id": "all-floors",
-          "label": "All three of her floors at once",
-          "detail": "Her deck plating, rubber mat and wood deck drawn together, at the scale used now"
-        },
-        {
-          "id": "not-now",
-          "label": "Not now",
-          "detail": "The record stays as a design, and her floors stay as shipped"
-        }
-      ],
-      "lean": "deck-plating",
-      "why": "It needs no AI picture at all, so it tests the drawing on its own, and its scale question applies to every floor after it",
-      "from": "docs/development/drawn-patterns.md",
-      "asked": "2026-12-19",
-      "slices": [
-        "pt-s2"
-      ]
-    },
-    {
-      "id": "pt-mix",
-      "question": "Should a drawn pattern take its colours and grain from an AI try?",
-      "context": "The script draws the pattern's structure exactly: ribs, planks, seams. Its colours, and the grain of wood or worn metal, can come from an AI try of the same surface, or from the style's palette alone. RimWorld's own floors are hand-painted, so a pattern drawn alone can look too clean beside them.",
-      "options": [
-        {
-          "id": "mix",
-          "label": "The mix",
-          "detail": "Colours sampled from an AI try, and patches of its grain laid into each plank or plate, chosen by a fixed seed so the same picture is drawn every time"
-        },
-        {
-          "id": "drawn-alone",
-          "label": "Drawn alone",
-          "detail": "No AI picture at all: colours from the style's palette, with grain drawn by the script"
-        },
-        {
-          "id": "per-surface",
-          "label": "Decide per surface",
-          "detail": "Each request says which, such as drawn alone for tread plate and the mix for wood"
-        }
-      ],
-      "lean": "mix",
-      "why": "It keeps the hand-painted look the game's own floors have, while the seams and spacing stay exact",
-      "from": "docs/development/drawn-patterns.md",
-      "asked": "2026-12-19",
-      "slices": [
-        "pt-s3"
-      ]
-    },
-    {
       "id": "sh-sister-name",
       "question": "What should the strategic submarine's sister boat be called in the game?",
       "context": "Her sister boat (D'thorga Submarines 0.9.0) is another hull of her class, wearing the second try of her outside picture (card sh-hull-variant). She ships as \"strategic submarine (sister)\", and like her she can be given a name of her own once she is ours.",
@@ -238,6 +180,141 @@
       "slices": [
         "fa-s6"
       ]
+    },
+    {
+      "id": "rv-heard-saved",
+      "question": "Save what the colony has heard of each town's goods?",
+      "context": "The Ledger's Industry page shows what you have heard of each town's goods. That is kept only while the game runs, so after every load the page is empty until the quadrum's pass ends, up to 15 days, and a town heard of in an earlier quadrum but not this one stays missing.",
+      "options": [
+        {
+          "id": "save",
+          "label": "Save it",
+          "detail": "One line a town in the save, as the rest of world industry is kept; the page reads the same after a load"
+        },
+        {
+          "id": "leave",
+          "label": "Leave it",
+          "detail": "The page fills again as towns are heard of; nothing more in the save"
+        },
+        {
+          "id": "fill-at-load",
+          "label": "Fill it at a load",
+          "detail": "Not saved, but worked out once as a game loads from what is in reach now; older hearings are still lost"
+        }
+      ],
+      "lean": "save",
+      "why": "It is a history, not something worked out again, so a load loses it for good; a line a town is small",
+      "from": "docs/development/mid-work-review-2026-12-20.md",
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "rv-distance-guard",
+      "question": "Hold every world-distance measure to the one layer-safe helper?",
+      "context": "Measuring between a place in orbit and one on the ground gives an error each time, or a wrong distance. One helper of ours answers 'never near' across layers. The review found 122 places that still measure directly; two of them were faults and are fixed.",
+      "options": [
+        {
+          "id": "guard-then-move",
+          "label": "Guard now, move as touched",
+          "detail": "A check refuses any new direct measure; the 122 there now are listed as known and moved to the helper as each file is next worked on"
+        },
+        {
+          "id": "sweep",
+          "label": "Move all 122 now",
+          "detail": "One pass over every call, each read for whether its two places can be on different layers, then the check with nothing excused"
+        },
+        {
+          "id": "leave",
+          "label": "Leave it",
+          "detail": "Fix each only when it shows as a fault"
+        }
+      ],
+      "lean": "guard-then-move",
+      "why": "It stops the count growing at once, and a pass over 122 calls in one go risks changing flight and sea sums that are right today",
+      "from": "docs/development/mid-work-review-2026-12-20.md",
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "rv-marine-radar-land",
+      "question": "Should high ground hide a boat from a carried marine radar?",
+      "context": "A vehicle's ground radar loses a contact behind high ground. Its marine radar, looking for boats, has no such test, so a boat behind a headland or an island is still seen. Real marine radar is line of sight.",
+      "options": [
+        {
+          "id": "shadow",
+          "label": "Yes, land hides a boat",
+          "detail": "The same test as for ground contacts, with a boat's height"
+        },
+        {
+          "id": "leave",
+          "label": "No, leave the sea open",
+          "detail": "A boat is seen whatever lies between, as now"
+        },
+        {
+          "id": "coast-only",
+          "label": "Only for boats close inshore",
+          "detail": "Land hides a boat within a tile of the coast, open sea is always clear"
+        }
+      ],
+      "lean": "shadow",
+      "why": "It is what a set really does, the test is already written for ground contacts, and a harbour behind a headland becomes a place to hide",
+      "from": "docs/development/mid-work-review-2026-12-20.md",
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "rv-systems-file",
+      "question": "Split the vehicle systems file by concern?",
+      "context": "One file, CompPhobosVehicleSystems.cs, holds 4,089 lines: saving, the stages, loads, gizmos, the event log and more. Most vehicle work lands in it, so sessions working on vehicles at the same time wait on each other, and it was changed 23 times in nine days.",
+      "options": [
+        {
+          "id": "partial-files",
+          "label": "Yes, as partial files",
+          "detail": "The same class in several files by concern (saving, stages, loads, buttons, logbook); no behaviour, saved key or name changes"
+        },
+        {
+          "id": "own-classes",
+          "label": "Yes, into classes of their own",
+          "detail": "Each concern becomes its own class the comp holds; cleaner, but every caller changes and it is a larger piece of work"
+        },
+        {
+          "id": "leave",
+          "label": "Leave it whole",
+          "detail": "One file, as now"
+        }
+      ],
+      "lean": "partial-files",
+      "why": "It gives most of the gain for the least risk: nothing a save or another modder sees changes, and two sessions stop meeting in one file",
+      "from": "docs/development/mid-work-review-2026-12-20.md",
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "rv-judging-pace",
+      "question": "How should rows seen working reach a verdict?",
+      "context": "The test list has 2,434 rows: 82 have your pass, 893 are seen working by the tools and wait for your word, and building adds rows much faster than anyone could judge them. Rows from Framework 0.600 on are mostly never yet seen in a save at all.",
+      "options": [
+        {
+          "id": "short-list",
+          "label": "A short list each session",
+          "detail": "A session that built something ends with the few newest rows of its own work that your saves have shown, for a yes or no in a line"
+        },
+        {
+          "id": "seen-often",
+          "label": "Count 'seen often' as its own step",
+          "detail": "A row seen many times, on several days, in more than one save, is shown as seen often, apart from rows seen once; your verdict stays the only pass"
+        },
+        {
+          "id": "both",
+          "label": "Both",
+          "detail": "The short list, and the seen-often step"
+        },
+        {
+          "id": "as-now",
+          "label": "As now",
+          "detail": "Rows wait on the Tests page until you judge them"
+        }
+      ],
+      "lean": "both",
+      "why": "Your word stays the only pass, but the list then says honestly which rows have run a hundred times without a fault and which have run once",
+      "from": "docs/development/mid-work-review-2026-12-20.md",
+      "asked": "2026-12-20"
     }
   ]
 }

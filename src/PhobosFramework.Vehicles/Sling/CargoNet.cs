@@ -71,7 +71,10 @@ public class Building_PhobosCargoNet : Building_Storage, IThingHolder
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Deep.Look(ref netted, "PhobosCargoNet_Netted", this, false);
+        // The owner alone, as every other holder of ours gives it: the game makes the store by looking for a constructor taking exactly
+        // these arguments, and none takes (holder, bool), so with the two given every load failed here with an error and the net came
+        // back empty (Framework 0.802.1; found in the owner's log, 20 Dec 2026). How many stacks it holds is saved with the store itself.
+        Scribe_Deep.Look(ref netted, "PhobosCargoNet_Netted", this);
         netted ??= new ThingOwner<Thing>(this, oneStackOnly: false);
     }
 }

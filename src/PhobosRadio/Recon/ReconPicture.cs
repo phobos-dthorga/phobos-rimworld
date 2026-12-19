@@ -33,6 +33,8 @@ public sealed class ReconSeen : IExposable
         Scribe_Values.Look(ref kind, "PhobosReconKind");
         Scribe_Values.Look(ref label, "PhobosReconLabel", "");
         Scribe_Values.Look(ref faction, "PhobosReconFaction", "");
+        // A town since destroyed is forgotten as the picture is saved (Radio 0.524.1): the save would name a place the next load cannot find.
+        if (Scribe.mode == LoadSaveMode.Saving && town is { Destroyed: true }) town = null;
         Scribe_References.Look(ref town, "PhobosReconTown");
         Scribe_Values.Look(ref besieged, "PhobosReconBesieged");
         Scribe_Values.Look(ref hardship, "PhobosReconHardship");

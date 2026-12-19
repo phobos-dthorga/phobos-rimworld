@@ -206,6 +206,8 @@ public class WorldObject_PhobosPassage : WorldObject, IThingHolder
     const int StepTicks = 250;
 
     ThingOwner<Pawn> passengers;
+    /// <summary>The passengers the world keeps, only for the moment of saving and loading (<see cref="Phobos.Framework.Persistence.WorldPawnHolds"/>).</summary>
+    List<Pawn>? aboard;
     public Settlement? from, to;
     public string fromName = "", toName = "", skipper = "";
     List<int> way = new();
@@ -352,6 +354,9 @@ public class WorldObject_PhobosPassage : WorldObject, IThingHolder
     public override void ExposeData()
     {
         base.ExposeData();
+        // Passengers come from a caravan, so the world keeps them: they are saved here by who they are, never a second time in full
+        // (Framework 0.802.1; a save and a load at sea made two of each).
+        Phobos.Framework.Persistence.WorldPawnHolds.Look(passengers, ref aboard, "PhobosPassengersKept", after: false);
         Scribe_Deep.Look(ref passengers, "PhobosPassengers", this);
         Scribe_References.Look(ref from, "PhobosFrom");
         Scribe_References.Look(ref to, "PhobosTo");
@@ -368,6 +373,8 @@ public class WorldObject_PhobosPassage : WorldObject, IThingHolder
             passengers ??= new ThingOwner<Pawn>(this, oneStackOnly: false, LookMode.Deep) { dontTickContents = true };
             passengers.dontTickContents = true;
         }
+        // After the store is surely there: the passengers go back aboard.
+        Phobos.Framework.Persistence.WorldPawnHolds.Look(passengers, ref aboard, "PhobosPassengersKept", after: true);
     }
 }
 

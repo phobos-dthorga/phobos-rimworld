@@ -4,6 +4,36 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.802.1] - 2026-12-20 - Draft
+
+Six faults found by the mid-work review of 20 Dec 2026 (the owner's go: "go ahead with the narrow review"; its record is
+docs/development/mid-work-review-2026-12-20.md): two in the owner's log and newest save, two by reading the saving of the newest work, and
+two by reading copies of one rule that had drifted apart. No setting is new or has a new default.
+
+### Fixed
+
+- **An animal in a road party's or a coaster's trade goods is saved once**: saving while such a trader held animals wrote each of them
+  twice, so the next load gave errors and could leave two of one animal. Saves that already hold such a pair are put right as they load.
+- **People on a passage by sea are saved once**: saving during a voyage and loading again could make two of each passenger when they
+  landed. A save made at sea before this is put right as it loads.
+- **A digging machine waiting for a driver still calls for one after a load**, where it used to say it was waiting while nobody came.
+- **A cargo net keeps what it holds through a save**: loading a game with a cargo net in it gave an error, and the net came back empty.
+  Nets now load with their goods.
+- **Renewing a digging tool takes all of its steel**: a builder who found only a small stack nearby renewed the tool for what that stack
+  held. The builder now fetches from a stack with enough, and waits when there is none.
+- **An aircraft sent somewhere else forgets its rolling landing**: after a rolling landing was ordered and then a new place to fly to, engines
+  switched off in the air no longer skip the look for a clear spot nearby.
+
+### Save compatibility
+
+- Safe mid-game. A net already loaded empty stays empty: what it held was lost at that load.
+- The first load of a save that holds an animal or a passenger twice still shows the old errors once; save again and they are gone.
+
+### For modders
+
+- WorldPawnHolds.Look, in Phobos.Framework.Persistence: for a store of yours that saves its contents in full and may hold pawns the world
+  keeps. Call it before and after your own Scribe_Deep.Look of the store. New saved keys: PhobosRoad_StockPawns, PhobosPassengersKept.
+
 ## [0.802.0] - 2026-12-20 - Draft
 
 Slice fa-s4.4, step 4 of slice fa-s4 (FA29 and FA36 of the faction attacks record), which finishes slice fa-s4: what a town loses while it gathers

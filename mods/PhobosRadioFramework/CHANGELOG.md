@@ -5,6 +5,25 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.524.1] - 2026-12-20 - Draft
+
+Four faults found by the mid-work review of 20 Dec 2026 (the owner's go: "go ahead with the narrow review"), by reading copies of one rule
+that had drifted apart and the saving of the newest work. No setting is new or has a new default.
+
+### Fixed
+
+- **Notices and referrals come only from towns in reach on the same world layer**: with a home in orbit, a town on the ground could be
+  measured wrongly, giving errors and letters from towns out of reach. A notice now also comes only from a town on the ground.
+- **A client's carrier who cannot get in no longer leaves people behind**: while nobody could walk into your home, a new person was made
+  for each hourly try and left out in the world. Each is now let go when the try fails.
+- **The Ledger's Industry page starts empty in a newly loaded game**, where it could show towns heard of in the game played before, until
+  the first hour passed.
+- **A reconnaissance picture forgets a town that has since been destroyed**, so a save no longer names a place that is gone.
+
+### Save compatibility
+
+- Safe mid-game.
+
 ## [0.524.0] - 2026-12-20 - Draft
 
 Slice fa-s4.1, step 1 of slice fa-s4 (FA37), with D'thorga Framework 0.799.0. No setting is new or has a new default.

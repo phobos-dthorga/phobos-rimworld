@@ -48,6 +48,9 @@ still waiting to be fixed when written up here.
 | Your code acts on another mod's maps after it renames a type | "Type not found" read as "not that mod's" | With the mod active, fall back to the safe side |
 | A caravan at another mod's trader gets the trader's own buttons and none of yours | Not a fault: a case nobody foresaw, as buttons that ask "is a town here?" | Ask "is a trader of another faction here?" |
 | A building turns, but a fan, gauge or light drawn on it stays put | Pieces placed by an offset measured facing north | Turn each offset, and the piece, by the building's facing |
+| "SaveableFromNode exception ... Constructor on type ThingOwner not found" at every load, and a container that comes back empty | Extra arguments on `Scribe_Deep.Look` that match no constructor | Give only the holder |
+| "Exception registering Verse.Pawn ... same key has already been added" at a load, then two of one animal or person | A world pawn held in a container of yours that saves its contents in full | Save such pawns by reference, as the game's trader stock does |
+| A job done with less than it costs | A check that set the refusal's words and did not return | Return `null` when there is not enough |
 | "Exception printing ... at MapDrawer.MapMeshDirty" once, as a save loads | Work started from drawing asked for a redraw while the map was still being drawn | Note the redraw, and ask for it at the next frame |
 | A building put over your pipes leaves them under it; two of your pipe pieces end up on one cell | The game's wipe rule knows only its own conduits and its replace tags | Tell the game what your building takes up, and give same-kind pieces a replace tag |
 
@@ -635,6 +638,59 @@ from a `MapComponentUpdate` or a tick: the game runs neither while a long event 
 then. Keep the work itself, so the picture printed now is as right as it can be; only the redraw waits.
 
 **Ours:** D'thorga Framework's pipes, at the owner's load of 18 Dec 2026, fixed in Framework 0.777.2 (`UndersideRule.RedrawsNow`).
+
+## Arguments on a saved container that match no constructor
+
+**What you see.** At every load, a red "SaveableFromNode exception: System.MissingMethodException: Constructor on type" naming
+`Verse.ThingOwner`, then "not found", with your class's `ExposeData` in the trace. Then the container is empty: whatever your building or
+comp held is gone, and nothing says so afterwards.
+
+**Why.** `Scribe_Deep.Look(ref held, "label", args)` hands your extra arguments to the game, which makes the object at a load by asking
+.NET for a constructor taking exactly those arguments (the trace shows `ScribeExtractor.SaveableFromNode` calling
+`RuntimeType.CreateInstanceImpl`). That lookup does not fill in a constructor's default values as the compiler does when you write
+`new ThingOwner<Thing>(this, false)`. So `Scribe_Deep.Look(ref held, "label", this, false)` compiles, saves without complaint, and
+fails only when read back. A line such as `held ??= new ThingOwner<Thing>(this)` after it hides the failure: the load carries on with
+an empty container.
+
+**The fix.** Give only the holder: `Scribe_Deep.Look(ref held, "label", this)`. The container saves its own settings (how many stacks
+it takes among them), so nothing else is needed. And **read the log after a load with something in the container**, not only with it
+empty: the error is there both times, but only the full one loses anything you would notice.
+
+**Ours:** D'thorga Framework's cargo net, found in the owner's log on 20 Dec 2026 and fixed in Framework 0.802.1; every other holder of
+ours gave the holder alone.
+
+## A world pawn saved a second time by your own container
+
+**What you see.** At a load, "Exception registering Verse.Pawn ... An item with the same key has already been added", once or more for
+the same animal or person. Later, two of them: one in a caravan, one somewhere else.
+
+**Why.** The game saves every pawn out in the world in full, in its own list (`WorldPawns`). Putting such a pawn into a `ThingOwner` of
+yours does not take it off that list. If your container also saves its contents in full (the default, `LookMode.Deep`), the pawn is
+written twice, and the next load builds two pawns with one ID. Caravan members are world pawns; so is anything you pass to the world
+yourself, such as a trader's animals. The game's own trader stock (`Settlement_TraderTracker`) and transport pods
+(`ActiveTransporterInfo`) avoid it the same way: as they save, they take pawns out of the container, write only who they are
+(`LookMode.Reference`), and put them back.
+
+**The fix.** Do as the game does. For a container of pawns only, `LookMode.Reference` from the start is enough, as a caravan's own list
+is. For a mixed one, take the world's pawns out for the moment of saving and write them by reference under a second label. Ours is
+`WorldPawnHolds.Look` in D'thorga Framework, which also mends a save that already holds a pair. **Look for it by saving with an animal in
+the container and searching the save for its ID**: it should be there once in full.
+
+**Ours:** a road party's trade stock and passengers on a passage by sea, found on 20 Dec 2026 (one bison was in the owner's save twice)
+and fixed in Framework 0.802.1.
+
+## A refusal that sets its words and carries on
+
+**What you see.** A job is done with less than it should cost: a tool renewed for three steel when it needs ten.
+
+**Why.** A work giver's check read `if (supply == null || supply.stackCount < needed && !forced) { JobFailReason.Is(...); if (supply ==
+null) return null; }`. The short stack set the refusal's words, but only the missing stack returned, so the job was made anyway and took
+whatever the stack held. `JobFailReason.Is` only says why; it stops nothing.
+
+**The fix.** Look for a stack that holds enough (a validator on the search), and return `null` whenever none is found. Where a job
+may take from several stacks, queue them, as the game's own hauling to a blueprint does.
+
+**Ours:** renewing a digging tool, found on 20 Dec 2026 by reading it beside its near-copy, and fixed in Framework 0.802.1.
 
 ## Catching these before players do
 

@@ -41,14 +41,17 @@ public class WorkGiver_PhobosRenewTool : WorkGiver_Scanner
         {
             if (other != pawn && other.CurJobDef == ToolArmJobDefOf.PhobosVehicleSystems_RenewTool && other.CurJob.targetA.Thing == vehicle) return null;
         }
-        Thing? supply = Phobos.Framework.Items.ItemFinder.FindNearest(pawn, stuff);
-        if (supply == null || supply.stackCount < figures.renewCount && !forced)
+        // The nearest stack that holds the whole count (Framework 0.802.1). Before, the nearest stack of any size was taken and a short one
+        // only set the refusal's words: the job was made anyway, and the tool was renewed for whatever the stack held, three steel for ten.
+        int needed = figures.renewCount;
+        Thing? supply = Phobos.Framework.Items.ItemFinder.FindNearest(pawn, stuff, validator: thing => thing.stackCount >= needed);
+        if (supply == null)
         {
             JobFailReason.Is("PhobosVehicleSystems_NoSupply".Translate(stuff.label.Named("SUPPLY")));
-            if (supply == null) return null;
+            return null;
         }
         Job job = JobMaker.MakeJob(ToolArmJobDefOf.PhobosVehicleSystems_RenewTool, vehicle, supply);
-        job.count = System.Math.Min(figures.renewCount, supply!.stackCount);
+        job.count = needed;
         return job;
     }
 }

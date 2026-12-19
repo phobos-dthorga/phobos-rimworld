@@ -760,6 +760,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         Vector3 c = cell.ToVector3Shifted();
         (targetX, targetZ) = Clamped(c.x, c.z);
         landCell = IntVec3.Invalid;
+        // As circling and the two passes do (Framework 0.802.1): a rolling landing ordered earlier is given up with its spot, or an engine
+        // switched off in the air later would not look for a clear spot nearby.
+        landRolling = false;
         if (state == FlightState.Settling) state = FlightState.LiftingOff;
         else LeaveOrbit();
         FleckMaker.Static(cell, Vehicle.Map, FleckDefOf.FeedbackGoto);

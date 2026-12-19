@@ -789,7 +789,14 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
         Scribe_Values.Look(ref workDone, SavePrefix + "WorkDone");
         Scribe_Values.Look(ref loadedThisRun, SavePrefix + "Loaded");
         Scribe_Values.Look(ref loadedKilograms, SavePrefix + "LoadedKg");
-        if (Scribe.mode == LoadSaveMode.PostLoadInit && waiting) DriverCalls.Call(Vehicle.MapHeld, this, true);
+    }
+
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        // The call for a driver is not saved with the map: one waiting when the game was saved calls again, as a field run's does. Here,
+        // not as the save is read (Framework 0.802.1): the machine is on no map yet then, so the call went nowhere and nobody ever came.
+        if (waiting) DriverCalls.Call(Vehicle.Map, this, true);
     }
 
     public override string CompInspectStringExtra()

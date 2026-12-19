@@ -361,6 +361,11 @@
               "repository": "phobos-companion",
               "mod": "D'thorga Companion",
               "version": "0.199.0"
+            },
+            {
+              "repository": "phobos-companion",
+              "mod": "D'thorga Companion",
+              "version": "0.199.1"
             }
           ]
         }

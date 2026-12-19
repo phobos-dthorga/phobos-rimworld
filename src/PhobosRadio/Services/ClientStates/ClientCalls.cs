@@ -179,6 +179,7 @@ public static class ClientCalls
         Find.WorldPawns.PassToWorld(carrier);
         if (!ComesHere.ToVisit(carrier, home, F.bringVisitTicks))
         {
+            ComesHere.LetGo(carrier);
             call.pickupArrives = Now + GenDate.TicksPerHour;
             return;
         }

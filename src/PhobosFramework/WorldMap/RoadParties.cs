@@ -236,8 +236,15 @@ public sealed class RoadPartyTrader : ITrader, IThingHolder, IExposable
     public void ExposeData()
     {
         Scribe_Defs.Look(ref kind, "PhobosRoad_TraderKind");
+        // Animals and people in the stock are the world's own (Stock passes them to it), so they are saved here by who they are, never a
+        // second time in full (Framework 0.802.1: one bison was in the owner's save twice).
+        Phobos.Framework.Persistence.WorldPawnHolds.Look(stock, ref stockPawns, "PhobosRoad_StockPawns", after: false);
         Scribe_Deep.Look(ref stock, "PhobosRoad_Stock", this);
+        Phobos.Framework.Persistence.WorldPawnHolds.Look(stock, ref stockPawns, "PhobosRoad_StockPawns", after: true);
     }
+
+    /// <summary>The stock's world pawns, only for the moment of saving and loading (<see cref="Phobos.Framework.Persistence.WorldPawnHolds"/>).</summary>
+    List<Pawn>? stockPawns;
 
     /// <summary>What is left when the party is gone from the map; pawns in the stock are world pawns and stay as the game keeps them.</summary>
     internal void Clear()

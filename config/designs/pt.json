@@ -31,13 +31,14 @@
     },
     {
       "id": "pt-s2",
-      "name": "Her deck plating drawn at three scales, offered on the Picks page and judged in play",
+      "name": "All three of her floors drawn together at the scale used now, colour and grain from an AI try, offered on the Picks page and judged in play",
       "state": "firm",
       "go": "waits",
       "after": [
         "pt-s1"
       ],
       "rows": [
+        "PT3",
         "PT4",
         "PT5",
         "PT6"
@@ -48,30 +49,19 @@
         "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/",
         "assets/records/PhobosSubmarines/",
         "assets/phobos-submarines/requests/",
-        "mods/PhobosSubmarines/CHANGELOG.md"
+        "mods/PhobosSubmarines/CHANGELOG.md",
+        {
+          "repository": "phobos-modkit",
+          "path": "python/phobos_modkit/"
+        }
       ]
     },
     {
       "id": "pt-s3",
       "name": "Colour and grain from an AI try, then her mat and wood deck redrawn with it",
-      "state": "firm",
-      "go": "waits",
-      "after": [
-        "pt-s2"
-      ],
-      "rows": [
-        "PT3"
-      ],
-      "touches": [
-        {
-          "repository": "phobos-modkit",
-          "path": "python/phobos_modkit/"
-        },
-        "scripts/art/",
-        "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/",
-        "assets/records/PhobosSubmarines/",
-        "mods/PhobosSubmarines/CHANGELOG.md"
-      ]
+      "state": "merged",
+      "into": "pt-s2",
+      "rows": []
     },
     {
       "id": "pt-s4",

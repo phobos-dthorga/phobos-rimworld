@@ -5,6 +5,10 @@
       "note": "Only with \"Note what is seen in play\" on in D'thorga Framework's settings (a testing setting, off by default; the owner has it on)."
     },
     {
+      "method": "GameMeterMaps.*",
+      "note": "Only while a tool is recording: the per-map meter's patches go in when a tool reads its counter and come out when it stops, so this is the recording's own cost and no part of ordinary play (src/PhobosFramework/Debug/GameMeterMaps.cs). Take it off our mods' share before comparing with a recording made before Framework 0.725.0."
+    },
+    {
       "method": "Phobos.LocalFixes.*",
       "note": "A fix for the owner's own game, kept in .local and not shipped; its code is in no public repository."
     }

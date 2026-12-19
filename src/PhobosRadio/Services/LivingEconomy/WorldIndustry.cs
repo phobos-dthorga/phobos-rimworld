@@ -24,6 +24,9 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
 
     public GameComponent_PhobosIndustry(Game game)
     {
+        // A new game or a load (Radio 0.524.1): what the last game heard and worked out goes now, not at this game's first hour, so the
+        // Ledger's Industry page never shows another game's towns while this one is paused.
+        WorldIndustry.NewGame();
     }
 
     public static GameComponent_PhobosIndustry? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosIndustry>();
@@ -116,6 +119,19 @@ public static class WorldIndustry
 
     /// <summary>What the colony has heard of each town's goods, by town key: the figures of the last pass it heard of the town in, and that quadrum.</summary>
     public static IReadOnlyDictionary<string, IndustryHeard> Heard => heard;
+
+    /// <summary>Forgets everything kept for the game before, as its store is made.</summary>
+    internal static void NewGame()
+    {
+        session = null;
+        ground.Clear();
+        ways.Clear();
+        factions.Clear();
+        hostile.Clear();
+        towns.Clear();
+        heard.Clear();
+        Version++;
+    }
 
     /// <summary>One game hour, called from the living economy's own hourly pass after its turn.</summary>
     internal static void Hourly(GameComponent_PhobosEconomy economy)

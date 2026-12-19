@@ -520,7 +520,7 @@
       "source": "save",
       "select": {"component": "Phobos.Framework.Rooms.GameComponent_PhobosRooms", "list": "PhobosRooms_Ledgers"},
       "read": {"closed": "PhobosRoom_Closed", "key": "PhobosRoom_Key", "host": "PhobosRoom_Host", "map": "PhobosRoom_OpenMap"},
-      "fault": "closed == True and map != None",
+      "fault": "closed == True and map != None and map != \"null\"",
       "says": "room {key} of {host} is closed and still names {map}",
       "why": "Rooms that close, RL9: closing removes the room's map only after everything is held, and forgets it. A closed room naming a map means the map was kept, or the room was opened again without being marked open: either way two places may hold its things."
     },

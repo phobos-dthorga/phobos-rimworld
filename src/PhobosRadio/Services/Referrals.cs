@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Linq;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -45,7 +46,7 @@ public static class Referrals
         long now = Find.TickManager.TicksAbs;
         if (now - lastAt < (long)(EveryDays * GenDate.TicksPerDay) || !Rand.Chance(DailyChance)) return;
         Settlement? town = Find.WorldObjects.Settlements.Where(static town => town.Faction is { IsPlayer: false } faction && !faction.HostileTo(Faction.OfPlayer) && FactionDoctors.Talks(faction)
-                && TownPost.Nearest(town) is { } home && Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile) <= ReachTiles
+                && TownPost.Nearest(town) is { } home && WorldPlaces.TilesApart(home.Tile, town.Tile) <= ReachTiles
                 && MailedAdvice.LevelAt(town) is > 0 and var theirs && ReferralRule.Writes(MailedAdvice.LevelAt(home), theirs)).RandomElementWithFallback();
         if (town == null || TownPost.Nearest(town) is not { } near) return;
         lastAt = now;

@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Linq;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -51,7 +52,8 @@ public static class Notices
         long now = Find.TickManager.TicksAbs;
         if (now - lastAt < (long)(EveryDays * GenDate.TicksPerDay) || !Rand.Chance(DailyChance)) return;
         Settlement? town = Find.WorldObjects.Settlements.Where(static town => town.Faction is { IsPlayer: false } faction && !faction.HostileTo(Faction.OfPlayer) && FactionDoctors.Talks(faction)
-                && TownPost.Nearest(town) is { } home && Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile) <= ReachTiles).RandomElementWithFallback();
+                && WorldPlaces.OnSurface(town.Tile) && TownPost.Nearest(town) is { } home
+                && WorldPlaces.TilesApart(home.Tile, town.Tile) <= ReachTiles).RandomElementWithFallback();
         if (town == null || TownPost.Nearest(town) is not { } near) return;
         var kind = (NoticeKind)Rand.Range(0, 3);
         lastAt = now;

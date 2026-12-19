@@ -1,0 +1,135 @@
+# Mid-work review (20 Dec 2026)
+
+**Status (20 Dec 2026):** done as a narrow review. Ten faults fixed (Framework 0.802.1, Signals and Society 0.524.1), two false alarms
+of our own checks put right, and five cards on the Decisions page (`rv-` ids) for what is the owner's to choose. What it did not read is
+listed at the end.
+
+The owner's idea (20 Dec 2026): with "huge swathes of changes and additions" going in, "take a review of things in the middle of it all,
+see where we are standing, see if anything needs a sudden change in how we are doing things, maybe a bit of a bug review". The agent
+proposed a narrow review over a read of everything, and the owner said "go ahead with the narrow review". Tags: **[C]** read in this
+repository's code, tools or the owner's files on 20 Dec 2026; **[A]** the agent's view, for the owner to revise.
+
+## Read this first
+
+- **The gate holds** [C]: 1,003 commits in 14 days, no failed test row, and the save code of the newest work read sound.
+- **Two faults wrote one pawn into a save twice** [C]: an animal in a road party's trade stock, and passengers on a passage by sea. The
+  owner's newest save (PG5) held one bison twice from the first. Both are fixed, and a save that holds such a pair is mended as it loads.
+- **The other faults were small** [C]: a cargo net loaded empty, a tool renewed for too little steel, and edge cases.
+- **The widest gap is between built and judged** [C]: 2,434 test rows, 82 with the owner's pass, 893 seen working by the tools.
+  Of rows whose feature notes itself, about six in ten from Framework 0.600 on have never once been seen in a save.
+- **Reading drifted copies finds faults cheaply** [A]: 81 families read, three faults, and ten rules worth gathering into one place.
+
+## Where things stood [C]
+
+| What | Figure |
+| --- | --- |
+| Commits in the 14 days before | 1,003 |
+| Our C# | about 232,000 lines of code in 3,145 files |
+| Largest file | `CompPhobosVehicleSystems.cs`, 4,089 lines; the next is 1,762 |
+| Test list | 2,434 rows: 82 passed, 9 in part, 0 failed; 893 seen working |
+| Rows the tools can never see (no note names them) | 489 |
+| Design slices | 88; nine with a go and not built, five waiting only for a go |
+| Repeated code | 812 families, about 8,900 lines; 98 drifted, 81 of them in `src/` |
+| Raw world-distance calls outside `WorldPlaces.TilesApart` | 122 |
+| Our mods' share of ticking, recording of 18 Dec | 14.1%, of which about 9% was the recording's own meter (below) |
+
+## What was read, and how
+
+| Part | How | Result |
+| --- | --- | --- |
+| Drifted copies | `code repeats`, then every member of the 81 families in `src/` read beside its siblings | Three faults fixed, two for the owner (cards), ten merges proposed |
+| Saving and loading, Signals and Society | The files changed in ten days that save anything, read for what the saved-fields test cannot see | Sound; four small faults, three fixed |
+| Saving and loading, Framework, Vehicles, Submarines | The same | Two faults that save a pawn twice and one state lost at a load, all fixed; two low ones left |
+| The owner's log and newest save | `triage-log.py`, `query-save.py checks`, `test-pass.py report` | The cargo net fault; two false alarms of ours |
+| The performance recording | `perf.py savings` | The largest row was the recording's own cost |
+
+## Fixed
+
+| Fault | Where | Found by | Version |
+| --- | --- | --- | --- |
+| An animal in a road party's or coaster's trade stock was saved twice, by the world and by the stock | `WorldMap/RoadParties.cs`, `Persistence/WorldPawnHolds.cs` | Save review, then the owner's save | Framework 0.802.1 |
+| Passengers on a passage by sea were saved twice the same way | `WorldMap/Passage.cs` | Save review | Framework 0.802.1 |
+| A dig run waiting for a driver called for one while its machine was on no map yet, so after a load nobody came | `Dig/CompPhobosDigRun.cs` | Save review | Framework 0.802.1 |
+| A cargo net loaded empty, with an error at every load: its save line gave two arguments no constructor takes | `Sling/CargoNet.cs` | The owner's log | Framework 0.802.1 |
+| A digging tool was renewed for whatever the nearest stack held | `Dig/RenewToolJobs.cs` | Drifted copies | Framework 0.802.1 |
+| `FlyTo` kept an earlier rolling landing's flag, which every sibling order clears | `Flight/CompPhobosFlight.cs` | Drifted copies | Framework 0.802.1 |
+| Notices and referrals measured distance across world layers; work by post already did not | `Services/Notices.cs`, `Referrals.cs` | Drifted copies | Signals and Society 0.524.1 |
+| A client's carrier or lent person who could not get in left a generated person in the world each hour | `ClientStates.Service.cs`, `ClientCalls.cs`, `ComesHere.LetGo` | Save review | Signals and Society 0.524.1 |
+| World industry's session stores were cleared at a game's first hour, not at its start | `LivingEconomy/WorldIndustry.cs` | Save review | Signals and Society 0.524.1 |
+| A recon picture saved a reference to a destroyed town | `Recon/ReconPicture.cs` | Save review | Signals and Society 0.524.1 |
+
+Three of these are on the modders' mistakes page (`docs/modding/mistakes.md`): the pawn saved twice, the container's arguments, and
+the refusal that carried on.
+
+## False alarms of our own checks, put right
+
+- **"A closed room names no open map"** flagged the Osprey's cabin on the owner's newest save. A reference saved empty is written as
+  the text `null`, which the rule read as a map. The rule now leaves that text out (`config/checks.json`). **For a next game:** the
+  kit's reader could turn an empty reference into no value for every rule; until then each rule on a reference says so itself.
+- **"A piston engine warns before its battery cannot start it"** flagged two notes of 8 and 12 Dec. Framework 0.705.0 already says
+  "all at once" when a battery goes past its warning in one step; the order rule now starts from that version
+  (`config/test-evidence.json`).
+- **The per-map meter** (`GameMeterMaps`) was the largest row of the savings report, about 9% of ticking. It runs only while a tool
+  records, so it is the recording's cost, not play's: noted in `config/performance-notes.json`. Our mods' share in that recording is
+  then nearer 5% than 14% [A: by subtraction, not measured apart].
+
+## Left for the owner, as cards
+
+| Card | Question | The agent's lean [A] |
+| --- | --- | --- |
+| `rv-heard-saved` | Save what the colony has heard of each town's goods? Today the Ledger's Industry page is empty after every load until the quadrum's pass ends | Save it |
+| `rv-distance-guard` | Hold every world-distance call to the one layer-safe helper? 122 calls measure raw | A code guard now, the calls moved as each file is next touched |
+| `rv-marine-radar-land` | Should high ground hide a boat from a carried marine radar, as it hides ground contacts? | Yes |
+| `rv-systems-file` | Split `CompPhobosVehicleSystems.cs` by concern, with no change in behaviour? | Yes, as partial files |
+| `rv-judging-pace` | How should rows seen working reach a verdict, with building far ahead of judging? | A short list of the newest seen rows each session's end |
+
+## Faults seen and not fixed [C]
+
+Each needs more reading than a narrow review gives, or is a choice.
+
+- **A desk errand still queued when the game is saved is lost without a word** (`Services/RadioDeskCall.cs`, `Work/DeskErrand.cs`): the
+  errand is saved only once its job starts. After a load the colonist sits at the desk and nothing is sent. The smallest fix ends the
+  job with a "send it again" message.
+- **A runner's letter still offers "Yes" after its town turned hostile or was destroyed** (`Services/WordOfMouth.cs`, beside
+  `RadioRegion.cs`, which greys it). Not traced whether the request is dropped later.
+
+## Worth gathering into one place [A]
+
+From the drifted copies, most valuable first; none is a fault today, each is where the next one would come from.
+
+1. Notices, referrals and work by post: one "friendly town in reach of a home with a station" query and one pacing helper.
+2. Five right-click providers (walk-ins, hull hatches, cabins, two talk orders): one drafted-or-not block and one "who can reach" loop.
+3. `TerritoryRule.CloseGaps` and `NarrowSea`: one grow-and-shrink wave.
+4. Eight Defs' lazy worker getter round `DefWorkers.Make`.
+5. Four "average a figure over a role's parts" loops in `CompPhobosVehicleSystems` and `CompPhobosMachine`.
+6. Four desk menus that ask `RadioRoutes.AtDesk`, show the refusal, else order the job.
+7. `CannotTip` and `CannotGrab`: five shared refusals.
+8. Data relays and mailboxes: one "caravan pays and fits a thing at a repeater site" rule.
+
+## The pawn saved twice [C]
+
+The game writes every pawn out in the world in full, in its own list. A store of ours that held such a pawn and saved its contents in
+full wrote it a second time. A load then made two pawns with one ID: an error each, and a twin for good once the second was handed back
+to the world (a passage landing, or the player buying the animal).
+
+- **Seen in the owner's save**: PG5 holds `Bison52313954` under the world's pawns and under a road party's `PhobosRoad_Stock`; the log of
+  20 Dec shows its "same key has already been added" error eight times over two loads.
+- **The fix** is the game's own way (its trader stock and transport pods): as a save is written, the world's pawns leave the store and
+  are written by who they are. `WorldPawnHolds.Look` does it for both stores and mends a pair already saved.
+- **The first load of such a save still shows the errors once**: they come before anything of ours runs. Saving again clears them.
+- **Not done: a save check for it.** A rule "no thing is in a save twice" belongs in `config/checks.json` under the rule that a fault's
+  check comes with its fix; the checks cannot yet count one ID across the whole save. It would need that in the kit first, for every game.
+
+## Framework's saving: two low ones left [C]
+
+- **A room ledger's stowage is empty between loading and the after-load step** (`Rooms/PhobosRoomLedger.cs`), for a ledger saved on 15
+  or 16 Dec. No caller of ours asks in that moment.
+- **A finished staged frame never tries again to become its vehicle** (`Buildings/StagedBuild.cs`), after a failed try or a Def that
+  lost stages; and it destroys the frame before it spawns what it becomes.
+
+## What it did not read
+
+- Any code outside the drifted families and the saving code changed in ten days: most of the 232,000 lines.
+- Signals and Society's older saving code (radar, jammers, joint research, the radio log), and about ten newer files skimmed only.
+- Art, Defs and texts: the gate's own checks cover those.
+- Nothing was run in the game. A fix here is built and gated, and waits for play like any other.

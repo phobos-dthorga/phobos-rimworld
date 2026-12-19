@@ -28,6 +28,13 @@ public static class ComesHere
         return true;
     }
 
+    /// <summary>Somebody made only for this trip could not come in (Radio 0.524.1): they are let go, so a trip tried again each hour does not
+    /// leave one more person out in the world every time. Never for somebody the game already knew.</summary>
+    public static void LetGo(Pawn pawn)
+    {
+        if (!pawn.Spawned && Find.WorldPawns.Contains(pawn)) Find.WorldPawns.RemoveAndDiscardPawnViaGC(pawn);
+    }
+
     /// <summary>They are one of the colony's from now on. False where there is no way in just now.</summary>
     public static bool ToStay(Pawn pawn, Map home) => Arrives(pawn, home, Faction.OfPlayer);
 
