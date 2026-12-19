@@ -1,6 +1,6 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (19 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s8): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); noise, and slices 4 and 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
+**Status (20 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s8): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; noise, and slices 4 and 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
 agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring.
 
 **The owner's words**, 11 Dec 2026: "I wish to explore the idea of giving buildings the ability to work much like our vehicles do already with
@@ -436,6 +436,30 @@ Framework 0.795.0, Signals and Society 0.523.0; slice `ms-s3.2`.
   `PhobosStandbyBattery_ShedDepth`. The upgrade tables are worked out again after a load, never saved.
 - **Cost to run, by the radio's rules**: one look every 250 ticks for each station or radioisotope generator, and an unchanged one rests
   (`MachineRest`), as every building machine does; no tick of its own was added. A recording is still to measure it (step 4).
+
+#### The recording of 20 Dec 2026, after steps 1 and 2
+
+The owner's recording "Requested by the Excavator design record before further progress is made" (20 Dec 2026 05:34, 60 s, 29 ticks a second,
+save PG5, one map, Framework 0.804.1 installed), read against the 18 Dec one (31 ticks a second) with `perf.py mod` and `callers`. Each figure is ms on
+the main thread over the 60 s. **No new code ran for this reading.**
+
+| Line | 18 Dec | 20 Dec | Reading |
+| --- | --- | --- | --- |
+| **Vehicles' look** (`CompTickRare`) | 159 | 152 | **Flat**, about 0.087 ms a tick, still nearly twice the 0.05 ms budget. The comms cut (`Input_Comms`, 49 to 36) paid for the hydraulics and tracks readings added since, and no more |
+| **Cold-start alert** (`Alert_PhobosColdStart.Collect`) | none | 192 | The map was cold this time. The alert had no recheck interval, so at every report it asked every parked vehicle `CanDraft`, which brings the vehicle's systems up to date. **Fixed in Framework 0.804.6**: once a rare tick, as the other vehicle alerts |
+| `CanDraft` | 63 | 191 | Nearly all of it the cold-start alert (above), in the alerts column |
+| `UpdateNow` | 211 | 325 | 191 of it from the alert; the rest the selected vehicle's buttons, as on 18 Dec |
+| The core's systems advancing (`MachineSystemWorker.Advance`) | 84 | 103 | Vehicles and buildings together; this recording does not part them |
+| Stations' standby batteries (`MapComponent_PhobosStandby` and the batteries' own settling) | 65 + 46 | 86 + 87 | Up with step 2's ageing and cold; about 0.1 ms a tick together. **The next cost to look into** |
+| Chemistry's plants at rest (`SteadyLook`) | 34 | 37 | Flat; a works was running (`ProcessPlant` shows, 23 ms) |
+| The Fossor | none | about 9 | Its arm drawn and turned (`CompPhobosToolArm`); **no digging or quarrying line**, so it stood idle |
+| Chipper, computers, generator halls, radioisotope generators | none seen | none seen | Too small to show, or not on this map |
+| The game meter (`GameMeterMaps`, mostly `Stopwatch`) | about 3,100 | about 3,700 | Only while a recording listens; players never pay it. Read our total share without it |
+
+- **What this settles**: the new working-machine readings cost no more than the cut that went in before them, and the one regression found was an old
+  alert meeting a cold map.
+- **What it leaves for step 4**: a Fossor at work (digging or quarrying), the chipper, a running computer and a generator hall still have no line. The
+  next recording wants those working, on a cold map too, to see the alert's fix.
 
 ### The finishing plan (18 Dec 2026)
 

@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.804.6] - 2026-12-20 - Draft
+
+The cold-start alert's cost, found in the owner's performance recording of 20 Dec 2026 ("Requested by the Excavator design record before
+further progress is made"), read in docs/development/machine-systems.md, "The recording of 20 Dec 2026, after steps 1 and 2". No setting is
+new or has a new default.
+
+### Fixed
+
+- **The cold-start alert costs far less on a cold map**: while a cold snap holds or it is bitterly cold, the alert that names parked vehicles
+  which would not start now checks them once every few seconds, as the other vehicle alerts do, instead of every time the alerts are drawn.
+  It names the same vehicles for the same reasons, since a vehicle's systems only change at that pace anyway.
+
+### Save compatibility
+
+- Safe mid-game; nothing saved changes.
+
 ## [0.804.5] - 2026-12-20 - Draft
 
 Two of the four low faults the mid-work review of 20 Dec 2026 saw and left, fixed (docs/development/mid-work-review-2026-12-20.md, "Framework's

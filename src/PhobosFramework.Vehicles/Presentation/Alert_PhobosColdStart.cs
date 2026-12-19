@@ -20,6 +20,13 @@ public class Alert_PhobosColdStart : Alert_PhobosNamed
 
     protected override TaggedString Intro => "PhobosVehicleSystems_ColdStartIntro".Translate();
 
+    /// <summary>
+    /// Rechecked once a rare tick, as the other vehicle alerts are (Framework 0.804.6): asking a vehicle whether it starts brings its systems
+    /// up to date, which on a cold map, every report, cost about 190 ms a minute in the owner's recording of 20 Dec 2026. A vehicle's own
+    /// readings move only at its rare tick anyway, so nothing is seen later than it was.
+    /// </summary>
+    protected override int RecheckTicks => GenTicks.TickRareInterval;
+
     protected override void Collect()
     {
         foreach (Map map in Find.Maps)
