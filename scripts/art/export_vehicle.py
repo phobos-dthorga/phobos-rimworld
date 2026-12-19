@@ -280,10 +280,11 @@ def part_kinds(image, labels, main_hue, accent_hue, min_saturation=MIN_SATURATIO
 
 
 def separate_paint(image, main_hue, accent_hue, min_saturation=MIN_SATURATION, per_pixel=False, labels=None, repair=False,
-                   main_max_saturation=1.0, line=None, settle_faint=False):
+                   main_max_saturation=1.0, line=None, settle_faint=False, grow=None):
     """(grey-painted texture, mask, default colours). Each paint is scaled on its own, so its grey fills the shader's range and its
     default colour gives the master's tone back. Paint is decided by region (region_kinds) unless per_pixel asks for the old rule, kept
-    for comparison only."""
+    for comparison only. grow, (kind, hue range, saturation floor, darkest value), runs grow_paint_by_colour last, for a body whose
+    one paint is drawn darker than the outline floor at its ends."""
     source = image.load()
     width, height = image.size
     if per_pixel:
@@ -307,6 +308,8 @@ def separate_paint(image, main_hue, accent_hue, min_saturation=MIN_SATURATION, p
             if settle_faint:
                 settle_doubtful_paint(image, kinds, flat_parts, min_saturation, None if settle_faint is True else settle_faint)
         absorb_paint_coloured_edges(image, kinds, main_hue, accent_hue, min_saturation, main_max_saturation, flat_parts)
+    if grow:
+        grow_paint_by_colour(image, kinds, *grow)
     groups = {'main': [], 'accent': []}
     for y in range(height):
         for x in range(width):
@@ -402,6 +405,40 @@ def settle_doubtful_paint(image, kinds, parts, min_saturation, band=None):
                 kinds[member] = was[member]
                 del was[member]
     return len(was)
+
+
+def grow_paint_by_colour(image, kinds, kind, hues, min_saturation, darkest):
+    """Grow one paint through every opaque pixel joined to it, a touching pixel at a time, that has its hue (degrees, lo to hi) and at
+    least min_saturation, however dark down to darkest (value, 0 to 1). For a body whose only paint is a strongly coloured line on a
+    colourless one (the strategic submarine's rust-red waterline band on her near-black casing, 20 Dec 2026): the band is drawn darker
+    than OUTLINE_VALUE where it tapers out at bow and stern and where panel lines cross it, so regions left those pixels unpainted and they
+    stayed red under any colour. With nothing else of that hue on the body, joining by colour alone cannot reach her casing, which is why
+    no part map limits it. Changes kinds in place and returns how many pixels it painted."""
+    width, height = image.size
+    source = image.load()
+    painted = 0
+
+    def fits(index):
+        red, green, blue, alpha = source[index % width, index // width]
+        if alpha < 128:
+            return False
+        hue, saturation, value = colorsys.rgb_to_hsv(red / 255, green / 255, blue / 255)
+        return saturation >= min_saturation and value >= darkest and hues[0] <= hue * 360 <= hues[1]
+
+    queue = [index for index, here in enumerate(kinds) if here == kind]
+    head = 0
+    while head < len(queue):
+        here = queue[head]
+        head += 1
+        x, y = here % width, here // width
+        for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if 0 <= nx < width and 0 <= ny < height:
+                there = ny * width + nx
+                if kinds[there] is None and fits(there):
+                    kinds[there] = kind
+                    painted += 1
+                    queue.append(there)
+    return painted
 
 
 PAINT_EDGE_REACH = 3        # master pixels: a paint-coloured pixel this close to paint is the paint's own line or rim
@@ -652,7 +689,7 @@ def export_body(master, out, name, cells_long, draw, main_hue, accent_hue, min_s
 
 
 def repaint_body(master, like, out, name, main_hue, accent_hue, min_saturation=MIN_SATURATION, holes=(), paint='regions',
-                 main_max_saturation=1.0, settle_faint=False):
+                 main_max_saturation=1.0, settle_faint=False, grow=None):
     """A body's texture and paint mask made again from its master on its own saved transform (scale, offset, canvas), so it registers
     with every overlay already fitted to it. paint is 'regions' (region_kinds), 'repaired' (regions, then flecks repaired by Segment
     Anything's map), 'parts' (that map alone; both need the map made first), 'pixels' (the old per-pixel rule, for comparison) or
@@ -675,13 +712,13 @@ def repaint_body(master, like, out, name, main_hue, accent_hue, min_saturation=M
     if paint in ('parts', 'repaired'):
         labels = parts_map(master)
     texture, mask, colours = separate_paint(cut, main_hue, accent_hue, min_saturation, per_pixel=paint == 'pixels', labels=labels, repair=paint == 'repaired',
-                                            main_max_saturation=main_max_saturation, settle_faint=settle_faint)
+                                            main_max_saturation=main_max_saturation, settle_faint=settle_faint, grow=grow)
     scale, offset, canvas = transform['scale'], tuple(transform['offset']), tuple(transform['canvas'])
     written = write_facings(place(texture, scale, offset, canvas), out, name)
     written += write_facings(place_mask(mask, scale, offset, canvas), out, name, 'm')
     record(out, name, master, written, {'kind': 'body-repaint', 'paint': paint, 'like': Path(like).name, 'colours': colours,
                                         'main_hue': list(main_hue), 'accent_hue': list(accent_hue), 'min_saturation': min_saturation,
-                                        'main_max_saturation': main_max_saturation, 'settle_faint': settle_faint,
+                                        'main_max_saturation': main_max_saturation, 'settle_faint': settle_faint, 'grow': list(grow) if grow else None,
                                         'holes': [list(point) for point in holes], 'ai_mask': file_sha256(master) if background is not None else None})
     return {'colours': colours, 'files': written}
 

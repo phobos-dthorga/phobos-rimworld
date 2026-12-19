@@ -286,3 +286,31 @@ class FaintPaintTests(unittest.TestCase):
         image.putpixel((9, 9), self.FAINT)                    # one faint pixel inside the painted plate
         ev.settle_doubtful_paint(image, kinds, parts, 0.10)
         self.assertEqual(kinds[9 * 40 + 9], 'main')
+
+
+class GrowPaintTests(unittest.TestCase):
+    """The strategic submarine's band (20 Dec 2026): a paint drawn darker than the outline floor where it tapers joins the paint it touches,
+    by its hue alone, and never reaches the colourless casing beside it or a red pixel it does not touch."""
+
+    BAND, DARK_BAND, CASING, LOOSE = (150, 50, 40, 255), (45, 18, 15, 255), (40, 40, 42, 255), (45, 18, 15, 255)
+
+    def test_the_dark_end_of_the_band_joins_and_the_casing_does_not(self):
+        image = Image.new('RGBA', (12, 3), self.CASING)
+        kinds = [None] * 36
+        for x in range(12):
+            image.putpixel((x, 1), self.BAND if x < 6 else self.DARK_BAND)   # the band, its right half drawn dark
+            kinds[12 + x] = 'accent' if x < 6 else None
+        image.putpixel((10, 2), self.CASING)
+        grown = ev.grow_paint_by_colour(image, kinds, 'accent', (0, 20), 0.25, 0.08)
+        self.assertEqual(grown, 6)
+        self.assertTrue(all(kinds[12 + x] == 'accent' for x in range(12)))
+        self.assertTrue(all(kinds[x] is None and kinds[24 + x] is None for x in range(12)))
+
+    def test_a_red_pixel_the_paint_does_not_touch_stays_as_drawn(self):
+        image = Image.new('RGBA', (10, 10), self.CASING)
+        kinds = [None] * 100
+        image.putpixel((0, 0), self.BAND)
+        kinds[0] = 'accent'
+        image.putpixel((7, 7), self.LOOSE)
+        ev.grow_paint_by_colour(image, kinds, 'accent', (0, 20), 0.25, 0.08)
+        self.assertIsNone(kinds[77])

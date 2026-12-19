@@ -1,13 +1,13 @@
 # Her hull and her rooms: Part B of the strategic submarine (16 Dec 2026)
 
-**Status (18 Dec 2026):** **her plan is built as data** (Framework 0.782.0: `PhobosHullPlanDef`, `HullPlanRule`, `HullBudgetRule`;
+**Status (20 Dec 2026):** **her plan is built as data** (Framework 0.782.0: `PhobosHullPlanDef`, `HullPlanRule`, `HullBudgetRule`;
 D'thorga Submarines 0.7.0: `HerPlan.xml`, her plan, her plant room's plan, her fixed pieces and her three floors; [as built](#as-built-her-plan-18-dec-2026)).
 D'thorga Submarines 0.1.0 built the mod's frame with **the measuring hull**: a plain 9 by 45 hull on no build menu, for the hub's third
 measurement ([below](#the-measuring-hull)). **Her rooms and budgets are built on the measuring hull** (Framework 0.782.0, D'thorga Submarines 0.7.0:
 `CompPhobosHullRooms`; [as built](#as-built-her-rooms-on-the-measuring-hull-18-dec-2026)). **Her outside and her structure are picked and shipped**
 (the owner's picks of 19 Dec 2026; D'thorga Submarines 0.7.1, [pictures](#pictures)), and **her own vehicle is built from it**, given by her
 frame at stage 4 (D'thorga Submarines 0.8.0, Framework 0.798.0; [as built](#as-built-her-own-vehicle-19-dec-2026)); the measuring hull stays
-for the recording. **Her sister boat is built** from her outside's second try (D'thorga Submarines 0.9.0; [as built](#as-built-her-sister-20-dec-2026)). **The owner answered all six `sh-` cards on 16 Dec 2026**
+for the recording. **Her sister boat is built** from her outside's second try (D'thorga Submarines 0.9.0; [as built](#as-built-her-sister-20-dec-2026)). **Her waterline band can be painted** (D'thorga Submarines 0.10.0, piece `sub-s10.4`; [as built](#as-built-her-own-vehicle-19-dec-2026)). **The owner answered all six `sh-` cards on 16 Dec 2026**
 ([the cards](#the-cards)): four as the agent leaned, and two further: **her balance counts list as well as trim**, and **only floors
 of ours made for her** go on her deck, so two floors joined the request. This is Part B (SB9 to SB20) of [the strategic submarine](strategic-submarine.md), opened for building by
 the owner on 16 Dec 2026; rows SH1 to SH29.
@@ -257,10 +257,21 @@ flowchart TB
   LargerBallastTanks["Larger ballast tanks"]
 ```
 
-- **No paint yet; her band will take the paint** [O, card `sh-her-paint`, 20 Dec 2026: "Paint the band only", as the agent leaned]: a
-  paint mask made from her picture marks only SH5's rust-red waterline band, and her casing stays near black, as anechoic tiles are. The
-  mask is made by region, then repaired with Segment Anything's parts map and checked for flecks (`docs/development/vehicle-paint-masks.md`),
-  which needs the graphics card with the game closed, on the owner's go (piece `sub-s10.4`). Until then she ships in her own colours.
+- **No paint yet; her band will take the paint** [O, card `sh-her-paint`, 20 Dec 2026: "Paint the band only", as the agent leaned].
+  **As built (D'thorga Submarines 0.10.0, piece `sub-s10.4`):** her paint mask marks only SH5's rust-red waterline band, and her casing
+  stays near black, as anechoic tiles are. **The band is the first colour** [O, the owner the same day, so the paint window's first picker
+  is the one that works]; the second paints nothing. She draws with `CutoutComplexPattern`, and her `color` and `colorTwo` are the band's own
+  rust red (115, 45, 39), measured by the export, so she looks as drawn until painted; the measuring hull, which wears her pictures, does
+  the same. Her sister's `graphicData` is her own (`Inherit="False"`), since plain Cutout would multiply her by the band's colour.
+  How it was made [A, figures authored]: `scripts/art/ship_submarine_hull.py` repaints try 1 with `repaired` paint (regions, then
+  flecks repaired by Segment Anything 2.1's parts map of her bow-up copy, 4,093 parts, 3 minutes on the graphics card with the owner's go):
+  the band at hues 0 to 15 and saturation 0.16 and up (it is drawn at hues 0 to 14 and saturation 0.31 to 0.79, every other pixel of her
+  under 0.16). **Its ends needed one more step**: where the band tapers out at bow and stern, and where panel lines cross it, it is drawn
+  darker than the exporter's outline floor (value 0.24), so regions left those pixels out and they stayed red under any colour (775 of
+  them under a navy tint). `export_vehicle.grow_paint_by_colour` grows the band's paint through touching pixels of its hue (0 to 20,
+  saturation 0.25 and up) down to value 0.08; nothing else of her is red, so it cannot reach her casing, and it runs only where a body
+  asks for it. After it: 164,529 band pixels, **0 flecks** (`paint_check.py`), 6 reddish pixels left under a navy tint. The owner saw
+  the card, tinted on dark ground, before it shipped (`.local/art/paint-review/submarine-band.png`).
 - **The vehicle standard**: she is listed under the submarine kind in `config/vehicle-standard.json` and named by VS22, which stays planned
   until a `DiveReserves` reader counts her plant room's batteries. No other line applies to a boat with the submersible comp yet.
 - **Not built yet**: her own sounds (every vehicle of ours sounds like itself; she has Vehicle Framework's sea defaults until a sound request
@@ -420,8 +431,10 @@ her figures and keeps her plan; no faction sails her until Part J (card `sh-sist
 **Her outside and her structure are drawn on the paid route, two tries each, and the owner picked on the Picks page on 19 Dec 2026**
 (assets/AGENTS.md). The request is `assets/phobos-submarines/requests/hull-paid.json`. **As shipped (D'thorga Submarines 0.7.1):**
 
-- **Her outside, try 1**: the measuring hull's picture, turned bow up (`scripts/art/ship_submarine_hull.py`), in its own colours with no
-  paint [A]: its near-black casing is never paint, and Vehicle Framework offers a second look only as a skin on a body with paint masks.
+- **Her outside, try 1**: the measuring hull's picture, turned bow up (`scripts/art/ship_submarine_hull.py`), first in its own colours
+  with no paint [A]: its near-black casing is never paint, and Vehicle Framework offers a second look only as a skin on a body with paint
+  masks. **Since D'thorga Submarines 0.10.0 it carries a paint mask for her waterline band alone** (card `sh-her-paint`; [as
+  built](#as-built-her-own-vehicle-19-dec-2026)), and her casing is still never paint.
   **Try 2 is a sister boat's look** (the owner, by card `sh-hull-variant`, 19 Dec 2026: against the lean of a skin): another hull of her
   class, such as another faction's ([below](#other-factions-boats-by-the-vehicle-rule)). **Shipped as her sister's** (D'thorga Submarines
   0.9.0): `ship_submarine_hull.py 2` turns it bow up and exports it as `Phobos/Submarines/Sister/Sister_*` in its own colours, after the

@@ -2,15 +2,46 @@
   "master": "assets/phobos-submarines/generated/hull-outside/north/hull-outside-1-north.png",
   "master_sha256": "cf27b24cb6f8be079a845d1600a21824420d9a6383e15f1bd69c30ccfa9be64f",
   "files": {
-    "Hull_north.png": "b565cea2e90a29122b83899b622959f36c9992fd6d29bb3bc4192e70ea92d534",
-    "Hull_east.png": "b662368d34f0f80b9a2927153288fa5211f3638799e02d6faca454e42cd0078f",
-    "Hull_south.png": "1e2d4764fb006b306c1465bdaacdf76f9c5ddfd31165adc851d415640f212bc0"
+    "Hull_north.png": "31b3d229a975c0e4c7c151d6685b79f789cfd40cd205630a71898cd7391751f1",
+    "Hull_east.png": "1ef0b675bba17c9d49ea5ecbe6d4462791b61d1897a446c03ba8f9693fd7e821",
+    "Hull_south.png": "3498f27587e6e942999accddeaf0d3585fc8dadd7a41c38bf9d0615381644b2e",
+    "Hull_northm.png": "a445d1f674eda29ffb5bf5a37d56fe86de946ab8dbae27ab7e1487eb09ca7fd7",
+    "Hull_eastm.png": "88c724eb1a03605f5277e4e1a997d0d4914138430362902ff9c667cce214bb2f",
+    "Hull_southm.png": "db1894145ad398cb0489549764d69b7ec3cb28732ff2865f7252a6eb9482c432"
   },
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "tool": "scripts/art/export_vehicle.py",
   "kind": "body-repaint",
-  "paint": "natural",
+  "paint": "repaired",
   "like": "Hull.transform.json",
+  "colours": {
+    "color": [
+      115,
+      45,
+      39
+    ],
+    "colorTwo": null
+  },
+  "main_hue": [
+    0,
+    15
+  ],
+  "accent_hue": [
+    -1,
+    -1
+  ],
+  "min_saturation": 0.16,
+  "main_max_saturation": 1.0,
+  "settle_faint": false,
+  "grow": [
+    "main",
+    [
+      0,
+      20
+    ],
+    0.25,
+    0.08
+  ],
   "holes": [],
   "ai_mask": "cf27b24cb6f8be079a845d1600a21824420d9a6383e15f1bd69c30ccfa9be64f"
 }

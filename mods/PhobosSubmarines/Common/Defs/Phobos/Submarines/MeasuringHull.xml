@@ -8,8 +8,8 @@
     submersible comp. So it carries that comp, as the X-1 test hull does, and no upgrade tree, because it is not a design.
 
     Its picture is her own outside, the owner's pick of 19 Dec 2026 (assets/phobos-submarines/requests/hull-paid.json, hull-outside try 1),
-    shipped by scripts/art/ship_submarine_hull.py in its own colours with no paint mask, so it draws with plain Cutout and offers no paint:
-    a paint mask for her rust-red band waits for her own vehicle. Every figure is authored [A] and is not hers: only the footprint is.
+    shipped by scripts/art/ship_submarine_hull.py with a paint mask for her rust-red band alone (card sh-her-paint), so it draws with
+    CutoutComplexPattern and her colours, as she does: the picture stores the band in grey for the shader to tint. Every figure is authored [A] and is not hers: only the footprint is.
     9 wide is odd, so the columns run x -4 to 4 and z -22 to 22. Parts are saved by position: append only.
   -->
   <Vehicles.VehicleDef ParentName="BaseSeaVehicle">
@@ -19,8 +19,12 @@
     <graphicData>
       <texPath>Phobos/Submarines/Hull/Hull</texPath>
       <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-      <shaderType>Cutout</shaderType>
+      <shaderType>CutoutComplexPattern</shaderType>
       <drawSize>(10, 46)</drawSize>
+      <!-- Her rust-red waterline band, measured from her picture by the export (Hull.export.json), so she looks as drawn until painted. The
+           band is the only paint; colorTwo paints nothing and repeats it. -->
+      <color>(115, 45, 39)</color>
+      <colorTwo>(115, 45, 39)</colorTwo>
     </graphicData>
     <fillPercent>1</fillPercent>
     <nameable>false</nameable>

@@ -6,8 +6,9 @@
     stage 4 (HerStages.xml; docs/development/strategic-submarine-yard.md, YD6). The measuring hull (MeasuringHull.xml) stays, for the recording.
 
     Her picture is her own outside, the owner's pick of 19 Dec 2026 (hull-outside try 1), shipped by scripts/art/ship_submarine_hull.py, bow up, in
-    its own colours with no paint mask, so it draws with plain Cutout and offers no paint (card sh-her-paint). Try 2 is a sister boat's look (card
-    sh-hull-variant), not hers. Every figure but her footprint is the measuring hull's for now, authored [A] (card sh-her-figures).
+    a paint mask for her rust-red waterline band alone (card sh-her-paint, 20 Dec 2026: "Paint the band only"), so she draws with
+    CutoutComplexPattern and the band takes the first colour; her near-black casing is never paint. Try 2 is a sister boat's look (card
+    sh-hull-variant), not hers, and her sister keeps plain Cutout. Every figure but her footprint is the measuring hull's for now, authored [A] (card sh-her-figures).
 
     9 wide is odd, so her columns run x -4 to 4; 45 long, z -22 (stern) to 22 (bow). Her parts sit where her picture draws them: the tube hatches
     at about z 7 to 18, the sail on her centre line at about z -10 to 3, the stern planes' cross at about z -18 and her two propellers aft of it.
@@ -23,8 +24,12 @@
     <graphicData>
       <texPath>Phobos/Submarines/Hull/Hull</texPath>
       <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-      <shaderType>Cutout</shaderType>
+      <shaderType>CutoutComplexPattern</shaderType>
       <drawSize>(10, 46)</drawSize>
+      <!-- Her rust-red waterline band, measured from her picture by the export (Hull.export.json), so she looks as drawn until painted. The
+           band is the only paint; colorTwo paints nothing and repeats it. -->
+      <color>(115, 45, 39)</color>
+      <colorTwo>(115, 45, 39)</colorTwo>
     </graphicData>
     <fillPercent>1</fillPercent>
     <nameable>true</nameable>

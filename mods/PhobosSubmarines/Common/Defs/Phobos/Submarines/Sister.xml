@@ -4,7 +4,8 @@
     Her sister boat (D'thorga Submarines 0.9.0; docs/development/strategic-submarine-hull.md, "As built: her sister"): another hull of her class,
     such as another faction's, wearing the second try of her outside picture (the owner's card sh-hull-variant, 19 Dec 2026: "a sister boat's
     look", not a skin), so the two read as sisters, not the same boat. Shipped by scripts/art/ship_submarine_hull.py 2, bow up, in its own
-    colours with no paint mask, so she draws with plain Cutout, set here so that her paint, when hers comes, does not reach the sister.
+    colours with no paint mask, so she draws with plain Cutout. Her graphicData is her own (Inherit="False"): her sister's band colours,
+    which plain Cutout would multiply her by, and its pattern shader do not reach her.
 
     She inherits every figure, role, stat and room of hers (Her.xml, Name PhobosSubmarines_StrategicSubmarineBase), so the two cannot drift
     apart until the owner says how she differs (card sh-sister-differs); only her picture, her name, her blueprint, her parts' places and her
@@ -23,7 +24,7 @@
     <defName>PhobosSubmarines_SisterBoat</defName>
     <label>strategic submarine (sister)</label>
     <description>A great missile submarine of her class, another hull of the same design: two pressure hulls side by side under one broad casing, eight missile tubes ahead of a long, low sail, her propellers in ducts behind a broad cross of stern planes. Inside is one long deck to walk and fit out, with a plant room below. What is built aboard counts against her weight and balance, power, cooling, air and quiet.</description>
-    <graphicData>
+    <graphicData Inherit="False">
       <texPath>Phobos/Submarines/Sister/Sister</texPath>
       <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
       <shaderType>Cutout</shaderType>

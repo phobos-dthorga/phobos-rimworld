@@ -724,6 +724,12 @@
           "name": "Her waterline band in the paint, by a paint mask from her picture; her casing stays near black (the owner's answer to sh-her-paint: the band only)",
           "rows": [
             "SH5"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Submarines",
+              "version": "0.10.0"
+            }
           ]
         }
       ]

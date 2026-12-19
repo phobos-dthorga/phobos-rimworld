@@ -50,6 +50,15 @@ everything else it calls the object (115 to 255): the plough's shares, the combi
 on the light cultivator's and seed drill's rollers. `bake_paint.clear_ai_holes` cleared the cultivator's (`"ai_holes"` in the plan),
 fading the edge as the exporters do; a tube's drawn highlight along a gap, the AI's object, stays.
 
+**A paint drawn darker than the outline floor at its ends grows by its hue (20 Dec 2026, D'thorga Submarines 0.10.0):** the strategic
+submarine's only paint is her rust-red waterline band on a near-black casing (card `sh-her-paint`, "Paint the band only"). Where the band
+tapers out at bow and stern, and where panel lines cross it, it is drawn darker than `OUTLINE_VALUE` (0.24), so regions left those pixels
+out: 775 stayed red under a navy tint, which the fleck checker cannot see, since they sit at a part's edge, not inside it.
+`grow_paint_by_colour` (in `scripts/art/export_vehicle.py`, asked for by `repaint_body`'s `grow`) grows one paint through touching opaque
+pixels of its hue and saturation down to a lower value (hers: hues 0 to 20, saturation 0.25, value 0.08; authored), with no parts map
+limiting it, so it suits only a body where nothing else has the paint's hue; it left 6. `scripts/art/ship_submarine_hull.py` asks for it;
+no other body does. **Check a thin painted line under a far-off colour (navy for a red one) as well as by the fleck count.**
+
 **For a new body:** run `scripts/art/paint_segments.py` on its master, then `python scripts/art/repaint_vehicles.py stage --paint repaired`, `review` and `apply --paint repaired`, and `python scripts/art/paint_check.py` before the owner sees it.
 
 ## Paint masks, by region (16 Nov 2026)

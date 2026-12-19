@@ -4,6 +4,26 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-20 - Draft
+
+Her paint (slice sub-s10.4; docs/development/strategic-submarine-hull.md, SH5): the owner's answer to card sh-her-paint on 20 Dec 2026,
+"Paint the band only", and their choice the same day that the band takes the first colour. The mask is made from her picture by region,
+repaired with Segment Anything's parts map, and has no flecks left. No setting is new or changed.
+
+### Added
+
+- **You can paint the strategic submarine's waterline band**: the rust-red line round her hull takes any colour from the paint button,
+  from bow to stern. Her near-black casing stays as it is, as a real boat's sound-deadening tiles would.
+
+### Changed
+
+- **She keeps her rust-red band until painted**, so she looks as she did before. Her sister boat is not painted and keeps her own
+  colours.
+
+### Save compatibility
+
+- Safe mid-game. A strategic submarine already afloat shows her band in its own rust red until you paint it.
+
 ## [0.9.0] - 2026-12-20 - Draft
 
 Her sister boat (slice sub-s10.3; docs/development/strategic-submarine-hull.md, "As built: her sister"): drawn from her outside's second

@@ -60,35 +60,6 @@
       ]
     },
     {
-      "id": "sh-her-paint",
-      "question": "Should players be able to paint the strategic submarine?",
-      "context": "Her picture ships in its own colours with no paint mask: a near-black casing with a rust-red band at the waterline. The hull record (SH5) planned the band in the game's second colour, so players could repaint it. Vehicle Framework offers paint, and skins, only on a picture with a paint mask.",
-      "options": [
-        {
-          "id": "band-only",
-          "label": "Paint the band only",
-          "detail": "A mask made from her picture (Segment Anything, a few minutes of the graphics card with the game closed) marks only the waterline band; the casing stays near black, as anechoic tiles are"
-        },
-        {
-          "id": "band-and-casing",
-          "label": "Paint the band and the casing",
-          "detail": "The casing becomes the first colour and the band the second, so a player can give her any look"
-        },
-        {
-          "id": "no-paint",
-          "label": "No paint",
-          "detail": "She stays in her own colours, as shipped now"
-        }
-      ],
-      "lean": "band-only",
-      "why": "Real missile boats are black for their rubber tiles; the band is the one part painted, and a mask of one region is quick to check for flecks",
-      "from": "docs/development/strategic-submarine-hull.md",
-      "asked": "2026-12-19",
-      "slices": [
-        "sub-s10"
-      ]
-    },
-    {
       "id": "sh-sister-name",
       "question": "What should the strategic submarine's sister boat be called in the game?",
       "context": "Her sister boat (D'thorga Submarines 0.9.0) is another hull of her class, wearing the second try of her outside picture (card sh-hull-variant). She ships as \"strategic submarine (sister)\", and like her she can be given a name of her own once she is ours.",
