@@ -7,7 +7,7 @@ measurement ([below](#the-measuring-hull)). **Her rooms and budgets are built on
 `CompPhobosHullRooms`; [as built](#as-built-her-rooms-on-the-measuring-hull-18-dec-2026)). **Her outside and her structure are picked and shipped**
 (the owner's picks of 19 Dec 2026; D'thorga Submarines 0.7.1, [pictures](#pictures)), and **her own vehicle is built from it**, given by her
 frame at stage 4 (D'thorga Submarines 0.8.0, Framework 0.798.0; [as built](#as-built-her-own-vehicle-19-dec-2026)); the measuring hull stays
-for the recording. **Her sister boat is built** from her outside's second try (D'thorga Submarines 0.9.0; [as built](#as-built-her-sister-20-dec-2026)). **Her waterline band can be painted** (D'thorga Submarines 0.10.0, piece `sub-s10.4`; [as built](#as-built-her-own-vehicle-19-dec-2026)). **Her own window is built** (Framework 0.804.0, piece `sub-s10.2`; [as built](#as-built-her-window-20-dec-2026)), **so slice `sub-s10` is built**. **Her class takes the name of the colony's first boat** (D'thorga Submarines 0.12.0, the owner's answer to card `sh-class-name`; [as built](#as-built-her-classs-name-20-dec-2026)). **Her sister is sailed by other factions and graded by their yards** (the owner's three `sh-sister-` answers of 20 Dec 2026; [Part J](strategic-submarine-other-boats.md)). **The owner answered all six `sh-` cards on 16 Dec 2026**
+for the recording. **Her sister boat is built** from her outside's second try (D'thorga Submarines 0.9.0; [as built](#as-built-her-sister-20-dec-2026)). **Her waterline band can be painted** (D'thorga Submarines 0.10.0, piece `sub-s10.4`; [as built](#as-built-her-own-vehicle-19-dec-2026)). **Her own window is built** (Framework 0.804.0, piece `sub-s10.2`; [as built](#as-built-her-window-20-dec-2026)), **so slice `sub-s10` is built**. **Her class takes the name of the colony's first boat** (D'thorga Submarines 0.12.0, the owner's answer to card `sh-class-name`; [as built](#as-built-her-classs-name-20-dec-2026)), **and the owner settled how it follows her** (cards `sh-class-rename`, `sh-class-lost` and `sh-class-sister`, 20 Dec 2026; D'thorga Submarines 0.12.1). **Her sister is sailed by other factions and graded by their yards** (the owner's three `sh-sister-` answers of 20 Dec 2026; [Part J](strategic-submarine-other-boats.md)). **The owner answered all six `sh-` cards on 16 Dec 2026**
 ([the cards](#the-cards)): four as the agent leaned, and two further: **her balance counts list as well as trim**, and **only floors
 of ours made for her** go on her deck, so two floors joined the request. This is Part B (SB9 to SB20) of [the strategic submarine](strategic-submarine.md), opened for building by
 the owner on 16 Dec 2026; rows SH1 to SH29.
@@ -336,7 +336,9 @@ flowchart TB
 **Built in D'thorga Submarines 0.12.0** (`WorldComponent_PhobosSubmarineClass`, `src/PhobosSubmarines/ClassName.cs`). **The owner chose** (card
 `sh-class-name`, 20 Dec 2026: "After the colony's first boat", against the lean of Audeamus class) **that her class takes the name the player
 gives the first boat built** [O]; she and her sister then read "Name-class submarine", as "Audeamus-class submarine" for a first boat named
-Audeamus. The rest is the agent's [A unless marked]:
+Audeamus. **The owner also chose, by the three cards that followed** (20 Dec 2026, each as the agent leaned): **the class follows her renames**
+(`sh-class-rename`), **the class keeps her name once she is lost** (`sh-class-lost`) and **only a boat the colony builds names it**
+(`sh-class-sister`) [O]. The rest is the agent's [A unless marked]:
 
 - **A Def's label is fixed when the game loads, so the name is saved and written in code**: the world keeps it (`PhobosSubmarineClass_Name`,
   with `PhobosSubmarineClass_LeadId` and `PhobosSubmarineClass_LeadGone`), and when a game starts or loads, and whenever the name changes, it
@@ -346,13 +348,23 @@ Audeamus. The rest is the agent's [A unless marked]:
 - **Which boat names it**: the first strategic submarine of the colony's own (her Def, never her sister's) to be given a name. Vehicle
   Framework gives none until the player does [C: `Dialog_GiveVehicleName`, which starts from her label], so a name equal to her label
   (the dialog's starting text, pressed through) is no name. In practice it is the colony's first boat built, since a dry dock holds one at a
-  time. **A sister taken from another faction never names it** (card `sh-class-sister`).
-- **Renamed while she is the colony's, the class follows** (card `sh-class-rename`), so a slip of the keyboard can be put right; taking her
-  name away leaves the class's as it was.
-- **Lost, the class keeps her name for good** (card `sh-class-lost`): a boat destroyed is found on no map or caravan again, and one held by
-  another faction is marked gone. A boat lost before anyone named her names nothing, so the next one named gives the class its name.
+  time. **Only a boat the colony builds names it** [O, card `sh-class-sister`, 20 Dec 2026: "Only a boat the colony builds"]: a sister taken
+  from another faction never does, and since D'thorga Submarines 0.12.1 neither does a hull of her Def that another faction's yards built
+  (her rooms' `builtBy` set, `CompPhobosHullRooms`), should a fleet Def ever give one of hers to a faction; today only her sister sails
+  with them (`SisterFleet.xml`). A dev-spawned boat of hers counts as the colony's own [A].
+- **Renamed while she is the colony's, the class follows** [O, card `sh-class-rename`, 20 Dec 2026: "The class follows her renames"], so a
+  slip of the keyboard can be put right, in her caravans too; taking her name away leaves the class's as it was [A].
+- **Lost, the class keeps her name for good** [O, card `sh-class-lost`, 20 Dec 2026: "The class keeps her name"]: a boat destroyed is found
+  on no map or caravan again, and one held by another faction is marked gone; later boats named by the colony never rename the class, and
+  she does not take it back if she is retaken [A]. A boat lost before anyone named her names nothing, so the next one named gives the
+  class its name [A].
+- **Through a save and load** [checked in code, 20 Dec 2026]: the name, her thing ID and whether she is gone are the world's three saved
+  values, and loading writes the name back into both Defs' labels before play (`FinalizeInit`); her thing ID is the game's own saved ID,
+  so the same boat is followed after loading. `python scripts/query-save.py components` shows the three values in a save; no save held them
+  yet that day. Test row 2793 asks for it in play.
 - **A message says so** each time the class takes a name, and the seen-in-play note `submarines.class-named` (cases `first` and `renamed`)
-  stands for test row 2793.
+  stands for test row 2793. Rows 2794 (she is lost, and the next boat named leaves the class's name) and 2795 (a taken sister never names
+  it) are for the owner's eye; nothing happens there for a note to see.
 - **Cost**: a look every 250 ticks reads her Def's list on each map and each caravan's pawns, and stops once her first boat is gone.
 - **Kept in D'thorga Submarines, not the Framework's core** [A]: it has one class and one consumer, and two other sessions held the
   Framework's next versions that day. **A second class of ours named after its first boat** would need the Def names moved into a
@@ -526,9 +538,9 @@ depend on her length.
 | `sh-sister-sails` (20 Dec 2026) | Industrial factions with a coast; hostile factions only; the player too | Industrial with a coast | **Industrial factions with a coast** |
 | `sh-sister-differs` (20 Dec 2026) | Her look only; a few figures of her own; by the faction that sails her | Her look only | **By the faction that sails her**: against the lean |
 | `sh-class-name` (20 Dec 2026) | Audeamus class; Ryuketsu class; named after the colony's first boat; keep "strategic submarine" | Audeamus class | **After the colony's first boat**: against the lean. **Answered and done** in D'thorga Submarines 0.12.0 |
-| `sh-class-rename` (asked 20 Dec 2026) | The class follows her renames, as built; fixed at her first name | Follows | Waiting |
-| `sh-class-lost` (asked 20 Dec 2026) | The class keeps her name, as built; the next boat names it; plain again | Keeps her name | Waiting |
-| `sh-class-sister` (asked 20 Dec 2026) | Only a boat the colony builds, as built; whichever is first, built or taken | The colony's own | Waiting |
+| `sh-class-rename` (20 Dec 2026) | The class follows her renames, as built; fixed at her first name | Follows | **The class follows her renames**: as leaned. **Answered and done** in D'thorga Submarines 0.12.1 |
+| `sh-class-lost` (20 Dec 2026) | The class keeps her name, as built; the next boat names it; plain again | Keeps her name | **The class keeps her name**: as leaned. **Answered and done** in D'thorga Submarines 0.12.1 |
+| `sh-class-sister` (20 Dec 2026) | Only a boat the colony builds, as built; whichever is first, built or taken | The colony's own | **Only a boat the colony builds**: as leaned. **Answered and done** in D'thorga Submarines 0.12.1, which also keeps out a hull of hers from another faction's yards |
 
 ## Who chose what
 
@@ -538,12 +550,12 @@ depend on her length.
   building toward feature-complete. **By card on 16 Dec 2026:** her outside as one whole hull with overlays; her size decided only if
   the recording calls for it; posts joined into one berth in D'thorga Vehicles; over a budget she still sails and does less; weight,
   trim and list; only floors of ours on her deck. **By card on 19 Dec 2026:** her outside's second try as a sister boat's look; her
-  structure's second try as her plant room's. **By card on 20 Dec 2026:** one class name for both boats; her sister sailed by industrial factions with a coast, her figures following the faction that built her; her class named after the colony's first boat; paint on her band only; her vehicle's figures kept until her
+  structure's second try as her plant room's. **By card on 20 Dec 2026:** one class name for both boats; her sister sailed by industrial factions with a coast, her figures following the faction that built her; her class named after the colony's first boat, following her renames, keeping her name once she is lost, and named only by a boat the colony builds; paint on her band only; her vehicle's figures kept until her
   plant; her tree grown a node with each system.
 - **The agent's, for the owner to revise:** every figure (9 by 45, 10 by 46, 21 by 62, eight tubes, 8 and 5 wide, four cross passages);
   the measuring hull (its stretched borrowed picture until 19 Dec 2026); the plan as a Framework Def; the list of fixed pieces; her floor as structure;
   the budget rows' figures and wording; the placement readout; her balance shown as one picture; the rubber mat and wood deck as her
-  two other floors; the class's name before a boat is named, after a rename and after her loss, and that only a boat of the colony's own names it.
+  two other floors; the class's plain name before a boat is named, and that taking her name away leaves the class's as it was.
 
 ## Limits and unknowns
 

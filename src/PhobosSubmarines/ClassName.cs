@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
+using Phobos.VehicleSystems;
 using RimWorld.Planet;
 using Verse;
 
@@ -9,13 +10,16 @@ namespace Phobos.Submarines;
 /// Her class takes the name of the colony's first boat (D'thorga Submarines 0.12.0; the owner's answer to card sh-class-name, 20 Dec 2026, "After the
 /// colony's first boat"; docs/development/strategic-submarine-hull.md, "As built: her class's name"). A Def's label is fixed when the game loads, so
 /// the name is saved here, one a world, and written into her two Defs' labels (hers and her sister's, and the pawn kinds Vehicle Framework made for
-/// them) when a game starts or loads and whenever it changes. Every choice below is the agent's, for the owner to revise [A]:
+/// them) when a game starts or loads and whenever it changes. The owner chose the last three on 20 Dec 2026 [O]; the first is the agent's [A]:
 /// <list type="bullet">
-/// <item>Before any boat is named, both read as their XML says, "strategic submarine".</item>
-/// <item>The class takes the first name the player gives a strategic submarine of the colony's own: her Def only, never a sister taken from
-/// another faction, and a name equal to her label (the rename dialog's starting text) is no name.</item>
-/// <item>While that boat is still the colony's, renaming her renames the class; taking her name away leaves the class's as it was.</item>
-/// <item>Once she is lost, sunk or no longer the colony's, the class keeps her last name for good: a navy's class stays named for its first boat.</item>
+/// <item>Before any boat is named, both read as their XML says, "strategic submarine" [A].</item>
+/// <item>Only a boat the colony builds names the class (card sh-class-sister, "Only a boat the colony builds") [O]: her Def only, never her
+/// sister's, and never a hull another faction's yards built (<see cref="CompPhobosHullRooms.builtBy"/> set), even if one of hers is ever taken.
+/// A name equal to her label (the rename dialog's starting text) is no name [A].</item>
+/// <item>While that boat is still the colony's, renaming her renames the class (card sh-class-rename, "The class follows her renames") [O];
+/// taking her name away leaves the class's as it was [A].</item>
+/// <item>Once she is lost, sunk or no longer the colony's, the class keeps her last name for good (card sh-class-lost, "The class keeps her
+/// name") [O], as a navy's class stays named for its first boat, and no later boat renames it.</item>
 /// </list>
 /// Saved keys are stable: never rename them.
 /// </summary>
@@ -69,7 +73,7 @@ public class WorldComponent_PhobosSubmarineClass : WorldComponent
         {
             if (leadId >= 0 && boat.thingIDNumber != leadId) continue;
             if (leadId >= 0 && (boat.Dead || boat.Destroyed || boat.Faction != Faction.OfPlayer)) { leadGone = true; return; }
-            else if (boat.Faction != Faction.OfPlayer || boat.Dead) continue;
+            else if (boat.Faction != Faction.OfPlayer || boat.Dead || !BuiltByColony(boat)) continue;
             string? name = Usable(boat);
             if (name == null || name == className) { if (leadId >= 0) return; continue; }
             bool first = className == null;
@@ -94,6 +98,12 @@ public class WorldComponent_PhobosSubmarineClass : WorldComponent
             foreach (Pawn pawn in caravan.PawnsListForReading)
                 if (pawn.def == her) yield return pawn;
     }
+
+    /// <summary>
+    /// Whether the colony built her (card sh-class-sister): a hull from another faction's yards carries that faction in her rooms' record
+    /// (<see cref="CompPhobosHullRooms.builtBy"/>, set when their vessel is made and kept when she changes hands); the player's own carry none.
+    /// </summary>
+    static bool BuiltByColony(Pawn boat) => HullRooms.Of(boat)?.builtBy is not { } maker || maker == Faction.OfPlayer;
 
     /// <summary>The boat's own name, trimmed, or null when she has none or it only repeats her label.</summary>
     static string? Usable(Pawn boat)

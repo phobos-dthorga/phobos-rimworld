@@ -132,7 +132,8 @@ button **DEV: Lay down strategic submarine on the blocks**, which lays her frame
   submersible**.
 - **The name you give your first boat becomes her class's**: name her Audeamus and she and every sister, other factions' included, read
   "Audeamus-class submarine". Until then both read "strategic submarine". Rename her while she is yours and the class follows; once she is
-  lost, the class keeps her name.
+  lost, the class keeps her name, whatever you call the boats after her. Only a boat your own dock builds names the class: a sister you
+  take from another faction never does.
 - **The dock will not flood while her frame lies in it**: she would sink. Taking her down gives back what was brought for the stage under
   way, and part of what the finished stages used.
 - **How long**: ten builders of middling skill take about two quadrums for the whole boat, benches included. The setting **Submarine

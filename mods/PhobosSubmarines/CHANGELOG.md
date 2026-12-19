@@ -4,6 +4,23 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-20 - Draft
+
+The owner's answers to cards sh-class-rename ("The class follows her renames"), sh-class-lost ("The class keeps her name") and
+sh-class-sister ("Only a boat the colony builds"), each as built in 0.12.0 and now the owner's choices (docs/development/strategic-submarine-hull.md,
+"As built: her class's name"). The one change in code: a hull of her design from another faction's yards never names the class. No setting
+is new or changed.
+
+### Fixed
+
+- **Only a boat your colony builds names her class**: a boat of her design built in another faction's yards and taken by your colony now
+  never gives the class its name, as a taken sister never did. Renaming your first boat still renames the class, and once she is lost the
+  class keeps her name.
+
+### Save compatibility
+
+- Safe mid-game. A class already named keeps its name.
+
 ## [0.12.0] - 2026-12-20 - Draft
 
 Her class's name (docs/development/strategic-submarine-hull.md, "As built: her class's name"), by the owner's answer to card sh-class-name
