@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/AirPlant/LithiumHydroxideCanister.png",
+  "source": "assets/phobos-submarines/generated/air-plant/air-plant-1.png",
+  "source_sha256": "ee7c7bab2e0852143956971033305566e644e6add74134cc2b9656a100104974",
+  "target_sha256": "f7e9168c5002c28c27ab4cf8a033e2337a3662c4f0fb6ac68b5b8c34317ecc81",
+  "size": [
+    128,
+    128
+  ],
+  "square": 9,
+  "date": "2026-12-19T20:43:03",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

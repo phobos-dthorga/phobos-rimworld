@@ -155,7 +155,8 @@ wakes. Machines check the quiet order where they already check their batteries.
 - Tanks are read, never drawn down, until her deck breathes (SP11).
 - A game generator burns at its rating whatever the load, as on land.
 - Crops in growing zones are never foraged (the owner's answer to `sp-forage-crops`, 16 Dec 2026: "Never").
-- Pictures are borrowed until her own are drawn: `assets/phobos-submarines/requests/air-plant-paid.json`, left for the owner to run.
+- Pictures: her own, the owner's pick of 19 Dec 2026 (`assets/phobos-submarines/requests/air-plant-paid.json`, one sheet cut into its nine
+  pieces: seven machines and two goods; D'thorga Submarines 0.7.1).
 
 ## The cards
 

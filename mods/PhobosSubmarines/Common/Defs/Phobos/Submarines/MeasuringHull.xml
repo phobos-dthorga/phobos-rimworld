@@ -7,9 +7,9 @@
     emptied) and appears only through the dev action "Vehicle systems: spawn a submersible", which lists every hull with the
     submersible comp. So it carries that comp, as the X-1 test hull does, and no upgrade tree, because it is not a design.
 
-    Its picture is borrowed, stretched, from D'thorga Vehicles' Seabed Crawler (a hard dependency, so the texture is always there):
-    no stand-in body is drawn for a vehicle (the owner, 9 Nov 2026), and her own picture waits for the paid request
-    assets/phobos-submarines/requests/hull-outside-paid.json. Every figure is authored [A] and is not hers: only the footprint is.
+    Its picture is her own outside, the owner's pick of 19 Dec 2026 (assets/phobos-submarines/requests/hull-paid.json, hull-outside try 1),
+    shipped by scripts/art/ship_submarine_hull.py in its own colours with no paint mask, so it draws with plain Cutout and offers no paint:
+    a paint mask for her rust-red band waits for her own vehicle. Every figure is authored [A] and is not hers: only the footprint is.
     9 wide is odd, so the columns run x -4 to 4 and z -22 to 22. Parts are saved by position: append only.
   -->
   <Vehicles.VehicleDef ParentName="BaseSeaVehicle">
@@ -17,12 +17,10 @@
     <label>measuring hull, 9 by 45</label>
     <description>A plain hull the size of the strategic submarine, for measuring what so large a hull costs on a map. It is not a finished design.</description>
     <graphicData>
-      <texPath>Phobos/Vehicles/SeabedCrawler/SeabedCrawler</texPath>
+      <texPath>Phobos/Submarines/Hull/Hull</texPath>
       <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
-      <shaderType>CutoutComplexPattern</shaderType>
+      <shaderType>Cutout</shaderType>
       <drawSize>(10, 46)</drawSize>
-      <color>(46, 50, 56)</color>
-      <colorTwo>(120, 40, 36)</colorTwo>
     </graphicData>
     <fillPercent>1</fillPercent>
     <nameable>false</nameable>
@@ -249,7 +247,7 @@
     <label>measuring hull, 9 by 45</label>
     <description>A plain hull the size of the strategic submarine, for measuring what so large a hull costs on a map. It is not a finished design.</description>
     <graphicData>
-      <texPath>Phobos/Vehicles/SeabedCrawler/SeabedCrawler</texPath>
+      <texPath>Phobos/Submarines/Hull/Hull</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(10, 46)</drawSize>
     </graphicData>

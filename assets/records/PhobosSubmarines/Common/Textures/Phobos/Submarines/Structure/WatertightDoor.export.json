@@ -1,0 +1,12 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/WatertightDoor.png",
+  "source": "assets/phobos-submarines/generated/hull-structure/hull-structure-1.png",
+  "source_sha256": "f20eee92733cfceb8ad67a199fc0093615249acb1de1d2383715b10724d941a9",
+  "target_sha256": "3f23618f608f926041efeab2a9b13157d94ad5fabd98639f9cff6cfc5ca3baf3",
+  "size": [
+    128,
+    128
+  ],
+  "date": "2026-12-19T20:58:24",
+  "tool": "hull_structure.py: the door piece whole, for its icon"
+}

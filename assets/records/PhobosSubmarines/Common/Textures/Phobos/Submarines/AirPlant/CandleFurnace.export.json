@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/AirPlant/CandleFurnace.png",
+  "source": "assets/phobos-submarines/generated/air-plant/air-plant-1.png",
+  "source_sha256": "ee7c7bab2e0852143956971033305566e644e6add74134cc2b9656a100104974",
+  "target_sha256": "63d97dc5f9a2be4df44882e12fd106e6c868de169f37eebb5484c624f88a2b34",
+  "size": [
+    128,
+    128
+  ],
+  "square": 5,
+  "date": "2026-12-19T20:43:02",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

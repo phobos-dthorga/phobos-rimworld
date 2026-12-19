@@ -272,7 +272,10 @@ def white_left_warning(patches):
             f'if it is a hole, export again with {holes} (clears that patch only; --all-white clears every pale pixel, pale paint too)')
 
 
-def crop_to_content(image, margin_fraction=0.06):
+MARGIN = 0.06  # The clear border round a sprite's object, as a share of its longer side, unless an export says otherwise.
+
+
+def crop_to_content(image, margin_fraction=MARGIN):
     box = image.getchannel('A').getbbox()
     if box is None:
         return image
@@ -293,7 +296,7 @@ def pad_to_aspect(image, aspect_w, aspect_h):
     return canvas
 
 
-def centre_on(image, centre, margin_fraction=0.06):
+def centre_on(image, centre, margin_fraction=MARGIN):
     """The picture on a clear canvas whose middle is this point of it, with the margin crop_to_content leaves: for a part the game turns
     about its own middle, whose hub is not the middle of its outline (the microwave dish's head, 3 Dec 2026)."""
     box = image.getchannel('A').getbbox()
@@ -308,12 +311,15 @@ def centre_on(image, centre, margin_fraction=0.06):
     return canvas
 
 
-def export(source, target, size, aspect, threshold, soft, all_white=False, as_silhouette=False, holes=(), centre=None, ai_off=False):
+def export(source, target, size, aspect, threshold, soft, all_white=False, as_silhouette=False, holes=(), centre=None, ai_off=False,
+           margin=MARGIN):
     """holes: (x, y) points of the master inside white the object encloses that is background (a tyre's middle), each cleared as
     the edge is, as far as the object's outline (white_to_alpha). The record keeps them, so a re-export clears them again.
     centre: the (x, y) point of the master that must be the sprite's middle (centre_on), else the middle of what it shows; kept too.
     ai_off: cut by the white alone, where the background AI took part of the object for background (the small dish stand's outline,
-    3 Dec 2026); kept too."""
+    3 Dec 2026); kept too.
+    margin: the clear border left round the object, as a share of its longer side; a long thin building that must reach both ends of its
+    cells gives 0 (the dry dock gate, 19 Dec 2026: at the default its 11 cells shrank to about 8.5); kept when not the default."""
     centre = tuple(int(value) for value in centre) if centre else None
     holes = [tuple(int(value) for value in point) for point in holes]
     source = Path(source); target = Path(target)
@@ -324,7 +330,7 @@ def export(source, target, size, aspect, threshold, soft, all_white=False, as_si
                                                                                   background=background)
     # A silhouette is white on purpose, and --all-white keeps no white at all: only an ordinary cut can leave background behind.
     left = [] if as_silhouette or all_white else white_left(master, cut, threshold)
-    sprite = pad_to_aspect(centre_on(cut, centre) if centre else crop_to_content(cut), aspect_w, aspect_h)
+    sprite = pad_to_aspect(centre_on(cut, centre, margin) if centre else crop_to_content(cut, margin), aspect_w, aspect_h)
     # Shrunk premultiplied, so the clear background's white never bleeds into the edge (12 Nov 2026: it left a pale rim on every icon).
     sprite = sprite.convert('RGBa').resize((size * aspect_w // min(aspect_w, aspect_h), size * aspect_h // min(aspect_w, aspect_h)),
                                            Image.LANCZOS).convert('RGBA')
@@ -345,6 +351,7 @@ def export(source, target, size, aspect, threshold, soft, all_white=False, as_si
         'holes': [list(point) for point in holes],
         **({'centre': list(centre)} if centre else {}),
         **({'ai_off': True} if ai_off else {}),
+        **({'margin': margin} if margin != MARGIN else {}),
         'white_left': left,
         'date': _dt.datetime.now().isoformat(timespec='seconds'),
         'tool': 'export_sprite.py: ' + ('dark shape to a white silhouette' if as_silhouette else 'background white to alpha') + ', crop, pad, Lanczos downscale',
@@ -397,6 +404,7 @@ if __name__ == '__main__':
     parser.add_argument('--hole', action='append', default=[], metavar='X,Y',
                         help='a point of the master in enclosed white that is background, cleared as far as the outline; repeatable')
     parser.add_argument('--ai-off', action='store_true', help='cut by the white alone, where the background AI ate part of the object')
+    parser.add_argument('--margin', type=float, default=MARGIN, help='clear border round the object, as a share of its longer side')
     parser.add_argument('--centre', metavar='X,Y', help="a point of the master that must be the sprite's middle: the hub of a part the game turns")
     args = parser.parse_args()
     if args.sweep:
@@ -405,4 +413,5 @@ if __name__ == '__main__':
         parser.error('give a source and a target, or --sweep')
     else:
         export(args.source, args.target, args.size, args.aspect, args.threshold, args.soft, args.all_white, args.silhouette,
-               [point.split(',') for point in args.hole], args.centre.split(',') if args.centre else None, args.ai_off)
+               [point.split(',') for point in args.hole], args.centre.split(',') if args.centre else None, args.ai_off,
+               args.margin)

@@ -4,6 +4,25 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-19 - Draft
+
+New pictures: the owner's picks of 19 Dec 2026 on the Picks page. Her plant room's own look, from the second try of her structure, is the
+agent's choice, for the owner to revise (a card on the Decisions page asks). No setting is new or changed.
+
+### Changed
+
+- **Her air plant has its own pictures**: the electrolyser, the scrubber, the air burner, the still, the candle furnace, the canister bed and
+  the air monitor, with the chlorate candles and lithium hydroxide canisters they use.
+- **Her structure has its own pictures**: her wall and bulkheads join their neighbours, and her watertight doors, hatches and deck plating
+  are drawn for her.
+- **Her plant room has a look of its own**: a darker, greener wall, hatch and plating than her main deck.
+- **The measuring hull shows her own bare hull**, in its own colours, in place of the Seabed Crawler's stretched picture.
+
+### Save compatibility
+
+- Safe mid-game. Walls, hatches and plating already laid in her plant room stay as they were; her plant room laid afresh takes its own
+  pieces.
+
 ## [0.7.0] - 2026-12-18 - Draft
 
 Part B of the submarine's hull record (docs/development/strategic-submarine-hull.md, SH7 to SH18) and YD6 of her yard record. Her layout, her

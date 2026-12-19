@@ -1,0 +1,12 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/DeckPlating.png",
+  "source": "assets/phobos-submarines/generated/hull-structure/hull-structure-1.png",
+  "source_sha256": "f20eee92733cfceb8ad67a199fc0093615249acb1de1d2383715b10724d941a9",
+  "target_sha256": "732d3cef50989ea48c7fdfa97ae84f36a226bea4801d5f2517c87b7e34a28bda",
+  "size": [
+    1024,
+    1024
+  ],
+  "date": "2026-12-19T20:58:24",
+  "tool": "hull_structure.py: the deck plate at 64 px a cell, 16 by 16"
+}

@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/AirPlant/Electrolyser.png",
+  "source": "assets/phobos-submarines/generated/air-plant/air-plant-1.png",
+  "source_sha256": "ee7c7bab2e0852143956971033305566e644e6add74134cc2b9656a100104974",
+  "target_sha256": "95c18b462325788ed613c35fbe6e3f70c7bd02937c7deb5243a0b74572ffc95b",
+  "size": [
+    256,
+    256
+  ],
+  "square": 1,
+  "date": "2026-12-19T20:43:02",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

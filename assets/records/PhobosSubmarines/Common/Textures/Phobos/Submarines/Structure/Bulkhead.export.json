@@ -1,0 +1,12 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/Bulkhead.png",
+  "source": "assets/phobos-submarines/generated/hull-structure/hull-structure-1.png",
+  "source_sha256": "f20eee92733cfceb8ad67a199fc0093615249acb1de1d2383715b10724d941a9",
+  "target_sha256": "080149970aa47c458bba750f97b0702779c2034085e7875ecb8c1cae16540d62",
+  "size": [
+    128,
+    128
+  ],
+  "date": "2026-12-19T20:58:24",
+  "tool": "hull_structure.py: the bulkhead piece whole, for its icon"
+}

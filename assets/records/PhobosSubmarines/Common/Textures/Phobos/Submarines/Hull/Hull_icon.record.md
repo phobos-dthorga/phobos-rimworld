@@ -1,0 +1,6 @@
+# Hull_icon
+
+Made with OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image): **AI-generated**. The strategic submarine's bare hull from above (D'thorga Submarines), 9 by 45, drawn 10 by 46. Picked by the owner on the Picks page (try 1). The request is `assets/phobos-submarines/requests/hull-paid.json`. Its references were our own approved art, for style only; no game or other author's art was uploaded or used. Turned bow up and exported by `scripts/art/export_vehicle.py` (body, then its 'natural' repaint: her own colours, no paint mask) at 45 cells long on a 10 by 46 canvas, 128 px a cell, by `scripts/art/ship_submarine_hull.py`, after the background AI had looked at the master. The master and its record go to the `art-masters` branch, the other try with it.
+
+- Master: `hull-outside-1`, SHA-256 `0d4ca59f15f20ef1e2dc3c99c0ce6a9eef15c7e37e9d8000d62882770d34e2f8`
+- `Hull_icon.png`: SHA-256 `b4a1df8c6d82a50f6cd026412498c99a87e21a8d3095c8f197a7b3bf1d668022` (see Hull.export.json)

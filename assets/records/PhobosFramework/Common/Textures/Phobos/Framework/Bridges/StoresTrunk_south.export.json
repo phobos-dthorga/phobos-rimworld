@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Bridges/StoresTrunk_south.png",
+  "source": "assets/phobos-framework/generated/bridges/bridges-1.png",
+  "source_sha256": "095ab7c789ef9a53290916c2db39be8aec585e4c7fe89e636a9a893452b45edc",
+  "target_sha256": "1cbcb6af7e0dfe78fcaf52e83ed2066c8c03b97a98811f3db1ee8bb77717b638",
+  "size": [
+    128,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-19T20:43:01",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

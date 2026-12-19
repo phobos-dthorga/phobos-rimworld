@@ -17,8 +17,8 @@
     Flooding and draining lay the dock's water (PhobosVehicles_DockWater) over the floor and take it off again: the game's temporary terrain, as
     its own floods use. How that was read in code is at the top of src/PhobosFramework.Vehicles/Harbour/DryDock.cs.
 
-    Every cost, work, power and rate figure here is authored [A]. The gate's picture is the steel mooring fender's, stretched, until its own is
-    drawn (assets/phobos-vehicles/requests/dry-dock-gate-paid.json); the terrains use the game's own surfaces by path, nothing of the game's shipped.
+    Every cost, work, power and rate figure here is authored [A]. The gate's picture is the owner's pick of 19 Dec 2026, cut to its 11 cells
+    (assets/phobos-vehicles/requests/dry-dock-gate-paid.json, try 1); the terrains use the game's own surfaces by path, nothing of the game's shipped.
   -->
 
   <TerrainAffordanceDef>
@@ -112,7 +112,7 @@
     <description>A steel gate across the seaward end of a dry dock, 11 cells wide. Build it on dock floor with the water just beyond it; the basin runs 49 cells back from its seaward edge, its own two rows included, and needs a wall along both sides and across its head, which the gate shows green where they hold and red where one is wanting. Roof the dock as any room if you want it hidden or lit for night work: 11 cells needs no pillar.\n\nOnce its pumps are fitted, the gate opens to flood the dock so a boat can sail in or out, and closes to pump it dry so people can work on her hull. It will not flood while anyone, or anything that would sink, is on the dock floor, nor while the gate is badly damaged.</description>
     <thingClass>Building</thingClass>
     <graphicData>
-      <texPath>Phobos/Vehicles/Harbour/FenderSteel</texPath>
+      <texPath>Phobos/Vehicles/Harbour/DryDockGate</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(11,2)</drawSize>
     </graphicData>

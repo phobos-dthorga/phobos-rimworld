@@ -3,9 +3,9 @@
   <!--
     Her air and water (docs/development/strategic-submarine-plant.md, SP5 to SP12; the hub's SB28 to SB30), D'thorga Submarines 0.2.0.
     Each machine's work is D'thorga Framework's CompPhobosAirPlant, and each power draw is AirPlantRule's figure for what it serves, worked
-    in the comment beside it. NOT on any build menu yet: they stand on her free floor, which waits for her decks (Part B), and their
-    pictures wait for the paid request assets/phobos-submarines/requests/air-plant-paid.json. Until then they borrow D'thorga Framework's
-    own pictures (config/art-audit.json) and appear only by the dev tools' spawn, to try her sums on land with the dev action "Air plant:
+    in the comment beside it. NOT on any build menu yet: they stand on her free floor, which waits for her decks (Part B). Their pictures
+    are the owner's pick of 19 Dec 2026, one paid sheet (assets/phobos-submarines/requests/air-plant-paid.json, try 1, Submarines 0.7.1).
+    Until her deck is built they appear only by the dev tools' spawn, to try her sums on land with the dev action "Air plant:
     breathe this map sealed for a day". Every figure not worked from AirPlantRule is authored [A]. Their costs are plain cost lists for
     now; their parts bills by role come with her deck.
   -->
@@ -37,7 +37,7 @@
     <label>electrolyser</label>
     <description>Splits fresh water into oxygen and hydrogen with electricity, and pumps the hydrogen overboard. It makes the oxygen of twelve people, from a little under a litre of water each a day, wherever the air is sealed in. It needs a burner beside it to deal with what the air plant leaves behind.</description>
     <graphicData>
-      <texPath>Phobos/Framework/GeneratorHall/Inside/EngineFlank</texPath>
+      <texPath>Phobos/Submarines/AirPlant/Electrolyser</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2, 2)</drawSize>
     </graphicData>
@@ -66,7 +66,7 @@
     <label>carbon dioxide scrubber</label>
     <description>Draws the air through an amine wash that takes up carbon dioxide, then heats the wash to drive the gas off and pump it overboard. It cleans the air of twelve people.</description>
     <graphicData>
-      <texPath>Phobos/Framework/GeneratorHall/Inside/AlternatorEnd</texPath>
+      <texPath>Phobos/Submarines/AirPlant/Scrubber</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2, 1)</drawSize>
     </graphicData>
@@ -95,7 +95,7 @@
     <label>air burner</label>
     <description>A hot catalyst bed that burns off the carbon monoxide and the traces of hydrogen the rest of the air plant leaves. Without one running, the electrolysers and scrubbers serve a fifth fewer people.</description>
     <graphicData>
-      <texPath>Phobos/Framework/GeneratorHall/Inside/SwitchPanel</texPath>
+      <texPath>Phobos/Submarines/AirPlant/AirBurner</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1, 1)</drawSize>
     </graphicData>
@@ -122,7 +122,7 @@
     <label>fresh water still</label>
     <description>Boils seawater under low pressure and reuses the heat of its own steam, making four hundred litres of fresh water a day: enough for twelve people to drink, cook and wash sparingly, with some over for the electrolyser.</description>
     <graphicData>
-      <texPath>Phobos/Framework/GeneratorHall/Inside/EngineFlank</texPath>
+      <texPath>Phobos/Submarines/AirPlant/Still</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2, 1)</drawSize>
     </graphicData>
@@ -151,7 +151,7 @@
     <label>oxygen candle furnace</label>
     <description>A steel can that burns chlorate candles one at a time, each giving off oxygen as it burns, with no power at all. It holds forty candles and burns them only when the air plant falls short. A candle that meets oil can burn fiercely: keep it clean and dry.</description>
     <graphicData>
-      <texPath>Phobos/Framework/Radioisotope/Cradle</texPath>
+      <texPath>Phobos/Submarines/AirPlant/CandleFurnace</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1, 1)</drawSize>
     </graphicData>
@@ -186,7 +186,7 @@
     <label>lithium hydroxide bed</label>
     <description>A rack that spreads lithium hydroxide from its canisters in thin trays for the air to pass over, taking up carbon dioxide with no power at all. It holds twenty-five canisters and uses them only when the scrubbers fall short.</description>
     <graphicData>
-      <texPath>Phobos/Framework/Radioisotope/Cradle</texPath>
+      <texPath>Phobos/Submarines/AirPlant/CanisterBed</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2, 1)</drawSize>
     </graphicData>
@@ -221,7 +221,7 @@
     <label>air monitor</label>
     <description>Reads the air, the fresh water, the food in storage and the power of the place it stands in, and says how many people its air serves and how many days are left before the first of them runs out.</description>
     <graphicData>
-      <texPath>Phobos/Framework/GeneratorHall/Inside/SwitchPanel</texPath>
+      <texPath>Phobos/Submarines/AirPlant/AirMonitor</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1, 1)</drawSize>
     </graphicData>
@@ -251,8 +251,8 @@
     <description>A one-kilogram stick of sodium chlorate and iron powder that, once lit, smoulders for about an hour and gives off oxygen enough for one person for six or seven hours. Burnt in an oxygen candle furnace. Keep it away from oil and grease: a contaminated candle can burn violently.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
-      <texPath>Phobos/Framework/Goods/Urea</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
+      <texPath>Phobos/Submarines/AirPlant/ChlorateCandle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <stackLimit>20</stackLimit>
     <healthAffectsPrice>false</healthAffectsPrice>
@@ -277,8 +277,8 @@
     <description>A sealed tin of two kilograms of lithium hydroxide granules. Spread in a lithium hydroxide bed, it takes up the carbon dioxide one person breathes out in about a day and a half, with no power. Caustic: keep it sealed and dry until used.</description>
     <techLevel>Industrial</techLevel>
     <graphicData>
-      <texPath>Phobos/Framework/Goods/Quicklime</texPath>
-      <graphicClass>Graphic_StackCount</graphicClass>
+      <texPath>Phobos/Submarines/AirPlant/LithiumHydroxideCanister</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <stackLimit>25</stackLimit>
     <healthAffectsPrice>false</healthAffectsPrice>

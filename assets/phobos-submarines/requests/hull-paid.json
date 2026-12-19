@@ -48,6 +48,7 @@
    "size": "one cell each, 64 px in game at normal zoom; each is about 500 px here",
    "why": "they stand on her inside's map, so in the game world and the paid route (assets/AGENTS.md)",
    "note": "six on one sheet, to spend less; a script cuts them apart. The wall's linked atlas is built from the straight and curved pieces by script, and the deck plate must tile: both are checked on the review cards before the owner sees them",
+   "cut": "ai",
    "sheet": [
     3,
     2

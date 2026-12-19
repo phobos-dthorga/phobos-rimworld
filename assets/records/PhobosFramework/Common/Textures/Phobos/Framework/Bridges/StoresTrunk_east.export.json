@@ -1,0 +1,12 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Bridges/StoresTrunk_east.png",
+  "source": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Bridges/StoresTrunk_south.png",
+  "source_sha256": "1cbcb6af7e0dfe78fcaf52e83ed2066c8c03b97a98811f3db1ee8bb77717b638",
+  "target_sha256": "cee93b61577610c2087980b4b91c245c0c4b1ccbc6a448e84be30e62d7400548",
+  "size": [
+    128,
+    128
+  ],
+  "date": "2026-12-19T20:43:33",
+  "tool": "StoresTrunk_south.png turned a quarter anticlockwise, so the hatch flap stays on the side away from the way it faces (Graphic_Multi; west is east mirrored)"
+}

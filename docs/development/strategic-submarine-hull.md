@@ -4,8 +4,8 @@
 D'thorga Submarines 0.7.0: `HerPlan.xml`, her plan, her plant room's plan, her fixed pieces and her three floors; [as built](#as-built-her-plan-18-dec-2026)).
 D'thorga Submarines 0.1.0 built the mod's frame with **the measuring hull**: a plain 9 by 45 hull on no build menu, for the hub's third
 measurement ([below](#the-measuring-hull)). **Her rooms and budgets are built on the measuring hull** (Framework 0.782.0, D'thorga Submarines 0.7.0:
-`CompPhobosHullRooms`; [as built](#as-built-her-rooms-on-the-measuring-hull-18-dec-2026)). Her own vehicle waits on her outside picture. **Her outside and her structure have a
-paid art request waiting** for the owner ([pictures](#pictures)). **The owner answered all six `sh-` cards on 16 Dec 2026**
+`CompPhobosHullRooms`; [as built](#as-built-her-rooms-on-the-measuring-hull-18-dec-2026)). **Her outside and her structure are picked and shipped**
+(the owner's picks of 19 Dec 2026; D'thorga Submarines 0.7.1, [pictures](#pictures)): her own vehicle can now be built from her outside picture. **The owner answered all six `sh-` cards on 16 Dec 2026**
 ([the cards](#the-cards)): four as the agent leaned, and two further: **her balance counts list as well as trim**, and **only floors
 of ours made for her** go on her deck, so two floors joined the request. This is Part B (SB9 to SB20) of [the strategic submarine](strategic-submarine.md), opened for building by
 the owner on 16 Dec 2026; rows SH1 to SH29.
@@ -101,7 +101,7 @@ systems**, not here: this record only promises the overlays a picture must leave
 | --- | --- |
 | **What** | `PhobosSubmarines_MeasuringHull`, a Sea vehicle of 9 by 45 cells drawn 10 by 46, with a helmsman and eight crew places, the submersible comp of [the submersibles framework](submarine-framework.md), a 2,000-litre tank so a recording is never cut short, and parts (hull, motors, propellers, fuel tanks, ballast tanks, pressure hulls, battery bank) laid over her length. Every figure except her footprint is authored and not hers [A] |
 | **Off every build menu** | Its blueprint's build menu is emptied, as the X-1 test hull's is. It appears only through the dev action **Vehicle systems: spawn a submersible**, which lists every hull with the submersible comp [C: `VehicleSystemsDebugActions.SpawnSubmersible`] |
-| **Its picture** | The Seabed Crawler's, stretched (the owner, 9 Nov 2026: no stand-in body pictures; borrow one of ours). Listed in `config/art-audit.json` as accepted, until her own is picked |
+| **Its picture** | Her own bare hull, the owner's pick of 19 Dec 2026 (try 1 of `hull-outside`), turned bow up, in its own colours with no paint (D'thorga Submarines 0.7.1). Until then it was the Seabed Crawler's, stretched |
 | **The vehicle standard** | Listed with the Crawler and the X-1 under the submarine kind in `config/vehicle-standard.json`: no line applies to a hull for one recording |
 | **What it is for** | The hub's third measurement, **a plain 9 by 45 hull crossing a map**. With kit 1.273.0 the performance report gives each map's own cost, which the hub's list said no tool gave |
 
@@ -185,8 +185,9 @@ parts to her compartments from it:
   six control room stations; her hatch under the sail at row 42; the switchboard at row 57; the trunk to her plant room at row 60.
 - **Her plant room, `PhobosSubmarines_PlantRoomPlan`**: 15 by 17, one compartment of free floor, its one hatch leading back to her deck.
 - **Her fixed pieces** are ThingDefs that cannot be taken down (the plan's Def refuses one that can): pressure hull, bulkhead, watertight door,
-  missile tube, helm and planes, ballast panel, sonar station, plot table, fire control, signals station, main switchboard. Each borrows the game's
-  own picture by path, tinted, until her paid sheet `hull-structure` is picked (accepted in `config/art-audit.json`).
+  missile tube, helm and planes, ballast panel, sonar station, plot table, fire control, signals station, main switchboard. Her pressure hull,
+  bulkhead, watertight door, hatch and deck plating draw her own sheet `hull-structure`, picked 19 Dec 2026 (D'thorga Submarines 0.7.1); the
+  others still borrow the game's own picture by path, tinted (accepted in `config/art-audit.json`).
 - **Her floors**: deck plating (laid by her plan, never by the player) gives an affordance of hers, `PhobosSubmarines_HerDeck`, which her rubber
   deck mat and wood deck need, so they can be laid only on her deck. The hull's rooms keep the game's and other mods' floors off it (below).
 
@@ -329,9 +330,19 @@ with Part F's finding. Each figure from a real relationship is labelled with its
 
 ## Pictures
 
-**Her outside and her structure are drawn on the paid route, two tries each, and the owner picks one card each on the Picks page**
-(assets/AGENTS.md). The request is `assets/phobos-submarines/requests/hull-paid.json`, waiting in `config/art.json` for the owner
-to run.
+**Her outside and her structure are drawn on the paid route, two tries each, and the owner picked on the Picks page on 19 Dec 2026**
+(assets/AGENTS.md). The request is `assets/phobos-submarines/requests/hull-paid.json`. **As shipped (D'thorga Submarines 0.7.1):**
+
+- **Her outside, try 1**: the measuring hull's picture, turned bow up (`scripts/art/ship_submarine_hull.py`), in its own colours with no
+  paint [A]: its near-black casing is never paint, and Vehicle Framework offers a second look only as a skin on a body with paint masks.
+  **Try 2** is kept on `art-masters`; the owner asked whether both could be variants, so card `sh-hull-variant` asks how [A, lean: a skin
+  on her own vehicle].
+- **Her structure, both tries** (`scripts/art/hull_structure.py`, which cuts each sheet and builds the pieces): try 1 is her main deck's
+  wall and bulkhead (linked atlases, the curved pieces bent onto the straight beam), watertight door, hatch and deck plating; try 2 is her
+  plant room's own wall, hatch and deck plating, as three new pieces only her plant room's plan lays [A; card `sh-structure-variant`]. The
+  deck plating is tiled at about 64 pixels a cell [I: terrain has no UVs in code, so the scale is read from the shader's world tiling].
+  **Pieces already laid keep their old pieces**; a plan laid again lays the new ones.
+- **Her two other floors** (`hull-floors`) were drawn but never offered on the Picks page: they wait for the owner.
 
 | Picture | Request | Its size [A] | Card first |
 | --- | --- | --- | --- |
@@ -367,7 +378,7 @@ depend on her length.
   the recording calls for it; posts joined into one berth in D'thorga Vehicles; over a budget she still sails and does less; weight,
   trim and list; only floors of ours on her deck.
 - **The agent's, for the owner to revise:** every figure (9 by 45, 10 by 46, 21 by 62, eight tubes, 8 and 5 wide, four cross passages);
-  the measuring hull and its stretched borrowed picture; the plan as a Framework Def; the list of fixed pieces; her floor as structure;
+  the measuring hull (its stretched borrowed picture until 19 Dec 2026); the plan as a Framework Def; the list of fixed pieces; her floor as structure;
   the budget rows' figures and wording; the placement readout; her balance shown as one picture; the rubber mat and wood deck as her
   two other floors.
 
@@ -378,7 +389,6 @@ depend on her length.
   ([quoted here](working-boats.md#how-large-she-can-be)). The measuring hull is the first try of one.
 - **A texture of 1,280 by 5,888 pixels**: within what Unity accepts [I], but about 30 MB a facing before compression; DDS encoding
   (the deploy's) brings it to about a quarter [I].
-- **The stretched borrowed picture** looks wrong on purpose; it is for a recording, not for play.
 - **Where she fits on maps smaller than the owner's** is scaled, not measured.
 - **The Typhoon figures** are from the sources the hub lists; her inside layout (two hulls, tubes between, control between) is from
   the same, at overview depth, and **no deck plan of the real boat was opened**.

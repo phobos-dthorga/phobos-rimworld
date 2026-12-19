@@ -1,0 +1,12 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/PlantRoom/WallStraight.png",
+  "source": "assets/phobos-submarines/generated/hull-structure/hull-structure-2.png",
+  "source_sha256": "eee5c6ba8afe259c2007a4dfdf166320f9dbf53e109c0b470bba1dded5083131",
+  "target_sha256": "a106e8d99f473af84014ff978c60032f9012e484838c8d8673a4a0c84e6fd44f",
+  "size": [
+    128,
+    128
+  ],
+  "date": "2026-12-19T20:58:24",
+  "tool": "hull_structure.py: the straight wall piece whole, for its icon"
+}

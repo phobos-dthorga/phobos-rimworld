@@ -10,9 +10,11 @@
     Marks: # her wall, = a bulkhead, D a watertight door, T a tube, h helm and planes, b ballast panel, s sonar, o the plot, f fire control,
     g signals, W the switchboard, H her hatch to her berth, P the trunk to her plant room, . her free floor (the player's).
 
-    Pictures: her wall, bulkheads, doors, hatch and deck plating wait for the paid sheet hull-structure, her mat and wood deck for hull-floors
-    (assets/phobos-submarines/requests/hull-paid.json). Until then each borrows the game's own picture by path, tinted (config/art-audit.json):
-    nothing of the game's is shipped. Her stations, tubes and switchboard have no request yet.
+    Pictures: her wall, bulkheads, doors, hatches and deck plating are the owner's pick of 19 Dec 2026 from the paid sheet hull-structure
+    (assets/phobos-submarines/requests/hull-paid.json), try 1 on her main deck and try 2 in her plant room, built into linked walls, a door's
+    leaves and a deck by scripts/art/hull_structure.py (Submarines 0.7.1). Her mat and wood deck wait for hull-floors, and her stations, tubes
+    and switchboard have no request yet: until then they borrow the game's own pictures by path, tinted (config/art-audit.json); nothing
+    of the game's is shipped.
 
     These defNames are saved keys once a save holds her deck: never rename them.
   -->
@@ -28,8 +30,7 @@
     <defName>PhobosSubmarines_DeckPlating</defName>
     <label>deck plating</label>
     <description>The strategic submarine's own steel deck plating, laid over her pressure hulls. Only her own floors may be laid over it.</description>
-    <texturePath>Terrain/Surfaces/GenericFloorTile</texturePath>
-    <color>(92, 98, 104)</color>
+    <texturePath>Phobos/Submarines/Structure/DeckPlating</texturePath>
     <renderPrecedence>240</renderPrecedence>
     <layerable>false</layerable>
     <designationCategory Inherit="False" />
@@ -43,6 +44,27 @@
       <WorkToBuild>300</WorkToBuild>
     </statBases>
     <uiOrder>2600</uiOrder>
+  </TerrainDef>
+
+  <!-- Her plant room's deck plating: the same as her main deck's, in the other try's look. Laid by its plan only. -->
+  <TerrainDef ParentName="FloorBase">
+    <defName>PhobosSubmarines_PlantDeckPlating</defName>
+    <label>plant room plating</label>
+    <description>The strategic submarine's steel deck plating in her plant room. Only her own floors may be laid over it.</description>
+    <texturePath>Phobos/Submarines/Structure/PlantRoom/DeckPlating</texturePath>
+    <renderPrecedence>241</renderPrecedence>
+    <layerable>false</layerable>
+    <designationCategory Inherit="False" />
+    <isPaintable>false</isPaintable>
+    <affordances>
+      <li>PhobosSubmarines_HerDeck</li>
+    </affordances>
+    <statBases>
+      <Beauty>0</Beauty>
+      <Cleanliness>0.2</Cleanliness>
+      <WorkToBuild>300</WorkToBuild>
+    </statBases>
+    <uiOrder>2603</uiOrder>
   </TerrainDef>
 
   <!-- Her two other floors (SH11, card sh-free-floor: only floors of ours made for her), laid by the player over her plating only. -->
@@ -110,14 +132,14 @@
 
   <ThingDef Name="PhobosSubmarines_HullWallBase" ParentName="PhobosSubmarines_FixedPieceBase" Abstract="True">
     <graphicData>
-      <texPath>Things/Building/Linked/Wall</texPath>
-      <graphicClass>Graphic_Appearances</graphicClass>
+      <texPath>Phobos/Submarines/Structure/Wall_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
       <linkType>CornerFiller</linkType>
       <linkFlags>
         <li>Wall</li>
       </linkFlags>
     </graphicData>
-    <uiIconPath>Things/Building/Linked/WallSmooth_MenuIcon</uiIconPath>
+    <uiIconPath>Phobos/Submarines/Structure/WallStraight</uiIconPath>
     <rotatable>false</rotatable>
     <passability>Impassable</passability>
     <fillPercent>1</fillPercent>
@@ -136,9 +158,20 @@
     <defName>PhobosSubmarines_HullWall</defName>
     <label>pressure hull</label>
     <description>The strategic submarine's pressure hull: her wall, curved to her shape. It can be broken and mended, never taken down.</description>
+    <statBases>
+      <MaxHitPoints>1200</MaxHitPoints>
+    </statBases>
+  </ThingDef>
+
+  <!-- Her plant room's wall: the same pressure hull, in the other try's look. -->
+  <ThingDef ParentName="PhobosSubmarines_HullWallBase">
+    <defName>PhobosSubmarines_PlantRoomWall</defName>
+    <label>pressure hull</label>
+    <description>The strategic submarine's pressure hull around her plant room. It can be broken and mended, never taken down.</description>
     <graphicData>
-      <color>(58, 62, 68)</color>
+      <texPath>Phobos/Submarines/Structure/PlantRoom/Wall_Atlas</texPath>
     </graphicData>
+    <uiIconPath>Phobos/Submarines/Structure/PlantRoom/WallStraight</uiIconPath>
     <statBases>
       <MaxHitPoints>1200</MaxHitPoints>
     </statBases>
@@ -149,8 +182,9 @@
     <label>bulkhead</label>
     <description>A watertight bulkhead across her hull, cutting her into compartments. A compartment shut off holds back water and smoke.</description>
     <graphicData>
-      <color>(96, 102, 110)</color>
+      <texPath>Phobos/Submarines/Structure/Bulkhead_Atlas</texPath>
     </graphicData>
+    <uiIconPath>Phobos/Submarines/Structure/Bulkhead</uiIconPath>
     <statBases>
       <MaxHitPoints>800</MaxHitPoints>
     </statBases>
@@ -162,14 +196,13 @@
     <description>A heavy watertight door in a bulkhead. Shut, it holds back water and smoke from the next compartment.</description>
     <thingClass>Building_Door</thingClass>
     <graphicData>
-      <texPath>Things/Building/Door/DoorSimple_Mover</texPath>
+      <texPath>Phobos/Submarines/Structure/WatertightDoor_Mover</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <damageData>
         <enabled>false</enabled>
       </damageData>
-      <color>(110, 116, 124)</color>
     </graphicData>
-    <uiIconPath>Things/Building/Door/DoorSimple_MenuIcon</uiIconPath>
+    <uiIconPath>Phobos/Submarines/Structure/WatertightDoor</uiIconPath>
     <altitudeLayer>DoorMoveable</altitudeLayer>
     <fillPercent>1</fillPercent>
     <useHitPoints>true</useHitPoints>
@@ -205,6 +238,41 @@
         <allowNonPlayer>true</allowNonPlayer>
       </li>
     </comps>
+  </ThingDef>
+
+  <!-- Her hatches (SH18): the Framework's hull hatch, in her own look; her plans name them by mark. -->
+  <ThingDef Name="PhobosSubmarines_HatchBase" ParentName="PhobosCabinFixtureBase" Abstract="True">
+    <thingClass>Phobos.Framework.Rooms.Building_PhobosHullHatch</thingClass>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(240,225,200,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HatchBase">
+    <defName>PhobosSubmarines_Hatch</defName>
+    <label>hatch</label>
+    <description>A round watertight hatch in her deck, leading to another of her rooms or out beside her.</description>
+    <graphicData>
+      <texPath>Phobos/Submarines/Structure/Hatch</texPath>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_HatchBase">
+    <defName>PhobosSubmarines_PlantRoomHatch</defName>
+    <label>hatch</label>
+    <description>A round watertight hatch in her plant room's deck, leading back to her main deck.</description>
+    <graphicData>
+      <texPath>Phobos/Submarines/Structure/PlantRoom/Hatch</texPath>
+    </graphicData>
   </ThingDef>
 
   <ThingDef ParentName="PhobosSubmarines_FixedPieceBase">
@@ -404,8 +472,8 @@
       <li><mark>W</mark><thing>PhobosSubmarines_Switchboard</thing></li>
     </pieces>
     <hatches>
-      <li><mark>H</mark><key>outside</key></li>
-      <li><mark>P</mark><key>plant</key></li>
+      <li><mark>H</mark><key>outside</key><thing>PhobosSubmarines_Hatch</thing></li>
+      <li><mark>P</mark><key>plant</key><thing>PhobosSubmarines_Hatch</thing></li>
     </hatches>
     <compartments>
       <li><key>port1</key><label>forward port compartment</label><columns>1-7</columns><rows>1-15</rows><outsidePart>PressureHull</outsidePart></li>
@@ -440,7 +508,7 @@
     <defName>PhobosSubmarines_PlantRoomPlan</defName>
     <label>plant room</label>
     <description>The strategic submarine's plant room: a hall for whatever plant drives her, reached by the trunk from her main deck.</description>
-    <floor>PhobosSubmarines_DeckPlating</floor>
+    <floor>PhobosSubmarines_PlantDeckPlating</floor>
     <floors>
       <li>PhobosSubmarines_RubberMat</li>
     </floors>
@@ -464,10 +532,10 @@
           <li>#######H#######</li>
     </rows>
     <pieces>
-      <li><mark>#</mark><thing>PhobosSubmarines_HullWall</thing></li>
+      <li><mark>#</mark><thing>PhobosSubmarines_PlantRoomWall</thing></li>
     </pieces>
     <hatches>
-      <li><mark>H</mark><key>deck</key></li>
+      <li><mark>H</mark><key>deck</key><thing>PhobosSubmarines_PlantRoomHatch</thing></li>
     </hatches>
     <compartments>
       <li><key>plant</key><label>plant room</label><columns>1-13</columns><rows>1-15</rows><outsidePart>Engine</outsidePart></li>

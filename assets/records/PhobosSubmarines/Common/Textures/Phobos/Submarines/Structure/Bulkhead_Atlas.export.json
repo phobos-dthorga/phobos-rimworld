@@ -1,0 +1,12 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/Bulkhead_Atlas.png",
+  "source": "assets/phobos-submarines/generated/hull-structure/hull-structure-1.png",
+  "source_sha256": "f20eee92733cfceb8ad67a199fc0093615249acb1de1d2383715b10724d941a9",
+  "target_sha256": "0715dd58f2a41d3f7ebf17c85dff9c70270339c1e6e619f86651ffe36bbb2cf5",
+  "size": [
+    512,
+    512
+  ],
+  "date": "2026-12-19T20:58:24",
+  "tool": "hull_structure.py: a linked wall atlas built from the bulkhead piece, its bar turned upright"
+}

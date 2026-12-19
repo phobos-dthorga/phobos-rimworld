@@ -5,18 +5,16 @@ missile tubes ahead of the sail. She lies at a berth, modest outside and large i
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.7.0, built 18 December 2026 for House D'thorga.
+Version 0.7.1, built 19 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
 - **There is no boat to build yet.** This version holds a plain measuring hull, 9 by 45 cells, her air plant's machines and her
-  first four building stages, all on no build menu. The hull is there to measure what a hull of her size costs on a map before her
-  pictures are made; the air plant waits for her deck; her stages wait for the step where she becomes a boat.
+  first four building stages, all on no build menu. The hull is there to measure what a hull of her size costs on a map before she
+  is built as her own vehicle; the air plant waits for her deck; her stages wait for the step where she becomes a boat.
 - **Needs Harmony, D'thorga Framework, Vehicle Framework, D'thorga Vehicles and D'thorga Signals and Society**, all loaded before
   it. **RimWorld 1.7 only.**
 - **She needs a coast.** A colony far from the sea will get her land pieces later, but never the boat.
-- **The measuring hull wears the Seabed Crawler's picture, stretched**, and her air plant wears D'thorga Framework's machine
-  pictures. Their own pictures come before she is built.
 - **Safe to add to a running colony**: nothing exists until it is spawned.
 - **Removing it** takes the measuring hull with it, and anyone aboard is put ashore by Vehicle Framework as with any vehicle that
   goes. Every mod's steps are in [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
@@ -48,4 +46,5 @@ In **Options > Mod settings > D'thorga Submarines**.
 ## Credits
 
 Code and Defs by Phobos A. D'thorga (House D'thorga), MIT; art and sound CC BY 4.0 (the repository's
-[LICENSE](../../LICENSE)). The measuring hull borrows D'thorga Vehicles' Seabed Crawler picture, and the air plant D'thorga Framework's machine pictures.
+[LICENSE](../../LICENSE)). Her hull, structure and air plant pictures were made with AI image generation (OpenAI's image model), picked
+by the owner and cut apart by script; how each was made is in its record under `assets/records/PhobosSubmarines/`.

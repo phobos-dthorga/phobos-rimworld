@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/AirPlant/Scrubber.png",
+  "source": "assets/phobos-submarines/generated/air-plant/air-plant-1.png",
+  "source_sha256": "ee7c7bab2e0852143956971033305566e644e6add74134cc2b9656a100104974",
+  "target_sha256": "ea850039836f592f29fd6187188bc380c263702b1686b28537e6f42ee35b6a04",
+  "size": [
+    256,
+    129
+  ],
+  "square": 2,
+  "date": "2026-12-19T20:43:02",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

@@ -220,9 +220,9 @@ unless marked; none is seen in play yet (test rows 2625 to 2627).
 on the rack for the next repair; build a stores trunk against it to keep it stocked by storage settings; build a fuel feeder against it,
 and the hall's tank fills from what is stowed inside with no hauler carrying fuel.
 
-**Pictures** [A]: the trunk and the rack borrow the game's small shelf by path, and the feeder the game's moisture pump, tinted; nothing
-of the game's is shipped. Their own pictures are a paid request for the owner (`assets/phobos-framework/requests/bridges-paid.json`, in
-`config/art.json`'s waiting list). The buttons use the game's own load and cancel pictures, as its transport pods do.
+**Pictures**: their own, the owner's pick of 19 Dec 2026 (`assets/phobos-framework/requests/bridges-paid.json`; Framework 0.797.2): the
+trunk's south face turned for north and east [A], the rack drawn as the trunk, and the feeder. Until then they borrowed the game's small
+shelf and moisture pump by path. The buttons use the game's own load and cancel pictures, as its transport pods do.
 
 **Research and trade** [A]: both buildings need the generator hall's research (the owner kept this as built, 16 Dec 2026: card `br-hall-research`; to be asked again when a second host comes by other research). Nobody sells them (their rows in
 `config/trade-stock.json`), and the trunk is filed with miscellaneous buildings, not furniture, so furniture traders do not stock it.

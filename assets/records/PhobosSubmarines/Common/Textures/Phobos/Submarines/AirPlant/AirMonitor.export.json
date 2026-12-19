@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/AirPlant/AirMonitor.png",
+  "source": "assets/phobos-submarines/generated/air-plant/air-plant-1.png",
+  "source_sha256": "ee7c7bab2e0852143956971033305566e644e6add74134cc2b9656a100104974",
+  "target_sha256": "ef38f2ee75451fbd1b4d6b16b63b4b189fb8bbefbeda560fa9a18ed0e3c79cc5",
+  "size": [
+    128,
+    128
+  ],
+  "square": 7,
+  "date": "2026-12-19T20:43:02",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

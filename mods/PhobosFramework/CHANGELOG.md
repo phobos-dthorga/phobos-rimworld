@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.797.2] - 2026-12-19 - Draft
+
+New pictures: the owner's picks of 19 Dec 2026 on the Picks page. No setting is new or changed.
+
+### Changed
+
+- **The stores trunk, the walk-in rack and the fuel feeder have their own pictures**, in place of the game's small shelf and moisture
+  pump. The trunk shows its own face from each side.
+- **The track set has its own picture**, in place of the tyre set's.
+
+### Save compatibility
+
+- Safe mid-game; only pictures change.
+
 ## [0.797.1] - 2026-12-19 - Draft
 
 A fix: aircraft holds weigh a vehicle by its real weight (the low loader's record, row LL16; the owner's card ll-aircraft-hold-weight,

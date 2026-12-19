@@ -21,6 +21,7 @@
    "size": "one cell each, 64 px in game at normal zoom; each is near 500 px here",
    "why": "both are built and stand on the map, so in the game world and the paid route (assets/AGENTS.md); until picked they borrow the game's small shelf and moisture pump by path, nothing of the game's shipped",
    "note": "two on one sheet, to spend less; a script cuts them apart. The trunk turns, so its shipped picture is its south face with the others made by script (Graphic_Multi); the feeder does not turn",
+   "cut": "ai",
    "sheet": [
     2,
     1

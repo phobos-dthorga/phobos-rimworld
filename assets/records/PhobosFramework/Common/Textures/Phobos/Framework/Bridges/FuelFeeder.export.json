@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosFramework/Common/Textures/Phobos/Framework/Bridges/FuelFeeder.png",
+  "source": "assets/phobos-framework/generated/bridges/bridges-1.png",
+  "source_sha256": "095ab7c789ef9a53290916c2db39be8aec585e4c7fe89e636a9a893452b45edc",
+  "target_sha256": "976fa1aed823fbc2f1a2b2d0318d825491025b153be1455e1128b79dfc46229a",
+  "size": [
+    128,
+    128
+  ],
+  "square": 2,
+  "date": "2026-12-19T20:43:01",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

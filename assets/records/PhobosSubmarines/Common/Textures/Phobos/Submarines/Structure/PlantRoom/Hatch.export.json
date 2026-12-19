@@ -1,0 +1,12 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/PlantRoom/Hatch.png",
+  "source": "assets/phobos-submarines/generated/hull-structure/hull-structure-2.png",
+  "source_sha256": "eee5c6ba8afe259c2007a4dfdf166320f9dbf53e109c0b470bba1dded5083131",
+  "target_sha256": "6a5e8812e775cbff28afa400eafff3a18e084449c05f5d634571c21a8c0c61a9",
+  "size": [
+    128,
+    128
+  ],
+  "date": "2026-12-19T20:58:24",
+  "tool": "hull_structure.py: the hatch piece whole"
+}

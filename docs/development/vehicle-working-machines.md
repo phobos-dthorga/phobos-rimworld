@@ -308,7 +308,8 @@ Asked by question cards on D'thorga Companion's Decisions page the day step 1 wa
 - **Agent, for tracks**: distance as hours times pace against design speed; the steering reading for tight turns; the figures and stages; two services;
   `onlyWithRole` and the running gear's `comesWith` to reach every tracked design.
 - **Agent, for the track set (0.790.0)**: the pins as a system of their own rather than a second service; its cost (25 steel, 2 components), mass (30 kg),
-  value and the pins' service's 3,000 ticks; the slack taken up with the new pins; the tyre set's picture until one is picked.
+  value and the pins' service's 3,000 ticks; the slack taken up with the new pins; the tyre set's picture until one was picked (its own
+  since Framework 0.797.2, the owner's pick of 19 Dec 2026).
 - **Agent, for what we saw it drive (0.793.0)**: the light tier advancing whole systems by a rules list rather than per quantity; an unmeasured
   pace and a straight course for another faction's vehicle; stages taken quietly at capture.
 

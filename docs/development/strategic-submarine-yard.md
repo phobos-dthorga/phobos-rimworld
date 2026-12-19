@@ -160,8 +160,8 @@ boat left in a drained dock is only stranded until it is flooded again.
 **Trade stock:** none needed. The gate is not packed up (no `minifiedDef`), and the basin, floor and water are terrains, never goods.
 YD26 (harbour gear sold by a tag) waits for a fitting that is a good.
 
-**Its picture:** the gate borrows our steel mooring fender, stretched, until its own is drawn
-(`assets/phobos-vehicles/requests/dry-dock-gate-paid.json`, waiting in `config/art.json`); the terrains use the game's packed dirt,
+**Its picture:** the gate's own, the owner's pick of 19 Dec 2026, cut to its 11 cells
+(`assets/phobos-vehicles/requests/dry-dock-gate-paid.json`; D'thorga Vehicles 0.169.1); until then it borrowed our steel mooring fender. The terrains use the game's packed dirt,
 concrete and deep water surfaces by path, nothing of the game's shipped.
 
 ### How the dock becomes water [C]
@@ -281,8 +281,8 @@ Asked on 18 Dec 2026 and **answered by the owner the same day, all five as the a
 - **The core cannot make a vehicle**, so `StagedBuildMakers` takes a maker from any part that can: the vehicle tie-in's `StagedVehicles`
   makes one as Vehicle Framework does. Anything no maker takes is made as the game makes any thing.
 - **Her frame becomes `PhobosSubmarines_MeasuringHull` for now**, which carries her rooms and budgets
-  ([the hull record](strategic-submarine-hull.md#as-built-her-rooms-on-the-measuring-hull-18-dec-2026)): her own vehicle waits on her outside
-  picture (`assets/phobos-submarines/requests/hull-paid.json`), since no vehicle of ours ships with stand-in art. Both are 9 by 45.
+  ([the hull record](strategic-submarine-hull.md#as-built-her-rooms-on-the-measuring-hull-18-dec-2026)): her outside picture is picked
+  (19 Dec 2026), so her own vehicle can now be built from it. Both are 9 by 45.
 - **Lying in the drained dock** she cannot move (the floor is not water) and can be gone aboard and fitted out at once. Her window says
   "In dock" while she lies in a dock's basin, read from the dock without changing it.
 - **She stays the measuring hull until her own vehicle is drawn** [O, card `yd-becomes-which`, 18 Dec 2026: "The measuring hull, for now"];

@@ -21,6 +21,7 @@
    "size": "machines of 1 by 1 to 2 by 2 cells, 64 px a cell in game at normal zoom; goods one cell; each piece is about 400 px here",
    "why": "they stand on her inside's map, so in the game world and the paid route (assets/AGENTS.md)",
    "note": "nine on one sheet, to spend less; a script cuts them apart. Run only after card sp-on-land is answered and her deck is built: until then the machines borrow the generator hall's insides and are on no build menu",
+   "cut": "ai",
    "sheet": [
     3,
     3

@@ -30,8 +30,8 @@
 
   <!--
     A stores trunk's near shelf (RL13): built beside a host with a room. Haulers fill it by its storage settings, and what is put on it goes
-    across into the room. Drawn with the game's own small shelf, by path, until its own picture is picked (a paid request waits for the
-    owner: assets/phobos-framework/requests/bridges-paid.json).
+    across into the room. Its picture is the owner's pick of 19 Dec 2026 (assets/phobos-framework/requests/bridges-paid.json, try 1), its
+    south face with the hatch flap away from the way it faces, and the other faces turned from it.
   -->
   <ThingDef ParentName="StorageShelfBase">
     <defName>PhobosFramework_StoresTrunk</defName>
@@ -39,10 +39,9 @@
     <description>A shelf built against a machine or room with a hatch. Haulers fill it as any shelf, by its storage settings, and what is put on it is passed through into the room behind the hatch, onto its stores rack. While nobody is inside, the goods are stowed on that rack until someone goes in. Forbid something on it to keep it back.</description>
     <thingClass>Phobos.Framework.Bridges.Building_PhobosTrunk</thingClass>
     <graphicData>
-      <texPath>Things/Building/Furniture/ShelfSmall</texPath>
+      <texPath>Phobos/Framework/Bridges/StoresTrunk</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(2,2)</drawSize>
-      <color>(150,160,170)</color>
+      <drawSize>(1,1)</drawSize>
     </graphicData>
     <size>(1,1)</size>
     <tickerType>Rare</tickerType>
@@ -69,7 +68,7 @@
 
   <!--
     A stores rack inside a room (R in a plan): the far shelf of the trunk, and where the hatch sets goods down. Never built or moved: the room's
-    plan lays it. Takes anything a shelf takes. Drawn with the game's own small shelf, by path, as the near shelf is.
+    plan lays it. Takes anything a shelf takes. Drawn with the stores trunk's picture, as the far shelf of the same trunk.
   -->
   <ThingDef ParentName="PhobosCabinFixtureBase">
     <defName>PhobosWalkInRack</defName>
@@ -77,10 +76,9 @@
     <description>Racks inside the room. Goods loaded through the hatch or passed through a stores trunk are set down here, and stay here while nobody is inside.</description>
     <thingClass>Building_Storage</thingClass>
     <graphicData>
-      <texPath>Things/Building/Furniture/ShelfSmall</texPath>
+      <texPath>Phobos/Framework/Bridges/StoresTrunk</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(2,2)</drawSize>
-      <color>(150,160,170)</color>
+      <drawSize>(1,1)</drawSize>
     </graphicData>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
@@ -122,7 +120,7 @@
 
   <!--
     A fuel feeder (RL15): fills every tank beside it (the game's refuelables, ours and any mod's) from the stores of the room it stands in, or
-    of a host beside it. Drawn with the game's own moisture pump, by path and tinted, until its own picture is picked (the same paid request).
+    of a host beside it. Its picture is the owner's pick of 19 Dec 2026, from the same paid sheet as the stores trunk's.
   -->
   <ThingDef ParentName="BuildingBase">
     <defName>PhobosFramework_FuelFeeder</defName>
@@ -130,9 +128,8 @@
     <description>A small pump with short hoses. Stand it beside a machine or room with a hatch, and beside the tanks it should fill: it keeps every tank touching it topped up from the goods stowed behind the hatch, taking only the fuel each tank burns, and only while that tank is left to be refuelled automatically. Inside a room, it fills the tanks beside it from the room's own stores.</description>
     <thingClass>Building</thingClass>
     <graphicData>
-      <texPath>Things/Building/Misc/MoisturePump</texPath>
+      <texPath>Phobos/Framework/Bridges/FuelFeeder</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(176,140,90)</color>
       <damageData>
         <rect>(0.2,0.2,0.6,0.6)</rect>
       </damageData>

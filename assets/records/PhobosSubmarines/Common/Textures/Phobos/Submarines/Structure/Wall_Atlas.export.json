@@ -1,0 +1,12 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/Wall_Atlas.png",
+  "source": "assets/phobos-submarines/generated/hull-structure/hull-structure-1.png",
+  "source_sha256": "f20eee92733cfceb8ad67a199fc0093615249acb1de1d2383715b10724d941a9",
+  "target_sha256": "0de744dcefb8d737bbd1e456866091d905f0eec144239bba816bf3691804d0d7",
+  "size": [
+    512,
+    512
+  ],
+  "date": "2026-12-19T20:58:24",
+  "tool": "hull_structure.py: a linked wall atlas built from the straight and curved pieces"
+}

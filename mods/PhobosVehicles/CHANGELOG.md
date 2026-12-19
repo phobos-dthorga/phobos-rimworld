@@ -4,6 +4,18 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.169.1] - 2026-12-19 - Draft
+
+A new picture: the owner's pick of 19 Dec 2026 on the Picks page. No setting is new or changed.
+
+### Changed
+
+- **The dry dock gate has its own picture**, spanning all 11 cells, in place of a stretched mooring fender.
+
+### Save compatibility
+
+- Safe mid-game; only a picture changes.
+
 ## [0.169.0] - 2026-12-19 - Draft
 
 Needs D'thorga Framework 0.796.0. Slice fossor-s2 of the Fossor excavator (docs/development/vehicle-excavator.md, "F2 as built"), on the

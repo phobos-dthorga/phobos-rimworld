@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/AirPlant/ChlorateCandle.png",
+  "source": "assets/phobos-submarines/generated/air-plant/air-plant-1.png",
+  "source_sha256": "ee7c7bab2e0852143956971033305566e644e6add74134cc2b9656a100104974",
+  "target_sha256": "8c66c86a628a3f7292b9ac53f54542751ef419cf69b2380514b99cf2c36a15af",
+  "size": [
+    128,
+    128
+  ],
+  "square": 8,
+  "date": "2026-12-19T20:43:02",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}
