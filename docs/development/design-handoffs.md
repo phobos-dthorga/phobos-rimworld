@@ -1,8 +1,10 @@
 # Design handoffs: from a slice on the Designs page to a session in VS Code (19 Dec 2026)
 
-**Status (19 Dec 2026):** design only; nothing is built. Its slices are listed in `config/designs/ho.json` (`ho-s1` to `ho-s6`).
+**Status (19 Dec 2026):** slice `ho-s1` is **built** (phobos-modkit 1.288.0, the owner's go the same day: "Go ahead with ho-s1
+as a new session"): `design-progress handoff ID` gives HO1's prompt and HO2's planning and warning handoffs (the kit's
+`docs/design-progress.md`, "The handoff"). Its slices are listed in `config/designs/ho.json` (`ho-s1` to `ho-s6`).
 **The owner answered all five cards the same day, each as the agent leaned** ([the cards](#the-cards)), and added the IDE add-ons to
-how a handoff reaches a session: that is the new slice `ho-s6`. Every slice still waits for a go.
+how a handoff reaches a session: that is the new slice `ho-s6`. Every other slice still waits for a go.
 
 **The answer first.** Each slice on D'thorga Companion's Designs page gets a **Hand off** button. It gives a ready prompt the
 owner pastes into a session here, naming the slice, its records and rows, what it still waits on, the rules files to read and the
@@ -169,7 +171,7 @@ Listed in `config/designs/ho.json` [A]:
 
 | Slice | What it builds | Waits on |
 | --- | --- | --- |
-| `ho-s1` | `design-progress handoff ID` in the kit (HO1, HO2), with tests on synthetic lists | A go |
+| `ho-s1` | `design-progress handoff ID` in the kit (HO1, HO2), with tests on synthetic lists | Built: phobos-modkit 1.288.0 |
 | `ho-s2` | The `touches` field (HO3) and `design-progress plan`: ready, waves, clashes (HO4) | A go; `ho-s1` |
 | `ho-s3` | The git cross-check (HO5) | A go; `ho-s2` |
 | `ho-s4` | Companion: Hand off, Run together, and Ask a session about these (HO6, HO8), with Copy and the queue (HO7) | A go; `ho-s1`, `ho-s2` |

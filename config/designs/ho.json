@@ -10,8 +10,9 @@
       "id": "ho-s1",
       "name": "design-progress handoff: one ready prompt per slice, and what it does for a slice that is not ready",
       "state": "firm",
-      "go": "waits",
-      "rows": ["HO1", "HO2"]
+      "go": {"date": "2026-12-19", "words": "Go ahead with ho-s1 as a new session"},
+      "rows": ["HO1", "HO2"],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.288.0"}]
     },
     {
       "id": "ho-s2",
