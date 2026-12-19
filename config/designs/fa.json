@@ -7,7 +7,8 @@
       "docs/development/faction-attacks.md",
       "docs/development/faction-attacks-handoff.md",
       "docs/development/faction-attacks-slice-2-handoff.md",
-      "docs/development/faction-attacks-slice-3-handoff.md"
+      "docs/development/faction-attacks-slice-3-handoff.md",
+      "docs/development/rtg-carried.md"
     ],
     "since": {
       "D'thorga Framework": "0.795.0",
@@ -178,8 +179,26 @@
           "name": "The listening post at a repeater mast (RC11 of rtg-carried.md), hearing a plan's stages",
           "rows": [
             "RC11"
-          ]
+          ],
+          "state": "merged",
+          "into": "fa-s9"
         }
+      ]
+    },
+    {
+      "id": "fa-s9",
+      "name": "The listening post at a repeater mast (RC11 of rtg-carried.md): a post and a working generator at a mast hear a plan's stages",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "fa-s3"
+      ],
+      "waits": [
+        "a fitting at the mast, its picture and its draw (faction-attacks.md, slice 3 steps 2 to 5 as built)",
+        "the owner's word on a perf recording with plans afoot (faction-attacks-slice-3-handoff.md)"
+      ],
+      "rows": [
+        "RC11"
       ]
     },
     {

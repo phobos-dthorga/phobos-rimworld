@@ -22,7 +22,10 @@ the gathering town spoiling its plan (FA29, FA36, until slice 4). **FA18's aim i
 stores, then assault"; [as built](#fa18s-aim-as-built-15-dec-2026)): D'thorga Framework 0.716.0 and Signals and Society 0.494.0. **Slices 4 to 6
 (the motor pool and the way in, move is the hold, the tools) have the owner's go and are not built yet** (card `fa-later-slices-go`,
 19 Dec 2026: "They have my go", confirming that the overnight go of 15 Dec 2026, "Slices 2b to 6", covers them; [who chose
-what](#who-chose-what)). What comes after them (the four Ex rows and commanders) waits for the owner's go. **Since 19 Dec 2026 the slices and how far each has come are kept in `config/designs/fa.json`** (slice dp-s5), which `design-progress list` reads; this line stays for a person.
+what](#who-chose-what)). **The listening post at a repeater mast (RC11 of [rtg-carried.md](rtg-carried.md)) is no longer part of slice 3**
+(the owner's yes of 19 Dec 2026, to move it out as its own session): it is a slice of its own, `fa-s9`, after slice 3, not built, waiting for
+its go, its fitting's picture and the owner's word on a perf recording ([the order of slices](#the-order-of-slices-for-generation-1)); slice 3 is
+built without it, and slices 4 to 6 no longer wait on it. What comes after them (the four Ex rows and commanders) waits for the owner's go. **Since 19 Dec 2026 the slices and how far each has come are kept in `config/designs/fa.json`** (slice dp-s5), which `design-progress list` reads; this line stays for a person.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (ours, or
 the game's 1.7 build with `scripts/query-code.py`), **[M]** measured in the owner's save, **[S]** a source says so ([sources](#sources)),
@@ -774,6 +777,8 @@ attacks overnight slices" under the owner's go for the next several slices.
   shrinking or slowing a plan waits for slice 4's motor pool.
 - **The listening post at a repeater mast** (RC11 of [rtg-carried.md](rtg-carried.md)) **is not built yet**: it is a reader of the same stages
   (`PlanKnowledge.DayLooked`, the hook the town's net uses), but needs a fitting at the mast, its picture and its draw, a piece of work of its own.
+  **Since 19 Dec 2026 it is not part of slice 3** (the owner's yes, as its own session): it is slice `fa-s9`, after slice 3
+  ([the order of slices](#the-order-of-slices-for-generation-1)).
 - **No setting** is new: all of it sits under **Enemies plan their raids**, except the wrong kept for a town attacked, which, as the other
   wrongs, needs none.
 - **Cost**: nothing per tick. Once a day, for each plan gathering by a faction with radios, one link budget per station of the colony's; once per
@@ -848,10 +853,13 @@ the first is built to be added to and never reworked. **All five are the agent's
 | **4. A town's real motor pool, and the way in** | FA37, FA38, FA46: vehicles, aircraft and boats as kept facts of a town; the game's ways of arriving answer from them | Raids shaped by where they come from; a motor pool that can be scouted and struck | Slice 3 |
 | **5. Move is the hold** | FA30, FA31, FA39, the registry of holds | A warned raid is a column on the map that can be met | Slice 3 |
 | **6. The tools** | FA121 to FA124 | The replay that sets the figures | Slice 3 |
+| **The listening post at a repeater mast** (`fa-s9`) | RC11 of [rtg-carried.md](rtg-carried.md): a post and a working radioisotope generator at a mast, within reach of the sending town, hear a plan's stages as the town's radio does, and note the fact for the colony. Moved out of slice 3 on 19 Dec 2026 (the owner's yes, as its own session) | An early word of a plan gathering, from a mast far from home | Slice 3 (built). Waits for its go, a fitting at the mast with its picture and its draw, and the owner's word on a perf recording with plans afoot ([the slice 3 hand-off](faction-attacks-slice-3-handoff.md)) |
 | **Then** | The four Ex rows the owner chose (FA40, FA41, FA49, FA52), each behind its own setting, off; commanders (generation 2) | — | Slices 3 to 5 |
 
 **Slices 4 to 6 have the owner's go** (card `fa-later-slices-go`, 19 Dec 2026: "They have my go"): the overnight go of 15 Dec 2026 covers
-them, so a session may build them, each after slice 3, which is built. What comes after them waits for the owner's go.
+them, so a session may build them, each after slice 3, which is built. What comes after them waits for the owner's go. **The listening post
+is its own slice, `fa-s9`** (19 Dec 2026, the owner's yes to move it out of slice 3 as its own session): slice 3 is built without it, so
+slices 4 to 6 do not wait on it, and it has no go yet.
 
 ### Slice 2 in two halves: the owner's cards (15 Dec 2026)
 
@@ -1012,6 +1020,7 @@ Asked by card on 15 Dec 2026, after this record was written, and **all seven are
 | Never adding raids in a war on the colony | The owner (13 Dec 2026), unchanged |
 | Slices 2b to 6 built overnight, one at a time, without the owner's input ("as far as you can go, without my input until I wakeup next") | The owner (15 Dec 2026); confirmed for slices 4 to 6, not yet built, by card `fa-later-slices-go` (19 Dec 2026: "They have my go") |
 | The prize's figures, the sixty days, which ways the colony is told of, FA18's aim moved to slice 3 | The agent, building slice 2's second half |
+| The listening post (RC11) moved out of slice 3 into a slice of its own, `fa-s9` | The owner (19 Dec 2026, yes to the move, as its own session); its ID, its place after slice 3 and its go left waiting are the agent's |
 
 ## Limits and unknowns
 
