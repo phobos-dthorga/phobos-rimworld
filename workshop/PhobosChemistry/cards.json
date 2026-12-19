@@ -46,8 +46,8 @@
       "headline": "Run and refine the works",
       "tiles": [
         {
-          "label": "A pipe for each gas",
-          "line": "Connect each stage of the chain",
+          "label": "Gas and liquid pipes",
+          "line": "Nine kinds that never join",
           "icon": "mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/UI/GasPipe.png"
         },
         {
@@ -133,7 +133,7 @@
         },
         {
           "figure": "9",
-          "label": "gases and liquids, each with its own pipe"
+          "label": "gas and liquid pipes"
         }
       ]
     }

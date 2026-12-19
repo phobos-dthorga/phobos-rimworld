@@ -1,6 +1,6 @@
 # rocket-fuel
 
-**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-14) for a Workshop page, from `workshop/PhobosChemistry/cards.json`: layout `grid`. Its
+**Made from the sources below.** Laid out by script (phobos-modkit `workshop-cards draw`, 2026-12-20) for a Workshop page, from `workshop/PhobosChemistry/cards.json`: layout `grid`. Its
 words were laid on by script, never generated. Its card in the list: SHA-256 `a31a7107fb1c949be12e6e86d53d1be182e29e7ee91376a198b2cb63e39e57de`. Sources:
 
 - `mods/PhobosChemistry/Common/Textures/Phobos/Chemistry/Things/KeroseneStill.png`: SHA-256 `2b1e4fd10da8cf75b3ff177b5c4b613de77bab89dc213fe584cdb9d2dc6c61c0`
