@@ -150,6 +150,12 @@ Each needs more reading than a narrow review gives, or is a choice.
 
 From the drifted copies, most valuable first; none is a fault today, each is where the next one would come from.
 
+**Each is a card on the Decisions page** (the owner's request of 20 Dec 2026, "make the eight code merges into cards"): `rv-merge-friendly-town`,
+`rv-merge-right-click`, `rv-merge-territory-wave`, `rv-merge-def-workers`, `rv-merge-role-average`, `rv-merge-desk-menus`,
+`rv-merge-tipper-refusals` and `rv-merge-repeater-site-fit`, each offering to gather it now, to set a code guard now and move the copies as
+each is touched, or to leave it. [A] The agent leans to gathering five now, and leaving the territory wave, the role averages and the
+repeater-site fitting until their files next change.
+
 1. Notices, referrals and work by post: one "friendly town in reach of a home with a station" query and one pacing helper.
 2. Five right-click providers (walk-ins, hull hatches, cabins, two talk orders): one drafted-or-not block and one "who can reach" loop.
 3. `TerritoryRule.CloseGaps` and `NarrowSea`: one grow-and-shrink wave.
