@@ -237,14 +237,19 @@ pick of 19 Dec 2026:
   planes (folded in, so not drawn) and the stern planes' cross (z -19 to -17), both feeding her diving control; two propellers aft (z -22 to
   -20); and inside, her pressure hulls, ballast tanks, motors, fuel tanks and battery bank. **The four keys her plan's compartments name**
   (`PressureHull`, `FuelTank`, `BatteryBank`, `Engine`) are kept. Parts are saved by position: append only.
-- **Every figure but her footprint is the measuring hull's for now** (card `sh-her-figures`): her speed, fuel and time under come from her
-  plant (Part C) and her crew from her watch bill (Part E).
+- **Every figure but her footprint is the measuring hull's for now** [O, card `sh-her-figures`, 20 Dec 2026: "Keep them until her
+  plant", as the agent leaned]: her speed, fuel and time under are set from her plant and batteries (Part C, piece `sub-s12.4`), and her
+  crew from her watch bill (Part E, `sub-pe-s2`), never scaled from the real boat beforehand, so no figure is set twice.
 - **Her first upgrade tree** (`HerUpgrades.xml`, the rule that every vehicle of ours is upgradeable from its first Def): one node, **Larger
   ballast tanks**, 40 t more lift, for Steel and components standing in for her own parts until the hull shop makes them (YD11 to YD13).
   Framework 0.798.0 gives every hull with rooms three stats an upgrade adds to its Def's figures (`Phobos_HullLift`, `Phobos_HullCooling`,
   `Phobos_HullQuiet`; `CompPhobosHullRooms.Figures`). **Only lift has a node**, since it alone decides anything (a dive): her cooling holds
-  nothing back and her quiet changes nobody's hearing yet, so a node for either would promise what nothing reads (card `sh-her-tree`). The
-  visible upgrades SH6 plans wait for their overlays.
+  nothing back and her quiet changes nobody's hearing yet, so a node for either would promise what nothing reads. **Her tree grows with each
+  system** [O, card `sh-her-tree`, 20 Dec 2026: "Add nodes with each system", as the agent leaned]: a node comes in the slice that first
+  reads its figure, never before. **Larger sea-water exchangers** (`Phobos_HullCooling`) come with her plant, once her cooling holds the
+  plant back (`sub-s12.4`); **rafted machinery** (`Phobos_HullQuiet`) comes once her census's quiet decides how soon she is found
+  (`sub-s7.3`); and **each visible upgrade SH6 plans** (masts raised, the towed array, the sail strengthened for ice, a snorkel) comes
+  once its overlay is drawn. The tree is not designed ahead of them.
 
 <!-- upgrade-tree: PhobosSubmarines_StrategicSubmarine_UpgradeTree -->
 ```mermaid
@@ -252,7 +257,10 @@ flowchart TB
   LargerBallastTanks["Larger ballast tanks"]
 ```
 
-- **No paint yet** (card `sh-her-paint`): SH5's rust-red band in the game's second colour needs a paint mask made from her picture.
+- **No paint yet; her band will take the paint** [O, card `sh-her-paint`, 20 Dec 2026: "Paint the band only", as the agent leaned]: a
+  paint mask made from her picture marks only SH5's rust-red waterline band, and her casing stays near black, as anechoic tiles are. The
+  mask is made by region, then repaired with Segment Anything's parts map and checked for flecks (`docs/development/vehicle-paint-masks.md`),
+  which needs the graphics card with the game closed, on the owner's go (piece `sub-s10.4`). Until then she ships in her own colours.
 - **The vehicle standard**: she is listed under the submarine kind in `config/vehicle-standard.json` and named by VS22, which stays planned
   until a `DiveReserves` reader counts her plant room's batteries. No other line applies to a boat with the submersible comp yet.
 - **Not built yet**: her own sounds (every vehicle of ours sounds like itself; she has Vehicle Framework's sea defaults until a sound request
@@ -414,6 +422,9 @@ depend on her length.
 | `sh-side-room-place` (18 Dec 2026) | At the hatch that leads to it; each side room gives its own place along her in the Def | At the hatch | **At the hatch that leads to it** |
 | `sh-hull-variant` (19 Dec 2026) | A skin on her own vehicle, once it has paint masks; a sister boat's look; kept aside as a reference | A skin | **A sister boat's look**: against the lean |
 | `sh-structure-variant` (19 Dec 2026) | Her plant room's look, as built; some compartments of her main deck too; one look everywhere | Plant room, as built | **Plant room, as built** |
+| `sh-her-paint` (20 Dec 2026) | Paint the band only; paint the band and the casing; no paint | The band only | **Paint the band only** |
+| `sh-her-figures` (20 Dec 2026) | Keep them until her plant; scale from a Typhoon now; after the recording | Keep them | **Keep them until her plant** |
+| `sh-her-tree` (20 Dec 2026) | Add nodes with each system; design the whole tree now; add the cooling and quiet nodes now | With each system | **Add nodes with each system** |
 
 ## Who chose what
 
@@ -423,7 +434,8 @@ depend on her length.
   building toward feature-complete. **By card on 16 Dec 2026:** her outside as one whole hull with overlays; her size decided only if
   the recording calls for it; posts joined into one berth in D'thorga Vehicles; over a budget she still sails and does less; weight,
   trim and list; only floors of ours on her deck. **By card on 19 Dec 2026:** her outside's second try as a sister boat's look; her
-  structure's second try as her plant room's.
+  structure's second try as her plant room's. **By card on 20 Dec 2026:** paint on her band only; her vehicle's figures kept until her
+  plant; her tree grown a node with each system.
 - **The agent's, for the owner to revise:** every figure (9 by 45, 10 by 46, 21 by 62, eight tubes, 8 and 5 wide, four cross passages);
   the measuring hull (its stretched borrowed picture until 19 Dec 2026); the plan as a Framework Def; the list of fixed pieces; her floor as structure;
   the budget rows' figures and wording; the placement readout; her balance shown as one picture; the rubber mat and wood deck as her

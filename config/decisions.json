@@ -87,64 +87,6 @@
       "slices": [
         "sub-s10"
       ]
-    },
-    {
-      "id": "sh-her-figures",
-      "question": "Which figures should the strategic submarine's own vehicle start with?",
-      "context": "Her vehicle copies the measuring hull's figures for now: Vehicle Framework mass 4,000, speed 6, cargo 5,000 kg, a helmsman and 8 crew places, a 2,000-litre chemfuel tank, 24 hours under, hull 900 and pressure hulls 500. The measuring hull's were chosen only so a recording is never cut short. The recording of a 9 by 45 hull crossing a map has not been made.",
-      "options": [
-        {
-          "id": "keep-for-now",
-          "label": "Keep them until her plant",
-          "detail": "Set her speed, fuel, endurance and crew when Part C's plant and Part E's watch bill give her real figures"
-        },
-        {
-          "id": "scale-typhoon",
-          "label": "Scale from a Typhoon now",
-          "detail": "Speed, endurance and crew scaled from the real boat's published figures, labelled as scaled, before her plant exists"
-        },
-        {
-          "id": "after-recording",
-          "label": "After the recording",
-          "detail": "Wait for the recording of her crossing a map, then set them with what it costs"
-        }
-      ],
-      "lean": "keep-for-now",
-      "why": "Her speed, fuel and time under will come from her plant and batteries, so figures chosen now would be undone by that slice",
-      "from": "docs/development/strategic-submarine-hull.md",
-      "asked": "2026-12-19",
-      "slices": [
-        "sub-s10"
-      ]
-    },
-    {
-      "id": "sh-her-tree",
-      "question": "How should the strategic submarine's upgrade tree grow beyond its first node?",
-      "context": "Every vehicle of ours has an upgrade tree from its first Def. Hers has one node now, larger ballast tanks (40 tonnes more lift), since her lift is the one budget that refuses anything (a dive). Her cooling and quiet are figures in her window that nothing acts on yet, and every visible upgrade (masts raised, the towed array, the sail strengthened for ice, a snorkel) needs its own picture first. The node costs Steel and components, standing in for her own parts, with no research.",
-      "options": [
-        {
-          "id": "with-each-system",
-          "label": "Add nodes with each system",
-          "detail": "Larger sea-water exchangers once her cooling holds her plant back, rafted machinery once her quiet decides how soon she is found, and each visible upgrade once its overlay is drawn"
-        },
-        {
-          "id": "plan-now",
-          "label": "Design the whole tree now",
-          "detail": "A design record of every node, its row and its picture, before more nodes are built"
-        },
-        {
-          "id": "add-figure-nodes-now",
-          "label": "Add the cooling and quiet nodes now",
-          "detail": "They change her window's figures today, and take effect when those systems are built"
-        }
-      ],
-      "lean": "with-each-system",
-      "why": "A node that moves a figure nothing reads is a promise the game does not keep; each system's slice already knows what its node should do",
-      "from": "docs/development/strategic-submarine-hull.md",
-      "asked": "2026-12-19",
-      "slices": [
-        "sub-s10"
-      ]
     }
   ]
 }
