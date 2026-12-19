@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "fossor",
+    "title": "The Fossor excavator",
+    "records": ["docs/development/vehicle-excavator.md", "docs/development/vehicle-working-machines.md"],
+    "since": {"PhobosFramework": "0.796.0", "PhobosVehicles": "0.169.0"}
+  },
+  "slices": [
+    {
+      "id": "fossor-s1",
+      "name": "F1: the vehicle, the bucket and digging by order, job 2 (Framework 0.787.0 and 0.792.0, Vehicles 0.167.0 and 0.168.0; F0, the hydraulics underneath, is the machine model's step 1)",
+      "state": "firm",
+      "go": {"date": "2026-12-18", "words": "the owner's brief of 18 Dec 2026: paid pictures, no stand-in"},
+      "built": [
+        {"mod": "D'thorga Framework", "version": "0.787.0"}, {"mod": "D'thorga Framework", "version": "0.792.0"},
+        {"mod": "D'thorga Vehicles", "version": "0.167.0"}, {"mod": "D'thorga Vehicles", "version": "0.168.0"}
+      ]
+    },
+    {
+      "id": "fossor-s2",
+      "name": "F2: quarrying a marked hillside and loading a Talus (job 1); the hydraulic breaker, the auxiliary lines and the oil cooler",
+      "state": "firm",
+      "go": {"date": "2026-12-19", "words": "build slice F2 of the Fossor excavator ... Done when a marked hillside goes into a Talus"},
+      "after": ["fossor-s1"],
+      "built": [{"mod": "D'thorga Framework", "version": "0.796.0"}, {"mod": "D'thorga Vehicles", "version": "0.169.0"}]
+    },
+    {
+      "id": "fossor-s3",
+      "name": "F3: the quick coupler, the tool rack, the remaining tools and demolition (job 3), and a bucket gathering loose rock in reach (the owner's card fossor-loose-rock)",
+      "state": "firm",
+      "go": "waits",
+      "after": ["fossor-s2"]
+    },
+    {
+      "id": "fossor-s4",
+      "name": "F4: ditches, banks, firing positions and bunds (job 4)",
+      "state": "firm",
+      "go": "waits",
+      "after": ["fossor-s1"]
+    },
+    {
+      "id": "fossor-s5",
+      "name": "F5: the world map: quarry halts and contracts, and world industry's mines",
+      "state": "sketch",
+      "after": ["fossor-s2"]
+    },
+    {
+      "id": "fossor-s6",
+      "name": "F6: raiders who dig, behind its setting",
+      "state": "sketch",
+      "after": ["fossor-s4"]
+    }
+  ]
+}

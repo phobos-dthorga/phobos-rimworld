@@ -4,6 +4,21 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.169.0] - 2026-12-19 - Draft
+
+Needs D'thorga Framework 0.796.0. Slice fossor-s2 of the Fossor excavator (docs/development/vehicle-excavator.md, "F2 as built"), on the
+owner's brief of 19 Dec 2026. Its pictures are the owner's paid picks of the same day. The breaker's figures, its cost and the lifting
+figures (from 20-tonne diggers' sheets) are the agent's, for the owner to revise. No setting is new or changed.
+
+### Added
+
+- **The Fossor quarries a marked hillside into a Talus**: mark rock to mine, park a Talus in reach of its arm, and press Dig marked
+  ground. Its heavy digging bucket loads what it breaks out into the truck.
+- **The heavy hydraulic breaker**, for rock a bucket barely scratches: about five times a bucket's pace in hard stone. It leaves the
+  rock lying, and its point wears quickly. Made at a machining table after the Fossor's research, or bought from parts traders.
+- **Auxiliary hydraulic lines**, a Fossor upgrade drawn along its arm: the breaker needs them.
+- **Hydraulic oil cooler**, a Fossor upgrade after the lines: it keeps the oil cool while the breaker works.
+
 ## [0.168.0] - 2026-12-19 - Draft
 
 Needs D'thorga Framework 0.792.0. The owner's word of 19 Dec 2026: "Give the undercarriage paint, keep the house yellow". No setting

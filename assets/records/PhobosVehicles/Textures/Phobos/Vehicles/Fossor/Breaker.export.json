@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Breaker.png",
+  "source": "assets/phobos-vehicles/generated/fossor-breaker/fossor-breaker-1.png",
+  "source_sha256": "db264b8d434d364b8522aaebeac0d2849bd6a629fb519c2e1d06ea929b9e7443",
+  "target_sha256": "d537434f7932183bdfefec205a466ab93cf99d37d8dad112b600cf75e129c4d1",
+  "size": [
+    40,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-19T20:12:01",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

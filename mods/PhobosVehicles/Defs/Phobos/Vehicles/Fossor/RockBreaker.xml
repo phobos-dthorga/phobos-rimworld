@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The heavy hydraulic breaker (D'thorga Vehicles 0.169.0; docs/development/vehicle-excavator.md, "Its tools", slice F2): a hammer on the arm,
+    driven by oil from the auxiliary lines, for rock a bucket barely scratches. It breaks rock out and leaves it lying; a bucket loads it. It
+    heats the oil hard (the oil cooler upgrade answers that) and wears its point fast. Rates, wear, heat and costs are the agent's [A]: about
+    five builders' worth in hard stone, against the bucket's one; a new point after about 20 hours of granite.
+  -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosTool_RockBreakerHeavy</defName>
+    <label>heavy hydraulic breaker</label>
+    <description>A heavy hydraulic hammer for the arm of a digging machine, driving a hardened steel point into rock many times a second. It needs auxiliary hydraulic lines on the machine to drive it, heats the oil as it works, and leaves the rock it breaks lying for a bucket to load. Its point wears quickly in hard stone; builders fit a new one with a little steel.</description>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Fossor/RockBreakerHeavy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4, 1.4)</drawSize>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <MarketValue>780</MarketValue>
+      <Mass>110</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>9000</WorkToMake>
+    </statBases>
+    <thingCategories>
+      <li>PhobosCategory_VehicleParts</li>
+    </thingCategories>
+    <costList>
+      <Steel>140</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <researchPrerequisite>PhobosResearch_Fossor</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <smeltable>true</smeltable>
+    <smeltProducts>
+      <Steel>70</Steel>
+    </smeltProducts>
+    <modExtensions>
+      <li Class="Phobos.Framework.Machines.PhobosToolExtension">
+        <size>Heavy</size>
+        <purpose>Breaking</purpose>
+        <!-- Driven by the machine's auxiliary hydraulic lines; without them it does nothing. -->
+        <powered>true</powered>
+        <!-- Heat into the oil while it works, against the arm's own: in mild air the oil runs hot without the oil cooler upgrade. -->
+        <oilHeat>1.0</oilHeat>
+        <!-- Hit points an hour of breaking hard stone; softer ground wears it less, by its hardness (Digging.xml). -->
+        <wearPerHour>5</wearPerHour>
+        <ordinaryGround>PhobosGround_HardStone</ordinaryGround>
+        <!-- Builders' worth of breaking on each ground. It breaks rock, and packed ground; soil it leaves to a bucket. -->
+        <rates>
+          <li><ground>PhobosGround_Packed</ground><factor>5</factor></li>
+          <li><ground>PhobosGround_SoftStone</ground><factor>6</factor></li>
+          <li><ground>PhobosGround_HardStone</ground><factor>5</factor></li>
+        </rates>
+        <!-- A blunt point below half its health breaks at three quarters, below a quarter at half. -->
+        <stages>
+          <li><below>0.5</below><factor>0.75</factor></li>
+          <li><below>0.25</below><factor>0.5</factor></li>
+        </stages>
+        <renewLabel>a new point</renewLabel>
+        <renewStuff>Steel</renewStuff>
+        <renewCount>15</renewCount>
+        <renewWork>900</renewWork>
+        <!-- Changing it by hand: pins out, hoses off and on (vehicle-excavator.md, "Its tools"). -->
+        <swapWork>2000</swapWork>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

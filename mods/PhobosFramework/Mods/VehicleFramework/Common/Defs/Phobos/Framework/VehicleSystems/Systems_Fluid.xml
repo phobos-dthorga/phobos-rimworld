@@ -180,6 +180,36 @@
       </supplies>
       <work>600</work>
     </service>
+    <!-- Framework 0.796.0 (docs/development/vehicle-excavator.md, slice F2): added to the body's own flows, which XML inheritance keeps. Each starts
+         with an input that is 0 on every vehicle but a digger at work or one with the cooler, so elsewhere it stops at that one read. -->
+    <flows>
+      <li>
+        <!-- A powered tool's hammering (a rock breaker's oilHeat) heats the oil beyond the working load: at 1, as much again [A]. With the
+             working load's 0.6, a breaker settles the oil about 72 degrees above the air: hot in a mild day, too hot in a warm one. -->
+        <name>tool heat</name>
+        <quantity>hydraulicOilTemperature</quantity>
+        <kind>Into</kind>
+        <factor>45</factor>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_ToolHeat" />
+          <li Class="Phobos.VehicleSystems.Input_HydraulicPace" />
+        </inputs>
+      </li>
+      <li>
+        <!-- The oil cooler upgrade: a second cooler beside the first, its share of the body's own cooling in Phobos_HydraulicCooler (0 without
+             it; 1.5 fitted [A], so the oil settles at 1/2.5 of its rise: a breaker's 72 degrees become about 29). -->
+        <name>extra oil cooler</name>
+        <quantity>hydraulicOilTemperature</quantity>
+        <kind>Toward</kind>
+        <target Class="Phobos.VehicleSystems.Input_Ambient" />
+        <factor>1</factor>
+        <inputs>
+          <li Class="Phobos.VehicleSystems.Input_VehicleStat">
+            <stat>Phobos_HydraulicCooler</stat>
+          </li>
+        </inputs>
+      </li>
+    </flows>
   </Phobos.VehicleSystems.PhobosVehicleSystemDef>
 
   <!--

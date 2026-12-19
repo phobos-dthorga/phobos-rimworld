@@ -23,4 +23,48 @@
       <li>Manipulation</li>
     </requiredCapacities>
   </WorkGiverDef>
+
+  <!--
+    Changing the tool on a machine's arm by hand (D'thorga Framework 0.796.0; docs/development/vehicle-excavator.md, "Its tools", slice F2): without
+    a quick coupler, a swap is work at the machine. A hauler brings the tool to its side; then builders work the swap, as many as like, sharing it.
+  -->
+  <JobDef>
+    <defName>PhobosVehicleSystems_BringTool</defName>
+    <driverClass>Phobos.VehicleSystems.JobDriver_PhobosBringTool</driverClass>
+    <reportString>bringing TargetB to TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <JobDef>
+    <defName>PhobosVehicleSystems_SwapTool</defName>
+    <driverClass>Phobos.VehicleSystems.JobDriver_PhobosSwapTool</driverClass>
+    <reportString>changing the tool on TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>PhobosVehicleSystems_BringTool</defName>
+    <label>bring tools to machines</label>
+    <giverClass>Phobos.VehicleSystems.WorkGiver_PhobosBringTool</giverClass>
+    <workType>Hauling</workType>
+    <verb>bring</verb>
+    <gerund>bringing</gerund>
+    <priorityInType>15</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosVehicleSystems_SwapTool</defName>
+    <label>change machines' tools</label>
+    <giverClass>Phobos.VehicleSystems.WorkGiver_PhobosSwapTool</giverClass>
+    <workType>Construction</workType>
+    <verb>change tools on</verb>
+    <gerund>changing tools on</gerund>
+    <priorityInType>59</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
 </Defs>

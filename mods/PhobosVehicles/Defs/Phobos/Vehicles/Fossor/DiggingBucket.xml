@@ -55,6 +55,8 @@
       <li Class="Phobos.Framework.Machines.PhobosToolExtension">
         <size>Heavy</size>
         <purpose>Digging</purpose>
+        <!-- A bucket loads what it breaks out of a hillside into a tipper in reach (slice F2). -->
+        <loadsWhatItDigs>true</loadsWhatItDigs>
         <!-- Hit points an hour of digging on its own ground; harder ground wears it by its hardness (Digging.xml): ten times as fast in hard stone. -->
         <wearPerHour>0.5</wearPerHour>
         <ordinaryGround>PhobosGround_Soil</ordinaryGround>

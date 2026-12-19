@@ -1,0 +1,101 @@
+[
+ {
+  "name": "fossor-breaker",
+  "title": "The heavy hydraulic breaker on the Fossor's arm, from above",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the heavy hydraulic breaker as it hangs on the arm's end, seen from straight above (the arm's tool look, purpose Breaking)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Breaker",
+   "size": "about 1 cell, 128 px in game; requested at 1,024",
+   "why": "seen in the game world, so the paid route (assets/AGENTS.md); slice F2 holds the breaker and its lines out of play until this is picked (card fossor-f2-pictures)",
+   "note": "drawn with its point to the right; cut turned upright, point at the top, to sit on the arm's end, as the bucket is",
+   "sheet": [
+    1,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "Fossor/Breaker",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Breaker.png",
+     "size": 128,
+     "turn": 270
+    }
+   ]
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Show no vertical side faces, no tilt and no perspective.\n\nCreate an ORIGINAL game sprite: a heavy HYDRAULIC BREAKER (a rock hammer for a digging machine) seen from straight above, lying along the canvas. Image 1 is our approved truck from the same game: match its camera, outline weight, shading and finish only.\n\nSquare canvas, the breaker centred and filling about 70 percent of its width. From above it is a long narrow box: a yellow-painted steel housing, squared off, with two round hinge bosses at its LEFT end and two short black hoses curling from its top near them. From its RIGHT end a single thick round grey steel POINT sticks out, tapering to a blunt chisel tip.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ },
+ {
+  "name": "fossor-breaker-item",
+  "title": "The heavy hydraulic breaker lying in a stockpile",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the heavy hydraulic breaker as an item lying on the ground (PhobosTool_RockBreakerHeavy), when it is off the arm",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/RockBreakerHeavy.png",
+   "size": "an item, drawn at about 1.5 cells, 192 px in game",
+   "why": "an item lying in a stockpile is in the game world, so the paid route (assets/AGENTS.md); it borrows the bucket's picture until this is picked",
+   "pixels": 192
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL item sprite of a heavy HYDRAULIC BREAKER (a rock hammer from a digging machine), lying on its side on the ground, seen from a high three-quarter view as items lying on the ground are drawn in the game RimWorld. Image 1 is our approved truck from the same game: match its outline weight, shading and finish only.\n\nSquare canvas, the breaker centred and filling about 70 percent of it, lying diagonally: a long squared yellow-painted steel housing with two round hinge bosses and pin holes at its top end, two short black hydraulic hoses coiled beside them, and a thick round grey steel point sticking out of its lower end.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ },
+ {
+  "name": "fossor-auxiliary-lines",
+  "title": "The auxiliary hydraulic lines on the Fossor's arm, from above",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the Auxiliary hydraulic lines upgrade's look: a second pair of hoses along the boom and arm, from a small valve block on the house (the upgrade tree's AuxiliaryHydraulics node)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Fossor_AuxiliaryHydraulics.png",
+   "size": "about 1.4 cells long, 180 px on its longer side",
+   "why": "seen in the game world, so the paid route (assets/AGENTS.md); slice F2 holds the breaker and its lines out of play until this is picked (card fossor-f2-pictures)",
+   "note": "drawn lying left to right, the valve block on the left; cut turned upright, block at the bottom, and laid along the arm from its foot at its own size (CompPhobosToolArm armLooks), the same in every arm pose",
+   "sheet": [
+    1,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "Fossor/AuxiliaryHydraulics",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Fossor_AuxiliaryHydraulics.png",
+     "size": 180,
+     "turn": 270
+    }
+   ]
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Show no vertical side faces, no tilt and no perspective.\n\nCreate an ORIGINAL game sprite of a small add-on for a digging machine, seen from straight above. Image 1 is our approved truck from the same game: match its camera, outline weight, shading and finish only.\n\nSquare canvas, the object centred: a small dark grey rectangular VALVE BLOCK with two round fittings, and from it TWO thin black HYDRAULIC HOSES running side by side in a long straight line to the right edge of the object, held by three small grey clamps.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ }
+]

@@ -609,6 +609,10 @@ public class CompPhobosTipper : CompPhobosSetUp, IVehicleEngineDemand, IVehicleG
 
     public float GatherRoomKilograms => FreeKilograms;
 
+    /// <summary>Whether a digger beside it may swing a bucketful into its body now (Framework 0.796.0, the Fossor's slice F2): on its map, standing
+    /// still and not tipping (its own grab may be out), with room left aboard.</summary>
+    public bool TakesALoadFromAbove => Vehicle.Spawned && !StillMoving && (!deployed || grabbing) && FreeKilograms > 0f;
+
     public GatherWorkEnd StartGathering(System.Predicate<Thing> wanted, out string? refusal)
     {
         // Set first, so the refusal looks for what the run wants.

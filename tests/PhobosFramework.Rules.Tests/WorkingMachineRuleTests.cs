@@ -55,6 +55,9 @@ public class WorkingMachineRuleTests
         // About the front edge 2 m out, a load at 6 m: (20 * 2 + 4 * 4.5) / 4 = 14.5 t.
         Assert.Equal(14.5, BalanceRule.TippingLoad(Digger, 6, 2), 9);
         Assert.True(double.IsPositiveInfinity(BalanceRule.TippingLoad(Digger, 1.5, 2)));
+        // The boom and arm, halfway out to the load, pull it over too: 2 t at 3 m, 1 m past the edge, take 2 t·m off the holding.
+        BalanceSpec withGear = Digger with { FrontGearTonnes = 2 };
+        Assert.Equal(14.5 - 2.0 / 4, BalanceRule.TippingLoad(withGear, 6, 2), 9);
     }
 
     [Fact]

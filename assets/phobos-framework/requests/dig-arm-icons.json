@@ -48,5 +48,30 @@
    "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Arm/RenewTool.png",
    "why": "an icon only, made locally (assets/AGENTS.md); until a picture ships at this path SystemIcons.For falls back to a visible icon of ours, and picks this one up with no code change. Queued 18 Dec 2026 for the owner's next GPU go (docs/development/vehicle-excavator.md, F1 as built)"
   }
+ },
+ {
+  "name": "change-tool",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosvanilla, A steel digging bucket and a yellow hydraulic rock hammer side by side, with a curved grey arrow looping from one to the other. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a steel digging bucket and a yellow hydraulic rock hammer side by side, with a curved grey arrow looping from one to the other",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/PowerLines/PowerLines.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/Upgrades/BuildingUpgrades.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   491,
+   492,
+   493,
+   494
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "art_plan": {
+   "button": "Change tool (CompPhobosToolArm's swap button; D'thorga Framework 0.796.0)",
+   "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Arm/ChangeTool.png",
+   "why": "an icon only, made locally (assets/AGENTS.md); until a picture ships at this path SystemIcons.For falls back to a visible icon of ours, and picks this one up with no code change. Queued 19 Dec 2026 for the owner's next GPU go (docs/development/vehicle-excavator.md, F2 as built)"
+  }
  }
 ]

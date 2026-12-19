@@ -55,6 +55,9 @@ public class PhobosDiggingDef : Def
     public PhobosGroundKindDef? diggableOtherwise;
     /// <summary>The kind of any other terrain or rock no row names: read as this, if given.</summary>
     public PhobosGroundKindDef? otherwise;
+    /// <summary>The kind of a mineable thing no rock row names (an ore, another mod's rock, a wall of blocks), when a machine quarries it
+    /// (Framework 0.796.0, slice F2): read as this, if given; otherwise as <see cref="otherwise"/>.</summary>
+    public PhobosGroundKindDef? minedOtherwise;
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -131,6 +134,17 @@ public class PhobosToolExtension : DefModExtension
     public ThingDef? renewStuff;
     public int renewCount = 10;
     public float renewWork = 600f;
+    /// <summary>Whether it is a powered tool, run from the machine's own hydraulics through an auxiliary circuit (a breaker, a shear, a grapple):
+    /// a machine without that circuit cannot work it (Framework 0.796.0, slice F2).</summary>
+    public bool powered;
+    /// <summary>How much more it heats the hydraulic oil while it works, as a share of a full working load's heat (Framework 0.796.0): a breaker
+    /// hammers and runs the oil hot [A]. 0 for a tool that only digs.</summary>
+    public float oilHeat;
+    /// <summary>Whether what it digs out of a rock face stays in it, to be swung into a truck beside the machine (a bucket does; a breaker only
+    /// breaks the rock, which falls) (Framework 0.796.0, slice F2).</summary>
+    public bool loadsWhatItDigs;
+    /// <summary>The work of taking it off an arm and fitting it, by hand at the machine (Framework 0.796.0): pins out, hoses off, pins in [A].</summary>
+    public float swapWork = 1500f;
 
     [Unsaved] IReadOnlyList<ToolStage>? resolvedStages;
 
@@ -178,6 +192,7 @@ public static class Digging
     static Dictionary<ThingDef, PhobosGroundKindDef>? byRock;
     static PhobosGroundKindDef? diggableOtherwise;
     static PhobosGroundKindDef? otherwise;
+    static PhobosGroundKindDef? minedOtherwise;
     // The game's "Diggable" affordance, which its DefOf does not name.
     static TerrainAffordanceDef? diggable;
     static TerrainAffordanceDef? DiggableAffordance => diggable ??= DefDatabase<TerrainAffordanceDef>.GetNamedSilentFail("Diggable");
@@ -202,6 +217,7 @@ public static class Digging
             }
             diggableOtherwise = def.diggableOtherwise ?? diggableOtherwise;
             otherwise = def.otherwise ?? otherwise;
+            minedOtherwise = def.minedOtherwise ?? minedOtherwise;
         }
     }
 
@@ -227,6 +243,15 @@ public static class Digging
         Build();
         if (rock != null && byRock!.TryGetValue(rock, out PhobosGroundKindDef? kind)) return kind;
         return otherwise;
+    }
+
+    /// <summary>The kind of ground a mineable thing is, when a machine quarries it (Framework 0.796.0): its rock row, else the mined default
+    /// (ores and other mods' rock), else the default.</summary>
+    public static PhobosGroundKindDef? KindOfMineable(ThingDef? mineable)
+    {
+        Build();
+        if (mineable != null && byRock!.TryGetValue(mineable, out PhobosGroundKindDef? kind)) return kind;
+        return minedOtherwise ?? otherwise;
     }
 
     /// <summary>The kind of ground in a cell: the terrain under anything built on it.</summary>

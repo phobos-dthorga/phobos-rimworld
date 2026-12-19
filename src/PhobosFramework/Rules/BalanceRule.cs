@@ -4,11 +4,13 @@ namespace Phobos.Framework.Rules;
 
 // Framework 0.784.0 (docs/development/vehicle-working-machines.md, "3. Balance and tipping"; the finishing plan's step 1 in
 // docs/development/machine-systems.md): how much a machine that lifts may safely hold at a reach, for an excavator, a crane or a building's
-// fixed crane alike. Nothing reads it yet: the grapple and the crane will be first. Game-free.
+// fixed crane alike. The Fossor's loading reads it first (Framework 0.796.0, QuarryRule), and the grapple and the crane will follow. Game-free.
 //
 // A real load chart keeps to 75 % of the load that would tip the machine, or 87 % of what its hydraulics can lift, whichever is lower (ISO 10567,
 // as Kubota's and Caterpillar's owner pages state it [S]). The tipping sum is the plain balance of moments about the edge the machine would tip
-// over [C]; the machine's own weight is taken at its slewing centre, a counterweight behind it [A, a simplification]. Tipping does not depend on
+// over [C]; the machine's own weight is taken at its slewing centre, a counterweight behind it, and the front gear (boom and arm) halfway out to
+// the load [A, simplifications; Framework 0.796.0 added the front gear, without which a 20-tonne digger lifted half as much again over the side
+// at 6 m as a real chart allows]. Tipping does not depend on
 // gravity, since load and machine weigh in the same field; what the hydraulics can lift does, since they push with a force [C].
 
 /// <summary>A lifting machine, in tonnes and metres from its slewing centre. Authored per machine [A].</summary>
@@ -18,7 +20,8 @@ public readonly record struct BalanceSpec(
     double SideEdge,
     double CounterweightTonnes,
     double CounterweightBehind,
-    double HydraulicLiftTonnes);
+    double HydraulicLiftTonnes,
+    double FrontGearTonnes = 0);
 
 /// <summary>What a machine may do with a load at a reach.</summary>
 public enum BalanceVerdict
@@ -57,12 +60,14 @@ public static class BalanceRule
 
     /// <summary>
     /// The load in tonnes that would tip the machine at this reach, about this edge: the machine's weight and its counterweight hold it back,
-    /// the load pulls it over. Infinite within the edge, where a load cannot tip it.
+    /// the load pulls it over, and so does the front gear, taken halfway out to the load, once that is past the edge. Infinite within the edge,
+    /// where a load cannot tip it.
     /// </summary>
     public static double TippingLoad(BalanceSpec spec, double reach, double edge)
     {
         if (reach <= edge) return double.PositiveInfinity;
-        double holding = spec.MachineTonnes * edge + spec.CounterweightTonnes * (spec.CounterweightBehind + edge);
+        double holding = spec.MachineTonnes * edge + spec.CounterweightTonnes * (spec.CounterweightBehind + edge)
+            - spec.FrontGearTonnes * (reach / 2 - edge);
         return Math.Max(0, holding) / (reach - edge);
     }
 

@@ -52,6 +52,8 @@
     <!-- Every terrain the game counts as diggable, by kind; another mod's diggable soil reads as soil, and anything else as soft stone. -->
     <diggableOtherwise>PhobosGround_Soil</diggableOtherwise>
     <otherwise>PhobosGround_SoftStone</otherwise>
+    <!-- Framework 0.796.0 (slice F2): a mineable thing no rock row names, quarried by a machine, is hard: ore veins, and other mods' rock. -->
+    <minedOtherwise>PhobosGround_HardStone</minedOtherwise>
     <grounds>
       <li><terrain>Soil</terrain><kind>PhobosGround_Soil</kind></li>
       <li><terrain>SoilRich</terrain><kind>PhobosGround_Soil</kind></li>

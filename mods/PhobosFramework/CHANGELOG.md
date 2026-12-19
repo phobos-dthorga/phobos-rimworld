@@ -4,6 +4,40 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.796.0] - 2026-12-19 - Draft
+
+Slice fossor-s2, the Fossor excavator's quarrying and loading (docs/development/vehicle-excavator.md, "F2 as built"), on the owner's brief
+of 19 Dec 2026. The yield is the owner's choice: the driver's own, times 0.9. Every other figure (lifting, heat, swap work) is the agent's,
+for the owner to revise; the owner kept the lifting figures by card. No setting is new or changed.
+
+### Added
+
+- **Digging machines break out rock marked to mine, and load it into a tipper truck**: rock under the Mine and Mine vein marks joins
+  Dig marked ground. With a bucket on its arm, the machine swings round and empties what fell into the tipper in reach with the most
+  room. What fits goes in; the rest lies where it fell, as with a pick. Ore strikes, mined-cell records and the driver's Mining skill
+  work as in ordinary mining. It gives about nine tenths of what its driver would get by hand.
+- **A full bucket is not lifted farther than the machine can hold without tipping**: a truck too far out, or off to the side on soft
+  ground, gets nothing, and a message says to bring it closer.
+- **A digging machine warns before it breaks out rock under a thick roof**, saying how many marked cells lie under one.
+- **Change tool**, on a machine's arm: pick a tool lying on the map. A hauler brings it to the machine, then builders change it over;
+  several can work on it at once. The old tool is left on the ground.
+- **A powered tool needs its machine's auxiliary hydraulic lines**, and heats the oil as it works: without an extra oil cooler, the oil
+  runs hot in mild weather.
+
+### Changed
+
+- **The arm's tool line says how much wear is left**, not how much of its teeth, as not every tool has teeth.
+
+### For modders
+
+- QuarryRule (game-free, with tests): a pick's damage, the yield share, and what may be lifted at a reach. BalanceRule has its first
+  reader, and BalanceSpec gains FrontGearTonnes (default 0): the boom and arm, taken halfway out to the load.
+- PhobosToolExtension gains powered, oilHeat, loadsWhatItDigs and swapWork. CompProperties_PhobosToolArm gains auxiliaryNode, balance
+  and armLooks (an upgrade's picture along the arm, from its foot). PhobosDiggingDef gains minedOtherwise: what ground a rock with no
+  row of its own counts as.
+- The hydraulics system gains two flows, "tool heat" (Input_ToolHeat) and "extra oil cooler" (the new vehicle stat Phobos_HydraulicCooler).
+- CompPhobosTipper.TakesALoadFromAbove says whether a tipper standing still will take a load from a machine's arm.
+
 ## [0.795.0] - 2026-12-19 - Draft
 
 Step 2 of the machine model's finishing plan (slice ms-s3.2): radioisotope generators and stations' standby batteries join the shared

@@ -12,7 +12,7 @@
   <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
     <defName>Phobos_Fossor</defName>
     <label>Fossor excavator</label>
-    <description>Fossor F1: a heavy digger on tracks. Its house turns all the way round on the tracks, and its arm reaches five cells with a bucket of hard steel teeth. Lay out graves, dock basins or other dug ground and order it to dig: it drives until the work is in reach and digs it many times faster than a team with shovels, slower in packed ground and rock. Builders can dig beside it. The teeth wear as it digs, and builders fit new ones.</description>
+    <description>Fossor F1: a heavy digger on tracks. Its house turns all the way round on the tracks, and its arm reaches five cells with a bucket of hard steel teeth. Lay out graves, dock basins or other dug ground and order it to dig: it drives until the work is in reach and digs it many times faster than a team with shovels, slower in packed ground and rock. Builders can dig beside it. The teeth wear as it digs, and builders fit new ones. Mark rock to mine and it breaks the hillside out too, loading the rock into a tipper truck standing in reach of its arm; a truck too far out or to the side for a full bucket gets nothing, and the rock falls where it is.</description>
     <graphicData>
       <texPath>Phobos/Vehicles/Fossor/Fossor</texPath>
       <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
@@ -370,6 +370,21 @@
         <armWorkingAt>2.529</armWorkingAt>
         <armStretchedAt>3.052</armStretchedAt>
         <toolBeyond>0.37</toolBeyond>
+        <!-- A powered tool (the breaker) needs this upgrade's lines to drive it (slice F2). -->
+        <auxiliaryNode>AuxiliaryHydraulics</auxiliaryNode>
+        <!-- What it can lift without tipping (BalanceRule, ISO 10567), in tonnes and metres [A], from 20-tonne class diggers' sheets: machine 17.4 t,
+             tipping edges at the tumblers 1.8 m ahead and the track centre 1.2 m to the side, counterweight 3.9 t at 2.6 m behind, boom and arm
+             2.7 t, hydraulic lift 6 t. Over the side at 6 m that allows about 4.8 t, against 3.9 t on a real chart. -->
+        <balance>
+          <machineTonnes>17.4</machineTonnes>
+          <frontEdge>1.8</frontEdge>
+          <sideEdge>1.2</sideEdge>
+          <counterweightTonnes>3.9</counterweightTonnes>
+          <counterweightBehind>2.6</counterweightBehind>
+          <hydraulicLiftTonnes>6</hydraulicLiftTonnes>
+          <frontGearTonnes>2.7</frontGearTonnes>
+          <metresPerCell>1.1</metresPerCell>
+        </balance>
         <house>
         <graphicData>
           <texPath>Phobos/Vehicles/Fossor/Fossor_House</texPath>
@@ -419,7 +434,35 @@
               </graphicData>
             </look>
           </li>
+          <li>
+            <purpose>Breaking</purpose>
+            <look>
+              <graphicData>
+                <texPath>Phobos/Vehicles/Fossor/Breaker</texPath>
+                <graphicClass>Graphic_Single</graphicClass>
+                <drawSize>(0.36, 1.15)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>3</layer>
+              </graphicData>
+            </look>
+          </li>
         </toolLooks>
+        <!-- The auxiliary lines along the arm, from a valve block at its foot on the house (slice F2), in every arm pose. -->
+        <armLooks>
+          <li>
+            <node>AuxiliaryHydraulics</node>
+            <fromFoot>0.55</fromFoot>
+            <look>
+              <graphicData>
+                <texPath>Phobos/Vehicles/Fossor/Fossor_AuxiliaryHydraulics</texPath>
+                <graphicClass>Graphic_Single</graphicClass>
+                <drawSize>(0.24, 1.0)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>3</layer>
+              </graphicData>
+            </look>
+          </li>
+        </armLooks>
         <houseLooks>
           <li>
             <node>GradeControl</node>

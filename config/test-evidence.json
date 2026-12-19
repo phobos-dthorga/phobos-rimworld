@@ -830,6 +830,11 @@
     "2753": ["vehicles.tool-renewed"],
     "2755": [{"key": "vehicles.tool-arm.drawn", "variant": "Tucked"}, {"key": "vehicles.tool-arm.drawn", "variant": "Working"}, {"key": "vehicles.tool-arm.drawn", "variant": "Stretched"}],
     "2756": [{"key": "vehicles.house-look.drawn", "variant": "GradeControl"}],
+    "2766": {"parts": {"rock is broken out": [{"key": "vehicles.quarry-mined", "variant": "Digging", "expect": {"yield": "> 0"}}], "it goes into the truck": [{"key": "vehicles.quarry-loaded", "detail": "Phobos_Tipper", "expect": {"units": "> 0", "kg": "> 0"}}]}},
+    "2767": [{"key": "vehicles.quarry-mined", "expect": {"share": "0.89..0.91"}}],
+    "2768": ["vehicles.tool-swapped"],
+    "2769": ["vehicles.quarry-roof-warning"],
+    "2770": {"parts": {"the lines are drawn": [{"key": "vehicles.house-look.drawn", "variant": "AuxiliaryHydraulics"}], "the breaker breaks rock out": [{"key": "vehicles.quarry-mined", "variant": "Breaking"}]}},
     "2745": {"parts": {"slack tracks warn": [{"key": "vehicles.stage.trackSlack", "variant": "slack"}], "a mechanic takes up the slack": ["saved.vehicle-service.PhobosVehicleSystem_Tracks"]}},
     "2746": [{"key": "vehicles.stage.trackSlack", "variant": "too slack"}],
     "2747": {"parts": {"worn pins": [{"key": "vehicles.stage.trackWear", "variant": "worn"}]}},
@@ -4136,6 +4141,9 @@
     }}
   },
   "order": [
+    {"name": "the Fossor breaks rock out before it loads it", "row": "2766",
+     "first": {"key": "vehicles.quarry-mined"},
+     "then": {"key": "vehicles.quarry-loaded"}},
     {"name": "tracks warn of slack before they are too slack", "row": "2746",
      "first": {"key": "vehicles.stage.trackSlack", "variant": "slack"},
      "then": {"key": "vehicles.stage.trackSlack", "variant": "too slack"}},

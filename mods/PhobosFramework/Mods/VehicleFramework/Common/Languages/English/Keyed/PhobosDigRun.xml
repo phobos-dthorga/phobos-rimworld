@@ -2,7 +2,7 @@
 <LanguageData>
   <!-- Digging by order and the tool on a machine's arm (D'thorga Framework 0.787.0; docs/development/vehicle-excavator.md, job 2). -->
   <PhobosDigRun_OrderLabel>Dig marked ground</PhobosDigRun_OrderLabel>
-  <PhobosDigRun_OrderDesc>Have {VEHICLE} dig every grave, dock basin and other dug order laid out on the map, the nearest first. It drives until an order is in reach of its arm, digs everything it can reach from there, then moves on. Builders can dig beside it.</PhobosDigRun_OrderDesc>
+  <PhobosDigRun_OrderDesc>Have {VEHICLE} dig every grave, dock basin and other dug order laid out on the map, and break out rock marked to mine, the nearest first. With a bucket on its arm it loads the rock into a tipper truck standing within reach. It drives until an order is in reach of its arm, digs everything it can reach from there, then moves on. Builders can dig beside it.</PhobosDigRun_OrderDesc>
   <PhobosDigRun_GizmoStop>Stop digging</PhobosDigRun_GizmoStop>
   <PhobosDigRun_Started>{VEHICLE} sets off to dig {COUNT} marked orders.</PhobosDigRun_Started>
   <PhobosDigRun_Ended>{VEHICLE} has stopped digging after finishing {COUNT}. {REASON}</PhobosDigRun_Ended>
@@ -12,7 +12,7 @@
   <PhobosDigRun_EndNoDriver>Nobody is at the levers.</PhobosDigRun_EndNoDriver>
   <PhobosDigRun_EndCannotWork>It cannot work now.</PhobosDigRun_EndCannotWork>
   <PhobosDigRun_NotOnMap>{VEHICLE} must be on a map to dig.</PhobosDigRun_NotOnMap>
-  <PhobosDigRun_NothingMarked>Nothing is marked to dig: lay out a grave, a dock basin or another dug order first.</PhobosDigRun_NothingMarked>
+  <PhobosDigRun_NothingMarked>Nothing is marked to dig: lay out a grave, a dock basin or another dug order, or mark rock to mine, first.</PhobosDigRun_NothingMarked>
   <PhobosDigRun_NoTool>{VEHICLE} has no tool on its arm.</PhobosDigRun_NoTool>
   <PhobosDigRun_NotADiggingTool>The {TOOL} on {VEHICLE}'s arm does not dig.</PhobosDigRun_NotADiggingTool>
   <PhobosDigRun_ToolWornOut>The {TOOL} on {VEHICLE}'s arm is worn out: renew it before digging.</PhobosDigRun_ToolWornOut>
@@ -21,8 +21,16 @@
   <PhobosDigRun_LineDigging>Digging {WHAT} in {GROUND}: {DONE}.</PhobosDigRun_LineDigging>
   <PhobosDigRun_LineReaching>Reaching for the next order.</PhobosDigRun_LineReaching>
 
+  <!-- Quarrying rock and loading tippers (D'thorga Framework 0.796.0; docs/development/vehicle-excavator.md, job 1, slice F2). -->
+  <PhobosDigRun_ToolFitsNothing>The {TOOL} on {VEHICLE}'s arm suits none of the orders marked: change its tool.</PhobosDigRun_ToolFitsNothing>
+  <PhobosDigRun_RoofWarning>{COUNT} of the rock cells {VEHICLE} is to break out lie under a thick rock roof. Breaking it out may bring the roof down.</PhobosDigRun_RoofWarning>
+  <PhobosDigRun_TooFarToLift>{VEHICLE} cannot lift a full bucket that far out to {TRUCK} without tipping: it drops the rock where it is. Bring the truck closer, in front of the machine.</PhobosDigRun_TooFarToLift>
+  <PhobosDigRun_EndedLoaded>It loaded {COUNT} pieces, {MASS} kg, into trucks.</PhobosDigRun_EndedLoaded>
+  <PhobosDigRun_LineLoading>Loading {TRUCK}.</PhobosDigRun_LineLoading>
+  <PhobosDigRun_LineQuarrying>Breaking out {WHAT}: {DONE}.</PhobosDigRun_LineQuarrying>
+
   <PhobosToolArm_NoTool>No tool on the arm.</PhobosToolArm_NoTool>
-  <PhobosToolArm_ToolLine>On the arm: {TOOL}, {HEALTH} of its teeth left.</PhobosToolArm_ToolLine>
+  <PhobosToolArm_ToolLine>On the arm: {TOOL}, {HEALTH} of its wear left.</PhobosToolArm_ToolLine>
   <PhobosToolArm_Blunt>The {TOOL} is blunt and digs at {PACE}.</PhobosToolArm_Blunt>
   <PhobosToolArm_WornOut>The {TOOL} is worn out and digs nothing until it is renewed.</PhobosToolArm_WornOut>
   <PhobosToolArm_RenewWaiting>Waiting for a builder to fit {WHAT}: {DONE} done.</PhobosToolArm_RenewWaiting>
@@ -30,4 +38,16 @@
   <PhobosToolArm_RenewDesc>Have a builder fit the {TOOL} with {WHAT}, bringing {COUNT} {STUFF}. Teeth wear as it digs, faster in harder ground, and a blunt tool digs slower. Click again to call it off.</PhobosToolArm_RenewDesc>
   <PhobosToolArm_RenewNotNeeded>The {TOOL} is as good as new.</PhobosToolArm_RenewNotNeeded>
   <PhobosToolArm_Renewed>{VEHICLE}'s {TOOL} has {WHAT}.</PhobosToolArm_Renewed>
+
+  <!-- Powered tools and changing tools by hand (D'thorga Framework 0.796.0, slice F2). -->
+  <PhobosToolArm_NeedsAuxiliary>{VEHICLE} has no auxiliary hydraulic lines to drive the {TOOL}: fit them as an upgrade.</PhobosToolArm_NeedsAuxiliary>
+  <PhobosToolArm_Swap>Change tool</PhobosToolArm_Swap>
+  <PhobosToolArm_SwapCancel>Keep this tool</PhobosToolArm_SwapCancel>
+  <PhobosToolArm_SwapDesc>Choose a tool for {VEHICLE}'s arm. A hauler brings it to the machine, then builders knock out the pins, change the hoses and fit it; the old tool is left on the ground. Click again to call it off.</PhobosToolArm_SwapDesc>
+  <PhobosToolArm_SwapChoice>{TOOL} ({HEALTH} of its wear left)</PhobosToolArm_SwapChoice>
+  <PhobosToolArm_SwapNone>There is no other tool on the map that fits {VEHICLE}'s arm.</PhobosToolArm_SwapNone>
+  <PhobosToolArm_SwapOrdered>A hauler will bring the {TOOL} to {VEHICLE}, and builders will fit it.</PhobosToolArm_SwapOrdered>
+  <PhobosToolArm_Swapped>{VEHICLE} now has the {TOOL} on its arm.</PhobosToolArm_Swapped>
+  <PhobosToolArm_SwapWaiting>Waiting for a hauler to bring the {TOOL}.</PhobosToolArm_SwapWaiting>
+  <PhobosToolArm_SwapWorking>Builders are fitting the {TOOL}: {DONE} done.</PhobosToolArm_SwapWorking>
 </LanguageData>

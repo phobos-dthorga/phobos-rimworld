@@ -229,6 +229,22 @@
     </showOnVehicleTypes>
   </Vehicles.VehicleStatDef>
   <Vehicles.VehicleStatDef>
+    <!-- Framework 0.796.0: a second hydraulic oil cooler (the Fossor's Oil cooler upgrade, docs/development/vehicle-excavator.md, slice F2), as a
+         share of the hydraulics' own cooling; read by their "extra oil cooler" flow. Nothing without one. -->
+    <defName>Phobos_HydraulicCooler</defName>
+    <label>extra oil cooling</label>
+    <description>How much a second hydraulic oil cooler adds to the first, as a share of its cooling. Nothing without one.</description>
+    <category>VehicleBasics</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <minValue>0</minValue>
+    <toStringStyle>PercentZero</toStringStyle>
+    <operationType>None</operationType>
+    <upgradeEffectType>Positive</upgradeEffectType>
+    <showOnVehicleTypes>
+      <li>Land</li>
+    </showOnVehicleTypes>
+  </Vehicles.VehicleStatDef>
+  <Vehicles.VehicleStatDef>
     <defName>Phobos_TipRate</defName>
     <label>tip rate</label>
     <description>How many things come off the back each second while it tips.</description>

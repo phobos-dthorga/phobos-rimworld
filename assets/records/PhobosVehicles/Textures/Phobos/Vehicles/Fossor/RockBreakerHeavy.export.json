@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/RockBreakerHeavy.png",
+  "source": "assets/phobos-vehicles/generated/fossor-breaker-item/fossor-breaker-item-1.png",
+  "source_sha256": "88687a24be051d68d66bd7c3b002502d5da9facf212cd91fdda74d0f29247d27",
+  "target_sha256": "f95755eb6162f4a33702f45ea73e7a49b48f2ed2fcf45f5cf8c16ad8eb66e8dd",
+  "size": [
+    192,
+    192
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "88687a24be051d68d66bd7c3b002502d5da9facf212cd91fdda74d0f29247d27",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-19T20:12:04",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

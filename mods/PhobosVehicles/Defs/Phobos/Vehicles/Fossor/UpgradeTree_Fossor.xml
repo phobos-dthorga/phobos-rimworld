@@ -23,6 +23,50 @@
         <ComponentIndustrial>4</ComponentIndustrial>
       </ingredients>
     </li>
+    <!-- Slice F2's two nodes (Framework 0.796.0, Vehicles 0.169.0). Read by: auxiliaryNode (CompProperties_PhobosToolArm), drawn along the arm
+         (armLooks); and the stat Phobos_HydraulicCooler (the hydraulics' "extra oil cooler" flow), inside the house's cooling package, so not
+         drawn. They sit below grade control, the cooler under the lines it serves. -->
+    <li>
+      <key>AuxiliaryHydraulics</key>
+      <label>Auxiliary hydraulic lines</label>
+      <displayLabel>true</displayLabel>
+      <description>A second pair of hydraulic lines run along the boom and arm to the tool, with a valve in the house to feed them. Powered tools such as a hydraulic breaker need them to work.</description>
+      <icon>Phobos/Vehicles/Fossor/Fossor_AuxiliaryHydraulics</icon>
+      <work>2500</work>
+      <gridCoordinate>(2, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <ingredients>
+        <Steel>40</Steel>
+        <ComponentIndustrial>3</ComponentIndustrial>
+      </ingredients>
+    </li>
+    <li>
+      <key>HydraulicOilCooler</key>
+      <label>Hydraulic oil cooler</label>
+      <displayLabel>true</displayLabel>
+      <description>A second oil cooler in the house's cooling package, on the lines' return. A breaker heats the oil hard; with this the oil stays cool in mild weather.</description>
+      <icon>Phobos/VehicleSystems/Fittings/OilCooler</icon>
+      <work>1500</work>
+      <gridCoordinate>(2, 12)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <prerequisiteNodes>
+        <li>AuxiliaryHydraulics</li>
+      </prerequisiteNodes>
+      <upgrades>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>Phobos_HydraulicCooler</def>
+              <value>1.5</value>
+            </li>
+          </vehicleStats>
+        </li>
+      </upgrades>
+      <ingredients>
+        <Steel>25</Steel>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </ingredients>
+    </li>
     </nodes>
   </Vehicles.UpgradeTreeDef>
 </Defs>

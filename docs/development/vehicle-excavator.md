@@ -2,7 +2,10 @@
 
 **Status (18 Dec 2026):** slice F1 is built ([F1 as built](#f1-as-built-18-dec-2026)): the Framework half (Framework 0.787.0), the arm's
 pictures and house upgrades drawn (Framework 0.792.0), and the Fossor itself, its bucket, research, parts and paid pictures (Vehicles 0.167.0).
-Its own sounds are not made yet. F0 is built. The owner's choices are [below](#the-owners-choices).
+Its own sounds are not made yet. F0 is built. **Slice F2 is built (19 Dec 2026, Framework 0.796.0, Vehicles 0.169.0;
+[F2 as built](#f2-as-built-19-dec-2026))**: it breaks out rock marked to mine and loads it into a Talus, and its hydraulic breaker, auxiliary
+lines and oil cooler are in, on the owner's paid picks of 19 Dec 2026. Its slices are listed in `config/designs/fossor.json`. The
+owner's choices are [below](#the-owners-choices).
 
 **Where it came from** [O, 18 Dec 2026]: "something I've desired for a while; an excavator! And I think too with our asphalt layer we've been
 designing, this gives us the right motive to perhaps design some more unique systems/parts for our vehicles".
@@ -206,12 +209,17 @@ flowchart TB
 - **The falling-object guard** is the upgrade for mountain bases.
 - **Armour** comes from the existing vehicle armour kits, as on our service trucks.
 
-**As built (18 Dec 2026, Vehicles 0.167.0):** grade control only; the rest wait for later slices.
+**As built (18 Dec 2026, Vehicles 0.167.0):** grade control only; the rest wait for later slices. **F2 (19 Dec 2026)** added the
+auxiliary hydraulic lines, drawn along the arm from a valve block at its foot, and the oil cooler, which needs the lines and sits inside the
+house, so it is not drawn; its icon is the oil cooler fitting's.
 
 <!-- upgrade-tree: Phobos_Fossor_UpgradeTree -->
 ```mermaid
 flowchart TB
   GradeControl["Grade control"]
+  AuxiliaryHydraulics["Auxiliary hydraulic lines"]
+  HydraulicOilCooler["Hydraulic oil cooler"]
+  AuxiliaryHydraulics --> HydraulicOilCooler
 ```
 
 ## Other factions' vehicles
@@ -269,6 +277,8 @@ balance rule's real home, with outriggers and a load chart. **Wait until somethi
 
 ### Low loader trailer
 
+**Now a record of its own:** [the low loader](vehicle-low-loader.md) (19 Dec 2026), design only.
+
 Carries one tracked machine behind a truck, so that a 5.7 km/h excavator crosses the world at the truck's speed. Uses the existing hitch and the
 flatbed's pattern. New: driving a vehicle onto a trailer, weight passed to the tractor, and keeping the carried machine safe as a held vehicle.
 **Recommended straight after the Fossor's first slice** [A].
@@ -285,8 +295,8 @@ The smallest of the five to build, and it draws on the generator set's parts.
 | --- | --- | --- |
 | **F0** (**built** 18 Dec 2026, Framework 0.784.0: [as built](vehicle-working-machines.md#as-built-18-dec-2026)) | Step 1 of the machine model's finishing plan: hydraulics, tool wear, balance in the core | The Talus, Kelly and Datum run on them with nothing lost |
 | **F1** (Framework half **built** 18 Dec 2026, 0.787.0: [as built](#f1-as-built-18-dec-2026); the vehicle waits for its pictures) | The vehicle, the bucket, digging by order (job 2) | It finishes a dock basin cell and a grave |
-| **F2** | Quarrying and loading a Talus (job 1); the breaker and the auxiliary circuit | A marked hillside goes into trucks |
-| **F3** | Quick coupler, rack, remaining tools; demolition (job 3) | A ruin comes down into a truck |
+| **F2** (**built** 19 Dec 2026, Framework 0.796.0, Vehicles 0.169.0: [as built](#f2-as-built-19-dec-2026)) | Quarrying and loading a Talus (job 1); the breaker and the auxiliary circuit | A marked hillside goes into trucks |
+| **F3** | Quick coupler, rack, remaining tools; demolition (job 3); a bucket gathering loose rock in reach (the owner's card fossor-loose-rock) | A ruin comes down into a truck |
 | **F4** | Ditches, banks, firing positions, bunds (job 4) | A raid meets a ditch |
 | **F5** | World map: quarry halts and contracts ([road work](vehicle-road-work.md)), and world industry's mines ([world industry](world-industry.md)) | A contract names it |
 | **F6** (after F4) | Raiders who dig, behind its setting | A sapper raid brings one |
@@ -334,6 +344,30 @@ fossor-defs-before-art); the ground hardness figures stay as built, soil 1, pack
 
 **Not yet:** its own engine and digging sounds (it uses the shared hydraulic pump and the default vehicle sounds); the other upgrade nodes; jobs 1, 3
 and 4.
+
+## F2 as built (19 Dec 2026)
+
+**Framework 0.796.0 and Vehicles 0.169.0.** Built by the agent on the owner's brief of 19 Dec 2026 ("Done when a marked hillside goes into a
+Talus"). The owner chose the yield (the driver's, times 0.9); every other figure is [A].
+
+| Piece | Where | What it does |
+| --- | --- | --- |
+| Quarrying rule | `src/PhobosFramework/Rules/QuarryRule.cs` (tests: `QuarryRuleTests`) | A pick's damage a tick as the game's own (0.8 on natural rock, 0.4 otherwise) x the tool's rate x the driver's pace x power to work x sharpness. Yield: 0.9 of each blow's share, passed to the game's `Notify_TookMiningDamage`, which adds the driver's own mining yield. Whole figures carried as remainders, never dice |
+| Rock as orders | `CompPhobosDigRun` | Rock under the game's **Mine** and **Mine vein** marks joins the run's orders; a vein floods as the game's does. The last blow goes through `DestroyMined`, so ore strikes, the mined-cells record and the tale are the game's own. The driver learns Mining |
+| What ground rock is | `Digging.xml` `minedOtherwise`, `Digging.KindOfMineable` | A rock with no row of its own is hard stone (not soft stone, as a terrain with no row is) |
+| Loading | `CompPhobosDigRun.AimAtTruck`, `EmptyBucket`; `CompPhobosTipper.TakesALoadFromAbove` | With a tool that `loadsWhatItDigs` (the bucket), what fell from the face is gathered and the house swings to the Talus in reach with most room. It goes in under the truck's own room and `GrabRule.CountForLift`; what does not fit stays where it fell. No truck, and it lies where it fell, as by hand |
+| Balance | `BalanceRule` (now with the front gear's weight), `QuarryRule.SafeLiftKilograms`, the Fossor's `<balance>` | Its first reader. A full bucket past the safe load (75 % of tipping, 87 % of the hydraulics, less the tool) is not lifted out to the truck: a message says to bring the truck closer. Soft ground draws the tipping edge in (`QuarryRule.Firmness`, by the ground's path cost) |
+| Roof warning | `CompPhobosDigRun.WarnOfRoof` | A run that will break out rock under a thick roof says how many cells, before it starts; the roof falls as the game's own mining makes it |
+| Changing a tool by hand | `CompPhobosToolArm` (Change tool button), `SwapToolJobs.cs` | A hauler brings the chosen tool beside the machine; then builders work the swap at it, **several at once** (the work is held on the arm). The old tool is left on the ground. 1,500 work, or a tool's own `swapWork` |
+| The breaker | `Fossor/RockBreaker.xml`, `PhobosTool_RockBreakerHeavy` | Heavy, breaking, powered: needs the auxiliary lines. Packed 5, soft stone 6, hard stone 5; no soil. Wears 5 an hour in hard stone; a new point: 15 steel. Leaves its rock lying. Made at a machining table (140 steel, 3 components, Crafting 6) and sold by parts traders, as the bucket is |
+| Its pictures | `Textures/Phobos/Vehicles/Fossor/Breaker.png`, `RockBreakerHeavy.png`, `Fossor_AuxiliaryHydraulics.png`; `armLooks` in `CompPhobosToolArm` | The owner's paid picks of 19 Dec 2026 (card fossor-f2-pictures: wait for them). The breaker on the arm's end by purpose, as the bucket is; the lines along the arm at their own size from its foot, the same in every pose, rather than stretched to each arm picture (agent's choice) |
+| Breaker heat and the cooler | `Systems_Fluid.xml` (the hydraulics' "tool heat" and "extra oil cooler" flows), `Input_ToolHeat`, stat `Phobos_HydraulicCooler` | The breaker's heat goes into the oil at the same factor as the arm's work; the cooler pulls it toward the air. Held to equilibrium about 72 °C above the air without the cooler (running hot in mild weather) and about 29 °C with it |
+
+**The owner's cards of 19 Dec 2026:** fossor-f2-pictures, "Wait for the pictures" (they were picked the same day and went in with the
+slice); fossor-loose-rock, "Yes, with slice F3"; fossor-lift-figures, "Keep them".
+
+**Not yet:** the Change tool icon (local, queued in `dig-arm-icons.json`; a visible icon of ours stands in); loose rock gathered by a bucket,
+with F3.
 
 ## Who chose what
 
