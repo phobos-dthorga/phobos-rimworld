@@ -4,6 +4,34 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.804.0] - 2026-12-20 - Draft
+
+For D'thorga Submarines 0.11.0: slice sub-s11.1 and slice sub-s11.2, toward slice sub-s11, and slice sub-s10.2, which finishes slice sub-s10
+(docs/development/strategic-submarine-other-boats.md, docs/development/strategic-submarine-hull.md). The owner's answers to cards
+sh-sister-sails and sh-sister-differs, 20 Dec 2026. No setting is new or has a new default.
+
+### Added
+
+- **Other factions keep vessels of their own**: a kind of vessel names who keeps one, and each such faction has one moored at its largest
+  coast town, set in that town's water when its map is made, taken or lost there, and built again after the kind's days.
+- **A hull's own window**: a vehicle with rooms gets a button that shows each room's plan as a cutaway, who is in each compartment, open
+  or closed, a button to look inside each room, and its budgets as gauges.
+- **A vessel built by another faction carries its yard's grade**: a few decibels of quiet more or less against her class, by her maker's
+  tech and how its towns are doing, kept when she changes hands and shown in her inspect pane.
+
+### For modders
+
+- PhobosFactionVesselDef: a vessel kind in XML (vehicle, least tech, build days, the grade's figures, the berth's margin), kept by
+  WorldComponent_PhobosFactionVessels and set on a town's map by MapComponent_PhobosVesselBerth.
+- FactionVesselRule and BerthSpotRule, in Phobos.Framework.Vehicles.Rules: who keeps a vessel and her home, the grade, and the nearest
+  water that takes a footprint, with tests.
+- TownFortunes, in Phobos.Framework.WorldMap: a town's economy verdict for parts without the living economy, filled by Signals and Society.
+- The log part Faction vessels, under Vehicle systems' logs.
+
+### Save compatibility
+
+- Safe mid-game. The ledger and a hull's yard grade are new saved keys; a save without them starts with every faction's vessel built.
+
 ## [0.803.1] - 2026-12-20 - Draft
 
 For D'thorga Signals and Society 0.525.1, where land between hides a boat from a marine radar (the owner's answer to the mid-work review's

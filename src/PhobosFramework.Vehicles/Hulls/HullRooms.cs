@@ -82,6 +82,13 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
     Dictionary<string, Map> open = new();
     /// <summary>Kept open with nobody in them, by the player's order (to fit her out from a distance costs the maps' ticks).</summary>
     public bool keepOpen;
+    /// <summary>
+    /// The faction whose yard built her, and its grade in decibels of quiet against her class (Framework 0.804.0; the owner's answer to card
+    /// sh-sister-differs, "By the faction that sails her"): set when another faction's vessel is made (<see cref="WorldComponent_PhobosFactionVessels"/>),
+    /// and kept when she changes hands. Null and 0 for a hull built by the player, whose figures are her class's.
+    /// </summary>
+    public Faction? builtBy;
+    public float yardQuietDecibels;
 
     // Scribe's working lists for the dictionary.
     List<string>? openKeys;
@@ -116,9 +123,16 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
             {
                 LiftKg = own.LiftKg + Vehicle.GetStatValue(HullRoomDefOf.Phobos_HullLift),
                 CoolingWatts = own.CoolingWatts + Vehicle.GetStatValue(HullRoomDefOf.Phobos_HullCooling),
-                HullQuietDecibels = own.HullQuietDecibels + Vehicle.GetStatValue(HullRoomDefOf.Phobos_HullQuiet),
+                HullQuietDecibels = own.HullQuietDecibels + Vehicle.GetStatValue(HullRoomDefOf.Phobos_HullQuiet) + yardQuietDecibels,
             };
         }
+    }
+
+    /// <summary>Her maker's yard and its grade, set once when another faction's vessel is made.</summary>
+    public void SetYard(Faction maker, float quietDecibels)
+    {
+        builtBy = maker;
+        yardQuietDecibels = quietDecibels;
     }
 
     public HullRoomSpec? Spec(string key) => Props.rooms.FirstOrDefault(room => room.key == key);
@@ -201,6 +215,8 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
         base.PostExposeData();
         Scribe_Collections.Look(ref open, "PhobosHullRooms_Open", LookMode.Value, LookMode.Reference, ref openKeys, ref openMaps);
         Scribe_Values.Look(ref keepOpen, "PhobosHullRooms_KeepOpen");
+        Scribe_References.Look(ref builtBy, "PhobosHullRooms_BuiltBy");
+        Scribe_Values.Look(ref yardQuietDecibels, "PhobosHullRooms_YardQuiet");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         open ??= new Dictionary<string, Map>();
         foreach (string key in open.Where(static pair => pair.Value == null).Select(static pair => pair.Key).ToList()) open.Remove(key);
@@ -220,6 +236,9 @@ public static class HullRooms
     const string Icons = "Phobos/VehicleSystems/Cabins/";
 
     public static CompPhobosHullRooms? Of(Thing? thing) => (thing as ThingWithComps)?.GetComp<CompPhobosHullRooms>();
+
+    /// <summary>Whether a vehicle design has hull rooms.</summary>
+    public static bool HasRooms(ThingDef def) => def.GetCompProperties<CompProperties_PhobosHullRooms>() != null;
 
     /// <summary>The room boarded from outside: the first.</summary>
     public static HullRoomSpec? Boarding(CompPhobosHullRooms comp) => comp.Props.rooms.Count > 0 ? comp.Props.rooms[0] : null;
@@ -515,6 +534,38 @@ public static class HullRooms
         return worked;
     }
 
+    /// <summary>
+    /// Everyone in her rooms and where on each room's plan (her window, SB8): from an open room's map, or a closed room's ledger, as the census
+    /// reads them. Changes nothing.
+    /// </summary>
+    public static IEnumerable<(string Room, Pawn Pawn, int Column, int Row)> People(CompPhobosHullRooms comp)
+    {
+        foreach (HullRoomSpec spec in comp.Props.rooms)
+        {
+            if (spec.plan is not { } plan) continue;
+            if (comp.Open(spec.key) is { } map)
+            {
+                foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
+                {
+                    if (pawn.Dead || pawn is VehiclePawn) continue;
+                    (int column, int row) = HullLayout.PlanCell(plan, pawn.Position);
+                    yield return (spec.key, pawn, column, row);
+                }
+                continue;
+            }
+            if (LedgerIfAny(comp, spec.key) is not { closed: true } ledger) continue;
+            foreach (PhobosHeldPlace place in ledger.places)
+            {
+                if (place.thing is not Pawn { Dead: false } pawn) continue;
+                (int column, int row) = HullLayout.PlanCell(plan, new IntVec3(place.x, 0, place.z));
+                yield return (spec.key, pawn, column, row);
+            }
+        }
+    }
+
+    /// <summary>Whether a room is open now, closed with its ledger, or never yet opened.</summary>
+    public static bool Closed(CompPhobosHullRooms comp, string key) => comp.Open(key) == null && LedgerIfAny(comp, key) is { closed: true };
+
     static HullMass Mass(Thing thing, (float Column, float Row) at, (float Column, float Row) middle) =>
         // Along: + toward the bow, whose rows come first; across: + to starboard, whose columns come last.
         new(thing.GetStatValue(StatDefOf.Mass) * thing.stackCount, middle.Row - at.Row, at.Column - middle.Column);
@@ -560,8 +611,9 @@ public static class HullRooms
         if (InDock(comp.Vehicle)) lines.Add("PhobosHullRooms_InDock".Translate().Resolve());
         int openCount = comp.OpenRooms().Count();
         if (openCount > 0) lines.Add("PhobosHullRooms_OpenNow".Translate(string.Join(", ", comp.OpenRooms().Select(room => PlaceLabel(comp, room.Key))).Named("PLACES")).Resolve());
-        if (comp.Budgets is not { } b) return string.Join("\n", lines);
         bool plain = VehicleSystemsMod.Settings.displayMode == DisplayMode.Plain;
+        if (Yard(comp, plain) is { } yard) lines.Add(yard);
+        if (comp.Budgets is not { } b) return string.Join("\n", lines);
         string dive = b.Dive switch
         {
             HullDive.Free => "PhobosHullRooms_DiveFree".Translate().Resolve(),
@@ -588,6 +640,18 @@ public static class HullRooms
         return string.Join("\n", lines);
     }
 
+    /// <summary>Whose yard built her and what it did to her quiet, or null for a hull of the player's own (Plain mode in words, never a decibel).</summary>
+    static string? Yard(CompPhobosHullRooms comp, bool plain)
+    {
+        if (comp.builtBy is not { } maker) return null;
+        NamedArgument faction = maker.Named("FACTION");
+        float db = comp.yardQuietDecibels;
+        if (!plain) return "PhobosHullRooms_Yard".Translate(faction, db.ToString("+0.#;-0.#;0").Named("DB")).Resolve();
+        if (db >= 0.5f) return "PhobosHullRooms_YardQuieter".Translate(faction).Resolve();
+        if (db <= -0.5f) return "PhobosHullRooms_YardLouder".Translate(faction).Resolve();
+        return "PhobosHullRooms_YardAsHerClass".Translate(faction).Resolve();
+    }
+
     /// <summary>Whether she lies in a dry dock's basin on her map (YD6's "In dock"): read from the docks, changing nothing.</summary>
     public static bool InDock(VehiclePawn vehicle)
     {
@@ -608,6 +672,14 @@ public static class HullRooms
         VehiclePawn vehicle = comp.Vehicle;
         if (!vehicle.Spawned || vehicle.Faction != Faction.OfPlayer || vehicle.Dead) yield break;
         NamedArgument name = vehicle.LabelShort.Named("VEHICLE");
+        // Her window (SB8): her compartments, who is where, her rooms and her budgets, for running her without opening her.
+        yield return new Command_Action
+        {
+            defaultLabel = "PhobosHullWindow_Open".Translate().Resolve(),
+            defaultDesc = "PhobosHullWindow_OpenDesc".Translate(name).Resolve(),
+            icon = SystemIcons.Schematic,
+            action = () => Window_PhobosHull.Toggle(comp),
+        };
         if (Boarding(comp) is { } first)
         {
             var look = new Command_Action

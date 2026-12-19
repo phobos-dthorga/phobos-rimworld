@@ -146,6 +146,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [The strategic submarine](strategic-submarine.md) (15 Dec 2026): a missile boat with rooms that close; hub, SB1-SB74. Open for building; SB2-SB4 built.
 - [Rooms that close](rooms-that-close.md) (15 Dec 2026): rooms held as a ledger off any map, RL1 to RL11. Steps 1, 2, 3 and 6 built: the Osprey's cabin closes.
 - [Her hull and her rooms](strategic-submarine-hull.md) (16 Dec 2026): the submarine's Part B, SH1-SH29. Measuring hull built (Submarines 0.1.0).
+- [Other factions' boats](strategic-submarine-other-boats.md) (20 Dec 2026): the submarine's Part J, OB1-OB14. Who keeps one and her berth built.
 - [Her plant, air, water and food](strategic-submarine-plant.md) (16 Dec 2026): the submarine's Parts C and D, SP1-SP20. Built (Framework 0.734.0); SB27 waits.
 - [Her tubes, our missile and a missile defence](strategic-submarine-tubes.md) (17 Dec 2026): Part H and SB62, TB1-TB27. Silos, defence and her tubes built.
 - [Her yard: building her, keeping her, and the tools](strategic-submarine-yard.md) (17 Dec 2026): Part L, YD1-YD34. Dock, four stages built.

@@ -4,6 +4,34 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-20 - Draft
+
+Needs D'thorga Framework 0.804.0 or later. Slice sub-s11.1, toward slice sub-s11, with its berth and her window in the Framework; and slice
+sub-s10.3 again, her sister now named by her class (docs/development/strategic-submarine-other-boats.md, docs/development/strategic-submarine-hull.md). The
+owner's three answers of 20 Dec 2026: card sh-sister-sails, "Industrial factions with a coast"; sh-sister-differs, "By the faction that
+sails her"; sh-sister-name, "A class name for both", whose name is the new card sh-class-name. Two more cards ask whether pirates keep one
+(ob-pirates) and when boats leave their berths (ob-patrols). The grade's figures and the 120 days are the agent's, for the owner to revise.
+No setting is new or changed.
+
+### Added
+
+- **Industrial factions with a coast keep a strategic submarine**: each moors one at its largest coast town. Attack that town and she lies
+  in the water near it, with nobody aboard; beat everyone armed there and she is yours to claim. Her faction builds another in about 120
+  days. Tribes and medieval factions never keep one.
+- **Each boat is as good as the yards that built her**: a richer or more advanced faction's boat is a little quieter, a poorer one's a
+  little louder, and she keeps it when she changes hands. Her inspect pane and window say whose yards built her.
+- **Her window**: press Her window on the strategic submarine or her sister to see her from end to end without going aboard: each
+  compartment and who is in it, her rooms with a button to look inside each, and how her weight, balance, power, cooling and air stand.
+
+### Changed
+
+- **Her sister is called by her class's name**: both boats read "strategic submarine" in every list, told apart by their own names.
+
+### Save compatibility
+
+- Safe mid-game. The first time a game loads, every faction that keeps one has her at once. A sister boat already yours keeps her figures
+  and reads her new name.
+
 ## [0.10.0] - 2026-12-20 - Draft
 
 Her paint (slice sub-s10.4; docs/development/strategic-submarine-hull.md, SH5): the owner's answer to card sh-her-paint on 20 Dec 2026,

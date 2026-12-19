@@ -9,6 +9,7 @@
       "docs/development/rooms-that-close.md",
       "docs/development/walk-in-machines.md",
       "docs/development/strategic-submarine-hull.md",
+      "docs/development/strategic-submarine-other-boats.md",
       "docs/development/strategic-submarine-plant.md",
       "docs/development/strategic-submarine-people.md",
       "docs/development/submarine-finding-and-depth.md",
@@ -701,9 +702,15 @@
         {
           "id": "sub-s10.2",
           "name": "Her things and her own window (SB8)",
-          "touches": ["src/PhobosSubmarines/", "mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/Her.xml", "mods/PhobosSubmarines/Common/Languages/"],
+          "touches": ["src/PhobosFramework.Vehicles/Hulls/", "mods/PhobosFramework/Mods/VehicleFramework/Common/Languages/"],
           "rows": [
             "SB8"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.804.0"
+            }
           ]
         },
         {
@@ -716,6 +723,10 @@
             {
               "mod": "D'thorga Submarines",
               "version": "0.9.0"
+            },
+            {
+              "mod": "D'thorga Submarines",
+              "version": "0.11.0"
             }
           ]
         },
@@ -737,9 +748,68 @@
     {
       "id": "sub-s11",
       "name": "Other factions' boats that think (Part J)",
-      "state": "sketch",
+      "touches": ["record: docs/development/strategic-submarine-other-boats.md"],
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-s10"
+      ],
       "rows": [
-        "SB58-SB61"
+        "SB58-SB61",
+        "OB1-OB14"
+      ],
+      "pieces": [
+        {
+          "id": "sub-s11.1",
+          "name": "Who keeps one: a ledger of every industrial faction's boat at its largest coast town, built with her maker's grade (the owner's answers to sh-sister-sails and sh-sister-differs)",
+          "rows": [
+            "OB1-OB6",
+            "OB9",
+            "OB14"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.804.0"
+            },
+            {
+              "mod": "D'thorga Submarines",
+              "version": "0.11.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s11.2",
+          "name": "Her berth on her town's map, and taken or lost there",
+          "rows": [
+            "OB7",
+            "OB8"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.804.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s11.3",
+          "name": "At sea: how another faction's boat decides, and hunters (SB58)",
+          "rows": [
+            "OB10",
+            "OB11"
+          ]
+        },
+        {
+          "id": "sub-s11.4",
+          "name": "Boarding at sea, and a crew that changes sides (SB59, SB60)",
+          "rows": [
+            "OB13"
+          ]
+        }
       ]
     },
     {

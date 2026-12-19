@@ -127,12 +127,32 @@ button **DEV: Lay down strategic submarine on the blocks**, which lays her frame
   facing the same way. Name her, go aboard and fit her out while she lies there; she cannot move until the dock is flooded. Her
   **Upgrades** tab has **Larger ballast tanks**, which let her carry 40 tonnes more before she is too heavy to dive.
 - **Her sister boat** is another hull of her class, drawn as her own (her propellers in ducts, a broad cross of stern planes), with
-  every figure, room, tube and depth of hers. No faction sails her yet, and no dock builds her: in development mode she is
-  **PhobosSubmarines_SisterBoat** in **Vehicle systems: spawn a submersible**.
+  every figure, room, tube and depth of hers. Both read "strategic submarine"; tell them apart by the names you give them. No dock of
+  yours builds her: other factions do (below). In development mode she is **PhobosSubmarines_SisterBoat** in **Vehicle systems: spawn a
+  submersible**.
 - **The dock will not flood while her frame lies in it**: she would sink. Taking her down gives back what was brought for the stage under
   way, and part of what the finished stages used.
 - **How long**: ten builders of middling skill take about two quadrums for the whole boat, benches included. The setting **Submarine
   build work** halves or doubles it.
+
+## Her window
+
+**Press Her window** on her, or on her sister once she is yours, to run her without going aboard:
+
+- **Each room drawn from end to end**, her bow to the right, each compartment in its own shade, with a dot for each person aboard,
+  whether the room is open or closed. Point at a compartment for its name and who is in it.
+- **Her rooms**, each open, closed with everything kept, or not yet opened, with a **Look inside** button for each.
+- **How she stands**: her weight, trim, list, power, heat and air as gauges, green, amber near a limit and red past it, with the hourly
+  count's lines beneath them.
+
+## Other factions' boats
+
+- **Every industrial faction with a town on a coast keeps her sister**, moored at its largest coast town. Tribes and medieval factions
+  never do. She never sails or fires yet.
+- **Attack that town and she lies in the water near it**, with nobody aboard. A town with no water wide enough for her has her out at sea.
+- **Beat everyone armed on the map and claim her** as any vehicle. A message says she is yours. Her faction builds another in about 120 days.
+- **She is as good as the yards that built her**: a richer or more advanced faction's boat is a little quieter, a poorer one's a little
+  louder. Her inspect pane says whose yards built her, and she keeps it when she is yours.
 
 ## The two refits
 

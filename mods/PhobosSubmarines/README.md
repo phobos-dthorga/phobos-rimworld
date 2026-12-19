@@ -5,7 +5,7 @@ missile tubes ahead of the sail. She lies at a berth, modest outside and large i
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.10.0, built 20 December 2026 for House D'thorga.
+Version 0.11.0, built 20 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -15,6 +15,8 @@ Version 0.10.0, built 20 December 2026 for House D'thorga.
 - **Needs Harmony, D'thorga Framework, Vehicle Framework, D'thorga Vehicles and D'thorga Signals and Society**, all loaded before
   it. **RimWorld 1.7 only.**
 - **She needs a coast.** A colony far from the sea will get her land pieces later, but never the boat.
+- **Other factions keep her sister.** An industrial faction with a coast town keeps one moored there, with nobody aboard. She never sails
+  or fires yet: she is a prize to take with the town.
 - **Safe to add to a running colony**: nothing exists until it is spawned.
 - **Removing it** takes the measuring hull with it, and anyone aboard is put ashore by Vehicle Framework as with any vehicle that
   goes. Every mod's steps are in [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
@@ -25,7 +27,8 @@ Version 0.10.0, built 20 December 2026 for House D'thorga.
 | Thing | What it is | Where to find it |
 | --- | --- | --- |
 | **Strategic submarine** | Her own boat, drawn as her own bare hull: a helmsman's place and room for eight crew, the patrol boat's four depths, eight missile tubes loaded from her hold ([her tubes](../../docs/player-guide/submarines.md#her-tubes)), her main deck and plant room to go aboard and fit out, and **Larger ballast tanks** on her Upgrades tab | Her frame's fourth stage (below); in development mode also **Vehicle systems: spawn a submersible** |
-| **Strategic submarine (sister)** | Another boat of her class, as another faction's would be: her own picture (ducted propellers, a broad stern cross), every figure, room, tube and depth of the strategic submarine's, and her own Upgrades tab. No faction sails her yet; she is yours only by capture | Development mode only: **Vehicle systems: spawn a submersible** |
+| **Her sister** | Another boat of her class, read as "strategic submarine" too: her own picture (ducted propellers, a broad stern cross), every figure, room, tube and depth of the strategic submarine's, and her own Upgrades tab. **Every industrial faction with a coast keeps one** at its largest coast town, a little quieter or louder by the yards that built her; take the town and you can claim her | Moored at an industrial faction's coast town; in development mode also **Vehicle systems: spawn a submersible** |
+| **Her window** | Her deck from end to end without going aboard: each compartment and who is in it, her rooms, and her weight, balance, power, cooling and air | The **Her window** button on her or her sister |
 | **Measuring hull, 9 by 45** | A plain hull of her size, with her rooms, tubes and depths, for measuring what so large a hull costs on a map. It is not a finished design | Development mode only: the dev action **Vehicle systems: spawn a submersible** |
 | **Electrolyser** and **scrubber** | Make oxygen from water, and take carbon dioxide out of the air, for 12 people each, on power | Development mode only: the spawner |
 | **Air burner**, **still** | Burns off what else gathers in sealed air (without one the plant serves a fifth fewer); makes fresh water from the sea | Development mode only: the spawner |
@@ -35,7 +38,8 @@ Version 0.10.0, built 20 December 2026 for House D'thorga.
 
 How she is planned, and what comes next, is in the design records:
 [the strategic submarine](../../docs/development/strategic-submarine.md), [her hull](../../docs/development/strategic-submarine-hull.md),
-[her plant, air, water and food](../../docs/development/strategic-submarine-plant.md) and [her yard](../../docs/development/strategic-submarine-yard.md).
+[her plant, air, water and food](../../docs/development/strategic-submarine-plant.md), [her yard](../../docs/development/strategic-submarine-yard.md)
+and [other factions' boats](../../docs/development/strategic-submarine-other-boats.md).
 
 ## Settings
 

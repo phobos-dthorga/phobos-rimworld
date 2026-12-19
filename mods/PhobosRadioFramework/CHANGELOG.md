@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.526.0] - 2026-12-20 - Draft
+
+Needs D'thorga Framework 0.804.0 or later, for D'thorga Submarines 0.11.0 (toward slice sub-s11; docs/development/strategic-submarine-other-boats.md,
+OB6). No setting is new or has a new default.
+
+### Changed
+
+- **How a faction's towns are doing now reaches its yards**: a faction whose towns are booming builds quieter boats, one in hard times
+  louder ones, by the living economy's own verdict for each town.
+
+### Save compatibility
+
+- Safe mid-game; nothing saved changes.
+
 ## [0.525.1] - 2026-12-20 - Draft
 
 Needs D'thorga Framework 0.803.0 or later. The owner's answer to the mid-work review's card rv-marine-radar-land ("Yes, land hides a boat";

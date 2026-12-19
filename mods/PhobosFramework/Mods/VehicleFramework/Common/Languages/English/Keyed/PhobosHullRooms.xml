@@ -33,6 +33,28 @@
   <PhobosHullRooms_Cooling>Heat: {HEAT} W made, {COOLING} W taken away by the sea.</PhobosHullRooms_Cooling>
   <PhobosHullRooms_Air>Air: {PEOPLE} people aboard, enough for {SERVES}.</PhobosHullRooms_Air>
   <PhobosHullRooms_Noise>Heard outside her: {DB} dB.</PhobosHullRooms_Noise>
+  <PhobosHullRooms_Yard>Built in the yards of {FACTION}: {DB} dB of quiet against her class.</PhobosHullRooms_Yard>
+  <PhobosHullRooms_YardQuieter>Built in the yards of {FACTION}: a little quieter than others of her class.</PhobosHullRooms_YardQuieter>
+  <PhobosHullRooms_YardLouder>Built in the yards of {FACTION}: a little louder than others of her class.</PhobosHullRooms_YardLouder>
+  <PhobosHullRooms_YardAsHerClass>Built in the yards of {FACTION}: as quiet as others of her class.</PhobosHullRooms_YardAsHerClass>
+  <PhobosFactionVessels_Taken>The {VEHICLE} of {FACTION} is ours now.</PhobosFactionVessels_Taken>
+
+  <!-- Her window (Framework 0.804.0, SB8). -->
+  <PhobosHullWindow_Open>Her window</PhobosHullWindow_Open>
+  <PhobosHullWindow_OpenDesc>See {VEHICLE} from end to end without going aboard: each compartment, who is in it, her rooms, and how her weight, balance, power, cooling and air stand.</PhobosHullWindow_OpenDesc>
+  <PhobosHullWindow_Title>{VEHICLE}</PhobosHullWindow_Title>
+  <PhobosHullWindow_RoomOpen>open</PhobosHullWindow_RoomOpen>
+  <PhobosHullWindow_RoomClosed>closed, everything in it kept as it was</PhobosHullWindow_RoomClosed>
+  <PhobosHullWindow_RoomNew>not yet opened</PhobosHullWindow_RoomNew>
+  <PhobosHullWindow_Compartment>{PLACE}: {COUNT} aboard. {WHO}</PhobosHullWindow_Compartment>
+  <PhobosHullWindow_Budgets>How she stands</PhobosHullWindow_Budgets>
+  <PhobosHullWindow_NoCensus>Her rooms are counted every hour. Her figures show after the first count.</PhobosHullWindow_NoCensus>
+  <PhobosHullWindow_GaugeWeight>Weight</PhobosHullWindow_GaugeWeight>
+  <PhobosHullWindow_GaugeTrim>Trim, bow to stern</PhobosHullWindow_GaugeTrim>
+  <PhobosHullWindow_GaugeList>List, side to side</PhobosHullWindow_GaugeList>
+  <PhobosHullWindow_GaugePower>Power used</PhobosHullWindow_GaugePower>
+  <PhobosHullWindow_GaugeCooling>Heat to shed</PhobosHullWindow_GaugeCooling>
+  <PhobosHullWindow_GaugeAir>Air used</PhobosHullWindow_GaugeAir>
 
   <PhobosHullRooms_Look>Look inside: {PLACE}</PhobosHullRooms_Look>
   <PhobosHullRooms_LookDesc>Open {PLACE} of {VEHICLE} and look inside. It stays open while you look, or while anyone is in it.</PhobosHullRooms_LookDesc>

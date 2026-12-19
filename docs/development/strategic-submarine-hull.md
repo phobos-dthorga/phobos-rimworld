@@ -7,7 +7,7 @@ measurement ([below](#the-measuring-hull)). **Her rooms and budgets are built on
 `CompPhobosHullRooms`; [as built](#as-built-her-rooms-on-the-measuring-hull-18-dec-2026)). **Her outside and her structure are picked and shipped**
 (the owner's picks of 19 Dec 2026; D'thorga Submarines 0.7.1, [pictures](#pictures)), and **her own vehicle is built from it**, given by her
 frame at stage 4 (D'thorga Submarines 0.8.0, Framework 0.798.0; [as built](#as-built-her-own-vehicle-19-dec-2026)); the measuring hull stays
-for the recording. **Her sister boat is built** from her outside's second try (D'thorga Submarines 0.9.0; [as built](#as-built-her-sister-20-dec-2026)). **Her waterline band can be painted** (D'thorga Submarines 0.10.0, piece `sub-s10.4`; [as built](#as-built-her-own-vehicle-19-dec-2026)). **The owner answered all six `sh-` cards on 16 Dec 2026**
+for the recording. **Her sister boat is built** from her outside's second try (D'thorga Submarines 0.9.0; [as built](#as-built-her-sister-20-dec-2026)). **Her waterline band can be painted** (D'thorga Submarines 0.10.0, piece `sub-s10.4`; [as built](#as-built-her-own-vehicle-19-dec-2026)). **Her own window is built** (Framework 0.804.0, piece `sub-s10.2`; [as built](#as-built-her-window-20-dec-2026)), **so slice `sub-s10` is built**. **Her sister is sailed by other factions and graded by their yards** (the owner's three `sh-sister-` answers of 20 Dec 2026; [Part J](strategic-submarine-other-boats.md)). **The owner answered all six `sh-` cards on 16 Dec 2026**
 ([the cards](#the-cards)): four as the agent leaned, and two further: **her balance counts list as well as trim**, and **only floors
 of ours made for her** go on her deck, so two floors joined the request. This is Part B (SB9 to SB20) of [the strategic submarine](strategic-submarine.md), opened for building by
 the owner on 16 Dec 2026; rows SH1 to SH29.
@@ -275,7 +275,24 @@ flowchart TB
 - **The vehicle standard**: she is listed under the submarine kind in `config/vehicle-standard.json` and named by VS22, which stays planned
   until a `DiveReserves` reader counts her plant room's batteries. No other line applies to a boat with the submersible comp yet.
 - **Not built yet**: her own sounds (every vehicle of ours sounds like itself; she has Vehicle Framework's sea defaults until a sound request
-  is run), her damage marks, and her things and window (`sub-s10.2`). Her sister boat is [below](#as-built-her-sister-20-dec-2026).
+  is run) and her damage marks. Her window is [below](#as-built-her-window-20-dec-2026), and her sister boat [below that](#as-built-her-sister-20-dec-2026).
+
+### As built: her window (20 Dec 2026)
+
+**Built in Framework 0.804.0** (piece `sub-s10.2`, SB8) [A unless marked]: closed is most of her life, so her window is where she is run from
+without opening her. `Window_PhobosHull` (`src/PhobosFramework.Vehicles/Hulls/`) serves any hull with rooms, opened by **Her window** on her
+(the systems schematic's icon, since this is her schematic):
+
+- **Each room's plan as a cutaway**, drawn lying down with her bow to the right: each compartment in its own muted shade, her wall and bulkheads
+  dark, her other fixed pieces lighter, her hatches amber. A dot for each person in the room, **open or closed** (a closed room's from its
+  ledger, as the census reads it: `HullRooms.People`). Over a compartment: its name, how many are in it and who.
+- **Her rooms**, each open, closed with everything kept, or not yet opened, with a **Look inside** button each (greyed with its reason).
+- **Her five budgets as gauges** (weight, trim, list, power, cooling and air as shares of their limits: green, amber past the census's slow mark, red
+  past the limit), and beneath them the census's own lines, which keep Plain mode in words.
+- **Only for her own crew**: the button and window are the player's only; another faction's boat has none, as the vehicle rule says.
+- **Not in it yet, each with its own slice**: who stands at which post (her watch bill, `sub-pe-s2`), her plant's own figures (`sub-s12`) and
+  the plot of contacts (`sub-s7`). "Her things" in the piece's name are read as what her census counts, shown by her gauges and people [I].
+
 
 ### As built: her sister (20 Dec 2026)
 
@@ -284,11 +301,15 @@ boat's look (card `sh-hull-variant`, 19 Dec 2026: another hull of her class, suc
 
 - **`PhobosSubmarines_SisterBoat`** (`Common/Defs/Phobos/Submarines/Sister.xml`), "strategic submarine (sister)", nameable, 9 by 45 drawn
   10 by 46, her picture `Phobos/Submarines/Sister/Sister` in its own colours with no paint mask, plain Cutout set on her own Def, so her
-  sister's band paint (`sh-her-paint`) does not reach her.
+  sister's band paint (`sh-her-paint`) does not reach her. **She takes her class's label** [O, card `sh-sister-name`, 20 Dec 2026: "A class
+  name for both"]: shipped as "strategic submarine (sister)" until Submarines 0.11.0, she has no label of her own now, so both read
+  "strategic submarine" from one line of `Her.xml` until the owner names the class (card `sh-class-name`), and are told apart by their own names.
 - **She inherits every figure of hers**: her Def's parent is hers (`Name` `PhobosSubmarines_StrategicSubmarineBase` on `Her.xml`), so speed,
-  fuel, armour, mass, cargo, roles and stats cannot drift apart before the owner says how she differs (card `sh-sister-differs`). Her parts
-  and comps are her own lists (`Inherit="False"`, since a list would otherwise add to hers): her rooms on **her plan** (the same class), her
-  five budgets' figures, her eight tubes and Part F's ladder repeat hers and change with them.
+  fuel, armour, mass, cargo, roles and stats cannot drift apart. Her parts and comps are her own lists (`Inherit="False"`, since a list would
+  otherwise add to hers): her rooms on **her plan** (the same class), her five budgets' figures, her eight tubes and Part F's ladder repeat
+  hers and change with them. **How she differs beyond her look follows the faction that built her** [O, card `sh-sister-differs`, 20 Dec
+  2026: "By the faction that sails her", against the lean of her look only]: her maker's yard grades her quiet when she is made, by its
+  tech and its towns' fortunes, and the grade stays with her when she is taken ([Part J](strategic-submarine-other-boats.md), OB5 to OB9).
 - **Her parts sit where her picture draws them**, read from a cell grid over her shipped picture: the tube hatches at z 7 to 18 and the sail
   at z -10 to 3 as hers; **her stern planes are a broad bar across her whole beam at z -19 to -18 with its fin down her centre line from
   z -16 to the stern**, where hers are a smaller cross; and **her two propellers sit in ducts, closer in than hers, at x -2 to 2, z -21 to
@@ -297,16 +318,11 @@ boat's look (card `sh-hull-variant`, 19 Dec 2026: another hull of her class, suc
 - **Her own upgrade tree** (`SisterUpgrades.xml`): it starts with hers, **Larger ballast tanks**, 40 t more lift for the same Steel and
   components, and grows with each system as hers does (card `sh-her-tree`), so the two trees may part once she differs.
 - **The vehicle standard**: she is listed under the submarine kind in `config/vehicle-standard.json` and named by VS22 beside her.
-- **How other factions get her** [A, card `sh-sister-sails`]: **no faction sails her yet**. Her blueprint is on no build menu, as hers is
-  (Vehicle Framework needs one for every vehicle), so today she comes onto a map only by a development spawn, and to the player only by
-  capture. Other factions' boats are **Part J** (slice `sub-s11`, SB58 to SB61, a sketch): a boat kept as a ledger on the world map, which
-  becomes this Def when it comes onto a map. Vehicle Framework's own two routes stay open to her without code of ours
-  ([its mechanics](vehicle-framework-mechanics.md#how-other-factions-come-to-have-vehicles-added-11-nov-2026)): a faction whose raid or
-  garrison groups list a pawn kind of her race, or a base map that places her blueprint at full health. Neither is used by us yet.
-- **Three cards wait** on the Decisions page: `sh-sister-name` (what she is called; lean: as shipped), `sh-sister-sails` (who sails her;
-  lean: industrial factions with a coast, through Part J) and `sh-sister-differs` (how she differs beyond her look; lean: her look only,
-  until her plant gives real figures).
-- **Not built yet**: her own sounds (Vehicle Framework's sea defaults, as hers), her damage marks, and a faction that sails her (Part J).
+- **How other factions get her** [O, card `sh-sister-sails`, 20 Dec 2026: "Industrial factions with a coast", as the agent leaned]: each
+  industrial faction with a coast town keeps one, in a ledger on the world map, moored at its largest coast town and set in that town's
+  water when its map is made, where she can be taken ([Part J](strategic-submarine-other-boats.md), slice `sub-s11`, Framework 0.804.0).
+  Her blueprint is on no build menu, as hers is (Vehicle Framework needs one for every vehicle), so she is the player's only by capture.
+- **Not built yet**: her own sounds (Vehicle Framework's sea defaults, as hers), her damage marks, and other factions' boats at sea (Part J, OB10).
 
 <!-- upgrade-tree: PhobosSubmarines_SisterBoat_UpgradeTree -->
 ```mermaid
@@ -404,7 +420,7 @@ with Part F's finding. Each figure from a real relationship is labelled with its
 try of her outside picture (`hull-outside-2`, on `art-masters`), so the two read as sisters, not the same boat. As the agent read it, for the owner
 to revise: the sister is a vehicle Def of its own beside hers, exported from that master as hers was (`scripts/art/ship_submarine_hull.py 2`).
 **Built in D'thorga Submarines 0.9.0** ([as built](#as-built-her-sister-20-dec-2026)): every row above holds for her, since she inherits
-her figures and keeps her plan; no faction sails her until Part J (card `sh-sister-sails`).
+her figures and keeps her plan; industrial factions with a coast sail her ([Part J](strategic-submarine-other-boats.md)).
 
 ## Cost to run
 
@@ -478,6 +494,10 @@ depend on her length.
 | `sh-her-paint` (20 Dec 2026) | Paint the band only; paint the band and the casing; no paint | The band only | **Paint the band only** |
 | `sh-her-figures` (20 Dec 2026) | Keep them until her plant; scale from a Typhoon now; after the recording | Keep them | **Keep them until her plant** |
 | `sh-her-tree` (20 Dec 2026) | Add nodes with each system; design the whole tree now; add the cooling and quiet nodes now | With each system | **Add nodes with each system** |
+| `sh-sister-name` (20 Dec 2026) | Strategic submarine (sister); strategic submarine; a class name for both | As shipped, (sister) | **A class name for both**: against the lean; the name is card `sh-class-name` |
+| `sh-sister-sails` (20 Dec 2026) | Industrial factions with a coast; hostile factions only; the player too | Industrial with a coast | **Industrial factions with a coast** |
+| `sh-sister-differs` (20 Dec 2026) | Her look only; a few figures of her own; by the faction that sails her | Her look only | **By the faction that sails her**: against the lean |
+| `sh-class-name` (asked 20 Dec 2026) | Audeamus class; Ryuketsu class; named after the colony's first boat; keep "strategic submarine" | Audeamus class | Waiting |
 
 ## Who chose what
 
@@ -487,7 +507,7 @@ depend on her length.
   building toward feature-complete. **By card on 16 Dec 2026:** her outside as one whole hull with overlays; her size decided only if
   the recording calls for it; posts joined into one berth in D'thorga Vehicles; over a budget she still sails and does less; weight,
   trim and list; only floors of ours on her deck. **By card on 19 Dec 2026:** her outside's second try as a sister boat's look; her
-  structure's second try as her plant room's. **By card on 20 Dec 2026:** paint on her band only; her vehicle's figures kept until her
+  structure's second try as her plant room's. **By card on 20 Dec 2026:** one class name for both boats; her sister sailed by industrial factions with a coast, her figures following the faction that built her; paint on her band only; her vehicle's figures kept until her
   plant; her tree grown a node with each system.
 - **The agent's, for the owner to revise:** every figure (9 by 45, 10 by 46, 21 by 62, eight tubes, 8 and 5 wide, four cross passages);
   the measuring hull (its stretched borrowed picture until 19 Dec 2026); the plan as a Framework Def; the list of fixed pieces; her floor as structure;

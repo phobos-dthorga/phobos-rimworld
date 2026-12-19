@@ -665,6 +665,8 @@ public class VehicleSystemsMod : SettingsBookMod
     public static readonly Phobos.Logging.PhobosLog RepairsLog = Phobos.Framework.Logging.Logs.For("D'thorga Framework", "Vehicle repairs and fittings");
     public static readonly Phobos.Logging.PhobosLog HitchLog = Phobos.Framework.Logging.Logs.For("D'thorga Framework", "Hitch and trailers");
     public static readonly Phobos.Logging.PhobosLog SlingLog = Phobos.Framework.Logging.Logs.For("D'thorga Framework", "Sling loads");
+    /// <summary>Other factions' vessels (Framework 0.804.0): where each berths, and why one is out at sea.</summary>
+    public static readonly Phobos.Logging.PhobosLog VesselsLog = Phobos.Framework.Logging.Logs.For("D'thorga Framework", "Faction vessels");
     /// <summary>The drive model (Framework 0.114.2; owner, 16 Nov 2026: the first gap to fill): what holds a vehicle back, its cap, the clutch.</summary>
     public static readonly Phobos.Logging.PhobosLog DriveLog = Phobos.Framework.Logging.Logs.For("D'thorga Framework", "Vehicle drive");
     /// <summary>Spall inside vehicles (Framework 0.207.0): each spall's pool, what the liner stopped and how many fragments flew.</summary>

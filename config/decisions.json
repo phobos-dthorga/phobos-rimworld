@@ -2,91 +2,88 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "sh-sister-name",
-      "question": "What should the strategic submarine's sister boat be called in the game?",
-      "context": "Her sister boat (D'thorga Submarines 0.9.0) is another hull of her class, wearing the second try of her outside picture (card sh-hull-variant). She ships as \"strategic submarine (sister)\", and like her she can be given a name of her own once she is ours.",
+      "id": "sh-class-name",
+      "question": "What is the strategic submarine's class called?",
+      "context": "You chose a class name for both her and her sister (card sh-sister-name). Both now read \"strategic submarine\" from one line of her Def (D'thorga Submarines 0.11.0), so the name you give is written once and both take it, as \"<Name>-class submarine\". Each boat still takes a name of her own once she is the colony's. Real navies most often name a class after its first boat.",
       "options": [
         {
-          "id": "sister-label",
-          "label": "Strategic submarine (sister)",
-          "detail": "As shipped: the same class, told apart in every list by the word in brackets"
+          "id": "audeamus",
+          "label": "Audeamus class",
+          "detail": "Latin for \"let us dare\", as House D'thorga's motto"
         },
         {
-          "id": "same-label",
-          "label": "Strategic submarine",
-          "detail": "The same word as hers; the two are told apart only by their pictures and their own names"
+          "id": "ryuketsu",
+          "label": "Ryuketsu class",
+          "detail": "Japanese for \"dragon's lair\""
         },
         {
-          "id": "class-name",
-          "label": "A class name for both",
-          "detail": "The owner names her class (for example \"<Name>-class missile submarine\"), and both boats take it, hers and her sister's"
+          "id": "first-boat",
+          "label": "After the colony's first boat",
+          "detail": "The class takes the name the player gives the first one built, as a real class is named; costs a little code, since a Def's label is fixed when the game loads"
+        },
+        {
+          "id": "keep-plain",
+          "label": "Keep \"strategic submarine\"",
+          "detail": "No class name: the plain word stays for both"
         }
       ],
-      "lean": "sister-label",
-      "why": "A player who captures one must tell her from their own at a glance in the vehicle list, and a plain word does it without inventing lore",
+      "lean": "audeamus",
+      "why": "A class name is a fixed word in her Def, and the house's motto fits a class whose first boat is the colony's; naming it after the first boat is the real practice, but a label that changes in play is code for a small gain",
       "from": "docs/development/strategic-submarine-hull.md",
       "asked": "2026-12-20",
-      "slices": [
-        "sub-s10"
-      ]
+      "slices": []
     },
     {
-      "id": "sh-sister-sails",
-      "question": "Who should sail the strategic submarine's sister boat?",
-      "context": "Today no faction sails her: she is on no build menu, and comes to the player only by capture. Other factions' boats are Part J (slice sub-s11, SB58 to SB61, still a sketch): a boat kept as a ledger on the world map, which becomes her sister's Def when it comes onto a map. Vehicle Framework can also give a faction a vehicle through a pawn kind whose race is the vehicle, or a blueprint placed on a base map.",
+      "id": "ob-pirates",
+      "question": "Should pirate factions keep a strategic submarine too?",
+      "context": "Every industrial faction with a coast town now keeps one of her sisters at its largest coast town (your answer to sh-sister-sails; Framework 0.804.0). Pirates are industrial, so as built they keep one too, moored at a coast town of theirs, where the player can take her when they take the town. Nobody's boat fires on anyone yet.",
       "options": [
         {
-          "id": "industrial-coast",
-          "label": "Industrial factions with a coast",
-          "detail": "Through Part J, any outlander-tech faction whose land touches the sea may keep one, as the colony may; never tribes"
+          "id": "as-built",
+          "label": "Pirates keep one too",
+          "detail": "As built: any industrial faction with a coast, by the rule you chose"
         },
         {
-          "id": "hostile-only",
-          "label": "Hostile factions only",
-          "detail": "Only a faction at war with the colony keeps one, so she is always a threat, never a neighbour's deterrent"
-        },
-        {
-          "id": "player-too",
-          "label": "The player too",
-          "detail": "Her frame offers both looks at stage 4, so the colony may build a sister of its own as well as capture one"
+          "id": "not-pirates",
+          "label": "Only factions that are not pirates",
+          "detail": "A faction that is always hostile keeps none: a missile boat needs a state behind her"
         }
       ],
-      "lean": "industrial-coast",
-      "why": "The hub's rule is that her mechanics work for any faction's boat, and deterrence (WM7) only means something when a neighbour can hold one too; tribes have no yard to build her",
-      "from": "docs/development/strategic-submarine-hull.md",
+      "lean": "as-built",
+      "why": "Your answer named industrial factions with a coast, and today she only lies at her berth as a prize; it matters more once boats sail and SB61 is decided",
+      "from": "docs/development/strategic-submarine-other-boats.md",
       "asked": "2026-12-20",
       "slices": [
-        "sub-s10",
         "sub-s11"
       ]
     },
     {
-      "id": "sh-sister-differs",
-      "question": "How should the strategic submarine's sister boat differ from her, beyond her look?",
-      "context": "The sister inherits every figure of hers (speed, fuel, lift, cooling, air, quiet, armour, eight tubes, her rooms), so the two cannot drift apart by accident. Only her picture, her parts' places (ducted propellers closer in, a broader stern cross) and her own upgrade tree are her own. Her tree starts with the same larger ballast tanks.",
+      "id": "ob-patrols",
+      "question": "When should other factions' strategic submarines leave their berths?",
+      "context": "Each faction's boat lies at her town's berth (slice sub-s11, OB7). A boat at sea is a ledger on the world map, found by the same sums as ours (SB40, SB58), and how she decides (when to sail, dive, trail and come up) is a design of its own, OB10. Her finding by sums is slice sub-s7, not built yet.",
       "options": [
         {
-          "id": "look-only",
-          "label": "Her look only",
-          "detail": "The same boat in every figure; her tree grows with hers"
+          "id": "after-finding",
+          "label": "At her berth until finding is built",
+          "detail": "Then a record designs OB10 on the finding's sums, with cards"
         },
         {
-          "id": "own-figures",
-          "label": "A few figures of her own",
-          "detail": "Her ducts make her a little quieter and slower, for example 3 dB quieter and a tenth slower, authored and labelled as such"
+          "id": "ledger-now",
+          "label": "A ledger patrol now",
+          "detail": "She sails between her town and the sea on the world map now, found by nobody until finding is built"
         },
         {
-          "id": "by-faction",
-          "label": "By the faction that sails her",
-          "detail": "Her figures follow who built her once Part J brings other factions' boats: a richer faction's quieter, a poorer one's louder"
+          "id": "never",
+          "label": "Never at sea",
+          "detail": "Other factions' boats stay prizes at their berths"
         }
       ],
-      "lean": "look-only",
-      "why": "Her figures are the measuring hull's until her plant (card sh-her-figures), so a difference now would be a difference between two guesses; it is better decided when her plant gives real ones",
-      "from": "docs/development/strategic-submarine-hull.md",
+      "lean": "after-finding",
+      "why": "A patrol nobody can find changes nothing a player sees, and it would be designed again once finding exists",
+      "from": "docs/development/strategic-submarine-other-boats.md",
       "asked": "2026-12-20",
       "slices": [
-        "sub-s10"
+        "sub-s11"
       ]
     },
     {

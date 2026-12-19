@@ -7,13 +7,14 @@
     colours with no paint mask, so she draws with plain Cutout. Her graphicData is her own (Inherit="False"): her sister's band colours,
     which plain Cutout would multiply her by, and its pattern shader do not reach her.
 
-    She inherits every figure, role, stat and room of hers (Her.xml, Name PhobosSubmarines_StrategicSubmarineBase), so the two cannot drift
-    apart until the owner says how she differs (card sh-sister-differs); only her picture, her name, her blueprint, her parts' places and her
-    upgrade tree are her own. Her components and comps are her own lists (Inherit="False"), since a list would otherwise add to hers. Her
-    rooms, eight tubes, depth ladder and five budgets repeat hers here; change both together, or move them into a shared parent.
+    She inherits every figure, role, stat, room and her label from hers (Her.xml, Name PhobosSubmarines_StrategicSubmarineBase); only her
+    picture, her blueprint, her parts' places and her upgrade tree are her own. Her components and comps are her own lists (Inherit="False"),
+    since a list would otherwise add to hers. Her rooms, eight tubes, depth ladder and five budgets repeat hers here; change both together, or
+    move them into a shared parent. How she differs beyond her look follows the faction that built her (card sh-sister-differs, 20 Dec 2026):
+    her maker's yard grades her quiet when she is made (SisterFleet.xml).
 
-    No faction sails her yet (card sh-sister-sails): Part J (slice sub-s11, SB58 to SB61) brings other factions' boats, as ledgers on the world
-    map that become this Def on a map. Her blueprint is on no build menu, as hers is, and she is the player's only by capture.
+    Industrial factions with a coast sail her (card sh-sister-sails, 20 Dec 2026; SisterFleet.xml, slice sub-s11): each keeps one at its
+    largest coast town, set at her berth when that town's map is made. Her blueprint is on no build menu, and she is the player's only by capture.
 
     9 wide, x -4 to 4; 45 long, z -22 (stern) to 22 (bow). Her parts sit where her picture draws them: the tube hatches at z 7 to 18, the sail
     on her centre line at z -10 to 3, the stern planes' bar across her whole beam at z -19 to -18 with its fin down her centre line, and her
@@ -22,7 +23,8 @@
   -->
   <Vehicles.VehicleDef ParentName="PhobosSubmarines_StrategicSubmarineBase">
     <defName>PhobosSubmarines_SisterBoat</defName>
-    <label>strategic submarine (sister)</label>
+    <!-- No label of her own: she takes her class's from Her.xml (card sh-sister-name, 20 Dec 2026: "A class name for both"), so the class's
+         name, once the owner gives it (card sh-class-name), is written once. In a list the two are told apart by their own names. -->
     <description>A great missile submarine of her class, another hull of the same design: two pressure hulls side by side under one broad casing, eight missile tubes ahead of a long, low sail, her propellers in ducts behind a broad cross of stern planes. Inside is one long deck to walk and fit out, with a plant room below. What is built aboard counts against her weight and balance, power, cooling, air and quiet.</description>
     <graphicData Inherit="False">
       <texPath>Phobos/Submarines/Sister/Sister</texPath>
@@ -244,8 +246,9 @@
 
   <Vehicles.VehicleBuildDef ParentName="VehicleBaseBuildable">
     <defName>PhobosSubmarines_SisterBoat_Blueprint</defName>
-    <label>strategic submarine (sister)</label>
-    <description>A great missile submarine of her class. Her sisters are built in other yards, never from a blueprint of ours.</description>
+    <!-- Her class's label, as the vehicle's (card sh-sister-name). -->
+    <label>strategic submarine</label>
+    <description>A great missile submarine of her class. Her sisters are built in other factions' yards, never from a blueprint of ours.</description>
     <graphicData>
       <texPath>Phobos/Submarines/Sister/Sister</texPath>
       <graphicClass>Graphic_Multi</graphicClass>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Who sails her sister (D'thorga Submarines 0.11.0; docs/development/strategic-submarine-other-boats.md, slice sub-s11). The owner's answer to
+    card sh-sister-sails, 20 Dec 2026: industrial factions with a coast, never tribes. Each such faction keeps one, a ledger on the world map
+    (D'thorga Framework's WorldComponent_PhobosFactionVessels), berthed at its largest coast town and set in that town's water when its map is made.
+    One lost or taken is replaced after the build's days.
+
+    The owner's answer to card sh-sister-differs the same day: her figures follow the faction that built her, a richer faction's quieter, a
+    poorer one's louder. Her maker's yard grades her quiet once, when she is built: quietPerTechStep for each tech step above industrial (two at
+    most), and quietForFortune times the share of its towns in a boom less the share in hard times. Every figure here is authored [A]: her own
+    quiet is the measuring hull's until her plant gives real figures (card sh-her-figures).
+  -->
+  <Phobos.VehicleSystems.PhobosFactionVesselDef>
+    <defName>PhobosSubmarines_SisterFleet</defName>
+    <label>strategic submarine sisters</label>
+    <vehicle>PhobosSubmarines_SisterBoat</vehicle>
+    <leastTechLevel>Industrial</leastTechLevel>
+    <!-- Two years of the game's: her own build is about two quadrums for ten people (card yd-build-scale), and a faction's yard builds slower. -->
+    <buildDays>120</buildDays>
+    <quietPerTechStep>2</quietPerTechStep>
+    <mostTechSteps>2</mostTechSteps>
+    <quietForFortune>3</quietForFortune>
+    <berthMargin>1</berthMargin>
+  </Phobos.VehicleSystems.PhobosFactionVesselDef>
+</Defs>

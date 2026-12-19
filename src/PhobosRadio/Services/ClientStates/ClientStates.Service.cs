@@ -37,6 +37,8 @@ public static class ClientStates
     static ClientStates()
     {
         TownKinds.PeopleCounted = static town => Store?.PeopleOf(town);
+        // Radio 0.526.0: how a town is doing, for the Framework's parts without the living economy (the yards that build factions' vessels).
+        TownFortunes.VerdictFrom = static town => Verdict(town);
         // Radio 0.487.0: a client state keeps the colony's flights on its lists, so its air defences never take the colony's aircraft for strangers.
         Phobos.Framework.Skies.FlightLists.Register(static faction => Of(faction) != null);
     }

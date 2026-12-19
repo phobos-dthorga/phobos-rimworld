@@ -2,7 +2,9 @@
 
 **Status (16 Dec 2026):** **the owner opened her for building, toward feature-complete** (16 Dec 2026: "I really wish to get my
 Typhoon-like submarine mod as feature-complete as soon as possible"): later slices no longer wait for a separate go, and each part's
-open questions still become cards in `config/decisions.json`. **SB2 to SB4 are built as one game-free service** (Framework 0.728.0,
+open questions still become cards in `config/decisions.json`. **Her window (SB8) and her sister sailed by other factions are built** (20 Dec
+2026, Framework 0.804.0, D'thorga Submarines 0.11.0; [Part B](strategic-submarine-hull.md#as-built-her-window-20-dec-2026),
+[Part J](strategic-submarine-other-boats.md)). **SB2 to SB4 are built as one game-free service** (Framework 0.728.0,
 `src/PhobosFramework/Settling/` and `Rules/SettleUpRule.cs`, shared with [places that sleep](places-that-sleep.md#what-slice-2-built)): the
 census by effect (food, feed and animals added to RL4's), the hourly sums' frame, and settling up with its settled and waiting list.
 **Parts C and D are built** (Framework 0.734.0, D'thorga Submarines 0.2.0; [her plant, air, water and food](strategic-submarine-plant.md),
@@ -325,6 +327,9 @@ years outside missile boat bases (a camp of visitors at the colony's gate, from 
 rival's first such boat "a matter of concern" (tension rises with those who learn of her and are not friends).
 
 ## Part J: other factions' boats (SB58 to SB62)
+
+**Its first slice has a record of its own**: [other factions' boats](strategic-submarine-other-boats.md) (20 Dec 2026, OB1 to OB14): who keeps
+one, her berth at their town, taken or lost, and her maker's grade. SB58's boats at sea and hunters, SB59's boarding at sea and SB60 wait there.
 
 Under the rule that every submarine mechanic is designed for other factions' boats, and the storyteller rule: **no boat exists to
 balance the game**. A faction has one because it has a coast, the research and the means, by the living region's own figures [A].
