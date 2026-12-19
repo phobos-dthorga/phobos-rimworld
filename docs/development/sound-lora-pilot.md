@@ -1,7 +1,8 @@
 # Sound LoRA pilot: teaching Stable Audio 3 Small SFX one family (20 Dec 2026)
 
-**Status (20 Dec 2026):** design only. Nothing is installed, trained or generated. Five cards (`sl-` ids) wait in
-`config/decisions.json`. The GPU runs only overnight, on the owner's go, with RimWorld closed.
+**Status (20 Dec 2026):** design only, its five cards answered by the owner (all as the agent leaned; [the owner's answers](#the-owners-answers-20-dec-2026)).
+Nothing is installed, trained or generated. Next: the owner clones Stability's repository and runs `uv sync --extra lora` (uv is
+already installed). The GPU runs only overnight, on the owner's go, with RimWorld closed.
 
 ## Read this first (gotchas)
 
@@ -93,7 +94,7 @@ again on 20 Dec 2026. This is our reading, not legal advice.
 - **Outputs stay ours**, and outputs are not Derivative Works, so sounds made with the LoRA ship like any others.
 - **Section IV(b):** no output may "create or improve any foundational generative AI model". A small private LoRA for game sounds
   isn't a foundational model, and the clause excepts the Models and Derivative Works themselves. So training it on our own picked
-  outputs is allowed. Whether that is *worth* doing is card `sl-own-picks`.
+  outputs is allowed. The owner chose real recordings only (card `sl-own-picks`): our picks mostly teach the model what it already makes.
 - **Gemma:** the model card says it contains components under the Gemma Terms of Use (the T5Gemma text encoder), with use
   restrictions in their Section 3.2. These cover harmful uses. A game-sound LoRA trained without touching the encoder raises
   nothing there.
@@ -128,7 +129,7 @@ which is more than the licence asks: an agent default, for honesty.
 
 ## The pilot family
 
-**Agent's lean: two-engine military aircraft with a measured blade-pass rate, the C-27J and the Osprey** (card `sl-family`):
+**The owner's choice (card `sl-family`): two-engine military aircraft with a measured blade-pass rate, the C-27J and the Osprey**:
 
 - **The model does them badly, and we can measure how badly.** The C-27J's generated flyovers turned at 77 to 80 Hz against the
   real 102 Hz. A generic helicopter has no 20.55 Hz Osprey comb. `sound_review.py`'s comb check already flags "no comb" and "the
@@ -137,7 +138,7 @@ which is more than the licence asks: an agent default, for honesty.
 - **The gain is real:** both aircraft have moments with no recording (the Osprey's start, ramp and door; the C-27J's in-flight
   angles), which today are generated.
 
-Other candidates for the card: a particular engine (the Thane tractors, whose T400 had no open recording and was built from mixed
+Other candidates the card offered: a particular engine (the Thane tractors, whose T400 had no open recording and was built from mixed
 stretches), or one of our own house designs, which must stay generated (the sources rule). The house designs have no real sound to
 match, so success there is judged by ear alone.
 
@@ -166,7 +167,7 @@ flowchart LR
 5. **The owner listens** to the best of each arm, blind, on the listening page.
 
 **The pilot works** (agent's bar, for the owner to revise) if the LoRA arms pass the comb check at least twice as often as arm A
-and stay within the same flag rate, and the owner prefers them by ear. If only arm C works, card `sl-model` asks whether this family
+and stay within the same flag rate, and the owner prefers them by ear. If only arm C works, a new card asks whether this family
 moves to the base model.
 
 **What the tools need:** `generate-art.py` refuses a LoRA on a sound engine today (it says the sound engines take no LoRA). The
@@ -175,16 +176,26 @@ pilot adds a `stable-audio-lora` engine that drives Stability's `stable-audio` c
 is game-free and belongs in the kit's art tooling. If ComfyUI later loads these LoRAs, the engine switches to it and the card's
 answer stays.
 
+## The owner's answers (20 Dec 2026)
+
+| Card | Answer |
+| --- | --- |
+| `sl-model` | Train on base, test on both: the four arms |
+| `sl-family` | The C-27J and the Osprey |
+| `sl-install` | Clone to `C:\AI\stable-audio-3`, then `uv sync --extra lora`; WSL only if native training fails |
+| `sl-own-picks` | Real recordings only (DVIDS public domain and CC0; CC BY stays out of training) |
+| `sl-runner` | Stability's `stable-audio` command now, with ComfyUI's LoRA loader tried alongside |
+
 ## Who chose what
 
 | Choice | By |
 | --- | --- |
 | Try a LoRA for the sound model; keep it private like house-v2; GPU only overnight on the owner's go with the game closed | Owner, 20 Dec 2026 |
-| Train on the base model and test on both; the four arms; the comb check as the judge | Agent choice, card `sl-model` |
-| The aircraft family | Agent's lean, card `sl-family` |
-| The install place and route | Agent's lean, card `sl-install` |
-| Real recordings only, or our picks too | Agent's lean, card `sl-own-picks` |
-| How a LoRA sound is generated (Stability's tool, not ComfyUI) | Agent's lean, card `sl-runner` |
+| Train on the base model and test on both; the four arms | Owner, 20 Dec 2026 (card `sl-model`); the comb check as the judge is an agent choice |
+| The aircraft family | Owner, 20 Dec 2026 (card `sl-family`) |
+| The install place and route | Owner, 20 Dec 2026 (card `sl-install`) |
+| Real recordings only | Owner, 20 Dec 2026 (card `sl-own-picks`) |
+| Stability's tool now, ComfyUI tried alongside | Owner, 20 Dec 2026 (card `sl-runner`) |
 | CC BY kept out of training; the trigger word; 3,000 steps; strengths 0.8 and 1.0; the success bar; credits on LoRA-made sounds | Agent defaults |
 
 ## Open questions (answered from the clone, with no GPU)
