@@ -2,36 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "ll-brand",
-      "question": "Which maker's name should the low loader (and later the gooseneck) carry?",
-      "context": "You asked for a more commercial-like brand name (card ll-name). None of these is used by the owner's active mods or, as far as a web search shows, by any trailer maker. The number is the tonnes it carries, rounded.",
-      "options": [
-        {
-          "id": "haulwright",
-          "label": "Haulwright",
-          "detail": "Haulwright HW30 tag low loader; HW50 gooseneck low loader"
-        },
-        {
-          "id": "corbel",
-          "label": "Corbel",
-          "detail": "Corbel C30 and C50: a corbel is a stone bracket that carries a load"
-        },
-        {
-          "id": "tarsus",
-          "label": "Tarsus",
-          "detail": "Tarsus T30 and T50: an ankle, as the Talus tipper is an ankle bone"
-        }
-      ],
-      "lean": "haulwright",
-      "why": "It reads most like a company ('wright', as in wainwright and shipwright), says it hauls, and leaves the plain words 'low loader' after it",
-      "from": "docs/development/vehicle-low-loader.md",
-      "asked": "2026-12-19",
-      "slices": [
-        "ll-s1",
-        "ll-s3"
-      ]
-    },
-    {
       "id": "fa-later-slices-go",
       "question": "Have faction attacks' slices 4 to 6 (motor pool, move is the hold, the tools) had your go?",
       "context": "The record's \"Who chose what\" table says you allowed \"Slices 2b to 6 built overnight\" (15 Dec 2026), but its status line and the slice 2 hand-off say slices 3 to 6 wait for your word. Slice 3 has been built since; the list now shows 4 to 6 waiting for a go.",

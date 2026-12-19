@@ -1,7 +1,7 @@
 # The low loader trailer (19 Dec 2026)
 
 **Status (19 Dec 2026):** design only; nothing is built. Three slices (`ll-s1`, `ll-s2`, `ll-s3`) in `config/designs/ll.json`.
-The owner answered all nine first cards the same day ([their choices](#the-owners-choices)); one new card, `ll-brand`, asks the name.
+The owner answered all nine first cards the same day ([their choices](#the-owners-choices)), and the name card `ll-brand` after them: **Haulwright**.
 Every slice waits on a go.
 
 **Where it came from:** the owner chose "All four" sketches beside the Fossor, the low loader among them, by card on 18 Dec 2026
@@ -14,7 +14,7 @@ general knowledge, unsourced; **[S]** a named source, linked; **[code]** read in
 
 ## The owner's choices
 
-By card, 19 Dec 2026. Every option offered is listed; where the owner picked two, both are shown.
+By card, 19 Dec 2026 (`ll-brand` the same day, after the first nine). Every option offered is listed; where the owner picked two, both are shown.
 
 | Card | Options | Answer [O] | What it changes |
 | --- | --- | --- | --- |
@@ -27,6 +27,7 @@ By card, 19 Dec 2026. Every option offered is listed; where the owner picked two
 | `ll-crew` | The truck's cab if a seat is free, else on foot · Always on foot · Stays in the machine | **Both: the cab if a seat is free, else on foot; and stays in the machine** | LL9 rewritten: the player chooses at loading |
 | `ll-name` | Pintle low loader · Float low loader · Tag low loader · Low loader trailer | **Other: "I would prefer a more, commercial-like brand name."** | A new card, `ll-brand`, offers three brand names |
 | `ll-risk` | Low, no setting · Moderate, a setting on by default | **Low, no setting** | No setting of its own |
+| `ll-brand` | Haulwright (HW30 tag trailer, HW50 gooseneck) · Corbel (C30, C50) · Tarsus (T30, T50) | **Haulwright** | The maker's name: the **Haulwright HW30 tag low loader** (`ll-s1`) and, later, the **Haulwright HW50 gooseneck low loader** (`ll-s3`). The number is the tonnes it carries, rounded [A] |
 
 ## Read this first
 
@@ -148,7 +149,7 @@ sees it coming, and it is a loss of time, not of the machine.
 
 | Slice | What | Rows | Waits on | Done when |
 | --- | --- | --- | --- | --- |
-| **ll-s1** | The trailer: a held machine on a tri-axle tag trailer, driven on and off, chained, drawn on its deck, weighed as the hitch weighs; towed vehicles tell other mods they moved | LL1-LL12 | A go; card `ll-brand`; the trailer's picture (a paid pick); the aircraft holds' weighing fix (LL16), which it reuses | A Fossor rides to another tile with its tracks' wear unchanged |
+| **ll-s1** | The trailer: a held machine on a tri-axle tag trailer, driven on and off, chained, drawn on its deck, weighed as the hitch weighs; towed vehicles tell other mods they moved | LL1-LL12 | A go; the trailer's picture (a paid pick); the aircraft holds' weighing fix (LL16), which it reuses | A Fossor rides to another tile with its tracks' wear unchanged |
 | **ll-s2** | A machine that cannot move, winched aboard; the logbook's carried distance; contracts and mines that reckon the trailer's speed | LL7, LL13, LL14 | `ll-s1`; a go; Fossor slice F5 for the contracts | A Fossor with a thrown track is brought home |
 | **ll-s3** | A prime mover and a gooseneck low loader on its fifth wheel, the load's weight on its driven axles | LL15 | `ll-s1`; a go; its own plan and cards when opened; two pictures (the prime mover, the low loader) | A Fossor crosses the world behind our own prime mover, faster up hills than behind a Talus |
 
@@ -157,12 +158,10 @@ Each new item gets a row in `config/trade-stock.json` when it is built.
 
 ## Questions for the owner
 
-The first nine cards are answered ([the owner's choices](#the-owners-choices)). One card is open, on D'thorga Companion's Decisions page,
-with the agent's lean [A]:
-
-| Card | Question | Options | Lean |
-| --- | --- | --- | --- |
-| `ll-brand` | Which maker's name for the low loader and, later, the gooseneck? | **Haulwright** HW30 tag trailer, HW50 gooseneck · **Corbel** C30, C50 · **Tarsus** T30, T50 | **Haulwright**: it reads as a maker ("wright", as in wainwright and shipwright), says it hauls, and leaves the plain words "low loader" after it. The number is the tonnes it carries, rounded [A] |
+Every card is answered ([the owner's choices](#the-owners-choices)); none is open. The last, `ll-brand`, asked which maker's name the
+low loader and, later, the gooseneck carry, and the owner chose **Haulwright** (19 Dec 2026) [O]: the **Haulwright HW30 tag low loader** and the
+**Haulwright HW50 gooseneck low loader**. Corbel and Tarsus were the other two offered. The agent's lean was Haulwright: it reads as a maker
+("wright", as in wainwright and shipwright), says it hauls, and leaves the plain words "low loader" after it [A].
 
 **The names were checked on 19 Dec 2026** [A]: none is a Def name, a label or a mod name among the owner's active mods (`scripts/query-defs.py`),
 and a web search found no trailer maker using any of them. Corbel (a stone bracket that carries a load) and Tarsus (an ankle, as the Talus is an
@@ -172,7 +171,7 @@ ankle bone) keep the family of our other names; Haulwright sounds the most like 
 
 - **Owner**: the low loader among the Fossor's sketches; the held-machine requirement; other mods told of towed moves the next time towing is
   worked on; the nine answers above (19 Dec 2026), among them the tag trailer and the gooseneck both, the crew's choice at loading, and a
-  commercial-like brand name.
+  commercial-like brand name, then **Haulwright** of the three offered (`ll-brand`).
 - **Agent**: the tri-axle tag trailer as the first of the two, every figure in the rows, the slices and their order, the loading order, the
   reading of the two crew answers as a choice at loading, and the three brand names offered.
 
