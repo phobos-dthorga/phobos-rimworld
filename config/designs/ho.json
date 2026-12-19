@@ -18,7 +18,7 @@
       "id": "ho-s2",
       "name": "What a slice touches, and design-progress plan: ready slices, waves that can run together, and their clashes",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-19", "words": "Go ahead with ho-s2 as a new session"},
       "after": ["ho-s1"],
       "rows": ["HO3", "HO4"]
     },
