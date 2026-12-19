@@ -31,6 +31,7 @@
     {
       "id": "sub-s1",
       "name": "Rooms that close: the ledger, census and round trip, first on the Osprey's cabin",
+      "touches": ["record: docs/development/rooms-that-close.md"],
       "state": "firm",
       "go": {
         "date": "2026-12-15",
@@ -103,6 +104,7 @@
         {
           "id": "sub-s1.5",
           "name": "The round trip, a full room closed and opened a hundred times and compared (step 5)",
+          "touches": ["src/PhobosFramework/Rooms/", "src/PhobosFramework.Vehicles/Cabins/", "scripts/query-save.py", "config/place-trips.json"],
           "rows": [
             "SB6",
             "RL8"
@@ -604,6 +606,7 @@
         {
           "id": "sub-s8.4",
           "name": "Her berth and anchoring",
+          "touches": ["src/PhobosFramework.Vehicles/Harbour/", "mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/Her.xml"],
           "rows": [
             "SB10",
             "SB11"
@@ -698,6 +701,7 @@
         {
           "id": "sub-s10.2",
           "name": "Her things and her own window (SB8)",
+          "touches": ["src/PhobosSubmarines/", "mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/Her.xml", "mods/PhobosSubmarines/Common/Languages/"],
           "rows": [
             "SB8"
           ]
@@ -780,6 +784,7 @@
         {
           "id": "sub-s12.3",
           "name": "What a plant can do to her: hydrogen, chlorine, a fire in a sealed hull",
+          "touches": ["src/PhobosFramework/Plants/", "src/PhobosFramework/Gases/", "mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/AirPlant.xml"],
           "rows": [
             "SB27"
           ]
@@ -796,6 +801,7 @@
     {
       "id": "sub-s13",
       "name": "Being hit, and its settings (Part F)",
+      "touches": ["src/PhobosSubmarines/Damage/", "src/PhobosFramework.Vehicles/Hulls/HullRooms.cs", "mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/BeingHit.xml"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -812,6 +818,7 @@
     {
       "id": "sub-pe-s1",
       "name": "Her people: the game-free rules, with tests (posts by rung, the watch bill's sums, the short watch, exposure, the settling lines)",
+      "touches": ["src/PhobosFramework/Rules/WatchRule.cs", "src/PhobosFramework/Rules/CrewPostRule.cs", "src/PhobosFramework/Rules/ExposureRule.cs", "src/PhobosFramework/Rules/SettlingLineRule.cs"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -825,6 +832,7 @@
     {
       "id": "sub-pe-s2",
       "name": "The Watch hour and posts, first on her measuring hull's helm",
+      "touches": ["src/PhobosFramework/Work/", "src/PhobosFramework.Vehicles/LifeAboard/", "mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/MeasuringHull.xml"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -842,6 +850,7 @@
     {
       "id": "sub-pe-s3",
       "name": "The settling lines, for her rooms and for places that sleep",
+      "touches": ["src/PhobosFramework/Settling/", "src/PhobosFramework/Rooms/", "record: docs/development/places-that-sleep.md"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -857,6 +866,7 @@
     {
       "id": "sub-pe-s4",
       "name": "Daylight and comforts, on land too",
+      "touches": ["src/PhobosFramework/Mood/", "src/PhobosFramework.Vehicles/LifeAboard/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -874,6 +884,7 @@
     {
       "id": "sub-pe-s5",
       "name": "Letters: home's letters through the VLF timetable, answers from periscope depth",
+      "touches": ["src/PhobosFramework/Mail/", "src/PhobosRadio/Services/SubmarineLetters.cs"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -891,6 +902,7 @@
     {
       "id": "sub-pe-s6",
       "name": "Sickness in shared air, for her deck first",
+      "touches": ["src/PhobosFramework/Health/", "src/PhobosFramework/Breathing/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -907,6 +919,7 @@
     {
       "id": "sub-pe-s7",
       "name": "Vitamin D, in D'thorga Medical behind its setting, off unless chosen",
+      "touches": ["src/PhobosMedical/", "mods/PhobosMedical/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -922,6 +935,7 @@
     {
       "id": "sub-wm-s1",
       "name": "What each faction knows of her, and her window's list",
+      "touches": ["src/PhobosFramework/Knowledge/", "src/PhobosSubmarines/World/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -939,6 +953,7 @@
     {
       "id": "sub-wm-s2",
       "name": "Deterrence, only at sea and unfound, shown live",
+      "touches": ["src/PhobosSubmarines/World/", "src/PhobosRadio/Services/Diplomacy/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -955,6 +970,7 @@
     {
       "id": "sub-wm-s3",
       "name": "After a strike",
+      "touches": ["src/PhobosFramework/Strikes/", "src/PhobosSubmarines/World/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -971,6 +987,7 @@
     {
       "id": "sub-wm-s4",
       "name": "Their water: caught in someone's water, with its one setting",
+      "touches": ["src/PhobosFramework/WorldMap/Territory.cs", "src/PhobosSubmarines/World/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -987,6 +1004,7 @@
     {
       "id": "sub-wm-s5",
       "name": "Port calls, and ports that refuse",
+      "touches": ["src/PhobosFramework/WorldMap/Ports.cs", "src/PhobosSubmarines/World/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1003,6 +1021,7 @@
     {
       "id": "sub-wm-s6",
       "name": "Treaties that count tubes",
+      "touches": ["src/PhobosFramework/WorldMap/Treaties.cs", "src/PhobosFramework/Rules/TreatyRule.cs", "src/PhobosRadio/Services/Diplomacy/Treaties.cs"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1019,6 +1038,7 @@
     {
       "id": "sub-ls-s1",
       "name": "Her loss, the forced close and the muster",
+      "touches": ["src/PhobosSubmarines/Loss/", "src/PhobosFramework/Rooms/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1035,6 +1055,7 @@
     {
       "id": "sub-ls-s2",
       "name": "Air, cold and escape, with the chambers and the suit",
+      "touches": ["src/PhobosSubmarines/Loss/", "mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/Escape.xml"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1054,6 +1075,7 @@
     {
       "id": "sub-ls-s3",
       "name": "Rescue: the buoy, the bell on the workboat, the rescue clock",
+      "touches": ["src/PhobosSubmarines/Loss/", "src/PhobosFramework.Vehicles/Harbour/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1070,6 +1092,7 @@
     {
       "id": "sub-ls-s4",
       "name": "The wreck and raising her, with the heavy lift and the dry dock",
+      "touches": ["src/PhobosSubmarines/Loss/", "src/PhobosFramework.Vehicles/Harbour/DryDock.cs", "src/PhobosFramework.Vehicles/Sling/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1087,6 +1110,7 @@
     {
       "id": "sub-ls-s5",
       "name": "Rivals, and other factions' boats lost",
+      "touches": ["src/PhobosSubmarines/Loss/", "src/PhobosSubmarines/World/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1189,6 +1213,7 @@
         {
           "id": "sub-yd-s3.2",
           "name": "Stage 5, her machinery, worked round her vehicle, with the dock holding its flooding until it stands (card yd-flood-before-machinery)",
+          "touches": ["src/PhobosFramework.Vehicles/Harbour/", "src/PhobosFramework.Vehicles/Hulls/StagedVehicles.cs", "mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/HerStages.xml"],
           "rows": [
             "YD5"
           ]
@@ -1196,6 +1221,7 @@
         {
           "id": "sub-yd-s3.3",
           "name": "Trials before she counts as commissioned",
+          "touches": ["src/PhobosSubmarines/Yard/", "src/PhobosFramework.Vehicles/Hulls/StagedVehicles.cs"],
           "rows": [
             "YD9"
           ]
@@ -1205,6 +1231,7 @@
     {
       "id": "sub-yd-s4",
       "name": "Parts and research: her bill by role, the hull shop, her own parts, her research and its field (Part two)",
+      "touches": ["mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/HerParts.xml", "mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/Research.xml", "src/PhobosFramework/Bills/", "src/PhobosFramework/Research/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1221,6 +1248,7 @@
     {
       "id": "sub-yd-s5",
       "name": "Keeping her: refits, wear and upkeep (Part three)",
+      "touches": ["src/PhobosSubmarines/Yard/", "src/PhobosFramework/Machines/MachineWear.cs"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1237,6 +1265,7 @@
     {
       "id": "sub-yd-s6",
       "name": "Who sells what, hull sections from towns with a shipyard hall too (Part four)",
+      "touches": ["config/trade-stock.json", "src/PhobosFramework/Trade/", "src/PhobosIndustry/Halls/"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1253,6 +1282,7 @@
     {
       "id": "sub-yd-s7",
       "name": "What building her does to a region (Part five)",
+      "touches": ["src/PhobosSubmarines/Yard/", "src/PhobosRadio/Services/LivingEconomy/LivingEconomy.cs"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1269,6 +1299,7 @@
     {
       "id": "sub-yd-s8",
       "name": "Tools: save reading and checks, a bill tree, stage pictures, a Companion page (Part six)",
+      "touches": ["scripts/query-save.py", "config/checks.json", "scripts/art/", {"repository": "phobos-companion", "path": "src/"}],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -1283,6 +1314,7 @@
     {
       "id": "sub-yd-s9",
       "name": "A contract for other authors: a staged build Def, a dock extension, a vehicle naming its build (Part seven)",
+      "touches": ["src/PhobosFramework/Buildings/StagedBuild.cs", "src/PhobosFramework.Vehicles/Harbour/DryDock.cs", "src/PhobosFramework.Vehicles/Hulls/StagedVehicles.cs"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",

@@ -48,6 +48,7 @@
     {
       "id": "ms-s4",
       "name": "Reactions inside: plants as one kind of system, with one log, alert and mending rule",
+      "touches": ["src/PhobosFramework/Machines/", "src/PhobosFramework/Plants/", "record: docs/development/machine-systems.md"],
       "state": "firm",
       "go": {"date": "2026-12-18", "words": "You know me, I always go all-in where it's reasonable"},
       "after": ["ms-s3"],
@@ -57,6 +58,7 @@
     {
       "id": "ms-s5",
       "name": "Then decide whether other mods' and the game's buildings follow",
+      "touches": ["record: docs/development/machine-systems.md"],
       "state": "firm",
       "after": ["ms-s6"],
       "waits": ["the owner's word, with the figures"]
@@ -64,6 +66,7 @@
     {
       "id": "ms-s6",
       "name": "Measure: a cost line for each kind of machine",
+      "touches": ["src/PhobosFramework/Machines/", "record: docs/development/machine-systems.md"],
       "state": "firm",
       "waits": ["the owner's go for each new recording: a chipper at work, a running computer, a generator hall and a Chemistry works"],
       "rows": ["MS15"]
@@ -78,6 +81,7 @@
     {
       "id": "ms-s8",
       "name": "The candidates measured after step 4, in their order, radio last",
+      "touches": ["src/PhobosFramework/Machines/", "record: docs/development/machine-systems.md"],
       "state": "firm",
       "after": ["ms-s6"]
     }

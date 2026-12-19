@@ -9,6 +9,7 @@
     {
       "id": "ll-s1",
       "name": "The trailer: a held machine on a tri-axle tag trailer, driven on and off, chained, drawn on its deck, weighed as the hitch weighs; towed vehicles tell other mods they moved",
+      "touches": ["src/PhobosFramework.Vehicles/Hitch/", "src/PhobosFramework.Vehicles/Hold/", "src/PhobosFramework.Vehicles/Sling/SlingDrawing.cs", "mods/PhobosVehicles/Defs/Phobos/Vehicles/LowLoader/", "mods/PhobosVehicles/Textures/"],
       "state": "firm",
       "go": "waits",
       "waits": ["the trailer's picture, a paid pick"],
@@ -17,6 +18,7 @@
     {
       "id": "ll-s2",
       "name": "A machine that cannot move, winched aboard; the logbook's carried distance; contracts and mines that reckon the trailer's speed",
+      "touches": ["src/PhobosFramework.Vehicles/Hold/", "src/PhobosFramework.Vehicles/Hitch/Recovery.cs", "src/PhobosFramework.Vehicles/Contracts/", "record: docs/development/vehicle-excavator.md"],
       "state": "firm",
       "go": "waits",
       "after": ["ll-s1"],
@@ -26,6 +28,7 @@
     {
       "id": "ll-s3",
       "name": "A prime mover and a gooseneck low loader on its fifth wheel, the load's weight on its driven axles",
+      "touches": ["src/PhobosFramework.Vehicles/Hitch/", "mods/PhobosVehicles/Defs/Phobos/Vehicles/LowLoader/", "mods/PhobosVehicles/Textures/"],
       "state": "firm",
       "go": "waits",
       "after": ["ll-s1"],

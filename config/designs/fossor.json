@@ -28,6 +28,7 @@
     {
       "id": "fossor-s3",
       "name": "F3: the quick coupler, the tool rack, the remaining tools and demolition (job 3), and a bucket gathering loose rock in reach (the owner's card fossor-loose-rock)",
+      "touches": ["src/PhobosFramework.Vehicles/Dig/", "mods/PhobosVehicles/Defs/Phobos/Vehicles/Fossor/", "src/PhobosFramework/Machines/Digging.cs", "src/PhobosFramework/Rules/DigRule.cs", "record: docs/development/vehicle-excavator.md"],
       "state": "firm",
       "go": "waits",
       "after": ["fossor-s2"]
@@ -35,6 +36,7 @@
     {
       "id": "fossor-s4",
       "name": "F4: ditches, banks, firing positions and bunds (job 4)",
+      "touches": ["src/PhobosFramework.Vehicles/Dig/", "src/PhobosFramework/Machines/Digging.cs", "src/PhobosFramework/Rules/DigRule.cs", "mods/PhobosFramework/Common/Defs/Phobos/Framework/Digging.xml", "record: docs/development/vehicle-excavator.md"],
       "state": "firm",
       "go": "waits",
       "after": ["fossor-s1"]

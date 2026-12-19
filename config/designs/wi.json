@@ -133,6 +133,12 @@
           "rows": [
             "IN23",
             "EC8"
+          ],
+          "touches": [
+            "src/PhobosRadio/Services/TraderCalls.cs",
+            "src/PhobosRadio/Services/LivingEconomy/GoodsPrices.cs",
+            "src/PhobosFramework/Rules/GoodsPriceRule.cs",
+            "tests/test_world_industry_watch_only.py"
           ]
         },
         {
@@ -140,6 +146,12 @@
           "name": "Traders' stock and silver",
           "rows": [
             "EC9"
+          ],
+          "touches": [
+            "src/PhobosFramework/Rules/GoodsStockRule.cs",
+            "src/PhobosRadio/Patches/Patch_TraderStock.cs",
+            "src/PhobosRadio/Services/LivingEconomy/GoodsPrices.cs",
+            "tests/test_world_industry_watch_only.py"
           ]
         },
         {
@@ -147,6 +159,13 @@
           "name": "Parties and ships carry real goods",
           "rows": [
             "IN19"
+          ],
+          "touches": [
+            "src/PhobosFramework/Rules/GoodsManifestRule.cs",
+            "src/PhobosFramework/WorldMap/RoadTravellers.cs",
+            "src/PhobosFramework/WorldMap/RoadParties.cs",
+            "src/PhobosRadio/Services/LivingEconomy/LivingEconomy.Cargo.cs",
+            "src/PhobosRadio/Services/LivingGround/GameComponent_PhobosSeaTraffic.cs"
           ]
         },
         {
@@ -155,6 +174,12 @@
           "rows": [
             "IN18",
             "EC12"
+          ],
+          "touches": [
+            "src/PhobosFramework/Rules/TripDemandRule.cs",
+            "src/PhobosRadio/Services/LivingGround/GameComponent_PhobosGroundTraffic.cs",
+            "src/PhobosRadio/Services/LivingGround/GroundHabits.cs",
+            "tests/test_world_industry_watch_only.py"
           ]
         },
         {
@@ -175,6 +200,9 @@
             }
           ]
         }
+      ],
+      "touches": [
+        "record: docs/development/world-industry-slice-2.md"
       ]
     },
     {
@@ -195,6 +223,10 @@
           "name": "One rule for a plan's life, the attack planner moved onto it",
           "rows": [
             "IN1"
+          ],
+          "touches": [
+            "src/PhobosFramework/Rules/PlanLifeRule.cs",
+            "src/PhobosFramework/Rules/AttackPlanRule.cs"
           ]
         },
         {
@@ -203,6 +235,10 @@
           "rows": [
             "IN1-IN4",
             "IN6"
+          ],
+          "touches": [
+            "src/PhobosFramework/Initiatives/",
+            "mods/PhobosFramework/Common/Defs/Phobos/Framework/"
           ]
         },
         {
@@ -210,6 +246,11 @@
           "name": "A town's purse",
           "rows": [
             "IN4"
+          ],
+          "touches": [
+            "src/PhobosFramework/Initiatives/TownPurses.cs",
+            "src/PhobosRadio/Services/LivingEconomy/WorksPurse.cs",
+            "src/PhobosFramework/Rules/PurseRule.cs"
           ]
         },
         {
@@ -220,6 +261,13 @@
             "IN11",
             "IN12",
             "IN15"
+          ],
+          "touches": [
+            "src/PhobosIndustry/Halls/",
+            "mods/PhobosIndustry/Common/Defs/Phobos/Industry/",
+            "src/PhobosFramework/Rules/HallRule.cs",
+            "src/PhobosFramework/WorldMap/IndustryHalls.cs",
+            "src/PhobosRadio/Services/LivingEconomy/WorldIndustry.cs"
           ]
         },
         {
@@ -228,6 +276,11 @@
           "rows": [
             "IN5",
             "IN46"
+          ],
+          "touches": [
+            "src/PhobosRadio/UI/IndustryPage.cs",
+            "src/PhobosRadio/Services/Gazette/Gazette.cs",
+            "mods/PhobosIndustry/Common/Languages/"
           ]
         },
         {
@@ -236,12 +289,24 @@
           "rows": [
             "IN7",
             "IN8"
+          ],
+          "touches": [
+            "src/PhobosIndustry/",
+            "src/PhobosRadio/UI/IndustryPage.cs"
           ]
         },
         {
           "id": "wi-s3.7",
-          "name": "The record's piece 0: the mod's frame, D'thorga Industry 0.1.0"
+          "name": "The record's piece 0: the mod's frame, D'thorga Industry 0.1.0",
+          "touches": [
+            "src/PhobosIndustry/",
+            "mods/PhobosIndustry/",
+            "config/products.json"
+          ]
         }
+      ],
+      "touches": [
+        "record: docs/development/world-industry-slice-3.md"
       ]
     },
     {
@@ -271,6 +336,10 @@
             "IN25",
             "IN29",
             "IN42"
+          ],
+          "touches": [
+            "src/PhobosFramework/Rules/IndustryPlaceRule.cs",
+            "tests/PhobosFramework.Rules.Tests/IndustryPlaceRuleTests.cs"
           ]
         },
         {
@@ -278,6 +347,10 @@
           "name": "Place kinds as Defs: mine, farm, mill, salvage yard, the abandoned place",
           "rows": [
             "IN24"
+          ],
+          "touches": [
+            "mods/PhobosIndustry/Common/Defs/Phobos/Industry/",
+            "src/PhobosIndustry/Places/"
           ]
         },
         {
@@ -285,6 +358,10 @@
           "name": "The place on the world map, with the cap",
           "rows": [
             "IN24"
+          ],
+          "touches": [
+            "src/PhobosIndustry/Places/",
+            "src/PhobosFramework/WorldMap/WorldPlaces.cs"
           ]
         },
         {
@@ -292,6 +369,10 @@
           "name": "Towns found places, only on their own land",
           "rows": [
             "IN24"
+          ],
+          "touches": [
+            "src/PhobosIndustry/Places/",
+            "mods/PhobosIndustry/Common/Defs/Phobos/Industry/"
           ]
         },
         {
@@ -299,6 +380,11 @@
           "name": "What a place gives: part of its town's output moved into its family",
           "rows": [
             "IN24"
+          ],
+          "touches": [
+            "src/PhobosFramework/Rules/IndustryWorldRule.cs",
+            "src/PhobosFramework/Rules/GoodsTownRule.cs",
+            "src/PhobosRadio/Services/LivingEconomy/WorldIndustry.cs"
           ]
         },
         {
@@ -308,6 +394,10 @@
             "IN29",
             "IN30",
             "IN32"
+          ],
+          "touches": [
+            "src/PhobosIndustry/Places/",
+            "src/PhobosFramework/Rules/IndustryPlaceRule.cs"
           ]
         },
         {
@@ -315,6 +405,10 @@
           "name": "What you know: metal country at a glance, a survey for figures",
           "rows": [
             "IN28"
+          ],
+          "touches": [
+            "src/PhobosIndustry/Places/",
+            "src/PhobosRadio/UI/IndustryPage.cs"
           ]
         },
         {
@@ -324,6 +418,11 @@
             "IN42",
             "IN43",
             "IN45"
+          ],
+          "touches": [
+            "src/PhobosIndustry/Places/",
+            "src/PhobosFramework/Rules/PrevailingWindRule.cs",
+            "src/PhobosRadio/Services/LivingEconomy/LivingEconomy.cs"
           ]
         },
         {
@@ -331,8 +430,14 @@
           "name": "Wasters' salvage, and what a caravan may do at a place",
           "rows": [
             "IN44"
+          ],
+          "touches": [
+            "src/PhobosIndustry/Places/"
           ]
         }
+      ],
+      "touches": [
+        "record: docs/development/world-industry-slice-4.md"
       ]
     },
     {

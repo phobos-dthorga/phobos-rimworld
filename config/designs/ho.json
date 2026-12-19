@@ -27,7 +27,7 @@
       "id": "ho-s3",
       "name": "The git cross-check: what built slices really changed, against what the lists said",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-19", "words": "Can ho-s3 be run in unison with ho-s5? Propose it as a new session if it can then, please"},
       "after": ["ho-s2"],
       "rows": ["HO5"]
     },
@@ -43,7 +43,7 @@
       "id": "ho-s5",
       "name": "What each active list's slices touch: the submarine, world industry, faction attacks, low loader, machine model and Fossor",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-19", "words": "Go ahead with ho-s5 as a new session"},
       "after": ["ho-s2"],
       "rows": ["HO3"]
     },
