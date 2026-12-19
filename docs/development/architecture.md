@@ -177,8 +177,8 @@ this way: only the XML differs.
    `PhobosVehicleSystemDef`, `QuantitySpec` and `PerPartSpec` (`src/PhobosFramework.Vehicles/Defs/SystemDefs.cs:323`, `:87`,
    `:133`). `python scripts/check-vehicle-schemas.py` checks it offline.
 3. **The tick.** Vehicle Framework calls `CompPhobosVehicleSystems.CompTickRare`
-   (`src/PhobosFramework.Vehicles/Systems/CompPhobosVehicleSystems.cs:866`). For a player's vehicle (the Full tier) it calls
-   `UpdateNow` (`:1045`), which works out the hours since the last update (capped by the rules Def's `maxCatchUpHours`) and
+   (`src/PhobosFramework.Vehicles/Systems/CompPhobosVehicleSystems.cs:882`). For a player's vehicle (the Full tier) it calls
+   `UpdateNow` (`VehicleUpdate.cs:146`, which the comp holds), which works out the hours since the last update (capped by the rules Def's `maxCatchUpHours`) and
    asks each switched-on system's worker to advance. `UpdateNow` does nothing twice in one tick, so anything may call it.
 4. **The flow.** `VehicleSystemWorker.Advance` (`src/PhobosFramework.Vehicles/Systems/VehicleSystemWorker.cs:34`) multiplies
    each flow's inputs. One of them is `Input_BrakeWork` (`src/PhobosFramework.Vehicles/Schema/Inputs.cs:399`), which reads
@@ -189,7 +189,7 @@ this way: only the XML differs.
    among the brake parts with `PartWearRule.AxleShares` (`src/PhobosFramework.Vehicles/Rules/PartWearRule.cs:42`): the front
    axle takes 1.5 to the others' 1, scaled so the mean stays 1. The vehicle's figure becomes the most worn part's. The rule
    is tested in `tests/PhobosFramework.Vehicles.Rules.Tests/PartWearRuleTests.cs`.
-6. **Stages and effects.** `EvaluateStages` (`CompPhobosVehicleSystems.cs:1940`) moves the quantity into its "worn" stage at
+6. **Stages and effects.** `EvaluateStages` (`CompPhobosVehicleSystems.cs:1144`) moves the quantity into its "worn" stage at
    0.7. The stage's effects (`src/PhobosFramework.Vehicles/Schema/Effects.cs`: sounds, refusals, stat factors) apply, and the
    stat factors are recached for Vehicle Framework's stats.
 7. **Shown.** The dashboard telltale and the Systems tab
@@ -197,7 +197,7 @@ this way: only the XML differs.
 8. **Fixed.** `WorkGiver_PhobosServiceVehicle` (`src/PhobosFramework.Vehicles/Jobs/ServiceJobs.cs:134`) finds the due
    service. Its driver's `WorkComplete` makes one call, `systems.CompleteService(actor)`, and the service code fits pads to
    the most worn axle (`PartWearRule.RestoreSet`).
-9. **Saved.** `PostExposeData` (`CompPhobosVehicleSystems.cs:653`) saves the values by key under
+9. **Saved.** `PostExposeData` (`CompPhobosVehicleSystems.cs:619`) saves the values by key under
    `PhobosVehicleSystems_Values` and the per-part figures under `PhobosVehicleSystems_PartFigures`. Keys, not list
    positions, so a system added later loads cleanly.
 
@@ -298,7 +298,7 @@ component class is written into the save by name, even one that saves no data of
 load; the save after that is clean.
 
 - **A thing's comps and hediffs.** The vehicle hub saves values, part healths, switches, fittings and the trip record by key,
-  under `PhobosVehicleSystems_…` (`CompPhobosVehicleSystems.cs:653`). Tanks, rigs and bulk stores save in their comps;
+  under `PhobosVehicleSystems_…` (`CompPhobosVehicleSystems.cs:619`). Tanks, rigs and bulk stores save in their comps;
   Medical's conditions are hediffs.
 - **Map components.** Room gases (by cell, not room number), ground wetness, protection zones, paddocks, service yards,
   unload zones, survey results, water-tap stock. Medical's fire heat, caustic plants and triage save no data but are named.
@@ -340,7 +340,7 @@ and each README. Two mods have a button:
 
 1. **Structure another mod reads by position.** Vehicle Framework loads part healths by their place in the list, and we
    append parts to every vehicle design. Without the sweep, saved vehicles may fail to load (`mods/PhobosFramework/README.md`;
-   our own restore by key is `RestorePartHealths` in `CompPhobosVehicleSystems.cs`). This is the one real hazard.
+   our own restore by key is `RestorePartHealths` in `VehiclePartWear.cs`, which the vehicle's systems hold). This is the one real hazard.
 2. **Things whose Def goes.** Our buildings, vehicles and items vanish, with what is inside them (grain in a silo, goods in
    a bunker, a tanker's load). The game logs a line and drops them.
 3. **Bills and processes** naming our recipes (Factory Additions, D'thorga Patches): dropped with an error.

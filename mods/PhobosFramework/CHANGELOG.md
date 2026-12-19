@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.804.4] - 2026-12-20 - Draft
+
+The rest of the vehicle systems' largest file split by concern into classes of their own, finishing the owner's request of 20 Dec 2026
+on card rv-systems-file ("Yes, into classes of their own"; docs/development/mid-work-review-2026-12-20.md). No setting is new or has a
+new default.
+
+### Changed
+
+- **The vehicle systems' code is sorted by job, with no change in play**, the second and last step after 0.804.1: what a vehicle's
+  systems do, save and show is as before; only the code behind them is arranged so it is easier to look after.
+
+### For modders
+
+- CompPhobosVehicleSystems keeps every public member, every saved key and its save order. Eight more concerns moved into classes it
+  holds, internal to the assembly: VehicleUpdate (the update, the engine's state it derives and the rest), VehicleRefusals,
+  VehicleQuantities, VehiclePartWear, VehicleConditionChanges, VehicleTakenKits, VehiclePipeUnderlays and VehicleTrailerCatchUp. The
+  nested type CompPhobosVehicleSystems.TakenKit keeps its name. StartRefusal and HealthViewVersion now have internal setters, where
+  they had private ones; nothing outside the assembly can tell.
+
+### Save compatibility
+
+- Safe mid-game; nothing saved changes.
+
 ## [0.804.3] - 2026-12-20 - Draft
 
 Slice fa-s6.3, which finishes slice fa-s6 (docs/development/faction-attacks.md): the attack plan replay recorded here, by the owner's answer

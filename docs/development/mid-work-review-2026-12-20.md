@@ -110,6 +110,19 @@ and class prefixes the move needed. `check-targets.py` and the code guards pass.
 excuses in `config/saved-fields.json` went with them (Framework 0.804.1). [A] The comp still holds the update, refusals, quantities,
 parts and lifecycle (about 2,400 lines); splitting those is the next step if two sessions keep meeting in it.
 
+**The split is finished** (the owner's request of 20 Dec 2026, the same card): `CompPhobosVehicleSystems.cs` went on from 2,456 lines
+to 1,606, with eight more concerns in classes of their own, made when first asked as before: `VehicleUpdate` (the update, the engine's
+state it derives, the light tier's look, the drive sample and the rest), `VehicleRefusals`, `VehicleQuantities`, `VehiclePartWear`
+(parts, their wear and the repair watchdog), `VehicleConditionChanges`, `VehicleTakenKits`, `VehiclePipeUnderlays` and
+`VehicleTrailerCatchUp`. No behaviour changes. The comp keeps `PostExposeData`, every saved field, Scribe key and their order, the
+overrides, the explicit interface members, the stages, the `workStore` and `repairs` fields `config/checks.json` reads, and a one-line
+forwarder for each member other code reads, so no caller outside the file changed. A script cut whole members out by line range; the
+compiler's errors placed the `comp.` and class prefixes, and code-level `this` became `comp`. Every line of the old file but two is
+found in the new ones, changed only by those prefixes and some access widened from private to internal; the two are `TowMoving` and
+`catchingUpFor`, now read through `comp.TrailerCatchUp`. No name of a comp member is left bare in a new class where it could bind to a
+type of the same name (the compiler caught `History`, a type as well as the comp's graphs). All 39 projects build; `check-targets.py`
+and the code guards pass. Five excuses left `config/saved-fields.json` with their fields (Framework 0.804.4).
+
 ## Faults seen and not fixed [C]
 
 Each needs more reading than a narrow review gives, or is a choice.
