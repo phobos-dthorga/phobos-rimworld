@@ -11,7 +11,7 @@
       "name": "The trailer: a held machine on a tri-axle tag trailer, driven on and off, chained, drawn on its deck, weighed as the hitch weighs; towed vehicles tell other mods they moved",
       "state": "firm",
       "go": "waits",
-      "waits": ["the trailer's picture, a paid pick"],
+      "waits": ["the trailer's picture, a paid pick", "the aircraft holds' weighing fix (LL16), a change of its own"],
       "rows": ["LL1-LL12"]
     },
     {
@@ -26,8 +26,10 @@
     {
       "id": "ll-s3",
       "name": "A prime mover and a gooseneck low loader on its fifth wheel, the load's weight on its driven axles",
-      "state": "sketch",
-      "waits": ["the owner's word that a second, heavier trailer is wanted"],
+      "state": "firm",
+      "go": "waits",
+      "after": ["ll-s1"],
+      "waits": ["its own plan and cards when opened", "two pictures, the prime mover and the low loader"],
       "rows": ["LL15"]
     }
   ]

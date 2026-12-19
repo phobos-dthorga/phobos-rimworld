@@ -2,258 +2,33 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "ll-coupling",
-      "question": "What kind of trailer should the low loader be?",
-      "context": "The Fossor (21.3 t) needs a trailer to cross the world map. A tag trailer couples to the hitch we have; a true low loader sits on a prime mover's fifth wheel.",
+      "id": "ll-brand",
+      "question": "Which maker's name should the low loader (and later the gooseneck) carry?",
+      "context": "You asked for a more commercial-like brand name (card ll-name). None of these is used by the owner's active mods or, as far as a web search shows, by any trailer maker. The number is the tonnes it carries, rounded.",
       "options": [
         {
-          "id": "tag",
-          "label": "A tri-axle tag trailer",
-          "detail": "On the hitch we have: any truck with our hitch takes it"
+          "id": "haulwright",
+          "label": "Haulwright",
+          "detail": "Haulwright HW30 tag low loader; HW50 gooseneck low loader"
         },
         {
-          "id": "gooseneck",
-          "label": "A gooseneck low loader",
-          "detail": "Behind a new prime mover of ours, part of the weight on its driven axles"
+          "id": "corbel",
+          "label": "Corbel",
+          "detail": "Corbel C30 and C50: a corbel is a stone bracket that carries a load"
         },
         {
-          "id": "tag-then-gooseneck",
-          "label": "Tag trailer now, prime mover later",
-          "detail": "The prime mover stays a sketch (ll-s3)"
+          "id": "tarsus",
+          "label": "Tarsus",
+          "detail": "Tarsus T30 and T50: an ankle, as the Talus tipper is an ankle bone"
         }
       ],
-      "lean": "tag-then-gooseneck",
-      "why": "Every truck with our hitch takes a tag trailer, and it is how a 20 t excavator really travels behind an Australian truck",
+      "lean": "haulwright",
+      "why": "It reads most like a company ('wright', as in wainwright and shipwright), says it hauls, and leaves the plain words 'low loader' after it",
       "from": "docs/development/vehicle-low-loader.md",
       "asked": "2026-12-19",
       "slices": [
         "ll-s1",
         "ll-s3"
-      ]
-    },
-    {
-      "id": "ll-weight",
-      "question": "How should the low loader weigh the machine it carries?",
-      "context": "The aircraft hold weighs a vehicle by Vehicle Framework's mass stat (760 for the Fossor); the hitch and the engine use our own figures (21,300 kg).",
-      "options": [
-        {
-          "id": "ours",
-          "label": "By our own figures",
-          "detail": "As the hitch weighs a towed vehicle: empty weight, cargo, crew, carried loads"
-        },
-        {
-          "id": "vf-mass",
-          "label": "By Vehicle Framework's mass stat",
-          "detail": "As the aircraft hold does today"
-        }
-      ],
-      "lean": "ours",
-      "why": "The engine reads our figures; Vehicle Framework's would make a 21-tonne excavator weigh 760",
-      "from": "docs/development/vehicle-low-loader.md",
-      "asked": "2026-12-19",
-      "slices": [
-        "ll-s1"
-      ]
-    },
-    {
-      "id": "ll-aircraft-hold-weight",
-      "question": "The aircraft holds also weigh vehicles by Vehicle Framework's mass stat. Change them?",
-      "context": "Found while designing the low loader: a 21-tonne Fossor passes the C-27J's 8,600 kg hold limit today, because the hold reads 760 for it.",
-      "options": [
-        {
-          "id": "fix",
-          "label": "Yes, as a change of its own",
-          "detail": "Holds weigh by our figures, as the hitch does"
-        },
-        {
-          "id": "leave",
-          "label": "Leave them as built",
-          "detail": "They match Vehicle Framework's own C-17 hold"
-        },
-        {
-          "id": "later",
-          "label": "Look when the hold is next touched",
-          "detail": "Noted, not changed now"
-        }
-      ],
-      "lean": "fix",
-      "why": "A 21-tonne excavator should not fit an 8.6-tonne hold by weight",
-      "from": "docs/development/vehicle-low-loader.md",
-      "asked": "2026-12-19"
-    },
-    {
-      "id": "ll-loading",
-      "question": "How does a machine get onto the low loader?",
-      "context": "The aircraft hold takes a vehicle aboard from nearby in one step. A real low loader is driven up its ramps.",
-      "options": [
-        {
-          "id": "driven",
-          "label": "Its driver drives it up the ramps",
-          "detail": "Needs a driver and a working machine"
-        },
-        {
-          "id": "from-nearby",
-          "label": "Taken aboard from nearby",
-          "detail": "As the aircraft hold does"
-        },
-        {
-          "id": "driven-or-winched",
-          "label": "Driven up, or winched when it cannot move",
-          "detail": "The truck's recovery winch pulls a broken machine aboard (ll-s2)"
-        }
-      ],
-      "lean": "driven-or-winched",
-      "why": "Driving is the real thing, and the winch gives the trailer its other job, fetching what is broken",
-      "from": "docs/development/vehicle-low-loader.md",
-      "asked": "2026-12-19",
-      "slices": [
-        "ll-s1",
-        "ll-s2"
-      ]
-    },
-    {
-      "id": "ll-what",
-      "question": "What may the low loader carry?",
-      "context": "Its deck takes a vehicle up to 3 by 5 cells and 24,000 kg (agent's figures).",
-      "options": [
-        {
-          "id": "any",
-          "label": "Any land vehicle within size and weight",
-          "detail": "Ours and other mods', working or broken"
-        },
-        {
-          "id": "tracked",
-          "label": "Tracked and slow machines only",
-          "detail": "Excavators, dozers, tanks"
-        },
-        {
-          "id": "ours",
-          "label": "Our own vehicles only",
-          "detail": "Nothing from other mods"
-        }
-      ],
-      "lean": "any",
-      "why": "The trailers catalogue's Q16 is a trailer for a broken or slow vehicle, whoever made it",
-      "from": "docs/development/vehicle-low-loader.md",
-      "asked": "2026-12-19",
-      "slices": [
-        "ll-s1"
-      ]
-    },
-    {
-      "id": "ll-chains",
-      "question": "How is a machine chained down on the low loader?",
-      "context": "Real practice: four chains on a tracked machine. No load shifts by chance (honest data, not dice).",
-      "options": [
-        {
-          "id": "in-loading",
-          "label": "Part of the loading work",
-          "detail": "Loading takes longer; nothing else to order"
-        },
-        {
-          "id": "own-job",
-          "label": "A job of its own",
-          "detail": "Towing stays greyed out, with its reason, until it is done"
-        },
-        {
-          "id": "none",
-          "label": "No chains",
-          "detail": "Loaded means ready"
-        }
-      ],
-      "lean": "in-loading",
-      "why": "The real step, shown, without a second order to forget",
-      "from": "docs/development/vehicle-low-loader.md",
-      "asked": "2026-12-19",
-      "slices": [
-        "ll-s1"
-      ]
-    },
-    {
-      "id": "ll-crew",
-      "question": "Where does the machine's driver go once it is on the low loader?",
-      "context": "The trailer has no seats. The aircraft hold seats a held vehicle's crew in the carrier.",
-      "options": [
-        {
-          "id": "cab-else-foot",
-          "label": "The truck's cab if a seat is free, else on foot",
-          "detail": "As real operators ride"
-        },
-        {
-          "id": "foot",
-          "label": "Always on foot",
-          "detail": "Walks beside the convoy"
-        },
-        {
-          "id": "stays",
-          "label": "Stays in the machine",
-          "detail": "Held off the map with it"
-        }
-      ],
-      "lean": "cab-else-foot",
-      "why": "As real operators ride, and a held machine's seat is off the map",
-      "from": "docs/development/vehicle-low-loader.md",
-      "asked": "2026-12-19",
-      "slices": [
-        "ll-s1"
-      ]
-    },
-    {
-      "id": "ll-name",
-      "question": "What should the low loader be called?",
-      "context": "Our flatbed trailer is the Pintle P1. Names players see stay plain.",
-      "options": [
-        {
-          "id": "pintle",
-          "label": "Pintle low loader",
-          "detail": "A family with the Pintle flatbed"
-        },
-        {
-          "id": "float",
-          "label": "Float low loader",
-          "detail": "The Australian truckies' word"
-        },
-        {
-          "id": "tag",
-          "label": "Tag low loader",
-          "detail": "Says how it couples"
-        },
-        {
-          "id": "plain",
-          "label": "Low loader trailer",
-          "detail": "No model name"
-        }
-      ],
-      "lean": "pintle",
-      "why": "A family with the flatbed and plain words for what it is; few players would know 'float'",
-      "from": "docs/development/vehicle-low-loader.md",
-      "asked": "2026-12-19",
-      "slices": [
-        "ll-s1"
-      ]
-    },
-    {
-      "id": "ll-risk",
-      "question": "What risk grade is the low loader?",
-      "context": "The shared rule: a risky behaviour gets its own setting, on unless high risk. The grade is the agent's proposal until you confirm it.",
-      "options": [
-        {
-          "id": "low",
-          "label": "Low, no setting",
-          "detail": "Nothing is lost by carrying; a destroyed trailer puts its machine out beside it"
-        },
-        {
-          "id": "moderate",
-          "label": "Moderate, a setting on by default",
-          "detail": "A setting to switch carrying off"
-        }
-      ],
-      "lean": "low",
-      "why": "Nothing is lost by carrying, and the slow, heavy tow is forecast before coupling",
-      "from": "docs/development/vehicle-low-loader.md",
-      "asked": "2026-12-19",
-      "slices": [
-        "ll-s1"
       ]
     },
     {
