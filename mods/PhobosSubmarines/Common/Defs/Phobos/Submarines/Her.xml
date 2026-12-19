@@ -13,8 +13,10 @@
     at about z 7 to 18, the sail on her centre line at about z -10 to 3, the stern planes' cross at about z -18 and her two propellers aft of it.
     Her plan's compartments name four of these keys (PressureHull, FuelTank, BatteryBank, Engine) as the part outside each: never rename them.
     Parts are saved by position: append only.
+
+    Her sister boat (Sister.xml) inherits this Def by its Name, so every figure here is hers too; she sets her own picture, parts and comps.
   -->
-  <Vehicles.VehicleDef ParentName="BaseSeaVehicle">
+  <Vehicles.VehicleDef Name="PhobosSubmarines_StrategicSubmarineBase" ParentName="BaseSeaVehicle">
     <defName>PhobosSubmarines_StrategicSubmarine</defName>
     <label>strategic submarine</label>
     <description>A great missile submarine of our own design: two pressure hulls side by side under one broad casing, eight missile tubes ahead of a long, low sail. Inside is one long deck to walk and fit out as the colony likes, with a plant room below. What is built aboard counts against her weight and balance, power, cooling, air and quiet. She is built in a dry dock, stage by stage.</description>

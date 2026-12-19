@@ -7,7 +7,7 @@ measurement ([below](#the-measuring-hull)). **Her rooms and budgets are built on
 `CompPhobosHullRooms`; [as built](#as-built-her-rooms-on-the-measuring-hull-18-dec-2026)). **Her outside and her structure are picked and shipped**
 (the owner's picks of 19 Dec 2026; D'thorga Submarines 0.7.1, [pictures](#pictures)), and **her own vehicle is built from it**, given by her
 frame at stage 4 (D'thorga Submarines 0.8.0, Framework 0.798.0; [as built](#as-built-her-own-vehicle-19-dec-2026)); the measuring hull stays
-for the recording. **The owner answered all six `sh-` cards on 16 Dec 2026**
+for the recording. **Her sister boat is built** from her outside's second try (D'thorga Submarines 0.9.0; [as built](#as-built-her-sister-20-dec-2026)). **The owner answered all six `sh-` cards on 16 Dec 2026**
 ([the cards](#the-cards)): four as the agent leaned, and two further: **her balance counts list as well as trim**, and **only floors
 of ours made for her** go on her deck, so two floors joined the request. This is Part B (SB9 to SB20) of [the strategic submarine](strategic-submarine.md), opened for building by
 the owner on 16 Dec 2026; rows SH1 to SH29.
@@ -264,7 +264,44 @@ flowchart TB
 - **The vehicle standard**: she is listed under the submarine kind in `config/vehicle-standard.json` and named by VS22, which stays planned
   until a `DiveReserves` reader counts her plant room's batteries. No other line applies to a boat with the submersible comp yet.
 - **Not built yet**: her own sounds (every vehicle of ours sounds like itself; she has Vehicle Framework's sea defaults until a sound request
-  is run), her damage marks, her sister boat (card `sh-hull-variant`), and her things and window (`sub-s10.2`).
+  is run), her damage marks, and her things and window (`sub-s10.2`). Her sister boat is [below](#as-built-her-sister-20-dec-2026).
+
+### As built: her sister (20 Dec 2026)
+
+**Built in D'thorga Submarines 0.9.0** (slice `sub-s10.3`) [A unless marked], from her outside's second try, which the owner made a sister
+boat's look (card `sh-hull-variant`, 19 Dec 2026: another hull of her class, such as another faction's, not a skin) [O]:
+
+- **`PhobosSubmarines_SisterBoat`** (`Common/Defs/Phobos/Submarines/Sister.xml`), "strategic submarine (sister)", nameable, 9 by 45 drawn
+  10 by 46, her picture `Phobos/Submarines/Sister/Sister` in its own colours with no paint mask, plain Cutout set on her own Def, so her
+  sister's band paint (`sh-her-paint`) does not reach her.
+- **She inherits every figure of hers**: her Def's parent is hers (`Name` `PhobosSubmarines_StrategicSubmarineBase` on `Her.xml`), so speed,
+  fuel, armour, mass, cargo, roles and stats cannot drift apart before the owner says how she differs (card `sh-sister-differs`). Her parts
+  and comps are her own lists (`Inherit="False"`, since a list would otherwise add to hers): her rooms on **her plan** (the same class), her
+  five budgets' figures, her eight tubes and Part F's ladder repeat hers and change with them.
+- **Her parts sit where her picture draws them**, read from a cell grid over her shipped picture: the tube hatches at z 7 to 18 and the sail
+  at z -10 to 3 as hers; **her stern planes are a broad bar across her whole beam at z -19 to -18 with its fin down her centre line from
+  z -16 to the stern**, where hers are a smaller cross; and **her two propellers sit in ducts, closer in than hers, at x -2 to 2, z -21 to
+  -20** (ducted propellers, 140 health against her 120 [A], for the shroud round each). Her four plan keys (`PressureHull`, `FuelTank`,
+  `BatteryBank`, `Engine`) are kept, and parts are saved by position: append only.
+- **Her own upgrade tree** (`SisterUpgrades.xml`): it starts with hers, **Larger ballast tanks**, 40 t more lift for the same Steel and
+  components, and grows with each system as hers does (card `sh-her-tree`), so the two trees may part once she differs.
+- **The vehicle standard**: she is listed under the submarine kind in `config/vehicle-standard.json` and named by VS22 beside her.
+- **How other factions get her** [A, card `sh-sister-sails`]: **no faction sails her yet**. Her blueprint is on no build menu, as hers is
+  (Vehicle Framework needs one for every vehicle), so today she comes onto a map only by a development spawn, and to the player only by
+  capture. Other factions' boats are **Part J** (slice `sub-s11`, SB58 to SB61, a sketch): a boat kept as a ledger on the world map, which
+  becomes this Def when it comes onto a map. Vehicle Framework's own two routes stay open to her without code of ours
+  ([its mechanics](vehicle-framework-mechanics.md#how-other-factions-come-to-have-vehicles-added-11-nov-2026)): a faction whose raid or
+  garrison groups list a pawn kind of her race, or a base map that places her blueprint at full health. Neither is used by us yet.
+- **Three cards wait** on the Decisions page: `sh-sister-name` (what she is called; lean: as shipped), `sh-sister-sails` (who sails her;
+  lean: industrial factions with a coast, through Part J) and `sh-sister-differs` (how she differs beyond her look; lean: her look only,
+  until her plant gives real figures).
+- **Not built yet**: her own sounds (Vehicle Framework's sea defaults, as hers), her damage marks, and a faction that sails her (Part J).
+
+<!-- upgrade-tree: PhobosSubmarines_SisterBoat_UpgradeTree -->
+```mermaid
+flowchart TB
+  LargerBallastTanks["Larger ballast tanks"]
+```
 
 ### Her fixed pieces (SB13) [O for fixed, the list A]
 
@@ -353,9 +390,10 @@ with Part F's finding. Each figure from a real relationship is labelled with its
 | Cost with several about | One hull each on a map, at the cost the recording finds; sums only off maps | The same | A second boat of ours |
 
 **A sister boat's look** [O, card `sh-hull-variant`, 19 Dec 2026]: another hull of her class, such as another faction's, wears the second
-try of her outside picture (`hull-outside-2`, on `art-masters`), so the two read as sisters, not the same boat. Agent's reading, for the owner
-to revise: the sister is a vehicle Def of its own beside hers, exported from that master as hers was (`scripts/art/ship_submarine_hull.py`);
-her own vehicle is built (Submarines 0.8.0), so the sister can follow.
+try of her outside picture (`hull-outside-2`, on `art-masters`), so the two read as sisters, not the same boat. As the agent read it, for the owner
+to revise: the sister is a vehicle Def of its own beside hers, exported from that master as hers was (`scripts/art/ship_submarine_hull.py 2`).
+**Built in D'thorga Submarines 0.9.0** ([as built](#as-built-her-sister-20-dec-2026)): every row above holds for her, since she inherits
+her figures and keeps her plan; no faction sails her until Part J (card `sh-sister-sails`).
 
 ## Cost to run
 
@@ -385,7 +423,9 @@ her own vehicle is built (Submarines 0.8.0), so the sister can follow.
 - **Her outside, try 1**: the measuring hull's picture, turned bow up (`scripts/art/ship_submarine_hull.py`), in its own colours with no
   paint [A]: its near-black casing is never paint, and Vehicle Framework offers a second look only as a skin on a body with paint masks.
   **Try 2 is a sister boat's look** (the owner, by card `sh-hull-variant`, 19 Dec 2026: against the lean of a skin): another hull of her
-  class, such as another faction's ([below](#other-factions-boats-by-the-vehicle-rule)). It is kept on `art-masters` until that hull is built.
+  class, such as another faction's ([below](#other-factions-boats-by-the-vehicle-rule)). **Shipped as her sister's** (D'thorga Submarines
+  0.9.0): `ship_submarine_hull.py 2` turns it bow up and exports it as `Phobos/Submarines/Sister/Sister_*` in its own colours, after the
+  background AI's look of 19 Dec 2026 (its mask on K:, filed under the master's SHA-256). Its master stays on `art-masters`.
 - **Her structure, both tries** (`scripts/art/hull_structure.py`, which cuts each sheet and builds the pieces): try 1 is her main deck's
   wall and bulkhead (linked atlases, the curved pieces bent onto the straight beam), watertight door, hatch and deck plating; try 2 is her
   plant room's own wall, hatch and deck plating, as three new pieces only her plant room's plan lays (the owner kept it as built, by card

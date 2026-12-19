@@ -1,0 +1,16 @@
+{
+  "master": "assets/phobos-submarines/generated/hull-outside/north/hull-outside-2-north.png",
+  "master_sha256": "3225392cdeb91cc7a8415045785e9d25a312a32093fe48440690526b6a987372",
+  "files": {
+    "Sister_north.png": "3de88e1eb7fb13eb86a8de34cbffc7c5d57fd7912a9fd2b524445052c1b50310",
+    "Sister_east.png": "bf0c50825a9ac5aa20ce5c17e37c5ac7a0a93e6b0f4439984669514328f4c396",
+    "Sister_south.png": "e93ed9f1ae7bafa965657955df238e4b8bc6b065c6939c084b3e547cb339b090"
+  },
+  "date": "2026-12-20",
+  "tool": "scripts/art/export_vehicle.py",
+  "kind": "body-repaint",
+  "paint": "natural",
+  "like": "Sister.transform.json",
+  "holes": [],
+  "ai_mask": "3225392cdeb91cc7a8415045785e9d25a312a32093fe48440690526b6a987372"
+}

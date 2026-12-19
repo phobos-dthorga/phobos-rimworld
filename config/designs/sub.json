@@ -703,6 +703,19 @@
           ]
         },
         {
+          "id": "sub-s10.3",
+          "name": "Her sister boat: another hull of her class, from her outside's second try (card sh-hull-variant), inheriting her figures, with her own parts' places and upgrade tree",
+          "rows": [
+            "SB9"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Submarines",
+              "version": "0.9.0"
+            }
+          ]
+        },
+        {
           "id": "sub-s10.4",
           "name": "Her waterline band in the paint, by a paint mask from her picture; her casing stays near black (the owner's answer to sh-her-paint: the band only)",
           "rows": [

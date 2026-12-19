@@ -87,6 +87,94 @@
       "slices": [
         "sub-s10"
       ]
+    },
+    {
+      "id": "sh-sister-name",
+      "question": "What should the strategic submarine's sister boat be called in the game?",
+      "context": "Her sister boat (D'thorga Submarines 0.9.0) is another hull of her class, wearing the second try of her outside picture (card sh-hull-variant). She ships as \"strategic submarine (sister)\", and like her she can be given a name of her own once she is ours.",
+      "options": [
+        {
+          "id": "sister-label",
+          "label": "Strategic submarine (sister)",
+          "detail": "As shipped: the same class, told apart in every list by the word in brackets"
+        },
+        {
+          "id": "same-label",
+          "label": "Strategic submarine",
+          "detail": "The same word as hers; the two are told apart only by their pictures and their own names"
+        },
+        {
+          "id": "class-name",
+          "label": "A class name for both",
+          "detail": "The owner names her class (for example \"<Name>-class missile submarine\"), and both boats take it, hers and her sister's"
+        }
+      ],
+      "lean": "sister-label",
+      "why": "A player who captures one must tell her from their own at a glance in the vehicle list, and a plain word does it without inventing lore",
+      "from": "docs/development/strategic-submarine-hull.md",
+      "asked": "2026-12-20",
+      "slices": [
+        "sub-s10"
+      ]
+    },
+    {
+      "id": "sh-sister-sails",
+      "question": "Who should sail the strategic submarine's sister boat?",
+      "context": "Today no faction sails her: she is on no build menu, and comes to the player only by capture. Other factions' boats are Part J (slice sub-s11, SB58 to SB61, still a sketch): a boat kept as a ledger on the world map, which becomes her sister's Def when it comes onto a map. Vehicle Framework can also give a faction a vehicle through a pawn kind whose race is the vehicle, or a blueprint placed on a base map.",
+      "options": [
+        {
+          "id": "industrial-coast",
+          "label": "Industrial factions with a coast",
+          "detail": "Through Part J, any outlander-tech faction whose land touches the sea may keep one, as the colony may; never tribes"
+        },
+        {
+          "id": "hostile-only",
+          "label": "Hostile factions only",
+          "detail": "Only a faction at war with the colony keeps one, so she is always a threat, never a neighbour's deterrent"
+        },
+        {
+          "id": "player-too",
+          "label": "The player too",
+          "detail": "Her frame offers both looks at stage 4, so the colony may build a sister of its own as well as capture one"
+        }
+      ],
+      "lean": "industrial-coast",
+      "why": "The hub's rule is that her mechanics work for any faction's boat, and deterrence (WM7) only means something when a neighbour can hold one too; tribes have no yard to build her",
+      "from": "docs/development/strategic-submarine-hull.md",
+      "asked": "2026-12-20",
+      "slices": [
+        "sub-s10",
+        "sub-s11"
+      ]
+    },
+    {
+      "id": "sh-sister-differs",
+      "question": "How should the strategic submarine's sister boat differ from her, beyond her look?",
+      "context": "The sister inherits every figure of hers (speed, fuel, lift, cooling, air, quiet, armour, eight tubes, her rooms), so the two cannot drift apart by accident. Only her picture, her parts' places (ducted propellers closer in, a broader stern cross) and her own upgrade tree are her own. Her tree starts with the same larger ballast tanks.",
+      "options": [
+        {
+          "id": "look-only",
+          "label": "Her look only",
+          "detail": "The same boat in every figure; her tree grows with hers"
+        },
+        {
+          "id": "own-figures",
+          "label": "A few figures of her own",
+          "detail": "Her ducts make her a little quieter and slower, for example 3 dB quieter and a tenth slower, authored and labelled as such"
+        },
+        {
+          "id": "by-faction",
+          "label": "By the faction that sails her",
+          "detail": "Her figures follow who built her once Part J brings other factions' boats: a richer faction's quieter, a poorer one's louder"
+        }
+      ],
+      "lean": "look-only",
+      "why": "Her figures are the measuring hull's until her plant (card sh-her-figures), so a difference now would be a difference between two guesses; it is better decided when her plant gives real ones",
+      "from": "docs/development/strategic-submarine-hull.md",
+      "asked": "2026-12-20",
+      "slices": [
+        "sub-s10"
+      ]
     }
   ]
 }

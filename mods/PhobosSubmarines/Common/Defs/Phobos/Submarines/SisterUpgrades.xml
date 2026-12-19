@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Her sister boat's upgrade tree (D'thorga Submarines 0.9.0; docs/development/strategic-submarine-hull.md, "As built: her sister"): her own tree,
+    so the two may grow apart once the owner says how she differs (card sh-sister-differs). It starts with hers: larger ballast tanks, moving
+    her lift through D'thorga Framework's hull stat Phobos_HullLift, which her census adds to her Def's figure, and her lift decides whether she
+    may dive. Further nodes come with each system, as hers do (card sh-her-tree). Nothing here is seen from outside, so no overlay. Figures
+    authored [A]; the goods stand in for her own parts until the hull shop makes them (YD11 to YD13). Its icon is ours, borrowed from the tank
+    fittings, as hers is. Node keys are saved in the game: never rename or remove one.
+  -->
+  <Vehicles.UpgradeTreeDef>
+    <defName>PhobosSubmarines_SisterBoat_UpgradeTree</defName>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosUpgradeCostsLikeTunes" />
+    </modExtensions>
+    <nodes>
+      <li>
+        <key>LargerBallastTanks</key>
+        <label>Larger ballast tanks</label>
+        <displayLabel>true</displayLabel>
+        <description>Her ballast tanks are enlarged between her two hulls. She can carry 40 tonnes more of what is built and stored aboard before she is too heavy to dive.</description>
+        <icon>Phobos/VehicleSystems/Tank/TwoCompartments</icon>
+        <work>6000</work>
+        <gridCoordinate>(3, 2)</gridCoordinate>
+        <drawSize>(80, 80)</drawSize>
+        <upgrades>
+          <li Class="Vehicles.StatUpgrade">
+            <vehicleStats>
+              <li>
+                <def>Phobos_HullLift</def>
+                <value>40000</value>
+              </li>
+            </vehicleStats>
+          </li>
+        </upgrades>
+        <ingredients>
+          <Steel>600</Steel>
+          <ComponentIndustrial>8</ComponentIndustrial>
+        </ingredients>
+      </li>
+    </nodes>
+  </Vehicles.UpgradeTreeDef>
+</Defs>

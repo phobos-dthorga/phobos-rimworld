@@ -4,6 +4,23 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-20 - Draft
+
+Her sister boat (slice sub-s10.3; docs/development/strategic-submarine-hull.md, "As built: her sister"): drawn from her outside's second
+try, which the owner made a sister boat's look on 19 Dec 2026. Her parts' places and her name are the agent's, for the owner to revise;
+three cards on the Decisions page ask what she is called, who sails her and how she differs. No setting is new or changed.
+
+### Added
+
+- **A sister boat of the strategic submarine's class**: another hull of her design, as another faction's would be, with her own look
+  (her propellers in ducts, a broad cross of stern planes) and every figure, room, tube and depth of hers. No faction sails her yet;
+  she is yours only by capture, or from the development spawner.
+- **Larger ballast tanks** on her sister's own Upgrades tab: 40 tonnes more aboard before she is too heavy to dive.
+
+### Save compatibility
+
+- Safe mid-game: nothing changes for a strategic submarine already built.
+
 ## [0.8.0] - 2026-12-19 - Draft
 
 Her own vehicle (slice sub-s10.1; docs/development/strategic-submarine-hull.md, SB9): drawn from the owner's pick of 19 Dec 2026, her

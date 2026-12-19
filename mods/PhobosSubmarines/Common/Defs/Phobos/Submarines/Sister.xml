@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Her sister boat (D'thorga Submarines 0.9.0; docs/development/strategic-submarine-hull.md, "As built: her sister"): another hull of her class,
+    such as another faction's, wearing the second try of her outside picture (the owner's card sh-hull-variant, 19 Dec 2026: "a sister boat's
+    look", not a skin), so the two read as sisters, not the same boat. Shipped by scripts/art/ship_submarine_hull.py 2, bow up, in its own
+    colours with no paint mask, so she draws with plain Cutout, set here so that her paint, when hers comes, does not reach the sister.
+
+    She inherits every figure, role, stat and room of hers (Her.xml, Name PhobosSubmarines_StrategicSubmarineBase), so the two cannot drift
+    apart until the owner says how she differs (card sh-sister-differs); only her picture, her name, her blueprint, her parts' places and her
+    upgrade tree are her own. Her components and comps are her own lists (Inherit="False"), since a list would otherwise add to hers. Her
+    rooms, eight tubes, depth ladder and five budgets repeat hers here; change both together, or move them into a shared parent.
+
+    No faction sails her yet (card sh-sister-sails): Part J (slice sub-s11, SB58 to SB61) brings other factions' boats, as ledgers on the world
+    map that become this Def on a map. Her blueprint is on no build menu, as hers is, and she is the player's only by capture.
+
+    9 wide, x -4 to 4; 45 long, z -22 (stern) to 22 (bow). Her parts sit where her picture draws them: the tube hatches at z 7 to 18, the sail
+    on her centre line at z -10 to 3, the stern planes' bar across her whole beam at z -19 to -18 with its fin down her centre line, and her
+    two propellers in ducts, closer in than hers, at x -2 to 2, z -21 to -20. Her plan's compartments name four of these keys (PressureHull,
+    FuelTank, BatteryBank, Engine) as the part outside each: never rename them. Parts are saved by position: append only.
+  -->
+  <Vehicles.VehicleDef ParentName="PhobosSubmarines_StrategicSubmarineBase">
+    <defName>PhobosSubmarines_SisterBoat</defName>
+    <label>strategic submarine (sister)</label>
+    <description>A great missile submarine of her class, another hull of the same design: two pressure hulls side by side under one broad casing, eight missile tubes ahead of a long, low sail, her propellers in ducts behind a broad cross of stern planes. Inside is one long deck to walk and fit out, with a plant room below. What is built aboard counts against her weight and balance, power, cooling, air and quiet.</description>
+    <graphicData>
+      <texPath>Phobos/Submarines/Sister/Sister</texPath>
+      <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(10, 46)</drawSize>
+    </graphicData>
+    <buildDef>PhobosSubmarines_SisterBoat_Blueprint</buildDef>
+    <components Inherit="False">
+      <li>
+        <key>Hull</key>
+        <label>outer casing</label>
+        <health>900</health>
+        <depth>External</depth>
+        <hitWeight>3</hitWeight>
+        <hitbox>
+          <from>(-4, -22)</from>
+          <to>(4, 22)</to>
+        </hitbox>
+        <categories>
+          <li>BodyIntegrity</li>
+        </categories>
+      </li>
+      <li>
+        <key>Engine</key>
+        <label>motors</label>
+        <health>160</health>
+        <depth>Internal</depth>
+        <priorityStatEfficiency>true</priorityStatEfficiency>
+        <hitbox>
+          <from>(-2, -15)</from>
+          <to>(2, -12)</to>
+        </hitbox>
+        <categories>
+          <li>MoveSpeed</li>
+        </categories>
+      </li>
+      <li>
+        <!-- In two ducts, closer in than hers. -->
+        <key>Propeller</key>
+        <label>ducted propellers</label>
+        <health>140</health>
+        <depth>External</depth>
+        <hitbox>
+          <from>(-2, -21)</from>
+          <to>(2, -20)</to>
+        </hitbox>
+        <categories>
+          <li>MoveSpeed</li>
+        </categories>
+      </li>
+      <li>
+        <key>FuelTank</key>
+        <label>fuel tanks</label>
+        <health>120</health>
+        <depth>Internal</depth>
+        <hitbox>
+          <from>(-3, -11)</from>
+          <to>(-2, -9)</to>
+        </hitbox>
+      </li>
+      <li>
+        <key>BallastTanks</key>
+        <label>ballast tanks</label>
+        <health>220</health>
+        <depth>Internal</depth>
+        <hitbox>
+          <cells>
+            <li>(-4, 0)</li>
+            <li>(4, 0)</li>
+            <li>(-4, 10)</li>
+            <li>(4, 10)</li>
+            <li>(-4, -10)</li>
+            <li>(4, -10)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>Phobos_DiveControl</li>
+        </categories>
+      </li>
+      <li>
+        <key>PressureHull</key>
+        <label>pressure hulls</label>
+        <health>500</health>
+        <depth>Internal</depth>
+        <hitbox>
+          <from>(-3, -8)</from>
+          <to>(3, 19)</to>
+        </hitbox>
+        <categories>
+          <li>Phobos_DiveControl</li>
+        </categories>
+      </li>
+      <li>
+        <key>BatteryBank</key>
+        <label>battery bank</label>
+        <health>160</health>
+        <depth>Internal</depth>
+        <hitbox>
+          <from>(2, -11)</from>
+          <to>(3, -9)</to>
+        </hitbox>
+        <categories>
+          <li>Phobos_DiveEndurance</li>
+        </categories>
+      </li>
+      <li>
+        <!-- Her long, low sail, where her masts stow: it takes hits meant for the casing amidships. -->
+        <key>Sail</key>
+        <label>sail</label>
+        <health>300</health>
+        <depth>External</depth>
+        <hitbox>
+          <from>(-1, -10)</from>
+          <to>(1, 3)</to>
+        </hitbox>
+      </li>
+      <li>
+        <!-- Folded into the casing near the bow (SH4), so not drawn, as hers are. -->
+        <key>BowPlanes</key>
+        <label>bow planes</label>
+        <health>80</health>
+        <depth>External</depth>
+        <hitbox>
+          <cells>
+            <li>(-4, 19)</li>
+            <li>(4, 19)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>Phobos_DiveControl</li>
+        </categories>
+      </li>
+      <li>
+        <!-- A broad bar across her whole beam, with its fin down her centre line to the stern. -->
+        <key>SternPlanes</key>
+        <label>stern planes</label>
+        <health>120</health>
+        <depth>External</depth>
+        <hitbox>
+          <cells>
+            <li>(-4, -19)</li>
+            <li>(-3, -19)</li>
+            <li>(-2, -19)</li>
+            <li>(-1, -19)</li>
+            <li>(1, -19)</li>
+            <li>(2, -19)</li>
+            <li>(3, -19)</li>
+            <li>(4, -19)</li>
+            <li>(-4, -18)</li>
+            <li>(-3, -18)</li>
+            <li>(-2, -18)</li>
+            <li>(-1, -18)</li>
+            <li>(1, -18)</li>
+            <li>(2, -18)</li>
+            <li>(3, -18)</li>
+            <li>(4, -18)</li>
+            <li>(0, -22)</li>
+            <li>(0, -21)</li>
+            <li>(0, -20)</li>
+            <li>(0, -19)</li>
+            <li>(0, -18)</li>
+            <li>(0, -17)</li>
+            <li>(0, -16)</li>
+          </cells>
+        </hitbox>
+        <categories>
+          <li>Phobos_DiveControl</li>
+        </categories>
+      </li>
+    </components>
+    <comps Inherit="False">
+      <li Class="Vehicles.CompProperties_FueledTravel">
+        <fuelType>Chemfuel</fuelType>
+        <leakDef>Filth_Fuel</leakDef>
+        <fuelConsumptionRate>24</fuelConsumptionRate>
+        <fuelConsumptionWorldMultiplier>0.5</fuelConsumptionWorldMultiplier>
+        <fuelCapacity>2000</fuelCapacity>
+      </li>
+      <li Class="Vehicles.CompProperties_UpgradeTree">
+        <def>PhobosSubmarines_SisterBoat_UpgradeTree</def>
+      </li>
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosSubmersible">
+        <spottedSound>PhobosVehicles_SonarPing</spottedSound>
+        <!-- Her ladder, as hers (SF24): surfaced, periscope 18 m, launch 50 m, deep 200 m, test depth 400 m. -->
+        <depthLadder>Phobos_DepthLadder_Patrol</depthLadder>
+        <testDepthMetres>400</testDepthMetres>
+        <pressureHullPart>PressureHull</pressureHullPart>
+      </li>
+      <!-- Her eight tubes, as hers (SB47). The launch picture borrows the satellite missile's body until her own is drawn. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosLaunchTubes">
+        <tubes>8</tubes>
+        <look>PhobosLaunch_ColdSilo</look>
+        <bodyTexPath>Phobos/Radio/Things/SkyGear/SatelliteMissile</bodyTexPath>
+      </li>
+      <!-- Her rooms and five budgets, as hers: the same plan, since she is of the same class. The keys are saved: never rename them. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosHullRooms">
+        <rooms>
+          <li>
+            <key>deck</key>
+            <label>her main deck</label>
+            <plan>PhobosSubmarines_HerPlan</plan>
+          </li>
+          <li>
+            <key>plant</key>
+            <label>her plant room</label>
+            <plan>PhobosSubmarines_PlantRoomPlan</plan>
+          </li>
+        </rooms>
+        <liftKg>150000</liftKg>
+        <trimReachKgCells>1500000</trimReachKgCells>
+        <listReachKgCells>200000</listReachKgCells>
+        <coolingWatts>250000</coolingWatts>
+        <airServesPeople>6</airServesPeople>
+        <hullQuietDecibels>40</hullQuietDecibels>
+      </li>
+    </comps>
+  </Vehicles.VehicleDef>
+
+  <Vehicles.VehicleBuildDef ParentName="VehicleBaseBuildable">
+    <defName>PhobosSubmarines_SisterBoat_Blueprint</defName>
+    <label>strategic submarine (sister)</label>
+    <description>A great missile submarine of her class. Her sisters are built in other yards, never from a blueprint of ours.</description>
+    <graphicData>
+      <texPath>Phobos/Submarines/Sister/Sister</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(10, 46)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+      <WorkToBuild>15000</WorkToBuild>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <size>(9, 45)</size>
+    <!-- Vehicle Framework needs a blueprint for every vehicle; hers is on no build menu, as her sister's is. -->
+    <costList>
+      <Steel>400</Steel>
+    </costList>
+    <designationCategory Inherit="False" />
+    <thingToSpawn>PhobosSubmarines_SisterBoat</thingToSpawn>
+  </Vehicles.VehicleBuildDef>
+</Defs>

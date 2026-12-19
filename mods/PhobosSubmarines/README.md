@@ -5,7 +5,7 @@ missile tubes ahead of the sail. She lies at a berth, modest outside and large i
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.8.0, built 19 December 2026 for House D'thorga.
+Version 0.9.0, built 20 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -25,6 +25,7 @@ Version 0.8.0, built 19 December 2026 for House D'thorga.
 | Thing | What it is | Where to find it |
 | --- | --- | --- |
 | **Strategic submarine** | Her own boat, drawn as her own bare hull: a helmsman's place and room for eight crew, the patrol boat's four depths, eight missile tubes loaded from her hold ([her tubes](../../docs/player-guide/submarines.md#her-tubes)), her main deck and plant room to go aboard and fit out, and **Larger ballast tanks** on her Upgrades tab | Her frame's fourth stage (below); in development mode also **Vehicle systems: spawn a submersible** |
+| **Strategic submarine (sister)** | Another boat of her class, as another faction's would be: her own picture (ducted propellers, a broad stern cross), every figure, room, tube and depth of the strategic submarine's, and her own Upgrades tab. No faction sails her yet; she is yours only by capture | Development mode only: **Vehicle systems: spawn a submersible** |
 | **Measuring hull, 9 by 45** | A plain hull of her size, with her rooms, tubes and depths, for measuring what so large a hull costs on a map. It is not a finished design | Development mode only: the dev action **Vehicle systems: spawn a submersible** |
 | **Electrolyser** and **scrubber** | Make oxygen from water, and take carbon dioxide out of the air, for 12 people each, on power | Development mode only: the spawner |
 | **Air burner**, **still** | Burns off what else gathers in sealed air (without one the plant serves a fifth fewer); makes fresh water from the sea | Development mode only: the spawner |
