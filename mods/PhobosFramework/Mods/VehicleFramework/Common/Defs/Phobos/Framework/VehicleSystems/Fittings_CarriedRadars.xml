@@ -233,7 +233,7 @@
     <defName>PhobosFitting_MarineRadar</defName>
     <iconPath>Phobos/VehicleSystems/Things/MarineRadar</iconPath>
     <label>marine radar</label>
-    <description>A turning radar scanner on a short mast, with its display at the helm. Switched on, it sees other boats all round, still or moving, and aircraft flying low over the sea, on its own scope; waves hide what is small and close to the water. Switched on, it transmits: it draws power, wears its part, and other factions' stations can hear it.</description>
+    <description>A turning radar scanner on a short mast, with its display at the helm. Switched on, it sees other boats all round, still or moving, and aircraft flying low over the sea, on its own scope; waves hide what is small and close to the water, and land between, a headland or an island, hides a boat behind it. Switched on, it transmits: it draws power, wears its part, and other factions' stations can hear it.</description>
     <roles><li>RadarMount</li></roles>
     <kinds><li>Boat</li></kinds>
     <materials><Steel>25</Steel><ComponentIndustrial>4</ComponentIndustrial><ComponentSpacer>1</ComponentSpacer></materials>

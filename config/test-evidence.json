@@ -325,6 +325,9 @@
       "aircraft on its scope": [{"key": "radio.carried-radar-contact", "variant": "Marine"}],
       "a vessel at sea": ["radio.carried-radar-vessel"]
     }},
+    "2789": {"parts": {
+      "a boat behind land is hidden": ["radio.carried-radar-vessel-shadowed"]
+    }},
     "2097": {"parts": {
       "Our work vehicles are not in its list": [{"key": "framework.vehicleraid.autofill-kept-out"}]
     }},

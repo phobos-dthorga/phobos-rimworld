@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.803.1] - 2026-12-20 - Draft
+
+For D'thorga Signals and Society 0.525.1, where land between hides a boat from a marine radar (the owner's answer to the mid-work review's
+card rv-marine-radar-land: "Yes, land hides a boat"). No setting is new or has a new default.
+
+### Fixed
+
+- **The marine radar's description says land hides a boat**: a headland or an island between the scanner and a boat hides it.
+
+### Save compatibility
+
+- Safe mid-game; nothing saved changes.
+
 ## [0.803.0] - 2026-12-20 - Draft
 
 For D'thorga Signals and Society 0.525.0, which keeps what the colony has heard of each town's goods in the save (the owner's answer to the

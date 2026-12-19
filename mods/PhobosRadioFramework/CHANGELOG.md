@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.525.1] - 2026-12-20 - Draft
+
+Needs D'thorga Framework 0.803.0 or later. The owner's answer to the mid-work review's card rv-marine-radar-land ("Yes, land hides a boat";
+docs/development/mid-work-review-2026-12-20.md). No setting is new or has a new default.
+
+### Fixed
+
+- **A boat's marine radar no longer sees another boat through land**: a boat behind a headland or an island stayed on its scope, though
+  coasters and a ground mast's convoys were already hidden by high ground. Now land between the scanner and a boat hides the boat, by the
+  same test of the world's high ground the other radars use, from the scanner's 6 m to the boat's height. Sail round the point, or out
+  to open water, to see into a bay. An approximation: each boat stands at its tile's centre, so a coast is only as sharp as the world's
+  tiles.
+
+### Save compatibility
+
+- Safe mid-game; nothing saved changes.
+
 ## [0.525.0] - 2026-12-20 - Draft
 
 Needs D'thorga Framework 0.803.0. The owner's answer to the mid-work review's card rv-heard-saved ("Save it";

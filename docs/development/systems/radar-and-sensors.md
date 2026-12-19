@@ -90,7 +90,7 @@ seen late") is planned: UA27.
 | Weather (carried) | 9.375 GHz | 5 kW | 28 dBi | 120°; aircraft only within 15 km; shows rain on a map | Built |
 | Early-warning dome (carried) | 3.1 GHz | 200 kW | 34 dBi | 360°; tells moving targets; aircraft of 16 t empty and more | Built |
 | Ground surveillance mast (carried) | 9.5 GHz | 2 kW | 32 dBi | 360°; 15 m mast raised at a halt; sees moving caravans | Built |
-| Marine (carried, boats) | 9.41 GHz | 10 kW | 30 dBi | 360°; 6 m up; 1 MHz, NF 5; sees vessels and aircraft; still boats count | Built (RMV5, Radio 0.326.0) |
+| Marine (carried, boats) | 9.41 GHz | 10 kW | 30 dBi | 360°; 6 m up; 1 MHz, NF 5; sees vessels and aircraft; still boats count; high ground between hides a boat, by the one terrain test (`Shadowed`) | Built (RMV5, Radio 0.326.0; land hides a boat, Radio 0.525.1) |
 | Sea search from the air | reuse `seesVessels` on an aircraft radar | | | antenna height from the flight | Planned: UA15 |
 | Air defence trackers and illuminators | 20 kW, 38 dBi; 125 kW-equivalent, 42 dBi; 600 kW, 38 dBi | | | `AirDefence/Defs/AirDefence.xml` (authored) | Built |
 

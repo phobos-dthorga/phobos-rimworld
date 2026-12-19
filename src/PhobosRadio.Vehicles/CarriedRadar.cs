@@ -217,8 +217,12 @@ public static class CarriedRadarPictures
     /// moving, at its tile's centre, by the same sum as an aircraft. It tells no moving echo from the sea's, so a boat low on the water pays the
     /// clutter, as a real marine radar's picture does in a swell [A]. These are
     /// the player's and other factions' boat convoys here; other factions' coasters (Radio 0.399.0, LR41) come in as targets of their own,
-    /// with the aircraft, and are seen by a marine radar only.
-    /// <para>Cost: only while its scope is open and it transmits; a pass over the world's caravans, a distance each, the sum for the near ones.</para>
+    /// with the aircraft, and are seen by a marine radar only. High ground between (a headland, an island) hides a boat, by the one test the
+    /// coasters and the ground mast already take (<see cref="MapComponent_PhobosRadar.Shadowed"/>, over the world's own elevations) from the
+    /// scanner's height to the boat's (the owner's "Yes, land hides a boat", card rv-marine-radar-land, 20 Dec 2026). [A] a boat stands at its
+    /// tile's centre, so a coast is as sharp as the world's tiles, and a boat is a single point at the coasters' height.
+    /// <para>Cost: only while its scope is open and it transmits; a pass over the world's caravans, a distance each, the sum for the near ones,
+    /// and the terrain walk for those within reach (the same walk each coaster already takes).</para>
     /// </summary>
     static void Vessels(VehiclePawn vehicle, CarriedRadarExtension radar, CarriedRadarPicture picture, DevicePlace place, Vector3 here, double peak,
         double floor, double rain, int now, RadioRulesDef rules)
@@ -231,6 +235,13 @@ public static class CarriedRadarPictures
             float tiles = place.tile == caravan.Tile ? 0f : WorldPlaces.TilesApart(place.tile, caravan.Tile);
             double metres = tiles * rules.radarMetresPerWorldTile;
             if (metres > Reach(radar, peak, floor, VesselSquareMetres, VesselTargetMetres, place.heightMetres, rain, rules, picture.ThroughMetres)) continue;
+            // Radio 0.525.1 (card rv-marine-radar-land): land between hides a boat, as it hides a coaster and a convoy on the ground.
+            if (metres > 0.0 && MapComponent_PhobosRadar.Shadowed(place.tile, caravan.Tile, place.heightMetres, VesselTargetMetres, metres, rules))
+            {
+                if (Seen.Wants("radio.carried-radar-vessel-shadowed", vehicle))
+                    Seen.Note("radio.carried-radar-vessel-shadowed", vehicle, caravan.LabelCap + ", " + (metres / 1000.0).ToString("0") + " km, behind land");
+                continue;
+            }
             Vector3 at = Find.WorldGrid.GetTileCenter(caravan.Tile);
             float bearing = place.tile == caravan.Tile ? 0f : RadarPlaces.From(here, at).Bearing;
             if (!picture.firstSeen.ContainsKey(caravan)) picture.firstSeen[caravan] = now;

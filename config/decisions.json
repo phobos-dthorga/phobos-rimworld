@@ -182,32 +182,6 @@
       ]
     },
     {
-      "id": "rv-marine-radar-land",
-      "question": "Should high ground hide a boat from a carried marine radar?",
-      "context": "A vehicle's ground radar loses a contact behind high ground. Its marine radar, looking for boats, has no such test, so a boat behind a headland or an island is still seen. Real marine radar is line of sight.",
-      "options": [
-        {
-          "id": "shadow",
-          "label": "Yes, land hides a boat",
-          "detail": "The same test as for ground contacts, with a boat's height"
-        },
-        {
-          "id": "leave",
-          "label": "No, leave the sea open",
-          "detail": "A boat is seen whatever lies between, as now"
-        },
-        {
-          "id": "coast-only",
-          "label": "Only for boats close inshore",
-          "detail": "Land hides a boat within a tile of the coast, open sea is always clear"
-        }
-      ],
-      "lean": "shadow",
-      "why": "It is what a set really does, the test is already written for ground contacts, and a harbour behind a headland becomes a place to hide",
-      "from": "docs/development/mid-work-review-2026-12-20.md",
-      "asked": "2026-12-20"
-    },
-    {
       "id": "rv-systems-file",
       "question": "Split the vehicle systems file by concern?",
       "context": "One file, CompPhobosVehicleSystems.cs, holds 4,089 lines: saving, the stages, loads, gizmos, the event log and more. Most vehicle work lands in it, so sessions working on vehicles at the same time wait on each other, and it was changed 23 times in nine days.",
