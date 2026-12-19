@@ -602,6 +602,29 @@
       "why": "Faction attacks, FA122 (docs/development/faction-attacks.md): a sender must hold the means it sends (FA108); until slice 4 keeps a town's motor pool, its town is all the means a plan has. A plan asks again whether its town stands only when it moves to its next stage or a raid calls on it (FA5), so a ripe plan may keep a razed town for days: worth a look, as the means it would send are gone."
     },
     {
+      "id": "pool-town-gone",
+      "title": "A town's motor pool belongs to a town still on the world map",
+      "source": "save",
+      "level": "look",
+      "select": {"component": "Phobos.Framework.Operations.GameComponent_PhobosOperations", "list": "PhobosOperations_MotorPools"},
+      "read": {"town": "PhobosPoolTown"},
+      "fault": "not contains(worldObjects, town)",
+      "says": "a motor pool is kept for town {town}, which is no longer on the world map",
+      "why": "Faction attacks, FA37 (docs/development/faction-attacks.md, slice 4 step 1): a pool is dropped with its town at the next day's pass (MotorPools.Prune), so one found in a save made within a day of the town going is fine: worth a look."
+    },
+    {
+      "id": "raider-aircraft-home-gone",
+      "title": "A raiders' aircraft comes from a town still on the world map",
+      "source": "save",
+      "level": "look",
+      "select": {"class": "Vehicles.VehiclePawn"},
+      "read": {"home": "PhobosFlight_Raider/PhobosRaiderHome"},
+      "when": "home != None and home != -1",
+      "fault": "not contains(worldObjects, home)",
+      "says": "a raiders' aircraft is kept by town {home}, which is no longer on the world map",
+      "why": "Faction attacks, FA46 (docs/development/faction-attacks.md, slice 4 step 3): the aircraft's loss comes off its town's pool; with the town gone (razed while the raid was on) the loss finds no pool and costs nothing, which is right, but the save's aircraft names a place there is not: worth a look."
+    },
+    {
       "id": "plan-target-gone",
       "title": "A plan afoot is aimed at a home map the save holds",
       "source": "save",

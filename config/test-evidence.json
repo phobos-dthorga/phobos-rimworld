@@ -824,6 +824,8 @@
     "2730": {"parts": {"laid out": [{"key": "vehicles.hull-room-laid", "variant": "deck"}], "boarded": ["vehicles.hull-room-boarded"], "through a hatch": [{"key": "vehicles.hull-room-through", "variant": "plant"}], "out": ["vehicles.hull-room-out"], "the empty room closes": [{"key": "vehicles.hull-room-closed", "variant": "empty"}], "opened as it was": [{"key": "vehicles.hull-room-opened", "variant": "same-plan"}]}},
     "2732": {"parts": {"the census": [{"key": "vehicles.hull-census", "expect": {"massKg": "> 0"}}], "the dive held": [{"key": "vehicles.hull-census", "variant": "NotLevelTrim", "expect": {"trimShare": "> 1"}}]}},
     "2733": [{"key": "framework.staged-build.became", "variant": "PhobosSubmarines_StrategicSubmarine"}],
+    "2784": [{"key": "world.motor-pool-sent", "variant": "air"}],
+    "2785": [{"key": "world.motor-pool-lost", "variant": "aircraft"}],
     "2782": {"parts": {"a raid brings what is at home": [{"key": "world.motor-pool-sent", "variant": "raid"}], "a kind not at home is refused": ["world.motor-pool-refused"]}},
     "2783": [{"key": "world.motor-pool-sent", "variant": "town"}],
     "2780": ["world.motor-pool-made"],

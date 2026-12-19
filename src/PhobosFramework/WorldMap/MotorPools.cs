@@ -119,7 +119,7 @@ public sealed class PhobosMotorPool : IExposable
 /// (<see cref="AircraftMade"/>, filled by the vehicles' part). They are really lost: a vehicle destroyed or taken from a raid that came from the town
 /// (its home, VR13, <see cref="TownVehicles.HomeOf(Pawn)"/>), or one of the town's own on its map. One comes back at a time over the days the rules
 /// give (repaired or bought), worked out from the time when the pool is read, never ticked.
-/// <para>Behind "Beaten raids weaken their town", which already sizes a town's vehicles by its losses: with it off, the guess is made as before.</para>
+/// <para>Behind "A beaten raid weakens the town it came from", which already sizes a town's vehicles by its losses: with it off, the guess is made as before.</para>
 /// <para>Cost: when a pool is read, a look along the few pools; when a vehicle of another faction is lost from a group, the same. Once a day, the
 /// pools of towns gone are dropped. Nothing per tick.</para>
 /// </summary>
@@ -219,15 +219,16 @@ public static class MotorPools
     /// One of the town's vehicles is really lost: destroyed or taken. False when the town keeps none of that kind at home (an animal, a vehicle it never
     /// had), and nothing changes. The clock for one to come back starts now if none was missing.
     /// </summary>
-    public static bool Lost(Settlement town, ThingDef def)
+    /// <param name="how">The seen-in-play note's case: "aircraft" for a raider aircraft of its pool (FA46), null for a vehicle that left its group.</param>
+    public static bool Lost(Settlement town, ThingDef def, string? how = null)
     {
         if (Of(town) is not { } pool) return false;
         int at = pool.defs.IndexOf(def.defName);
         if (at < 0 || pool.home[at] <= 0) return false;
         if (pool.Missing == 0) pool.backSince = Find.TickManager.TicksGame;
         pool.home[at]--;
-        if (Seen.Wants("world.motor-pool-lost", null))
-            Seen.Note("world.motor-pool-lost", null, town.LabelCap + ": " + def.LabelCap + ", " + pool.AtHome + " of " + pool.Full + " left", null,
+        if (Seen.Wants("world.motor-pool-lost", null, how))
+            Seen.Note("world.motor-pool-lost", null, town.LabelCap + ": " + def.LabelCap + ", " + pool.AtHome + " of " + pool.Full + " left", how,
                 new[] { new KeyValuePair<string, double>("home", pool.AtHome), new KeyValuePair<string, double>("full", pool.Full) });
         return true;
     }

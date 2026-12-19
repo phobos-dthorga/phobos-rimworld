@@ -95,6 +95,11 @@ the aft cabin is wrecked.
 roping them in close, or landing. Shoot one down and it is wrecked. **You cannot keep a raiders' Osprey.** Setting: **Raiders may
 arrive by aircraft** (D'thorga Framework).
 
+**A raid comes by air only from a town that keeps aircraft**, with **Enemies plan their raids** and **A beaten raid weakens the town it
+came from** on (both are on to start): a large town of theirs has one to three at home, and sends only those that can fly to you and back on
+a full tank. **One you shoot down is gone from that town** until it replaces it, about fifteen days later; a town's card says how many
+vehicles it has at home.
+
 ## C-27J Spartan
 
 Leonardo's twin-turboprop transport. Research **turboprop transport** (after tiltrotor aircraft) and build it at the motor pool from

@@ -22,7 +22,8 @@ the gathering town spoiling its plan (FA29, FA36, until slice 4). **FA18's aim i
 stores, then assault"; [as built](#fa18s-aim-as-built-15-dec-2026)): D'thorga Framework 0.716.0 and Signals and Society 0.494.0. **Slice 4 is
 being built** ([its hand-off](faction-attacks-slice-4-handoff.md); [as built](#slice-4-as-built-19-dec-2026)): step 1, a town's motor pool
 kept (FA37), is built in D'thorga Framework 0.799.0 and Signals and Society 0.524.0; step 2, raid vehicles only from it (FA38), in
-Framework 0.800.0; steps 3 and 4 (air assaults from it, means lost slowing a plan) are not yet. **Slice 6, the tools, is built** ([as built](#slice-6-the-tools-as-built-19-dec-2026)): the plans
+Framework 0.800.0; step 3, air assaults only from a town's aircraft in reach (FA46), in Framework 0.801.0; step 4 (means lost
+slowing a plan) is not yet. **Slice 6, the tools, is built** ([as built](#slice-6-the-tools-as-built-19-dec-2026)): the plans
 report and the save checks' new names in phobos-modkit 1.290.0, seven save checks, the attack plan replay, and the Plans page in D'thorga
 Companion 0.199.0; two cards wait (`fa-s6-figures`, `fa-s6-replay-mark`). **Slices 4 to 6
 (the motor pool and the way in, move is the hold, the tools) have the owner's go** (card `fa-later-slices-go`,
@@ -835,7 +836,7 @@ by the session "faction attacks slice 3", on the owner's card `fa-plan-aim` [O]:
 - **Who reads it**: the town's card in Signals and Society says "Has 2 of its 3 vehicles at home" once the town is known by letters, with the
   kinds at home once familiar; its truck (MD17) and its traders' vehicle on the road (LR38) are a road vehicle at home, and the road party
   takes it whenever one is at home, in place of VehicleRaid's settlement chance each time.
-- **Setting**: none new. It sits under **Beaten raids weaken their town**, on; with it off a town's vehicles are the guess they were.
+- **Setting**: none new. It sits under **A beaten raid weakens the town it came from**, on; with it off a town's vehicles are the guess they were.
 - **Limits** [A]: a truck left parked by a road party's goods and taken does not come off the pool (it rides in no group); vehicles out on a
   raid are not marked away. Boats come with the sea's side (slice 5, FA55).
 - **Cost**: when a pool is read, a look along the pools kept; when a vehicle of another faction leaves its group, the same; once a day,
@@ -859,11 +860,33 @@ Built in Framework 0.800.0 (`src/PhobosFramework/WorldMap/MotorPoolPicks.cs`).
   nothing is patched. Watched as `vehicleraid-pool-picks` in `config/patch-watch.json`.
 - **Not in step 2**: a vehicle sent is not marked away from home while the raid lasts; it is back as soon as the raid is over, unless it
   was destroyed or taken (step 1 counts that). Marking vehicles away waits until it is needed (the hand-off's left-out list).
-- **Settings**: none new. It needs **Enemies plan their raids** (the way in from real means) and **Beaten raids weaken their town** (the
+- **Settings**: none new. It needs **Enemies plan their raids** (the way in from real means) and **A beaten raid weakens the town it came from** (the
   pools), both on to start.
 - **Cost**: once per raid or town map, the home is asked; once per vehicle VehicleRaid prepares, one look along that town's pool.
 - **Test rows**: 2782 (a raid brings only what is at home; seen `world.motor-pool-sent` raid, `world.motor-pool-refused`) and 2783 (a town's
   map; `world.motor-pool-sent` town).
+
+### Step 3: by air only from a town with aircraft in range (FA46)
+
+Built in Framework 0.801.0 (`src/PhobosFramework.Vehicles/Flight/RaiderFlight.cs`, `CompPhobosFlight.Raider.cs`).
+
+- **When a raid may come by air** [A]: with raids' means from their towns (`MotorPoolPicks.On`: **Enemies plan their raids** and **A beaten raid
+  weakens the town it came from**), the air assault's `CanUseWith` asks the raid's home (`RaidHomes.For`) and allows it only when that town has a
+  raider aircraft at home within **strike reach** of the colony's tile. The storyteller's raid is unchanged; only one of its ways of arriving is
+  closed, as the game closes drop pods to a faction without them. A raid with no home known keeps the old rule: any fit aircraft.
+- **Strike reach** [A]: half the kind's full tank's flight by Vehicle Framework's own launch figures (`ReachRule.FlightTiles`, its
+  `FuelNeededToLaunchAtDist` turned round), so it can fly home, and within half its fixed launch limit where it has one (`MotorPoolRule.StrikeReach`).
+  Measured once a kind, on a vehicle made for the purpose and thrown away; kept in memory only. Distance is the straight world-map distance between
+  the town's tile and the colony's.
+- **What comes**: the town's aircraft at home in reach, each once, at most three (the raid's existing limit); whoever does not fit walks in, as
+  before. Each remembers its town (`RaiderPlan.home`, saved as `PhobosRaiderHome`).
+- **Lost to its town**: shot down (the forced landing), scuttled by its raiders when its crew is lost, or destroyed any other way while still on its
+  raid, it comes off its town's pool (`MotorPools.Lost`, case "aircraft"), and comes back as step 1 says. Flying home over the edge it is not lost.
+- **Limits** [A]: an aircraft sent is not marked away while the raid lasts (as step 2). Fuel is not bought up or spent from the town's stores (the
+  hand-off's left-out list). An ally's supply drop by air is not from a pool.
+- **Cost**: when an air assault is weighed, one look along the home's pool and, the first time a kind is seen, one vehicle made and thrown away.
+  Nothing per tick.
+- **Test rows**: 2784 (seen `world.motor-pool-sent` air) and 2785 (`world.motor-pool-lost` aircraft).
 
 ## Slice 6, the tools, as built (19 Dec 2026)
 

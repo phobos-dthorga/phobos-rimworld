@@ -256,6 +256,12 @@
           "name": "Step 3: by air only from a town with aircraft in range",
           "rows": [
             "FA46"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.801.0"
+            }
           ]
         },
         {

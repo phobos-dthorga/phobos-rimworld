@@ -14,7 +14,7 @@ namespace Phobos.Framework.WorldMap;
 /// refused, as many of each kind as it has, so VehicleRaid moves on to its next pick, and a raid from a town with none brings none. The same holds for
 /// the vehicles standing at a town whose map is made: only what is at home. A raid with no home known (a quest's, one from no town) is VehicleRaid's
 /// as before. Nothing here makes, sizes or times a raid (src/AGENTS.md): it says which of the town's vehicles come.
-/// <para>Behind "Enemies plan their raids" (the way in from real means) and "Beaten raids weaken their town" (the pools). Soft: every member is read by
+/// <para>Behind "Enemies plan their raids" (the way in from real means) and "A beaten raid weakens the town it came from" (the pools). Soft: every member is read by
 /// name from VehicleRaid's 28 Nov 2026 build; without it nothing is patched.</para>
 /// <para>Cost: once per raid or town map, the home asked; once per vehicle VehicleRaid prepares, one look along the town's pool.</para>
 /// </summary>
@@ -29,7 +29,9 @@ public static class MotorPoolPicks
     [ThreadStatic] static Dictionary<ThingDef, int>? sent;
     [ThreadStatic] static bool raid;
 
-    static bool On => FrameworkMod.Settings.factionsPlanAttacks && MotorPools.On;
+    /// <summary>Whether raids' means come from their towns' pools: "Enemies plan their raids" and "A beaten raid weakens the town it came from" both on.
+    /// Read by the vehicles' air assault too (FA46).</summary>
+    public static bool On => FrameworkMod.Settings.factionsPlanAttacks && MotorPools.On;
 
     internal static void Begin(Settlement? home, bool forRaid)
     {

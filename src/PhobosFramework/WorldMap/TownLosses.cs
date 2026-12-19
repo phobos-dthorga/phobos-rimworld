@@ -18,7 +18,7 @@ namespace Phobos.Framework.WorldMap;
 /// their way in (<see cref="ShotDown"/>), and the Radio Framework reads <see cref="Weakened"/> for its news (LM5). The losses fade over <see cref="TownLossRule.RecoverDays"/>, worked out from the time,
 /// never ticked. While they last, the town's pane says so, and a town whose map is made in that time (the player attacks or visits) has fewer
 /// defenders (<see cref="ThinDefenders"/>). Others hear of each loss through <see cref="Lost"/>: the Radio Framework takes a share of the town's
-/// radio savings. Behind the setting "Beaten raids weaken their town", on by default.
+/// radio savings. Behind the setting "A beaten raid weakens the town it came from", on by default.
 /// <para>It changes nothing about a raid: the storyteller chose it, and this deals with what follows (src/AGENTS.md). Saved in the Framework's part
 /// store by world object and thing ID, so a save keeps no reference to a raider long gone.</para>
 /// <para>Cost: once per raid, one note per raider; once per raider lost or gone, one look along a short list; when a town's map is made, one sum.

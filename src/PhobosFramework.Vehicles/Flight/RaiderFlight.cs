@@ -2,7 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Vehicles.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
+using RimWorld.Planet;
 using UnityEngine;
 using Vehicles;
 using Verse;
@@ -24,6 +27,9 @@ public class PhobosRaiderAircraftExtension : DefModExtension
 /// owner's answers of 19 Nov 2026): one of the game's own ways for raiders to arrive, as drop pods are, so raid points are unchanged. Each
 /// aircraft of ours fit for the faction comes in over the edge with the raiders aboard, puts them down by one of three ways chosen by chance,
 /// and leaves the way it came. Whoever does not fit walks in from that edge. Off with the player's setting.
+/// <para>By air only from a town with aircraft in reach (Framework 0.801.0; FA46 in docs/development/faction-attacks.md, slice fa-s4): with raids'
+/// means from their towns (<see cref="MotorPoolPicks.On"/>), a raid whose home town is known comes this way only when that town has a raider
+/// aircraft at home within strike reach of the colony, and it brings those, no more. A raid with no home known is as before.</para>
 /// </summary>
 public class PawnsArrivalModeWorker_PhobosAirAssault : PawnsArrivalModeWorker
 {
@@ -32,7 +38,8 @@ public class PawnsArrivalModeWorker_PhobosAirAssault : PawnsArrivalModeWorker
 
     public override bool CanUseWith(IncidentParms parms) =>
         VehicleSystemsMod.Settings.raidersArriveByAir && !VehicleSystemsMod.Settings.showOnly && base.CanUseWith(parms)
-        && parms.faction is { def.humanlikeFaction: true } faction && RaiderFlight.AircraftFor(faction) != null;
+        && parms.faction is { def.humanlikeFaction: true } faction && RaiderFlight.AircraftFor(faction) != null
+        && (RaiderFlight.PoolHome(parms) is not { } home || RaiderFlight.HomeAircraft(home, parms.target as Map).Count > 0);
 
     public override bool TryResolveRaidSpawnCenter(IncidentParms parms) =>
         new PawnsArrivalModeWorker_EdgeWalkIn { def = def }.TryResolveRaidSpawnCenter(parms);
@@ -41,10 +48,20 @@ public class PawnsArrivalModeWorker_PhobosAirAssault : PawnsArrivalModeWorker
     {
         Map map = (Map)parms.target;
         var left = pawns.ToList();
+        // FA46: from a known home, only the aircraft it has at home in reach, each once.
+        Settlement? home = RaiderFlight.PoolHome(parms);
+        List<VehicleDef>? kept = home != null ? RaiderFlight.HomeAircraft(home, map) : null;
+        int flown = 0;
         for (int i = 0; i < MostAircraft && left.Count > 0; i++)
         {
-            if (!RaiderFlight.Launch(parms, map, left, i)) break;
+            VehicleDef? pick = kept == null ? null : i < kept.Count ? kept[i] : null;
+            if (kept != null && pick == null) break;
+            if (!RaiderFlight.Launch(parms, map, left, i, pick, home)) break;
+            flown++;
         }
+        if (home != null && Seen.Wants("world.motor-pool-sent", null, "air"))
+            Seen.Note("world.motor-pool-sent", null, home.LabelCap + ": " + flown + " of " + kept!.Count + " aircraft in reach", "air",
+                new[] { new KeyValuePair<string, double>("sent", flown) });
         // Whoever did not fit walks in from the edge the aircraft came over, as the game's own walk-in puts them.
         foreach (Pawn pawn in left)
         {
@@ -89,6 +106,61 @@ public static class RaiderFlight
                 && (props.canHover || !landing && d.GetModExtension<PhobosAirdropExtension>() is { onlyWithStockSetting: false }))
             .ToList();
 
+    /// <summary>A raid's home town when its means come from its town's pool (FA46), else null: the old way, any fit aircraft.</summary>
+    public static Settlement? PoolHome(IncidentParms parms) => MotorPoolPicks.On ? RaidHomes.For(parms) : null;
+
+    /// <summary>
+    /// The raider aircraft a town has at home that could reach the map's tile and come back (Framework 0.801.0; FA46): of the kinds fit for its
+    /// faction, each counted as many times as it has, within half a full tank's flight (<see cref="StrikeReachOf"/>). Empty with no map.
+    /// </summary>
+    public static List<VehicleDef> HomeAircraft(Settlement town, Map? map)
+    {
+        var found = new List<VehicleDef>();
+        if (map == null || town.Faction is not { } faction) return found;
+        List<VehicleDef> fit = Fit(faction);
+        if (fit.Count == 0) return found;
+        double tiles = Find.WorldGrid.ApproxDistanceInTiles(town.Tile, map.Tile);
+        foreach (ThingDef def in MotorPools.AtHome(town))
+        {
+            if (def is VehicleDef aircraft && fit.Contains(aircraft) && MotorPoolRule.InReach(tiles, StrikeReachOf(aircraft, faction))) found.Add(aircraft);
+        }
+        return found;
+    }
+
+    /// <summary>Each kind's strike reach, measured once (derived, never saved).</summary>
+    static readonly Dictionary<VehicleDef, double> strikeReach = new();
+
+    /// <summary>
+    /// How far, in tiles, a raider aircraft of this kind may come from (Framework 0.801.0; FA46): half its full tank's flight by Vehicle Framework's own
+    /// launch figures (<see cref="ReachRule.FlightTiles"/>), so it can go home, and within half its fixed launch limit if it has one
+    /// (<see cref="MotorPoolRule.StrikeReach"/>). Measured once a kind on a vehicle made for the purpose and thrown away. One that burns nothing it can
+    /// measure reaches anywhere its limit allows.
+    /// </summary>
+    public static double StrikeReachOf(VehicleDef def, Faction faction)
+    {
+        if (strikeReach.TryGetValue(def, out double reach)) return reach;
+        reach = double.PositiveInfinity;
+        VehiclePawn? vehicle = null;
+        try
+        {
+            vehicle = VehicleSpawner.GenerateVehicle(def, faction);
+            if (vehicle?.CompVehicleLauncher is { } launcher)
+            {
+                double full = vehicle.CompFueledTravel is { } fuel
+                    ? ReachRule.FlightTiles(fuel.FuelCapacity, launcher.FlightSpeed, fuel.ConsumptionRatePerTickRaw, launcher.FuelConsumptionWorldMultiplier)
+                    : 0;
+                int limit = launcher.FixedMaxDistance;
+                reach = MotorPoolRule.StrikeReach(full > 0 ? full : double.PositiveInfinity, limit > 0 && limit < int.MaxValue ? limit : 0);
+            }
+        }
+        finally
+        {
+            if (vehicle is { Destroyed: false }) vehicle.Destroy();
+        }
+        strikeReach[def] = reach;
+        return reach;
+    }
+
     /// <summary>Degrees between the bearings of a raid's aircraft, so they come in side by side (authored).</summary>
     const float SpreadDegrees = 12f;
 
@@ -106,12 +178,13 @@ public static class RaiderFlight
 
     /// <summary>
     /// Makes one aircraft for the raid, crews it with two of the faction's people, seats as many of <paramref name="left"/> as fit (taking
-    /// them out of it), and brings it in over the edge, flying. False when it could not, with nobody taken.
+    /// them out of it), and brings it in over the edge, flying. False when it could not, with nobody taken. <paramref name="pick"/> is a kind its
+    /// <paramref name="home"/> town has at home (FA46), which it remembers, so losing it counts against that town; without one, any fit kind.
     /// </summary>
-    public static bool Launch(IncidentParms parms, Map map, List<Pawn> left, int index)
+    public static bool Launch(IncidentParms parms, Map map, List<Pawn> left, int index, VehicleDef? pick = null, Settlement? home = null)
     {
         Faction faction = parms.faction;
-        if (AircraftFor(faction) is not { } def) return false;
+        if ((pick ?? AircraftFor(faction)) is not { } def) return false;
         VehiclePawn vehicle = VehicleSpawner.GenerateVehicle(def, faction);
         if (vehicle?.GetComp<CompPhobosFlight>() is not { } flight)
         {
@@ -153,7 +226,7 @@ public static class RaiderFlight
             packed.stackCount = seated.Count + vehicle.def.GetModExtension<PhobosAirdropExtension>()!.raiderSpareChutes;
             vehicle.inventory.innerContainer.TryAdd(packed);
         }
-        flight.BeginRaid(chutes ? RaidLanding.Parachute : RaidLandingRule.Choose(Rand.Value));
+        flight.BeginRaid(chutes ? RaidLanding.Parachute : RaidLandingRule.Choose(Rand.Value), pick != null ? home : null);
         return true;
     }
 
@@ -316,6 +389,8 @@ public class RaiderPlan : IExposable
     /// <summary>It brings somebody to work, not a raid (Framework 0.454.0): where.</summary>
     public bool visit;
     public IntVec3 near = IntVec3.Invalid;
+    /// <summary>The town it came from, by its world-object ID, when it is one its town keeps (Framework 0.801.0; FA46): -1 for any other.</summary>
+    public int home = -1;
 
     public void ExposeData()
     {
@@ -326,5 +401,6 @@ public class RaiderPlan : IExposable
         Scribe_Values.Look(ref exitZ, "exitZ");
         Scribe_Values.Look(ref visit, "visit");
         Scribe_Values.Look(ref near, "near", IntVec3.Invalid);
+        Scribe_Values.Look(ref home, "PhobosRaiderHome", -1);
     }
 }

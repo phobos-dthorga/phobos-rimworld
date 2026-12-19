@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.801.0] - 2026-12-20 - Draft
+
+Slice fa-s4.3, step 3 of slice fa-s4 (FA46 of the faction attacks record): raids by air come from a town's own aircraft. The strike reach (half a
+full tank's flight, so it can go home) is the agent's figure, for the owner to revise. No setting is new or has a new default: it needs Enemies
+plan their raids and A beaten raid weakens the town it came from, both on to start, as well as Raiders may arrive by aircraft.
+
+### Changed
+
+- **Raiders come by air only from a town that keeps aircraft in reach**: a raid whose town is known arrives by aircraft only when that town has
+  a raider aircraft at home that can fly to your colony and back on a full tank, and it brings only those, at most three. Otherwise its raid
+  comes another way. A raid whose town is not known can still come by air, as before.
+- **A raider aircraft shot down, scuttled or destroyed is lost to its town**, which gets one back about every 15 days. One that flies home over
+  the edge is not lost.
+
+### Save compatibility
+
+- Safe mid-game. A raiders' aircraft already in the air when this version loads belongs to no town, so losing it costs none.
+
+### For modders
+
+- RaiderFlight.PoolHome, HomeAircraft and StrikeReachOf; Launch and CompPhobosFlight.BeginRaid take the town's pick and home as optional
+  arguments; RaiderPlan.home (saved as PhobosRaiderHome, -1 for none); MotorPools.Lost takes an optional case for its note; MotorPoolPicks.On is
+  public.
+
 ## [0.800.0] - 2026-12-20 - Draft
 
 Slice fa-s4.2, step 2 of slice fa-s4 (FA38 of the faction attacks record): with VehicleRaid Framework, a raid's vehicles and a town's own come

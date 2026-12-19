@@ -26,7 +26,7 @@ public sealed record TownVehicleGuess(int About, float Chance, IReadOnlyList<str
 /// which only ever softens). Raids are never touched: the storyteller chose them.
 /// <para>A soft dependency: every member is read by name from its 28 Nov 2026 build (VRF_CaravanBudgetUtility.GetBudget, VRF_ContextVehicleCandidates.GetEligible,
 /// Patch_CaravanAmbushVehicleInjector.BuildSpawnList, VRF_ModSettings.SettlementVehicleSpawnChance, LordJob_VehicleRaid.naturalRaidLord); without the mod each
-/// lookup is null and nothing changes. Behind "Beaten raids weaken their town", whose losses it reads.</para>
+/// lookup is null and nothing changes. Behind "A beaten raid weakens the town it came from", whose losses it reads.</para>
 /// <para>Cost: the budget, one sum when a town's map is made; a guess, one seeded roll of its list when a town's sheet is read; a vehicle's town, one look
 /// along a short list, kept for a game hour.</para>
 /// </summary>

@@ -17,7 +17,7 @@ one was, so a later session can pick up wherever this one stops.
   raider aircraft. Its build read is the 28 Nov 2026 one in `.local/decompiled/VehicleRaidFramework-1.7-2026-11-28/`.
 - **Every saved key is pinned**: `tests/test_attack_plan_save_keys.py`. The motor pools and a plan's means get their keys there in the same
   commit. The plan's empty campaign and commander are never repurposed.
-- **No new setting** [A]: the kept motor pool, and what it loses, sit under **Beaten raids weaken their town** (`beatenRaidsWeaken`, on),
+- **No new setting** [A]: the kept motor pool, and what it loses, sit under **A beaten raid weakens the town it came from** (`beatenRaidsWeaken`, on),
   which already sizes a town's vehicles by its losses (VR12, VR13); the way in from real means and means lost slowing a plan sit under
   **Enemies plan their raids** (`factionsPlanAttacks`, on), as the record's settings table says. Tell the owner if this changes.
 - **Nothing per tick.** A pool's vehicles coming back are worked out from the time when the pool is read; a plan's means are looked at in the

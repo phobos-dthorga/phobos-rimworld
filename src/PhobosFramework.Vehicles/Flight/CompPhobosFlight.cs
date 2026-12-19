@@ -390,6 +390,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     public override void OnDestroy()
     {
         base.OnDestroy();
+        // Framework 0.801.0 (FA46): a raiders' aircraft destroyed while still on its raid is lost to its town (one gone home has no plan by now).
+        LostToHome();
         FlightRegistry.Remove(this);
     }
 
@@ -1460,6 +1462,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             if (IsRaider)
             {
                 // Framework 0.157.0: a raiders' aircraft that comes down is always a wreck, never a prize (the owner's choice).
+                LostToHome();
                 raider = null;
                 Seen.Note("aircraft.raider", v, variant: "shot-down");
                 Messages.Message("PhobosFlight_MsgRaiderDown".Translate(who, (v.Faction?.Name ?? "").Named("FACTION")).Resolve(), new TargetInfo(cell, v.Map),

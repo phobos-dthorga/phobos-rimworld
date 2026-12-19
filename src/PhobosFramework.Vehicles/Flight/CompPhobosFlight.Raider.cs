@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Dispatches;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using SmashTools;
@@ -44,9 +45,10 @@ public partial class CompPhobosFlight
     void ExposeRaider() => Scribe_Deep.Look(ref raider, "PhobosFlight_Raider");
 
     /// <summary>Starts a raid: just come in over the edge (FlightArrival.EnterAt), it keeps that point to leave by and goes for its spot.</summary>
-    public void BeginRaid(RaidLanding mode)
+    /// <param name="home">The town that keeps it (FA46), or null.</param>
+    public void BeginRaid(RaidLanding mode, Settlement? home = null)
     {
-        raider = new RaiderPlan { mode = mode, stage = RaiderStage.Inbound, exitX = x, exitZ = z };
+        raider = new RaiderPlan { mode = mode, stage = RaiderStage.Inbound, exitX = x, exitZ = z, home = home?.ID ?? -1 };
         Seen.Note("aircraft.raider", Vehicle, variant: "arrived");
         PlanApproach();
     }
@@ -211,10 +213,28 @@ public partial class CompPhobosFlight
         v.Destroy(DestroyMode.Vanish);
     }
 
+    /// <summary>
+    /// It is lost to the town that keeps it (Framework 0.801.0; FA46): shot down, scuttled or destroyed, never when it goes home over the edge. Once:
+    /// its home is forgotten after.
+    /// </summary>
+    void LostToHome()
+    {
+        if (raider is not { home: >= 0 } plan) return;
+        int id = plan.home;
+        plan.home = -1;
+        foreach (Settlement town in Find.WorldObjects.Settlements)
+        {
+            if (town.ID != id) continue;
+            MotorPools.Lost(town, Vehicle.def, "aircraft");
+            return;
+        }
+    }
+
     /// <summary>Its crew lost on the ground: its raiders wreck it rather than leave it to be taken (the owner's choice).</summary>
     void Scuttle()
     {
         VehiclePawn v = Vehicle;
+        LostToHome();
         raider = null;
         Seen.Note("aircraft.raider", v, variant: "scuttled");
         bool hostile = v.Faction != null && v.Faction.HostileTo(Faction.OfPlayer);
