@@ -11,7 +11,7 @@
       "name": "The trailer: a held machine on a tri-axle tag trailer, driven on and off, chained, drawn on its deck, weighed as the hitch weighs; towed vehicles tell other mods they moved",
       "state": "firm",
       "go": "waits",
-      "waits": ["the trailer's picture, a paid pick", "the aircraft holds' weighing fix (LL16), a change of its own"],
+      "waits": ["the trailer's picture, a paid pick"],
       "rows": ["LL1-LL12"]
     },
     {

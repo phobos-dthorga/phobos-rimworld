@@ -183,8 +183,13 @@ public static class Airdrop
         return kg <= 0 ? 0 : (int)Math.Ceiling(kg / ParachuteRule.BundleKilograms);
     }
 
-    /// <summary>The vehicle's weight for a platform: Vehicle Framework's mass stat, as the C-17's own hold weighs it.</summary>
-    public static float VehicleKg(VehiclePawn held) => held.GetStatValue(VehicleStatDefOf.Mass);
+    /// <summary>
+    /// A held vehicle's weight, kilograms, for a hold's limit, a drop platform's, a low extraction's and the carrier's own weight: our own
+    /// figure, as the hitch weighs a towed vehicle (<see cref="CompPhobosSling.LoadKilograms"/>: empty, its cargo, the people aboard and what
+    /// it carries). Framework 0.797.1 (low loader LL16): it was Vehicle Framework's mass stat, an abstract figure (760 for the 21,300 kg
+    /// Fossor), so a Fossor passed the C-27J's 8,600 kg hold, while every limit it is held to is a real figure in kilograms.
+    /// </summary>
+    public static float VehicleKg(VehiclePawn held) => (float)CompPhobosSling.LoadKilograms(held);
 
     /// <summary>What it would drop now and what it would hold back for want of parachutes, in words; or why it cannot drop at all.</summary>
     public static string? Refusal(VehiclePawn v, out string summary)

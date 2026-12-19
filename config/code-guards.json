@@ -779,6 +779,15 @@
       "files": [
         "src/PhobosFramework/Plants/Pipes/**/*.cs"
       ]
+    },
+    {
+      "id": "vehicle-weight-our-figure",
+      "rule": "A vehicle is weighed by our own figure, in kilograms, as the hitch weighs it; never by Vehicle Framework's mass stat, an abstract figure (760 for the 21,300 kg Fossor) that let a Fossor into the C-27J's 8,600 kg hold (the owner's card ll-aircraft-hold-weight, 19 Dec 2026; low loader LL16, Framework 0.797.1).",
+      "use": "CompPhobosSling.LoadKilograms (src/PhobosFramework.Vehicles/Sling/CompPhobosSling.cs), or Airdrop.VehicleKg for a held vehicle; the record is docs/development/vehicle-low-loader.md",
+      "pattern": "VehicleStatDefOf\\.Mass\\b",
+      "files": [
+        "src/**/*.cs"
+      ]
     }
   ]
 }

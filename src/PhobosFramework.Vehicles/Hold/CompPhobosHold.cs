@@ -92,7 +92,12 @@ public sealed class CompPhobosHold : VehicleComp, IThingHolder, IVehicleCarriedL
         if (held.Count >= Props.slots) return "PhobosHold_RefuseFull".Translate(who).Resolve();
         float kg = Airdrop.VehicleKg(other);
         if (!HoldRule.Takes(kg, CarriedKilograms, Props.maxKg))
+        {
+            // Framework 0.797.1 (LL16): weighed by our own figure, so the figure noted is the real one the limit refused.
+            if (Seen.Wants("vehicle.hold-weight", other, "refused"))
+                Seen.Note("vehicle.hold-weight", other, other.def.defName, "refused", new[] { new KeyValuePair<string, double>("kilograms", kg) });
             return "PhobosHold_RefuseTooHeavy".Translate(load, kg.ToString("0").Named("KILOGRAMS"), (Props.maxKg - CarriedKilograms).ToString("0").Named("ROOM")).Resolve();
+        }
         if (!other.OccupiedRect().ExpandedBy(Mathf.CeilToInt(Props.rampReachCells)).Contains(RampCell()))
             return "PhobosHold_RefuseNotAtRamp".Translate(load, who).Resolve();
         int crew = other.AllPawnsAboard.Count;
@@ -131,6 +136,9 @@ public sealed class CompPhobosHold : VehicleComp, IThingHolder, IVehicleCarriedL
             VehicleRoleHandler? seat = v.handlers.FirstOrDefault(h => h.role.HandlingTypes == 0 && h.AreSlotsAvailable);
             if (seat == null || !v.TryAddPawn(pawn, seat)) GenPlace.TryPlaceThing(pawn, other.Position, other.Map, ThingPlaceMode.Near);
         }
+        if (Seen.Wants("vehicle.hold-weight", other, "loaded"))
+            Seen.Note("vehicle.hold-weight", other, other.def.defName, "loaded",
+                new[] { new KeyValuePair<string, double>("kilograms", Airdrop.VehicleKg(other)) });
         Map map = other.Map;
         other.DeSpawn(DestroyMode.Vanish);
         map.GetDetachedMapComponent<VehiclePositionManager>()?.ReleaseClaimed(other);

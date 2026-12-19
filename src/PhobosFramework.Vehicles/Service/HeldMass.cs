@@ -9,8 +9,8 @@ namespace Phobos.VehicleSystems;
 /// What another mod's own hold carries, as weight our engine model counts (Framework 0.254.0; the owner's card of 23 Nov 2026: the C-17
 /// Globemaster's hold keeps the vehicles loaded into it in a comp of its own, outside the cargo, so a laden C-17 flew as if empty). A loadout
 /// names such comps by their full type names (<see cref="PhobosVehicleLoadoutDef.heldMassComps"/>); every thing each holds counts: a
-/// vehicle by its own mass stat (cargo included, as the C-17's own sum takes it), a pawn by its mass, anything else by its mass times its
-/// count. Matched by name, so no reference to the other mod's assembly is needed, and a comp missing from a later version weighs nothing.
+/// vehicle by its kilograms as our engine model weighs it (since the fault-read of 25 Nov 2026; the C-17's own sum uses Vehicle Framework's
+/// mass stat, on each author's own scale), a pawn by its mass, anything else by its mass times its count. Matched by name, so no reference to the other mod's assembly is needed, and a comp missing from a later version weighs nothing.
 /// </summary>
 public static class HeldMass
 {

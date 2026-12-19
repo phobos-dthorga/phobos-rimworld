@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.797.1] - 2026-12-19 - Draft
+
+A fix: aircraft holds weigh a vehicle by its real weight (the low loader's record, row LL16; the owner's card ll-aircraft-hold-weight,
+"Yes, as a change of its own"). No setting is new or has a new default.
+
+### Fixed
+
+- **An aircraft's hold weighs a vehicle by its real weight**, in kilograms, as a tow and the vehicle's own Systems tab do: empty, its
+  cargo, the people aboard and anything it carries. It used Vehicle Framework's mass figure, which is far smaller (760 for the
+  21,300 kg Fossor), so a vehicle that fitted the Osprey's or the C-27J's hold by size was let in at nearly any weight. The same weight
+  now counts toward the aircraft's own, decides whether a held vehicle may go out on a parachute platform or by low extraction, and is
+  the figure on the Hold tab.
+
+### Save compatibility
+
+- Safe mid-game; nothing in a save changes. A vehicle already in a hold stays there even if it is now over the hold's limit, and the
+  aircraft flies with that vehicle's real weight from the moment the save loads; unload it from the Hold tab to lighten the aircraft.
+
+### For modders
+
+- Airdrop.VehicleKg now returns CompPhobosSling.LoadKilograms. A code guard, vehicle-weight-our-figure, refuses any new use of
+  VehicleStatDefOf.Mass in our code; weigh a vehicle with CompPhobosSling.LoadKilograms.
+
 ## [0.797.0] - 2026-12-19 - Draft
 
 The owner's answers to step 2's two cards (slice ms-s3.3): the generator halls' radiator fan stays as built, and a radioisotope generator now

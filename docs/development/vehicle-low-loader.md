@@ -1,6 +1,7 @@
 # The low loader trailer (19 Dec 2026)
 
-**Status (19 Dec 2026):** design only; nothing is built. Three slices (`ll-s1`, `ll-s2`, `ll-s3`) in `config/designs/ll.json`.
+**Status (19 Dec 2026):** the trailer is a design only. Built apart from it: **LL16**, the aircraft holds weighing a vehicle by our own
+figures (D'thorga Framework 0.797.1), which `ll-s1` reuses. Three slices (`ll-s1`, `ll-s2`, `ll-s3`) in `config/designs/ll.json`.
 The owner answered all nine first cards the same day ([their choices](#the-owners-choices)), and the name card `ll-brand` after them: **Haulwright**.
 Every slice waits on a go.
 
@@ -42,8 +43,9 @@ By card, 19 Dec 2026 (`ll-brand` the same day, after the first nine). Every opti
   which for the Fossor is **760**, while the hitch and the engine weigh a vehicle by our own figures (`CompPhobosSling.LoadKilograms`): the
   Fossor's **21,300 kg**. Reused as it is, the hold would tell the truck it pulls an excavator weighing less than a small car. **The low
   loader weighs its machine as the hitch weighs a towed vehicle** (LL5; the owner's answer to `ll-weight`). **The aircraft holds are fixed too,
-  as a change of their own** (the owner's answer to `ll-aircraft-hold-weight`; LL16): a 21-tonne Fossor passes the C-27J's 8,600 kg limit today, by
-  weight.
+  as a change of their own** (the owner's answer to `ll-aircraft-hold-weight`; LL16, **done** in Framework 0.797.1): by weight, a 21-tonne Fossor
+  passed the C-27J's 8,600 kg limit. (The Fossor itself was always refused there by size, 3 by 4 cells in a 2 by 5 hold [code]; the fault reached
+  every vehicle that fits by size, and the aircraft's own weight, which counted a held vehicle by the same small figure.)
 - **No truck of ours is a heavy-haulage prime mover** [code]. Our heaviest is the Talus tipper: 10,000 kg empty, 220 kW. A laden low loader
   behind it is about 27,000 kg (LL6), nearly three times its own weight. The hitch already allows an over-heavy tow and says so plainly first
   (Framework 0.185.0) [code], so the Talus can take it and will be slow on hills. A prime mover of our own, with a gooseneck low loader,
@@ -112,7 +114,7 @@ trailer**, which fits the hitch we have, and the strict low loader on a fifth wh
 | **LL13** | The logbook | The machine's trips log records the distance it was carried, apart from the distance it drove (`ll-s2`) [A] |
 | **LL14** | Contracts and mines | Fossor slice F5's contracts and world industry's mines reckon a machine's journey at the trailer's speed when one is on hand (`ll-s2`) [A] |
 | **LL15** | A prime mover and a low loader on a fifth wheel | A tractor unit of our own, a gooseneck semitrailer whose front rests on it, part of the load's weight on its driven axles as grip, as an articulated rear half's is today (`drivenAxle`) [code]. Wanted by the owner (`ll-coupling`: both) [O]; slice `ll-s3`, after the tag trailer. The honest home of the sketch's "weight passed to the tractor". Its figures, and whether its gooseneck comes off so a machine drives on from the front, are planned when that slice is opened [A] |
-| **LL16** | The aircraft holds weigh by our figures | The owner's answer to `ll-aircraft-hold-weight` [O]: "Yes, as a change of its own". The holds weigh a vehicle by `CompPhobosSling.LoadKilograms`, as the hitch does, instead of `Airdrop.VehicleKg`. **Not a slice of this project**: a fix of its own in D'thorga Framework, with its own changelog entry, which `ll-s1` then reuses |
+| **LL16** | The aircraft holds weigh by our figures | The owner's answer to `ll-aircraft-hold-weight` [O]: "Yes, as a change of its own". The holds weigh a vehicle by `CompPhobosSling.LoadKilograms`, as the hitch does, instead of `Airdrop.VehicleKg`. **Not a slice of this project**: a fix of its own in D'thorga Framework, with its own changelog entry, which `ll-s1` then reuses. **Done** (Framework 0.797.1): `Airdrop.VehicleKg` now returns `CompPhobosSling.LoadKilograms`, so every caller weighs by our figures: the hold's limit and its tab, the carrier's own weight, the drop platforms' limits (parachutes), and a low extraction's; a code guard (`vehicle-weight-our-figure`) refuses a new use of the mass stat; test row 2773 [code] |
 
 **How loading goes** [A]:
 
@@ -149,7 +151,7 @@ sees it coming, and it is a loss of time, not of the machine.
 
 | Slice | What | Rows | Waits on | Done when |
 | --- | --- | --- | --- | --- |
-| **ll-s1** | The trailer: a held machine on a tri-axle tag trailer, driven on and off, chained, drawn on its deck, weighed as the hitch weighs; towed vehicles tell other mods they moved | LL1-LL12 | A go; the trailer's picture (a paid pick); the aircraft holds' weighing fix (LL16), which it reuses | A Fossor rides to another tile with its tracks' wear unchanged |
+| **ll-s1** | The trailer: a held machine on a tri-axle tag trailer, driven on and off, chained, drawn on its deck, weighed as the hitch weighs; towed vehicles tell other mods they moved | LL1-LL12 | A go; the trailer's picture (a paid pick). The aircraft holds' weighing fix (LL16), which it reuses, is done | A Fossor rides to another tile with its tracks' wear unchanged |
 | **ll-s2** | A machine that cannot move, winched aboard; the logbook's carried distance; contracts and mines that reckon the trailer's speed | LL7, LL13, LL14 | `ll-s1`; a go; Fossor slice F5 for the contracts | A Fossor with a thrown track is brought home |
 | **ll-s3** | A prime mover and a gooseneck low loader on its fifth wheel, the load's weight on its driven axles | LL15 | `ll-s1`; a go; its own plan and cards when opened; two pictures (the prime mover, the low loader) | A Fossor crosses the world behind our own prime mover, faster up hills than behind a Talus |
 

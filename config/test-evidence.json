@@ -830,6 +830,7 @@
     "2753": ["vehicles.tool-renewed"],
     "2755": [{"key": "vehicles.tool-arm.drawn", "variant": "Tucked"}, {"key": "vehicles.tool-arm.drawn", "variant": "Working"}, {"key": "vehicles.tool-arm.drawn", "variant": "Stretched"}],
     "2756": [{"key": "vehicles.house-look.drawn", "variant": "GradeControl"}],
+    "2773": {"parts": {"loaded by its real weight": [{"key": "vehicle.hold-weight", "variant": "loaded", "expect": {"kilograms": "> 100"}}], "refused by its real weight": [{"key": "vehicle.hold-weight", "variant": "refused", "expect": {"kilograms": "> 3000"}}]}},
     "2766": {"parts": {"rock is broken out": [{"key": "vehicles.quarry-mined", "variant": "Digging", "expect": {"yield": "> 0"}}], "it goes into the truck": [{"key": "vehicles.quarry-loaded", "detail": "Phobos_Tipper", "expect": {"units": "> 0", "kg": "> 0"}}]}},
     "2767": [{"key": "vehicles.quarry-mined", "expect": {"share": "0.89..0.91"}}],
     "2768": ["vehicles.tool-swapped"],
