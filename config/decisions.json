@@ -182,32 +182,6 @@
       ]
     },
     {
-      "id": "rv-heard-saved",
-      "question": "Save what the colony has heard of each town's goods?",
-      "context": "The Ledger's Industry page shows what you have heard of each town's goods. That is kept only while the game runs, so after every load the page is empty until the quadrum's pass ends, up to 15 days, and a town heard of in an earlier quadrum but not this one stays missing.",
-      "options": [
-        {
-          "id": "save",
-          "label": "Save it",
-          "detail": "One line a town in the save, as the rest of world industry is kept; the page reads the same after a load"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it",
-          "detail": "The page fills again as towns are heard of; nothing more in the save"
-        },
-        {
-          "id": "fill-at-load",
-          "label": "Fill it at a load",
-          "detail": "Not saved, but worked out once as a game loads from what is in reach now; older hearings are still lost"
-        }
-      ],
-      "lean": "save",
-      "why": "It is a history, not something worked out again, so a load loses it for good; a line a town is small",
-      "from": "docs/development/mid-work-review-2026-12-20.md",
-      "asked": "2026-12-20"
-    },
-    {
       "id": "rv-marine-radar-land",
       "question": "Should high ground hide a boat from a carried marine radar?",
       "context": "A vehicle's ground radar loses a contact behind high ground. Its marine radar, looking for boats, has no such test, so a boat behind a headland or an island is still seen. Real marine radar is line of sight.",

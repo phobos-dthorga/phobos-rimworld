@@ -20,7 +20,7 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
     /// <summary>The last closed quadrum the pass finished, and the one it is working through with its next step (1 to 4; 0 when idle).</summary>
     internal int doneFor = -1, passFor = -1, step;
     List<string> usualKeys = new(), usualLines = new(), dealLines = new(), pendingLines = new(), priceKeys = new(), priceLines = new(), broughtKeys = new(),
-        broughtLines = new();
+        broughtLines = new(), heardKeys = new(), heardLines = new();
 
     public GameComponent_PhobosIndustry(Game game)
     {
@@ -29,11 +29,17 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
         WorldIndustry.NewGame();
     }
 
+    /// <summary>What the save held of towns heard of, until it is read (<see cref="WorldIndustry.ReadHeard"/>); empty afterwards.</summary>
+    internal List<string> HeardKeys => heardKeys;
+    internal List<string> HeardLines => heardLines;
+
     public static GameComponent_PhobosIndustry? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosIndustry>();
 
     public override void ExposeData()
     {
         base.ExposeData();
+        // Lines a load could not read yet are written again as they came, and stay waiting after the save.
+        List<string> unreadKeys = heardKeys, unreadLines = heardLines;
         if (Scribe.mode == LoadSaveMode.Saving)
         {
             usualKeys = world.Usual.Keys.ToList();
@@ -43,6 +49,7 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
             (priceKeys, priceLines) = world.Prices.ToLines();
             broughtKeys = world.BroughtUsual.Keys.ToList();
             broughtLines = broughtKeys.Select(key => world.BroughtUsual[key].ToLine()).ToList();
+            (heardKeys, heardLines) = WorldIndustry.HeardLines(heardKeys, heardLines);
         }
         Scribe_Values.Look(ref doneFor, "PhobosIndustry_DoneFor", -1);
         Scribe_Values.Look(ref passFor, "PhobosIndustry_PassFor", -1);
@@ -57,6 +64,10 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
         // Slice 2, piece 6 (Radio 0.520.0): each town's usual share brought by its deals. An older save has none: each town's first deals set it.
         Scribe_Collections.Look(ref broughtKeys!, "PhobosIndustry_BroughtTowns", LookMode.Value);
         Scribe_Collections.Look(ref broughtLines!, "PhobosIndustry_Brought", LookMode.Value);
+        // Radio 0.525.0 (the owner's card rv-heard-saved, "Save it"): what the colony has heard of each town's goods, one line a town, so the
+        // Ledger's Industry page reads the same after a load. An older save has none: the page fills again as towns are heard of.
+        Scribe_Collections.Look(ref heardKeys!, "PhobosIndustry_HeardTowns", LookMode.Value);
+        Scribe_Collections.Look(ref heardLines!, "PhobosIndustry_Heard", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             world.Usual.Clear();
@@ -68,7 +79,11 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
             world.BroughtUsual.Clear();
             for (int i = 0; i < System.Math.Min(broughtKeys?.Count ?? 0, broughtLines?.Count ?? 0); i++)
                 if (!string.IsNullOrEmpty(broughtKeys![i])) world.BroughtUsual[broughtKeys[i]] = GoodsUsual.FromLine(broughtLines![i]);
+            // Kept as read until the families are known (they are, but for a load before the game's own start-up has finished), then read once.
+            (heardKeys, heardLines) = (heardKeys ?? new List<string>(), heardLines ?? new List<string>());
+            WorldIndustry.ReadHeard(this);
         }
+        if (Scribe.mode == LoadSaveMode.Saving) (heardKeys, heardLines) = (unreadKeys, unreadLines);
         if (Scribe.mode is LoadSaveMode.Saving or LoadSaveMode.PostLoadInit)
             (usualKeys, usualLines, dealLines, pendingLines, priceKeys, priceLines, broughtKeys, broughtLines) =
                 (new List<string>(), new List<string>(), new List<string>(), new List<string>(), new List<string>(), new List<string>(), new List<string>(),
@@ -133,6 +148,40 @@ public static class WorldIndustry
         Version++;
     }
 
+    /// <summary>
+    /// What was heard as lines for a save, one a town (Radio 0.525.0): by family key, so a changed list of families reads rightly. Lines a load has
+    /// not read yet (no families then) are saved again as they came.
+    /// </summary>
+    internal static (List<string> Keys, List<string> Lines) HeardLines(List<string> unreadKeys, List<string> unreadLines)
+    {
+        IReadOnlyList<GoodsFamilyFigures> families = GoodsFamilies.Figures;
+        var keys = new List<string>(unreadKeys);
+        var lines = new List<string>(unreadLines);
+        foreach (KeyValuePair<string, IndustryHeard> each in heard.OrderBy(static pair => pair.Key, System.StringComparer.Ordinal))
+        {
+            keys.Add(each.Key);
+            lines.Add(IndustryHeardLine.Line(each.Value.Quadrum, each.Value.Buys, each.Value.Sells, each.Value.Sums, each.Value.Prices, families));
+        }
+        return (keys, lines);
+    }
+
+    /// <summary>Reads what a save held of towns heard of, once the families are known; a town heard of again since keeps its newer figures.</summary>
+    internal static void ReadHeard(GameComponent_PhobosIndustry store)
+    {
+        if (store.HeardKeys.Count == 0 || GoodsFamilies.Figures.Count == 0) return;
+        IReadOnlyList<GoodsFamilyFigures> families = GoodsFamilies.Figures;
+        for (int i = 0; i < System.Math.Min(store.HeardKeys.Count, store.HeardLines.Count); i++)
+        {
+            string key = store.HeardKeys[i];
+            if (string.IsNullOrEmpty(key) || heard.ContainsKey(key)
+                || !IndustryHeardLine.Read(store.HeardLines[i], families, out int quadrum, out int buys, out int sells, out IndustryTownSums sums, out double[]? prices)) continue;
+            heard[key] = new IndustryHeard(quadrum, sums, buys, sells, prices);
+        }
+        store.HeardKeys.Clear();
+        store.HeardLines.Clear();
+        Version++;
+    }
+
     /// <summary>One game hour, called from the living economy's own hourly pass after its turn.</summary>
     internal static void Hourly(GameComponent_PhobosEconomy economy)
     {
@@ -144,12 +193,13 @@ public static class WorldIndustry
             return;
         }
         if (GoodsFamilies.Figures.Count == 0) return;
+        ReadHeard(store);
         if (session != Find.World)
         {
             session = Find.World;
             ground.Clear();
             ways.Clear();
-            heard.Clear();
+            // What was heard stays (Radio 0.525.0): it was emptied as the game's store was made, and a load has filled it from the save since.
             Version++;
         }
         int hour = Find.TickManager.TicksGame / GenDate.TicksPerHour % GenDate.HoursPerDay;

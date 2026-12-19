@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.803.0] - 2026-12-20 - Draft
+
+For D'thorga Signals and Society 0.525.0, which keeps what the colony has heard of each town's goods in the save (the owner's answer to the
+mid-work review's card rv-heard-saved: "Save it"). Nothing here changes by itself. No setting is new or has a new default.
+
+### For modders
+
+- IndustryHeardLine, in Phobos.Framework.Rules: one town's goods as heard (made, needed, share met, change, price) as a line of a save and
+  back, written by family key so it reads rightly after the families change.
+
+### Save compatibility
+
+- Safe mid-game; the Framework saves nothing new.
+
 ## [0.802.2] - 2026-12-20 - Draft
 
 Every measure of distance on the world map now goes through one place, on the owner's answer to the mid-work review's card

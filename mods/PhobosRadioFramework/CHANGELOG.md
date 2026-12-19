@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.525.0] - 2026-12-20 - Draft
+
+Needs D'thorga Framework 0.803.0. The owner's answer to the mid-work review's card rv-heard-saved ("Save it";
+docs/development/mid-work-review-2026-12-20.md). No setting is new or has a new default.
+
+### Changed
+
+- **The Ledger's Industry page keeps what you have heard through a save**: it used to be empty after every load until the quadrum's
+  pass ended, up to 15 days, and a town heard of in an earlier quadrum stayed missing. It now reads the same after a load, old
+  figures and their age included.
+
+### Save compatibility
+
+- Safe mid-game. A save made before this holds nothing heard: the page fills again as towns are heard of, then stays.
+- New saved keys: PhobosIndustry_HeardTowns, PhobosIndustry_Heard (one line a town).
+
 ## [0.524.2] - 2026-12-20 - Draft
 
 Needs D'thorga Framework 0.802.2. Every measure of distance on the world map now goes through one place, on the owner's answer to the

@@ -24,7 +24,7 @@ price share by family), the partner lists (rebuilt only when towns, factions or 
 is arriving added to the buyers' lack. The ground sheet's yields map to families by each family's `groundYields`, a few towns' sheets an
 hour (one an hour with SR Realistic Ore Generation). The first quadrum only sets each town's usual (IN13). The save keeps the deals book,
 the usuals and how far the pass got. Broken deals between known towns are told once in the radio log (five lines at most, then a count).
-The Ledger's Industry page, registered through `LedgerPages.Register`, shows towns heard from since the pass (IN47). The setting **World
+The Ledger's Industry page, registered through `LedgerPages.Register`, shows towns heard from since the pass (IN47). **What was heard is saved** (Radio 0.525.0, the owner's card `rv-heard-saved` of 20 Dec 2026, "Save it"): one line a town by family key (`IndustryHeardLine`), so the page reads the same after a load. The setting **World
 industry (watch only)**, on, turns it off. **Watch only**: `tests/test_world_industry_watch_only.py` holds that nothing it runs writes a
 price, verdict, stock or trip. `python scripts/economy-replay.py` runs families and deals over a save's past through the same rules: on
 the owner's newest save, 469 towns, about 11 partners each, deals in force rising from 391 in the first quadrum to between 800 and 920,

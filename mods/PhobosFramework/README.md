@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.802.2, built 20 December 2026 for House D'thorga.
+Version 0.803.0, built 20 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
