@@ -52,7 +52,7 @@ public sealed class SkyWay
         To = to;
         Via = via;
         if (!WorldPlaces.OnSurface(from) || !WorldPlaces.SameLayer(from, to)) return;
-        tilesToRadian = Find.WorldGrid.ApproxDistanceInTiles(1f);
+        tilesToRadian = WorldPlaces.TilesOfAngle(1f);
         points.Add(PlaceOf(from));
         if (via is { } round) points.Add(round);
         points.Add(PlaceOf(to));

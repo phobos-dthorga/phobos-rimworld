@@ -217,7 +217,7 @@ public static class SatelliteNeeds
 
     static WorldObject? NearestHome(PlanetTile tile) => Find.WorldObjects.Settlements
         .Where(static home => home.Faction == Faction.OfPlayer && WorldPlaces.OnSurface(home.Tile))
-        .OrderBy(home => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, tile)).FirstOrDefault();
+        .OrderBy(home => WorldPlaces.TilesApart(home.Tile, tile)).FirstOrDefault();
 
     /// <summary>
     /// A track's passes over the next day as spans of it, starting at its clock now (<paramref name="start"/>) and never before its clock reads

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -151,7 +152,7 @@ public static class CallBook
         foreach (Settlement town in Find.WorldObjects.Settlements)
         {
             if (town.Faction != faction) continue;
-            float apart = Find.WorldGrid.ApproxDistanceInTiles(map.Tile, town.Tile);
+            float apart = WorldPlaces.TilesApart(map.Tile, town.Tile);
             if (apart < bestApart) (best, bestApart) = (town, apart);
         }
         return best;

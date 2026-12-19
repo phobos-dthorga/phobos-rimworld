@@ -35,7 +35,7 @@ public static class LineRoutes
             return !CanCross(tile) ? double.PositiveInfinity : PowerLineRule.WorkFactor((int)grid[tile].hilliness - (int)Hilliness.Flat);
         }
         // The straight distance is a little more than the steps it takes at times: nine tenths of it never is.
-        List<int>? way = TileRouteRule.Find(from.tileId, to.tileId, Beside, Enter, id => 0.9 * grid.ApproxDistanceInTiles(new PlanetTile(id, layer), to));
+        List<int>? way = TileRouteRule.Find(from.tileId, to.tileId, Beside, Enter, id => 0.9 * WorldPlaces.TilesApart(new PlanetTile(id, layer), to));
         return way?.Select(id => new PlanetTile(id, layer)).ToList();
     }
 

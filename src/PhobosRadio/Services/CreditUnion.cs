@@ -854,7 +854,7 @@ public static partial class CreditUnion
         int honoured = LedgerRule.Honoured(balance, trusted, Rules.creditUnionFallShare, Rules.creditUnionFallTrustedShare);
         Settlement? next = account.faction is { } faction && !faction.HostileTo(Faction.OfPlayer)
             ? Find.WorldObjects.Settlements.Where(each => each.Faction == faction && each != account.town && Of(each) == null)
-                .OrderBy(each => Find.WorldGrid.ApproxDistanceInTiles(each.Tile, account.tile)).FirstOrDefault()
+                .OrderBy(each => WorldPlaces.TilesApart(each.Tile, account.tile)).FirstOrDefault()
             : null;
         string lostFrom = account.townName;
         Store!.Remove(account);

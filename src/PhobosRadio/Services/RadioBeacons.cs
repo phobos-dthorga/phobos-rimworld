@@ -153,7 +153,7 @@ public static class RadioBeacons
                     if (link != null && link.Budget.Reverse.MarginDb > best) best = link.Budget.Reverse.MarginDb;
                 }
                 if (BeaconRule.WeakestHeardWatts(best, rules.marginalDb) is not { } watts) continue;
-                double km = Find.WorldGrid.ApproxDistanceInTiles(map.Tile, town.Tile) * rules.hfMetresPerWorldTile / 1000.0;
+                double km = SpacePath.Apart(map.Tile, town.Tile) * rules.hfMetresPerWorldTile / 1000.0;
                 onBand.Add(new BeaconHeard(town, QslCalls.Of(town) + "/B", band, km, watts, best));
             }
             onBand.Sort((a, b) => a.Km.CompareTo(b.Km));

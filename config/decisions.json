@@ -208,32 +208,6 @@
       "asked": "2026-12-20"
     },
     {
-      "id": "rv-distance-guard",
-      "question": "Hold every world-distance measure to the one layer-safe helper?",
-      "context": "Measuring between a place in orbit and one on the ground gives an error each time, or a wrong distance. One helper of ours answers 'never near' across layers. The review found 122 places that still measure directly; two of them were faults and are fixed.",
-      "options": [
-        {
-          "id": "guard-then-move",
-          "label": "Guard now, move as touched",
-          "detail": "A check refuses any new direct measure; the 122 there now are listed as known and moved to the helper as each file is next worked on"
-        },
-        {
-          "id": "sweep",
-          "label": "Move all 122 now",
-          "detail": "One pass over every call, each read for whether its two places can be on different layers, then the check with nothing excused"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it",
-          "detail": "Fix each only when it shows as a fault"
-        }
-      ],
-      "lean": "guard-then-move",
-      "why": "It stops the count growing at once, and a pass over 122 calls in one go risks changing flight and sea sums that are right today",
-      "from": "docs/development/mid-work-review-2026-12-20.md",
-      "asked": "2026-12-20"
-    },
-    {
       "id": "rv-marine-radar-land",
       "question": "Should high ground hide a boat from a carried marine radar?",
       "context": "A vehicle's ground radar loses a contact behind high ground. Its marine radar, looking for boats, has no such test, so a boat behind a headland or an island is still seen. Real marine radar is line of sight.",

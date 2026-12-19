@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -17,7 +18,7 @@ public static class RadarPlaces
     public static (float Bearing, float Tiles) From(Vector3 home, Vector3 at)
     {
         WorldGrid grid = Find.WorldGrid;
-        float tiles = grid.ApproxDistanceInTiles(GenMath.SphericalDistance(home.normalized, at.normalized));
+        float tiles = WorldPlaces.TilesOfAngle(GenMath.SphericalDistance(home.normalized, at.normalized));
         return (tiles < 0.01f ? 0f : grid.GetHeadingFromTo(home, at), tiles);
     }
 

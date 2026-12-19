@@ -157,7 +157,7 @@ public static class ClientCalls
     }
 
     static int CarrierTicks(Settlement town, Map home) =>
-        UnityEngine.Mathf.CeilToInt(Find.WorldGrid.ApproxDistanceInTiles(town.Tile, home.Tile) * F.bringTicksPerTile * ClientWorks.TravelFactor(town));
+        UnityEngine.Mathf.CeilToInt(SpacePath.Apart(town.Tile, home.Tile) * F.bringTicksPerTile * ClientWorks.TravelFactor(town));
 
     /// <summary>The order to fetch it arrived (by radio): the client's carrier sets out for the colony.</summary>
     internal static bool SendPickup(ClientState client, int id)

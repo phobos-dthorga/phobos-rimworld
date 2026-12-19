@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Linq;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.UI;
 using RimWorld;
 using RimWorld.Planet;
@@ -36,8 +37,8 @@ public static class Coming
         {
             if (!caravan.IsPlayerControlled || caravan.pather is not { Moving: true } pather || Listed(caravan.ID)) continue;
             if (HomeAt(homes, pather.Destination) is not { } to) continue;
-            Map? from = homes.Where(home => home != to && Find.WorldGrid.ApproxDistanceInTiles(home.Tile, caravan.Tile) <= FromTiles)
-                .OrderBy(home => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, caravan.Tile)).FirstOrDefault();
+            Map? from = homes.Where(home => home != to && WorldPlaces.TilesApart(home.Tile, caravan.Tile) <= FromTiles)
+                .OrderBy(home => WorldPlaces.TilesApart(home.Tile, caravan.Tile)).FirstOrDefault();
             if (from == null) continue;
             float days = CaravanArrivalTimeEstimator.EstimatedTicksToArrive(caravan, allowCaching: true) / (float)GenDate.TicksPerDay * Margin + 1f;
             Send(from, to, caravan.ID, false, caravan.PawnsListForReading, CaravanInventoryUtility.AllInventoryItems(caravan), days);

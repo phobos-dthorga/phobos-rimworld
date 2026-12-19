@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.802.2] - 2026-12-20 - Draft
+
+Every measure of distance on the world map now goes through one place, on the owner's answer to the mid-work review's card
+rv-distance-guard ("Move all 122 now"; docs/development/mid-work-review-2026-12-20.md): 33 measures in the Framework and its vehicles, each
+read for whether its two places can lie on different world layers. Nothing changes for a colony on the ground. No setting is new or has a
+new default.
+
+### Fixed
+
+- **A patrol or escort flight with a home in orbit keeps its fuel sums on the ground**: the fuel to come back was measured to the
+  home in orbit, which gave an error or a wrong figure. A home on another world layer is now left out of that sum.
+- **The list of towns with shops names only towns on your home's world layer**, where a home in orbit could show a wrong distance.
+
+### Save compatibility
+
+- Safe mid-game; nothing saved changes.
+
+### For modders
+
+- WorldPlaces.TilesOfAngle, in Phobos.Framework.WorldMap, beside TilesApart: the tiles an angle at the planet's centre spans. Our code now
+  asks the game for a distance in tiles only through these two, and a new code guard (world-distance) holds it there.
+
 ## [0.802.1] - 2026-12-20 - Draft
 
 Six faults found by the mid-work review of 20 Dec 2026 (the owner's go: "go ahead with the narrow review"; its record is

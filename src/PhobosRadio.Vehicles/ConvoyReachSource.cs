@@ -199,7 +199,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
             {
                 if (!Phobos.Radio.Services.RadioFlare.Works(station.parent)) continue;
                 if (!RadioUpgrades.HasMorseKey(station.parent)) continue;
-                double metres = Find.WorldGrid.ApproxDistanceInTiles(convoy.Tile, map.Tile) * rules.metresPerWorldTile;
+                double metres = WorldPlaces.TilesApart(convoy.Tile, map.Tile) * rules.metresPerWorldTile;
                 foreach (RadioEndpoint end in RadioNet.For(map).EndpointsOf(station, RadioMod.Settings.metresPerCell))
                 {
                     double site = RelayNode.SiteOf(map.Tile);
@@ -245,7 +245,7 @@ public sealed class ConvoyReachSource : IConvoyReachSource
             foreach (CompRadio station in RadioNet.For(map).Stations)
             {
                 if (!Phobos.Radio.Services.RadioFlare.Works(station.parent) || !RadioDigital.Can(station.parent)) continue;
-                double metres = Find.WorldGrid.ApproxDistanceInTiles(convoy.Tile, map.Tile) * rules.metresPerWorldTile;
+                double metres = WorldPlaces.TilesApart(convoy.Tile, map.Tile) * rules.metresPerWorldTile;
                 foreach (RadioEndpoint end in RadioNet.For(map).EndpointsOf(station, RadioMod.Settings.metresPerCell))
                 {
                     double site = RelayNode.SiteOf(map.Tile);

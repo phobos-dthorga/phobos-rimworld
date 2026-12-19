@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Health;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
 using RimWorld.Planet;
@@ -135,7 +136,7 @@ public static class NuclearSky
     /// <summary>The kilometres between two directions from the planet's centre, on the radio's HF scale.</summary>
     static double KmBetween(Vector3 a, Vector3 b)
     {
-        float tiles = Find.WorldGrid.ApproxDistanceInTiles(GenMath.SphericalDistance(a, b));
+        float tiles = WorldPlaces.TilesOfAngle(GenMath.SphericalDistance(a, b));
         return tiles * RadioRulesDef.Current.hfMetresPerWorldTile / 1000.0;
     }
 

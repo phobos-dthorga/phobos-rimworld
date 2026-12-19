@@ -101,7 +101,7 @@ public static class TownPost
         {
             if (tie.b != null || tie.a is not Settlement { Destroyed: false, Faction: { IsPlayer: false } faction } town || faction == raiders || faction.HostileTo(Faction.OfPlayer)) continue;
             if (MailTies.Stage(tie) < WarnsFrom || !FactionDoctors.Talks(faction)) continue;
-            if (theirs.Any(each => Find.WorldGrid.ApproxDistanceInTiles(each.Tile, town.Tile) <= WarnTiles)) return town;
+            if (theirs.Any(each => WorldPlaces.TilesApart(each.Tile, town.Tile) <= WarnTiles)) return town;
         }
         return null;
     }

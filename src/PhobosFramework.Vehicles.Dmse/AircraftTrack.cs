@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Fortified;
 using Phobos.Framework.Vehicles.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using SmashTools;
@@ -70,7 +71,7 @@ public sealed class AircraftTrack : IAirTrack
         }
     }
 
-    public float AngularSpeed => (float)AirCombatRule.AngularSpeed(FlightSpeed, Find.WorldGrid.ApproxDistanceInTiles(1f));
+    public float AngularSpeed => (float)AirCombatRule.AngularSpeed(FlightSpeed, WorldPlaces.TilesOfAngle(1f));
 
     public int TicksToArrival => AirCombatRule.TicksToArrival(TilesLeft, FlightSpeed);
 
@@ -100,7 +101,7 @@ public sealed class AircraftTrack : IAirTrack
         foreach (FlightNode node in path.Path)
         {
             Vector3 next = Find.WorldGrid.GetTileCenter(node.Tile);
-            float leg = Find.WorldGrid.ApproxDistanceInTiles(GenMath.SphericalDistance(here.normalized, next.normalized));
+            float leg = WorldPlaces.TilesOfAngle(GenMath.SphericalDistance(here.normalized, next.normalized));
             if (leg <= 0f) continue;
             if (tilesAhead <= leg) return Vector3.Slerp(here, next, (float)(tilesAhead / leg));
             tilesAhead -= leg;

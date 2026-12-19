@@ -113,7 +113,7 @@ public static class TownLossNews
         foreach (TownLoss loss in weakened)
         {
             if (loss.Town == town || loss.Felt < 0.5 || !WorldPlaces.SameLayer(town.Tile, loss.Town.Tile)) continue;
-            float tiles = Find.WorldGrid.ApproxDistanceInTiles(town.Tile, loss.Town.Tile);
+            float tiles = WorldPlaces.TilesApart(town.Tile, loss.Town.Tile);
             if (tiles > nearTiles || tiles >= best) continue;
             best = tiles;
             nearest = loss;

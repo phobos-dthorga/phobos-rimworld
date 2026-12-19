@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -19,7 +20,7 @@ public static partial class CreditUnion
 {
     /// <summary>The faction's town nearest an account, where a transfer to or from its VTE bank is reckoned; the account's own tile when none.</summary>
     static PlanetTile BankTile(Faction faction, PlanetTile near) =>
-        Find.WorldObjects.Settlements.Where(each => each.Faction == faction).OrderBy(each => Find.WorldGrid.ApproxDistanceInTiles(each.Tile, near))
+        Find.WorldObjects.Settlements.Where(each => each.Faction == faction).OrderBy(each => WorldPlaces.TilesApart(each.Tile, near))
             .FirstOrDefault()?.Tile ?? near;
 
     /// <summary>Our fee for a transfer between an account and a faction's VTE bank.</summary>

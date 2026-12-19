@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Kit;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using Phobos.VehicleSystems;
@@ -99,7 +100,7 @@ public static class ReachDrawing
     static void FlightRing(AerialVehicleInFlight flight, RelayNode end)
     {
         double metres = Propagation.RadioHorizonMetres(end.End.AntennaHeightMetres + end.SiteMetres, HomeMastMetres);
-        float tilesPerRadian = Find.WorldGrid.Surface.ApproxDistanceInTiles(1f);
+        float tilesPerRadian = WorldPlaces.TilesOfAngle(1f);
         float degrees = (float)(metres / RadioRulesDef.Current.metresPerWorldTile) / tilesPerRadian * Mathf.Rad2Deg;
         KitGlobe.Ring(flight.DrawPos, degrees, Find.WorldGrid.Surface.Radius, RingMaterial, 0.6f);
     }

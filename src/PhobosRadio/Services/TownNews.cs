@@ -128,7 +128,7 @@ public static class TownNews
     static void Neighbours(Settlement town, List<string> lines, ref string facts)
     {
         var near = Find.WorldObjects.Settlements.Where(other => other != town && other.Faction is { IsPlayer: false, Hidden: false } && WorldPlaces.SameLayer(town.Tile, other.Tile))
-            .Select(other => (Town: other, Tiles: Find.WorldGrid.ApproxDistanceInTiles(town.Tile, other.Tile))).Where(static each => each.Tiles <= NearTiles).OrderBy(static each => each.Tiles).ToList();
+            .Select(other => (Town: other, Tiles: WorldPlaces.TilesApart(town.Tile, other.Tile))).Where(static each => each.Tiles <= NearTiles).OrderBy(static each => each.Tiles).ToList();
         List<Settlement> dealers = near.Where(static each => TownPrices.Refusal(each.Town) == null).Take(MostNeighbours).Select(static each => each.Town).ToList();
         List<string> deal = dealers.Select(each => Neighbour(town, each)).ToList();
         facts = MailFactsRule.Set(facts, FactNear, dealers.Select(static each => each.ID.ToString(System.Globalization.CultureInfo.InvariantCulture)));
@@ -137,7 +137,7 @@ public static class TownNews
             lines.Add("PhobosRadioAsk_NewsEnemy".Translate(enemy.Faction.Name.Named("FACTION"), enemy.LabelCap.Named("TOWN"), WorldDistance.Text(WorldDistance.Km(town.Tile, enemy.Tile)).Named("KM"),
                 RadarWarning.CompassOf(Find.WorldGrid.GetHeadingFromTo(town.Tile, enemy.Tile)).Named("BEARING")).Resolve());
         DestroyedSettlement? gone = Find.WorldObjects.AllWorldObjects.OfType<DestroyedSettlement>().Where(ruin => WorldPlaces.SameLayer(town.Tile, ruin.Tile))
-            .Select(ruin => (Ruin: ruin, Tiles: Find.WorldGrid.ApproxDistanceInTiles(town.Tile, ruin.Tile))).Where(static each => each.Tiles <= NearTiles).OrderBy(static each => each.Tiles).FirstOrDefault().Ruin;
+            .Select(ruin => (Ruin: ruin, Tiles: WorldPlaces.TilesApart(town.Tile, ruin.Tile))).Where(static each => each.Tiles <= NearTiles).OrderBy(static each => each.Tiles).FirstOrDefault().Ruin;
         if (gone != null) lines.Add("PhobosRadioAsk_NewsRuin".Translate(WorldDistance.Where(gone.Tile).Named("PLACE")).Resolve());
         // Radio 0.253.0 (LM5): a neighbour still short of fighters after a beaten raid.
         if (TownLossNews.NeighbourLine(town, NearTiles, out Settlement? hurt) is { } weakened)

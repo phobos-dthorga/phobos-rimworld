@@ -1,10 +1,10 @@
 using System;
-using Phobos.Framework.WorldMap;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
@@ -131,7 +131,7 @@ public class Window_JointResearch : KitPanel
         foreach (Settlement each in towns)
         {
             JointPartner? known = JointResearch.PartnerOf(each);
-            townRows.Add(new JointTownRow(each, each.Label, JointResearchers.Of(each).Name, Find.WorldGrid.ApproxDistanceInTiles(home.Tile, each.Tile), known != null, known?.project != null,
+            townRows.Add(new JointTownRow(each, each.Label, JointResearchers.Of(each).Name, SpacePath.Apart(home.Tile, each.Tile), known != null, known?.project != null,
                 known?.Trust ?? 0f, wanting.Contains(each), JointFields.Of(each)));
         }
         townRowsVersion++;

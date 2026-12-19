@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Vehicles.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using Vehicles;
@@ -40,7 +41,7 @@ public static class DepotPressures
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
         {
             if (settlement.Faction == null || !settlement.Faction.HostileTo(Faction.OfPlayer) || settlement.Tile.Layer != tile.Layer) continue;
-            float distance = Find.WorldGrid.ApproxDistanceInTiles(tile, settlement.Tile);
+            float distance = WorldPlaces.TilesApart(tile, settlement.Tile);
             if (distance > DepotPressureRule.FoundWithinTiles || distance >= tiles) continue;
             tiles = distance;
             nearest = settlement;

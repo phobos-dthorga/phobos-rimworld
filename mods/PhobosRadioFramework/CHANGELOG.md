@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.524.2] - 2026-12-20 - Draft
+
+Needs D'thorga Framework 0.802.2. Every measure of distance on the world map now goes through one place, on the owner's answer to the
+mid-work review's card rv-distance-guard ("Move all 122 now"): 85 measures here, each read for whether its two places can lie on
+different world layers. Nothing changes for a colony on the ground. No setting is new or has a new default.
+
+### Fixed
+
+- **With a home in orbit, distances to places on the ground are measured over the ground beneath you**: a client's carrier and rider
+  times, the distance on a contact card, a beacon's distance, a caravan's roll-call report, the week's radio forecast and the joint
+  research list each gave an error or a wrong figure there.
+- **A reconnaissance track is drawn only between two sightings on the same world layer**.
+
+### Save compatibility
+
+- Safe mid-game; nothing saved changes.
+
 ## [0.524.1] - 2026-12-20 - Draft
 
 Four faults found by the mid-work review of 20 Dec 2026 (the owner's go: "go ahead with the narrow review"), by reading copies of one rule

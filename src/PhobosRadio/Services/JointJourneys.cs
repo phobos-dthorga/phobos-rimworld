@@ -42,7 +42,7 @@ public static class JointJourneys
 
     /// <summary>Whether people could walk from a home to a town, not farther off than this, in tiles.</summary>
     public static bool ByRoad(Map home, Settlement town, float mostTiles) => WorldPlaces.SameLayer(home.Tile, town.Tile)
-        && Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile) <= mostTiles && Find.WorldReachability.CanReach(home.Tile, town.Tile);
+        && WorldPlaces.TilesApart(home.Tile, town.Tile) <= mostTiles && Find.WorldReachability.CanReach(home.Tile, town.Tile);
 
     internal static bool ByRoad(Map home, Settlement town) => ByRoad(home, town, RadioRulesDef.Current.jointRoadTiles);
 

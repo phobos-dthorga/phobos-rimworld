@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.WorldMap;
 using Phobos.Framework;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -49,7 +50,7 @@ public static class ClientOrders
 
     /// <summary>How long a rider takes between one town and the colony's home, in ticks.</summary>
     public static int RiderTicks(Settlement town, Map home) =>
-        ClientStateRule.RiderTicks(Find.WorldGrid.ApproxDistanceInTiles(town.Tile, home.Tile), ClientWorks.TravelFactor(town), F);
+        ClientStateRule.RiderTicks(SpacePath.Apart(town.Tile, home.Tile), ClientWorks.TravelFactor(town), F);
 
     static Settlement? TownOf(int id) => id < 0 ? null : Find.WorldObjects.Settlements.FirstOrDefault(s => s.ID == id);
 

@@ -168,7 +168,7 @@ public static class GazetteTowns
         var heard = new List<Settlement>();
         foreach (FactionDoctorLink link in RadioDiplomacy.InReach(map))
             if (link.Settlement is { Destroyed: false } town && !town.Faction.HostileTo(Faction.OfPlayer)) heard.Add(town);
-        heard.SortBy(town => Find.WorldGrid.ApproxDistanceInTiles(map.Tile, town.Tile));
+        heard.SortBy(town => WorldPlaces.TilesApart(map.Tile, town.Tile));
         var paidBy = new List<string>();
         int silver = 0;
         Settlement? asks = null;
@@ -285,7 +285,7 @@ public static class GazetteTowns
     }
 
     static Settlement? Nearest(Faction faction, PlanetTile tile) => Find.WorldObjects.Settlements.Where(s => s.Faction == faction && !s.Destroyed)
-        .OrderBy(s => Find.WorldGrid.ApproxDistanceInTiles(tile, s.Tile)).FirstOrDefault();
+        .OrderBy(s => WorldPlaces.TilesApart(tile, s.Tile)).FirstOrDefault();
 
     /// <summary>How many more copies of this row's issue the session's town would buy, or -1 for a row that is no copy (no limit).</summary>
     public static int CopiesLeft(Tradeable row)

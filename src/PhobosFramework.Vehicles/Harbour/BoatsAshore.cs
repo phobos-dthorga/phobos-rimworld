@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Items;
 using Phobos.Framework.Vehicles.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using Vehicles;
@@ -34,7 +35,7 @@ public static class BoatsAshore
         foreach (Settlement town in Find.WorldObjects.Settlements)
         {
             if (town.Faction == null || town.Faction == Faction.OfPlayer || town.Faction.HostileTo(Faction.OfPlayer)) continue;
-            if (Find.WorldGrid.ApproxDistanceInTiles(town.Tile, tile) > 1.5f || !Find.World.CoastDirectionAt(town.Tile).IsValid) continue;
+            if (WorldPlaces.TilesApart(town.Tile, tile) > 1.5f || !Find.World.CoastDirectionAt(town.Tile).IsValid) continue;
             return town;
         }
         return null;

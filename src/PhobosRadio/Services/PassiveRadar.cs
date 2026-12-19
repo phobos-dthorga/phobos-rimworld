@@ -113,7 +113,7 @@ public static class PassiveRadar
     static void Add(PassiveEye eye, PlanetTile at, double radiatedDbm, double mastMetres, RadioRulesDef rules)
     {
         PlanetTile home = eye.Station.parent.Map.Tile;
-        double apart = at == home ? 0.0 : Find.WorldGrid.ApproxDistanceInTiles(home, at) * rules.radarMetresPerWorldTile;
+        double apart = at == home ? 0.0 : WorldPlaces.TilesApart(home, at) * rules.radarMetresPerWorldTile;
         eye.Broadcasts.Add(new PassiveBroadcast(radiatedDbm, mastMetres + RelayNode.SiteOf(at), apart, at == home ? 0.0 : Find.WorldGrid.GetHeadingFromTo(home, at)));
         eye.Places.Add(at);
     }
@@ -124,7 +124,7 @@ public static class PassiveRadar
         if (townsByTile.TryGet(home.GetHashCode(), out List<Settlement>? held)) return held!;
         held = Find.WorldObjects.Settlements
             .Where(town => town.Faction is { IsPlayer: false } && WorldPlaces.SameLayer(home, town.Tile)
-                && Find.WorldGrid.ApproxDistanceInTiles(home, town.Tile) <= rules.passiveRadarTownTiles && SettlementRadios.SendsNearby(town))
+                && WorldPlaces.TilesApart(home, town.Tile) <= rules.passiveRadarTownTiles && SettlementRadios.SendsNearby(town))
             .OrderBy(town => WorldPlaces.TilesApart(home, town.Tile)).Take(rules.passiveRadarTownsMost).ToList();
         townsByTile.Set(home.GetHashCode(), held);
         return held;
@@ -155,13 +155,13 @@ public static class PassiveRadar
     {
         PlanetTile home = eye.Station.parent.Map.Tile;
         if (!WorldPlaces.SameLayer(home, tile)) return false;
-        double here = Find.WorldGrid.ApproxDistanceInTiles(home, tile) * rules.radarMetresPerWorldTile;
+        double here = WorldPlaces.TilesApart(home, tile) * rules.radarMetresPerWorldTile;
         if (here > rules.passiveRadarFarthestMetres) return false;
         bool? hidden = null;
         for (int i = 0; i < eye.Broadcasts.Count; i++)
         {
             PassiveBroadcast from = eye.Broadcasts[i];
-            double there = Find.WorldGrid.ApproxDistanceInTiles(eye.Places[i], tile) * rules.radarMetresPerWorldTile;
+            double there = WorldPlaces.TilesApart(eye.Places[i], tile) * rules.radarMetresPerWorldTile;
             if (!PassiveRadarRule.Follows(PassiveRadarRule.ReachProduct(from.RadiatedDbm, squareMetres, eye.LeastEchoDbm), there, here, from.HeightMetres,
                     eye.HeightMetres, heightMetres, rules.passiveRadarFarthestMetres)) continue;
             hidden ??= MapComponent_PhobosRadar.Shadowed(home, tile, eye.HeightMetres, heightMetres, here, rules);

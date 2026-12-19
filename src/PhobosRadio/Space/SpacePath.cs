@@ -68,7 +68,7 @@ public static class SpacePath
     /// (another pairing of layers, or below the minimum elevation).
     /// </summary>
     public static double Metres(PlanetTile a, PlanetTile b, RadioRulesDef rules) =>
-        WorldPlaces.SameLayer(a, b) ? Find.WorldGrid.ApproxDistanceInTiles(a, b) * rules.metresPerWorldTile
+        WorldPlaces.SameLayer(a, b) ? WorldPlaces.TilesApart(a, b) * rules.metresPerWorldTile
             : SlantMetres(a, b, rules) ?? double.PositiveInfinity;
 
     /// <summary>
@@ -78,10 +78,10 @@ public static class SpacePath
     /// </summary>
     public static float GroundTilesApart(PlanetTile a, PlanetTile b, RadioRulesDef rules)
     {
-        if (WorldPlaces.SameLayer(a, b)) return Find.WorldGrid.ApproxDistanceInTiles(a, b);
+        if (WorldPlaces.SameLayer(a, b)) return WorldPlaces.TilesApart(a, b);
         if (!a.Valid || !b.Valid || InSpace(a) == InSpace(b)) return float.PositiveInfinity;
         // The angle at the centre counted in the surface's own tiles, as the game counts its distances.
-        return Find.WorldGrid.Surface.ApproxDistanceInTiles((float)AngleRadians(a, b));
+        return WorldPlaces.TilesOfAngle((float)AngleRadians(a, b));
     }
 
     /// <summary>

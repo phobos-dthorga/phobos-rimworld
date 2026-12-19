@@ -268,7 +268,7 @@ public static class RadarWarning
                 PlanetTile from = radar.parent.Map.Tile;
                 // Radio 0.97.1: a radar on another layer of the world (an orbital home) sees nothing of a raid's way in here.
                 if (!WorldPlaces.SameLayer(home, from)) continue;
-                double apart = Find.WorldGrid.ApproxDistanceInTiles(home, from) * tileMetres;
+                double apart = WorldPlaces.TilesApart(home, from) * tileMetres;
                 double towards = apart * Math.Cos((Find.WorldGrid.GetHeadingFromTo(home, from) - bearing) * Mathf.Deg2Rad);
                 double spare = towards * towards - apart * apart + reach * reach;
                 along = spare < 0 ? 0 : towards + Math.Sqrt(spare);
@@ -312,12 +312,12 @@ public static class RadarWarning
     {
         WorldGrid grid = Find.WorldGrid;
         grid.GetTileNeighbors(here, scratch);
-        float hereDistance = here == home ? 0f : grid.ApproxDistanceInTiles(home, here);
+        float hereDistance = here == home ? 0f : WorldPlaces.TilesApart(home, here);
         PlanetTile pick = PlanetTile.Invalid;
         float bestOff = float.MaxValue;
         foreach (PlanetTile next in scratch)
         {
-            if (grid.ApproxDistanceInTiles(home, next) <= hereDistance) continue;
+            if (WorldPlaces.TilesApart(home, next) <= hereDistance) continue;
             float off = Mathf.Abs(Mathf.DeltaAngle(grid.GetHeadingFromTo(home, next), bearing));
             if (off < bestOff)
             {

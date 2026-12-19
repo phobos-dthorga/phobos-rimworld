@@ -5,6 +5,7 @@ using Phobos.Framework.Debug;
 using Phobos.Framework.Machines;
 using Phobos.Framework.Notices;
 using Phobos.Framework.Upgrades;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
 using RimWorld;
 using RimWorld.Planet;
@@ -323,7 +324,7 @@ public class GameComponent_PhobosRogueCores : GameComponent
         // The false warning: the nearest town of a faction not hostile to the colony "calls" of raiders who never come.
         Settlement? caller = Find.WorldObjects.Settlements
             .Where(town => town.Faction is { IsPlayer: false } faction && !faction.HostileTo(Faction.OfPlayer))
-            .OrderBy(town => Find.WorldGrid.ApproxDistanceInTiles(town.Tile, map.Tile)).FirstOrDefault();
+            .OrderBy(town => WorldPlaces.TilesApart(town.Tile, map.Tile)).FirstOrDefault();
         if (caller == null) return;
         Find.LetterStack.ReceiveLetter("PhobosRadioNews_RaidWarningLabel".Translate(),
             "PhobosRadioNews_RaidWarning".Translate(caller.Faction.Name.Named("FACTION"), caller.LabelCap.Named("SETTLEMENT"),

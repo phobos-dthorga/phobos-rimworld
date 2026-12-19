@@ -564,7 +564,7 @@ public static class WorldCover
                 int other = neighbour.tileId;
                 if (seen[other] == generation) continue;
                 seen[other] = generation;
-                if (grid.ApproxDistanceInTiles(siteTile, neighbour) <= radiusTiles) queue.Enqueue(other);
+                if (WorldPlaces.TilesApart(siteTile, neighbour) <= radiusTiles) queue.Enqueue(other);
             }
             float margin = Compute(id, tile, siteTile, grid, rules);
             if (!float.IsNaN(margin))
@@ -631,7 +631,7 @@ public static class WorldCover
         Hilliness hilliness = layer![id].hilliness;
         if (hilliness == Hilliness.Impassable) return float.NaN;
         double farSite = Propagation.SiteHeightMetres((int)hilliness);
-        double metres = grid.ApproxDistanceInTiles(tile, siteTile) * rules.metresPerWorldTile;
+        double metres = WorldPlaces.TilesApart(tile, siteTile) * rules.metresPerWorldTile;
         // The ground on the way, over the tiles a walk from here to the place takes: both ends' own tiles left out, as a contact's are.
         profile.Clear();
         if (rules.terrainBlocksBetweenTiles)

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -216,8 +217,8 @@ public static class HoldStation
         PlanetTile here = FlightPlace.TileUnder(flight);
         MapParent? home = NearestHome(tile);
         if (vehicle.CompFueledTravel is not { } fuel || vehicle.CompVehicleLauncher is not { } launcher) return null;
-        float there = Find.WorldGrid.ApproxDistanceInTiles(here, tile);
-        float back = home != null ? Find.WorldGrid.ApproxDistanceInTiles(tile, home.Tile) + (rings - 1) : 0f;
+        float there = WorldPlaces.TilesApart(here, tile);
+        float back = home != null && WorldPlaces.SameLayer(tile, home.Tile) ? WorldPlaces.TilesApart(tile, home.Tile) + (rings - 1) : 0f;
         float burn = launcher.FuelNeededToLaunchAtDist((float)BingoRule.Hold.Tiles(there + back));
         return BingoRule.Hold.Enough(fuel.Fuel, burn) ? null : "PhobosHold_NoFuel".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve();
     }
@@ -261,7 +262,7 @@ public static class HoldStation
         TopUp(flight, hold.Centre, hold.Rings);
         if (vehicle.CompFueledTravel is not { } fuel || vehicle.CompVehicleLauncher is not { } launcher) return;
         // UA15: a scout may be on the far side of its wider ring when it turns, so that much more is kept for the way back.
-        float back = hold.Home is { HasMap: true } home ? Find.WorldGrid.ApproxDistanceInTiles(hold.Centre, home.Tile) + (hold.Rings - 1) : 0f;
+        float back = hold.Home is { HasMap: true } home && WorldPlaces.SameLayer(hold.Centre, home.Tile) ? WorldPlaces.TilesApart(hold.Centre, home.Tile) + (hold.Rings - 1) : 0f;
         if (!BingoRule.Hold.Bingo(fuel.Fuel, launcher.FuelNeededToLaunchAtDist((float)BingoRule.Hold.Tiles(back)))) return;
         Messages.Message("PhobosHold_MsgFuel".Translate(vehicle.LabelShort.Named("VEHICLE")).Resolve(), flight, MessageTypeDefOf.CautionInput,
             historical: false);
@@ -365,7 +366,7 @@ public static class HoldStation
             return true;
         }
         PlanetTile at = TileOf(hold.Charge!);
-        if (!at.Valid || Find.WorldGrid.ApproxDistanceInTiles(at, hold.Centre) < FollowTiles) return false;
+        if (!at.Valid || WorldPlaces.TilesApart(at, hold.Centre) < FollowTiles) return false;
         hold.Follow(at);
         flight.OrderFlyToTiles(new List<FlightNode> { new(at) }, hold);
         if (Seen.Wants("flight.escort", vehicle, "follows")) Seen.Note("flight.escort", vehicle, hold.Charge!.LabelCap, "follows");
@@ -379,7 +380,7 @@ public static class HoldStation
     internal static MapParent? NearestHome(PlanetTile tile) => Find.Maps
         .Where(map => map.IsPlayerHome && map.Parent != null)
         .Select(map => map.Parent)
-        .OrderBy(parent => Find.WorldGrid.ApproxDistanceInTiles(tile, parent.Tile))
+        .OrderBy(parent => WorldPlaces.TilesApart(tile, parent.Tile))
         .FirstOrDefault();
 
     // ---- Buttons on the flight (presentation only) ----

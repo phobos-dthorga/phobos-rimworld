@@ -157,7 +157,7 @@ public static class RadioRollCall
     private static string Report(Caravan caravan, Map map, List<Pawn> members)
     {
         int hurt = members.Count(p => p.Downed || p.health.HasHediffsNeedingTend());
-        float tiles = Find.WorldGrid.ApproxDistanceInTiles(map.Tile, caravan.Tile);
+        float tiles = SpacePath.Apart(map.Tile, caravan.Tile);
         string bearing = RadarWarning.CompassOf(Find.WorldGrid.GetHeadingFromTo(map.Tile, caravan.Tile));
         string fares = hurt == 0 ? "PhobosRadioRollCall_AllWell".Translate().Resolve() : "PhobosRadioRollCall_Hurt".Translate(hurt.Named("COUNT")).Resolve();
         return "PhobosRadioRollCall_Report".Translate(caravan.LabelCap.Named("CARAVAN"), WorldPlaces.Describe(caravan.Tile).Named("PLACE"),

@@ -39,7 +39,7 @@ public static class WorkByPost
             || DefDatabase<QuestScriptDef>.GetNamedSilentFail(ContractQuest) is not { } script) return;
         Settlement? town = Find.WorldObjects.Settlements.Where(static town => town.Faction is { IsPlayer: false, leader: not null } faction && !faction.HostileTo(Faction.OfPlayer)
                 && FactionDoctors.Talks(faction) && WorldPlaces.OnSurface(town.Tile) && TownPost.Nearest(town) is { } home
-                && WorldPlaces.SameLayer(home.Tile, town.Tile) && Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile) <= ReachTiles).RandomElementWithFallback();
+                && WorldPlaces.SameLayer(home.Tile, town.Tile) && WorldPlaces.TilesApart(home.Tile, town.Tile) <= ReachTiles).RandomElementWithFallback();
         if (town == null || TownPost.Nearest(town) is not { } near) return;
         string discovered = "PhobosRadioWork_Discovered".Translate(town.LabelCap.Named("TOWN")).Resolve();
         if (TownLeads.MakeOf(new[] { script }, near, town, discovered, slate =>

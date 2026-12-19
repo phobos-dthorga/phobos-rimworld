@@ -25,8 +25,8 @@ public static class MarketCircular
     /// <summary>The towns a town trades with, itself first: friendly to the colony and to it, with a trader that can trade now.</summary>
     public static List<Settlement> TradesWith(Settlement town) => Find.WorldObjects.Settlements
         .Where(other => other.Faction is { IsPlayer: false } faction && !faction.HostileTo(Faction.OfPlayer) && (other == town || !faction.HostileTo(town.Faction))
-            && TownPrices.Refusal(other) == null && WorldPlaces.SameLayer(other.Tile, town.Tile) && Find.WorldGrid.ApproxDistanceInTiles(other.Tile, town.Tile) <= TradeTiles)
-        .OrderBy(other => other == town ? -1f : Find.WorldGrid.ApproxDistanceInTiles(other.Tile, town.Tile)).Take(MostTowns).ToList();
+            && TownPrices.Refusal(other) == null && WorldPlaces.SameLayer(other.Tile, town.Tile) && WorldPlaces.TilesApart(other.Tile, town.Tile) <= TradeTiles)
+        .OrderBy(other => other == town ? -1f : WorldPlaces.TilesApart(other.Tile, town.Tile)).Take(MostTowns).ToList();
 
     /// <summary>Why a town can send no circular: none of the towns near it trades.</summary>
     public static string? Refusal(Settlement town) => TradesWith(town).Count == 0 ? "PhobosRadioCircular_NoTrade".Translate(town.LabelCap.Named("TOWN")).Resolve() : null;

@@ -127,7 +127,7 @@ public static class OverHorizon
 
     static float KmOfTiles(float tiles) => tiles * RadioRulesDef.Current.radarMetresPerWorldTile / 1000f;
 
-    static float KmBetween(Vector3 a, Vector3 b) => KmOfTiles(Find.WorldGrid.ApproxDistanceInTiles(GenMath.SphericalDistance(a.normalized, b.normalized)));
+    static float KmBetween(Vector3 a, Vector3 b) => KmOfTiles(WorldPlaces.TilesOfAngle(GenMath.SphericalDistance(a.normalized, b.normalized)));
 
     /// <summary>The place so many kilometres from another along a bearing, on the planet's face.</summary>
     public static Vector3 PointAt(Vector3 from, float bearing, float km)

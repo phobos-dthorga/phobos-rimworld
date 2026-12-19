@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -45,7 +46,7 @@ sealed class SketchMap
         Quest = quest;
         (this.home, this.homeName, this.site, siteName) = (home.Tile, homeName, site.Tile, site.LabelCap);
         layer = site.Tile.Layer;
-        this.town = town is { Destroyed: false } && town.Tile.Layer == layer && Find.WorldGrid.ApproxDistanceInTiles(town.Tile, site.Tile) <= TownTiles ? town : null;
+        this.town = town is { Destroyed: false } && town.Tile.Layer == layer && WorldPlaces.TilesApart(town.Tile, site.Tile) <= TownTiles ? town : null;
         var places = new List<PlanetTile> { site.Tile };
         if (home.Tile.Layer == layer) places.Add(home.Tile);
         if (this.town != null) places.Add(this.town.Tile);

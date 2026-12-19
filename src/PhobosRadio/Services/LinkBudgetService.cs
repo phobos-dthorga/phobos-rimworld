@@ -416,7 +416,7 @@ public static partial class LinkBudgetService
                     + up.MarginDb.ToString("0.0") + " dB", up.Band.path == BandPath.Hf ? "hf" : "vhf-up");
             return up;
         }
-        double metres = Find.WorldGrid.ApproxDistanceInTiles(tileA, tileB) * rules.metresPerWorldTile;
+        double metres = WorldPlaces.TilesApart(tileA, tileB) * rules.metresPerWorldTile;
         double heightA = a.AntennaHeightMetres + siteAMetres, heightB = b.AntennaHeightMetres + siteBMetres;
         if (namesHills || metres <= Propagation.RadioHorizonMetres(heightA, heightB))
             blocking = WorldTerrain.Between(tileA, tileB, heightA, heightB, metres, rules);
@@ -430,7 +430,7 @@ public static partial class LinkBudgetService
     public static LinkEvaluation? EvaluateGuard(RelayNode a, RelayNode b, RadioRulesDef rules)
     {
         if (!WorldPlaces.SameLayer(a.Tile, b.Tile)) return null;
-        double metres = Find.WorldGrid.ApproxDistanceInTiles(a.Tile, b.Tile) * rules.metresPerWorldTile;
+        double metres = WorldPlaces.TilesApart(a.Tile, b.Tile) * rules.metresPerWorldTile;
         double heightA = a.End.AntennaHeightMetres + a.SiteMetres, heightB = b.End.AntennaHeightMetres + b.SiteMetres;
         WorldTerrain.Blocking blocking = metres <= Propagation.RadioHorizonMetres(heightA, heightB)
             ? WorldTerrain.Between(a.Tile, b.Tile, heightA, heightB, metres, rules) : WorldTerrain.Blocking.None;
@@ -450,7 +450,7 @@ public static partial class LinkBudgetService
         bool shared = false;
         foreach (var band in a.Bands) if (band.path == BandPath.Hf && b.Bands.Contains(band)) { shared = true; break; }
         if (!shared) return null;
-        double metres = Find.WorldGrid.ApproxDistanceInTiles(tileA, tileB) * rules.metresPerWorldTile;
+        double metres = WorldPlaces.TilesApart(tileA, tileB) * rules.metresPerWorldTile;
         return EvaluateWorld(a, b, metres, rules, siteAMetres, siteBMetres, mode, double.NegativeInfinity, tileA, tileB, hfOnly: true);
     }
 

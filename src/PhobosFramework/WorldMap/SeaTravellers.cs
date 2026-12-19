@@ -55,7 +55,7 @@ public static class SeaLanes
             return SeaLaneRule.EnterCost(land, -(grid[tile]?.elevation ?? 0f));
         }
         // Every step costs at least 1, so the straight distance never overestimates.
-        List<int>? water = TileRouteRule.Find(start.tileId, end.tileId, Beside, Enter, id => 0.9 * grid.ApproxDistanceInTiles(new PlanetTile(id, layer), end), SeaLaneRule.MostLooked);
+        List<int>? water = TileRouteRule.Find(start.tileId, end.tileId, Beside, Enter, id => 0.9 * WorldPlaces.TilesApart(new PlanetTile(id, layer), end), SeaLaneRule.MostLooked);
         if (water == null || !SeaLaneRule.Sailable(water.Count)) return null;
         var lane = new List<PlanetTile>(water.Count + 2);
         if (fromPort != start) lane.Add(fromPort);

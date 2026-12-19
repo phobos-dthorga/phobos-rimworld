@@ -40,7 +40,7 @@ public static class BluffClaims
         foreach (Settlement town in Find.WorldObjects.Settlements)
         {
             if (town.Faction is not { } owner || owner == liar || !Plausible(owner, listener) || !WorldPlaces.SameLayer(town.Tile, here)) continue;
-            float tiles = Find.WorldGrid.ApproxDistanceInTiles(town.Tile, here);
+            float tiles = WorldPlaces.TilesApart(town.Tile, here);
             if (!nearest.TryGetValue(owner, out float best) || tiles < best) nearest[owner] = tiles;
         }
         Faction? pick = null;

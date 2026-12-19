@@ -221,7 +221,7 @@ public static class HfForecast
             foreach (Settlement settlement in Find.WorldObjects.Settlements)
             {
                 if (settlement.Faction is not { } faction || !FactionDoctors.Talks(faction) || !WorldPlaces.SameLayer(map.Tile, settlement.Tile)) continue;
-                int tiles = (int)Find.WorldGrid.ApproxDistanceInTiles(map.Tile, settlement.Tile);
+                int tiles = (int)WorldPlaces.TilesApart(map.Tile, settlement.Tile);
                 if (tiles < 1 || rules.hfSearchTiles > 0 && tiles > rules.hfSearchTiles) continue;
                 places.Add((settlement, tiles * rules.hfMetresPerWorldTile / 1000.0));
             }

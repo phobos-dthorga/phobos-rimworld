@@ -39,7 +39,7 @@ public static class TownLeads
         RadioLog.Add(RadioLogKind.Diplomacy, "PhobosRadioAsk_LeadLog".Translate(town.Label.Named("TOWN"), quest.name.Named("QUEST")).Resolve());
         if (Seen.Wants("radio.mail-lead", null, ModsConfig.OdysseyActive ? "traders" : "own"))
             Seen.Note("radio.mail-lead", null, quest.root?.defName + " from " + town.LabelCap, ModsConfig.OdysseyActive ? "traders" : "own",
-                new[] { new KeyValuePair<string, double>("tiles", SiteOf(quest) is { } site ? Find.WorldGrid.ApproxDistanceInTiles(home.Tile, site.Tile) : -1) });
+                new[] { new KeyValuePair<string, double>("tiles", SiteOf(quest) is { } site ? WorldPlaces.TilesApart(home.Tile, site.Tile) : -1) });
     }
 
     /// <summary>Makes one of the game's own quests, told of by a town's people: one that traders pass on, or of <paramref name="leads"/> where the game has none. Null where none can be made now.</summary>

@@ -64,7 +64,7 @@ public static class HfReach
             // Our own homes first: the game has no relation between a faction and itself, and logs an error when asked (Radio 0.140.0).
             if (town.Faction is not { IsPlayer: false } faction || (FactionDoctors.StandingOf(faction) == FactionStanding.Ally) != allies || !asks(faction)) continue;
             if (town.Tile == tile || !WorldPlaces.SameLayer(tile, town.Tile)) continue;
-            float tiles = Find.WorldGrid.ApproxDistanceInTiles(tile, town.Tile);
+            float tiles = WorldPlaces.TilesApart(tile, town.Tile);
             if (rules.hfSearchTiles > 0 && tiles > rules.hfSearchTiles) continue;
             if (SettlementRadios.EndOf(town) is not { } end) continue;
             double bound = BoundAt(sides, tile, end, tiles * rules.hfMetresPerWorldTile / 1000.0, need, rules);
@@ -89,7 +89,7 @@ public static class HfReach
         }, out _, out int weighed);
         if (found != null && Seen.Wants("radio.hf-planet", null, found.Mode?.defName))
             Seen.Note("radio.hf-planet", null, found.Faction.Name + ", " + found.Settlement.LabelCap + ", " + found.Band?.label + " by " + found.Our?.AntennaLabel,
-                found.Mode?.defName, new[] { new KeyValuePair<string, double>("tiles", Find.WorldGrid.ApproxDistanceInTiles(tile, found.Settlement.Tile)),
+                found.Mode?.defName, new[] { new KeyValuePair<string, double>("tiles", WorldPlaces.TilesApart(tile, found.Settlement.Tile)),
                     new KeyValuePair<string, double>("marginDb", found.MarginDb), new KeyValuePair<string, double>("weighed", weighed) });
         return found;
     }

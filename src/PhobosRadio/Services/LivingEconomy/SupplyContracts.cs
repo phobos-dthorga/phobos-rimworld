@@ -96,7 +96,7 @@ public static class SupplyContracts
         if (asks.Count == 0) return;
         List<Map> homes = Find.Maps.Where(static map => map.IsPlayerHome).ToList();
         if (homes.Count == 0) return;
-        foreach (var (town, need, worth) in asks.OrderBy(each => homes.Min(home => Find.WorldGrid.ApproxDistanceInTiles(home.Tile, each.Town.Tile))).Take(AsksAQuadrum))
+        foreach (var (town, need, worth) in asks.OrderBy(each => homes.Min(home => WorldPlaces.TilesApart(home.Tile, each.Town.Tile))).Take(AsksAQuadrum))
         {
             int price = Mathf.RoundToInt((float)SupplyContractRule.Price(worth, LivingEconomy.Hardship(town), F));
             int days = Mathf.Max(1, Mathf.RoundToInt(F.supplyDays));

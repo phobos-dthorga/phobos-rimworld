@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using Vehicles;
@@ -22,7 +23,7 @@ public static class ReturnFlight
     public static bool EnoughFuel(VehiclePawn vehicle, PlanetTile from, PlanetTile to, int legs = 1)
     {
         if (vehicle.CompFueledTravel is not { } fuel || vehicle.CompVehicleLauncher is not { } launcher) return true;
-        return BingoRule.Return.Enough(fuel.Fuel, launcher.FuelNeededToLaunchAtDist(Find.WorldGrid.ApproxDistanceInTiles(from, to)), legs);
+        return BingoRule.Return.Enough(fuel.Fuel, launcher.FuelNeededToLaunchAtDist(WorldPlaces.TilesApart(from, to)), legs);
     }
 
     /// <summary>The journey home and how it lands there, when home is another place it has the fuel for; else nothing (it stays).</summary>

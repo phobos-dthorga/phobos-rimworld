@@ -602,7 +602,7 @@ public static class RoadWork
         Find.LetterStack.ReceiveLetter(quest.name, quest.description, LetterDefOf.PositiveEvent, null, null, quest);
         VehicleStory.Of(survey.Vehicle, RoadWorkDefOf.PhobosLog_RoadFind, who: hand.LabelShort, subject: survey.Target.building.mineableThing.label);
         if (Seen.Wants("vehicles.road-survey-find", survey.Vehicle))
-            Seen.Note("vehicles.road-survey-find", survey.Vehicle, survey.Target.building.mineableThing.label + ", " + (placed.Valid ? Find.WorldGrid.ApproxDistanceInTiles(convoy.Tile, placed).ToString("0") + " tiles away" : "not moved"));
+            Seen.Note("vehicles.road-survey-find", survey.Vehicle, survey.Target.building.mineableThing.label + ", " + (placed.Valid ? WorldPlaces.TilesApart(convoy.Tile, placed).ToString("0") + " tiles away" : "not moved"));
         return true;
     }
 

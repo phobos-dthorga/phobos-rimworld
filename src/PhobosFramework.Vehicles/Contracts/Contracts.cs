@@ -420,7 +420,7 @@ public static class Contracts
         foreach (Settlement town in Find.WorldObjects.Settlements)
         {
             if (town == place || town.Faction == null || town.Faction == Faction.OfPlayer || town.Faction.HostileTo(Faction.OfPlayer)) continue;
-            float tiles = Find.WorldGrid.ApproxDistanceInTiles(place.Tile, town.Tile);
+            float tiles = WorldPlaces.TilesApart(place.Tile, town.Tile);
             if (tiles < def.sourceTiles.min || tiles > def.sourceTiles.max) continue;
             PlanetTile water = TileSea.WaterFor(town.Tile);
             if (!water.Valid || !designs.Any(d => reach.CanReach(d, home, water))) continue;

@@ -1,6 +1,7 @@
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Vehicles.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -43,7 +44,7 @@ public readonly struct FlightRange
         // Framework 0.139.0: with its refuel-from-cargo switch on, the fuel aboard goes into the tank on the way (the stops burn nothing).
         int aboard = vehicle!.GetComp<CompPhobosVehicleSystems>() is { RefuelFromCargo: true } ? CargoRefuel.CarriedAboard(vehicle) : 0;
         double tiles = ReachRule.FlightTiles(fuel.Fuel + aboard, launcher.FlightSpeed, fuel.ConsumptionRatePerTickRaw, launcher.FuelConsumptionWorldMultiplier);
-        return new FlightRange(tiles, ReachRule.FlightAngle(tiles, Find.WorldGrid.ApproxDistanceInTiles(1f)), aboard > 0);
+        return new FlightRange(tiles, ReachRule.FlightAngle(tiles, WorldPlaces.TilesOfAngle(1f)), aboard > 0);
     }
 }
 
@@ -189,7 +190,7 @@ public sealed class WorldComponent_PhobosCaravanReach : WorldComponent
         VehicleSystemsMod.Logger.Debug(vehicle.LabelShort + " (" + vehicle.ThingID + ") in flight: " + fuel.Fuel.ToString("0.#") + " fuel, flight speed "
             + launcher.FlightSpeed.ToString("0.##") + ", burn " + fuel.ConsumptionRatePerTickRaw.ToString("0.#####") + " x " + launcher.FuelConsumptionWorldMultiplier.ToString("0.##")
             + " a tick: about " + range.Tiles.ToString("0") + " tiles of range, " + (range.Angle * Mathf.Rad2Deg).ToString("0") + " degrees of arc ("
-            + Find.WorldGrid.ApproxDistanceInTiles(1f).ToString("0") + " tiles to a radian); "
+            + WorldPlaces.TilesOfAngle(1f).ToString("0") + " tiles to a radian); "
             + (range.Anywhere ? "no circle: it reaches anywhere on the planet" : "circle drawn at height " + aircraft.DrawPos.magnitude.ToString("0.##")));
     }
 

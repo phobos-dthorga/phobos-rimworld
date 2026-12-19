@@ -95,7 +95,7 @@ public sealed class HfWeek
         foreach (string line in lines.Skip(1))
         {
             if (line.Split(',', 3) is not [{ } tile, { } bands, { } name] || !TileOf(tile, out PlanetTile there)) continue;
-            var place = new HfWeekPlace { tile = there, Name = name, Km = Find.WorldGrid.ApproxDistanceInTiles(home, there) * RadioRulesDef.Current.hfMetresPerWorldTile / 1000.0 };
+            var place = new HfWeekPlace { tile = there, Name = name, Km = SpacePath.Apart(home, there) * RadioRulesDef.Current.hfMetresPerWorldTile / 1000.0 };
             place.bands.AddRange(bands.Split('+').Select(DefDatabase<BandDef>.GetNamedSilentFail).Where(static band => band != null));
             week.Places.Add(place);
         }

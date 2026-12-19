@@ -412,7 +412,7 @@ public static class ClientStates
 
     /// <summary>The client's town nearest a tile, the one goods and people come from.</summary>
     public static Settlement? NearestTown(ClientState client, PlanetTile to) => client.Towns
-        .OrderBy(town => to.Valid ? Find.WorldGrid.ApproxDistanceInTiles(town.Tile, to) : 0f).FirstOrDefault();
+        .OrderBy(town => to.Valid ? WorldPlaces.TilesApart(town.Tile, to) : 0f).FirstOrDefault();
 
     /// <summary>Why nothing can be asked of a client now, or null.</summary>
     public static string? AskRefusal(ClientState client, bool goods)
@@ -445,7 +445,7 @@ public static class ClientStates
         if (bring && home != null)
         {
             ask.home = home.Tile;
-            ask.arrives = Find.TickManager.TicksGame + Mathf.CeilToInt(Find.WorldGrid.ApproxDistanceInTiles(town.Tile, home.Tile) * F.bringTicksPerTile * ClientWorks.TravelFactor(town));
+            ask.arrives = Find.TickManager.TicksGame + Mathf.CeilToInt(SpacePath.Apart(town.Tile, home.Tile) * F.bringTicksPerTile * ClientWorks.TravelFactor(town));
         }
         client.asks.Add(ask);
         client.loyalty = ClientStateRule.Loyalty(client.parts = PartsOf(client), F);
@@ -633,7 +633,7 @@ public static class ClientStates
         : new List<ClientState>();
 
     /// <summary>How far a client's nearest town is from <paramref name="town"/>, in tiles.</summary>
-    public static float TilesTo(ClientState client, Settlement town) => client.Towns.Min(t => Find.WorldGrid.ApproxDistanceInTiles(t.Tile, town.Tile));
+    public static float TilesTo(ClientState client, Settlement town) => client.Towns.Min(t => WorldPlaces.TilesApart(t.Tile, town.Tile));
 
     /// <summary>Whether a beaten town is still waiting for the player's answer: not razed, not taken, and its map still open.</summary>
     public static bool StillBeaten(Settlement? town) => Enabled && town is { Destroyed: false, Map: { } map } && town.Faction is { IsPlayer: false } old

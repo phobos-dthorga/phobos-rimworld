@@ -229,7 +229,7 @@ public static class RadioExpeditions
             OperatorId = op.thingIDNumber,
             Tick = Find.TickManager.TicksAbs,
             Report = RadioQsl.Report(link.MarginDb, link.Mode.keyed),
-            Tiles = (int)Find.WorldGrid.ApproxDistanceInTiles(station.parent.Map.Tile, dx.Tile),
+            Tiles = (int)SpacePath.Apart(station.parent.Map.Tile, dx.Tile),
             Kind = QslContact.Expedition,
             Band = link.Band,
             Mode = link.Mode,

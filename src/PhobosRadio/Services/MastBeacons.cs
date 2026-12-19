@@ -52,7 +52,7 @@ public static class MastBeacons
         if (ends.Count == 0 || !tile.Valid) return null;
         foreach (WorldObject_PhobosRelayMast mast in Running())
         {
-            if (!WorldPlaces.SameLayer(tile, mast.Tile) || Find.WorldGrid.ApproxDistanceInTiles(tile, mast.Tile) > Rules.mastBeaconSearchTiles) continue;
+            if (!WorldPlaces.SameLayer(tile, mast.Tile) || WorldPlaces.TilesApart(tile, mast.Tile) > Rules.mastBeaconSearchTiles) continue;
             foreach (RelayNode end in ends)
                 if (MarginAt(mast, end) is { } margin && Rules.MarginBands.Classify(margin) != LinkOutcome.NoContact) return mast;
         }

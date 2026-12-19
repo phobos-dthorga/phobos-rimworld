@@ -84,7 +84,7 @@ public static class WeatherByRadio
         RadioRulesDef rules = RadioRulesDef.Current;
         int listened = 0;
         foreach (Settlement town in Towns(map).Where(static town => town.Faction.def.techLevel >= TechLevel.Industrial)
-                     .OrderBy(town => Find.WorldGrid.ApproxDistanceInTiles(map.Tile, town.Tile)))
+                     .OrderBy(town => WorldPlaces.TilesApart(map.Tile, town.Tile)))
         {
             if (SettlementRadios.EndOf(town) is not { } end || !end.End.Bands.Any(static band => band.path == BandPath.Hf)) continue;
             LinkEvaluation? link = HfReach.LinkTo(ours, end, rules, null);
@@ -105,7 +105,7 @@ public static class WeatherByRadio
         foreach (Settlement town in Towns(map))
         {
             if (town.Faction.HostileTo(Faction.OfPlayer) || !FactionDoctors.Talks(town.Faction) || TownPost.Stage(town) < NeighbourFrom) continue;
-            if (Find.WorldGrid.ApproxDistanceInTiles(map.Tile, town.Tile) > NeighbourTiles || SettlementRadios.EndOf(town) == null) continue;
+            if (WorldPlaces.TilesApart(map.Tile, town.Tile) > NeighbourTiles || SettlementRadios.EndOf(town) == null) continue;
             double bearing = Find.WorldGrid.GetHeadingFromTo(map.Tile, town.Tile);
             double share = downwind ? PrevailingWindRule.Downwind(bearing, windFrom) : PrevailingWindRule.Upwind(bearing, windFrom);
             if (share > 0) yield return (town, share);
@@ -132,7 +132,7 @@ public static class WeatherByRadio
         foreach (WorldObject worldObject in Find.WorldObjects.AllWorldObjects)
         {
             if (worldObject is not WorldObject_PhobosRelayMast { Destroyed: false, WeatherStationRuns: true } mast || !WorldPlaces.SameLayer(map.Tile, mast.Tile)) continue;
-            if (Find.WorldGrid.ApproxDistanceInTiles(map.Tile, mast.Tile) > NeighbourTiles) continue;
+            if (WorldPlaces.TilesApart(map.Tile, mast.Tile) > NeighbourTiles) continue;
             double share = PrevailingWindRule.Upwind(Find.WorldGrid.GetHeadingFromTo(map.Tile, mast.Tile), windFrom);
             if (share > 0) masts.Add((mast, share));
         }

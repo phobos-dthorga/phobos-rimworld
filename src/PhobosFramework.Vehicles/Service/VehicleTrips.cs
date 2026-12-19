@@ -101,7 +101,7 @@ public static class VehicleTrips
         PlanetTile tile = WorldPlaces.TileOf(vehicle);
         if (tile.Valid && trip.lastTile.Valid && tile != trip.lastTile && tile.Layer == trip.lastTile.Layer)
         {
-            trip.tiles += Find.WorldGrid.ApproxDistanceInTiles(trip.lastTile, tile);
+            trip.tiles += WorldPlaces.TilesApart(trip.lastTile, tile);
         }
         if (tile.Valid) trip.lastTile = tile;
         float fuel = vehicle.CompFueledTravel?.Fuel ?? -1f;

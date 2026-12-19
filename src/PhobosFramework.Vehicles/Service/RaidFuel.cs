@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Phobos.Framework.Vehicles.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using Vehicles;
@@ -56,7 +57,7 @@ public static class RaidFuel
         foreach (Settlement settlement in Find.WorldObjects.Settlements)
         {
             if (settlement.Faction != faction || !settlement.Tile.Valid || settlement.Tile.Layer != tile.Layer) continue;
-            float distance = Find.WorldGrid.ApproxDistanceInTiles(tile, settlement.Tile);
+            float distance = WorldPlaces.TilesApart(tile, settlement.Tile);
             if (distance < tiles) tiles = distance;
         }
         return tiles < float.MaxValue;

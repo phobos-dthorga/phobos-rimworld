@@ -83,7 +83,7 @@ public static class RadioMeteorScatter
         var best = new Dictionary<object, MeteorLink>();
         foreach (var far in fars)
         {
-            double ground = Find.WorldGrid.ApproxDistanceInTiles(home, far.End.Tile) * rules.hfMetresPerWorldTile;
+            double ground = WorldPlaces.TilesApart(home, far.End.Tile) * rules.hfMetresPerWorldTile;
             if (MeteorScatterRule.Path(ground, rules.orbitPlanetRadiusMetres) is not { } path) continue;
             object key = (object?)far.Settlement ?? far.Colony!;
             foreach (RelayNode near in nears)

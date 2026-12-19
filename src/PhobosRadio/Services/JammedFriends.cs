@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using BandPlace = Phobos.Radio.Physics.BandPlace;
 using RimWorld;
@@ -39,7 +40,7 @@ public static class JammedFriends
     {
         if (town.Faction is not { IsPlayer: false } faction || !FactionDoctors.Talks(faction)) return;
         MapParent? home = Find.Maps.Where(static map => map.IsPlayerHome && map.Parent != null && SatelliteMail.OwnHome(map.Parent))
-            .OrderBy(map => Find.WorldGrid.ApproxDistanceInTiles(map.Tile, town.Tile)).FirstOrDefault()?.Parent;
+            .OrderBy(map => WorldPlaces.TilesApart(map.Tile, town.Tile)).FirstOrDefault()?.Parent;
         if (home == null) return;
         string bandList = bands.Select(static band => band.label).ToCommaList(useAnd: true);
         var letter = new PhobosMessage(JammedFriendsDefOf.PhobosRadio_JammedFriends, MailGrade.Priority,

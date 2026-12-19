@@ -70,7 +70,7 @@ public static class RoadRoutes
             return !CanCross(tile) ? double.PositiveInfinity : OnRoad(tile) ? 1.0 : OffRoadCost;
         }
         // Every step costs at least 1, so the straight distance never overestimates.
-        List<int>? way = TileRouteRule.Find(from.tileId, to.tileId, Beside, Enter, id => 0.9 * grid.ApproxDistanceInTiles(new PlanetTile(id, layer), to));
+        List<int>? way = TileRouteRule.Find(from.tileId, to.tileId, Beside, Enter, id => 0.9 * WorldPlaces.TilesApart(new PlanetTile(id, layer), to));
         return way?.Select(id => new PlanetTile(id, layer)).ToList();
     }
 }

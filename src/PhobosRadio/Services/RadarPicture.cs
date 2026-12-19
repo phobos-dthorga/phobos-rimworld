@@ -667,7 +667,7 @@ public class MapComponent_PhobosRadar : MapComponent
             {
                 if (!seen && Seen.Wants("radio.passive-radar", passive[0].Station.parent, "contact"))
                     Seen.Note("radio.passive-radar", passive[0].Station.parent, target.Label + ", "
-                        + (Find.WorldGrid.ApproxDistanceInTiles(home, target.Tile) * rules.radarMetresPerWorldTile / 1000.0).ToString("0") + " km", "contact");
+                        + (WorldPlaces.TilesApart(home, target.Tile) * rules.radarMetresPerWorldTile / 1000.0).ToString("0") + " km", "contact");
                 seen = true;
                 remote = false;
             }
@@ -715,7 +715,7 @@ public class MapComponent_PhobosRadar : MapComponent
                 AddContact(target, home, now, skill, sent is FarRadarPicture || sent.Sender != null, age, rules, sent);
                 if (sent is OverHorizonPicture && Seen.Wants("radio.over-horizon-contact", null, target.Kind.ToString()))
                     Seen.Note("radio.over-horizon-contact", null, target.Label + ", "
-                        + (Find.WorldGrid.ApproxDistanceInTiles(home, target.Tile) * rules.radarMetresPerWorldTile / 1000.0).ToString("0") + " km", target.Kind.ToString());
+                        + (WorldPlaces.TilesApart(home, target.Tile) * rules.radarMetresPerWorldTile / 1000.0).ToString("0") + " km", target.Kind.ToString());
                 // Seen in play (Radio 0.173.0, row 1171): something on the scope where it was, not where it is.
                 if (sent is FarRadarPicture other && age > rules.radarLookTicks && Seen.Wants("radio.radar-age", other.Radars[0].parent))
                     Seen.Note("radio.radar-age", other.Radars[0].parent, "to " + map.Parent.LabelCap, null,
@@ -746,7 +746,7 @@ public class MapComponent_PhobosRadar : MapComponent
         // A place known exactly moves over the scope smoothly, and not from tile to tile. What is only seen roughly has no such place.
         Vector3? exact = by is { Rough: true } ? null : target.At;
         (float bearing, float tiles) = exact is { } at ? RadarPlaces.From(Find.WorldGrid.GetTileCenter(home), at)
-            : (home == target.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(home, target.Tile), Find.WorldGrid.ApproxDistanceInTiles(home, target.Tile));
+            : (home == target.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(home, target.Tile), WorldPlaces.TilesApart(home, target.Tile));
         contacts.Add(new RadarContact
         {
             Key = target.Key,
@@ -888,7 +888,7 @@ public class MapComponent_PhobosRadar : MapComponent
     /// </summary>
     private void InboundLetter(RadarTarget target, PlanetTile home, RadioRulesDef rules)
     {
-        double km = Find.WorldGrid.ApproxDistanceInTiles(home, target.Tile) * rules.radarMetresPerWorldTile / 1000.0;
+        double km = WorldPlaces.TilesApart(home, target.Tile) * rules.radarMetresPerWorldTile / 1000.0;
         string what = (target.Kind == RadarContactKind.Shell ? "PhobosRadar_InboundShell" : "PhobosRadar_InboundMissile").Translate().Resolve();
         string text = "PhobosRadar_InboundText".Translate(map.Parent.LabelCap.Named("COLONY"), what.Named("WHAT"),
             RadarWarning.CompassOf(Find.WorldGrid.GetHeadingFromTo(home, target.Tile)).Named("BEARING"), km.ToString("0").Named("KM")).Resolve();
@@ -903,7 +903,7 @@ public class MapComponent_PhobosRadar : MapComponent
     {
         PlanetTile from = radar.parent.Map.Tile;
         if (!WorldPlaces.SameLayer(from, tile)) return false;
-        double metres = Find.WorldGrid.ApproxDistanceInTiles(from, tile) * rules.radarMetresPerWorldTile;
+        double metres = WorldPlaces.TilesApart(from, tile) * rules.radarMetresPerWorldTile;
         if (metres > radar.SeesMetres(squareMetres, heightMetres)) return false;
         return !Shadowed(from, tile, radar.HeightMetres, heightMetres, metres, rules);
     }

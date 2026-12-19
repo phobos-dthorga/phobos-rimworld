@@ -94,7 +94,7 @@ public static class Skies
         SkyWay? best = null;
         double least = worst;
         GlobePoint from = SkyWay.PlaceOf(straight.From), to = SkyWay.PlaceOf(straight.To);
-        double toRadian = 1.0 / Find.WorldGrid.ApproxDistanceInTiles(1f);
+        double toRadian = 1.0 / WorldPlaces.TilesOfAngle(1f);
         foreach (double part in Sideways)
         {
             double off = Math.Max(LeastSideways, part * straight.Tiles) * toRadian;

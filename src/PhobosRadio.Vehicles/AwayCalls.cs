@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
 using Phobos.Radio.UI;
 using Phobos.VehicleSystems;
@@ -135,7 +136,7 @@ public static class AwayCalls
             if (link.Faction.HostileTo(Faction.OfPlayer) && Seen.Wants("radio.parked-parley")) Seen.Note("radio.parked-parley", null, what + ", " + how);
         }
         else if (Seen.Wants("radio.flight-call", null, how))
-            Seen.Note("radio.flight-call", null, what + ", " + Find.WorldGrid.ApproxDistanceInTiles(site.Tile, link.Settlement.Tile).ToString("0") + " tiles", how);
+            Seen.Note("radio.flight-call", null, what + ", " + WorldPlaces.TilesApart(site.Tile, link.Settlement.Tile).ToString("0") + " tiles", how);
     }
 
     /// <summary>The button: a menu of the factions in reach, each opening its call. Presentation only.</summary>

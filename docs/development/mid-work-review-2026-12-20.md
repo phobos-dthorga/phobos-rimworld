@@ -83,6 +83,8 @@ the refusal that carried on.
 | `rv-systems-file` | Split `CompPhobosVehicleSystems.cs` by concern, with no change in behaviour? | Yes, as partial files |
 | `rv-judging-pace` | How should rows seen working reach a verdict, with building far ahead of judging? | A short list of the newest seen rows each session's end |
 
+**The distance card is answered and done** (owner, 20 Dec 2026: "Move all 122 now"): all 118 direct measures in `src/` (the 122 counted comments and the helper itself) go through `WorldPlaces.TilesApart`, `WorldPlaces.TilesOfAngle` or, in the radio framework, `SpacePath.Apart`; thirteen that fed a tick count, a fuel sum or a shown figure were given a same-layer test or the ground-beneath measure. The code guard `world-distance` excuses nothing but the helper (Framework 0.802.2, Signals and Society 0.524.2).
+
 ## Faults seen and not fixed [C]
 
 Each needs more reading than a narrow review gives, or is a choice.

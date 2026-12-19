@@ -119,7 +119,7 @@ public static class RaiderFlight
         if (map == null || town.Faction is not { } faction) return found;
         List<VehicleDef> fit = Fit(faction);
         if (fit.Count == 0) return found;
-        double tiles = Find.WorldGrid.ApproxDistanceInTiles(town.Tile, map.Tile);
+        double tiles = WorldPlaces.TilesApart(town.Tile, map.Tile);
         foreach (ThingDef def in MotorPools.AtHome(town))
         {
             if (def is VehicleDef aircraft && fit.Contains(aircraft) && MotorPoolRule.InReach(tiles, StrikeReachOf(aircraft, faction))) found.Add(aircraft);

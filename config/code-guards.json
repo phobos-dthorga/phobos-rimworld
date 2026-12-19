@@ -788,6 +788,21 @@
       "files": [
         "src/**/*.cs"
       ]
+    },
+    {
+      "id": "world-distance",
+      "rule": "A distance in world tiles is asked of the game in one place: between two tiles it answers 'never near' (infinity) across layers or for an unknown tile, where the game would measure both on the first one's layer (an error each time, or a wrong figure).",
+      "use": "WorldPlaces.TilesApart for two tiles, WorldPlaces.TilesOfAngle for an angle (src/PhobosFramework/WorldMap/WorldPlaces.cs); in the radio framework, SpacePath.Apart where the ground beneath a place in orbit should count",
+      "pattern": "\\.ApproxDistanceInTiles\\s*\\(",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework/WorldMap/WorldPlaces.cs",
+          "why": "the shared place itself"
+        }
+      ]
     }
   ]
 }

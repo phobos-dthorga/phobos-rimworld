@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -52,7 +53,7 @@ public static class RadarReports
     internal static void Answered(SatelliteMailItem item, Map home, Settlement town, string reply)
     {
         Words(home, item.sentAt, out int hostile);
-        bool near = Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile) <= NearTiles;
+        bool near = WorldPlaces.TilesApart(home.Tile, town.Tile) <= NearTiles;
         int goodwill = near ? System.Math.Min(hostile, MostGoodwill) : 0;
         string words = reply + "\n\n" + (goodwill > 0
             ? "PhobosRadioRadarReport_TownGlad".Translate(hostile.Named("HOSTILE")).Resolve()

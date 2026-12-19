@@ -70,11 +70,11 @@ public static class TownRadarReports
         {
             if (tie.b != null || tie.a is not Settlement { Destroyed: false, Faction: { IsPlayer: false } faction } town || faction.HostileTo(Faction.OfPlayer)
                 || !FactionDoctors.Talks(faction) || !TownPost.Holds(town) || !HasRadar(town)) continue;
-            Map home = homes.MinBy(map => Find.WorldGrid.ApproxDistanceInTiles(map.Tile, town.Tile))!;
+            Map home = homes.MinBy(map => WorldPlaces.TilesApart(map.Tile, town.Tile))!;
             var picture = new TownRadarPicture(town.LabelCap, now);
             foreach (RadarTarget target in flying)
-                if (target.Tile.Valid && WorldPlaces.SameLayer(town.Tile, target.Tile) && Find.WorldGrid.ApproxDistanceInTiles(town.Tile, target.Tile) <= TownRadarTiles
-                    && Find.WorldGrid.ApproxDistanceInTiles(home.Tile, target.Tile) > BeyondTiles)
+                if (target.Tile.Valid && WorldPlaces.SameLayer(town.Tile, target.Tile) && WorldPlaces.TilesApart(town.Tile, target.Tile) <= TownRadarTiles
+                    && WorldPlaces.TilesApart(home.Tile, target.Tile) > BeyondTiles)
                     picture.Held.Add(target);
             if (!Held.TryGetValue(home.uniqueID, out Dictionary<int, TownRadarPicture>? reports)) Held[home.uniqueID] = reports = new Dictionary<int, TownRadarPicture>();
             if (picture.Held.Count == 0)

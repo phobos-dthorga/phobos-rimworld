@@ -28,7 +28,7 @@ public static class FixNotes
     public static void Write(Map? onMap, PlanetTile at, string what, string band, string where, double spreadKm, double crossDegrees, string by)
     {
         MapParent? home = onMap is { IsPlayerHome: true, Parent: { } parent } ? parent
-            : Find.Maps.Where(static map => map.IsPlayerHome && map.Parent != null).OrderBy(map => Find.WorldGrid.ApproxDistanceInTiles(map.Tile, at)).FirstOrDefault()?.Parent;
+            : Find.Maps.Where(static map => map.IsPlayerHome && map.Parent != null).OrderBy(map => WorldPlaces.TilesApart(map.Tile, at)).FirstOrDefault()?.Parent;
         if (home == null) return;
         string cut = (crossDegrees >= GoodCut ? "PhobosRadioFix_CutGood" : crossDegrees >= FairCut ? "PhobosRadioFix_CutFair" : "PhobosRadioFix_CutShallow").Translate().Resolve();
         string spread = spreadKm >= 1 ? "PhobosRadioFix_Km".Translate(WorldDistance.Text(spreadKm).Named("KM")).Resolve()
@@ -55,8 +55,8 @@ public static class FixNotes
         var at = new PlanetTile((int)MailFactsRule.Long(note.data, FactTile), Find.WorldGrid.Surface);
         return Find.WorldObjects.Settlements
             .Where(town => town is { Destroyed: false, Faction: { IsPlayer: false } faction } && !faction.HostileTo(Faction.OfPlayer) && FactionDoctors.Talks(faction)
-                && TownPost.Stage(town) >= TownPost.SoonerFrom && WorldPlaces.SameLayer(town.Tile, at) && Find.WorldGrid.ApproxDistanceInTiles(town.Tile, at) <= NearTiles)
-            .OrderBy(town => Find.WorldGrid.ApproxDistanceInTiles(town.Tile, at)).FirstOrDefault();
+                && TownPost.Stage(town) >= TownPost.SoonerFrom && WorldPlaces.SameLayer(town.Tile, at) && WorldPlaces.TilesApart(town.Tile, at) <= NearTiles)
+            .OrderBy(town => WorldPlaces.TilesApart(town.Tile, at)).FirstOrDefault();
     }
 
     public static string? SendOnRefusal(PhobosMessage note) => MailAnswers.Done(note, DoneSentOn) ? "PhobosRadioReply_AlreadySent".Translate().Resolve() : null;

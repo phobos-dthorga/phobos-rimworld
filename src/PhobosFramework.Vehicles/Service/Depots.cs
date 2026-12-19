@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Vehicles.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using Vehicles;
@@ -326,7 +327,7 @@ public static class Depots
         foreach (PhobosSlingWreck depot in All())
         {
             if (depot.Tile.Layer != below.Layer) continue;
-            float distance = Find.WorldGrid.ApproxDistanceInTiles(below, depot.Tile);
+            float distance = WorldPlaces.TilesApart(below, depot.Tile);
             if (distance > AircraftStopTiles || distance >= bestDistance || FuelUnits(depot, fuel) <= 0) continue;
             if (CargoRefuel.NoLandingReason(depot.Tile) != null) continue;
             best = depot;

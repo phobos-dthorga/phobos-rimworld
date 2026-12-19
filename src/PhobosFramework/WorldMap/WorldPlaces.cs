@@ -42,6 +42,14 @@ public static class WorldPlaces
     /// </summary>
     public static float TilesApart(PlanetTile a, PlanetTile b) => SameLayer(a, b) ? Find.WorldGrid.ApproxDistanceInTiles(a, b) : float.PositiveInfinity;
 
+    /// <summary>
+    /// How many tiles an angle at the planet's centre spans on its surface, in radians (Framework 0.802.2): for a distance between two points
+    /// that are not tiles, such as an aircraft between waypoints, and for turning tiles to radians (the span of one radian). With
+    /// <see cref="TilesApart"/> it is the only place our code asks the game for a distance in tiles (the code guard "world-distance"),
+    /// so no measure can be taken across layers by mistake.
+    /// </summary>
+    public static float TilesOfAngle(float radians) => Find.WorldGrid.ApproxDistanceInTiles(radians);
+
     /// <summary>The compass word for a heading ("north-east"), by its own key each, so the language check can read them. Moved here from the
     /// fallout's warnings in Framework 0.476.0, for the raid letter's line too.</summary>
     public static string Compass(float heading) => FalloutPatternRule.CompassPoint(heading) switch

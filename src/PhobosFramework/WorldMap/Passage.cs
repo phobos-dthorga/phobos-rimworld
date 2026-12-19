@@ -45,7 +45,7 @@ public static class SeaRoutes
         }
         double Enter(int id) => grid[new PlanetTile(id, layer)] is { WaterCovered: true } ? 1.0 : double.PositiveInfinity;
         // Every step costs 1, so the straight distance, a little shortened, never overestimates.
-        List<int>? found = TileRouteRule.Find(start.tileId, end.tileId, Beside, Enter, id => 0.9 * grid.ApproxDistanceInTiles(new PlanetTile(id, layer), end), MostLooked);
+        List<int>? found = TileRouteRule.Find(start.tileId, end.tileId, Beside, Enter, id => 0.9 * WorldPlaces.TilesApart(new PlanetTile(id, layer), end), MostLooked);
         return kept[key] = found?.Select(id => new PlanetTile(id, layer)).ToList();
     }
 }
@@ -105,7 +105,7 @@ public static class Passages
         foreach (Settlement town in Find.WorldObjects.Settlements)
         {
             if (town == from || !(town.Faction is { IsPlayer: true } ? OnSea(town.Tile) : Offers(town))) continue;
-            if (Find.WorldGrid.ApproxDistanceInTiles(from.Tile, town.Tile) > PassageRule.LongestTiles) continue;
+            if (WorldPlaces.TilesApart(from.Tile, town.Tile) > PassageRule.LongestTiles) continue;
             if (SeaRoutes.Between(from.Tile, town.Tile) is { } way && PassageRule.Takes(way.Count - 1)) yield return (town, way);
         }
     }

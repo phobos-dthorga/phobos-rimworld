@@ -301,7 +301,7 @@ public class WorldLetterQuarrel : WorldLetterWorker
     {
         Settlement town = affair.town!;
         affair.other = Find.WorldObjects.Settlements.Where(other => other.Faction is { } faction && faction != town.Faction && FactionDoctors.Talks(faction) && WorldPlaces.SameLayer(other.Tile, town.Tile)
-            && Find.WorldGrid.ApproxDistanceInTiles(other.Tile, town.Tile) <= NearTiles).RandomElementWithFallback();
+            && WorldPlaces.TilesApart(other.Tile, town.Tile) <= NearTiles).RandomElementWithFallback();
         if (affair.other == null) return false;
         Say(affair, "other", affair.other.Label);
         return true;
@@ -772,7 +772,7 @@ public class WorldLetterAstray : WorldLetterWorker
     {
         Settlement town = affair.town!;
         affair.other = Find.WorldObjects.Settlements.Where(other => other != town && other.Faction is { } faction && FactionDoctors.Talks(faction) && WorldPlaces.SameLayer(other.Tile, town.Tile)
-            && Find.WorldGrid.ApproxDistanceInTiles(other.Tile, town.Tile) <= NearTiles).RandomElementWithFallback();
+            && WorldPlaces.TilesApart(other.Tile, town.Tile) <= NearTiles).RandomElementWithFallback();
         if (affair.other == null) return false;
         if (affair.topic == "prices" && TownPrices.Refusal(town) != null) affair.topic = "lead";
         Say(affair, "other", affair.other.Label);

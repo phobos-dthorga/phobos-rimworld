@@ -3,6 +3,7 @@ using System.Linq;
 using Phobos.Framework.Items;
 using Phobos.Framework.Mail;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -131,7 +132,7 @@ public static partial class CreditUnion
     /// </summary>
     static void SendCollectors(CreditUnionLoan loan, Settlement town, Faction lender)
     {
-        Map? home = Find.Maps.Where(static map => map.IsPlayerHome).OrderBy(map => Find.WorldGrid.ApproxDistanceInTiles(map.Tile, town.Tile)).FirstOrDefault();
+        Map? home = Find.Maps.Where(static map => map.IsPlayerHome).OrderBy(map => WorldPlaces.TilesApart(map.Tile, town.Tile)).FirstOrDefault();
         if (home == null) return;
         loan.lastCollectorsDay = GenDate.DaysPassed;
         var parms = new IncidentParms { target = home, faction = lender, forced = true, points = StorytellerUtility.DefaultThreatPointsNow(home) };

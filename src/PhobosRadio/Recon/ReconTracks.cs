@@ -3,6 +3,7 @@ using System.Linq;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Notices;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -148,9 +149,9 @@ public static class ReconTracks
     static ReconTrack? Make(List<ReconSighting> of, bool hostile)
     {
         ReconSighting a = of[of.Count - 2], b = of[of.Count - 1];
-        if (a.tile == b.tile || !a.tile.Valid || !b.tile.Valid) return null;
+        if (a.tile == b.tile || !WorldPlaces.SameLayer(a.tile, b.tile)) return null;
         double gapHours = (b.taken - a.taken) / (double)GenDate.TicksPerHour;
-        float tiles = Find.WorldGrid.ApproxDistanceInTiles(a.tile, b.tile);
+        float tiles = WorldPlaces.TilesApart(a.tile, b.tile);
         double pace = TrackRule.Pace(tiles, gapHours);
         if (TrackRule.StandsStill(pace)) return null;
         var track = new ReconTrack
@@ -222,7 +223,7 @@ public static class ReconTracks
             if (!TrackRule.HeadsFor(a, b, V(Find.WorldGrid.GetTileCenter(town.Tile)), margin, tileAngle, out double ahead) || ahead > nearest) continue;
             (best, nearest) = (town, ahead);
         }
-        if (best != null) tilesAhead = Find.WorldGrid.ApproxDistanceInTiles(last, best.Tile);
+        if (best != null) tilesAhead = WorldPlaces.TilesApart(last, best.Tile);
         return best;
     }
 
@@ -277,7 +278,7 @@ public static class ReconTracks
             return Vector3.Lerp(Find.WorldGrid.GetTileCenter(here), Find.WorldGrid.GetTileCenter(new PlanetTile(track.road[next], track.last.Layer)), (float)(gone - (int)gone));
         }
         Vector3 a = Find.WorldGrid.GetTileCenter(track.earlier), b = Find.WorldGrid.GetTileCenter(track.last);
-        double between = System.Math.Max(1f, Find.WorldGrid.ApproxDistanceInTiles(track.earlier, track.last));
+        double between = System.Math.Max(1f, WorldPlaces.TilesApart(track.earlier, track.last));
         Vec3 point = TrackRule.Beyond(V(a), V(b), V(a).AngleTo(V(b)) / between * gone);
         return U(point) * b.magnitude;
     }

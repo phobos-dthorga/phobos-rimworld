@@ -137,7 +137,7 @@ public partial class CompPhobosLaunchTubes
         var beside = new List<PlanetTile>();
         foreach (Settlement town in Find.WorldObjects.Settlements
                      .Where(static town => town.Faction is { IsPlayer: false } faction && faction.PlayerRelationKind == FactionRelationKind.Ally)
-                     .OrderBy(town => Find.WorldGrid.ApproxDistanceInTiles(from, town.Tile)).Take(10))
+                     .OrderBy(town => WorldPlaces.TilesApart(from, town.Tile)).Take(10))
         {
             beside.Clear();
             Find.WorldGrid.GetTileNeighbors(town.Tile, beside);

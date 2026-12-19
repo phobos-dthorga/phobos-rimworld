@@ -135,7 +135,7 @@ public static class CarriedRadarPictures
             // Radio 0.399.0 (LR41): coasters at sea are for the marine radar only.
             if (target.Kind == RadarContactKind.Vessel && !radar.seesVessels) continue;
             (float bearing, float tiles) = target.At is { } at ? RadarPlaces.From(here, at)
-                : (place.tile == target.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(place.tile, target.Tile), Find.WorldGrid.ApproxDistanceInTiles(place.tile, target.Tile));
+                : (place.tile == target.Tile ? 0f : Find.WorldGrid.GetHeadingFromTo(place.tile, target.Tile), WorldPlaces.TilesApart(place.tile, target.Tile));
             if (radar.sectorDegrees < 360f && Mathf.Abs(Mathf.DeltaAngle(picture.HeadingDegrees, bearing)) > radar.sectorDegrees / 2f) continue;
             double metres = tiles * rules.radarMetresPerWorldTile;
             if (metres > Reach(radar, peak, floor, target.SquareMetres, target.HeightMetres, place.heightMetres, rain, rules, picture.ThroughMetres)) continue;
@@ -183,7 +183,7 @@ public static class CarriedRadarPictures
         foreach (Caravan caravan in Find.WorldObjects.Caravans)
         {
             if (caravan == own || !caravan.Tile.Valid || !WorldPlaces.SameLayer(place.tile, caravan.Tile) || !VehicleMotion.Moving(caravan)) continue;
-            float tiles = place.tile == caravan.Tile ? 0f : Find.WorldGrid.ApproxDistanceInTiles(place.tile, caravan.Tile);
+            float tiles = place.tile == caravan.Tile ? 0f : WorldPlaces.TilesApart(place.tile, caravan.Tile);
             double metres = tiles * rules.radarMetresPerWorldTile;
             double size = caravan is VehicleCaravan ? ConvoySquareMetres : OnFootSquareMetres;
             double above = place.heightMetres + System.Math.Max(0.0, radarGround - TileAir.ElevationMetres(caravan.Tile));
@@ -228,7 +228,7 @@ public static class CarriedRadarPictures
         {
             if (caravan == own || caravan is not VehicleCaravan convoy || !caravan.Tile.Valid || !WorldPlaces.SameLayer(place.tile, caravan.Tile)
                 || !convoy.VehiclesListForReading.Exists(v => v.VehicleDef.type == VehicleType.Sea)) continue;
-            float tiles = place.tile == caravan.Tile ? 0f : Find.WorldGrid.ApproxDistanceInTiles(place.tile, caravan.Tile);
+            float tiles = place.tile == caravan.Tile ? 0f : WorldPlaces.TilesApart(place.tile, caravan.Tile);
             double metres = tiles * rules.radarMetresPerWorldTile;
             if (metres > Reach(radar, peak, floor, VesselSquareMetres, VesselTargetMetres, place.heightMetres, rain, rules, picture.ThroughMetres)) continue;
             Vector3 at = Find.WorldGrid.GetTileCenter(caravan.Tile);

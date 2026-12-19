@@ -41,7 +41,7 @@ public static class SeaCallers
 
     /// <summary>The towns that could send a boat: of a side not hostile to the colony, ports (<see cref="Ports.Is"/>), within reach of this map.</summary>
     static IEnumerable<Settlement> Towns(Map map) => Find.WorldObjects.Settlements.Where(town => town.Faction is { } f && !f.IsPlayer && !f.HostileTo(Faction.OfPlayer)
-        && !f.defeated && f.def.humanlikeFaction && Ports.Is(town) && !TownHolders.Occupied(town) && Find.WorldGrid.ApproxDistanceInTiles(map.Tile, town.Tile) <= ReachTiles);
+        && !f.defeated && f.def.humanlikeFaction && Ports.Is(town) && !TownHolders.Occupied(town) && WorldPlaces.TilesApart(map.Tile, town.Tile) <= ReachTiles);
 
     /// <summary>Whether this map has a harbour at all: a mooring post. Without one, no boat is asked to call and none turns back.</summary>
     public static bool HasHarbour(Map map) => CompPhobosMooringPost.On(map).Count > 0;
@@ -67,8 +67,8 @@ public static class SeaCallers
     /// </summary>
     public static List<WorldObject_PhobosShip> KnownAtSeaNear(Map map) => Find.WorldObjects.AllWorldObjects.OfType<WorldObject_PhobosShip>()
         .Where(ship => !ship.Destroyed && ship.Shown && Find.WorldGrid[ship.Tile] is { WaterCovered: true } && WorldPlaces.SameLayer(ship.Tile, map.Tile)
-            && Find.WorldGrid.ApproxDistanceInTiles(ship.Tile, map.Tile) <= CoasterReachTiles)
-        .OrderBy(ship => Find.WorldGrid.ApproxDistanceInTiles(ship.Tile, map.Tile)).ToList();
+            && WorldPlaces.TilesApart(ship.Tile, map.Tile) <= CoasterReachTiles)
+        .OrderBy(ship => WorldPlaces.TilesApart(ship.Tile, map.Tile)).ToList();
 
     /// <summary>
     /// The coaster at sea nearest the colony that could be the one who calls (LR45, the owner's card <c>st4-callers</c>): out on the water within
@@ -78,8 +78,8 @@ public static class SeaCallers
     public static WorldObject_PhobosShip? CoasterNear(Map map) => Find.WorldObjects.AllWorldObjects.OfType<WorldObject_PhobosShip>()
         .Where(ship => !ship.Destroyed && !ship.Calling && !ship.Weatherbound && !ship.Homeward && ship.Faction is { IsPlayer: false, defeated: false } f
             && !f.HostileTo(Faction.OfPlayer) && ship.HomePort is { Destroyed: false } home && !TownHolders.Occupied(home) && Find.WorldGrid[ship.Tile] is { WaterCovered: true }
-            && WorldPlaces.SameLayer(ship.Tile, map.Tile) && Find.WorldGrid.ApproxDistanceInTiles(ship.Tile, map.Tile) <= CoasterReachTiles)
-        .OrderBy(ship => Find.WorldGrid.ApproxDistanceInTiles(ship.Tile, map.Tile)).FirstOrDefault();
+            && WorldPlaces.SameLayer(ship.Tile, map.Tile) && WorldPlaces.TilesApart(ship.Tile, map.Tile) <= CoasterReachTiles)
+        .OrderBy(ship => WorldPlaces.TilesApart(ship.Tile, map.Tile)).FirstOrDefault();
 
     /// <summary>
     /// Who would call and in what, or why she turns back. Null town where no friend is near: then nothing happens at all. A refusal with a town and a

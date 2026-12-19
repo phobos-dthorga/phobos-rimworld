@@ -160,7 +160,7 @@ public static class HomeReach
         }
         // Radio 0.48.0: the hop straight to it, for the link sheet to say why.
         ConvoyLinks.Keep(caller, new List<(RelayNode A, RelayNode B, ModeDef? Mode)> { (start, nearest, null) });
-        double far = Find.WorldGrid.ApproxDistanceInTiles(here, nearest.Tile) * rules.metresPerWorldTile;
+        double far = WorldPlaces.TilesApart(here, nearest.Tile) * rules.metresPerWorldTile;
         double reachable = Propagation.RadioHorizonMetres(start.End.AntennaHeightMetres + start.SiteMetres, nearest.End.AntennaHeightMetres + nearest.SiteMetres);
         NamedArgument place = nearest.Label.Named("HOME"), farKm = WorldDistance.Text(WorldDistance.Km(here, nearest.Tile)).Named("KM");
         // Radio 0.138.1: no station there works any band of these radios (an aviation radio alone, with no aviation antenna at home).

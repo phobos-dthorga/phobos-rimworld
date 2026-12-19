@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using HarmonyLib;
+using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -215,9 +216,9 @@ public static class MerchantIntroductions
         var found = new List<(Settlement town, string shop, float tiles)>();
         foreach (Settlement town in Find.WorldObjects.Settlements)
         {
-            if (town.Faction is not { IsPlayer: false } faction || faction.HostileTo(Faction.OfPlayer)) continue;
+            if (town.Faction is not { IsPlayer: false } faction || faction.HostileTo(Faction.OfPlayer) || !WorldPlaces.SameLayer(home.Tile, town.Tile)) continue;
             foreach (PhobosTownShopDef shop in TownShops.ShopDefs)
-                if (shop.KeptAt(town)) found.Add((town, shop.label, Find.WorldGrid.ApproxDistanceInTiles(home.Tile, town.Tile)));
+                if (shop.KeptAt(town)) found.Add((town, shop.label, WorldPlaces.TilesApart(home.Tile, town.Tile)));
         }
         if (found.Count == 0) return null;
         IEnumerable<string> named = found.OrderBy(static each => each.tiles).Take(TownsNamed)
