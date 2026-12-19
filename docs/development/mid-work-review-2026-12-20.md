@@ -81,11 +81,16 @@ the refusal that carried on.
 | `rv-distance-guard` | Hold every world-distance call to the one layer-safe helper? 122 calls measure raw | A code guard now, the calls moved as each file is next touched |
 | `rv-marine-radar-land` | Should high ground hide a boat from a carried marine radar, as it hides ground contacts? | Yes |
 | `rv-systems-file` | Split `CompPhobosVehicleSystems.cs` by concern, with no change in behaviour? | Yes, as partial files |
-| `rv-judging-pace` | How should rows seen working reach a verdict, with building far ahead of judging? | A short list of the newest seen rows each session's end |
+| `rv-judging-pace` | How should rows seen working reach a verdict, with building far ahead of judging? | Both: a short list each session, and seen often as its own step |
+| `rv-seen-often-bar` | When should a row count as seen often? | 10 notes, 3 days, 2 saves or things, as built |
+| `rv-seen-often-in-list` | Should the test list itself say seen often? | No, the report and Tests only |
+| `rv-brief-rule` | Should every session end with the short list? | Yes, a shared rule for every repository |
 
 **The heard-of goods card is answered and done** (owner, 20 Dec 2026: "Save it"): what the colony has heard of each town's goods is saved, one line a town by family key (Framework 0.803.0, Signals and Society 0.525.0).
 
 **The distance card is answered and done** (owner, 20 Dec 2026: "Move all 122 now"): all 118 direct measures in `src/` (the 122 counted comments and the helper itself) go through `WorldPlaces.TilesApart`, `WorldPlaces.TilesOfAngle` or, in the radio framework, `SpacePath.Apart`; thirteen that fed a tick count, a fuel sum or a shown figure were given a same-layer test or the ground-beneath measure. The code guard `world-distance` excuses nothing but the helper (Framework 0.802.2, Signals and Society 0.524.2).
+
+**The judging-pace card is answered and done** (owner, 20 Dec 2026: "Both"): phobos-modkit 1.293.0 shows a row seen working many times, on several days, from more than one save or on more than one thing as **seen often**, apart from rows seen once, in `test-pass report` and its JSON (on the owner's list that day, 270 rows seen often and 624 seen working), and adds `test-pass brief --since REV`, a short list of at most five of a session's own rows for a yes or no in a line; D'thorga Companion 0.200.0 gives Tests a Seen often shelf. A verdict is still the only pass. Three cards ask what was left open: the bar (`rv-seen-often-bar`), whether the test list says it (`rv-seen-often-in-list`), and whether every session ends with the brief (`rv-brief-rule`).
 
 ## Faults seen and not fixed [C]
 

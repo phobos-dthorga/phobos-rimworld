@@ -9,6 +9,7 @@ Companion's Tests page. A note never passes a row; only the owner's verdict does
     python scripts/test-pass.py report               rows waiting for the owner, rows seen working, verdicts not yet written
     python scripts/test-pass.py apply                what would be written into the test list (a preview)
     python scripts/test-pass.py apply --apply        write it
+    python scripts/test-pass.py brief --since REV    a short list of the rows a session's work wrote or changed, for the owner
 """
 from pathlib import Path
 import sys
@@ -31,7 +32,7 @@ def main(argv=None, out=None):
         sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     argv = list(sys.argv[1:] if argv is None else argv) or ['report']
     extra = []
-    if argv[0] in ('report', 'apply'):
+    if argv[0] in ('report', 'apply', 'brief'):
         if '--root' not in argv:
             extra += ['--root', str(ROOT)]
         if '--settings' not in argv:

@@ -234,33 +234,75 @@
       "asked": "2026-12-20"
     },
     {
-      "id": "rv-judging-pace",
-      "question": "How should rows seen working reach a verdict?",
-      "context": "The test list has 2,434 rows: 82 have your pass, 893 are seen working by the tools and wait for your word, and building adds rows much faster than anyone could judge them. Rows from Framework 0.600 on are mostly never yet seen in a save at all.",
+      "id": "rv-seen-often-bar",
+      "question": "When should a row count as seen often?",
+      "context": "Your answer to rv-judging-pace built a seen-often step (phobos-modkit 1.293.0, Companion 0.200.0). A row is seen often when the notes that count for it reach a bar, with every part seen and nothing out of order. On your list today the default bar puts 270 rows at seen often and 624 at seen working.",
       "options": [
         {
-          "id": "short-list",
-          "label": "A short list each session",
-          "detail": "A session that built something ends with the few newest rows of its own work that your saves have shown, for a yes or no in a line"
+          "id": "ten-three-two",
+          "label": "10 notes, 3 days, 2 saves or things",
+          "detail": "As built: an agent default"
         },
         {
-          "id": "seen-often",
-          "label": "Count 'seen often' as its own step",
-          "detail": "A row seen many times, on several days, in more than one save, is shown as seen often, apart from rows seen once; your verdict stays the only pass"
+          "id": "five-two-two",
+          "label": "5 notes, 2 days, 2 saves or things",
+          "detail": "Lower: more rows reach it sooner"
         },
         {
-          "id": "both",
-          "label": "Both",
-          "detail": "The short list, and the seen-often step"
-        },
-        {
-          "id": "as-now",
-          "label": "As now",
-          "detail": "Rows wait on the Tests page until you judge them"
+          "id": "twenty-five-three",
+          "label": "20 notes, 5 days, 3 saves or things",
+          "detail": "Higher: only rows that have run for a long while"
         }
       ],
-      "lean": "both",
-      "why": "Your word stays the only pass, but the list then says honestly which rows have run a hundred times without a fault and which have run once",
+      "lean": "ten-three-two",
+      "why": "The game writes a note once a session for each thing, so ten notes on three days is about ten sessions' sightings, without a fault, across more than one save or thing: steady, but within reach of play in a week",
+      "from": "docs/development/mid-work-review-2026-12-20.md",
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "rv-seen-often-in-list",
+      "question": "Should the test list itself say seen often?",
+      "context": "Today seen often shows only in test-pass report and on the Companion's Tests page; the test list's row still says \"seen working by the game, awaiting the owner's word\".",
+      "options": [
+        {
+          "id": "report-only",
+          "label": "No, the report and Tests only",
+          "detail": "As built: the test list changes only for a sighting or your verdict"
+        },
+        {
+          "id": "in-the-row",
+          "label": "Yes, a sentence in the row",
+          "detail": "test-pass apply writes \"seen often by the game\" in place of seen working once a row reaches the bar, and takes it back if it falls below"
+        }
+      ],
+      "lean": "report-only",
+      "why": "The bar may still change (rv-seen-often-bar), and a figure that moves every session would rewrite hundreds of rows in the test list for no gain the Tests page does not already give",
+      "from": "docs/development/mid-work-review-2026-12-20.md",
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "rv-brief-rule",
+      "question": "Should every session end with the short list?",
+      "context": "Your answer to rv-judging-pace built test-pass brief (phobos-modkit 1.293.0): `brief --since REV` lists at most five rows that a session's work wrote or changed, the ones your saves have shown first, each for a yes or no in a line. Nothing yet says a session must show it.",
+      "options": [
+        {
+          "id": "shared-rule",
+          "label": "Yes, a shared rule for every repository",
+          "detail": "Into phobos-modkit's rules: a session that wrote or changed test rows ends its last reply with the brief, where the repository keeps a test list"
+        },
+        {
+          "id": "rimworld-rule",
+          "label": "Yes, in phobos-rimworld only",
+          "detail": "A rule in this repository's scripts/AGENTS.md"
+        },
+        {
+          "id": "on-request",
+          "label": "No rule; when you ask",
+          "detail": "The tool is there; a session runs it when you ask for it"
+        }
+      ],
+      "lean": "shared-rule",
+      "why": "The tool is game-free, and a short list helps only if it comes every time without your asking; a repository with no test list has nothing to show, so the rule costs it nothing",
       "from": "docs/development/mid-work-review-2026-12-20.md",
       "asked": "2026-12-20"
     }
