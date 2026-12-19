@@ -98,6 +98,18 @@ the refusal that carried on.
 
 **The marine radar card is answered and done** (owner, 20 Dec 2026: "Yes, land hides a boat"): a boat's marine radar now puts each boat convoy within its reach through the same high-ground test (`MapComponent_PhobosRadar.Shadowed`) that coasters and the ground mast's convoys already took, from the scanner's height to the boat's, measured through `WorldPlaces.TilesApart`; no second terrain model. A boat behind a headland or an island is gone from its scope until the boat sails round [A: each boat stands at its tile's centre, so a coast is as sharp as the world's tiles] (Signals and Society 0.525.1, Framework 0.803.1 for the fitting's description; test row 2789).
 
+**The systems-file card is answered and done** (owner, 20 Dec 2026: "Yes, into classes of their own", not the agent's lean of partial
+files): `CompPhobosVehicleSystems.cs` went from 4,526 lines to about 2,440, with twelve concerns in classes of their own that the comp
+holds, made when first asked as `Repairs` and `Fittings` already were: `VehicleAir`, `VehicleEngineLoads`, `VehicleAccessoryPower`,
+`VehicleChargeReserve`, `VehicleLoadSwitches`, `VehicleHookUp`, `VehicleStatFactors`, `VehiclePartWatch`, `VehicleCapacityMemory`,
+`VehicleServicing`, `VehicleJumpStarts` and `VehicleSystemsGizmos`, and `CompProperties_PhobosVehicleSystems` in a file of its own.
+No behaviour changes. The comp keeps every saved field, every Scribe key and its save order, the lifecycle, the update, the stages and
+the machine host, and a one-line forwarder for each public member, so no caller outside the file changed; the new classes are internal.
+Members were moved whole, and a line-by-line comparison found every line of the old file in the new ones, changed only by the `comp.`
+and class prefixes the move needed. `check-targets.py` and the code guards pass. Seventeen working fields left the comp, and their
+excuses in `config/saved-fields.json` went with them (Framework 0.804.1). [A] The comp still holds the update, refusals, quantities,
+parts and lifecycle (about 2,400 lines); splitting those is the next step if two sessions keep meeting in it.
+
 ## Faults seen and not fixed [C]
 
 Each needs more reading than a narrow review gives, or is a choice.

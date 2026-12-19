@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.804.1] - 2026-12-20 - Draft
+
+The vehicle systems' largest file split by concern into classes of their own (the owner's answer to the mid-work review's card
+rv-systems-file: "Yes, into classes of their own"; docs/development/mid-work-review-2026-12-20.md). No setting is new or has a new
+default.
+
+### Changed
+
+- **The vehicle systems' code is sorted by job, with no change in play**: what a vehicle's systems do, save and show is as before; only
+  the code behind them is arranged so it is easier to look after.
+
+### For modders
+
+- CompPhobosVehicleSystems keeps every public member, every saved key and its save order. The work behind them moved into classes it
+  holds, internal to the assembly: VehicleAir, VehicleEngineLoads, VehicleAccessoryPower, VehicleChargeReserve, VehicleLoadSwitches,
+  VehicleHookUp, VehicleStatFactors, VehiclePartWatch, VehicleCapacityMemory, VehicleServicing, VehicleJumpStarts and
+  VehicleSystemsGizmos. CompProperties_PhobosVehicleSystems has a file of its own, unchanged.
+
+### Save compatibility
+
+- Safe mid-game; nothing saved changes.
+
 ## [0.804.0] - 2026-12-20 - Draft
 
 For D'thorga Submarines 0.11.0: slice sub-s11.1 and slice sub-s11.2, toward slice sub-s11, and slice sub-s10.2, which finishes slice sub-s10

@@ -177,32 +177,6 @@
       "slices": [
         "fa-s6"
       ]
-    },
-    {
-      "id": "rv-systems-file",
-      "question": "Split the vehicle systems file by concern?",
-      "context": "One file, CompPhobosVehicleSystems.cs, holds 4,089 lines: saving, the stages, loads, gizmos, the event log and more. Most vehicle work lands in it, so sessions working on vehicles at the same time wait on each other, and it was changed 23 times in nine days.",
-      "options": [
-        {
-          "id": "partial-files",
-          "label": "Yes, as partial files",
-          "detail": "The same class in several files by concern (saving, stages, loads, buttons, logbook); no behaviour, saved key or name changes"
-        },
-        {
-          "id": "own-classes",
-          "label": "Yes, into classes of their own",
-          "detail": "Each concern becomes its own class the comp holds; cleaner, but every caller changes and it is a larger piece of work"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it whole",
-          "detail": "One file, as now"
-        }
-      ],
-      "lean": "partial-files",
-      "why": "It gives most of the gain for the least risk: nothing a save or another modder sees changes, and two sessions stop meeting in one file",
-      "from": "docs/development/mid-work-review-2026-12-20.md",
-      "asked": "2026-12-20"
     }
   ]
 }
