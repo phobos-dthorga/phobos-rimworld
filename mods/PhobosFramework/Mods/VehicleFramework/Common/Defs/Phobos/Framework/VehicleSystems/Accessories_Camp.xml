@@ -716,6 +716,12 @@
       <li Class="Phobos.Framework.Environment.CompProperties_PhobosBurnWhenCold">
         <belowCelsius>15</belowCelsius>
       </li>
+      <!-- 0.810.0 (FX11): shimmer over the heater while it burns. A look to tune by eye. -->
+      <li Class="Phobos.Framework.Effects.CompProperties_PhobosWorkLooks">
+        <looks>
+          <li><kind>Shimmer</kind><perHour>80</perHour><scale>0.8</scale></li>
+        </looks>
+      </li>
     </comps>
     <modExtensions>
       <li Class="Phobos.VehicleSystems.PhobosCampGearExtension">
@@ -806,6 +812,12 @@
       <li Class="CompProperties_HeatPusher">
         <compClass>CompHeatPusherPowered</compClass>
         <heatPerSecond>2</heatPerSecond>
+      </li>
+      <!-- 0.810.0 (FX11): steam from the pot while a meal cooks. A look to tune by eye. -->
+      <li Class="Phobos.Framework.Effects.CompProperties_PhobosWorkLooks">
+        <looks>
+          <li><fleck>Smoke</fleck><colour>(1, 1, 1, 0.5)</colour><perHour>90</perHour><scale>0.9</scale><speed>0.25</speed></li>
+        </looks>
       </li>
     </comps>
     <modExtensions>

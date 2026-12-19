@@ -30,6 +30,8 @@ public class CompProperties_PhobosOxygenSupply : CompProperties
     public SoundDef? flowingSound;
     /// <summary>Plays once when it starts treating someone after treating nobody (a pressure chamber's door sealing); null for none.</summary>
     public SoundDef? startSound;
+    /// <summary>White puffs at its valve as it seals and as it lets down (Medical 0.54.0, FX6: a pressure chamber's vent); 0 for none.</summary>
+    public int ventPuffs;
 
     public CompProperties_PhobosOxygenSupply() => compClass = typeof(CompPhobosOxygenSupply);
 }
@@ -50,8 +52,19 @@ public class CompPhobosOxygenSupply : CompPhobosBedMachine
         TreatmentPass next = OxygenService.Supply(this, RareTickInterval);
         bool treating = next.Treated.Count > 0;
         if (treating && treatingBefore == false) Props.startSound?.PlayOneShot(new TargetInfo(parent.Position, parent.Map));
+        if (treatingBefore.HasValue && treating != treatingBefore.Value) Vent(treating);
         treatingBefore = treating;
         return next;
+    }
+
+    /// <summary>A puff of white at its valve as it seals or lets down (FX6 of docs/development/more-effects.md). Looks only.</summary>
+    void Vent(bool sealing)
+    {
+        if (Props.ventPuffs <= 0) return;
+        Phobos.Framework.Effects.FxEmission puff = Phobos.Framework.Effects.BuildingFx.Fog(0f, 0.6f, Phobos.Framework.Effects.FxRank.Work);
+        puff.speed = 0.6f;
+        Phobos.Framework.Effects.BuildingFx.Burst(parent, puff, Props.ventPuffs);
+        if (Seen.Wants("medical.chamber-vent", parent)) Seen.Note("medical.chamber-vent", parent, null, sealing ? "seals" : "lets down");
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)

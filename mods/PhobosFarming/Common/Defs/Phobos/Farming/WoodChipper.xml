@@ -141,6 +141,12 @@
           <li>PhobosFarming_ChipperBlades</li>
         </systems>
       </li>
+      <!-- Farming 0.22.0 (FX7): a brown haze of sawdust while it runs. A look to tune by eye. -->
+      <li Class="Phobos.Framework.Effects.CompProperties_PhobosWorkLooks">
+        <looks>
+          <li><fleck>DustPuff</fleck><colour>(0.55, 0.42, 0.28, 0.35)</colour><perHour>120</perHour><scale>1.2</scale><speed>0.2</speed></li>
+        </looks>
+      </li>
     </comps>
     <modExtensions>
       <li Class="Phobos.Farming.PhobosChipperExtension">

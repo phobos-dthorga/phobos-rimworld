@@ -192,7 +192,18 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         if (Run is not { } plant) return;
         foreach (PlantPort port in PortsOf(PipeKind.Gas))
         {
-            if (port.Good == null) Array.Clear(plant.VesselOf(port.vessel).Moles);
+            if (port.Good != null) continue;
+            ProcessVessel vessel = plant.VesselOf(port.vessel);
+            // FX3 (Framework 0.810.0): gas let out is seen as gas really is, fog if colder than the air, shimmer if hotter, a jet at its heat.
+            double moles = 0;
+            foreach (double m in vessel.Moles) moles += Math.Max(0, m);
+            if (parent.Spawned && moles > 0)
+            {
+                Effects.BuildingFx.Vent(parent, vessel.Kelvin, SurroundingsKelvin(), moles);
+                if (Seen.Wants("framework.gas-let-out-seen", parent))
+                    Seen.Note("framework.gas-let-out-seen", parent, null, VentLookRule.Look(vessel.Kelvin, SurroundingsKelvin()).ToString());
+            }
+            Array.Clear(vessel.Moles);
         }
         plant.Touch();
         sounds?.Moment(PlantSoundKind.LetOut);
@@ -529,11 +540,35 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         double toRoom = plant.GivenOff - Math.Min(Math.Max(0, plant.GivenOff), LineSpareWatts * seconds);
         if (toRoom != 0) GenTemperature.PushHeat(parent, (float)toRoom * Props.roomHeatPerWattSecond);
         for (int i = 0; i < readings.Length; i++) Look(plant, i);
+        TroubleLamp();
         sounds?.Look(hours);
         Mending.Look();
         Looks++;
         if (glower is { } light && light.Glows != Shines) light.UpdateLit(parent.Map);
     }
+
+    /// <summary>
+    /// The amber lamp of a works in trouble (Framework 0.810.0, FX2 of docs/development/more-effects.md): lit while a reading stays in a Trouble
+    /// stage and the works has its power, from the same moment as the trip sound, flashing for its first seconds, then steady.
+    /// </summary>
+    void TroubleLamp()
+    {
+        int since = int.MaxValue;
+        for (int i = 0; i < stages.Length; i++)
+        {
+            if (Stage(i) is { level: ReadingLevel.Trouble }) since = Math.Min(since, stageSince[i]);
+        }
+        if (since == int.MaxValue || !HasPower)
+        {
+            Effects.BuildingFx.DropLamp(parent, TroubleLampKey);
+            return;
+        }
+        Effects.PhobosBuildingFxRulesDef fx = Effects.PhobosBuildingFxRulesDef.Rules;
+        Effects.BuildingFx.Lamp(parent, TroubleLampKey, Effects.FxLamp.Flashing(fx.tripLamp, fx.tripSize, fx.tripPeriodTicks, fx.tripLitShare, since + fx.tripFlashTicks));
+        if (Seen.Wants("framework.plant-trip-lamp", parent)) Seen.Note("framework.plant-trip-lamp", parent, null, parent.def.defName);
+    }
+
+    static readonly object TroubleLampKey = new();
 
     /// <summary>A blow to the building lands on one of its parts; a catalyst is safe in its vessel. Where parts do not wear, blows spare them too.</summary>
     public override void PostPostApplyDamage(DamageInfo dinfo, float totalDamageDealt)

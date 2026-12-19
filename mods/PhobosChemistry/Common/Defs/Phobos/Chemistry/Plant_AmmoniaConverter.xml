@@ -136,7 +136,7 @@
     </map>
     <sounds>
       <li><kind>Works</kind><devices><li>circulator</li></devices><sound>PhobosChemistry_AmmoniaConverter</sound></li>
-      <li><kind>Works</kind><devices><li>leak</li></devices><sound>PhobosChemistry_GasLeak</sound></li>
+      <li><kind>Works</kind><devices><li>leak</li></devices><sound>PhobosChemistry_GasLeak</sound><sign>LeakInDampAir</sign></li>
       <li><kind>Trips</kind><sound>PhobosChemistry_MachineTrips</sound></li>
     </sounds>
     <ports>

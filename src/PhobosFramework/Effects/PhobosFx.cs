@@ -55,6 +55,28 @@ public struct FxEmission
     };
 }
 
+/// <summary>
+/// A lamp held on a thing (Framework 0.810.0, slice fx-s1): its colour (alpha the brightness), its size in cells, its place along the thing's
+/// heading, and its flash: lit for <see cref="litShare"/> of each <see cref="periodTicks"/>, until <see cref="steadyFrom"/> (a tick), then
+/// steady. A period of 0 is steady from the start. Looks only: never saved.
+/// </summary>
+public struct FxLamp
+{
+    public Color colour;
+    public float size;
+    public float forward;
+    public float right;
+    public float periodTicks;
+    public float litShare;
+    public float phase;
+    public int steadyFrom;
+
+    public static FxLamp Steady(Color colour, float size) => new() { colour = colour, size = size, litShare = 1f, steadyFrom = int.MaxValue };
+
+    public static FxLamp Flashing(Color colour, float size, float periodTicks, float litShare, int steadyFrom = int.MaxValue) =>
+        new() { colour = colour, size = size, periodTicks = periodTicks, litShare = litShare, steadyFrom = steadyFrom };
+}
+
 /// <summary>A thing that works its own effects out each pass while it is on screen (a vehicle throwing up dust as it moves).</summary>
 public interface IFxSource
 {
@@ -223,6 +245,81 @@ public sealed class MapComponent_PhobosFx : MapComponent
         sources.Remove(thing);
         drawn.Remove(thing);
         holds.Remove(thing);
+        lamps.Remove(thing);
+    }
+
+    sealed class HeldLamp
+    {
+        public object key = null!;
+        public FxLamp lamp;
+        public int until;
+    }
+
+    readonly Dictionary<Thing, List<HeldLamp>> lamps = new();
+    readonly List<Thing> lampScratch = new();
+
+    /// <summary>
+    /// Keeps a lamp lit on a thing for <paramref name="ticks"/> more ticks, one per <paramref name="key"/> (Framework 0.810.0, slice fx-s1: a gas
+    /// alarm's strobe, a tripped works' lamp); asked again before it runs out, it carries on. Drawn each frame while on screen, apart from the
+    /// fleck cap: a lamp is a sign. A source that already draws itself (<see cref="IFxDrawn"/>) needs none of this.
+    /// </summary>
+    public void HoldLamp(Thing thing, object key, FxLamp lamp, int ticks)
+    {
+        if (!lamps.TryGetValue(thing, out List<HeldLamp>? list)) lamps[thing] = list = new List<HeldLamp>();
+        int until = Find.TickManager.TicksGame + ticks;
+        foreach (HeldLamp held in list)
+        {
+            if (held.key != key) continue;
+            held.lamp = lamp;
+            held.until = until;
+            return;
+        }
+        list.Add(new HeldLamp { key = key, lamp = lamp, until = until });
+    }
+
+    /// <summary>Puts a held lamp out at once (the alarm falls quiet).</summary>
+    public void DropLamp(Thing thing, object key)
+    {
+        if (lamps.TryGetValue(thing, out List<HeldLamp>? list)) list.RemoveAll(h => h.key == key);
+    }
+
+    void DrawLamps()
+    {
+        CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(4);
+        int now = Find.TickManager.TicksGame;
+        lampScratch.Clear();
+        lampScratch.AddRange(lamps.Keys);
+        foreach (Thing thing in lampScratch)
+        {
+            List<HeldLamp> list = lamps[thing];
+            list.RemoveAll(h => h.until < now);
+            if (list.Count == 0 || !thing.Spawned || thing.Map != map)
+            {
+                lamps.Remove(thing);
+                continue;
+            }
+            if (!view.Contains(thing.Position)) continue;
+            float heading = HeadingOf(thing);
+            Vector3 centre = thing.DrawPos;
+            foreach (HeldLamp held in list)
+            {
+                FxLamp l = held.lamp;
+                bool flashing = l.periodTicks > 0f && now < l.steadyFrom;
+                if (!FxRule.LampLit(flashing, now, l.periodTicks, l.phase, l.litShare)) continue;
+                (double ox, double oz) = FxRule.Offset(heading, l.forward, l.right);
+                var at = new Vector3(centre.x + (float)ox, centre.y, centre.z + (float)oz);
+                PhobosGlow.DrawHalo(at, l.size * 3f, new Color(l.colour.r, l.colour.g, l.colour.b, l.colour.a * 0.45f));
+                PhobosGlow.DrawCore(at, l.size, l.colour);
+            }
+        }
+    }
+
+    /// <summary>Makes <paramref name="count"/> flecks at once at a point on the map (a chipper's chute, a vent), if it is on screen.</summary>
+    public void BurstAt(Vector3 at, FxEmission emission, int count)
+    {
+        if (count <= 0 || emission.def == null || map != Find.CurrentMap || !Find.CameraDriver.CurrentViewRect.ExpandedBy(4).Contains(at.ToIntVec3())) return;
+        downwind = PhobosWind.Downwind(map);
+        for (int i = 0; i < count; i++) MakeAt(at, 0f, emission);
     }
 
     /// <summary>The source registered for a thing, or null (Framework 0.326.0: a salvo's flares are handed to the aircraft's own).</summary>
@@ -234,7 +331,9 @@ public sealed class MapComponent_PhobosFx : MapComponent
     /// <summary>Each frame, on the map being looked at: draws every drawing source on screen (Framework 0.326.0). Nothing when none is.</summary>
     public override void MapComponentUpdate()
     {
-        if (drawn.Count == 0 || map != Find.CurrentMap) return;
+        if (map != Find.CurrentMap) return;
+        if (lamps.Count > 0) DrawLamps();
+        if (drawn.Count == 0) return;
         CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(4);
         drawScratch.Clear();
         drawScratch.AddRange(drawn.Keys);

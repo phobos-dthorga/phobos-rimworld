@@ -78,6 +78,13 @@
         <dustCells>3</dustCells>
         <dust>PhobosFramework_Filth_RadioisotopeDust</dust>
       </li>
+      <!-- 0.810.0 (FX9): shimmer over its fins by the heat decay has left; more for a bigger generator, which sheds more heat
+           through them (general). A look to tune by eye. -->
+      <li Class="Phobos.Framework.Effects.CompProperties_PhobosWorkLooks">
+        <looks>
+          <li><kind>Shimmer</kind><perHour>30</perHour><scale>0.8</scale></li>
+        </looks>
+      </li>
     </comps>
   </ThingDef>
 
@@ -113,6 +120,13 @@
         <heatPerSecond>21</heatPerSecond>
         <dustCells>5</dustCells>
         <dust>PhobosFramework_Filth_RadioisotopeDust</dust>
+      </li>
+      <!-- 0.810.0 (FX9): shimmer over its fins by the heat decay has left; more for a bigger generator, which sheds more heat
+           through them (general). A look to tune by eye. -->
+      <li Class="Phobos.Framework.Effects.CompProperties_PhobosWorkLooks">
+        <looks>
+          <li><kind>Shimmer</kind><perHour>50</perHour><scale>0.8</scale></li>
+        </looks>
       </li>
     </comps>
   </ThingDef>
@@ -150,6 +164,13 @@
         <dustCells>8</dustCells>
         <dust>PhobosFramework_Filth_RadioisotopeDust</dust>
       </li>
+      <!-- 0.810.0 (FX9): shimmer over its fins by the heat decay has left; more for a bigger generator, which sheds more heat
+           through them (general). A look to tune by eye. -->
+      <li Class="Phobos.Framework.Effects.CompProperties_PhobosWorkLooks">
+        <looks>
+          <li><kind>Shimmer</kind><perHour>85</perHour><scale>1.1</scale></li>
+        </looks>
+      </li>
     </comps>
   </ThingDef>
 
@@ -185,6 +206,13 @@
         <heatPerSecond>84</heatPerSecond>
         <dustCells>12</dustCells>
         <dust>PhobosFramework_Filth_RadioisotopeDust</dust>
+      </li>
+      <!-- 0.810.0 (FX9): shimmer over its fins by the heat decay has left; more for a bigger generator, which sheds more heat
+           through them (general). A look to tune by eye. -->
+      <li Class="Phobos.Framework.Effects.CompProperties_PhobosWorkLooks">
+        <looks>
+          <li><kind>Shimmer</kind><perHour>150</perHour><scale>1.1</scale></li>
+        </looks>
       </li>
     </comps>
   </ThingDef>

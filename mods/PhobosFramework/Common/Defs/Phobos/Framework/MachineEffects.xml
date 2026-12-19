@@ -17,4 +17,67 @@
     <tyreSmoke>(0.9, 0.9, 0.9, 0.7)</tyreSmoke>
     <debris>(0.35, 0.3, 0.25, 0.9)</debris>
   </Phobos.VehicleSystems.PhobosMachineFxRulesDef>
+
+  <!--
+    The looks buildings share (D'thorga Framework 0.810.0, slice fx-s1 of docs/development/more-effects.md): a sound that warns gets a sign
+    you can see. Every colour, flash, size and rate is authored, a look to tune by eye. Most gases cannot be seen: what shows is the air's
+    own water fogging where cold gas chills it, and the shimmer of hot gas (general). Alarms made for deaf people flash as well as sound
+    (general). The first loaded instance wins; another mod may patch it in XML.
+  -->
+  <Phobos.Framework.Effects.PhobosBuildingFxRulesDef>
+    <defName>PhobosBuildingFxRules</defName>
+    <shimmer>PhobosFleck_BuildingShimmer</shimmer>
+    <shimmerScale>1</shimmerScale>
+    <fog>(1, 1, 1, 0.45)</fog>
+    <fogScale>1.4</fogScale>
+    <!-- FX1: twice a second at normal speed. -->
+    <alarmCarbonMonoxide>(1, 0.12, 0.1, 0.95)</alarmCarbonMonoxide>
+    <alarmSmoke>(1, 1, 1, 0.95)</alarmSmoke>
+    <alarmPeriodTicks>30</alarmPeriodTicks>
+    <alarmLitShare>0.3</alarmLitShare>
+    <alarmSize>0.5</alarmSize>
+    <!-- FX2: flashing for its first ten seconds at normal speed, then steady. -->
+    <tripLamp>(1, 0.62, 0.1, 0.85)</tripLamp>
+    <tripFlashTicks>600</tripFlashTicks>
+    <tripPeriodTicks>60</tripPeriodTicks>
+    <tripLitShare>0.5</tripLitShare>
+    <tripSize>0.45</tripSize>
+    <!-- FX4: a leak's shimmer, and the white wisp damp air shows (ammonia makes a visible cloud in moist air: general). -->
+    <leakShimmerPerHour>500</leakShimmerPerHour>
+    <leakWispPerHour>160</leakWispPerHour>
+    <leakWisp>(1, 1, 1, 0.35)</leakWisp>
+    <!-- FX8: the vehicles' exhaust rule, read from the hall's share of its net's load. -->
+    <stackIdleLoad>0.1</stackIdleLoad>
+    <stackCruisePerHour>25</stackCruisePerHour>
+    <stackHardPerHour>260</stackHardPerHour>
+    <stackDarkFrom>0.75</stackDarkFrom>
+    <stackHaze>(0.55, 0.55, 0.55, 0.45)</stackHaze>
+    <stackDark>(0.12, 0.12, 0.12, 0.75)</stackDark>
+    <stackScale>1.3</stackScale>
+    <coldStartPuffs>6</coldStartPuffs>
+    <!-- FX7 -->
+    <chipsPerBite>5</chipsPerBite>
+    <chips>(0.66, 0.48, 0.27, 0.95)</chips>
+  </Phobos.Framework.Effects.PhobosBuildingFxRulesDef>
+
+  <!-- Heat shimmer over buildings (0.810.0): the game's own heat-wave distortion (its hellfire cannon's, base game, no DLC), gentler and
+       slower, as the vehicles' shimmer is. Its own Def, so buildings show it without Vehicle Framework. A look to tune by eye. -->
+  <FleckDef ParentName="FleckGlowDistortBackground">
+    <defName>PhobosFleck_BuildingShimmer</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Mote/Black</texPath>
+      <shaderParameters>
+        <_distortionIntensity>0.012</_distortionIntensity>
+        <_brightnessMultiplier>1.0</_brightnessMultiplier>
+        <_DistortionTex>/Things/Mote/MoteHellfireCannon_HeatWaveDistortion</_DistortionTex>
+      </shaderParameters>
+      <drawSize>(1.2, 1.2)</drawSize>
+    </graphicData>
+    <fadeInTime>0.1</fadeInTime>
+    <solidTime>0.3</solidTime>
+    <fadeOutTime>0.8</fadeOutTime>
+    <growthRate>1.0</growthRate>
+  </FleckDef>
 </Defs>

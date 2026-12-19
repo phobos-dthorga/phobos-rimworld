@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.810.0] - 2026-12-20 - Draft
+
+Slice fx-s1 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions") and their cards fx-s1-scope ("All of it, FX1 to FX11") and fx-vent-look ("Honest, and always something"). Every sound that warns now has a sign you can see, since the owner is hearing
+impaired, and more buildings show their work. Looks only: nothing in a save changes. No setting is new; Building effects (0.806.0) governs
+all of it.
+
+### Added
+
+- **A works in trouble lights an amber lamp**: when a reading trips into trouble, with its sound, an amber lamp lights on the building,
+  flashing for its first ten seconds, then steady until the trouble clears.
+- **Gas let out is seen as gas really is**: most gases cannot be seen, so a holder let out colder than the air makes a white fog that
+  drifts downwind, a hotter one rises as shimmer, and one at the air's heat shows a short jet of shimmer. More gas, more of it.
+- **A leak is seen where it hisses**: a thin jet of shimmer at the ammonia converter's leak, and a wisp of white with it, more in rain.
+- **A generator hall's stack shows how hard it works**: nothing at a light load, a grey haze as the load grows, dark puffs near full
+  load, and a black puff as it starts.
+- **Radioisotope generators shimmer over their fins**, more for the bigger ones, less as their heat fades with the years.
+- **The camp heater shimmers while it burns, and the camp kitchen box steams while a meal cooks.**
+
+### For modders
+
+- CompProperties_PhobosWorkLooks gives any building looks while it works, in XML: puffs of a fleck, heat shimmer, or a lamp, each with a
+  place, rate, colour and rank. It reads IFxWork from the building or a comp (WorkingNow, WorkShare), else the heat pusher, else power.
+- MapComponent_PhobosFx holds lamps on things (HoldLamp, DropLamp, FxLamp: steady or flashing, then steady) and bursts at a point
+  (BurstAt). BuildingFx gives Lamp, Fog, Shimmer and Vent, thinned by Building effects.
+- A plant's sound may name a sign (PlantSoundSign: Leak, LeakInDampAir); a generator's CompProperties_PhobosMachine takes stack. The
+  figures are PhobosBuildingFxRulesDef, and VentLookRule is game-free in Rules/.
+
 ## [0.809.0] - 2026-12-20 - Draft
 
 Slice fx-s5 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them

@@ -4,6 +4,15 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-20 - Draft
+
+Needs D'thorga Framework 0.810.0. Slice fx-s1 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions") and their cards fx-s1-scope ("All of it, FX1 to FX11") and fx-vent-look ("Honest, and always something"). No setting is new.
+
+### Added
+
+- **The ammonia converter's leak is seen as well as heard**: a thin jet of shimmer, and a wisp of white where ammonia meets damp air, more
+  in rain. A works in trouble also lights an amber lamp, and gas let out shows as fog or shimmer (D'thorga Framework 0.810.0).
+
 ## [0.24.0] - 2026-12-20 - Draft
 
 Needs D'thorga Framework 0.805.0. From the owner's report of 20 Dec 2026 ("It is an absolute nightmare to run pipes in the Chemistry mod

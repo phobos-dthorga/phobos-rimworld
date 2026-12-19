@@ -60,6 +60,41 @@ public partial class CompPhobosMachine
     /// </summary>
     public float HeatShare => (float)FuelEnergyRule.BurnShare(netLoad, Props.idleBurnShare, Generating);
 
+    /// <summary>Whether it gave power at the last look of its stack; null after a load or being set down, so neither makes a cold start's puff.
+    /// Looks only, not saved.</summary>
+    bool? stackWasGiving;
+    static readonly object StackKey = new();
+
+    /// <summary>
+    /// Its stack (Framework 0.810.0, FX8 of docs/development/more-effects.md): the vehicles' exhaust rule read from its share of its net's load,
+    /// nothing at idle, a grey haze cruising, dark puffs from hard work, and a black puff as it starts. Renewed at each look; a sign of work.
+    /// </summary>
+    void Stack()
+    {
+        bool giving = Generating;
+        Effects.PhobosBuildingFxRulesDef fx = Effects.PhobosBuildingFxRulesDef.Rules;
+        (float halfLength, float halfWidth) = Phobos.VehicleSystems.MachineFx.Half(parent);
+        (float forward, float right, float spread) = Phobos.VehicleSystems.MachineFx.Place(halfLength, halfWidth, Phobos.VehicleSystems.FxSpot.Exhaust);
+        Effects.FxEmission puff = Effects.FxEmission.Of(FleckDefOf.Smoke, 0f, fx.stackScale);
+        puff.forward = forward;
+        puff.right = right;
+        puff.spread = spread;
+        puff.drift = true;
+        puff.speed = 0.3f;
+        puff.rank = Effects.FxRank.Work;
+        if (giving && stackWasGiving == false)
+        {
+            puff.colour = fx.stackDark;
+            Effects.BuildingFx.Burst(parent, puff, fx.coldStartPuffs);
+        }
+        stackWasGiving = giving;
+        if (!giving) return;
+        puff.perHour = (float)FxRule.ExhaustRate(netLoad, fx.stackIdleLoad, fx.stackCruisePerHour, fx.stackHardPerHour);
+        puff.colour = netLoad >= fx.stackDarkFrom ? fx.stackDark : fx.stackHaze;
+        Effects.BuildingFx.Hold(parent, StackKey, puff);
+        if (puff.perHour > 0f && Seen.Wants("machines.generator-stack", parent)) Seen.Note("machines.generator-stack", parent, null, netLoad >= fx.stackDarkFrom ? "hard" : "cruising");
+    }
+
     /// <summary>Burns its fuel for the time since the last look, by the share of what it gives that its net uses.</summary>
     void RunGenerator(double hours)
     {

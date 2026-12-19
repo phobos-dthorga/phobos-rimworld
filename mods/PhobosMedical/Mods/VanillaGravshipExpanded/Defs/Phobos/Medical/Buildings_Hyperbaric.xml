@@ -62,6 +62,7 @@
         <fuelPerPatientHour>6</fuelPerPatientHour>
         <treatment>PhobosMedical_Hyperbaric</treatment>
         <startSound>PhobosMedical_HyperbaricSeal</startSound>
+        <ventPuffs>6</ventPuffs>
         <flowingSound>PhobosMedical_HyperbaricHum</flowingSound>
       </li>
     </comps>

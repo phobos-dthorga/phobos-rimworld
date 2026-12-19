@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Effects;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Sounds;
 using RimWorld;
@@ -12,6 +13,9 @@ namespace Phobos.Framework.Plants;
 public class PlantSound : PlantSoundSpec
 {
     public SoundDef? sound;
+    /// <summary>What is seen while a machine's sound goes on (Framework 0.810.0, FX4): a leak's shimmer, and with <see cref="PlantSoundSign.LeakInDampAir"/>
+    /// a white wisp too, more in wet weather. None by default: a sound with nothing to warn of shows nothing.</summary>
+    public PlantSoundSign sign;
 
     public IEnumerable<string> ConfigErrors(PlantSpec plant)
     {
@@ -19,6 +23,16 @@ public class PlantSound : PlantSoundSpec
         if (sound == null) yield return "the sound for " + kind + " names no SoundDef, or one that is not there";
         else if (sound.sustain != (kind == PlantSoundKind.Works)) yield return sound.defName + (sound.sustain ? " goes on, and is for a moment" : " does not go on, and is for a machine at work");
     }
+}
+
+/// <summary>What a plant's going sound shows on the map (Framework 0.810.0, slice fx-s1).</summary>
+public enum PlantSoundSign
+{
+    None,
+    /// <summary>A thin jet of shimmer at the leak: a warm gas leak hardly shows otherwise.</summary>
+    Leak,
+    /// <summary>The shimmer and a wisp of white where the gas meets damp air (ammonia makes a visible cloud in moist air).</summary>
+    LeakInDampAir,
 }
 
 /// <summary>The sound of a gas valve's lever, on the valve's Def.</summary>
@@ -55,11 +69,32 @@ public sealed class PlantSounds
             double work = run.Work(i);
             sound.Set(sounds[i].sound, work > 0, parent);
             sound.SetParam(WorkParam, (float)work);
+            if (work > 0 && sounds[i].sign != PlantSoundSign.None) Sign(sounds[i]);
         }
         sounded.Clear();
         run.Look(hours, sounded);
         PlaySounded();
     }
+
+    /// <summary>A going sound's sign, renewed at each look while it goes on: a leak is a warning.</summary>
+    void Sign(PlantSound heard)
+    {
+        PhobosBuildingFxRulesDef fx = PhobosBuildingFxRulesDef.Rules;
+        FxEmission jet = BuildingFx.Shimmer(fx.leakShimmerPerHour, 0.6f, FxRank.Warning);
+        jet.drift = false;
+        jet.speed = 1f;
+        jet.towards = float.NaN;
+        BuildingFx.Hold(parent, heard, jet);
+        if (heard.sign == PlantSoundSign.LeakInDampAir)
+        {
+            FxEmission wisp = BuildingFx.Fog(fx.leakWispPerHour * (float)VentLookRule.Wisp(BuildingFx.Wetness(parent)), 0.6f, FxRank.Warning);
+            wisp.colour = fx.leakWisp;
+            BuildingFx.Hold(parent, wispKey, wisp);
+        }
+        if (Seen.Wants("framework.plant-leak-seen", parent)) Seen.Note("framework.plant-leak-seen", parent, null, heard.sign.ToString());
+    }
+
+    readonly object wispKey = new();
 
     /// <summary>The electricity has gone: what needs it falls silent at once, not at the next look. Switched off by hand, it only stops.</summary>
     public void PowerLost()

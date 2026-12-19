@@ -24,8 +24,12 @@ public interface IFieldStoveGate
     void BatchStarted();
 }
 
-public class Building_PhobosFieldStove : Building_WorkTable, ISetOutLoad, IBillGiver
+public class Building_PhobosFieldStove : Building_WorkTable, ISetOutLoad, IBillGiver, Phobos.Framework.Effects.IFxWork
 {
+    /// <summary>Steam from the pot while a meal cooks (Framework 0.810.0, FX11; the steam is its Def's work look).</summary>
+    bool Phobos.Framework.Effects.IFxWork.WorkingNow => CookingNow;
+    float Phobos.Framework.Effects.IFxWork.WorkShare => 1f;
+
     const int WorkingWindowTicks = 300;
     int lastUsedTick = -99999;
     readonly Phobos.Framework.Sounds.SustainedSound burners = new();

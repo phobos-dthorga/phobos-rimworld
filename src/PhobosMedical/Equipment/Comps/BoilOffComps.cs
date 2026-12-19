@@ -4,6 +4,7 @@ using PipeSystem;
 using Phobos.Medical.Rules;
 using RimWorld;
 using Verse;
+using Phobos.Framework.Effects;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Sounds;
 
@@ -27,6 +28,8 @@ public class CompProperties_PhobosBoilOff : CompProperties
     /// <summary>Hours for the frost to gather fully, and to melt away once the store stops (authored: frost is slow to come and slower to go).</summary>
     public float frostBuildHours = 1f;
     public float frostMeltHours = 3f;
+    /// <summary>Cold fog an hour rolling off the store while it boils off at 2% a day (Medical 0.54.0, FX5), more as it boils faster; 0 for none. Authored, a look to tune by eye.</summary>
+    public float fogPerHour = 120f;
 
     public CompProperties_PhobosBoilOff() => compClass = typeof(CompPhobosBoilOff);
 }
@@ -93,8 +96,22 @@ public class CompPhobosBoilOff : ThingComp
         float loss = BoilOffRule.LossForInterval(storage.AmountStored, Props.fractionPerDayUnpowered, IntervalTicks, Powered);
         if (loss > 0f) storage.DrawResource(loss);
         boiling.Set(Props.boilingSound, loss > 0f, parent);
+        if (loss > 0f) Fog();
         UpdateFrost(IntervalTicks);
     }
+
+    /// <summary>The fog of liquid oxygen boiling off (FX5 of docs/development/more-effects.md): the cold gas chills the air's own water into a
+    /// low white fog that drifts downwind, by how fast it boils. A warning, beside the frost it already shows.</summary>
+    void Fog()
+    {
+        if (Props.fogPerHour <= 0f) return;
+        float faster = Props.fractionPerDayUnpowered / ReferenceFractionPerDay;
+        BuildingFx.Hold(parent, this, BuildingFx.Fog(Props.fogPerHour * faster, 1f, FxRank.Warning));
+        if (Seen.Wants("medical.boil-off-fog", parent)) Seen.Note("medical.boil-off-fog", parent, null, parent.def.defName);
+    }
+
+    /// <summary>The boil-off rate <see cref="CompProperties_PhobosBoilOff.fogPerHour"/> is written for.</summary>
+    const float ReferenceFractionPerDay = 0.02f;
 
     public override string? CompInspectStringExtra()
     {

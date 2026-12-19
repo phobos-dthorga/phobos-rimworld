@@ -122,6 +122,10 @@ public class CompProperties_PhobosMachine : CompProperties
     /// </summary>
     public float idleBurnShare = 0.3f;
 
+    /// <summary>A generator whose stack shows how hard it works (Framework 0.810.0, FX8): nothing at idle, a haze cruising, dark puffs hard at
+    /// work, and a black puff as it starts. Off by default: a generator with no engine to see (a fuel cell) shows nothing.</summary>
+    public bool stack;
+
     public CompProperties_PhobosMachine() => compClass = typeof(CompPhobosMachine);
 
     public override IEnumerable<string> ConfigErrors(ThingDef parentDef)

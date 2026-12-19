@@ -32,6 +32,17 @@
       <li>VFE_ComplexFactories</li>
       <li>Fabrication</li>
     </researchPrerequisites>
+    <!-- Factory Additions 0.23.0 (FX10): welding sparks and a flickering white arc at its working end while a bill is under way. Its comps
+         are added to the machining bay's, which it inherits. Looks to tune by eye. -->
+    <comps>
+      <li Class="Phobos.Factory.CompProperties_ProcessorWorking" />
+      <li Class="Phobos.Framework.Effects.CompProperties_PhobosWorkLooks">
+        <looks>
+          <li><fleck>MicroSparks</fleck><perHour>600</perHour><scale>0.8</scale><at>Front</at><drift>false</drift><speed>0.8</speed></li>
+          <li><kind>Lamp</kind><colour>(0.85, 0.92, 1, 0.8)</colour><scale>0.6</scale><at>Front</at><periodTicks>7</periodTicks><litShare>0.4</litShare></li>
+        </looks>
+      </li>
+    </comps>
     <building>
       <relatedBuildCommands>
         <li>PhobosFactory_DeepFactoryHopper</li>

@@ -99,6 +99,8 @@
       <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
         <outputWatts>5000</outputWatts>
         <idleBurnShare>0.3</idleBurnShare>
+        <!-- 0.810.0 (FX8): its stack shows how hard it works. -->
+        <stack>true</stack>
         <systems>
           <li>PhobosFramework_HallEngine</li>
           <li>PhobosFramework_HallCooling</li>
@@ -186,6 +188,8 @@
       <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
         <outputWatts>12000</outputWatts>
         <idleBurnShare>0.3</idleBurnShare>
+        <!-- 0.810.0 (FX8): its stack shows how hard it works. -->
+        <stack>true</stack>
         <systems>
           <li>PhobosFramework_HallEngine</li>
           <li>PhobosFramework_HallCooling</li>

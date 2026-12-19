@@ -4,6 +4,16 @@ Maintained from 20 November 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-20 - Draft
+
+Needs D'thorga Framework 0.810.0. Slice fx-s1 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions") and their cards fx-s1-scope ("All of it, FX1 to FX11") and fx-vent-look ("Honest, and always something"). Looks only; no setting is new, and D'thorga
+Framework's Building effects governs them.
+
+### Added
+
+- **The wood chipper throws chips**: chips and sawdust fly from its chute side at each bite, and a light brown haze hangs over it while it
+  runs.
+
 ## [0.21.0] - 2026-12-19 - Draft
 
 No setting is new or changed; one is now asked in D'thorga Framework's setup wizard. The question's wording and how each play style

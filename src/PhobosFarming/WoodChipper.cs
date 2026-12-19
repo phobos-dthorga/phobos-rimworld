@@ -46,8 +46,30 @@ public class PhobosChipperExtension : DefModExtension
 /// The game asks a work table through <see cref="IBillGiver"/> whether its bills may run, so re-implementing that here lets the engine stand in for the power, with
 /// no Harmony. One colonist feeds it at a time: a chipper has one feed tray, so its bills are one pair of hands (the many-hands rule's exception).
 /// </remarks>
-public class Building_PhobosChipper : Building_WorkTable, IBillGiver
+public class Building_PhobosChipper : Building_WorkTable, IBillGiver, Phobos.Framework.Effects.IFxWork
 {
+    /// <summary>Its brown haze shows while it runs (Farming 0.22.0, FX7; the haze is its Def's work look).</summary>
+    float Phobos.Framework.Effects.IFxWork.WorkShare => 1f;
+
+    /// <summary>
+    /// Chips and sawdust thrown from its chute at each bite (Farming 0.22.0, FX7 of docs/development/more-effects.md), toward the chute's side,
+    /// so it is seen working and which way it throws. A sign of work. The same handful whatever the wood: a simplification, as the game holds
+    /// no hardness for a log.
+    /// </summary>
+    void Chips()
+    {
+        Phobos.Framework.Effects.PhobosBuildingFxRulesDef fx = Phobos.Framework.Effects.PhobosBuildingFxRulesDef.Rules;
+        Phobos.Framework.Effects.FxEmission chip = Phobos.Framework.Effects.FxEmission.Of(FleckDefOf.DustPuff, 0f, 0.35f);
+        chip.colour = fx.chips;
+        chip.speed = 1.6f;
+        chip.towards = ChuteOffset.RotatedBy(Rotation).ToVector3().AngleFlat();
+        chip.spread = 0.2f;
+        chip.rank = Phobos.Framework.Effects.FxRank.Work;
+        Vector3 chute = (Position.ToVector3Shifted() + ChuteCell.ToVector3Shifted()) / 2f;
+        Phobos.Framework.Effects.BuildingFx.BurstAt(this, chute, chip, fx.chipsPerBite);
+        if (Seen.Wants("farming.chipper-chips", this)) Seen.Note("farming.chipper-chips", this, null, EngineFitted ? "engine" : "electric");
+    }
+
     public const string EngineGrant = "ChipperEngine";
     public const string FeedRollersGrant = "ChipperFeedRollers";
     const int WorkingWindowTicks = 300;
@@ -127,6 +149,7 @@ public class Building_PhobosChipper : Building_WorkTable, IBillGiver
         {
             lastBiteTick = now;
             Figures.biteSound?.PlayOneShot(new TargetInfo(Position, Map));
+            Chips();
         }
     }
 
@@ -190,6 +213,7 @@ public class Building_PhobosChipper : Building_WorkTable, IBillGiver
         Working(Find.TickManager.TicksGame);
         machine?.Worked(GenTicks.TickRareInterval);
         Figures.biteSound?.PlayOneShot(new TargetInfo(Position, Map));
+        Chips();
         if (Seen.Wants("farming.chipper-rolls", this))
             Seen.Note("farming.chipper-rolls", this, $"{taken} logs to {made} {product.thingDef.label}", EngineFitted ? "engine" : "electric",
                 new[] { new KeyValuePair<string, double>("logs", taken), new KeyValuePair<string, double>("chips", made) });

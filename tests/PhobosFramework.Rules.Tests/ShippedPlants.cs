@@ -133,7 +133,7 @@ public static class ShippedPlants
         }
     }
 
-    /// <summary>The game's sound beside each is the game side's to read (PlantSound).</summary>
+    /// <summary>The game's sound beside each, and the sign seen with it, are the game side's to read (PlantSound).</summary>
     static void Sound(string name, XElement def)
     {
         SoundsNamed.UnionWith(def.Descendants("sound").Where(sound => !sound.HasElements && sound.Parent!.Name.LocalName == "li" && sound.Parent.Parent!.Name.LocalName is "sounds" or "hatches")
@@ -141,6 +141,7 @@ public static class ShippedPlants
         if (def.Element("sounds") is not { } sounds) return;
         var copy = new XElement(sounds);
         copy.Elements("li").Elements("sound").Remove();
+        copy.Elements("li").Elements("sign").Remove();
         Sounds[name] = Read<List<PlantSoundSpec>>(copy);
     }
 

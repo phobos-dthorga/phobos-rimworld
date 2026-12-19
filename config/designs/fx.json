@@ -22,7 +22,29 @@
       "rows": [
         "FX1-FX11"
       ],
-      "go": "waits"
+      "go": {"date": "2026-12-20", "words": "What slices can be run in unison? If you can propose them as new sessions"},
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.810.0"
+        },
+        {
+          "mod": "D'thorga Medical",
+          "version": "0.54.0"
+        },
+        {
+          "mod": "D'thorga Farming",
+          "version": "0.22.0"
+        },
+        {
+          "mod": "D'thorga Chemistry",
+          "version": "0.25.0"
+        },
+        {
+          "mod": "D'thorga Factory Additions",
+          "version": "0.23.0"
+        }
+      ]
     },
     {
       "id": "fx-s2",

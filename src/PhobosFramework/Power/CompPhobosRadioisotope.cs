@@ -38,8 +38,12 @@ public class CompProperties_PhobosRadioisotope : CompProperties_Power
 /// tick it was built; packed up it goes on ageing, and since Framework 0.707.0 a packed one carried in a vehicle gives that vehicle its power and
 /// heat (<see cref="CarriedRadioisotopeRule"/>); packed anywhere else it warms nothing (a simplification).
 /// </summary>
-public class CompPhobosRadioisotope : CompPowerPlant
+public class CompPhobosRadioisotope : CompPowerPlant, Effects.IFxWork
 {
+    /// <summary>Its fins shimmer while it stands, by the heat decay has left (Framework 0.810.0, FX9).</summary>
+    bool Effects.IFxWork.WorkingNow => parent.Spawned && Left > 0f;
+    float Effects.IFxWork.WorkShare => Left;
+
     const float SecondsPerRareTick = GenTicks.TickRareInterval / (float)GenTicks.TicksPerRealSecond;
     /// <summary>How far from its rating the room must move it before its inspect text says so: one per cent.</summary>
     const float RoomLineFrom = 0.01f;

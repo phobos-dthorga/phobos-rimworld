@@ -6,6 +6,18 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.54.0] - 2026-12-20 - Draft
+
+Needs D'thorga Framework 0.810.0. Slice fx-s1 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions") and their cards fx-s1-scope ("All of it, FX1 to FX11") and fx-vent-look ("Honest, and always something"). Looks only; no setting is new, and D'thorga
+Framework's Building effects governs them.
+
+### Added
+
+- **A gas alarm flashes while it sounds**: twice a second, red for carbon monoxide and white for smoke, so a bad room can be seen without
+  the message, as alarms made for deaf people flash as well as sound.
+- **Liquid oxygen boils off as cold fog**: a low white fog rolls off a store that has lost its power, drifting downwind, beside its frost.
+- **The pressure chamber vents**: a puff of white at it as it seals and as it lets down.
+
 ## [0.53.0] - 2026-12-19 - Draft
 
 The setup wizard catches up with this mod's settings. Of 76 settings it never knew, the twelve that shape how a colony goes are now

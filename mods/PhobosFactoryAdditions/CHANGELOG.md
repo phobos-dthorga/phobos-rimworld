@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-20 - Draft
+
+Needs D'thorga Framework 0.810.0. Slice fx-s1 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions") and their cards fx-s1-scope ("All of it, FX1 to FX11") and fx-vent-look ("Honest, and always something"). Looks only; no setting is new, and D'thorga
+Framework's Building effects governs them.
+
+### Added
+
+- **The automated fabrication bay sparks while it works**: welding sparks and a flickering white arc at its working end while a bill is
+  under way, and none while it waits.
+
 ## [0.22.0] - 2026-12-19 - Draft
 
 No setting is new or changed; two are now asked in D'thorga Framework's setup wizard. The question's wording and how each play style

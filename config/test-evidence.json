@@ -802,6 +802,42 @@
     }},
     "2846": [{"key": "vehicles.fx-cab"}],
     "2847": [{"key": "vehicles.fx-welding"}],
+    "2809": {"parts": {
+      "red for carbon monoxide": [{"key": "medical.alarm-strobe", "variant": "CarbonMonoxide"}],
+      "white for smoke": [{"key": "medical.alarm-strobe", "variant": "Smoke"}]
+    }},
+    "2810": [{"key": "framework.plant-trip-lamp"}],
+    "2811": {"parts": {
+      "fog from a cold holder": [{"key": "framework.gas-let-out-seen", "variant": "Fog"}],
+      "shimmer from a hot one": [{"key": "framework.gas-let-out-seen", "variant": "Shimmer"}],
+      "a jet at the air's heat": [{"key": "framework.gas-let-out-seen", "variant": "Jet"}]
+    }},
+    "2812": [{"key": "framework.plant-leak-seen", "variant": "LeakInDampAir"}],
+    "2813": [{"key": "medical.boil-off-fog"}],
+    "2814": {"parts": {
+      "a puff as it seals": [{"key": "medical.chamber-vent", "variant": "seals"}],
+      "a puff as it lets down": [{"key": "medical.chamber-vent", "variant": "lets down"}]
+    }},
+    "2815": {"parts": {
+      "chips at each bite": ["farming.chipper-chips"],
+      "a haze while it runs": [{"key": "framework.work-looks", "variant": "PhobosFarming_WoodChipper"}]
+    }},
+    "2816": {"parts": {
+      "a haze cruising": [{"key": "machines.generator-stack", "variant": "cruising"}],
+      "dark puffs at hard work": [{"key": "machines.generator-stack", "variant": "hard"}]
+    }},
+    "2817": {"parts": {
+      "the 150 W generator": [{"key": "framework.work-looks", "variant": "PhobosFramework_Radioisotope150W"}],
+      "the 1200 W generator": [{"key": "framework.work-looks", "variant": "PhobosFramework_Radioisotope1200W"}]
+    }},
+    "2818": {"parts": {
+      "working now": ["factory.bay-sparks"],
+      "its sparks drawn": [{"key": "framework.work-looks", "variant": "PhobosFactory_AutomatedFabricationBay"}]
+    }},
+    "2819": {"parts": {
+      "the heater": [{"key": "framework.work-looks", "variant": "PhobosCamp_Heater"}],
+      "the kitchen box": [{"key": "framework.work-looks", "variant": "PhobosCamp_KitchenBox"}]
+    }},
     "2712": {"parts": {"fills from the pipe": [{"key": "framework.pipe-vehicle", "variant": "in", "detail": "PhobosLiquid_Chemfuel"}], "empties into it": [{"key": "framework.pipe-vehicle", "variant": "out", "detail": "PhobosLiquid_Chemfuel"}]}},
     "2691": [{"key": "framework.pipe-any-edge", "variant": "PhobosPlant_FuelTank*"}, {"key": "framework.pipe-any-edge", "variant": "PhobosChemistry_GasHolder*"}],
     "2692": {"parts": {

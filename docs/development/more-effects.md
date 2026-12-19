@@ -1,13 +1,14 @@
 # More effects: buildings, boats, aircraft and vehicles (20 Dec 2026)
 
-**Status (20 Dec 2026):** slices `fx-s6`, `fx-s3`, `fx-s4` and `fx-s5` are built (below); the rest are designed. Six slices (`fx-s1` to `fx-s6`) in `config/designs/fx.json`, firm since the owner answered
+**Status (20 Dec 2026):** slices `fx-s6`, `fx-s1`, `fx-s3`, `fx-s4` and `fx-s5` are built (below); the rest are designed. Six slices (`fx-s1` to `fx-s6`) in `config/designs/fx.json`, firm since the owner answered
 all ten `fx-` cards the same day ([their choices](#the-owners-choices)). Slice 1 goes first, with slice 6. **The go for slices 6 and 1**
 is the owner's proposal of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions"), which started
 session A. **Slice `fx-s6` is built** (Framework 0.806.0): the **Building effects** setting takes the place of 0.785.0's **Fault signs on
 buildings** (a player who had that off starts at Off), and the emitter makes each pass's flecks at its end, warnings first [A, the
 agent's choice of how: a list a rank, each kept to the cap]. **Slice `fx-s3` is built** (Framework 0.807.0), on the same proposal,
 which started session B: [what it became](#what-fx-s3-became). **Slices `fx-s4` and `fx-s5` are built** (Framework 0.808.0 and 0.809.0), on the same proposal, which
-started session C: see "As built" under each.
+started session C: see "As built" under each. **Slice `fx-s1` is built** (Framework 0.810.0, Medical 0.54.0, Farming 0.22.0, Chemistry 0.25.0, Factory Additions
+0.23.0), by session A after slice 6: see "As built" under it.
 
 **Where it came from:** the owner, 20 Dec 2026 [O]: "Can we get some more FX across our mods? For our buildings, vehicles, aircraft,
 etc.?" The last round, [vehicles' visual effects](vehicle-effects.md) (26 Nov 2026, Framework 0.321.0 and 0.326.0), gave vehicles the
@@ -103,6 +104,24 @@ Buildings first. The wording of each sign follows what is really seen [C], with 
 
 **Who outside notices, slice 1:** the eye, and nothing in the game's rules, by choice [A]. A sign never changes what happens; the
 gas, the room and the message do that already.
+
+
+**As built (20 Dec 2026, Framework 0.810.0, Medical 0.54.0, Farming 0.22.0, Chemistry 0.25.0, Factory Additions 0.23.0)** [A, how each is
+done]. Every figure is in `PhobosBuildingFxRulesDef` (`MachineEffects.xml`), a look to tune by eye; test rows 2809 to 2819.
+
+- **Lamps** are held on the building by the emitter (`HoldLamp`), drawn each frame apart from the cap. FX1 flashes 30 ticks a period, 30%
+  lit (twice a second at normal speed); red when carbon monoxide is among what it sounds for. FX2 is lit while any reading is in a Trouble
+  stage and the works has power, flashing 600 ticks from the stage's start.
+- **FX3** is `VentLookRule`: fog below the air's heat by 5 K or more, shimmer above it by 5 K, the jet between; 4 to 24 puffs by the
+  logarithm of the moles. The fog cannot fall in a top-down view: it drifts slowly downwind (a simplification).
+- **FX4** is named on the sound's line in the plant's XML (`<sign>LeakInDampAir</sign>`), so any plant's leak can show it; the wisp reads
+  only the weather's rain, not fog or damp ground (a simplification).
+- **FX7**: the same handful of chips at every bite, whatever the wood: the game holds no hardness for a log (a simplification).
+- **FX8** is `FxRule.ExhaustRate` on the hall's share of its net's load, with the vehicles' cruise and hard rates; a generator takes it with
+  `<stack>true</stack>`, so a fuel cell shows none.
+- **FX9, FX10 and FX11** are one XML comp, `CompProperties_PhobosWorkLooks`, which any mod can use: the radioisotope generators say how much
+  heat decay has left, the fabrication bay reads its Vanilla Expanded process, the kitchen box its cooking, and the camp heater its heat
+  pusher.
 
 ## Slice fx-s2: building lamps and beacons at night
 

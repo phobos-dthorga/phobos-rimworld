@@ -292,6 +292,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
             // A generator giving power is heard while it runs (Framework 0.723.0): the hall's Def gave it a loudness from 0.722.0, which nothing
             // told it was running, so nobody heard it.
             if (Generating) loud?.Running();
+            if (Props.stack) Stack();
             if (rest.MaySkip(parent, still, Ambient, fuel?.Fuel ?? 0f)) return;
             UpdateNow();
         }
