@@ -52,7 +52,6 @@
       "state": "firm",
       "go": {"date": "2026-12-18", "words": "You know me, I always go all-in where it's reasonable"},
       "after": ["ms-s3"],
-      "waits": ["the tank farm's current work to settle"],
       "rows": ["MS12"]
     },
     {
