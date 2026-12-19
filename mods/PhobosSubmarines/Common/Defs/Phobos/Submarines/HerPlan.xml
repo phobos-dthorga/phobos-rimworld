@@ -12,8 +12,8 @@
 
     Pictures: her wall, bulkheads, doors, hatches and deck plating are the owner's pick of 19 Dec 2026 from the paid sheet hull-structure
     (assets/phobos-submarines/requests/hull-paid.json), try 1 on her main deck and try 2 in her plant room, built into linked walls, a door's
-    leaves and a deck by scripts/art/hull_structure.py (Submarines 0.7.1). Her mat and wood deck wait for hull-floors, and her stations, tubes
-    and switchboard have no request yet: until then they borrow the game's own pictures by path, tinted (config/art-audit.json); nothing
+    leaves and a deck by scripts/art/hull_structure.py (Submarines 0.7.1). Her mat and wood deck are the owner's choice from hull-floors
+    (Submarines 0.7.2). Her stations, tubes and switchboard have no request yet: until then they borrow the game's own pictures by path, tinted (config/art-audit.json); nothing
     of the game's is shipped.
 
     These defNames are saved keys once a save holds her deck: never rename them.
@@ -67,13 +67,14 @@
     <uiOrder>2603</uiOrder>
   </TerrainDef>
 
-  <!-- Her two other floors (SH11, card sh-free-floor: only floors of ours made for her), laid by the player over her plating only. -->
+  <!-- Her two other floors (SH11, card sh-free-floor: only floors of ours made for her), laid by the player over her plating only. Their
+       pictures are the owner's choice of 19 Dec 2026 from the paid sheet hull-floors: the rubber mat from try 1, the wood deck from try 2
+       (scripts/art/hull_floors.py). -->
   <TerrainDef ParentName="FloorBase">
     <defName>PhobosSubmarines_RubberMat</defName>
     <label>rubber deck mat</label>
     <description>Ribbed rubber matting for a submarine's deck: quieter underfoot and easier on the feet than bare plating. It can be laid only on her deck.</description>
-    <texturePath>Terrain/Surfaces/Carpet</texturePath>
-    <color>(48, 50, 54)</color>
+    <texturePath>Phobos/Submarines/Structure/RubberMat</texturePath>
     <renderPrecedence>255</renderPrecedence>
     <terrainAffordanceNeeded>PhobosSubmarines_HerDeck</terrainAffordanceNeeded>
     <statBases>
@@ -93,8 +94,7 @@
     <defName>PhobosSubmarines_WoodDeck</defName>
     <label>wood deck</label>
     <description>Varnished wooden decking for a submarine's mess and quarters, a little comfort far from home. It can be laid only on her deck.</description>
-    <texturePath>Terrain/Surfaces/WoodFloor</texturePath>
-    <color>(120, 88, 62)</color>
+    <texturePath>Phobos/Submarines/Structure/WoodDeck</texturePath>
     <renderPrecedence>256</renderPrecedence>
     <terrainAffordanceNeeded>PhobosSubmarines_HerDeck</terrainAffordanceNeeded>
     <statBases>

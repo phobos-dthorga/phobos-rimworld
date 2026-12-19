@@ -4,6 +4,20 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-19 - Draft
+
+New pictures: the owner's choice of 19 Dec 2026, the rubber mat from one try of the floors' sheet and the wood deck from the other. No
+setting is new or changed.
+
+### Changed
+
+- **Her rubber deck mat and wood deck have their own pictures**, in place of the game's carpet and wood floor, tinted. Each lays edge to
+  edge with no seam.
+
+### Save compatibility
+
+- Safe mid-game; only pictures change.
+
 ## [0.7.1] - 2026-12-19 - Draft
 
 New pictures: the owner's picks of 19 Dec 2026 on the Picks page. Her plant room's own look, from the second try of her structure, is the

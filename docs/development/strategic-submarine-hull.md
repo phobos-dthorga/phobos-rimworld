@@ -348,7 +348,9 @@ when her own vehicle is built.
   `sh-structure-variant`, 19 Dec 2026). The
   deck plating is tiled at about 64 pixels a cell [I: terrain has no UVs in code, so the scale is read from the shader's world tiling].
   **Pieces already laid keep their old pieces**; a plan laid again lays the new ones.
-- **Her two other floors** (`hull-floors`) were drawn but never offered on the Picks page: they wait for the owner.
+- **Her two other floors** (`hull-floors`, D'thorga Submarines 0.7.2): the owner chose one from each try (19 Dec 2026, in session: "Use Try
+  2's Wooden Deck and Try 1's Rubber Mat"). `scripts/art/hull_floors.py` cuts each, trims the faint edge line the generator drew round each
+  tile, blends it across its own edges so it lays without a seam, and lays it as her deck plating is. Both masters go to `art-masters`.
 
 | Picture | Request | Its size [A] | Card first |
 | --- | --- | --- | --- |

@@ -1,0 +1,12 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/RubberMat.png",
+  "source": "assets/phobos-submarines/generated/hull-floors/hull-floors-1.png",
+  "source_sha256": "e2b061a8c2e23669559f48f149a00961c29ed2e0a93869ee7b1159b13577957a",
+  "target_sha256": "08e53616af3131259443ceeffb64343776169f3d387e377a4806b7fbaa1e6b84",
+  "size": [
+    1024,
+    1024
+  ],
+  "date": "2026-12-19T22:27:30",
+  "tool": "hull_floors.py: trimmed by 3% of its side at every edge, blended across its edges, and laid at 64 px a cell, 16 by 16"
+}

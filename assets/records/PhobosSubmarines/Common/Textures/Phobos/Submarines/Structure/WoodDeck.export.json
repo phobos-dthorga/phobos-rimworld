@@ -1,0 +1,12 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Structure/WoodDeck.png",
+  "source": "assets/phobos-submarines/generated/hull-floors/hull-floors-2.png",
+  "source_sha256": "3c14c5745372b8fe28e3a1e4f39b29ef4619c4fa0dd9d16b8cc4f3665fed26e5",
+  "target_sha256": "f6031a514e73796f1c7eea33366253be3588c79bb2767410a66ebc04a71f0d2a",
+  "size": [
+    1024,
+    1024
+  ],
+  "date": "2026-12-19T22:27:34",
+  "tool": "hull_floors.py: trimmed by 3% of its side at every edge, blended across its edges, and laid at 64 px a cell, 16 by 16"
+}
