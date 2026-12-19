@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.797.0] - 2026-12-19 - Draft
+
+The owner's answers to step 2's two cards (slice ms-s3.3): the generator halls' radiator fan stays as built, and a radioisotope generator now
+gives a little less in a hot room and a little more in a cold one. Its hot side of 550 °C, about that of NASA's lead-telluride generators,
+is the agent's figure, for the owner to revise. No setting is new or has a new default.
+
+### Added
+
+- **A radioisotope generator gives a little less power in a hot room, and a little more in a cold one**: about 7% less at 60 °C and 4%
+  more at 0 °C, never below half its output for its age nor above 115%. Its inspect text says so once the room moves it by one per cent.
+  Packed or carried in a vehicle it gives its rating, as before.
+
+### For modders
+
+- RadioisotopeRule.RoomShare, with HotSideCelsius, RatedRoomCelsius, LeastRoomShare and MostRoomShare; CompPhobosRadioisotope.RoomShare.
+
+### Save compatibility
+
+- Safe mid-game; nothing new is saved. A generator in a warm room gives a little less from its next look.
+
 ## [0.796.0] - 2026-12-19 - Draft
 
 Slice fossor-s2, the Fossor excavator's quarrying and loading (docs/development/vehicle-excavator.md, "F2 as built"), on the owner's brief

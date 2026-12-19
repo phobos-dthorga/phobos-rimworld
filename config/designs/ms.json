@@ -40,7 +40,9 @@
         {"id": "ms-s3.1", "name": "The power-net ledger and the generator hall", "rows": ["MS7", "MS14"],
          "built": [{"mod": "PhobosFramework", "version": "0.722.0"}]},
         {"id": "ms-s3.2", "name": "Radioisotope generators, stations' standby batteries, and upgrades that change a machine's parameters", "rows": ["MS14"],
-         "built": [{"mod": "PhobosFramework", "version": "0.795.0"}, {"mod": "PhobosRadioFramework", "version": "0.523.0"}]}
+         "built": [{"mod": "PhobosFramework", "version": "0.795.0"}, {"mod": "PhobosRadioFramework", "version": "0.523.0"}]},
+        {"id": "ms-s3.3", "name": "A hot room lowers a radioisotope generator's output a little (the owner's card ms-rtg-hot-room)", "rows": ["MS14"],
+         "built": [{"mod": "PhobosFramework", "version": "0.797.0"}]}
       ]
     },
     {

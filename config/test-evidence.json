@@ -840,6 +840,7 @@
     "2747": {"parts": {"worn pins": [{"key": "vehicles.stage.trackWear", "variant": "worn"}]}},
     "2760": {"parts": {"a mechanic fits new track pins": ["saved.vehicle-service.PhobosVehicleSystem_TrackPins"]}},
     "2762": ["vehicles.lite-tier-tracks"],
+    "2772": {"parts": {"hot": [{"key": "framework.radioisotope.room", "variant": "hot", "expect": {"share": "< 1"}}], "cold": [{"key": "framework.radioisotope.room", "variant": "cold", "expect": {"share": "> 1"}}]}},
     "2763": [{"key": "machines.upgrade-moves", "detail": "PhobosFramework_UpgradeHallRadiatorFan*"}],
     "2764": [{"key": "machines.radioisotope", "expect": {"left": "> 0"}}],
     "2765": ["machines.standby-battery"],

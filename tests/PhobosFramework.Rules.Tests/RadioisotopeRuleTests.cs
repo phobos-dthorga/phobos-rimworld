@@ -43,4 +43,17 @@ public class RadioisotopeRuleTests
         Assert.Equal(0, RadioisotopeRule.Grays(9, 0, 5), 9);
         Assert.Equal(0, RadioisotopeRule.Grays(0, 1, 5), 9);
     }
+
+    [Theory]
+    [InlineData(21, 1.0)]          // the rated room
+    [InlineData(40, 0.964)]        // a warm room: a few per cent less
+    [InlineData(-20, 1.078)]       // a freezer: a little more
+    [InlineData(100, 0.851)]       // a furnace room
+    [InlineData(400, 0.5)]         // held at the least
+    [InlineData(-200, 1.15)]       // held at the most
+    public void AHotRoomTakesALittleOffItsOutput(double celsius, double share) =>
+        Assert.Equal(share, RadioisotopeRule.RoomShare(celsius), 3);
+
+    [Fact]
+    public void WithNoRoomReadItGivesItsRating() => Assert.Equal(1.0, RadioisotopeRule.RoomShare(double.NaN), 9);
 }

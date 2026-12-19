@@ -420,7 +420,9 @@ Framework 0.795.0, Signals and Society 0.523.0; slice `ms-s3.2`.
   (`Input_RadioisotopeLeft`), what it gives (`Input_Generating`), the net's use of it (`Input_NetLoad`) and the room's air. The machine's
   generator half now reads any `CompPowerPlant` through the power-net ledger, not only our generators (`GivesPower`, `RatedWatts`), so the
   inspect text's power line is the machine's one line, and the plant's own is left out. **Slow decline is the comp's own figure, read, not
-  modelled twice.** Whether a hot room should lower its output is a card, `ms-rtg-hot-room` [A, lean yes].
+  modelled twice.** **A hot room lowers its output a little** (Framework 0.797.0; the owner's card `ms-rtg-hot-room`, [below](#answered-on-the-decisions-page)):
+  `RadioisotopeRule.RoomShare`, the gap between a hot side of 550 °C [A, about the MMRTG's] and the room, over the gap in a 21 °C room, held
+  between 50% and 115%. About 7% less at 60 °C, 4% more at 0 °C; the inspect text says so from one per cent. Packed or carried it gives its rating.
 - **Standby batteries** (`StandbyBattery.xml`): one system on the three stations (base station, terminal, HF station), reading charge, what it
   holds of new, frost, cracking and the cell's watts (`Input_StandbyBattery`). Ageing and cold stay `StorageBatteryRule`'s; **shedding is now
   `ChargeReserveRule`'s**, with one rank (`SteadySourceRule.CutOutDepth`): cut out at the chemistry's cut-off, back once past its restart share.
@@ -428,8 +430,8 @@ Framework 0.795.0, Signals and Society 0.523.0; slice `ms-s3.2`.
 - **Upgrades that move a machine's parameters** use the fittings' words: `ParameterFactorSpec` and `ParameterFloorSpec` moved into the core
   (namespace kept), their sums are `Rules/ParameterFitRule.cs`, shared by vehicle fittings and `PhobosBuildingUpgradeDef`'s new
   `parameterFactors` and `parameterFloors`. A building reads them through `MachineContext.Parameter`; heat figures read through it too. The
-  Machine tab names what moved under each card. **The first is the halls' two-speed radiator fan** (`hallRadiatorRate` 1.35) [A, card
-  `ms-radiator-fan`]: the coolant settles about 44 °C above the room at full load, not 60.
+  Machine tab names what moved under each card. **The first is the halls' two-speed radiator fan** (`hallRadiatorRate` 1.35) [A; the owner kept
+  it as built, card `ms-radiator-fan`]: the coolant settles about 44 °C above the room at full load, not 60.
 - **Saved names**: none renamed. A standby battery's `PhobosStandbyBattery_Recovering` is read once and written as
   `PhobosStandbyBattery_ShedDepth`. The upgrade tables are worked out again after a load, never saved.
 - **Cost to run, by the radio's rules**: one look every 250 ticks for each station or radioisotope generator, and an unchanged one rests
@@ -482,6 +484,13 @@ Answered by the owner on the Decisions page, 12 Dec 2026, each the agent's lean.
 | **The building's window** (MS11) | Vehicle-style tab for every machine, painted cutaway where bought · Painted window for all · Tab only | **A tab for every machine, the painted cutaway where bought** |
 | **Heat for any machine** (MS13, MH1 to MH8) | A system of the shared model · Its own comp, as designed | **A system of the shared model** |
 | **A cost limit before widening** (MS15) | 0.02 ms a tick on average for all our buildings · 0.05 ms · Measure first, set it after | **Measure first, set it after** |
+
+Answered on the Decisions page, 19 Dec 2026, each the agent's lean (step 2's two cards).
+
+| Question | Options | Answer [O] |
+| --- | --- | --- |
+| **The halls' radiator fan** (`ms-radiator-fan`) | Keep as built (35% harder cooling, 15 steel and 1 component; 30 and 2 for the large hall; no draw of its own) · Keep, with a small draw · Keep, stronger and dearer (about 60%, twice the cost) · Drop it | **Keep as built** |
+| **A hot room and a radioisotope generator** (`ms-rtg-hot-room`) | Yes, a little (a few per cent less in a hot room, more in a cold one, shown on the Machine tab) · No | **Yes, a little**: built in Framework 0.797.0 |
 
 ## What a next game would need
 

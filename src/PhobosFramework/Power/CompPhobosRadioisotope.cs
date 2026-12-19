@@ -41,6 +41,8 @@ public class CompProperties_PhobosRadioisotope : CompProperties_Power
 public class CompPhobosRadioisotope : CompPowerPlant
 {
     const float SecondsPerRareTick = GenTicks.TickRareInterval / (float)GenTicks.TicksPerRealSecond;
+    /// <summary>How far from its rating the room must move it before its inspect text says so: one per cent.</summary>
+    const float RoomLineFrom = 0.01f;
 
     int builtTick = -1;
     bool cracked;
@@ -67,7 +69,13 @@ public class CompPhobosRadioisotope : CompPowerPlant
     public static CompPhobosRadioisotope? In(Thing thing) =>
         (thing is MinifiedThing { InnerThing: { } inside } ? inside : thing).TryGetComp<CompPhobosRadioisotope>();
 
-    protected override float DesiredPowerOutput => base.DesiredPowerOutput * Left;
+    /// <summary>
+    /// The share of its output for its age that its room lets it give (Framework 0.797.0; the owner's card ms-rtg-hot-room): a little less in
+    /// a hot room, a little more in a cold one (<see cref="RadioisotopeRule.RoomShare"/>). Standing only: packed or carried it gives its rating.
+    /// </summary>
+    public float RoomShare => parent.Spawned ? (float)RadioisotopeRule.RoomShare(parent.AmbientTemperature) : 1f;
+
+    protected override float DesiredPowerOutput => base.DesiredPowerOutput * Left * RoomShare;
 
     RadioisotopeCapsule Capsule => capsule ??= new RadioisotopeCapsule(parent);
 
@@ -110,6 +118,10 @@ public class CompPhobosRadioisotope : CompPowerPlant
         float left = Left;
         if (left <= 0f || !parent.Spawned || parent.AmbientTemperature >= Props.heatPushMaxTemperature) return;
         GenTemperature.PushHeat(parent, Props.heatPerSecond * left * SecondsPerRareTick);
+        float room = RoomShare;
+        if (Mathf.Abs(room - 1f) >= RoomLineFrom && Seen.Wants("framework.radioisotope.room", parent, room < 1f ? "hot" : "cold"))
+            Seen.Note("framework.radioisotope.room", parent, room.ToStringPercent(), room < 1f ? "hot" : "cold",
+                new List<KeyValuePair<string, double>> { new("share", room), new("celsius", parent.AmbientTemperature) });
         if (Seen.Wants("framework.radioisotope.gives", parent, parent.def.defName))
             Seen.Note("framework.radioisotope.gives", parent, PowerOutput.ToString("0") + " W", parent.def.defName,
                 new List<KeyValuePair<string, double>> { new("watts", PowerOutput) });
@@ -186,6 +198,10 @@ public class CompPhobosRadioisotope : CompPowerPlant
         string state = cracked
             ? "PhobosFramework_RadioisotopeCracked".Translate()
             : "PhobosFramework_RadioisotopeLeft".Translate(Left.ToStringPercent("0.#").Named("SHARE"), Years.ToString("0.#").Named("YEARS"));
+        float room = RoomShare;
+        if (!cracked && Mathf.Abs(room - 1f) >= RoomLineFrom)
+            state += "\n" + (room < 1f ? "PhobosFramework_RadioisotopeRoomHot" : "PhobosFramework_RadioisotopeRoomCold").Translate(
+                parent.AmbientTemperature.ToStringTemperature("F0").Named("TEMP"), Mathf.Abs(room - 1f).ToStringPercent("0").Named("SHARE"));
         // On the machine model (Framework 0.795.0) its machine gives the power line, with its net's share in use: one line, not two.
         string power = cracked || parent.GetComp<Machines.CompPhobosMachine>() != null ? "" : base.CompInspectStringExtra();
         return power.NullOrEmpty() ? state : state + "\n" + power;

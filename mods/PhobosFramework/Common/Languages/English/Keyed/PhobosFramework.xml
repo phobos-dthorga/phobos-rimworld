@@ -279,6 +279,9 @@
   <PhobosFramework_GeneratorGives>Giving {WATTS} W of {RATED} W; {USED} of it in use; burning {FUEL} fuel a day</PhobosFramework_GeneratorGives>
   <!-- A machine that gives power with no fuel to burn: the radioisotope generators (Framework 0.795.0). -->
   <PhobosFramework_PowerPlantGives>Giving {WATTS} W of {RATED} W; {USED} of it in use</PhobosFramework_PowerPlantGives>
+  <!-- A radioisotope generator's room moving its output (Framework 0.797.0). -->
+  <PhobosFramework_RadioisotopeRoomHot>The room at {TEMP} takes {SHARE} off its output</PhobosFramework_RadioisotopeRoomHot>
+  <PhobosFramework_RadioisotopeRoomCold>The room at {TEMP} adds {SHARE} to its output</PhobosFramework_RadioisotopeRoomCold>
   <!-- A building upgrade that moves a machine's figure, on its Machine tab (Framework 0.795.0). -->
   <PhobosFramework_MachineUpgradeMoves>{WHAT}: {SHARE} of its own, by its upgrades</PhobosFramework_MachineUpgradeMoves>
   <!-- A building's machine: its tab, parts, log, shedding and the alert's words (Framework 0.631.0). -->
