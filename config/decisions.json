@@ -250,32 +250,6 @@
       "why": "The bar may still change (rv-seen-often-bar), and a figure that moves every session would rewrite hundreds of rows in the test list for no gain the Tests page does not already give",
       "from": "docs/development/mid-work-review-2026-12-20.md",
       "asked": "2026-12-20"
-    },
-    {
-      "id": "rv-brief-rule",
-      "question": "Should every session end with the short list?",
-      "context": "Your answer to rv-judging-pace built test-pass brief (phobos-modkit 1.293.0): `brief --since REV` lists at most five rows that a session's work wrote or changed, the ones your saves have shown first, each for a yes or no in a line. Nothing yet says a session must show it.",
-      "options": [
-        {
-          "id": "shared-rule",
-          "label": "Yes, a shared rule for every repository",
-          "detail": "Into phobos-modkit's rules: a session that wrote or changed test rows ends its last reply with the brief, where the repository keeps a test list"
-        },
-        {
-          "id": "rimworld-rule",
-          "label": "Yes, in phobos-rimworld only",
-          "detail": "A rule in this repository's scripts/AGENTS.md"
-        },
-        {
-          "id": "on-request",
-          "label": "No rule; when you ask",
-          "detail": "The tool is there; a session runs it when you ask for it"
-        }
-      ],
-      "lean": "shared-rule",
-      "why": "The tool is game-free, and a short list helps only if it comes every time without your asking; a repository with no test list has nothing to show, so the rule costs it nothing",
-      "from": "docs/development/mid-work-review-2026-12-20.md",
-      "asked": "2026-12-20"
     }
   ]
 }

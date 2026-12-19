@@ -83,8 +83,8 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
 - **test-pass shows "seen often" apart from "seen working"** (kit 1.293.0, the owner's "Both" on card rv-judging-pace): a step
   before a verdict, never one, and never written into the test list. **`python scripts/test-pass.py brief --since REV`** (REV the
   commit the work started from) gives the short list for a session's end: at most five of its own rows, for the owner's yes or no
-  in a line; write each answer with `apply --verdict ROW:passed --apply`. Whether every session must show it waits on card
-  rv-brief-rule.
+  in a line; write each answer with `apply --verdict ROW:passed --apply`. Every session that wrote or changed rows shows it at its end:
+  the shared rule (kit 1.294.0, card rv-brief-rule).
 - **test-pass reads the saves' histories too** (`saved` in `config/test-evidence.json`): a key under `saved.` is the kit's, from a
   vehicle's event log or logbook, never a `Seen.Note`; its version comes from Framework's version ledger (0.287.0).
 - **A figure a save holds is evidence through a save check's `note`** (owner's choice, 26 Nov 2026; kit 1.129.0): a key under
