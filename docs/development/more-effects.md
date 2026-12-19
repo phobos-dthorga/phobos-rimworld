@@ -1,8 +1,11 @@
 # More effects: buildings, boats, aircraft and vehicles (20 Dec 2026)
 
-**Status (20 Dec 2026):** a design only. Six slices (`fx-s1` to `fx-s6`) in `config/designs/fx.json`, firm since the owner answered
-all ten `fx-` cards the same day ([their choices](#the-owners-choices)). Slice 1 goes first, with slice 6; every slice waits on a go.
-Nothing is built.
+**Status (20 Dec 2026):** slice `fx-s6` is built (below); the rest are designed. Six slices (`fx-s1` to `fx-s6`) in `config/designs/fx.json`, firm since the owner answered
+all ten `fx-` cards the same day ([their choices](#the-owners-choices)). Slice 1 goes first, with slice 6. **The go for slices 6 and 1**
+is the owner's proposal of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions"), which started
+session A. **Slice `fx-s6` is built** (Framework 0.806.0): the **Building effects** setting takes the place of 0.785.0's **Fault signs on
+buildings** (a player who had that off starts at Off), and the emitter makes each pass's flecks at its end, warnings first [A, the
+agent's choice of how: a list a rank, each kept to the cap].
 
 **Where it came from:** the owner, 20 Dec 2026 [O]: "Can we get some more FX across our mods? For our buildings, vehicles, aircraft,
 etc.?" The last round, [vehicles' visual effects](vehicle-effects.md) (26 Nov 2026, Framework 0.321.0 and 0.326.0), gave vehicles the

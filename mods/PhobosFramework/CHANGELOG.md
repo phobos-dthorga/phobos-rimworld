@@ -4,6 +4,35 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.806.0] - 2026-12-20 - Draft
+
+Slice fx-s6 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them
+as new sessions") and their card fx-setting ("A Building effects setting of its own"). **One setting is new and replaces another**: Building
+effects (D'thorga Framework, General, Effects), Full by default, in place of Fault signs on buildings.
+
+### Added
+
+- **Buildings have a Building effects setting of their own: Full, Light or Off**, as vehicles have Vehicle effects. Full shows everything;
+  Light keeps every warning in full and thins the smoke and steam of a works at work to less than half; Off draws nothing on buildings, and
+  faults still show on their tabs and in messages.
+
+### Changed
+
+- **Warnings come first when the screen is busy**: with many things on screen at once, a fault's smoke and other warnings are drawn
+  before the smoke of work, and both before the dust and spray of things on the move.
+
+### Save compatibility
+
+- **Fault signs on buildings becomes Building effects**: a player who had it off starts at Off, everyone else at Full. Nothing in a save
+  changes.
+
+### For modders
+
+- Each FxEmission has a rank (FxRank: Warning, Work, or Motion, the default); a pass of MapComponent_PhobosFx makes its flecks at its end,
+  warnings first, up to its cap of 120. A machine's fault sign (MachineFx.Emission) is a warning, a works' map smoke is work.
+- BuildingFx reads the setting for every building: Shown, Share(rank), and Hold and Burst thinned by it. FrameworkSettings.buildingSigns is
+  gone; buildingEffects (an FxLevel) takes its place.
+
 ## [0.805.0] - 2026-12-20 - Draft
 
 Pipes laid as power conduits are, one pipe for each gas and liquid, from the owner's report of 20 Dec 2026 ("It is an absolute nightmare to

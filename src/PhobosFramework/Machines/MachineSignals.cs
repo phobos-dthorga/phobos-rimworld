@@ -116,9 +116,10 @@ public static class MachineFx
     /// <summary>How long a stage's puffs last after its last look: a little more than the rare tick that renews them.</summary>
     public const int HoldTicks = 300;
 
-    /// <summary>Whether a building's signs are drawn: the player's "Fault signs on buildings" (Framework 0.785.0, card
-    /// wm-effects-setting-buildings), read with or without Vehicle Framework. A vehicle's signs follow "Vehicle effects" (VehicleFx).</summary>
-    public static bool Shown => Phobos.Framework.FrameworkMod.Settings.buildingSigns;
+    /// <summary>Whether a building's signs are drawn: the player's "Building effects" at Light or Full (Framework 0.806.0; from 0.785.0 to then,
+    /// "Fault signs on buildings"), read with or without Vehicle Framework. A fault's sign is a warning, never thinned at Light. A vehicle's
+    /// signs follow "Vehicle effects" (VehicleFx).</summary>
+    public static bool Shown => BuildingFx.Shown;
 
     /// <summary>A place on a machine: cells ahead of its middle, cells to its right, and how far a puff may land from it, from half its
     /// length and half its width along its heading.</summary>
@@ -143,6 +144,8 @@ public static class MachineFx
         e.spread = spread;
         e.drift = sign.Drift;
         e.speed = sign.Drift ? 0.3f : 0.6f;
+        // A fault's sign is a warning: first at the emitter's cap (Framework 0.806.0, slice fx-s6), on a vehicle as on a building.
+        e.rank = FxRank.Warning;
         return e;
     }
 

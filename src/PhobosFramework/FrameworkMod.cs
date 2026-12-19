@@ -169,10 +169,11 @@ public class FrameworkSettings : ModSettings
     /// <summary>A machine with a heat system slows from its slowing point and shuts itself down at its stopping point (Framework 0.631.0;
     /// docs/development/computers-kit.md, MH8: on by default [A]). Off, it still warms its room, and never slows or stops for heat.</summary>
     public bool machinesSlowWhenHot = true;
-    /// <summary>A building's fault signs show (smoke, drips, oil smoke from hot hydraulics: Machines/MachineSignals.cs, MachineFx). Framework 0.785.0,
-    /// the owner's card wm-effects-setting-buildings of 18 Dec 2026, "A setting of its own for buildings": until then they followed the vehicles'
-    /// "Vehicle effects". On or off only, since a fault's sign is never thinned (FxRule.Density). On by default [A], as the signs were.</summary>
-    public bool buildingSigns = true;
+    /// <summary>How a building's visual effects are drawn (Framework 0.806.0, slice fx-s6 of docs/development/more-effects.md, the owner's card fx-setting:
+    /// "A Building effects setting of its own"): Full, Light or Off, Full by default as the vehicles' is. It takes over from 0.785.0's "Fault signs on
+    /// buildings" (on or off; card wm-effects-setting-buildings), whose off becomes Off. Light thins signs of work and keeps every warning
+    /// (FxRule.Density); Off draws none, and a fault still shows on its tabs and in its messages.</summary>
+    public FxLevel buildingEffects = FxLevel.Full;
     /// <summary>How hard hydraulics run: the working heat, the filter's dirt and the hoses' ageing at half, as built or twice (Framework 0.785.0, the
     /// owner's card wm-hydraulic-figures of 18 Dec 2026: "A setting to be decided by the player, with keep them as built, to be the default").
     /// Dirt and hoses follow "How fast they wear" as well, multiplied together.</summary>
@@ -347,7 +348,12 @@ public class FrameworkSettings : ModSettings
         Scribe_Values.Look(ref plantWearPace, "PhobosFramework_PlantWearPace", 1f);
         Scribe_Values.Look(ref storeHeaterTimes, "PhobosFramework_StoreHeaterTimes", 1f);
         Scribe_Values.Look(ref machinesSlowWhenHot, "PhobosFramework_MachinesSlowWhenHot", true);
-        Scribe_Values.Look(ref buildingSigns, "PhobosFramework_BuildingSigns", true);
+        // 0.806.0: "Fault signs on buildings" (on or off) became "Building effects". The old key is read only, never written again (a value equal to its
+        // default is not saved), so a player who had it off starts at Off and everyone else at Full. Once saved again the old key is gone.
+        bool oldBuildingSigns = true;
+        Scribe_Values.Look(ref oldBuildingSigns, "PhobosFramework_BuildingSigns", true);
+        Scribe_Values.Look(ref buildingEffects, "PhobosFramework_BuildingEffects", FxLevel.Full);
+        if (Scribe.mode == LoadSaveMode.LoadingVars && !oldBuildingSigns) buildingEffects = FxLevel.Off;
         Scribe_Values.Look(ref hydraulicFigures, "PhobosFramework_HydraulicFigures", Rules.HydraulicFigures.AsBuilt);
         Scribe_Values.Look(ref trackFigures, "PhobosFramework_TrackFigures", Rules.TrackFigures.AsBuilt);
         Scribe_Values.Look(ref spiltOil, "PhobosFramework_SpiltOil", Phobos.VehicleSystems.SpiltOil.Burns);
@@ -380,7 +386,7 @@ public class FrameworkSettings : ModSettings
 public class FrameworkMod : SettingsBookMod
 {
     public const string PackageId = "PhobosDthorga.Framework";
-    public const string ModVersion = "0.805.0";
+    public const string ModVersion = "0.806.0";
     public const string LogPrefix = "[D'thorga Framework]";
     public static readonly Phobos.Logging.PhobosLog Logger = Logging.Logs.For("D'thorga Framework");
 
@@ -748,9 +754,6 @@ public class FrameworkMod : SettingsBookMod
                 list.Radio("PhobosFramework_SettingSpiltOil".Translate(), ref s.spiltOil, Defaults.spiltOil,
                     (Phobos.VehicleSystems.SpiltOil[])System.Enum.GetValues(typeof(Phobos.VehicleSystems.SpiltOil)), x => ("PhobosFramework_SpiltOil" + x).Translate(),
                     x => ("PhobosFramework_SpiltOil" + x + "Desc").Translate(), "PhobosFramework_SettingSpiltOilDesc".Translate());
-            // Framework 0.785.0 (wm-effects-setting-buildings): only where some building runs on the machine model.
-            if (Machines.MachineKinds.Any)
-                list.Check("PhobosFramework_SettingBuildingSigns".Translate(), ref s.buildingSigns, Defaults.buildingSigns, "PhobosFramework_SettingBuildingSignsDesc".Translate());
             // Framework 0.640.0 (computers kit, CK14): only where some mod brings a machine that can be a home's store.
             if (Computing.DataStores.AnyRack)
                 list.Radio("PhobosFramework_SettingStoreFull".Translate(), ref s.storeFull, Defaults.storeFull,
@@ -924,6 +927,12 @@ public class FrameworkMod : SettingsBookMod
             most => "PhobosFramework_MostMailKeptOption".Translate(most.ToString("N0").Named("MOST")), null, "PhobosFramework_SettingMostMailKeptDesc".Translate());
         list.Check("PhobosFramework_SettingMailPromisesBreak".Translate(), ref s.mailPromisesBreak, Defaults.mailPromisesBreak, "PhobosFramework_SettingMailPromisesBreakDesc".Translate());
         if (!Correspondence.CorrespondenceSwitches.ShownElsewhere) Correspondence.CorrespondenceSwitches.Draw(list);
+
+        // Framework 0.806.0 (slice fx-s6): how buildings' visual effects are drawn, as "Vehicle effects" is for vehicles.
+        list.Section("PhobosFramework_SectionEffects".Translate());
+        list.Radio("PhobosFramework_SettingBuildingEffects".Translate(), ref s.buildingEffects, Defaults.buildingEffects, (FxLevel[])System.Enum.GetValues(typeof(FxLevel)),
+            level => ("PhobosFramework_BuildingEffects" + level).Translate(), level => ("PhobosFramework_BuildingEffects" + level + "Desc").Translate(),
+            "PhobosFramework_SettingBuildingEffectsDesc".Translate());
 
         list.Section("PhobosFramework_SectionSound".Translate());
         if (list.Slider("PhobosFramework_SettingSoundVolume".Translate(SoundVolumeRule.Percent(s.soundVolume).Named("PERCENT")), ref s.soundVolume,

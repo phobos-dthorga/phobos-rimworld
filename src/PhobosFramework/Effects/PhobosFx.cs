@@ -9,6 +9,18 @@ using Verse;
 namespace Phobos.Framework.Effects;
 
 /// <summary>
+/// Which flecks come first when a pass reaches the emitter's cap (Framework 0.806.0, slice fx-s6 in docs/development/more-effects.md): a sign
+/// that warns (an alarm, a trip, a leak, a fault), then a sign of work (a stack, chips, shimmer), then motion (dust, spray, wakes). Motion is
+/// the default, so an emission that names no rank waits for the others. Lamps and glows are drawn apart from the cap.
+/// </summary>
+public enum FxRank
+{
+    Motion = 0,
+    Work = 1,
+    Warning = 2,
+}
+
+/// <summary>
 /// One kind of puff a thing gives off (Framework 0.321.0; docs/development/vehicle-effects.md): the game's fleck, how many an hour, where on
 /// the thing (cells ahead of its middle and to its right, along its heading), how it looks and how it moves. Looks only: never saved.
 /// </summary>
@@ -34,6 +46,8 @@ public struct FxEmission
     /// <summary>A fleck laid along the heading, stretched to this many cells long and <see cref="width"/> wide (a rut); 0 keeps it round.</summary>
     public float length;
     public float width;
+    /// <summary>Its place at the cap (Framework 0.806.0): warnings first, then work, then motion (the default).</summary>
+    public FxRank rank;
 
     public static FxEmission Of(FleckDef def, float perHour, float scale) => new()
     {
@@ -147,6 +161,25 @@ public sealed class MapComponent_PhobosFx : MapComponent
     int madeThisPass;
     Vector3 downwind;
 
+    /// <summary>A fleck asked for during a pass, made at its end in rank order (Framework 0.806.0).</summary>
+    readonly struct Pending
+    {
+        public readonly Vector3 centre;
+        public readonly float heading;
+        public readonly FxEmission emission;
+
+        public Pending(Vector3 centre, float heading, FxEmission emission)
+        {
+            this.centre = centre;
+            this.heading = heading;
+            this.emission = emission;
+        }
+    }
+
+    /// <summary>What this pass asked for, one list a rank, each kept to the cap: more of one rank than the cap could never be made.</summary>
+    readonly List<Pending>[] pending = { new(), new(), new() };
+    bool inPass;
+
     public MapComponent_PhobosFx(Map map) : base(map) { }
 
     public static MapComponent_PhobosFx? For(Map? map) => Persistence.RememberedPart.Of<MapComponent_PhobosFx>(map);
@@ -234,6 +267,31 @@ public sealed class MapComponent_PhobosFx : MapComponent
     {
         if (Find.TickManager.TicksGame % PassTicks != 0 || map != Find.CurrentMap || (holds.Count == 0 && sources.Count == 0)) return;
         madeThisPass = 0;
+        inPass = true;
+        try
+        {
+            Pass();
+        }
+        finally
+        {
+            inPass = false;
+            MakePending();
+        }
+    }
+
+    /// <summary>Makes what the pass asked for, warnings first, then work, then motion, up to the cap (slice fx-s6).</summary>
+    void MakePending()
+    {
+        for (int rank = pending.Length - 1; rank >= 0; rank--)
+        {
+            List<Pending> list = pending[rank];
+            foreach (Pending p in list) Create(p.centre, p.heading, p.emission);
+            list.Clear();
+        }
+    }
+
+    void Pass()
+    {
         downwind = PhobosWind.Downwind(map);
         CellRect view = Find.CameraDriver.CurrentViewRect.ExpandedBy(4);
         int now = Find.TickManager.TicksGame;
@@ -290,7 +348,20 @@ public sealed class MapComponent_PhobosFx : MapComponent
     /// <summary>Makes one fleck of the emission at a place given along a heading from a point (a rotor's ring around its middle).</summary>
     public void MakeAt(Vector3 centre, float heading, FxEmission e)
     {
-        if (e.def == null || madeThisPass >= MostPerPass) return;
+        if (e.def == null) return;
+        if (inPass)
+        {
+            // Within a pass every fleck waits for the pass's end, so the cap is spent by rank, not by who asked first.
+            List<Pending> list = pending[Mathf.Clamp((int)e.rank, 0, pending.Length - 1)];
+            if (list.Count < MostPerPass) list.Add(new Pending(centre, heading, e));
+            return;
+        }
+        Create(centre, heading, e);
+    }
+
+    void Create(Vector3 centre, float heading, FxEmission e)
+    {
+        if (madeThisPass >= MostPerPass) return;
         (double ox, double oz) = FxRule.Offset(heading, e.forward, e.right);
         var at = new Vector3(centre.x + (float)ox, centre.y, centre.z + (float)oz);
         if (e.spread > 0f) at += new Vector3(Rand.Range(-e.spread, e.spread), 0f, Rand.Range(-e.spread, e.spread));

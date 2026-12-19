@@ -89,7 +89,8 @@ public sealed class PlantMapLooks : IFxSource
         {
             if (!Puffing(look) || !Fitted(look)) continue;
             double shown = look.Shown(run);
-            int count = shown <= 0 ? 0 : FxRule.Count(look.puffs * (0.35 + 0.65 * shown), ticks, Rand.Value);
+            // A works' smoke and steam are signs of work: thinned at Light, none at Off (Framework 0.806.0, slice fx-s6).
+            int count = shown <= 0 ? 0 : FxRule.Count(look.puffs * (0.35 + 0.65 * shown) * BuildingFx.Share(FxRank.Work), ticks, Rand.Value);
             if (count == 0) continue;
             Vector3 at = off + Local(look.box, 0f);
             FxEmission puff = FxEmission.Of(FleckDefOf.Smoke, 0f, Size(look.box).x * (look.kind == MapLookKind.Smoke ? 2.6f : 1.9f));
@@ -99,6 +100,7 @@ public sealed class PlantMapLooks : IFxSource
             puff.spread = Size(look.box).x * 0.2f;
             puff.speed = 0.35f;
             puff.drift = true;
+            puff.rank = FxRank.Work;
             for (int i = 0; i < count; i++) fx.Make(comp.parent, puff);
         }
     }

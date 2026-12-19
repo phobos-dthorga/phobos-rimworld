@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.805.0, built 20 December 2026 for House D'thorga.
+Version 0.806.0, built 20 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -174,7 +174,7 @@ offers to restart). RimWorld saves only what you change.
 | General | How hard hydraulics run | Gentler (half), as built or harsher (twice): how fast a working machine's hydraulic oil heats, its filter fills and its hoses age. As built, steady work holds the oil about 45 °C above the air, a filter lasts about 80 hours of work and hoses about 600. Shown with Vehicle Framework or a machine building | As built |
 | General | How fast tracks wear | Gentler (half), as built or harsher (twice): how fast a tracked vehicle's track pins wear and its tracks stretch slack, other mods' tanks included. As built, on a road at its own pace, a working machine's pins are worn after about 500 hours and its new tracks want taking up after about 100; a war vehicle's last three times as long. Shown with Vehicle Framework | As built |
 | General | Oil from a burst hose | A puddle that burns as spilt chemfuel does, a puddle to clean up, or no puddle: what a burst hydraulic hose leaves by the machine while its oil runs out. Shown with Vehicle Framework or a machine building | A puddle that burns |
-| General | Fault signs on buildings | A machine building's smoke, oil smoke and drips on the map; off, none are drawn and its faults still show on its tabs. Vehicles keep their own Vehicle effects. Shown while a mod has such a building | On |
+| General | Building effects | Full, Light or Off: what buildings show on the map. Light keeps every warning (a fault's smoke, drips) and thins the smoke and steam of work to less than half; Off draws none, and faults still show on their tabs. Vehicles keep their own Vehicle effects | Full |
 | General | When a home's store is full | What happens when a recon picture, a letter or a copy to print comes to a home whose store (a server rack marked as the home's store) has no room: it waits at the radio station, the oldest files are deleted, or the new file is lost. A picture you asked for, a letter asking you to choose and a set of drawings always wait | It waits at the radio station |
 | General | Weather card | Where the small card with the days ahead stands: top right, top left beside the list of goods, the right edge, or off. Shown while a mod has a weather instrument (D'thorga Weather) | Top right |
 | General | Warn of frost (shown with the one above) | The evening before a night cold enough to cost you crops, a letter says which, about how many, and which are safe | On |
