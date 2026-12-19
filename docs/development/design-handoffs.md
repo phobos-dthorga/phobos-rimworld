@@ -1,7 +1,8 @@
 # Design handoffs: from a slice on the Designs page to a session in VS Code (19 Dec 2026)
 
-**Status (19 Dec 2026):** design only; nothing is built. Its slices are listed in `config/designs/ho.json` (`ho-s1` to `ho-s5`),
-and five cards wait for the owner (`ho-` in `config/decisions.json`). Every slice waits for a go.
+**Status (19 Dec 2026):** design only; nothing is built. Its slices are listed in `config/designs/ho.json` (`ho-s1` to `ho-s6`).
+**The owner answered all five cards the same day, each as the agent leaned** ([the cards](#the-cards)), and added the IDE add-ons to
+how a handoff reaches a session: that is the new slice `ho-s6`. Every slice still waits for a go.
 
 **The answer first.** Each slice on D'thorga Companion's Designs page gets a **Hand off** button. It gives a ready prompt the
 owner pastes into a session here, naming the slice, its records and rows, what it still waits on, the rules files to read and the
@@ -71,15 +72,15 @@ It is plain Markdown text. `--json` gives the same parts as fields, for Companio
 
 ### HO2. A handoff for a slice that is not ready
 
-A slice with a wait still open (no go, a card unanswered, a slice before it not built) is not refused outright [A]. Card
-`ho-blocked` decides between:
+A slice with a wait still open (no go, a card unanswered, a slice before it not built) is never refused outright. **The owner's
+answer to card `ho-blocked`** (19 Dec 2026, as the agent leaned) [O]:
 
-- **Warn and hand off**: the prompt opens with what is not cleared, in bold, and asks the session to stop at that point.
-- **Refuse**: no prompt until every wait is cleared.
-- **Offer a planning handoff instead**: a prompt that asks the session to plan the slice and write its cards, not build it.
+- **No go yet: a planning handoff.** The prompt asks the session to plan the slice and write its cards, never to build it. A missing
+  go means the owner has not agreed to the work.
+- **A go, with other waits open: warn and hand off.** The prompt opens with what is not cleared, in bold, and tells the session to
+  stop at that point. An open card means the work can begin up to the card.
 
-The agent leans to the third where the go is missing, and the first otherwise. A missing go means the owner has not agreed to the
-work. An open card means the work can begin up to the card.
+The button says which of the two it gives ("Hand off to plan", "Hand off") [A].
 
 ### HO3. What a slice touches
 
@@ -90,12 +91,13 @@ A new optional field on a slice and on a piece, `touches`: the folders and files
 - **A slice in another repository** names it as `built` does: `{"repository": "phobos-companion", "path": "src/lib/designs/"}`.
 - **A shared system may be named by its own record instead of a path**, as `"record: docs/development/machine-systems.md"`,
   for work that touches a model many slices share. Two slices naming the same record clash as files do.
-- Card `ho-touches` asks whether it is written by hand, worked out from git only (HO5), or both.
+- **Written by hand, checked against git** (the owner's answer to card `ho-touches`, 19 Dec 2026, as the agent leaned) [O]: a
+  session writes `touches` when it plans a slice, and HO5 reports where git shows the guess was wrong.
 
 ### HO4. Waves: what can run together
 
-`design-progress plan` (kit) reads every list, across every repository on the PC that has lists (card `ho-across-repositories`),
-and gives [A]:
+`design-progress plan` (kit) reads every list, **across every repository on the PC that has lists** (the owner's answer to card
+`ho-across-repositories`, 19 Dec 2026, as the agent leaned) [O], and gives [A]:
 
 - **Ready**: firm slices not built, with a go, every `after` built, and no open card.
 - **Waves**: the ready slices sorted so that two in one wave never clash. A slice whose `after` is in a wave goes in a later
@@ -128,22 +130,28 @@ What no list can say: whether two slices' designs agree, such as the submarine's
 next step changes [I].
 
 - **The Run together view has an "Ask a session about these" button** beside a wave and beside a clash. It is Companion's existing
-  **Ask a session** (`AskSession.svelte`), with the slices' IDs, records and rows as its text [A]. Card `ho-mesh-check` asks
-  whether it may also be answered by Companion's chosen AI where agent sessions are off, as Ask a session already is everywhere.
+  **Ask a session** (`AskSession.svelte`), with the slices' IDs, records and rows as its text [A]. **It works as Ask a session does
+  everywhere** (the owner's answer to card `ho-mesh-check`, 19 Dec 2026, as the agent leaned) [O]: a session where agent sessions
+  are on, Companion's chosen AI where they are off.
 - **The reading is kept as a screen note's answer**, with its date, as every Ask a session is now [C]. It never changes a wave or
   a mark.
 
 ### HO7. How the prompt reaches a session
 
-Card `ho-delivery` decides [A]:
+**Copy and a queue** (the owner's answer to card `ho-delivery`, 19 Dec 2026, as the agent leaned) [O], **"We could perhaps make use
+of our IDE plugins as well"** [O]:
 
-- **Copy**: the button copies the prompt, and the owner pastes it here.
-- **A handoff queue**: the button saves the handoff, and the session-start hook lists queued handoffs, as `screen-notes brief`
-  does for notes. The owner then says "take handoff ho-s1" or similar.
-- **Both**: copy, and keep it in the queue until a session marks it taken.
-
-The agent leans to **both**. Copy is what the owner asked for. The queue means a handoff given while VS Code is closed is not lost,
-and the claims board can show which handoff a session took.
+- **Copy**: the button copies the prompt, and the owner pastes it into a session.
+- **The queue**: the button also saves the handoff in Companion's own folder. The session-start hook lists queued handoffs, as
+  `screen-notes brief` does for notes, and the owner says "take handoff ho-s1" or similar. A session that takes one marks it
+  taken, so the claims board and the page can show who has it [A]. A handoff given while VS Code is closed is not lost.
+- **The IDE add-ons** (slice `ho-s6`) [A]: the kit's **D'thorga Editor Link** for VS Code (`editors/vscode`, kit 1.182.0) already
+  has a D'thorga side bar with a "Here" view, and talks with Companion through small files in Companion's folder
+  (`editors/following.json`, `open.json`; kit `docs/editors.md`) [C]. It gains a **Handoffs** view beside "Here": the queue, newest
+  first, each with **Copy**, **Open the record** at its rows, and **Mark taken**. The Visual Studio add-on (`editors/visualstudio`)
+  gets the same list where its own panel allows. **Neither starts a session or types into one by itself** (the shared rule: never
+  control the owner's mouse or keyboard); whether a button may open a terminal running a session with the prompt is for the
+  owner to say when `ho-s6` is planned [A].
 
 ### HO8. The Companion's page
 
@@ -161,11 +169,12 @@ Listed in `config/designs/ho.json` [A]:
 
 | Slice | What it builds | Waits on |
 | --- | --- | --- |
-| `ho-s1` | `design-progress handoff ID` in the kit (HO1, HO2), with tests on synthetic lists | A go; card `ho-blocked` |
-| `ho-s2` | The `touches` field (HO3) and `design-progress plan`: ready, waves, clashes (HO4) | A go; `ho-s1`; cards `ho-touches`, `ho-across-repositories` |
+| `ho-s1` | `design-progress handoff ID` in the kit (HO1, HO2), with tests on synthetic lists | A go |
+| `ho-s2` | The `touches` field (HO3) and `design-progress plan`: ready, waves, clashes (HO4) | A go; `ho-s1` |
 | `ho-s3` | The git cross-check (HO5) | A go; `ho-s2` |
-| `ho-s4` | Companion: Hand off, Run together, and Ask a session about these (HO6, HO8), and how the prompt reaches a session (HO7) | A go; `ho-s1`, `ho-s2`; cards `ho-delivery`, `ho-mesh-check` |
+| `ho-s4` | Companion: Hand off, Run together, and Ask a session about these (HO6, HO8), with Copy and the queue (HO7) | A go; `ho-s1`, `ho-s2` |
 | `ho-s5` | `touches` on the active lists: the submarine, world industry, faction attacks, low loader, machine model and Fossor | A go; `ho-s2` |
+| `ho-s6` | The queue in the IDE add-ons: a Handoffs view in D'thorga Editor Link for VS Code, and the same list in the Visual Studio add-on (HO7) | A go; `ho-s4` |
 
 ## The four questions
 
@@ -178,7 +187,7 @@ Asked of a tool for the owner rather than a game behaviour, but answered anyway 
 - **How it changes the way they work:** the owner picks work from the Designs page, not from memory, and a session starts from a
   prompt that already holds what it would otherwise look up.
 - **What else notices:** the claims board (what a handoff tells a session to claim), Ask a session (the meaning check), and the
-  session-start hook if card `ho-delivery` adds a queue.
+  session-start hook (it lists the queue), and D'thorga Editor Link in VS Code and Visual Studio (`ho-s6`).
 
 No setting: it puts nothing of the player's at risk, and the game never reads it.
 
@@ -190,11 +199,11 @@ and when a repository changes, as for `list` [A]. No figure is measured yet.
 
 ## The cards
 
-Five cards wait in `config/decisions.json` [A]:
+The owner answered all five on 19 Dec 2026, each as the agent leaned [O]; the cards are removed from `config/decisions.json`.
 
-| Card | The question | The agent's lean |
+| Card | The question | The owner's answer |
 | --- | --- | --- |
-| `ho-delivery` | How does a handoff reach a session? | Copy and a queue |
+| `ho-delivery` | How does a handoff reach a session? | Copy and a queue: "We could perhaps make use of our IDE plugins as well" (slice `ho-s6`) |
 | `ho-blocked` | What does Hand off do for a slice that is not ready? | A planning handoff when the go is missing; otherwise warn and hand off |
 | `ho-touches` | How does a slice say what it touches? | Written by hand, checked against git |
 | `ho-mesh-check` | Who answers "do these mesh"? | Ask a session as it is now: a session, or Companion's AI where sessions are off |

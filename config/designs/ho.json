@@ -44,6 +44,14 @@
       "go": "waits",
       "after": ["ho-s2"],
       "rows": ["HO3"]
+    },
+    {
+      "id": "ho-s6",
+      "name": "The handoff queue in the IDE add-ons: a Handoffs view in D'thorga Editor Link for VS Code, and the same list in Visual Studio",
+      "state": "firm",
+      "go": "waits",
+      "after": ["ho-s4"],
+      "rows": ["HO7"]
     }
   ]
 }
