@@ -969,6 +969,9 @@ a figure. The five figures are offered on the Companion's What If page (`config/
   deserters, the 350th Task Division and the Broken Empire).
 - **Distance** comes from the faction's newest saved plan, else from the home to its nearest town.
 - **A raid is never held back on its way in.**
+- **A plan never slips or stands down for means lost** (slice 4's FA29, Framework 0.802.0): the save keeps no history of a town's
+  means. When `totals` puts the save's own plans against the rule, a step back from ripe to gathering, or a ripening later than the
+  rule gives, is counted as slipped, never as off the rule.
 
 **On PG5**, from day 914 (when its record of threats begins) to day 1,234, over 13 factions and 65 raids:
 

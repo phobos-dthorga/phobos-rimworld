@@ -197,6 +197,8 @@ def build_inputs(save=None):
         f"{distances['nearest town']} (the game picks a raid's home town by its people, near or far). "
         f"{distances['none known']} hold no town on the colony's layer of the world, so make no plan, as in the game: all their raids come unplanned.",
         '**A raid is never held back on its way in here**, so a ripe plan never waits for one past its days.',
+        "**A plan never slips or stands down for means lost here** (FA29, Framework 0.802.0): the save keeps no history of a town's means, "
+        "so the replay's plans keep the time the rule gives; the save's own plans that slipped are counted apart in `totals`.",
     ]
     facts = [['Save', save or 'the newest'], ['Raids', f'{len(raids):,}, from {source}'], ['Factions', f'{len(places)}'],
              ['From', f'day {start // 60000:,}'], ['To', f'day {now // 60000:,}'], ['Plans in the save', f'{len(saved)}']]
@@ -238,8 +240,8 @@ def totals_text(own, changed, figures, check):
         lines.append(f'| {label} | {form.format(own[key])}' + (f' | {form.format(changed[key])}' if figures else '') + ' |')
     if check:
         lines += ['', f"The save's own plans against the rule at the Def's figures: {check['agree']} of {check['compared']} stages reached on the "
-                  f"day the rule gives, {check['earlier']} stood down earlier for another reason (a cause, town or target gone, or the town "
-                  "attacked)." + (' Differing: ' + '; '.join(check['off'][:5]) + '.' if check['off'] else '')]
+                  f"day the rule gives, {check['earlier']} stood down earlier for another reason (a cause, town or target gone, the town "
+                  f"attacked or too weak), {check.get('slipped', 0)} slipped as the town lost means (back to gathering, or ripe later)." + (' Differing: ' + '; '.join(check['off'][:5]) + '.' if check['off'] else '')]
     return '\n'.join(lines)
 
 

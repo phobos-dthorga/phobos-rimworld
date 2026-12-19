@@ -216,7 +216,9 @@ public static class Program
     static JsonObject Check(JsonNode inputs, PlanTimes times)
     {
         int passOffset = inputs["passOffset"]?.GetValue<int>() ?? 0;
-        int compared = 0, agree = 0, earlier = 0;
+        // A plan whose town lost means slips (Framework 0.802.0, FA29): a ripe plan goes back to gathering, a gathering one ripens later. The save
+        // keeps no history of a town's means, so a step back to Gather, or a later ripening, is counted as slipped, never as off the rule.
+        int compared = 0, agree = 0, earlier = 0, slipped = 0;
         var off = new JsonArray();
         foreach (JsonNode? saved in inputs["savedPlans"]?.AsArray() ?? new JsonArray())
         {
@@ -227,6 +229,12 @@ public static class Program
             {
                 if (!Enum.TryParse(stages[s], out PlanStage from) || !Enum.TryParse(stages[s + 1], out PlanStage to)) continue;
                 if (to == PlanStage.Struck) continue;
+                if (from == PlanStage.Ripe && to == PlanStage.Gather)
+                {
+                    compared++;
+                    slipped++;
+                    continue;
+                }
                 int pass = ticks[s] - ticks[s] % TicksPerDay + passOffset;
                 if (pass <= ticks[s]) pass += TicksPerDay;
                 int given = -1;
@@ -235,10 +243,11 @@ public static class Program
                 compared++;
                 if (given / TicksPerDay == ticks[s + 1] / TicksPerDay) agree++;
                 else if (to == PlanStage.StoodDown && (given < 0 || ticks[s + 1] < given)) earlier++;
+                else if (from == PlanStage.Gather && to == PlanStage.Ripe && given >= 0 && ticks[s + 1] > given) slipped++;
                 else off.Add($"plan {saved["id"]}: {from} to {to} on day {ticks[s + 1] / TicksPerDay}, the rule gives day {(given < 0 ? -1 : given / TicksPerDay)}");
             }
         }
-        return new JsonObject { ["compared"] = compared, ["agree"] = agree, ["earlier"] = earlier, ["off"] = off };
+        return new JsonObject { ["compared"] = compared, ["agree"] = agree, ["earlier"] = earlier, ["slipped"] = slipped, ["off"] = off };
     }
 
     static JsonObject Row(string? key, Tally[] tallies, string? name)
