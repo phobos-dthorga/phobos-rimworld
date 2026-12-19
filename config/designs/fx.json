@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "fx",
+    "title": "More effects: buildings, boats, aircraft and vehicles",
+    "records": [
+      "docs/development/more-effects.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "fx-s1",
+      "name": "Every sound that warns gets a sign you can see: the gas alarm's strobe, a tripped works' lamp, gas let out and leaks seen as they really are, cold fog, chips, stacks and shimmer",
+      "touches": [
+        "src/PhobosFramework/Effects/",
+        "src/PhobosFramework/Plants/",
+        "src/PhobosMedical/Equipment/Comps/",
+        "src/PhobosFarming/",
+        "mods/PhobosFramework/Common/Defs/Phobos/Framework/MachineEffects.xml"
+      ],
+      "state": "sketch",
+      "rows": [
+        "FX1-FX11"
+      ]
+    },
+    {
+      "id": "fx-s2",
+      "name": "Building lamps at night: obstruction lights on tall masts, silo and dry dock beacons, a lamp on a machine shed to keep charge",
+      "touches": [
+        "src/PhobosFramework/Effects/",
+        "src/PhobosRadio/Comps/",
+        "src/PhobosFramework.Vehicles/Harbour/DryDock.cs"
+      ],
+      "state": "sketch",
+      "rows": [
+        "FX12-FX15"
+      ]
+    },
+    {
+      "id": "fx-s3",
+      "name": "Boats and submarines on the water: wakes at the Kelvin angle, bow waves, churn, spray, diving, the periscope feather, surfacing, snorkel exhaust",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Service/VehicleMotionFx.cs",
+        "src/PhobosSubmarines/",
+        "record: docs/development/submarine-finding-and-depth.md"
+      ],
+      "state": "sketch",
+      "rows": [
+        "FX16-FX23"
+      ]
+    },
+    {
+      "id": "fx-s4",
+      "name": "Aircraft, round two: landing lights, a smoking engine in the air, every turbine start, wingtip vortices in damp air",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Service/VehicleMotionFx.Lights.cs",
+        "src/PhobosFramework.Vehicles/Flight/"
+      ],
+      "state": "sketch",
+      "rows": [
+        "FX24-FX27"
+      ]
+    },
+    {
+      "id": "fx-s5",
+      "name": "Vehicles, round two: hazard lamps on a breakdown, indicators, a lit cab, sparks at the mechanic's welding",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Service/VehicleMotionFx.Lights.cs",
+        "src/PhobosFramework.Vehicles/Service/"
+      ],
+      "state": "sketch",
+      "rows": [
+        "FX28-FX31"
+      ]
+    },
+    {
+      "id": "fx-s6",
+      "name": "The Building effects setting, and signs ranked first at the emitter's cap",
+      "touches": [
+        "src/PhobosFramework/Effects/PhobosFx.cs",
+        "src/PhobosFramework/FrameworkMod.cs"
+      ],
+      "state": "sketch",
+      "rows": [
+        "slice fx-s6"
+      ]
+    }
+  ]
+}

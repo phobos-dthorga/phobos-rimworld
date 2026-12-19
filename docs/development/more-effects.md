@@ -1,0 +1,143 @@
+# More effects: buildings, boats, aircraft and vehicles (20 Dec 2026)
+
+**Status (20 Dec 2026):** a design only. Six slices (`fx-s1` to `fx-s6`) in `config/designs/fx.json`, all sketches until the owner
+answers the `fx-` cards on the Decisions page. Nothing is built.
+
+**Where it came from:** the owner, 20 Dec 2026 [O]: "Can we get some more FX across our mods? For our buildings, vehicles, aircraft,
+etc.?" The last round, [vehicles' visual effects](vehicle-effects.md) (26 Nov 2026, Framework 0.321.0 and 0.326.0), gave vehicles the
+signs of their faults, what they throw up as they move, lamps, heat shimmer and flares. This record takes the same tools to what that
+round left out.
+
+**How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]**
+general knowledge, unsourced; **[code]** read in our code on 20 Dec 2026.
+
+## Read this first
+
+- **Looks only, no new art.** Every effect here is the game's own flecks, tinted, or the glows we already draw (`PhobosGlow`), as in
+  the last round [code]. Two small pictures of our own may earn their place (a wake's line and a lamp's beam, FX20 and FX27); each is
+  drawn in code, as `PhobosGlow`'s core and halo already are, or waits for a picture pick.
+- **The rule behind slice 1: a sound that tells you something gets a sign you can see** [A]. The owner is hearing impaired, which is
+  why the last round began with faults [O, 26 Nov 2026]. Today several of our buildings tell of trouble **by sound alone** [code]:
+  - the gas alarm: a tone and a message, nothing on the map (`GasAlarmService`);
+  - a chemistry works tripping into trouble: a sound only (`PlantSoundKind.Trips`);
+  - a gas holder letting its gas out: a sound only (`LetGasOut`);
+  - the ammonia converter's leak: a hiss only (`PhobosChemistry_GasLeak`).
+- **What is built already is kept as it is.** Chemistry's works already show gauges, heaps, frost, fire glow, turning fans, smoke and
+  steam on the map (`PlantMapLooks`, BS11) [code]. Machines on the shared model already show their faults' signs through the core
+  (`MachineSignals`, Framework 0.784.0): the wood chipper, the generator halls, the radioisotope generators, the dry dock, and the radio's
+  stations and computers [code]. The radio already lights a transmit lamp (`CompRadioMarks`) [code].
+- **One emitter does it all** (`MapComponent_PhobosFx`, the core): every 15 ticks, on the map being looked at, over things on screen.
+  Nothing here is saved, so every slice is safe to add and remove.
+- **Honest data, not dice** (the shared rule). Every effect follows a state the game holds: a reading's stage, the plant's moles and heat,
+  the boat's speed, the weather's wind and wetness. A lamp's flash keeps time; a flame's flicker comes from noise, never from the game's
+  random numbers.
+
+## Slice fx-s1: every sound that warns gets a sign you can see
+
+Buildings first. The wording of each sign follows what is really seen [C], with the gameplay simplification labelled.
+
+| # | Row | What is seen | Reads | Lets · Stops · Changes · Who notices |
+| --- | --- | --- | --- | --- |
+| FX1 | **The gas alarm flashes** | A red strobe on the alarm while it sounds, twice a second; white for smoke, red for carbon monoxide [A, colours]. Alarms made for deaf people flash as well as sound [C] | `CompPhobosGasAlarm`'s `sounding` | **Lets** a player see which room is bad without the message log. **Changes** nothing else. **Noticed by** the eye; nothing in the rules, by choice |
+| FX2 | **A tripped works shows an amber lamp** | A steady amber lamp on the building while a reading stays in a Trouble stage, flashing for its first ten seconds [A] | `CompPhobosPlant`'s stages, the same moment as the trip sound | **Lets** a stopped works be found across the map. **Noticed by** the eye |
+| FX3 | **Gas let out is seen as gas really is** | Most gases we hold (hydrogen, nitrogen, oxygen, carbon dioxide) cannot be seen [C]. What is seen is **the air's own water**: a gas let out colder than the air makes a white fog that falls and drifts downwind; a hotter one rises as shimmer [C]. A gas let out at the air's heat shows a short jet of shimmer only, so there is always something to see [A, a simplification] | The holder's vessel heat against the weather's, and its moles | **Lets** a player see a holder vented. **Noticed by** the eye, and by the room's air as now (our gas rules) |
+| FX4 | **A leak is seen where it hisses** | A thin jet of shimmer at the leaking device, and a wisp of white where ammonia meets damp air, more in wet weather [C: ammonia makes a visible cloud in moist air when let out cold; a warm gas leak hardly shows] | The converter's `leak` device | **Lets** a leak be found before it fouls the room. **Noticed by** the eye |
+| FX5 | **Liquid oxygen boils off as cold fog** | A low white fog that rolls off the store and drifts downwind, more as it boils faster; beside the frost it already shows [C] | `CompPhobosBoilOff`'s loss | **Lets** a player see the store losing what it holds. **Noticed by** the eye |
+| FX6 | **The hyperbaric chamber vents** | A puff of white at its valve as it seals or lets down [A] | Its start and end, beside `PhobosMedical_HyperbaricSeal` | Looks only |
+| FX7 | **The wood chipper throws chips** | Chips and sawdust from its chute at each bite, more with harder wood; a brown haze while it runs [A] | `biteSound`'s moment, and the machine's work | **Lets** the player see it is working, and its chute's side. **Noticed by** the eye |
+| FX8 | **A generator hall's stack works by load** | The vehicles' exhaust rule, read from the hall's load: nothing at idle, a haze cruising, dark puffs hard at work; a cold start's black puff [A: the vehicles' figures reused] | The hall's power drawn and its engine | **Lets** a player see how hard the power net works. **Noticed by** the eye |
+| FX9 | **Radioisotope generators shimmer** | Heat shimmer over the fins, by the heat given off: the 1,200 W generators more than the 150 W ones [C: they shed most of their heat through the fins] | Its rated heat, scaled by what decay has left | Looks only |
+| FX10 | **The automated fabrication bay sparks** | Welding sparks and a white arc flash at its working end while a bill is under way [A] | Its working state | **Lets** a player see it is working. Looks only |
+| FX11 | **The camp warms and cooks** | Shimmer over the camp heater while it burns; steam from the kitchen box while a meal cooks [A] | Their working states | Looks only |
+
+**Who outside notices, slice 1:** the eye, and nothing in the game's rules, by choice [A]. A sign never changes what happens; the
+gas, the room and the message do that already.
+
+## Slice fx-s2: building lamps and beacons at night
+
+| # | Row | What is seen | Reads | Lets · Stops · Changes · Who notices |
+| --- | --- | --- | --- | --- |
+| FX12 | **Obstruction lights on tall masts** | A red light at the top of a tall mast, steady at night and in fog; on the tallest, more than one, part way up as well [C: tall structures are lit red at night so aircraft see them; the exact rules vary by country] | The height our data gives: radio masts (3 to 10 m as built, more with a tower upgrade) and the long-range radar's 30 m mast. **Only from 30 m** [A, a threshold to revise], so most antennas show none | **Lets** a tall station stand out at night. **Noticed by** the eye. Our aircraft do not steer by it, by choice |
+| FX13 | **Silo doors give warning** | Amber beacons turning while a missile or launch silo's doors open or close [A] | The silo's door state | Looks only |
+| FX14 | **The dry dock gives warning** | Amber beacons while the dock floods or drains, as recovery beacons already flash on a winching truck [A] | The dock's water state | Looks only |
+| FX15 | **A machine that sheds load says so** | A small amber lamp on a machine switched off to keep charge (the shared rule on stored charge), beside its line in the tab [A] | `ChargeReserveRule`'s decision | **Lets** the player see what was switched off without opening each tab |
+
+The lamps are drawn each frame, as vehicles' lamps are (`IFxDrawn`), so they are not thinned at the Light setting: a lamp is a sign.
+**They draw nothing extra from the power net** [A, a simplification]: a lamp's few watts are part of what the building already draws.
+
+## Slice fx-s3: boats and submarines on the water
+
+Today no boat of ours leaves a wake [code: no wake in `VehicleMotionFx`]. This slice is the biggest look of the round, and the
+strategic submarine is open for building toward feature-complete [O, 16 Dec 2026].
+
+| # | Row | What is seen | Reads | Lets · Stops · Changes · Who notices |
+| --- | --- | --- | --- | --- |
+| FX16 | **A wake behind every boat** | Two lines of white water spreading back from the stern at the Kelvin wake's half-angle, about 19.5 degrees, whatever the speed [C: the angle of a deep-water wake does not change with speed], fading behind her, longer the faster she goes [A, the fade] | The boat's speed on water cells | **Lets** the player see where boats go and how fast. **Noticed by** watchers, if the owner chooses FX21's tie |
+| FX17 | **A bow wave** | White water at the bow, more with speed [A] | Speed | Looks only |
+| FX18 | **Churn at the stern** | Foam at the screws when she starts, stops or turns hard [A] | Change of speed and heading | Looks only |
+| FX19 | **Spray in a rough sea** | Spray over the bow, by the sea's state where our sea model gives one [A], and by the wind otherwise | The sea's look (`sea-replay`'s model), the wind | **Lets** a rough sea be seen from the boat |
+| FX20 | **A submarine dives** | Spray at her ballast vents as the air is let out, then foam closing over her deck [C: the vents' spouts are how boats dive] | The dive between rungs (SF1) | **Lets** the player see her go down. **Noticed by** the eye |
+| FX21 | **At periscope depth, a feather** | A thin white wake from each mast she has up: periscope, snorkel [C: a mast's "feather" is how a boat at periscope depth is seen] | The rung (SF2) and her speed | **Lets** the player see her masts are up. **Noticed by** watchers on the map, **if the owner chooses** (card `fx-feather-seen`): SF9 already plans for eyes to find a hull "by closeness, light and her wake", and the feather would be that wake, drawn |
+| FX22 | **A submarine surfaces** | Water streaming off her deck and casing for a few seconds [C] | The rise to 0 m | Looks only |
+| FX23 | **Her snorkel's exhaust** | A faint grey haze at the snorkel mast while her plant charges at periscope depth [C: diesel boats snorkelling make exhaust] | Charging at periscope depth (SF5) | **Noticed by** watchers with FX21's tie: snorkelling is the indiscretion |
+
+**The wake's picture** [A]: a soft line drawn in code, as `PhobosGlow`'s core is, laid along the two arms of the wake; or the game's
+own water ripple flecks in a row, if they read well enough. Tried on screen before choosing.
+
+## Slice fx-s4: aircraft, round two
+
+| # | Row | What is seen | Reads | Lets · Stops · Changes · Who notices |
+| --- | --- | --- | --- | --- |
+| FX24 | **Landing lights** | Bright white lamps ahead of an aircraft taking off or landing at night, below a height [A: 150 m], with a soft pool of light where they meet the ground [A] | The flight's height and phase | **Lets** the player see an aircraft coming in at night. **Noticed by** the eye |
+| FX25 | **A smoking engine in the air** | A trail of black smoke behind an engine that is failed or burning in flight, thicker as it burns [C] | The flight's engine state, where our flight model holds one [A: to check while building] | **Lets** a hit aircraft be seen as hit. **Noticed by** the eye |
+| FX26 | **Every turbine start lights up** | A puff of grey and a short shimmer at each start, not only the hot start the last round gave [C] | Engine start | Looks only |
+| FX27 | **Vortices in damp air** | A faint white curl from each wingtip on a humid approach, low and slow [C: the air in a wingtip's vortex cools and its water shows] | Wetness and the flight's phase | Looks only |
+
+## Slice fx-s5: vehicles, round two
+
+| # | Row | What is seen | Reads | Lets · Stops · Changes · Who notices |
+| --- | --- | --- | --- | --- |
+| FX28 | **Hazard lamps on a breakdown** | All four indicators flashing amber, about one and a half times a second [C], on a land vehicle stopped by a fault, or out of fuel or charge [A] | The vehicle's systems | **Lets** a broken-down vehicle be found at a glance. **Noticed by** the eye. They draw 2 A, as the recovery beacons do; **never shed** while it stands broken down (a safety light), and the player is warned of the battery as the shared rule says [A] |
+| FX29 | **Indicators on a turn** | The amber lamp on the side it turns to, on a turn of 45 degrees or more at a crossing [A] | Its heading | Looks only |
+| FX30 | **A lit cab** | A dim warm glow in the cab at night while someone is aboard [A] | Its crew | **Lets** a player see which parked vehicles are crewed |
+| FX31 | **Sparks at the mechanic's work** | Sparks and an arc flash while a mechanic welds a vehicle's body or frame; none for bolting on a part [A] | The repair job's work | **Lets** the player see the work is happening. Looks only |
+
+Reversing lamps stay out: nothing in Vehicle Framework ever drives a vehicle backwards [code, as in the last round].
+
+## Slice fx-s6: the setting, and the cap
+
+- **A Building effects setting** [A]: Full, Light and Off, beside Vehicle effects, in D'thorga Framework's Effects section. Full by
+  default, as the vehicles' is. Boats, submarines and aircraft stay under Vehicle effects. The owner may prefer one setting for both
+  (card `fx-setting`).
+- **Signs come first at the cap** [A]. One pass makes at most 120 flecks [code]. With buildings, boats and vehicles all on screen, the
+  cap could starve a fault's sign in favour of dust. So each emission takes a rank: **warnings** (an alarm, a trip, a leak, a fault)
+  first, then **work** (a stack, chips, shimmer), then **motion** (dust, spray, wakes). Lamps are drawn apart from the cap.
+
+## The four questions, for the whole round
+
+- **What it lets the player do**: see without sound what a building, boat or aircraft is doing and whether it is in trouble; find a
+  bad room, a stopped works, a broken-down truck, a diving boat at a glance.
+- **What it stops them doing**: nothing; looks only, and the settings switch it off.
+- **How it changes the way they play**: the colony tells its state by sight. A red flash is a room to clear, an amber lamp a works to
+  open, hazard lamps a truck to send someone to.
+- **What outside the thing notices**: the eye, by choice, in every row but one: FX21's feather, which can let watchers find a boat at
+  periscope depth if the owner chooses (card `fx-feather-seen`).
+
+## Risk
+
+**None for the looks** [A]: nothing a player owns is touched. **Low, if the feather is seen** [A]: a boat at periscope depth may be
+found sooner, which she can see coming (she chose the rung, and her window would say so). Low risk needs no setting of its own (the
+shared rule); the owner confirms the grade.
+
+## Performance
+
+The emitter runs only on the map being looked at, only over things on screen [code]. **A building is a source only while it can show
+something** [A]: the alarm while it sounds, a works while in trouble or working, so a quiet colony costs a comparison a building, as a
+machine at rest already does (U1, U2 in the machine model). The lamps are a few draw calls each a frame. **Not measured**: the newest
+recording of 20 Dec 2026 is from before this round (the machine model record, [machine-systems.md](machine-systems.md)).
+A recording with a busy harbour and works on screen is the case to take, with the owner's go.
+
+## Saves
+
+Nothing is saved; safe to add and to remove. **What a next game would need**: the emitter's arithmetic (`FxRule`), the ranks and
+the Kelvin angle are game-free; the emitter itself, the flecks and the glows are RimWorld's.
