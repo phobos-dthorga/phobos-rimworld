@@ -94,6 +94,8 @@ the refusal that carried on.
 
 **The brief-rule card is answered and done** (owner, 20 Dec 2026: "Make the short list a shared rule for every repository"): phobos-modkit 1.294.0's `rules/every-session.md` says a session that wrote or changed rows in a repository's test list ends its last reply with `test-pass brief --since REV`, from the commit its work started from; a repository with no test list skips it. This repository's pin moved to it.
 
+**The two seen-often cards are answered and done** (owner, 20 Dec 2026): the bar stays as built, "10 notes, 3 days, 2 saves or things" (`rv-seen-often-bar`), and the test list itself does not say seen often: "No, the report and Tests only" (`rv-seen-often-in-list`). Both keep what phobos-modkit 1.293.0 and D'thorga Companion 0.200.0 built, so nothing changed but the cards.
+
 **The marine radar card is answered and done** (owner, 20 Dec 2026: "Yes, land hides a boat"): a boat's marine radar now puts each boat convoy within its reach through the same high-ground test (`MapComponent_PhobosRadar.Shadowed`) that coasters and the ground mast's convoys already took, from the scanner's height to the boat's, measured through `WorldPlaces.TilesApart`; no second terrain model. A boat behind a headland or an island is gone from its scope until the boat sails round [A: each boat stands at its tile's centre, so a coast is as sharp as the world's tiles] (Signals and Society 0.525.1, Framework 0.803.1 for the fitting's description; test row 2789).
 
 ## Faults seen and not fixed [C]

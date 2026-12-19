@@ -203,53 +203,6 @@
       "why": "It gives most of the gain for the least risk: nothing a save or another modder sees changes, and two sessions stop meeting in one file",
       "from": "docs/development/mid-work-review-2026-12-20.md",
       "asked": "2026-12-20"
-    },
-    {
-      "id": "rv-seen-often-bar",
-      "question": "When should a row count as seen often?",
-      "context": "Your answer to rv-judging-pace built a seen-often step (phobos-modkit 1.293.0, Companion 0.200.0). A row is seen often when the notes that count for it reach a bar, with every part seen and nothing out of order. On your list today the default bar puts 270 rows at seen often and 624 at seen working.",
-      "options": [
-        {
-          "id": "ten-three-two",
-          "label": "10 notes, 3 days, 2 saves or things",
-          "detail": "As built: an agent default"
-        },
-        {
-          "id": "five-two-two",
-          "label": "5 notes, 2 days, 2 saves or things",
-          "detail": "Lower: more rows reach it sooner"
-        },
-        {
-          "id": "twenty-five-three",
-          "label": "20 notes, 5 days, 3 saves or things",
-          "detail": "Higher: only rows that have run for a long while"
-        }
-      ],
-      "lean": "ten-three-two",
-      "why": "The game writes a note once a session for each thing, so ten notes on three days is about ten sessions' sightings, without a fault, across more than one save or thing: steady, but within reach of play in a week",
-      "from": "docs/development/mid-work-review-2026-12-20.md",
-      "asked": "2026-12-20"
-    },
-    {
-      "id": "rv-seen-often-in-list",
-      "question": "Should the test list itself say seen often?",
-      "context": "Today seen often shows only in test-pass report and on the Companion's Tests page; the test list's row still says \"seen working by the game, awaiting the owner's word\".",
-      "options": [
-        {
-          "id": "report-only",
-          "label": "No, the report and Tests only",
-          "detail": "As built: the test list changes only for a sighting or your verdict"
-        },
-        {
-          "id": "in-the-row",
-          "label": "Yes, a sentence in the row",
-          "detail": "test-pass apply writes \"seen often by the game\" in place of seen working once a row reaches the bar, and takes it back if it falls below"
-        }
-      ],
-      "lean": "report-only",
-      "why": "The bar may still change (rv-seen-often-bar), and a figure that moves every session would rewrite hundreds of rows in the test list for no gain the Tests page does not already give",
-      "from": "docs/development/mid-work-review-2026-12-20.md",
-      "asked": "2026-12-20"
     }
   ]
 }
