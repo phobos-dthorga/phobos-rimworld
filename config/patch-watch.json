@@ -290,6 +290,34 @@
       ]
     },
     {
+      "id": "vehicleraid-pool-picks",
+      "game": "rimworld",
+      "mod": "gabrieel1482.raidvehicleframework",
+      "name": "VehicleRaid Framework",
+      "ours": "src/PhobosFramework/WorldMap/MotorPoolPicks.cs (FA38)",
+      "waitsFor": "A way for another mod to refuse a vehicle VehicleRaid would pick for a raid or a settlement: a filter or veto hook on its candidates, or a public event before a vehicle is prepared",
+      "retiresAs": "Our town's motor pool given to that hook, with no patch",
+      "checked": "2026-12-20",
+      "signs": [
+        {
+          "kind": "type",
+          "contains": "VehicleFilter"
+        },
+        {
+          "kind": "text",
+          "contains": "CanSpawnVehicle"
+        },
+        {
+          "kind": "text",
+          "contains": "AllowVehicle"
+        },
+        {
+          "kind": "field",
+          "contains": "OnBeforePrepare"
+        }
+      ]
+    },
+    {
       "id": "vehicleraid-fall-behind",
       "game": "rimworld",
       "mod": "gabrieel1482.raidvehicleframework",

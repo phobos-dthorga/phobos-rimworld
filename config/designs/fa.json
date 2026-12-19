@@ -242,6 +242,12 @@
           "name": "Step 2: by road only with a pool: a raid brings only the vehicles its town has at home",
           "rows": [
             "FA38"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.800.0"
+            }
           ]
         },
         {

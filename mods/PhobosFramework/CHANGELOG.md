@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.800.0] - 2026-12-20 - Draft
+
+Slice fa-s4.2, step 2 of slice fa-s4 (FA38 of the faction attacks record): with VehicleRaid Framework, a raid's vehicles and a town's own come
+from the motor pool Framework 0.799.0 keeps. No setting is new or has a new default: it needs Enemies plan their raids and Beaten raids weaken
+their town, both on to start.
+
+### Changed
+
+- **A raid brings only the vehicles its town has at home**: VehicleRaid Framework still decides whether a raid brings vehicles and which kinds
+  suit it, but a kind its town has none of at home is passed over for the next, and a town with none at home sends its raid on foot. A raid
+  whose town is not known (a quest's) comes as before.
+- **A town's map shows only the vehicles it has at home**, when your caravan visits or attacks it.
+
+### Save compatibility
+
+- Safe mid-game.
+
+### For modders
+
+- MotorPoolPicks: a prefix and finalizer on VehicleRaid Framework's PrepareResolvedRaid and SpawnVehiclesDeferred set the town in scope, and
+  a prefix on VRF_VehiclePreparation.Prepare skips it for a kind the town has none of at home (VehicleRaid takes the null as "could not
+  prepare"). Watched in config/patch-watch.json as vehicleraid-pool-picks, to retire when VehicleRaid offers a hook to refuse a pick.
+
 ## [0.799.0] - 2026-12-20 - Draft
 
 Slice fa-s4.1, step 1 of slice fa-s4 (FA37 of the faction attacks record): a town's motor pool is kept, with Signals and Society 0.524.0 for its card. The

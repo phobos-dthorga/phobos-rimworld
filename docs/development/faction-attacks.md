@@ -21,8 +21,8 @@ faction's last raids in Your colony's wars (FA35, FA84, FA82; the owner's two ca
 the gathering town spoiling its plan (FA29, FA36, until slice 4). **FA18's aim is built** (card `fa-plan-aim`, owner's choice, 15 Dec 2026: "Go for the
 stores, then assault"; [as built](#fa18s-aim-as-built-15-dec-2026)): D'thorga Framework 0.716.0 and Signals and Society 0.494.0. **Slice 4 is
 being built** ([its hand-off](faction-attacks-slice-4-handoff.md); [as built](#slice-4-as-built-19-dec-2026)): step 1, a town's motor pool
-kept (FA37), is built in D'thorga Framework 0.799.0 and Signals and Society 0.524.0; steps 2 to 4 (raid vehicles and air assaults from it,
-means lost slowing a plan) are not yet. **Slice 6, the tools, is built** ([as built](#slice-6-the-tools-as-built-19-dec-2026)): the plans
+kept (FA37), is built in D'thorga Framework 0.799.0 and Signals and Society 0.524.0; step 2, raid vehicles only from it (FA38), in
+Framework 0.800.0; steps 3 and 4 (air assaults from it, means lost slowing a plan) are not yet. **Slice 6, the tools, is built** ([as built](#slice-6-the-tools-as-built-19-dec-2026)): the plans
 report and the save checks' new names in phobos-modkit 1.290.0, seven save checks, the attack plan replay, and the Plans page in D'thorga
 Companion 0.199.0; two cards wait (`fa-s6-figures`, `fa-s6-replay-mark`). **Slices 4 to 6
 (the motor pool and the way in, move is the hold, the tools) have the owner's go** (card `fa-later-slices-go`,
@@ -841,6 +841,29 @@ by the session "faction attacks slice 3", on the owner's card `fa-plan-aim` [O]:
 - **Cost**: when a pool is read, a look along the pools kept; when a vehicle of another faction leaves its group, the same; once a day,
   the pools of towns gone are dropped. Nothing per tick.
 - **Test rows** 2780 and 2781.
+
+### Step 2: by road only with a pool (FA38)
+
+Built in Framework 0.800.0 (`src/PhobosFramework/WorldMap/MotorPoolPicks.cs`).
+
+- **What changes** [A]: VehicleRaid Framework still decides whether a raid brings vehicles (its own chance) and which kinds suit the raid
+  (its own lists and the raid's points). We only refuse a pick the raid's home town (`RaidHomes.For(parms)`) has none of at home, counting
+  each kind already sent in that raid, so VehicleRaid drops that pick and goes on to its next. A town with nothing at home sends its raid on
+  foot. The same holds for the vehicles VehicleRaid stands at a town whose map is made, but only for that town's own faction: quest sites and
+  caravans are VehicleRaid's as before.
+- **How** [A]: a prefix and a finalizer on `Patch_NaturalRaidVehicleInjector.PrepareResolvedRaid` and on
+  `VRF_SettlementSpawnHelper.SpawnVehiclesDeferred` set and clear the town in scope (thread-static, never saved); a prefix on
+  `VRF_VehiclePreparation.Prepare` skips it for a refused kind. **The skip's recorded reason**: a vehicle the town does not have must not be made
+  at all, and VehicleRaid's three callers each take a null as "could not prepare". Its result type is VehicleRaid's own and internal, so the
+  skipped call's result is left at its default. A debug raid (VehicleRaid's own test) is never in scope. All by name; without VehicleRaid
+  nothing is patched. Watched as `vehicleraid-pool-picks` in `config/patch-watch.json`.
+- **Not in step 2**: a vehicle sent is not marked away from home while the raid lasts; it is back as soon as the raid is over, unless it
+  was destroyed or taken (step 1 counts that). Marking vehicles away waits until it is needed (the hand-off's left-out list).
+- **Settings**: none new. It needs **Enemies plan their raids** (the way in from real means) and **Beaten raids weaken their town** (the
+  pools), both on to start.
+- **Cost**: once per raid or town map, the home is asked; once per vehicle VehicleRaid prepares, one look along that town's pool.
+- **Test rows**: 2782 (a raid brings only what is at home; seen `world.motor-pool-sent` raid, `world.motor-pool-refused`) and 2783 (a town's
+  map; `world.motor-pool-sent` town).
 
 ## Slice 6, the tools, as built (19 Dec 2026)
 
