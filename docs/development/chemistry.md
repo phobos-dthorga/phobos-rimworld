@@ -111,6 +111,7 @@ and the refusals of the list under it. The owner's answers by card the same day:
 | Which "vanilla" should the pipes copy? | **The game's power conduits** · Vanilla Expanded's pipes, copied in our code · Vanilla Expanded Framework's pipe system itself | **The game's power conduits** |
 | May pipes of different goods share a cell? | **Yes, any can cross** · One pipe a cell, as conduits | **Yes, any can cross** |
 | What happens to the pipes already laid in saves? | **Each turns into the pipe its run carried; one that carried nothing is taken up** · The old pipes keep working beside the new · Taken up and refunded | **Turn into the right pipe** |
+| Should our chemfuel pipe keep the label "chemfuel pipe", when Vanilla Chemfuel Expanded has a "chemfuel pipe" of its own? (card ch2-chemfuel-pipe-name) | **Keep "chemfuel pipe"** · Call ours "chemfuel line" · Rename only with that mod | **Keep "chemfuel pipe"**: the plain name stands, as the menus and colours tell the two apart |
 
 Built in Framework 0.805.0 and Chemistry 0.24.0 [code]. What it does:
 
