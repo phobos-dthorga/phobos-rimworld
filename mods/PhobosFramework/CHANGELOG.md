@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.804.3] - 2026-12-20 - Draft
+
+Slice fa-s6.3, which finishes slice fa-s6 (docs/development/faction-attacks.md): the attack plan replay recorded here, by the owner's answer
+to card fa-s6-replay-mark ("Under D'thorga Framework's next version"), and a ripe plan of attack waiting 40 days, by their answer to card
+fa-s6-figures ("40 days"). Slice 4's five figures stay as they are (card fa-s4-figures, "Keep them"). No setting is new or has a new default.
+
+### Added
+
+- **The attack plan replay, for trying a plan's figures on your own save** (python scripts/attack-replay.py, and the What If page in
+  D'thorga Companion): it runs the plans' daily pass over a save's past, by the same rule the game uses, against the raids that really came,
+  and says how many raids a plan would have become, how much warning a gathering gave and how often a ripe plan waited in vain. It is a tool
+  for this repository and ships in no mod.
+
+### Balance
+
+- **A ripe plan of attack waits 40 days for its raid, not 20, before it stands down.** On the owner's save the replay gives 54% of raids
+  coming from a plan you could have learned of, against 43%, and 31 plans standing down unused, against 66; it also leaves more time to find
+  and spoil a ripe plan. The figure is ripeDays in PhobosFramework_AttackPlans.
+
+### Save compatibility
+
+- Safe mid-game. A plan already ripe goes by the new figure from its next daily pass, so one ripe between 20 and 40 days waits on.
+
 ## [0.804.1] - 2026-12-20 - Draft
 
 The vehicle systems' largest file split by concern into classes of their own (the owner's answer to the mid-work review's card

@@ -81,7 +81,7 @@
         {"name": "lookDays", "label": "Days looking", "about": "How many days a faction looks at a target before it starts to gather.", "steps": [1, 2, 4, 7]},
         {"name": "gatherDays", "label": "Days gathering", "about": "How many days a faction gathers its people and means, before the distance is added.", "steps": [1, 3, 5, 10]},
         {"name": "gatherDaysPerHundredTiles", "label": "Gathering a hundred tiles off", "about": "Days more of gathering for each hundred tiles between the faction's town and the target.", "steps": [0, 1, 2, 4]},
-        {"name": "ripeDays", "label": "Days ripe", "about": "How many days a ripe plan waits for the storyteller's raid before it stands down.", "steps": [10, 20, 30, 60]},
+        {"name": "ripeDays", "label": "Days ripe", "about": "How many days a ripe plan waits for the storyteller's raid before it stands down.", "steps": [10, 20, 40, 60]},
         {"name": "worldCap", "label": "Plans in the world", "about": "The most plans of attack afoot in the world at once.", "steps": [4, 8, 12, 20]}
       ]
     }

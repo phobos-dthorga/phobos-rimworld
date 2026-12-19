@@ -25,7 +25,7 @@ kept (FA37), is built in D'thorga Framework 0.799.0 and Signals and Society 0.52
 Framework 0.800.0; step 3, air assaults only from a town's aircraft in reach (FA46), in Framework 0.801.0; step 4, means lost
 slowing or ending a plan (FA29, FA36), in Framework 0.802.0. **Slice 6, the tools, is built** ([as built](#slice-6-the-tools-as-built-19-dec-2026)): the plans
 report and the save checks' new names in phobos-modkit 1.290.0, seven save checks, the attack plan replay, and the Plans page in D'thorga
-Companion 0.199.0; two cards wait (`fa-s6-figures`, `fa-s6-replay-mark`). **Slices 4 to 6
+Companion 0.199.0; the replay is recorded as built under D'thorga Framework 0.804.3 (card `fa-s6-replay-mark`), which finishes slice 6, and a ripe plan waits 40 days, not 20, from the same version (card `fa-s6-figures`). Slice 4's five figures stay as built (card `fa-s4-figures`). No card of this record waits. **Slices 4 to 6
 (the motor pool and the way in, move is the hold, the tools) have the owner's go** (card `fa-later-slices-go`,
 19 Dec 2026: "They have my go", confirming that the overnight go of 15 Dec 2026, "Slices 2b to 6", covers them; [who chose
 what](#who-chose-what)). **The listening post at a repeater mast (RC11 of [rtg-carried.md](rtg-carried.md)) is no longer part of slice 3**
@@ -725,7 +725,7 @@ attacks overnight slices" under the owner's go for the next several slices.
   later target of another kind needs no new field (FA108). A campaign and a commander are kept empty from the start.
 - **Stages** [A]: look, gather, ripe, then struck or stood down, as an enum saved by name (`AttackPlanRule`, game-free with tests). **Not yet Defs**
   (FA106 asks for stage Defs): a stage does nothing in the world yet (FA4), so a Def would hold only a duration. The durations are one rules Def,
-  `PhobosFramework_AttackPlans`: look 2 days, gather 3 days and 2 more per hundred tiles, ripe 20 days before it stands down (FA8), at most 12 plans
+  `PhobosFramework_AttackPlans`: look 2 days, gather 3 days and 2 more per hundred tiles, ripe 20 days before it stands down (FA8; 40 from Framework 0.804.3, card `fa-s6-figures`), at most 12 plans
   afoot in the world and one per faction (FA7). All authored, for the replay.
 - **Who plans** [A]: a humanlike faction hostile to the colony that may hold a cause (goodwill, or living by raiding, as slice 2). Once a day, for
   each without a plan, its town is the raid-home pick for each home in turn (`RaidHomes.Pick`, seeded by the day), and a plan is made against the
@@ -912,12 +912,16 @@ Built in Framework 0.802.0 (`src/PhobosFramework/Operations/AttackPlans.cs`, `At
 - **Test rows**: 2786 (seen `world.attack-plan-weakened` slipped and stood down), 2787 (attacked, and `world.attack-plan-told-set-back`) and
   2788 (`world.town-losses-defender`); row 2580 now names the setting it needs off.
 
+### Slice 4's figures, kept
+
+**The owner kept slice 4's five figures** (card `fa-s4-figures`, 20 Dec 2026: "Keep them" [O], the agent's lean), until play or the replay shows one is wrong: one vehicle back every 15 days and a raider aircraft for each 400 people, at most 3 (`PhobosFramework_MotorPools`); strike reach of half a full tank's flight (`MotorPoolRule.StrikeReach`); and a plan standing down below half its gathered means (`standDownBelow`, 0.5) and set back a quarter of its gathering when the colony comes to its town (`attackSlipShare`, 0.25), in `PhobosFramework_AttackPlans`. They remain authored [A]; nothing changed.
+
 ## Slice 6, the tools, as built (19 Dec 2026)
 
 Slice fa-s6 (FA121 to FA124), on the owner's go of 19 Dec 2026 (card fa-later-slices-go, "They have my go"). The plans report and the save
 checks' new names are game-free, in phobos-modkit 1.290.0. The replay is this repository's own, as the war and sea replays are. The
 Companion page is in D'thorga Companion. **On the Designs page**, fa-s6.1 and fa-s6.2 are marked built in phobos-modkit 1.290.0 (marked when kit 1.292.0, whose changelog names
-the pieces, was pinned), and fa-s6.4 in D'thorga Companion 0.199.0. fa-s6.3, the replay, waits on card `fa-s6-replay-mark`.
+the pieces, was pinned), fa-s6.4 in D'thorga Companion 0.199.0, and fa-s6.3, the replay, in D'thorga Framework 0.804.3 (card `fa-s6-replay-mark`, the owner's "Under D'thorga Framework's next version", 20 Dec 2026), as the war replay went out under Framework 0.698.0.
 
 ### FA121: plans and knowledge, from a save
 
@@ -999,7 +1003,7 @@ a figure. The five figures are offered on the Companion's What If page (`config/
 
 `totals --set ripeDays=40` gives 54% of raids from a plan, against 43% at 20 days, with 31 plans standing down against 66. **Two plans in
 three stand down at the Def's 20 ripe days on PG5**: raids come to each faction less often than a plan lives. This is the replay's reading,
-not a change: **the figures stay as they are until the owner chooses** (card fa-s6-figures). The cap of 12 never held a plan back. Distance
+not a change: the figures stayed as they were until the owner chose. **The owner chose 40 days** (card fa-s6-figures, 20 Dec 2026: "40 days"), set in Framework 0.804.3; the replay at the new figure reads 75 plans made, 35 becoming the raid, 31 standing down, 54% of raids from a plan, 27.6 days from gathering to the raid and 18.1 ripe before it. The save's own plans, made under 20 days, keep to the rule in 17 of 22 stages; the other 5 stood down earlier than 40 days gives, as they were then due to. The cap of 12 never held a plan back. Distance
 weighs most: with no gathering days for distance, 12.4% of faction-quadrums have a planned raid; with 4 a hundred tiles, 6.0%.
 
 ### FA124: the Companion page
@@ -1208,6 +1212,16 @@ Asked by card on 15 Dec 2026, after this record was written, and **all seven are
 | 5 | **May a client's or an ally's land thin a column crossing it?** | Yes · Only where a defence treaty stands · No, warn only | Only with a treaty: it gives DP7 something to do | **Only where a defence treaty stands** [O] |
 | 6 | **Which rolls should honest data replace?** | The ones that shape a raid (vehicles, fittings, aircraft) · Those and the ones that decide whether something happens (opened mail, word of mouth, crossfire) · None yet | The shaping ones first: they come with slice 4 anyway | **The shaping rolls, and the ones that decide whether something happens** [O]: further than the agent's lean |
 | 7 | **Landings from the sea: reopen "raiders arriving by boat on your map"?** | Yes, as a way in for the storyteller's raids · Not until the working boats are further on · No | Yes: it adds no raid, and a hostile port is 147 tiles from the owner's home, so it will be rare and earned | **Yes, as a way in for the storyteller's raids** [O] |
+
+### Later cards, answered and done (20 Dec 2026)
+
+Three cards raised by the slices went to `config/decisions.json` and are answered; each is acted on and removed from it.
+
+| Card | Options offered | The agent's lean | The owner chose | Done |
+| --- | --- | --- | --- | --- |
+| `fa-s4-figures`: keep the figures slice 4 gave a town's vehicles and its plans? | Keep them · Losses bite harder · Losses bite less | Keep them | **Keep them** [O] | Answered and done: nothing changed, recorded [above](#slice-4s-figures-kept) |
+| `fa-s6-figures`: change how long a ripe plan waits, from the replay's reading? | Keep 20 days · 30 days · 40 days · 60 days | 40 days | **40 days** [O] | Answered and done: `ripeDays` 40 in Framework 0.804.3, with its Balance line; the replay's own fallback and its sweep steps (10, 20, 40, 60) follow |
+| `fa-s6-replay-mark`: where is the attack plan replay recorded as built? | Under D'thorga Framework's next version · In the record only · A product of its own for the tools | Framework | **Under D'thorga Framework's next version** [O] | Answered and done: Framework 0.804.3's changelog names slice fa-s6, and fa-s6.3 is marked built there in `config/designs/fa.json` |
 
 ## Who chose what
 

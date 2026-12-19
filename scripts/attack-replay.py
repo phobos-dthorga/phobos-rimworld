@@ -7,9 +7,9 @@ become, how much warning a gathering would have given, how often a ripe plan wai
 
     python scripts/attack-replay.py                                   the newest save, at the Def's own figures
     python scripts/attack-replay.py --set ripeDays=30                 with a figure changed (the names are PhobosAttackPlansRulesDef's fields)
-    python scripts/attack-replay.py --sweep ripeDays=10,20,30,60      one line of results a value
+    python scripts/attack-replay.py --sweep ripeDays=10,20,40,60      one line of results a value
     python scripts/attack-replay.py totals                            the whole past summed, and the save's own plans against the rule
-    python scripts/attack-replay.py totals --set ripeDays=40          the same, the Def's figures beside the changed ones
+    python scripts/attack-replay.py totals --set ripeDays=20          the same, the Def's figures beside the changed ones
     python scripts/attack-replay.py inputs --save PG5                 only print the history, as JSON
 
 A thin caller for phobos-modkit's `replay` command (the pinned submodule; its guide is docs/replay.md there), which joins this script's `inputs`

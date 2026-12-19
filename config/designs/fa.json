@@ -348,6 +348,12 @@
           "name": "The attack plan replay",
           "rows": [
             "FA123"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.804.3"
+            }
           ]
         },
         {

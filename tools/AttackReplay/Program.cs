@@ -29,7 +29,7 @@ public static class Program
         ["lookDays"] = 2,
         ["gatherDays"] = 3,
         ["gatherDaysPerHundredTiles"] = 2,
-        ["ripeDays"] = 20,
+        ["ripeDays"] = 40,
         ["worldCap"] = 12,
     };
 

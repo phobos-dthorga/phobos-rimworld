@@ -10,7 +10,9 @@
     <lookDays>2</lookDays>
     <gatherDays>3</gatherDays>
     <gatherDaysPerHundredTiles>2</gatherDaysPerHundredTiles>
-    <ripeDays>20</ripeDays>
+    <!-- Framework 0.804.3 (card fa-s6-figures, the owner's "40 days", 20 Dec 2026): 40 days ripe, from 20, on the attack plan replay's
+         reading of PG5 (54% of raids from a plan, 31 plans standing down, against 43% and 66 at 20). -->
+    <ripeDays>40</ripeDays>
     <worldCap>12</worldCap>
     <endedPerFaction>5</endedPerFaction>
     <!-- Framework 0.802.0 (FA29, FA36; slice fa-s4 step 4) [A]: a plan stands down below half the fighters and vehicles its town gathered, and the

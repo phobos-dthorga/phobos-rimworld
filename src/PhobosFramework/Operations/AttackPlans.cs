@@ -24,7 +24,7 @@ public class PhobosAttackPlansRulesDef : PhobosRulesDef
     public float gatherDays = 3f;
     public float gatherDaysPerHundredTiles = 2f;
     /// <summary>Days a ripe plan waits for the storyteller before it stands down (FA8); less than 0: for ever.</summary>
-    public float ripeDays = 20f;
+    public float ripeDays = 40f;
     /// <summary>The most plans afoot in the whole world at once (FA7); none or less: no cap.</summary>
     public int worldCap = 12;
     /// <summary>Plans that ended kept for each faction, for their telling (FA82, FA84); the oldest beyond this is dropped.</summary>
