@@ -118,9 +118,10 @@
       "name": "chemistry-facts",
       "layout": "facts",
       "headline": "The works at a glance",
+      "line": "Rimefeller adds 1 machine, 2 upgrades, 1 pipe",
       "facts": [
         {
-          "figure": "5",
+          "figure": "7",
           "label": "working machines"
         },
         {
@@ -128,11 +129,17 @@
           "label": "field products"
         },
         {
-          "figure": "6",
+          "count": {
+            "files": "mods/PhobosChemistry/Common/Defs/**/*.xml",
+            "pattern": "<Phobos\\.Framework\\.Upgrades\\.PhobosBuildingUpgradeDef>"
+          },
           "label": "machine upgrades"
         },
         {
-          "figure": "9",
+          "count": {
+            "files": "mods/PhobosChemistry/Common/Defs/**/*.xml",
+            "pattern": "<defName>PhobosChemistry_Pipes\\w+</defName>"
+          },
           "label": "gas and liquid pipes"
         }
       ]
