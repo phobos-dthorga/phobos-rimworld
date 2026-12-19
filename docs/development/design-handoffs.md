@@ -1,13 +1,16 @@
 # Design handoffs: from a slice on the Designs page to a session in VS Code (19 Dec 2026)
 
-**Status (19 Dec 2026):** slice `ho-s1` is **built** (phobos-modkit 1.288.0, the owner's go the same day: "Go ahead with ho-s1
+**Status (20 Dec 2026):** slice `ho-s1` is **built** (phobos-modkit 1.288.0, the owner's go the same day: "Go ahead with ho-s1
 as a new session"): `design-progress handoff ID` gives HO1's prompt and HO2's planning and warning handoffs (the kit's
 `docs/design-progress.md`, "The handoff"). Slice `ho-s2` is **built** (phobos-modkit 1.289.0, the owner's go the same day: "Go
 ahead with ho-s2 as a new session"): a slice's `touches` (HO3) and `design-progress plan`, its ready slices, waves and four clashes
 (HO4), with the handoff's parts 4 and 5 reading from `touches` (the kit's `docs/design-progress.md`, "What a slice touches" and "The
-plan"). Its slices are listed in `config/designs/ho.json` (`ho-s1` to `ho-s6`).
+plan"). Slice `ho-s3` is **built** (phobos-modkit 1.291.0, the owner's go of 19 Dec 2026: "Can ho-s3 be run in unison with ho-s5?
+Propose it as a new session if it can then, please"): the git cross-check (HO5), in `plan` and the handoff (the kit's
+`docs/design-progress.md`, "The git cross-check"). Its slices are listed in `config/designs/ho.json` (`ho-s1` to `ho-s6`).
 **The owner answered all five cards the same day, each as the agent leaned** ([the cards](#the-cards)), and added the IDE add-ons to
-how a handoff reaches a session: that is the new slice `ho-s6`. Every other slice still waits for a go.
+how a handoff reaches a session: that is the new slice `ho-s6`. `ho-s5` has its go (19 Dec 2026); `ho-s4` and `ho-s6` still wait
+for one.
 
 **The answer first.** Each slice on D'thorga Companion's Designs page gets a **Hand off** button. It gives a ready prompt the
 owner pastes into a session here, naming the slice, its records and rows, what it still waits on, the rules files to read and the
@@ -126,6 +129,12 @@ for a handful of slices.
 
 ### HO5. The git cross-check
 
+**Built as designed** (phobos-modkit 1.291.0), with four agent choices for the owner to revise [A]: every changelog line naming the
+slice counts, `toward slice ID` too, not only the built version's; what any build changes is left out (the changelog, the slice's
+own list, a submodule's pin, and the version files `config/maintained-constants.json` lists, though the kit itself has no such
+list, so its version files show); "a built neighbour" is every built slice in the repositories read, not only the project's; and
+the answers are kept in the kit's cache (12.7 s cold on this repository, 0.3 s after).
+
 For each slice already built, the kit reads which files its commits changed (through `changes`, which finds the commit by the
 changelog entry naming `slice ID`) [A].
 
@@ -180,7 +189,7 @@ Listed in `config/designs/ho.json` [A]:
 | --- | --- | --- |
 | `ho-s1` | `design-progress handoff ID` in the kit (HO1, HO2), with tests on synthetic lists | Built: phobos-modkit 1.288.0 |
 | `ho-s2` | The `touches` field (HO3) and `design-progress plan`: ready, waves, clashes (HO4) | Built: phobos-modkit 1.289.0 |
-| `ho-s3` | The git cross-check (HO5) | A go; `ho-s2` |
+| `ho-s3` | The git cross-check (HO5) | Built: phobos-modkit 1.291.0 |
 | `ho-s4` | Companion: Hand off, Run together, and Ask a session about these (HO6, HO8), with Copy and the queue (HO7) | A go; `ho-s1`, `ho-s2` |
 | `ho-s5` | `touches` on the active lists: the submarine, world industry, faction attacks, low loader, machine model and Fossor | A go; `ho-s2` |
 | `ho-s6` | The queue in the IDE add-ons: a Handoffs view in D'thorga Editor Link for VS Code, and the same list in the Visual Studio add-on (HO7) | A go; `ho-s4` |

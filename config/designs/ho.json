@@ -29,7 +29,8 @@
       "state": "firm",
       "go": {"date": "2026-12-19", "words": "Can ho-s3 be run in unison with ho-s5? Propose it as a new session if it can then, please"},
       "after": ["ho-s2"],
-      "rows": ["HO5"]
+      "rows": ["HO5"],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.291.0"}]
     },
     {
       "id": "ho-s4",
