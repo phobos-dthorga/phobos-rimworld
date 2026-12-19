@@ -2,37 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "fa-later-slices-go",
-      "question": "Have faction attacks' slices 4 to 6 (motor pool, move is the hold, the tools) had your go?",
-      "context": "The record's \"Who chose what\" table says you allowed \"Slices 2b to 6 built overnight\" (15 Dec 2026), but its status line and the slice 2 hand-off say slices 3 to 6 wait for your word. Slice 3 has been built since; the list now shows 4 to 6 waiting for a go.",
-      "options": [
-        {
-          "id": "waits",
-          "label": "They wait for my go",
-          "detail": "As the list shows now; the table's line is corrected"
-        },
-        {
-          "id": "go",
-          "label": "They have my go",
-          "detail": "The overnight go of 15 Dec 2026 is recorded on each, and a session may build them"
-        },
-        {
-          "id": "go-s4",
-          "label": "Slice 4 only",
-          "detail": "The motor pool and the way in may start; 5 and 6 wait"
-        }
-      ],
-      "lean": "waits",
-      "why": "The status line is the record's latest word, and the overnight go reads as covering that one night's run",
-      "from": "docs/development/faction-attacks.md",
-      "asked": "2026-12-19",
-      "slices": [
-        "fa-s4",
-        "fa-s5",
-        "fa-s6"
-      ]
-    },
-    {
       "id": "wi-s2-go-words",
       "question": "World industry slice 2: what was your go, and does it cover the rest of the slice?",
       "context": "Pieces 1 (prices, shown only) and 6 (deals felt in towns' fortunes) were built on 18 Dec 2026 on your go, but no record or commit quotes your words, so the list shows slice 2 waiting on a go. Its status line says the rest waits for theirs.",

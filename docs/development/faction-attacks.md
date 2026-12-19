@@ -1,6 +1,6 @@
 # Factions that plan their attacks: a research record (15 Dec 2026)
 
-**Status (15 Dec 2026):** rows FA1 to FA124 designed. The owner's three card answers of 15 Dec 2026 are recorded
+**Status (19 Dec 2026):** rows FA1 to FA124 designed. The owner's three card answers of 15 Dec 2026 are recorded
 [below](#the-owners-choices-15-dec-2026), and so are the seven answers to the cards this record raised ([the cards](#the-cards)); no card
 waits. **Slice 1, the knowledge kit, is built** (the owner's go of 15 Dec 2026: "Create a handoff for another session to start slice 1";
 [the hand-off](faction-attacks-handoff.md); [as built](#slice-1-as-built-15-dec-2026)): D'thorga Framework 0.700.0 and Signals and Society
@@ -19,8 +19,10 @@ built** (the owner's go of 15 Dec 2026: "Get another session going with Slice #3
 D'thorga Framework 0.714.0 and Signals and Society 0.492.0, the colony learning of a plan (FA32, FA33), the threats it knows of and each
 faction's last raids in Your colony's wars (FA35, FA84, FA82; the owner's two cards), one aiming step (FA119's first half) and an attack on
 the gathering town spoiling its plan (FA29, FA36, until slice 4). **FA18's aim is built** (card `fa-plan-aim`, owner's choice, 15 Dec 2026: "Go for the
-stores, then assault"; [as built](#fa18s-aim-as-built-15-dec-2026)): D'thorga Framework 0.716.0 and Signals and Society 0.494.0. Everything
-else waits for the owner's go. **Since 19 Dec 2026 the slices and how far each has come are kept in `config/designs/fa.json`** (slice dp-s5), which `design-progress list` reads; this line stays for a person.
+stores, then assault"; [as built](#fa18s-aim-as-built-15-dec-2026)): D'thorga Framework 0.716.0 and Signals and Society 0.494.0. **Slices 4 to 6
+(the motor pool and the way in, move is the hold, the tools) have the owner's go and are not built yet** (card `fa-later-slices-go`,
+19 Dec 2026: "They have my go", confirming that the overnight go of 15 Dec 2026, "Slices 2b to 6", covers them; [who chose
+what](#who-chose-what)). What comes after them (the four Ex rows and commanders) waits for the owner's go. **Since 19 Dec 2026 the slices and how far each has come are kept in `config/designs/fa.json`** (slice dp-s5), which `design-progress list` reads; this line stays for a person.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (ours, or
 the game's 1.7 build with `scripts/query-code.py`), **[M]** measured in the owner's save, **[S]** a source says so ([sources](#sources)),
@@ -848,6 +850,9 @@ the first is built to be added to and never reworked. **All five are the agent's
 | **6. The tools** | FA121 to FA124 | The replay that sets the figures | Slice 3 |
 | **Then** | The four Ex rows the owner chose (FA40, FA41, FA49, FA52), each behind its own setting, off; commanders (generation 2) | — | Slices 3 to 5 |
 
+**Slices 4 to 6 have the owner's go** (card `fa-later-slices-go`, 19 Dec 2026: "They have my go"): the overnight go of 15 Dec 2026 covers
+them, so a session may build them, each after slice 3, which is built. What comes after them waits for the owner's go.
+
 ### Slice 2 in two halves: the owner's cards (15 Dec 2026)
 
 The owner asked "Can slice 2 be worked on in unison?" with slice 1. **Mostly** [C]: nine of its eleven reason rows read stores slice 1
@@ -1005,7 +1010,7 @@ Asked by card on 15 Dec 2026, after this record was written, and **all seven are
 | Row numbers, the order of slices, the risk grades | The agent |
 | Fire between boats left open | The owner (SB61), unchanged |
 | Never adding raids in a war on the colony | The owner (13 Dec 2026), unchanged |
-| Slices 2b to 6 built overnight, one at a time, without the owner's input ("as far as you can go, without my input until I wakeup next") | The owner (15 Dec 2026) |
+| Slices 2b to 6 built overnight, one at a time, without the owner's input ("as far as you can go, without my input until I wakeup next") | The owner (15 Dec 2026); confirmed for slices 4 to 6, not yet built, by card `fa-later-slices-go` (19 Dec 2026: "They have my go") |
 | The prize's figures, the sixty days, which ways the colony is told of, FA18's aim moved to slice 3 | The agent, building slice 2's second half |
 
 ## Limits and unknowns

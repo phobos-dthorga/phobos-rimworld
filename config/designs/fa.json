@@ -186,7 +186,10 @@
       "id": "fa-s4",
       "name": "A town's real motor pool, and the way in; means lost at the sending town shrink or slow a plan",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-19",
+        "words": "They have my go"
+      },
       "after": [
         "fa-s3"
       ],
@@ -202,7 +205,10 @@
       "id": "fa-s5",
       "name": "Move is the hold: a warned raid is a column on the world map that can be met",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-19",
+        "words": "They have my go"
+      },
       "after": [
         "fa-s3"
       ],
@@ -216,7 +222,10 @@
       "id": "fa-s6",
       "name": "The tools: plans and knowledge from a save, checks, a replay, a Companion page",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-19",
+        "words": "They have my go"
+      },
       "after": [
         "fa-s3"
       ],
