@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "fa",
+    "title": "Factions that plan their attacks",
+    "records": [
+      "docs/development/faction-attacks.md",
+      "docs/development/faction-attacks-handoff.md",
+      "docs/development/faction-attacks-slice-2-handoff.md",
+      "docs/development/faction-attacks-slice-3-handoff.md"
+    ],
+    "since": {
+      "D'thorga Framework": "0.795.0",
+      "D'thorga Signals and Society": "0.523.0"
+    }
+  },
+  "slices": [
+    {
+      "id": "fa-s1",
+      "name": "The knowledge kit, by moving three stores onto it (radars heard, satellite pictures, found emitters' fixes)",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-15",
+        "words": "Create a handoff for another session to start slice 1"
+      },
+      "rows": [
+        "FA96-FA104",
+        "FA113-FA117"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.700.0"
+        },
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.485.0"
+        }
+      ]
+    },
+    {
+      "id": "fa-s2",
+      "name": "Reasons and the account: a raid's letter says why it came, and an account is kept",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-15",
+        "words": "The independent part now"
+      },
+      "rows": [
+        "FA10-FA20",
+        "FA82-FA84"
+      ],
+      "pieces": [
+        {
+          "id": "fa-s2.1",
+          "name": "The first half: the reason rule, the colony's own wrongs, the letter's line and the raids' accounts",
+          "rows": [
+            "FA10-FA15",
+            "FA17",
+            "FA19",
+            "FA20",
+            "FA82",
+            "FA83"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.701.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.486.0"
+            }
+          ]
+        },
+        {
+          "id": "fa-s2.2",
+          "name": "The second half: carried home by a raid's survivors, the prize, and what they knew",
+          "rows": [
+            "FA16",
+            "FA22",
+            "FA26",
+            "FA82"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.709.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.489.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fa-s3",
+      "name": "The plan and its stages: look, gather, ripe, and the plan becoming the storyteller's raid",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-15",
+        "words": "I want you to create a new session where you work on the next several slices, as far as you can go, without my input until I wakeup next"
+      },
+      "after": [
+        "fa-s1",
+        "fa-s2"
+      ],
+      "rows": [
+        "FA1-FA9",
+        "FA29-FA36",
+        "FA119"
+      ],
+      "pieces": [
+        {
+          "id": "fa-s3.1",
+          "name": "Step 1: the plan and its ledger, and a ripe plan becoming the raid's home",
+          "rows": [
+            "FA1",
+            "FA2",
+            "FA3",
+            "FA5",
+            "FA7",
+            "FA8"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.710.0"
+            }
+          ]
+        },
+        {
+          "id": "fa-s3.2",
+          "name": "Steps 2 to 5: the colony learns of a plan, threats we know of, one aiming step, an attack on the town spoiling its plan",
+          "rows": [
+            "FA26",
+            "FA29",
+            "FA32",
+            "FA33",
+            "FA35",
+            "FA36",
+            "FA84",
+            "FA119"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.714.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.492.0"
+            }
+          ]
+        },
+        {
+          "id": "fa-s3.3",
+          "name": "FA18's aim: survivors remember where the stores are, and a planned raid makes for them first",
+          "rows": [
+            "FA18",
+            "FA119"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.716.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.494.0"
+            }
+          ]
+        },
+        {
+          "id": "fa-s3.4",
+          "name": "The listening post at a repeater mast (RC11 of rtg-carried.md), hearing a plan's stages",
+          "rows": [
+            "RC11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fa-s4",
+      "name": "A town's real motor pool, and the way in; means lost at the sending town shrink or slow a plan",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "fa-s3"
+      ],
+      "rows": [
+        "FA37",
+        "FA38",
+        "FA46",
+        "FA29",
+        "FA36"
+      ]
+    },
+    {
+      "id": "fa-s5",
+      "name": "Move is the hold: a warned raid is a column on the world map that can be met",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "fa-s3"
+      ],
+      "rows": [
+        "FA30",
+        "FA31",
+        "FA39"
+      ]
+    },
+    {
+      "id": "fa-s6",
+      "name": "The tools: plans and knowledge from a save, checks, a replay, a Companion page",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "fa-s3"
+      ],
+      "rows": [
+        "FA121-FA124"
+      ]
+    },
+    {
+      "id": "fa-s7",
+      "name": "Attacks of their own choosing, each behind its own setting, off: far sites, convoys, aircraft on the ground, air strikes",
+      "state": "sketch",
+      "rows": [
+        "FA40",
+        "FA41",
+        "FA42",
+        "FA49",
+        "FA52"
+      ]
+    },
+    {
+      "id": "fa-s8",
+      "name": "Commanders (generation 2)",
+      "state": "sketch"
+    }
+  ]
+}

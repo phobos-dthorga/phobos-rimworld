@@ -1,0 +1,1244 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "sub",
+    "title": "The strategic submarine",
+    "records": [
+      "docs/development/strategic-submarine.md",
+      "docs/development/strategic-submarine-handoff.md",
+      "docs/development/rooms-that-close.md",
+      "docs/development/walk-in-machines.md",
+      "docs/development/strategic-submarine-hull.md",
+      "docs/development/strategic-submarine-plant.md",
+      "docs/development/strategic-submarine-people.md",
+      "docs/development/submarine-finding-and-depth.md",
+      "docs/development/submarine-signals.md",
+      "docs/development/strategic-submarine-tubes.md",
+      "docs/development/strategic-submarine-world.md",
+      "docs/development/strategic-submarine-loss.md",
+      "docs/development/strategic-submarine-yard.md"
+    ],
+    "since": {
+      "D'thorga Framework": "0.795.0",
+      "D'thorga Submarines": "0.8.0",
+      "D'thorga Vehicles": "0.169.0",
+      "D'thorga Signals and Society": "0.523.0",
+      "D'thorga Patches": "0.66.0",
+      "Phobos ModKit": "1.288.0"
+    }
+  },
+  "slices": [
+    {
+      "id": "sub-s1",
+      "name": "Rooms that close: the ledger, census and round trip, first on the Osprey's cabin",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-15",
+        "words": "continue with the start of the implementation"
+      },
+      "waits": [
+        "the round trip run on a copy of the owner's save, on the owner's yes (step 5)",
+        "the Osprey cabin's closed-cabin recording, row CB0 (card cb0-next, answered \"Both\")"
+      ],
+      "rows": [
+        "SB1-SB8",
+        "SB74",
+        "RL1-RL11"
+      ],
+      "pieces": [
+        {
+          "id": "sub-s1.1",
+          "name": "The game-free rules, with tests (step 1)",
+          "rows": [
+            "RL1-RL11"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.706.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s1.2",
+          "name": "The ledger service in the core (step 2)",
+          "rows": [
+            "RL1-RL11"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.706.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s1.3",
+          "name": "The first host: the Osprey's cabin closes and opens (step 3)",
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.713.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s1.4",
+          "name": "Settling up: the census by effect, the hourly sums, spoilage and the waiting list (step 4)",
+          "rows": [
+            "SB2-SB4",
+            "RL4"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.711.0"
+            },
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.728.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s1.5",
+          "name": "The round trip, a full room closed and opened a hundred times and compared (step 5)",
+          "rows": [
+            "SB6",
+            "RL8"
+          ]
+        },
+        {
+          "id": "sub-s1.6",
+          "name": "The ledger read by query-save.py, with its checks (step 6)",
+          "built": [
+            {
+              "repository": "phobos-modkit",
+              "mod": "Phobos ModKit",
+              "version": "1.264.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sub-s2",
+      "name": "Walk-in machines, and a generator hall of ours",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-15",
+        "words": "the owner's go of 15 Dec 2026, as walk-in-machines.md records it (no words quoted)"
+      },
+      "after": [
+        "sub-s1"
+      ],
+      "waits": [
+        "a recording of what an open inside costs"
+      ],
+      "rows": [
+        "SB18",
+        "WR1-WR19"
+      ],
+      "pieces": [
+        {
+          "id": "sub-s2.1",
+          "name": "The layout rule and the inside's Defs moved into the core (step 1)",
+          "rows": [
+            "WR2"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.721.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s2.2",
+          "name": "The fuel model's shared part, and the generator hall in two sizes (step 2)",
+          "rows": [
+            "WR15",
+            "WR17-WR19"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.722.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s2.3",
+          "name": "The walk-in machine comp, proved on the hall, with work at the hatch and many hands (step 3)",
+          "rows": [
+            "WR1",
+            "WR9",
+            "WR10",
+            "WR16"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.723.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sub-s3",
+      "name": "The bridges between rooms: trunk and hatch, watch bill, bus",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-s1"
+      ],
+      "rows": [
+        "SB20",
+        "RL12-RL15"
+      ],
+      "pieces": [
+        {
+          "id": "sub-s3.1",
+          "name": "The trunk and hatch: a hatch to load, a stores trunk, a fuel feeder and a stores rack, first on the generator hall",
+          "rows": [
+            "RL12",
+            "RL13",
+            "RL15"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.733.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s3.2",
+          "name": "The watch bill, with her posts (the owner's answer to br-watch-bill)",
+          "state": "merged",
+          "into": "sub-pe-s2"
+        },
+        {
+          "id": "sub-s3.3",
+          "name": "The bus, as her plant's sums (the owner's answer to br-bus)",
+          "state": "merged",
+          "into": "sub-s12.1"
+        }
+      ]
+    },
+    {
+      "id": "sub-s4",
+      "name": "The VLF band and shore stations (Part G)",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "rows": [
+        "SB43-SB46",
+        "VL1-VL13"
+      ],
+      "pieces": [
+        {
+          "id": "sub-s4.1",
+          "name": "The band, its sums, the depth rule, the receivers, the first station, the broadcast and one-way letters (slices 1 and 2)",
+          "rows": [
+            "VL1-VL7",
+            "VL9",
+            "VL10"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.496.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s4.2",
+          "name": "The great station, its ice and filler, and VLF through a solar flare (slice 3)",
+          "rows": [
+            "VL8",
+            "VL11",
+            "VL12"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.497.0"
+            },
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.730.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s4.3",
+          "name": "A colonist at the first station's Morse key, and whistlers (the vl- cards)",
+          "built": [
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.498.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sub-s5",
+      "name": "The ELF line, with the boat's first receiver",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-s4"
+      ],
+      "rows": [
+        "SB73",
+        "VL6",
+        "VL14-VL17"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.508.0"
+        },
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.754.0"
+        }
+      ]
+    },
+    {
+      "id": "sub-s6",
+      "name": "Her tubes: our missile in a land silo, a missile defence of ours, then her tubes and their loads (Part H)",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "rows": [
+        "SB47-SB51",
+        "SB62",
+        "TB1-TB27"
+      ],
+      "pieces": [
+        {
+          "id": "sub-s6.1",
+          "name": "The land half: our missile in a strike silo, an interceptor silo, the flight on the world map",
+          "rows": [
+            "TB1-TB27"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.747.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.505.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s6.2",
+          "name": "Her tubes on the measuring hull",
+          "rows": [
+            "TB13",
+            "TB14"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Submarines",
+              "version": "0.4.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s6.3",
+          "name": "The seven tb- cards acted on: a strike at anyone as an act of war, a real missile of the player's choice, three warheads",
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.751.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.506.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s6.4",
+          "name": "Two keys to launch, behind a setting",
+          "rows": [
+            "TB16"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.753.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s6.5",
+          "name": "The standing order",
+          "rows": [
+            "TB17"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.755.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.509.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s6.6",
+          "name": "Our own nuclear warhead, with its cards acted on",
+          "rows": [
+            "TB9d"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.757.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.513.0"
+            },
+            {
+              "mod": "D'thorga Patches",
+              "version": "0.64.0"
+            },
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.765.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s6.7",
+          "name": "Interceptors against InterRim Ballistic Missile's warheads",
+          "rows": [
+            "TB25"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.759.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.515.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s6.8",
+          "name": "Other loads: a cruise missile, a decoy, a tube-launched satellite, a lockout chamber, with their cards acted on",
+          "rows": [
+            "TB19"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.766.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.516.0"
+            },
+            {
+              "mod": "D'thorga Submarines",
+              "version": "0.5.0"
+            },
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.767.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.517.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sub-s7",
+      "name": "Finding a vessel by sums; one picture of contacts (Part F)",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "waits": [
+        "the recording SF23 (card sf-measure), asked of the owner on 16 Dec 2026"
+      ],
+      "rows": [
+        "SB39-SB41",
+        "SF4",
+        "SF8-SF17",
+        "SF22",
+        "SF23"
+      ],
+      "pieces": [
+        {
+          "id": "sub-s7.1",
+          "name": "Finding any vessel by sums as a world service, the layer, the crew's own-noise estimate, no dice in spotting",
+          "rows": [
+            "SF4",
+            "SF8-SF12",
+            "SF14",
+            "SF17"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.729.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s7.2",
+          "name": "What a crew is told on a map, speed by a slider, under the ice and loud moments, the coasters as vessels and one picture of contacts",
+          "rows": [
+            "SF5",
+            "SF11",
+            "SF13-SF17",
+            "SF21"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.731.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.499.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sub-s8",
+      "name": "Her hull: the large hull measured plain, then her plan and her rooms (Part B)",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "rows": [
+        "SB9-SB20",
+        "SH1-SH29"
+      ],
+      "pieces": [
+        {
+          "id": "sub-s8.1",
+          "name": "D'thorga Submarines' frame, with a plain 9 by 45 measuring hull on no build menu",
+          "built": [
+            {
+              "mod": "D'thorga Submarines",
+              "version": "0.1.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s8.2",
+          "name": "Her plan as data: her plan, her plant room's plan, her fixed pieces and her three floors",
+          "rows": [
+            "SB13",
+            "SB72"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.782.0"
+            },
+            {
+              "mod": "D'thorga Submarines",
+              "version": "0.7.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s8.3",
+          "name": "Her rooms and five budgets on the measuring hull",
+          "rows": [
+            "SB15",
+            "SB17"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.782.0"
+            },
+            {
+              "mod": "D'thorga Submarines",
+              "version": "0.7.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s8.4",
+          "name": "Her berth and anchoring",
+          "rows": [
+            "SB10",
+            "SB11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sub-s9",
+      "name": "Depth as a ladder; the reserve from real batteries (Part F)",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "rows": [
+        "SB38",
+        "SF1-SF3",
+        "SF5-SF7",
+        "SF24"
+      ],
+      "pieces": [
+        {
+          "id": "sub-s9.1",
+          "name": "The depth ladder in data",
+          "rows": [
+            "SF1-SF3"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.729.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s9.2",
+          "name": "The reserve from real batteries as a hook, shedding, rising to charge, rig for quiet, and the vehicle standard's line",
+          "rows": [
+            "SF5-SF7",
+            "SF24",
+            "SP13-SP18"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.734.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sub-s10",
+      "name": "The boat: her own vehicle, her things and her window",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-s1",
+        "sub-s2",
+        "sub-s3",
+        "sub-s5",
+        "sub-s6",
+        "sub-s8",
+        "sub-s9"
+      ],
+      "waits": [
+        "her outside picture, pick hull-outside (the paid request assets/phobos-submarines/requests/hull-paid.json)",
+        "her structure's pictures, pick hull-structure"
+      ],
+      "rows": [
+        "SB8",
+        "SB9"
+      ]
+    },
+    {
+      "id": "sub-s11",
+      "name": "Other factions' boats that think (Part J)",
+      "state": "sketch",
+      "rows": [
+        "SB58-SB61"
+      ]
+    },
+    {
+      "id": "sub-s12",
+      "name": "Her plant, air, water and food (Parts C and D)",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "rows": [
+        "SB21-SB31",
+        "SP1-SP21"
+      ],
+      "pieces": [
+        {
+          "id": "sub-s12.1",
+          "name": "A net's sums over hours, her air plant, water, and days left by whatever runs out first",
+          "rows": [
+            "SP1-SP12",
+            "SP19",
+            "SP20"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.734.0"
+            },
+            {
+              "mod": "D'thorga Submarines",
+              "version": "0.2.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s12.2",
+          "name": "Candles and canisters from traders (the traders half of card sp-candle-source)",
+          "rows": [
+            "SP21"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Submarines",
+              "version": "0.3.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-s12.3",
+          "name": "What a plant can do to her: hydrogen, chlorine, a fire in a sealed hull",
+          "rows": [
+            "SB27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sub-s13",
+      "name": "Being hit, and its settings (Part F)",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-s8"
+      ],
+      "rows": [
+        "SB42",
+        "SF18-SF21"
+      ]
+    },
+    {
+      "id": "sub-pe-s1",
+      "name": "Her people: the game-free rules, with tests (posts by rung, the watch bill's sums, the short watch, exposure, the settling lines)",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "rows": [
+        "PE1-PE12",
+        "PE17-PE24"
+      ]
+    },
+    {
+      "id": "sub-pe-s2",
+      "name": "The Watch hour and posts, first on her measuring hull's helm",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-pe-s1"
+      ],
+      "rows": [
+        "SB32",
+        "SB20",
+        "PE1-PE12"
+      ]
+    },
+    {
+      "id": "sub-pe-s3",
+      "name": "The settling lines, for her rooms and for places that sleep",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-pe-s1"
+      ],
+      "rows": [
+        "PE21-PE24"
+      ]
+    },
+    {
+      "id": "sub-pe-s4",
+      "name": "Daylight and comforts, on land too",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-pe-s1"
+      ],
+      "rows": [
+        "SB34",
+        "SB36",
+        "PE13-PE20"
+      ]
+    },
+    {
+      "id": "sub-pe-s5",
+      "name": "Letters: home's letters through the VLF timetable, answers from periscope depth",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-s4",
+        "sub-pe-s1"
+      ],
+      "rows": [
+        "SB35",
+        "PE26-PE30"
+      ]
+    },
+    {
+      "id": "sub-pe-s6",
+      "name": "Sickness in shared air, for her deck first",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-pe-s1"
+      ],
+      "rows": [
+        "SB37",
+        "PE31-PE35"
+      ]
+    },
+    {
+      "id": "sub-pe-s7",
+      "name": "Vitamin D, in D'thorga Medical behind its setting, off unless chosen",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-pe-s1"
+      ],
+      "rows": [
+        "PE36"
+      ]
+    },
+    {
+      "id": "sub-wm-s1",
+      "name": "What each faction knows of her, and her window's list",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-s7",
+        "sub-s10"
+      ],
+      "rows": [
+        "SB52",
+        "WM1-WM7"
+      ]
+    },
+    {
+      "id": "sub-wm-s2",
+      "name": "Deterrence, only at sea and unfound, shown live",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-wm-s1"
+      ],
+      "rows": [
+        "SB53",
+        "WM8-WM14"
+      ]
+    },
+    {
+      "id": "sub-wm-s3",
+      "name": "After a strike",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-wm-s1"
+      ],
+      "rows": [
+        "SB57",
+        "WM32-WM38"
+      ]
+    },
+    {
+      "id": "sub-wm-s4",
+      "name": "Their water: caught in someone's water, with its one setting",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-wm-s1"
+      ],
+      "rows": [
+        "SB55",
+        "WM21-WM25"
+      ]
+    },
+    {
+      "id": "sub-wm-s5",
+      "name": "Port calls, and ports that refuse",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-wm-s1"
+      ],
+      "rows": [
+        "SB56",
+        "WM26-WM31"
+      ]
+    },
+    {
+      "id": "sub-wm-s6",
+      "name": "Treaties that count tubes",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-wm-s3"
+      ],
+      "rows": [
+        "SB54",
+        "WM15-WM20"
+      ]
+    },
+    {
+      "id": "sub-ls-s1",
+      "name": "Her loss, the forced close and the muster",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-s13"
+      ],
+      "rows": [
+        "SB63",
+        "LS1-LS9"
+      ]
+    },
+    {
+      "id": "sub-ls-s2",
+      "name": "Air, cold and escape, with the chambers and the suit",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-ls-s1"
+      ],
+      "waits": [
+        "a picture request each for the chambers and the suit"
+      ],
+      "rows": [
+        "SB64",
+        "LS10-LS16"
+      ]
+    },
+    {
+      "id": "sub-ls-s3",
+      "name": "Rescue: the buoy, the bell on the workboat, the rescue clock",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-ls-s2"
+      ],
+      "rows": [
+        "SB64",
+        "LS17-LS21"
+      ]
+    },
+    {
+      "id": "sub-ls-s4",
+      "name": "The wreck and raising her, with the heavy lift and the dry dock",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-ls-s1",
+        "sub-yd-s1"
+      ],
+      "rows": [
+        "SB65",
+        "LS22-LS29"
+      ]
+    },
+    {
+      "id": "sub-ls-s5",
+      "name": "Rivals, and other factions' boats lost",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-ls-s4"
+      ],
+      "waits": [
+        "Part J, other factions' boats (sub-s11, a sketch)"
+      ],
+      "rows": [
+        "LS30-LS34"
+      ]
+    },
+    {
+      "id": "sub-yd-s1",
+      "name": "The dry dock: an open dock with a gate, flooding and draining",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "rows": [
+        "SB66",
+        "YD1",
+        "YD2",
+        "YD4",
+        "YD8"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Vehicles",
+          "version": "0.164.0"
+        },
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.773.0"
+        }
+      ]
+    },
+    {
+      "id": "sub-yd-s2",
+      "name": "Her build in stages: the frame, her first four stages, many hands, a half-built hull that can be hit",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-yd-s1"
+      ],
+      "rows": [
+        "YD3",
+        "YD5",
+        "YD7",
+        "YD10"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.778.0"
+        },
+        {
+          "mod": "D'thorga Submarines",
+          "version": "0.6.0"
+        }
+      ]
+    },
+    {
+      "id": "sub-yd-s3",
+      "name": "She becomes a vehicle at stage 4; stage 5 round her, the dock holding its flooding, and trials",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-yd-s2"
+      ],
+      "rows": [
+        "YD5",
+        "YD6",
+        "YD9"
+      ],
+      "pieces": [
+        {
+          "id": "sub-yd-s3.1",
+          "name": "Her frame becomes a vehicle at stage 4 (the measuring hull, for now)",
+          "rows": [
+            "YD6"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Submarines",
+              "version": "0.7.0"
+            }
+          ]
+        },
+        {
+          "id": "sub-yd-s3.2",
+          "name": "Stage 5, her machinery, worked round her vehicle, with the dock holding its flooding until it stands (card yd-flood-before-machinery)",
+          "rows": [
+            "YD5"
+          ]
+        },
+        {
+          "id": "sub-yd-s3.3",
+          "name": "Trials before she counts as commissioned",
+          "rows": [
+            "YD9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sub-yd-s4",
+      "name": "Parts and research: her bill by role, the hull shop, her own parts, her research and its field (Part two)",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-yd-s2"
+      ],
+      "rows": [
+        "SB67",
+        "YD11-YD16"
+      ]
+    },
+    {
+      "id": "sub-yd-s5",
+      "name": "Keeping her: refits, wear and upkeep (Part three)",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-yd-s3"
+      ],
+      "rows": [
+        "SB68",
+        "YD17-YD23"
+      ]
+    },
+    {
+      "id": "sub-yd-s6",
+      "name": "Who sells what, hull sections from towns with a shipyard hall too (Part four)",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-yd-s4"
+      ],
+      "rows": [
+        "SB69",
+        "YD24-YD26"
+      ]
+    },
+    {
+      "id": "sub-yd-s7",
+      "name": "What building her does to a region (Part five)",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-yd-s2"
+      ],
+      "rows": [
+        "SB70",
+        "YD27-YD29"
+      ]
+    },
+    {
+      "id": "sub-yd-s8",
+      "name": "Tools: save reading and checks, a bill tree, stage pictures, a Companion page (Part six)",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "rows": [
+        "SB71",
+        "YD30",
+        "YD31"
+      ]
+    },
+    {
+      "id": "sub-yd-s9",
+      "name": "A contract for other authors: a staged build Def, a dock extension, a vehicle naming its build (Part seven)",
+      "state": "firm",
+      "go": {
+        "date": "2026-12-16",
+        "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"
+      },
+      "after": [
+        "sub-yd-s3"
+      ],
+      "rows": [
+        "SB72",
+        "YD32-YD34"
+      ]
+    }
+  ]
+}

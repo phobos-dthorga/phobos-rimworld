@@ -292,14 +292,14 @@ The owner asked whether walk-in cabins belong anywhere else, then asked for the 
 
 ## The strategic submarine (15 Dec 2026)
 
-The owner asked for a design, research and record only ([the hub record](strategic-submarine.md), rows SB1 to SB74). **Nothing is built,
-and nothing starts without the owner's word**; other submarine building stays set aside.
+The owner asked for a design, research and record only ([the hub record](strategic-submarine.md), rows SB1 to SB74). Since 16 Dec 2026 she is open for building, toward
+feature-complete; how far each slice has come is kept in `config/designs/sub.json`. Other submarine building stays set aside.
 
 | # | Item | Mod | Owner's decision | Status |
 | --- | --- | --- | --- | --- |
-| SB-A | **The owner's go for the first slice**: rooms that close, on the large workboat's quarters (WB35), the owner's choice of first slice. The nine cards were answered on 15 Dec 2026 and are in the record | Framework | Owner, 15 Dec 2026: "Rooms that close, on the workboat"; the go the same day: "continue with the start of the implementation" | In progress: steps 1 and 2 built (Framework 0.706.0; [rooms that close](rooms-that-close.md)); step 3, the Osprey's cabin as first host (the owner's card `sb-first-host`, 15 Dec 2026), waits for CB0; [the hand-off](strategic-submarine-handoff.md) |
+| SB-A | **The owner's go for the first slice**: rooms that close, on the large workboat's quarters (WB35), the owner's choice of first slice. The nine cards were answered on 15 Dec 2026 and are in the record | Framework | Owner, 15 Dec 2026: "Rooms that close, on the workboat"; the go the same day: "continue with the start of the implementation" | Closed 19 Dec 2026: now slice sub-s1, in `config/designs/sub.json`, which keeps how far it has come |
 | SB-B | **Measure before any build:** CB0 above (the Osprey's cabin with someone in it), then a room of about 1,500 cells left open (she may be open under way, SB74) and a plain 9 by 45 hull, each asked for first | Framework | Agent's proposal, in the record | Open: CB0 was recorded on 16 Dec 2026 and needs a closed-cabin recording (card `cb0-next`, answered "Both"). The two larger measurements come after it, and need each map's own time, which no tool of ours gives yet |
-| SB-C | **Another faction's boat firing on the player** (SB61): left open by the owner, to be weighed when reached | docs | Owner, 15 Dec 2026: "We'll weigh-up the negatives and positives as we approach them" | Open, not a card |
+| SB-C | **Another faction's boat firing on the player** (SB61): left open by the owner, to be weighed when reached | docs | Owner, 15 Dec 2026: "We'll weigh-up the negatives and positives as we approach them" | Closed 19 Dec 2026: now slice sub-s11 (a sketch), in `config/designs/sub.json`; still weighed when reached |
 
 ## Carried radioisotope generators (15 Dec 2026)
 

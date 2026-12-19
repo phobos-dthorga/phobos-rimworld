@@ -20,7 +20,7 @@ D'thorga Framework 0.714.0 and Signals and Society 0.492.0, the colony learning 
 faction's last raids in Your colony's wars (FA35, FA84, FA82; the owner's two cards), one aiming step (FA119's first half) and an attack on
 the gathering town spoiling its plan (FA29, FA36, until slice 4). **FA18's aim is built** (card `fa-plan-aim`, owner's choice, 15 Dec 2026: "Go for the
 stores, then assault"; [as built](#fa18s-aim-as-built-15-dec-2026)): D'thorga Framework 0.716.0 and Signals and Society 0.494.0. Everything
-else waits for the owner's go.
+else waits for the owner's go. **Since 19 Dec 2026 the slices and how far each has come are kept in `config/designs/fa.json`** (slice dp-s5), which `design-progress list` reads; this line stays for a person.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (ours, or
 the game's 1.7 build with `scripts/query-code.py`), **[M]** measured in the owner's save, **[S]** a source says so ([sources](#sources)),

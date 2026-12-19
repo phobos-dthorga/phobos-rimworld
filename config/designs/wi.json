@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "wi",
+    "title": "World industry (D'thorga Industry): halls, mines and towns that act for themselves",
+    "records": [
+      "docs/development/world-industry.md",
+      "docs/development/world-industry-slice-2.md",
+      "docs/development/world-industry-slice-3.md",
+      "docs/development/world-industry-slice-4.md"
+    ],
+    "since": {
+      "D'thorga Framework": "0.795.0",
+      "D'thorga Signals and Society": "0.523.0"
+    }
+  },
+  "slices": [
+    {
+      "id": "wi-s1",
+      "name": "Watch only: goods families, the recipes table, the ground sheet, partners and deals as sums, the Ledger's Industry page",
+      "state": "firm",
+      "go": "waits",
+      "rows": [
+        "IN10-IN17",
+        "IN25-IN27",
+        "IN47"
+      ],
+      "pieces": [
+        {
+          "id": "wi-s1.1",
+          "name": "The deals' sums: partners, deals, carriage, breaks, a shortage's spread",
+          "rows": [
+            "IN16",
+            "IN17",
+            "IN20-IN22"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.768.0"
+            }
+          ]
+        },
+        {
+          "id": "wi-s1.2",
+          "name": "The goods families and the recipes' input table",
+          "rows": [
+            "IN10-IN14"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.769.0"
+            }
+          ]
+        },
+        {
+          "id": "wi-s1.3",
+          "name": "The ground sheet of a world tile",
+          "rows": [
+            "IN25-IN27",
+            "IN30",
+            "IN31"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.770.0"
+            }
+          ]
+        },
+        {
+          "id": "wi-s1.4",
+          "name": "The pieces joined up on the quadrum turn, with the Ledger's Industry page",
+          "rows": [
+            "IN10-IN17",
+            "IN25-IN27",
+            "IN47"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.772.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.518.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wi-s2",
+      "name": "Goods matter: prices, stock and trips by goods; parties carry real loads",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "wi-s1"
+      ],
+      "rows": [
+        "IN18-IN23",
+        "EC8",
+        "EC9",
+        "EC12"
+      ],
+      "pieces": [
+        {
+          "id": "wi-s2.1",
+          "name": "A price table for each town, shown but not used, and how far unseen trade reaches",
+          "rows": [
+            "IN18",
+            "IN23",
+            "EC8"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.779.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.519.0"
+            }
+          ]
+        },
+        {
+          "id": "wi-s2.2",
+          "name": "Prices in the trade window",
+          "rows": [
+            "IN23",
+            "EC8"
+          ]
+        },
+        {
+          "id": "wi-s2.3",
+          "name": "Traders' stock and silver",
+          "rows": [
+            "EC9"
+          ]
+        },
+        {
+          "id": "wi-s2.4",
+          "name": "Parties and ships carry real goods",
+          "rows": [
+            "IN19"
+          ]
+        },
+        {
+          "id": "wi-s2.5",
+          "name": "Trips sent where deals are due, with the road runs' dice taken out",
+          "rows": [
+            "IN18",
+            "EC12"
+          ]
+        },
+        {
+          "id": "wi-s2.6",
+          "name": "Deals felt in towns' fortunes",
+          "rows": [
+            "IN18",
+            "IN22"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.783.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.520.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wi-s3",
+      "name": "Towns act: the initiative kit, a town's purse and halls inside towns; D'thorga Industry begins",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "wi-s1"
+      ],
+      "rows": [
+        "IN1-IN9",
+        "IN46"
+      ],
+      "pieces": [
+        {
+          "id": "wi-s3.1",
+          "name": "One rule for a plan's life, the attack planner moved onto it",
+          "rows": [
+            "IN1"
+          ]
+        },
+        {
+          "id": "wi-s3.2",
+          "name": "The initiative kit",
+          "rows": [
+            "IN1-IN4",
+            "IN6"
+          ]
+        },
+        {
+          "id": "wi-s3.3",
+          "name": "A town's purse",
+          "rows": [
+            "IN4"
+          ]
+        },
+        {
+          "id": "wi-s3.4",
+          "name": "Halls in towns",
+          "rows": [
+            "IN9",
+            "IN11",
+            "IN12",
+            "IN15"
+          ]
+        },
+        {
+          "id": "wi-s3.5",
+          "name": "Telling: the reason kept and told, and the gazette",
+          "rows": [
+            "IN5",
+            "IN46"
+          ]
+        },
+        {
+          "id": "wi-s3.6",
+          "name": "You can push",
+          "rows": [
+            "IN7",
+            "IN8"
+          ]
+        },
+        {
+          "id": "wi-s3.7",
+          "name": "The record's piece 0: the mod's frame, D'thorga Industry 0.1.0"
+        }
+      ]
+    },
+    {
+      "id": "wi-s4",
+      "name": "Places: mines, farms, mills and salvage yards on the world map, and smoke",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "wi-s3"
+      ],
+      "waits": [
+        "territory filling in between towns, for piece 4 (the owner's note with card wi4-land)",
+        "slice 2's pieces 4 and 5 (wi-s2.4, wi-s2.5), for piece 5's goods reaching other towns",
+        "the owner's go for the graphics card, then a card per picture, for pieces 2 and 3"
+      ],
+      "rows": [
+        "IN24",
+        "IN28-IN32",
+        "IN42-IN45"
+      ],
+      "pieces": [
+        {
+          "id": "wi-s4.1",
+          "name": "The rule: where a place may stand, what it gives, how it runs down, where its smoke goes",
+          "rows": [
+            "IN24",
+            "IN25",
+            "IN29",
+            "IN42"
+          ]
+        },
+        {
+          "id": "wi-s4.2",
+          "name": "Place kinds as Defs: mine, farm, mill, salvage yard, the abandoned place",
+          "rows": [
+            "IN24"
+          ]
+        },
+        {
+          "id": "wi-s4.3",
+          "name": "The place on the world map, with the cap",
+          "rows": [
+            "IN24"
+          ]
+        },
+        {
+          "id": "wi-s4.4",
+          "name": "Towns found places, only on their own land",
+          "rows": [
+            "IN24"
+          ]
+        },
+        {
+          "id": "wi-s4.5",
+          "name": "What a place gives: part of its town's output moved into its family",
+          "rows": [
+            "IN24"
+          ]
+        },
+        {
+          "id": "wi-s4.6",
+          "name": "Running down, abandoning and salvage",
+          "rows": [
+            "IN29",
+            "IN30",
+            "IN32"
+          ]
+        },
+        {
+          "id": "wi-s4.7",
+          "name": "What you know: metal country at a glance, a survey for figures",
+          "rows": [
+            "IN28"
+          ]
+        },
+        {
+          "id": "wi-s4.8",
+          "name": "Smoke: light, downwind, and a clean-up as a town's choice",
+          "rows": [
+            "IN42",
+            "IN43",
+            "IN45"
+          ]
+        },
+        {
+          "id": "wi-s4.9",
+          "name": "Wasters' salvage, and what a caravan may do at a place",
+          "rows": [
+            "IN44"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wi-s5",
+      "name": "Your halls as ledgers, the four ways to found, each hall's workers and share set in the Ledger",
+      "state": "sketch",
+      "rows": [
+        "IN33-IN36",
+        "IN38",
+        "IN39"
+      ]
+    },
+    {
+      "id": "wi-s6",
+      "name": "Dealings: offers, shares, undercutting, the kits' other users",
+      "state": "sketch",
+      "rows": [
+        "IN37",
+        "IN41",
+        "IN48-IN54"
+      ]
+    },
+    {
+      "id": "wi-s7",
+      "name": "Visits on a real map, with raids behind their setting",
+      "state": "sketch",
+      "rows": [
+        "IN40"
+      ]
+    }
+  ]
+}
