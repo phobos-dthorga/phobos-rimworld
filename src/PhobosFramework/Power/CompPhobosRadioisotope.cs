@@ -186,7 +186,25 @@ public class CompPhobosRadioisotope : CompPowerPlant
         string state = cracked
             ? "PhobosFramework_RadioisotopeCracked".Translate()
             : "PhobosFramework_RadioisotopeLeft".Translate(Left.ToStringPercent("0.#").Named("SHARE"), Years.ToString("0.#").Named("YEARS"));
-        string power = cracked ? "" : base.CompInspectStringExtra();
+        // On the machine model (Framework 0.795.0) its machine gives the power line, with its net's share in use: one line, not two.
+        string power = cracked || parent.GetComp<Machines.CompPhobosMachine>() != null ? "" : base.CompInspectStringExtra();
         return power.NullOrEmpty() ? state : state + "\n" + power;
+    }
+}
+
+/// <summary>
+/// The share of a radioisotope generator's first power and heat still in its fuel, 0 to 1, for its machine's readings (Framework 0.795.0;
+/// docs/development/machine-systems.md, the finishing plan's step 2): its slow decline, by plutonium-238's half-life, and nothing once cracked.
+/// Its age stays the generator's own (<see cref="CompPhobosRadioisotope"/>), saved where it always was; the reading is worked out from it.
+/// </summary>
+public class Input_RadioisotopeLeft : Machines.MachineInput
+{
+    protected override float Raw(Machines.MachineContext context)
+    {
+        if (context.Host.Thing is not ThingWithComps thing || thing.GetComp<CompPhobosRadioisotope>() is not { } generator) return 0f;
+        float left = generator.Left;
+        if (Seen.Wants("machines.radioisotope", thing))
+            Seen.Note("machines.radioisotope", thing, left.ToStringPercent("0.#"), thing.def.defName, new List<KeyValuePair<string, double>> { new("left", left) });
+        return left;
     }
 }

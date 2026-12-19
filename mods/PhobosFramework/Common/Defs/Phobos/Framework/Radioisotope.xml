@@ -31,6 +31,14 @@
       </forcedCostLeavings>
     </building>
     <constructEffect>ConstructMetal</constructEffect>
+    <!-- Framework 0.795.0 (docs/development/machine-systems.md, the finishing plan's step 2): on the shared machine model. Each size's own comps add to this one. -->
+    <comps>
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <systems>
+          <li>PhobosFramework_RadioisotopeCore</li>
+        </systems>
+      </li>
+    </comps>
     <modExtensions>
       <!-- No moving part, no inverter and no spark: the one power source that belongs beside an antenna. -->
       <li Class="Phobos.Radio.RadioNoiseExtension" MayRequire="PhobosDthorga.RadioFramework"><silent>true</silent></li>
@@ -207,4 +215,66 @@
       <cleaningWorkToReduceThickness>300</cleaningWorkToReduceThickness>
     </filth>
   </ThingDef>
+
+  <!--
+    The radioisotope generators on the machine model (Framework 0.795.0; docs/development/machine-systems.md, the finishing plan's step 2). Every reading is worked
+    out at each look from what the generator already keeps, so nothing new is saved but the two days of graphs: its slow decline by plutonium-238's half-life
+    (87.7 years, about 0.8% a year), what it gives of its rated power, how much of its net's supply is in use (the power-net ledger), and its room's air, which
+    its own heat warms. None has a stage: nothing in one wears, and its capsule's cracking is told by its letter. The inspect pane keeps its old lines; the
+    Machine tab shows these with their graphs.
+  -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef>
+    <defName>PhobosFramework_RadioisotopeCore</defName>
+    <label>fuel and output</label>
+    <quantities>
+      <li>
+        <name>radioisotopeLeft</name>
+        <label>heat left in its fuel</label>
+        <description>How much of its first power and heat its fuel still gives. It falls slowly with the years, by under a hundredth a year, and to nothing if its capsule cracks.</description>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <inspectLine>false</inspectLine>
+        <derivedFrom>
+          <li Class="Phobos.Framework.Power.Input_RadioisotopeLeft" />
+        </derivedFrom>
+      </li>
+      <li>
+        <name>radioisotopeOutput</name>
+        <label>output</label>
+        <description>What it gives now of its power when new. It gives all it can day and night, whether or not it is used.</description>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <inspectLine>false</inspectLine>
+        <derivedFrom>
+          <li Class="Phobos.Framework.Machines.Input_Generating" />
+        </derivedFrom>
+      </li>
+      <li>
+        <name>radioisotopeNetUse</name>
+        <label>its power in use</label>
+        <description>How much of the power on its net is drawn. What is not drawn fills the net's batteries, or is lost when they are full.</description>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <inspectLine>false</inspectLine>
+        <derivedFrom>
+          <li Class="Phobos.Framework.Machines.Input_NetLoad" />
+        </derivedFrom>
+      </li>
+      <li>
+        <name>radioisotopeRoom</name>
+        <label>room</label>
+        <description>The air round it. Its heat warms a closed room day and night, summer and winter alike.</description>
+        <unit>Celsius</unit>
+        <min>-100</min>
+        <max>200</max>
+        <inspectLine>false</inspectLine>
+        <derivedFrom>
+          <li Class="Phobos.VehicleSystems.Input_Ambient" />
+        </derivedFrom>
+      </li>
+    </quantities>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
 </Defs>

@@ -4,6 +4,7 @@ using System.Text;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Space;
+using Phobos.VehicleSystems;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -48,6 +49,11 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFitte
     /// <summary>What the fitted upgrades weigh, in kg: their materials (0.410.0). Derived, never saved.</summary>
     float fittedMass;
 
+    /// <summary>The factors and floors the fitted upgrades put on its machine's parameters, by system and name (0.795.0). Derived, never saved.</summary>
+    readonly Dictionary<(string system, string name), float> parameterFactors = new(), parameterFloors = new();
+    /// <summary>The Machine tab's words for each moved parameter: the first label a fitted upgrade gives it (0.795.0). Derived, never saved.</summary>
+    readonly Dictionary<(string system, string name), string> parameterLabels = new();
+
     /// <summary>
     /// Sent to every comp on the building, through the game's own <c>ReceiveCompSignal</c>, when an upgrade is fitted or taken off
     /// (0.275.0), so a comp that works figures out from the upgrades knows to work them out again.
@@ -78,6 +84,25 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFitte
     /// lookup and allocates nothing (0.275.0; it walked every fitted upgrade before).
     /// </summary>
     public float Figure(string name, float fallback) => figures.TryGetValue(name, out float value) ? value : fallback;
+
+    /// <summary>
+    /// A machine parameter as the fitted upgrades leave it (Framework 0.795.0): its value by their factors, held at their highest floor, by the
+    /// same rule as a vehicle's fittings (<see cref="ParameterFitRule"/>). Read from kept tables; nothing is worked out at the ask.
+    /// </summary>
+    public float Parameter(string system, string name, float value) =>
+        parameterFactors.Count == 0 && parameterFloors.Count == 0 ? value
+            : ParameterFitRule.Fitted(value, ParameterFitRule.Factor(parameterFactors, system, name), ParameterFitRule.Floor(parameterFloors, system, name));
+
+    /// <summary>The parameters of one system the fitted upgrades move, with their tab label and factor: those with a label only, as a vehicle's
+    /// Engineer figures list them.</summary>
+    public IEnumerable<(string label, float factor)> MovedParameters(string system)
+    {
+        foreach (KeyValuePair<(string system, string name), string> pair in parameterLabels)
+        {
+            if (pair.Key.system != system && pair.Key.system != "") continue;
+            yield return (pair.Value, ParameterFitRule.Factor(parameterFactors, system, pair.Key.name));
+        }
+    }
 
     public int Delivered(ThingDef what) => delivered.TryGetValue(what, out int count) ? count : 0;
 
@@ -138,9 +163,18 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFitte
         grants.Clear();
         figures.Clear();
         fittedMass = fitted.Sum(def => BuildingUpgradeRule.Weight(def.Cost, what => what.BaseMass));
+        parameterFactors.Clear();
+        parameterFloors.Clear();
+        parameterLabels.Clear();
         foreach (PhobosBuildingUpgradeDef def in fitted)
         {
             foreach (string ability in def.grants) grants.Add(ability);
+            foreach (ParameterFactorSpec spec in def.parameterFactors)
+            {
+                ParameterFitRule.AddFactor(parameterFactors, spec.system, spec.parameter, spec.factor);
+                if (!spec.label.NullOrEmpty() && !parameterLabels.ContainsKey((spec.system ?? "", spec.parameter))) parameterLabels[(spec.system ?? "", spec.parameter)] = spec.label;
+            }
+            foreach (ParameterFloorSpec spec in def.parameterFloors) ParameterFitRule.AddFloor(parameterFloors, spec.system, spec.parameter, spec.value);
         }
         // The rule decides what several upgrades setting one figure come to; the table only keeps its answer.
         foreach (string name in fitted.SelectMany(def => def.figures).Select(f => f.name).Distinct())

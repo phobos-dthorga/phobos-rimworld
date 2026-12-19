@@ -29,7 +29,8 @@ public class ITab_PhobosMachine : KitTab
     protected override float Width => 520f;
     protected override float WantedHeight => 520f;
 
-    public override bool IsVisible => SelThing is ThingWithComps { Faction.IsPlayer: true } thing && thing.GetComp<CompPhobosMachine>() != null;
+    // Framework 0.795.0: not for a machine with nothing to show now (a station with no standby battery fitted).
+    public override bool IsVisible => SelThing is ThingWithComps { Faction.IsPlayer: true } thing && thing.GetComp<CompPhobosMachine>() is { AnythingShown: true };
 
     protected override void DrawTab(Rect area)
     {
@@ -49,7 +50,10 @@ public class ITab_PhobosMachine : KitTab
             }
         }
         IReadOnlyList<MachineSystemState> states = machine.States;
-        for (int s = 0; s < states.Count; s++) y = SystemCard(machine, states[s], view.width, y);
+        for (int s = 0; s < states.Count; s++)
+        {
+            if (machine.Shown(s)) y = SystemCard(machine, states[s], view.width, y);
+        }
         if (machine.PartKit is { } kit) y = PartsCard(machine, kit, view.width, y);
         y = LogCard(machine, view.width, y);
         Widgets.EndScrollView();
@@ -84,6 +88,15 @@ public class ITab_PhobosMachine : KitTab
             y += RowHeight;
         }
         if (row == 0) y += KitText.Quiet(new Rect(0f, y, width, RowHeight), "PhobosFramework_MachineNothingShown".Translate());
+        // What its fitted upgrades move in this system (Framework 0.795.0): the readings above already follow them; this says why.
+        if (machine.Upgrades is { } upgrades)
+        {
+            foreach ((string label, float factor) in upgrades.MovedParameters(state.Spec.defName))
+            {
+                string words = "PhobosFramework_MachineUpgradeMoves".Translate(label.CapitalizeFirst().Named("WHAT"), factor.ToStringPercent().Named("SHARE")).Resolve();
+                y += KitText.Quiet(new Rect(6f, y, width - 6f, RowHeight), words);
+            }
+        }
         return y + 8f;
     }
 

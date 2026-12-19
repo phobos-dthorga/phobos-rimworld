@@ -12,27 +12,8 @@ public class StatFactorSpec
     public float factor = 1f;
 }
 
-/// <summary>A factor on a system's parameter, by the parameter's name (radiatorRate, alternatorAmps). Name the system where several
-/// have a parameter of that name: heatAtFullLoad is the engine's, and the gearbox's too.</summary>
-public class ParameterFactorSpec
-{
-    /// <summary>The system's defName; empty for every system with this parameter.</summary>
-    public string system = "";
-    public string parameter = "";
-    public float factor = 1f;
-    /// <summary>What the parameter is, in a player's words, for the Engineer display mode's figures; a factor without one is not listed.</summary>
-    [MustTranslate] public string label = "";
-}
-
-/// <summary>The least a system's parameter may be while the fitting's part stands (Framework, aircraft service-life upgrades): a kit that
-/// adds a capability raises its figure from 0 to 1, where a factor could not. The highest floor among the fitted parts counts.</summary>
-public class ParameterFloorSpec
-{
-    /// <summary>The system's defName; empty for every system with this parameter.</summary>
-    public string system = "";
-    public string parameter = "";
-    public float value = 1f;
-}
+// ParameterFactorSpec and ParameterFloorSpec moved to the core in Framework 0.795.0 (src/PhobosFramework/Machines/MachineFitSpecs.cs), names and
+// namespace kept: a building's upgrades write them too.
 
 /// <summary>
 /// An improvement bolted onto one part of one vehicle (docs/development/vehicle-tuning-and-upgrades.md): which roles it goes on, what it

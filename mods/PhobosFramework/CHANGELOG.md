@@ -4,6 +4,43 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.795.0] - 2026-12-19 - Draft
+
+Step 2 of the machine model's finishing plan (slice ms-s3.2): radioisotope generators and stations' standby batteries join the shared
+machine model, and a building's upgrades can now change how its machine works, in the same words vehicle fittings use. The first such
+upgrade is the generator halls' two-speed radiator fan; its cost and its figure (the radiator cools 35% harder) are the agent's
+choice, for the owner to revise. No setting is new or has a new default.
+
+### Added
+
+- **Generator halls can be fitted with a two-speed radiator fan**: at full load the coolant settles about 44 °C above the room
+  instead of 60, and an overheated hall starts again sooner. The small hall takes one fan (15 steel, 1 component), the large hall a
+  pair (30 steel, 2 components); both need the hall's own research.
+- **Radioisotope generators have a Machine tab**: how much fuel is left, what they give of their rating, how much of it the power net
+  uses, and the room's air. Their inspect text keeps one power line.
+- **A building's Machine tab says what its upgrades change**: a quiet line under the reading, such as "radiator: 135% of its own, by
+  its upgrades".
+
+### Changed
+
+- **A station's standby battery stops being drawn on, and takes up again, by the same rule as every other store of charge**: it cuts
+  out at its chemistry's cut-off and comes back once charged past its restart level, as before.
+
+### For modders
+
+- ParameterFactorSpec and ParameterFloorSpec moved from the vehicle systems assembly into PhobosFramework.dll, with their namespace
+  (Phobos.VehicleSystems) and names kept, so XML reads as before. Their sums are ParameterFitRule, shared by fittings and upgrades.
+- PhobosBuildingUpgradeDef takes parameterFactors and parameterFloors; a building's machine reads them through
+  MachineContext.Parameter, and the load names any that point at a parameter no machine system of its buildings has.
+- MachineSystemWorker.Shown lets a system leave its card off the Machine tab (the standby battery does when none is fitted).
+- The machine's generator half now reads any CompPowerPlant through the power net's ledger, not only our own generators.
+- Machine systems PhobosFramework_RadioisotopeCore and PhobosFramework_StandbyBattery, and the hall cooling parameter hallRadiatorRate.
+
+### Save compatibility
+
+- Safe mid-game. A standby battery's saved PhobosStandbyBattery_Recovering is read once and written as PhobosStandbyBattery_ShedDepth;
+  nothing else in a save changes, and no saved name is renamed.
+
 ## [0.794.0] - 2026-12-19 - Draft
 
 The setup wizard catches up with Vehicle Systems' settings, after the Framework's own (0.789.0). Of 111 settings it never knew, 59 that

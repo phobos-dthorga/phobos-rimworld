@@ -158,6 +158,10 @@ public class MachineSystemWorker
     /// 0.631.0: "no power supply fitted"), or null when nothing is wrong. Read only while the machine is inspected.</summary>
     public virtual string? Line(MachineContext context) => null;
 
+    /// <summary>Whether its card is shown on a building's Machine tab now (Framework 0.795.0): false for a system with nothing fitted to read, as
+    /// a station with no standby battery. Its readings still run.</summary>
+    public virtual bool Shown(MachineContext context) => true;
+
     /// <summary>Sets every derived quantity to the product of its inputs.</summary>
     public virtual void UpdateDerived(MachineContext context)
     {

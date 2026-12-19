@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Machines;
+using Phobos.VehicleSystems;
 using RimWorld;
 using Verse;
 
@@ -36,6 +38,14 @@ public class PhobosBuildingUpgradeDef : Def
     public List<string> grants = new();
     /// <summary>Figures it sets on the building, by name. Where two fitted upgrades set one, the larger is used.</summary>
     public List<PhobosUpgradeFigure> figures = new();
+    /// <summary>
+    /// Factors on the parameters of the building's machine systems (Framework 0.795.0; docs/development/machine-systems.md, the finishing plan's
+    /// step 2), in the words a vehicle's fittings use: a system's defName (empty for every system with that parameter), the parameter, the
+    /// factor, and the label its Machine tab shows. Two fitted upgrades on one parameter both count, multiplied.
+    /// </summary>
+    public List<ParameterFactorSpec> parameterFactors = new();
+    /// <summary>The least a machine system's parameter may be while it is fitted, as a vehicle fitting's floors; the highest of them counts.</summary>
+    public List<ParameterFloorSpec> parameterFloors = new();
     /// <summary>The share of its materials taking it off gives back (authored, as a vehicle fitting's removal).</summary>
     public float refundShare = 0.5f;
     /// <summary>The share of its work taking it off takes.</summary>
@@ -104,7 +114,36 @@ public class PhobosBuildingUpgradeDef : Def
         {
             if (figure.name.NullOrEmpty()) yield return "sets a figure with no name";
         }
+        // A factor or floor that no building it fits could read would promise the player something that never happens.
+        foreach (ParameterFactorSpec spec in parameterFactors)
+        {
+            if (spec.factor <= 0f) yield return "gives " + spec.parameter + " a factor of nought or less";
+            if (!AnyMachineHas(spec.system, spec.parameter)) yield return "moves " + Named(spec.system, spec.parameter) + ", which no machine of its buildings has";
+        }
+        foreach (ParameterFloorSpec spec in parameterFloors)
+        {
+            if (!AnyMachineHas(spec.system, spec.parameter)) yield return "holds up " + Named(spec.system, spec.parameter) + ", which no machine of its buildings has";
+        }
     }
+
+    static string Named(string system, string parameter) => system.NullOrEmpty() ? parameter : system + "/" + parameter;
+
+    /// <summary>Whether a machine system of one of its buildings has this parameter: the one named, or any where none is named.</summary>
+    bool AnyMachineHas(string system, string parameter)
+    {
+        foreach (ThingDef building in buildings)
+        {
+            if (building?.GetCompProperties<CompProperties_PhobosMachine>() is not { } machine) continue;
+            foreach (PhobosBuildingSystemDef spec in machine.systems)
+            {
+                if (spec != null && (system.NullOrEmpty() || spec.defName == system) && spec.parameters.values.ContainsKey(parameter)) return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>Whether it moves any machine parameter, so a machine on its building is looked at again when it is fitted or taken off.</summary>
+    public bool MovesParameters => parameterFactors.Count > 0 || parameterFloors.Count > 0;
 
     /// <summary>The upgrades that fit each kind of building, worked out once.</summary>
     static Dictionary<ThingDef, List<PhobosBuildingUpgradeDef>>? byBuilding;

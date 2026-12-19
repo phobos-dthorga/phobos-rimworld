@@ -34,4 +34,30 @@ public class SteadySourceRuleTests
         Assert.Equal(0.3, SteadySourceRule.RestartShare(chemistry), 9);
         Assert.Equal(0.95, SteadySourceRule.RestartShare(new BatteryChemistry { LowShare = 0.9 }), 9);   // never more than it can be charged to
     }
+
+    // Framework 0.795.0: the standby battery's cut-out on the shared stored-charge rule. Lead-acid's figures: cut-off a half, low 0.6, back from 0.7.
+    static readonly BatteryChemistry LeadAcid = new() { CutoffShare = 0.5, LowShare = 0.6 };
+
+    [Fact]
+    public void AStandbyBatteryAboveItsCutOffGivesPower() =>
+        Assert.Equal(0, SteadySourceRule.CutOutDepth(LeadAcid, new BatteryState(0.8, 1, 0), 0, charging: false));
+
+    [Fact]
+    public void AtItsCutOffExactlyItGivesNothing() =>
+        Assert.Equal(1, SteadySourceRule.CutOutDepth(LeadAcid, new BatteryState(0.5, 1, 0), 0, charging: false));
+
+    [Fact]
+    public void CutOutItWaitsForItsRestartShareWhileCharging()
+    {
+        Assert.Equal(1, SteadySourceRule.CutOutDepth(LeadAcid, new BatteryState(0.65, 1, 0), 1, charging: true));
+        Assert.Equal(0, SteadySourceRule.CutOutDepth(LeadAcid, new BatteryState(0.71, 1, 0), 1, charging: true));
+    }
+
+    [Fact]
+    public void CutOutAndNotChargingItStaysOut() =>
+        Assert.Equal(1, SteadySourceRule.CutOutDepth(LeadAcid, new BatteryState(0.9, 1, 0), 1, charging: false));
+
+    [Fact]
+    public void ACrackedBatteryIsOutHoweverFull() =>
+        Assert.Equal(1, SteadySourceRule.CutOutDepth(LeadAcid, new BatteryState(1, 1, 1), 0, charging: true));
 }

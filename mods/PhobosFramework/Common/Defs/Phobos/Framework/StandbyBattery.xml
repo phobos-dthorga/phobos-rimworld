@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A building's standby battery on the shared machine model (Framework 0.795.0; docs/development/machine-systems.md, the finishing plan's step 2): its charge,
+    its ageing, its frost and cracking, and its radioisotope cell, each read at a look from the battery's own figures (CompPhobosStandbyBattery), so nothing new is
+    saved but the two days of graphs. Its cutting out and coming back go by the shared stored-charge rule (SteadySourceRule.CutOutDepth). Its card shows only
+    while a battery or a cell is fitted (StandbyBatteryWorker). No stage: the battery's own messages say when it takes over, runs low, cuts out, freezes, cracks
+    or wears, as they did. First carried by D'thorga Signals and Society's three stations.
+  -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef>
+    <defName>PhobosFramework_StandbyBattery</defName>
+    <label>standby battery</label>
+    <workerClass>Phobos.Framework.Power.StandbyBatteryWorker</workerClass>
+    <quantities>
+      <li>
+        <name>standbyCharge</name>
+        <label>charge</label>
+        <description>How full the standby battery is. It carries the building while the grid is down, and its charger fills it while the grid is up.</description>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <inspectLine>false</inspectLine>
+        <derivedFrom>
+          <li Class="Phobos.Framework.Power.Input_StandbyBattery"><reading>Charge</reading></li>
+        </derivedFrom>
+      </li>
+      <li>
+        <name>standbyCapacity</name>
+        <label>holds of new</label>
+        <description>How much of its first charge the battery still holds. A lead-acid battery loses some each time it is drawn deep, and more while it sits run down.</description>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <inspectLine>false</inspectLine>
+        <derivedFrom>
+          <li Class="Phobos.Framework.Power.Input_StandbyBattery"><reading>Capacity</reading></li>
+        </derivedFrom>
+      </li>
+      <li>
+        <name>standbyFrost</name>
+        <label>frost</label>
+        <description>How cold-soaked the battery is: the colder its room and the emptier it is, the higher. A run-down lead-acid battery freezes in deep cold, and cracks.</description>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <inspectLine>false</inspectLine>
+        <derivedFrom>
+          <li Class="Phobos.Framework.Power.Input_StandbyBattery"><reading>Frost</reading></li>
+        </derivedFrom>
+      </li>
+      <li>
+        <name>standbyCrack</name>
+        <label>cracked by frost</label>
+        <description>How far freezing has cracked the battery's case. Whole, it gives nothing more and must be replaced.</description>
+        <unit>Fraction</unit>
+        <min>0</min>
+        <max>1</max>
+        <inspectLine>false</inspectLine>
+        <derivedFrom>
+          <li Class="Phobos.Framework.Power.Input_StandbyBattery"><reading>Crack</reading></li>
+        </derivedFrom>
+      </li>
+      <li>
+        <name>standbyCellWatts</name>
+        <label>radioisotope cell</label>
+        <description>What a radioisotope cell fitted beside the battery gives, day and night. It carries the building first, and what it has to spare goes into the battery.</description>
+        <unit>Watts</unit>
+        <min>0</min>
+        <max>200</max>
+        <inspectLine>false</inspectLine>
+        <derivedFrom>
+          <li Class="Phobos.Framework.Power.Input_StandbyBattery"><reading>CellWatts</reading></li>
+        </derivedFrom>
+      </li>
+    </quantities>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+</Defs>

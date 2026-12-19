@@ -53,8 +53,9 @@ public class MachineHeatWorker : MachineSystemWorker
             Figure(context, "heatPerWatt", computers.HeatPerWatt));
     }
 
+    // Through the context (Framework 0.795.0), so a building's upgrades move these as they move any parameter; one the system leaves out is the computers'.
     static double Figure(MachineContext context, string name, double fallback) =>
-        context.Machine.Parameters.TryGetValue(name, out double value) ? value : fallback;
+        context.Machine.Parameters.ContainsKey(name) ? context.Parameter(name) : fallback;
 
     /// <summary>The temperature the parts of the machine's heat system run at, and its slowing point; null where it has none.</summary>
     public static (double partC, double slowsFromC)? Of(MachineContext context)

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Text;
 using Phobos.Framework.Rules;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace Phobos.Framework.Machines;
@@ -26,18 +27,27 @@ public partial class CompPhobosMachine
     /// <summary>What it burned a day at the last look, in its fuel's units: what a resting place's sums burn it at (Framework 0.734.0).</summary>
     public float FuelPerDay => fuelPerDay;
 
-    /// <summary>Whether it gives power: its Def gives it rated watts.</summary>
+    /// <summary>Whether it is a generator whose output and fuel its machine sets: its Def gives it rated watts.</summary>
     public bool IsGenerator => Props.outputWatts > 0f;
+
+    /// <summary>
+    /// Whether it gives power at all (Framework 0.795.0): a generator of the machine's own, or any power plant whose output its own comp sets, as
+    /// a radioisotope generator's is. Either reads its net's ledger and has the one power line; only the first burns fuel here.
+    /// </summary>
+    public bool GivesPower => IsGenerator || power is CompPowerPlant;
+
+    /// <summary>What it gives at its best, in watts: the machine's rated output, or its power comp's own figure (a plant's is negative).</summary>
+    public float RatedWatts => IsGenerator ? Props.outputWatts : power is CompPowerPlant plant ? Mathf.Max(0f, -plant.Props.PowerConsumption) : 0f;
 
     /// <summary>What it would give now, in watts: its rated output by its stages' factor; nothing while stopped or switched off. The game's
     /// power plant gives nothing besides while it has no fuel, is broken down or is off.</summary>
     public float OwnOutput => !IsGenerator || Stopped || !SwitchedOn ? 0f : Props.outputWatts * outputFactor;
 
     /// <summary>Whether it is giving power to its net now.</summary>
-    public bool Generating => IsGenerator && power is { PowerOn: true, PowerOutput: > 0.01f };
+    public bool Generating => GivesPower && power is { PowerOn: true, PowerOutput: > 0.01f };
 
     /// <summary>What it gives now as a share of its rated output, 0 to 1.</summary>
-    public float OutputShare => Generating ? power!.PowerOutput / Props.outputWatts : 0f;
+    public float OutputShare => Generating && RatedWatts > 0f ? power!.PowerOutput / RatedWatts : 0f;
 
     /// <summary>The share of its net's supply that was used at the last look, 0 to 1.</summary>
     public double NetLoad => netLoad;
@@ -53,9 +63,11 @@ public partial class CompPhobosMachine
     /// <summary>Burns its fuel for the time since the last look, by the share of what it gives that its net uses.</summary>
     void RunGenerator(double hours)
     {
-        if (!IsGenerator) return;
+        if (!GivesPower) return;
         bool giving = Generating;
         netLoad = PowerNetLedger.Read(power?.PowerNet) is { } sums ? PowerLedgerRule.LoadShare(sums) : 0;
+        // A plant whose own comp sets its output (Framework 0.795.0) burns nothing here: what it gives comes from its comp.
+        if (!IsGenerator) return;
         double share = FuelEnergyRule.BurnShare(netLoad, Props.idleBurnShare, giving);
         fuelPerDay = 0f;
         if (fuel != null)
@@ -79,8 +91,16 @@ public partial class CompPhobosMachine
     /// <summary>Its line for the inspect pane: what it gives of its rated output, how much of it the net uses, and what it burns.</summary>
     void GeneratorLine(StringBuilder text)
     {
-        if (!IsGenerator) return;
+        if (!GivesPower) return;
         float given = Generating ? power!.PowerOutput : 0f;
+        if (!IsGenerator)
+        {
+            text.Append("PhobosFramework_PowerPlantGives".Translate(
+                given.ToString("N0").Named("WATTS"),
+                RatedWatts.ToString("N0").Named("RATED"),
+                ((float)netLoad).ToStringPercent().Named("USED")).Resolve());
+            return;
+        }
         text.Append("PhobosFramework_GeneratorGives".Translate(
             given.ToString("N0").Named("WATTS"),
             Props.outputWatts.ToString("N0").Named("RATED"),

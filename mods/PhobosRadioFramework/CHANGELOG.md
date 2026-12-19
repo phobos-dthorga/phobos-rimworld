@@ -5,6 +5,20 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.523.0] - 2026-12-19 - Draft
+
+The radio base station, the radio terminal and the HF station show their standby battery on a Machine tab, through D'thorga Framework
+0.795.0 (slice ms-s3.2). No setting is new or has a new default.
+
+### Added
+
+- **A station's standby battery shows on its Machine tab**: its charge, what it holds of new, frost and cracking. A station with no
+  battery fitted shows none.
+
+### Save compatibility
+
+- Safe mid-game; the station's battery keeps its charge and age.
+
 ## [0.522.0] - 2026-12-19 - Draft
 
 The setup wizard catches up with this mod's settings. Of 44 settings it never knew, the two that shape how the world's towns go are now

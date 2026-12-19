@@ -102,6 +102,13 @@
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
       <!-- Radio 0.87.0: its standby battery and solar panel, fitted as upgrades (Framework's CompPhobosStandbyBattery). -->
       <li Class="Phobos.Framework.Power.CompProperties_PhobosStandbyBattery" />
+      <!-- Radio 0.523.0 (Framework 0.795.0; docs/development/machine-systems.md, the finishing plan's step 2): its standby battery on the shared machine model,
+           read on a Machine tab that shows only while a battery or cell is fitted. One look every 250 ticks, resting while nothing changes. -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <systems>
+          <li>PhobosFramework_StandbyBattery</li>
+        </systems>
+      </li>
       <!-- The colony's way out (Radio 0.424.0, CK28): where data cable touches it, the data network reaches beyond the colony through it. -->
       <li Class="Phobos.Framework.Computing.CompProperties_PhobosDataPort">
         <kind>Gateway</kind>
@@ -235,6 +242,13 @@
       <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
       <!-- Radio 0.87.0: its standby battery and solar panel, fitted as upgrades (Framework's CompPhobosStandbyBattery). -->
       <li Class="Phobos.Framework.Power.CompProperties_PhobosStandbyBattery" />
+      <!-- Radio 0.523.0 (Framework 0.795.0; docs/development/machine-systems.md, the finishing plan's step 2): its standby battery on the shared machine model,
+           read on a Machine tab that shows only while a battery or cell is fitted. One look every 250 ticks, resting while nothing changes. -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <systems>
+          <li>PhobosFramework_StandbyBattery</li>
+        </systems>
+      </li>
       <!-- The colony's way out (Radio 0.424.0, CK28): where data cable touches it, the data network reaches beyond the colony through it. -->
       <li Class="Phobos.Framework.Computing.CompProperties_PhobosDataPort">
         <kind>Gateway</kind>

@@ -1,6 +1,6 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (18 Dec 2026):** partly carried out: [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); noise, the rest of slice 3, and slices 4 and 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
+**Status (19 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s8): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); noise, and slices 4 and 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
 agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring.
 
 **The owner's words**, 11 Dec 2026: "I wish to explore the idea of giving buildings the ability to work much like our vehicles do already with
@@ -412,6 +412,29 @@ Framework 0.784.0, D'thorga Vehicles 0.166.0, Signals and Society 0.521.0.
   the first, its figure kept; nothing reads the second yet.
 - **Saved names**: none renamed. The three hydraulic readings keep their names; the three new ones start in good order on an old machine.
 
+#### Step 2, as built
+
+Framework 0.795.0, Signals and Society 0.523.0; slice `ms-s3.2`.
+
+- **Radioisotope generators** (`Radioisotope.xml`, the four through their shared parent): one system, *fuel and output*, reads fuel left
+  (`Input_RadioisotopeLeft`), what it gives (`Input_Generating`), the net's use of it (`Input_NetLoad`) and the room's air. The machine's
+  generator half now reads any `CompPowerPlant` through the power-net ledger, not only our generators (`GivesPower`, `RatedWatts`), so the
+  inspect text's power line is the machine's one line, and the plant's own is left out. **Slow decline is the comp's own figure, read, not
+  modelled twice.** Whether a hot room should lower its output is a card, `ms-rtg-hot-room` [A, lean yes].
+- **Standby batteries** (`StandbyBattery.xml`): one system on the three stations (base station, terminal, HF station), reading charge, what it
+  holds of new, frost, cracking and the cell's watts (`Input_StandbyBattery`). Ageing and cold stay `StorageBatteryRule`'s; **shedding is now
+  `ChargeReserveRule`'s**, with one rank (`SteadySourceRule.CutOutDepth`): cut out at the chemistry's cut-off, back once past its restart share.
+  A station with no battery fitted shows no card (`MachineSystemWorker.Shown`).
+- **Upgrades that move a machine's parameters** use the fittings' words: `ParameterFactorSpec` and `ParameterFloorSpec` moved into the core
+  (namespace kept), their sums are `Rules/ParameterFitRule.cs`, shared by vehicle fittings and `PhobosBuildingUpgradeDef`'s new
+  `parameterFactors` and `parameterFloors`. A building reads them through `MachineContext.Parameter`; heat figures read through it too. The
+  Machine tab names what moved under each card. **The first is the halls' two-speed radiator fan** (`hallRadiatorRate` 1.35) [A, card
+  `ms-radiator-fan`]: the coolant settles about 44 °C above the room at full load, not 60.
+- **Saved names**: none renamed. A standby battery's `PhobosStandbyBattery_Recovering` is read once and written as
+  `PhobosStandbyBattery_ShedDepth`. The upgrade tables are worked out again after a load, never saved.
+- **Cost to run, by the radio's rules**: one look every 250 ticks for each station or radioisotope generator, and an unchanged one rests
+  (`MachineRest`), as every building machine does; no tick of its own was added. A recording is still to measure it (step 4).
+
 ### The finishing plan (18 Dec 2026)
 
 The owner, the same day: "You know me, I always go all-in where it's reasonable". **All-in where reasonable still leaves the last two rows out** [A].
@@ -419,7 +442,7 @@ The owner, the same day: "You know me, I always go all-in where it's reasonable"
 | Step | What | Waits for | Done when |
 | --- | --- | --- | --- |
 | **1. What the excavator needs** (**built**, Framework 0.784.0: [as built](#step-1-as-built)) | **The look's cost first** ([above](#what-it-costs-now)); then sound, sound loop and fleck effects into the core; hydraulics as [one body for both sides](vehicle-working-machines.md#one-body-two-kinds-of-machine); wearing tools; the balance rule; one question for *power to work* in place of reading hydraulic supply | Nothing | Talus, Kelly and Datum work as before on the shared body, and one building (the dock gate) carries it too |
-| **2. Finish slice 3** | Radioisotope generators, standby batteries; **building upgrades that can change a machine's parameters**, by the words fittings already use, every saved name kept | Nothing; the upgrade part helps every later row | An upgrade moves a reading on a building's Machine tab |
+| **2. Finish slice 3** (**built**, Framework 0.795.0: [as built](#step-2-as-built)) | Radioisotope generators, standby batteries; **building upgrades that can change a machine's parameters**, by the words fittings already use, every saved name kept | Nothing; the upgrade part helps every later row | An upgrade moves a reading on a building's Machine tab |
 | **3. Slice 4** | Plants as one kind of system: one log, one alert, one mending rule; the painted cutaway stays | The tank farm's current work to settle | The plant tests pass unchanged, and a save from before loads the same |
 | **4. Measure** | A cost line for each kind of machine. **The starting recording is made** (18 Dec 2026); the kinds it lacks need another | The owner's go for each new recording | Figures in this record |
 | **5. The candidates** | The "after measuring" rows, in their order above, radio last | Step 4 | Each has a cost line, or a reason it was dropped |
@@ -440,6 +463,13 @@ move.
 | Saved names; which layer code lives in; what a system may ask of its host; sizes that things must fit | Figures, stages, extra fields, options, art, and any hook with nothing on it |
 
 The questions to ask of any new system: **would it still hold with no engine, no driver, no air, and on a building?**
+
+On paper only, from step 2 [A]:
+
+- **Lithium banks as a second body**: the standby battery's system reads whatever chemistry is fitted, so a lithium bank is a Def, not code.
+- **A reactor of another mod's stays theirs**: the generator half reads any power plant through the ledger, never its insides.
+- **Vehicles' `FitFigures` fully on the shared gatherer**: it already sums through `ParameterFitRule`; the rest of its gathering could follow.
+- **Upgrades with their figures in Engineer mode**: the tab says what share moved; the Engineer display could give the factor and floor.
 
 ## Answered on the Decisions page
 

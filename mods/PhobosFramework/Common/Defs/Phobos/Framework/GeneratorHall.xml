@@ -90,6 +90,8 @@
         <heatPerSecond>20</heatPerSecond>
       </li>
       <li Class="CompProperties_Breakdownable" />
+      <!-- Framework 0.795.0: takes upgrades, which move its machine's parameters (the radiator fan). -->
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
       <li Class="Phobos.Framework.Sounds.CompProperties_PhobosLoud">
         <!-- A large diesel set unhoused is about 100 dB(A) at a metre (general knowledge of generator noise). -->
         <decibels>100</decibels>
@@ -176,6 +178,8 @@
         <heatPerSecond>40</heatPerSecond>
       </li>
       <li Class="CompProperties_Breakdownable" />
+      <!-- Framework 0.795.0: takes upgrades, which move its machine's parameters (the radiator fan). -->
+      <li Class="Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades" />
       <li Class="Phobos.Framework.Sounds.CompProperties_PhobosLoud">
         <decibels>103</decibels>
       </li>
@@ -452,6 +456,10 @@
   <Phobos.Framework.Machines.PhobosBuildingSystemDef>
     <defName>PhobosFramework_HallCooling</defName>
     <label>cooling</label>
+    <!-- Framework 0.795.0: the radiator's rate as a parameter, so an upgrade can move it (the two-speed fan below). 1 as before. -->
+    <parameters>
+      <hallRadiatorRate>1</hallRadiatorRate>
+    </parameters>
     <quantities>
       <li>
         <name>hallCoolant</name>
@@ -501,9 +509,61 @@
         <kind>Toward</kind>
         <target Class="Phobos.VehicleSystems.Input_Ambient" />
         <factor>1</factor>
+        <factorParameter>hallRadiatorRate</factorParameter>
       </li>
     </flows>
   </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+
+  <!--
+    The two-speed radiator fan (Framework 0.795.0; docs/development/machine-systems.md, the finishing plan's step 2): the first building upgrade that moves a
+    machine's parameter, in a vehicle fitting's words. A second, faster winding for the radiator's fan and a thermostat in the switch cabinet that runs it fast
+    whenever the engine is under load. The fan was always there; the winding and thermostat are inside its motor and the cabinet, so nothing new is drawn (the
+    shared rule: gear inside a case needs no picture). Every figure is authored [A], for the owner to revise (card ms-radiator-fan): the radiator sheds 35% more
+    heat, so at full load the coolant settles about 44 degrees above the room's air, not 60. A fan at high speed moves about a third more air, and a radiator's
+    heat rejection rises with its air flow by somewhat less than in step: general knowledge of engine cooling, not a measured figure. The fan's own extra draw,
+    taken from the set's alternator, is left out: a gameplay simplification. The large hall has two radiators, so two fans to rewind.
+  -->
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosFramework_UpgradeHallRadiatorFan</defName>
+    <label>two-speed radiator fan</label>
+    <description>A second, faster winding for the radiator's fan, and a thermostat in the switch cabinet that runs it fast whenever the engine is under load. The radiator then sheds about a third more heat, so the engine's coolant runs cooler: a hall in a warm room is slower to run hot, and starts again sooner once it has overheated.</description>
+    <buildings>
+      <li>PhobosFramework_GeneratorHall</li>
+    </buildings>
+    <costList><Steel>15</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+    <work>1500</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosResearch_GeneratorHall</researchPrerequisite>
+    <parameterFactors>
+      <li>
+        <system>PhobosFramework_HallCooling</system>
+        <parameter>hallRadiatorRate</parameter>
+        <factor>1.35</factor>
+        <label>radiator</label>
+      </li>
+    </parameterFactors>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+
+  <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
+    <defName>PhobosFramework_UpgradeHallRadiatorFans</defName>
+    <label>two-speed radiator fans</label>
+    <description>A second, faster winding for each of the two radiators' fans, and a thermostat in the switchboard that runs them fast whenever the engines are under load. The radiators then shed about a third more heat, so the engines' coolant runs cooler: a hall in a warm room is slower to run hot, and starts again sooner once it has overheated.</description>
+    <buildings>
+      <li>PhobosFramework_GeneratorHallLarge</li>
+    </buildings>
+    <costList><Steel>30</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <work>3000</work>
+    <constructionSkill>5</constructionSkill>
+    <researchPrerequisite>PhobosResearch_GeneratorHallLarge</researchPrerequisite>
+    <parameterFactors>
+      <li>
+        <system>PhobosFramework_HallCooling</system>
+        <parameter>hallRadiatorRate</parameter>
+        <factor>1.35</factor>
+        <label>radiators</label>
+      </li>
+    </parameterFactors>
+  </Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
 
   <!-- What the halls are built from, by role (WR19; docs/development/parts-bills.md). The large hall has two of each set and one governor that shares their load. -->
   <Phobos.Framework.Bills.PhobosBillDef>

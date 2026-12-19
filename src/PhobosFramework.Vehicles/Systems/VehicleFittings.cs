@@ -50,11 +50,7 @@ public sealed class FitFigures
             figures.Thrust *= FittingRule.PartShare(def.thrustFactor, parts);
             figures.HotDerate *= FittingRule.PartShare(def.hotDerateFactor, parts);
             figures.Cartridges *= FittingRule.PartShare(def.cartridgeFactor, parts);
-            foreach (ParameterFloorSpec spec in def.parameterFloors)
-            {
-                var key = (spec.system, spec.parameter);
-                if (!figures.Floors.TryGetValue(key, out float before) || spec.value > before) figures.Floors[key] = spec.value;
-            }
+            foreach (ParameterFloorSpec spec in def.parameterFloors) ParameterFitRule.AddFloor(figures.Floors, spec.system, spec.parameter, spec.value);
         }
         foreach (PhobosVehicleTuneDef tune in tunes)
         {
@@ -70,7 +66,7 @@ public sealed class FitFigures
     void Multiply(ParameterFactorSpec spec, double factor)
     {
         var key = (spec.system, spec.parameter);
-        Parameters[key] = (Parameters.TryGetValue(key, out float before) ? before : 1f) * (float)factor;
+        ParameterFitRule.AddFactor(Parameters, spec.system, spec.parameter, (float)factor);
         if (!spec.label.NullOrEmpty() && !ParameterLabels.ContainsKey(key)) ParameterLabels[key] = spec.label;
     }
 }
@@ -349,8 +345,7 @@ public sealed class VehicleFittings
     {
         if (Nothing) return 1f;
         Recache();
-        float everywhere = parameterFactors!.TryGetValue(("", name), out float any) ? any : 1f;
-        return parameterFactors.TryGetValue((system, name), out float own) ? everywhere * own : everywhere;
+        return ParameterFitRule.Factor(parameterFactors, system, name);
     }
 
     /// <summary>The least a system's parameter may be by what is fitted (a kit's capability), or NaN with no floor: what names that system,
@@ -359,10 +354,7 @@ public sealed class VehicleFittings
     {
         if (Nothing) return float.NaN;
         Recache();
-        float floor = float.NaN;
-        if (floors!.TryGetValue(("", name), out float any)) floor = any;
-        if (floors.TryGetValue((system, name), out float own) && (float.IsNaN(floor) || own > floor)) floor = own;
-        return floor;
+        return ParameterFitRule.Floor(floors, system, name);
     }
 
     /// <summary>The factor on a turbine's thrust and output (a re-engining), across every engine fitted.</summary>

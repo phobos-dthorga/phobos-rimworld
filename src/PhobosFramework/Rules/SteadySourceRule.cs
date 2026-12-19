@@ -21,4 +21,18 @@ public static class SteadySourceRule
     /// <summary>The share of its charge a battery that cut out must have again before it gives power, a tenth above its low warning. Without the wait a
     /// building charged by a source smaller than its draw would come and go with every spoonful.</summary>
     public static double RestartShare(BatteryChemistry chemistry) => Math.Min(0.95, chemistry.LowShare + 0.1);
+
+    /// <summary>
+    /// Whether a building's standby battery is cut out, as a depth of the shared stored-charge rule (Framework 0.795.0; docs/development/
+    /// machine-systems.md, the finishing plan's step 2: "shedding in one place"): 1 out, 0 giving power. The building is its battery's one load,
+    /// so <see cref="ChargeReserveRule"/> runs with one rank, no headroom, the cut-off as its floor and <see cref="RestartShare"/> as the line it
+    /// must charge back past. A cracked battery is out, and one at its cut-off exactly gives nothing, as <see cref="StorageBatteryRule.Supplies"/> says.
+    /// Not charging, one that went out stays out, as the rule keeps every load it has shed.
+    /// </summary>
+    public static int CutOutDepth(BatteryChemistry chemistry, BatteryState state, int previousDepth, bool charging)
+    {
+        if (!StorageBatteryRule.Supplies(state, chemistry)) return 1;
+        double margin = Math.Max(0, RestartShare(chemistry) - chemistry.CutoffShare);
+        return ChargeReserveRule.Depth(state.Charge, chemistry.CutoffShare, 1, previousDepth, charging, headroom: 0, recoveryMargin: margin);
+    }
 }

@@ -255,6 +255,64 @@
       "slices": [
         "ll-s1"
       ]
+    },
+    {
+      "id": "ms-radiator-fan",
+      "question": "Keep the generator halls' two-speed radiator fan upgrade, and at what figures?",
+      "context": "The first building upgrade that changes a machine's figure. The radiator cools 35% harder: at full load the coolant settles about 44 °C above the room rather than 60, and an overheated hall starts again sooner. Small hall: 15 steel, 1 component; large hall: 30 steel, 2 components. It draws no power of its own.",
+      "options": [
+        {
+          "id": "keep",
+          "label": "Keep as built",
+          "detail": "35% harder cooling, the costs above, no draw of its own"
+        },
+        {
+          "id": "draw",
+          "label": "Keep, with a small draw",
+          "detail": "The fan takes some of the hall's own output while it runs fast"
+        },
+        {
+          "id": "stronger",
+          "label": "Keep, stronger and dearer",
+          "detail": "About 60% harder cooling, at twice the cost"
+        },
+        {
+          "id": "drop",
+          "label": "Drop it",
+          "detail": "Upgrades that move a figure stay for later machines"
+        }
+      ],
+      "lean": "keep",
+      "why": "It shows on the Machine tab at once, costs little, and a fan's draw is small beside a hall's output",
+      "from": "docs/development/machine-systems.md",
+      "asked": "2026-12-19",
+      "slices": [
+        "ms-s3.2"
+      ]
+    },
+    {
+      "id": "ms-rtg-hot-room",
+      "question": "Should a hot room lower a radioisotope generator's output?",
+      "context": "A real thermoelectric generator gives less as its cold side warms, as the gap across it narrows. Today the Machine tab only shows the room's air; the output follows the fuel alone.",
+      "options": [
+        {
+          "id": "yes-small",
+          "label": "Yes, a little",
+          "detail": "A few per cent less in a hot room, more in a cold one; shown on the Machine tab"
+        },
+        {
+          "id": "no",
+          "label": "No",
+          "detail": "Output follows the fuel only, as now"
+        }
+      ],
+      "lean": "yes-small",
+      "why": "Real physics, small enough not to upset a colony, and it gives the room's reading a reason",
+      "from": "docs/development/machine-systems.md",
+      "asked": "2026-12-19",
+      "slices": [
+        "ms-s3"
+      ]
     }
   ]
 }

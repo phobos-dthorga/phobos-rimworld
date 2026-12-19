@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "ms",
+    "title": "One systems model for vehicles and buildings",
+    "records": ["docs/development/machine-systems.md"],
+    "since": {"PhobosFramework": "0.795.0", "PhobosRadioFramework": "0.523.0", "PhobosVehicles": "0.169.0"}
+  },
+  "slices": [
+    {
+      "id": "ms-s1",
+      "name": "The core move: the integrator, specs, inputs, wear and one log move into the core",
+      "state": "firm",
+      "go": {"date": "2026-12-12", "words": "power and the chipper first, heat as a system of the model, a cost limit set after measuring"},
+      "rows": ["MS1-MS3", "MS9", "MS10"],
+      "built": [{"mod": "PhobosFramework", "version": "0.625.0"}]
+    },
+    {
+      "id": "ms-s2",
+      "name": "The building comp: inputs, effects, shedding, the one alert and a Machine tab for every machine",
+      "state": "firm",
+      "go": {"date": "2026-12-12", "words": "power and the chipper first, heat as a system of the model, a cost limit set after measuring"},
+      "after": ["ms-s1"],
+      "rows": ["MS4-MS8", "MS11"],
+      "pieces": [
+        {"id": "ms-s2.1", "name": "The machine comp, first run on the wood chipper", "rows": ["MS4", "MS5", "MS6"],
+         "built": [{"mod": "PhobosFramework", "version": "0.629.0"}]},
+        {"id": "ms-s2.2", "name": "Parts by role, a building's own draw, shedding, the one alert, a tab for every machine", "rows": ["MS6", "MS8", "MS10", "MS11"],
+         "built": [{"mod": "PhobosFramework", "version": "0.631.0"}]}
+      ]
+    },
+    {
+      "id": "ms-s3",
+      "name": "The first machines: power and the chipper, with heat",
+      "state": "firm",
+      "go": {"date": "2026-12-12", "words": "power and the chipper first, heat as a system of the model, a cost limit set after measuring"},
+      "after": ["ms-s2"],
+      "rows": ["MS7", "MS13", "MS14"],
+      "pieces": [
+        {"id": "ms-s3.1", "name": "The power-net ledger and the generator hall", "rows": ["MS7", "MS14"],
+         "built": [{"mod": "PhobosFramework", "version": "0.722.0"}]},
+        {"id": "ms-s3.2", "name": "Radioisotope generators, stations' standby batteries, and upgrades that change a machine's parameters", "rows": ["MS14"],
+         "built": [{"mod": "PhobosFramework", "version": "0.795.0"}, {"mod": "PhobosRadioFramework", "version": "0.523.0"}]}
+      ]
+    },
+    {
+      "id": "ms-s4",
+      "name": "Reactions inside: plants as one kind of system, with one log, alert and mending rule",
+      "state": "firm",
+      "go": {"date": "2026-12-18", "words": "You know me, I always go all-in where it's reasonable"},
+      "after": ["ms-s3"],
+      "waits": ["the tank farm's current work to settle"],
+      "rows": ["MS12"]
+    },
+    {
+      "id": "ms-s5",
+      "name": "Then decide whether other mods' and the game's buildings follow",
+      "state": "firm",
+      "after": ["ms-s6"],
+      "waits": ["the owner's word, with the figures"]
+    },
+    {
+      "id": "ms-s6",
+      "name": "Measure: a cost line for each kind of machine",
+      "state": "firm",
+      "waits": ["the owner's go for each new recording: a chipper at work, a running computer, a generator hall and a Chemistry works"],
+      "rows": ["MS15"]
+    },
+    {
+      "id": "ms-s7",
+      "name": "What the excavator needs: sound and signs in the core, hydraulics as one body, wearing tools, the balance rule, one question for power to work",
+      "state": "firm",
+      "go": {"date": "2026-12-18", "words": "You know me, I always go all-in where it's reasonable"},
+      "built": [{"mod": "PhobosFramework", "version": "0.784.0"}, {"mod": "PhobosVehicles", "version": "0.166.0"}, {"mod": "PhobosRadioFramework", "version": "0.521.0"}]
+    },
+    {
+      "id": "ms-s8",
+      "name": "The candidates measured after step 4, in their order, radio last",
+      "state": "firm",
+      "after": ["ms-s6"]
+    }
+  ]
+}

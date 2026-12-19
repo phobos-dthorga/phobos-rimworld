@@ -83,6 +83,20 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
     Phobos.Framework.Sounds.CompPhobosLoud? loud;
     /// <summary>Its inside's comp, or null (a cache of its own comp, not saved).</summary>
     Phobos.Framework.Insides.CompPhobosWalkIn? walkIn;
+    /// <summary>Its upgrades' comp, or null (a cache of its own comp, not saved).</summary>
+    CompPhobosBuildingUpgrades? upgrades;
+    bool upgradesFound;
+
+    /// <summary>The building's upgrades, whose factors and floors move its systems' parameters (Framework 0.795.0), or null for none.</summary>
+    public CompPhobosBuildingUpgrades? Upgrades
+    {
+        get
+        {
+            if (upgradesFound) return upgrades;
+            upgradesFound = true;
+            return upgrades = parent.GetComp<CompPhobosBuildingUpgrades>();
+        }
+    }
 
     /// <summary>Its inside, for a walk-in machine (Framework 0.723.0; docs/development/walk-in-machines.md, WR1), or null.</summary>
     public Phobos.Framework.Insides.CompPhobosWalkIn? WalkIn => walkIn ??= parent.GetComp<Phobos.Framework.Insides.CompPhobosWalkIn>();
@@ -105,6 +119,27 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
 
     /// <summary>The service a builder is wanted for, or null.</summary>
     public MachineService? Service => service;
+
+    /// <summary>Whether a system's card is shown on the Machine tab now, by its place in <see cref="States"/> (Framework 0.795.0).</summary>
+    public bool Shown(int system)
+    {
+        EnsureStates();
+        return states![system].Spec.Worker.Shown(reading[system]);
+    }
+
+    /// <summary>Whether its Machine tab has anything to show: a system shown, parts to fit, or a log (Framework 0.795.0).</summary>
+    public bool AnythingShown
+    {
+        get
+        {
+            EnsureStates();
+            for (int s = 0; s < states!.Count; s++)
+            {
+                if (states[s].Spec.Worker.Shown(reading[s])) return true;
+            }
+            return PartKit != null || Log.lines.Count > 0;
+        }
+    }
 
     // ---- What a building reads (MS5) ----
 
@@ -216,6 +251,28 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
         Look();
     }
 
+    /// <summary>
+    /// An upgrade fitted or taken off (Framework 0.795.0): one that moves a parameter changes what its systems read, so the machine is looked at
+    /// fully at once, its derived readings worked out again, and it is not left resting on figures that no longer hold.
+    /// </summary>
+    public override void ReceiveCompSignal(string signal)
+    {
+        base.ReceiveCompSignal(signal);
+        if (signal != CompPhobosBuildingUpgrades.ChangedSignal || states == null) return;
+        rest.Break();
+        for (int s = 0; s < states.Count; s++) states[s].Spec.Worker.UpdateDerived(reading[s]);
+        if (Upgrades is { } fitted && Seen.Wants("machines.upgrade-moves", parent))
+        {
+            foreach (PhobosBuildingUpgradeDef def in fitted.Fitted)
+            {
+                if (!def.MovesParameters) continue;
+                Seen.Note("machines.upgrade-moves", parent, def.defName, parent.def.defName);
+                break;
+            }
+        }
+        if (parent.Spawned) UpdateNow();
+    }
+
     public override void CompTick()
     {
         base.CompTick();
@@ -230,7 +287,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
         {
             bool powered = PowerOn;
             // A generator giving power never rests: its fuel is burned at its looks (Framework 0.722.0).
-            bool still = workedTicks == 0 && powered == lastPowered && !Generating;
+            bool still = workedTicks == 0 && powered == lastPowered && !(IsGenerator && Generating);
             lastPowered = powered;
             // A generator giving power is heard while it runs (Framework 0.723.0): the hall's Def gave it a loudness from 0.722.0, which nothing
             // told it was running, so nobody heard it.
@@ -916,6 +973,16 @@ public class BuildingContext : MachineContext
     public readonly CompPhobosMachine Comp;
 
     public BuildingContext(CompPhobosMachine comp, MachineSystemState machine) : base(comp, machine) => Comp = comp;
+
+    /// <summary>
+    /// A parameter as the building's fitted upgrades leave it (Framework 0.795.0; the finishing plan's step 2): their factors and floors, in a
+    /// vehicle fitting's words, on what the system declares. A parameter the system does not declare reads nought, as a vehicle's does.
+    /// </summary>
+    public override float Parameter(string name)
+    {
+        if (!Machine.Parameters.TryGetValue(name, out double value)) return 0f;
+        return Comp.Upgrades is { } upgrades ? upgrades.Parameter(Machine.Spec.defName, name, (float)value) : (float)value;
+    }
 }
 
 /// <summary>

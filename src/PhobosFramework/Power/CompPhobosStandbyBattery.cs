@@ -45,8 +45,12 @@ public class CompPhobosStandbyBattery : ThingComp
     BatteryState state = BatteryState.New;
     int level;
     bool warnedLow, warnedFreezing, warnedWorn, onBattery;
-    /// <summary>It cut out and waits for some charge before it gives power again (0.440.0).</summary>
-    bool recovering;
+    /// <summary>
+    /// Whether it cut out and waits for some charge before it gives power again (0.440.0), as a depth of the shared stored-charge rule since
+    /// 0.795.0 (<see cref="SteadySourceRule.CutOutDepth"/>): 1 out, 0 giving. Saved as PhobosStandbyBattery_ShedDepth; a save from before
+    /// has PhobosStandbyBattery_Recovering, read once as 1 or 0.
+    /// </summary>
+    int shedDepth;
     float chargerWallWatts, gridWatts;
     /// <summary>The steady source's watts, read again when an upgrade changes; below 0 for not read yet.</summary>
     float steadyWatts = -1f;
@@ -62,7 +66,7 @@ public class CompPhobosStandbyBattery : ThingComp
     public PhobosBatteryChemistryDef? Chemistry => PhobosBatteryChemistryDef.ForLevel(level);
 
     /// <summary>Whether a battery is fitted and gives power now: above its cut-off, not cracked, and not waiting for some charge after cutting out.</summary>
-    public bool Supplies => !recovering && Chemistry is { } def && StorageBatteryRule.Supplies(state, def.Chemistry);
+    public bool Supplies => shedDepth == 0 && Chemistry is { } def && StorageBatteryRule.Supplies(state, def.Chemistry);
 
     /// <summary>The watts of its steady source, 0 for none (0.440.0).</summary>
     public float SteadyWatts => steadyWatts >= 0f ? steadyWatts : steadyWatts = parent.TryGetComp<CompPhobosBuildingUpgrades>()?.Figure(Props.steadyFigure, 0f) ?? 0f;
@@ -74,6 +78,12 @@ public class CompPhobosStandbyBattery : ThingComp
     public float GridWatts => gridWatts;
 
     public BatteryState State => state;
+
+    /// <summary>How cold-soaked it is now, 0 to 1, for its machine's readings (0.795.0): its frost by its room's air and its charge; 0 with no battery.</summary>
+    public float Frost => Chemistry is { } def && parent.Spawned ? (float)StorageBatteryRule.Frost(def.Chemistry, parent.AmbientTemperature, state.Charge) : 0f;
+
+    /// <summary>Whether a battery or a steady source is fitted: its machine's card shows only then (0.795.0).</summary>
+    public bool Fitted => Chemistry != null || SteadyWatts > 0f;
 
     public static CompPhobosStandbyBattery? For(Thing thing) => thing.TryGetComp<CompPhobosStandbyBattery>();
 
@@ -127,7 +137,8 @@ public class CompPhobosStandbyBattery : ThingComp
         if (now == level) return;
         level = now;
         state = BatteryState.New;
-        warnedLow = warnedFreezing = warnedWorn = onBattery = recovering = false;
+        warnedLow = warnedFreezing = warnedWorn = onBattery = false;
+        shedDepth = 0;
         chargerWallWatts = 0f;
     }
 
@@ -170,7 +181,7 @@ public class CompPhobosStandbyBattery : ThingComp
         chargerWallWatts = (float)(stored / Mathf.Max(0.01f, def.chargerEfficiency));
         gridWatts += chargerWallWatts;
         bool supplied = Supplies;
-        double capacityBefore = state.Capacity;
+        double capacityBefore = state.Capacity, chargeBefore = state.Charge;
 
         state = StorageBatteryRule.Step(state, new BatteryStep(hours, loadWatts, offered, own, def.NominalWattHours, celsius, wear, freeze), chemistry);
 
@@ -178,6 +189,8 @@ public class CompPhobosStandbyBattery : ThingComp
         if (solar > 0 && Seen.Wants("framework.standby-battery.solar", parent)) Seen.Note("framework.standby-battery.solar", parent);
         if (gridCarries && offered > 0 && stored <= 0 && state.Charge < 1 && StorageBatteryRule.ColdChargeShare(chemistry, celsius) <= 0
             && Seen.Wants("framework.standby-battery.cold-no-charge", parent)) Seen.Note("framework.standby-battery.cold-no-charge", parent);
+        // Cut out and back in by the shared stored-charge rule (0.795.0): one rank, the building its only load. Charging is the charge rising this step.
+        shedDepth = SteadySourceRule.CutOutDepth(chemistry, state, shedDepth, state.Charge > chargeBefore);
         Notices(def, chemistry, loadWatts, supplied, capacityBefore, celsius, freeze);
     }
 
@@ -185,8 +198,6 @@ public class CompPhobosStandbyBattery : ThingComp
         bool freeze)
     {
         string building = parent.LabelShort;
-        if (!StorageBatteryRule.Supplies(state, chemistry)) recovering = true;
-        else if (state.Charge >= SteadySourceRule.RestartShare(chemistry)) recovering = false;
         bool supplies = Supplies;
         // Taking over from the grid, once an outage.
         if (loadWatts > 0f && supplies && !onBattery)
@@ -256,10 +267,67 @@ public class CompPhobosStandbyBattery : ThingComp
         Scribe_Values.Look(ref capacity, "PhobosStandbyBattery_Capacity", 1);
         Scribe_Values.Look(ref crack, "PhobosStandbyBattery_Crack", 0);
         Scribe_Values.Look(ref warnedWorn, "PhobosStandbyBattery_WarnedWorn", false);
-        Scribe_Values.Look(ref recovering, "PhobosStandbyBattery_Recovering", false);
+        Scribe_Values.Look(ref shedDepth, "PhobosStandbyBattery_ShedDepth", -1);
+        if (Scribe.mode == LoadSaveMode.LoadingVars && shedDepth < 0)
+        {
+            // A save from before 0.795.0: its flag, read here and written as a depth from now on.
+            bool wasRecovering = false;
+            Scribe_Values.Look(ref wasRecovering, "PhobosStandbyBattery_Recovering", false);
+            shedDepth = wasRecovering ? 1 : 0;
+        }
         Scribe_Values.Look(ref onBattery, "PhobosStandbyBattery_OnBattery", false);
         Scribe_Values.Look(ref warnedLow, "PhobosStandbyBattery_WarnedLow", false);
         Scribe_Values.Look(ref warnedFreezing, "PhobosStandbyBattery_WarnedFreezing", false);
         if (Scribe.mode == LoadSaveMode.LoadingVars) state = new BatteryState(charge, capacity, crack);
     }
+}
+
+/// <summary>Which of a standby battery's figures a reading of its machine shows (Framework 0.795.0).</summary>
+public enum StandbyReading
+{
+    /// <summary>Its charge, 0 to 1.</summary>
+    Charge,
+    /// <summary>What it holds against new, 0.2 to 1: its ageing, from deep drains and sitting run down.</summary>
+    Capacity,
+    /// <summary>How cold-soaked it is, 0 to 1: the cold and how empty it is.</summary>
+    Frost,
+    /// <summary>How far it has cracked from freezing, 0 to 1.</summary>
+    Crack,
+    /// <summary>What its radioisotope cell gives, in watts.</summary>
+    CellWatts,
+}
+
+/// <summary>
+/// A building's standby battery read by its machine (Framework 0.795.0; docs/development/machine-systems.md, the finishing plan's step 2): its
+/// charge, its ageing, its frost and cracking, and its cell. Every figure is the battery's own (<see cref="CompPhobosStandbyBattery"/>), saved
+/// where it always was; the reading only shows it, with its two days of graphs.
+/// </summary>
+public class Input_StandbyBattery : Machines.MachineInput
+{
+    public StandbyReading reading;
+
+    protected override float Raw(Machines.MachineContext context)
+    {
+        if (context.Host.Thing is not ThingWithComps thing || CompPhobosStandbyBattery.For(thing) is not { } battery) return 0f;
+        BatteryState state = battery.State;
+        bool fitted = battery.Chemistry != null;
+        if (reading == StandbyReading.Charge && fitted && Seen.Wants("machines.standby-battery", thing))
+            Seen.Note("machines.standby-battery", thing, ((float)state.Charge).ToStringPercent(), battery.Chemistry!.defName,
+                new List<KeyValuePair<string, double>> { new("charge", state.Charge), new("capacity", state.Capacity) });
+        return reading switch
+        {
+            StandbyReading.Charge => fitted ? (float)state.Charge : 0f,
+            StandbyReading.Capacity => fitted ? (float)state.Capacity : 0f,
+            StandbyReading.Frost => battery.Frost,
+            StandbyReading.Crack => fitted ? (float)state.Crack : 0f,
+            _ => battery.SteadyWatts,
+        };
+    }
+}
+
+/// <summary>The standby battery's system: shown on the Machine tab only while a battery or a cell is fitted (Framework 0.795.0).</summary>
+public class StandbyBatteryWorker : Machines.MachineSystemWorker
+{
+    public override bool Shown(Machines.MachineContext context) =>
+        context.Host.Thing is ThingWithComps thing && CompPhobosStandbyBattery.For(thing) is { Fitted: true };
 }
