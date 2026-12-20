@@ -3,6 +3,8 @@
 **Status (20 Dec 2026):** a design only; research and record. Rows LC1 to LC48, eight slices (`lc-s1` to `lc-s8`) in
 `config/designs/lc.json`. **The owner answered all fifteen cards the same day** ([their answers](#the-owners-answers-to-the-cards)), so
 no card is open. Every slice waits on a go, and each build is its own session. The first slice, `lc-s1`, is a fix for a fault the owner met in play and can go ahead of everything else.
+**`lc-s1` planned the same day** ([its plan](#lc-s1-planned)): the likely cause of the wrong package was found in the code (LC6), a row
+added for it (LC6a), and four `lc-s1-` cards asked. Nothing is built; it waits on a go.
 
 **Where it came from:** the owner's brief of 20 Dec 2026 [O]: planned satellite launches "don't launch from the correct silo. It seems
 completely random what satellite silo is chosen ... and therefore what satellite package you will end up with"; the planner "needs to
@@ -27,8 +29,10 @@ ahead"; and "let's make this a research and record purview! When it comes to imp
 - **The screen's window patches nothing on the world map**, and its short tab uses the game's own tab on the world's info pane (LC16). Eleven mods in the owner's list already patch the world interface [tool].
 - **Saved names stay.** The planner's saved plans, the silo's saved load and every `Phobos.Framework.Space` name promised in
   [stability](../modding/stability.md) keep their names; what is replaced is marked obsolete, never removed (LC14).
-- **A wrong package going up is not explained yet** (LC6): as the code stands, an ordered launch from a silo holding another kind is
-  refused. The fix session reads the owner's `Player.log` for how one launched.
+- **The likely cause of the wrong package: nobody chooses what a silo holds** (LC6, found while planning `lc-s1`) [code]. A silo takes
+  any of the seven satellites as its "fuel", one at a time, and haulers keep it filled with whichever satellite they reach first. With
+  several kinds in store, which kind lands in which silo is down to where the haulers are. An ordered launch from a silo holding
+  another kind is still refused; the silo's own button launches whatever is in it.
 
 ## The owner's choices
 
@@ -129,10 +133,76 @@ A fix in the present planner, ahead of the new screen, so the owner's next launc
 | LC3 | **A trial starts where it can launch** | A new trial takes the first silo that holds its kind; choosing a kind moves it to one that holds that kind, and choosing a silo sets the kind to what it holds. With none loaded, it says so and keeps the player's choice |
 | LC4 | **A plan keeps the package** | The kind and the Def names of the parts fitted, saved under new keys beside the old. An older plan loads with no parts named, and matches any package of its kind, as today |
 | LC5 | **A mismatch is said at once, where the player looks** | A plan whose silo holds something else shows amber on its line with "holds a telescope, wants a linear satellite", from the moment it is true, and offers the silos that do hold it. The daily message stays |
-| LC6 | **Find how a wrong package went up** | Read the owner's `Player.log` for the launches and holds around it. Two ways the code allows: the silo's own Launch button, pressed after a hold, launches whatever is loaded; and a load never noted falls back to the silo's default payload (`CompPhobosLauncher.LoadedPayload`). Whatever is found gets its row in [the mistakes page](../modding/mistakes.md) |
+| LC6 | **Find how a wrong package went up** | Read the owner's `Player.log` for the launches and holds around it. Two ways the code allows: the silo's own Launch button, pressed after a hold, launches whatever is loaded; and a load never noted falls back to the silo's default payload (`CompPhobosLauncher.LoadedPayload`). Whatever is found gets its row in [the mistakes page](../modding/mistakes.md). **Found while planning** [code]: see [LC6, what was found](#lc6-what-was-found); a third way, and likely the main one, is that haulers choose what each silo holds. Each launch now writes one line to the log (LC6b) |
+| LC6a | **Each silo says what it takes** [A, card `lc-s1-silo-load`] | Added while planning. A **Load** button on the silo, as a launch bay's load button already works (`CompPhobosLaunchBay.Chosen`): "any satellite" (today's behaviour, the default for every silo already built) or one kind. Haulers bring only that kind. A silo holding another kind keeps it until it launches, and the menu (LC2) says it "holds a telescope, takes linear satellites" |
+| LC6b | **Each launch leaves a line in the log** [A, card `lc-s1-launch-line`] | Added while planning. One line in `Player.log` for each satellite launch: the home, the silo's number, what went up and its parts, whether the load was noted or the default, and whether a plan, the silo's button or something else launched it. Launches are rare, so the cost is nothing to speak of. The next wrong package can then be traced, which this one cannot be |
 
 **The four questions.** Lets the player see which pad holds what before planning. Stops a plan silently waiting on a pad that can
 never serve it. Changes planning from guessing to choosing. Noticed by: the plan's letter and messages, which now name the pad.
+
+#### lc-s1, planned
+
+Planned on 20 Dec 2026 by a planning session, from the code as it stood at `32305231d`. **Nothing here is built**, and the slice waits on
+the owner's go. Choices still open are the four `lc-s1-` cards in `config/decisions.json`; the plan below follows each card's lean, and
+says where an answer would change it.
+
+##### LC6, what was found
+
+**The log cannot say.** The owner's `Player.log` is from a fresh start, with no launch in it, and our code writes nothing to the log when a
+satellite goes up (a seen-in-play note is kept once for each kind of event, not for each launch) [tool: `triage-log.py`, all levels,
+20 Dec 2026]. So the cause is read from the code, and LC6b makes the next one traceable.
+
+**What the code allows** [code]:
+
+| # | The way | Where | Does it fit what the owner saw? |
+| --- | --- | --- | --- |
+| 1 | **Haulers choose what each silo holds.** The silo's fuel filter allows all seven satellites, it holds one, and it refills itself (auto-refuel on). The game gives no way to limit a single building's fuel. Haulers bring the satellite their search reaches first | `PhobosRadio_LaunchSilo`, `mods/PhobosRadioFramework/Common/Defs/Satellites.xml`; the game's `RefuelWorkGiverUtility.FindBestFuel` | **Best fit.** "Completely random what satellite silo is chosen ... and therefore what satellite package you will end up with". The save's nine silos hold four kinds, and the first silo built holds a telescope |
+| 2 | **The silo's own Launch button** launches whatever is in it, with no plan asked | `CompSatelliteSilo.CompGetGizmosExtra` | Fits if a held plan was "helped" by hand from the wrong silo, which nothing on screen warned against |
+| 3 | **A load never noted reads as the plain satellite.** Our refuel patch notes the item only through `CompRefuelable.Refuel(List<Thing>)`. Fuel added any other way (dev mode's fill, another mod) is unnoted, and the silo launches its default payload | `CompPhobosLauncher.LoadedPayload` and `Launch`, `src/PhobosFramework/Space/SpaceLaunch.cs` | Possible, but rarer |
+| 4 | **A plan matches by kind only.** Parts fitted to the satellite are not kept by the plan, so two linear satellites with different parts are one to it | `SpacePlannedLaunch` | A wrong *package*, if not a wrong kind |
+
+**Not a way:** a planned launch from a silo holding another kind does not go up; it is refused and waits a day (`Refusal` in
+`WorldComponent_PhobosSatellitePlans`). Way 1 goes on [the mistakes page](../modding/mistakes.md#a-building-loaded-with-whichever-item-comes-first).
+
+##### What it builds, file by file
+
+Business logic in services, the window only reads and delegates (the root's rule). Kit pieces go in the Framework, the Radio's words and
+its silo in the Radio.
+
+| Row | File | What changes |
+| --- | --- | --- |
+| LC1 | `src/PhobosFramework/Space/SpaceLaunch.cs` | `CompPhobosLauncher` gains a **pad number** and an optional **name**. The number is given the first time the launcher is seen on its map (spawn or load): the lowest number no other launcher of that map holds. It is saved under a new key, and never changes while that launcher stands [A, card `lc-s1-pad-number`]. The name is set by a **Rename** button (the game's `Dialog_Rename`, the comp implementing `IRenameable`). `PadLabel` gives "3" or "3 · Gamma". Saved keys: `numberSaveKey` and `nameSaveKey` on the props, defaulting to `PhobosLauncherNumber` and `PhobosLauncherName`, so no older save or other mod's launcher is touched |
+| LC1 | same | The number drawn over the pad on the colony map (`DrawGUIOverlay`), only while the silo is selected or the planner is open. Nothing drawn otherwise |
+| LC1 | `src/PhobosRadio/Space/SatellitePlans.cs` | The plan's letter, its hold message and the gone message name the pad: "silo 3 at Amber Eyrie" |
+| LC2 | new `src/PhobosRadio/Space/SiloLines.cs` (a service) | `SiloLines.Line(Building)`: number and name, what it holds and its parts, whether the load was noted or reads as the default, what it takes (LC6a), and the refusal's words if it cannot launch now. The planner's silo menu shows one row each, greyed with the reason when it cannot launch, never hidden |
+| LC3 | `SatellitePlans.cs` (`SatelliteChoices`, `TrialSatellite`) | `SatelliteChoices.SiloFor(kind)`: the lowest-numbered silo holding that kind, else null. A new trial starts on a silo that holds something, with the kind it holds. `SetKind` moves the silo to one that holds that kind when there is one. `SetSilo` sets the kind to what the silo holds. With none holding the chosen kind, the trial keeps the player's choice and its silo button says "none holds this" in amber |
+| LC4 | `src/PhobosFramework/Space/SpacePlans.cs` | `SpacePlannedLaunch` gains `fitted`, the Def names of the parts, saved under `protected virtual string FittedKey`, defaulting to `PhobosSpaceLaunch_Fitted`. It is a new property, so `SpaceLaunchKeys` keeps its constructor and other mods built against it still load (the [stability](../modding/stability.md) promise). An older plan loads with `fitted` empty, and matches any package of its kind, as today. A new Framework function, `SpacePlans.Matches(CompPhobosLauncher, item, fitted)`, decides a match for both the refusal and the warning (LC5), and `lc-s2`'s match can reuse it. How strictly parts must match: card `lc-s1-parts-match`, lean exactly |
+| LC4 | `SatellitePlans.cs` (`Plan`) | Planning from a trial saves the parts the trial's silo holds now |
+| LC5 | `SiloLines.cs`, `Window_SatellitePlanner.cs` (`DrawPlans`) | `SiloLines.Mismatch(PlannedLaunch)`: null, or "silo 1 holds a telescope, wants a linear satellite". The plan's line shows it in amber, with a button for each silo that does match ("Move to silo 4"), which re-points the plan through a service call. Worked out when the Plans view is drawn, for each plan's one silo: a few plans, a few reads. The daily message stays, naming the pad |
+| LC6a | `CompSatelliteSilo.cs`, a new patch in `src/PhobosRadio/Space/` | A **Load** button: "any satellite" or one kind, saved under `PhobosSiloTakes` (null is "any", which every existing silo loads as). A postfix on `RefuelWorkGiverUtility.FindBestFuel` returns nothing for a silo whose choice the found satellite is not, and searches again for the chosen kind alone. No other mod in the owner's list patches `FindBestFuel` [tool: `query-patches.py who "RefuelWorkGiverUtility.*"`: only `CanRefuel` is patched, by two Vanilla Expanded mods and Prison Labor]. Whether this belongs here or waits for `lc-s2`'s missions: card `lc-s1-silo-load` |
+| LC6b | `src/PhobosRadio/Space/Satellites.cs` (`Launch`) | One `Log.Message` line for each launch, as LC6b says. The caller says why it launched, so the line can say "by plan", "by the silo's button" or "by another mod" |
+| all | `mods/PhobosRadio/Common/Languages/English/Keyed/` | The new words: pad labels, the menu's rows, the mismatch, the Load and Rename buttons, the "none holds this" line. The log line stays in English, since the log is for us |
+
+**The order to build it in:** LC6b first (the log line, so the owner's next launch is traced), then LC1 and LC2 (seeing), LC6a (choosing),
+LC3 and LC5 (the planner using them), LC4 last (the only save-format change, beside the old keys).
+
+**For other modders:** the pad number and name, `SpacePlans.Matches` and `FittedKey` are kit pieces, each with a "For modders" line in the
+Framework's changelog and a line in [the satellite kit's record](satellite-kit.md). `SiloLines` and the Load button are the Radio's.
+**What a next game would need:** the numbering and the match are game-free; the hauler's search and the map label are RimWorld's.
+
+**Cost** [A, to be measured by the radio's rule]: nothing new per tick. The pad number is given once per launcher. The map label is drawn
+only while a silo is selected or the planner is open. The menu and the mismatch are worked out while the planner is open, for nine silos
+and a few plans. The refuel postfix costs one comp lookup each time a hauler looks for fuel for any building, as our refuel prefix already
+does, plus a second search only for a silo with a choice set.
+
+**Saves:** safe to add mid-game. New keys only, beside the old: an older silo gets a number on load and takes "any satellite"; an older
+plan has no parts and matches by kind. Removing the Radio drops the keys, as the game drops any unknown key.
+
+**Settings:** none added, removed or changed.
+
+**Tests for the owner, once built** (each a row in the test list then): the menu shows nine numbered silos with what each holds; a new
+trial starts on a silo holding its kind; a plan from a silo holding something else shows amber at once and offers the right silo; a silo
+set to "linear satellite" is filled only with linear satellites; a launch writes its line in `Player.log`.
 
 ### Part B. One launch point, one mission (`lc-s2`)
 
@@ -264,8 +334,8 @@ By the radio's rule, a design states its cost before it is built, and each slice
 
 ## Saves and removal
 
-- **Safe to add mid-game**: missions load from the present planned launches; pad numbers are worked out from build order and saved
-  only once the player renames one.
+- **Safe to add mid-game**: missions load from the present planned launches; pad numbers are given the first time each launcher
+  is seen, by the order built, and saved (the `lc-s1` plan; card `lc-s1-pad-number`).
 - **Removing the Radio or the Framework** leaves the missions' entries behind, which the game drops, as the planner's do today.
 - **Nothing of the player's is moved or deleted** to fit a new rule: a plan pinned to a silo stays pinned.
 
@@ -275,7 +345,7 @@ In `config/designs/lc.json`. Each is its own session.
 
 | Slice | What | Rows | Waits on |
 | --- | --- | --- | --- |
-| `lc-s1` | The silo fix, in the present planner | LC1 to LC6 | A go |
+| `lc-s1` | The silo fix, in the present planner; planned ([its plan](#lc-s1-planned)) | LC1 to LC6b | A go; the four `lc-s1-` cards |
 | `lc-s2` | Launch points and missions, in the Framework | LC7 to LC14 | A go |
 | `lc-s3` | The kit map and the spare-time budget; the mail moved onto it | LC38 to LC44 | A go |
 | `lc-s4` | The other kit pieces | LC32 to LC37 | A go |
@@ -317,7 +387,8 @@ in outline; passes, cover hours and the planet's coasts are stand-ins, and the p
 
 ## Limits and unknowns
 
-- **How a wrong package went up is not known** (LC6).
+- **How the owner's wrong package went up is reasoned from the code, not seen** (LC6): nothing in play recorded it. Haulers choosing
+  what each silo holds is the best fit; LC6b's log line will show the next one.
 - **Homes on different tiles do give different orbits**, so a mission names its home; only pads within one home are interchangeable.
 - **A boat's place at a future time is a promise, not a fact** (LC25): the screen says which it used.
 - **The panel's fit beside other mods' world screens is reasoned from their patches, not seen** (LC16).

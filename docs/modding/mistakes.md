@@ -57,6 +57,7 @@ still waiting to be fixed when written up here.
 | A letter's "Yes" still works after what it asks about is gone, and then nothing happens | The answer never looks again at what it asks about | Grey the answer with the reason, and refuse in the service as well |
 | Something saved inside your object is `null` for a moment during a load, in a save from before you added it | The game reads a missing node as `null`, and your fallback runs only after the load | Make the fallback while loading, right after the `Scribe_Deep` line |
 | A building that should turn into another thing is simply gone | It was destroyed before the new thing was placed, and placing it failed | Take it off the map first, keep it, and put it back if placing fails; try again later |
+| Each of several alike buildings ends up holding a different item, seemingly at random | Its "fuel" filter allows several items, and haulers bring whichever they reach first | Let the player choose what each building takes, and show what each holds |
 
 ## Red errors when another mod is missing
 
@@ -759,6 +760,24 @@ does not tick needs something else to do this: ours is a game component.
 
 **Ours:** D'thorga Framework's staged build, the strategic submarine's frame, found by the mid-work review of 20 Dec 2026 and fixed in
 Framework 0.804.5 (`StagedBuildsGivingWay`).
+
+## A building loaded with whichever item comes first
+
+**What you see.** Several buildings of one kind are each meant to hold one of a few different items (here, satellites in launch silos).
+Each ends up holding a different item, and which one looks random. The player plans around one building and finds it holds the wrong
+thing.
+
+**Why.** The building takes its items as fuel, through `CompRefuelable`, whose fuel filter allows every item it can hold. The filter
+belongs to the Def, so the game gives the player no way to limit one building. With auto-refuel on, haulers keep it filled through
+`RefuelWorkGiverUtility.FindBestFuel`, which takes the nearest allowed item it can reach. With several kinds in store, where the haulers
+are decides what each building gets.
+
+**The fix.** Let each building say what it takes (a choice saved on its comp, with "any" as the default), and narrow the hauler's search
+to it; a launch bay in D'thorga Framework does this with its chosen load. Show what each building holds wherever the player picks one.
+
+**Ours:** D'thorga Radio's satellite launch silo, where the owner found it "completely random what satellite silo is chosen". The cause was found
+by reading the code while planning the fix on 20 Dec 2026 ([launch control](../development/launch-control.md#lc6-what-was-found), LC6);
+nothing in play recorded which launch went wrong. The fix is planned as LC6a and waits on a go.
 
 ## Catching these before players do
 
