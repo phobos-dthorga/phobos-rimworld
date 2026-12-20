@@ -897,6 +897,19 @@
       "pattern": "\"PhobosVehicleSystems_(?:Tip|Grab)(?:StopFirst|NoFuel|Controls)\"\\s*\\.Translate",
       "files": ["src/PhobosFramework.Vehicles/**/*.cs", "src/PhobosFramework.Vehicles.*/**/*.cs"],
       "strings": true
+    },
+    {
+      "id": "colonist-order-menu",
+      "rule": "A right-click order for the player's own people, drafted or not, derives from the one base that says who may be given it, and finds who can reach the place and sends them through one helper (the owner's card rv-merge-right-click, 20 Dec 2026), so a fix to one order reaches them all.",
+      "use": "FloatMenuOptionProvider_PhobosColonistOrder (MayGo to narrow who), ColonistOrders.CanReach and ColonistOrders.Send (src/PhobosFramework/UI/ColonistOrders.cs)",
+      "pattern": "Faction\\s*==\\s*Faction\\.OfPlayer\\s*&&\\s*base\\.SelectedPawnValid|ValidSelectedPawns\\.Where\\([^;]*CanReach",
+      "files": ["src/**/*.cs"],
+      "except": [
+        {
+          "path": "src/PhobosFramework/UI/ColonistOrders.cs",
+          "why": "the one base and helper themselves"
+        }
+      ]
     }
   ]
 }

@@ -2,32 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "rv-merge-right-click",
-      "question": "Should the five right-click providers share one drafted-or-not block and one \"who can reach\" loop?",
-      "context": "Walk-ins, hull hatches, cabins and two talk orders each build their right-click options with the same check of whether the colonist is drafted, then the same loop over who can reach the spot.",
-      "options": [
-        {
-          "id": "now",
-          "label": "Gather it now",
-          "detail": "One shared piece, every copy moved to it, a code guard so no new copy appears; no change in play"
-        },
-        {
-          "id": "touched",
-          "label": "A guard now, the copies as touched",
-          "detail": "The guard refuses a sixth; each provider moves when it next changes"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it",
-          "detail": "Keep the copies; each is read beside its siblings when it changes"
-        }
-      ],
-      "lean": "now",
-      "why": "Five copies of menu rules drift easily, and a fix to one (a downed colonist, a locked door) should reach all",
-      "from": "docs/development/mid-work-review-2026-12-20.md",
-      "asked": "2026-12-20"
-    },
-    {
       "id": "rv-merge-def-workers",
       "question": "Should eight Defs' lazy worker getters around DefWorkers.Make become one shared helper?",
       "context": "Mail, dispatches, correspondence, identity cards, machine systems, computer jobs and main-menu windows each have the same few lines: make the Def's worker class on first use with DefWorkers.Make, and keep it.",

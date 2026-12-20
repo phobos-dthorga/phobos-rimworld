@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Incidents;
+using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Skills;
 using Phobos.Framework.WorldMap;
@@ -752,14 +753,10 @@ public class JobDriver_PhobosTalkInPerson : JobDriver
 }
 
 /// <summary>The right-click order to ask a visiting healer to advise the colony's doctors (RN49). Says why not when it cannot be done.</summary>
-public class FloatMenuOptionProvider_PhobosVisitingHealer : FloatMenuOptionProvider
+public class FloatMenuOptionProvider_PhobosVisitingHealer : FloatMenuOptionProvider_PhobosColonistOrder
 {
-    protected override bool Drafted => true;
-    protected override bool Undrafted => true;
+    // One colonist does the talking.
     protected override bool Multiselect => false;
-
-    public override bool SelectedPawnValid(Pawn pawn, FloatMenuContext context) =>
-        pawn.RaceProps.Humanlike && pawn.Faction == Faction.OfPlayer && base.SelectedPawnValid(pawn, context);
 
     protected override FloatMenuOption GetSingleOptionFor(Pawn clickedPawn, FloatMenuContext context)
     {
@@ -776,14 +773,10 @@ public class FloatMenuOptionProvider_PhobosVisitingHealer : FloatMenuOptionProvi
 }
 
 /// <summary>The right-click order to ask a trader to have another caravan sent (RN48). Says why not when it cannot be done.</summary>
-public class FloatMenuOptionProvider_PhobosAskCaravan : FloatMenuOptionProvider
+public class FloatMenuOptionProvider_PhobosAskCaravan : FloatMenuOptionProvider_PhobosColonistOrder
 {
-    protected override bool Drafted => true;
-    protected override bool Undrafted => true;
+    // One colonist does the talking.
     protected override bool Multiselect => false;
-
-    public override bool SelectedPawnValid(Pawn pawn, FloatMenuContext context) =>
-        pawn.RaceProps.Humanlike && pawn.Faction == Faction.OfPlayer && base.SelectedPawnValid(pawn, context);
 
     protected override FloatMenuOption GetSingleOptionFor(Pawn clickedPawn, FloatMenuContext context)
     {

@@ -4,6 +4,7 @@ using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Insides;
 using Phobos.Framework.Machines;
+using Phobos.Framework.Interface;
 using Phobos.Framework.Rooms;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Sounds;
@@ -748,17 +749,9 @@ public class FloatMenuOptionProvider_PhobosBoardHull : FloatMenuOptionProvider_P
         if (clickedPawn is not VehiclePawn vehicle || HullRooms.Of(vehicle) is not { } comp || vehicle.Faction != Faction.OfPlayer) return null!;
         NamedArgument name = vehicle.LabelShort.Named("VEHICLE");
         if (HullRooms.BoardRefusal(comp) is { } why) return new FloatMenuOption("PhobosHullRooms_CannotBoard".Translate(name, why.Named("REASON")), null);
-        List<Pawn> going = context.ValidSelectedPawns.Where(p => p.CanReach(vehicle, PathEndMode.Touch, Danger.Deadly)).ToList();
+        List<Pawn> going = ColonistOrders.CanReach(context, vehicle);
         if (going.Count == 0) return new FloatMenuOption("PhobosHullRooms_CannotBoard".Translate(name, "NoPath".Translate().CapitalizeFirst().Named("REASON")), null);
-        return new FloatMenuOption("PhobosHullRooms_Board".Translate(name), () =>
-        {
-            foreach (Pawn pawn in going)
-            {
-                Job job = JobMaker.MakeJob(HullRoomDefOf.PhobosHullRooms_Board, vehicle);
-                job.playerForced = true;
-                pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-            }
-        }, MenuOptionPriority.High);
+        return ColonistOrders.Send("PhobosHullRooms_Board".Translate(name), going, HullRoomDefOf.PhobosHullRooms_Board, vehicle);
     }
 }
 

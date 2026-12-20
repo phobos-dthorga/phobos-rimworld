@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using Phobos.Framework.Interface;
 using Phobos.Framework.Rules;
 using RimWorld;
 using Verse;
@@ -213,31 +214,16 @@ public class JobDriver_PhobosThroughHullHatch : JobDriver
 }
 
 /// <summary>The right-click order on a hull's hatch: go through to where it leads, or why not.</summary>
-public class FloatMenuOptionProvider_PhobosHullHatch : FloatMenuOptionProvider
+public class FloatMenuOptionProvider_PhobosHullHatch : FloatMenuOptionProvider_PhobosColonistOrder
 {
-    protected override bool Drafted => true;
-    protected override bool Undrafted => true;
-    protected override bool Multiselect => true;
-
-    public override bool SelectedPawnValid(Pawn pawn, FloatMenuContext context) =>
-        pawn.RaceProps.Humanlike && pawn.Faction == Faction.OfPlayer && base.SelectedPawnValid(pawn, context);
-
     protected override FloatMenuOption GetSingleOptionFor(Thing clickedThing, FloatMenuContext context)
     {
         if (clickedThing is not Building_PhobosHullHatch hatch || hatch.Host is not { } host) return null!;
         NamedArgument place = hatch.PlaceLabel.Named("PLACE");
         if (host.ThroughRefusal(hatch) is { } why) return new FloatMenuOption("PhobosHull_CannotGoThrough".Translate(place, why.Named("REASON")), null);
-        List<Pawn> going = context.ValidSelectedPawns.Where(p => p.CanReach(hatch, PathEndMode.OnCell, Danger.Deadly)).ToList();
+        List<Pawn> going = ColonistOrders.CanReach(context, hatch, PathEndMode.OnCell);
         if (going.Count == 0) return new FloatMenuOption("PhobosHull_CannotGoThrough".Translate(place, "NoPath".Translate().CapitalizeFirst().Named("REASON")), null);
-        return new FloatMenuOption("PhobosHull_GoThrough".Translate(place), () =>
-        {
-            foreach (Pawn pawn in going)
-            {
-                Job job = JobMaker.MakeJob(HullDefOf.PhobosHull_ThroughHatch, hatch);
-                job.playerForced = true;
-                pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-            }
-        }, MenuOptionPriority.High);
+        return ColonistOrders.Send("PhobosHull_GoThrough".Translate(place), going, HullDefOf.PhobosHull_ThroughHatch, hatch);
     }
 }
 

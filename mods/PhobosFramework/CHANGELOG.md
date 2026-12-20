@@ -15,6 +15,12 @@ now" to cards rv-merge-tipper-refusals, rv-merge-right-click and rv-merge-def-wo
 - For modders: CompPhobosTipper.RigRefusal(grab) holds the five refusals tipping and grabbing share (still moving, crew and engine, an
   empty tank, rig control, hydraulics), in the order both asked them; each keeps its own words, and only the refusal returned is
   translated. The code guard "tipper-rig-refusal" refuses a new copy.
+- For modders: FloatMenuOptionProvider_PhobosColonistOrder (in Phobos.Framework.Interface) is the one base for a right-click order the
+  player's own people may be given drafted or not, several at once unless a menu says otherwise; MayGo narrows who (humanlike by
+  default, anyone but a vehicle for a cabin). ColonistOrders.CanReach is who of the selected can reach the place, and
+  ColonistOrders.Send the menu line that orders each of them there. Going into and out of a walk-in machine, through a hull's hatch,
+  into and out of a vehicle's cabin, and aboard a hull use them, as do Signals and Society's two talk orders. The code guard
+  "colonist-order-menu" refuses a new copy.
 
 ### Save compatibility
 

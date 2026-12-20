@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
+using Phobos.Framework.Interface;
 using RimWorld;
 using Vehicles;
 using Verse;
@@ -93,31 +94,19 @@ public class JobDriver_PhobosLeaveCabin : JobDriver
 }
 
 /// <summary>The right-click orders on a vehicle: go into its cabin. Says why not when it cannot be done.</summary>
-public class FloatMenuOptionProvider_PhobosEnterCabin : FloatMenuOptionProvider
+public class FloatMenuOptionProvider_PhobosEnterCabin : FloatMenuOptionProvider_PhobosColonistOrder
 {
-    protected override bool Drafted => true;
-    protected override bool Undrafted => true;
-    protected override bool Multiselect => true;
-
-    public override bool SelectedPawnValid(Pawn pawn, FloatMenuContext context) =>
-        pawn is not VehiclePawn && pawn.Faction == Faction.OfPlayer && base.SelectedPawnValid(pawn, context);
+    // Anyone of the player's but a vehicle may ride in a cabin, animals too.
+    protected override bool MayGo(Pawn pawn) => pawn is not VehiclePawn;
 
     protected override FloatMenuOption GetSingleOptionFor(Pawn clickedPawn, FloatMenuContext context)
     {
         if (clickedPawn is not VehiclePawn vehicle || !VehicleCabins.Offered(vehicle)) return null!;
         NamedArgument name = vehicle.LabelShort.Named("VEHICLE");
         if (VehicleCabins.EnterRefusal(vehicle) is string why) return new FloatMenuOption("PhobosCabin_CannotEnter".Translate(name, why.Named("REASON")), null);
-        List<Pawn> going = context.ValidSelectedPawns.Where(p => p.CanReach(vehicle, PathEndMode.Touch, Danger.Deadly)).ToList();
+        List<Pawn> going = ColonistOrders.CanReach(context, vehicle);
         if (going.Count == 0) return new FloatMenuOption("PhobosCabin_CannotEnter".Translate(name, "PhobosCabin_NoPath".Translate().Named("REASON")), null);
-        return new FloatMenuOption("PhobosCabin_Enter".Translate(name), () =>
-        {
-            foreach (Pawn pawn in going)
-            {
-                Job job = JobMaker.MakeJob(VehicleCabinDefOf.PhobosVehicleSystems_EnterCabin, vehicle);
-                job.playerForced = true;
-                pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-            }
-        }, MenuOptionPriority.High);
+        return ColonistOrders.Send("PhobosCabin_Enter".Translate(name), going, VehicleCabinDefOf.PhobosVehicleSystems_EnterCabin, vehicle);
     }
 }
 
@@ -182,29 +171,16 @@ public class FloatMenuOptionProvider_PhobosCarryCabin : FloatMenuOptionProvider_
 }
 
 /// <summary>The right-click order on a cabin's way out: leave the cabin. Says why not while the vehicle is in the air.</summary>
-public class FloatMenuOptionProvider_PhobosLeaveCabin : FloatMenuOptionProvider
+public class FloatMenuOptionProvider_PhobosLeaveCabin : FloatMenuOptionProvider_PhobosColonistOrder
 {
-    protected override bool Drafted => true;
-    protected override bool Undrafted => true;
-    protected override bool Multiselect => true;
-
-    public override bool SelectedPawnValid(Pawn pawn, FloatMenuContext context) =>
-        pawn is not VehiclePawn && pawn.Faction == Faction.OfPlayer && base.SelectedPawnValid(pawn, context);
+    protected override bool MayGo(Pawn pawn) => pawn is not VehiclePawn;
 
     protected override FloatMenuOption GetSingleOptionFor(Thing clickedThing, FloatMenuContext context)
     {
         if (clickedThing is not Building_PhobosCabinWayOut wayOut) return null!;
         if (VehicleCabins.LeaveRefusal(wayOut.Vehicle) is string why) return new FloatMenuOption("PhobosCabin_CannotLeave".Translate(why.Named("REASON")), null);
-        List<Pawn> going = context.ValidSelectedPawns.ToList();
-        return new FloatMenuOption("PhobosCabin_Leave".Translate(wayOut.Vehicle!.LabelShort.Named("VEHICLE")), () =>
-        {
-            foreach (Pawn pawn in going)
-            {
-                Job job = JobMaker.MakeJob(VehicleCabinDefOf.PhobosVehicleSystems_LeaveCabin, wayOut);
-                job.playerForced = true;
-                pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-            }
-        }, MenuOptionPriority.High);
+        return ColonistOrders.Send("PhobosCabin_Leave".Translate(wayOut.Vehicle!.LabelShort.Named("VEHICLE")), context.ValidSelectedPawns.ToList(),
+            VehicleCabinDefOf.PhobosVehicleSystems_LeaveCabin, wayOut);
     }
 }
 

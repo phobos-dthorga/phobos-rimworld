@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.527.1] - 2026-12-20 - Draft
+
+Two of the code merges the mid-work review of 20 Dec 2026 found worth gathering into one place, done on the owner's answer "Gather it
+now" to cards rv-merge-right-click and rv-merge-def-workers (docs/development/mid-work-review-2026-12-20.md, "Worth gathering into one
+place", items 2 and 4), with D'thorga Framework 0.812.1, where the shared pieces live. Nothing changes in play. No setting is new or
+has a new default.
+
+### For modders
+
+- For modders: the right-click orders to ask a visiting healer for advice and to ask a trader for another caravan derive from
+  D'thorga Framework's FloatMenuOptionProvider_PhobosColonistOrder, which says who of the player's may be given an order drafted or
+  not; each still offers itself to one colonist at a time.
+
+### Save compatibility
+
+- Safe mid-game: nothing saved changed.
+
 ## [0.527.0] - 2026-12-20 - Draft
 
 Slice fx-s2 of docs/development/more-effects.md (D'thorga Framework 0.811.0), on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions") and their cards fx-s2-scope ("All of it, FX12 to FX15") and fx-mast-height ("30 m and taller"). Looks only: nothing in a save changes, and

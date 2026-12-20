@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Environment;
+using Phobos.Framework.Interface;
 using Phobos.Framework.Machines;
 using RimWorld;
 using Verse;
@@ -263,58 +264,28 @@ static class WalkInWork
 }
 
 /// <summary>The right-click order on a walk-in machine: go inside. Says why not when it cannot be done.</summary>
-public class FloatMenuOptionProvider_PhobosEnterWalkIn : FloatMenuOptionProvider
+public class FloatMenuOptionProvider_PhobosEnterWalkIn : FloatMenuOptionProvider_PhobosColonistOrder
 {
-    protected override bool Drafted => true;
-    protected override bool Undrafted => true;
-    protected override bool Multiselect => true;
-
-    public override bool SelectedPawnValid(Pawn pawn, FloatMenuContext context) =>
-        pawn.RaceProps.Humanlike && pawn.Faction == Faction.OfPlayer && base.SelectedPawnValid(pawn, context);
-
     protected override FloatMenuOption GetSingleOptionFor(Thing clickedThing, FloatMenuContext context)
     {
         if (WalkIns.Of(clickedThing) is not { } comp || clickedThing.Faction != Faction.OfPlayer) return null!;
         NamedArgument name = clickedThing.LabelShort.Named("MACHINE");
-        List<Pawn> going = context.ValidSelectedPawns.Where(p => p.CanReach(clickedThing, PathEndMode.Touch, Danger.Deadly)).ToList();
+        List<Pawn> going = ColonistOrders.CanReach(context, clickedThing);
         if (WalkIns.EnterRefusal(comp, System.Math.Max(1, going.Count)) is string why)
             return new FloatMenuOption("PhobosWalkIn_CannotEnter".Translate(name, why.Named("REASON")), null);
         if (going.Count == 0) return new FloatMenuOption("PhobosWalkIn_CannotEnter".Translate(name, "PhobosWalkIn_NoPath".Translate().Named("REASON")), null);
-        return new FloatMenuOption("PhobosWalkIn_Enter".Translate(name), () =>
-        {
-            foreach (Pawn pawn in going)
-            {
-                Job job = JobMaker.MakeJob(WalkInDefOf.PhobosFramework_EnterWalkIn, clickedThing);
-                job.playerForced = true;
-                pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-            }
-        }, MenuOptionPriority.High);
+        return ColonistOrders.Send("PhobosWalkIn_Enter".Translate(name), going, WalkInDefOf.PhobosFramework_EnterWalkIn, clickedThing);
     }
 }
 
 /// <summary>The right-click order on an inside's way out: leave. Says why not when the machine is gone.</summary>
-public class FloatMenuOptionProvider_PhobosLeaveWalkIn : FloatMenuOptionProvider
+public class FloatMenuOptionProvider_PhobosLeaveWalkIn : FloatMenuOptionProvider_PhobosColonistOrder
 {
-    protected override bool Drafted => true;
-    protected override bool Undrafted => true;
-    protected override bool Multiselect => true;
-
-    public override bool SelectedPawnValid(Pawn pawn, FloatMenuContext context) =>
-        pawn.RaceProps.Humanlike && pawn.Faction == Faction.OfPlayer && base.SelectedPawnValid(pawn, context);
-
     protected override FloatMenuOption GetSingleOptionFor(Thing clickedThing, FloatMenuContext context)
     {
         if (clickedThing is not Building_PhobosWalkInWayOut wayOut) return null!;
         if (WalkIns.LeaveRefusal(wayOut) is string why) return new FloatMenuOption("PhobosWalkIn_CannotLeave".Translate(why.Named("REASON")), null);
-        List<Pawn> going = context.ValidSelectedPawns.ToList();
-        return new FloatMenuOption("PhobosWalkIn_Leave".Translate(wayOut.Machine!.LabelShort.Named("MACHINE")), () =>
-        {
-            foreach (Pawn pawn in going)
-            {
-                Job job = JobMaker.MakeJob(WalkInDefOf.PhobosFramework_LeaveWalkIn, wayOut);
-                job.playerForced = true;
-                pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-            }
-        }, MenuOptionPriority.High);
+        return ColonistOrders.Send("PhobosWalkIn_Leave".Translate(wayOut.Machine!.LabelShort.Named("MACHINE")), context.ValidSelectedPawns.ToList(),
+            WalkInDefOf.PhobosFramework_LeaveWalkIn, wayOut);
     }
 }

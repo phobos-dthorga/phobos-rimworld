@@ -162,6 +162,11 @@ repeater-site fitting until their files next change.
    repeats report found. Each keeps its own tests; work by post's same-layer test went, as the distance already refuses across
    layers. Held by the code guard `radio-friendly-town`. No change in play.
 2. Five right-click providers (walk-ins, hull hatches, cabins, two talk orders): one drafted-or-not block and one "who can reach" loop.
+   **Done** (Framework 0.812.1, Signals and Society 0.527.1; the owner's "Gather it now"): `FloatMenuOptionProvider_PhobosColonistOrder`
+   and `ColonistOrders` in `src/PhobosFramework/UI/ColonistOrders.cs`. Counted by provider, there were seven with the drafted-or-not
+   block (into and out of a walk-in, the hull hatch, into and out of a cabin, the healer and the caravan talk orders) and six with the
+   reach-and-order loop (the five that move people, and boarding a hull, which keeps the vehicle work base). Held by the code guard
+   `colonist-order-menu`. No change in play.
 3. `TerritoryRule.CloseGaps` and `NarrowSea`: one grow-and-shrink wave.
 4. Eight Defs' lazy worker getter round `DefWorkers.Make`.
 5. Four "average a figure over a role's parts" loops in `CompPhobosVehicleSystems` and `CompPhobosMachine`.
