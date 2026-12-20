@@ -12,7 +12,11 @@ Propose it as a new session if it can then, please"): the git cross-check (HO5),
 how a handoff reaches a session: that is the new slice `ho-s6`. Slice `ho-s5` is **built** (the owner's go of 19 Dec 2026: "Go
 ahead with ho-s5 as a new session"): `touches` written by hand on the active lists, in commit 240f656e7, marked built by that
 commit as the owner's card `ho-s5-built-where` chose ("Let a slice be built by its commit", 20 Dec 2026; phobos-modkit
-1.292.0). `ho-s4` and `ho-s6` still wait for a go.
+1.292.0). **`ho-s4` has its go** (the owner, 20 Dec 2026: "If you could propose the next lot of following work as new sessions")
+and is split in two pieces: **`ho-s4.1` is built** (phobos-modkit 1.295.0), the handoff queue of HO7 in the kit, `design-progress
+queue-add`, `queue-list`, `queue-take` and `queue-brief`, one file per handoff in Companion's `handoffs` folder (the kit's
+`docs/design-progress.md`, "The handoff queue"); `ho-s4.2`, the Designs page in Companion, is being built beside it. The same kit
+version says `plan`'s same-mod clash once per mod, rather than on nearly every row. `ho-s6` still waits for a go.
 
 **The answer first.** Each slice on D'thorga Companion's Designs page gets a **Hand off** button. It gives a ready prompt the
 owner pastes into a session here, naming the slice, its records and rows, what it still waits on, the rules files to read and the
@@ -192,7 +196,7 @@ Listed in `config/designs/ho.json` [A]:
 | `ho-s1` | `design-progress handoff ID` in the kit (HO1, HO2), with tests on synthetic lists | Built: phobos-modkit 1.288.0 |
 | `ho-s2` | The `touches` field (HO3) and `design-progress plan`: ready, waves, clashes (HO4) | Built: phobos-modkit 1.289.0 |
 | `ho-s3` | The git cross-check (HO5) | Built: phobos-modkit 1.291.0 |
-| `ho-s4` | Companion: Hand off, Run together, and Ask a session about these (HO6, HO8), with Copy and the queue (HO7) | A go; `ho-s1`, `ho-s2` |
+| `ho-s4` | Companion: Hand off, Run together, and Ask a session about these (HO6, HO8), with Copy and the queue (HO7), in two pieces: `ho-s4.1` the queue in the kit, `ho-s4.2` the Designs page | Go given 20 Dec 2026; `ho-s4.1` built: phobos-modkit 1.295.0; `ho-s4.2` building in phobos-companion |
 | `ho-s5` | `touches` on the active lists: the submarine, world industry, faction attacks, low loader, machine model and Fossor | Built: commit 240f656e7 (the lists) and phobos-modkit 1.292.0 (a slice built by its commit) |
 | `ho-s6` | The queue in the IDE add-ons: a Handoffs view in D'thorga Editor Link for VS Code, and the same list in the Visual Studio add-on (HO7) | A go; `ho-s4` |
 

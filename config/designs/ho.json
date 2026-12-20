@@ -36,9 +36,28 @@
       "id": "ho-s4",
       "name": "Companion: Hand off, Run together and Ask a session about these on the Designs page",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-20", "words": "If you could propose the next lot of following work as new sessions"},
       "after": ["ho-s1", "ho-s2"],
-      "rows": ["HO6", "HO7", "HO8"]
+      "rows": ["HO6", "HO7", "HO8"],
+      "pieces": [
+        {
+          "id": "ho-s4.1",
+          "name": "The handoff queue in the kit: design-progress queue-add, queue-list, queue-take and queue-brief, one file per handoff in Companion's folder",
+          "rows": ["HO7"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_queue.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_progress.py"},
+            {"repository": "phobos-modkit", "path": "docs/design-progress.md"},
+            {"repository": "phobos-modkit", "path": "tests/test_design_queue.py"}
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.295.0"}]
+        },
+        {
+          "id": "ho-s4.2",
+          "name": "The Designs page in Companion: Hand off with Copy and save to the queue, Run together, and Ask a session about these",
+          "rows": ["HO6", "HO7", "HO8"]
+        }
+      ]
     },
     {
       "id": "ho-s5",
