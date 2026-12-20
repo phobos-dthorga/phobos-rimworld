@@ -2,59 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "pe-vd-bones",
-      "question": "Should deficient vitamin D slow healing, as PE36 said a broken bone heals at 80%?",
-      "context": "Slice sub-pe-s7 (PE36) built low vitamin D in D'thorga Medical, behind its setting, off unless chosen. Its deficient stage slows moving by 5%; the slower healing of a broken bone was left out, as the game has no stat for bones alone: its injury healing factor slows every wound.",
-      "options": [
-        {
-          "id": "leave-out",
-          "label": "Leave it out",
-          "detail": "As built: deficient slows moving only"
-        },
-        {
-          "id": "all-wounds",
-          "label": "Every wound at 80%",
-          "detail": "The game's injury healing factor at 0.8 while deficient: every wound heals slower, not only bones"
-        },
-        {
-          "id": "bones-only",
-          "label": "Broken bones only",
-          "detail": "Only fractures (the game's, or More Injuries' where it is active) heal at 80%, by a patch of ours"
-        }
-      ],
-      "lean": "leave-out",
-      "why": "Every wound slower overstates it, and bones alone needs a patch on healing for a small effect",
-      "from": "docs/development/strategic-submarine-people.md",
-      "slices": [
-        "sub-pe-s7"
-      ],
-      "asked": "2026-12-20"
-    },
-    {
-      "id": "pe-vd-fish",
-      "question": "Should a meal with fish count as a vitamin D tablet that day?",
-      "context": "Slice sub-pe-s7 (PE36) built low vitamin D; PE36 said a meal with fish counts as a tablet, oily fish carrying vitamin D. Odyssey's fish have the game's Fish category; a cooked meal keeps its ingredients. Not built: only sun and a tablet count.",
-      "options": [
-        {
-          "id": "fish-counts",
-          "label": "Fish counts",
-          "detail": "Raw fish or a meal with a fish among its ingredients holds vitamin D that day, as a tablet"
-        },
-        {
-          "id": "sun-and-tablets",
-          "label": "Sun and tablets only",
-          "detail": "As built"
-        }
-      ],
-      "lean": "fish-counts",
-      "why": "It is true to life and gives a fishing colony or a boat's catch a use, at the cost of reading each meal's ingredients",
-      "from": "docs/development/strategic-submarine-people.md",
-      "slices": [
-        "sub-pe-s7"
-      ],
-      "asked": "2026-12-20"
-    },
-    {
       "id": "pe-turn-for-home",
       "question": "When should bad news kept at the station reach a colonist at sea?",
       "context": "Slice sub-pe-s5 (PE28) keeps a death of someone close, or a breakup, at the station. The owner's card pe-bad-news said held until she turns for home, but her window has no Turn for home yet, so the news is told by a letter when the colonist is back home.",

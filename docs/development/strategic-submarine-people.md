@@ -59,9 +59,11 @@ need her casing and her ways ashore (SB11).
 of Medical's (`PhobosMedical_LowVitaminD`), worked once a game day by `Sunlight/VitaminD.cs` through the game-free `VitaminDRule`: an hour
 under open sky while the sky's glow is at least half (the game's own line for daytime) is a day of sun, on a map or in a caravan by day; a
 tablet taken that day (`PhobosMedical_VitaminDDose`, for a day after one) holds it. Stages as PE36 says, except **a broken bone healing at 80%,
-not built** (card `pe-vd-bones`). People held in a closed room are left to their room's line at opening, a held line Medical gives the core
-(`MindLines.RegisterHeldLine`): every day closed is a day without sun, and each person takes a tablet a day from what the room held. **Oily
-fish does not count yet** (card `pe-vd-fish`). Behind **Vitamin D without sun** (new, off), on the General page of Medical's settings and asked
+left out** (the owner's answer to card `pe-vd-bones`, 20 Dec 2026: "Leave it out"; healing stays as the game has it). People held in a closed room are left to their room's line at opening, a held line Medical gives the core
+(`MindLines.RegisterHeldLine`): every day closed is a day without sun, and each person takes a tablet a day from what the room held. **Fish
+counts** (the owner's answer to card `pe-vd-fish`, 20 Dec 2026: "Fish counts"; Medical 0.56.0): raw fish, or a meal with a fish among
+its ingredients, gives the day's dose a tablet gives (`Sunlight/FishVitaminD.cs`, an ingestion outcome added at start-up to every fish of the
+game's Fish category and every meal made from ingredients); every fish counts alike [A], and a closed room's line still counts its tablets only. Behind **Vitamin D without sun** (new, off), on the General page of Medical's settings and asked
 on its setup card. The tablet: ten from one neutroamine at a drug lab [A], sold by medical traders (its row in `config/trade-stock.json`),
 drawn as the game's penoxycyline tinted until a picture of its own is made. A resting place (PS7) does not settle vitamin D yet: its people
 wake as they went.

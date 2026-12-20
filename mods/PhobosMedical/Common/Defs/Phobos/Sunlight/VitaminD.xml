@@ -37,8 +37,8 @@
   <!-- The day's tablet: present for a day after one is taken, and read at the day's end. -->
   <HediffDef>
     <defName>PhobosMedical_VitaminDDose</defName>
-    <label>vitamin D tablet</label>
-    <description>A vitamin D tablet taken today. It keeps vitamin D from falling for the day, whether or not there is sun.</description>
+    <label>vitamin D today</label>
+    <description>A vitamin D tablet taken today, or a meal of fish. It keeps vitamin D from falling for the day, whether or not there is sun.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.6, 0.9, 0.6)</defaultLabelColor>
     <isBad>false</isBad>
@@ -54,7 +54,7 @@
        tinted, until one of our own is drawn. -->
   <ThingDef ParentName="MakeableDrugPillBase">
     <defName>PhobosMedical_VitaminDTablet</defName>
-    <label>vitamin D tablet</label>
+    <label>vitamin D today</label>
     <description>A small tablet of vitamin D3. One a day keeps vitamin D from falling in someone who gets no sun, as aboard a submarine or deep under a mountain. It does not bring it back up; only sun does. Schedule it in a drug policy, once a day.</description>
     <tradeTags>
       <li>DThorga_Medical</li>

@@ -6,6 +6,25 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.56.0] - 2026-12-20 - Draft
+
+More of slice sub-pe-s7 (docs/development/strategic-submarine-people.md, PE36), on the owner's answers of 20 Dec 2026 to its cards: pe-vd-fish
+("Fish counts") is built here, and pe-vd-bones ("Leave it out") keeps healing as it was. No setting is new: fish counts only with **Vitamin D
+without sun** on. Counting every fish alike, oily or not, is the agent's simplification, for the owner to revise.
+
+### Added
+
+- **Fish counts as the day's vitamin D.** With **Vitamin D without sun** on, eating raw fish, or a meal with a fish among its ingredients,
+  keeps vitamin D up for the day, as a tablet does. Fish are what the game files as fish, so other mods' fish count too.
+
+### Changed
+
+- **The day's dose reads "vitamin D today"** on the Health tab, as it now comes from a tablet or from fish.
+
+### Save compatibility
+
+- Safe to update mid-game. A dose taken before keeps its day.
+
 ## [0.55.0] - 2026-12-20 - Draft
 
 Slice sub-pe-s7 of the strategic submarine's people (docs/development/strategic-submarine-people.md, PE36), on the owner's go of 16 Dec 2026 and
