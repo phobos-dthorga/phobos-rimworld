@@ -183,6 +183,53 @@
         "sub-s12"
       ],
       "asked": "2026-12-20"
+    },
+    {
+      "id": "hh-blow-by-herself",
+      "question": "When a holed submarine takes on more water than her ballast can lift, should her crew blow her tanks by themselves?",
+      "context": "Framework 0.833.0 built flooding (SF19). As built, the moment the water aboard is more than her ballast can still lift, or she is deeper than her damaged hull allows, she blows her tanks and comes up loudly, with a message saying why. The player is never asked.",
+      "options": [
+        {
+          "id": "by-herself",
+          "label": "Her crew blows by themselves",
+          "detail": "As built: the first order after a bad hit is up, as real crews drill it; she is heard coming up"
+        },
+        {
+          "id": "warn-then-order",
+          "label": "Warn, and wait for the player's order",
+          "detail": "A letter says she is sinking and gives a Blow ballast button; past her crush depth she is lost (the loss slice) if nobody presses it"
+        }
+      ],
+      "lean": "by-herself",
+      "why": "An emergency blow is a drilled reflex, not a choice made at leisure, and RimWorld's pauses would make a wait feel like a trap rather than a decision",
+      "from": "docs/development/submarine-finding-and-depth.md",
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "hh-shut-in-drown",
+      "question": "Should people shut in a flooded compartment drown at once when it fills?",
+      "context": "Framework 0.833.0 built the watertight doors (SF20). Shutting a compartment calls everyone out and waits; \"shut now\" warns, then shuts with them inside. As built, a shut compartment that fills with water kills everyone still in it, with a letter. Moods for a shipmate left behind are not built.",
+      "options": [
+        {
+          "id": "drown",
+          "label": "They drown when it fills",
+          "detail": "As built: the full price of an extreme decision, as you set on 10 Nov 2026"
+        },
+        {
+          "id": "air-pocket",
+          "label": "They hold out in an air pocket",
+          "detail": "They take cold and stale air and drown only if left for hours, so a rescue through the doors is possible"
+        },
+        {
+          "id": "drown-and-moods",
+          "label": "They drown, and the crew mourn them",
+          "detail": "As built, plus a mood for everyone aboard who knew them: a shipmate left behind"
+        }
+      ],
+      "lean": "drown-and-moods",
+      "why": "The record lists moods as how it is noticed; drowning keeps the price you asked for, and the mood makes the choice felt afterwards",
+      "from": "docs/development/submarine-finding-and-depth.md",
+      "asked": "2026-12-20"
     }
   ]
 }
