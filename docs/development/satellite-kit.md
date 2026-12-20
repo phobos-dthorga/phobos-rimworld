@@ -234,3 +234,6 @@ The game-free rules (SK3) could serve any game with a round world. The base, the
 a second game wants orbits, the rules go to phobos-modkit's shared code then, in one move, with their tests.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X38: a satellite is one of a device's ways home under the way-finder (RMD16 to RMD20), and may be pinned or forbidden.
+
+**Linked from [launch control](launch-control.md)** (20 Dec 2026, design only): the launcher part (SK8) becomes one kind of launch point, and a
+planned launch (SK10) one kind of mission; the promised names stay, marked obsolete where replaced (LC7, LC14).

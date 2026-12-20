@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "lc",
+    "title": "Launch control",
+    "records": ["docs/development/launch-control.md"]
+  },
+  "slices": [
+    {
+      "id": "lc-s1",
+      "name": "The silo fix: silos told apart by number and name, each menu row saying what it holds, a trial starting where it can launch, a plan keeping its package and saying a mismatch at once; how a wrong package went up, found in the log",
+      "touches": ["src/PhobosRadio/Space/Window_SatellitePlanner.cs", "src/PhobosRadio/Space/SatellitePlans.cs", "src/PhobosRadio/Space/CompSatelliteSilo.cs", "src/PhobosFramework/Space/SpacePlans.cs", "src/PhobosFramework/Space/SpaceLaunch.cs", "mods/PhobosRadio/Common/Languages/English/Keyed/"],
+      "state": "firm",
+      "go": "waits",
+      "rows": ["LC1-LC6"]
+    },
+    {
+      "id": "lc-s2",
+      "name": "Launch points and missions in the Framework: a plan names a package and a home, the screen finds the pad; a mission may ask haulers for its load; a hold clears within a limit; a tube's satellite takes a planned heading; saved plans carried over",
+      "touches": ["src/PhobosFramework/Launch/", "src/PhobosFramework/Space/", "src/PhobosFramework/Rules/", "src/PhobosRadio/Space/SatellitePlans.cs", "src/PhobosRadio/Space/Satellites.cs", "src/PhobosFramework.Vehicles/Systems/CompPhobosLaunchTubes.cs", "docs/modding/stability.md"],
+      "state": "firm",
+      "go": "waits",
+      "rows": ["LC7-LC14"]
+    },
+    {
+      "id": "lc-s3",
+      "name": "The kit map and the spare-time budget: the mail's painted planet moved into the UI kit with one set of marks for both maps, a hook for the ground and a budgeted worker; the mail's window its first user, looking the same; guide, gallery and example for modders",
+      "touches": ["src/PhobosFramework/Kit/", "src/PhobosRadio/UI/MailMapPicture.cs", "src/PhobosRadio/UI/MailMap.cs", "src/PhobosRadio/UI/NearestTile.cs", "docs/modding/ui-kit.md", "docs/modding/stability.md", "examples/"],
+      "state": "firm",
+      "go": "waits",
+      "rows": ["LC38-LC44"]
+    },
+    {
+      "id": "lc-s4",
+      "name": "The other kit pieces: a pad tile and board, lamps, a laned timeline, a countdown, a window at the screen's edge, each with a gallery sample",
+      "touches": ["src/PhobosFramework/Kit/", "docs/modding/ui-kit.md"],
+      "state": "firm",
+      "go": "waits",
+      "rows": ["LC32-LC37"]
+    },
+    {
+      "id": "lc-s5",
+      "name": "The panel beside the globe: the pad board, the timeline, both maps and the Orbit flow in four steps; the board from the colony map; the old planner retired",
+      "touches": ["src/PhobosRadio/Space/", "src/PhobosRadio/UI/", "mods/PhobosRadio/Common/Languages/English/Keyed/", "docs/player-guide/"],
+      "state": "firm",
+      "go": "waits",
+      "after": ["lc-s2", "lc-s3", "lc-s4"],
+      "rows": ["LC15-LC22"]
+    },
+    {
+      "id": "lc-s6",
+      "name": "Strike and defence on the screen: strike and interceptor silos on the board, reach, flight time and the target's warning, a strike planned for a time",
+      "touches": ["src/PhobosFramework/Launch/", "src/PhobosRadio/Space/", "src/PhobosRadio/Services/RadioMissiles.cs"],
+      "state": "firm",
+      "go": "waits",
+      "after": ["lc-s5"],
+      "rows": ["LC23"]
+    },
+    {
+      "id": "lc-s7",
+      "name": "The boat's page: her tubes as pads, a launch point that moves, her lamps and her damage, her patrol box, salvo order and exposure",
+      "touches": ["src/PhobosFramework.Vehicles/Systems/CompPhobosLaunchTubes.cs", "src/PhobosSubmarines/", "src/PhobosRadio/Space/", "record: docs/development/strategic-submarine-tubes.md"],
+      "state": "firm",
+      "go": "waits",
+      "after": ["lc-s5"],
+      "waits": ["her own slices for depth, fix and ice, in config/designs/sub.json"],
+      "rows": ["LC24-LC31"]
+    },
+    {
+      "id": "lc-s8",
+      "name": "Later: campaigns, a launch log, ascent telemetry on the waterfall, a constellation helper",
+      "touches": ["src/PhobosRadio/Space/", "src/PhobosFramework/Kit/"],
+      "state": "sketch",
+      "go": "waits",
+      "after": ["lc-s5"],
+      "rows": ["LC45-LC48"]
+    }
+  ]
+}

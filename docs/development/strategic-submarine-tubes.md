@@ -268,6 +268,12 @@ What each version delivered is in the mods' changelogs. Where the build differs 
 - A development action, **Missiles: a hostile missile at this colony**, sends one from the nearest hostile town, so the defence can be
   seen without waiting for a war.
 
+## Her tubes on the launch screen
+
+**[Launch control](launch-control.md#part-d-the-boats-page-lc-s7)** (20 Dec 2026, design only) puts her tubes on one screen with the land
+silos: each tube a pad, her depth, fix, keys and damage as lamps, her standing order as a sealed letter (TB17), and a tube-launched
+satellite taking a planned heading, which would end TB19's random-heading exception (LC13, card `lc-tube-heading`).
+
 ## Sources
 
 - **Minimum-energy flight times**: the round figures (about 30 minutes for 10,000 km) are widely given in public explainers of ballistic

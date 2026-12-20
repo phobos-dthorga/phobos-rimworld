@@ -101,6 +101,10 @@ player owns is lost or harmed, so no setting [A]; the letter (SPL4) and the plan
 
 ## Links
 
+- **[Launch control](launch-control.md)** (20 Dec 2026, design only): the planner's screen is to be replaced by one screen for every
+  launcher, keeping this record's sums. It records a fault in SPL8 and SPL11 as built: every silo on a home reads alike, so a plan is
+  tied to a silo blind (LC1 to LC6).
+
 - **[Mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X38: a device's page says when the next pass gives it a way home.
 - [Radio to orbit and satellites](radio-orbit-and-satellites.md): the orbit rule, the silo, ageing.
 - [Talking to orbit: gear](radio-orbit-gear.md) and [data over the radio](radio-data-links.md): what each satellite carries.
