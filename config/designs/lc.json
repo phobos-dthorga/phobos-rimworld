@@ -12,7 +12,6 @@
       "touches": ["src/PhobosRadio/Space/Window_SatellitePlanner.cs", "src/PhobosRadio/Space/SatellitePlans.cs", "src/PhobosRadio/Space/CompSatelliteSilo.cs", "src/PhobosRadio/Space/SiloLines.cs", "src/PhobosRadio/Space/Satellites.cs", "src/PhobosFramework/Space/SpacePlans.cs", "src/PhobosFramework/Space/SpaceLaunch.cs", "mods/PhobosRadio/Common/Languages/English/Keyed/"],
       "state": "firm",
       "go": "waits",
-      "waits": ["the owner's answers to cards lc-s1-silo-load, lc-s1-pad-number, lc-s1-parts-match and lc-s1-launch-line"],
       "rows": ["LC1-LC6", "LC6a", "LC6b"]
     },
     {
