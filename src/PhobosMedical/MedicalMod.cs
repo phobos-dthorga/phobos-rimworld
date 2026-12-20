@@ -25,6 +25,7 @@ public class MedicalSettings : ModSettings
     public MedicalEquipmentSettings equipment = new();
     public SaveBridgeSettings bridge = new();
     public Phobos.Radiation.RadiationSettings radiation = new();
+    public Phobos.Medical.Sunlight.VitaminDSettings vitaminD = new();
 
     public override void ExposeData()
     {
@@ -35,6 +36,7 @@ public class MedicalSettings : ModSettings
         equipment.ExposeData();
         bridge.ExposeData();
         radiation.ExposeData();
+        vitaminD.ExposeData();
     }
 }
 
@@ -49,7 +51,7 @@ public class MedicalMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Medical";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.54.1";
+    public const string ModVersion = "0.55.0";
     public const string LogPrefix = "[D'thorga Medical]";
 
     /// <summary>The five mods this one replaced: package ID, name, settings folder and Mod class (for the one-time import).</summary>
@@ -89,6 +91,7 @@ public class MedicalMod : SettingsBookMod
         Phobos.Radiation.RadiationPart.Start(harmony);
         Protection.ProtectionPart.Start();
         Phobos.Triage.Patches.SearchAndRescueNearest.Start(harmony);
+        Phobos.Framework.Settling.MindLines.RegisterHeldLine(Phobos.Medical.Sunlight.GameComponent_PhobosVitaminD.HeldLine);
         LongEventHandler.ExecuteWhenFinished(LogLoaded);
         RegisterSetup();
     }
@@ -143,6 +146,8 @@ public class MedicalMod : SettingsBookMod
             () => "PhobosRadiation_SettingHarshnessDesc".Translate(), () => Phobos.Radiation.RadiationPart.Settings.harshness, x => Phobos.Radiation.RadiationPart.Settings.harshness = x,
             rd.harshness, (Phobos.Radiation.RadiationHarshness[])System.Enum.GetValues(typeof(Phobos.Radiation.RadiationHarshness)),
             x => ("PhobosRadiation_Harshness" + x).Translate());
+        // Medical 0.55.0: vitamin D without sun (slice sub-pe-s7), off unless chosen; the owner's card pe-vitamin-d asked for it on the setup card.
+        Tick("medical.vitaminD", "PhobosVitaminD_Setting", () => Settings.vitaminD.enabled, x => Settings.vitaminD.enabled = x, d.vitaminD.enabled);
         Tick("medical.falloutDust", "PhobosRadiation_SettingContamination", () => Phobos.Radiation.RadiationPart.Settings.contamination, x => Phobos.Radiation.RadiationPart.Settings.contamination = x,
             rd.contamination);
     }
@@ -206,6 +211,8 @@ public class MedicalMod : SettingsBookMod
         SettingsUi.DisplayModeRow(list, ref Settings.equipment.displayMode);
         list.Section("PhobosMedical_SectionEquipment".Translate());
         MedicalEquipmentMod.DrawSettings(list);
+        list.Section("PhobosVitaminD_Section".Translate());
+        list.Check("PhobosVitaminD_Setting".Translate(), ref Settings.vitaminD.enabled, false, "PhobosVitaminD_SettingDesc".Translate());
     }
 
     static void DrawRemoving(SettingsList list)

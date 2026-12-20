@@ -73,7 +73,21 @@ public static class MindLines
         sections < 0 ? (SleepWithoutBill, 0) : (SettlingLineRule.SleepHoursADay(sections), WatchBillRule.HoursOn(sections));
 
     /// <summary>What a closed room holds that its people's minds need, read before its things are set down: its people, recreation kinds and panels.</summary>
-    public readonly record struct RoomMinds(List<Pawn> People, int Kinds, int Panels, int ClosedAt, MindPlan Plan);
+    public readonly record struct RoomMinds(List<Pawn> People, int Kinds, int Panels, int ClosedAt, MindPlan Plan, List<Thing>? Stores = null);
+
+    /// <summary>
+    /// What a held line is given at opening (slice sub-pe-s7): the room's people, the hours it was closed, and the things it held besides
+    /// them, read before opening set them down (the same things, now on the map or ashore), from which a line may take what its people used.
+    /// </summary>
+    public readonly record struct HeldDays(IReadOnlyList<Pawn> People, double Hours, IReadOnlyList<Thing> Stores);
+
+    static readonly List<Action<HeldDays>> heldLines = new();
+
+    /// <summary>
+    /// A mod's own line for a closed room's people, worked once at opening after the mind lines (slice sub-pe-s7: D'thorga Medical's vitamin
+    /// D): registered once, from its mod's start; a line that fails is named in the log and the others still run.
+    /// </summary>
+    public static void RegisterHeldLine(Action<HeldDays> line) => heldLines.Add(line);
 
     /// <summary>Reads a closed room's people and comforts, before opening empties it.</summary>
     public static RoomMinds Read(PhobosRoomLedger ledger)
@@ -89,7 +103,7 @@ public static class MindLines
             else things.Add(thing);
         }
         return new RoomMinds(people, RecreationKinds(things), things.Count(static t => t.TryGetComp<CompPhobosDaylight>() != null), ledger.closedAt,
-            people.Count == 0 ? default : PlanFor(ledger));
+            people.Count == 0 ? default : PlanFor(ledger), things);
     }
 
     /// <summary>The kinds of recreation among these things, by the kind each building gives: another mod's chess table counts as ours does (PE14).</summary>
@@ -109,7 +123,18 @@ public static class MindLines
     {
         if (minds.People.Count == 0 || minds.ClosedAt < 0) return null;
         double hours = SettleUpRule.Hours(minds.ClosedAt, now);
-        return Settle(minds.People, hours, now, minds.Plan, minds.Kinds, minds.Panels);
+        MindReport report = Settle(minds.People, hours, now, minds.Plan, minds.Kinds, minds.Panels);
+        if (hours > 0) RunHeldLines(new HeldDays(minds.People, hours, (IReadOnlyList<Thing>?)minds.Stores ?? Array.Empty<Thing>()));
+        return report;
+    }
+
+    static void RunHeldLines(HeldDays days)
+    {
+        foreach (Action<HeldDays> line in heldLines)
+        {
+            try { line(days); }
+            catch (Exception error) { Logger.Error("a held line failed at a room's opening; the others still run", error); }
+        }
     }
 
     /// <summary>

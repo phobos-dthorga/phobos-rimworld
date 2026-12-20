@@ -55,6 +55,17 @@ it; a queued operation counts as worsening; the warning sits in her inspect text
 upgrade of her air plant (PE33 halves exposure with it; nothing fits one yet), **Commit to the sea** (PE34) and sending someone home (PE35), which
 need her casing and her ways ashore (SB11).
 
+**Slice `sub-pe-s7` is built** (20 Dec 2026), in D'thorga Medical 0.55.0 and D'thorga Framework 0.838.0. **PE36**: low vitamin D, a condition
+of Medical's (`PhobosMedical_LowVitaminD`), worked once a game day by `Sunlight/VitaminD.cs` through the game-free `VitaminDRule`: an hour
+under open sky while the sky's glow is at least half (the game's own line for daytime) is a day of sun, on a map or in a caravan by day; a
+tablet taken that day (`PhobosMedical_VitaminDDose`, for a day after one) holds it. Stages as PE36 says, except **a broken bone healing at 80%,
+not built** (card `pe-vd-bones`). People held in a closed room are left to their room's line at opening, a held line Medical gives the core
+(`MindLines.RegisterHeldLine`): every day closed is a day without sun, and each person takes a tablet a day from what the room held. **Oily
+fish does not count yet** (card `pe-vd-fish`). Behind **Vitamin D without sun** (new, off), on the General page of Medical's settings and asked
+on its setup card. The tablet: ten from one neutroamine at a drug lab [A], sold by medical traders (its row in `config/trade-stock.json`),
+drawn as the game's penoxycyline tinted until a picture of its own is made. A resting place (PS7) does not settle vitamin D yet: its people
+wake as they went.
+
 **Slice `sub-pe-s5` is built** (20 Dec 2026), in D'thorga Signals and Society 0.533.0: SB35 and PE26 to PE30, by `SeaLetters`
 (`Services/SubmarineLetters.cs`) and the game-free `SeaLetterRule`. Once a game day, for each colonist aboard one of the colony's boats with
 a VLF receiver, away from home: a week after the last, their closest person at home (family, lover or partner, or a friend of opinion 20 or

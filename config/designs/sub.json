@@ -1045,7 +1045,8 @@
       ],
       "rows": [
         "PE36"
-      ]
+      ],
+      "built": [{"mod": "D'thorga Medical", "version": "0.55.0"}, {"mod": "D'thorga Framework", "version": "0.838.0"}]
     },
     {
       "id": "sub-wm-s1",

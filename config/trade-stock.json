@@ -1101,6 +1101,17 @@
       ],
       "note": "by its trade tag Medical (owner, 14 Dec 2026, cards ts-tags and ts-vanilla-traders; Framework's Traders_Tags.xml); our merchants by the same tag (slice 5, card ts-merchants)"
     },
+    "PhobosMedical_VitaminDTablet": {
+      "sellers": [
+        "Base_Outlander_Standard",
+        "Caravan_Outlander_Exotic",
+        "Empire_Caravan_TraderGeneral",
+        "Orbital_Exotic",
+        "PhobosTrader_MedicalSupplierCaravan",
+        "PhobosTrader_MedicalSupplierShip"
+      ],
+      "note": "by its trade tag DThorga_Medical, as the bronchodilator vial (PE36, slice sub-pe-s7: 'sold by medical traders'); our merchants by the same tag"
+    },
     "PhobosMedical_BurnDressing": {
       "sellers": [
         "Base_Outlander_Standard",

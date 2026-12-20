@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.838.0] - 2026-12-20 - Draft
+
+Slice sub-pe-s7 of the strategic submarine's people (docs/development/strategic-submarine-people.md, PE36), on the owner's go of 16 Dec 2026, with
+D'thorga Medical 0.55.0, whose vitamin D it works for. The rates are the agent's, for the owner to revise. No setting of this mod is new or changed.
+
+### For modders
+
+- **VitaminDRule** (Phobos.Framework.Rules) works low vitamin D a day at a time, or for days held in a closed room with tablets from its stores.
+- **MindLines.RegisterHeldLine** lets a mod add its own line for a closed room's people at opening: it is given the people, the hours closed and
+  the things the room held (RoomMinds.Stores, HeldDays). D'thorga Medical's vitamin D is the first.
+
+### Save compatibility
+
+- Safe mid-game: nothing new is saved.
 ## [0.837.0] - 2026-12-20 - Draft
 
 Slice sub-s12.4 of the strategic submarine's plant (docs/development/strategic-submarine-plant.md, SP30 to SP36; the hull record's SH22),

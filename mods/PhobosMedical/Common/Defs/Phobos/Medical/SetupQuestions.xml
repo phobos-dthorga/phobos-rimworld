@@ -166,4 +166,16 @@
     <setting>medical.falloutDust</setting>
     <gentle>false</gentle>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <!-- Medical 0.55.0: vitamin D without sun (slice sub-pe-s7), off unless chosen (the owner's card pe-vitamin-d). -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_MedicalVitaminD</defName>
+    <label>Should people run low on vitamin D without sun?</label>
+    <description>Weeks without an hour outside in daylight, as aboard a submarine or under a mountain, slowly tire people and then slow them a little. Never deadly; sun brings it back, and a tablet a day holds it.</description>
+    <topic>PhobosSetupTopic_Health</topic>
+    <order>170</order>
+    <setting>medical.vitaminD</setting>
+    <gentle>false</gentle>
+    <harsh>true</harsh>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

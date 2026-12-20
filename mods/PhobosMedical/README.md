@@ -9,7 +9,7 @@ neither is required.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide's [medical
 chapter](../../docs/player-guide/medical.md)**; this README holds the gotchas, the settings and the links.
 
-Version 0.54.1, built 20 December 2026 for House D'thorga. **Seen working in game:** the owner has tested radiation control on
+Version 0.55.0, built 20 December 2026 for House D'thorga. **Seen working in game:** the owner has tested radiation control on
 D'thorga Medical (11 November 2026), burns, dosing, the oxygen concentrator, the burn unit bed and the save bridge on the five
 mods it replaced (3 to 6 November 2026), and, on D'thorga Medical itself, doctors' work with many wounded, field care giving way to
 the carry, and, with Rimatomics, radiation sickness running its real course and converting once.
@@ -98,6 +98,8 @@ this page to defaults** at the bottom of a page.
 | ***General*** | | |
 | **How much to show** (Plain, Operator, Engineer) | How many figures this mod's text shows. Plain shows no percentages and no hours | Plain |
 | *Medical equipment* | No settings: a line says whether Vanilla Gravship Expanded is active and which pieces are off without it | |
+| *Sunlight* | | |
+| Vitamin D without sun | Weeks without an hour under open sky in daylight slowly run people low on vitamin D: their rest falls faster, then they move a little slower; never deadly. Sun brings it back, a vitamin D tablet a day holds it, a lamp or daylight panel does nothing for it | Off |
 | ***Burns and smoke*** | | |
 | Burned body fraction | Adds every burn on the skin into one condition | On |
 | Burn shock | Large burns can kill within days unless treated | On |

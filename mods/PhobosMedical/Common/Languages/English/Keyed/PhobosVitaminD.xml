@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Vitamin D without sun (Medical 0.55.0; PE36 of docs/development/strategic-submarine-people.md, slice sub-pe-s7). -->
+  <PhobosVitaminD_Section>Sunlight</PhobosVitaminD_Section>
+  <PhobosVitaminD_Setting>Vitamin D without sun</PhobosVitaminD_Setting>
+  <PhobosVitaminD_SettingDesc>People who go weeks without an hour under open sky in daylight slowly run low on vitamin D: first their rest falls faster, then they move a little slower. Never deadly. An hour outside a day brings it back, and a vitamin D tablet a day holds it where it is. A lamp, even a daylight panel, gives no vitamin D. Off, nobody runs low.</PhobosVitaminD_SettingDesc>
+</LanguageData>

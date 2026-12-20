@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Vitamin D without sun (Medical 0.55.0; PE36 of docs/development/strategic-submarine-people.md, slice sub-pe-s7; the owner's card
+       pe-vitamin-d). The severity is set once a game day by GameComponent_PhobosVitaminD through VitaminDRule (Framework), and only with the
+       setting "Vitamin D without sun" on. The stages and their effects are the agent's [A], for the owner to revise. -->
+  <HediffDef>
+    <defName>PhobosMedical_LowVitaminD</defName>
+    <label>low vitamin D</label>
+    <description>Too little vitamin D, from weeks without sun on the skin. The body makes it under the sun's ultraviolet light, which lamps do not give. An hour outside in daylight each day brings it back up over about a week; a vitamin D tablet a day stops it falling further. It is never deadly.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.8, 0.5)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <becomeVisible>false</becomeVisible>
+      </li>
+      <li>
+        <minSeverity>0.5</minSeverity>
+        <label>low</label>
+        <restFallFactor>1.05</restFallFactor>
+      </li>
+      <li>
+        <minSeverity>0.8</minSeverity>
+        <label>deficient</label>
+        <restFallFactor>1.05</restFallFactor>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <postFactor>0.95</postFactor>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- The day's tablet: present for a day after one is taken, and read at the day's end. -->
+  <HediffDef>
+    <defName>PhobosMedical_VitaminDDose</defName>
+    <label>vitamin D tablet</label>
+    <description>A vitamin D tablet taken today. It keeps vitamin D from falling for the day, whether or not there is sun.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.9, 0.6)</defaultLabelColor>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- One a day, scheduled in the drug policy as penoxycyline is. Ten from one neutroamine [A]. Its picture is the game's penoxycyline,
+       tinted, until one of our own is drawn. -->
+  <ThingDef ParentName="MakeableDrugPillBase">
+    <defName>PhobosMedical_VitaminDTablet</defName>
+    <label>vitamin D tablet</label>
+    <description>A small tablet of vitamin D3. One a day keeps vitamin D from falling in someone who gets no sun, as aboard a submarine or deep under a mountain. It does not bring it back up; only sun does. Schedule it in a drug policy, once a day.</description>
+    <tradeTags>
+      <li>DThorga_Medical</li>
+    </tradeTags>
+    <possessionCount>10</possessionCount>
+    <descriptionHyperlinks>
+      <HediffDef>PhobosMedical_LowVitaminD</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Item/Drug/Penoxycyline</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(0.95, 0.85, 0.45)</color>
+    </graphicData>
+    <socialPropernessMatters>false</socialPropernessMatters>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>300</WorkToMake>
+      <MarketValue>3</MarketValue>
+      <Mass>0.005</Mass>
+      <Flammability>0.7</Flammability>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <outcomeDoers>
+        <li Class="IngestionOutcomeDoer_GiveHediff">
+          <hediffDef>PhobosMedical_VitaminDDose</hediffDef>
+          <severity>1.0</severity>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <recipeMaker>
+      <researchPrerequisite>DrugProduction</researchPrerequisite>
+      <recipeUsers>
+        <li>DrugLab</li>
+      </recipeUsers>
+      <productCount>10</productCount>
+      <displayPriority>2110</displayPriority>
+    </recipeMaker>
+    <costList>
+      <Neutroamine>1</Neutroamine>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1010</listOrder>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

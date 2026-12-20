@@ -911,6 +911,8 @@
     "2908": {"parts": {"exposure rises": [{"key": "air.exposure", "expect": {"hours": "> 0"}}], "caught": ["air.caught"]}},
     "2909": ["rooms.wait-worsening"],
     "2910": ["watch.no-tender"],
+    "2914": {"parts": {"it rises without sun": [{"key": "medical.vitamin-d", "variant": "rise", "expect": {"after": "> 0"}}], "sun or a tablet": [{"key": "medical.vitamin-d", "variant": "fall"}, {"key": "medical.vitamin-d", "variant": "hold"}]}},
+    "2915": [{"key": "medical.vitamin-d-held", "expect": {"days": "> 0"}}],
     "2916": {"parts": {"a letter is written": [{"key": "radio.sea-letter", "expect": {"words": "<= 60"}}], "it is read": ["radio.sea-letter-read"]}},
     "2917": [{"key": "radio.sea-mail-sent", "expect": {"answers": "> 0"}}],
     "2918": {"parts": {"home misses them": ["radio.sea-no-word"], "bad news is kept": ["radio.sea-letter-held"], "and told at home": ["radio.sea-letter-told"]}},

@@ -6,6 +6,27 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.55.0] - 2026-12-20 - Draft
+
+Slice sub-pe-s7 of the strategic submarine's people (docs/development/strategic-submarine-people.md, PE36), on the owner's go of 16 Dec 2026 and
+their card pe-vitamin-d ("Also a slow Vitamin D condition, gated behind a main menu setting or something enabled via our wizard"), with D'thorga
+Framework 0.838.0. One setting is new: **Vitamin D without sun**, off unless chosen, and asked on this mod's setup card. Its rates, stages, the
+tablet's cost and the hour of sun a day are the agent's figures, for the owner to revise; the tablet's picture is the game's penoxycyline, tinted.
+
+### Added
+
+- **Low vitamin D, for anyone who goes weeks without sun.** With **Vitamin D without sun** on, a day without an hour under open sky in daylight
+  takes a person a little lower; after about four weeks their rest falls faster, after about six and a half they move a little slower. It is
+  never deadly. A week of an hour's sun a day puts it right, and a lamp or a daylight panel does nothing for it, as it gives no ultraviolet.
+- **Vitamin D tablets**, made ten from one neutroamine at a drug lab and sold by medical traders. One a day, scheduled in a drug policy as
+  penoxycyline is, keeps vitamin D from falling, sun or none.
+- **A closed room's people come out as low as their days there left them**, as aboard the strategic submarine, each taking a tablet a day
+  from what the room held while there are any.
+
+### Save compatibility
+
+- Safe mid-game; with the setting off nothing changes. Turned off later, the condition stays as it is and no longer changes: the mod's
+  "remove every condition" button takes it away.
 ## [0.54.1] - 2026-12-20 - Draft
 
 One of the code merges the mid-work review of 20 Dec 2026 found worth gathering into one place, done on the owner's answer "Gather it

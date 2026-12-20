@@ -266,6 +266,7 @@ Generated from the mod's source code and language files by `python scripts/doc-t
 
 | Setting | What it does | Default | Page | Section |
 | --- | --- | --- | --- | --- |
+| Vitamin D without sun | People who go weeks without an hour under open sky in daylight slowly run low on vitamin D: first their rest falls faster, then they move a little slower. Never deadly. An hour outside a day brings it back, and a vitamin D tablet a day holds it where it is. A lamp, even a daylight panel, gives no vitamin D. Off, nobody runs low. | Off | General | Sunlight |
 | Burned body fraction | Adds up every burn on the skin into one condition: cold sensitivity, hunger, pain and strain on the heart that grow with the area burned. | On | Burns and smoke | Burns |
 | Burn shock | Large burns can kill within days unless the burns are tended, the patient rests in bed and the shock itself is tended, with the best medicine you have. Older patients and inhalation injuries do worse. | On | Burns and smoke | Burns |
 | Airway burns | A pawn that burns, or is burned about the head and neck, may get an airway burn whose swelling builds over hours. A tracheotomy relieves it. | On | Burns and smoke | Burns |
@@ -342,7 +343,7 @@ Generated from the mod's source code and language files by `python scripts/doc-t
 | Harm to a child before birth | On by default: a dose in pregnancy may leave the child with weaker movement and hands (weeks 3 to 7) or slower learning and thinking (weeks 8 to 25, most of all 8 to 15). | On | Radiation | Late effects, months or years after a dose (strength set by the harshness above) |
 | A child's own cancer risk | On by default: a child is born carrying the dose it took before birth, which adds to its own chance of cancer later. | On | Radiation | Late effects, months or years after a dose (strength set by the harshness above) |
 
-75 settings, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
+76 settings, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
 
 Saved, but not found drawn in the window by the reader (kept by the window itself, or drawn by code it cannot follow): `PhobosDosing_RareItemMarketValue`, `PhobosMedical_DisplayMode`, `PhobosMedical_GravshipLetterShown`, `PhobosSaveBridge_NeverConvert`, `PhobosTriage_DefaultColonist`, `PhobosTriage_DefaultSlave`, `PhobosTriage_DefaultPrisoner`, `PhobosTriage_DefaultGuest`.
 <!-- end generated -->
