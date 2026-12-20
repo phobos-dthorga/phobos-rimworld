@@ -24,6 +24,9 @@ public static class RoomHosts
         return hosts;
     }
 
+    /// <summary>Every host of rooms in the game now (Framework 0.835.0, for shared air): a host's own mod picks out its kind.</summary>
+    public static IEnumerable<IPhobosRoomHost> All => Live().Values;
+
     /// <summary>A host is in the game: its rooms' ledgers learn who holds them.</summary>
     public static void Register(IPhobosRoomHost host)
     {

@@ -31,11 +31,23 @@ public enum SettleLines
     /// <summary>Generators burn their fuel and batteries charge and drain, hour by hour by the plant's sums, and a room whose coolers and heaters
     /// lost their power drifts to the weather (Framework 0.734.0; the owner's answer to card settle-indoor-air).</summary>
     FuelAndCharge = 256,
+    /// <summary>People come out as rested as their days of sleep allow: a watch bill's, or a night's sleep each day without one (Framework 0.835.0;
+    /// PE22 of docs/development/strategic-submarine-people.md; ends the waiting line for sleep, fault-read B14).</summary>
+    Rest = 512,
+    /// <summary>People's recreation settles to what the comforts there could give, by how many kinds of recreation they have (PE23).</summary>
+    Recreation = 1024,
+    /// <summary>The need for the outdoors falls under the roof and rises in a daylight room, hour by hour (PE21). Only where nobody can go outside.</summary>
+    Outdoors = 2048,
+    /// <summary>What happened while closed that leaves a memory is given at opening with its real date (PE24).</summary>
+    Memories = 4096,
 
-    /// <summary>A room that closes, as built (rooms that close, step 4): its food spoils; its people were held still, so they wait.</summary>
-    Room = Spoil,
+    /// <summary>A room that closes: its food spoils, and its held people's rest, recreation, outdoors and memories are settled (Framework 0.835.0,
+    /// slice sub-pe-s3); the rest of their lives wait, as they were held still.</summary>
+    Room = Spoil | Rest | Recreation | Outdoors | Memories,
     /// <summary>Everything that waits only for its people: off when the player's setting holds people still.</summary>
-    Living = PeopleEat | AnimalsEat | Healing | Ageing | Gatherables,
+    Living = PeopleEat | AnimalsEat | Healing | Ageing | Gatherables | Rest | Recreation,
+    /// <summary>The lines of people's minds and rest (PE21 to PE24).</summary>
+    Minds = Rest | Recreation | Outdoors | Memories,
     /// <summary>A place that rests (PS7 to PS9).</summary>
     Place = Spoil | Living | PlantsGrow | Frost | FuelAndCharge,
 }
@@ -53,12 +65,10 @@ public enum WaitingLine
     Weather,
     /// <summary>Another mod's machine with its own inner state.</summary>
     OtherMachines,
-    /// <summary>Moods, sicknesses and other slow changes of body and mind.</summary>
+    /// <summary>Moods beyond rest, recreation and the outdoors (lines of their own since Framework 0.835.0), sicknesses and other slow changes of body.</summary>
     MindAndSickness,
     /// <summary>Plants under a roof: they live by lamps, whose power waits.</summary>
     PlantsIndoors,
-    /// <summary>Sleep: people wake as rested or as tired as they were when the place went to rest (fault-read B14; PS7 names it, nothing settles it yet).</summary>
-    Sleep,
 }
 
 /// <summary>One line of the settled and waiting list.</summary>
@@ -139,7 +149,8 @@ public static class SettleUpRule
     static readonly SettleLines[] AllLines =
     {
         SettleLines.Spoil, SettleLines.PeopleEat, SettleLines.AnimalsEat, SettleLines.Healing, SettleLines.Ageing, SettleLines.Gatherables,
-        SettleLines.PlantsGrow, SettleLines.Frost, SettleLines.FuelAndCharge,
+        SettleLines.PlantsGrow, SettleLines.Frost, SettleLines.FuelAndCharge, SettleLines.Rest, SettleLines.Recreation, SettleLines.Outdoors,
+        SettleLines.Memories,
     };
 
     /// <summary>Every line, settled or waiting by the host's choice, in a fixed order: what a window lists.</summary>

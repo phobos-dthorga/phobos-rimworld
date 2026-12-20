@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Sickness in shared air (Framework 0.835.0; PE33 of docs/development/strategic-submarine-people.md). -->
+  <PhobosAir_ExposureLabel>breathed in {DISEASE}</PhobosAir_ExposureLabel>
+  <PhobosAir_Caught>{PERSON} has caught {DISEASE}, from sharing the air in {PLACE} with someone who has it.</PhobosAir_Caught>
+</LanguageData>

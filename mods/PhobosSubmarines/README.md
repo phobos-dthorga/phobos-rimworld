@@ -5,7 +5,7 @@ missile tubes ahead of the sail. She lies at a berth, modest outside and large i
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.20.0, built 20 December 2026 for House D'thorga.
+Version 0.21.0, built 20 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -53,7 +53,9 @@ In **Options > Mod settings > D'thorga Submarines**.
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Submarine build work | How much work each stage of building her takes: **Half** (about one quadrum for ten builders), **Normal** (about two quadrums, benches included) or **Double** (about four). A change applies at once, to the work still to do | Normal |
-| Months below weigh on her crew | People riding in her while she is under the surface miss the open air, as anyone indoors does, instead of being treated as outdoors. A daylight panel or coming up to the surface eases it. Off, riders are treated as outdoors | On |
+| Months below weigh on her crew | People riding in her while she is under the surface miss the open air, as anyone indoors does, instead of being treated as outdoors. A daylight panel or coming up to the surface eases it. Off, riders are treated as outdoors, and her people come out of a closed room with their need for the open air and their recreation as they went in | On |
+| Sickness spreads in her shared air | Everyone aboard breathes the same air: someone with flu or plague passes it on to the others by the hours they share it (about a day, less for someone who catches things easily, none for someone immune). Each person's exposure shows in their Health tab. Off, nothing spreads aboard | On |
+| A short watch tires her crew | People shut in her closed rooms on too few watches (two where three are needed) come out as tired as their long watches left them. Off, they come out as rested as a full watch bill leaves them | On |
 
 ## Credits
 

@@ -66,7 +66,17 @@ public static class RoomLedgers
     {
         if (abandoning) return null;
         Thing? unliftable = map.listerThings.AllThings.FirstOrDefault(static thing => Choose(thing) == LiftChoice.Refuse);
-        CloseFacts facts = Facts(map) with { Unliftable = unliftable == null ? 0 : 1 };
+        // A worsening condition holds the room open (PE31, slice sub-pe-s6): nothing worsens or is tended while held.
+        Pawn? worse = null;
+        string? condition = null;
+        foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
+        {
+            if ((condition = Health.WorseningConditions.First(pawn)) == null) continue;
+            worse = pawn;
+            if (Seen.Wants("rooms.wait-worsening", pawn)) Seen.Note("rooms.wait-worsening", pawn, condition);
+            break;
+        }
+        CloseFacts facts = Facts(map) with { Unliftable = unliftable == null ? 0 : 1, Worsening = worse == null ? 0 : 1 };
         return RoomLedgerRule.Wait(facts) switch
         {
             CloseWait.Fire => "PhobosRooms_WaitFire".Translate().Resolve(),
@@ -74,6 +84,7 @@ public static class RoomLedgers
             CloseWait.MentalBreak => "PhobosRooms_WaitMentalBreak".Translate().Resolve(),
             CloseWait.Operation => "PhobosRooms_WaitOperation".Translate().Resolve(),
             CloseWait.Birth => "PhobosRooms_WaitBirth".Translate().Resolve(),
+            CloseWait.Worsening => "PhobosRooms_WaitWorsening".Translate(worse!.LabelShort.Named("PERSON"), condition.Named("CONDITION")).Resolve(),
             CloseWait.Unliftable => "PhobosRooms_WaitUnliftable".Translate(unliftable!.LabelShort.Named("THING")).Resolve(),
             _ => null,
         };
@@ -307,7 +318,10 @@ public static class RoomLedgers
             try { SetDownLayers(ledger, map); }
             catch (Exception error) { Logger.Error($"room {ledger.roomKey} of {ledger.hostId}: its floors, zones or marks were not all set down: {error}"); }
         }
+        // Its people's minds by the hours closed (slice sub-pe-s3): read before its things are set down, settled once they stand on the map.
+        Settling.MindLines.RoomMinds minds = ReadMinds(ledger);
         int kept = SetDownThings(ledger, map, bare);
+        SettleMinds(ledger, minds);
         ledger.ClearLayers();
         ledger.closed = false;
         ledger.openMap = map;
@@ -318,6 +332,35 @@ public static class RoomLedgers
             Messages.Message("PhobosRooms_KeptHeld".Translate(kept.Named("COUNT"), string.Join(", ", ledger.Held.Select(static thing => thing.LabelShort)).Named("THINGS")),
                 new LookTargets(map.Center, map), MessageTypeDefOf.CautionInput, historical: false);
         return kept;
+    }
+
+    static Settling.MindLines.RoomMinds ReadMinds(PhobosRoomLedger ledger)
+    {
+        try { return Settling.MindLines.Read(ledger); }
+        catch (Exception error)
+        {
+            Logger.Error($"room {ledger.roomKey} of {ledger.hostId}: its people's minds were not read, and wait: {error}");
+            return new Settling.MindLines.RoomMinds(new List<Pawn>(), 0, 0, -1, default);
+        }
+    }
+
+    /// <summary>Settles the minds read at opening, by the hours closed; a fault is named in the log and the minds wait, as before the line.</summary>
+    static void SettleMinds(PhobosRoomLedger ledger, Settling.MindLines.RoomMinds minds)
+    {
+        try
+        {
+            if (Settling.MindLines.Room(minds, GameNow.Ticks()) is not { } report) return;
+            if (Logger.DebugEnabled) Logger.Debug($"room {ledger.roomKey} of {ledger.hostId} minds settled: {Settling.MindLines.Describe(report)}");
+            Thing? host = ledger.host?.RoomHost;
+            string variant = report.sections < 0 ? "no-bill" : report.sections >= WatchBillRule.Sections ? "full" : "short";
+            if (Seen.Wants("rooms.minds-settled", host, variant))
+                Seen.Note("rooms.minds-settled", host, Settling.MindLines.Describe(report), variant, new[]
+                {
+                    new KeyValuePair<string, double>("people", report.people), new KeyValuePair<string, double>("sleepHours", report.sleepHours),
+                    new KeyValuePair<string, double>("kinds", report.kinds),
+                });
+        }
+        catch (Exception error) { Logger.Error($"room {ledger.roomKey} of {ledger.hostId}: its people's minds were not settled: {error}"); }
     }
 
     static IntVec3 Cell(int packed)
@@ -577,6 +620,8 @@ public static class RoomLedgers
         var left = new List<string>();
         // Its food aged while it was closed, as at an opening (fault-read A11): packs and containers too.
         Settling.SettleUp.Spoil(ledger.Held.ToList(), Settling.SettleUp.ClosedRotTicks(ledger, map.mapTemperature.OutdoorTemp));
+        // And its people's minds, as at an opening (slice sub-pe-s3).
+        Settling.MindLines.RoomMinds minds = ReadMinds(ledger);
         foreach (Thing thing in ledger.Held.ToList())
         {
             ledger.Held.Remove(thing);
@@ -600,6 +645,7 @@ public static class RoomLedgers
             }
         }
         Phobos.Framework.Bridges.RoomBridges.Spill(ledger.Stowage, map, near);
+        SettleMinds(ledger, minds);
         ledger.ClearLayers();
         ledger.closed = false;
         ledger.heldCount = 0;

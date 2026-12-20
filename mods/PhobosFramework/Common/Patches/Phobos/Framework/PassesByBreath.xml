@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Sickness in shared air (Framework 0.835.0; PE33 of docs/development/strategic-submarine-people.md; the owner's card pe-air-spread, "Flu
+       and plague"): the game's flu, which passes by breath, and its plague, as pneumonic plague does. Never malaria, sleeping sickness or worms,
+       which do not. A modder marks a disease of theirs the same way. Conditional, so a mod that removed one sees no error. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Flu"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/HediffDef[defName="Flu"]</xpath>
+      <value>
+        <li Class="Phobos.Framework.Breathing.PhobosPassesByBreathExtension" />
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/HediffDef[defName="Plague"]</xpath>
+    <match Class="PatchOperationAddModExtension">
+      <xpath>Defs/HediffDef[defName="Plague"]</xpath>
+      <value>
+        <li Class="Phobos.Framework.Breathing.PhobosPassesByBreathExtension" />
+      </value>
+    </match>
+  </Operation>
+</Patch>

@@ -7,6 +7,8 @@
   <PhobosRooms_WaitMentalBreak>Someone in the room is having a mental break.</PhobosRooms_WaitMentalBreak>
   <PhobosRooms_WaitOperation>An operation is under way in the room.</PhobosRooms_WaitOperation>
   <PhobosRooms_WaitBirth>Someone in the room is giving birth.</PhobosRooms_WaitBirth>
+  <PhobosRooms_WaitWorsening>{PERSON} has something that will get worse untended ({CONDITION}). Nobody can look after them while the room is closed: wait until they are tended and over it, or move them out of the room first.</PhobosRooms_WaitWorsening>
+  <PhobosRooms_OperationWaiting>an operation waiting</PhobosRooms_OperationWaiting>
   <PhobosRooms_WaitUnliftable>{THING} cannot be held while the room is closed. Move it out of the room first.</PhobosRooms_WaitUnliftable>
   <PhobosRooms_CheckFailed>The room did not close: {COUNT} things could not be held, so everything was set back where it was.</PhobosRooms_CheckFailed>
   <PhobosRooms_KeptHeld>{COUNT} things no longer fit in the room and are still held in it: {THINGS}.</PhobosRooms_KeptHeld>

@@ -42,6 +42,9 @@ public class RoomLedgerRuleTests
         Assert.Equal(CloseWait.Operation, RoomLedgerRule.Wait(new CloseFacts(0, 0, 0, 1, 1, 0)));
         Assert.Equal(CloseWait.Birth, RoomLedgerRule.Wait(new CloseFacts(0, 0, 0, 0, 1, 1)));
         Assert.Equal(CloseWait.Unliftable, RoomLedgerRule.Wait(new CloseFacts(0, 0, 0, 0, 0, 3)));
+        // A worsening condition holds a room open after a birth and before a thing that cannot be lifted (PE31).
+        Assert.Equal(CloseWait.Worsening, RoomLedgerRule.Wait(new CloseFacts(0, 0, 0, 0, 0, 3, Worsening: 1)));
+        Assert.Equal(CloseWait.Birth, RoomLedgerRule.Wait(new CloseFacts(0, 0, 0, 0, 1, 0, Worsening: 1)));
         Assert.Equal(CloseWait.None, RoomLedgerRule.Wait(new CloseFacts(5, 5, 5, 5, 5, 5), abandoning: true));
     }
 

@@ -33,10 +33,12 @@ public enum CloseWait
     Birth,
     /// <summary>A thing in it may not be lifted (RL2).</summary>
     Unliftable,
+    /// <summary>Someone in it has a condition that worsens untended: nothing is tended while held (PE31, Framework 0.835.0).</summary>
+    Worsening,
 }
 
 /// <summary>What is known of a room's map when asking whether it may close: counts, filled by the game's side.</summary>
-public readonly record struct CloseFacts(int Fires, int Hostiles, int InMentalBreak, int Operations, int Births, int Unliftable);
+public readonly record struct CloseFacts(int Fires, int Hostiles, int InMentalBreak, int Operations, int Births, int Unliftable, int Worsening = 0);
 
 /// <summary>
 /// The ledger's game-free rules (RL1, RL2, RL5, RL6, RL7 in docs/development/rooms-that-close.md): its version and conversions, what is lifted,
@@ -79,6 +81,7 @@ public static class RoomLedgerRule
         if (room.InMentalBreak > 0) return CloseWait.MentalBreak;
         if (room.Operations > 0) return CloseWait.Operation;
         if (room.Births > 0) return CloseWait.Birth;
+        if (room.Worsening > 0) return CloseWait.Worsening;
         if (room.Unliftable > 0) return CloseWait.Unliftable;
         return CloseWait.None;
     }

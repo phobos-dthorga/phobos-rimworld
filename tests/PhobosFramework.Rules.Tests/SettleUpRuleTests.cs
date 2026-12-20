@@ -10,18 +10,20 @@ public class SettleUpRuleTests
     // ---- The settled and waiting list ----
 
     [Fact]
-    public void ARoomSettlesOnlyItsFoodSpoilingAndSaysTheRestWaits()
+    public void ARoomSettlesItsFoodSpoilingAndItsPeoplesMindsAndSaysTheRestWaits()
     {
         List<SettleEntry> list = SettleUpRule.List(SettleLines.Room);
-        Assert.Equal(9, list.Count);
-        Assert.True(list.Single(e => e.Line == SettleLines.Spoil).Settled);
-        Assert.All(list.Where(e => e.Line != SettleLines.Spoil), e => Assert.False(e.Settled));
+        Assert.Equal(13, list.Count);
+        var settled = new[] { SettleLines.Spoil, SettleLines.Rest, SettleLines.Recreation, SettleLines.Outdoors, SettleLines.Memories };
+        Assert.All(list.Where(e => settled.Contains(e.Line)), e => Assert.True(e.Settled));
+        Assert.All(list.Where(e => !settled.Contains(e.Line)), e => Assert.False(e.Settled));
     }
 
     [Fact]
-    public void APlaceSettlesEveryLineAndHoldingPeopleStillLeavesOnlyPlantsAndSpoiling()
+    public void APlaceSettlesEveryLineButAClosedRoomsOwnAndHoldingPeopleStillLeavesOnlyPlantsAndSpoiling()
     {
-        Assert.All(SettleUpRule.List(SettleUpRule.ForPlace(true)), e => Assert.True(e.Settled));
+        // A place's people may go outside, and nothing at a place keeps memories back: those two lines are a closed room's (sub-pe-s3).
+        Assert.All(SettleUpRule.List(SettleUpRule.ForPlace(true)), e => Assert.Equal(e.Line is not (SettleLines.Outdoors or SettleLines.Memories), e.Settled));
         SettleLines still = SettleUpRule.ForPlace(false);
         Assert.Equal(SettleLines.Spoil | SettleLines.PlantsGrow | SettleLines.Frost | SettleLines.FuelAndCharge, still);
     }

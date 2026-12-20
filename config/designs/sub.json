@@ -962,7 +962,8 @@
       ],
       "rows": [
         "PE21-PE24"
-      ]
+      ],
+      "built": [{"mod": "D'thorga Framework", "version": "0.835.0"}, {"mod": "D'thorga Submarines", "version": "0.21.0"}]
     },
     {
       "id": "sub-pe-s4",
@@ -1025,7 +1026,8 @@
       "rows": [
         "SB37",
         "PE31-PE35"
-      ]
+      ],
+      "built": [{"mod": "D'thorga Framework", "version": "0.835.0"}, {"mod": "D'thorga Submarines", "version": "0.21.0"}]
     },
     {
       "id": "sub-pe-s7",

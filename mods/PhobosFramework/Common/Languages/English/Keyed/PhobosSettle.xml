@@ -11,15 +11,18 @@
   <PhobosSettle_LinePlantsGrow>Plants under open sky grow, by each day's warmth and daylight</PhobosSettle_LinePlantsGrow>
   <PhobosSettle_LineFrost>Plants that met a frost too cold for them lose their leaves</PhobosSettle_LineFrost>
   <PhobosSettle_LineFuelAndCharge>Generators burn their fuel and batteries charge and drain, hour by hour; a room whose coolers and heaters lose their power warms or cools to the weather</PhobosSettle_LineFuelAndCharge>
+  <PhobosSettle_LineRest>People come out as rested as their sleep allowed: a night's sleep each day, or what their watches left them</PhobosSettle_LineRest>
+  <PhobosSettle_LineRecreation>People come out as entertained as the things to do there allowed: more kinds of recreation, less boredom</PhobosSettle_LineRecreation>
+  <PhobosSettle_LineOutdoors>Shut in under the roof, people miss the open sky, eased by hours under a daylight panel</PhobosSettle_LineOutdoors>
+  <PhobosSettle_LineMemories>What happened while shut in, a letter or a death, is remembered from the day it happened</PhobosSettle_LineMemories>
 
   <PhobosSettle_WaitWork>Work, bills and research</PhobosSettle_WaitWork>
   <PhobosSettle_WaitBirths>Pregnancies, births and hatching</PhobosSettle_WaitBirths>
   <PhobosSettle_WaitWildlife>Wild plants spreading, and wild animals coming</PhobosSettle_WaitWildlife>
   <PhobosSettle_WaitWeather>The weather's fires, lightning and falling roofs</PhobosSettle_WaitWeather>
   <PhobosSettle_WaitOtherMachines>Machines with workings of their own</PhobosSettle_WaitOtherMachines>
-  <PhobosSettle_WaitMindAndSickness>Moods and sicknesses</PhobosSettle_WaitMindAndSickness>
+  <PhobosSettle_WaitMindAndSickness>Other moods, and sicknesses</PhobosSettle_WaitMindAndSickness>
   <PhobosSettle_WaitPlantsIndoors>Plants under a roof, which live by lamps</PhobosSettle_WaitPlantsIndoors>
-  <PhobosSettle_WaitSleep>Sleep: people wake as rested or as tired as they were</PhobosSettle_WaitSleep>
 
   <PhobosSettle_DaysOfFood>Food in storage for {DAYS} days for {PEOPLE} people.</PhobosSettle_DaysOfFood>
   <PhobosSettle_NoFood>No food in storage for the {PEOPLE} people here: they will live off the land while it rests, and go hungry if it gives too little.</PhobosSettle_NoFood>

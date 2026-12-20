@@ -31,6 +31,30 @@ below the surface"]; every size, cost, power draw and joy figure [A]. Their pict
 air on her casing), the comforts shed when her charge runs low (her inside runs on the game's own grid, which has no shedding of ours yet),
 and PE14's count in the closed census (slice `sub-pe-s3`).
 
+**Slice `sub-pe-s3` is built** (20 Dec 2026), in D'thorga Framework 0.835.0 and D'thorga Submarines 0.21.0: four new settling lines,
+**Rest**, **Recreation**, **Outdoors** and **Memories** (`SettleLines`), worked by `Settling/MindLines.cs` from `SettlingLineRule` when any
+closed room opens or is set ashore (`RoomLedgers.Open`, `SetAshore`), and rest and recreation for a place that rests too (`SettleUp.Place`);
+the waiting line for sleep is gone (fault-read B14). Her watch bill gives the rest line its sections (`HerWatch.RoomPlan`, from the closed
+sums of PE9); with no bill, people sleep a night a day. Memories with dates (PE24) have their one door, `HeldMemories.Give`, which keeps a
+memory for someone held and gives it at opening with its real age (`GameComponent_PhobosHeldMemories`, saved under `PhobosCrew_`); nothing
+gives one yet (letters, Halfway night and a death aboard come with their slices). PE14's count is made at opening, by the kind of recreation
+each held building gives, ours or any mod's. Her mod's settings: **Months below weigh on her crew** now also covers PE21 and PE23, and **A short
+watch tires her crew** (new, on, low risk) covers PE22. The agent's [A] choices: 8 hours of sleep a day where there is no watch bill, **4
+places a daylight panel** for PE21's shared hours, the panels counted as lit while closed (her plant runs by sums), and the outdoors line kept
+to closed rooms (a place's people can walk outside).
+
+**Slice `sub-pe-s6` is built** (20 Dec 2026), in D'thorga Framework 0.835.0 and D'thorga Submarines 0.21.0. **PE33**: sickness in shared air,
+the game side of `AirSpreadRule` (`Breathing/SharedAir.cs`): a disease passes by breath when its Def carries `PhobosPassesByBreathExtension`
+(flu and the game's plague, by patch), a mod registers its groups of shared air, and each game hour everyone in a group with a carrier gains
+exposure by their own chance (the game's immunity factor and its `DiseaseContractChanceFactor` stat), shown as a "breathed in ..." line in the
+Health tab, caught at 24 hours, with a message. Her open rooms and her riders are one group (`HerAir.cs`), behind **Sickness spreads in her
+shared air** (new, on, moderate risk). **PE31**: a worsening condition holds any closed room open (`Health/WorseningConditions.cs`,
+`CloseWait.Worsening`): bleeding, a disease or infection not yet overcome, an operation queued; a birth was already a wait. **PE32**: her inspect
+text warns when nobody aboard has Medicine 6 or more. The agent's [A] choices: exposure fades by itself at half a share a day once nobody carries
+it; a queued operation counts as worsening; the warning sits in her inspect text, as her window is not built yet. **Still waiting:** the filter
+upgrade of her air plant (PE33 halves exposure with it; nothing fits one yet), **Commit to the sea** (PE34) and sending someone home (PE35), which
+need her casing and her ways ashore (SB11).
+
 **Designed (18 Dec 2026).** It is Part E (SB32 to SB37) of [the strategic
 submarine](strategic-submarine.md#part-e-her-people-sb32-to-sb37), which the owner opened for building toward feature-complete on
 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"). It also designs the watch

@@ -5,6 +5,7 @@
   <PhobosWatch_Full>Watches: {SECTIONS} watches of {HOURS} hours, every post stood.</PhobosWatch_Full>
   <PhobosWatch_Short>Watches: too few hands for three, so {SECTIONS} of {HOURS} hours each. Her crew will tire.</PhobosWatch_Short>
   <PhobosWatch_EmptyPost>Nobody can stand {POST}: {COST}.</PhobosWatch_EmptyPost>
+  <PhobosWatch_NoTender>Nobody aboard can tend wounds (Medicine {SKILL} or more), and at sea there is no hospital to send for.</PhobosWatch_NoTender>
   <PhobosWatch_CostCreep>she is held at her depth and cannot go deeper</PhobosWatch_CostCreep>
   <PhobosWatch_CostDeaf>she hears nothing around her</PhobosWatch_CostDeaf>
   <PhobosWatch_CostPlant>nobody answers a fault in her machinery</PhobosWatch_CostPlant>

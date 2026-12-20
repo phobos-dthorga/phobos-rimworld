@@ -4,6 +4,45 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.835.0] - 2026-12-20 - Draft
+
+Slice sub-pe-s3 and slice sub-pe-s6 of the strategic submarine's people (docs/development/strategic-submarine-people.md, PE21 to PE24 and PE31 to
+PE33, and docs/development/places-that-sleep.md), on the owner's go of 16 Dec 2026, with D'thorga Submarines 0.21.0. The hours of sleep without
+a watch bill, the places a daylight panel gives, the 24 hours to catch a sickness, how fast exposure fades and the Medicine skill counted as able
+to tend are the agent's figures, for the owner to revise. No setting of this mod is new or changed.
+
+### Added
+
+- **People shut in a closed room come out rested, tired or bored as their days there were.** When a room opens, or is set ashore, its people's
+  rest follows the sleep they had (a night a day, or what a ship's watches left them), their recreation moves toward what the room's things to
+  do give, more kinds of recreation leaving them less bored, and under its roof they miss the open sky, eased by hours under a daylight panel.
+- **A place that rested wakes with its people rested and as entertained as its things to do allow**, when its people live on while it rests.
+  They no longer wake exactly as tired as they went.
+- **Flu and plague can pass between people who share one air.** Where a mod says people breathe the same air, as aboard the strategic
+  submarine, each hour beside someone sick brings the others nearer to catching it, by their own chance, shown as a line in their Health tab;
+  about a day of it and they have it too. Nothing is left to chance: the same people and the same hours give the same result.
+- **Someone bleeding or sick holds a room open.** A room that closes waits while anyone in it is bleeding, has an infection or disease they are
+  not over, or has an operation queued, and says who and what, since nobody could look after them while it is closed.
+- **A ship's watch says when nobody aboard can tend wounds**, since at sea there is no hospital to send for.
+
+### For modders
+
+- **SettleLines gains Rest, Recreation, Outdoors and Memories**, with Room and Living settling them; WaitingLine.Sleep is gone.
+- **MindLines settles them** (Phobos.Framework.Settling), from SettlingLineRule's sums. A mod tells it what its rooms' days were with
+  MindLines.RegisterRoomPlan: a watch bill's sections, or a line left out by a setting. The strategic submarine's watch bill is the first.
+- **HeldMemories.Give is the one door for a memory of ours.** To someone held in a closed room it keeps the memory with the hour it happened
+  (GameComponent_PhobosHeldMemories, saved under PhobosCrew_), and gives it at opening with its real age, so one whose days are past is never
+  given.
+- **PhobosPassesByBreathExtension marks a disease as passing by breath**; flu and plague carry it by patch. GameComponent_PhobosSharedAir
+  .RegisterGroups takes a mod's groups of people who share one air (SharedAirGroup), looked at once a game hour.
+- **CloseFacts gains Worsening and CloseWait gains Worsening**; WorseningConditions.First names a person's first condition that worsens untended.
+- **RoomHosts.All lists every host of rooms in the game.**
+
+### Save compatibility
+
+- Safe on an existing save: nothing is saved until a memory waits for someone held. A room with someone bleeding or sick in it now waits to
+  close; one already closed opens as before.
+
 ## [0.833.0] - 2026-12-20 - Draft
 
 Slice sub-s13 of the strategic submarine (docs/development/submarine-finding-and-depth.md, part three, SF18 to SF21; SB42), with D'thorga

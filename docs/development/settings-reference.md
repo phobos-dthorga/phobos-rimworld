@@ -524,7 +524,9 @@ Generated from the mod's source code and language files by `python scripts/doc-t
 | Setting | What it does | Default | Section |
 | --- | --- | --- | --- |
 | Submarine build work | How much work each stage of building her takes. As designed, ten builders of middling skill build her in about two quadrums, benches included. A change applies at once, to the work still to do. | `Normal` | Her yard |
-| Months below weigh on her crew | People riding in her while she is under the surface miss the open air, as they would anywhere indoors, instead of coming home refreshed. A daylight panel aboard, or coming up to the surface, eases it. Off, they are treated as if outdoors. | On | Her crew |
+| Months below weigh on her crew | People riding in her while she is under the surface miss the open air, as they would anywhere indoors, instead of coming home refreshed. A daylight panel aboard, or coming up to the surface, eases it. Off, they are treated as if outdoors, and people shut in her closed rooms come out with their need for the open air and their recreation as they went in. | On | Her crew |
+| A short watch tires her crew | People shut in her closed rooms on too few watches (two where three are needed, so twelve hours on in every twenty-four) come out as tired as those long watches left them. Off, they come out as rested as a full watch bill leaves them. | On | Her crew |
+| Sickness spreads in her shared air | Everyone aboard her breathes the same air. Someone with flu or plague passes it on to the others by the hours they share it: about a day of it, less for someone who catches things easily, and none for someone immune. Each person's exposure shows in their Health tab, and keeping the sick apart, or off the boat, stops it. Off, nothing spreads aboard. | On | Her crew |
 
-2 settings, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
+4 settings, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
 <!-- end generated -->

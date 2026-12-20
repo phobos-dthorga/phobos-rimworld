@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Sickness in shared air (Framework 0.835.0; PE33 of docs/development/strategic-submarine-people.md): the exposure a person has had to
+       one disease that passes by breath. Its severity is the share of the way to catching it: at 1 (24 hours with a carrier, at their own
+       chance) they catch it. It fades by itself once nobody about carries it. -->
+  <HediffDef>
+    <defName>PhobosAirExposure</defName>
+    <label>breathed in a sickness</label>
+    <description>This person has been breathing the same air as someone who is sick with something that spreads by breath. The longer they share that air, the closer they come to catching it. Keeping the sick apart, in a sick bay of their own, stops it rising. It fades by itself once nobody nearby is carrying it.</description>
+    <hediffClass>Phobos.Framework.Breathing.Hediff_PhobosAirExposure</hediffClass>
+    <defaultLabelColor>(0.8, 0.8, 0.55)</defaultLabelColor>
+    <initialSeverity>0.001</initialSeverity>
+    <minSeverity>0</minSeverity>
+    <maxSeverity>1</maxSeverity>
+    <isBad>true</isBad>
+    <makesSickThought>false</makesSickThought>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+</Defs>

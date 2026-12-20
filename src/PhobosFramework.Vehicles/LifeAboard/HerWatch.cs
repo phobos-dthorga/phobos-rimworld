@@ -186,7 +186,22 @@ public static class HerWatch
     static readonly ConditionalWeakTable<Map, CompPhobosWatchBill?[]> hostOf = new();
 
     /// <summary>Hooks her bill into the core's posts (from the mod's start).</summary>
-    public static void Register() => PostHosts.Register(HostOn);
+    public static void Register()
+    {
+        PostHosts.Register(HostOn);
+        Phobos.Framework.Settling.MindLines.RegisterRoomPlan(RoomPlan);
+    }
+
+    /// <summary>
+    /// The rest line at opening (PE22, slice sub-pe-s3): her closed bill's sections, as last worked while every room of hers was closed. They are
+    /// still there as the first room opens (they are cleared at the next look). A room of hers closed while another stood open held people
+    /// who stood no watch: they slept a night a day, as with no bill.
+    /// </summary>
+    static Phobos.Framework.Settling.MindPlan RoomPlan(PhobosRoomLedger ledger, Phobos.Framework.Settling.MindPlan plan)
+    {
+        if ((ledger.ParentHolder as IPhobosRoomHost)?.RoomHost?.TryGetComp<CompPhobosWatchBill>() is not { closedSections: >= 0 } comp) return plan;
+        return plan with { Sections = comp.closedSections };
+    }
 
     /// <summary>The bill whose rooms this map is one of, found once per map through its hatches.</summary>
     static IPhobosPostHost? HostOn(Map map)
@@ -355,7 +370,29 @@ public static class HerWatch
             : "PhobosWatch_Short".Translate(sections.Named("SECTIONS"), WatchBillRule.HoursOn(sections).Named("HOURS")).Resolve());
         foreach (PostKind kind in empty)
             lines.Add("PhobosWatch_EmptyPost".Translate(PostLabel(kind).Named("POST"), CostLabel(kind).Named("COST")).Resolve());
+        if (!AnyTender(comp))
+        {
+            lines.Add("PhobosWatch_NoTender".Translate(TenderSkill.Named("SKILL")).Resolve());
+            if (Seen.Wants("watch.no-tender", comp.Vehicle)) Seen.Note("watch.no-tender", comp.Vehicle, comp.BillCrew.Count + " crew");
+        }
         return string.Join("\n", lines);
+    }
+
+    /// <summary>The Medicine skill a crew member needs to count as one who can tend wounds aboard (PE32 [A]: after real boats' one trained hand).</summary>
+    public const int TenderSkill = 6;
+
+    /// <summary>
+    /// Whether anyone of hers aboard can tend wounds (Framework 0.835.0; PE32, slice sub-pe-s6): Medicine not disabled, at <see cref="TenderSkill"/>
+    /// or more. There is no hospital to send for at sea, so her inspect text says so when nobody can, as the game warns of a caravan with no food.
+    /// </summary>
+    public static bool AnyTender(CompPhobosWatchBill comp)
+    {
+        foreach (Pawn? pawn in comp.BillCrew.Append(comp.Captain))
+        {
+            if (pawn?.skills?.GetSkill(SkillDefOf.Medicine) is not { } medicine || medicine.TotallyDisabled) continue;
+            if (medicine.Level >= TenderSkill) return true;
+        }
+        return comp.BillCrew.Count == 0 && comp.Captain == null;
     }
 
     static readonly Texture2D FillIcon = SystemIcons.For("Phobos/VehicleSystems/Watch/FillWatches");

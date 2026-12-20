@@ -26,6 +26,8 @@ public sealed class SettleReport
     /// <summary>The power nets run, those that failed, the fuel burnt, and the rooms that lost their air (card settle-indoor-air).</summary>
     public int nets, netsFailed, roomsDrifted;
     public float fuelBurnt;
+    /// <summary>What the mind lines did to the people (slice sub-pe-s3), or null when neither rest nor recreation was settled.</summary>
+    public MindReport? minds;
 
     public bool Nothing => hours <= 0.0;
 }
@@ -179,6 +181,19 @@ public static class SettleUp
                     pawn.ageTracker.AgeTickMothballed(ticks);
                     report.aged++;
                 }
+            }
+            // Their rest and recreation (slice sub-pe-s3; ends the waiting line for sleep, fault-read B14): a night's sleep a day, and what the
+            // place's own comforts give. The outdoors stay theirs to walk out into, so that line is a closed room's only.
+            if ((lines & (SettleLines.Rest | SettleLines.Recreation)) != 0)
+            {
+                int kinds = MindLines.RecreationKinds(map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial));
+                report.minds = MindLines.Settle(people.Where(static p => !p.Dead).ToList(), report.hours, toTick,
+                    new MindPlan(lines & (SettleLines.Rest | SettleLines.Recreation), MindLines.NoBill), kinds, 0);
+                if (report.minds.people > 0 && Seen.Wants("places.minds-settled", null))
+                    Seen.Note("places.minds-settled", null, MindLines.Describe(report.minds), values: new[]
+                    {
+                        new KeyValuePair<string, double>("people", report.minds.people), new KeyValuePair<string, double>("kinds", report.minds.kinds),
+                    });
             }
         }
 
@@ -577,5 +592,5 @@ public static class SettleUp
         + $"of feed, {report.hungry.Count} went hungry; {report.healed} healed, {report.aged} aged, {report.gatherables} filled; {report.plantsGrown} plants grew, "
         + $"{report.frostbitten} met frost; {report.spoiled} things spoiled; foraged {report.foraged:0.##} from {report.plantsGathered} plants and hunted "
         + $"{report.hunted:0.##} from {report.animalsHunted} animals; {report.nets} nets ran ({report.netsFailed} failed), {report.fuelBurnt:0.#} fuel burnt, "
-        + $"{report.roomsDrifted} rooms drifted";
+        + $"{report.roomsDrifted} rooms drifted" + (report.minds is { } minds ? "; " + MindLines.Describe(minds) : "");
 }

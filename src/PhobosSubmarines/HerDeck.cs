@@ -16,7 +16,25 @@ namespace Phobos.Submarines;
 public static class HerDeck
 {
     /// <summary>Hooks her riders' rate into the Framework's outdoors need, once at start-up.</summary>
-    public static void Register() => OutdoorsRates.RegisterUnspawned(RiderRate);
+    public static void Register()
+    {
+        OutdoorsRates.RegisterUnspawned(RiderRate);
+        Framework.Settling.MindLines.RegisterRoomPlan(RoomPlan);
+    }
+
+    /// <summary>
+    /// Her closed rooms' settling lines (Submarines 0.21.0, slice sub-pe-s3): with "Months below weigh on her crew" off, her people come out of a
+    /// closed room with their need for the outdoors and their recreation as they went in (PE21, PE23); with "A short watch tires her crew" off,
+    /// they come out as rested as a full bill leaves them (PE22). Only a boat that dives; any other host keeps the core's lines.
+    /// </summary>
+    static Framework.Settling.MindPlan RoomPlan(Framework.Rooms.PhobosRoomLedger ledger, Framework.Settling.MindPlan plan)
+    {
+        if ((ledger.ParentHolder as Framework.Rooms.IPhobosRoomHost)?.RoomHost is not VehiclePawn vehicle || Submersibles.CompOf(vehicle) == null) return plan;
+        if (!SubmarinesMod.Settings.monthsBelow) plan = plan with { Lines = plan.Lines & ~(SettleLines.Outdoors | SettleLines.Recreation) };
+        if (!SubmarinesMod.Settings.shortWatchTires && plan.Sections >= 0 && plan.Sections < WatchBillRule.Sections)
+            plan = plan with { Sections = WatchBillRule.Sections };
+        return plan;
+    }
 
     /// <summary>Her deck's rate a day for a rider of a boat of hers below the surface, or null to leave them to the game.</summary>
     static double? RiderRate(Pawn pawn)

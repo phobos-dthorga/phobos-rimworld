@@ -4,6 +4,32 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-20 - Draft
+
+Slice sub-pe-s3 and slice sub-pe-s6 of her people (docs/development/strategic-submarine-people.md, PE21 to PE24 and PE31 to PE33), on the owner's go
+of 16 Dec 2026, with D'thorga Framework 0.835.0. Two settings are new: **A short watch tires her crew**, on (low risk: rest and mood, never
+life), and **Sickness spreads in her shared air**, on (moderate risk: health, and a life if nobody tends it); **Months below weigh on her crew**
+now covers her closed rooms too.
+
+### Added
+
+- **Her crew come out of her closed rooms as their days there were.** Three full watches leave them about as rested as eight hours' sleep a
+  day; too few hands leave them tired or worn out. Her comforts keep them less bored, more kinds of recreation doing more, and shut in below
+  they miss the open sky, eased by hours under a daylight panel.
+- **A short watch tires her crew**, a new setting: off, people on a short watch bill come out as rested as a full one leaves them.
+- **Everyone aboard her breathes one air.** Someone with flu or plague passes it on to the others by the hours they share it: keep the sick
+  apart, or ashore. Each person's exposure shows in their Health tab. The setting **Sickness spreads in her shared air** turns it off.
+- **She does not close a room while someone in it is bleeding or sick**, and her inspect text says when nobody aboard can tend wounds.
+
+### Changed
+
+- **Months below weigh on her crew** now also covers her closed rooms: off, her people come out with their need for the open air and their
+  recreation as they went in.
+
+### Save compatibility
+
+- Safe mid-game.
+
 ## [0.20.0] - 2026-12-20 - Draft
 
 Slice sub-s13 of the strategic submarine (docs/development/submarine-finding-and-depth.md, part three, SF18 to SF21; SB42), with D'thorga

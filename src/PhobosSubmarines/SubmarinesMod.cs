@@ -21,11 +21,27 @@ public class SubmarinesSettings : ModSettings
     /// </summary>
     public bool monthsBelow = true;
 
+    /// <summary>
+    /// "A short watch tires her crew" (0.21.0; docs/development/strategic-submarine-people.md, PE11 and PE22, "Settings with their risk": low risk,
+    /// on): people held in her closed rooms on a short watch bill come out as tired as their watches left them. Off, they come out as rested as a
+    /// full bill would leave them. Rest and mood, never life.
+    /// </summary>
+    public bool shortWatchTires = true;
+
+    /// <summary>
+    /// "Sickness spreads in her shared air" (0.21.0; docs/development/strategic-submarine-people.md, PE33, "Settings with their risk": moderate
+    /// risk, on): a disease that passes by breath, flu or plague, spreads to everyone aboard her by the hours they share her air with someone who
+    /// has it. Health, and a life if nobody tends it; each person's exposure shows in their Health tab.
+    /// </summary>
+    public bool sicknessInSharedAir = true;
+
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Values.Look(ref buildPace, "PhobosSubmarines_BuildPace", BuildPace.Normal);
         Scribe_Values.Look(ref monthsBelow, "PhobosSubmarines_MonthsBelow", true);
+        Scribe_Values.Look(ref shortWatchTires, "PhobosSubmarines_ShortWatchTires", true);
+        Scribe_Values.Look(ref sicknessInSharedAir, "PhobosSubmarines_SicknessInSharedAir", true);
     }
 }
 
@@ -39,7 +55,7 @@ public class SubmarinesMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Submarines";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published. Nothing is patched yet.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.20.0";
+    public const string ModVersion = "0.21.0";
     public const string LogPrefix = "[D'thorga Submarines]";
 
     public static readonly Phobos.Logging.PhobosLog Logger = Framework.Logging.Logs.For("D'thorga Submarines");
@@ -59,11 +75,16 @@ public class SubmarinesMod : SettingsBookMod
         LongEventHandler.ExecuteWhenFinished(() => new LoadReport(LogPrefix, ModVersion).On("measuring hull").On("her tubes").On("her stages").Log());
         LongEventHandler.ExecuteWhenFinished(ApplyPace);
         HerDeck.Register();
+        HerAir.Register();
         Framework.Setup.SetupSettings.Choice("submarines.buildPace", this, () => "PhobosSubmarines_SettingBuildPace".Translate(),
             () => "PhobosSubmarines_SettingBuildPaceDesc".Translate(), () => Settings.buildPace, x => Settings.buildPace = x, BuildPace.Normal,
             (BuildPace[])System.Enum.GetValues(typeof(BuildPace)), x => ("PhobosSubmarines_BuildPace" + x).Translate());
         Framework.Setup.SetupSettings.Tick("submarines.monthsBelow", this, () => "PhobosSubmarines_SettingMonthsBelow".Translate(),
             () => "PhobosSubmarines_SettingMonthsBelowDesc".Translate(), () => Settings.monthsBelow, x => Settings.monthsBelow = x, true);
+        Framework.Setup.SetupSettings.Tick("submarines.shortWatchTires", this, () => "PhobosSubmarines_SettingShortWatch".Translate(),
+            () => "PhobosSubmarines_SettingShortWatchDesc".Translate(), () => Settings.shortWatchTires, x => Settings.shortWatchTires = x, true);
+        Framework.Setup.SetupSettings.Tick("submarines.sicknessInSharedAir", this, () => "PhobosSubmarines_SettingSharedAir".Translate(),
+            () => "PhobosSubmarines_SettingSharedAirDesc".Translate(), () => Settings.sicknessInSharedAir, x => Settings.sicknessInSharedAir = x, true);
     }
 
     /// <summary>Saves the settings, then gives her stages the pace chosen, so it takes effect without a restart.</summary>
@@ -90,5 +111,7 @@ public class SubmarinesMod : SettingsBookMod
             "PhobosSubmarines_SettingBuildPaceDesc".Translate());
         list.Section("PhobosSubmarines_SectionCrew".Translate());
         list.Check("PhobosSubmarines_SettingMonthsBelow".Translate(), ref s.monthsBelow, true, "PhobosSubmarines_SettingMonthsBelowDesc".Translate());
+        list.Check("PhobosSubmarines_SettingShortWatch".Translate(), ref s.shortWatchTires, true, "PhobosSubmarines_SettingShortWatchDesc".Translate());
+        list.Check("PhobosSubmarines_SettingSharedAir".Translate(), ref s.sicknessInSharedAir, true, "PhobosSubmarines_SettingSharedAirDesc".Translate());
     }
 }

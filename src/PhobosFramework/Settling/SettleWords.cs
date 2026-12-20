@@ -17,6 +17,10 @@ public static class SettleWords
         SettleLines.PlantsGrow => "PhobosSettle_LinePlantsGrow".Translate().Resolve(),
         SettleLines.Frost => "PhobosSettle_LineFrost".Translate().Resolve(),
         SettleLines.FuelAndCharge => "PhobosSettle_LineFuelAndCharge".Translate().Resolve(),
+        SettleLines.Rest => "PhobosSettle_LineRest".Translate().Resolve(),
+        SettleLines.Recreation => "PhobosSettle_LineRecreation".Translate().Resolve(),
+        SettleLines.Outdoors => "PhobosSettle_LineOutdoors".Translate().Resolve(),
+        SettleLines.Memories => "PhobosSettle_LineMemories".Translate().Resolve(),
         _ => line.ToString(),
     };
 
@@ -29,7 +33,6 @@ public static class SettleWords
         WaitingLine.OtherMachines => "PhobosSettle_WaitOtherMachines".Translate().Resolve(),
         WaitingLine.MindAndSickness => "PhobosSettle_WaitMindAndSickness".Translate().Resolve(),
         WaitingLine.PlantsIndoors => "PhobosSettle_WaitPlantsIndoors".Translate().Resolve(),
-        WaitingLine.Sleep => "PhobosSettle_WaitSleep".Translate().Resolve(),
         _ => line.ToString(),
     };
 
