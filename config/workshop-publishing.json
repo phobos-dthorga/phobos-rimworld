@@ -35,7 +35,7 @@
         "PhobosRadioFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held); D'thorga Submarines 0.1.0 holds only a measuring hull",
-      "uploadedVersion": "0.12.1",
+      "uploadedVersion": "0.23.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -70,6 +70,16 @@
         },
         {
           "version": "0.12.1",
+          "date": "2026-12-20",
+          "visibility": "private"
+        },
+        {
+          "version": "0.14.0",
+          "date": "2026-12-20",
+          "visibility": "private"
+        },
+        {
+          "version": "0.23.0",
           "date": "2026-12-20",
           "visibility": "private"
         }
@@ -333,7 +343,7 @@
       "itemId": "3852216537",
       "requires": [],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.810.0",
+      "uploadedVersion": "0.840.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -600,6 +610,16 @@
           "version": "0.810.0",
           "date": "2026-12-20",
           "visibility": "private"
+        },
+        {
+          "version": "0.824.0",
+          "date": "2026-12-20",
+          "visibility": "private"
+        },
+        {
+          "version": "0.840.0",
+          "date": "2026-12-20",
+          "visibility": "private"
         }
       ]
     },
@@ -609,7 +629,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.54.0",
+      "uploadedVersion": "0.56.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -647,6 +667,16 @@
         },
         {
           "version": "0.54.0",
+          "date": "2026-12-20",
+          "visibility": "private"
+        },
+        {
+          "version": "0.54.1",
+          "date": "2026-12-20",
+          "visibility": "private"
+        },
+        {
+          "version": "0.56.0",
           "date": "2026-12-20",
           "visibility": "private"
         }
@@ -707,7 +737,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.526.2",
+      "uploadedVersion": "0.534.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -952,6 +982,16 @@
           "version": "0.526.2",
           "date": "2026-12-20",
           "visibility": "private"
+        },
+        {
+          "version": "0.532.0",
+          "date": "2026-12-20",
+          "visibility": "private"
+        },
+        {
+          "version": "0.534.0",
+          "date": "2026-12-20",
+          "visibility": "private"
         }
       ]
     },
@@ -961,7 +1001,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.169.1",
+      "uploadedVersion": "0.170.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -1064,6 +1104,11 @@
         {
           "version": "0.169.1",
           "date": "2026-12-19",
+          "visibility": "private"
+        },
+        {
+          "version": "0.170.0",
+          "date": "2026-12-20",
           "visibility": "private"
         }
       ]
