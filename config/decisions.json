@@ -54,32 +54,6 @@
       "asked": "2026-12-20"
     },
     {
-      "id": "rv-merge-tipper-refusals",
-      "question": "Should the tipper's CannotTip and CannotGrab share their five common refusals?",
-      "context": "CompPhobosTipper in Vehicles has two refusal checks that begin with the same five refusals (not parked, no driver and the like) before their own.",
-      "options": [
-        {
-          "id": "now",
-          "label": "Gather it now",
-          "detail": "One shared piece, every copy moved to it, a code guard so no new copy appears; no change in play"
-        },
-        {
-          "id": "touched",
-          "label": "A guard now, the copies as touched",
-          "detail": "The guard refuses a third; the two merge when the tipper next changes"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it",
-          "detail": "Keep the copies; each is read beside its siblings when it changes"
-        }
-      ],
-      "lean": "now",
-      "why": "One file, two methods, small; a refusal fixed in one is easily missed in the other",
-      "from": "docs/development/mid-work-review-2026-12-20.md",
-      "asked": "2026-12-20"
-    },
-    {
       "id": "ms-plant-readings-as-quantities",
       "question": "Should a Chemistry works' readings become quantities of the shared machine model, so its stages can carry effects and it gets a Machine tab?",
       "context": "Since Framework 0.812.0 a works shares the one log, the one alert and the one mending rule with every machine of ours, and keeps its painted window. Its readings (heat, pressure, how full) still take stages only to colour the window and say a line; a machine's stages can also send a message, slow the work or stop it.",

@@ -252,11 +252,7 @@ public class CompPhobosTipper : CompPhobosSetUp, IVehicleEngineDemand, IVehicleG
         kind = UnloadEnd.Emptied;
         if (ToTip == 0) return "PhobosVehicleSystems_TipEmpty".Translate().Resolve();
         kind = UnloadEnd.Fault;
-        if (StillMoving) return "PhobosVehicleSystems_TipStopFirst".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
-        if (CrewAndEngineRefusal() is { } crew) return crew;
-        if (Vehicle.CompFueledTravel is { EmptyTank: true }) return "PhobosVehicleSystems_TipNoFuel".Translate().Resolve();
-        if (Vehicle.GetStatValue(GeneratorDefOf.Phobos_RigControl) < Props.controlFloor) return "PhobosVehicleSystems_TipControls".Translate().Resolve();
-        if (Systems?.HydraulicRefusal() is { } dry) return dry;
+        if (RigRefusal(grab: false) is { } rig) return rig;
         kind = UnloadEnd.PlaceFull;
         if (!AnythingCanGo(out bool storageFull)) return FullLine(storageFull);
         kind = UnloadEnd.None;
@@ -535,17 +531,28 @@ public class CompPhobosTipper : CompPhobosSetUp, IVehicleEngineDemand, IVehicleG
         kind = GatherWorkEnd.Fault;
         if (!Vehicle.Spawned) return "PhobosVehicleSystems_GrabNotOnMap".Translate().Resolve();
         if (deployed && !grabbing) return "PhobosVehicleSystems_GrabWhileTipping".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
-        if (StillMoving) return "PhobosVehicleSystems_GrabStopFirst".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
-        if (CrewAndEngineRefusal() is { } crew) return crew;
-        if (Vehicle.CompFueledTravel is { EmptyTank: true }) return "PhobosVehicleSystems_GrabNoFuel".Translate().Resolve();
-        if (Vehicle.GetStatValue(GeneratorDefOf.Phobos_RigControl) < Props.controlFloor) return "PhobosVehicleSystems_GrabControls".Translate().Resolve();
-        if (Systems?.HydraulicRefusal() is { } dry) return dry;
+        if (RigRefusal(grab: true) is { } rig) return rig;
         kind = GatherWorkEnd.Full;
         if (FreeKilograms <= 0f) return "PhobosVehicleSystems_GrabFull".Translate().Resolve();
         kind = GatherWorkEnd.NothingInReach;
         if (NextForGrab() == null) return "PhobosVehicleSystems_GrabNothing".Translate().Resolve();
         kind = GatherWorkEnd.None;
         return null;
+    }
+
+    /// <summary>
+    /// The five refusals tipping and grabbing share, in the order both ask them: still moving, crew and engine, an empty tank, too
+    /// little rig control, dry hydraulics. Each kind of work keeps its own words (<paramref name="grab"/>), translated only for the
+    /// refusal it returns. Gathered here on the owner's card rv-merge-tipper-refusals (20 Dec 2026), so a refusal fixed in one is
+    /// fixed in both.
+    /// </summary>
+    string? RigRefusal(bool grab)
+    {
+        if (StillMoving) return (grab ? "PhobosVehicleSystems_GrabStopFirst" : "PhobosVehicleSystems_TipStopFirst").Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
+        if (CrewAndEngineRefusal() is { } crew) return crew;
+        if (Vehicle.CompFueledTravel is { EmptyTank: true }) return (grab ? "PhobosVehicleSystems_GrabNoFuel" : "PhobosVehicleSystems_TipNoFuel").Translate().Resolve();
+        if (Vehicle.GetStatValue(GeneratorDefOf.Phobos_RigControl) < Props.controlFloor) return (grab ? "PhobosVehicleSystems_GrabControls" : "PhobosVehicleSystems_TipControls").Translate().Resolve();
+        return Systems?.HydraulicRefusal();
     }
 
     public void StartGrab()

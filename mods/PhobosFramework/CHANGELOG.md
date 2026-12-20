@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.812.1] - 2026-12-20 - Draft
+
+Three of the code merges the mid-work review of 20 Dec 2026 found worth gathering into one place, done on the owner's answer "Gather it
+now" to cards rv-merge-tipper-refusals, rv-merge-right-click and rv-merge-def-workers (docs/development/mid-work-review-2026-12-20.md,
+"Worth gathering into one place", items 7, 2 and 4). Nothing changes in play. No setting is new or has a new default.
+
+### For modders
+
+- For modders: CompPhobosTipper.RigRefusal(grab) holds the five refusals tipping and grabbing share (still moving, crew and engine, an
+  empty tank, rig control, hydraulics), in the order both asked them; each keeps its own words, and only the refusal returned is
+  translated. The code guard "tipper-rig-refusal" refuses a new copy.
+
+### Save compatibility
+
+- Safe mid-game: nothing saved changed.
+
 ## [0.812.0] - 2026-12-20 - Draft
 
 Slice ms-s4 of docs/development/machine-systems.md (row MS12, the finishing plan's step 3), on the owner's go of 18 Dec 2026 ("You know me, I always go all-in where it's reasonable"), once the owner said on 20 Dec 2026 that the tank farm had settled. Chemistry's works join the machines of ours on the shared model as one kind of building machine, with one log, one alert and one mending rule; their sums, their painted window and their porthole stay as they were. No setting is new or changed. The open question of whether a works' readings should become quantities of the model is the card ms-plant-readings-as-quantities.

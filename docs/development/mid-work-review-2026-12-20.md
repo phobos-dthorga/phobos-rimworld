@@ -171,6 +171,9 @@ repeater-site fitting until their files next change.
    the ship hails were the same in other shapes; all seven use it. Held by the code guard `radio-desk-menu`, which refuses
    `RadioRoutes.AtDesk` in the radio's Work and UI folders and its tie-ins. No change in play.
 7. `CannotTip` and `CannotGrab`: five shared refusals.
+   **Done** (Framework 0.812.1; the owner's "Gather it now"): `CompPhobosTipper.RigRefusal(grab)` asks still moving, crew and engine,
+   an empty tank, rig control and hydraulics, in the order both asked them, each with its own words, translating only the refusal it
+   returns. Held by the code guard `tipper-rig-refusal`, which refuses those six lines translated anywhere else. No change in play.
 8. Data relays and mailboxes: one "caravan pays and fits a thing at a repeater site" rule.
 
 ### Guards now, the copies as touched (cards 3, 5 and 8)

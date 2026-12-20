@@ -889,6 +889,14 @@
       "use": "RadioDeskMenu.Option, or Refusal and Shown for a menu of several options (src/PhobosRadio/Services/RadioDeskMenu.cs)",
       "pattern": "RadioRoutes\\.AtDesk\\s*\\(",
       "files": ["src/PhobosRadio/Work/**/*.cs", "src/PhobosRadio/UI/**/*.cs", "src/PhobosRadio.*/**/*.cs"]
+    },
+    {
+      "id": "tipper-rig-refusal",
+      "rule": "The tipper's tipping and grabbing ask their five shared refusals (still moving, crew and engine, an empty tank, rig control, hydraulics) in one place, each keeping its own words (the owner's card rv-merge-tipper-refusals, 20 Dec 2026), so a refusal fixed for one is fixed for both.",
+      "use": "CompPhobosTipper.RigRefusal(grab) (src/PhobosFramework.Vehicles/Systems/CompPhobosTipper.cs), which picks the tip or grab line and translates only the one it returns",
+      "pattern": "\"PhobosVehicleSystems_(?:Tip|Grab)(?:StopFirst|NoFuel|Controls)\"\\s*\\.Translate",
+      "files": ["src/PhobosFramework.Vehicles/**/*.cs", "src/PhobosFramework.Vehicles.*/**/*.cs"],
+      "strings": true
     }
   ]
 }
