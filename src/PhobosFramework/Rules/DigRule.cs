@@ -93,6 +93,30 @@ public static class DigRule
     /// <summary>Whether the house points close enough to its target for the bucket to bite.</summary>
     public static bool Aimed(double current, double target) => Math.Abs(Difference(current, target)) <= AimTolerance;
 
+    // ---- Demolishing and clearing (Framework 0.813.0, slice F3: docs/development/vehicle-excavator.md, "3. Demolish and clear") ----
+
+    /// <summary>The fewest and most work a deconstruction takes: the game's own (read in its JobDriver_Deconstruct, 20 Dec 2026), so a machine
+    /// knocking a wall down owes the same work a builder would, at its own rate.</summary>
+    public const double DeconstructWorkMin = 20, DeconstructWorkMax = 3000;
+
+    /// <summary>The work of tearing up one cell of floor: the game's own 200 (its JobDriver_RemoveFloor, read 20 Dec 2026).</summary>
+    public const double FloorRemovalWork = 200;
+
+    /// <summary>The work a building marked to deconstruct takes, from its work to build, as the game counts it.</summary>
+    public static double DeconstructWork(double workToBuild) => Math.Clamp(workToBuild, DeconstructWorkMin, DeconstructWorkMax);
+
+    /// <summary>How many times faster a racked tool must work an order before the machine stops to change to it [A]: a quick change costs a few
+    /// minutes, so a small gain is not worth it.</summary>
+    public const double BetterToolFactor = 2;
+
+    /// <summary>Whether a machine with a quick coupler should change to another tool for an order: the tool on the arm cannot work it and the other
+    /// can, or the other works it at least <see cref="BetterToolFactor"/> times as fast.</summary>
+    public static bool BetterTool(double rateNow, double rateOther) =>
+        rateOther > 0 && (rateNow <= 0 || rateOther >= rateNow * BetterToolFactor);
+
+    /// <summary>Whether a change from the seat started at one tick is done at another, after this many ticks.</summary>
+    public static bool QuickSwapDone(int startedTick, int nowTick, int swapTicks) => startedTick >= 0 && nowTick - startedTick >= Math.Max(0, swapTicks);
+
     /// <summary>The share of an order's work done, 0 to 1, for a progress line.</summary>
     public static double Progress(double done, double total) => total > 0 ? Math.Clamp(done / total, 0, 1) : 1;
 }

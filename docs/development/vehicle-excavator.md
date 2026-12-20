@@ -1,11 +1,12 @@
 # The Fossor excavator, and the machines that work beside it (18 Dec 2026)
 
-**Status (18 Dec 2026):** slice F1 is built ([F1 as built](#f1-as-built-18-dec-2026)): the Framework half (Framework 0.787.0), the arm's
-pictures and house upgrades drawn (Framework 0.792.0), and the Fossor itself, its bucket, research, parts and paid pictures (Vehicles 0.167.0).
-Its own sounds are not made yet. F0 is built. **Slice F2 is built (19 Dec 2026, Framework 0.796.0, Vehicles 0.169.0;
-[F2 as built](#f2-as-built-19-dec-2026))**: it breaks out rock marked to mine and loads it into a Talus, and its hydraulic breaker, auxiliary
-lines and oil cooler are in, on the owner's paid picks of 19 Dec 2026. Its slices are listed in `config/designs/fossor.json`. The
-owner's choices are [below](#the-owners-choices).
+**Status (20 Dec 2026):** slices F0 to F3 are built; F4 to F6 are not, and its own sounds are not made yet (slice fossor-s7). **F3 (20 Dec 2026,
+Framework 0.813.0, Vehicles 0.170.0; [F3 as built](#f3-as-built-20-dec-2026))**: it knocks down buildings marked to deconstruct and tears up
+floors into a truck (job 3), lifts loose rock in reach into a truck, and has the quick coupler, the tool rack and four more tools (ditching
+bucket, ripper, grapple, demolition shear) on the owner's paid picks. F2 (19 Dec 2026, Framework 0.796.0, Vehicles 0.169.0;
+[F2 as built](#f2-as-built-19-dec-2026)): quarrying into a Talus, the breaker, auxiliary lines and oil cooler. F1 (18 Dec 2026, Framework
+0.787.0 and 0.792.0, Vehicles 0.167.0; [F1 as built](#f1-as-built-18-dec-2026)): the vehicle, its bucket and digging by order. Its slices are
+listed in `config/designs/fossor.json`. The owner's choices are [below](#the-owners-choices).
 
 **Where it came from** [O, 18 Dec 2026]: "something I've desired for a while; an excavator! And I think too with our asphalt layer we've been
 designing, this gives us the right motive to perhaps design some more unique systems/parts for our vehicles".
@@ -150,7 +151,7 @@ Real items, in a weight the crew notices. One on the arm; others in its own rack
 | **Auger** | Post holes, footings [later] | Its bit |
 | **Plate compactor** | Road and dock ground before laying [later, with the paver] | Little |
 
-- **The quick coupler** is an upgrade. With it the driver swaps a tool from the seat in about a minute of game time; without it, a swap is
+- **The quick coupler** is an upgrade. With it the driver swaps a tool from the seat in a few game minutes (F3 as built); without it, a swap is
   work at the machine that several people can share [A].
 - **Two fitting sizes, set now because changing them later would hurt**: light and heavy. The Fossor takes heavy; the wheeled sister and a
   farm tractor would take light. A tool names its size and what it does, never the machine [A].
@@ -211,7 +212,9 @@ flowchart TB
 
 **As built (18 Dec 2026, Vehicles 0.167.0):** grade control only; the rest wait for later slices. **F2 (19 Dec 2026)** added the
 auxiliary hydraulic lines, drawn along the arm from a valve block at its foot, and the oil cooler, which needs the lines and sits inside the
-house, so it is not drawn; its icon is the oil cooler fitting's.
+house, so it is not drawn; its icon is the oil cooler fitting's. **F3 (20 Dec 2026)** added the quick coupler and the tool rack, which needs
+it, in a column of their own. Neither is drawn: the coupler is hidden under the tool's hinge at this size, and the rack is not drawn for now (the
+owner's card of 20 Dec 2026). Their icons stand in from the Fossor's own bucket pictures until local icons are made (`dig-arm-icons.json`).
 
 <!-- upgrade-tree: Phobos_Fossor_UpgradeTree -->
 ```mermaid
@@ -219,7 +222,10 @@ flowchart TB
   GradeControl["Grade control"]
   AuxiliaryHydraulics["Auxiliary hydraulic lines"]
   HydraulicOilCooler["Hydraulic oil cooler"]
+  QuickCoupler["Quick coupler"]
+  ToolRack["Tool rack"]
   AuxiliaryHydraulics --> HydraulicOilCooler
+  QuickCoupler --> ToolRack
 ```
 
 ## Other factions' vehicles
@@ -296,7 +302,7 @@ The smallest of the five to build, and it draws on the generator set's parts.
 | **F0** (**built** 18 Dec 2026, Framework 0.784.0: [as built](vehicle-working-machines.md#as-built-18-dec-2026)) | Step 1 of the machine model's finishing plan: hydraulics, tool wear, balance in the core | The Talus, Kelly and Datum run on them with nothing lost |
 | **F1** (Framework half **built** 18 Dec 2026, 0.787.0: [as built](#f1-as-built-18-dec-2026); the vehicle waits for its pictures) | The vehicle, the bucket, digging by order (job 2) | It finishes a dock basin cell and a grave |
 | **F2** (**built** 19 Dec 2026, Framework 0.796.0, Vehicles 0.169.0: [as built](#f2-as-built-19-dec-2026)) | Quarrying and loading a Talus (job 1); the breaker and the auxiliary circuit | A marked hillside goes into trucks |
-| **F3** | Quick coupler, rack, remaining tools; demolition (job 3); a bucket gathering loose rock in reach (the owner's card fossor-loose-rock) | A ruin comes down into a truck |
+| **F3** (**built** 20 Dec 2026, Framework 0.813.0, Vehicles 0.170.0: [as built](#f3-as-built-20-dec-2026)) | Quick coupler, rack, remaining tools; demolition (job 3); a bucket gathering loose rock in reach (the owner's card fossor-loose-rock) | A ruin comes down into a truck |
 | **F4** | Ditches, banks, firing positions, bunds (job 4) | A raid meets a ditch |
 | **F5** | World map: quarry halts and contracts ([road work](vehicle-road-work.md)), and world industry's mines ([world industry](world-industry.md)) | A contract names it |
 | **F6** (after F4) | Raiders who dig, behind its setting | A sapper raid brings one |
@@ -368,6 +374,32 @@ slice); fossor-loose-rock, "Yes, with slice F3"; fossor-lift-figures, "Keep them
 
 **Not yet:** the Change tool icon (local, queued in `dig-arm-icons.json`; a visible icon of ours stands in); loose rock gathered by a bucket,
 with F3.
+
+## F3 as built (20 Dec 2026)
+
+**Framework 0.813.0 and Vehicles 0.170.0.** Built by the agent on the owner's go of 20 Dec 2026 ("Go for F3 and F4"; done when a ruin comes down
+into a truck). Every figure is [A] unless marked.
+
+| Piece | Where | What it does |
+| --- | --- | --- |
+| Kinds of work | `ToolWork` and `PhobosToolExtension.works`, `Digging.cs` | A tool lists what it works: dug orders, rock, buildings to demolish, floors, loose things to gather. A tool with no list works as before F3 (a digging bucket: dug orders and rock; anything else: rock), so another mod's tool keeps working |
+| Ground for walls and floors | `Digging.xml`: `PhobosGround_Built` (hardness 6, dust 1.8), `builtOtherwise`, `floorOtherwise`; `Digging.KindOfBuilding`, `KindOfFloor` | A building reads as built walls and a laid floor as packed ground, unless a row names it. Tools' rates on built walls follow the design's table: bucket 2, breaker 4, shear 8 |
+| Demolishing (job 3) | `CompPhobosDigRun.Demolish` (`CompPhobosDigRun.Orders.cs`) | Buildings under the game's **Deconstruct** mark, ours or nobody's (a ruin), not forbidden and with no fuse burning, join the run's orders. Their work is the game's own (its WorkToBuild, 20 to 3,000: `DigRule.DeconstructWork`, read in `JobDriver_Deconstruct`); when done it comes down as the game's does: the owner told, `Destroy(DestroyMode.Deconstruct)` for a builder's refunds, the driver's record, the marks off. A wall someone still holds is never a job |
+| Tearing up floors | `CompPhobosDigRun.TearUpFloor` | Cells under **Remove floor** join the orders: the game's 200 work (`DigRule.FloorRemovalWork`, its `JobDriver_RemoveFloor`), then its own removal: a temporary floor, or the top layer with its leavings; filth, snow and sand cleared |
+| What fell goes into the truck | `StacksNear`, `LiftWhatFell` | Generalised from F2's yield: every haulable stack new round the cells after a face, wall or floor comes away, lifted by a tool that `loadsWhatItDigs`, under the same balance and room |
+| Loose rock in reach | `GatherInReach`, `Grab`; `gatherCategories`, `gatherThings`, `gatherTicks` | **The owner's card fossor-loose-rock** ("Yes, with slice F3"). With a truck with room in reach, a gathering tool lifts what it gathers lying within the arm's reach: outside storage, not forbidden, nobody on the way to haul it. It looks only round the arm, never across the map, and never drives to it. Bucket: chunks, a grab in 120 ticks; grapple: chunks and logs, in 60 |
+| The quick coupler | `CompPhobosToolArm`: `quickCouplerNode`, `QuickSwapPossible`, `CompTickRare` | With it, and someone at the levers, Change tool is done from the seat in 250 ticks (a few game minutes, so it is seen; the agent changed its own "about a minute" for this): from the rack, or off the ground within the arm's reach. A tool further off is brought by a hauler first; with nobody aboard, builders still fit it by hand |
+| The tool rack | `ToolRack` (a holder under the arm), `toolRackNode`, `rackSlots` 2 | Needs the coupler. On a change, the old tool goes into the rack if it has room, otherwise beside the machine. Change tool offers each racked tool and a way to set it down; the inspect panel lists the rack. **Not drawn for now** (the owner's card of 20 Dec 2026). Removing the upgrade sets its tools down |
+| Choosing a racked tool | `ChangeToRackedToolFor`, `ChangeToBetterTool`, `DigRule.BetterTool` | On a dig, with coupler and rack, it changes to a racked tool when the arm's cannot work what is in reach or marked, or a racked one works the order in hand at least twice as fast (`DigRule.BetterToolFactor`). So a breaker breaks a face out, and the bucket then lifts the chunks into the truck, with no order between |
+| The four tools | `Fossor/DitchingBucket.xml`, `Ripper.xml`, `Grapple.xml`, `DemolitionShear.xml` | **Ditching bucket**: dug orders and loose rock, soil 18 and packed 9 (half as fast again as the digging bucket), no stone. **Ripper**: dug orders, rock and floors, the design's rates (soil 4, packed 10, soft 5, hard 1.5); loads nothing. **Grapple**: powered, gathers chunks and logs twice as fast as a bucket, digs nothing. **Demolition shear**: powered, built walls at 8, leaves the refunds lying. All heavy, made at a machining table, sold by parts traders. The auger and the plate compactor stay [later], as the design has them |
+| Their pictures | `Textures/Phobos/Vehicles/Fossor/` | Paid, two tries each, run in the session on the owner's card of 20 Dec 2026 ("Run them now"), about US$0.79 for 16; the owner's picks |
+
+**The owner's cards of 20 Dec 2026:** F3's pictures, "Run them now"; the rack drawn, "Not drawn for now"; the background cleanup on the
+processor beside the game, "Yes, run it now".
+
+**Other factions' vehicles:** a captured Fossor keeps its rack and its tools; a raider's does none of this, as no raid runs a dig (F6).
+
+**Not yet:** the coupler's and rack's own icons (local, queued); the rack drawn on the house; the auger and compactor; job 4 (F4).
 
 ## Who chose what
 

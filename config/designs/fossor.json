@@ -31,7 +31,8 @@
       "touches": ["src/PhobosFramework.Vehicles/Dig/", "mods/PhobosVehicles/Defs/Phobos/Vehicles/Fossor/", "src/PhobosFramework/Machines/Digging.cs", "src/PhobosFramework/Rules/DigRule.cs", "record: docs/development/vehicle-excavator.md"],
       "state": "firm",
       "go": {"date": "2026-12-20", "words": "Go for F3 and F4"},
-      "after": ["fossor-s2"]
+      "after": ["fossor-s2"],
+      "built": [{"mod": "D'thorga Framework", "version": "0.813.0"}, {"mod": "D'thorga Vehicles", "version": "0.170.0"}]
     },
     {
       "id": "fossor-s4",

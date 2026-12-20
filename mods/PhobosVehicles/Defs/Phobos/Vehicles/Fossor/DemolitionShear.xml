@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The heavy demolition shear (D'thorga Vehicles 0.170.0; docs/development/vehicle-excavator.md, "Its tools", slice F3): hooked jaws that cut walls,
+    steel and wrecks marked to deconstruct at eight times a builder's pace, with a builder's refunds, left lying for a bucket. Powered, so it needs
+    the auxiliary lines, and heats the oil. Rates are the design's table; wear, heat and costs are the agent's [A].
+  -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosTool_DemolitionShearHeavy</defName>
+    <label>heavy demolition shear</label>
+    <description>A pair of hooked steel jaws with hardened blades on a hydraulic body, for the arm of a heavy digging machine with auxiliary hydraulic lines. It bites through walls, steel and wrecks marked to deconstruct many times faster than builders, leaving what comes down lying for a bucket to load. It does not dig. Its blades wear in hard work; builders fit new ones with some steel.</description>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Fossor/DemolitionShearHeavy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5, 1.5)</drawSize>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <MarketValue>900</MarketValue>
+      <Mass>140</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>10000</WorkToMake>
+    </statBases>
+    <thingCategories>
+      <li>PhobosCategory_VehicleParts</li>
+    </thingCategories>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <researchPrerequisite>PhobosResearch_Fossor</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <smeltable>true</smeltable>
+    <smeltProducts>
+      <Steel>75</Steel>
+    </smeltProducts>
+    <modExtensions>
+      <li Class="Phobos.Framework.Machines.PhobosToolExtension">
+        <size>Heavy</size>
+        <purpose>Shearing</purpose>
+        <powered>true</powered>
+        <oilHeat>0.6</oilHeat>
+        <works>
+          <li>Demolish</li>
+        </works>
+        <wearPerHour>3</wearPerHour>
+        <ordinaryGround>PhobosGround_Built</ordinaryGround>
+        <rates>
+          <li><ground>PhobosGround_Built</ground><factor>8</factor></li>
+        </rates>
+        <stages>
+          <li><below>0.5</below><factor>0.75</factor></li>
+          <li><below>0.25</below><factor>0.5</factor></li>
+        </stages>
+        <renewLabel>new blades</renewLabel>
+        <renewStuff>Steel</renewStuff>
+        <renewCount>20</renewCount>
+        <renewWork>900</renewWork>
+        <swapWork>2000</swapWork>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

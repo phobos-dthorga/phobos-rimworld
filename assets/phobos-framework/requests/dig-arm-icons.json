@@ -73,5 +73,55 @@
    "ships_as": "mods/PhobosFramework/Mods/VehicleFramework/Common/Textures/Phobos/VehicleSystems/Arm/ChangeTool.png",
    "why": "an icon only, made locally (assets/AGENTS.md); until a picture ships at this path SystemIcons.For falls back to a visible icon of ours, and picks this one up with no code change. Queued 19 Dec 2026 for the owner's next GPU go (docs/development/vehicle-excavator.md, F2 as built)"
   }
+ },
+ {
+  "name": "quick-coupler",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosvanilla, A heavy yellow steel hydraulic coupler block with two round hooked pin jaws and two short black hoses, seen from the side. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a heavy yellow steel hydraulic coupler block with two round hooked pin jaws and two short black hoses, seen from the side",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/PowerLines/PowerLines.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/Upgrades/BuildingUpgrades.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   501,
+   502,
+   503,
+   504
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "art_plan": {
+   "button": "Quick coupler (the Fossor's upgrade node; D'thorga Vehicles 0.170.0)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Fossor_QuickCoupler.png",
+   "why": "an icon only, made locally (assets/AGENTS.md); until it ships the node shows one of the Fossor's own pictures (UpgradeTree_Fossor.xml), and the node's icon path moves to this picture once made. Queued 20 Dec 2026 for the owner's next GPU go (docs/development/vehicle-excavator.md, F3 as built)"
+  }
+ },
+ {
+  "name": "tool-rack",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosvanilla, A steel frame rack holding a digging bucket and a yellow rock hammer upright side by side. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a steel frame rack holding a digging bucket and a yellow rock hammer upright side by side",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/PowerLines/PowerLines.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/Upgrades/BuildingUpgrades.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   511,
+   512,
+   513,
+   514
+  ],
+  "lora": "phobos-private-vanilla.safetensors",
+  "art_plan": {
+   "button": "Tool rack (the Fossor's upgrade node; D'thorga Vehicles 0.170.0)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Fossor_ToolRack.png",
+   "why": "an icon only, made locally (assets/AGENTS.md); until it ships the node shows one of the Fossor's own pictures (UpgradeTree_Fossor.xml), and the node's icon path moves to this picture once made. Queued 20 Dec 2026 for the owner's next GPU go (docs/development/vehicle-excavator.md, F3 as built)"
+  }
  }
 ]

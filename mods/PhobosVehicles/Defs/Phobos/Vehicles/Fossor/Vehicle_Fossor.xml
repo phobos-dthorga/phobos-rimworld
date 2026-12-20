@@ -12,7 +12,7 @@
   <Vehicles.VehicleDef ParentName="BaseVehiclePawn">
     <defName>Phobos_Fossor</defName>
     <label>Fossor excavator</label>
-    <description>Fossor F1: a heavy digger on tracks. Its house turns all the way round on the tracks, and its arm reaches five cells with a bucket of hard steel teeth. Lay out graves, dock basins or other dug ground and order it to dig: it drives until the work is in reach and digs it many times faster than a team with shovels, slower in packed ground and rock. Builders can dig beside it. The teeth wear as it digs, and builders fit new ones. Mark rock to mine and it breaks the hillside out too, loading the rock into a tipper truck standing in reach of its arm; a truck too far out or to the side for a full bucket gets nothing, and the rock falls where it is.</description>
+    <description>Fossor F1: a heavy digger on tracks. Its house turns all the way round on the tracks, and its arm reaches five cells with a bucket of hard steel teeth. Lay out graves, dock basins or other dug ground and order it to dig: it drives until the work is in reach and digs it many times faster than a team with shovels, slower in packed ground and rock. Builders can dig beside it. The teeth wear as it digs, and builders fit new ones. Mark rock to mine and it breaks the hillside out too, loading the rock into a tipper truck standing in reach of its arm; a truck too far out or to the side for a full bucket gets nothing, and the rock falls where it is. Mark walls to deconstruct or floors to remove and it brings them down into the truck too, and it lifts loose rock lying in reach. Other tools fit its arm: a breaker, a ditching bucket, a ripper, a grapple and a demolition shear; a quick coupler lets the driver change them from the seat, and a tool rack carries two spares.</description>
     <graphicData>
       <texPath>Phobos/Vehicles/Fossor/Fossor</texPath>
       <graphicClass>Vehicles.Graphic_Vehicle</graphicClass>
@@ -372,6 +372,12 @@
         <toolBeyond>0.37</toolBeyond>
         <!-- A powered tool (the breaker) needs this upgrade's lines to drive it (slice F2). -->
         <auxiliaryNode>AuxiliaryHydraulics</auxiliaryNode>
+        <!-- Slice F3: the driver changes tools from the seat with the quick coupler, and the rack carries two more (vehicle-excavator.md,
+             "Its tools"). A change from the seat takes 250 ticks, a few game minutes [A]. -->
+        <quickCouplerNode>QuickCoupler</quickCouplerNode>
+        <toolRackNode>ToolRack</toolRackNode>
+        <rackSlots>2</rackSlots>
+        <quickSwapTicks>250</quickSwapTicks>
         <!-- What it can lift without tipping (BalanceRule, ISO 10567), in tonnes and metres [A], from 20-tonne class diggers' sheets: machine 17.4 t,
              tipping edges at the tumblers 1.8 m ahead and the track centre 1.2 m to the side, counterweight 3.9 t at 2.6 m behind, boom and arm
              2.7 t, hydraulic lift 6 t. Over the side at 6 m that allows about 4.8 t, against 3.9 t on a real chart. -->
@@ -441,6 +447,55 @@
                 <texPath>Phobos/Vehicles/Fossor/Breaker</texPath>
                 <graphicClass>Graphic_Single</graphicClass>
                 <drawSize>(0.36, 1.15)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>3</layer>
+              </graphicData>
+            </look>
+          </li>
+          <!-- Slice F3's tools, at the breaker's scale (about 0.009 of a cell a pixel), each its picture's own shape. -->
+          <li>
+            <purpose>Ditching</purpose>
+            <look>
+              <graphicData>
+                <texPath>Phobos/Vehicles/Fossor/DitchingBucket</texPath>
+                <graphicClass>Graphic_Single</graphicClass>
+                <drawSize>(0.6, 1.15)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>3</layer>
+              </graphicData>
+            </look>
+          </li>
+          <li>
+            <purpose>Ripping</purpose>
+            <look>
+              <graphicData>
+                <texPath>Phobos/Vehicles/Fossor/Ripper</texPath>
+                <graphicClass>Graphic_Single</graphicClass>
+                <drawSize>(0.4, 1.05)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>3</layer>
+              </graphicData>
+            </look>
+          </li>
+          <li>
+            <purpose>Grappling</purpose>
+            <look>
+              <graphicData>
+                <texPath>Phobos/Vehicles/Fossor/Grapple</texPath>
+                <graphicClass>Graphic_Single</graphicClass>
+                <drawSize>(0.95, 1.15)</drawSize>
+                <shaderType>Cutout</shaderType>
+                <layer>3</layer>
+              </graphicData>
+            </look>
+          </li>
+          <li>
+            <purpose>Shearing</purpose>
+            <look>
+              <graphicData>
+                <texPath>Phobos/Vehicles/Fossor/Shear</texPath>
+                <graphicClass>Graphic_Single</graphicClass>
+                <drawSize>(0.7, 1.15)</drawSize>
                 <shaderType>Cutout</shaderType>
                 <layer>3</layer>
               </graphicData>

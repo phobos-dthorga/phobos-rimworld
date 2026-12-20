@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.813.0] - 2026-12-20 - Draft
+
+Slice fossor-s3 of the Fossor excavator (docs/development/vehicle-excavator.md, "F3 as built"), on the owner's go of 20 Dec 2026 ("Go for F3 and F4"), with their card fossor-loose-rock ("Yes, with slice F3") and their cards of the same day on the pictures and the rack. Every rate, time and figure is the agent's, for the owner to revise. No setting is new or changed.
+
+### Added
+
+- **Digging machines knock down buildings marked to deconstruct and tear up floors marked for removal**: Dig marked ground now works Deconstruct and Remove floor marks too, ruins included, taking the same work as a builder and giving the same refunds, and a bucket loads the rubble into a tipper truck in reach.
+- **A bucket lifts loose rock lying in reach into a truck beside it**: rock chunks outside any stockpile, not forbidden and not being hauled, one scoop at a time, while a tipper with room stands within reach of the arm.
+- **A quick coupler lets the driver change tools from the seat** in a few minutes, from the rack or off the ground within the arm's reach, with no builders. Without one, or with nobody at the levers, builders still fit a tool by hand.
+- **A tool rack carries two spare tools**: changing a tool puts the old one in the rack, Change tool offers the racked tools and a way to set one down, and the inspect panel lists them. On a dig the machine takes the racked tool each job wants, a breaker for rock and then the bucket to load what fell.
+
+### For modders
+
+- ToolWork (Dug, Rock, Demolish, Floor, Gather) and PhobosToolExtension.works say what a tool may work; a tool with no works list works as before. gatherCategories, gatherThings and gatherTicks say what a gathering tool lifts and how fast.
+- PhobosGround_Built and PhobosDiggingDef's builtOtherwise and floorOtherwise give the ground of buildings and floors; Digging.KindOfBuilding and KindOfFloor read them. A ground row may name a building's ThingDef as its rock.
+- CompProperties_PhobosToolArm gains quickCouplerNode, toolRackNode, rackSlots and quickSwapTicks. DigRule gains DeconstructWork, FloorRemovalWork, BetterTool and QuickSwapDone, with tests.
+
+### Save compatibility
+
+- Safe mid-game. A dig run saved before carries on, its order in hand read as before; the rack is empty until a tool goes in.
+
 ## [0.812.1] - 2026-12-20 - Draft
 
 Three of the code merges the mid-work review of 20 Dec 2026 found worth gathering into one place, done on the owner's answer "Gather it

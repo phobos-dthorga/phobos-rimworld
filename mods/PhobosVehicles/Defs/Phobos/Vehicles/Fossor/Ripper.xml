@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The heavy ripper (D'thorga Vehicles 0.170.0; docs/development/vehicle-excavator.md, "Its tools", slice F3): one hardened tooth on a curved
+    shank, for frozen and packed ground and old asphalt, the best tool for tearing up a floor. It loosens what it works and loads nothing. Rates
+    are the design's table ("Work rates in play"); wear and costs are the agent's [A].
+  -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosTool_RipperHeavy</defName>
+    <label>heavy ripper</label>
+    <description>A single hardened steel tooth on a thick curved shank, for the arm of a heavy digging machine. It tears through packed and frozen ground, old roads and laid floors far faster than a bucket, and breaks into soft rock, but it lifts nothing: what it loosens lies where it falls. Its tip wears in packed ground; builders fit a new one with a little steel.</description>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Fossor/RipperHeavy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4, 1.4)</drawSize>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <MarketValue>300</MarketValue>
+      <Mass>70</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>4500</WorkToMake>
+    </statBases>
+    <thingCategories>
+      <li>PhobosCategory_VehicleParts</li>
+    </thingCategories>
+    <costList>
+      <Steel>110</Steel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <researchPrerequisite>PhobosResearch_Fossor</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <smeltable>true</smeltable>
+    <smeltProducts>
+      <Steel>55</Steel>
+    </smeltProducts>
+    <modExtensions>
+      <li Class="Phobos.Framework.Machines.PhobosToolExtension">
+        <size>Heavy</size>
+        <purpose>Ripping</purpose>
+        <works>
+          <li>Dug</li>
+          <li>Rock</li>
+          <li>Floor</li>
+        </works>
+        <wearPerHour>2</wearPerHour>
+        <ordinaryGround>PhobosGround_Packed</ordinaryGround>
+        <rates>
+          <li><ground>PhobosGround_Soil</ground><factor>4</factor></li>
+          <li><ground>PhobosGround_Packed</ground><factor>10</factor></li>
+          <li><ground>PhobosGround_SoftStone</ground><factor>5</factor></li>
+          <li><ground>PhobosGround_HardStone</ground><factor>1.5</factor></li>
+        </rates>
+        <stages>
+          <li><below>0.5</below><factor>0.75</factor></li>
+          <li><below>0.25</below><factor>0.5</factor></li>
+        </stages>
+        <renewLabel>a new tip</renewLabel>
+        <renewStuff>Steel</renewStuff>
+        <renewCount>8</renewCount>
+        <renewWork>400</renewWork>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

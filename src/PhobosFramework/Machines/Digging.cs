@@ -28,6 +28,8 @@ public static class PhobosGroundKindDefOf
     public static PhobosGroundKindDef PhobosGround_Packed = null!;
     public static PhobosGroundKindDef PhobosGround_SoftStone = null!;
     public static PhobosGroundKindDef PhobosGround_HardStone = null!;
+    /// <summary>Built things: walls and buildings marked to deconstruct (Framework 0.813.0, slice F3).</summary>
+    public static PhobosGroundKindDef PhobosGround_Built = null!;
 
     static PhobosGroundKindDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(PhobosGroundKindDefOf));
 }
@@ -58,6 +60,12 @@ public class PhobosDiggingDef : Def
     /// <summary>The kind of a mineable thing no rock row names (an ore, another mod's rock, a wall of blocks), when a machine quarries it
     /// (Framework 0.796.0, slice F2): read as this, if given; otherwise as <see cref="otherwise"/>.</summary>
     public PhobosGroundKindDef? minedOtherwise;
+    /// <summary>The kind of a building marked to deconstruct that no rock row names (a wall, a ruin), when a machine knocks it down (Framework
+    /// 0.813.0, slice F3): read as this, if given; otherwise as <see cref="otherwise"/>. A row may name a building's ThingDef as its rock.</summary>
+    public PhobosGroundKindDef? builtOtherwise;
+    /// <summary>The kind of a laid floor marked for removal that no terrain row names (Framework 0.813.0, slice F3): read as this, if given;
+    /// otherwise as the terrain's own kind.</summary>
+    public PhobosGroundKindDef? floorOtherwise;
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -96,6 +104,21 @@ public enum ToolPurpose
     Boring,
     /// <summary>A plate compactor.</summary>
     Compacting,
+}
+
+/// <summary>What kind of order a tool may work (Framework 0.813.0, slice F3). Saved and read by name: append only.</summary>
+public enum ToolWork
+{
+    /// <summary>A dug order: a grave, a dock basin, a ditch.</summary>
+    Dug,
+    /// <summary>Rock marked with Mine or Mine vein.</summary>
+    Rock,
+    /// <summary>A building marked to deconstruct: a wall, a ruin.</summary>
+    Demolish,
+    /// <summary>A floor marked for removal.</summary>
+    Floor,
+    /// <summary>Loose things lying in reach (chunks, logs), lifted into a truck.</summary>
+    Gather,
 }
 
 /// <summary>A tool's rate on a kind of ground, against an ordinary builder's hands (12: twelve times as fast).</summary>
@@ -145,6 +168,16 @@ public class PhobosToolExtension : DefModExtension
     public bool loadsWhatItDigs;
     /// <summary>The work of taking it off an arm and fitting it, by hand at the machine (Framework 0.796.0): pins out, hoses off, pins in [A].</summary>
     public float swapWork = 1500f;
+    /// <summary>The kinds of order it may work (Framework 0.813.0, slice F3). None written: a digging bucket's dug orders and rock, and any other
+    /// tool's rock, as before F3.</summary>
+    public List<ToolWork> works = new();
+    /// <summary>What loose things it lifts into a truck, when it works <see cref="ToolWork.Gather"/> (Framework 0.813.0): these categories and
+    /// these things, wherever they lie in reach outside storage.</summary>
+    public List<ThingCategoryDef> gatherCategories = new();
+    public List<ThingDef> gatherThings = new();
+    /// <summary>How long one grab of a loose thing takes, in ticks, before it swings to the truck [A]: a grapple's jaws close twice as fast as a
+    /// bucket scoops.</summary>
+    public int gatherTicks = 120;
 
     [Unsaved] IReadOnlyList<ToolStage>? resolvedStages;
 
@@ -159,6 +192,28 @@ public class PhobosToolExtension : DefModExtension
             foreach (ToolStageSpec stage in stages) list.Add(new ToolStage(stage.below, stage.factor));
             return resolvedStages = list;
         }
+    }
+
+    /// <summary>Whether it may work this kind of order: its own list, or with none written the rule before F3.</summary>
+    public bool Works(ToolWork work)
+    {
+        if (works.Count > 0) return works.Contains(work);
+        return work == ToolWork.Rock || (work == ToolWork.Dug && purpose == ToolPurpose.Digging);
+    }
+
+    /// <summary>Whether it works any kind of order at all.</summary>
+    public bool WorksAnything => works.Count > 0 || purpose is ToolPurpose.Digging or ToolPurpose.Breaking;
+
+    /// <summary>Whether it lifts this loose thing into a truck: a gathering tool, and the thing of a kind it names.</summary>
+    public bool Gathers(ThingDef def)
+    {
+        if (!Works(ToolWork.Gather)) return false;
+        if (gatherThings.Contains(def)) return true;
+        foreach (ThingCategoryDef category in gatherCategories)
+        {
+            if (category.ContainedInThisOrDescendant(def)) return true;
+        }
+        return false;
     }
 
     /// <summary>Its rate on this kind of ground, or 0 where it cannot work it.</summary>
@@ -176,7 +231,10 @@ public class PhobosToolExtension : DefModExtension
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         if (ordinaryGround == null) yield return "a tool names no ordinary ground";
-        if (rates.Count == 0) yield return "a tool works no ground";
+        bool gathersOnly = works.Count > 0 && works.TrueForAll(w => w == ToolWork.Gather);
+        if (rates.Count == 0 && !gathersOnly) yield return "a tool works no ground";
+        if (works.Contains(ToolWork.Gather) && gatherCategories.Count == 0 && gatherThings.Count == 0) yield return "a gathering tool names nothing to gather";
+        if (gatherTicks <= 0) yield return "a tool's gatherTicks must be above 0";
         if (renewStuff == null) yield return "a tool names nothing to renew it with";
     }
 }
@@ -193,6 +251,8 @@ public static class Digging
     static PhobosGroundKindDef? diggableOtherwise;
     static PhobosGroundKindDef? otherwise;
     static PhobosGroundKindDef? minedOtherwise;
+    static PhobosGroundKindDef? builtOtherwise;
+    static PhobosGroundKindDef? floorOtherwise;
     // The game's "Diggable" affordance, which its DefOf does not name.
     static TerrainAffordanceDef? diggable;
     static TerrainAffordanceDef? DiggableAffordance => diggable ??= DefDatabase<TerrainAffordanceDef>.GetNamedSilentFail("Diggable");
@@ -218,6 +278,8 @@ public static class Digging
             diggableOtherwise = def.diggableOtherwise ?? diggableOtherwise;
             otherwise = def.otherwise ?? otherwise;
             minedOtherwise = def.minedOtherwise ?? minedOtherwise;
+            builtOtherwise = def.builtOtherwise ?? builtOtherwise;
+            floorOtherwise = def.floorOtherwise ?? floorOtherwise;
         }
     }
 
@@ -252,6 +314,22 @@ public static class Digging
         Build();
         if (mineable != null && byRock!.TryGetValue(mineable, out PhobosGroundKindDef? kind)) return kind;
         return minedOtherwise ?? otherwise;
+    }
+
+    /// <summary>The kind of a building a machine knocks down (Framework 0.813.0, slice F3): its row, else the built default, else the default.</summary>
+    public static PhobosGroundKindDef? KindOfBuilding(ThingDef? building)
+    {
+        Build();
+        if (building != null && byRock!.TryGetValue(building, out PhobosGroundKindDef? kind)) return kind;
+        return builtOtherwise ?? otherwise;
+    }
+
+    /// <summary>The kind of a laid floor a machine tears up (Framework 0.813.0, slice F3): its row, else the floor default, else its own kind.</summary>
+    public static PhobosGroundKindDef? KindOfFloor(TerrainDef? floor)
+    {
+        Build();
+        if (floor != null && byTerrain!.TryGetValue(floor, out PhobosGroundKindDef? kind)) return kind;
+        return floorOtherwise ?? KindOf(floor);
     }
 
     /// <summary>The kind of ground in a cell: the terrain under anything built on it.</summary>

@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Shear.png",
+  "source": "assets/phobos-vehicles/generated/fossor-shear/fossor-shear-1.png",
+  "source_sha256": "3d378f2383f9aeca975e8ef73ecc384936af04208cbc888404504cf746144de6",
+  "target_sha256": "beeb57a76d502f30c1d665018da578c2b238df5ff5392a354e017a639694970a",
+  "size": [
+    78,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-20T11:45:27",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

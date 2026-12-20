@@ -17,7 +17,8 @@ public static class ToolSwapJobDefOf
 
 /// <summary>
 /// Brings the tool the player asked to be fitted to the machine's side (Framework 0.796.0; docs/development/vehicle-excavator.md, "Its tools":
-/// without a quick coupler, a swap is work at the machine). Hauling: one hauler, as one tool is one load.
+/// without a quick coupler, a swap is work at the machine; with one, only a tool out of the arm's reach is brought, Framework 0.813.0). Hauling: one
+/// hauler, as one tool is one load.
 /// </summary>
 public class WorkGiver_PhobosBringTool : WorkGiver_Scanner
 {
@@ -27,7 +28,7 @@ public class WorkGiver_PhobosBringTool : WorkGiver_Scanner
     {
         foreach (VehiclePawn vehicle in MapVehicles.Of(pawn.Map, pawn.Faction))
         {
-            if (vehicle.GetComp<CompPhobosToolArm>() is { WantedTool: { Spawned: true }, WantedToolBeside: false }) yield return vehicle;
+            if (vehicle.GetComp<CompPhobosToolArm>() is { BringWanted: true }) yield return vehicle;
         }
     }
 
@@ -36,7 +37,7 @@ public class WorkGiver_PhobosBringTool : WorkGiver_Scanner
     public override Job? JobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
         if (t is not VehiclePawn vehicle || vehicle.Faction != pawn.Faction || !ServiceTargets.Workable(pawn, vehicle, forced)) return null;
-        if (vehicle.GetComp<CompPhobosToolArm>() is not { WantedTool: { Spawned: true } want, WantedToolBeside: false }) return null;
+        if (vehicle.GetComp<CompPhobosToolArm>() is not { BringWanted: true, WantedTool: { } want }) return null;
         if (want.IsForbidden(pawn) || !pawn.CanReserveAndReach(want, PathEndMode.ClosestTouch, Danger.Deadly, 1, -1, null, forced)) return null;
         Job job = JobMaker.MakeJob(ToolSwapJobDefOf.PhobosVehicleSystems_BringTool, vehicle, want);
         job.count = 1;
@@ -80,7 +81,7 @@ public class WorkGiver_PhobosSwapTool : WorkGiver_Scanner
     {
         foreach (VehiclePawn vehicle in MapVehicles.Of(pawn.Map, pawn.Faction))
         {
-            if (vehicle.GetComp<CompPhobosToolArm>() is { WantedToolBeside: true }) yield return vehicle;
+            if (vehicle.GetComp<CompPhobosToolArm>() is { HandSwapWanted: true }) yield return vehicle;
         }
     }
 
@@ -89,7 +90,7 @@ public class WorkGiver_PhobosSwapTool : WorkGiver_Scanner
     public override Job? JobOnThing(Pawn pawn, Thing t, bool forced = false)
     {
         if (t is not VehiclePawn vehicle || vehicle.Faction != pawn.Faction || !ServiceTargets.Workable(pawn, vehicle, forced)) return null;
-        if (vehicle.GetComp<CompPhobosToolArm>() is not { WantedToolBeside: true }) return null;
+        if (vehicle.GetComp<CompPhobosToolArm>() is not { HandSwapWanted: true }) return null;
         return JobMaker.MakeJob(ToolSwapJobDefOf.PhobosVehicleSystems_SwapTool, vehicle);
     }
 }
@@ -108,7 +109,7 @@ public class JobDriver_PhobosSwapTool : JobDriver
     protected override IEnumerable<Toil> MakeNewToils()
     {
         this.FailOnDespawnedNullOrForbidden(VehicleIndex);
-        this.FailOn(() => Vehicle.Drafted || Arm is not { WantedToolBeside: true });
+        this.FailOn(() => Vehicle.Drafted || Arm is not { HandSwapWanted: true });
         yield return Toils_Goto.GotoThing(VehicleIndex, PathEndMode.Touch);
         var work = new Toil
         {

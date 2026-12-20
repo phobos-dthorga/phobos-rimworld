@@ -85,4 +85,35 @@ public class DigRuleTests
         Assert.Equal(1, ToolWearRule.GroundFactor(0, 5), 9);
         Assert.Equal(1, ToolWearRule.GroundFactor(5, 0), 9);
     }
+
+    [Fact]
+    public void ADeconstructionTakesTheGamesOwnWork()
+    {
+        Assert.Equal(20, DigRule.DeconstructWork(5));
+        Assert.Equal(1350, DigRule.DeconstructWork(1350));
+        Assert.Equal(3000, DigRule.DeconstructWork(90000));
+        Assert.Equal(200, DigRule.FloorRemovalWork);
+    }
+
+    [Fact]
+    public void AMachineChangesToolOnlyForAToolThatCanOrIsTwiceAsFast()
+    {
+        // The tool on the arm cannot work it, the racked one can.
+        Assert.True(DigRule.BetterTool(0, 1));
+        // Twice as fast or more: change. Less: keep working.
+        Assert.True(DigRule.BetterTool(1, 5));
+        Assert.True(DigRule.BetterTool(2, 4));
+        Assert.False(DigRule.BetterTool(2, 3.9));
+        // Neither, or only the arm's: never.
+        Assert.False(DigRule.BetterTool(0, 0));
+        Assert.False(DigRule.BetterTool(5, 0));
+    }
+
+    [Fact]
+    public void AChangeFromTheSeatIsDoneAfterItsTicks()
+    {
+        Assert.False(DigRule.QuickSwapDone(-1, 1000, 250));
+        Assert.False(DigRule.QuickSwapDone(1000, 1249, 250));
+        Assert.True(DigRule.QuickSwapDone(1000, 1250, 250));
+    }
 }

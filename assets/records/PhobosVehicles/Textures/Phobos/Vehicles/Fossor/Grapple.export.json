@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Grapple.png",
+  "source": "assets/phobos-vehicles/generated/fossor-grapple/fossor-grapple-1.png",
+  "source_sha256": "2c2720bcb21f11d42f41c6ae2ebfd0151a5fefb07bc5dc3801765a57887b6109",
+  "target_sha256": "cf9f33704e8287aa5b1acdb81184559ccefac1fb9b59430891922dd41df666ca",
+  "size": [
+    106,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-20T11:45:26",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

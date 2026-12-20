@@ -152,7 +152,7 @@ the same way; each mod's README lists its own.
 | [Identity](identity.md) | D'thorga Framework; Signals and Society for the licence | Everybody's cards: who they are, their radio licence, who they write to; reading a stranger's |
 | [Working vehicles](working-vehicles.md) | D'thorga Vehicles | The fleet, the buttons the trucks share, and other mods' vehicles |
 | [Ore trucks](ore-trucks.md) | D'thorga Vehicles | The survey truck, the drill rig, and the tipper that tips and gathers by itself |
-| [The excavator](excavator.md) | D'thorga Vehicles | The Fossor: digging marked ground, its bucket's teeth and how hard the ground is |
+| [The excavator](excavator.md) | D'thorga Vehicles | The Fossor: digging, quarrying and demolishing marked ground, its tools and how hard the ground is |
 | [The bulk tanker](bulk-tanker.md) | D'thorga Vehicles | Carrying and pumping fluids, and buying and selling them in bulk |
 | [The generator set](generator-set.md) | D'thorga Vehicles | A power station you drive away: battery drive, service lead, jammer mast |
 | [Trailers](trailers.md) | D'thorga Vehicles | Towing, the flatbed, the water, fuel and paste bowsers, and the shower trailer |

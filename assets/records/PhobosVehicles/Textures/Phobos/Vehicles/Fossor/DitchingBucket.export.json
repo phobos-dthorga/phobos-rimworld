@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/DitchingBucket.png",
+  "source": "assets/phobos-vehicles/generated/fossor-ditching-bucket/fossor-ditching-bucket-2.png",
+  "source_sha256": "96582383819cbe426a4869564e334146c87908c8c4008be9aa1f62e234b90c9e",
+  "target_sha256": "514d03f8e834c7aeb300cb9c87cc3231d8266f7ed3423c42b13ec3bdfc3429e1",
+  "size": [
+    67,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-20T11:45:24",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

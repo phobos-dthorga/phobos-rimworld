@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The heavy ditching bucket (D'thorga Vehicles 0.170.0; docs/development/vehicle-excavator.md, "Its tools", slice F3): a wide smooth bucket with
+    a straight blade for clean trenches and banks. Half as fast again as the digging bucket in soil, no use in rock. It loads what it digs and
+    lifts loose rock, as a bucket does. Rates, wear and costs are the agent's [A].
+  -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosTool_DitchingBucketHeavy</defName>
+    <label>heavy ditching bucket</label>
+    <description>A wide, shallow steel bucket with a straight bladed edge and no teeth, for the arm of a heavy digging machine. It cuts clean trenches and graves in soil and packed ground half as fast again as a toothed bucket, but it cannot bite rock. Its edge wears slowly; builders fit a new one with a little steel.</description>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Fossor/DitchingBucketHeavy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.4, 1.4)</drawSize>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <MarketValue>480</MarketValue>
+      <Mass>110</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>6500</WorkToMake>
+    </statBases>
+    <thingCategories>
+      <li>PhobosCategory_VehicleParts</li>
+    </thingCategories>
+    <costList>
+      <Steel>170</Steel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <researchPrerequisite>PhobosResearch_Fossor</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <smeltable>true</smeltable>
+    <smeltProducts>
+      <Steel>85</Steel>
+    </smeltProducts>
+    <modExtensions>
+      <li Class="Phobos.Framework.Machines.PhobosToolExtension">
+        <size>Heavy</size>
+        <purpose>Ditching</purpose>
+        <loadsWhatItDigs>true</loadsWhatItDigs>
+        <!-- Dug orders and loose rock only: a smooth edge cannot break rock or walls. -->
+        <works>
+          <li>Dug</li>
+          <li>Gather</li>
+        </works>
+        <gatherCategories>
+          <li>Chunks</li>
+        </gatherCategories>
+        <gatherTicks>120</gatherTicks>
+        <wearPerHour>0.4</wearPerHour>
+        <ordinaryGround>PhobosGround_Soil</ordinaryGround>
+        <!-- Half as fast again as the digging bucket (12, 6) in soil and packed ground; nothing in stone. -->
+        <rates>
+          <li><ground>PhobosGround_Soil</ground><factor>18</factor></li>
+          <li><ground>PhobosGround_Packed</ground><factor>9</factor></li>
+        </rates>
+        <stages>
+          <li><below>0.5</below><factor>0.75</factor></li>
+          <li><below>0.25</below><factor>0.5</factor></li>
+        </stages>
+        <renewLabel>a new edge</renewLabel>
+        <renewStuff>Steel</renewStuff>
+        <renewCount>12</renewCount>
+        <renewWork>500</renewWork>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

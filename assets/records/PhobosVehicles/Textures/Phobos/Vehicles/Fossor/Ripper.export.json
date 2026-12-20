@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Ripper.png",
+  "source": "assets/phobos-vehicles/generated/fossor-ripper/fossor-ripper-2.png",
+  "source_sha256": "e7c40f08000549ad91291b60ebc2d748b6a4d7f53d2b754578a57f7441ccef42",
+  "target_sha256": "c672885e27fd7fafd50d7f2f6771366ba6687942b3b03bdfd27b927b16fdc17f",
+  "size": [
+    49,
+    128
+  ],
+  "square": 1,
+  "date": "2026-12-20T11:45:25",
+  "tool": "cut_sheet.py: one object of a sheet, by colour alone"
+}

@@ -1,0 +1,28 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/DitchingBucketHeavy.png",
+  "source": "assets/phobos-vehicles/generated/fossor-ditching-bucket-item/fossor-ditching-bucket-item-2.png",
+  "source_sha256": "aca331c9643e580ccd9feee430ec819221ad0a7585fa94540a327131c9966c18",
+  "target_sha256": "2df39d244df0071c6e620914a4641508a4d3287f254472159d01f44b53278bc1",
+  "size": [
+    192,
+    192
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "aca331c9643e580ccd9feee430ec819221ad0a7585fa94540a327131c9966c18",
+  "holes": [],
+  "white_left": [
+    {
+      "share": 0.0052,
+      "flat": 0.9,
+      "at": [
+        970,
+        599
+      ]
+    }
+  ],
+  "date": "2026-12-20T11:45:30",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

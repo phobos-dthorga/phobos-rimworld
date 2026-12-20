@@ -57,6 +57,26 @@ public class ArmBalance
     public BalanceSpec Spec => new(machineTonnes, frontEdge, sideEdge, counterweightTonnes, counterweightBehind, hydraulicLiftTonnes, frontGearTonnes);
 }
 
+/// <summary>The tools a machine carries in its own rack (Framework 0.813.0, slice F3: "Its tools", two at most [A]): a holder of its own, under
+/// the arm, so a racked tool keeps its wear and goes where the machine goes.</summary>
+public class ToolRack : IThingHolder
+{
+    readonly CompPhobosToolArm arm;
+    public ThingOwner<Thing> things;
+
+    public ToolRack(CompPhobosToolArm arm)
+    {
+        this.arm = arm;
+        things = new ThingOwner<Thing>(this);
+    }
+
+    public IThingHolder ParentHolder => arm;
+
+    public ThingOwner GetDirectlyHeldThings() => things;
+
+    public void GetChildHolders(List<IThingHolder> outChildren) => ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, things);
+}
+
 /// <summary>A working arm on a turning house, configured in its vehicle's Def (Framework 0.787.0; docs/development/vehicle-excavator.md).</summary>
 public class CompProperties_PhobosToolArm : VehicleCompProperties
 {
@@ -98,6 +118,15 @@ public class CompProperties_PhobosToolArm : VehicleCompProperties
     /// <summary>How the machine balances a load on its arm (Framework 0.796.0): the balance rule's figures, read when it swings a bucketful into a
     /// truck. Null: no chart, so it lifts whatever the truck has room for.</summary>
     public ArmBalance? balance;
+    /// <summary>The upgrade that gives the arm a quick coupler (Framework 0.813.0, slice F3): its driver changes the tool from the seat, from the
+    /// rack or the ground in reach, with no builders. Null: no quick coupler.</summary>
+    public string? quickCouplerNode;
+    /// <summary>The upgrade that gives the machine a tool rack (Framework 0.813.0, slice F3), which works only with the quick coupler. Null: none.</summary>
+    public string? toolRackNode;
+    /// <summary>How many tools its rack holds besides the one on the arm [A]: two.</summary>
+    public int rackSlots = 2;
+    /// <summary>How long a change from the seat takes, in ticks [A]: a few minutes of game time, so it is seen happening.</summary>
+    public int quickSwapTicks = 250;
 
     public CompProperties_PhobosToolArm() => compClass = typeof(CompPhobosToolArm);
 
@@ -106,6 +135,8 @@ public class CompProperties_PhobosToolArm : VehicleCompProperties
         foreach (string error in base.ConfigErrors(parentDef)) yield return error;
         if (startingTool?.GetModExtension<PhobosToolExtension>() == null) yield return "its starting tool is not a tool";
         if (!(tuckedReach > 0f && tuckedReach <= workingReach && workingReach <= stretchedReach)) yield return "its arm's reaches must rise, tucked to stretched";
+        if (toolRackNode != null && quickCouplerNode == null) yield return "a tool rack needs a quick coupler to load and unload it";
+        if (rackSlots < 0) yield return "its rackSlots must not be below 0";
     }
 }
 
@@ -127,6 +158,9 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder
     // Framework 0.796.0: the tool asked for in place of this one, and the work done on the swap.
     Thing? wantedTool;
     float swapWorkDone;
+    // Framework 0.813.0: the tools in its rack. Derived, never saved: when a change from the seat began; a load starts it again.
+    ToolRack rack;
+    int quickSwapStarted = -1;
 
     // Derived, never saved: the house points where the vehicle faces after a load, and turns to its work from there.
     float heading = float.NaN;
@@ -138,7 +172,11 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder
     Thing? drawnTool;
     int drawnLooks = -1;
 
-    public CompPhobosToolArm() => tool = new ThingOwner<Thing>(this, oneStackOnly: true);
+    public CompPhobosToolArm()
+    {
+        tool = new ThingOwner<Thing>(this, oneStackOnly: true);
+        rack = new ToolRack(this);
+    }
 
     public CompProperties_PhobosToolArm Props => (CompProperties_PhobosToolArm)props;
 
@@ -266,7 +304,7 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder
     // ---- Changing the tool by hand (Framework 0.796.0, slice F2): without a quick coupler, a swap is work at the machine ----
 
     /// <summary>The tool the player has asked to be fitted, while it still lies on this map; null otherwise.</summary>
-    public Thing? WantedTool => wantedTool is { Destroyed: false } want && want.MapHeld == Vehicle.MapHeld && want != Tool ? want : null;
+    public Thing? WantedTool => wantedTool is { Destroyed: false } want && want != Tool && (InRack(want) || want.MapHeld == Vehicle.MapHeld) ? want : null;
 
     /// <summary>Whether a tool may go on this arm: one of the size its coupler takes.</summary>
     public bool Fits(ThingDef def) => def.GetModExtension<PhobosToolExtension>() is { } figures && figures.size == Props.takes;
@@ -289,9 +327,12 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder
     {
         wantedTool = want;
         swapWorkDone = 0f;
+        quickSwapStarted = -1;
         if (want != null)
         {
-            Messages.Message("PhobosToolArm_SwapOrdered".Translate(Vehicle.LabelShort.Named("VEHICLE"), want.LabelNoCount.Named("TOOL")).Resolve(), Vehicle,
+            NamedArgument name = Vehicle.LabelShort.Named("VEHICLE"), named = want.LabelNoCount.Named("TOOL");
+            bool quick = HasQuickCoupler && (InRack(want) || (want.Spawned && Reaches(want.Position)));
+            Messages.Message(quick ? "PhobosToolArm_SwapOrderedQuick".Translate(name, named).Resolve() : "PhobosToolArm_SwapOrdered".Translate(name, named).Resolve(), Vehicle,
                 MessageTypeDefOf.SilentInput, historical: false);
         }
     }
@@ -303,20 +344,106 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder
         if (WantedTool is not { Spawned: true } want || !WantedToolBeside) return false;
         swapWorkDone += amount;
         if (swapWorkDone < SwapWork) return false;
+        FinishSwap(want, fromSeat: false);
+        return true;
+    }
+
+    // ---- The quick coupler and the tool rack (Framework 0.813.0, slice F3) ----
+
+    /// <summary>Whether its quick coupler is fitted: its driver changes tools from the seat.</summary>
+    public bool HasQuickCoupler => Props.quickCouplerNode != null && VehicleUpgrades.Unlocked(Vehicle, Props.quickCouplerNode);
+
+    /// <summary>Whether its tool rack is fitted, with the quick coupler that loads it.</summary>
+    public bool HasRack => HasQuickCoupler && Props.toolRackNode != null && VehicleUpgrades.Unlocked(Vehicle, Props.toolRackNode);
+
+    /// <summary>The tools in its rack.</summary>
+    public IReadOnlyList<Thing> RackTools => rack.things.InnerListForReading;
+
+    /// <summary>How many more tools its rack has room for.</summary>
+    public int RackRoom => HasRack ? Mathf.Max(0, Props.rackSlots - rack.things.Count) : 0;
+
+    /// <summary>Whether a tool is in its rack.</summary>
+    public bool InRack(Thing thing) => rack.things.Contains(thing);
+
+    /// <summary>Whether the wanted tool can be changed to from the seat now: a quick coupler, someone at the levers, the machine standing still,
+    /// and the tool in the rack or lying within the arm's reach.</summary>
+    public bool QuickSwapPossible => HasQuickCoupler && WantedTool is { } want && Vehicle.Spawned && !Vehicle.vehiclePather.Moving &&
+        VehicleStory.Driver(Vehicle) != null && (InRack(want) || (want.Spawned && Reaches(want.Position)));
+
+    /// <summary>Whether builders should work the swap by hand: the tool lies beside the machine and its driver cannot change it from the seat.</summary>
+    public bool HandSwapWanted => WantedToolBeside && !QuickSwapPossible;
+
+    /// <summary>Whether a hauler should bring the wanted tool beside the machine: it lies on the map, out of the arm's quick reach.</summary>
+    public bool BringWanted => WantedTool is { Spawned: true } && !WantedToolBeside && !QuickSwapPossible;
+
+    /// <summary>Sets a racked tool down beside the machine. A service for the button, which only delegates.</summary>
+    public void SetDownFromRack(Thing racked)
+    {
+        if (!InRack(racked) || !Vehicle.Spawned) return;
+        if (wantedTool == racked) OrderSwap(null);
+        if (!rack.things.TryDrop(racked, Vehicle.Position, Vehicle.Map, ThingPlaceMode.Near, out _)) return;
+        Messages.Message("PhobosToolArm_RackSetDown".Translate(Vehicle.LabelShort.Named("VEHICLE"), racked.LabelNoCount.Named("TOOL")).Resolve(), Vehicle,
+            MessageTypeDefOf.SilentInput, historical: false);
+    }
+
+    /// <summary>
+    /// Fits the wanted tool now: taken from the rack or the ground, the old tool into the rack if it has room, otherwise set down beside the
+    /// machine. Shared by builders' hand work and the driver's change from the seat.
+    /// </summary>
+    void FinishSwap(Thing want, bool fromSeat)
+    {
         Map map = Vehicle.Map;
-        IntVec3 at = want.Position;
+        IntVec3 at = want.Spawned ? want.Position : Vehicle.Position;
+        if (InRack(want)) rack.things.Remove(want);
+        else want.DeSpawn();
         Thing? old = Tool;
-        if (old != null) tool.TryDrop(old, at, map, ThingPlaceMode.Near, out _);
-        want.DeSpawn();
+        bool racked = false;
+        if (old != null)
+        {
+            tool.Remove(old);
+            if (RackRoom > 0 && rack.things.TryAdd(old)) racked = true;
+            else GenPlace.TryPlaceThing(old, fromSeat ? Vehicle.Position : at, map, ThingPlaceMode.Near);
+        }
         tool.TryAdd(want);
         wantedTool = null;
         swapWorkDone = 0f;
+        quickSwapStarted = -1;
         wearOwed = 0;
-        Messages.Message("PhobosToolArm_Swapped".Translate(Vehicle.LabelShort.Named("VEHICLE"), want.LabelNoCount.Named("TOOL")).Resolve(), Vehicle,
-            MessageTypeDefOf.PositiveEvent, historical: false);
-        if (Seen.Wants("vehicles.tool-swapped", Vehicle, want.def.defName))
+        NamedArgument name = Vehicle.LabelShort.Named("VEHICLE"), fitted = want.LabelNoCount.Named("TOOL");
+        string said = fromSeat ? "PhobosToolArm_SwappedQuick".Translate(name, fitted).Resolve() : "PhobosToolArm_Swapped".Translate(name, fitted).Resolve();
+        if (old != null)
+        {
+            NamedArgument off = old.LabelNoCount.Named("TOOL");
+            said += " " + (racked ? "PhobosToolArm_OldRacked".Translate(off).Resolve() : "PhobosToolArm_OldSetDown".Translate(off).Resolve());
+        }
+        Messages.Message(said, Vehicle, fromSeat ? MessageTypeDefOf.SilentInput : MessageTypeDefOf.PositiveEvent, historical: false);
+        if (fromSeat)
+        {
+            if (Seen.Wants("vehicles.tool-quick-swapped", Vehicle, want.def.defName))
+                Seen.Note("vehicles.tool-quick-swapped", Vehicle, want.def.defName, variant: racked ? "racked" : "set-down");
+        }
+        else if (Seen.Wants("vehicles.tool-swapped", Vehicle, want.def.defName))
+        {
             Seen.Note("vehicles.tool-swapped", Vehicle, want.def.defName, variant: ToolFigures?.purpose.ToString());
-        return true;
+        }
+        if (racked && Seen.Wants("vehicles.tool-racked", Vehicle, old!.def.defName))
+            Seen.Note("vehicles.tool-racked", Vehicle, old.def.defName, values: new List<KeyValuePair<string, double>> { new("inRack", rack.things.Count) });
+    }
+
+    /// <summary>A few times a minute: a change from the seat counts down while it can be made, and a rack whose upgrade is gone sets its tools down.</summary>
+    public override void CompTickRare()
+    {
+        base.CompTickRare();
+        if (!Vehicle.Spawned) return;
+        if (rack.things.Count > 0 && !HasRack) rack.things.TryDropAll(Vehicle.Position, Vehicle.Map, ThingPlaceMode.Near);
+        if (!QuickSwapPossible)
+        {
+            quickSwapStarted = -1;
+            return;
+        }
+        int now = Find.TickManager.TicksGame;
+        if (quickSwapStarted < 0) quickSwapStarted = now;
+        else if (DigRule.QuickSwapDone(quickSwapStarted, now, Props.quickSwapTicks)) FinishSwap(WantedTool!, fromSeat: true);
     }
 
     /// <summary>The tools of the size this arm takes lying on its map, not forbidden: what the change button offers.</summary>
@@ -354,6 +481,7 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder
         base.PostDestroy(mode, previousMap);
         // A wrecked machine leaves its tool where it stood, worn as it was.
         if (previousMap != null && Tool != null) tool.TryDropAll(Vehicle.PositionHeld, previousMap, ThingPlaceMode.Near);
+        if (previousMap != null) rack.things.TryDropAll(Vehicle.PositionHeld, previousMap, ThingPlaceMode.Near);
     }
 
     public override void PostExposeData()
@@ -366,32 +494,56 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder
         Scribe_Values.Look(ref wearOwed, "PhobosArmWearOwed");
         Scribe_References.Look(ref wantedTool, "PhobosArmWantedTool");
         Scribe_Values.Look(ref swapWorkDone, "PhobosArmSwapWork");
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) tool ??= new ThingOwner<Thing>(this, oneStackOnly: true);
+        Scribe_Deep.Look(ref rack.things, "PhobosArmRack", rack);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            tool ??= new ThingOwner<Thing>(this, oneStackOnly: true);
+            rack.things ??= new ThingOwner<Thing>(rack);
+        }
     }
 
     public ThingOwner GetDirectlyHeldThings() => tool;
 
-    public void GetChildHolders(List<IThingHolder> outChildren) => ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, tool);
+    public void GetChildHolders(List<IThingHolder> outChildren)
+    {
+        ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, tool);
+        outChildren.Add(rack);
+    }
 
     public override string CompInspectStringExtra()
     {
         if (Tool is not { } held)
         {
-            string none = "PhobosToolArm_NoTool".Translate().Resolve();
-            return WantedTool is { } coming ? none + "\n" + "PhobosToolArm_SwapWaiting".Translate(coming.LabelNoCount.Named("TOOL")).Resolve() : none;
+            string none = "PhobosToolArm_NoTool".Translate().Resolve() + RackLine();
+            return WantedTool is { } coming ? none + "\n" + SwapLine(coming) : none;
         }
         string line = "PhobosToolArm_ToolLine".Translate(held.LabelNoCount.Named("TOOL"), ToolHealth.ToStringPercent().Named("HEALTH")).Resolve();
         if (Sharpness <= 0f) line += "\n" + "PhobosToolArm_WornOut".Translate(held.LabelNoCount.Named("TOOL")).Resolve();
         else if (Sharpness < 1f) line += "\n" + "PhobosToolArm_Blunt".Translate(held.LabelNoCount.Named("TOOL"), Sharpness.ToStringPercent().Named("PACE")).Resolve();
         if (RenewWanted) line += "\n" + "PhobosToolArm_RenewWaiting".Translate((ToolFigures?.renewLabel ?? "").Named("WHAT"), RenewProgress.ToStringPercent().Named("DONE")).Resolve();
         if (PoweredRefusal() is { } unpowered) line += "\n" + unpowered;
-        if (WantedTool is { } want)
-        {
-            line += "\n" + (WantedToolBeside
-                ? "PhobosToolArm_SwapWorking".Translate(want.LabelNoCount.Named("TOOL"), SwapProgress.ToStringPercent().Named("DONE")).Resolve()
-                : "PhobosToolArm_SwapWaiting".Translate(want.LabelNoCount.Named("TOOL")).Resolve());
-        }
+        line += RackLine();
+        if (WantedTool is { } want) line += "\n" + SwapLine(want);
         return line;
+    }
+
+    /// <summary>What the swap waits for: the driver's change from the seat, builders at work, or a hauler.</summary>
+    string SwapLine(Thing want) => QuickSwapPossible
+        ? "PhobosToolArm_SwapQuickLine".Translate(want.LabelNoCount.Named("TOOL")).Resolve()
+        : WantedToolBeside
+            ? "PhobosToolArm_SwapWorking".Translate(want.LabelNoCount.Named("TOOL"), SwapProgress.ToStringPercent().Named("DONE")).Resolve()
+            : InRack(want) ? "PhobosToolArm_SwapNeedsDriver".Translate(want.LabelNoCount.Named("TOOL")).Resolve()
+            : "PhobosToolArm_SwapWaiting".Translate(want.LabelNoCount.Named("TOOL")).Resolve();
+
+    /// <summary>The rack's line, with its tools and their wear, or nothing without a rack.</summary>
+    string RackLine()
+    {
+        if (!HasRack && rack.things.Count == 0) return "";
+        if (rack.things.Count == 0) return "\n" + "PhobosToolArm_RackEmpty".Translate(Props.rackSlots.Named("COUNT")).Resolve();
+        var names = new List<string>();
+        foreach (Thing racked in rack.things)
+            names.Add("PhobosToolArm_RackTool".Translate(racked.LabelNoCount.Named("TOOL"), ((float)ToolWearRule.Share(racked.HitPoints, racked.MaxHitPoints)).ToStringPercent().Named("HEALTH")).Resolve());
+        return "\n" + "PhobosToolArm_RackLine".Translate(string.Join(", ", names).Named("TOOLS")).Resolve();
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -421,7 +573,8 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder
         var change = new Command_Action
         {
             defaultLabel = want != null ? "PhobosToolArm_SwapCancel".Translate().Resolve() : "PhobosToolArm_Swap".Translate().Resolve(),
-            defaultDesc = "PhobosToolArm_SwapDesc".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(),
+            defaultDesc = HasQuickCoupler ? "PhobosToolArm_SwapDescQuick".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve()
+                : "PhobosToolArm_SwapDesc".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(),
             icon = SystemIcons.For("Phobos/VehicleSystems/Arm/ChangeTool"),
         };
         if (want != null)
@@ -435,6 +588,13 @@ public class CompPhobosToolArm : VehicleComp, IThingHolder
             Thing choice = found;
             options.Add(new FloatMenuOption("PhobosToolArm_SwapChoice".Translate(choice.LabelNoCount.Named("TOOL"),
                 ((float)ToolWearRule.Share(choice.HitPoints, choice.MaxHitPoints)).ToStringPercent().Named("HEALTH")).Resolve(), () => OrderSwap(choice)));
+        }
+        foreach (Thing racked in rack.things)
+        {
+            Thing choice = racked;
+            options.Add(new FloatMenuOption("PhobosToolArm_SwapChoiceRack".Translate(choice.LabelNoCount.Named("TOOL"),
+                ((float)ToolWearRule.Share(choice.HitPoints, choice.MaxHitPoints)).ToStringPercent().Named("HEALTH")).Resolve(), () => OrderSwap(choice)));
+            options.Add(new FloatMenuOption("PhobosToolArm_RackSetDownChoice".Translate(choice.LabelNoCount.Named("TOOL")).Resolve(), () => SetDownFromRack(choice)));
         }
         if (options.Count == 0) change.Disable("PhobosToolArm_SwapNone".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve());
         change.action = () => Find.WindowStack.Add(new FloatMenu(options));

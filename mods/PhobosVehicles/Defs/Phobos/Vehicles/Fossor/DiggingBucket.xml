@@ -57,6 +57,19 @@
         <purpose>Digging</purpose>
         <!-- A bucket loads what it breaks out of a hillside into a tipper in reach (slice F2). -->
         <loadsWhatItDigs>true</loadsWhatItDigs>
+        <!-- Slice F3: it also knocks down walls marked to deconstruct and tears up floors, loading the rubble, and lifts loose rock lying in
+             reach into a truck beside it (the owner's card fossor-loose-rock), one chunk a scoop. -->
+        <works>
+          <li>Dug</li>
+          <li>Rock</li>
+          <li>Demolish</li>
+          <li>Floor</li>
+          <li>Gather</li>
+        </works>
+        <gatherCategories>
+          <li>Chunks</li>
+        </gatherCategories>
+        <gatherTicks>120</gatherTicks>
         <!-- Hit points an hour of digging on its own ground; harder ground wears it by its hardness (Digging.xml): ten times as fast in hard stone. -->
         <wearPerHour>0.5</wearPerHour>
         <ordinaryGround>PhobosGround_Soil</ordinaryGround>
@@ -66,6 +79,7 @@
           <li><ground>PhobosGround_Packed</ground><factor>6</factor></li>
           <li><ground>PhobosGround_SoftStone</ground><factor>2</factor></li>
           <li><ground>PhobosGround_HardStone</ground><factor>1</factor></li>
+          <li><ground>PhobosGround_Built</ground><factor>2</factor></li>
         </rates>
         <!-- Blunt below half its health it digs at three quarters, below a quarter at half. -->
         <stages>

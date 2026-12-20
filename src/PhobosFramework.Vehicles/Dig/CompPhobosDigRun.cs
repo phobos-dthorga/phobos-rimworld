@@ -64,23 +64,63 @@ public enum DigEnd
 }
 
 /// <summary>
-/// A machine digging by order (Framework 0.787.0; docs/development/vehicle-excavator.md, "2. Dig ground", slice F1), and quarrying (Framework
-/// 0.796.0, "1. Quarry rock and load tippers", slice F2). The orders are the game's own: a frame or blueprint of anything the digging list names
-/// (a grave, a dock basin, any mod's dug terrain), and rock marked with Mine or Mine Vein. The run drives to a place from which some are in the
-/// arm's reach, turns the house to each and works it: a dug order takes its work as a builder's, finished with its driver as the builder; a rock
-/// face takes the game's own mining damage, and its last blow is the game's own, so the yield, struck-ore letters and records come out as for a
-/// pick, at the driver's own mining yield times the machine's share (QuarryRule.MachineYieldShare, the owner's choice of a machine loss). A tool
-/// that keeps what it digs (a bucket) then swings it into a stopped tipper in reach, within the balance rule's safe lift and the truck's room
-/// (GrabRule's count); otherwise, or with no truck, it lies where it fell. People may dig or mine beside it: it reserves nothing. It asks the
-/// machine whether it can work and how fast, never whether an engine runs. One driver at the levers: the digging is one pair of hands.
+/// An order a dig run works (Framework 0.813.0, slice F3): a thing (a dug frame or blueprint, a marked rock face, a building marked to deconstruct,
+/// a loose thing to lift) or one cell of floor marked for removal, and the kind of work it is.
 /// </summary>
-public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
+public readonly struct DigOrder
+{
+    public readonly Thing? Thing;
+    public readonly IntVec3 Cell;
+    public readonly ToolWork Work;
+
+    DigOrder(Thing? thing, IntVec3 cell, ToolWork work)
+    {
+        Thing = thing;
+        Cell = cell;
+        Work = work;
+    }
+
+    public static DigOrder Of(Thing thing, ToolWork work) => new(thing, IntVec3.Invalid, work);
+
+    public static DigOrder FloorAt(IntVec3 cell) => new(null, cell, ToolWork.Floor);
+
+    public static readonly DigOrder None = new(null, IntVec3.Invalid, ToolWork.Dug);
+
+    public bool IsValid => Thing != null || Cell.IsValid;
+
+    public IntVec3 Position => Thing?.Position ?? Cell;
+
+    /// <summary>The cells it covers: the thing's, or its one cell.</summary>
+    public CellRect Rect => Thing != null ? Thing.OccupiedRect() : CellRect.SingleCell(Cell);
+
+    public bool Same(DigOrder other) => Work == other.Work && Thing == other.Thing && Cell == other.Cell;
+}
+
+/// <summary>
+/// A machine digging by order (Framework 0.787.0; docs/development/vehicle-excavator.md, "2. Dig ground", slice F1), quarrying (Framework 0.796.0,
+/// "1. Quarry rock and load tippers", slice F2), and demolishing and clearing (Framework 0.813.0, "3. Demolish and clear", slice F3). The orders
+/// are the game's own: a frame or blueprint of anything the digging list names (a grave, a dock basin, any mod's dug terrain), rock marked with
+/// Mine or Mine Vein, buildings marked to deconstruct, and floors marked for removal; and, for a tool that gathers, loose rock lying in reach (the
+/// owner's card fossor-loose-rock). The run drives to a place from which some are in the arm's reach, turns the house to each and works it, each
+/// as the game's own job would: a dug order takes its work as a builder's; a rock face the game's mining damage and its last blow; a building the
+/// game's deconstruction, with a builder's refunds; a floor the game's removal. A tool that keeps what it digs (a bucket) then swings what fell
+/// into a stopped tipper in reach, within the balance rule's safe lift and the truck's room; otherwise, or with no truck, it lies where it fell.
+/// With a quick coupler and a tool rack it changes to a racked tool that works the order in hand and the one on the arm cannot, or works it at
+/// least twice as fast. People may work beside it: it reserves nothing. It asks the machine whether it can work and how fast, never whether an
+/// engine runs. One driver at the levers: the digging is one pair of hands.
+/// </summary>
+public partial class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
 {
     const string SavePrefix = "PhobosDigRun";
 
     DigPhase phase;
     bool waiting;
     Thing? target;
+    // Framework 0.813.0: a floor cell in hand, what kind of work the order in hand is, and the work done on an order that holds none of its own (a
+    // building coming down, a floor coming up), saved with it.
+    IntVec3 targetCell = IntVec3.Invalid;
+    ToolWork targetWork;
+    float orderWorkDone;
     int finished;
     float workDone;
 
@@ -88,6 +128,7 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
     PhobosGroundKindDef? groundNow;
     int lastDugTick = -99999;
     readonly HashSet<int> outOfReach = new();
+    readonly HashSet<IntVec3> cellsOutOfReach = new();
     // Not saved: remainders under one hit point of a rock face's damage and of its yield, carried from blow to blow so nothing is rounded by
     // chance. At most a hit point's worth is lost at a load.
     double blowOwed, yieldOwed;
@@ -112,6 +153,23 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
 
     CompPhobosVehicleSystems? Systems => Vehicle.GetComp<CompPhobosVehicleSystems>();
 
+    /// <summary>The order in hand, or none.</summary>
+    DigOrder Current
+    {
+        get
+        {
+            if (targetWork == ToolWork.Floor) return targetCell.IsValid ? DigOrder.FloorAt(targetCell) : DigOrder.None;
+            return target != null ? DigOrder.Of(target, targetWork) : DigOrder.None;
+        }
+        set
+        {
+            if (!value.Same(Current)) orderWorkDone = 0f;
+            target = value.Thing;
+            targetCell = value.Thing == null ? value.Cell : IntVec3.Invalid;
+            targetWork = value.Work;
+        }
+    }
+
     /// <summary>Whether its tool worked in the last few seconds: what its engine and hydraulics work for.</summary>
     public bool Digging => phase == DigPhase.Digging && Find.TickManager.TicksGame - lastDugTick <= Props.digTicks * 2;
 
@@ -128,86 +186,14 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
 
     public float GroundDust => Digging ? groundNow?.dust ?? 1f : 1f;
 
-    // ---- What it may dig ----
-
-    /// <summary>Whether this is an order it may work now: the player's dug order with nothing left to bring, or rock marked to mine.</summary>
-    static bool Diggable(Thing thing)
-    {
-        if (thing.Destroyed || !thing.Spawned) return false;
-        if (thing is Mineable rock) return Marked(rock);
-        if (thing.Faction != Faction.OfPlayer || thing.IsForbidden(Faction.OfPlayer)) return false;
-        if (thing is Frame frame) return Digging_IsDug(frame.def.entityDefToBuild) && frame.IsCompleted();
-        if (thing is Blueprint_Build blueprint) return Digging_IsDug(blueprint.def.entityDefToBuild) && blueprint.TotalMaterialCost().Count == 0;
-        return false;
-    }
-
-    /// <summary>Whether a rock is marked with the game's Mine or Mine Vein order.</summary>
-    static bool Marked(Mineable rock)
-    {
-        DesignationManager marks = rock.Map.designationManager;
-        return marks.DesignationAt(rock.Position, DesignationDefOf.Mine) != null || marks.DesignationAt(rock.Position, DesignationDefOf.MineVein) != null;
-    }
-
-    static bool Digging_IsDug(BuildableDef? def) => Phobos.Framework.Machines.Digging.IsDug(def);
-
-    /// <summary>Every order on the map it may work, from the game's own lists of frames, blueprints and mining marks.</summary>
-    static IEnumerable<Thing> Orders(Map map)
-    {
-        foreach (Thing thing in map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingFrame))
-        {
-            if (Diggable(thing)) yield return thing;
-        }
-        foreach (Thing thing in map.listerThings.ThingsInGroup(ThingRequestGroup.Blueprint))
-        {
-            if (Diggable(thing)) yield return thing;
-        }
-        foreach (Thing rock in MarkedRock(map, DesignationDefOf.Mine)) yield return rock;
-        foreach (Thing rock in MarkedRock(map, DesignationDefOf.MineVein)) yield return rock;
-    }
-
-    static IEnumerable<Thing> MarkedRock(Map map, DesignationDef mark)
-    {
-        foreach (Designation designation in map.designationManager.SpawnedDesignationsOfDef(mark))
-        {
-            if (designation.target.Cell.GetFirstMineable(map) is { Spawned: true } rock) yield return rock;
-        }
-    }
-
-    /// <summary>The kind of ground an order is: a rock face by its rock, a dug order by the terrain under it.</summary>
-    static PhobosGroundKindDef? GroundOf(Thing order, IntVec3 cell) =>
-        order is Mineable rock ? Phobos.Framework.Machines.Digging.KindOfMineable(rock.def) : Phobos.Framework.Machines.Digging.KindAt(cell, order.Map);
-
-    /// <summary>Whether its tool can work this order at all: a dug order wants a digging tool; a rock face any tool with a rate on its rock.</summary>
-    static bool ToolWorks(PhobosToolExtension figures, Thing order, IntVec3 cell)
-    {
-        if (order is not Mineable && figures.purpose != ToolPurpose.Digging) return false;
-        return figures.RateOn(GroundOf(order, cell)) > 0f;
-    }
-
-    /// <summary>The cell of an order nearest a point: where the bucket goes in.</summary>
-    static IntVec3 NearestCell(Thing order, Vector3 from)
-    {
-        IntVec3 best = order.Position;
-        float bestDistance = float.MaxValue;
-        foreach (IntVec3 cell in order.OccupiedRect())
-        {
-            float dx = cell.x + 0.5f - from.x, dz = cell.z + 0.5f - from.z;
-            float d = dx * dx + dz * dz;
-            if (d < bestDistance)
-            {
-                bestDistance = d;
-                best = cell;
-            }
-        }
-        return best;
-    }
+    // ---- Why it cannot work or start ----
 
     /// <summary>Why it cannot work at all now, or null: its tool, its circuit, its hydraulics. Asked of the machine: can it work, never is an engine on.</summary>
     string? CannotWork()
     {
         NamedArgument name = Vehicle.LabelShort.Named("VEHICLE");
         if (Arm is not { } arm || arm.Tool == null) return "PhobosDigRun_NoTool".Translate(name).Resolve();
-        if (arm.ToolFigures is not { purpose: ToolPurpose.Digging or ToolPurpose.Breaking })
+        if (arm.ToolFigures is not { WorksAnything: true })
             return "PhobosDigRun_NotADiggingTool".Translate(name, arm.Tool.LabelNoCount.Named("TOOL")).Resolve();
         if (arm.Sharpness <= 0f) return "PhobosDigRun_ToolWornOut".Translate(name, arm.Tool.LabelNoCount.Named("TOOL")).Resolve();
         if (arm.PoweredRefusal() is { } unpowered) return unpowered;
@@ -224,10 +210,33 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
         if (!Vehicle.Spawned) return "PhobosDigRun_NotOnMap".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
         if (CannotWork() is { } refused) return refused;
         if (Props.stopForEnemies && GenHostility.AnyHostileActiveThreatToPlayer(Vehicle.Map)) return "PhobosGather_EnemiesNear".Translate().Resolve();
-        if (!Orders(Vehicle.Map).Any()) return "PhobosDigRun_NothingMarked".Translate().Resolve();
-        if (Arm?.ToolFigures is { } figures && !Orders(Vehicle.Map).Any(o => ToolWorks(figures, o, o.Position))) return ToolFitsNothing();
+        CompPhobosToolArm arm = Arm!;
+        bool loose = GatherInReach(arm, arm.ToolFigures!).IsValid;
+        if (!Orders(Vehicle.Map).Any() && !loose) return "PhobosDigRun_NothingMarked".Translate().Resolve();
+        if (!loose && !AnyToolFitsAnOrder(arm)) return ToolFitsNothing();
         if (VehicleAutoDrive.CannotDrive(Vehicle, needsDriver) is { } cannot) return cannot;
         return null;
+    }
+
+    /// <summary>Whether the tool on the arm, or one in its rack it can change to from the seat, works some marked order.</summary>
+    bool AnyToolFitsAnOrder(CompPhobosToolArm arm)
+    {
+        foreach (PhobosToolExtension figures in ToolsAboard(arm))
+        {
+            if (Orders(Vehicle.Map).Any(o => ToolWorks(figures, o))) return true;
+        }
+        return false;
+    }
+
+    /// <summary>The figures of the tool on the arm, then of each racked tool it could change to from the seat.</summary>
+    static IEnumerable<PhobosToolExtension> ToolsAboard(CompPhobosToolArm arm)
+    {
+        if (arm.ToolFigures is { } held) yield return held;
+        if (!arm.HasQuickCoupler) yield break;
+        foreach (Thing racked in arm.RackTools)
+        {
+            if (racked.def.GetModExtension<PhobosToolExtension>() is { } figures) yield return figures;
+        }
     }
 
     // ---- Orders ----
@@ -254,13 +263,14 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
         if (!TakeOver()) return;
         failedDrives = 0;
         finished = 0;
-        target = null;
+        Current = DigOrder.None;
         outOfReach.Clear();
+        cellsOutOfReach.Clear();
         ClearBucket();
         toldTooFar = false;
         loadedThisRun = 0;
         loadedKilograms = 0f;
-        List<Thing> orders = Orders(Vehicle.Map).ToList();
+        List<DigOrder> orders = Orders(Vehicle.Map).ToList();
         Messages.Message("PhobosDigRun_Started".Translate(Vehicle.LabelShort.Named("VEHICLE"), orders.Count.Named("COUNT")).Resolve(), Vehicle,
             MessageTypeDefOf.SilentInput, historical: false);
         WarnOfRoof(orders);
@@ -270,16 +280,16 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
 
     /// <summary>Warns, once at the start, of marked rock under a mountain's roof: mining out its support brings a roof down for a machine as for a
     /// pick. It does not stop the player (the design's "Thick mountain roof can still come down").</summary>
-    void WarnOfRoof(List<Thing> orders)
+    void WarnOfRoof(List<DigOrder> orders)
     {
         Map map = Vehicle.Map;
         int underRoof = 0;
         Thing? first = null;
-        foreach (Thing order in orders)
+        foreach (DigOrder order in orders)
         {
-            if (order is not Mineable || map.roofGrid.RoofAt(order.Position) is not { isThickRoof: true }) continue;
+            if (order.Work != ToolWork.Rock || map.roofGrid.RoofAt(order.Position) is not { isThickRoof: true }) continue;
             underRoof++;
-            first ??= order;
+            first ??= order.Thing;
         }
         if (first == null) return;
         Messages.Message("PhobosDigRun_RoofWarning".Translate(Vehicle.LabelShort.Named("VEHICLE"), underRoof.Named("COUNT")).Resolve(),
@@ -299,7 +309,18 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
 
     // ---- Choosing where to stand ----
 
-    /// <summary>Digs on where it stands if any order is in reach; otherwise drives to the nearest order it can stand within reach of.</summary>
+    bool Passed(DigOrder order) => order.Thing != null ? outOfReach.Contains(order.Thing.thingIDNumber) : cellsOutOfReach.Contains(order.Cell);
+
+    void Pass(DigOrder order)
+    {
+        if (order.Thing != null) outOfReach.Add(order.Thing.thingIDNumber);
+        else cellsOutOfReach.Add(order.Cell);
+    }
+
+    bool AnyPassed => outOfReach.Count > 0 || cellsOutOfReach.Count > 0;
+
+    /// <summary>Digs on where it stands if any order is in reach; otherwise changes to a racked tool that has work, or drives to the nearest order
+    /// it can stand within reach of.</summary>
     void NextStand()
     {
         CompPhobosToolArm? arm = Arm;
@@ -309,27 +330,34 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
             return;
         }
         // Only what its tool can work: a breaker passes graves by, and a bucket stone it cannot bite.
-        List<Thing> orders = Orders(Vehicle.Map).Where(o => !outOfReach.Contains(o.thingIDNumber) && ToolWorks(figures, o, o.Position)).ToList();
+        List<DigOrder> orders = Orders(Vehicle.Map).Where(o => !Passed(o) && ToolWorks(figures, o)).ToList();
         if (orders.Count == 0)
         {
-            if (outOfReach.Count == 0 && Orders(Vehicle.Map).Any()) End(DigEnd.Tool, ToolFitsNothing());
-            else End(outOfReach.Count > 0 ? DigEnd.NoWay : DigEnd.Done);
+            // A racked tool with work anywhere: change to it here, from the seat, and look again once it is on.
+            if (ChangeToRackedToolFor(arm, inReachOnly: false)) return;
+            if (GatherInReach(arm, figures).IsValid)
+            {
+                phase = DigPhase.Digging;
+                return;
+            }
+            if (!AnyPassed && Orders(Vehicle.Map).Any()) End(DigEnd.Tool, ToolFitsNothing());
+            else End(AnyPassed ? DigEnd.NoWay : DigEnd.Done);
             return;
         }
-        if (orders.Any(o => arm.Reaches(NearestCell(o, arm.Pivot))))
+        if (orders.Any(o => arm.Reaches(NearestCell(o, arm.Pivot))) || GatherInReach(arm, figures).IsValid)
         {
             phase = DigPhase.Digging;
             return;
         }
         // Where its body may not stand: on ground still marked to dig, or the dug pit fills under it. Rock stands in its own way.
         var marked = new HashSet<IntVec3>();
-        foreach (Thing order in orders)
+        foreach (DigOrder order in orders)
         {
-            foreach (IntVec3 cell in order.OccupiedRect()) marked.Add(cell);
+            foreach (IntVec3 cell in order.Rect) marked.Add(cell);
         }
         IntVec3 from = Vehicle.Position;
         int ring = Mathf.Max(1, Mathf.FloorToInt(arm.Reach - 0.5f));
-        foreach (Thing order in orders.OrderBy(o => o.Position.DistanceToSquared(from)).Take(12))
+        foreach (DigOrder order in orders.OrderBy(o => o.Position.DistanceToSquared(from)).Take(12))
         {
             for (int r = ring; r >= 2; r--)
             {
@@ -347,9 +375,9 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
                 phase = DigPhase.ToStand;
                 return;
             }
-            outOfReach.Add(order.thingIDNumber);
+            Pass(order);
         }
-        End(outOfReach.Count > 0 ? DigEnd.NoWay : DigEnd.Done);
+        End(AnyPassed ? DigEnd.NoWay : DigEnd.Done);
     }
 
     bool BodyOnMarked(IntVec3 centre, HashSet<IntVec3> marked)
@@ -371,7 +399,7 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
         if (Arm is { } arm)
         {
             if (bucketCell.IsValid) arm.TurnTo(bucketCell, 1);
-            else if (target is { Spawned: true }) arm.TurnTo(NearestCell(target, arm.Pivot), 1);
+            else if (Current is { IsValid: true } order && StillWanted(order, arm.ToolFigures)) arm.TurnTo(NearestCell(order, arm.Pivot), 1);
         }
         if (Vehicle.IsHashIntervalTick(Props.digTicks)) DigTick();
     }
@@ -424,13 +452,15 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
         NextStand();
     }
 
-    /// <summary>One dig: a bucketful swung into its truck first, then the nearest order in reach, by its ground, at the machine's power to work
-    /// and the tool's sharpness.</summary>
+    /// <summary>One dig: a bucketful swung into its truck first, then the order in hand or the nearest in reach, by its ground, at the machine's
+    /// power to work and the tool's sharpness. While its driver changes the tool from the seat, it waits.</summary>
     void DigTick()
     {
+        CompPhobosToolArm arm = Arm!;
+        if (arm.WantedTool != null && arm.QuickSwapPossible) return;
         if (CannotWork() is { } refused)
         {
-            End(Arm?.Tool == null || Arm.Sharpness <= 0f ? DigEnd.Tool : DigEnd.Hydraulics, refused);
+            End(arm.Tool == null || arm.Sharpness <= 0f ? DigEnd.Tool : DigEnd.Hydraulics, refused);
             return;
         }
         if (VehicleStory.Driver(Vehicle) is not { } driver)
@@ -438,7 +468,6 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
             End(DigEnd.NoDriver);
             return;
         }
-        CompPhobosToolArm arm = Arm!;
         if (bucketCell.IsValid)
         {
             // The house swings to the truck before the bucket opens over its body.
@@ -447,31 +476,52 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
             return;
         }
         PhobosToolExtension figures = arm.ToolFigures!;
-        if (target == null || !Diggable(target) || !arm.Reaches(NearestCell(target, arm.Pivot))) target = NextInReach(arm, figures);
-        if (target == null)
+        DigOrder order = Current;
+        if (!order.IsValid || !StillWanted(order, figures) || !arm.Reaches(NearestCell(order, arm.Pivot)))
         {
+            order = NextInReach(arm, figures);
+            Current = order;
+        }
+        if (!order.IsValid)
+        {
+            // Nothing in reach for this tool: a racked tool with work in reach first, then the next place to stand.
+            if (ChangeToRackedToolFor(arm, inReachOnly: true)) return;
             NextStand();
             return;
         }
-        IntVec3 cell = NearestCell(target, arm.Pivot);
+        // A racked tool that works this order and the arm's cannot, or twice as fast: change to it first.
+        if (ChangeToBetterTool(arm, figures, order)) return;
+        IntVec3 cell = NearestCell(order, arm.Pivot);
         if (!arm.TurnTo(cell, 0)) return;
-        groundNow = GroundOf(target, cell);
+        groundNow = GroundOf(order);
+        bool grade = Props.gradeControlNode != null && VehicleUpgrades.Unlocked(Vehicle, Props.gradeControlNode);
+        double power = Systems?.PowerToWorkEach ?? 1f;
+        if (order.Work == ToolWork.Gather)
+        {
+            Grab(driver, order.Thing!, arm, figures, power);
+            return;
+        }
         float rate = figures.RateOn(groundNow);
         if (rate <= 0f)
         {
             // Ground its tool cannot work: passed over this run, said once.
             Messages.Message("PhobosDigRun_GroundTooHard".Translate(Vehicle.LabelShort.Named("VEHICLE"), (groundNow?.label ?? "").Named("GROUND")).Resolve(),
                 new TargetInfo(cell, Vehicle.Map), MessageTypeDefOf.RejectInput, historical: false);
-            outOfReach.Add(target.thingIDNumber);
-            target = null;
+            Pass(order);
+            Current = DigOrder.None;
             return;
         }
-        bool grade = Props.gradeControlNode != null && VehicleUpgrades.Unlocked(Vehicle, Props.gradeControlNode);
-        double power = Systems?.PowerToWorkEach ?? 1f;
-        if (target is Mineable rock)
+        switch (order.Work)
         {
-            Quarry(driver, rock, arm, figures, rate, grade, power);
-            return;
+            case ToolWork.Rock:
+                Quarry(driver, (Mineable)order.Thing!, arm, figures, rate, grade, power);
+                return;
+            case ToolWork.Demolish:
+                Demolish(driver, (Building)order.Thing!, arm, figures, rate, grade, power);
+                return;
+            case ToolWork.Floor:
+                TearUpFloor(driver, order.Cell, arm, figures, rate, grade, power);
+                return;
         }
         double pace = DigRule.DriverPace(driver.GetStatValue(StatDefOf.ConstructionSpeed), grade);
         double work = DigRule.Work(Props.digTicks, rate, pace, power, arm.Sharpness);
@@ -484,17 +534,18 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
         AddWork(driver, (float)work);
     }
 
-    /// <summary>The order in reach nearest the way the house points, so it works along a trench or a face rather than to and fro.</summary>
-    Thing? NextInReach(CompPhobosToolArm arm, PhobosToolExtension figures)
+    /// <summary>The order in reach nearest the way the house points, so it works along a trench or a face rather than to and fro; with none, loose
+    /// rock in reach for a truck beside it, if its tool gathers.</summary>
+    DigOrder NextInReach(CompPhobosToolArm arm, PhobosToolExtension figures)
     {
         Vector3 pivot = arm.Pivot;
-        Thing? best = null;
+        DigOrder best = DigOrder.None;
         double bestTurn = double.MaxValue;
-        foreach (Thing order in Orders(Vehicle.Map))
+        foreach (DigOrder order in Orders(Vehicle.Map))
         {
-            if (outOfReach.Contains(order.thingIDNumber)) continue;
+            if (Passed(order)) continue;
             IntVec3 cell = NearestCell(order, pivot);
-            if (!arm.Reaches(cell, pivot) || !ToolWorks(figures, order, cell)) continue;
+            if (!arm.Reaches(cell, pivot) || !ToolWorks(figures, order)) continue;
             double turn = System.Math.Abs(DigRule.Difference(arm.Heading, DigRule.Heading(cell.x + 0.5f - pivot.x, cell.z + 0.5f - pivot.z)));
             if (turn < bestTurn)
             {
@@ -502,7 +553,7 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
                 best = order;
             }
         }
-        return best;
+        return best.IsValid ? best : GatherInReach(arm, figures);
     }
 
     /// <summary>Adds work to the order in hand: a blueprint becomes its frame first, as a builder's first touch makes it; a finished frame is
@@ -513,16 +564,16 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
         {
             if (GenConstruct.FirstBlockingThing(blueprint, driver) != null)
             {
-                outOfReach.Add(blueprint.thingIDNumber);
-                target = null;
+                Pass(Current);
+                Current = DigOrder.None;
                 return;
             }
             if (!blueprint.TryReplaceWithSolidThing(driver, out Thing created, out _) || created is not Frame made)
             {
-                target = null;
+                Current = DigOrder.None;
                 return;
             }
-            target = made;
+            Current = DigOrder.Of(made, ToolWork.Dug);
         }
         if (target is not Frame frame) return;
         if (frame.Stuff != null) work *= frame.Stuff.GetStatValueAbstract(StatDefOf.ConstructionSpeedFactor);
@@ -532,7 +583,7 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
         BuildableDef built = frame.def.entityDefToBuild;
         frame.CompleteConstruction(driver);
         finished++;
-        target = null;
+        Current = DigOrder.None;
         if (Seen.Wants("vehicles.dig-finished", Vehicle, built.defName))
         {
             Seen.Note("vehicles.dig-finished", Vehicle, built.defName, variant: built.defName,
@@ -584,7 +635,7 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
         ThingDef rockDef = rock.def;
         ThingDef? yieldDef = rockDef.building?.mineableThing;
         bool vein = map.designationManager.DesignationAt(cell, DesignationDefOf.MineVein) != null;
-        Dictionary<Thing, int>? before = figures.loadsWhatItDigs && yieldDef != null ? YieldNear(map, cell, yieldDef) : null;
+        Dictionary<Thing, int>? before = figures.loadsWhatItDigs ? StacksNear(map, CellRect.SingleCell(cell)) : null;
         int yieldLast = (int)System.Math.Round(yieldOwed);
         yieldOwed = 0;
         blowOwed = 0;
@@ -599,19 +650,8 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
         driver.records.Increment(RecordDefOf.CellsMined);
         if (MineStrikeManager.MineableIsVeryValuable(rockDef) && yieldDef != null) TaleRecorder.RecordTale(TaleDefOf.MinedValuable, driver, yieldDef);
         finished++;
-        target = null;
-        int fell = 0;
-        if (before != null)
-        {
-            foreach (KeyValuePair<Thing, int> lot in YieldNear(map, cell, yieldDef!))
-            {
-                int added = lot.Value - (before.TryGetValue(lot.Key, out int had) ? had : 0);
-                if (added <= 0) continue;
-                bucket.Add((lot.Key, added));
-                fell += added;
-            }
-            if (bucket.Count > 0) AimAtTruck();
-        }
+        Current = DigOrder.None;
+        int fell = before != null ? LiftWhatFell(map, CellRect.SingleCell(cell), before) : 0;
         if (Seen.Wants("vehicles.quarry-mined", Vehicle, rockDef.defName))
         {
             Seen.Note("vehicles.quarry-mined", Vehicle, rockDef.defName, variant: figures.purpose.ToString(),
@@ -619,29 +659,40 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
         }
     }
 
-    /// <summary>The stacks of a yield lying round a cell, and how many each holds: read before and after a face comes down, to tell what fell.</summary>
-    Dictionary<Thing, int> YieldNear(Map map, IntVec3 cell, ThingDef yieldDef)
+    /// <summary>The stacks that can be hauled lying round some cells, and how many each holds: read before and after a face, a wall or a floor
+    /// comes away, to tell what fell.</summary>
+    Dictionary<Thing, int> StacksNear(Map map, CellRect cells)
     {
         var near = new Dictionary<Thing, int>();
-        foreach (Thing thing in GenRadial.RadialDistinctThingsAround(cell, map, Props.yieldSearchRadius, useCenter: true))
+        float radius = Props.yieldSearchRadius + Mathf.Max(cells.Width, cells.Height) / 2f;
+        foreach (Thing thing in GenRadial.RadialDistinctThingsAround(cells.CenterCell, map, radius, useCenter: true))
         {
-            if (thing.def == yieldDef && thing.Spawned) near[thing] = thing.stackCount;
+            if (thing.Spawned && thing.def.EverHaulable && thing.def.category == ThingCategory.Item) near[thing] = thing.stackCount;
         }
         return near;
     }
 
-    /// <summary>The stopped tipper in reach with most room, and the cell of it nearest the house; none, and the bucketful stays where it fell.</summary>
-    void AimAtTruck()
+    /// <summary>Puts what fell since <paramref name="before"/> into the bucket and aims at the truck in reach; returns how many fell.</summary>
+    int LiftWhatFell(Map map, CellRect cells, Dictionary<Thing, int> before)
     {
-        CompPhobosToolArm? arm = Arm;
-        if (arm == null)
+        int fell = 0;
+        foreach (KeyValuePair<Thing, int> lot in StacksNear(map, cells))
         {
-            ClearBucket();
-            return;
+            int added = lot.Value - (before.TryGetValue(lot.Key, out int had) ? had : 0);
+            if (added <= 0) continue;
+            bucket.Add((lot.Key, added));
+            fell += added;
         }
+        if (bucket.Count > 0) AimAtTruck();
+        return fell;
+    }
+
+    /// <summary>The stopped tipper in reach with most room, and the cell of it nearest the house; null with none.</summary>
+    VehiclePawn? TruckInReach(CompPhobosToolArm arm, out IntVec3 at)
+    {
         Vector3 pivot = arm.Pivot;
         VehiclePawn? best = null;
-        IntVec3 bestCell = IntVec3.Invalid;
+        at = IntVec3.Invalid;
         float bestRoom = 0f;
         foreach (VehiclePawn truck in MapVehicles.Of(Vehicle.Map, Vehicle.Faction))
         {
@@ -649,16 +700,24 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
             IntVec3 cell = NearestCell(truck, pivot);
             if (!arm.Reaches(cell, pivot) || tipper.GatherRoomKilograms <= bestRoom) continue;
             best = truck;
-            bestCell = cell;
+            at = cell;
             bestRoom = tipper.GatherRoomKilograms;
         }
+        return best;
+    }
+
+    /// <summary>The stopped tipper in reach with most room, for the bucketful; none, and the bucketful stays where it fell.</summary>
+    void AimAtTruck()
+    {
+        IntVec3 at = IntVec3.Invalid;
+        VehiclePawn? best = Arm is { } arm ? TruckInReach(arm, out at) : null;
         if (best == null)
         {
             ClearBucket();
             return;
         }
         bucketTruck = best;
-        bucketCell = bestCell;
+        bucketCell = at;
     }
 
     /// <summary>
@@ -690,6 +749,7 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
                     new LookTargets(Vehicle, truck), MessageTypeDefOf.CautionInput, historical: false);
             }
             NoteLoad(truck, 0, 0, verdict);
+            PassBucket();
             ClearBucket();
             return;
         }
@@ -737,7 +797,7 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
         if (phase == DigPhase.Idle) return;
         DigPhase was = phase;
         phase = DigPhase.Idle;
-        target = null;
+        Current = DigOrder.None;
         groundNow = null;
         ClearBucket();
         VehicleWorkSounds.Loop(Vehicle, "Dig", false);
@@ -772,7 +832,7 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
         if (Running)
         {
             phase = DigPhase.Idle;
-            target = null;
+            Current = DigOrder.None;
             ClearBucket();
         }
         base.PostDeSpawn(map, mode);
@@ -785,10 +845,15 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
         Scribe_Values.Look(ref phase, SavePrefix + "Phase");
         Scribe_Values.Look(ref waiting, SavePrefix + "Waiting");
         Scribe_References.Look(ref target, SavePrefix + "Target");
+        Scribe_Values.Look(ref targetCell, SavePrefix + "TargetCell", IntVec3.Invalid);
+        Scribe_Values.Look(ref targetWork, SavePrefix + "TargetWork");
+        Scribe_Values.Look(ref orderWorkDone, SavePrefix + "OrderWork");
         Scribe_Values.Look(ref finished, SavePrefix + "Finished");
         Scribe_Values.Look(ref workDone, SavePrefix + "WorkDone");
         Scribe_Values.Look(ref loadedThisRun, SavePrefix + "Loaded");
         Scribe_Values.Look(ref loadedKilograms, SavePrefix + "LoadedKg");
+        // A save from before F3 holds a thing in hand and no kind of work: the kind is the thing's own.
+        if (Scribe.mode == LoadSaveMode.PostLoadInit && target != null && targetWork == ToolWork.Dug && target is Mineable) targetWork = ToolWork.Rock;
     }
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
@@ -801,14 +866,23 @@ public class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDemand
 
     public override string CompInspectStringExtra()
     {
+        if (phase == DigPhase.Digging && Arm is { WantedTool: { } want, QuickSwapPossible: true })
+            return "PhobosDigRun_LineChangingTool".Translate(want.LabelNoCount.Named("TOOL")).Resolve();
+        DigOrder order = Current;
         return phase switch
         {
             DigPhase.ToStand => "PhobosDigRun_LineToStand".Translate().Resolve(),
             DigPhase.Digging when bucketTruck != null => "PhobosDigRun_LineLoading".Translate(bucketTruck.LabelShort.Named("TRUCK")).Resolve(),
             DigPhase.Digging when target is Frame frame => "PhobosDigRun_LineDigging".Translate(frame.def.entityDefToBuild.label.Named("WHAT"),
                 ((float)DigRule.Progress(frame.workDone, frame.WorkToBuild)).ToStringPercent().Named("DONE"), (groundNow?.label ?? "").Named("GROUND")).Resolve(),
-            DigPhase.Digging when target is Mineable rock => "PhobosDigRun_LineQuarrying".Translate(rock.def.label.Named("WHAT"),
+            DigPhase.Digging when order.Work == ToolWork.Rock && target is Mineable rock => "PhobosDigRun_LineQuarrying".Translate(rock.def.label.Named("WHAT"),
                 ((float)DigRule.Progress(rock.MaxHitPoints - rock.HitPoints, rock.MaxHitPoints)).ToStringPercent().Named("DONE")).Resolve(),
+            DigPhase.Digging when order.Work == ToolWork.Demolish && target is Building building => "PhobosDigRun_LineDemolishing".Translate(
+                building.LabelShort.Named("WHAT"), ((float)DigRule.Progress(orderWorkDone, DemolishWork(building))).ToStringPercent().Named("DONE")).Resolve(),
+            DigPhase.Digging when order.Work == ToolWork.Floor && targetCell.IsValid => "PhobosDigRun_LineFloor".Translate(
+                (Vehicle.Map.terrainGrid.TerrainAt(targetCell)?.label ?? "").Named("WHAT"),
+                ((float)DigRule.Progress(orderWorkDone, DigRule.FloorRemovalWork)).ToStringPercent().Named("DONE")).Resolve(),
+            DigPhase.Digging when order.Work == ToolWork.Gather && target != null => "PhobosDigRun_LineGathering".Translate(target.LabelShort.Named("WHAT")).Resolve(),
             DigPhase.Digging => "PhobosDigRun_LineReaching".Translate().Resolve(),
             _ => waiting ? "PhobosDriverCall_Line".Translate("PhobosDigRun_OrderLabel".Translate().Resolve().UncapitalizeFirst().Named("WHAT")).Resolve() : null!,
         };

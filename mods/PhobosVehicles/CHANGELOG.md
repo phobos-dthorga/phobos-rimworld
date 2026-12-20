@@ -4,6 +4,20 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.170.0] - 2026-12-20 - Draft
+
+Needs D'thorga Framework 0.813.0. Slice fossor-s3 of the Fossor excavator (docs/development/vehicle-excavator.md, "F3 as built"), on the owner's go of 20 Dec 2026 ("Go for F3 and F4"). The four tools' pictures are the owner's paid picks of the same day; the quick coupler and the tool rack are not drawn on the machine (the owner's card, "Not drawn for now"), and their icons borrow the Fossor's bucket pictures until their own are made. Every tool's rates, wear and cost are the agent's, for the owner to revise. No setting is new or changed.
+
+### Added
+
+- **Four new tools for the Fossor's arm**: a ditching bucket that digs soil half as fast again but no rock, a ripper for packed ground and floors, a grapple that lifts rock chunks and logs into a truck twice as fast as a bucket, and a demolition shear that cuts walls down eight times as fast as a builder. The grapple and shear need the auxiliary hydraulic lines. All are made at a machining table and sold by parts traders.
+- **The Fossor knocks down walls and ruins and tears up floors**, with its bucket, breaker, ripper or shear, and its bucket loads the rubble into a Talus in reach.
+- **Quick coupler and Tool rack upgrades**: the driver changes tools from the seat, and the rack carries two spares that the Fossor picks from by itself on a dig.
+
+### Save compatibility
+
+- Safe mid-game. A Fossor already built gains the new upgrades on its Upgrades tab.
+
 ## [0.169.1] - 2026-12-19 - Draft
 
 A new picture: the owner's pick of 19 Dec 2026 on the Picks page. No setting is new or changed.

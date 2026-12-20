@@ -67,6 +67,40 @@
         <ComponentIndustrial>2</ComponentIndustrial>
       </ingredients>
     </li>
+    <!-- Slice F3's two nodes (Framework 0.813.0, Vehicles 0.170.0). Read by: quickCouplerNode and toolRackNode (CompProperties_PhobosToolArm).
+         The coupler sits under the tool's hinge on the arm's end, too small to see at this size, and the rack is not drawn for now (the
+         owner's card of 20 Dec 2026, "Not drawn for now"), so neither has a picture on the machine. The rack needs the coupler: nobody can load
+         a rack from the seat without one. They take a column of their own, the rack below the coupler it needs. Their icons stand in from the Fossor's own pictures until local icons are made (dig-arm-icons.json). -->
+    <li>
+      <key>QuickCoupler</key>
+      <label>Quick coupler</label>
+      <displayLabel>true</displayLabel>
+      <description>A hydraulic quick coupler on the arm's end. The operator changes the tool from the seat in a few minutes, taking it off the ground within reach of the arm, with no builders and no pins knocked out by hand.</description>
+      <icon>Phobos/Vehicles/Fossor/Bucket</icon>
+      <work>1500</work>
+      <gridCoordinate>(7, 2)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <ingredients>
+        <Steel>35</Steel>
+        <ComponentIndustrial>2</ComponentIndustrial>
+      </ingredients>
+    </li>
+    <li>
+      <key>ToolRack</key>
+      <label>Tool rack</label>
+      <displayLabel>true</displayLabel>
+      <description>A steel rack on the back of the house that carries two spare tools. With the quick coupler the operator changes between them from the seat, and on a dig the machine takes the racked tool each job wants: a breaker for rock, a bucket to load what it broke.</description>
+      <icon>Phobos/Vehicles/Fossor/DiggingBucketHeavy</icon>
+      <work>1800</work>
+      <gridCoordinate>(7, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <prerequisiteNodes>
+        <li>QuickCoupler</li>
+      </prerequisiteNodes>
+      <ingredients>
+        <Steel>60</Steel>
+      </ingredients>
+    </li>
     </nodes>
   </Vehicles.UpgradeTreeDef>
 </Defs>

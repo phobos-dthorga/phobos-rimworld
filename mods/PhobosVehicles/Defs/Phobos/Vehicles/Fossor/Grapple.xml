@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The heavy hydraulic grapple (D'thorga Vehicles 0.170.0; docs/development/vehicle-excavator.md, "Its tools", slice F3): four tines that close on
+    chunks, slag and logs and lift them into a truck, a grab in half a bucket's time. It digs nothing. Powered, so it needs the auxiliary lines.
+    Grab time, wear and costs are the agent's [A].
+  -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>PhobosTool_GrappleHeavy</defName>
+    <label>heavy grapple</label>
+    <description>Four curved steel tines on a hydraulic body, for the arm of a heavy digging machine with auxiliary hydraulic lines. It closes on rock chunks, slag and logs lying within reach and lifts them into a tipper truck beside the machine twice as fast as a bucket scoops them, but it digs nothing. Its tine tips wear a little; builders fit new ones with some steel.</description>
+    <techLevel>Industrial</techLevel>
+    <tradeTags>
+      <li>DThorga_VehicleParts</li>
+    </tradeTags>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Fossor/GrappleHeavy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.5, 1.5)</drawSize>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <MarketValue>650</MarketValue>
+      <Mass>120</Mass>
+      <Flammability>0</Flammability>
+      <WorkToMake>8000</WorkToMake>
+    </statBases>
+    <thingCategories>
+      <li>PhobosCategory_VehicleParts</li>
+    </thingCategories>
+    <costList>
+      <Steel>130</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workSkill>Crafting</workSkill>
+      <researchPrerequisite>PhobosResearch_Fossor</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <smeltable>true</smeltable>
+    <smeltProducts>
+      <Steel>65</Steel>
+    </smeltProducts>
+    <modExtensions>
+      <li Class="Phobos.Framework.Machines.PhobosToolExtension">
+        <size>Heavy</size>
+        <purpose>Grappling</purpose>
+        <powered>true</powered>
+        <oilHeat>0.2</oilHeat>
+        <loadsWhatItDigs>true</loadsWhatItDigs>
+        <works>
+          <li>Gather</li>
+        </works>
+        <gatherCategories>
+          <li>Chunks</li>
+        </gatherCategories>
+        <gatherThings>
+          <li>WoodLog</li>
+        </gatherThings>
+        <!-- Twice as fast as a bucket's 120. -->
+        <gatherTicks>60</gatherTicks>
+        <wearPerHour>0.3</wearPerHour>
+        <ordinaryGround>PhobosGround_Soil</ordinaryGround>
+        <renewLabel>new tine tips</renewLabel>
+        <renewStuff>Steel</renewStuff>
+        <renewCount>10</renewCount>
+        <renewWork>600</renewWork>
+        <swapWork>2000</swapWork>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

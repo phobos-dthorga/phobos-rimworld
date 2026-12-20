@@ -2,7 +2,7 @@
 <LanguageData>
   <!-- Digging by order and the tool on a machine's arm (D'thorga Framework 0.787.0; docs/development/vehicle-excavator.md, job 2). -->
   <PhobosDigRun_OrderLabel>Dig marked ground</PhobosDigRun_OrderLabel>
-  <PhobosDigRun_OrderDesc>Have {VEHICLE} dig every grave, dock basin and other dug order laid out on the map, and break out rock marked to mine, the nearest first. With a bucket on its arm it loads the rock into a tipper truck standing within reach. It drives until an order is in reach of its arm, digs everything it can reach from there, then moves on. Builders can dig beside it.</PhobosDigRun_OrderDesc>
+  <PhobosDigRun_OrderDesc>Have {VEHICLE} dig every grave, dock basin and other dug order laid out on the map, break out rock marked to mine, knock down buildings marked to deconstruct and tear up floors marked for removal, the nearest first. With a bucket on its arm it loads the rock and rubble into a tipper truck standing within reach, and lifts loose rock lying in reach into it too. It drives until an order is in reach of its arm, works everything it can reach from there, then moves on. With a quick coupler and a tool rack it changes to the racked tool each job wants. Builders can work beside it.</PhobosDigRun_OrderDesc>
   <PhobosDigRun_GizmoStop>Stop digging</PhobosDigRun_GizmoStop>
   <PhobosDigRun_Started>{VEHICLE} sets off to dig {COUNT} marked orders.</PhobosDigRun_Started>
   <PhobosDigRun_Ended>{VEHICLE} has stopped digging after finishing {COUNT}. {REASON}</PhobosDigRun_Ended>
@@ -12,9 +12,9 @@
   <PhobosDigRun_EndNoDriver>Nobody is at the levers.</PhobosDigRun_EndNoDriver>
   <PhobosDigRun_EndCannotWork>It cannot work now.</PhobosDigRun_EndCannotWork>
   <PhobosDigRun_NotOnMap>{VEHICLE} must be on a map to dig.</PhobosDigRun_NotOnMap>
-  <PhobosDigRun_NothingMarked>Nothing is marked to dig: lay out a grave, a dock basin or another dug order, or mark rock to mine, first.</PhobosDigRun_NothingMarked>
+  <PhobosDigRun_NothingMarked>Nothing is marked to dig: lay out a grave, a dock basin or another dug order, mark rock to mine, mark a building to deconstruct or a floor to remove first, or stand a tipper truck in reach of loose rock.</PhobosDigRun_NothingMarked>
   <PhobosDigRun_NoTool>{VEHICLE} has no tool on its arm.</PhobosDigRun_NoTool>
-  <PhobosDigRun_NotADiggingTool>The {TOOL} on {VEHICLE}'s arm does not dig.</PhobosDigRun_NotADiggingTool>
+  <PhobosDigRun_NotADiggingTool>The {TOOL} on {VEHICLE}'s arm does no work it can be ordered to.</PhobosDigRun_NotADiggingTool>
   <PhobosDigRun_ToolWornOut>The {TOOL} on {VEHICLE}'s arm is worn out: renew it before digging.</PhobosDigRun_ToolWornOut>
   <PhobosDigRun_GroundTooHard>{VEHICLE}'s tool cannot dig {GROUND}: it leaves this order to builders.</PhobosDigRun_GroundTooHard>
   <PhobosDigRun_LineToStand>Driving to dig.</PhobosDigRun_LineToStand>
@@ -50,4 +50,22 @@
   <PhobosToolArm_Swapped>{VEHICLE} now has the {TOOL} on its arm.</PhobosToolArm_Swapped>
   <PhobosToolArm_SwapWaiting>Waiting for a hauler to bring the {TOOL}.</PhobosToolArm_SwapWaiting>
   <PhobosToolArm_SwapWorking>Builders are fitting the {TOOL}: {DONE} done.</PhobosToolArm_SwapWorking>
+  <!-- Demolishing and clearing, loose rock, the quick coupler and the tool rack (D'thorga Framework 0.813.0; vehicle-excavator.md, slice F3). -->
+  <PhobosDigRun_LineDemolishing>Knocking down the {WHAT}: {DONE}.</PhobosDigRun_LineDemolishing>
+  <PhobosDigRun_LineFloor>Tearing up the {WHAT}: {DONE}.</PhobosDigRun_LineFloor>
+  <PhobosDigRun_LineGathering>Lifting the {WHAT} for the truck.</PhobosDigRun_LineGathering>
+  <PhobosDigRun_LineChangingTool>Changing to the {TOOL}.</PhobosDigRun_LineChangingTool>
+  <PhobosToolArm_SwapDescQuick>Choose a tool for {VEHICLE}'s arm. With its quick coupler the driver changes it from the seat, taking it from the rack or off the ground within the arm's reach; a tool further off is brought by a hauler first. The old tool goes into the rack if there is room, or is set down beside the machine. With nobody at the levers, builders fit it by hand. Click again to call it off.</PhobosToolArm_SwapDescQuick>
+  <PhobosToolArm_SwapChoiceRack>{TOOL} ({HEALTH} of its wear left), from the rack</PhobosToolArm_SwapChoiceRack>
+  <PhobosToolArm_RackSetDownChoice>Set the {TOOL} down from the rack</PhobosToolArm_RackSetDownChoice>
+  <PhobosToolArm_RackSetDown>{VEHICLE} has set the {TOOL} down from its rack.</PhobosToolArm_RackSetDown>
+  <PhobosToolArm_SwapOrderedQuick>{VEHICLE}'s driver will change to the {TOOL} from the seat.</PhobosToolArm_SwapOrderedQuick>
+  <PhobosToolArm_SwappedQuick>{VEHICLE}'s driver has changed to the {TOOL} with the quick coupler.</PhobosToolArm_SwappedQuick>
+  <PhobosToolArm_OldRacked>The {TOOL} went into its tool rack.</PhobosToolArm_OldRacked>
+  <PhobosToolArm_OldSetDown>The {TOOL} was set down beside it.</PhobosToolArm_OldSetDown>
+  <PhobosToolArm_SwapQuickLine>The driver is changing to the {TOOL} from the seat.</PhobosToolArm_SwapQuickLine>
+  <PhobosToolArm_SwapNeedsDriver>Waiting for someone at the levers to change to the {TOOL} from the rack.</PhobosToolArm_SwapNeedsDriver>
+  <PhobosToolArm_RackEmpty>Tool rack: empty, with room for {COUNT}.</PhobosToolArm_RackEmpty>
+  <PhobosToolArm_RackLine>Tool rack: {TOOLS}.</PhobosToolArm_RackLine>
+  <PhobosToolArm_RackTool>{TOOL} ({HEALTH})</PhobosToolArm_RackTool>
 </LanguageData>

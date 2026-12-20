@@ -1,0 +1,19 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/RipperHeavy.png",
+  "source": "assets/phobos-vehicles/generated/fossor-ripper-item/fossor-ripper-item-1.png",
+  "source_sha256": "e49b7b5224b4a202ae3d864f2af3bb696681b08cb794edeb9113384580c6ea52",
+  "target_sha256": "bedfc294c0af4fdd3741e167f6f6803cdcfe929ed9f4038c22e86b11a0a9f1d0",
+  "size": [
+    192,
+    192
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "e49b7b5224b4a202ae3d864f2af3bb696681b08cb794edeb9113384580c6ea52",
+  "holes": [],
+  "white_left": [],
+  "date": "2026-12-20T11:45:33",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

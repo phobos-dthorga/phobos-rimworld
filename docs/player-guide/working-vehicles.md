@@ -36,7 +36,7 @@ Each name is a real word from engineering or earth science that says something t
 | **Datum survey truck** (D1) | 3 x 7 | Finds ore anywhere you can drive | [Ore trucks](ore-trucks.md#datum-survey-truck) |
 | **Kelly drill rig** (K1) | 3 x 10 | Brings deep ore up fast | [Ore trucks](ore-trucks.md#kelly-drill-rig) |
 | **Talus tipper truck** (T1) | 3 x 8 | Hauls 2,400 kg, tips it in one go, gathers by itself | [Ore trucks](ore-trucks.md#talus-tipper-truck) |
-| **Fossor excavator** | 3 x 4 | Digs graves, dock basins and other marked ground | [The excavator](excavator.md) |
+| **Fossor excavator** | 3 x 4 | Digs graves and dock basins, quarries rock, knocks down walls and loads trucks | [The excavator](excavator.md) |
 | **Ullage bulk tanker** (U1) | 3 x 10 | Carries and pumps fluids, buys and sells them in bulk | [The bulk tanker](bulk-tanker.md) |
 | **Busbar generator set** (B1) | 3 x 8 | A power station you can drive away | [The generator set](generator-set.md) |
 | **Pintle flatbed trailer** (P1) | 3 x 7 | 5,000 kg behind any land vehicle | [Trailers](trailers.md#pintle-flatbed-trailer) |

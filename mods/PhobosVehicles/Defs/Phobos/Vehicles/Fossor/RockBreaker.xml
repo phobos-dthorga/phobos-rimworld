@@ -59,6 +59,12 @@
         <purpose>Breaking</purpose>
         <!-- Driven by the machine's auxiliary hydraulic lines; without them it does nothing. -->
         <powered>true</powered>
+        <!-- Slice F3: it breaks walls marked to deconstruct and floors too, leaving the rubble lying for a bucket. -->
+        <works>
+          <li>Rock</li>
+          <li>Demolish</li>
+          <li>Floor</li>
+        </works>
         <!-- Heat into the oil while it works, against the arm's own: in mild air the oil runs hot without the oil cooler upgrade. -->
         <oilHeat>1.0</oilHeat>
         <!-- Hit points an hour of breaking hard stone; softer ground wears it less, by its hardness (Digging.xml). -->
@@ -69,6 +75,7 @@
           <li><ground>PhobosGround_Packed</ground><factor>5</factor></li>
           <li><ground>PhobosGround_SoftStone</ground><factor>6</factor></li>
           <li><ground>PhobosGround_HardStone</ground><factor>5</factor></li>
+          <li><ground>PhobosGround_Built</ground><factor>4</factor></li>
         </rates>
         <!-- A blunt point below half its health breaks at three quarters, below a quarter at half. -->
         <stages>

@@ -42,6 +42,17 @@
     <dust>2</dust>
   </Phobos.Framework.Machines.PhobosGroundKindDef>
 
+  <!-- Framework 0.813.0 (slice F3, "3. Demolish and clear"): walls and buildings marked to deconstruct. A bucket knocks a wall down at about
+       twice a builder's pace, a breaker four times, a demolition shear eight (vehicle-excavator.md, "Work rates in play"); worked masonry and steel
+       wear a tool about six times as fast as soil [A]. -->
+  <Phobos.Framework.Machines.PhobosGroundKindDef>
+    <defName>PhobosGround_Built</defName>
+    <label>built walls</label>
+    <description>Walls, ruins and other buildings marked to deconstruct: block, brick, concrete and steel, hard on a tool and dusty to work.</description>
+    <hardness>6</hardness>
+    <dust>1.8</dust>
+  </Phobos.Framework.Machines.PhobosGroundKindDef>
+
   <Phobos.Framework.Machines.PhobosDiggingDef>
     <defName>PhobosDigging_Game</defName>
     <label>the game's own digging and ground</label>
@@ -54,6 +65,10 @@
     <otherwise>PhobosGround_SoftStone</otherwise>
     <!-- Framework 0.796.0 (slice F2): a mineable thing no rock row names, quarried by a machine, is hard: ore veins, and other mods' rock. -->
     <minedOtherwise>PhobosGround_HardStone</minedOtherwise>
+    <!-- Framework 0.813.0 (slice F3): a building marked to deconstruct reads as built walls, and a laid floor marked for removal as packed ground,
+         old roads and broken asphalt first among them. A row naming a building's ThingDef as its rock, or a floor as its terrain, overrides. -->
+    <builtOtherwise>PhobosGround_Built</builtOtherwise>
+    <floorOtherwise>PhobosGround_Packed</floorOtherwise>
     <grounds>
       <li><terrain>Soil</terrain><kind>PhobosGround_Soil</kind></li>
       <li><terrain>SoilRich</terrain><kind>PhobosGround_Soil</kind></li>

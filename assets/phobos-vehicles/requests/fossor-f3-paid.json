@@ -1,0 +1,258 @@
+[
+ {
+  "name": "fossor-ditching-bucket",
+  "title": "The ditching bucket on the Fossor's arm, from above",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the heavy ditching bucket as it hangs on the arm's end, seen from straight above (the arm's tool look, purpose Ditching)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/DitchingBucket",
+   "size": "about 1 cell, 128 px in game; requested at 1,024",
+   "why": "seen in the game world, so the paid route (assets/AGENTS.md); slice F3 holds this tool out of play until it is picked (the owner's card of 20 Dec 2026: run them now)",
+   "note": "drawn with its blade edge to the right; cut turned upright, blade edge at the top, to sit on the arm's end, as the bucket is",
+   "sheet": [
+    1,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "Fossor/DitchingBucket",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/DitchingBucket.png",
+     "size": 128,
+     "turn": 270
+    }
+   ]
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Show no vertical side faces, no tilt and no perspective.\n\nCreate an ORIGINAL game sprite: a WIDE smooth steel DITCHING BUCKET seen from straight above, its open mouth facing up at the camera. From above it is a very wide shallow U shape, almost twice as wide as it is deep: a shallow dark scoop inside, worn grey steel, with yellow-painted sides. Along its RIGHT edge, its lip, ONE straight flat bright steel blade edge with NO teeth. At its LEFT edge, two round hinge bosses side by side, close together in the middle. Image 1 is our approved truck from the same game: match its camera, outline weight, shading and finish only.\n\nSquare canvas, the tool centred and filling about 70 percent of its width.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ },
+ {
+  "name": "fossor-ditching-bucket-item",
+  "title": "The heavy ditching bucket lying in a stockpile",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the heavy ditching bucket as an item lying on the ground (PhobosTool_DitchingBucketHeavy), when it is off the arm",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/DitchingBucketHeavy.png",
+   "size": "an item, drawn at about 1.5 cells, 192 px in game",
+   "why": "an item lying in a stockpile is in the game world, so the paid route (assets/AGENTS.md); slice F3 holds this tool out of play until it is picked",
+   "pixels": 192
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL item sprite of a WIDE smooth steel DITCHING BUCKET from a digging machine, sitting on the ground. A very wide shallow steel scoop, yellow-painted on its curved back and sides and worn grey steel inside, resting on its back, its front lip ONE straight flat bright steel blade with NO teeth, and two round hinge bosses with a pin hole each at the top, close together in the middle. Seen from a high three-quarter view as items lying on the ground are drawn in the game RimWorld. Image 1 is our approved truck from the same game: match its outline weight, shading and finish only.\n\nSquare canvas, the tool centred and filling about 70 percent of it.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ },
+ {
+  "name": "fossor-ripper",
+  "title": "The ripper on the Fossor's arm, from above",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the heavy ripper as it hangs on the arm's end, seen from straight above (the arm's tool look, purpose Ripping)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Ripper",
+   "size": "about 1 cell, 128 px in game; requested at 1,024",
+   "why": "seen in the game world, so the paid route (assets/AGENTS.md); slice F3 holds this tool out of play until it is picked (the owner's card of 20 Dec 2026: run them now)",
+   "note": "drawn with its tip to the right; cut turned upright, tip at the top, to sit on the arm's end, as the bucket is",
+   "sheet": [
+    1,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "Fossor/Ripper",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Ripper.png",
+     "size": 128,
+     "turn": 270
+    }
+   ]
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Show no vertical side faces, no tilt and no perspective.\n\nCreate an ORIGINAL game sprite: a heavy single-tooth RIPPER for a digging machine, seen from straight above. From above it is a long narrow thick steel shank, yellow-painted, slightly curved, about four times as long as it is wide, with two round hinge bosses at its LEFT end and at its RIGHT end ONE short thick pointed dark grey hardened steel TIP like a single large tooth. Image 1 is our approved truck from the same game: match its camera, outline weight, shading and finish only.\n\nSquare canvas, the tool centred and filling about 70 percent of its width.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ },
+ {
+  "name": "fossor-ripper-item",
+  "title": "The heavy ripper lying in a stockpile",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the heavy ripper as an item lying on the ground (PhobosTool_RipperHeavy), when it is off the arm",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/RipperHeavy.png",
+   "size": "an item, drawn at about 1.5 cells, 192 px in game",
+   "why": "an item lying in a stockpile is in the game world, so the paid route (assets/AGENTS.md); slice F3 holds this tool out of play until it is picked",
+   "pixels": 192
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL item sprite of a heavy single-tooth RIPPER from a digging machine, lying on its side on the ground: a long thick curved yellow-painted steel shank like a giant claw, two round hinge bosses with pin holes at its top end, and ONE thick pointed dark grey hardened steel tip at its curved lower end. Seen from a high three-quarter view as items lying on the ground are drawn in the game RimWorld. Image 1 is our approved truck from the same game: match its outline weight, shading and finish only.\n\nSquare canvas, the tool centred and filling about 70 percent of it.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ },
+ {
+  "name": "fossor-grapple",
+  "title": "The grapple on the Fossor's arm, from above",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the heavy grapple as it hangs on the arm's end, seen from straight above (the arm's tool look, purpose Grappling)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Grapple",
+   "size": "about 1 cell, 128 px in game; requested at 1,024",
+   "why": "seen in the game world, so the paid route (assets/AGENTS.md); slice F3 holds this tool out of play until it is picked (the owner's card of 20 Dec 2026: run them now)",
+   "note": "drawn with its tines to the right; cut turned upright, tines at the top, to sit on the arm's end, as the bucket is",
+   "sheet": [
+    1,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "Fossor/Grapple",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Grapple.png",
+     "size": 128,
+     "turn": 270
+    }
+   ]
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Show no vertical side faces, no tilt and no perspective.\n\nCreate an ORIGINAL game sprite: a heavy hydraulic GRAPPLE (a grab) for a digging machine, seen from straight above, its jaws open. From above: a squared yellow-painted steel body with two round hinge bosses and two short black hoses at its LEFT end, and from its RIGHT side FOUR curved grey steel TINES opening outward like the fingers of two hands, two curving up and two curving down, with a gap between them. Image 1 is our approved truck from the same game: match its camera, outline weight, shading and finish only.\n\nSquare canvas, the tool centred and filling about 70 percent of its width.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ },
+ {
+  "name": "fossor-grapple-item",
+  "title": "The heavy grapple lying in a stockpile",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the heavy grapple as an item lying on the ground (PhobosTool_GrappleHeavy), when it is off the arm",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/GrappleHeavy.png",
+   "size": "an item, drawn at about 1.5 cells, 192 px in game",
+   "why": "an item lying in a stockpile is in the game world, so the paid route (assets/AGENTS.md); slice F3 holds this tool out of play until it is picked",
+   "pixels": 192
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL item sprite of a heavy hydraulic GRAPPLE (a grab) from a digging machine, lying on the ground with its jaws half open: a squared yellow-painted steel body with two round hinge bosses and pin holes at its top, two short black hoses coiled beside them, and four long curved grey steel tines below it, like two pairs of fingers. Seen from a high three-quarter view as items lying on the ground are drawn in the game RimWorld. Image 1 is our approved truck from the same game: match its outline weight, shading and finish only.\n\nSquare canvas, the tool centred and filling about 70 percent of it.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ },
+ {
+  "name": "fossor-shear",
+  "title": "The demolition shear on the Fossor's arm, from above",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the heavy demolition shear as it hangs on the arm's end, seen from straight above (the arm's tool look, purpose Shearing)",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Shear",
+   "size": "about 1 cell, 128 px in game; requested at 1,024",
+   "why": "seen in the game world, so the paid route (assets/AGENTS.md); slice F3 holds this tool out of play until it is picked (the owner's card of 20 Dec 2026: run them now)",
+   "note": "drawn with its jaws to the right; cut turned upright, jaws at the top, to sit on the arm's end, as the bucket is",
+   "sheet": [
+    1,
+    1
+   ],
+   "pieces": [
+    {
+     "name": "Fossor/Shear",
+     "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/Shear.png",
+     "size": 128,
+     "turn": 270
+    }
+   ]
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. Show no vertical side faces, no tilt and no perspective.\n\nCreate an ORIGINAL game sprite: a heavy hydraulic DEMOLITION SHEAR for a digging machine, seen from straight above, its jaws open. From above: a long yellow-painted steel body with two round hinge bosses and two short black hoses at its LEFT end, and at its RIGHT end TWO thick hooked steel JAWS opening like a crab's claw or a parrot's beak, their inner edges dark grey hardened blades, a big round pivot pin where the jaws meet the body. Image 1 is our approved truck from the same game: match its camera, outline weight, shading and finish only.\n\nSquare canvas, the tool centred and filling about 70 percent of its width.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ },
+ {
+  "name": "fossor-shear-item",
+  "title": "The heavy demolition shear lying in a stockpile",
+  "engine": "openai",
+  "quality": "medium",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+    "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "the heavy demolition shear as an item lying on the ground (PhobosTool_DemolitionShearHeavy), when it is off the arm",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Fossor/DemolitionShearHeavy.png",
+   "size": "an item, drawn at about 1.5 cells, 192 px in game",
+   "why": "an item lying in a stockpile is in the game world, so the paid route (assets/AGENTS.md); slice F3 holds this tool out of play until it is picked",
+   "pixels": 192
+  },
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL item sprite of a heavy hydraulic DEMOLITION SHEAR from a digging machine, lying on its side on the ground: a long yellow-painted steel body with two round hinge bosses and pin holes at its top end, two short black hoses beside them, and at its lower end two thick hooked steel jaws like a crab's claw, half open, with dark grey hardened blade edges and a big round pivot pin. Seen from a high three-quarter view as items lying on the ground are drawn in the game RimWorld. Image 1 is our approved truck from the same game: match its outline weight, shading and finish only.\n\nSquare canvas, the tool centred and filling about 70 percent of it.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background."
+ }
+]
