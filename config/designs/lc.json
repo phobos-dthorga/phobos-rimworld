@@ -36,11 +36,30 @@
     },
     {
       "id": "lc-s4",
-      "name": "The other kit pieces: a pad tile and board, lamps, a laned timeline, a countdown, a window at the screen's edge, each with a gallery sample",
-      "touches": ["src/PhobosFramework/Kit/", "docs/modding/ui-kit.md"],
+      "name": "The other kit pieces, shaped for launch control and the Fleet tab: a pad tile and board, lamps, a laned timeline, a countdown, a window at the screen's edge clear of the game's alerts, letters and clock; then the Fleet tab's Board view on them",
+      "touches": ["src/PhobosFramework/Kit/", "src/PhobosFramework/Rules/", "tests/PhobosFramework.Rules.Tests/", "mods/PhobosFramework/Common/Languages/English/Keyed/PhobosKit.xml", "mods/PhobosFramework/CHANGELOG.md", "docs/modding/ui-kit.md", "src/PhobosFramework.Vehicles/Presentation/MainTabWindow_PhobosFleet.cs", "mods/PhobosFramework/Mods/VehicleFramework/Common/Languages/English/Keyed/PhobosFleet.xml", "docs/player-guide/"],
       "state": "firm",
-      "go": "waits",
-      "rows": ["LC32-LC37"]
+      "go": {
+        "date": "2026-12-20",
+        "words": "once you've processed them, you may go ahead but only as a new session; for the Fleet tab, you are welcome to create an additional session for it"
+      },
+      "rows": ["LC32-LC36", "LC37a"],
+      "pieces": [
+        {
+          "id": "lc-s4.1",
+          "name": "The five kit pieces, each with a gallery sample, a guide line and a For modders line",
+          "rows": ["LC32-LC36"],
+          "touches": ["src/PhobosFramework/Kit/", "src/PhobosFramework/Rules/", "tests/PhobosFramework.Rules.Tests/", "mods/PhobosFramework/Common/Languages/English/Keyed/PhobosKit.xml", "mods/PhobosFramework/CHANGELOG.md", "docs/modding/ui-kit.md"],
+          "state": "firm"
+        },
+        {
+          "id": "lc-s4.2",
+          "name": "The Fleet tab's Board view beside its list, built on lc-s4.1's tile and board; the list, detail pane and keys unchanged",
+          "rows": ["LC37a"],
+          "touches": ["src/PhobosFramework.Vehicles/Presentation/MainTabWindow_PhobosFleet.cs", "mods/PhobosFramework/Mods/VehicleFramework/Common/Languages/English/Keyed/PhobosFleet.xml", "docs/player-guide/"],
+          "state": "firm"
+        }
+      ]
     },
     {
       "id": "lc-s5",
@@ -49,7 +68,7 @@
       "state": "firm",
       "go": "waits",
       "after": ["lc-s2", "lc-s3", "lc-s4"],
-      "rows": ["LC15-LC22"]
+      "rows": ["LC15-LC22", "LC37"]
     },
     {
       "id": "lc-s6",

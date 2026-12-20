@@ -9,6 +9,9 @@ added for it (LC6a), and four `lc-s1-` cards asked. Nothing is built; it waits o
 a silo loaded for a mission through `lc-s1`'s chosen load, and six `lc-s2-` cards asked. Nothing is built; it waits on a go.
 **`lc-s3` planned the same day** ([its plan](#lc-s3-planned)): the mail's map has two users (the mail and the calls windows), the
 Framework's present budgeted queue does not fit a picture, and the kit's names are all promised, so four `lc-s3-` cards are asked. Nothing is built.
+**`lc-s4` planned the same day** ([its plan](#lc-s4-planned)): five kit pieces shaped by two users, launch control and the Fleet tab, whose
+Board view is its second piece (`lc-s4.2`); LC37 moved to `lc-s5`; four cards answered in the session. **Both have the owner's go, each to be
+built in a session of its own.** Nothing is built.
 
 **Where it came from:** the owner's brief of 20 Dec 2026 [O]: planned satellite launches "don't launch from the correct silo. It seems
 completely random what satellite silo is chosen ... and therefore what satellite package you will end up with"; the planner "needs to
@@ -306,7 +309,113 @@ New pieces of the UI kit, each with a gallery sample, a line in [the guide](../m
 | LC34 | **A laned timeline** | `KitTimeStrip` grown to several lanes with marks at moments, hatched holds, a line for now, and a choice of span |
 | LC35 | **A countdown** | Time to a moment in the game's own hours, which stands still while the game is paused and says "holding" with its reason |
 | LC36 | **A window at the screen's edge** | A `KitPanel` that takes a side of the screen and keeps clear of the game's own panes; LC16 |
-| LC37 | **The planner's lists on the kit** | Every hand-laid list in the present planner moves to `KitScroll`, `KitRows.Row`, `KitButtons.ActInRow` and `KitTiles` as its view is rebuilt |
+| LC37 | **The planner's lists on the kit** [O, card `lc-s4-planner-lists`: now `lc-s5`'s rule] | Every list in the new screen is built from `KitScroll`, `KitRows.Row`, `KitButtons.ActInRow`, `KitTiles` and the pieces above, with no hand-laid lists; the present planner is left alone until `lc-s5` replaces it |
+| LC37a | **The Fleet tab's Board view** [O, cards `lc-s4-second-user` and `lc-s4-fleet-view`] | The vehicles' Fleet tab gains a Board view beside its list, built from the pad tile and board; a slice of its own, `lc-s4.2` |
+
+#### lc-s4, planned
+
+Planned on 20 Dec 2026 by a planning session, from the code as it stood at `32305231d`. **Nothing here is built.** The owner gave its go
+the same day, to be built in a session of its own ("once you've processed them, you may go ahead but only as a new session"). **The owner answered its four cards the same day, in the planning session** ([their answers](#lc-s4-the-owners-answers)),
+so no card is open; the plan below follows each answer. **It has two pieces, each built in a session of its own**: `lc-s4.1`, the five kit pieces below, then `lc-s4.2`, the Fleet
+tab's Board view on them (the owner: "you are welcome to create an additional session for it").
+
+**Read this first:**
+
+- **Every piece only draws.** None of them reads a launcher, works a sum over frames or keeps a timer: the caller hands over what to show,
+  already worked out and kept. So lc-s4 needs nothing from `lc-s2` or `lc-s3` and can be built beside them. **Two users shape the
+  pieces**: launch control (`lc-s5`) and the vehicles' Fleet tab (`lc-s4.2`) [O, card `lc-s4-second-user`: "The Fleet tab too", not
+  the agent's lean of the gallery only]. So a tile takes up to two bars (a silo's propellant; a vehicle's fuel and its worst part), short
+  labels (a crew, "pulled by"), and the board answers the arrow keys and Enter as the Fleet tab does today, as well as the number keys.
+- **The lamps need every check, and the game gives only the first** [code]. `CompPhobosLauncher.Block()` returns the first reason a
+  launcher cannot go (`LaunchBlock`, `src/PhobosFramework/Space/SpaceLaunch.cs`), never the list. The list is `lc-s2`'s (LC7: "an ordered
+  list of checks, each passed or not"); the lamps piece takes any such list, and its gallery sample uses made-up checks.
+- **LC37 moves to `lc-s5`** [O, card `lc-s4-planner-lists`, the lean]: the present planner is replaced outright there (card `lc-old-planner`), so
+  rebuilding its six hand-laid views on the kit now (92 hand-placed rects, six scroll views [code]) is work thrown away a slice later,
+  in a file `lc-s1` is changing too.
+- **The right edge is where the game keeps its alerts, letters and clock, and a window covers them** [code]. On the world map the alerts
+  run down a column 154 px wide at the right edge (`AlertsReadout`), the letters stack up the same edge (`LetterStack.LettersOnGUI`),
+  and the speed buttons and date sit in a block 250 px wide at the foot (`WorldGlobalControls`), above the bottom bar's 35 px. All of
+  them are drawn before the window stack (`UIRoot_Play.UIRootOnGUI`), so a full-height window at the right edge hides them for as long
+  as it stays open. **So it stands clear of them** [O, card `lc-s4-edge-clear`, the lean].
+- **The owner's own game moves some of these**: UI Rethemed's bar and notifications draw the letters themselves
+  (`UIRethemed.MainBar.BarControls.MapControlsOnGUI`) [tool: `query-code.py refs LettersOnGUI`, 20 Dec 2026]. The window takes its
+  room from the game's own figures, so how it sits beside UI Rethemed is reasoned, not seen.
+- **The new names are public, marked "on trial" until `lc-s5` uses them**, as the owner chose for lc-s3's kit names (card
+  `lc-s3-names-on-trial`) [A, following that answer]; [the stability page](../modding/stability.md) promises them then.
+
+##### What it builds, file by file
+
+The sums each piece needs (where a moment falls on a strip, which tiles are in view, the first bad lamp, the words for a span of time)
+go in the Framework's game-free `Rules/` with tests; the pieces in `Kit/` draw (the root's rule: UI presents, services decide).
+
+| Row | File | What it is |
+| --- | --- | --- |
+| LC33 | new `src/PhobosFramework/Kit/KitLamps.cs` | `KitLampState`: **Good**, **Waiting** (amber: a hold counting down), **Bad**, and **Not modelled** (dim grey, never green: LC27's "not modelled yet"). `KitLamp(Label, State, Reason)`. `KitLamps.Row(rect, lamps)` draws each lamp as a small mark and its short label, left to right, and **the first bad lamp's reason in words beside them**, on a second line when the row is narrow (`KitLamps.HeightOf(lamps, width)` says which). Each lamp's tooltip is its own reason. **A shape per state as well as a colour** [A]: filled for good, a ring for waiting, a cross for bad, a dash for not modelled, drawn in code with no new picture, so a player who cannot tell amber from green still reads it. Nothing by sound. `KitLamps.Words(lamps)` gives the same as one line, for a tile's foot or a tab |
+| LC33 | new `src/PhobosFramework/Rules/LampRule.cs` | `FirstBad` and `Worst` over a list of states: the order the caller gave is the order asked, so the first bad lamp is the one the code would refuse on first |
+| LC32 | new `src/PhobosFramework/Kit/KitPadTile.cs` | `KitPadTile(Title, Picture, Lamps, Meters, Pills, Foot, Tip)`: a title (the pad's number and name; a vehicle's name), a picture (a `Texture2D`, through `KitIcons` so a missing one shows our mark), its lamps (LC33), **up to two meters** (`KitTileMeter(Label, Share, Colour)`, each a `KitRows.ThinBar`, as lc-s3's slow box uses: a silo's propellant; a vehicle's fuel and its worst part), **short labels** (`KitRows.Pill`: a crew, "pulled by", "loading for"), and a foot line (what it serves next, with its countdown, LC35). `KitPadTile.Draw(rect, tile, selected)`; lit when selected, as `KitRows.Row` is. A tile too narrow for its lamps shows their worst state and the first reason only |
+| LC32 | new `src/PhobosFramework/Kit/KitBoard.cs` | `KitBoardGroup(Label, Tiles)`. `KitBoard.Draw(rect, groups, scroll, selected)`: each group under a `KitRows.SectionBar` with its count, its tiles in a grid (`KitTiles.Cell`), as many columns as fit at **a tile's least width, 180 px** [A, authored], inside a `KitScroll`; only the tiles in view are drawn. Returns what happened: nothing, **selected** (one click), or **jump** (a second click on the selected tile), each with the tile's group and index; the caller does the selecting and the jumping. **Keys** [A, following LC22's keys and the Fleet tab's]: while its window is the top one, the arrow keys move the selection across and down the grid and Enter jumps, as the Fleet tab's list does today, and the number keys 1 to 9 select the tiles in order. A tile may follow another as its **companion** (a trailer under what pulls it): it is laid next after it, a little narrower, with a short link drawn between them |
+| LC34 | new `src/PhobosFramework/Kit/KitTimeLanes.cs` | `KitLane(Label, Spans, Marks, Holds)`; `KitTimeMark(AtTick, Colour, Tip, TailToTick)` (a moment, with an optional tail: LC21's hold limit); `KitTimeHold(FromTick, ToTick, Reason)`, drawn hatched in the caution colour, its reason the tooltip and, where it fits, written in it. `KitTimeLanes.Draw(rect, lanes, fromTick, spanTicks, scroll)`: a label column at the left (120 px [A]), one strip a lane, a line for now across every lane, divisions labelled in the game's own time words (hours for a day, days beyond). **The caller gives ticks, never shares**: the piece turns them into places on the strip. **The span choice** is `KitTimeLanes.Spans` (1, 3, 10 and 60 days, LC21's buttons) and `KitTimeLanes.SpanChoice(rect, ref chosen)`, a short strip of buttons. **`KitTimeStrip` is untouched**: its six users keep it as it is, and each lane draws its spans and its line for now through it |
+| LC34 | new `src/PhobosFramework/Rules/TimeLaneRule.cs` | Where a tick falls on a strip from a start and a span, clipped; which marks and holds fall in view; how many divisions and of what step a span gets. Tests in `tests/PhobosFramework.Rules.Tests` |
+| LC35 | new `src/PhobosFramework/Kit/KitCountdown.cs` | `KitCountdown(TargetTick, HoldReason, HoldSinceTick, HoldUntilTick)`. **Counted in the game's ticks** (`Find.TickManager.TicksGame`), so it stands still while the game is paused with nothing extra, and its words are the game's own (`ToStringTicksToPeriod`), rounded where the game rounds. `KitCountdown.Words(countdown)`: "in 3h 20m"; at its time, "now"; with a hold, **"holding: lightning"** in the caution colour, with the time its limit leaves ("5h 20m left to go"); past the limit, the caller's words for what happens next. `KitCountdown.Draw(rect, countdown, large)`: a large form for the board's head, a line form for a tile's foot |
+| LC35 | new `src/PhobosFramework/Rules/CountdownRule.cs` | Ticks left, ticks held, ticks of the limit left, and which state a countdown is in (to come, now, holding, past its limit), game-free and tested |
+| LC36 | `src/PhobosFramework/Kit/KitWindow.cs` | `KitEdgePanel : KitPanel`, a window that takes a side of the screen. `Side` (right by default, LC15) and `WantedWidth` (**420 px, never more than 40% of the screen** [A, authored]). It places itself in `SetInitialSizeAndPosition` (as `PhobosListBar` already does [code]): from the top to above the bottom bar, its right edge left of the alerts' 154 px column, and its foot above the clock's block where the two meet [O, card `lc-s4-edge-clear`]. These are the game's own figures, named once in the piece. It places itself again when the screen's size or the interface scale changes. It is not dragged. Its body is the whole rect left under its title, with no inner layout assumed, so `lc-s5` can put a `KitMap` (lc-s3) in it beside lists (lc-s3's ask). `StillWanted` (true by default): a window meant only for the world map returns false off it, and closes itself |
+| LC37 | none in this slice | Moved to `lc-s5` as its rule [O, card `lc-s4-planner-lists`]: every list in the new screen is built from `KitScroll`, `KitRows.Row`, `KitButtons.ActInRow`, `KitTiles` and these pieces, with no hand-laid rect lists. `src/PhobosRadio/Space/Window_SatellitePlanner.cs` is not touched by `lc-s4` |
+| all | `src/PhobosFramework/Kit/KitGallery.cs` | Five samples, each drawn by the piece's public calls only, so a modder can copy one: `padboard` (two groups, five tiles, one selected, one bad, one with a companion and two meters), `lamps` (a row of six with one waiting and one bad, and a narrow row), `timelanes` (three lanes over a day: a mark with its tail, a hold, cover spans), `countdown` (to come, holding, past its limit; large and line), `edgepanel` (a picture of the screen in small: where the window stands and what it keeps clear of) |
+| all | `mods/PhobosFramework/Common/Languages/English/Keyed/PhobosKit.xml` | The samples' headings and the pieces' own words: the lamp states, "now", "holding: {0}", "{0} left to go", the span buttons |
+| all | `docs/modding/ui-kit.md` | Five rows in "The pieces", one line each in "What the pieces look like" (no picture until the owner's next picture run, as the guide already says of others), and one section, **"A board of machines"**: a pad board with its lamps, countdown and timeline, end to end. Kept apart from lc-s3's section "A flat map on a budget" |
+| all | `mods/PhobosFramework/CHANGELOG.md` | A "For modders" line for each piece |
+
+**The order to build it in:** the three rules with their tests first; then lamps (LC33) and the countdown (LC35), which the tile uses;
+then the tile and board (LC32), the lanes (LC34), and the edge window (LC36) last, once its card is answered; the gallery samples beside
+each piece.
+
+**What a next game would need:** the lamp states, the countdown's states and the lane sums are game-free in `Rules/`. The drawing is
+RimWorld's (`Widgets`, the game's time words); a next game's kit needs its own drawing of the same five pieces and the same rules.
+
+**Cost** [A, to be measured by the radio's rule once `lc-s5` uses them]: nothing per tick, and nothing at all while no window draws them.
+Each frame a board draws only its tiles in view; lamps and a countdown are a few comparisons and one subtraction; the lanes draw the
+spans, marks and holds their caller kept, with a few strokes for each hold's hatching. The edge window compares the screen's size once a
+frame. No piece works a sum over frames, so none needs lc-s3's `KitBudget`; a caller whose data is costly to make (the cover's passes)
+makes it on the budget and hands the kept result over.
+
+**Saves:** none. No piece saves anything; a window's place is worked out each time it opens.
+
+**Settings:** none added, removed or changed.
+
+**Tests for the owner, once built** (each a row in the test list then): the gallery shows the five new samples; the lamps read the same
+in a screenshot turned to grey; a countdown stands still while the game is paused and moves at the game's speed; the edge sample keeps
+clear of the letters and the clock.
+
+#### lc-s4.2, the Fleet tab's Board view, planned
+
+The second piece of `lc-s4`, after `lc-s4.1`, in its own session [O: "you are welcome to create an additional session for it"]. **Nothing here is
+built**; it has the owner's go and waits on `lc-s4.1`.
+
+| Row | File | What it is |
+| --- | --- | --- |
+| LC37a | `src/PhobosFramework.Vehicles/Presentation/MainTabWindow_PhobosFleet.cs` | **A Board view beside the list** [O, by card in the planning session: "A Board view beside the list", the lean]: a `KitViews` strip of two, **List** and **Board**, remembered until the game closes. **The list stays exactly as it is.** The board draws the same snapshot from `FleetService` (rebuilt on opening, on a refresh and a few times a game hour, as today), grouped by place as the list is |
+| LC37a | same | Each vehicle a `KitPadTile`: its name as the title; its thumbnail as the picture; its status (stopped, wants a look, good) and its needs as lamps, red for what stops it and amber for what wants a look, as the list's colours already say [code]; fuel and its worst part as the two meters; its crew as a short label; what it is doing as the foot line. A trailer is its puller's companion tile. Lost vehicles, hulls and vehicles that could be claimed keep their own groups, their tiles greyed as the list greys them |
+| LC37a | same | **The detail pane, the convoy and yard buttons, the yard filter and the keys work in both views**: a tile chosen is the vehicle chosen, the arrow keys move across the board, and Enter goes to it, as in the list |
+| LC37a | `src/PhobosFramework.Vehicles/Service/FleetService.cs` | Nothing new to work out: the tile's parts are read from the entry the list already reads. Where a word is built for a column today, the board takes the same word |
+| LC37a | `mods/PhobosFramework/Mods/VehicleFramework/Common/Languages/English/Keyed/PhobosFleet.xml` | The two view names |
+| LC37a | the player guide's vehicles chapter, `docs/player-guide/` | A line for the Board view |
+
+**Cost** [A]: as the list, since it draws the same snapshot; only the tiles in view are drawn.
+**Saves:** none; the chosen view lasts until the game closes, as `KitViews` keeps every view.
+**Settings:** none added, removed or changed.
+**Tests for the owner, once built:** the Fleet tab offers List and Board; the board shows every vehicle the list does, grouped the same
+way; a trailer sits beside what pulls it; the detail pane, the convoy buttons and the arrow keys work on the board as in the list.
+
+#### lc-s4, the owner's answers
+
+Four cards, asked by card in the planning session on 20 Dec 2026 [O]. Every option offered is listed; the agent's lean is marked (lean).
+
+| Card | Options | Answer [O] | What it changes |
+| --- | --- | --- | --- |
+| `lc-s4-edge-clear` | Stand clear of them (lean) · Cover them while open · The left edge instead | **Stand clear of them** | LC36: the window stands left of the alerts' column and above the clock |
+| `lc-s4-planner-lists` | Make it lc-s5's rule (lean) · Keep it in lc-s4 · Do it in lc-s1 | **Make it lc-s5's rule** | LC37 moves to `lc-s5`; the old planner is left alone |
+| `lc-s4-second-user` | The gallery only (lean) · The Fleet tab too · A slice of its own later | **The Fleet tab too**, not the lean | Two users shape the pieces; the Fleet tab's board is LC37a, its own piece `lc-s4.2` |
+| `lc-s4-fleet-view` | A Board view beside the list (lean) · Replace the table | **A Board view beside the list** | LC37a: the list stays exactly as it is |
 
 ### Part E2. The kit map and the spare-time budget (`lc-s3`)
 
@@ -460,8 +569,8 @@ In `config/designs/lc.json`. Each is its own session.
 | `lc-s1` | The silo fix, in the present planner; planned ([its plan](#lc-s1-planned)) | LC1 to LC6b | A go; the four `lc-s1-` cards |
 | `lc-s2` | Launch points and missions, in the Framework; planned ([its plan](#lc-s2-planned)) | LC7 to LC14b | A go; `lc-s1`; the six `lc-s2-` cards |
 | `lc-s3` | The kit map and the spare-time budget; the mail moved onto it ([planned](#lc-s3-planned)) | LC38 to LC44 | A go; the four `lc-s3-` cards |
-| `lc-s4` | The other kit pieces | LC32 to LC37 | A go |
-| `lc-s5` | The panel beside the globe and its short tab, the board, the timeline and the Orbit flow; the old planner retired; the kit map's names promised | LC15 to LC22 | A go; `lc-s2`, `lc-s3`, `lc-s4` |
+| `lc-s4` | The other kit pieces (`lc-s4.1`), then the Fleet tab's Board view on them (`lc-s4.2`); planned ([its plan](#lc-s4-planned)) | LC32 to LC36, LC37a | Go given 20 Dec 2026; each piece its own session, `lc-s4.2` after `lc-s4.1` |
+| `lc-s5` | The panel beside the globe and its short tab, the board, the timeline and the Orbit flow; the old planner retired; the kit map's names promised; every list on the kit (LC37) | LC15 to LC22, LC37 | A go; `lc-s2`, `lc-s3`, `lc-s4` |
 | `lc-s6` | Strike and defence | LC23 | A go; `lc-s5` |
 | `lc-s7` | The boat's page | LC24 to LC31 | A go; `lc-s5`; her own slices |
 | `lc-s8` | Later: campaigns, the log, telemetry, the helper (a sketch) | LC45 to LC48 | The Orbit steps seen in play (`lc-s5`), then its own plan |
