@@ -18,7 +18,8 @@ queue-add`, `queue-list`, `queue-take` and `queue-brief`, one file per handoff i
 `docs/design-progress.md`, "The handoff queue"); **`ho-s4.2` is built** (D'thorga Companion 0.202.0), the Designs page of HO6
 to HO8: Hand off with Copy and Save to the queue, Run together, and Ask a session about these ([HO8](#ho8-the-companions-page)).
 The same kit version says `plan`'s same-mod clash once per mod, rather than on nearly every row. **`ho-s6` is planned** (20 Dec
-2026, [HO9](#ho9-the-handoffs-view-in-the-editors-ho-s6)) and still waits for a go, and for its four cards (`ho-ide-`).
+2026, [HO9](#ho9-the-handoffs-view-in-the-editors-ho-s6)); **the owner answered its four cards the same day** (`ho-ide-`, three as
+the agent leaned, and Claude Code's own panel rather than a terminal), and it still waits for a go.
 
 **The answer first.** Each slice on D'thorga Companion's Designs page gets a **Hand off** button. It gives a ready prompt the
 owner pastes into a session here, naming the slice, its records and rows, what it still waits on, the rules files to read and the
@@ -177,7 +178,8 @@ of our IDE plugins as well"** [O]:
   first, each with **Copy**, **Open the record** at its rows, and **Mark taken**. The Visual Studio add-on (`editors/visualstudio`)
   gets the same list where its own panel allows. **Neither starts a session or types into one by itself** (the shared rule: never
   control the owner's mouse or keyboard); whether a button may open a terminal running a session with the prompt is for the
-  owner to say when `ho-s6` is planned [A]: card `ho-ide-start-session` ([HO9](#ho9-the-handoffs-view-in-the-editors-ho-s6)).
+  owner to say when `ho-s6` is planned [A]. **The owner's answer to card `ho-ide-start-session`** (20 Dec 2026) [O]: in Claude
+  Code's own panel, the prompt filled in and never sent ([HO9](#ho9-the-handoffs-view-in-the-editors-ho-s6)).
 
 ### HO8. The Companion's page
 
@@ -211,10 +213,17 @@ in Companion's `handoffs` folder; `queue-list`, `queue-take`).
   the row itself opens the prompt as a read-only Markdown page, so it can be read before it is given. The same three are on the
   row's right-click menu, and in a quick pick from the view's title, for the keyboard.
 - **Nothing queued** shows one line: "Nothing queued: Hand off on D'thorga Companion's Designs page saves one here".
-- **The Visual Studio add-on gets the same list** where its Remote UI allows: rows of buttons with the same three actions; the
-  prompt opens as a Markdown file in Visual Studio's editor. Where it goes is card `ho-ide-visual-studio`.
+- **The Visual Studio add-on gets the same list in a window of its own, D'thorga: Handoffs** (the owner's answer to card
+  `ho-ide-visual-studio`, 20 Dec 2026, as the agent leaned) [O], opened from the D'thorga toolbar and Extensions, D'thorga, and
+  dockable beside D'thorga: Here: rows of buttons with the same three actions; the prompt opens as a Markdown file in Visual
+  Studio's editor.
 - **Neither add-on starts a session or types into one by itself** (the shared rule: never control the owner's mouse or keyboard).
-  Whether a button the owner presses may start one is card `ho-ide-start-session`.
+- **Start in Claude Code**, in VS Code only (the owner's answer to card `ho-ide-start-session`, 20 Dec 2026: "Yes, in Claude Code's
+  own panel") [O]: a fourth button opens Claude Code's VS Code panel with the prompt filled in **but not sent**; the owner reads
+  it and presses Enter. **Whether the Claude Code extension lets another add-on open its panel with a prompt is not checked yet**
+  [I]: the building session finds out first, from the extension's own published commands and documents. **Where it cannot, the
+  button is left out and Copy stands**, as the card said; it never falls back to typing into the panel or a terminal. Visual
+  Studio has no Claude Code, so it keeps Copy.
 
 **How it works** [A]:
 
@@ -228,7 +237,12 @@ in Companion's `handoffs` folder; `queue-list`, `queue-take`).
   the editor still opens.
 - **Fresh without polling**: each add-on watches the `handoffs` folder for a file added or changed and asks again; the server reads
   the folder only then. The folder holds a handful of small files, so a read should cost milliseconds [I]; no figure is measured.
-- **Copy and taking** follow card `ho-ide-copy-takes`; the name Mark taken writes follows card `ho-ide-taken-by`.
+- **The session that gets it marks it taken** (the owner's answer to card `ho-ide-copy-takes`, 20 Dec 2026, as the agent leaned)
+  [O]: Copy, and Start in Claude Code, put one first line above the prompt naming the handoff's id and telling the session to run
+  `design-progress queue-take ID --by "<its own name>"` before anything else. Copying changes nothing in the queue, so a copy never
+  pasted stays open.
+- **Mark taken writes a fixed name, in one click** (the owner's answer to card `ho-ide-taken-by`, 20 Dec 2026, as the agent leaned)
+  [O]: "the owner, in VS Code" or "the owner, in Visual Studio", with nothing to type.
 - **No setting** [A]: the view only reads the queue and marks a handoff taken, which `queue-take` already does; nothing of the
   player's is at risk and the game never reads it. Its order and the ten taken shown are agent choices, for the owner to revise.
 
@@ -236,7 +250,7 @@ in Companion's `handoffs` folder; `queue-list`, `queue-take`).
 
 | Piece | What it builds | Where |
 | --- | --- | --- |
-| `ho-s6.1` | The server's three requests, with tests on a synthetic queue and record; VS Code's Handoffs view, its buttons, its folder watch | `python/phobos_modkit/lsp/`, `design_queue.py`, `editors/vscode/`, `docs/editors.md`, `docs/design-progress.md` |
+| `ho-s6.1` | The server's three requests, with tests on a synthetic queue and record; VS Code's Handoffs view, its buttons (Start in Claude Code where the extension allows), its folder watch | `python/phobos_modkit/lsp/`, `design_queue.py`, `editors/vscode/`, `docs/editors.md`, `docs/design-progress.md` |
 | `ho-s6.2` | Visual Studio's list, asking the same three requests | `editors/visualstudio/`, `docs/editors.md` |
 
 `ho-s6.2` comes after `ho-s6.1`, as it asks what `ho-s6.1` adds to the server. The agent's checks are a build of the `.vsix` and of
@@ -253,7 +267,7 @@ Listed in `config/designs/ho.json` [A]:
 | `ho-s3` | The git cross-check (HO5) | Built: phobos-modkit 1.291.0 |
 | `ho-s4` | Companion: Hand off, Run together, and Ask a session about these (HO6, HO8), with Copy and the queue (HO7), in two pieces: `ho-s4.1` the queue in the kit, `ho-s4.2` the Designs page | Built: `ho-s4.1` in phobos-modkit 1.295.0, `ho-s4.2` in D'thorga Companion 0.202.0 |
 | `ho-s5` | `touches` on the active lists: the submarine, world industry, faction attacks, low loader, machine model and Fossor | Built: commit 240f656e7 (the lists) and phobos-modkit 1.292.0 (a slice built by its commit) |
-| `ho-s6` | The queue in the IDE add-ons: a Handoffs view in D'thorga Editor Link for VS Code, and the same list in the Visual Studio add-on (HO7, HO9), in two pieces: `ho-s6.1` the server and VS Code, `ho-s6.2` Visual Studio | A go; its four cards, `ho-ide-` (`ho-s4` is built) |
+| `ho-s6` | The queue in the IDE add-ons: a Handoffs view in D'thorga Editor Link for VS Code, and the same list in the Visual Studio add-on (HO7, HO9), in two pieces: `ho-s6.1` the server and VS Code, `ho-s6.2` Visual Studio | A go (its four cards answered 20 Dec 2026; `ho-s4` is built) |
 
 ## The four questions
 
@@ -278,14 +292,14 @@ and when a repository changes, as for `list` [A]. No figure is measured yet.
 
 ## The cards
 
-**Four cards for `ho-s6`, asked 20 Dec 2026**, are open in `config/decisions.json` [A]:
+**Four cards for `ho-s6`**, asked and answered 20 Dec 2026 [O]; the cards are removed from `config/decisions.json`:
 
-| Card | The question | The agent's lean |
-| --- | --- | --- |
-| `ho-ide-start-session` | May a button the owner presses start a session with the prompt? | Yes, in VS Code only: a terminal running Claude Code, the prompt as its first message, started directly, never typed |
-| `ho-ide-copy-takes` | When a handoff is copied from the editor, who marks it taken? | The session: Copy puts a first line telling it to take the handoff by its id, under its own name |
-| `ho-ide-taken-by` | What name does Mark taken write? | A fixed one: "the owner, in VS Code" or "the owner, in Visual Studio", in one click |
-| `ho-ide-visual-studio` | Where does the list go in Visual Studio? | A window of its own, D'thorga: Handoffs |
+| Card | The question | The agent's lean | The owner's answer |
+| --- | --- | --- | --- |
+| `ho-ide-start-session` | May a button the owner presses start a session with the prompt? | Yes, in VS Code only: a terminal running Claude Code, the prompt as its first message, started directly, never typed | **Yes, in Claude Code's own panel**: filled in, not sent; Copy where the extension cannot |
+| `ho-ide-copy-takes` | When a handoff is copied from the editor, who marks it taken? | The session: Copy puts a first line telling it to take the handoff by its id, under its own name | As leaned: the session that gets it |
+| `ho-ide-taken-by` | What name does Mark taken write? | A fixed one: "the owner, in VS Code" or "the owner, in Visual Studio", in one click | As leaned: a fixed name, one click |
+| `ho-ide-visual-studio` | Where does the list go in Visual Studio? | A window of its own, D'thorga: Handoffs | As leaned: a window of its own |
 
 The owner answered the first five on 19 Dec 2026, each as the agent leaned [O]; those cards are removed from `config/decisions.json`.
 
