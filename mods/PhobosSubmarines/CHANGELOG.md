@@ -4,6 +4,26 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-20 - Draft
+
+Slice sub-pe-s2 of the strategic submarine's people (docs/development/strategic-submarine-people.md, SB32, PE4 to PE11), on the owner's go
+of 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"): her stations become posts her
+crew stand in the Watch hour, first on her measuring hull, with D'thorga Framework 0.817.0. The posts' capacities and skills, and the plant
+panel's place, are the agent's choices, for the owner to revise. No setting is new or changed.
+
+### Added
+
+- **Her crew stand watch at her stations**: on the measuring hull, the helm, ballast panel, sonar, plot table, fire control and signals
+  station are now posts, each stood in the Watch hour by whoever suits it best. **Fill the watches** splits her crew into watches and paints
+  them into the Schedule tab; **Name her captain** picks who commands her and stands no watch.
+- **A plant panel in her plant room**, the post that watches her machinery.
+- **She will not go deeper with nobody to stand her helm or her ballast panel**, and says which.
+
+### Save compatibility
+
+- Safe mid-game. A measuring hull already built takes its watch bill at the next load; her plant room's new panel appears the next time the
+  room is laid out.
+
 ## [0.12.1] - 2026-12-20 - Draft
 
 The owner's answers to cards sh-class-rename ("The class follows her renames"), sh-class-lost ("The class keeps her name") and

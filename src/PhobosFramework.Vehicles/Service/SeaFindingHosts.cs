@@ -55,7 +55,8 @@ public static class SeaFindingHosts
             foreach (VehiclePawn vehicle in caravan.VehiclesListForReading)
             {
                 if (vehicle.GetCachedComp<CompPhobosListening>() is not { } ear) continue;
-                float hearing = ear.BestHearing();
+                // Her sonar watch's ears (Framework 0.817.0, PE10): whoever stands sonar now, or closed the mean of her three watches.
+                float hearing = ear.BestHearing() * HerWatch.Ears(vehicle);
                 if (hearing <= 0f) continue;
                 double threshold = Framework.Rules.FindingRule.Threshold(ear.Props.thresholdDb, 0, hearing, SeaFinding.Figures);
                 double own = Submersibles.CompOf(vehicle)?.SourceLevelNow ?? double.NegativeInfinity;

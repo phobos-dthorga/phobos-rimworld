@@ -927,6 +927,16 @@
         "SB32",
         "SB20",
         "PE1-PE12"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.817.0"
+        },
+        {
+          "mod": "D'thorga Submarines",
+          "version": "0.13.0"
+        }
       ]
     },
     {

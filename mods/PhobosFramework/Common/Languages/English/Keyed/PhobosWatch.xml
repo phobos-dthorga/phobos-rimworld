@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Standing a watch at a post (Framework 0.817.0; docs/development/strategic-submarine-people.md, PE4 and PE5). -->
+  <PhobosWatch_PostEmpty>Nobody on watch here.</PhobosWatch_PostEmpty>
+  <PhobosWatch_PostStood>On watch: {PERSON}.</PhobosWatch_PostStood>
+
+  <!-- The kinds of post, as players read them. -->
+  <PhobosWatch_PostHelm>the helm and planes</PhobosWatch_PostHelm>
+  <PhobosWatch_PostBallast>the ballast panel</PhobosWatch_PostBallast>
+  <PhobosWatch_PostSonar>sonar</PhobosWatch_PostSonar>
+  <PhobosWatch_PostPlot>the plot</PhobosWatch_PostPlot>
+  <PhobosWatch_PostFireControl>fire control</PhobosWatch_PostFireControl>
+  <PhobosWatch_PostSignals>signals</PhobosWatch_PostSignals>
+  <PhobosWatch_PostPlant>the plant</PhobosWatch_PostPlant>
+</LanguageData>

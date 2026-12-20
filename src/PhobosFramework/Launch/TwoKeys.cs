@@ -40,9 +40,14 @@ public static class TwoKeys
         return two.Count < Needed ? (two, "PhobosTwoKeys_Nobody".Translate().Resolve()) : (two, null);
     }
 
-    /// <summary>Why the people aboard cannot launch, or null: fewer than two able and willing.</summary>
+    /// <summary>Whether this person may turn a key once woken: as <see cref="Able"/>, asleep or not (Framework 0.817.0; PE8 of
+    /// docs/development/strategic-submarine-people.md: those on watch first, then those awake, then sleepers woken).</summary>
+    public static bool AbleIfWoken(Pawn pawn) =>
+        pawn.IsColonist && !pawn.Dead && !pawn.Downed && !pawn.InMentalState && !pawn.WorkTagIsDisabled(WorkTags.Violent);
+
+    /// <summary>Why the people aboard cannot launch, or null: fewer than two able and willing, counting sleepers, who are woken for it.</summary>
     public static string? AboardRefusal(IEnumerable<Pawn> aboard) =>
-        !On || aboard.Count(Able) >= Needed ? null : "PhobosTwoKeys_NotAboard".Translate().Resolve();
+        !On || aboard.Count(AbleIfWoken) >= Needed ? null : "PhobosTwoKeys_NotAboard".Translate().Resolve();
 
     /// <summary>Calls the two to the panel, each with an ordered job to turn a key. Messages who is going.</summary>
     public static void Call(Thing panel, List<Pawn> two)

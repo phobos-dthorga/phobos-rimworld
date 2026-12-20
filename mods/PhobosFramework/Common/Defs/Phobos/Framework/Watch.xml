@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    The Watch hour (Framework 0.817.0; docs/development/strategic-submarine-people.md, PE4 and PE5; the owner's card pe-watch-where: "A Watch
+    hour in the Schedule tab"). Painted in the game's Schedule tab beside Work and Sleep; in it a person stands a post (a building with
+    Phobos.Framework.Work.CompProperties_PhobosPost) and stays there for the hour. No recreation in it, and bed only when very tired, as in a
+    Work hour. Its colour is the agent's [A]: a deep sea green, apart from the game's four. The defName is saved in every schedule that holds
+    it: never rename it.
+  -->
+  <TimeAssignmentDef>
+    <defName>PhobosWatch</defName>
+    <label>watch</label>
+    <color>(46, 110, 104)</color>
+    <allowRest>false</allowRest>
+    <allowJoy>false</allowJoy>
+  </TimeAssignmentDef>
+
+  <JobDef>
+    <defName>PhobosWatch_StandWatch</defName>
+    <driverClass>Phobos.Framework.Work.JobDriver_PhobosStandWatch</driverClass>
+    <reportString>standing watch at TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <!-- Standing a watch joins the game's Humanlike think tree at its own hook, with no Harmony: after mental states, lord duties and emergency
+       work, before needs, work and recreation. The giver does nothing outside a Watch hour. -->
+  <ThinkTreeDef>
+    <defName>PhobosWatch_StandWatch</defName>
+    <insertTag>Humanlike_PreMain</insertTag>
+    <insertPriority>40</insertPriority>
+    <thinkRoot Class="Phobos.Framework.Work.JobGiver_PhobosStandWatch" />
+  </ThinkTreeDef>
+</Defs>

@@ -48,6 +48,7 @@ public static class CleanupService
 
     static int RemoveFrom(Pawn pawn, ModContentPack pack)
     {
+        Repaint(pawn, pack);
         Pawn_HealthTracker? health = pawn.health;
         List<Hediff>? hediffs = health?.hediffSet?.hediffs;
         if (health == null || hediffs == null) return 0;
@@ -61,5 +62,18 @@ public static class CleanupService
             health.RemoveHediff(hediff);
         }
         return ours.Count;
+    }
+
+    /// <summary>
+    /// Paints any hour of the mod's own in a schedule (the Watch hour, Framework 0.817.0) back to Anything, since a schedule naming an hour
+    /// the game cannot find no longer loads cleanly.
+    /// </summary>
+    static void Repaint(Pawn pawn, ModContentPack pack)
+    {
+        if (pawn.timetable?.times is not { } times) return;
+        for (int hour = 0; hour < times.Count; hour++)
+        {
+            if (times[hour]?.modContentPack == pack) times[hour] = TimeAssignmentDefOf.Anything;
+        }
     }
 }

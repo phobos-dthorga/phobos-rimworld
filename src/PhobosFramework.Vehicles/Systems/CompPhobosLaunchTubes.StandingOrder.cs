@@ -124,8 +124,11 @@ public partial class CompPhobosLaunchTubes
         }
     }
 
-    /// <summary>Her captain: whoever has her helm, or else the first of the player's people aboard.</summary>
-    Pawn? Captain => Vehicle.PawnsByHandlingType.TryGetValue(HandlingType.Movement, out List<Pawn>? helm) && helm is { Count: > 0 }
+    /// <summary>Her captain: the one on her roster where she keeps a watch bill (Framework 0.817.0, PE7: the owner's card pe-captain, "A captain
+    /// named on her roster"), since her helm changes every eight hours; else whoever has her helm, or else the first of the player's people aboard.</summary>
+    Pawn? Captain => Vehicle.GetComp<CompPhobosWatchBill>()?.Captain ?? HelmCaptain;
+
+    Pawn? HelmCaptain => Vehicle.PawnsByHandlingType.TryGetValue(HandlingType.Movement, out List<Pawn>? helm) && helm is { Count: > 0 }
         ? helm[0]
         : Vehicle.AllPawnsAboard.FirstOrDefault(static pawn => pawn.IsColonist);
 

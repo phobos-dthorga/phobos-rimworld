@@ -133,7 +133,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosFactory` | 14 | 0 | 0 | 0 |
 | `PhobosFactory.Hygiene` | 4 | 0 | 0 | 0 |
 | `PhobosFarming` | 8 | 0 | 0 | 0 |
-| `PhobosFramework` | 61 | 12 | 1 | 0 |
+| `PhobosFramework` | 64 | 12 | 1 | 0 |
 | `PhobosFramework.Hygiene` | 0 | 0 | 1 | 0 |
 | `PhobosFramework.Vehicles` | 135 | 21 | 1 | 0 |
 | `PhobosFramework.Vehicles.Dmse` | 3 | 0 | 0 | 0 |
@@ -161,7 +161,7 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-315 patched methods named in attributes, 48 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+318 patched methods named in attributes, 48 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -212,7 +212,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosFramework</code>: 61 patched methods, 12 by name</summary>
+<details><summary><code>PhobosFramework</code>: 64 patched methods, 12 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosFramework/`) |
 | --- | --- | --- |
@@ -245,6 +245,8 @@ Every HarmonyPatch attribute was read.
 | `IncidentWorker_RaidEnemy.GetLetterText` | postfix | `WorldMap/RaidHomePatches.cs` |
 | `IncidentWorker_TraderCaravanArrival.TryExecuteWorker` | postfix | `Trade/Merchants.cs` |
 | `JobDriver_DoBill.MakeNewToils` | postfix | `Identity/IdentityPatches.cs` |
+| `JobGiver_GetRest.GetPriority` | prefix | `Work/Watches.cs` |
+| `JobGiver_Work.GetPriority` | prefix | `Work/Watches.cs` |
 | `Lord.Notify_PawnLost` | postfix | `WorldMap/TownLossPatches.cs` |
 | `LordMaker.MakeNewLord` | postfix | `WorldMap/ColonyHarms.cs` |
 | `LordManager.RemoveLord` | prefix | `WorldMap/ColonyHarms.cs` |
@@ -272,6 +274,7 @@ Every HarmonyPatch attribute was read.
 | `Storyteller.TryFire` | prefix, finalizer | `Incidents/RaidHolds.cs` |
 | `StorytellerUtility.DefaultThreatPointsNow` | prefix | `Rooms/PocketSourceGuard.cs` |
 | `TendUtility.DoTend` | prefix, finalizer | `Skills/TendActScope.cs` |
+| `TimeAssignmentSelector.DrawTimeAssignmentSelectorGrid` | postfix | `Work/Watches.cs` |
 | `TradeDeal.InSellablePosition` | postfix | `Trade/RemoteTrader.cs` |
 | `WeatherDecider.ChooseNextWeather` | postfix | `Forecasts/MapComponent_PhobosForecast.cs` |
 | `WeatherDecider.StartNextWeather` | postfix | `Forecasts/MapComponent_PhobosForecast.cs` |

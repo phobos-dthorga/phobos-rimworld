@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A hull's watch bill (Framework 0.817.0; docs/development/strategic-submarine-people.md, PE4 to PE11). -->
+  <PhobosWatch_CaptainLine>Captain: {CAPTAIN}.</PhobosWatch_CaptainLine>
+  <PhobosWatch_Full>Watches: {SECTIONS} watches of {HOURS} hours, every post stood.</PhobosWatch_Full>
+  <PhobosWatch_Short>Watches: too few hands for three, so {SECTIONS} of {HOURS} hours each. Her crew will tire.</PhobosWatch_Short>
+  <PhobosWatch_EmptyPost>Nobody can stand {POST}: {COST}.</PhobosWatch_EmptyPost>
+  <PhobosWatch_CostCreep>she is held at her depth and cannot go deeper</PhobosWatch_CostCreep>
+  <PhobosWatch_CostDeaf>she hears nothing around her</PhobosWatch_CostDeaf>
+  <PhobosWatch_CostPlant>nobody answers a fault in her machinery</PhobosWatch_CostPlant>
+  <PhobosWatch_CostIdle>its work waits</PhobosWatch_CostIdle>
+
+  <PhobosWatch_NoHandsToDive>{VEHICLE} cannot go deeper: nobody aboard can stand {POST}.</PhobosWatch_NoHandsToDive>
+
+  <PhobosWatch_Fill>Fill the watches</PhobosWatch_Fill>
+  <PhobosWatch_FillDesc>Split her crew into watches and paint them into the Schedule tab: each person's watch hours, their sleep before it, and the rest free. Three watches of eight hours if there are hands enough; fewer, and longer, if not. Her captain stands no watch.</PhobosWatch_FillDesc>
+  <PhobosWatch_Filled>{COUNT} of her crew now stand {SECTIONS} watches of {HOURS} hours. See the Schedule tab.</PhobosWatch_Filled>
+  <PhobosWatch_NobodyAboard>None of her people are aboard.</PhobosWatch_NobodyAboard>
+
+  <PhobosWatch_NameCaptain>Name her captain</PhobosWatch_NameCaptain>
+  <PhobosWatch_CaptainButton>Captain: {CAPTAIN}</PhobosWatch_CaptainButton>
+  <PhobosWatch_NameCaptainDesc>Choose who commands her. The captain stands no watch, and the orders she carries go by the captain's judgement. Left to itself, whoever is best with people aboard takes command.</PhobosWatch_NameCaptainDesc>
+  <PhobosWatch_CaptainDefault>Whoever is best with people</PhobosWatch_CaptainDefault>
+  <PhobosWatch_CaptainNamed>{CAPTAIN} now commands {VEHICLE}.</PhobosWatch_CaptainNamed>
+</LanguageData>

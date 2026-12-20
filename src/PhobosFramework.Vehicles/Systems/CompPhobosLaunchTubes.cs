@@ -102,7 +102,8 @@ public partial class CompPhobosLaunchTubes : VehicleComp
         if (!From.Valid) return "PhobosLaunchBay_NotHere".Translate().Resolve();
         // Two keys (TB16): her crew is at the panel already, so two able and willing aboard suffice. A satellite needs no keys.
         bool strike = which != null ? Kind(which, LaunchLoadKind.Strike) : LoadedKinds.All(static def => Kind(def, LaunchLoadKind.Strike));
-        if (strike && TwoKeys.AboardRefusal(Vehicle.AllPawnsAboard) is { } keys) return keys;
+        // With a watch bill (Framework 0.817.0, PE8) her crew is everyone of hers aboard, in her rooms too, those on watch first and sleepers woken.
+        if (strike && TwoKeys.AboardRefusal(HerWatch.KeyCandidates(Vehicle)) is { } keys) return keys;
         return null;
     }
 

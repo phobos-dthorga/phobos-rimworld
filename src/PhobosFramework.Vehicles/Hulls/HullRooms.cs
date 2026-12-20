@@ -250,7 +250,7 @@ public static class HullRooms
 
     // ---- Opening and closing ----
 
-    static PhobosRoomLedger? LedgerIfAny(CompPhobosHullRooms comp, string key)
+    internal static PhobosRoomLedger? LedgerIfAny(CompPhobosHullRooms comp, string key)
     {
         if (GameComponent_PhobosRooms.Current is not { } rooms) return null;
         string hostId = comp.parent.GetUniqueLoadID();
@@ -366,7 +366,7 @@ public static class HullRooms
             if (map.mapPawns.AllPawnsSpawnedCount == 0 && Find.CurrentMap != map) TryClose(comp, key, out string? _, "empty");
     }
 
-    static IEnumerable<Building_PhobosHullHatch> Hatches(Map map) => map.listerThings.ThingsOfDef(HullDefOf.PhobosHullHatch).OfType<Building_PhobosHullHatch>()
+    internal static IEnumerable<Building_PhobosHullHatch> Hatches(Map map) => map.listerThings.ThingsOfDef(HullDefOf.PhobosHullHatch).OfType<Building_PhobosHullHatch>()
         .Concat(map.listerBuildings.allBuildingsColonist.OfType<Building_PhobosHullHatch>().Where(static hatch => hatch.def != HullDefOf.PhobosHullHatch));
 
     /// <summary>The hatch in a room's map that leads to a key, or null.</summary>

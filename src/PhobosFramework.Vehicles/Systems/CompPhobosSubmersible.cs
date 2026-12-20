@@ -184,6 +184,10 @@ public class CompPhobosSubmersible : VehicleComp
         : new List<LadderRung> { new(0, hidden: false, masts: true), new(Props.underDepthMetres, hidden: true) };
     int LastRung => Rungs.Count - 1;
     LadderRung RungAt(int index) => Rungs[System.Math.Clamp(index, 0, LastRung)];
+    /// <summary>The rung it is at now, for what depends on where it is (her posts, PE2).</summary>
+    public LadderRung RungNow => RungAt(rung);
+    /// <summary>A rung by index, held to the ladder.</summary>
+    public LadderRung RungOf(int index) => RungAt(index);
     /// <summary>The depth of a rung, in metres.</summary>
     public float DepthOf(int index) => (float)RungAt(index).DepthMetres;
     /// <summary>What players read for a rung: its label from the ladder, or the old words for the two-rung default.</summary>
@@ -374,6 +378,7 @@ public class CompPhobosSubmersible : VehicleComp
         if (!DiveRule.EnoughToDive(Reserve, Capacity, Props.minimumReserveShare)) return "PhobosSubmersible_RefuseReserve".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
         // A hull with rooms (Framework 0.782.0): her weight, trim and list refuse a dive, and nothing else of her budgets ever does.
         if (HullRooms.DiveRefusal(Vehicle) is { } loaded) return loaded;
+        if (DeepestRungHere() > 0 && HerWatch.DiveRefusal(Vehicle, RungAt(1)) is { } hands) return hands;
         return DeepestRungHere() > 0 ? null : ReachRefusal(1) ?? Shallow;
     }
 
@@ -388,6 +393,8 @@ public class CompPhobosSubmersible : VehicleComp
         if (Control < Props.controlFloor) return "PhobosSubmersible_RefusePart".Translate(WeakestPartLabel.Named("PART")).Resolve();
         if (!Down && !DiveRule.EnoughToDive(Reserve, Capacity, Props.minimumReserveShare)) return "PhobosSubmersible_RefuseReserve".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve();
         if (!Down && HullRooms.DiveRefusal(Vehicle) is { } loaded) return loaded;
+        // Deeper than she is, with nobody of hers able to stand the helm or the ballast panel there (Framework 0.817.0, PE11): she holds her depth.
+        if (index > rung && HerWatch.DiveRefusal(Vehicle, RungAt(index)) is { } hands) return hands;
         return ReachRefusal(index);
     }
 

@@ -4,6 +4,32 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.817.0] - 2026-12-20 - Draft
+
+Slice sub-pe-s2 of the strategic submarine's people (docs/development/strategic-submarine-people.md, SB32, PE4 to PE11), on the owner's go
+of 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"), with D'thorga Submarines
+0.13.0. A Watch hour on the Schedule tab, posts anyone may stand, and a hull's watch bill, first on her measuring hull. How the hour ranks
+against work and rest, and the two icons drawn by script, are the agent's choices, for the owner to revise. No setting is new or changed.
+
+### Added
+
+- **A Watch hour on the Schedule tab**: in it, a person walks to the post the watch bill gives them, through a boat's hatches if it is in
+  another room, and stands it until the hour ends, stopping only to eat or sleep when very hungry or very tired.
+- **A boat's watch bill**: Fill the watches splits her crew into three watches of eight hours, or fewer and longer with too few hands, and
+  paints them into their schedules with sleep before each watch. Her inspect text names every post nobody can stand and what it costs.
+- **Name her captain**: the captain stands no watch, and her standing orders go by the captain, not by whoever has her helm.
+- **Her sonar watch's ears are her hearing**: who stands sonar in the current watch, and how well they hear, sets how much she hears.
+- **The two keys come from her watch**: those on watch first, then those awake, then those asleep who could be woken.
+
+### For modders
+
+- **CompPhobosPost and IPhobosPostHost**: any building may be a post (its kind, the capacities and the skill a person's fitness is worked
+  from); a host registered with PostHosts gives a map's watch bill. The Watch hour is the TimeAssignmentDef PhobosWatch.
+
+### Save compatibility
+
+- Safe mid-game. The uninstall sweep paints every Watch hour back to Anything before the mod is removed.
+
 ## [0.816.0] - 2026-12-20 - Draft
 
 Slice wi-s2.3 of docs/development/world-industry-slice-2.md, traders' stock and silver (EC9), for D'thorga Signals and Society 0.529.0, on

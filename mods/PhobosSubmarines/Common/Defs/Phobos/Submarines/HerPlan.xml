@@ -314,6 +314,15 @@
     <graphicData>
       <color>(150, 156, 164)</color>
     </graphicData>
+    <comps>
+      <li Class="Phobos.Framework.Work.CompProperties_PhobosPost">
+        <kind>Helm</kind>
+        <capacities>
+          <li>Manipulation</li>
+          <li>Sight</li>
+        </capacities>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="PhobosSubmarines_StationBase">
@@ -323,6 +332,16 @@
     <graphicData>
       <color>(130, 150, 160)</color>
     </graphicData>
+    <comps>
+      <li Class="Phobos.Framework.Work.CompProperties_PhobosPost">
+        <kind>Ballast</kind>
+        <capacities>
+          <li>Manipulation</li>
+          <li>Sight</li>
+        </capacities>
+        <skill>Intellectual</skill>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="PhobosSubmarines_StationBase">
@@ -332,6 +351,15 @@
     <graphicData>
       <color>(120, 150, 130)</color>
     </graphicData>
+    <comps>
+      <li Class="Phobos.Framework.Work.CompProperties_PhobosPost">
+        <kind>Sonar</kind>
+        <capacities>
+          <li>Hearing</li>
+        </capacities>
+        <skill>Intellectual</skill>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="PhobosSubmarines_StationBase">
@@ -341,6 +369,16 @@
     <graphicData>
       <color>(150, 140, 120)</color>
     </graphicData>
+    <comps>
+      <li Class="Phobos.Framework.Work.CompProperties_PhobosPost">
+        <kind>Plot</kind>
+        <capacities>
+          <li>Sight</li>
+          <li>Manipulation</li>
+        </capacities>
+        <skill>Intellectual</skill>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="PhobosSubmarines_StationBase">
@@ -350,6 +388,16 @@
     <graphicData>
       <color>(160, 120, 110)</color>
     </graphicData>
+    <comps>
+      <li Class="Phobos.Framework.Work.CompProperties_PhobosPost">
+        <kind>FireControl</kind>
+        <capacities>
+          <li>Manipulation</li>
+          <li>Sight</li>
+        </capacities>
+        <skill>Intellectual</skill>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="PhobosSubmarines_StationBase">
@@ -359,6 +407,35 @@
     <graphicData>
       <color>(130, 130, 160)</color>
     </graphicData>
+    <comps>
+      <li Class="Phobos.Framework.Work.CompProperties_PhobosPost">
+        <kind>Signals</kind>
+        <capacities>
+          <li>Hearing</li>
+          <li>Manipulation</li>
+        </capacities>
+        <skill>Intellectual</skill>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_StationBase">
+    <defName>PhobosSubmarines_PlantPanel</defName>
+    <label>plant control panel</label>
+    <description>Her plant room's control panel, where whoever has the plant watch keeps an eye on her machinery and answers its faults.</description>
+    <graphicData>
+      <color>(150, 130, 100)</color>
+    </graphicData>
+    <comps>
+      <li Class="Phobos.Framework.Work.CompProperties_PhobosPost">
+        <kind>Plant</kind>
+        <capacities>
+          <li>Manipulation</li>
+          <li>Sight</li>
+        </capacities>
+        <skill>Construction</skill>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="PhobosSubmarines_FixedPieceBase">
@@ -514,7 +591,7 @@
     </floors>
     <rows>
           <li>###############</li>
-          <li>#.............#</li>
+          <li>#P............#</li>
           <li>#.............#</li>
           <li>#.............#</li>
           <li>#.............#</li>
@@ -533,6 +610,7 @@
     </rows>
     <pieces>
       <li><mark>#</mark><thing>PhobosSubmarines_PlantRoomWall</thing></li>
+      <li><mark>P</mark><thing>PhobosSubmarines_PlantPanel</thing></li>
     </pieces>
     <hatches>
       <li><mark>H</mark><key>deck</key><thing>PhobosSubmarines_PlantRoomHatch</thing></li>

@@ -7,6 +7,16 @@ and the rest line settles to **the mean of the spell's last day**, since rest on
 rest, recreation and outdoors rates were read from 1.7 before the build, as PE22 and PE23 asked. The slices are in
 [`config/designs/sub.json`](../../config/designs/sub.json). The rest of the record is as designed on 18 Dec 2026.
 
+**Slice `sub-pe-s2` is built** (20 Dec 2026), in D'thorga Framework 0.817.0 and D'thorga Submarines 0.13.0: the **Watch** hour on the
+Schedule tab, the stand-watch job and posts as comps (`CompPhobosPost`, `Work/Watches.cs`), and the measuring hull's watch bill
+(`CompPhobosWatchBill`, `LifeAboard/HerWatch.cs`) with Fill the watches and Name her captain. Built: PE4 to PE7 (posts by where she is, her
+stations as posts, a plant panel of her own), PE8 and PE9 (the bill painted into schedules, sleep before each watch), PE10 (her sonar
+watch's ears feed her hearing), PE11 (no dive with the helm or ballast panel empty), the two keys drawn from the bill, her captain for
+standing orders, and the bill's sums kept while her rooms are closed. The agent's [A] choices: each post's capacities and skill, the plant
+panel's place in her plant room, and that the hour's own order (stand watch) outranks work and rest unless a person is starving or
+exhausted. **Still waiting:** creep speed with no helm (the cost is named, the speed not yet moved), fire control's two posts during a
+launch, PE12's merged posts (no upgrade gives one yet), and her own boat taking the bill (she has no stations of her own yet).
+
 **Designed (18 Dec 2026).** It is Part E (SB32 to SB37) of [the strategic
 submarine](strategic-submarine.md#part-e-her-people-sb32-to-sb37), which the owner opened for building toward feature-complete on
 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"). It also designs the watch

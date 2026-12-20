@@ -243,6 +243,9 @@
         <airServesPeople>6</airServesPeople>
         <hullQuietDecibels>40</hullQuietDecibels>
       </li>
+      <!-- Her watch bill (Submarines 0.13.0; docs/development/strategic-submarine-people.md, PE1 to PE11): her crew in three sections of eight
+           hours at her stations, which are her posts, her captain named on her roster, and her bill kept as sums while she is closed. -->
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosWatchBill" />
     </comps>
   </Vehicles.VehicleDef>
 
