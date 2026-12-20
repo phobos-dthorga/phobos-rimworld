@@ -5,7 +5,8 @@ Framework 0.779.0) is the price table, shown on the Ledger's Industry page and u
 Society 0.520.0, Framework 0.783.0) is deals felt in towns' fortunes, built ahead of pieces 2 to 5 since it needs none of them, so slice 3 can
 start ([as built](#piece-6-as-built-18-dec-2026)). Both replays passed. **Piece 2 is built** (Signals and Society 0.528.0, 20 Dec 2026;
 [as built](#piece-2-as-built-20-dec-2026)), and **piece 3** (Signals and Society 0.529.0, Framework 0.816.0, 20 Dec 2026;
-[as built](#piece-3-as-built-20-dec-2026)). **Pieces 4 and 5 have the owner's go and are not built yet**: the go covers the whole slice, not only its first
+[as built](#piece-3-as-built-20-dec-2026)). **Piece 4 is built** (Signals and Society 0.530.0, Framework 0.818.0, 20 Dec 2026;
+[as built](#piece-4-as-built-20-dec-2026)), with one question for the owner (card `road-loads-weight`). **Piece 5 has the owner's go and is not built yet**: the go covers the whole slice, not only its first
 piece (card `wi-s2-go-words`, 19 Dec 2026: "Go for the whole slice"; [the slice's go](#the-slices-go-19-dec-2026)). **The owner answered all seven of its cards the same day, each with the agent's lean**
 ([the answers](#the-owners-answers-18-dec-2026)), the last, `wi2-world-line`, keeping the world's hard-times line at 0.077 as built; no card is open.
 
@@ -280,6 +281,29 @@ family's ship kind, in place of `CargoRule`'s ordinary mix, whenever world indus
 | `LivingEconomy.Arrived` and the robbed and struck paths: the manifest's worth; a lost load to the industry book | `EconomyFigures.arrivalSilver` stays as the fallback for a party with no manifest (an older save's) |
 | `LivingEconomy.Cargo.cs`, `GameComponent_PhobosSeaTraffic.cs`: the holds from families [O] | One grouping: each family names its ship kind |
 | The party's panel: "carrying metals and parts, about 640 silver" | UI presents |
+
+#### Piece 4 as built (20 Dec 2026)
+
+Built in Framework 0.818.0 and Signals and Society 0.530.0, on the owner's go for the slice. What differs from the plan above, each the
+agent's choice [A] for the owner to revise:
+
+- **A load with no deal is taken from the spare less what that town's parties on the road carry now**, worked out as each party sets out
+  rather than saved apart, so the spare is "taken" while its load is on the road and given back when it arrives or is lost, not held until
+  the next quadrum.
+- **An arrival counts the load's worth; the deal's delivery in the sums is not changed by it.** Deliveries stay the quadrum's sums
+  (slice 1), so a party's arrival is never counted twice; only a **loss** reaches the book, as a shortfall at the buyer.
+- **A party carries a deal's share: the quadrum's kilograms over two trips** (`tripsPerQuadrum` 2), held to 300 silver and 600 kg
+  (`mostSilver`, `mostKilograms`); from a spare, a tenth of it (`spareShare`). Its stock is weighed by its load within half to twice the
+  ordinary (`leastStock`, `mostStock`). All in `IndustryDealFigures.manifest` [A].
+- **Ships take only the mix from the spare.** Her total still follows her port's gap and her food the harvest (LR47), nothing is taken from
+  the spare, and a ship carries no manifest, so a ship lost at sea passes on no shortfall.
+- **A party on the road from before** carries nothing and counts the old 150 silver (`arrivalSilver`), as the plan says.
+
+**Replayed on the owner's save** (PG6, 469 towns, 83 quadrums, one home): 2 pairs of towns near home have a deal a party could carry,
+every quadrum; a deal load near home is worth about 11 silver (most 13), and none reaches the cap. That is far below the 150 an arrival
+counted before: the owner's question is card `road-loads-weight`. The towns' quadrums in hard times (5.58%) and boom (1.94%) are unchanged,
+as the replay counts no arrivals. **The sea replay finds no coaster lanes near this home** (it lies inland), so the holds change nothing
+on this save.
 
 ### Piece 5: trips follow the deals (EC12, IN18; moves trips)
 

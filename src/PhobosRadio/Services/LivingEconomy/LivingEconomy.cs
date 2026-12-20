@@ -405,13 +405,17 @@ public static partial class LivingEconomy
         return line;
     }
 
-    /// <summary>A party of a town's reached another (LR32 to LR36): trade for both, and each the other's partner.</summary>
+    /// <summary>A party of a town's reached another (LR32 to LR36): trade for both, and each the other's partner. Since world industry's slice 2, piece 4
+    /// (IN19), by what it carried; a party with no load (an older save's, or world industry off) counts an ordinary arrival's silver, as before.</summary>
     internal static void Arrived(WorldObject_PhobosRoadTraveller party)
     {
         if (Measured(party.from) is not { } from || Measured(party.to) is not { } to) return;
-        EconomyPlace.Partnered(from, party.from!.ID, to, party.to!.ID, F.arrivalSilver, bySea: false);
+        double? carried = GoodsLoads.Worth(party);
+        double silver = carried ?? F.arrivalSilver;
+        EconomyPlace.Partnered(from, party.from!.ID, to, party.to!.ID, silver, bySea: false);
         to.lastArrival = Verse.Find.TickManager.TicksGame;
-        Gazette.Town(party.to, GazetteKind.PartyArrived, silver: F.arrivalSilver);
+        Gazette.Town(party.to, GazetteKind.PartyArrived, silver: silver);
+        if (carried is { } worth) GoodsLoads.NoteArrived(party, worth);
         if (Seen.Wants("radio.economy-measured", null, "arrived")) Seen.Note("radio.economy-measured", null, party.fromName + " to " + party.toName, "arrived");
     }
 
@@ -492,12 +496,15 @@ public static partial class LivingEconomy
         Phobos.Radio.Services.SeaForecasts.Saved(store, from, CargoAtSea(ship));
     }
 
-    /// <summary>A party was robbed on the road (LR37): its town lost what it carried. A ship (Radio 0.440.0, LR50) loses her hold as it really was.</summary>
+    /// <summary>A party was robbed on the road (LR37): its town lost what it carried. A ship (Radio 0.440.0, LR50) loses her hold as it really was. Since
+    /// world industry's slice 2, piece 4 (IN19), a party loses its load's worth, and a deal's load is missing at its buyer too.</summary>
     internal static void Robbed(WorldObject_PhobosRoadTraveller party)
     {
+        GoodsLoads.Lost(party);
         if (Measured(party.from) is not { } from) return;
         // Framework 0.688.4 (card bh-caught-then-founder): a ship the sea caught out this voyage already cost her port a share of her hold.
-        double lost = party is WorldObject_PhobosShip { LossValue: { } hold } ship ? EconomyRule.LeftAboard(hold, ship.CaughtOut, F) : F.arrivalSilver;
+        double lost = party is WorldObject_PhobosShip { LossValue: { } hold } ship ? EconomyRule.LeftAboard(hold, ship.CaughtOut, F)
+            : GoodsLoads.Worth(party) ?? F.arrivalSilver;
         from.now.robbed += lost;
         Gazette.Town(party.from!, GazetteKind.Robbed, silver: -lost);
         if (Seen.Wants("radio.economy-measured", null, "robbed"))
@@ -828,6 +835,7 @@ public static class LivingEconomyStartup
     static LivingEconomyStartup()
     {
         RoadTravellers.Arrived += LivingEconomy.Arrived;
+        RoadTravellers.LoadFigures = GoodsLoads.LoadFigures;
         // Coastal trade by sea (ST2, ST3): ships that sailed between ports, and trips the sea turned back.
         SeaTrade.Arrived += LivingEconomy.SeaArrived;
         SeaTrade.TurnedBack += LivingEconomy.SeaTurnedBack;

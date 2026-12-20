@@ -138,6 +138,8 @@ public static class GroundTraffic
     {
         if (RoadRoutes.Between(from.Tile, to.Tile, RadioMod.Settings.groundTrafficPathfinder) is not { Count: >= 2 } way) return null;
         WorldObject_PhobosRoadTraveller? party = RoadTravellers.Send(GroundTrafficDefOf.PhobosRoad_Traveller, from.Faction, from, to, way, TilesPerDay, reason);
+        // World industry's slice 2, piece 4 (IN19): its town loads it, from the deals between the two or from what it has to spare.
+        if (party != null) party.Load(GoodsLoads.For(from, to, GameComponent_PhobosGroundTraffic.Current?.Parties ?? (IReadOnlyList<WorldObject_PhobosRoadTraveller>)new List<WorldObject_PhobosRoadTraveller>()));
         if (party != null && Seen.Wants("radio.ground-traffic", null, "sent")) Seen.Note("radio.ground-traffic", null, from.LabelCap + " to " + to.LabelCap, "sent",
             new[] { new KeyValuePair<string, double>("tiles", way.Count - 1) });
         return party;

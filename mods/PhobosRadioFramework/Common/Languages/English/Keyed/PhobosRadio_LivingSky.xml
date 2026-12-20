@@ -122,6 +122,8 @@ Bring or send {COUNT} medicine of any kind to {TOWN} within {DAYS} days, as a gi
   <PhobosRadioGround_WhyHeld>{TOWN} is held by {HOLDER}, and nobody trades from it.</PhobosRadioGround_WhyHeld>
   <PhobosRadioGround_WhyLosses>{TOWN} is still short of people after a raid of theirs was beaten.</PhobosRadioGround_WhyLosses>
   <PhobosRadioGround_WhyUnknown>Nobody knows why.</PhobosRadioGround_WhyUnknown>
+  <!-- What they carry (world industry slice 2, piece 4): a deal's goods lost on the road are missed where they were going. -->
+  <PhobosRadioGround_LoadLost>{BUYER} waits for the {GOODS} that were lost on the road from {SELLER}.</PhobosRadioGround_LoadLost>
   <!-- Ties (Radio 0.357.0, LR38). -->
   <PhobosRadioGround_KnownMail>A town's letter told you of them.</PhobosRadioGround_KnownMail>
   <PhobosRadioGround_RadarUnknown>Something moving on the ground</PhobosRadioGround_RadarUnknown>

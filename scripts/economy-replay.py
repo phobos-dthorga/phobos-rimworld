@@ -223,12 +223,14 @@ def industry_inputs(save, ids):
     except war.ReplayInputsError as missing:
         notes.append(f'World industry is left out: {missing}')
         return None, notes
-    return {**industry_families(goods, worth), 'towns': towns}, notes
+    towns, homes = towns
+    return {**industry_families(goods, worth), 'towns': towns, 'homes': homes}, notes
 
 
 def industry_towns(war, save, ids):
-    """{key: {centre, faction, place, tech}} for the towns the replay counts: the centre in tiles, as the game's GetTileCenter over its average tile
-    size, from the save's planet grid (war-replay.py's reading)."""
+    """({key: {centre, faction, place, tech}}, [centre]) for the towns the replay counts, and the player's homes (slice 2, pieces 4 and 5: which
+    deals lie near home): the centre in tiles, as the game's GetTileCenter over its average tile size, from the save's planet grid (war-replay.py's
+    reading)."""
     from phobos_modkit import cache
     from phobos_modkit.games.rimworld import planet
     layers = war._sql("SELECT element, data FROM planet_grid WHERE element IN ('tileElevation', 'tileElevationDeflate') ORDER BY id", save)
@@ -242,21 +244,25 @@ def industry_towns(war, save, ids):
     size = shape.tile_size()
     source, connections, _ = war._def_source()
     try:
-        tech = {f'Faction_{int(war._number(load_id))}': war.faction_figures(source, def_name)['tech']
-                for load_id, def_name in war._sql('SELECT load_id, def FROM faction', save)}
+        factions = war._sql('SELECT load_id, def FROM faction', save)
+        tech = {f'Faction_{int(war._number(load_id))}': war.faction_figures(source, def_name)['tech'] for load_id, def_name in factions}
+        players = {f'Faction_{int(war._number(load_id))}' for load_id, def_name in factions if str(def_name or '').startswith('Player')}
     finally:
         for connection in connections:
             connection.close()
-    towns = {}
+    towns, homes = {}, []
     for object_id, ref, tile in war._sql("SELECT object_id, faction, tile FROM world_object_view WHERE class = 'Settlement' "
                                          "AND faction LIKE 'Faction_%' ORDER BY object_id", save):
         number, _, on_layer = str(tile or '').partition(',')
         town = int(war._number(object_id))
-        if town not in ids or not number.isdigit() or (on_layer or '0') != '0':
+        if not number.isdigit() or (on_layer or '0') != '0':
             continue
-        towns[f't{town}'] = {'centre': [round(v / size, 5) for v in shape.centre(int(number))], 'faction': ref, 'place': 1,
-                             'tech': tech.get(ref, 4)}
-    return towns
+        centre = [round(v / size, 5) for v in shape.centre(int(number))]
+        if ref in players:
+            homes.append(centre)
+        if town in ids:
+            towns[f't{town}'] = {'centre': centre, 'faction': ref, 'place': 1, 'tech': tech.get(ref, 4)}
+    return towns, homes
 
 
 # The owner's own figures (WI3, 10 Dec 2026): a patch of the rules Def's economy block, laid over the installed Radio by deploy.py from

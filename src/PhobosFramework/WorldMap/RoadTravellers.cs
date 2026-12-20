@@ -87,6 +87,9 @@ public static class RoadTravellers
     /// <summary>Told when a traveller reaches the end of its way, before it leaves the map.</summary>
     public static Action<WorldObject_PhobosRoadTraveller>? Arrived { get; set; }
 
+    /// <summary>How a load weighs a party's trading stock (world industry slice 2, piece 4): the sender's figures, the rule's own until it gives them.</summary>
+    public static Func<GoodsManifestFigures>? LoadFigures { get; set; }
+
     /// <summary>Puts a traveller on the world map at the start of its way, or null where the way is too short or the Def is missing.</summary>
     public static WorldObject_PhobosRoadTraveller? Send(WorldObjectDef def, Faction faction, Settlement from, Settlement to, List<PlanetTile> way, float tilesPerDay, string reason)
     {
@@ -126,6 +129,15 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
     public ThingDef? vehicle;
     /// <summary>Its goods for trading (Framework 0.558.0, LR37).</summary>
     RoadPartyTrader trader;
+    /// <summary>
+    /// What it carries (world industry slice 2, piece 4, IN19), as its one saved line (<see cref="GoodsManifest.ToLine"/>); empty for a party with no load
+    /// given (an older save's, or world industry off), which carries the game's ordinary stock and counts the old 150 silver when it arrives.
+    /// </summary>
+    string goods = "";
+    /// <summary>The line read, kept (a cache, worked out again from <see cref="goods"/>).</summary>
+    GoodsManifest? goodsRead;
+    bool goodsKnown;
+
     /// <summary>How long it has waited on its way for a caravan of the player's stopped with it.</summary>
     int waited;
     int step;
@@ -139,6 +151,24 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
     public WorldObject_PhobosRoadTraveller() => trader = new RoadPartyTrader(this);
 
     public RoadPartyTrader Trader => trader;
+
+    /// <summary>What it carries, or null where it was given no load (world industry slice 2, piece 4).</summary>
+    public GoodsManifest? Goods
+    {
+        get
+        {
+            if (!goodsKnown) (goodsRead, goodsKnown) = (GoodsManifest.FromLine(goods), true);
+            return goodsRead;
+        }
+    }
+
+    /// <summary>Its town loads it as it sets out (world industry slice 2, piece 4); goods already made for a meeting are made again from it.</summary>
+    public void Load(GoodsManifest? manifest)
+    {
+        goods = manifest is { Empty: false } ? manifest.ToLine() : "";
+        (goodsRead, goodsKnown) = (null, false);
+        trader.Unmake();
+    }
 
     internal void Set(Settlement from, Settlement to, List<PlanetTile> route, float tilesPerDay, string reason)
     {
@@ -172,7 +202,29 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
     /// <summary>Its goods, made the first time somebody trades with it or takes them: a trader's stock of its kind, as the game makes one; a ship
     /// makes hers from what her port loaded (Framework 0.652.0, living region LR47).</summary>
     protected internal virtual List<Thing> MakeGoods(TraderKindDef kind) =>
-        ThingSetMakerDefOf.TraderStock.root.Generate(new ThingSetMakerParams { traderDef = kind, tile = Tile, makingFaction = Faction });
+        Weigh(ThingSetMakerDefOf.TraderStock.root.Generate(new ThingSetMakerParams { traderDef = kind, tile = Tile, makingFaction = Faction }));
+
+    /// <summary>
+    /// Its stock weighed by its load (world industry slice 2, piece 4, IN19: a party carrying metals sells metals): each family's counts by
+    /// <see cref="GoodsManifestRule.StockWeights"/>, never below one of a good it had, so no mod's added goods vanish. Silver, living things and goods of
+    /// no family stay as made. A party with no load keeps the game's stock.
+    /// </summary>
+    List<Thing> Weigh(List<Thing> stock)
+    {
+        if (Goods is not { Empty: false } load) return stock;
+        var byFamily = new Dictionary<string, double>(StringComparer.Ordinal);
+        foreach (Thing thing in stock)
+            if (Weighable(thing) is { } family) byFamily[family] = (byFamily.TryGetValue(family, out double had) ? had : 0.0) + thing.MarketValue * thing.stackCount;
+        Dictionary<string, double> weights = GoodsManifestRule.StockWeights(load, byFamily, RoadTravellers.LoadFigures?.Invoke() ?? new GoodsManifestFigures());
+        foreach (Thing thing in stock)
+            if (Weighable(thing) is { } family && weights.TryGetValue(family, out double weight))
+                thing.stackCount = Math.Min(Math.Max(thing.stackCount, thing.def.stackLimit), GoodsManifestRule.Weighed(thing.stackCount, weight));
+        if (Seen.Wants("road.party-load", null, "stock"))
+            Seen.Note("road.party-load", null, fromName + " to " + toName, "stock", new[] { new KeyValuePair<string, double>("silver", load.Silver) });
+        return stock;
+    }
+
+    static string? Weighable(Thing thing) => thing is Pawn || thing.def == ThingDefOf.Silver ? null : GoodsFamilies.FamilyOf(thing.def)?.defName;
 
     /// <summary>Whether it is drawn and can be picked: found out, or every one is shown.</summary>
     public virtual bool Shown => foundBy.Length > 0 || RoadTravellers.ShowAll?.Invoke() == true;
@@ -261,7 +313,17 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
         string text = "PhobosRoad_TravellerPanel".Translate(fromName.Named("FROM"), toName.Named("TO"), ShareDone.ToStringPercent().Named("DONE"),
             TicksLeft.ToStringTicksToPeriod().Named("LEFT")).Resolve();
         if (vehicle != null) text += "\n" +"PhobosRoad_TravellerVehicle".Translate(vehicle.LabelCap.Named("VEHICLE")).Resolve();
+        if (GoodsText() is { Length: > 0 } carrying) text += "\n" + carrying;
         return Panel?.Invoke(this) is { Length: > 0 } more ? text + "\n" + more : text;
+    }
+
+    /// <summary>The panel's line for its load (world industry slice 2, piece 4): "Carrying metals and food, about 240 silver"; none with no load.</summary>
+    string GoodsText()
+    {
+        if (Goods is not { Empty: false } load) return "";
+        string families = GoodsManifestRule.Leading(load).Select(static key => DefDatabase<PhobosGoodsFamilyDef>.GetNamedSilentFail(key)?.label ?? key)
+            .ToCommaList(useAnd: true);
+        return "PhobosRoad_TravellerGoods".Translate(families.Named("GOODS"), Mathf.RoundToInt((float)load.Silver).Named("SILVER")).Resolve();
     }
 
     public override void ExposeData()
@@ -280,12 +342,14 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
         Scribe_Values.Look(ref waited, "PhobosRoad_Waited");
         Scribe_Defs.Look(ref vehicle, "PhobosRoad_Vehicle");
         Scribe_Deep.Look(ref trader, "PhobosRoad_Trader", this);
+        // World industry slice 2, piece 4: what it carries, one line. An older save's party has none, and counts the old 150 silver when it arrives.
+        Scribe_Values.Look(ref goods, "PhobosRoad_Goods", "");
         if (Scribe.mode == LoadSaveMode.PostLoadInit && trader == null)
         {
             // A party from before Framework 0.558.0: it chooses its goods now.
             trader = new RoadPartyTrader(this);
             if (Faction != null) trader.Choose(Faction);
         }
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) way ??= new List<int>();
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) (way, goods, goodsKnown) = (way ?? new List<int>(), goods ?? "", false);
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Phobos.Framework.Rules;
 
@@ -40,6 +41,8 @@ public sealed class IndustryDealFigures
     /// <summary>"Near you only" (Framework 0.779.0): towns within this many tiles of a home, the living region's 30 [A].</summary>
     public double reachTiles = 30.0;
     public CarriageFigures carriage = new();
+    /// <summary>How much a party carries (slice 2, piece 4).</summary>
+    public GoodsManifestFigures manifest = new();
 }
 
 /// <summary>One partner of a town (IN17): who, how far, and the way goods go between them (IN20).</summary>
@@ -372,6 +375,26 @@ public sealed class IndustryDeals
             if (pending[i].Due <= quadrum) { due.Add(pending[i]); pending.RemoveAt(i--); }
         return due;
     }
+
+    /// <summary>
+    /// Shortages from outside the deliveries (slice 2, piece 4): a deal's load lost on the road (<see cref="GoodsManifestRule.Lost"/>), missing at its buyer
+    /// from the quadrum each names, as a seller's shortfall is. Answers how many were added.
+    /// </summary>
+    public int PassOn(IEnumerable<IndustryShortfall> lost)
+    {
+        int added = 0;
+        foreach (IndustryShortfall due in lost)
+        {
+            if (due.Kilograms <= Least || due.Buyer.Length == 0) continue;
+            pending.Add(due);
+            added++;
+        }
+        return added;
+    }
+
+    /// <summary>The deals in force between a seller and a buyer, by town key (slice 2, piece 4: what a party between them carries).</summary>
+    public List<IndustryDeal> Between(string seller, string buyer) =>
+        deals.Where(d => string.Equals(d.seller, seller, StringComparison.Ordinal) && string.Equals(d.buyer, buyer, StringComparison.Ordinal)).ToList();
 
     static DealBreak? Broken(IndustryDeal d, Dictionary<string, IndustryTown> byKey, Func<string, string, bool> hostile, Func<string, string, bool>? embargo)
     {

@@ -26,6 +26,32 @@
       "why": "Moving them now changes no works a player has, costs a second set of graphs per works, and puts a second window beside the painted one; it earns its place once a works needs a stage to do something",
       "from": "docs/development/machine-systems.md",
       "asked": "2026-12-20"
+    },
+    {
+      "id": "road-loads-weight",
+      "question": "Road parties now count what they really carry when they arrive. Near your colony that is about 11 silver a deal party, and about 50 a party carrying spare goods, against the flat 150 before. Is that the weight you want road trade to have?",
+      "context": "World industry slice 2, piece 4 (Signals and Society 0.530.0). The economy replay on your save: 2 deal pairs near home, a deal load about 11 silver; with piece 5's trips, about 41 silver a quadrum by deal parties and about 2,000 by spare-goods parties, against about 6,600 a quadrum counted before (44 parties at 150). A town's trade figure feeds its fortunes and its partners.",
+      "options": [
+        {
+          "id": "honest",
+          "label": "Keep what they carry",
+          "detail": "Road trade near home counts about a third of what it did; deals and towns' spare goods say how much"
+        },
+        {
+          "id": "floor",
+          "label": "Never below 150",
+          "detail": "A party counts what it carries or 150 silver, whichever is more, so road trade never weighs less than before"
+        },
+        {
+          "id": "scale",
+          "label": "Larger loads",
+          "detail": "Raise what a party takes from its town's spare (a tenth now) and the most it carries, so loads come nearer the old weight from real goods"
+        }
+      ],
+      "lean": "honest",
+      "why": "It is what the goods are worth, from the deals and the spare (honest data, not a fixed figure), and the towns' fortunes come mostly from their own harvests and the deals felt in piece 6; a floor would count goods nobody carried",
+      "from": "docs/development/world-industry-slice-2.md",
+      "asked": "2026-12-20"
     }
   ]
 }

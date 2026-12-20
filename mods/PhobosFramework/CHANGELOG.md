@@ -4,6 +4,36 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.818.0] - 2026-12-20 - Draft
+
+Slice wi-s2.4 of world industry (docs/development/world-industry-slice-2.md, piece 4, IN19), on the owner's go for the whole slice
+(card wi-s2-go-words, 19 Dec 2026), with D'thorga Signals and Society 0.530.0, which loads the parties. Every share and cap is the
+agent's, for the owner to revise. No setting is new or changed.
+
+### Added
+
+- **Road traders carry real goods**: a party's panel says what it carries and about what it is worth ("Carrying metals and parts, about
+  40 silver"), and when you meet it, what it offers leans the same way, so a party carrying metals sells mostly metals.
+
+### For modders
+
+- **GoodsManifestRule: one load model for road and sea.** A GoodsManifest is goods by family, each with its worth in silver and its
+  weight in kilograms, kept as one saved line; FromDeal takes a party's share of the deals between two towns, FromSpare part of a town's
+  spare less what its parties on the road carry, both held to the most a party carries; Lost turns a deal's load into shortfalls at its
+  buyer; ToCargo sums a manifest into a ship's five holds by each family's ship kind; StockWeights and Weighed weigh a party's stock by
+  its load. With tests.
+- **CargoRule.Load takes a mix**: a ship's holds may follow a given mix of kinds in place of the ordinary one, the total and the food
+  weighed by the harvest unchanged.
+- **IndustryDeals.PassOn and Between**: a load lost on the road is passed on as any shortage, and the deals between two towns are found
+  in one call. IndustryWorld.BrokenLast gives the deals the last deliveries broke.
+- **WorldObject_PhobosRoadTraveller.Load and Goods**: a road traveller's load, saved under the key PhobosRoad_Goods; RoadTravellers.LoadFigures
+  gives the figures its stock is weighed by.
+
+### Save compatibility
+
+- Safe mid-game. A party already on the road when this version is installed carries nothing and counts as before; every party that sets
+  out afterwards saves its load in one line, under a new key. Removing this version leaves that line unread.
+
 ## [0.817.0] - 2026-12-20 - Draft
 
 Slice sub-pe-s2 of the strategic submarine's people (docs/development/strategic-submarine-people.md, SB32, PE4 to PE11), on the owner's go

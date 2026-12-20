@@ -9,7 +9,8 @@ else here still holds: the pass writes no measure, price, stock or trip itself.
 Piece 2 (prices in the trade window, Signals and Society 0.528.0) adds GoodsPrices.cs, the one place a regional price is asked for, to the files
 watched, and lifts for it alone what piece 2 needs (LIFTED below): it answers the trade window's price for a row, and finds a road party's home
 town to do so. Piece 3 (traders' stock and silver, Signals and Society 0.529.0) lifts "a trader's stock" for it too: it scales a stock as the game
-makes it. It still moves no trip, verdict or measure."""
+makes it. Piece 4 (parties carry real goods, Signals and Society 0.530.0) adds its game-free load model, GoodsManifestRule.cs, which moves
+nothing itself: the traffic files that load the parties and count their worth are not watched. It still moves no trip, verdict or measure."""
 import os
 import re
 import unittest
@@ -24,6 +25,8 @@ FILES = [
     'src/PhobosFramework/Rules/IndustryDealRule.cs',
     'src/PhobosFramework/Rules/GoodsTownRule.cs',
     'src/PhobosRadio/Services/LivingEconomy/GoodsPrices.cs',
+    # Slice 2, piece 4: the load model, game-free; GoodsLoads.cs, which uses it to load parties and count their worth, is traffic, not watched.
+    'src/PhobosFramework/Rules/GoodsManifestRule.cs',
 ]
 
 # Lines a later piece lifted on purpose, by file: each names the piece and why. Every other line still holds for that file.

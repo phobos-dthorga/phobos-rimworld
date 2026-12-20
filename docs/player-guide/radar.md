@@ -92,6 +92,9 @@ know of it**:
 | **People nearby** (a home or a caravan) | Parties passing within **1 tile** |
 
 - **Click one** to see whose it is, where it comes from and goes to, why, how far along it is, and how you know of it.
+- **With world industry on, each carries real goods**: its panel says what and about what it is worth, and what it offers you leans the
+  same way. Goods it carries for a trade deal that are lost on the road are missed where they were going, and the radio log tells you
+  when you know either town.
 - **They attack nobody.**
 - **Meet them with a caravan.** Stop a caravan on a party's tile (it waits up to half a day for you) and it gets two buttons:
   - **Trade**: the game's own trade window, with their goods.

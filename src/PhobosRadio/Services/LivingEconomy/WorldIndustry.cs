@@ -259,6 +259,24 @@ public static class WorldIndustry
         }
     }
 
+    /// <summary>
+    /// The book as the last pass left it, for what reads it between passes (slice 2, pieces 4 and 5: a party's load, and which trips set out); null with
+    /// world industry off or before its first pass. After a load the towns of the last pass are gone with the session, so they are summed again once,
+    /// learning nothing a second time, as a pass resumed part-way does. Cost: that sum once a session; nothing after.
+    /// </summary>
+    internal static IndustryWorld? Book()
+    {
+        if (!Enabled || GameComponent_PhobosIndustry.Current is not { doneFor: >= 0 } store || GoodsFamilies.Figures.Count == 0) return null;
+        if (store.world.Towns.Count == 0 && store.step == 0) Sum(store, learn: false);
+        return store.world;
+    }
+
+    /// <summary>A summed town of the book by its key, or null (slice 2, piece 4).</summary>
+    internal static IndustryTown? TownOf(IndustryWorld world, string key) => world.Towns.Find(town => town.key == key);
+
+    /// <summary>The deals the last two quadrums' deliveries broke (slice 2, piece 5: a weekly run ends with its deal, and says why).</summary>
+    internal static IEnumerable<(IndustryDeal Deal, DealBreak Reason)> BrokenLately(IndustryWorld world) => world.BrokenLast.Concat(world.BrokenBefore);
+
     /// <summary>Step 1: each counted town's facts, handed to the Framework's sums.</summary>
     static void Sum(GameComponent_PhobosIndustry store, bool learn)
     {

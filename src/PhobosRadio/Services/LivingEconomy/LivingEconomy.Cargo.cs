@@ -14,12 +14,13 @@ public static partial class LivingEconomy
     static float LastHarvest(EconomyPlace? place) => place is { shares.Count: > 0 } ? place.shares[place.shares.Count - 1] : -1f;
 
     /// <summary>What a ship loads at her port (LR47): an ordinary arrival's silver by the port's gap and its last harvest; ordinary for a port not
-    /// measured yet, or with the economy off.</summary>
+    /// measured yet, or with the economy off. Since world industry's slice 2, piece 4 (the owner's card wi2-ship-holds), in the mix of her port's spare
+    /// by family where world industry knows it (<see cref="GoodsLoads.Mix"/>).</summary>
     public static CargoManifest CargoFor(Settlement port)
     {
         EconomyPlace? place = Of(port);
         double gap = place is { outputs.Count: >= 2 } ? place.Gap(F) : 0.0;
-        return CargoRule.Load(F.arrivalSilver, gap, LastHarvest(place));
+        return CargoRule.Load(F.arrivalSilver, gap, LastHarvest(place), GoodsLoads.Mix(port));
     }
 
     /// <summary>How much a port needs this hold (LR48): its want of food from its last harvest, and its hardship.</summary>

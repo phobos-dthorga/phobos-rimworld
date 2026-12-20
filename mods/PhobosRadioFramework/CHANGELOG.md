@@ -5,6 +5,34 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.530.0] - 2026-12-20 - Draft
+
+Slice wi-s2.4 of world industry (docs/development/world-industry-slice-2.md, piece 4, IN19), on the owner's go for the whole slice
+(card wi-s2-go-words, 19 Dec 2026) and their card wi2-ship-holds ("Ships too, in this slice"), with D'thorga Framework 0.818.0. With world
+industry on, after its first quadrum. Every share and cap is the agent's, for the owner to revise. No setting is new or changed.
+
+### Changed
+
+- **Trading parties carry real goods, and their arrival counts what they carried**: a party sets out with its share of the deals between
+  its town and the one it goes to, or, with no deal between them, part of what its town has to spare. When it arrives, the trade both towns
+  count is what it carried, in place of the same 150 silver for every party. On the owner's save a deal party near home carries about 11
+  silver; see the decision card road-loads-weight.
+- **A load lost on the road is missed where it was going**: when a party carrying a deal's goods is robbed or attacked, its buyer is short
+  of those goods from this quadrum, passed on as any shortage, and the radio log says so once where you know either town ("Evene waits for
+  the steel that were lost on the road from Kell").
+- **A coaster's holds follow her port's goods**: what she loads is her port's spare, sorted into her five holds by kind, in place of the
+  ordinary mix. How much she loads still follows her port's fortunes.
+
+### For modders
+
+- For modders: GoodsLoads gives a party's load (For), its worth (Worth), a lost load's shortfalls (Lost) and a port's mix (Mix);
+  WorldIndustry.Book gives the deals book between passes, summing its towns once a session after a load.
+
+### Save compatibility
+
+- Safe mid-game. A party on the road from before carries nothing and counts 150 silver, as before. Turning world industry off brings back
+  the 150 silver and the ordinary holds.
+
 ## [0.529.0] - 2026-12-20 - Draft
 
 Slice wi-s2.3, traders' stock and silver, piece 3 of docs/development/world-industry-slice-2.md (EC9), on the owner's go for the whole slice

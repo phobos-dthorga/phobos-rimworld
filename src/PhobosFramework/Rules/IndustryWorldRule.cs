@@ -170,6 +170,9 @@ public sealed class IndustryWorld
     public List<(IndustryDeal Deal, DealBreak Reason)> BrokenBefore { get; private set; } = new();
     List<(IndustryDeal Deal, DealBreak Reason)> brokenLast = new();
 
+    /// <summary>The deals the last deliveries broke, with their reasons (slice 2, piece 5: a weekly run ends with its deal). Not saved, as <see cref="BrokenBefore"/>.</summary>
+    public IReadOnlyList<(IndustryDeal Deal, DealBreak Reason)> BrokenLast => brokenLast;
+
     /// <summary>Each town's price factors by family (slice 2, piece 1; Framework 0.779.0): saved. Shown, not used, until piece 2.</summary>
     public readonly GoodsPriceTable Prices = new();
 

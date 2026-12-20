@@ -169,7 +169,19 @@
             "src/PhobosFramework/WorldMap/RoadTravellers.cs",
             "src/PhobosFramework/WorldMap/RoadParties.cs",
             "src/PhobosRadio/Services/LivingEconomy/LivingEconomy.Cargo.cs",
-            "src/PhobosRadio/Services/LivingGround/GameComponent_PhobosSeaTraffic.cs"
+            "src/PhobosRadio/Services/LivingGround/GameComponent_PhobosSeaTraffic.cs",
+            "src/PhobosRadio/Services/LivingEconomy/GoodsLoads.cs",
+            "src/PhobosRadio/Services/LivingEconomy/LivingEconomy.cs"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.818.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.530.0"
+            }
           ]
         },
         {

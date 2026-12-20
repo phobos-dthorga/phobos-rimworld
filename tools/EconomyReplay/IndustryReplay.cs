@@ -27,7 +27,21 @@ sealed class IndustryReplay
     sealed class Switches
     {
         public int feel = 1;
+        /// <summary>Slice 2, pieces 4 and 5: the living region's reach from a home, and the longest trip by road, in tiles (the rules Def's
+        /// <c>groundTrafficRegionTiles</c> and <c>groundTrafficTripTiles</c>).</summary>
+        public double regionTiles = 30, tripTiles = 25;
     }
+
+    /// <summary>The player's homes, in tiles as the towns are (slice 2, pieces 4 and 5); none where the history has none, and nothing is near.</summary>
+    readonly List<(double X, double Y, double Z)> homes = new();
+
+    /// <summary>
+    /// Slice 2, piece 4 (IN19) each period: the pairs of towns near a home with a deal between them that a party could carry (both towns within the
+    /// region's reach of a home, the trip within the longest by road); a deal load's worth in silver, the mean over those pairs; and how many in a
+    /// thousand are held to the most a party carries. Set against the old flat 150 silver an arrival counted.
+    /// </summary>
+    public readonly List<int> NearPairs = new(), LoadsAtMostPerThousand = new();
+    public readonly List<double> LoadSilver = new();
 
     /// <summary>Deals felt in towns' fortunes (slice 2, piece 6) each period: how many towns felt a lack and plenty, and the silver of each, summed.</summary>
     public readonly List<int> FeltShort = new(), FeltPlenty = new();
@@ -50,7 +64,7 @@ sealed class IndustryReplay
 
     /// <summary>Each figure by its name as set: the object holding it, and its field.</summary>
     IEnumerable<(string Name, object Owner, FieldInfo Field)> Fields() =>
-        Of(town).Concat(Of(deals)).Concat(Of(deals.carriage)).Concat(Of(switches));
+        Of(town).Concat(Of(deals)).Concat(Of(deals.carriage)).Concat(Of(deals.manifest)).Concat(Of(switches));
 
     static IEnumerable<(string, object, FieldInfo)> Of(object owner) => owner.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance)
         .Where(static f => f.FieldType == typeof(double) || f.FieldType == typeof(int)).OrderBy(static f => f.MetadataToken)
@@ -94,6 +108,8 @@ sealed class IndustryReplay
             places[pair.Key] = ((string?)t["faction"] ?? "", c[0]!.GetValue<double>(), c[1]!.GetValue<double>(), c[2]!.GetValue<double>(),
                 (int?)t["place"] ?? 1, (int?)t["tech"] ?? 4);
         }
+        foreach (JsonNode? node in given["homes"]?.AsArray() ?? new JsonArray())
+            if (node is JsonArray c && c.Count >= 3) homes.Add((c[0]!.GetValue<double>(), c[1]!.GetValue<double>(), c[2]!.GetValue<double>()));
         // The replay has no ground sheets: every family's ground factor is 1, as for a family no ground feeds. Learning goes on as in the game.
         neutral = Enumerable.Repeat(1.0, families.Count).ToArray();
         return families.Count > 0;
@@ -131,6 +147,7 @@ sealed class IndustryReplay
         PricesAtEnds.Add(all.Length == 0 ? 0 : (int)Math.Round(1000.0 * ends / all.Length));
         PricesFromOne.Add(all.Length == 0 ? 0 : (int)Math.Round(1000.0 * all.Average(f => Math.Abs(f - 1.0))));
         Partners.Add(facts.Count == 0 ? 0 : (int)Math.Round(facts.Average(f => world.Partners.Of(f.Key).Count)));
+        Loads();
         Deals.Add(world.Deals.Deals.Count);
         Made.Add(settled.made.Count);
         Expired.Add(settled.expired.Count);
@@ -162,6 +179,24 @@ sealed class IndustryReplay
         return answer;
     }
 
+    /// <summary>Whether a town lies within the region's reach of a home.</summary>
+    bool NearHome(string key) => places.TryGetValue(key, out var at)
+        && homes.Exists(h => Math.Sqrt((at.X - h.X) * (at.X - h.X) + (at.Y - h.Y) * (at.Y - h.Y) + (at.Z - h.Z) * (at.Z - h.Z)) <= switches.regionTiles);
+
+    /// <summary>The deals near a home a party could carry, by seller and buyer (slice 2, pieces 4 and 5).</summary>
+    List<List<IndustryDeal>> NearDeals() => world.Deals.Deals.Where(d => d.tiles <= switches.tripTiles && NearHome(d.seller) && NearHome(d.buyer))
+        .GroupBy(static d => (d.seller, d.buyer)).Select(static g => g.ToList()).ToList();
+
+    /// <summary>Piece 4's figures for the period: what a deal's load near home is worth (<see cref="GoodsManifestRule.FromDeal"/>).</summary>
+    void Loads()
+    {
+        List<GoodsManifest> loads = NearDeals().Select(pair => GoodsManifestRule.FromDeal(pair, deals.manifest)).ToList();
+        NearPairs.Add(loads.Count);
+        LoadSilver.Add(loads.Count == 0 ? 0.0 : loads.Average(static l => l.Silver));
+        LoadsAtMostPerThousand.Add(loads.Count == 0 ? 0 : (int)Math.Round(1000.0 * loads.Count(l => l.Silver >= deals.manifest.mostSilver - 1e-6
+            || l.Kilograms >= deals.manifest.mostKilograms - 1e-6) / loads.Count));
+    }
+
     static JsonArray Counts(List<int> values) => new(values.Select(static v => (JsonNode)v).ToArray());
 
     /// <summary>The pass over the whole history, for the answer's "industry" block.</summary>
@@ -177,5 +212,8 @@ sealed class IndustryReplay
         ["feltShortSilver"] = new JsonArray(FeltShortSilver.Select(static v => (JsonNode)Math.Round(v, 1)).ToArray()),
         ["feltPlentySilver"] = new JsonArray(FeltPlentySilver.Select(static v => (JsonNode)Math.Round(v, 1)).ToArray()),
         ["broken"] = new JsonObject(Broken.Select(pair => KeyValuePair.Create(pair.Key, (JsonNode?)Counts(pair.Value)))),
+        ["homes"] = homes.Count,
+        ["nearPairs"] = Counts(NearPairs), ["loadSilver"] = new JsonArray(LoadSilver.Select(static v => (JsonNode)Math.Round(v, 1)).ToArray()),
+        ["loadsAtMostPerThousand"] = Counts(LoadsAtMostPerThousand),
     };
 }

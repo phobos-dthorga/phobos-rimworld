@@ -68,11 +68,19 @@ public static class CargoRule
     /// by the port's gap from trend, in the ordinary mix; its food by the port's last harvest share (<paramref name="harvestShare"/>; 1 is ordinary, a
     /// negative share is none measured), since a port whose harvest failed has little food to spare.
     /// </summary>
-    public static CargoManifest Load(double arrivalSilver, double gap, float harvestShare)
+    public static CargoManifest Load(double arrivalSilver, double gap, float harvestShare) => Load(arrivalSilver, gap, harvestShare, null);
+
+    /// <summary>
+    /// As the other <c>Load</c>, in <paramref name="mix"/>'s mix where it has one (world industry slice 2, piece 4; the owner's card <c>wi2-ship-holds</c>):
+    /// her port's spare by family, summed by each family's ship kind (<see cref="GoodsManifestRule.ToCargo"/>), in place of the ordinary mix. How much
+    /// she loads is still the port's gap's, so the sea's costs to her port keep their size. Her food is still weighed by the harvest, the one thing the
+    /// family sums do not see, since they make a town's goods from its output [A].
+    /// </summary>
+    public static CargoManifest Load(double arrivalSilver, double gap, float harvestShare, CargoManifest? mix)
     {
         double total = Math.Max(0.0, arrivalSilver) * Math.Clamp(1.0 + (double.IsNaN(gap) ? 0.0 : gap) * LoadPerGap, LeastLoad, MostLoad);
         double food = harvestShare < 0f || float.IsNaN(harvestShare) ? 1.0 : Math.Clamp(harvestShare, 0.0, MostFoodShare);
-        double[] weights = OrdinaryMix.ToArray();
+        double[] weights = mix is { Empty: false } given ? given.ToList().ToArray() : OrdinaryMix.ToArray();
         weights[(int)CargoKind.Food] *= food;
         double sum = weights.Sum();
         var manifest = new CargoManifest();
