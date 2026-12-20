@@ -2,7 +2,7 @@
 
 **Status (20 Dec 2026):** **the owner gave the go for slice 3 on 20 Dec 2026** [O], by starting the session that builds piece 0 from
 its button; the go is recorded in `config/designs/wi.json`, which says piece by piece what is built. **Piece 0 is built**: D'thorga
-Industry 0.1.0, the mod's frame (slice `wi-s3.0`). **Piece 1 is built**: Framework 0.815.0, `PlanLifeRule` (slice `wi-s3.1`). Pieces 2 to 7 are still to come. The plan was written on the owner's word of 18 Dec 2026: "Write a plan for world
+Industry 0.1.0, the mod's frame (slice `wi-s3.0`). **Piece 1 is built**: Framework 0.815.0, `PlanLifeRule` (slice `wi-s3.1`). **Piece 2 is built**: Framework 0.820.0, the initiative kit (slice `wi-s3.2`). Pieces 3 to 7 are still to come. The plan was written on the owner's word of 18 Dec 2026: "Write a plan for world
 industry slice 3, 'Towns act' ... Plan only, no building". Each piece is built on the owner's go. **The owner answered all seven `wi3-`
 cards the same night** ([the answers](#the-owners-answers-18-dec-2026)): six as the agent leaned; **slice 3 is built after slice 2's
 pieces 1 and 6** (prices, and deals felt in towns' fortunes); and halls come in **small, medium and large**. **Both are built** (piece 1, Framework
@@ -186,6 +186,26 @@ That is a fixed gap, never a chance.
 saved key prefixed `Phobos` and pinned); the shared `one-place.md`. **A code guard** (`config/code-guards.json`, id `initiative-no-threat`):
 nothing under `Initiatives/` or a choice's worker may name `IncidentWorker`, `IncidentDef`, `RaidStrategyDef` or `StorytellerUtility`
 (IN6). The attack planner's own guard (FA111) still holds every forced raid.
+
+**Built** (Framework 0.820.0, 20 Dec 2026), with these choices of the agent's [A], for the owner to revise:
+
+- **The pace's names**: the enum is `InitiativePaceKind` (off, slow, ordinary, busy) in `Rules/InitiativeRule.cs`, so the game-free rule can
+  read it; `Initiatives/InitiativePace.cs` is its registry.
+- **The ledger keeps one book an actor** (`PhobosInitiativeBook`): its work afoot (`PhobosInitiativeWork`: the choice by defName, its stage
+  by key and since when, its level, its reason, and its stages reached with their ticks, as an attack plan keeps them), when it last
+  started, what it last did and why, and its last "why not" (which choice, the worker's words, the silver short, and when). A book is made
+  only when a town has something to keep, so with no choice installed there are none.
+- **The pass runs at tick 2333 of each day** (the attack planner's is 1777), moves every town's work afoot on, and lets the towns whose day
+  of the quadrum it is look (`InitiativeRule.DayOf`: the town's ID modulo 15). A town gone ends its work unfinished and drops its book.
+- **A worker that throws is passed over** for that answer, with one error in the log, so another mod's worker never stops the pass.
+- **"Why not"** is kept for the highest-scored choice below its line when its worker says what it lacks, and for a cleared choice the town
+  cannot pay for, with the silver it is short.
+- **Until piece 3, nobody keeps a purse**, so a choice that costs anything waits, short by all of it.
+- **The code guard `initiative-no-threat`** refuses `IncidentWorker`, `IncidentDef`, `IncidentDefOf`, `IncidentParms`, `RaidStrategyDef` and
+  `StorytellerUtility` in `Initiatives/`, `InitiativeRule.cs` and `src/PhobosIndustry/`; `tests/test_initiative_save_keys.py` refuses a choice
+  field named for a raid, a threat, an incident, an attack, an assault, a siege or the storyteller.
+- **No test row** [A]: nothing happens in play, and the plan's row "The kit loads, and nothing happens" would be noted by nothing. The
+  gate's builds, the rules tests and the save-keys test hold the kit until piece 4 gives it a choice.
 
 ### Piece 3: a town's purse (IN4)
 

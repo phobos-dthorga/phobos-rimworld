@@ -942,6 +942,17 @@
         "src/PhobosIndustry/**/*.cs",
         "tools/AttackReplay/**/*.cs"
       ]
+    },
+    {
+      "id": "initiative-no-threat",
+      "rule": "The initiative kit never sends a threat (world industry IN6, slice 3 piece 2, Framework 0.820.0): a choice is an actor's own work, so nothing in the kit or a choice's worker names an incident, a raid strategy or the storyteller's utilities. Raids stay the storyteller's (src/AGENTS.md); the attack planner gives them an origin through its own guard.",
+      "use": "An InitiativeWorker scores and does its own work (src/PhobosFramework/Initiatives/InitiativeWorker.cs); a threat is the storyteller's alone",
+      "pattern": "\\b(?:Incident(?:Worker\\w*|Def|DefOf|Parms)|RaidStrategyDef\\w*|StorytellerUtility)\\b",
+      "files": [
+        "src/PhobosFramework/Initiatives/**/*.cs",
+        "src/PhobosFramework/Rules/InitiativeRule.cs",
+        "src/PhobosIndustry/**/*.cs"
+      ]
     }
   ]
 }

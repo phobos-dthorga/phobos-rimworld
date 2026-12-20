@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.820.0] - 2026-12-20 - Draft
+
+Slice wi-s3.2 of world industry (docs/development/world-industry-slice-3.md, piece 2, IN1 to IN4 and IN6), on the owner's go for slice 3 of
+20 Dec 2026. The initiative kit: towns may look at choices of their own and start the best one. No choice exists yet, so nothing happens in
+play, and no town gains a record. The stages' days and a choice's line are the agent's figures, for the owner to revise. No setting is new or
+changed.
+
+### For modders
+
+- **The initiative kit: choices an actor takes of its own accord.** A PhobosInitiativeDef names its worker, the least score that starts it,
+  its cost in silver and its stages (each with days, and more days for each level). The worker scores it from facts already kept, says why
+  in words and what is missing when it cannot, and acts at its start, its stages and its end. Once a day the ledger moves work afoot on and
+  lets about one town in fifteen look at its choices: the highest score above its line starts, and a tie falls by the world's seed, never by
+  chance. One piece of work at a time, and at most one start every two years at the Framework's own pace (one, or four, at a mod's setting).
+- **A choice never sends a threat.** Nothing in the kit or a choice names an incident, a raid or the storyteller: raids stay the storyteller's.
+
+### Save compatibility
+
+- Safe to add to a running game: the ledger is empty until a mod adds a choice. Work for a choice no longer installed is dropped as the save
+  loads, with one line in the log.
+
 ## [0.818.0] - 2026-12-20 - Draft
 
 Slice wi-s2.4 of world industry (docs/development/world-industry-slice-2.md, piece 4, IN19), on the owner's go for the whole slice

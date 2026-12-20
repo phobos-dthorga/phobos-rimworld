@@ -268,9 +268,11 @@
             "IN1-IN4",
             "IN6"
           ],
-          "touches": [
-            "src/PhobosFramework/Initiatives/",
-            "mods/PhobosFramework/Common/Defs/Phobos/Framework/"
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.820.0"
+            }
           ]
         },
         {
