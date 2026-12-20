@@ -694,8 +694,8 @@ public class CompPhobosSubmersible : VehicleComp
         DiveReserveReading? reading = Batteries;
         if (reading is { } batteries) shedDepth = BoatReserveRule.Depth(batteries.ChargeShare, batteries.Charging, shedDepth);
         snorkelling = reading is { Charging: true, BurnsAir: true } && MastsUp;
-        // On real batteries, her air is her air plant's, breathed by her rooms' host; the hull's own stale air is for hulls without (SF5).
-        bool ownAir = Batteries == null;
+        // On real batteries, her air is her air plant's where the host keeps it (SF5); until a host does, the hull's own stale air carries on (SH22).
+        bool ownAir = reading is not { AirKept: true };
         if (ownAir && DiveRule.BreathingStaleAir(burning, before, held)) BreatheStaleAir(hours);
         else if (ownAir && before > 0f && DiveRule.BreathingStaleAir(burning, reserve, held)) Tell("PhobosSubmersible_EmptyStayingDown".Translate(Vehicle.LabelShort.Named("VEHICLE")).Resolve(), MessageTypeDefOf.ThreatSmall);
         if (MovingRungs && now - phaseStartTick >= TicksToMove) Arrive();
@@ -873,7 +873,7 @@ public class CompPhobosSubmersible : VehicleComp
     int ownNoiseTick = -1;
 
     /// <summary>Whether it is under way now: on a map by its own motion, in a caravan by the caravan's.</summary>
-    bool UnderWay => Caravan is { } caravan ? caravan.pather.MovingNow : Moving;
+    internal bool UnderWay => Caravan is { } caravan ? caravan.pather.MovingNow : Moving;
 
     /// <summary>Whether its masts are up (Framework 0.807.0, FX21): under, at a rung where masts can be raised, or moving between two such rungs. A hull
     /// with no ladder raises none under.</summary>
@@ -953,7 +953,11 @@ public class CompPhobosSubmersible : VehicleComp
     public float SpeedShare => HasSpeedOrder ? System.Math.Min(DiveRule.SpeedShare(speedShare, Props.slowestSpeedShare), SpeedCap) : 1f;
 
     /// <summary>The most of her best speed she may run at now (SF6, SF7): creep while rigged for quiet or with speed shed for charge, else all of it.</summary>
-    public float SpeedCap => (float)BoatReserveRule.SpeedCap(shedDepth, riggedQuiet, SlowestSpeedShare);
+    public float SpeedCap => (float)BoatReserveRule.SpeedCap(shedDepth, riggedQuiet, SlowestSpeedShare, Batteries?.SustainedShare ?? 0);
+
+    /// <summary>The share of her best speed her order asks for, before any cap: what her motors are reckoned to draw (SH22), read by her reserve's
+    /// host without going round through the cap that reads the reserve.</summary>
+    internal float AskedSpeedShare => HasSpeedOrder ? DiveRule.SpeedShare(speedShare, Props.slowestSpeedShare) : 1f;
 
     /// <summary>The slowest share its speed order may ask for.</summary>
     public float SlowestSpeedShare => DiveRule.SpeedShare(Props.slowestSpeedShare, Props.slowestSpeedShare);

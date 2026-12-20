@@ -63,7 +63,14 @@ public sealed record HullBudgets(
     double CoolingShare,
     double AirServesPeople,
     int Breathers,
-    double NoiseDecibels);
+    double NoiseDecibels)
+{
+    /// <summary>
+    /// The share of what her plant makes that her cooling lets it give (Framework 0.837.0, SH22): 1 while the heat is within her exchangers' reach.
+    /// Over it she still sails, with her plant held back, and says so.
+    /// </summary>
+    public double PlantHeldShare { get; init; } = 1;
+}
 
 public static class HullBudgetRule
 {
@@ -97,6 +104,26 @@ public static class HullBudgetRule
         return Math.Max(0, 10 * Math.Log10(energy) - hullQuietDecibels);
     }
 
+    /// <summary>
+    /// How much of the heat it raises a plant turns into power [A]: a third, between a diesel's and a steam plant's (each about a third to two-fifths
+    /// [S, in outline]). The game's generators name no kind, so one figure stands for all of them.
+    /// </summary>
+    public const double PlantEfficiency = 1.0 / 3.0;
+
+    /// <summary>The heat a plant gives off besides the power it makes (Framework 0.837.0, SH22): twice its output, at a third efficient.</summary>
+    public static double PlantHeatWatts(double madeWatts) => Math.Max(0, madeWatts) * (1 / PlantEfficiency - 1);
+
+    /// <summary>
+    /// The share of its output her plant may give while her exchangers take away the heat of it and of every machine (SH22): what keeps the whole
+    /// within her cooling, over what it makes. A simplification [A]: the machines' own draw is taken as it is, whatever the plant gives.
+    /// </summary>
+    public static double PlantHeldShare(double coolingWatts, double drawnWatts, double madeWatts)
+    {
+        if (madeWatts <= 0) return 1;
+        double room = Math.Max(0, coolingWatts - Math.Max(0, drawnWatts));
+        return Math.Clamp(room / PlantHeatWatts(madeWatts), 0, 1);
+    }
+
     /// <summary>A share of a limit, 0 with no load; a limit of none counts any load as over it.</summary>
     public static double Share(double load, double limit) => load <= 0 ? 0 : limit <= 0 ? double.PositiveInfinity : load / limit;
 
@@ -123,11 +150,14 @@ public static class HullBudgetRule
         double trimShare = Share(Math.Abs(trim), hull.TrimReachKgCells);
         double listShare = Share(Math.Abs(list), hull.ListReachKgCells);
         double cooling = CoolingInSea(hull.CoolingWatts, load.SeaTemperatureC);
-        // Every watt a machine draws ends as heat aboard [S: the first law]; what a plant makes is counted by its own record (Part C) when it comes.
-        double heat = Math.Max(0, load.PowerDrawnWatts);
+        // Every watt a machine draws ends as heat aboard [S: the first law], and her plant gives off twice what it makes besides (SH22, PlantEfficiency).
+        double heat = Math.Max(0, load.PowerDrawnWatts) + PlantHeatWatts(load.PowerMadeWatts);
         double air = Math.Max(0, hull.AirServesPeople) + Math.Max(0, load.MachineAirServesPeople);
         return new HullBudgets(mass, weightShare, trim, trimShare, list, listShare, DiveBy(weightShare, trimShare, listShare),
             load.PowerMadeWatts, load.PowerDrawnWatts, Share(load.PowerDrawnWatts, load.PowerMadeWatts),
-            cooling, heat, Share(heat, cooling), air, load.Breathers, Noise(load.MachineDecibels, hull.HullQuietDecibels));
+            cooling, heat, Share(heat, cooling), air, load.Breathers, Noise(load.MachineDecibels, hull.HullQuietDecibels))
+        {
+            PlantHeldShare = PlantHeldShare(cooling, load.PowerDrawnWatts, load.PowerMadeWatts),
+        };
     }
 }

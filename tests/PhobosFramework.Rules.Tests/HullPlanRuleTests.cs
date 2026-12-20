@@ -203,10 +203,23 @@ public class HullBudgetRuleTests
     [Fact]
     public void EveryWattDrawnIsHeatAboard()
     {
-        HullBudgets b = HullBudgetRule.Work(Hull, Load(new HullMass[0], made: 50_000, drawn: 40_000));
+        HullBudgets b = HullBudgetRule.Work(Hull, Load(new HullMass[0], drawn: 40_000));
         Assert.Equal(40_000, b.HeatWatts);
-        Assert.Equal(0.8, b.PowerShare, 6);
         Assert.Equal(0.4, b.CoolingShare, 6);
+        Assert.Equal(1.0, b.PlantHeldShare, 6);
+    }
+
+    [Fact]
+    public void HerPlantGivesTwiceWhatItMakesAsHeatAndIsHeldBackPastHerCooling()
+    {
+        // 50,000 W made at a third efficient is 100,000 W of heat besides; with 40,000 W drawn her 100,000 W of cooling has 60,000 W to spare.
+        HullBudgets b = HullBudgetRule.Work(Hull, Load(new HullMass[0], made: 50_000, drawn: 40_000));
+        Assert.Equal(140_000, b.HeatWatts, 6);
+        Assert.Equal(0.8, b.PowerShare, 6);
+        Assert.Equal(1.4, b.CoolingShare, 6);
+        Assert.Equal(0.6, b.PlantHeldShare, 6);
+        Assert.Equal(1.0, HullBudgetRule.PlantHeldShare(250_000, 40_000, 50_000), 6);
+        Assert.Equal(0.0, HullBudgetRule.PlantHeldShare(30_000, 40_000, 50_000), 6);
     }
 
     [Theory]

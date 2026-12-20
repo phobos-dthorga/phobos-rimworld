@@ -284,9 +284,10 @@ public static class HullHits
     /// <summary>The water aboard, kilograms.</summary>
     public static double WaterKg(CompPhobosHullHits hits) => HullHitRule.WaterKg(hits.floods.Sum(static f => f.waterM3));
 
-    /// <summary>What her ballast can still lift, kilograms: her lift less what the census last weighed, and less the water.</summary>
+    /// <summary>What her ballast can still lift, kilograms: her lift less what the census last weighed, and less the water. The census weighs her
+    /// water too (Framework 0.837.0), so what it counted is taken back out and the water now put in, live between censuses.</summary>
     public static double SpareLiftKg(CompPhobosHullHits hits, CompPhobosHullRooms rooms) =>
-        rooms.Figures.LiftKg - (rooms.Budgets?.MassKg ?? 0) - WaterKg(hits);
+        rooms.Figures.LiftKg - ((rooms.Budgets?.MassKg ?? 0) - rooms.CensusWaterKg) - WaterKg(hits);
 
     /// <summary>
     /// Every 250 ticks: holes close as the part outside is mended; water comes in by the depth, spreads through the open doors and is pumped out;

@@ -61,4 +61,17 @@ public class BoatReserveRuleTests
         Assert.False(BoatReserveRule.MustRiseToCharge(0.05, charging: true, stayDown: false));
         Assert.Equal(0.25, BoatReserveRule.Indiscretion(6, 24), 6);
     }
+
+    [Fact]
+    public void HerPlantHoldsASpeedOfItsOwnOnceSpeedIsShed()
+    {
+        // 1,000 W over the hotel load against a best of 8,000 W: the cube root of an eighth, a half.
+        Assert.Equal(0.5, BoatReserveRule.SustainedShare(3_000, 2_000, 8_000), 6);
+        Assert.Equal(0.0, BoatReserveRule.SustainedShare(1_000, 2_000, 8_000));
+        Assert.Equal(1.0, BoatReserveRule.SustainedShare(50_000, 0, 8_000));
+        Assert.Equal(0.5, BoatReserveRule.SpeedCap(BoatReserveRule.Ranks, quiet: false, creepShare: 0.1, sustainedShare: 0.5), 6);
+        Assert.Equal(0.1, BoatReserveRule.SpeedCap(BoatReserveRule.Ranks, quiet: false, creepShare: 0.1, sustainedShare: 0.05), 6);
+        Assert.Equal(0.1, BoatReserveRule.SpeedCap(0, quiet: true, creepShare: 0.1, sustainedShare: 0.9), 6);
+        Assert.Equal(1.0, BoatReserveRule.SpeedCap(0, quiet: false, creepShare: 0.1, sustainedShare: 0.0), 6);
+    }
 }

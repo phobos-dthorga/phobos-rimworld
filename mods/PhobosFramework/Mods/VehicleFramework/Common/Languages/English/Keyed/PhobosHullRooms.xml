@@ -23,6 +23,11 @@
   <PhobosHullRooms_DiveList>{VEHICLE} cannot dive: she is too heavy on one side for her trim tanks to level. Move weight across.</PhobosHullRooms_DiveList>
   <PhobosHullRooms_PlainPowerShort>Her machines want more power than she makes.</PhobosHullRooms_PlainPowerShort>
   <PhobosHullRooms_PlainHot>She makes more heat than her cooling takes away.</PhobosHullRooms_PlainHot>
+  <!-- Framework 0.837.0 (strategic-submarine-plant.md, SP30 to SP36): her plant held back by her cooling, and stopped for want of air. -->
+  <PhobosHullRooms_PlainPlantHeld>Her cooling cannot take away all her plant's heat, so it gives less than it could.</PhobosHullRooms_PlainPlantHeld>
+  <PhobosHullRooms_PlantHeld>Her plant is held to {SHARE} of its output: her cooling cannot take away the rest of its heat.</PhobosHullRooms_PlantHeld>
+  <PhobosHullRooms_PlantStoppedForAir>{VEHICLE} has stopped her generators: they burn fuel, and under with her masts down she has no air for them. She runs on her batteries until she comes up or raises her snorkel.</PhobosHullRooms_PlantStoppedForAir>
+  <PhobosHullRooms_PlantStarted>{VEHICLE} has started her generators again: they have air.</PhobosHullRooms_PlantStarted>
   <PhobosHullRooms_PlainAirShort>More people aboard than her air serves.</PhobosHullRooms_PlainAirShort>
   <PhobosHullRooms_PlainSilent>Silent: no machine running.</PhobosHullRooms_PlainSilent>
   <PhobosHullRooms_PlainQuiet>Quiet: hard to hear from outside her.</PhobosHullRooms_PlainQuiet>

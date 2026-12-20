@@ -874,8 +874,9 @@
           "id": "sub-s12.4",
           "name": "Her vehicle's speed, fuel and time under from her plant and batteries (the owner's answer to sh-her-figures), with larger sea-water exchangers as a node once her cooling holds the plant back (sh-her-tree)",
           "rows": [
-            "SH22"
-          ]
+            "SH22", "SP30-SP36"
+          ],
+          "built": [{"mod": "D'thorga Framework", "version": "0.837.0"}, {"mod": "D'thorga Submarines", "version": "0.22.0"}]
         }
       ]
     },

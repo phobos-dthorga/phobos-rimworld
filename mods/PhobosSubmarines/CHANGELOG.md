@@ -4,6 +4,25 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-20 - Draft
+
+Slice sub-s12.4 of her plant (docs/development/strategic-submarine-plant.md, SP31, SP33 and SP36), with D'thorga Framework 0.837.0, on the
+owner's answers to cards sh-her-figures ("Keep them until her plant") and sh-her-tree ("Add nodes with each system"). Her figures are the
+agent's, on the game's power scale, for the owner to revise. No setting is new or changed.
+
+### Added
+
+- **Larger sea-water exchangers**: her second upgrade takes away 10,000 W more heat, so a larger plant runs at its full output.
+
+### Changed
+
+- **Her cooling and her motors are set from her plant**: her exchangers take away 20,000 W of heat, and her motors draw 12,000 W at her best
+  speed. Her class sister and the measuring hull keep their own figures.
+
+### Save compatibility
+
+- Safe to add and remove, as before. A submarine already built takes her new figures at once.
+
 ## [0.21.0] - 2026-12-20 - Draft
 
 Slice sub-pe-s3 and slice sub-pe-s6 of her people (docs/development/strategic-submarine-people.md, PE21 to PE24 and PE31 to PE33), on the owner's go

@@ -3,8 +3,9 @@
   <!--
     Her first upgrade (D'thorga Submarines 0.8.0; docs/development/strategic-submarine-hull.md, "Her own vehicle"): a refit inside her hull that
     moves her lift through D'thorga Framework's hull stat Phobos_HullLift, which her census adds to her Def's figure, and her lift decides whether
-    she may dive. Larger exchangers (Phobos_HullCooling) and rafted machinery (Phobos_HullQuiet) join once her cooling holds her plant back and her
-    quiet decides how soon she is found; today both are only figures in her window, so a node for either would promise what nothing reads. Nothing
+    she may dive. Larger sea-water exchangers (Phobos_HullCooling) joined in D'thorga Submarines 0.22.0, once her cooling held her plant back (SH22,
+    card sh-her-tree): what her cooling cannot take away now holds her plant's output down. Rafted machinery (Phobos_HullQuiet) joins once her quiet
+    decides how soon she is found; today it is only a figure in her window, so a node would promise what nothing reads. Nothing
     here is seen from outside, so no overlay; the visible upgrades the record plans (masts raised, the towed array, the sail strengthened for ice,
     a snorkel) wait for their own pictures. The rest of her tree is designed with her systems (card sh-her-tree). Figures authored [A]; the goods stand in for her own parts, as her stages' do, until the hull shop makes them
     (YD11 to YD13). Its icon is ours, borrowed from the tank fittings, until her own are drawn. Node keys are saved in the game: never rename or remove one.
@@ -37,6 +38,30 @@
         <ingredients>
           <Steel>600</Steel>
           <ComponentIndustrial>8</ComponentIndustrial>
+        </ingredients>
+      </li>
+      <li>
+        <key>LargerSeaWaterExchangers</key>
+        <label>Larger sea-water exchangers</label>
+        <displayLabel>true</displayLabel>
+        <description>Her sea-water heat exchangers are enlarged. They take away 10,000 W more heat, so a larger plant can run at its full output before her cooling holds it back. Warm seas still take away less.</description>
+        <icon>Phobos/VehicleSystems/Fittings/UpratedRadiator</icon>
+        <work>5000</work>
+        <gridCoordinate>(8, 2)</gridCoordinate>
+        <drawSize>(80, 80)</drawSize>
+        <upgrades>
+          <li Class="Vehicles.StatUpgrade">
+            <vehicleStats>
+              <li>
+                <def>Phobos_HullCooling</def>
+                <value>10000</value>
+              </li>
+            </vehicleStats>
+          </li>
+        </upgrades>
+        <ingredients>
+          <Steel>300</Steel>
+          <ComponentIndustrial>6</ComponentIndustrial>
         </ingredients>
       </li>
     </nodes>

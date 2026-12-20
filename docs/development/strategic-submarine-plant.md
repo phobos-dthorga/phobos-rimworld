@@ -7,10 +7,11 @@ SF24 of [the finding record](submarine-finding-and-depth.md)). Two answered card
 on with it (SP19, SP20). **What a plant can do to her is built** (20 Dec 2026, Framework 0.832.0, Submarines 0.16.0, piece `sub-s12.3`;
 [SP22 to SP29](#what-a-plant-can-do-to-her-hydrogen-chlorine-a-fire-in-a-sealed-hull-sp22-to-sp29-the-hubs-sb27-20-dec-2026)):
 hydrogen from batteries on charge, the burner, the warning and what sets it off, a sealed room keeping its air, and her air plant on the
-build menu aboard only; **chlorine is sourced but not built**, as nothing lets the sea in yet. **Not built:** chlorine, and the hull
-reading her rooms for her speed, fuel and time under (piece `sub-s12.4`): until a host registers, the hull keeps its endurance stat. It is Parts C and D (SB21 to SB31) of [the strategic submarine](strategic-submarine.md); the
+build menu aboard only; **chlorine is sourced but not built**, as nothing lets the sea in yet. **Her speed, fuel and time under from her
+plant and batteries are built** (Framework 0.837.0, Submarines 0.22.0, piece `sub-s12.4`;
+[SP30 to SP36](#her-speed-fuel-and-time-under-from-her-plant-and-batteries-sp30-to-sp36-the-hulls-sh22-20-dec-2026)). **Not built:** chlorine. It is Parts C and D (SB21 to SB31) of [the strategic submarine](strategic-submarine.md); the
 owner opened her for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
-feature-complete as soon as possible"). Rows SP1 to SP29.
+feature-complete as soon as possible"). Rows SP1 to SP36.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (the
 game's 1.7 build from the decompile in `.local/`, or our own `src/`), **[S]** a source says so ([sources](#sources)), **[I]** the agent's
@@ -175,21 +176,66 @@ fires a rare tick. Nothing saved: each battery's last charge is read again after
 
 **Dev actions** (D'thorga category): "Air plant: breathe this map sealed for a day" and "Air plant: rig this map for quiet, or lift it".
 
+## Her speed, fuel and time under, from her plant and batteries (SP30 to SP36, the hull's SH22; 20 Dec 2026)
+
+**Built in Framework 0.837.0 and D'thorga Submarines 0.22.0** (piece `sub-s12.4`; the owner's answers to `sh-her-figures`, "Keep them
+until her plant", and `sh-her-tree`, "Add nodes with each system"). Her rooms are now the host SP13 waited for: with a battery aboard,
+her time under is hours of real charge, her motors draw from it by the cube of her speed, her plant keeps up what speed it can, a plant
+that burns fuel stops while she cannot breathe, and her cooling holds back a plant too large for it. With no battery aboard, her hull
+keeps its endurance stat, as before.
+
+**The four questions.** **Lets** her crew choose how fast to go and how long to stay down, with a plant sized against her cooling.
+**Stops** sailing under on a fuel-burning plant with her masts down, and a plant larger than her exchangers carry running flat out.
+**Noticed by** her time under on her inspect pane, the dive refusals and rising to charge (SP15), her speed cap, and her window's
+cooling lines. **Risk**: moderate, a balance change for her alone. No setting: it is how she works, as the game's own power is [A].
+
+| Row | What | Detail | State |
+| --- | --- | --- | --- |
+| SP30 | **Her reserve is her batteries** [C] | Her census, once an hour, counts every battery in her rooms, open and closed, and her generators in open rooms. `HullReserves` registers on `DiveReserves`, so her capacity, reserve, shedding (SP15) and rising to charge read real charge. The game still runs each open room's own power: its machines draw from its batteries and its generators charge them, as on land | Built |
+| SP31 | **Her motors** [A; I for the cube] | **12,000 W at her best speed** [A, on the game's power scale], by the cube of speed below it (SP14): a tenth of her speed draws a thousandth. Drawn from her batteries once an hour while she is under way, each battery giving by what it holds, never more | Built |
+| SP32 | **Her plant's heat** [A; S in outline] | A generator turns about a third of the heat it raises into power (a diesel's and a steam plant's are about a third to two-fifths [S, in outline]), so it gives off **twice its output** besides, on top of every watt her machines draw (SH22). One figure stands for every generator, since the game's name no kind [A] | Built |
+| SP33 | **Her cooling holds her plant back** [A] | Her sea-water exchangers take **20,000 W** [A; the owner's sh-her-figures answer let her figures be set from her plant], less in warm seas (SH22). Past that, her plant gives only the share her cooling carries: what her batteries would have had from the rest is drawn back each hour. Her window says so, in words in the Plain mode. Her class sister and the measuring hull keep 250,000 W | Built |
+| SP34 | **The speed her plant keeps up** [A; I for the cube] | Once speed is shed for charge (SP15), she may still make what her plant's spare output holds, the cube root of its spare over her motors' best draw, if that is more than creep. Rig for quiet still holds her to creep | Built |
+| SP35 | **Fire needs air, on her real generators** [O, SB24] | While she is under with her masts down, every generator in her open rooms that burns fuel is switched off, and a message says why; with her snorkel up or surfaced, she starts again only the ones she stopped, so a crew's own switch stands. Saved by thing ID (`PhobosHullRooms_StoppedForAir`) | Built |
+| SP36 | **Larger sea-water exchangers** [A] | Her second upgrade: **+10,000 W** of cooling (`Phobos_HullCooling`), for 300 steel and 6 industrial components, 5,000 work. The rafted machinery node still waits for her quiet to be read by finding | Built |
+
+**Limits.** A closed room rests as it is (rooms that close): its generators give nothing and its batteries only lend their charge to her
+motors (card `sub-plant-room-closed`). Her own fuel tank still burns as Vehicle Framework's tanks do while she moves (card
+`sub-her-fuel`). Her air stays the hull's stale air until her rooms breathe for her (`AirKept`, false today). A generator's output is its
+rating whatever the load, as on land.
+
+**Other factions' boats.** Another faction's boat that nobody opens has no open rooms and no batteries counted, so it keeps its endurance
+stat; a captured one is read as hers once its rooms open. **Cost to run**: one walk of her open rooms' buildings and closed rooms' ledgers
+an hour; reading her reserve is a few sums on the figures from that walk.
+
+**What a next game would need** (the shared rule): the sums are game-free (`HullBudgetRule.PlantHeatWatts`, `PlantHeldShare`,
+`BoatReserveRule.SustainedShare` and its `SpeedCap`); a game needs a battery's charge to read and draw, a generator's rating and whether
+it burns fuel, and a switch to stop it.
+
+| Piece | Where |
+| --- | --- |
+| `HullBudgetRule.PlantHeatWatts`, `PlantHeldShare`; `BoatReserveRule.SustainedShare`, `SpeedCap` (game-free, with tests) | `src/PhobosFramework/Rules/` |
+| `HullReserves`, `HullCharge`; `propulsionWatts` and the saved stopped generators on her hull rooms | `src/PhobosFramework.Vehicles/Hulls/` |
+| `DiveReserveReading.SustainedShare`, `AirKept` | `src/PhobosFramework.Vehicles/Service/DiveReserves.cs` |
+| Her figures and the exchangers node | `mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/Her.xml`, `HerUpgrades.xml` |
+
 ## Settings
 
 **None added, removed or changed.** The fuel-and-charge line is part of the settling lines already listed, and follows the place's
-existing choice. Her hydrogen (SP22 to SP26) has no setting either: leaking and burning need none in RimWorld [O, 16 Dec 2026].
+existing choice. Her hydrogen (SP22 to SP26) has no setting either: leaking and burning need none in RimWorld [O, 16 Dec 2026]. Her
+reserve, motors and cooling (SP30 to SP36) have none: they are how she works.
 
 ## Saves and removal
 
-New saved state: the hull's quiet order (`PhobosDiveRiggedQuiet`). `QuietOrders` saves nothing: a rigged map comes back unrigged after a
+New saved state: the hull's quiet order (`PhobosDiveRiggedQuiet`), and the generators she stopped for want of air
+(`PhobosHullRooms_StoppedForAir`, Framework 0.837.0). `QuietOrders` saves nothing: a rigged map comes back unrigged after a
 load [A]. Removing D'thorga Submarines removes her machines and goods as any mod's removal does; nothing else depends on them.
 
 ## Other factions' boats
 
 Every rule is per hull and per net, and costs one sum at a rare tick. An enemy hull with a depth ladder may be rigged for quiet by its
-own AI once that exists (the finding record's rows on hunters); its reserve stays the endurance stat until a host reads its rooms,
-which none has. A hull the player captures keeps its quiet order.
+own AI once that exists (the finding record's rows on hunters); its reserve stays the endurance stat until its rooms open with a
+battery aboard (SP30). A hull the player captures keeps its quiet order.
 
 ## Cost to run
 
@@ -217,12 +263,19 @@ Asked in `config/decisions.json` with the agent's lean, every option kept here; 
 | `sp-forage-crops` | Never (as built); ripe crops too | Never | **Never (as built)** |
 | `sp-candle-source` | Traders and D'thorga Chemistry; traders only; D'thorga Chemistry only | Both | **Traders and D'thorga Chemistry** |
 
-**Asked on 20 Dec 2026, with SB27** (in `config/decisions.json`, waiting for the owner):
+**Asked on 20 Dec 2026, with SB27; the owner answered both the same day**, in D'thorga Companion, as the agent leaned:
 
 | Card | Options | Lean | The owner's answer |
 | --- | --- | --- | --- |
-| `sb27-chlorine-flooding` | Wait for flooding with damage control (being hit, slice `sub-s13`); build a small leak now (a breached pressure hull at depth lets the sea into the plant room); never build chlorine | Wait: a leak of our own now would be a second flooding model for `sub-s13` to replace | Waiting |
-| `sb27-land-battery-hydrogen` | Only in her sealed rooms (as built); also in closed rooms on land, behind a setting that starts off | Only her rooms: a land room has doors and gaps, and every colony's battery room would change at once | Waiting |
+| `sb27-chlorine-flooding` | Wait for flooding with damage control (being hit, slice `sub-s13`); build a small leak now (a breached pressure hull at depth lets the sea into the plant room); never build chlorine | Wait: a leak of our own now would be a second flooding model for `sub-s13` to replace | **Wait for flooding**: chlorine comes with `sub-s13`'s flooding |
+| `sb27-land-battery-hydrogen` | Only in her sealed rooms (as built); also in closed rooms on land, behind a setting that starts off | Only her rooms: a land room has doors and gaps, and every colony's battery room would change at once | **Only her sealed rooms (as built)** |
+
+**Asked on 20 Dec 2026, with SP30 to SP36** (in `config/decisions.json`, waiting for the owner):
+
+| Card | Options | Lean | The owner's answer |
+| --- | --- | --- | --- |
+| `sub-her-fuel` | Her own tank goes, her generators' fuel being her fuel; keep her tank as it is (as built) | Her tank goes: an electric boat burns no fuel of her own to move, and her generators already burn theirs | Waiting |
+| `sub-plant-room-closed` | A closed plant room rests (as built); sum it over the hours it was shut when it wakes, as a place that sleeps does; hold the plant room open while a generator in it runs | Sum it when it wakes: it keeps rooms that close cheap and still counts the plant | Waiting |
 
 ## Sources
 

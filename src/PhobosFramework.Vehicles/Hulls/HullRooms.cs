@@ -43,6 +43,9 @@ public class CompProperties_PhobosHullRooms : CompProperties
     public float listReachKgCells = 60_000f;
     /// <summary>What her sea-water exchangers take away in cold water, W [A].</summary>
     public float coolingWatts = 60_000f;
+    /// <summary>What her motors draw at her best speed, in the game's watts [A] (Framework 0.837.0, SH22): by the cube of speed below it. Read only once a
+    /// battery is aboard; a hull with none keeps its endurance stat.</summary>
+    public float propulsionWatts = 12_000f;
     /// <summary>How many people her own air serves with no machine running (her hull's volume, for a while) [A].</summary>
     public float airServesPeople = 4f;
     /// <summary>How much her hull quietens the machines inside her, dB [A].</summary>
@@ -90,6 +93,17 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
     /// </summary>
     public Faction? builtBy;
     public float yardQuietDecibels;
+
+    /// <summary>The generators she stopped for want of air (SB24), by thing ID, so she starts only those again and a crew's own switch stands. Saved.</summary>
+    public HashSet<string> stoppedForAir = new();
+
+    /// <summary>Her batteries and plant as her last census counted them (SH22). Derived, not saved.</summary>
+    public HullCharge? Charge => charge;
+    HullCharge? charge; // not saved: the next census counts again
+    int lastChargeTick = -1; // not saved: the first look after a load draws nothing
+
+    /// <summary>The water her last census weighed, kilograms (SB42): so her spare lift, read between censuses, counts it once. Not saved.</summary>
+    public double CensusWaterKg { get; internal set; }
 
     // Scribe's working lists for the dictionary.
     List<string>? openKeys;
@@ -200,7 +214,12 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
     {
         base.CompTickRare();
         HullRooms.RareLook(this);
-        if (looks++ % HullRooms.LooksPerCensus == 0) budgets = HullRooms.Census(this);
+        if (looks++ % HullRooms.LooksPerCensus != 0) return;
+        budgets = HullRooms.Census(this);
+        int now = Find.TickManager.TicksGame;
+        double hours = lastChargeTick < 0 ? 0 : (now - lastChargeTick) / (double)GenDate.TicksPerHour;
+        lastChargeTick = now;
+        charge = HullReserves.Look(this, budgets, hours);
     }
 
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
@@ -218,8 +237,10 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
         Scribe_Values.Look(ref keepOpen, "PhobosHullRooms_KeepOpen");
         Scribe_References.Look(ref builtBy, "PhobosHullRooms_BuiltBy");
         Scribe_Values.Look(ref yardQuietDecibels, "PhobosHullRooms_YardQuiet");
+        Scribe_Collections.Look(ref stoppedForAir, "PhobosHullRooms_StoppedForAir", LookMode.Value);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         open ??= new Dictionary<string, Map>();
+        stoppedForAir ??= new HashSet<string>();
         foreach (string key in open.Where(static pair => pair.Value == null).Select(static pair => pair.Key).ToList()) open.Remove(key);
         // The placement rule is told again which maps are hers.
         foreach ((string key, Map map) in OpenRooms())
@@ -518,6 +539,11 @@ public static class HullRooms
                 masses.Add(Mass(thing, at ?? (column, row), middle));
             }
         }
+        // Water in her flooded compartments weighs against her lift as anything aboard does (SB42), at her middle [A: each flood's place along
+        // her waits for its compartment's place in her plan].
+        double water = HullHits.Of(comp.Vehicle) is { } hits ? HullHits.WaterKg(hits) : 0;
+        if (water > 0) masses.Add(new HullMass(water, 0, 0));
+        comp.CensusWaterKg = water;
         float sea = comp.Vehicle.Spawned ? comp.Vehicle.Map.mapTemperature.OutdoorTemp : 15f;
         HullBudgetFigures figures = comp.Figures;
         HullBudgets worked = HullBudgetRule.Work(figures, new HullLoad(masses, made, drawn, machineAir, breathers, decibels, sea));
@@ -626,6 +652,7 @@ public static class HullRooms
             lines.Add(dive);
             if (b.PowerShare > 1) lines.Add("PhobosHullRooms_PlainPowerShort".Translate().Resolve());
             if (b.CoolingShare > 1) lines.Add("PhobosHullRooms_PlainHot".Translate().Resolve());
+            if (b.PlantHeldShare < 1) lines.Add("PhobosHullRooms_PlainPlantHeld".Translate().Resolve());
             if (b.Breathers > b.AirServesPeople) lines.Add("PhobosHullRooms_PlainAirShort".Translate().Resolve());
             string heard = b.NoiseDecibels <= 0 ? "PhobosHullRooms_PlainSilent".Translate().Resolve()
                 : b.NoiseDecibels < 30 ? "PhobosHullRooms_PlainQuiet".Translate().Resolve() : "PhobosHullRooms_PlainHeard".Translate().Resolve();
@@ -636,6 +663,7 @@ public static class HullRooms
         lines.Add("PhobosHullRooms_Level".Translate(Percent(b.TrimShare).Named("TRIM"), Percent(b.ListShare).Named("LIST"), dive.Named("DIVE")).Resolve());
         lines.Add("PhobosHullRooms_Power".Translate(b.PowerDrawnWatts.ToString("N0").Named("DRAWN"), b.PowerMadeWatts.ToString("N0").Named("MADE")).Resolve());
         lines.Add("PhobosHullRooms_Cooling".Translate(b.HeatWatts.ToString("N0").Named("HEAT"), b.CoolingWatts.ToString("N0").Named("COOLING")).Resolve());
+        if (b.PlantHeldShare < 1) lines.Add("PhobosHullRooms_PlantHeld".Translate(Percent(b.PlantHeldShare).Named("SHARE")).Resolve());
         lines.Add("PhobosHullRooms_Air".Translate(b.Breathers.Named("PEOPLE"), b.AirServesPeople.ToString("0.#").Named("SERVES")).Resolve());
         lines.Add("PhobosHullRooms_Noise".Translate(b.NoiseDecibels.ToString("0").Named("DB")).Resolve());
         return string.Join("\n", lines);

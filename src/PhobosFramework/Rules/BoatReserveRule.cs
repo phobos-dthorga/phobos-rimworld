@@ -77,8 +77,30 @@ public static class BoatReserveRule
     }
 
     /// <summary>The most of her best speed she may ask for: creep when rigged for quiet or when speed is shed, else all of it.</summary>
-    public static double SpeedCap(int depth, bool quiet, double creepShare) =>
-        quiet || ChargeReserveRule.IsOut(SpeedRank, depth) ? Math.Max(0.0, Math.Min(1.0, Clean(creepShare))) : 1.0;
+    public static double SpeedCap(int depth, bool quiet, double creepShare) => SpeedCap(depth, quiet, creepShare, 0.0);
+
+    /// <summary>
+    /// The most of her best speed she may ask for, with what her plant keeps up by itself (Framework 0.837.0, SH22): creep when rigged for
+    /// quiet; when speed is shed, creep or what her plant's spare output holds, whichever is more; else all of it.
+    /// </summary>
+    public static double SpeedCap(int depth, bool quiet, double creepShare, double sustainedShare)
+    {
+        double creep = Math.Max(0.0, Math.Min(1.0, Clean(creepShare)));
+        if (quiet) return creep;
+        if (!ChargeReserveRule.IsOut(SpeedRank, depth)) return 1.0;
+        return Math.Max(creep, Math.Min(1.0, Clean(sustainedShare)));
+    }
+
+    /// <summary>
+    /// The share of her best speed her plant keeps up with her batteries spared (SH22): the cube root of what it has over her hotel load, against
+    /// her motors' best draw (the inverse of <see cref="PropulsionWatts"/>); none when it cannot run or has nothing spare.
+    /// </summary>
+    public static double SustainedShare(double plantWatts, double hotelWatts, double bestWatts)
+    {
+        double spare = Clean(plantWatts) - Clean(hotelWatts);
+        if (spare <= 0.0 || Clean(bestWatts) <= 0.0) return 0.0;
+        return Math.Min(1.0, Math.Cbrt(spare / bestWatts));
+    }
 
     /// <summary>
     /// At the floor she must come up to charge (SF6): when every rank is out and she is not charging. The stay-down order still overrides

@@ -239,16 +239,18 @@ pick of 19 Dec 2026:
   -20); and inside, her pressure hulls, ballast tanks, motors, fuel tanks and battery bank. **The four keys her plan's compartments name**
   (`PressureHull`, `FuelTank`, `BatteryBank`, `Engine`) are kept. Parts are saved by position: append only.
 - **Every figure but her footprint is the measuring hull's for now** [O, card `sh-her-figures`, 20 Dec 2026: "Keep them until her
-  plant", as the agent leaned]: her speed, fuel and time under are set from her plant and batteries (Part C, piece `sub-s12.4`), and her
-  crew from her watch bill (Part E, `sub-pe-s2`), never scaled from the real boat beforehand, so no figure is set twice.
+  plant", as the agent leaned]: her speed, fuel and time under are set from her plant and batteries (Part C, piece `sub-s12.4`, built in
+  Framework 0.837.0 and D'thorga Submarines 0.22.0: her cooling 20,000 W and her motors 12,000 W at best speed on the game's power scale,
+  SP30 to SP36 of [her plant's record](strategic-submarine-plant.md)), and her crew from her watch bill (Part E, `sub-pe-s2`), never scaled
+  from the real boat beforehand, so no figure is set twice.
 - **Her first upgrade tree** (`HerUpgrades.xml`, the rule that every vehicle of ours is upgradeable from its first Def): one node, **Larger
   ballast tanks**, 40 t more lift, for Steel and components standing in for her own parts until the hull shop makes them (YD11 to YD13).
   Framework 0.798.0 gives every hull with rooms three stats an upgrade adds to its Def's figures (`Phobos_HullLift`, `Phobos_HullCooling`,
-  `Phobos_HullQuiet`; `CompPhobosHullRooms.Figures`). **Only lift has a node**, since it alone decides anything (a dive): her cooling holds
+  `Phobos_HullQuiet`; `CompPhobosHullRooms.Figures`). **Only lift had a node at first**, since it alone decided anything (a dive): her cooling held
   nothing back and her quiet changes nobody's hearing yet, so a node for either would promise what nothing reads. **Her tree grows with each
   system** [O, card `sh-her-tree`, 20 Dec 2026: "Add nodes with each system", as the agent leaned]: a node comes in the slice that first
-  reads its figure, never before. **Larger sea-water exchangers** (`Phobos_HullCooling`) come with her plant, once her cooling holds the
-  plant back (`sub-s12.4`); **rafted machinery** (`Phobos_HullQuiet`) comes once her census's quiet decides how soon she is found
+  reads its figure, never before. **Larger sea-water exchangers** (`Phobos_HullCooling`, +10,000 W) came with her plant, once her cooling
+  held the plant back (`sub-s12.4`, D'thorga Submarines 0.22.0); **rafted machinery** (`Phobos_HullQuiet`) comes once her census's quiet decides how soon she is found
   (`sub-s7.3`); and **each visible upgrade SH6 plans** (masts raised, the towed array, the sail strengthened for ice, a snorkel) comes
   once its overlay is drawn. The tree is not designed ahead of them.
 
@@ -256,6 +258,7 @@ pick of 19 Dec 2026:
 ```mermaid
 flowchart TB
   LargerBallastTanks["Larger ballast tanks"]
+  LargerSeaWaterExchangers["Larger sea-water exchangers"]
 ```
 
 - **No paint yet; her band will take the paint** [O, card `sh-her-paint`, 20 Dec 2026: "Paint the band only", as the agent leaned].
@@ -402,7 +405,7 @@ Audeamus. **The owner also chose, by the three cards that followed** (20 Dec 202
 | **SH20** | **Trim** | Her trim tanks' reach, fore and aft | Each mass times its distance from her middle along her length: a heavy workshop in the bow tips her | She dives slower and less quietly; past her trim limit she cannot dive level, and the window shows which end is heavy and by how much |
 | **SH29** | **List** [O, card `sh-trim`] | Her trim tanks' reach side to side, between her two hulls [A] | Each mass times its distance from her centre line: a galley and a store room both in the port hull heel her to port | As trim: slower and louder, then no level dive, and the window shows which side is heavy and by how much |
 | **SH21** | **Power** | Watts from the plant room (SB22), and her batteries' charge (SB23) | Every running machine on her decks, by its own power comp | Shedding by the machine model, comforts first, as the shared rule on stored charge says; slower when her motors get less |
-| **SH22** | **Cooling** | What her sea-water exchangers can take away, by her hull and upgrades; less in warm seas [A] | The heat of her plant and of every machine, from their power drawn | Her plant is held back to what can be cooled, and says so |
+| **SH22** | **Cooling** | What her sea-water exchangers can take away, by her hull and upgrades; less in warm seas [A] | The heat of her plant (twice what it makes, at a third efficient [A]) and of every machine, from their power drawn | Her plant is held back to what can be cooled, and says so (built, Framework 0.837.0, SP33) |
 | **SH23** | **Air** | Air made and cleaned, in people: the electrolyser, scrubbers, burners (SB28); candles and canisters for a bad day (SB29) | Each person and animal aboard who breathes; a fire (SB24) | Below, her stale air rises; the window says how many people her air serves and how many are aboard |
 | **SH24** | **Quiet** | Her hull's own quiet, by her upgrades (rafted machinery, tiles) | Each running machine's noise (SB16); her speed; a pump or a loose fitting | She is found sooner (SB40): never a refusal |
 

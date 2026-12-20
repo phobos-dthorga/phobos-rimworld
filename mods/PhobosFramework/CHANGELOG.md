@@ -4,6 +4,41 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.837.0] - 2026-12-20 - Draft
+
+Slice sub-s12.4 of the strategic submarine's plant (docs/development/strategic-submarine-plant.md, SP30 to SP36; the hull record's SH22),
+on the owner's go of 16 Dec 2026 and the answers to cards sh-her-figures and sh-her-tree, with D'thorga Submarines 0.22.0. Her motors' draw,
+the third of a generator's heat that becomes power and her cooling are the agent's gameplay figures, for the owner to revise. No setting is
+new or changed. Two questions wait as cards: her own fuel tank (sub-her-fuel) and a closed plant room (sub-plant-room-closed). The
+owner's answers to sb27-chlorine-flooding ("Wait for flooding") and sb27-land-battery-hydrogen ("Only her sealed rooms") are recorded,
+both as built.
+
+### Added
+
+- **A submarine with batteries aboard runs on them.** Her time under is the hours her batteries' charge lasts. Her motors draw from them,
+  much more at full speed than at creep. Once speed is shed to save charge, she can still make the speed her plant keeps up by itself.
+- **Fire needs air**: generators that burn fuel stop while she is under with her masts down, and start again once her snorkel is up or she
+  surfaces. A message says so each way, and a generator her crew switched off stays off.
+- **Her cooling holds back a plant too large for it.** A generator gives off twice its output as heat. Past what her sea-water exchangers take
+  away, her plant gives less, and her window says so.
+
+### Changed
+
+- **Water in a flooded submarine now counts in her weight**, so her window and her dive order see it, as they see anything aboard.
+
+### For modders
+
+- **HullReserves is the first host on DiveReserves.** It reads a hull's rooms for its batteries and plant at each census, from
+  CompProperties_PhobosHullRooms' new propulsionWatts. DiveReserveReading gains SustainedShare and AirKept, and HullBudgets gains PlantHeldShare.
+  HullBudgetRule.PlantHeatWatts and PlantHeldShare, and BoatReserveRule.SustainedShare and SpeedCap with a sustained share, hold the sums,
+  with tests. A hull's heat now counts its plant's waste heat as well as the power its machines draw.
+- **HullRooms.Census weighs her flood water** (HullHits.WaterKg) at her middle and keeps it in CensusWaterKg, which HullHits.SpareLiftKg
+  takes back off, so the water counts once and stays live between censuses.
+
+### Save compatibility
+
+- Safe to add and remove. The generators she stopped for want of air are saved, so she starts the same ones after a load.
+
 ## [0.835.0] - 2026-12-20 - Draft
 
 Slice sub-pe-s3 and slice sub-pe-s6 of the strategic submarine's people (docs/development/strategic-submarine-people.md, PE21 to PE24 and PE31 to
