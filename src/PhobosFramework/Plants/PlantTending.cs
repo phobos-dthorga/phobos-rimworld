@@ -75,7 +75,7 @@ public sealed class PlantTending
         double before = comp.Run!.HealthOf(Part), after = PlantCareRule.After(before, Level(pawn));
         comp.Run.SetHealth(Part, after);
         if (Seen.Wants("framework.plant-tended", comp.parent)) Seen.Note("framework.plant-tended", comp.parent, pawn.LabelShort + " " + before.ToString("0.00") + " -> " + after.ToString("0.00"));
-        comp.Log.Add(Find.TickManager.TicksGame, Care.part, -1);
+        comp.LogMended(Care.part);
         return true;
     }
 

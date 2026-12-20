@@ -1,6 +1,6 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (20 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s8): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; noise, and slices 4 and 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
+**Status (20 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s8): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; slice 4 built (Framework 0.812.0: Chemistry's works as one kind of building machine, with one log, one alert and one mending rule: [as built](#step-3-as-built)); noise and slice 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
 agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring.
 
 **The owner's words**, 11 Dec 2026: "I wish to explore the idea of giving buildings the ability to work much like our vehicles do already with
@@ -325,7 +325,7 @@ Vehicles run on the shared core, and three kinds of building have joined. This i
 | Radioisotope generators and standby batteries (slice 3, MS14) | **Not moved** |
 | One upgrade vocabulary, two thin Defs (the owner's card of 12 Dec 2026) | **Not built**: a building upgrade has only named grants and figures, and nothing in `Machines/` reads an upgrade, so fitting one cannot change a machine's systems |
 | Sound, sound loop and fleck effects; noise (MS6) | **Vehicle-only** |
-| Reactions as one system kind (slice 4, MS12) | **Not moved**: plants keep their own comp, log, window and mending |
+| Reactions as one system kind (slice 4, MS12) | **Not moved** on 18 Dec: plants kept their own comp, log, window and mending. **Built in Framework 0.812.0** ([step 3](#step-3-as-built)): one log, alert and mending rule; the comp and painted window stay |
 | Cost figures (slice 0's plants, MS15) | **Vehicles: measured, the look alone nearly twice the budget** ([below](#what-it-costs-now)). Plants at rest: a first figure. Buildings: none yet |
 | Hydraulics, set-up, operator work | **Vehicle-only** |
 
@@ -437,6 +437,34 @@ Framework 0.795.0, Signals and Society 0.523.0; slice `ms-s3.2`.
 - **Cost to run, by the radio's rules**: one look every 250 ticks for each station or radioisotope generator, and an unchanged one rests
   (`MachineRest`), as every building machine does; no tick of its own was added. A recording is still to measure it (step 4).
 
+#### Step 3, as built
+
+Framework 0.812.0; slice `ms-s4`, row MS12. Built on the owner's go of 18 Dec 2026, once the owner said on 20 Dec 2026 that the tank farm had
+settled. Chemistry's works (`CompPhobosPlant`: the 13 machines and tanks, with the silo's and the generator hall's tanks by patch) are now **one
+kind of building machine** beside the machines on the stock-and-flow model.
+
+| Piece | What was built | Where |
+| --- | --- | --- |
+| **One kind** | `IBuildingMachine`: what the rest of the game asks of any building machine (its building, what needs seeing to, what its own log lines say). `CompPhobosMachine` and `CompPhobosPlant` both fill it and are kept in one map registry | `Machines/BuildingMachines.cs` |
+| **One log** | A works keeps `MachineLog<MachineLine>`, the machine log's own line type, its lines marked with the system `PhobosPlant`. **A building with both** (a generator hall with an asphalt day tank) **has one log**: the works writes to the machine's, and the window and the Machine tab both show all of it. A works alone keeps its own 40 lines, every one, as before. One function says any line (`MachineLogWords.Of(building, line)`): each kind says its own, the stock-and-flow model last | `Plants/CompPhobosPlant.cs`, `Machines/BuildingMachines.cs` |
+| **One alert** | "Machine needs seeing to" walks the one registry, not two lists. **The home's reports from afar** (ML19) now tell of any building machine of ours, as the alert names them, not only the works | `Plants/Alert_PhobosPlantTrouble.cs`, `Plants/PlantNews.cs` |
+| **One mending rule** | `MendRule` (game-free, the plants' rule of 0.426.0 made the one rule): what comes next (asked first, then the most worn below the level kept, a hot part passed over) and what it takes. A machine's service is a job "changed whole", so it takes its full cost and work and the first wanted in Def order comes next, **every figure as before**. `MendWork` is the builders' side both share (materials brought, work done, put down when stopped). `PlantMendRule` keeps its name over it | `Rules/MendRule.cs`, `Machines/BuildingMachines.cs`, `Machines/MachineService.cs`, `Plants/PlantMending.cs` |
+| **The painted cutaway stays** | The works' window, porthole and sums (`PlantRun`, `ProcessPlant`) are unchanged | `Plants/` |
+
+- **Saved names**: none renamed. A works' log was saved as text lines under `PhobosPlant_log`; that key is read once, its lines put into the
+  one log by time, and from the next save the log is written where a machine's is, `PhobosMachine_Log` (by the machine, where the building has
+  one). A mended or tended part's line becomes a service line; a stage's line keeps its stage. The mending keys (`PhobosPlant_mending`,
+  `PhobosPlant_mendingWork`, `PhobosPlant_mendingBrought`) and a service's (`workDone`, `delivered`) are written as before.
+- **Checked on a read-only copy of the owner's PG6** (20 Dec 2026, `query-save.py`): 49 works hold `PhobosPlant_log` in the form
+  `tick key stage`, newest first, the form `PlantLog.Read` already reads; 16 machines hold `PhobosMachine_Log`. That save has no generator hall,
+  so no building there carries both.
+- **What the plant tests say**: they pass unchanged; `MendRuleTests` holds the one rule to the plants' answers and to a service's.
+- **Cost to run**: nothing new runs at a look. A works' resting look (`SteadyLook`, about 0.02 ms a tick on 20 Dec) does the same work; a log
+  line is still one append, on an event. The alert walks one list of the same machines, every 250 ticks as before.
+- **What is not one yet** [A]: a works' readings are not quantities of the stock-and-flow model, so its stages carry no effects (a message, a
+  stop) and it has no Machine tab of its own, only its painted window. The card `ms-plant-readings-as-quantities` asks whether they should be.
+  **A next game would need**: its own works and machines to fill `IBuildingMachine`; `MendRule` and `MachineLog` are game-free already.
+
 #### The recording of 20 Dec 2026, after steps 1 and 2
 
 The owner's recording "Requested by the Excavator design record before further progress is made" (20 Dec 2026 05:34, 60 s, 29 ticks a second,
@@ -490,7 +518,7 @@ The owner, the same day: "You know me, I always go all-in where it's reasonable"
 | --- | --- | --- | --- |
 | **1. What the excavator needs** (**built**, Framework 0.784.0: [as built](#step-1-as-built)) | **The look's cost first** ([above](#what-it-costs-now)); then sound, sound loop and fleck effects into the core; hydraulics as [one body for both sides](vehicle-working-machines.md#one-body-two-kinds-of-machine); wearing tools; the balance rule; one question for *power to work* in place of reading hydraulic supply | Nothing | Talus, Kelly and Datum work as before on the shared body, and one building (the dock gate) carries it too |
 | **2. Finish slice 3** (**built**, Framework 0.795.0: [as built](#step-2-as-built)) | Radioisotope generators, standby batteries; **building upgrades that can change a machine's parameters**, by the words fittings already use, every saved name kept | Nothing; the upgrade part helps every later row | An upgrade moves a reading on a building's Machine tab |
-| **3. Slice 4** | Plants as one kind of system: one log, one alert, one mending rule; the painted cutaway stays | Nothing: the owner said on 20 Dec 2026 that the tank farm has settled | The plant tests pass unchanged, and a save from before loads the same |
+| **3. Slice 4** (**built**, Framework 0.812.0: [as built](#step-3-as-built)) | Plants as one kind of system: one log, one alert, one mending rule; the painted cutaway stays | Nothing: the owner said on 20 Dec 2026 that the tank farm has settled | The plant tests pass unchanged, and a save from before loads the same |
 | **4. Measure** | A cost line for each kind of machine. **The starting recording is made** (18 Dec 2026); the kinds it lacks need another | The owner's go for each new recording | Figures in this record |
 | **5. The candidates** | The "after measuring" rows, in their order above, radio last | Step 4 | Each has a cost line, or a reason it was dropped |
 

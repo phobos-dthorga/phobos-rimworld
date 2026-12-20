@@ -78,6 +78,32 @@
       "why": "One file, two methods, small; a refusal fixed in one is easily missed in the other",
       "from": "docs/development/mid-work-review-2026-12-20.md",
       "asked": "2026-12-20"
+    },
+    {
+      "id": "ms-plant-readings-as-quantities",
+      "question": "Should a Chemistry works' readings become quantities of the shared machine model, so its stages can carry effects and it gets a Machine tab?",
+      "context": "Since Framework 0.812.0 a works shares the one log, the one alert and the one mending rule with every machine of ours, and keeps its painted window. Its readings (heat, pressure, how full) still take stages only to colour the window and say a line; a machine's stages can also send a message, slow the work or stop it.",
+      "options": [
+        {
+          "id": "when-needed",
+          "label": "When a works needs a stage effect",
+          "detail": "Leave the readings as they are until a works wants a message, a stop or a slowdown from a stage; then move them, with their saved graphs"
+        },
+        {
+          "id": "now",
+          "label": "Move them now",
+          "detail": "Every works' readings become quantities: their stages may carry effects, and each works gets a Machine tab beside its painted window. Their graphs move to the machine's saved graphs, read once from the old keys"
+        },
+        {
+          "id": "never",
+          "label": "Keep them apart",
+          "detail": "A works keeps its own readings for good; the shared model is for machines with stocks and flows"
+        }
+      ],
+      "lean": "when-needed",
+      "why": "Moving them now changes no works a player has, costs a second set of graphs per works, and puts a second window beside the painted one; it earns its place once a works needs a stage to do something",
+      "from": "docs/development/machine-systems.md",
+      "asked": "2026-12-20"
     }
   ]
 }

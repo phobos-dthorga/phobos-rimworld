@@ -52,7 +52,8 @@
       "state": "firm",
       "go": {"date": "2026-12-18", "words": "You know me, I always go all-in where it's reasonable"},
       "after": ["ms-s3"],
-      "rows": ["MS12"]
+      "rows": ["MS12"],
+      "built": [{"mod": "PhobosFramework", "version": "0.812.0"}]
     },
     {
       "id": "ms-s5",

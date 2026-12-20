@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.812.0] - 2026-12-20 - Draft
+
+Slice ms-s4 of docs/development/machine-systems.md (row MS12, the finishing plan's step 3), on the owner's go of 18 Dec 2026 ("You know me, I always go all-in where it's reasonable"), once the owner said on 20 Dec 2026 that the tank farm had settled. Chemistry's works join the machines of ours on the shared model as one kind of building machine, with one log, one alert and one mending rule; their sums, their painted window and their porthole stay as they were. No setting is new or changed. The open question of whether a works' readings should become quantities of the model is the card ms-plant-readings-as-quantities.
+
+### Changed
+
+- **One log for a building with a works and a machine in it**: a generator hall with an asphalt day tank keeps one log, so the day tank's window shows the hall's log too, as its Machine tab does, each line worded as before.
+- **The home's reports from afar tell of any machine of ours that needs seeing to**, as the "Machine needs seeing to" alert names it, not only a works.
+- **Works and machines are mended by one rule**: which part or service is seen to next, and what it takes, are worked out the same way for both. Every cost, every amount of work and the order they are seen to in are as before.
+
+### For modders
+
+- IBuildingMachine (Building, Troubles, Says) is what the alert, the reports and the log's words read of a building machine. CompPhobosMachine and CompPhobosPlant both fill it, and both are kept in the map registry of IBuildingMachine. MachineLogWords.Of(building, line) says any line of a building's log, each kind its own.
+- MendRule, game-free in Rules/, is the one mending rule; PlantMendRule keeps its name over it, every answer as before. MendWork is the builders' side a plant's mending and a machine's service share.
+- CompPhobosPlant.Log is now the machine log of MachineLine, a works' lines carrying the system PhobosPlant; LogMended records a part mended or tended. Words(PlantLog.Line) is gone: use Says, or MachineLogWords.Of. PlantLog stays, to read older saves.
+
+### Save compatibility
+
+- A save from before loads the same. A works' log, kept until now under its own key, is read once and put into the one log by time, and saved from then on where a machine's log is. Nothing else a save holds is renamed.
+
 ## [0.811.0] - 2026-12-20 - Draft
 
 Slice fx-s2 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions") and their cards fx-s2-scope ("All of it, FX12 to FX15") and fx-mast-height ("30 m and taller"). Building lamps at night: tall masts lit red, silos and the dry dock

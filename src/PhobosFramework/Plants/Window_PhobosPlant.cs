@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Phobos.Framework.Interface;
 using Phobos.Framework.Kit;
+using Phobos.Framework.Machines;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Upgrades;
 using RimWorld;
@@ -219,11 +220,13 @@ public sealed class Window_PhobosPlant : KitPanel
         PhobosWidgets.Section(ref y, 0f, inner.width, "PhobosPlant_Parts".Translate());
         DrawMendLevel(ref y, inner.width);
         for (int i = 0; i < def.plant.parts.Count; i++) DrawPart(ref y, inner.width, def.plant.parts[i], (float)run.HealthOf(i));
-        if (comp.Log.Lines.Count > 0)
+        // The building's one log (Framework 0.812.0), newest first: a machine's lines too, where the building carries one.
+        IReadOnlyList<MachineLine> lines = comp.Log.Lines;
+        if (lines.Count > 0)
         {
             y += Gap;
             PhobosWidgets.Section(ref y, 0f, inner.width, "PhobosPlant_Log".Translate());
-            foreach (PlantLog.Line line in comp.Log.Lines) DrawLogLine(ref y, inner.width, line);
+            for (int i = lines.Count - 1; i >= 0; i--) DrawLogLine(ref y, inner.width, lines[i]);
         }
         sideHeight = y;
         Widgets.EndScrollView();
@@ -254,9 +257,12 @@ public sealed class Window_PhobosPlant : KitPanel
         y += ReadingHeight;
     }
 
-    void DrawLogLine(ref float y, float width, PlantLog.Line line)
+    void DrawLogLine(ref float y, float width, MachineLine line)
     {
-        if (comp.Words(line) is not { } words) return;
+        if (MachineLogWords.Of(comp.parent, line) is not { } words) return;
+        // Seen in play (row 2856): a works' window shows the lines of the machine it shares a building with, one log for both.
+        if (line.system != CompPhobosPlant.LogSystem && Seen.Wants("framework.plant-shared-log", comp.parent))
+            Seen.Note("framework.plant-shared-log", comp.parent, line.system, comp.parent.def.defName);
         string ago = "PhobosPlant_LogAgo".Translate((Find.TickManager.TicksGame - line.Tick).ToStringTicksToPeriod(allowSeconds: false).Named("TIME")).Resolve();
         using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft))
         {

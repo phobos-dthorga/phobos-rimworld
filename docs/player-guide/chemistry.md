@@ -255,7 +255,8 @@ pipeline: lay a pipe to any part of it.
 - **Asphalt burns in the wood-fired generator**, a block for a log, and sells. Haulers carry it out by forties.
 - **A generator hall burns asphalt too**, by its heat: a kilogram does about what 1.2 units of chemfuel do, so the large hall at full
   load takes about 36 kg a day. Carry blocks to it, or **lay a heated asphalt pipe against any side of it** from a hot asphalt tank: its
-  small day tank fills, and it feeds the hall's fuel by itself. A column at full firing keeps nearly four large halls running.
+  small day tank fills, and it feeds the hall's fuel by itself. A column at full firing keeps nearly four large halls running. The hall and
+  its day tank keep **one log**: the tank's window shows the hall's log too, as its Machine tab does.
 - **Bottled gas goes out into a bottled gas pipe** laid against any side of it, and a gas holder keeps it. Nothing burns it yet. **With no pipe, the
   column flares it** and goes on working.
 - **Set its firing in its window**: off, half, full, one and a half or double. Each step up works more crude through it for more power;

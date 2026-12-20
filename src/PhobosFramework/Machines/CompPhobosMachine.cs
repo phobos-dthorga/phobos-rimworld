@@ -24,9 +24,11 @@ namespace Phobos.Framework.Machines;
 /// a reading (MS6), stop while a stage says so, switch itself off before its net's batteries run flat (MS8, <see cref="MachineShedding"/>),
 /// send its stages' messages and letters (<see cref="IMachineNotices"/>), keep its readings' last two days for its tab's graphs (MS11), and be
 /// named by the "Machine needs seeing to" alert (MS10). Since Framework 0.722.0 (slice 3) it may give power to its net and burn its fuel by
-/// the share of it used, read from the power-net ledger (MS7): <c>CompPhobosMachine.Generator.cs</c>.
+/// the share of it used, read from the power-net ledger (MS7): <c>CompPhobosMachine.Generator.cs</c>. Since Framework 0.812.0 (slice 4, MS12) it is one
+/// kind of building machine (<see cref="IBuildingMachine"/>), as a Chemistry works is: its log is the building's one log, which a works on the same
+/// building writes to as well.
 /// </remarks>
-public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, IMachineNotices
+public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, IMachineNotices, IBuildingMachine
 {
     /// <summary>The longest step the integrator takes, in hours (as the vehicles' default, 1.5 minutes).</summary>
     const double StepHoursUsed = 0.025;
@@ -197,6 +199,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
         loud = parent.GetComp<Phobos.Framework.Sounds.CompPhobosLoud>();
         EnsureStates();
         MapRegistry<CompPhobosMachine>.Add(parent.Map, this);
+        MapRegistry<IBuildingMachine>.Add(parent.Map, this);
         SettleSignals();
         if (HasServices) MapRegistry<IBuildingWork>.Add(parent.Map, service ??= new MachineService(this));
         if (PartKit != null) MapRegistry<IBuildingWork>.Add(parent.Map, partWork ??= new MachinePartWork(this));
@@ -207,6 +210,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
     {
         base.PostDeSpawn(map, mode);
         MapRegistry<CompPhobosMachine>.Remove(map, this);
+        MapRegistry<IBuildingMachine>.Remove(map, this);
         EndSignals();
         if (partWork != null) MapRegistry<IBuildingWork>.Remove(map, partWork);
         if (service == null) return;
@@ -729,6 +733,17 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
             }
         }
         if (shed) into.Add(quieted ? "PhobosFramework_MachineQuietLine".Translate().Resolve() : "PhobosFramework_MachineShedLine".Translate().Resolve());
+    }
+
+    // ---- As a building machine (IBuildingMachine, Framework 0.812.0) ----
+
+    public ThingWithComps Building => parent;
+
+    /// <summary>Every line of the building's log is one it can say, a works' excepted, which the works says first (<see cref="MachineLogWords.Of(ThingWithComps, MachineLine)"/>).</summary>
+    public bool Says(MachineLine line, out string? words)
+    {
+        words = MachineLogWords.Of(this, line);
+        return true;
     }
 
     void IMachineStageWatcher.StageChanged(MachineSystemState state, int q, StageSpec? old, StageSpec? entered, int index)

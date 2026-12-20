@@ -141,8 +141,14 @@ public class ITab_PhobosMachine : KitTab
         for (int i = lines.Count - 1; i >= 0 && shown < LogShown; i--, shown++)
         {
             MachineLine line = lines[i];
+            // Framework 0.812.0 (slice 4): the building's one log, a works' lines in it too, each said by the machine that wrote it.
+            if (MachineLogWords.Of(machine.parent, line) is not { } said)
+            {
+                shown--;
+                continue;
+            }
             string ago = "PhobosPlant_LogAgo".Translate((now - line.Tick).ToStringTicksToPeriod().Named("TIME")).Resolve();
-            string words = MachineLogWords.Of(machine, line) + " " + ago;
+            string words = said + " " + ago;
             using (new TextBlock(GameFont.Small, TextAnchor.UpperLeft))
             {
                 float h = Text.CalcHeight(words, width - 6f);
@@ -152,39 +158,6 @@ public class ITab_PhobosMachine : KitTab
         }
         return y + 8f;
     }
-}
-
-/// <summary>What a line of a building machine's log says (Framework 0.631.0): words only, from its Defs and the language files.</summary>
-public static class MachineLogWords
-{
-    public static string Of(CompPhobosMachine machine, MachineLine line)
-    {
-        switch (line.stage)
-        {
-            case MachineLine.FittedStage:
-                return "PhobosFramework_MachineLogFitted".Translate(PartLabel(line.system).Named("PART")).Resolve();
-            case MachineLine.TakenOutStage:
-                return "PhobosFramework_MachineLogTakenOut".Translate(PartLabel(line.system).Named("PART")).Resolve();
-            case MachineLine.ShedStage:
-                return "PhobosFramework_MachineLogShed".Translate().Resolve();
-            case MachineLine.BackStage:
-                return "PhobosFramework_MachineLogBack".Translate().Resolve();
-        }
-        QuantitySpec? quantity = null;
-        foreach (MachineSystemState state in machine.States)
-        {
-            if (state.Spec.defName != line.system) continue;
-            int index = state.Spec.QuantityIndex(line.quantity);
-            if (index >= 0) quantity = state.Spec.quantities[index];
-        }
-        string reading = quantity == null ? line.quantity : (quantity.detailLabel ?? quantity.label).CapitalizeFirst();
-        if (line.stage == MachineLine.ServicedStage) return "PhobosFramework_MachineLogServiced".Translate(reading.Named("READING")).Resolve();
-        if (quantity != null && line.stage >= 0 && line.stage < quantity.stages.Count)
-            return "PhobosFramework_MachineLogStage".Translate(reading.Named("READING"), quantity.stages[line.stage].label.Named("STAGE")).Resolve();
-        return "PhobosFramework_MachineLogNormal".Translate(reading.Named("READING")).Resolve();
-    }
-
-    static string PartLabel(string defName) => DefDatabase<ThingDef>.GetNamedSilentFail(defName)?.label ?? defName;
 }
 
 /// <summary>Gives every building of ours on the machine model its tab (MS11), so no Def has to list it (Framework 0.631.0).</summary>

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Machines;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Upgrades;
 using RimWorld;
@@ -10,9 +11,11 @@ namespace Phobos.Framework.Plants;
 /// <summary>
 /// The mending of a plant's parts (Framework 0.426.0; docs/development/building-systems.md, BS5): one at a time, by the same builders' jobs as an upgrade
 /// (<see cref="IBuildingWork"/>). Parts worn below a level the player sets are mended by themselves; any part may be asked for or left alone. A part in the heat of the
-/// plant waits until that has cooled, and holds up no other meanwhile.
+/// plant waits until that has cooled, and holds up no other meanwhile. Since Framework 0.812.0 (docs/development/machine-systems.md, slice 4) it is
+/// mended as any building machine is: the work and materials are <see cref="MendWork"/>'s, and which part comes next and what it takes
+/// <see cref="MendRule"/>'s, with every figure and saved name as before.
 /// </summary>
-public sealed class PlantMending : IBuildingWork
+public sealed class PlantMending : MendWork
 {
     /// <summary>The levels offered: 0 mends only what is asked for.</summary>
     public static readonly float[] Levels = { 0f, 0.25f, 0.5f, 0.75f };
@@ -22,10 +25,9 @@ public sealed class PlantMending : IBuildingWork
     float keepAbove = StartLevel;
     List<string> asked = new(), left = new();
 
-    /// <summary>The part at work, its health when the work was begun, and what has been brought and done.</summary>
+    /// <summary>The part at work, and its health when the work was begun; what has been brought and done is <see cref="MendWork"/>'s.</summary>
     string? current;
-    float begunHealth, workDone;
-    Dictionary<ThingDef, int> delivered = new();
+    float begunHealth;
 
     public PlantMending(CompPhobosPlant comp) => this.comp = comp;
 
@@ -79,7 +81,7 @@ public sealed class PlantMending : IBuildingWork
         if (comp.Run is not { } run || !comp.parent.Spawned) return;
         if (current != null && !CanBeTouched(current)) StopWork(comp.parent.Map);
         if (current != null) return;
-        int next = PlantMendRule.Next(Spec.parts.Count, run.HealthOf, part => asked.Contains(Spec.parts[part].key), part => left.Contains(Spec.parts[part].key),
+        int next = MendRule.Next(Spec.parts.Count, run.HealthOf, part => asked.Contains(Spec.parts[part].key), part => left.Contains(Spec.parts[part].key),
             part => CanBeTouched(Spec.parts[part].key), keepAbove);
         if (next < 0) return;
         current = Spec.parts[next].key;
@@ -87,15 +89,7 @@ public sealed class PlantMending : IBuildingWork
         workDone = 0f;
     }
 
-    /// <summary>Ends the work at hand and puts down what was brought for it.</summary>
-    public void StopWork(Map? map)
-    {
-        Dictionary<ThingDef, int> brought = delivered;
-        delivered = new Dictionary<ThingDef, int>();
-        current = null;
-        workDone = 0f;
-        if (map != null && brought.Count > 0) BuildingWorks.PutDown(brought, comp.parent.Position, map);
-    }
+    protected override void Cleared() => current = null;
 
     // ---- What it takes ----
 
@@ -106,27 +100,25 @@ public sealed class PlantMending : IBuildingWork
         if (ServiceOf(part) is not { } service) return needs;
         foreach (ThingDefCountClass line in service.costList)
         {
-            int count = PlantMendRule.Needs(line.count, health, service.whole);
+            int count = MendRule.Needs(line.count, health, service.whole);
             if (count > 0) needs.Add((line.thingDef, count));
         }
         return needs;
     }
 
-    float TotalWork => Service is { } service ? (float)PlantMendRule.Work(service.work, begunHealth, service.whole) : 0f;
+    float TotalWork => Service is { } service ? (float)MendRule.Work(service.work, begunHealth, service.whole) : 0f;
 
     // ---- As the builders' jobs see it ----
 
-    ThingWithComps IBuildingWork.Building => comp.parent;
-    public int SkillNeeded => Service?.constructionSkill ?? 0;
-    public float Progress => BuildingUpgradeRule.Progress(workDone, TotalWork);
-    public bool ReadyForWork => current != null && Missing().Count == 0 && CanBeTouched(current);
+    public override ThingWithComps Building => comp.parent;
+    public override int SkillNeeded => Service?.constructionSkill ?? 0;
+    public override float Progress => BuildingUpgradeRule.Progress(workDone, TotalWork);
+    public override bool ReadyForWork => current != null && Missing().Count == 0 && CanBeTouched(current);
 
-    public List<(ThingDef what, int count)> Missing() =>
-        current == null ? new List<(ThingDef, int)>() : BuildingUpgradeRule.Missing(Needs(current, begunHealth), what => delivered.TryGetValue(what, out int count) ? count : 0);
+    public override List<(ThingDef what, int count)> Missing() =>
+        current == null ? new List<(ThingDef, int)>() : MissingOf(Needs(current, begunHealth));
 
-    void IBuildingWork.Brought(ThingDef what, int count) => delivered[what] = (delivered.TryGetValue(what, out int had) ? had : 0) + count;
-
-    bool IBuildingWork.Work(Pawn pawn, float amount)
+    public override bool Work(Pawn pawn, float amount)
     {
         if (!ReadyForWork) return false;
         workDone += amount;
@@ -142,20 +134,18 @@ public sealed class PlantMending : IBuildingWork
         if (Seen.Wants("framework.plant-mended", comp.parent)) Seen.Note("framework.plant-mended", comp.parent, service.part + " from " + begunHealth.ToStringPercent(), service.whole ? "changed whole" : service.coolVessel == "" ? "at work" : "cooled");
         asked.Remove(service.part);
         left.Remove(service.part);
-        delivered.Clear();
-        comp.Log.Add(Find.TickManager.TicksGame, service.part, -1);
+        Finished();
+        comp.LogMended(service.part);
         if (service.whole)
         {
             var back = new Dictionary<ThingDef, int>();
             foreach (ThingDefCountClass line in service.costList)
             {
-                int count = PlantMendRule.GivesBack(line.count, service.givesBack);
+                int count = MendRule.GivesBack(line.count, service.givesBack);
                 if (count > 0) back[line.thingDef] = count;
             }
             BuildingWorks.PutDown(back, comp.parent.Position, comp.parent.Map);
         }
-        current = null;
-        workDone = 0f;
         Look();
     }
 
@@ -202,13 +192,10 @@ public sealed class PlantMending : IBuildingWork
         Scribe_Collections.Look(ref left, "PhobosPlant_left", LookMode.Value);
         Scribe_Values.Look(ref current, "PhobosPlant_mending");
         Scribe_Values.Look(ref begunHealth, "PhobosPlant_mendingHealth");
-        Scribe_Values.Look(ref workDone, "PhobosPlant_mendingWork");
-        Scribe_Collections.Look(ref delivered, "PhobosPlant_mendingBrought", LookMode.Def, LookMode.Value);
+        ExposeWork("PhobosPlant_mendingWork", "PhobosPlant_mendingBrought");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         asked ??= new List<string>();
         left ??= new List<string>();
-        delivered ??= new Dictionary<ThingDef, int>();
-        delivered.RemoveAll(pair => pair.Key == null);
         // A part the plant no longer has.
         if (current != null && ServiceOf(current) == null) current = null;
     }

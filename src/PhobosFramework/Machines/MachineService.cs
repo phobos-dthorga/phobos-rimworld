@@ -10,18 +10,24 @@ namespace Phobos.Framework.Machines;
 /// <summary>
 /// A builder's service to a building's machine (Framework 0.629.0; docs/development/machine-systems.md, MS4 and MS9): once a reading has gone
 /// past its service's level, a builder with the skill brings what it takes and sets it right, by the same builders' jobs as an upgrade or a
-/// plant's mending (<see cref="IBuildingWork"/>). One service at a time, the first wanted in the order the Defs list them.
+/// plant's mending (<see cref="IBuildingWork"/>). One service at a time, the first wanted in the order the Defs list them. Since Framework 0.812.0
+/// (slice 4) it is mended as a plant's part is: the work and materials are <see cref="MendWork"/>'s, and which service comes next and what it takes
+/// are <see cref="MendRule"/>'s, a service being authored as the whole job, so it takes all its cost and work, as before.
 /// </summary>
-public sealed class MachineService : IBuildingWork, IExposable
+public sealed class MachineService : MendWork, IExposable
 {
     readonly CompPhobosMachine comp;
     /// <summary>The service at work: its system's defName and its index there; none while empty.</summary>
     string system = "";
     int index = -1;
-    float workDone;
-    Dictionary<ThingDef, int> delivered = new();
 
     public MachineService(CompPhobosMachine comp) => this.comp = comp;
+
+    /// <summary>A service is the whole job: its materials as its Def lists them (<see cref="MendRule.Needs"/>, changed whole).</summary>
+    static int Needs(ThingDefCountClass line) => MendRule.Needs(line.count, 0, whole: true);
+
+    /// <summary>Its work, all of it (<see cref="MendRule.Work"/>, changed whole).</summary>
+    static float WorkOf(MachineServiceSpec spec) => (float)MendRule.Work(spec.work, 0, whole: true);
 
     /// <summary>The service at work, and the state it serves.</summary>
     (MachineServiceSpec spec, MachineSystemState state, int quantity)? Current
@@ -73,27 +79,19 @@ public sealed class MachineService : IBuildingWork, IExposable
         foreach (MachineSystemState state in comp.States)
         {
             if (state.Spec is not PhobosBuildingSystemDef def) continue;
-            for (int i = 0; i < def.services.Count; i++)
-            {
-                int quantity = def.QuantityIndex(def.services[i].quantity);
-                if (quantity < 0 || !Wants(def.services[i], state, quantity)) continue;
-                system = def.defName;
-                index = i;
-                workDone = 0f;
-                return;
-            }
+            int first = MendRule.First(def.services.Count, i => def.QuantityIndex(def.services[i].quantity) is >= 0 and var quantity && Wants(def.services[i], state, quantity));
+            if (first < 0) continue;
+            system = def.defName;
+            index = first;
+            workDone = 0f;
+            return;
         }
     }
 
-    /// <summary>Ends the work at hand and puts down what was brought for it.</summary>
-    public void StopWork(Map? map)
+    protected override void Cleared()
     {
-        Dictionary<ThingDef, int> brought = delivered;
-        delivered = new Dictionary<ThingDef, int>();
         system = "";
         index = -1;
-        workDone = 0f;
-        if (map != null && brought.Count > 0) BuildingWorks.PutDown(brought, comp.parent.Position, map);
     }
 
     /// <summary>The machine's line about it: what is wanted, and what it still waits for.</summary>
@@ -111,14 +109,14 @@ public sealed class MachineService : IBuildingWork, IExposable
 
     // ---- As the builders' jobs see it ----
 
-    ThingWithComps IBuildingWork.Building => comp.parent;
+    public override ThingWithComps Building => comp.parent;
 
-    public int SkillNeeded => Current?.spec.constructionSkill ?? 0;
+    public override int SkillNeeded => Current?.spec.constructionSkill ?? 0;
 
-    public float Progress => Current is { } current ? BuildingUpgradeRule.Progress(workDone, current.spec.work) : 0f;
+    public override float Progress => Current is { } current ? BuildingUpgradeRule.Progress(workDone, WorkOf(current.spec)) : 0f;
 
     /// <summary>Ready for the builders at the hatch: a large repair done inside (<see cref="Inside"/>) never is, as its work is the team's inside.</summary>
-    public bool ReadyForWork => Current != null && !Inside && AllBrought;
+    public override bool ReadyForWork => Current != null && !Inside && AllBrought;
 
     /// <summary>
     /// Whether everything for the work at hand is brought: <see cref="Missing"/> with nothing missing, without making its lists (fault-read
@@ -131,22 +129,20 @@ public sealed class MachineService : IBuildingWork, IExposable
             if (Current is not { } current) return true;
             List<ThingDefCountClass> cost = current.spec.costList;
             for (int i = 0; i < cost.Count; i++)
-                if ((delivered.TryGetValue(cost[i].thingDef, out int count) ? count : 0) < cost[i].count) return false;
+                if (Delivered(cost[i].thingDef) < Needs(cost[i])) return false;
             return true;
         }
     }
 
-    public List<(ThingDef what, int count)> Missing()
+    public override List<(ThingDef what, int count)> Missing()
     {
         if (Current is not { } current) return new List<(ThingDef, int)>();
         var cost = new List<(ThingDef, int)>();
-        foreach (ThingDefCountClass line in current.spec.costList) cost.Add((line.thingDef, line.count));
-        return BuildingUpgradeRule.Missing(cost, what => delivered.TryGetValue(what, out int count) ? count : 0);
+        foreach (ThingDefCountClass line in current.spec.costList) cost.Add((line.thingDef, Needs(line)));
+        return MissingOf(cost);
     }
 
-    void IBuildingWork.Brought(ThingDef what, int count) => delivered[what] = (delivered.TryGetValue(what, out int had) ? had : 0) + count;
-
-    bool IBuildingWork.Work(Pawn pawn, float amount) => ReadyForWork && Add(amount, false);
+    public override bool Work(Pawn pawn, float amount) => ReadyForWork && Add(amount, false);
 
     /// <summary>
     /// A colonist's work on a large repair, from inside the machine (WR9, WR10): everyone inside adds to the same figure, the service's own,
@@ -158,14 +154,11 @@ public sealed class MachineService : IBuildingWork, IExposable
     {
         if (Current is not { } current) return false;
         workDone += amount;
-        if (workDone < current.spec.work) return false;
+        if (workDone < WorkOf(current.spec)) return false;
         if (Seen.Wants("machines.serviced", comp.parent)) Seen.Note("machines.serviced", comp.parent, current.spec.quantity + " from " + ((float)current.state.values[current.quantity]).ToStringPercent());
         if (inside && Seen.Wants("walk-in.repaired", comp.parent, current.spec.quantity))
             Seen.Note("walk-in.repaired", comp.parent, current.spec.label, current.spec.quantity);
-        delivered.Clear();
-        system = "";
-        index = -1;
-        workDone = 0f;
+        Finished();
         comp.Serviced(current.state, current.quantity, current.spec.value);
         // Framework 0.784.0: what else the service puts right (new hoses come filled).
         foreach (MachineRestore also in current.spec.alsoRestores)
@@ -180,8 +173,6 @@ public sealed class MachineService : IBuildingWork, IExposable
     {
         Scribe_Values.Look(ref system, "system", "");
         Scribe_Values.Look(ref index, "index", -1);
-        Scribe_Values.Look(ref workDone, "workDone");
-        Scribe_Collections.Look(ref delivered, "delivered", LookMode.Def, LookMode.Value);
-        if (Scribe.mode == LoadSaveMode.PostLoadInit) delivered ??= new Dictionary<ThingDef, int>();
+        ExposeWork("workDone", "delivered");
     }
 }

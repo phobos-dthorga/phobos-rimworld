@@ -841,6 +841,9 @@
       "working now": ["factory.bay-sparks"],
       "its sparks drawn": [{"key": "framework.work-looks", "variant": "PhobosFactory_AutomatedFabricationBay"}]
     }},
+    "2855": ["framework.plant-old-log"],
+    "2856": ["framework.plant-shared-log"],
+    "2857": ["framework.report-machine"],
     "2819": {"parts": {
       "the heater": [{"key": "framework.work-looks", "variant": "PhobosCamp_Heater"}],
       "the kitchen box": [{"key": "framework.work-looks", "variant": "PhobosCamp_KitchenBox"}]

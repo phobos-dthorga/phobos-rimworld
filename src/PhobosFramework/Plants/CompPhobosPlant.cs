@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using Phobos.Framework.Effects;
 using Phobos.Framework.Environment;
+using Phobos.Framework.Machines;
 using Phobos.Framework.Persistence;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Upgrades;
@@ -38,8 +39,11 @@ public class CompProperties_PhobosPlant : CompProperties
 /// A building's works, run once every 250 ticks (Framework 0.423.0; docs/development/building-systems.md, BS2 and BS13). The sums are <see cref="PlantRun"/>'s;
 /// this gives them the weather or the room's heat, the power, the fitted upgrades and their place in the save, and gives back to the room the heat they lose. A plant
 /// without power still keeps its heat and runs what needs none. It asks for no more power than it last used, so a works at rest takes only its idle draw.
+/// Since Framework 0.812.0 (docs/development/machine-systems.md, slice 4, MS12) a works is one kind of building machine (<see cref="IBuildingMachine"/>):
+/// named by the one alert, its lines in the building's one log (<see cref="MachineLog{TLine}"/>, shared with a machine on the model where the building has
+/// one), and its parts mended by the one rule (<see cref="MendRule"/>). Its sums stay <see cref="PlantRun"/>'s, and its painted cutaway stays.
 /// </summary>
-public class CompPhobosPlant : ThingComp, ISteadyLook
+public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
 {
     /// <summary>How long a plant left unlooked at is worked out for at most, hours; longer away, it has gone cold (a building packed up and set down again).</summary>
     const double MostHours = 1;
@@ -127,8 +131,45 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     public ReadingStage? Stage(int reading) => reading < stages.Length && stages[reading] >= 0 ? Readings[reading].stages[stages[reading]] : null;
     /// <summary>Two days of a reading, a sample a look.</summary>
     public HistoryRing? History(int reading) => reading < histories.Length ? histories[reading] : null;
-    /// <summary>What has happened to it, newest first.</summary>
-    public readonly PlantLog Log = new();
+    /// <summary>What a line of the building's log holds in its system's place when a works wrote it (Framework 0.812.0): a building has one works at most.</summary>
+    public const string LogSystem = "PhobosPlant";
+
+    /// <summary>
+    /// Its own log, as many lines as a works always kept, every one (the plant's log since Framework 0.427.0): used where the building has no machine on
+    /// the model, whose log it shares otherwise.
+    /// </summary>
+    readonly MachineLog<MachineLine> ownLog = new(PlantLog.Most);
+    /// <summary>The log as saved before Framework 0.812.0 (<c>PhobosPlant_log</c>), read once and put into the one log after the load.</summary>
+    List<string>? oldLog;
+    /// <summary>A cache of the building's own comp, found again after a load; not saved.</summary>
+    [Unsaved]
+    CompPhobosMachine? model;
+    [Unsaved]
+    bool modelFound;
+
+    /// <summary>The machine on the shared model the building also carries (a generator hall with a day tank), or null.</summary>
+    CompPhobosMachine? Model
+    {
+        get
+        {
+            if (modelFound || parent == null) return model;
+            modelFound = true;
+            return model = parent.GetComp<CompPhobosMachine>();
+        }
+    }
+
+    /// <summary>The building's one log, oldest first: the machine's where it has one, else the works' own.</summary>
+    public MachineLog<MachineLine> Log => Model?.Log ?? ownLog;
+
+    /// <summary>A reading came into a stage, or (<see cref="MachineLine.ServicedStage"/>) a part was mended or tended: recorded in the building's one log.</summary>
+    void Record(string key, int stage)
+    {
+        int now = Find.TickManager.TicksGame;
+        Log.Record(new MachineLine(now, LogSystem, key, stage), now);
+    }
+
+    /// <summary>A part was mended or set right again (<see cref="PlantMending"/>, <see cref="PlantTending"/>).</summary>
+    public void LogMended(string part) => Record(part, MachineLine.ServicedStage);
     /// <summary>What stopped each link at the last look; nothing is kept in the save, as the next look finds it again.</summary>
     [Unsaved]
     string?[] linkTrouble = Array.Empty<string?>();
@@ -488,6 +529,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         if (lookedTick < 0 || !respawningAfterLoad) lookedTick = Find.TickManager.TicksGame;
         MapRegistry<ISteadyLook>.Add(parent.Map, this);
         MapRegistry<CompPhobosPlant>.Add(parent.Map, this);
+        MapRegistry<IBuildingMachine>.Add(parent.Map, this);
         MapRegistry<IBuildingWork>.Add(parent.Map, Mending);
         foreach (PipeKind kind in PipeKinds) MapComponent_PhobosPipes.For(parent.Map, kind).Add(this);
         if (looks is { Puffs: true }) MapComponent_PhobosFx.For(parent.Map)?.AddSource(parent, looks);
@@ -497,6 +539,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
     {
         MapRegistry<ISteadyLook>.Remove(map, this);
         MapRegistry<CompPhobosPlant>.Remove(map, this);
+        MapRegistry<IBuildingMachine>.Remove(map, this);
         MapRegistry<IBuildingWork>.Remove(map, Mending);
         Mending.StopWork(map);
         sounds?.End();
@@ -594,7 +637,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         if (now != was) stageSince[reading] = lookedTick;
         // The first look after a load finds the stage it was in; it does not enter it.
         if (was == NotRead || now == was || now < 0) return;
-        if (spec.stages[now].entered != "") Log.Add(lookedTick, spec.key, now);
+        if (spec.stages[now].entered != "") Record(spec.key, now);
         if (spec.stages[now].level == ReadingLevel.Trouble && HasPower) sounds?.Moment(PlantSoundKind.Trips);
     }
 
@@ -618,17 +661,54 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         return null;
     }
 
-    /// <summary>A line of the log in words, or null for one about something the plant no longer has.</summary>
-    public string? Words(PlantLog.Line line)
+    // ---- As a building machine (IBuildingMachine) ----
+
+    public ThingWithComps Building => parent;
+
+    /// <summary>What needs seeing to, for the one alert: at most one sentence, as a works has always said (<see cref="Trouble"/>).</summary>
+    public void Troubles(List<string> into)
     {
-        PlantSpec spec = Props.plant!.plant;
-        if (line.Stage >= 0)
+        if (parent.Faction == Faction.OfPlayer && Trouble() is { } trouble) into.Add(trouble);
+    }
+
+    /// <summary>A line of the building's log in words, if the works wrote it; null words for one about something the plant no longer has.</summary>
+    public bool Says(MachineLine line, out string? words)
+    {
+        words = null;
+        if (line.system != LogSystem) return false;
+        if (Props.plant is not { } def) return true;
+        PlantSpec spec = def.plant;
+        if (line.stage >= 0)
         {
-            int reading = spec.Reading(line.Key);
-            return reading >= 0 && line.Stage < spec.readings[reading].stages.Count ? spec.readings[reading].stages[line.Stage].entered : null;
+            int reading = spec.Reading(line.quantity);
+            if (reading >= 0 && line.stage < spec.readings[reading].stages.Count) words = spec.readings[reading].stages[line.stage].entered;
+            return true;
         }
-        int part = spec.Part(line.Key);
-        return part < 0 ? null : (Tending.Is(line.Key) ? "PhobosPlant_LogTended" : "PhobosPlant_LogMended").Translate(spec.parts[part].label.Named("PART")).Resolve();
+        int part = spec.Part(line.quantity);
+        if (part >= 0) words = (Tending.Is(line.quantity) ? "PhobosPlant_LogTended" : "PhobosPlant_LogMended").Translate(spec.parts[part].label.Named("PART")).Resolve();
+        return true;
+    }
+
+    /// <summary>The log as saved before Framework 0.812.0, put into the building's one log, each line where it falls by time; a part's line as a service done.</summary>
+    void TakeInOldLog()
+    {
+        if (oldLog == null) return;
+        var old = new PlantLog();
+        old.Read(oldLog);
+        oldLog = null;
+        if (old.Lines.Count == 0) return;
+        MachineLog<MachineLine> log = Log;
+        var merged = new List<MachineLine>(log.lines ?? new List<MachineLine>());
+        for (int i = old.Lines.Count - 1; i >= 0; i--)
+        {
+            PlantLog.Line line = old.Lines[i];
+            merged.Add(new MachineLine(line.Tick, LogSystem, line.Key, line.Stage >= 0 ? line.Stage : MachineLine.ServicedStage));
+        }
+        // Stable, so lines of the same tick keep the order they had.
+        var ordered = merged.OrderBy(line => line.Tick).ToList();
+        log.lines ??= new List<MachineLine>();
+        log.Load(ordered);
+        if (Seen.Wants("framework.plant-old-log", parent)) Seen.Note("framework.plant-old-log", parent, old.Lines.Count + " lines", parent.def.defName);
     }
 
     public override void PostDraw()
@@ -798,9 +878,19 @@ public class CompPhobosPlant : ThingComp, ISteadyLook
         }
         Mending.ExposeData();
         Tending.ExposeData();
-        List<string>? log = Scribe.mode == LoadSaveMode.Saving ? Log.Write() : null;
-        Scribe_Collections.Look(ref log, "PhobosPlant_log", LookMode.Value);
-        if (Scribe.mode == LoadSaveMode.LoadingVars && log != null) Log.Read(log);
+        // The one log (Framework 0.812.0): saved where a machine on the model saves its own, by the machine where the building has one, else by the works.
+        // The old key is only ever read, once, and the lines it held go into the one log after the load.
+        if (Scribe.mode != LoadSaveMode.Saving) Scribe_Collections.Look(ref oldLog, "PhobosPlant_log", LookMode.Value);
+        if (Model == null)
+        {
+            Scribe_Collections.Look(ref ownLog.lines, "PhobosMachine_Log", LookMode.Deep);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                ownLog.lines ??= new List<MachineLine>();
+                ownLog.lines.RemoveAll(line => line == null);
+            }
+        }
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) TakeInOldLog();
         List<string>? lines = Scribe.mode == LoadSaveMode.Saving && run != null ? PlantRecord.Write(run) : saved;
         Scribe_Collections.Look(ref lines, "PhobosPlant_state", LookMode.Value);
         if (Scribe.mode != LoadSaveMode.Saving) saved = lines;
