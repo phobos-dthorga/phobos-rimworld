@@ -4,6 +4,27 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-20 - Draft
+
+Slice sub-pe-s4 of the strategic submarine's people (docs/development/strategic-submarine-people.md, SB34, SB36, PE13, PE14, PE16 to PE19),
+on the owner's go of 16 Dec 2026, with D'thorga Framework 0.822.0: her comforts and a daylight panel, on land too, and her riders held to her
+deck's air. Sizes, costs, power and joy figures are the agent's, for the owner to revise; the pool's water follows the Typhoon's pool as
+given. Their pictures are the game's own, tinted, until the owner picks from a paid request. Two cards ask the owner about choices made
+(pe-daylight-under-rock, pe-riders-which-boats). One setting is new: **Months below weigh on her crew**, on.
+
+### Added
+
+- **A plunge pool, a sauna and a gym corner**, each recreation of its own kind, aboard her or on land. The pool's 16 tonnes of water count
+  in her weight, and its pump in her noise; the sauna heats its room.
+- **A forest panel** for a mess or a lounge, for beauty.
+- **A daylight panel**: people in its light, in its own room, recover from cabin fever as if outdoors under a roof, at 1,200 W.
+- **Riding in her below the surface, her crew miss the open air**, as anyone indoors does, instead of being treated as outdoors. Surfaced,
+  they get the open sky. The setting **Months below weigh on her crew** turns it off.
+
+### Save compatibility
+
+- Safe mid-game. Nothing changes until one is built, or until a boat of hers dives with riders aboard.
+
 ## [0.13.0] - 2026-12-20 - Draft
 
 Slice sub-pe-s2 of the strategic submarine's people (docs/development/strategic-submarine-people.md, SB32, PE4 to PE11), on the owner's go

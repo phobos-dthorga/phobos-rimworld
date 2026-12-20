@@ -958,7 +958,7 @@
     {
       "id": "sub-pe-s4",
       "name": "Daylight and comforts, on land too",
-      "touches": ["src/PhobosFramework/Mood/", "src/PhobosFramework.Vehicles/LifeAboard/"],
+      "touches": ["src/PhobosFramework/Mood/", "src/PhobosSubmarines/HerDeck.cs", "mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/Comforts.xml"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -971,6 +971,16 @@
         "SB34",
         "SB36",
         "PE13-PE20"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.822.0"
+        },
+        {
+          "mod": "D'thorga Submarines",
+          "version": "0.14.0"
+        }
       ]
     },
     {

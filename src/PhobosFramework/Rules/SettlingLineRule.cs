@@ -52,6 +52,20 @@ public static class SettlingLineRule
         return Math.Min(start, Math.Max(start + change, OutdoorsThinRoofFloor));
     }
 
+    /// <summary>The share of a day's rate the game's need moves at each of its steps, every 150 ticks [C: Need_Outdoors, 0.0025].</summary>
+    public const double OutdoorsStepShare = 0.0025;
+
+    /// <summary>
+    /// One step of the need for the outdoors at a rate a day (Framework 0.822.0; PE18, PE19), as the game's own step moves it [C]: a fall is a
+    /// fifth in bed and never goes below <paramref name="floor"/> (nor lifts a level already under it); a rise stops at 1.
+    /// </summary>
+    public static double OutdoorsStep(double level, double perDay, bool inBed, double floor)
+    {
+        double change = (perDay < 0 && inBed ? perDay * OutdoorsInBedShare : perDay) * OutdoorsStepShare;
+        if (change < 0) return Math.Min(level, Math.Max(level + change, floor));
+        return Math.Min(level + change, 1);
+    }
+
     // ---- Rest (PE22) ----
 
     /// <summary>Rest gained an hour asleep in a bed of full effectiveness [C: 0.005714286 each 150 ticks, 2,500 ticks an hour].</summary>

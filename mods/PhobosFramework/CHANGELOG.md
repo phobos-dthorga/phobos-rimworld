@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.822.0] - 2026-12-20 - Draft
+
+Slice sub-pe-s4 of the strategic submarine's people (docs/development/strategic-submarine-people.md, PE18 and PE19), on the owner's go of
+16 Dec 2026, with D'thorga Submarines 0.14.0: the daylight panel's room and the need for the outdoors where the game's own sum cannot see
+the place. The step is the game's own sum, read from RimWorld 1.7; that a panel works under rock too is the agent's choice, asked on card
+pe-daylight-under-rock. No setting of the Framework's is new or changed.
+
+### Added
+
+- **A daylight room**: people in a daylight panel's light, in its own room, recover from cabin fever as if outdoors under a roof.
+
+### For modders
+
+- **CompPhobosDaylight and OutdoorsRates**: any building may carry a daylight comp (its radius; its power is the price). A mod that knows
+  where an off-map person is (a rider in a boat below the surface) registers a rate a day with OutdoorsRates.RegisterUnspawned; the game's
+  own sum stands for everyone else. SettlingLineRule.OutdoorsStep is the game's own step at any rate.
+
+### Save compatibility
+
+- Safe mid-game. Nothing changes until a daylight panel is built.
+
 ## [0.820.0] - 2026-12-20 - Draft
 
 Slice wi-s3.2 of world industry (docs/development/world-industry-slice-3.md, piece 2, IN1 to IN4 and IN6), on the owner's go for slice 3 of

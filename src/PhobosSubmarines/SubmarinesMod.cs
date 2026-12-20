@@ -15,10 +15,17 @@ public class SubmarinesSettings : ModSettings
     /// </summary>
     public BuildPace buildPace = BuildPace.Normal;
 
+    /// <summary>
+    /// "Months below weigh on her crew" (0.14.0; docs/development/strategic-submarine-people.md, PE18, "Settings with their risk": low risk,
+    /// on): her riders below the surface get her deck's air for the need for the outdoors, not the game's open sky. Mood, slowly, never life.
+    /// </summary>
+    public bool monthsBelow = true;
+
     public override void ExposeData()
     {
         base.ExposeData();
         Scribe_Values.Look(ref buildPace, "PhobosSubmarines_BuildPace", BuildPace.Normal);
+        Scribe_Values.Look(ref monthsBelow, "PhobosSubmarines_MonthsBelow", true);
     }
 }
 
@@ -32,7 +39,7 @@ public class SubmarinesMod : SettingsBookMod
     public const string PackageId = "PhobosDthorga.Submarines";
     /// <summary>The Harmony ID is the packageId; never change it once the mod is published. Nothing is patched yet.</summary>
     public const string HarmonyId = PackageId;
-    public const string ModVersion = "0.13.0";
+    public const string ModVersion = "0.14.0";
     public const string LogPrefix = "[D'thorga Submarines]";
 
     public static readonly Phobos.Logging.PhobosLog Logger = Framework.Logging.Logs.For("D'thorga Submarines");
@@ -51,9 +58,12 @@ public class SubmarinesMod : SettingsBookMod
         Settings = GetSettings<SubmarinesSettings>();
         LongEventHandler.ExecuteWhenFinished(() => new LoadReport(LogPrefix, ModVersion).On("measuring hull").On("her tubes").On("her stages").Log());
         LongEventHandler.ExecuteWhenFinished(ApplyPace);
+        HerDeck.Register();
         Framework.Setup.SetupSettings.Choice("submarines.buildPace", this, () => "PhobosSubmarines_SettingBuildPace".Translate(),
             () => "PhobosSubmarines_SettingBuildPaceDesc".Translate(), () => Settings.buildPace, x => Settings.buildPace = x, BuildPace.Normal,
             (BuildPace[])System.Enum.GetValues(typeof(BuildPace)), x => ("PhobosSubmarines_BuildPace" + x).Translate());
+        Framework.Setup.SetupSettings.Tick("submarines.monthsBelow", this, () => "PhobosSubmarines_SettingMonthsBelow".Translate(),
+            () => "PhobosSubmarines_SettingMonthsBelowDesc".Translate(), () => Settings.monthsBelow, x => Settings.monthsBelow = x, true);
     }
 
     /// <summary>Saves the settings, then gives her stages the pace chosen, so it takes effect without a restart.</summary>
@@ -78,5 +88,7 @@ public class SubmarinesMod : SettingsBookMod
         list.Radio("PhobosSubmarines_SettingBuildPace".Translate(), ref s.buildPace, BuildPace.Normal, (BuildPace[])System.Enum.GetValues(typeof(BuildPace)),
             x => ("PhobosSubmarines_BuildPace" + x).Translate(), x => ("PhobosSubmarines_BuildPace" + x + "Desc").Translate(),
             "PhobosSubmarines_SettingBuildPaceDesc".Translate());
+        list.Section("PhobosSubmarines_SectionCrew".Translate());
+        list.Check("PhobosSubmarines_SettingMonthsBelow".Translate(), ref s.monthsBelow, true, "PhobosSubmarines_SettingMonthsBelowDesc".Translate());
     }
 }

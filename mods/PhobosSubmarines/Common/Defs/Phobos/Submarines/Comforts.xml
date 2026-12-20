@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Her comforts and the daylight panel (Submarines 0.14.0; docs/development/strategic-submarine-people.md, PE13 and PE19, slice sub-pe-s4).
+    Things the player builds on her free floor, or anywhere else: the slice is "on land too". Each comfort is a recreation source of the game's
+    own kind (a JoyKindDef with a JoyGiverDef), so the game's own recreation and its tolerance for one kind work with them as with a chess
+    table. Sizes, costs, power and the joy figures are the agent's [A], for the owner to revise; the pool's water is 4 by 2 by 2 metres of the
+    Typhoon's pool, as given [S, disputed], so about 16 tonnes, counted in her weight by her census.
+    Pictures: each borrows one of the game's own, tinted, until the owner picks paid art (assets/phobos-submarines/requests/comforts-paid.json).
+  -->
+
+  <JoyKindDef>
+    <defName>PhobosSubmarines_Swimming</defName>
+    <label>swimming</label>
+  </JoyKindDef>
+  <JoyKindDef>
+    <defName>PhobosSubmarines_Sauna</defName>
+    <label>sauna</label>
+  </JoyKindDef>
+  <JoyKindDef>
+    <defName>PhobosSubmarines_Exercise</defName>
+    <label>exercise</label>
+  </JoyKindDef>
+
+  <JobDef>
+    <defName>PhobosSubmarines_Swim</defName>
+    <driverClass>JobDriver_WatchBuilding</driverClass>
+    <reportString>swimming.</reportString>
+    <joyDuration>3000</joyDuration>
+    <joyMaxParticipants>2</joyMaxParticipants>
+    <joyKind>PhobosSubmarines_Swimming</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+  <JobDef>
+    <defName>PhobosSubmarines_SitInSauna</defName>
+    <driverClass>JobDriver_WatchBuilding</driverClass>
+    <reportString>sitting in the sauna.</reportString>
+    <joyDuration>3000</joyDuration>
+    <joyMaxParticipants>3</joyMaxParticipants>
+    <joyKind>PhobosSubmarines_Sauna</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+  <JobDef>
+    <defName>PhobosSubmarines_WorkOut</defName>
+    <driverClass>JobDriver_WatchBuilding</driverClass>
+    <reportString>working out.</reportString>
+    <joyDuration>3000</joyDuration>
+    <joyMaxParticipants>1</joyMaxParticipants>
+    <joySkill>Melee</joySkill>
+    <joyXpPerTick>0.002</joyXpPerTick>
+    <joyKind>PhobosSubmarines_Exercise</joyKind>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>PhobosSubmarines_Swim</defName>
+    <giverClass>JoyGiver_InteractBuildingInteractionCell</giverClass>
+    <baseChance>2</baseChance>
+    <thingDefs>
+      <li>PhobosSubmarines_Pool</li>
+    </thingDefs>
+    <jobDef>PhobosSubmarines_Swim</jobDef>
+    <joyKind>PhobosSubmarines_Swimming</joyKind>
+    <requiredCapacities>
+      <li>Moving</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+  <JoyGiverDef>
+    <defName>PhobosSubmarines_SitInSauna</defName>
+    <giverClass>JoyGiver_InteractBuildingInteractionCell</giverClass>
+    <baseChance>2</baseChance>
+    <thingDefs>
+      <li>PhobosSubmarines_Sauna</li>
+    </thingDefs>
+    <jobDef>PhobosSubmarines_SitInSauna</jobDef>
+    <joyKind>PhobosSubmarines_Sauna</joyKind>
+  </JoyGiverDef>
+  <JoyGiverDef>
+    <defName>PhobosSubmarines_WorkOut</defName>
+    <giverClass>JoyGiver_InteractBuildingInteractionCell</giverClass>
+    <baseChance>2</baseChance>
+    <thingDefs>
+      <li>PhobosSubmarines_Gym</li>
+    </thingDefs>
+    <jobDef>PhobosSubmarines_WorkOut</jobDef>
+    <joyKind>PhobosSubmarines_Exercise</joyKind>
+    <requiredCapacities>
+      <li>Moving</li>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <ThingDef Name="PhobosSubmarines_ComfortBase" ParentName="BuildingBase" Abstract="True">
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>true</rotatable>
+    <designationCategory>Joy</designationCategory>
+    <techLevel>Industrial</techLevel>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <passability>Impassable</passability>
+    <thingCategories>
+      <li>BuildingsJoy</li>
+    </thingCategories>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_ComfortBase">
+    <defName>PhobosSubmarines_Pool</defName>
+    <label>plunge pool</label>
+    <description>A small steel-lined pool, two metres deep, with a pump that keeps its water moving and clean. Someone who swims a few lengths comes out feeling better. Its water weighs about sixteen tonnes, which matters aboard a boat.</description>
+    <graphicData>
+      <texPath>Things/Building/Production/HydroponicsBasin</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3, 2)</drawSize>
+      <color>(90, 150, 190)</color>
+    </graphicData>
+    <size>(3, 2)</size>
+    <fillPercent>0.3</fillPercent>
+    <researchPrerequisites>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>4</Beauty>
+      <Mass>16000</Mass>
+      <JoyGainFactor>1.1</JoyGainFactor>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>200</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="Phobos.Framework.Sounds.CompProperties_PhobosLoud">
+        <!-- A small circulation pump [A]: quiet, but she hears it. -->
+        <decibels>55</decibels>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_ComfortBase">
+    <defName>PhobosSubmarines_Sauna</defName>
+    <label>sauna</label>
+    <description>A small wood-lined room with a hot stove and slatted benches. A few people sweat in it together and come out at ease. Its heater draws a great deal of power, and its heat goes into the room around it.</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Shelf</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2, 2)</drawSize>
+      <color>(170, 120, 80)</color>
+    </graphicData>
+    <size>(2, 2)</size>
+    <fillPercent>1</fillPercent>
+    <researchPrerequisites>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <costList>
+      <WoodLog>80</WoodLog>
+      <Steel>30</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>4000</WorkToBuild>
+      <Flammability>1</Flammability>
+      <Beauty>3</Beauty>
+      <Mass>400</Mass>
+      <JoyGainFactor>1.1</JoyGainFactor>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>6000</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_HeatPusher">
+        <compClass>CompHeatPusherPowered</compClass>
+        <heatPerSecond>6</heatPerSecond>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="PhobosSubmarines_ComfortBase">
+    <defName>PhobosSubmarines_Gym</defName>
+    <label>gym corner</label>
+    <description>A rowing machine, a bench and a rack of weights bolted to the deck. Someone who works out here keeps their strength and their temper.</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Table2x2</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2, 2)</drawSize>
+      <color>(120, 120, 130)</color>
+    </graphicData>
+    <size>(2, 2)</size>
+    <fillPercent>0.4</fillPercent>
+    <costList>
+      <Steel>60</Steel>
+    </costList>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>2500</WorkToBuild>
+      <Flammability>0.2</Flammability>
+      <Mass>250</Mass>
+      <JoyGainFactor>1</JoyGainFactor>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosSubmarines_LoungeWall</defName>
+    <label>forest panel</label>
+    <description>A long painted panel of a forest in summer, for a mess or a lounge where nobody has seen a tree for months.</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Shelf</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2, 1)</drawSize>
+      <color>(90, 140, 90)</color>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>true</rotatable>
+    <size>(2, 1)</size>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <designationCategory>Furniture</designationCategory>
+    <techLevel>Industrial</techLevel>
+    <costList>
+      <WoodLog>30</WoodLog>
+      <Cloth>20</Cloth>
+    </costList>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>2000</WorkToBuild>
+      <Flammability>1</Flammability>
+      <Beauty>15</Beauty>
+      <Mass>20</Mass>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>PhobosSubmarines_DaylightPanel</defName>
+    <label>daylight panel</label>
+    <description>A bright panel of cool white light, as strong as an overcast sky. People who spend some of their day under it feel less shut in, though it is no substitute for real sunshine on the skin. It draws a lot of power.</description>
+    <graphicData>
+      <texPath>Things/Building/Production/LampSun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(230, 235, 245)</color>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.15</fillPercent>
+    <designationCategory>Furniture</designationCategory>
+    <techLevel>Industrial</techLevel>
+    <specialDisplayRadius>5.8</specialDisplayRadius>
+    <researchPrerequisites>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <costList>
+      <Steel>30</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>800</WorkToBuild>
+      <Flammability>0.5</Flammability>
+      <Mass>5</Mass>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>1200</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>7</glowRadius>
+        <glowColor>(330,340,360,0)</glowColor>
+      </li>
+      <li Class="Phobos.Framework.Mood.CompProperties_PhobosDaylight">
+        <radius>5.8</radius>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

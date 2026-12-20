@@ -900,6 +900,8 @@
     "2891": [{"key": "watch.filled", "variant": "short"}],
     "2892": ["watch.dive-refused"],
     "2893": {"parts": {"named": [{"key": "watch.captain", "variant": "named"}], "the default": [{"key": "watch.captain", "variant": "default"}], "kept closed": [{"key": "watch.closed-sums", "expect": {"sections": ">= 1"}}]}},
+    "2898": ["outdoors.daylight"],
+    "2899": ["submarines.deck-air"],
     "2880": {"parts": {"dearer where short": [{"key": "radio.industry-price", "variant": "dear", "expect": {"factor": "> 1"}}], "cheaper where made": [{"key": "radio.industry-price", "variant": "cheap", "expect": {"factor": "< 1"}}]}},
     "2882": [{"key": "radio.industry-price", "variant": "caravan", "expect": {"factor": ">= 0.6"}}],
     "2883": {"parts": {"stock by goods": [{"key": "radio.industry-stock", "variant": "stock"}], "silver by fortunes": [{"key": "radio.industry-stock", "variant": "silver", "expect": {"silver": ">= 0.5"}}]}},

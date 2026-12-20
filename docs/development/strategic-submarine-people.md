@@ -17,6 +17,19 @@ panel's place in her plant room, and that the hour's own order (stand watch) out
 exhausted. **Still waiting:** creep speed with no helm (the cost is named, the speed not yet moved), fire control's two posts during a
 launch, PE12's merged posts (no upgrade gives one yet), and her own boat taking the bill (she has no stations of her own yet).
 
+**Slice `sub-pe-s4` is built** (20 Dec 2026), in D'thorga Framework 0.822.0 and D'thorga Submarines 0.14.0: the daylight panel and the
+outdoors patch in the Framework's core (`Mood/Daylight.cs`: `CompPhobosDaylight`, `OutdoorsRates`, one prefix on the game's need, its step in
+`SettlingLineRule.OutdoorsStep`), her riders' rate in her own mod (`HerDeck.cs`), and her comforts as things anyone may build
+(`Comforts.xml`). Built: PE13 (the pool, sauna, gym corner and forest panel, with the pool's 16 tonnes in her census and its pump in her
+noise), PE14 (any recreation source counts, as the game's own do: nothing of ours to add), PE16 and PE17 (the game's own, unchanged), PE18
+(riders below the surface held to her deck's rate, behind **Months below weigh on her crew**, on) and PE19 (the daylight room at +1.0 a
+day). The agent's [A] choices, two of them asked on cards: the panel works under any roof, rock included (card `pe-daylight-under-rock`);
+only a boat that dives and is under holds her riders, surfaced counting as her hatch open (card `pe-riders-which-boats`); every size, cost,
+power draw and joy figure. Their pictures borrow the game's own, tinted, until the owner picks from
+`assets/phobos-submarines/requests/comforts-paid.json`. **Still waiting:** PE15 (Halfway night needs her patrol window), PE20 (Take the
+air on her casing), the comforts shed when her charge runs low (her inside runs on the game's own grid, which has no shedding of ours yet),
+and PE14's count in the closed census (slice `sub-pe-s3`).
+
 **Designed (18 Dec 2026).** It is Part E (SB32 to SB37) of [the strategic
 submarine](strategic-submarine.md#part-e-her-people-sb32-to-sb37), which the owner opened for building toward feature-complete on
 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"). It also designs the watch

@@ -523,6 +523,7 @@ Generated from the mod's source code and language files by `python scripts/doc-t
 | Setting | What it does | Default | Section |
 | --- | --- | --- | --- |
 | Submarine build work | How much work each stage of building her takes. As designed, ten builders of middling skill build her in about two quadrums, benches included. A change applies at once, to the work still to do. | `Normal` | Her yard |
+| Months below weigh on her crew | People riding in her while she is under the surface miss the open air, as they would anywhere indoors, instead of coming home refreshed. A daylight panel aboard, or coming up to the surface, eases it. Off, they are treated as if outdoors. | On | Her crew |
 
-1 setting, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
+2 settings, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
 <!-- end generated -->

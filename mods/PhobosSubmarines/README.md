@@ -5,7 +5,7 @@ missile tubes ahead of the sail. She lies at a berth, modest outside and large i
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.13.0, built 20 December 2026 for House D'thorga.
+Version 0.14.0, built 20 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -35,6 +35,10 @@ Version 0.13.0, built 20 December 2026 for House D'thorga.
 | **Air burner**, **still** | Burns off what else gathers in sealed air (without one the plant serves a fifth fewer); makes fresh water from the sea | Development mode only: the spawner |
 | **Candle furnace** and **canister bed**, with **chlorate candles** and **lithium hydroxide canisters** | Air for a bad day, with no power: used only when the plant falls short | Development mode only: the spawner |
 | **Strategic submarine on the blocks** | Her first four building stages in a drained dry dock of D'thorga Vehicles: laying down, her pressure hulls, her outer hull with the sail and tubes, and her fixed pieces inside. Each stage's goods are brought, then up to twelve builders work on her at once; a hit undoes only some of the stage being worked on. Once all four stand she becomes the strategic submarine, lying in the drained dock | Development mode only: the button **DEV: Lay down strategic submarine on the blocks** on a dry dock's gate |
+| **Her watches** | On the measuring hull, her stations are posts her crew stand in the **Watch** hour on the Schedule tab. **Fill the watches** splits her crew into three watches of eight hours (fewer and longer with too few hands) and paints them into the Schedule tab; **Name her captain** picks who commands her and stands no watch. She will not go deeper with nobody able to stand her helm or her ballast panel | The two buttons on the measuring hull |
+| **Plunge pool**, **sauna** and **gym corner** | Recreation of their own kinds, aboard her or on land: swimming (the pool's 16 tonnes of water count in her weight), a sauna that heats its room and draws 6,000 W, and a corner for working out that trains melee a little | The Joy tab of the build menu, after Electricity for the pool and sauna |
+| **Forest panel** | A painted forest for a mess or a lounge: beauty only | The Furniture tab |
+| **Daylight panel** | A bright, cool light of 1,200 W. People standing in its light, in its own room, recover from cabin fever as if outdoors under a roof, aboard her or under a mountain. It does nothing for vitamin D | The Furniture tab, after Electricity |
 | **Air monitor** | Says how many days of food, oxygen, carbon dioxide, fuel, charge and water are left, and which runs out first | Development mode only: the spawner |
 
 How she is planned, and what comes next, is in the design records:
@@ -49,6 +53,7 @@ In **Options > Mod settings > D'thorga Submarines**.
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Submarine build work | How much work each stage of building her takes: **Half** (about one quadrum for ten builders), **Normal** (about two quadrums, benches included) or **Double** (about four). A change applies at once, to the work still to do | Normal |
+| Months below weigh on her crew | People riding in her while she is under the surface miss the open air, as anyone indoors does, instead of being treated as outdoors. A daylight panel or coming up to the surface eases it. Off, riders are treated as outdoors | On |
 
 ## Credits
 

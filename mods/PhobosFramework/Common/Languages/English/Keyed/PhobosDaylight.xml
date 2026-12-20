@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A daylight panel (Framework 0.822.0; docs/development/strategic-submarine-people.md, PE19). -->
+  <PhobosDaylight_Lit>Daylight: people standing in its light feel less shut in.</PhobosDaylight_Lit>
+  <PhobosDaylight_Dark>Daylight: dark, for want of power.</PhobosDaylight_Dark>
+</LanguageData>

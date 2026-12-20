@@ -233,4 +233,21 @@ public class CrewRulesTests
         Assert.Equal(-1, SettlingLineRule.MemoryAgeHours(100, 100 + 24 * 4, 4));
         Assert.Equal(500, SettlingLineRule.MemoryAgeHours(0, 500, 0), 6);
     }
+
+    [Fact]
+    public void OutdoorsStepMovesAsTheGamesNeedDoes()
+    {
+        // A daylight room: +1.0 a day, 400 steps a day, so 0.0025 a step, stopping at 1.
+        Assert.Equal(0.5025, SettlingLineRule.OutdoorsStep(0.5, SettlingLineRule.OutdoorsDaylightPerDay, false, 0.2), 9);
+        Assert.Equal(1.0, SettlingLineRule.OutdoorsStep(0.999, SettlingLineRule.OutdoorsDaylightPerDay, false, 0.2), 9);
+        // Her deck: -0.32 a day, a fifth of it in bed, never below the floor, and never lifting a level already under it.
+        Assert.Equal(0.5 - 0.0008, SettlingLineRule.OutdoorsStep(0.5, SettlingLineRule.OutdoorsUnderRoofPerDay, false, 0.2), 9);
+        Assert.Equal(0.5 - 0.00016, SettlingLineRule.OutdoorsStep(0.5, SettlingLineRule.OutdoorsUnderRoofPerDay, true, 0.2), 9);
+        Assert.Equal(0.2, SettlingLineRule.OutdoorsStep(0.2002, SettlingLineRule.OutdoorsUnderRoofPerDay, false, 0.2), 9);
+        Assert.Equal(0.1, SettlingLineRule.OutdoorsStep(0.1, SettlingLineRule.OutdoorsUnderRoofPerDay, false, 0.2), 9);
+        // A day of steps at her deck's rate gives the closed line's day.
+        double level = 1.0;
+        for (int i = 0; i < 400; i++) level = SettlingLineRule.OutdoorsStep(level, SettlingLineRule.OutdoorsUnderRoofPerDay, false, 0.2);
+        Assert.Equal(SettlingLineRule.Outdoors(1.0, 24, 0, 0), level, 6);
+    }
 }

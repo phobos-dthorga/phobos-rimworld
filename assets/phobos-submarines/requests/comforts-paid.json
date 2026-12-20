@@ -1,0 +1,65 @@
+[
+ {
+  "name": "comforts",
+  "title": "The strategic submarine's comforts and daylight panel (D'thorga Submarines): plunge pool, sauna, gym corner, forest panel, daylight panel",
+  "engine": "openai",
+  "quality": "high",
+  "width": 1536,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
+    "role": "our approved machine building, the owner's pick of 16 Dec 2026, seen from straight above: match its camera, outline weight, shading and steel only; do not copy its shape or its parts"
+   }
+  ],
+  "art_plan": {
+   "item": "her comforts and the daylight panel (docs/development/strategic-submarine-people.md, PE13 and PE19, slice sub-pe-s4)",
+   "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Comforts",
+   "size": "pieces of 1 by 1 to 3 by 2 cells, 64 px a cell in game at normal zoom",
+   "why": "they stand on her free floor and on land, so in the game world and the paid route (assets/AGENTS.md)",
+   "note": "five on one sheet, two tries, the owner picking one; a script cuts them apart. Until then each borrows one of the game's own pictures, tinted (config/art-audit.json)",
+   "cut": "ai",
+   "sheet": [
+    3,
+    2
+   ],
+   "pieces": [
+    {
+     "name": "Pool",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Comforts/Pool.png",
+     "size": 384,
+     "square": false
+    },
+    {
+     "name": "Sauna",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Comforts/Sauna.png",
+     "size": 256,
+     "square": true
+    },
+    {
+     "name": "Gym",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Comforts/Gym.png",
+     "size": 256,
+     "square": true
+    },
+    {
+     "name": "LoungeWall",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Comforts/LoungeWall.png",
+     "size": 256,
+     "square": false
+    },
+    {
+     "name": "DaylightPanel",
+     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Comforts/DaylightPanel.png",
+     "size": 128,
+     "square": true
+    }
+   ]
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. No perspective, no tilt.\n\nCreate FIVE ORIGINAL objects for the living space of a large steel ship, laid out in a grid of TWO ROWS, each object alone in its own cell, separated by wide bands of plain pure white. Image 1 is our approved machine building from the same game: match its camera, outline weight, shading and steel only; draw completely different things.\n\nTOP ROW, left to right: (1) PLUNGE POOL, one and a half times as long as wide: a rectangular steel-rimmed pool full of clear pale blue water with soft light ripples, a short steel ladder hooked over one long edge and a small grey pump box at one corner. (2) SAUNA, square: a small room seen from above with a flat roof of warm honey-coloured wooden planks, a short black stove pipe poking through near one corner, and a narrow door gap on one side. (3) GYM CORNER, square: on a dark rubber mat, a long rowing machine, a flat padded bench and a small rack of round black weights, all in grey steel and black.\n\nBOTTOM ROW: (4) FOREST PANEL, twice as long as wide: a long low wooden frame holding a painted landscape of green pine trees under a pale summer sky, seen from straight above as a narrow framed strip. (5) DAYLIGHT PANEL, square and small: a flat square light fitting with a thin grey steel rim and a glowing even cool-white face.\n\nMaterials: grey painted steel, honey-coloured wood, black rubber, clear blue water, cool white light, small accents of green.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read clearly when drawn small.\n\nNo people, floor outside the objects, walls, shadows outside the objects, text, letters, numbers, labels, logos, damage, rust, steam, fire or smoke. No perspective or tilt."
+ }
+]

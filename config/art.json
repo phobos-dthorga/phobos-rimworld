@@ -6,7 +6,7 @@
     "assets",
     "mods"
   ],
-  "waiting": ["assets/phobos-submarines/requests/night-37-nuclear-warhead-icon.json", "assets/phobos-framework/requests/dig-arm-icons.json"],
+  "waiting": ["assets/phobos-submarines/requests/night-37-nuclear-warhead-icon.json", "assets/phobos-framework/requests/dig-arm-icons.json", "assets/phobos-submarines/requests/comforts-paid.json"],
   "sets": [
     {
       "id": "phobos-radio",

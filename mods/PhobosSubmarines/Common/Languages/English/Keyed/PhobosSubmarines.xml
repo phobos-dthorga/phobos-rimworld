@@ -6,6 +6,9 @@
   <PhobosSubmarines_SectionYard>Her yard</PhobosSubmarines_SectionYard>
   <PhobosSubmarines_SettingBuildPace>Submarine build work</PhobosSubmarines_SettingBuildPace>
   <PhobosSubmarines_SettingBuildPaceDesc>How much work each stage of building her takes. As designed, ten builders of middling skill build her in about two quadrums, benches included. A change applies at once, to the work still to do.</PhobosSubmarines_SettingBuildPaceDesc>
+  <PhobosSubmarines_SectionCrew>Her crew</PhobosSubmarines_SectionCrew>
+  <PhobosSubmarines_SettingMonthsBelow>Months below weigh on her crew</PhobosSubmarines_SettingMonthsBelow>
+  <PhobosSubmarines_SettingMonthsBelowDesc>People riding in her while she is under the surface miss the open air, as they would anywhere indoors, instead of coming home refreshed. A daylight panel aboard, or coming up to the surface, eases it. Off, they are treated as if outdoors.</PhobosSubmarines_SettingMonthsBelowDesc>
   <PhobosSubmarines_BuildPaceHalf>Half</PhobosSubmarines_BuildPaceHalf>
   <PhobosSubmarines_BuildPaceHalfDesc>Half the work: about one quadrum for ten builders.</PhobosSubmarines_BuildPaceHalfDesc>
   <PhobosSubmarines_BuildPaceNormal>Normal</PhobosSubmarines_BuildPaceNormal>

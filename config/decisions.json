@@ -52,6 +52,53 @@
       "why": "It is what the goods are worth, from the deals and the spare (honest data, not a fixed figure), and the towns' fortunes come mostly from their own harvests and the deals felt in piece 6; a floor would count goods nobody carried",
       "from": "docs/development/world-industry-slice-2.md",
       "asked": "2026-12-20"
+    },
+    {
+      "id": "pe-daylight-under-rock",
+      "question": "Should a daylight panel under a mountain's rock roof lift the need for the outdoors as it does under a built roof?",
+      "context": "Since Submarines 0.14.0 a daylight panel's room raises the need for the outdoors by +1.0 a day, as outdoors under a thin roof (your card pe-daylight). The game counts anyone under rock as worse off than under a built roof (-0.45 a day indoors, with no floor, down to Entombed), and the panel can be built on land too, in a mountain base.",
+      "options": [
+        {
+          "id": "same",
+          "label": "The same under rock",
+          "detail": "Under any roof, the panel's cells rise at +1.0 a day: a mountain base can keep its people well at a cost in watts"
+        },
+        {
+          "id": "less",
+          "label": "Less under rock",
+          "detail": "Under rock the panel only stops the fall (0 a day): it keeps a mountain base from Entombed, but never cures it"
+        },
+        {
+          "id": "none",
+          "label": "Nothing under rock",
+          "detail": "The panel works only under a built roof; under rock the game's own sum stands"
+        }
+      ],
+      "lean": "same",
+      "why": "The light is the same whatever the roof is made of; a mountain base paying 1,200 W a panel for its people's minds is a fair trade, and the panel's power is the price",
+      "from": "docs/development/strategic-submarine-people.md",
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "pe-riders-which-boats",
+      "question": "Should riders of every vehicle with rooms be held to its deck's air, or only riders of a boat that dives?",
+      "context": "Since Submarines 0.14.0 people seated in the strategic submarine as riders while she is below the surface get her deck's rate for the need for the outdoors (-0.32 a day), not the game's open sky (+8 a day, which the game gives anyone off a map). The Osprey's cabin has rooms too; its riders still get the game's open sky in flight.",
+      "options": [
+        {
+          "id": "diving",
+          "label": "Only a boat below the surface",
+          "detail": "As built: a boat that dives and is under; surfaced, her riders get the open sky"
+        },
+        {
+          "id": "every",
+          "label": "Every vehicle with rooms",
+          "detail": "The Osprey's riders too, at their cabin's rate in flight: honest, but a flight of a few hours barely moves it"
+        }
+      ],
+      "lean": "diving",
+      "why": "Months below are where the open sky's cure matters; a flight lasts hours, and changing the Osprey's riders is a change nobody asked for",
+      "from": "docs/development/strategic-submarine-people.md",
+      "asked": "2026-12-20"
     }
   ]
 }
