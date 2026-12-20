@@ -23,9 +23,10 @@ outdoors patch in the Framework's core (`Mood/Daylight.cs`: `CompPhobosDaylight`
 (`Comforts.xml`). Built: PE13 (the pool, sauna, gym corner and forest panel, with the pool's 16 tonnes in her census and its pump in her
 noise), PE14 (any recreation source counts, as the game's own do: nothing of ours to add), PE16 and PE17 (the game's own, unchanged), PE18
 (riders below the surface held to her deck's rate, behind **Months below weigh on her crew**, on) and PE19 (the daylight room at +1.0 a
-day). The agent's [A] choices, two of them asked on cards: the panel works under any roof, rock included (card `pe-daylight-under-rock`);
-only a boat that dives and is under holds her riders, surfaced counting as her hatch open (card `pe-riders-which-boats`); every size, cost,
-power draw and joy figure. Their pictures borrow the game's own, tinted, until the owner picks from
+day). The agent's [A] choices, two of them asked on cards and **both kept by the owner as built** (20 Dec 2026): the panel works under any
+roof, rock included [O, card `pe-daylight-under-rock`: "The same under rock"]; only a boat that dives and is under holds her riders,
+surfaced counting as her hatch open, and the Osprey's riders keep the game's open sky [O, card `pe-riders-which-boats`: "Only a boat
+below the surface"]; every size, cost, power draw and joy figure [A]. Their pictures borrow the game's own, tinted, until the owner picks from
 `assets/phobos-submarines/requests/comforts-paid.json`. **Still waiting:** PE15 (Halfway night needs her patrol window), PE20 (Take the
 air on her casing), the comforts shed when her charge runs low (her inside runs on the game's own grid, which has no shedding of ours yet),
 and PE14's count in the closed census (slice `sub-pe-s3`).

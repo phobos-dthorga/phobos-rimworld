@@ -9,7 +9,9 @@ start ([as built](#piece-6-as-built-18-dec-2026)). Both replays passed. **Piece 
 [as built](#piece-4-as-built-20-dec-2026)), with one question for the owner (card `road-loads-weight`), and **piece 5** (Signals and Society 0.531.0, Framework 0.823.0, 20 Dec 2026;
 [as built](#piece-5-as-built-20-dec-2026)), so **the whole slice is built**. Its go covered the whole slice, not only its first
 piece (card `wi-s2-go-words`, 19 Dec 2026: "Go for the whole slice"; [the slice's go](#the-slices-go-19-dec-2026)). **The owner answered all seven of its cards the same day, each with the agent's lean**
-([the answers](#the-owners-answers-18-dec-2026)), the last, `wi2-world-line`, keeping the world's hard-times line at 0.077 as built. One card is open since, `road-loads-weight` (piece 4).
+([the answers](#the-owners-answers-18-dec-2026)), the last, `wi2-world-line`, keeping the world's hard-times line at 0.077 as built. The one card asked since, `road-loads-weight` (piece 4), the owner answered with the lean on 20 Dec 2026,
+**keep what they carry**, and gave a new direction with it: road trade is to be joined by trade by vehicle, by aircraft and by ship,
+whichever suits a town ([the answer](#the-owners-answer-on-road-loads-20-dec-2026)).
 
 **The answer, in short:** slice 2 turns world industry's sums into things a player meets, in six pieces, one at a time:
 
@@ -351,6 +353,26 @@ day, with no roads or hurt towns): both deal pairs near home are served about tw
 between them; the **longest any pair waited was 8.4 days**, and **none waited a year**, so the plan's pass holds. The other places go to
 about 40 parties a quadrum carrying spare goods, about 2,000 silver: with the deal parties, about a third of the 6,600 silver a quadrum
 the old 150 silver an arrival counted (card `road-loads-weight`).
+
+### The owner's answer on road loads (20 Dec 2026)
+
+**Keep what they carry** [O, card `road-loads-weight`, the agent's lean]: a party counts the worth of the goods it carries, with no
+floor of 150 silver and no larger loads, so road trade near the owner's inland home counts about a third of what it did. Nothing in
+pieces 4 and 5 changes.
+
+**With it, a new direction** [O], in the owner's words: "We will need to introduce not only vehicular trade but also trade by aircraft
+and also shipping as viable options given all three depending on what is appropriate for a given town when it comes to those, for trade
+that counts in this regard." So the trade that counts toward a town's figure is to come by three more ways besides parties on foot and
+pack animals:
+
+- **By vehicle**: towns sending loads by truck or wagon along roads, faster and heavier than a party on foot.
+- **By aircraft**: towns with an airstrip or the tech for it flying light, dear goods. Nothing of world industry flies yet (slice 4
+  has an aircraft only as a way to survey a mine).
+- **By ship**: coasters already sail between ports (LR47), but they take only the mix from the spare and carry no manifest, so a
+  ship's load does not yet count as a party's does.
+
+**Which ways a town uses depends on the town** (its tech, roads, coast and wealth). This is not designed yet: it needs a design, and
+the owner's go, before any slice is built.
 
 ### Piece 6: deals felt in towns' fortunes (IN18, IN22; moves verdicts)
 
