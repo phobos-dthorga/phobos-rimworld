@@ -544,13 +544,14 @@ next, by the owner's card `cb0-next` of 16 Dec 2026: a recording with the cabin 
 ## Settings with their risk
 
 Grades are the agent's proposals until the owner confirms them (the shared rule: a behaviour that puts the player's things or people
-at risk has its own switch, on unless the risk is high). **No setting exists yet.**
+at risk has its own switch, on unless the risk is high). **Built so far:** flooding's, below (Framework 0.833.0), and the ice's ([Part F's record](submarine-finding-and-depth.md#settings-with-their-risk)).
 
 | Behaviour | What can be lost, and how it is seen coming | Grade [A] | Starts |
 | --- | --- | --- | --- |
 | Stale air, hunger, months without daylight | Health and mood, slowly, with stages | Low to moderate | On |
 | Faults in her plant; battery gases; a tube's leak | A compartment, someone's health; a chain with warnings and a way out | Moderate | On; **battery hydrogen has no switch** (built 20 Dec 2026): leaking and burning need none in RimWorld [O, 16 Dec 2026] |
 | Her plant or a tube can sink her | The boat and those aboard | High | Off, by the rule |
+| Hit and flooded (SB42) | The boat and those aboard; seen coming by her window's water line, and she blows her tanks by herself | High | **On** [O, card `sf-flood-risk`]: **built**, "Hulls can flood and be lost below their depth" (Framework 0.833.0), asked in the setup wizard |
 | Found and sunk by hunters (SB63) | The boat and those aboard; warned by the plot | High | Off by the rule; the owner chose "everything on" for the sea on 4 Dec 2026 and may here too |
 | Boarded at her berth (SB59) | The boat | High | Off, by the rule |
 | Held in another's water (SB55) | The boat for a while, trust | Moderate | On |
