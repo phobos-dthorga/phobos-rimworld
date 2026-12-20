@@ -894,7 +894,7 @@
     {
       "id": "sub-pe-s1",
       "name": "Her people: the game-free rules, with tests (posts by rung, the watch bill's sums, the short watch, exposure, the settling lines)",
-      "touches": ["src/PhobosFramework/Rules/WatchRule.cs", "src/PhobosFramework/Rules/CrewPostRule.cs", "src/PhobosFramework/Rules/ExposureRule.cs", "src/PhobosFramework/Rules/SettlingLineRule.cs"],
+      "touches": ["src/PhobosFramework/Rules/WatchBillRule.cs", "src/PhobosFramework/Rules/CrewPostRule.cs", "src/PhobosFramework/Rules/AirSpreadRule.cs", "src/PhobosFramework/Rules/SettlingLineRule.cs"],
       "state": "firm",
       "go": {
         "date": "2026-12-16",
@@ -903,6 +903,12 @@
       "rows": [
         "PE1-PE12",
         "PE17-PE24"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.814.0"
+        }
       ]
     },
     {

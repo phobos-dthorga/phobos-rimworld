@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.814.0] - 2026-12-20 - Draft
+
+Slice sub-pe-s1 of the strategic submarine's people (docs/development/strategic-submarine-people.md, PE1 to PE12, PE17 to PE24 and PE33),
+on the owner's go of 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible") and their
+answers to the ten pe- cards of 18 Dec 2026. Only the game-free rules, with tests: nothing in play changes yet; the Watch hour, her posts
+and the settling lines that use them come in later slices. The rates marked as the game's were read from RimWorld 1.7; every other count and
+figure is the agent's, for the owner to revise. No setting is new or changed.
+
+### For modders
+
+- **CrewPostRule: posts by where a boat is.** PostKind names what a station is for (helm, ballast, sonar, plot, fire control, signals,
+  plant); WatchState reads a depth ladder's rung as berth, surfaced, periscope or deep; Default gives each state's posts (2, 4, 5 and 4);
+  Needed adds two at fire control for a launch and takes away an upgrade's PostMerge, never below two posts under way; Fitness works a
+  person's fitness for a post from capacities and one skill.
+- **WatchBillRule: the watch bill's sums.** Three sections of eight hours; with too few hands, two sections of twelve, then one, then
+  empty posts. People are matched to posts fittest first, sonar first, so the same crew always gives the same bill. WatchBill says which
+  posts are empty and how many watches each kind fills; Cost says what an empty post costs (creep speed, deafness, an unwatched plant);
+  Ears gives her sonar watch's ears; KeyHolders picks the two keys from those on watch, then awake, then woken.
+- **AirSpreadRule: sickness in shared air by hours.** Exposure hours gained while a carrier is aboard, times a person's own chance
+  factor, halved by filters, caught at 24.
+- **SettlingLineRule: the settling lines.** Outdoors, rest and recreation for people held in a closed room, run from the game's own
+  rates over the hours closed, with the watch bill's hours of sleep and a daylight room's hours; and a memory's real age at opening.
+
 ## [0.813.0] - 2026-12-20 - Draft
 
 Slice fossor-s3 of the Fossor excavator (docs/development/vehicle-excavator.md, "F3 as built"), on the owner's go of 20 Dec 2026 ("Go for F3 and F4"), with their card fossor-loose-rock ("Yes, with slice F3") and their cards of the same day on the pictures and the rack. Every rate, time and figure is the agent's, for the owner to revise. No setting is new or changed.

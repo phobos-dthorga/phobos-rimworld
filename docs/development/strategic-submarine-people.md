@@ -1,6 +1,13 @@
 # Her people: Part E of the strategic submarine (18 Dec 2026)
 
-**Status (18 Dec 2026):** design only; nothing in it is built. It is Part E (SB32 to SB37) of [the strategic
+**Status (20 Dec 2026):** **slice `sub-pe-s1` is built**, in D'thorga Framework 0.814.0: the game-free rules alone, with tests
+(`CrewPostRule` for PE1, PE2, PE6 and PE12; `WatchBillRule` for PE3 and PE8 to PE11; `AirSpreadRule` for PE33; `SettlingLineRule` for
+PE21 to PE24). Two choices made in building them, the agent's [A]: the bill matches **sonar first**, so the best ears stand sonar (PE10),
+and the rest line settles to **the mean of the spell's last day**, since rest on a watch bill rises and falls within each day. The game's
+rest, recreation and outdoors rates were read from 1.7 before the build, as PE22 and PE23 asked. The slices are in
+[`config/designs/sub.json`](../../config/designs/sub.json). The rest of the record is as designed on 18 Dec 2026.
+
+**Designed (18 Dec 2026).** It is Part E (SB32 to SB37) of [the strategic
 submarine](strategic-submarine.md#part-e-her-people-sb32-to-sb37), which the owner opened for building toward feature-complete on
 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"). It also designs the watch
 bill, the bridge between rooms that [rooms that close](rooms-that-close.md#what-waits) left waiting for her posts (the owner's answer to
