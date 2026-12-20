@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.831.0] - 2026-12-20 - Draft
+
+A Chemistry works' readings become quantities of the shared machine model, on the owner's card ms-plant-readings-as-quantities ("Move them
+now"; docs/development/machine-systems.md). No works changes what it does: none of D'thorga Chemistry's stages carries an effect yet. No
+setting is new or changed.
+
+### Added
+
+- **Every Chemistry works with readings has a Machine tab.** Beside its painted window, the tab shows a Readings card: each reading, its
+  stage and its last two days as a small graph, the same graph the painted window draws. A gas holder, which has no readings, has none.
+
+### For modders
+
+- **A works' reading stages can do what a machine's stages do.** Give a stage a key and name it in the plant Def's stageEffects, with any
+  of the model's effects: a message, a letter, a stop (Effect_StopMachine: the works runs as it does without power, and asks for none) or a
+  slowdown of the work at it. The game says at start-up when a reading or stage key is wrong. docs/modding/chemistry.md shows how.
+- **Each works now carries a machine comp, given at start-up** (PlantMachines), with one system made from its readings
+  (PhobosPlantReadingsSystemDef, defName PhobosPlantReadings_ and the plant's; PlantReadingsWorker). A building that already has a
+  machine comp, such as a generator hall with a day tank, takes the system on its own comp instead. The works' own sums, saved state and
+  graphs are unchanged, under their old keys; the model reads the readings and does not integrate them.
+- **A system worker may speak for itself** (MachineSystemWorker): Ready, Words, History, KeepsOwnHistory and StageChanged, each
+  defaulting to what every other system does. CompPhobosMachine.LookFor, Wake and ReadingWords, and lookedBySibling on its props, let
+  another comp of the building look at it.
+- **A lone works' log follows the machine log's rules now**: forty lines, as before, but the same line again within an hour is kept as one.
 ## [0.828.0] - 2026-12-20 - Draft
 
 Slice sub-s8.4 of the strategic submarine (docs/development/strategic-submarine-hull.md, SB10 and SB11), the last piece of her hull's slice, on the

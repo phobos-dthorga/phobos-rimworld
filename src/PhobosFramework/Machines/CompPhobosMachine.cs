@@ -26,7 +26,8 @@ namespace Phobos.Framework.Machines;
 /// named by the "Machine needs seeing to" alert (MS10). Since Framework 0.722.0 (slice 3) it may give power to its net and burn its fuel by
 /// the share of it used, read from the power-net ledger (MS7): <c>CompPhobosMachine.Generator.cs</c>. Since Framework 0.812.0 (slice 4, MS12) it is one
 /// kind of building machine (<see cref="IBuildingMachine"/>), as a Chemistry works is: its log is the building's one log, which a works on the same
-/// building writes to as well.
+/// building writes to as well. Since Framework 0.831.0 a works' readings are one of its systems (<c>PlantReadingsWorker</c>, given at start-up): their stages
+/// carry the model's effects, and a works alone has a machine comp of its own, looked at by the works (<see cref="LookFor"/>).
 /// </remarks>
 public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageWatcher, IMachineNotices, IBuildingMachine
 {
@@ -65,6 +66,8 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
     bool shed;
     /// <summary>Whether it is off because its map is rigged for quiet (SF7), not for charge; worked out at each look, not saved.</summary>
     bool quieted;
+    /// <summary>Each system whose readings held no figures yet when it was made or loaded, by its place in <see cref="States"/>; not saved.</summary>
+    readonly List<bool> notReady = new();
 
     bool keepOn;
     bool lastPowered;
@@ -252,8 +255,22 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
     public override void CompTickRare()
     {
         base.CompTickRare();
+        if (!Props.lookedBySibling) Look();
+    }
+
+    /// <summary>
+    /// Its look, called by the building's other comp that looks at it (Framework 0.831.0, <see cref="CompProperties_PhobosMachine.lookedBySibling"/>): a
+    /// Chemistry works, at the end of its own look. <paramref name="still"/> is that comp's word that nothing its readings mirror has moved, so the machine
+    /// may rest; otherwise it is looked at fully.
+    /// </summary>
+    public void LookFor(bool still)
+    {
+        if (!still) rest.Break();
         Look();
     }
+
+    /// <summary>Something a system mirrors has moved (a day tank's readings on a generator hall, Framework 0.831.0): its next look is a full one.</summary>
+    public void Wake() => rest.Break();
 
     /// <summary>
     /// An upgrade fitted or taken off (Framework 0.795.0): one that moves a parameter changes what its systems read, so the machine is looked at
@@ -281,7 +298,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
     {
         base.CompTick();
         // A building that ticks every tick: the same look, spread across 250 ticks by its id.
-        if (parent.IsHashIntervalTick(GenTicks.TickRareInterval)) Look();
+        if (!Props.lookedBySibling && parent.IsHashIntervalTick(GenTicks.TickRareInterval)) Look();
     }
 
     void Look()
@@ -322,8 +339,11 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
             }
             system.Worker.UpdateDerived(context);
             ReadSavedHistory(state);
-            // The stages the readings give, taken quietly: only a change after this is an event.
-            for (int i = 0; i < state.values.Length; i++) state.stage[i] = MachineStages.StageOf(state, i, true);
+            // The stages the readings give, taken quietly: only a change after this is an event. A system whose readings hold no figures yet (a
+            // Chemistry works not looked at since the load) takes them quietly at its first walk once they do (Framework 0.831.0).
+            bool ready = system.Worker.Ready(context);
+            for (int i = 0; i < state.values.Length; i++) state.stage[i] = ready ? MachineStages.StageOf(state, i, true) : -1;
+            notReady.Add(!ready);
             states.Add(state);
             reading.Add(context);
             staging.Add(new BuildingContext(this, state));
@@ -383,6 +403,12 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
             for (int s = 0; s < states.Count; s++)
             {
                 BuildingContext context = staging[s];
+                if (notReady[s])
+                {
+                    if (!states[s].Spec.Worker.Ready(context)) continue;
+                    notReady[s] = false;
+                    for (int i = 0; i < states[s].values.Length; i++) states[s].stage[i] = MachineStages.StageOf(states[s], i, true);
+                }
                 context.StageKey = "";
                 context.StageFalling = true;
                 MachineStages.Evaluate(states[s], context, (float)hours, true, this);
@@ -677,8 +703,30 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
     // ---- Graphs (MS11) ----
 
     /// <summary>The last two days of a shown reading, hourly, or null before its first hour; saved with the game.</summary>
-    public HistoryRing? HistoryOf(MachineSystemState state, int quantity) =>
-        history != null && history.TryGetValue(ValueKey(state, quantity), out HistoryRing? ring) ? ring : null;
+    /// <remarks>A system that keeps its own graphs (a Chemistry works', a sample each look) gives its own (Framework 0.831.0).</remarks>
+    public HistoryRing? HistoryOf(MachineSystemState state, int quantity)
+    {
+        if (state.Spec.Worker.KeepsOwnHistory)
+        {
+            int system = SystemOf(state);
+            return system >= 0 ? state.Spec.Worker.History(reading[system], quantity) : null;
+        }
+        return history != null && history.TryGetValue(ValueKey(state, quantity), out HistoryRing? ring) ? ring : null;
+    }
+
+    /// <summary>A reading in words, as its system words it where it has its own (a Chemistry works', Framework 0.831.0), else the model's.</summary>
+    public string ReadingWords(MachineSystemState state, int quantity)
+    {
+        int system = SystemOf(state);
+        double value = state.values[quantity];
+        return (system >= 0 ? state.Spec.Worker.Words(reading[system], quantity, value) : null) ?? MachineWords.Reading(state.Spec.quantities[quantity], value);
+    }
+
+    int SystemOf(MachineSystemState state)
+    {
+        EnsureStates();
+        return states!.IndexOf(state);
+    }
 
     void KeepHistory()
     {
@@ -688,6 +736,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
         history ??= new Dictionary<string, HistoryRing>();
         foreach (MachineSystemState state in states!)
         {
+            if (state.Spec.Worker.KeepsOwnHistory) continue;
             for (int q = 0; q < state.values.Length; q++)
             {
                 if (state.Spec.quantities[q].hidden) continue;
@@ -749,6 +798,8 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
     void IMachineStageWatcher.StageChanged(MachineSystemState state, int q, StageSpec? old, StageSpec? entered, int index)
     {
         if (!state.staged) return;
+        int system = SystemOf(state);
+        if (system >= 0 && state.Spec.Worker.StageChanged(reading[system], q, entered, index)) return;
         Log.Record(new MachineLine(Find.TickManager.TicksGame, state.Spec.defName, state.Spec.quantities[q].name, index), Find.TickManager.TicksGame);
         if (entered is { Recorded: true } && Seen.On)
         {
@@ -965,7 +1016,7 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
                 QuantitySpec quantity = state.Spec.quantities[q];
                 if (quantity.hidden || !quantity.inspectLine) continue;
                 if (text.Length > 0) text.Append('\n');
-                text.Append(quantity.label.CapitalizeFirst()).Append(": ").Append(MachineWords.Reading(quantity, state.values[q]));
+                text.Append(quantity.label.CapitalizeFirst()).Append(": ").Append(ReadingWords(state, q));
                 if (state.CurrentStage(q) is { label.Length: > 0 } stage) text.Append(" (").Append(stage.label).Append(')');
             }
         }

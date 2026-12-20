@@ -162,6 +162,27 @@ public class MachineSystemWorker
     /// a station with no standby battery. Its readings still run.</summary>
     public virtual bool Shown(MachineContext context) => true;
 
+    // Framework 0.831.0 (card ms-plant-readings-as-quantities): what a system whose readings are worked out elsewhere (a Chemistry works') may say
+    // for itself. Each default is what every other system does.
+
+    /// <summary>Whether its readings hold figures yet, so their stages may be walked: false before what they mirror has first been looked at.</summary>
+    public virtual bool Ready(MachineContext context) => true;
+
+    /// <summary>A reading in words as its own system words it, or null for the model's own words (<see cref="MachineWords.Reading"/>).</summary>
+    public virtual string? Words(MachineContext context, int quantity, double value) => null;
+
+    /// <summary>A reading's graph, where the system keeps its own, or null: the machine keeps an hourly one, saved with it.</summary>
+    public virtual HistoryRing? History(MachineContext context, int quantity) => null;
+
+    /// <summary>Whether it keeps its readings' graphs itself, so the machine keeps and saves none for them.</summary>
+    public virtual bool KeepsOwnHistory => false;
+
+    /// <summary>
+    /// A reading came into another stage after the first walk: true when the system has recorded it itself (its own log words, its own sound), so the
+    /// machine writes no line of its own.
+    /// </summary>
+    public virtual bool StageChanged(MachineContext context, int quantity, StageSpec? entered, int index) => false;
+
     /// <summary>Sets every derived quantity to the product of its inputs.</summary>
     public virtual void UpdateDerived(MachineContext context)
     {

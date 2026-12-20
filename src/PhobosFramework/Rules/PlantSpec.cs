@@ -301,6 +301,11 @@ public enum ReadingLevel
 public class ReadingStage
 {
     public double from = double.NaN, to = double.NaN;
+    /// <summary>
+    /// A name a plant Def's stage effects find it by (Framework 0.831.0: <c>stageEffects</c>), never shown and never translated; none needed where
+    /// nothing names the stage.
+    /// </summary>
+    public string key = "";
     public string label = "";
     public ReadingLevel level;
     /// <summary>What the plant's log says as it enters this stage; nothing when left out.</summary>

@@ -126,13 +126,20 @@ public class CompProperties_PhobosMachine : CompProperties
     /// work, and a black puff as it starts. Off by default: a generator with no engine to see (a fuel cell) shows nothing.</summary>
     public bool stack;
 
+    /// <summary>
+    /// Whether another comp of the building looks at it (Framework 0.831.0): a Chemistry works, whose readings are its one system, calls
+    /// <see cref="CompPhobosMachine.LookFor"/> at the end of each of its own looks, so the machine keeps no tick of its own. Given at start-up to
+    /// the machine comp each works gets (<c>PlantMachines</c>); not for XML.
+    /// </summary>
+    public bool lookedBySibling;
+
     public CompProperties_PhobosMachine() => compClass = typeof(CompPhobosMachine);
 
     public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
     {
         foreach (string error in base.ConfigErrors(parentDef)) yield return error;
         if (systems.Count == 0) yield return "a machine comp with no systems";
-        if (parentDef.tickerType == TickerType.Never) yield return "a machine comp on a building that never ticks: its systems would never run";
+        if (parentDef.tickerType == TickerType.Never && !lookedBySibling) yield return "a machine comp on a building that never ticks: its systems would never run";
         if (shedRank < 0 || shedRank > MachineShedding.Ranks) yield return "shedRank runs from 0 (never shed) to " + MachineShedding.Ranks;
         if (quietRank < 0) yield return "quietRank runs from 0 (stays on when rigged for quiet) up";
         foreach (string? name in new[] { drawQuantity, speedQuantity })

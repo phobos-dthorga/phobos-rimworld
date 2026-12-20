@@ -1,6 +1,6 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (20 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s8): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; slice 4 built (Framework 0.812.0: Chemistry's works as one kind of building machine, with one log, one alert and one mending rule: [as built](#step-3-as-built)); noise and slice 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
+**Status (20 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s8): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; slice 4 built (Framework 0.812.0: Chemistry's works as one kind of building machine, with one log, one alert and one mending rule: [as built](#step-3-as-built)); a works' readings made quantities of the model, with a Machine tab (Framework 0.831.0, the owner's card ms-plant-readings-as-quantities: [as built](#readings-as-quantities-as-built)); noise and slice 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
 agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring.
 
 **The owner's words**, 11 Dec 2026: "I wish to explore the idea of giving buildings the ability to work much like our vehicles do already with
@@ -461,9 +461,40 @@ kind of building machine** beside the machines on the stock-and-flow model.
 - **What the plant tests say**: they pass unchanged; `MendRuleTests` holds the one rule to the plants' answers and to a service's.
 - **Cost to run**: nothing new runs at a look. A works' resting look (`SteadyLook`, about 0.02 ms a tick on 20 Dec) does the same work; a log
   line is still one append, on an event. The alert walks one list of the same machines, every 250 ticks as before.
-- **What is not one yet** [A]: a works' readings are not quantities of the stock-and-flow model, so its stages carry no effects (a message, a
-  stop) and it has no Machine tab of its own, only its painted window. The card `ms-plant-readings-as-quantities` asks whether they should be.
+- **What was not one yet** [A]: a works' readings were not quantities of the stock-and-flow model, so its stages carried no effects and it had
+  no Machine tab. The owner answered the card `ms-plant-readings-as-quantities` "Move them now" (20 Dec 2026): [built in Framework
+  0.831.0](#readings-as-quantities-as-built).
   **A next game would need**: its own works and machines to fill `IBuildingMachine`; `MendRule` and `MachineLog` are game-free already.
+
+#### Readings as quantities, as built
+
+Framework 0.831.0, on the owner's card `ms-plant-readings-as-quantities` ("Move them now", 20 Dec 2026). A works' readings are now quantities of
+the shared model, so their stages are the model's and may carry its effects, and every works with readings has a Machine tab.
+
+| Piece | What was built | Where |
+| --- | --- | --- |
+| **One system from the readings** | `PhobosPlantReadingsSystemDef`, made at start-up for each plant Def with readings (defName `PhobosPlantReadings_` and the plant's): a quantity for each reading, in order, with its stages (from, to, label; a Watch or Trouble stage is notable) and the effects the plant Def names. Not integrated and not saved: `PlantReadingsWorker` sets each quantity to its reading at every look | `Plants/PlantMachines.cs` |
+| **A machine comp on every works** | `PlantMachines.Join`, run before the Machine tab is given out: a works with no machine comp gets one of its own, looked at by the works at the end of its look (`lookedBySibling`, `LookFor`), so no tick is added. A building that has one (a generator hall with a day tank) takes the system on it, and the hall looks at itself as before; the day tank wakes it from rest when a reading moves (`Wake`) | `Plants/PlantMachines.cs`, `Machines/CompPhobosMachine.cs` |
+| **Stage effects in XML** | A reading stage takes a `key` (game-free, in `ReadingStage`); `stageEffects` on the plant Def names a reading and a stage key with any of the model's effects, checked at start-up. **A stop** (`Effect_StopMachine`) runs the works as without power and asks for none while it lasts [A: what a stop means for a works]; **a slowdown** reaches bills at the building by the model's stat part, as at any machine | `Plants/PlantDefs.cs`, `Rules/PlantSpec.cs` |
+| **What a worker may say for itself** | `Ready` (no stages before the works' first look, then taken quietly, so a load writes no line and sends no message), `Words` (the works' own reading words on the tab), `History` and `KeepsOwnHistory`, `StageChanged` (the works writes its own log line and trip sound) | `Machines/MachineSystemDef.cs` |
+
+- **Agent choice: the graphs stay the works'** [A]. The card's option said the graphs would move to the machine's saved graphs, read once from the
+  old keys. Built, they stay the works' own (a sample a look, 480 over two days, saved under `PhobosPlant_history_`), and the machine shows them
+  through its worker: the painted window keeps its detail, the machine keeps no second, hourly set, and no conversion is needed. For the owner to
+  revise.
+- **Saved names**: none renamed, and nothing new saved for the readings. A lone works' log was already saved under `PhobosMachine_Log`; the
+  machine comp now writes it there, so an older save reads as it did. **What changes** [A]: a lone works' log takes the machine log's rule that
+  the same line again within an hour is kept as one.
+- **What it lets the player do**: read a works' readings, stages and graphs on its Machine tab beside the painted window. **What it stops
+  them doing**: nothing yet; no shipped stage carries an effect. **How it changes their play**: not at all until a works' Def gives a stage
+  an effect. **What outside notices**: "Machine needs seeing to" says a stage's message words, and the reports from afar follow the alert, once a
+  stage carries them. Nothing else, by choice, until then.
+- **Cost to run** [A, not measured]: a lone works' look now ends with its machine's look, which rests while the readings hold still; a full one
+  copies the readings and walks their stages, a few microseconds a works at the most. A recording with works running is still to measure it
+  (slice `ms-s6`).
+- **Stage bounds** [A]: a stage's bounds are read as the model's (single precision), so a reading exactly on a bound such as 0.1 kg may fall on
+  the other side of it from before. Readings move continuously, so this is a hair's width at most.
+- **Which works should carry which effects** is left to the designs of each works, one card each where the owner wants one.
 
 #### The recording of 20 Dec 2026, after steps 1 and 2
 

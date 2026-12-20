@@ -42,6 +42,10 @@ public class CompProperties_PhobosPlant : CompProperties
 /// Since Framework 0.812.0 (docs/development/machine-systems.md, slice 4, MS12) a works is one kind of building machine (<see cref="IBuildingMachine"/>):
 /// named by the one alert, its lines in the building's one log (<see cref="MachineLog{TLine}"/>, shared with a machine on the model where the building has
 /// one), and its parts mended by the one rule (<see cref="MendRule"/>). Its sums stay <see cref="PlantRun"/>'s, and its painted cutaway stays.
+/// Since Framework 0.831.0 (the owner's card ms-plant-readings-as-quantities, "Move them now") its readings are quantities of the shared machine model
+/// (<see cref="PlantReadingsWorker"/>): the model walks their stages, which may carry its effects (a message, a letter, a stop, a slowdown), and the works
+/// has a Machine tab. Every works with readings carries a machine comp for this, given at start-up (<see cref="PlantMachines"/>), so its log is always the
+/// machine's. Its graphs stay its own, a sample each look, under their old keys.
 /// </summary>
 public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
 {
@@ -52,7 +56,6 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
     const int LookTicks = 250;
     /// <summary>How long each reading is remembered, hours.</summary>
     public const int HistoryHours = 48;
-    const int NoStage = -1, NotRead = -2;
     /// <summary>How long trouble lasts before anybody is called: a game hour.</summary>
     const int TroubleTicks = GenDate.TicksPerHour;
     /// <summary>The health below which a part that waits for the plant to cool is worth calling about: half way down its fall, by then it has done less for days.</summary>
@@ -63,8 +66,10 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
     List<string>? saved;
     int lookedTick = -1;
     HistoryRing?[] histories = Array.Empty<HistoryRing?>();
-    /// <summary>The stage each reading is in, and what it last read. Derived, never saved.</summary>
-    int[] stages = Array.Empty<int>(), stageSince = Array.Empty<int>();
+    /// <summary>Since when each reading has been in its stage, and what it last read. Derived, never saved; the stages are the machine model's (Framework 0.831.0).</summary>
+    int[] stageSince = Array.Empty<int>();
+    /// <summary>Whether a reading moved at this look, so the machine model must look again; not saved.</summary>
+    bool readingsMoved;
     double[] readings = Array.Empty<double>();
     double demandKilowatts;
 
@@ -128,7 +133,68 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
     public bool HasPower => power == null || power.PowerOn;
     /// <summary>What a reading read at the last look.</summary>
     public double Reading(int reading) => reading < readings.Length ? readings[reading] : 0;
-    public ReadingStage? Stage(int reading) => reading < stages.Length && stages[reading] >= 0 ? Readings[reading].stages[stages[reading]] : null;
+    /// <summary>The stage a reading is in: its quantity's on the machine model (Framework 0.831.0), whose stages are the reading's, in the same order.</summary>
+    public ReadingStage? Stage(int reading)
+    {
+        if (ReadingsState is not { } state || reading >= state.stage.Length || reading >= Readings.Count) return null;
+        int index = state.stage[reading];
+        return index >= 0 && index < Readings[reading].stages.Count ? Readings[reading].stages[index] : null;
+    }
+
+    /// <summary>Its readings as a system of the machine model, and that system's place among the machine's (Framework 0.831.0); found once, not saved.</summary>
+    [Unsaved]
+    MachineSystemState? readingsState;
+    [Unsaved]
+    int readingsSystem = -1;
+
+    MachineSystemState? ReadingsState
+    {
+        get
+        {
+            if (readingsState != null || Model is not { } model || PlantMachines.SystemOf(Props.plant) is not { } system) return readingsState;
+            IReadOnlyList<MachineSystemState> states = model.States;
+            for (int s = 0; s < states.Count; s++)
+            {
+                if (states[s].Spec != system) continue;
+                readingsSystem = s;
+                return readingsState = states[s];
+            }
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Whether a stage of its readings stops it now (<see cref="Effect_StopMachine"/>, Framework 0.831.0): it then runs as it does without power, and asks for
+    /// none. With figures only, it stands down, as every stop does.
+    /// </summary>
+    bool StoppedByStage()
+    {
+        if (ReadingsState is not { } state || Model is not { } model) return false;
+        MachineContext context = model.ContextOf(readingsSystem);
+        for (int q = 0; q < state.values.Length; q++)
+        {
+            if (state.CurrentStage(q) is not { effects.Count: > 0 } stage) continue;
+            foreach (MachineEffect effect in stage.effects)
+            {
+                if (effect is Effect_StopMachine && effect.Active(context)) return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// A reading came into another stage, as the machine model walked it (<see cref="PlantReadingsWorker"/>): since when it has been there, the plant's log
+    /// line for it and the trip sound of trouble, as a works has always had. The first walk after a load or a build takes the stages quietly.
+    /// </summary>
+    internal void StageEntered(int reading, int index)
+    {
+        if (reading >= stageSince.Length || reading >= Readings.Count) return;
+        stageSince[reading] = Find.TickManager.TicksGame;
+        if (index < 0 || index >= Readings[reading].stages.Count) return;
+        ReadingStage stage = Readings[reading].stages[index];
+        if (stage.entered != "") Record(Readings[reading].key, index);
+        if (stage.level == ReadingLevel.Trouble && HasPower) sounds?.Moment(PlantSoundKind.Trips);
+    }
     /// <summary>Two days of a reading, a sample a look.</summary>
     public HistoryRing? History(int reading) => reading < histories.Length ? histories[reading] : null;
     /// <summary>What a line of the building's log holds in its system's place when a works wrote it (Framework 0.812.0): a building has one works at most.</summary>
@@ -268,11 +334,12 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
         int count = def.plant.readings.Count;
         if (histories.Length != count) histories = new HistoryRing?[count];
         readings = new double[count];
-        stages = new int[count];
         stageSince = new int[count];
+        // A stage held since before the load counts from now, as it did: trouble waits its hour again before anybody is called.
+        int now = Current.Game != null ? Find.TickManager.TicksGame : 0;
         for (int i = 0; i < count; i++)
         {
-            stages[i] = NotRead;
+            stageSince[i] = now;
             histories[i] ??= new HistoryRing(HistoryRing.SamplesFor(HistoryHours, LookTicks));
         }
     }
@@ -560,7 +627,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
         double hours = ElapsedRule.Hours(now, lookedTick, MostHours);
         lookedTick = now;
         if (hours <= 0 || !parent.Spawned || Run is not { } plant) return;
-        bool hasPower = HasPower;
+        bool stopped = StoppedByStage();
+        bool hasPower = HasPower && !stopped;
         foreach (PlantWell well in Props.plant!.wells)
         {
             if (hasPower || well.unpowered) plant.Put(plant.Spec.Vessel(well.vessel), plant.SubstanceOf(well.substance), well.kilogramsPerDay * hours / 24);
@@ -572,6 +640,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
         if (emptying.Count > 0) SeeEmptied(plant);
         // A cold sphere's boil-off needs no power and goes on whatever else the plant does.
         if (plant.Lose(hours) > 0 && Seen.Wants("framework.store-loss", parent)) Seen.Note("framework.store-loss", parent, null, parent.def.defName);
+        // A stage of its readings that stops it (Framework 0.831.0) stops it as a power cut does, and it asks for nothing while it lasts.
+        if (stopped) demandKilowatts = 0;
         plant.WearFactor = WearFactor;
         plant.Advance(hours, SurroundingsKelvin(), hasPower);
         // With the power off it goes on asking for what it last used, so the grid does not see a works that wants nothing, start it, and fail again.
@@ -582,11 +652,16 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
         // What the heated pipes took of its spare heat went into them, not the room (card tf8-line-power).
         double toRoom = plant.GivenOff - Math.Min(Math.Max(0, plant.GivenOff), LineSpareWatts * seconds);
         if (toRoom != 0) GenTemperature.PushHeat(parent, (float)toRoom * Props.roomHeatPerWattSecond);
+        readingsMoved = false;
         for (int i = 0; i < readings.Length; i++) Look(plant, i);
+        Looks++;
+        // Its readings are quantities of the machine model (Framework 0.831.0): the model walks their stages now, unless they hold still and it rests.
+        // A building whose machine looks at itself (a generator hall with a day tank) has it walk them at its own look.
+        if (Model is { Props.lookedBySibling: true } model) model.LookFor(still: !readingsMoved && plant.Resting);
+        else if (readingsMoved) Model?.Wake();
         TroubleLamp();
         sounds?.Look(hours);
         Mending.Look();
-        Looks++;
         if (glower is { } light && light.Glows != Shines) light.UpdateLit(parent.Map);
     }
 
@@ -597,7 +672,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
     void TroubleLamp()
     {
         int since = int.MaxValue;
-        for (int i = 0; i < stages.Length; i++)
+        for (int i = 0; i < stageSince.Length; i++)
         {
             if (Stage(i) is { level: ReadingLevel.Trouble }) since = Math.Min(since, stageSince[i]);
         }
@@ -626,19 +701,11 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
     void Look(PlantRun plant, int reading)
     {
         ReadingSpec spec = plant.Spec.readings[reading];
-        double value = readings[reading] = PlantReading.Read(plant, spec);
+        double value = PlantReading.Read(plant, spec);
+        // Its stage is the machine model's to walk (Framework 0.831.0, StageEntered); a reading that moved wakes the model from its rest.
+        if (value != readings[reading] || Looks == 0) readingsMoved = true;
+        readings[reading] = value;
         histories[reading]!.Push((float)value);
-        int was = stages[reading], now = NoStage;
-        for (int s = 0; s < spec.stages.Count && now < 0; s++)
-        {
-            if (spec.stages[s].Holds(value)) now = s;
-        }
-        stages[reading] = now;
-        if (now != was) stageSince[reading] = lookedTick;
-        // The first look after a load finds the stage it was in; it does not enter it.
-        if (was == NotRead || now == was || now < 0) return;
-        if (spec.stages[now].entered != "") Record(spec.key, now);
-        if (spec.stages[now].level == ReadingLevel.Trouble && HasPower) sounds?.Moment(PlantSoundKind.Trips);
     }
 
     // ---- What it says ----
@@ -647,7 +714,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
     public string? Trouble()
     {
         if (Run is not { ShutOff: false } plant) return null;
-        for (int i = 0; i < stages.Length; i++)
+        for (int i = 0; i < stageSince.Length; i++)
         {
             if (Stage(i) is { level: ReadingLevel.Trouble } stage && Find.TickManager.TicksGame - stageSince[i] >= TroubleTicks)
                 return "PhobosPlant_ReadingLine".Translate(Readings[i].label.CapitalizeFirst().Named("READING"), stage.label.Named("STAGE")).Resolve();
@@ -818,7 +885,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
     {
         var text = new StringBuilder();
         if (Run is not { } plant) return "";
-        for (int i = 0; i < stages.Length; i++)
+        for (int i = 0; i < stageSince.Length; i++)
         {
             if (Stage(i) is { level: not ReadingLevel.Fine } stage)
             {

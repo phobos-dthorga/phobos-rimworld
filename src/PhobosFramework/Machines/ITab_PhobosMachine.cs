@@ -63,6 +63,8 @@ public class ITab_PhobosMachine : KitTab
     static float SystemCard(CompPhobosMachine machine, MachineSystemState state, float width, float y)
     {
         y = KitRows.SectionBar(y, width, null, state.Spec.LabelCap);
+        // Seen in play (row 2902, Framework 0.831.0): a system's card, by its Def, so a Chemistry works' readings card is told from a chipper's blades.
+        if (Seen.Wants("machines.tab-system", machine.parent, state.Spec.defName)) Seen.Note("machines.tab-system", machine.parent, state.Spec.defName, state.Spec.defName);
         int row = 0;
         for (int q = 0; q < state.values.Length; q++)
         {
@@ -76,7 +78,7 @@ public class ITab_PhobosMachine : KitTab
             {
                 Widgets.Label(new Rect(x, y, labelWidth, RowHeight), (quantity.detailLabel ?? quantity.label).CapitalizeFirst().Truncate(labelWidth));
                 x += labelWidth + 4f;
-                Widgets.Label(new Rect(x, y, ValueWidth, RowHeight), MachineWords.Reading(quantity, state.values[q]));
+                Widgets.Label(new Rect(x, y, ValueWidth, RowHeight), machine.ReadingWords(state, q));
                 x += ValueWidth + 4f;
             }
             if (state.CurrentStage(q) is { label.Length: > 0 } stage)
@@ -166,6 +168,9 @@ public static class MachineTabs
 {
     static MachineTabs()
     {
+        // Framework 0.831.0: a Chemistry works' readings join the model first, so each works gets its machine comp, and with it this tab.
+        int works = Plants.PlantMachines.Join();
+        if (works > 0) FrameworkMod.Logger.Debug("readings of " + works + " kinds of works joined the machine model");
         int added = 0;
         foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
         {

@@ -82,6 +82,25 @@ public class PhobosPlantDef : Def
     public List<PlantPartService> services = new();
     /// <summary>The part that is an adjustment, which somebody sees to with their head (Framework 0.438.0); none, and it needs nobody.</summary>
     public PlantCare? care;
+    /// <summary>
+    /// What a reading's stages do while they hold (Framework 0.831.0; docs/development/machine-systems.md, card ms-plant-readings-as-quantities): the
+    /// shared machine model's effects, a message, a letter, a stop or a slowdown, since a works' readings are quantities of that model. Each names its
+    /// reading and the stage's key.
+    /// </summary>
+    public List<PlantStageEffects> stageEffects = new();
+
+    /// <summary>The effects named for one stage of one reading, or none.</summary>
+    public List<Machines.MachineEffect> EffectsOf(string reading, string stage)
+    {
+        if (stage == "") return NoEffects;
+        foreach (PlantStageEffects each in stageEffects)
+        {
+            if (each.reading == reading && each.stage == stage) return each.effects;
+        }
+        return NoEffects;
+    }
+
+    static readonly List<Machines.MachineEffect> NoEffects = new();
 
     /// <summary>An option that needs an upgrade needs one that exists and changes this plant, and a control cannot start at it.</summary>
     IEnumerable<string> NeededUpgradeProblems()
@@ -129,6 +148,18 @@ public class PhobosPlantDef : Def
         foreach (string problem in links.SelectMany(link => link.HatchErrors(hatches))) yield return problem;
         foreach (string problem in services.SelectMany(service => service.ConfigErrors(plant))) yield return problem;
         foreach (string problem in care?.ConfigErrors(plant) ?? Enumerable.Empty<string>()) yield return problem;
+        foreach (PlantStageEffects each in stageEffects)
+        {
+            int reading = plant.Reading(each.reading);
+            if (reading < 0) yield return "stage effects name a reading the plant has not: " + each.reading;
+            else if (!plant.readings[reading].stages.Any(stage => stage.key != "" && stage.key == each.stage)) yield return "stage effects name a stage the reading " + each.reading + " has not: " + each.stage;
+            if (each.effects.Count == 0) yield return "stage effects for " + each.reading + "/" + each.stage + " do nothing";
+        }
+        foreach (ReadingSpec reading in plant.readings)
+        {
+            foreach (IGrouping<string, ReadingStage> same in reading.stages.Where(stage => stage.key != "").GroupBy(stage => stage.key).Where(group => group.Count() > 1))
+                yield return "the reading " + reading.key + " has two stages keyed " + same.Key;
+        }
         foreach (PartSpec part in plant.parts)
         {
             if (part.key != care?.part && !services.Any(service => service.part == part.key)) yield return "nothing says what mending the part " + part.key + " takes";
@@ -158,6 +189,14 @@ public class PhobosPlantDef : Def
             else if (port.Good.substances.FirstOrDefault(name => !plant.substances.Contains(name)) is { } unknown) yield return "the port on " + port.vessel + " joins " + port.Good.defName + ", but the plant has no " + unknown;
         }
     }
+}
+
+/// <summary>What one stage of one of a plant's readings does while it holds (Framework 0.831.0), by the reading's key and the stage's.</summary>
+public class PlantStageEffects
+{
+    public string reading = "";
+    public string stage = "";
+    public List<Machines.MachineEffect> effects = new();
 }
 
 /// <summary>

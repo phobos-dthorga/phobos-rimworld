@@ -117,6 +117,36 @@ On the building:
   control steps back to the nearest option before it that needs nothing missing. The upgrade must change this plant, and no control may
   start at such an option: the game says so at start-up. The crude column's triple, which needs its taller column, is the example.
 
+## What a reading's stage does
+
+**A works' readings are quantities of the shared machine model** (Framework 0.831.0), so a stage can do what a machine's stages do:
+send a message or a letter, stop the works, or slow the work at it. Give the stage a `key`, then name it in `stageEffects`:
+
+```xml
+<readings>
+  <li><key>shaft</key><label>shaft</label><kind>Celsius</kind><vessel>shaft</vessel><most>1200</most>
+    <stages>
+      <li><to>1100</to><label>working</label></li>
+      <li><key>overheated</key><from>1100</from><label>overheated</label><level>Trouble</level></li>
+    </stages></li>
+</readings>
+...
+<stageEffects>
+  <li><reading>shaft</reading><stage>overheated</stage>
+    <effects>
+      <li Class="Phobos.Framework.Machines.Effect_StopMachine" />
+      <li Class="Phobos.VehicleSystems.Effect_Message"><message>YourMod_KilnOverheated</message></li>
+    </effects></li>
+</stageEffects>
+```
+
+- **A stage key is a saved-style name**: never translated, never shown, kept once shipped. Stages without one carry nothing.
+- **A stop runs the works as it runs without power**, and it asks for no power while the stage lasts. It starts again by itself when the
+  stage ends. With "figures only" chosen in the settings, it stands down, as every stop does.
+- **A message on a warning stage is said by "Machine needs seeing to"** while it holds, as a machine's is; on a stage that stops it, it is sent.
+- **Every works with readings has a Machine tab**, beside its painted window: a card of its readings, their stages and graphs.
+  Nothing in your XML asks for it.
+
 ## Looking after it
 
 - **`services`**: what mending each part takes. `whole` for what is changed and never mended; `coolVessel` for a part in the heat.
