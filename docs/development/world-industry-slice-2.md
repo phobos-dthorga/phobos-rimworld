@@ -4,7 +4,8 @@
 Framework 0.779.0) is the price table, shown on the Ledger's Industry page and used by nothing, with the two settings. **Piece 6** (Signals and
 Society 0.520.0, Framework 0.783.0) is deals felt in towns' fortunes, built ahead of pieces 2 to 5 since it needs none of them, so slice 3 can
 start ([as built](#piece-6-as-built-18-dec-2026)). Both replays passed. **Piece 2 is built** (Signals and Society 0.528.0, 20 Dec 2026;
-[as built](#piece-2-as-built-20-dec-2026)). **Pieces 3 to 5 have the owner's go and are not built yet**: the go covers the whole slice, not only its first
+[as built](#piece-2-as-built-20-dec-2026)), and **piece 3** (Signals and Society 0.529.0, Framework 0.816.0, 20 Dec 2026;
+[as built](#piece-3-as-built-20-dec-2026)). **Pieces 4 and 5 have the owner's go and are not built yet**: the go covers the whole slice, not only its first
 piece (card `wi-s2-go-words`, 19 Dec 2026: "Go for the whole slice"; [the slice's go](#the-slices-go-19-dec-2026)). **The owner answered all seven of its cards the same day, each with the agent's lean**
 ([the answers](#the-owners-answers-18-dec-2026)), the last, `wi2-world-line`, keeping the world's hard-times line at 0.077 as built; no card is open.
 
@@ -231,6 +232,33 @@ own at "none", so one setting says how strongly the economy is felt. Not taken: 
 | **New** `src/PhobosFramework/Rules/GoodsStockRule.cs`: `CountFactor(made, need, span)`, `SilverFactor(output, trend, span)`, the floor of one | Game-free, with tests |
 | **New** `src/PhobosRadio/Patches/Patch_TraderStock.cs` (a postfix; the seam named once confirmed) | A comment says what it changes and why |
 | `tests/test_world_industry_watch_only.py`: lifts "a trader's stock" for the patch and `GoodsPrices.cs` only | On purpose |
+
+#### Piece 3 as built (20 Dec 2026)
+
+- **[C] The seam is the game's one stock maker**, `ThingSetMaker_TraderStock.Generate` (a postfix, `Patch_ThingSetMaker_TraderStock_Generate`, in
+  `Services/LivingEconomy/Patch_TraderStock.cs`: patches here live beside their services, so the plan's `Patches/` folder was not made). A town's
+  restock, a visiting caravan, a visitor's small trader, our road parties and trade ships all make their stock through it. **No other active mod
+  patches it** in the owner's game (`query-patches.py who "ThingSetMaker_TraderStock.*"`, 20 Dec 2026); RimPacts patches it twice (its grand stock
+  and its silver), and RimPacts is off there. The stock is changed by `GoodsPrices.Restock`, the one place, and the patch is one line.
+- **[C] Whose goods**: as piece 2's prices. A town making its own stock (a settlement of that faction on the tile); our road party, found on the
+  tile, its home town; anything else of a faction, its faction's town nearest the tile it was made for (the colony's map, for a caravan). An
+  orbital trader kind keeps the game's stock [O]. A town not in the price table yet keeps the game's stock and silver.
+- **Counts follow the town's price for a family, not its raw goods** [A, `GoodsStockRule.CountFactor`]: a price at its span's dear end gives the
+  stock span's low end, at its cheap end the high end, in proportion between. Since prices enter a third of the way a quadrum, so does stock, and
+  adding the mod moves nothing at the first restock (IN13). The plan's `CountFactor(made, need, span)` would have moved stock at once.
+- **The stock span follows the price strength** [O, `wi2-stock-spread`], steps [A]: None 1, Gentle 0.75 to 1.25, **Ordinary 0.5 to 1.5** (the
+  owner's), Wide 0.35 to 2.
+- **Silver** [A, `GoodsStockRule.SilverFactor`]: 1 + 5 × the town's gap from its trend (`EconomyRule.Gap`, the living economy's own), held to the
+  stock span. A town 10 in 100 below its trend holds half its silver at Ordinary. A town with no trend yet keeps the game's. **Stands down with
+  RimPacts on**; stock by family still applies, as the plan says.
+- **Never below one of a line that had some** (a line is every thing of one good in the stock). Fewer is taken from a line's last stacks; more fills
+  its stacks to their limit, then adds stacks of the same good and material, **only for goods that stack and have no quality** [A]: a new rifle would
+  need its quality and condition rolled. Living things and goods of no family stay as made. An order's goods never pass through here.
+- **Cost [C]**: one pass over a stock as it is made (tens of things), only when it is made; nothing per tick.
+- `tests/test_world_industry_watch_only.py` lifts "a trader's stock" for `GoodsPrices.cs` alone.
+- **Replay**: none run. The plan's check (no town's silver below half or above one and a half at Ordinary) holds by the rule's own clamp, held by
+  `GoodsStockRuleTests`. A world-wide count of towns by silver factor is worth adding to `economy-replay.py` later [A].
+- Test row 2883.
 
 ### Piece 4: parties and ships carry real goods (IN19; moves loads)
 

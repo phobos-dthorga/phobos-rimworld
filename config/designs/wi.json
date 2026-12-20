@@ -147,11 +147,15 @@
           "rows": [
             "EC9"
           ],
-          "touches": [
-            "src/PhobosFramework/Rules/GoodsStockRule.cs",
-            "src/PhobosRadio/Patches/Patch_TraderStock.cs",
-            "src/PhobosRadio/Services/LivingEconomy/GoodsPrices.cs",
-            "tests/test_world_industry_watch_only.py"
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.816.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.529.0"
+            }
           ]
         },
         {

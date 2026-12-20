@@ -15,6 +15,8 @@ namespace Phobos.Radio.Services;
 /// <see cref="TradeFactor"/>, which <see cref="TraderCalls.PriceFor"/> asks before its sale cap.</para>
 /// <para>Cost: nothing per tick or frame. Once a quadrum, 469 towns by 20 families of small sums. <see cref="Factor"/> is one array read; a trade window
 /// finds its trader's town once, and each good's family is found once a session.</para>
+/// <para><b>Piece 3</b> (Radio 0.529.0) scales a trader's stock and silver as it is made, through <see cref="Restock"/>, which
+/// <see cref="Patch_ThingSetMaker_TraderStock_Generate"/> calls.</para>
 /// </summary>
 public static class GoodsPrices
 {
@@ -141,5 +143,120 @@ public static class GoodsPrices
                 Seen.Note("radio.industry-price", null, windowTown + " " + def.defName, variant, new[] { new KeyValuePair<string, double>("factor", factor) });
         }
         return factor;
+    }
+
+    // ---- Piece 3: traders' stock and silver (Radio 0.529.0; EC9) ----
+
+    /// <summary>The setting's stock span: half to one and a half times at Ordinary (the owner's card <c>wi2-stock-spread</c>: stock follows prices).</summary>
+    public static GoodsPriceSpan StockSpan => GoodsStockRule.Span(RadioMod.Settings.economyPriceSpan);
+
+    /// <summary>Whether stock stands down: world industry off, or the strength at none. RimPacts stands down our silver alone (slice 2's plan).</summary>
+    public static bool StockStandDown => !WorldIndustry.Enabled || RadioMod.Settings.economyPriceSpan == GoodsPriceStrength.None;
+
+    /// <summary>
+    /// The town whose goods a stock being made follows, or null for one left as the game makes it: a town its own; our road party the town it set out
+    /// from; a caravan, or a visitor's small trader, its faction's town nearest where it was made (the colony's map), as its prices do (piece 2). A trade
+    /// ship (an orbital kind), a stock of no faction or the player's, keeps the game's.
+    /// </summary>
+    internal static Settlement? StockTown(ThingSetMakerParams parms)
+    {
+        if (parms.traderDef is not { orbital: false } || parms.makingFaction is not { IsPlayer: false } faction) return null;
+        PlanetTile tile = parms.tile ?? Find.AnyPlayerHomeMap?.Tile ?? PlanetTile.Invalid;
+        if (!tile.Valid) return null;
+        if (Find.WorldObjects.SettlementAt(tile) is { } here && here.Faction == faction) return here;
+        foreach (WorldObject thing in Find.WorldObjects.ObjectsAt(tile))
+            if (thing is WorldObject_PhobosRoadTraveller { from: { Destroyed: false } from } party && party.Faction == faction) return from;
+        return NearestTown(faction, tile);
+    }
+
+    /// <summary>
+    /// A stock just made, by its town's goods: each family's lines scaled by <see cref="GoodsStockRule.CountFactor"/> from the town's price for it (fewer
+    /// where it is short, more where it has plenty, never below one of a line that had some), and its silver by its output against its trend. A town not
+    /// in the price table yet, living things, and goods of no family stay as made; an order's goods never pass through here. Cost: one pass over the
+    /// made stock (tens of things), only when a stock is made.
+    /// </summary>
+    internal static void Restock(ThingSetMakerParams parms, List<Thing> things)
+    {
+        if (StockStandDown || things.Count == 0 || Table is not { Count: > 0 } table || StockTown(parms) is not { } town) return;
+        if (table.Of(LivingEconomy.KeyOf(town)) is not { } prices) return;
+        GoodsPriceSpan priceSpan = Span, stockSpan = StockSpan;
+        var lines = new Dictionary<ThingDef, List<Thing>>();
+        var silver = new List<Thing>();
+        foreach (Thing thing in things)
+        {
+            if (thing is Pawn || thing.def == null) continue;
+            if (thing.def == ThingDefOf.Silver) { silver.Add(thing); continue; }
+            int family = FamilyIndex(thing.def);
+            if (family < 0 || family >= prices.Length) continue;
+            if (!lines.TryGetValue(thing.def, out List<Thing>? line)) lines[thing.def] = line = new List<Thing>();
+            line.Add(thing);
+        }
+        int fewer = 0, more = 0;
+        foreach ((ThingDef def, List<Thing> line) in lines)
+        {
+            double factor = GoodsStockRule.CountFactor(prices[FamilyIndex(def)], priceSpan, stockSpan);
+            int moved = Resize(line, things, factor, parms);
+            if (moved < 0) fewer++;
+            else if (moved > 0) more++;
+        }
+        double silverFactor = 1.0;
+        if (!RimPacts && silver.Count > 0 && LivingEconomy.Of(town) is { outputs.Count: > 1 } place)
+        {
+            silverFactor = GoodsStockRule.SilverFactor(place.Output, place.Trend(LivingEconomy.F), stockSpan);
+            Resize(silver, things, silverFactor, parms);
+        }
+        if (fewer + more > 0 && Seen.Wants("radio.industry-stock", null, "stock"))
+            Seen.Note("radio.industry-stock", null, town.LabelCap, "stock", new[]
+            {
+                new KeyValuePair<string, double>("fewer", fewer), new KeyValuePair<string, double>("more", more),
+            });
+        if (silverFactor != 1.0 && Seen.Wants("radio.industry-stock", null, "silver"))
+            Seen.Note("radio.industry-stock", null, town.LabelCap, "silver", new[] { new KeyValuePair<string, double>("silver", silverFactor) });
+    }
+
+    /// <summary>
+    /// One line (every thing of one good in a stock) brought to its count by the factor: fewer by taking from its last stacks; more by filling its stacks
+    /// to their limit, then new stacks of the same good and material, for goods that stack and have no quality. A good that does not stack is never
+    /// added to [A]: a new one would need its quality and condition chosen, which the game rolls. Answers -1 where it took, 1 where it added, 0 otherwise.
+    /// </summary>
+    static int Resize(List<Thing> line, List<Thing> things, double factor, ThingSetMakerParams parms)
+    {
+        if (factor == 1.0) return 0;
+        int had = 0;
+        foreach (Thing thing in line) had += thing.stackCount;
+        int want = GoodsStockRule.Count(had, factor);
+        if (want < had)
+        {
+            int take = had - want;
+            for (int i = line.Count - 1; i >= 0 && take > 0; i--)
+            {
+                Thing thing = line[i];
+                if (thing.stackCount > take) { thing.stackCount -= take; break; }
+                take -= thing.stackCount;
+                things.Remove(thing);
+                thing.Destroy();
+            }
+            return -1;
+        }
+        Thing first = line[0];
+        int limit = first.def.stackLimit;
+        if (want <= had || limit <= 1 || first.TryGetComp<CompQuality>() != null || first is MinifiedThing) return 0;
+        int add = want - had;
+        foreach (Thing thing in line)
+        {
+            int room = System.Math.Min(add, limit - thing.stackCount);
+            if (room <= 0) continue;
+            thing.stackCount += room;
+            add -= room;
+        }
+        while (add > 0)
+        {
+            Thing made = ThingMaker.MakeThing(first.def, first.Stuff);
+            made.stackCount = System.Math.Min(add, limit);
+            add -= made.stackCount;
+            made.PostGeneratedForTrader(parms.traderDef, parms.tile ?? PlanetTile.Invalid, parms.makingFaction);
+            things.Add(made);
+        }
+        return 1;
     }
 }

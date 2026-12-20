@@ -8,7 +8,8 @@ else here still holds: the pass writes no measure, price, stock or trip itself.
 
 Piece 2 (prices in the trade window, Signals and Society 0.528.0) adds GoodsPrices.cs, the one place a regional price is asked for, to the files
 watched, and lifts for it alone what piece 2 needs (LIFTED below): it answers the trade window's price for a row, and finds a road party's home
-town to do so. It still moves no stock, trip, verdict or measure."""
+town to do so. Piece 3 (traders' stock and silver, Signals and Society 0.529.0) lifts "a trader's stock" for it too: it scales a stock as the game
+makes it. It still moves no trip, verdict or measure."""
 import os
 import re
 import unittest
@@ -32,6 +33,8 @@ LIFTED = {
         'a price in the trade window',
         # Slice 2, piece 2: a road party's home town (WorldObject_PhobosRoadTraveller.from), read for its prices; no trip is sent or changed.
         'a trip by road or sea',
+        # Slice 2, piece 3: a stock as it is made (Restock, from the patch on ThingSetMaker_TraderStock.Generate), scaled by its town's goods.
+        'a trader\'s stock',
     },
 }
 

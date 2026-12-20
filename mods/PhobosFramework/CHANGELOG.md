@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.816.0] - 2026-12-20 - Draft
+
+Slice wi-s2.3 of docs/development/world-industry-slice-2.md, traders' stock and silver (EC9), for D'thorga Signals and Society 0.529.0, on
+the owner's go for the whole slice (card wi-s2-go-words, 19 Dec 2026). Nothing changes in play by itself.
+
+### For modders
+
+- For modders: GoodsStockRule, game-free, says how many of a family a trader stocks from its town's price for it, and how much silver from
+  its output against its trend, both within the price-strength setting's stock span, and never below one of a line that had some.
+
+### Save compatibility
+
+- Safe mid-game: nothing saved changed.
+
 ## [0.815.0] - 2026-12-20 - Draft
 
 Slice wi-s3.1 of world industry (docs/development/world-industry-slice-3.md, piece 1, IN1), on the owner's go for slice 3 of 20 Dec 2026.

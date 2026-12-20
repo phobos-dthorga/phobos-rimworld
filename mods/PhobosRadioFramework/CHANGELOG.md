@@ -5,6 +5,28 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.529.0] - 2026-12-20 - Draft
+
+Slice wi-s2.3, traders' stock and silver, piece 3 of docs/development/world-industry-slice-2.md (EC9), on the owner's go for the whole slice
+(card wi-s2-go-words, 19 Dec 2026), with D'thorga Framework 0.816.0, where its rule lives. No setting is new and no default changed: stock and
+silver follow How strongly prices move (the owner's card wi2-stock-spread), half to one and a half times at Ordinary.
+
+### Added
+
+- **Towns stock what they make and run short of what they lack**: when a town's stock is made again, it holds more of a kind of goods it
+  has plenty of and fewer of one it is short of, never none of a line it would have had. A caravan's stock follows its people's town
+  nearest your colony, and a trading party's the town it set out from. A town in hard times has less silver to buy with, a booming one
+  more.
+
+### Changed
+
+- Trade ships in orbit stock as before. With How strongly prices move at None, or World industry off, every stock is as before; with
+  RimPacts on, silver is as RimPacts makes it.
+
+### Save compatibility
+
+- Safe mid-game: nothing new is saved. A stock already made keeps what it has until it is made again.
+
 ## [0.528.0] - 2026-12-20 - Draft
 
 Slice wi-s2.2, prices in the trade window, piece 2 of docs/development/world-industry-slice-2.md (EC8, IN23), on the owner's go for the whole slice (card
