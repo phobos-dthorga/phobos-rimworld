@@ -884,6 +884,10 @@
       "name": "Being hit, and its settings (Part F)",
       "touches": ["src/PhobosSubmarines/Damage/", "src/PhobosFramework.Vehicles/Hulls/HullRooms.cs", "mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/BeingHit.xml"],
       "state": "firm",
+      "built": [
+        {"mod": "D'thorga Framework", "version": "0.833.0"},
+        {"mod": "D'thorga Submarines", "version": "0.20.0"}
+      ],
       "go": {
         "date": "2026-12-16",
         "words": "I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"

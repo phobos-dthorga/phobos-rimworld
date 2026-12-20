@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Being hit, inside (SB42, SF18 to SF21; docs/development/submarine-finding-and-depth.md, "Part three: being hit"). A hit on a part outside her
+  reaches the compartment of her plan that answers to it; a hit on her pressure hull holes it, and she floods by her depth, behind the setting
+  "Hulls can flood and be lost below their depth". Both boats have their own comps lists (her sister's is Inherit="False"), so each is named.
+  A patch rather than a line in Her.xml and Sister.xml, so the hits stay in one file of their own.
+-->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Vehicles.VehicleDef[defName="PhobosSubmarines_StrategicSubmarine" or defName="PhobosSubmarines_SisterBoat"]/comps</xpath>
+    <value>
+      <li Class="Phobos.VehicleSystems.CompProperties_PhobosHullHits">
+        <!-- Her main drain pumps [A: about 250 m³ an hour]. -->
+        <pumpCubicMetresPerSecond>0.07</pumpCubicMetresPerSecond>
+      </li>
+    </value>
+  </Operation>
+</Patch>

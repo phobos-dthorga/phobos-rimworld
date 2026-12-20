@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.832.0, built 20 December 2026 for House D'thorga.
+Version 0.833.0, built 20 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -256,6 +256,7 @@ offers to restart). RimWorld saves only what you change.
 | Steam and electric | Battery fires | An overheated traction battery catches fire | Off |
 | Steam and electric | The Lightning runs on batteries | D'thorga Vehicles' Lightning becomes electric | Off |
 | Dangers and raids | Boats can be trapped under ice | A submarine under sea ice on the world map cannot come up, raise a mast or launch where the ice is thicker than its hull can break; a trapped boat breathes stale air until it reaches thinner ice | On |
+| Dangers and raids | Hulls can flood and be lost below their depth | A hit on a submarine's pressure hull lets water in, faster the deeper she is; with too much aboard, or too deep for her damaged hull, she blows her tanks and comes up. A compartment shut off by its watertight doors floods by itself, and drowns anyone left in it | On |
 | Dangers and raids | Flammable tank loads explode | A destroyed tank of something flammable explodes, more violently the fuller; off, it only spills | On |
 | Dangers and raids | Ammunition aboard can cook off in a fire | With Combat Extended's ammunition: a burning vehicle's ammunition can explode, and a tank's turret can be blown off | On |
 | Dangers and raids | Other factions' vehicles burn as yours do | A fire on a raider's or a trader's vehicle wears its parts as on yours. Off: only their ammunition cooks off | On |

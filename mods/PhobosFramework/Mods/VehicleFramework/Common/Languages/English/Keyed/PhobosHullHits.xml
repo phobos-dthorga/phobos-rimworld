@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Being hit, inside (the strategic submarine's Part F, SB42 and SF18 to SF21): hits that reach her compartments, flooding and the watertight doors. -->
+<LanguageData>
+  <PhobosHullHits_Inspect>Water aboard: {TONNES} t, {RATE} t an hour coming in. Her ballast can lift {SPARE} t more.</PhobosHullHits_Inspect>
+  <PhobosHullHits_InspectShut>Shut off: {PLACES}</PhobosHullHits_InspectShut>
+
+  <PhobosHullHits_BlowFlooded>{VEHICLE} is blowing her tanks: {TONNES} t of water aboard is more than her ballast can lift.</PhobosHullHits_BlowFlooded>
+  <PhobosHullHits_BlowTooDeep>{VEHICLE} is blowing her tanks: her damaged hull holds only to {LIMIT} m.</PhobosHullHits_BlowTooDeep>
+  <PhobosHullHits_StuckLabel>{VEHICLE} cannot come up</PhobosHullHits_StuckLabel>
+  <PhobosHullHits_StuckText>{VEHICLE} is flooding, or deeper than her damaged hull allows, and cannot blow her tanks: {WHY}
+
+Shut off the flooded compartments, mend the hull, or get her out from where she is held.</PhobosHullHits_StuckText>
+
+  <PhobosHullHits_DoorsLabel>Watertight doors</PhobosHullHits_DoorsLabel>
+  <PhobosHullHits_DoorsDesc>Shut off a compartment, or open one again. A shut compartment floods by itself and adds no more than its own water to her weight. Shutting calls everyone inside out first and waits for them; "shut now" shuts it with anyone still inside.</PhobosHullHits_DoorsDesc>
+  <PhobosHullHits_OptionShut>Shut off the {PLACE} (call everyone out)</PhobosHullHits_OptionShut>
+  <PhobosHullHits_OptionShutNow>Shut off the {PLACE} now, with anyone inside</PhobosHullHits_OptionShutNow>
+  <PhobosHullHits_OptionOpen>Open the {PLACE}</PhobosHullHits_OptionOpen>
+  <PhobosHullHits_ConfirmShutNow>Shut the {PLACE} of {VEHICLE} now? Anyone still inside stays shut in, and drowns if it fills with water.</PhobosHullHits_ConfirmShutNow>
+  <PhobosHullHits_RefuseNoFlooding>Nothing floods: the setting "Hulls can flood and be lost below their depth" is off.</PhobosHullHits_RefuseNoFlooding>
+  <PhobosHullHits_RefuseShutAlready>That compartment is already shut off.</PhobosHullHits_RefuseShutAlready>
+  <PhobosHullHits_ToldShut>The {PLACE} of {VEHICLE} is shut off.</PhobosHullHits_ToldShut>
+  <PhobosHullHits_ToldOpened>The {PLACE} of {VEHICLE} is open again.</PhobosHullHits_ToldOpened>
+  <PhobosHullHits_ShutWithPeopleLabel>Shut in aboard {VEHICLE}</PhobosHullHits_ShutWithPeopleLabel>
+  <PhobosHullHits_ShutWithPeopleText>The {PLACE} of {VEHICLE} is shut off with people still inside: {PEOPLE}.
+
+If it fills with water, they drown. Open it again to let them out.</PhobosHullHits_ShutWithPeopleText>
+  <PhobosHullHits_DrownedLabel>Drowned aboard {VEHICLE}</PhobosHullHits_DrownedLabel>
+  <PhobosHullHits_DrownedText>The {PLACE} of {VEHICLE} filled with water while shut off. Those inside drowned: {PEOPLE}.</PhobosHullHits_DrownedText>
+</LanguageData>

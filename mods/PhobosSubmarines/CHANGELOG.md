@@ -4,6 +4,20 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-20 - Draft
+
+Slice sub-s13 of the strategic submarine (docs/development/submarine-finding-and-depth.md, part three, SF18 to SF21; SB42), with D'thorga
+Framework 0.833.0, which holds the code and the setting **Hulls can flood and be lost below their depth**. No setting of this mod is new.
+
+### Added
+
+- **Hits reach inside her, and her sister boat.** Both boats take the Framework's hits and flooding, with main drain pumps of about 250 cubic
+  metres an hour.
+
+### Save compatibility
+
+- Safe on existing saves: a built boat takes the new comp at the next load.
+
 ## [0.16.0] - 2026-12-20 - Draft
 
 Slice sub-s12.3 of her plant (docs/development/strategic-submarine-plant.md, SP24 and SP27), with D'thorga Framework 0.832.0, on the owner's

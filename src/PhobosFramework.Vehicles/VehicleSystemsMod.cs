@@ -131,6 +131,11 @@ public class VehicleSystemsSettings : ModSettings
     /// (Framework 0.731.0; SF15, SF21; the owner's answer to sf-ice-and-moments). Moderate risk (the record's grade): air and charge while no thin ice
     /// is in reach, warned by the boat's ice line and its reserve. On. Off: ice never traps a boat. Live.</summary>
     public bool trappedUnderIce = true;
+    /// <summary>A hit on a submarine's pressure hull holes the compartment it lands in, water comes in faster the deeper she is, and with more
+    /// water than her ballast can lift, or deeper than her damaged hull allows, she blows her tanks and comes up (Framework 0.833.0; SB42, SF19 to
+    /// SF21). High risk (the record's grade), on by the owner's card sf-flood-risk: "On by default, but the player can disable if they so choose,
+    /// especially within the setup wizard". Off: hits still reach inside, but nothing floods. Live.</summary>
+    public bool hullsFlood = true;
     /// <summary>A vehicle with a walk-in cabin (the Osprey) can be walked into, on the ground or in flight (Framework, vehicle cabins; owner, 22 Nov
     /// 2026: on, "a setting people can turn off"). Low risk (agent's grade): it moves the player's people, never harms them. Live.</summary>
     public bool vehicleCabins = true;
@@ -453,6 +458,7 @@ public class VehicleSystemsSettings : ModSettings
         "roughLandings" => roughLandings,
         "avionicsAim" => avionicsAim,
         "trappedUnderIce" => trappedUnderIce,
+        "hullsFlood" => hullsFlood,
         "vehicleCabins" => vehicleCabins,
         "driveThroughNight" => driveThroughNight,
         "hotboxing" => hotboxing,
@@ -558,6 +564,7 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref avionicsAim, "PhobosVehicleSystems_AvionicsAim", true);
         Scribe_Values.Look(ref vehicleCabins, "PhobosVehicleSystems_VehicleCabins", true);
         Scribe_Values.Look(ref trappedUnderIce, "PhobosVehicleSystems_TrappedUnderIce", true);
+        Scribe_Values.Look(ref hullsFlood, "PhobosVehicleSystems_HullsFlood", true);
         Scribe_Values.Look(ref driveThroughNight, "PhobosVehicleSystems_DriveThroughNight", false);
         Scribe_Values.Look(ref hotboxing, "PhobosVehicleSystems_Hotboxing", true);
         Scribe_Values.Look(ref parkedVehicleUse, "PhobosVehicleSystems_ParkedVehicleUse", true);
@@ -803,6 +810,7 @@ public class VehicleSystemsMod : SettingsBookMod
         Tick("vehicles.shockSpall", "PhobosVehicleSystems_SettingShockSpall", () => Settings.shockSpall, x => Settings.shockSpall = x, Defaults.shockSpall);
         Tick("vehicles.glassSplinters", "PhobosVehicleSystems_SettingGlassSplinters", () => Settings.glassSplinters, x => Settings.glassSplinters = x, Defaults.glassSplinters);
         Tick("vehicles.trappedUnderIce", "PhobosVehicleSystems_SettingTrappedUnderIce", () => Settings.trappedUnderIce, x => Settings.trappedUnderIce = x, Defaults.trappedUnderIce);
+        Tick("vehicles.hullsFlood", "PhobosVehicleSystems_SettingHullsFlood", () => Settings.hullsFlood, x => Settings.hullsFlood = x, Defaults.hullsFlood);
         Tick("vehicles.spallInsideVehicles", "PhobosVehicleSystems_SettingSpall", () => Settings.spallInsideVehicles, x => Settings.spallInsideVehicles = x, Defaults.spallInsideVehicles);
         Tick("vehicles.spallOnOtherVehicles", "PhobosVehicleSystems_SettingSpallOthers", () => Settings.spallOnOtherVehicles, x => Settings.spallOnOtherVehicles = x, Defaults.spallOnOtherVehicles);
         Tick("vehicles.fireWearOthers", "PhobosVehicleSystems_SettingFireWearOthers", () => Settings.fireWearOthers, x => Settings.fireWearOthers = x, Defaults.fireWearOthers);
@@ -1147,6 +1155,7 @@ public class VehicleSystemsMod : SettingsBookMod
         }
         list.Section("PhobosVehicleSettings_SectionSubmarines".Translate());
         list.Check("PhobosVehicleSystems_SettingTrappedUnderIce".Translate(), ref s.trappedUnderIce, d.trappedUnderIce, "PhobosVehicleSystems_SettingTrappedUnderIceDesc".Translate());
+        list.Check("PhobosVehicleSystems_SettingHullsFlood".Translate(), ref s.hullsFlood, d.hullsFlood, "PhobosVehicleSystems_SettingHullsFloodDesc".Translate());
         list.Section("PhobosVehicleSettings_SectionOthers".Translate());
         list.Check("PhobosVehicleSystems_SettingRaidersFly".Translate(), ref s.raidersArriveByAir, d.raidersArriveByAir, "PhobosVehicleSystems_SettingRaidersFlyDesc".Translate());
         list.Check("PhobosVehicleSystems_SettingEnemyFitSets".Translate(), ref s.enemyFitSets, d.enemyFitSets, "PhobosVehicleSystems_SettingEnemyFitSetsDesc".Translate());

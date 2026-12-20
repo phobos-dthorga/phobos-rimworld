@@ -406,7 +406,7 @@ Every HarmonyPatch attribute was read.
 | `VehicleSkyfaller.RootPos (getter)` | postfix | `Flight/FlightPatches.cs` |
 | `VehicleSkyfaller_Arriving.DrawAt` | postfix | `Sling/SlingPatches.cs` |
 | `VehicleSkyfaller_Leaving.DrawAt` | postfix | `Sling/SlingPatches.cs` |
-| `VehicleStatHandler.ApplyDamage` | prefix, postfix | `Service/SubmersiblePatches.cs`, `Service/VehicleEmp.cs` |
+| `VehicleStatHandler.ApplyDamage` | prefix, postfix | `Hulls/HullHits.cs`, `Service/SubmersiblePatches.cs`, `Service/VehicleEmp.cs` |
 | `VehicleStatHandler.ComponentsPrioritized (getter)` | postfix | `Service/Patches.cs` |
 | `VehicleStatHandler.ExposeData` | prefix, postfix | `Service/Patches.cs` |
 | `VehicleStatHandler.NeedsRepairs (getter)` | postfix | `Service/Patches.cs` |

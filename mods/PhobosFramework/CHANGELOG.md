@@ -4,6 +4,35 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.833.0] - 2026-12-20 - Draft
+
+Slice sub-s13 of the strategic submarine (docs/development/submarine-finding-and-depth.md, part three, SF18 to SF21; SB42), with D'thorga
+Submarines 0.20.0, on the owner's go of 16 Dec 2026 and their card sf-flood-risk. How far a hit reaches inside, the hole each hit makes, the deck
+height, the pump and who drowns are the agent's figures and choices, for the owner to revise; the flow through a hole is Torricelli's law. The
+watertight doors button is drawn by script. One setting is new: **Hulls can flood and be lost below their depth**, on.
+
+### Added
+
+- **A hit on the strategic submarine reaches the compartment behind it.** Things and people just inside the part that was hit take a share of
+  the damage, on her open deck at once, or in her closed deck's record for when it is next opened. A destroyed thing is gone, and anyone killed
+  lies where they were. A hit on her propeller or her sail reaches nobody.
+- **A holed pressure hull lets the sea in, faster the deeper she is.** Her window shows the water aboard, what comes in each hour and what her
+  ballast can still lift. Her pumps work against it, and mending the hull closes the hole.
+- **Too much water, or too deep for a damaged hull, and she blows her tanks.** She comes up loudly, with a message saying why; if she cannot come
+  up, a letter says so.
+- **Watertight doors.** Shut a compartment off: everyone inside is called out first, or "shut now" leaves them in, after a warning. A shut
+  compartment floods by itself and drowns anyone left in it once full.
+
+### Save compatibility
+
+- Safe on existing saves: a hull's holes, water and doors are saved on a comp of their own, and nothing changes until she is hit.
+
+### For modders
+
+- HullHitRule holds the game-free figures, with tests: where a hit lands on a plan, what it reaches, the flow through a hole, and how water
+  spreads through open and shut compartments. CompProperties_PhobosHullHits gives a hull with rooms its hits and flooding; HullHitsFollowed
+  follows Vehicle Framework's ApplyDamage with a prefix and a postfix that change nothing.
+
 ## [0.832.0] - 2026-12-20 - Draft
 
 Slice sub-s12.3 of the strategic submarine's plant (docs/development/strategic-submarine-plant.md, SP22 to SP29, the hub's SB27), on the
