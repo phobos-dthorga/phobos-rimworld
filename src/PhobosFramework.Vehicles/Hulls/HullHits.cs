@@ -531,6 +531,7 @@ public static class HullHits
             foreach (Pawn pawn in inside)
                 if (!pawn.Dead) pawn.Kill(null);
             if (HullRooms.LedgerIfAny(rooms, flood.room) is { closed: true } ledger) Tidy(ledger);
+            Mourn(hits, rooms, inside);
             NamedArgument name = hits.Vehicle.LabelShort.Named("VEHICLE");
             Find.LetterStack.ReceiveLetter("PhobosHullHits_DrownedLabel".Translate(name),
                 "PhobosHullHits_DrownedText".Translate(name, Label(rooms, flood).Named("PLACE"), string.Join(", ", inside.Select(static p => p.LabelShort)).Named("PEOPLE")), LetterDefOf.Death, hits.Vehicle);
@@ -538,6 +539,37 @@ public static class HullHits
                 Seen.Note("vehicles.hull-drowned", hits.Vehicle, $"{flood.key}: {inside.Count}", null, new[] { new KeyValuePair<string, double>("people", inside.Count) });
         }
     }
+
+    /// <summary>
+    /// Everyone still alive aboard, in her rooms or her seats, who knew someone drowned remembers leaving them behind, one named line for
+    /// each [O, 20 Dec 2026, card hh-shut-in-drown: "they drown, and the crew mourn them"]. Knowing is the game's own: a family or other
+    /// direct tie, any opinion of them, or being of the same faction (her crew live together aboard).
+    /// </summary>
+    static void Mourn(CompPhobosHullHits hits, CompPhobosHullRooms rooms, List<Pawn> drowned)
+    {
+        var aboard = new HashSet<Pawn>(HullRooms.People(rooms).Select(static p => p.Pawn));
+        aboard.UnionWith(hits.Vehicle.AllPawnsAboard);
+        int mourners = 0;
+        foreach (Pawn who in aboard)
+        {
+            if (who.Dead || drowned.Contains(who) || who.needs?.mood?.thoughts?.memories is not { } memories) continue;
+            bool knewAny = false;
+            foreach (Pawn dead in drowned)
+            {
+                if (!Knew(who, dead)) continue;
+                memories.TryGainMemory(HullHitsDefOf.Phobos_ShipmateLeftBehind, dead);
+                knewAny = true;
+            }
+            if (knewAny) mourners++;
+        }
+        if (mourners > 0 && Seen.Wants("vehicles.hull-mourned", hits.Vehicle))
+            Seen.Note("vehicles.hull-mourned", hits.Vehicle, $"{drowned.Count} drowned, {mourners} mourning", null,
+                new[] { new KeyValuePair<string, double>("mourners", mourners), new KeyValuePair<string, double>("drowned", drowned.Count) });
+    }
+
+    static bool Knew(Pawn who, Pawn dead) =>
+        dead.RaceProps.Humanlike && (who.Faction != null && who.Faction == dead.Faction
+            || who.relations is { } relations && (relations.DirectRelations.Any(r => r.otherPawn == dead) || relations.OpinionOf(dead) != 0));
 
     static string Label(CompPhobosHullRooms? rooms, HullFlood flood)
     {
@@ -599,6 +631,14 @@ public static class HullHits
             }
         }
     }
+}
+
+[DefOf]
+public static class HullHitsDefOf
+{
+    public static ThoughtDef Phobos_ShipmateLeftBehind = null!;
+
+    static HullHitsDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(HullHitsDefOf));
 }
 
 /// <summary>

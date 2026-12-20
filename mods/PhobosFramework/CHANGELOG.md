@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.839.0] - 2026-12-20 - Draft
+
+The owner's answers to two cards, toward slice sub-s13 (being hit) (docs/development/submarine-finding-and-depth.md, SF20): her crew still
+blow her tanks by themselves, and people shut in a flooded compartment still drown, now mourned. The mood's words and figures are the
+agent's, held for the owner's review. No setting of this mod is new or changed.
+
+### Added
+
+- **The crew mourn a shipmate left behind**: when a shut compartment fills and drowns those inside, everyone still aboard who knew them
+  remembers leaving them behind, one named line for each, for ten days.
+
 ## [0.838.0] - 2026-12-20 - Draft
 
 Slice sub-pe-s7 of the strategic submarine's people (docs/development/strategic-submarine-people.md, PE36), on the owner's go of 16 Dec 2026, with

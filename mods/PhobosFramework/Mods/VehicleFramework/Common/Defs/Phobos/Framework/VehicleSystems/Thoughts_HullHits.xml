@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A shipmate left behind (Framework 0.839.0; docs/development/submarine-finding-and-depth.md, SF20, card hh-shut-in-drown answered
+    "they drown, and the crew mourn them", 20 Dec 2026): when a shut compartment fills and drowns those inside, everyone aboard who knew
+    them remembers it, one line for each person drowned, named. Given in code (HullHits.Drown), beside the game's own moods for a death.
+    The figures are authored [A]: a little under the game's "my friend died" so the two together weigh, and lasting as long as a death's
+    grief. Valid while despawned: a closed deck's people are off every map. Agent-authored text, held for the owner's review.
+  -->
+  <ThoughtDef>
+    <defName>Phobos_ShipmateLeftBehind</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackedEffectMultiplier>0.75</stackedEffectMultiplier>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>left {0} behind</label>
+        <description>The watertight doors were shut with {0} still inside, and the water came in. We lived because of it. I keep hearing the doors close.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
