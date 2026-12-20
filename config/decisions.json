@@ -2,30 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "sub-sister-plant",
-      "question": "Should the strategic submarine's class sister run on her plant too: no fuel tank of her own, and her cooling and motors?",
-      "context": "Slice sub-s12.5 (SP38) took the strategic submarine's own fuel tank away on your answer to sub-her-fuel, and sub-s12.4 set her cooling to 20,000 W and her motors to 12,000 W. Her sister boat, another hull of her class that other factions sail, has her own lists in her Def, so she still burns her tank as she moves and keeps 250,000 W of cooling.",
-      "options": [
-        {
-          "id": "sister-follows",
-          "label": "Her sister follows her",
-          "detail": "No tank of her own, her cooling and motors; a sister already built has her tank's chemfuel set down beside her"
-        },
-        {
-          "id": "sister-keeps",
-          "label": "Her sister keeps her own",
-          "detail": "As built: her tank and her figures stay as they are"
-        }
-      ],
-      "lean": "sister-follows",
-      "why": "She is a hull of her class, so the same plant should move her; a tank she does not move by would count her fuel twice. Her makers' boats rarely open their rooms, so she would keep her endurance stat at sea, as now",
-      "from": "docs/development/strategic-submarine-plant.md",
-      "slices": [
-        "sub-s12"
-      ],
-      "asked": "2026-12-20"
-    },
-    {
       "id": "ms-s6-parting",
       "question": "How finely should the machine timing part our buildings: by a kind word each machine's Def gives, by each building Def, or by the code that runs it?",
       "context": "Slice ms-s6 (MS15a). Today every building machine is timed under one label, \"machine rare tick\", and a recording cannot tell a chipper from a computer or a generator hall, since they run the same code. The cost lines want one line for each kind of machine.",

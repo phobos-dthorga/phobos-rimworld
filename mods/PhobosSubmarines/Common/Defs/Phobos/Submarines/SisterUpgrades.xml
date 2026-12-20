@@ -38,6 +38,32 @@
           <ComponentIndustrial>8</ComponentIndustrial>
         </ingredients>
       </li>
+      <!-- Larger sea-water exchangers, as hers (D'thorga Submarines 0.24.0): her cooling is hers now (card sub-sister-plant), so it holds her
+           plant back as it holds hers. Same key, figures and goods as her node. -->
+      <li>
+        <key>LargerSeaWaterExchangers</key>
+        <label>Larger sea-water exchangers</label>
+        <displayLabel>true</displayLabel>
+        <description>Her sea-water heat exchangers are enlarged. They take away 10,000 W more heat, so a larger plant can run at its full output before her cooling holds it back. Warm seas still take away less.</description>
+        <icon>Phobos/VehicleSystems/Fittings/UpratedRadiator</icon>
+        <work>5000</work>
+        <gridCoordinate>(8, 2)</gridCoordinate>
+        <drawSize>(80, 80)</drawSize>
+        <upgrades>
+          <li Class="Vehicles.StatUpgrade">
+            <vehicleStats>
+              <li>
+                <def>Phobos_HullCooling</def>
+                <value>10000</value>
+              </li>
+            </vehicleStats>
+          </li>
+        </upgrades>
+        <ingredients>
+          <Steel>300</Steel>
+          <ComponentIndustrial>6</ComponentIndustrial>
+        </ingredients>
+      </li>
     </nodes>
   </Vehicles.UpgradeTreeDef>
 </Defs>

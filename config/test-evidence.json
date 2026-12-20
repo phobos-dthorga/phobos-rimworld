@@ -927,6 +927,7 @@
     "2921": {"parts": {"mourned": [{"key": "vehicles.hull-mourned", "expect": {"mourners": ">= 1"}}]}},
     "2902": [{"key": "machines.tab-system", "detail": "PhobosPlantReadings_*"}],
     "2903": {"parts": {"hydrogen gathers to the warning": [{"key": "plant.hydrogen", "variant": "Warning", "expect": {"share": ">= 0.25"}}], "the burner clears it": [{"key": "plant.burner-took"}], "it catches at a spark": [{"key": "plant.hydrogen", "variant": "Catches", "expect": {"share": ">= 1"}}, {"key": "plant.hydrogen-caught", "expect": {"reach": ">= 1.9"}}]}},
+    "2925": {"parts": {"her old tank's chemfuel is set down": [{"key": "sub.tank-returned", "expect": {"chemfuel": "> 0"}}]}},
     "2924": {"parts": {"a closed plant room is summed when it opens": [{"key": "sub.plant-room-woke", "expect": {"hoursShut": "> 0"}}], "her old tank's chemfuel is set down": [{"key": "sub.tank-returned", "expect": {"chemfuel": "> 0"}}]}},
     "2920": {"parts": {"her reserve is her batteries": [{"key": "sub.reserve-from-batteries", "expect": {"batteries": "> 0"}}], "her motors draw from them": [{"key": "sub.reserve-from-batteries", "expect": {"motorWatts": "> 0"}}], "fire needs air": [{"key": "sub.plant-stopped-for-air", "variant": "stopped"}, {"key": "sub.plant-stopped-for-air", "variant": "started"}], "her cooling holds her plant back": [{"key": "sub.plant-held-back", "expect": {"heldShare": "< 1"}}]}},
     "2883": {"parts": {"stock by goods": [{"key": "radio.industry-stock", "variant": "stock"}], "silver by fortunes": [{"key": "radio.industry-stock", "variant": "silver", "expect": {"silver": ">= 0.5"}}]}},
@@ -4332,6 +4333,7 @@
      "then": {"key": "vehicles.route-leader", "variant": "back"}}
   ],
   "shared": {
+    "sub.tank-returned": "rows 2924 and 2925 both see an old tank's chemfuel set down by the same hand-back: 2924 beside the strategic submarine (Submarines 0.23.0), 2925 beside her sister (Submarines 0.24.0)",
     "radio.war-ordinary-fronts": "rows 2472 and 2474 both read the quadrum of the wars on our list: 2472 that the wars were weighed, 2474 that a faction fought two wars at once (Radio 0.459.0)",
     "radio.vehicle-hf-untuned": "rows 868 and 1963 both see an antenna lose behind a set with no tuner: 868 the antennas fitted at all, 1963 the losses band by band by SWR (Radio 0.242.0)",
     "vehicles.turret-hand-cranked": "rows 124 and 137 both test a gun cranked by hand: 124 the turret drive on a flat battery, 137 each gun on its own mount",

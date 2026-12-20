@@ -333,6 +333,7 @@ boat's look (card `sh-hull-variant`, 19 Dec 2026: another hull of her class, suc
 ```mermaid
 flowchart TB
   LargerBallastTanks["Larger ballast tanks"]
+  LargerSeaWaterExchangers["Larger sea-water exchangers"]
 ```
 
 ### As built: her class's name (20 Dec 2026)

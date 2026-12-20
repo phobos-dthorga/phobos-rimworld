@@ -4,6 +4,25 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-20 - Draft
+
+The owner's answer to card sub-sister-plant ("Her sister follows her"), as the agent leaned, toward slice sub-s12 of her plant
+(docs/development/strategic-submarine-plant.md, SP33 and SP38). No setting is new or changed.
+
+### Added
+
+- **Her sister can have larger sea-water exchangers fitted too**, taking away 10,000 W more heat, as on the strategic submarine.
+
+### Changed
+
+- **Her sister runs on her plant as the strategic submarine does.** She has no fuel tank of her own to move by, her sea-water exchangers
+  take away 20,000 W of heat, and her motors draw 12,000 W at her best speed.
+
+### Save compatibility
+
+- Safe to add and remove. A sister boat from an older save has the chemfuel from her tank set down beside her, with a message, once she
+  stands on a map.
+
 ## [0.23.0] - 2026-12-20 - Draft
 
 Slice sub-s12.5 of her plant (docs/development/strategic-submarine-plant.md, SP37 and SP38), with D'thorga Framework 0.840.0, on the owner's

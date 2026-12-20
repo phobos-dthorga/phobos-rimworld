@@ -279,8 +279,8 @@
         <listReachKgCells>200000</listReachKgCells>
         <!-- Her cooling and her motors on the game's power scale (D'thorga Submarines 0.22.0, SH22; the owner's answer to sh-her-figures, "Keep them
              until her plant"): 20 kW of sea-water exchangers [A] take away the heat of a plant of a few of the game's generators and her machines, with
-             a sauna's 6 kW among them; 12 kW of motors at her best speed [A], by the cube of speed below it. Her class sister and the measuring hull keep
-             their own figures. -->
+             a sauna's 6 kW among them; 12 kW of motors at her best speed [A], by the cube of speed below it. Her class sister has the same figures since
+             Submarines 0.24.0 (card sub-sister-plant); the measuring hull keeps its own. -->
         <coolingWatts>20000</coolingWatts>
         <propulsionWatts>12000</propulsionWatts>
         <airServesPeople>6</airServesPeople>

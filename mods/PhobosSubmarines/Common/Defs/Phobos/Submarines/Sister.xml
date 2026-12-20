@@ -197,13 +197,9 @@
       </li>
     </components>
     <comps Inherit="False">
-      <li Class="Vehicles.CompProperties_FueledTravel">
-        <fuelType>Chemfuel</fuelType>
-        <leakDef>Filth_Fuel</leakDef>
-        <fuelConsumptionRate>24</fuelConsumptionRate>
-        <fuelConsumptionWorldMultiplier>0.5</fuelConsumptionWorldMultiplier>
-        <fuelCapacity>2000</fuelCapacity>
-      </li>
+      <!-- No fuel tank of her own to move by, as hers (D'thorga Submarines 0.24.0; the owner's answer to card sub-sister-plant, "Her sister
+           follows her"): her motors run on her batteries and her generators burn their own fuel in her plant room. What a save's tank held
+           is set down beside her once she stands on a map. -->
       <li Class="Vehicles.CompProperties_UpgradeTree">
         <def>PhobosSubmarines_SisterBoat_UpgradeTree</def>
       </li>
@@ -237,7 +233,10 @@
         <liftKg>150000</liftKg>
         <trimReachKgCells>1500000</trimReachKgCells>
         <listReachKgCells>200000</listReachKgCells>
-        <coolingWatts>250000</coolingWatts>
+        <!-- Her cooling and her motors, as hers (Submarines 0.24.0, card sub-sister-plant): 20 kW of sea-water exchangers, 12 kW of motors
+             at her best speed [A]. -->
+        <coolingWatts>20000</coolingWatts>
+        <propulsionWatts>12000</propulsionWatts>
         <airServesPeople>6</airServesPeople>
         <hullQuietDecibels>40</hullQuietDecibels>
       </li>
