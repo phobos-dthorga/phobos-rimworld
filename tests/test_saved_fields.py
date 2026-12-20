@@ -156,9 +156,16 @@ def unsaved_fields(files, listed_types=frozenset(), listed_fields=frozenset()):
             saved += bodies[name]
             waiting += [word for word in set(re.findall(r'\b\w+\b', bodies[name])) if word in bodies and word not in reached]
         said_words = set(SAVED_BY.findall(saved)) | set(EXPOSED.findall(saved))
-        for target, value in ASSIGNED.findall(saved):
-            if target in said_words:
-                said_words |= set(re.findall(r'\b\w+\b', value))
+        # Followed until nothing new is said: the saving bodies are joined in set order, which changes with Python's hash seed, so
+        # one pass found a chain (a saved field set from another, set from a third) only when its links came in order.
+        assignments = [(target, set(re.findall(r'\b\w+\b', value))) for target, value in ASSIGNED.findall(saved)]
+        grew = True
+        while grew:
+            grew = False
+            for target, words in assignments:
+                if target in said_words and not words <= said_words:
+                    said_words |= words
+                    grew = True
         # A property saved (Book.ExposeData(), ref through a property's field) stands for the fields its getter names.
         for name in [word for word in said_words if word in properties]:
             said_words |= set(re.findall(r'\b\w+\b', properties[name]))
