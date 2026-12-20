@@ -17,7 +17,8 @@ and is split in two pieces: **`ho-s4.1` is built** (phobos-modkit 1.295.0), the 
 queue-add`, `queue-list`, `queue-take` and `queue-brief`, one file per handoff in Companion's `handoffs` folder (the kit's
 `docs/design-progress.md`, "The handoff queue"); **`ho-s4.2` is built** (D'thorga Companion 0.202.0), the Designs page of HO6
 to HO8: Hand off with Copy and Save to the queue, Run together, and Ask a session about these ([HO8](#ho8-the-companions-page)).
-The same kit version says `plan`'s same-mod clash once per mod, rather than on nearly every row. `ho-s6` still waits for a go.
+The same kit version says `plan`'s same-mod clash once per mod, rather than on nearly every row. **`ho-s6` is planned** (20 Dec
+2026, [HO9](#ho9-the-handoffs-view-in-the-editors-ho-s6)) and still waits for a go, and for its four cards (`ho-ide-`).
 
 **The answer first.** Each slice on D'thorga Companion's Designs page gets a **Hand off** button. It gives a ready prompt the
 owner pastes into a session here, naming the slice, its records and rows, what it still waits on, the rules files to read and the
@@ -176,7 +177,7 @@ of our IDE plugins as well"** [O]:
   first, each with **Copy**, **Open the record** at its rows, and **Mark taken**. The Visual Studio add-on (`editors/visualstudio`)
   gets the same list where its own panel allows. **Neither starts a session or types into one by itself** (the shared rule: never
   control the owner's mouse or keyboard); whether a button may open a terminal running a session with the prompt is for the
-  owner to say when `ho-s6` is planned [A].
+  owner to say when `ho-s6` is planned [A]: card `ho-ide-start-session` ([HO9](#ho9-the-handoffs-view-in-the-editors-ho-s6)).
 
 ### HO8. The Companion's page
 
@@ -193,6 +194,54 @@ On the Designs page [A]:
 - **Dark theme**, as every Companion page; a clash carries its words, never a colour alone.
 - **Only shows and copies**, never writes a list, a card or a claim [A], as the Designs page now.
 
+### HO9. The Handoffs view in the editors (`ho-s6`)
+
+**Planned 20 Dec 2026, not built: no go yet** [A]. Read for the plan [C]: the kit's `editors/vscode/src/here.ts` and `extension.ts`
+(the "Here" view is a tree of rows, each a button, filled from the language server's `dthorga/here`; `companionFolder()` already
+finds Companion's folder), `editors/visualstudio/HereWindow.cs` (the D'thorga: Here window, Remote UI sections of buttons),
+`python/phobos_modkit/design_queue.py` and the kit's `docs/design-progress.md`, "The handoff queue" (one `<id>.json` per handoff
+in Companion's `handoffs` folder; `queue-list`, `queue-take`).
+
+**What it shows** [A]:
+
+- **A Handoffs view in VS Code's D'thorga side bar**, below "Here". One row per handoff not taken, **newest first**: the slice's ID
+  and name, its repository, "plan" or "build", and how long ago it was queued. A build handed off with a warning says so on its
+  row, with its `stops` in the tooltip. Under the open ones, a closed **Taken** group with the last ten taken and who took them.
+- **Each row's buttons**: **Copy** (the prompt to the clipboard), **Open the record at its rows**, and **Mark taken**. Clicking
+  the row itself opens the prompt as a read-only Markdown page, so it can be read before it is given. The same three are on the
+  row's right-click menu, and in a quick pick from the view's title, for the keyboard.
+- **Nothing queued** shows one line: "Nothing queued: Hand off on D'thorga Companion's Designs page saves one here".
+- **The Visual Studio add-on gets the same list** where its Remote UI allows: rows of buttons with the same three actions; the
+  prompt opens as a Markdown file in Visual Studio's editor. Where it goes is card `ho-ide-visual-studio`.
+- **Neither add-on starts a session or types into one by itself** (the shared rule: never control the owner's mouse or keyboard).
+  Whether a button the owner presses may start one is card `ho-ide-start-session`.
+
+**How it works** [A]:
+
+- **One reader, in the kit** (the shared rule: one place): the language server gains three requests, `dthorga/handoffs` (the
+  list, as `queue-list --all --json` gives it), `dthorga/takeHandoff` (as `queue-take`) and `dthorga/handoffRecord` (each record
+  of the slice with the line of each row). Both add-ons ask the server; neither reads or writes a handoff's file itself, as the
+  Companion calls `queue-add` rather than write one.
+- **Open the record at its rows**: the server reads the slice's `records` and `rows` from its list now, not from the handoff, and
+  finds each row's heading (`### HO7.`), else the first line naming the row; it opens the first row's line, with every row in a
+  pick when there are several. The record is found in the handoff's repository by the games list, so a repository not open in
+  the editor still opens.
+- **Fresh without polling**: each add-on watches the `handoffs` folder for a file added or changed and asks again; the server reads
+  the folder only then. The folder holds a handful of small files, so a read should cost milliseconds [I]; no figure is measured.
+- **Copy and taking** follow card `ho-ide-copy-takes`; the name Mark taken writes follows card `ho-ide-taken-by`.
+- **No setting** [A]: the view only reads the queue and marks a handoff taken, which `queue-take` already does; nothing of the
+  player's is at risk and the game never reads it. Its order and the ten taken shown are agent choices, for the owner to revise.
+
+**Its pieces** [A], both in phobos-modkit, one version each:
+
+| Piece | What it builds | Where |
+| --- | --- | --- |
+| `ho-s6.1` | The server's three requests, with tests on a synthetic queue and record; VS Code's Handoffs view, its buttons, its folder watch | `python/phobos_modkit/lsp/`, `design_queue.py`, `editors/vscode/`, `docs/editors.md`, `docs/design-progress.md` |
+| `ho-s6.2` | Visual Studio's list, asking the same three requests | `editors/visualstudio/`, `docs/editors.md` |
+
+`ho-s6.2` comes after `ho-s6.1`, as it asks what `ho-s6.1` adds to the server. The agent's checks are a build of the `.vsix` and of
+the Visual Studio add-on, and the server's unit tests; how either looks in an editor is the owner's to say.
+
 ## Slices of this design
 
 Listed in `config/designs/ho.json` [A]:
@@ -204,7 +253,7 @@ Listed in `config/designs/ho.json` [A]:
 | `ho-s3` | The git cross-check (HO5) | Built: phobos-modkit 1.291.0 |
 | `ho-s4` | Companion: Hand off, Run together, and Ask a session about these (HO6, HO8), with Copy and the queue (HO7), in two pieces: `ho-s4.1` the queue in the kit, `ho-s4.2` the Designs page | Built: `ho-s4.1` in phobos-modkit 1.295.0, `ho-s4.2` in D'thorga Companion 0.202.0 |
 | `ho-s5` | `touches` on the active lists: the submarine, world industry, faction attacks, low loader, machine model and Fossor | Built: commit 240f656e7 (the lists) and phobos-modkit 1.292.0 (a slice built by its commit) |
-| `ho-s6` | The queue in the IDE add-ons: a Handoffs view in D'thorga Editor Link for VS Code, and the same list in the Visual Studio add-on (HO7) | A go; `ho-s4` |
+| `ho-s6` | The queue in the IDE add-ons: a Handoffs view in D'thorga Editor Link for VS Code, and the same list in the Visual Studio add-on (HO7, HO9), in two pieces: `ho-s6.1` the server and VS Code, `ho-s6.2` Visual Studio | A go; its four cards, `ho-ide-` (`ho-s4` is built) |
 
 ## The four questions
 
@@ -217,7 +266,7 @@ Asked of a tool for the owner rather than a game behaviour, but answered anyway 
 - **How it changes the way they work:** the owner picks work from the Designs page, not from memory, and a session starts from a
   prompt that already holds what it would otherwise look up.
 - **What else notices:** the claims board (what a handoff tells a session to claim), Ask a session (the meaning check), and the
-  session-start hook (it lists the queue), and D'thorga Editor Link in VS Code and Visual Studio (`ho-s6`).
+  session-start hook (it lists the queue), and D'thorga Editor Link in VS Code and Visual Studio (`ho-s6`, HO9).
 
 No setting: it puts nothing of the player's at risk, and the game never reads it.
 
@@ -229,7 +278,16 @@ and when a repository changes, as for `list` [A]. No figure is measured yet.
 
 ## The cards
 
-The owner answered all five on 19 Dec 2026, each as the agent leaned [O]; the cards are removed from `config/decisions.json`.
+**Four cards for `ho-s6`, asked 20 Dec 2026**, are open in `config/decisions.json` [A]:
+
+| Card | The question | The agent's lean |
+| --- | --- | --- |
+| `ho-ide-start-session` | May a button the owner presses start a session with the prompt? | Yes, in VS Code only: a terminal running Claude Code, the prompt as its first message, started directly, never typed |
+| `ho-ide-copy-takes` | When a handoff is copied from the editor, who marks it taken? | The session: Copy puts a first line telling it to take the handoff by its id, under its own name |
+| `ho-ide-taken-by` | What name does Mark taken write? | A fixed one: "the owner, in VS Code" or "the owner, in Visual Studio", in one click |
+| `ho-ide-visual-studio` | Where does the list go in Visual Studio? | A window of its own, D'thorga: Handoffs |
+
+The owner answered the first five on 19 Dec 2026, each as the agent leaned [O]; those cards are removed from `config/decisions.json`.
 
 | Card | The question | The owner's answer |
 | --- | --- | --- |

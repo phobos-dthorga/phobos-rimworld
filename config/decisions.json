@@ -26,6 +26,117 @@
       "why": "Moving them now changes no works a player has, costs a second set of graphs per works, and puts a second window beside the painted one; it earns its place once a works needs a stage to do something",
       "from": "docs/development/machine-systems.md",
       "asked": "2026-12-20"
+    },
+    {
+      "id": "ho-ide-start-session",
+      "question": "In the editors' Handoffs view, may a button you press start a Claude Code session with the handoff's prompt?",
+      "context": "Slice ho-s6 (HO9) puts the handoff queue in D'thorga Editor Link. The shared rule says an agent never controls your mouse or keyboard; a button you press yourself is your own action, as a Run button is. Nothing would start by itself in any option.",
+      "options": [
+        {
+          "id": "terminal",
+          "label": "Yes, a terminal in VS Code",
+          "detail": "A Start a session button opens a new VS Code terminal running Claude Code with the prompt as its first message. The program is started with the prompt as its argument, so nothing is typed into the terminal. The session then takes the handoff under its own name. VS Code only"
+        },
+        {
+          "id": "claude-panel",
+          "label": "Yes, in Claude Code's own panel",
+          "detail": "The button opens Claude Code's VS Code panel with the prompt filled in but not sent, so you press Enter. Only if the Claude Code extension offers a way to do that, which nobody has checked yet; otherwise this falls back to Copy only"
+        },
+        {
+          "id": "copy-only",
+          "label": "No, Copy only",
+          "detail": "The view copies the prompt, and you paste it into a session as you do now"
+        }
+      ],
+      "lean": "terminal",
+      "why": "It saves the paste, which is the fiddliest step, and it runs only when you press it, so no agent drives your keys. A terminal is something VS Code's own API is known to start; whether Claude Code's panel can be filled from outside is unconfirmed. Visual Studio has no Claude Code, so it keeps Copy",
+      "from": "docs/development/design-handoffs.md",
+      "slices": [
+        "ho-s6"
+      ],
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "ho-ide-copy-takes",
+      "question": "When you copy a queued handoff from the editor, who marks it taken?",
+      "context": "Slice ho-s6 (HO9). A taken handoff leaves the open list, and Companion's Designs page shows who has it. Copying does not prove it reached a session.",
+      "options": [
+        {
+          "id": "session-takes",
+          "label": "The session that gets it",
+          "detail": "Copy puts one first line above the prompt naming the handoff's id and telling the session to run queue-take with its own name; the session marks it taken as it starts"
+        },
+        {
+          "id": "copy-takes",
+          "label": "Copy marks it taken at once",
+          "detail": "Copying marks it taken by you, from the editor; the session's own name is never recorded"
+        },
+        {
+          "id": "owner-marks",
+          "label": "Only when you press Mark taken",
+          "detail": "Copy changes nothing; you press Mark taken once the session has it"
+        }
+      ],
+      "lean": "session-takes",
+      "why": "The queue then shows which session really has the handoff, as the claims board does, and a copy that was never pasted stays open rather than being lost",
+      "from": "docs/development/design-handoffs.md",
+      "slices": [
+        "ho-s6"
+      ],
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "ho-ide-taken-by",
+      "question": "When you press Mark taken in the editor, what name is written as who took it?",
+      "context": "Slice ho-s6 (HO9). queue-take needs a name; the editor does not know a session's name. Mark taken is for a handoff you gave by hand or no longer want.",
+      "options": [
+        {
+          "id": "fixed",
+          "label": "A fixed name, one click",
+          "detail": "\"the owner, in VS Code\" or \"the owner, in Visual Studio\", with nothing to type"
+        },
+        {
+          "id": "ask",
+          "label": "Ask each time",
+          "detail": "A small box opens with that name filled in, which you may change before pressing Enter"
+        }
+      ],
+      "lean": "fixed",
+      "why": "One click with no typing; who took it is always you when you press it, and a session that takes one writes its own name",
+      "from": "docs/development/design-handoffs.md",
+      "slices": [
+        "ho-s6"
+      ],
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "ho-ide-visual-studio",
+      "question": "Where does the Handoffs list go in Visual Studio?",
+      "context": "Slice ho-s6, piece ho-s6.2 (HO9). Visual Studio's add-on has one window now, D'thorga: Here, which follows the place the caret is at.",
+      "options": [
+        {
+          "id": "own-window",
+          "label": "A window of its own",
+          "detail": "D'thorga: Handoffs, opened from the D'thorga toolbar and the Extensions, D'thorga menu, dockable beside Here"
+        },
+        {
+          "id": "in-here",
+          "label": "A part of the Here window",
+          "detail": "A Handoffs section at the top of D'thorga: Here, so one window holds both"
+        },
+        {
+          "id": "skip",
+          "label": "Not in Visual Studio for now",
+          "detail": "Build VS Code's view only, and drop piece ho-s6.2 until asked"
+        }
+      ],
+      "lean": "own-window",
+      "why": "Here changes with every click in a file and the queue does not, so mixing them would redraw the queue for no reason and push the place's rows down; a window of its own can be docked or closed",
+      "from": "docs/development/design-handoffs.md",
+      "slices": [
+        "ho-s6"
+      ],
+      "asked": "2026-12-20"
     }
   ]
 }

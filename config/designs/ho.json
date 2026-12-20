@@ -83,7 +83,32 @@
       "state": "firm",
       "go": "waits",
       "after": ["ho-s4"],
-      "rows": ["HO7"]
+      "rows": ["HO7", "HO9"],
+      "pieces": [
+        {
+          "id": "ho-s6.1",
+          "name": "The handoff queue through the language server, and a Handoffs view in D'thorga Editor Link for VS Code: Copy, Open the record at its rows, Mark taken",
+          "rows": ["HO9"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/lsp/"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_queue.py"},
+            {"repository": "phobos-modkit", "path": "editors/vscode/"},
+            {"repository": "phobos-modkit", "path": "docs/editors.md"},
+            {"repository": "phobos-modkit", "path": "docs/design-progress.md"},
+            {"repository": "phobos-modkit", "path": "tests/test_lsp.py"},
+            {"repository": "phobos-modkit", "path": "tests/test_design_queue.py"}
+          ]
+        },
+        {
+          "id": "ho-s6.2",
+          "name": "The same Handoffs list in the Visual Studio add-on, asking the server's requests from ho-s6.1",
+          "rows": ["HO9"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "editors/visualstudio/"},
+            {"repository": "phobos-modkit", "path": "docs/editors.md"}
+          ]
+        }
+      ]
     }
   ]
 }
