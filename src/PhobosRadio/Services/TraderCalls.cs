@@ -276,13 +276,18 @@ public static class TraderCalls
     /// The trade window's price for one row, raised where the trader on the other side wants it: only that trader's faction on that map, only
     /// the wanted goods, only when the colony sells, and never above what the trader would sell the same thing for, so nothing can be bought
     /// back and sold again at a profit. Every other mod's factor is already in the price it raises (the owner's lean, 8 Dec 2026;
-    /// docs/development/trade-price-mods.md).
+    /// docs/development/trade-price-mods.md). From Radio 0.528.0 it is also where the trader's town's price by family enters (world industry slice 2,
+    /// piece 2): dearer where that town lacks a family, cheaper where it makes it, buying and selling alike, and still before the sale cap, so at one
+    /// trader nothing can be bought and sold back at a profit.
     /// </summary>
     internal static float PriceFor(Tradeable row, TradeAction action, float price)
     {
+        // Radio 0.528.0 (world industry slice 2, piece 2): the trader's town's price for the row's family, buying and selling alike, before the sale
+        // cap. 1 for an order's goods, currency, favour, a trade ship and wherever prices stand down (GoodsPrices.TradeFactor).
+        float regional = GoodsPrices.TradeFactor(row);
         // Radio 0.341.0 (MD17): goods ordered from a town sell at the price agreed for them.
         // Radio 0.345.0 (MD17 #4): at a town, the market's memory (dearer where its neighbours are short, less for a regular).
-        if (action == TradeAction.PlayerBuys) return MarketMemory.BuyPrice(row, TownGoods.BuyPrice(row, price));
+        if (action == TradeAction.PlayerBuys) return MarketMemory.BuyPrice(row, TownGoods.BuyPrice(row, price)) * regional;
         if (pricing || action != TradeAction.PlayerSells || row.ThingDef is not { } def) return price;
         // Radio 0.407.0 (GZ10): a copy of an old issue of the colony's paper sells for a tenth.
         if (row.AnyThing is GazetteCopy { Old: true }) return price * GazetteRule.OldCopyPrice;
@@ -290,14 +295,17 @@ public static class TraderCalls
         float factor = GazetteTowns.PlentyFactor(def);
         if (Store is { Visits.Count: > 0 } store && TradeSession.trader is Pawn { Faction: { } faction } trader && VisitFor(store, faction, trader.MapHeld, def) is { } visit)
             factor = Mathf.Max(factor, visit.factor);
-        if (factor <= 1f) return price;
+        // The town's price first, then the wants on top of it; a sale that ends no higher than the game's needs no cap.
+        float sale = price * regional;
+        float raised = factor > 1f ? sale * factor : sale;
+        if (raised <= price) return raised;
         pricing = true;
         float cap;
         try { cap = row.GetPriceFor(TradeAction.PlayerBuys); }
         finally { pricing = false; }
-        float raised = price * factor;
         if (cap > 0f) raised = Mathf.Min(raised, cap);
-        return Mathf.Max(price, raised);
+        // Never below the town's own price, nor below the game's where we raised it: another mod's sale already above its buying price stays its own.
+        return Mathf.Max(Mathf.Min(price, sale), raised);
     }
 
     static WantedVisit? VisitFor(GameComponent_PhobosTraderCalls store, Faction faction, Map? map, ThingDef def)

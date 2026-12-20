@@ -3,7 +3,8 @@
 **Status (19 Dec 2026):** **pieces 1 and 6 are built**, each on the owner's go of 18 Dec 2026. Piece 1 (Signals and Society 0.519.0,
 Framework 0.779.0) is the price table, shown on the Ledger's Industry page and used by nothing, with the two settings. **Piece 6** (Signals and
 Society 0.520.0, Framework 0.783.0) is deals felt in towns' fortunes, built ahead of pieces 2 to 5 since it needs none of them, so slice 3 can
-start ([as built](#piece-6-as-built-18-dec-2026)). Both replays passed. **Pieces 2 to 5 have the owner's go and are not built yet**: the go covers the whole slice, not only its first
+start ([as built](#piece-6-as-built-18-dec-2026)). Both replays passed. **Piece 2 is built** (Signals and Society 0.528.0, 20 Dec 2026;
+[as built](#piece-2-as-built-20-dec-2026)). **Pieces 3 to 5 have the owner's go and are not built yet**: the go covers the whole slice, not only its first
 piece (card `wi-s2-go-words`, 19 Dec 2026: "Go for the whole slice"; [the slice's go](#the-slices-go-19-dec-2026)). **The owner answered all seven of its cards the same day, each with the agent's lean**
 ([the answers](#the-owners-answers-18-dec-2026)), the last, `wi2-world-line`, keeping the world's hard-times line at 0.077 as built; no card is open.
 
@@ -191,6 +192,25 @@ own choice control, not a slider:
 **Checks before it ships** [A, the 17 Dec reading's list]: nested price calls; buying and selling at one trader never paying; a currency
 or favour row unmoved; an order row unmoved; the factor after the window is closed and opened again; a change of negotiator; save and
 load.
+
+#### Piece 2 as built (20 Dec 2026)
+
+- **[C] One call, no new patch**: `TraderCalls.PriceFor` asks `GoodsPrices.TradeFactor(row)` first and multiplies the buying price by it, and the
+  sale before its wanted-goods and plenty factors, so the sale cap (the row's whole buying price, read through the same chain) is still the last
+  thing done. A sale our step leaves no higher than the game's needs no cap and asks for none; a sale raised is never left below the game's.
+- **[C] Whose prices**: a town its own (key `t` + its ID, as the table keeps it); our road party the town it set out from (`from`); a visiting
+  caravan its faction's town nearest the colony's map, found once a window [O, `wi2-caravan-home`]. The game's trader caravans keep no home
+  town [C: `Pawn_TraderTracker` holds only its kind and sold prisoners]. A trade ship, or any other trader, keeps the game's prices [O].
+- **[C] Left alone**: currency rows (`IsCurrency`), favour rows and trades in favour, an order's goods (`TownGoods.OrderOf`), Ascension
+  Megacorp's corpse storage (`USAC_CorpseStorage`), gift mode, and a good no family sorts. Stands down with World industry off, the strength at
+  None, or RimPacts on, as piece 1 built.
+- **Cost [C]**: the trader's town is found once a window (by `TradeSession.deal`), a good's family once a session (a dictionary of ThingDefs);
+  each row is then one array read. Nothing per tick.
+- `tests/test_world_industry_watch_only.py` now watches `GoodsPrices.cs` too, with a per-file `LIFTED` table: for it alone, "a price in the
+  trade window" and "a trip by road or sea" (it reads a road party's home town; it sends and changes no trip). Every other line still holds.
+- **The checks before it ships** are rows 2880 to 2882 of the test list (dearer and cheaper; buying and selling back at one trader, with a
+  change of negotiator, the window reopened, and a save loaded; a caravan against a trade ship). No replay was run for this piece: the factors
+  are piece 1's, whose replay passed, and the plan's piece 2 replay (the best between-town carry) is reported for the owner, not judged [O].
 
 ### Piece 3: traders' stock and silver (EC9; moves stock)
 

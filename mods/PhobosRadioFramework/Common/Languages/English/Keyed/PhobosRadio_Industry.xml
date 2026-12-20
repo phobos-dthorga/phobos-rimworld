@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- World industry (Signals and Society 0.518.0; docs/development/world-industry.md, slice 1, IN47; slice 2's piece 6 moves towns' fortunes, 0.520.0). -->
+<!-- World industry (Signals and Society 0.518.0; docs/development/world-industry.md, slice 1, IN47; slice 2's piece 6 moves towns' fortunes, 0.520.0; piece 2 moves trade window prices, 0.528.0). -->
 <LanguageData>
   <PhobosRadio_SettingWorldIndustry>World industry</PhobosRadio_SettingWorldIndustry>
-  <PhobosRadio_SettingWorldIndustryDesc>Each quadrum, works out what every town makes and lacks by kind of goods, from its people, size, level and ground, and the deals towns settle with their neighbours to cover what they lack. Shown on the Ledger's Industry page for the towns you have heard of. When a town's deals bring more or less than usual, its fortunes rise or fall with them, and a shortage passes along the deals to its partners. It changes no price, no trader's stock and no trip yet. Needs the living economy.</PhobosRadio_SettingWorldIndustryDesc>
+  <PhobosRadio_SettingWorldIndustryDesc>Each quadrum, works out what every town makes and lacks by kind of goods, from its people, size, level and ground, and the deals towns settle with their neighbours to cover what they lack. Shown on the Ledger's Industry page for the towns you have heard of. When a town's deals bring more or less than usual, its fortunes rise or fall with them, and a shortage passes along the deals to its partners. Towns and the caravans they send price their goods by it in the trade window (How strongly prices move); it changes no trader's stock and no trip yet. Needs the living economy.</PhobosRadio_SettingWorldIndustryDesc>
 
   <PhobosRadio_SettingWorldIndustryReach>How far unseen trade reaches</PhobosRadio_SettingWorldIndustryReach>
   <PhobosRadio_SettingWorldIndustryReachDesc>Which towns settle deals with each other for what they lack. Lowering it ends the deals beyond it at the next quadrum, told once in the radio log; those towns take that day as their usual, so the change brings no hard times by itself.</PhobosRadio_SettingWorldIndustryReachDesc>
@@ -13,7 +13,7 @@
   <PhobosRadio_IndustryReachOff>Off</PhobosRadio_IndustryReachOff>
   <PhobosRadio_IndustryReachOffDesc>No deals between towns: each town's prices follow its own goods alone.</PhobosRadio_IndustryReachOffDesc>
   <PhobosRadio_SettingEconomyPriceSpan>How strongly prices move</PhobosRadio_SettingEconomyPriceSpan>
-  <PhobosRadio_SettingEconomyPriceSpanDesc>How far a town's prices may go from the usual with what it makes and lacks: cheaper where it has goods to spare, dearer where it is short. A town's prices move a third of the way to where its goods point each quadrum. For now they are only shown, on the Ledger's Industry page: the trade window does not use them yet.</PhobosRadio_SettingEconomyPriceSpanDesc>
+  <PhobosRadio_SettingEconomyPriceSpanDesc>How far a town's prices may go from the usual with what it makes and lacks: cheaper where it has goods to spare, dearer where it is short. A town's prices move a third of the way to where its goods point each quadrum. The trade window uses them at a town, and with a caravan from one, buying and selling alike; at one trader you still cannot buy a thing and sell it back for more. Trade ships in orbit keep the game's prices, and with RimPacts on, its prices are used instead of these. Also shown on the Ledger's Industry page.</PhobosRadio_SettingEconomyPriceSpanDesc>
   <PhobosRadio_PriceSpanNone>None</PhobosRadio_PriceSpanNone>
   <PhobosRadio_PriceSpanNoneDesc>Prices stay as the game makes them.</PhobosRadio_PriceSpanNoneDesc>
   <PhobosRadio_PriceSpanGentle>Gentle</PhobosRadio_PriceSpanGentle>

@@ -134,11 +134,11 @@
             "IN23",
             "EC8"
           ],
-          "touches": [
-            "src/PhobosRadio/Services/TraderCalls.cs",
-            "src/PhobosRadio/Services/LivingEconomy/GoodsPrices.cs",
-            "src/PhobosFramework/Rules/GoodsPriceRule.cs",
-            "tests/test_world_industry_watch_only.py"
+          "built": [
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.528.0"
+            }
           ]
         },
         {

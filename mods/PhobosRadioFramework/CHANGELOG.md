@@ -5,6 +5,29 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.528.0] - 2026-12-20 - Draft
+
+Slice wi-s2.2, prices in the trade window, piece 2 of docs/development/world-industry-slice-2.md (EC8, IN23), on the owner's go for the whole slice (card
+wi-s2-go-words, 19 Dec 2026: "Go for the whole slice"). No setting is new and no default changed: How strongly prices move (piece 1's)
+now reaches the trade window, and its description and World industry's say so.
+
+### Added
+
+- **Towns price goods by what they make and lack**: in the trade window, a town sells and buys a kind of goods dearer where it is short
+  of it and cheaper where it has plenty, by the price its Ledger card shows (0.8 to 1.2 times at Ordinary). A caravan carries the prices
+  of its people's town nearest your colony, and a trading party met on the road those of the town it set out from. At one trader you
+  still cannot buy a thing and sell it back for more.
+
+### Changed
+
+- Trade ships in orbit, silver, royal favour, the goods of an order you placed, and gifts keep their own prices. With How strongly prices
+  move at None, World industry off, or RimPacts on, the trade window's prices are as before.
+
+### Save compatibility
+
+- Safe mid-game: nothing new is saved. Prices in the trade window follow the factors piece 1 has kept since Signals and Society 0.519.0,
+  which start at 1 and move a third of the way a quadrum.
+
 ## [0.527.1] - 2026-12-20 - Draft
 
 Two of the code merges the mid-work review of 20 Dec 2026 found worth gathering into one place, done on the owner's answer "Gather it

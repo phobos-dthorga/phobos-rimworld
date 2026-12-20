@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.527.1, built 20 December 2026 for House D'thorga.
+Version 0.528.0, built 20 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -266,9 +266,9 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | Years the almanac keeps | How many years the Ledger's almanac keeps: 10, 20, 40 or 100. Fewer lets the oldest go at the next year's end | 20 |
 | The duplicator prints from typed stencils | On: an editor types the newspaper onto a waxed stencil at the typewriter desk, and the duplicator prints from it. Off: the duplicator prints the newest issue with no stencil, and the stencil bills are not offered. Takes effect after a restart | On |
 | Show every town's economy | Show how every town is faring on the Ledger, not only those your radio has heard, a letter has told of or you have traded with | Off |
-| World industry | Each quadrum every town works out what it makes and lacks of twenty kinds of goods, and strikes deals with partners near enough to carry them. Shown on the Ledger's Industry page. When a town's deals bring more or less than usual, its fortunes rise or fall a quadrum later, and a shortage passes along the deals to its partners. It moves no price, stock or trip yet. Needs the living economy. Low risk | On |
+| World industry | Each quadrum every town works out what it makes and lacks of twenty kinds of goods, and strikes deals with partners near enough to carry them. Shown on the Ledger's Industry page. When a town's deals bring more or less than usual, its fortunes rise or fall a quadrum later, and a shortage passes along the deals to its partners. Towns and their caravans price goods by it in the trade window; it moves no stock or trip yet. Needs the living economy. Low risk | On |
 | How far unseen trade reaches | Which towns settle deals with each other for what they lack: Everywhere, Near you only (towns near one of your homes) or Off. Lowering it ends the deals beyond it at the next quadrum, told once | Everywhere |
-| How strongly prices move | How far a town's prices may go from the usual with what it makes and lacks: None, Gentle (0.9 to 1.1), Ordinary (0.8 to 1.2) or Wide (0.6 to 1.6). For now the prices are only shown on the Ledger's Industry page | Ordinary |
+| How strongly prices move | How far a town's prices may go from the usual with what it makes and lacks: None, Gentle (0.9 to 1.1), Ordinary (0.8 to 1.2) or Wide (0.6 to 1.6). Used in the trade window at towns and their caravans, buying and selling alike; never at trade ships in orbit, nor with RimPacts on | Ordinary |
 | People who may come to your door from hard times, a year | When a town near one of your homes has been in hard times for long, some of its people leave, most to the nearest towns of their own people. A few may come to you instead and ask to join, as wanderers do. This sets how many a year at most; 0 sends none. They never come as a threat | 2 |
 | Crop insurance | Towns insure each other's harvests: each pays a little in good times and is paid when its harvest fails, so it recovers sooner. Your colony may insure its own land's harvest at a credit union where it has an account, from the Ledger's **Insure** button. Needs the living economy. Low risk | On |
 | Supply contracts | After a hard season, towns you have heard of write to ask for medicine, lime, fertiliser or fuel, and pay for it. Each ask is yours to take or leave; what you bring helps them recover. Fuel to a town at war costs a little goodwill with its enemies, said first. Needs the living economy. Low risk | On |

@@ -4,7 +4,11 @@ must take it out of this list on purpose, with the owner's go.
 
 Slice 2's piece 6 (deals felt in towns' fortunes, Signals and Society 0.520.0; docs/development/world-industry-slice-2.md) lifts one line, on the
 owner's go of 18 Dec 2026: the pass may hand what its deals did to each town to LivingEconomy.Felt, the one door to a town's verdict. Everything
-else here still holds: the pass writes no measure, price, stock or trip itself."""
+else here still holds: the pass writes no measure, price, stock or trip itself.
+
+Piece 2 (prices in the trade window, Signals and Society 0.528.0) adds GoodsPrices.cs, the one place a regional price is asked for, to the files
+watched, and lifts for it alone what piece 2 needs (LIFTED below): it answers the trade window's price for a row, and finds a road party's home
+town to do so. It still moves no stock, trip, verdict or measure."""
 import os
 import re
 import unittest
@@ -18,7 +22,18 @@ FILES = [
     'src/PhobosFramework/Rules/IndustryWorldRule.cs',
     'src/PhobosFramework/Rules/IndustryDealRule.cs',
     'src/PhobosFramework/Rules/GoodsTownRule.cs',
+    'src/PhobosRadio/Services/LivingEconomy/GoodsPrices.cs',
 ]
+
+# Lines a later piece lifted on purpose, by file: each names the piece and why. Every other line still holds for that file.
+LIFTED = {
+    'src/PhobosRadio/Services/LivingEconomy/GoodsPrices.cs': {
+        # Slice 2, piece 2: the factor a trade window row takes (TradeFactor), read by TraderCalls.PriceFor before its sale cap.
+        'a price in the trade window',
+        # Slice 2, piece 2: a road party's home town (WorldObject_PhobosRoadTraveller.from), read for its prices; no trip is sent or changed.
+        'a trip by road or sea',
+    },
+}
 
 # What would move the game: the economy's measures and verdicts, prices and the trade window, traders' stock, trips by road and sea, the
 # colony's supply contracts and towns' savings, and anything placed on a map.
@@ -50,6 +65,8 @@ class WatchOnlyTests(unittest.TestCase):
         for path in FILES:
             body = code(path)
             for what, pattern in FORBIDDEN.items():
+                if what in LIFTED.get(path, set()):
+                    continue
                 with self.subTest(file=path, what=what):
                     found = re.search(pattern, body)
                     self.assertIsNone(found, f'{path} touches {what} ({found.group(0) if found else ""}): world industry slice 1 is watch '
