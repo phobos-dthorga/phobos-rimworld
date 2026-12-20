@@ -2,7 +2,7 @@
 
 **Status (20 Dec 2026):** **the owner gave the go for slice 3 on 20 Dec 2026** [O], by starting the session that builds piece 0 from
 its button; the go is recorded in `config/designs/wi.json`, which says piece by piece what is built. **Piece 0 is built**: D'thorga
-Industry 0.1.0, the mod's frame (slice `wi-s3.0`); pieces 1 to 7 are still to come. The plan was written on the owner's word of 18 Dec 2026: "Write a plan for world
+Industry 0.1.0, the mod's frame (slice `wi-s3.0`). **Piece 1 is built**: Framework 0.815.0, `PlanLifeRule` (slice `wi-s3.1`). Pieces 2 to 7 are still to come. The plan was written on the owner's word of 18 Dec 2026: "Write a plan for world
 industry slice 3, 'Towns act' ... Plan only, no building". Each piece is built on the owner's go. **The owner answered all seven `wi3-`
 cards the same night** ([the answers](#the-owners-answers-18-dec-2026)): six as the agent leaned; **slice 3 is built after slice 2's
 pieces 1 and 6** (prices, and deals felt in towns' fortunes); and halls come in **small, medium and large**. **Both are built** (piece 1, Framework
@@ -155,6 +155,13 @@ new rule, so `PlanStage` stays saved by name and **no saved key moves** (`tests/
 `tests/PhobosFramework.Rules.Tests/PlanLifeRuleTests.cs`; the attack planner's own tests pass unchanged, which is the proof that nothing
 moved. **A code guard** (`config/code-guards.json`, id `plan-life`): a stage-by-date sum outside `PlanLifeRule` fails the commit
 (`external/phobos-modkit/rules/one-place.md`).
+
+**Built** (Framework 0.815.0, 20 Dec 2026) [measured]: `python scripts/attack-replay.py totals` over the owner's newest save gave the
+same output, byte for byte, before and after the move (75 plans, 35 raids from a plan, 31 stood down ripe too long, 27.6 days from gathering
+to raid), and so did `--sweep ripeDays=-1,0,10,60`, `--sweep lookDays=0,1,7` and `totals --set ripeDays=-1 --set lookDays=0` (a ripe plan
+that waits for ever, and no days of looking). The attack planner's tests pass unchanged. `PlanLifeRule.Forever` stands for a stage that never
+moves on by its dates, as a negative `ripeDays` did [A]. The attack plan replay now compiles `PlanLifeRule.cs` beside `AttackPlanRule.cs`.
+Rows 2571 and 2572 (a plan's stages, and one that stands down) already watch what this piece must leave unchanged, so it adds no row [A].
 
 ### Piece 2: the initiative kit (IN1 to IN4, IN6)
 

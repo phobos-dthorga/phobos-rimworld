@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.815.0] - 2026-12-20 - Draft
+
+Slice wi-s3.1 of world industry (docs/development/world-industry-slice-3.md, piece 1, IN1), on the owner's go for slice 3 of 20 Dec 2026.
+The attack planner's sums for a plan's stages move into one shared rule, which the coming initiative kit uses too, so there is never a third
+planner. Nothing in play changes: the attack plan replay over the owner's newest save gives the same totals before and after, at the Def's
+figures and with ripe and look days swept. No setting is new or changed.
+
+### For modders
+
+- **PlanLifeRule: one rule for a plan's life.** A plan runs through its timed stages in order, each for its own ticks, and has ended past
+  the last; a stage may wait for ever. It also says which stage stood at a past tick, whether a plan is afoot, whether someone who knew of
+  it may be told it ended, and whether a new one may start (one at a time, and a world cap). AttackPlanRule keeps every public name and
+  calls it, so no saved key moves.
+
 ## [0.814.0] - 2026-12-20 - Draft
 
 Slice sub-pe-s1 of the strategic submarine's people (docs/development/strategic-submarine-people.md, PE1 to PE12, PE17 to PE24 and PE33),

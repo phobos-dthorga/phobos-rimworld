@@ -41,12 +41,16 @@ public readonly record struct PlanTimes(int LookTicks, int GatherTicks, int Gath
 /// <summary>
 /// The sums of a plan's life (Framework 0.710.0; FA1 to FA9, FA107 in docs/development/faction-attacks.md): game-free, with tests, and no dice.
 /// A plan moves on by its dates alone; whether it may go on (its reason held, its sender and target standing) is the caller's to ask at each step
-/// (FA5), as only the game knows it.
+/// (FA5), as only the game knows it. Its stages' dates are <see cref="PlanLifeRule"/>'s sums (Framework 0.815.0, IN1), shared with the initiative
+/// kit: look, gather and ripe are its timed stages, and a ripe plan past its time stands down.
 /// </summary>
 public static class AttackPlanRule
 {
+    /// <summary>How many of <see cref="PlanStage"/>'s stages are timed, from the first: look, gather and ripe. Past them a plan has ended.</summary>
+    const int TimedStages = (int)PlanStage.Ripe + 1;
+
     /// <summary>Whether a plan of this stage is still afoot: not yet struck or stood down.</summary>
-    public static bool Afoot(PlanStage stage) => stage is PlanStage.Look or PlanStage.Gather or PlanStage.Ripe;
+    public static bool Afoot(PlanStage stage) => PlanLifeRule.Afoot((int)stage, TimedStages);
 
     /// <summary>How long gathering takes for a target this many tiles away: the base, and more per hundred tiles. Never less than the base.</summary>
     public static int GatherTicks(PlanTimes times, float tiles)
@@ -61,14 +65,15 @@ public static class AttackPlanRule
     /// </summary>
     public static PlanStage Next(PlanStage stage, int since, int now, PlanTimes times, float tiles)
     {
-        int held = now - since;
-        return stage switch
+        if (!Afoot(stage)) return stage;
+        ReadOnlySpan<int> durations = stackalloc int[TimedStages]
         {
-            PlanStage.Look when held >= times.LookTicks => PlanStage.Gather,
-            PlanStage.Gather when held >= GatherTicks(times, tiles) => PlanStage.Ripe,
-            PlanStage.Ripe when times.RipeTicks >= 0 && held >= times.RipeTicks => PlanStage.StoodDown,
-            _ => stage,
+            times.LookTicks,
+            GatherTicks(times, tiles),
+            times.RipeTicks >= 0 ? times.RipeTicks : PlanLifeRule.Forever,
         };
+        int next = PlanLifeRule.Next((int)stage, since, now, durations);
+        return next >= TimedStages ? PlanStage.StoodDown : (PlanStage)next;
     }
 
     /// <summary>
@@ -77,18 +82,13 @@ public static class AttackPlanRule
     /// </summary>
     public static PlanStage? StageAt(IReadOnlyList<string> stages, IReadOnlyList<int> ticks, int tick)
     {
-        PlanStage? at = null;
-        for (int i = 0; i < stages.Count && i < ticks.Count; i++)
-        {
-            if (ticks[i] > tick) break;
-            at = Enum.TryParse(stages[i], out PlanStage stage) ? stage : null;
-        }
-        return at;
+        int at = PlanLifeRule.ReachedAt(ticks, stages.Count, tick);
+        return at >= 0 && Enum.TryParse(stages[at], out PlanStage stage) ? stage : null;
     }
 
     /// <summary>Whether the colony may be told that a plan it knew of has ended without striking (FA84): it stood down, and the colony had learned of it
     /// before then. A plan that struck is told by its raid's letter instead.</summary>
-    public static bool ToldEnded(PlanStage stage, int learnedFirst, int endedAt) => stage == PlanStage.StoodDown && learnedFirst >= 0 && learnedFirst <= endedAt;
+    public static bool ToldEnded(PlanStage stage, int learnedFirst, int endedAt) => PlanLifeRule.ToldEnded(stage == PlanStage.StoodDown, learnedFirst, endedAt);
 
     /// <summary>
     /// The share of a plan's gathered means its town still has (Framework 0.802.0; FA29 in docs/development/faction-attacks.md, slice fa-s4): the
@@ -123,5 +123,5 @@ public static class AttackPlanRule
     public static bool TooWeak(double meansLeft, double below) => meansLeft < below;
 
     /// <summary>Whether a new plan may be made: none afoot by this faction (FA7: one at a time), and fewer than the world's cap afoot in all.</summary>
-    public static bool MayMake(int afootByFaction, int afootInWorld, int worldCap) => afootByFaction == 0 && (worldCap <= 0 || afootInWorld < worldCap);
+    public static bool MayMake(int afootByFaction, int afootInWorld, int worldCap) => PlanLifeRule.MayMake(afootByFaction, afootInWorld, worldCap);
 }

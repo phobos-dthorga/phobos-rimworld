@@ -13,5 +13,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../src/PhobosFramework/Rules/AttackPlanRule.cs" Link="Rules/AttackPlanRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/PlanLifeRule.cs" Link="Rules/PlanLifeRule.cs" />
   </ItemGroup>
 </Project>

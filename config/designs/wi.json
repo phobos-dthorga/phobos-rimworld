@@ -238,9 +238,11 @@
           "rows": [
             "IN1"
           ],
-          "touches": [
-            "src/PhobosFramework/Rules/PlanLifeRule.cs",
-            "src/PhobosFramework/Rules/AttackPlanRule.cs"
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.815.0"
+            }
           ]
         },
         {

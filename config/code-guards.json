@@ -927,6 +927,21 @@
           "why": "its worker is null on purpose when the class cannot be made, where every other Def falls back or throws"
         }
       ]
+    },
+    {
+      "id": "plan-life",
+      "rule": "A plan's stages move on by their dates in one place (world industry IN1, slice 3 piece 1, Framework 0.815.0): PlanLifeRule, which the attack planner and the initiative kit share, so there is never a third planner. No planner holds a stage for its ticks by hand.",
+      "use": "PlanLifeRule.Next, Afoot, ReachedAt, ToldEnded, MayMake (src/PhobosFramework/Rules/PlanLifeRule.cs)",
+      "pattern": "PlanStage\\.\\w+\\s+when\\b|\\bnow\\s*-\\s*(?:\\w+\\.)?[Ss]ince\\s*>=|\\bheld\\s*>=",
+      "files": [
+        "src/PhobosFramework/Operations/**/*.cs",
+        "src/PhobosFramework/Initiatives/**/*.cs",
+        "src/PhobosFramework/Rules/AttackPlanRule.cs",
+        "src/PhobosFramework/Rules/AttackReasonRule.cs",
+        "src/PhobosFramework/Rules/InitiativeRule.cs",
+        "src/PhobosIndustry/**/*.cs",
+        "tools/AttackReplay/**/*.cs"
+      ]
     }
   ]
 }
