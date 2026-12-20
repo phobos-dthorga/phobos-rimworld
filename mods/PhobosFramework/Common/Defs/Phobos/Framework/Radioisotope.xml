@@ -34,6 +34,8 @@
     <!-- Framework 0.795.0 (docs/development/machine-systems.md, the finishing plan's step 2): on the shared machine model. Each size's own comps add to this one. -->
     <comps>
       <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <!-- Its cost line's kind in the dev-mode timing (Framework 0.841.0); never shown to players. -->
+        <costKind>radioisotope generator</costKind>
         <systems>
           <li>PhobosFramework_RadioisotopeCore</li>
         </systems>

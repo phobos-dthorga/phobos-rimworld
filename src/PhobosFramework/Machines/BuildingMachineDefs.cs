@@ -133,6 +133,13 @@ public class CompProperties_PhobosMachine : CompProperties
     /// </summary>
     public bool lookedBySibling;
 
+    /// <summary>
+    /// The kind of machine its look is timed as, a short plain word such as "chipper", "computer" or "generator hall" (Framework 0.841.0, slice
+    /// ms-s6), so the dev-mode timing gives one cost line for each kind. Empty: the building's own defName, so a machine nobody tagged still has a
+    /// line of its own. Never shown to players.
+    /// </summary>
+    public string? costKind;
+
     public CompProperties_PhobosMachine() => compClass = typeof(CompPhobosMachine);
 
     public override IEnumerable<string> ConfigErrors(ThingDef parentDef)

@@ -114,6 +114,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | Time, a frozen game, memory, what is inside the running game | `python scripts/perf.py` (ask first) |
 | Which code and mods lead to a slow method; who waits on a lock; our mods' cost across recordings | `python scripts/perf.py callers`, its report's lock waits, `trend` |
 | Where our own code could cost less, with its file and line | `python scripts/perf.py savings` |
+| What each kind of our machines (and the vehicles' looks) costs a tick and for one, from the game's own dev-mode timing; nothing attaches to the game | `python -m phobos_modkit timing read --game-log rimworld` (from `external/phobos-modkit/python`; `--budget 0.05`, `--all`), after the owner's debug-menu click "Machines: timing report" with dev mode on |
 | How long the game takes to start | `python scripts/startup-impact.py` |
 | What the living economy's figures would have made of a save's whole past, and what a changed figure would | `python scripts/economy-replay.py` (`--set`, `--sweep`) |
 | What the sea would have done to coasters near home over a save's past (held in port, turned back, caught out), and what a changed look or limit would | `python scripts/sea-replay.py` (`totals --set`, `--sweep`, `--region`) |

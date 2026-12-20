@@ -909,7 +909,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
         switch (Tier)
         {
             case DetailTier.Full:
-                using (PhobosTiming.Measure("vehicle rare tick / full"))
+                using (PhobosTiming.Measure(VehicleTiming.FullLook))
                 {
                     // Performance U1 (Framework 0.625.0): a vehicle at rest catches the skipped hours up at its next full look.
                     if (!RestingLook()) UpdateNow();
@@ -957,7 +957,7 @@ public class CompPhobosVehicleSystems : VehicleComp, VehiclePipes.IHost, Phobos.
                 break;
             case DetailTier.Lite:
                 // Hits are counted (Combat Extended writes part health without an event), nothing evolves.
-                using (PhobosTiming.Measure("vehicle rare tick / lite"))
+                using (PhobosTiming.Measure(VehicleTiming.LiteLook))
                 {
                     if (states != null) PartWatch.SweepPartHealth();
                     UpdateLiteQuantities();

@@ -87,6 +87,12 @@ public static class SealedAir
 
     static AirBudget Count(Map map)
     {
+        // Timed for slice ms-s6 (Framework 0.841.0): the air plants' one piece of work, a recount when the cached budget is stale.
+        using (PhobosTiming.Measure(MachineTiming.AirPlant)) return CountNow(map);
+    }
+
+    static AirBudget CountNow(Map map)
+    {
         var machines = map.listerBuildings.allBuildingsColonist.Select(static b => b.TryGetComp<CompPhobosAirPlant>()).Where(static c => c != null).ToList();
         int breathing = map.mapPawns.AllPawnsSpawned.Count(static pawn => Census.Lives(pawn) && pawn.RaceProps.IsFlesh);
         double oxygen = 0, co2 = 0, candles = 0, canisters = 0, still = 0, split = 0;

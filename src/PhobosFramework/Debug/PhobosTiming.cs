@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.Text;
 using Verse;
 
@@ -27,8 +28,19 @@ public static class PhobosTiming
     /// <summary>Starts timing a piece of work; dispose the result to stop. Empty, and free, outside dev mode.</summary>
     public static Scope Measure(string label) => Prefs.DevMode ? new Scope(label, Stopwatch.GetTimestamp()) : default;
 
+    // The game tick the counts began at (Framework 0.841.0, slice ms-s6): the first timed work after a reset, -1 before any.
+    static int startTick = -1;
+    static readonly List<Action<Dictionary<string, int>>> counters = new();
+
+    /// <summary>
+    /// Adds a counter the timing block asks at report time: it fills in how many things a label ran for ("machine look / chipper" = 2), so the
+    /// block reads as the cost of one as well (Framework 0.841.0). A mod adds its own once, at start-up.
+    /// </summary>
+    public static void AddCounter(Action<Dictionary<string, int>> counter) => counters.Add(counter);
+
     static void Add(string label, long elapsed)
     {
+        if (startTick < 0) startTick = GameNow.Ticks();
         if (!entries.TryGetValue(label, out Entry? entry))
         {
             entry = new Entry();
@@ -39,7 +51,45 @@ public static class PhobosTiming
         if (elapsed > entry.Worst) entry.Worst = elapsed;
     }
 
-    public static void Reset() => entries.Clear();
+    public static void Reset()
+    {
+        entries.Clear();
+        startTick = -1;
+    }
+
+    /// <summary>
+    /// The whole timing block for the log, in the shape phobos-modkit's <c>timing read</c> reads (Framework 0.841.0): a first line with the game
+    /// ticks it covers, a line a label, then what each counter counted. <paramref name="extra"/> is a mod's own line after them, or null.
+    /// </summary>
+    public static string Block(string? extra = null)
+    {
+        int now = GameNow.Ticks();
+        var text = new StringBuilder();
+        text.Append("Timing");
+        if (startTick >= 0 && now > startTick) text.Append(" over ").Append(now - startTick).Append(" ticks");
+        text.Append(" (dev mode on while the work ran):\n").Append(Report());
+        var counted = new Dictionary<string, int>();
+        foreach (Action<Dictionary<string, int>> counter in counters)
+        {
+            try
+            {
+                counter(counted);
+            }
+            catch (Exception error)
+            {
+                text.Append("\nA counter failed: ").Append(error.GetType().Name).Append(": ").Append(error.Message);
+            }
+        }
+        var pairs = new List<string>();
+        foreach (KeyValuePair<string, int> pair in counted)
+        {
+            if (entries.ContainsKey(pair.Key)) pairs.Add(pair.Key + " = " + pair.Value);
+        }
+        pairs.Sort(StringComparer.Ordinal);
+        if (pairs.Count > 0) text.Append("\nCounted: ").Append(string.Join("; ", pairs));
+        if (!extra.NullOrEmpty()) text.Append('\n').Append(extra);
+        return text.ToString();
+    }
 
     /// <summary>Total milliseconds across the labels counted.</summary>
     public static double TotalMs(Func<string, bool> counted)
@@ -74,8 +124,8 @@ public static class PhobosTiming
             double total = e.Ticks * millisecondsPerTick;
             double average = e.Calls > 0 ? total * 1000.0 / e.Calls : 0;
             if (text.Length > 0) text.Append('\n');
-            text.Append(pair.Key).Append(": ").Append(total.ToString("0.000")).Append(" ms over ").Append(e.Calls).Append(" calls, average ")
-                .Append(average.ToString("0.0")).Append(" us, worst ").Append((e.Worst * millisecondsPerTick * 1000.0).ToString("0.0")).Append(" us");
+            text.Append(pair.Key).Append(": ").Append(total.ToString("0.000", CultureInfo.InvariantCulture)).Append(" ms over ").Append(e.Calls).Append(" calls, average ")
+                .Append(average.ToString("0.0", CultureInfo.InvariantCulture)).Append(" us, worst ").Append((e.Worst * millisecondsPerTick * 1000.0).ToString("0.0", CultureInfo.InvariantCulture)).Append(" us");
         }
         return text.ToString();
     }

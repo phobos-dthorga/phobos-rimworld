@@ -457,8 +457,8 @@ public static class VehicleSystemsDebugActions
                 default: off++; break;
             }
         }
-        Log.Message(VehicleSystemsMod.LogPrefix + " Timing (dev mode on while the work ran):\n" + PhobosTiming.Report()
-            + "\nVehicles with systems: " + full + " full, " + lite + " lite, " + off + " off.");
+        // The same block as D'thorga Framework's "Machines: timing report" (Framework 0.841.0, slice ms-s6), which phobos-modkit's timing read reads.
+        Log.Message(VehicleSystemsMod.LogPrefix + " " + PhobosTiming.Block("Vehicles with systems: " + full + " full, " + lite + " lite, " + off + " off."));
     }
 
     /// <summary>Clears the vehicle model's timing counts, so the next timing report starts from now.</summary>

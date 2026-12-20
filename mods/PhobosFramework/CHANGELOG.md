@@ -4,6 +4,32 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.841.0] - 2026-12-20 - Draft
+
+Slice ms-s6.1 of the one systems model for vehicles and buildings (docs/development/machine-systems.md, MS15a to MS15e), with the owner's
+go of 20 Dec 2026 and their answers to cards ms-s6-parting ("A kind word, the Def's name when there is none"), ms-s6-report ("One
+dev-action click") and ms-s6-reading ("Timing in your play, and one recording"), each as the agent leaned. phobos-modkit 1.297.0's
+timing read reads the block. No setting is new or changed. The cost lines themselves wait for the owner's timing run on their save.
+
+### Added
+
+- **A cost line for each kind of machine, for dev mode.** With dev mode on, the debug menu's "Machines: timing report" writes to the
+  log how long each kind of our machines took over the time played, with how many of each stood on the maps; "Machines: reset
+  timing" starts the count again. The vehicles' own timing report writes the same.
+
+### For modders
+
+- **costKind** on CompProperties_PhobosMachine: a short word naming the kind of machine its look is timed as ("generator hall"),
+  so one line covers several Defs; without it, the building's defName. The generator halls and radioisotope generators carry one.
+- **PhobosTiming.Block** writes the whole timing block: the game ticks it covers, a line a section, and what each counter counted;
+  **PhobosTiming.AddCounter** lets a mod count the things its labels ran for. Its figures no longer follow the computer's number format.
+- **New timing sections**: each building machine's look as "machine look / " and its kind (in place of one "machine rare tick" for all),
+  Chemistry's works at rest and at work, the sealed air plants' recount, standby power's sweep, and a working machine's digging.
+
+### Save compatibility
+
+- Safe to add and remove. Nothing new is saved.
+
 ## [0.840.0] - 2026-12-20 - Draft
 
 Slice sub-s12.5 of the strategic submarine's plant (docs/development/strategic-submarine-plant.md, SP37 and SP38), on the owner's answers to

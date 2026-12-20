@@ -301,10 +301,15 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
         if (!Props.lookedBySibling && parent.IsHashIntervalTick(GenTicks.TickRareInterval)) Look();
     }
 
+    string? timingLabel;   // not saved: made again from its Def at the first look after a load
+
+    /// <summary>The dev-mode timing's label for its look (Framework 0.841.0, slice ms-s6): "machine look / " and its kind, made once.</summary>
+    public string TimingLabel => timingLabel ??= MachineTiming.LookLabel(Props.costKind, parent.def.defName);
+
     void Look()
     {
         if (!parent.Spawned) return;
-        using (PhobosTiming.Measure("machine rare tick"))
+        using (PhobosTiming.Measure(TimingLabel))
         {
             bool powered = PowerOn;
             // A generator giving power never rests: its fuel is burned at its looks (Framework 0.722.0).

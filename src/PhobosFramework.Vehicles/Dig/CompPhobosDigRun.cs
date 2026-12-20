@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Debug;
 using Phobos.Framework.Machines;
 using Phobos.Framework.Rules;
 using RimWorld;
@@ -395,6 +396,15 @@ public partial class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDema
     {
         base.CompTick();
         if (phase != DigPhase.Digging || !Vehicle.Spawned) return;
+        // Timed while digging (Framework 0.841.0, slice ms-s6): the house's turn and each dig.
+        using (PhobosTiming.Measure(DiggingTiming)) DigWork();
+    }
+
+    /// <summary>The dev-mode timing's label for a working machine's digging (Framework 0.841.0).</summary>
+    public const string DiggingTiming = "digging";
+
+    void DigWork()
+    {
         // The house turns smoothly between digs: one small sum a tick, and only while digging; towards the truck while a bucketful is on its way.
         if (Arm is { } arm)
         {
@@ -403,6 +413,9 @@ public partial class CompPhobosDigRun : CompPhobosVehicleRun, IVehicleEngineDema
         }
         if (Vehicle.IsHashIntervalTick(Props.digTicks)) DigTick();
     }
+
+    /// <summary>Whether it is in its digging phase, the work the timing counts (Framework 0.841.0).</summary>
+    public bool InDigPhase => phase == DigPhase.Digging;
 
     public override void CompTickRare()
     {

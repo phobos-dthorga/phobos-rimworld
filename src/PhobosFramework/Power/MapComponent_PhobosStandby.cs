@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using Phobos.Framework.Debug;
 using Phobos.Framework.Environment;
+using Phobos.Framework.Machines;
 using Phobos.Framework.Rules;
 using RimWorld;
 using Verse;
@@ -28,6 +30,12 @@ public sealed class MapComponent_PhobosStandby : MapComponent
         if (!StandbyPowerRule.SweepDue(Find.TickManager.TicksGame, map.Index)) return;
         IReadOnlyList<CompPhobosStandby> comps = MapRegistry<CompPhobosStandby>.On(map);
         if (comps.Count == 0) return;
+        // Timed for slice ms-s6 (Framework 0.841.0): the whole sweep, people and every building's want and draw.
+        using (PhobosTiming.Measure(MachineTiming.StandbyPower)) Sweep(comps);
+    }
+
+    void Sweep(IReadOnlyList<CompPhobosStandby> comps)
+    {
         LookAtPeople();
         int percent = FrameworkMod.Settings.standbyPercent;
         // Facilities last: they follow what they serve, settled first.

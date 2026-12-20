@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Phobos.Framework.Debug;
 using Phobos.Framework.Effects;
 using Phobos.Framework.Environment;
 using Phobos.Framework.Machines;
@@ -622,6 +623,12 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
     }
 
     public void SteadyLook()
+    {
+        // Timed apart at rest and at work (Framework 0.841.0, slice ms-s6), by how it stood as the look began; its machine's look runs inside it.
+        using (PhobosTiming.Measure(Run is { Resting: false } ? MachineTiming.PlantWorking : MachineTiming.PlantResting)) LookNow();
+    }
+
+    void LookNow()
     {
         int now = Find.TickManager.TicksGame;
         double hours = ElapsedRule.Hours(now, lookedTick, MostHours);
