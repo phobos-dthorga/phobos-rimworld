@@ -10,7 +10,7 @@ census by effect (food, feed and animals added to RL4's), the hourly sums' frame
 **Parts C and D are built** (Framework 0.734.0, D'thorga Submarines 0.2.0; [her plant, air, water and food](strategic-submarine-plant.md),
 SP1 to SP20): a net's sums over hours across rooms, her air plant (electrolyser, scrubber, burner, still, candles, lithium hydroxide) and
 days left by whatever runs out first, with Part F's reserve from real batteries, shedding and rig for quiet; her machines stand on no
-build menu until her deck, and SB27 (what a plant can do to her) is not built. **SB20's trunk and hatch are built** (Framework 0.733.0,
+build menu until her deck; **SB27 (what a plant can do to her) is built but for chlorine** (20 Dec 2026, Framework 0.832.0, Submarines 0.16.0; SP22 to SP29), and her air plant is now on the build menu, aboard only. **SB20's trunk and hatch are built** (Framework 0.733.0,
 [rooms that close](rooms-that-close.md) as built); the watch bill waits for her posts (SB32) and the bus is her plant's sums (the owner's answers to `br-watch-bill` and `br-bus`, 16 Dec 2026). On 15 Dec 2026: the first slice, rooms that close, is being built in D'thorga Framework's core: its game-free rules and the
 ledger service are built (Framework 0.706.0; [rooms that close](rooms-that-close.md), RL1 to RL11), and
 the Osprey's cabin is its first host since Framework 0.713.0 (step 3: Close cabin and Open cabin), built without waiting for the
@@ -222,7 +222,7 @@ kind is about four times as long as ours is drawn [S].
 | SB24 | **Fire needs air** [O, by card 15 Dec 2026: "Yes, as real boats"; the rest A] | A generator that burns fuel runs surfaced, or at periscope depth with the snorkel mast up. Deeper it is held off, and says so. Told by a mark in XML on the generator, first guessed from what it burns [I: to be tried on the owner's list with `query-defs.py`]. Run anyway by order, it eats the boat's air: stale air comes fast | **Lets** "a bunch of chemfuel generators" be an honest diesel boat [O]. **Stops** a diesel boat staying deep for weeks. **Changes** a patrol into dives between charges. **Noticed by** SB40: a snorkel is a mast, and masts are seen | Moderate, on: stale air has stages and warnings |
 | SB25 | **Our own reactor: dropped** [O, 15 Dec 2026] | The owner: "nuclear power in the modding community for Rimworld is already well accounted for. RTGs, not so much though." No reactor of ours is made, for her or on land. A reactor in her plant room is another mod's (SB26). The rules written for ours (decay heat, the xenon wait) were taken out in Framework 0.712.0 | **Lets** the player's own nuclear mod be her plant. **Stops** a second, lesser reactor beside Rimatomics | None |
 | SB26 | **Another mod's plant, as it was left** [A] | Rimatomics' reactor, or any other, works in her plant room as it does on land while that room is open. Closed, we can count its output and fuel but not its inner state (heat, wear of its rods): it is frozen as it was left, and the window says so. A tie-in of ours for one such mod may settle more | **Lets** the player use what they own [O]. **Stops** nothing. **Noticed by** the window's list of what is frozen | Low: a stated limit, never a surprise |
-| SB27 | **What a plant can do to her** [A; the cases S in part] | Hydrogen from charging batteries [S]; chlorine when seawater reaches them [unverified: the chemistry is disputed, so it waits for a source before it is designed]; a fire in a sealed hull. Each is a chain with warnings and a way out, on [our gases](systems/gases-and-air.md), never one roll | **Lets** damage control be play. **Stops** ignoring the air monitor. **Noticed by** the sick bay | Each graded in [the settings](#settings-with-their-risk) |
+| SB27 | **What a plant can do to her** [A; the cases S in part] | Hydrogen from charging batteries [S]; chlorine when seawater reaches them [S for the event (USS S-4, S-5, K-56); the mechanism disputed]; a fire in a sealed hull. **Built but for chlorine** (Framework 0.832.0; [SP22 to SP29](strategic-submarine-plant.md#what-a-plant-can-do-to-her-hydrogen-chlorine-a-fire-in-a-sealed-hull-sp22-to-sp29-the-hubs-sb27-20-dec-2026)); chlorine waits for flooding (card `sb27-chlorine-flooding`). Each is a chain with warnings and a way out, on [our gases](systems/gases-and-air.md), never one roll | **Lets** damage control be play. **Stops** ignoring the air monitor. **Noticed by** the sick bay | Each graded in [the settings](#settings-with-their-risk) |
 
 ## Part D: air, water and food (SB28 to SB31)
 
@@ -546,7 +546,7 @@ at risk has its own switch, on unless the risk is high). **No setting exists yet
 | Behaviour | What can be lost, and how it is seen coming | Grade [A] | Starts |
 | --- | --- | --- | --- |
 | Stale air, hunger, months without daylight | Health and mood, slowly, with stages | Low to moderate | On |
-| Faults in her plant; battery gases; a tube's leak | A compartment, someone's health; a chain with warnings and a way out | Moderate | On |
+| Faults in her plant; battery gases; a tube's leak | A compartment, someone's health; a chain with warnings and a way out | Moderate | On; **battery hydrogen has no switch** (built 20 Dec 2026): leaking and burning need none in RimWorld [O, 16 Dec 2026] |
 | Her plant or a tube can sink her | The boat and those aboard | High | Off, by the rule |
 | Found and sunk by hunters (SB63) | The boat and those aboard; warned by the plot | High | Off by the rule; the owner chose "everything on" for the sea on 4 Dec 2026 and may here too |
 | Boarded at her berth (SB59) | The boat | High | Off, by the rule |
@@ -660,7 +660,7 @@ and [FAS, SSGN-726](https://man.fas.org/dod-101/sys/ship/ssgn-726.htm) (the rebu
 contaminated with oil): [UK Ministry of Defence release, on WiredGov](https://www.wired-gov.net/wg/wg-news-1.nsf/0/EE7AA5BE508462CC80257466004C4B98);
 [NASA Engineering and Safety Center bulletin 09-05](https://www.nasa.gov/wp-content/uploads/2015/04/nesctechbulscog09-05final.pdf).
 Carbon dioxide limits aboard: [National Research Council, 2007, hosted by NIOSH](https://www.cdc.gov/niosh/docket/archive/pdfs/NIOSH-125/125-NationalAcademyofSciences2007.pdf).
-Hydrogen from batteries is supported by the Submarine page (its catalyst recombines it); **chlorine from seawater on batteries is
+Hydrogen from batteries is supported by the Submarine page (its catalyst recombines it). Chlorine from seawater on batteries: the event is now sourced (the plant record, SP29); **the mechanism is
 unverified** (search results only, and the mechanism is disputed).
 
 **Signals and navigation.** VLF (3 to 30 kHz, reaching about 30 metres into the sea, one way) and ELF (reaching hundreds of metres, a few characters a minute):

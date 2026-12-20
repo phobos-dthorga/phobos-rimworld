@@ -1,14 +1,16 @@
 # Her plant, air, water and food: Parts C and D of the strategic submarine (16 Dec 2026)
 
-**Status (16 Dec 2026):** **built in Framework 0.734.0 and D'thorga Submarines 0.2.0:** a power net's sums over hours (SP1 to SP4),
+**Status (20 Dec 2026):** **built in Framework 0.734.0 and D'thorga Submarines 0.2.0:** a power net's sums over hours (SP1 to SP4),
 her air plant's machines and sums (SP5 to SP9), water (SP10, SP11), days left by whichever runs out first (SP12), and Part F's waiting
 rows: the reserve from real batteries, shedding, rig for quiet and the vehicle standard's line (SP13 to SP18, which are SF5 to SF7 and
 SF24 of [the finding record](submarine-finding-and-depth.md)). Two answered cards of [places that sleep](places-that-sleep.md) are acted
-on with it (SP19, SP20). **Not built:** what a plant can do to her (SB27: hydrogen, chlorine, a fire in a sealed hull), and the hull
-reading her rooms, which waits for her deck (Part B): until a host registers, the hull keeps its endurance stat, and her machines stand
-on no build menu ([cards](#the-cards)). It is Parts C and D (SB21 to SB31) of [the strategic submarine](strategic-submarine.md); the
+on with it (SP19, SP20). **What a plant can do to her is built** (20 Dec 2026, Framework 0.832.0, Submarines 0.16.0, piece `sub-s12.3`;
+[SP22 to SP29](#what-a-plant-can-do-to-her-hydrogen-chlorine-a-fire-in-a-sealed-hull-sp22-to-sp29-the-hubs-sb27-20-dec-2026)):
+hydrogen from batteries on charge, the burner, the warning and what sets it off, a sealed room keeping its air, and her air plant on the
+build menu aboard only; **chlorine is sourced but not built**, as nothing lets the sea in yet. **Not built:** chlorine, and the hull
+reading her rooms for her speed, fuel and time under (piece `sub-s12.4`): until a host registers, the hull keeps its endurance stat. It is Parts C and D (SB21 to SB31) of [the strategic submarine](strategic-submarine.md); the
 owner opened her for building toward feature-complete on 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as
-feature-complete as soon as possible"). Rows SP1 to SP20.
+feature-complete as soon as possible"). Rows SP1 to SP29.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (the
 game's 1.7 build from the decompile in `.local/`, or our own `src/`), **[S]** a source says so ([sources](#sources)), **[I]** the agent's
@@ -30,7 +32,8 @@ say how long a machine ran").
 - **Air is made per person, and the lesser of oxygen and carbon dioxide is what counts.** An electrolyser with no scrubber still poisons
   the crew; a scrubber with no oxygen still suffocates them.
 - **A bad day is candles and canisters.** They need no power and burn by the person-hour; the monitor says how many days they hold.
-- **Nothing breathes sealed on land.** Her rooms close only on her deck, which is not built. The dev actions try the sums on any map.
+- **Nothing breathes sealed on land.** Her rooms are sealed maps of their own (Part B); her air plant is built only there (SP27). The dev actions try the sums on any map.
+- **Batteries charging in her closed rooms give off hydrogen** (SP23 to SP26): run a burner beside them, or a spark sets it off. No setting: leaking and burning are part of the game.
 - **Hunger still stops short of death** in a resting place, but people now forage and hunt first (SP20).
 
 ## Part C: her plant (SP1 to SP4)
@@ -44,7 +47,7 @@ say how long a machine ran").
 
 SB21 (electric drive), SB23 (her reserve) and SB24 (fire needs air) become SP13 to SP16 below. SB25 stays dropped [O]. SB26 (another
 mod's plant as it was left) is how SP1 already reads it: fuel and output are counted, inner state (a reactor's heat, its rods) is not
-touched. SB27 is not built: it waits for a source on chlorine (the hub says why), and the hydrogen and fire chains wait for her rooms.
+touched. SB27 is [built below](#what-a-plant-can-do-to-her-hydrogen-chlorine-a-fire-in-a-sealed-hull-sp22-to-sp29-the-hubs-sb27-20-dec-2026) as SP22 to SP29, all but chlorine.
 
 ## Part D: air, water and food (SP5 to SP12)
 
@@ -117,6 +120,49 @@ The chemistry behind both, and the options the card offered:
 | Two small plants of Chemistry's own model | A chlorate cell (brine from bought salt, or sea water on a coastal map) on the hydrogen cell's pattern, and a causticiser fed by the lime kiln | The truest chemistry; paid art for two buildings and their sums; much more work |
 | Recipes from the game's materials only | Steel and chemfuel for a candle, quicklime and neutroamine for a canister | Simplest, but neither recipe is chemistry |
 
+## What a plant can do to her: hydrogen, chlorine, a fire in a sealed hull (SP22 to SP29, the hub's SB27; 20 Dec 2026)
+
+**Built in Framework 0.832.0 and D'thorga Submarines 0.16.0** (piece `sub-s12.3`): hydrogen from her batteries on charge, the burner that
+takes it out, the warning, what sets it off, and what a fire in a sealed room now does. **Chlorine is designed and sourced, not built**: it
+needs the sea to reach her batteries, and nothing lets the sea into her yet (card `sb27-chlorine-flooding`). **No setting** [O]: leaking
+and burning need none in RimWorld (the owner, 16 Dec 2026, of the tank farm, "this is a given in the game"); `AGENTS.md` records the
+exception.
+
+**The four questions.** **Lets** the player run damage control on a plant they built: a battery room with no burner is a risk they can see
+growing for hours, and put right. **Stops** them charging a bank in a closed room and forgetting it, and running a fire's smoke "away" in a
+hull with no gaps. **Changes** how they fit her out: a burner beside the batteries, and charging with the monitor in view. **Noticed by**
+the air monitor and an alert while it grows, a letter when it catches, the fire and the burns it leaves (the game's own), and D'thorga
+Medical's smoke and carbon monoxide conditions through the air that no longer clears.
+
+**The risk** [A, for the owner to confirm]: **moderate**. It can burn people and things in one room at once, but is seen coming hours
+ahead by an alert and the monitor, and has three ways out. By the leak-and-burn exception it has no switch.
+
+| Row | What | How | Built |
+| --- | --- | --- | --- |
+| SP22 | **A sealed room keeps its air** [A] | A gas fading on its own stands for what leaks through doors, vents and gaps in the roof. A room laid out from a hull plan has none, so **there a gas stays until something takes it out**: smoke's carbon monoxide after a fire, and hydrogen. `HullMaps.Sealed(map)`; the room-gas engine skips its fading there | Framework 0.832.0 |
+| SP23 | **Batteries on charge give off hydrogen** [A; S in outline] | In a sealed room only. Batteries gas mostly near the end of a charge [S, in outline]: from **80% full**, a share of the charge going in goes to gas, rising to **30% at full** [A]; **0.1 g of hydrogen a watt-hour** of it [A: a gameplay figure, chosen so a bank charging at a kilowatt near full in a room of about 100 cells reaches the warning in some hours and the point where it catches in about a day]. Read from each battery's own charge, pass by pass (`MapComponent_PhobosSealedHazards`), never a roll. A full room is the point where it can catch: about **4% by volume** [S: hydrogen's commonly published lower flammable limit], through `GasMassRule` (2.016 g a mole) | Framework 0.832.0 |
+| SP24 | **The burner takes it out** [A] | A running air burner takes **60 g of hydrogen an hour** (twice the bank above at its worst, so one keeps up) and **30 g of carbon monoxide** (a small fire's worth, so it clears a fire's air slowly) from its own room. It burns without a flame, so it is no spark [A] | Framework 0.832.0 |
+| SP25 | **The warning** [A] | At **a quarter** of the point where it catches (as battery-room alarms are commonly set [A: not checked]): the critical alert **Hydrogen gathering**, and a line on the air monitor from 5%. The alert says what to do: run a burner, or stop the charging | Framework 0.832.0 |
+| SP26 | **What sets it off** [A] | **At the point where it catches, a spark in the room**: any machine there switched on and drawing power, or a fire. No dice: with no spark it waits, and the alert stays. It bursts as flame from the room's middle, reaching **1.9 to 5.9 cells** by how much the room held [A, as the flare-up's reach], the gas is gone, and a letter says why | Framework 0.832.0 |
+| SP27 | **Her air plant on the build menu, aboard only** [O: card `sp-on-land`, "Only with her deck"] | Her deck exists now (Part B), so her seven machines are on the Misc menu after Electricity [A], and `PlaceWorker_PhobosSealedRoomOnly` refuses them anywhere but a sealed room, with the reason. The dev spawn still sets them anywhere | Submarines 0.16.0 |
+| SP28 | **A fire in a sealed hull** | Nothing new is rolled: the game's fire, our carbon monoxide and starving fires ([fire, smoke and bad air](fire-smoke-and-bad-air.md)) already run in her rooms. What SP22 changes is that **its carbon monoxide stays** until a burner takes it out, and SP26 makes a fire a spark for any hydrogen. **A candle that meets oil** (HMS Tireless, 2007 [S]) waits: her candles burn only when her rooms breathe (`SealedAir.Breathe`), which nothing calls for her yet | Framework 0.832.0 (SP22, SP26) |
+| SP29 | **Chlorine when the sea reaches her batteries** [S for the event; the mechanism disputed] | **Sourced now**: sea water flooding a battery compartment and gassing the crew with chlorine is recorded for USS S-5 (1925), USS S-4 (1927) and the Soviet K-56 (1973) [S]. How it forms is argued (the sea water carrying the bank's own current is the best supported; salt meeting the acid is disputed) [S: discussion only], so the design rests on the event, not the reaction. **Designed**: written to the game's tox gas, which the game and D'thorga Medical's caustic gas already read (existing effects first), in the flooded room. **Not built**: nothing lets the sea into her (hull damage lowers her depth limit only). Card `sb27-chlorine-flooding` | Not built |
+
+**What a next game would need** (the shared rule): the rule is game-free; a game needs a "sealed room" flag, a battery's charge read pass by
+pass, a room gas and an ignition call. Land rooms do not gas: a land battery room is not sealed (card `sb27-land-battery-hydrogen`).
+
+**Other factions' boats.** A boat nobody opens is a ledger and sums, never a map, so nothing here runs on it: an enemy's batteries never
+catch. That is a choice, not an accident: her hazards need someone inside to see them. A captured boat's rooms open as hers do, and then
+run the same.
+
+**Cost to run.** One dictionary look-up a rare tick on every map that is not a sealed room; on hers, one walk of the colony's buildings and
+fires a rare tick. Nothing saved: each battery's last charge is read again after a load (the first pass after a load makes no hydrogen).
+
+| Piece | Where |
+| --- | --- |
+| `SealedHazardRule` (game-free, with tests) | `src/PhobosFramework/Rules/` |
+| `MapComponent_PhobosSealedHazards`, `Alert_PhobosHydrogen`, `PhobosGas_BatteryHydrogen` | `src/PhobosFramework/Gases/`, `Gases.xml` |
+| `HullMaps.Sealed`, `PlaceWorker_PhobosSealedRoomOnly` | `src/PhobosFramework/Rooms/HullLayout.cs` |
 
 | Piece | Where |
 | --- | --- |
@@ -132,7 +178,7 @@ The chemistry behind both, and the options the card offered:
 ## Settings
 
 **None added, removed or changed.** The fuel-and-charge line is part of the settling lines already listed, and follows the place's
-existing choice.
+existing choice. Her hydrogen (SP22 to SP26) has no setting either: leaking and burning need none in RimWorld [O, 16 Dec 2026].
 
 ## Saves and removal
 
@@ -171,6 +217,13 @@ Asked in `config/decisions.json` with the agent's lean, every option kept here; 
 | `sp-forage-crops` | Never (as built); ripe crops too | Never | **Never (as built)** |
 | `sp-candle-source` | Traders and D'thorga Chemistry; traders only; D'thorga Chemistry only | Both | **Traders and D'thorga Chemistry** |
 
+**Asked on 20 Dec 2026, with SB27** (in `config/decisions.json`, waiting for the owner):
+
+| Card | Options | Lean | The owner's answer |
+| --- | --- | --- | --- |
+| `sb27-chlorine-flooding` | Wait for flooding with damage control (being hit, slice `sub-s13`); build a small leak now (a breached pressure hull at depth lets the sea into the plant room); never build chlorine | Wait: a leak of our own now would be a second flooding model for `sub-s13` to replace | Waiting |
+| `sb27-land-battery-hydrogen` | Only in her sealed rooms (as built); also in closed rooms on land, behind a setting that starts off | Only her rooms: a land room has doors and gaps, and every colony's battery room would change at once | Waiting |
+
 ## Sources
 
 - NASA, the requirements list for a crew's oxygen (0.84 kg a person-day) and carbon dioxide (1.0 kg a person-day):
@@ -179,3 +232,9 @@ Asked in `config/decisions.json` with the agent's lean, every option kept here; 
 - NASA, on air revitalisation: https://ntrs.nasa.gov/api/citations/20090006787/downloads/20090006787.pdf
 - Chemical oxygen generators and the HMS Tireless explosion (a secondary source): https://en.wikipedia.org/wiki/Chemical_oxygen_generator
 - On lithium hydroxide and submarine air: https://apps.dtic.mil/sti/tr/pdf/AD0272580.pdf
+- Chlorine from sea water in a flooded battery compartment, the event (SP29): USS S-5, 1925, in the US Naval Institute's *Naval History*,
+  [“To Hell, By Compass”: The Remarkable Wreck and Rescue of the USS S-5](https://www.usni.org/naval-history/wreck-of-the-S-5); USS S-4,
+  1927, the Submarine Force Library and Museum Association, [The Loss of USS S-4](https://ussnautilus.org/the-loss-of-uss-s-4-ss-109/);
+  the Soviet K-56, [Wikipedia (a secondary source)](https://en.wikipedia.org/wiki/Soviet_submarine_K-56_(1965)). How it forms is argued
+  in discussion only ([Physics Forums](https://www.physicsforums.com/threads/can-lead-acid-batteries-and-sea-water-create-chlorine-gas-in-submarines.875215/));
+  no navy manual was found.

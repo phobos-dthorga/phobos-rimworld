@@ -867,9 +867,8 @@
           "id": "sub-s12.3",
           "name": "What a plant can do to her: hydrogen, chlorine, a fire in a sealed hull",
           "touches": ["src/PhobosFramework/Plants/", "src/PhobosFramework/Gases/", "mods/PhobosSubmarines/Common/Defs/Phobos/Submarines/AirPlant.xml"],
-          "rows": [
-            "SB27"
-          ]
+          "rows": ["SB27", "SP22-SP29"],
+          "built": [{"mod": "D'thorga Framework", "version": "0.832.0"}, {"mod": "D'thorga Submarines", "version": "0.16.0"}]
         },
         {
           "id": "sub-s12.4",

@@ -4,6 +4,36 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.832.0] - 2026-12-20 - Draft
+
+Slice sub-s12.3 of the strategic submarine's plant (docs/development/strategic-submarine-plant.md, SP22 to SP29, the hub's SB27), on the
+owner's go of 16 Dec 2026, with D'thorga Submarines 0.16.0. How much hydrogen a charge gives off, what the burner takes out, the warning's
+level and the reach of a burst are the agent's gameplay figures, for the owner to revise; the point where hydrogen catches is its commonly
+published figure. Leaking and burning need no setting in RimWorld (the owner, 16 Dec 2026), so no setting is new or changed. Chlorine from
+the sea reaching her batteries is sourced and designed, but waits for flooding (card sb27-chlorine-flooding).
+
+### Added
+
+- **Batteries charging in a submarine's closed rooms give off hydrogen.** Near the end of a charge it gathers in the room, and the air monitor
+  shows how close it is to catching. At a quarter of the way the **Hydrogen gathering** alert comes on. At the point where it catches, any
+  running machine or a fire in the room sets it off in a burst of flame, with a letter to say why. Nothing is left to chance: the alert stays
+  until it clears.
+- **An air burner takes the hydrogen out**, and the carbon monoxide of a fire too, from the room it stands in.
+
+### Changed
+
+- **Smoke's carbon monoxide no longer thins on its own in a submarine's closed rooms**, which have no gaps to lose it through. A burner clears it.
+
+### For modders
+
+- **HullMaps.Sealed and PlaceWorker_PhobosSealedRoomOnly.** A map laid out from a hull plan is a sealed room: gases there do not fade by their
+  half-life, and the place worker lets a building stand only there, with its reason. SealedHazardRule holds the hydrogen sums, with tests;
+  PhobosGas_BatteryHydrogen is the gas, its full room the point where it catches (40,000 ppm).
+
+### Save compatibility
+
+- Safe to add and remove. Nothing new is saved: each battery's charge is read again after a load.
+
 ## [0.831.0] - 2026-12-20 - Draft
 
 A Chemistry works' readings become quantities of the shared machine model, on the owner's card ms-plant-readings-as-quantities ("Move them

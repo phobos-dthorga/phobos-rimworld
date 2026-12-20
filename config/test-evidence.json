@@ -910,6 +910,7 @@
     "2906": {"parts": {"joined": [{"key": "vehicles.mooring-post.joined", "expect": {"posts": ">= 2"}}], "moored along it": [{"key": "vehicles.mooring.moored-joined", "expect": {"posts": ">= 2"}}]}},
     "2907": {"parts": {"let go": ["vehicles.anchor.let-go"], "weighed": ["vehicles.anchor.weighed"]}},
     "2902": [{"key": "machines.tab-system", "detail": "PhobosPlantReadings_*"}],
+    "2903": {"parts": {"hydrogen gathers to the warning": [{"key": "plant.hydrogen", "variant": "Warning", "expect": {"share": ">= 0.25"}}], "the burner clears it": [{"key": "plant.burner-took"}], "it catches at a spark": [{"key": "plant.hydrogen", "variant": "Catches", "expect": {"share": ">= 1"}}, {"key": "plant.hydrogen-caught", "expect": {"reach": ">= 1.9"}}]}},
     "2883": {"parts": {"stock by goods": [{"key": "radio.industry-stock", "variant": "stock"}], "silver by fortunes": [{"key": "radio.industry-stock", "variant": "silver", "expect": {"silver": ">= 0.5"}}]}},
     "2717": [{"key": "framework.staged-build.stage", "variant": "4", "expect": {"stage": "= 4", "stages": "= 4"}}],
     "2730": {"parts": {"laid out": [{"key": "vehicles.hull-room-laid", "variant": "deck"}], "boarded": ["vehicles.hull-room-boarded"], "through a hatch": [{"key": "vehicles.hull-room-through", "variant": "plant"}], "out": ["vehicles.hull-room-out"], "the empty room closes": [{"key": "vehicles.hull-room-closed", "variant": "empty"}], "opened as it was": [{"key": "vehicles.hull-room-opened", "variant": "same-plan"}]}},
@@ -4260,6 +4261,9 @@
     }}
   },
   "order": [
+    {"name": "her hydrogen warns before it catches", "row": "2903",
+     "first": {"key": "plant.hydrogen", "variant": "Warning"},
+     "then": {"key": "plant.hydrogen-caught"}},
     {"name": "the Fossor breaks rock out before it loads it", "row": "2766",
      "first": {"key": "vehicles.quarry-mined"},
      "then": {"key": "vehicles.quarry-loaded"}},

@@ -14,12 +14,14 @@ built](../architecture.md).
 
 ## Read this first (gotchas)
 
-- **The Framework never harms anyone.** It answers what a pawn breathes, how enclosed a cell is and what a room holds. What a
+- **The Framework harms nobody through breathing.** It answers what a pawn breathes, how enclosed a cell is and what a room holds. What a
   breathed gas does to a body is the consumer's: D'thorga Medical's smoke inhalation, carbon monoxide poisoning and caustic
-  gas. Without Medical, carbon monoxide fills rooms and hurts nobody.
+  gas. Without Medical, carbon monoxide fills rooms and hurts nobody. The one harm of its own is a sealed room's hydrogen catching (0.832.0): a
+  burst of flame, the game's own damage.
 - **Existing gases first.** Smoke is never the Framework's own: it is the game's blinding smoke, or Combat Extended's smoke
   inhalation while Combat Extended runs with its smoke effects on. The Framework adds an own gas only where nothing else
-  carries it. **Carbon monoxide is the only own gas today** (`Gases.xml`).
+  carries it. **Two own gases** (`Gases.xml`): carbon monoxide, and since 0.832.0 **hydrogen from batteries on charge**, made only in a
+  sealed room (a map laid out from a hull plan: the strategic submarine's), where it catches at a spark ([her plant record](../strategic-submarine-plant.md), SP22 to SP26).
 - **Additive, and per room.** No air composition, no oxygen, no pressure and no vacuum model. A room holds a gas only while
   something has added it; outdoors, doorways and rooms in vacuum hold nothing. Supplied oxygen is a treatment condition on a
   pawn, never a gas in a room.

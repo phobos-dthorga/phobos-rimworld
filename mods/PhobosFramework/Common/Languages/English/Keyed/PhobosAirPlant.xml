@@ -22,4 +22,10 @@
   <PhobosAirPlant_DaysFuel>{DAYS} days left, until a generator's fuel runs out.</PhobosAirPlant_DaysFuel>
   <PhobosAirPlant_DaysCharge>{DAYS} days left, until the batteries run flat.</PhobosAirPlant_DaysCharge>
   <PhobosAirPlant_DaysWater>{DAYS} days left, until the fresh water runs out.</PhobosAirPlant_DaysWater>
+  <!-- Framework 0.832.0: what a plant can do to a sealed room (SP22 to SP27). -->
+  <PhobosAirPlant_MonitorHydrogen>Hydrogen from the batteries: {SHARE} of the point where a spark sets it off.</PhobosAirPlant_MonitorHydrogen>
+  <PhobosSealedHazards_Alert>Hydrogen gathering</PhobosSealedHazards_Alert>
+  <PhobosSealedHazards_AlertDesc>Batteries charging in a closed room are giving off hydrogen, and nothing is taking it out. Once there is enough, any running machine or a fire in that room sets it off.\n\nRun a burner in the room, or stop the charging until it clears.</PhobosSealedHazards_AlertDesc>
+  <PhobosSealedHazards_CaughtLabel>Hydrogen caught</PhobosSealedHazards_CaughtLabel>
+  <PhobosSealedHazards_CaughtText>Hydrogen from charging batteries gathered in a closed room until a spark set it off. Fires may still be burning there.\n\nA burner in the room takes the hydrogen out as it comes.</PhobosSealedHazards_CaughtText>
 </LanguageData>

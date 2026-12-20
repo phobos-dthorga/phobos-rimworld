@@ -23,4 +23,23 @@
     <preferExisting>None</preferExisting>
     <overlayColor>(0.9, 0.3, 0.3, 1)</overlayColor>
   </Phobos.Framework.Gases.PhobosGasDef>
+  <!-- Framework 0.832.0 (docs/development/strategic-submarine-plant.md, SP23): hydrogen from batteries on charge, made only in a sealed room (one
+       laid out from a hull plan), where nothing carries it away but a burner. Nothing in the game carries it, so it is our own. A full room is the
+       point where it can catch: about 4% by volume, hydrogen's lower flammable limit in air [S: the commonly published figure]. Its molar mass is
+       2.016 g a mole. It hurts nobody who breathes it; what it does is catch. Every other figure is authored. -->
+  <Phobos.Framework.Gases.PhobosGasDef>
+    <defName>PhobosGas_BatteryHydrogen</defName>
+    <label>hydrogen</label>
+    <description>A light, invisible gas given off by batteries near the end of a charge. In a closed room it gathers until something takes it out. Breathing it does no harm, but once there is enough of it, a spark from any running machine or a fire sets it off.</description>
+    <!-- Outside a sealed room, it would leave in about an hour: it rises and slips out of any gap. -->
+    <decayHalfLifeTicks>2500</decayHalfLifeTicks>
+    <openRoofHalfLifeTicks>300</openRoofHalfLifeTicks>
+    <maxConcentration>1.5</maxConcentration>
+    <molarMassGramsPerMole>2.016</molarMassGramsPerMole>
+    <ppmAtFullConcentration>40000</ppmAtFullConcentration>
+    <filteredByMask>false</filteredByMask>
+    <preferExisting>None</preferExisting>
+    <alwaysOwn>true</alwaysOwn>
+    <overlayColor>(0.85, 0.9, 1, 1)</overlayColor>
+  </Phobos.Framework.Gases.PhobosGasDef>
 </Defs>

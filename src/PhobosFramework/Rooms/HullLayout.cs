@@ -122,6 +122,15 @@ public static class HullMaps
 
     public static PhobosHullPlanDef? PlanOf(Map? map) => map != null && plans.TryGetValue(map, out PhobosHullPlanDef? plan) ? plan : null;
 
+    /// <summary>
+    /// Whether a map is a sealed room (Framework 0.832.0, SP22): one laid out from a hull plan. Nothing leaks in or out of it, so its gases stay
+    /// until something takes them out, and the hydrogen of batteries on charge gathers (<see cref="Gases.MapComponent_PhobosSealedHazards"/>).
+    /// </summary>
+    public static bool Sealed(Map? map) => map != null && plans.ContainsKey(map);
+
+    /// <summary>Every sealed room open now, for the alert.</summary>
+    public static IEnumerable<Map> SealedMaps => plans.Keys;
+
     /// <summary>Why this may not be placed on a room laid out from a plan, or null: a floor not hers (SH11), or a thing the game would not carry (SB14).</summary>
     public static string? PlaceRefusal(BuildableDef entDef, Map map)
     {
@@ -132,6 +141,16 @@ public static class HullMaps
             return "PhobosHull_NotCarried".Translate(thing.label.Named("THING")).Resolve();
         return null;
     }
+}
+
+/// <summary>
+/// Lets a building stand only in a sealed room (Framework 0.832.0): her air plant, by the owner's answer to card sp-on-land, "Only with her deck".
+/// Dev spawning passes by placement workers, so the dev actions still try her sums on any map.
+/// </summary>
+public class PlaceWorker_PhobosSealedRoomOnly : PlaceWorker
+{
+    public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing? thingToIgnore = null, Thing? thing = null) =>
+        HullMaps.Sealed(map) ? AcceptanceReport.WasAccepted : new AcceptanceReport("PhobosHull_SealedRoomOnly".Translate().Resolve());
 }
 
 /// <summary>

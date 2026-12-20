@@ -108,7 +108,13 @@ public class CompPhobosAirPlant : ThingComp
                 text.Append("PhobosAirPlant_Still".Translate(Props.litresPerDay.ToString("0").Named("LITRES")));
                 break;
             case AirPlantKind.Monitor:
-                if (parent.Spawned) SealedAir.Lines(SealedAir.Read(parent.Map), text);
+                if (parent.Spawned)
+                {
+                    SealedAir.Lines(SealedAir.Read(parent.Map), text);
+                    // Framework 0.832.0 (SP25): the worst hydrogen in her sealed rooms on this map, once it is worth a line.
+                    if (Gases.MapComponent_PhobosSealedHazards.For(parent.Map) is { } hazards && hazards.Worst.Share >= 0.05f)
+                        text.Append("\n" + "PhobosAirPlant_MonitorHydrogen".Translate(hazards.Worst.Share.ToStringPercent().Named("SHARE")).Resolve());
+                }
                 break;
         }
         if (!Running && power != null && Props.kind != AirPlantKind.Monitor)

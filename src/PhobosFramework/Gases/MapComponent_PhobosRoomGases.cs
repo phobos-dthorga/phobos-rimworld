@@ -110,6 +110,9 @@ public sealed class MapComponent_PhobosRoomGases : MapComponent
         // Exchange can give a neighbouring room its first state, so walk a copy of the list.
         pass.Clear();
         pass.AddRange(states.Values);
+        // Framework 0.832.0 (docs/development/strategic-submarine-plant.md, SP22): a gas fading on its own stands for what is lost through doors,
+        // vents and roof gaps. A room laid out from a hull plan has none, so there a gas stays until something takes it out (her burner, SP24).
+        bool sealedMap = Rooms.HullMaps.Sealed(map);
         for (int s = 0; s < pass.Count; s++)
         {
             RoomGasState state = pass[s];
@@ -124,7 +127,7 @@ public sealed class MapComponent_PhobosRoomGases : MapComponent
             {
                 float value = state.concentration[g];
                 if (value <= 0f) continue;
-                value *= GasMixRule.DecayFactor(gases[g].decayHalfLifeTicks);
+                if (!sealedMap) value *= GasMixRule.DecayFactor(gases[g].decayHalfLifeTicks);
                 if (room.OpenRoofCount > 0)
                 {
                     value *= GasMixRule.OpenRoofFactor(room.OpenRoofCount, room.CellCount, gases[g].openRoofHalfLifeTicks);

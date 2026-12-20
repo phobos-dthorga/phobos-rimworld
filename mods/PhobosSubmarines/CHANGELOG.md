@@ -4,6 +4,25 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-20 - Draft
+
+Slice sub-s12.3 of her plant (docs/development/strategic-submarine-plant.md, SP24 and SP27), with D'thorga Framework 0.832.0, on the owner's
+go of 16 Dec 2026. Her air plant comes onto the build menu by the owner's answer to card sp-on-land, "Only with her deck", now that her deck
+exists; the menu and the research it needs are the agent's choices, for the owner to revise. No setting is new or changed.
+
+### Added
+
+- **Her air plant can be built aboard her**: the electrolyser, scrubber, air burner, still, candle furnace, canister bed and air monitor are
+  on the Misc menu after Electricity, and only in her closed rooms. Anywhere else the menu says why not.
+
+### Changed
+
+- **Her air burner also takes out the hydrogen her batteries give off on charge**, and a fire's carbon monoxide, from its own room.
+
+### Save compatibility
+
+- Safe to add and remove, as before.
+
 ## [0.14.0] - 2026-12-20 - Draft
 
 Slice sub-pe-s4 of the strategic submarine's people (docs/development/strategic-submarine-people.md, SB34, SB36, PE13, PE14, PE16 to PE19),

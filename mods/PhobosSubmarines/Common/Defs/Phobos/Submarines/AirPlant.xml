@@ -3,10 +3,11 @@
   <!--
     Her air and water (docs/development/strategic-submarine-plant.md, SP5 to SP12; the hub's SB28 to SB30), D'thorga Submarines 0.2.0.
     Each machine's work is D'thorga Framework's CompPhobosAirPlant, and each power draw is AirPlantRule's figure for what it serves, worked
-    in the comment beside it. NOT on any build menu yet: they stand on her free floor, which waits for her decks (Part B). Their pictures
+    in the comment beside it. On the Misc build menu since D'thorga Submarines 0.16.0, and only aboard, in a closed room laid out from a hull
+    plan (PlaceWorker_PhobosSealedRoomOnly; the owner's answer to card sp-on-land, "Only with her deck", now that her deck exists); the
+    dev spawn below still sets them anywhere. The burner also takes out batteries' hydrogen (Framework 0.832.0, SP24). Their pictures
     are the owner's pick of 19 Dec 2026, one paid sheet (assets/phobos-submarines/requests/air-plant-paid.json, try 1, Submarines 0.7.1).
-    Until her deck is built they appear only by the dev tools' spawn, to try her sums on land with the dev action "Air plant:
-    breathe this map sealed for a day". Every figure not worked from AirPlantRule is authored [A]. Their costs are plain cost lists for
+    The dev spawn tries her sums on land with the dev action "Air plant: breathe this map sealed for a day". Every figure not worked from AirPlantRule is authored [A]. Their costs are plain cost lists for
     now; their parts bills by role come with her deck.
   -->
   <ThingDef Name="PhobosSubmarines_AirPlantBase" ParentName="BuildingBase" Abstract="True">
@@ -30,6 +31,14 @@
       <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
     </building>
     <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <!-- Only aboard (sp-on-land); Electricity as the first research a powered machine needs [A]. -->
+    <designationCategory>Misc</designationCategory>
+    <researchPrerequisites>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <placeWorkers>
+      <li>Phobos.Framework.Rooms.PlaceWorker_PhobosSealedRoomOnly</li>
+    </placeWorkers>
   </ThingDef>
 
   <ThingDef ParentName="PhobosSubmarines_AirPlantBase">
@@ -93,7 +102,7 @@
   <ThingDef ParentName="PhobosSubmarines_AirPlantBase">
     <defName>PhobosSubmarines_AirBurner</defName>
     <label>air burner</label>
-    <description>A hot catalyst bed that burns off the carbon monoxide and the traces of hydrogen the rest of the air plant leaves. Without one running, the electrolysers and scrubbers serve a fifth fewer people.</description>
+    <description>A hot catalyst bed that burns off the carbon monoxide and the traces of hydrogen the rest of the air plant leaves, and the hydrogen batteries give off near the end of a charge, without a flame. Without one running, the electrolysers and scrubbers serve a fifth fewer people, and nothing clears the air of a closed room.</description>
     <graphicData>
       <texPath>Phobos/Submarines/AirPlant/AirBurner</texPath>
       <graphicClass>Graphic_Single</graphicClass>

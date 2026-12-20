@@ -2,6 +2,59 @@
   "schemaVersion": 1,
   "decisions": [
     {
+      "id": "sb27-chlorine-flooding",
+      "question": "When should sea water reaching her batteries give off chlorine aboard the strategic submarine?",
+      "context": "Slice sub-s12.3 (SB27, SP29) built hydrogen from her batteries and the burner that clears it. Chlorine when the sea reaches a battery compartment is recorded for USS S-5 (1925), USS S-4 (1927) and K-56 (1973); how it forms is argued, so the design rests on the event and writes the game's own tox gas in the flooded room. Nothing lets the sea into her yet: hull damage only lowers her depth limit.",
+      "options": [
+        {
+          "id": "wait-flooding",
+          "label": "Wait for flooding",
+          "detail": "Chlorine comes with damage control and being hit (slice sub-s13), when the sea can first get into a room"
+        },
+        {
+          "id": "small-leak-now",
+          "label": "A small leak now",
+          "detail": "A breached pressure hull at depth lets the sea into her plant room, so chlorine can come now"
+        },
+        {
+          "id": "never",
+          "label": "Never build chlorine",
+          "detail": "Hydrogen and fire stay her plant's only dangers"
+        }
+      ],
+      "lean": "wait-flooding",
+      "why": "A leak of our own now would be a second flooding model for sub-s13 to replace",
+      "from": "docs/development/strategic-submarine-plant.md",
+      "slices": [
+        "sub-s12"
+      ],
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "sb27-land-battery-hydrogen",
+      "question": "Should batteries charging in closed rooms on land give off hydrogen too, or only in the submarine's sealed rooms?",
+      "context": "Slice sub-s12.3 (SB27, SP22 to SP29) gathers hydrogen only in her sealed rooms, where nothing thins it; an air burner takes it out, and at a spark it catches.",
+      "options": [
+        {
+          "id": "her-rooms-only",
+          "label": "Only her sealed rooms",
+          "detail": "As built: land battery rooms are untouched"
+        },
+        {
+          "id": "land-behind-setting",
+          "label": "Also on land, behind a setting",
+          "detail": "Closed battery rooms on land gather it too, with a setting that starts off"
+        }
+      ],
+      "lean": "her-rooms-only",
+      "why": "A land room has doors and gaps that let the gas out, and every colony's battery room would change at once",
+      "from": "docs/development/strategic-submarine-plant.md",
+      "slices": [
+        "sub-s12"
+      ],
+      "asked": "2026-12-20"
+    },
+    {
       "id": "ho-ide-start-session",
       "question": "In the editors' Handoffs view, may a button you press start a Claude Code session with the handoff's prompt?",
       "context": "Slice ho-s6 (HO9) puts the handoff queue in D'thorga Editor Link. The shared rule says an agent never controls your mouse or keyboard; a button you press yourself is your own action, as a Run button is. Nothing would start by itself in any option.",
