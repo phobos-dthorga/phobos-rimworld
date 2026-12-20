@@ -68,16 +68,7 @@ public class PhobosMailReplyDef : Def
 
     [Unsaved] PhobosMailReplyWorker? worker;
 
-    public PhobosMailReplyWorker Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<PhobosMailReplyWorker>(workerClass, typeof(PhobosMailReplyWorker));
-            worker.Def = this;
-            return worker;
-        }
-    }
+    public PhobosMailReplyWorker Worker => DefWorkers.Made(ref worker, workerClass, typeof(PhobosMailReplyWorker), this, static (w, d) => w.Def = d);
 
     public bool Fits(PhobosMessage message) => kinds.Count == 0 || message.kind != null && kinds.Contains(message.kind);
 

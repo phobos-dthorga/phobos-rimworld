@@ -36,16 +36,7 @@ public class PhobosTapeKindDef : Def
 
     [Unsaved] PhobosTapeWorker? worker;
 
-    public PhobosTapeWorker Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<PhobosTapeWorker>(workerClass, typeof(PhobosTapeWorker));
-            worker.Def = this;
-            return worker;
-        }
-    }
+    public PhobosTapeWorker Worker => DefWorkers.Made(ref worker, workerClass, typeof(PhobosTapeWorker), this, static (w, d) => w.Def = d);
 
     public override IEnumerable<string> ConfigErrors()
     {

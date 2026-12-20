@@ -29,16 +29,7 @@ public class PhobosVehicleVisitDef : Def
 
     [Unsaved] VisitWorker? worker;
 
-    public VisitWorker Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<VisitWorker>(workerClass, typeof(VisitWorker));
-            worker.def = this;
-            return worker;
-        }
-    }
+    public VisitWorker Worker => DefWorkers.Made(ref worker, workerClass, typeof(VisitWorker), this, static (w, d) => w.def = d);
 
     public override IEnumerable<string> ConfigErrors()
     {

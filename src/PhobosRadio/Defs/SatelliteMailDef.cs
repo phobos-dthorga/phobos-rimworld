@@ -69,16 +69,7 @@ public class SatelliteMailDef : Def
     [Unsaved] SatelliteMailWorker? worker;
     [Unsaved] Texture2D? icon;
 
-    public SatelliteMailWorker Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<SatelliteMailWorker>(workerClass, typeof(SatelliteMailWorker));
-            worker.Def = this;
-            return worker;
-        }
-    }
+    public SatelliteMailWorker Worker => DefWorkers.Made(ref worker, workerClass, typeof(SatelliteMailWorker), this, static (w, d) => w.Def = d);
 
     /// <summary>Its picture; the satellite passes' picture when its own is missing.</summary>
     public Texture2D Icon => icon ??= (iconPath.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(iconPath, reportFailure: false))

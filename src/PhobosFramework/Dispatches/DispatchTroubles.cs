@@ -44,16 +44,7 @@ public class PhobosTroubleSourceDef : Def
 
     DispatchTroubleSource? worker;
 
-    public DispatchTroubleSource Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<DispatchTroubleSource>(workerClass);
-            worker.def = this;
-            return worker;
-        }
-    }
+    public DispatchTroubleSource Worker => DefWorkers.Made(ref worker, workerClass, null, this, static (w, d) => w.def = d);
 
     public override IEnumerable<string> ConfigErrors()
     {

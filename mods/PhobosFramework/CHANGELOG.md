@@ -21,6 +21,13 @@ now" to cards rv-merge-tipper-refusals, rv-merge-right-click and rv-merge-def-wo
   ColonistOrders.Send the menu line that orders each of them there. Going into and out of a walk-in machine, through a hull's hatch,
   into and out of a vehicle's cabin, and aboard a hull use them, as do Signals and Society's two talk orders. The code guard
   "colonist-order-menu" refuses a new copy.
+- For modders: DefWorkers.Made(ref worker, workerClass, fallback, def, bind) is a Def's lazy worker: made on first use as
+  DefWorkers.Make does, given its Def by bind, and kept. Pass a static lambda that sets the worker's def, so asking costs no
+  allocation. Nineteen Defs use it across the Framework, Signals and Society and Medical: mail, mail replies, promises and buttons,
+  dispatches, couriers, carriers and dispatch troubles, correspondence, identity cards, computer jobs, tapes, sky dangers, attack
+  reasons, vehicle visits, care needs, joint asks, satellite mail and world letters. The review counted eight. A machine system's
+  getter was already one line with no Def to give, and a main-menu window's worker is null on purpose when its class cannot be made;
+  both keep theirs. The code guard "def-worker-getter" refuses a new copy.
 
 ### Save compatibility
 

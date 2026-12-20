@@ -60,16 +60,7 @@ public class PhobosCorrespondenceDef : Def
     [Unsaved] PhobosCorrespondenceWorker? worker;
     [Unsaved] List<float>? from;
 
-    public PhobosCorrespondenceWorker Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<PhobosCorrespondenceWorker>(workerClass, typeof(PhobosCorrespondenceWorker));
-            worker.Def = this;
-            return worker;
-        }
-    }
+    public PhobosCorrespondenceWorker Worker => DefWorkers.Made(ref worker, workerClass, typeof(PhobosCorrespondenceWorker), this, static (w, d) => w.Def = d);
 
     internal IReadOnlyList<float> StagesFrom => from ??= stages.Select(static stage => stage.trust).ToList();
 

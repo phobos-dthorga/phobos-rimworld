@@ -20,16 +20,7 @@ public class PhobosMailButtonDef : Def
 
     [Unsaved] PhobosMailButton? worker;
 
-    public PhobosMailButton Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<PhobosMailButton>(workerClass, typeof(PhobosMailButton));
-            worker.Def = this;
-            return worker;
-        }
-    }
+    public PhobosMailButton Worker => DefWorkers.Made(ref worker, workerClass, typeof(PhobosMailButton), this, static (w, d) => w.Def = d);
 
     public bool Fits(PhobosMessage message) => kinds.Count == 0 || message.kind != null && kinds.Contains(message.kind);
 

@@ -25,16 +25,7 @@ public class PhobosCarrierDef : Def
 
     DispatchCarrier? worker;
 
-    public DispatchCarrier Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<DispatchCarrier>(workerClass, typeof(DispatchCarrier_Shuttle));
-            worker.def = this;
-            return worker;
-        }
-    }
+    public DispatchCarrier Worker => DefWorkers.Made(ref worker, workerClass, typeof(DispatchCarrier_Shuttle), this, static (w, d) => w.def = d);
 
     public override IEnumerable<string> ConfigErrors()
     {

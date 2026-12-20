@@ -26,16 +26,7 @@ public class PhobosIdentityCardDef : Def
 
     [Unsaved] PhobosIdentityCardWorker? worker;
 
-    public PhobosIdentityCardWorker Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<PhobosIdentityCardWorker>(workerClass, typeof(PhobosIdentityCardWorker));
-            worker.Def = this;
-            return worker;
-        }
-    }
+    public PhobosIdentityCardWorker Worker => DefWorkers.Made(ref worker, workerClass, typeof(PhobosIdentityCardWorker), this, static (w, d) => w.Def = d);
 
     public override IEnumerable<string> ConfigErrors()
     {

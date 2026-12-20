@@ -55,16 +55,7 @@ public class JointAskDef : Def
     public float Commonality(bool first) => first && firstCommonality >= 0f ? firstCommonality : commonality;
 
     JointAskWorker? worker;
-    public JointAskWorker Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<JointAskWorker>(workerClass, typeof(JointAskWatch));
-            worker.Def = this;
-            return worker;
-        }
-    }
+    public JointAskWorker Worker => DefWorkers.Made(ref worker, workerClass, typeof(JointAskWatch), this, static (w, d) => w.Def = d);
 
     public override IEnumerable<string> ConfigErrors()
     {

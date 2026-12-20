@@ -32,16 +32,7 @@ public class PhobosComputerJobDef : Def
 
     [Unsaved] ComputerJobWorker? worker;
 
-    public ComputerJobWorker Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<ComputerJobWorker>(workerClass, typeof(ComputerJobWorker));
-            worker.Def = this;
-            return worker;
-        }
-    }
+    public ComputerJobWorker Worker => DefWorkers.Made(ref worker, workerClass, typeof(ComputerJobWorker), this, static (w, d) => w.Def = d);
 
     public override IEnumerable<string> ConfigErrors()
     {

@@ -2,32 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "rv-merge-def-workers",
-      "question": "Should eight Defs' lazy worker getters around DefWorkers.Make become one shared helper?",
-      "context": "Mail, dispatches, correspondence, identity cards, machine systems, computer jobs and main-menu windows each have the same few lines: make the Def's worker class on first use with DefWorkers.Make, and keep it.",
-      "options": [
-        {
-          "id": "now",
-          "label": "Gather it now",
-          "detail": "One shared piece, every copy moved to it, a code guard so no new copy appears; no change in play"
-        },
-        {
-          "id": "touched",
-          "label": "A guard now, the copies as touched",
-          "detail": "The guard refuses a ninth; each Def moves when it next changes"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it",
-          "detail": "Keep the copies; each is read beside its siblings when it changes"
-        }
-      ],
-      "lean": "now",
-      "why": "Small, mechanical and safe; a new Def type is added often, so a shared helper saves a copy each time",
-      "from": "docs/development/mid-work-review-2026-12-20.md",
-      "asked": "2026-12-20"
-    },
-    {
       "id": "ms-plant-readings-as-quantities",
       "question": "Should a Chemistry works' readings become quantities of the shared machine model, so its stages can carry effects and it gets a Machine tab?",
       "context": "Since Framework 0.812.0 a works shares the one log, the one alert and the one mending rule with every machine of ours, and keeps its painted window. Its readings (heat, pressure, how full) still take stages only to colour the window and say a line; a machine's stages can also send a message, slow the work or stop it.",

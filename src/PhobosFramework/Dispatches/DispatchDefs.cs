@@ -64,16 +64,7 @@ public class PhobosDispatchDef : Def
 
     DispatchWorker? worker;
 
-    public DispatchWorker Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<DispatchWorker>(workerClass, typeof(DispatchWorker_Choices));
-            worker.def = this;
-            return worker;
-        }
-    }
+    public DispatchWorker Worker => DefWorkers.Made(ref worker, workerClass, typeof(DispatchWorker_Choices), this, static (w, d) => w.def = d);
 
     /// <summary>Whether the player has it switched on.</summary>
     public bool On => setting.NullOrEmpty() || PatchFlags.IsOn(setting);
@@ -164,16 +155,7 @@ public class PhobosCourierDef : Def
 
     DispatchCourier? worker;
 
-    public DispatchCourier Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<DispatchCourier>(workerClass, typeof(DispatchCourier_DropPods));
-            worker.def = this;
-            return worker;
-        }
-    }
+    public DispatchCourier Worker => DefWorkers.Made(ref worker, workerClass, typeof(DispatchCourier_DropPods), this, static (w, d) => w.def = d);
 
     public override IEnumerable<string> ConfigErrors()
     {

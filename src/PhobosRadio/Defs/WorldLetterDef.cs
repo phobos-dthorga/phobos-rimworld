@@ -55,16 +55,7 @@ public class WorldLetterDef : Def
 
     [Unsaved] WorldLetterWorker? worker;
 
-    public WorldLetterWorker Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<WorldLetterWorker>(workerClass, typeof(WorldLetterWorker));
-            worker.Def = this;
-            return worker;
-        }
-    }
+    public WorldLetterWorker Worker => DefWorkers.Made(ref worker, workerClass, typeof(WorldLetterWorker), this, static (w, d) => w.Def = d);
 
     public override IEnumerable<string> ConfigErrors()
     {

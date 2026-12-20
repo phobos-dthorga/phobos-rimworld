@@ -910,6 +910,23 @@
           "why": "the one base and helper themselves"
         }
       ]
+    },
+    {
+      "id": "def-worker-getter",
+      "rule": "A Def's lazy worker is made, given its Def and kept through one helper (the owner's card rv-merge-def-workers, 20 Dec 2026), never by hand around DefWorkers.Make.",
+      "use": "DefWorkers.Made(ref worker, workerClass, fallback, this, static (w, d) => w.def = d) (src/PhobosFramework/Rules/DefWorkers.cs)",
+      "pattern": "=\\s*DefWorkers\\.Make<",
+      "files": ["src/**/*.cs"],
+      "except": [
+        {
+          "path": "src/PhobosFramework/Machines/MachineSystemDef.cs",
+          "why": "already one line (worker ??= DefWorkers.Make), and its worker is given no Def"
+        },
+        {
+          "path": "src/PhobosFramework/MainMenu/PhobosMainMenuWindowDef.cs",
+          "why": "its worker is null on purpose when the class cannot be made, where every other Def falls back or throws"
+        }
+      ]
     }
   ]
 }

@@ -8,7 +8,7 @@ namespace Phobos.Framework.Rules;
 /// to fail with a bare cast error in play. One check now names the problem at load, and a Def with a default worker falls back to it, as
 /// D'thorga Medical's care needs did. For other modders' Defs too:
 /// <code>
-/// public MyWorker Worker { get { if (worker == null) { worker = DefWorkers.Make&lt;MyWorker&gt;(workerClass, typeof(MyWorker)); worker.def = this; } return worker; } }
+/// public MyWorker Worker =&gt; DefWorkers.Made(ref worker, workerClass, typeof(MyWorker), this, static (w, d) =&gt; w.def = d);
 /// public override IEnumerable&lt;string&gt; ConfigErrors() { ...; if (DefWorkers.Problem&lt;MyWorker&gt;(workerClass) is { } problem) yield return problem; }
 /// </code>
 /// </summary>
@@ -34,5 +34,19 @@ public static class DefWorkers
         Type? made = CanMake<T>(workerClass) ? workerClass : CanMake<T>(fallback) ? fallback : null;
         if (made == null) throw new InvalidOperationException(Problem<T>(workerClass));
         return (T)Activator.CreateInstance(made)!;
+    }
+
+    /// <summary>
+    /// The Def's worker, kept in <paramref name="worker"/>: made on first use as <see cref="Make{T}"/> does, and given its Def by
+    /// <paramref name="bind"/> before it is kept. Pass a static lambda (<c>static (w, d) =&gt; w.def = d</c>), so asking costs no
+    /// allocation once the worker is made. Gathered on the owner's card rv-merge-def-workers (20 Dec 2026): nineteen Defs each wrote
+    /// these lines by hand.
+    /// </summary>
+    public static T Made<T, TDef>(ref T? worker, Type? workerClass, Type? fallback, TDef def, Action<T, TDef> bind) where T : class
+    {
+        if (worker != null) return worker;
+        T made = Make<T>(workerClass, fallback);
+        bind(made, def);
+        return worker = made;
     }
 }

@@ -20,16 +20,7 @@ public class PhobosMailPromiseDef : Def
 
     [Unsaved] PhobosMailPromiseWorker? worker;
 
-    public PhobosMailPromiseWorker Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<PhobosMailPromiseWorker>(workerClass, typeof(PhobosMailPromiseWorker));
-            worker.Def = this;
-            return worker;
-        }
-    }
+    public PhobosMailPromiseWorker Worker => DefWorkers.Made(ref worker, workerClass, typeof(PhobosMailPromiseWorker), this, static (w, d) => w.Def = d);
 
     public override IEnumerable<string> ConfigErrors()
     {

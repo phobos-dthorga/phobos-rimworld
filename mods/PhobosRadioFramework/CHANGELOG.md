@@ -17,6 +17,8 @@ has a new default.
 - For modders: the right-click orders to ask a visiting healer for advice and to ask a trader for another caravan derive from
   D'thorga Framework's FloatMenuOptionProvider_PhobosColonistOrder, which says who of the player's may be given an order drafted or
   not; each still offers itself to one colonist at a time.
+- For modders: joint asks, satellite mail and world letters make their workers through D'thorga Framework's DefWorkers.Made, each
+  with the fallback it had.
 
 ### Save compatibility
 

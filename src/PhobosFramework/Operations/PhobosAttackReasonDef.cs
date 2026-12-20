@@ -30,18 +30,7 @@ public class PhobosAttackReasonDef : Def
 
     [Unsaved] AttackReasonWorker? worker;
 
-    public AttackReasonWorker Worker
-    {
-        get
-        {
-            if (worker == null)
-            {
-                worker = DefWorkers.Make<AttackReasonWorker>(workerClass);
-                worker.def = this;
-            }
-            return worker;
-        }
-    }
+    public AttackReasonWorker Worker => DefWorkers.Made(ref worker, workerClass, null, this, static (w, d) => w.def = d);
 
     /// <summary>The ticks one matter lasts, or <see cref="AttackReasonRule.ForGood"/>.</summary>
     public int LastsTicks => lastsDays < 0f ? AttackReasonRule.ForGood : (int)(lastsDays * GenDate.TicksPerDay);

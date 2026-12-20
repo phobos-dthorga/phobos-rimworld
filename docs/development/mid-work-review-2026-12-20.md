@@ -169,6 +169,10 @@ repeater-site fitting until their files next change.
    `colonist-order-menu`. No change in play.
 3. `TerritoryRule.CloseGaps` and `NarrowSea`: one grow-and-shrink wave.
 4. Eight Defs' lazy worker getter round `DefWorkers.Make`.
+   **Done** (Framework 0.812.1, Signals and Society 0.527.1, Medical 0.54.1; the owner's "Gather it now"): `DefWorkers.Made` in
+   `src/PhobosFramework/Rules/DefWorkers.cs`, taking a static lambda that gives the worker its Def, so asking allocates nothing. There
+   were nineteen copies, not eight; all use it. `MachineSystemDef` (already one line, no Def to give) and `PhobosMainMenuWindowDef`
+   (a null worker on purpose) keep theirs, excused by name in the code guard `def-worker-getter`. No change in play.
 5. Four "average a figure over a role's parts" loops in `CompPhobosVehicleSystems` and `CompPhobosMachine`.
 6. Four desk menus that ask `RadioRoutes.AtDesk`, show the refusal, else order the job.
    **Done** (Signals and Society 0.526.2; the owner's "Gather it now"): `RadioDeskMenu` beside `RadioDeskCall`. The repeats

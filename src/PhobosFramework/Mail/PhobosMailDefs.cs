@@ -51,16 +51,7 @@ public class PhobosMailKindDef : Def
     [Unsaved] PhobosMailWorker? worker;
     [Unsaved] Texture2D? icon;
 
-    public PhobosMailWorker Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<PhobosMailWorker>(workerClass, typeof(PhobosMailWorker));
-            worker.Def = this;
-            return worker;
-        }
-    }
+    public PhobosMailWorker Worker => DefWorkers.Made(ref worker, workerClass, typeof(PhobosMailWorker), this, static (w, d) => w.Def = d);
 
     /// <summary>Its picture; the game's own letter when it has none.</summary>
     public Texture2D Icon => icon ??= (iconPath.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(iconPath, reportFailure: false))

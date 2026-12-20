@@ -6,6 +6,21 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.54.1] - 2026-12-20 - Draft
+
+One of the code merges the mid-work review of 20 Dec 2026 found worth gathering into one place, done on the owner's answer "Gather it
+now" to card rv-merge-def-workers (docs/development/mid-work-review-2026-12-20.md, "Worth gathering into one place", item 4), with
+D'thorga Framework 0.812.1, where the shared piece lives. Nothing changes in play. No setting is new or has a new default.
+
+### For modders
+
+- For modders: a care need's worker is made through D'thorga Framework's DefWorkers.Made, as before falling back to the base
+  CareNeedWorker when its class is missing or cannot be made.
+
+### Save compatibility
+
+- Safe mid-game: nothing saved changed.
+
 ## [0.54.0] - 2026-12-20 - Draft
 
 Needs D'thorga Framework 0.810.0. Slice fx-s1 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions") and their cards fx-s1-scope ("All of it, FX1 to FX11") and fx-vent-look ("Honest, and always something"). Looks only; no setting is new, and D'thorga

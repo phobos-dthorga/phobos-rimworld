@@ -33,19 +33,8 @@ public class PhobosCareNeedDef : Def
 
     [Unsaved] CareNeedWorker? worker;
 
-    public CareNeedWorker Worker
-    {
-        get
-        {
-            if (worker == null)
-            {
-                // A Def with no worker class, or one that cannot be made, gets the base worker: a need nobody has (ConfigErrors says why).
-                worker = DefWorkers.Make<CareNeedWorker>(workerClass, typeof(CareNeedWorker));
-                worker.def = this;
-            }
-            return worker;
-        }
-    }
+    // A Def with no worker class, or one that cannot be made, gets the base worker: a need nobody has (ConfigErrors says why).
+    public CareNeedWorker Worker => DefWorkers.Made(ref worker, workerClass, typeof(CareNeedWorker), this, static (w, d) => w.def = d);
 
     public override IEnumerable<string> ConfigErrors()
     {

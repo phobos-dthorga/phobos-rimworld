@@ -75,16 +75,7 @@ public class PhobosSkyDangerDef : Def
 
     SkyDanger? worker;
 
-    public SkyDanger Worker
-    {
-        get
-        {
-            if (worker != null) return worker;
-            worker = DefWorkers.Make<SkyDanger>(workerClass);
-            worker.def = this;
-            return worker;
-        }
-    }
+    public SkyDanger Worker => DefWorkers.Made(ref worker, workerClass, null, this, static (w, d) => w.def = d);
 
     public override IEnumerable<string> ConfigErrors()
     {
