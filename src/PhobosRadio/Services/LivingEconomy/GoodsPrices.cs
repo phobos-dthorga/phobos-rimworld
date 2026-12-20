@@ -217,7 +217,8 @@ public static class GoodsPrices
     /// <summary>
     /// One line (every thing of one good in a stock) brought to its count by the factor: fewer by taking from its last stacks; more by filling its stacks
     /// to their limit, then new stacks of the same good and material, for goods that stack and have no quality. A good that does not stack is never
-    /// added to [A]: a new one would need its quality and condition chosen, which the game rolls. Answers -1 where it took, 1 where it added, 0 otherwise.
+    /// added to [O, the owner's "I agree with your leans", 20 Dec 2026]: a new one would need its quality and condition chosen, which the game
+    /// rolls. Answers -1 where it took, 1 where it added, 0 otherwise.
     /// </summary>
     static int Resize(List<Thing> line, List<Thing> things, double factor, ThingSetMakerParams parms)
     {

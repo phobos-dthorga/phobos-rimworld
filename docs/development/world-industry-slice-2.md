@@ -244,16 +244,16 @@ own at "none", so one setting says how strongly the economy is felt. Not taken: 
 - **[C] Whose goods**: as piece 2's prices. A town making its own stock (a settlement of that faction on the tile); our road party, found on the
   tile, its home town; anything else of a faction, its faction's town nearest the tile it was made for (the colony's map, for a caravan). An
   orbital trader kind keeps the game's stock [O]. A town not in the price table yet keeps the game's stock and silver.
-- **Counts follow the town's price for a family, not its raw goods** [A, `GoodsStockRule.CountFactor`]: a price at its span's dear end gives the
+- **Counts follow the town's price for a family, not its raw goods** [O, the owner's "I agree with your leans", 20 Dec 2026; `GoodsStockRule.CountFactor`]: a price at its span's dear end gives the
   stock span's low end, at its cheap end the high end, in proportion between. Since prices enter a third of the way a quadrum, so does stock, and
   adding the mod moves nothing at the first restock (IN13). The plan's `CountFactor(made, need, span)` would have moved stock at once.
-- **The stock span follows the price strength** [O, `wi2-stock-spread`], steps [A]: None 1, Gentle 0.75 to 1.25, **Ordinary 0.5 to 1.5** (the
+- **The stock span follows the price strength** [O, `wi2-stock-spread`], steps [O, the agent's, agreed in the owner's "I agree with your leans", 20 Dec 2026]: None 1, Gentle 0.75 to 1.25, **Ordinary 0.5 to 1.5** (the
   owner's), Wide 0.35 to 2.
-- **Silver** [A, `GoodsStockRule.SilverFactor`]: 1 + 5 × the town's gap from its trend (`EconomyRule.Gap`, the living economy's own), held to the
+- **Silver** [O, the owner's "I agree with your leans", 20 Dec 2026; `GoodsStockRule.SilverFactor`, `SilverPerGap` 5]: 1 + 5 × the town's gap from its trend (`EconomyRule.Gap`, the living economy's own), held to the
   stock span. A town 10 in 100 below its trend holds half its silver at Ordinary. A town with no trend yet keeps the game's. **Stands down with
   RimPacts on**; stock by family still applies, as the plan says.
 - **Never below one of a line that had some** (a line is every thing of one good in the stock). Fewer is taken from a line's last stacks; more fills
-  its stacks to their limit, then adds stacks of the same good and material, **only for goods that stack and have no quality** [A]: a new rifle would
+  its stacks to their limit, then adds stacks of the same good and material, **only for goods that stack and have no quality** [O, the owner's "I agree with your leans", 20 Dec 2026]: a new rifle would
   need its quality and condition rolled. Living things and goods of no family stay as made. An order's goods never pass through here.
 - **Cost [C]**: one pass over a stock as it is made (tens of things), only when it is made; nothing per tick.
 - `tests/test_world_industry_watch_only.py` lifts "a trader's stock" for `GoodsPrices.cs` alone.
@@ -451,6 +451,7 @@ For the owner's test list (`docs/development/in-game-test-pass.md`), one row eac
 | Honest data, not dice | Owner [O, the shared rule] |
 | The six pieces and their order; a third of the way each quadrum; the setting steps; the floor of one in stock; the new rule files | Agent [A] |
 | What sets a price, a caravan's home town, how far stock moves, ships' holds, the road dice, verdicts | Owner [O, the six `wi2-` cards, below]; each took the agent's lean |
+| Piece 3: stock follows a town's price factor for a family, not its raw goods; extra stock only for goods that stack and have no quality (others only reduced); silver 5 × the town's gap from trend, stock steps None 1, Gentle 0.75 to 1.25, Ordinary 0.5 to 1.5, Wide 0.35 to 2 | Owner [O, "I agree with your leans", 20 Dec 2026]: the agent's leans, agreed |
 
 ## The owner's answers (18 Dec 2026)
 
