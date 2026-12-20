@@ -611,6 +611,12 @@
           "rows": [
             "SB10",
             "SB11"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.828.0"
+            }
           ]
         }
       ]

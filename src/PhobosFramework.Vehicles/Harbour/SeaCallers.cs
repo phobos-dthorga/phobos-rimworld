@@ -46,17 +46,21 @@ public static class SeaCallers
     /// <summary>Whether this map has a harbour at all: a mooring post. Without one, no boat is asked to call and none turns back.</summary>
     public static bool HasHarbour(Map map) => CompPhobosMooringPost.On(map).Count > 0;
 
-    /// <summary>A post with a free berth that holds this design and a way in to it; null when none.</summary>
-    static (CompPhobosMooringPost post, List<IntVec3> wayIn)? Berth(Map map, VehicleDef def)
+    /// <summary>A free berth that holds this design and a way in to it, posts joined along a jetty counted as one (SB10); null when none.</summary>
+    static (MooringLine line, List<IntVec3> wayIn)? Berth(Map map, VehicleDef def)
     {
         (int length, int beam) = MooringRule.Hull(def.size.x, def.size.z);
-        foreach (CompPhobosMooringPost post in CompPhobosMooringPost.On(map))
+        foreach (MooringLine line in MooringLines.On(map))
         {
-            if (post.FitFor(length, beam) != MooringFit.Holds) continue;
-            CellRect berth = post.Berth;
-            if (MooringBerths.Blocked(post.parent.Position, post.parent.Rotation, post.BerthCells, post.BerthBeam, map) > 0) continue;
+            if (line.FitFor(length, beam) != MooringFit.Holds) continue;
+            CellRect berth = line.Berth;
+            if (MooringBerths.Blocked(berth, map) > 0) continue;
             if (Moorings.Boats(map).Any(b => b.OccupiedRect().Overlaps(berth))) continue;
-            if (Waterways.WayIn(post.parent.Position, post.parent.Rotation, length, beam, map) is { Count: > 0 } way) return (post, way);
+            // A post alone keeps its own way in, from the strip her own size beside it; a joined berth's from its whole length.
+            List<IntVec3>? way = line.Joined
+                ? Waterways.WayIn(line, length, beam, map)
+                : Waterways.WayIn(line.Posts[0].parent.Position, line.Posts[0].parent.Rotation, length, beam, map);
+            if (way is { Count: > 0 }) return (line, way);
         }
         return null;
     }
@@ -147,7 +151,7 @@ public static class SeaCallers
             town = town.LabelCap, bySea = true,
         };
         // The middle of the berth, so she lies along it whichever way round she comes.
-        if (!run.GoTo(berth.post.Berth.CenterCell)) run.Park();
+        if (!run.GoTo(berth.line.Berth.CenterCell)) run.Park();
         store.Add(run);
         if (coaster != null)
         {

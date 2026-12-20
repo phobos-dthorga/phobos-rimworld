@@ -84,7 +84,8 @@ public static class VehiclePipes
         {
             hull = vehicle.OccupiedRect();
             ServedBy = Moorings.PostOf(vehicle) is { GivesServices: true } served ? served : null;
-            berth = ServedBy?.Berth ?? CellRect.Empty;
+            // The whole berth she lies on: posts joined along a jetty (SB10) lay across all of it to the post that serves her.
+            berth = ServedBy?.Line.Berth ?? CellRect.Empty;
             post = ServedBy?.parent.Position ?? IntVec3.Invalid;
             Footprint = ServedBy == null ? hull : hull.Encapsulate(CellRect.SingleCell(post));
         }

@@ -68,6 +68,11 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
     /// <summary>An order was just given: looked at from the next tick. Never saved.</summary>
     internal bool LookSoon;
 
+    /// <summary>Lying at anchor off a coast (SB11, <see cref="Anchorage"/>): where she let go, and the town whose bay it is. Saved.</summary>
+    public bool Anchored;
+    public RimWorld.Planet.PlanetTile AnchorTile = RimWorld.Planet.PlanetTile.Invalid;
+    public Settlement? AnchorBay;
+
     public override void PostExposeData()
     {
         base.PostExposeData();
@@ -81,6 +86,9 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
         Scribe_Values.Look(ref RunBySelf, "PhobosCaravan_RunBySelf");
         Scribe_Values.Look(ref BlockedTicks, "PhobosCaravan_BlockedTicks");
         Scribe_Values.Look(ref CallUntil, "PhobosCaravan_CallUntil", -1);
+        Scribe_Values.Look(ref Anchored, "PhobosCaravan_Anchored");
+        Scribe_Values.Look(ref AnchorTile, "PhobosCaravan_AnchorTile", RimWorld.Planet.PlanetTile.Invalid);
+        Scribe_References.Look(ref AnchorBay, "PhobosCaravan_AnchorBay");
     }
 
     static IEnumerable<CompPhobosVehicleSystems> Comps(VehicleCaravan caravan) =>
@@ -125,6 +133,8 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
         }
         // Framework 0.407.0: waiting for its order by radio, or driving by one.
         if (RoadOrders.InspectLine(this) is { } order) lines.Add(order);
+        // SB11: lying at anchor off a coast, and the way ashore.
+        if (Anchorage.Line(this) is { } anchored) lines.Add(anchored);
         // Framework 0.397.0: running its engines at a halt.
         if (RunEngines) lines.Add((RunBySelf ? "PhobosVehicleSystems_CaravanRunEnginesSelfLine" : "PhobosVehicleSystems_CaravanRunEnginesLine").Translate().Resolve());
         foreach (CompPhobosVehicleSystems comp in Comps(caravan))
@@ -195,6 +205,8 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
         foreach (Gizmo depot in DepotGizmos.For(caravan)) yield return depot;
         // Framework 0.587.0: leave the boats safely on a shore (working boats, WB17).
         foreach (Gizmo ashore in AshoreGizmos.For(caravan)) yield return ashore;
+        // SB11: lie at anchor off a coast, and weigh anchor.
+        foreach (Gizmo anchor in AnchorGizmos.For(caravan, this)) yield return anchor;
     }
 
     /// <summary>Framework 0.137.0: the player's caravans top their tanks up from their cargo, at the rare interval, staggered by caravan.</summary>
@@ -212,6 +224,8 @@ public class WorldObjectComp_PhobosVehicleCaravan : WorldObjectComp
         // Framework 0.404.0: with nobody aboard, it keeps its battery up by itself.
         if (caravan.Faction == Faction.OfPlayer) CaravanIdling.KeepReady(caravan, this);
         if (CallUntil >= 0) TownCalls.Look(caravan, this);
+        // SB11: under way again, she has weighed anchor.
+        if (Anchored) Anchorage.Look(caravan, this);
     }
 }
 

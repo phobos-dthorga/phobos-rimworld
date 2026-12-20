@@ -29,4 +29,50 @@ public class MooringRuleTests
     [InlineData(true, true, MooringFit.TooLong, false)] // in a berth too short for her
     public void SheIsMooredOnlyStoppedInABerthThatHoldsHer(bool stopped, bool onBerth, MooringFit fit, bool moored) =>
         Assert.Equal(moored, MooringRule.Moored(stopped, onBerth, fit));
+
+    [Fact]
+    public void TwoSteelPostsWhoseBerthsTouchMakeOneBerthForHer()
+    {
+        // Two steel bollards (25 by 9 each), 25 cells apart on one jetty: one berth of 50 by 9, which holds her 45 by 9.
+        var spans = new[] { new BerthSpan(1, 0, 24, 9), new BerthSpan(1, 25, 49, 9) };
+        var groups = MooringRule.Join(spans);
+        Assert.Single(groups);
+        Assert.Equal((50, 9), MooringRule.Joined(spans, groups[0]));
+        Assert.Equal(MooringFit.Holds, MooringRule.Fit(45, 9, 50, 9));
+    }
+
+    [Fact]
+    public void AGapBetweenBerthsKeepsThemApart()
+    {
+        var spans = new[] { new BerthSpan(1, 0, 24, 9), new BerthSpan(1, 26, 50, 9) };
+        Assert.Equal(2, MooringRule.Join(spans).Count);
+    }
+
+    [Fact]
+    public void PostsOnAnotherLineNeverJoin()
+    {
+        // Facing another way, or a row further out on the jetty: a different line.
+        var spans = new[] { new BerthSpan(1, 0, 24, 9), new BerthSpan(2, 10, 34, 9) };
+        Assert.Equal(2, MooringRule.Join(spans).Count);
+    }
+
+    [Fact]
+    public void AJoinedBerthIsAsWideAsItsNarrowestPost()
+    {
+        // A cast-iron bollard (11 by 4) between two steel ones overlaps both: the berth runs their whole length, but only 4 wide.
+        var spans = new[] { new BerthSpan(7, 30, 54, 9), new BerthSpan(7, 0, 24, 9), new BerthSpan(7, 20, 30, 4) };
+        var groups = MooringRule.Join(spans);
+        Assert.Single(groups);
+        Assert.Equal(new[] { 1, 2, 0 }, groups[0]);
+        Assert.Equal((55, 4), MooringRule.Joined(spans, groups[0]));
+    }
+
+    [Fact]
+    public void APostAloneIsABerthOfItsOwn()
+    {
+        var spans = new[] { new BerthSpan(3, 4, 8, 2) };
+        var groups = MooringRule.Join(spans);
+        Assert.Single(groups);
+        Assert.Equal((5, 2), MooringRule.Joined(spans, groups[0]));
+    }
 }

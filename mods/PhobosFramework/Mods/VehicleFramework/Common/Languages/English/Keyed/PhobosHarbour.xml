@@ -40,6 +40,7 @@
   <PhobosHarbour_GaleIntro>The harbour board warns of a gale on the water. Boats out may want to come in, and boats in to stay there.</PhobosHarbour_GaleIntro>
 
   <PhobosHarbour_Berth>Berth: a hull up to {CELLS} cells long and {BEAM} wide, drawn on the water it faces.</PhobosHarbour_Berth>
+  <PhobosHarbour_Joined>Joined with {OTHERS} more along this jetty: together they hold a hull up to {CELLS} cells long and {BEAM} wide.</PhobosHarbour_Joined>
   <PhobosHarbour_BerthBlocked>{COUNT} of the berth's cells are not open water: land, a bridge or something built.</PhobosHarbour_BerthBlocked>
 
   <!-- Mooring (Framework 0.583.0): WB16 and WB46. -->
@@ -104,4 +105,19 @@
   <PhobosSeaCaller_NoBerth>no berth here is long and wide enough for her.</PhobosSeaCaller_NoBerth>
   <PhobosSeaCaller_NoWayIn>no berth that holds her is free, with clear water in from the map edge.</PhobosSeaCaller_NoWayIn>
   <PhobosPassage_NoVehicles>A skipper here takes people, animals and goods, but not vehicles. Leave them behind, or sail them yourself.</PhobosPassage_NoVehicles>
+
+  <!-- Lying at anchor off a coast (Framework 0.825.0): the strategic submarine's SB11. -->
+  <PhobosAnchor_Gizmo>Lie at anchor</PhobosAnchor_Gizmo>
+  <PhobosAnchor_GizmoDesc>Let go the anchor here, off the coast, with the crew aboard. Nobody can walk ashore from the sea: send a boat of the convoy in on its own, or fly people in by helicopter. Any town whose bay this is will see her lying there.</PhobosAnchor_GizmoDesc>
+  <PhobosAnchor_WeighGizmo>Weigh anchor</PhobosAnchor_WeighGizmo>
+  <PhobosAnchor_WeighGizmoDesc>Take up the anchor. Setting off takes it up too.</PhobosAnchor_WeighGizmoDesc>
+  <PhobosAnchor_Moving>The convoy is under way. Stop first.</PhobosAnchor_Moving>
+  <PhobosAnchor_NotOnlyBoats>Only a convoy of boats can lie at anchor.</PhobosAnchor_NotOnlyBoats>
+  <PhobosAnchor_NoCoast>There is no coast beside this stretch of sea to lie off.</PhobosAnchor_NoCoast>
+  <PhobosAnchor_LetGo>{BOATS} let go the anchor off the coast.</PhobosAnchor_LetGo>
+  <PhobosAnchor_LetGoBay>{BOATS} let go the anchor in the bay of {TOWN}. The people of {TOWN} can see her from the shore.</PhobosAnchor_LetGoBay>
+  <PhobosAnchor_Weighed>{BOATS} weighed anchor.</PhobosAnchor_Weighed>
+  <PhobosAnchor_WeighedBay>{BOATS} weighed anchor and left the bay of {TOWN}.</PhobosAnchor_WeighedBay>
+  <PhobosAnchor_Inspect>At anchor off the coast. The way ashore is a boat sent in on its own, or a helicopter.</PhobosAnchor_Inspect>
+  <PhobosAnchor_InspectBay>At anchor in the bay of {TOWN}. The way ashore is a boat sent in on its own, or a helicopter.</PhobosAnchor_InspectBay>
 </LanguageData>

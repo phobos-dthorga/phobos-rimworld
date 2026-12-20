@@ -1,6 +1,7 @@
 # Her hull and her rooms: Part B of the strategic submarine (16 Dec 2026)
 
-**Status (20 Dec 2026):** **her plan is built as data** (Framework 0.782.0: `PhobosHullPlanDef`, `HullPlanRule`, `HullBudgetRule`;
+**Status (20 Dec 2026):** **her berth and anchoring are built** (Framework 0.828.0: posts joined into one long berth, and lying at anchor off a
+coast; [as built](#as-built-her-berth-and-anchoring-20-dec-2026)), which finishes Part B's slice. **Her plan is built as data** (Framework 0.782.0: `PhobosHullPlanDef`, `HullPlanRule`, `HullBudgetRule`;
 D'thorga Submarines 0.7.0: `HerPlan.xml`, her plan, her plant room's plan, her fixed pieces and her three floors; [as built](#as-built-her-plan-18-dec-2026)).
 D'thorga Submarines 0.1.0 built the mod's frame with **the measuring hull**: a plain 9 by 45 hull on no build menu, for the hub's third
 measurement ([below](#the-measuring-hull)). **Her rooms and budgets are built on the measuring hull** (Framework 0.782.0, D'thorga Submarines 0.7.0:
@@ -221,8 +222,8 @@ waits on her outside picture (no stand-in vehicle art):
 - **Her window** says "In dock" in a dry dock's basin, which rooms are open, and the five budgets as figures; in Plain mode in words, never a
   decibel. **Only weight, trim and list refuse anything, and only a dive** (the owner's card sh-over-budget): `CompPhobosSubmersible`'s dive
   and depth orders ask `HullRooms.DiveRefusal` and grey with its reason.
-- **Not built yet**: the slower dive near a limit (the window says her tanks are near their limit; it waits on the dive's own pace), her berth (SB10,
-  SB11), each room's own place along her for the census, and what Part C's plant adds to heat and power.
+- **Not built yet**: the slower dive near a limit (the window says her tanks are near their limit; it waits on the dive's own pace), each room's
+  own place along her for the census, and what Part C's plant adds to heat and power. Her berth and anchoring (SB10, SB11) are built: [below](#as-built-her-berth-and-anchoring-20-dec-2026).
 
 ### As built: her own vehicle (19 Dec 2026)
 
@@ -446,6 +447,27 @@ with Part F's finding. Each figure from a real relationship is labelled with its
   so a 47-cell basin and a 9-wide way out are drawn for her with no new code.
 - **Shore power, water and fuel** reach her at a steel post as they reach any moored boat (`VehiclePipes.Ground`) [C].
 - **Anchoring off** [O] is a place on the world map, as WB39's ship is: a ship's boat or a helicopter is the way ashore.
+
+### As built: her berth and anchoring (20 Dec 2026)
+
+**Built in Framework 0.828.0** (piece sub-s8.4, which finishes slice sub-s8), in the vehicles part of D'thorga Framework, where the mooring
+post's code lives; D'thorga Vehicles' posts and D'thorga Submarines need nothing new. The figures are [A] unless marked.
+
+| Question | As built |
+| --- | --- |
+| **When do posts join?** (SB10) | Posts facing the same way from the same row along a jetty, whose berths touch or overlap, make one berth (`MooringRule.Join`, with tests): as long as the stretch they cover together, and **as wide as the narrowest of them**, since a hull lies along all of it. A post alone is a berth of its own, as before. Worked out again only when a post is built, taken down or upgraded (`MooringLines`), never saved |
+| **What holds her?** | Two steel bollards (25 by 9 each) with their berths end to end, 25 cells apart: one berth of 50 by 9, which holds her 45 by 9. A cast-iron bollard (11 by 4) joined in narrows the whole berth to 4 wide, and the post's pane says so |
+| **Which post is she moored to?** | The line's lead for her: the post that brings services first, then the quickest to load at, then the nearest her middle. Her services (power, water, fuel) are laid across the whole joined berth to that post (`VehiclePipes.Ground`) |
+| **What does the post show?** | Its own berth as before, and when joined, "Joined with N more along this jetty" with the joined length and beam; selected, the whole joined berth is drawn, green or red cell by cell, with the basin and the way out its whole length needs (`Waterways.LookLine`) |
+| **Callers** (WB48) | A coastal friend's boat looks for a free joined berth as for a post's, and sails for its middle |
+| **Lying at anchor** (SB11) | A **Lie at anchor** button on a convoy of only boats, stopped on sea with land beside it (`Anchorage`). The crew stays aboard; the convoy's line says where she lies and that the way ashore is a boat sent in on its own (Vehicle Framework's own split) or a helicopter. **Weigh anchor** takes it up; setting off takes it up too, at the convoy's next rare look. Saved on the convoy's own comp: whether, where, and the town whose bay it is |
+| **Who notices?** | The town whose bay it is (any side's town on a coast within 1.5 tiles [A]): a message names it when she lets go and when she leaves. Nothing else changes with the town yet: WB39's "some are glad, some ask how long" waits for its own slice |
+| **Lets · Stops · Changes · Noticed by** | **Lets** her moor at home and lie off any coast. **Stops** nothing: posts still work alone. **Changes** a harbour from one post a boat into a jetty of posts. **Noticed by** the post's pane, the grid that feeds her, and the town whose bay it is |
+| **Risk** | None: neither takes anything away, so no setting (designs.md) |
+| **Other sides' boats** | Any side's boat moors on a joined berth that holds her, as on a post. Other sides never form convoys of boats on the world map, so none lies at anchor |
+| **Cost** | Lines are worked out once per change of posts; asking is a look-up. Anchoring adds one field check to the convoy's rare look |
+| **For a next game** | `MooringRule.Join` is game-free; a next game supplies its own posts' spans |
+| **Buttons** | Drawn by script (`scripts/art/draw_anchor_icons.py`, agent's choice): an anchor going down below the sea, and one coming up with an arrow |
 
 ## Other factions' boats, by the vehicle rule
 

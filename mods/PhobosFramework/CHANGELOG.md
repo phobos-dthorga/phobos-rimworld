@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.828.0] - 2026-12-20 - Draft
+
+Slice sub-s8.4 of the strategic submarine (docs/development/strategic-submarine-hull.md, SB10 and SB11), the last piece of her hull's slice, on the
+owner's go of 16 Dec 2026 and their card sh-berth ("Posts joined into one long berth"). The bay's reach and which post leads are the agent's, for
+the owner to revise; the two anchor buttons are drawn by script. No setting is new or changed.
+
+### Added
+
+- **Mooring posts in a line along one jetty make one long berth.** Posts facing the water from the same row, whose berths touch or overlap, hold a
+  hull as long as they reach together and as wide as the narrowest of them, so two steel bollards moor the strategic submarine or any long ship.
+  The post says what it is joined to, and draws the whole berth with its basin and way out; boats calling from a town use joined berths too.
+- **Lie at anchor off a coast.** A convoy of boats stopped on the sea beside a coast can let go its anchor, crew aboard, and weigh it again; a
+  town whose bay it is sees her come and go. The way ashore is a boat sent in on its own, or a helicopter.
+
+### Save compatibility
+
+- Safe on existing saves: joined berths are worked out from the posts standing, and an anchored convoy saves three fields on its own comp.
+
+### For modders
+
+- MooringRule.Join and Joined group posts' berth spans into joined berths, game-free with tests; MooringLines and MooringLine give each map's
+  joined berths, and a post's Line its own. Anchorage holds the anchoring service.
+
 ## [0.824.0] - 2026-12-20 - Draft
 
 Slice wi-s3.3 of world industry (docs/development/world-industry-slice-3.md, piece 3, IN4), on the owner's go for slice 3 of 20 Dec 2026,

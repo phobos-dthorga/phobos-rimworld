@@ -70,16 +70,21 @@ public sealed class CompPhobosMooringPost : ThingComp
     /// <summary>How much faster people walk while carrying goods aboard a boat moored here: 1 at the timber pile, the upgrade's figure at the bollards.</summary>
     public float LoadingSpeed => upgrades != null && upgrades.Grants(QuickLoading) ? upgrades.Figure(LoadingFigure, 1f) : 1f;
 
-    /// <summary>The berth's cells, as one rectangle.</summary>
+    /// <summary>This post's own berth's cells, as one rectangle.</summary>
     public CellRect Berth => MooringBerths.Rect(parent.Position, parent.Rotation, BerthCells, BerthBeam);
 
-    public MooringFit FitFor(int length, int beam) => MooringRule.Fit(length, beam, BerthCells, BerthBeam);
+    /// <summary>The berth this post makes with the posts joined to it along the same jetty (SB10): itself alone where none is.</summary>
+    public MooringLine Line => MooringLines.Of(this);
+
+    /// <summary>Whether the berth it is part of holds a hull: the joined berth's figures, not this post's alone.</summary>
+    public MooringFit FitFor(int length, int beam) => Line.FitFor(length, beam);
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
         upgrades = parent.GetComp<CompPhobosBuildingUpgrades>();
         MapRegistry<CompPhobosMooringPost>.Add(parent.Map, this);
+        MooringLines.Changed(parent.Map);
     }
 
     public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
@@ -87,19 +92,25 @@ public sealed class CompPhobosMooringPost : ThingComp
         // The boats it served take up what they laid over the water at once; their next look lays again what still stands (on land, or at another post).
         LiftServices(map);
         MapRegistry<CompPhobosMooringPost>.Remove(map, this);
+        MooringLines.Changed(map);
         base.PostDeSpawn(map, mode);
     }
 
     public override void ReceiveCompSignal(string signal)
     {
         base.ReceiveCompSignal(signal);
-        // An upgrade fitted or taken off: the berth or the services may have changed.
-        if (signal == CompPhobosBuildingUpgrades.ChangedSignal && parent.Spawned) LiftServices(parent.Map);
+        // An upgrade fitted or taken off: the berth or the services may have changed, and with them the posts it joins.
+        if (signal == CompPhobosBuildingUpgrades.ChangedSignal && parent.Spawned)
+        {
+            LiftServices(parent.Map);
+            MooringLines.Changed(parent.Map);
+        }
     }
 
     void LiftServices(Map map)
     {
-        CellRect berth = Berth;
+        // The whole joined berth: a boat served through another post of the line loses that post's join too.
+        CellRect berth = Line.Berth;
         foreach (VehiclePawn boat in Moorings.Boats(map))
         {
             if (!boat.OccupiedRect().Overlaps(berth)) continue;
@@ -110,7 +121,9 @@ public sealed class CompPhobosMooringPost : ThingComp
     public override void PostDrawExtraSelectionOverlays()
     {
         base.PostDrawExtraSelectionOverlays();
-        MooringBerths.Draw(parent.Position, parent.Rotation, BerthCells, BerthBeam, parent.Map);
+        MooringLine line = Line;
+        if (line.Joined) MooringBerths.DrawLine(line, parent.Map);
+        else MooringBerths.Draw(parent.Position, parent.Rotation, BerthCells, BerthBeam, parent.Map);
     }
 
     /// <summary>The fender of what is fitted, on the water side, into the map's mesh with the post: nothing is drawn each frame.</summary>
@@ -148,16 +161,28 @@ public sealed class CompPhobosMooringPost : ThingComp
             Seen.Note("vehicles.mooring-post.berth", parent, BerthCells + " by " + BerthBeam, BerthCells.ToString(),
                 values: new[] { new KeyValuePair<string, double>("cells", BerthCells), new KeyValuePair<string, double>("beam", BerthBeam), new KeyValuePair<string, double>("blocked", blocked) });
         var text = new StringBuilder("PhobosHarbour_Berth".Translate(BerthCells.Named("CELLS"), BerthBeam.Named("BEAM")).Resolve());
+        MooringLine line = Line;
+        if (line.Joined)
+        {
+            // SB10: posts joined along one jetty make one berth; its figures are the ones that hold a boat.
+            blocked = MooringBerths.Blocked(line.Berth, parent.Map);
+            text.Append('\n').Append("PhobosHarbour_Joined".Translate((line.Posts.Count - 1).Named("OTHERS"), line.Length.Named("CELLS"), line.Beam.Named("BEAM")).Resolve());
+            if (Seen.Wants("vehicles.mooring-post.joined", parent, line.Length.ToString()))
+                Seen.Note("vehicles.mooring-post.joined", parent, line.Posts.Count + " posts, " + line.Length + " by " + line.Beam, line.Length.ToString(),
+                    values: new[] { new KeyValuePair<string, double>("posts", line.Posts.Count), new KeyValuePair<string, double>("cells", line.Length), new KeyValuePair<string, double>("beam", line.Beam) });
+        }
         if (blocked > 0) text.Append('\n').Append("PhobosHarbour_BerthBlocked".Translate(blocked.Named("COUNT")).Resolve());
-        // WB16: only while selected, so the water is read only when someone looks.
+        // WB16: only while selected, so the water is read only when someone looks; for a joined berth, the basin its whole length needs.
         if (Find.Selector.IsSelected(parent))
         {
-            (bool turns, bool getsOut) = Waterways.Look(parent.Position, parent.Rotation, BerthCells, BerthBeam, parent.Map);
-            if (!turns) text.Append('\n').Append("PhobosHarbour_NoBasin".Translate(BerthCells.Named("CELLS")).Resolve());
-            if (!getsOut) text.Append('\n').Append("PhobosHarbour_NoWayOut".Translate(BerthBeam.Named("BEAM")).Resolve());
+            (bool turns, bool getsOut) = line.Joined
+                ? Waterways.LookLine(line, parent.Map)
+                : Waterways.Look(parent.Position, parent.Rotation, BerthCells, BerthBeam, parent.Map);
+            if (!turns) text.Append('\n').Append("PhobosHarbour_NoBasin".Translate(line.Length.Named("CELLS")).Resolve());
+            if (!getsOut) text.Append('\n').Append("PhobosHarbour_NoWayOut".Translate(line.Beam.Named("BEAM")).Resolve());
         }
         bool anyone = false;
-        CellRect berth = Berth;
+        CellRect berth = line.Berth;
         foreach (VehiclePawn boat in Moorings.Boats(parent.Map))
         {
             if (!boat.OccupiedRect().Overlaps(berth)) continue;
@@ -194,19 +219,22 @@ public static class Moorings
 
     public static bool Stopped(VehiclePawn boat) => boat.vehiclePather is not { Moving: true };
 
-    /// <summary>The post she is moored at, or null: she must be a boat, stopped, on its berth, and held by it.</summary>
+    /// <summary>
+    /// The post she is moored at, or null: she must be a boat, stopped, on a berth, and held by it. On posts joined into one berth (SB10) it is the
+    /// line's lead for her: the post that brings services, else the quickest to load at, else the nearest her middle.
+    /// </summary>
     public static CompPhobosMooringPost? PostOf(VehiclePawn vehicle)
     {
         if (!vehicle.Spawned || !IsBoat(vehicle)) return null;
-        IReadOnlyList<CompPhobosMooringPost> posts = CompPhobosMooringPost.On(vehicle.Map);
-        if (posts.Count == 0) return null;
+        IReadOnlyList<MooringLine> lines = MooringLines.On(vehicle.Map);
+        if (lines.Count == 0) return null;
         bool stopped = Stopped(vehicle);
         (int length, int beam) = Hull(vehicle);
         CellRect hull = vehicle.OccupiedRect();
-        for (int i = 0; i < posts.Count; i++)
+        for (int i = 0; i < lines.Count; i++)
         {
-            CompPhobosMooringPost post = posts[i];
-            if (MooringRule.Moored(stopped, post.Berth.Overlaps(hull), post.FitFor(length, beam))) return post;
+            MooringLine line = lines[i];
+            if (MooringRule.Moored(stopped, line.Berth.Overlaps(hull), line.FitFor(length, beam))) return line.Lead(hull);
         }
         return null;
     }
@@ -220,11 +248,16 @@ public static class MooringWords
     {
         (int length, int beam) = Moorings.Hull(boat);
         MooringFit fit = post.FitFor(length, beam);
+        MooringLine line = post.Line;
         if (fit == MooringFit.TooLong)
-            return "PhobosHarbour_TooLong".Translate(boat.LabelShort.Named("BOAT"), length.Named("CELLS"), post.BerthCells.Named("BERTH")).Resolve();
+            return "PhobosHarbour_TooLong".Translate(boat.LabelShort.Named("BOAT"), length.Named("CELLS"), line.Length.Named("BERTH")).Resolve();
         if (fit == MooringFit.TooWide)
-            return "PhobosHarbour_TooWide".Translate(boat.LabelShort.Named("BOAT"), beam.Named("BEAM"), post.BerthBeam.Named("BERTH")).Resolve();
+            return "PhobosHarbour_TooWide".Translate(boat.LabelShort.Named("BOAT"), beam.Named("BEAM"), line.Beam.Named("BERTH")).Resolve();
         if (!Moorings.Stopped(boat)) return "PhobosHarbour_Passing".Translate(boat.LabelShort.Named("BOAT")).Resolve();
+        // SB10: moored along posts joined into one berth, longer than any one of them holds.
+        if (line.Joined && Seen.Wants("vehicles.mooring.moored-joined", boat, line.Posts.Count.ToString()))
+            Seen.Note("vehicles.mooring.moored-joined", boat, line.Posts.Count + " posts", line.Posts.Count.ToString(),
+                values: new[] { new KeyValuePair<string, double>("length", length), new KeyValuePair<string, double>("berth", line.Length), new KeyValuePair<string, double>("posts", line.Posts.Count) });
         if (Seen.Wants("vehicles.mooring.moored", boat, post.GivesServices ? "services" : "plain"))
             Seen.Note("vehicles.mooring.moored", boat, post.parent.LabelShort, post.GivesServices ? "services" : "plain",
                 values: new[] { new KeyValuePair<string, double>("length", length), new KeyValuePair<string, double>("berth", post.BerthCells) });
@@ -289,6 +322,30 @@ public static class MooringBerths
         return count;
     }
 
+    /// <summary>The cells of a joined berth (SB10) a boat could not lie on now.</summary>
+    public static int Blocked(CellRect berth, Map map)
+    {
+        int count = 0;
+        foreach (IntVec3 cell in berth)
+            if (!Open(cell, map)) count++;
+        return count;
+    }
+
+    /// <summary>A joined berth (SB10), green where open and red where not, with the basin and the way out its whole length needs.</summary>
+    public static void DrawLine(MooringLine line, Map map)
+    {
+        open.Clear();
+        closed.Clear();
+        foreach (IntVec3 cell in line.Berth)
+        {
+            if (!cell.InBounds(map)) continue;
+            (Open(cell, map) ? open : closed).Add(cell);
+        }
+        if (open.Count > 0) GenDraw.DrawFieldEdges(open, Color.green);
+        if (closed.Count > 0) GenDraw.DrawFieldEdges(closed, Color.red);
+        Waterways.DrawLine(line, map);
+    }
+
     public static void Draw(IntVec3 post, Rot4 facing, int length, int beam, Map map)
     {
         open.Clear();
@@ -333,6 +390,25 @@ public static class Waterways
     /// waterway, since no post is asked about.
     /// </summary>
     public static (bool turns, bool getsOut) LookFrom(CellRect starts, int length, int beam, Map map) => Ask(starts, length, beam, map, notePost: false);
+
+    /// <summary>The same for posts joined into one berth (SB10): from the whole berth, for a hull its whole length and its narrowest beam.</summary>
+    public static (bool turns, bool getsOut) LookLine(MooringLine line, Map map) => Ask(line.Berth, line.Length, line.Beam, map, notePost: true);
+
+    /// <summary>The way in to a joined berth from the map's edge, edge first, for a boat of this length and beam; null where she cannot turn or get out.</summary>
+    public static List<IntVec3>? WayIn(MooringLine line, int length, int beam, Map map)
+    {
+        (bool canTurn, bool canLeave) = Ask(line.Berth, length, beam, map, notePost: true);
+        if (!canTurn || !canLeave || way.Count == 0) return null;
+        var cells = new List<IntVec3>(way);
+        cells.Reverse();
+        return cells;
+    }
+
+    public static void DrawLine(MooringLine line, Map map)
+    {
+        LookLine(line, map);
+        DrawFound();
+    }
 
     static (bool turns, bool getsOut) Ask(CellRect starts, int length, int beam, Map map, bool notePost)
     {
@@ -422,5 +498,120 @@ public class PlaceWorker_PhobosBerth : PlaceWorker
         if (map == null || def.GetCompProperties<CompProperties_PhobosMooringPost>() is not { } props) return;
         CompPhobosMooringPost? built = (thing as ThingWithComps)?.GetComp<CompPhobosMooringPost>();
         MooringBerths.Draw(center, rot, built?.BerthCells ?? props.berthCells, built?.BerthBeam ?? props.berthBeam, map);
+    }
+}
+
+/// <summary>
+/// Posts joined into one long berth (the strategic submarine, SB10; the owner's card sh-berth, 16 Dec 2026, "Posts joined into one long berth, in
+/// D'thorga Vehicles"): posts facing the same way from one row of a jetty, whose berths touch or overlap (<see cref="MooringRule.Join"/>). A post
+/// alone is a line of one, with its own berth. Worked out from the posts standing, never saved.
+/// </summary>
+public sealed class MooringLine
+{
+    public readonly List<CompPhobosMooringPost> Posts;
+    public readonly Rot4 Facing;
+
+    /// <summary>Its cells: the stretch its posts cover together, out from the jetty as far as its narrowest berth.</summary>
+    public readonly CellRect Berth;
+
+    public readonly int Length, Beam;
+
+    public MooringLine(List<CompPhobosMooringPost> posts, Rot4 facing, CellRect berth, int length, int beam)
+    {
+        Posts = posts;
+        Facing = facing;
+        Berth = berth;
+        Length = length;
+        Beam = beam;
+    }
+
+    public bool Joined => Posts.Count > 1;
+
+    public MooringFit FitFor(int length, int beam) => MooringRule.Fit(length, beam, Length, Beam);
+
+    /// <summary>The post a boat on this berth is moored to: one that brings services first, then the quickest to load at, then the nearest her middle.</summary>
+    public CompPhobosMooringPost Lead(CellRect hull)
+    {
+        if (Posts.Count == 1) return Posts[0];
+        IntVec3 middle = hull.CenterCell;
+        return Posts.OrderByDescending(static p => p.GivesServices).ThenByDescending(static p => p.LoadingSpeed)
+            .ThenBy(p => p.parent.Position.DistanceToSquared(middle)).ThenBy(static p => p.parent.thingIDNumber).First();
+    }
+}
+
+/// <summary>
+/// The joined berths on each map (SB10). Worked out again only after a post is built, taken down or has an upgrade fitted (<see cref="Changed"/>), so
+/// asking costs a dictionary look-up; never saved.
+/// </summary>
+public static class MooringLines
+{
+    // Weakly held, so a map the game lets go of takes its lines with it.
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Map, List<MooringLine>> lines = new();
+
+    public static void Changed(Map map) => lines.Remove(map);
+
+    public static IReadOnlyList<MooringLine> On(Map map)
+    {
+        if (lines.TryGetValue(map, out List<MooringLine>? found)) return found;
+        found = Work(CompPhobosMooringPost.On(map));
+        lines.AddOrUpdate(map, found);
+        return found;
+    }
+
+    /// <summary>The line this post is part of; a line of its own while it is not on a map.</summary>
+    public static MooringLine Of(CompPhobosMooringPost post)
+    {
+        if (post.parent.Spawned)
+        {
+            foreach (MooringLine line in On(post.parent.Map))
+                if (line.Posts.Contains(post)) return line;
+        }
+        return Alone(post);
+    }
+
+    static MooringLine Alone(CompPhobosMooringPost post) =>
+        new(new List<CompPhobosMooringPost> { post }, post.parent.Rotation, post.Berth, post.BerthCells, post.BerthBeam);
+
+    /// <summary>Along the jetty for a post facing this way: x for a post facing north or south, z for one facing east or west.</summary>
+    static bool AlongX(Rot4 facing) => facing == Rot4.North || facing == Rot4.South;
+
+    static List<MooringLine> Work(IReadOnlyList<CompPhobosMooringPost> posts)
+    {
+        var spans = new BerthSpan[posts.Count];
+        for (int i = 0; i < posts.Count; i++)
+        {
+            CompPhobosMooringPost post = posts[i];
+            Rot4 facing = post.parent.Rotation;
+            IntVec3 at = post.parent.Position;
+            CellRect berth = post.Berth;
+            bool alongX = AlongX(facing);
+            // One line per facing and row: the row is the post's own coordinate out from the shore.
+            int line = facing.AsInt * 100_000 + (alongX ? at.z : at.x);
+            spans[i] = alongX ? new BerthSpan(line, berth.minX, berth.maxX, post.BerthBeam) : new BerthSpan(line, berth.minZ, berth.maxZ, post.BerthBeam);
+        }
+        var found = new List<MooringLine>();
+        foreach (List<int> group in MooringRule.Join(spans))
+        {
+            CompPhobosMooringPost first = posts[group[0]];
+            if (group.Count == 1)
+            {
+                found.Add(Alone(first));
+                continue;
+            }
+            (int length, int beam) = MooringRule.Joined(spans, group);
+            Rot4 facing = first.parent.Rotation;
+            int start = spans[group[0]].Start;
+            int end = start + length - 1;
+            IntVec3 at = first.parent.Position;
+            IntVec3 outward = facing.FacingCell;
+            // From the row of cells beside the jetty out to the narrowest beam.
+            int near = AlongX(facing) ? at.z + outward.z : at.x + outward.x;
+            int far = AlongX(facing) ? at.z + outward.z * beam : at.x + outward.x * beam;
+            CellRect rect = AlongX(facing)
+                ? CellRect.FromLimits(start, Mathf.Min(near, far), end, Mathf.Max(near, far))
+                : CellRect.FromLimits(Mathf.Min(near, far), start, Mathf.Max(near, far), end);
+            found.Add(new MooringLine(group.Select(i => posts[i]).ToList(), facing, rect, length, beam));
+        }
+        return found;
     }
 }
