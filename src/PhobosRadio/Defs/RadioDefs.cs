@@ -1101,10 +1101,15 @@ public class RadioRulesDef : Def
     public int groundTrafficFew = 3, groundTrafficSome = 6, groundTrafficMany = 12;
     public float groundTrafficRegionTiles = 30f, groundTrafficTripTiles = 25f, groundTrafficSeenTiles = 1f, groundTrafficRadarTiles = 3f;
     /// <summary>Habits and absences (Radio 0.351.0; LR36) [A]: days between a town's runs; times found before the colony knows a run; how long a run goes on, in days;
-    /// days an ended one is kept; the chance a run does not come for no reason the colony can know; the raid losses a town still feels (as its pane counts them) that keep it home.</summary>
+    /// days an ended one is kept; the raid losses a town still feels (as its pane counts them) that keep it home. Since world industry's slice 2, piece 5, a run's
+    /// length in days is used only for a run with no deal behind it (one from a deal lasts while the deal does), chosen in it by the run's seed.</summary>
     public int groundTrafficRouteEveryDays = 7, groundTrafficRouteKnownAfter = 2, groundTrafficRouteKeepDays = 15;
     public IntRange groundTrafficRouteDays = new(30, 60);
-    public float groundTrafficRouteMissChance = 0.05f, groundTrafficHurtFelt = 0.5f;
+    public float groundTrafficHurtFelt = 0.5f;
+    /// <summary>Retired by world industry's slice 2, piece 5 (the owner's card <c>wi2-route-dice</c>): a run misses a week only for a real cause now, never by
+    /// chance. Read by nothing; kept so a patch of another mod's that sets it still loads, until the next version that raises the first number.</summary>
+    [System.Obsolete("Retired in Signals and Society 0.531.0: a run misses a week only for a real cause. Read by nothing.")]
+    public float groundTrafficRouteMissChance = 0.05f;
     /// <summary>Meeting them (Radio 0.354.0; LR37) [A]: goodwill each ally of an attacked party's faction loses with the colony when it hears.</summary>
     public int groundTrafficFriendsGoodwill = 10;
     /// <summary>Traffic at sea (Radio 0.397.0; living region LR39 to LR41) [A]: coasters at once by their own setting; how near a home a port must be,

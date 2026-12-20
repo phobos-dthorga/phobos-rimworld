@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -12,6 +13,9 @@ namespace Phobos.Radio.Services;
 /// A town's weekly run to another (Radio 0.351.0; docs/development/living-region.md, LR36, "habits and absences", as LR9 does in the air): it
 /// sets out on its day, and once the colony has found it out <see cref="RadioRulesDef.groundTrafficRouteKnownAfter"/> times it is known, so the
 /// week it does not come is news. A town hurt (struck from the air lately, its radio silent, or still feeling a raid the colony beat) sends none.
+/// <para>Since world industry's slice 2, piece 5 (the owner's card <c>wi2-route-dice</c>, "Honest: real causes and seeds"): a run started from a deal
+/// (<see cref="deal"/>) lasts while the deal does and ends when it breaks, with the reason; its day comes from a seed of the run and the week, never the
+/// dice; and a week is missed only for a real cause (a town hurt, no way open, nothing to spare).</para>
 /// </summary>
 public sealed class GroundRoute : IExposable
 {
@@ -23,6 +27,8 @@ public sealed class GroundRoute : IExposable
     public int seen;
     /// <summary>Whether it failed to come the last time.</summary>
     public bool absent;
+    /// <summary>The pair whose deals it carries (piece 5, <see cref="TripDemandRule.KeyOf"/>), or empty for a run with no deal behind it.</summary>
+    public string deal = "";
 
     public bool Known => seen >= RadioRulesDef.Current.groundTrafficRouteKnownAfter;
 
@@ -33,11 +39,14 @@ public sealed class GroundRoute : IExposable
 
     public GroundRoute() { }
 
-    public GroundRoute(Settlement from, Settlement to, int everyDays, int due, int until)
+    public GroundRoute(Settlement from, Settlement to, int everyDays, int due, int until, string deal = "")
     {
         (faction, fromTown, toTown, fromName, toName) = (from.Faction, from, to, from.LabelCap, to.LabelCap);
-        (this.everyDays, this.due, this.until) = (everyDays, due, until);
+        (this.everyDays, this.due, this.until, this.deal) = (everyDays, due, until, deal);
     }
+
+    /// <summary>The run's seed key (piece 5): its two towns, so the same run always falls on the same hours.</summary>
+    public string SeedKey => "run:" + (fromTown?.ID ?? 0) + ">" + (toTown?.ID ?? 0);
 
     public void ExposeData()
     {
@@ -52,6 +61,8 @@ public sealed class GroundRoute : IExposable
         Scribe_Values.Look(ref ended, "ended", -1);
         Scribe_Values.Look(ref seen, "seen");
         Scribe_Values.Look(ref absent, "absent");
+        Scribe_Values.Look(ref deal!, "deal", "");
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) deal ??= "";
     }
 }
 
@@ -92,20 +103,43 @@ public static class GroundHabits
         {
             if (route.ended >= 0 || now < route.due) continue;
             int due = route.due;
-            route.due = SkyTrafficRule.Next(due, route.everyDays, Rand.Value, GenDate.TicksPerDay, GenDate.TicksPerHour);
+            route.due = NextDue(route, due);
             // After a time with no traffic at all (the setting at None), it goes on from today as if nothing had been missed.
-            if (route.due <= now) route.due = SkyTrafficRule.Next(now, route.everyDays, Rand.Value, GenDate.TicksPerDay, GenDate.TicksPerHour);
+            if (route.due <= now) route.due = NextDue(route, now);
             if (GroundTraffic.Most > 0 && now - due < GenDate.TicksPerDay) Due(traffic, route, now);
         }
         if (routes.Count(static route => route.ended < 0) < MostRoutes) NewRoute(routes, now);
     }
 
+    /// <summary>When a run next sets out after <paramref name="from"/> (piece 5): its day and a seeded hour of the week it falls in, in place of a roll.</summary>
+    static int NextDue(GroundRoute route, int from) => SkyTrafficRule.Next(from, route.everyDays,
+        (float)TripDemandRule.RunRoll(GroundTraffic.Seed, route.SeedKey, TripDemandRule.WeekOf(from, route.everyDays, GenDate.TicksPerDay)), GenDate.TicksPerDay, GenDate.TicksPerHour);
+
     static void NewRoute(List<GroundRoute> routes, int now)
     {
-        if (GroundTraffic.Pick() is not var (from, to, _) || routes.Any(route => route.ended < 0 && route.fromTown == from && route.toTown == to)) return;
+        if (GroundTraffic.Pick() is not var (from, to, _, deal) || routes.Any(route => route.ended < 0 && route.fromTown == from && route.toTown == to)) return;
         int every = Rules.groundTrafficRouteEveryDays;
-        routes.Add(new GroundRoute(from, to, every, now + Rand.RangeInclusive(1, every * GenDate.HoursPerDay) * GenDate.TicksPerHour,
-            now + Rules.groundTrafficRouteDays.RandomInRange * GenDate.TicksPerDay));
+        var route = new GroundRoute(from, to, every, 0, int.MaxValue, deal);
+        route.due = now + TripDemandRule.FirstHour(GroundTraffic.Seed, route.SeedKey, every, GenDate.HoursPerDay) * GenDate.TicksPerHour;
+        // A run from a deal lasts while its deal does (piece 5); one with nothing behind it keeps the old length, by its seed rather than the dice.
+        if (deal.Length == 0)
+            route.until = now + TripDemandRule.Within(GroundTraffic.Seed, route.SeedKey, Rules.groundTrafficRouteDays.min, Rules.groundTrafficRouteDays.max) * GenDate.TicksPerDay;
+        routes.Add(route);
+    }
+
+    /// <summary>
+    /// Why a run from a deal has ended, or null while its deal stands (piece 5): the reason the deal broke, where its last deliveries broke it, or its year
+    /// run out. A run whose book is not there (world industry switched off) goes on as a run with no deal.
+    /// </summary>
+    static string? DealGone(GroundRoute route)
+    {
+        if (route.deal.Length == 0 || WorldIndustry.Book() is not { } world || route.fromTown == null || route.toTown == null) return null;
+        string seller = LivingEconomy.KeyOf(route.fromTown), buyer = LivingEconomy.KeyOf(route.toTown);
+        if (world.Deals.Between(seller, buyer).Count > 0) return null;
+        foreach ((IndustryDeal broken, DealBreak reason) in WorldIndustry.BrokenLately(world))
+            if (broken.seller == seller && broken.buyer == buyer)
+                return "PhobosRadioGround_EndedDeal".Translate(WorldIndustry.ReasonText(reason).Named("REASON")).Resolve();
+        return "PhobosSkyTraffic_EndedDone".Translate().Resolve();
     }
 
     static void Due(GameComponent_PhobosGroundTraffic traffic, GroundRoute route, int now)
@@ -115,13 +149,20 @@ public static class GroundHabits
             End(route, now, (route.fromTown is { Destroyed: false } from && from.Faction == route.faction ? "PhobosSkyTraffic_EndedFellOut" : "PhobosSkyTraffic_EndedGone").Translate().Resolve());
             return;
         }
+        if (DealGone(route) is { } gone)
+        {
+            End(route, now, gone);
+            if (Seen.Wants("radio.industry-trip", null, "run ended")) Seen.Note("radio.industry-trip", null, route.fromName + " to " + route.toName, "run ended");
+            return;
+        }
         if (now >= route.until)
         {
             End(route, now, "PhobosSkyTraffic_EndedDone".Translate().Resolve());
             return;
         }
+        // Piece 5: a week is missed only for a real cause, never "for no reason" (groundTrafficRouteMissChance is retired).
         string? whyNot = Hurt(route.fromTown!, now) ?? Hurt(route.toTown!, now)
-            ?? (Rand.Chance(Rules.groundTrafficRouteMissChance) ? "PhobosRadioGround_WhyUnknown".Translate().Resolve() : null);
+            ?? (GroundTraffic.NothingToCarry(route.fromTown!, route.toTown!, route.deal) ? "PhobosRadioGround_WhyNothingSpare".Translate(route.fromName.Named("TOWN")).Resolve() : null);
         if (whyNot == null && traffic.SendRun(route) != null)
         {
             if (!route.absent) return;
@@ -129,8 +170,8 @@ public static class GroundHabits
             if (route.Known) Say("PhobosRadioGround_RunBack".Translate(route.faction.Name.Named("FACTION"), route.fromName.Named("FROM"), route.toName.Named("TO")).Resolve(), route, "back");
             return;
         }
-        // No way between them this week counts as a week missed, for no reason the colony could know.
-        Missed(route, whyNot ?? "PhobosRadioGround_WhyUnknown".Translate().Resolve());
+        // No way between them this week counts as a week missed, and says so.
+        Missed(route, whyNot ?? "PhobosRadioGround_WhyNoWay".Translate().Resolve());
     }
 
     /// <summary>It should have set out and did not (LR36: an absence is news), told once, to a colony that knows the run.</summary>

@@ -104,6 +104,7 @@ Each is a promise the code and its changelog entry show, not a general policy:
 | **`late` on an appended part** | Still read; superseded by `last` for anything new | Framework 0.366.0 |
 | **`PhobosEnforceUpgradeResearch`** | Does nothing since Framework 0.137.2, as Vehicle Framework enforces upgrade research itself; kept so older trees that name it still load | Framework 0.137.2 |
 | **The tipper's `engineDemand`** | No longer read; kept so old patches load | [Tipper](../vehicle-features-modding.md#tipper) |
+| **The radio rules' `groundTrafficRouteMissChance`** | No longer read, marked `[Obsolete]`: a weekly run misses a week only for a real cause now; kept so a patch that sets it still loads | Signals and Society 0.531.0 |
 | **Saved objects of a moved class** | Load as their own mod's copy once a class family is registered | Framework 0.309.0 |
 
 **How long an obsolete name stays** (the owner, 28 Nov 2026): **until the next version that raises the first number** (an

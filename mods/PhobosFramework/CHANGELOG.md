@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.823.0] - 2026-12-20 - Draft
+
+Slice wi-s2.5 of world industry (docs/development/world-industry-slice-2.md, piece 5, EC12 and IN18), on the owner's go for the whole
+slice (card wi-s2-go-words, 19 Dec 2026) and their card wi2-route-dice ("Honest: real causes and seeds"), with D'thorga Signals and
+Society 0.531.0, which sends the parties. Every share and cap is the agent's, for the owner to revise. No setting is new or changed.
+
+### For modders
+
+- **TripDemandRule: trips follow the deals, with no dice.** Demands groups the deals near a home by seller and buyer, each due since its
+  first deal began or its last party set out; Due keeps those whose share of the quadrum has passed (EveryTicks); Order and Next take the
+  longest due first, a tie falling by the world's seed and the pair; RunRoll, WeekOf, FirstHour, Within and Choice give a run's hour, its
+  start, a length and a line of talk from a seed, the same every time for the same run and week. With tests.
+
 ## [0.822.0] - 2026-12-20 - Draft
 
 Slice sub-pe-s4 of the strategic submarine's people (docs/development/strategic-submarine-people.md, PE18 and PE19), on the owner's go of

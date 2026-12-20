@@ -25,5 +25,6 @@
     <Compile Include="../../src/PhobosFramework/Rules/IndustryDealRule.cs" Link="Rules/IndustryDealRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/IndustryWorldRule.cs" Link="Rules/IndustryWorldRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/GoodsManifestRule.cs" Link="Rules/GoodsManifestRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/TripDemandRule.cs" Link="Rules/TripDemandRule.cs" />
   </ItemGroup>
 </Project>

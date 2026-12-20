@@ -23,14 +23,15 @@ public static class GoodsLoads
     internal static GoodsManifestFigures LoadFigures() => Figures;
 
     /// <summary>
-    /// What a party from one town to another carries (IN19): its share of the deals between them, where there are any (piece 5 sends parties where deals
-    /// are due); else part of its town's spare, less what its other parties on the road carry from it. Null with nothing to go by.
+    /// What a party from one town to another carries (IN19): its share of the deals between them, where it goes for them (<paramref name="forDeal"/>: piece 5
+    /// sends parties where deals are due) and there are any; else part of its town's spare, less what its other parties on the road carry from it. Null with
+    /// nothing to go by.
     /// </summary>
-    internal static GoodsManifest? For(Settlement from, Settlement to, IEnumerable<WorldObject_PhobosRoadTraveller> onRoad)
+    internal static GoodsManifest? For(Settlement from, Settlement to, IEnumerable<WorldObject_PhobosRoadTraveller> onRoad, bool forDeal)
     {
         if (WorldIndustry.Book() is not { } world) return null;
         string seller = LivingEconomy.KeyOf(from), buyer = LivingEconomy.KeyOf(to);
-        List<IndustryDeal> deals = world.Deals.Between(seller, buyer);
+        List<IndustryDeal> deals = forDeal ? world.Deals.Between(seller, buyer) : new List<IndustryDeal>();
         if (deals.Count > 0) return GoodsManifestRule.FromDeal(deals, Figures);
         if (WorldIndustry.TownOf(world, seller) is not { } town) return null;
         var carried = new Dictionary<string, double>(System.StringComparer.Ordinal);

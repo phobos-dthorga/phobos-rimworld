@@ -30,6 +30,10 @@ sealed class IndustryReplay
         /// <summary>Slice 2, pieces 4 and 5: the living region's reach from a home, and the longest trip by road, in tiles (the rules Def's
         /// <c>groundTrafficRegionTiles</c> and <c>groundTrafficTripTiles</c>).</summary>
         public double regionTiles = 30, tripTiles = 25;
+        /// <summary>Slice 2, piece 5: parties on the road at once (the setting's Few, the rules Def's <c>groundTrafficFew</c>), and their pace in tiles
+        /// a day (60,000 ticks a day over 3,300 ticks a tile times the traders' 1.5 [C: <c>CaravanTicksPerMoveUtility.DefaultTicksPerMove</c>]).</summary>
+        public int most = 3;
+        public double tilesPerDay = 12.12;
     }
 
     /// <summary>The player's homes, in tiles as the towns are (slice 2, pieces 4 and 5); none where the history has none, and nothing is near.</summary>
@@ -42,6 +46,16 @@ sealed class IndustryReplay
     /// </summary>
     public readonly List<int> NearPairs = new(), LoadsAtMostPerThousand = new();
     public readonly List<double> LoadSilver = new();
+
+    /// <summary>
+    /// Slice 2, piece 5 (EC12, IN18) each period, an hour at a time as the game sends them: parties sent for a deal and with a town's spare, the silver the
+    /// deal parties carried, and the longest a pair near home waited for a party, in days. Over the whole past, the pairs that waited past a year.
+    /// </summary>
+    public readonly List<int> DealTrips = new(), SpareTrips = new();
+    public readonly List<double> DealTripSilver = new(), LongestWaitDays = new(), SpareTripSilver = new();
+    public int WaitedOverYear;
+    readonly Dictionary<string, int> served = new(StringComparer.Ordinal);
+    int firstPeriod = int.MinValue;
 
     /// <summary>Deals felt in towns' fortunes (slice 2, piece 6) each period: how many towns felt a lack and plenty, and the silver of each, summed.</summary>
     public readonly List<int> FeltShort = new(), FeltPlenty = new();
@@ -148,6 +162,7 @@ sealed class IndustryReplay
         PricesFromOne.Add(all.Length == 0 ? 0 : (int)Math.Round(1000.0 * all.Average(f => Math.Abs(f - 1.0))));
         Partners.Add(facts.Count == 0 ? 0 : (int)Math.Round(facts.Average(f => world.Partners.Of(f.Key).Count)));
         Loads();
+        Trips(period);
         Deals.Add(world.Deals.Deals.Count);
         Made.Add(settled.made.Count);
         Expired.Add(settled.expired.Count);
@@ -197,6 +212,55 @@ sealed class IndustryReplay
             || l.Kilograms >= deals.manifest.mostKilograms - 1e-6) / loads.Count));
     }
 
+    const int TicksPerHour = 2500, HoursPerQuadrum = 360, TicksPerQuadrum = TicksPerHour * HoursPerQuadrum;
+
+    /// <summary>
+    /// Piece 5's figures for the period: its quadrum an hour at a time, one new party an hour at most, as many on the road as the setting allows. A pair
+    /// near home whose deals are due (<see cref="TripDemandRule.Due"/>) goes first, longest due first; with none due, a party goes with its town's spare.
+    /// Not in it: towns hurt, held or at war, and roads (every trip is straight, at the pace), so it says how well the deals are served at best.
+    /// </summary>
+    void Trips(int period)
+    {
+        if (firstPeriod == int.MinValue) firstPeriod = period;
+        int TickOf(int quadrum) => Math.Max(0, quadrum - firstPeriod) * TicksPerQuadrum;
+        var near = new Dictionary<string, bool>(StringComparer.Ordinal);
+        bool Near(string key) => near.TryGetValue(key, out bool known) ? known : near[key] = NearHome(key);
+        List<TripDemand> demands = TripDemandRule.Demands(world.Deals.Deals, Near, switches.tripTiles, served, TickOf);
+        int every = TripDemandRule.EveryTicks(deals.manifest.tripsPerQuadrum, TicksPerQuadrum), start = TickOf(period);
+        var road = new List<(string Key, int Back)>();
+        int dealTrips = 0, spareTrips = 0;
+        double silver = 0, longest = 0, spare = 0;
+        // A spare trip's load: the towns near a home in turn, by key, each its spare as the game loads it (none on the road counted, so at most).
+        List<IndustryTown> nearTowns = world.Towns.Where(t => Near(t.key)).OrderBy(static t => t.key, StringComparer.Ordinal).ToList();
+        for (int hour = 0; hour < HoursPerQuadrum; hour++)
+        {
+            int now = start + hour * TicksPerHour;
+            road.RemoveAll(trip => trip.Back <= now);
+            if (road.Count >= switches.most || homes.Count == 0) continue;
+            List<TripDemand> due = TripDemandRule.Due(demands, now, every, served);
+            if (due.Count == 0)
+            {
+                if (nearTowns.Count > 0) spare += GoodsManifestRule.FromSpare(nearTowns[spareTrips % nearTowns.Count], worth, null, deals.manifest).Silver;
+                spareTrips++;
+                road.Add(("", now + (int)(switches.tripTiles / 2 / Math.Max(0.1, switches.tilesPerDay) * 24 * TicksPerHour)));
+                continue;
+            }
+            if (TripDemandRule.Next(due, road.Select(static t => t.Key).ToList(), 0) is not { } next) continue;
+            int since = served.TryGetValue(next.Key, out int last) ? Math.Max(next.Since, last) : next.Since;
+            longest = Math.Max(longest, (now - since) / (double)(TicksPerHour * 24));
+            if (now - since > 4 * TicksPerQuadrum) WaitedOverYear++;
+            served[next.Key] = now;
+            dealTrips++;
+            silver += GoodsManifestRule.FromDeal(world.Deals.Between(next.Seller, next.Buyer), deals.manifest).Silver;
+            road.Add((next.Key, now + (int)(next.Tiles / Math.Max(0.1, switches.tilesPerDay) * 24 * TicksPerHour)));
+        }
+        DealTrips.Add(dealTrips);
+        SpareTrips.Add(spareTrips);
+        DealTripSilver.Add(silver);
+        SpareTripSilver.Add(spare);
+        LongestWaitDays.Add(longest);
+    }
+
     static JsonArray Counts(List<int> values) => new(values.Select(static v => (JsonNode)v).ToArray());
 
     /// <summary>The pass over the whole history, for the answer's "industry" block.</summary>
@@ -215,5 +279,10 @@ sealed class IndustryReplay
         ["homes"] = homes.Count,
         ["nearPairs"] = Counts(NearPairs), ["loadSilver"] = new JsonArray(LoadSilver.Select(static v => (JsonNode)Math.Round(v, 1)).ToArray()),
         ["loadsAtMostPerThousand"] = Counts(LoadsAtMostPerThousand),
+        ["dealTrips"] = Counts(DealTrips), ["spareTrips"] = Counts(SpareTrips),
+        ["dealTripSilver"] = new JsonArray(DealTripSilver.Select(static v => (JsonNode)Math.Round(v, 1)).ToArray()),
+        ["spareTripSilver"] = new JsonArray(SpareTripSilver.Select(static v => (JsonNode)Math.Round(v, 1)).ToArray()),
+        ["longestWaitDays"] = new JsonArray(LongestWaitDays.Select(static v => (JsonNode)Math.Round(v, 1)).ToArray()),
+        ["waitedOverYear"] = WaitedOverYear,
     };
 }

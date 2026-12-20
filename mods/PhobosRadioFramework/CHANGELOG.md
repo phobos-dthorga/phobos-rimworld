@@ -5,6 +5,36 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.531.0] - 2026-12-20 - Draft
+
+Slice wi-s2.5 of world industry (docs/development/world-industry-slice-2.md, piece 5, EC12 and IN18), on the owner's go for the whole
+slice (card wi-s2-go-words, 19 Dec 2026) and their card wi2-route-dice ("Honest: real causes and seeds"), with D'thorga Framework 0.823.0.
+The trips follow the deals with world industry on, after its first quadrum; the runs lose their dice whether it is on or not. Every share
+and cap is the agent's, for the owner to revise. **No setting is new or changed**; one figure of the rules Def is retired (below).
+
+### Changed
+
+- **Trading parties near your colony go where trade deals are due**: of the towns near you with a deal between them, the pair that has
+  waited longest for a party sends the next one, carrying its share of the deal. A pair just served waits about a week before its next,
+  so parties carry what the deals hold and no more. When no deal near you is due, a party goes with what its town has to spare, as before.
+  How many are on the road at once is still the setting's.
+- **Weekly runs keep honest time**: a run sets out on the same hour for the same week every time, from the world's seed, in place of a
+  roll of the dice. A run started from a deal lasts as long as the deal, and **ends when the deal does**, with the reason ("Their trade deal
+  is broken: their peoples are at war"). A week is missed only for a cause you are told: a town hurt or held, no road open between the two
+  towns, or nothing to spare. It never misses a week for no reason.
+- **The road talk you overhear is chosen by the seed**, so the same party always says the same.
+
+### For modders
+
+- For modders: the rules Def's groundTrafficRouteMissChance is retired, read by nothing and marked obsolete; it stays until the next
+  version that raises the first number, so a patch that sets it still loads. groundTrafficRouteDays is now used only for a run with no deal.
+  GroundTraffic.Pick returns the pair it chose (Deal); GroundRoute keeps its deal under the key deal.
+
+### Save compatibility
+
+- Safe mid-game. The ground traffic saves when each pair of towns last sent a party (PhobosRadio_GroundServed); a run from before has no
+  deal and keeps the length it was given. Removing this version leaves both unread.
+
 ## [0.530.0] - 2026-12-20 - Draft
 
 Slice wi-s2.4 of world industry (docs/development/world-industry-slice-2.md, piece 4, IN19), on the owner's go for the whole slice

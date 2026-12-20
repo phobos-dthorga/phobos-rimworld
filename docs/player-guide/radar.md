@@ -103,8 +103,9 @@ know of it**:
   - The setting **Caravans may attack traders on the ground or board them at sea** (on) takes the Attack button away.
 - **Some towns have a weekly run** to another town. Once your people have found two of its parties, **the radio log tells you the run is
   known**, and from then on **it tells you the week it does not come**, and why: something came down on the town from the air, its
-  radio is silent, it is still short of people after a raid of theirs you beat, or nobody knows. It tells you when the run is back, and
-  when it stops for good.
+  radio is silent, it is still short of people after a raid of theirs you beat, no road between the two towns is open, or it has nothing to spare. It
+  tells you when the run is back, and when it stops for good. **A run between towns with a trade deal lasts as long as the deal**, and
+  stops when the deal does, with the reason.
 - **A hurt town sends nobody** for a while, on a run or otherwise.
 - **A town held by another side** (captured in a war and held against its owner) **trades with nobody**: nobody sets out from it or for it, by
   road or by sea, and the radio log names who holds it the week its run does not come.

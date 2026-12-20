@@ -121,7 +121,10 @@ Bring or send {COUNT} medicine of any kind to {TOWN} within {DAYS} days, as a gi
   <PhobosRadioGround_RunEnded>The {FACTION} traders from {FROM} to {TO} have stopped their run. {WHY}</PhobosRadioGround_RunEnded>
   <PhobosRadioGround_WhyHeld>{TOWN} is held by {HOLDER}, and nobody trades from it.</PhobosRadioGround_WhyHeld>
   <PhobosRadioGround_WhyLosses>{TOWN} is still short of people after a raid of theirs was beaten.</PhobosRadioGround_WhyLosses>
-  <PhobosRadioGround_WhyUnknown>Nobody knows why.</PhobosRadioGround_WhyUnknown>
+  <!-- Trips follow the deals (world industry slice 2, piece 5): a week is missed only for a cause the colony can be told, and a run ends with its deal. -->
+  <PhobosRadioGround_WhyNoWay>No road between the two towns is open this week.</PhobosRadioGround_WhyNoWay>
+  <PhobosRadioGround_WhyNothingSpare>{TOWN} has nothing to spare this week.</PhobosRadioGround_WhyNothingSpare>
+  <PhobosRadioGround_EndedDeal>Their trade deal is broken: {REASON}.</PhobosRadioGround_EndedDeal>
   <!-- What they carry (world industry slice 2, piece 4): a deal's goods lost on the road are missed where they were going. -->
   <PhobosRadioGround_LoadLost>{BUYER} waits for the {GOODS} that were lost on the road from {SELLER}.</PhobosRadioGround_LoadLost>
   <!-- Ties (Radio 0.357.0, LR38). -->

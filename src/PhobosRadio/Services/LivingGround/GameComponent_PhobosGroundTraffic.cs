@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -33,7 +34,33 @@ public sealed class GameComponent_PhobosGroundTraffic : GameComponent
     List<GroundRoute> routes = new();
     /// <summary>The parties whose talk on the road has been overheard this trip (LR38), by world object id.</summary>
     List<int> chattered = new();
+    /// <summary>When a party last set out between two towns (world industry slice 2, piece 5), by <see cref="TripDemandRule.KeyOf"/>: the deals'
+    /// deliveries wait from then. Kept a year at most, as a deal is.</summary>
+    Dictionary<string, int> served = new();
     int looks;
+
+    /// <summary>When a party last set out between each pair of towns (piece 5).</summary>
+    public IReadOnlyDictionary<string, int> Served => served;
+
+    /// <summary>The pairs with a party on the road now (piece 5): each waits for it before another sets out.</summary>
+    internal HashSet<string> Busy()
+    {
+        var busy = new HashSet<string>(System.StringComparer.Ordinal);
+        foreach (WorldObject_PhobosRoadTraveller party in parties)
+            if (party is { Destroyed: false, from: { } from, to: { } to }) busy.Add(TripDemandRule.KeyOf(LivingEconomy.KeyOf(from), LivingEconomy.KeyOf(to)));
+        return busy;
+    }
+
+    /// <summary>A party set out between two towns (piece 5): their deals' delivery waits from now; pairs not served for a year are forgotten.</summary>
+    internal void Sent(Settlement from, Settlement to)
+    {
+        int now = Find.TickManager.TicksGame;
+        served[TripDemandRule.KeyOf(LivingEconomy.KeyOf(from), LivingEconomy.KeyOf(to))] = now;
+        if (served.Count > ServedKept) foreach (string old in served.Where(pair => now - pair.Value > GenDate.TicksPerYear).Select(static pair => pair.Key).ToList()) served.Remove(old);
+    }
+
+    /// <summary>How many pairs the record holds before it forgets those a year old (a size cap [A]).</summary>
+    const int ServedKept = 64;
 
     public GameComponent_PhobosGroundTraffic(Game game)
     {
@@ -52,7 +79,7 @@ public sealed class GameComponent_PhobosGroundTraffic : GameComponent
     /// <summary>A weekly run sets out (LR36): it goes even with the random trips at their limit, since its own number is capped.</summary>
     internal WorldObject_PhobosRoadTraveller? SendRun(GroundRoute route)
     {
-        if (GroundTraffic.Send(route.fromTown!, route.toTown!, ReasonWeekly) is not { } sent) return null;
+        if (GroundTraffic.Send(route.fromTown!, route.toTown!, ReasonWeekly, route.deal) is not { } sent) return null;
         parties.Add(sent);
         return sent;
     }
@@ -84,6 +111,8 @@ public sealed class GameComponent_PhobosGroundTraffic : GameComponent
         Scribe_Values.Look(ref looks, "PhobosRadio_GroundLooks");
         Scribe_Collections.Look(ref routes!, "PhobosRadio_GroundRoutes", LookMode.Deep);
         Scribe_Collections.Look(ref chattered!, "PhobosRadio_GroundChattered", LookMode.Value);
+        Scribe_Collections.Look(ref served!, "PhobosRadio_GroundServed", LookMode.Value, LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) served ??= new Dictionary<string, int>();
         if (Scribe.mode == LoadSaveMode.PostLoadInit) chattered ??= new List<int>();
         if (Scribe.mode == LoadSaveMode.PostLoadInit) parties = parties?.Where(static party => party != null).ToList() ?? new List<WorldObject_PhobosRoadTraveller>();
         if (Scribe.mode == LoadSaveMode.PostLoadInit) (routes ??= new List<GroundRoute>()).RemoveAll(static route => route?.faction == null);
@@ -110,40 +139,102 @@ public static class GroundTraffic
     internal static bool Trades(Settlement town) => town is { Destroyed: false } && town.Faction is { IsPlayer: false, defeated: false } faction && faction.def.humanlikeFaction
         && !faction.def.caravanTraderKinds.NullOrEmpty() && WorldPlaces.OnSurface(town.Tile);
 
-    /// <summary>Two towns near a home that might trade, and the way between them; null when there are none, or no way. A town hurt sends nobody (LR36).</summary>
-    internal static (Settlement From, Settlement To, List<PlanetTile> Way)? Pick()
+    /// <summary>The world's seed, for every choice the traffic makes without dice (world industry slice 2, piece 5; the owner's card <c>wi2-route-dice</c>).</summary>
+    internal static int Seed => Find.World?.info?.Seed ?? 0;
+
+    /// <summary>How many of the pairs longest due an hour tries for a way before it gives up until the next (a cost cap [A]: each try may search a way).</summary>
+    const int PairsTried = 3;
+
+    /// <summary>
+    /// Two towns near a home that trade, and the way between them; null when there are none, or no way. A town hurt sends nobody (LR36). Since world
+    /// industry's slice 2, piece 5 (EC12, IN18): <b>trips follow the deals</b>. Among the deals between towns near a home, the pair whose delivery has
+    /// waited longest sends the party (<see cref="TripDemandRule"/>), and its key comes back as <c>Deal</c>. A pair just served waits its share of the quadrum
+    /// (<see cref="TripDemandRule.EveryTicks"/>), so parties carry what the deals hold and no more. Where no deal near a home is due (or world industry is
+    /// off, or before its first pass), a party goes as before, carrying what its town has to spare, its towns chosen by the seed and the hour, not the dice.
+    /// </summary>
+    internal static (Settlement From, Settlement To, List<PlanetTile> Way, string Deal)? Pick()
     {
         if (Most <= 0) return null;
         List<PlanetTile> homes = SkyPlans.Homes();
         if (homes.Count == 0) return null;
         float region = Rules.groundTrafficRegionTiles;
         int now = Find.TickManager.TicksGame;
-        List<Settlement> near = Find.WorldObjects.Settlements.Where(town => Trades(town) && homes.Any(home => WorldPlaces.TilesApart(home, town.Tile) <= region)).ToList();
-        if (near.Count < 2 || !near.Where(town => GroundHabits.Hurt(town, now) == null).TryRandomElement(out Settlement from)) return null;
-        Faction faction = from.Faction;
+        bool Near(Settlement town) => homes.Any(home => WorldPlaces.TilesApart(home, town.Tile) <= region);
+        if (WorldIndustry.Book() is { } world && GameComponent_PhobosGroundTraffic.Current is { } traffic)
+        {
+            var nearKeys = new Dictionary<string, bool>(System.StringComparer.Ordinal);
+            bool NearKey(string key) => nearKeys.TryGetValue(key, out bool known) ? known
+                : nearKeys[key] = WorldIndustry.SettlementOf(key) is { } town && Trades(town) && Near(town);
+            List<TripDemand> demands = TripDemandRule.Due(TripDemandRule.Demands(world.Deals.Deals, NearKey, Rules.groundTrafficTripTiles, traffic.Served, TickOfQuadrum),
+                now, TripDemandRule.EveryTicks(RadioRulesDef.Current.industryDeals.manifest.tripsPerQuadrum, GenDate.TicksPerQuadrum), traffic.Served);
+            if (demands.Count > 0)
+            {
+                int tried = 0;
+                foreach (TripDemand demand in TripDemandRule.Order(demands, traffic.Busy(), Seed))
+                {
+                    if (tried >= PairsTried) break;
+                    if (WorldIndustry.SettlementOf(demand.Seller) is not { } seller || WorldIndustry.SettlementOf(demand.Buyer) is not { } buyer
+                        || GroundHabits.Hurt(seller, now) != null || !Welcome(seller, buyer)) continue;
+                    tried++;
+                    if (RoadRoutes.Between(seller.Tile, buyer.Tile, RadioMod.Settings.groundTrafficPathfinder) is not { Count: >= 2 } dealWay) continue;
+                    return (seller, buyer, dealWay, demand.Key);
+                }
+                // Deals are due here and none could go this hour: nobody sets out in their place, so the next hour tries them first again.
+                return null;
+            }
+        }
+        List<Settlement> near = Find.WorldObjects.Settlements.Where(town => Trades(town) && Near(town) && GroundHabits.Hurt(town, now) == null)
+            .OrderBy(static town => town.ID).ToList();
+        if (near.Count == 0) return null;
+        int hour = now / GenDate.TicksPerHour;
+        Settlement from = near[TripDemandRule.Choice(Seed, "from:" + hour, near.Count)];
         float farthest = Rules.groundTrafficTripTiles;
-        // Radio 0.434.0: nobody sets out for a town held against its owner, as none sets out from one (GroundHabits.Hurt).
-        if (!Find.WorldObjects.Settlements.Where(to => to != from && to.Faction is { defeated: false } other && !other.IsPlayer && !other.HostileTo(faction)
-                && WorldPlaces.TilesApart(from.Tile, to.Tile) <= farthest && !TownHolders.Occupied(to)).TryRandomElement(out Settlement to)) return null;
-        if (RoadRoutes.Between(from.Tile, to.Tile, RadioMod.Settings.groundTrafficPathfinder) is not { Count: >= 2 } way) return null;
-        return (from, to, way);
+        List<Settlement> others = Find.WorldObjects.Settlements.Where(to => to != from && WorldPlaces.TilesApart(from.Tile, to.Tile) <= farthest && Welcome(from, to))
+            .OrderBy(static town => town.ID).ToList();
+        if (others.Count == 0) return null;
+        Settlement chosen = others[TripDemandRule.Choice(Seed, "to:" + from.ID + ":" + hour, others.Count)];
+        if (RoadRoutes.Between(from.Tile, chosen.Tile, RadioMod.Settings.groundTrafficPathfinder) is not { Count: >= 2 } way) return null;
+        return (from, chosen, way, "");
     }
 
-    /// <summary>A new trip between two towns near a home, or null this hour.</summary>
-    internal static WorldObject_PhobosRoadTraveller? NewTrip() => Pick() is var (from, to, _)
-        ? Send(from, to, to.Faction == from.Faction ? GameComponent_PhobosGroundTraffic.ReasonOwn : GameComponent_PhobosGroundTraffic.ReasonFriend) : null;
+    /// <summary>Whether a party of one town may set out for another: a town of a faction not defeated, not the player's, not hostile, and not held against its
+    /// owner (Radio 0.434.0: nobody sets out for a town held against its owner, as none sets out from one, <see cref="GroundHabits.Hurt"/>).</summary>
+    static bool Welcome(Settlement from, Settlement to) => to.Faction is { defeated: false } other && !other.IsPlayer && !other.HostileTo(from.Faction) && !TownHolders.Occupied(to);
 
-    /// <summary>A party sets out from one town to another, along the kept way; null with no way.</summary>
-    internal static WorldObject_PhobosRoadTraveller? Send(Settlement from, Settlement to, string reason)
+    /// <summary>The game tick an economy quadrum (counted from the year 0, as the deals book counts them) began at; before the game began, its start.</summary>
+    internal static int TickOfQuadrum(int quadrum) =>
+        (int)System.Math.Max(0L, (long)quadrum * GenDate.TicksPerQuadrum - Find.TickManager.gameStartAbsTick);
+
+    /// <summary>A new trip between two towns near a home, or null this hour.</summary>
+    internal static WorldObject_PhobosRoadTraveller? NewTrip() => Pick() is var (from, to, _, deal)
+        ? Send(from, to, to.Faction == from.Faction ? GameComponent_PhobosGroundTraffic.ReasonOwn : GameComponent_PhobosGroundTraffic.ReasonFriend, deal) : null;
+
+    /// <summary>
+    /// A party sets out from one town to another, along the kept way; null with no way, or (piece 5) when its town has nothing to load it with: an empty
+    /// load is no trip. <paramref name="deal"/> is the pair whose deals it carries, or empty.
+    /// </summary>
+    internal static WorldObject_PhobosRoadTraveller? Send(Settlement from, Settlement to, string reason, string deal = "")
     {
         if (RoadRoutes.Between(from.Tile, to.Tile, RadioMod.Settings.groundTrafficPathfinder) is not { Count: >= 2 } way) return null;
-        WorldObject_PhobosRoadTraveller? party = RoadTravellers.Send(GroundTrafficDefOf.PhobosRoad_Traveller, from.Faction, from, to, way, TilesPerDay, reason);
+        GameComponent_PhobosGroundTraffic? traffic = GameComponent_PhobosGroundTraffic.Current;
         // World industry's slice 2, piece 4 (IN19): its town loads it, from the deals between the two or from what it has to spare.
-        if (party != null) party.Load(GoodsLoads.For(from, to, GameComponent_PhobosGroundTraffic.Current?.Parties ?? (IReadOnlyList<WorldObject_PhobosRoadTraveller>)new List<WorldObject_PhobosRoadTraveller>()));
-        if (party != null && Seen.Wants("radio.ground-traffic", null, "sent")) Seen.Note("radio.ground-traffic", null, from.LabelCap + " to " + to.LabelCap, "sent",
+        GoodsManifest? load = GoodsLoads.For(from, to, traffic?.Parties ?? (IReadOnlyList<WorldObject_PhobosRoadTraveller>)new List<WorldObject_PhobosRoadTraveller>(), deal.Length > 0);
+        if (load is { Empty: true }) return null;
+        WorldObject_PhobosRoadTraveller? party = RoadTravellers.Send(GroundTrafficDefOf.PhobosRoad_Traveller, from.Faction, from, to, way, TilesPerDay, reason);
+        if (party == null) return null;
+        party.Load(load);
+        // Piece 5: the pair's delivery has waited since now.
+        traffic?.Sent(from, to);
+        if (deal.Length > 0 && Seen.Wants("radio.industry-trip", null, "deal"))
+            Seen.Note("radio.industry-trip", null, from.LabelCap + " to " + to.LabelCap, "deal", new[] { new KeyValuePair<string, double>("silver", load?.Silver ?? 0.0) });
+        if (Seen.Wants("radio.ground-traffic", null, "sent")) Seen.Note("radio.ground-traffic", null, from.LabelCap + " to " + to.LabelCap, "sent",
             new[] { new KeyValuePair<string, double>("tiles", way.Count - 1) });
         return party;
     }
+
+    /// <summary>Whether a town has nothing to spare for a party to another (piece 5: a run's week missed for a real cause, never for none).</summary>
+    internal static bool NothingToCarry(Settlement from, Settlement to, string deal) =>
+        GoodsLoads.For(from, to, GameComponent_PhobosGroundTraffic.Current?.Parties ?? (IReadOnlyList<WorldObject_PhobosRoadTraveller>)new List<WorldObject_PhobosRoadTraveller>(), deal.Length > 0) is { Empty: true };
 
     /// <summary>Whether a home hears, sees by radar, or sees it pass; the first found, written down.</summary>
     internal static void Look(WorldObject_PhobosRoadTraveller party)
@@ -199,7 +290,8 @@ public static class GroundTraffic
     internal static bool Chatter(WorldObject_PhobosRoadTraveller party)
     {
         if (Hears(party) is not { } listener) return false;
-        int which = Rand.RangeInclusive(1, ChatterLines);
+        // World industry slice 2, piece 5 (LR38): words, not an outcome, yet by the seed and the party too, so the same party always says the same.
+        int which = 1 + TripDemandRule.Choice(Seed, "chatter:" + party.ID, ChatterLines);
         NamedArgument who = listener.LabelShort.Named("LISTENER"), faction = party.Faction.Name.Named("FACTION"), to = party.toName.Named("TO"), from = party.fromName.Named("FROM");
         string text = (which switch
         {

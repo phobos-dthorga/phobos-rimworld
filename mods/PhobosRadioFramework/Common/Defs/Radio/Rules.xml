@@ -330,7 +330,6 @@
     <groundTrafficRouteKnownAfter>2</groundTrafficRouteKnownAfter>
     <groundTrafficRouteKeepDays>15</groundTrafficRouteKeepDays>
     <groundTrafficRouteDays>30~60</groundTrafficRouteDays>
-    <groundTrafficRouteMissChance>0.05</groundTrafficRouteMissChance>
     <groundTrafficHurtFelt>0.5</groundTrafficHurtFelt>
     <!-- Meeting them (Radio 0.354.0, LR37), authored [A]. -->
     <groundTrafficFriendsGoodwill>10</groundTrafficFriendsGoodwill>

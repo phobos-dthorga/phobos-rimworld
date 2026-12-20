@@ -196,6 +196,16 @@
             "src/PhobosRadio/Services/LivingGround/GameComponent_PhobosGroundTraffic.cs",
             "src/PhobosRadio/Services/LivingGround/GroundHabits.cs",
             "tests/test_world_industry_watch_only.py"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.823.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.531.0"
+            }
           ]
         },
         {

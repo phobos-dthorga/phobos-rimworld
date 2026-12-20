@@ -6,9 +6,10 @@ Society 0.520.0, Framework 0.783.0) is deals felt in towns' fortunes, built ahea
 start ([as built](#piece-6-as-built-18-dec-2026)). Both replays passed. **Piece 2 is built** (Signals and Society 0.528.0, 20 Dec 2026;
 [as built](#piece-2-as-built-20-dec-2026)), and **piece 3** (Signals and Society 0.529.0, Framework 0.816.0, 20 Dec 2026;
 [as built](#piece-3-as-built-20-dec-2026)). **Piece 4 is built** (Signals and Society 0.530.0, Framework 0.818.0, 20 Dec 2026;
-[as built](#piece-4-as-built-20-dec-2026)), with one question for the owner (card `road-loads-weight`). **Piece 5 has the owner's go and is not built yet**: the go covers the whole slice, not only its first
+[as built](#piece-4-as-built-20-dec-2026)), with one question for the owner (card `road-loads-weight`), and **piece 5** (Signals and Society 0.531.0, Framework 0.823.0, 20 Dec 2026;
+[as built](#piece-5-as-built-20-dec-2026)), so **the whole slice is built**. Its go covered the whole slice, not only its first
 piece (card `wi-s2-go-words`, 19 Dec 2026: "Go for the whole slice"; [the slice's go](#the-slices-go-19-dec-2026)). **The owner answered all seven of its cards the same day, each with the agent's lean**
-([the answers](#the-owners-answers-18-dec-2026)), the last, `wi2-world-line`, keeping the world's hard-times line at 0.077 as built; no card is open.
+([the answers](#the-owners-answers-18-dec-2026)), the last, `wi2-world-line`, keeping the world's hard-times line at 0.077 as built. One card is open since, `road-loads-weight` (piece 4).
 
 **The answer, in short:** slice 2 turns world industry's sums into things a player meets, in six pieces, one at a time:
 
@@ -325,6 +326,31 @@ is words, not an outcome, and also takes the seed [A].
 | `GameComponent_PhobosGroundTraffic.cs`: `Pick` from the deals; `NewTrip` passes the deal on | The living region's rows LR32 and LR36 change: **that record's status line and rows are updated in the same commit** (EC12: "with that record") |
 | `GroundHabits.cs`: runs from deals; the dice taken out [O] | |
 | `tests/test_world_industry_watch_only.py`: lifts "a trip by road or sea" for `TripDemandRule.cs` and the two traffic files only | On purpose |
+
+#### Piece 5 as built (20 Dec 2026)
+
+Built in Framework 0.823.0 and Signals and Society 0.531.0, on the owner's go for the slice and their card `wi2-route-dice`. What differs
+from the plan above, each the agent's choice [A] for the owner to revise:
+
+- **A pair just served waits its share of the quadrum** (a quadrum over `tripsPerQuadrum`, 2: about 7.5 days) before it is due again.
+  Without it, the few pairs near a home sent party after party, each carrying half a quadrum's deal: on the owner's save, 3.5 times what
+  the deals hold.
+- **When no deal near a home is due, a party goes with its town's spare**, its towns chosen by the seed and the hour. The plan kept the old
+  pick only for a book with no deal near a home; with the wait above, that left most of the road's places empty.
+- **Deals due and none able to go this hour** (a town hurt, no way open, the three longest due tried): nobody sets out in their place, so
+  the next hour tries them first again. Each hour searches at most three ways.
+- **A run's day** is `SkyTrafficRule.Next`'s with the seeded share of the run and the week in place of the roll; its first hour and, for a
+  run with no deal, its length (30 to 60 days) come from the run's seed too. A run's seed is its two towns.
+- **A missed week's causes**: a town hurt or held (as before), no road open (`WhyNoWay`, which was "Nobody knows why"), or nothing to
+  spare (`WhyNothingSpare`). **An empty load is no trip**, for a run or otherwise.
+- **The pairs served** are saved, a tick each (`PhobosRadio_GroundServed`), and pairs not served for a year are let go once the record
+  passes 64.
+
+**Replayed on the owner's save** (PG6, one home, 83 quadrums; the replay sends a party an hour at most, three at once, at 12.1 tiles a
+day, with no roads or hurt towns): both deal pairs near home are served about twice a quadrum, about 41 silver of deal goods a quadrum
+between them; the **longest any pair waited was 8.4 days**, and **none waited a year**, so the plan's pass holds. The other places go to
+about 40 parties a quadrum carrying spare goods, about 2,000 silver: with the deal parties, about a third of the 6,600 silver a quadrum
+the old 150 silver an arrival counted (card `road-loads-weight`).
 
 ### Piece 6: deals felt in towns' fortunes (IN18, IN22; moves verdicts)
 

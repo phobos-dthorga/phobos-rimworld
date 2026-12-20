@@ -274,6 +274,9 @@ public static class WorldIndustry
     /// <summary>A summed town of the book by its key, or null (slice 2, piece 4).</summary>
     internal static IndustryTown? TownOf(IndustryWorld world, string key) => world.Towns.Find(town => town.key == key);
 
+    /// <summary>The town a key of the book names, as the last sum found it (slice 2, piece 5: which towns a deal's trip goes between), or null.</summary>
+    internal static Settlement? SettlementOf(string key) => towns.TryGetValue(key, out Settlement? town) && !town.Destroyed ? town : null;
+
     /// <summary>The deals the last two quadrums' deliveries broke (slice 2, piece 5: a weekly run ends with its deal, and says why).</summary>
     internal static IEnumerable<(IndustryDeal Deal, DealBreak Reason)> BrokenLately(IndustryWorld world) => world.BrokenLast.Concat(world.BrokenBefore);
 
