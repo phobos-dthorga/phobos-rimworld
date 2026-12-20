@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-17T20:33:02Z",
+ "checked": "2026-12-20T20:00:59Z",
  "clonesRead": 24,
  "days": 30,
  "findings": [
@@ -12,6 +12,16 @@
    "ours": "src/PhobosFramework.Vehicles/Service/AirborneEvasion.cs:158",
    "repository": "https://github.com/CombatExtended-Continued/CombatExtended",
    "subject": "add core changes from vge patch"
+  },
+  {
+   "commit": "cf74d0d",
+   "date": "2026-12-01",
+   "link": "https://github.com/dsweber2/EnhancedIdeology/commit/cf74d0d",
+   "member": "MemoryThoughtHandler.TryGainMemory",
+   "mod": "Enhanced Ideology",
+   "ours": "src/PhobosRadio/Services/SeaGriefPatches.cs:34",
+   "repository": "https://github.com/dsweber2/EnhancedIdeology",
+   "subject": "apostasy and diversity both separate mood+opinion"
   },
   {
    "commit": "85d3f525",
