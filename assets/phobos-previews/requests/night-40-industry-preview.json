@@ -1,0 +1,138 @@
+[
+ {
+  "name": "hero-industry-town-dusk",
+  "engine": "schnell",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   1,
+   3,
+   5,
+   6
+  ],
+  "prompt": "Painted illustration: An industrial frontier town at dusk on a dry rocky plain: rows of low brick and corrugated iron workshops, a tall brick chimney, warm lit windows, a dirt main street with a few tiny figures, dark hills behind under an orange and violet sky. Painterly but clean, flat shapes with dark outlines, dark and moody muted tones with amber and orange light, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "mods/PhobosIndustry/About/Preview.png, then docs/player-guide (its page)",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+   "why": "every mod opens with a painted scene (owner, 5 Dec 2026); D'thorga Industry's preview, asked for by world industry slice 3 piece 0 (20 Dec 2026). Candidates only"
+  }
+ },
+ {
+  "name": "hero-industry-town-dusk-zimage",
+  "engine": "zimage",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   391,
+   392
+  ],
+  "prompt": "Painted illustration: An industrial frontier town at dusk on a dry rocky plain: rows of low brick and corrugated iron workshops, a tall brick chimney, warm lit windows, a dirt main street with a few tiny figures, dark hills behind under an orange and violet sky. Painterly but clean, flat shapes with dark outlines, dark and moody muted tones with amber and orange light, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "mods/PhobosIndustry/About/Preview.png, then docs/player-guide (its page)",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+   "why": "every mod opens with a painted scene (owner, 5 Dec 2026); D'thorga Industry's preview, asked for by world industry slice 3 piece 0 (20 Dec 2026). Candidates only"
+  }
+ },
+ {
+  "name": "hero-industry-foundry-hall",
+  "engine": "schnell",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   1,
+   3,
+   5,
+   6
+  ],
+  "prompt": "Painted illustration: A huge brick foundry hall with tall arched windows glowing orange from molten metal inside, thick grey smoke from its chimneys drifting sideways downwind across a dusk sky, slag heaps and rail carts beside it, tiny workers for scale. Painterly but clean, flat shapes with dark outlines, dark and moody muted tones with amber and orange light, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "mods/PhobosIndustry/About/Preview.png, then docs/player-guide (its page)",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+   "why": "every mod opens with a painted scene (owner, 5 Dec 2026); D'thorga Industry's preview, asked for by world industry slice 3 piece 0 (20 Dec 2026). Candidates only"
+  }
+ },
+ {
+  "name": "hero-industry-foundry-hall-zimage",
+  "engine": "zimage",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   391,
+   392
+  ],
+  "prompt": "Painted illustration: A huge brick foundry hall with tall arched windows glowing orange from molten metal inside, thick grey smoke from its chimneys drifting sideways downwind across a dusk sky, slag heaps and rail carts beside it, tiny workers for scale. Painterly but clean, flat shapes with dark outlines, dark and moody muted tones with amber and orange light, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "mods/PhobosIndustry/About/Preview.png, then docs/player-guide (its page)",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+   "why": "every mod opens with a painted scene (owner, 5 Dec 2026); D'thorga Industry's preview, asked for by world industry slice 3 piece 0 (20 Dec 2026). Candidates only"
+  }
+ },
+ {
+  "name": "hero-industry-mine-caravan",
+  "engine": "schnell",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   1,
+   3,
+   5,
+   6
+  ],
+  "prompt": "Painted illustration: A timber and steel mine headframe with a big winding wheel above a dark shaft on a hillside, spoil heaps around it, a dusty road winding down past it with a laden caravan of pack animals and a cart piled with ore crates, low evening sun. Painterly but clean, flat shapes with dark outlines, dark and moody muted tones with amber and orange light, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "mods/PhobosIndustry/About/Preview.png, then docs/player-guide (its page)",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+   "why": "every mod opens with a painted scene (owner, 5 Dec 2026); D'thorga Industry's preview, asked for by world industry slice 3 piece 0 (20 Dec 2026). Candidates only"
+  }
+ },
+ {
+  "name": "hero-industry-mine-caravan-zimage",
+  "engine": "zimage",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   391,
+   392
+  ],
+  "prompt": "Painted illustration: A timber and steel mine headframe with a big winding wheel above a dark shaft on a hillside, spoil heaps around it, a dusty road winding down past it with a laden caravan of pack animals and a cart piled with ore crates, low evening sun. Painterly but clean, flat shapes with dark outlines, dark and moody muted tones with amber and orange light, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "mods/PhobosIndustry/About/Preview.png, then docs/player-guide (its page)",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+   "why": "every mod opens with a painted scene (owner, 5 Dec 2026); D'thorga Industry's preview, asked for by world industry slice 3 piece 0 (20 Dec 2026). Candidates only"
+  }
+ },
+ {
+  "name": "hero-industry-valley-works",
+  "engine": "schnell",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   1,
+   3,
+   5,
+   6
+  ],
+  "prompt": "Painted illustration: A wide valley at dusk seen from a ridge: a mine head on one slope, a smoking foundry hall in the middle, a small town of lit windows beyond, a road and caravan linking them, haze and long shadows. Painterly but clean, flat shapes with dark outlines, dark and moody muted tones with amber and orange light, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "mods/PhobosIndustry/About/Preview.png, then docs/player-guide (its page)",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+   "why": "every mod opens with a painted scene (owner, 5 Dec 2026); D'thorga Industry's preview, asked for by world industry slice 3 piece 0 (20 Dec 2026). Candidates only"
+  }
+ },
+ {
+  "name": "hero-industry-valley-works-zimage",
+  "engine": "zimage",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   391,
+   392
+  ],
+  "prompt": "Painted illustration: A wide valley at dusk seen from a ridge: a mine head on one slope, a smoking foundry hall in the middle, a small town of lit windows beyond, a road and caravan linking them, haze and long shadows. Painterly but clean, flat shapes with dark outlines, dark and moody muted tones with amber and orange light, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "mods/PhobosIndustry/About/Preview.png, then docs/player-guide (its page)",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the mods' previews; record beside it (assets/AGENTS.md)",
+   "why": "every mod opens with a painted scene (owner, 5 Dec 2026); D'thorga Industry's preview, asked for by world industry slice 3 piece 0 (20 Dec 2026). Candidates only"
+  }
+ }
+]
