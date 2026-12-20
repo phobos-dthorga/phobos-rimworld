@@ -25,7 +25,7 @@ A night plan is a JSON list run in order under one stop time. A failed step does
 work fails in turn and says so. Each step is one of:
 
     {"generate": "request file", "near_copy_against": ["extra source folder"], "max_usd": 0.50}
-    {"train": "ai-toolkit config"}
+    {"train": "ai-toolkit config, or a Stable Audio training file (train.json, docs/development/sound-lora-pilot.md)"}
     {"run": ["scripts/art/some_tool.py", "arguments"]}
 """
 import argparse
@@ -453,13 +453,19 @@ def train(args, stop_at, game_names):
     newest, so a stop loses at most the steps since the last save."""
     config = Path(args.source).resolve()
     python = AI_TOOLKIT / 'venv' / 'Scripts' / 'python.exe'
+    command, cwd, env, tool = [str(python), 'run.py', str(config)], AI_TOOLKIT, None, AI_TOOLKIT
+    if config.suffix == '.json':
+        tool = art_paths.stable_audio_root()
+        python = tool / '.venv' / 'Scripts' / 'python.exe'
+        command, cwd = stable_audio_command(python, json.loads(config.read_text(encoding='utf-8')), config.parent), tool
+        env = dict(os.environ, HF_HOME=str(art_paths.hf_home()))
     if args.dry_run:
-        print(f'would run {python} run.py {config}')
+        print(f'would run {" ".join(command)}')
         return 0, None
     if not python.is_file():
-        print(f'ai-toolkit is not installed at {AI_TOOLKIT}')
+        print(f'the trainer is not installed at {tool}')
         return 2, None
-    should_stop = make_checker(stop_at, args.min_free_gb, [AI_TOOLKIT, config.parent], game_names)
+    should_stop = make_checker(stop_at, args.min_free_gb, [tool, config.parent], game_names)
     reason = should_stop()
     if reason:
         print(f'not starting: {reason}')
@@ -468,7 +474,7 @@ def train(args, stop_at, game_names):
     stay_awake(True)
     result = {'stopped': None}
     with open(config.parent / f'train-{started:%Y%m%d-%H%M}.log', 'ab') as log:
-        process = subprocess.Popen([str(python), 'run.py', str(config)], cwd=str(AI_TOOLKIT), stdout=log, stderr=subprocess.STDOUT)
+        process = subprocess.Popen(command, cwd=str(cwd), env=env, stdout=log, stderr=subprocess.STDOUT)
         try:
             while process.poll() is None:
                 reason = should_stop()
@@ -486,6 +492,24 @@ def train(args, stop_at, game_names):
     result['exit_code'] = process.returncode
     report = write_report(config.parent, 'train', config, started, stop_at, result, ['training ended, which released its graphics memory'], [])
     return (0 if result['stopped'] or process.returncode == 0 else 1), report
+
+
+STABLE_AUDIO_TRAIN_KEYS = ('model', 'rank', 'adapter_type', 'lr', 'steps', 'batch_size', 'duration', 'checkpoint_every', 'seed',
+                           'lora_checkpoint')
+
+
+def stable_audio_command(python, spec, folder):
+    """Stability's train_lora.py for a training file: {"trainer": "stable-audio-3", "model": "small-sfx-base", "data_dir": ...}.
+    Only the named settings pass, so a file cannot slip in another; save_dir defaults to the file's own folder."""
+    if spec.get('trainer') != 'stable-audio-3':
+        raise ValueError('a .json training file needs "trainer": "stable-audio-3"')
+    command = [str(python), 'scripts/train_lora.py', '--data_dir', str(Path(spec['data_dir'])),
+               '--save_dir', str(Path(spec.get('save_dir', folder / 'checkpoints'))), '--logger', 'csv', '--num_workers', '0',
+               '--name', spec.get('name', folder.name)]
+    for key in STABLE_AUDIO_TRAIN_KEYS:
+        if key in spec:
+            command += [f'--{key}', str(spec[key])]
+    return command
 
 
 def night_problems(steps):

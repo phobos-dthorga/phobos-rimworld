@@ -130,3 +130,39 @@ class ManifestTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DatasetTests(unittest.TestCase):
+    """The sound LoRA pilot's training set (recordings.py dataset): what may train, and how a caption reads."""
+
+    def record(self, licence='Public domain (US federal government work)', note='on deck at night'):
+        return {'licence': licence, 'note': note}
+
+    def test_public_domain_and_cc0_may_train(self):
+        self.assertIsNone(recordings.dataset_refusal(self.record(), []))
+        self.assertIsNone(recordings.dataset_refusal(self.record(licence='CC0 1.0'), []))
+
+    def test_cc_by_never_trains(self):
+        self.assertIn('licence', recordings.dataset_refusal(self.record(licence='CC BY 4.0'), []))
+
+    def test_a_clipped_cut_is_refused(self):
+        self.assertIn('clipped', recordings.dataset_refusal(self.record(), ['highs', 'clipped']))
+
+    def test_a_cut_that_may_hold_voices_is_refused(self):
+        self.assertIn('voices', recordings.dataset_refusal(self.record(note='near a crowd: listen for voices'), []))
+
+    def test_a_caption_opens_with_the_trigger_and_ends_with_the_length(self):
+        self.assertEqual(recordings.caption_text('dthorgaprop', 'a turboprop idling.', 7.6),
+                         'dthorgaprop, a turboprop idling. Length: 8 seconds')
+
+    def test_every_set_names_cuts_its_recordings_manifests_make(self):
+        for path in glob.glob(os.path.join(ROOT, 'assets', '*', 'lora', '*.json')):
+            manifest = json.load(open(path, encoding='utf-8'))
+            made = {}
+            for clip in manifest['clips']:
+                if clip['recording'] not in made:
+                    rec = json.load(open(os.path.join(ROOT, 'assets', 'phobos-sounds', 'recordings', clip['recording'] + '.json'),
+                                         encoding='utf-8'))
+                    made[clip['recording']] = {f'{c["role"]}/{recordings.cut_name(c)}.flac' for c in rec['cuts']}
+                self.assertIn(clip['candidate'], made[clip['recording']], path)
+                self.assertTrue(clip['caption'].strip(), path)

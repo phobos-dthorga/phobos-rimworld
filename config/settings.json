@@ -31,6 +31,20 @@
       "description": "The ai-toolkit trainer's folder (default C:\\AI\\ai-toolkit)"
     },
     {
+      "key": "stableAudioPath",
+      "env": "PHOBOS_STABLE_AUDIO",
+      "kind": "folder",
+      "game": "rimworld",
+      "description": "Stability's stable-audio-3 clone, with its own .venv, for sound LoRA training (default C:\\AI\\stable-audio-3)"
+    },
+    {
+      "key": "hfHomePath",
+      "env": "PHOBOS_HF_HOME",
+      "kind": "folder",
+      "game": "rimworld",
+      "description": "Where Stability's tools keep weights fetched from Hugging Face (default K:\\phobos-rimworld\\hf-home)"
+    },
+    {
       "key": "sourceClonesPath",
       "env": "PHOBOS_SOURCE_CLONES",
       "kind": "folder",

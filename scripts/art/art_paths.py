@@ -21,6 +21,8 @@ KEY = 'artWorkPath'
 LORA_WORK = ('loraWorkPath', 'PHOBOS_LORA_WORK', Path(r'C:\AI\lora-experiments'))
 COMFY = ('comfyUiPath', 'COMFYUI_PATH', Path(r'C:\AI\ComfyUI\ComfyUI_windows_portable'))
 AI_TOOLKIT = ('aiToolkitPath', 'PHOBOS_AI_TOOLKIT', Path(r'C:\AI\ai-toolkit'))
+STABLE_AUDIO = ('stableAudioPath', 'PHOBOS_STABLE_AUDIO', Path(r'C:\AI\stable-audio-3'))
+HF_HOME = ('hfHomePath', 'PHOBOS_HF_HOME', Path(r'K:\phobos-rimworld\hf-home'))
 
 
 def setting(key, env_var, default, environ=None, settings_file=SETTINGS_FILE):
@@ -54,6 +56,16 @@ def comfy_root(environ=None, settings_file=SETTINGS_FILE):
 def ai_toolkit_root(environ=None, settings_file=SETTINGS_FILE):
     """The ai-toolkit trainer's folder."""
     return setting(*AI_TOOLKIT, environ, settings_file)
+
+
+def stable_audio_root(environ=None, settings_file=SETTINGS_FILE):
+    """Stability's stable-audio-3 clone, with its own .venv (the sound LoRA pilot, 20 Dec 2026)."""
+    return setting(*STABLE_AUDIO, environ, settings_file)
+
+
+def hf_home(environ=None, settings_file=SETTINGS_FILE):
+    """Where Stability's tools keep the weights they fetch from Hugging Face: on K:, never the repository's drive."""
+    return setting(*HF_HOME, environ, settings_file)
 
 
 def _central(key, environ):

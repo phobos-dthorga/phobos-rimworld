@@ -1,8 +1,6 @@
 # Sound LoRA pilot: teaching Stable Audio 3 Small SFX one family (20 Dec 2026)
 
-**Status (20 Dec 2026):** design only, its five cards answered by the owner (all as the agent leaned; [the owner's answers](#the-owners-answers-20-dec-2026)).
-Nothing is installed, trained or generated. Next: the owner clones Stability's repository and runs `uv sync --extra lora` (uv is
-already installed). The GPU runs only overnight, on the owner's go, with RimWorld closed.
+**Status (20 Dec 2026):** prepared, not trained: the tools installed (on the owner's yes), the training set cut (31 clips), art-run able to train it, and night 40 written. **Training waits on the owner**: accepting the licence on Stability's Hugging Face page and signing in ([below](#prepared-20-dec-2026)), then a go for a night with RimWorld closed.
 
 ## Read this first (gotchas)
 
@@ -175,6 +173,30 @@ pilot adds a `stable-audio-lora` engine that drives Stability's `stable-audio` c
 `stableAudioPath`), writes the same FLAC and record layout, and runs under `art-run.py`'s stop time, game check and records. This
 is game-free and belongs in the kit's art tooling. If ComfyUI later loads these LoRAs, the engine switches to it and the card's
 answer stays.
+
+## Prepared (20 Dec 2026)
+
+**Blocker: the owner signs in to Hugging Face once.** The base model's own config fetches its text encoder (T5Gemma,
+`t5gemma-b-b-ul2`) from the distilled model's repository, `stabilityai/stable-audio-3-small-sfx`, which is gated (it answers 401
+without an account). So even training on the base model needs the owner to:
+1. Accept the licence on https://huggingface.co/stabilityai/stable-audio-3-small-sfx (the Community License and the Gemma terms).
+2. Sign in on this PC: `C:\AI\stable-audio-3\.venv\Scripts\hf.exe auth login` (or `huggingface-cli login`), with a read token.
+   Agents never handle the token.
+The base model itself (`small-sfx-base`) and its audio encoder are open, and were fetched to the K: cache.
+
+| Piece | What was done | Where |
+| --- | --- | --- |
+| Stability's tools | Cloned at commit `4007b6f` (code: MIT); `uv sync --extra lora`. **The project gives CUDA PyTorch only on Linux**, so `torch` and `torchaudio` 2.7.1 were put in again from PyTorch's cu126 index, and `matplotlib` and `wandb` added (the training script imports them; the `lora` extra leaves them out). A later `uv sync` undoes this: run `uv pip install --python .venv/Scripts/python.exe torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu126` again after one | `C:\AI\stable-audio-3` (1.4 GB before CUDA) |
+| Answers from the clone | `--model` takes `small-music-base`, `small-sfx-base`, `medium-base`; sample rate 44,100 Hz; Python 3.10; Stability's tools do not read Comfy-Org's repacks (they fetch from Stability's own repositories) | |
+| Weights | `HF_HOME` on K: (new setting `hfHomePath`) | `K:\phobos-rimworld\hf-home` |
+| Training set | `recordings.py dataset` (new): 31 of the 42 Osprey and C-27J cuts; 11 refused (4 clipped, 7 whose notes say to listen for voices). The C-27J's 130803 clips get the shipped S153's 9.5 kHz notch. Captions are agent defaults by role | `assets/phobos-sounds/lora/sound-aircraft-v1.json`; clips in `C:\AI\lora-experiments\sound-aircraft-v1\dataset` |
+| Trainer | `art-run.py train` reads a Stable Audio training file (`train.json`) as well as ai-toolkit's configs, under the same stop time, game check, disk floor and report (new setting `stableAudioPath`) | `C:\AI\lora-experiments\sound-aircraft-v1\train.json` |
+| Night plan | Night 40: the training alone, 3,000 steps, checkpoints at 1,000, 2,000 and 3,000 | `.local/art/night-40.json` |
+
+**Not built yet:** the four arms' generation (a `run` step driving Stability's `stable-audio` command, then `sound_review.py`). It
+follows the first checkpoint, as the arms take minutes. A finished LoRA cannot be made again without retraining, so it gets an entry
+in `config/safe-copies.json` when it exists. **Training's speed and memory on this card are unmeasured**; the first night measures
+them, and `--stop-at` ends it.
 
 ## The owner's answers (20 Dec 2026)
 

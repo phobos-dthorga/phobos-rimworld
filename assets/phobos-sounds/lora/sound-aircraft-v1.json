@@ -1,0 +1,228 @@
+{
+ "name": "sound-aircraft-v1",
+ "trigger": "dthorgaprop",
+ "about": "The sound LoRA pilot's training set (docs/development/sound-lora-pilot.md): every Osprey and C-27J cut already made from public-domain DVIDS recordings, captioned by role. recordings.py dataset refuses the clipped ones and those whose note says to listen for voices. Captions are agent defaults, written as the model's prompts are.",
+ "clips": [
+  {
+   "recording": "osprey",
+   "candidate": "osprey-idle/osprey-idle-791592-00680.flac",
+   "caption": "a tiltrotor aircraft on the ground, two turboshaft engines idling and two huge three-bladed proprotors turning, a deep steady rotor beat about twenty times a second under a turbine whine, outdoors"
+  },
+  {
+   "recording": "osprey",
+   "candidate": "osprey-idle/osprey-idle-791592-00800.flac",
+   "caption": "a tiltrotor aircraft on the ground, two turboshaft engines idling and two huge three-bladed proprotors turning, a deep steady rotor beat about twenty times a second under a turbine whine, outdoors"
+  },
+  {
+   "recording": "osprey",
+   "candidate": "osprey-idle/osprey-idle-791592-00920.flac",
+   "caption": "a tiltrotor aircraft on the ground, two turboshaft engines idling and two huge three-bladed proprotors turning, a deep steady rotor beat about twenty times a second under a turbine whine, outdoors"
+  },
+  {
+   "recording": "osprey",
+   "candidate": "osprey-idle/osprey-idle-586454-00020.flac",
+   "caption": "a tiltrotor aircraft on the ground, two turboshaft engines idling and two huge three-bladed proprotors turning, a deep steady rotor beat about twenty times a second under a turbine whine, outdoors"
+  },
+  {
+   "recording": "osprey",
+   "candidate": "osprey-idle/osprey-idle-586454-00060.flac",
+   "caption": "a tiltrotor aircraft on the ground, two turboshaft engines idling and two huge three-bladed proprotors turning, a deep steady rotor beat about twenty times a second under a turbine whine, outdoors"
+  },
+  {
+   "recording": "osprey",
+   "candidate": "osprey-idle/osprey-idle-875555-00570.flac",
+   "caption": "a tiltrotor aircraft on the ground, two turboshaft engines idling and two huge three-bladed proprotors turning, a deep steady rotor beat about twenty times a second under a turbine whine, outdoors"
+  },
+  {
+   "recording": "osprey",
+   "candidate": "osprey-labour/osprey-labour-978528-00005.flac",
+   "caption": "a tiltrotor aircraft hovering close by at full power, two turboshaft engines and two huge three-bladed proprotors, a loud deep rotor beat about twenty times a second, outdoors"
+  },
+  {
+   "recording": "osprey",
+   "candidate": "osprey-labour/osprey-labour-1007376-01210.flac",
+   "caption": "a tiltrotor aircraft hovering close by at full power, two turboshaft engines and two huge three-bladed proprotors, a loud deep rotor beat about twenty times a second, outdoors"
+  },
+  {
+   "recording": "osprey",
+   "candidate": "osprey-labour/osprey-labour-1007376-02720.flac",
+   "caption": "a tiltrotor aircraft hovering close by at full power, two turboshaft engines and two huge three-bladed proprotors, a loud deep rotor beat about twenty times a second, outdoors"
+  },
+  {
+   "recording": "osprey",
+   "candidate": "osprey-cabin/osprey-cabin-1007376-01500.flac",
+   "caption": "inside the cabin of a tiltrotor aircraft, engines and proprotors heard through the hull, a deep rotor beat about twenty times a second and a loud turbine drone"
+  },
+  {
+   "recording": "osprey",
+   "candidate": "osprey-cabin/osprey-cabin-1007376-01900.flac",
+   "caption": "inside the cabin of a tiltrotor aircraft, engines and proprotors heard through the hull, a deep rotor beat about twenty times a second and a loud turbine drone"
+  },
+  {
+   "recording": "osprey",
+   "candidate": "osprey-cabin/osprey-cabin-1007376-02280.flac",
+   "caption": "inside the cabin of a tiltrotor aircraft, engines and proprotors heard through the hull, a deep rotor beat about twenty times a second and a loud turbine drone"
+  },
+  {
+   "recording": "osprey",
+   "candidate": "osprey-cabin/osprey-cabin-1007376-00360.flac",
+   "caption": "inside the cabin of a tiltrotor aircraft, engines and proprotors heard through the hull, a deep rotor beat about twenty times a second and a loud turbine drone"
+  },
+  {
+   "recording": "osprey",
+   "candidate": "osprey-landing/osprey-landing-791592-00400.flac",
+   "caption": "a tiltrotor aircraft coming in to land, its proprotors beating deep and slow as it descends and settles"
+  },
+  {
+   "recording": "osprey",
+   "candidate": "osprey-landing/osprey-landing-968286-00000.flac",
+   "caption": "a tiltrotor aircraft coming in to land, its proprotors beating deep and slow as it descends and settles"
+  },
+  {
+   "recording": "osprey",
+   "candidate": "osprey-flyby/osprey-flyby-978528-00000.flac",
+   "caption": "a tiltrotor aircraft passing close at low height, the deep proprotor beat rising and falling as it goes by"
+  },
+  {
+   "recording": "osprey",
+   "candidate": "osprey-shutdown/osprey-shutdown-875555-01260.flac",
+   "caption": "a tiltrotor aircraft shutting down, engines winding down and proprotors slowing, heard from the cabin"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-idle/c27j-idle-140398-03790.flac",
+   "caption": "a twin-engine turboprop transport aircraft on the ground at idle, two six-bladed propellers turning, a buzzing propeller tone about seventy times a second over turbine whine, outdoors"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-idle/c27j-idle-140398-03870.flac",
+   "caption": "a twin-engine turboprop transport aircraft on the ground at idle, two six-bladed propellers turning, a buzzing propeller tone about seventy times a second over turbine whine, outdoors"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-idle/c27j-idle-140398-03960.flac",
+   "caption": "a twin-engine turboprop transport aircraft on the ground at idle, two six-bladed propellers turning, a buzzing propeller tone about seventy times a second over turbine whine, outdoors"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-idle/c27j-idle-130803-01200.flac",
+   "caption": "a twin-engine turboprop transport aircraft on the ground at idle, two six-bladed propellers turning, a buzzing propeller tone about seventy times a second over turbine whine, outdoors",
+   "filter": "bandreject=f=9500:width_type=h:w=400"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-idle/c27j-idle-130803-01280.flac",
+   "caption": "a twin-engine turboprop transport aircraft on the ground at idle, two six-bladed propellers turning, a buzzing propeller tone about seventy times a second over turbine whine, outdoors",
+   "filter": "bandreject=f=9500:width_type=h:w=400"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-idle/c27j-idle-130803-01400.flac",
+   "caption": "a twin-engine turboprop transport aircraft on the ground at idle, two six-bladed propellers turning, a buzzing propeller tone about seventy times a second over turbine whine, outdoors",
+   "filter": "bandreject=f=9500:width_type=h:w=400"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-idle/c27j-idle-130803-03220.flac",
+   "caption": "a twin-engine turboprop transport aircraft on the ground at idle, two six-bladed propellers turning, a buzzing propeller tone about seventy times a second over turbine whine, outdoors",
+   "filter": "bandreject=f=9500:width_type=h:w=400"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-idle/c27j-idle-130803-03340.flac",
+   "caption": "a twin-engine turboprop transport aircraft on the ground at idle, two six-bladed propellers turning, a buzzing propeller tone about seventy times a second over turbine whine, outdoors",
+   "filter": "bandreject=f=9500:width_type=h:w=400"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-idle/c27j-idle-130803-03450.flac",
+   "caption": "a twin-engine turboprop transport aircraft on the ground at idle, two six-bladed propellers turning, a buzzing propeller tone about seventy times a second over turbine whine, outdoors",
+   "filter": "bandreject=f=9500:width_type=h:w=400"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-taxi/c27j-taxi-130803-00950.flac",
+   "caption": "a twin-engine turboprop transport aircraft taxiing, two six-bladed propellers, a buzzing propeller tone and turbine whine",
+   "filter": "bandreject=f=9500:width_type=h:w=400"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-taxi/c27j-taxi-130803-00080.flac",
+   "caption": "a twin-engine turboprop transport aircraft taxiing, two six-bladed propellers, a buzzing propeller tone and turbine whine",
+   "filter": "bandreject=f=9500:width_type=h:w=400"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-takeoff/c27j-takeoff-140398-04090.flac",
+   "caption": "a twin-engine turboprop transport aircraft at take-off power, the propellers roaring as it rolls, lifts off and climbs away"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-takeoff/c27j-takeoff-130803-02360.flac",
+   "caption": "a twin-engine turboprop transport aircraft at take-off power, the propellers roaring as it rolls, lifts off and climbs away",
+   "filter": "bandreject=f=9500:width_type=h:w=400"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-flyover/c27j-flyover-140398-04240.flac",
+   "caption": "a twin-engine turboprop transport aircraft passing overhead in flight, the six-bladed propellers buzzing about a hundred times a second, the pitch falling as it goes by"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-flyover/c27j-flyover-873927-00120.flac",
+   "caption": "a twin-engine turboprop transport aircraft passing overhead in flight, the six-bladed propellers buzzing about a hundred times a second, the pitch falling as it goes by"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-landing/c27j-landing-140398-04830.flac",
+   "caption": "a twin-engine turboprop transport aircraft landing and rolling out, propellers slowing"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-landing/c27j-landing-140398-04620.flac",
+   "caption": "a twin-engine turboprop transport aircraft landing and rolling out, propellers slowing"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-landing/c27j-landing-130803-02620.flac",
+   "caption": "a twin-engine turboprop transport aircraft landing and rolling out, propellers slowing",
+   "filter": "bandreject=f=9500:width_type=h:w=400"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-landing/c27j-landing-130803-02940.flac",
+   "caption": "a twin-engine turboprop transport aircraft landing and rolling out, propellers slowing",
+   "filter": "bandreject=f=9500:width_type=h:w=400"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-cabin/c27j-cabin-873927-00040.flac",
+   "caption": "inside the cabin of a twin-engine turboprop transport aircraft in flight, a steady propeller hum about a hundred times a second and engine drone through the hull"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-cabin/c27j-cabin-873927-00490.flac",
+   "caption": "inside the cabin of a twin-engine turboprop transport aircraft in flight, a steady propeller hum about a hundred times a second and engine drone through the hull"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-cabin/c27j-cabin-140398-06550.flac",
+   "caption": "inside the cabin of a twin-engine turboprop transport aircraft in flight, a steady propeller hum about a hundred times a second and engine drone through the hull"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-cabin/c27j-cabin-140398-07330.flac",
+   "caption": "inside the cabin of a twin-engine turboprop transport aircraft in flight, a steady propeller hum about a hundred times a second and engine drone through the hull"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-cabin/c27j-cabin-1007438-00055.flac",
+   "caption": "inside the cabin of a twin-engine turboprop transport aircraft in flight, a steady propeller hum about a hundred times a second and engine drone through the hull"
+  },
+  {
+   "recording": "c27j",
+   "candidate": "c27j-cabin/c27j-cabin-873927-00170.flac",
+   "caption": "inside the cabin of a twin-engine turboprop transport aircraft in flight, a steady propeller hum about a hundred times a second and engine drone through the hull"
+  }
+ ]
+}

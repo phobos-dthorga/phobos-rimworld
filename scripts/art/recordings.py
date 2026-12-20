@@ -22,6 +22,16 @@ passes such a source over. A source may carry its own "licence" (CC0, CC BY 4.0)
 build (20 Nov 2026, the Thane T400): a manifest's "builds" make a candidate from stretches of its sources, each lowered by a factor
 (pitch and speed together, as a slower, bigger engine) and mixed at a gain, for a machine no open recording exists of. Its record
 credits every source it uses and says it was built, a simplification.
+
+dataset (20 Dec 2026, the sound LoRA pilot, docs/development/sound-lora-pilot.md): a dataset manifest
+(assets/phobos-sounds/lora/<name>.json) names cuts already made by cut, each with a caption and an optional ffmpeg repair, and
+writes them as a training set for Stability's train_lora.py: each clip as FLAC beside a same-named .txt caption (the trigger word
+first, then the caption, then "Length: N seconds"), under the LoRA work folder (loraWorkPath, never synced or committed), with a
+manifest.json there giving each clip's hash, source, credit and licence. It refuses a clip whose licence is not public domain or
+CC0 (the owner's card sl-own-picks: CC BY may ship as a sound, but no credit can follow a sound into a model's weights), a clip the
+listening page flagged as clipped, and a clip whose cut note says to listen for voices (no voice detector is installed).
+
+    python scripts/art/recordings.py dataset assets/phobos-sounds/lora/sound-aircraft-v1.json
 """
 import argparse
 import hashlib
@@ -220,9 +230,69 @@ def cut(manifest_path):
     print(f'{made} cuts under {folder / "candidates"}; next: python scripts/art/sound_review.py "{folder / "candidates"}"')
 
 
+TRAINABLE_LICENCE = re.compile(r'public\s+domain|\bCC0\b', re.I)
+UNTRAINABLE_LICENCE = re.compile(r'\bCC[ -]?BY\b', re.I)
+VOICE_NOTE = re.compile(r'voice', re.I)
+
+
+def trainable(licence):
+    """Public domain or CC0, and nothing that asks for a credit a model's weights cannot carry (CC BY)."""
+    return bool(licence) and bool(TRAINABLE_LICENCE.search(licence)) and not UNTRAINABLE_LICENCE.search(licence)
+
+
+def dataset_refusal(record, flags):
+    """Why a cut may not train, or None. record: the cut's .json; flags: the listening page's flag codes for it."""
+    if not trainable(record.get('licence', '')):
+        return f'licence "{record.get("licence", "")}" is not public domain or CC0'
+    if 'clipped' in flags:
+        return 'the listening page flagged it clipped'
+    if VOICE_NOTE.search(record.get('note', '')):
+        return 'its note says to listen for voices, and no voice detector is installed'
+    return None
+
+
+def caption_text(trigger, caption, seconds):
+    return f'{trigger}, {caption.strip().rstrip(".")}. Length: {int(round(float(seconds)))} seconds'
+
+
+def dataset(manifest_path):
+    manifest = json.loads(Path(manifest_path).read_text(encoding='utf-8'))
+    exe = find_ffmpeg()
+    out_dir = Path(art_paths.lora_work_root()) / manifest['name'] / 'dataset'
+    out_dir.mkdir(parents=True, exist_ok=True)
+    reviews, written, refused = {}, [], []
+    for clip in manifest['clips']:
+        folder = art_paths.work('recordings', clip['recording'], 'candidates')
+        if clip['recording'] not in reviews:
+            review = folder / 'sound-review.json'
+            reviews[clip['recording']] = json.loads(review.read_text(encoding='utf-8'))['candidates'] if review.is_file() else {}
+        src = folder / clip['candidate']
+        record = json.loads(src.with_suffix('.json').read_text(encoding='utf-8'))
+        flags = [f['code'] for f in reviews[clip['recording']].get(clip['candidate'], {}).get('flags', [])]
+        why = dataset_refusal(record, flags)
+        if why:
+            refused.append((clip['candidate'], why))
+            continue
+        stem = src.stem  # role-source-start: already names the aircraft
+        out = out_dir / f'{stem}.flac'
+        repair = ['-af', clip['filter']] if clip.get('filter') else []
+        subprocess.run([exe, '-v', 'error', '-y', '-i', str(src)] + repair + ['-c:a', 'flac', str(out)], check=True)
+        text = caption_text(manifest['trigger'], clip['caption'], record['seconds'])
+        out.with_suffix('.txt').write_text(text, encoding='utf-8')
+        written.append({'clip': out.name, 'sha256': sha256_file(out), 'caption': text, 'from': f'{clip["recording"]}/{clip["candidate"]}',
+                        'filter': clip.get('filter', ''), 'source_page': record['source_page'], 'credit': record['credit'],
+                        'licence': record['licence'], 'source_sha256': record.get('source_sha256', '')})
+    (out_dir.parent / 'manifest.json').write_text(json.dumps({'name': manifest['name'], 'trigger': manifest['trigger'],
+        'from': str(manifest_path), 'made': time.strftime('%Y-%m-%d %H:%M'), 'clips': written,
+        'refused': [{'candidate': c, 'why': w} for c, w in refused]}, indent=1, ensure_ascii=False), encoding='utf-8')
+    for c, w in refused:
+        print(f'refused {c}: {w}')
+    print(f'{len(written)} clips with captions in {out_dir}; {len(refused)} refused')
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    parser.add_argument('command', choices=('fetch', 'import', 'cut', 'build'))
+    parser.add_argument('command', choices=('fetch', 'import', 'cut', 'build', 'dataset'))
     parser.add_argument('manifest')
     parser.add_argument('--record', action='store_true', help='fetch: write each file\'s SHA-256 into the manifest')
     args = parser.parse_args(argv)
@@ -232,6 +302,8 @@ def main(argv=None):
         import_local(args.manifest, args.record)
     elif args.command == 'build':
         build(args.manifest)
+    elif args.command == 'dataset':
+        dataset(args.manifest)
     else:
         cut(args.manifest)
 
