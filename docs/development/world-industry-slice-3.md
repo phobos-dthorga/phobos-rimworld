@@ -1,10 +1,12 @@
 # World industry, slice 3: towns act (plan, 18 Dec 2026)
 
-**Status (18 Dec 2026):** a plan only; nothing of slice 3 is built. Written on the owner's word of 18 Dec 2026: "Write a plan for world
+**Status (20 Dec 2026):** **the owner gave the go for slice 3 on 20 Dec 2026** [O], by starting the session that builds piece 0 from
+its button; the go is recorded in `config/designs/wi.json`, which says piece by piece what is built. **Piece 0 is built**: D'thorga
+Industry 0.1.0, the mod's frame (slice `wi-s3.0`); pieces 1 to 7 are still to come. The plan was written on the owner's word of 18 Dec 2026: "Write a plan for world
 industry slice 3, 'Towns act' ... Plan only, no building". Each piece is built on the owner's go. **The owner answered all seven `wi3-`
 cards the same night** ([the answers](#the-owners-answers-18-dec-2026)): six as the agent leaned; **slice 3 is built after slice 2's
 pieces 1 and 6** (prices, and deals felt in towns' fortunes); and halls come in **small, medium and large**. **Both are built** (piece 1, Framework
-0.779.0; piece 6, Framework 0.783.0 and Signals and Society 0.520.0, 18 Dec 2026), so slice 3 waits only for the owner's go.
+0.779.0; piece 6, Framework 0.783.0 and Signals and Society 0.520.0, 18 Dec 2026), so nothing held slice 3 back once the owner gave the go.
 
 **The answer, in one go:** slice 3 starts **D'thorga Industry** and gives towns a mind of their own. Towns look at their goods once a
 quadrum, and now and then build, grow or close a **hall inside the town** (a tannery, a foundry, a gunsmith), paid from **a purse of their
@@ -128,6 +130,9 @@ in the same change (`src/AGENTS.md`). The gate passes before each commit. Versio
 | 6. You can push | IN7, IN8 | Industry, Signals and Society | Yes, on your order | Piece 4 |
 
 ### Piece 0: the mod's frame (D'thorga Industry 0.1.0)
+
+**Built** (D'thorga Industry 0.1.0, 20 Dec 2026). Its settings class is empty, so the mod has no settings window yet; the
+section **Towns act** comes with the pieces that use it. No Workshop preview picture yet: its tries are being made for the owner to pick.
 
 The files in [its setup](#its-setup-piece-0), with settings that do nothing yet and a changelog that says so for players. **Rules:**
 `mods/AGENTS.md` (package ID, brand, About), `external/phobos-modkit/rules/brand.md` ("dthorga" on every public page),

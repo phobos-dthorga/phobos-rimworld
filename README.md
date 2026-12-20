@@ -19,8 +19,9 @@ build first and what to press, with pictures, a chapter per mod.
 [D'thorga Medical](mods/PhobosMedical/README.md), [D'thorga Factory Additions](mods/PhobosFactoryAdditions/README.md),
 [D'thorga Patches](mods/PhobosPatches/README.md), [D'thorga Farming](mods/PhobosFarming/README.md),
 [D'thorga Chemistry](mods/PhobosChemistry/README.md), [D'thorga Weather](mods/PhobosWeather/README.md),
-[D'thorga Water Tap](mods/PhobosWaterTap/README.md), [D'thorga Signals and Society](mods/PhobosRadioFramework/README.md)
-and [D'thorga Submarines](mods/PhobosSubmarines/README.md), which is only begun.
+[D'thorga Water Tap](mods/PhobosWaterTap/README.md), [D'thorga Signals and Society](mods/PhobosRadioFramework/README.md),
+[D'thorga Submarines](mods/PhobosSubmarines/README.md), which is only begun, and [D'thorga Industry](mods/PhobosIndustry/README.md),
+which is only its frame so far.
 What each one does, what it needs and how they depend on one another is in
 [the player guide's table and diagram](docs/player-guide/README.md#the-mods).
 

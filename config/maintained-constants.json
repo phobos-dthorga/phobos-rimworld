@@ -363,6 +363,42 @@
         "Change the built date on the Version line of mods/PhobosWeather/README.md."
       ]
     },
+    "PhobosIndustry.version": {
+      "type": "version",
+      "parts": 3,
+      "value": "0.1.0",
+      "description": "D'thorga Industry's version: About.xml, its project, its ModVersion constant, both READMEs and its Workshop page",
+      "targets": [
+        {
+          "path": "mods/PhobosIndustry/About/About.xml",
+          "pattern": "<modVersion>(?P<value>[0-9.]+)</modVersion>"
+        },
+        {
+          "path": "src/PhobosIndustry/PhobosIndustry.csproj",
+          "pattern": "<Version>(?P<value>[0-9.]+)</Version>"
+        },
+        {
+          "path": "src/PhobosIndustry/IndustryMod.cs",
+          "pattern": "public const string ModVersion = \"(?P<value>[0-9.]+)\";"
+        },
+        {
+          "path": "docs/README.md",
+          "pattern": "\\| \\*\\*D'thorga\\ Industry\\*\\* \\| (?P<value>[0-9.]+) \\|"
+        },
+        {
+          "path": "mods/PhobosIndustry/README.md",
+          "pattern": "^Version (?P<value>[0-9.]+), built"
+        },
+        {
+          "path": "workshop/PhobosIndustry/page.bbcode",
+          "pattern": "^\\[b\\]Version:\\[/b\\] (?P<value>[0-9.]+)$"
+        }
+      ],
+      "review": [
+        "Write the version's entry in mods/PhobosIndustry/CHANGELOG.md (an Unreleased section, then a dated Draft entry).",
+        "Change the built date on the Version line of mods/PhobosIndustry/README.md."
+      ]
+    },
     "PhobosSubmarines.version": {
       "type": "version",
       "parts": 3,

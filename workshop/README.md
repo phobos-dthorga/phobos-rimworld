@@ -17,6 +17,7 @@ changelog.
 | D'thorga Water Tap | [PhobosWaterTap/page.bbcode](PhobosWaterTap/page.bbcode) |
 | D'thorga Weather | [PhobosWeather/page.bbcode](PhobosWeather/page.bbcode) |
 | D'thorga Submarines | [PhobosSubmarines/page.bbcode](PhobosSubmarines/page.bbcode) |
+| D'thorga Industry | [PhobosIndustry/page.bbcode](PhobosIndustry/page.bbcode) |
 
 - **Page rules** (phobos-modkit's `docs/workshop-publishing.md`): a page opens with `[h1]` and the About file's name, a
   `[b]Version:[/b]` line and a `[b]Publication status:[/b]` line; it holds no ASCII double quotes or backslashes (typographic

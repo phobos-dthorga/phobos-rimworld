@@ -209,7 +209,10 @@
       "id": "wi-s3",
       "name": "Towns act: the initiative kit, a town's purse and halls inside towns; D'thorga Industry begins",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-20",
+        "words": "The owner's button for the session building piece 0, D'thorga Industry's frame: the go for slice 3"
+      },
       "after": [
         "wi-s1"
       ],
@@ -218,6 +221,17 @@
         "IN46"
       ],
       "pieces": [
+        {
+          "id": "wi-s3.0",
+          "name": "D'thorga Industry's frame: the mod, its project, its product row, its Workshop draft, its index lines and README",
+          "rows": [],
+          "built": [
+            {
+              "mod": "D'thorga Industry",
+              "version": "0.1.0"
+            }
+          ]
+        },
         {
           "id": "wi-s3.1",
           "name": "One rule for a plan's life, the attack planner moved onto it",
