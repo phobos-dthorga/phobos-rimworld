@@ -68,8 +68,12 @@
       "name": "Measure: a cost line for each kind of machine",
       "touches": ["src/PhobosFramework/Machines/", "record: docs/development/machine-systems.md"],
       "state": "firm",
-      "waits": ["the owner's go for each new recording: a chipper at work, a running computer, a generator hall and a Chemistry works"],
-      "rows": ["MS15"]
+      "waits": ["the owner's go for the timing labels and the report (cards ms-s6-parting, ms-s6-report, ms-s6-reading)", "the owner's go for each new recording: a chipper at work, a running computer, a generator hall and a Chemistry works"],
+      "rows": ["MS15"],
+      "pieces": [
+        {"id": "ms-s6.1", "name": "A timing label for each kind of machine, the missing sections, and one Framework report a tool reads", "rows": ["MS15"]},
+        {"id": "ms-s6.2", "name": "The owner's timing runs on their save, and a cost line for each kind in the record", "rows": ["MS15"]}
+      ]
     },
     {
       "id": "ms-s7",

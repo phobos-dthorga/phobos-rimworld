@@ -1,6 +1,6 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (20 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s8): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; slice 4 built (Framework 0.812.0: Chemistry's works as one kind of building machine, with one log, one alert and one mending rule: [as built](#step-3-as-built)); a works' readings made quantities of the model, with a Machine tab (Framework 0.831.0, the owner's card ms-plant-readings-as-quantities: [as built](#readings-as-quantities-as-built)); noise and slice 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
+**Status (20 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s8): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; slice 4 built (Framework 0.812.0: Chemistry's works as one kind of building machine, with one log, one alert and one mending rule: [as built](#step-3-as-built)); a works' readings made quantities of the model, with a Machine tab (Framework 0.831.0, the owner's card ms-plant-readings-as-quantities: [as built](#readings-as-quantities-as-built)); step 4, a cost line for each kind of machine, is planned and waits for the owner's go (slice ms-s6, 20 Dec 2026: [planned](#step-4-planned-a-cost-line-for-each-kind-of-machine-slice-ms-s6-20-dec-2026)); noise and slice 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
 agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring.
 
 **The owner's words**, 11 Dec 2026: "I wish to explore the idea of giving buildings the ability to work much like our vehicles do already with
@@ -152,7 +152,7 @@ flowchart LR
 | MS12 | **Reactions as one system kind** | `ProcessPlant` runs inside the model as one kind of system | **Lets** a building have a motor and a reaction both | C# | Low: the plant tests hold it |
 | MS13 | **Heat for any machine** | [MH1 to MH8](computers-kit.md#heat-for-any-machine-mh1-to-mh8) as one system of the model [O, 12 Dec 2026] | As MH1 to MH8 | XML on MS4 | As MH4 |
 | MS14 | **The first machines** | Power and the chipper [O, 12 Dec 2026]: the radioisotope generator, standby batteries and generator sets, with the power-net ledger, and the wood chipper (GZ22): motor, blades that dull, noise | **Lets** the model be tried on real machines | XML, mostly | As each |
-| MS15 | **Measured first** | `PhobosTiming` sections for the machine comp and the ledger; a cost line for each machine kind in this record | **Stops** widening without figures | C# | None |
+| MS15 | **Measured first** | `PhobosTiming` sections for the machine comp and the ledger; a cost line for each machine kind in this record. Planned as six pieces, MS15a to MS15f ([step 4 planned](#step-4-planned-a-cost-line-for-each-kind-of-machine-slice-ms-s6-20-dec-2026)) | **Stops** widening without figures | C#; nothing outside dev mode | None |
 
 ## Risk and settings
 
@@ -550,13 +550,50 @@ The owner, the same day: "You know me, I always go all-in where it's reasonable"
 | **1. What the excavator needs** (**built**, Framework 0.784.0: [as built](#step-1-as-built)) | **The look's cost first** ([above](#what-it-costs-now)); then sound, sound loop and fleck effects into the core; hydraulics as [one body for both sides](vehicle-working-machines.md#one-body-two-kinds-of-machine); wearing tools; the balance rule; one question for *power to work* in place of reading hydraulic supply | Nothing | Talus, Kelly and Datum work as before on the shared body, and one building (the dock gate) carries it too |
 | **2. Finish slice 3** (**built**, Framework 0.795.0: [as built](#step-2-as-built)) | Radioisotope generators, standby batteries; **building upgrades that can change a machine's parameters**, by the words fittings already use, every saved name kept | Nothing; the upgrade part helps every later row | An upgrade moves a reading on a building's Machine tab |
 | **3. Slice 4** (**built**, Framework 0.812.0: [as built](#step-3-as-built)) | Plants as one kind of system: one log, one alert, one mending rule; the painted cutaway stays | Nothing: the owner said on 20 Dec 2026 that the tank farm has settled | The plant tests pass unchanged, and a save from before loads the same |
-| **4. Measure** | A cost line for each kind of machine. **The starting recording is made** (18 Dec 2026); the kinds it lacks need another | The owner's go for each new recording | Figures in this record |
+| **4. Measure** (**planned**, slice ms-s6: [step 4 planned](#step-4-planned-a-cost-line-for-each-kind-of-machine-slice-ms-s6-20-dec-2026)) | A cost line for each kind of machine. **The starting recording is made** (18 Dec 2026); the kinds it lacks need another | The owner's go, for the timing labels and for each new recording | Figures in this record |
 | **5. The candidates** | The "after measuring" rows, in their order above, radio last | Step 4 | Each has a cost line, or a reason it was dropped |
 
 - **The excavator waits for step 1 only.** Steps 2 and 3 can run beside it in other sessions.
 - **Step 4 may come first at any time**, and the sooner the better. The next recording wants a chipper at work, a running computer and a generator hall on the map, and a Chemistry works
   at work, since those are the kinds with no figure.
 - **Each step moves its own saved names carefully**: read the old key, write the new place, never drop a reading.
+
+### Step 4 planned: a cost line for each kind of machine (slice ms-s6, 20 Dec 2026)
+
+Planned from the handoff of 20 Dec 2026; **not built, and waiting for the owner's go** (the slice is `ms-s6` in `config/designs/ms.json`). It carries out
+MS15. Three questions are cards (`ms-s6-parting`, `ms-s6-report`, `ms-s6-reading`), each with the agent's lean.
+
+**Why a recording alone cannot give the lines** [code]: the profiler `perf.py` samples stacks, and every building machine runs the same code
+(`CompPhobosMachine.Look`, then `MachineSystemWorker.Advance`). A chipper, a computer and a generator hall differ only in their Def, which no stack shows,
+so the 20 Dec recording could say "vehicles and buildings together" and no more. The game's own timing, `PhobosTiming`, can part them, but today it has
+one label for every building machine ("machine rare tick") and none at all for Chemistry's works, the submarine's air plant or the Fossor's digging.
+
+**What already has a timing section** [code, 20 Dec 2026]: "machine rare tick" (every building machine's look), "power-net ledger", "computer jobs",
+"data network", "data store", "radio net", and the vehicles' own ("vehicle rare tick / full", "/ lite", "/ in flight", "vehicle pipes" and others).
+The only way to read them is the Vehicle Framework's dev action "Vehicle systems: timing report", which writes them to the log.
+
+| Piece | What it does | Where |
+| --- | --- | --- |
+| **MS15a. A label for each kind** | The building comp's look is timed under "machine look / " and the machine's kind, worked out once when it spawns, so no text is made at a look. Which kind is the card `ms-s6-parting` | `CompPhobosMachine.cs`, `BuildingMachineDefs.cs` |
+| **MS15b. The sections still missing** | "plant look" around Chemistry's works (`CompPhobosPlant`, resting and working apart: "plant look / at rest", "/ working"), "air plant" around the submarine's air and water machines, "digging" around the Fossor's dig and quarry steps, "standby power" around its look | `Plants/`, `CompPhobosAirPlant.cs`, `Digging.cs`, `Power/` |
+| **MS15c. How long, and how many** | The timing remembers the game tick it was reset at, and the report states the ticks it covers and how many machines of each kind stood on the maps, so a line reads as **ms a tick for the kind, and µs a look for one machine** | `Debug/PhobosTiming.cs` |
+| **MS15d. One report in the Framework** | A Framework dev action, "Machines: timing report" (and "Machines: reset timing"), so buildings are measured without the Vehicle Framework; the vehicles' report keeps its name and adds its vehicle counts. How the block leaves the game is the card `ms-s6-report` | `Debug/` |
+| **MS15e. A tool reads it** | A shared tool in phobos-modkit reads the timing block from the owner's log into a table, a line a kind, against the 0.05 ms budget lines; game-free, since any game of ours that prints the same block can use it. **It goes to phobos-modkit first** (the rule for shared tools) | phobos-modkit; `scripts/AGENTS.md`'s table |
+| **MS15f. The cost lines here** | A table in this record, a line for each kind (vehicles full, lite and in flight; chipper; computers; generator hall; radioisotope generator; standby batteries; standby power; works at rest and working; air plant; Fossor digging; the ledger; data network and store), with the save, the version and the count of each | This record |
+
+- **Cost of the timing itself** [code]: nothing for a player. `PhobosTiming.Measure` is an empty struct unless dev mode is on, so every new label costs one
+  bool test outside dev mode, as the existing ones do. In dev mode, a dictionary lookup and a few additions a look.
+- **What changes in play**: nothing. No setting is added, removed or given a new default. No saved name changes, and nothing new is saved (the timing
+  is never saved).
+- **What the owner does** (the card `ms-s6-reading` says how): with dev mode on, play the save with the kinds working, then one dev action click. **No
+  timing figure needs anything attached to the game**; only a `perf.py` recording does, and that is asked for first, as always.
+- **The scene each figure wants** [from the recordings of 18 and 20 Dec 2026]: the chipper chipping, a computer running a job, a generator hall giving
+  power, a Chemistry works at work and at rest, the Fossor digging or quarrying, a cold map (to see Framework 0.804.6's fix to the cold-start alert),
+  and a recording after Framework 0.804.7 (the basins' cut). A kind not on the save gets "not on the map", never a guessed figure.
+- **The cost limit** comes after, as the owner chose on 12 Dec 2026 ("Measure first, set it after"): once the lines are in, a card offers a limit with
+  the figures beside it. **Slices ms-s5 and ms-s8 wait for those lines.**
+- **What a next game would need**: the timing block's shape (a label, total ms, calls, average and worst) and the tool are game-free; each game names its
+  own labels and writes the block its own way.
 
 ### Looking a few generations ahead
 

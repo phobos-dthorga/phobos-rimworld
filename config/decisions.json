@@ -24,6 +24,93 @@
         "sub-s12"
       ],
       "asked": "2026-12-20"
+    },
+    {
+      "id": "ms-s6-parting",
+      "question": "How finely should the machine timing part our buildings: by a kind word each machine's Def gives, by each building Def, or by the code that runs it?",
+      "context": "Slice ms-s6 (MS15a). Today every building machine is timed under one label, \"machine rare tick\", and a recording cannot tell a chipper from a computer or a generator hall, since they run the same code. The cost lines want one line for each kind of machine.",
+      "options": [
+        {
+          "id": "kind-word",
+          "label": "A kind word, the Def's name when there is none",
+          "detail": "An optional short word in the machine's Def (\"chipper\", \"computer\", \"generator hall\"); a Def without one is timed under its own name. A few lines, read as the cost-line table reads"
+        },
+        {
+          "id": "each-def",
+          "label": "Each building Def its own line",
+          "detail": "No new field; every kind of building is its own line (a small and a large hall apart), grouped by hand afterwards"
+        },
+        {
+          "id": "by-code",
+          "label": "By the code that runs it",
+          "detail": "One line for each system worker (motor, heat, generator); no Def change, but a chipper and a hall share their motor's line"
+        }
+      ],
+      "lean": "kind-word",
+      "why": "The record's table is by kind, so the log should be too; falling back to the Def's name means a machine nobody tagged still gets a line of its own, never hidden in another's",
+      "from": "docs/development/machine-systems.md",
+      "slices": [
+        "ms-s6"
+      ],
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "ms-s6-report",
+      "question": "How should the timing figures leave the game: one dev-action click, or written to the log by themselves while dev mode is on?",
+      "context": "Slice ms-s6 (MS15d). The timing only runs with dev mode on, and today it reaches the log only through the Vehicle Framework's dev action \"Vehicle systems: timing report\". The plan gives the Framework its own report, so buildings are measured without the Vehicle Framework.",
+      "options": [
+        {
+          "id": "one-click",
+          "label": "One dev-action click",
+          "detail": "\"Machines: timing report\" and \"Machines: reset timing\", as the vehicles have; you click once when you have played long enough"
+        },
+        {
+          "id": "by-itself",
+          "label": "Written by itself",
+          "detail": "Every in-game day while dev mode is on, the block goes to the log with no click; more lines in your log"
+        },
+        {
+          "id": "both",
+          "label": "Both",
+          "detail": "The click, and a block written by itself at each autosave while dev mode is on"
+        }
+      ],
+      "lean": "one-click",
+      "why": "A timing run is something you start on purpose, so one click at its end is little to ask, and it keeps your log free of blocks nobody asked for",
+      "from": "docs/development/machine-systems.md",
+      "slices": [
+        "ms-s6"
+      ],
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "ms-s6-reading",
+      "question": "How should the cost lines be measured: timing alone in your own play, timing with one recording beside it, or a test colony built for it?",
+      "context": "Slice ms-s6 (MS15f). The kinds with no figure yet are the chipper at work, a running computer, a generator hall, a Chemistry works at work, the Fossor digging, and a cold map. The timing needs only dev mode on and no tool attached to the game; a perf.py recording attaches, so it is asked for each time.",
+      "options": [
+        {
+          "id": "timing-and-one",
+          "label": "Timing in your play, and one recording",
+          "detail": "Play your save with dev mode on and the kinds working, click the report; once, a 60 s recording beside it, to check the timing and the profiler agree"
+        },
+        {
+          "id": "timing-only",
+          "label": "Timing alone",
+          "detail": "No recording at all: nothing attaches to your game, and the profiler's view is left to the recordings already made"
+        },
+        {
+          "id": "test-colony",
+          "label": "A test colony",
+          "detail": "A dev-mode map with one of each machine placed and working, apart from your save; the figures are clean but are not your game's"
+        }
+      ],
+      "lean": "timing-and-one",
+      "why": "Your save, with its 360 mods, is the honest best case for players, and the timing parts the kinds even when they all run at once; one recording checks that the timing's figures agree with the profiler's, after which timing alone is enough",
+      "from": "docs/development/machine-systems.md",
+      "slices": [
+        "ms-s6"
+      ],
+      "asked": "2026-12-20"
     }
   ]
 }
