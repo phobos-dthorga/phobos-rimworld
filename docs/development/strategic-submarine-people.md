@@ -55,6 +55,20 @@ it; a queued operation counts as worsening; the warning sits in her inspect text
 upgrade of her air plant (PE33 halves exposure with it; nothing fits one yet), **Commit to the sea** (PE34) and sending someone home (PE35), which
 need her casing and her ways ashore (SB11).
 
+**Slice `sub-pe-s5` is built** (20 Dec 2026), in D'thorga Signals and Society 0.533.0: SB35 and PE26 to PE30, by `SeaLetters`
+(`Services/SubmarineLetters.cs`) and the game-free `SeaLetterRule`. Once a game day, for each colonist aboard one of the colony's boats with
+a VLF receiver, away from home: a week after the last, their closest person at home (family, lover or partner, or a friend of opinion 20 or
+more, alive on a home map) writes **one letter, sixty words at most**, from the game's tales since the last (a birth, a wedding, new lovers, a
+raid or great threat, someone recruited, an animal bonded or tamed, a long piece of work or research done), "all is well" for a quiet week;
+nothing is written with nobody at home. It goes on the VLF timetable as a letter for that person (`VlfItem.forPawn`), and only they read it
+(**a letter from my people at home**, +5). **Bad news** (a death of someone close, or a breakup) is kept at the station and told by a letter to
+the player when the colonist is back home, as the boat's "Turn for home" is not built yet (card `pe-turn-for-home`); the game's own thought
+for a death still reaches them at once (card `pe-bad-news-thought`). Answers wait aboard; **Send the mail**, on her convoy, sends them when no
+boat of it is under with masts down, and each writer gets **word from them at sea** (+4); after two weeks without word their people at home
+get **no word from them at sea**, from -1 to -3 by six weeks. The sending is not yet heard by anyone else (SB40; card `pe-mail-heard`).
+Another faction's boat writes and hears nothing (PE30). Behind **Letters from home for those at sea** (new, on) in Signals and Society's
+settings. A "harvest in" (PE26) is not told: the game keeps no tale of it.
+
 **Designed (18 Dec 2026).** It is Part E (SB32 to SB37) of [the strategic
 submarine](strategic-submarine.md#part-e-her-people-sb32-to-sb37), which the owner opened for building toward feature-complete on
 16 Dec 2026 ("I really wish to get my Typhoon-like submarine mod as feature-complete as soon as possible"). It also designs the watch

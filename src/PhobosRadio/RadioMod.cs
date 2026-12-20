@@ -23,6 +23,11 @@ public class RadioSettings : ModSettings
     /// <summary>What one map cell measures. Changing it mid-save changes every path and feedline loss.</summary>
     public float metresPerCell = 1f;
     public bool inTouchThought = true;
+    /// <summary>
+    /// Letters from home for the colony's people at sea, by the VLF timetable, and their answers from periscope depth (Radio 0.533.0; PE26 to PE30,
+    /// slice sub-pe-s5): on, as a mood detail of low risk; never life.
+    /// </summary>
+    public bool seaLetters = true;
     /// <summary>Whether the radio terminal's computer counts as a noise source (Radio 0.5.0; on, the owner's choice of 24 Nov 2026).</summary>
     public bool terminalNoise = true;
     /// <summary>Whether the radio desk shows a Waterfall tab too (Radio 0.6.0; off, the owner's choice of 24 Nov 2026).</summary>
@@ -494,6 +499,7 @@ public class RadioSettings : ModSettings
         Scribe_Values.Look(ref displayMode, "displayMode", DisplayMode.Plain);
         Scribe_Values.Look(ref metresPerCell, "metresPerCell", 1f);
         Scribe_Values.Look(ref inTouchThought, "inTouchThought", true);
+        Scribe_Values.Look(ref seaLetters, "PhobosRadio_SeaLetters", true);
         Scribe_Values.Look(ref terminalNoise, "terminalNoise", true);
         Scribe_Values.Look(ref deskWaterfall, "deskWaterfall", false);
         Scribe_Values.Look(ref stationBatteriesWear, "stationBatteriesWear", true);
@@ -879,6 +885,7 @@ public class RadioMod : SettingsBookMod
         list.Section("PhobosRadio_SectionMood".Translate());
         list.Check("PhobosRadio_SettingInTouchThought".Translate(), ref s.inTouchThought, Defaults.inTouchThought,
             "PhobosRadio_SettingInTouchThoughtDesc".Translate());
+        list.Check("PhobosRadio_SettingSeaLetters".Translate(), ref s.seaLetters, Defaults.seaLetters, "PhobosRadio_SettingSeaLettersDesc".Translate());
         // Radio 0.63.0: colonists talk on the air by themselves, on until turned off.
         list.Section("PhobosRadio_SectionTalk".Translate());
         list.Check("PhobosRadio_SettingTalkOnAir".Translate(), ref s.talkOnAir, Defaults.talkOnAir, "PhobosRadio_SettingTalkOnAirDesc".Translate());

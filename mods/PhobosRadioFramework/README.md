@@ -9,7 +9,7 @@ pals, savings and loans, joint research, help from other factions, client states
 
 One of House D'thorga's mods (also spelt dthorga). Formerly D'thorga Radio Framework.
 
-Version 0.532.0, built 20 December 2026 for House D'thorga.
+Version 0.533.0, built 20 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -231,6 +231,7 @@ In **Options > Mod settings > D'thorga Radio Framework**, laid out like the othe
 | --- | --- | --- |
 | Metres per map cell | What one map cell measures. **Decide before you start a colony**: changing it later changes every distance and coax loss, so links that worked may stop. 1 m matches the furniture, about 26 m matches walking speed | 1 (0.5 to 30) |
 | "In touch with home" mood for colonists whose radio reaches a base station | A small mood bonus for a free colonist wearing a hand-held with a working link to a base station. Off keeps the radios a pure readout | On |
+| Letters from home for those at sea | Each week, someone close at home writes to each colonist aboard a submarine or boat with a VLF receiver, from what happened at home; bad news is kept until they are back. Their answers wait until she sends the mail from periscope depth, and after two weeks without word, home misses them | On |
 | Show the waterfall on the radio desk | Gives the radio desk the radio terminal's Waterfall tab: each colonist's radio as a streak over the noise it hears | Off |
 | Strange signals at night | **Anomaly only.** Now and then at 02:00 a colonist listening hears something that should not be there: a numbers station, a voice on a band the night has closed, a call from a radio operator who died. More often as the monolith wakes. Mood only | Off |
 | Colonists talk on the radio by themselves | Colonists with a hand-held in touch chat across the map now and then (most often when working alone), call someone close who is away in a caravan in the evening, and keep a colonist in bed company through the night. A colonist's hand-held lights the station's lamp only while they really talk. Off, the radio is quiet as before | On |

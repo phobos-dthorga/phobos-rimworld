@@ -2,6 +2,83 @@
   "schemaVersion": 1,
   "decisions": [
     {
+      "id": "pe-turn-for-home",
+      "question": "When should bad news kept at the station reach a colonist at sea?",
+      "context": "Slice sub-pe-s5 (PE28) keeps a death of someone close, or a breakup, at the station. The owner's card pe-bad-news said held until she turns for home, but her window has no Turn for home yet, so the news is told by a letter when the colonist is back home.",
+      "options": [
+        {
+          "id": "home-for-now",
+          "label": "When they are home, for now",
+          "detail": "As built, until Turn for home exists; then when she turns for home"
+        },
+        {
+          "id": "last-week",
+          "label": "In the last week of her planned days",
+          "detail": "As PE28 also said, once her planned days exist"
+        },
+        {
+          "id": "at-once",
+          "label": "At once",
+          "detail": "Bad news goes as any other letter"
+        }
+      ],
+      "lean": "home-for-now",
+      "why": "It keeps the owner's answer as close as what is built allows, and moves to Turn for home when that is built",
+      "from": "docs/development/strategic-submarine-people.md",
+      "slices": [
+        "sub-pe-s5"
+      ],
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "pe-bad-news-thought",
+      "question": "Should the game's own grief for a death wait with the kept letter, for a colonist at sea?",
+      "context": "Slice sub-pe-s5 (PE28) keeps the letter of a death, but the game gives its own thought for a death of someone close at once, to anyone of the colony wherever they are. Holding it back needs a patch on how the game hands out those thoughts.",
+      "options": [
+        {
+          "id": "patch-to-wait",
+          "label": "Make it wait",
+          "detail": "A patch holds the game's death thoughts for someone at sea until the kept letter is told"
+        },
+        {
+          "id": "leave-it",
+          "label": "Leave the game's own",
+          "detail": "As built: the grief comes at once; only the letter waits"
+        }
+      ],
+      "lean": "patch-to-wait",
+      "why": "Otherwise they grieve for a death nobody told them of, which the kept letter is meant to spare them",
+      "from": "docs/development/strategic-submarine-people.md",
+      "slices": [
+        "sub-pe-s5"
+      ],
+      "asked": "2026-12-20"
+    },
+    {
+      "id": "pe-mail-heard",
+      "question": "Should sending the mail be heard by others, as SB40 says a transmission is?",
+      "context": "Slice sub-pe-s5 (PE29) sends her crew's answers from periscope depth with Send the mail. PE29 said sending is a transmission and can be heard (SB40); nothing hears it yet.",
+      "options": [
+        {
+          "id": "when-sb40",
+          "label": "When SB40 is built",
+          "detail": "The mail counts as a transmission once her signals can be heard"
+        },
+        {
+          "id": "never",
+          "label": "Never",
+          "detail": "Mail goes unheard"
+        }
+      ],
+      "lean": "when-sb40",
+      "why": "One rule for every transmission of hers, built once with SB40",
+      "from": "docs/development/strategic-submarine-people.md",
+      "slices": [
+        "sub-pe-s5"
+      ],
+      "asked": "2026-12-20"
+    },
+    {
       "id": "sub-her-fuel",
       "question": "Now that the strategic submarine runs on her batteries and her generators, should her own fuel tank go?",
       "context": "Slice sub-s12.4 (SP30 to SP36) made her time under and her speed come from her batteries, her motors and her generators, whose fuel is the game's own and burns in her plant room. Vehicle Framework still burns her own tank as she moves (24 an hour, 2,000 held), as every vehicle of theirs does.",

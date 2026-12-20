@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Letters from home for those at sea (Radio 0.533.0; PE26 to PE30 of docs/development/strategic-submarine-people.md, slice sub-pe-s5). -->
+  <PhobosRadio_SettingSeaLetters>Letters from home for those at sea</PhobosRadio_SettingSeaLetters>
+  <PhobosRadio_SettingSeaLettersDesc>Each week, someone close at home writes to each colonist aboard a submarine or boat with a VLF receiver, from what really happened at home, in sixty words at most. Bad news is kept at the station until they are back. Their answers wait until she sends the mail from periscope depth, and after two weeks without word, home misses them. Off, nobody writes and nobody waits.</PhobosRadio_SettingSeaLettersDesc>
+  <PhobosSeaMail_Subject>For {NAME}, from {FROM}</PhobosSeaMail_Subject>
+  <PhobosSeaMail_Opening>Dear {NAME},</PhobosSeaMail_Opening>
+  <PhobosSeaMail_Closing>Love, {FROM}.</PhobosSeaMail_Closing>
+  <PhobosSeaMail_AllWell>All is well at home, and we think of you every day.</PhobosSeaMail_AllWell>
+  <PhobosSeaMail_NewsBirth>A baby was born at home.</PhobosSeaMail_NewsBirth>
+  <PhobosSeaMail_NewsWedding>There was a wedding at home.</PhobosSeaMail_NewsWedding>
+  <PhobosSeaMail_NewsNewLovers>Two of us have fallen for each other.</PhobosSeaMail_NewsNewLovers>
+  <PhobosSeaMail_NewsRaidLivedThrough>We were attacked, but we came through it.</PhobosSeaMail_NewsRaidLivedThrough>
+  <PhobosSeaMail_NewsNewColonist>Someone new has joined us.</PhobosSeaMail_NewsNewColonist>
+  <PhobosSeaMail_NewsAnimal>We have a new animal friend.</PhobosSeaMail_NewsAnimal>
+  <PhobosSeaMail_NewsWorkDone>A long piece of work is finished at last.</PhobosSeaMail_NewsWorkDone>
+  <PhobosSeaMail_NewsDeath>{NAME} has died.</PhobosSeaMail_NewsDeath>
+  <PhobosSeaMail_NewsBreakup>Your partner has left you.</PhobosSeaMail_NewsBreakup>
+  <PhobosSeaMail_HeldLabel>News kept for {NAME}</PhobosSeaMail_HeldLabel>
+  <PhobosSeaMail_HeldText>While {NAME} was at sea, the station kept back this news, so that it would not reach them out there:\n\n{NEWS}\n\nThey are home now, and are told.</PhobosSeaMail_HeldText>
+  <PhobosSeaMail_LogSent>{FROM} sent home {COUNT} answers from periscope depth.</PhobosSeaMail_LogSent>
+  <PhobosSeaMail_Send>Send the mail</PhobosSeaMail_Send>
+  <PhobosSeaMail_SendDesc>Send her crew's answers home: {COUNT} wait. Sending is a transmission, and needs her on the surface or at periscope depth with a mast up.</PhobosSeaMail_SendDesc>
+  <PhobosSeaMail_TooDeep>She is too deep to send. Come up to periscope depth with a mast up, or surface.</PhobosSeaMail_TooDeep>
+  <PhobosSeaMail_Sent>{COUNT} answers sent home.</PhobosSeaMail_Sent>
+</LanguageData>

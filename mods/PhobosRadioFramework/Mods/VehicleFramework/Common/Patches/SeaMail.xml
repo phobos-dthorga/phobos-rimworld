@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- "Send the mail" (Radio 0.533.0; PE29 of docs/development/strategic-submarine-people.md, slice sub-pe-s5): a convoy at sea gains the comp whose
+       button sends her crew's answers home from periscope depth. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/WorldObjectDef[defName="VehicleCaravan"]/comps</xpath>
+    <value>
+      <li>
+        <compClass>Phobos.Radio.Vehicles.WorldObjectComp_PhobosSeaMail</compClass>
+      </li>
+    </value>
+  </Operation>
+</Patch>

@@ -5,6 +5,31 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.533.0] - 2026-12-20 - Draft
+
+Slice sub-pe-s5 of the strategic submarine's people (docs/development/strategic-submarine-people.md, SB35 and PE26 to PE30), on the owner's go of
+16 Dec 2026 and their cards pe-letters-from ("From what happened at home, and you may add one") and pe-bad-news ("Held until she turns for
+home"). One setting is new: **Letters from home for those at sea**, on (low risk: moods only). The letters' words, their moods and the two weeks
+before home misses them are the agent's, for the owner to revise.
+
+### Added
+
+- **Colonists at sea get letters of their own from home.** Once a week, someone close to each colonist aboard a submarine or boat with a VLF
+  receiver writes to them by the VLF timetable, from what really happened at home: a birth, a wedding, a raid driven off, someone new. A quiet
+  week brings "all is well". Sixty words at most, and only that colonist reads it.
+- **Bad news waits until they are home.** A death of someone close, or a partner leaving, is kept at the station and told in a letter when the
+  colonist is back.
+- **Send the mail.** Her crew's answers wait aboard; a button on her convoy sends them home once she is on the surface or at periscope depth
+  with a mast up, and the writers are glad of the word. After two weeks without word, home misses them, more as the weeks go on.
+
+### For modders
+
+- **A VLF letter can be for one person aboard** (VlfItem.forPawn and fromPawn, and VlfTimetable.Post's longer form); SeaLetters keeps the
+  letters to those at sea, and SeaLetterRule (Phobos.Radio.Physics) their figures.
+
+### Save compatibility
+
+- Safe mid-game: the first letters come a week after a colonist is first seen at sea.
 ## [0.532.0] - 2026-12-20 - Draft
 
 Slice wi-s3.3 of world industry (docs/development/world-industry-slice-3.md, piece 3, IN4), on the owner's go for slice 3 of 20 Dec 2026,

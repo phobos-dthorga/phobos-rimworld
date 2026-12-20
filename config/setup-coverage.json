@@ -84,6 +84,7 @@
     "hfFlareWash": "An extra shortwave detail for players who know radio, off by default; depth, not how a colony goes. Agent's choice of 19 Dec 2026, for the owner to revise.",
     "hfGreyLine": "An extra shortwave detail for players who know radio, off by default; depth, not how a colony goes. Agent's choice of 19 Dec 2026, for the owner to revise.",
     "hfSkipRings": "An extra shortwave map mark for players who know radio, off by default; a matter of display. Agent's choice of 19 Dec 2026, for the owner to revise.",
+    "PhobosRadio_SeaLetters": "Whether letters from home reach the colony's people at sea, and home misses them; a mood detail of low risk, on. Agent's choice of 20 Dec 2026 (slice sub-pe-s5), for the owner to revise.",
     "inTouchThought": "Whether colonists feel better for keeping in touch by radio; a small mood detail. Agent's choice of 19 Dec 2026, for the owner to revise.",
     "logbookColumns": "How the radio logbook is laid out, remembered from its own window; no colony is planned round it. Agent's choice of 19 Dec 2026, for the owner to revise.",
     "machineNoiseDepth": "How far machine noise is worked out, detail against speed; a matter of performance. Agent's choice of 19 Dec 2026, for the owner to revise.",

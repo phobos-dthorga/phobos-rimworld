@@ -30,6 +30,11 @@ public sealed class VlfItem : IExposable
     /// whose call came to nothing goes by tape the next hour.
     /// </summary>
     public int keyCalledFor = -1;
+    /// <summary>
+    /// A letter from home to one person aboard (Radio 0.533.0; PE26 of docs/development/strategic-submarine-people.md, slice sub-pe-s5), and who
+    /// wrote it; null for a letter to the whole place, as the player's own. Only that person reads it, and may answer.
+    /// </summary>
+    public Pawn? forPawn, fromPawn;
 
     public bool Broadcast => toId == 0;
 
@@ -49,6 +54,8 @@ public sealed class VlfItem : IExposable
         Scribe_Values.Look(ref postedAt, "PhobosVlf_PostedAt");
         Scribe_Collections.Look(ref heardBy, "PhobosVlf_HeardBy", LookMode.Value);
         Scribe_Values.Look(ref keyCalledFor, "PhobosVlf_KeyCalledFor", -1);
+        Scribe_References.Look(ref forPawn, "PhobosVlf_ForPawn");
+        Scribe_References.Look(ref fromPawn, "PhobosVlf_FromPawn");
         if (Scribe.mode == LoadSaveMode.PostLoadInit) heardBy ??= new List<int>();
     }
 }
@@ -98,7 +105,11 @@ public sealed class VlfTimetable : GameComponent
     }
 
     /// <summary>Puts a broadcast (<paramref name="to"/> null) or a letter on the timetable, to go out at the next hour. Returns the refusal, or null once posted.</summary>
-    public static string? Post(CompVlfStation from, MailGrade grade, string subject, string words, VlfListener? to)
+    public static string? Post(CompVlfStation from, MailGrade grade, string subject, string words, VlfListener? to) =>
+        Post(from, grade, subject, words, to, null, null);
+
+    /// <summary>A letter for one person aboard a place, from one of their people at home (slice sub-pe-s5); the rest as <see cref="Post(CompVlfStation, MailGrade, string, string, VlfListener?)"/>.</summary>
+    public static string? Post(CompVlfStation from, MailGrade grade, string subject, string words, VlfListener? to, Pawn? forPawn, Pawn? fromPawn)
     {
         if (Refusal(from, subject, words, to) is { } why) return why;
         VlfTimetable timetable = Current!;
@@ -106,6 +117,7 @@ public sealed class VlfTimetable : GameComponent
         {
             id = timetable.nextId++, grade = grade, subject = subject.Trim(), words = words.Trim(), toId = to?.Id ?? 0, toLabel = to?.Label ?? "",
             sendsLeft = System.Math.Max(1, F.sendsEach), postedAt = Find.TickManager.TicksAbs, nextAt = Find.TickManager.TicksAbs,
+            forPawn = forPawn, fromPawn = fromPawn,
         };
         timetable.items.Add(item);
         Messages.Message("PhobosVlf_Posted".Translate(item.subject.Named("SUBJECT"), item.sendsLeft.Named("COUNT"), F.hoursBetweenSends.Named("HOURS")),
@@ -266,8 +278,14 @@ public sealed class VlfTimetable : GameComponent
         if (listener.Hulls is { Count: > 0 } hulls) GameComponent_PhobosHomeHeard.Current?.Heard(hulls);
         ThoughtDef thought = VlfDefOf.PhobosRadio_WordByVlf;
         int stage = item.Broadcast ? 0 : 1;
-        foreach (Pawn pawn in listener.People.ToList())
-            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(ThoughtMaker.MakeThought(thought, stage));
+        if (item.forPawn != null)
+        {
+            // Slice sub-pe-s5: a letter for one person aboard is theirs alone, and they may answer it from periscope depth.
+            if (listener.People.Contains(item.forPawn)) SeaLetters.Read(item.forPawn, item.fromPawn);
+        }
+        else
+            foreach (Pawn pawn in listener.People.ToList())
+                pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(ThoughtMaker.MakeThought(thought, stage));
         // Radio 0.508.0: a boat's ears (a fitted receiver, her crew aboard) are their own case, with how deep her aerial was.
         string kind = listener.Aboard != null && listener.ListensUnderWay ? "boat" : listener.Caravan != null ? "caravan" : "home";
         if (Seen.Wants("radio.vlf-heard", null, kind))

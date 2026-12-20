@@ -528,6 +528,57 @@
     </stages>
   </ThoughtDef>
 
+  <!-- Slice sub-pe-s5 (Radio 0.533.0; PE26 to PE29): a letter for one person at sea, read; home's word from them; and home's silence without it.
+       Figures authored [A]. -->
+  <ThoughtDef>
+    <defName>PhobosRadio_LetterAtSea</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>2</stackLimit>
+    <stages>
+      <li>
+        <label>a letter from my people at home</label>
+        <description>A letter just for me came down on the long wave, from someone I love. Sixty words, read and read again. I will answer when we can send.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_WordFromSea</defName>
+    <durationDays>4</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>word from them at sea</label>
+        <description>An answer came home from someone I love at sea. They are well, and they got my letter.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>PhobosRadio_NoWordFromSea</defName>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>no word from them at sea</label>
+        <description>Two weeks and no word from someone I love at sea. They can't answer from the deep, I know. Still.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+      <li>
+        <label>no word from them at sea for weeks</label>
+        <description>A month now and no word from someone I love at sea. I keep looking at the radio.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+      <li>
+        <label>no word from them at sea for so long</label>
+        <description>Six weeks and more with no word from someone I love at sea. Every day I wonder.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <!-- VL12 the whistlers (Radio 0.498.0): lightning's whistlers, heard once a storm at night at a VLF receiver. A real recording, the owner's
        pick of 16 Dec 2026 (try 02790): Stephen P. McGreevy's Alberta nose whistler of June 1996, public domain (Auroral Chorus II, the
        Internet Archive). Played by VlfWhistlers.cs. -->
