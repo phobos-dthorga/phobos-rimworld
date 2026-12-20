@@ -1,8 +1,8 @@
 # Launch control: one screen for every launcher (20 Dec 2026)
 
 **Status (20 Dec 2026):** a design only; research and record. Rows LC1 to LC48, eight slices (`lc-s1` to `lc-s8`) in
-`config/designs/lc.json`, fifteen cards (`lc-`) in `config/decisions.json`. Every slice waits on a go, and each build is its own
-session. The first slice, `lc-s1`, is a fix for a fault the owner met in play and can go ahead of everything else.
+`config/designs/lc.json`. **The owner answered all fifteen cards the same day** ([their answers](#the-owners-answers-to-the-cards)), so
+no card is open. Every slice waits on a go, and each build is its own session. The first slice, `lc-s1`, is a fix for a fault the owner met in play and can go ahead of everything else.
 
 **Where it came from:** the owner's brief of 20 Dec 2026 [O]: planned satellite launches "don't launch from the correct silo. It seems
 completely random what satellite silo is chosen ... and therefore what satellite package you will end up with"; the planner "needs to
@@ -24,7 +24,7 @@ ahead"; and "let's make this a research and record purview! When it comes to imp
   home and the package, and leave the pad to the screen (LC8). This is the centre of the design.
 - **Everything the screen paints or searches takes only spare time** [O] (LC38 to LC44), as the mail's map does: at most 2 ms a
   frame while the game runs, 10 ms while it is paused, kept until something changes.
-- **The screen patches nothing on the world map** (LC16). Eleven mods in the owner's list already patch the world interface [tool].
+- **The screen's window patches nothing on the world map**, and its short tab uses the game's own tab on the world's info pane (LC16). Eleven mods in the owner's list already patch the world interface [tool].
 - **Saved names stay.** The planner's saved plans, the silo's saved load and every `Phobos.Framework.Space` name promised in
   [stability](../modding/stability.md) keep their names; what is replaced is marked obsolete, never removed (LC14).
 - **A wrong package going up is not explained yet** (LC6): as the code stands, an ordered launch from a silo holding another kind is
@@ -124,7 +124,7 @@ A fix in the present planner, ahead of the new screen, so the owner's next launc
 
 | # | Row | What it is |
 | --- | --- | --- |
-| LC1 | **Silos are told apart** | Each launch point of a home has a number, by the order built, and a name the player may change (card `lc-pad-names`). The number shows in the planner's menu, the plan line, the window's letter and the hold message, and is drawn by the pad on the colony map while a silo is selected or the planner is open |
+| LC1 | **Silos are told apart** | Each launch point of a home has a number, by the order built, and a name the player may change [O, card `lc-pad-names`]. The number shows in the planner's menu, the plan line, the window's letter and the hold message, and is drawn by the pad on the colony map while a silo is selected or the planner is open |
 | LC2 | **The menu says what each silo holds** | Each row: its number, what is loaded, the parts fitted to it, and whether it can launch now, greyed with the reason when it cannot (the shared rule: what is possible stays in view) |
 | LC3 | **A trial starts where it can launch** | A new trial takes the first silo that holds its kind; choosing a kind moves it to one that holds that kind, and choosing a silo sets the kind to what it holds. With none loaded, it says so and keeps the player's choice |
 | LC4 | **A plan keeps the package** | The kind and the Def names of the parts fitted, saved under new keys beside the old. An older plan loads with no parts named, and matches any package of its kind, as today |
@@ -141,12 +141,12 @@ In D'thorga Framework's core, so every launcher of ours and of other modders rea
 | # | Row | What it is |
 | --- | --- | --- |
 | LC7 | **A launch point** | Anything that launches says five things: where it is (a tile, which may change), what it holds (an item and its fitted parts, or nothing), what it can take (its load kinds), why it cannot launch now (an ordered list of checks, each passed or not, with its words), and how to launch. The silo's launcher part, the bay and each of the boat's tubes each give this; another mod's launcher gives it by adding the part or its own class |
-| LC8 | **A mission names a package and a place, never a pad** [A] (card `lc-plan-binds`) | What goes (item and parts), from where (a home, or a hull), when, and what it is for. At its time the screen takes any ready point there that holds the package. All silos on a home share a tile, so the orbit is the same whichever serves. The player may still pin a mission to one pad |
+| LC8 | **A mission names a package and a place, never a pad** [O, card `lc-plan-binds`] | What goes (item and parts), from where (a home, or a hull), when, and what it is for. At its time the screen takes any ready point there that holds the package. All silos on a home share a tile, so the orbit is the same whichever serves. The player may still pin a mission to one pad |
 | LC9 | **Mission kinds** | Orbit (heading or slot; today's planned launch), strike (a target; two keys still asked at the time), defence readiness (a bay kept loaded with interceptors), landing party (the boat's chamber). A kind is a Def with a worker, so another mod adds one in XML and a class |
 | LC10 | **The match is worked out, never rolled** | Which point serves a mission follows from what each holds and whether its checks pass: the lowest-numbered ready point that holds the package. Honest data, by the shared rule |
-| LC11 | **A mission may ask for its load** [A] (card `lc-load-order`) | When no point there holds the package, the mission asks haulers to load the nearest free one, through the Framework's topping up, as a launch bay is kept loaded today (`PhobosTopUp_LaunchBay`), behind the same "top up machines" setting. The pad tile shows "loading for" and the mission |
-| LC12 | **A hold does not cost a day** [A] (card `lc-hold-retry`) | A mission held at its time (weather, power, propellant, the load on its way) goes when the hold clears, within a limit the player sets on the mission: 6 hours by default [authored]. Past it, it waits for the same time the next day, as today. Launching later only moves the passes later in the day (SPL9), so little is lost |
-| LC13 | **A tube-launched satellite takes its mission's heading** [A] (card `lc-tube-heading`) | The boat's satellite is an orbit mission like any other, so its heading is planned. This ends the random heading [her tubes](strategic-submarine-tubes.md#as-built) records as an exception. Fired by her own button, with no mission, it stays random, as a silo's own button does |
+| LC11 | **A mission may ask for its load** [O, card `lc-load-order`] | When no point there holds the package, the mission asks haulers to load the nearest free one, through the Framework's topping up, as a launch bay is kept loaded today (`PhobosTopUp_LaunchBay`), behind the same "top up machines" setting. The pad tile shows "loading for" and the mission |
+| LC12 | **A hold does not cost a day** [O, card `lc-hold-retry`] | A mission held at its time (weather, power, propellant, the load on its way) goes when the hold clears, within a limit the player sets on the mission: 6 hours by default [authored]. Past it, it waits for the same time the next day, as today. Launching later only moves the passes later in the day (SPL9), so little is lost |
+| LC13 | **A tube-launched satellite takes its mission's heading** [O, card `lc-tube-heading`] | The boat's satellite is an orbit mission like any other, so its heading is planned. This ends the random heading [her tubes](strategic-submarine-tubes.md#as-built) records as an exception. Fired by her own button, with no mission, it stays random, as a silo's own button does |
 | LC14 | **Saves and names** | `PlannedLaunch` becomes the orbit mission, loading from its present keys; its silo becomes the pin. `SpacePlannedLaunch` and `WorldComponent_PhobosSpacePlans` stay, marked obsolete, until the next first-number version, as [stability](../modding/stability.md) promises. The silo's saved load is untouched |
 
 **The four questions.** Lets the player plan what goes up and from where, and leave the pad to the colony. Stops a mission
@@ -158,14 +158,14 @@ for a mission; the letters and messages of every launch; other mods' launchers, 
 | # | Row | What it is |
 | --- | --- | --- |
 | LC15 | **A panel at the side of the world map** [O] | Opened from a silo, a bay, a satellite, the boat, and a button on the world map. It takes the right-hand side, full height; the globe keeps the rest and stays clear of text |
-| LC16 | **An ordinary window, placed and sized at the edge** [A] (card `lc-panel-form`) | A `KitPanel` that sets its own place, with nothing patched. In the owner's list eleven mods patch `WorldInterface` (Combat Extended, Rim Embark, Smart Odyssey and eight aircraft mods' range rings), two the world's inspect pane's size and place (UI Rethemed) and two its gizmos (UI Rethemed, Worldbuilder) [tool: `query-patches.py who "WorldInterface.*"` and its neighbours, 20 Dec 2026]. A window of our own collides with none of them |
-| LC17 | **The pad board, from the colony map too** | The same board in a narrow window, opened from any launch point's button without leaving the map: enough to see what is loaded, what holds, and what launches next |
+| LC16 | **A window at the edge, and a short tab that opens it** [O, card `lc-panel-form`: "Both", not the agent's lean of the window alone] | **The window**: a `KitPanel` that sets its own place, with nothing patched. **The tab**: on the world's info pane, for a selected silo, satellite or boat, a short summary (what it holds or carries, its lamps, its next mission) and a button that opens the window; a `KitWorldTab`, the game's own kind of tab, so nothing is patched for it either [A for what the summary holds]. In the owner's list eleven mods patch `WorldInterface` (Combat Extended, Rim Embark, Smart Odyssey and eight aircraft mods' range rings), two the world's inspect pane's size and place (UI Rethemed) and two its gizmos (UI Rethemed, Worldbuilder) [tool: `query-patches.py who "WorldInterface.*"` and its neighbours, 20 Dec 2026]. A window of our own collides with none of them. The tab sits in the info pane UI Rethemed resizes, so its height is the kit's, kept above the pane as `KitWorldTab` already does [code] |
+| LC17 | **The pad board, from the colony map too** [O, card `lc-colony-board`] | The same board in a narrow window, opened from any launch point's button without leaving the map: enough to see what is loaded, what holds, and what launches next |
 | LC18 | **Two maps, side by side** [O] | The game's globe, with tracks, footprints, reach rings and the trial's ghost (`SpaceGlobe`, `KitGlobe`); and in the panel a flat map of the whole planet, the kit map of part E2, with the same marks, as a ground-track strip. A click on either selects the same thing |
 | LC19 | **The pad board** | A tile for each launch point, grouped by home or hull: its number and name, what it holds with its parts, its lamps (LC20), its propellant, and the mission it serves next with its time. A click selects the point and shows its missions; a second jumps to it |
 | LC20 | **Go or no-go lamps** [A] | The launcher's own checks, in the order the code asks them (`LaunchBlock`: on the ground, loaded, fuelled, power, roof, weather), each a lamp: green, amber while a hold is counting down, red. The reason is in words beside the first red one, never in a tooltip alone, and never by sound alone. A bay adds its keys; a tube adds depth, steady and fix (LC27) |
 | LC21 | **One timeline** | Lanes on one strip of time from now: each mission at its time with its hold limit as a tail, each hold as a hatched span with its reason, each satellite's worn-by day, and for the chosen place its cover. One day by default; three, ten and sixty days by buttons |
-| LC22 | **Orbit, as one flow** | The six views become four steps down the side (`KitSteps`): **What for** (a place and a need, or a satellite to replace), **What** (a package: the kinds the homes hold first, each with its parts and how many are loaded), **Where to** (heading or slot, with the cover it gives and one best time; card `lc-windows`), **When** (the mission, its limit, its order). Cover and the fleet are the timeline and the board, no longer pages |
-| LC23 | **Strike and defence** (`lc-s6`) | Strike silos and their loads on the board; a target picked on either map shows the reach ring, the flight time and the warning the target's radar would have, all from sums already made (`BallisticRule`, `MissileCruiseRule`). Interceptor silos show ready or not and the radar they wait on. A strike mission fires only with its keys turned at its time (card `lc-strike-missions`) |
+| LC22 | **Orbit, as one flow** | The six views become four steps down the side (`KitSteps`): **What for** (a place and a need, or a satellite to replace), **What** (a package: the kinds the homes hold first, each with its parts and how many are loaded), **Where to** (heading or slot, with the cover it gives and one best time, the other times behind a button [O, card `lc-windows`]), **When** (the mission, its limit, its order). Cover and the fleet are the timeline and the board, no longer pages. **The present planner is replaced outright** [O, card `lc-old-planner`]: its button opens this screen, and its saved plans and planned places carry over. **Players read "Launch control"** on its button and title [O, card `lc-name`] |
+| LC23 | **Strike and defence** (`lc-s6`) | Strike silos and their loads on the board; a target picked on either map shows the reach ring, the flight time and the warning the target's radar would have, all from sums already made (`BallisticRule`, `MissileCruiseRule`). Interceptor silos show ready or not and the radar they wait on. **A strike may be planned for a time, and always needs its keys turned then** [O, card `lc-strike-missions`]: even with "Two keys to launch a strike" off, a planned strike waits for one colonist at the panel, and never leaves by the clock alone |
 
 **Keys.** Every step by the keyboard: arrows turn the heading and move the time as today, Tab moves between steps, Enter
 plans, and the number keys choose a pad on the board. The owner prefers the keyboard.
@@ -181,7 +181,7 @@ nothing new. Changes four pages and a guess into one flow. Noticed by: nobody ou
 | LC25 | **A launch point that moves** | Her tile is where she is. A trial or a mission from her is worked out from where she will be at its time: her patrol box when she has one (LC28), where she is otherwise, and the screen says which |
 | LC26 | **Her standing order** | Shown as a sealed letter on her page: written or not, and when; opened from her own button, never here. Its record: [her tubes](strategic-submarine-tubes.md), TB17 |
 | LC27 | **Her lamps** | Beside the launcher's: depth against launch depth, holding steady, a fix worth having, the two keys, and ice above. Each is a check her rules already make or will ([her tubes](strategic-submarine-tubes.md), TB13 to TB16); those not built yet show as "not modelled yet" and never as green. **And her damage** (from the session building her hull, 20 Dec 2026; [finding and depth](submarine-finding-and-depth.md), "What is built", being hit): the water aboard against what her ballast can still lift (`HullHits.WaterKg`, `HullHits.SpareLiftKg`), whether she is holed, her damaged hull limit against launch depth (`CompPhobosSubmersible.HullLimit`), and a tube standing in a shut or flooded compartment. With too much water, or deeper than that limit, she blows her tanks and comes up by herself, which breaks a steady launch: the page warns before it happens [code, as that session reports it] |
-| LC28 | **Her mission is a patrol box** [A] (card `lc-boat-patrol`) | "Be in this stretch of sea, at launch depth, by this time": a box drawn on either map. The screen shows her reach rings from it, the flight time to a chosen target and the warning that target would have. Sailing there is her own orders'; the mission only waits for her |
+| LC28 | **Her mission is a patrol box, or her place now** [O, card `lc-boat-patrol`: "Both"] | With no box drawn, a trial and a plan use where she is, and say so; a plan is checked again at its time. With one: "Be in this stretch of sea, at launch depth, by this time": a box drawn on either map. The screen shows her reach rings from it, the flight time to a chosen target and the warning that target would have. Sailing there is her own orders'; the mission only waits for her |
 | LC29 | **Salvo order** | A strike of several tubes shows the order they fire in, decoys first, as her standing order's salvo already does (TB19) |
 | LC30 | **Exposure** | After a launch her page says she was loud, and for how long her hunters may place her, from the finding sums' own figures (TB14). Nothing is rolled here |
 | LC31 | **Cross-links** | [The submarine's hub](strategic-submarine.md) and [her tubes](strategic-submarine-tubes.md) each link here; this record needs from them the tube loads, launch depth, the fix, the keys and the standing order, all built or carded there |
@@ -215,7 +215,7 @@ For us and for other modders [O]. It can be built beside `lc-s1` and `lc-s2`: it
 | LC41 | **One set of marks for both maps** [A] | The kit map takes the marks, arcs, rings and lines the globe takes (`KitGlobeMark`, `KitGlobe.Arc`, `Ring`, `Line`). A mod describes them once and they show on the game's globe and on the flat map |
 | LC42 | **A hook for the ground** [A] | A caller may give its own colour for a tile (territory, pollution, weather, cover) in place of the biome colours. Night stays the kit's |
 | LC43 | **The searches go on the budget** | The window search and "Choose the best heading" run as budgeted work, filling in as they go. Nothing on the screen works a whole search in one frame |
-| LC44 | **For modders** | A gallery sample, a section of the guide, a use in the kit's example mod, and the names promised on [the stability page](../modding/stability.md) when the owner says (card `lc-kit-map-names`) |
+| LC44 | **For modders** | A gallery sample, a section of the guide, a use in the kit's example mod, and the names promised on [the stability page](../modding/stability.md) **once the mail and launch control both use it** [O, card `lc-kit-map-names`]: so in `lc-s5`, not in `lc-s3` |
 
 **What a next game would need:** the map's sums and the budget are game-free. The walk from a point to its tile and a tile's
 colour are RimWorld's; another game gives its own.
@@ -224,9 +224,9 @@ colour are RimWorld's; another game gives its own.
 
 | # | Row | What it is |
 | --- | --- | --- |
-| LC45 | **Campaigns** [A] (card `lc-campaigns`) | A named goal ("talk over Amber Anchorage all day") holding its missions, with how far along it is. A satellite's worn-by day proposes its replacement into the campaign |
+| LC45 | **Campaigns** [A; O for when, card `lc-campaigns`: later, once the Orbit steps are seen in play] | A named goal ("talk over Amber Anchorage all day") holding its missions, with how far along it is. A satellite's worn-by day proposes its replacement into the campaign |
 | LC46 | **A launch log** [A] | Every launch: when, from which pad, its heading, what it became, when it died. It feeds the timeline's past and the notice layer |
-| LC47 | **Ascent telemetry on the waterfall** [A] (card `lc-telemetry`) | A launch already starts telemetry for the home's stations (`LaunchTelemetry`). The screen shows it on `KitWaterfall` while the rocket climbs. Off by default, by the radio's rule for costly pictures |
+| LC47 | **Ascent telemetry on the waterfall** [A; O for when, card `lc-telemetry`: later, starting switched off] | A launch already starts telemetry for the home's stations (`LaunchTelemetry`). The screen shows it on `KitWaterfall` while the rocket climbs. Off by default, by the radio's rule for costly pictures |
 | LC48 | **A constellation helper** [A] | "Cover this place N hours a day" proposes the fewest launches that give it, from the packages the colony holds, on the budget |
 
 ### Advised against [A]
@@ -235,8 +235,7 @@ colour are RimWorld's; another game gives its own.
   data when next touched, and nothing new here rolls.
 - **More pages.** The screen has six views and should have fewer.
 - **More physics to make launch windows matter.** In our model the time of launch only spaces a new satellite against those already
-  up. The agent's view, and a disagreement with the present design: lead with heading and cover, and keep one best time (card
-  `lc-windows`).
+  up. The agent's view, and a disagreement with the present design: lead with heading and cover, and keep one best time. The owner chose that [O, card `lc-windows`].
 
 ## Cost
 
@@ -260,8 +259,8 @@ By the radio's rule, a design states its cost before it is built, and each slice
 - **A mission that asks haulers for its load** (LC11) follows the Framework's existing "top up machines" setting. Low: a satellite
   is moved into a silo, where the player can take it out again.
 - **A strike mission** (LC23) puts nothing at risk that a strike by hand does not: it fires only with its keys turned at its time,
-  under the existing "Two keys to launch a strike" setting. Card `lc-strike-missions` asks what happens with that setting off.
-  The agent's grade, for the owner to confirm: low with keys, **high** if a strike could ever leave by the clock alone.
+  and the owner chose that it always does [O, card `lc-strike-missions`], whatever the "Two keys to launch a strike" setting says.
+  So no strike leaves by the clock alone, and the agent's grade is low, for the owner to confirm.
 
 ## Saves and removal
 
@@ -276,36 +275,37 @@ In `config/designs/lc.json`. Each is its own session.
 
 | Slice | What | Rows | Waits on |
 | --- | --- | --- | --- |
-| `lc-s1` | The silo fix, in the present planner | LC1 to LC6 | A go; `lc-pad-names` |
-| `lc-s2` | Launch points and missions, in the Framework | LC7 to LC14 | A go; `lc-plan-binds`, `lc-load-order`, `lc-hold-retry`, `lc-tube-heading` |
-| `lc-s3` | The kit map and the spare-time budget; the mail moved onto it | LC38 to LC44 | A go; `lc-kit-map-names` |
+| `lc-s1` | The silo fix, in the present planner | LC1 to LC6 | A go |
+| `lc-s2` | Launch points and missions, in the Framework | LC7 to LC14 | A go |
+| `lc-s3` | The kit map and the spare-time budget; the mail moved onto it | LC38 to LC44 | A go |
 | `lc-s4` | The other kit pieces | LC32 to LC37 | A go |
-| `lc-s5` | The panel beside the globe, the board, the timeline and the Orbit flow; the old planner retired | LC15 to LC22 | `lc-s2`, `lc-s3`, `lc-s4`; `lc-panel-form`, `lc-colony-board`, `lc-windows`, `lc-old-planner`, `lc-name` |
-| `lc-s6` | Strike and defence | LC23 | `lc-s5`; `lc-strike-missions` |
-| `lc-s7` | The boat's page | LC24 to LC31 | `lc-s5`; her own slices; `lc-boat-patrol` |
-| `lc-s8` | Later: campaigns, the log, telemetry, the helper (a sketch) | LC45 to LC48 | `lc-campaigns`, `lc-telemetry` |
+| `lc-s5` | The panel beside the globe and its short tab, the board, the timeline and the Orbit flow; the old planner retired; the kit map's names promised | LC15 to LC22 | A go; `lc-s2`, `lc-s3`, `lc-s4` |
+| `lc-s6` | Strike and defence | LC23 | A go; `lc-s5` |
+| `lc-s7` | The boat's page | LC24 to LC31 | A go; `lc-s5`; her own slices |
+| `lc-s8` | Later: campaigns, the log, telemetry, the helper (a sketch) | LC45 to LC48 | The Orbit steps seen in play (`lc-s5`), then its own plan |
 
-## The cards
+## The owner's answers to the cards
 
-Fifteen, in `config/decisions.json`, each with every option and the agent's lean.
+Fifteen cards, asked and answered on 20 Dec 2026 in D'thorga Companion, with no words added to any [O]. Every option offered is
+listed; the agent's lean is marked (lean). **Thirteen answers were the lean; two were "Both"**, one of them against the lean.
 
-| Card | Asks | The agent's lean |
-| --- | --- | --- |
-| `lc-pad-names` | How pads are told apart | Numbers by build order, which the player may rename |
-| `lc-plan-binds` | What a plan is tied to | The home and the package; a pin for those who want one pad |
-| `lc-load-order` | Whether a mission may ask haulers for its load | Yes, behind the top-up setting |
-| `lc-hold-retry` | What a held launch does | Goes when the hold clears, within 6 hours |
-| `lc-tube-heading` | Whether a tube's satellite takes a planned heading | Yes |
-| `lc-windows` | How much room launch windows get | One best time, with the rest behind a button |
-| `lc-panel-form` | How the panel is made | An ordinary window at the edge, nothing patched |
-| `lc-colony-board` | The board on the colony map | A narrow window from any launch point's button |
-| `lc-old-planner` | What becomes of the present planner | Replaced outright; its plans carried over |
-| `lc-name` | What players read on the button | Launch control |
-| `lc-strike-missions` | Whether a strike may be planned for a time | Yes, firing only with keys turned then |
-| `lc-boat-patrol` | The boat's mission | A patrol box when one is drawn, her place now otherwise |
-| `lc-kit-map-names` | When the kit map's names are promised | Once the mail and launch control both use it |
-| `lc-campaigns` | Campaigns | Later, after the Orbit flow is seen in play |
-| `lc-telemetry` | Ascent telemetry on the waterfall | Later, off by default |
+| Card | Options | Answer [O] | What it changes |
+| --- | --- | --- | --- |
+| `lc-pad-names` | A number, and a name you may change (lean) · A number only · Radio alphabet names | **A number, and a name you may change** | LC1 as written |
+| `lc-plan-binds` | The home and the package (lean) · One pad, as today · Ask on each plan | **The home and the package** | LC8 as written: a pin stays for those who want one pad |
+| `lc-load-order` | Yes, behind the top-up setting (lean) · Offer it as a button · No, I load by hand | **Yes, behind the top-up setting** | LC11 as written |
+| `lc-hold-retry` | Go when the hold clears, within 6 hours (lean) · The same time the next day, as today · Go whenever the hold clears | **Go when the hold clears, within 6 hours** | LC12 as written |
+| `lc-tube-heading` | Yes, when it is a planned launch (lean) · Yes, and her own button asks for a heading too · No, keep it random | **Yes, when it is a planned launch** | LC13 as written; her own button stays random |
+| `lc-windows` | One best time, the rest behind a button (lean) · Three windows, as today · Make windows matter more | **One best time, the rest behind a button** | LC22's third step |
+| `lc-panel-form` | An ordinary window at the right edge (lean) · A tab of the world map's info pane · Both | **Both** | LC16 rewritten: the tab as a short summary with a button that opens the window. More to build in `lc-s5` than the lean |
+| `lc-colony-board` | A narrow window from any launch point's button (lean) · A page on the bottom bar · Both | **A narrow window from any launch point's button** | LC17 as written; no button on the bottom bar |
+| `lc-old-planner` | Replace it outright (lean) · Keep both for a version · Replace it, and fold the passes window in too | **Replace it outright** | LC22: the passes window stays its own |
+| `lc-name` | Launch control (lean) · Launch board · Launches · Launch planner | **Launch control** | The button and the title |
+| `lc-strike-missions` | Yes, and it always needs keys turned at its time (lean) · Yes, following the two-keys setting · No, strikes stay by hand | **Yes, and it always needs keys turned at its time** | LC23, and the risk grade: no strike leaves by the clock alone |
+| `lc-boat-patrol` | A patrol box · From where she is · Both (lean) | **Both** | LC28 rewritten: a box when one is drawn, her place now otherwise, the screen saying which |
+| `lc-kit-map-names` | Once the mail and launch control both use it (lean) · At once, with the slice that moves it · Only when you say | **Once the mail and launch control both use it** | LC44: the names are promised in `lc-s5`, not `lc-s3` |
+| `lc-campaigns` | Later, once the Orbit steps are seen in play (lean) · Build it with the Orbit steps · No | **Later** | LC45 stays a sketch |
+| `lc-telemetry` | Later, starting switched off (lean) · With the screen, starting switched off · No | **Later, starting switched off** | LC47 stays a sketch |
 
 ## The mock-up
 

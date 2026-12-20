@@ -40,7 +40,7 @@
     },
     {
       "id": "lc-s5",
-      "name": "The panel beside the globe: the pad board, the timeline, both maps and the Orbit flow in four steps; the board from the colony map; the old planner retired",
+      "name": "The panel beside the globe and its short tab on the world's info pane: the pad board, the timeline, both maps and the Orbit flow in four steps; the board from the colony map; the old planner replaced outright; the kit map's names promised",
       "touches": ["src/PhobosRadio/Space/", "src/PhobosRadio/UI/", "mods/PhobosRadio/Common/Languages/English/Keyed/", "docs/player-guide/"],
       "state": "firm",
       "go": "waits",
@@ -73,6 +73,7 @@
       "state": "sketch",
       "go": "waits",
       "after": ["lc-s5"],
+      "waits": ["the Orbit steps seen in play, the owner's answer of 20 Dec 2026 to cards lc-campaigns and lc-telemetry", "its own plan when opened"],
       "rows": ["LC45-LC48"]
     }
   ]
