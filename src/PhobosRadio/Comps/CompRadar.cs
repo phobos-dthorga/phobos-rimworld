@@ -205,6 +205,19 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
         base.CompTickRare();
         LookAtRoof();
         LookAtWeatherAndJamming();
+        ObstructionLights();
+    }
+
+    /// <summary>
+    /// Red obstruction lights on its mast (Radio 0.527.0, FX12 of docs/development/more-effects.md): from 30 m (the owner's card fx-mast-height),
+    /// the mast's own height or the tower's, never the hills under it; at the antenna's drawn top, and part way up the tallest. They burn whether
+    /// it works or not, as a mast's lights do, and draw nothing extra (a simplification).
+    /// </summary>
+    private void ObstructionLights()
+    {
+        if (!parent.Spawned) return;
+        UpgradeView view = UpgradeView.Now(parent);
+        BuildingFx.ObstructionLights(parent, view.Figure(TowerFigure, Props.mastMetres), OnTower(view) ? Props.towerAntennaOffset : Props.antennaOffset);
     }
 
     /// <summary>

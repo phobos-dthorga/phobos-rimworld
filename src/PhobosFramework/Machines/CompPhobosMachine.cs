@@ -293,10 +293,15 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
             // told it was running, so nobody heard it.
             if (Generating) loud?.Running();
             if (Props.stack) Stack();
+            // FX15 (Framework 0.811.0, slice fx-s2): a small amber lamp while it is off to keep its net's charge, renewed here so a resting
+            // machine keeps it lit. Not for the quiet order, which the player gave.
+            if (shed && !quieted) Effects.BuildingFx.ShedLamp(parent, ShedLampKey);
             if (rest.MaySkip(parent, still, Ambient, fuel?.Fuel ?? 0f)) return;
             UpdateNow();
         }
     }
+
+    static readonly object ShedLampKey = new();
 
     void EnsureStates()
     {
@@ -459,6 +464,13 @@ public partial class CompPhobosMachine : ThingComp, IMachineHost, IMachineStageW
         RecacheStageEffects();
         rest.Break();
         Log.Record(new MachineLine(Find.TickManager.TicksGame, "", "", shed ? MachineLine.ShedStage : MachineLine.BackStage), Find.TickManager.TicksGame);
+        // FX15: its amber lamp from the moment it is shed, out the moment it comes back (another faction's machine shows it too).
+        if (shed && !quieted)
+        {
+            Effects.BuildingFx.ShedLamp(parent, ShedLampKey);
+            if (Seen.Wants("framework.shed-lamp", parent)) Seen.Note("framework.shed-lamp", parent, Props.shedRank.ToString(), parent.def.defName);
+        }
+        else Effects.BuildingFx.DropLamp(parent, ShedLampKey);
         if (!shed || parent.Faction != Faction.OfPlayer) return;
         if (quieted)
         {

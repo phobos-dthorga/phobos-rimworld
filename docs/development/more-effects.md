@@ -1,6 +1,7 @@
 # More effects: buildings, boats, aircraft and vehicles (20 Dec 2026)
 
-**Status (20 Dec 2026):** slices `fx-s6`, `fx-s1`, `fx-s3`, `fx-s4` and `fx-s5` are built (below); the rest are designed. Six slices (`fx-s1` to `fx-s6`) in `config/designs/fx.json`, firm since the owner answered
+**Status (20 Dec 2026):** all six slices are built (below): `fx-s2` last (Framework 0.811.0, Signals and Society 0.527.0), by session D,
+after [the look at Directional Lights Framework](#what-the-look-found-20-dec-2026). Six slices (`fx-s1` to `fx-s6`) in `config/designs/fx.json`, firm since the owner answered
 all ten `fx-` cards the same day ([their choices](#the-owners-choices)). Slice 1 goes first, with slice 6. **The go for slices 6 and 1**
 is the owner's proposal of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions"), which started
 session A. **Slice `fx-s6` is built** (Framework 0.806.0): the **Building effects** setting takes the place of 0.785.0's **Fault signs on
@@ -48,6 +49,36 @@ owner's mod list with its **Directional Lights - Lamps** [code: the mod index, 2
 - write what it found here, with a card if it changes a slice.
 
 It may suit FX24's landing lights (slice 4) and FX28's hazard lamps (slice 5) as well, and the vehicles' headlamps of the last round.
+
+#### What the look found (20 Dec 2026)
+
+**In short: it casts real light other mods can use, but not the kind slice 2 needs, so slice 2 stays on our own glows, with no tie-in and
+no card** [A]. Read on 20 Dec 2026: its About, its authoring guide (`Docs/Authoring-Guide.md`, shipped with it), its Defs, and its
+assembly, decompiled for research into `.local/` since `source-repos.py` found no public source [code: version 1.1.1].
+
+| What | Found |
+| --- | --- |
+| **Kept up?** | Yes: Workshop item 3856055888, updated 19 Dec 2026, 1.7 only, about 7,600 subscribers; the author answered players on 18 and 19 Dec, and added Celestial Lighting and Raycast Lighting support in 1.1.1 on request. Of nine comments in 90 days, one names a problem (a translation); the Lamps mod's one is a missing download link for its dependency (`workshop-research.py report`) |
+| **What it does** | Turns a lamp's **real game light** (the light the game uses for cells, for looks and gameplay alike) into a cone that stops at walls: width, softness, brightness, range, an aim the player can set, and a pool and haze on the floor. It also darkens the picture at night and under roofs so beams stand out (its own setting) |
+| **How another mod uses it** | Three ways: an XML patch guarded by `MayRequire` (the lamp stays ordinary without it); its own `CompProperties_ConeGlower` in place of a lamp's glower; or `CompProperties_DirectionalLight` beside the lamp's `CompGlower`. A small C# API aims a beam (`DirectionalCommands.TryAimAt`) or holds it on a bearing for a while (`DirectionalControl.Hold`, `Release`) |
+| **What it needs** | A **building** with exactly one `CompGlower` (`DirectionalSources.Compute` refuses two, or none) |
+
+**Why slice 2 does not use it** [A]:
+
+- **Our lamps are signs, not lighting.** An obstruction light, a beacon and a shed lamp are small points seen from afar; the slice says
+  they light nothing and draw nothing (above). The framework's whole value is a cone of real light on the ground, which none of these
+  should cast. Giving a silo or a mast a `CompGlower` would light the cells round it for the game too (plants, mood, the dark), a change
+  in play the slice never asked for.
+- **A turning beacon through it would be costly.** The one way to sweep a beam is to hold it on a new bearing step by step, and each
+  step re-registers the lamp's light in the map's glow grid (`DirectionalCommands.Reaim`, through its own patch of the game's glow
+  update) [code]. Every few ticks for every beacon is the opposite of our "cheap to run" rule, for a look `PhobosGlow` gives for a few
+  draw calls.
+- **It lights buildings only.** Our aircraft's landing lights (FX24), hazard lamps (FX28) and headlamps are on vehicles, which are pawns
+  and move every tick: a glower on them would re-light the glow grid as they move. Not a fit either, as it stands.
+
+**Where it could earn a place later** [A]: a floodlit apron or a lit dock wall, if we ever build a lamp meant to light ground (a floodlight
+for the airfield or the harbour), would be a good first tie-in, by the guarded XML patch, with our own lamp's ordinary glower where the
+framework is absent. No such lamp exists yet; nothing is planned.
 
 ### Which slices run side by side
 
@@ -134,6 +165,27 @@ done]. Every figure is in `PhobosBuildingFxRulesDef` (`MachineEffects.xml`), a l
 
 The lamps are drawn each frame, as vehicles' lamps are (`IFxDrawn`), so they are not thinned at the Light setting: a lamp is a sign.
 **They draw nothing extra from the power net** [A, a simplification]: a lamp's few watts are part of what the building already draws.
+
+**As built (20 Dec 2026, Framework 0.811.0, Signals and Society 0.527.0)** [A, how each is done], on the owner's go of 20 Dec 2026 ("What
+slices can be run in unison? If you can propose them as new sessions"), which started session D, after the look at Directional Lights
+Framework above. Every figure is in `PhobosBuildingFxRulesDef` (`MachineEffects.xml`); the rule is `BuildingLampRule`, with tests; test rows
+2851 to 2854.
+
+- **FX12** is `BuildingFx.ObstructionLights`, which any building can call with its mast's height and where its top is drawn. **Only the
+  radars reach 30 m** [code]: the long-range radar (30 m, 60 m on its tall tower) and the air search and gap filler radars on their
+  lattice tower (30 m). No radio antenna does (the tallest tower upgrade gives 27 m), so none shows lights; the microwave dish's tower is
+  20 m. Levels: one to 45 m, then one more for each 45 m [C, a simplification], so the tall tower shows two, the lower halfway down the
+  drawn mast. Lit while the sky's light is below dusk's (0.5) or the weather cuts sight below 0.75 (the forecast's own fog limit), whether
+  the radar works or not, as a mast's lights do. The height read is the mast's own, never the hills under it.
+- **FX13**: the silo's hatch has no tick, so `CompPhobosHatch.OpenForLaunch` holds the beacons once, from the doors' first move until 300
+  ticks after they shut [A]; a later launch holds them again. Two beacons at opposite corners, flashing in turn every 45 ticks [A].
+- **FX14**: the dock's gate holds the same beacons from each rare tick while its pumps flood or drain, including while they are held
+  for a reason (the order stands), and drops them the moment the pumps stop or finish.
+- **FX15** is renewed from the machine's rare look before it may rest, so a resting machine keeps its lamp, and lit and put out at the
+  moment it is shed or comes back. Not for the quiet order, which the player gave; not while ordered to stay on (then it is not shed).
+  Every machine on the shared model shows it, another faction's too.
+- **Cost** [code]: per radar, one sky and weather read and one upgrade look a rare tick; per silo, nothing a tick; per dock and machine,
+  one held lamp a rare tick while it applies. Drawing is the emitter's lamps, a few draw calls each a frame on screen. Not measured.
 
 ## Slice fx-s3: boats and submarines on the water
 

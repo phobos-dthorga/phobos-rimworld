@@ -326,6 +326,7 @@ public sealed class CompPhobosDryDock : ThingComp
     {
         base.CompTickRare();
         if (pumping == DockPumping.Still || !parent.Spawned) return;
+        Beacons();
         Forget();
         DockFacts f = Look();
         DockRefusal refusal = pumping == DockPumping.Flooding ? DryDockRule.Flood(f) : DryDockRule.Drain(f);
@@ -434,9 +435,28 @@ public sealed class CompPhobosDryDock : ThingComp
     /// <summary>The pumps draw their full power while they work, and the gate only its lights while they are still.</summary>
     void SetDraw()
     {
+        Beacons();
         if (power == null) return;
         power.PowerOutput = pumping == DockPumping.Still ? -Shape.idlePower : -power.Props.PowerConsumption;
     }
+
+    /// <summary>
+    /// FX14 (Framework 0.811.0, slice fx-s2 of docs/development/more-effects.md): amber beacons turn at the gate while the pumps flood or drain,
+    /// held from each rare tick and put out the moment they stop.
+    /// </summary>
+    void Beacons()
+    {
+        if (!parent.Spawned) return;
+        if (pumping == DockPumping.Still)
+        {
+            Phobos.Framework.Effects.BuildingFx.DropBeacons(parent, BeaconKeys);
+            return;
+        }
+        Phobos.Framework.Effects.BuildingFx.Beacons(parent, BeaconKeys);
+        if (Seen.Wants("vehicles.dry-dock.beacons", parent)) Seen.Note("vehicles.dry-dock.beacons", parent, null, pumping.ToString());
+    }
+
+    static readonly object[] BeaconKeys = Phobos.Framework.Effects.BuildingFx.BeaconKeys();
 
     /// <summary>Takes the dock's water off every cell at once: when its gate is gone, and in the removal sweep. How many cells were water.</summary>
     public int DrainAtOnce(Map map)

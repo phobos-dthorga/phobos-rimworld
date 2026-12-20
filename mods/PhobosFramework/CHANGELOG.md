@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.811.0] - 2026-12-20 - Draft
+
+Slice fx-s2 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions") and their cards fx-s2-scope ("All of it, FX12 to FX15") and fx-mast-height ("30 m and taller"). Building lamps at night: tall masts lit red, silos and the dry dock
+warning with amber beacons, and a lamp on a machine switched off to keep charge. Looks only: nothing in a save changes. No setting is new
+or has a new default; Building effects (0.806.0) governs all of it. The owner's note on fx-s2-scope asked whether Directional Lights
+Framework could be used: the record's "Directional Lights Framework" section says why these lamps stay on our own glows.
+
+### Added
+
+- **Tall masts carry red lights at night**: a steady red light at the top of any mast 30 m or taller, at night and in fog, and a second
+  part way up the tallest. Today that is the long-range radar, and a radar on its lattice tower.
+- **A silo's doors give warning**: two amber beacons flash in turn from the moment a launch silo's doors start to open until a few
+  seconds after they shut.
+- **The dry dock gives warning**: two amber beacons flash in turn at its gate while the pumps flood or drain the basin.
+- **A machine switched off to keep charge shows a small amber lamp** at its corner while it stays off, and puts it out the moment it
+  comes back on.
+
+### For modders
+
+- BuildingFx gives ObstructionLights (a mast's height and where its top is drawn), Beacons and DropBeacons (with BeaconKeys), ShedLamp,
+  and Placed (a lamp at a world offset, turned into its place along the building's heading). The figures are PhobosBuildingFxRulesDef's
+  new fields; BuildingLampRule (levels by height, when they burn, the beacons' turns) is game-free in Rules/.
+
 ## [0.810.0] - 2026-12-20 - Draft
 
 Slice fx-s1 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions") and their cards fx-s1-scope ("All of it, FX1 to FX11") and fx-vent-look ("Honest, and always something"). Every sound that warns now has a sign you can see, since the owner is hearing

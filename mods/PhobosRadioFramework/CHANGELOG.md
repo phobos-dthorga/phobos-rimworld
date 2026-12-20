@@ -5,6 +5,16 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.527.0] - 2026-12-20 - Draft
+
+Slice fx-s2 of docs/development/more-effects.md (D'thorga Framework 0.811.0), on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions") and their cards fx-s2-scope ("All of it, FX12 to FX15") and fx-mast-height ("30 m and taller"). Looks only: nothing in a save changes, and
+no setting is new or has a new default.
+
+### Added
+
+- **Tall radar masts carry red lights at night**: the long-range radar, and a radar on its lattice tower, show a steady red light at the
+  top of the mast at night and in fog; the long-range radar's tall tower has a second part way up. They draw no extra power.
+
 ## [0.526.2] - 2026-12-20 - Draft
 
 Two of the code merges the mid-work review of 20 Dec 2026 found worth gathering into one place, done on the owner's answer "Gather it

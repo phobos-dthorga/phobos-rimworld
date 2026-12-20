@@ -80,7 +80,14 @@ public class CompPhobosHatch : ThingComp, IPhobosUpgradePicture
         }
         // A later launch keeps it open its full while from now, never shutting sooner than an earlier launch asked (it shut on the first's time before).
         shutFrom = System.Math.Max(shutFrom, System.Math.Max(openFrom + Props.openTicks, now) + Props.staysOpenTicks);
+        // FX13 (Framework 0.811.0, slice fx-s2): amber beacons turn from the doors' first move until a while after they have shut. The hatch has
+        // no tick, so the beacons are held once for that whole span, and a later launch holds them again.
+        int until = shutFrom + Props.openTicks + Effects.PhobosBuildingFxRulesDef.Rules.beaconAfterShutTicks;
+        Effects.BuildingFx.Beacons(parent, BeaconKeys, until - now);
+        if (Seen.Wants("framework.silo-beacons", parent)) Seen.Note("framework.silo-beacons", parent, null, parent.def.defName);
     }
+
+    static readonly object[] BeaconKeys = Effects.BuildingFx.BeaconKeys();
 
     public override void PostDraw()
     {

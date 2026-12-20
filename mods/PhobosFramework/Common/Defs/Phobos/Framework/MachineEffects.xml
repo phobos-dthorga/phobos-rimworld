@@ -58,6 +58,22 @@
     <!-- FX7 -->
     <chipsPerBite>5</chipsPerBite>
     <chips>(0.66, 0.48, 0.27, 0.95)</chips>
+    <!-- FX12 (0.811.0): red obstruction lights, steady, at night and in fog (tall structures are lit red at night so aircraft see them:
+         general; the exact rules differ by country). From 30 m by the owner's card fx-mast-height; the levels' spacing is in code. -->
+    <obstructionLamp>(1, 0.08, 0.05, 0.9)</obstructionLamp>
+    <obstructionSize>0.35</obstructionSize>
+    <obstructionDarkBelow>0.5</obstructionDarkBelow>
+    <obstructionFoggyBelow>0.75</obstructionFoggyBelow>
+    <!-- FX13 and FX14 (0.811.0): amber beacons turning, one flash about every three quarters of a second at normal speed. -->
+    <beaconLamp>(1, 0.6, 0.05, 0.9)</beaconLamp>
+    <beaconSize>0.4</beaconSize>
+    <beaconPeriodTicks>45</beaconPeriodTicks>
+    <beaconLitShare>0.3</beaconLitShare>
+    <beaconAfterShutTicks>300</beaconAfterShutTicks>
+    <!-- FX15 (0.811.0): a machine switched off to keep its net's charge. -->
+    <shedLamp>(1, 0.55, 0.1, 0.7)</shedLamp>
+    <shedSize>0.28</shedSize>
+    <lampInset>0.35</lampInset>
   </Phobos.Framework.Effects.PhobosBuildingFxRulesDef>
 
   <!-- Heat shimmer over buildings (0.810.0): the game's own heat-wave distortion (its hellfire cannon's, base game, no DLC), gentler and

@@ -802,6 +802,13 @@
     }},
     "2846": [{"key": "vehicles.fx-cab"}],
     "2847": [{"key": "vehicles.fx-welding"}],
+    "2851": [{"key": "framework.obstruction-lights"}],
+    "2852": [{"key": "framework.silo-beacons"}],
+    "2853": {"parts": {
+      "while it floods": [{"key": "vehicles.dry-dock.beacons", "variant": "Flooding"}],
+      "while it drains": [{"key": "vehicles.dry-dock.beacons", "variant": "Draining"}]
+    }},
+    "2854": [{"key": "framework.shed-lamp"}],
     "2809": {"parts": {
       "red for carbon monoxide": [{"key": "medical.alarm-strobe", "variant": "CarbonMonoxide"}],
       "white for smoke": [{"key": "medical.alarm-strobe", "variant": "Smoke"}]

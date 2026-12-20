@@ -51,19 +51,28 @@
       "name": "Building lamps at night: obstruction lights on tall masts, silo and dry dock beacons, a lamp on a machine shed to keep charge",
       "touches": [
         "src/PhobosFramework/Effects/",
-        "src/PhobosRadio/Comps/",
+        "src/PhobosRadio/Comps/CompRadar.cs",
+        "src/PhobosFramework/Launch/CompPhobosHatch.cs",
+        "src/PhobosFramework/Machines/CompPhobosMachine.cs",
         "src/PhobosFramework.Vehicles/Harbour/DryDock.cs"
       ],
       "state": "firm",
       "rows": [
         "FX12-FX15"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-20", "words": "What slices can be run in unison? If you can propose them as new sessions"},
       "after": [
         "fx-s1"
       ],
-      "waits": [
-        "a look at Directional Lights Framework, the owner's note on fx-s2-scope"
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.811.0"
+        },
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.527.0"
+        }
       ]
     },
     {

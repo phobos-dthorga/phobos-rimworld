@@ -67,6 +67,88 @@ public static class BuildingFx
         if (thing.Spawned) MapComponent_PhobosFx.For(thing.Map)?.DropLamp(thing, key);
     }
 
+    /// <summary>
+    /// A lamp set at a world offset from a building's centre, in cells east and north (where a turning part is drawn, unrotated), turned into the
+    /// lamp's own place along the building's heading (Framework 0.811.0).
+    /// </summary>
+    public static FxLamp Placed(FxLamp lamp, Thing thing, float east, float north)
+    {
+        float h = MapComponent_PhobosFx.HeadingOf(thing) * Mathf.Deg2Rad;
+        float sin = Mathf.Sin(h), cos = Mathf.Cos(h);
+        lamp.forward = east * sin + north * cos;
+        lamp.right = east * cos - north * sin;
+        return lamp;
+    }
+
+    /// <summary>
+    /// Red obstruction lights on a mast (Framework 0.811.0, FX12 of docs/development/more-effects.md): none below 30 m (the owner's card
+    /// fx-mast-height), one level at the top and more part way up the tallest (<see cref="BuildingLampRule"/>), steady at night and in fog.
+    /// <paramref name="top"/> is where the mast's top is drawn, a world offset from the building's centre; the levels below stand evenly
+    /// between it and the centre. Asked again at each rare tick; out by themselves once no longer asked for (daybreak, the tower taken down).
+    /// </summary>
+    public static void ObstructionLights(Thing thing, double mastMetres, Vector3 top)
+    {
+        int levels = BuildingLampRule.ObstructionLevels(mastMetres);
+        if (levels == 0 || !Shown || !thing.Spawned) return;
+        PhobosBuildingFxRulesDef fx = Rules;
+        Map map = thing.Map;
+        float sight = map.weatherManager.curWeather?.accuracyMultiplier ?? 1f;
+        if (!BuildingLampRule.ObstructionLit(map.skyManager.CurSkyGlow, sight, fx.obstructionDarkBelow, fx.obstructionFoggyBelow)) return;
+        for (int level = 0; level < levels && level < ObstructionKeys.Length; level++)
+        {
+            float share = (float)BuildingLampRule.LevelShare(level, levels);
+            Lamp(thing, ObstructionKeys[level], Placed(FxLamp.Steady(fx.obstructionLamp, fx.obstructionSize), thing, top.x * share, top.z * share));
+        }
+        if (Seen.Wants("framework.obstruction-lights", thing)) Seen.Note("framework.obstruction-lights", thing, levels + " levels", thing.def.defName);
+    }
+
+    /// <summary>The keys of a mast's levels of lights, top first; a mast with more levels than these (above 135 m) shows only these.</summary>
+    static readonly object[] ObstructionKeys = { new(), new(), new() };
+
+    /// <summary>
+    /// Amber warning beacons turning at two opposite corners of a building (Framework 0.811.0, FX13 and FX14): a silo's doors moving, a dry dock
+    /// flooding or draining. Each flashes once a turn, as a turning beacon seen from afar does, the two in turn. Held for <paramref name="ticks"/>,
+    /// renewed by asking again with the same <paramref name="key"/>.
+    /// </summary>
+    public static void Beacons(Thing thing, object[] keys, int ticks = HoldTicks)
+    {
+        if (!Shown || !thing.Spawned) return;
+        PhobosBuildingFxRulesDef fx = Rules;
+        IntVec2 size = thing.def.size;
+        float right = size.x / 2f - fx.lampInset, forward = size.z / 2f - fx.lampInset;
+        for (int i = 0; i < keys.Length; i++)
+        {
+            FxLamp lamp = FxLamp.Flashing(fx.beaconLamp, fx.beaconSize, fx.beaconPeriodTicks, fx.beaconLitShare);
+            lamp.phase = (float)BuildingLampRule.BeaconPhase(i, keys.Length);
+            lamp.right = i % 2 == 0 ? right : -right;
+            lamp.forward = i % 2 == 0 ? forward : -forward;
+            Lamp(thing, keys[i], lamp, ticks);
+        }
+    }
+
+    /// <summary>Puts a building's beacons out at once.</summary>
+    public static void DropBeacons(Thing thing, object[] keys)
+    {
+        foreach (object key in keys) DropLamp(thing, key);
+    }
+
+    /// <summary>A pair of keys for <see cref="Beacons"/>, one a beacon: a static field of the comp that lights them.</summary>
+    public static object[] BeaconKeys() => new object[] { new(), new() };
+
+    /// <summary>
+    /// The small amber lamp of a machine switched off to keep its net's charge (Framework 0.811.0, FX15; the shared rule on stored charge):
+    /// steady, at its front right corner, while it stays off, beside the line its tab gives.
+    /// </summary>
+    public static void ShedLamp(Thing thing, object key)
+    {
+        PhobosBuildingFxRulesDef fx = Rules;
+        IntVec2 size = thing.def.size;
+        FxLamp lamp = FxLamp.Steady(fx.shedLamp, fx.shedSize);
+        lamp.right = size.x / 2f - fx.lampInset;
+        lamp.forward = -(size.z / 2f - fx.lampInset);
+        Lamp(thing, key, lamp);
+    }
+
     /// <summary>White fog of the air's own water, carried slowly downwind (cold gas, liquid oxygen boiling off).</summary>
     public static FxEmission Fog(float perHour, float scale, FxRank rank)
     {
@@ -163,4 +245,26 @@ public class PhobosBuildingFxRulesDef : PhobosRulesDef
     // FX7: the wood chipper's chips at each bite.
     public int chipsPerBite = 5;
     public Color chips = new(0.66f, 0.48f, 0.27f, 0.95f);
+
+    // FX12 (0.811.0): red obstruction lights on masts 30 m and taller, steady at night (the sky's light below dusk's) and in fog (the weather's
+    // sight below the forecast's own fog limit, WeatherPlace).
+    public Color obstructionLamp = new(1f, 0.08f, 0.05f, 0.9f);
+    public float obstructionSize = 0.35f;
+    public float obstructionDarkBelow = 0.5f;
+    public float obstructionFoggyBelow = 0.75f;
+
+    // FX13 and FX14 (0.811.0): amber beacons turning, one flash a turn, the two in turn.
+    public Color beaconLamp = new(1f, 0.6f, 0.05f, 0.9f);
+    public float beaconSize = 0.4f;
+    public float beaconPeriodTicks = 45f;
+    public float beaconLitShare = 0.3f;
+    /// <summary>How long a silo's beacons keep turning after its doors have shut.</summary>
+    public int beaconAfterShutTicks = 300;
+
+    // FX15 (0.811.0): a machine switched off to keep charge.
+    public Color shedLamp = new(1f, 0.55f, 0.1f, 0.7f);
+    public float shedSize = 0.28f;
+
+    /// <summary>How far in from a building's edge its corner lamps stand, in cells.</summary>
+    public float lampInset = 0.35f;
 }
