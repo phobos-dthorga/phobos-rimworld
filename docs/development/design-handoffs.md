@@ -15,8 +15,9 @@ commit as the owner's card `ho-s5-built-where` chose ("Let a slice be built by i
 1.292.0). **`ho-s4` has its go** (the owner, 20 Dec 2026: "If you could propose the next lot of following work as new sessions")
 and is split in two pieces: **`ho-s4.1` is built** (phobos-modkit 1.295.0), the handoff queue of HO7 in the kit, `design-progress
 queue-add`, `queue-list`, `queue-take` and `queue-brief`, one file per handoff in Companion's `handoffs` folder (the kit's
-`docs/design-progress.md`, "The handoff queue"); `ho-s4.2`, the Designs page in Companion, is being built beside it. The same kit
-version says `plan`'s same-mod clash once per mod, rather than on nearly every row. `ho-s6` still waits for a go.
+`docs/design-progress.md`, "The handoff queue"); **`ho-s4.2` is built** (D'thorga Companion 0.202.0), the Designs page of HO6
+to HO8: Hand off with Copy and Save to the queue, Run together, and Ask a session about these ([HO8](#ho8-the-companions-page)).
+The same kit version says `plan`'s same-mod clash once per mod, rather than on nearly every row. `ho-s6` still waits for a go.
 
 **The answer first.** Each slice on D'thorga Companion's Designs page gets a **Hand off** button. It gives a ready prompt the
 owner pastes into a session here, naming the slice, its records and rows, what it still waits on, the rules files to read and the
@@ -179,6 +180,11 @@ of our IDE plugins as well"** [O]:
 
 ### HO8. The Companion's page
 
+**Built as designed** (D'thorga Companion 0.202.0), with five agent choices for the owner to revise [A]: Hand off sits in the
+slice's own cell and opens the prompt under its row, one at a time; Run together shows the waves in place of the projects while
+it is on; a claim held now gets no Ask a session, as it is not a question of meaning; Save to the queue shows only where agent
+sessions are in use, as every feature for them does; and a mod raised by two or more ready slices is said once at the top.
+
 On the Designs page [A]:
 
 - **Each firm slice's row gets Hand off**, greyed with its reason where HO2 refuses.
@@ -196,7 +202,7 @@ Listed in `config/designs/ho.json` [A]:
 | `ho-s1` | `design-progress handoff ID` in the kit (HO1, HO2), with tests on synthetic lists | Built: phobos-modkit 1.288.0 |
 | `ho-s2` | The `touches` field (HO3) and `design-progress plan`: ready, waves, clashes (HO4) | Built: phobos-modkit 1.289.0 |
 | `ho-s3` | The git cross-check (HO5) | Built: phobos-modkit 1.291.0 |
-| `ho-s4` | Companion: Hand off, Run together, and Ask a session about these (HO6, HO8), with Copy and the queue (HO7), in two pieces: `ho-s4.1` the queue in the kit, `ho-s4.2` the Designs page | Go given 20 Dec 2026; `ho-s4.1` built: phobos-modkit 1.295.0; `ho-s4.2` building in phobos-companion |
+| `ho-s4` | Companion: Hand off, Run together, and Ask a session about these (HO6, HO8), with Copy and the queue (HO7), in two pieces: `ho-s4.1` the queue in the kit, `ho-s4.2` the Designs page | Built: `ho-s4.1` in phobos-modkit 1.295.0, `ho-s4.2` in D'thorga Companion 0.202.0 |
 | `ho-s5` | `touches` on the active lists: the submarine, world industry, faction attacks, low loader, machine model and Fossor | Built: commit 240f656e7 (the lists) and phobos-modkit 1.292.0 (a slice built by its commit) |
 | `ho-s6` | The queue in the IDE add-ons: a Handoffs view in D'thorga Editor Link for VS Code, and the same list in the Visual Studio add-on (HO7) | A go; `ho-s4` |
 

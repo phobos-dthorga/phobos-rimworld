@@ -55,7 +55,16 @@
         {
           "id": "ho-s4.2",
           "name": "The Designs page in Companion: Hand off with Copy and save to the queue, Run together, and Ask a session about these",
-          "rows": ["HO6", "HO7", "HO8"]
+          "rows": ["HO6", "HO7", "HO8"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/designs/"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/designs_page.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"},
+            {"repository": "phobos-companion", "path": "locales/en-AU.json"},
+            {"repository": "phobos-companion", "path": "guide/page-designs.md"},
+            {"repository": "phobos-companion", "path": "tests/accessibility/designs.spec.ts"}
+          ],
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.202.0"}]
         }
       ]
     },
