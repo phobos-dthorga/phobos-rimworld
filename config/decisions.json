@@ -166,27 +166,6 @@
       "asked": "2026-12-20"
     },
     {
-      "id": "ms-plant-graphs-stay",
-      "question": "Should a Chemistry works' graphs stay its own, now that its readings are quantities of the machine model?",
-      "context": "Framework 0.831.0 made a works' readings quantities of the shared model, as you chose. The card's option said their graphs would move to the machine's saved graphs, read once from the old keys. As built they stay the works' own: a sample each look, 480 over two days, saved under their old keys, and the Machine tab shows those same graphs.",
-      "options": [
-        {
-          "id": "stay",
-          "label": "Keep the works' own graphs",
-          "detail": "As built: the painted window keeps its detail, the machine keeps no second set, and nothing is converted"
-        },
-        {
-          "id": "move",
-          "label": "Move them to the machine's",
-          "detail": "Hourly samples saved by the machine, 48 over two days, read once from the old keys; the painted window's graph becomes as coarse as the Machine tab's"
-        }
-      ],
-      "lean": "stay",
-      "why": "Moving them would cost the painted window nine samples in ten and change no stage or effect; the model already reads them through its worker",
-      "from": "docs/development/machine-systems.md",
-      "asked": "2026-12-20"
-    },
-    {
       "id": "lc-pad-names",
       "question": "How should launch silos on one home be told apart?",
       "context": "Your save has nine launch silos on one map, and the planner's menu shows nine identical rows. Whatever is chosen shows in the menu, the plan line, the letters and by the pad on the map (LC1).",

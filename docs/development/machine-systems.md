@@ -478,10 +478,10 @@ the shared model, so their stages are the model's and may carry its effects, and
 | **Stage effects in XML** | A reading stage takes a `key` (game-free, in `ReadingStage`); `stageEffects` on the plant Def names a reading and a stage key with any of the model's effects, checked at start-up. **A stop** (`Effect_StopMachine`) runs the works as without power and asks for none while it lasts [A: what a stop means for a works]; **a slowdown** reaches bills at the building by the model's stat part, as at any machine | `Plants/PlantDefs.cs`, `Rules/PlantSpec.cs` |
 | **What a worker may say for itself** | `Ready` (no stages before the works' first look, then taken quietly, so a load writes no line and sends no message), `Words` (the works' own reading words on the tab), `History` and `KeepsOwnHistory`, `StageChanged` (the works writes its own log line and trip sound) | `Machines/MachineSystemDef.cs` |
 
-- **Agent choice: the graphs stay the works'** [A]. The card's option said the graphs would move to the machine's saved graphs, read once from the
-  old keys. Built, they stay the works' own (a sample a look, 480 over two days, saved under `PhobosPlant_history_`), and the machine shows them
-  through its worker: the painted window keeps its detail, the machine keeps no second, hourly set, and no conversion is needed. For the owner to
-  revise.
+- **Owner's choice: the graphs stay the works'** (card `ms-plant-graphs-stay`, answered "Keep the works' own graphs", 20 Dec 2026). The first
+  card's option said the graphs would move to the machine's saved graphs, read once from the old keys. Built, they stay the works' own
+  (a sample a look, 480 over two days, saved under `PhobosPlant_history_`), and the machine shows them through its worker: the painted window
+  keeps its detail, the machine keeps no second, hourly set, and no conversion is needed. Nothing in the code changed for the answer.
 - **Saved names**: none renamed, and nothing new saved for the readings. A lone works' log was already saved under `PhobosMachine_Log`; the
   machine comp now writes it there, so an older save reads as it did. **What changes** [A]: a lone works' log takes the machine log's rule that
   the same line again within an hour is kept as one.
