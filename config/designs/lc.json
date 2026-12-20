@@ -29,7 +29,6 @@
       "touches": ["src/PhobosFramework/Kit/", "src/PhobosFramework/Space/SpaceWindows.cs", "src/PhobosRadio/UI/MailMapPicture.cs", "src/PhobosRadio/UI/MailMap.cs", "src/PhobosRadio/UI/NearestTile.cs", "src/PhobosRadio/UI/SketchMap.cs", "src/PhobosRadio/UI/Window_RadioMail.cs", "src/PhobosRadio/UI/Window_RadioCalls.cs", "mods/PhobosRadioFramework/Common/Languages/English/Keyed/PhobosRadio_Post.xml", "mods/PhobosFramework/Common/Languages/English/Keyed/", "docs/modding/ui-kit.md", "docs/modding/stability.md", "examples/DthorgaUiExample/"],
       "state": "firm",
       "go": "waits",
-      "waits": ["the owner's answers to cards lc-s3-budget-home, lc-s3-names-on-trial, lc-s3-mail-drawing and lc-s3-searches"],
       "rows": ["LC38-LC44"]
     },
     {

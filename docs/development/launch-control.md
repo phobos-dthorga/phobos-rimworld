@@ -9,7 +9,8 @@ waits on a go.
 **`lc-s2` planned the same day** ([its plan](#lc-s2-planned)): launch points as one interface, missions saved in the Framework,
 a silo loaded for a mission through `lc-s1`'s chosen load, and six `lc-s2-` cards asked, answered on 21 Dec 2026. Nothing is built; it waits on a go.
 **`lc-s3` planned the same day** ([its plan](#lc-s3-planned)): the mail's map has two users (the mail and the calls windows), the
-Framework's present budgeted queue does not fit a picture, and the kit's names are all promised, so four `lc-s3-` cards are asked. Nothing is built.
+Framework's present budgeted queue does not fit a picture, and the kit's names are all promised, so four `lc-s3-` cards were asked;
+**the owner answered all four the same day, each as leaned** ([the answers](#the-owners-answers-to-the-lc-s3-cards)). Nothing is built.
 **`lc-s4` planned the same day** ([its plan](#lc-s4-planned)): five kit pieces shaped by two users, launch control and the Fleet tab, whose
 Board view is its second piece (`lc-s4.2`); LC37 moved to `lc-s5`; four cards answered in the session. **Both have the owner's go, each to be
 built in a session of its own.** Nothing is built.
@@ -459,8 +460,8 @@ colour are RimWorld's; another game gives its own.
 #### lc-s3, planned
 
 Planned on 20 Dec 2026 by a planning session, from the code as it stood at `32305231d`. **Nothing here is built**, and the slice waits on
-the owner's go. Choices still open are the four `lc-s3-` cards in `config/decisions.json`; the plan below follows each card's lean, and
-says where an answer would change it.
+the owner's go. **The owner answered its four `lc-s3-` cards the same day, each as leaned** ([the answers](#the-owners-answers-to-the-lc-s3-cards)), so the
+plan below stands as written.
 
 ##### What was found [code]
 
@@ -484,24 +485,36 @@ says where an answer would change it.
   "Choose the best heading"). The best heading tries every 15° (`SpaceTrial.HeadingStep`), 24 headings, each with a day's search, and
   moves the shown trial to each heading as it goes. Its time on the owner's PC has not been measured.
 
+##### The owner's answers to the lc-s3 cards
+
+Asked and answered on 20 Dec 2026 in D'thorga Companion, with no words added [O]. Every option offered is listed; the agent's lean is
+marked (lean). **All four answers were the lean.**
+
+| Card | Options | Answer [O] | What it changes |
+| --- | --- | --- | --- |
+| `lc-s3-budget-home` | A runner of its own, driven by the picture (lean) · A second lane of the present queue · The present queue as it is | **A runner of its own** | LC39 as written: `KitBudget`, sharing `SliceBudgetRule.MayContinue` |
+| `lc-s3-names-on-trial` | Public, marked "on trial" until `lc-s5` (lean) · Inside the Framework only, opened to the Radio · Promised at once | **Public, on trial** | LC44 as written: the stability page lists them as on trial; `lc-s5` promises them |
+| `lc-s3-mail-drawing` | The mail keeps its own drawing (lean) · Moved onto the shared marks now · The kit's marks gain the mail's looks | **The mail keeps its own drawing** | LC40 and LC41 as written: only the ground, the moving and the slow box move |
+| `lc-s3-searches` | Built now; the new screen uses it (lean) · Built now, and the present planner switched · All of it in `lc-s5` | **Built now; the new screen uses it** | LC43 as written: the present planner keeps its one-frame call |
+
 ##### What it builds, file by file
 
 | Row | File | What changes |
 | --- | --- | --- |
-| LC39 | `src/PhobosFramework/Kit/KitBudget.cs` (new) | **One budgeted worker**: a caller gives it work as steps (a function that does one step and says whether more is left), and calls `Run()` from its drawing. It takes steps until this frame's milliseconds are spent (2 ms, or 10 ms while the game is paused, the mail map's authored figures, kept as the kit's defaults and changeable per caller), using `SliceBudgetRule.MayContinue` so the "may I go on" test stays in one place. It gives `Done` (0 to 1, from the caller's own count) and `Slow`, by the mail's present rule: slow once 0.35 s have passed with more than 0.5 s still to go, and slow until done. Work nobody draws takes no time: nothing runs it [A, card `lc-s3-budget-home`] |
+| LC39 | `src/PhobosFramework/Kit/KitBudget.cs` (new) | **One budgeted worker**: a caller gives it work as steps (a function that does one step and says whether more is left), and calls `Run()` from its drawing. It takes steps until this frame's milliseconds are spent (2 ms, or 10 ms while the game is paused, the mail map's authored figures, kept as the kit's defaults and changeable per caller), using `SliceBudgetRule.MayContinue` so the "may I go on" test stays in one place. It gives `Done` (0 to 1, from the caller's own count) and `Slow`, by the mail's present rule: slow once 0.35 s have passed with more than 0.5 s still to go, and slow until done. Work nobody draws takes no time: nothing runs it [O, card `lc-s3-budget-home`] |
 | LC39 | `src/PhobosFramework/Kit/KitSlowBox.cs` (new) | The "still painting" box over a picture, moved from `MailMap.Slow`: the share done, "pause the game to paint faster" while it runs, and the thin bar. Its words, and those of the map's buttons, become kit keys with the same English: the mail's nine map keys in `PhobosRadio_Post.xml` (only English exists today) |
 | LC40 | `src/PhobosFramework/Kit/KitMapPicture.cs` (new, from `MailMapPicture`) | The painted planet, unchanged in look: the same width, colours, tile edges, night every 600 ticks, slide-and-stretch while moved, a new paint after 0.2 s still. Its painting runs on `KitBudget`. It tells its caller once a picture is painted (by hand, fitted, and slow or not), so the Radio keeps its three seen-in-play keys as they are |
 | LC40 | `src/PhobosFramework/Kit/KitNearestTile.cs` (new, from `NearestTile`) | The tile walk, word for word, public so the sketch maps and other mods can paint with it |
 | LC40 | `src/PhobosFramework/Kit/KitMap.cs` (new, from the hand-moving half of `MailMap`) | The map in a rectangle: wheel, drag (with the mail's 9-pixel start, twice the game's, for an unsteady hand), click to centre, and the foot strip's **Fit**, **closer** and **further off** buttons. `At` and `Towards` give where a tile is, so a caller draws its own marks over it. It returns where the player clicked on open ground, and the caller says whether a mark took the click first |
 | LC41 | `src/PhobosFramework/Kit/KitGlobeLine.cs` (new) | **A line described once**: from, to (a tile or a point), its kind (arc, straight line, ring of so many degrees), colour and width. `KitGlobe.Draw(KitGlobeLine)` draws it on the game's globe through the present `Arc`, `Ring` and `Line`; `KitMap` draws the same on the flat map. `KitMap.Marks(...)` draws a list of `KitGlobeMark` from their `Tile` (or `At`), shape, icon, colour, size and label rule. **The present `Arc`, `Ring` and `Line` stay**, unchanged |
 | LC42 | `KitMapPicture` | **A hook for the ground**: a caller may give a function from a tile to a colour, or none for the biome colours. Asked once per tile per paint, as the biome colour is now. The caller gives a number that changes when its colours do (a territory changed hands), and the picture is painted again only then. Night stays the kit's, drawn over any colour |
-| LC40 | `src/PhobosRadio/UI/MailMap.cs` | **The mail's first use**: it keeps its places, ways, envelopes, bowed lines, dots for a shut stretch, jam crosses and legend, drawn over a `KitMap`, and loses its own moving and painting [A, card `lc-s3-mail-drawing`]. `Window_RadioMail` and `Window_RadioCalls` change by a line at most |
+| LC40 | `src/PhobosRadio/UI/MailMap.cs` | **The mail's first use**: it keeps its places, ways, envelopes, bowed lines, dots for a shut stretch, jam crosses and legend, drawn over a `KitMap`, and loses its own moving and painting [O, card `lc-s3-mail-drawing`]. `Window_RadioMail` and `Window_RadioCalls` change by a line at most |
 | LC40 | `src/PhobosRadio/UI/MailMapPicture.cs`, `NearestTile.cs` | Removed; `SketchMap` uses `KitNearestTile`. Neither was ever public outside the Radio (`NearestTile` is internal; `MailMapPicture` is public but in `Phobos.Radio.UI`, which the stability page does not promise) |
-| LC43 | `src/PhobosFramework/Space/SpaceWindows.cs` | **The searches as steps**: `SpaceWindowSearch`, one heading a step for the best heading and one stretch of the day a step for the windows, on `KitBudget`, filling in its best-so-far as it goes. Each step sets the heading it tries and puts the trial back, so what is shown never jumps about. The one-frame `For` and `BestHeading` stay, and give the same answer: a test holds the two to that. **The present planner keeps its one-frame call**; the new screen is the stepped search's first user, in `lc-s5` [A, card `lc-s3-searches`] |
+| LC43 | `src/PhobosFramework/Space/SpaceWindows.cs` | **The searches as steps**: `SpaceWindowSearch`, one heading a step for the best heading and one stretch of the day a step for the windows, on `KitBudget`, filling in its best-so-far as it goes. Each step sets the heading it tries and puts the trial back, so what is shown never jumps about. The one-frame `For` and `BestHeading` stay, and give the same answer: a test holds the two to that. **The present planner keeps its one-frame call**; the new screen is the stepped search's first user, in `lc-s5` [O, card `lc-s3-searches`] |
 | LC44 | `src/PhobosFramework/Kit/KitGallery.cs` | A gallery sample: a small kit map of the colony's own corner of the planet, with a mark, an arc and a ring, the ground hook switched between biome and a striped test colour, and the slow box shown on demand |
 | LC44 | `docs/modding/ui-kit.md` | A section, "A flat map on a budget": the budget, the map, the shared marks and lines, the ground hook, and what each costs |
 | LC44 | `examples/DthorgaUiExample/` | Its page gains a small flat map with one mark of its own, so a modder copies a working use |
-| LC44 | `docs/modding/stability.md` | The new names listed as **on trial until launch control uses them** (`lc-s5`), which then promises them; until then a name may change, said in the changelog's "For modders" line [A, card `lc-s3-names-on-trial`] |
+| LC44 | `docs/modding/stability.md` | The new names listed as **on trial until launch control uses them** (`lc-s5`), which then promises them; until then a name may change, said in the changelog's "For modders" line [O, card `lc-s3-names-on-trial`] |
 
 **Not in this slice:** launch control's own use of the map, and the shared marks drawn by a caller on both maps at once (`lc-s5`). The mail
 keeps its own looks (LC41's description is built and tried in the gallery and the example).
@@ -590,7 +603,7 @@ In `config/designs/lc.json`. Each is its own session.
 | --- | --- | --- | --- |
 | `lc-s1` | The silo fix, in the present planner; planned ([its plan](#lc-s1-planned)) | LC1 to LC6b | A go |
 | `lc-s2` | Launch points and missions, in the Framework; planned ([its plan](#lc-s2-planned)) | LC7 to LC14b | A go; `lc-s1` |
-| `lc-s3` | The kit map and the spare-time budget; the mail moved onto it ([planned](#lc-s3-planned)) | LC38 to LC44 | A go; the four `lc-s3-` cards |
+| `lc-s3` | The kit map and the spare-time budget; the mail moved onto it ([planned](#lc-s3-planned)) | LC38 to LC44 | A go |
 | `lc-s4` | The other kit pieces (`lc-s4.1`), then the Fleet tab's Board view on them (`lc-s4.2`); planned ([its plan](#lc-s4-planned)) | LC32 to LC36, LC37a | Go given 20 Dec 2026; each piece its own session, `lc-s4.2` after `lc-s4.1` |
 | `lc-s5` | The panel beside the globe and its short tab, the board, the timeline and the Orbit flow; the old planner retired; the kit map's names promised; every list on the kit (LC37) | LC15 to LC22, LC37 | A go; `lc-s2`, `lc-s3`, `lc-s4` |
 | `lc-s6` | Strike and defence | LC23 | A go; `lc-s5` |
