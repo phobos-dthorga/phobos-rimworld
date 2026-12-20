@@ -156,12 +156,12 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosPatches.RimPacts` | 0 | 0 | 1 | 0 |
 | `PhobosPatches.VehicleFramework` | 5 | 0 | 0 | 0 |
 | `PhobosPatches.VisitSettlements` | 0 | 0 | 3 | 0 |
-| `PhobosRadio` | 33 | 3 | 0 | 0 |
+| `PhobosRadio` | 35 | 3 | 0 | 0 |
 | `PhobosRadio.CombatExtended` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-319 patched methods named in attributes, 48 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+321 patched methods named in attributes, 48 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -619,7 +619,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosRadio</code>: 33 patched methods, 3 by name</summary>
+<details><summary><code>PhobosRadio</code>: 35 patched methods, 3 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosRadio/`) |
 | --- | --- | --- |
@@ -638,8 +638,10 @@ Every HarmonyPatch attribute was read.
 | `LearningGiver_Radiotalking.TryGiveJob` | postfix | `Services/RadioSchool.cs` |
 | `MapParent.GetInspectString` | postfix | `Space/OrbitalHomes.cs` |
 | `MarriageCeremonyUtility.Married` | postfix | `Services/LifeNewsPatches.cs` |
+| `MemoryThoughtHandler.TryGainMemory` | prefix | `Services/SeaGriefPatches.cs` |
 | `PassingShip.Depart` | prefix | `Space/OrbitShips.cs` |
 | `Pawn.Kill` | postfix | `Services/LifeNewsPatches.cs` |
+| `PawnDiedOrDownedThoughtsUtility.TryGiveThoughts` | prefix, finalizer | `Services/SeaGriefPatches.cs` |
 | `PregnancyUtility.ApplyBirthOutcome` | postfix | `Services/LifeNewsPatches.cs` |
 | `QualityUtility.GenerateQualityCreatedByPawn` | postfix | `Things/WorkedDrawings.cs` |
 | `Settlement.TradePriceImprovementOffsetForPlayer (getter)` | postfix | `Services/TownPost.cs` |

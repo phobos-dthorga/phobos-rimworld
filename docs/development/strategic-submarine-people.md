@@ -75,10 +75,14 @@ more, alive on a home map) writes **one letter, sixty words at most**, from the 
 raid or great threat, someone recruited, an animal bonded or tamed, a long piece of work or research done), "all is well" for a quiet week;
 nothing is written with nobody at home. It goes on the VLF timetable as a letter for that person (`VlfItem.forPawn`), and only they read it
 (**a letter from my people at home**, +5). **Bad news** (a death of someone close, or a breakup) is kept at the station and told by a letter to
-the player when the colonist is back home, as the boat's "Turn for home" is not built yet (card `pe-turn-for-home`); the game's own thought
-for a death still reaches them at once (card `pe-bad-news-thought`). Answers wait aboard; **Send the mail**, on her convoy, sends them when no
+the player when the colonist is back home (the owner's answer to card `pe-turn-for-home`, 20 Dec 2026: "When they are home, for now"; it
+moves to when she turns for home once her "Turn for home" is built); coming ashore elsewhere, it waits for home (Radio 0.534.0). **The game's
+own thought for that death waits with it** (the owner's answer to card `pe-bad-news-thought`, the same day: "Make it wait"; Radio 0.534.0): a
+patch (`Services/SeaGriefPatches.cs`) keeps each thought the game gives for a death while someone is at sea, away from where it happened, and
+gives it when the kept news is told, as if just heard. Answers wait aboard; **Send the mail**, on her convoy, sends them when no
 boat of it is under with masts down, and each writer gets **word from them at sea** (+4); after two weeks without word their people at home
-get **no word from them at sea**, from -1 to -3 by six weeks. The sending is not yet heard by anyone else (SB40; card `pe-mail-heard`).
+get **no word from them at sea**, from -1 to -3 by six weeks. The sending is not yet heard by anyone else: it will be, as a transmission, when SB40 is built (the owner's answer to card
+`pe-mail-heard`, 20 Dec 2026: "When SB40 is built"; noted on SB40's row).
 Another faction's boat writes and hears nothing (PE30). Behind **Letters from home for those at sea** (new, on) in Signals and Society's
 settings. A "harvest in" (PE26) is not told: the game keeps no tale of it.
 

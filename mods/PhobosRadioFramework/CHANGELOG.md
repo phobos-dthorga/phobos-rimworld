@@ -5,6 +5,26 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.534.0] - 2026-12-20 - Draft
+
+More of slice sub-pe-s5 (docs/development/strategic-submarine-people.md, PE28), on the owner's answers of 20 Dec 2026 to its cards:
+pe-bad-news-thought ("Make it wait") is built here; pe-turn-for-home ("When they are home, for now") and pe-mail-heard ("When SB40 is built")
+keep the letters as they were. No setting is new: the wait comes with **Letters from home for those at sea**.
+
+### Added
+
+- **Grief waits with the news for those at sea.** When someone dies at home while a colonist is away at sea, the sorrow the game would give
+  them at once is kept with the news, and comes when they are home and told, as if just heard. Someone ashore, or with the one who died,
+  grieves at once, as before.
+
+### Changed
+
+- **News kept for someone at sea waits for them to reach home.** Coming ashore somewhere else no longer loses it.
+
+### Save compatibility
+
+- Safe to update mid-game. Grief given before the update stays as it was.
+
 ## [0.533.0] - 2026-12-20 - Draft
 
 Slice sub-pe-s5 of the strategic submarine's people (docs/development/strategic-submarine-people.md, SB35 and PE26 to PE30), on the owner's go of

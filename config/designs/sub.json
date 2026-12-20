@@ -1017,7 +1017,7 @@
         "SB35",
         "PE26-PE30"
       ],
-      "built": [{"mod": "D'thorga Signals and Society", "version": "0.533.0"}]
+      "built": [{"mod": "D'thorga Signals and Society", "version": "0.533.0"}, {"mod": "D'thorga Signals and Society", "version": "0.534.0"}]
     },
     {
       "id": "sub-pe-s6",

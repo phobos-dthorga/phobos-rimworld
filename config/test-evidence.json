@@ -917,6 +917,7 @@
     "2916": {"parts": {"a letter is written": [{"key": "radio.sea-letter", "expect": {"words": "<= 60"}}], "it is read": ["radio.sea-letter-read"]}},
     "2917": [{"key": "radio.sea-mail-sent", "expect": {"answers": "> 0"}}],
     "2918": {"parts": {"home misses them": ["radio.sea-no-word"], "bad news is kept": ["radio.sea-letter-held"], "and told at home": ["radio.sea-letter-told"]}},
+    "2923": {"parts": {"grief is kept": ["radio.sea-grief-kept"], "and given at home": [{"key": "radio.sea-grief-given", "expect": {"thoughts": ">= 1"}}]}},
     "2901": [{"key": "radio.works-purse", "expect": {"towns": "> 0"}}],
     "2906": {"parts": {"joined": [{"key": "vehicles.mooring-post.joined", "expect": {"posts": ">= 2"}}], "moored along it": [{"key": "vehicles.mooring.moored-joined", "expect": {"posts": ">= 2"}}]}},
     "2907": {"parts": {"let go": ["vehicles.anchor.let-go"], "weighed": ["vehicles.anchor.weighed"]}},

@@ -20,6 +20,8 @@ public sealed class SeaPerson : IExposable
     public List<string> held = new();
     /// <summary>Who they owe an answer, from letters read (PE29).</summary>
     public List<Pawn> answersTo = new();
+    /// <summary>The game's own grief for a death at home, kept with the news until it is told (the owner's card pe-bad-news-thought).</summary>
+    public List<Thought_Memory> grief = new();
 
     public void ExposeData()
     {
@@ -29,8 +31,11 @@ public sealed class SeaPerson : IExposable
         Scribe_Collections.Look(ref knownDead, "PhobosSeaMail_KnownDead", LookMode.Reference);
         Scribe_Collections.Look(ref held, "PhobosSeaMail_Held", LookMode.Value);
         Scribe_Collections.Look(ref answersTo, "PhobosSeaMail_AnswersTo", LookMode.Reference);
+        Scribe_Collections.Look(ref grief, "PhobosSeaMail_Grief", LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
+            // A thought about someone whose record the game has let go since cannot be given: it is dropped.
+            grief = grief?.Where(static t => t?.def != null && (t is not Thought_MemorySocial || t.otherPawn != null)).ToList() ?? new List<Thought_Memory>();
             knownDead = knownDead?.Where(static p => p != null).ToList() ?? new List<Pawn>();
             held ??= new List<string>();
             answersTo = answersTo?.Where(static p => p != null).ToList() ?? new List<Pawn>();
@@ -82,8 +87,14 @@ public sealed class SeaLetters : GameComponent
         foreach (SeaPerson person in people.ToList())
         {
             if (person.pawn is { } pawn && atSea.ContainsKey(pawn)) continue;
-            if (person.pawn is { Dead: false, Spawned: true } home && home.Map.IsPlayerHome) TellHeld(person, home);
-            if (person.pawn == null || person.pawn.Dead || person.pawn.Spawned) people.Remove(person);
+            if (person.pawn is { Dead: false, Spawned: true } home && home.Map.IsPlayerHome)
+            {
+                TellHeld(person, home);
+                GiveGrief(person, home);
+                people.Remove(person);
+            }
+            // Ashore somewhere else, they are not at sea, and what is kept waits until they are home; gone, it is let go.
+            else if (person.pawn == null || person.pawn.Dead) people.Remove(person);
         }
         List<Tale>? tales = null;
         foreach ((Pawn pawn, VlfListener listener) in atSea)
@@ -222,6 +233,34 @@ public sealed class SeaLetters : GameComponent
         if (Seen.Wants("radio.sea-letter-told", home)) Seen.Note("radio.sea-letter-told", home, null, null,
             new[] { new KeyValuePair<string, double>("items", person.held.Count) });
         person.held.Clear();
+    }
+
+    /// <summary>
+    /// Keeps the game's own thought about a death for someone at sea, when the death was not where they are (the owner's card pe-bad-news-thought,
+    /// "Make it wait", 20 Dec 2026): it is given when the kept news is told. Called only while the game gives the thoughts for a death
+    /// (<see cref="Patch_DeathThoughts_Wait"/>). Someone ashore, or with the dead, grieves at once, as in the game.
+    /// </summary>
+    public static bool KeepGrief(Pawn pawn, Thought_Memory thought, Pawn? other, Pawn victim)
+    {
+        if (!On || pawn.Spawned || pawn.Dead || Current is not { } letters) return false;
+        SeaPerson? person = letters.people.FirstOrDefault(p => p.pawn == pawn);
+        if (person == null || victim.Tile == pawn.Tile) return false;
+        if (other != null) thought.otherPawn = other;
+        person.grief.Add(thought);
+        if (Seen.Wants("radio.sea-grief-kept", pawn)) Seen.Note("radio.sea-grief-kept", pawn, thought.def.defName);
+        return true;
+    }
+
+    /// <summary>The kept grief, given now they are told: each thought begins now, as if just heard.</summary>
+    static void GiveGrief(SeaPerson person, Pawn home)
+    {
+        if (person.grief.Count == 0) return;
+        int count = person.grief.Count;
+        foreach (Thought_Memory thought in person.grief)
+            home.needs?.mood?.thoughts?.memories?.TryGainMemory(thought, thought.otherPawn);
+        person.grief.Clear();
+        if (Seen.Wants("radio.sea-grief-given", home)) Seen.Note("radio.sea-grief-given", home, null, null,
+            new[] { new KeyValuePair<string, double>("thoughts", count) });
     }
 
     // ---- Read aboard, answered from periscope depth ----
