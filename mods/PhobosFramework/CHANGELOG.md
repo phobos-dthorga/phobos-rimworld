@@ -4,6 +4,32 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.840.0] - 2026-12-20 - Draft
+
+Slice sub-s12.5 of the strategic submarine's plant (docs/development/strategic-submarine-plant.md, SP37 and SP38), on the owner's answers to
+cards sub-plant-room-closed ("Sum it when it wakes") and sub-her-fuel ("Her tank goes"), both as the agent leaned, with D'thorga Submarines
+0.23.0. How long a reopened room's nets are given to stand, and spreading the hours she could breathe over the whole spell, are the agent's
+choices, for the owner to revise. No setting is new or changed. One question waits as a card: whether her class sister follows her
+(sub-sister-plant).
+
+### Added
+
+- **A closed plant room catches up when it opens.** Its generators burn their fuel, and its batteries charge for the hours it was shut, for
+  the hours she could breathe while it was. Generators she stopped for want of air in it are started again, and stopped again if she still
+  cannot breathe.
+
+### For modders
+
+- **HullReserves.Opened and Wake** sum a reopened hull room through PlacePower.Settle, over BoatReserveRule.WakeHours scaled by WakeShare
+  (game-free, with tests). The hourly census counts each shut room's breathing hours.
+- **HullReserves.ReturnTank** sets down the chemfuel of a Vehicle Framework tank that a hull's Def no longer has, read once from the
+  tank's own saved figure.
+
+### Save compatibility
+
+- Safe to add and remove. Saved: the hours she could breathe while each room was shut, the rooms opened and waiting to be summed, and a
+  removed tank's chemfuel until it is set down. A room closed before this version is not summed for its burners on its first opening.
+
 ## [0.839.0] - 2026-12-20 - Draft
 
 The owner's answers to two cards, toward slice sub-s13 (being hit) (docs/development/submarine-finding-and-depth.md, SF20): her crew still

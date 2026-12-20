@@ -96,6 +96,15 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
 
     /// <summary>The generators she stopped for want of air (SB24), by thing ID, so she starts only those again and a crew's own switch stands. Saved.</summary>
     public HashSet<string> stoppedForAir = new();
+    /// <summary>The hours she could breathe while each closed room was shut, by room key, counted at each census (SP37). Saved.</summary>
+    public Dictionary<string, float> breathedShut = new();
+    /// <summary>Plant rooms opened again, waiting for their power to be summed once their nets stand (SP37). Saved.</summary>
+    public List<PhobosPlantWaking> waking = new();
+    /// <summary>
+    /// Chemfuel from a tank her Def no longer has, read once from a save made before it went (Framework 0.840.0; the owner's answer to card
+    /// sub-her-fuel, "Her tank goes"), to be set down beside her, so nothing the player put in is lost. Saved until it is.
+    /// </summary>
+    public float tankToReturn;
 
     /// <summary>Her batteries and plant as her last census counted them (SH22). Derived, not saved.</summary>
     public HullCharge? Charge => charge;
@@ -108,6 +117,8 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
     // Scribe's working lists for the dictionary.
     List<string>? openKeys;
     List<Map>? openMaps;
+    List<string>? breathedKeys;
+    List<float>? breathedHours;
 
     [Unsaved] IReadOnlyList<string>? roomKeys;
     [Unsaved] internal HullBudgets? budgets;
@@ -214,6 +225,8 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
     {
         base.CompTickRare();
         HullRooms.RareLook(this);
+        if (waking.Count > 0) HullReserves.Wake(this);
+        if (tankToReturn > 0) HullReserves.ReturnTank(this);
         if (looks++ % HullRooms.LooksPerCensus != 0) return;
         budgets = HullRooms.Census(this);
         int now = Find.TickManager.TicksGame;
@@ -238,9 +251,18 @@ public class CompPhobosHullRooms : ThingComp, IPhobosRoomHost, IPhobosHullHost
         Scribe_References.Look(ref builtBy, "PhobosHullRooms_BuiltBy");
         Scribe_Values.Look(ref yardQuietDecibels, "PhobosHullRooms_YardQuiet");
         Scribe_Collections.Look(ref stoppedForAir, "PhobosHullRooms_StoppedForAir", LookMode.Value);
+        Scribe_Collections.Look(ref breathedShut, "PhobosHullRooms_BreathedShut", LookMode.Value, LookMode.Value, ref breathedKeys, ref breathedHours);
+        Scribe_Collections.Look(ref waking, "PhobosHullRooms_Waking", LookMode.Deep);
+        // A tank's fuel saved by Vehicle Framework's own comp, under its key on her node, read only while her Def has no tank any more.
+        float oldTank = 0;
+        if (Scribe.mode == LoadSaveMode.LoadingVars && parent.GetComp<CompFueledTravel>() == null) Scribe_Values.Look(ref oldTank, "fuel");
+        Scribe_Values.Look(ref tankToReturn, "PhobosHullRooms_TankToReturn");
+        if (Scribe.mode == LoadSaveMode.LoadingVars) tankToReturn += oldTank;
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         open ??= new Dictionary<string, Map>();
         stoppedForAir ??= new HashSet<string>();
+        breathedShut ??= new Dictionary<string, float>();
+        waking ??= new List<PhobosPlantWaking>();
         foreach (string key in open.Where(static pair => pair.Value == null).Select(static pair => pair.Key).ToList()) open.Remove(key);
         // The placement rule is told again which maps are hers.
         foreach ((string key, Map map) in OpenRooms())
@@ -319,6 +341,7 @@ public static class HullRooms
                     float sea = comp.Vehicle.Map.mapTemperature.OutdoorTemp;
                     int rotTicks = Phobos.Framework.Settling.SettleUp.ClosedRotTicks(closed, sea);
                     Phobos.Framework.Settling.SettleUp.Spoil(map.listerThings.AllThings.ToList(), rotTicks);
+                    HullReserves.Opened(comp, key, map, closed.closedAt);
                     if (Seen.Wants("vehicles.hull-room-opened", comp.Vehicle, bare ? "same-plan" : "new-plan"))
                         Seen.Note("vehicles.hull-room-opened", comp.Vehicle, $"{key}: {kept} still held", bare ? "same-plan" : "new-plan");
                 }

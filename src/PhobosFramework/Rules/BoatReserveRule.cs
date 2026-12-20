@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Phobos.Framework.Rules;
 
@@ -100,6 +101,27 @@ public static class BoatReserveRule
         double spare = Clean(plantWatts) - Clean(hotelWatts);
         if (spare <= 0.0 || Clean(bestWatts) <= 0.0) return 0.0;
         return Math.Min(1.0, Math.Cbrt(spare / bestWatts));
+    }
+
+    /// <summary>
+    /// The share of a closed plant room's shut hours its plant is summed for when it opens again (Framework 0.840.0; the owner's answer to card
+    /// sub-plant-room-closed, "Sum it when it wakes"; SP37): every hour where nothing in it burns air, else the hours she could breathe, counted
+    /// hour by hour while it was shut, over all of them [A: the hours she could not breathe rest, as a closed room does].
+    /// </summary>
+    public static double WakeShare(bool burnsAir, double breathedHours, double shutHours)
+    {
+        if (!burnsAir) return 1.0;
+        if (Clean(shutHours) <= 0.0) return 0.0;
+        return Math.Min(1.0, Clean(breathedHours) / shutHours);
+    }
+
+    /// <summary>The spell's hours with each one's weight taken down to <paramref name="share"/>, for the place sums to run (SP37).</summary>
+    public static List<SpellHour> WakeHours(IReadOnlyList<SpellHour> hours, double share)
+    {
+        double kept = Math.Min(1.0, Clean(share));
+        var scaled = new List<SpellHour>(hours.Count);
+        foreach (SpellHour hour in hours) scaled.Add(hour with { Weight = hour.Weight * kept });
+        return scaled;
     }
 
     /// <summary>

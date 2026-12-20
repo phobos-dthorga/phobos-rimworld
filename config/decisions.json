@@ -132,52 +132,23 @@
       "asked": "2026-12-20"
     },
     {
-      "id": "sub-her-fuel",
-      "question": "Now that the strategic submarine runs on her batteries and her generators, should her own fuel tank go?",
-      "context": "Slice sub-s12.4 (SP30 to SP36) made her time under and her speed come from her batteries, her motors and her generators, whose fuel is the game's own and burns in her plant room. Vehicle Framework still burns her own tank as she moves (24 an hour, 2,000 held), as every vehicle of theirs does.",
+      "id": "sub-sister-plant",
+      "question": "Should the strategic submarine's class sister run on her plant too: no fuel tank of her own, and her cooling and motors?",
+      "context": "Slice sub-s12.5 (SP38) took the strategic submarine's own fuel tank away on your answer to sub-her-fuel, and sub-s12.4 set her cooling to 20,000 W and her motors to 12,000 W. Her sister boat, another hull of her class that other factions sail, has her own lists in her Def, so she still burns her tank as she moves and keeps 250,000 W of cooling.",
       "options": [
         {
-          "id": "tank-goes",
-          "label": "Her tank goes",
-          "detail": "She burns no fuel of her own to move; her generators' fuel and her batteries are all. A boat already built keeps whatever is in her tank, unused"
+          "id": "sister-follows",
+          "label": "Her sister follows her",
+          "detail": "No tank of her own, her cooling and motors; a sister already built has her tank's chemfuel set down beside her"
         },
         {
-          "id": "keep-tank",
-          "label": "Keep her tank as it is",
-          "detail": "As built: her tank stands for fuel her motors use besides her batteries"
+          "id": "sister-keeps",
+          "label": "Her sister keeps her own",
+          "detail": "As built: her tank and her figures stay as they are"
         }
       ],
-      "lean": "tank-goes",
-      "why": "An electric boat burns no fuel to turn her screws, and her generators already burn theirs, so her tank counts her fuel twice. Not built before your word, since it changes how Vehicle Framework moves her",
-      "from": "docs/development/strategic-submarine-plant.md",
-      "slices": [
-        "sub-s12"
-      ],
-      "asked": "2026-12-20"
-    },
-    {
-      "id": "sub-plant-room-closed",
-      "question": "While nobody is in her plant room and it closes, should its generators still count?",
-      "context": "Slice sub-s12.4 (SP30). A room that closes rests as it is, costing nothing: its generators give nothing and its batteries only lend their charge to her motors. Her crew keep it running by being in it, or by Keep her rooms open.",
-      "options": [
-        {
-          "id": "rests",
-          "label": "A closed room rests",
-          "detail": "As built: a closed plant room makes nothing until it opens again"
-        },
-        {
-          "id": "sum-on-waking",
-          "label": "Sum it when it wakes",
-          "detail": "When it opens, its generators burn their fuel and its batteries charge for the hours it was shut, as a place that sleeps does"
-        },
-        {
-          "id": "hold-open",
-          "label": "Hold it open while a generator runs",
-          "detail": "The room does not close while a generator in it is running, at the cost of a map kept open"
-        }
-      ],
-      "lean": "sum-on-waking",
-      "why": "It keeps rooms that close cheap and still counts her plant, by sums the places that sleep already use",
+      "lean": "sister-follows",
+      "why": "She is a hull of her class, so the same plant should move her; a tank she does not move by would count her fuel twice. Her makers' boats rarely open their rooms, so she would keep her endurance stat at sea, as now",
       "from": "docs/development/strategic-submarine-plant.md",
       "slices": [
         "sub-s12"

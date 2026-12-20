@@ -240,13 +240,8 @@
       </li>
     </components>
     <comps>
-      <li Class="Vehicles.CompProperties_FueledTravel">
-        <fuelType>Chemfuel</fuelType>
-        <leakDef>Filth_Fuel</leakDef>
-        <fuelConsumptionRate>24</fuelConsumptionRate>
-        <fuelConsumptionWorldMultiplier>0.5</fuelConsumptionWorldMultiplier>
-        <fuelCapacity>2000</fuelCapacity>
-      </li>
+      <!-- No fuel tank of her own to move by (Submarines 0.23.0; the owner's answer to card sub-her-fuel, "Her tank goes"): her motors run on her
+           batteries and her generators burn their own fuel in her plant room (SP30 to SP36). What a save's tank held is set down beside her. -->
       <li Class="Vehicles.CompProperties_UpgradeTree">
         <def>PhobosSubmarines_StrategicSubmarine_UpgradeTree</def>
       </li>

@@ -28,6 +28,7 @@
   <PhobosHullRooms_PlantHeld>Her plant is held to {SHARE} of its output: her cooling cannot take away the rest of its heat.</PhobosHullRooms_PlantHeld>
   <PhobosHullRooms_PlantStoppedForAir>{VEHICLE} has stopped her generators: they burn fuel, and under with her masts down she has no air for them. She runs on her batteries until she comes up or raises her snorkel.</PhobosHullRooms_PlantStoppedForAir>
   <PhobosHullRooms_PlantStarted>{VEHICLE} has started her generators again: they have air.</PhobosHullRooms_PlantStarted>
+  <PhobosHullRooms_TankReturned>{VEHICLE} runs on her batteries and her generators now, with no fuel tank of her own to move by: the {COUNT} chemfuel that was in it is set down beside her.</PhobosHullRooms_TankReturned>
   <PhobosHullRooms_PlainAirShort>More people aboard than her air serves.</PhobosHullRooms_PlainAirShort>
   <PhobosHullRooms_PlainSilent>Silent: no machine running.</PhobosHullRooms_PlainSilent>
   <PhobosHullRooms_PlainQuiet>Quiet: hard to hear from outside her.</PhobosHullRooms_PlainQuiet>

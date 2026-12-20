@@ -877,6 +877,12 @@
             "SH22", "SP30-SP36"
           ],
           "built": [{"mod": "D'thorga Framework", "version": "0.837.0"}, {"mod": "D'thorga Submarines", "version": "0.22.0"}]
+        },
+        {
+          "id": "sub-s12.5",
+          "name": "Her tank goes, and a closed plant room is summed when it opens (the owner's answers to sub-her-fuel and sub-plant-room-closed)",
+          "rows": ["SP37", "SP38"],
+          "built": [{"mod": "D'thorga Framework", "version": "0.840.0"}, {"mod": "D'thorga Submarines", "version": "0.23.0"}]
         }
       ]
     },

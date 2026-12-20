@@ -4,6 +4,21 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-20 - Draft
+
+Slice sub-s12.5 of her plant (docs/development/strategic-submarine-plant.md, SP37 and SP38), with D'thorga Framework 0.840.0, on the owner's
+answer to card sub-her-fuel ("Her tank goes"). No setting is new or changed.
+
+### Changed
+
+- **The strategic submarine has no fuel tank of her own now.** She moves on her batteries, and her generators burn their own fuel in her
+  plant room. Her class sister keeps her tank for now.
+
+### Save compatibility
+
+- Safe to add and remove. A submarine built before this version has the chemfuel from her tank set down beside her, with a message, once
+  she stands on a map.
+
 ## [0.22.0] - 2026-12-20 - Draft
 
 Slice sub-s12.4 of her plant (docs/development/strategic-submarine-plant.md, SP31, SP33 and SP36), with D'thorga Framework 0.837.0, on the

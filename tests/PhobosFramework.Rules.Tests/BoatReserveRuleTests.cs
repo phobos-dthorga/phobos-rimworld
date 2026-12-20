@@ -74,4 +74,18 @@ public class BoatReserveRuleTests
         Assert.Equal(0.1, BoatReserveRule.SpeedCap(0, quiet: true, creepShare: 0.1, sustainedShare: 0.9), 6);
         Assert.Equal(1.0, BoatReserveRule.SpeedCap(0, quiet: false, creepShare: 0.1, sustainedShare: 0.0), 6);
     }
+
+    [Fact]
+    public void AClosedPlantRoomIsSummedForTheHoursItCouldBreathe()
+    {
+        Assert.Equal(1.0, BoatReserveRule.WakeShare(burnsAir: false, breathedHours: 0, shutHours: 48));
+        Assert.Equal(0.25, BoatReserveRule.WakeShare(burnsAir: true, breathedHours: 12, shutHours: 48), 6);
+        Assert.Equal(0.0, BoatReserveRule.WakeShare(burnsAir: true, breathedHours: 12, shutHours: 0));
+        Assert.Equal(1.0, BoatReserveRule.WakeShare(burnsAir: true, breathedHours: 60, shutHours: 48));
+        var hours = new[] { new SpellHour(10, 0, 0.5), new SpellHour(10, 0, 0.5, 0.5) };
+        var woken = BoatReserveRule.WakeHours(hours, 0.25);
+        Assert.Equal(0.25, woken[0].Weight, 6);
+        Assert.Equal(0.125, woken[1].Weight, 6);
+        Assert.Equal(10, woken[1].Temperature);
+    }
 }

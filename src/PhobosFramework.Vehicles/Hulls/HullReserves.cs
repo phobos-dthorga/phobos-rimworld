@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Phobos.Framework;
 using Phobos.Framework.Rooms;
 using Phobos.Framework.Rules;
+using Phobos.Framework.Settling;
 using RimWorld;
 using Vehicles;
 using Verse;
@@ -28,7 +29,9 @@ public readonly record struct HullCharge(double StoredWattDays, double MaxWattDa
 /// burn fuel while she is under with her masts down, starting them again once she can breathe (SB24, fire needs air).
 /// <para>The game runs each open room's own power: its machines draw from its batteries and its generators charge them, as on land. What it
 /// cannot know is added here, once a census: her motors, and what her cooling holds her plant back by. A closed room rests as it is
-/// (rooms that close), so its generators give nothing and its batteries only lend their charge to her motors [A, card sub-plant-room-closed].
+/// (rooms that close): its generators give nothing and its batteries only lend their charge to her motors while it is shut, and when it opens
+/// again its plant is summed for the hours it was shut, as a place that sleeps is (Framework 0.840.0, SP37; the owner's answer to card
+/// sub-plant-room-closed, "Sum it when it wakes").
 /// Cost: one pass over her rooms' buildings an hour; the reading itself is a few sums on figures kept from that pass.</para>
 /// </summary>
 [StaticConstructorOnStartup]
@@ -55,6 +58,108 @@ public static class HullReserves
 
     static bool BreathesNow(HullCharge charge, CompPhobosSubmersible sub) =>
         BoatReserveRule.PlantRuns(charge.BurnsAir, !sub.Down, sub.MastsUp, sub.MastsUp);
+
+    /// <summary>Whether a plant that burns air could run aboard her now: surfaced, or with her snorkel up.</summary>
+    static bool CanBreathe(CompPhobosSubmersible sub) => BoatReserveRule.PlantRuns(true, !sub.Down, sub.MastsUp, sub.MastsUp);
+
+    /// <summary>Adds the hours since the last census to each closed room's breathing hours (SP37).</summary>
+    static void CountBreath(CompPhobosHullRooms comp, double hours)
+    {
+        foreach (HullRoomSpec spec in comp.Props.rooms)
+        {
+            if (!HullRooms.Closed(comp, spec.key)) continue;
+            comp.breathedShut.TryGetValue(spec.key, out float had);
+            comp.breathedShut[spec.key] = had + (float)hours;
+        }
+    }
+
+    // ---- Her old tank (card sub-her-fuel) ----
+
+    /// <summary>Sets down beside her the chemfuel of a tank her Def no longer has, once she stands on a map, and says so.</summary>
+    public static void ReturnTank(CompPhobosHullRooms comp)
+    {
+        VehiclePawn vehicle = comp.Vehicle;
+        if (!vehicle.Spawned) return;
+        int count = (int)Math.Floor(comp.tankToReturn);
+        comp.tankToReturn = 0;
+        if (count <= 0) return;
+        int left = count;
+        while (left > 0)
+        {
+            Thing fuel = ThingMaker.MakeThing(ThingDefOf.Chemfuel);
+            fuel.stackCount = Math.Min(left, ThingDefOf.Chemfuel.stackLimit);
+            left -= fuel.stackCount;
+            if (!GenPlace.TryPlaceThing(fuel, vehicle.Position, vehicle.Map, ThingPlaceMode.Near))
+            {
+                comp.tankToReturn += fuel.stackCount;
+                fuel.Destroy(DestroyMode.Vanish);
+            }
+        }
+        int setDown = count - (int)comp.tankToReturn;
+        if (setDown <= 0) return;
+        Messages.Message("PhobosHullRooms_TankReturned".Translate(vehicle.LabelShort.Named("VEHICLE"), setDown.Named("COUNT")).Resolve(),
+            vehicle, MessageTypeDefOf.NeutralEvent);
+        if (Seen.Wants("sub.tank-returned", vehicle))
+            Seen.Note("sub.tank-returned", vehicle, $"{setDown} chemfuel set down", null, new[] { new KeyValuePair<string, double>("chemfuel", setDown) });
+    }
+
+    // ---- A plant room opened again (SP37) ----
+
+    /// <summary>The ticks a reopened room's nets are given to stand before its plant is summed: the game builds them at its next tick.</summary>
+    const int WakeAfterTicks = 30;
+
+    /// <summary>
+    /// A room has opened from its ledger: the generators she stopped for want of air in it are switched on again for its sums, the census
+    /// stopping them again while she still cannot breathe, and its shut spell is kept to be summed once its power nets stand.
+    /// </summary>
+    public static void Opened(CompPhobosHullRooms comp, string key, Map map, int closedAt)
+    {
+        comp.breathedShut.TryGetValue(key, out float breathed);
+        comp.breathedShut.Remove(key);
+        foreach (Building building in map.listerBuildings.allBuildingsColonist)
+        {
+            if (!comp.stoppedForAir.Remove(building.ThingID)) continue;
+            if (building.GetComp<CompFlickable>() is { } flick) flick.SwitchIsOn = true;
+        }
+        int now = Find.TickManager.TicksGame;
+        if (closedAt < 0 || now <= closedAt) return;
+        comp.waking.Add(new PhobosPlantWaking { key = key, fromTick = closedAt, toTick = now, breathedHours = breathed });
+    }
+
+    /// <summary>
+    /// Sums each reopened room's plant for its shut spell through the places' own sums (<see cref="PlacePower.Settle"/>): its generators burn
+    /// their fuel and its batteries charge and drain hour by hour, over the hours she could breathe where anything in it burns air.
+    /// </summary>
+    public static void Wake(CompPhobosHullRooms comp)
+    {
+        int now = Find.TickManager.TicksGame;
+        for (int i = comp.waking.Count - 1; i >= 0; i--)
+        {
+            PhobosPlantWaking wake = comp.waking[i];
+            if (now - wake.toTick < WakeAfterTicks) continue;
+            comp.waking.RemoveAt(i);
+            if (comp.Open(wake.key) is not { } map || comp.Vehicle.MapHeld is not { } outside) continue;
+            bool burnsAir = false;
+            foreach (Building building in map.listerBuildings.allBuildingsColonist)
+                if (building.GetComp<CompPowerPlant>() != null && building.GetComp<CompRefuelable>() != null)
+                {
+                    burnsAir = true;
+                    break;
+                }
+            double shut = SettleUpRule.Hours(wake.fromTick, wake.toTick);
+            double share = BoatReserveRule.WakeShare(burnsAir, wake.breathedHours, shut);
+            if (share <= 0) continue;
+            PowerReport report = PlacePower.Settle(map, BoatReserveRule.WakeHours(SettleUp.Hours(outside.Tile, wake.fromTick, wake.toTick), share));
+            if (VehicleSystemsMod.Logger.DebugEnabled)
+                VehicleSystemsMod.Logger.Debug($"{wake.key} of {comp.Vehicle.LabelShort} woke: {shut:0.#} h shut, summed at {share:P0}, {report.nets} nets, {report.fuelBurnt:0.#} fuel");
+            if (report.nets > 0 && Seen.Wants("sub.plant-room-woke", comp.Vehicle))
+                Seen.Note("sub.plant-room-woke", comp.Vehicle, $"{wake.key}: {shut:0.#} h shut, {report.fuelBurnt:0.#} fuel burnt", null, new[]
+                {
+                    new KeyValuePair<string, double>("hoursShut", shut), new KeyValuePair<string, double>("share", share),
+                    new KeyValuePair<string, double>("fuelBurnt", report.fuelBurnt),
+                });
+        }
+    }
 
     /// <summary>
     /// Her census's hourly look: counts her batteries and plant, stops or starts the generators that burn air, and draws her motors' use and
@@ -98,7 +203,9 @@ public static class HullReserves
             full += battery.Props.storedEnergyMax;
         }
         var charge = new HullCharge(stored, full, rated, burnsAir, budgets.PowerDrawnWatts, budgets.PlantHeldShare, batteries.Count);
-        if (Submersibles.CompOf(comp.Vehicle) is not { } sub) return charge;
+        CompPhobosSubmersible? diver = Submersibles.CompOf(comp.Vehicle);
+        if (hours > 0 && (diver == null || CanBreathe(diver))) CountBreath(comp, hours);
+        if (diver is not { } sub) return charge;
 
         Breathe(comp, sub, burners, BreathesNow(charge, sub));
         if (batteries.Count == 0 || hours <= 0) return charge;
@@ -169,5 +276,21 @@ public static class HullReserves
             {
                 new KeyValuePair<string, double>("generators", changed),
             });
+    }
+}
+
+/// <summary>A plant room opened again, waiting to be summed for the spell it was shut (SP37): saved, since a save may fall between.</summary>
+public sealed class PhobosPlantWaking : IExposable
+{
+    public string key = "";
+    public int fromTick, toTick;
+    public float breathedHours;
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref key, "PhobosWaking_Key", "");
+        Scribe_Values.Look(ref fromTick, "PhobosWaking_From");
+        Scribe_Values.Look(ref toTick, "PhobosWaking_To");
+        Scribe_Values.Look(ref breathedHours, "PhobosWaking_Breathed");
     }
 }
