@@ -1,0 +1,51 @@
+{
+  "file": "fossor-ripper-item-2.png",
+  "sha256": "39e7d6ec8854405872dc8a781c4078da49f5ae53649ce731a15d991820d99e0f",
+  "date": "2026-12-20T10:55:51",
+  "prompt": "BACKGROUND: one flat plain PURE WHITE colour, red 255 green 255 blue 255, edge to edge, with no dark areas, no vignette, no gradient and no glow or halo round anything.\n\nCreate an ORIGINAL item sprite of a heavy single-tooth RIPPER from a digging machine, lying on its side on the ground: a long thick curved yellow-painted steel shank like a giant claw, two round hinge bosses with pin holes at its top end, and ONE thick pointed dark grey hardened steel tip at its curved lower end. Seen from a high three-quarter view as items lying on the ground are drawn in the game RimWorld. Image 1 is our approved truck from the same game: match its outline weight, shading and finish only.\n\nSquare canvas, the tool centred and filling about 70 percent of it.\n\nStyle: a vehicle sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Painted parts are a plain mid industrial yellow, so the game can repaint them; steel is grey, rubber and track plates near-black. Not a photograph, no text, no letters, no numbers, no logos, no people, no shadow cast on the background.",
+  "seed": 2,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-vehicles/requests/fossor-f3-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "medium",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "endpoint": "/images/edits",
+  "usage": {
+    "input_tokens": 851,
+    "input_tokens_details": {
+      "image_tokens": 576,
+      "text_tokens": 275
+    },
+    "output_tokens": 1449,
+    "output_tokens_details": {
+      "image_tokens": 1449,
+      "text_tokens": 0
+    },
+    "total_tokens": 2300
+  },
+  "cost_usd": 0.0495,
+  "cost_is_estimate": false,
+  "reported_quality": "medium",
+  "reported_size": "1024x1024",
+  "reported_background": "opaque",
+  "reported_output_format": "png",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "seconds": 18.3,
+  "references": [
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Tipper/Tipper_north.png",
+      "sha256": "491967755b8ca04fd638ef6de946fa1c6b0bcef91129a9a43893f546303ae4c1",
+      "role": "our approved dump truck of the same works, seen from straight above: match its camera, outline weight, shading and finish only; do not copy its shape, its size or its parts"
+    }
+  ]
+}
