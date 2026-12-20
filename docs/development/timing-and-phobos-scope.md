@@ -1,0 +1,91 @@
+# Dev-mode timing and Phobos Scope (20 Dec 2026)
+
+**Status (20 Dec 2026):** design only, nothing built. The choice is the card `timing-scope-route` in `config/decisions.json`. The
+agent leans to Phobos Scope's recorder behind PhobosTiming's present calls, built after slice ms-s6's cost lines are taken.
+
+## Gotchas first
+
+- **Nothing changes until the owner answers the card**, and nothing should change while ms-s6 piece 2 (the owner's timing run) is
+  waiting: a timer swapped mid-measurement would give two runs that cannot be compared.
+- **The Rust toolchain is already on the owner's PC** [checked 20 Dec 2026]: `cargo 1.97.0` and `rustup 1.29.0`, the very version
+  Scope pins in `rust-toolchain.toml`. Only reading captures needs it; the game and players never do.
+- **Player.log is overwritten at every game start** (Unity keeps one `Player-prev.log`), so today's timing blocks are lost after two
+  restarts. Comparing runs across days needs the figures kept as files.
+- **Scope is public and MIT-licensed on GitHub** [checked 20 Dec 2026, `gh repo view`]. Its README still says no licence is chosen;
+  that line is stale, and a fix to it belongs in phobos-scope.
+
+## Why the question arises
+
+phobos-modkit's `AGENTS.md` says **in-game instrumentation is Phobos Scope's**: a recorder that runs inside a game and times the
+sections a mod marks belongs there, not in the kit. phobos-rimworld has its own such recorder, `PhobosTiming`
+(`src/PhobosFramework/Debug/PhobosTiming.cs`), older than that rule and grown since: on 20 Dec 2026 it gained the timing block that kit
+1.297.0's `timing read` turns into a cost line for each kind of machine (slice ms-s6.1, Framework 0.841.0;
+[machine systems, step 4](machine-systems.md#step-4-first-piece-as-built-framework-08410)). Only Ostranauts uses Scope so far
+(Phobos Ostranauts Framework 0.15.0, [Scope's integration page](https://github.com/phobos-dthorga/phobos-scope/blob/main/docs/ostranauts-integration.md)).
+So one game follows the rule and this one does not, with no note saying why.
+
+## The two, side by side
+
+From Scope's README and `docs/capture-format.md`, and `PhobosTiming.cs` as it stands [code, 20 Dec 2026].
+
+| | PhobosTiming + kit `timing read` | Phobos Scope |
+| --- | --- | --- |
+| Where it runs | Framework, a static class; about 30 sections across Framework, Vehicles and Radio, named by text | A .NET Standard 2.1 recorder DLL (no game or NuGet needs), operations registered once as handles |
+| Off (dev mode off) | One bool test (`Prefs.DevMode`); the scope is an empty struct | Reads no clock and allocates nothing (Scope's own checks) |
+| On | Two clock reads, a dictionary lookup by text, a few additions. Not measured | Summary about 110 ns a scope over its workload, detailed about 130 ns and 66 bytes (Scope's benchmark, not a game figure) |
+| What it keeps | Calls, total and worst for each label, the game ticks covered, counts of things | The same aggregates, exact in clock ticks, plus counters, context (speed, pause), metadata (versions), and in detailed mode each timed call |
+| How it leaves the game | A text block in Player.log at one dev-action click | A JSON capture file, written on an export command |
+| Reading it | `timing read`: a cost line a tick and a thing, against a budget | Rust CLI: validate, HTML report, CSV, **before and after comparison**, Perfetto timeline (detailed only) |
+| Threads | Not thread-safe; assumes the main thread [A] | One owning thread; calls from another are refused and counted |
+| Limits | None | 3,600 s a capture; 20,000 kept records; depth 64 by default |
+
+## The three routes
+
+### 1. Keep PhobosTiming and the kit reader (`keep-timing`)
+
+- **Cost**: nothing. The ms-s6 work stands as built.
+- **The owner gains**: nothing new. Comparing runs stays by eye, one log at a time, and blocks are lost when Player.log rolls over.
+- **Toolchain**: none.
+- **Owes**: a note beside the kit's rule, with the owner's reason, that RimWorld keeps its own recorder (the shared rules: a
+  difference with no note is a mistake).
+
+### 2. Write Scope's summary capture from PhobosTiming (`scope-summary-capture`)
+
+PhobosTiming keeps timing as now, and its report also writes a Scope `summary` capture: its aggregates map field for field
+(`calls`, `total_ticks`, `max_ticks`, `incomplete` 0, `clock_frequency_hz` = `Stopwatch.Frequency`), the counts become gauges, and
+versions go in metadata. It would also need a wall-clock start, which it lacks today (it knows game ticks only).
+
+- **Cost**: small, all in dev mode; the off path unchanged.
+- **The owner gains**: captures kept as files and Scope's comparison; **no timeline**, since a summary capture has none.
+- **Toolchain**: the installed cargo, to read captures.
+- **Against it**: a **second writer of Scope's format**, kept in step with Scope by hand. Scope's validator refuses unknown fields
+  and any mismatch, so every format change breaks it until someone notices. The one-place rule weighs against it.
+
+### 3. Scope's recorder behind PhobosTiming's calls (`scope-recorder`)
+
+The Framework ships Scope's recorder DLL, built from a pinned phobos-scope submodule, as Phobos Ostranauts does. `PhobosTiming.Measure`
+keeps its name and arguments, so **none of the 30 call sites change**: it registers each label as a Scope operation the first time
+and keeps the handle (the cached labels in `MachineTiming` and `VehicleTiming` can keep handles instead). The dev actions start, stop
+and export a capture; "Machines: timing report" still writes today's block from the same figures, so `timing read` and the owner's
+one-click answer on card `ms-s6-report` hold.
+
+- **Cost**: off, the same bool test. On, about the same order as today [A, not measured in the game]: both read the clock twice, and
+  the label lookup stays. One more DLL in the Framework's `Assemblies`, a submodule, and a poll once a frame for Scope's time limit.
+- **The owner gains**: captures as files, kept past a restart; **before and after comparison** that parts "fewer calls" from "cheaper
+  calls" (the question every round of [performance savings](performance-savings.md) asks); context and versions in each capture;
+  and a **Perfetto timeline** of a short detailed window. One tool across Ostranauts and RimWorld, and the kit's rule kept.
+- **Toolchain**: the installed cargo, to read captures. The repository's gate needs no Rust: the recorder builds with dotnet.
+- **Limits to know** [Scope's format]: 20,000 kept records fill in seconds on a busy colony, so a timeline covers a few seconds
+  around a hitch, while the totals run the whole capture (up to an hour). A capture must stop at a load or a new game (Scope stops
+  it with `world_change`). Calls from another thread are refused and counted, where PhobosTiming would race silently.
+- **Unknown**: whether RimWorld 1.7's Mono loads a .NET Standard 2.1 assembly from a mod cleanly [A]. Phobos Ostranauts packages one
+  for its Unity build. A first slice would check it with the start-up check (`game-runs.py`) before anything else.
+
+## The agent's lean [A]
+
+**Route 3, after ms-s6's cost lines are taken.** It keeps the kit's rule without a written exception, gives the owner the two things
+the log cannot (comparison across runs, and a timeline), and costs no more in dev mode than today. Route 2 gives the comparison
+without the timeline, at the price of a second copy of Scope's format to keep in step. Route 1 is fair if the owner sees no use for
+comparing captures: the cost lines need nothing more.
+
+What a next game would need under route 3: nothing in Scope; an adapter of its own (start, stop, poll, export), as Ostranauts has.

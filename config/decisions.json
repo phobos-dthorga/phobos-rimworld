@@ -1,4 +1,31 @@
 {
   "schemaVersion": 1,
-  "decisions": []
+  "decisions": [
+    {
+      "id": "timing-scope-route",
+      "question": "Should RimWorld's dev-mode timing keep its own timer, write Phobos Scope's capture files, or use Scope's recorder?",
+      "context": "phobos-modkit's rules say in-game timing belongs to Phobos Scope (a recorder plus a Rust analyser with reports, before/after comparison and Perfetto timelines; only Ostranauts uses it). RimWorld has its own timer, PhobosTiming, whose log block kit 1.297.0's timing read turns into a cost line for each kind of machine (slice ms-s6.1). Player.log is overwritten at each game start, so blocks do not last. The Rust toolchain Scope pins (cargo 1.97.0) is already on your PC; only reading captures needs it. Whatever you choose waits until ms-s6's cost lines are taken. The comparison is docs/development/timing-and-phobos-scope.md.",
+      "options": [
+        {
+          "id": "scope-recorder",
+          "label": "Scope's recorder, behind PhobosTiming",
+          "detail": "The Framework ships Scope's recorder DLL; PhobosTiming.Measure keeps its name, so no call site changes, and the timing report and timing read stay. Adds capture files, before/after comparison and a short Perfetto timeline. Same bool test with dev mode off"
+        },
+        {
+          "id": "scope-summary-capture",
+          "label": "PhobosTiming writes Scope captures",
+          "detail": "Keep the timer; its report also writes Scope's summary capture, so Scope compares runs. No timeline, and a second copy of Scope's format to keep in step by hand"
+        },
+        {
+          "id": "keep-timing",
+          "label": "Keep PhobosTiming as it is",
+          "detail": "No change; comparing runs stays by eye in the log. A note goes beside the kit's rule saying RimWorld keeps its own timer, and why"
+        }
+      ],
+      "lean": "scope-recorder",
+      "why": "It keeps the kit's rule without an exception, gives the two things the log cannot (runs compared as files, and a timeline), costs about the same in dev mode as today and nothing outside it, and changes none of the 30 timed places; the format stays written in one place, Scope's",
+      "from": "docs/development/timing-and-phobos-scope.md",
+      "asked": "2026-12-20"
+    }
+  ]
 }
