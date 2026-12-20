@@ -291,10 +291,15 @@
           "rows": [
             "IN4"
           ],
-          "touches": [
-            "src/PhobosFramework/Initiatives/TownPurses.cs",
-            "src/PhobosRadio/Services/LivingEconomy/WorksPurse.cs",
-            "src/PhobosFramework/Rules/PurseRule.cs"
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.824.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.532.0"
+            }
           ]
         },
         {

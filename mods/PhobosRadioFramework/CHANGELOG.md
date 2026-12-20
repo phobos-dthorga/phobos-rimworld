@@ -5,6 +5,23 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.532.0] - 2026-12-20 - Draft
+
+Slice wi-s3.3 of world industry (docs/development/world-industry-slice-3.md, piece 3, IN4), on the owner's go for slice 3 of 20 Dec 2026,
+with D'thorga Framework 0.824.0. It only fills: nothing spends a town's purse until a choice that costs silver comes. The share and the most
+are the agent's figures, for the owner to revise. No setting is new or changed.
+
+### Added
+
+- **Towns put money by for works of their own.** At each quadrum's turn a town sets aside 2 in 100 of what it made, half that in hard
+  times and nothing while another faction holds it, up to two years' worth. A town you heard from this quadrum shows what it has put by on
+  the Ledger's Industry page. What towns save towards radios is kept apart, as before.
+
+### Save compatibility
+
+- Safe to add to a running game: purses start empty, and the first quadrum's turn after loading only notes the quadrum, so nothing is put
+  by at once. Safe to remove: the purses go with it.
+
 ## [0.531.0] - 2026-12-20 - Draft
 
 Slice wi-s2.5 of world industry (docs/development/world-industry-slice-2.md, piece 5, EC12 and IN18), on the owner's go for the whole

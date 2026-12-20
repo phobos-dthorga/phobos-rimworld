@@ -906,6 +906,7 @@
     "2899": ["submarines.deck-air"],
     "2880": {"parts": {"dearer where short": [{"key": "radio.industry-price", "variant": "dear", "expect": {"factor": "> 1"}}], "cheaper where made": [{"key": "radio.industry-price", "variant": "cheap", "expect": {"factor": "< 1"}}]}},
     "2882": [{"key": "radio.industry-price", "variant": "caravan", "expect": {"factor": ">= 0.6"}}],
+    "2901": [{"key": "radio.works-purse", "expect": {"towns": "> 0"}}],
     "2883": {"parts": {"stock by goods": [{"key": "radio.industry-stock", "variant": "stock"}], "silver by fortunes": [{"key": "radio.industry-stock", "variant": "silver", "expect": {"silver": ">= 0.5"}}]}},
     "2717": [{"key": "framework.staged-build.stage", "variant": "4", "expect": {"stage": "= 4", "stages": "= 4"}}],
     "2730": {"parts": {"laid out": [{"key": "vehicles.hull-room-laid", "variant": "deck"}], "boarded": ["vehicles.hull-room-boarded"], "through a hatch": [{"key": "vehicles.hull-room-through", "variant": "plant"}], "out": ["vehicles.hull-room-out"], "the empty room closes": [{"key": "vehicles.hull-room-closed", "variant": "empty"}], "opened as it was": [{"key": "vehicles.hull-room-opened", "variant": "same-plan"}]}},

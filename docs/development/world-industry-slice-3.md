@@ -2,7 +2,7 @@
 
 **Status (20 Dec 2026):** **the owner gave the go for slice 3 on 20 Dec 2026** [O], by starting the session that builds piece 0 from
 its button; the go is recorded in `config/designs/wi.json`, which says piece by piece what is built. **Piece 0 is built**: D'thorga
-Industry 0.1.0, the mod's frame (slice `wi-s3.0`). **Piece 1 is built**: Framework 0.815.0, `PlanLifeRule` (slice `wi-s3.1`). **Piece 2 is built**: Framework 0.820.0, the initiative kit (slice `wi-s3.2`). Pieces 3 to 7 are still to come. The plan was written on the owner's word of 18 Dec 2026: "Write a plan for world
+Industry 0.1.0, the mod's frame (slice `wi-s3.0`). **Piece 1 is built**: Framework 0.815.0, `PlanLifeRule` (slice `wi-s3.1`). **Piece 2 is built**: Framework 0.820.0, the initiative kit (slice `wi-s3.2`). **Piece 3 is built**: Framework 0.824.0 and Signals and Society 0.532.0, a town's purse (slice `wi-s3.3`). Pieces 4 to 7 are still to come; piece 4 changes play and waits for its own go. The plan was written on the owner's word of 18 Dec 2026: "Write a plan for world
 industry slice 3, 'Towns act' ... Plan only, no building". Each piece is built on the owner's go. **The owner answered all seven `wi3-`
 cards the same night** ([the answers](#the-owners-answers-18-dec-2026)): six as the agent leaned; **slice 3 is built after slice 2's
 pieces 1 and 6** (prices, and deals felt in towns' fortunes); and halls come in **small, medium and large**. **Both are built** (piece 1, Framework
@@ -222,6 +222,21 @@ lacks.
 So a town of the middle size (about 8,051 silver a quadrum [measured, the record]) puts by about 160 a quadrum, and a small hall
 costing about 800 waits five quadrums [sum]. **The purse is its own** (the owner, card `wi3-purse`, 18 Dec 2026): radios keep their
 savings, and installing D'thorga Industry changes nothing about them.
+
+**Built** (Framework 0.824.0, Signals and Society 0.532.0, 20 Dec 2026), with these choices of the agent's [A], for the owner to revise:
+
+- **The purses are saved on a component of their own**, `GameComponent_PhobosWorksPurses` in `WorksPurse.cs` (keys `PhobosWorksPurses_Lines`,
+  one "ID:silver" line a town, and `PhobosWorksPurses_FilledFor`), pinned by `tests/test_works_purse_save_keys.py`, not beside the usuals in
+  `GameComponent_PhobosIndustry` as the table below planned. It keeps the purse apart from world industry's pass, which another session was
+  changing that day, and from its setting: purses fill whenever the living economy runs.
+- **It fills once a day after the economy's turn** (tick 2711 of each day): finding the economy's quadrum moved on, it takes each town's
+  output for the quadrum just closed and its verdict from the economy's own record, so the living economy's turn itself is untouched. The
+  first look after installing only notes the quadrum.
+- **Hard times put by half the share** (1 in 100), and **a town "fallen"** is one another faction holds (`TownHolders.Occupied`): nothing goes
+  in then. A town whose purse is already above its most (it shrank) keeps what it has; a town gone loses its purse.
+- **Where it shows**: one line on the Ledger's Industry page, only for a town heard from this quadrum, as a far town's purse is not heard of
+  (IN47). `TownPurses` names the Framework's contract `ITownPurseKeeper`.
+- **Row 2901, "Towns save up"**, is noted by `radio.works-purse` with the number of towns that have a purse.
 
 ### Piece 4: halls in towns (IN9, IN11, IN12, IN15)
 

@@ -124,7 +124,7 @@ public sealed class PhobosInitiativeBook : IExposable
 /// The initiative kit's ledger and its day's pass (Framework 0.820.0; IN1 to IN4, IN6 in docs/development/world-industry.md, slice 3 piece 2).
 /// Once a day, off the hour: work afoot moves on by <see cref="PlanLifeRule"/>, and the towns whose day of the quadrum it is
 /// (<see cref="InitiativeRule.DayOf"/>, about one in fifteen) score each choice they may take; the best above its line starts, if the town can
-/// pay and its pace allows (<see cref="InitiativeRule"/>). <b>With no choice installed it does nothing</b>, not even a book, so the Framework alone
+/// pay from its purse (<see cref="TownPurses"/>) and its pace allows (<see cref="InitiativeRule"/>). <b>With no choice installed it does nothing</b>, not even a book, so the Framework alone
 /// changes nothing in play. It never calls on the storyteller (IN6).
 /// </summary>
 public sealed class GameComponent_PhobosInitiatives : GameComponent
@@ -264,11 +264,11 @@ public sealed class GameComponent_PhobosInitiatives : GameComponent
         }
         PhobosInitiativeDef chosen = all[pick];
         book = Book(actor, ref book);
-        // No purse is kept yet: a choice that costs anything waits, short by all of it.
-        int shortBy = Math.Max(0, chosen.cost);
-        if (shortBy > 0)
+        // Paid from the town's purse (Framework 0.824.0); without a keeper of purses, a choice that costs anything waits, short by all of it.
+        int shortBy = TownPurses.ShortBy(actor.Town, chosen.cost);
+        if (shortBy > 0 || !TownPurses.Pay(actor.Town, chosen.cost))
         {
-            book.SayWhyNot(chosen.defName, Worker(chosen, w => w.WhyNot(actor), ""), shortBy, now);
+            book.SayWhyNot(chosen.defName, Worker(chosen, w => w.WhyNot(actor), ""), Math.Max(shortBy, chosen.cost), now);
             return;
         }
         var work = new PhobosInitiativeWork

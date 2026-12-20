@@ -30,7 +30,7 @@ static class IndustryPage
     /// <summary>A price factor nearer 1 than this is "usual" (Radio 0.519.0) [A].</summary>
     const double PriceShown = 0.02;
 
-    sealed record RowData(string Key, string Name, IndustryHeard Heard, string Line);
+    sealed record RowData(string Key, string Name, IndustryHeard Heard, string Line, Settlement Town);
 
     static readonly List<RowData> rows = new();
     static int rowsFor = -1;
@@ -53,7 +53,7 @@ static class IndustryPage
             string lacks = Named(families, Lacks(heard.Sums), RowFamilies);
             string line = lacks.Length == 0 ? "PhobosIndustry_RowMakes".Translate(made.Named("MADE")).Resolve()
                 : "PhobosIndustry_RowMakesLacks".Translate(made.Named("MADE"), lacks.Named("LACKS")).Resolve();
-            rows.Add(new RowData(LivingEconomy.KeyOf(town), town.LabelCap, heard, line));
+            rows.Add(new RowData(LivingEconomy.KeyOf(town), town.LabelCap, heard, line, town));
         }
         rows.Sort(static (a, b) => string.CompareOrdinal(a.Name, b.Name));
         if (chosen == null || rows.All(row => row.Key != chosen)) chosen = rows.FirstOrDefault()?.Key;
@@ -104,7 +104,7 @@ static class IndustryPage
         IReadOnlyList<GoodsFamilyFigures> families = GoodsFamilies.Figures;
         IndustryTownSums sums = data.Heard.Sums;
         int count = System.Math.Min(families.Count, sums.Makes.Length);
-        var view = new Rect(0f, 0f, area.width - 16f, 32f + Line * (count + 5));
+        var view = new Rect(0f, 0f, area.width - 16f, 32f + Line * (count + 6));
         Widgets.BeginScrollView(area, ref detailScroll, view);
         float y = 0f, w = view.width;
         using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(0f, y, w, 32f), data.Name);
@@ -114,6 +114,13 @@ static class IndustryPage
             Widgets.Label(new Rect(0f, y, w, Line), (old <= 0 ? "PhobosIndustry_HeardNow".Translate() : "PhobosIndustry_HeardOld".Translate(old.Named("QUADRUMS")))
                 + " " + "PhobosIndustry_Deals".Translate(data.Heard.Buys.Named("BUYS"), data.Heard.Sells.Named("SELLS")));
         y += Line + 4f;
+        // What it has put by for works (slice 3, piece 3), told only with this quadrum's news, as a far town's purse is not heard of.
+        if (old <= 0 && Phobos.Framework.Initiatives.TownPurses.Kept)
+        {
+            using (new TextBlock(GameFont.Small, KitColours.Quiet))
+                Widgets.Label(new Rect(0f, y, w, Line), "PhobosIndustry_WorksPurse".Translate(((float)Phobos.Framework.Initiatives.TownPurses.Has(data.Town)).ToStringMoney().Named("SILVER")));
+            y += Line;
+        }
         float c1 = w * 0.26f, c2 = w * 0.13f, cu = w * 0.22f;
         bool priced = data.Heard.Prices is { Length: > 0 };
         using (new TextBlock(GameFont.Tiny, KitColours.Quiet))

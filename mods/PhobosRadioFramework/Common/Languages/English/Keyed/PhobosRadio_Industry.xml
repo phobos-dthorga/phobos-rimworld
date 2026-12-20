@@ -30,6 +30,7 @@
   <PhobosIndustry_RowMakes>Makes {MADE}</PhobosIndustry_RowMakes>
   <PhobosIndustry_RowMakesLacks>Makes {MADE}; lacks {LACKS}</PhobosIndustry_RowMakesLacks>
   <PhobosIndustry_HeardNow>Heard of this quadrum.</PhobosIndustry_HeardNow>
+  <PhobosIndustry_WorksPurse>Put by for works of its own: {SILVER}. What it saves towards radios is kept apart.</PhobosIndustry_WorksPurse>
   <PhobosIndustry_HeardOld>Last heard of {QUADRUMS} quadrums ago: these figures are as old.</PhobosIndustry_HeardOld>
   <PhobosIndustry_Deals>It buys by {BUYS} deals and sells by {SELLS}.</PhobosIndustry_Deals>
   <PhobosIndustry_ColFamily>Goods</PhobosIndustry_ColFamily>

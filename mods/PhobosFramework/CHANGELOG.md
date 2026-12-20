@@ -4,6 +4,19 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.824.0] - 2026-12-20 - Draft
+
+Slice wi-s3.3 of world industry (docs/development/world-industry-slice-3.md, piece 3, IN4), on the owner's go for slice 3 of 20 Dec 2026,
+with D'thorga Signals and Society 0.532.0, which fills the purses. The share put by and the most a purse holds are the agent's figures, for the
+owner to revise. No setting is new or changed.
+
+### For modders
+
+- **TownPurses: a town's money for works.** What a town has put by, paying from it and putting into it, filled by whichever mod registers a
+  keeper (Signals and Society, from its living economy); with none, every town has nothing. The initiative kit now pays a choice's cost from
+  it, and a town short of it says by how much. PurseRule holds the sums: a share of each quadrum's output in, half in hard times, none while
+  another holds the town, up to two years of putting-by.
+
 ## [0.823.0] - 2026-12-20 - Draft
 
 Slice wi-s2.5 of world industry (docs/development/world-industry-slice-2.md, piece 5, EC12 and IN18), on the owner's go for the whole
