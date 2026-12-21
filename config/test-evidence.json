@@ -3,6 +3,7 @@
   "doc": "docs/development/in-game-test-pass.md",
   "game": "rimworld",
   "rows": {
+    "2937": {"parts": {"a tile is chosen": ["vehicles.fleet-tiles"]}},
     "2896": [{"key": "radio.industry-trip", "variant": "deal", "expect": {"silver": "> 0"}}],
     "2897": [{"key": "radio.industry-trip", "variant": "run ended"}],
     "2894": {"parts": {"what it carries": [{"key": "road.party-load", "variant": "stock", "expect": {"silver": "> 0"}}], "it arrives": [{"key": "radio.industry-load", "variant": "arrived", "expect": {"silver": "> 0"}}], "a deal's load is lost": [{"key": "radio.industry-load", "variant": "lost", "expect": {"kilograms": "> 0"}}]}},

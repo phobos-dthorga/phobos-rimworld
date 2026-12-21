@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Verse;
@@ -39,6 +40,10 @@ public sealed record KitPadTile(string Title, Texture2D? Picture = null, IReadOn
     /// <summary>A moment its foot counts to, after <see cref="Foot"/>'s words.</summary>
     public KitCountdown? Countdown { get; init; }
 
+    /// <summary>Draws its picture itself, in the rect given, for one that is more than a texture (a vehicle with its turrets); used in place of
+    /// <see cref="Picture"/> (Framework 0.845.0).</summary>
+    public Action<Rect>? DrawPicture { get; init; }
+
     /// <summary>Greyed over: out of reach, lost, or not the player's yet.</summary>
     public bool Dimmed { get; init; }
 
@@ -56,7 +61,9 @@ public sealed record KitPadTile(string Title, Texture2D? Picture = null, IReadOn
         GUI.color = before;
 
         float inner = rect.width - 2f * Pad, x = rect.x + Pad;
-        GUI.DrawTexture(new Rect(x, rect.y + Pad, PictureSize, PictureSize), KitIcons.Or(tile.Picture), ScaleMode.ScaleToFit);
+        var picture = new Rect(x, rect.y + Pad, PictureSize, PictureSize);
+        if (tile.DrawPicture is { } draw) draw(picture);
+        else GUI.DrawTexture(picture, KitIcons.Or(tile.Picture), ScaleMode.ScaleToFit);
         var title = new Rect(x + PictureSize + Pad, rect.y + Pad - 1f, inner - PictureSize - Pad, TitleHeight);
         using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft))
         {

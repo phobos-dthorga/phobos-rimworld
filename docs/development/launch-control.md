@@ -15,7 +15,8 @@ Framework's present budgeted queue does not fit a picture, and the kit's names a
 21 Dec 2026. Built the same day (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)).
 **`lc-s4` planned the same day** ([its plan](#lc-s4-planned)): five kit pieces shaped by two users, launch control and the Fleet tab, whose
 Board view is its second piece (`lc-s4.2`); LC37 moved to `lc-s5`; four cards answered in the session. **`lc-s4.1`, the five pieces, is built**
-(21 Dec 2026, Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s4.2` has the owner's go, to be built in a session of its own.
+(21 Dec 2026, Framework 0.843.0; [as built](#lc-s41-as-built)), and so is `lc-s4.2`, the Board view (the same day, Framework 0.845.0;
+[as built](#lc-s42-as-built)).
 
 **Where it came from:** the owner's brief of 20 Dec 2026 [O]: planned satellite launches "don't launch from the correct silo. It seems
 completely random what satellite silo is chosen ... and therefore what satellite package you will end up with"; the planner "needs to
@@ -463,8 +464,8 @@ Built on 21 Dec 2026 (Framework 0.843.0) as planned above, with these difference
 
 #### lc-s4.2, the Fleet tab's Board view, planned
 
-The second piece of `lc-s4`, after `lc-s4.1`, in its own session [O: "you are welcome to create an additional session for it"]. **Nothing here is
-built**; it has the owner's go and waits on `lc-s4.1`.
+The second piece of `lc-s4`, after `lc-s4.1`, in its own session [O: "you are welcome to create an additional session for it"]. **Built** on
+21 Dec 2026; what differs from this plan is under [as built](#lc-s42-as-built).
 
 | Row | File | What it is |
 | --- | --- | --- |
@@ -480,6 +481,21 @@ built**; it has the owner's go and waits on `lc-s4.1`.
 **Settings:** none added, removed or changed.
 **Tests for the owner, once built:** the Fleet tab offers List and Board; the board shows every vehicle the list does, grouped the same
 way; a trailer sits beside what pulls it; the detail pane, the convoy buttons and the arrow keys work on the board as in the list.
+
+#### lc-s4.2, as built
+
+Built on 21 Dec 2026 (Framework 0.845.0) as planned above, with these differences, each the agent's choice [A]:
+
+- **`KitPadTile` gained `DrawPicture`**: a vehicle's picture is drawn by Vehicle Framework, turrets and all, and is no single texture. The
+  tile hands over its picture's rectangle, so the damage sheet also shows while the mouse rests on it, as in the list.
+- **The need comes before the status among the lamps**, so the words beside them say what to do rather than "open its Dashboard".
+- **What a hull or a vehicle to claim gives is in the foot line**, not a lamp: it is an offer, and no check is refused.
+- **The board is always by place and always whole**: "Show as one list" is hidden there, and a place folded in the list is open on the
+  board. A sort chosen in the list orders the tiles within each place. A place whose only vehicles stand with what pulls them has no heading.
+- **A heading says how many need attention** after the place's name, as the list's does at its right.
+- **The keys 1 to 9 choose a tile**, as on every `KitBoard`, so they do not change the game's speed while the board has the keyboard.
+- **The up and down arrows take the keyboard from the search box**, so they move the choice at once, as in the list.
+- **The tiles are made again only when the snapshot, a filter or the sort changes**, or a vehicle shown is destroyed.
 
 #### lc-s4, the owner's answers
 
@@ -676,7 +692,7 @@ In `config/designs/lc.json`. Each is its own session.
 | `lc-s1` | The silo fix, in the present planner; built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)) | LC1 to LC6b | Nothing |
 | `lc-s2` | Launch points and missions, in the Framework; planned ([its plan](#lc-s2-planned)) | LC7 to LC14b | Go given 21 Dec 2026, as its own session; `lc-s1` |
 | `lc-s3` | The kit map and the spare-time budget; the mail moved onto it; built (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)) | LC38 to LC44 | Nothing |
-| `lc-s4` | The other kit pieces (`lc-s4.1`, built 21 Dec 2026, Framework 0.843.0), then the Fleet tab's Board view on them (`lc-s4.2`); [its plan](#lc-s4-planned) | LC32 to LC36, LC37a | `lc-s4.2`: go given 20 Dec 2026, its own session |
+| `lc-s4` | The other kit pieces (`lc-s4.1`, built 21 Dec 2026, Framework 0.843.0), then the Fleet tab's Board view on them (`lc-s4.2`, built the same day, Framework 0.845.0); [its plan](#lc-s4-planned) | LC32 to LC36, LC37a | Nothing |
 | `lc-s5` | The panel beside the globe and its short tab, the board, the timeline and the Orbit flow; the old planner retired; the kit map's names promised; every list on the kit (LC37) | LC15 to LC22, LC37 | A go; `lc-s2`, `lc-s3`, `lc-s4` |
 | `lc-s6` | Strike and defence | LC23 | A go; `lc-s5` |
 | `lc-s7` | The boat's page | LC24 to LC31 | A go; `lc-s5`; her own slices |
@@ -720,7 +736,7 @@ in outline; passes, cover hours and the planet's coasts are stand-ins, and the p
 - **Homes on different tiles do give different orbits**, so a mission names its home; only pads within one home are interchangeable.
 - **A boat's place at a future time is a promise, not a fact** (LC25): the screen says which it used.
 - **The panel's fit beside other mods' world screens is reasoned from their patches, not seen** (LC16).
-- **Only `lc-s1`, `lc-s3` and `lc-s4.1` are built**, and no figure marked [authored] has been played.
+- **Only `lc-s1`, `lc-s3` and `lc-s4` are built**, and no figure marked [authored] has been played.
 
 ## Links
 

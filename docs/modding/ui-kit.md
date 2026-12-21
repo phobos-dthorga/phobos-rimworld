@@ -450,7 +450,8 @@ new KitPadTile("Pad 1", picture,
     Foot: "Survey flight") { Countdown = new KitCountdown(launchTick) }
 ```
 
-A tile that belongs to the one before it (a trailer, to what pulls it) sets `Companion`; one out of reach sets `Dimmed`.
+A tile that belongs to the one before it (a trailer, to what pulls it) sets `Companion`; one out of reach sets `Dimmed`. One whose picture is
+more than a texture sets `DrawPicture`, which draws it in the rectangle it is given (Framework 0.845.0).
 
 ## A flat map on a budget
 

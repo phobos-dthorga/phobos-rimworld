@@ -23,6 +23,9 @@ workshop](vehicle-workshop.md#the-workshop-buildings). [Back to vehicles on the 
   that you could claim. Depots are listed too.
 - **Choose a row** (a click, or the arrow keys) and the pane shows where it is hurt, its faults and their causes, its regular driver
   and its newest logbook lines. **Enter** goes to it.
+- **List or Board**, at the top right: the board shows the same vehicles as tiles, with lamps for the status and for what each needs, and
+  bars for its fuel and its worst part. A trailer comes straight after what pulls it. On the board all four arrow keys move the choice, and
+  the keys 1 to 9 choose one of the first nine tiles.
 - **Only what needs attention** hides the rest.
 - **A key for it**: Options, Keyboard, main tabs, "toggle fleet tab". None is set at first.
 

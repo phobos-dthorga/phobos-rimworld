@@ -123,6 +123,9 @@ each vehicle. Bay trips bring vehicles home to it.
 
 ### The fleet board
 
+- **Two views** (Framework 0.845.0), **List** and **Board**, remembered until the game closes: the board draws the same snapshot as the UI
+  kit's tiles (`KitBoard`), by place, each trailer after what pulls it.
+
 - **A bottom-bar button** ("Show the fleet button on the bottom bar", on) opens a board of every vehicle the colony owns, wherever
   it is: at home, on a map, in a convoy, in flight, in a garage or depot, parked, lost, hulls and vehicles to claim.
 - **It flags** low fuel (below 25 %), and shows each yard's card with "Go to the yard", "Take out of yard", "Move up" and "Send to

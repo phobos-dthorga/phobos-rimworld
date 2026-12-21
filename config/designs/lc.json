@@ -65,7 +65,8 @@
           "name": "The Fleet tab's Board view beside its list, built on lc-s4.1's tile and board; the list, detail pane and keys unchanged",
           "rows": ["LC37a"],
           "touches": ["src/PhobosFramework.Vehicles/Presentation/MainTabWindow_PhobosFleet.cs", "mods/PhobosFramework/Mods/VehicleFramework/Common/Languages/English/Keyed/PhobosFleet.xml", "docs/player-guide/"],
-          "state": "firm"
+          "state": "firm",
+          "built": [{"mod": "PhobosFramework", "version": "0.845.0"}]
         }
       ]
     },

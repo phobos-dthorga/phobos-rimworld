@@ -24,7 +24,8 @@ public class MainButtonWorker_PhobosFleet : MainButtonWorker_ToggleTab
 /// as of late"; choices by card the same day): the list is grouped by place, each row says what the vehicle is doing and what it needs,
 /// trailers sit under what pulls them, lost vehicles, hulls and vehicles that could be claimed are listed, and a pane beside the list
 /// shows the chosen vehicle's damage, faults with their causes, journey and newest logbook lines. The arrow keys move the choice and
-/// Enter goes to it, so the page works from the keyboard.
+/// Enter goes to it, so the page works from the keyboard. Since Framework 0.845.0 the same vehicles also show as a board of tiles beside the
+/// list (LC37a in docs/development/launch-control.md), on the UI kit's <see cref="KitBoard"/>.
 /// </summary>
 public class MainTabWindow_PhobosFleet : KitMainTab
 {
@@ -54,6 +55,9 @@ public class MainTabWindow_PhobosFleet : KitMainTab
     const float ButtonHeight = 32f;
     const int RefreshTicks = 250;
     const float LightSize = 12f;
+    const float LeastYardWidth = 100f;
+
+    const string ViewStrip = "PhobosFleet", ListView = "list", BoardView = "board";
 
     static string StatusWord(int status) => (status == FleetEntry.Stopped ? "PhobosFleet_StatusStopped"
         : status == FleetEntry.Notable ? "PhobosFleet_StatusNotable" : "PhobosFleet_StatusGood").Translate();
@@ -129,6 +133,15 @@ public class MainTabWindow_PhobosFleet : KitMainTab
     FleetDetail? detail;
     bool showSelected;
 
+    KitView[]? views;
+    /// <summary>How wide the List and Board choice was when last drawn; its labels may be longer in another language.</summary>
+    float stripWidth = 2f * KitViews.LeastWidth + KitViews.Gap;
+    readonly KitScroll boardScroll = new();
+    /// <summary>The board's tiles, and the vehicle each stands for in the same places; made again only when what they show changes.</summary>
+    readonly List<KitBoardGroup> board = new();
+    readonly List<List<FleetEntry>> boardEntries = new();
+    (List<FleetEntry> entries, string filter, bool attention, FleetYard? yard, Column sort, bool descending)? boardOf;
+
     (Column column, string key, float share)[] Columns => grouped ? GroupedColumns : FlatColumns;
 
     protected override Vector2 WantedSize => new(1340f, 680f);
@@ -162,7 +175,8 @@ public class MainTabWindow_PhobosFleet : KitMainTab
         e.Label.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || e.Where.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0
         || e.Doing.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 || (e.Needs != null && e.Needs.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0);
 
-    List<Line> Lines()
+    /// <summary>The vehicles to show, in order, under a heading for each place when <paramref name="byPlace"/>; a folded place's only with <paramref name="evenFolded"/>.</summary>
+    List<Line> Lines(bool byPlace, bool evenFolded = false)
     {
         IEnumerable<FleetEntry> shown = entries.Where(e => !e.Subject.Destroyed);
         if (!filter.NullOrEmpty()) shown = shown.Where(Matches);
@@ -215,7 +229,7 @@ public class MainTabWindow_PhobosFleet : KitMainTab
             }
         }
 
-        if (!grouped)
+        if (!byPlace)
         {
             AddRows(sorted);
             return lines;
@@ -223,7 +237,7 @@ public class MainTabWindow_PhobosFleet : KitMainTab
         foreach (IGrouping<string, FleetEntry> group in sorted.GroupBy(e => e.GroupKey).OrderBy(g => g.First().GroupOrder).ThenBy(g => g.First().GroupLabel))
         {
             lines.Add(new Line(group.Key, group.First().GroupLabel, group.Count(), group.Count(e => e.NeedsAttention)));
-            if (!folded.Contains(group.Key)) AddRows(group);
+            if (evenFolded || !folded.Contains(group.Key)) AddRows(group);
         }
         return lines;
     }
@@ -232,12 +246,27 @@ public class MainTabWindow_PhobosFleet : KitMainTab
     {
         using Phobos.Framework.Debug.PhobosTiming.Scope timing = Phobos.Framework.Debug.PhobosTiming.Measure("fleet board");
         if (Find.TickManager.TicksGame - builtAtTick >= RefreshTicks) Rebuild();
-        List<Line> lines = Lines();
-        MoveByKeys(lines);
+        views ??= new KitView[]
+        {
+            new(ListView, "PhobosFleet_ViewList".Translate()),
+            new(BoardView, "PhobosFleet_ViewBoard".Translate(), "PhobosFleet_ViewBoardTip".Translate()),
+        };
+        bool onBoard = KitViews.Chosen(ViewStrip, views) == BoardView;
+        List<Line>? lines = null;
+        if (onBoard)
+        {
+            RefreshBoard();
+            FreeArrowKeys();
+        }
+        else
+        {
+            lines = Lines(grouped);
+            MoveByKeys(lines);
+        }
 
         var top = new Rect(inRect.x, inRect.y, inRect.width, TopHeight);
         float x = top.x;
-        int count = lines.Count(l => l.Entry != null);
+        int count = lines?.Count(l => l.Entry != null) ?? boardEntries.Sum(g => g.Count);
         using (new TextBlock(TextAnchor.MiddleLeft)) Widgets.Label(new Rect(x, top.y, 150f, top.height), "PhobosFleet_Count".Translate(count.Named("COUNT")));
         x += 156f;
         var field = new Rect(x, top.y + 2f, 220f, top.height - 4f);
@@ -250,23 +279,34 @@ public class MainTabWindow_PhobosFleet : KitMainTab
         var attention = new Rect(x, top.y + 4f, 250f, top.height - 8f);
         Widgets.CheckboxLabeled(attention, "PhobosFleet_OnlyAttention".Translate(), ref attentionOnly);
         x = attention.xMax + 12f;
-        if (Widgets.ButtonText(new Rect(x, top.y + 2f, 160f, top.height - 4f), (grouped ? "PhobosFleet_ShowFlat" : "PhobosFleet_ShowGrouped").Translate()))
+        // The board is always by place, so it has no use for this button; its room stays, so nothing beside it moves.
+        if (!onBoard && Widgets.ButtonText(new Rect(x, top.y + 2f, 160f, top.height - 4f), (grouped ? "PhobosFleet_ShowFlat" : "PhobosFleet_ShowGrouped").Translate()))
         {
             grouped = !grouped;
             if (!grouped && sortBy == Column.Where) sortBy = Column.Name;
         }
         x += 172f;
         // The yard filter (Framework 0.210.0): a menu of the four choices, as the game's own filters are.
-        var yardButton = new Rect(x, top.y + 2f, 200f, top.height - 4f);
+        // The List and Board choice stands before Refresh; on a narrow screen the yard button gives it room.
+        var strip = new Rect(top.xMax - 110f - 12f - stripWidth, top.y + (top.height - KitViews.Height) / 2f, stripWidth, KitViews.Height);
+        var yardButton = new Rect(x, top.y + 2f, Mathf.Clamp(strip.x - 12f - x, LeastYardWidth, 200f), top.height - 4f);
         if (Widgets.ButtonText(yardButton, YardFilterLabel(yardFilter)))
         {
             Find.WindowStack.Add(new FloatMenu(new FleetYard?[] { null, FleetYard.In, FleetYard.Waiting, FleetYard.CannotGet }
                 .Select(choice => new FloatMenuOption(YardFilterLabel(choice), () => yardFilter = choice)).ToList()));
         }
         TooltipHandler.TipRegion(yardButton, "PhobosFleet_YardFilterTip".Translate());
+        KitViews.Strip(strip, ViewStrip, views, out stripWidth);
         if (Widgets.ButtonText(new Rect(top.xMax - 110f, top.y + 2f, 110f, top.height - 4f), "PhobosFleet_Refresh".Translate())) Rebuild();
 
         float listWidth = inRect.width - DetailWidth - Gap;
+        var pane = new Rect(inRect.x + listWidth + Gap, top.yMax + 4f, DetailWidth, inRect.yMax - top.yMax - 4f);
+        if (lines == null)
+        {
+            DrawBoard(new Rect(inRect.x, pane.y, listWidth, pane.height));
+            DrawDetail(pane);
+            return;
+        }
         var header = new Rect(inRect.x, top.yMax + 4f, listWidth - 16f, HeaderHeight);
         DrawHeader(header);
         var outer = new Rect(inRect.x, header.yMax, listWidth, inRect.yMax - header.yMax);
@@ -278,7 +318,128 @@ public class MainTabWindow_PhobosFleet : KitMainTab
         {
             DrawList(outer, lines);
         }
-        DrawDetail(new Rect(outer.xMax + Gap, top.yMax + 4f, DetailWidth, inRect.yMax - top.yMax - 4f));
+        DrawDetail(pane);
+    }
+
+    // ---- The board (Framework 0.845.0) ----
+
+    /// <summary>Makes the board's tiles again when the snapshot or what is asked of it changed, or a vehicle on it is gone.</summary>
+    void RefreshBoard()
+    {
+        var now = (entries, filter, attentionOnly, yardFilter, sortBy, descending);
+        if (boardOf == now && !boardEntries.Any(g => g.Any(e => e.Subject.Destroyed))) return;
+        boardOf = now;
+        board.Clear();
+        boardEntries.Clear();
+        string label = "";
+        var tiles = new List<KitPadTile>();
+        var shown = new List<FleetEntry>();
+
+        void Close()
+        {
+            // A place whose only vehicles are shown with what pulls them, in another place, has no tiles of its own.
+            if (tiles.Count == 0) return;
+            int attention = shown.Count(e => e.NeedsAttention);
+            board.Add(new KitBoardGroup(attention == 0 ? label
+                : "PhobosFleet_BoardGroupAttention".Translate(label.Named("GROUP"), attention.Named("COUNT")).Resolve(), tiles));
+            boardEntries.Add(shown);
+            tiles = new List<KitPadTile>();
+            shown = new List<FleetEntry>();
+        }
+
+        foreach (Line line in Lines(byPlace: true, evenFolded: true))
+        {
+            if (line.Entry is not { } entry)
+            {
+                Close();
+                label = line.GroupLabel;
+                continue;
+            }
+            // A trailer comes straight after what pulls it, so it is that tile's companion; a convoy's follower is a tile of its own.
+            bool companion = entry.TowedBy != null && shown.Count > 0 && shown[shown.Count - 1] == entry.TowedBy;
+            tiles.Add(TileOf(entry, companion));
+            shown.Add(entry);
+        }
+        Close();
+    }
+
+    /// <summary>One vehicle as a tile, in the list's own words and colours.</summary>
+    KitPadTile TileOf(FleetEntry entry, bool companion)
+    {
+        // What a hull or a vehicle to claim gives is an offer, not a check, so it goes with what the vehicle is doing.
+        bool offer = entry.Needs != null && !entry.NeedsAttention;
+        var lamps = new List<KitLamp>();
+        if (entry.Needs != null && !offer)
+        {
+            lamps.Add(new KitLamp("PhobosFleet_ColumnNeeds".Translate(), entry.Status == FleetEntry.Stopped ? KitLampState.Bad : KitLampState.Waiting, entry.Needs));
+        }
+        if (entry.Status != FleetEntry.NoStatus)
+        {
+            lamps.Add(new KitLamp("PhobosFleet_ColumnStatus".Translate(), entry.Status == FleetEntry.Stopped ? KitLampState.Bad
+                : entry.Status == FleetEntry.Notable ? KitLampState.Waiting : KitLampState.Good, StatusWord(entry.Status)));
+        }
+        var meters = new List<KitTileMeter>();
+        if (entry.Fuel >= 0f) meters.Add(new KitTileMeter("PhobosFleet_ColumnFuel".Translate(), entry.Fuel, FuelColour(entry)));
+        meters.Add(new KitTileMeter("PhobosFleet_ColumnWorstPart".Translate(), entry.Health, PhobosWidgets.HealthColour(entry.Health), WorstPartWords(entry)));
+        string doing = entry.Doing.CapitalizeFirst();
+        return new KitPadTile(entry.Label, Lamps: lamps, Meters: meters,
+            Pills: entry.Seats > 0 ? new[] { new KitTilePill("PhobosFleet_BoardCrew".Translate(entry.Crew.Named("CREW"), entry.Seats.Named("SEATS")), KitColours.Quiet) } : null,
+            Foot: offer ? "PhobosFleet_BoardOffer".Translate(doing.Named("DOING"), entry.Needs.Named("OFFER")).Resolve() : doing)
+        {
+            DrawPicture = entry.Def == null ? null : rect => DrawThumbnail(rect, entry),
+            Dimmed = entry.Kind != FleetKind.Own,
+            Companion = companion,
+        };
+    }
+
+    /// <summary>
+    /// The up and down arrows move the choice even while the search box has the keyboard, as in the list: the board leaves the keys alone
+    /// then, so the box lets go first. Left and right stay the box's own.
+    /// </summary>
+    static void FreeArrowKeys()
+    {
+        Event e = Event.current;
+        if (e.type == EventType.KeyDown && e.keyCode is KeyCode.DownArrow or KeyCode.UpArrow) UI.UnfocusCurrentControl();
+    }
+
+    void DrawBoard(Rect rect)
+    {
+        if (board.Count == 0)
+        {
+            using (new TextBlock(TextAnchor.MiddleCenter)) Widgets.Label(rect, "PhobosFleet_Empty".Translate());
+            return;
+        }
+        KitBoardPlace? at = null;
+        for (int i = 0; i < boardEntries.Count && at == null; i++)
+        {
+            int index = boardEntries[i].FindIndex(e => e.Id == selectedId);
+            if (index >= 0) at = new KitBoardPlace(i, index);
+        }
+        KitBoardEvent did = KitBoard.Draw(rect, board, boardScroll, at);
+        if (did.Place is not { } place) return;
+        FleetEntry entry = boardEntries[place.Group][place.Index];
+        UI.UnfocusCurrentControl();
+        if (did.Act == KitBoardAct.Jump) FleetService.Jump(entry);
+        else if (did.Act == KitBoardAct.Selected)
+        {
+            Select(entry);
+            if (Seen.Wants("vehicles.fleet-tiles", entry.Subject)) Seen.Note("vehicles.fleet-tiles", entry.Subject);
+        }
+    }
+
+    static Color FuelColour(FleetEntry entry) => entry.Fuel < FleetService.LowFuel ? PhobosWidgets.Caution : PhobosWidgets.Good;
+
+    static string? WorstPartWords(FleetEntry entry) => entry.WorstPart == null ? null
+        : "PhobosFleet_TipWorstPart".Translate(entry.WorstPart.Named("PART"), entry.Health.ToStringPercent().Named("HEALTH")).Resolve();
+
+    /// <summary>The vehicle's picture and, while the mouse rests on it, its damage sheet beside the mouse. Returns whether the sheet is showing.</summary>
+    static bool DrawThumbnail(Rect rect, FleetEntry entry)
+    {
+        if (entry.Def is not { } def) return false;
+        VehiclePicture.Draw(rect, def, facingNorth: false);
+        if (entry.Vehicle is not { Destroyed: false } vehicle || entry.Kind == FleetKind.Hull || !Mouse.IsOver(rect)) return false;
+        DamageSheet.Popup(def, DamageSheet.PartsOf(vehicle));
+        return true;
     }
 
     /// <summary>The up and down arrows move the choice through the rows, wherever the keyboard's focus is.</summary>
@@ -396,7 +557,7 @@ public class MainTabWindow_PhobosFleet : KitMainTab
         }
         string tip = entry.Label;
         if (entry.Status != FleetEntry.NoStatus) tip += "\n" + StatusWord(entry.Status);
-        if (entry.WorstPart != null) tip += "\n" + "PhobosFleet_TipWorstPart".Translate(entry.WorstPart.Named("PART"), entry.Health.ToStringPercent().Named("HEALTH"));
+        if (WorstPartWords(entry) is { } worst) tip += "\n" + worst;
         tip += "\n" + entry.Doing.CapitalizeFirst();
         if (entry.Needs != null) tip += "\n" + entry.Needs.CapitalizeFirst();
         if (!sheetShown) TooltipHandler.TipRegion(row, tip);
@@ -434,16 +595,7 @@ public class MainTabWindow_PhobosFleet : KitMainTab
             {
                 float left = text.x + (indented ? Indent : 0f);
                 var picture = new Rect(left, cell.y + 2f, Thumbnail, cell.height - 4f);
-                if (entry.Def is { } def)
-                {
-                    VehiclePicture.Draw(picture, def, facingNorth: false);
-                    // Where it is hurt, at a glance: the damage sheet beside the mouse while it rests on the picture.
-                    if (entry.Vehicle is { Destroyed: false } vehicle && entry.Kind != FleetKind.Hull && Mouse.IsOver(picture))
-                    {
-                        DamageSheet.Popup(def, DamageSheet.PartsOf(vehicle));
-                        sheetShown = true;
-                    }
-                }
+                if (DrawThumbnail(picture, entry)) sheetShown = true;
                 using (new TextBlock(TextAnchor.MiddleLeft))
                 {
                     var label = new Rect(picture.xMax + 6f, cell.y, text.xMax - picture.xMax - 6f, cell.height);
@@ -453,7 +605,7 @@ public class MainTabWindow_PhobosFleet : KitMainTab
             }
             case Column.Fuel when entry.Fuel >= 0f:
                 PhobosWidgets.Gauge(new Rect(text.x, cell.y + 10f, text.width, cell.height - 20f), entry.Fuel,
-                    entry.Fuel < FleetService.LowFuel ? PhobosWidgets.Caution : PhobosWidgets.Good, figure: entry.Fuel.ToStringPercent());
+                    FuelColour(entry), figure: entry.Fuel.ToStringPercent());
                 return;
             case Column.Health:
                 PhobosWidgets.Gauge(new Rect(text.x, cell.y + 10f, text.width, cell.height - 20f), entry.Health,

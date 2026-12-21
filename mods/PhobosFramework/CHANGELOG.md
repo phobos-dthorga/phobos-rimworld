@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.845.0] - 2026-12-21 - Draft
+
+Slice lc-s4.2 of launch control (docs/development/launch-control.md, LC37a), on the owner's go of 20 Dec 2026 and their answer to card
+lc-s4-fleet-view ("A Board view beside the list"). The board's words are agent-authored, for the owner's review. No setting is new or changed.
+
+### Added
+
+- **The Fleet page can show your vehicles as a board of tiles.** Press Board at its top right. Each tile has the vehicle's picture, its crew,
+  bars for its fuel and its worst part, lamps for what it needs and its status, and what it is doing. A trailer comes straight after what
+  pulls it.
+- **Everything beside the list works on the board too**: the search, the filters, the pane with its convoy and yard buttons, the arrow keys
+  and Enter. The keys 1 to 9 choose one of the first nine tiles. The list is as it was.
+
+### For modders
+
+- **KitPadTile.DrawPicture draws a tile's picture your own way**, for one that is more than a texture. On trial, as the tile is.
+
+### Save compatibility
+
+- Safe to add and remove. Nothing new is saved.
+
 ## [0.844.0] - 2026-12-21 - Draft
 
 Slice lc-s3 of launch control (docs/development/launch-control.md, LC38 to LC44), on the owner's go of 21 Dec 2026 ("Build it as a new session,

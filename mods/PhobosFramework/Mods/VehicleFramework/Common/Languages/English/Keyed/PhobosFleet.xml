@@ -15,6 +15,13 @@
   <PhobosFleet_StatusNotable>Something wants a look: open its Dashboard.</PhobosFleet_StatusNotable>
   <PhobosFleet_StatusStopped>It will not move, or something is harming it: open its Dashboard.</PhobosFleet_StatusStopped>
   <PhobosFleet_TipWorstPart>Worst part: {PART}, at {HEALTH}</PhobosFleet_TipWorstPart>
+  <!-- Framework 0.845.0: the same vehicles as a list or as a board of tiles. Agent-authored, held for the owner's review. -->
+  <PhobosFleet_ViewList>List</PhobosFleet_ViewList>
+  <PhobosFleet_ViewBoard>Board</PhobosFleet_ViewBoard>
+  <PhobosFleet_ViewBoardTip>Each vehicle as a tile, grouped by place. A trailer comes after what pulls it.</PhobosFleet_ViewBoardTip>
+  <PhobosFleet_BoardCrew>Crew {CREW}/{SEATS}</PhobosFleet_BoardCrew>
+  <PhobosFleet_BoardGroupAttention>{GROUP}, needing attention: {COUNT}</PhobosFleet_BoardGroupAttention>
+  <PhobosFleet_BoardOffer>{DOING}: {OFFER}</PhobosFleet_BoardOffer>
   <PhobosFleet_WhereInFlight>In flight</PhobosFleet_WhereInFlight>
   <PhobosFleet_WhereParked>Left parked</PhobosFleet_WhereParked>
   <PhobosFleet_WhereParkedUntil>Left parked, gone in {TIME}</PhobosFleet_WhereParkedUntil>
