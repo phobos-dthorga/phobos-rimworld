@@ -4,8 +4,8 @@
 `config/designs/lc.json`. **The owner answered all fifteen cards the same day** ([their answers](#the-owners-answers-to-the-cards)), and
 each slice's plan asks its own cards since. Every slice waits on a go, and each build is its own session. The first slice, `lc-s1`, is a fix for a fault the owner met in play and can go ahead of everything else.
 **`lc-s1` planned the same day** ([its plan](#lc-s1-planned)): the likely cause of the wrong package was found in the code (LC6), a row
-added for it (LC6a), and four `lc-s1-` cards asked; **the owner answered all four as leaned on 21 Dec 2026**. Nothing is built; it
-waits on a go.
+added for it (LC6a), and four `lc-s1-` cards asked; **the owner answered all four as leaned on 21 Dec 2026, and
+gave the go the same day, to be built in a session of its own**. Nothing is built.
 **`lc-s2` planned the same day** ([its plan](#lc-s2-planned)): launch points as one interface, missions saved in the Framework,
 a silo loaded for a mission through `lc-s1`'s chosen load, and six `lc-s2-` cards asked, answered on 21 Dec 2026. Nothing is built; it waits on a go.
 **`lc-s3` planned the same day** ([its plan](#lc-s3-planned)): the mail's map has two users (the mail and the calls windows), the
@@ -151,8 +151,8 @@ never serve it. Changes planning from guessing to choosing. Noticed by: the plan
 
 #### lc-s1, planned
 
-Planned on 20 Dec 2026 by a planning session, from the code as it stood at `32305231d`. **Nothing here is built**, and the slice waits on
-the owner's go. **The four `lc-s1-` cards were answered on 21 Dec 2026 in D'thorga Companion, each as leaned, with no words added** [O],
+Planned on 20 Dec 2026 by a planning session, from the code as it stood at `32305231d`. **Nothing here is built.** The slice has
+the owner's go (21 Dec 2026), for a session of its own. **The four `lc-s1-` cards were answered on 21 Dec 2026 in D'thorga Companion, each as leaned, with no words added** [O],
 so the plan below stands as written:
 
 | Card | Options | Answer [O] | What it changes |
@@ -192,12 +192,12 @@ its silo in the Radio.
 | LC1 | `src/PhobosRadio/Space/SatellitePlans.cs` | The plan's letter, its hold message and the gone message name the pad: "silo 3 at Amber Eyrie" |
 | LC2 | new `src/PhobosRadio/Space/SiloLines.cs` (a service) | `SiloLines.Line(Building)`: number and name, what it holds and its parts, whether the load was noted or reads as the default, what it takes (LC6a), and the refusal's words if it cannot launch now. The planner's silo menu shows one row each, greyed with the reason when it cannot launch, never hidden |
 | LC3 | `SatellitePlans.cs` (`SatelliteChoices`, `TrialSatellite`) | `SatelliteChoices.SiloFor(kind)`: the lowest-numbered silo holding that kind, else null. A new trial starts on a silo that holds something, with the kind it holds. `SetKind` moves the silo to one that holds that kind when there is one. `SetSilo` sets the kind to what the silo holds. With none holding the chosen kind, the trial keeps the player's choice and its silo button says "none holds this" in amber |
-| LC4 | `src/PhobosFramework/Space/SpacePlans.cs` | `SpacePlannedLaunch` gains `fitted`, the Def names of the parts, saved under `protected virtual string FittedKey`, defaulting to `PhobosSpaceLaunch_Fitted`. It is a new property, so `SpaceLaunchKeys` keeps its constructor and other mods built against it still load (the [stability](../modding/stability.md) promise). An older plan loads with `fitted` empty, and matches any package of its kind, as today. A new Framework function, `SpacePlans.Matches(CompPhobosLauncher, item, fitted)`, decides a match for both the refusal and the warning (LC5), and `lc-s2`'s match can reuse it. Parts must match exactly [O, card `lc-s1-parts-match`]: the same kind with the same parts, and a mismatch says which parts differ |
+| LC4 | `src/PhobosFramework/Space/SpacePlans.cs` | `SpacePlannedLaunch` gains `fitted`, the Def names of the parts, saved under `protected virtual string FittedKey`, defaulting to `PhobosSpaceLaunch_Fitted`. It is a new property, so `SpaceLaunchKeys` keeps its constructor and other mods built against it still load (the [stability](../modding/stability.md) promise). **Unknown and none are kept apart**: an older plan has no such key, loads as `null`, and matches any package of its kind, as today; a new plan for a satellite with nothing fitted saves an empty list, and matches only one with nothing fitted. A plan made while its silo does not hold its kind saves `null` too, since there are no parts to read. A new Framework function, `SpacePlans.Matches(CompPhobosLauncher, item, fitted)`, decides a match for both the refusal and the warning (LC5), and `lc-s2`'s match can reuse it. Parts must match exactly [O, card `lc-s1-parts-match`]: the same kind with the same parts, and a mismatch says which parts differ |
 | LC4 | `SatellitePlans.cs` (`Plan`) | Planning from a trial saves the parts the trial's silo holds now |
 | LC5 | `SiloLines.cs`, `Window_SatellitePlanner.cs` (`DrawPlans`) | `SiloLines.Mismatch(PlannedLaunch)`: null, or "silo 1 holds a telescope, wants a linear satellite". The plan's line shows it in amber, with a button for each silo that does match ("Move to silo 4"), which re-points the plan through a service call. Worked out when the Plans view is drawn, for each plan's one silo: a few plans, a few reads. The daily message stays, naming the pad |
-| LC6a | `CompSatelliteSilo.cs`, a new patch in `src/PhobosRadio/Space/` | A **Load** button: "any satellite" or one kind, saved under `PhobosSiloTakes` (null is "any", which every existing silo loads as). A postfix on `RefuelWorkGiverUtility.FindBestFuel` returns nothing for a silo whose choice the found satellite is not, and searches again for the chosen kind alone. No other mod in the owner's list patches `FindBestFuel` [tool: `query-patches.py who "RefuelWorkGiverUtility.*"`: only `CanRefuel` is patched, by two Vanilla Expanded mods and Prison Labor]. Built in this slice [O, card `lc-s1-silo-load`] |
+| LC6a | `CompSatelliteSilo.cs`, a new patch in `src/PhobosRadio/Space/` | A **Load** button: "any satellite" or one kind, saved under `PhobosSiloTakes` (null is "any", which every existing silo loads as). A postfix on `RefuelWorkGiverUtility.FindBestFuel` returns nothing for a silo whose choice the found satellite is not, and searches again for the chosen kind alone. No other mod in the owner's list patches `FindBestFuel` [tool: `query-patches.py who "RefuelWorkGiverUtility.*"`: only `CanRefuel` is patched, by two Vanilla Expanded mods and Prison Labor]. Built in this slice [O, card `lc-s1-silo-load`]. **Checked in the game's code** [code]: `FindBestFuel` is private, so the patch names it by text; it takes the closest allowed item to the hauler, by the Def's filter alone. When it finds nothing, `CanRefuel` gives a reason naming every satellite in the filter, so a silo with a choice set needs its own reason, naming the kind it takes |
 | LC6b | `src/PhobosRadio/Space/Satellites.cs` (`Launch`) | One `Log.Message` line for each launch, as LC6b says. The caller says why it launched, so the line can say "by plan", "by the silo's button" or "by another mod" |
-| all | `mods/PhobosRadio/Common/Languages/English/Keyed/` | The new words: pad labels, the menu's rows, the mismatch, the Load and Rename buttons, the "none holds this" line. The log line stays in English, since the log is for us |
+| all | `mods/PhobosRadioFramework/Common/Languages/English/Keyed/` | The new words: pad labels, the menu's rows, the mismatch, the Load and Rename buttons, the "none holds this" line. The log line stays in English, since the log is for us |
 
 **The order to build it in:** LC6b first (the log line, so the owner's next launch is traced), then LC1 and LC2 (seeing), LC6a (choosing),
 LC3 and LC5 (the planner using them), LC4 last (the only save-format change, beside the old keys).
@@ -212,7 +212,7 @@ and a few plans. The refuel postfix costs one comp lookup each time a hauler loo
 does, plus a second search only for a silo with a choice set.
 
 **Saves:** safe to add mid-game. New keys only, beside the old: an older silo gets a number on load and takes "any satellite"; an older
-plan has no parts and matches by kind. Removing the Radio drops the keys, as the game drops any unknown key.
+plan's parts are unknown (`null`), so it matches by kind. Removing the Radio drops the keys, as the game drops any unknown key.
 
 **Settings:** none added, removed or changed.
 
@@ -601,7 +601,7 @@ In `config/designs/lc.json`. Each is its own session.
 
 | Slice | What | Rows | Waits on |
 | --- | --- | --- | --- |
-| `lc-s1` | The silo fix, in the present planner; planned ([its plan](#lc-s1-planned)) | LC1 to LC6b | A go |
+| `lc-s1` | The silo fix, in the present planner; planned ([its plan](#lc-s1-planned)) | LC1 to LC6b | Go given 21 Dec 2026; its own session |
 | `lc-s2` | Launch points and missions, in the Framework; planned ([its plan](#lc-s2-planned)) | LC7 to LC14b | A go; `lc-s1` |
 | `lc-s3` | The kit map and the spare-time budget; the mail moved onto it ([planned](#lc-s3-planned)) | LC38 to LC44 | A go |
 | `lc-s4` | The other kit pieces (`lc-s4.1`), then the Fleet tab's Board view on them (`lc-s4.2`); planned ([its plan](#lc-s4-planned)) | LC32 to LC36, LC37a | Go given 20 Dec 2026; each piece its own session, `lc-s4.2` after `lc-s4.1` |

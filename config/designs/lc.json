@@ -9,9 +9,12 @@
     {
       "id": "lc-s1",
       "name": "The silo fix: silos told apart by number and name, each menu row saying what it holds, a trial starting where it can launch, a plan keeping its package and saying a mismatch at once; how a wrong package went up, found in the log",
-      "touches": ["src/PhobosRadio/Space/Window_SatellitePlanner.cs", "src/PhobosRadio/Space/SatellitePlans.cs", "src/PhobosRadio/Space/CompSatelliteSilo.cs", "src/PhobosRadio/Space/SiloLines.cs", "src/PhobosRadio/Space/Satellites.cs", "src/PhobosFramework/Space/SpacePlans.cs", "src/PhobosFramework/Space/SpaceLaunch.cs", "mods/PhobosRadio/Common/Languages/English/Keyed/"],
+      "touches": ["src/PhobosRadio/Space/Window_SatellitePlanner.cs", "src/PhobosRadio/Space/SatellitePlans.cs", "src/PhobosRadio/Space/CompSatelliteSilo.cs", "src/PhobosRadio/Space/SiloLines.cs", "src/PhobosRadio/Space/Satellites.cs", "src/PhobosFramework/Space/SpacePlans.cs", "src/PhobosFramework/Space/SpaceLaunch.cs", "mods/PhobosRadioFramework/Common/Languages/English/Keyed/"],
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-21",
+        "words": "Yes, as a new session, please."
+      },
       "rows": ["LC1-LC6", "LC6a", "LC6b"]
     },
     {
@@ -61,7 +64,7 @@
     {
       "id": "lc-s5",
       "name": "The panel beside the globe and its short tab on the world's info pane: the pad board, the timeline, both maps and the Orbit flow in four steps; the board from the colony map; the old planner replaced outright; the kit map's names promised",
-      "touches": ["src/PhobosRadio/Space/", "src/PhobosRadio/UI/", "mods/PhobosRadio/Common/Languages/English/Keyed/", "docs/player-guide/"],
+      "touches": ["src/PhobosRadio/Space/", "src/PhobosRadio/UI/", "mods/PhobosRadioFramework/Common/Languages/English/Keyed/", "docs/player-guide/"],
       "state": "firm",
       "go": "waits",
       "after": ["lc-s2", "lc-s3", "lc-s4"],
