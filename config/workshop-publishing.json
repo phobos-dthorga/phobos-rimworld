@@ -35,7 +35,7 @@
         "PhobosRadioFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held); D'thorga Submarines 0.1.0 holds only a measuring hull",
-      "uploadedVersion": "0.23.0",
+      "uploadedVersion": "0.24.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -81,6 +81,11 @@
         {
           "version": "0.23.0",
           "date": "2026-12-20",
+          "visibility": "private"
+        },
+        {
+          "version": "0.24.0",
+          "date": "2026-12-21",
           "visibility": "private"
         }
       ]
@@ -343,7 +348,7 @@
       "itemId": "3852216537",
       "requires": [],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.840.0",
+      "uploadedVersion": "0.845.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -620,6 +625,16 @@
           "version": "0.840.0",
           "date": "2026-12-20",
           "visibility": "private"
+        },
+        {
+          "version": "0.841.0",
+          "date": "2026-12-21",
+          "visibility": "private"
+        },
+        {
+          "version": "0.845.0",
+          "date": "2026-12-22",
+          "visibility": "private"
         }
       ]
     },
@@ -737,7 +752,7 @@
         "PhobosFramework"
       ],
       "hold": "Held: not yet released (owner, 23 Nov 2026: tooling adopted early, every mod held)",
-      "uploadedVersion": "0.534.0",
+      "uploadedVersion": "0.536.0",
       "uploadedVisibility": "private",
       "uploads": [
         {
@@ -991,6 +1006,11 @@
         {
           "version": "0.534.0",
           "date": "2026-12-20",
+          "visibility": "private"
+        },
+        {
+          "version": "0.536.0",
+          "date": "2026-12-22",
           "visibility": "private"
         }
       ]
