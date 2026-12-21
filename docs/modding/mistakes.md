@@ -777,7 +777,8 @@ to it; a launch bay in D'thorga Framework does this with its chosen load. Show w
 
 **Ours:** D'thorga Radio's satellite launch silo, where the owner found it "completely random what satellite silo is chosen". The cause was found
 by reading the code while planning the fix on 20 Dec 2026 ([launch control](../development/launch-control.md#lc6-what-was-found), LC6);
-nothing in play recorded which launch went wrong. The fix is planned as LC6a and waits on a go.
+nothing in play recorded which launch went wrong. Fixed in Radio 0.535.0 (LC6a): each silo has a **Load** button, a postfix on `FindBestFuel`
+searches again for the chosen kind alone, and each launch writes a line to the log, so the next wrong one can be traced.
 
 ## Catching these before players do
 

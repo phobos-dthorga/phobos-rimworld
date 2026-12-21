@@ -598,6 +598,8 @@
       <drawSize>(3,3)</drawSize>
     </graphicData>
     <altitudeLayer>Building</altitudeLayer>
+    <!-- Its pad number is drawn over it while a silo is selected or the planner is open (launch control, LC1). -->
+    <drawGUIOverlay>true</drawGUIOverlay>
     <passability>PassThroughOnly</passability>
     <pathCost>30</pathCost>
     <fillPercent>0.2</fillPercent>

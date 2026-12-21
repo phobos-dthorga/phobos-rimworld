@@ -156,12 +156,12 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosPatches.RimPacts` | 0 | 0 | 1 | 0 |
 | `PhobosPatches.VehicleFramework` | 5 | 0 | 0 | 0 |
 | `PhobosPatches.VisitSettlements` | 0 | 0 | 3 | 0 |
-| `PhobosRadio` | 35 | 3 | 0 | 0 |
+| `PhobosRadio` | 37 | 3 | 0 | 0 |
 | `PhobosRadio.CombatExtended` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-321 patched methods named in attributes, 48 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+323 patched methods named in attributes, 48 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -619,7 +619,7 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosRadio</code>: 35 patched methods, 3 by name</summary>
+<details><summary><code>PhobosRadio</code>: 37 patched methods, 3 by name</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosRadio/`) |
 | --- | --- | --- |
@@ -644,6 +644,8 @@ Every HarmonyPatch attribute was read.
 | `PawnDiedOrDownedThoughtsUtility.TryGiveThoughts` | prefix, finalizer | `Services/SeaGriefPatches.cs` |
 | `PregnancyUtility.ApplyBirthOutcome` | postfix | `Services/LifeNewsPatches.cs` |
 | `QualityUtility.GenerateQualityCreatedByPawn` | postfix | `Things/WorkedDrawings.cs` |
+| `RefuelWorkGiverUtility.CanRefuel` | postfix | `Space/SiloLoadPatch.cs` |
+| `RefuelWorkGiverUtility.FindBestFuel` | postfix | `Space/SiloLoadPatch.cs` |
 | `Settlement.TradePriceImprovementOffsetForPlayer (getter)` | postfix | `Services/TownPost.cs` |
 | `SettlementDefeatUtility.CheckDefeated` | prefix | `Services/ClientStates/ClientStates.Service.cs` |
 | `ShotReport.HitReportFor` | postfix | `Services/RadarGuns.cs` |

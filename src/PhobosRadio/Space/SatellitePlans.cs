@@ -38,8 +38,20 @@ public sealed class TrialSatellite : SpaceTrial
     public override SpaceSky Sky => SatelliteSky.Sky;
     public override float SlotReachDegrees => RadioRulesDef.Current.satelliteGeoSlotReachDegrees;
 
-    public void SetKind(ThingDef kind) => Change(() => Kind = kind);
-    public void SetSilo(Building silo) => Change(() => Silo = silo);
+    /// <summary>Tries another kind, from a silo that holds one where there is one (LC3 in docs/development/launch-control.md); with none, the silo
+    /// stays the player's.</summary>
+    public void SetKind(ThingDef kind) => Change(() =>
+    {
+        Kind = kind;
+        if (SatelliteChoices.HeldBy(Silo) != kind && SatelliteChoices.SiloFor(kind, Silo.Map) is { } holding) Silo = holding;
+    });
+
+    /// <summary>Tries from another silo, with the kind it holds (LC3); from an empty one the kind stays the player's.</summary>
+    public void SetSilo(Building silo) => Change(() =>
+    {
+        Silo = silo;
+        if (SatelliteChoices.HeldBy(silo) is { } held) Kind = held;
+    });
 }
 
 /// <summary>
@@ -122,12 +134,22 @@ public sealed class WorldComponent_PhobosSatellitePlans : WorldComponent_PhobosS
 
     public static WorldComponent_PhobosSatellitePlans? Current => Find.World?.GetComponent<WorldComponent_PhobosSatellitePlans>();
 
-    /// <summary>Plans the trial satellite's launch at a window (SPL11).</summary>
+    /// <summary>Plans the trial satellite's launch at a window (SPL11), with the parts its silo's satellite has now (LC4 in
+    /// docs/development/launch-control.md); they stay unknown when the silo does not hold that kind.</summary>
     public PlannedLaunch Plan(TrialSatellite trial, long tick)
     {
-        var launch = AddLaunch(new PlannedLaunch { item = trial.Kind, launcher = trial.Silo, headingDegrees = trial.HeadingDegrees, slotDegrees = trial.SlotDegrees, tick = tick });
+        var launch = AddLaunch(new PlannedLaunch { item = trial.Kind, launcher = trial.Silo, headingDegrees = trial.HeadingDegrees, slotDegrees = trial.SlotDegrees, tick = tick,
+            fitted = SpacePlans.PartsToPlan(trial.Silo.GetComp<CompSatelliteSilo>(), trial.Kind) });
         if (Seen.Wants("radio.satellite-plan-added")) Seen.Note("radio.satellite-plan-added", trial.Silo, trial.Kind.label);
         return launch;
+    }
+
+    /// <summary>Moves a plan to another silo of the same home that holds what it wants (LC5). Its orbit does not change: every silo there stands on one tile.</summary>
+    public void MoveTo(PlannedLaunch launch, Building silo)
+    {
+        launch.launcher = silo;
+        Messages.Message("PhobosSatSilo_Moved".Translate(launch.item!.label.Named("KIND"), SiloLines.Name(silo).Named("SILO")), silo, MessageTypeDefOf.TaskCompletion, false);
+        if (Seen.Wants("radio.silo-plan-moved", silo)) Seen.Note("radio.silo-plan-moved", silo, launch.item.label + " to " + SiloLines.Name(silo));
     }
 
     protected override string PlaceLabel(int number) => "PhobosSatPlan_PlannedLabel".Translate(number.Named("NUMBER")).Resolve();
@@ -137,27 +159,29 @@ public sealed class WorldComponent_PhobosSatellitePlans : WorldComponent_PhobosS
         if (Seen.Wants("radio.satellite-planned-place")) Seen.Note("radio.satellite-planned-place", null, "tile " + place.tile);
     }
 
-    protected override void Gone(PlannedLaunch launch) => Messages.Message("PhobosSatPlan_LaunchGone".Translate(), MessageTypeDefOf.NeutralEvent, false);
+    protected override void Gone(PlannedLaunch launch) => Messages.Message(launch.launcher?.GetComp<CompSatelliteSilo>() is { } silo && launch.item != null
+        ? "PhobosSatPlan_LaunchGoneFrom".Translate(launch.item.label.Named("KIND"), silo.PadLabel.Named("PAD")) : "PhobosSatPlan_LaunchGone".Translate(),
+        MessageTypeDefOf.NeutralEvent, false);
 
     protected override void Warn(PlannedLaunch launch, Building silo, long ticksLeft)
     {
         Find.LetterStack.ReceiveLetter("PhobosSatPlan_WindowLabel".Translate(launch.item!.LabelCap.Named("KIND")),
-            (launch.order ? "PhobosSatPlan_WindowOrdered" : "PhobosSatPlan_Window").Translate(launch.item.LabelCap.Named("KIND"), silo.Map.Parent.LabelCap.Named("PLACE"),
+            (launch.order ? "PhobosSatPlan_WindowOrdered" : "PhobosSatPlan_Window").Translate(launch.item.LabelCap.Named("KIND"), SiloLines.NameAndPlace(silo).Named("PLACE"),
                 (ticksLeft / (float)GenDate.TicksPerHour).ToString("0.#").Named("HOURS")), LetterDefOf.NeutralEvent, silo);
         if (Seen.Wants("radio.satellite-plan-letter")) Seen.Note("radio.satellite-plan-letter", silo, launch.item.label);
     }
 
     protected override string? Refusal(PlannedLaunch launch, Building silo) => Satellites.LaunchRefusal(silo)
-        ?? (silo.GetComp<CompSatelliteSilo>()?.LoadedKind != launch.item ? "PhobosSatPlan_WrongKind".Translate(launch.item!.LabelCap.Named("KIND")).Resolve() : null);
+        ?? SiloLines.Mismatch(launch);
 
     protected override void LaunchNow(PlannedLaunch launch, Building silo)
     {
-        Satellites.Launch(silo, launch.headingDegrees * Mathf.Deg2Rad, launch.slotDegrees);
+        Satellites.Launch(silo, launch.headingDegrees * Mathf.Deg2Rad, launch.slotDegrees, LaunchedBy.Plan);
         if (Seen.Wants("radio.satellite-plan-launch")) Seen.Note("radio.satellite-plan-launch", silo, launch.item!.label);
     }
 
     protected override void Held(PlannedLaunch launch, Building silo, string why) =>
-        Messages.Message("PhobosSatPlan_LaunchHeld".Translate(launch.item!.LabelCap.Named("KIND"), why.Named("WHY")), silo, MessageTypeDefOf.RejectInput, false);
+        Messages.Message("PhobosSatPlan_LaunchHeld".Translate(launch.item!.LabelCap.Named("KIND"), SiloLines.NameAndPlace(silo).Named("PLACE"), why.Named("WHY")), silo, MessageTypeDefOf.RejectInput, false);
 }
 
 /// <summary>What the planner offers to try (SPL8): every kind of satellite there is, and the colony's silos.</summary>
@@ -174,4 +198,25 @@ public static class SatelliteChoices
     public static IEnumerable<Building> Silos() =>
         Find.Maps.Where(static map => map.IsPlayerHome).SelectMany(static map => map.listerBuildings.allBuildingsColonist)
             .Where(static building => building.TryGetComp<CompSatelliteSilo>() != null);
+
+    /// <summary>The colony's silos home by home, each home's by their numbers (LC1 and LC2 in docs/development/launch-control.md).</summary>
+    public static List<Building> SilosInOrder() =>
+        Silos().OrderBy(static silo => silo.Map.Index).ThenBy(static silo => silo.GetComp<CompSatelliteSilo>().PadNumber).ToList();
+
+    /// <summary>The kind of satellite a silo holds now, or null.</summary>
+    public static ThingDef? HeldBy(Building silo) => silo.GetComp<CompSatelliteSilo>()?.LoadedKind;
+
+    /// <summary>The lowest-numbered silo that holds a kind (LC3), one of the preferred home before any other; null when none does.</summary>
+    public static Building? SiloFor(ThingDef kind, Map? preferred = null) =>
+        SilosInOrder().Where(silo => HeldBy(silo) == kind).OrderBy(silo => silo.Map == preferred ? 0 : 1).FirstOrDefault();
+
+    /// <summary>A new trial (LC3): from the first silo that holds a satellite, with the kind it holds; with none loaded, the first kind from the first
+    /// silo. Null with no silo.</summary>
+    public static TrialSatellite? NewTrial()
+    {
+        List<Building> silos = SilosInOrder();
+        if (silos.Count == 0) return null;
+        Building silo = silos.FirstOrDefault(static one => HeldBy(one) != null) ?? silos[0];
+        return new TrialSatellite(HeldBy(silo) ?? Kinds()[0], silo);
+    }
 }

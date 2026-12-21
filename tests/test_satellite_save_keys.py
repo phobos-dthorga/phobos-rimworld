@@ -118,6 +118,13 @@ class SatelliteSaveKeys(unittest.TestCase):
         self.assertRegex(launcher, r'Scribe_Collections\.Look\(\s*ref\s+loadedFitted\s*,\s*Props\.fittedSaveKey\s*,')
         self.assertRegex((ROOT / 'src' / 'PhobosFramework' / 'Space' / 'SpaceLaunch.cs').read_text(encoding='utf-8'),
                          r'public string fittedSaveKey = "PhobosLauncherLoadedFitted";')
+        # Launch control's first slice (LC1, LC6a): the pad's number and name, and what the silo takes, each under a name of its own.
+        self.assertRegex(launcher, r'Scribe_Values\.Look\(\s*ref\s+number\s*,\s*Props\.numberSaveKey\s*\)')
+        self.assertRegex(launcher, r'Scribe_Values\.Look\(\s*ref\s+padName\s*,\s*Props\.nameSaveKey\s*\)')
+        props = (ROOT / 'src' / 'PhobosFramework' / 'Space' / 'SpaceLaunch.cs').read_text(encoding='utf-8')
+        self.assertRegex(props, r'public string numberSaveKey = "PhobosLauncherNumber";')
+        self.assertRegex(props, r'public string nameSaveKey = "PhobosLauncherName";')
+        self.assertEqual({'PhobosSiloTakes'}, set(LOOK.findall(class_body(silo, 'CompSatelliteSilo'))))
         base = class_body(self.kit, 'WorldObject_PhobosSpaceThing')
         self.assertRegex(base, r'protected virtual string FittedSaveKey => "PhobosSpaceFitted";')
         self.assertRegex(base, r'Scribe_Collections\.Look\(\s*ref\s+fitted\s*,\s*FittedSaveKey\s*,')
@@ -158,6 +165,17 @@ class SatelliteSaveKeys(unittest.TestCase):
             self.assertEqual([], LOOK.findall(class_body(bases, base)), f'the kit\'s {base} must save by the names it is given, never a fixed one')
         # The lists are of the Radio's own classes, so a save writes no class name for an element, as before.
         self.assertRegex(plans, r'WorldComponent_PhobosSatellitePlans\s*:\s*WorldComponent_PhobosSpacePlans<PlannedLaunch,\s*PlannedPlace>')
+
+    def test_a_plans_unknown_parts_stay_unknown(self):
+        """LC4 in docs/development/launch-control.md: a plan from before parts were kept has no such key and loads as null (unknown, any package of
+        its kind will do), which is not an empty list (nothing fitted). So the list is saved as it is and never filled in on load."""
+        launch = class_body((ROOT / 'src' / 'PhobosFramework' / 'Space' / 'SpacePlans.cs').read_text(encoding='utf-8'), 'SpacePlannedLaunch')
+        self.assertRegex(launch, r'public List<string>\? fitted;')
+        self.assertRegex(launch, r'protected virtual string FittedKey => "PhobosSpaceLaunch_Fitted";')
+        self.assertRegex(launch, r'Scribe_Collections\.Look\(\s*ref\s+fitted\s*,\s*FittedKey\s*,')
+        plans = (ROOT / 'src' / 'PhobosRadio' / 'Space' / 'SatellitePlans.cs').read_text(encoding='utf-8')
+        for text in (launch, class_body(plans, 'PlannedLaunch')):
+            self.assertNotRegex(text, r'\bfitted\s*(?:\?\?=|=\s*new|=\s*\[)')
 
     def test_the_recon_pictures_keep_their_names(self):
         """Radio 0.398.0 (docs/development/recon-satellites.md, RS6, RS9 and RS11): a recon satellite's pictures and asks are saved with its camera

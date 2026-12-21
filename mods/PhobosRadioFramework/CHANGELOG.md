@@ -5,6 +5,40 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.535.0] - 2026-12-21 - Draft
+
+Slice lc-s1 of launch control (docs/development/launch-control.md, LC1 to LC6b), on the owner's go of 21 Dec 2026 and their answers to its four
+cards, each as the agent leaned: lc-s1-silo-load ("Yes, in this fix"), lc-s1-pad-number ("Keep their numbers"), lc-s1-parts-match ("Exactly
+those parts") and lc-s1-launch-line ("Always"). With D'thorga Framework 0.842.0. The cause was read from the code, not seen in play. That a silo
+which cannot launch now is grey but may still be planned from is the agent's choice, for the owner to revise. No setting is new or changed.
+
+### Added
+
+- **Tell each launch silo which satellite to take.** Its new Load button has colonists bring only the kind you pick. On any satellite, as
+  every silo starts, they bring whichever is nearest to them, which is why several silos could fill up with a mix.
+- **Launch silos have numbers, and names if you like.** Each keeps its number as long as it stands, and Name this pad puts a name beside it.
+  The numbers show on the map while a silo is selected or the planner is open.
+- **A plan whose silo holds the wrong satellite says so at once.** It turns amber, says what is in there, and offers to move to a silo that
+  holds the right one.
+- **Each satellite launch writes a line to the log**: which satellite, its parts, the silo, and whether a plan or the button launched it.
+
+### Changed
+
+- **The satellite planner's silo menu says what each silo holds**, what it takes, and why it cannot launch now.
+- **A trial satellite starts on a loaded silo.** Picking a kind moves it to a silo that holds one, and picking a silo takes the kind inside.
+- **A planned launch goes only with the same parts fitted** as when you planned it. Plans made before this update still take any satellite of
+  their kind.
+- **Launch letters and messages name the silo.**
+
+### For modders
+
+- **Satellites.Launch** takes an optional last word on what launched it (LaunchedBy), for the log line.
+- **A new satellite item** listed in the launch silo's fuelFilter appears in its Load menu by itself.
+
+### Save compatibility
+
+- Safe to update mid-game. Silos already built take any satellite and are numbered in the order they were built.
+
 ## [0.534.0] - 2026-12-20 - Draft
 
 More of slice sub-pe-s5 (docs/development/strategic-submarine-people.md, PE28), on the owner's answers of 20 Dec 2026 to its cards:

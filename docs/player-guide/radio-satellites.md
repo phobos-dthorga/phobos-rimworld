@@ -17,9 +17,15 @@
 1. Research **communications satellites** (after HF radio and advanced fabrication).
 2. Build a **satellite launch silo** (3 x 3, power, **open sky**) and a [sky antenna](#antennas-for-the-sky) on your station's coax.
 3. Make a satellite at the **fabrication bench**. Colonists load it into the silo.
+   - **With several kinds in store, tell each silo what it takes.** Press **Load** on the silo and pick a satellite: colonists then
+     bring only that kind. On **any satellite**, as every silo starts, they bring whichever is nearest to them.
+   - One already inside stays until it is launched.
 4. Press **Launch satellite**. A lap takes 6 hours at first (mod settings, Radar page, Satellites: 1½, 3, 6 or 12). Each lap its path over the ground is further west, and each day the passes come back at the same times.
 
 **Select it on the world map** to see whom it hears now and when it next passes your homes. **Show passes** lists them all.
+
+**Each silo has a number**, given as it is built and kept as long as it stands. **Name this pad** puts a name beside it. Select a silo, or
+open the planner, and the numbers show over the silos on the map.
 
 **Planner** (on a satellite, the silo, and the passes window) plans the whole fleet:
 
@@ -36,6 +42,9 @@
   - **Pictures down**: the hours a day a [recon satellite](#recon-pictures) passes over each place to send its pictures.
 - **Try a satellite**: pick a kind, a silo, a heading and a launch time (the arrow keys work too). It is drawn pale on the world map and
   the cover strips, with what it would add to each place. **Nothing is launched**; it is gone when the planner closes.
+  - It starts on a silo that is loaded, with the satellite inside it. **Pick a kind and it moves to a silo that holds one; pick a silo
+    and it takes the kind inside.** With none loaded it says so and keeps your choice.
+  - The silo menu says what each one holds and takes. One that cannot launch now is grey and says why; you can still plan from it.
   - **Launch windows for a place**: the times of day when a launch fills the most of that place's gaps between your other satellites.
     Its track over the ground is the same whenever it goes; only the time of its passes moves. **Choose the best heading** tries them all.
     Each window also says how many hours **this one alone** would cover there.
@@ -43,7 +52,9 @@
     all day by itself). A launch adds no hours there, so the windows are ranked by the new satellite's own hours instead.
   - A **geostationary** satellite has a slot instead of a heading: up to 60 degrees east or west of its silo.
   - **Plan it** keeps the launch under **Planned launches**: a letter comes before the window, and with **Launch at the window** on,
-    **the silo launches by itself** if it is loaded with that kind. Otherwise the plan waits a day.
+    **the silo launches by itself** if it holds the satellite you planned, with the same parts fitted. Otherwise the plan waits a day.
+  - **A plan whose silo holds something else turns amber** and says what is in there. **Move to silo 4** (or whichever holds the right
+    one) puts it right; the satellite's path does not change, since every silo of a home launches from the same place.
 - **Fleet**: each battery, **the day it will be worn**, and how long it may last after that (an average). The soonest to wear is first:
   **launch its replacement before then.**
 

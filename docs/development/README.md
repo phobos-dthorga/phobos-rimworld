@@ -316,7 +316,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [One launch kit](launch-kit.md) (12 Dec 2026): one look and drawer for every missile and rocket, learning from DMS's launches; LK1-LK10. Built.
 - [Recon satellites](recon-satellites.md) (10 Dec 2026): pictures as files down a real link; RS1 to RS24. Built to the dazzler (Radio 0.416.0).
 - [The satellite kit](satellite-kit.md) (10 Dec 2026): the orbit core in the Framework, open to modders; SK1 to SK14, all built; names promised.
-- [Launch control](launch-control.md) (20 Dec 2026): one screen for every launcher, the silo fault, the mail's map as a kit piece; LC1 to LC48. Design only.
+- [Launch control](launch-control.md) (20 Dec 2026): one screen for every launcher; LC1 to LC48. The silo fix (`lc-s1`) is built.
 - [One notice layer for all](notices.md) (13 Dec 2026): one way to tell the player, loudness per kind on Senders; NT1 to NT6. Built (Framework 0.646.0).
 - [The computers kit, and heat for any machine](computers-kit.md) (10 Dec 2026): CK1 to CK39, MH1 to MH8. Built to shared work (Framework 0.659.0).
 - [The computers kit's figures against the real world](computers-kit-sources.md) (12 Dec 2026): the figures against named sources. Research note.

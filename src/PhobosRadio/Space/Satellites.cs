@@ -311,6 +311,9 @@ public static class RadioSatelliteDefOf
     static RadioSatelliteDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(RadioSatelliteDefOf));
 }
 
+/// <summary>What launched a satellite, for the line each launch writes to the log (LC6b in docs/development/launch-control.md).</summary>
+public enum LaunchedBy { Other, Plan, SiloButton }
+
 /// <summary>Launching satellites and saying when they pass (Radio 0.101.0). The silo's button calls <see cref="Launch"/>; nothing else.</summary>
 public static class Satellites
 {
@@ -386,6 +389,7 @@ public static class Satellites
     {
         if (payload.GetModExtension<PhobosSatellitePayload>() == null || PhobosSatellitePayload.Of(payload).Kind == null) return false;
         WorldObject_PhobosSatellite sat = PutInOrbit(from, payload);
+        RadioMod.Logger.Info($"Satellite launch: {payload.defName} as {sat.Label}, from a launch tube of {by} over tile {from}.");
         Find.LetterStack.ReceiveLetter("PhobosRadioSat_LaunchedLabel".Translate(sat.Label.Named("CALL")),
             "PhobosRadioSat_TubeLaunched".Translate(sat.Label.Named("CALL"), by.Named("BOAT")), LetterDefOf.PositiveEvent, new GlobalTargetInfo(sat));
         return true;
@@ -393,7 +397,7 @@ public static class Satellites
 
     /// <summary>Launches the loaded satellite: it is spent from the silo and circles the planet over it, heading a random way, or the way a
     /// planned launch chose (Radio 0.240.0, SPL11 and SPL12), into its geostationary slot (SPL13).</summary>
-    public static void Launch(Building silo, float? headingRadians = null, float slotDegrees = 0f)
+    public static void Launch(Building silo, float? headingRadians = null, float slotDegrees = 0f, LaunchedBy by = LaunchedBy.Other)
     {
         if (LaunchRefusal(silo) is { } why)
         {
@@ -404,9 +408,17 @@ public static class Satellites
         // in orbit and raises the rocket (Radio 0.104.0) with its smoke (SK8).
         string call = NextCall();
         ThingDef payload = RadioSatelliteDefOf.PhobosRadio_Satellite;
-        WorldObject_PhobosSatellite? launched = silo.GetComp<CompSatelliteSilo>().Launch<WorldObject_PhobosSatellite>(headingRadians ?? Rand.Range(0f, 2f * Mathf.PI),
+        CompSatelliteSilo launcher = silo.GetComp<CompSatelliteSilo>();
+        // Read before the launch, which empties the silo.
+        string parts = launcher.LoadedFitted.Count > 0 ? string.Join(", ", launcher.LoadedFitted) : "none";
+        bool noted = launcher.LoadNoted;
+        WorldObject_PhobosSatellite? launched = launcher.Launch<WorldObject_PhobosSatellite>(headingRadians ?? Rand.Range(0f, 2f * Mathf.PI),
             slotDegrees, (one, item) => { payload = item; one.Prepare(call, item); });
         if (launched is not { } sat) return;
+        // LC6b (the owner's card lc-s1-launch-line, "Always"): one line a launch, so a wrong satellite can be traced to its silo and its cause.
+        RadioMod.Logger.Info($"Satellite launch: {payload.defName} as {sat.Label}, parts {parts}, from {SiloLines.NameAndPlace(silo)}, "
+            + (noted ? "its load noted as it went in" : "its load never noted, so read as the silo's default") + ", launched "
+            + by switch { LaunchedBy.Plan => "by a plan", LaunchedBy.SiloButton => "by the silo's button", _ => "by something else" } + ".");
         // Radio 0.442.0: the rocket's telemetry is listened for by the home's stations as it climbs away.
         if (silo.Map is { } home) LaunchTelemetry.Start(home, sat.Label);
         string text = (sat.GetComponent<Recon.WorldObjectComp_ReconCamera>() != null ? "PhobosRadioRecon_Launched" : sat.Payload.telescope != null ? "PhobosRadioSky_Launched" : sat.Payload.dish != null ? "PhobosRadioSat_LaunchedDish" : sat.Geostationary ? "PhobosRadioSat_LaunchedGeo" : "PhobosRadioSat_Launched")

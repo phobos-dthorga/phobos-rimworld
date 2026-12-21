@@ -137,7 +137,8 @@
   <PhobosSatPlan_TrialNote>A satellite tried here is drawn pale on the world map and on the cover strips, from its launch. Change its kind, silo, heading (left and right arrows) and launch time (up and down arrows) and watch what it adds. It is gone when the planner closes.</PhobosSatPlan_TrialNote>
   <PhobosSatPlan_TrialNoSilo>Build a launch silo to try a satellite from it.</PhobosSatPlan_TrialNoSilo>
   <PhobosSatPlan_TrialStart>Try a satellite</PhobosSatPlan_TrialStart>
-  <PhobosSatPlan_TrialSilo>From the silo at {PLACE}</PhobosSatPlan_TrialSilo>
+  <!-- {PLACE} here and in a plan's line, letters and messages is PhobosSatSilo_NameAt: "silo 3 at Amber Eyrie". -->
+  <PhobosSatPlan_TrialSilo>From {PLACE}</PhobosSatPlan_TrialSilo>
   <PhobosSatPlan_TrialClear>Clear</PhobosSatPlan_TrialClear>
   <PhobosSatPlan_TrialHeading>Heading {DEGREES} degrees</PhobosSatPlan_TrialHeading>
   <PhobosSatPlan_TrialLaunchNow>Launch now</PhobosSatPlan_TrialLaunchNow>
@@ -164,17 +165,44 @@
   <PhobosSatPlan_UseWindow>Try it</PhobosSatPlan_UseWindow>
   <PhobosSatPlan_PlanWindow>Plan it</PhobosSatPlan_PlanWindow>
   <PhobosSatPlan_Planned>A launch of a {KIND} is planned. See it under Planned launches.</PhobosSatPlan_Planned>
-  <PhobosSatPlan_PlansNote>Each window comes back at the same time every day. A letter comes before it. With "Launch at the window" on, the silo launches by itself if it is loaded with that kind and can launch; if not, a message says why and the plan waits a day.</PhobosSatPlan_PlansNote>
+  <PhobosSatPlan_PlansNote>Each window comes back at the same time every day. A letter comes before it. With "Launch at the window" on, the silo launches by itself if it holds what the plan wants, with the same parts fitted, and can launch; if not, a message says why and the plan waits a day. A plan whose silo holds something else is marked here.</PhobosSatPlan_PlansNote>
   <PhobosSatPlan_PlansNone>No launch is planned. Plan one from a window under Try a satellite.</PhobosSatPlan_PlansNone>
   <PhobosSatPlan_PlanLine>{KIND} from {PLACE}, {WHERE}: next window in {HOURS} h</PhobosSatPlan_PlanLine>
   <PhobosSatPlan_Order>Launch at the window</PhobosSatPlan_Order>
   <PhobosSatPlan_OrderTip>On: the silo launches by itself at the window. Off: only a letter comes, and you launch it yourself.</PhobosSatPlan_OrderTip>
   <PhobosSatPlan_WindowLabel>Launch window: {KIND}</PhobosSatPlan_WindowLabel>
-  <PhobosSatPlan_Window>The window you planned for a {KIND} from {PLACE} opens in {HOURS} hours. Launch it from the silo then, or the plan waits for the same window tomorrow.</PhobosSatPlan_Window>
-  <PhobosSatPlan_WindowOrdered>The window you planned for a {KIND} from {PLACE} opens in {HOURS} hours, and the silo will launch it by itself if it is loaded with one and can launch.</PhobosSatPlan_WindowOrdered>
-  <PhobosSatPlan_WrongKind>the silo is not loaded with a {KIND}</PhobosSatPlan_WrongKind>
-  <PhobosSatPlan_LaunchHeld>The planned launch of a {KIND} did not go: {WHY}. It waits for the same window tomorrow.</PhobosSatPlan_LaunchHeld>
+  <PhobosSatPlan_Window>The window you planned for a {KIND} from {PLACE} opens in {HOURS} hours. Launch it from that silo then, or the plan waits for the same window tomorrow.</PhobosSatPlan_Window>
+  <PhobosSatPlan_WindowOrdered>The window you planned for a {KIND} from {PLACE} opens in {HOURS} hours, and that silo will launch it by itself if it holds one as planned and can launch.</PhobosSatPlan_WindowOrdered>
+  <!-- {WHY} is a whole sentence. -->
+  <PhobosSatPlan_LaunchHeld>The planned launch of a {KIND} from {PLACE} did not go. {WHY} It waits for the same window tomorrow.</PhobosSatPlan_LaunchHeld>
   <PhobosSatPlan_LaunchGone>A planned satellite launch was dropped: its silo is gone.</PhobosSatPlan_LaunchGone>
+  <PhobosSatPlan_LaunchGoneFrom>The planned launch of a {KIND} was dropped: silo {PAD} is gone.</PhobosSatPlan_LaunchGoneFrom>
+
+  <!-- A launch silo by its number, what it holds and what it takes, in the planner and on the silo. {PAD}: "3", or "3 · Gamma" with its name. -->
+  <PhobosSatSilo_Name>silo {PAD}</PhobosSatSilo_Name>
+  <PhobosSatSilo_NameAt>{SILO} at {PLACE}</PhobosSatSilo_NameAt>
+  <PhobosSatSilo_Package>{KIND} with {PARTS}</PhobosSatSilo_Package>
+  <PhobosSatSilo_Empty>empty</PhobosSatSilo_Empty>
+  <PhobosSatSilo_Holds>holds a {PACKAGE}</PhobosSatSilo_Holds>
+  <PhobosSatSilo_HoldsUnnoted>holds a {PACKAGE}, though nobody noted it as it went in</PhobosSatSilo_HoldsUnnoted>
+  <PhobosSatSilo_Takes>takes only a {KIND}</PhobosSatSilo_Takes>
+  <PhobosSatSilo_TakesOnly>Takes only: {KIND}</PhobosSatSilo_TakesOnly>
+  <PhobosSatSilo_Any>any satellite</PhobosSatSilo_Any>
+  <PhobosSatSilo_LoadLabel>Load: {KIND}</PhobosSatSilo_LoadLabel>
+  <PhobosSatSilo_LoadDesc>Choose which satellite colonists bring to this silo. With any satellite, they bring whichever is nearest to them. One already inside stays until it is launched.</PhobosSatSilo_LoadDesc>
+  <PhobosSatSilo_NoneInStock>no {KIND} within reach, and this silo takes nothing else</PhobosSatSilo_NoneInStock>
+  <PhobosSatSilo_NoneHolds>No silo holds a {KIND}.</PhobosSatSilo_NoneHolds>
+  <PhobosSatSilo_OtherHolds>This silo does not hold one. {SILO} does.</PhobosSatSilo_OtherHolds>
+  <PhobosSatSilo_MismatchKind>{SILO} holds a {HELD}, and this plan wants a {WANTED}.</PhobosSatSilo_MismatchKind>
+  <PhobosSatSilo_MismatchEmpty>{SILO} is empty, and this plan wants a {WANTED}.</PhobosSatSilo_MismatchEmpty>
+  <PhobosSatSilo_MismatchTakes>{SILO} is empty and takes only a {KIND}, and this plan wants a {WANTED}.</PhobosSatSilo_MismatchTakes>
+  <PhobosSatSilo_MismatchParts>{SILO} holds a {KIND}, but not with the parts planned.</PhobosSatSilo_MismatchParts>
+  <PhobosSatSilo_PartsMissing>Missing: {PARTS}.</PhobosSatSilo_PartsMissing>
+  <PhobosSatSilo_PartsExtra>Not planned: {PARTS}.</PhobosSatSilo_PartsExtra>
+  <PhobosSatSilo_NoOther>No other silo there holds one.</PhobosSatSilo_NoOther>
+  <PhobosSatSilo_MoveTo>Move to {SILO}</PhobosSatSilo_MoveTo>
+  <PhobosSatSilo_MoveToOne>Move to another silo ({COUNT})</PhobosSatSilo_MoveToOne>
+  <PhobosSatSilo_Moved>The planned launch of a {KIND} now goes from {SILO}.</PhobosSatSilo_Moved>
   <PhobosSatPlan_FleetNote>Soonest worn first. A worn battery goes silent in the planet's shadow, and may fail at any time after that.</PhobosSatPlan_FleetNote>
   <PhobosSatPlan_FleetDead>Dead: replace it.</PhobosSatPlan_FleetDead>
   <PhobosSatPlan_FleetNoAge>Batteries do not wear (the Satellites age setting is off).</PhobosSatPlan_FleetNoAge>

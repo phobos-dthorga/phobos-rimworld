@@ -20,6 +20,12 @@ public abstract class SpacePlannedLaunch : IExposable
 {
     /// <summary>The item to launch: a payload naming its kind.</summary>
     public ThingDef? item;
+    /// <summary>
+    /// The Def names of the parts fitted to the package planned (LC4 in docs/development/launch-control.md), which must be exactly those. <b>Null and
+    /// empty differ</b>: null is unknown (an older save's plan, or one made with no such package loaded) and any package of the item will do; empty is
+    /// nothing fitted, and only a package with nothing fitted will do. Saved apart, so never fill a null in on load.
+    /// </summary>
+    public List<string>? fitted;
     /// <summary>The building to launch it from.</summary>
     public Building? launcher;
     public float headingDegrees;
@@ -33,10 +39,14 @@ public abstract class SpacePlannedLaunch : IExposable
 
     protected abstract SpaceLaunchKeys Keys { get; }
 
+    /// <summary>The name its package's parts are saved under; a mod whose saves already hold another gives that.</summary>
+    protected virtual string FittedKey => "PhobosSpaceLaunch_Fitted";
+
     public virtual void ExposeData()
     {
         SpaceLaunchKeys keys = Keys;
         Scribe_Defs.Look(ref item, keys.Item);
+        Scribe_Collections.Look(ref fitted, FittedKey, LookMode.Value);
         Scribe_References.Look(ref launcher, keys.Launcher);
         Scribe_Values.Look(ref headingDegrees, keys.Heading);
         Scribe_Values.Look(ref slotDegrees, keys.Slot);
@@ -44,6 +54,24 @@ public abstract class SpacePlannedLaunch : IExposable
         Scribe_Values.Look(ref order, keys.Order);
         Scribe_Values.Look(ref lettered, keys.Lettered);
     }
+}
+
+/// <summary>
+/// Whether a launcher holds the package a plan wants (LC4 in docs/development/launch-control.md): the one answer for a launch refused, a mismatch
+/// shown and a launcher sought. The rule is <see cref="PackageRule"/>'s.
+/// </summary>
+public static class SpacePlans
+{
+    /// <summary>What a launcher holds against the item and parts wanted; parts of null are unknown, and any package of the item fits.</summary>
+    public static PackageFit Fit(CompPhobosLauncher? launcher, ThingDef? item, IReadOnlyCollection<string>? fitted) =>
+        PackageRule.Fit(launcher?.LoadedPayload?.defName, launcher?.LoadedFitted, item?.defName, fitted);
+
+    /// <summary>Whether a launcher holds exactly that package now.</summary>
+    public static bool Matches(CompPhobosLauncher? launcher, ThingDef? item, IReadOnlyCollection<string>? fitted) => Fit(launcher, item, fitted) == PackageFit.Fits;
+
+    /// <summary>The parts to plan for, from what a launcher holds now: null, unknown, when it does not hold the item or its load was not noted.</summary>
+    public static List<string>? PartsToPlan(CompPhobosLauncher? launcher, ThingDef item) =>
+        launcher is { LoadNoted: true } && launcher.LoadedPayload == item ? new List<string>(launcher.LoadedFitted) : null;
 }
 
 /// <summary>A place the player plans to need something in orbit over (SPL6; the satellite kit's since Framework 0.606.0): a tile and its name. A mod

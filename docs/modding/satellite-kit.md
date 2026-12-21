@@ -25,6 +25,13 @@ it, rename it, build it, and see it in the game. Every example below is taken wo
   ticking a comp.
 - **A launcher is loaded as fuel.** Its building needs a `CompProperties_Refuelable` that takes the payload items, with a capacity of 1
   and a consumption rate of 0. If the comp is missing, the game's config check says so. The kit notes which item a colonist loads.
+- **Every launcher has a pad number, and may have a name** (Framework 0.842.0). `PadNumber`, `PadLabel` ("3", or "3 · Gamma") and the game's
+  `IRenameable`; show `RenamePadButton()` among your buttons to let the player name it. A new launcher takes the lowest number no other on
+  its map holds, and keeps it. They are saved under `numberSaveKey` and `nameSaveKey`. To have the number drawn over it while a launcher is
+  selected, give its Def `<drawGUIOverlay>true</drawGUIOverlay>`.
+- **Ask `SpacePlans.Matches(launcher, item, fitted)`** whether a launcher holds the package a plan wants, and `SpacePlans.Fit` for what
+  differs (Framework 0.842.0). A planned launch keeps the parts in `fitted`: **null is unknown** and any package of the item will do; **an empty
+  list is nothing fitted**, and only that will do. Never fill a null in.
 - **What is fitted to a payload goes up with it** (Framework 0.617.0). Give the payload item `CompProperties_PhobosBuildingUpgrades` and
   write `PhobosBuildingUpgradeDef`s naming it ([building upgrades](../framework-modding.md#building-upgrades)): a constructor fits them while
   the item lies on a home of the player's. The launcher notes them as the item is loaded (saved under its `fittedSaveKey`), and the thing in
@@ -54,7 +61,8 @@ All in the namespace `Phobos.Framework.Space`.
 | `SpaceSaveKeys` | The names an orbit is saved under: `Kit` for anything new; a mod whose saves already hold others gives those |
 | `PhobosSpacePayload` | A mod extension on an item: the kind it becomes in orbit |
 | `Orbit.Launch` | Makes a kind's world object, sets it up, launches it over a tile heading one way (or into its geostationary slot), and adds it |
-| `CompProperties_PhobosLauncher`, `CompPhobosLauncher` | The launcher part for a building: notes the item loaded, says why it cannot launch (`LaunchBlock`, `Refusal`), and launches |
+| `CompProperties_PhobosLauncher`, `CompPhobosLauncher` | The launcher part for a building: notes the item loaded, says why it cannot launch (`LaunchBlock`, `Refusal`), and launches; its pad number and name (`PadLabel`) |
+| `SpacePlannedLaunch`, `SpacePlans`, `PackageFit` | A launch the player planned, with the item and its parts; and whether a launcher holds exactly that |
 | `SpaceUsers`, `SpaceUser` | A register of who uses a thing in orbit, from every mod's source, the strongest first |
 | `SpaceNeeds`, `SpaceNeed` | A need a place may have of what is in orbit (the Radio registers talk and data); a label shows it on the planner's needs page |
 | `SpaceWindows`, `LaunchWindow` | When a launch would serve a place's need soonest, and which heading serves it best |

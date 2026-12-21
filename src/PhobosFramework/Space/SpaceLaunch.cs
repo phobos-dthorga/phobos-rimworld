@@ -105,6 +105,10 @@ public class CompProperties_PhobosLauncher : CompProperties
     public string saveKey = "PhobosLauncherLoaded";
     /// <summary>The name the parts fitted to its loaded payload are saved under (Framework 0.617.0).</summary>
     public string fittedSaveKey = "PhobosLauncherLoadedFitted";
+    /// <summary>The name its pad number is saved under (launch control, LC1).</summary>
+    public string numberSaveKey = "PhobosLauncherNumber";
+    /// <summary>The name the player gave its pad is saved under (LC1).</summary>
+    public string nameSaveKey = "PhobosLauncherName";
 
     public CompProperties_PhobosLauncher() => compClass = typeof(CompPhobosLauncher);
 
@@ -114,6 +118,7 @@ public class CompProperties_PhobosLauncher : CompProperties
         if (!parentDef.comps.Any(c => c is CompProperties_Refuelable)) yield return "a launcher is loaded as fuel, so it needs a CompProperties_Refuelable";
         if (saveKey.NullOrEmpty()) yield return "a launcher needs a saveKey";
         if (fittedSaveKey.NullOrEmpty() || fittedSaveKey == saveKey) yield return "a launcher needs a fittedSaveKey of its own";
+        if (numberSaveKey.NullOrEmpty() || nameSaveKey.NullOrEmpty() || numberSaveKey == nameSaveKey) yield return "a launcher needs a numberSaveKey and a nameSaveKey of their own";
     }
 }
 
@@ -132,9 +137,15 @@ public interface IPhobosFittedParts
 /// A part for any building that launches things into orbit (D'thorga Framework 0.598.0, the satellite kit's SK8). Its payload is loaded as its
 /// fuel (its refuelable comp), so colonists haul it in like any fuel; the item loaded is noted as it goes in, since the game's refuel keeps only
 /// a count. It says why it cannot launch, and launches. Buttons, letters and what a launch means are the mod's: derive from it.
+/// <para>Each has a <b>pad number</b> of its own among the launchers of its map, and a name the player may give it (LC1 in
+/// docs/development/launch-control.md): <see cref="PadLabel"/> says both. The number is given once, in the order they were built, and saved.</para>
 /// </summary>
-public class CompPhobosLauncher : ThingComp
+public class CompPhobosLauncher : ThingComp, IRenameable
 {
+    /// <summary>Its pad number; 0 until it is given.</summary>
+    int number;
+    /// <summary>The name the player gave its pad, or null.</summary>
+    string? padName;
     ThingDef? loaded;
     /// <summary>The Def names of the parts fitted to the item loaded (Framework 0.617.0), which the game's refuel uses up with it.</summary>
     List<string> loadedFitted = new();
@@ -168,6 +179,87 @@ public class CompPhobosLauncher : ThingComp
 
     /// <summary>The payload loaded now, the default where none was noted; null when nothing is loaded.</summary>
     public ThingDef? LoadedPayload => parent.TryGetComp<CompRefuelable>() is { Fuel: >= 1f } ? loaded ?? Props.defaultPayload : null;
+
+    /// <summary>Whether what is loaded now was noted as it went in; false: nothing is loaded, or it reads as the default payload.</summary>
+    public bool LoadNoted => loaded != null && LoadedPayload != null;
+
+    /// <summary>
+    /// Its pad number among the launchers of its map (LC1), from 1. An older save's launchers are numbered the first time one is asked, in the order
+    /// they were built. 0 only for one that stands on no map and never had a number.
+    /// </summary>
+    public int PadNumber
+    {
+        get
+        {
+            if (number <= 0 && parent.Map is { } map) GivePadNumbers(map);
+            return number;
+        }
+    }
+
+    /// <summary>Its number, with the name the player gave it: "3" or "3 · Gamma".</summary>
+    public string PadLabel => padName.NullOrEmpty() ? PadNumber.ToString()
+        : "PhobosSpace_PadLabel".Translate(PadNumber.Named("NUMBER"), padName.Named("NAME")).Resolve();
+
+    /// <summary>The name the player gave its pad, empty for none; an empty one takes the name away.</summary>
+    public string RenamableLabel { get => padName ?? ""; set => padName = value.NullOrEmpty() ? null : value.Trim(); }
+    public string BaseLabel => PadNumber.ToString();
+    public string InspectLabel => PadLabel;
+
+    /// <summary>A button that names its pad, for a mod's launcher to show beside its own.</summary>
+    protected Command_Action RenamePadButton() => new()
+    {
+        defaultLabel = "PhobosSpace_RenamePadLabel".Translate(),
+        defaultDesc = "PhobosSpace_RenamePadDesc".Translate(PadNumber.Named("NUMBER")),
+        icon = TexButton.Rename,
+        action = () => Find.WindowStack.Add(new Dialog_RenameLaunchPad(this)),
+    };
+
+    /// <summary>The launchers standing on a map, in the order they were built.</summary>
+    static List<CompPhobosLauncher> On(Map map) =>
+        map.listerBuildings.allBuildingsColonist.Concat(map.listerBuildings.allBuildingsNonColonist)
+            .Select(static building => building.TryGetComp<CompPhobosLauncher>()).Where(static one => one != null)
+            .OrderBy(static one => one.parent.thingIDNumber).ToList();
+
+    void GivePadNumbers(Map map)
+    {
+        List<CompPhobosLauncher> pads = On(map);
+        // As it is spawned, the game has not listed it yet.
+        if (!pads.Contains(this)) pads.Add(this);
+        int[] numbers = LaunchPadRule.Number(pads.Select(static one => one.number).ToList());
+        for (int i = 0; i < pads.Count; i++) pads[i].number = numbers[i];
+    }
+
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        // While a save loads the others are not all there yet: those are numbered when first asked.
+        if (respawningAfterLoad) return;
+        // One that moved here with its number (a gravship's) gives it up if a launcher of this map holds it.
+        if (number > 0 && On(parent.Map).Any(one => one != this && one.number == number)) number = 0;
+        if (number <= 0) GivePadNumbers(parent.Map);
+    }
+
+    static int selectedFrame = -1;
+    static bool selected;
+
+    /// <summary>Whether its pad's number is drawn on the map now: while a launcher is selected. Worked out once a frame.</summary>
+    protected virtual bool ShowsPadLabel
+    {
+        get
+        {
+            if (selectedFrame == Time.frameCount) return selected;
+            selectedFrame = Time.frameCount;
+            selected = Find.Selector.SelectedObjectsListForReading.Any(static one => one is ThingWithComps thing && thing.GetComp<CompPhobosLauncher>() != null);
+            return selected;
+        }
+    }
+
+    /// <summary>Draws its pad's number and name on the colony map. The game asks only things whose Def has <c>drawGUIOverlay</c> on.</summary>
+    public override void DrawGUIOverlay()
+    {
+        base.DrawGUIOverlay();
+        if (parent.Faction == Faction.OfPlayer && ShowsPadLabel) GenMapUI.DrawThingLabel(parent, PadLabel);
+    }
 
     /// <summary>The payload noted, taken out as it is launched.</summary>
     public ThingDef? TakeLoaded()
@@ -280,8 +372,18 @@ public class CompPhobosLauncher : ThingComp
         base.PostExposeData();
         Scribe_Defs.Look(ref loaded, Props.saveKey);
         Scribe_Collections.Look(ref loadedFitted, Props.fittedSaveKey, LookMode.Value);
+        Scribe_Values.Look(ref number, Props.numberSaveKey);
+        Scribe_Values.Look(ref padName, Props.nameSaveKey);
         if (Scribe.mode == LoadSaveMode.PostLoadInit) loadedFitted ??= new List<string>();
     }
+}
+
+/// <summary>The game's rename window for a launch pad (LC1). An empty name leaves only its number.</summary>
+public class Dialog_RenameLaunchPad : Dialog_Rename<CompPhobosLauncher>
+{
+    public Dialog_RenameLaunchPad(CompPhobosLauncher launcher) : base(launcher) { }
+
+    protected override AcceptanceReport NameIsValid(string name) => true;
 }
 
 /// <summary>

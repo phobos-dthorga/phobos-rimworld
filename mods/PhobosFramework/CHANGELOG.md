@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.842.0] - 2026-12-21 - Draft
+
+Slice lc-s1 of launch control (docs/development/launch-control.md, LC1 and LC4), on the owner's go of 21 Dec 2026, with D'thorga Signals and
+Society 0.535.0, whose launch silos are its first user. No setting is new or changed.
+
+### Added
+
+- **Launchers can have a number and a name**, so several of one kind can be told apart.
+
+### For modders
+
+- **CompPhobosLauncher has a pad number and a name**: PadNumber, PadLabel and the game's IRenameable, with RenamePadButton to show among your
+  own buttons. Saved under numberSaveKey and nameSaveKey. Give the building's Def drawGUIOverlay to have the number drawn over it while a
+  launcher is selected. LoadNoted says whether its load was noted as it went in.
+- **SpacePlannedLaunch.fitted keeps the parts of the package planned**, saved under FittedKey. Null is unknown and matches any package of the
+  item; an empty list is nothing fitted.
+- **SpacePlans.Matches and Fit** say whether a launcher holds exactly the package wanted, and PartsToPlan what to plan for. Their rules,
+  PackageRule and LaunchPadRule, are game-free, with tests.
+
+### Save compatibility
+
+- Safe to add and remove. An older save's launchers are numbered in the order they were built; an older plan's parts are unknown.
+
 ## [0.841.0] - 2026-12-20 - Draft
 
 Slice ms-s6.1 of the one systems model for vehicles and buildings (docs/development/machine-systems.md, MS15a to MS15e), with the owner's

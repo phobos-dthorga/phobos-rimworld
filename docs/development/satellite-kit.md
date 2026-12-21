@@ -235,5 +235,9 @@ a second game wants orbits, the rules go to phobos-modkit's shared code then, in
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X38: a satellite is one of a device's ways home under the way-finder (RMD16 to RMD20), and may be pinned or forbidden.
 
-**Linked from [launch control](launch-control.md)** (20 Dec 2026, design only): the launcher part (SK8) becomes one kind of launch point, and a
+**Added by [launch control](launch-control.md)'s first slice** (Framework 0.842.0): a launcher's pad number and name (LC1), a planned launch's
+parts (`SpacePlannedLaunch.fitted`, saved under `FittedKey`) and the match, `SpacePlans.Matches` and `Fit` over the game-free `PackageRule` (LC4).
+The numbering (`LaunchPadRule`) and the match are game-free; the map label and the haulers' search are RimWorld's.
+
+**Linked from [launch control](launch-control.md)** (20 Dec 2026; its later slices are design only): the launcher part (SK8) becomes one kind of launch point, and a
 planned launch (SK10) one kind of mission; the promised names stay, marked obsolete where replaced (LC7, LC14).

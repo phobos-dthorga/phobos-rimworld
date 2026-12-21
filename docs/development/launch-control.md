@@ -1,11 +1,11 @@
 # Launch control: one screen for every launcher (20 Dec 2026)
 
-**Status (20 Dec 2026):** a design only; research and record. Rows LC1 to LC48, eight slices (`lc-s1` to `lc-s8`) in
+**Status (21 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); the later slices say below how far each is. Rows LC1 to LC48, eight slices (`lc-s1` to `lc-s8`) in
 `config/designs/lc.json`. **The owner answered all fifteen cards the same day** ([their answers](#the-owners-answers-to-the-cards)), and
 each slice's plan asks its own cards since. Every slice waits on a go, and each build is its own session. The first slice, `lc-s1`, is a fix for a fault the owner met in play and can go ahead of everything else.
 **`lc-s1` planned the same day** ([its plan](#lc-s1-planned)): the likely cause of the wrong package was found in the code (LC6), a row
 added for it (LC6a), and four `lc-s1-` cards asked; **the owner answered all four as leaned on 21 Dec 2026, and
-gave the go the same day, to be built in a session of its own**. Nothing is built.
+gave the go the same day**. Built on 21 Dec 2026 (Radio 0.535.0, Framework 0.842.0).
 **`lc-s2` planned the same day** ([its plan](#lc-s2-planned)): launch points as one interface, missions saved in the Framework,
 a silo loaded for a mission through `lc-s1`'s chosen load, and six `lc-s2-` cards asked, answered on 21 Dec 2026. Nothing is built; it has the owner's go (21 Dec 2026), as a session of
 its own, and waits on `lc-s1`.
@@ -153,8 +153,8 @@ never serve it. Changes planning from guessing to choosing. Noticed by: the plan
 
 #### lc-s1, planned
 
-Planned on 20 Dec 2026 by a planning session, from the code as it stood at `32305231d`. **Nothing here is built.** The slice has
-the owner's go (21 Dec 2026), for a session of its own. **The four `lc-s1-` cards were answered on 21 Dec 2026 in D'thorga Companion, each as leaned, with no words added** [O],
+Planned on 20 Dec 2026 by a planning session, from the code as it stood at `32305231d`, and built on 21 Dec 2026 on the owner's go of
+that day; what differs from this plan is under [as built](#lc-s1-as-built). **The four `lc-s1-` cards were answered on 21 Dec 2026 in D'thorga Companion, each as leaned, with no words added** [O],
 so the plan below stands as written:
 
 | Card | Options | Answer [O] | What it changes |
@@ -221,6 +221,30 @@ plan's parts are unknown (`null`), so it matches by kind. Removing the Radio dro
 **Tests for the owner, once built** (each a row in the test list then): the menu shows nine numbered silos with what each holds; a new
 trial starts on a silo holding its kind; a plan from a silo holding something else shows amber at once and offers the right silo; a silo
 set to "linear satellite" is filled only with linear satellites; a launch writes its line in `Player.log`.
+
+##### lc-s1, as built
+
+Radio 0.535.0 and Framework 0.842.0, 21 Dec 2026. Test rows 2926 to 2930. The plan was checked against the code first and held; what it left open or
+what was built otherwise:
+
+- **A silo that cannot launch now is grey in the menus and says why, but may still be picked** [A, for the owner to revise]. A plan is for a
+  later hour, so ten minutes of lightning now must not refuse it.
+- **The number needs `drawGUIOverlay` on the silo's Def**: the game asks only such things to draw over the map. It shows on every silo while
+  any one is selected, so they can be told apart.
+- **Numbers are given in the order built**, by the game's thing numbers, the first time one is asked after an older save loads, and at once as
+  a launcher is built. A launcher that arrives on a map with a number held there (aboard a gravship) takes a new one.
+- **"Move to silo" offers only silos of the same home** [A], where the orbit stays the same. Up to four are buttons; more are one menu.
+- **An empty silo also shows amber**, saying it is empty, and that it takes another kind where it does.
+- **Choosing a load calls off a hauler already on the way with another kind.** A satellite already inside stays.
+- **The no-fuel reason is a second postfix**, on `CanRefuel`: the game writes its own reason after `FindBestFuel` returns.
+- **The mismatch is read with the Plans view**, at most every 250 ticks and after each move, not every frame.
+- **A plan's parts are also unknown when the load was never noted**, since an unnoted load's parts are not known either.
+- **A satellite from a boat's launch tube writes a log line too.**
+
+**For `lc-s2`:** `SpacePlans.Matches(launcher, item, fitted)` and `Fit`; `CompPhobosLauncher.PadNumber` and `PadLabel`; the silo's chosen load is
+`CompSatelliteSilo.Takes`, set by `Choose(kind)` (null: any). `SatelliteChoices.SiloFor` finds the lowest-numbered silo holding a kind.
+
+**Not measured yet:** the cost above is reasoned; a recording with the planner open is still owed from [the planner's record](satellite-planner.md).
 
 ### Part B. One launch point, one mission (`lc-s2`)
 
@@ -603,7 +627,7 @@ In `config/designs/lc.json`. Each is its own session.
 
 | Slice | What | Rows | Waits on |
 | --- | --- | --- | --- |
-| `lc-s1` | The silo fix, in the present planner; planned ([its plan](#lc-s1-planned)) | LC1 to LC6b | Go given 21 Dec 2026; its own session |
+| `lc-s1` | The silo fix, in the present planner; built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)) | LC1 to LC6b | Nothing |
 | `lc-s2` | Launch points and missions, in the Framework; planned ([its plan](#lc-s2-planned)) | LC7 to LC14b | Go given 21 Dec 2026, as its own session; `lc-s1` |
 | `lc-s3` | The kit map and the spare-time budget; the mail moved onto it ([planned](#lc-s3-planned)) | LC38 to LC44 | The owner's go, 21 Dec 2026 |
 | `lc-s4` | The other kit pieces (`lc-s4.1`), then the Fleet tab's Board view on them (`lc-s4.2`); planned ([its plan](#lc-s4-planned)) | LC32 to LC36, LC37a | Go given 20 Dec 2026; each piece its own session, `lc-s4.2` after `lc-s4.1` |
@@ -650,7 +674,7 @@ in outline; passes, cover hours and the planet's coasts are stand-ins, and the p
 - **Homes on different tiles do give different orbits**, so a mission names its home; only pads within one home are interchangeable.
 - **A boat's place at a future time is a promise, not a fact** (LC25): the screen says which it used.
 - **The panel's fit beside other mods' world screens is reasoned from their patches, not seen** (LC16).
-- **Nothing here is built**, and no figure marked [authored] has been played.
+- **Only `lc-s1` is built**, and no figure marked [authored] has been played.
 
 ## Links
 

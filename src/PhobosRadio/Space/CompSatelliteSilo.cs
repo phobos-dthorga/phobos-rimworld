@@ -1,8 +1,12 @@
 using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Launch;
 using Phobos.Framework.Space;
 using Phobos.Radio.Services;
 using RimWorld;
+using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace Phobos.Radio;
 
@@ -22,15 +26,63 @@ public class CompProperties_SatelliteSilo : CompProperties_PhobosLauncher
 /// <summary>
 /// The silo's Launch satellite button: presentation only, it asks <see cref="Satellites"/> why not, and delegates the launch there.
 /// The satellite is loaded as the silo's fuel (its refuelable comp), so colonists haul it in like any fuel; the kit's launcher part notes it,
-/// keeps it and launches it.
+/// keeps it and launches it. Each silo has a number and may have a name, and the player may choose the one kind of satellite haulers bring to it (LC1
+/// and LC6a in docs/development/launch-control.md).
 /// </summary>
 public class CompSatelliteSilo : CompPhobosLauncher
 {
+    /// <summary>The one kind of satellite haulers bring to it; null: any, as every silo built before the choice takes.</summary>
+    ThingDef? takes;
+
     /// <summary>The kind loaded now, the plain satellite where none was noted (Radio 0.240.0, for a planned launch).</summary>
     public ThingDef? LoadedKind => LoadedPayload;
 
-    public override string? CompInspectStringExtra() => Noted is { } loaded && parent.TryGetComp<CompRefuelable>() is { Fuel: >= 1f }
-        ? "PhobosRadioSat_LoadedKind".Translate(loaded.LabelCap.Named("KIND")).Resolve() : null;
+    /// <summary>The one kind of satellite haulers bring to it, or null for any (LC6a).</summary>
+    public ThingDef? Takes => takes;
+
+    /// <summary>The satellites it could be told to take: those its fuel filter allows.</summary>
+    public IEnumerable<ThingDef> CouldTake =>
+        parent.TryGetComp<CompRefuelable>()?.Props.fuelFilter.AllowedThingDefs.OrderBy(static def => def.label) ?? Enumerable.Empty<ThingDef>();
+
+    /// <summary>Chooses which satellite haulers bring to it, null for any. One already loaded stays until it is launched; a hauler on the way with
+    /// another kind is called off.</summary>
+    public void Choose(ThingDef? kind)
+    {
+        takes = kind;
+        if (kind == null || parent.Map is not { } map) return;
+        foreach (Pawn pawn in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer).ToList())
+            if (pawn.jobs?.curDriver is JobDriver_Refuel && pawn.CurJob.targetA.Thing == parent && pawn.CurJob.targetB.Thing is { } bringing && bringing.def != kind)
+                pawn.jobs.EndCurrentJob(JobCondition.InterruptForced);
+    }
+
+    public override string? CompInspectStringExtra()
+    {
+        if (!parent.Spawned) return null;
+        string text = SiloLines.Name(parent as Building).CapitalizeFirst();
+        if (LoadedKind is { } loaded) text += "\n" + "PhobosRadioSat_LoadedKind".Translate(SiloLines.Package(loaded, LoadedFitted).CapitalizeFirst().Named("KIND")).Resolve();
+        if (takes != null) text += "\n" + "PhobosSatSilo_TakesOnly".Translate(takes.label.Named("KIND")).Resolve();
+        return text;
+    }
+
+    static int plannerFrame = -1;
+    static bool plannerOpen;
+
+    /// <summary>Its number is drawn on the map while a silo is selected or the planner is open (LC1). Worked out once a frame.</summary>
+    protected override bool ShowsPadLabel
+    {
+        get
+        {
+            if (base.ShowsPadLabel) return true;
+            if (plannerFrame != Time.frameCount) (plannerFrame, plannerOpen) = (Time.frameCount, Find.WindowStack.WindowOfType<UI.Window_SatellitePlanner>() != null);
+            return plannerOpen;
+        }
+    }
+
+    public override void PostExposeData()
+    {
+        base.PostExposeData();
+        Scribe_Defs.Look(ref takes, "PhobosSiloTakes");
+    }
 
     /// <summary>Why it cannot launch, in the silo's own words.</summary>
     protected override string Says(LaunchBlock block) => block switch
@@ -61,13 +113,28 @@ public class CompSatelliteSilo : CompPhobosLauncher
             defaultLabel = "PhobosRadioSat_LaunchLabel".Translate(),
             defaultDesc = "PhobosRadioSat_LaunchDesc".Translate(),
             icon = UI.SatelliteTextures.Launch,
-            action = () => Satellites.Launch(silo),
+            action = () => Satellites.Launch(silo, by: LaunchedBy.SiloButton),
         };
         if (Satellites.LaunchRefusal(silo) is { } why) launch.Disable(why);
         yield return launch;
+        yield return new Command_Action
+        {
+            defaultLabel = "PhobosSatSilo_LoadLabel".Translate((takes?.label ?? "PhobosSatSilo_Any".Translate().Resolve()).Named("KIND")),
+            defaultDesc = "PhobosSatSilo_LoadDesc".Translate(),
+            icon = LaunchIcons.ChooseLoad,
+            action = OfferLoads,
+        };
+        yield return RenamePadButton();
         // Radio 0.103.0: when each satellite next passes over each home.
         yield return UI.Window_SatellitePasses.Button();
         // Radio 0.238.0 (SPL5): the planner.
         yield return UI.Window_SatellitePlanner.Button();
+    }
+
+    void OfferLoads()
+    {
+        var options = new List<FloatMenuOption> { new("PhobosSatSilo_Any".Translate().CapitalizeFirst(), () => Choose(null)) };
+        foreach (ThingDef kind in CouldTake) options.Add(new FloatMenuOption(kind.LabelCap, () => Choose(kind), kind));
+        Find.WindowStack.Add(new FloatMenu(options));
     }
 }
