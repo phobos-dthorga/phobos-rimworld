@@ -430,6 +430,10 @@ Each request is named `n41-` and the name below. A session that finds a use for 
 All 352 were made in 25 minutes. **212 have none of the faults the export refuses** (a clip, a whine, a gap, a seam dip, near silence), and 71 of the 88
 subjects have at least one such try. Most of the other 17 are loops that fade or dip, which the export can often mend. Nobody has listened yet.
 
+**Offered on the Picks page (22 Dec 2026; owner: "Offer the best speculative sounds on the Picks page")**: 34 subjects, 83 tries. The agent's rule for
+"best": 31 subjects with a try that carries no flag at all, those tries only, and three dragon sounds (`glide-hop`, `claws-on-stone`, `hoard-shift`) whose flags
+are advisory. **A pick here ships nothing by itself**: record it in `assets/phobos-sounds/picks.json`, settle it, and export it only when something uses it.
+
 | Group | Sounds |
 | --- | --- |
 | submarine | `ballast-vent`, `ballast-blow`, `reactor-hum` (loop), `steam-turbine` (loop), `quiet-running` (loop), `hatch-wheel`, `periscope`, `torpedo-door`, `missile-hatch`, `towed-array` (loop), `dry-dock-flood` (loop), `ice-scrape` |
