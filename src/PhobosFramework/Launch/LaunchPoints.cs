@@ -1,0 +1,147 @@
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Space;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+
+namespace Phobos.Framework.Launch;
+
+/// <summary>One thing a launch waits on (LC7 in docs/development/launch-control.md): what it is, and why it holds the launch, or null while it passes.</summary>
+public readonly record struct LaunchCheck(string Id, string? Why)
+{
+    public bool Passed => Why == null;
+}
+
+/// <summary>
+/// Anything that launches (Framework 0.846.0; LC7 and LC7a in docs/development/launch-control.md): a silo, a launch bay, one tube of a boat. It says where
+/// it is, what it holds and takes, why it cannot launch now, and launches for a mission. A building's comp adds itself with
+/// <see cref="LaunchPoints.Add"/> as it spawns and leaves with <see cref="LaunchPoints.Remove"/>; a hull gives its own through
+/// <see cref="IPhobosLaunchHull"/>. <b>On trial</b> until launch control's screen uses it (docs/modding/stability.md).
+/// </summary>
+public interface IPhobosLaunchPoint
+{
+    /// <summary>The building or hull it belongs to; with <see cref="Slot"/>, what a mission kept to one pad saves.</summary>
+    Thing Owner { get; }
+    /// <summary>Which of its owner's points it is, from 0.</summary>
+    int Slot { get; }
+    /// <summary>The tile it would launch from now; invalid while it is nowhere. A hull's changes.</summary>
+    PlanetTile Tile { get; }
+    /// <summary>Its number among the points of its home or hull.</summary>
+    int PadNumber { get; }
+    /// <summary>What it is called inside a sentence: "silo 3".</summary>
+    string PadName { get; }
+    /// <summary>The item it holds, or null.</summary>
+    ThingDef? Held { get; }
+    /// <summary>The Def names of the parts fitted to what it holds; null: it keeps a kind and no parts (a tube, LC7b), so the kind alone is matched.</summary>
+    IReadOnlyCollection<string>? HeldParts { get; }
+    /// <summary>The one item it is to be loaded with, or null for any.</summary>
+    ThingDef? ChosenLoad { get; }
+    /// <summary>Whether a mission may choose its load: empty, taking any load, and filled by haulers.</summary>
+    bool FreeToAsk { get; }
+    /// <summary>Whether this item could be launched from it.</summary>
+    bool CanTake(ThingDef item);
+    /// <summary>What a launch now waits on, in the order it is asked. Worked out as it is read, so stop at the first that fails where one is enough.</summary>
+    IEnumerable<LaunchCheck> Checks();
+    /// <summary>Chooses its load for a mission; only asked while <see cref="FreeToAsk"/>.</summary>
+    void AskFor(ThingDef item);
+    /// <summary>Launches what it holds as this mission wants; false, and nothing spent, when it cannot.</summary>
+    bool LaunchFor(PhobosMission mission);
+}
+
+/// <summary>A comp on something that moves and carries launch points of its own (LC7c): a boat's tubes.</summary>
+public interface IPhobosLaunchHull
+{
+    /// <summary>Where it would launch from now; invalid while it is nowhere.</summary>
+    PlanetTile LaunchTile { get; }
+    IEnumerable<IPhobosLaunchPoint> LaunchPoints { get; }
+}
+
+/// <summary>A launch point that keeps its own number, given once by <see cref="LaunchPoints"/> and saved by it.</summary>
+interface INumberedPad
+{
+    /// <summary>The number held; 0 until one is given.</summary>
+    int GivenNumber { get; set; }
+}
+
+/// <summary>
+/// Every launch point there is (Framework 0.846.0; LC7c in docs/development/launch-control.md): each map keeps a list, added to as a point spawns, so
+/// nothing looks through a map for one; a hull's come from the hull. It also gives each its number.
+/// <para>Cost: a list add as a point spawns.</para>
+/// </summary>
+public static class LaunchPoints
+{
+    static readonly Dictionary<Map, List<IPhobosLaunchPoint>> points = new();
+    static readonly List<IPhobosLaunchPoint> none = new();
+
+    /// <summary>Adds a building's point as it spawns (from PostSpawnSetup), and numbers it unless a save is loading, when the others are not all there yet.</summary>
+    public static void Add(IPhobosLaunchPoint point, Map map, bool respawningAfterLoad)
+    {
+        // Maps of an earlier game, or since removed, are let go here: a point spawning is rare.
+        foreach (Map gone in points.Keys.Where(static one => !Find.Maps.Contains(one)).ToList())
+            if (gone != map) points.Remove(gone);
+        if (!points.TryGetValue(map, out List<IPhobosLaunchPoint>? list)) points[map] = list = new List<IPhobosLaunchPoint>();
+        if (!list.Contains(point)) list.Add(point);
+        if (respawningAfterLoad || point is not INumberedPad pad) return;
+        // One that moved here with its number (a gravship's) gives it up if another here holds it.
+        if (pad.GivenNumber > 0 && list.Any(one => one != point && one is INumberedPad other && other.GivenNumber == pad.GivenNumber)) pad.GivenNumber = 0;
+        if (pad.GivenNumber <= 0) GiveNumbers(map);
+    }
+
+    /// <summary>Takes a point out as it leaves its map (from PostDeSpawn).</summary>
+    public static void Remove(IPhobosLaunchPoint point, Map map)
+    {
+        if (points.TryGetValue(map, out List<IPhobosLaunchPoint>? list)) list.Remove(point);
+    }
+
+    /// <summary>The launch points standing on a map, in no order.</summary>
+    public static IReadOnlyList<IPhobosLaunchPoint> On(Map? map) => map != null && points.TryGetValue(map, out List<IPhobosLaunchPoint>? list) ? list : none;
+
+    /// <summary>A hull's launch points; none for a thing that has none.</summary>
+    public static IEnumerable<IPhobosLaunchPoint> Of(Thing? hull) => HullOf(hull)?.LaunchPoints ?? none;
+
+    /// <summary>The part of a thing that carries launch points, or null.</summary>
+    public static IPhobosLaunchHull? HullOf(Thing? hull)
+    {
+        if (hull is ThingWithComps { Destroyed: false } withComps)
+            foreach (ThingComp comp in withComps.AllComps)
+                if (comp is IPhobosLaunchHull found) return found;
+        return null;
+    }
+
+    /// <summary>The player's hulls with launch points, on maps and on the world map. It walks the player's pawns: for a menu opened, never for a look.</summary>
+    public static List<Thing> Hulls()
+    {
+        var hulls = new List<Thing>();
+        void Take(IEnumerable<Pawn> pawns)
+        {
+            foreach (Pawn pawn in pawns)
+                if (pawn.Faction == Faction.OfPlayer && HullOf(pawn) != null && !hulls.Contains(pawn)) hulls.Add(pawn);
+        }
+        foreach (Map map in Find.Maps) Take(map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer));
+        foreach (Caravan caravan in Find.WorldObjects.Caravans)
+            if (caravan.IsPlayerControlled) Take(caravan.PawnsListForReading);
+        return hulls;
+    }
+
+    /// <summary>Whether a point holds this item with these parts. Parts of null are unknown, and any will do (LC4); a point that keeps no parts is matched
+    /// by its kind alone (LC7b).</summary>
+    public static PackageFit Fit(IPhobosLaunchPoint point, ThingDef? item, IReadOnlyCollection<string>? parts) =>
+        PackageRule.Fit(point.Held?.defName, point.HeldParts, item?.defName, point.HeldParts == null ? null : parts);
+
+    /// <summary>The first reason a point cannot launch now, or null: it can.</summary>
+    public static string? Why(IPhobosLaunchPoint point)
+    {
+        foreach (LaunchCheck check in point.Checks())
+            if (!check.Passed) return check.Why;
+        return null;
+    }
+
+    /// <summary>Numbers every point of a map that has none yet, in the order they were built (LC1).</summary>
+    internal static void GiveNumbers(Map map)
+    {
+        List<IPhobosLaunchPoint> pads = On(map).Where(static one => one is INumberedPad).OrderBy(static one => one.Owner.thingIDNumber).ToList();
+        int[] numbers = LaunchPadRule.Number(pads.Select(static one => ((INumberedPad)one).GivenNumber).ToList());
+        for (int i = 0; i < pads.Count; i++) ((INumberedPad)pads[i]).GivenNumber = numbers[i];
+    }
+}

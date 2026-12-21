@@ -5,6 +5,38 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.537.0] - 2026-12-22 - Draft
+
+Slice lc-s2 of launch control (docs/development/launch-control.md, LC8 to LC14a), on the owner's go of 21 Dec 2026, with D'thorga Framework
+0.846.0, which this version needs. No setting is new or changed.
+
+### Added
+
+- **Plan a satellite from any silo of a home.** Try a satellite now goes from any silo there at first; the one that holds it launches it at the
+  window. Pick a silo to keep the plan to that one, or change it later on the plan's line.
+- **Plan a satellite from a boat's launch tube.** Boats with one aboard are in the same menu, and the satellite takes the heading you planned.
+- **Each planned launch says how it stands**: which silo holds the satellite, what stops it now, or that colonists are bringing one.
+- **Choose how long a planned launch may be held**, on its line: not at all, or 2, 6, 12 or 24 hours. It goes as soon as the hold clears.
+
+### Changed
+
+- **Launches you planned before carry over.** One kept to a silo that holds something else now goes from any silo of its home, and its line
+  says so.
+- **A silo loaded for a planned launch is given one with the parts you planned**, where the plan knows them.
+
+### For modders
+
+- **PlannedLaunch is obsolete, and planned launches are Phobos.Framework.Launch.PhobosOrbitMission.** WorldComponent_PhobosSatellitePlans keeps
+  the planned places; its Plan returns the mission, and KeepTo replaces MoveTo.
+- **TrialSatellite has a Home, and a Silo or a Hull that may be null**; FromTile replaces SiloTile.
+- **The planner's window letter and hold messages are now the Framework's**, as PhobosMission keys in place of PhobosSatPlan_WindowLabel, Window,
+  WindowOrdered, LaunchHeld and LaunchGoneFrom.
+
+### Save compatibility
+
+- Safe to update mid-game. Planned launches move to D'thorga Framework's missions the first time a save runs, or as the planner opens. Going
+  back to an older version after saving loses them.
+
 ## [0.536.0] - 2026-12-21 - Draft
 
 Slice lc-s3 of launch control (docs/development/launch-control.md, LC40), on the owner's go of 21 Dec 2026, with D'thorga Framework 0.844.0,

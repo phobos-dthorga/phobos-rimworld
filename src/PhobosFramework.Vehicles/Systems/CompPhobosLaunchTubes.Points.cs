@@ -1,0 +1,84 @@
+using System.Collections.Generic;
+using Phobos.Framework.Launch;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace Phobos.VehicleSystems;
+
+/// <summary>
+/// Her tubes as launch points (Framework 0.846.0; LC7a, LC7b and LC13a in docs/development/launch-control.md): one each, numbered in the order she lists them, so a
+/// planned launch may go from her, and a satellite of hers takes the heading planned for it. A tube keeps its load as a kind and a count, so nothing
+/// fitted goes up from one, and a mission is matched to it by its kind alone. Her own Fire button still sends a satellite a random way.
+/// <para>Nothing new is saved. Cost: nothing unless a mission goes from her, and then a short list of her tubes every 250 ticks once its time nears.</para>
+/// </summary>
+public partial class CompPhobosLaunchTubes : IPhobosLaunchHull
+{
+    PlanetTile IPhobosLaunchHull.LaunchTile => From;
+
+    IEnumerable<IPhobosLaunchPoint> IPhobosLaunchHull.LaunchPoints
+    {
+        get
+        {
+            for (int i = 0; i < Props.tubes; i++) yield return new Tube(this, i);
+        }
+    }
+
+    /// <summary>Sends up the satellite in one tube, on a planned heading or into a slot. False, and the tube as it was, when it cannot go.</summary>
+    bool FireOrbitAimed(int tube, ThingDef which, float headingRadians, float slotDegrees)
+    {
+        PlanetTile from = From;
+        if (OrbitLoads.PutUpAimed is not { } putUp || TakeOne(which, tube) is not { } load) return false;
+        if (!putUp(load, from, Vehicle.LabelCap, headingRadians, slotDegrees))
+        {
+            tubes[tube] = load.defName;
+            counts[tube]++;
+            return false;
+        }
+        PlayLaunch();
+        if (Seen.Wants("framework.tube-orbit", Vehicle, "planned"))
+            Seen.Note("framework.tube-orbit", Vehicle, load.label + " from " + Vehicle.LabelShort, "planned",
+                new[] { new KeyValuePair<string, double>("heading", headingRadians * Mathf.Rad2Deg) });
+        return true;
+    }
+
+    /// <summary>One of her tubes. Made as it is asked for and never kept: what it says is read from her.</summary>
+    sealed class Tube : IPhobosLaunchPoint
+    {
+        readonly CompPhobosLaunchTubes boat;
+
+        public Tube(CompPhobosLaunchTubes boat, int slot)
+        {
+            this.boat = boat;
+            Slot = slot;
+        }
+
+        public Thing Owner => boat.Vehicle;
+        public int Slot { get; }
+        public PlanetTile Tile => boat.From;
+        public int PadNumber => Slot + 1;
+        public string PadName => "PhobosTubes_TubeName".Translate(PadNumber.Named("NUMBER"), boat.Vehicle.LabelShortCap.Named("BOAT")).Resolve();
+        public ThingDef? Held => boat.Tubes[Slot];
+        public IReadOnlyCollection<string>? HeldParts => null;
+        public ThingDef? ChosenLoad => null;
+        // Her tubes are loaded from her hold, on her own order.
+        public bool FreeToAsk => false;
+        public void AskFor(ThingDef item) { }
+        public bool CanTake(ThingDef item) => TubeLoad(item);
+
+        public IEnumerable<LaunchCheck> Checks()
+        {
+            ThingDef? held = Held;
+            yield return new LaunchCheck("NotLoaded", held != null ? null : "PhobosTubes_Empty".Translate().Resolve());
+            yield return new LaunchCheck("Depth", boat.DepthRefusal());
+            yield return new LaunchCheck("Place", boat.From.Valid ? null : "PhobosLaunchBay_NotHere".Translate().Resolve());
+            if (Kind(held, LaunchLoadKind.Orbit))
+                yield return new LaunchCheck("Orbit", OrbitLoads.Refusal(boat.From) ?? (OrbitLoads.PutUpAimed == null ? "PhobosTubes_NoOrbit".Translate().Resolve() : null));
+            else if (Kind(held, LaunchLoadKind.Strike)) yield return new LaunchCheck("Keys", TwoKeys.AboardRefusal(HerWatch.KeyCandidates(boat.Vehicle)));
+        }
+
+        public bool LaunchFor(PhobosMission mission) =>
+            mission is PhobosOrbitMission orbit && Held is { } held && held == orbit.item && Kind(held, LaunchLoadKind.Orbit) && LaunchPoints.Why(this) == null
+            && boat.FireOrbitAimed(Slot, held, orbit.headingDegrees * Mathf.Deg2Rad, orbit.slotDegrees);
+    }
+}

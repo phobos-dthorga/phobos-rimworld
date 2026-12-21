@@ -1,14 +1,14 @@
 # Launch control: one screen for every launcher (20 Dec 2026)
 
-**Status (21 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)); the later slices say below how far each is. Rows LC1 to LC48, eight slices (`lc-s1` to `lc-s8`) in
+**Status (21 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)); the later slices say below how far each is. Rows LC1 to LC48, eight slices (`lc-s1` to `lc-s8`) in
 `config/designs/lc.json`. **The owner answered all fifteen cards the same day** ([their answers](#the-owners-answers-to-the-cards)), and
 each slice's plan asks its own cards since. Every slice waits on a go, and each build is its own session. The first slice, `lc-s1`, is a fix for a fault the owner met in play and can go ahead of everything else.
 **`lc-s1` planned the same day** ([its plan](#lc-s1-planned)): the likely cause of the wrong package was found in the code (LC6), a row
 added for it (LC6a), and four `lc-s1-` cards asked; **the owner answered all four as leaned on 21 Dec 2026, and
 gave the go the same day**. Built on 21 Dec 2026 (Radio 0.535.0, Framework 0.842.0).
 **`lc-s2` planned the same day** ([its plan](#lc-s2-planned)): launch points as one interface, missions saved in the Framework,
-a silo loaded for a mission through `lc-s1`'s chosen load, and six `lc-s2-` cards asked, answered on 21 Dec 2026. It is not built yet; it has the owner's go (21 Dec 2026), as a session of
-its own, and waits on `lc-s1`.
+a silo loaded for a mission through `lc-s1`'s chosen load, and six `lc-s2-` cards asked, answered on 21 Dec 2026, with the owner's go the same day. Built on 22 Dec 2026
+(Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)).
 **`lc-s3` planned the same day** ([its plan](#lc-s3-planned)): the mail's map has two users (the mail and the calls windows), the
 Framework's present budgeted queue does not fit a picture, and the kit's names are all promised, so four `lc-s3-` cards were asked;
 **the owner answered all four the same day, each as leaned** ([the answers](#the-owners-answers-to-the-lc-s3-cards)), and gave the go on
@@ -268,8 +268,7 @@ for a mission; the letters and messages of every launch; other mods' launchers, 
 
 #### lc-s2, planned
 
-Planned from the code as it stands, beside `lc-s1`'s plan, which it builds on [code]. **Nothing here is built**; the slice has
-the owner's go (21 Dec 2026) and waits on `lc-s1`. Six questions the cards above did not settle were cards `lc-s2-*`, **answered by the owner on 21 Dec 2026**, five as the agent leaned
+Planned from the code as it stands, beside `lc-s1`'s plan, which it builds on [code]. **Built since** ([as built](#lc-s2-as-built)). Six questions the cards above did not settle were cards `lc-s2-*`, **answered by the owner on 21 Dec 2026**, five as the agent leaned
 and one against it (`lc-s2-load-after`); [their answers](#lc-s2s-cards-answered) follow the table.
 
 **What it takes from `lc-s1`** (from that slice's planner, 20 Dec 2026): the pad numbers (LC1), a plan's fitted parts saved under
@@ -310,6 +309,37 @@ list add as a point spawns.
 
 **Risk and settings**: no setting of ours is added, removed or given a new default. A mission loading a silo is the low risk the
 record already grades.
+
+#### lc-s2, as built
+
+22 Dec 2026, Framework 0.846.0 and Signals and Society 0.537.0. Rows LC7 to LC14b as planned, except where a line below says otherwise.
+
+| Rows | Where |
+| --- | --- |
+| LC7, LC7a, LC7c | `src/PhobosFramework/Launch/LaunchPoints.cs`: `IPhobosLaunchPoint`, `LaunchCheck` and the register, one list a map. Silos in `Space/SpaceLaunch.cs`, bays in `Launch/CompPhobosLaunchBay.cs`, tubes in `PhobosFramework.Vehicles/Systems/CompPhobosLaunchTubes.Points.cs` |
+| LC8 to LC9a, LC14 | `src/PhobosFramework/Launch/Missions.cs`: the missions, their kind Def, the orbit worker and the world component that keeps them |
+| LC10 to LC12a | `src/PhobosFramework/Rules/MissionRule.cs`, free of the game and unit tested: which pad serves, when a hold begins, ends and gives up, which pad is asked |
+| LC13a | `OrbitLoads.PutUpAimed`, set by the Radio (`Satellites.LaunchFromTubeAimed`) |
+| LC14a | `WorldComponent_PhobosSatellitePlans` hands its launches over at its first tick, or as the planner opens |
+
+**Agent choices, for the owner to revise** [A]:
+
+- **A trial may start from a home or a boat.** The present planner's From menu gained "any silo at" a home, and each boat with a satellite in a
+  tube; without it LC13's planned heading could not be reached before `lc-s5`. An open trial follows the boat as she sails.
+- **A load is asked for up to a day before the window, and only with "Launch at the window" on.** A plan that only reminds asks for nothing.
+- **A mission asks one pad only**, and no second while that one holds the kind with other parts. Two missions never count on one pad. A silo
+  whose refuelling the player switched off is not asked.
+- **Haulers bring only a package with the parts planned** to a silo a mission asked; without this, any package of the kind would come.
+- **A plan whose silo is taken down goes to any silo of its home**, and says so once.
+- **Carried over: unpinned also when the silo holds the right kind with other parts.** A pinned silo that is empty stays pinned.
+- **A 24-hour limit holds straight on into the next day**, with one message a day, since the next window has come by then.
+- **Bays have a number, shared with the silos of their home, and no name to give yet.** A bay takes no mission until `lc-s6` brings strikes.
+- **The letter's hours stay the Radio's setting**, handed to each mission.
+
+**For `lc-s5` and later:** `LaunchPoints.On(map)`, `Of(hull)` and `Checks()` are what the board draws; `WorldComponent_PhobosMissions` is the
+timeline's list. The names are promised with that slice (LC14b).
+
+**Not measured yet:** what the look every 250 ticks costs with plans waiting.
 
 ### Part C. The screen, beside the globe (`lc-s5`, and `lc-s6` for strikes)
 
@@ -690,7 +720,7 @@ In `config/designs/lc.json`. Each is its own session.
 | Slice | What | Rows | Waits on |
 | --- | --- | --- | --- |
 | `lc-s1` | The silo fix, in the present planner; built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)) | LC1 to LC6b | Nothing |
-| `lc-s2` | Launch points and missions, in the Framework; planned ([its plan](#lc-s2-planned)) | LC7 to LC14b | Go given 21 Dec 2026, as its own session; `lc-s1` |
+| `lc-s2` | Launch points and missions, in the Framework; built (Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)) | LC7 to LC14b | Nothing |
 | `lc-s3` | The kit map and the spare-time budget; the mail moved onto it; built (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)) | LC38 to LC44 | Nothing |
 | `lc-s4` | The other kit pieces (`lc-s4.1`, built 21 Dec 2026, Framework 0.843.0), then the Fleet tab's Board view on them (`lc-s4.2`, built the same day, Framework 0.845.0); [its plan](#lc-s4-planned) | LC32 to LC36, LC37a | Nothing |
 | `lc-s5` | The panel beside the globe and its short tab, the board, the timeline and the Orbit flow; the old planner retired; the kit map's names promised; every list on the kit (LC37) | LC15 to LC22, LC37 | A go; `lc-s2`, `lc-s3`, `lc-s4` |

@@ -139,8 +139,10 @@ public interface IPhobosFittedParts
 /// a count. It says why it cannot launch, and launches. Buttons, letters and what a launch means are the mod's: derive from it.
 /// <para>Each has a <b>pad number</b> of its own among the launchers of its map, and a name the player may give it (LC1 in
 /// docs/development/launch-control.md): <see cref="PadLabel"/> says both. The number is given once, in the order they were built, and saved.</para>
+/// <para>It is a launch point (<see cref="IPhobosLaunchPoint"/>, Framework 0.846.0, LC7a), so a planned mission may launch from it: a mod whose launch
+/// does more than the kit's overrides <see cref="LaunchFor"/>.</para>
 /// </summary>
-public class CompPhobosLauncher : ThingComp, IRenameable
+public class CompPhobosLauncher : ThingComp, IRenameable, IPhobosLaunchPoint, INumberedPad
 {
     /// <summary>Its pad number; 0 until it is given.</summary>
     int number;
@@ -164,11 +166,19 @@ public class CompPhobosLauncher : ThingComp, IRenameable
     public void NoteLoaded(Thing item)
     {
         NoteLoaded(item.def);
-        if (item is not ThingWithComps withComps) return;
+        loadedFitted = PartsOn(item);
+    }
+
+    /// <summary>The Def names of the parts fitted to an item now, as its comps say them (<see cref="IPhobosFittedParts"/>).</summary>
+    public static List<string> PartsOn(Thing item)
+    {
+        var fitted = new List<string>();
+        if (item is not ThingWithComps withComps) return fitted;
         foreach (ThingComp comp in withComps.AllComps)
             if (comp is IPhobosFittedParts parts)
                 foreach (Def def in parts.FittedParts)
-                    if (def != null && !loadedFitted.Contains(def.defName)) loadedFitted.Add(def.defName);
+                    if (def != null && !fitted.Contains(def.defName)) fitted.Add(def.defName);
+        return fitted;
     }
 
     /// <summary>The Def names of the parts fitted to the payload loaded now (Framework 0.617.0); none when nothing is loaded or nothing was fitted.</summary>
@@ -184,14 +194,14 @@ public class CompPhobosLauncher : ThingComp, IRenameable
     public bool LoadNoted => loaded != null && LoadedPayload != null;
 
     /// <summary>
-    /// Its pad number among the launchers of its map (LC1), from 1. An older save's launchers are numbered the first time one is asked, in the order
+    /// Its pad number among the launch points of its map (LC1), from 1. An older save's launchers are numbered the first time one is asked, in the order
     /// they were built. 0 only for one that stands on no map and never had a number.
     /// </summary>
     public int PadNumber
     {
         get
         {
-            if (number <= 0 && parent.Map is { } map) GivePadNumbers(map);
+            if (number <= 0 && parent.Map is { } map) LaunchPoints.GiveNumbers(map);
             return number;
         }
     }
@@ -214,30 +224,61 @@ public class CompPhobosLauncher : ThingComp, IRenameable
         action = () => Find.WindowStack.Add(new Dialog_RenameLaunchPad(this)),
     };
 
-    /// <summary>The launchers standing on a map, in the order they were built.</summary>
-    static List<CompPhobosLauncher> On(Map map) =>
-        map.listerBuildings.allBuildingsColonist.Concat(map.listerBuildings.allBuildingsNonColonist)
-            .Select(static building => building.TryGetComp<CompPhobosLauncher>()).Where(static one => one != null)
-            .OrderBy(static one => one.parent.thingIDNumber).ToList();
-
-    void GivePadNumbers(Map map)
-    {
-        List<CompPhobosLauncher> pads = On(map);
-        // As it is spawned, the game has not listed it yet.
-        if (!pads.Contains(this)) pads.Add(this);
-        int[] numbers = LaunchPadRule.Number(pads.Select(static one => one.number).ToList());
-        for (int i = 0; i < pads.Count; i++) pads[i].number = numbers[i];
-    }
+    int INumberedPad.GivenNumber { get => number; set => number = value; }
 
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
-        // While a save loads the others are not all there yet: those are numbered when first asked.
-        if (respawningAfterLoad) return;
-        // One that moved here with its number (a gravship's) gives it up if a launcher of this map holds it.
-        if (number > 0 && On(parent.Map).Any(one => one != this && one.number == number)) number = 0;
-        if (number <= 0) GivePadNumbers(parent.Map);
+        // Its number too, unless a save is loading: those are numbered when first asked.
+        LaunchPoints.Add(this, parent.Map, respawningAfterLoad);
     }
+
+    public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
+    {
+        base.PostDeSpawn(map, mode);
+        LaunchPoints.Remove(this, map);
+    }
+
+    // ===== A launch point (LC7a) =====
+
+    Thing IPhobosLaunchPoint.Owner => parent;
+    int IPhobosLaunchPoint.Slot => 0;
+    PlanetTile IPhobosLaunchPoint.Tile => parent.Map?.Tile ?? PlanetTile.Invalid;
+    ThingDef? IPhobosLaunchPoint.Held => LoadedPayload;
+    IReadOnlyCollection<string>? IPhobosLaunchPoint.HeldParts => loadedFitted;
+
+    /// <summary>What its pad is called inside a sentence: "pad 3". A mod gives its own word.</summary>
+    public virtual string PadName => "PhobosSpace_PadName".Translate(PadLabel.Named("PAD")).Resolve();
+
+    /// <summary>The one item it is to be loaded with, or null for any: the kit's launcher takes any its fuel filter allows.</summary>
+    public virtual ThingDef? ChosenLoad => null;
+
+    /// <summary>Whether a mission may choose its load. Not by default: the game loads the nearest item its fuel filter allows, so a mod that can choose one
+    /// overrides this, <see cref="ChosenLoad"/> and <see cref="AskFor"/>.</summary>
+    public virtual bool FreeToAsk => false;
+
+    /// <summary>Chooses its load for a mission (LC11a); nothing by default.</summary>
+    public virtual void AskFor(ThingDef item) { }
+
+    /// <summary>Whether this item could be launched from it: its fuel filter allows it, and it goes into orbit.</summary>
+    public virtual bool CanTake(ThingDef item) =>
+        PhobosSpacePayload.KindOf(item) != null && parent.TryGetComp<CompRefuelable>()?.Props.fuelFilter.Allows(item) == true;
+
+    /// <summary>What a launch waits on, in the order <see cref="Block"/> asks it, each with its words where it holds the launch.</summary>
+    public IEnumerable<LaunchCheck> Checks()
+    {
+        foreach (LaunchBlock block in Asked)
+        {
+            bool holds = Holds(block);
+            yield return new LaunchCheck(block.ToString(), holds ? Says(block) : null);
+            if (holds && block == LaunchBlock.NoMap) yield break;
+        }
+    }
+
+    /// <summary>Launches what it holds for a planned mission (LC9a), on its heading or into its slot; false when it cannot. A mod whose launch sends
+    /// letters or sets up its thing overrides it.</summary>
+    public virtual bool LaunchFor(PhobosMission mission) =>
+        mission is PhobosOrbitMission orbit && Launch<WorldObject_PhobosSpaceThing>(orbit.headingDegrees * Mathf.Deg2Rad, orbit.slotDegrees) != null;
 
     static int selectedFrame = -1;
     static bool selected;
@@ -273,15 +314,25 @@ public class CompPhobosLauncher : ThingComp, IRenameable
     /// <summary>Why it cannot launch now, as a reason; <see cref="LaunchBlock.None"/>: it can.</summary>
     public LaunchBlock Block()
     {
-        if (parent.Map is not { } map) return LaunchBlock.NoMap;
-        if (!WorldPlaces.OnSurface(map.Tile)) return LaunchBlock.NotOnGround;
-        if (parent.TryGetComp<CompRefuelable>() is not { } load || load.Fuel < 1f) return LaunchBlock.NotLoaded;
-        if (FirstShort() != null) return LaunchBlock.NotFuelled;
-        if (parent.TryGetComp<CompPowerTrader>() is { PowerOn: false }) return LaunchBlock.NoPower;
-        if (parent.OccupiedRect().Cells.Any(c => c.Roofed(map))) return LaunchBlock.Roofed;
-        if (WeatherNow(map).Hold != LaunchHold.None) return LaunchBlock.Weather;
+        foreach (LaunchBlock block in Asked) if (Holds(block)) return block;
         return LaunchBlock.None;
     }
+
+    /// <summary>The reasons, in the order they are asked.</summary>
+    static readonly LaunchBlock[] Asked =
+        { LaunchBlock.NoMap, LaunchBlock.NotOnGround, LaunchBlock.NotLoaded, LaunchBlock.NotFuelled, LaunchBlock.NoPower, LaunchBlock.Roofed, LaunchBlock.Weather };
+
+    /// <summary>Whether one reason holds a launch now. Those after <see cref="LaunchBlock.NoMap"/> need a map.</summary>
+    bool Holds(LaunchBlock block) => parent.Map is not { } map ? block == LaunchBlock.NoMap : block switch
+    {
+        LaunchBlock.NotOnGround => !WorldPlaces.OnSurface(map.Tile),
+        LaunchBlock.NotLoaded => parent.TryGetComp<CompRefuelable>() is not { Fuel: >= 1f },
+        LaunchBlock.NotFuelled => FirstShort() != null,
+        LaunchBlock.NoPower => parent.TryGetComp<CompPowerTrader>() is { PowerOn: false },
+        LaunchBlock.Roofed => parent.OccupiedRect().Cells.Any(c => c.Roofed(map)),
+        LaunchBlock.Weather => WeatherNow(map).Hold != LaunchHold.None,
+        _ => false,
+    };
 
     /// <summary>The first comp of its that a launch needs and that is not ready (Framework 0.669.0); null when none is short.</summary>
     IPhobosLaunchNeeds? FirstShort()

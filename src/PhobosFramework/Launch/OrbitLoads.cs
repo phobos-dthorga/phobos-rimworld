@@ -19,6 +19,10 @@ public static class OrbitLoads
     /// that makes satellites.</summary>
     public static Func<ThingDef, PlanetTile, string, bool>? PutUp;
 
+    /// <summary>The same for a planned launch (Framework 0.846.0; LC13a in docs/development/launch-control.md), on a heading in radians or into a
+    /// geostationary slot in degrees. Null where the mod that makes satellites sets only <see cref="PutUp"/>: a tube then serves no mission.</summary>
+    public static Func<ThingDef, PlanetTile, string, float, float, bool>? PutUpAimed;
+
     /// <summary>Why a satellite cannot be fired from this tile now, or null.</summary>
     public static string? Refusal(PlanetTile from)
     {

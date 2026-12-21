@@ -28,6 +28,7 @@ public static class RadioMissiles
         MissileDefence.Holds = Holds;
         // A boat's tube puts a small satellite up as our silo does (Signals and Society 0.516.0; TB19).
         OrbitLoads.PutUp = Satellites.LaunchFromTube;
+        OrbitLoads.PutUpAimed = Satellites.LaunchFromTubeAimed;
         // A boat's standing order opens on what her crew heard (Radio 0.509.0; TB17): home's ELF heartbeat and VLF traffic, by hull.
         StandingOrders.HomeSilent = static (hull, hours) => GameComponent_PhobosHomeHeard.Current?.Silent(hull, hours) == true;
         // The town remembers it as the living sky's crossfire does (LR11): struck from the air, with a radio of its knocked out.

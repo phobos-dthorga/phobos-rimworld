@@ -98,7 +98,7 @@ public partial class CompPhobosLaunchTubes : VehicleComp
     public string? Refusal(ThingDef? which = null)
     {
         if (Loaded == 0) return "PhobosTubes_Empty".Translate().Resolve();
-        if (Submersibles.CompOf(Vehicle) is { } diving && !diving.TubesMayLaunch) return "PhobosTubes_NotAtDepth".Translate().Resolve();
+        if (DepthRefusal() is { } deep) return deep;
         if (!From.Valid) return "PhobosLaunchBay_NotHere".Translate().Resolve();
         // Two keys (TB16): her crew is at the panel already, so two able and willing aboard suffice. A satellite needs no keys.
         bool strike = which != null ? Kind(which, LaunchLoadKind.Strike) : LoadedKinds.All(static def => Kind(def, LaunchLoadKind.Strike));
@@ -106,6 +106,9 @@ public partial class CompPhobosLaunchTubes : VehicleComp
         if (strike && TwoKeys.AboardRefusal(HerWatch.KeyCandidates(Vehicle)) is { } keys) return keys;
         return null;
     }
+
+    /// <summary>Why her tubes may not launch at the depth she is at, or null.</summary>
+    string? DepthRefusal() => Submersibles.CompOf(Vehicle) is { TubesMayLaunch: false } ? "PhobosTubes_NotAtDepth".Translate().Resolve() : null;
 
     /// <summary>The kinds of load she can fire now, each once (Framework 0.751.0: she may carry several).</summary>
     public IEnumerable<ThingDef> LoadedKinds => Tubes.Where(Firable).Distinct()!;
@@ -162,11 +165,11 @@ public partial class CompPhobosLaunchTubes : VehicleComp
         return took;
     }
 
-    /// <summary>Takes one of this load from the first tube holding it, emptying the tube with its last; null when none holds it.</summary>
-    ThingDef? TakeOne(ThingDef which)
+    /// <summary>Takes one of this load from the first tube holding it, or from the tube named, emptying the tube with its last; null when none holds it.</summary>
+    ThingDef? TakeOne(ThingDef which, int from = -1)
     {
         Fit();
-        int at = tubes.IndexOf(which.defName);
+        int at = from < 0 ? tubes.IndexOf(which.defName) : from < tubes.Count && tubes[from] == which.defName ? from : -1;
         if (at < 0) return null;
         ThingDef load = DefDatabase<ThingDef>.GetNamed(tubes[at]);
         if (--counts[at] <= 0)

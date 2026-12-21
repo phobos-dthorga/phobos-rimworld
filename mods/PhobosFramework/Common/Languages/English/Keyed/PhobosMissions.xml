@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Planned launches (D'thorga Framework 0.846.0; docs/development/launch-control.md, LC8a to LC12a). {KIND} is what goes up, {PLACE} the home or the
+       boat it goes from, {PAD} the silo or tube ("silo 3", a capital first where it opens a sentence). -->
+  <PhobosMission_LetterLabel>Planned launch: {KIND}</PhobosMission_LetterLabel>
+  <PhobosMission_Letter>The time you planned to launch a {KIND} from {PLACE} is in {HOURS} hours. It does not launch by itself: launch it yourself then, or the plan waits for the same time tomorrow.\n\n{STANDING}</PhobosMission_Letter>
+  <PhobosMission_LetterOrdered>The time you planned to launch a {KIND} from {PLACE} is in {HOURS} hours, and it will launch by itself. If something holds it then, it goes as soon as that clears, within {LIMIT} hours.\n\n{STANDING}</PhobosMission_LetterOrdered>
+  <!-- How a plan stands now: in the letter, on the plan's line, and as {WHY} in the messages below. -->
+  <PhobosMission_Ready>{PAD} holds a {KIND} and could launch it now.</PhobosMission_Ready>
+  <PhobosMission_Blocked>{PAD} holds a {KIND}, but cannot launch now. {WHY}</PhobosMission_Blocked>
+  <PhobosMission_Coming>{PAD} is empty and waiting for colonists to bring a {KIND}.</PhobosMission_Coming>
+  <PhobosMission_NoneHolds>Nothing at {PLACE} holds a {KIND} as planned.</PhobosMission_NoneHolds>
+  <PhobosMission_NoneAboard>No tube of {PLACE} holds a {KIND}.</PhobosMission_NoneAboard>
+  <PhobosMission_PinEmpty>{PAD}, the only one this plan may use, does not hold a {KIND} as planned.</PhobosMission_PinEmpty>
+  <PhobosMission_NoPads>Nothing at {PLACE} can launch a {KIND}.</PhobosMission_NoPads>
+  <PhobosMission_PinGone>The silo this plan is kept to is not standing.</PhobosMission_PinGone>
+  <PhobosMission_TopUpOff>Colonists are not asked to load one while "{SETTING}" is off in D'thorga Framework's settings.</PhobosMission_TopUpOff>
+  <PhobosMission_AskedWhenOrdered>Colonists are asked to load one once the plan is set to launch by itself.</PhobosMission_AskedWhenOrdered>
+  <PhobosMission_NoneFree>None there is empty and free to take any load, so load one yourself.</PhobosMission_NoneFree>
+  <!-- Messages. -->
+  <PhobosMission_Asked>{PAD} now takes a {KIND}, for the launch you planned. Colonists bring one when there is one in stock.</PhobosMission_Asked>
+  <PhobosMission_HoldBegins>The planned launch of a {KIND} from {PLACE} is held. {WHY} It goes when that clears, within {LIMIT} hours.</PhobosMission_HoldBegins>
+  <PhobosMission_HoldCleared>The hold cleared: the planned {KIND} went up from {PAD}.</PhobosMission_HoldCleared>
+  <PhobosMission_GaveUp>The planned launch of a {KIND} from {PLACE} was held for {LIMIT} hours and did not go. {WHY} It waits for the same time tomorrow.</PhobosMission_GaveUp>
+  <PhobosMission_DidNotWait>The planned launch of a {KIND} from {PLACE} did not go. {WHY} It waits for the same time tomorrow.</PhobosMission_DidNotWait>
+  <PhobosMission_StillHeld>The planned launch of a {KIND} from {PLACE} has been held for a whole day, and is still waiting. {WHY}</PhobosMission_StillHeld>
+  <PhobosMission_DidNotGo>{PAD} did not launch it.</PhobosMission_DidNotGo>
+  <PhobosMission_PadTakenDown>The silo kept for the planned launch of a {KIND} is gone. Any silo at {PLACE} that holds one launches it now.</PhobosMission_PadTakenDown>
+  <PhobosMission_HomeGone>The planned launch of a {KIND} was dropped: the place it was to go from is gone.</PhobosMission_HomeGone>
+  <PhobosMission_HullGone>The planned launch of a {KIND} was dropped: {PLACE} is no longer yours.</PhobosMission_HullGone>
+</LanguageData>

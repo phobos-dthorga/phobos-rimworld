@@ -2,6 +2,8 @@
 <LanguageData>
   <!-- A launch bay, our missile and a missile defence (Framework 0.747.0; docs/development/strategic-submarine-tubes.md). -->
   <PhobosLaunchBay_NotLoaded>No missile is loaded.</PhobosLaunchBay_NotLoaded>
+  <!-- What a planned launch calls a bay and a tube: "strike silo 4", "tube 3 of Audeamus". -->
+  <PhobosLaunchBay_PadName>{BAY} {NUMBER}</PhobosLaunchBay_PadName>
   <PhobosLaunchBay_NoPower>It has no power.</PhobosLaunchBay_NoPower>
   <PhobosLaunchBay_NotHere>It cannot reach that place from here.</PhobosLaunchBay_NotHere>
   <PhobosLaunchBay_TooNear>That is where the silo stands.</PhobosLaunchBay_TooNear>
@@ -58,6 +60,7 @@
   <PhobosTubes_UnloadDesc>Take everything out of her tubes and back into her hold, lockout chambers too.</PhobosTubes_UnloadDesc>
   <PhobosTubes_Loaded>{COUNT} load(s) put into her tubes.</PhobosTubes_Loaded>
   <PhobosTubes_Unloaded>{COUNT} load(s) taken back into her hold.</PhobosTubes_Unloaded>
+  <PhobosTubes_TubeName>tube {NUMBER} of {BOAT}</PhobosTubes_TubeName>
   <PhobosTubes_Empty>She has nothing in her tubes to fire.</PhobosTubes_Empty>
   <PhobosTubes_Full>Every tube is full.</PhobosTubes_Full>
   <PhobosTubes_NoneInHold>There is nothing in her hold that fits a tube.</PhobosTubes_NoneInHold>

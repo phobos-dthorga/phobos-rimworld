@@ -62,13 +62,14 @@ All in the namespace `Phobos.Framework.Space`.
 | `PhobosSpacePayload` | A mod extension on an item: the kind it becomes in orbit |
 | `Orbit.Launch` | Makes a kind's world object, sets it up, launches it over a tile heading one way (or into its geostationary slot), and adds it |
 | `CompProperties_PhobosLauncher`, `CompPhobosLauncher` | The launcher part for a building: notes the item loaded, says why it cannot launch (`LaunchBlock`, `Refusal`), and launches; its pad number and name (`PadLabel`) |
-| `SpacePlannedLaunch`, `SpacePlans`, `PackageFit` | A launch the player planned, with the item and its parts; and whether a launcher holds exactly that |
+| `SpacePlans`, `PackageFit` | Whether a launcher holds exactly the item and parts a plan wants |
 | `SpaceUsers`, `SpaceUser` | A register of who uses a thing in orbit, from every mod's source, the strongest first |
 | `SpaceNeeds`, `SpaceNeed` | A need a place may have of what is in orbit (the Radio registers talk and data); a label shows it on the planner's needs page |
 | `SpaceWindows`, `LaunchWindow` | When a launch would serve a place's need soonest, and which heading serves it best. `SpaceWindowSearch` finds the same answers a little each frame, for a window that shows them (Framework 0.844.0, [on trial](stability.md)) |
 | `SpaceTrial` | A thing not yet launched, tried in the planner |
 | `SpaceCover`, `SpaceGlobe` | A place's cover over a day; every mod's things on the planner's globe |
-| `SpacePlannedLaunch`, `SpacePlannedPlace`, `WorldComponent_PhobosSpacePlans` | Saved plans: launches on a timer and places watched, each saved under the names a mod gives |
+| `SpacePlannedPlace` | A place watched, saved under the names a mod gives |
+| `SpacePlannedLaunch`, `WorldComponent_PhobosSpacePlans` | **Obsolete** from Framework 0.846.0: a planned launch is a mission ([below](#a-planned-launch)) |
 | `SatelliteOrbitRule`, `SatelliteLifeRule`, `LaunchWindowRule`, `SkyPass` | The game-free sums under them, which you may call too |
 
 ## 1. Copy the example
@@ -452,5 +453,18 @@ public class CompBeaconPad : CompPhobosLauncher
   is one of the player's homes, and how well it is served); `SpaceUsers.Of(thing)` gives every source's users, kept for one look.
 - **A need**: `SpaceNeeds.Register(key, serves, label)` says which things in orbit serve it; with the Radio loaded, its planner's needs
   page then lists your need's hours a day and longest gap for each place it watches, and `SpaceWindows` finds launch windows for it.
-- **Plans of your own**: derive from `SpacePlannedLaunch`, `SpacePlannedPlace` and `WorldComponent_PhobosSpacePlans<TLaunch, TPlace>`,
-  giving each the names it saves under (`SpaceLaunchKeys`, `SpacePlaceKeys`, and the two list names).
+- **Places of your own to watch**: derive from `SpacePlannedPlace`, giving it the names it saves under (`SpacePlaceKeys`).
+
+## A planned launch
+
+**On trial from Framework 0.846.0**: these names may still change until launch control's screen uses them, and are then promised on
+[the stability page](stability.md). They are in `Phobos.Framework.Launch`.
+
+- **Plan one**: make a `PhobosOrbitMission` with its `kind` (`PhobosMissionKindDefOf.PhobosMission_Orbit`), its `item` and `fitted` parts
+  (null: any parts; an empty list: none), its `home` or `hull`, its `tick` and its heading or slot, and give it to
+  `WorldComponent_PhobosMissions.Add`. It names a place, and any launcher there that holds the item serves it; `Pin` keeps it to one.
+- **Your launcher is a launch point already** if it is a `CompPhobosLauncher`. Override `LaunchFor` where your launch does more than the kit's.
+  Anything else that launches gives `IPhobosLaunchPoint` and adds itself with `LaunchPoints.Add` as it spawns, and `Remove` as it goes.
+- **A kind of mission of your own**: a `PhobosMissionKindDef` in XML and a class deriving from `MissionWorker`.
+- **Moving off the older plans**: `SpacePlannedLaunch` and `WorldComponent_PhobosSpacePlans<TLaunch, TPlace>` are obsolete and go with the
+  next version that raises the first number. `WorldComponent_PhobosMissions.CarryOver` takes over a saved launch of yours.

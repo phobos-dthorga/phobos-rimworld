@@ -5,6 +5,7 @@ using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Phobos.Framework.Launch;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Space;
 
@@ -12,45 +13,84 @@ namespace Phobos.Radio.Services;
 
 /// <summary>
 /// A satellite tried in the planner before it is built (slice 16 of the 6 Dec 2026 round; SPL8 in docs/development/satellite-planner.md): a
-/// satellite item, a silo, a heading and a launch time. Since Radio 0.394.0 its orbit is the satellite kit's <see cref="SpaceTrial"/> (SK10 in
-/// docs/development/satellite-kit.md), worked out by the same rules as a real one's from the silo's tile at the launch time, so its track and cover
-/// are what a launch then would give. This class keeps what is the Radio's: the item, the silo and the radio rules' figures. Never saved: it lives
-/// while the planner is open [A]; saved plans are SPL11.
+/// satellite item, where it goes from, a heading and a launch time. Since Radio 0.394.0 its orbit is the satellite kit's <see cref="SpaceTrial"/> (SK10 in
+/// docs/development/satellite-kit.md), worked out by the same rules as a real one's from the launch tile at the launch time, so its track and cover
+/// are what a launch then would give. This class keeps what is the Radio's: the item, the place and the radio rules' figures. Never saved: it lives
+/// while the planner is open [A]; saved plans are missions (LC8 in docs/development/launch-control.md).
+/// <para>Since Radio 0.537.0 it goes from a <see cref="Home"/>, whose silos share a tile, so its orbit is the same whichever launches it; the player may
+/// keep it to one <see cref="Silo"/>. Or it goes from a <see cref="Hull"/>, a boat with a satellite in a launch tube, from where she is.</para>
 /// </summary>
 public sealed class TrialSatellite : SpaceTrial
 {
     public ThingDef Kind { get; private set; }
-    public Building Silo { get; private set; }
+    /// <summary>The home it goes from; null for one from a hull.</summary>
+    public Map? Home { get; private set; }
+    /// <summary>The one silo it is kept to, or null: any of its home.</summary>
+    public Building? Silo { get; private set; }
+    /// <summary>The boat it goes from, or null.</summary>
+    public Thing? Hull { get; private set; }
 
-    public TrialSatellite(ThingDef kind, Building silo)
+    public TrialSatellite(ThingDef kind, Map? home, Thing? hull = null)
     {
         Kind = kind;
-        Silo = silo;
+        Home = home;
+        Hull = hull;
         Plan();
     }
 
     public PhobosSatellitePayload Payload => PhobosSatellitePayload.Of(Kind);
     public override bool Geostationary => Payload.Kind.geostationary;
     public override double HeightMetres => Payload.Kind.heightMetres > 0f ? Payload.Kind.heightMetres : RadioRulesDef.Current.orbitHeightMetres;
-    public PlanetTile SiloTile => Silo.Map?.Tile ?? PlanetTile.Invalid;
-    public override PlanetTile FromTile => SiloTile;
+    public override PlanetTile FromTile => Hull != null ? LaunchPoints.HullOf(Hull)?.LaunchTile ?? PlanetTile.Invalid : Home?.Tile ?? PlanetTile.Invalid;
     public override int LapTicks => Satellites.LapTicks;
     public override SpaceSky Sky => SatelliteSky.Sky;
     public override float SlotReachDegrees => RadioRulesDef.Current.satelliteGeoSlotReachDegrees;
 
-    /// <summary>Tries another kind, from a silo that holds one where there is one (LC3 in docs/development/launch-control.md); with none, the silo
-    /// stays the player's.</summary>
+    /// <summary>Whether where it goes from is no longer there: its boat, its home, or the silo it is kept to.</summary>
+    public bool Gone => Hull != null ? !FromTile.Valid : Home == null || !Find.Maps.Contains(Home) || Silo is { Spawned: false };
+
+    PlanetTile workedFrom = PlanetTile.Invalid;
+
+    /// <summary>Works its orbit out again where its boat has sailed on since (LC25): it goes from where she is.</summary>
+    public void Follow()
+    {
+        if (Hull == null || FromTile is not { Valid: true } at || at == workedFrom) return;
+        workedFrom = at;
+        Change(static () => { });
+    }
+
+    /// <summary>Tries another kind (LC3 in docs/development/launch-control.md). A silo that does not hold it is let go; and where no silo of its home does
+    /// and another home's does, it goes from there. With none anywhere, the place stays the player's.</summary>
     public void SetKind(ThingDef kind) => Change(() =>
     {
         Kind = kind;
-        if (SatelliteChoices.HeldBy(Silo) != kind && SatelliteChoices.SiloFor(kind, Silo.Map) is { } holding) Silo = holding;
+        if (Hull != null) return;
+        if (Silo != null && SatelliteChoices.HeldBy(Silo) != kind) Silo = null;
+        if (Silo == null && SatelliteChoices.SiloFor(kind, Home) is { } holding) Home = holding.Map;
     });
 
-    /// <summary>Tries from another silo, with the kind it holds (LC3); from an empty one the kind stays the player's.</summary>
+    /// <summary>Goes from any silo of a home, with the kind it tries where one there holds it, else the kind the first loaded one there holds.</summary>
+    public void SetHome(Map home) => Change(() =>
+    {
+        (Home, Silo, Hull) = (home, null, null);
+        List<Building> there = SatelliteChoices.SilosInOrder().Where(silo => silo.Map == home).ToList();
+        if (there.Any(silo => SatelliteChoices.HeldBy(silo) == Kind)) return;
+        if (there.Select(SatelliteChoices.HeldBy).FirstOrDefault(static held => held != null) is { } held) Kind = held;
+    });
+
+    /// <summary>Keeps it to one silo, with the kind it holds (LC3); from an empty one the kind stays the player's.</summary>
     public void SetSilo(Building silo) => Change(() =>
     {
-        Silo = silo;
+        (Home, Silo, Hull) = (silo.Map, silo, null);
         if (SatelliteChoices.HeldBy(silo) is { } held) Kind = held;
+    });
+
+    /// <summary>Goes from a boat's tubes, with a satellite she carries (LC13).</summary>
+    public void SetHull(Thing hull) => Change(() =>
+    {
+        (Home, Silo, Hull) = (null, null, hull);
+        List<ThingDef> aboard = SatelliteChoices.Aboard(hull);
+        if (aboard.Count > 0 && !aboard.Contains(Kind)) Kind = aboard[0];
     });
 }
 
@@ -86,19 +126,20 @@ public static class LaunchWindows
         SpaceWindows.BestHeading(trial, place, NeedOf(data), RadioRulesDef.Current.satelliteWindowStepMinutes);
 }
 
+#pragma warning disable CS0618 // Saves from before Radio 0.537.0 hold these; they are read, handed to the missions, and hold nothing after.
 /// <summary>
-/// A launch the player planned (slice 17 of the 6 Dec 2026 round; SPL11): a satellite item, a silo, a heading or a geostationary slot, and the
-/// window, kept with the save. A letter comes before the window; with its order on, the silo launches at the window if it is loaded with that kind and
-/// can launch, and otherwise a message says why and the plan waits for the same window the next day.
-/// <para>Since Radio 0.395.0 it is built on the satellite kit's <see cref="SpacePlannedLaunch"/> (SK10), and keeps its name and the names its saves
-/// hold.</para>
+/// A launch planned before Radio 0.537.0 (slice 17 of the 6 Dec 2026 round; SPL11): a satellite item, a silo, a heading or a geostationary slot, and the
+/// window. A plan is now a <see cref="PhobosOrbitMission"/> (LC14 in docs/development/launch-control.md); this class keeps its name and the names its
+/// saves hold, so an older save loads, and <see cref="WorldComponent_PhobosSatellitePlans"/> hands each over.
 /// </summary>
+[System.Obsolete("A planned launch is a Phobos.Framework.Launch.PhobosOrbitMission since D'thorga Framework 0.846.0. Kept to read older saves.")]
 public sealed class PlannedLaunch : SpacePlannedLaunch
 {
     static readonly SpaceLaunchKeys SavedKeys = new("PhobosSatLaunch_Kind", "PhobosSatLaunch_Silo", "PhobosSatLaunch_Heading", "PhobosSatLaunch_Slot",
         "PhobosSatLaunch_Tick", "PhobosSatLaunch_Order", "PhobosSatLaunch_Lettered");
     protected override SpaceLaunchKeys Keys => SavedKeys;
 }
+#pragma warning restore CS0618
 
 /// <summary>A place the colony plans to need a satellite over (SPL6): a tile picked on the globe and what it will need, talk or data. The player's own
 /// data, saved. Built on the satellite kit's <see cref="SpacePlannedPlace"/> since Radio 0.395.0 (SK10), keeping its name and saved names.</summary>
@@ -118,11 +159,13 @@ public sealed class PlannedPlace : SpacePlannedPlace
     }
 }
 
+#pragma warning disable CS0618 // Its base keeps the list an older save's planned launches load into.
 /// <summary>
-/// The satellite planner's saved plans (slice 16 of the 6 Dec 2026 round; SPL6 and SPL11): the places the player plans to need a satellite over, and
-/// the launches planned. Safe to add to a running save (the game makes it on load); removing the mod leaves only these entries behind, which the game
-/// drops. Since Radio 0.395.0 the lists and the look at planned launches are the satellite kit's (<see cref="WorldComponent_PhobosSpacePlans{TLaunch,TPlace}"/>,
-/// SK10); this class keeps its name, its saved names, its letters and messages, and the silo's launch.
+/// The satellite planner's saved plans (slice 16 of the 6 Dec 2026 round; SPL6 and SPL11): the places the player plans to need a satellite over, and,
+/// from saves before Radio 0.537.0, the launches planned, which it hands to D'thorga Framework's missions
+/// (<see cref="WorldComponent_PhobosMissions"/>, LC14a in docs/development/launch-control.md) as soon as the game runs or the planner opens. Safe to add to
+/// a running save (the game makes it on load); removing the mod leaves only these entries behind, which the game drops. It keeps its name, its base and
+/// its saved names.
 /// </summary>
 public sealed class WorldComponent_PhobosSatellitePlans : WorldComponent_PhobosSpacePlans<PlannedLaunch, PlannedPlace>
 {
@@ -130,26 +173,34 @@ public sealed class WorldComponent_PhobosSatellitePlans : WorldComponent_PhobosS
 
     protected override string PlacesKey => "PhobosSatPlan_Places";
     protected override string LaunchesKey => "PhobosSatPlan_Launches";
-    protected override long WarningTicks => (long)(RadioRulesDef.Current.satelliteWindowLetterHours * GenDate.TicksPerHour);
 
     public static WorldComponent_PhobosSatellitePlans? Current => Find.World?.GetComponent<WorldComponent_PhobosSatellitePlans>();
 
-    /// <summary>Plans the trial satellite's launch at a window (SPL11), with the parts its silo's satellite has now (LC4 in
-    /// docs/development/launch-control.md); they stay unknown when the silo does not hold that kind.</summary>
-    public PlannedLaunch Plan(TrialSatellite trial, long tick)
+    /// <summary>Plans the trial satellite's launch at a window (SPL11, LC8): from its home or boat, with the parts the silo it would go from has on its
+    /// satellite now (LC4); they stay unknown when none there holds that kind, and from a tube, which keeps none.</summary>
+    public PhobosOrbitMission? Plan(TrialSatellite trial, long tick)
     {
-        var launch = AddLaunch(new PlannedLaunch { item = trial.Kind, launcher = trial.Silo, headingDegrees = trial.HeadingDegrees, slotDegrees = trial.SlotDegrees, tick = tick,
-            fitted = SpacePlans.PartsToPlan(trial.Silo.GetComp<CompSatelliteSilo>(), trial.Kind) });
-        if (Seen.Wants("radio.satellite-plan-added")) Seen.Note("radio.satellite-plan-added", trial.Silo, trial.Kind.label);
-        return launch;
+        if (trial.Gone || WorldComponent_PhobosMissions.Current is not { } missions) return null;
+        Building? from = trial.Hull != null ? null : trial.Silo ?? SatelliteChoices.SilosInOrder().FirstOrDefault(silo => silo.Map == trial.Home && SatelliteChoices.HeldBy(silo) == trial.Kind);
+        PhobosOrbitMission mission = missions.Add(new PhobosOrbitMission
+        {
+            kind = PhobosMissionKindDefOf.PhobosMission_Orbit, item = trial.Kind, fitted = SpacePlans.PartsToPlan(from?.GetComp<CompSatelliteSilo>(), trial.Kind),
+            home = trial.Home?.Parent, hull = trial.Hull, pinned = trial.Silo, headingDegrees = trial.HeadingDegrees, slotDegrees = trial.SlotDegrees, tick = tick,
+            letterHours = RadioRulesDef.Current.satelliteWindowLetterHours,
+        });
+        if (Seen.Wants("radio.satellite-plan-added")) Seen.Note("radio.satellite-plan-added", from ?? trial.Hull, trial.Kind.label);
+        return mission;
     }
 
-    /// <summary>Moves a plan to another silo of the same home that holds what it wants (LC5). Its orbit does not change: every silo there stands on one tile.</summary>
-    public void MoveTo(PlannedLaunch launch, Building silo)
+    /// <summary>Keeps a plan to another silo of the same home (LC5), or, with none named, to none of them (LC8). Its orbit does not change: every silo
+    /// there stands on one tile.</summary>
+    public void KeepTo(PhobosMission mission, Building? silo)
     {
-        launch.launcher = silo;
-        Messages.Message("PhobosSatSilo_Moved".Translate(launch.item!.label.Named("KIND"), SiloLines.Name(silo).Named("SILO")), silo, MessageTypeDefOf.TaskCompletion, false);
-        if (Seen.Wants("radio.silo-plan-moved", silo)) Seen.Note("radio.silo-plan-moved", silo, launch.item.label + " to " + SiloLines.Name(silo));
+        WorldComponent_PhobosMissions.Current?.Pin(mission, silo?.GetComp<CompSatelliteSilo>());
+        NamedArgument kind = mission.item!.label.Named("KIND");
+        Messages.Message(silo != null ? "PhobosSatSilo_Moved".Translate(kind, SiloLines.Name(silo).Named("SILO"))
+            : "PhobosSatSilo_AnyNow".Translate(kind, mission.Place.Named("PLACE")), silo, MessageTypeDefOf.TaskCompletion, false);
+        if (silo != null && Seen.Wants("radio.silo-plan-moved", silo)) Seen.Note("radio.silo-plan-moved", silo, mission.item.label + " to " + SiloLines.Name(silo));
     }
 
     protected override string PlaceLabel(int number) => "PhobosSatPlan_PlannedLabel".Translate(number.Named("NUMBER")).Resolve();
@@ -159,30 +210,33 @@ public sealed class WorldComponent_PhobosSatellitePlans : WorldComponent_PhobosS
         if (Seen.Wants("radio.satellite-planned-place")) Seen.Note("radio.satellite-planned-place", null, "tile " + place.tile);
     }
 
-    protected override void Gone(PlannedLaunch launch) => Messages.Message(launch.launcher?.GetComp<CompSatelliteSilo>() is { } silo && launch.item != null
-        ? "PhobosSatPlan_LaunchGoneFrom".Translate(launch.item.label.Named("KIND"), silo.PadLabel.Named("PAD")) : "PhobosSatPlan_LaunchGone".Translate(),
-        MessageTypeDefOf.NeutralEvent, false);
-
-    protected override void Warn(PlannedLaunch launch, Building silo, long ticksLeft)
+    /// <summary>Only an older save's launches need it: a mission is looked at by the Framework.</summary>
+    public override void WorldComponentTick()
     {
-        Find.LetterStack.ReceiveLetter("PhobosSatPlan_WindowLabel".Translate(launch.item!.LabelCap.Named("KIND")),
-            (launch.order ? "PhobosSatPlan_WindowOrdered" : "PhobosSatPlan_Window").Translate(launch.item.LabelCap.Named("KIND"), SiloLines.NameAndPlace(silo).Named("PLACE"),
-                (ticksLeft / (float)GenDate.TicksPerHour).ToString("0.#").Named("HOURS")), LetterDefOf.NeutralEvent, silo);
-        if (Seen.Wants("radio.satellite-plan-letter")) Seen.Note("radio.satellite-plan-letter", silo, launch.item.label);
+        if (Launches.Count > 0) CarryOver();
     }
 
-    protected override string? Refusal(PlannedLaunch launch, Building silo) => Satellites.LaunchRefusal(silo)
-        ?? SiloLines.Mismatch(launch);
-
-    protected override void LaunchNow(PlannedLaunch launch, Building silo)
+    /// <summary>Hands the launches of an older save to the missions, once; the list is empty after. Safe to call at any time a game is loaded.</summary>
+    public void CarryOver()
     {
-        Satellites.Launch(silo, launch.headingDegrees * Mathf.Deg2Rad, launch.slotDegrees, LaunchedBy.Plan);
-        if (Seen.Wants("radio.satellite-plan-launch")) Seen.Note("radio.satellite-plan-launch", silo, launch.item!.label);
+        if (Launches.Count == 0 || WorldComponent_PhobosMissions.Current is not { } missions) return;
+        foreach (PlannedLaunch launch in Launches.ToList())
+        {
+            if (missions.CarryOver(launch, RadioRulesDef.Current.satelliteWindowLetterHours) == null) Gone(launch);
+            Remove(launch);
+        }
     }
 
-    protected override void Held(PlannedLaunch launch, Building silo, string why) =>
-        Messages.Message("PhobosSatPlan_LaunchHeld".Translate(launch.item!.LabelCap.Named("KIND"), SiloLines.NameAndPlace(silo).Named("PLACE"), why.Named("WHY")), silo, MessageTypeDefOf.RejectInput, false);
+    protected override void Gone(PlannedLaunch launch) => Messages.Message("PhobosSatPlan_LaunchGone".Translate(), MessageTypeDefOf.NeutralEvent, false);
+
+    // The base's own look at launches never runs here (WorldComponentTick above), so what it would ask is never asked.
+    protected override long WarningTicks => 0;
+    protected override void Warn(PlannedLaunch launch, Building silo, long ticksLeft) { }
+    protected override string? Refusal(PlannedLaunch launch, Building silo) => null;
+    protected override void LaunchNow(PlannedLaunch launch, Building silo) { }
+    protected override void Held(PlannedLaunch launch, Building silo, string why) { }
 }
+#pragma warning restore CS0618
 
 /// <summary>What the planner offers to try (SPL8): every kind of satellite there is, and the colony's silos.</summary>
 public static class SatelliteChoices
@@ -210,13 +264,20 @@ public static class SatelliteChoices
     public static Building? SiloFor(ThingDef kind, Map? preferred = null) =>
         SilosInOrder().Where(silo => HeldBy(silo) == kind).OrderBy(silo => silo.Map == preferred ? 0 : 1).FirstOrDefault();
 
-    /// <summary>A new trial (LC3): from the first silo that holds a satellite, with the kind it holds; with none loaded, the first kind from the first
-    /// silo. Null with no silo.</summary>
-    public static TrialSatellite? NewTrial()
+    /// <summary>The satellites a boat's tubes hold, each once.</summary>
+    public static List<ThingDef> Aboard(Thing hull) =>
+        LaunchPoints.Of(hull).Select(static point => point.Held).Where(static held => held?.HasModExtension<PhobosSatellitePayload>() == true).Distinct().ToList()!;
+
+    /// <summary>The player's boats with a satellite in a launch tube. It walks the player's pawns: for a view read or a menu opened, never each frame.</summary>
+    public static List<Thing> Boats() => LaunchPoints.Hulls().Where(static hull => Aboard(hull).Count > 0).ToList();
+
+    /// <summary>A new trial (LC3): from the first home where a silo holds a satellite, with the kind it holds; with none loaded, from a boat that carries
+    /// one, else the first kind from the first silo's home. Null with neither.</summary>
+    public static TrialSatellite? NewTrial(IReadOnlyList<Thing> boats)
     {
         List<Building> silos = SilosInOrder();
-        if (silos.Count == 0) return null;
-        Building silo = silos.FirstOrDefault(static one => HeldBy(one) != null) ?? silos[0];
-        return new TrialSatellite(HeldBy(silo) ?? Kinds()[0], silo);
+        if (silos.FirstOrDefault(static one => HeldBy(one) != null) is { } silo) return new TrialSatellite(HeldBy(silo)!, silo.Map);
+        if (boats.FirstOrDefault(static boat => Aboard(boat).Count > 0) is { } hull) return new TrialSatellite(Aboard(hull)[0], null, hull);
+        return silos.Count == 0 ? null : new TrialSatellite(Kinds()[0], silos[0].Map);
     }
 }

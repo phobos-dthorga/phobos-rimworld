@@ -4,6 +4,42 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.846.0] - 2026-12-22 - Draft
+
+Slice lc-s2 of launch control (docs/development/launch-control.md, LC7 to LC14b), on the owner's go of 21 Dec 2026 and their answers to its six
+cards: orbit alone (lc-s2-kinds), asked for only while topping up is on (lc-s2-load-gate), the silo keeps the kind afterwards (lc-s2-load-after,
+against the lean), the hold's limit on the plan's line (lc-s2-limit-where), a carried-over plan let go only of a silo holding something else
+(lc-s2-carry-pin), and the new names promised with the screen (lc-s2-names). D'thorga Signals and Society 0.537.0 uses it. No setting is new,
+removed or given a new default; the description of "Keep machines and mechanoids topped up" says it covers this too.
+
+### Added
+
+- **A planned launch names a place, not a silo.** At its time the lowest-numbered silo there that holds what you planned, and can launch,
+  launches it. You can still keep a plan to one silo.
+- **A launch held at its time goes when the hold clears.** Weather, power, propellant or a missing load no longer costs a day. You choose how
+  long each plan may be held, 6 hours at first; past that it waits for the same time the next day.
+- **A planned launch asks colonists for its load.** Where no silo holds it, the lowest-numbered empty one that takes anything is set to take
+  it, while "Keep machines and mechanoids topped up" is on. That silo keeps the choice afterwards. One you set yourself is never changed.
+- **A satellite can be planned from a boat's launch tube**, on the heading you choose, from wherever she is at the time.
+
+### For modders
+
+- **IPhobosLaunchPoint describes anything that launches**: where it is, what it holds and takes, its checks in order, and a launch for a
+  mission. CompPhobosLauncher, CompPhobosLaunchBay and a boat's tubes each give it; LaunchPoints lists those on a map. On trial until launch
+  control's screen uses it.
+- **PhobosMission, PhobosMissionKindDef and MissionWorker are a planned launch, its kind and what the kind asks of a pad.**
+  WorldComponent_PhobosMissions keeps them. Putting something in orbit is the first kind. On trial as well.
+- **SpacePlannedLaunch and WorldComponent_PhobosSpacePlans are obsolete** and stay until the next version that raises the first number.
+  WorldComponent_PhobosMissions.CarryOver takes over one of your saved launches.
+- **CompPhobosLauncher gains LaunchFor, ChosenLoad, FreeToAsk, AskFor, CanTake, PadName, Checks and PartsOn.** A launcher whose launch does more
+  than the kit's overrides LaunchFor. One that overrides PostSpawnSetup or PostDeSpawn must call the base, which lists it.
+- **OrbitLoads.PutUpAimed is PutUp with a heading and a slot**, for a tube's planned satellite.
+
+### Save compatibility
+
+- Safe to update mid-game. New saved names only: the missions, and a launch bay's number. Launch bays are now numbered with the silos of their
+  home; a silo keeps the number it has.
+
 ## [0.845.0] - 2026-12-21 - Draft
 
 Slice lc-s4.2 of launch control (docs/development/launch-control.md, LC37a), on the owner's go of 20 Dec 2026 and their answer to card

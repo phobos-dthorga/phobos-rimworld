@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Kit;
+using Phobos.Framework.Launch;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using Phobos.Radio.Services;
@@ -56,9 +58,19 @@ public class Window_SatellitePlanner : KitPanel
     /// <summary>What already covered the place when the windows were found (Radio 0.316.0).</summary>
     SpaceWindows.Before windowsBefore;
 
-    /// <summary>What each planned launch's line says of its silo (LC5): why it does not hold what is wanted, and the silos that do. Read with the view, so
-    /// it is right within 250 ticks of a silo being loaded or emptied.</summary>
-    readonly Dictionary<PlannedLaunch, (string? Mismatch, List<Building> Others)> planSays = new();
+    /// <summary>What a planned launch's line says of how it stands (LC5, LC12a), and the silos a plan kept to the wrong one could move to.</summary>
+    sealed class PlanSays
+    {
+        public string Words = "";
+        public bool Amber;
+        public List<Building> Others = null!;
+    }
+
+    /// <summary>Each planned launch's, read with the view, so it is right within 250 ticks of a silo being loaded or emptied.</summary>
+    readonly Dictionary<PhobosOrbitMission, PlanSays> planSays = new();
+
+    /// <summary>The boats a trial could go from (LC13), read with the Trial view.</summary>
+    List<Thing> boats = new();
 
     /// <summary>The satellite being tried (SPL8), while the planner is open; null until one is started.</summary>
     public TrialSatellite? Trial { get; private set; }
@@ -100,6 +112,8 @@ public class Window_SatellitePlanner : KitPanel
             Find.WindowStack.Notify_ClickedInsideWindow(open);
             return;
         }
+        // An older save's planned launches, where the planner is opened before the game has run (LC14a).
+        WorldComponent_PhobosSatellitePlans.Current?.CarryOver();
         Find.WindowStack.Add(new Window_SatellitePlanner());
         if (Seen.Wants("radio.satellite-planner")) Seen.Note("radio.satellite-planner", null, Satellites.InOrbit().Count() + " in orbit");
     }
@@ -130,11 +144,13 @@ public class Window_SatellitePlanner : KitPanel
     {
         readTick = Find.TickManager.TicksGame;
         readView = view;
+        Trial?.Follow();
         trialRead = Trial?.Version ?? -1;
         if (view == "cover") ReadCover();
         else if (view == "fleet") ReadFleet();
         else if (view is "needs" or "trial") ReadNeeds();
         else if (view == "plans") ReadPlans();
+        if (view == "trial") boats = SatelliteChoices.Boats();
     }
 
     // ===== Globe (SPL5) =====
@@ -390,20 +406,20 @@ public class Window_SatellitePlanner : KitPanel
         float y = rect.y;
         y += KitText.Quiet(new Rect(rect.x, y, rect.width, 60f), "PhobosSatPlan_TrialNote".Translate()) + 6f;
         List<Building> silos = SatelliteChoices.SilosInOrder();
-        if (silos.Count == 0)
+        if (silos.Count == 0 && boats.Count == 0)
         {
             KitText.Empty(new Rect(rect.x, y, rect.width, 40f), "PhobosSatPlan_TrialNoSilo".Translate());
             return;
         }
-        if (Trial == null || Trial.Silo.Destroyed)
+        if (Trial == null || Trial.Gone)
         {
             if (Widgets.ButtonText(new Rect(rect.x, y, 220f, 28f), "PhobosSatPlan_TrialStart".Translate()))
             {
-                Trial = SatelliteChoices.NewTrial();
+                Trial = SatelliteChoices.NewTrial(boats);
                 if (Trial == null) return;
                 if (Seen.Wants("radio.satellite-trial")) Seen.Note("radio.satellite-trial", null, Trial.Kind.label);
-                if (SatelliteChoices.HeldBy(Trial.Silo) == Trial.Kind && Seen.Wants("radio.silo-trial-loaded", Trial.Silo))
-                    Seen.Note("radio.silo-trial-loaded", Trial.Silo, SiloLines.Name(Trial.Silo) + ": " + Trial.Kind.label);
+                if (silos.FirstOrDefault(silo => silo.Map == Trial.Home && SatelliteChoices.HeldBy(silo) == Trial.Kind) is { } holding && Seen.Wants("radio.silo-trial-loaded", holding))
+                    Seen.Note("radio.silo-trial-loaded", holding, SiloLines.Name(holding) + ": " + Trial.Kind.label);
             }
             return;
         }
@@ -414,18 +430,10 @@ public class Window_SatellitePlanner : KitPanel
             Find.WindowStack.Add(new FloatMenu(SatelliteChoices.Kinds().Select(kind => new FloatMenuOption(kind.LabelCap, () => trial.SetKind(kind),
                 PhobosSatellitePayload.Of(kind).Kind.Icon, PhobosSatellitePayload.Of(kind).Kind.plannerColour)).ToList()));
         x += 226f;
-        string from = "PhobosSatPlan_TrialSilo".Translate(SiloLines.NameAndPlace(trial.Silo).Named("PLACE")).Resolve();
+        string from = "PhobosSatPlan_TrialSilo".Translate(SiloLines.From(trial).Named("PLACE")).Resolve();
         var siloButton = new Rect(x, y, 220f, 28f);
-        TooltipHandler.TipRegion(siloButton, from + "\n\n" + SiloLines.Contents(trial.Silo).CapitalizeFirst());
-        if (Widgets.ButtonText(siloButton, from.Truncate(210f)))
-        {
-            // LC2: each silo by its number, with what it holds; its place too, once more than one home has silos.
-            bool places = silos.Any(silo => silo.Map != silos[0].Map);
-            Find.WindowStack.Add(new FloatMenu(silos.Select(silo => new FloatMenuOption(SiloLines.MenuRow(silo, places), () => trial.SetSilo(silo))).ToList()));
-            if (silos.Count > 1 && Seen.Wants("radio.silo-menu"))
-                Seen.Note("radio.silo-menu", null, string.Join("; ", silos.Select(silo => SiloLines.Name(silo) + " " + SiloLines.Contents(silo))), null,
-                    new[] { new KeyValuePair<string, double>("silos", silos.Count) });
-        }
+        TooltipHandler.TipRegion(siloButton, from + "\n\n" + SiloLines.ContentsOf(trial, silos));
+        if (Widgets.ButtonText(siloButton, from.Truncate(210f))) OfferPlaces(trial, silos);
         x += 226f;
         if (Widgets.ButtonText(new Rect(x, y, 120f, 28f), "PhobosSatPlan_TrialClear".Translate()))
         {
@@ -486,6 +494,22 @@ public class Window_SatellitePlanner : KitPanel
         Widgets.EndScrollView();
     }
 
+    /// <summary>Where a trial may go from (LC8, LC13): any silo of a home, one silo by its number with what it holds (LC2), or a boat with a satellite in
+    /// a tube.</summary>
+    void OfferPlaces(TrialSatellite trial, List<Building> silos)
+    {
+        // Each silo with its place too, once more than one home has silos.
+        List<Map> homes = silos.Select(static silo => silo.Map).Distinct().ToList();
+        var options = homes.Select(home => new FloatMenuOption(SiloLines.AnyAt(home).CapitalizeFirst(), () => trial.SetHome(home))).ToList();
+        options.AddRange(silos.Select(silo => new FloatMenuOption(SiloLines.MenuRow(silo, homes.Count > 1), () => trial.SetSilo(silo))));
+        options.AddRange(SatelliteChoices.Boats().Select(boat => new FloatMenuOption("PhobosSatSilo_BoatRow".Translate(boat.LabelShortCap.Named("BOAT"),
+            SatelliteChoices.Aboard(boat).Select(static held => held.label).ToCommaList(useAnd: true).Named("KINDS")).Resolve(), () => trial.SetHull(boat))));
+        Find.WindowStack.Add(new FloatMenu(options));
+        if (silos.Count > 1 && Seen.Wants("radio.silo-menu"))
+            Seen.Note("radio.silo-menu", null, string.Join("; ", silos.Select(silo => SiloLines.Name(silo) + " " + SiloLines.Contents(silo))), null,
+                new[] { new KeyValuePair<string, double>("silos", silos.Count) });
+    }
+
     /// <summary>Launch windows for a place (SPL9): the place, the search, the best heading, and each window with a button to plan it. Returns the y below.</summary>
     float DrawWindows(Rect rect, TrialSatellite trial)
     {
@@ -526,7 +550,7 @@ public class Window_SatellitePlanner : KitPanel
         else
         {
             long now = Find.TickManager.TicksAbs;
-            Vector2 longLat = Find.WorldGrid.LongLatOf(windowPlace.Valid ? windowPlace : trial.SiloTile);
+            Vector2 longLat = Find.WorldGrid.LongLatOf(windowPlace.Valid ? windowPlace : trial.FromTile);
             // Radio 0.316.0: covered all day already, every window reads alike; say why, and that they are ranked by the trial's own hours.
             if (windows.Count > 0 && windowsBefore.AllDay)
             {
@@ -544,8 +568,7 @@ public class Window_SatellitePlanner : KitPanel
                 if (Widgets.ButtonText(new Rect(rect.xMax - 196f, y, 90f, 26f), "PhobosSatPlan_UseWindow".Translate())) trial.SetLaunch(window.Tick);
                 if (Widgets.ButtonText(new Rect(rect.xMax - 100f, y, 96f, 26f), "PhobosSatPlan_PlanWindow".Translate()))
                 {
-                    WorldComponent_PhobosSatellitePlans.Current?.Plan(trial, window.Tick);
-                    Messages.Message("PhobosSatPlan_Planned".Translate(trial.Kind.LabelCap.Named("KIND")), MessageTypeDefOf.TaskCompletion, false);
+                    if (WorldComponent_PhobosSatellitePlans.Current?.Plan(trial, window.Tick) != null) Messages.Message("PhobosSatPlan_Planned".Translate(trial.Kind.LabelCap.Named("KIND")), MessageTypeDefOf.TaskCompletion, false);
                 }
                 y += 28f;
             }
@@ -555,33 +578,54 @@ public class Window_SatellitePlanner : KitPanel
 
     // ===== Planned launches (SPL11) =====
 
+    /// <summary>The Radio's planned launches (Radio 0.537.0, LC14a): the missions that put a satellite of ours in orbit.</summary>
+    static List<PhobosOrbitMission> Planned() => WorldComponent_PhobosMissions.Current?.Missions.OfType<PhobosOrbitMission>()
+        .Where(static mission => mission.item?.HasModExtension<PhobosSatellitePayload>() == true).ToList() ?? new List<PhobosOrbitMission>();
+
     void ReadPlans()
     {
         planSays.Clear();
         List<Building> silos = SatelliteChoices.SilosInOrder();
-        foreach (PlannedLaunch launch in WorldComponent_PhobosSatellitePlans.Current?.Launches ?? System.Array.Empty<PlannedLaunch>())
+        foreach (PhobosOrbitMission mission in Planned())
         {
-            string? mismatch = SiloLines.Mismatch(launch);
-            planSays[launch] = (mismatch, mismatch == null ? new List<Building>() : SiloLines.Matching(launch, silos));
-            if (mismatch != null && Seen.Wants("radio.silo-mismatch", launch.launcher)) Seen.Note("radio.silo-mismatch", launch.launcher, mismatch);
+            MissionStanding standing = mission.kind!.Worker.Look(mission);
+            string? mismatch = SiloLines.Mismatch(mission);
+            var says = new PlanSays
+            {
+                // A silo that holds something else says which and what differs; otherwise the mission's own words.
+                Words = mismatch ?? standing.Says,
+                Amber = mission.heldSince >= 0 || standing.State is MissionPads.Missing or MissionPads.None,
+                Others = mismatch == null ? new List<Building>() : SiloLines.Matching(mission, silos),
+            };
+            if (mismatch != null)
+            {
+                says.Amber = true;
+                if (says.Others.Count == 0) says.Words += " " + "PhobosSatSilo_NoOther".Translate().Resolve();
+                if (Seen.Wants("radio.silo-mismatch", mission.pinned)) Seen.Note("radio.silo-mismatch", mission.pinned, mismatch);
+            }
+            // LC14a: an older plan let go of its silo as it carried over, and why.
+            if (mission.unpinnedHeld is { } held)
+                says.Words += " " + "PhobosSatPlan_Unpinned".Translate((mission.unpinnedPad ?? "?").Named("SILO"), held.label.Named("KIND")).Resolve();
+            planSays[mission] = says;
         }
     }
 
     /// <summary>The most silos offered as a button each; more go in one menu.</summary>
     const int MostMoveButtons = 4;
 
-    /// <summary>The silos that hold what a plan wants, each a button that moves the plan there (LC5).</summary>
-    void DrawMoves(Rect rect, PlannedLaunch launch, List<Building> others)
+    void KeepTo(PhobosOrbitMission mission, Building? silo)
     {
-        void Move(Building silo)
-        {
-            WorldComponent_PhobosSatellitePlans.Current?.MoveTo(launch, silo);
-            readTick = -99999;
-        }
+        WorldComponent_PhobosSatellitePlans.Current?.KeepTo(mission, silo);
+        readTick = -99999;
+    }
+
+    /// <summary>The silos that hold what a plan wants, each a button that moves the plan there (LC5).</summary>
+    void DrawMoves(Rect rect, PhobosOrbitMission mission, List<Building> others)
+    {
         if (others.Count > MostMoveButtons)
         {
             if (Widgets.ButtonText(new Rect(rect.x, rect.y, 220f, rect.height), "PhobosSatSilo_MoveToOne".Translate(others.Count.Named("COUNT"))))
-                Find.WindowStack.Add(new FloatMenu(others.Select(silo => new FloatMenuOption(SiloLines.MenuRow(silo, false), () => Move(silo))).ToList()));
+                Find.WindowStack.Add(new FloatMenu(others.Select(silo => new FloatMenuOption(SiloLines.MenuRow(silo, false), () => KeepTo(mission, silo))).ToList()));
             return;
         }
         float width = rect.width / MostMoveButtons;
@@ -591,55 +635,96 @@ public class Window_SatellitePlanner : KitPanel
             var button = new Rect(rect.x + i * width, rect.y, width - 6f, rect.height);
             string label = "PhobosSatSilo_MoveTo".Translate(SiloLines.Name(silo).Named("SILO")).Resolve();
             TooltipHandler.TipRegion(button, label + "\n\n" + SiloLines.Contents(silo).CapitalizeFirst());
-            if (Widgets.ButtonText(button, label.Truncate(width - 16f))) Move(silo);
+            if (Widgets.ButtonText(button, label.Truncate(width - 16f))) KeepTo(mission, silo);
         }
+    }
+
+    /// <summary>How long a plan may be held (LC12a), offered as the rule's few steps.</summary>
+    static void OfferLimits(PhobosOrbitMission mission) => Find.WindowStack.Add(new FloatMenu(MissionRule.HoldLimits.Select(hours => new FloatMenuOption(
+        (hours == 0 ? "PhobosSatPlan_HoldNot".Translate() : "PhobosSatPlan_HoldHours".Translate(hours.Named("HOURS"))).Resolve(), () => mission.holdLimitHours = hours)).ToList()));
+
+    /// <summary>Which silo a plan goes from (LC8): any of its home, or one.</summary>
+    void OfferSilos(PhobosOrbitMission mission)
+    {
+        var options = new List<FloatMenuOption> { new("PhobosSatPlan_AnySilo".Translate(), () => KeepTo(mission, null)) };
+        foreach (Building silo in SatelliteChoices.SilosInOrder().Where(silo => silo.Map.Parent == mission.home))
+            options.Add(new FloatMenuOption(SiloLines.MenuRow(silo, false), () => KeepTo(mission, silo)));
+        Find.WindowStack.Add(new FloatMenu(options));
     }
 
     void DrawPlans(Rect rect)
     {
         float y = rect.y;
         y += KitText.Quiet(new Rect(rect.x, y, rect.width, 60f), "PhobosSatPlan_PlansNote".Translate()) + 6f;
-        IReadOnlyList<PlannedLaunch> launches = WorldComponent_PhobosSatellitePlans.Current?.Launches ?? System.Array.Empty<PlannedLaunch>();
-        if (launches.Count == 0)
+        List<PhobosOrbitMission> missions = Planned();
+        if (missions.Count == 0)
         {
             KitText.Empty(new Rect(rect.x, y, rect.width, 40f), "PhobosSatPlan_PlansNone".Translate());
             return;
         }
         long now = Find.TickManager.TicksAbs;
-        const float LineHeight = 2f * 22f + 8f, MismatchHeight = 22f;
-        if (launches.Any(launch => !planSays.ContainsKey(launch))) ReadPlans();
-        float Height(PlannedLaunch launch) => planSays[launch].Mismatch == null ? LineHeight : LineHeight + MismatchHeight;
+        const float LineHeight = 3f * 22f + 8f, MovesHeight = 24f;
+        if (missions.Any(mission => !planSays.ContainsKey(mission))) ReadPlans();
+        float Height(PhobosOrbitMission mission) => planSays[mission].Others.Count == 0 ? LineHeight : LineHeight + MovesHeight;
         var list = new Rect(rect.x, y, rect.width, rect.yMax - y);
-        var view = new Rect(0f, 0f, list.width - 16f, launches.Sum(Height));
+        var view = new Rect(0f, 0f, list.width - 16f, missions.Sum(Height));
         Widgets.BeginScrollView(list, ref scroll, view);
-        PlannedLaunch? remove = null;
+        PhobosOrbitMission? remove = null;
         float top = 0f;
-        for (int i = 0; i < launches.Count; i++)
+        for (int i = 0; i < missions.Count; i++)
         {
-            PlannedLaunch launch = launches[i];
-            (string? mismatch, List<Building> others) = planSays[launch];
-            var row = new Rect(0f, top, view.width, Height(launch) - 4f);
-            top += Height(launch);
+            PhobosOrbitMission mission = missions[i];
+            PlanSays says = planSays[mission];
+            var row = new Rect(0f, top, view.width, Height(mission) - 4f);
+            top += Height(mission);
             if (i % 2 == 1) Widgets.DrawLightHighlight(row);
-            KitRows.Edge(row, mismatch != null ? KitColours.Caution : launch.order ? KitColours.Good : KitColours.Quiet);
-            string where = launch.item is { } kind && PhobosSatellitePayload.Of(kind).Kind.geostationary
-                ? (launch.slotDegrees == 0f ? "PhobosSatPlan_SlotOver".Translate().Resolve() : (launch.slotDegrees > 0f ? "PhobosSatPlan_SlotEast" : "PhobosSatPlan_SlotWest").Translate(Mathf.Abs(launch.slotDegrees).ToString("0").Named("DEGREES")).Resolve())
-                : "PhobosSatPlan_TrialHeading".Translate(launch.headingDegrees.ToString("0").Named("DEGREES")).Resolve();
-            string line = "PhobosSatPlan_PlanLine".Translate(SiloLines.Package(launch.item, launch.fitted).CapitalizeFirst().Named("KIND"),
-                SiloLines.NameAndPlace(launch.launcher).Named("PLACE"), where.Named("WHERE"),
-                ((launch.tick - now) / (float)GenDate.TicksPerHour).ToString("0.#").Named("HOURS")).Resolve();
+            KitRows.Edge(row, says.Amber ? KitColours.Caution : mission.order ? KitColours.Good : KitColours.Quiet);
+            string where = mission.item is { } kind && PhobosSatellitePayload.Of(kind).Kind.geostationary
+                ? (mission.slotDegrees == 0f ? "PhobosSatPlan_SlotOver".Translate().Resolve() : (mission.slotDegrees > 0f ? "PhobosSatPlan_SlotEast" : "PhobosSatPlan_SlotWest").Translate(Mathf.Abs(mission.slotDegrees).ToString("0").Named("DEGREES")).Resolve())
+                : "PhobosSatPlan_TrialHeading".Translate(mission.headingDegrees.ToString("0").Named("DEGREES")).Resolve();
+            NamedArgument package = SiloLines.Package(mission.item, mission.fitted).CapitalizeFirst().Named("KIND"),
+                from = (mission.pinned is Building kept ? SiloLines.NameAndPlace(kept) : mission.Place).Named("PLACE");
+            float hours = (mission.tick - now) / (float)GenDate.TicksPerHour;
+            string line = (mission.heldSince >= 0
+                ? "PhobosSatPlan_PlanLineHeld".Translate(package, from, where.Named("WHERE"), Mathf.Max(0f, mission.holdLimitHours + hours).ToString("0.#").Named("HOURS"))
+                : "PhobosSatPlan_PlanLine".Translate(package, from, where.Named("WHERE"), hours.ToString("0.#").Named("HOURS"))).Resolve();
             var words = new Rect(row.x + 8f, row.y + 2f, row.width - 8f, 22f);
             Widgets.Label(words, line.Truncate(words.width));
             TooltipHandler.TipRegion(words, line);
-            if (KitRows.Toggle(new Rect(row.x + 8f, row.y + 24f, 200f, 20f), "PhobosSatPlan_Order".Translate(), launch.order, "PhobosSatPlan_OrderTip".Translate())) launch.order = !launch.order;
-            if (Widgets.ButtonText(new Rect(row.x + 216f, row.y + 24f, 90f, 20f), "PhobosSatPlan_RemovePlace".Translate())) remove = launch;
-            if (mismatch == null) continue;
-            // LC5: said here while it is true, with the silos that do hold it.
-            DrawMoves(new Rect(row.x + 316f, row.y + 24f, row.width - 320f, 20f), launch, others);
-            KitButtons.Reason(new Rect(row.x + 8f, row.y + 46f, row.width - 8f, 20f), others.Count > 0 ? mismatch : mismatch + " " + "PhobosSatSilo_NoOther".Translate().Resolve());
+            float x = row.x + 8f, buttons = row.y + 24f;
+            if (KitRows.Toggle(new Rect(x, buttons, 190f, 20f), "PhobosSatPlan_Order".Translate(), mission.order, "PhobosSatPlan_OrderTip".Translate()))
+            {
+                mission.order = !mission.order;
+                readTick = -99999;
+            }
+            x += 198f;
+            // LC12a: how long it may be held, on the plan's own line (the owner's card lc-s2-limit-where).
+            var limit = new Rect(x, buttons, 160f, 20f);
+            TooltipHandler.TipRegion(limit, "PhobosSatPlan_HoldTip".Translate());
+            if (Widgets.ButtonText(limit, (mission.holdLimitHours == 0 ? "PhobosSatPlan_HoldNot".Translate() : "PhobosSatPlan_HoldHours".Translate(mission.holdLimitHours.Named("HOURS"))).Resolve()))
+                OfferLimits(mission);
+            x += 166f;
+            if (mission.hull == null)
+            {
+                var silo = new Rect(x, buttons, 200f, 20f);
+                string which = mission.pinned is Building only ? "PhobosSatPlan_OnlySilo".Translate(SiloLines.Name(only).Named("SILO")).Resolve() : "PhobosSatPlan_AnySilo".Translate().Resolve();
+                TooltipHandler.TipRegion(silo, which + "\n\n" + "PhobosSatPlan_SiloTip".Translate());
+                if (Widgets.ButtonText(silo, which.Truncate(190f))) OfferSilos(mission);
+                x += 206f;
+            }
+            if (Widgets.ButtonText(new Rect(x, buttons, 90f, 20f), "PhobosSatPlan_RemovePlace".Translate())) remove = mission;
+            // How it stands now, with the reason in words (LC5).
+            var state = new Rect(row.x + 8f, row.y + 46f, row.width - 8f, 20f);
+            if (says.Amber) KitButtons.Reason(state, says.Words);
+            else
+            {
+                using (new TextBlock(KitColours.Quiet)) Widgets.Label(state, says.Words.Truncate(state.width));
+                TooltipHandler.TipRegion(state, says.Words);
+            }
+            if (says.Others.Count > 0) DrawMoves(new Rect(row.x + 8f, row.y + 70f, row.width - 12f, 20f), mission, says.Others);
         }
         Widgets.EndScrollView();
-        if (remove != null) WorldComponent_PhobosSatellitePlans.Current?.Remove(remove);
+        if (remove != null) WorldComponent_PhobosMissions.Current?.Remove(remove);
     }
 
     // ===== The fleet (SPL10) =====

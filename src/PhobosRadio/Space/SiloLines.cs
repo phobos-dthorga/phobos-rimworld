@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Launch;
 using Phobos.Framework.Space;
 using Phobos.Framework.Upgrades;
 using Verse;
@@ -47,10 +48,11 @@ public static class SiloLines
         return Satellites.LaunchRefusal(silo) is { } why ? (row + ". " + why).Colorize(ColoredText.SubtleGrayColor) : row;
     }
 
-    /// <summary>Why the silo of a plan does not hold what the plan wants, as a sentence; null while it does, or while the silo is gone.</summary>
-    public static string? Mismatch(PlannedLaunch launch)
+    /// <summary>Why the silo a plan is kept to does not hold what the plan wants, as a sentence; null while it does, while the silo is gone, or for a plan
+    /// any silo may serve.</summary>
+    public static string? Mismatch(PhobosMission launch)
     {
-        if (launch.launcher is not { Spawned: true } silo || CompOf(silo) is not { } comp || launch.item is not { } wants) return null;
+        if (launch.pinned is not Building { Spawned: true } silo || CompOf(silo) is not { } comp || launch.item is not { } wants) return null;
         NamedArgument name = Name(silo).CapitalizeFirst().Named("SILO"), wanted = Package(wants, launch.fitted).Named("WANTED");
         switch (SpacePlans.Fit(comp, wants, launch.fitted))
         {
@@ -71,15 +73,30 @@ public static class SiloLines
     }
 
     /// <summary>The silos a plan could move to: those of the same home, so its orbit stays the same, that hold exactly what it wants.</summary>
-    public static List<Building> Matching(PlannedLaunch launch, IEnumerable<Building> silos) => silos
-        .Where(silo => silo != launch.launcher && silo.Map == launch.launcher?.Map && SpacePlans.Matches(CompOf(silo), launch.item, launch.fitted)).ToList();
+    public static List<Building> Matching(PhobosMission launch, IEnumerable<Building> silos) => silos
+        .Where(silo => silo != launch.pinned && silo.Map.Parent == launch.home && SpacePlans.Matches(CompOf(silo), launch.item, launch.fitted)).ToList();
 
-    /// <summary>Why a trial's silo would not launch what it tries, or null: another silo holds that kind, or none does.</summary>
-    public static string? TrialNote(TrialSatellite trial, IEnumerable<Building> silos)
+    /// <summary>Where a trial goes from: "any silo at Amber Eyrie", "silo 3 at Amber Eyrie", or the boat's name.</summary>
+    public static string From(TrialSatellite trial) => trial.Hull is { } hull ? hull.LabelShortCap
+        : trial.Silo is { } silo ? NameAndPlace(silo) : AnyAt(trial.Home);
+
+    /// <summary>"any silo at Amber Eyrie".</summary>
+    public static string AnyAt(Map? home) => "PhobosSatSilo_AnyAt".Translate((home?.Parent?.LabelCap ?? "?").Named("PLACE")).Resolve();
+
+    /// <summary>What is there to launch where a trial goes from: its silo's contents, each of its home's silos, or the satellites aboard.</summary>
+    public static string ContentsOf(TrialSatellite trial, IEnumerable<Building> silos) => trial.Hull is { } hull
+        ? "PhobosSatSilo_Aboard".Translate(SatelliteChoices.Aboard(hull).Select(static held => held.label).ToCommaList(useAnd: true).Named("KINDS")).Resolve()
+        : trial.Silo is { } one ? Contents(one).CapitalizeFirst()
+        : string.Join("\n", silos.Where(silo => silo.Map == trial.Home).Select(static silo => Name(silo).CapitalizeFirst() + ": " + Contents(silo)));
+
+    /// <summary>Why nothing where a trial goes from holds what it tries, or null: another place holds that kind, or none does.</summary>
+    public static string? TrialNote(TrialSatellite trial, IReadOnlyList<Building> silos)
     {
-        if (CompOf(trial.Silo)?.LoadedKind == trial.Kind) return null;
+        NamedArgument kind = trial.Kind.label.Named("KIND");
+        if (trial.Hull is { } hull) return SatelliteChoices.Aboard(hull).Contains(trial.Kind) ? null : "PhobosSatSilo_NoneAboard".Translate(kind).Resolve();
+        if (trial.Silo != null ? CompOf(trial.Silo)?.LoadedKind == trial.Kind : silos.Any(silo => silo.Map == trial.Home && CompOf(silo)?.LoadedKind == trial.Kind)) return null;
         Building? other = silos.FirstOrDefault(silo => CompOf(silo)?.LoadedKind == trial.Kind);
-        return other == null ? "PhobosSatSilo_NoneHolds".Translate(trial.Kind.label.Named("KIND")).Resolve()
+        return other == null ? "PhobosSatSilo_NoneHolds".Translate(kind).Resolve()
             : "PhobosSatSilo_OtherHolds".Translate(NameAndPlace(other).CapitalizeFirst().Named("SILO")).Resolve();
     }
 }

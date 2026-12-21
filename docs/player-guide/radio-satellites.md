@@ -42,8 +42,8 @@ open the planner, and the numbers show over the silos on the map.
   - **Pictures down**: the hours a day a [recon satellite](#recon-pictures) passes over each place to send its pictures.
 - **Try a satellite**: pick a kind, a silo, a heading and a launch time (the arrow keys work too). It is drawn pale on the world map and
   the cover strips, with what it would add to each place. **Nothing is launched**; it is gone when the planner closes.
-  - It starts on a silo that is loaded, with the satellite inside it. **Pick a kind and it moves to a silo that holds one; pick a silo
-    and it takes the kind inside.** With none loaded it says so and keeps your choice.
+  - It starts from **any silo at** your home, with a satellite one of them holds. Pick one silo under **From** to keep it to that one, or
+    **a boat** with a tube-launched satellite aboard.
   - The silo menu says what each one holds and takes. One that cannot launch now is grey and says why; you can still plan from it.
   - **Launch windows for a place**: the times of day when a launch fills the most of that place's gaps between your other satellites.
     Its track over the ground is the same whenever it goes; only the time of its passes moves. **Choose the best heading** tries them all.
@@ -52,8 +52,12 @@ open the planner, and the numbers show over the silos on the map.
     all day by itself). A launch adds no hours there, so the windows are ranked by the new satellite's own hours instead.
   - A **geostationary** satellite has a slot instead of a heading: up to 60 degrees east or west of its silo.
   - **Plan it** keeps the launch under **Planned launches**: a letter comes before the window, and with **Launch at the window** on,
-    **the silo launches by itself** if it holds the satellite you planned, with the same parts fitted. Otherwise the plan waits a day.
-  - **A plan whose silo holds something else turns amber** and says what is in there. **Move to silo 4** (or whichever holds the right
+    **it launches by itself** from the lowest-numbered silo there that holds the satellite you planned, with the same parts fitted.
+  - **Nothing holds one? Colonists bring it**, up to a day before, to the lowest-numbered empty silo that takes any satellite. **Keep machines
+    and mechanoids topped up** must be on in the Framework's settings. That silo keeps the choice; one you set yourself is never changed.
+  - **Held by weather, power, propellant or a missing satellite, it goes as soon as that clears**, within **Hold up to 6 h**. Press that to
+    choose 0, 2, 6, 12 or 24 hours. Past it, the plan waits for the same time tomorrow.
+  - **A plan kept to a silo that holds something else turns amber** and says what is in there. **Move to silo 4** (or whichever holds the right
     one) puts it right; the satellite's path does not change, since every silo of a home launches from the same place.
 - **Fleet**: each battery, **the day it will be worn**, and how long it may last after that (an average). The soonest to wear is first:
   **launch its replacement before then.**

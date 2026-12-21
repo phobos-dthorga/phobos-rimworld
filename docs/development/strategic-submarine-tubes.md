@@ -272,7 +272,8 @@ What each version delivered is in the mods' changelogs. Where the build differs 
 
 **[Launch control](launch-control.md#part-d-the-boats-page-lc-s7)** (20 Dec 2026, design only) puts her tubes on one screen with the land
 silos: each tube a pad, her depth, fix, keys and damage as lamps, her standing order as a sealed letter (TB17), and a tube-launched
-satellite taking a planned heading, which would end TB19's random-heading exception (LC13, card `lc-tube-heading`).
+satellite taking a planned heading. **The planned heading is built** (Framework 0.846.0, Signals and Society 0.537.0; LC13, card
+`lc-tube-heading`): a satellite planned from her goes the way planned; her own button still sends one a random way.
 
 ## Sources
 

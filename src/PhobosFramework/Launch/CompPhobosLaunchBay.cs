@@ -40,11 +40,13 @@ public class CompProperties_PhobosLaunchBay : CompProperties
 /// several hands may carry for several silos. A strike load fires on the player's order at a place on the world map, handed to the world as a
 /// <see cref="WorldObject_PhobosMissile"/>; an interceptor stands ready and fires by itself through <see cref="MissileDefence"/>. The launch on the
 /// map is the launch kit's (<see cref="LaunchKit.PlayFrom"/>), so the hatch and backblast are its.
-/// <para>Saved: the load it holds, the load chosen, and whether it is kept loaded. An older save's bay, loaded as fuel, is found holding its
+/// <para>It is a launch point (<see cref="IPhobosLaunchPoint"/>, Framework 0.846.0, LC7a in docs/development/launch-control.md), numbered with the
+/// others of its home. No kind of mission fires a bay yet: a planned strike comes with its keys.</para>
+/// <para>Saved: its number, the load it holds, the load chosen, and whether it is kept loaded. An older save's bay, loaded as fuel, is found holding its
 /// default load (an idempotent conversion: it reads the old "fuel" key only while loading).</para>
 /// <para>Cost: a strike bay, nothing between orders. An interceptor bay, a rare tick that asks one short list while nothing hostile flies.</para>
 /// </summary>
-public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel
+public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobosLaunchPoint, INumberedPad
 {
     ThingOwner<Thing> held;
     /// <summary>A strike ordered and waiting for its two keys (TB16), and who has turned one.</summary>
@@ -53,6 +55,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel
     ThingDef? chosen;
     bool keepLoaded = true;
     float oldFuel;
+    int number;
 
     public CompPhobosLaunchBay() => held = new ThingOwner<Thing>(this, oneStackOnly: true);
 
@@ -89,6 +92,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
+        LaunchPoints.Add(this, parent.Map, respawningAfterLoad);
         if (Props.loads == LaunchLoadKind.Intercept) MissileDefence.Add(this, parent.Map);
     }
 
@@ -96,6 +100,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel
     {
         base.PostDeSpawn(map, mode);
         MissileDefence.Remove(this, map);
+        LaunchPoints.Remove(this, map);
     }
 
     public override void PostDestroy(DestroyMode mode, Map? previousMap)
@@ -112,11 +117,40 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel
     }
 
     /// <summary>Why the bay cannot fire at all now, or null.</summary>
-    public string? Refusal()
+    public string? Refusal() => LaunchPoints.Why(this);
+
+    // ===== A launch point (LC7a) =====
+
+    int INumberedPad.GivenNumber { get => number; set => number = value; }
+
+    /// <summary>Its number among the launch points of its map, from 1; 0 while it stands on none and never had one.</summary>
+    public int PadNumber
     {
-        if (!Loaded) return "PhobosLaunchBay_NotLoaded".Translate().Resolve();
-        if (!Powered) return "PhobosLaunchBay_NoPower".Translate().Resolve();
-        return null;
+        get
+        {
+            if (number <= 0 && parent.Map is { } map) LaunchPoints.GiveNumbers(map);
+            return number;
+        }
+    }
+
+    public string PadName => "PhobosLaunchBay_PadName".Translate(parent.LabelNoCount.Named("BAY"), PadNumber.Named("NUMBER")).Resolve();
+
+    Thing IPhobosLaunchPoint.Owner => parent;
+    int IPhobosLaunchPoint.Slot => 0;
+    PlanetTile IPhobosLaunchPoint.Tile => parent.Map?.Tile ?? PlanetTile.Invalid;
+    ThingDef? IPhobosLaunchPoint.Held => Held?.def;
+    IReadOnlyCollection<string>? IPhobosLaunchPoint.HeldParts => null;
+    ThingDef? IPhobosLaunchPoint.ChosenLoad => Chosen;
+    // It always has a load chosen, by its Def or the player.
+    bool IPhobosLaunchPoint.FreeToAsk => false;
+    void IPhobosLaunchPoint.AskFor(ThingDef item) => Choose(item);
+    public bool CanTake(ThingDef item) => PhobosLaunchLoadExtension.Of(item) is { } figures && figures.kind == Props.loads;
+    bool IPhobosLaunchPoint.LaunchFor(PhobosMission mission) => false;
+
+    public IEnumerable<LaunchCheck> Checks()
+    {
+        yield return new LaunchCheck("NotLoaded", Loaded ? null : "PhobosLaunchBay_NotLoaded".Translate().Resolve());
+        yield return new LaunchCheck("NoPower", Powered ? null : "PhobosLaunchBay_NoPower".Translate().Resolve());
     }
 
     /// <summary>Why a strike cannot be sent at this tile, or null: out of reach, nothing there to strike, or nobody there but us.</summary>
@@ -302,6 +336,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel
         Scribe_Deep.Look(ref held, "PhobosLaunchBayHeld", this);
         Scribe_Defs.Look(ref chosen, "PhobosLaunchBayChosen");
         Scribe_Values.Look(ref keepLoaded, "PhobosLaunchBayKeepLoaded", true);
+        Scribe_Values.Look(ref number, "PhobosLaunchBayNumber");
         Scribe_Values.Look(ref awaiting, "PhobosLaunchBayAwaiting", PlanetTile.Invalid);
         Scribe_Collections.Look(ref keys, "PhobosLaunchBayKeys", LookMode.Reference);
         // Before Framework 0.751.0 the bay was loaded as fuel, saved by the game's refuelling under "fuel" on the same building.

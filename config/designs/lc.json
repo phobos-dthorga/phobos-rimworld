@@ -26,6 +26,8 @@
       "state": "firm",
       "go": {"date": "2026-12-21", "words": "Yes, as a new session, please."},
       "rows": ["LC7-LC14", "LC7a", "LC7b", "LC7c", "LC8a", "LC9a", "LC10a", "LC11a", "LC12a", "LC13a", "LC14a", "LC14b"],
+      "tests": ["2938", "2939", "2940", "2941", "2942"],
+      "built": [{"mod": "PhobosRadioFramework", "version": "0.537.0"}, {"mod": "PhobosFramework", "version": "0.846.0"}],
       "after": ["lc-s1"]
     },
     {

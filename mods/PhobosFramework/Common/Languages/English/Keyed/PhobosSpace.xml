@@ -10,6 +10,7 @@
   <PhobosSpace_PropellantHeld>{PROPELLANT} {HELD} of {NEED} kg</PhobosSpace_PropellantHeld>
   <!-- A launch pad's number with the name the player gave it. -->
   <PhobosSpace_PadLabel>{NUMBER} · {NAME}</PhobosSpace_PadLabel>
+  <PhobosSpace_PadName>pad {PAD}</PhobosSpace_PadName>
   <PhobosSpace_RenamePadLabel>Name this pad</PhobosSpace_RenamePadLabel>
   <PhobosSpace_RenamePadDesc>This is launch pad {NUMBER} of this place, a number it keeps as long as it stands. Give it a name to go beside the number, or leave the name empty for the number alone.</PhobosSpace_RenamePadDesc>
   <PhobosSpace_NoPower>It has no power.</PhobosSpace_NoPower>

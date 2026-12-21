@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using RimWorld;
 using RimWorld.Planet;
@@ -15,7 +16,10 @@ public sealed record SpacePlaceKeys(string Tile, string Label);
 /// A launch the player planned (SPL11 in docs/development/satellite-planner.md; the satellite kit's since Framework 0.606.0, SK10): the item to
 /// launch, the launcher, a heading or a geostationary slot, and the window, kept with the save. A mod derives from it, gives
 /// <see cref="Keys"/>, and saves what is its own after calling the base.
+/// <para>Obsolete since Framework 0.846.0 (LC14 in docs/development/launch-control.md): a planned launch is a
+/// <see cref="Phobos.Framework.Launch.PhobosOrbitMission"/>, which names a home and not a launcher.</para>
 /// </summary>
+[Obsolete("Plan a launch as a Phobos.Framework.Launch.PhobosOrbitMission, kept by WorldComponent_PhobosMissions; its CarryOver takes one of these. Goes at the next first-number version.")]
 public abstract class SpacePlannedLaunch : IExposable
 {
     /// <summary>The item to launch: a payload naming its kind.</summary>
@@ -97,7 +101,10 @@ public abstract class SpacePlannedPlace : IExposable
 /// at the window a launch by order, or the plan carried to the same window the next day. A mod's own derives from it with its own launch and place
 /// classes, so its lists save exactly as before, and gives the words through the hooks.
 /// <para>Cost: nothing with no launch planned; a short walk of the list every 250 ticks otherwise.</para>
+/// <para>Obsolete since Framework 0.846.0 (LC14): launches are kept by <see cref="Phobos.Framework.Launch.WorldComponent_PhobosMissions"/>. A mod with
+/// places of its own to save keeps them in a WorldComponent of its own.</para>
 /// </summary>
+[Obsolete("Launches are planned as missions, in Phobos.Framework.Launch.WorldComponent_PhobosMissions. Goes at the next first-number version.")]
 public abstract class WorldComponent_PhobosSpacePlans<TLaunch, TPlace> : WorldComponent
     where TLaunch : SpacePlannedLaunch, new() where TPlace : SpacePlannedPlace, new()
 {

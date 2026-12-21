@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The kinds of mission a player can plan (Framework 0.846.0; docs/development/launch-control.md, LC9a). Putting something in orbit is the first;
+       another mod adds one with a Def of this type and a worker class of its own. -->
+  <Phobos.Framework.Launch.PhobosMissionKindDef>
+    <defName>PhobosMission_Orbit</defName>
+    <label>into orbit</label>
+    <description>Something launched into orbit, on a heading or into a slot over the equator.</description>
+    <missionClass>Phobos.Framework.Launch.PhobosOrbitMission</missionClass>
+    <workerClass>Phobos.Framework.Launch.MissionWorker_Orbit</workerClass>
+    <letterHours>2</letterHours>
+  </Phobos.Framework.Launch.PhobosMissionKindDef>
+</Defs>

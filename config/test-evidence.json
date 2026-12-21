@@ -932,6 +932,11 @@
     "2927": ["radio.silo-trial-loaded"],
     "2928": {"parts": {"turns amber": ["radio.silo-mismatch"], "Move to": ["radio.silo-plan-moved"]}},
     "2929": ["radio.silo-load-chosen"],
+    "2938": {"parts": {"goes from a silo that holds it": [{"key": "framework.mission-launch", "variant": "home"}]}},
+    "2939": {"parts": {"is held": [{"key": "framework.mission-hold", "variant": "BeginHold"}], "goes when it clears": [{"key": "framework.mission-launch", "variant": "held"}], "gives up past its limit": [{"key": "framework.mission-hold", "variant": "GiveUp"}]}},
+    "2940": ["framework.mission-load-asked"],
+    "2941": {"parts": {"launches from her tube": [{"key": "framework.mission-launch", "variant": "hull"}], "on the heading planned": [{"key": "framework.tube-orbit", "variant": "planned"}]}},
+    "2942": {"parts": {"let go of the wrong silo": [{"key": "framework.mission-carried", "variant": "unpinned"}], "kept to the right one": [{"key": "framework.mission-carried", "variant": "pinned"}]}},
     "2925": {"parts": {"her old tank's chemfuel is set down": [{"key": "sub.tank-returned", "expect": {"chemfuel": "> 0"}}]}},
     "2924": {"parts": {"a closed plant room is summed when it opens": [{"key": "sub.plant-room-woke", "expect": {"hoursShut": "> 0"}}], "her old tank's chemfuel is set down": [{"key": "sub.tank-returned", "expect": {"chemfuel": "> 0"}}]}},
     "2920": {"parts": {"her reserve is her batteries": [{"key": "sub.reserve-from-batteries", "expect": {"batteries": "> 0"}}], "her motors draw from them": [{"key": "sub.reserve-from-batteries", "expect": {"motorWatts": "> 0"}}], "fire needs air": [{"key": "sub.plant-stopped-for-air", "variant": "stopped"}, {"key": "sub.plant-stopped-for-air", "variant": "started"}], "her cooling holds her plant back": [{"key": "sub.plant-held-back", "expect": {"heldShare": "< 1"}}]}},
@@ -1349,7 +1354,7 @@
     "1961": {"parts": {
       "Up to three windows are listed": ["radio.satellite-windows"],
       "The plan is listed": ["radio.satellite-plan-added"],
-      "a letter comes about two hours before": ["radio.satellite-plan-letter"],
+      "a letter comes about two hours before": ["framework.mission-letter"],
       "at the window the silo launches": ["radio.satellite-plan-launch"]
     }},
     "2007": {"parts": {

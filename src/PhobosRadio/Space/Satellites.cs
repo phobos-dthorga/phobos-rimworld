@@ -385,11 +385,19 @@ public static class Satellites
     /// next call sign, heading a random way as a silo's does when no plan chose one, and its own letter. False, and nothing made, for an item that
     /// is no satellite.
     /// </summary>
-    public static bool LaunchFromTube(ThingDef payload, PlanetTile from, string by)
+    public static bool LaunchFromTube(ThingDef payload, PlanetTile from, string by) => FromTube(payload, from, by, null, 0f);
+
+    /// <summary>The same for a planned launch (Signals and Society 0.537.0; LC13a in docs/development/launch-control.md), set as
+    /// <see cref="Phobos.Framework.Launch.OrbitLoads.PutUpAimed"/>: on the heading planned, or into its geostationary slot.</summary>
+    public static bool LaunchFromTubeAimed(ThingDef payload, PlanetTile from, string by, float headingRadians, float slotDegrees) =>
+        FromTube(payload, from, by, headingRadians, slotDegrees);
+
+    static bool FromTube(ThingDef payload, PlanetTile from, string by, float? headingRadians, float slotDegrees)
     {
         if (payload.GetModExtension<PhobosSatellitePayload>() == null || PhobosSatellitePayload.Of(payload).Kind == null) return false;
-        WorldObject_PhobosSatellite sat = PutInOrbit(from, payload);
-        RadioMod.Logger.Info($"Satellite launch: {payload.defName} as {sat.Label}, from a launch tube of {by} over tile {from}.");
+        WorldObject_PhobosSatellite sat = PutInOrbit(from, payload, headingRadians, slotDegrees);
+        RadioMod.Logger.Info($"Satellite launch: {payload.defName} as {sat.Label}, from a launch tube of {by} over tile {from}, "
+            + (headingRadians is { } heading ? $"by a plan, heading {heading * Mathf.Rad2Deg:0} degrees." : "heading a random way."));
         Find.LetterStack.ReceiveLetter("PhobosRadioSat_LaunchedLabel".Translate(sat.Label.Named("CALL")),
             "PhobosRadioSat_TubeLaunched".Translate(sat.Label.Named("CALL"), by.Named("BOAT")), LetterDefOf.PositiveEvent, new GlobalTargetInfo(sat));
         return true;
@@ -404,6 +412,12 @@ public static class Satellites
             Messages.Message(why, silo, MessageTypeDefOf.RejectInput, historical: false);
             return;
         }
+        TryLaunch(silo, headingRadians, slotDegrees, by);
+    }
+
+    /// <summary>The launch itself; false, and nothing said, when the silo cannot (a planned launch says why in its own words).</summary>
+    internal static bool TryLaunch(Building silo, float? headingRadians, float slotDegrees, LaunchedBy by)
+    {
         // Radio 0.106.0: the kind of satellite the silo was loaded with; since Radio 0.389.0 the satellite kit's launcher part spends it, puts it
         // in orbit and raises the rocket (Radio 0.104.0) with its smoke (SK8).
         string call = NextCall();
@@ -414,7 +428,7 @@ public static class Satellites
         bool noted = launcher.LoadNoted;
         WorldObject_PhobosSatellite? launched = launcher.Launch<WorldObject_PhobosSatellite>(headingRadians ?? Rand.Range(0f, 2f * Mathf.PI),
             slotDegrees, (one, item) => { payload = item; one.Prepare(call, item); });
-        if (launched is not { } sat) return;
+        if (launched is not { } sat) return false;
         // LC6b (the owner's card lc-s1-launch-line, "Always"): one line a launch, so a wrong satellite can be traced to its silo and its cause.
         RadioMod.Logger.Info($"Satellite launch: {payload.defName} as {sat.Label}, parts {parts}, from {SiloLines.NameAndPlace(silo)}, "
             + (noted ? "its load noted as it went in" : "its load never noted, so read as the silo's default") + ", launched "
@@ -435,6 +449,7 @@ public static class Satellites
         if (RadioMod.Settings.satellitesAge && sat.Payload.dish is { } dish && Rand.Chance(dish.stuckChance)) sat.StickDish();
         string kind = sat.GetComponent<Recon.WorldObjectComp_ReconCamera>() != null ? "recon" : sat.Payload.telescope != null ? "telescope" : sat.Payload.dish != null ? "bigDish" : sat.Geostationary ? "geostationary" : !sat.Payload.relaysCalls ? "mail" : sat.Payload.channels > 1 ? "linear" : "fm";
         if (kind != "fm" && Seen.Wants("radio.satellite-kind", silo, kind)) Seen.Note("radio.satellite-kind", silo, sat.Label + ", " + payload.label, kind);
+        return true;
     }
 
     /// <summary>When the satellite next stands over each of the player's homes, on the ground or in orbit (Radio 0.258.0), in words.</summary>

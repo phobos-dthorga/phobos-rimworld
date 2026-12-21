@@ -55,6 +55,26 @@ public class CompSatelliteSilo : CompPhobosLauncher
                 pawn.jobs.EndCurrentJob(JobCondition.InterruptForced);
     }
 
+    // ===== For a planned launch (Radio 0.537.0; LC7a and LC11a in docs/development/launch-control.md) =====
+
+    public override string PadName => SiloLines.Name(parent as Building);
+
+    public override ThingDef? ChosenLoad => takes;
+
+    /// <summary>Whether a mission may choose its load: empty, taking any satellite, the player's, and kept filled by haulers.</summary>
+    public override bool FreeToAsk => takes == null && parent.Faction == Faction.OfPlayer && parent.TryGetComp<CompRefuelable>() is { Fuel: < 1f, allowAutoRefuel: true };
+
+    public override void AskFor(ThingDef item) => Choose(item);
+
+    /// <summary>Launches for a planned mission, with the satellite's own letter and its line in the log.</summary>
+    public override bool LaunchFor(PhobosMission mission)
+    {
+        if (mission is not PhobosOrbitMission orbit || parent is not Building silo) return false;
+        if (!Satellites.TryLaunch(silo, orbit.headingDegrees * Mathf.Deg2Rad, orbit.slotDegrees, LaunchedBy.Plan)) return false;
+        if (Seen.Wants("radio.satellite-plan-launch", silo)) Seen.Note("radio.satellite-plan-launch", silo, orbit.item!.label);
+        return true;
+    }
+
     public override string? CompInspectStringExtra()
     {
         if (!parent.Spawned) return null;
