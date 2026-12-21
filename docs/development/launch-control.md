@@ -1,6 +1,6 @@
 # Launch control: one screen for every launcher (20 Dec 2026)
 
-**Status (21 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)); the later slices say below how far each is. Rows LC1 to LC48, eight slices (`lc-s1` to `lc-s8`) in
+**Status (21 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)). `lc-s5`, the screen itself, is planned (22 Dec 2026; [its plan](#lc-s5-planned)) and waits on seven `lc-s5-` cards and the owner's go; the later slices say below how far each is. Rows LC1 to LC48, eight slices (`lc-s1` to `lc-s8`) in
 `config/designs/lc.json`. **The owner answered all fifteen cards the same day** ([their answers](#the-owners-answers-to-the-cards)), and
 each slice's plan asks its own cards since. Every slice waits on a go, and each build is its own session. The first slice, `lc-s1`, is a fix for a fault the owner met in play and can go ahead of everything else.
 **`lc-s1` planned the same day** ([its plan](#lc-s1-planned)): the likely cause of the wrong package was found in the code (LC6), a row
@@ -361,6 +361,173 @@ plans, and the number keys choose a pad on the board. The owner prefers the keyb
 **The four questions.** Lets the player see every launcher, load and plan at once, beside the world they launch over. Stops
 nothing new. Changes four pages and a guess into one flow. Noticed by: nobody outside the screen; it only shows.
 
+#### lc-s5, planned
+
+Planned on 22 Dec 2026 by a planning session, from the code as it stood at `f4fd85502`, after `lc-s2`, `lc-s3` and `lc-s4` were built.
+**No go yet; nothing here is built.** Seven questions the earlier cards did not settle are cards `lc-s5-*` in `config/decisions.json`,
+each with the agent's lean; the plan below follows each lean, and says where an answer would change it.
+
+##### lc-s5: read this first
+
+- **The kit map is not a strip** [code]. The mock-up drew the whole planet as a wide strip, longitude across and latitude up (LC18's
+  "ground-track strip"). The kit map (`KitMapPicture`, `FlatMapRule`) draws the planet round a middle, each place at its true distance and
+  direction from it (the azimuthal equidistant projection); the whole globe fits, with the far side squeezed to the rim. Centred on the
+  launch home, that has two gifts: **a heading is a straight line out of the middle**, and a reach is a circle. A strip would be a second
+  projection in the kit, and the code guard `flat-map-of-the-planet` refuses a second painted map. Card `lc-s5-flat-map`.
+- **420 px will not hold the screen** [code]. `KitEdgePanel` wants 420 px by default. A day's lanes take a 120 px label column
+  (`KitTimeLanes.LabelWidth`), a pad tile is at least 180 px wide and 142 px tall (`KitBoard.LeastTileWidth`, `KitPadTile.Height`), so nine
+  silos at two columns are five rows, about 760 px, before the map or the steps. **The panel asks for 640 px** [A, authored], three tiles
+  across; the kit already never gives it more than 40% of the screen (`EdgePanelRule.MostShare`): 1,100 px of room on the owner's screen
+  (3440 wide at an interface scale of 1.25), 768 at 1920, 512 at 1280. Card `lc-s5-layout`.
+- **The game's speed buttons take the keys 1, 2 and 3 before any window sees them** [code]. `UIRoot_Play.UIRootOnGUI` draws the map's and
+  the world's own controls (`GlobalControls`, `WorldGlobalControls`, through `GlobalControlsUtility.DoTimespeedControls` to
+  `TimeControls.DoTimeControlsGUI`, which uses the key) before `windows.WindowStackOnGUI`. So `KitBoard`'s number keys can never pick the
+  first three tiles: they change the game's speed instead. **This holds for the Fleet tab's Board view too** (`lc-s4.2`), reasoned from the
+  code, not seen. Card `lc-s5-number-keys`.
+- **The arrow keys move the camera as well** (found in `lc-s4.1`). `preventCameraMotion` is read again every frame
+  (`WindowStack.WindowsPreventCameraMotion`, read by `CameraDriver` and `WorldCameraDriver`) [code], so a window may set it only while the
+  mouse is over it. Card `lc-s5-arrows`.
+- **A silo is never selected on the world map** [code]: it is a building on a colony's map. So LC16's short tab "for a selected silo"
+  sits on its home instead: any map's place with launch points on it, as the place tabs already do (`WITab_PhobosPlace`, put on every
+  kind of place that holds a map at start-up) [A].
+- **The present planner shows nothing at all until something is in orbit** [code]. `Window_SatellitePlanner.DrawBody` stops with "none"
+  when no satellite of ours and no watcher is known, so a colony's **first** satellite cannot be tried or planned there; only the silo's own
+  button launches it. The new screen opens on its pads, whatever is in orbit.
+- **A lamp has no short name to show, and a tile no bar to fill** [code]. `LaunchCheck` holds an id (`NotLoaded`, `Weather`) and its
+  reason, and the launch needs (`IPhobosLaunchNeeds`: propellant) say only ready or not. These names are on trial until this slice, so
+  this slice adds what the board needs **before** promising them (LC14b): a label on each check, and a share for each need.
+
+##### lc-s5's cards, asked
+
+Asked on 22 Dec 2026 in `config/decisions.json`, waiting for the owner. Every option offered is listed; the agent's lean is marked (lean).
+
+| Card | Options | What the lean does |
+| --- | --- | --- |
+| `lc-s5-flat-map` | Round the launch home, whole planet in view (lean) · A strip, as the mock-up · No flat map | LC18 as written below |
+| `lc-s5-layout` | Timeline on top, then Pads or Plan a launch (lean) · Everything in one long scroll · Everything at once, wider | LC21 and LC22 at 640 px |
+| `lc-s5-colony-board` | Change with the view (lean) · Close when its view is left · Stay as it was opened | LC17 as written below |
+| `lc-s5-arrows` | The panel's while the mouse is over it (lean) · Always the panel's while open · Both, as the old planner | The keys paragraph below |
+| `lc-s5-number-keys` | No number keys; arrows and Enter (lean) · Keys 4 to 9 only · Take 1 to 9 from the speed buttons | The keys paragraph below |
+| `lc-s5-world-button` | In the small buttons at the world map's foot (lean) · No button of its own · On the bottom bar after all | LC15 as written below |
+| `lc-s5-one-go` | One session, one version (lean) · Two pieces, two sessions | The order to build it in |
+
+##### What the screen is
+
+```mermaid
+flowchart TB
+    subgraph world [On the world map]
+        globe[The game's globe: tracks, footprints, the trial's ghost, reach rings]
+        subgraph panel [Launch control, at the right edge]
+            lanes[One timeline, always at the top]
+            line[The mission chosen: its line and buttons]
+            views{Pads or Plan a launch}
+            views --> board[The pad board, grouped by home and boat]
+            views --> steps[Four steps: What for, What, Where to, When; the flat map in Where to]
+        end
+        tab[Short tab on a home, a satellite or a boat] -->|Open| panel
+        worldbutton[A button among the world map's own] --> panel
+    end
+    subgraph colony [On a colony's map]
+        narrow[The same window, narrow: that map's pads only]
+    end
+    silobutton[A launch point's button] --> narrow
+    narrow <-->|the view changes| panel
+```
+
+##### What it builds, row by row
+
+Business logic in services, the window only reads and delegates (the root's rule). What another game or mod would also need goes in the
+Framework; what is satellites and words goes in the Radio.
+
+| Row | What it builds | Where |
+| --- | --- | --- |
+| LC15 | **One window, `Window_LaunchControl`**, a `KitEdgePanel` at the right edge, 640 px wide [A]. Opened from: every launch point's button (silo, bay; the boat's comes with `lc-s7`), each satellite's button, the passes window's button, the short tab (LC16) and a button among the world map's own small buttons at its foot [A, card `lc-s5-world-button`]. **Players read "Launch control"** on every one [O, card `lc-name`] | new `src/PhobosRadio/Space/Window_LaunchControl.cs`; the world button through the Framework's existing hook on the game's play settings row (`TerritoryView` already adds its toggle there), made a short list other mods may add to, so no second patch is written |
+| LC16 | **The short tab**, a `KitWorldTab` titled "Launch control", on a home with launch points, on a satellite of ours, and on a boat with launch tubes [A]: what it holds or carries (a home: its pads by number, each with what it holds and its worst lamp; a satellite: its kind, battery and worn-by day; a boat: her tubes' loads), its next mission with its countdown, and **Open launch control**. Nothing patched: it is put on the Defs at start-up as the place tabs are | new `src/PhobosRadio/Space/WITab_PhobosLaunchControl.cs` |
+| LC17 | **The narrow board on a colony's map** [O, card `lc-colony-board`]: **the same window**, 420 px wide, showing only that map's pads, with **Plan a launch** going to the world map. **It changes with the view** [A, card `lc-s5-colony-board`]: open it on the world and step into a colony, and it becomes that colony's narrow board; back on the world, the whole panel, with the trial and the chosen mission kept. It closes only by its X | `Window_LaunchControl` (`WantedWidth` read each frame from the view; `KitEdgePanel` already places itself again when its size changes) |
+| LC18 | **Both maps** [O]. The game's globe draws the same as the planner's Globe view did, while the panel is open on the world map: every track and footprint, the trial's ghost, the homes and planned places (`SpaceGlobe.Draw`, now from launch control's open window in place of `SatellitePlannerGlobe`). **The flat map** is a `KitMap` in the third step, centred on the launch home with the whole planet in view [A, card `lc-s5-flat-map`], drawing the same marks and lines as the globe (`KitGlobeMark`, `KitGlobeLine`): the trial's two laps and its footprint, each satellite of ours, the homes, the place chosen in step 1. **A click on a mark on either selects the same thing** (`KitGlobe.Select` with the mark's key), and the panel follows it: a home's pads, a satellite's lane | `Window_LaunchControl`; a new `LaunchControlMarks` service in `src/PhobosRadio/Space/` builds the marks and lines once every 250 ticks and on each change of the trial, for both maps |
+| LC19 | **The pad board**: a `KitBoard`, a group for each home and boat, a `KitPadTile` for each launch point: its number and name as the title; the satellite item's picture; **what it holds with its parts** and what it takes, as short labels; its lamps (LC20); **up to two bars**: propellant (from the launch needs' new share) and, for a boat, her tube's count; and at its foot the mission it serves next, with a `KitCountdown`. A pad a mission is pinned to while it holds another kind is drawn amber with the mismatch in words (LC5, `SiloLines.Mismatch`). **One click selects it and shows its missions on the timeline; a second jumps to it** on its map. Bays show with their keys and loads; they take no mission until `lc-s6` | new `src/PhobosRadio/Space/LaunchBoard.cs` (a service: builds the groups from `LaunchPoints.On(map)` and `Of(hull)`, every 250 ticks while drawn); the window draws |
+| LC20 | **Lamps**: each launch point's own checks, in its own order (`IPhobosLaunchPoint.Checks()`), each a `KitLamp` with its label. **Amber while a mission is held on that pad and its limit still runs** [A]: the check that holds it, with "holding" and the time its limit leaves; red otherwise. A check nothing works out yet is "not modelled" (dim, never green; a boat's ice is one, `lc-s7`). The reason is in words beside the first red one, never in a tooltip alone | `LaunchBoard`; the lamp's label comes from `LaunchCheck` (below) |
+| LC21 | **One timeline**: `KitTimeLanes` across the top of the panel, always in view [A, card `lc-s5-layout`]. Lanes: **Missions** (each at its time, its hold limit as a tail, each hold hatched with its reason), **the place chosen in step 1**'s cover (all our satellites together, and the trial's own beside it in pale), **one lane for each satellite of ours** (its passes over that place, its worn-by day as a mark; dead ones dim), and **others' recon satellites known to the colony** in red, with their passes over it (the planner's Globe view listed them). One day by default; three, ten and sixty days by the span buttons. **Passes over more than a day repeat the kept day** [code: every lap the settings offer, 1½, 3, 6 and 12 hours, divides a day, and the guide says each day's passes come back at the same times], so a longer span costs no more sums. A click on a mission selects it (below); on a satellite's lane, selects that satellite on the globe | new `src/PhobosRadio/Space/LaunchTimeline.cs` (a service: the lanes, every 250 ticks and on each change of the trial or the chosen place); the window draws |
+| LC21 | **The mission chosen**, a block under the timeline: the plan's line as the Plans view had it (package, from where, heading or slot, time), with **Launch at the window**, **Hold up to**, **Any silo** or **Only silo N**, **Move to silo N** where it is pinned to the wrong one, and **Remove**. With none chosen, the soonest mission | `Window_LaunchControl`; every button one call to `WorldComponent_PhobosSatellitePlans` or `WorldComponent_PhobosMissions`, as today |
+| LC22 | **The Orbit flow**, four steps down the left of the **Plan a launch** view (`KitSteps`): **1. What for**: every line the Needs view had (homes, ground stations, planned places with their talk and data choices, towns mail is ordered from, aircraft aloft, telescopes, each other mod's need, a home's fast downlink), each with its hours and longest gap and the trial's gain, and **Add a planned place** and **Remove**; picking one chooses the place for the timeline and step 3. **2. What**: the satellite kinds the homes and boats hold first, each with its parts and how many are loaded, then the rest greyed with "none loaded"; and **From**: any silo of a home, one silo, or a boat (the Trial view's menu). **3. Where to**: heading or slot, with **−** and **+**, its inclination, the cover it gives the chosen place, **one best time** and **Other times** behind a button [O, card `lc-windows`]; **Choose the best heading** runs `SpaceWindowSearch` on the budget, with the slow box while it is slow; the flat map. **4. When**: the time, its hold limit and its order, and **Plan it**. **Cover and the fleet are the timeline and the board, no longer pages**. Tab moves between the steps; Enter in step 4 plans | `Window_LaunchControl`; `SatelliteNeeds`, `TrialSatellite`, `SatelliteChoices` and `LaunchWindows` as they are, and the searches through `SpaceWindowSearch` (LC43, built in `lc-s3`) |
+| LC22 | **The present planner goes** [O, card `lc-old-planner`]. `Window_SatellitePlanner` and `SatellitePlannerGlobe` are deleted (`Phobos.Radio.UI` is not promised to other modders); every button that opened it opens launch control; its saved plans are missions already (`lc-s2`) and its planned places stay `WorldComponent_PhobosSatellitePlans`' own. **The passes window stays** (the card's answer). The silo's pad numbers show while launch control is open (`CompSatelliteSilo.ShowsPadLabel`) | `src/PhobosRadio/Space/`; `WorldComponent_PhobosWorldCover` draws launch control's globe in place of the planner's |
+| LC37 | **Every list on the kit** [O, card `lc-s4-planner-lists`]: the board, the lanes, the steps, the needs and the menus from `KitBoard`, `KitTimeLanes`, `KitSteps`, `KitScroll`, `KitRows.Row` and `KitButtons.ActInRow`, with no hand-laid list of rects | the whole window |
+| LC14b, LC44 | **The names are promised** on [the stability page](../modding/stability.md), the version that ships this slice, once launch control uses them: the kit map and budget (`KitMap`, `KitMapPicture`, `KitMapPainted`, `KitNearestTile`, `KitGlobeLine`, `KitLineKind`, `KitGlobe.Draw`, `KitBudget`, `KitSlowBox`, `SpaceWindowSearch`, `SpaceTrial.TrackAt`); the board's pieces (`KitLamps`, `KitPadTile`, `KitBoard`, `KitTimeLanes`, `KitCountdown`, `KitEdgePanel` and their records); and the launch names (`IPhobosLaunchPoint`, `IPhobosLaunchHull`, `LaunchCheck`, `LaunchPoints`, `PhobosMission`, `PhobosOrbitMission`, `PhobosMissionKindDef`, `MissionWorker`, `MissionWorker_Orbit`, `MissionStanding`, `MissionPads`, `WorldComponent_PhobosMissions`). "On trial" comes off their summaries, the guide and the satellite kit's page | `docs/modding/stability.md`, `docs/modding/ui-kit.md`, `docs/modding/satellite-kit.md`, the code's own summaries |
+| LC14b | **Before they are promised, what the board found missing** [A]: `LaunchCheck` gains an optional short `Label` (with none, the kit shows its id), and `IPhobosLaunchNeeds` gains a `Share` from 0 to 1 that a launch point's propellant bar reads, with the kit's own launch needs giving theirs. Both are said in the Framework changelog's "For modders" line, as on-trial names may still change | `src/PhobosFramework/Launch/LaunchPoints.cs`, `src/PhobosFramework/Space/SpaceLaunch.cs` and the needs that implement it |
+
+**Keys, as the cards lean** (the owner prefers the keyboard): **while the mouse is over the panel, the arrow keys are the panel's and the
+camera stands still** [card `lc-s5-arrows`]: on the board they move the chosen pad and Enter jumps to it; in step 3 left and right turn the
+heading and up and down move the time, as the planner's did. Tab moves between steps. **No number keys pick pads** [card
+`lc-s5-number-keys`], since the game takes 1 to 3 first.
+
+**What becomes of each of the six views**, so nothing the planner showed is lost:
+
+| The planner's view | Where it is now |
+| --- | --- |
+| Globe (each satellite's kind, height and reach; others' recon satellites with their next pass; the tracks on the globe) | The globe as before, while the panel is open; each satellite's lane on the timeline, its kind, height and reach in its tooltip; others' recon satellites as red lanes |
+| Cover (each home and ground station over a day, the gaps, the trial's bar) | The cover lane of the place chosen in step 1, and each satellite's lane over it; step 1 gives every place's hours and gap at once |
+| Needs (every line, planned places, other mods' needs, fast downlinks) | Step 1, every line kept |
+| Trial (kind, from, heading or slot, time, windows, best heading, what it adds) | Steps 2 to 4; the windows as one best time and **Other times**; the gain in step 1 and on the timeline |
+| Plans (each mission's line and buttons) | The Missions lane, the board's tile foot, and the mission chosen under the timeline |
+| Fleet (battery, worn-by day, how long after, the soonest first) | Each satellite's lane: its worn-by day as a mark, its battery and "may last N days after" in its tooltip; the tab on a satellite |
+
+##### lc-s5: the order to build it in
+
+The services first, game-free sums in the Framework's `Rules/` with tests where there are any (which lane a repeat falls in, the lamp's
+state from a held mission); then the board and the timeline in the window, the tab and the narrow board; then the steps and the flat map;
+then the old planner removed, its buttons moved, the guide, the names promised and their "on trial" taken off. **One session, one version**
+[A, card `lc-s5-one-go`], so no version ships with both screens, as the owner's answer to `lc-old-planner` asks.
+
+##### What changes in the files
+
+- **Language** (`mods/PhobosRadioFramework/Common/Languages/English/Keyed/PhobosRadio_Satellites.xml`): the planner's 95 `PhobosSatPlan_`
+  keys either stay, where the same words are still shown (the needs lines, the plan line, the heading and slot), or go, with the view
+  names; a new file `PhobosRadio_LaunchControl.xml` for the panel's own words. The Framework's lamp labels for its own checks in
+  `PhobosSpace.xml` and `PhobosLaunchBay`'s file.
+- **The test list**: the planner's seen-in-play keys keep their names where the same behaviour lives on (`radio.satellite-needs`,
+  `-trial`, `-windows`, `-plan-added`, `radio.silo-menu`, `-mismatch`, `-plan-moved`), now noted from the new screen; the rows whose words
+  name the old views (1959 to 1961: "Press **Planner**", "Cover shows a strip per satellite", "Fleet lists each battery") are answered by new
+  rows for the new screen, written with it. New keys: `radio.launch-control`, `-board`, `-timeline`, `-tab`, `-narrow`, `-flat-map`.
+- **The start-up screens list** (`config/game-runs.json`): `satellite-planner` becomes `launch-control`, opened through `Window_LaunchControl`.
+- **The player guide**: `docs/player-guide/radio-satellites.md`'s Planner section rewritten for launch control; the lines in `radar.md`
+  (the boat's satellite) and `radio-mail.md` (towns short of a pass) point at it.
+- **The changelogs**: the Radio's and the Framework's, one entry each, with "For modders" lines for the promised names and the two
+  additions.
+
+##### Cost [A, to be measured by the radio's rule]
+
+- **Closed: nothing.** The globe draws launch control's marks only while its window is open on the world map, as the planner's Globe view.
+- **Open**: the board reads each shown launch point's checks every 250 ticks (nine silos: nine reads of a refuelable, a power comp, a roof
+  check over the pad's cells and the weather, as the Plans view does); the timeline reads kept passes (`SatelliteSky.Track`) over one place
+  for each satellite, as the Cover view did for every place; the marks are built every 250 ticks and on a change of the trial. The flat
+  map paints on the budget (2 ms a frame, 10 ms paused), only while step 3 is shown. The best heading runs on the budget too.
+- **The tab** reads its home's board, kept, every 250 ticks while it is open.
+- **Recorded before and after** with `scripts/perf.py` on the owner's colony with the planner, then launch control, open on the world
+  map over its fleet (ask first); the recording the planner's record still owes is this one.
+
+##### lc-s5: risk, settings and saves
+
+- **No setting of ours is added, removed or given a new default.** The panel only shows and delegates; every button calls what the
+  planner's called.
+- **Risk: low.** The player can lose nothing a button by hand could not; a fault shows a panel that draws wrong, behind the kit's guard.
+- **Saves**: nothing new is saved. The trial and the chosen view live while the window does, as the planner's did. Missions, planned
+  places, silos' loads and pad names keep their keys. Safe to add and to remove mid-game.
+- **The version**: new functionality in both mods, so the Radio's and the Framework's middle numbers.
+
+##### lc-s5: what a next game would need
+
+The board's sums, the lanes and the lamp states are game-free in the Framework's `Rules/`; the launch point, the mission and the kit pieces
+already are, as their records say. A next game draws the same panel with its own widgets, and gives its own place for a world map's button
+and a tab.
+
+##### Tests for the owner, once built
+
+Each a row in the test list then: **Launch control** opens from a silo, a satellite, the passes window, the world map's button and a home's
+tab; the panel stands clear of the alerts, letters and clock; the board shows the nine silos with what each holds, its lamps and its next
+mission; a lightning hold turns one lamp amber with its time left; the timeline shows the plan with its tail and each satellite's passes;
+a plan made in the four steps goes up from the right silo; on a colony's map the narrow board shows that colony's pads; the arrow keys turn
+the heading with the mouse over the panel, and the camera stays still.
+
 ### Part D. The boat's page (`lc-s7`)
 
 | # | Row | What it is |
@@ -491,6 +658,8 @@ Built on 21 Dec 2026 (Framework 0.843.0) as planned above, with these difference
 - **The arrow keys move the game's camera as well**, on the map and on the globe, as it reads them for itself. A window that wants them to
   itself sets `preventCameraMotion`, which also stops dragging the globe with the mouse, so `lc-s5` must choose.
 - **A long row of colonists' pictures at the top of the screen may run in under the window**, which starts at the screen's top as planned.
+- **Found since, while planning `lc-s5`** [code]: the game's speed buttons take the keys 1, 2 and 3 before any window is drawn
+  (`UIRoot_Play.UIRootOnGUI`), so a board's number keys cannot pick its first three tiles; they change the game's speed. Reasoned, not seen.
 
 #### lc-s4.2, the Fleet tab's Board view, planned
 
@@ -723,7 +892,7 @@ In `config/designs/lc.json`. Each is its own session.
 | `lc-s2` | Launch points and missions, in the Framework; built (Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)) | LC7 to LC14b | Nothing |
 | `lc-s3` | The kit map and the spare-time budget; the mail moved onto it; built (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)) | LC38 to LC44 | Nothing |
 | `lc-s4` | The other kit pieces (`lc-s4.1`, built 21 Dec 2026, Framework 0.843.0), then the Fleet tab's Board view on them (`lc-s4.2`, built the same day, Framework 0.845.0); [its plan](#lc-s4-planned) | LC32 to LC36, LC37a | Nothing |
-| `lc-s5` | The panel beside the globe and its short tab, the board, the timeline and the Orbit flow; the old planner retired; the kit map's names promised; every list on the kit (LC37) | LC15 to LC22, LC37 | A go; `lc-s2`, `lc-s3`, `lc-s4` |
+| `lc-s5` | The panel beside the globe and its short tab, the board, the timeline and the Orbit flow; the old planner retired; the kit map's names promised; every list on the kit (LC37); planned 22 Dec 2026 ([its plan](#lc-s5-planned)) | LC15 to LC22, LC37, LC14b, LC44 | A go; its seven `lc-s5-` cards |
 | `lc-s6` | Strike and defence | LC23 | A go; `lc-s5` |
 | `lc-s7` | The boat's page | LC24 to LC31 | A go; `lc-s5`; her own slices |
 | `lc-s8` | Later: campaigns, the log, telemetry, the helper (a sketch) | LC45 to LC48 | The Orbit steps seen in play (`lc-s5`), then its own plan |
@@ -766,7 +935,8 @@ in outline; passes, cover hours and the planet's coasts are stand-ins, and the p
 - **Homes on different tiles do give different orbits**, so a mission names its home; only pads within one home are interchangeable.
 - **A boat's place at a future time is a promise, not a fact** (LC25): the screen says which it used.
 - **The panel's fit beside other mods' world screens is reasoned from their patches, not seen** (LC16).
-- **Only `lc-s1`, `lc-s3` and `lc-s4` are built**, and no figure marked [authored] has been played.
+- **`lc-s1` to `lc-s4` are built**, and no figure marked [authored] has been played.
+- **The panel's 640 px and its fit on smaller screens are reasoned from the kit's figures, not seen** (`lc-s5`).
 
 ## Links
 

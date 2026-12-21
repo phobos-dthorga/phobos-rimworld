@@ -57,6 +57,204 @@
       "why": "The gain is large and measured for the C-27J; the Osprey's main sounds are already real recordings",
       "from": "docs/development/sound-lora-pilot.md",
       "asked": "2026-12-21"
+    },
+    {
+      "id": "lc-s5-flat-map",
+      "question": "How should launch control's flat map lay the planet out?",
+      "context": "The mock-up drew a wide strip, longitude across. The kit map (the mail's) draws the planet round a middle, each place at its true distance and direction from it; the whole globe fits, the far side squeezed to the rim.",
+      "options": [
+        {
+          "id": "round-the-home",
+          "label": "Round the launch home, whole planet in view",
+          "detail": "The kit map as it is: a heading is a straight line out from home and a reach is a circle; tracks curve, and the far side is squeezed"
+        },
+        {
+          "id": "strip",
+          "label": "A strip, as the mock-up",
+          "detail": "A second way of drawing in the kit map: tracks read as waves across it; more to build, and the code guard on one painted map must allow it"
+        },
+        {
+          "id": "globe-only",
+          "label": "No flat map; the game's globe only",
+          "detail": "Less to build; you see only the side of the planet the globe faces"
+        }
+      ],
+      "lean": "round-the-home",
+      "why": "It is built and paid for, it is true for the questions a launch asks (which way, how far), and it keeps one painted map in the kit",
+      "from": "docs/development/launch-control.md",
+      "slices": [
+        "lc-s5"
+      ],
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "lc-s5-layout",
+      "question": "How should the panel be laid out?",
+      "context": "At 420 px the board alone (nine silos, two across) is about 760 px tall before the timeline, map or steps. The plan asks for 640 px, three tiles across; the kit never gives more than 40% of the screen (1,100 px of room on your screen).",
+      "options": [
+        {
+          "id": "timeline-and-two-views",
+          "label": "Timeline on top, then Pads or Plan a launch",
+          "detail": "640 px. The timeline and the mission chosen always show; below them one of two views, the board or the four steps with the flat map"
+        },
+        {
+          "id": "one-scroll",
+          "label": "Everything in one long scroll, as the mock-up",
+          "detail": "640 px. Map, plan, board, timeline and steps one under another; you scroll to reach each"
+        },
+        {
+          "id": "wider",
+          "label": "Everything at once, wider",
+          "detail": "About 1,000 px, the board and the steps side by side; it covers half of the globe on your screen and is cut to 768 px at 1920 wide"
+        }
+      ],
+      "lean": "timeline-and-two-views",
+      "why": "The timeline is what ties a plan to the pads, so it stays in view; two views keep each part whole without a long scroll or hiding the globe",
+      "from": "docs/development/launch-control.md",
+      "slices": [
+        "lc-s5"
+      ],
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "lc-s5-colony-board",
+      "question": "What should launch control do when you go between the world map and a colony's map with it open?",
+      "context": "On a colony's map it is the narrow board you chose (card lc-colony-board). One window can be both.",
+      "options": [
+        {
+          "id": "follow-the-view",
+          "label": "Change with the view",
+          "detail": "On a colony's map it becomes that colony's narrow board; back on the world, the whole panel, with your trial and chosen mission kept"
+        },
+        {
+          "id": "close",
+          "label": "Close when its view is left",
+          "detail": "Each opens afresh from its own buttons; a trial in progress is lost on leaving the world map"
+        },
+        {
+          "id": "stay-whole",
+          "label": "Stay as it was opened",
+          "detail": "The whole panel stays on a colony's map too, covering more of it"
+        }
+      ],
+      "lean": "follow-the-view",
+      "why": "Nothing you were planning is lost on a quick look at a colony, and on the colony map it takes no more room than you chose",
+      "from": "docs/development/launch-control.md",
+      "slices": [
+        "lc-s5"
+      ],
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "lc-s5-arrows",
+      "question": "Who should the arrow keys move while launch control is open?",
+      "context": "The game reads the arrow keys for its camera as well as the window. A window may stop the camera, and it can do so only while the mouse is over it.",
+      "options": [
+        {
+          "id": "mouse-over-panel",
+          "label": "The panel's while the mouse is over it",
+          "detail": "Over the panel, the arrows move the chosen pad or turn the heading, and the camera stands still; elsewhere the camera has them"
+        },
+        {
+          "id": "always-panel",
+          "label": "Always the panel's while it is open",
+          "detail": "The camera stands still with the arrows (and dragging the globe stops) for as long as it is open"
+        },
+        {
+          "id": "both",
+          "label": "Both, as the old planner",
+          "detail": "The arrows turn the heading and move the camera at the same time"
+        }
+      ],
+      "lean": "mouse-over-panel",
+      "why": "The keyboard works the panel when you are working the panel, and the camera is never stuck",
+      "from": "docs/development/launch-control.md",
+      "slices": [
+        "lc-s5"
+      ],
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "lc-s5-number-keys",
+      "question": "Should number keys pick pads on the board?",
+      "context": "The game's speed buttons take 1, 2 and 3 before any window sees them (read in its code), so 1 to 3 can never pick a pad. The Fleet tab's board has the same problem, reasoned, not seen.",
+      "options": [
+        {
+          "id": "no-number-keys",
+          "label": "No number keys; arrows and Enter",
+          "detail": "The keys stay the game's speeds; pads are picked by the arrows, Enter and the mouse"
+        },
+        {
+          "id": "four-to-nine",
+          "label": "Keys 4 to 9 only",
+          "detail": "The fourth to ninth pads by number; odd, and 4 is the game's fastest speed in dev mode"
+        },
+        {
+          "id": "take-the-keys",
+          "label": "Take 1 to 9 from the speed buttons while it is open",
+          "detail": "A patch on the game's time controls; you lose the speed keys while it is open"
+        }
+      ],
+      "lean": "no-number-keys",
+      "why": "Changing the game's speed by a key you meant for a pad is worse than not having the key",
+      "from": "docs/development/launch-control.md",
+      "slices": [
+        "lc-s5"
+      ],
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "lc-s5-world-button",
+      "question": "Where should the world map's button for launch control go?",
+      "context": "LC15 asks for one on the world map. You chose no button on the bottom bar (card lc-colony-board).",
+      "options": [
+        {
+          "id": "play-settings-row",
+          "label": "In the small buttons at the world map's foot",
+          "detail": "Beside the game's own map toggles, where our territory toggle already is"
+        },
+        {
+          "id": "tab-only",
+          "label": "No button of its own",
+          "detail": "It opens from a silo, a satellite, the passes window and a home's tab"
+        },
+        {
+          "id": "bottom-bar",
+          "label": "On the bottom bar after all",
+          "detail": "A main button, as the Fleet tab has; against your earlier answer"
+        }
+      ],
+      "lean": "play-settings-row",
+      "why": "It is where world map tools already live, and our existing hook there takes another button without a second patch",
+      "from": "docs/development/launch-control.md",
+      "slices": [
+        "lc-s5"
+      ],
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "lc-s5-one-go",
+      "question": "Should lc-s5 be built in one session or in two pieces?",
+      "context": "It is large: the board, the timeline, the tab and the narrow board, then the four steps and the flat map, and the old planner taken out.",
+      "options": [
+        {
+          "id": "one-session",
+          "label": "One session, one version",
+          "detail": "No version ever ships with both screens, as your answer to lc-old-planner asked"
+        },
+        {
+          "id": "two-pieces",
+          "label": "Two pieces, two sessions",
+          "detail": "The board, timeline and tab first; the steps second. The old planner stays between them for planning"
+        }
+      ],
+      "lean": "one-session",
+      "why": "You chose to replace the planner outright, and two pieces would ship a version with both",
+      "from": "docs/development/launch-control.md",
+      "slices": [
+        "lc-s5"
+      ],
+      "asked": "2026-12-22"
     }
   ]
 }
