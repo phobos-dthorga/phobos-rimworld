@@ -7,7 +7,8 @@ each slice's plan asks its own cards since. Every slice waits on a go, and each 
 added for it (LC6a), and four `lc-s1-` cards asked; **the owner answered all four as leaned on 21 Dec 2026, and
 gave the go the same day, to be built in a session of its own**. Nothing is built.
 **`lc-s2` planned the same day** ([its plan](#lc-s2-planned)): launch points as one interface, missions saved in the Framework,
-a silo loaded for a mission through `lc-s1`'s chosen load, and six `lc-s2-` cards asked, answered on 21 Dec 2026. Nothing is built; it waits on a go.
+a silo loaded for a mission through `lc-s1`'s chosen load, and six `lc-s2-` cards asked, answered on 21 Dec 2026. Nothing is built; it has the owner's go (21 Dec 2026), as a session of
+its own, and waits on `lc-s1`.
 **`lc-s3` planned the same day** ([its plan](#lc-s3-planned)): the mail's map has two users (the mail and the calls windows), the
 Framework's present budgeted queue does not fit a picture, and the kit's names are all promised, so four `lc-s3-` cards were asked;
 **the owner answered all four the same day, each as leaned** ([the answers](#the-owners-answers-to-the-lc-s3-cards)). Nothing is built.
@@ -241,8 +242,8 @@ for a mission; the letters and messages of every launch; other mods' launchers, 
 
 #### lc-s2, planned
 
-Planned from the code as it stands, beside `lc-s1`'s plan, which it builds on [code]. **Nothing here is built**, and the slice waits on
-a go. Six questions the cards above did not settle were cards `lc-s2-*`, **answered by the owner on 21 Dec 2026**, five as the agent leaned
+Planned from the code as it stands, beside `lc-s1`'s plan, which it builds on [code]. **Nothing here is built**; the slice has
+the owner's go (21 Dec 2026) and waits on `lc-s1`. Six questions the cards above did not settle were cards `lc-s2-*`, **answered by the owner on 21 Dec 2026**, five as the agent leaned
 and one against it (`lc-s2-load-after`); [their answers](#lc-s2s-cards-answered) follow the table.
 
 **What it takes from `lc-s1`** (from that slice's planner, 20 Dec 2026): the pad numbers (LC1), a plan's fitted parts saved under
@@ -257,7 +258,7 @@ and one against it (`lc-s2-load-after`); [their answers](#lc-s2s-cards-answered)
 | LC7c | **Points are found from a register, never a search** [A] | Each map keeps a list of its launch points, added as one spawns and dropped as it goes; a hull's points come from the hull itself. Nothing scans a map |
 | LC8a | **A mission is saved in the Framework** [A] | `WorldComponent_PhobosMissions` keeps `PhobosMission` entries: its kind (a Def), the item and its parts, where from (a home's map, or a hull), a pin (a launch point, or none), its time, its order and its hold limit. An orbit mission adds its heading or slot. With the Radio removed, an orbit mission's item is gone, and the entry is dropped on load as the planner's are today |
 | LC9a | **`lc-s2` builds the kind Def, its worker and one kind: Orbit** [O, card `lc-s2-kinds`] | `PhobosMissionKindDef` with a `MissionWorker` class: what a point must hold, what its checks add, and the launch. Strike comes with `lc-s6`, which also adds its keys at the time (card `lc-strike-missions`); the landing party with `lc-s7`. Defence readiness is a bay kept loaded already (its "keep loaded"); as a mission it waits for the board |
-| LC10a | **The match, in order** | A pinned mission takes its pin or nothing. Otherwise: every point of its home or hull that holds its item with its parts (`SpacePlans.Matches`), whose checks pass, lowest number first. A plan from before `lc-s1` names no parts, and matches any package of its kind (LC4) |
+| LC10a | **The match, in order** | A pinned mission takes its pin or nothing. Otherwise: every point of its home or hull that holds its item with its parts (`SpacePlans.Matches`), whose checks pass, lowest number first. **Parts unknown and nothing fitted are two different things** (LC4, from `lc-s1`'s plan): a plan from before `lc-s1` has its parts unknown (null), and matches any package of its kind; an empty list matches only a package with nothing fitted. A mission saves and carries over the two apart |
 | LC11a | **A silo is loaded as fuel, so a mission sets its chosen load** [code; A] | A satellite silo takes its load through its refuelable comp, which ordinary refuelling fills (`CompPhobosLauncher.LoadedPayload` reads the fuel); the Framework's topping up fills only bays (`PhobosTopUp_LaunchBay`). So LC11 sets the silo's chosen load, `lc-s1`'s LC6a, on the lowest-numbered empty silo of its home whose chosen load is "any", and refuelling brings it. A silo whose load the player chose is never changed. **Only while "Top up machines" is on** [O, card `lc-s2-load-gate`]: with it off, the mission says no pad holds its package, and the player loads by hand. **After the launch the silo keeps the mission's kind** [O, card `lc-s2-load-after`, against the lean of "back to any"], so the next satellite of that kind goes there too, and the silo's Load button shows it as any choice of the player's would be; from then on a mission treats it as the player's own choice and never changes it. A bay is asked through its own chosen load and "keep loaded" (`CompPhobosLaunchBay.Choose`), with strikes, in `lc-s6` |
 | LC12a | **A hold, worked out** [A] | At its time a mission that finds no ready point notes when its hold began and its reason. Each look after (every 250 ticks) it tries the match again; past its limit it moves to the same time the next day, as today. Its message comes once as the hold begins, and once as it launches or gives up, never at every look. **The player sets the limit with a button on the plan's line** in the present planner's Plans view [O, card `lc-s2-limit-where`]: 0, 2, 6, 12 or 24 hours, 6 by default; the new screen takes it over in `lc-s5` |
 | LC13a | **A heading for the tube's satellite** [code; A] | `OrbitLoads.PutUp` stays as it is, since [stability](../modding/stability.md) keeps the kit's public names; a second hook beside it takes a heading and a slot, and an orbit mission fires a tube through it. From a hull, the mission's tile is where she is at the time, checked then; her patrol box is `lc-s7`'s (LC28). Her own button still calls the first hook, with a random heading |
@@ -602,7 +603,7 @@ In `config/designs/lc.json`. Each is its own session.
 | Slice | What | Rows | Waits on |
 | --- | --- | --- | --- |
 | `lc-s1` | The silo fix, in the present planner; planned ([its plan](#lc-s1-planned)) | LC1 to LC6b | Go given 21 Dec 2026; its own session |
-| `lc-s2` | Launch points and missions, in the Framework; planned ([its plan](#lc-s2-planned)) | LC7 to LC14b | A go; `lc-s1` |
+| `lc-s2` | Launch points and missions, in the Framework; planned ([its plan](#lc-s2-planned)) | LC7 to LC14b | Go given 21 Dec 2026, as its own session; `lc-s1` |
 | `lc-s3` | The kit map and the spare-time budget; the mail moved onto it ([planned](#lc-s3-planned)) | LC38 to LC44 | A go |
 | `lc-s4` | The other kit pieces (`lc-s4.1`), then the Fleet tab's Board view on them (`lc-s4.2`); planned ([its plan](#lc-s4-planned)) | LC32 to LC36, LC37a | Go given 20 Dec 2026; each piece its own session, `lc-s4.2` after `lc-s4.1` |
 | `lc-s5` | The panel beside the globe and its short tab, the board, the timeline and the Orbit flow; the old planner retired; the kit map's names promised; every list on the kit (LC37) | LC15 to LC22, LC37 | A go; `lc-s2`, `lc-s3`, `lc-s4` |
