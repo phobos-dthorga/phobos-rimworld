@@ -142,8 +142,22 @@ public class PhobosBillDef : Def
     /// <summary>What each role came to when the bill was last applied.</summary>
     [Unsaved]
     public List<BillRow> rows = new();
+    /// <summary>A copy of the cost this bill last wrote, to see whether another mod changed it afterwards.</summary>
+    [Unsaved]
+    List<ThingDefCountClass>? written;
 
     public virtual double Size => size;
+
+    /// <summary>
+    /// The shell is taken here, as the Defs are put together, before any mod's start-up code can add to the target's cost: another
+    /// mod that edits the same blueprint at start-up then never finds its additions in our shell, whichever runs first (Framework
+    /// 0.846.1). Vehicle Framework has given a generated blueprint its cost by now.
+    /// </summary>
+    public override void ResolveReferences()
+    {
+        base.ResolveReferences();
+        if (target?.costList != null) shell ??= PartsBills.Copy(target.costList);
+    }
 
     /// <summary>Works the bill out and writes it to the target. A subclass with more to fill (a vehicle's upgrades) adds to this.</summary>
     public virtual void Apply(bool othersAllowed)
@@ -152,7 +166,12 @@ public class PhobosBillDef : Def
         shell ??= PartsBills.Copy(target.costList);
         rows.Clear();
         target.costList = PartsBills.Resolve(shell, parts, Size, tags, othersAllowed, rows);
+        written = PartsBills.Copy(target.costList);
     }
+
+    /// <summary>Whether the target's cost is no longer what this bill wrote: another mod changed it after the bill was applied.</summary>
+    public bool ChangedSinceWritten() =>
+        target != null && written != null && !BuildBillRule.SameCost(PartsBills.Lines(written), PartsBills.Lines(target.costList));
 
     /// <summary>More for the dev action's report than the build's roles: a subclass adds what else it filled.</summary>
     public virtual void AppendToReport(System.Text.StringBuilder text)

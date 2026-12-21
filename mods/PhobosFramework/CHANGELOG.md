@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.846.1] - 2026-12-22 - Draft
+
+Found 22 Dec 2026 by reading code, when Supplemental Framework for VTOL Vehicle's build of 21 Dec 2026 began writing engines, steel and
+vehicle parts into aircraft build costs at start-up (its EngineParts, SteelCosts and CostBalance). Our parts bills write the same blueprints.
+Recorded in docs/development/tie-in-register.md and docs/modding/mistakes.md. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Aircraft no longer cost two sets of engines with Supplemental Framework for VTOL Vehicle.** Its new build costs were added on top of
+  ours, so the Su-25, Prowler, Chinook, Caracal, Griffon, C-130 and C-295 asked for its jet engines beside our turbines, and the A-10 and
+  Harrier for extra steel and parts. Anything with a parts bill of ours now costs what that bill says, whichever mod loads first. The log
+  names each thing put back. Aircraft that have no bill of ours, such as the Hind and the Mongoose, keep that mod's costs.
+
+### Save compatibility
+
+- Safe both ways: build costs are worked out at each start, and nothing new is saved. A blueprint placed before the update keeps the
+  cost it was placed with.
+
+### Compatibility and limits
+
+- This works for any mod that changes our build costs at start-up, not only that one. A mod that changes them later, in play, is not
+  caught.
+
 ## [0.846.0] - 2026-12-22 - Draft
 
 Slice lc-s2 of launch control (docs/development/launch-control.md, LC7 to LC14b), on the owner's go of 21 Dec 2026 and their answers to its six

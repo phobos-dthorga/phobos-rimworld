@@ -33,7 +33,59 @@ public static class PartsBills
 
     public static bool OthersAllowed => FrameworkMod.Settings.billPartsSource == BillPartsSource.OthersWhereInstalled;
 
-    static PartsBills() => ApplyAll();
+    /// <summary>How many bills another mod's start-up code changed and were put back, at the last start.</summary>
+    public static int PutBack { get; private set; }
+
+    static PartsBills()
+    {
+        ApplyAll();
+        // Every mod's start-up code runs in one pass; this runs once it is over (Framework 0.846.1).
+        LongEventHandler.ExecuteWhenFinished(KeepOurs);
+    }
+
+    /// <summary>
+    /// A thing with a bill of ours costs what the bill says. Another mod whose start-up code adds to the same blueprint's cost (an engine
+    /// beside the one our bill already asks for, more steel) would otherwise have the player pay for both; a bill whose target changed
+    /// after it was written is worked out again from its shell, and the log names each. Things with no bill of ours keep the other
+    /// mod's changes. No mod is named: any that edits our targets is met the same way.
+    /// </summary>
+    static void KeepOurs()
+    {
+        PutBack = 0;
+        var names = new List<string>();
+        bool others = OthersAllowed;
+        foreach (PhobosBillDef bill in DefDatabase<PhobosBillDef>.AllDefsListForReading)
+        {
+            try
+            {
+                if (!bill.ChangedSinceWritten()) continue;
+                bill.Apply(others);
+                PutBack++;
+                string name = bill.target?.defName ?? bill.defName;
+                names.Add(name);
+                if (Seen.Wants("framework.bill-put-back")) Seen.Note("framework.bill-put-back", null, name);
+            }
+            catch (Exception e)
+            {
+                Logger.Error("The parts bill " + bill.defName + " could not be put back after another mod changed its cost.", e);
+            }
+        }
+        if (PutBack == 0) return;
+        CostListCalculator.Reset();
+        Logger.Info("Another mod changed the build cost of " + PutBack + " thing" + (PutBack == 1 ? "" : "s") + " our parts bills cost at start-up; each was put back to its bill, so nothing is paid for twice: " + string.Join(", ", names) + ".");
+    }
+
+    /// <summary>A cost as the game-free rules read it.</summary>
+    public static List<BillLine> Lines(List<ThingDefCountClass>? cost)
+    {
+        var lines = new List<BillLine>(cost?.Count ?? 0);
+        if (cost == null) return lines;
+        foreach (ThingDefCountClass line in cost)
+        {
+            if (line.thingDef != null) lines.Add(new BillLine(line.thingDef.defName, line.count));
+        }
+        return lines;
+    }
 
     /// <summary>Works out every bill again and writes it. Called once at start-up; a dev action may call it after a change of setting.</summary>
     public static void ApplyAll()
@@ -130,6 +182,7 @@ public static class PartsBills
         var text = new StringBuilder();
         text.Append(Applied).Append(" parts bill").Append(Applied == 1 ? "" : "s").Append(" applied");
         if (Failed > 0) text.Append(", ").Append(Failed).Append(" failed");
+        if (PutBack > 0) text.Append(", ").Append(PutBack).Append(" put back after another mod changed them at start-up");
         text.Append("; parts for building: ").Append(OthersAllowed ? "other mods' where installed" : "always our own").Append('.');
         foreach (PhobosBillDef bill in DefDatabase<PhobosBillDef>.AllDefsListForReading)
         {

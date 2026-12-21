@@ -116,4 +116,29 @@ public static class BuildBillRule
         foreach (BillLine line in parts) Add(line);
         return merged;
     }
+
+    /// <summary>
+    /// Whether two costs ask for the same things in the same amounts, whatever their order and however their lines are split. A line
+    /// of none counts as nothing. Used to see whether another mod changed a cost a bill wrote (Framework 0.846.1).
+    /// </summary>
+    public static bool SameCost(IEnumerable<BillLine> a, IEnumerable<BillLine> b)
+    {
+        Dictionary<string, int> Totals(IEnumerable<BillLine> lines)
+        {
+            var totals = new Dictionary<string, int>(StringComparer.Ordinal);
+            foreach (BillLine line in lines)
+            {
+                if (line.Count == 0) continue;
+                totals[line.Thing] = (totals.TryGetValue(line.Thing, out int count) ? count : 0) + line.Count;
+            }
+            return totals;
+        }
+        Dictionary<string, int> left = Totals(a), right = Totals(b);
+        if (left.Count != right.Count) return false;
+        foreach (KeyValuePair<string, int> line in left)
+        {
+            if (!right.TryGetValue(line.Key, out int count) || count != line.Value) return false;
+        }
+        return true;
+    }
 }

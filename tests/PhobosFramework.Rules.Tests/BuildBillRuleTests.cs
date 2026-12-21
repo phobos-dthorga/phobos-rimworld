@@ -131,6 +131,22 @@ public class BuildBillRuleTests
     }
 
     [Fact]
+    public void TheSameCostInAnotherOrderIsTheSame() =>
+        Assert.True(BuildBillRule.SameCost(
+            new[] { new BillLine("Steel", 300), new BillLine("EngineTurbine", 2) },
+            new[] { new BillLine("EngineTurbine", 1), new BillLine("Steel", 300), new BillLine("EngineTurbine", 1), new BillLine("Gold", 0) }));
+
+    [Fact]
+    public void AnotherModsEngineBesideOursIsAChange() =>
+        Assert.False(BuildBillRule.SameCost(
+            new[] { new BillLine("Steel", 300), new BillLine("EngineTurbine", 2) },
+            new[] { new BillLine("Steel", 300), new BillLine("EngineTurbine", 2), new BillLine("EngineJet", 2) }));
+
+    [Fact]
+    public void MoreSteelIsAChange() =>
+        Assert.False(BuildBillRule.SameCost(new[] { new BillLine("Steel", 300) }, new[] { new BillLine("Steel", 360) }));
+
+    [Fact]
     public void EmptyLinesAreLeftOut() =>
         Assert.Equal(new[] { new BillLine("Steel", 100) }, BuildBillRule.Merge(new[] { new BillLine("Steel", 100), new BillLine("Gold", 0) }, new[] { new BillLine("Tyre", 0) }));
 }

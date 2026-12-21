@@ -57,6 +57,7 @@ still waiting to be fixed when written up here.
 | A letter's "Yes" still works after what it asks about is gone, and then nothing happens | The answer never looks again at what it asks about | Grey the answer with the reason, and refuse in the service as well |
 | Something saved inside your object is `null` for a moment during a load, in a save from before you added it | The game reads a missing node as `null`, and your fallback runs only after the load | Make the fallback while loading, right after the `Scribe_Deep` line |
 | A building that should turn into another thing is simply gone | It was destroyed before the new thing was placed, and placing it failed | Take it off the map first, keep it, and put it back if placing fails; try again later |
+| A thing costs two engines, or steel on top of steel, with another mod active | Both mods write its cost at start-up, and the second adds to the first | Copy the XML cost in `ResolveReferences`, check again once all start-up code has run |
 | Each of several alike buildings ends up holding a different item, seemingly at random | Its "fuel" filter allows several items, and haulers bring whichever they reach first | Let the player choose what each building takes, and show what each holds |
 
 ## Red errors when another mod is missing
@@ -779,6 +780,23 @@ to it; a launch bay in D'thorga Framework does this with its chosen load. Show w
 by reading the code while planning the fix on 20 Dec 2026 ([launch control](../development/launch-control.md#lc6-what-was-found), LC6);
 nothing in play recorded which launch went wrong. Fixed in Radio 0.535.0 (LC6a): each silo has a **Load** button, a postfix on `FindBestFuel`
 searches again for the chosen kind alone, and each launch writes a line to the log, so the next wrong one can be traced.
+
+## A build cost two mods both write at start-up
+
+**What you see.** A thing costs more than either mod says: two kinds of engine where one is meant, or extra steel on top of a cost
+already worked out. Nothing appears in the log.
+
+**Why.** Each mod sets the cost in a class marked `[StaticConstructorOnStartup]`. The game runs all of these in one pass, in the order
+the mods' assemblies load. The second mod edits the list the first one wrote, adding its own engine beside the first mod's. Swap the
+order and it is just as wrong: the first mod now reads the second mod's additions as the XML cost, and adds its own on top.
+
+**The fix.** Take the cost from the XML before any start-up code runs, in your Def's `ResolveReferences`. Then, from your static
+constructor, queue a check with `LongEventHandler.ExecuteWhenFinished`. It runs once every mod's start-up code has finished: if
+the cost is not what you wrote, work it out again from your copy. Log what you put back, so the other author can see it.
+
+**Ours:** D'thorga Framework's parts bills for aircraft. The other mod was Supplemental Framework for VTOL Vehicle, after its update
+of 21 Dec 2026 began writing engines and steel into aircraft costs. The fault was found by reading both mods' code on 22 Dec 2026, and
+fixed in Framework 0.846.1.
 
 ## Catching these before players do
 
