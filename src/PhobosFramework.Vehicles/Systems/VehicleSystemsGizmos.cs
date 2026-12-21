@@ -92,6 +92,8 @@ internal sealed class VehicleSystemsGizmos
                 toggleAction = () => Window_PhobosVehicleSchematic.Toggle(comp),
             };
         }
+        // Framework 0.848.0 (slice fossor-s4): a land vehicle's firing position, laid out round where it stands.
+        if (DigIn.Offered(comp.Vehicle)) yield return DigIn.Button(comp.Vehicle);
         // Framework 0.252.0: a twin's fuel cross-feed.
         if (comp.SideTanks.Applies) yield return comp.SideTanks.Button();
         // Framework 0.568.0: a parked vehicle with an engine and a battery may idle to charge it (ParkedCharging).

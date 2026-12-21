@@ -1,6 +1,8 @@
 # The Fossor excavator, and the machines that work beside it (18 Dec 2026)
 
-**Status (20 Dec 2026):** slices F0 to F3 are built; F4 to F6 are not, and its own sounds are not made yet (slice fossor-s7). **F3 (20 Dec 2026,
+**Status (22 Dec 2026):** slices F0 to F4 are built; F5 and F6 are not, and its own sounds are not made yet (slice fossor-s7). **F4 (22 Dec 2026,
+Framework 0.848.0; [F4 as built](#f4-as-built-22-dec-2026))**: ditches, earth banks, firing pits with a vehicle's **Dig in**, and bunds that hold a
+burst fuel tank's burning pool (job 4), dug by hand or by the Fossor faster. **F3 (20 Dec 2026,
 Framework 0.813.0, Vehicles 0.170.0; [F3 as built](#f3-as-built-20-dec-2026))**: it knocks down buildings marked to deconstruct and tears up
 floors into a truck (job 3), lifts loose rock in reach into a truck, and has the quick coupler, the tool rack and four more tools (ditching
 bucket, ripper, grapple, demolition shear) on the owner's paid picks. F2 (19 Dec 2026, Framework 0.796.0, Vehicles 0.169.0;
@@ -128,7 +130,7 @@ Last, because these are new things on the map where the other three use what exi
 | --- | --- | --- |
 | **Ditch** | Slow to cross on foot; a wheeled vehicle must go round, a tracked one crosses slowly | Digging only |
 | **Earth bank** | Good cover, stops no one; needs the soil from a ditch or a pit beside it | Digging only |
-| **Firing position** | A three-sided bank a vehicle backs into: its sides are covered, its front and turret are not | Digging only |
+| **Firing position** | A three-sided bank a vehicle backs into: its sides are covered, its front and turret are not (as built: the bank runs along both sides and across the front, low enough for the turret to fire over it, the back open: [F4 as built](#f4-as-built-22-dec-2026)) | Digging only |
 | **Bund** | A low bank round tanks that holds a spill and a pool of fire inside it ([tank farm](tank-farm.md)) | Digging only |
 
 People can dig all four by hand at the ordinary rate. **The machine is faster, never the only way** [A].
@@ -303,7 +305,7 @@ The smallest of the five to build, and it draws on the generator set's parts.
 | **F1** (Framework half **built** 18 Dec 2026, 0.787.0: [as built](#f1-as-built-18-dec-2026); the vehicle waits for its pictures) | The vehicle, the bucket, digging by order (job 2) | It finishes a dock basin cell and a grave |
 | **F2** (**built** 19 Dec 2026, Framework 0.796.0, Vehicles 0.169.0: [as built](#f2-as-built-19-dec-2026)) | Quarrying and loading a Talus (job 1); the breaker and the auxiliary circuit | A marked hillside goes into trucks |
 | **F3** (**built** 20 Dec 2026, Framework 0.813.0, Vehicles 0.170.0: [as built](#f3-as-built-20-dec-2026)) | Quick coupler, rack, remaining tools; demolition (job 3); a bucket gathering loose rock in reach (the owner's card fossor-loose-rock) | A ruin comes down into a truck |
-| **F4** | Ditches, banks, firing positions, bunds (job 4) | A raid meets a ditch |
+| **F4** (**built** 22 Dec 2026, Framework 0.848.0: [as built](#f4-as-built-22-dec-2026)) | Ditches, banks, firing positions, bunds (job 4) | A raid meets a ditch |
 | **F5** | World map: quarry halts and contracts ([road work](vehicle-road-work.md)), and world industry's mines ([world industry](world-industry.md)) | A contract names it |
 | **F6** (after F4) | Raiders who dig, behind its setting | A sapper raid brings one |
 
@@ -399,7 +401,56 @@ processor beside the game, "Yes, run it now".
 
 **Other factions' vehicles:** a captured Fossor keeps its rack and its tools; a raider's does none of this, as no raid runs a dig (F6).
 
-**Not yet:** the coupler's and rack's own icons (local, queued); the rack drawn on the house; the auger and compactor; job 4 (F4).
+**Not yet:** the coupler's and rack's own icons (local, queued); the rack drawn on the house; the auger and compactor. Job 4 came with F4.
+
+## F4 as built (22 Dec 2026)
+
+**Framework 0.848.0.** Built by the agent on the owner's go of 20 Dec 2026 ("Go for F3 and F4 (F3's session builds now; F4 follows after F3, as
+its own session)"; done when a raid meets a ditch). No card or pick names it. Every figure is [A] unless marked, measured against the game's
+sandbags (300 hit points, path cost 42, cover 0.6, 180 work and 5 cloth [code]).
+
+**Gotchas first:**
+
+- **Wheeled vehicles cannot cross a ditch or an earth bank, the player's own included** [A]. A colony that rings itself with a ditch must leave its
+  trucks a gap or a bridge. Tracked ones crawl across.
+- **A bank needs a ditch or a firing pit beside it** (side or corner, dug or only ordered): the design's "needs the soil from a ditch or a pit
+  beside it", as a placement rule. A bund does not: it is low, scraped from the ground inside it [A].
+- **A ditch and a firing pit are laid over the ground, as a floor is**, so the game's own **Remove floor** fills them in again, and the Fossor's
+  floor-tearing does it too. The dock basin, by contrast, takes the ground's place.
+- **What a bund holds is the burst's burning pool**, not the slow leak: a holed tank's puddles already lie at its foot (TF4). With a bund closed round
+  the tank, the burst's flame and its spilt fuel reach only the ground inside the bund, as far as they would have reached anyway.
+
+| Piece | Where | What it does |
+| --- | --- | --- |
+| The pieces | `mods/PhobosFramework/Common/Defs/Phobos/Framework/Earthworks.xml`, on the game's **Security** tab | **Ditch** (terrain, layered): path cost 40, 600 work. **Earth bank**: cover 0.65, 600 hit points, path cost 50, pass-through, 900 work, must touch a ditch or pit. **Firing pit** (terrain, layered): path cost 6, 600 work. **Bund**: cover 0.3, 400 hit points, path cost 25, 400 work. All on diggable ground, nothing hauled, nothing given back, no research. Listed in the digging list (`Digging.xml`), so the Fossor works their orders as a grave's |
+| What each is | `PhobosEarthworkExtension` (`src/PhobosFramework/Machines/Earthworks.cs`) | Data on the Def: `wheeledCost` and `trackedCost` for vehicles, `givesSpoil` (ditch, pit), `needsSpoil` (bank), `holdsSpill` (bank, bund). Another mod's earthwork joins with the same extension |
+| Vehicles meeting them | `EarthworkCrossing` (`src/PhobosFramework.Vehicles/Dig/Earthworks.cs`) | At start-up, every vehicle design of any mod gets a cost for each earthwork in Vehicle Framework's own tables (`customTerrainCosts`, `customThingCosts`), which its path grids read for each map [code]: nothing runs in play. Tracked or wheeled is read from the design's part names, as the thrown track and burning tyres read it. Ditch: wheeled 10000 (no way through), tracked 80. Bank: wheeled 10000, tracked 120. Bund: wheeled 60, tracked 30. A cost the vehicle's own Def gives is left as its author wrote it |
+| The bank's soil | `PlaceWorker_PhobosSpoilBeside` | A bank may be laid out only on a cell touching (8 ways) a ditch or a pit, its terrain or its blueprint or frame |
+| A vehicle's firing position | `DigIn`, the **Dig in** button on a land vehicle of ours; `EarthworkRule.FiringPosition` (tests: `EarthworkRuleTests`) | Pit blueprints under the vehicle as it stands, then bank blueprints round its two sides and its front, corners included, one cell out; the back left open. Cells that cannot take an order are passed over and counted in the message. Greyed while the vehicle moves. Cover comes from the bank, as the game's cover (and Combat Extended's heights) give it; the pit itself changes no figure |
+| The bund's hold | `Earthworks.Held`, `EarthworkRule.Held` (tests); `CompPhobosPlantBreaches` | Liquid runs from the tank's footprint cell to cell side by side (as the game's rooms join), stopped by a bund, a bank or anything filling a cell whole (a wall, rock, another tank); held if it reaches neither the map's edge nor more than 900 cells. Destroyed with fuel in it, a bunded tank's flame explosion and its fuel puddles are given only the held cells within its radius (the game's own `overrideCells`). Its panel says "Inside a bund", looked at at most once an in-game hour; the burst message says the bund holds the pool. Dust from a silo is not held |
+| Raids meeting a ditch | `MapComponent_PhobosEarthworks` | Seen-in-play only: with the notes on, every 250 ticks it notes the first of the colony's enemies standing in a ditch (row 2944); with them off it costs a look at the setting |
+| Pictures | `scripts/art/draw_earthworks.py`; `Textures/Phobos/Framework/Earthworks/` | The bank's and bund's linked atlases, blueprints and menu icons, and the Dig in button, drawn by script as the pipes' atlases are, because sixteen tiles must meet exactly: a ridge of earth lit from the north, with clods, stones and grass from a fixed seed. The ditch and pit use the game's own mud and packed dirt surfaces by path, tinted, as the dock basin does |
+
+**The four questions.** It **lets** the player shape a raid's way in: a ditch to slow people and turn wheeled vehicles away, banks to fight from, a
+vehicle dug in hull-down, and bunds so a burst tank burns where it stands. It **stops** a ring of earthworks being free: every cell is work, a bank
+needs a ditch beside it, and the colony's own trucks are turned away by its own ditch. It **changes** what the Fossor and a colony's builders are for
+before a raid, and how a tank farm is laid out. It is **noticed by** raiders (on foot slower, in wheeled vehicles sent round; the game's and
+VehicleRaid Framework's raiders path by the same costs), the colony's own vehicles, the fire a burst tank starts, and the builders who dig.
+
+**Risk** [A]: low by the shared rule's grade. Nothing of the player's is lost; the one surprise, a ditch turning their own wheeled vehicles away,
+is seen on the map and in the piece's description. **No setting.** A bund only lowers a risk the tank farm already has.
+
+**Other factions' vehicles:** a raider's vehicle meets the costs as ours do, since they are on the design, whoever drives it. A firing position is
+the player's only: Dig in is on our vehicles' command bar. Raiders who dig wait for F6.
+
+**Who chose what:** the owner chose all four jobs (18 Dec 2026) and gave the go; every figure, the bank's placement rule, layering ditches over
+the ground so Remove floor fills them, wheeled vehicles being turned away by a bank, Dig in as the way to lay out a firing position, the bund
+holding the burst's pool, the pictures drawn by script and no setting are the agent's, for the owner to revise.
+
+**Not yet:** a tilting coupler (the design's "banks and ditches faster"); the pit lowering a vehicle's own height under Combat Extended; a ditch
+filling with rain.
+
+**Test rows** 2944 to 2947 in `docs/development/in-game-test-pass.md`.
 
 ## Who chose what
 

@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Earthworks for defence (D'thorga Framework 0.848.0; docs/development/vehicle-excavator.md, "4. Earthworks for defence", slice fossor-s4): a ditch,
+    an earth bank, a firing position's pit and a bund. Each is an ordinary build order on ground that can be dug, with nothing to haul, listed in the
+    digging list (Digging.xml), so colonists dig it by hand at the ordinary rate and a digging machine works the same order faster: the machine is
+    faster, never the only way.
+
+    PhobosEarthworkExtension says what each does beyond its path cost: wheeledCost and trackedCost are what a vehicle pays to cross it (10000 sends it
+    round), set at start-up for every vehicle design of any mod by whether it runs on tracks; givesSpoil marks the ground a bank is thrown up from;
+    needsSpoil the bank that needs it beside it; holdsSpill what a spill cannot run through, so a bund closed round a fuel tank holds its burning pool.
+
+    Every figure is authored [A], measured against the game's sandbags (300 hit points, path cost 42, cover 0.6, 180 work and 5 cloth): a bank is
+    earth a man's height, better cover and twice as hard to knock down, but slow to throw up with nothing brought to it. The terrains use the game's
+    own surfaces by path, as the dock basin does; the banks' pictures are drawn by scripts/art/draw_earthworks.py, every shape ours.
+  -->
+
+  <!-- A ditch: dug where the ground can be dug, laid over it so that Remove floor fills it in again. Slow to cross on foot; a wheeled vehicle goes
+       round, a tracked one crosses slowly. Its soil is what an earth bank beside it is thrown up from. -->
+  <TerrainDef>
+    <defName>PhobosEarthwork_Ditch</defName>
+    <label>ditch</label>
+    <description>A trench dug into the ground. People scramble through it slowly, a wheeled vehicle cannot cross it and must go round, and a tracked one crawls across. Its soil is what an earth bank beside it is built from. Mark it with Remove floor to fill it in again.</description>
+    <texturePath>Terrain/Surfaces/Mud</texturePath>
+    <color>(92,74,58)</color>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>335</renderPrecedence>
+    <layerable>true</layerable>
+    <pathCost>40</pathCost>
+    <fertility>0</fertility>
+    <affordances>
+      <li>Walkable</li>
+    </affordances>
+    <terrainAffordanceNeeded>Diggable</terrainAffordanceNeeded>
+    <statBases>
+      <WorkToBuild>600</WorkToBuild>
+      <Beauty>-3</Beauty>
+    </statBases>
+    <constructEffect>ConstructDirt</constructEffect>
+    <designationCategory>Security</designationCategory>
+    <uiOrder>2100</uiOrder>
+    <canEverTerraform>false</canEverTerraform>
+    <modExtensions>
+      <li Class="Phobos.Framework.Machines.PhobosEarthworkExtension">
+        <wheeledCost>10000</wheeledCost>
+        <trackedCost>80</trackedCost>
+        <givesSpoil>true</givesSpoil>
+      </li>
+    </modExtensions>
+  </TerrainDef>
+
+  <!-- A firing position's pit: the ground under a vehicle dug down, so its hull sits low. Usually laid out with Dig in on the vehicle itself, which puts
+       an earth bank round its sides and front from this soil. Shallow and ramped at the back: a vehicle drives in and out of it as over any ground. -->
+  <TerrainDef>
+    <defName>PhobosEarthwork_FiringPit</defName>
+    <label>firing pit</label>
+    <description>A shallow pit dug for a vehicle to fight from, its back sloped so it can drive in and out. Its soil is what the earth bank round it is built from. A vehicle's Dig in button lays out the pit under it and a bank along its sides and front. Mark it with Remove floor to fill it in again.</description>
+    <texturePath>Terrain/Surfaces/PackedDirt</texturePath>
+    <color>(116,96,76)</color>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>334</renderPrecedence>
+    <layerable>true</layerable>
+    <pathCost>6</pathCost>
+    <fertility>0</fertility>
+    <affordances>
+      <li>Walkable</li>
+    </affordances>
+    <terrainAffordanceNeeded>Diggable</terrainAffordanceNeeded>
+    <statBases>
+      <WorkToBuild>600</WorkToBuild>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <constructEffect>ConstructDirt</constructEffect>
+    <designationCategory>Security</designationCategory>
+    <uiOrder>2102</uiOrder>
+    <canEverTerraform>false</canEverTerraform>
+    <modExtensions>
+      <li Class="Phobos.Framework.Machines.PhobosEarthworkExtension">
+        <givesSpoil>true</givesSpoil>
+      </li>
+    </modExtensions>
+  </TerrainDef>
+
+  <!-- The earth banks' shared figures: soil heaped up on ground that can be dug, nothing to haul, nothing given back when it is taken down. -->
+  <ThingDef Name="PhobosEarthworkBankBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCostIgnoreRepeat>true</pathCostIgnoreRepeat>
+    <castEdgeShadows>true</castEdgeShadows>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <selectable>true</selectable>
+    <drawerType>MapMeshOnly</drawerType>
+    <terrainAffordanceNeeded>Diggable</terrainAffordanceNeeded>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <filthLeaving>Filth_Dirt</filthLeaving>
+    <soundImpactDefault>BulletImpact_Ground</soundImpactDefault>
+    <constructEffect>ConstructDirt</constructEffect>
+    <repairEffect>ConstructDirt</repairEffect>
+    <designationCategory>Security</designationCategory>
+    <drawStyleCategory>Defenses</drawStyleCategory>
+    <building>
+      <isInert>true</isInert>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
+  <!-- An earth bank: good cover that stops no one, thrown up from the soil of a ditch or a pit beside it. -->
+  <ThingDef ParentName="PhobosEarthworkBankBase">
+    <defName>PhobosEarthwork_Bank</defName>
+    <label>earth bank</label>
+    <description>A bank of earth heaped up as cover, about chest high: better cover than sandbags and harder to knock down, though anyone can climb over it. It is thrown up from the soil of a ditch or a firing pit, so it can only be laid out beside one, dug or still to be dug. A wheeled vehicle cannot cross it; a tracked one climbs over slowly. It gives nothing back when taken down.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/Earthworks/EarthBank_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <linkType>Basic</linkType>
+      <linkFlags>
+        <li>Custom10</li>
+      </linkFlags>
+    </graphicData>
+    <uiIconPath>Phobos/Framework/Earthworks/EarthBank_MenuIcon</uiIconPath>
+    <pathCost>50</pathCost>
+    <fillPercent>0.65</fillPercent>
+    <staticSunShadowHeight>0.25</staticSunShadowHeight>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <WorkToBuild>900</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-8</Beauty>
+    </statBases>
+    <building>
+      <blueprintGraphicData>
+        <texPath>Phobos/Framework/Earthworks/EarthBank_Blueprint_Atlas</texPath>
+      </blueprintGraphicData>
+    </building>
+    <placeWorkers>
+      <li>Phobos.Framework.Machines.PlaceWorker_PhobosSpoilBeside</li>
+    </placeWorkers>
+    <uiOrder>2101</uiOrder>
+    <modExtensions>
+      <li Class="Phobos.Framework.Machines.PhobosEarthworkExtension">
+        <wheeledCost>10000</wheeledCost>
+        <trackedCost>120</trackedCost>
+        <needsSpoil>true</needsSpoil>
+        <holdsSpill>true</holdsSpill>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- A bund: a low bank round tanks, scraped up from the ground inside it, that holds a spill and a pool of fire within it (tank-farm.md). -->
+  <ThingDef ParentName="PhobosEarthworkBankBase">
+    <defName>PhobosEarthwork_Bund</defName>
+    <label>bund</label>
+    <description>A low bank of earth scraped up round fuel tanks. Closed all the way round, it holds what a holed tank spills: if a tank bursts into flame, the burning pool stays inside the bund instead of spreading across the ground. It is low cover, people step over it, and vehicles cross it slowly. It gives nothing back when taken down.</description>
+    <graphicData>
+      <texPath>Phobos/Framework/Earthworks/Bund_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <linkType>Basic</linkType>
+      <linkFlags>
+        <li>Custom10</li>
+      </linkFlags>
+    </graphicData>
+    <uiIconPath>Phobos/Framework/Earthworks/Bund_MenuIcon</uiIconPath>
+    <pathCost>25</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <staticSunShadowHeight>0.12</staticSunShadowHeight>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <WorkToBuild>400</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-4</Beauty>
+    </statBases>
+    <building>
+      <blueprintGraphicData>
+        <texPath>Phobos/Framework/Earthworks/Bund_Blueprint_Atlas</texPath>
+      </blueprintGraphicData>
+    </building>
+    <uiOrder>2103</uiOrder>
+    <modExtensions>
+      <li Class="Phobos.Framework.Machines.PhobosEarthworkExtension">
+        <wheeledCost>60</wheeledCost>
+        <trackedCost>30</trackedCost>
+        <holdsSpill>true</holdsSpill>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>

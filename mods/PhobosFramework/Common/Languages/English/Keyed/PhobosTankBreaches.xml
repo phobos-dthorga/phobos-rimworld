@@ -10,5 +10,8 @@
   <PhobosPlant_AlertLeaking>Tank leaking</PhobosPlant_AlertLeaking>
   <PhobosPlant_AlertLeakingDesc>These tanks and silos are holed and losing what they hold until they are repaired. A fuel tank's spill can catch fire, and a fuel tank destroyed with fuel in it bursts into flame. A cold sphere's oxygen makes fires near it burn fiercer. Hot asphalt sets hard where it runs, and a silo's goods lie about as dust.</PhobosPlant_AlertLeakingDesc>
   <PhobosPlant_TankBurst>The {BUILDING} burst into flame with the {GOOD} it held.</PhobosPlant_TankBurst>
+  <!-- Framework 0.848.0 (slice fossor-s4): a bund closed round a fuel tank holds its spill and its fire. -->
+  <PhobosPlant_TankBurstHeld>The {BUILDING} burst into flame with the {GOOD} it held. Its bund holds the burning pool inside it.</PhobosPlant_TankBurstHeld>
+  <PhobosPlant_Bunded>Inside a bund: if it bursts, the burning pool stays within the bund.</PhobosPlant_Bunded>
   <PhobosPlant_SphereSplit>The {BUILDING} split, and its {GOOD} boiled away at once. Fires near it burn fiercer.</PhobosPlant_SphereSplit>
 </LanguageData>

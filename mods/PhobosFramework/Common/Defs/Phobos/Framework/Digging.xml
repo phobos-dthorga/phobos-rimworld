@@ -59,6 +59,11 @@
     <!-- A grave is dug: a machine digs the plot, and burying stays people's work. -->
     <dug>
       <li>Grave</li>
+      <!-- Framework 0.848.0 (slice fossor-s4, "4. Earthworks for defence"): the earthworks, Earthworks.xml. -->
+      <li>PhobosEarthwork_Ditch</li>
+      <li>PhobosEarthwork_FiringPit</li>
+      <li>PhobosEarthwork_Bank</li>
+      <li>PhobosEarthwork_Bund</li>
     </dug>
     <!-- Every terrain the game counts as diggable, by kind; another mod's diggable soil reads as soil, and anything else as soft stone. -->
     <diggableOtherwise>PhobosGround_Soil</diggableOtherwise>

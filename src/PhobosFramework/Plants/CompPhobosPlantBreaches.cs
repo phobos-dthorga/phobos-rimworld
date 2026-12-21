@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Phobos.Framework.Environment;
+using Phobos.Framework.Machines;
 using Phobos.Framework.Rules;
 using RimWorld;
 using Verse;
@@ -95,6 +96,8 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
     {
         var text = new StringBuilder();
         foreach (string line in Lines()) text.AppendLine(line);
+        // Framework 0.848.0 (slice fossor-s4): a bund closed round a fuel tank says so, as the place to look before a fire.
+        if (SpillsLiquid && Bunded()) text.AppendLine("PhobosPlant_Bunded".Translate());
         return text.ToString().TrimEndNewlines();
     }
 
@@ -188,8 +191,15 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
                 double radius = StoreBreachRule.BurstRadius(held, breach);
                 if (radius <= TankBurstLeast) continue;
                 ThingDef? filth = DefDatabase<ThingDef>.GetNamedSilentFail(breach.spill);
-                GenExplosion.DoExplosion(centre, map, (float)radius, DamageDefOf.Flame, null, preExplosionSpawnThingDef: filth, preExplosionSpawnChance: filth == null ? 0f : 1f);
-                Tell("PhobosPlant_TankBurst".Translate(Parent.LabelShort.Named("BUILDING"), what.Named("GOOD")), centre, map);
+                // Framework 0.848.0 (slice fossor-s4): a bund closed round it holds the burning pool, as a real bund is built to: the flame and its
+                // spill reach only the ground inside it, as far as they would have reached anyway. A dry store's dust is not a pool, and is not held.
+                List<IntVec3>? pool = breach.dry ? null : HeldCells(map, centre, radius);
+                GenExplosion.DoExplosion(centre, map, (float)radius, DamageDefOf.Flame, null, preExplosionSpawnThingDef: filth, preExplosionSpawnChance: filth == null ? 0f : 1f,
+                    overrideCells: pool);
+                Tell((pool != null ? "PhobosPlant_TankBurstHeld" : "PhobosPlant_TankBurst").Translate(Parent.LabelShort.Named("BUILDING"), what.Named("GOOD")), centre, map);
+                // Seen in play (row 2947): a bund held a burst tank's pool, with how many cells it kept to.
+                if (pool != null && Seen.Wants("framework.bund-held", Parent))
+                    Seen.Note("framework.bund-held", Parent, Parent.def.defName, null, new[] { new KeyValuePair<string, double>("cells", pool.Count), new KeyValuePair<string, double>("radius", radius) });
                 // Seen in play (row 2643, part "burst"): a fuel tank destroyed with fuel in it, with how much and how far.
                 if (Seen.Wants("framework.tank-burst", Parent))
                     Seen.Note("framework.tank-burst", Parent, Parent.def.defName, null, new[] { new KeyValuePair<string, double>("kg", held), new KeyValuePair<string, double>("radius", radius) });
@@ -204,6 +214,37 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
             }
         }
     }
+
+    /// <summary>The cells a burst reaches inside a bund closed round the building, or null when none holds it: those within its radius of the middle.</summary>
+    List<IntVec3>? HeldCells(Map map, IntVec3 centre, double radius)
+    {
+        if (!Earthworks.Held(Parent.OccupiedRect(), map, out List<IntVec3> inside)) return null;
+        float reach = (float)(radius * radius);
+        var cells = new List<IntVec3>(inside.Count);
+        foreach (IntVec3 cell in inside)
+        {
+            if (cell.DistanceToSquared(centre) <= reach) cells.Add(cell);
+        }
+        return cells.Count > 0 ? cells : null;
+    }
+
+    /// <summary>How long a look at its bund stands, in ticks: banks are dug and knocked down over hours, not ticks.</summary>
+    const int BundLookTicks = 2500;
+    // Whether a bund closes round it, as the last look found, and when that was: worked out again after BundLookTicks, so not saved.
+    bool bunded;
+    int bundLookedTick = -BundLookTicks;
+
+    /// <summary>Whether a bund closes round it now: the inspect line's, looked at no more than once an in-game hour.</summary>
+    bool Bunded()
+    {
+        int now = Find.TickManager.TicksGame;
+        if (now - bundLookedTick < BundLookTicks) return bunded;
+        bundLookedTick = now;
+        return bunded = Parent.Spawned && Earthworks.Held(Parent.OccupiedRect(), Parent.Map, out _);
+    }
+
+    /// <summary>Whether any store of it spills a liquid a bund would hold (not dust).</summary>
+    bool SpillsLiquid => comp?.Run is { } plant && plant.Spec.vessels.Exists(v => v.breach is { kind: BreachKind.Spills, dry: false });
 
     /// <summary>A burst smaller than this, cells, is no burst: a few kilograms left in the bottom.</summary>
     const double TankBurstLeast = 0.5;

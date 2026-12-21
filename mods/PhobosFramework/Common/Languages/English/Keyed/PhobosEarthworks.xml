@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Earthworks for defence (Framework 0.848.0; docs/development/vehicle-excavator.md, "4. Earthworks for defence"). -->
+  <PhobosEarthwork_NeedsSpoil>An earth bank is built from the soil of a ditch or a firing pit beside it: lay one out next to it first.</PhobosEarthwork_NeedsSpoil>
+</LanguageData>

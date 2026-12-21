@@ -40,7 +40,8 @@
       "touches": ["src/PhobosFramework.Vehicles/Dig/", "src/PhobosFramework/Machines/Digging.cs", "src/PhobosFramework/Rules/DigRule.cs", "mods/PhobosFramework/Common/Defs/Phobos/Framework/Digging.xml", "record: docs/development/vehicle-excavator.md"],
       "state": "firm",
       "go": {"date": "2026-12-20", "words": "Go for F3 and F4 (F3's session builds now; F4 follows after F3, as its own session)"},
-      "after": ["fossor-s3"]
+      "after": ["fossor-s3"],
+      "built": [{"mod": "D'thorga Framework", "version": "0.848.0"}]
     },
     {
       "id": "fossor-s7",

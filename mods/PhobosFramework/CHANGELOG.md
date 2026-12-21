@@ -4,6 +4,40 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.848.0] - 2026-12-22 - Draft
+
+Built as slice fossor-s4 of the Fossor excavator (docs/development/vehicle-excavator.md, "4. Earthworks for defence", F4 as built), on the owner's
+go of 20 Dec 2026 ("Go for F3 and F4"). Every figure, the bank's placement rule, Dig in and the bund's hold are the agent's, for the owner to
+revise. The bank's and bund's pictures are drawn by script; the ditch and the pit use the game's own ground textures. No setting is added, removed
+or given a new default.
+
+### Added
+
+- **Dig ditches and throw up earth banks before a raid.** Four earthworks on the Security tab, dug where the ground can be dug and costing only
+  the work: colonists dig them by hand, and a Fossor digs the same orders far faster. None needs research.
+- **A ditch** slows people crossing it, turns wheeled vehicles away, and lets tracked ones crawl over, raiders' vehicles as well as yours. Remove
+  floor fills it in again.
+- **An earth bank** is better cover than sandbags and twice as hard to knock down, though anyone can climb over it. It is built from the soil of
+  a ditch or a firing pit, so it is laid out beside one.
+- **Dig in**, on a land vehicle's command bar, lays out a firing position round it where it stands: a pit under it and a bank along its sides
+  and front, its back left open to drive out.
+- **A bund** is a low bank round fuel tanks. Closed all the way round, it keeps a burst tank's burning pool inside it, and the tank's panel says
+  when it stands inside one.
+
+### Compatibility and limits
+
+- Every vehicle design, from any mod, is given its cost to cross a ditch, a bank and a bund at start-up, by whether it runs on tracks or wheels;
+  a cost its own author set is kept. A colony ringed by a ditch must leave its own trucks a way out.
+
+### For modders
+
+- **PhobosEarthworkExtension** on a TerrainDef or ThingDef makes it an earthwork: wheeledCost and trackedCost for vehicles, givesSpoil,
+  needsSpoil (with PlaceWorker_PhobosSpoilBeside) and holdsSpill. EarthworkRule holds the bund's fill and a firing position's cells, game-free.
+
+### Save compatibility
+
+- Safe to add. Fill ditches in and take banks down before removing the mod.
+
 ## [0.847.0] - 2026-12-22 - Draft
 
 Built toward slice lc-s5 of launch control (docs/development/launch-control.md, LC14b, LC15, LC18, LC20, LC21), on the owner's go of 22 Dec 2026: the

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A vehicle's firing position (Framework 0.848.0; docs/development/vehicle-excavator.md, "4. Earthworks for defence"). -->
+  <PhobosEarthwork_DigIn_Label>Dig in</PhobosEarthwork_DigIn_Label>
+  <PhobosEarthwork_DigIn_Desc>Lay out a firing position round this vehicle where it stands: a pit under it, and an earth bank along both its sides and across its front, with the back left open so it can drive out. Colonists dig it by hand, or a digging machine digs it faster. Park it facing the enemy first.</PhobosEarthwork_DigIn_Desc>
+  <PhobosEarthwork_DigInMoving>It must stand still to be dug in.</PhobosEarthwork_DigInMoving>
+  <PhobosEarthwork_DugIn>A firing position is laid out round the {VEHICLE}: {LAID} cells to dig.</PhobosEarthwork_DugIn>
+  <PhobosEarthwork_DugInSome>A firing position is laid out round the {VEHICLE}: {LAID} cells to dig, and {PASSED} left out where rock, water or something built stands.</PhobosEarthwork_DugInSome>
+  <PhobosEarthwork_AlreadyDugIn>The {VEHICLE} already has its firing position laid out or dug where it stands.</PhobosEarthwork_AlreadyDugIn>
+</LanguageData>

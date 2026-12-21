@@ -6,7 +6,7 @@ floors, many times faster than a team with shovels, and loads what it digs into 
 
 ## Read this first (gotchas)
 
-- **It works what you have marked, nothing else.** Lay out a grave or the dry dock's basin, mark rock to **Mine**, mark walls to
+- **It works what you have marked, nothing else.** Lay out a grave, the dry dock's basin or [earthworks](#earthworks-for-defence) (ditches, banks, firing pits, bunds), mark rock to **Mine**, mark walls to
   **Deconstruct** or floors to **Remove floor**, then press **Dig marked ground**. It finds the nearest order, drives until the order is in
   reach of its arm, works all it can reach from there, and moves on.
 - **Park a tipper truck within reach of its arm** and a bucket loads what comes away into it: rock, and the blocks and steel a wall gives
@@ -56,6 +56,24 @@ Each cell's ground decides how fast the bucket digs and how fast its teeth wear.
 **Changing a tool:** press **Change tool** and choose one. Without a quick coupler a hauler brings it to the machine and builders fit it,
 leaving the old tool on the ground. With the **Quick coupler** upgrade and someone at the levers, the driver changes it from the seat in a
 few minutes, from the rack or off the ground within the arm's reach.
+
+## Earthworks for defence
+
+Four pieces on the **Security** tab, from D'thorga Framework. Each is dug where the ground can be dug and costs nothing but the work:
+colonists dig them by hand, and the Fossor digs the same orders far faster with **Dig marked ground**. None needs research.
+
+- **An earth bank must touch a ditch or a firing pit**, dug or still to be dug, side or corner: it is built from their soil. Lay the ditch
+  out first, then the bank beside it.
+- **Fill a ditch or a firing pit in again with Remove floor.** Banks and bunds are taken down with Deconstruct, and give nothing back.
+- **Wheeled vehicles cannot cross a ditch or an earth bank** and go round, yours and raiders' alike; tracked ones crawl across. Leave
+  your own trucks a way out.
+
+| Piece | What it does |
+| --- | --- |
+| **Ditch** | Slow to cross on foot. A wheeled vehicle must go round it; a tracked one crosses slowly |
+| **Earth bank** | Good cover, better than sandbags, and twice as hard to knock down; anyone can climb over it. Only beside a ditch or a firing pit |
+| **Firing pit** | The ground a vehicle fights from, dug down. Select a land vehicle parked facing the enemy and press **Dig in**: it lays out a pit under the vehicle and an earth bank along both its sides and across its front, with the back left open so it can drive out |
+| **Bund** | A low bank round fuel tanks. Closed all the way round, it holds what they spill: a tank that bursts into flame keeps its burning pool inside the bund. The tank's panel says when it stands inside one |
 
 ## The arm
 
