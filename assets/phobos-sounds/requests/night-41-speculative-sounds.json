@@ -1,0 +1,1498 @@
+[
+ {
+  "name": "n41-ballast-vent",
+  "engine": "sa3-sfx",
+  "seconds": 7,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "Ballast tank vents opening on a big submarine: a deep rush of air and bubbling water heard through a thick steel hull, fading as the tank fills. Dry and clean, no voices, no music. Not loud, not alarming. Length: 7 seconds",
+  "art_plan": {
+   "group": "submarine",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-ballast-blow",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "High pressure air blown into a submarine ballast tank: a long heavy roaring hiss pushing water out, heard inside the hull. Dry and clean, no voices, no music. Not loud, not alarming. Length: 8 seconds",
+  "art_plan": {
+   "group": "submarine",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-reactor-hum",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "The machinery space of a nuclear submarine: a deep, very steady low hum with soft circulating pumps. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "submarine",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-steam-turbine",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A large steam turbine turning reduction gears behind a bulkhead: a smooth low whirr and faint gear whine. Continuous, steady. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "submarine",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-quiet-running",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "Inside a silent submarine at slow speed: almost still air, a faint ventilation breath and water sliding past the steel hull. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "submarine",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-hatch-wheel",
+  "engine": "sa3-sfx",
+  "seconds": 5,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A heavy steel hatch wheel spun and tightened by hand: metal squeaking on a greased thread, then a solid stop. Dry and clean, no voices, no music. Not loud, not alarming. Length: 5 seconds",
+  "art_plan": {
+   "group": "submarine",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-periscope",
+  "engine": "sa3-sfx",
+  "seconds": 5,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A submarine periscope raised on its hydraulics: a smooth rising hydraulic hum and a soft thump at the top. Dry and clean, no voices, no music. Not loud, not alarming. Length: 5 seconds",
+  "art_plan": {
+   "group": "submarine",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-torpedo-door",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A torpedo tube bow door opening under water: a slow hydraulic grind and a dull metal clunk through the hull. Dry and clean, no voices, no music. Not loud, not alarming. Length: 6 seconds",
+  "art_plan": {
+   "group": "submarine",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-missile-hatch",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A very large thick missile tube hatch lifting on hydraulic rams: heavy low hum, a creak of steel, a deep final thud. Dry and clean, no voices, no music. Not loud, not alarming. Length: 8 seconds",
+  "art_plan": {
+   "group": "submarine",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-towed-array",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A winch paying out a thick cable from a drum: steady slow clicking and a soft electric motor. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds",
+  "art_plan": {
+   "group": "submarine",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-dry-dock-flood",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A huge concrete dry dock filling with water: a broad deep rush of water echoing between high walls. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "submarine",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-ice-scrape",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "Thick sea ice scraping slowly along the outside of a steel hull: long low groans and crackling. Dry and clean, no voices, no music. Not loud, not alarming. Length: 8 seconds",
+  "art_plan": {
+   "group": "submarine",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-silo-door",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A massive concrete silo door sliding open on rails: a deep electric rumble, grinding, and a heavy stop. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds",
+  "art_plan": {
+   "group": "launch",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-silo-hum",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "Inside a missile silo at rest: a low ventilation hum and faint electrical buzz in a deep concrete shaft. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "launch",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-key-turn",
+  "engine": "sa3-sfx",
+  "seconds": 3,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "One small metal key turned firmly in a heavy control panel lock: a crisp click and a spring return. Dry and clean, no voices, no music. Not loud, not alarming. Length: 3 seconds",
+  "art_plan": {
+   "group": "launch",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-guard-cover",
+  "engine": "sa3-sfx",
+  "seconds": 2,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A hinged plastic safety cover flipped up over a switch, then one solid toggle switch click. Dry and clean, no voices, no music. Not loud, not alarming. Length: 2 seconds",
+  "art_plan": {
+   "group": "launch",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-gyros-spin-up",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "Guidance gyroscopes spinning up: a thin whine rising smoothly in pitch and settling to a steady tone. Dry and clean, no voices, no music. Not loud, not alarming. Length: 8 seconds",
+  "art_plan": {
+   "group": "launch",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-umbilical-drop",
+  "engine": "sa3-sfx",
+  "seconds": 4,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A thick cable connector released and swinging away from a rocket: a sharp mechanical snap, a clatter, a small hiss. Dry and clean, no voices, no music. Not loud, not alarming. Length: 4 seconds",
+  "art_plan": {
+   "group": "launch",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-launch-far",
+  "engine": "sa3-sfx",
+  "seconds": 14,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A large rocket launched several kilometres away across open plains: a slow deep crackling roar that swells and fades into the distance. Dry and clean, no voices, no music. Not loud, not alarming. Length: 14 seconds",
+  "art_plan": {
+   "group": "launch",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-launch-below",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A missile leaving its silo heard from a bunker underground: a muffled rising roar shaking concrete, then falling silence and dust settling. Dry and clean, no voices, no music. Not loud, not alarming. Length: 12 seconds",
+  "art_plan": {
+   "group": "launch",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-booster-return",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A booster stage landing on its engine far off: a short distant roar, a double thump, then quiet. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds",
+  "art_plan": {
+   "group": "launch",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-fuel-loading",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "Very cold propellant flowing into a rocket through frosty pipes: a soft steady hiss, light creaks of cooling metal. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "launch",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-quick-coupler",
+  "engine": "sa3-sfx",
+  "seconds": 4,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "An excavator quick coupler locking onto a new tool: a hydraulic hiss, a heavy steel clack, and a solid latch. Dry and clean, no voices, no music. Not loud, not alarming. Length: 4 seconds",
+  "art_plan": {
+   "group": "fossor",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-demolition-shear",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "Huge hydraulic shears closing on a steel beam: a rising hydraulic strain, then a crunching snap of metal. Dry and clean, no voices, no music. Not loud, not alarming. Length: 6 seconds",
+  "art_plan": {
+   "group": "fossor",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-grapple",
+  "engine": "sa3-sfx",
+  "seconds": 5,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A heavy steel grapple closing its tines around a pile of rubble: scraping stone, creaking hydraulics. Dry and clean, no voices, no music. Not loud, not alarming. Length: 5 seconds",
+  "art_plan": {
+   "group": "fossor",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-ripper",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A single steel ripper tooth dragged slowly through hard stony ground: deep grinding and cracking earth. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds",
+  "art_plan": {
+   "group": "fossor",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-bucket-scrape",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A big steel excavator bucket scraping along rock and filling with loose stone, then a rattle as it lifts. Dry and clean, no voices, no music. Not loud, not alarming. Length: 6 seconds",
+  "art_plan": {
+   "group": "fossor",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-breaker",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A hydraulic rock breaker hammering concrete from a distance: a steady dull knocking. Continuous, not harsh. Dry and clean, no voices, no music. Not loud, not alarming. Length: 8 seconds",
+  "art_plan": {
+   "group": "fossor",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-tracks-on-gravel",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "Steel crawler tracks rolling slowly over gravel: rhythmic clanking plates and crunching stone. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds",
+  "art_plan": {
+   "group": "fossor",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-slew",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "An excavator turning its heavy upper body: a smooth hydraulic motor whirr that starts, holds and settles. Dry and clean, no voices, no music. Not loud, not alarming. Length: 6 seconds",
+  "art_plan": {
+   "group": "fossor",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-ramps-down",
+  "engine": "sa3-sfx",
+  "seconds": 5,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "Two heavy steel trailer ramps lowered onto hard ground: chains rattling, two deep metal clangs. Dry and clean, no voices, no music. Not loud, not alarming. Length: 5 seconds",
+  "art_plan": {
+   "group": "low-loader",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-chain-ratchet",
+  "engine": "sa3-sfx",
+  "seconds": 5,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A heavy tie-down chain tightened with a lever ratchet: a run of firm clicks and a creak of steel under tension. Dry and clean, no voices, no music. Not loud, not alarming. Length: 5 seconds",
+  "art_plan": {
+   "group": "low-loader",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-winch-load",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "An electric winch slowly pulling a heavy machine up a ramp: steady motor, cable creaking on the drum. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds",
+  "art_plan": {
+   "group": "low-loader",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-sawmill",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A large bandsaw in a sawmill cutting a long log: a bright steady rasp with the hum of the blade. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "industry",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-foundry-pour",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "Molten metal poured slowly from a ladle into a sand mould: a thick heavy flow, soft crackling and a low hiss. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds",
+  "art_plan": {
+   "group": "industry",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-loom",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "An old mechanical weaving loom: a quick even clack of the shuttle and thump of the beater. Continuous rhythm. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "industry",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-bottling",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A small bottling line: glass bottles gently clinking along a conveyor belt with soft pneumatic puffs. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "industry",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-jaw-crusher",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "An ore jaw crusher chewing rock far across a yard: a slow heavy rhythmic crunching. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "industry",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-mine-lift",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A mine cage going down a deep shaft: cable humming, guide wheels ticking, air rushing past. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds",
+  "art_plan": {
+   "group": "industry",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-steam-hammer",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A forge steam hammer: one slow heavy blow on hot iron, a ringing thud and a sigh of steam. Dry and clean, no voices, no music. Not loud, not alarming. Length: 6 seconds",
+  "art_plan": {
+   "group": "industry",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-paper-machine",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A paper mill machine rolling wet pulp into sheets: broad smooth rollers and a soft damp rush. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "industry",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-glass-furnace",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A glass furnace burning behind a brick wall: a deep steady breath of flame. Continuous, low. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "industry",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-conveyor",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A long rubber conveyor belt carrying gravel: rollers squeaking softly, stones hissing along. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "industry",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-valve-wheel",
+  "engine": "sa3-sfx",
+  "seconds": 5,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A large iron valve wheel turned by hand, squeaking, then liquid starting to run through a pipe. Dry and clean, no voices, no music. Not loud, not alarming. Length: 5 seconds",
+  "art_plan": {
+   "group": "pipes",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-pipe-flow",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "Kerosene flowing steadily through a steel pipe: a soft smooth liquid rush inside metal. Continuous, low. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "pipes",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-water-hammer",
+  "engine": "sa3-sfx",
+  "seconds": 3,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A pipe shut off suddenly: one deep metal knock running down a long pipe, then two smaller ones. Dry and clean, no voices, no music. Not loud, not alarming. Length: 3 seconds",
+  "art_plan": {
+   "group": "pipes",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-tank-filling",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A big empty steel storage tank slowly filling with liquid: a hollow splashing that echoes. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "pipes",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-tank-burning",
+  "engine": "sa3-sfx",
+  "seconds": 12,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A large fuel tank fire burning far away: a wide low roar with soft rolling breaths. Continuous, distant. Dry and clean, no voices, no music. Not loud, not alarming. Length: 12 seconds",
+  "art_plan": {
+   "group": "pipes",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-foam-cannon",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A fire foam monitor spraying thick foam in a long arc: a heavy wet rushing spray. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds",
+  "art_plan": {
+   "group": "pipes",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-fire-pump",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A diesel fire pump running steadily at a pond: a chugging engine and water pulsing in a hose. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "pipes",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-morse-straight",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A brass Morse straight key worked slowly by hand: soft wooden and brass clicks, no tone. Dry and clean, no voices, no music. Not loud, not alarming. Length: 6 seconds",
+  "art_plan": {
+   "group": "radio",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-morse-bug",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A vintage semi-automatic Morse bug key: a fast light run of spring clicks from the weighted arm, then single slower clicks, no tone. Dry and clean, no voices, no music. Not loud, not alarming. Length: 6 seconds",
+  "art_plan": {
+   "group": "radio",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-teleprinter",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "An old teleprinter typing a long message: a quick chattering of type bars and a carriage return thump. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds",
+  "art_plan": {
+   "group": "radio",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-sstv",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "Slow scan television tones over a radio: a warbling run of high tones sliding up and down, slightly noisy. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds",
+  "art_plan": {
+   "group": "radio",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-meteor-ping",
+  "engine": "sa3-sfx",
+  "seconds": 3,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A faint radio echo off a meteor trail: a short pure tone that appears out of hiss and fades away. Dry and clean, no voices, no music. Not loud, not alarming. Length: 3 seconds",
+  "art_plan": {
+   "group": "radio",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-shortwave-drift",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A shortwave radio between stations at night: gentle hiss, distant fading whistles and soft crackle. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "radio",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-hydrogen-line",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "The sound of a radio telescope receiver listening to deep space: a smooth, soft, very even hiss. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "radio",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-antenna-wind",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "Wind blowing through tall antenna guy wires: a low rising and falling hum. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "radio",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-rotator",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A small antenna rotator motor turning a mast slowly: a quiet geared electric whirr. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 8 seconds",
+  "art_plan": {
+   "group": "radio",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-server-room",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A room full of computer racks: even cooling fans and a faint high electrical whirr. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "computers",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-disk-seek",
+  "engine": "sa3-sfx",
+  "seconds": 5,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A large old hard disk drive seeking: quick soft ticking clicks over a spinning whirr. Dry and clean, no voices, no music. Not loud, not alarming. Length: 5 seconds",
+  "art_plan": {
+   "group": "computers",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-tape-library",
+  "engine": "sa3-sfx",
+  "seconds": 7,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A robotic arm in a tape library fetching a cartridge: smooth servo motion, a slot click, servo again. Dry and clean, no voices, no music. Not loud, not alarming. Length: 7 seconds",
+  "art_plan": {
+   "group": "computers",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-dot-matrix",
+  "engine": "sa3-sfx",
+  "seconds": 7,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A dot matrix printer printing line after line: a buzzing zip across the page and a paper feed. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 7 seconds",
+  "art_plan": {
+   "group": "computers",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-modem",
+  "engine": "sa3-sfx",
+  "seconds": 7,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "An old dial-up modem connecting: tones, a chirping exchange and a hiss of noise, quiet and from another room. Dry and clean, no voices, no music. Not loud, not alarming. Length: 7 seconds",
+  "art_plan": {
+   "group": "computers",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-data-chirp",
+  "engine": "sa3-sfx",
+  "seconds": 2,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A short friendly computer acknowledgement chirp: two soft rising electronic notes. Dry and clean, no voices, no music. Not loud, not alarming. Length: 2 seconds",
+  "art_plan": {
+   "group": "computers",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-centrifuge",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A small laboratory centrifuge spinning up, running smoothly, and winding down. Dry and clean, no voices, no music. Not loud, not alarming. Length: 8 seconds",
+  "art_plan": {
+   "group": "medical",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-defibrillator-charge",
+  "engine": "sa3-sfx",
+  "seconds": 5,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A medical device charging: a thin tone rising steadily and a soft ready beep. Dry and clean, no voices, no music. Not loud, not alarming. Length: 5 seconds",
+  "art_plan": {
+   "group": "medical",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-infusion-pump",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A hospital infusion pump: a tiny motor pulse every second or so, very quiet. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds",
+  "art_plan": {
+   "group": "medical",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-scanner",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A medical scanner working behind a wall: a soft rhythmic knocking and a low hum. Continuous, muffled. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "medical",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-grain-auger",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A grain auger lifting wheat into a silo: a spinning steel screw and grain pattering on metal. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "farming",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-baler",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A hay baler pressing a bale: a slow plunger thump and dry rustling straw. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "farming",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-irrigation-gun",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A big irrigation sprinkler gun: a ratcheting tick-tick-tick and water landing on leaves. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "farming",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-polytunnel-rain",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "Rain falling on the plastic of a polytunnel, heard from inside. Continuous, soft. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "farming",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-milking",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A milking machine: a soft rhythmic vacuum pulse and milk swirling in a glass jar. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds",
+  "art_plan": {
+   "group": "farming",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-sail-luff",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A big canvas sail flapping gently in light wind with a creak of rope. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds",
+  "art_plan": {
+   "group": "boats",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-hull-slap",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "Small waves slapping the wooden hull of a boat at anchor. Continuous, calm. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "boats",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-ships-bell",
+  "engine": "sa3-sfx",
+  "seconds": 5,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A brass ship's bell struck twice, clear and warm, ringing away. Dry and clean, no voices, no music. Not loud, not alarming. Length: 5 seconds",
+  "art_plan": {
+   "group": "boats",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-steam-whistle",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A steamship whistle far across a harbour: one long low mellow note. Dry and clean, no voices, no music. Not loud, not alarming. Length: 6 seconds",
+  "art_plan": {
+   "group": "boats",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-rain-tin-roof",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "Steady rain on a corrugated iron roof, heard from inside a shed. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "weather",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-hail",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "Small hail beginning to fall on a vehicle roof, light ticks growing thicker. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds",
+  "art_plan": {
+   "group": "weather",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-dust-storm",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A dry dust storm outside a building: gritty wind hissing against the walls. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "weather",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-far-thunder",
+  "engine": "sa3-sfx",
+  "seconds": 9,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "One long roll of thunder far away over open country. Dry and clean, no voices, no music. Not loud, not alarming. Length: 9 seconds",
+  "art_plan": {
+   "group": "weather",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-wing-beats",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A very large creature flying low overhead: slow, deep, soft beats of huge membrane wings pushing air. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 8 seconds",
+  "art_plan": {
+   "group": "dragon",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-glide-hop",
+  "engine": "sa3-sfx",
+  "seconds": 5,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A big fluffy quadruped leaping, gliding a moment on wide wings with a rush of air, and landing softly on four paws. Dry and clean, no voices, no music. Not loud, not alarming. Length: 5 seconds",
+  "art_plan": {
+   "group": "dragon",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-contented-rumble",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": true,
+  "prompt": "A huge friendly animal resting and purring: a very deep, slow, warm rumble in its chest. Continuous. Dry and clean, no voices, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "dragon",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-claws-on-stone",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A heavy clawed animal walking a few slow steps across a stone floor. Dry and clean, no voices, no music. Not loud, not alarming. Length: 6 seconds",
+  "art_plan": {
+   "group": "dragon",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-hoard-shift",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A large body shifting on a pile of coins and metal trinkets: slow sliding and soft clinking. Dry and clean, no voices, no music. Not loud, not alarming. Length: 6 seconds",
+  "art_plan": {
+   "group": "dragon",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n41-settling-down",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   411,
+   412,
+   413,
+   414
+  ],
+  "loop": false,
+  "prompt": "A big furry animal curling up to sleep: a soft heavy flop, a rustle of fur and a long slow sigh through the nose. Dry and clean, no voices, no music. Not loud, not alarming. Length: 6 seconds",
+  "art_plan": {
+   "group": "dragon",
+   "why": "speculative, made ahead of any feature on the owner's word of 21 Dec 2026 (\"feel free to make a bunch of sounds for things that can be considered spurious but might end up working well\"). Not for the Picks page until a session builds a use for it"
+  }
+ }
+]

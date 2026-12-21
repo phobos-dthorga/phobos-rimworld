@@ -1,6 +1,8 @@
 # Sound LoRA pilot: teaching Stable Audio 3 Small SFX one family (20 Dec 2026)
 
-**Status (20 Dec 2026):** prepared, not trained: the tools installed (on the owner's yes), the training set cut (31 clips), art-run able to train it, and night 40 written. **Training waits on the owner**: accepting the licence on Stability's Hugging Face page and signing in ([below](#prepared-20-dec-2026)), then a go for a night with RimWorld closed.
+**Status (21 Dec 2026):** trained and compared; no sound of it ships. On the default (distilled) model the LoRA took sounds that turn
+at the real aircraft's rate from 2 of 15 to 9 of 15, nearly all of it on the C-27J; the Osprey barely moved
+([results](#results-21-dec-2026)). **It waits for the owner's ears**: card `sl-next`.
 
 ## Read this first (gotchas)
 
@@ -193,10 +195,41 @@ The base model itself (`small-sfx-base`) and its audio encoder are open, and wer
 | Trainer | `art-run.py train` reads a Stable Audio training file (`train.json`) as well as ai-toolkit's configs, under the same stop time, game check, disk floor and report (new setting `stableAudioPath`) | `C:\AI\lora-experiments\sound-aircraft-v1\train.json` |
 | Night plan | Night 40: the training alone, 3,000 steps, checkpoints at 1,000, 2,000 and 3,000 | `.local/art/night-40.json` |
 
-**Not built yet:** the four arms' generation (a `run` step driving Stability's `stable-audio` command, then `sound_review.py`). It
-follows the first checkpoint, as the arms take minutes. A finished LoRA cannot be made again without retraining, so it gets an entry
-in `config/safe-copies.json` when it exists. **Training's speed and memory on this card are unmeasured**; the first night measures
-them, and `--stop-at` ends it.
+The comparison was built on 21 Dec 2026 as `scripts/art/sound_lora.py`, from `assets/phobos-sounds/lora/compare-aircraft-v1.json`. The
+LoRA is copied by the existing `lora-trainings` set in `config/safe-copies.json`, to K: only.
+
+## Results (21 Dec 2026)
+
+**A LoRA trained on the base model does work on the distilled one**, the question Stability's docs leave open: it loads, and it had as much
+effect there as on the base model. So nothing has to move off `sa3-sfx`'s model.
+
+**Training:** 3,000 steps in 42 minutes at about 1.5 steps a second, sample sounds included. The card held 6.8 GB with the desktop's own
+programs (about 3 to 4 GB of it theirs). The loss moved little and noisily (0.39 at the start, 0.32 to 0.41 near the end), so it says little
+either way.
+
+**The comparison:** 144 sounds: eight subjects, three seeds, six arms, the same prompts and seeds in each. The trigger word stood in front only where
+the LoRA was on. "Right rate" is `sound_review.py`'s comb check, on the five subjects with a known beat.
+
+| Model | LoRA | Right rate: C-27J | Right rate: Osprey | Right rate: all | Sounds with another flag |
+| --- | --- | --- | --- | --- | --- |
+| Distilled | none | 2 of 9 | 0 of 6 | 2 of 15 | 8 of 24 |
+| Distilled | 0.8 | 6 of 9 | 1 of 6 | 7 of 15 | 4 of 24 |
+| **Distilled** | **1.0** | **8 of 9** | **1 of 6** | **9 of 15** | **6 of 24** |
+| Base | none | 1 of 9 | 1 of 6 | 2 of 15 | 21 of 24 |
+| Base | 0.8 | 6 of 9 | 0 of 6 | 6 of 15 | 10 of 24 |
+| Base | 1.0 | 6 of 9 | 2 of 6 | 8 of 15 | 12 of 24 |
+
+**What it does not show:**
+- **Nobody has listened yet.** The check reads the beat, not whether it sounds like an aircraft, and the owner's bar includes their ears.
+- **It is a small sample** (three seeds a subject), and the prompts are about the very aircraft it was trained on. It says nothing of other machines.
+- **Whether it echoes its training clips was not checked.** They are public domain, so that is a question of quality, not of rights.
+- **The Osprey failed on both models**: its beat stayed weak or at the wrong rate. Of its cuts only four outdoor idles and one close hover were left to
+  learn from, once the clipped and voice-risk ones were refused, and a 20 Hz beat may simply be hard for this model (agent's guess).
+- **The LoRA makes loud sounds louder.** Four of 24 distilled sounds at 1.0 clip, against none without it, all of them engine starts and shutdowns.
+  Stability's tool cuts at full volume itself (`clamp(-1, 1)` in `model.py`), so those are damaged before they are saved. The export refuses a clip.
+
+**The listening page** is private, beside the LoRA: `C:\AI\lora-experiments\sound-aircraft-v1\comparison-1\sound-review.html`. Each folder is
+named by its subject and arm, such as `c27j-flyover--distilled-lora10`.
 
 ## The owner's answers (20 Dec 2026)
 

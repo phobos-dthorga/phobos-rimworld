@@ -422,6 +422,30 @@ everything". **Candidates only.** Nothing is wired. A session that builds a feat
 | S245 | the windmill (loop) | `n25-windmill-sails` | farming-production.md FP11 |
 | S246 | the soap kettle (loop) | `n25-soap-kettle` | farming-production.md FP10 |
 
+## Speculative sounds (night 41, 21 Dec 2026)
+
+88 subjects, four tries each, asked for in `assets/phobos-sounds/requests/night-41-speculative-sounds.json` on the owner's word: "feel free to make a bunch of
+sounds for things that can be considered spurious but might end up working well". **Candidates only, for no planned feature**: the ideas are the agent's.
+Each request is named `n41-` and the name below. A session that finds a use for one gives it an S-number then, and offers it with `sound_review.py --offer`.
+All 352 were made in 25 minutes. **212 have none of the faults the export refuses** (a clip, a whine, a gap, a seam dip, near silence), and 71 of the 88
+subjects have at least one such try. Most of the other 17 are loops that fade or dip, which the export can often mend. Nobody has listened yet.
+
+| Group | Sounds |
+| --- | --- |
+| submarine | `ballast-vent`, `ballast-blow`, `reactor-hum` (loop), `steam-turbine` (loop), `quiet-running` (loop), `hatch-wheel`, `periscope`, `torpedo-door`, `missile-hatch`, `towed-array` (loop), `dry-dock-flood` (loop), `ice-scrape` |
+| launch | `silo-door`, `silo-hum` (loop), `key-turn`, `guard-cover`, `gyros-spin-up`, `umbilical-drop`, `launch-far`, `launch-below`, `booster-return`, `fuel-loading` (loop) |
+| fossor | `quick-coupler`, `demolition-shear`, `grapple`, `ripper` (loop), `bucket-scrape`, `breaker` (loop), `tracks-on-gravel` (loop), `slew` |
+| low-loader | `ramps-down`, `chain-ratchet`, `winch-load` (loop) |
+| industry | `sawmill` (loop), `foundry-pour`, `loom` (loop), `bottling` (loop), `jaw-crusher` (loop), `mine-lift` (loop), `steam-hammer`, `paper-machine` (loop), `glass-furnace` (loop), `conveyor` (loop) |
+| pipes | `valve-wheel`, `pipe-flow` (loop), `water-hammer`, `tank-filling` (loop), `tank-burning` (loop), `foam-cannon` (loop), `fire-pump` (loop) |
+| radio | `morse-straight`, `morse-bug`, `teleprinter` (loop), `sstv`, `meteor-ping`, `shortwave-drift` (loop), `hydrogen-line` (loop), `antenna-wind` (loop), `rotator` (loop) |
+| computers | `server-room` (loop), `disk-seek`, `tape-library`, `dot-matrix` (loop), `modem`, `data-chirp` |
+| medical | `centrifuge`, `defibrillator-charge`, `infusion-pump` (loop), `scanner` (loop) |
+| farming | `grain-auger` (loop), `baler` (loop), `irrigation-gun` (loop), `polytunnel-rain` (loop), `milking` (loop) |
+| boats | `sail-luff` (loop), `hull-slap` (loop), `ships-bell`, `steam-whistle` |
+| weather | `rain-tin-roof` (loop), `hail`, `dust-storm` (loop), `far-thunder` |
+| dragon | `wing-beats` (loop), `glide-hop`, `contented-rumble` (loop), `claws-on-stone`, `hoard-shift`, `settling-down` |
+
 ## Order of work (agent's proposal)
 
 1. **XML only, our vehicles' voices:** engines, doors, brakes, out of fuel and the shared nozzle for all seven (S3, S20 to S25,

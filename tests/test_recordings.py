@@ -159,7 +159,7 @@ class DatasetTests(unittest.TestCase):
         for path in glob.glob(os.path.join(ROOT, 'assets', '*', 'lora', '*.json')):
             manifest = json.load(open(path, encoding='utf-8'))
             made = {}
-            for clip in manifest['clips']:
+            for clip in manifest.get('clips', []):  # A comparison file sits beside its set and has none.
                 if clip['recording'] not in made:
                     rec = json.load(open(os.path.join(ROOT, 'assets', 'phobos-sounds', 'recordings', clip['recording'] + '.json'),
                                          encoding='utf-8'))

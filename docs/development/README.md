@@ -375,7 +375,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Paid image generation](paid-image-generation-rules.md) (8 Nov 2026): the rules for every picture bought from the OpenAI API. Living.
 - [Sound generation](sound-generation.md) (10 Nov 2026): local sounds with Stable Audio 3, ffmpeg and the listening page. Built.
 - [Sound catalogue](sound-catalogue.md) (10 Nov 2026): every sound we need, with IDs; 117 ship. Partly built.
-- [Sound LoRA pilot](sound-lora-pilot.md) (20 Dec 2026): a private LoRA for Stable Audio 3 Small SFX, aimed at the C-27J and Osprey. Design only.
+- [Sound LoRA pilot](sound-lora-pilot.md) (20 Dec 2026): a private LoRA for our sound model, for two aircraft. Trained; waits for the owner's ears.
 
 ## The owner's game and tools
 
