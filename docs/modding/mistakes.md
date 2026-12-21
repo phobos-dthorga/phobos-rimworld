@@ -58,6 +58,7 @@ still waiting to be fixed when written up here.
 | Something saved inside your object is `null` for a moment during a load, in a save from before you added it | The game reads a missing node as `null`, and your fallback runs only after the load | Make the fallback while loading, right after the `Scribe_Deep` line |
 | A building that should turn into another thing is simply gone | It was destroyed before the new thing was placed, and placing it failed | Take it off the map first, keep it, and put it back if placing fails; try again later |
 | A thing costs two engines, or steel on top of steel, with another mod active | Both mods write its cost at start-up, and the second adds to the first | Copy the XML cost in `ResolveReferences`, check again once all start-up code has run |
+| Pressing 1, 2 or 3 in your window changes the game's speed instead of doing what your window says | The game's speed buttons use those keys before any window is drawn | Don't give the number keys a job in a window; use the arrows, Enter or a key binding of your own |
 | Each of several alike buildings ends up holding a different item, seemingly at random | Its "fuel" filter allows several items, and haulers bring whichever they reach first | Let the player choose what each building takes, and show what each holds |
 
 ## Red errors when another mod is missing
@@ -797,6 +798,24 @@ the cost is not what you wrote, work it out again from your copy. Log what you p
 **Ours:** D'thorga Framework's parts bills for aircraft. The other mod was Supplemental Framework for VTOL Vehicle, after its update
 of 21 Dec 2026 began writing engines and steel into aircraft costs. The fault was found by reading both mods' code on 22 Dec 2026, and
 fixed in Framework 0.846.1.
+
+## Number keys a window never gets
+
+**What you see.** Your window says 1 to 9 do something, such as pick a tile, but 1, 2 and 3 change the game's speed instead (and 4 does too
+in dev mode). Your window never sees those keys. Nothing appears in the log.
+
+**Why.** Each frame, `UIRoot_Play.UIRootOnGUI` draws the map's own controls first. Its `GlobalControls` (on the globe, `WorldGlobalControls`)
+reach `TimeControls.DoTimeControlsGUI`, which sets the speed for those keys and uses up the key press. Only after that does
+`windows.WindowStackOnGUI` draw the windows. The speed buttons leave the keys alone only while a window pauses the game
+(`WindowsForcePause`).
+
+**The fix.** Don't give the number keys a job in a window that leaves the game running. The arrows, Enter and Tab reach your window, and
+so does a key binding of your own (check that no one else uses its default first, as above). Taking the speed keys away with a patch
+costs the player their speed keys whenever the window is open.
+
+**Ours:** D'thorga Framework's `KitBoard`, and the Fleet tab's Board view built on it (Framework 0.843.0 and 0.845.0), said 1 to 9 picked the
+first nine tiles. A session planning launch control found the fault by reading the code on 22 Dec 2026, before anyone saw it in play. The
+owner chose to drop the number keys, and Framework 0.846.2 took them out.
 
 ## Catching these before players do
 

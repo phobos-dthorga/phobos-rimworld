@@ -4,6 +4,26 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.846.2] - 2026-12-22 - Draft
+
+Found 22 Dec 2026 by reading the game's code while planning launch control (docs/development/launch-control.md), before it was seen in
+play. The owner's answer to card lc-s5-number-keys, "No number keys", holds for launch control later and for every board now. Recorded in
+docs/modding/mistakes.md. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Number keys no longer promise to pick a tile on a board.** The Fleet tab's Board view said 1 to 9 chose one of the first nine
+  tiles, but the game's speed buttons take 1, 2 and 3 (and 4 in dev mode) before any window sees them, so those keys changed the game's
+  speed instead. The board now leaves every number key to the game. The arrow keys move the choice and Enter goes to it, as before.
+
+### For modders
+
+- **KitBoard (on trial) no longer reads the number keys.** BoardRule.Numbered stays: the arrows use it to start from the first tile.
+
+### Save compatibility
+
+- Safe both ways: nothing is saved.
+
 ## [0.846.1] - 2026-12-22 - Draft
 
 Found 22 Dec 2026 by reading code, when Supplemental Framework for VTOL Vehicle's build of 21 Dec 2026 began writing engines, steel and

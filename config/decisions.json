@@ -175,35 +175,6 @@
       "asked": "2026-12-22"
     },
     {
-      "id": "lc-s5-number-keys",
-      "question": "Should number keys pick pads on the board?",
-      "context": "The game's speed buttons take 1, 2 and 3 before any window sees them (read in its code), so 1 to 3 can never pick a pad. The Fleet tab's board has the same problem, reasoned, not seen.",
-      "options": [
-        {
-          "id": "no-number-keys",
-          "label": "No number keys; arrows and Enter",
-          "detail": "The keys stay the game's speeds; pads are picked by the arrows, Enter and the mouse"
-        },
-        {
-          "id": "four-to-nine",
-          "label": "Keys 4 to 9 only",
-          "detail": "The fourth to ninth pads by number; odd, and 4 is the game's fastest speed in dev mode"
-        },
-        {
-          "id": "take-the-keys",
-          "label": "Take 1 to 9 from the speed buttons while it is open",
-          "detail": "A patch on the game's time controls; you lose the speed keys while it is open"
-        }
-      ],
-      "lean": "no-number-keys",
-      "why": "Changing the game's speed by a key you meant for a pad is worse than not having the key",
-      "from": "docs/development/launch-control.md",
-      "slices": [
-        "lc-s5"
-      ],
-      "asked": "2026-12-22"
-    },
-    {
       "id": "lc-s5-world-button",
       "question": "Where should the world map's button for launch control go?",
       "context": "LC15 asks for one on the world map. You chose no button on the bottom bar (card lc-colony-board).",

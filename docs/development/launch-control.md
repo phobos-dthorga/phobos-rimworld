@@ -356,7 +356,7 @@ timeline's list. The names are promised with that slice (LC14b).
 | LC23 | **Strike and defence** (`lc-s6`) | Strike silos and their loads on the board; a target picked on either map shows the reach ring, the flight time and the warning the target's radar would have, all from sums already made (`BallisticRule`, `MissileCruiseRule`). Interceptor silos show ready or not and the radar they wait on. **A strike may be planned for a time, and always needs its keys turned then** [O, card `lc-strike-missions`]: even with "Two keys to launch a strike" off, a planned strike waits for one colonist at the panel, and never leaves by the clock alone |
 
 **Keys.** Every step by the keyboard: arrows turn the heading and move the time as today, Tab moves between steps, Enter
-plans, and the number keys choose a pad on the board. The owner prefers the keyboard.
+plans, and the arrows choose a pad on the board (no number keys: the game takes 1 to 3 first, card `lc-s5-number-keys`). The owner prefers the keyboard.
 
 **The four questions.** Lets the player see every launcher, load and plan at once, beside the world they launch over. Stops
 nothing new. Changes four pages and a guess into one flow. Noticed by: nobody outside the screen; it only shows.
@@ -382,8 +382,8 @@ each with the agent's lean; the plan below follows each lean, and says where an 
 - **The game's speed buttons take the keys 1, 2 and 3 before any window sees them** [code]. `UIRoot_Play.UIRootOnGUI` draws the map's and
   the world's own controls (`GlobalControls`, `WorldGlobalControls`, through `GlobalControlsUtility.DoTimespeedControls` to
   `TimeControls.DoTimeControlsGUI`, which uses the key) before `windows.WindowStackOnGUI`. So `KitBoard`'s number keys can never pick the
-  first three tiles: they change the game's speed instead. **This holds for the Fleet tab's Board view too** (`lc-s4.2`), reasoned from the
-  code, not seen. Card `lc-s5-number-keys`.
+  first three tiles: they change the game's speed instead. The Fleet tab's Board view (`lc-s4.2`) had the same fault; on the owner's answer
+  to card `lc-s5-number-keys` (22 Dec 2026, "No number keys"), Framework 0.846.2 took the number keys out of `KitBoard`.
 - **The arrow keys move the camera as well** (found in `lc-s4.1`). `preventCameraMotion` is read again every frame
   (`WindowStack.WindowsPreventCameraMotion`, read by `CameraDriver` and `WorldCameraDriver`) [code], so a window may set it only while the
   mouse is over it. Card `lc-s5-arrows`.
@@ -407,7 +407,7 @@ Asked on 22 Dec 2026 in `config/decisions.json`, waiting for the owner. Every op
 | `lc-s5-layout` | Timeline on top, then Pads or Plan a launch (lean) · Everything in one long scroll · Everything at once, wider | LC21 and LC22 at 640 px |
 | `lc-s5-colony-board` | Change with the view (lean) · Close when its view is left · Stay as it was opened | LC17 as written below |
 | `lc-s5-arrows` | The panel's while the mouse is over it (lean) · Always the panel's while open · Both, as the old planner | The keys paragraph below |
-| `lc-s5-number-keys` | No number keys; arrows and Enter (lean) · Keys 4 to 9 only · Take 1 to 9 from the speed buttons | The keys paragraph below |
+| `lc-s5-number-keys` | **Answered 22 Dec 2026: no number keys**; arrows and Enter (Framework 0.846.2) | The keys paragraph below |
 | `lc-s5-world-button` | In the small buttons at the world map's foot (lean) · No button of its own · On the bottom bar after all | LC15 as written below |
 | `lc-s5-one-go` | One session, one version (lean) · Two pieces, two sessions | The order to build it in |
 
@@ -457,8 +457,8 @@ Framework; what is satellites and words goes in the Radio.
 
 **Keys, as the cards lean** (the owner prefers the keyboard): **while the mouse is over the panel, the arrow keys are the panel's and the
 camera stands still** [card `lc-s5-arrows`]: on the board they move the chosen pad and Enter jumps to it; in step 3 left and right turn the
-heading and up and down move the time, as the planner's did. Tab moves between steps. **No number keys pick pads** [card
-`lc-s5-number-keys`], since the game takes 1 to 3 first.
+heading and up and down move the time, as the planner's did. Tab moves between steps. **No number keys pick pads** [O, card
+`lc-s5-number-keys`, 22 Dec 2026], since the game takes 1 to 3 first; `KitBoard` has none since Framework 0.846.2.
 
 **What becomes of each of the six views**, so nothing the planner showed is lost:
 
@@ -572,7 +572,7 @@ tab's Board view on them (the owner: "you are welcome to create an additional se
   already worked out and kept. So lc-s4 needs nothing from `lc-s2` or `lc-s3` and can be built beside them. **Two users shape the
   pieces**: launch control (`lc-s5`) and the vehicles' Fleet tab (`lc-s4.2`) [O, card `lc-s4-second-user`: "The Fleet tab too", not
   the agent's lean of the gallery only]. So a tile takes up to two bars (a silo's propellant; a vehicle's fuel and its worst part), short
-  labels (a crew, "pulled by"), and the board answers the arrow keys and Enter as the Fleet tab does today, as well as the number keys.
+  labels (a crew, "pulled by"), and the board answers the arrow keys and Enter as the Fleet tab does today (the number keys it once had were taken out in Framework 0.846.2: the game's speed buttons take 1 to 3 first).
 - **The lamps need every check, and the game gives only the first** [code]. `CompPhobosLauncher.Block()` returns the first reason a
   launcher cannot go (`LaunchBlock`, `src/PhobosFramework/Space/SpaceLaunch.cs`), never the list. The list is `lc-s2`'s (LC7: "an ordered
   list of checks, each passed or not"); the lamps piece takes any such list, and its gallery sample uses made-up checks.
@@ -600,7 +600,7 @@ go in the Framework's game-free `Rules/` with tests; the pieces in `Kit/` draw (
 | LC33 | new `src/PhobosFramework/Kit/KitLamps.cs` | `KitLampState`: **Good**, **Waiting** (amber: a hold counting down), **Bad**, and **Not modelled** (dim grey, never green: LC27's "not modelled yet"). `KitLamp(Label, State, Reason)`. `KitLamps.Row(rect, lamps)` draws each lamp as a small mark and its short label, left to right, and **the first bad lamp's reason in words beside them**, on a second line when the row is narrow (`KitLamps.HeightOf(lamps, width)` says which). Each lamp's tooltip is its own reason. **A shape per state as well as a colour** [A]: filled for good, a ring for waiting, a cross for bad, a dash for not modelled, drawn in code with no new picture, so a player who cannot tell amber from green still reads it. Nothing by sound. `KitLamps.Words(lamps)` gives the same as one line, for a tile's foot or a tab |
 | LC33 | new `src/PhobosFramework/Rules/LampRule.cs` | `FirstBad` and `Worst` over a list of states: the order the caller gave is the order asked, so the first bad lamp is the one the code would refuse on first |
 | LC32 | new `src/PhobosFramework/Kit/KitPadTile.cs` | `KitPadTile(Title, Picture, Lamps, Meters, Pills, Foot, Tip)`: a title (the pad's number and name; a vehicle's name), a picture (a `Texture2D`, through `KitIcons` so a missing one shows our mark), its lamps (LC33), **up to two meters** (`KitTileMeter(Label, Share, Colour)`, each a `KitRows.ThinBar`, as lc-s3's slow box uses: a silo's propellant; a vehicle's fuel and its worst part), **short labels** (`KitRows.Pill`: a crew, "pulled by", "loading for"), and a foot line (what it serves next, with its countdown, LC35). `KitPadTile.Draw(rect, tile, selected)`; lit when selected, as `KitRows.Row` is. A tile too narrow for its lamps shows their worst state and the first reason only |
-| LC32 | new `src/PhobosFramework/Kit/KitBoard.cs` | `KitBoardGroup(Label, Tiles)`. `KitBoard.Draw(rect, groups, scroll, selected)`: each group under a `KitRows.SectionBar` with its count, its tiles in a grid (`KitTiles.Cell`), as many columns as fit at **a tile's least width, 180 px** [A, authored], inside a `KitScroll`; only the tiles in view are drawn. Returns what happened: nothing, **selected** (one click), or **jump** (a second click on the selected tile), each with the tile's group and index; the caller does the selecting and the jumping. **Keys** [A, following LC22's keys and the Fleet tab's]: while its window is the top one, the arrow keys move the selection across and down the grid and Enter jumps, as the Fleet tab's list does today, and the number keys 1 to 9 select the tiles in order. A tile may follow another as its **companion** (a trailer under what pulls it): it is laid next after it, a little narrower, with a short link drawn between them |
+| LC32 | new `src/PhobosFramework/Kit/KitBoard.cs` | `KitBoardGroup(Label, Tiles)`. `KitBoard.Draw(rect, groups, scroll, selected)`: each group under a `KitRows.SectionBar` with its count, its tiles in a grid (`KitTiles.Cell`), as many columns as fit at **a tile's least width, 180 px** [A, authored], inside a `KitScroll`; only the tiles in view are drawn. Returns what happened: nothing, **selected** (one click), or **jump** (a second click on the selected tile), each with the tile's group and index; the caller does the selecting and the jumping. **Keys** [A, following LC22's keys and the Fleet tab's]: while its window is the top one, the arrow keys move the selection across and down the grid and Enter jumps, as the Fleet tab's list does today. **No number keys** (Framework 0.846.2, card `lc-s5-number-keys`): the game's speed buttons take 1 to 3 before any window sees them. A tile may follow another as its **companion** (a trailer under what pulls it): it is laid next after it, a little narrower, with a short link drawn between them |
 | LC34 | new `src/PhobosFramework/Kit/KitTimeLanes.cs` | `KitLane(Label, Spans, Marks, Holds)`; `KitTimeMark(AtTick, Colour, Tip, TailToTick)` (a moment, with an optional tail: LC21's hold limit); `KitTimeHold(FromTick, ToTick, Reason)`, drawn hatched in the caution colour, its reason the tooltip and, where it fits, written in it. `KitTimeLanes.Draw(rect, lanes, fromTick, spanTicks, scroll)`: a label column at the left (120 px [A]), one strip a lane, a line for now across every lane, divisions labelled in the game's own time words (hours for a day, days beyond). **The caller gives ticks, never shares**: the piece turns them into places on the strip. **The span choice** is `KitTimeLanes.Spans` (1, 3, 10 and 60 days, LC21's buttons) and `KitTimeLanes.SpanChoice(rect, ref chosen)`, a short strip of buttons. **`KitTimeStrip` is untouched**: its six users keep it as it is, and each lane draws its spans and its line for now through it |
 | LC34 | new `src/PhobosFramework/Rules/TimeLaneRule.cs` | Where a tick falls on a strip from a start and a span, clipped; which marks and holds fall in view; how many divisions and of what step a span gets. Tests in `tests/PhobosFramework.Rules.Tests` |
 | LC35 | new `src/PhobosFramework/Kit/KitCountdown.cs` | `KitCountdown(TargetTick, HoldReason, HoldSinceTick, HoldUntilTick)`. **Counted in the game's ticks** (`Find.TickManager.TicksGame`), so it stands still while the game is paused with nothing extra, and its words are the game's own (`ToStringTicksToPeriod`), rounded where the game rounds. `KitCountdown.Words(countdown)`: "in 3h 20m"; at its time, "now"; with a hold, **"holding: lightning"** in the caution colour, with the time its limit leaves ("5h 20m left to go"); past the limit, the caller's words for what happens next. `KitCountdown.Draw(rect, countdown, large)`: a large form for the board's head, a line form for a tile's foot |
@@ -659,7 +659,7 @@ Built on 21 Dec 2026 (Framework 0.843.0) as planned above, with these difference
   itself sets `preventCameraMotion`, which also stops dragging the globe with the mouse, so `lc-s5` must choose.
 - **A long row of colonists' pictures at the top of the screen may run in under the window**, which starts at the screen's top as planned.
 - **Found since, while planning `lc-s5`** [code]: the game's speed buttons take the keys 1, 2 and 3 before any window is drawn
-  (`UIRoot_Play.UIRootOnGUI`), so a board's number keys cannot pick its first three tiles; they change the game's speed. Reasoned, not seen.
+  (`UIRoot_Play.UIRootOnGUI`), so a board's number keys cannot pick its first three tiles; they change the game's speed. Read in the code, not seen; Framework 0.846.2 took the number keys out (card `lc-s5-number-keys`).
 
 #### lc-s4.2, the Fleet tab's Board view, planned
 
@@ -692,7 +692,8 @@ Built on 21 Dec 2026 (Framework 0.845.0) as planned above, with these difference
 - **The board is always by place and always whole**: "Show as one list" is hidden there, and a place folded in the list is open on the
   board. A sort chosen in the list orders the tiles within each place. A place whose only vehicles stand with what pulls them has no heading.
 - **A heading says how many need attention** after the place's name, as the list's does at its right.
-- **The keys 1 to 9 choose a tile**, as on every `KitBoard`, so they do not change the game's speed while the board has the keyboard.
+- **No number keys choose a tile** (Framework 0.846.2). As first built, 1 to 9 were meant to choose a tile, but the game's speed buttons take 1 to 3
+  (4 in dev mode) before any window is drawn, so those keys changed the speed instead. The arrows and Enter remain.
 - **The up and down arrows take the keyboard from the search box**, so they move the choice at once, as in the list.
 - **The tiles are made again only when the snapshot, a filter or the sort changes**, or a vehicle shown is destroyed.
 

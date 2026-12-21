@@ -193,7 +193,10 @@ Medical's radiation control area (`mods/PhobosMedical/Mods/Rimatomics/Defs/Phobo
 
 Say what a thing you build is made of **by role**, and let other mods' parts fill a role when they are installed. The target's own
 `costList` keeps only its shell (steel and the like); at start-up each role is filled from the role supplies and the result becomes
-the target's cost. Nothing is saved. From our own Defs:
+the target's cost. Nothing is saved. **A thing with a bill costs what the bill says** (Framework 0.846.1): the shell is copied from the XML
+as the Defs are put together, before any start-up code runs. If your mod's start-up code (a `[StaticConstructorOnStartup]` class) changes
+a billed thing's `costList`, the change is undone once all start-up code has run, and the log names the thing. To change such a cost, patch
+the shell in XML, or add a role or a substitute. From our own Defs:
 
 ```xml
 <Phobos.Framework.Bills.PhobosRoleSupplyDef>

@@ -15,7 +15,7 @@ public readonly record struct KitBoardPlace(int Group, int Index);
 public enum KitBoardAct
 {
     Nothing,
-    /// <summary>Chose a tile: with a click, an arrow key or a number key.</summary>
+    /// <summary>Chose a tile: with a click or an arrow key.</summary>
     Selected,
     /// <summary>Asked to go to the tile already selected: with a click on it, or Enter.</summary>
     Jump,
@@ -28,8 +28,9 @@ public readonly record struct KitBoardEvent(KitBoardAct Act, KitBoardPlace? Plac
 /// A board of machines (LC32 in docs/development/launch-control.md, Framework 0.843.0): tiles (<see cref="KitPadTile"/>) in a grid, in groups
 /// each under a heading with its count, in a scroll view. Only the tiles in view are drawn. It says what the player did and changes nothing:
 /// the caller keeps the selection and does the jumping. The sums are <see cref="BoardRule"/>'s. On trial until launch control uses it.
-/// <para>Keys, while the board's window has the keyboard and no text box does: the arrows move the selection, Enter jumps to it, and 1 to 9
-/// select the first nine tiles. <b>Set your window's <c>closeOnAccept</c> to false</b>, or the game closes it on Enter before the board sees
+/// <para>Keys, while the board's window has the keyboard and no text box does: the arrows move the selection, and Enter jumps to it. No number
+/// keys: the game's speed buttons take 1 to 3 (and 4 in dev mode) before any window is drawn (<c>UIRoot_Play.UIRootOnGUI</c> draws
+/// <c>GlobalControls</c> before <c>WindowStackOnGUI</c>), so they could never pick a tile. <b>Set your window's <c>closeOnAccept</c> to false</b>, or the game closes it on Enter before the board sees
 /// the key (<see cref="KitEdgePanel"/> does). The game's camera reads the arrow keys for itself, so it moves too unless your window sets
 /// <c>preventCameraMotion</c>.</para>
 /// </summary>
@@ -39,9 +40,6 @@ public static class KitBoard
     public const float LeastTileWidth = 180f;
 
     const float GroupGap = 10f, HeadingHeight = KitRows.SectionHeight + 4f, CompanionInset = 14f, LinkThick = 2f;
-
-    /// <summary>How many of the number keys select a tile.</summary>
-    const int NumberKeys = 9;
 
     // Used again for every board drawn: the game draws its interface on one thread, one board at a time.
     static readonly List<int> counts = new();
@@ -119,11 +117,7 @@ public static class KitBoard
                 if (!BoardRule.Has(counts, at)) return default;
                 e.Use();
                 return new KitBoardEvent(KitBoardAct.Jump, selected);
-            default:
-                int number = e.keyCode - KeyCode.Alpha1;
-                if (number < 0 || number >= NumberKeys) return default;
-                to = BoardRule.Numbered(counts, number);
-                break;
+            default: return default;
         }
         if (!to.Any) return default;
         e.Use();
