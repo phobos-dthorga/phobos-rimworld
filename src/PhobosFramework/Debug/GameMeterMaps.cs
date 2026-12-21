@@ -19,8 +19,10 @@ namespace Phobos.Framework.Debug;
 /// <c>work</c>:
 ///
 /// <list type="bullet">
-/// <item><c>things</c>: its things' own ticks (<c>Thing.DoTick</c> on things of that map, held contents included once), timed on one game tick
-/// in <see cref="GameMeterRule.ThingSampleEvery"/> and scaled up to stand for every tick;</item>
+/// <item><c>things</c>: its things' own ticks. With two maps or more, <c>Thing.DoTick</c> on things of that map (held contents included once),
+/// timed on one game tick in <see cref="GameMeterRule.ThingSampleEvery"/> and scaled up to stand for every tick. With one map (Framework
+/// 0.848.1), the game's three tick lists timed whole (<c>TickList.Tick</c>) on every tick, since there is nothing to share out
+/// (<see cref="GameMeterRule.TimingOfThings"/>);</item>
 /// <item><c>pre-tick</c> and <c>post-tick</c>: <c>Map.MapPreTick</c> and <c>Map.MapPostTick</c>, the second holding every mod's map
 /// components;</item>
 /// <item><c>update</c>: <c>Map.MapUpdate</c>, once a frame, the drawing of the map in view included.</item>
@@ -36,8 +38,11 @@ namespace Phobos.Framework.Debug;
 ///
 /// <para>Cost: <b>nothing while no tool listens</b>. The patches go in only while a tool reads the counter (looked at every 60 frames, with
 /// <see cref="SwitchedPatch"/>), and come out when it stops: the four methods are left exactly as the game wrote them otherwise. While a
-/// tool listens, every thing's tick pays a prefix and a postfix, and two timestamps on a timed tick; that cost falls inside the recording,
-/// and is the same for every map, so it does not change which map costs more. Nothing is saved.</para>
+/// tool listens with two maps or more, every thing's tick pays a prefix and a postfix, and two timestamps on a timed tick; that cost falls
+/// inside the recording, and is the same for every map, so it does not change which map costs more. With one map nothing is put on things'
+/// ticks at all: the lists cost six timestamps a tick. In the owner's recording of 22 Dec 2026 (one map, one tick in four timed) the two calls on
+/// every thing showed as 9.4% of ticking, which is why the single map is timed by its lists and the sample is one tick in 16 since Framework
+/// 0.848.1 (docs/development/performance-savings.md). Nothing is saved.</para>
 /// </summary>
 public static class GameMeterMaps
 {
@@ -55,6 +60,9 @@ public static class GameMeterMaps
     static readonly Harmony harmony = new(FrameworkMod.PackageId + ".GameMeterMaps");
     static readonly SwitchedPatch thingTicks = new(harmony, () => AccessTools.Method("Verse.Thing:DoTick"),
         prefix: AccessTools.Method(typeof(GameMeterMaps), nameof(ThingStart)), postfix: AccessTools.Method(typeof(GameMeterMaps), nameof(ThingEnd)));
+    /// <summary>The game's three tick lists, timed whole while there is one map (Framework 0.848.1): things' ticks at six timestamps a tick.</summary>
+    static readonly SwitchedPatch listTicks = new(harmony, () => AccessTools.Method("Verse.TickList:Tick"),
+        prefix: AccessTools.Method(typeof(GameMeterMaps), nameof(Start)), postfix: AccessTools.Method(typeof(GameMeterMaps), nameof(ListEnd)));
     static readonly SwitchedPatch preTicks = new(harmony, () => AccessTools.Method("Verse.Map:MapPreTick"),
         prefix: AccessTools.Method(typeof(GameMeterMaps), nameof(PreStart)), postfix: AccessTools.Method(typeof(GameMeterMaps), nameof(PreEnd)));
     static readonly SwitchedPatch postTicks = new(harmony, () => AccessTools.Method("Verse.Map:MapPostTick"),
@@ -86,7 +94,9 @@ public static class GameMeterMaps
     internal static void Look()
     {
         bool listening = counter is { Enabled: true };
-        thingTicks.Set(listening);
+        GameMeterRule.ThingTiming things = GameMeterRule.TimingOfThings(listening, listening ? Find.Maps.Count : 0);
+        thingTicks.Set(things == GameMeterRule.ThingTiming.EachThing);
+        listTicks.Set(things == GameMeterRule.ThingTiming.Lists);
         preTicks.Set(listening);
         postTicks.Set(listening);
         updates.Set(listening);
@@ -151,7 +161,8 @@ public static class GameMeterMaps
         {
             var map = new KeyValuePair<string, object?>("map", slot.tag);
             var kind = new KeyValuePair<string, object?>("kind", slot.kind);
-            yield return Measure(GameMeterRule.Scaled(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.things), frequency), GameMeterRule.ThingSampleEvery), map, kind, "things");
+            // Scaled as it was added (Framework 0.848.1): a sum may hold ticks timed by the lists and ticks timed thing by thing.
+            yield return Measure(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.things), frequency), map, kind, "things");
             yield return Measure(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.pre), frequency), map, kind, "pre-tick");
             yield return Measure(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.post), frequency), map, kind, "post-tick");
             yield return Measure(GameMeterRule.Milliseconds(Interlocked.Read(ref slot.update), frequency), map, kind, "update");
@@ -205,7 +216,16 @@ public static class GameMeterMaps
         if (__state == 0 || timing != __instance) return;
         timing = null;
         Slot? slot = SlotOf(__instance.Map);
-        if (slot != null) Add(ref slot.things, __state);
+        if (slot != null) Add(ref slot.things, __state, GameMeterRule.ThingScale(GameMeterRule.ThingTiming.EachThing));
+    }
+
+    /// <summary>One of the game's tick lists, with one map: all its things' ticks, given to that map. A second map made since the last look
+    /// has its things counted here until the next look puts the other patch in, 60 frames at most.</summary>
+    [HarmonyPriority(Priority.Last)]
+    static void ListEnd(long __state)
+    {
+        Slot[] now = slots;
+        if (now.Length == 1) Add(ref now[0].things, __state);
     }
 
     /// <summary>A map no slot has yet (made since the last look) is timed into a slot nobody reads.</summary>
@@ -213,5 +233,5 @@ public static class GameMeterMaps
 
     static Slot SlotOrNone(Map map) => SlotOf(map) ?? nowhere;
 
-    static void Add(ref long sum, long started) => Volatile.Write(ref sum, sum + (Stopwatch.GetTimestamp() - started));
+    static void Add(ref long sum, long started, int scale = 1) => Volatile.Write(ref sum, sum + (Stopwatch.GetTimestamp() - started) * scale);
 }

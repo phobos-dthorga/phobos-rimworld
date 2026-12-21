@@ -23,11 +23,26 @@ public static class GameMeterRule
 
     /// <summary>
     /// Each map's own time (Framework 0.725.0, M1 of docs/development/places-that-sleep.md): things' own ticks are timed on one game tick in
-    /// this many while a tool listens, so timing every thing costs a recording a quarter as much; the sum is scaled back up by the same figure
-    /// (<see cref="Scaled"/>). An agent's choice, for the owner to revise: four still times about 60 ticks a second at the owner's usual pace,
-    /// enough to tell two maps apart in a minute's recording.
+    /// this many while a tool listens and there are two maps or more, so timing every thing costs a recording that much less; the sum is scaled
+    /// back up by the same figure (<see cref="Scaled"/>). An agent's choice, for the owner to revise (card <c>meter-thing-sample</c>): it was 4
+    /// until Framework 0.848.1, when the owner's recording of 22 Dec 2026 showed the timing itself as 9.4% of ticking. Sixteen still times about
+    /// 100 ticks in a minute's recording at the owner's usual pace, enough to tell two maps apart.
     /// </summary>
-    public const int ThingSampleEvery = 4;
+    public const int ThingSampleEvery = 16;
+
+    /// <summary>How things' ticks are timed (Framework 0.848.1): not at all, all at once through the game's tick lists, or thing by thing.</summary>
+    public enum ThingTiming { None, Lists, EachThing }
+
+    /// <summary>
+    /// How things' ticks are timed while a tool listens (Framework 0.848.1). Timing thing by thing is only for sharing the time between maps, and
+    /// costs a call before and after every thing's tick; with one map there is nothing to share, so the game's three tick lists are timed whole
+    /// instead, six timestamps a tick, and every tick counts with no scaling.
+    /// </summary>
+    public static ThingTiming TimingOfThings(bool listening, int maps) =>
+        !listening || maps <= 0 ? ThingTiming.None : maps == 1 ? ThingTiming.Lists : ThingTiming.EachThing;
+
+    /// <summary>What a sum of things' time is multiplied by to stand for every tick: 1 for the lists, which time every tick.</summary>
+    public static int ThingScale(ThingTiming timing) => timing == ThingTiming.EachThing ? ThingSampleEvery : 1;
 
     /// <summary>Whether things' ticks are timed on this game tick (<see cref="ThingSampleEvery"/>).</summary>
     public static bool IsThingSampleTick(int tick) => tick % ThingSampleEvery == 0;

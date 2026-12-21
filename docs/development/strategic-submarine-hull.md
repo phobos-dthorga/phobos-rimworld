@@ -106,7 +106,7 @@ systems**, not here: this record only promises the overlays a picture must leave
 | **Off every build menu** | Its blueprint's build menu is emptied, as the X-1 test hull's is. It appears only through the dev action **Vehicle systems: spawn a submersible**, which lists every hull with the submersible comp [C: `VehicleSystemsDebugActions.SpawnSubmersible`] |
 | **Its picture** | Her own bare hull, the owner's pick of 19 Dec 2026 (try 1 of `hull-outside`), turned bow up, in its own colours with no paint (D'thorga Submarines 0.7.1). Until then it was the Seabed Crawler's, stretched |
 | **The vehicle standard** | Listed with the Crawler and the X-1 under the submarine kind in `config/vehicle-standard.json`: no line applies to a hull for one recording |
-| **What it is for** | The hub's third measurement, **a plain 9 by 45 hull crossing a map**. With kit 1.273.0 the performance report gives each map's own cost, which the hub's list said no tool gave |
+| **What it is for** | The hub's third measurement, **a plain 9 by 45 hull crossing a map**. With kit 1.273.0 the performance report gives each map's own cost, which the hub's list said no tool gave. On one map, from Framework 0.848.1, its things are timed through the game's tick lists, every tick |
 
 **The recording, when the owner chooses to make it [A]** (ask first, and save first, by the rule): on a copy of the owner's colony,
 one measuring hull spawned on the sea, a recording while she lies still, and another while she sails across the map and back.

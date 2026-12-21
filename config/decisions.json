@@ -57,6 +57,58 @@
       "why": "The gain is large and measured for the C-27J; the Osprey's main sounds are already real recordings",
       "from": "docs/development/sound-lora-pilot.md",
       "asked": "2026-12-21"
+    },
+    {
+      "id": "meter-thing-sample",
+      "question": "With two maps or more, how often should a recording time each thing's tick to share the time between maps?",
+      "context": "Your recording of 22 Dec 2026 showed the per-map meter itself as 9.4% of ticking while recording. Framework 0.848.1 times nothing thing by thing with one map, and with two or more went from one tick in 4 to one in 16. Fewer timed ticks cost a recording less but make a small map's figure (a cabin, an inside) rougher. It never runs in ordinary play.",
+      "options": [
+        {
+          "id": "every-16",
+          "label": "One tick in 16",
+          "detail": "As built in 0.848.1: about 100 timed ticks in a minute's recording"
+        },
+        {
+          "id": "every-8",
+          "label": "One tick in 8",
+          "detail": "Twice the cost, twice the timed ticks"
+        },
+        {
+          "id": "every-4",
+          "label": "One tick in 4",
+          "detail": "As it was: the smoothest figures, the dearest recordings"
+        }
+      ],
+      "lean": "every-16",
+      "why": "A hundred timed ticks is enough to tell two maps apart, and the cabin recording the submarine waits for will show if a small map's figure is too rough",
+      "from": "docs/development/performance-savings.md",
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "measure-own-cost-rule",
+      "question": "Should it be a shared rule, for every repository, that a tool which measures a game states its own cost and its report shows that cost apart?",
+      "context": "The per-map meter cost about 2 ms a tick in every recording from 16 Dec to 22 Dec 2026, counted as our mods' share, and a long memory watch switched it on too. A rule would have each measuring tool say what it costs in its record, and each report show the recording's own cost on a line of its own.",
+      "options": [
+        {
+          "id": "shared-rule",
+          "label": "Yes, a shared rule",
+          "detail": "Written into phobos-modkit's rules, for every game and tool"
+        },
+        {
+          "id": "rimworld-only",
+          "label": "Only here",
+          "detail": "A line in this repository's scripts rules"
+        },
+        {
+          "id": "no-rule",
+          "label": "No rule",
+          "detail": "The kit's report shows the cost apart; that is enough"
+        }
+      ],
+      "lean": "shared-rule",
+      "why": "The same mistake can be made in any game's meter or profiler, and the rule costs one line a tool",
+      "from": "docs/development/performance-savings.md",
+      "asked": "2026-12-22"
     }
   ]
 }

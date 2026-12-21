@@ -375,6 +375,35 @@ the radio net (0.25 ms), part of which is the budget it was given.
   of them. A save from the same day (`Autosave-9`) has none: 315 pawns on maps hold 923 conditions, about three each. The samples most likely land beside the real work, not on it [A].
 - **The meter makes our share look worse than it is in play.** A lighter meter would give truer recordings, not a faster game.
 
+## Round five: the recording of 22 Dec 2026
+
+The owner asked on 22 Dec 2026 why the meter's own methods stood at the top of the busiest methods, then: "let's do that, and I also want to see
+where else you can do optimizations from the latest recording ... many small optimizations can add up into a huge one".
+
+- **The recording**: `20261222-101555` ("Weirdly poor performance #1"), 60 seconds, save PG5, one map, 341 pawns, 411 mods, 28 ticks a second,
+  23.34 ms a tick, 10 frames a second.
+- **Ours in all** (`perf.py savings`): 15.9% of ticking, 3.71 ms a tick, and 6.9% of the main thread outside ticking, in 296 pieces of work.
+- **The meter is 2.19 ms of the 3.71**: `GameMeterMaps.ThingEnd` 1.708, `ThingStart` 0.448, `Start` 0.037. Everything else of ours is about 1.5 ms a
+  tick, the largest piece `RadioNet.MapComponentTick` at 0.212.
+
+### The meter, cut (Framework 0.848.1)
+
+| | Before | Now |
+| --- | --- | --- |
+| One map | A call before and after every thing's tick, on every tick; two timestamps a thing on one tick in 4 | **Nothing on a thing's tick.** The game's three tick lists (`TickList.Tick`) are timed whole: six timestamps a tick, every tick, no scaling |
+| Two maps or more | The same | The same calls, with timestamps on one tick in 16 [A, card `meter-thing-sample`] |
+
+- **Why the lists with one map**: timing thing by thing is only for sharing the time between maps. The "things" figure stays in the report.
+  With one map it now also holds the little time the lists spend between things, and things on no map.
+- **Not explained** [A]: a timestamp costs about 25 ns on the owner's PC (measured outside the game), which does not add up to 2.19 ms a tick
+  unless far more things tick than expected or the sampler over-counts where it can stop a thread. The next recording will say which.
+- **A long memory watch (`perf.py watch`) listens to the same meter**, so until the kit asks only for the counters a watch reads, a watch has these
+  patches in for as long as it runs. That is the one way this cost reached ordinary play.
+- **Comparing across this version**: a recording from Framework 0.725.0 to 0.848.0 shows about 2 ms a tick of ours that a later one does not.
+  That is the meter leaving, not a saving in play (`config/performance-notes.json`).
+- **For a next game**: the meter patches RimWorld's own methods and stays here. What carries over is in the kit: a recording's own cost shown
+  apart, and a watch that asks only for what it reads.
+
 ## Measuring it
 
 Same save (PG11), same view, zoom and speed, 60 seconds each, in D'thorga Companion:

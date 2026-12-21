@@ -35,7 +35,7 @@ walk-in machine.
   D'thorga Framework's core, names and saved keys kept, as the machine model's slice 1 did (Framework 0.625.0) [A].
 - **The generator hall is a new machine before it is a walk-in one.** It needs Defs, its own pictures (the art rules: no stand-ins),
   a parts bill and research before anyone walks into it.
-- **No figure yet for what an open inside costs to run.** It is a pocket map like the Osprey's cabin. The cabin's recordings of
+- **No figure yet for what an open inside costs to run.** (Its recording is made with Framework 0.848.1 or newer, whose per-map meter costs far less.) It is a pocket map like the Osprey's cabin. The cabin's recordings of
   16 Dec 2026 (CB0, in [rooms that close](rooms-that-close.md)) could not tell an open cabin's own share apart, so no figure is
   borrowed from them; the hall's inside is measured after the build ([below](#what-an-open-inside-costs-stated-before-measuring)).
 

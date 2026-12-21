@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.848.1] - 2026-12-22 - Draft
+
+From the owner's recording of 22 Dec 2026 (20261222-101555), where the per-map meter's own calls stood at 9.4% of ticking while recording
+(docs/development/performance-savings.md, round five). The sample of one tick in 16 is the agent's, for the owner to revise (card
+meter-thing-sample). No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Recording the game's performance slows it far less.** While a performance recording or a memory watch ran, the game timed every thing's
+  tick to tell each map's cost apart, which itself cost about 2 ms a tick. With one map it now times the tick lists whole instead, and with
+  two maps or more it times things on one tick in 16, not 4. Nothing changes while no recording or watch is running: it cost nothing then, as before.
+
+### Save compatibility
+
+- Safe both ways: nothing is saved.
+
 ## [0.848.0] - 2026-12-22 - Draft
 
 Built as slice fossor-s4 of the Fossor excavator (docs/development/vehicle-excavator.md, "4. Earthworks for defence", F4 as built), on the owner's

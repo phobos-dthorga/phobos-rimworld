@@ -40,7 +40,7 @@
       },
       "waits": [
         "the round trip run on a copy of the owner's save, on the owner's yes (step 5)",
-        "the Osprey cabin's closed-cabin recording, row CB0 (card cb0-next, answered \"Both\")"
+        "the Osprey cabin's closed-cabin recording, row CB0 (card cb0-next, answered \"Both\"), made with Framework 0.848.1 or newer: with two maps things are timed on one tick in 16"
       ],
       "rows": [
         "SB1-SB8",
@@ -136,7 +136,7 @@
         "sub-s1"
       ],
       "waits": [
-        "a recording of what an open inside costs"
+        "a recording of what an open inside costs, made with Framework 0.848.1 or newer: with two maps things are timed on one tick in 16"
       ],
       "rows": [
         "SB18",

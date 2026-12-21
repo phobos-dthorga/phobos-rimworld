@@ -393,7 +393,9 @@ directly for what each call spends below it). **No new recording was made**: the
 
 - **What the cuts should save** [A, worked from the tree, not measured]: about 35 of the 159 ms, a fifth of the look. The four new hydraulic readings run only on
   machines that have hydraulics, at the same look, and a parked machine rests as before.
-- **The game meter** (`GameMeterMaps`) still costs about 2 ms a tick while a recording listens, and nothing when none does.
+- **The game meter** (`GameMeterMaps`) still costs about 2 ms a tick while a recording listens, and nothing when none does. **Cut in Framework
+  0.848.1** (22 Dec 2026, [round five](performance-savings.md#round-five-the-recording-of-22-dec-2026)): with one map nothing is put on each thing's tick, and with
+  two or more things are timed on one tick in 16. Make ms-s6.2's recording with that version or newer.
 
 #### Step 1, as built
 
@@ -513,7 +515,7 @@ the main thread over the 60 s. **No new code ran for this reading.**
 | Chemistry's plants at rest (`SteadyLook`) | 34 | 37 | Flat; a works was running (`ProcessPlant` shows, 23 ms) |
 | The Fossor | none | about 9 | Its arm drawn and turned (`CompPhobosToolArm`); **no digging or quarrying line**, so it stood idle |
 | Chipper, computers, generator halls, radioisotope generators | none seen | none seen | Too small to show, or not on this map |
-| The game meter (`GameMeterMaps`, mostly `Stopwatch`) | about 3,100 | about 3,700 | Only while a recording listens; players never pay it. Read our total share without it |
+| The game meter (`GameMeterMaps`, mostly `Stopwatch`) | about 3,100 | about 3,700 | Only while a recording listens; players never pay it. Read our total share without it. Cut in Framework 0.848.1 |
 
 - **What this settles**: the new working-machine readings cost no more than the cut that went in before them, and the one regression found was an old
   alert meeting a cold map.

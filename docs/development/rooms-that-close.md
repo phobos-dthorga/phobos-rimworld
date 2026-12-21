@@ -128,7 +128,8 @@ Framework's game meter counts maps without timing each (`GameMeter`: `rimworld.m
 **then the game meter times each map's tick**, which the larger rooms of SB-B and [places that sleep](places-that-sleep.md) need too.
 **The meter's half is built** (Framework 0.725.0): `rimworld.map.ms` gives each map's own milliseconds while a recording listens, and
 `perf.py report` shows them in its section "Each map's own cost" (kit 1.273.0), the cabin named by its vehicle ("cabin of Osprey",
-Framework 0.727.0).
+Framework 0.727.0). **From Framework 0.848.1** the meter costs a recording far less: with two maps or more, as with a cabin, things are timed
+on one tick in 16 (it was 4), so make the closed recording with that version or newer.
 The closed recording is the owner's to make, saved first.
 
 ## Saves and removal

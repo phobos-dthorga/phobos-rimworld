@@ -28,6 +28,24 @@ public class GameMeterRuleTests
     [InlineData(GameMeterRule.ThingSampleEvery * 7 + 3, false)]
     public void ThingsAreTimedOnOneTickInSome(int tick, bool timed) => Assert.Equal(timed, GameMeterRule.IsThingSampleTick(tick));
 
+    [Theory]
+    [InlineData(false, 1, GameMeterRule.ThingTiming.None)]        // nobody listens: nothing is put into the game
+    [InlineData(false, 3, GameMeterRule.ThingTiming.None)]
+    [InlineData(true, 0, GameMeterRule.ThingTiming.None)]
+    [InlineData(true, 1, GameMeterRule.ThingTiming.Lists)]        // one map: nothing to share out, so the lists are timed whole
+    [InlineData(true, 2, GameMeterRule.ThingTiming.EachThing)]    // a pocket map counts: the time is shared thing by thing
+    [InlineData(true, 5, GameMeterRule.ThingTiming.EachThing)]
+    public void ThingsAreTimedByTheListsWithOneMap(bool listening, int maps, GameMeterRule.ThingTiming timing) =>
+        Assert.Equal(timing, GameMeterRule.TimingOfThings(listening, maps));
+
+    [Fact]
+    public void OnlyThingByThingTimingIsScaledUp()
+    {
+        Assert.Equal(1, GameMeterRule.ThingScale(GameMeterRule.ThingTiming.Lists));
+        Assert.Equal(1, GameMeterRule.ThingScale(GameMeterRule.ThingTiming.None));
+        Assert.Equal(GameMeterRule.ThingSampleEvery, GameMeterRule.ThingScale(GameMeterRule.ThingTiming.EachThing));
+    }
+
     [Fact]
     public void ASampledSumStandsForTheWhole()
     {
