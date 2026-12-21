@@ -1,18 +1,8 @@
 {
- "checked": "2026-12-20T20:00:59Z",
+ "checked": "2026-12-21T23:00:12Z",
  "clonesRead": 24,
  "days": 30,
  "findings": [
-  {
-   "commit": "592d03d66",
-   "date": "2026-11-21",
-   "link": "https://github.com/CombatExtended-Continued/CombatExtended/commit/592d03d66",
-   "member": "ProjectileCE.launcher",
-   "mod": "Combat Extended",
-   "ours": "src/PhobosFramework.Vehicles/Service/AirborneEvasion.cs:158",
-   "repository": "https://github.com/CombatExtended-Continued/CombatExtended",
-   "subject": "add core changes from vge patch"
-  },
   {
    "commit": "cf74d0d",
    "date": "2026-12-01",
@@ -82,26 +72,6 @@
    "ours": "src/PhobosRadio/Services/ValleyTelescope.cs:342",
    "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
    "subject": "fixes"
-  },
-  {
-   "commit": "d4bfdfd0",
-   "date": "2026-11-21",
-   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/d4bfdfd0",
-   "member": "CompAdvancedResourceProcessor.PostSpawnSetup",
-   "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosFactory/Patches/BillRepairPatches.cs:32",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
-   "subject": "Advanced item processor supports constant resource draw from CompResourceTrader"
-  },
-  {
-   "commit": "91b45928",
-   "date": "2026-11-21",
-   "link": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework/commit/91b45928",
-   "member": "ProcessStack.currentProcess",
-   "mod": "Vanilla Expanded Framework",
-   "ours": "src/PhobosFactory/Services/BillRepair.cs:63",
-   "repository": "https://github.com/Vanilla-Expanded/VanillaExpandedFramework",
-   "subject": "PipeSystem: skip an idle bill whose ingredients are not on the map"
   },
   {
    "commit": "e88d090e",
