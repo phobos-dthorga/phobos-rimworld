@@ -170,7 +170,8 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   kit (`feeds index --folder feeds --name phobos-rimworld --title "Phobos RimWorld" --write`, then `feeds check --folder
   feeds`).
 - **After an update, start with `python scripts/update-check.py`** (owner, 20 Nov 2026: the checks run by hand after that day's
-  updates, "implemented into Companion"; D'thorga Companion's Since you last played runs it). What is ours is
+  updates, "implemented into Companion"; D'thorga Companion's Since you last played runs it). It keeps the tied mods'
+  newest builds itself before comparing (kit 1.300.0). What is ours is
   `config/update-check.json`, which check-targets.py reads too.
 - **A row added to `docs/development/temporary-patches.md` gets its line in `config/temporary-patches.json`** (the members its
   fault lives in) or under its `notWatched` with the reason, in the same change; `tests/test_temporary_patches_list.py` holds
