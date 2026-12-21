@@ -37,7 +37,9 @@
         "date": "2026-12-21",
         "words": "Build it as a new session, please"
       },
-      "rows": ["LC38-LC44"]
+      "rows": ["LC38-LC44"],
+      "tests": ["2931", "2932"],
+      "built": [{"mod": "PhobosFramework", "version": "0.844.0"}, {"mod": "PhobosRadioFramework", "version": "0.536.0"}]
     },
     {
       "id": "lc-s4",

@@ -27,4 +27,14 @@ public class SliceBudgetRuleTests
         Assert.Equal(50f, SliceBudgetRule.Clamp(1000f, 2f, 50f));
         Assert.Equal(12f, SliceBudgetRule.Clamp(12f, 2f, 50f));
     }
+
+    /// <summary>A painting is slow once it has run 0.35 s with more than 0.5 s still to go (Framework 0.844.0; LC39 in docs/development/launch-control.md).</summary>
+    [Theory]
+    [InlineData(0.30f, 0.01f, false)] // too soon to say
+    [InlineData(0.40f, 0.90f, false)] // nearly there
+    [InlineData(0.40f, 0.20f, true)]  // 1.6 s to go
+    [InlineData(1.00f, 0.70f, false)] // 0.43 s to go
+    [InlineData(1.00f, 0.60f, true)]  // 0.67 s to go
+    [InlineData(0.40f, 0.00f, true)]  // nothing done at all
+    public void SlowOnceItHasRunAWhileWithAWhileToGo(float seconds, float done, bool slow) => Assert.Equal(slow, SliceBudgetRule.IsSlow(seconds, done));
 }

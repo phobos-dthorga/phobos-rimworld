@@ -4,13 +4,13 @@ using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
-namespace Phobos.Radio.UI;
+namespace Phobos.Framework.Kit;
 
 /// <summary>
-/// Which tile of the planet a point lies in, for a picture painted point by point (Radio 0.184.0 in the mail's map; on its own since 0.191.0, for the sketch maps too). It keeps the
-/// tile the last point was in with those around it, as the next point is nearly always in one of them, and walks to any other by way of nearer ones.
+/// Which tile of the planet a point lies in, for a picture painted point by point (Radio 0.184.0 in the mail's map; in the UI kit since Framework 0.844.0, LC40 in docs/development/launch-control.md). It keeps the
+/// tile the last point was in with those around it, as the next point is nearly always in one of them, and walks to any other by way of nearer ones. On trial until launch control uses it (docs/modding/stability.md).
 /// </summary>
-sealed class NearestTile(PlanetLayer layer)
+public sealed class KitNearestTile(PlanetLayer layer)
 {
     readonly List<PlanetTile> around = new();
     readonly Globe3[] aroundAt = new Globe3[8];
@@ -18,13 +18,16 @@ sealed class NearestTile(PlanetLayer layer)
 
     /// <summary>The tile, by its number; -1 before the first point.</summary>
     public int Tile { get; private set; } = -1;
+    /// <summary>The middle of the tile, as a direction from the planet's own.</summary>
     public Globe3 At { get; private set; }
     /// <summary>Radians from its middle to its neighbours' on average.</summary>
     public double Spacing { get; private set; }
-    /// <summary>The cosine of the last point's distance from the tile's middle, and from that of its nearest neighbour.</summary>
+    /// <summary>The cosine of the last point's distance from the tile's middle.</summary>
     public double Own { get; private set; }
+    /// <summary>The cosine of the last point's distance from the middle of the nearest neighbour.</summary>
     public double Next { get; private set; }
 
+    /// <summary>A tile's middle, as a direction from the planet's own.</summary>
     public static Globe3 AtOf(PlanetTile tile)
     {
         Vector3 centre = Find.WorldGrid.GetTileCenter(tile);

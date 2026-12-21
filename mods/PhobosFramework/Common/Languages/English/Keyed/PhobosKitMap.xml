@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The UI kit's flat map of the planet (Framework 0.844.0): its buttons, and the box shown while it is slow to paint. The mail's map had these words first. -->
+  <PhobosKit_MapFit>Fit</PhobosKit_MapFit>
+  <PhobosKit_MapFitTip>Show everything marked on the map, and keep it in view. Lit while it is on.
+
+Click empty ground to bring it to the middle, or drag the map. It then stays where you put it until you press this.</PhobosKit_MapFitTip>
+  <PhobosKit_MapCloser>+</PhobosKit_MapCloser>
+  <PhobosKit_MapCloserTip>Bring the map closer. The mouse wheel over the map does the same.</PhobosKit_MapCloserTip>
+  <PhobosKit_MapFurther>-</PhobosKit_MapFurther>
+  <PhobosKit_MapFurtherTip>Show more of the planet. The mouse wheel over the map does the same.</PhobosKit_MapFurtherTip>
+  <PhobosKit_MapPainting>Painting the map: {SHARE}</PhobosKit_MapPainting>
+  <PhobosKit_MapPaintingPause>Pause the game for a moment and it catches up much faster.</PhobosKit_MapPaintingPause>
+  <!-- The gallery's sample of it, for modders. -->
+  <PhobosKit_PieceMap>A flat map: a mark, a rough patch, an arc and a ring, as the globe takes them</PhobosKit_PieceMap>
+  <PhobosKit_SampleMapHome>Here</PhobosKit_SampleMapHome>
+  <PhobosKit_SampleMapHover>The place this map is centred on.</PhobosKit_SampleMapHover>
+  <PhobosKit_SampleMapOther>Somewhere else</PhobosKit_SampleMapOther>
+  <PhobosKit_SampleMapStripes>Striped ground</PhobosKit_SampleMapStripes>
+  <PhobosKit_SampleMapStripesTip>Colours the ground by a sample's own rule instead of by what grows there.</PhobosKit_SampleMapStripesTip>
+  <PhobosKit_SampleMapSlow>Slow box</PhobosKit_SampleMapSlow>
+  <PhobosKit_SampleMapSlowTip>Shows the box a map has while it is slow to paint.</PhobosKit_SampleMapSlowTip>
+  <PhobosKit_SampleMapNoWorld>The map needs a world: open the gallery in a game to see it.</PhobosKit_SampleMapNoWorld>
+</LanguageData>

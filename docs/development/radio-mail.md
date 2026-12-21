@@ -258,7 +258,7 @@ On the owner's word of 4 Dec 2026: "Go with Slice 1, please! ^ ^" [O]. Framework
 | What the radio posts | `PhobosRadio/Services/RadioMail.cs` | Answers, pictures, books, what other homes send, and researchers' letters |
 | The window | `PhobosRadio/UI/Window_RadioMail*.cs` | Inbox, Under way, Write, Who writes |
 | The paper | `PhobosRadio/UI/MailPaper.cs` | Stamp, postmarks and signature, all drawn in code: no bought pictures |
-| The map | `PhobosRadio/UI/MailMap.cs`, `MailMapPicture.cs`, `Rules/FlatMapRule.cs` | The ground painted once to a picture, at most 2 ms in a frame; night laid over it afresh every quarter of a game hour or so |
+| The map | `PhobosRadio/UI/MailMap.cs` over the UI kit's `KitMap` and `KitMapPicture` (`PhobosFramework/Kit`, since Framework 0.844.0), `Rules/FlatMapRule.cs` | The ground painted once to a picture, at most 2 ms in a frame; night laid over it afresh every quarter of a game hour or so |
 | The lamp | `CompRadioMarks`, mark `MailLamp` | Amber, two winks every two seconds of play, on the desk, the terminal and the HF station |
 
 **What differs from the design, or was settled while building [A]:**
@@ -352,7 +352,7 @@ On the owner's word of 4 Dec 2026: "go with Slice 4, please!" [O]. Radio 0.191.0
 | HF openings (ML25) | `Services/HfWeek.cs`, `HfForecast.CarryAt` | Seven days for up to four places, by the sky every HF contact is weighed by |
 | A lead (ML26, DL36) | `Services/TownLeads.cs`, `UI/SketchMap.cs`, `Physics/SketchMapArt.cs` | One of the game's own quests, told by our letter, with a sketch of the country |
 | Drawings in a letter | `UI/AskedLetters.cs`, `UI/MailPaper.cs` | `IMailDrawing`: a kind's worker may draw under the words |
-| One walk over the tiles | `UI/NearestTile.cs` | Taken out of the mail's map, and shared with the sketch |
+| One walk over the tiles | `KitNearestTile.cs` in the UI kit (`UI/NearestTile.cs` until Framework 0.844.0) | Taken out of the mail's map, and shared with the sketch |
 
 **What differs from the design, or was settled while building [A]:**
 

@@ -4,6 +4,32 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.844.0] - 2026-12-21 - Draft
+
+Slice lc-s3 of launch control (docs/development/launch-control.md, LC38 to LC44), on the owner's go of 21 Dec 2026 ("Build it as a new session,
+please") and their answers to its four cards, each as the agent leaned. The mail's painted map moves into the UI kit, with D'thorga Signals and
+Society 0.536.0 its first user. No setting is new or changed.
+
+### For modders
+
+- **A flat map of the planet for your own windows**: KitMap paints the ground a little each frame, keeps it, and lets the player drag it, zoom
+  it and fit it. Colours takes your own colour for each tile. KitMapPicture is the ground alone, and KitNearestTile the walk that finds a
+  point's tile.
+- **One description of marks and lines for both maps.** KitMap.Marks draws the KitGlobeMark list the globe takes, and KitGlobeLine describes an
+  arc, a straight line or a ring once, for KitMap.Lines and KitGlobe.Draw.
+- **KitBudget does long work of a screen in spare time**, 2 milliseconds a frame and 10 while the game is paused, and KitSlowBox says when it is
+  slow.
+- **SpaceWindowSearch finds launch windows and the best heading in steps**, with the same answers as SpaceWindows.For and BestHeading, and never
+  turns the trial while it looks. SpaceTrial.TrackAt gives a trial's track on another heading.
+- **These names are on trial**: they may change until our launch screen uses them, and this heading will say so. The stability page lists them.
+- **FlatMapWindow.Seen is now called InWindow**, so that UI kit code can use it. A Globe3 now writes itself as its three figures; before, turning
+  one into text never ended.
+- **The UI kit's gallery and the example mod have a map**, and the guide a section, "A flat map on a budget".
+
+### Save compatibility
+
+- Safe to add and remove. Nothing new is saved.
+
 ## [0.843.0] - 2026-12-21 - Draft
 
 Slice lc-s4.1 of launch control (docs/development/launch-control.md, LC32 to LC36), with the owner's go of 20 Dec 2026 and their answers to

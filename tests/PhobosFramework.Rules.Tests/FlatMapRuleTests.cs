@@ -77,7 +77,7 @@ public class FlatMapRuleTests
     [Fact]
     public void AWindowIsDraggedWithTheMouseAndComesCloserAboutIt()
     {
-        (double atX, double atY) = FlatMapWindow.Whole.Seen(0.3, 0.8);
+        (double atX, double atY) = FlatMapWindow.Whole.InWindow(0.3, 0.8);
         Assert.Equal(0.3, atX, 9);
         Assert.Equal(0.8, atY, 9);
         FlatMapWindow near = FlatMapWindow.Whole.Sized(0.25, 0.7, 0.2);
@@ -85,7 +85,7 @@ public class FlatMapRuleTests
         Assert.Equal(0.7, underX, 9);
         Assert.Equal(0.2, underY, 9);
         // Dragged right by a tenth, a point is seen a tenth further right, however close the window is.
-        (double x, double y) = near.Dragged(0.1, -0.05).Seen(underX, underY);
+        (double x, double y) = near.Dragged(0.1, -0.05).InWindow(underX, underY);
         Assert.Equal(0.8, x, 9);
         Assert.Equal(0.15, y, 9);
     }
@@ -99,7 +99,7 @@ public class FlatMapRuleTests
         Assert.Equal(0.3, own.HalfWidth, 9);
         // The same place is in the middle of both.
         (double x, double y) = map.At(own.Middle);
-        (double seenX, double seenY) = window.Seen(x, y);
+        (double seenX, double seenY) = window.InWindow(x, y);
         Assert.Equal(0.5, seenX, 9);
         Assert.Equal(0.5, seenY, 9);
         FlatMapWindow back = map.WindowOn(own);

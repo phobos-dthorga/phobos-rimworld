@@ -1,6 +1,6 @@
 # Launch control: one screen for every launcher (20 Dec 2026)
 
-**Status (21 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)); the later slices say below how far each is. Rows LC1 to LC48, eight slices (`lc-s1` to `lc-s8`) in
+**Status (21 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)); the later slices say below how far each is. Rows LC1 to LC48, eight slices (`lc-s1` to `lc-s8`) in
 `config/designs/lc.json`. **The owner answered all fifteen cards the same day** ([their answers](#the-owners-answers-to-the-cards)), and
 each slice's plan asks its own cards since. Every slice waits on a go, and each build is its own session. The first slice, `lc-s1`, is a fix for a fault the owner met in play and can go ahead of everything else.
 **`lc-s1` planned the same day** ([its plan](#lc-s1-planned)): the likely cause of the wrong package was found in the code (LC6), a row
@@ -12,7 +12,7 @@ its own, and waits on `lc-s1`.
 **`lc-s3` planned the same day** ([its plan](#lc-s3-planned)): the mail's map has two users (the mail and the calls windows), the
 Framework's present budgeted queue does not fit a picture, and the kit's names are all promised, so four `lc-s3-` cards were asked;
 **the owner answered all four the same day, each as leaned** ([the answers](#the-owners-answers-to-the-lc-s3-cards)), and gave the go on
-21 Dec 2026, to be built in a session of its own.
+21 Dec 2026. Built the same day (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)).
 **`lc-s4` planned the same day** ([its plan](#lc-s4-planned)): five kit pieces shaped by two users, launch control and the Fleet tab, whose
 Board view is its second piece (`lc-s4.2`); LC37 moved to `lc-s5`; four cards answered in the session. **`lc-s4.1`, the five pieces, is built**
 (21 Dec 2026, Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s4.2` has the owner's go, to be built in a session of its own.
@@ -511,8 +511,8 @@ colour are RimWorld's; another game gives its own.
 
 #### lc-s3, planned
 
-Planned on 20 Dec 2026 by a planning session, from the code as it stood at `32305231d`. **Nothing here is built.** The slice has
-the owner's go (21 Dec 2026), for a session of its own. **The owner answered its four `lc-s3-` cards the same day, each as leaned** ([the answers](#the-owners-answers-to-the-lc-s3-cards)), so the
+Planned on 20 Dec 2026 by a planning session, from the code as it stood at `32305231d`. Built on 21 Dec 2026 on
+the owner's go of that day; what differs from this plan is under [as built](#lc-s3-as-built). **The owner answered its four `lc-s3-` cards the same day, each as leaned** ([the answers](#the-owners-answers-to-the-lc-s3-cards)), so the
 plan below stands as written.
 
 ##### What was found [code]
@@ -598,6 +598,26 @@ world; the player sees the same map, the same slow box and the same words.
 The budget, the map's sums, the window and the line descriptions are game-free. The tile walk, the biome colours and the drawing calls
 are RimWorld's: another game gives its own walk from a point to its tile, its own colour for a tile and its own way to draw a texture.
 
+##### lc-s3, as built
+
+Framework 0.844.0 and Radio 0.536.0, 21 Dec 2026. Test rows 2931 and 2932. What the plan left open, or was built otherwise [A, for the owner to
+revise]:
+
+- **The mail's map keeps its own Fit tooltip**, since it names homes and mail; the kit has plainer words of its own. So seven texts moved to the
+  kit, not nine. They, and the gallery's, are in a file of their own (`PhobosKitMap.xml`).
+- **The stepped searches never turn the trial**, rather than turning it and putting it back: each turn would tell the screen that the trial had
+  changed. `SpaceTrial.TrackAt` works a track out on another heading with the trial left alone. A search says `Stale` once the trial has changed.
+- **A step of the heading search is one heading's track or one launch time**, finer than the plan's whole heading, so that it keeps to 2 ms.
+- **The one-frame searches and the stepped ones share their sums and their choice** (`LaunchWindowRule.Try`, `Pick`, `BestHeading`), and tests hold
+  the two to the same answer over four skies. The planner's own call is unchanged.
+- **Ground of a caller's own may give no colour for a tile**, which then keeps its biome's, so a caller may colour only what it knows of.
+- **A click on open ground brings it to the middle after the marks are drawn**, a frame's difference from before at the most.
+- **Lines on the flat map are cut where they cross the torn far side** of the globe (`GlobePathRule`, with tests).
+- **`SketchMap` keeps its own small loop**, as the plan had it: only its tile walk moved.
+- **A code guard** (`flat-map-of-the-planet`) refuses a second painted map of the planet.
+
+**Not measured yet:** the recording before and after with the mail open, which needs the owner's word and their game.
+
 ### Part F. Later, as sketches (`lc-s8`)
 
 | # | Row | What it is |
@@ -655,7 +675,7 @@ In `config/designs/lc.json`. Each is its own session.
 | --- | --- | --- | --- |
 | `lc-s1` | The silo fix, in the present planner; built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)) | LC1 to LC6b | Nothing |
 | `lc-s2` | Launch points and missions, in the Framework; planned ([its plan](#lc-s2-planned)) | LC7 to LC14b | Go given 21 Dec 2026, as its own session; `lc-s1` |
-| `lc-s3` | The kit map and the spare-time budget; the mail moved onto it ([planned](#lc-s3-planned)) | LC38 to LC44 | The owner's go, 21 Dec 2026 |
+| `lc-s3` | The kit map and the spare-time budget; the mail moved onto it; built (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)) | LC38 to LC44 | Nothing |
 | `lc-s4` | The other kit pieces (`lc-s4.1`, built 21 Dec 2026, Framework 0.843.0), then the Fleet tab's Board view on them (`lc-s4.2`); [its plan](#lc-s4-planned) | LC32 to LC36, LC37a | `lc-s4.2`: go given 20 Dec 2026, its own session |
 | `lc-s5` | The panel beside the globe and its short tab, the board, the timeline and the Orbit flow; the old planner retired; the kit map's names promised; every list on the kit (LC37) | LC15 to LC22, LC37 | A go; `lc-s2`, `lc-s3`, `lc-s4` |
 | `lc-s6` | Strike and defence | LC23 | A go; `lc-s5` |
@@ -700,7 +720,7 @@ in outline; passes, cover hours and the planet's coasts are stand-ins, and the p
 - **Homes on different tiles do give different orbits**, so a mission names its home; only pads within one home are interchangeable.
 - **A boat's place at a future time is a promise, not a fact** (LC25): the screen says which it used.
 - **The panel's fit beside other mods' world screens is reasoned from their patches, not seen** (LC16).
-- **Only `lc-s1` is built**, and no figure marked [authored] has been played.
+- **Only `lc-s1`, `lc-s3` and `lc-s4.1` are built**, and no figure marked [authored] has been played.
 
 ## Links
 

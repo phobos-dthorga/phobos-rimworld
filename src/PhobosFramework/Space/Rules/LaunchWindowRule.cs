@@ -28,14 +28,23 @@ public static class LaunchWindowRule
     /// </summary>
     public static List<LaunchWindow> Best(List<(double, double)> others, SkyTrack track, long now, int dayTicks, int stepTicks, int apartTicks, int most)
     {
-        var windows = new List<LaunchWindow>();
         var all = new List<LaunchWindow>();
-        for (int at = 0; at < dayTicks; at += stepTicks)
-        {
-            // Launched "at" ticks from now and up for a long while: its passes over the day from now, as they will stand each day.
-            (float covered, float gap, float own) = With(others, track, dayTicks - at, dayTicks);
-            all.Add(new LaunchWindow(now + at, covered * 24f, gap * 24f, own * 24f));
-        }
+        for (int at = 0; at < dayTicks; at += stepTicks) all.Add(Try(others, track, now, dayTicks, at));
+        return Pick(all, apartTicks, most);
+    }
+
+    /// <summary>What a launch so many ticks from now would give (its own since Framework 0.844.0, for the search done in steps: <see cref="LaunchWindowSteps"/>).</summary>
+    internal static LaunchWindow Try(List<(double, double)> others, SkyTrack track, long now, int dayTicks, int at)
+    {
+        // Launched "at" ticks from now and up for a long while: its passes over the day from now, as they will stand each day.
+        (float covered, float gap, float own) = With(others, track, dayTicks - at, dayTicks);
+        return new LaunchWindow(now + at, covered * 24f, gap * 24f, own * 24f);
+    }
+
+    /// <summary>The best of the times tried, best first, so far apart, so many at most.</summary>
+    internal static List<LaunchWindow> Pick(List<LaunchWindow> all, int apartTicks, int most)
+    {
+        var windows = new List<LaunchWindow>();
         foreach (LaunchWindow window in all.OrderByDescending(static w => Math.Round(w.CoveredHours, 1)).ThenBy(static w => w.GapHours)
             .ThenByDescending(static w => Math.Round(w.OwnHours, 1)).ThenBy(static w => w.Tick))
         {
@@ -55,6 +64,23 @@ public static class LaunchWindowRule
         bool same = Math.Abs(window.CoveredHours - bestHours) <= 0.05f;
         return window.CoveredHours > bestHours + 0.05f || same && window.GapHours < bestGap - 0.05f
             || same && Math.Abs(window.GapHours - bestGap) <= 0.05f && window.OwnHours > bestOwn + 0.05f;
+    }
+
+    /// <summary>The same against a window, or against none, which any window that covers something beats.</summary>
+    public static bool Beats(LaunchWindow window, LaunchWindow? best) =>
+        best is { } so ? Beats(window, so.CoveredHours, so.GapHours, so.OwnHours) : Beats(window, -1f, float.MaxValue, -1f);
+
+    /// <summary>
+    /// The heading whose best window beats every other's, tried round the circle in steps of so many degrees; <paramref name="start"/> where none has
+    /// a window (a loop of the satellite kit's until Framework 0.844.0, here with the search done in steps, <see cref="LaunchHeadingSteps"/>).
+    /// </summary>
+    public static float BestHeading(float start, float headingStep, Func<float, LaunchWindow?> windowOf)
+    {
+        float heading = start;
+        LaunchWindow? best = null;
+        for (float trying = 0f; trying < 360f; trying += headingStep)
+            if (windowOf(trying) is { } window && Beats(window, best)) (heading, best) = (trying, window);
+        return heading;
     }
 
     /// <summary>The share of the day covered with the trial's passes added, the longest gap, and the share the trial covers alone.</summary>

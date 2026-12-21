@@ -5,6 +5,8 @@
   <DthorgaUiExample_About>The colony's people, as the colonist bar lists them. Press a name for a note about them.</DthorgaUiExample_About>
   <DthorgaUiExample_ViewEveryone>Everyone</DthorgaUiExample_ViewEveryone>
   <DthorgaUiExample_ViewHurt>Hurt</DthorgaUiExample_ViewHurt>
+  <DthorgaUiExample_ViewMap>Map</DthorgaUiExample_ViewMap>
+  <DthorgaUiExample_NoHome>There is no home to show on a map yet.</DthorgaUiExample_NoHome>
   <DthorgaUiExample_Section>People</DthorgaUiExample_Section>
   <DthorgaUiExample_Nobody>Nobody is in the colony yet.</DthorgaUiExample_Nobody>
   <DthorgaUiExample_NobodyHurt>Nobody needs tending.</DthorgaUiExample_NobodyHurt>

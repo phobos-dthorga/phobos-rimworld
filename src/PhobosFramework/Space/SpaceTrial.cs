@@ -80,11 +80,17 @@ public abstract class SpaceTrial
     {
         tracks.Clear();
         Version++;
-        if (!FromTile.Valid) return;
+        if (FromTile.Valid) (u, v) = PlaneAt(HeadingDegrees);
+    }
+
+    /// <summary>The plane of its orbit on a heading.</summary>
+    (Vec3 U, Vec3 V) PlaneAt(float headingDegrees)
+    {
         Vector3 over = Find.WorldGrid.GetTileCenter(FromTile).normalized;
-        (u, v) = SatelliteOrbitRule.Plane(WorldObject_PhobosSpaceThing.ToVec(over), HeadingDegrees * Mathf.Deg2Rad);
+        (Vec3 u, Vec3 v) = SatelliteOrbitRule.Plane(WorldObject_PhobosSpaceThing.ToVec(over), headingDegrees * Mathf.Deg2Rad);
         // Geostationary: over the equator at the launch tile's longitude, as a real launch puts it.
         if (Geostationary) u = WorldObject_PhobosSpaceThing.ToVec(WorldObject_PhobosSpaceThing.GeoSlot(over, SlotDegrees));
+        return (u, v);
     }
 
     /// <summary>Its clock at an absolute tick: ticks since its launch, below 0 before it.</summary>
@@ -102,10 +108,23 @@ public abstract class SpaceTrial
     /// <summary>Its way across a tile's sky, worked out once for each version: over a home in orbit by crosslink (Radio 0.258.0, OH3), as a real one's.</summary>
     public SkyTrack? Track(PlanetTile tile)
     {
-        bool up = SpaceTracks.InSpace(tile);
-        if (!tile.Valid || !FromTile.Valid || !up && !WorldPlaces.OnSurface(tile)) return null;
-        if (tracks.TryGetValue(tile, out SkyTrack? track)) return track;
+        if (!InReach(tile)) return null;
+        return tracks.TryGetValue(tile, out SkyTrack? track) ? track : tracks[tile] = Track(tile, u, v);
+    }
+
+    /// <summary>The same if it flew on another heading, with the trial left as it is (Framework 0.844.0, LC43): worked out at each call, never kept.</summary>
+    public SkyTrack? TrackAt(float headingDegrees, PlanetTile tile)
+    {
+        if (!InReach(tile)) return null;
+        (Vec3 atU, Vec3 atV) = PlaneAt(headingDegrees);
+        return Track(tile, atU, atV);
+    }
+
+    bool InReach(PlanetTile tile) => tile.Valid && FromTile.Valid && (SpaceTracks.InSpace(tile) || WorldPlaces.OnSurface(tile));
+
+    SkyTrack? Track(PlanetTile tile, Vec3 u, Vec3 v)
+    {
         var orbit = new SpaceOrbit(Geostationary, WorldObject_PhobosSpaceThing.ToUnity(u), u, v, HeightMetres, 0.0);
-        return tracks[tile] = up ? SpaceTracks.FromOrbit(tile, orbit, LapTicks, Sky) : SpaceTracks.Over(tile, orbit, LapTicks, Sky);
+        return SpaceTracks.InSpace(tile) ? SpaceTracks.FromOrbit(tile, orbit, LapTicks, Sky) : SpaceTracks.Over(tile, orbit, LapTicks, Sky);
     }
 }

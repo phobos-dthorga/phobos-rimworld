@@ -14,7 +14,8 @@ namespace Phobos.Framework.Kit;
 /// </summary>
 public class WorldComponent_PhobosKitGlobe : WorldComponent
 {
-    private const float LabelGap = 2f, HoverMargin = 4f, PatchAlpha = 0.45f, LeastPatchPixels = 10f;
+    private const float LabelGap = 2f, HoverMargin = 4f, PatchAlpha = 0.45f;
+    internal const float LeastPatchPixels = 10f;
 
     private WorldObject_PhobosKitMark? shown;
     private readonly List<KitGlobeMark> always = new();
@@ -152,7 +153,8 @@ public class WorldComponent_PhobosKitGlobe : WorldComponent
         return new Rect(at.x - size / 2f, at.y - size / 2f, size, size);
     }
 
-    private static void Draw(KitGlobeMark mark, Rect area)
+    /// <summary>A mark's own look, on the globe and on a flat map (<see cref="KitMap.Marks"/>) alike.</summary>
+    internal static void Draw(KitGlobeMark mark, Rect area)
     {
         Color colour = mark.Colour;
         if (mark.Shape == KitMarkShape.Beside) return;
@@ -162,11 +164,12 @@ public class WorldComponent_PhobosKitGlobe : WorldComponent
         GUI.color = Color.white;
     }
 
-    /// <summary>A label beside a mark, on the game's grey label ground.</summary>
-    private static void Label(string text, Rect area, Vector2 at)
+    /// <summary>A label beside a mark, on the game's grey label ground; to its left where it would pass <paramref name="right"/>.</summary>
+    internal static void Label(string text, Rect area, Vector2 at, float right = float.MaxValue)
     {
         Vector2 size = Text.CalcSize(text);
         var back = new Rect(area.xMax + LabelGap, at.y - size.y / 2f, size.x + 6f, size.y);
+        if (back.xMax > right) back.x = area.x - LabelGap - back.width;
         GUI.DrawTexture(back, TexUI.GrayTextBG);
         Widgets.Label(new Rect(back.x + 3f, back.y, back.width, back.height), text);
     }

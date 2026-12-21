@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.536.0] - 2026-12-21 - Draft
+
+Slice lc-s3 of launch control (docs/development/launch-control.md, LC40), on the owner's go of 21 Dec 2026, with D'thorga Framework 0.844.0,
+which this version needs. No setting is new or changed.
+
+### Changed
+
+- **The maps in the mail and calls windows are now drawn by D'thorga Framework's shared map.** They look and work as before.
+
+### For modders
+
+- **MailMapPicture is now KitMapPicture** in Phobos.Framework.Kit, and the map's button and painting texts are PhobosKit_Map keys in place of
+  PhobosRadioPost_MapCloser, MapFurther, MapFit, MapPainting and their like. PhobosRadioPost_MapFitTip stays.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.535.0] - 2026-12-21 - Draft
 
 Slice lc-s1 of launch control (docs/development/launch-control.md, LC1 to LC6b), on the owner's go of 21 Dec 2026 and their answers to its four

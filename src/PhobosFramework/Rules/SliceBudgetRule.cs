@@ -15,5 +15,14 @@ public static class SliceBudgetRule
     public static bool MayContinue(double elapsedMs, float budgetMs, int doneThisSlice, int minimumSteps) =>
         doneThisSlice < minimumSteps || elapsedMs < budgetMs;
 
+    /// <summary>Seconds a job has to have run, and seconds it has to have left, before it is said to be slow (authored, the mail map's).</summary>
+    public const float SlowAfterSeconds = 0.35f, SlowLeftSeconds = 0.5f;
+
+    /// <summary>
+    /// Whether a job is slow: it has run for <see cref="SlowAfterSeconds"/>, and as it is getting on it has more than
+    /// <see cref="SlowLeftSeconds"/> still to go. <paramref name="done"/> is the share done, from 0 to 1.
+    /// </summary>
+    public static bool IsSlow(float seconds, float done) => seconds > SlowAfterSeconds && seconds * (1f - done) > SlowLeftSeconds * done;
+
     public static float Clamp(float value, float min, float max) => value < min ? min : value > max ? max : value;
 }

@@ -9,7 +9,7 @@ namespace DthorgaUiExample;
 
 /// <summary>
 /// A page on the bottom bar built on the D'thorga UI kit: the colony's people in rows, a strip of views, and a button refused with
-/// its reason beside it. It only reads the game: its buttons move the camera and open a note, and never change anything.
+/// its reason beside it, and a flat map with a mark of its own. It only reads the game: its buttons move the camera and open a note, and never change anything.
 /// </summary>
 public sealed class MainTabWindow_Roster : KitMainTab
 {
@@ -21,10 +21,13 @@ public sealed class MainTabWindow_Roster : KitMainTab
     {
         new("everyone", "DthorgaUiExample_ViewEveryone"),
         new("hurt", "DthorgaUiExample_ViewHurt"),
+        new("map", "DthorgaUiExample_ViewMap"),
     };
 
     readonly KitScroll scroll = new();
     readonly List<Pawn> shown = new();
+    readonly List<KitGlobeMark> marks = new();
+    KitMap? map;
 
     protected override Vector2 WantedSize => new(640f, 520f);
 
@@ -35,6 +38,11 @@ public sealed class MainTabWindow_Roster : KitMainTab
         y += KitText.Quiet(new Rect(inRect.x, y, inRect.width, 40f), "DthorgaUiExample_About".Translate()) + 6f;
         string view = KitViews.Strip(new Rect(inRect.x, y, inRect.width, KitViews.Height), "DthorgaUiExample.Roster", Labelled());
         y += KitViews.Height + 8f;
+        if (view == "map")
+        {
+            DrawMap(new Rect(inRect.x, y, inRect.width, inRect.yMax - y));
+            return;
+        }
 
         Gather(view == "hurt");
         y = KitRows.SectionBar(y, inRect.width, null, "DthorgaUiExample_Section".Translate(), shown.Count.ToString());
@@ -52,6 +60,42 @@ public sealed class MainTabWindow_Roster : KitMainTab
             if (scroll.InView(top, RowHeight)) DrawRow(new Rect(0f, top, inside.width, RowHeight), i, shown[i]);
         }
         scroll.End(shown.Count * RowHeight);
+    }
+
+    /// <summary>A flat map of the country round the colony, with one mark; a click on the mark goes to it on the globe.</summary>
+    void DrawMap(Rect rect)
+    {
+        if (Find.AnyPlayerHomeMap is not { } home)
+        {
+            KitText.Empty(rect, "DthorgaUiExample_NoHome".Translate());
+            return;
+        }
+        if (map == null)
+        {
+            // Made once, when the view is first opened: the ground is painted in spare time and then kept.
+            map = new KitMap(rect.width / (rect.height - KitMap.FootHigh), 640);
+            map.Show(new[] { home.Tile });
+            marks.Clear();
+            marks.Add(new KitGlobeMark(home.Parent, Find.WorldGrid.GetTileCenter(home.Tile), home.Tile)
+            {
+                Label = home.Parent.LabelCap, LabelShow = KitLabelShow.Always, Colour = KitColours.Good, Real = home.Parent,
+            });
+        }
+        KitGlobeMark? clicked = null;
+        map.Draw(rect, (inside, click) =>
+        {
+            clicked = map.Marks(marks, inside, click);
+            return clicked != null;
+        });
+        if (clicked != null) KitGlobe.Select(clicked);
+    }
+
+    /// <summary>The map's pictures are let go with the page.</summary>
+    public override void PostClose()
+    {
+        base.PostClose();
+        map?.Free();
+        map = null;
     }
 
     /// <summary>One person's row: their name (press it for a note), a pill saying whether they are drafted, and a Look button.</summary>

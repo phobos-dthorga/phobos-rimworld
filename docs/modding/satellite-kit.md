@@ -65,7 +65,7 @@ All in the namespace `Phobos.Framework.Space`.
 | `SpacePlannedLaunch`, `SpacePlans`, `PackageFit` | A launch the player planned, with the item and its parts; and whether a launcher holds exactly that |
 | `SpaceUsers`, `SpaceUser` | A register of who uses a thing in orbit, from every mod's source, the strongest first |
 | `SpaceNeeds`, `SpaceNeed` | A need a place may have of what is in orbit (the Radio registers talk and data); a label shows it on the planner's needs page |
-| `SpaceWindows`, `LaunchWindow` | When a launch would serve a place's need soonest, and which heading serves it best |
+| `SpaceWindows`, `LaunchWindow` | When a launch would serve a place's need soonest, and which heading serves it best. `SpaceWindowSearch` finds the same answers a little each frame, for a window that shows them (Framework 0.844.0, [on trial](stability.md)) |
 | `SpaceTrial` | A thing not yet launched, tried in the planner |
 | `SpaceCover`, `SpaceGlobe` | A place's cover over a day; every mod's things on the planner's globe |
 | `SpacePlannedLaunch`, `SpacePlannedPlace`, `WorldComponent_PhobosSpacePlans` | Saved plans: launches on a timer and places watched, each saved under the names a mod gives |

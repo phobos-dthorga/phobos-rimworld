@@ -29,6 +29,21 @@
       ]
     },
     {
+      "id": "flat-map-of-the-planet",
+      "rule": "A flat, painted map of the planet with night over it is the UI kit's one map, never painted again by a window of its own.",
+      "use": "KitMap, or KitMapPicture alone (src/PhobosFramework/Kit/KitMap.cs)",
+      "pattern": "FlatMapRule\\.Night\\s*\\(",
+      "files": [
+        "src/**/*.cs"
+      ],
+      "except": [
+        {
+          "path": "src/PhobosFramework/Kit/KitMapPicture.cs",
+          "why": "the shared place itself"
+        }
+      ]
+    },
+    {
       "id": "tile-under-a-flight",
       "rule": "The world tile beneath an aircraft in flight is walked to from where it was last, never searched for over the whole planet.",
       "use": "FlightPlace.TileUnder (src/PhobosFramework.Vehicles/Flight/FlightPlace.cs)",

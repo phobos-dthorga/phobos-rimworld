@@ -99,6 +99,21 @@ public static class KitGlobe
     public static void Segment(Vector3 a, Vector3 b, Material material, float width) => GenDraw.DrawWorldLineBetween(a, b, material, width);
 
     /// <summary>
+    /// Draws a line described once for both maps (<see cref="KitGlobeLine"/>, Framework 0.844.0; LC41 in docs/development/launch-control.md), at once, as
+    /// <see cref="Arc"/> and the others are; <see cref="KitMap.Lines"/> draws the same on a flat map.
+    /// </summary>
+    public static void Draw(KitGlobeLine line)
+    {
+        Material material = LineMaterial(line.Colour);
+        switch (line.Kind)
+        {
+            case KitLineKind.Arc: Arc(line.From, line.To, material, line.Width); break;
+            case KitLineKind.Straight: Segment(line.From, line.To, material, line.Width); break;
+            case KitLineKind.Ring: Ring(line.From, line.Degrees, line.From.magnitude, material, line.Width); break;
+        }
+    }
+
+    /// <summary>
     /// The game's own ring of tiles round a tile, as its selection overlays draw (GAT3). It floods every tile inside it each time its middle moves
     /// to another tile, so it is for a place that stays put; a moving one takes <see cref="Ring"/>.
     /// </summary>

@@ -11,7 +11,7 @@ copy it, rename it, build it, and see it in the game. Every example below is tak
 - **Your mod needs D'thorga Framework 0.475.0 or later** (load it after the Framework) and a reference to `PhobosFramework.dll` with
   `Private=false`. **Never ship our DLL with your mod**: the example's project leaves it out already.
 - **The kit's names are promised from 0.475.0**: everything in the namespace `Phobos.Framework.Kit` keeps its name and meaning, and
-  anything we mark obsolete stays until the next version that raises the first number ([stability](stability.md)).
+  anything we mark obsolete stays until the next version that raises the first number ([stability](stability.md)). **The names that page lists as on trial are not promised yet.**
 - **See every piece in the game**: in Development mode, the dev action **Framework: open the UI kit gallery** opens a window with each
   piece drawn as a sample. The gallery's pictures for this guide are taken by the game itself, so **they may lag behind the kit for a
   while**; the gallery in your game is always the kit as it is.
@@ -47,6 +47,8 @@ copy it, rename it, build it, and see it in the game. Every example below is tak
 | `KitTimeStrip`, `KitSpan` | A time strip: spans of a stretch of time in their colours, the gaps none covers marked, divisions and a line for now; `Covered` and `LongestGap` sum them (the core's `SpanRule`) |
 | `KitSpectrum`, `KitSpectrumPanel`, `KitPeak`, `KitBar` | A spectrum strip: a row of panels, each a stretch of frequencies with its signals as glowing peaks, a floor line, and bars laid over it; one may be selected, and a click on a panel is returned |
 | `KitWaterfall` | A waterfall: push a row of strengths (0 to 1) a few times a second, newest at the top; one picture sent to the graphics card per push, let go with `Dispose` when the window closes. Pass your own colour ramp where your colours mean something (the Radio Framework's Waterfall tab passes its palette); `Clear` starts it afresh |
+| `KitMap`, `KitMapPicture`, `KitGlobeLine`, `KitNearestTile` | A flat map of the planet in your own window, painted in spare time, with the globe's own marks and lines on it (Framework 0.844.0, on trial; see "A flat map on a budget" below) |
+| `KitBudget`, `KitSlowBox` | Long work done a little each frame, and the box that says it is slow (Framework 0.844.0, on trial) |
 | `KitGlobe`, `KitGlobeMark` | The world map: arcs, rings and lines on the globe; blips and rough patches with labels, hover cards and a click that selects them; jumps to a thing, a world object, a tile or a point (see "Marks on the globe" below) |
 | `KitLamps`, `KitLamp`, `KitLampState` | **On trial.** A row of named checks, each ready, waiting, not ready or not known, with a shape as well as a colour, and the first refusal's reason in words beside them (`Row`, `HeightOf`; `Summary` for one short line, `Words` for text alone) (Framework 0.843.0) |
 | `KitPadTile`, `KitTileMeter`, `KitTilePill`; `KitBoard`, `KitBoardGroup` | **On trial.** One machine as a tile, and a board of them in groups: it scrolls, draws only the tiles in view, and tells you which tile was selected or jumped to, by mouse or keys (Framework 0.843.0) |
@@ -75,7 +77,7 @@ lag behind the kit for a while**: the gallery in your game is always the kit as 
 
 ![The mark shown where a picture is missing](images/kit/icons.png)
 
-The time strip (`timestrip`, Framework 0.484.0), the spectrum strip (`spectrum`), the waterfall (`waterfall`, both Framework 0.496.0), the steps (`steps`) and the answers (`choices`, both Framework 0.571.0) have
+The time strip (`timestrip`, Framework 0.484.0), the spectrum strip (`spectrum`), the waterfall (`waterfall`, both Framework 0.496.0), the flat map (`map`, Framework 0.844.0), the steps (`steps`) and the answers (`choices`, both Framework 0.571.0) have
 no picture yet: they come with the next picture run. The gallery shows them.
 
 The pieces for a board of machines (Framework 0.843.0) have none yet either: the board (`padboard`), the lamps (`lamps`), time in lanes
@@ -191,7 +193,7 @@ namespace DthorgaUiExample;
 
 /// <summary>
 /// A page on the bottom bar built on the D'thorga UI kit: the colony's people in rows, a strip of views, and a button refused with
-/// its reason beside it. It only reads the game: its buttons move the camera and open a note, and never change anything.
+/// its reason beside it, and a flat map with a mark of its own. It only reads the game: its buttons move the camera and open a note, and never change anything.
 /// </summary>
 public sealed class MainTabWindow_Roster : KitMainTab
 {
@@ -203,10 +205,13 @@ public sealed class MainTabWindow_Roster : KitMainTab
     {
         new("everyone", "DthorgaUiExample_ViewEveryone"),
         new("hurt", "DthorgaUiExample_ViewHurt"),
+        new("map", "DthorgaUiExample_ViewMap"),
     };
 
     readonly KitScroll scroll = new();
     readonly List<Pawn> shown = new();
+    readonly List<KitGlobeMark> marks = new();
+    KitMap? map;
 
     protected override Vector2 WantedSize => new(640f, 520f);
 
@@ -217,6 +222,11 @@ public sealed class MainTabWindow_Roster : KitMainTab
         y += KitText.Quiet(new Rect(inRect.x, y, inRect.width, 40f), "DthorgaUiExample_About".Translate()) + 6f;
         string view = KitViews.Strip(new Rect(inRect.x, y, inRect.width, KitViews.Height), "DthorgaUiExample.Roster", Labelled());
         y += KitViews.Height + 8f;
+        if (view == "map")
+        {
+            DrawMap(new Rect(inRect.x, y, inRect.width, inRect.yMax - y));
+            return;
+        }
 
         Gather(view == "hurt");
         y = KitRows.SectionBar(y, inRect.width, null, "DthorgaUiExample_Section".Translate(), shown.Count.ToString());
@@ -234,6 +244,42 @@ public sealed class MainTabWindow_Roster : KitMainTab
             if (scroll.InView(top, RowHeight)) DrawRow(new Rect(0f, top, inside.width, RowHeight), i, shown[i]);
         }
         scroll.End(shown.Count * RowHeight);
+    }
+
+    /// <summary>A flat map of the country round the colony, with one mark; a click on the mark goes to it on the globe.</summary>
+    void DrawMap(Rect rect)
+    {
+        if (Find.AnyPlayerHomeMap is not { } home)
+        {
+            KitText.Empty(rect, "DthorgaUiExample_NoHome".Translate());
+            return;
+        }
+        if (map == null)
+        {
+            // Made once, when the view is first opened: the ground is painted in spare time and then kept.
+            map = new KitMap(rect.width / (rect.height - KitMap.FootHigh), 640);
+            map.Show(new[] { home.Tile });
+            marks.Clear();
+            marks.Add(new KitGlobeMark(home.Parent, Find.WorldGrid.GetTileCenter(home.Tile), home.Tile)
+            {
+                Label = home.Parent.LabelCap, LabelShow = KitLabelShow.Always, Colour = KitColours.Good, Real = home.Parent,
+            });
+        }
+        KitGlobeMark? clicked = null;
+        map.Draw(rect, (inside, click) =>
+        {
+            clicked = map.Marks(marks, inside, click);
+            return clicked != null;
+        });
+        if (clicked != null) KitGlobe.Select(clicked);
+    }
+
+    /// <summary>The map's pictures are let go with the page.</summary>
+    public override void PostClose()
+    {
+        base.PostClose();
+        map?.Free();
+        map = null;
     }
 
     /// <summary>One person's row: their name (press it for a note), a pill saying whether they are drafted, and a Look button.</summary>
@@ -333,6 +379,8 @@ Every word is keyed, with named blanks, so a translator can change it.
   <DthorgaUiExample_About>The colony's people, as the colonist bar lists them. Press a name for a note about them.</DthorgaUiExample_About>
   <DthorgaUiExample_ViewEveryone>Everyone</DthorgaUiExample_ViewEveryone>
   <DthorgaUiExample_ViewHurt>Hurt</DthorgaUiExample_ViewHurt>
+  <DthorgaUiExample_ViewMap>Map</DthorgaUiExample_ViewMap>
+  <DthorgaUiExample_NoHome>There is no home to show on a map yet.</DthorgaUiExample_NoHome>
   <DthorgaUiExample_Section>People</DthorgaUiExample_Section>
   <DthorgaUiExample_Nobody>Nobody is in the colony yet.</DthorgaUiExample_Nobody>
   <DthorgaUiExample_NobodyHurt>Nobody needs tending.</DthorgaUiExample_NobodyHurt>
@@ -403,6 +451,31 @@ new KitPadTile("Pad 1", picture,
 ```
 
 A tile that belongs to the one before it (a trailer, to what pulls it) sets `Companion`; one out of reach sets `Dimmed`.
+
+## A flat map on a budget
+
+**`KitMap` paints a stretch of the planet flat in your own window**, with night over its dark half, and lets the player drag it, zoom it and
+fit it again (Framework 0.844.0; first the mail's map). **Its names are on trial**: they may still change until our launch screen uses them,
+and a change is said in the changelog's "For modders" line ([stability](stability.md)).
+
+The example's **Map** view, above, is the whole of it: make one, `Show` it the tiles it must hold, `Draw` it with your marks over it, and
+**`Free` it when your window closes** (it holds two pictures).
+
+| Piece | What it is for | What it costs |
+| --- | --- | --- |
+| `KitMap` | The map in a rectangle, with its foot of buttons. `Draw(rect, over, legend)`: `over` draws your marks and says whether one took the player's click; open ground clicked comes to the middle and is returned. `At` and `Towards` say where a tile is, for marks of your own look | At rest, one picture and your marks. Not drawn, nothing |
+| `KitMapPicture` | The ground alone, for a window that moves it in its own way. `Painted` tells you when a picture is done | 2 ms a frame at most while painting, 10 ms while the game is paused; some fifteen frames at the full width of 960. Ask for fewer pixels for a small map |
+| `KitMap.Marks`, `Lines` | **The marks the globe takes, on the flat map**: a list of `KitGlobeMark`, and of `KitGlobeLine` (`Arc`, `Straight`, `Ring`), described once. `KitGlobe.Mark` and `KitGlobe.Draw` show the same ones on the game's globe | A stroke for each 1.5 degrees of an arc, 72 for a ring |
+| `KitMap.Colours` | **Your own ground**: a function from a tile to a colour, or none for that tile to keep its biome's. Give a number that changes when your colours do, and the map is painted again only then. Night stays over it | Your function, once for each run of points in a tile, as it is painted |
+| `KitBudget` | **Any long work of a screen, in spare time**: `Begin` it with a function that does one small step and says whether more is left, and `Run` it from your drawing. `Done` and `Slow` say how it goes | The same 2 and 10 ms, yours to change. Work nobody draws takes no time |
+| `KitSlowBox` | The box over a picture that is slow to come, with how far it is and that pausing helps. `KitMap` draws its own | Only while shown |
+| `KitNearestTile` | Which tile a point of the planet lies in, for painting a picture of your own: it walks from the last one, so ask it for neighbouring points in turn | A few sums a point |
+
+- **Keep a step small.** The budget cannot stop in the middle of one: a step of 5 ms makes a frame of 5 ms.
+- **For one long job with no window open**, use the Framework's queue (`FrameWorkQueue`) instead.
+- **Keep your colours few** in lines you also draw on the globe: it makes a material for each.
+- **A launch window or a best heading** for something in orbit (`SpaceWindowSearch`, in the satellite kit) runs on the same budget and shows its
+  best so far.
 
 ## What else is open
 

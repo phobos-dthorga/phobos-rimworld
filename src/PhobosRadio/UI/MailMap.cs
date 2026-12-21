@@ -39,7 +39,7 @@ public sealed record MailMapWay(List<MailMapLeg> Legs, SatelliteMailItem? Item, 
 /// dots in their people's colours, and the mail itself on its way between them, as envelopes on lines in the colour of how they travel. What moves is moved by the game's own
 /// clock, so it stands still while the game is paused.
 /// <para>Since Radio 0.218.0 the player moves it: a click on empty ground brings that to the middle, a drag pulls it along, and the wheel or the buttons under it bring it closer or
-/// take it further off. It then stays there until <b>Fit</b>.</para>
+/// take it further off. It then stays there until <b>Fit</b>. That, and the ground, are the UI kit's since 0.536.0 (<see cref="KitMap"/>); what is drawn over it is the mail's.</para>
 /// <para>Cost: only while the mail is open. A line is <see cref="Steps"/> short strokes; with eight pieces under way and a letter's way shown, some hundred and fifty of them.</para>
 /// </summary>
 public sealed class MailMap
@@ -47,30 +47,35 @@ public sealed class MailMap
     const int Steps = 14, RunTicks = 420;
     const float EnvelopeSize = 22f;
     /// <summary>The strip under the map, with what the colours mean and the buttons.</summary>
-    public const float FootHigh = 26f;
-    /// <summary>How far the mouse goes, held down, before it is a drag and no longer a click (authored): twice the game's own, so that an unsteady hand can still click.</summary>
-    const float DragStart = 9f;
-    /// <summary>How many times closer a step of the wheel brings it, and a press of a button (authored).</summary>
-    const double WheelStep = 1.25, ButtonStep = 1.6;
+    public const float FootHigh = KitMap.FootHigh;
 
-    static readonly Color Frame = new(0.28f, 0.33f, 0.38f), Label = new(0.90f, 0.92f, 0.93f), Shade = new(0f, 0f, 0f, 0.72f), Lit = new(1f, 0.90f, 0.62f);
+    static readonly Color Label = new(0.90f, 0.92f, 0.93f), Shade = new(0f, 0f, 0f, 0.72f), Lit = new(1f, 0.90f, 0.62f);
 
-    readonly MailMapPicture picture;
+    readonly KitMap map;
     readonly List<Rect> taken = new();
-    /// <summary>Where on the map the mouse was pressed, and where on the screen it was pressed and last seen, while it is held down.</summary>
-    Vector2? pressed;
-    Vector2 pressedAt, lastAt;
-    bool dragging;
 
-    public MailMap(float aspect) => picture = new MailMapPicture(aspect);
+    public MailMap(float aspect) => map = new KitMap(aspect) { FitTip = "PhobosRadioPost_MapFitTip".Translate().Resolve(), Painted = Note };
+
+    /// <summary>What the seen-in-play notes say of a picture once it is painted.</summary>
+    static void Note(KitMapPainted painted)
+    {
+        if (painted.Slow && Seen.Wants("radio.mail-map-slow")) Seen.Note("radio.mail-map-slow", null, "painted in " + painted.Seconds.ToString("0.0") + " s");
+        if (painted.ByHand)
+        {
+            if (Seen.Wants("radio.mail-map-moved")) Seen.Note("radio.mail-map-moved", null, Words(painted));
+        }
+        else if (Seen.Wants("radio.mail-map")) Seen.Note("radio.mail-map", null, Words(painted));
+    }
+
+    static string Words(KitMapPainted painted) => "painted, " + painted.Tiles.ToString("0") + " tiles from its middle to its edge";
 
     /// <summary>What the strip under the map says the colours mean, in place of the mail's ways (Radio 0.254.0: the calls window's lines).</summary>
     public System.Action<Rect>? OwnLegend { get; set; }
 
-    public void Free() => picture.Free();
+    public void Free() => map.Free();
 
     /// <summary>Settles the stretch of the planet it shows.</summary>
-    public void Show(IEnumerable<PlanetTile> tiles) => picture.Show(tiles.ToList());
+    public void Show(IEnumerable<PlanetTile> tiles) => map.Show(tiles);
 
     /// <summary>The way a letter came, from its postmarks: a satellite's has no place of its own, and joins the places before and after it.</summary>
     public static List<MailMapLeg> LegsOf(IReadOnlyList<MailPostmark> marks)
@@ -150,15 +155,9 @@ public sealed class MailMap
     /// player has clicked, or null.</summary>
     public MailMapPlace? Draw(Rect whole, IReadOnlyList<MailMapPlace> places, IReadOnlyList<MailMapWay> ways, WorldObject? chosen, MailMapWay? shown, IReadOnlyList<PlanetTile> trail, string? road)
     {
-        var rect = new Rect(whole.x, whole.y, whole.width, whole.height - FootHigh);
-        Widgets.DrawBoxSolid(whole, new Color(0.035f, 0.047f, 0.063f));
-        var inside = new Rect(0f, 0f, rect.width, rect.height);
         MailMapPlace? clicked = null;
-        Widgets.BeginGroup(rect);
-        try
+        map.Draw(whole, (inside, click) =>
         {
-            Vector2? click = Moved(inside);
-            picture.Draw(inside);
             if (Event.current.type == EventType.Repaint)
             {
                 foreach (MailMapWay way in ways)
@@ -167,80 +166,17 @@ public sealed class MailMap
                 Trail(trail, inside);
             }
             clicked = Places(inside, places, chosen, shown, road, click);
-            if (clicked == null && click is { } ground) picture.Centre(ground.x / inside.width, ground.y / inside.height);
             foreach (MailMapWay way in ways) Opens(way, inside);
             foreach (MailMapWay way in ways)
                 if (way != shown) Envelope(way, inside, shown == null ? 1f : 0.6f);
             if (shown != null) Envelope(shown, inside, 1f);
-            if (picture.Slow is { } done) Slow(inside, done);
-        }
-        finally
+            return clicked != null;
+        }, foot =>
         {
-            Widgets.EndGroup();
-        }
-        Foot(new Rect(rect.x, rect.yMax, rect.width, FootHigh), ways, shown);
-        GUI.color = Frame;
-        Widgets.DrawBox(whole);
-        GUI.color = Color.white;
+            if (OwnLegend != null) OwnLegend(foot);
+            else Legend(foot, ways, shown);
+        });
         return clicked;
-    }
-
-    // ---- Moving it ----
-
-    /// <summary>The wheel, and the mouse held down. Where the player has clicked, as the button is let go without a drag; or null.</summary>
-    Vector2? Moved(Rect inside)
-    {
-        Event now = Event.current;
-        if (now.type == EventType.ScrollWheel && Mouse.IsOver(inside))
-        {
-            if (now.delta.y != 0f) picture.Closer(now.delta.y < 0f ? WheelStep : 1.0 / WheelStep, now.mousePosition.x / inside.width, now.mousePosition.y / inside.height);
-            now.Use();
-            return null;
-        }
-        if (now.type == EventType.MouseDown && now.button == 0 && Mouse.IsOver(inside))
-        {
-            // Taken here, or the window would be dragged along instead.
-            pressed = now.mousePosition;
-            pressedAt = lastAt = Verse.UI.MousePositionOnUIInverted;
-            dragging = false;
-            now.Use();
-            return null;
-        }
-        if (pressed is not { } down) return null;
-        // Read from the mouse itself, as the game's own drags are: it may be let go outside the window.
-        Vector2 at = Verse.UI.MousePositionOnUIInverted;
-        if (!dragging && (at - pressedAt).magnitude > DragStart)
-        {
-            dragging = true;
-            lastAt = pressedAt;
-        }
-        if (dragging && at != lastAt)
-        {
-            picture.Drag((at.x - lastAt.x) / inside.width, (at.y - lastAt.y) / inside.height);
-            lastAt = at;
-        }
-        if (Input.GetMouseButton(0)) return null;
-        pressed = null;
-        return dragging ? null : down;
-    }
-
-    /// <summary>That the ground is slow to come, and what helps (the owner's idea, 5 Dec 2026).</summary>
-    static void Slow(Rect inside, float done)
-    {
-        string first = "PhobosRadioPost_MapPainting".Translate(done.ToStringPercent("0").Named("SHARE")).Resolve();
-        string second = Find.TickManager.Paused ? "" : "PhobosRadioPost_MapPaintingPause".Translate().Resolve();
-        using (new TextBlock(GameFont.Small, TextAnchor.MiddleCenter, Color.white))
-        {
-            float wide = Mathf.Min(inside.width - 20f, Mathf.Max(Text.CalcSize(first).x, Text.CalcSize(second).x) + 40f), high = second.Length > 0 ? 62f : 38f;
-            var box = new Rect(inside.center.x - wide / 2f, inside.center.y - high / 2f, wide, high);
-            Widgets.DrawBoxSolid(box, new Color(0.05f, 0.06f, 0.08f, 0.92f));
-            GUI.color = PhobosWidgets.Caution;
-            Widgets.DrawBox(box);
-            GUI.color = Color.white;
-            Widgets.Label(new Rect(box.x, box.y + 4f, box.width, 26f), first);
-            if (second.Length > 0) Widgets.Label(new Rect(box.x, box.y + 27f, box.width, 26f), second);
-            KitRows.ThinBar(new Rect(box.x + 1f, box.yMax - 4f, box.width - 2f, 3f), done, PhobosWidgets.Caution);
-        }
     }
 
     // ---- Lines ----
@@ -254,15 +190,11 @@ public sealed class MailMap
         return point;
     }
 
-    /// <summary>Whether a stroke lies wholly to one side of what is seen: moved by hand, the map may show only the middle of a way.</summary>
-    static bool Off(Vector2 from, Vector2 to, Rect inside) =>
-        Mathf.Max(from.x, to.x) < inside.x || Mathf.Min(from.x, to.x) > inside.xMax || Mathf.Max(from.y, to.y) < inside.y || Mathf.Min(from.y, to.y) > inside.yMax;
-
     void Line(MailMapWay way, Rect inside, float strength)
     {
         foreach (MailMapLeg leg in way.Legs)
         {
-            if (picture.Towards(leg.From, inside) is not { } from || picture.Towards(leg.To, inside) is not { } to) continue;
+            if (map.Towards(leg.From, inside) is not { } from || map.Towards(leg.To, inside) is not { } to) continue;
             var colour = new Color(leg.Colour.r, leg.Colour.g, leg.Colour.b, 0.85f * strength * leg.Colour.a);
             float wide = leg.Width > 0f ? leg.Width : leg.Opens == null ? 1.4f : 1.2f;
             Vector2 last = from;
@@ -271,7 +203,7 @@ public sealed class MailMap
                 Vector2 next = Bow(from, to, leg.High, i / (float)Steps);
                 // In dots while it is shut; Radio 0.311.0 (MA26): broken in its middle where jamming slowed it.
                 bool gap = leg.Jammed && i > Steps * 2 / 5 && i <= Steps * 3 / 5;
-                if (!gap && !Off(last, next, inside) && (leg.Opens == null || i % 2 == 0))
+                if (!gap && !KitMap.Off(last, next, inside) && (leg.Opens == null || i % 2 == 0))
                     Widgets.DrawLine(leg.Opens == null ? last : Vector2.Lerp(last, next, 0.25f), next, colour, wide);
                 last = next;
             }
@@ -294,8 +226,8 @@ public sealed class MailMap
         Vector2? last = null;
         foreach (PlanetTile tile in trail)
         {
-            if (picture.Towards(tile, inside) is not { } at) continue;
-            if (last is { } from && !Off(from, at, inside)) Widgets.DrawLine(from, at, new Color(0.55f, 0.78f, 1f, 0.7f), 1.2f);
+            if (map.Towards(tile, inside) is not { } at) continue;
+            if (last is { } from && !KitMap.Off(from, at, inside)) Widgets.DrawLine(from, at, new Color(0.55f, 0.78f, 1f, 0.7f), 1.2f);
             GUI.color = new Color(0.55f, 0.78f, 1f);
             GUI.DrawTexture(new Rect(at.x - 2f, at.y - 2f, 4f, 4f), MailPaper.Disc);
             GUI.color = Color.white;
@@ -308,7 +240,7 @@ public sealed class MailMap
     {
         foreach (MailMapLeg leg in way.Legs)
         {
-            if (leg.Opens is not { } opens || picture.Towards(leg.From, inside) is not { } from || picture.Towards(leg.To, inside) is not { } to) continue;
+            if (leg.Opens is not { } opens || map.Towards(leg.From, inside) is not { } from || map.Towards(leg.To, inside) is not { } to) continue;
             using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, leg.Colour))
             {
                 Vector2 middle = Bow(from, to, leg.High, 0.5f), size = Text.CalcSize(opens);
@@ -329,7 +261,7 @@ public sealed class MailMap
         float at = along * way.Legs.Count;
         int which = Mathf.Min(way.Legs.Count - 1, (int)at);
         MailMapLeg leg = way.Legs[which];
-        if (picture.Towards(leg.From, inside) is not { } from || picture.Towards(leg.To, inside) is not { } to) return;
+        if (map.Towards(leg.From, inside) is not { } from || map.Towards(leg.To, inside) is not { } to) return;
         Vector2 point = Bow(from, to, leg.High, at - which);
         // At a place it stands beside the place's own mark, not on it.
         if (along is <= 0.001f or >= 0.999f) point += new Vector2(15f, -13f);
@@ -358,7 +290,7 @@ public sealed class MailMap
             {
                 bool looked = place.Road != null ? place.Road == road : place.Place == chosen;
                 bool on = looked || shown != null && shown.Legs.Any(leg => leg.From == place.Tile || leg.To == place.Tile);
-                if (turn == 0 != (place.Ours || on) || picture.At(place.Tile, inside) is not { } at) continue;
+                if (turn == 0 != (place.Ours || on) || map.At(place.Tile, inside) is not { } at) continue;
                 // Beside a home or a town on the same spot, not on it.
                 if (place.Road != null) at.y -= 9f;
                 var box = new Rect(at.x - 11f, at.y - 11f, 22f, 22f);
@@ -434,23 +366,7 @@ public sealed class MailMap
         }
     }
 
-    // ---- Under it: what the colours mean, and the buttons ----
-
-    void Foot(Rect foot, IReadOnlyList<MailMapWay> ways, MailMapWay? shown)
-    {
-        Widgets.DrawBoxSolid(foot, Shade);
-        if (OwnLegend != null) OwnLegend(foot);
-        else Legend(foot, ways, shown);
-        float x = foot.xMax;
-        bool Button(string label, string tip, float wide, bool lit = false)
-        {
-            x -= wide + 4f;
-            return KitRows.Toggle(new Rect(x, foot.y + 2f, wide, foot.height - 4f), label, lit, tip);
-        }
-        if (Button("PhobosRadioPost_MapFit".Translate().Resolve(), "PhobosRadioPost_MapFitTip".Translate().Resolve(), 60f, lit: !picture.ByHand)) picture.Fit();
-        if (Button("PhobosRadioPost_MapCloser".Translate().Resolve(), "PhobosRadioPost_MapCloserTip".Translate().Resolve(), 40f)) picture.Closer(ButtonStep, 0.5, 0.5);
-        if (Button("PhobosRadioPost_MapFurther".Translate().Resolve(), "PhobosRadioPost_MapFurtherTip".Translate().Resolve(), 40f)) picture.Closer(1.0 / ButtonStep, 0.5, 0.5);
-    }
+    // ---- Under it: what the colours mean ----
 
     static void Legend(Rect foot, IReadOnlyList<MailMapWay> ways, MailMapWay? shown)
     {

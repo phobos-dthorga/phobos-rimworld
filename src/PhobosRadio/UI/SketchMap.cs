@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using Phobos.Framework.Kit;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
@@ -29,7 +30,7 @@ sealed class SketchMap
 
     readonly FlatMapRule frame;
     readonly PlanetLayer layer;
-    readonly NearestTile walker;
+    readonly KitNearestTile walker;
     readonly WorldObject? town;
     readonly PlanetTile home, site;
     readonly string homeName, siteName;
@@ -50,8 +51,8 @@ sealed class SketchMap
         var places = new List<PlanetTile> { site.Tile };
         if (home.Tile.Layer == layer) places.Add(home.Tile);
         if (this.town != null) places.Add(this.town.Tile);
-        frame = FlatMapRule.Holding(places.Select(NearestTile.AtOf).ToList(), Wide / (double)High, LeastTiles * layer.AverageTileSize / layer.Radius);
-        walker = new NearestTile(layer);
+        frame = FlatMapRule.Holding(places.Select(KitNearestTile.AtOf).ToList(), Wide / (double)High, LeastTiles * layer.AverageTileSize / layer.Radius);
+        walker = new KitNearestTile(layer);
     }
 
     public void Free()
@@ -157,7 +158,7 @@ sealed class SketchMap
 
     Vector2 At(PlanetTile tile, Rect rect)
     {
-        (double x, double y) = frame.At(NearestTile.AtOf(tile));
+        (double x, double y) = frame.At(KitNearestTile.AtOf(tile));
         return new Vector2(rect.x + (float)x * rect.width, rect.y + (float)y * rect.height);
     }
 

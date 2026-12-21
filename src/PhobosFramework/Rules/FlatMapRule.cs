@@ -13,6 +13,8 @@ public readonly record struct Globe3(double X, double Y, double Z)
     public double Length => Math.Sqrt(Dot(this));
     /// <summary>The same direction, one long.</summary>
     public Globe3 Unit => Length is var long_ && long_ > 1e-12 ? this * (1.0 / long_) : new Globe3(0, 0, 1);
+    /// <summary>Its three figures. A record's own text would write out <see cref="Unit"/> too, and that one's Unit, without end.</summary>
+    public override string ToString() => FormattableString.Invariant($"({X}, {Y}, {Z})");
 }
 
 /// <summary>
@@ -25,7 +27,7 @@ public readonly record struct FlatMapWindow(double X, double Y, double Size)
     public static readonly FlatMapWindow Whole = new(0.5, 0.5, 1);
 
     /// <summary>Where a point of the picture is seen, in shares of the window. Outside 0 to 1 it is not seen.</summary>
-    public (double X, double Y) Seen(double x, double y) => ((x - X) / Size + 0.5, (y - Y) / Size + 0.5);
+    public (double X, double Y) InWindow(double x, double y) => ((x - X) / Size + 0.5, (y - Y) / Size + 0.5);
 
     /// <summary>The point of the picture seen at a place in the window.</summary>
     public (double X, double Y) Under(double x, double y) => (X + (x - 0.5) * Size, Y + (y - 0.5) * Size);

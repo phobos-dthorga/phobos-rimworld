@@ -41,7 +41,7 @@
       "save": true,
       "timeout": 3600,
       "screens": [
-        {"key": "radio-mail", "title": "Mail and data", "open": "Phobos.Radio.UI.Window_RadioMail:Open", "code": ["src/PhobosRadio/UI/Window_RadioMail*.cs", "src/PhobosRadio/UI/RadioMail*.cs", "src/PhobosRadio/UI/MailMapPicture.cs"], "docs": "docs/player-guide/images/screens/radio-mail.png"},
+        {"key": "radio-mail", "title": "Mail and data", "open": "Phobos.Radio.UI.Window_RadioMail:Open", "code": ["src/PhobosRadio/UI/Window_RadioMail*.cs", "src/PhobosRadio/UI/RadioMail*.cs", "src/PhobosRadio/UI/MailMap.cs", "src/PhobosFramework/Kit/KitMap*.cs"], "docs": "docs/player-guide/images/screens/radio-mail.png"},
         {"key": "qsl-album", "title": "The QSL album", "open": "Phobos.Radio.UI.Dialog_QslAlbum", "code": ["src/PhobosRadio/UI/Dialog_QslAlbum.cs", "src/PhobosRadio/Physics/QslShipArt.cs"], "docs": "docs/player-guide/images/screens/qsl-album.png"},
         {"key": "sstv-album", "title": "The SSTV album", "open": "Phobos.Radio.UI.Dialog_SstvAlbum", "code": ["src/PhobosRadio/UI/Dialog_SstvAlbum.cs"], "docs": "docs/player-guide/images/screens/sstv-album.png"},
         {"key": "radio-log", "title": "A station's log tab", "tab": "Phobos.Radio.UI.ITab_RadioLog", "code": ["src/PhobosRadio/UI/ITab_RadioLog.cs", "src/PhobosRadio/UI/StationPanel.cs"], "docs": "docs/player-guide/images/screens/radio-log.png"},
