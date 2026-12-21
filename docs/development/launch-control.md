@@ -11,7 +11,8 @@ a silo loaded for a mission through `lc-s1`'s chosen load, and six `lc-s2-` card
 its own, and waits on `lc-s1`.
 **`lc-s3` planned the same day** ([its plan](#lc-s3-planned)): the mail's map has two users (the mail and the calls windows), the
 Framework's present budgeted queue does not fit a picture, and the kit's names are all promised, so four `lc-s3-` cards were asked;
-**the owner answered all four the same day, each as leaned** ([the answers](#the-owners-answers-to-the-lc-s3-cards)). Nothing is built.
+**the owner answered all four the same day, each as leaned** ([the answers](#the-owners-answers-to-the-lc-s3-cards)), and gave the go on
+21 Dec 2026, to be built in a session of its own.
 **`lc-s4` planned the same day** ([its plan](#lc-s4-planned)): five kit pieces shaped by two users, launch control and the Fleet tab, whose
 Board view is its second piece (`lc-s4.2`); LC37 moved to `lc-s5`; four cards answered in the session. **Both have the owner's go, each to be
 built in a session of its own.** Nothing is built.
@@ -460,8 +461,8 @@ colour are RimWorld's; another game gives its own.
 
 #### lc-s3, planned
 
-Planned on 20 Dec 2026 by a planning session, from the code as it stood at `32305231d`. **Nothing here is built**, and the slice waits on
-the owner's go. **The owner answered its four `lc-s3-` cards the same day, each as leaned** ([the answers](#the-owners-answers-to-the-lc-s3-cards)), so the
+Planned on 20 Dec 2026 by a planning session, from the code as it stood at `32305231d`. **Nothing here is built.** The slice has
+the owner's go (21 Dec 2026), for a session of its own. **The owner answered its four `lc-s3-` cards the same day, each as leaned** ([the answers](#the-owners-answers-to-the-lc-s3-cards)), so the
 plan below stands as written.
 
 ##### What was found [code]
@@ -604,7 +605,7 @@ In `config/designs/lc.json`. Each is its own session.
 | --- | --- | --- | --- |
 | `lc-s1` | The silo fix, in the present planner; planned ([its plan](#lc-s1-planned)) | LC1 to LC6b | Go given 21 Dec 2026; its own session |
 | `lc-s2` | Launch points and missions, in the Framework; planned ([its plan](#lc-s2-planned)) | LC7 to LC14b | Go given 21 Dec 2026, as its own session; `lc-s1` |
-| `lc-s3` | The kit map and the spare-time budget; the mail moved onto it ([planned](#lc-s3-planned)) | LC38 to LC44 | A go |
+| `lc-s3` | The kit map and the spare-time budget; the mail moved onto it ([planned](#lc-s3-planned)) | LC38 to LC44 | The owner's go, 21 Dec 2026 |
 | `lc-s4` | The other kit pieces (`lc-s4.1`), then the Fleet tab's Board view on them (`lc-s4.2`); planned ([its plan](#lc-s4-planned)) | LC32 to LC36, LC37a | Go given 20 Dec 2026; each piece its own session, `lc-s4.2` after `lc-s4.1` |
 | `lc-s5` | The panel beside the globe and its short tab, the board, the timeline and the Orbit flow; the old planner retired; the kit map's names promised; every list on the kit (LC37) | LC15 to LC22, LC37 | A go; `lc-s2`, `lc-s3`, `lc-s4` |
 | `lc-s6` | Strike and defence | LC23 | A go; `lc-s5` |
