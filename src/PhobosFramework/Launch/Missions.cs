@@ -12,7 +12,7 @@ namespace Phobos.Framework.Launch;
 
 /// <summary>
 /// A kind of mission (Framework 0.846.0; LC9 and LC9a in docs/development/launch-control.md): the class that holds one, and the worker that knows what a
-/// launch point must hold for it. Another mod adds a kind with a Def of this type and a <see cref="MissionWorker"/> of its own. On trial.
+/// launch point must hold for it. Another mod adds a kind with a Def of this type and a <see cref="MissionWorker"/> of its own. Promised from Framework 0.847.0.
 /// </summary>
 public class PhobosMissionKindDef : Def
 {

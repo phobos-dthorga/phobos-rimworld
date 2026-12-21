@@ -87,13 +87,13 @@ public class CompSatelliteSilo : CompPhobosLauncher
     static int plannerFrame = -1;
     static bool plannerOpen;
 
-    /// <summary>Its number is drawn on the map while a silo is selected or the planner is open (LC1). Worked out once a frame.</summary>
+    /// <summary>Its number is drawn on the map while a silo is selected or launch control is open (LC1, LC22). Worked out once a frame.</summary>
     protected override bool ShowsPadLabel
     {
         get
         {
             if (base.ShowsPadLabel) return true;
-            if (plannerFrame != Time.frameCount) (plannerFrame, plannerOpen) = (Time.frameCount, Find.WindowStack.WindowOfType<UI.Window_SatellitePlanner>() != null);
+            if (plannerFrame != Time.frameCount) (plannerFrame, plannerOpen) = (Time.frameCount, UI.Window_LaunchControl.Showing);
             return plannerOpen;
         }
     }
@@ -148,7 +148,7 @@ public class CompSatelliteSilo : CompPhobosLauncher
         // Radio 0.103.0: when each satellite next passes over each home.
         yield return UI.Window_SatellitePasses.Button();
         // Radio 0.238.0 (SPL5): the planner.
-        yield return UI.Window_SatellitePlanner.Button();
+        yield return UI.Window_LaunchControl.Button();
     }
 
     void OfferLoads()

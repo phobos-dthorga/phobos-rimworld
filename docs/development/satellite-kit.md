@@ -165,7 +165,7 @@ views, words and layout stay the Radio's in 4A; only the pieces under them moved
 - **A thing in orbit gives its `Sky`**, and the base works its kept way over a tile by it (`TrackOver`), with the same key the Radio's
   `SatelliteSky.Track` used, which now calls it. One with no sky shows on the globe but in no window.
 - **The globe** is `SpaceGlobe`: every mod's things in orbit, their tracks over two laps and footprints, and the trial, pale; the Radio's
-  `SatellitePlannerGlobe` calls it while its globe view shows, and marks its places and keeps its legend.
+  `LaunchControlMarks` calls it while launch control is open on the world map, and marks its places (`SatellitePlannerGlobe` did until Radio 0.538.0).
 - **Kinds gain `plannerColour` and `iconPath`** [A, owed from SK6]. The Radio's six kinds take the colours the planner has always drawn (the
   HF rose's: talk green, mail blue, the telescope amber, geostationary violet) and their items' pictures. The planner reads the colour for every
   track, footprint, row and legend entry, and the icon beside each kind in the trial's menu, the one thing a player sees change.

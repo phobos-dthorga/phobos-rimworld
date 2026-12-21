@@ -9,7 +9,7 @@ namespace Phobos.Framework.Kit;
 /// <summary>
 /// One budgeted worker for a screen (Framework 0.844.0; LC38 and LC39 in docs/development/launch-control.md): work too long for one frame, given
 /// as steps and done a little each frame that is drawn, more while the game is paused, as nothing else needs the time then. The mail's map set the
-/// figures. On trial until launch control uses it (docs/modding/stability.md).
+/// figures. Promised from Framework 0.847.0.
 /// <para><b>How to use it</b>: <see cref="Begin"/> with a function that does one step and says whether more is left, then <see cref="Run"/> from
 /// your drawing, on repaint. Nothing else runs it: work nobody draws takes no time, and waits where it was.</para>
 /// <para>For one long job that must go on with no window open, there is the Framework's queue (<c>FrameWorkQueue</c>) instead; the two share the

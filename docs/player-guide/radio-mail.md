@@ -150,7 +150,7 @@
 
 **A town short of satellite time may ask for a pass over it.** While you have a satellite silo, a town you order mail from with no ground
 way between you, that gets your news, may write now and then: put a satellite over us. **Launch one that passes over the town within
-60 days** (the planner's needs list shows which towns are short, and its trial shows whether a launch would pass over them) and it sends
+60 days** ([launch control](radio-satellites.md#planning-a-launch)'s What for step shows which towns are short, and its trial whether a launch would pass over them) and it sends
 500 silver by drop pod, +5 goodwill, and **holds your mail from then on**, whatever its people think of you. A town asks again at most
 every 60 days.
 

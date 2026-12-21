@@ -85,39 +85,8 @@
   <PhobosRadioMeteor_Shower>A meteor shower peaks tomorrow over {PLACE}, with up to {TIMES} times the usual meteors. A station that can send weak-signal digital on VHF can work far towns by meteor scatter far faster, best before dawn.</PhobosRadioMeteor_Shower>
   <PhobosRadioQsl_AwardBounce>Worked by bounce</PhobosRadioQsl_AwardBounce>
 
-  <!-- The satellite planner (Radio 0.238.0; SPL5, SPL7, SPL10). -->
-  <PhobosSatPlan_Title>Satellite planner</PhobosSatPlan_Title>
-  <PhobosSatPlan_ButtonLabel>Planner</PhobosSatPlan_ButtonLabel>
-  <PhobosSatPlan_ButtonDesc>Plan the colony's satellites: where each one's track goes and what it sees, how much of each day each home and ground station is covered, and when each battery will be worn and need replacing.</PhobosSatPlan_ButtonDesc>
-  <PhobosSatPlan_View_globe>Globe</PhobosSatPlan_View_globe>
-  <PhobosSatPlan_View_globeTip>Each satellite's track and footprint, drawn on the world map while this view is open.</PhobosSatPlan_View_globeTip>
-  <PhobosSatPlan_View_cover>Cover over a day</PhobosSatPlan_View_cover>
-  <PhobosSatPlan_View_coverTip>For each home and ground station, when each satellite is up over the next day, and the gaps.</PhobosSatPlan_View_coverTip>
-  <PhobosSatPlan_View_needs>Needs</PhobosSatPlan_View_needs>
-  <PhobosSatPlan_View_needsTip>What each of your places gets from your satellites over the next day, and places you plan to need them.</PhobosSatPlan_View_needsTip>
-  <PhobosSatPlan_View_trial>Try a satellite</PhobosSatPlan_View_trial>
-  <PhobosSatPlan_View_trialTip>Try a satellite before building it: its kind, silo, heading and launch time, its track on the world map, and what it would add.</PhobosSatPlan_View_trialTip>
-  <PhobosSatPlan_View_plans>Planned launches</PhobosSatPlan_View_plans>
-  <PhobosSatPlan_View_plansTip>Launches you planned at a window: a letter before each, and with its order on, the silo launches by itself.</PhobosSatPlan_View_plansTip>
-  <PhobosSatPlan_View_fleet>Fleet</PhobosSatPlan_View_fleet>
-  <PhobosSatPlan_View_fleetTip>Each satellite's battery, when it will be worn, and which to replace first.</PhobosSatPlan_View_fleetTip>
-  <PhobosSatPlan_None>No satellite is in orbit yet. Launch one from a launch silo.</PhobosSatPlan_None>
-  <PhobosSatPlan_GlobeNote>While this view is open, the world map draws each moving satellite's track over its next two laps and every satellite's footprint now: where it stands high enough to be heard. The planet turns under each track, so it moves west each lap and repeats each day. Click a satellite below to go to it.</PhobosSatPlan_GlobeNote>
-  <PhobosSatPlan_ShowWorld>Show on the world map</PhobosSatPlan_ShowWorld>
-  <PhobosSatPlan_GlobeRowTheirs>{SATELLITE}: {PASS}</PhobosSatPlan_GlobeRowTheirs>
-  <PhobosSatPlan_GlobeRow>{SATELLITE}: {KIND}, {HEIGHT} up, heard up to {REACH} from the point beneath it</PhobosSatPlan_GlobeRow>
-  <PhobosSatPlan_Kind_Voice>Voice repeater</PhobosSatPlan_Kind_Voice>
-  <PhobosSatPlan_Kind_Mail>Mail and data</PhobosSatPlan_Kind_Mail>
-  <PhobosSatPlan_Kind_Telescope>Telescope</PhobosSatPlan_Kind_Telescope>
-  <PhobosSatPlan_Kind_Geostationary>Geostationary</PhobosSatPlan_Kind_Geostationary>
-  <PhobosSatPlan_Kind_Recon>Recon</PhobosSatPlan_Kind_Recon>
-  <PhobosSatPlan_CoverNote>The next day from now. Each strip is a satellite while it is up; the top strip of each place is all of them together, with the gaps in red.</PhobosSatPlan_CoverNote>
-  <PhobosSatPlan_Now>now</PhobosSatPlan_Now>
-  <PhobosSatPlan_HoursOn>+{HOURS} h</PhobosSatPlan_HoursOn>
-  <PhobosSatPlan_CoverSum>{HOURS} h of 24 covered; longest gap {GAP} h</PhobosSatPlan_CoverSum>
-  <PhobosSatPlan_CoverNever>No satellite passes here</PhobosSatPlan_CoverNever>
+  <!-- The satellite planner (Radio 0.238.0; SPL5, SPL7, SPL10), whose words launch control keeps (Radio 0.538.0). -->
   <!-- Radio 0.239.0 (SPL6, SPL8). -->
-  <PhobosSatPlan_NeedsNote>Over the next day: talk through satellites that repeat calls, and mail and data through those that carry it. A far ground station needs data only. A town you order mail from, and an aircraft in flight, count only the hours one satellite sees both it and home. A radio telescope needs to pass over a home or a ground station to send what it hears. While a recon satellite with a fast downlink is in orbit, each home also shows what it brings down in a day, or what the home lacks to hear it. Add a place you plan to settle or reach, or a town, and say what it will need.</PhobosSatPlan_NeedsNote>
   <PhobosSatPlan_NeedTown>{NAME} (town)</PhobosSatPlan_NeedTown>
   <PhobosSatPlan_NeedAircraft>{NAME} (in flight)</PhobosSatPlan_NeedAircraft>
   <PhobosSatPlan_NeedTelescopeName>{NAME} (telescope)</PhobosSatPlan_NeedTelescopeName>
@@ -134,20 +103,16 @@
   <PhobosSatPlan_NeedVoiceShort>Talk</PhobosSatPlan_NeedVoiceShort>
   <PhobosSatPlan_NeedDataShort>Data</PhobosSatPlan_NeedDataShort>
   <PhobosSatPlan_NeedWithTrial>With the trial satellite: {HOURS} h</PhobosSatPlan_NeedWithTrial>
-  <PhobosSatPlan_TrialNote>A satellite tried here is drawn pale on the world map and on the cover strips, from its launch. Change its kind, where it goes from, its heading (left and right arrows) and launch time (up and down arrows) and watch what it adds. It is gone when the planner closes.</PhobosSatPlan_TrialNote>
   <PhobosSatPlan_TrialNoSilo>Build a launch silo, or load a satellite into a boat's launch tube, to try a satellite from it.</PhobosSatPlan_TrialNoSilo>
-  <PhobosSatPlan_TrialStart>Try a satellite</PhobosSatPlan_TrialStart>
   <!-- {PLACE} here and in a plan's line, letters and messages is PhobosSatSilo_NameAt: "silo 3 at Amber Eyrie". -->
   <PhobosSatPlan_TrialSilo>From {PLACE}</PhobosSatPlan_TrialSilo>
   <PhobosSatPlan_TrialClear>Clear</PhobosSatPlan_TrialClear>
   <PhobosSatPlan_TrialHeading>Heading {DEGREES} degrees</PhobosSatPlan_TrialHeading>
   <PhobosSatPlan_TrialLaunchNow>Launch now</PhobosSatPlan_TrialLaunchNow>
   <PhobosSatPlan_TrialLaunchIn>Launch in {HOURS} h</PhobosSatPlan_TrialLaunchIn>
-  <PhobosSatPlan_TrialAdds>What it adds over the next day, place by place:</PhobosSatPlan_TrialAdds>
   <PhobosSatPlan_TrialAddsVoice>talk +{HOURS} h</PhobosSatPlan_TrialAddsVoice>
   <PhobosSatPlan_TrialAddsData>data +{HOURS} h</PhobosSatPlan_TrialAddsData>
   <PhobosSatPlan_TrialShort>trial</PhobosSatPlan_TrialShort>
-  <PhobosSatPlan_CoverWithTrial>With the trial satellite: {HOURS} h of 24, longest gap {GAP} h</PhobosSatPlan_CoverWithTrial>
   <!-- Radio 0.240.0 (SPL9, SPL11 to SPL13). -->
   <PhobosSatPlan_Inclination>Inclination {DEGREES} degrees: never less than the silo's latitude, least when heading due east.</PhobosSatPlan_Inclination>
   <PhobosSatPlan_SlotOver>Over the silo's longitude</PhobosSatPlan_SlotOver>
@@ -155,18 +120,10 @@
   <PhobosSatPlan_SlotWest>{DEGREES} degrees west of the silo</PhobosSatPlan_SlotWest>
   <PhobosSatPlan_SlotReach>A geostationary satellite stands over the equator, up to {DEGREES} degrees east or west of its silo.</PhobosSatPlan_SlotReach>
   <PhobosSatPlan_WindowsPick>Launch windows for a place...</PhobosSatPlan_WindowsPick>
-  <PhobosSatPlan_WindowsFor>Launch windows for {PLACE}</PhobosSatPlan_WindowsFor>
-  <PhobosSatPlan_FindWindows>Find launch windows</PhobosSatPlan_FindWindows>
   <PhobosSatPlan_BestHeading>Choose the best heading</PhobosSatPlan_BestHeading>
-  <PhobosSatPlan_WindowsStale>The trial has changed since these windows were found: find them again.</PhobosSatPlan_WindowsStale>
   <PhobosSatPlan_WindowLine>In {HOURS} h (about {HOUR}:00 there): {COVERED} h a day covered, longest gap {GAP} h; this one alone {OWN} h</PhobosSatPlan_WindowLine>
-  <PhobosSatPlan_AlreadyNeverSets>{PLACE} is covered all day already: {SATELLITES} never sets there, so a launch adds no hours. The windows are ranked by the hours this satellite would cover by itself.</PhobosSatPlan_AlreadyNeverSets>
-  <PhobosSatPlan_AlreadyAllDay>{PLACE} is covered all day already by the satellites up now, so a launch adds no hours. The windows are ranked by the hours this satellite would cover by itself.</PhobosSatPlan_AlreadyAllDay>
   <PhobosSatPlan_UseWindow>Try it</PhobosSatPlan_UseWindow>
-  <PhobosSatPlan_PlanWindow>Plan it</PhobosSatPlan_PlanWindow>
-  <PhobosSatPlan_Planned>A launch of a {KIND} is planned. See it under Planned launches.</PhobosSatPlan_Planned>
-  <PhobosSatPlan_PlansNote>Each window comes back at the same time every day. A letter comes before it. With "Launch at the window" on, any silo there that holds what the plan wants, with the same parts fitted, launches it by itself. If none can at that moment, the launch is held and goes as soon as one can, for as long as you allow; after that it waits a day.</PhobosSatPlan_PlansNote>
-  <PhobosSatPlan_PlansNone>No launch is planned. Plan one from a window under Try a satellite.</PhobosSatPlan_PlansNone>
+  <PhobosSatPlan_Planned>A launch of a {KIND} is planned. It is on launch control's timeline.</PhobosSatPlan_Planned>
   <PhobosSatPlan_PlanLine>{KIND} from {PLACE}, {WHERE}: next window in {HOURS} h</PhobosSatPlan_PlanLine>
   <PhobosSatPlan_PlanLineHeld>{KIND} from {PLACE}, {WHERE}: held, for {HOURS} h more at most</PhobosSatPlan_PlanLineHeld>
   <PhobosSatPlan_Unpinned>It was kept to {SILO}, which held a {KIND}, so any silo there may launch it now.</PhobosSatPlan_Unpinned>
@@ -210,12 +167,6 @@
   <PhobosSatSilo_MoveToOne>Move to another silo ({COUNT})</PhobosSatSilo_MoveToOne>
   <PhobosSatSilo_Moved>The planned launch of a {KIND} now goes from {SILO}.</PhobosSatSilo_Moved>
   <PhobosSatSilo_AnyNow>The planned launch of a {KIND} now goes from any silo at {PLACE} that holds one.</PhobosSatSilo_AnyNow>
-  <PhobosSatPlan_FleetNote>Soonest worn first. A worn battery goes silent in the planet's shadow, and may fail at any time after that.</PhobosSatPlan_FleetNote>
-  <PhobosSatPlan_FleetDead>Dead: replace it.</PhobosSatPlan_FleetDead>
-  <PhobosSatPlan_FleetNoAge>Batteries do not wear (the Satellites age setting is off).</PhobosSatPlan_FleetNoAge>
-  <PhobosSatPlan_FleetWornNow>Worn now: plan its replacement.</PhobosSatPlan_FleetWornNow>
-  <PhobosSatPlan_FleetWornOn>Worn on {DATE}, in {DAYS} days.</PhobosSatPlan_FleetWornOn>
-  <PhobosSatPlan_FleetAfter>After that it may last about {DAYS} days more (an average; any one may fail sooner or later).</PhobosSatPlan_FleetAfter>
   <!-- Radio 0.442.0: a launch's telemetry. -->
   <PhobosRadioTelemetry_Heard>{STATION} hears telemetry from the rocket carrying {CALL}, on {BAND}: {DBM} dBm, {KM} km away.</PhobosRadioTelemetry_Heard>
   <PhobosRadioTelemetry_Lost>Telemetry from the rocket carrying {CALL} was lost after {MINUTES} minutes of flight, {KM} km away and {UP} km up: {WHY}.</PhobosRadioTelemetry_Lost>

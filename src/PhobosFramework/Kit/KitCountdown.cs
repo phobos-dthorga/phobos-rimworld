@@ -8,7 +8,7 @@ namespace Phobos.Framework.Kit;
 /// <summary>
 /// Time to a moment, and what holds it (LC35 in docs/development/launch-control.md, Framework 0.843.0). It counts the game's own ticks, so it
 /// stands still while the game is paused, and speaks in the game's own words for a stretch of time. The sums are <see cref="CountdownRule"/>'s.
-/// Presentation only: whoever owns the moment decides what happens at it. On trial until launch control uses it.
+/// Presentation only: whoever owns the moment decides what happens at it. Promised from Framework 0.847.0.
 /// </summary>
 /// <param name="TargetTick">The moment, in the game's ticks.</param>
 /// <param name="HoldReason">What holds it, in a word or two ("lightning"); null while nothing does.</param>

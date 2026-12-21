@@ -5,13 +5,13 @@ using Verse;
 
 namespace Phobos.Framework.Kit;
 
-/// <summary>A group of tiles on a board, under its own heading. On trial, as <see cref="KitBoard"/> is.</summary>
+/// <summary>A group of tiles on a board, under its own heading.</summary>
 public readonly record struct KitBoardGroup(string Label, IReadOnlyList<KitPadTile> Tiles);
 
-/// <summary>A tile's place on a board: its group, and where it is in it, both from 0. On trial, as <see cref="KitBoard"/> is.</summary>
+/// <summary>A tile's place on a board: its group, and where it is in it, both from 0.</summary>
 public readonly record struct KitBoardPlace(int Group, int Index);
 
-/// <summary>What the player did on a board. On trial, as <see cref="KitBoard"/> is.</summary>
+/// <summary>What the player did on a board.</summary>
 public enum KitBoardAct
 {
     Nothing,
@@ -21,13 +21,13 @@ public enum KitBoardAct
     Jump,
 }
 
-/// <summary>What the player did, and on which tile (null for nothing). On trial, as <see cref="KitBoard"/> is.</summary>
+/// <summary>What the player did, and on which tile (null for nothing).</summary>
 public readonly record struct KitBoardEvent(KitBoardAct Act, KitBoardPlace? Place = null);
 
 /// <summary>
 /// A board of machines (LC32 in docs/development/launch-control.md, Framework 0.843.0): tiles (<see cref="KitPadTile"/>) in a grid, in groups
 /// each under a heading with its count, in a scroll view. Only the tiles in view are drawn. It says what the player did and changes nothing:
-/// the caller keeps the selection and does the jumping. The sums are <see cref="BoardRule"/>'s. On trial until launch control uses it.
+/// the caller keeps the selection and does the jumping. The sums are <see cref="BoardRule"/>'s. Promised from Framework 0.847.0.
 /// <para>Keys, while the board's window has the keyboard and no text box does: the arrows move the selection, and Enter jumps to it. No number
 /// keys: the game's speed buttons take 1 to 3 (and 4 in dev mode) before any window is drawn (<c>UIRoot_Play.UIRootOnGUI</c> draws
 /// <c>GlobalControls</c> before <c>WindowStackOnGUI</c>), so they could never pick a tile. <b>Set your window's <c>closeOnAccept</c> to false</b>, or the game closes it on Enter before the board sees

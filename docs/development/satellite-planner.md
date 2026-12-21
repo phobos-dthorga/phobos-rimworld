@@ -1,5 +1,8 @@
 # A satellite planner: when to launch, and what the colony needs (6 Dec 2026)
 
+**Its screen is replaced by [launch control](launch-control.md)** (Radio 0.538.0, 22 Dec 2026): what the planner showed and did is there, and the
+services below (needs, cover, windows, plans) are what launch control reads. The status below is as it was.
+
 **Status (6 Dec 2026):** **SPL1 to SPL4 are built** (Radio 0.235.0, test row 1955, the owner's go of 6 Dec 2026 for the whole round);
 **SPL5, SPL7 and SPL10 are built** (Radio 0.238.0 and Framework 0.484.0, slice 15, test row 1959; a `perf.py` recording with the planner
 open over a fleet is owed, before and after); **SPL6 and SPL8 are built** (Radio 0.239.0, slice 16, test row 1960; SPL6's towns, aircraft and telescopes in Radio 0.256.0, row 2003, on the owner's card "Now"); **SPL9 and SPL11 to SPL13 are built**

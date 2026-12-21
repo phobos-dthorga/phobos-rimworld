@@ -5,6 +5,42 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.538.0] - 2026-12-22 - Draft
+
+Slice lc-s5 of launch control (docs/development/launch-control.md, LC15 to LC22, LC37, LC14b, LC44), on the owner's go of 22 Dec 2026, with
+D'thorga Framework 0.847.0, which this version needs. Launch control replaces the satellite planner outright, as the owner chose (card
+lc-old-planner). No setting is added, removed or given a new default.
+
+### Added
+
+- **Launch control: one panel for every pad, silo and planned launch.** It opens at the right edge of the screen, wide on the world map and
+  narrow on a colony's map, from Launch control on a satellite, a silo or the passes window.
+- **A timeline of the coming days**: planned launches with how long each may be held, the hours a satellite is over the chosen place, the
+  day each satellite wears out, and other factions' satellites you know of in red. Click a launch on it to change or remove it.
+- **Every pad as a tile**, grouped by place: lights for placed, loaded, fuelled, power and open sky, what it holds, and the time to its next
+  launch. Boats with a satellite in a launch tube are there too.
+- **Plan a launch in four steps**: what it is for, what to launch and from where, where it goes (with a flat map of the whole planet as a
+  strip), and when.
+- **A launch button among the small buttons at the foot of the world map**, and a Launch tab on a home and on a satellite there.
+- **The arrow keys are launch control's while the mouse is over it**, not the camera's.
+
+### Changed
+
+- **The satellite planner is gone; launch control does all it did.** Every button that opened it opens launch control. Your planned
+  launches and planned places carry over as they are.
+- **The letters about other factions' recon satellites point at launch control's timeline.**
+
+### For modders
+
+- **Window_SatellitePlanner and SatellitePlannerGlobe are deleted** (Phobos.Radio.UI was never promised). Window_LaunchControl.Button() gives
+  the button, and Open() opens it; LaunchControlMarks.DrawGlobe draws its marks on the globe.
+- **Launch control reads every launcher through IPhobosLaunchPoint**, so another mod's pad shows on its board with its own checks' short
+  labels and its propellant's share.
+
+### Save compatibility
+
+- Safe both ways: nothing new is saved. Missions, planned places, silos' loads and pad names keep their keys.
+
 ## [0.537.0] - 2026-12-22 - Draft
 
 Slice lc-s2 of launch control (docs/development/launch-control.md, LC8 to LC14a), on the owner's go of 21 Dec 2026, with D'thorga Framework

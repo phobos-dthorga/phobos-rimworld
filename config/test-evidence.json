@@ -979,6 +979,17 @@
     "2944": [{"key": "framework.ditch-met", "variant": "PhobosEarthwork_Ditch"}],
     "2945": {"parts": {"the Fossor digs a ditch": [{"key": "vehicles.dig-finished", "variant": "PhobosEarthwork_Ditch"}], "the Fossor throws up a bank": [{"key": "vehicles.dig-finished", "variant": "PhobosEarthwork_Bank"}]}},
     "2946": [{"key": "vehicles.dug-in", "expect": {"laid": "> 0"}}],
+    "2948": {"parts": {
+      "A panel opens at the right edge": [{"key": "radio.launch-control", "variant": "button"}, {"key": "radio.launch-control", "variant": "world"}],
+      "narrow on a colony's map": ["radio.launch-control-narrow"],
+      "a timeline of the next days": ["radio.launch-control-timeline"],
+      "each silo as a tile with its lights": ["radio.launch-control-board"],
+      "a satellite's track on the globe": [{"key": "radio.launch-control", "variant": "globe"}]
+    }},
+    "2949": {"parts": {
+      "the flat map is a strip of the whole planet": ["radio.launch-control-flat-map"]
+    }},
+    "2950": ["radio.launch-control-tab"],
     "2947": [{"key": "framework.bund-held", "expect": {"cells": "> 0"}}],
     "2862": [{"key": "vehicles.loose-gathered", "variant": "Digging", "expect": {"kg": "> 0", "grabTicks": "120..120"}}],
     "2863": ["vehicles.tool-quick-swapped"],
@@ -1384,12 +1395,6 @@
       "Needs lists your settlements": ["radio.satellite-needs"],
       "The planned place is marked": ["radio.satellite-planned-place"],
       "The trial satellite is drawn pale": ["radio.satellite-trial"]
-    }},
-    "1959": {"parts": {
-      "Press **Planner**": ["radio.satellite-planner"],
-      "draws each moving satellite's track": ["radio.satellite-planner-globe"],
-      "Cover shows a strip per satellite": ["radio.satellite-cover"],
-      "Fleet lists each battery": ["radio.satellite-fleet"]
     }},
     "1958": {"parts": {
       "a message says its chaff and flares drew the missile off": ["radio.sam-lured"]

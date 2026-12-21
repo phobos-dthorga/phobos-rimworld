@@ -8,7 +8,7 @@ namespace Phobos.Framework.Kit;
 
 /// <summary>
 /// Which tile of the planet a point lies in, for a picture painted point by point (Radio 0.184.0 in the mail's map; in the UI kit since Framework 0.844.0, LC40 in docs/development/launch-control.md). It keeps the
-/// tile the last point was in with those around it, as the next point is nearly always in one of them, and walks to any other by way of nearer ones. On trial until launch control uses it (docs/modding/stability.md).
+/// tile the last point was in with those around it, as the next point is nearly always in one of them, and walks to any other by way of nearer ones. Promised from Framework 0.847.0.
 /// </summary>
 public sealed class KitNearestTile(PlanetLayer layer)
 {

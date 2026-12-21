@@ -98,14 +98,14 @@ public abstract class KitPanel : KitWindow
     }
 }
 
-/// <summary>The side of the screen a <see cref="KitEdgePanel"/> stands at. On trial, as it is.</summary>
+/// <summary>The side of the screen a <see cref="KitEdgePanel"/> stands at.</summary>
 public enum KitEdge { Right, Left }
 
 /// <summary>
 /// A panel that takes a side of the screen (LC36 in docs/development/launch-control.md, Framework 0.843.0) and stands clear of what the game
 /// keeps there: on the right, left of the alerts and letters and above the clock and date; on either side, above the bar at the screen's foot.
 /// It cannot be dragged, and places itself again when the screen, the interface scale or the game's own block changes. Enter does not close
-/// it, so a <see cref="KitBoard"/> in it can use the key. Its body is the whole room under its title. On trial until launch control uses it.
+/// it, so a <see cref="KitBoard"/> in it can use the key. Its body is the whole room under its title. Promised from Framework 0.847.0.
 /// <para>On the left it stands over the game's own panes at that side (the inspect pane, the stock list); at the top, a long row of colonists'
 /// pictures may run in under it.</para>
 /// </summary>

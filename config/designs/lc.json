@@ -77,10 +77,11 @@
       "name": "The panel beside the globe and its short tab on the world's info pane: the pad board, the timeline, both maps and the Orbit flow in four steps; the board from the colony map; the old planner replaced outright; the kit map's names promised",
       "touches": ["src/PhobosRadio/Space/", "src/PhobosRadio/UI/", "mods/PhobosRadioFramework/Common/Languages/English/Keyed/", "docs/player-guide/"],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-22", "words": "Go ahead and build lc-s5"},
       "after": ["lc-s2", "lc-s3", "lc-s4"],
-      "waits": ["the owner's go (its seven lc-s5- cards answered 22 Dec 2026)"],
-      "rows": ["LC15-LC22", "LC37", "LC14b", "LC44"]
+      "rows": ["LC15-LC22", "LC37", "LC14b", "LC44"],
+      "tests": ["2948", "2949", "2950"],
+      "built": [{"mod": "PhobosRadioFramework", "version": "0.538.0"}, {"mod": "PhobosFramework", "version": "0.847.0"}]
     },
     {
       "id": "lc-s6",

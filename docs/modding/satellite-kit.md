@@ -44,8 +44,8 @@ it, rename it, build it, and see it in the game. Every example below is taken wo
   is never stepped tick by tick. Keep `Look` cheap: it runs for every thing in orbit.
 - **It ages only if its kind has `wear`**: the battery wears, a worn one may die, and a dead one may rarely come back in sunlight only.
   Your letters go in `OnDied`, `OnRevived` and `OnWornInShadow`; a setting of yours can stop it by overriding `Ages`.
-- **The satellite planner is the Radio's.** Without the Radio your things still orbit. With it, they show on the planner's globe in
-  their kind's `plannerColour`; to show in its cover and launch windows too, a thing gives a `Sky` (the figures its passes are worked
+- **Launch control is the Radio's** (it replaced the satellite planner in Radio 0.538.0). Without the Radio your things still orbit. With it, they show on its globe in
+  their kind's `plannerColour`; to show in its timeline and launch times too, a thing gives a `Sky` (the figures its passes are worked
   out by).
 
 ## The pieces
@@ -64,10 +64,10 @@ All in the namespace `Phobos.Framework.Space`.
 | `CompProperties_PhobosLauncher`, `CompPhobosLauncher` | The launcher part for a building: notes the item loaded, says why it cannot launch (`LaunchBlock`, `Refusal`), and launches; its pad number and name (`PadLabel`) |
 | `SpacePlans`, `PackageFit` | Whether a launcher holds exactly the item and parts a plan wants |
 | `SpaceUsers`, `SpaceUser` | A register of who uses a thing in orbit, from every mod's source, the strongest first |
-| `SpaceNeeds`, `SpaceNeed` | A need a place may have of what is in orbit (the Radio registers talk and data); a label shows it on the planner's needs page |
-| `SpaceWindows`, `LaunchWindow` | When a launch would serve a place's need soonest, and which heading serves it best. `SpaceWindowSearch` finds the same answers a little each frame, for a window that shows them (Framework 0.844.0, [on trial](stability.md)) |
-| `SpaceTrial` | A thing not yet launched, tried in the planner |
-| `SpaceCover`, `SpaceGlobe` | A place's cover over a day; every mod's things on the planner's globe |
+| `SpaceNeeds`, `SpaceNeed` | A need a place may have of what is in orbit (the Radio registers talk and data); a label shows it under each place in launch control's What for step |
+| `SpaceWindows`, `LaunchWindow` | When a launch would serve a place's need soonest, and which heading serves it best. `SpaceWindowSearch` finds the same answers a little each frame, for a window that shows them (Framework 0.844.0, [promised](stability.md) from 0.847.0) |
+| `SpaceTrial` | A thing not yet launched, tried in launch control |
+| `SpaceCover`, `SpaceGlobe` | A place's cover over a day; every mod's things on launch control's globe |
 | `SpacePlannedPlace` | A place watched, saved under the names a mod gives |
 | `SpacePlannedLaunch`, `WorldComponent_PhobosSpacePlans` | **Obsolete** from Framework 0.846.0: a planned launch is a mission ([below](#a-planned-launch)) |
 | `SatelliteOrbitRule`, `SatelliteLifeRule`, `LaunchWindowRule`, `SkyPass` | The game-free sums under them, which you may call too |
@@ -451,14 +451,14 @@ public class CompBeaconPad : CompPhobosLauncher
 - **Ageing**: give your kind a `wear` element; its defaults are the Radio's figures, authored after AO-7's story.
 - **Who uses it**: `SpaceUsers.Register(source)` adds a source that lists, for a thing in orbit, its users (`SpaceUser`: the place's label, whether it
   is one of the player's homes, and how well it is served); `SpaceUsers.Of(thing)` gives every source's users, kept for one look.
-- **A need**: `SpaceNeeds.Register(key, serves, label)` says which things in orbit serve it; with the Radio loaded, its planner's needs
-  page then lists your need's hours a day and longest gap for each place it watches, and `SpaceWindows` finds launch windows for it.
+- **A need**: `SpaceNeeds.Register(key, serves, label)` says which things in orbit serve it; with the Radio loaded, launch control's What for
+  step then lists your need's hours a day and longest gap for each place it watches, and `SpaceWindows` finds launch windows for it.
 - **Places of your own to watch**: derive from `SpacePlannedPlace`, giving it the names it saves under (`SpacePlaceKeys`).
 
 ## A planned launch
 
-**On trial from Framework 0.846.0**: these names may still change until launch control's screen uses them, and are then promised on
-[the stability page](stability.md). They are in `Phobos.Framework.Launch`.
+**Promised from Framework 0.847.0** on [the stability page](stability.md), the version launch control's screen first uses them in
+(from Framework 0.846.0). They are in `Phobos.Framework.Launch`.
 
 - **Plan one**: make a `PhobosOrbitMission` with its `kind` (`PhobosMissionKindDefOf.PhobosMission_Orbit`), its `item` and `fitted` parts
   (null: any parts; an empty list: none), its `home` or `hull`, its `tick` and its heading or slot, and give it to

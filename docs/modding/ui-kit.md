@@ -11,7 +11,7 @@ copy it, rename it, build it, and see it in the game. Every example below is tak
 - **Your mod needs D'thorga Framework 0.475.0 or later** (load it after the Framework) and a reference to `PhobosFramework.dll` with
   `Private=false`. **Never ship our DLL with your mod**: the example's project leaves it out already.
 - **The kit's names are promised from 0.475.0**: everything in the namespace `Phobos.Framework.Kit` keeps its name and meaning, and
-  anything we mark obsolete stays until the next version that raises the first number ([stability](stability.md)). **The names that page lists as on trial are not promised yet.**
+  anything we mark obsolete stays until the next version that raises the first number ([stability](stability.md)).
 - **See every piece in the game**: in Development mode, the dev action **Framework: open the UI kit gallery** opens a window with each
   piece drawn as a sample. The gallery's pictures for this guide are taken by the game itself, so **they may lag behind the kit for a
   while**; the gallery in your game is always the kit as it is.
@@ -47,14 +47,14 @@ copy it, rename it, build it, and see it in the game. Every example below is tak
 | `KitTimeStrip`, `KitSpan` | A time strip: spans of a stretch of time in their colours, the gaps none covers marked, divisions and a line for now; `Covered` and `LongestGap` sum them (the core's `SpanRule`) |
 | `KitSpectrum`, `KitSpectrumPanel`, `KitPeak`, `KitBar` | A spectrum strip: a row of panels, each a stretch of frequencies with its signals as glowing peaks, a floor line, and bars laid over it; one may be selected, and a click on a panel is returned |
 | `KitWaterfall` | A waterfall: push a row of strengths (0 to 1) a few times a second, newest at the top; one picture sent to the graphics card per push, let go with `Dispose` when the window closes. Pass your own colour ramp where your colours mean something (the Radio Framework's Waterfall tab passes its palette); `Clear` starts it afresh |
-| `KitMap`, `KitMapPicture`, `KitGlobeLine`, `KitNearestTile` | A flat map of the planet in your own window, painted in spare time, with the globe's own marks and lines on it (Framework 0.844.0, on trial; see "A flat map on a budget" below) |
-| `KitBudget`, `KitSlowBox` | Long work done a little each frame, and the box that says it is slow (Framework 0.844.0, on trial) |
+| `KitMap`, `KitMapPicture`, `KitGlobeLine`, `KitNearestTile` | A flat map of the planet in your own window, painted in spare time, with the globe's own marks and lines on it (Framework 0.844.0, promised from 0.847.0; see "A flat map on a budget" below) |
+| `KitBudget`, `KitSlowBox` | Long work done a little each frame, and the box that says it is slow (Framework 0.844.0, promised from 0.847.0) |
 | `KitGlobe`, `KitGlobeMark` | The world map: arcs, rings and lines on the globe; blips and rough patches with labels, hover cards and a click that selects them; jumps to a thing, a world object, a tile or a point (see "Marks on the globe" below) |
-| `KitLamps`, `KitLamp`, `KitLampState` | **On trial.** A row of named checks, each ready, waiting, not ready or not known, with a shape as well as a colour, and the first refusal's reason in words beside them (`Row`, `HeightOf`; `Summary` for one short line, `Words` for text alone) (Framework 0.843.0) |
-| `KitPadTile`, `KitTileMeter`, `KitTilePill`; `KitBoard`, `KitBoardGroup` | **On trial.** One machine as a tile, and a board of them in groups: it scrolls, draws only the tiles in view, and tells you which tile was selected or jumped to, by mouse, the arrow keys or Enter (Framework 0.843.0; no number keys since 0.846.2) |
-| `KitTimeLanes`, `KitLane`, `KitTimeStretch`, `KitTimeMark`, `KitTimeHold` | **On trial.** Several lanes over one stretch of time, given in the game's ticks: stretches in colour, moments with how long each may wait, hatched holds with their reasons, a line for now; `SpanChoice` offers 1, 3, 10 or 60 days (Framework 0.843.0) |
-| `KitCountdown` | **On trial.** The time to a moment, in the game's own words: to come, now, held with its reason and what its limit leaves, or held past it; large or as a line (Framework 0.843.0) |
-| `KitEdgePanel`, `KitEdge` | **On trial.** A `KitPanel` that takes a side of the screen, clear of the alerts, the letters, the clock and the bar at the foot (`Side`, `WantedWidth`; `StillWanted` closes it when its business is over) (Framework 0.843.0) |
+| `KitLamps`, `KitLamp`, `KitLampState` | A row of named checks, each ready, waiting, not ready or not known, with a shape as well as a colour, and the first refusal's reason in words beside them (`Row`, `HeightOf`; `Summary` for one short line, `Words` for text alone) (Framework 0.843.0) |
+| `KitPadTile`, `KitTileMeter`, `KitTilePill`; `KitBoard`, `KitBoardGroup` | One machine as a tile, and a board of them in groups: it scrolls, draws only the tiles in view, and tells you which tile was selected or jumped to, by mouse, the arrow keys or Enter (Framework 0.843.0; no number keys since 0.846.2) |
+| `KitTimeLanes`, `KitLane`, `KitTimeStretch`, `KitTimeMark`, `KitTimeHold` | Several lanes over one stretch of time, given in the game's ticks: stretches in colour, moments with how long each may wait, hatched holds with their reasons, a line for now; `SpanChoice` offers 1, 3, 10 or 60 days (Framework 0.843.0) |
+| `KitCountdown` | The time to a moment, in the game's own words: to come, now, held with its reason and what its limit leaves, or held past it; large or as a line (Framework 0.843.0) |
+| `KitEdgePanel`, `KitEdge` | A `KitPanel` that takes a side of the screen, clear of the alerts, the letters, the clock and the bar at the foot (`Side`, `WantedWidth`; `StillWanted` closes it when its business is over) (Framework 0.843.0) |
 
 ## What the pieces look like
 
@@ -396,8 +396,8 @@ Every word is keyed, with named blanks, so a translator can change it.
 
 ## A board of machines
 
-**On trial until launch control uses them** (Framework 0.843.0): these pieces' names may still change, and
-[the stability page](stability.md) promises them then. The example mod does not use them; the gallery's samples do, in
+**Promised from Framework 0.843.0's pieces on, since launch control uses them** (Framework 0.847.0, Radio 0.538.0; [stability](stability.md)).
+The example mod does not use them; the gallery's samples do, and launch control's screen does, in
 [`KitGalleryBoards.cs`](../../src/PhobosFramework/Kit/KitGalleryBoards.cs), to copy.
 
 **Watch for these first:**
@@ -457,8 +457,9 @@ more than a texture sets `DrawPicture`, which draws it in the rectangle it is gi
 ## A flat map on a budget
 
 **`KitMap` paints a stretch of the planet flat in your own window**, with night over its dark half, and lets the player drag it, zoom it and
-fit it again (Framework 0.844.0; first the mail's map). **Its names are on trial**: they may still change until our launch screen uses them,
-and a change is said in the changelog's "For modders" line ([stability](stability.md)).
+fit it again (Framework 0.844.0; first the mail's map). **Its names are promised** from Framework 0.847.0, the version our launch screen first uses them in
+([stability](stability.md)). `FlatMapLayout.Strip` draws the whole planet as one strip of longitude and latitude, as launch control's step
+for where a launch goes does; the default, `Round`, is the mail's map.
 
 The example's **Map** view, above, is the whole of it: make one, `Show` it the tiles it must hold, `Draw` it with your marks over it, and
 **`Free` it when your window closes** (it holds two pictures).

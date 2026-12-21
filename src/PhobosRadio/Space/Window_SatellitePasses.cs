@@ -102,7 +102,7 @@ public class Window_SatellitePasses : KitPanel
         Text.Font = GameFont.Small;
         var body = new Rect(inRect.x, inRect.y + 40f, inRect.width, inRect.height - 40f - CloseButSize.y - 8f);
         // Radio 0.238.0 (SPL5): the planner, beside the sorting.
-        if (Widgets.ButtonText(new Rect(inRect.xMax - 420f, inRect.y + 6f, 110f, 22f), "PhobosSatPlan_ButtonLabel".Translate())) Window_SatellitePlanner.Open();
+        if (Widgets.ButtonText(new Rect(inRect.xMax - 420f, inRect.y + 6f, 110f, 22f), "PhobosLaunchCtl_ButtonLabel".Translate())) Window_LaunchControl.Open("passes");
         if (cards.Count == 0 && never.Count == 0)
         {
             Widgets.Label(body, "PhobosRadioSat_PassesNone".Translate());

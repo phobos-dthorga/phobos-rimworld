@@ -18,8 +18,7 @@ public enum KitLineKind
 
 /// <summary>
 /// A line described once, for both maps (Framework 0.844.0; LC41 in docs/development/launch-control.md): <see cref="KitGlobe.Draw(KitGlobeLine)"/>
-/// draws it on the game's globe, and <see cref="KitMap.Lines"/> draws the same on a flat map. On trial until launch control uses it
-/// (docs/modding/stability.md).
+/// draws it on the game's globe, and <see cref="KitMap.Lines"/> draws the same on a flat map. Promised from Framework 0.847.0.
 /// </summary>
 /// <param name="Kind">An arc, a straight line or a ring.</param>
 /// <param name="From">Where it starts, or a ring's middle: a point on the globe, as <c>WorldObject.DrawPos</c> or a tile's centre is.</param>

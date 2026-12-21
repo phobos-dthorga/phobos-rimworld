@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Launch control: one screen for every launcher (Radio 0.538.0; docs/development/launch-control.md). It replaces the satellite planner. -->
+  <PhobosLaunchCtl_Title>Launch control</PhobosLaunchCtl_Title>
+  <PhobosLaunchCtl_ButtonLabel>Launch control</PhobosLaunchCtl_ButtonLabel>
+  <PhobosLaunchCtl_ButtonDesc>Open launch control: every pad and silo you have, what each holds and whether it is ready, the launches planned over the coming days, and a place to plan a new one.</PhobosLaunchCtl_ButtonDesc>
+  <PhobosLaunchCtl_WorldButtonTip>Launch control: your pads and silos, planned launches and satellites in orbit.</PhobosLaunchCtl_WorldButtonTip>
+
+  <!-- Its two views. -->
+  <PhobosLaunchCtl_ViewPads>Pads</PhobosLaunchCtl_ViewPads>
+  <PhobosLaunchCtl_ViewPadsTip>Every pad and silo, grouped by place: what each holds, its lights, and the time to its next launch.</PhobosLaunchCtl_ViewPadsTip>
+  <PhobosLaunchCtl_ViewPlan>Plan a launch</PhobosLaunchCtl_ViewPlan>
+  <PhobosLaunchCtl_ViewPlanTip>Plan a new launch in four steps: what it is for, what to launch, where it goes and when.</PhobosLaunchCtl_ViewPlanTip>
+  <PhobosLaunchCtl_PlanOnWorld>Plan on the world map</PhobosLaunchCtl_PlanOnWorld>
+
+  <!-- The timeline. -->
+  <PhobosLaunchCtl_LaneMissions>Launches</PhobosLaunchCtl_LaneMissions>
+  <PhobosLaunchCtl_LaneCover>Over {PLACE}</PhobosLaunchCtl_LaneCover>
+  <PhobosLaunchCtl_WornBy>{SATELLITE} wears out about here</PhobosLaunchCtl_WornBy>
+  <PhobosLaunchCtl_LaneDead>{SATELLITE} (worn out)</PhobosLaunchCtl_LaneDead>
+  <PhobosLaunchCtl_LaneTheirs>{SATELLITE} (theirs, watching)</PhobosLaunchCtl_LaneTheirs>
+  <PhobosLaunchCtl_NoMissions>No launches are planned. Choose Plan a launch to add one.</PhobosLaunchCtl_NoMissions>
+
+  <!-- The pads. -->
+  <PhobosLaunchCtl_NoPads>No pads or silos yet. Build a launch silo, or a launch bay, and it will be listed here.</PhobosLaunchCtl_NoPads>
+  <PhobosLaunchCtl_Empty>empty</PhobosLaunchCtl_Empty>
+  <PhobosLaunchCtl_Takes>takes {KIND}</PhobosLaunchCtl_Takes>
+  <PhobosLaunchCtl_Mismatch>holds something else</PhobosLaunchCtl_Mismatch>
+  <PhobosLaunchCtl_Propellant>Propellant</PhobosLaunchCtl_Propellant>
+  <PhobosLaunchCtl_NoMission>No launch planned</PhobosLaunchCtl_NoMission>
+
+  <!-- Planning a launch: the four steps. -->
+  <PhobosLaunchCtl_StepWhatFor>What for</PhobosLaunchCtl_StepWhatFor>
+  <PhobosLaunchCtl_StepWhat>What</PhobosLaunchCtl_StepWhat>
+  <PhobosLaunchCtl_StepWhere>Where to</PhobosLaunchCtl_StepWhere>
+  <PhobosLaunchCtl_StepWhen>When</PhobosLaunchCtl_StepWhen>
+  <PhobosLaunchCtl_WhatForNote>The places that want a satellite overhead, and how many hours a day one is over them now. Click a place to plan for it; add a place of your own on the world map.</PhobosLaunchCtl_WhatForNote>
+  <PhobosLaunchCtl_WhatNote>Choose what to launch, and from where. Nothing is launched until the plan's time comes.</PhobosLaunchCtl_WhatNote>
+  <PhobosLaunchCtl_Loaded>{COUNT} loaded</PhobosLaunchCtl_Loaded>
+  <PhobosLaunchCtl_NoneLoaded>none loaded</PhobosLaunchCtl_NoneLoaded>
+  <PhobosLaunchCtl_ChooseWhatFirst>Choose what to launch first.</PhobosLaunchCtl_ChooseWhatFirst>
+  <PhobosLaunchCtl_BestTime>Best time:</PhobosLaunchCtl_BestTime>
+  <PhobosLaunchCtl_OtherTimes>Other times</PhobosLaunchCtl_OtherTimes>
+  <PhobosLaunchCtl_Searching>Looking for the best times...</PhobosLaunchCtl_Searching>
+  <PhobosLaunchCtl_MapFitTip>Show the whole planet</PhobosLaunchCtl_MapFitTip>
+  <PhobosLaunchCtl_HoldLabel>If it is not ready:</PhobosLaunchCtl_HoldLabel>
+  <PhobosLaunchCtl_PlanIt>Plan it</PhobosLaunchCtl_PlanIt>
+  <PhobosLaunchCtl_PlanItTip>Add this launch to the timeline. When its time comes the pad launches it, if it is loaded and ready.</PhobosLaunchCtl_PlanItTip>
+
+  <!-- The world map tab. -->
+  <PhobosLaunchCtl_Tab>Launch</PhobosLaunchCtl_Tab>
+  <PhobosLaunchCtl_TabOpen>Open launch control</PhobosLaunchCtl_TabOpen>
+  <PhobosLaunchCtl_TabWornIn>Wears out in about {DAYS} days</PhobosLaunchCtl_TabWornIn>
+</LanguageData>

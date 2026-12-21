@@ -6,7 +6,7 @@ using Verse;
 
 namespace Phobos.Framework.Kit;
 
-/// <summary>What a lamp says. On trial until launch control uses it (LC33 in docs/development/launch-control.md).</summary>
+/// <summary>What a lamp says. Promised from Framework 0.847.0.</summary>
 public enum KitLampState
 {
     /// <summary>The check is passed: a filled disc, green.</summary>
@@ -19,14 +19,13 @@ public enum KitLampState
     NotModelled = LampState.NotModelled,
 }
 
-/// <summary>One named check: a short label, what it says, and why in words (for any state but good). On trial, as <see cref="KitLamps"/> is.</summary>
+/// <summary>One named check: a short label, what it says, and why in words (for any state but good).</summary>
 public readonly record struct KitLamp(string Label, KitLampState State, string? Reason = null);
 
 /// <summary>
 /// A row of go or no-go lamps (LC33, Framework 0.843.0): each check a small mark and its label, and the first bad one's reason in words beside
 /// them, or the first waiting one's when none is bad. Give them in the order the checks are asked in. Each state has a shape as well as a
-/// colour, so it reads without telling the colours apart. The sums are <see cref="LampRule"/>'s. Presentation only. On trial until launch
-/// control uses it.
+/// colour, so it reads without telling the colours apart. The sums are <see cref="LampRule"/>'s. Presentation only. Promised from Framework 0.847.0.
 /// </summary>
 [StaticConstructorOnStartup]
 public static class KitLamps

@@ -42,7 +42,8 @@ or given a new default.
 
 Built toward slice lc-s5 of launch control (docs/development/launch-control.md, LC14b, LC15, LC18, LC20, LC21), on the owner's go of 22 Dec 2026: the
 pieces launch control's screen in D'thorga Signals and Society stands on. The flat map's strip is the owner's answer to card
-lc-s5-flat-map ("A strip, as the mock-up"). No setting is added, removed or given a new default.
+lc-s5-flat-map ("A strip, as the mock-up"). The screen itself came in D'thorga Signals and Society 0.538.0, which needs this version. No
+setting is added, removed or given a new default.
 
 ### Added
 
@@ -60,6 +61,12 @@ lc-s5-flat-map ("A strip, as the mock-up"). No setting is added, removed or give
   a launch need of your own must give one. Both names were on trial; LaunchPropellantRule.Share works it out from stores.
 - **KitWorldButtons.Add** puts a button among the world map's small buttons at its foot, drawn by the Framework's one patch there.
 - **LaunchControlRule**: a lamp's state while a mission is held on its pad, and a kept day of passes repeated over a longer stretch.
+- **Promised from this version, now launch control uses them** (docs/modding/stability.md): the board's pieces (KitLamps, KitPadTile,
+  KitBoard, KitTimeLanes, KitCountdown, KitEdgePanel, KitWorldButtons and their records), the flat map and the budget (KitMap,
+  KitMapPicture, KitMapPainted, KitNearestTile, KitGlobeLine, KitLineKind, KitGlobe.Draw, KitBudget, KitSlowBox, FlatMapLayout,
+  SpaceWindowSearch, SpaceTrial.TrackAt), and the launch names (IPhobosLaunchPoint, IPhobosLaunchHull, IPhobosLaunchNeeds, LaunchCheck,
+  LaunchPoints, PhobosMission, PhobosOrbitMission, PhobosMissionKindDef, MissionWorker, MissionWorker_Orbit, MissionStanding, MissionPads,
+  WorldComponent_PhobosMissions). None of them is on trial any more.
 
 ### Save compatibility
 

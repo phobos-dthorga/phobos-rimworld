@@ -5,17 +5,17 @@ using Verse;
 
 namespace Phobos.Framework.Kit;
 
-/// <summary>One bar on a tile: a short label, how full it is from 0 to 1, and its colour. On trial, as <see cref="KitPadTile"/> is.</summary>
+/// <summary>One bar on a tile: a short label, how full it is from 0 to 1, and its colour.</summary>
 public readonly record struct KitTileMeter(string Label, float Share, Color Colour, string? Tip = null);
 
-/// <summary>One short label on a tile ("crew 2", "pulled by"), outlined in its colour. On trial, as <see cref="KitPadTile"/> is.</summary>
+/// <summary>One short label on a tile ("crew 2", "pulled by"), outlined in its colour.</summary>
 public readonly record struct KitTilePill(string Text, Color Colour);
 
 /// <summary>
 /// One machine as a tile (LC32 in docs/development/launch-control.md, Framework 0.843.0): its name and picture, short labels, up to two bars,
 /// its lamps and a line at its foot. Every tile is <see cref="Height"/> tall, whatever it shows, so a board of them lines up. A tile too
 /// narrow for its lamps and their reason shows the worst of them and the reason only. Make it when what it shows changes, not each frame.
-/// Presentation only. On trial until launch control uses it.
+/// Presentation only. Promised from Framework 0.847.0.
 /// </summary>
 /// <param name="Title">The machine's name.</param>
 /// <param name="Picture">Its picture; none shows the kit's mark for a missing one.</param>

@@ -1,6 +1,6 @@
 # Launch control: one screen for every launcher (20 Dec 2026)
 
-**Status (21 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)). `lc-s5`, the screen itself, is planned (22 Dec 2026; [its plan](#lc-s5-planned)); its seven `lc-s5-` cards are answered (22 Dec 2026) and it waits only on the owner's go; the later slices say below how far each is. Rows LC1 to LC48, eight slices (`lc-s1` to `lc-s8`) in
+**Status (22 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)). `lc-s5`, the screen itself, is built too (22 Dec 2026, Framework 0.847.0, Radio 0.538.0; [as built](#lc-s5-as-built)), and the satellite planner with it is gone; the later slices say below how far each is. Rows LC1 to LC48, eight slices (`lc-s1` to `lc-s8`) in
 `config/designs/lc.json`. **The owner answered all fifteen cards the same day** ([their answers](#the-owners-answers-to-the-cards)), and
 each slice's plan asks its own cards since. Every slice waits on a go, and each build is its own session. The first slice, `lc-s1`, is a fix for a fault the owner met in play and can go ahead of everything else.
 **`lc-s1` planned the same day** ([its plan](#lc-s1-planned)): the likely cause of the wrong package was found in the code (LC6), a row
@@ -364,7 +364,7 @@ nothing new. Changes four pages and a guess into one flow. Noticed by: nobody ou
 #### lc-s5, planned
 
 Planned on 22 Dec 2026 by a planning session, from the code as it stood at `f4fd85502`, after `lc-s2`, `lc-s3` and `lc-s4` were built.
-**No go yet; nothing here is built.** Seven questions the earlier cards did not settle were cards `lc-s5-*`; **the owner answered all
+**Built since, on the owner's go of 22 Dec 2026** ([as built](#lc-s5-as-built)). Seven questions the earlier cards did not settle were cards `lc-s5-*`; **the owner answered all
 seven on 22 Dec 2026** (table below). Six took the lean; `lc-s5-flat-map` chose the strip, and the plan below now follows it.
 
 ##### lc-s5: read this first
@@ -533,6 +533,35 @@ tab; the panel stands clear of the alerts, letters and clock; the board shows th
 mission; a lightning hold turns one lamp amber with its time left; the timeline shows the plan with its tail and each satellite's passes;
 a plan made in the four steps goes up from the right silo; on a colony's map the narrow board shows that colony's pads; the arrow keys turn
 the heading with the mouse over the panel, and the camera stays still.
+
+#### lc-s5, as built
+
+22 Dec 2026, Framework 0.847.0 and Signals and Society 0.538.0, on the owner's go of that day ("Go ahead and build lc-s5"). Rows LC15 to
+LC22, LC37, LC14b and LC44 as planned, except where a line below says otherwise. Built in a worktree on K: (`worktrees/lc-s5`), since other
+sessions' half-done work in the owner's checkout broke the Radio's build there; brought back to the owner's checkout once pushed.
+
+| Rows | Where |
+| --- | --- |
+| LC15, LC16, LC21 | `src/PhobosRadio/Space/Window_LaunchControl.cs`: the `KitEdgePanel`, 640 px on the world map and 420 px on a colony's map; the camera's arrow keys are held while the mouse is over it |
+| LC17, LC37 | `src/PhobosRadio/Space/LaunchBoard.cs`: every launch point by place, read every 250 ticks (boats every 2,500), each a `KitPadTile` with its lamps from `LaunchControlRule.Lamp` |
+| LC18 | `src/PhobosRadio/Space/LaunchTimeline.cs`: missions, the chosen place's cover, a lane for each satellite with its wear mark, and others' recon satellites in red; a kept day repeated by `LaunchControlRule.Repeat` |
+| LC19, LC20 | The four steps in the window; the flat map is `KitMap` with `FlatMapLayout.Strip`, its arcs and rings from `LaunchControlMarks.ForFlatMap` |
+| LC21 | `src/PhobosRadio/Space/WITab_PhobosLaunchControl.cs`: the Launch tab on a home and on a satellite of ours, and the world map's button by `KitWorldButtons` |
+| LC22 | `Window_SatellitePlanner.cs` deleted; the silo's, a satellite's, a watcher's and the passes window's buttons, and the globe's draw in `WorldCoverView`, go to launch control |
+| LC14b, LC44 | The names on [stability](../modding/stability.md), with "on trial" off the code's summaries, [the UI kit](../modding/ui-kit.md) and [the satellite kit](../modding/satellite-kit.md) |
+
+**Agent choices, for the owner to revise** [A]:
+
+- **A mission is chosen by a click on the timeline's launch lane**; the arrow keys move over the board's tiles, not the missions.
+- **No Launch tab on a boat yet**: her tubes show on the board, and her own page waits for `lc-s7`.
+- **The What for step keeps every line the planner's Needs view had**: the fast downlink under each home (RS7) and a line for each other
+  mod's need (SK10), and their seen-in-play notes.
+- **The planner's words that are still shown keep their `PhobosSatPlan_` keys**; the 49 nothing shows any more are gone, and the panel's own
+  are `PhobosLaunchCtl_` in `PhobosRadio_LaunchControl.xml`. Two recon letters now name launch control's timeline.
+- **The test list**: rows 2948 to 2950 for the new screen; row 1959's four parts named the old views, so it says it is replaced by 2948
+  and its keys are gone. Rows 1960, 1961, 2003 and 2356 keep their keys, now noted from launch control.
+
+**Not measured yet:** the recording with the planner, then launch control, open on the world map over the fleet (ask first) is still owed.
 
 ### Part D. The boat's page (`lc-s7`)
 

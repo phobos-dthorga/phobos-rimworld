@@ -5,8 +5,7 @@ namespace Phobos.Framework.Kit;
 
 /// <summary>
 /// The box over a picture that is slow to come (the owner's idea, 5 Dec 2026, for the mail's map; in the kit since Framework 0.844.0, LC39 in
-/// docs/development/launch-control.md): how much is done, and that pausing the game helps, while it is not paused. On trial until launch control
-/// uses it (docs/modding/stability.md).
+/// docs/development/launch-control.md): how much is done, and that pausing the game helps, while it is not paused. Promised from Framework 0.847.0.
 /// </summary>
 public static class KitSlowBox
 {

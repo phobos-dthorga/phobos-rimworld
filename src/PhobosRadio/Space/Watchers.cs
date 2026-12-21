@@ -85,7 +85,7 @@ public class WorldObject_PhobosWatcherSatellite : WorldObject_PhobosSpaceThing
     public override IEnumerable<Gizmo> GetGizmos()
     {
         foreach (Gizmo gizmo in base.GetGizmos()) yield return gizmo;
-        yield return UI.Window_SatellitePlanner.Button();
+        yield return UI.Window_LaunchControl.Button();
     }
 
     public override string GetInspectString()

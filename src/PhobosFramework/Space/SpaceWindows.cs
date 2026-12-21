@@ -128,8 +128,7 @@ public static class SpaceWindows
 /// <summary>
 /// A window search done in spare time (Framework 0.844.0; LC43 in docs/development/launch-control.md): the same windows as <see cref="SpaceWindows.For"/>
 /// or the same heading as <see cref="SpaceWindows.BestHeading"/>, found a little each frame, with the best so far to show as it goes. The trial is only
-/// read, never turned, so what is shown never jumps about. Its day begins at the moment it is made. On trial until launch control uses it
-/// (docs/modding/stability.md).
+/// read, never turned, so what is shown never jumps about. Its day begins at the moment it is made. Promised from Framework 0.847.0.
 /// <para><b>How to use it</b>: make one, call <see cref="Run"/> from your drawing on repaint, and make another when <see cref="Stale"/> says the trial has
 /// changed since.</para>
 /// <para>Cost: at most the budget's milliseconds a frame (<see cref="KitBudget"/>); nothing while it is not run, or once it is done. A step is one thing's

@@ -222,7 +222,7 @@ public class WorldObject_PhobosSatellite : WorldObject_PhobosSpaceThing
         // Radio 0.103.0: every satellite's passes in one window.
         yield return UI.Window_SatellitePasses.Button();
         // Radio 0.238.0 (SPL5): the planner.
-        yield return UI.Window_SatellitePlanner.Button();
+        yield return UI.Window_LaunchControl.Button();
         // Radio 0.185.0: the map a telescope makes.
         if (Payload.telescope != null) yield return UI.Window_SkyMap.Button();
         // Radio 0.139.0 (RV5): the radio's button, to the home it hears best.

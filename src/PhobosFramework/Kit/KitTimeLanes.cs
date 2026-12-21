@@ -6,23 +6,23 @@ using Verse;
 
 namespace Phobos.Framework.Kit;
 
-/// <summary>A stretch of time on a lane, in the game's ticks. On trial, as <see cref="KitTimeLanes"/> is.</summary>
+/// <summary>A stretch of time on a lane, in the game's ticks.</summary>
 public readonly record struct KitTimeStretch(int FromTick, int ToTick, Color Colour, string? Tip = null);
 
-/// <summary>A moment on a lane, in the game's ticks, with an optional tail to a later one (how long it may be put off). On trial, as <see cref="KitTimeLanes"/> is.</summary>
+/// <summary>A moment on a lane, in the game's ticks, with an optional tail to a later one (how long it may be put off).</summary>
 public readonly record struct KitTimeMark(int AtTick, Color Colour, string? Tip = null, int TailToTick = -1);
 
-/// <summary>A stretch in which something is held back, in the game's ticks, and why. On trial, as <see cref="KitTimeLanes"/> is.</summary>
+/// <summary>A stretch in which something is held back, in the game's ticks, and why.</summary>
 public readonly record struct KitTimeHold(int FromTick, int ToTick, string Reason);
 
-/// <summary>One lane: its label, and what it shows. On trial, as <see cref="KitTimeLanes"/> is.</summary>
+/// <summary>One lane: its label, and what it shows.</summary>
 public readonly record struct KitLane(string Label, IReadOnlyList<KitTimeStretch>? Spans = null, IReadOnlyList<KitTimeMark>? Marks = null, IReadOnlyList<KitTimeHold>? Holds = null);
 
 /// <summary>
 /// Several lanes over one stretch of time (LC34 in docs/development/launch-control.md, Framework 0.843.0): spans in their colours, holds hatched
 /// in the caution colour with their reasons, moments with their tails, and one line for now down every lane. Everything is given in the game's
 /// ticks, and the piece finds its place on the strip; each lane is drawn on a <see cref="KitTimeStrip"/>. The sums are
-/// <see cref="TimeLaneRule"/>'s. Presentation only. On trial until launch control uses it.
+/// <see cref="TimeLaneRule"/>'s. Presentation only. Promised from Framework 0.847.0.
 /// </summary>
 [StaticConstructorOnStartup]
 public static class KitTimeLanes

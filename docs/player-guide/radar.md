@@ -296,7 +296,7 @@ plan and a working two-way radio to fly into one.
 - **A submarine's tubes take more than missiles.** Load any of these from her hold with **Load tubes from the hold**:
   - **Tube-launched satellite** (research: communications satellites and medium-range missiles): **Launch from a tube** and choose it.
     It goes straight up over where she is, on the surface or at launch depth, and works as a silo's communications satellite does.
-    That button sends it a random way; to choose, plan it from the boat in the [satellite planner](radio-satellites.md).
+    That button sends it a random way; to choose, plan it from the boat in [launch control](radio-satellites.md#planning-a-launch).
   - **Lockout chamber** (made at a machining table, no research): it stays in its tube and gives her **Land a party**, the **only way
     anyone leaves her while she is under**. Hold her steady at **periscope depth** (it works at 40 m or shallower); **4 people go out
     each half-hour cycle** and swim to the nearest ground within about **50 cells**. **Whoever has her helm stays aboard.** **Take a party
