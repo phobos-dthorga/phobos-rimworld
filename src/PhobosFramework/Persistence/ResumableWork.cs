@@ -22,7 +22,7 @@ public sealed class GameComponent_PhobosResumableWork : GameComponent
     public GameComponent_PhobosResumableWork(Game game) { }
 
     /// <summary>The record of the game in play, or null before a game exists.</summary>
-    public static GameComponent_PhobosResumableWork? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosResumableWork>();
+    public static GameComponent_PhobosResumableWork? Current => Phobos.Framework.Persistence.RememberedPart.Of<GameComponent_PhobosResumableWork>(Verse.Current.Game);
 
     public float? ShareLeft(string key) => shareLeft.TryGetValue(key, out float share) ? share : null;
 

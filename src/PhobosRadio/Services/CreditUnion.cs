@@ -1141,7 +1141,7 @@ public sealed class GameComponent_PhobosCreditUnion : GameComponent
 
     public GameComponent_PhobosCreditUnion(Game game) { }
 
-    public static GameComponent_PhobosCreditUnion? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosCreditUnion>();
+    public static GameComponent_PhobosCreditUnion? Current => Phobos.Framework.Persistence.RememberedPart.Of<GameComponent_PhobosCreditUnion>(Verse.Current.Game);
 
     public IReadOnlyList<CreditUnionAccount> Accounts => accounts;
 

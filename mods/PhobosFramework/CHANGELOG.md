@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.848.2] - 2026-12-22 - Draft
+
+Small savings from the owner's recording of 22 Dec 2026 (docs/development/performance-savings.md, round five). No setting is added, removed
+or given a new default.
+
+### Fixed
+
+- **A little less work each tick.** The game's record of unfinished work and of people's identity cards is found once and remembered,
+  where it was looked for among every mod's parts each time it was asked for.
+
+### Save compatibility
+
+- Safe both ways: nothing is saved.
+
 ## [0.848.1] - 2026-12-22 - Draft
 
 From the owner's recording of 22 Dec 2026 (20261222-101555), where the per-map meter's own calls stood at 9.4% of ticking while recording

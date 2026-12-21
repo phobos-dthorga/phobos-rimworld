@@ -39,7 +39,7 @@ public sealed class GameComponent_PhobosSeaTraffic : GameComponent
         SeaTravellers.ForecastHours = SeaForecasts.HoursFor;
     }
 
-    public static GameComponent_PhobosSeaTraffic? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosSeaTraffic>();
+    public static GameComponent_PhobosSeaTraffic? Current => Phobos.Framework.Persistence.RememberedPart.Of<GameComponent_PhobosSeaTraffic>(Verse.Current.Game);
 
     public IReadOnlyList<WorldObject_PhobosShip> Ships => ships;
 

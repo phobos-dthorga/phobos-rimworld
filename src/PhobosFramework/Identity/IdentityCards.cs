@@ -35,7 +35,7 @@ public static class IdentityCards
 
     static IReadOnlyList<PhobosIdentityCardDef> Kinds => kinds ??= DefDatabase<PhobosIdentityCardDef>.AllDefsListForReading.OrderBy(static def => def.order).ToList();
 
-    internal static GameComponent_PhobosIdentity? Kept => Current.Game?.GetComponent<GameComponent_PhobosIdentity>();
+    internal static GameComponent_PhobosIdentity? Kept => Phobos.Framework.Persistence.RememberedPart.Of<GameComponent_PhobosIdentity>(Current.Game);
 
     /// <summary>Whether this person is the colony's own: a colonist, a slave, or one of them now dead.</summary>
     public static bool Ours(Pawn pawn) => pawn.Faction == Faction.OfPlayer;

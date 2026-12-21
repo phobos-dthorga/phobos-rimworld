@@ -404,6 +404,33 @@ where else you can do optimizations from the latest recording ... many small opt
 - **For a next game**: the meter patches RimWorld's own methods and stays here. What carries over is in the kit: a recording's own cost shown
   apart, and a watch that asks only for what it reads.
 
+### Small savings, built (Framework 0.848.2, Signals and Society 0.538.1)
+
+| What | In the recording | The change |
+| --- | --- | --- |
+| The credit union, the sea's letters, the sea's traffic, unfinished work and identity cards, each found by `Game.GetComponent` at every ask | 38 ms of the minute, 20 of it the credit union's (asked every frame by the Ledger's arcs on the world map) | `RememberedPart.Of`, the keep the Framework has had since 0.455.1 |
+| The mail's map (`MailMap.Places`) | 141 ms of its own with the mail open | The tiles on the shown way are gathered once a draw; each place asked every leg, twice a frame |
+
+### Looked at and left alone (22 Dec 2026)
+
+- **Every other `GetComponent` of ours** (about 110 asks in 79 files): the keep is right for all of them, but none shows in the recording, and
+  a sweep would cut across files other work is in. Each takes `RememberedPart.Of` when its file is next touched, as the rule for shared helpers says.
+- **The radio's budget loops** (`RadioNet.Refresh`, `RadioCoverage.Work`; 159 ms shown in `Stopwatch.Elapsed`): one clock read for each link or
+  each handful of cells is cheap beside the work it guards. The time most likely lands there because reading the clock is a place the
+  sampler can stop a thread [A].
+- **Belts finding the storage beside them** (P5 of round four, 0.019 ms a tick now): VFE Factory's kept neighbour is the building on the cell,
+  which need not be the storage our own search finds there, so using it could make a belt read the wrong store.
+- **Triage** (0.076 ms a tick): nearly half is the game ending a job, and the rest was settled in round two (R8).
+- **The cover picture** (`RadioCoverage`, 1.4% of the main thread): the player's picture being painted, held to its budget a frame.
+- **Buttons and windows that translate their words every frame** (the radar site's and vehicles' caravan buttons, the mail window): each is
+  under 0.4% of the main thread and only while its thing is selected or its window open. Keeping words needs a sure signal that they
+  changed, which these do not have; not worth a wrong label.
+- **`RelayNodes.BestChain`** (338 ms from four callers): each caller asks for its own pair of ends, so one kept answer would not serve
+  another. Left for a recording where it stands higher.
+
+**What round five saved in ordinary play** [A, from the recording, not measured again]: about 0.02 ms a tick, and about 0.2% of the main
+thread with the mail open. The large change is to recordings themselves: about 2 ms a tick.
+
 ## Measuring it
 
 Same save (PG11), same view, zoom and speed, 60 seconds each, in D'thorga Companion:

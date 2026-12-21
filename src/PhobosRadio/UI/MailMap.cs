@@ -53,6 +53,8 @@ public sealed class MailMap
 
     readonly KitMap map;
     readonly List<Rect> taken = new();
+    /// <summary>The tiles the shown way passes, gathered once a draw (Radio 0.538.1): each place was asking every leg, twice a frame.</summary>
+    readonly HashSet<PlanetTile> onWay = new();
 
     public MailMap(float aspect) => map = new KitMap(aspect) { FitTip = "PhobosRadioPost_MapFitTip".Translate().Resolve(), Painted = Note };
 
@@ -283,13 +285,20 @@ public sealed class MailMap
     {
         MailMapPlace? clicked = null;
         taken.Clear();
+        onWay.Clear();
+        if (shown != null)
+            foreach (MailMapLeg leg in shown.Legs)
+            {
+                onWay.Add(leg.From);
+                onWay.Add(leg.To);
+            }
         // The colony's own and what is looked at have their names first; the rest where there is room left.
         for (int turn = 0; turn < 2; turn++)
         {
             foreach (MailMapPlace place in places)
             {
                 bool looked = place.Road != null ? place.Road == road : place.Place == chosen;
-                bool on = looked || shown != null && shown.Legs.Any(leg => leg.From == place.Tile || leg.To == place.Tile);
+                bool on = looked || onWay.Contains(place.Tile);
                 if (turn == 0 != (place.Ours || on) || map.At(place.Tile, inside) is not { } at) continue;
                 // Beside a home or a town on the same spot, not on it.
                 if (place.Road != null) at.y -= 9f;

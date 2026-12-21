@@ -5,6 +5,21 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.538.1] - 2026-12-22 - Draft
+
+Small savings from the owner's recording of 22 Dec 2026 (docs/development/performance-savings.md, round five). No setting is added, removed
+or given a new default.
+
+### Fixed
+
+- **A little less work each tick, and with the mail open.** The credit union, the sea's letters and the sea's traffic are found once and
+  remembered, where they were looked for among every mod's parts each time. The mail's map works out which places lie on the shown
+  letter's way once a frame, not once for every place.
+
+### Save compatibility
+
+- Safe both ways: nothing is saved.
+
 ## [0.538.0] - 2026-12-22 - Draft
 
 Slice lc-s5 of launch control (docs/development/launch-control.md, LC15 to LC22, LC37, LC14b, LC44), on the owner's go of 22 Dec 2026, with

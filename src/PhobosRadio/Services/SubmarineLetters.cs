@@ -64,7 +64,7 @@ public sealed class SeaLetters : GameComponent
 
     public SeaLetters(Game game) { }
 
-    public static SeaLetters? Current => Verse.Current.Game?.GetComponent<SeaLetters>();
+    public static SeaLetters? Current => Phobos.Framework.Persistence.RememberedPart.Of<SeaLetters>(Verse.Current.Game);
 
     static bool On => RadioMod.Settings.seaLetters;
 
