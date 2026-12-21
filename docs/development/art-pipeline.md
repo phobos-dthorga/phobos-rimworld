@@ -29,7 +29,13 @@ safeguards, the models, the owner's first picks, style training, the vanilla spr
   one file are one pick** (kit 1.125.0; the owner's choice "One pick per file", 25 Nov 2026): `review_cards.py` gives each card
   its `slot`, the request's `art_plan.ships_as` (else its `target`), so one icon asked in several wordings is picked once. **A
   pick already in the game settles by itself** when the Companion's Picks page reads it, or with `picks settle --root ../../..
-  --applied`. Sounds have no slot yet: their export target is not in the sound folder.
+  --applied`. Sounds have no slot yet: their export target is not in the sound folder. **An answer may pick several tries,
+  ranked** (kit 1.302.0, Companion 0.203.0; the owner, 22 Dec 2026): `picks list` prints them best first with what the owner
+  meant. **"The first ships"** (`use: top`): ship the first as ever, and carry the others' order into the request's notes as what
+  the owner liked, to steer the next tries. **"Every one ships"** (`use: all`): each ships, in that order, as a variant. For a
+  picture, give each try after the first its own file in `art_plan.ships_tries` and pass `NAME=TRY` for each to `ship_picks.py`.
+  For a sound, export each as one more take of the same SoundDef, in that order. Where the thing cannot hold variants, say so to
+  the owner and ship the first.
 
 ## Routes in use
 
