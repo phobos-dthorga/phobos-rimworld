@@ -49,6 +49,12 @@ public static class KitGallery
         // Round two of the setup wizard (10 Dec 2026): its step list and its answers, for any window worked through in order.
         new("steps", "PhobosKit_PieceSteps", 4f * (KitSteps.RowHeight + 2f), Steps),
         new("choices", "PhobosKit_PieceChoices", 200f, Choices),
+        // Launch control's kit pieces (slice lc-s4.1, 21 Dec 2026), for any board of machines; their samples are in KitGalleryBoards.
+        new("padboard", "PhobosKit_PiecePadBoard", KitGalleryBoards.BoardHeight, KitGalleryBoards.Board),
+        new("lamps", "PhobosKit_PieceLamps", KitGalleryBoards.LampsHeight, KitGalleryBoards.Lamps),
+        new("timelanes", "PhobosKit_PieceTimeLanes", KitGalleryBoards.LanesHeight, KitGalleryBoards.Lanes),
+        new("countdown", "PhobosKit_PieceCountdown", KitGalleryBoards.CountdownHeight, KitGalleryBoards.Countdown),
+        new("edgepanel", "PhobosKit_PieceEdgePanel", KitGalleryBoards.EdgeHeight, KitGalleryBoards.Edge),
     };
 
     /// <summary>Every piece, in the gallery's order.</summary>

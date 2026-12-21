@@ -54,6 +54,57 @@
   <PhobosKit_SampleChoice>Answer {NUMBER}</PhobosKit_SampleChoice>
   <PhobosKit_SampleChoiceText>A line or two saying what this answer means.</PhobosKit_SampleChoiceText>
   <PhobosKit_SampleMark>recommended</PhobosKit_SampleMark>
+  <!-- The pieces for a board of machines (Framework 0.843.0): the lamps, the countdown and a tile's bar speak these words on any screen. -->
+  <PhobosKit_LampGood>ready</PhobosKit_LampGood>
+  <PhobosKit_LampWaiting>waiting</PhobosKit_LampWaiting>
+  <PhobosKit_LampBad>not ready</PhobosKit_LampBad>
+  <PhobosKit_LampNotModelled>not known yet</PhobosKit_LampNotModelled>
+  <PhobosKit_LampSays>{LABEL}: {REASON}</PhobosKit_LampSays>
+  <PhobosKit_LampsAllGood>all ready</PhobosKit_LampsAllGood>
+  <PhobosKit_CountdownIn>in {TIME}</PhobosKit_CountdownIn>
+  <PhobosKit_CountdownNow>now</PhobosKit_CountdownNow>
+  <PhobosKit_CountdownHolding>holding: {REASON}</PhobosKit_CountdownHolding>
+  <PhobosKit_CountdownHoldingLimit>holding: {REASON}, {TIME} left to go</PhobosKit_CountdownHoldingLimit>
+  <PhobosKit_CountdownPastLimit>held too long</PhobosKit_CountdownPastLimit>
+  <PhobosKit_CountdownHeldFor>Held for {TIME}.</PhobosKit_CountdownHeldFor>
+  <PhobosKit_MeterTip>{LABEL}: {SHARE}</PhobosKit_MeterTip>
+  <!-- Their samples in the gallery. -->
+  <PhobosKit_PiecePadBoard>A board of machines: tiles in groups, one selected, one that belongs to the tile before it</PhobosKit_PiecePadBoard>
+  <PhobosKit_PieceLamps>Lamps: ready, waiting, not ready and not known, each with its own shape; the same row where there is less room</PhobosKit_PieceLamps>
+  <PhobosKit_PieceTimeLanes>Time in lanes: a moment that may be put off, a hold with its reason, and stretches in colour</PhobosKit_PieceTimeLanes>
+  <PhobosKit_PieceCountdown>A countdown: large, then to come, held, held with a limit, and held past it</PhobosKit_PieceCountdown>
+  <PhobosKit_PieceEdgePanel>A window at the screen's edge, clear of what the game keeps there</PhobosKit_PieceEdgePanel>
+  <PhobosKit_SampleLampLoaded>Loaded</PhobosKit_SampleLampLoaded>
+  <PhobosKit_SampleLampFuel>Fuel</PhobosKit_SampleLampFuel>
+  <PhobosKit_SampleLampFuelWhy>needs 60 more chemfuel</PhobosKit_SampleLampFuelWhy>
+  <PhobosKit_SampleLampPower>Power</PhobosKit_SampleLampPower>
+  <PhobosKit_SampleLampRoof>Roof</PhobosKit_SampleLampRoof>
+  <PhobosKit_SampleLampWeather>Weather</PhobosKit_SampleLampWeather>
+  <PhobosKit_SampleLampWeatherWhy>lightning nearby</PhobosKit_SampleLampWeatherWhy>
+  <PhobosKit_SampleLampTrack>Track</PhobosKit_SampleLampTrack>
+  <PhobosKit_SampleBoardHome>At home</PhobosKit_SampleBoardHome>
+  <PhobosKit_SampleBoardRoad>On the road</PhobosKit_SampleBoardRoad>
+  <PhobosKit_SamplePad>Pad {NUMBER}</PhobosKit_SamplePad>
+  <PhobosKit_SamplePadServes>Survey flight</PhobosKit_SamplePadServes>
+  <PhobosKit_SamplePadIdle>Nothing planned</PhobosKit_SamplePadIdle>
+  <PhobosKit_SampleTruck>A truck</PhobosKit_SampleTruck>
+  <PhobosKit_SampleTruckDoes>Driving home</PhobosKit_SampleTruckDoes>
+  <PhobosKit_SampleTrailer>A trailer</PhobosKit_SampleTrailer>
+  <PhobosKit_SampleLost>A lost car</PhobosKit_SampleLost>
+  <PhobosKit_SampleLostWhere>Out of reach</PhobosKit_SampleLostWhere>
+  <PhobosKit_SampleMeterPart>Worst part</PhobosKit_SampleMeterPart>
+  <PhobosKit_SamplePillCrew>crew 2</PhobosKit_SamplePillCrew>
+  <PhobosKit_SamplePillPulled>pulled</PhobosKit_SamplePillPulled>
+  <PhobosKit_SampleLaneMissions>Flights</PhobosKit_SampleLaneMissions>
+  <PhobosKit_SampleLaneMission>A flight; the bar after it is how long it may wait.</PhobosKit_SampleLaneMission>
+  <PhobosKit_SampleLaneHolds>Held back</PhobosKit_SampleLaneHolds>
+  <PhobosKit_SampleLaneCover>In reach</PhobosKit_SampleLaneCover>
+  <PhobosKit_SampleHold>lightning</PhobosKit_SampleHold>
+  <PhobosKit_SamplePastLimit>given up</PhobosKit_SamplePastLimit>
+  <PhobosKit_SampleEdgePanel>The window</PhobosKit_SampleEdgePanel>
+  <PhobosKit_SampleEdgeAlerts>Alerts, letters</PhobosKit_SampleEdgeAlerts>
+  <PhobosKit_SampleEdgeClock>Clock, date</PhobosKit_SampleEdgeClock>
+  <PhobosKit_SampleEdgeAbout>The screen, drawn small.</PhobosKit_SampleEdgeAbout>
   <!-- The restart prompt (KitRestart), shared by the settings window and the setup wizard. -->
   <PhobosKit_RestartAtMenu>These changes take effect when the game next starts:\n\n{SETTINGS}\n\nRestart the game now?</PhobosKit_RestartAtMenu>
   <PhobosKit_RestartInGame>These changes take effect when the game next starts:\n\n{SETTINGS}\n\nSave your game and restart it when it suits you. Until then, the game carries on as before.</PhobosKit_RestartInGame>

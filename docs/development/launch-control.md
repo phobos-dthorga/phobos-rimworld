@@ -1,21 +1,21 @@
 # Launch control: one screen for every launcher (20 Dec 2026)
 
-**Status (21 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); the later slices say below how far each is. Rows LC1 to LC48, eight slices (`lc-s1` to `lc-s8`) in
+**Status (21 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)); the later slices say below how far each is. Rows LC1 to LC48, eight slices (`lc-s1` to `lc-s8`) in
 `config/designs/lc.json`. **The owner answered all fifteen cards the same day** ([their answers](#the-owners-answers-to-the-cards)), and
 each slice's plan asks its own cards since. Every slice waits on a go, and each build is its own session. The first slice, `lc-s1`, is a fix for a fault the owner met in play and can go ahead of everything else.
 **`lc-s1` planned the same day** ([its plan](#lc-s1-planned)): the likely cause of the wrong package was found in the code (LC6), a row
 added for it (LC6a), and four `lc-s1-` cards asked; **the owner answered all four as leaned on 21 Dec 2026, and
 gave the go the same day**. Built on 21 Dec 2026 (Radio 0.535.0, Framework 0.842.0).
 **`lc-s2` planned the same day** ([its plan](#lc-s2-planned)): launch points as one interface, missions saved in the Framework,
-a silo loaded for a mission through `lc-s1`'s chosen load, and six `lc-s2-` cards asked, answered on 21 Dec 2026. Nothing is built; it has the owner's go (21 Dec 2026), as a session of
+a silo loaded for a mission through `lc-s1`'s chosen load, and six `lc-s2-` cards asked, answered on 21 Dec 2026. It is not built yet; it has the owner's go (21 Dec 2026), as a session of
 its own, and waits on `lc-s1`.
 **`lc-s3` planned the same day** ([its plan](#lc-s3-planned)): the mail's map has two users (the mail and the calls windows), the
 Framework's present budgeted queue does not fit a picture, and the kit's names are all promised, so four `lc-s3-` cards were asked;
 **the owner answered all four the same day, each as leaned** ([the answers](#the-owners-answers-to-the-lc-s3-cards)), and gave the go on
 21 Dec 2026, to be built in a session of its own.
 **`lc-s4` planned the same day** ([its plan](#lc-s4-planned)): five kit pieces shaped by two users, launch control and the Fleet tab, whose
-Board view is its second piece (`lc-s4.2`); LC37 moved to `lc-s5`; four cards answered in the session. **Both have the owner's go, each to be
-built in a session of its own.** Nothing is built.
+Board view is its second piece (`lc-s4.2`); LC37 moved to `lc-s5`; four cards answered in the session. **`lc-s4.1`, the five pieces, is built**
+(21 Dec 2026, Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s4.2` has the owner's go, to be built in a session of its own.
 
 **Where it came from:** the owner's brief of 20 Dec 2026 [O]: planned satellite launches "don't launch from the correct silo. It seems
 completely random what satellite silo is chosen ... and therefore what satellite package you will end up with"; the planner "needs to
@@ -363,7 +363,7 @@ New pieces of the UI kit, each with a gallery sample, a line in [the guide](../m
 
 #### lc-s4, planned
 
-Planned on 20 Dec 2026 by a planning session, from the code as it stood at `32305231d`. **Nothing here is built.** The owner gave its go
+Planned on 20 Dec 2026 by a planning session, from the code as it stood at `32305231d`. **`lc-s4.1` is built** (Framework 0.843.0; [as built](#lc-s41-as-built)); `lc-s4.2` is not. The owner gave its go
 the same day, to be built in a session of its own ("once you've processed them, you may go ahead but only as a new session"). **The owner answered its four cards the same day, in the planning session** ([their answers](#lc-s4-the-owners-answers)),
 so no card is open; the plan below follows each answer. **It has two pieces, each built in a session of its own**: `lc-s4.1`, the five kit pieces below, then `lc-s4.2`, the Fleet
 tab's Board view on them (the owner: "you are welcome to create an additional session for it").
@@ -434,6 +434,32 @@ makes it on the budget and hands the kept result over.
 **Tests for the owner, once built** (each a row in the test list then): the gallery shows the five new samples; the lamps read the same
 in a screenshot turned to grey; a countdown stands still while the game is paused and moves at the game's speed; the edge sample keeps
 clear of the letters and the clock.
+
+#### lc-s4.1, as built
+
+Built on 21 Dec 2026 (Framework 0.843.0) as planned above, with these differences, each the agent's choice [A]:
+
+- **Two more rules**: `BoardRule` (columns, tiles in view, where the keys go) and `EdgePanelRule` (where the window stands) sit in `Rules/`
+  with their tests, beside the three planned.
+- **A lane's spans are given in ticks too** (`KitTimeStretch`): a `KitSpan` is a share of its strip, and the plan has the caller give ticks,
+  never shares. A lane still draws them through `KitTimeStrip`.
+- **The words beside the lamps** are the first refused check's; with none refused, the first waiting one's; with none waiting, the first one
+  nothing works out yet. A row all good has none.
+- **A tile holds its countdown itself**, after its foot words, and can be greyed over (`Dimmed`), as `lc-s4.2` asks for lost vehicles. Every
+  tile is 142 px tall, so a board lines up. Short labels that do not fit are counted ("+2"), with the rest in a tooltip.
+- **Divisions**: at most six, of whole hours within a day and whole days beyond: 6 hours, 1 day, 2 days and 10 days for the four spans.
+- **The edge window reads how many rows of small buttons the game drew over its bar** (`WidgetRow.FinalY`, by name), since mods add to them, and
+  adds up the rest of the block with the clock from the game's own figures. Where that cannot be read, it takes two rows. The game itself
+  places windows again when the screen or the interface scale changes; the window looks once a frame for a change in the block.
+- **The samples are in `KitGalleryBoards.cs`**, apart from the rest of the gallery.
+
+**Found on the way [code], for `lc-s4.2` and `lc-s5`:**
+
+- **Enter closes any window whose `closeOnAccept` is on, before the window sees the key.** `KitEdgePanel` turns it off; the Fleet tab has its own
+  answer to Enter already (`OnAcceptKeyPressed`).
+- **The arrow keys move the game's camera as well**, on the map and on the globe, as it reads them for itself. A window that wants them to
+  itself sets `preventCameraMotion`, which also stops dragging the globe with the mouse, so `lc-s5` must choose.
+- **A long row of colonists' pictures at the top of the screen may run in under the window**, which starts at the screen's top as planned.
 
 #### lc-s4.2, the Fleet tab's Board view, planned
 
@@ -630,7 +656,7 @@ In `config/designs/lc.json`. Each is its own session.
 | `lc-s1` | The silo fix, in the present planner; built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)) | LC1 to LC6b | Nothing |
 | `lc-s2` | Launch points and missions, in the Framework; planned ([its plan](#lc-s2-planned)) | LC7 to LC14b | Go given 21 Dec 2026, as its own session; `lc-s1` |
 | `lc-s3` | The kit map and the spare-time budget; the mail moved onto it ([planned](#lc-s3-planned)) | LC38 to LC44 | The owner's go, 21 Dec 2026 |
-| `lc-s4` | The other kit pieces (`lc-s4.1`), then the Fleet tab's Board view on them (`lc-s4.2`); planned ([its plan](#lc-s4-planned)) | LC32 to LC36, LC37a | Go given 20 Dec 2026; each piece its own session, `lc-s4.2` after `lc-s4.1` |
+| `lc-s4` | The other kit pieces (`lc-s4.1`, built 21 Dec 2026, Framework 0.843.0), then the Fleet tab's Board view on them (`lc-s4.2`); [its plan](#lc-s4-planned) | LC32 to LC36, LC37a | `lc-s4.2`: go given 20 Dec 2026, its own session |
 | `lc-s5` | The panel beside the globe and its short tab, the board, the timeline and the Orbit flow; the old planner retired; the kit map's names promised; every list on the kit (LC37) | LC15 to LC22, LC37 | A go; `lc-s2`, `lc-s3`, `lc-s4` |
 | `lc-s6` | Strike and defence | LC23 | A go; `lc-s5` |
 | `lc-s7` | The boat's page | LC24 to LC31 | A go; `lc-s5`; her own slices |

@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.843.0] - 2026-12-21 - Draft
+
+Slice lc-s4.1 of launch control (docs/development/launch-control.md, LC32 to LC36), with the owner's go of 20 Dec 2026 and their answers to
+cards lc-s4-edge-clear ("Stand clear of them") and lc-s4-second-user ("The Fleet tab too"). A tile's height, its least width, the edge
+window's width and which divisions a span of time gets are the agent's figures, for the owner to revise. No setting is new or changed. No
+screen a player opens uses these pieces yet: the Fleet tab's board and launch control come next.
+
+### For modders
+
+- **KitLamps**, a new piece of the UI kit: a row of named checks, each ready, waiting, not ready or not known, with a shape as well as a
+  colour, and the first refusal's reason in words beside them.
+- **KitPadTile and KitBoard**: a machine as a tile, with its picture, short labels, up to two bars, its lamps and a foot line, and a board of
+  them in groups that answers clicks, the arrow keys, Enter and the number keys.
+- **KitTimeLanes**: several lanes over one stretch of the game's time, with moments, how long each may wait, hatched holds with their
+  reasons, and a line for now.
+- **KitCountdown**: the time to a moment in the game's own words, which stands still while the game is paused and says what holds it.
+- **KitEdgePanel**: a window that takes a side of the screen, clear of the alerts, the letters and the clock.
+- All five are on trial: their names may still change until launch control uses them. Each has a sample in the UI kit gallery, and the UI kit
+  guide has a new section, A board of machines.
+
+### Save compatibility
+
+- Safe to add and remove. Nothing new is saved.
+
 ## [0.842.0] - 2026-12-21 - Draft
 
 Slice lc-s1 of launch control (docs/development/launch-control.md, LC1 and LC4), on the owner's go of 21 Dec 2026, with D'thorga Signals and

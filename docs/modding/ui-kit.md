@@ -48,6 +48,11 @@ copy it, rename it, build it, and see it in the game. Every example below is tak
 | `KitSpectrum`, `KitSpectrumPanel`, `KitPeak`, `KitBar` | A spectrum strip: a row of panels, each a stretch of frequencies with its signals as glowing peaks, a floor line, and bars laid over it; one may be selected, and a click on a panel is returned |
 | `KitWaterfall` | A waterfall: push a row of strengths (0 to 1) a few times a second, newest at the top; one picture sent to the graphics card per push, let go with `Dispose` when the window closes. Pass your own colour ramp where your colours mean something (the Radio Framework's Waterfall tab passes its palette); `Clear` starts it afresh |
 | `KitGlobe`, `KitGlobeMark` | The world map: arcs, rings and lines on the globe; blips and rough patches with labels, hover cards and a click that selects them; jumps to a thing, a world object, a tile or a point (see "Marks on the globe" below) |
+| `KitLamps`, `KitLamp`, `KitLampState` | **On trial.** A row of named checks, each ready, waiting, not ready or not known, with a shape as well as a colour, and the first refusal's reason in words beside them (`Row`, `HeightOf`; `Summary` for one short line, `Words` for text alone) (Framework 0.843.0) |
+| `KitPadTile`, `KitTileMeter`, `KitTilePill`; `KitBoard`, `KitBoardGroup` | **On trial.** One machine as a tile, and a board of them in groups: it scrolls, draws only the tiles in view, and tells you which tile was selected or jumped to, by mouse or keys (Framework 0.843.0) |
+| `KitTimeLanes`, `KitLane`, `KitTimeStretch`, `KitTimeMark`, `KitTimeHold` | **On trial.** Several lanes over one stretch of time, given in the game's ticks: stretches in colour, moments with how long each may wait, hatched holds with their reasons, a line for now; `SpanChoice` offers 1, 3, 10 or 60 days (Framework 0.843.0) |
+| `KitCountdown` | **On trial.** The time to a moment, in the game's own words: to come, now, held with its reason and what its limit leaves, or held past it; large or as a line (Framework 0.843.0) |
+| `KitEdgePanel`, `KitEdge` | **On trial.** A `KitPanel` that takes a side of the screen, clear of the alerts, the letters, the clock and the bar at the foot (`Side`, `WantedWidth`; `StillWanted` closes it when its business is over) (Framework 0.843.0) |
 
 ## What the pieces look like
 
@@ -72,6 +77,9 @@ lag behind the kit for a while**: the gallery in your game is always the kit as 
 
 The time strip (`timestrip`, Framework 0.484.0), the spectrum strip (`spectrum`), the waterfall (`waterfall`, both Framework 0.496.0), the steps (`steps`) and the answers (`choices`, both Framework 0.571.0) have
 no picture yet: they come with the next picture run. The gallery shows them.
+
+The pieces for a board of machines (Framework 0.843.0) have none yet either: the board (`padboard`), the lamps (`lamps`), time in lanes
+(`timelanes`), the countdown (`countdown`) and the window at the screen's edge (`edgepanel`).
 
 ## 1. Copy the example
 
@@ -337,6 +345,64 @@ Every word is keyed, with named blanks, so a translator can change it.
   <DthorgaUiExample_NoteNoMood>Has no mood to show.</DthorgaUiExample_NoteNoMood>
 </LanguageData>
 ```
+
+## A board of machines
+
+**On trial until launch control uses them** (Framework 0.843.0): these pieces' names may still change, and
+[the stability page](stability.md) promises them then. The example mod does not use them; the gallery's samples do, in
+[`KitGalleryBoards.cs`](../../src/PhobosFramework/Kit/KitGalleryBoards.cs), to copy.
+
+**Watch for these first:**
+
+- **Set `closeOnAccept = false` in your window**, or the game closes it on Enter before the board sees the key. A `KitEdgePanel` has it off
+  already.
+- **The arrow keys also move the camera**, as the game's camera reads them for itself. Set `preventCameraMotion = true` in a window that
+  wants them to itself.
+- **The keys work while your window has the keyboard** (after a click in it) and no text box in it does. Pass `keys: false` for a second board.
+- **Make the tiles when something changes, not each frame.** The board draws what you hand it, and keeps nothing.
+- **Give lamps in the order your code asks its checks**: the first refused one is the one put in words. A check nothing works out yet is
+  `NotModelled`, never `Good`.
+- **Every time is one of the game's ticks** (`Find.TickManager.TicksGame`), so a countdown stands still while the game is paused.
+
+A window at the screen's edge with a board in it and its timeline under it, from your own lists `groups` and `lanes`:
+
+```csharp
+public sealed class Window_Pads : KitEdgePanel
+{
+    readonly KitScroll boardScroll = new(), lanesScroll = new();
+    KitBoardPlace? selected;
+    int days = 1;
+
+    protected override string Title => "YourMod_Pads".Translate();
+
+    // For the world map alone: it closes itself when the player leaves it.
+    protected override bool StillWanted => WorldRendererUtility.WorldSelected;
+
+    protected override void DrawBody(Rect body, Rect whole)
+    {
+        float lanesHeight = KitTimeLanes.HeightOf(lanes.Count);
+        var board = new Rect(body.x, body.y, body.width, body.height - lanesHeight - KitViews.Height - 12f);
+        KitBoardEvent did = KitBoard.Draw(board, groups, boardScroll, selected);
+        if (did.Act == KitBoardAct.Selected) selected = did.Place;
+        if (did.Act == KitBoardAct.Jump) JumpTo(did.Place!.Value);
+
+        KitTimeLanes.SpanChoice(new Rect(body.x, board.yMax + 6f, body.width, KitViews.Height), ref days);
+        KitTimeLanes.Draw(new Rect(body.x, body.yMax - lanesHeight, body.width, lanesHeight), lanes,
+            Find.TickManager.TicksGame, days * GenDate.TicksPerDay, lanesScroll);
+    }
+}
+```
+
+One tile of it, with its checks, its fuel and what it does next:
+
+```csharp
+new KitPadTile("Pad 1", picture,
+    Lamps: new[] { new KitLamp("Loaded", KitLampState.Good), new KitLamp("Weather", KitLampState.Waiting, "lightning nearby") },
+    Meters: new[] { new KitTileMeter("Fuel", 0.6f, KitColours.Good) },
+    Foot: "Survey flight") { Countdown = new KitCountdown(launchTick) }
+```
+
+A tile that belongs to the one before it (a trailer, to what pulls it) sets `Companion`; one out of reach sets `Dimmed`.
 
 ## What else is open
 

@@ -55,7 +55,8 @@
           "name": "The five kit pieces, each with a gallery sample, a guide line and a For modders line",
           "rows": ["LC32-LC36"],
           "touches": ["src/PhobosFramework/Kit/", "src/PhobosFramework/Rules/", "tests/PhobosFramework.Rules.Tests/", "mods/PhobosFramework/Common/Languages/English/Keyed/PhobosKit.xml", "mods/PhobosFramework/CHANGELOG.md", "docs/modding/ui-kit.md"],
-          "state": "firm"
+          "state": "firm",
+          "built": [{"mod": "PhobosFramework", "version": "0.843.0"}]
         },
         {
           "id": "lc-s4.2",
