@@ -19,7 +19,10 @@ queue-add`, `queue-list`, `queue-take` and `queue-brief`, one file per handoff i
 to HO8: Hand off with Copy and Save to the queue, Run together, and Ask a session about these ([HO8](#ho8-the-companions-page)).
 The same kit version says `plan`'s same-mod clash once per mod, rather than on nearly every row. **`ho-s6` is planned** (20 Dec
 2026, [HO9](#ho9-the-handoffs-view-in-the-editors-ho-s6)); **the owner answered its four cards the same day** (`ho-ide-`, three as
-the agent leaned, and Claude Code's own panel rather than a terminal), and it still waits for a go.
+the agent leaned, and Claude Code's own panel rather than a terminal), and **has its go** (the owner, 22 Dec 2026: "Go ahead with
+ho-s6 as a new session"); nothing of it is built yet. **Start in Claude Code can be
+built** (checked 22 Dec 2026): the Claude Code extension opens a new panel with a prompt filled in, not sent, from a link
+([HO9](#ho9-the-handoffs-view-in-the-editors-ho-s6)).
 
 **The answer first.** Each slice on D'thorga Companion's Designs page gets a **Hand off** button. It gives a ready prompt the
 owner pastes into a session here, naming the slice, its records and rows, what it still waits on, the rules files to read and the
@@ -198,7 +201,8 @@ On the Designs page [A]:
 
 ### HO9. The Handoffs view in the editors (`ho-s6`)
 
-**Planned 20 Dec 2026, not built: no go yet** [A]. Read for the plan [C]: the kit's `editors/vscode/src/here.ts` and `extension.ts`
+**Planned 20 Dec 2026, Start in Claude Code checked 22 Dec 2026, its go given 22 Dec 2026 ("Go ahead with ho-s6 as a new
+session") [O]; not built yet** [A]. Read for the plan [C]: the kit's `editors/vscode/src/here.ts` and `extension.ts`
 (the "Here" view is a tree of rows, each a button, filled from the language server's `dthorga/here`; `companionFolder()` already
 finds Companion's folder), `editors/visualstudio/HereWindow.cs` (the D'thorga: Here window, Remote UI sections of buttons),
 `python/phobos_modkit/design_queue.py` and the kit's `docs/design-progress.md`, "The handoff queue" (one `<id>.json` per handoff
@@ -220,10 +224,21 @@ in Companion's `handoffs` folder; `queue-list`, `queue-take`).
 - **Neither add-on starts a session or types into one by itself** (the shared rule: never control the owner's mouse or keyboard).
 - **Start in Claude Code**, in VS Code only (the owner's answer to card `ho-ide-start-session`, 20 Dec 2026: "Yes, in Claude Code's
   own panel") [O]: a fourth button opens Claude Code's VS Code panel with the prompt filled in **but not sent**; the owner reads
-  it and presses Enter. **Whether the Claude Code extension lets another add-on open its panel with a prompt is not checked yet**
-  [I]: the building session finds out first, from the extension's own published commands and documents. **Where it cannot, the
-  button is left out and Copy stands**, as the card said; it never falls back to typing into the panel or a terminal. Visual
-  Studio has no Claude Code, so it keeps Copy.
+  it and presses Enter. **The extension allows it** (read 22 Dec 2026 in the installed Claude Code extension, version 2.1.353:
+  its manifest and its link handler) [C]: a link `vscode://anthropic.claude-code/open?prompt=TEXT` opens a **new** Claude Code
+  panel with the text in its input box, unsent, under its own notice "Prompt from an external link. Review it before you send it"
+  (over 1,000 characters, it adds that the owner should scroll to review it all). It drops hidden characters (zero-width, bidi
+  and tag characters) and squeezes runs of two or more blank lines to one, so the prompt arrives a little tidied [C]. Given a
+  `session=` whose panel is already open, it does not apply the prompt and says to enter it manually [C], so **the button never
+  passes `session`** [A]. None of its published commands takes a prompt [C]; the link is the way in.
+  - **How the button asks** [A]: `vscode.env.openExternal` on that link, the prompt percent-encoded (`encodeURIComponent`),
+    which VS Code hands to the extension's own handler [I]. **Whether a long handoff (several thousand characters) survives the
+    trip whole is not measured** [I]: the building session tries the longest prompt `handoff` gives in the kit's tests and
+    compares what arrives; if it is cut, the button says so and offers Copy instead, never a part.
+  - **The link is the extension's own, not a promise** [I]: it is not in the commands list, and a later version may change it.
+    The button is shown only when the extension is installed (`vscode.extensions.getExtension("anthropic.claude-code")`), and
+    if the link opens nothing, Copy stands. **Where it cannot, the button is left out and Copy stands**, as the card said; it
+    never falls back to typing into the panel or a terminal. Visual Studio has no Claude Code, so it keeps Copy.
 
 **How it works** [A]:
 
@@ -267,7 +282,7 @@ Listed in `config/designs/ho.json` [A]:
 | `ho-s3` | The git cross-check (HO5) | Built: phobos-modkit 1.291.0 |
 | `ho-s4` | Companion: Hand off, Run together, and Ask a session about these (HO6, HO8), with Copy and the queue (HO7), in two pieces: `ho-s4.1` the queue in the kit, `ho-s4.2` the Designs page | Built: `ho-s4.1` in phobos-modkit 1.295.0, `ho-s4.2` in D'thorga Companion 0.202.0 |
 | `ho-s5` | `touches` on the active lists: the submarine, world industry, faction attacks, low loader, machine model and Fossor | Built: commit 240f656e7 (the lists) and phobos-modkit 1.292.0 (a slice built by its commit) |
-| `ho-s6` | The queue in the IDE add-ons: a Handoffs view in D'thorga Editor Link for VS Code, and the same list in the Visual Studio add-on (HO7, HO9), in two pieces: `ho-s6.1` the server and VS Code, `ho-s6.2` Visual Studio | A go (its four cards answered 20 Dec 2026; `ho-s4` is built) |
+| `ho-s6` | The queue in the IDE add-ons: a Handoffs view in D'thorga Editor Link for VS Code, and the same list in the Visual Studio add-on (HO7, HO9), in two pieces: `ho-s6.1` the server and VS Code, `ho-s6.2` Visual Studio | Its build: go given 22 Dec 2026 (its four cards answered 20 Dec 2026; `ho-s4` is built) |
 
 ## The four questions
 

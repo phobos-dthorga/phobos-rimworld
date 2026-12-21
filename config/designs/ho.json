@@ -81,7 +81,7 @@
       "id": "ho-s6",
       "name": "The handoff queue in the IDE add-ons: a Handoffs view in D'thorga Editor Link for VS Code, and the same list in Visual Studio",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-22", "words": "Go ahead with ho-s6 as a new session"},
       "after": ["ho-s4"],
       "rows": ["HO7", "HO9"],
       "pieces": [
