@@ -20,7 +20,8 @@ public readonly record struct KitMapPainted(bool ByHand, double Tiles, bool Slow
 /// The planet's own tiles, laid flat, in muted colours, with night drawn over them: the ground under a <see cref="KitMap"/> (the mail's map since Radio
 /// 0.184.0; in the UI kit since Framework 0.844.0, LC40 and LC42 in docs/development/launch-control.md). Painted once for a stretch of the planet and
 /// kept; it is painted again only when somewhere has to be shown that is not on it, or when the caller's own colours have changed
-/// (<see cref="Colours"/>). On trial until launch control uses it (docs/modding/stability.md).
+/// (<see cref="Colours"/>). Laid round a middle by default, or as a strip of the whole planet (<see cref="FlatMapLayout"/>, Framework 0.847.0, for
+/// launch control).
 /// <para>The player moves it too. What is painted is then slid and stretched, with nothing where there is no paint yet, and once it has been still for
 /// <see cref="StillSeconds"/> the new stretch is painted behind it and takes its place.</para>
 /// <para>Cost: while it is being painted, at most <see cref="KitBudget.DefaultMs"/> a frame, some fifteen frames in all at the full width, and
@@ -42,6 +43,7 @@ public sealed class KitMapPicture
 
     readonly int wide, high;
     readonly double aspect;
+    readonly FlatMapLayout layout;
     readonly Texture2D ground, night;
     readonly Color32[] pixels, dark;
     readonly KitBudget budget = new();
@@ -66,9 +68,11 @@ public sealed class KitMapPicture
 
     /// <param name="aspect">How much wider than high it is.</param>
     /// <param name="width">How wide it is painted, in pixels: a small map needs fewer, and is painted sooner.</param>
-    public KitMapPicture(float aspect, int width = FullWidth)
+    /// <param name="layout">How it lays the planet flat: a strip always shows the whole planet, the first place it is shown in its middle.</param>
+    public KitMapPicture(float aspect, int width = FullWidth, FlatMapLayout layout = FlatMapLayout.Round)
     {
         this.aspect = aspect;
+        this.layout = layout;
         wide = Mathf.Max(32, width);
         high = Mathf.Max(32, Mathf.RoundToInt(wide / aspect));
         ground = new Texture2D(wide, high, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, name = "PhobosKitMap" };
@@ -138,7 +142,7 @@ public sealed class KitMapPicture
         List<Globe3> at = held.Where(place => place.Valid && place.Layer == surface).Select(KitNearestTile.AtOf).ToList();
         FlatMapRule? now = layer == surface ? next ?? frame : null;
         if (now != null && (at.Count == 0 || !closer && at.All(place => now.Shows(place, 0.03)))) return;
-        var wanted = FlatMapRule.Holding(at, aspect, LeastTiles * surface.AverageTileSize / surface.Radius);
+        var wanted = FlatMapRule.Holding(at, aspect, LeastTiles * surface.AverageTileSize / surface.Radius, layout);
         if (now != null && now.Same(wanted) && (next != null || window == FlatMapWindow.Whole)) return;
         if (layer != surface)
         {
@@ -162,7 +166,7 @@ public sealed class KitMapPicture
     public void Closer(double times, double x, double y)
     {
         if (frame == null || layer == null) return;
-        double least = LeastTilesByHand * layer.AverageTileSize / layer.Radius / frame.HalfWidth, most = FlatMapRule.Widest(aspect) / frame.HalfWidth;
+        double least = LeastTilesByHand * layer.AverageTileSize / layer.Radius / frame.HalfWidth, most = frame.Widest() / frame.HalfWidth;
         double size = Math.Clamp(window.Size / times, Math.Min(least, window.Size), Math.Max(most, window.Size));
         if (Math.Abs(size - window.Size) > 1e-9) Move(window.Sized(size, x, y));
     }

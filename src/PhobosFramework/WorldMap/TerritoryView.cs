@@ -253,18 +253,23 @@ public static class TerritoryPicture
 }
 
 /// <summary>
-/// Adds territory's button to the world map's own overlay buttons, bottom right (TE8), while territory is worked out at all. A postfix: the game has
-/// no way to add a button there.
+/// Adds territory's button to the world map's own overlay buttons, bottom right (TE8), while territory is worked out at all, and then every button
+/// another part or mod has added to <see cref="Kit.KitWorldButtons"/> (Framework 0.847.0: launch control's), so no second patch is written there. A
+/// postfix: the game has no way to add a button there.
 /// </summary>
 [HarmonyPatch(typeof(PlaySettings), nameof(PlaySettings.DoPlaySettingsGlobalControls), new[] { typeof(WidgetRow), typeof(bool) })]
 public static class Patch_PlaySettings_DoPlaySettingsGlobalControls_Territory
 {
     public static void Postfix(WidgetRow row, bool worldView)
     {
-        if (!worldView || row == null || !Territory.On) return;
-        bool was = FrameworkMod.Settings.showTerritory;
-        row.ToggleableIcon(ref FrameworkMod.Settings.showTerritory, TerritoryLook.Icon, TerritoryPicture.Tip(), SoundDefOf.Mouseover_ButtonToggle);
-        if (was != FrameworkMod.Settings.showTerritory) TerritoryPicture.Toggled();
+        if (!worldView || row == null) return;
+        if (Territory.On)
+        {
+            bool was = FrameworkMod.Settings.showTerritory;
+            row.ToggleableIcon(ref FrameworkMod.Settings.showTerritory, TerritoryLook.Icon, TerritoryPicture.Tip(), SoundDefOf.Mouseover_ButtonToggle);
+            if (was != FrameworkMod.Settings.showTerritory) TerritoryPicture.Toggled();
+        }
+        Kit.KitWorldButtons.Draw(row);
     }
 }
 

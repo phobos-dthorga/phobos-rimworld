@@ -69,6 +69,8 @@ public interface IPhobosLaunchNeeds
     bool Ready { get; }
     /// <summary>What is short, in words; null when it is ready.</summary>
     string? ShortSays();
+    /// <summary>How full it is for a launch, from 0 to 1 (Framework 0.847.0, LC14b): launch control's bar on a pad. 1 when it is ready.</summary>
+    float Share { get; }
     /// <summary>Takes what a launch uses; called once the launch is sure.</summary>
     void Spend();
 }
@@ -270,7 +272,7 @@ public class CompPhobosLauncher : ThingComp, IRenameable, IPhobosLaunchPoint, IN
         foreach (LaunchBlock block in Asked)
         {
             bool holds = Holds(block);
-            yield return new LaunchCheck(block.ToString(), holds ? Says(block) : null);
+            yield return new LaunchCheck(block.ToString(), holds ? Says(block) : null, LabelOf(block));
             if (holds && block == LaunchBlock.NoMap) yield break;
         }
     }
@@ -372,6 +374,19 @@ public class CompPhobosLauncher : ThingComp, IRenameable, IPhobosLaunchPoint, IN
     public string? Refusal() => Block() is var block and not LaunchBlock.None ? Says(block) : null;
 
     /// <summary>A reason in words: the kit's own plain ones by default.</summary>
+    /// <summary>The short word a lamp shows for a check (Framework 0.847.0, LC14b).</summary>
+    protected virtual string LabelOf(LaunchBlock block) => block switch
+    {
+        LaunchBlock.NoMap => "PhobosSpace_Check_NoMap".Translate().Resolve(),
+        LaunchBlock.NotOnGround => "PhobosSpace_Check_NotOnGround".Translate().Resolve(),
+        LaunchBlock.NotLoaded => "PhobosSpace_Check_NotLoaded".Translate().Resolve(),
+        LaunchBlock.NotFuelled => "PhobosSpace_Check_NotFuelled".Translate().Resolve(),
+        LaunchBlock.NoPower => "PhobosSpace_Check_NoPower".Translate().Resolve(),
+        LaunchBlock.Roofed => "PhobosSpace_Check_Roofed".Translate().Resolve(),
+        LaunchBlock.Weather => "PhobosSpace_Check_Weather".Translate().Resolve(),
+        _ => block.ToString(),
+    };
+
     protected virtual string Says(LaunchBlock block) => block switch
     {
         LaunchBlock.NoMap => "PhobosSpace_NoMap".Translate().Resolve(),

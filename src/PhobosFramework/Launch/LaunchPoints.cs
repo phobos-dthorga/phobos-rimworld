@@ -7,17 +7,23 @@ using Verse;
 
 namespace Phobos.Framework.Launch;
 
-/// <summary>One thing a launch waits on (LC7 in docs/development/launch-control.md): what it is, and why it holds the launch, or null while it passes.</summary>
-public readonly record struct LaunchCheck(string Id, string? Why)
+/// <summary>
+/// One thing a launch waits on (LC7 in docs/development/launch-control.md): what it is, and why it holds the launch, or null while it passes. Its
+/// <paramref name="Label"/> (Framework 0.847.0) is the short word launch control's lamp shows ("Loaded", "Power"); with none, the board shows its id.
+/// </summary>
+public readonly record struct LaunchCheck(string Id, string? Why, string? Label = null)
 {
     public bool Passed => Why == null;
+
+    /// <summary>What a lamp shows for it.</summary>
+    public string Shown => Label ?? Id;
 }
 
 /// <summary>
 /// Anything that launches (Framework 0.846.0; LC7 and LC7a in docs/development/launch-control.md): a silo, a launch bay, one tube of a boat. It says where
 /// it is, what it holds and takes, why it cannot launch now, and launches for a mission. A building's comp adds itself with
 /// <see cref="LaunchPoints.Add"/> as it spawns and leaves with <see cref="LaunchPoints.Remove"/>; a hull gives its own through
-/// <see cref="IPhobosLaunchHull"/>. <b>On trial</b> until launch control's screen uses it (docs/modding/stability.md).
+/// <see cref="IPhobosLaunchHull"/>. Promised since Framework 0.847.0 (docs/modding/stability.md), once launch control's screen used it.
 /// </summary>
 public interface IPhobosLaunchPoint
 {

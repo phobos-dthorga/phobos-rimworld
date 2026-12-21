@@ -10,7 +10,8 @@ namespace Phobos.Framework.Kit;
 
 /// <summary>
 /// A flat map of part of the planet, in a rectangle of any window (the mail's map since Radio 0.184.0, moved by hand since 0.218.0; in the UI kit since
-/// Framework 0.844.0, LC40 and LC41 in docs/development/launch-control.md). On trial until launch control uses it (docs/modding/stability.md).
+/// Framework 0.844.0, LC40 and LC41 in docs/development/launch-control.md). Laid round a middle by default, or as a strip of the whole planet
+/// (<see cref="FlatMapLayout.Strip"/>, Framework 0.847.0: launch control's).
 /// <para>The player moves it: a click on empty ground brings that to the middle, a drag pulls it along, and the wheel or the buttons under it bring it
 /// closer or take it further off. It then stays there until <b>Fit</b>.</para>
 /// <para><b>How to use it</b>: make one when your window opens, <see cref="Show"/> it the tiles it must hold, <see cref="Draw"/> it with your marks over
@@ -42,7 +43,8 @@ public sealed class KitMap
 
     /// <param name="aspect">How much wider than high the map is, without its foot (<see cref="FootHigh"/>).</param>
     /// <param name="width">How wide its ground is painted, in pixels: a small map needs fewer.</param>
-    public KitMap(float aspect, int width = KitMapPicture.FullWidth) => picture = new KitMapPicture(aspect, width);
+    /// <param name="layout">How it lays the planet flat (<see cref="FlatMapLayout"/>).</param>
+    public KitMap(float aspect, int width = KitMapPicture.FullWidth, FlatMapLayout layout = FlatMapLayout.Round) => picture = new KitMapPicture(aspect, width, layout);
 
     /// <summary>What the Fit button's tooltip says, where it should name what the map holds; the kit's own words with none.</summary>
     public string? FitTip { get; set; }

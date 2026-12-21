@@ -149,8 +149,8 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
 
     public IEnumerable<LaunchCheck> Checks()
     {
-        yield return new LaunchCheck("NotLoaded", Loaded ? null : "PhobosLaunchBay_NotLoaded".Translate().Resolve());
-        yield return new LaunchCheck("NoPower", Powered ? null : "PhobosLaunchBay_NoPower".Translate().Resolve());
+        yield return new LaunchCheck("NotLoaded", Loaded ? null : "PhobosLaunchBay_NotLoaded".Translate().Resolve(), "PhobosSpace_Check_NotLoaded".Translate().Resolve());
+        yield return new LaunchCheck("NoPower", Powered ? null : "PhobosLaunchBay_NoPower".Translate().Resolve(), "PhobosSpace_Check_NoPower".Translate().Resolve());
     }
 
     /// <summary>Why a strike cannot be sent at this tile, or null: out of reach, nothing there to strike, or nobody there but us.</summary>

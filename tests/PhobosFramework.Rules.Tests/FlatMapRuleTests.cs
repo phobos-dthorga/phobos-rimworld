@@ -121,4 +121,86 @@ public class FlatMapRuleTests
         Assert.Equal(1, FlatMapRule.Night(Place(210, 0), sun), 9);
         Assert.Equal(0.5, FlatMapRule.Night(Place(120, 0), sun), 6);
     }
+
+    // ---- The strip (Framework 0.847.0; the owner's card lc-s5-flat-map) ----
+
+    static FlatMapRule Strip(double longitude) => FlatMapRule.Holding(new[] { Place(longitude, 40) }, 2.0, 0.1, FlatMapLayout.Strip);
+
+    [Fact]
+    public void AStripHoldsTheWholePlanetWithTheFirstPlacesLongitudeInItsMiddle()
+    {
+        FlatMapRule map = Strip(140);
+        Assert.Equal(FlatMapLayout.Strip, map.Layout);
+        Assert.Equal(Math.PI, map.HalfWidth, 9);
+        Assert.Equal(Math.PI / 2, map.HalfHeight, 9);
+        // The place's longitude down the middle, the equator across it.
+        Assert.Equal(0.5, map.At(Place(140, 0)).X, 9);
+        Assert.Equal(0.5, map.At(Place(140, 0)).Y, 9);
+        Assert.Equal(0.5, map.At(Place(140, 40)).X, 9);
+    }
+
+    [Theory]
+    [InlineData(0, 0, 0.5, 0.5)]
+    [InlineData(90, 0, 0.75, 0.5)]
+    [InlineData(-90, 45, 0.25, 0.25)]
+    [InlineData(0, -89.9999, 0.5, 1.0)]
+    public void LongitudeRunsAcrossAndLatitudeUpInEqualSteps(double longitude, double latitude, double x, double y)
+    {
+        (double atX, double atY) = Strip(0).At(Place(longitude, latitude));
+        Assert.Equal(x, atX, 4);
+        Assert.Equal(y, atY, 4);
+    }
+
+    [Fact]
+    public void AStripWrapsRoundItsFarSide()
+    {
+        FlatMapRule map = Strip(170);
+        // -175 is 15 degrees east of 170, across the line where longitude turns over: just right of the middle, not off the left.
+        Assert.Equal(0.5 + 15.0 / 360, map.At(Place(-175, 0)).X, 6);
+        Assert.True(map.At(Place(160, 0)).X < 0.5);
+    }
+
+    [Theory]
+    [InlineData(0.1, 0.3)]
+    [InlineData(0.5, 0.5)]
+    [InlineData(0.9, 0.85)]
+    public void AStripsPointsComeBackToWhereTheyWere(double x, double y)
+    {
+        FlatMapRule map = Strip(-60);
+        Globe3 at = map.From(x, y)!.Value;
+        (double backX, double backY) = map.At(at);
+        Assert.Equal(x, backX, 6);
+        Assert.Equal(y, backY, 6);
+    }
+
+    [Fact]
+    public void AStripEndsAtThePolesAndHalfwayRound()
+    {
+        // Wider than twice as high, a strip cuts the poles off and shows its middle; as high as it is wide, nothing above the poles.
+        var wide = new FlatMapRule(Place(0, 0), Math.PI, 3.0, FlatMapLayout.Strip);
+        Assert.NotNull(wide.From(0.5, 0.5));
+        var tall = new FlatMapRule(Place(0, 0), Math.PI, 1.0, FlatMapLayout.Strip);
+        Assert.Null(tall.From(0.5, 0.01));
+        Assert.Null(new FlatMapRule(Place(0, 0), Math.PI, 2.0, FlatMapLayout.Strip).Through(new FlatMapWindow(1.6, 0.5, 1)));
+    }
+
+    [Fact]
+    public void AStripMovedByHandStaysAStrip()
+    {
+        FlatMapRule map = Strip(0);
+        FlatMapRule moved = map.Through(new FlatMapWindow(0.75, 0.5, 0.5))!;
+        Assert.Equal(FlatMapLayout.Strip, moved.Layout);
+        Assert.Equal(Math.PI / 2, moved.HalfWidth, 9);
+        Assert.Equal(0.5, moved.At(Place(90, 0)).X, 6);
+        Assert.False(map.Same(new FlatMapRule(map.Middle, map.HalfWidth, 2.0)));
+        Assert.Equal(Math.PI, map.Widest(), 9);
+    }
+
+    [Fact]
+    public void ALineOverTheStripsEdgeIsCut()
+    {
+        FlatMapRule map = Strip(0);
+        Assert.False(GlobePathRule.Whole(map, Place(178, 0), Place(-178, 0)));
+        Assert.True(GlobePathRule.Whole(map, Place(10, 0), Place(14, 0)));
+    }
 }

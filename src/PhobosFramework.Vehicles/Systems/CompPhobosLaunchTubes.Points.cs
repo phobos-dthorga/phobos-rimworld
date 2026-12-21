@@ -69,12 +69,14 @@ public partial class CompPhobosLaunchTubes : IPhobosLaunchHull
         public IEnumerable<LaunchCheck> Checks()
         {
             ThingDef? held = Held;
-            yield return new LaunchCheck("NotLoaded", held != null ? null : "PhobosTubes_Empty".Translate().Resolve());
-            yield return new LaunchCheck("Depth", boat.DepthRefusal());
-            yield return new LaunchCheck("Place", boat.From.Valid ? null : "PhobosLaunchBay_NotHere".Translate().Resolve());
+            yield return new LaunchCheck("NotLoaded", held != null ? null : "PhobosTubes_Empty".Translate().Resolve(), "PhobosSpace_Check_NotLoaded".Translate().Resolve());
+            yield return new LaunchCheck("Depth", boat.DepthRefusal(), "PhobosTubes_Check_Depth".Translate().Resolve());
+            yield return new LaunchCheck("Place", boat.From.Valid ? null : "PhobosLaunchBay_NotHere".Translate().Resolve(), "PhobosTubes_Check_Place".Translate().Resolve());
             if (Kind(held, LaunchLoadKind.Orbit))
-                yield return new LaunchCheck("Orbit", OrbitLoads.Refusal(boat.From) ?? (OrbitLoads.PutUpAimed == null ? "PhobosTubes_NoOrbit".Translate().Resolve() : null));
-            else if (Kind(held, LaunchLoadKind.Strike)) yield return new LaunchCheck("Keys", TwoKeys.AboardRefusal(HerWatch.KeyCandidates(boat.Vehicle)));
+                yield return new LaunchCheck("Orbit", OrbitLoads.Refusal(boat.From) ?? (OrbitLoads.PutUpAimed == null ? "PhobosTubes_NoOrbit".Translate().Resolve() : null),
+                    "PhobosTubes_Check_Orbit".Translate().Resolve());
+            else if (Kind(held, LaunchLoadKind.Strike))
+                yield return new LaunchCheck("Keys", TwoKeys.AboardRefusal(HerWatch.KeyCandidates(boat.Vehicle)), "PhobosTubes_Check_Keys".Translate().Resolve());
         }
 
         public bool LaunchFor(PhobosMission mission) =>

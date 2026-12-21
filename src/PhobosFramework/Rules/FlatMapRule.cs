@@ -43,9 +43,22 @@ public readonly record struct FlatMapWindow(double X, double Y, double Size)
     }
 }
 
+/// <summary>How a <see cref="FlatMapRule"/> lays the planet flat (Framework 0.847.0).</summary>
+public enum FlatMapLayout
+{
+    /// <summary>Round a middle: everything at its true direction and distance from it (the azimuthal equidistant projection). A heading from the
+    /// middle is a straight line, and a reach a circle; the far side is squeezed to the rim.</summary>
+    Round,
+    /// <summary>A strip: longitude across and latitude up, in equal steps (the equirectangular projection), as a ground-track map is drawn
+    /// (LC18 in docs/development/launch-control.md, the owner's card lc-s5-flat-map). A track reads as a wave across it; near the poles the
+    /// land is stretched across.</summary>
+    Strip,
+}
+
 /// <summary>
-/// Part of the planet laid flat (Framework 0.439.0; docs/development/radio-mail.md, "How it looks"): everything stands in its true direction and at its true distance from the
-/// middle of the picture (the azimuthal equidistant projection), north up there. Figures are in radians: 1 is about 57 degrees of the globe. Game-free.
+/// Part of the planet laid flat (Framework 0.439.0; docs/development/radio-mail.md, "How it looks"): by default everything stands in its true direction and at its true distance
+/// from the middle of the picture (the azimuthal equidistant projection), north up there; laid out as a <see cref="FlatMapLayout.Strip"/> (Framework 0.847.0), longitude
+/// runs across and latitude up from the middle instead. Figures are in radians: 1 is about 57 degrees of the globe. Game-free.
 /// </summary>
 public sealed class FlatMapRule
 {
@@ -53,8 +66,12 @@ public sealed class FlatMapRule
     const double Margin = 1.22;
 
     readonly Globe3 middle, east, north;
+    /// <summary>For a strip: the middle's longitude and latitude, in radians (longitude 0 down the planet's negative Z, east towards its X, as the game has them).</summary>
+    readonly double middleLongitude, middleLatitude;
 
     public Globe3 Middle => middle;
+    /// <summary>How it lays the planet flat.</summary>
+    public FlatMapLayout Layout { get; }
     /// <summary>Radians from the middle to the picture's right edge, and to its top.</summary>
     public double HalfWidth { get; }
     public double HalfHeight { get; }
@@ -62,9 +79,12 @@ public sealed class FlatMapRule
     /// <param name="middle">The direction the picture's middle shows.</param>
     /// <param name="halfWidth">Radians from the middle to the right edge.</param>
     /// <param name="aspect">How much wider than high the picture is.</param>
-    public FlatMapRule(Globe3 middle, double halfWidth, double aspect)
+    /// <param name="layout">How it lays the planet flat.</param>
+    public FlatMapRule(Globe3 middle, double halfWidth, double aspect, FlatMapLayout layout = FlatMapLayout.Round)
     {
         this.middle = middle.Unit;
+        Layout = layout;
+        (middleLongitude, middleLatitude) = LongLat(this.middle);
         // The game's planet has its north pole up its Y. At a pole itself any direction will do for east.
         Globe3 across = new Globe3(0, 1, 0).Cross(this.middle);
         // Looked at from outside with north up, east is to the right.
@@ -79,8 +99,19 @@ public sealed class FlatMapRule
     /// The picture that shows every one of some places, with room about them; never closer than <paramref name="least"/> radians across half of it. A wide, low picture of places far
     /// apart has nothing at its sides, past the far side of the globe (Framework 0.463.0; before, it stopped at half the globe, and what lay beyond was cut off).
     /// </summary>
-    public static FlatMapRule Holding(IReadOnlyList<Globe3> places, double aspect, double least)
+    public static FlatMapRule Holding(IReadOnlyList<Globe3> places, double aspect, double least) => Holding(places, aspect, least, FlatMapLayout.Round);
+
+    /// <summary>
+    /// The same, laid out in a given way. <b>A strip always shows the whole planet</b>, the first place's longitude in its middle and the equator across
+    /// it: a ground track is read whole or not at all.
+    /// </summary>
+    public static FlatMapRule Holding(IReadOnlyList<Globe3> places, double aspect, double least, FlatMapLayout layout)
     {
+        if (layout == FlatMapLayout.Strip)
+        {
+            double longitude = places.Count > 0 ? LongLat(places[0].Unit).Longitude : 0;
+            return new FlatMapRule(Place(longitude, 0), Math.PI, aspect, FlatMapLayout.Strip);
+        }
         var sum = new Globe3(0, 0, 0);
         foreach (Globe3 place in places) sum += place.Unit;
         // Places all round the globe have no middle: the first of them is as good as any.
@@ -111,12 +142,15 @@ public sealed class FlatMapRule
         return new FlatMapRule(middle, least, aspect);
     }
 
-    /// <summary>Radians from the middle to the right edge where the whole globe is in the picture.</summary>
+    /// <summary>Radians from the middle to the right edge where the whole globe is in the picture, laid round a middle.</summary>
     public static double Widest(double aspect) => Math.PI * Math.Max(1, aspect);
+
+    /// <summary>The same for this picture's layout: a strip holds the whole globe at half the planet's circle each way.</summary>
+    public double Widest() => Layout == FlatMapLayout.Strip ? Math.PI : Widest(HalfWidth / HalfHeight);
 
     /// <summary>Whether another picture is this one.</summary>
     public bool Same(FlatMapRule other) =>
-        Math.Abs(HalfWidth - other.HalfWidth) < 1e-9 && Math.Abs(HalfHeight - other.HalfHeight) < 1e-9 && (middle + other.middle * -1.0).Length < 1e-9;
+        Layout == other.Layout && Math.Abs(HalfWidth - other.HalfWidth) < 1e-9 && Math.Abs(HalfHeight - other.HalfHeight) < 1e-9 && (middle + other.middle * -1.0).Length < 1e-9;
 
     /// <summary>The window on this picture that shows about what another one does: its middle and its size truly, with what is far from the middle a little off.</summary>
     public FlatMapWindow WindowOn(FlatMapRule other)
@@ -127,12 +161,17 @@ public sealed class FlatMapRule
 
     /// <summary>The picture of its own that shows about what a window on this one does, or null with the window's middle past the far side of the globe.</summary>
     public FlatMapRule? Through(FlatMapWindow window) =>
-        From(window.X, window.Y) is { } at ? new FlatMapRule(at, HalfWidth * window.Size, HalfWidth / HalfHeight) : null;
+        From(window.X, window.Y) is { } at ? new FlatMapRule(at, HalfWidth * window.Size, HalfWidth / HalfHeight, Layout) : null;
 
     /// <summary>Where a place is, in radians east and north of the middle.</summary>
     (double X, double Y) Flat(Globe3 place)
     {
         Globe3 at = place.Unit;
+        if (Layout == FlatMapLayout.Strip)
+        {
+            (double longitude, double latitude) = LongLat(at);
+            return (Wrap(longitude - middleLongitude), latitude - middleLatitude);
+        }
         double x = at.Dot(east), y = at.Dot(north), off = Math.Sqrt(x * x + y * y);
         if (off < 1e-9) return (0, 0);
         double angle = Math.Atan2(off, at.Dot(middle));
@@ -142,6 +181,7 @@ public sealed class FlatMapRule
     /// <summary>The direction so many radians east and north of the middle.</summary>
     Globe3 Back(double x, double y)
     {
+        if (Layout == FlatMapLayout.Strip) return Place(middleLongitude + x, middleLatitude + y);
         double angle = Math.Sqrt(x * x + y * y);
         if (angle < 1e-9) return middle;
         double sin = Math.Sin(angle) / angle;
@@ -166,8 +206,25 @@ public sealed class FlatMapRule
     public Globe3? From(double x, double y)
     {
         double flatX = (x - 0.5) * 2 * HalfWidth, flatY = (0.5 - y) * 2 * HalfHeight;
+        // A strip ends at the poles, and half the planet's circle each way along it.
+        if (Layout == FlatMapLayout.Strip)
+            return Math.Abs(flatX) > Math.PI || Math.Abs(middleLatitude + flatY) > Math.PI / 2 ? null : Back(flatX, flatY);
         return flatX * flatX + flatY * flatY > Math.PI * Math.PI ? null : Back(flatX, flatY);
     }
+
+    /// <summary>A direction's longitude and latitude, in radians, as the game's planet has them.</summary>
+    public static (double Longitude, double Latitude) LongLat(Globe3 place)
+    {
+        Globe3 at = place.Unit;
+        return (Math.Atan2(at.X, -at.Z), Math.Asin(Math.Clamp(at.Y, -1, 1)));
+    }
+
+    /// <summary>The direction at a longitude and latitude, in radians.</summary>
+    public static Globe3 Place(double longitude, double latitude) =>
+        new(Math.Sin(longitude) * Math.Cos(latitude), Math.Sin(latitude), -Math.Cos(longitude) * Math.Cos(latitude));
+
+    /// <summary>An angle brought into -pi to pi.</summary>
+    static double Wrap(double angle) => angle - 2 * Math.PI * Math.Floor((angle + Math.PI) / (2 * Math.PI));
 
     /// <summary>How dark it is at a place, from 0 by day to 1 at night, with dusk between. <paramref name="sun"/>: the direction of the sun.</summary>
     public static double Night(Globe3 place, Globe3 sun)

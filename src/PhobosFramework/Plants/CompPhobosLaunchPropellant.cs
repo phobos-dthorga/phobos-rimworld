@@ -67,6 +67,9 @@ public class CompPhobosLaunchPropellant : ThingComp, IPhobosLaunchNeeds
     /// <summary>Whether it holds enough for a launch.</summary>
     public bool Ready => LaunchPropellantRule.FirstShort(Held(), Needed()) < 0;
 
+    /// <summary>How full it is for a launch, from 0 to 1: its least full store (Framework 0.847.0, launch control's bar).</summary>
+    public float Share => LaunchPropellantRule.Share(Held(), Needed());
+
     /// <summary>Takes a launch's propellant out of its stores; call once the launch is sure.</summary>
     public void Spend()
     {

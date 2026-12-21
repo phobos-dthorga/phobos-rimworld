@@ -92,4 +92,9 @@
   <PhobosStrike_StillRunning>The blast is still tearing through {PLACE}.</PhobosStrike_StillRunning>
   <PhobosStrike_Spent>The blast over {PLACE} has spent itself.</PhobosStrike_Spent>
   <PhobosStrike_DoseLetterLabel>Radiation from the strike</PhobosStrike_DoseLetterLabel>
+  <!-- Framework 0.847.0: a launch tube's checks, on launch control's lamps. -->
+  <PhobosTubes_Check_Depth>Depth</PhobosTubes_Check_Depth>
+  <PhobosTubes_Check_Place>Position</PhobosTubes_Check_Place>
+  <PhobosTubes_Check_Orbit>Orbit</PhobosTubes_Check_Orbit>
+  <PhobosTubes_Check_Keys>Keys</PhobosTubes_Check_Keys>
 </LanguageData>

@@ -4,6 +4,33 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.847.0] - 2026-12-22 - Draft
+
+Built toward slice lc-s5 of launch control (docs/development/launch-control.md, LC14b, LC15, LC18, LC20, LC21), on the owner's go of 22 Dec 2026: the
+pieces launch control's screen in D'thorga Signals and Society stands on. The flat map's strip is the owner's answer to card
+lc-s5-flat-map ("A strip, as the mock-up"). No setting is added, removed or given a new default.
+
+### Added
+
+- **The kit's flat map can lay the whole planet out as a strip**, longitude across and latitude up, as a ground-track map is drawn. Tracks
+  read as waves across it, and a line that runs off one side is cut there.
+- **Each launch check has a short name** (Loaded, Fuelled, Power, Open sky, Weather; a tube's Depth, Position, Orbit, Keys), for the lamps
+  on launch control's pads.
+- **A launcher's propellant reports how full it is for a launch**, for the bar on its pad.
+
+### For modders
+
+- **FlatMapLayout.Strip**: KitMap, KitMapPicture and FlatMapRule take a layout; a strip always holds the whole planet, its first place's
+  longitude in its middle. FlatMapRule.LongLat and Place convert directions, and Widest() is the layout's own.
+- **LaunchCheck gains an optional Label** (Shown gives the label, or the id with none), and **IPhobosLaunchNeeds gains Share**, from 0 to 1:
+  a launch need of your own must give one. Both names were on trial; LaunchPropellantRule.Share works it out from stores.
+- **KitWorldButtons.Add** puts a button among the world map's small buttons at its foot, drawn by the Framework's one patch there.
+- **LaunchControlRule**: a lamp's state while a mission is held on its pad, and a kept day of passes repeated over a longer stretch.
+
+### Save compatibility
+
+- Safe both ways: nothing new is saved.
+
 ## [0.846.2] - 2026-12-22 - Draft
 
 Found 22 Dec 2026 by reading the game's code while planning launch control (docs/development/launch-control.md), before it was seen in

@@ -18,4 +18,12 @@
   <PhobosSpace_HoldLightning>Holding for lightning: no launch while lightning is about, nor for half an hour after the last of it. About {MINUTES} minutes to go.</PhobosSpace_HoldLightning>
   <PhobosSpace_HoldWind>Holding for the wind: {WIND} knots at the pad, and it launches in no more than {LIMIT}.</PhobosSpace_HoldWind>
   <PhobosSpace_HoldCold>Holding for the cold: {TEMP} at the pad, and {PROPELLANT} is not launched below {LIMIT}.</PhobosSpace_HoldCold>
+  <!-- Framework 0.847.0: each launch check's short word, on launch control's lamps. -->
+  <PhobosSpace_Check_NoMap>Placed</PhobosSpace_Check_NoMap>
+  <PhobosSpace_Check_NotOnGround>Ground</PhobosSpace_Check_NotOnGround>
+  <PhobosSpace_Check_NotLoaded>Loaded</PhobosSpace_Check_NotLoaded>
+  <PhobosSpace_Check_NotFuelled>Fuelled</PhobosSpace_Check_NotFuelled>
+  <PhobosSpace_Check_NoPower>Power</PhobosSpace_Check_NoPower>
+  <PhobosSpace_Check_Roofed>Open sky</PhobosSpace_Check_Roofed>
+  <PhobosSpace_Check_Weather>Weather</PhobosSpace_Check_Weather>
 </LanguageData>
