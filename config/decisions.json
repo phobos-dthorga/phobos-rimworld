@@ -31,6 +31,93 @@
       "why": "The gain is large and measured for the C-27J; the Osprey's main sounds are already real recordings",
       "from": "docs/development/sound-lora-pilot.md",
       "asked": "2026-12-21"
+    },
+    {
+      "id": "sp-seen-log",
+      "question": "Your game's seen-in-play log has grown to 256 MB. What should happen to it?",
+      "context": "The game writes a line each time a feature is seen working, and Companion's Tests page reads all 996,569 lines every time, about 34 to 42 seconds. Three quarters of them are three things: machine noise, and machines going to standby and waking.",
+      "options": [
+        {
+          "id": "read-new",
+          "label": "Keep it all, read only the new lines",
+          "detail": "Tests opens quickly and no evidence is lost; the file keeps growing on C:"
+        },
+        {
+          "id": "write-less",
+          "label": "The game stops noting what it has shown often enough",
+          "detail": "The file nearly stops growing; a D'thorga Framework change too, and later faults in those three would leave fewer notes"
+        },
+        {
+          "id": "both",
+          "label": "Both",
+          "detail": "Quick to read and slow to grow; the most work, in two repositories"
+        }
+      ],
+      "lean": "read-new",
+      "why": "It mends the wait by itself and loses nothing. Writing less can still be added later if the file's size troubles you",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "sp-s3"
+      ]
+    },
+    {
+      "id": "sp-kept-old-kit",
+      "question": "When the tool kit has been updated since a page's last answer was kept, should Companion still show that answer while it reads again?",
+      "context": "A page shows its last answer at once, with its buttons locked, until the fresh one lands. The kit is often updated several times a day, and an old answer may be laid out in a way the page no longer expects. Today it is shown whatever kit made it.",
+      "options": [
+        {
+          "id": "same-form",
+          "label": "Show it, unless that answer's layout changed",
+          "detail": "Each reading has a layout number, raised when its layout changes. Pages stay quick after an update; it relies on the number being raised"
+        },
+        {
+          "id": "never-old",
+          "label": "Never show one from an older kit",
+          "detail": "Always safe; after each update every slow page makes you wait once for a full reading"
+        },
+        {
+          "id": "as-now",
+          "label": "Always show it, as now",
+          "detail": "Nothing changes; a page may now and then look wrong until the fresh answer lands"
+        }
+      ],
+      "lean": "same-form",
+      "why": "With several updates a day, dropping every kept answer would undo most of the gain. The fresh answer replaces it either way",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "sp-s3"
+      ]
+    },
+    {
+      "id": "sp-kept-which-pages",
+      "question": "Which more pages should show their last answer at once while they read again?",
+      "context": "Tests, Mods, Mod list and Code health do so today. While an old answer shows, its age is shown and the buttons that change things are locked until the fresh one lands.",
+      "options": [
+        {
+          "id": "over-a-second",
+          "label": "Every page that usually takes over a second",
+          "detail": "Judged from your own page timings, such as Texts at about 4.5 seconds; quick pages stay as they are, with no locked buttons"
+        },
+        {
+          "id": "every-page",
+          "label": "Every page",
+          "detail": "Every page opens at once; quick pages would flash an old answer and locked buttons for a moment"
+        },
+        {
+          "id": "no-more",
+          "label": "No more pages",
+          "detail": "Only the four of today; the others wait for their reading"
+        }
+      ],
+      "lean": "over-a-second",
+      "why": "Below a second the old answer is gone before you have read it, and the locked buttons are only in the way",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "sp-s3"
+      ]
     }
   ]
 }

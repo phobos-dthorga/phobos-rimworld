@@ -87,15 +87,63 @@
     },
     {
       "id": "sp-s3",
-      "name": "More answers kept, as low as they can live: the kit first, then the host's memory, each keyed by the kit that made it",
+      "name": "More answers kept, as low as they can live: the kit first, then the host's memory, each by what it depends on",
       "state": "firm",
       "go": "waits",
       "after": ["sp-s1"],
-      "rows": ["SP6"],
-      "touches": [
-        {"repository": "phobos-modkit", "path": "python/phobos_modkit/"},
-        {"repository": "phobos-companion", "path": "src-tauri/src/kept_answers.rs"},
-        {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"}
+      "rows": ["SP6", "SP14", "SP15", "SP16", "SP17", "SP18"],
+      "pieces": [
+        {
+          "id": "sp-s3.1",
+          "name": "The test list reads only the seen-in-play notes written since the last look",
+          "rows": ["SP14"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/testpass.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/testpass_cli.py"},
+            {"repository": "phobos-modkit", "path": "docs/test-pass.md"}
+          ]
+        },
+        {
+          "id": "sp-s3.2",
+          "name": "The code graph reads only the files that changed, C# first",
+          "rows": ["SP15"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/connections/"},
+            {"repository": "phobos-modkit", "path": "docs/connections.md"}
+          ]
+        },
+        {
+          "id": "sp-s3.3",
+          "name": "The settings an install would change, kept by the files that decide them",
+          "rows": ["SP16"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/install_checks.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/installs.py"},
+            {"repository": "phobos-modkit", "path": "docs/installs.md"},
+            {"repository": "phobos-rimworld", "path": "scripts/mod-settings.py"},
+            {"repository": "phobos-rimworld", "path": "config/installs.json"}
+          ]
+        },
+        {
+          "id": "sp-s3.4",
+          "name": "Code guards read only the files that changed, and walk the folders once",
+          "rows": ["SP17"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/code/guards.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/code/checks.py"}
+          ]
+        },
+        {
+          "id": "sp-s3.5",
+          "name": "Companion's part, after the kit's four and the new pin: more pages show their last answer, held to the kit that made it; the same question never run twice; an unchanged one answered from memory",
+          "rows": ["SP18"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src-tauri/src/kept_answers.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/core/src/lanes.rs"},
+            {"repository": "phobos-companion", "path": "src/lib/"}
+          ]
+        }
       ]
     },
     {
