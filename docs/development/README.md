@@ -388,7 +388,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [A new-mods review tool](mod-review-tool.md) (7 Dec 2026): one command and a Companion page for each new batch of mods. Design.
 - [Design progress](design-progress.md) (18 Dec 2026): each record's slices, designed to seen in play. dp-s1 built (kit 1.283.0); dp-s2 to dp-s5 not yet.
 - [Design handoffs](design-handoffs.md) (19 Dec 2026): a Hand off prompt per slice, and which slices can run together. Design only; cards answered.
-- [D'thorga Companion's own speed](companion-speed.md) (22 Dec 2026): pages kept in memory and other speed-ups, SP1 to SP13. Design only; cards answered.
+- [D'thorga Companion's own speed](companion-speed.md) (22 Dec 2026): kept pages and other speed-ups, SP1-SP13. Page rules and timing built; the rest waits.
 - [RimWorld modding reference](rimworld-modding-reference.md) (18 Oct 2026): versions, About.xml, load folders, Ludeon's EULA. Reference.
 - [Mod installs](mod-installs.md) (18 Nov 2026): updates, going back, backups, builds and textures; Companion's Mods page.
 - [The AGENTS.md split](agents-split-2026-11-21.md) (21 Nov 2026): where each of the 99 rules went; the root 56 to 14 KB. Built.

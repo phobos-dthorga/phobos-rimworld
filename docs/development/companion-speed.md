@@ -2,8 +2,9 @@
 
 **Status (22 Dec 2026):** **`sp-s1.1` is built**, in phobos-scope 0.5.0 (the owner's go of 22 Dec 2026, for that piece alone);
 **`sp-s2.1`, the page rules, is built** in Companion 0.207.0 (the owner's go of 22 Dec 2026, for that piece alone;
-[as built](#as-built-companion-02070)). No page is kept yet: the setting, `sp-s2.2`, waits for its own go and for `sp-s1.2`'s figure.
-Companion's part, `sp-s1.2`, waits for its own. Its slices are in `config/designs/sp.json`. **The owner answered all
+[as built](#as-built-companion-02070)); and **`sp-s1.2`, every page's opening timed, is built** in Companion 0.208.0 (the owner's go of
+22 Dec 2026, for that piece alone; [as built](#sp1-and-sp2-as-built-companion-02080)). No page is kept yet: the setting, `sp-s2.2`, waits
+for its own go and for what the owner's own use says a page costs in memory. Its slices are in `config/designs/sp.json`. **The owner answered all
 eleven cards on 22 Dec 2026**, each as the agent leaned ([the answers](#the-cards)). First come `sp-s1.1` (a writer in Phobos
 Scope) and `sp-s2.1` (the page rules), side by side.
 
@@ -15,8 +16,8 @@ assumption, for the owner to revise.
 
 ## Read this first (gotchas)
 
-- **Companion holds the page rules from this record and nothing else yet, and no figure for a gain is measured.** Every gain is the agent's estimate until slice `sp-s1` measures
-  it. The findings F1 to F9 are observed.
+- **Companion holds the page rules and the timing of its pages from this record, and no figure for a gain is measured yet.** Every
+  gain below is the agent's estimate until the owner's own openings, under About, How fast pages open, say otherwise. The findings F1 to F9 are observed.
 - **Two speed rounds are already built** [C] (phobos-companion's `docs/design-record.md`, "Speed: kept answers, a queue, reading
   ahead": Companion 0.116.0, 0.157.0, 0.158.0). This record is the third round, and does not repeat them.
 - **Keep an answer as low as it can live** [A]: in the tool kit first (sessions, hooks, the gate and the reports server gain too),
@@ -102,6 +103,26 @@ switch today; Companion's gate has no speed or size check; reading ahead does no
 
 **Estimated gains [A], none measured:** SP4, going back is instant. SP7, about 0.3 s off every kit run, the largest gain in the
 structure and the most work. SP8 may be small on Windows, since WebView2 keeps compiled script.
+
+### SP1 and SP2, as built (Companion 0.208.0)
+
+Slice `sp-s1.2`, 22 Dec 2026, with kit 1.311.0. How it works is phobos-companion's `docs/architecture.md` ("A page's opening, timed")
+and `docs/design-record.md`; this is what the other slices need to know.
+
+- **Read the figures** on About, **How fast pages open**: pages ranked by the time the owner has waited for them, one version against
+  another, and one page version by version.
+- **One Phobos Scope capture for each opening**, by Scope's recorder, in `companion-speed` under the setting **Timings of the
+  Companion's own pages** (`companionSpeedPath`; the tools' cache unless set). Each version's middle figures are kept in
+  `page-speed.json`, in Companion's records.
+- **`page_times::usual` is the one source of how long a reading usually takes**, for the reading watchdog too.
+- **For `sp-s2.2`: what a kept page costs in memory** is the page's window memory above the lightest page's. That is the whole window's
+  working memory, so earlier pages are in it: trust it over many openings, never one.
+- **For `sp-s5.2`: a kit worker's answers must be told to `page_times`** (`run`, `wait`, `answered`), as `kit::run_with_input` does, or
+  a page looks as if it asked nothing.
+- **For `sp-s6`: the program's start is a row of its own**, never mixed with a page's usual opening.
+- **For `sp-s8`: the figures for its budget** can come from the same captures.
+- **Agent choices [A]:** the middle opening and not the average; a change said only from three openings in both versions; a game
+  changed on a page is kept but not counted; an opening while the window was hidden is not timed; no switch to turn it off.
 
 ### SP3. The page rules
 
