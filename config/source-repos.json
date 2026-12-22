@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "description": "Where the public source of each mod this project ties into lives, from phobos-modkit's rimworld-sources. A repository counts as confirmed only when an About.xml in it names the mod's package ID. Read a mod's source here before decompiling it (AGENTS.md). A row's \"notes\" (guide, report, source, note) are written by hand and kept; everything else is the tool's.",
+  "description": "Where the public source of each mod this project ties into lives, from phobos-modkit's rimworld-sources. A repository counts as confirmed only when an About.xml in it names the mod's package ID. Read a mod's source here before decompiling it (AGENTS.md). A row's \"notes\" (guide, licence, report, source, note) are written by hand and kept; everything else is the tool's.",
   "updated": "2026-12-22",
   "mods": {
     "adaptive.storage.framework": {
@@ -44,6 +44,10 @@
           "note": "it is brrainz.harmony's repository"
         }
       ],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "andromeda.niceresearchtab": {
@@ -71,6 +75,10 @@
           "note": "it is keullaeseu.mp.andromeda.niceresearchtab's repository"
         }
       ],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "andromeda.usefulmarks": {
@@ -93,6 +101,10 @@
           "note": "it is brrainz.harmony's repository"
         }
       ],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "aoba.deadmanswitch.core": {
@@ -135,7 +147,11 @@
           "note": "it is githubversion.traducaouniversal.ptbr's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      }
     },
     "aoba.deadmanswitch.expedition": {
       "name": "The Dead Man's Switch - Expedition",
@@ -151,7 +167,11 @@
       "shipped": 0,
       "updated": "2026-12-10",
       "candidates": [],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      }
     },
     "aoba.framework": {
       "name": "Fortified Features Framework",
@@ -173,7 +193,11 @@
           "note": "it is brrainz.harmony's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      }
     },
     "aoba.rimthunder.roca": {
       "name": "RimThunder - Roaring Tiger",
@@ -200,7 +224,11 @@
           "note": "it is rimthunder.core's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      }
     },
     "brrainz.harmony": {
       "name": "Harmony",
@@ -230,7 +258,14 @@
       "candidates": [],
       "checked": "2026-11-18",
       "updated": "2026-10-15",
-      "issues": true
+      "issues": true,
+      "licence_read": {
+        "state": "named",
+        "licence": "CC-BY-NC-SA-4.0",
+        "place": "README.md",
+        "words": "This mod is a continuation and expansion of the original Combat Extended and is used under the Creative Commons 4.0 License.",
+        "checked": "2026-12-22"
+      }
     },
     "ch4acko3.searchandrescue": {
       "name": "Search and Rescue",
@@ -267,6 +302,13 @@
       "shipped": 36,
       "updated": "2026-11-20",
       "candidates": [],
+      "licence_read": {
+        "state": "part",
+        "licence": "CC-BY-NC-SA-4.0",
+        "place": "Workshop page",
+        "words": "The mod's original assets are released under CC BY-NC-SA 4.0 .",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "dsweber2.enhancedideology": {
@@ -301,7 +343,11 @@
       "candidates": [],
       "checked": "2026-11-18",
       "updated": "2026-10-26",
-      "issues": true
+      "issues": true,
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      }
     },
     "dubwise.rimatomics": {
       "name": "Dubs Rimatomics",
@@ -316,7 +362,11 @@
       "candidates": [],
       "checked": "2026-11-18",
       "updated": "2026-10-23",
-      "issues": true
+      "issues": true,
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      }
     },
     "dubwise.rimefeller": {
       "name": "Rimefeller",
@@ -331,7 +381,11 @@
       "candidates": [],
       "checked": "2026-11-18",
       "updated": "2026-10-22",
-      "issues": true
+      "issues": true,
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      }
     },
     "ferny.progressionwaste": {
       "name": "Progression: Waste",
@@ -353,6 +407,10 @@
           "note": "no such repository"
         }
       ],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "forti.rimmarket": {
@@ -369,6 +427,10 @@
       "shipped": 0,
       "updated": "2026-12-16",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "gabrieel1482.raidvehicleframework": {
@@ -396,7 +458,11 @@
           "note": "it is smashphil.vehicleframework's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      }
     },
     "hmv.lunartika": {
       "name": "HUMVEE",
@@ -423,6 +489,10 @@
           "note": "it is mlie.humvee's repository"
         }
       ],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "ilyvion.loadingprogress": {
@@ -457,7 +527,13 @@
       ],
       "checked": "2026-11-18",
       "updated": "2026-12-06",
-      "issues": false
+      "issues": false,
+      "licence_read": {
+        "state": "unclear",
+        "place": "README.md",
+        "words": "Note to Translators : Although the offers are appreciated, for maintenance reasons only English will included with the base mod. All translations should be uploaded as language submods with full permission to use the mod's images in any...",
+        "checked": "2026-12-22"
+      }
     },
     "juanlopez2008.lightsout": {
       "name": "LightsOut",
@@ -492,6 +568,10 @@
       "shipped": 0,
       "updated": "2026-06-30",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "killerbot.jltv": {
@@ -514,6 +594,10 @@
           "note": "it is smashphil.vehicleframework's repository"
         }
       ],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "killerbot.navistarmaxxpro": {
@@ -536,6 +620,10 @@
           "note": "it is smashphil.vehicleframework's repository"
         }
       ],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "kimo.vfef.rebalance": {
@@ -551,7 +639,11 @@
       "candidates": [],
       "checked": "2026-11-18",
       "updated": "2026-06-03",
-      "issues": true
+      "issues": true,
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      }
     },
     "kongkim.farmableneutroamine": {
       "name": "Farmable Neutroamine",
@@ -583,6 +675,10 @@
           "note": "it is joedaly.neutro.medieval's repository"
         }
       ],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "local.washingmachine": {
@@ -599,6 +695,10 @@
       "shipped": 8,
       "updated": "2026-11-08",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "mk.spaceshipturrethull": {
@@ -615,6 +715,10 @@
       "shipped": 1,
       "updated": "2025-07-27",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "mortis.apexmechanoids": {
@@ -631,7 +735,14 @@
       "shipped": 0,
       "updated": "2026-12-11",
       "candidates": [],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "terms",
+        "licence": "CC-BY-4.0",
+        "place": "Workshop page",
+        "words": "Licensed under Creative Commons Attribution 4.0 International. Feel free to use and modify the mod as long as you credit the team. Please note: We strictly prohibit feeding any of our visual assets into AI generators or machine learning...",
+        "checked": "2026-12-22"
+      }
     },
     "mrhydralisk.complementaryodyssey": {
       "name": "Complementary Odyssey",
@@ -646,7 +757,11 @@
       "candidates": [],
       "checked": "2026-11-18",
       "updated": "2026-08-01",
-      "issues": true
+      "issues": true,
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      }
     },
     "mrhydralisk.glitterworldmedicineproduction": {
       "name": "Glitterworld Medicine Production",
@@ -662,6 +777,10 @@
       "shipped": 0,
       "updated": "2026-10-21",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "mrhydralisk.vnpereimaginedprogression": {
@@ -678,7 +797,11 @@
       "shipped": 0,
       "updated": "2026-12-07",
       "candidates": [],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      }
     },
     "mse2.core": {
       "name": "Medical System Expansion 2",
@@ -730,6 +853,13 @@
           "note": "it is uranv.settlementvisittracker's repository"
         }
       ],
+      "licence_read": {
+        "state": "named",
+        "licence": "CC-BY-4.0",
+        "place": "Workshop page",
+        "words": "This work is licensed under CC BY 4.0",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "nosleep.hemofungus": {
@@ -746,6 +876,10 @@
       "shipped": 0,
       "updated": "2025-06-19",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "ods.deeppills": {
@@ -762,6 +896,10 @@
       "shipped": 0,
       "updated": "2026-10-31",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "orion.hospitality": {
@@ -804,7 +942,14 @@
       ],
       "checked": "2026-11-18",
       "updated": "2026-12-12",
-      "issues": true
+      "issues": true,
+      "licence_read": {
+        "state": "terms",
+        "licence": "CC-BY-NC-ND-4.0",
+        "place": "LICENSE",
+        "words": "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International Creative Commons Corporation (\"Creative Commons\") is not a law firm and does not provide legal services or legal advice. Distribution of Creative Commons public l...",
+        "checked": "2026-12-22"
+      }
     },
     "oskarpotocki.vanillavehiclesexpanded": {
       "name": "Vanilla Vehicles Expanded",
@@ -851,7 +996,14 @@
           "note": "it is deepseek.vve.fix's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "named",
+        "licence": "CC-BY-NC-ND-4.0",
+        "place": "Workshop page",
+        "words": "(CC BY-NC-ND 4.0)",
+        "checked": "2026-12-22"
+      }
     },
     "oskarpotocki.vanillavehiclesexpandedtier3": {
       "name": "Vanilla Vehicles Expanded - Tier 3",
@@ -878,7 +1030,14 @@
           "note": "it is smashphil.vehicleframework's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "named",
+        "licence": "CC-BY-NC-ND-4.0",
+        "place": "Workshop page",
+        "words": "(CC BY-NC-ND 4.0)",
+        "checked": "2026-12-22"
+      }
     },
     "oskarpotocki.vfe.classical": {
       "name": "Vanilla Factions Expanded - Classical",
@@ -900,7 +1059,14 @@
           "note": "it is brrainz.harmony's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "named",
+        "licence": "CC-BY-NC-ND-4.0",
+        "place": "Workshop page",
+        "words": "(CC BY-NC-ND 4.0)",
+        "checked": "2026-12-22"
+      }
     },
     "oskarpotocki.vfe.deserters": {
       "name": "Vanilla Factions Expanded - Deserters",
@@ -922,7 +1088,14 @@
           "note": "it is brrainz.harmony's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "named",
+        "licence": "CC-BY-NC-ND-4.0",
+        "place": "Workshop page",
+        "words": "(CC BY-NC-ND 4.0)",
+        "checked": "2026-12-22"
+      }
     },
     "papito.medicinesplus.at": {
       "name": "Medicines+",
@@ -959,6 +1132,10 @@
           "note": "it is another mod's repository"
         }
       ],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "petetimessix.simplesidearms": {
@@ -988,6 +1165,10 @@
       "shipped": 220,
       "updated": "2026-12-17",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "potemkinvillager.c130hercules": {
@@ -1004,6 +1185,10 @@
       "shipped": 0,
       "updated": "2026-12-18",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "potemkinvillager.closeairsupport": {
@@ -1020,6 +1205,10 @@
       "shipped": 212,
       "updated": "2026-12-18",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "potemkinvillager.ea6bprowler": {
@@ -1036,6 +1225,10 @@
       "shipped": 195,
       "updated": "2026-12-17",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "potemkinvillager.fixedwingaircraft": {
@@ -1069,6 +1262,10 @@
       "shipped": 53,
       "updated": "2026-12-17",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "potemkinvillager.mongooseattackhelicopter": {
@@ -1085,6 +1282,10 @@
       "shipped": 46,
       "updated": "2026-12-17",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "potemkinvillager.transporthelicopters": {
@@ -1101,6 +1302,10 @@
       "shipped": 110,
       "updated": "2026-12-17",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "potemkinvillager.vtolsupplemental": {
@@ -1123,6 +1328,10 @@
           "note": "documents only: no source code in it"
         }
       ],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22",
       "notes": {
         "guide": "https://github.com/potemkinvillager/SupplementalFrameworkVTOL/blob/main/VSF_03n_Features_and_Hooks.md",
@@ -1182,6 +1391,13 @@
       "shipped": 0,
       "updated": "2026-12-21",
       "candidates": [],
+      "licence_read": {
+        "state": "part",
+        "licence": "CC-BY-4.0",
+        "place": "the mod's folder: Sounds/Rotorcraft/LICENSE.txt",
+        "words": "Explorer Helicopter. Engine Ignition Start, Idle and Engine Shutdown.wav Author: Paul368 Source: License: Creative Commons Attribution 4.0 International",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "rimexodus.framework": {
@@ -1247,7 +1463,11 @@
           "note": "it is smashphil.vehicleframework's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      }
     },
     "rimthunderteams.rimthunder.desertsabre": {
       "name": "RimThunder - Desert Sabre - Continued",
@@ -1274,6 +1494,11 @@
           "note": "it is rimthunder.core's repository"
         }
       ],
+      "licence_read": {
+        "state": "unread",
+        "place": "Workshop page",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "sbz.neatstoragefridge": {
@@ -1301,6 +1526,10 @@
           "note": "its About.xml names ckvam.rimfridge.wallaccessfix"
         }
       ],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "serinairo.frontlineworkshop": {
@@ -1327,7 +1556,11 @@
       ],
       "checked": "2026-11-18",
       "updated": "2026-11-19",
-      "issues": true
+      "issues": true,
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      }
     },
     "shengchipangxieyaotuke.vehiclesatwork": {
       "name": "Vehicles at Work",
@@ -1349,6 +1582,10 @@
           "note": "it is sirapoka.animalsatworkvehiclecargofix's repository"
         }
       ],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "smashphil.vehicleframework": {
@@ -1416,6 +1653,10 @@
           "note": "it is aoba.framework's repository"
         }
       ],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "th3fr3d.extendedinjuries": {
@@ -1518,7 +1759,14 @@
           "note": "it is oskarpotocki.vanillafactionsexpanded.core's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "named",
+        "licence": "CC-BY-NC-ND-4.0",
+        "place": "Workshop page",
+        "words": "(CC BY-NC-ND 4.0)",
+        "checked": "2026-12-22"
+      }
     },
     "vanillaexpanded.gravship2": {
       "name": "Vanilla Gravship Expanded - Chapter 2",
@@ -1550,7 +1798,14 @@
           "note": "it is vanillaexpanded.gravship's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "named",
+        "licence": "CC-BY-NC-ND-4.0",
+        "place": "Workshop page",
+        "words": "(CC BY-NC-ND 4.0)",
+        "checked": "2026-12-22"
+      }
     },
     "vanillaexpanded.outposts": {
       "name": "Vanilla Outposts Expanded",
@@ -1616,7 +1871,14 @@
           "note": "it is tiagocc0.justpassionskillicons's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "named",
+        "licence": "CC-BY-NC-SA-4.0",
+        "place": "Workshop page",
+        "words": "(CC BY-NC-SA 4.0)",
+        "checked": "2026-12-22"
+      }
     },
     "vanillaexpanded.vbookse": {
       "name": "vanillaexpanded.vbookse",
@@ -1660,7 +1922,14 @@
           "note": "its About.xml names roygbiv.chemreactorpatch"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "named",
+        "licence": "CC-BY-NC-ND-4.0",
+        "place": "Workshop page",
+        "words": "(CC BY-NC-ND 4.0)",
+        "checked": "2026-12-22"
+      }
     },
     "vanillaexpanded.vcooke": {
       "name": "Vanilla Cooking Expanded",
@@ -1686,7 +1955,14 @@
       ],
       "checked": "2026-11-18",
       "updated": "2026-12-09",
-      "issues": true
+      "issues": true,
+      "licence_read": {
+        "state": "named",
+        "licence": "CC-BY-NC-ND-4.0",
+        "place": "Workshop page",
+        "words": "(CC BY-NC-ND 4.0)",
+        "checked": "2026-12-22"
+      }
     },
     "vanillaexpanded.vfefactory": {
       "name": "Vanilla Furniture Expanded - Factory",
@@ -1713,7 +1989,14 @@
           "note": "it is oskarpotocki.vanillafactionsexpanded.core's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "named",
+        "licence": "CC-BY-NC-ND-4.0",
+        "place": "Workshop page",
+        "words": "(CC BY-NC-ND 4.0)",
+        "checked": "2026-12-22"
+      }
     },
     "vanillaexpanded.vfemedical": {
       "name": "Vanilla Furniture Expanded - Medical Module",
@@ -1740,7 +2023,11 @@
           "note": "it is oskarpotocki.vanillafactionsexpanded.core's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      }
     },
     "vanillaexpanded.vnutriente": {
       "name": "Vanilla Nutrient Paste Expanded",
@@ -1767,7 +2054,14 @@
           "note": "it is mrhydralisk.vnpereimaginedprogression's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "named",
+        "licence": "CC-BY-NC-ND-4.0",
+        "place": "Workshop page",
+        "words": "(CC BY-NC-ND 4.0)",
+        "checked": "2026-12-22"
+      }
     },
     "vanillaexpanded.vplantse": {
       "name": "Vanilla Plants Expanded",
@@ -1794,7 +2088,14 @@
           "note": "it is oskarpotocki.vanillafactionsexpanded.core's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "named",
+        "licence": "CC-BY-NC-ND-4.0",
+        "place": "Workshop page",
+        "words": "(CC BY-NC-ND 4.0)",
+        "checked": "2026-12-22"
+      }
     },
     "vanillaexpanded.vplantsemore": {
       "name": "Vanilla Plants Expanded - More Plants",
@@ -1826,7 +2127,14 @@
           "note": "it is vanillaexpanded.vplantse's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "named",
+        "licence": "CC-BY-NC-ND-4.0",
+        "place": "Workshop page",
+        "words": "(CC BY-NC-ND 4.0)",
+        "checked": "2026-12-22"
+      }
     },
     "vanillaracesexpanded.android": {
       "name": "vanillaracesexpanded.android",
@@ -1870,7 +2178,14 @@
           "note": "it is oskarpotocki.vanillafactionsexpanded.core's repository"
         }
       ],
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "licence_read": {
+        "state": "named",
+        "licence": "CC-BY-NC-ND-4.0",
+        "place": "Workshop page",
+        "words": "(CC BY-NC-ND 4.0)",
+        "checked": "2026-12-22"
+      }
     },
     "wenders.moreinjuries.organbridge": {
       "name": "More Injuries: Organ Failure",
@@ -1886,6 +2201,10 @@
       "shipped": 34,
       "updated": "2026-10-03",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "wowgag.rimpacts": {
@@ -1902,6 +2221,10 @@
       "shipped": 0,
       "updated": "2026-12-21",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "z3nt3.c17globemaster": {
@@ -1918,6 +2241,10 @@
       "shipped": 0,
       "updated": "2026-11-22",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     },
     "z3nt3.uh60blackhawk": {
@@ -1934,6 +2261,10 @@
       "shipped": 0,
       "updated": "2026-11-18",
       "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
       "checked": "2026-12-22"
     }
   }
