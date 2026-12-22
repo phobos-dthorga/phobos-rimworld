@@ -32,6 +32,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Rows still without evidence](test-automation-rows.md) (25 Nov 2026): 188 waiting rows sorted by what would stand for them. Record only.
 - [Patches for other authors' faults](temporary-patches.md) (10 Nov 2026): each such patch, temporary or permanent, and how to retire it. Living.
 - [Tie-ins with other mods](tie-in-register.md) (13 Nov 2026): every tie-in folder and C# tie-in, by our mod. Living.
+- [Other authors' mods and where their source is](third-party-sources.md) (22 Dec 2026): most used first, with licences; generated. Living.
 - [Dependency audit](dependency-audit-2026-11-16.md) (16 Nov 2026): what the mods we build on changed during the owner's break. Decisions answered.
 - [Dependency audit, VF 1.7.2537](dependency-audit-2026-11-18.md) (18 Nov 2026): VF now enforces upgrade research; nothing of ours breaks. One proposal open.
 - [Fault-read of the untested vehicle work](fault-read-2026-11-17.md) (17 Nov 2026): 36 faults in untested vehicle code. Fixed in Framework 0.120.5, untested.

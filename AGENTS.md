@@ -102,7 +102,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | Which joint research field each project in the owner's game falls in, why, and how well the sorting does | `python scripts/joint-fields.py` (`explain NAME`, `--set`) |
 | Which goods family each tradeable good falls in, why, what is left over, and what each family is made from | `python scripts/goods-report.py` (`--family NAME`, `--left 0`) |
 | The game's or another mod's code | `python scripts/query-code.py` |
-| Another author's public source | `python scripts/source-repos.py` |
+| Another author's public source, licence and where to report a fault | `docs/development/third-party-sources.md` first; `python scripts/source-repos.py` to look again |
 | What an update of the game or a tied mod changed | `python scripts/assembly-archive.py compare` |
 | Whether an update touched what we patch | `python scripts/upstream.py` |
 | After an update, everything at once | `python scripts/update-check.py` |

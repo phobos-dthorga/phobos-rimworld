@@ -1,12 +1,14 @@
 """Where the public source of each mod ours tie into lives, checked against the mod's package ID.
 
 A thin caller for phobos-modkit's rimworld-sources (the pinned submodule at external/phobos-modkit; its guide is
-docs/rimworld-sources.md there). The answers are kept in config/source-repos.json: read that first, and run this when a
+docs/rimworld-sources.md there). The page to read is docs/development/third-party-sources.md, which doc-tables.py makes from the
+register. The answers are kept in config/source-repos.json: read that first, and run this when a
 mod is not in it, is unconfirmed, or a new tie-in has been added. Keyless and paced: GitHub allows 60 calls an hour without
 logging in, answers are cached for a week, and a run that meets the limit says when to run again.
 
     python scripts/source-repos.py               every tied mod; confirmed ones come from the register
     python scripts/source-repos.py --write       look up and record the answers in config/source-repos.json
+    python scripts/source-repos.py --installed --write   every tied mod installed, switched on or not
     python scripts/source-repos.py --mod some.packageid --only-named   one installed mod
     python scripts/source-repos.py --recheck --write   look again at mods already confirmed
     python scripts/source-repos.py --clone       lean clones of confirmed repositories, and what they cost

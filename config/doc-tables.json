@@ -4,6 +4,7 @@
   "run": "python scripts/doc-tables.py --write",
   "factNames": "config/doc-names.json",
   "tables": [
+    {"doc": "docs/development/third-party-sources.md", "kind": "third-party-sources", "options": {"game": "rimworld", "folders": ["mods"], "exclude": ["Ludeon."], "howToRecord": "python scripts/source-repos.py --installed --write"}},
     {
       "doc": "docs/development/rimworld-modding-reference.md",
       "kind": "game-version",

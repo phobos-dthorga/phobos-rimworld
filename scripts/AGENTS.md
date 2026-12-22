@@ -130,7 +130,10 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   file exits as a success with zeros); the owner has it set up (`docs/development/analysis-tooling.md`).
 - **Public source before a decompile** (owner, 18 Nov 2026: the original source "will be so much more rich in what it can
   offer"). Before decompiling another author's assembly, look for its public repository, GitHub first: **read
-  `config/source-repos.json`, and run `python scripts/source-repos.py --write`** when the mod is missing or unconfirmed there.
+  `docs/development/third-party-sources.md`** (generated from `config/source-repos.json`), **and run `python scripts/source-repos.py
+  --installed --write`, then `python scripts/doc-tables.py --write`,** when the mod is missing or unconfirmed there. **A new tie-in's
+  mod is looked up in the same change**: the gate's doc tables step fails for a tied mod the register does not name. A link found by
+  hand goes in its row's `notes`, which the tool keeps.
   An unconfirmed candidate may still be its source (a rename, or source with no About.xml): judge it and say so. Where one
   exists, read it at the tag or commit matching the build in play, with its commit history for what changed and why; **clone it
   with `python scripts/source-repos.py --clone`** (`--update-clones` to bring clones up to date) into `sourceClonesPath` from

@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "description": "Where the public source of each mod this project ties into lives, from phobos-modkit's rimworld-sources. A repository counts as confirmed only when an About.xml in it names the mod's package ID. Read a mod's source here before decompiling it (AGENTS.md).",
-  "updated": "2026-11-20",
+  "description": "Where the public source of each mod this project ties into lives, from phobos-modkit's rimworld-sources. A repository counts as confirmed only when an About.xml in it names the mod's package ID. Read a mod's source here before decompiling it (AGENTS.md). A row's \"notes\" (guide, report, source, note) are written by hand and kept; everything else is the tool's.",
+  "updated": "2026-12-22",
   "mods": {
     "adaptive.storage.framework": {
       "name": "Adaptive Storage Framework",
@@ -20,7 +20,8 @@
           "note": "it is brrainz.harmony's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2025-06-14"
     },
     "agentorange.passiveexoskeletons": {
       "name": "Passive Exoskeletons",
@@ -32,6 +33,9 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-12-14",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -39,7 +43,7 @@
           "note": "it is brrainz.harmony's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "andromeda.niceresearchtab": {
       "name": "Nice Research Tab",
@@ -51,6 +55,9 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-11-09",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -63,7 +70,7 @@
           "note": "it is keullaeseu.mp.andromeda.niceresearchtab's repository"
         }
       ],
-      "checked": "2026-11-19"
+      "checked": "2026-12-22"
     },
     "andromeda.usefulmarks": {
       "name": "Useful Marks",
@@ -75,6 +82,9 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-10-22",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -82,18 +92,21 @@
           "note": "it is brrainz.harmony's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "aoba.deadmanswitch.core": {
       "name": "The Dead Man's Switch",
       "package_id": "aoba.deadmanswitch.core",
       "workshop_id": "3819799478",
-      "repository": "",
-      "found": "",
-      "confirmed": "",
-      "pushed": "",
+      "repository": "https://github.com/AobaKuma/Dead-Man-Switch",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-12-14",
       "licence": "",
       "archived": false,
+      "issues": true,
+      "shipped": 0,
+      "updated": "2026-12-10",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -106,41 +119,52 @@
           "note": "it is aoba.framework's repository"
         },
         {
+          "repository": "lzzd555/Dead-Mans-Switch-Electronic-Warfare",
+          "found": "GitHub search",
+          "note": "it is lzzd.dms.electronicwarfare's repository"
+        },
+        {
+          "repository": "lzzd555/Dead-Mans-Switch-Character-Editor-Support",
+          "found": "GitHub search",
+          "note": "it is lzzd.dms.charactereditorsupport's repository"
+        },
+        {
           "repository": "nuevosik/UniversalPTBR",
           "found": "GitHub search",
           "note": "it is githubversion.traducaouniversal.ptbr's repository"
-        },
-        {
-          "repository": "gmm89m/DMS-Cloak-Invisibility-Patch",
-          "found": "GitHub search",
-          "note": "its About.xml names gmm89m.dmscloak.pacth"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "aoba.deadmanswitch.expedition": {
       "name": "The Dead Man's Switch - Expedition",
       "package_id": "aoba.deadmanswitch.expedition",
       "workshop_id": "3689879335",
-      "repository": "",
-      "found": "",
-      "confirmed": "",
-      "pushed": "",
+      "repository": "https://github.com/AobaKuma/Dead-Man-Switch-Expedition",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-12-19",
       "licence": "",
       "archived": false,
+      "issues": true,
+      "shipped": 0,
+      "updated": "2026-12-10",
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "aoba.framework": {
       "name": "Fortified Features Framework",
       "package_id": "aoba.framework",
       "workshop_id": "3498575851",
-      "repository": "",
-      "found": "",
-      "confirmed": "",
-      "pushed": "",
+      "repository": "https://github.com/AobaKuma/Fortified-Framework",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-12-20",
       "licence": "",
       "archived": false,
+      "issues": true,
+      "shipped": 0,
+      "updated": "2026-12-18",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -148,7 +172,7 @@
           "note": "it is brrainz.harmony's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "aoba.rimthunder.roca": {
       "name": "RimThunder - Roaring Tiger",
@@ -160,6 +184,9 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2025-07-13",
       "candidates": [
         {
           "repository": "SmashPhil/Vehicles",
@@ -172,7 +199,7 @@
           "note": "it is rimthunder.core's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "brrainz.harmony": {
       "name": "Harmony",
@@ -185,7 +212,8 @@
       "licence": "MIT",
       "archived": false,
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2026-12-12"
     },
     "ceteam.combatextended": {
       "name": "Combat Extended",
@@ -198,7 +226,8 @@
       "licence": "",
       "archived": false,
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2026-10-15"
     },
     "ch4acko3.searchandrescue": {
       "name": "Search and Rescue",
@@ -217,7 +246,24 @@
           "note": "it is brrainz.harmony's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2026-12-16"
+    },
+    "changzhengcoop.power": {
+      "name": "长征工业合作社——电力系统",
+      "package_id": "changzhengcoop.power",
+      "workshop_id": "3824543929",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 36,
+      "updated": "2026-11-20",
+      "candidates": [],
+      "checked": "2026-12-22"
     },
     "dsweber2.enhancedideology": {
       "name": "Enhanced Ideology",
@@ -249,7 +295,8 @@
       "licence": "",
       "archived": false,
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2026-10-26"
     },
     "dubwise.rimatomics": {
       "name": "Dubs Rimatomics",
@@ -262,7 +309,8 @@
       "licence": "",
       "archived": false,
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2026-10-23"
     },
     "dubwise.rimefeller": {
       "name": "Rimefeller",
@@ -275,7 +323,73 @@
       "licence": "",
       "archived": false,
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2026-10-22"
+    },
+    "ferny.progressionwaste": {
+      "name": "Progression: Waste",
+      "package_id": "ferny.progressionwaste",
+      "workshop_id": "3841676471",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 6,
+      "updated": "2026-12-14",
+      "candidates": [
+        {
+          "repository": "fernyrepos/Progression-Waste",
+          "found": "Workshop page",
+          "note": "no such repository"
+        }
+      ],
+      "checked": "2026-12-22"
+    },
+    "forti.rimmarket": {
+      "name": "RimMarket",
+      "package_id": "forti.rimmarket",
+      "workshop_id": "3817820660",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-12-16",
+      "candidates": [],
+      "checked": "2026-12-22"
+    },
+    "gabrieel1482.raidvehicleframework": {
+      "name": "VehicleRaid Framework",
+      "package_id": "gabrieel1482.raidvehicleframework",
+      "workshop_id": "3667863988",
+      "repository": "https://github.com/Gabrieel1483/VehicleRaid-Framework",
+      "found": "Workshop page",
+      "confirmed": "VehicleRaid Framework/VehicleRaid Framework/About/About.xml",
+      "pushed": "2026-05-29",
+      "licence": "",
+      "archived": false,
+      "issues": true,
+      "shipped": 0,
+      "updated": "2026-12-14",
+      "candidates": [
+        {
+          "repository": "pardeike/HarmonyRimWorld",
+          "found": "About.xml",
+          "note": "it is brrainz.harmony's repository"
+        },
+        {
+          "repository": "SmashPhil/Vehicle-Framework",
+          "found": "About.xml",
+          "note": "it is smashphil.vehicleframework's repository"
+        }
+      ],
+      "checked": "2026-12-22"
     },
     "hmv.lunartika": {
       "name": "HUMVEE",
@@ -287,6 +401,9 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-10-24",
       "candidates": [
         {
           "repository": "SmashPhil/Vehicles",
@@ -299,7 +416,7 @@
           "note": "it is mlie.humvee's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "ilyvion.loadingprogress": {
       "name": "Loading Progress",
@@ -331,7 +448,8 @@
           "note": "it is brrainz.harmony's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2026-12-06"
     },
     "juanlopez2008.lightsout": {
       "name": "LightsOut",
@@ -362,8 +480,11 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-06-30",
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "killerbot.jltv": {
       "name": "GTek's Vehicles - Oshkosh L-ATV",
@@ -375,6 +496,9 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2025-08-28",
       "candidates": [
         {
           "repository": "SmashPhil/Vehicles",
@@ -382,7 +506,7 @@
           "note": "it is smashphil.vehicleframework's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "killerbot.navistarmaxxpro": {
       "name": "GTek's Vehicles - Navistar MaxxPro MRAP",
@@ -394,6 +518,9 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-11-15",
       "candidates": [
         {
           "repository": "SmashPhil/Vehicles",
@@ -401,7 +528,7 @@
           "note": "it is smashphil.vehicleframework's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "kimo.vfef.rebalance": {
       "name": "VFE Factories: Buffs and tweaks",
@@ -414,7 +541,8 @@
       "licence": "",
       "archived": false,
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2026-06-03"
     },
     "kongkim.farmableneutroamine": {
       "name": "Farmable Neutroamine",
@@ -426,6 +554,9 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-12-04",
       "candidates": [
         {
           "repository": "nanonator102/Farmable-Neutroamine",
@@ -443,7 +574,7 @@
           "note": "it is joedaly.neutro.medieval's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "local.washingmachine": {
       "name": "[DG]Simple Washing Machine",
@@ -455,8 +586,11 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 8,
+      "updated": "2026-11-08",
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "mk.spaceshipturrethull": {
       "name": "Spaceship Turret Hull",
@@ -468,8 +602,27 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 1,
+      "updated": "2025-07-27",
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
+    },
+    "mortis.apexmechanoids": {
+      "name": "Apex Mechanoids",
+      "package_id": "mortis.apexmechanoids",
+      "workshop_id": "3792325789",
+      "repository": "https://github.com/mort1s1234/Mechanoids",
+      "found": "About.xml",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-12-19",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-12-11",
+      "candidates": [],
+      "checked": "2026-12-22"
     },
     "mrhydralisk.complementaryodyssey": {
       "name": "Complementary Odyssey",
@@ -482,7 +635,8 @@
       "licence": "",
       "archived": false,
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2026-08-01"
     },
     "mrhydralisk.glitterworldmedicineproduction": {
       "name": "Glitterworld Medicine Production",
@@ -494,8 +648,27 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-10-21",
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
+    },
+    "mrhydralisk.vnpereimaginedprogression": {
+      "name": "Vanilla Nutrient Paste Expanded: Reimagined Progression",
+      "package_id": "mrhydralisk.vnpereimaginedprogression",
+      "workshop_id": "3530651481",
+      "repository": "https://github.com/MrHydralisk/VNPE-Reimagined-Progression",
+      "found": "Workshop page",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-12-07",
+      "licence": "",
+      "archived": false,
+      "issues": true,
+      "shipped": 0,
+      "updated": "2026-12-07",
+      "candidates": [],
+      "checked": "2026-12-22"
     },
     "mse2.core": {
       "name": "Medical System Expansion 2",
@@ -508,7 +681,8 @@
       "licence": "MIT",
       "archived": false,
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2026-12-04"
     },
     "ninagoblin.visitsettlements": {
       "name": "Visit Settlements",
@@ -520,6 +694,9 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-10-22",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -537,12 +714,12 @@
           "note": "it is alt4s.visitsettlements's repository"
         },
         {
-          "repository": "Resx1983/Visit-Settlements-Traducci-n-",
+          "repository": "uranv/SettlementVisitTracker",
           "found": "GitHub search",
-          "note": "no About.xml in it; it may hold the source alone"
+          "note": "it is uranv.settlementvisittracker's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "nosleep.hemofungus": {
       "name": "Hemofungus",
@@ -554,8 +731,11 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2025-06-19",
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "ods.deeppills": {
       "name": "Deep Pills",
@@ -567,8 +747,11 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-10-31",
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "orion.hospitality": {
       "name": "Hospitality (Continued)",
@@ -587,7 +770,8 @@
           "note": "it is brrainz.harmony's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2026-11-20"
     },
     "oskarpotocki.vanillafactionsexpanded.core": {
       "name": "Vanilla Expanded Framework",
@@ -606,7 +790,8 @@
           "note": "it is brrainz.harmony's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2026-12-12"
     },
     "oskarpotocki.vanillavehiclesexpanded": {
       "name": "Vanilla Vehicles Expanded",
@@ -618,6 +803,9 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 106,
+      "updated": "2026-11-14",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -640,12 +828,17 @@
           "note": "it is vanillaexpanded.afvehicles's repository"
         },
         {
-          "repository": "Lawlietr/VVET3_NoWreckRequired",
+          "repository": "stotzem/VanillaVehiclesExpandedUpgradesGerman",
           "found": "GitHub search",
-          "note": "no About.xml in it; it may hold the source alone"
+          "note": "it is keitetsu.vanillavehiclesexpandedupgrades.german's repository"
+        },
+        {
+          "repository": "SvarkaMods/RimWorld-VVE-Fix",
+          "found": "GitHub search",
+          "note": "it is deepseek.vve.fix's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "oskarpotocki.vanillavehiclesexpandedtier3": {
       "name": "Vanilla Vehicles Expanded - Tier 3",
@@ -657,6 +850,9 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-11-14",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -669,7 +865,51 @@
           "note": "it is smashphil.vehicleframework's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
+    },
+    "oskarpotocki.vfe.classical": {
+      "name": "Vanilla Factions Expanded - Classical",
+      "package_id": "oskarpotocki.vfe.classical",
+      "workshop_id": "2787850474",
+      "repository": "https://github.com/Vanilla-Expanded/VanillaFactionsExpanded-Classical",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-10-13",
+      "licence": "",
+      "archived": false,
+      "issues": true,
+      "shipped": 94,
+      "updated": "2026-10-14",
+      "candidates": [
+        {
+          "repository": "pardeike/HarmonyRimWorld",
+          "found": "About.xml",
+          "note": "it is brrainz.harmony's repository"
+        }
+      ],
+      "checked": "2026-12-22"
+    },
+    "oskarpotocki.vfe.deserters": {
+      "name": "Vanilla Factions Expanded - Deserters",
+      "package_id": "oskarpotocki.vfe.deserters",
+      "workshop_id": "3025493377",
+      "repository": "https://github.com/Vanilla-Expanded/VanillaFactionsExpanded-Deserters",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-10-13",
+      "licence": "",
+      "archived": false,
+      "issues": true,
+      "shipped": 91,
+      "updated": "2026-10-14",
+      "candidates": [
+        {
+          "repository": "pardeike/HarmonyRimWorld",
+          "found": "About.xml",
+          "note": "it is brrainz.harmony's repository"
+        }
+      ],
+      "checked": "2026-12-22"
     },
     "papito.medicinesplus.at": {
       "name": "Medicines+",
@@ -681,6 +921,9 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-11-05",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -703,7 +946,7 @@
           "note": "it is another mod's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "petetimessix.simplesidearms": {
       "name": "Simple sidearms",
@@ -728,8 +971,76 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 220,
+      "updated": "2026-12-17",
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
+    },
+    "potemkinvillager.c130hercules": {
+      "name": "Transport Aircraft: C-130 Hercules",
+      "package_id": "potemkinvillager.c130hercules",
+      "workshop_id": "3852203901",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-12-18",
+      "candidates": [],
+      "checked": "2026-12-22"
+    },
+    "potemkinvillager.closeairsupport": {
+      "name": "Close Air Support: A-10 Warthog & Su-25 Frogfoot",
+      "package_id": "potemkinvillager.closeairsupport",
+      "workshop_id": "3842292130",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 212,
+      "updated": "2026-12-18",
+      "candidates": [],
+      "checked": "2026-12-22"
+    },
+    "potemkinvillager.ea6bprowler": {
+      "name": "EA-6B Prowler Electronic Attack Aircraft",
+      "package_id": "potemkinvillager.ea6bprowler",
+      "workshop_id": "3835738691",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 195,
+      "updated": "2026-12-17",
+      "candidates": [],
+      "checked": "2026-12-22"
+    },
+    "potemkinvillager.fixedwingaircraft": {
+      "name": "potemkinvillager.fixedwingaircraft",
+      "package_id": "potemkinvillager.fixedwingaircraft",
+      "workshop_id": "",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "",
+      "candidates": [],
+      "missing": "not installed when last looked",
+      "checked": ""
     },
     "potemkinvillager.mi24hindhelicopter": {
       "name": "Hind Helicopter Gunship",
@@ -741,8 +1052,11 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 53,
+      "updated": "2026-12-17",
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "potemkinvillager.mongooseattackhelicopter": {
       "name": "Mongoose Attack Helicopter",
@@ -754,8 +1068,53 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 46,
+      "updated": "2026-12-17",
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
+    },
+    "potemkinvillager.transporthelicopters": {
+      "name": "Transport Helicopters: Chinook, Caracal & Griffon",
+      "package_id": "potemkinvillager.transporthelicopters",
+      "workshop_id": "3847663436",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 110,
+      "updated": "2026-12-17",
+      "candidates": [],
+      "checked": "2026-12-22"
+    },
+    "potemkinvillager.vtolsupplemental": {
+      "name": "Supplemental Framework for VTOL Vehicle",
+      "package_id": "potemkinvillager.vtolsupplemental",
+      "workshop_id": "3850384375",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-12-21",
+      "candidates": [
+        {
+          "repository": "potemkinvillager/SupplementalFrameworkVTOL",
+          "found": "Workshop page",
+          "note": "documents only: no source code in it"
+        }
+      ],
+      "checked": "2026-12-22",
+      "notes": {
+        "guide": "https://github.com/potemkinvillager/SupplementalFrameworkVTOL/blob/main/VSF_03n_Features_and_Hooks.md",
+        "note": "the guide describes build 03n; build 05i was installed on 22 Dec 2026"
+      }
     },
     "princeofpluto.vehicles.trains": {
       "name": "Trains of the Rim",
@@ -779,7 +1138,8 @@
           "note": "it is smashphil.vehicleframework's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2025-08-26"
     },
     "rabiosus.vtolvehicle": {
       "name": "VTOL Vehicle",
@@ -804,8 +1164,11 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-12-21",
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "rimexodus.framework": {
       "name": "RimExodus Framework",
@@ -860,6 +1223,9 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-11-19",
       "candidates": [
         {
           "repository": "SmashPhil/Vehicles",
@@ -867,7 +1233,7 @@
           "note": "it is smashphil.vehicleframework's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "rimthunderteams.rimthunder.desertsabre": {
       "name": "RimThunder - Desert Sabre - Continued",
@@ -879,6 +1245,9 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "",
       "candidates": [
         {
           "repository": "SmashPhil/Vehicles",
@@ -891,7 +1260,7 @@
           "note": "it is rimthunder.core's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "sbz.neatstoragefridge": {
       "name": "[sbz] Fridge",
@@ -903,6 +1272,9 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-10-16",
       "candidates": [
         {
           "repository": "VitaKaninen/LightsOnWallFridges",
@@ -915,7 +1287,7 @@
           "note": "its About.xml names ckvam.rimfridge.wallaccessfix"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "serinairo.frontlineworkshop": {
       "name": "Frontline Workshop",
@@ -939,7 +1311,30 @@
           "note": "it is smashphil.vehicleframework's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2026-11-19"
+    },
+    "shengchipangxieyaotuke.vehiclesatwork": {
+      "name": "Vehicles at Work",
+      "package_id": "shengchipangxieyaotuke.vehiclesatwork",
+      "workshop_id": "3835520732",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-11-11",
+      "candidates": [
+        {
+          "repository": "SirApoka/AnimalsAtWorkVehicleCargoFix",
+          "found": "GitHub search",
+          "note": "it is sirapoka.animalsatworkvehiclecargofix's repository"
+        }
+      ],
+      "checked": "2026-12-22"
     },
     "smashphil.vehicleframework": {
       "name": "Vehicle Framework",
@@ -958,7 +1353,8 @@
           "note": "it is brrainz.harmony's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2026-11-18"
     },
     "spdskatr.projectrimfactory": {
       "name": "Project RimFactory Revived",
@@ -979,6 +1375,33 @@
       ],
       "checked": "2026-11-19"
     },
+    "srxf.deadmanswitch.legion": {
+      "name": "The Dead Man's Switch - Legion",
+      "package_id": "srxf.deadmanswitch.legion",
+      "workshop_id": "3666117000",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-12-08",
+      "candidates": [
+        {
+          "repository": "pardeike/HarmonyRimWorld",
+          "found": "About.xml",
+          "note": "it is brrainz.harmony's repository"
+        },
+        {
+          "repository": "AobaKuma/Fortified-Framework",
+          "found": "About.xml",
+          "note": "it is aoba.framework's repository"
+        }
+      ],
+      "checked": "2026-12-22"
+    },
     "th3fr3d.extendedinjuries": {
       "name": "More Injuries (Continued)",
       "package_id": "th3fr3d.extendedinjuries",
@@ -990,7 +1413,25 @@
       "licence": "GPL-3.0",
       "archived": false,
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2025-08-22"
+    },
+    "turbo.rimworld.bmp1ifv": {
+      "name": "turbo.rimworld.bmp1ifv",
+      "package_id": "turbo.rimworld.bmp1ifv",
+      "workshop_id": "",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "",
+      "candidates": [],
+      "missing": "not installed when last looked",
+      "checked": ""
     },
     "ushanka.biologicalwarfare": {
       "name": "Ushankas Biological Warfare",
@@ -1014,18 +1455,39 @@
           "note": "no such repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2025-12-30"
     },
-    "vanillaexpanded.gravship": {
-      "name": "Vanilla Gravship Expanded - Chapter 1",
-      "package_id": "vanillaexpanded.gravship",
-      "workshop_id": "3609835606",
+    "vanillaexpanded.achievements": {
+      "name": "vanillaexpanded.achievements",
+      "package_id": "vanillaexpanded.achievements",
+      "workshop_id": "",
       "repository": "",
       "found": "",
       "confirmed": "",
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "",
+      "candidates": [],
+      "missing": "not installed when last looked",
+      "checked": ""
+    },
+    "vanillaexpanded.gravship": {
+      "name": "Vanilla Gravship Expanded - Chapter 1",
+      "package_id": "vanillaexpanded.gravship",
+      "workshop_id": "3609835606",
+      "repository": "https://github.com/Vanilla-Expanded/VanillaGravshipExpanded",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-11-30",
+      "licence": "",
+      "archived": false,
+      "issues": true,
+      "shipped": 0,
+      "updated": "2026-12-04",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -1038,7 +1500,39 @@
           "note": "it is oskarpotocki.vanillafactionsexpanded.core's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
+    },
+    "vanillaexpanded.gravship2": {
+      "name": "Vanilla Gravship Expanded - Chapter 2",
+      "package_id": "vanillaexpanded.gravship2",
+      "workshop_id": "3799737423",
+      "repository": "https://github.com/Vanilla-Expanded/VanillaGravshipExpanded2",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-11-30",
+      "licence": "",
+      "archived": false,
+      "issues": true,
+      "shipped": 0,
+      "updated": "2026-12-04",
+      "candidates": [
+        {
+          "repository": "pardeike/HarmonyRimWorld",
+          "found": "About.xml",
+          "note": "it is brrainz.harmony's repository"
+        },
+        {
+          "repository": "Vanilla-Expanded/VanillaExpandedFramework",
+          "found": "About.xml",
+          "note": "it is oskarpotocki.vanillafactionsexpanded.core's repository"
+        },
+        {
+          "repository": "Vanilla-Expanded/VanillaGravshipExpanded",
+          "found": "About.xml",
+          "note": "it is vanillaexpanded.gravship's repository"
+        }
+      ],
+      "checked": "2026-12-22"
     },
     "vanillaexpanded.outposts": {
       "name": "Vanilla Outposts Expanded",
@@ -1074,16 +1568,68 @@
       ],
       "checked": "2026-11-19"
     },
-    "vanillaexpanded.vchemfuele": {
-      "name": "Vanilla Chemfuel Expanded",
-      "package_id": "vanillaexpanded.vchemfuele",
-      "workshop_id": "2792917473",
+    "vanillaexpanded.skills": {
+      "name": "Vanilla Skills Expanded",
+      "package_id": "vanillaexpanded.skills",
+      "workshop_id": "3400246558",
       "repository": "",
       "found": "",
       "confirmed": "",
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-11-03",
+      "candidates": [
+        {
+          "repository": "pardeike/HarmonyRimWorld",
+          "found": "About.xml",
+          "note": "it is brrainz.harmony's repository"
+        },
+        {
+          "repository": "vbardales/Rimworld-Skill-Icons",
+          "found": "GitHub search",
+          "note": "its About.xml names nelim.skillicons, nelim.skillicons.pickletests"
+        },
+        {
+          "repository": "purpleorangegames/JustPassionSkillIcons",
+          "found": "GitHub search",
+          "note": "it is tiagocc0.justpassionskillicons's repository"
+        }
+      ],
+      "checked": "2026-12-22"
+    },
+    "vanillaexpanded.vbookse": {
+      "name": "vanillaexpanded.vbookse",
+      "package_id": "vanillaexpanded.vbookse",
+      "workshop_id": "",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "",
+      "candidates": [],
+      "missing": "not installed when last looked",
+      "checked": ""
+    },
+    "vanillaexpanded.vchemfuele": {
+      "name": "Vanilla Chemfuel Expanded",
+      "package_id": "vanillaexpanded.vchemfuele",
+      "workshop_id": "2792917473",
+      "repository": "https://github.com/Vanilla-Expanded/VanillaChemfuelExpanded",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-10-13",
+      "licence": "",
+      "archived": false,
+      "issues": true,
+      "shipped": 0,
+      "updated": "2026-10-14",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -1096,7 +1642,7 @@
           "note": "its About.xml names roygbiv.chemreactorpatch"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "vanillaexpanded.vcooke": {
       "name": "Vanilla Cooking Expanded",
@@ -1120,18 +1666,22 @@
           "note": "it is oskarpotocki.vanillafactionsexpanded.core's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-11-18",
+      "updated": "2026-12-09"
     },
     "vanillaexpanded.vfefactory": {
       "name": "Vanilla Furniture Expanded - Factory",
       "package_id": "vanillaexpanded.vfefactory",
       "workshop_id": "3686924415",
-      "repository": "",
-      "found": "",
-      "confirmed": "",
-      "pushed": "",
+      "repository": "https://github.com/Vanilla-Expanded/VanillaFurnitureExpanded-Factory",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-11-30",
       "licence": "",
       "archived": false,
+      "issues": true,
+      "shipped": 0,
+      "updated": "2026-12-04",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -1144,18 +1694,21 @@
           "note": "it is oskarpotocki.vanillafactionsexpanded.core's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "vanillaexpanded.vfemedical": {
       "name": "Vanilla Furniture Expanded - Medical Module",
       "package_id": "vanillaexpanded.vfemedical",
       "workshop_id": "1718191613",
-      "repository": "",
-      "found": "",
-      "confirmed": "",
-      "pushed": "",
+      "repository": "https://github.com/Vanilla-Expanded/VanillaFurnitureExpanded-Medical",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-10-14",
       "licence": "",
       "archived": false,
+      "issues": true,
+      "shipped": 0,
+      "updated": "2026-10-14",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -1168,18 +1721,21 @@
           "note": "it is oskarpotocki.vanillafactionsexpanded.core's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "vanillaexpanded.vnutriente": {
       "name": "Vanilla Nutrient Paste Expanded",
       "package_id": "vanillaexpanded.vnutriente",
       "workshop_id": "2920385763",
-      "repository": "",
-      "found": "",
-      "confirmed": "",
-      "pushed": "",
+      "repository": "https://github.com/Vanilla-Expanded/VanillaNutrientPasteExpanded",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-12-09",
       "licence": "",
       "archived": false,
+      "issues": true,
+      "shipped": 0,
+      "updated": "2026-12-09",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -1192,18 +1748,21 @@
           "note": "it is mrhydralisk.vnpereimaginedprogression's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
-    "vanillaracesexpanded.sanguophage": {
-      "name": "Vanilla Races Expanded - Sanguophage",
-      "package_id": "vanillaracesexpanded.sanguophage",
-      "workshop_id": "2963116383",
-      "repository": "",
-      "found": "",
-      "confirmed": "",
-      "pushed": "",
+    "vanillaexpanded.vplantse": {
+      "name": "Vanilla Plants Expanded",
+      "package_id": "vanillaexpanded.vplantse",
+      "workshop_id": "2134308522",
+      "repository": "https://github.com/juanosarg/VanillaPlantsExpanded",
+      "found": "GitHub search",
+      "confirmed": "About/About.xml",
+      "pushed": "2022-06-11",
       "licence": "",
-      "archived": false,
+      "archived": true,
+      "issues": true,
+      "shipped": 0,
+      "updated": "2026-11-06",
       "candidates": [
         {
           "repository": "pardeike/HarmonyRimWorld",
@@ -1216,7 +1775,83 @@
           "note": "it is oskarpotocki.vanillafactionsexpanded.core's repository"
         }
       ],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
+    },
+    "vanillaexpanded.vplantsemore": {
+      "name": "Vanilla Plants Expanded - More Plants",
+      "package_id": "vanillaexpanded.vplantsemore",
+      "workshop_id": "2748889667",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-10-14",
+      "candidates": [
+        {
+          "repository": "pardeike/HarmonyRimWorld",
+          "found": "About.xml",
+          "note": "it is brrainz.harmony's repository"
+        },
+        {
+          "repository": "Vanilla-Expanded/VanillaExpandedFramework",
+          "found": "About.xml",
+          "note": "it is oskarpotocki.vanillafactionsexpanded.core's repository"
+        },
+        {
+          "repository": "Vanilla-Expanded/VanillaPlantsExpanded",
+          "found": "About.xml",
+          "note": "it is vanillaexpanded.vplantse's repository"
+        }
+      ],
+      "checked": "2026-12-22"
+    },
+    "vanillaracesexpanded.android": {
+      "name": "vanillaracesexpanded.android",
+      "package_id": "vanillaracesexpanded.android",
+      "workshop_id": "",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "",
+      "candidates": [],
+      "missing": "not installed when last looked",
+      "checked": ""
+    },
+    "vanillaracesexpanded.sanguophage": {
+      "name": "Vanilla Races Expanded - Sanguophage",
+      "package_id": "vanillaracesexpanded.sanguophage",
+      "workshop_id": "2963116383",
+      "repository": "https://github.com/Vanilla-Expanded/VanillaRacesExpanded-Sanguophage",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-12-08",
+      "licence": "",
+      "archived": false,
+      "issues": true,
+      "shipped": 0,
+      "updated": "2026-12-09",
+      "candidates": [
+        {
+          "repository": "pardeike/HarmonyRimWorld",
+          "found": "About.xml",
+          "note": "it is brrainz.harmony's repository"
+        },
+        {
+          "repository": "Vanilla-Expanded/VanillaExpandedFramework",
+          "found": "About.xml",
+          "note": "it is oskarpotocki.vanillafactionsexpanded.core's repository"
+        }
+      ],
+      "checked": "2026-12-22"
     },
     "wenders.moreinjuries.organbridge": {
       "name": "More Injuries: Organ Failure",
@@ -1228,11 +1863,14 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 34,
+      "updated": "2026-10-03",
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
     },
     "wowgag.rimpacts": {
-      "name": "RimPacts - Diplomacy Overhaul",
+      "name": "[WG] RimPacts - Diplomacy Overhaul",
       "package_id": "wowgag.rimpacts",
       "workshop_id": "3762723122",
       "repository": "",
@@ -1241,8 +1879,43 @@
       "pushed": "",
       "licence": "",
       "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-12-21",
       "candidates": [],
-      "checked": "2026-11-18"
+      "checked": "2026-12-22"
+    },
+    "z3nt3.c17globemaster": {
+      "name": "C-17 Globemaster III (Vehicle Framework)",
+      "package_id": "z3nt3.c17globemaster",
+      "workshop_id": "3841001179",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-11-22",
+      "candidates": [],
+      "checked": "2026-12-22"
+    },
+    "z3nt3.uh60blackhawk": {
+      "name": "UH-60M Black Hawk (Vehicle Framework)",
+      "package_id": "z3nt3.uh60blackhawk",
+      "workshop_id": "3841587792",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-11-18",
+      "candidates": [],
+      "checked": "2026-12-22"
     }
   }
 }
