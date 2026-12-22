@@ -120,69 +120,6 @@
       ]
     },
     {
-      "id": "wi4-near-share",
-      "question": "Should some of the world's 40 mines, farms, mills and salvage yards be kept for towns near your colony?",
-      "context": "Towns open these places on their own land, and you chose about 40 for the whole world. In your newest save only 8 of the 469 other towns are within about 50 tiles of Amber Anchorage, and 14 within 75; the middle one is about 300 tiles away. If the best places win wherever they are, about one of the forty would be near enough to visit.",
-      "options": [
-        {
-          "id": "keep-ten",
-          "label": "Keep 10 of the 40 for towns near you",
-          "detail": "A quarter of whatever number you set, for towns within 75 tiles of a colony of yours. They must still earn a place; a spot nobody near can use stays empty"
-        },
-        {
-          "id": "by-worth",
-          "label": "The best places win, wherever they are",
-          "detail": "The world treats you as nobody special; you would see about one place near home, and read of the rest"
-        },
-        {
-          "id": "more-places",
-          "label": "No kept share, but more places in the world",
-          "detail": "The default rises from 40 to 80: about one or two near home, twice the icons on the world map and twice the work each quadrum"
-        }
-      ],
-      "lean": "keep-ten",
-      "why": "Most of what this slice adds is seeing, surveying and trading with a place, and that needs some within a caravan's reach. The other thirty still go by worth alone",
-      "from": "docs/development/world-industry-slice-4.md",
-      "asked": "2026-12-23",
-      "slices": [
-        "wi-s4"
-      ]
-    },
-    {
-      "id": "wi4-smoke-fades",
-      "question": "Should the smoke that halls and places put on the land slowly fade again?",
-      "context": "Smoke raises a tile's pollution, which lowers its town's harvest. The game takes world pollution away so slowly that one tile's lasts about 167 years, so without a rule of ours it only adds up: a city with three large halls would be wholly polluted in about 8 years and lose half its harvest. Only smoke we put there would fade, never the game's pollution or yours.",
-      "options": [
-        {
-          "id": "fades",
-          "label": "Yes, it slowly fades",
-          "detail": "5 parts in 100 each quadrum. It settles instead of climbing: a mine's tile at 0.2 (10 in 100 of the harvest there), that city at 0.6 (30 in 100)"
-        },
-        {
-          "id": "metals-stay",
-          "label": "The soot fades, the metals stay",
-          "detail": "A tenth of a mine's or metal hall's smoke never fades, as lead and cadmium stay in real soil. Old mining land stays a little poor until somebody cleans it up"
-        },
-        {
-          "id": "until-cleaned",
-          "label": "It stays until somebody cleans it up",
-          "detail": "The harshest: big factory towns go hungry within ten years unless they pay for a clean-up, which halves it"
-        },
-        {
-          "id": "places-only",
-          "label": "It stays, but only mines, mills and yards smoke",
-          "detail": "Halls inside towns make no smoke, so cities are spared and a mine's tile still fills slowly. This drops your earlier choice of light smoke from halls"
-        }
-      ],
-      "lean": "fades",
-      "why": "A factory town then pays a steady price for its growth and can still live, and a clean-up is a real choice and not the only way out. Keeping the metals is truer to the chemistry and could be added later",
-      "from": "docs/development/world-industry-slice-4.md",
-      "asked": "2026-12-23",
-      "slices": [
-        "wi-s4"
-      ]
-    },
-    {
       "id": "fa-s5-notice",
       "question": "How long should you be warned of a raid that walks in from a town, now that you can meet it on the road?",
       "context": "The warnings are still two to three hours, so the raiders are only two or three tiles from home when you hear of them. A caravan already near can meet them; one that must first be packed seldom can.",

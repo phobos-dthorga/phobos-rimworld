@@ -329,6 +329,7 @@ stand there is our inference**; the pages read say both things but not the link 
 | IN45 | **A clean-up is a work too**: a town made ill enough by its own smoke may choose it (IN1) | **Lets** a story have a turn in it | - | None |
 
 A tile's pollution is the base game's and is saved without Biotech; only its drawing and the noxious haze need Biotech [C, 23 Dec 2026].
+**Our own soot fades slowly; a tenth of a metal mine's or foundry's smoke, the metals, stays until cleaned up** [O, 23 Dec 2026, card `wi4-smoke-fades`].
 
 ## Part G: who notices (IN46 to IN50)
 

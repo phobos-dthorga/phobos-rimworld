@@ -6,7 +6,9 @@ smoke (IN24, IN28 to IN32, IN42 to IN45). Planned 18 Dec 2026, when [the owner a
 **checked against the built code on 23 Dec 2026**, which changed ten things
 ([what the check changed](#what-the-check-of-23-dec-2026-changed)). **What it waited on is now built**: slice 3 (Industry 0.2.0, Framework
 0.860.0), slice 2's carried loads and trips (Framework 0.818.0 and 0.823.0), and territory filling in between towns (Framework 0.786.0
-and 0.791.0). Left are the owner's go, two cards (`wi4-near-share`, `wi4-smoke-fades`), and the owner's picks of the pictures.
+and 0.791.0). **The owner answered the two cards of 23 Dec 2026 the same day**
+([the answers](#the-two-cards-of-23-dec-2026)): 10 of the 40 places are kept for towns near you, and soot fades while metals stay. No card is
+open. Left are the owner's go and the owner's picks of the pictures.
 
 **The answer first.** Slice 4 is **nine pieces**, built in this order:
 
@@ -59,8 +61,8 @@ Read in the built code and the game's own [C], or worked out over the owner's ne
 | A row a kind in `config/trade-stock.json` | That table is a row an item | A trader of our own, as town shops are; no row there (piece 9) |
 | "Halls pollute" is widened to places | It was never built | Slice 4 adds the setting, new (piece 8) |
 | Without Biotech, to check | `Tile.pollution` is the base game's and is saved without Biotech | One figure, with or without Biotech (piece 8) |
-| Smoke only adds up | The game takes world pollution away so slowly that any one tile's lasts about 10,000 days, 167 years | Card `wi4-smoke-fades` (piece 8) |
-| Forty places, wherever they are worth most | On the owner's save 8 of the 469 other towns are within 50 tiles of the colony, so about 0.7 of the forty would be | Card `wi4-near-share` (piece 3) |
+| Smoke only adds up | The game takes world pollution away so slowly that any one tile's lasts about 10,000 days, 167 years | **Our own soot fades; the metals stay** [O, card `wi4-smoke-fades`] (piece 8) |
+| Forty places, wherever they are worth most | On the owner's save 8 of the 469 other towns are within 50 tiles of the colony, so about 0.7 of the forty would be | **10 of the 40 are kept for towns near you** [O, card `wi4-near-share`] (piece 3) |
 
 ## What slice 4 builds on [C]
 
@@ -167,10 +169,10 @@ Game-free, with tests in `tests/PhobosFramework.Rules.Tests/IndustryPlaceRuleTes
   - **Told, with the reason**: "Evene closed its copper mine: Bonna's richer iron mine took its place in the world's forty." The closed
     place's town keeps the reason (IN5), and a town of yours or one you have heard from is told once in the radio log.
   - **Places over a lowered cap are not closed by this**: only a new place's founding closes one, one for one.
-- **Near your home** [open, card `wi4-near-share`]. The world is wide: of the owner's 469 other towns, 1 is within 20 tiles of the
+- **Near your home** [O, card `wi4-near-share`: "Keep 10 of the 40 for towns near you"]. The world is wide: of the owner's 469 other towns, 1 is within 20 tiles of the
   colony, 3 within 30, 8 within 50 and 14 within 75, the middle one 301 away [sum, distances measured straight and approximate]. Forty places spread evenly would
-  put **about one within a caravan's reach**, so most of the slice would go unseen. The lean: **a quarter of the cap (10 of 40) is
-  kept for towns within 75 tiles of a colony of yours** [A], and far towns share the other thirty. They must still
+  put **about one within a caravan's reach**, so most of the slice would go unseen. So **a quarter of the cap (10 of 40) is
+  kept for towns within 75 tiles of a colony of yours**, and far towns share the other thirty. They must still
   earn a place by the same rule; a kept spot nobody near can use stays empty. Weakest-makes-way then works within each
   part. A colony that moves (a gravship) moves the circle; a place already standing counts where it now falls, and none closes for it.
 - **Saves and removal**: with no world object of ours in the save, **removing D'thorga Industry leaves nothing the game cannot load** but its
@@ -255,20 +257,29 @@ One `PhobosInitiativeDef` per kind, `OpenPlace` [A], with an `InitiativeWorker` 
   100 of its harvest, and a city of three would be wholly polluted and lose half [sum, from the harvest rule's 1 - 0.5 x pollution]. **Downwind** [O]: the tile's
   downwind neighbours take a share by `PrevailingWindRule.Downwind` of their bearing, from the sheet's `WindFrom` (Planetsmith's where it
   has one, our latitude belts where not). A calm or a crosswind neighbour takes none.
-- **Does it fade?** [open, card `wi4-smoke-fades`]. The game takes away a ten-thousandth of the world's whole pollution each day, from a run of tiles
-  starting at a random one [C, `TilePollutionComp.DoPollutionReduction`]. For any one tile that is about once in 10,000 days, or 167 years [sum], so within
-  a game **our smoke would only ever add up**. The lean: **five parts in a hundred of our own smoke fade each quadrum** [A]. Then it
-  settles instead of climbing [sum, all of it on one tile]:
+- **The soot fades, the metals stay** [O, card `wi4-smoke-fades`; the agent had leaned to all of it fading]. The game takes away a
+  ten-thousandth of the world's whole pollution each day, from a run of tiles starting at a random one [C,
+  `TilePollutionComp.DoPollutionReduction`]. For any one tile that is about once in 10,000 days, or 167 years [sum], so within a game our
+  smoke would only ever add up. So:
+  - **Soot**: five parts in a hundred of it fade each quadrum [A].
+  - **Metals**: a tenth of the smoke of **a mine that digs metal and of a foundry** never fades [O the tenth and "a mine's or metal hall's"; A
+    that the foundry is the metal hall]. It is a figure on the kind's Def, 0 for every other, so a pack of Defs can give a smelter of its own one.
+  - **A clean-up takes half of both** [A]: it is the only thing that shifts the metals, so old mining land stays a little poor until somebody pays.
+  - *The chemistry* [A, a simplification]: soot and sulphur wash out within weeks to years, while lead, cadmium and arsenic stay in soil
+    for centuries.
 
-  | What smokes | After 10 years, no fading | Settles at, with fading | Harvest lost there |
-  | --- | --- | --- | --- |
-  | A mine, mill or yard | 0.40 | 0.20 | 10 in 100 |
-  | A town with two small halls | 0.20 | 0.10 | 5 in 100 |
-  | A city with three large halls | 1.00 (full after 8.3) | 0.60 | 30 in 100 |
+  With all of it on one tile, and nobody cleaning up [sum]:
 
-  **Only our own smoke fades**: Industry keeps what it put on each tile, so the game's pollution, a crashed ship's or your own is never
-  cleaned by it. When a tile holds less than we put there (you cleaned it), our figure drops to match. *The chemistry* [A, a
-  simplification]: soot and sulphur wash out within weeks to years, while lead, cadmium and arsenic stay in soil for centuries; one card option keeps a part for good.
+  | What smokes | After 5 years | 10 | 15 | 50 | Harvest lost there at 15 |
+  | --- | --- | --- | --- | --- | --- |
+  | A metal mine | 0.14 | 0.20 | 0.23 | - (dug out by 15) | 12 in 100 |
+  | That mine, dug out at 15 years, ten years later | - | - | - | - | 4 in 100 (0.08 left, 0.06 of it for good) |
+  | A mill or yard | 0.13 | 0.17 | 0.19 | 0.20 | 10 in 100 |
+  | A town with two small halls, one a foundry | 0.07 | 0.09 | 0.11 | 0.14 | 5 in 100 |
+  | A city with three large halls, one a foundry | 0.39 | 0.55 | 0.61 | 0.78 | 31 in 100 |
+
+  **Only our own smoke fades**: Industry keeps two figures for each tile it has smoked on, soot and metals, so the game's pollution, a
+  crashed ship's or your own is never cleaned by it. When a tile holds less than we put there (you cleaned it), both drop in proportion.
 - **How it is written** [C, the gotcha above]: only on ground whose biome allows pollution (`PrimaryBiome.allowPollution`), with our own clamp on `Tile.pollution` and the game's `Notify_TilePollutionChanged`, never its
   flood or its messages. **A tile with a map of the player's is warned first** (the record's "told first"): once, a quadrum ahead, a
   letter saying which place and from which way; only then does the game's own `PolluteWorldAtTile` dirty that map, so its ground shows it as
@@ -318,8 +329,8 @@ No setting decides physics or identity; the cap is a player preference, the smok
 | Saved and loaded | The marks are made again from their lines; nothing is judged until territory is worked out |
 | Removing the Framework | Industry needs it; removed together |
 
-**Save growth** [sum]: 40 places at about 200 bytes, the surveyed tiles at 4 bytes each, and, if our smoke fades, our own part of
-each smoky tile (halls' towns and places, with their downwind neighbours: about 2,500 tiles at about 12 bytes): under 50 KB, in a save of 372 MB.
+**Save growth** [sum]: 40 places at about 200 bytes, the surveyed tiles at 4 bytes each, and our own soot and metals on
+each smoky tile (halls' towns and places, with their downwind neighbours: about 2,500 tiles at about 16 bytes): under 50 KB, in a save of 372 MB.
 
 ## Performance
 
@@ -354,7 +365,7 @@ the same rules (`IndustryPlaceRule`), before anything ships:
 | **No silver from nothing** | The world's total output with places equals it without, every quadrum | A replay check that fails the run |
 | **Hard times unchanged** | The share of towns in hard times stays where slice 1's replay has it (48 of 469 when it was measured) within a few towns | `--sweep` on the place share figure |
 | **Running down** | Over 15 years of past or a run forward, mines close and abandon as their deposits say, warned four quadrums ahead | A run forward, `--set` the years |
-| **Smoke** | How much a town's harvest falls to its own and its neighbours' places and halls, by setting (off, light, as the game's machines), after 5, 10 and 20 years, with and without fading | `--sweep` on the smoke and fading figures |
+| **Smoke** | How much a town's harvest falls to its own and its neighbours' places and halls, by setting (off, light, as the game's machines), after 5, 10 and 20 years, and how much of it is metals that stay | `--sweep` on the smoke and fading figures |
 | **Places near home** | How many stand within 50 and 75 tiles of the colony, with and without a kept share | The places table, a distance column |
 | **Places against halls** | How many towns choose each, so that places do not crowd halls out, nor halls places | The works table, `--sweep` on the place's score and its 600 silver |
 | **No shortage made by a place** | A town's lack of any other family does not rise in the quadrum its place opens | A replay check that fails the run |
@@ -410,16 +421,16 @@ record](territories.md#filling-between-towns-and-factions-18-dec-2026): 86 land 
 (`war-replay.py land`), a wider join cannot fill between two factions, and TE18 (sharing each gap to the nearer town) and TE19 (enclosed
 ground and water) are answered by the owner's four `te-fill-` cards and wait for their go.
 
-## The two open cards (23 Dec 2026)
+## The two cards of 23 Dec 2026
 
-In `config/decisions.json`, for D'thorga Companion's Decisions page.
+Answered by the owner on D'thorga Companion's Decisions page the same day [O]. The options not taken are kept, so a choice can be looked at again.
 
-| Card | Question | The agent's lean, and why |
-| --- | --- | --- |
-| `wi4-near-share` | Should some of the world's 40 places be kept for towns near your colony? | **Keep 10 of 40 for towns near you**: by worth alone, about one in forty would be near enough to see, visit or trade with |
-| `wi4-smoke-fades` | Should the smoke from halls and places fade again? | **Yes, slowly**: without it our smoke only climbs, and a large factory town is wholly polluted in about eight years |
+| Card | Question | Answer | Not taken |
+| --- | --- | --- | --- |
+| `wi4-near-share` | Should some of the world's 40 places be kept for towns near your colony? | **Keep 10 of the 40 for towns near you** (a quarter of whatever the cap is) | The best places win, wherever they are; no kept share but 80 places |
+| `wi4-smoke-fades` | Should the smoke that halls and places put on the land slowly fade again? | **The soot fades, the metals stay** (the agent leaned to all of it fading) | It all slowly fades; it stays until cleaned up; it stays, but only places smoke |
 
-**The pictures** are not a card there: the tries made in the night of 23 Dec 2026 (requests in
+**The pictures** are not a card: the tries made in the night of 23 Dec 2026 (requests in
 `assets/phobos-framework/requests/night-42-icons.json` and `assets/phobos-sounds/requests/night-42-sounds.json`) go to the owner's Picks page.
 
 ## What another game would need
@@ -437,6 +448,5 @@ farms and scrapyards around a survivor camp would fit it [A]; only the world obj
 | 4 | Pieces 1 to 3. Slice 3's kit and territory filling in are built |
 | 5 | Piece 3. Slice 2's carried loads and trips are built |
 | 6, 7 and 9 | Pieces 3 to 5 |
-| 8 | Piece 3, and the answer to `wi4-smoke-fades` |
-| The cap's rule in piece 3 | The answer to `wi4-near-share` |
+| 8 | Piece 3 |
 | The recording | The owner's yes, the game saved first |
