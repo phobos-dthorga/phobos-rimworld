@@ -85,6 +85,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Parachute airdrops](airdrop.md) (25 Nov 2026): people, cargo and vehicles by parachute on the wind; the vehicle hold; the C-17's study.
 - [The Chinook and Caracal](transport-helicopters.md) (1 Dec 2026): two transport helicopters in the fold; real engines, hooks, bills.
 - [The Apache and Alligator](attack-helicopters.md) (22 Dec 2026): two attack helicopters in the fold; every third-party vehicle checked. Built.
+- [The C-130's hold and airdrops beside ours](c130-airdrops-beside-ours.md) (22 Dec 2026): no clash found; one weighing fault of ours; four cards wait. Study.
 - [The Hold tab](vehicle-hold-tab.md) (10 Dec 2026): every vehicle hold in one tab, unloaded one vehicle at a time. Built.
 - [Aircraft destinations](aircraft-destinations.md) (10 Dec 2026): attack and land-here for the C-17 and kin; every refusal says why. Built.
 - [The C-27J Spartan](vehicle-c27j.md) (26 Nov 2026): our first aeroplane: a vehicle hold, drops, LAPES and four fits. Designed.

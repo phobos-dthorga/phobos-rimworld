@@ -88,6 +88,105 @@
       "why": "The need is smaller now, but the four fly on another author's flight, so ours could still do things they cannot; nothing is lost by waiting",
       "from": "docs/development/outstanding-work.md",
       "asked": "2026-12-22"
+    },
+    {
+      "id": "hd-weigh-hold",
+      "question": "Should a vehicle in the C-130's or C-295's hold weigh what it really weighs, and show in our Hold tab?",
+      "context": "Today our engine model flies both aircraft as if the hold were empty, whatever is in it. That is our fault, not the author's. The C-17 is already right. Your newest save has neither aircraft.",
+      "options": [
+        {
+          "id": "weigh-and-show",
+          "label": "Weigh it and show it",
+          "detail": "Heavy vehicles burn more fuel and lower the cruising height; a very heavy one may be refused a route over high mountains. The Hold tab appears, and refuses to unload in the air"
+        },
+        {
+          "id": "weigh-only",
+          "label": "Weigh it, without the tab",
+          "detail": "The same weight; you keep using the author's own button to unload"
+        },
+        {
+          "id": "leave",
+          "label": "Leave it",
+          "detail": "Vehicles in these two holds keep costing nothing to carry"
+        }
+      ],
+      "lean": "weigh-and-show",
+      "why": "It is a fault, the C-17 already works this way, and one line in each loadout brings both; the in-air check is a small addition",
+      "from": "docs/development/c130-airdrops-beside-ours.md",
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "hd-his-map-drops",
+      "question": "Should the C-130's and C-295's own parachute drops follow our rules?",
+      "context": "Their drops have no wind, free parachutes, and never hurt a healthy person. Ours drift, use packed parachutes and carry a small risk. The two do not clash. They have no LAPES drop, so our LAPES accidents cannot apply.",
+      "options": [
+        {
+          "id": "leave-to-author",
+          "label": "Leave them to the author",
+          "detail": "His drops stay as he made them, and nothing of ours can break when he updates"
+        },
+        {
+          "id": "rules-setting",
+          "label": "Our wind and landings, as a setting",
+          "detail": "Off by default. His loads scatter with the wind and landings can hurt. It hooks private code he changes often, so updates may break it"
+        },
+        {
+          "id": "replace",
+          "label": "Replace them with ours",
+          "detail": "One set of rules everywhere, but you lose his several passes, prisoner drops and flares, and the aircraft would carry two flight systems"
+        }
+      ],
+      "lean": "leave-to-author",
+      "why": "They work, nothing is lost or doubled, and he updates often",
+      "from": "docs/development/c130-airdrops-beside-ours.md",
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "hd-world-drops",
+      "question": "Should the C-130 and C-295 also drop on the world map with our airdrops?",
+      "context": "Their own drops need an open map. Ours can also drop onto an empty tile (a caravan or a depot) or to a friendly town (a gift), and would sit beside theirs. They would use our packed parachutes, and the loadmaster would stay aboard.",
+      "options": [
+        {
+          "id": "later-slice",
+          "label": "Yes, after the weighing fix",
+          "detail": "A slice of its own, since a dropped vehicle should be weighed properly first"
+        },
+        {
+          "id": "with-setting",
+          "label": "Yes, behind the C-17's setting",
+          "detail": "Only when \"Other authors' aircraft use D'thorga airdrops\" is on, which is off by default"
+        },
+        {
+          "id": "no",
+          "label": "No",
+          "detail": "World-map drops stay with our own aircraft and the C-17"
+        }
+      ],
+      "lean": "later-slice",
+      "why": "It adds something they cannot do and overlaps with nothing of theirs",
+      "from": "docs/development/c130-airdrops-beside-ours.md",
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "hd-seat-report",
+      "question": "Should the author be told about the C-295's missing seat?",
+      "context": "With both of its Anomaly upgrades fitted, the C-295 has 7 passenger seats instead of 8. The same seat rule is in both of his mods and runs twice. Nothing breaks.",
+      "options": [
+        {
+          "id": "leave",
+          "label": "Leave it",
+          "detail": "It is one seat, on one aircraft, with two particular upgrades; he may well find it himself"
+        },
+        {
+          "id": "draft",
+          "label": "Draft a report",
+          "detail": "A session writes a short report for you to post"
+        }
+      ],
+      "lean": "leave",
+      "why": "It is small, and you prefer to report only serious faults",
+      "from": "docs/development/c130-airdrops-beside-ours.md",
+      "asked": "2026-12-22"
     }
   ]
 }

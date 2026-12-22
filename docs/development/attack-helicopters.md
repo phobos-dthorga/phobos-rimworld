@@ -1,8 +1,8 @@
 # The Apache and Alligator, and a check of every third-party vehicle (22 Dec 2026)
 
 **Status (22 Dec 2026):** built: D'thorga Vehicles 0.171.0 (systems, raids), D'thorga Patches 0.66.0 (build costs, missiles, rearming),
-D'thorga Framework 0.854.0 (cruise speeds), D'thorga Signals and Society 0.542.0 (sky traffic). Left: the C-130's airdrops beside ours,
-still to study. Test rows 2969 to 2973.
+D'thorga Framework 0.854.0 (cruise speeds), D'thorga Signals and Society 0.542.0 (sky traffic). The C-130's airdrops beside ours
+are [studied](c130-airdrops-beside-ours.md). Test rows 2969 to 2973.
 
 ## Read this first
 
@@ -111,5 +111,5 @@ Read against the designs under way, 22 Dec 2026. Each note sits in the row its s
 - **Towns already rolled in a save get none of the new raid vehicles** (above). Until that changes, they come only from towns whose
   vehicles are rolled from now on.
 
-- **The C-130's hold and airdrops beside ours** (NM3 in the [new-mods review](new-mods-review-2026-12-07.md)): study first, because his
-  hold and ours change the same crew and cargo lists.
+- **The C-130's hold and airdrops beside ours** (NM3 in the [new-mods review](new-mods-review-2026-12-07.md)): studied
+  the same day, and they do not clash ([the record](c130-airdrops-beside-ours.md)); its four cards wait.
