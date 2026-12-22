@@ -286,15 +286,16 @@
     </modExtensions>
   </HediffDef>
 
-  <!-- The acute smoke condition, used only while Combat Extended's is not running: the same shape as CE's SmokeInhalation
-       (read 4 Nov 2026), clearing on its own. -->
+  <!-- The acute smoke condition, used unless Combat Extended's is running. It follows the smoke down: stinging eyes and a raw
+       throat, then tightening airways, then too little oxygen in the blood. Bronchospasm and the falling oxygen are described by
+       Walker and colleagues (Critical Care 2015, PMC4624587); the eyes, the cough, the order and every figure are authored. -->
   <HediffDef>
     <defName>PhobosBurns_SmokeInhalation</defName>
     <label>acute smoke inhalation</label>
     <labelNoun>acute smoke inhalation</labelNoun>
-    <description>Thick smoke breathed in: coughing, dizziness and a struggling heart. It clears within a day or so in clean air.</description>
+    <description>Thick smoke breathed in. It stings the eyes and throat, then tightens the airways until too little oxygen reaches the blood. It clears within a day or so in clean air.</description>
     <hediffClass>HediffWithComps</hediffClass>
-    <defaultLabelColor>(0.58, 0.35, 0.35)</defaultLabelColor>
+    <defaultLabelColor>(0.60, 0.52, 0.42)</defaultLabelColor>
     <maxSeverity>1</maxSeverity>
     <lethalSeverity>1</lethalSeverity>
     <isBad>true</isBad>
@@ -313,93 +314,98 @@
     </comps>
     <stages>
       <li>
-        <label>initial</label>
+        <label>trace</label>
         <becomeVisible>false</becomeVisible>
       </li>
       <li>
-        <minSeverity>0.05</minSeverity>
-        <label>initial</label>
+        <minSeverity>0.08</minSeverity>
+        <label>stinging eyes</label>
         <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.10</offset>
+          </li>
           <li>
             <capacity>Breathing</capacity>
-            <offset>-0.1</offset>
-          </li>
-        </capMods>
-      </li>
-      <li>
-        <minSeverity>0.2</minSeverity>
-        <label>minor</label>
-        <capMods>
-          <li>
-            <capacity>Consciousness</capacity>
             <offset>-0.05</offset>
           </li>
-          <li>
-            <capacity>Breathing</capacity>
-            <offset>-0.2</offset>
-          </li>
-          <li>
-            <capacity>BloodPumping</capacity>
-            <offset>-0.1</offset>
-          </li>
         </capMods>
       </li>
       <li>
-        <minSeverity>0.4</minSeverity>
-        <label>moderate</label>
-        <vomitMtbDays>2</vomitMtbDays>
+        <minSeverity>0.25</minSeverity>
+        <label>coughing</label>
         <capMods>
           <li>
-            <capacity>Consciousness</capacity>
-            <offset>-0.05</offset>
+            <capacity>Sight</capacity>
+            <offset>-0.15</offset>
+          </li>
+          <li>
+            <capacity>Talking</capacity>
+            <offset>-0.20</offset>
           </li>
           <li>
             <capacity>Breathing</capacity>
-            <offset>-0.4</offset>
-          </li>
-          <li>
-            <capacity>BloodPumping</capacity>
-            <offset>-0.2</offset>
+            <offset>-0.15</offset>
           </li>
         </capMods>
       </li>
       <li>
-        <minSeverity>0.6</minSeverity>
-        <label>serious</label>
+        <minSeverity>0.45</minSeverity>
+        <label>wheezing</label>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.15</offset>
+          </li>
+          <li>
+            <capacity>Talking</capacity>
+            <offset>-0.35</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.10</offset>
+          </li>
+          <li>
+            <capacity>Breathing</capacity>
+            <offset>-0.35</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.65</minSeverity>
+        <label>short of oxygen</label>
         <lifeThreatening>true</lifeThreatening>
-        <vomitMtbDays>1</vomitMtbDays>
         <capMods>
           <li>
             <capacity>Consciousness</capacity>
-            <offset>-0.05</offset>
+            <offset>-0.20</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.15</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.20</offset>
           </li>
           <li>
             <capacity>Breathing</capacity>
-            <offset>-0.6</offset>
-          </li>
-          <li>
-            <capacity>BloodPumping</capacity>
-            <offset>-0.4</offset>
+            <offset>-0.55</offset>
           </li>
         </capMods>
       </li>
       <li>
-        <minSeverity>0.8</minSeverity>
-        <label>extreme</label>
+        <minSeverity>0.85</minSeverity>
+        <label>collapsing</label>
         <lifeThreatening>true</lifeThreatening>
-        <vomitMtbDays>0.5</vomitMtbDays>
         <capMods>
           <li>
             <capacity>Consciousness</capacity>
-            <setMax>0.1</setMax>
+            <setMax>0.10</setMax>
           </li>
           <li>
             <capacity>Breathing</capacity>
-            <setMax>0.1</setMax>
-          </li>
-          <li>
-            <capacity>BloodPumping</capacity>
-            <setMax>0.1</setMax>
+            <setMax>0.15</setMax>
           </li>
         </capMods>
       </li>

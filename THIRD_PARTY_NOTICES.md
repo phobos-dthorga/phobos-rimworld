@@ -1,9 +1,11 @@
 # Third-party provenance
 
-**The repository contains no third-party code, art, sound or data** (first recorded 18 October 2026, checked again 6 November
-2026). It holds only original Phobos mods, documentation, scripts and tests. This file records what each mod takes from
+**The repository contains no third-party code, art or sound** (first recorded 18 October 2026, checked again 22 December
+2026, when no picture, sound or assembly of ours was identical to one in the tied mods installed). It holds only
+original Phobos mods, documentation, scripts and tests. This file records what each mod takes from
 elsewhere: which other mods' assemblies it compiles against, which mods' Defs it patches by name, and on what terms. Nothing
-listed here is copied into this repository or a build.
+listed here is copied into this repository or a build, except that some of our XML follows another mod's settings and figures so as
+to work with it; the closest cases are named in that mod's section.
 
 ## RimWorld
 
@@ -60,12 +62,16 @@ D'thorga Factory Additions (`mods/PhobosFactoryAdditions/`) exists to extend
 [Vanilla Furniture Expanded - Factory](https://steamcommunity.com/sharedfiles/filedetails/?id=3686924415) by
 **Oskar Potocki and the Vanilla Expanded team** (`packageId` `VanillaExpanded.VFEFactory`), a declared
 dependency. Its [GitHub repository](https://github.com/Vanilla-Expanded/VanillaFurnitureExpanded-Factory) and
-its Workshop folder carry **no licence** (checked 29 October 2026), so nothing from it may be copied. We patch
+its Workshop folder carry no licence, but its Workshop page names **Creative Commons BY-NC-ND 4.0** (read 22 December 2026). We patch
 its Defs by name in XML, read its decompiled assembly for research (kept in the ignored `.local/`), and since
 0.6.0 compile against its installed `VanillaFurnitureExpandedFactory.dll` without bundling it, to patch and call
 its conveyor belt at runtime. At runtime the storage switch also shows VFE Factory's own belt icon, read from its
 installed Def; the image is never copied. D'thorga Water Tap's optional tie-in (`Mods/VFEFactory`) marks its bottle tap as a
-factory hopper in XML. Nothing from VFE Factory is in this repository.
+factory hopper in XML. No code, art or sound of VFE Factory's is in this
+repository. **Our factory bills follow the settings of its own**: a bill for one of its machines has to name the same input slots,
+sounds, effects and research, and some keep its times and amounts (the synthread medicine bill differs from its medicine bill
+mainly in the fabric). Each file says which bill it follows. We regard such settings as generic (22 December
+2026).
 
 ## Dubs Bad Hygiene
 
@@ -108,15 +114,18 @@ installed `UsefulColonistBar.dll` at build time (`Private=false`) and adds triag
 
 [Combat Extended](https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044) by the **Combat Extended team**
 (`packageId` `CETeam.CombatExtended`; its README names the Creative Commons BY-NC-SA 4.0 licence, read 4 November 2026).
-No assembly of CE's is referenced, and nothing from it is copied or adapted. Its decompiled assembly was read for research in
+No assembly of CE's is referenced, and none of its code, art or sound is copied or adapted. Its decompiled assembly was read for research in
 the ignored `.local/`.
 
 - **D'thorga Framework** reads the public setting `Controller.settings.SmokeEffects`, the condition `SmokeInhalation` and the
   stat `SmokeSensitivity` by name at runtime.
+- **D'thorga Medical's acute smoke inhalation** had stages and figures close to CE's own condition until 0.56.1, which replaced them
+  with ours.
 - **Burns and Smoke** patches one of its Defs (`BurnSecondary`) and adds a tooltip comp to its smoke inhalation, in XML.
 - **Medical Equipment** marks its smoke inhalation as helped by oxygen and by the nebuliser, and its burns as burns for the burn unit bed, in XML.
 - **Factory Additions** adds a medicine granulator bill for CE's psycho in XML.
-- **Vehicle Patches** sets Combat Extended values on the Harrier's bombs and on Spaceship Turret Hull's turrets, in XML.
+- **Vehicle Patches** sets Combat Extended values on the Harrier's bombs and on Spaceship Turret Hull's turrets, in XML; the
+  turrets' accuracy and gun figures are read from CE's nearest turret and gun, as the file says.
 - **D'thorga Patches' missile part** reads Combat Extended's public `Controller.settings` and changes its wall-fragment fields
   (`fragmentsFromWalls`, `fragmentsFromWallsIntensity`) by name, in memory only, for the moments a strategic blast runs.
 - **D'thorga Framework** (0.154.0) adds one callback to Combat Extended's public list of hit boxes
@@ -184,8 +193,8 @@ D'thorga Patches' missile part (`mods/PhobosPatches/Mods/IRBM`; D'thorga Missile
 [InterRim Ballistic Missile](https://steamcommunity.com/sharedfiles/filedetails/?id=3682304832) by Psionic Zephyr (`kazepsi.irbm`)
 is active. Its assembly references the installed `IRBM.dll` at build time (`Private=false`), never copied, and replaces one of its
 methods with a Harmony prefix that queues the same work over several frames; the per-thing rules are written again in our own
-code so the outcome matches, and none of the mod's code, art or data is in this repository or a build. The mod's Workshop
-description could not be read from here on 7 November 2026 (region-blocked), so its licence is not recorded; it ships its symbol
+code so the outcome matches, and none of the mod's code, art or data is in this repository or a build. Its Workshop
+page and folder state no licence (read 22 December 2026); it ships its symbol
 file (`IRBM.pdb`) beside the assembly, which is what the owner's log traces came from.
 
 ## Mods patched by name in XML

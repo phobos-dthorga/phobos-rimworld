@@ -6,6 +6,21 @@ entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.56.1] - 2026-12-22 - Draft
+
+The owner's go of 22 Dec 2026, after the licence check of other authors' mods (THIRD_PARTY_NOTICES.md): the acute smoke condition's stages and
+figures were close to Combat Extended's, and are now our own. Every figure is the agent's, for the owner to revise. No setting is new.
+
+### Balance
+
+- **Acute smoke inhalation has new stages.** Smoke now stings the eyes first, then brings coughing, wheezing and a shortage of oxygen, and
+  last collapse. Sight and speech suffer, the heart no longer does, and nobody vomits from it. It builds and clears as fast as before. With
+  Combat Extended's smoke running, that mod's condition is still the one you see.
+
+### Save compatibility
+
+- Safe to update mid-game. Anyone with smoke in their lungs moves to the new stages at once.
+
 ## [0.56.0] - 2026-12-20 - Draft
 
 More of slice sub-pe-s7 (docs/development/strategic-submarine-people.md, PE36), on the owner's answers of 20 Dec 2026 to its cards: pe-vd-fish
