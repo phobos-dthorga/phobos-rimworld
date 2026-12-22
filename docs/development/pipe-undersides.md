@@ -78,7 +78,8 @@ The rules, the same for both:
 3. One piece of a network per cell; a second is refused or replaces the first.
 4. Pieces we lay are hidden and refund nothing.
 5. Everything derived is worked out after a load, at the first look, never while the map loads or draws.
-6. A host that owns a network beneath it never lets that network join its far sides past it.
+6. A building that owns a network beneath it carries it through from side to side, good by good. A loose piece left beneath it counts for
+   nothing. (Until 0.852.1 the rule was the opposite; see slice 5.)
 
 Where the two differ, and why:
 
@@ -125,6 +126,21 @@ Where the two differ, and why:
    - **What waits is redrawn at the next `MapComponentUpdate`**, which the game runs only once no long event is going (`Root_Play.Update`), so
      the drawing is over by then: each pipe whose colour changed, still on the map, and each cell beside a machine's edge.
    - Test row 2714; the seen-in-play key `framework.pipe-redrawn-later`.
+5. **Built, 0.852.1: a run passes through a building** (the owner's report of 22 Dec 2026: nine launch silos piped one to the next, of which
+   only the first ever filled; "It is absolutely a flaw in our design"). The owner's rule of 9 Nov 2026 already asked for it: "a pipe
+   touching any side connects and a run passes through". Rule 6 said the opposite because a machine with two goods on one kind of pipe
+   would have had them meet under it; since 0.805.0 each good has a layer of its own, so they cannot.
+   - **Seen in the save PG7, not guessed**: the kerosene line joined a tank and silo 1, the oxygen line a sphere and silo 1, and the game's
+     log said "2 machines" for each. The other silos' tanks held the same amounts in four saves over six days. The drawing under a
+     selected silo ran from side to side all the while, so the game showed a join that was not there.
+   - `PipeNetRule.Runs` takes the machine each port is on and joins the runs that meet one machine; `UndersideRule.PassesThrough` decides
+     for whom. Nothing is saved, so an older save's pipes join by themselves at the first look.
+   - Agent's choice, for the owner to revise: **not on the heated pipe**. A heated line keeps its own heat, and one cold length stops all of
+     it, so a line laid new on the far side of a tank would have set a working one solid. An asphalt tank still takes from one line and
+     gives to the next.
+   - **A vehicle still joins no two runs through itself**, as slice 2 chose.
+   - A machine whose pipe meets only its own edges now says it is not joined; before, a pipe lying along it counted as a join.
+   - Test row 2967; the seen-in-play key `framework.pipe-through`.
 
 A next game would need: its own wipe question (RimWorld's is `SpawningWipes`) and its own way to lay a hidden piece. The rules in
 slice 3 are game-free.

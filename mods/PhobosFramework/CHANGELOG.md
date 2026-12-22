@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.852.1] - 2026-12-22 - Draft
+
+From the owner's report of 22 Dec 2026: nine launch silos piped one to the next, of which only the first ever filled (docs/development/pipe-undersides.md, slice 5). Leaving the heated pipe
+as it was is the agent's choice. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Gas and liquid pipes now pass through machines**, from any side to any other, for each gas or liquid the machine makes, keeps or uses. Silos in a row fill from one pipe, with a pipe between each
+  and the next. Before, only the first machine on the line got anything, though the pipes drawn under a selected machine looked joined.
+- **A machine whose pipe leads nowhere now says so.** A pipe lying along one side of it used to count as a join.
+
+### Changed
+
+- **Runs that were kept apart only by a machine between them are now one.** To keep two apart, leave a gap or shut a valve that is the only way between them. Heated asphalt pipes are as before: each
+  line keeps its own heat and does not pass through a machine.
+
+### For modders
+
+- **PipeNetRule.Runs** takes the machine each port is on, and joins the runs that meet one machine. Without it, runs are found as before.
+
+### Save compatibility
+
+- Safe to update mid-game, and to go back: nothing new is saved. Pipes already laid join by themselves when the save is loaded.
+
 ## [0.852.0] - 2026-12-22 - Draft
 
 Slice lc-s7 of launch control (docs/development/launch-control.md, LC24 to LC31), on the owner's go of 22 Dec 2026; D'thorga Signals

@@ -93,7 +93,16 @@ public class UndersideRuleTests
         Assert.False(UndersideRule.WeLay(pieceAlreadyHere: false, playerTookOneUpHere: false, canStandHere: false));
     }
 
-    // Rule 6: a building's own footprint never joins its far sides past it; a vehicle keeps the player's pipe as part of the run.
+    // Rule 6: a building's own footprint carries its goods from side to side, but for a heated line; a vehicle is a tank on a hose.
+    [Fact]
+    public void ARunPassesThroughABuildingButNoHeatedLineAndNoVehicle()
+    {
+        Assert.True(UndersideRule.PassesThrough(UndersideHost.Building, lineKeepsHeat: false));
+        Assert.False(UndersideRule.PassesThrough(UndersideHost.Building, lineKeepsHeat: true));
+        Assert.False(UndersideRule.PassesThrough(UndersideHost.Vehicle, lineKeepsHeat: false));
+    }
+
+    // A loose piece left under a building counts for nothing; a vehicle keeps the player's pipe as part of the run.
     [Fact]
     public void APieceUnderABuildingThatOwnsTheNetworkJoinsNothing()
     {

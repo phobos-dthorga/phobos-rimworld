@@ -66,6 +66,9 @@ flowchart LR
 
 - **A pipe beside a machine, on any side, joins it**, as the game's own conduits do: its whole underside is laid with the pipe it needs, so nothing marks where to connect.
   While you place a pipe or a machine, and while a machine is selected, that pipe is drawn under the machine, joined to the pipes beside it.
+- **A run passes through a machine**, from any side to any other, for each gas or liquid the machine makes, keeps or uses. So silos in a
+  row fill from one pipe, with a pipe between each and the next, and machines side by side pass it on with no pipe at all. **To keep two
+  runs apart, leave a gap or shut a valve that is the only way between them**: the heated asphalt pipe alone never passes through a machine.
 - **Build a machine over a pipe it uses and it takes that pipe up**, as a power building takes up a conduit, and gives back the steel. A
   pipe of a kind the machine doesn't use passes under it untouched. You can't lay a pipe under a machine that already has its own.
 - **Every gas has its own pipe**, as the game has one conduit for power: a **hydrogen pipe**, a **nitrogen pipe**, a **carbon dioxide
@@ -142,7 +145,7 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
 - **A drum sends only its own liquid**: any other cut in the still's kerosene drum stays there.
 - **A tank feeds the launch silo by pipe.** Lay a pipe of rocket kerosene and a pipe of liquid oxygen against the silo, on any side:
   each joins the silo's own tank for what it carries. A tank on the pipe fills the silo's own tank to full after every launch, however little it holds, but never
-  goes below its **Keep at least**. Several tanks on one pipe give at once, each by what it can spare above its level.
+  goes below its **Keep at least**. **One pipe fills a row of silos**, as each passes it on to the next. Several tanks on one pipe give at once, each by what it can spare above its level.
 - **A tank holding chemfuel never fuels a launch**: on a pipe of rocket kerosene it gives nothing, and says so; the tanks of rocket
   kerosene on the same pipe go on giving.
 - **A fuel truck parked against a chemfuel pipe fills from it, or empties into it** (with D'thorga Vehicles: the fuel bowser, or a

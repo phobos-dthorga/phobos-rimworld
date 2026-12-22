@@ -30,7 +30,8 @@ public enum PieceMeeting
 /// <item>Pieces we lay are hidden and refund nothing (<see cref="RefundsWhenTakenApart"/>), and never go where a piece already is (<see cref="WeLay"/>).</item>
 /// <item>Everything derived is worked out after a load, at the first look, never while the map loads or draws: each network is built lazily, at its first look, and
 /// where that look comes from the map's drawing, what it changes is redrawn at the next frame (<see cref="RedrawsNow"/>, <see cref="RedrawsLeftOver"/>; Framework 0.777.2).</item>
-/// <item>A host that owns a network beneath it never lets that network join its far sides past it (<see cref="PieceBeneathJoins"/>).</item>
+/// <item>A building that owns a network beneath it carries it through from side to side, good by good, as its own pipe (<see cref="PassesThrough"/>, Framework
+/// 0.852.1); a loose piece left beneath it counts for nothing (<see cref="PieceBeneathJoins"/>).</item>
 /// </list>
 /// Where a building and a vehicle differ, and why: a building stays, so it clears its ground as it is built (<see cref="TakesUpPlayersPiece"/>); a vehicle
 /// leaves again, so it never removes a pipe the player built, and that pipe stays part of the network beneath it.
@@ -81,8 +82,16 @@ public static class UndersideRule
     // ---- Rule 6, and where the two hosts differ ----
 
     /// <summary>
+    /// Whether a run passes through a host from one side to another (Framework 0.852.1; the owner's rule of 9 Nov 2026, "a pipe touching any side connects and a
+    /// run passes through", and their report of 22 Dec 2026 of silos in a row of which only the first filled). A building does, for the goods it has stores for: each
+    /// good has a layer of its own since 0.805.0, so two goods never meet under it. Not on a heated line, where each line keeps its own heat and one cold length
+    /// stops the whole of it: joined through a tank, a line laid new would set a working one solid. A vehicle is a tank on a hose, not a length of pipe.
+    /// </summary>
+    public static bool PassesThrough(UndersideHost host, bool lineKeepsHeat) => host == UndersideHost.Building && !lineKeepsHeat;
+
+    /// <summary>
     /// Whether a piece of a network lying beneath a host counts as part of that network. Under a building that owns the network it does not: the footprint is the
-    /// building's own, and a piece left there would join its far sides past it, or bring two goods together under it. Under a vehicle it does: the player built it,
+    /// building's own, and a piece left there from before would be a second pipe on the same cells, and a good the building has no store for would pass under it unseen. Under a vehicle it does: the player built it,
     /// and the vehicle will leave again. A host that does not own the network leaves its pieces to it, as a conduit passes under a bed.
     /// </summary>
     public static bool PieceBeneathJoins(UndersideHost host, bool hostOwnsNetwork) => host == UndersideHost.Vehicle || !hostOwnsNetwork;

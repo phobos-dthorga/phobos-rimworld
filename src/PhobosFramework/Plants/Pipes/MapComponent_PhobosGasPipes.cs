@@ -212,7 +212,7 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
             piece.Value.Joins(0);
         }
         // A pipe of this kind under a machine with a port on it is no part of any run (Framework 0.775.0): the machine's underside is its own pipe, so one left
-        // under it from before machines took up what they stand on (PipeUndersides) never joins its far sides past it.
+        // under it from before machines took up what they stand on (PipeUndersides) counts for nothing; the machine itself passes its goods through (below).
         foreach (CompPhobosPlant machine in machines)
         {
             if (UndersideRule.PieceBeneathJoins(UndersideHost.Building, machine.PortsOf(Kind).Any())) continue;
@@ -249,18 +249,22 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         foreach (PipePort place in places) goods.Add(place.Gas);
         var mine = new List<int>();
         var subset = new List<PipePort>();
+        // The machine each place is on, so a run passes through it from side to side (Framework 0.852.1): silos in a row fill from one pipe.
+        List<int>? hosts = UndersideRule.PassesThrough(UndersideHost.Building, Kind == PipeKind.Heated) ? new List<int>() : null;
         foreach (string good in goods)
         {
             mine.Clear();
             subset.Clear();
+            hosts?.Clear();
             for (int i = 0; i < places.Count; i++)
             {
                 if (places[i].Gas != good) continue;
                 mine.Add(i);
                 subset.Add(places[i]);
+                hosts?.Add(ports[i].machine.parent.thingIDNumber);
             }
             HashSet<PipeCell> cells = cellsOf.GetValueOrDefault(good) ?? new HashSet<PipeCell>();
-            foreach (PipeRun run in PipeNetRule.Runs(cells, subset, (a, b) => Open(a, b, good)))
+            foreach (PipeRun run in PipeNetRule.Runs(cells, subset, (a, b) => Open(a, b, good), hosts))
             {
                 for (int k = 0; k < run.Ports.Count; k++) run.Ports[k] = mine[run.Ports[k]];
                 run.Gas = good;
@@ -283,6 +287,15 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
                 // the good of the pipe beside it, once for each store.
                 if (run.Ports.Count > 1 && Seen.Wants("framework.pipe-edge-store", ports[i].machine.parent, ports[i].port.vessel) && SeveralGoods(ports[i].machine))
                     Seen.Note("framework.pipe-edge-store", ports[i].machine.parent, run.Gas, ports[i].port.vessel);
+            }
+            // Seen in play (Framework 0.852.1): a run went on through a machine to others past it, once for each kind of machine and good.
+            if (run.Through.Count > 0 && machineScratch.Count > 2)
+            {
+                foreach (CompPhobosPlant machine in machineScratch)
+                {
+                    if (run.Through.Contains(machine.parent.thingIDNumber) && Seen.Wants("framework.pipe-through", machine.parent, run.Gas + " " + machine.parent.def.defName))
+                        Seen.Note("framework.pipe-through", machine.parent, machineScratch.Count + " machines", run.Gas + " " + machine.parent.def.defName);
+                }
             }
             foreach (PipeCell cell in run.Cells)
             {
@@ -627,16 +640,18 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
     /// <summary>What a holder is for has changed, or a valve was turned.</summary>
     public void GasChanged() => Changed();
 
-    /// <summary>Whether a machine's port is joined to another port, by a pipe or straight.</summary>
+    /// <summary>Whether a machine's port is joined to another store, by a pipe or straight. A pipe that meets it at two of its own edges and nothing else is no join.</summary>
     public bool IsJoined(CompPhobosPlant machine, PlantPort port)
     {
         if (dirty) Build();
         foreach (PipeRun run in runs)
         {
-            if (run.Ports.Count < 2) continue;
+            bool mine = false, another = false;
             foreach (int i in run.Ports)
             {
-                if (ports[i].machine == machine && ports[i].port == port) return true;
+                if (ports[i].machine == machine && ports[i].port == port) mine = true;
+                else another = true;
+                if (mine && another) return true;
             }
         }
         return false;

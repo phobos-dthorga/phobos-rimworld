@@ -1028,6 +1028,10 @@
       "sealed standing order": [{"key": "radio.launch-control-boat-order", "variant": "Sealed"}],
       "loud noise": ["radio.launch-control-boat-loud"]
     }},
+    "2967": {"parts": {
+      "kerosene": [{"key": "framework.pipe-through", "variant": "PhobosLiquid_RocketKerosene PhobosRadio_LaunchSilo"}],
+      "oxygen": [{"key": "framework.pipe-through", "variant": "PhobosLiquid_LiquidOxygen PhobosRadio_LaunchSilo"}]
+    }},
     "2947": [{"key": "framework.bund-held", "expect": {"cells": "> 0"}}],
     "2862": [{"key": "vehicles.loose-gathered", "variant": "Digging", "expect": {"kg": "> 0", "grabTicks": "120..120"}}],
     "2863": ["vehicles.tool-quick-swapped"],

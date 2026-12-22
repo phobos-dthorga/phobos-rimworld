@@ -22,6 +22,8 @@ public sealed class PipeRun
     public string Gas = "";
     /// <summary>A second gas that has come to the same run. Nothing flows while there is one.</summary>
     public string Clash = "";
+    /// <summary>The machines that joined parts of it through themselves (Framework 0.852.1), by the hosts that were given.</summary>
+    public readonly HashSet<int> Through = new();
 
     internal void Take(string gas)
     {
@@ -39,7 +41,9 @@ public sealed class PipeRun
 public static class PipeNetRule
 {
     /// <param name="open">Whether two cells side by side can be joined at all; null for always.</param>
-    public static List<PipeRun> Runs(HashSet<PipeCell> pipes, IReadOnlyList<PipePort> ports, Func<PipeCell, PipeCell, bool>? open = null)
+    /// <param name="hosts">The machine each port is on, by its place in <paramref name="ports"/>: a run then passes through a machine from one side to another
+    /// (Framework 0.852.1). Null where no machine passes anything on. All ports given are taken to be for one good, as the map gives them.</param>
+    public static List<PipeRun> Runs(HashSet<PipeCell> pipes, IReadOnlyList<PipePort> ports, Func<PipeCell, PipeCell, bool>? open = null, IReadOnlyList<int>? hosts = null)
     {
         var runs = new List<PipeRun>();
         var of = new Dictionary<PipeCell, PipeRun>();
@@ -80,7 +84,62 @@ public static class PipeNetRule
             if (!looking.TryGetValue((port.At, port.Faces), out List<int>? mine)) looking[(port.At, port.Faces)] = mine = new List<int>();
             mine.Add(i);
         }
-        return runs;
+        return hosts == null ? runs : ThroughHosts(runs, ports, hosts);
+    }
+
+    /// <summary>
+    /// Joins the runs that meet one machine into one (Framework 0.852.1; the owner's rule of 9 Nov 2026, "a pipe touching any side connects and a run passes
+    /// through"): its footprint is its own pipe, so what comes in at one side goes on out of another. Runs that share no machine stay apart.
+    /// </summary>
+    static List<PipeRun> ThroughHosts(List<PipeRun> runs, IReadOnlyList<PipePort> ports, IReadOnlyList<int> hosts)
+    {
+        var into = new int[runs.Count];
+        for (int r = 0; r < into.Length; r++) into[r] = r;
+        int Root(int r)
+        {
+            while (into[r] != r) r = into[r] = into[into[r]];
+            return r;
+        }
+        var firstOf = new Dictionary<int, int>();
+        var through = new HashSet<int>();
+        for (int r = 0; r < runs.Count; r++)
+        {
+            foreach (int port in runs[r].Ports)
+            {
+                if (!firstOf.TryGetValue(hosts[port], out int first))
+                {
+                    firstOf[hosts[port]] = r;
+                    continue;
+                }
+                if (first != r) through.Add(hosts[port]);
+                int a = Root(first), b = Root(r);
+                // The earlier run takes the later one in, so the order they come out in never depends on the ports.
+                if (a != b) into[Math.Max(a, b)] = Math.Min(a, b);
+            }
+        }
+        var joined = new List<PipeRun>();
+        var seen = new Dictionary<PipeRun, HashSet<int>>();
+        for (int r = 0; r < runs.Count; r++)
+        {
+            PipeRun whole = runs[Root(r)], part = runs[r];
+            if (whole == part)
+            {
+                joined.Add(whole);
+                seen[whole] = new HashSet<int>(whole.Ports);
+            }
+            else
+            {
+                whole.Cells.AddRange(part.Cells);
+                foreach (int port in part.Ports)
+                {
+                    if (seen[whole].Add(port)) whole.Ports.Add(port);
+                }
+                whole.Take(part.Gas);
+                whole.Take(part.Clash);
+            }
+        }
+        foreach (int host in through) runs[Root(firstOf[host])].Through.Add(host);
+        return joined;
     }
 
     /// <summary>

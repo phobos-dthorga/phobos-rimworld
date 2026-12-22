@@ -9,7 +9,7 @@ namespace Phobos.Framework.Plants;
 /// <summary>
 /// The underside of a machine with ports belongs to the machine (Framework 0.775.0; the owner's report of 18 Dec 2026: a machine built over pipes neither
 /// displaced them nor joined them). Since 0.760.0 the whole underside of such a machine counts as laid with its pipe, so a pipe of that kind under it can only be
-/// in the way: it would join the machine's far sides past the machine, and a machine with two goods on one kind of pipe would have them meet under it. So a
+/// in the way: the machine's own underside already carries each of its goods from side to side (Framework 0.852.1, UndersideRule.PassesThrough). So a
 /// machine takes up the pipes and valves of each kind it has a port on as building starts, as the game's own power buildings take up the conduits under them:
 /// the game's wipe, with the refund a deconstruction gives. A pipe of a kind it has no port on passes beneath it untouched, as a conduit passes under a bed.
 /// Only ports open without an upgrade count, since a pipe run through a machine is the player's until the machine has a use for it.
