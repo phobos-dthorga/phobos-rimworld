@@ -21,6 +21,10 @@ def source(*looks):
                                          f'    public override void ExposeData()\n    {{\n{body}\n    }}\n}}\n')}
 
 
+def read(sources):
+    return {'document': settings.defaults_document(sources=sources), 'paths': settings.class_paths(sources)}
+
+
 A = '        Scribe_Values.Look(ref a, "PhobosTest_A", true);'
 B = '        Scribe_Values.Look(ref b, "PhobosTest_B", false);'
 C3 = '        Scribe_Values.Look(ref c, "PhobosTest_C", 3);'
@@ -54,6 +58,68 @@ class SettingChangesTests(unittest.TestCase):
     def test_a_bad_revision_is_refused(self):
         self.assertEqual(2, settings.report_changes(['--since', 'no-such-revision-anywhere'], io.StringIO()))
 
+
+
+class ReadOnceTests(unittest.TestCase):
+    """A commit's settings are read once for good, and the working tree's until a C# file changes."""
+
+    def setUp(self):
+        import subprocess
+        import tempfile
+        from unittest import mock
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = settings.Path(self.tmp.name)
+        self.code = self.root / 'src' / 'Test' / 'TestSettings.cs'
+        self.code.parent.mkdir(parents=True)
+        self.write(source(A, C3))
+
+        def git(*args):
+            subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.org', '-c', 'commit.gpgsign=false',
+                            '-c', 'core.hooksPath=', *args], cwd=self.root, check=True, capture_output=True)
+        git('init', '-q')
+        git('add', '-A')
+        git('commit', '-q', '-m', 'first')
+        self.kept, self.reads = {}, []
+
+        class Store:
+            def get(_, question, depends):
+                return self.kept.get((question, depends))
+
+            def put(_, question, depends, value):
+                self.kept[(question, depends)] = json.loads(json.dumps(value))
+
+        at, now = settings.sources_at, settings.sources_now
+        for name, value in (('_reads_store', lambda root=None: Store()),
+                            ('sources_at', lambda *a: self.reads.append('commit') or at(*a)),
+                            ('sources_now', lambda *a: self.reads.append('tree') or now(*a))):
+            patcher = mock.patch.object(settings, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def write(self, sources):
+        self.code.write_text(next(iter(sources.values())), encoding='utf-8')
+
+    def found(self):
+        return settings.changes(settings.read_commit('HEAD', self.root)['document'], settings.read_tree(self.root)['document'])
+
+    def test_a_second_look_reads_nothing_and_says_the_same(self):
+        self.assertEqual([], self.found())
+        self.assertEqual([], self.found())
+        self.assertEqual(['commit', 'tree'], self.reads)
+
+    def test_an_edit_reads_only_the_tree_again(self):
+        self.found()
+        self.write(source(A, B, C5))
+        self.assertEqual(['PhobosTest_B', 'PhobosTest_C'], sorted(c[1] for c in self.found()))
+        self.assertEqual(['commit', 'tree', 'tree'], self.reads)
+
+    def test_a_changed_reader_reads_everything_again(self):
+        from unittest import mock
+        self.found()
+        with mock.patch.object(settings, '_reader_digest', lambda: 'another reader'):
+            self.found()
+        self.assertEqual(['commit', 'tree', 'commit', 'tree'], self.reads)
 
 
 class SettingLabelTests(unittest.TestCase):
@@ -129,8 +195,8 @@ class SettingsHistoryTests(unittest.TestCase):
                                                                      ('bbb', '2026-11-02T10:00:00+11:00', 'second')]),
                             ('_changed_in', changed_in),
                             ('_history_store', lambda root=None: settings.Path(store)),
-                            ('sources_at', lambda revision, root=None: source(A)),
-                            ('sources_now', lambda root=None: source(A, B)),
+                            ('read_commit', lambda revision, root=None: read(source(A))),
+                            ('read_tree', lambda root=None: read(source(A, B))),
                             ('keyed_texts', lambda root=None: {'PhobosTest_SettingB': 'Bees'}),
                             ('window_labels', lambda root=None, progress=None: {'PhobosTest': {'PhobosTest_aaa': 'Ants'}})):
             patcher = mock.patch.object(settings, name, value)

@@ -95,14 +95,74 @@ def project_mods(root=ROOT):
 
 def class_mods(sources_list, root=ROOT):
     """{settings class name: mod folder}, from the project folder each class's file sits in."""
+    return mods_of_paths([class_paths(sources) for sources in sources_list], root)
+
+
+def class_paths(sources):
+    """{settings class name: the file it is written in}."""
+    return {name: cls.path for name, cls in _csharp.read_settings_classes(sources).items()}
+
+
+def mods_of_paths(paths_list, root=ROOT):
+    """class_mods, from what class_paths gave."""
     projects = project_mods(root)
     found = {}
-    for sources in sources_list:
-        for name, cls in _csharp.read_settings_classes(sources).items():
-            parts = Path(cls.path).parts
+    for paths in paths_list:
+        for name, path in paths.items():
+            parts = Path(path).parts
             if len(parts) > 1 and parts[0] == 'src' and parts[1] in projects:
                 found.setdefault(name, projects[parts[1]])
     return found
+
+
+# Reading every C# file at one commit takes seconds, and D'thorga Companion's Mods page asks for each installed mod's commit: eight
+# of them held the page for over two minutes after every edit (the owner's screen note 20261222-173410). So each reading is kept in
+# the kit's cache: a commit's for good, since a commit never changes, and the working tree's until a C# file does.
+READS_CACHE = 'mod-settings-reads'
+
+
+def _reads_store(root=ROOT):
+    """The kept readings (the kit's remembered.Answers); None when the kit is not here, and every reading is then made afresh."""
+    try:
+        _modkit.ensure()
+        from phobos_modkit.remembered import Answers
+    except (_modkit.MissingModKit, ImportError):
+        return None
+    return Answers(READS_CACHE, root)
+
+
+def _reader_digest():
+    """A digest of the code that reads settings: a change to it reads everything again."""
+    digest = hashlib.sha1()
+    for file in (Path(__file__), Path(_csharp.__file__)):
+        digest.update(file.read_bytes())
+    return digest.hexdigest()
+
+
+def _read_once(question, depends, sources, root):
+    """{'document': defaults_document, 'paths': class_paths} of the sources `sources()` gives, kept by what it depends on."""
+    store, depends = _reads_store(root), f'{_reader_digest()} {depends}'
+    kept = store.get(question, depends) if store else None
+    if isinstance(kept, dict) and 'document' in kept and 'paths' in kept:
+        return kept
+    found = sources()
+    read = {'document': defaults_document(sources=found), 'paths': class_paths(found)}
+    if store:
+        store.put(question, depends, read)
+    return read
+
+
+def read_commit(revision, root=ROOT):
+    """Our settings as they were at a commit (_read_once's shape). CalledProcessError when git does not know the revision."""
+    commit = subprocess.run(['git', 'rev-parse', '--verify', '--quiet', '--end-of-options', f'{revision}^{{commit}}'], cwd=root,
+                            capture_output=True, text=True, encoding='utf-8', check=True).stdout.strip()
+    return _read_once(f'commit {commit}', '', lambda: sources_at(commit, root), root)
+
+
+def read_tree(root=ROOT):
+    """Our settings as the working tree has them now (_read_once's shape)."""
+    files = sorted(p for p in Path(root, 'src').rglob('*.cs') if is_source(p.as_posix()))
+    return _read_once('working tree', _files_digest(root, files), lambda: sources_now(root), root)
 
 
 def keyed_texts(root=ROOT):
@@ -124,7 +184,12 @@ def _label_fingerprint(root, tables):
     root = Path(root)
     files = sorted(p for p in Path(root, 'src').rglob('*.cs') if is_source(p.as_posix()))
     files += sorted(Path(root, 'mods').glob('*/**/Languages/*/Keyed/*.xml'))
-    digest = hashlib.sha1(json.dumps(tables, sort_keys=True).encode('utf-8'))
+    return _files_digest(root, files, json.dumps(tables, sort_keys=True))
+
+
+def _files_digest(root, files, also=''):
+    """A digest of files by path, size and time, and of the text `also`."""
+    digest = hashlib.sha1(also.encode('utf-8'))
     for path in files:
         try:
             stat = path.stat()
@@ -196,15 +261,16 @@ def report_changes(argv, out=None):
         print('usage: mod-settings.py changes --since REV [--json]', file=sys.stderr)
         return 2
     try:
-        old_sources = sources_at(argv[1])
-        old = defaults_document(sources=old_sources)
+        old = read_commit(argv[1])
     except subprocess.CalledProcessError as error:
-        print(f'git could not read {argv[1]}: {(error.stderr or "").strip()}', file=sys.stderr)
+        print(f'git could not read {argv[1]}: {(error.stderr or "no such commit").strip()}', file=sys.stderr)
         return 2
-    new_sources = sources_now()
-    found = changes(old, defaults_document(sources=new_sources))
+    new = read_tree()
+    found = changes(old['document'], new['document'])
     if as_json:
-        mods, texts, window = class_mods([new_sources, old_sources]), keyed_texts(), window_labels()
+        # The labels take a second or more to read, so they are read only when there is something to label.
+        mods, texts, window = ((mods_of_paths([new['paths'], old['paths']]), keyed_texts(), window_labels()) if found
+                               else ({}, {}, {}))
         json.dump([{'mod': mods.get(cls), 'class': cls, 'key': key,
                     'label': setting_label(key, texts, window.get(mods.get(cls) or '')), 'what': what,
                     'before': before, 'after': after} for cls, key, what, before, after in found], out)
@@ -275,14 +341,14 @@ def settings_history(root=ROOT, progress=None):
             commits[commit] = _changed_in(commit, root)
             fresh = True
         found += [{'time': when, 'commit': commit, 'subject': subject, **change} for change in commits[commit]]
-    head = sources_at('HEAD', root)
-    now = sources_now(root)
-    mods = class_mods([now, head], root)
+    head = read_commit('HEAD', root)
+    now = read_tree(root)
+    mods = mods_of_paths([now['paths'], head['paths']], root)
     from datetime import datetime, timezone
     when = datetime.now(timezone.utc).isoformat(timespec='seconds')
     found += [{'time': when, 'commit': None, 'subject': None, 'mod': mods.get(cls), 'class': cls, 'key': key, 'what': what,
                'before': before, 'after': after}
-              for cls, key, what, before, after in changes(defaults_document(sources=head), defaults_document(sources=now))]
+              for cls, key, what, before, after in changes(head['document'], now['document'])]
     if fresh:
         kept['format'] = HISTORY_FORMAT
         store.parent.mkdir(parents=True, exist_ok=True)
