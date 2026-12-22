@@ -53,7 +53,8 @@ condition and crew; **Unload** on its row drives that one out, and **Unload all*
 
 **Settings** (Aircraft, Airdrops): **Airdrop landings can hurt and damage** (on); **Vehicles may drop with their crew inside** (off: high
 risk, after the Soviet drops of 1973 and 1976); **Packers' skill decides whether canopies fail** (off); **Other authors' aircraft use
-D'thorga airdrops** (off: replaces the C-17's own, and gives the C-130 and C-295 drops on the world map).
+D'thorga airdrops** (off: replaces the C-17's own, and gives the C-130 and C-295 drops on the world map); **The C-130's and
+C-295's own drops follow D'thorga's wind and landings** (off; shown with their mod).
 
 ### The C-130 and C-295 on the world map
 
@@ -71,6 +72,19 @@ D'thorga Vehicles.
 - **If it cannot drop, the words by the mouse say why.**
 - **It then flies home.** Without the fuel for it, it comes down where it is, as a caravan.
 - **Over a map, use its own Airdrop button**, as before: those drops are its author's.
+
+### The C-130's and C-295's own drops, in the wind
+
+**Off until you turn on The C-130's and C-295's own drops follow D'thorga's wind and landings** (D'thorga Framework's settings, Aircraft,
+Airdrops). It changes only their own Airdrop button's drops over a map. Off, those are exactly as their author made them.
+
+- **Wind scatters what comes down by parachute.** Calm air changes nothing. At 13 kt, a person may land about 7 cells from the line, a vehicle
+  4 and a crate 3. A message tells you as the drop starts.
+- **A drop zone marker near the line halves the scatter**, and more by day.
+- **People can be hurt landing, and vehicles can land hard**, at the same odds as our own drops, while **Airdrop landings can hurt and damage**
+  is on. Ankle braces help. **Anyone inside a dropped vehicle is hurt three times as often**, so get them out first.
+- **Still free, still theirs**: no packed parachutes are needed, and flares, drops without parachutes, prisoners and several passes work as before.
+- **If an update of theirs changes the drop**, this stops by itself and a line under the setting says so.
 
 ## Supply drops from allies
 

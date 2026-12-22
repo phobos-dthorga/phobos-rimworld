@@ -2,7 +2,8 @@
 
 **Status (22 Dec 2026):** studied, and **HD1 is fixed** (Framework 0.854.1, Vehicles 0.171.1; [as built](#hd1-as-built)). The two holds and
 the two airdrops do not clash. HD2, a small fault of the author's, is left to him. **Our world-map drops
-are built** (Framework 0.855.0, Vehicles 0.172.0; [as built](#world-map-drops-as-built)). The answer on his map drops is not built.
+are built** (Framework 0.855.0, Vehicles 0.172.0; [as built](#world-map-drops-as-built)). **Our wind and landings on his map drops are
+built**, as a setting that starts off (Framework 0.857.0; [our rules on his drops](#our-rules-on-his-drops)). No answer waits.
 
 The owner asked for it on 22 Dec 2026: "Go ahead and study the C-130's airdrops beside ours but as a new session". It answers row NM3 of
 the [new-mods review](new-mods-review-2026-12-07.md).
@@ -152,6 +153,8 @@ comes out. It is not lost, but his limit does not count it **[I]**. Our own hold
 
 ## Could our rules apply to his drops?
 
+The study, before the answer. The first two rows are built: [our rules on his drops](#our-rules-on-his-drops).
+
 | Rule | Possible? | What it needs |
 | --- | --- | --- |
 | Wind | Yes | One patch on the private method that releases each load, moving where it lands. In 13 knots a jumper would scatter about 7 cells, against his 2 **[I]** |
@@ -192,6 +195,64 @@ weighing fix, which was the agent's lean; no). Framework 0.855.0, Vehicles 0.172
   aircraft could fly out and drop nothing, with no word. His hold keeps the crew in the vehicle, so it would have happened often.
 - `tests/test_named_holds.py` holds the extension's parts together. Test rows 2978 and 2979.
 
+## Our rules on his drops
+
+Built in Framework 0.857.0 on the owner's answer to card `hd-his-map-drops` of 22 Dec 2026, "Our wind and landings, as a setting" (not
+chosen: leave them to the author; replace them with ours). **Off by default.** The setting is **The C-130's and C-295's own drops follow
+D'thorga's wind and landings**: D'thorga Framework, Aircraft, Airdrops, shown while his mod is on, and live.
+
+### What it does
+
+- **The wind widens his scatter to ours.** Our crews let go upwind for the drift, and what is left is a scatter that grows with it. His line
+  is taken the same way: it is where the loads are meant to land. Nobody is seen drifting (**a simplification**: his loads are drawn
+  straight down, and his aircraft flies his line, not one upwind of it).
+- **Still air changes nothing.** His own 2 cells stay, and ours is worked out as the total, not added on top.
+
+| Wind | A person | A crate | A vehicle |
+| --- | --- | --- | --- |
+| Calm | 2 cells, his | 2 cells, his | 2 cells, his |
+| 5 kt | 3.5 | 2.1 | 2.6 |
+| 13 kt, the limit for parachutes | 6.7 | 3.1 | 4.4 |
+| 24.5 kt | 11.3 | 4.4 | 6.9 |
+
+- **A drop zone marker** within 15 cells halves it, less again by day, and puts up its smoke, as for ours.
+- **Landings, while "Airdrop landings can hurt and damage" is on too**: people take our injury chance (night, wind, heavy kit, first jumps,
+  ankle braces), and get the record and the thought of a jump. A vehicle wears a little and lands hard 2 times in 100. Anyone inside it takes a
+  person's chance three times over: his drops always allow a crew inside, so our crew-inside setting does not stop them.
+- **It says so**: one message as a drop starts, with the wind and how far loads may land from their aim, since his targeter shows no wind.
+
+### What stays his
+
+- His passes, loadmaster, choosing, pictures, prisoners set free on landing, and his own chance of a leg injury for someone who walks badly.
+- **Free parachutes** (not in the owner's answer), so our packer's skill plays no part. **Flares and anything dropped without a parachute** are
+  not touched. **Crates of cargo scatter but are never damaged** [agent's choice: the answer names people and vehicles].
+- **His ejection seats.** Their canopy is built on his parachute and lands through the same method, so ours looks at the exact kind of load.
+
+### How it hooks in
+
+- **Three hooks, by name, on both copies**: the private `ReleaseOne` moves where a load comes down; `Skyfaller_Parachute.Impact` and
+  `Skyfaller_VehicleDrop.Impact` add our risks after his landing. Nothing of his is skipped, nothing is saved, and with the setting off
+  each hook returns at once.
+- **If an update changes any part we read, all of it stands down**, wind and landings together: one line in the log at start, and a line under
+  the setting while it is ticked. `python scripts/check-targets.py` checks all 12 names after an update.
+- **The wind never wastes a pass.** A spot with no open ground within his 5 cells, or no room for the vehicle, is not used; the load keeps his.
+- **One rule of ours is left out**: a person blown onto a roof is moved by his code, so we cannot double their risk for it as we do on ours.
+- The rules are ours and shared: `ParachuteRule`, `ParachuteLanding.LandedByAnother`, and `AuthorDropRule` for what is particular to his.
+  `tests/test_author_drops.py` holds the rest. Test rows 2981 and 2982.
+
+### The questions, and the risk
+
+| Question | Answer |
+| --- | --- |
+| What does it let the player do? | Fly the author's drops under the same weather as our own |
+| What does it stop? | Dropping exactly on a line in a strong wind; landing people and vehicles without any risk |
+| How does it change what they do? | The wind, the hour, a marker and ankle braces matter before a drop |
+| What outside it notices? | The map's wind; a hurt person's record and mood; a message and, by day, a marker's smoke |
+
+**Risk: moderate** [agent's grade]: a person is hurt about 5 times in 1,000 jumps, a vehicle damaged 2 times in 100, and the wind is told
+first. It starts off by the owner's answer, since it hooks private code. **Other factions**: his airdrop is an order only the player gives,
+so nobody else's drops change.
+
 ## The four design questions
 
 For the parts recommended here: the hold weighed and shown, then world-map drops.
@@ -217,11 +278,12 @@ For the parts recommended here: the hold weighed and shown, then world-map drops
 | | Option | Gains | Costs |
 | --- | --- | --- | --- |
 | A | **Leave his drops to the author** | Nothing to maintain; his balance stays his | No wind; free parachutes |
-| B | Our wind and landing rules on his drops, behind a setting that starts off | His drops feel like ours | Hooks on private code he often changes |
+| B | Our wind and landing rules on his drops, behind a setting that starts off (**built**) | His drops feel like ours | Hooks on private code he often changes |
 | C | Replace his drop with ours | One set of rules | Loses his passes, prisoner drops and flares; two flight systems on one aircraft |
 | D | Add our world-map drops beside his | Something new, with no overlap | The loadmaster and parachute questions above |
 
-**Recommended [agent's choice]:** fix HD1, keep A for his map drops, and take D as a later slice.
+**Recommended [agent's choice]:** fix HD1, keep A for his map drops, and take D as a later slice. **The owner took B and D**, each behind a setting
+that starts off.
 
 ## What a next game would need
 
@@ -230,5 +292,5 @@ that a held vehicle must weigh something in its carrier is any game's.
 
 ## Questions for the owner
 
-In `config/decisions.json`: `hd-his-map-drops`. Answered and done: `hd-weigh-hold` (row HD1), `hd-seat-report` (row HD2), `hd-world-drops`
-(option D).
+None waits. Answered and done: `hd-weigh-hold` (row HD1), `hd-seat-report` (row HD2), `hd-world-drops` (option D), `hd-his-map-drops`
+(option B).

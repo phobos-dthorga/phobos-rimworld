@@ -31,6 +31,8 @@
     <!-- Framework 0.721.0 (docs/development/walk-in-machines.md, WR2): the cabin layout rule moved into the core, so a building can have an
          inside; its namespace is kept, and the cabin tests read it as before. -->
     <Compile Include="../../src/PhobosFramework/Rules/CabinLayoutRule.cs" Link="Rules/CabinLayoutRule.cs" />
+    <!-- Framework 0.857.0: the parachute rule, read by the rule for another author's drops (AuthorDropRule). -->
+    <Compile Include="../../src/PhobosFramework/Rules/ParachuteRule.cs" Link="Rules/ParachuteRule.cs" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Phobos.Framework.Rules" />

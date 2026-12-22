@@ -20,7 +20,8 @@ figure. Owner choices, agent defaults and agent choices are labelled as such.
 - **One drop, many aircraft.** Any aircraft whose Def carries `Phobos.VehicleSystems.PhobosAirdropExtension` can drop: people from its
   passenger seats, its cargo in bundles, and vehicles from its hold. The Osprey carries it now; the C-17 does, behind a setting that
   starts **off**; the C-27J does. The C-130 and C-295 do on the world map only, behind the same setting
-  ([their record](c130-airdrops-beside-ours.md#world-map-drops-as-built); Framework 0.855.0).
+  ([their record](c130-airdrops-beside-ours.md#world-map-drops-as-built); Framework 0.855.0). Their author's own drops over a map can follow
+  our wind and landings, behind [a setting of its own](c130-airdrops-beside-ours.md#our-rules-on-his-drops) that starts off (0.857.0).
 - **Two ways to drop.** A **drop pass** (any aircraft, fixed-wing too): it crosses the map in a straight line, releases upwind of the
   target so the wind carries everything onto it, and flies out the far edge and home. A **hover drop** (aircraft that hover): it climbs to
   its drop height where it hovers, drops, and comes back down.

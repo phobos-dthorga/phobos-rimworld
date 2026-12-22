@@ -280,6 +280,8 @@ caravan or depot, a gift). Each load is a `PhobosParachuteFaller`, a skyfaller a
 drift while its drawn height falls, so Combat Extended's CIWS leads and hits it as it does a drop pod. Drift is the Army's D = K x A x V
 at a fifth of its real length (`ParachuteRule`), on the map's wind (`PhobosWind`: Combat Extended's, else ours). `CompPhobosHold`
 carries vehicles off the map behind a ramp. The C-17 flies our pass only (`onlyInDrops`) and only with its setting on.
+`AuthorDrops` puts our wind and landing risks on the C-130's and C-295's own map drops, behind `authorDropsOurRules`, off by default
+(Framework 0.857.0; [our rules on his drops](../c130-airdrops-beside-ours.md#our-rules-on-his-drops)).
 
 ## How it works
 

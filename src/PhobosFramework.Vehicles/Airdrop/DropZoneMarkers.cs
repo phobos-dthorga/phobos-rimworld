@@ -76,7 +76,14 @@ public static class DropZoneMarkers
     /// </summary>
     public static void Smoke(Map map, IntVec3 target)
     {
-        if (Find.TickManager.TicksGame % SmokeEveryTicks != 0 || !target.IsValid || !Daylight(map)) return;
+        if (Find.TickManager.TicksGame % SmokeEveryTicks == 0) Puff(map, target);
+    }
+
+    /// <summary>One puff of the smoke of a marker near this point, by day; nothing where there is none (Framework 0.857.0: on its own for
+    /// another author's drop, a puff a load).</summary>
+    public static void Puff(Map map, IntVec3 target)
+    {
+        if (!target.IsValid || !Daylight(map)) return;
         if (Near(map, target) is not { } marker) return;
         Vector3 loc = marker.TrueCenter();
         if (!loc.ShouldSpawnMotesAt(map)) return;

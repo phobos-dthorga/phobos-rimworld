@@ -647,7 +647,7 @@ Every condition takes `invert`, which turns it round.
 
 **The setting names** `When_Setting`, `Input_Setting` and every other setting field (`setting`, `warnOnlySetting`, `realisticWaterSetting`, `thickensOnlyWithSetting`) take (`VehicleSystemsMod.cs`, `FlagOn`); any other name is a config error naming the Def:
 `accessoriesLoadEngine`, `aircraftEngineFaults`, `aircraftFuel`, `airDefenceSeesAircraft`, `airdropCrewInside`, `airdropLandingRisk`,
-`airdropLapes`, `airdropPackerSkill`, `altitudeHypoxia`, `ammoCookOff`, `assumeBoosterPack`, `avionicsAim`, `batteryFires`,
+`airdropLapes`, `airdropPackerSkill`, `altitudeHypoxia`, `ammoCookOff`, `assumeBoosterPack`, `authorDropsOurRules`, `avionicsAim`, `batteryFires`,
 `blindFlightWarnOnly`, `boilerExplosions`, `brakeFade`, `cabMoods`, `caravanCooking`, `climateControlAll`, `compressorFouling`, `cruiseHeight`,
 `damagedEnginesWeaker`, `driveThroughNight`, `electricLightning`, `enginesStartInTurn`, `exhaustIndoors`, `fireWearOthers`,
 `fireWearUnderFireproof`, `fuelFeedsFire`, `fuelFilters`, `fuelFilterStarves` (on only with `fuelFilters` on too), `fuelGelling`,

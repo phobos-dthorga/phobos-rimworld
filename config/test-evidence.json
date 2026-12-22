@@ -2662,6 +2662,15 @@
       "and drives on once empty": [{"key": "vehicles.route-pump", "variant": "emptied"}]}},
     "539": {"parts": {"a turbine's compressor gets dirty": [{"key": "saved.vehicle-stage.compressorFouling", "variant": "0"}], "a mechanic washes it": ["saved.vehicle-service.PhobosVehicleSystem_CompressorWash"]}},
     "98": {"parts": {"the CIWS kills incoming shells": ["patches.ciws-shell"]}},
+    "2982": {"parts": {
+      "a person lands under the author's canopy": [{"key": "airdrop.author-landed", "variant": "person"}, {"key": "airdrop.author-landed", "variant": "person-hurt"}],
+      "a vehicle lands": [{"key": "airdrop.author-landed", "variant": "vehicle"}, {"key": "airdrop.author-landed", "variant": "vehicle-hard"}]
+    }},
+    "2981": {"parts": {
+      "people scatter": [{"key": "airdrop.author-wind", "variant": "person", "detail": "Hercules_Transport"}, {"key": "airdrop.author-wind", "variant": "person", "detail": "C295_Transport"}],
+      "crates scatter": [{"key": "airdrop.author-wind", "variant": "bundle", "detail": "Hercules_Transport"}, {"key": "airdrop.author-wind", "variant": "bundle", "detail": "C295_Transport"}],
+      "a vehicle scatters": [{"key": "airdrop.author-wind", "variant": "vehicle", "detail": "Hercules_Transport"}, {"key": "airdrop.author-wind", "variant": "vehicle", "detail": "C295_Transport"}]
+    }},
     "2980": {"parts": {
       "It says the satellite is never in view": [{"key": "radio.satellite-windows", "variant": "never-in-view"}]
     }},

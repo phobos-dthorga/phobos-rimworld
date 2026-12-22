@@ -33,32 +33,6 @@
       "asked": "2026-12-21"
     },
     {
-      "id": "hd-his-map-drops",
-      "question": "Should the C-130's and C-295's own parachute drops follow our rules?",
-      "context": "Their drops have no wind, free parachutes, and never hurt a healthy person. Ours drift, use packed parachutes and carry a small risk. The two do not clash. They have no LAPES drop, so our LAPES accidents cannot apply.",
-      "options": [
-        {
-          "id": "leave-to-author",
-          "label": "Leave them to the author",
-          "detail": "His drops stay as he made them, and nothing of ours can break when he updates"
-        },
-        {
-          "id": "rules-setting",
-          "label": "Our wind and landings, as a setting",
-          "detail": "Off by default. His loads scatter with the wind and landings can hurt. It hooks private code he changes often, so updates may break it"
-        },
-        {
-          "id": "replace",
-          "label": "Replace them with ours",
-          "detail": "One set of rules everywhere, but you lose his several passes, prisoner drops and flares, and the aircraft would carry two flight systems"
-        }
-      ],
-      "lean": "leave-to-author",
-      "why": "They work, nothing is lost or doubled, and he updates often",
-      "from": "docs/development/c130-airdrops-beside-ours.md",
-      "asked": "2026-12-22"
-    },
-    {
       "id": "fa-pool-trade-days",
       "question": "How often should a town trade one old vehicle for a new kind?",
       "context": "You chose the slow trade-in on 22 Dec 2026. It is built at one vehicle every 30 days for each town, which is my figure, not yours. A game year is 60 days.",

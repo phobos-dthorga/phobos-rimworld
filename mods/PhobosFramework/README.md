@@ -9,7 +9,7 @@ vehicle real systems**: a battery, an engine that runs hot, oil, tyres and brake
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.856.0, built 22 December 2026 for House D'thorga.
+Version 0.857.0, built 22 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -247,6 +247,7 @@ offers to restart). RimWorld saves only what you change.
 | Aircraft and sling loads | Packers' skill decides whether canopies fail | Parachutes and drop rigs carry the quality of the person who packed them, and a badly packed one can fail: a jumper lands roughly on the reserve, cargo or a vehicle lands hard. Off: canopies never fail | Off |
 | Aircraft and sling loads | Aircraft may pull vehicles out low over a strip (LAPES) | An aircraft built for it (the C-27J) flies a few feet over a clear strip and an extraction chute pulls a vehicle out of its ramp to slide to a stop: no drift, a harder landing, and now and then the aircraft strikes the ground. Off: the order is not offered | On |
 | Aircraft and sling loads | Other authors' aircraft use D'thorga airdrops (the C-17, C-130 and C-295) | The C-17 Globemaster III drops with real parachutes, wind and landings in place of its own airdrop. The C-130 Hercules and C-295 keep their own drops over a map, and can also drop on the world map. Any fault in a drop of D'thorga's is D'thorga's. Off: they work exactly as their authors made them | Off |
+| Aircraft and sling loads | The C-130's and C-295's own drops follow D'thorga's wind and landings (shown with their mod) | Loads these aircraft drop over a map by parachute scatter with the wind, and people and vehicles can land hard at D'thorga's odds. Parachutes stay free; flares, drops without parachutes and the passes stay theirs. An update of theirs may switch it off by itself. Off: their drops are exactly as their author made them | Off |
 | Aircraft and sling loads | The Dead Man's Switch - Expedition's air defence sees aircraft (shown with that mod) | Its radars track aircraft in flight on the world map and may fire; a launch towards a defence asks first | On |
 | Aircraft and sling loads | Chinook, Caracal and Griffon: whose cargo hook (shown with Transport Helicopters) | Ours lifts a vehicle on a sling (11,793 kg on the Chinook, 4,750 kg on the Caracal, 2,000 kg on the Griffon); their author's carries a cargo net of goods or downed people. Ours only, theirs only, or both. **Set down any net before switching theirs off.** Needs a restart | Ours only |
 | Aircraft and sling loads | Chinook, Caracal and Griffon: whose searchlight (the same) | Ours is a searchlight fitting under the nose, switched by hand, drawing on the battery; their author's is aimed by the co-pilot and dazzles. Ours only, theirs only, or both. Needs a restart | Ours only |

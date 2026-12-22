@@ -310,6 +310,10 @@ public class VehicleSystemsSettings : ModSettings
     /// <summary>Other authors' aircraft given our airdrop in XML (the C-17) drop on it, replacing their own (Framework 0.288.0; the owner's card
     /// of 25 Nov 2026: off by default). Their faults while on ours are D'thorga's. Live, for the next flight.</summary>
     public bool stockAircraftAirdrop;
+    /// <summary>The C-130's and C-295's own map airdrops scatter with our wind, and landings can hurt people and land vehicles hard, by our airdrop
+    /// rules (Framework 0.857.0; the owner's answer of 22 Dec 2026: off by default). It hooks their author's private code by name
+    /// (<see cref="AuthorDrops"/>). Live.</summary>
+    public bool authorDropsOurRules;
     /// <summary>A resting caravan's cooks turn its raw food into simple meals at a field kitchen it carries, once a night (Framework 0.121.0;
     /// vehicle-field-kitchen.md; owner, 13 Nov 2026: a setting, on by default). Live.</summary>
     public bool caravanCooking = true;
@@ -499,6 +503,7 @@ public class VehicleSystemsSettings : ModSettings
         "airdropPackerSkill" => airdropPackerSkill,
         "airdropLapes" => airdropLapes,
         "stockAircraftAirdrop" => stockAircraftAirdrop,
+        "authorDropsOurRules" => authorDropsOurRules,
         "caravanCooking" => caravanCooking,
         "trailerWasteDump" => trailerWasteDump,
         "jumpStartNeedsKit" => jumpStartNeedsKit,
@@ -616,6 +621,7 @@ public class VehicleSystemsSettings : ModSettings
         Scribe_Values.Look(ref airdropPackerSkill, "PhobosVehicleSystems_AirdropPackerSkill", false);
         Scribe_Values.Look(ref airdropLapes, "PhobosVehicleSystems_AirdropLapes", true);
         Scribe_Values.Look(ref stockAircraftAirdrop, "PhobosVehicleSystems_StockAircraftAirdrop", false);
+        Scribe_Values.Look(ref authorDropsOurRules, "PhobosVehicleSystems_AuthorDropsOurRules", false);
         Scribe_Values.Look(ref caravanCooking, "PhobosVehicleSystems_CaravanCooking", true);
         Scribe_Values.Look(ref trailerWasteDump, "PhobosVehicleSystems_TrailerWasteDump", true);
         Scribe_Values.Look(ref jumpStartNeedsKit, "PhobosVehicleSystems_JumpStartNeedsKit", true);
@@ -925,6 +931,11 @@ public class VehicleSystemsMod : SettingsBookMod
         if (Settings.airdropPackerSkill) report.On("parachutes can fail by their packer's skill (setting)");
         if (!Settings.airdropLapes) report.Off("low-level extraction (LAPES)", "off (setting)");
         if (Settings.stockAircraftAirdrop) report.On("other authors' aircraft on D'thorga's airdrop; their faults while on it are D'thorga's (setting)");
+        if (Settings.authorDropsOurRules && ModsConfig.IsActive(AuthorDrops.PackageId))
+        {
+            if (AuthorDrops.Hooked) report.On("the C-130's and C-295's own airdrops by our wind and landings (setting)");
+            else report.Off("our wind and landings on the C-130's and C-295's own airdrops", "their author's code has changed");
+        }
         if (Settings.jumpStartNeedsKit) report.On("jump-start leads must be crafted (setting)");
         else report.Off("jump-start leads", "free (setting)");
         if (Settings.assumeBoosterPack) report.On("booster pack assumed on every vehicle (setting)");
@@ -1105,6 +1116,11 @@ public class VehicleSystemsMod : SettingsBookMod
         list.Check("PhobosAirdrop_SettingPackerSkill".Translate(), ref s.airdropPackerSkill, d.airdropPackerSkill, "PhobosAirdrop_SettingPackerSkillDesc".Translate());
         list.Check("PhobosAirdrop_SettingLapes".Translate(), ref s.airdropLapes, d.airdropLapes, "PhobosAirdrop_SettingLapesDesc".Translate());
         list.Check("PhobosAirdrop_SettingStockAircraft".Translate(), ref s.stockAircraftAirdrop, d.stockAircraftAirdrop, "PhobosAirdrop_SettingStockAircraftDesc".Translate());
+        if (ModsConfig.IsActive(AuthorDrops.PackageId))
+        {
+            list.Check("PhobosAirdrop_SettingAuthorDrops".Translate(), ref s.authorDropsOurRules, d.authorDropsOurRules, "PhobosAirdrop_SettingAuthorDropsDesc".Translate());
+            list.Warning(s.authorDropsOurRules && !AuthorDrops.Hooked ? "PhobosAirdrop_SettingAuthorDropsChanged".Translate().ToString() : null);
+        }
         list.Section("PhobosSling_Section".Translate());
         list.Check("PhobosSling_SettingHeat".Translate(), ref s.slingHeatDerating, d.slingHeatDerating, "PhobosSling_SettingHeatDesc".Translate());
         list.Check("PhobosSling_SettingCrew".Translate(), ref s.slingGroundCrew, d.slingGroundCrew, "PhobosSling_SettingCrewDesc".Translate());

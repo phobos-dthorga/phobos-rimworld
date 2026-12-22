@@ -14,6 +14,9 @@
   <PhobosAirdrop_SettingLapesDesc>An aircraft built for it, such as the C-27J Spartan, may fly a few feet over a clear strip and let its extraction parachute pull a vehicle out of the ramp on its platform, to slide to a stop: no wind drift and no parachute to wait for. High risk: the vehicle lands hard more often than by parachute, and now and then the aircraft strikes the ground and damages its landing gear and belly. Off, the order is not offered.</PhobosAirdrop_SettingLapesDesc>
   <PhobosAirdrop_SettingStockAircraft>Other authors' aircraft use D'thorga airdrops (the C-17, C-130 and C-295)</PhobosAirdrop_SettingStockAircraft>
   <PhobosAirdrop_SettingStockAircraftDesc>Other authors' aircraft given D'thorga airdrops in XML, such as the C-17 Globemaster III, drop people, cargo and vehicles with real parachutes, wind and landings, in place of their own airdrop. The C-130 Hercules and C-295 keep their own drops over a map, and can also drop on the world map: on an empty place, or as a gift to a friendly settlement. Off, they work exactly as their authors made them. Any fault in a drop of D'thorga's is D'thorga's, not its author's.</PhobosAirdrop_SettingStockAircraftDesc>
+  <PhobosAirdrop_SettingAuthorDrops>The C-130's and C-295's own drops follow D'thorga's wind and landings</PhobosAirdrop_SettingAuthorDrops>
+  <PhobosAirdrop_SettingAuthorDropsDesc>When these aircraft drop loads over a map, the wind scatters what falls by parachute, wider the stronger it blows and less near a drop zone marker. People can be hurt landing and vehicles can land hard, with whoever is inside them, at the same rates as D'thorga's airdrops and only while Airdrop landings can hurt and damage is on. Parachutes stay free, and drops without parachutes, flares and the passes stay as they are. Off, their drops are exactly as their author made them. If an update of theirs changes the parts this reads, their drops go back to that by themselves. Any fault with this on is D'thorga's, not their author's.</PhobosAirdrop_SettingAuthorDropsDesc>
+  <PhobosAirdrop_SettingAuthorDropsChanged>An update to these aircraft has changed the parts this setting reads, so it does nothing for now: their drops are as their author made them.</PhobosAirdrop_SettingAuthorDropsChanged>
 
   <!-- What it can drop -->
   <PhobosAirdrop_RefuseCannot>{VEHICLE} cannot drop by parachute.</PhobosAirdrop_RefuseCannot>
@@ -66,6 +69,7 @@
   <PhobosAirdrop_MsgHurtLanding>{PERSON} was hurt landing by parachute.</PhobosAirdrop_MsgHurtLanding>
   <PhobosAirdrop_MsgVehicleLanded>{VEHICLE} has landed on its platform.</PhobosAirdrop_MsgVehicleLanded>
   <PhobosAirdrop_MsgVehicleLandedHard>{VEHICLE} landed hard on its platform: {HARM}.</PhobosAirdrop_MsgVehicleLandedHard>
+  <PhobosAirdrop_MsgAuthorWind>The wind is {KNOTS} kt: loads from {VEHICLE} may land up to {CELLS} cells from where they are aimed.</PhobosAirdrop_MsgAuthorWind>
   <PhobosAirdrop_MsgLapesStarted>{VEHICLE} is lining up to pull {LOAD} out low over the strip.</PhobosAirdrop_MsgLapesStarted>
   <PhobosAirdrop_MsgLapesCalledOff>{VEHICLE} has called off its low extraction; the load stays aboard.</PhobosAirdrop_MsgLapesCalledOff>
   <PhobosAirdrop_MsgLapesGoRound>{VEHICLE} came in off the line and is going round to try again.</PhobosAirdrop_MsgLapesGoRound>

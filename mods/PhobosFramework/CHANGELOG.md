@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.857.0] - 2026-12-22 - Draft
+
+Our wind and landings on the C-130's and C-295's own map drops (docs/development/c130-airdrops-beside-ours.md, "Our rules on his drops"), on the owner's card of 22 Dec 2026, "Our wind and landings, as a setting". One setting is added, off by default: "The C-130's and C-295's own drops follow D'thorga's wind and landings", on the Aircraft and sling loads page under Airdrops. Crates scattering but never being damaged, and the message as a drop starts, are the agent's choices.
+
+### Added
+
+- **The C-130's and C-295's own drops over a map can follow our wind and landings**, with a new setting that starts off. Loads under parachutes scatter with the wind, less near a drop zone marker, and a message says how far. People can be hurt landing and vehicles can land hard. Parachutes stay free, and flares, prisoners, several passes and drops without parachutes work as before.
+
+### For modders
+
+- **ParachuteLanding.LandedByAnother** gives people or a vehicle that another mod has just put down by parachute our landing risks, record and thought.
+
+### Save compatibility
+
+- Safe to update mid-game. The setting can be switched at any time.
+
 ## [0.856.0] - 2026-12-22 - Draft
 
 The owner's card fa-pool-new-kinds of 22 Dec 2026, "As replaced, and a slow trade-in" (docs/development/faction-attacks.md, FA37). The 30 days between trades are the agent's figure. No setting is added, removed or given a new default.

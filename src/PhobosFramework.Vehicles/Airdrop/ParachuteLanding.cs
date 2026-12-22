@@ -29,13 +29,42 @@ public static class ParachuteLanding
     /// <summary>Whether landings can hurt and damage now: the player's setting, and not the show-only mode.</summary>
     internal static bool Risky => VehicleSystemsMod.Settings.airdropLandingRisk && !VehicleSystemsMod.Settings.showOnly;
 
+    static bool Night(Map map) => map.skyManager.CurSkyGlow < 0.3f;
+
+    /// <summary>
+    /// Our landing risks for people and vehicles another author's airdrop has just put on the map (Framework 0.857.0; AuthorDrops, behind its
+    /// setting): from our planned heights, under a canopy that opened. The landing itself, its message and its canopies were his.
+    /// </summary>
+    public static void LandedByAnother(List<Pawn> landed, Map map, IntVec3 at)
+    {
+        bool night = Night(map);
+        float knots = PhobosWind.KnotsAt(map, at);
+        foreach (Pawn pawn in landed)
+        {
+            if (!pawn.Spawned || pawn.Dead) continue;
+            bool hurt = false, hard = false;
+            if (pawn is VehiclePawn vehicle)
+            {
+                hard = Risky && Rand.Chance((float)ParachuteRule.HardLandingChance);
+                string? harm = Settle(vehicle, hard, ParachuteRule.HardLandingMetres);
+                CrewDown(vehicle, (float)ParachuteRule.Vehicle.PlannedFeet, night, knots, failed: false);
+                if (hard) SayVehicleLanded(vehicle, hard, harm);
+            }
+            else hurt = PersonDown(pawn, (float)ParachuteRule.Person.PlannedFeet, night, knots, ParachuteRule.Person, moved: false, crewInside: false, failed: false);
+            if (!Seen.On) continue;
+            string variant = (pawn is VehiclePawn ? "vehicle" : "person") + (hard ? "-hard" : hurt ? "-hurt" : "");
+            if (Seen.Wants("airdrop.author-landed", pawn, variant))
+                Seen.Note("airdrop.author-landed", pawn, variant: variant, values: new[] { new KeyValuePair<string, double>("knots", knots) });
+        }
+    }
+
     /// <summary>Lands everything the faller carries where it is now, and leaves its spent canopy or platform.</summary>
     public static void Land(PhobosParachuteFaller faller)
     {
         Map map = faller.Map;
         if (map == null) return;
         IntVec3 at = faller.Position;
-        bool night = map.skyManager.CurSkyGlow < 0.3f;
+        bool night = Night(map);
         float knots = PhobosWind.KnotsAt(map, at);
         ParachuteRule.Figures figures = ParachuteRule.For(faller.load);
         List<Thing> contents = faller.innerContainer.ToList();
@@ -61,7 +90,7 @@ public static class ParachuteLanding
                     LandVehicle(vehicle, map, at, faller, hard, night, knots, figures, failed);
                     break;
                 case Pawn pawn:
-                    offTarget |= LandPerson(pawn, map, at, faller, night, knots, figures, crewInside: false, failed: failed);
+                    offTarget |= LandPerson(pawn, map, at, faller, night, knots, figures, failed);
                     break;
                 default:
                     bundle.Add(thing);
@@ -122,24 +151,30 @@ public static class ParachuteLanding
 
     /// <summary>A person lands: put down, perhaps hurt, a jump on their record and a thought. True when they had to come down off their spot.</summary>
     static bool LandPerson(Pawn pawn, Map map, IntVec3 near, PhobosParachuteFaller faller, bool night, float knots, ParachuteRule.Figures figures,
-        bool crewInside, bool failed = false)
+        bool failed = false)
     {
-        bool moved = false;
-        IntVec3 cell = near;
-        if (!crewInside) cell = OpenCell(map, near, out moved);
-        if (!crewInside && !GenPlace.TryPlaceThing(pawn, cell, map, ThingPlaceMode.Near)) GenSpawn.Spawn(pawn, cell, map);
-        bool hurt = Hurt(pawn, faller.heightFeet, night, knots, figures, moved, crewInside, failed);
+        IntVec3 cell = OpenCell(map, near, out bool moved);
+        if (!GenPlace.TryPlaceThing(pawn, cell, map, ThingPlaceMode.Near)) GenSpawn.Spawn(pawn, cell, map);
+        PersonDown(pawn, faller.heightFeet, night, knots, figures, moved, crewInside: false, failed);
+        // Ours landing among enemies are ready to fight, as the game drafts people from a drop pod in a fight.
+        if (pawn.Faction == Faction.OfPlayer && pawn.drafter != null && GenHostility.AnyHostileActiveThreatToPlayer(map)) pawn.drafter.Drafted = true;
+        return moved;
+    }
+
+    /// <summary>What a landing does to a person already on the ground (or in a vehicle that is): perhaps hurt, a jump on their record, a
+    /// thought, and word of an injury. True when hurt.</summary>
+    static bool PersonDown(Pawn pawn, float heightFeet, bool night, float knots, ParachuteRule.Figures figures, bool moved, bool crewInside, bool failed)
+    {
+        bool hurt = Hurt(pawn, heightFeet, night, knots, figures, moved, crewInside, failed);
         int jumps = (int)(pawn.records?.GetValue(AirdropDefOf.Phobos_Jumps) ?? 0);
         pawn.records?.Increment(AirdropDefOf.Phobos_Jumps);
         pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(hurt ? AirdropDefOf.Phobos_HardLanding : AirdropDefOf.Phobos_JumpedFromAircraft);
-        // Ours landing among enemies are ready to fight, as the game drafts people from a drop pod in a fight.
-        if (!crewInside && pawn.Faction == Faction.OfPlayer && pawn.drafter != null && GenHostility.AnyHostileActiveThreatToPlayer(map)) pawn.drafter.Drafted = true;
         if (hurt && pawn.Faction == Faction.OfPlayer)
         {
             Messages.Message("PhobosAirdrop_MsgHurtLanding".Translate(pawn.LabelShort.Named("PERSON")).Resolve(), pawn, MessageTypeDefOf.NegativeEvent);
         }
         if (Seen.On && jumps < ParachuteRule.NoviceJumps && Seen.Wants("airdrop.novice", pawn)) Seen.Note("airdrop.novice", pawn);
-        return moved;
+        return hurt;
     }
 
     /// <summary>A person landing on a tile with no map (a drop onto the world map): the same risk, a jump on their record and a thought.</summary>
@@ -222,12 +257,18 @@ public static class ParachuteLanding
         bool failed = false)
     {
         if (PutVehicleDown(vehicle, map, near, faller.vehicleRot, hard, failed ? ParachuteRule.FailedCanopyMetres : ParachuteRule.HardLandingMetres, out string? harm)
-            is not { } spot) return;
+            == null) return;
+        CrewDown(vehicle, faller.heightFeet, night, knots, failed);
+        SayVehicleLanded(vehicle, hard, harm);
+    }
+
+    /// <summary>Each person inside a vehicle that has landed takes a person's landing chance several times over.</summary>
+    static void CrewDown(VehiclePawn vehicle, float heightFeet, bool night, float knots, bool failed)
+    {
         foreach (Pawn crew in vehicle.AllPawnsAboard.ToList())
         {
-            if (!crew.Dead) LandPerson(crew, map, spot, faller, night, knots, ParachuteRule.Person, crewInside: true, failed: failed);
+            if (!crew.Dead) PersonDown(crew, heightFeet, night, knots, ParachuteRule.Person, moved: false, crewInside: true, failed);
         }
-        SayVehicleLanded(vehicle, hard, harm);
     }
 
     /// <summary>
@@ -255,9 +296,16 @@ public static class ParachuteLanding
         if (!vehicle.Spawned) return null;
         AirdropSounds.Play(AirdropSounds.PlatformLands, map, spot);
         vehicle.EventRegistry[VehicleEventDefOf.AerialVehicleLanding]?.ExecuteEvents();
-        if (Risky) CompPhobosVehicleSystems.Of(vehicle)?.WearLanding(LandingWearShare);
-        if (hard) harm = SlingDrops.Fall(vehicle, (float)hardMetres);
+        harm = Settle(vehicle, hard, hardMetres);
         return spot;
+    }
+
+    /// <summary>What a platform landing does to a vehicle already on the ground: worn a little, and a fall's harm when <paramref name="hard"/>
+    /// (in words, or null).</summary>
+    static string? Settle(VehiclePawn vehicle, bool hard, double hardMetres)
+    {
+        if (Risky) CompPhobosVehicleSystems.Of(vehicle)?.WearLanding(LandingWearShare);
+        return hard ? SlingDrops.Fall(vehicle, (float)hardMetres) : null;
     }
 
     static void SayVehicleLanded(VehiclePawn vehicle, bool hard, string? harm)

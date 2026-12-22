@@ -173,6 +173,7 @@
     "PhobosVehicleSystems_StockAircraftAirdrop": "Puts other authors' aircraft on our airdrop, taking on their faults; a matter of those mods. Agent's choice of 19 Dec 2026, for the owner to revise.",
     "PhobosVehicleSystems_StockHelicoptersFly": "Whether other authors' helicopters fly over the map; a matter of those mods. Agent's choice of 19 Dec 2026, for the owner to revise.",
     "PhobosVehicleSystems_AmbushChoices": "Whether a convoy is offered a choice when ambushed; an offer, not a difficulty. Agent's choice of 19 Dec 2026, for the owner to revise.",
+    "PhobosVehicleSystems_AuthorDropsOurRules": "Whether the C-130's and C-295's own airdrops follow our wind and landings; a matter of that mod, hooking its private code. Agent's choice of 22 Dec 2026, for the owner to revise.",
     "PhobosVehicleSystems_AutoLights": "Lights switching themselves; a convenience. Agent's choice of 19 Dec 2026, for the owner to revise.",
     "PhobosVehicleSystems_AvionicsAim": "Avionics helping aim; a detail of the systems, best judged once aircraft fly. Agent's choice of 19 Dec 2026, for the owner to revise.",
     "PhobosVehicleSystems_BayTrips": "Vehicles taking themselves to a repair bay; a convenience whose triggers need a bay to judge. Agent's choice of 19 Dec 2026, for the owner to revise.",
