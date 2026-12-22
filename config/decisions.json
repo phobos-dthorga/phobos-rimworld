@@ -64,32 +64,6 @@
       "asked": "2026-12-22"
     },
     {
-      "id": "hd-weigh-hold",
-      "question": "Should a vehicle in the C-130's or C-295's hold weigh what it really weighs, and show in our Hold tab?",
-      "context": "Today our engine model flies both aircraft as if the hold were empty, whatever is in it. That is our fault, not the author's. The C-17 is already right. Your newest save has neither aircraft.",
-      "options": [
-        {
-          "id": "weigh-and-show",
-          "label": "Weigh it and show it",
-          "detail": "Heavy vehicles burn more fuel and lower the cruising height; a very heavy one may be refused a route over high mountains. The Hold tab appears, and refuses to unload in the air"
-        },
-        {
-          "id": "weigh-only",
-          "label": "Weigh it, without the tab",
-          "detail": "The same weight; you keep using the author's own button to unload"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it",
-          "detail": "Vehicles in these two holds keep costing nothing to carry"
-        }
-      ],
-      "lean": "weigh-and-show",
-      "why": "It is a fault, the C-17 already works this way, and one line in each loadout brings both; the in-air check is a small addition",
-      "from": "docs/development/c130-airdrops-beside-ours.md",
-      "asked": "2026-12-22"
-    },
-    {
       "id": "hd-his-map-drops",
       "question": "Should the C-130's and C-295's own parachute drops follow our rules?",
       "context": "Their drops have no wind, free parachutes, and never hurt a healthy person. Ours drift, use packed parachutes and carry a small risk. The two do not clash. They have no LAPES drop, so our LAPES accidents cannot apply.",

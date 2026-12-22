@@ -87,6 +87,13 @@
          A tank in each wing feeds the engines under it, with a cross-feed (authored layout). -->
     <intakeDebris>0.4</intakeDebris>
     <sideTanks>true</sideTanks>
+    <!-- The vehicle in its hold is kept in its author's own comp, outside the cargo: it counts as carried weight and shows on the Hold tab, as
+         the C-17's do (Vehicles 0.171.1; docs/development/c130-airdrops-beside-ours.md, HD1). Two names for one hold: Supplemental Framework
+         swaps the C-130 mod's comp for its own copy at start-up, unless that is switched off in its settings. Only one is ever there. -->
+    <heldMassComps>
+      <li>VTOLSupplemental.Roles.CompVehicleBay</li>
+      <li>C130Hercules.CompVehicleBay</li>
+    </heldMassComps>
     <selector>
       <vehicleDefs>
         <li>Hercules_Transport</li>
@@ -283,6 +290,13 @@
     <engineOutYaw>0.2</engineOutYaw>
     <intakeDebris>0.4</intakeDebris>
     <sideTanks>true</sideTanks>
+    <!-- The vehicle in its hold is kept in its author's own comp, outside the cargo: it counts as carried weight and shows on the Hold tab, as
+         the C-17's do (Vehicles 0.171.1; docs/development/c130-airdrops-beside-ours.md, HD1). Two names for one hold: Supplemental Framework
+         swaps the C-130 mod's comp for its own copy at start-up, unless that is switched off in its settings. Only one is ever there. -->
+    <heldMassComps>
+      <li>VTOLSupplemental.Roles.CompVehicleBay</li>
+      <li>C130Hercules.CompVehicleBay</li>
+    </heldMassComps>
     <selector>
       <vehicleDefs>
         <li>C295_Transport</li>

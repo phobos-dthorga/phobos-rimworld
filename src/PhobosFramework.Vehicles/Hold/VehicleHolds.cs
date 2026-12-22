@@ -11,7 +11,7 @@ namespace Phobos.VehicleSystems;
 /// 10 Dec 2026, after a HEMTT in the C-17 could be seen nowhere but one inspect line and came out only with everything else; the owner's
 /// card the same day, "a whole new tab"; docs/development/vehicle-hold-tab.md). The holds: ours (<see cref="CompPhobosHold"/>), and any
 /// other mod's comp named by the design's airdrop extension (holdComps) or its loadout (heldMassComps), read by name, such as the
-/// C-17's CompC17Airlifter. The Hold tab presents; this decides.
+/// C-17's CompC17Airlifter and the C-130's and C-295's CompVehicleBay. The Hold tab presents; this decides.
 /// </summary>
 public static class VehicleHolds
 {
@@ -68,12 +68,13 @@ public static class VehicleHolds
         return carrier.Position + new IntVec3(back.x * reach, 0, back.z * reach);
     }
 
-    /// <summary>Why nothing can be put out of its holds now, or null.</summary>
+    /// <summary>Why nothing can be put out of its holds now, or null. In the air by any flight, not only ours (Framework 0.854.1): the C-130
+    /// and C-295 fly over the map on their own framework's flight, still spawned, and would have set a vehicle down beneath them.</summary>
     public static string? UnloadRefusal(VehiclePawn carrier)
     {
         NamedArgument who = carrier.LabelShort.Named("VEHICLE");
         if (!Held(carrier).Any()) return "PhobosHold_RefuseEmpty".Translate(who).Resolve();
-        if (!carrier.Spawned || FlightRegistry.InAir(carrier)) return "PhobosHold_RefuseNotOnGround".Translate(who).Resolve();
+        if (!carrier.Spawned || OnMapFlight.Airborne(carrier)) return "PhobosHold_RefuseNotOnGround".Translate(who).Resolve();
         if (carrier.Faction != Faction.OfPlayer) return "PhobosHold_RefuseNotYours".Translate(who).Resolve();
         return null;
     }
@@ -101,7 +102,7 @@ public static class VehicleHolds
         load.holdingOwner.Remove(load);
         GenSpawn.Spawn(load, spot, map, facing, WipeMode.Vanish);
         CarriedLoads.Changed(carrier);
-        Seen.Note("vehicle.hold", carrier, variant: "unloaded");
+        Seen.Note("vehicle.hold", carrier, carrier.def.defName, "unloaded");
         if (say) Messages.Message("PhobosHold_MsgUnloaded".Translate(load.LabelShort.Named("LOAD"), carrier.LabelShort.Named("VEHICLE")).Resolve(),
             load, MessageTypeDefOf.SilentInput, historical: false);
         return true;

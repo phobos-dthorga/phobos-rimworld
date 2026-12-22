@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.171.1] - 2026-12-22 - Draft
+
+Needs D'thorga Framework 0.854.1. Fault HD1 (docs/development/c130-airdrops-beside-ours.md), on the owner's card of 22 Dec 2026, "Weigh it and show it". No setting is added, removed or given a new default.
+
+### Fixed
+
+- **A vehicle in the C-130's or C-295's hold now has its real weight.** They flew as if the hold were empty. With every engine running most loads change nothing you will notice; with an engine out, a heavy one can bring the aircraft lower, burn more fuel and close a route over high mountains. Needs Transport Aircraft: C-130 Hercules.
+- **The C-130 and C-295 have a Hold tab**, showing the vehicle aboard with its weight, fuel, condition and crew. Unload drives it out behind the ramp, on the ground only. Their own load and unload buttons are unchanged.
+
+### Save compatibility
+
+- Safe to update mid-game. A vehicle already in the hold is weighed at once.
+
 ## [0.171.0] - 2026-12-22 - Draft
 
 The owner's request of 22 Dec 2026: Potemkin Villager's Apache and Alligator brought in line with our other aircraft, and every third-party vehicle checked (docs/development/attack-helicopters.md). The Alligator's gearbox limit, both radars' figures and the raid tiers are the agent's, for the owner to revise. No setting is added, removed or given a new default.

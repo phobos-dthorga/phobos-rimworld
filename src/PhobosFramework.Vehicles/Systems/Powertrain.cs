@@ -230,8 +230,11 @@ public sealed class Powertrain
     /// <summary>The heaviest the aircraft is built to be, kilograms: empty, full cargo, full fuel (the hover rule's and the cruising
     /// height's reference weight).</summary>
     /// <summary>Its heaviest: empty, full cargo and full fuel. A fitted kit's weight is part of the payload (its node takes the same off the cargo
-    /// room), so it is added back here and the heaviest stays the same (Framework 0.150.0).</summary>
-    public double MaxGrossKg() => KerbKg + comp.Vehicle.GetStatValue(VehicleStatDefOf.CargoCapacity) + KitKg + fuelKgFull;
+    /// room), so it is added back here and the heaviest stays the same (Framework 0.150.0).
+    /// <para>The cargo room is read from the stat handler, not VehiclePawn.GetStatValue (Framework 0.854.1): the C-130's and C-295's mods patch
+    /// that method to take the vehicle in the hold off the room left, and what an aircraft is built to lift does not change with its load.
+    /// HeldMass already weighs that vehicle, so it would count twice. The method does nothing else than ask the handler.</para></summary>
+    public double MaxGrossKg() => KerbKg + comp.Vehicle.statHandler.GetStatValue(VehicleStatDefOf.CargoCapacity) + KitKg + fuelKgFull;
 
     /// <summary>Fitted armour and weapon kits, carried as cargo (owner, 19 Nov 2026: "weight counts like cargo").</summary>
     double KitKg => comp.Vehicle.GetStatValue(AircraftUpgradeDefOf.Phobos_KitKilograms);

@@ -175,6 +175,19 @@ comes out on landing. **Its Hold tab lists them**, with their weight (which the 
 **Unload** on a row drives that one out behind the tail, and **Unload all** puts out every vehicle. The C-17's own **Unload cargo**
 still empties everything at once, people and goods too.
 
+**The C-130 and C-295 show the vehicle in their hold on the same tab**, once they have their own Cargo Configuration and Vehicle Airlift
+upgrade. Load it with their own button; **Unload** on the tab works only on the ground. **What its weight costs**, with a full tank:
+
+| Aircraft and load | All engines running | Half the engines out |
+| --- | --- | --- |
+| C-130, 15-tonne vehicle | Nothing: it can still climb to about 9,400 m | Climbs to about 6,000 m; 1% more fuel |
+| C-130, 21-tonne Fossor | Nothing: about 8,800 m | About 5,300 m; 5% more fuel |
+| C-295, 8-tonne vehicle | Nothing: about 8,200 m | About 4,600 m; 8% more fuel |
+| C-295, 21-tonne Fossor | About 4,900 m; 7% more fuel | About 1,100 m: most hills close the route |
+
+Both like to cruise at 6,100 m, and need 600 m to spare over mountains. The Fossor is three cells wide, so it goes aboard only with the
+wide-vehicle setting of Supplemental Framework for VTOL Vehicle.
+
 ### Holding station
 
 **Hold station over...** on an aircraft in flight: it flies to a place and circles until its fuel allows only the way home, then

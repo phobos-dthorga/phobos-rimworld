@@ -112,4 +112,4 @@ Read against the designs under way, 22 Dec 2026. Each note sits in the row its s
   vehicles are rolled from now on.
 
 - **The C-130's hold and airdrops beside ours** (NM3 in the [new-mods review](new-mods-review-2026-12-07.md)): studied
-  the same day, and they do not clash ([the record](c130-airdrops-beside-ours.md)); its four cards wait.
+  the same day, and they do not clash ([the record](c130-airdrops-beside-ours.md)); a held vehicle weighs there since Vehicles 0.171.1.

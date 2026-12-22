@@ -2661,6 +2661,11 @@
       "and drives on once empty": [{"key": "vehicles.route-pump", "variant": "emptied"}]}},
     "539": {"parts": {"a turbine's compressor gets dirty": [{"key": "saved.vehicle-stage.compressorFouling", "variant": "0"}], "a mechanic washes it": ["saved.vehicle-service.PhobosVehicleSystem_CompressorWash"]}},
     "98": {"parts": {"the CIWS kills incoming shells": ["patches.ciws-shell"]}},
+    "2975": {"parts": {
+      "the vehicle is weighed": [{"key": "vehicles.held-mass", "detail": "Hercules_Transport", "expect": {"kilograms": "> 100"}}, {"key": "vehicles.held-mass", "detail": "C295_Transport", "expect": {"kilograms": "> 100"}}],
+      "the Hold tab shows": [{"key": "vehicle.hold-tab", "variant": "other", "detail": "Hercules_Transport"}, {"key": "vehicle.hold-tab", "variant": "other", "detail": "C295_Transport"}],
+      "the tab puts it out": [{"key": "vehicle.hold", "variant": "unloaded", "detail": "Hercules_Transport"}, {"key": "vehicle.hold", "variant": "unloaded", "detail": "C295_Transport"}]
+    }},
     "2974": {"parts": {
       "one of its guns hits a load": ["patches.ciws-parachute"],
       "the load comes down hit": [{"key": "airdrop.intercepted", "variant": "shredded"}, {"key": "airdrop.intercepted", "variant": "holed"}]

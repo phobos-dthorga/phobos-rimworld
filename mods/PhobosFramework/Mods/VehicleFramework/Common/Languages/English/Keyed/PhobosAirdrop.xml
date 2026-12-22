@@ -117,7 +117,7 @@
   <PhobosHold_TabTitle>The hold of {VEHICLE}</PhobosHold_TabTitle>
   <PhobosHold_TabWeightOf>Carrying {KILOGRAMS} of {LIMIT} kg.</PhobosHold_TabWeightOf>
   <PhobosHold_TabWeight>Carrying {KILOGRAMS} kg.</PhobosHold_TabWeight>
-  <PhobosHold_TabCounts>Vehicles in the hold count toward its weight, so it climbs slower and burns more, but they are not listed in the Cargo tab.</PhobosHold_TabCounts>
+  <PhobosHold_TabCounts>Vehicles in the hold count toward its weight, which lowers how high it can climb, but they are not listed in the Cargo tab.</PhobosHold_TabCounts>
   <PhobosHold_TabLoad>Load a vehicle</PhobosHold_TabLoad>
   <PhobosHold_TabUnloadAll>Unload all</PhobosHold_TabUnloadAll>
   <PhobosHold_TabOwnLoading>Vehicles go aboard by its own loading order, on its buttons; this tab shows what is aboard and puts vehicles out one at a time.</PhobosHold_TabOwnLoading>

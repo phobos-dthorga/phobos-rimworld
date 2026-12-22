@@ -1,7 +1,8 @@
 # The C-130's hold and airdrops beside ours (22 Dec 2026)
 
-**Status (22 Dec 2026):** a study; no code or Def changed. The two holds and the two airdrops do not clash. One fault of ours was found
-(HD1) and one small one of the author's (HD2). Four cards wait for the owner.
+**Status (22 Dec 2026):** studied, and **HD1 is fixed** (Framework 0.854.1, Vehicles 0.171.1; [as built](#hd1-as-built)). The two holds and
+the two airdrops do not clash. HD2, a small fault of the author's, is left to him. The answers on his map drops and on ours over the world
+map are not built.
 
 The owner asked for it on 22 Dec 2026: "Go ahead and study the C-130's airdrops beside ours but as a new session". It answers row NM3 of
 the [new-mods review](new-mods-review-2026-12-07.md).
@@ -20,10 +21,10 @@ inference. Nothing here was watched in the game. Decompiles stay in `.local/` an
 - **Nothing is lost, doubled or refused between his hold and ours.** NM3 inferred that both change Vehicle Framework's crew and cargo
   lists. They do not: no method where both change the same list was found.
 - **There is no LAPES drop in his mods.** NM3 said there was; that was wrong. Our LAPES accident rule has nothing of his to apply to.
-- **HD1, a fault of ours: a vehicle in his hold weighs nothing in our engine model.** The C-130 and C-295 have flown as if the hold were
-  empty since our loadouts gave them engines (Vehicles 0.160.0, 17 Dec 2026). The C-17 had the same fault, and its loadout fixes it.
-- **Our Hold tab does not appear on his aircraft.** Do not simply switch it on: its Unload button does not know his flight, and would
-  set the vehicle on the ground under an aircraft in the air. No player can meet this today, since the tab is not there.
+- **HD1, a fault of ours, fixed: a vehicle in his hold weighed nothing in our engine model.** The C-130 and C-295 flew as if the hold were
+  empty from our loadouts gave them engines (Vehicles 0.160.0, 17 Dec 2026) to 0.171.1. The C-17 had the same fault, and its loadout fixes it.
+- **Our Hold tab now appears on his aircraft**, and its Unload knows his flight, so nothing is set down under an aircraft in the air.
+- **The weight costs less than this study first said**: with every engine running, almost nothing ([the figures](#what-the-weight-costs)).
 - **His drops are kinder than ours**: no wind, free parachutes, and a healthy person is never hurt.
 - **His drops work only over an open map.** Ours can also drop on the world map, so ours could be added there without touching his.
 
@@ -102,7 +103,7 @@ Only his mods patch `VehiclePawn.GetStatValue` (cargo capacity) and `VehicleRole
 
 ## What our Hold tab shows [code]
 
-Nothing: the tab is added only where a design has our hold, or names another mod's in its airdrop extension or loadout. His own button
+Before the fix, nothing: the tab is added only where a design has our hold, or names another mod's in its airdrop extension or loadout. His own button
 and inspect line show the vehicle.
 
 **HD1 and the tab share one switch.** Naming both of his bay types in the loadout's `heldMassComps`, as the C-17's does, makes the engine
@@ -113,9 +114,38 @@ model weigh the vehicle and also shows the tab. A fix therefore needs three part
 3. `Powertrain.MaxGrossKg` ignoring what his bay takes off the cargo capacity. It uses the capacity left after his cut, so a held vehicle
    already lowers our heaviest weight for the aircraft by his small figure. With the real weight added, it would count twice.
 
-**What the player would notice:** a heavy vehicle burns more fuel and lowers the cruising height, and a very heavy one could be refused a
-leg over high mountains. Empty C-130, half its fuel and a Fossor come to about 66 tonnes, against our heaviest of about 64. How his on-map
-flight behaves at such a weight was not studied.
+### HD1 as built
+
+Built on the owner's card `hd-weigh-hold` of 22 Dec 2026, "Weigh it and show it" (not chosen: weigh it without the tab; leave it).
+
+- **Both loadouts name both bay types.** Only one is ever on an aircraft, so nothing counts twice.
+- **`VehicleHolds.UnloadRefusal` asks `OnMapFlight.Airborne`**: our flight first, then his. The Osprey, C-27J and C-17 answer as before.
+- **`Powertrain.MaxGrossKg` reads the cargo room from Vehicle Framework's stat handler** [agent's choice, instead of adding his figure
+  back]. His cut is a patch on `VehiclePawn.GetStatValue`, which only passes the handler's figure on, and only his two mods patch it
+  (`query-patches.py`, 22 Dec 2026). So both copies are covered with nothing of his looked up, and every other aircraft reads as before.
+- **Unloading from our tab leaves his bay right** [code]. Every 60 ticks he looks at what the bay holds and corrects the cargo room, so
+  after our Unload it is right within a second of play (not while paused). His loading steps cannot clash: while a vehicle is on its way
+  in or out, his bay is empty, so our tab has nothing to unload.
+- **His on-map flight takes no account of weight** [code], ours or his. A very heavy aircraft takes off, flies and lands as an empty one.
+  His launch check compares the cargo with the room left, by Vehicle Framework's figures.
+- **Left as it is:** his own button also refuses while the aircraft taxies or its engines spool up or down; ours refuses only in the air.
+- `tests/test_named_holds.py` holds the three parts together. Test rows 2975 and 2976.
+
+#### What the weight costs
+
+Our cruising rule with the aircraft's real figures, 250 kg of crew, and the airlift upgrade's 9,000 kg (C-130) or 5,100 kg (C-295) of
+cargo room. Both cruise at 6,100 m. A route needs the ceiling 600 m above the highest mountain on it.
+
+| Aircraft, load, fuel | All engines | Half the engines |
+| --- | --- | --- |
+| C-130, 15 t, full | Ceiling 9,400 m; no extra fuel | 5,965 m; 1% more fuel for the distance |
+| C-130, Fossor (21.3 t), half | 9,800 m; none | 6,400 m; none |
+| C-130, Fossor, full | 8,800 m; none | 5,300 m; 5% more |
+| C-295, 8 t, full | 8,200 m; none | 4,600 m; 8% more |
+| C-295, Fossor, full | 4,900 m; 7% more | 1,100 m; 30% more, and most hills close the route |
+
+**This corrects the card and the first version of this record**, which said a heavy vehicle burns more fuel and lowers the cruising height.
+It does so only where the ceiling comes below 6,100 m. The Fossor is three cells wide, so it needs his wide-vehicle setting, off by default.
 
 **Our own trailers:** a vehicle driven into his bay takes along the trailer of ours it tows, held by the hitch, and sets it down when it
 comes out. It is not lost, but his limit does not count it **[I]**. Our own hold refuses this.
@@ -143,7 +173,7 @@ For the parts recommended here: the hold weighed and shown, then world-map drops
 | Question | Answer |
 | --- | --- |
 | What does it let the player do? | See and unload a held vehicle in the same tab as every other aircraft; supply a caravan, depot or friendly town from a C-130 |
-| What does it stop? | Hauling a heavy machine at no cost in fuel or height; dropping on the world map without packed parachutes |
+| What does it stop? | Hauling a heavy machine over high mountains on failing engines; dropping on the world map without packed parachutes |
 | How does it change what they do? | Weight and route matter when airlifting; the C-130 becomes a supply aircraft away from home |
 | What outside it notices? | Fuel use and route planning; a town receives a gift; a depot or caravan appears on the world map |
 
@@ -153,7 +183,7 @@ For the parts recommended here: the hold weighed and shown, then world-map drops
 
 | # | Whose | Fault | Suggested |
 | --- | --- | --- | --- |
-| HD1 | Ours | A vehicle in the C-130's or C-295's hold weighs nothing in our engine model | Fix, with the three parts above (card `hd-weigh-hold`) |
+| HD1 | Ours | A vehicle in the C-130's or C-295's hold weighed nothing in our engine model | **Fixed** (Framework 0.854.1, Vehicles 0.171.1) |
 | HD2 | His | With both of the C-295's Anomaly upgrades fitted it has 7 passenger seats instead of 8: the seat patch is in both of his mods, and his framework's take-over does not remove the first | **Left to him** (owner, 22 Dec 2026, card `hd-seat-report`: "Leave it"): no report is drafted |
 
 ## Options
@@ -174,4 +204,4 @@ that a held vehicle must weigh something in its carrier is any game's.
 
 ## Questions for the owner
 
-In `config/decisions.json`: `hd-weigh-hold`, `hd-his-map-drops`, `hd-world-drops`. Answered and done: `hd-seat-report` (row HD2).
+In `config/decisions.json`: `hd-his-map-drops`, `hd-world-drops`. Answered and done: `hd-weigh-hold` (row HD1), `hd-seat-report` (row HD2).

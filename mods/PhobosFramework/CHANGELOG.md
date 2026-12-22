@@ -4,6 +4,23 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.854.1] - 2026-12-22 - Draft
+
+The Framework's half of fault HD1 (docs/development/c130-airdrops-beside-ours.md), on the owner's card of 22 Dec 2026, "Weigh it and show it"; D'thorga Vehicles 0.171.1 is the other half. No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The Hold tab never unloads a vehicle from an aircraft in the air**, whichever mod flies it. Unload is greyed until it is on the ground.
+- **The Hold tab says what the weight does**: it lowers how high the aircraft can climb. It used to say that it always burns more fuel.
+
+### For modders
+
+- **An aircraft's heaviest weight no longer falls when a mod takes a held vehicle off its cargo room** by patching VehiclePawn.GetStatValue. The vehicle is already weighed through heldMassComps, so it counted twice.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.854.0] - 2026-12-22 - Draft
 
 The owner's request of 22 Dec 2026: Potemkin Villager's Apache and Alligator brought in line with our other aircraft, and every third-party vehicle checked (docs/development/attack-helicopters.md). No setting is added, removed or given a new default.

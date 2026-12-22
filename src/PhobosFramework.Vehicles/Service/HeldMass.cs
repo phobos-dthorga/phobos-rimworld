@@ -26,7 +26,7 @@ public static class HeldMass
             if (held == null) continue;
             for (int j = 0; j < held.Count; j++) total += Of(held[j]);
         }
-        if (total > 0 && Seen.Wants("vehicles.held-mass", vehicle)) Seen.Note("vehicles.held-mass", vehicle, null, null,
+        if (total > 0 && Seen.Wants("vehicles.held-mass", vehicle)) Seen.Note("vehicles.held-mass", vehicle, vehicle.def.defName, null,
             new[] { new KeyValuePair<string, double>("kilograms", total) });
         return total;
     }

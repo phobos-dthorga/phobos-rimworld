@@ -16,15 +16,15 @@ held vehicle's weight counts: it does (below).
 
 - **A Hold tab** on every vehicle design with a hold, added at start-up (`VehicleSystems`): ours (`CompPhobosHold`: the Osprey, the
   C-27J), and any other mod's comp named by the design's airdrop extension (`holdComps`) or loadout (`heldMassComps`), read by name. Today
-  that is the C-17's `CompC17Airlifter`. It shows only for the player's vehicles.
+  that is the C-17's `CompC17Airlifter`, and the C-130's and C-295's `CompVehicleBay` (22 Dec 2026). It shows only for the player's vehicles.
 - It lists each vehicle aboard: its picture, name, weight, fuel, condition and crew aboard, with an **Unload** button on each row. Across
   the top are **Unload all** and, for our own hold, **Load a vehicle** (which starts the same pick-a-vehicle-behind-the-ramp order the bar
   button gave). A refused button is greyed, with its reason beside it.
 - **Unloading** (`VehicleHolds.PutOut`): the vehicle drives out behind the ramp, facing away, onto the nearest clear spot within 20 cells.
   Roofed ground will do, so a carrier in a hangar can unload; a slung load set down from the air still needs open sky. If no spot is
-  found, the vehicle stays aboard and a message says so.
+  found, the vehicle stays aboard and a message says so. **Never in the air, by any mod's flight** (Framework 0.854.1).
 - **The weight**: a held vehicle already counted. Our hold is a carried load (`IVehicleCarriedLoad`), and the C-17's hold is weighed
-  through its loadout's `heldMassComps` (Framework 0.254.0), so a laden carrier climbs slower and burns more. Vehicle Framework's "Mass
+  through its loadout's `heldMassComps` (Framework 0.254.0), so a laden carrier cannot climb as high, and burns more where that brings it down. Vehicle Framework's "Mass
   carried" in the Cargo tab counts only the cargo itself, so the tab says the weight counts.
 - The C-17's own buttons (Mode, Load inside, Unload cargo) are untouched. Its Unload cargo still empties everything at once, people and
   goods too.

@@ -178,4 +178,25 @@ public class CruiseRuleTests
         CruiseLeg leg = CruiseRule.Leg(CruiseLift.Jet, 7000, 3000, 1, 1, NoOxygenLine, CruiseRule.FollowingFloor(4000, double.NaN), low: true);
         Assert.Equal(CruiseLimit.Refused, leg.Limit);
     }
+
+    [Fact]
+    public void AVehicleInTheHoldLowersTheCeilingByItsWeight()
+    {
+        // The C-130 (HD1, docs/development/c130-airdrops-beside-ours.md): 34,382 kg empty, 9,000 kg of cargo room, 20,400 kg of fuel, a published
+        // ceiling of 10,060 m and a 6,100 m cruise. A Fossor in its hold weighs 21,300 kg.
+        const double empty = 34382, room = 9000, fuel = 20400, fossor = 21300;
+        double heaviest = empty + room + fuel;
+        double Ceiling(double load, double engines) => CruiseRule.CeilingNow(10060, (empty + fuel + load) / heaviest, engines);
+        Assert.Equal(CruiseRule.HighestMetres, Ceiling(0, 1), 0);
+        Assert.InRange(Ceiling(fossor, 1), 8750, 8900);
+        // Four engines carry it at the height it was built for, at no cost in fuel; on two, full of fuel, it is brought down and burns more.
+        CruiseLeg four = CruiseRule.Leg(CruiseLift.Propeller, 6100, 10060, (empty + fuel + fossor) / heaviest, 1, NoOxygenLine, 300);
+        Assert.Equal(CruiseLimit.Design, four.Limit);
+        CruiseLeg two = CruiseRule.Leg(CruiseLift.Propeller, 6100, 10060, (empty + fuel + fossor) / heaviest, 0.5, NoOxygenLine, 300);
+        Assert.Equal(CruiseLimit.Ceiling, two.Limit);
+        Assert.InRange(two.HeightMetres, 5200, 5400);
+        Assert.InRange(two.FuelPerDistance, 1.03, 1.06);
+        // Counted twice (the room cut by the load as well), it would have been held lower than it is.
+        Assert.True(CruiseRule.CeilingNow(10060, (empty + fuel + fossor) / (heaviest - 760), 1) < Ceiling(fossor, 1));
+    }
 }

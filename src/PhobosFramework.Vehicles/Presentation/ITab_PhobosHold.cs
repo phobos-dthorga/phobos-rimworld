@@ -82,7 +82,7 @@ public class ITab_PhobosHold : KitTab
             rowY += RowHeight;
         }
         scroll.End(rowY);
-        if (Seen.Wants("vehicle.hold-tab", carrier)) Seen.Note("vehicle.hold-tab", carrier, variant: ours != null ? "ours" : "other");
+        if (Seen.Wants("vehicle.hold-tab", carrier)) Seen.Note("vehicle.hold-tab", carrier, carrier.def.defName, ours != null ? "ours" : "other");
     }
 
     /// <summary>One held vehicle: its picture, name, figures and crew, and its Unload button. True when Unload was pressed.</summary>
