@@ -32,8 +32,10 @@ More Injuries and Medical Surgery Expanded 2 were not re-checked for this regist
   skips a destroyed pipe network, which none of rows 8-11 depends on.
 
 - **InterRim Ballistic Missile has been handed on** (22 Dec 2026): an unofficial 1.7 fork, made with the original author's permission,
-  is maintained ([the review](mods-without-1.7-2026-12-22.md)). Rows 7, 16 and 32 were written for the original, which the owner
-  plays; "may be permanent in practice" holds only while they do. Whether the fork has the same faults is not known.
+  is maintained ([the review](mods-without-1.7-2026-12-22.md)). Rows 7, 16 and 32 were written for the original. **The fork
+  has the same three faults** (its `IRBM.dll` changes no method body), so they stay on either copy. Card `mw-irbm-move` waits.
+- **Trains of the Rim and Spaceship Turret Hull count as abandoned** (owner, 22 Dec 2026), so a fault met in either is ours to patch and
+  gets a row here. None is known today.
 
 ## Temporary: comes out when the author fixes it
 

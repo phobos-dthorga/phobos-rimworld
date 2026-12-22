@@ -1,7 +1,14 @@
 # Mods we tie into that do not declare RimWorld 1.7 (22 Dec 2026)
 
-**Status (22 Dec 2026):** review only, no code changed. Three choices wait as cards (`mw-irbm-fork`, `mw-trains-fork`,
-`mw-abandoned`).
+**Status (22 Dec 2026, evening):** the owner answered all three cards, and the IRBM fork is now checked ([below](#the-fork-checked)). No
+code changed. One card waits: `mw-irbm-move`, stay on the fork or go back.
+
+**The owner's answers (22 Dec 2026):**
+
+- **IRBM**: "Check it, then decide", and they downloaded the fork for it.
+- **Trains of the Rim's continuation**: do not follow it ("hard NO"). We tie into the original only.
+- **Trains of the Rim and Spaceship Turret Hull count as abandoned**: yes, both. A fault met in either is ours to patch, and goes in
+  the [temporary patches](temporary-patches.md) register. An update from either author reverses this.
 
 Which of the mods ours work with still say only "1.6" or older, whether anybody still looks after them, and what of ours leans on
 them. **Not declaring 1.7 does not mean broken or abandoned**: the owner plays all 14 on 1.7, and the game loads a mod's 1.6 files.
@@ -11,10 +18,11 @@ them. **Not declaring 1.7 does not mean broken or abandoned**: the owner plays a
 - **InterRim Ballistic Missile (IRBM) has a 1.7 successor.** An
   [unofficial fork](https://steamcommunity.com/sharedfiles/filedetails/?id=3854506822) by 49C-10 says it is "maintained by me with
   permission from the original author". It came out on 12 Dec 2026, was updated on 21 Dec, and its maintainer answers and fixes
-  faults within a day or so. **We have not read its code or tried it.**
+  faults within a day or so. **Its code is now read**: our patches still fit, with one gap ([below](#the-fork-checked)).
 - **Never subscribe to a fork and its original together, unless the fork has a package ID of its own.** Where two Workshop mods
   share one, the game logs an error and ignores one of them (`Verse.ModLister.TryAddMod`, read in the 1.7 code).
-- **None of the 14 needs action from the owner today.** No missing-method or type-load error, and no Adaptive Storage colour
+- **Do not unsubscribe from the original IRBM yet**: our mods are built against its folder.
+- **None of the other 13 needs action from the owner today.** No missing-method or type-load error, and no Adaptive Storage colour
   error, is in the owner's last two logs (22 Dec 2026, game 1.7.5041).
 - **Two look abandoned: Trains of the Rim and Spaceship Turret Hull.** The rest are active, or quiet with an author still about.
 - **Combat Extended is close**: its development branch already declares 1.7. Expect a large update; recheck our tie-ins then.
@@ -71,12 +79,34 @@ From the [tie-in register](tie-in-register.md), [temporary patches](temporary-pa
   "IRBM Vanilla Retexture", which the owner has on, was not checked against it.
 - **Our risk is in the parts it changed.** Our patches hook its close-in guns (`Building_CIWS`) and its strike
   (`StrategicImpactCountdown`), and the fork worked on both. Interceptors against satellites may also touch our own satellites.
-- **What we do not know**: whether it keeps the package ID `kazepsi.irbm` (our tie-ins load only for that ID), and whether the names
-  we patch are still there. Its page does not say, and the files are readable only once subscribed.
-- **What a change would need**: `Directory.Build.targets` finds `IRBM.dll` by the original's Workshop number, so it would need the
-  fork's; then compare the two builds (`python scripts/query-code.py compare OLD.dll NEW.dll`) and go through rows 7, 16 and 32.
 - **Until the owner moves, our patches stay as they are.** By AGENTS.md an abandoned project's faults are ours to patch. This one is
   handed on, not dropped: a fault that is in the fork too has a maintainer to report it to; one only in the original stays ours.
+
+#### The fork, checked
+
+Read on 22 Dec 2026 from the two installed copies: a comparison of the two `IRBM.dll` builds, the fork's own `Source` folder, and the
+owner's log and patched Defs. "Companion questions handoff", another session, compared them first; this session checked its main points
+again.
+
+- **The owner is already playing the fork.** Both copies are subscribed and both are `kazepsi.irbm`. The start of 5:09 pm logged "Tried
+  loading mod with the same packageId multiple times", and the patched Defs written at 5:11 pm hold six silo parts only the fork adds.
+- **Nothing we patch has changed.** Of the original's 1,487 declarations, 1,486 are the same; the other is `Building_CIWS` itself, which
+  now also counts as something others can target. No method is gone or has a new body, and the Defs folder is identical.
+- **So rows 7, 16 and 32 are still needed on the fork**: the slow strike, the guns blind to Combat Extended's shells and the power sum
+  are all as they were. Each now has a maintainer who could be told.
+- **The fork's own work is a second file, `IRBM17.dll`**, which patches the first with Harmony, as ours do.
+- **One real clash: enemy parachute loads.** Its `Interception.ValidateTarget` refuses every falling thing but drop pods, meteorites and
+  debris, so that shuttles carrying prisoners are not shot. Our parachute loads (`PhobosParachuteFaller`) are refused with them, so
+  **IRBM's guns no longer shoot at enemy parachute drops** while the fork is loaded. A small patch of ours would let them through again.
+- **No clash found, by reading**: enemy aircraft and Combat Extended's shells pass through to the original code, and its satellite
+  interceptors look only for IRBM's own satellites, not ours.
+- **Perhaps one small one**: its option to dry up lakes after a nuclear strike (off by default) hooks the same moment as our blast model,
+  and may do nothing with ours on. Not settled.
+- **Our build finds only the original** (`Directory.Build.targets`, by Workshop number 3682304832), so **unsubscribing from it breaks
+  our build** until that line knows the fork.
+- **Going back** after saving on the fork loses its per-silo satellite settings, and may log an error or two on the first load
+  (inferred, not seen).
+- **Not checked**: "IRBM Vanilla Retexture" on the fork, and anything in play.
 
 ### Adaptive Storage Framework
 
