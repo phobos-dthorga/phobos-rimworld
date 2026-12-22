@@ -406,9 +406,8 @@
         "wi-s3"
       ],
       "waits": [
-        "territory filling in between towns, for piece 4 (the owner's note with card wi4-land)",
-        "slice 2's pieces 4 and 5 (wi-s2.4, wi-s2.5), for piece 5's goods reaching other towns",
-        "the owner's go for the graphics card, then a card per picture, for pieces 2 and 3"
+        "the owner's answers to cards wi4-near-share (piece 3's cap) and wi4-smoke-fades (piece 8)",
+        "the owner's picks of the places' pictures, for pieces 2 and 3 on screen"
       ],
       "rows": [
         "IN24",
@@ -449,7 +448,7 @@
           ],
           "touches": [
             "src/PhobosIndustry/Places/",
-            "src/PhobosFramework/WorldMap/WorldPlaces.cs"
+            "src/PhobosFramework/WorldMap/IndustryPlaces.cs"
           ]
         },
         {

@@ -328,7 +328,7 @@ stand there is our inference**; the pages read say both things but not the link 
 | IN44 | **Wasters' salvage**: their camps turn junkyards, scrap and wastepacks into metal, parts and fuel. **They take what others pay to be rid of** | **Lets** waster areas be needed, not only feared | As any hall | None |
 | IN45 | **A clean-up is a work too**: a town made ill enough by its own smoke may choose it (IN1) | **Lets** a story have a turn in it | - | None |
 
-Pollution needs Biotech to show in the game [gen, to check at the build]. Without it, IN42 is our own figure for the harvest and nothing else.
+A tile's pollution is the base game's and is saved without Biotech; only its drawing and the noxious haze need Biotech [C, 23 Dec 2026].
 
 ## Part G: who notices (IN46 to IN50)
 
@@ -387,7 +387,8 @@ Pollution needs Biotech to show in the game [gen, to check at the build]. Withou
   supply as their usual (IN13), so a change of setting starts no recession. Places already standing over a lowered cap stay until they close
   by themselves; nothing new opens.
 - **Safe to add to a running game**: the first quadrum only watches (IN13).
-- **Removal**: places and halls are world objects and saved lines of ours. An uninstall step closes your halls first and sends home their
+- **Removal**: places and halls are saved lines of ours, and a place's mark on the map is made again from its line, never saved (slice 4's
+  plan). For your own halls (slice 5), an uninstall step closes your halls first and sends home their
   people and stores, as our other mods' do. **Never remove it with people in a hall.**
 - **An older save of ours loads**: a town with no goods line starts its usual from that day.
 
@@ -426,7 +427,8 @@ For the owner to pick over; none is in a slice.
 2. **Goods matter**: prices, stock and trips by goods; parties carry real loads (IN18 to IN23, with EC8, EC9 and EC12).
 3. **Towns act**: the kit, with halls inside towns (IN1 to IN9, IN46). **D'thorga Industry begins here.** Its build plan:
    [world-industry-slice-3.md](world-industry-slice-3.md) (18 Dec 2026).
-4. **Places**: mines, farms, mills and salvage yards; smoke (IN24, IN28 to IN32, IN42 to IN45).
+4. **Places**: mines, farms, mills and salvage yards; smoke (IN24, IN28 to IN32, IN42 to IN45). Its build plan:
+   [world-industry-slice-4.md](world-industry-slice-4.md) (checked against the built code 23 Dec 2026; waits for the owner's go).
 5. **Your halls** as ledgers, the four ways to found (IN33 to IN36, IN38, IN39), with each hall's workers and
    share set in the Ledger.
 6. **Dealings**: offers, shares, undercutting, the kits' other users (IN37, IN41, IN48 to IN54).
