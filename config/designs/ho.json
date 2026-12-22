@@ -97,7 +97,8 @@
             {"repository": "phobos-modkit", "path": "docs/design-progress.md"},
             {"repository": "phobos-modkit", "path": "tests/test_lsp.py"},
             {"repository": "phobos-modkit", "path": "tests/test_design_queue.py"}
-          ]
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.306.0"}]
         },
         {
           "id": "ho-s6.2",
@@ -106,7 +107,8 @@
           "touches": [
             {"repository": "phobos-modkit", "path": "editors/visualstudio/"},
             {"repository": "phobos-modkit", "path": "docs/editors.md"}
-          ]
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.307.0"}]
         }
       ]
     }
