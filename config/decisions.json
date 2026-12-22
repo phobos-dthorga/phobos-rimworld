@@ -64,32 +64,6 @@
       "asked": "2026-12-22"
     },
     {
-      "id": "mv-own-attack-helicopter",
-      "question": "Do you still want an attack helicopter of our own, now that four from other mods are on our systems?",
-      "context": "On 19 Nov 2026 you chose both the F-35B jump jet and a modern attack helicopter, jet first. The Hind, Mongoose, Apache and Alligator now have our engines, damage, parts and raids. Neither of ours is designed yet.",
-      "options": [
-        {
-          "id": "jet-first-ask-again",
-          "label": "Jet first, ask again after",
-          "detail": "The jet stays next; the helicopter is decided once the jet is flying"
-        },
-        {
-          "id": "still-both",
-          "label": "Still both",
-          "detail": "As you chose: ours would fly on our own flight and have our own art, which the four do not"
-        },
-        {
-          "id": "drop",
-          "label": "Drop ours",
-          "detail": "The four are enough; the work goes to other vehicles"
-        }
-      ],
-      "lean": "jet-first-ask-again",
-      "why": "The need is smaller now, but the four fly on another author's flight, so ours could still do things they cannot; nothing is lost by waiting",
-      "from": "docs/development/outstanding-work.md",
-      "asked": "2026-12-22"
-    },
-    {
       "id": "hd-weigh-hold",
       "question": "Should a vehicle in the C-130's or C-295's hold weigh what it really weighs, and show in our Hold tab?",
       "context": "Today our engine model flies both aircraft as if the hold were empty, whatever is in it. That is our fault, not the author's. The C-17 is already right. Your newest save has neither aircraft.",
@@ -164,27 +138,6 @@
       ],
       "lean": "later-slice",
       "why": "It adds something they cannot do and overlaps with nothing of theirs",
-      "from": "docs/development/c130-airdrops-beside-ours.md",
-      "asked": "2026-12-22"
-    },
-    {
-      "id": "hd-seat-report",
-      "question": "Should the author be told about the C-295's missing seat?",
-      "context": "With both of its Anomaly upgrades fitted, the C-295 has 7 passenger seats instead of 8. The same seat rule is in both of his mods and runs twice. Nothing breaks.",
-      "options": [
-        {
-          "id": "leave",
-          "label": "Leave it",
-          "detail": "It is one seat, on one aircraft, with two particular upgrades; he may well find it himself"
-        },
-        {
-          "id": "draft",
-          "label": "Draft a report",
-          "detail": "A session writes a short report for you to post"
-        }
-      ],
-      "lean": "leave",
-      "why": "It is small, and you prefer to report only serious faults",
       "from": "docs/development/c130-airdrops-beside-ours.md",
       "asked": "2026-12-22"
     }

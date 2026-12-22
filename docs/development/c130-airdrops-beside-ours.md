@@ -154,7 +154,7 @@ For the parts recommended here: the hold weighed and shown, then world-map drops
 | # | Whose | Fault | Suggested |
 | --- | --- | --- | --- |
 | HD1 | Ours | A vehicle in the C-130's or C-295's hold weighs nothing in our engine model | Fix, with the three parts above (card `hd-weigh-hold`) |
-| HD2 | His | With both of the C-295's Anomaly upgrades fitted it has 7 passenger seats instead of 8: the seat patch is in both of his mods, and his framework's take-over does not remove the first | Leave to him (card `hd-seat-report`) |
+| HD2 | His | With both of the C-295's Anomaly upgrades fitted it has 7 passenger seats instead of 8: the seat patch is in both of his mods, and his framework's take-over does not remove the first | **Left to him** (owner, 22 Dec 2026, card `hd-seat-report`: "Leave it"): no report is drafted |
 
 ## Options
 
@@ -174,4 +174,4 @@ that a held vehicle must weigh something in its carrier is any game's.
 
 ## Questions for the owner
 
-In `config/decisions.json`: `hd-weigh-hold`, `hd-his-map-drops`, `hd-world-drops`, `hd-seat-report`.
+In `config/decisions.json`: `hd-weigh-hold`, `hd-his-map-drops`, `hd-world-drops`. Answered and done: `hd-seat-report` (row HD2).
