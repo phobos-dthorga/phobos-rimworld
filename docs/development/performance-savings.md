@@ -444,6 +444,29 @@ thread with the mail open. The large change is to recordings themselves: about 2
   The old one in 4 had the same flaw. Asked by card in the session; the owner chose 7, 13, 19, 31.
 - **`measure-own-cost-rule`**: "Yes, a shared rule". It is phobos-modkit's `rules/measuring.md` (kit 1.304.0), read here from the pin of the same day, before building or changing anything that measures the game.
 
+### The owner's recordings after the cut (22 Dec 2026)
+
+Two recordings of the same save (PG7, one map), read with `perf.py report`, `savings` and `compare`. A recording measures; it is no test.
+
+| | Before the cut (10:15) | After (11:44) | After (14:14) |
+| --- | --- | --- | --- |
+| Ticks a second | 28 | 31 | 15 |
+| Ticking, a tick | 23.34 ms | 23.32 ms | 39.87 ms |
+| Our mods, of ticking | 15.9% | 8.0% | 6.6% |
+| Our mods, a tick | 3.71 ms | 1.86 ms | 2.63 ms |
+| D'thorga Framework, of ticking | 11.5% | 3.0% | 2.4% |
+| The meter, a tick | 2.19 ms | about 0.10 ms | about 0.13 ms |
+
+- **The meter's cost fell from 2.19 ms a tick to about 0.1**, and `ThingStart` and `ThingEnd` are gone from the tables, as the one-map path
+  intends. What is left is `Add` and `Start`, about eight calls a tick. That is some 10 microseconds a call against a clock read of about
+  25 nanoseconds, so the sampler most likely still over-counts clock reads [A]; the true cost is probably smaller than shown.
+- **The 14:14 recording is slow for reasons that are not ours**: the game's own code went from 12.07 to 22.55 ms a tick, with 360 pawns
+  against 320. `HealthTick` rose from about 3.3 to about 5.6 ms a tick, far more than 12% more pawns explains; nothing in the recording
+  says why (more wounds to copy, or a slower processor; the owner's CPU runs near its heat limit). Its worst hitch, 1,436 ms, was job
+  searches led by Combat Extended and Fortified Features Framework.
+- Our own largest pieces in it: `LinkBudgetService.EvaluateWorld` 0.35 ms a tick, `RadioNet.MapComponentTick` 0.22, `CompLookupLock.NothingBuiltOn` 0.11.
+- The two-map path (one tick in 7) has no recording yet: the Osprey's cabin recording (CB0) will be its first.
+
 ## Measuring it
 
 Same save (PG11), same view, zoom and speed, 60 seconds each, in D'thorga Companion:
