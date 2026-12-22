@@ -19,6 +19,9 @@ public static class RadioKnowledgeDefOf
     /// <summary>A town's net heard busy while it gathers (<see cref="Services.PlanSigns"/>, Radio 0.492.0).</summary>
     public static PhobosWayOfLearningDef PhobosRadio_WayTownNetHeard = null!;
 
+    /// <summary>A town's net heard by a listening post at a repeater mast (<see cref="Services.PlanSigns"/>, Radio 0.545.0).</summary>
+    public static PhobosWayOfLearningDef PhobosRadio_WayPostHeard = null!;
+
     /// <summary>A raid's net overheard on its way in, naming the home it goes for (<see cref="Services.PlanSigns"/>, Radio 0.492.0).</summary>
     public static PhobosWayOfLearningDef PhobosRadio_WayRaidNetOverheard = null!;
 

@@ -283,7 +283,7 @@
     "WorldObject_PhobosPowerStation.watts": "Cache stamp, worked out again when first asked.",
     "WorldObject_PhobosPowerStation.wattsTick": "Cache stamp, worked out again when first asked.",
     "WorldObject_PhobosRadarContact.held": "Found again through the raid's saved marker.",
-    "WorldObject_PhobosRadarSite.material": "Drawing material or picture, made again when first drawn.",
+    "WorldObject_PhobosRadarSite.siteMaterial": "Drawing material or picture, made again when first drawn.",
     "WorldObject_PhobosRadarSite.materialFor": "Drawing material or picture, made again when first drawn.",
     "WorldObject_PhobosRadarSite.people": "Cache stamp, worked out again when first asked.",
     "WorldObject_PhobosRadarSite.peopleTick": "Cache stamp, worked out again when first asked.",

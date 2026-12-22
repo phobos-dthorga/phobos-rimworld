@@ -501,6 +501,20 @@
     </mastBeaconCosts>
     <mastBeaconWatts>25</mastBeaconWatts>
     <mastBeaconSearchTiles>60</mastBeaconSearchTiles>
+    <!-- A listening post at a repeater mast (Radio 0.545.0; docs/development/rtg-carried.md, RC17 to RC20; the owner's card rc-post-antenna, two options).
+         Authored: each kit, 10 W for each antenna's receiver; a tall antenna looks for towns within 150 tiles, as two mountains see each other at
+         about 148; a wire's day is asked at four hours, six apart. -->
+    <mastListeningTallCosts>
+      <Steel>50</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </mastListeningTallCosts>
+    <mastListeningWireCosts>
+      <Steel>30</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </mastListeningWireCosts>
+    <mastListeningWatts>10</mastListeningWatts>
+    <mastListeningSearchTiles>150</mastListeningSearchTiles>
+    <mastListeningDayLooks>4</mastListeningDayLooks>
     <serviceFittingsPerComponent>2</serviceFittingsPerComponent>
     <!-- Along a power line (Radio 0.210.0; docs/development/remote-power.md, RP7 and RP8). Agent defaults, authored: 1,200 bits a second; a line that was seen to is silent for half a
          year, then 3 dB louder each year, 12 dB at most; whole up to 10 MHz, and half as much for each doubling of the frequency above. -->

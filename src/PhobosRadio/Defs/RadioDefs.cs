@@ -627,6 +627,17 @@ public class RadioRulesDef : Def
     public float mastBeaconWatts = 25f;
     /// <summary>How far off a beacon is looked for at all, in tiles, before its link is worked out [authored: well past a mast's reach on the ground].</summary>
     public float mastBeaconSearchTiles = 60f;
+    // A listening post at a repeater mast (Radio 0.545.0; docs/development/rtg-carried.md, RC17 to RC20). Authored, for the owner to revise.
+    /// <summary>What a listening post with a tall antenna takes, fitted by a caravan [authored: 50 steel, 3 components].</summary>
+    public List<ThingDefCountClass> mastListeningTallCosts = new();
+    /// <summary>What a listening post with a long HF wire takes, fitted by a caravan [authored: 30 steel, 4 components].</summary>
+    public List<ThingDefCountClass> mastListeningWireCosts = new();
+    /// <summary>What each of a post's receivers draws from the mast's generators, in watts [authored; unverified].</summary>
+    public float mastListeningWatts = 10f;
+    /// <summary>How far off a tall antenna looks for a town at all, in tiles [authored: two mountains see each other at about 148].</summary>
+    public float mastListeningSearchTiles = 150f;
+    /// <summary>At how many hours of the day gone by, evenly spread, a day's look asks whether a wire heard a town [authored]: HF opens and shuts with the hour.</summary>
+    public int mastListeningDayLooks = 4;
     /// <summary>How many of a mast's fittings add one component to a service, where masts wear [authored].</summary>
     public int serviceFittingsPerComponent = 2;
 

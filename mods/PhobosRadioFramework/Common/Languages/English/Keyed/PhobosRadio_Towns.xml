@@ -21,6 +21,7 @@
   <!-- Radio 0.253.0 (LM5): a town weakened by a beaten raid, heard talking of it on its own radio. -->
   <PhobosRadioTownLosses_Heard>{LISTENER} overheard {TOWN}'s radio: talk of the fighters they sent out, and of the {COUNT} who did not come back. {TOWN} will be short of fighters for a while.</PhobosRadioTownLosses_Heard>
   <PhobosRadioTownLosses_Faint>{LISTENER} caught a faint call from {TOWN}: something about fighters who did not come back.</PhobosRadioTownLosses_Faint>
+  <PhobosRadioTownLosses_ByPost>{LISTENER} has word from the listening post at {MAST}: {TOWN}'s radio talks of the fighters they sent out, and of the {COUNT} who did not come back. {TOWN} will be short of fighters for a while.</PhobosRadioTownLosses_ByPost>
   <PhobosRadioTown_PastSaid>In {YEAR}: {WHAT}</PhobosRadioTown_PastSaid>
   <PhobosRadioTown_PastTitle>What you know of their past</PhobosRadioTown_PastTitle>
   <PhobosRadioTown_PastNone>Nobody has told you anything yet. Friends on the radio, visitors, a call now and then and your own people in the town will.</PhobosRadioTown_PastNone>

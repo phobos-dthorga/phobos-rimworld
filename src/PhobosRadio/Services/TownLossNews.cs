@@ -13,12 +13,12 @@ namespace Phobos.Radio.Services;
 /// A beaten raid heard of on the radio (Radio 0.253.0; docs/development/location-matters-lessons.md, LM5, the idea from Location Matters by Black
 /// Phoenix). A town weakened by a beaten raid (D'thorga Framework's <see cref="TownLosses"/>) talks of it on its own radio, from the rules'
 /// <see cref="PhobosTownRadioRulesDef.lossNewsHours"/> after its last loss, for <see cref="PhobosTownRadioRulesDef.lossNewsDays"/>. A colony hears
-/// it when one of its stations reaches the town through the one link budget and somebody listens (<see cref="RadioWatch.Reaches"/>): on a workable
+/// it when one of its stations, or a listening post at a repeater mast (Radio 0.545.0), reaches the town through the one link budget and somebody listens (<see cref="RadioWatch.Reaches"/>): on a workable
 /// line or better, about how many were lost; on a marginal one, only that fighters did not come back. A town with no radio says nothing, and news
 /// nobody heard in time is old news, never told. Once for each loss: a later loss is news again.
 /// <para>Mail news from a town (<see cref="TownNews"/>) names a weakened neighbour too.</para>
 /// <para>Cost: once a game hour, one pass over the towns still weakened (a few, most often none); for one not yet told inside its window, one
-/// budget for each of the colony's stations against its radio.</para>
+/// budget for each of the colony's stations against its radio, and for each listening post where no home makes it out.</para>
 /// </summary>
 public static class TownLossNews
 {
@@ -70,36 +70,34 @@ public static class TownLossNews
         Settlement town = loss.Town;
         if (SettlementRadios.EndOf(town) is not { } end) return true;
         RadioRulesDef rules = RadioRulesDef.Current;
-        foreach (Map map in Find.Maps)
+        // Out of reach, or nobody listening: the town's talk goes unheard. A listening post (Radio 0.545.0; docs/development/rtg-carried.md, RC23) is asked
+        // where no home makes it out; it makes a net out or hears nothing.
+        (Pawn Listener, LinkOutcome How)? home = TownEars.AtHome(end, NetworkRule.Heard);
+        bool atHome = home is { } near && NetworkRule.MadeOut(near.How);
+        PostHeard? post = atHome ? null : TownEars.AtPost(end, wholeDay: false);
+        if ((post?.Listener ?? home?.Listener) is not { } listener) return false;
+        bool madeOut = atHome || post != null;
+        string text;
+        if (madeOut)
         {
-            if (!map.IsPlayerHome) continue;
-            LinkOutcome best = LinkOutcome.NoContact;
-            foreach (RelayNode station in FactionDoctors.StationEnds(map))
-                if (LinkBudgetService.EvaluateWorld(station, end, rules) is { } link && link.Outcome > best) best = link.Outcome;
-            // Out of reach, or nobody listening: the town's talk goes unheard here.
-            if (!NetworkRule.Heard(best) || RadioWatch.Reaches(map) is not { } listener) continue;
-            bool madeOut = NetworkRule.MadeOut(best);
-            string text;
-            if (madeOut)
-            {
-                int lost = Mathf.Max(1, Mathf.RoundToInt((float)loss.Felt));
-                int low = Mathf.Max(1, Mathf.FloorToInt(lost * (1f - rules.radarCountBlur * PulsarClock.BlurShare)));
-                int high = Mathf.Max(low, Mathf.CeilToInt(lost * (1f + rules.radarCountBlur * PulsarClock.BlurShare)));
-                string about = low == high ? low.ToString() : "PhobosRadar_CountRange".Translate(low.Named("LOW"), high.Named("HIGH")).Resolve();
-                text = "PhobosRadioTownLosses_Heard".Translate(listener.LabelShort.Named("LISTENER"), town.LabelCap.Named("TOWN"), about.Named("COUNT")).Resolve();
-            }
-            else
-            {
-                text = "PhobosRadioTownLosses_Faint".Translate(listener.LabelShort.Named("LISTENER"), town.LabelCap.Named("TOWN")).Resolve();
-            }
-            TownRadios.Say(text, town, MessageTypeDefOf.NeutralEvent);
-            string variant = madeOut ? "made out" : "faint";
-            if (Seen.Wants("radio.town-loss-news", listener, variant))
-                Seen.Note("radio.town-loss-news", listener, town.LabelCap + ", " + best, variant,
-                    new[] { new KeyValuePair<string, double>("felt", loss.Felt) });
-            return true;
+            int lost = Mathf.Max(1, Mathf.RoundToInt((float)loss.Felt));
+            int low = Mathf.Max(1, Mathf.FloorToInt(lost * (1f - rules.radarCountBlur * PulsarClock.BlurShare)));
+            int high = Mathf.Max(low, Mathf.CeilToInt(lost * (1f + rules.radarCountBlur * PulsarClock.BlurShare)));
+            string about = low == high ? low.ToString() : "PhobosRadar_CountRange".Translate(low.Named("LOW"), high.Named("HIGH")).Resolve();
+            text = (post is { } far
+                ? "PhobosRadioTownLosses_ByPost".Translate(listener.LabelShort.Named("LISTENER"), far.Mast.Label.Named("MAST"), town.LabelCap.Named("TOWN"), about.Named("COUNT"))
+                : "PhobosRadioTownLosses_Heard".Translate(listener.LabelShort.Named("LISTENER"), town.LabelCap.Named("TOWN"), about.Named("COUNT"))).Resolve();
         }
-        return false;
+        else
+        {
+            text = "PhobosRadioTownLosses_Faint".Translate(listener.LabelShort.Named("LISTENER"), town.LabelCap.Named("TOWN")).Resolve();
+        }
+        TownRadios.Say(text, town, MessageTypeDefOf.NeutralEvent);
+        string variant = post != null ? "by a listening post" : madeOut ? "made out" : "faint";
+        if (Seen.Wants("radio.town-loss-news", listener, variant))
+            Seen.Note("radio.town-loss-news", listener, town.LabelCap + ", " + (post is { } by ? by.Mast.LabelCap : home?.How.ToString()), variant,
+                new[] { new KeyValuePair<string, double>("felt", loss.Felt) });
+        return true;
     }
 
     /// <summary>The mail news line on the nearest weakened town within <paramref name="nearTiles"/> of this one, not itself; null when there is none.</summary>

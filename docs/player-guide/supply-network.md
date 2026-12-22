@@ -62,6 +62,14 @@ Your colony is in the hills; a mining outpost (or a depot) is 35 tiles away, pas
 - **A mast with a generator can run a radio beacon**: press **Fit a radio beacon** (20 steel, 2 components; 25 W). A caravan of
   yours whose radio hears it never loses its way in the dark nearby ([finding the way](convoys-and-remote.md#finding-the-way-in-the-dark)).
   The weather station is fed first.
+- **A mast with a generator can run a listening post**, which hears when a hostile town talks far more than usual: it is gathering for a raid.
+  Choose its antenna, or fit both; each needs 10 W:
+  - **Fit a listening post: tall antenna** (50 steel, 3 components) hears the towns around the mast: about 34 tiles over flat ground, and as far as
+    87 from a mountain. Best on high ground near an enemy.
+  - **Fit a listening post: long wire** (30 steel, 4 components) hears far-off towns that use HF, wherever the mast stands. It is poor at towns nearby.
+- **What a listening post tells you**: who is gathering and from which town, never where they will strike. Later it may say the town has **gone
+  quiet**: they are ready, or they gave it up. Read it in **Threats you know of** and the radio log.
+- **A listening post needs a way home by radio**, and somebody listening at a station there. It works with **Enemies plan their raids** on.
 - **Put the repeater on a hill.** Select it on the world map: the ring shows how far it reaches. Select the convoy: its chain home is drawn
   hop by hop, **the weakest hop in amber**.
 - **With Repeater masts and radar sites wear and can be raided on**, a mast wears out over a year until a convoy on its tile presses **Service the repeater

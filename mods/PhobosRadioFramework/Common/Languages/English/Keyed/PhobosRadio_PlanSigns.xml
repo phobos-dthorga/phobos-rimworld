@@ -5,6 +5,9 @@
   <PhobosRadioPlan_PicturedLine>, gathering: vehicles and stores collecting</PhobosRadioPlan_PicturedLine>
   <PhobosRadioPlan_PicturedNotice>A recon picture shows {FACTION} gathering at {TOWN}. What for is not known, and it may come to nothing.</PhobosRadioPlan_PicturedNotice>
   <PhobosRadioPlan_HeardNotice>{LISTENER} hears {FACTION}'s net at {TOWN} far busier than usual: they are gathering for something. What for is not known, and it may come to nothing.</PhobosRadioPlan_HeardNotice>
+  <!-- By a listening post at a repeater mast (Radio 0.545.0; docs/development/rtg-carried.md, RC21). -->
+  <PhobosRadioPlan_PostBusy>{LISTENER} has word from the listening post at {MAST}: {FACTION}'s net at {TOWN} is far busier than usual, so they are gathering for something. What for is not known, and it may come to nothing.</PhobosRadioPlan_PostBusy>
+  <PhobosRadioPlan_PostLull>{LISTENER} has word from the listening post at {MAST}: {FACTION}'s net at {TOWN} has gone quiet after all that talk. They may be ready, or they may have given it up.</PhobosRadioPlan_PostLull>
 
   <!-- Radio 0.492.0: the threats the colony knows of, and each faction's last raids, in Your colony's wars (cards fa-threats-list, fa-raid-accounts-window). -->
   <PhobosRadioThreat_Head>Threats you know of</PhobosRadioThreat_Head>
@@ -13,6 +16,8 @@
   <PhobosRadioThreat_For>for {CAUSE}</PhobosRadioThreat_For>
   <PhobosRadioThreat_How>{WAY}, {AGO} ago</PhobosRadioThreat_How>
   <PhobosRadioThreat_Honest>Only what you have learned is shown. A gathering may still come to nothing.</PhobosRadioThreat_Honest>
+  <PhobosRadioThreat_Quiet>gone quiet</PhobosRadioThreat_Quiet>
+  <PhobosRadioThreat_QuietTip>Gone quiet may mean they are ready, or that they gave it up.</PhobosRadioThreat_QuietTip>
   <PhobosRadioThreat_Jump>Click to show their town on the world map.</PhobosRadioThreat_Jump>
   <PhobosRadioThreat_LastRaids>Their last raids on you:\n{RAIDS}</PhobosRadioThreat_LastRaids>
 

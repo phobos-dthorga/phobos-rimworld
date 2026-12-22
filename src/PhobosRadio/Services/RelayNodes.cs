@@ -439,8 +439,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     protected virtual void GeneratorsChanged()
     {
         DataWays.Forget();
-        // F13 (fault-read 16 Dec 2026): what runs its beacon has changed too.
-        MastBeacons.Forget();
+        // F13 (fault-read 16 Dec 2026): what runs its beacon and its listening post has changed too.
+        MastFittings.Forget();
     }
 
     /// <summary>What its generators give now, in watts; a radar site says what it has in all.</summary>
@@ -474,7 +474,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     public bool WeatherStation => weatherStation;
     public void FitWeatherStation() => weatherStation = true;
     /// <summary>What its fitted extras draw from its generators, in watts.</summary>
-    public float ExtrasWatts => (weatherStation ? RadioRulesDef.Current.mastWeatherStationWatts : 0f) + (beacon ? RadioRulesDef.Current.mastBeaconWatts : 0f);
+    public float ExtrasWatts => (weatherStation ? RadioRulesDef.Current.mastWeatherStationWatts : 0f) + (beacon ? RadioRulesDef.Current.mastBeaconWatts : 0f)
+        + ListeningWatts;
     /// <summary>Whether its generators run its weather station now.</summary>
     public bool WeatherStationRuns => weatherStation && Works && Generators.Count > 0 && GeneratorWatts >= RadioRulesDef.Current.mastWeatherStationWatts;
 
@@ -485,9 +486,36 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
     /// <summary>Whether its generators run its beacon now: enough for every extra it has, so a weather station fitted too is fed first.</summary>
     public bool BeaconRuns => beacon && Works && Generators.Count > 0 && GeneratorWatts >= ExtrasWatts;
 
+    // Radio 0.545.0 (docs/development/rtg-carried.md, RC17 and RC18): a listening post, with a tall antenna, a long HF wire or both, run by the mast's
+    // generators after the weather station and before the beacon (MastListening).
+    bool listeningTall, listeningWire;
+    public bool HasAerial(ListeningAerial aerial) => aerial == ListeningAerial.Tall ? listeningTall : listeningWire;
+
+    public void FitAerial(ListeningAerial aerial)
+    {
+        if (aerial == ListeningAerial.Tall) listeningTall = true;
+        else listeningWire = true;
+        material = null;
+    }
+
+    /// <summary>What its listening post draws, in watts: a receiver for each antenna.</summary>
+    public float ListeningWatts => ((listeningTall ? 1 : 0) + (listeningWire ? 1 : 0)) * RadioRulesDef.Current.mastListeningWatts;
+    /// <summary>What its generators must give for its listening post to run: the weather station's, which is fed first, and its own.</summary>
+    public float WattsThroughListening => (weatherStation ? RadioRulesDef.Current.mastWeatherStationWatts : 0f) + ListeningWatts;
+    /// <summary>Whether its generators run its listening post now.</summary>
+    public bool ListeningRuns => (listeningTall || listeningWire) && Works && Generators.Count > 0 && GeneratorWatts >= WattsThroughListening;
+
+    /// <summary>Its picture on the world map: the mast, with the antennas its listening post has.</summary>
+    public override Texture2D ExpandingIcon => listeningTall || listeningWire ? MastListening.Picture(listeningTall, listeningWire) : base.ExpandingIcon;
+
+    [Unsaved] Material? material;
+    /// <summary>The same picture close up, where the game shows a place's own in place of its icon.</summary>
+    public override Material Material => material ??= MaterialPool.MatFrom(ExpandingIcon, ShaderDatabase.WorldOverlayTransparentLit, Color.white,
+        WorldMaterials.WorldObjectRenderQueue);
+
     /// <summary>How many things are fitted to it, each a little more to see to at a service (Radio 0.250.0).</summary>
     protected int Fittings => (CarriesData ? 1 : 0) + (mailbox ? 1 : 0) + (groundRadio ? 1 : 0) + (sky is { Count: > 0 } ? 1 : 0) + (secondRadio ? 1 : 0)
-        + (dishes?.Count ?? 0) + (weatherStation ? 1 : 0) + (beacon ? 1 : 0);
+        + (dishes?.Count ?? 0) + (weatherStation ? 1 : 0) + (beacon ? 1 : 0) + (listeningTall ? 1 : 0) + (listeningWire ? 1 : 0);
 
     ThingOwner<Thing>? held;
     /// <summary>The packed microwave dishes fitted to it (Radio 0.151.0; docs/development/radio-data-links.md, DL23).</summary>
@@ -669,6 +697,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         foreach (Gizmo gizmo in MastGenerators.ForMast(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in MastGenerators.WeatherButton(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in MastBeacons.Button(caravan, this)) yield return gizmo;
+        foreach (Gizmo gizmo in MastListening.Buttons(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in GroundStations.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in Mailboxes.ForCaravan(caravan, this)) yield return gizmo;
         foreach (Gizmo gizmo in RadioPulse.ForCaravan(caravan, this)) yield return gizmo;
@@ -740,6 +769,7 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         if (MastGenerators.Line(this) is { } amplifier) line += "\n" + amplifier;
         if (MastGenerators.WeatherLine(this) is { } weather) line += "\n" + weather;
         if (MastBeacons.Line(this) is { } beaconLine) line += "\n" + beaconLine;
+        if (MastListening.Line(this) is { } listening) line += "\n" + listening;
         if (GroundStations.InspectLine(this) is { } ground) line += "\n" + ground;
         if (Mailboxes.Line(this) is { } post) line += "\n" + post;
         if (RadioPulse.RelayLine(this) is { } pulse) line += "\n" + pulse;
@@ -774,6 +804,8 @@ public class WorldObject_PhobosRelayMast : WorldObject, IThingHolder, IGroundSit
         Scribe_Deep.Look(ref generators, GeneratorsSaveName, this);
         Scribe_Values.Look(ref weatherStation, "PhobosRadio_RelayWeatherStation");
         Scribe_Values.Look(ref beacon, "PhobosRadio_RelayBeacon");
+        Scribe_Values.Look(ref listeningTall, "PhobosRadio_RelayListeningTall");
+        Scribe_Values.Look(ref listeningWire, "PhobosRadio_RelayListeningWire");
     }
 }
 
@@ -783,6 +815,9 @@ public static class RelayDefOf
     public static WorldObjectDef PhobosRadio_RelayMast = null!;
     public static ThingDef PhobosRadio_RelayUnit = null!;
     public static ThingDef PhobosRadio_DataRelayUnit = null!;
+    /// <summary>A listening post's receiver on its tall antenna, and on its long wire (Radio 0.545.0; <see cref="MastListening"/>).</summary>
+    public static ThingDef PhobosRadio_ListeningTallUnit = null!;
+    public static ThingDef PhobosRadio_ListeningWireUnit = null!;
     /// <summary>The station's data modem, whose cost and research a data relay takes (<see cref="DataRelays"/>).</summary>
     public static Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef PhobosRadio_UpgradeDataModem = null!;
 

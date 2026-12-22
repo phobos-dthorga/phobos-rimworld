@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Items;
-using Phobos.Framework.Persistence;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Physics;
 using RimWorld;
@@ -18,23 +17,12 @@ namespace Phobos.Radio.Services;
 /// <para>Its reach is the link budget's, one way: the mast's own antenna sends at the beacon's power, the radio aboard hears, with the hills, the
 /// distance, the noise and any jamming at that radio counted. A simplification [A]: it is measured as the mast's own spoken signal at the beacon's
 /// power, so a radio that could just hear the mast speak hears the beacon; a real beacon's narrow tone carries a little further.</para>
-/// <para>Cost: once a game hour, one walk over the world's objects for the beacons that run; then, once a game hour for each moving caravan of
+/// <para>Cost: once a game hour, one walk over the world's objects for the masts with generators (<see cref="MastFittings.WithGenerators"/>); then, once a game hour for each moving caravan of
 /// the colony's, one link worked out per beacon within the search distance, per radio aboard, stopping at the first heard. Nothing each tick.</para>
 /// </summary>
 public static class MastBeacons
 {
     static RadioRulesDef Rules => RadioRulesDef.Current;
-
-    /// <summary>The masts whose beacons run now, found once a game hour for every caravan to share.</summary>
-    static readonly TickCache<int, List<WorldObject_PhobosRelayMast>> running = new(GenDate.TicksPerHour, 1);
-
-    static List<WorldObject_PhobosRelayMast> Running() => running.Get(0, static _ =>
-    {
-        var found = new List<WorldObject_PhobosRelayMast>();
-        foreach (WorldObject worldObject in Find.WorldObjects.AllWorldObjects)
-            if (worldObject is WorldObject_PhobosRelayMast { Destroyed: false, BeaconRuns: true } mast and not WorldObject_PhobosRadarSite) found.Add(mast);
-        return found;
-    });
 
     /// <summary>What one beacon has to spare at one radio, in dB, or null where they share no band or a layer: the mast's own way to it, at the beacon's power.</summary>
     public static double? MarginAt(WorldObject_PhobosRelayMast mast, RelayNode end)
@@ -50,9 +38,10 @@ public static class MastBeacons
     public static WorldObject_PhobosRelayMast? Heard(PlanetTile tile, IReadOnlyList<RelayNode> ends)
     {
         if (ends.Count == 0 || !tile.Valid) return null;
-        foreach (WorldObject_PhobosRelayMast mast in Running())
+        foreach (WorldObject_PhobosRelayMast mast in MastFittings.WithGenerators())
         {
-            if (!WorldPlaces.SameLayer(tile, mast.Tile) || WorldPlaces.TilesApart(tile, mast.Tile) > Rules.mastBeaconSearchTiles) continue;
+            if (mast.Destroyed || !mast.Beacon) continue;
+            if (!WorldPlaces.SameLayer(tile, mast.Tile) || WorldPlaces.TilesApart(tile, mast.Tile) > Rules.mastBeaconSearchTiles || !mast.BeaconRuns) continue;
             foreach (RelayNode end in ends)
                 if (MarginAt(mast, end) is { } margin && Rules.MarginBands.Classify(margin) != LinkOutcome.NoContact) return mast;
         }
@@ -60,13 +49,6 @@ public static class MastBeacons
     }
 
     // ---- Fitting it ----
-
-    /// <summary>
-    /// The beacons that run are found again at the next ask (F13, fault-read 16 Dec 2026): a beacon fitted, a weather station fitted before it, or
-    /// generators left or taken back. Until then only fitting a beacon did this, so for up to an hour a caravan could be lost, or sure of its way,
-    /// against the beacon's real state.
-    /// </summary>
-    public static void Forget() => running.Empty();
 
     /// <summary>Why a caravan cannot fit a beacon to this mast now, or null.</summary>
     public static string? Refusal(Caravan caravan, WorldObject_PhobosRelayMast mast) =>
@@ -76,7 +58,6 @@ public static class MastBeacons
     {
         if (!MastFittings.Pay(caravan, Refusal(caravan, mast), Rules.mastBeaconCosts)) return;
         mast.FitBeacon();
-        Forget();
         Messages.Message("PhobosRadio_MastBeaconFitted".Translate(mast.LabelCap.Named("MAST")), mast, MessageTypeDefOf.TaskCompletion, historical: false);
         if (Seen.Wants("radio.mast-beacon", null, "fitted")) Seen.Note("radio.mast-beacon", null, mast.LabelCap, "fitted");
     }

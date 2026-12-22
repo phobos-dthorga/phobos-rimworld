@@ -196,7 +196,7 @@ public static partial class LinkBudgetService
     static LinkEvaluation? EvaluateWorld(RadioEndpoint a, RadioEndpoint b, double distanceMetres, RadioRulesDef rules, double siteAMetres,
         double siteBMetres, ModeDef? mode, double terrainFigure, RimWorld.Planet.PlanetTile? tileA, RimWorld.Planet.PlanetTile? tileB,
         bool space = false, double untrackedDopplerElevationRadians = double.NaN, double bounceSquareMetres = 0, double bounceRangeBMetres = 0,
-        bool hfOnly = false, SkyHop? sky = null, bool guardOnly = false)
+        bool hfOnly = false, SkyHop? sky = null, bool guardOnly = false, bool oneWay = false)
     {
         // Radio 0.22.0: each end's height above the plain is its aerial and its tile's ground (hilltops), for the horizon and plane earth.
         var heightA = a.AntennaHeightMetres + siteAMetres;
@@ -317,7 +317,8 @@ public static partial class LinkBudgetService
             var forward = new LinkDirection(Inputs(sideA, sideB, pathLoss, obstruction, NoiseFloor.WithJammingDbm(floorB, jamAtB), mode));
             var reverse = new LinkDirection(Inputs(sideB, sideA, pathLoss, obstruction, NoiseFloor.WithJammingDbm(floorA, jamAtA), mode));
             var budget = new LinkBudget(forward, reverse, rules.MarginBands);
-            if (best == null || budget.MarginDb > best.MarginDb)
+            // Radio 0.545.0: where the second end only listens, the best band is the one it hears the first best on.
+            if (best == null || (oneWay ? budget.Forward.MarginDb > best.Budget.Forward.MarginDb : budget.MarginDb > best.MarginDb))
                 best = new LinkEvaluation(a, b, band, mode, budget, metres, heardA, heardB, jamAtA, jamAtB)
                 {
                     NoiseFigureADb = figureA, NoiseFigureBDb = figureB, Scatter = scattered,
@@ -430,11 +431,29 @@ public static partial class LinkBudgetService
     public static LinkEvaluation? EvaluateGuard(RelayNode a, RelayNode b, RadioRulesDef rules)
     {
         if (!WorldPlaces.SameLayer(a.Tile, b.Tile)) return null;
-        double metres = WorldPlaces.TilesApart(a.Tile, b.Tile) * rules.metresPerWorldTile;
+        double figure = GroundBetween(a, b, rules, out double metres);
+        return EvaluateWorld(a.End, b.End, metres, rules, a.SiteMetres, b.SiteMetres, b.End.Mode, figure, a.Tile, b.Tile, guardOnly: true);
+    }
+
+    /// <summary>
+    /// How well <paramref name="to"/>, which only listens, hears <paramref name="from"/> on one layer (Radio 0.545.0; docs/development/rtg-carried.md, RC20): the
+    /// same sum as every contact between tiles, in the listener's mode, on the band it hears best. Only <see cref="LinkBudget.Forward"/> means anything, as
+    /// nobody there sends. Null across layers or with no band in common.
+    /// </summary>
+    public static LinkEvaluation? EvaluateOneWay(RelayNode from, RelayNode to, RadioRulesDef rules)
+    {
+        if (!WorldPlaces.SameLayer(from.Tile, to.Tile)) return null;
+        double figure = GroundBetween(from, to, rules, out double metres);
+        return EvaluateWorld(from.End, to.End, metres, rules, from.SiteMetres, to.SiteMetres, to.End.Mode, figure, from.Tile, to.Tile, oneWay: true);
+    }
+
+    /// <summary>How far two places on one layer lie apart, in metres, and how much the high ground between them stands in the way; past the horizon it is not walked.</summary>
+    static double GroundBetween(RelayNode a, RelayNode b, RadioRulesDef rules, out double metres)
+    {
+        metres = WorldPlaces.TilesApart(a.Tile, b.Tile) * rules.metresPerWorldTile;
         double heightA = a.End.AntennaHeightMetres + a.SiteMetres, heightB = b.End.AntennaHeightMetres + b.SiteMetres;
-        WorldTerrain.Blocking blocking = metres <= Propagation.RadioHorizonMetres(heightA, heightB)
-            ? WorldTerrain.Between(a.Tile, b.Tile, heightA, heightB, metres, rules) : WorldTerrain.Blocking.None;
-        return EvaluateWorld(a.End, b.End, metres, rules, a.SiteMetres, b.SiteMetres, b.End.Mode, blocking.Figure, a.Tile, b.Tile, guardOnly: true);
+        return (metres <= Propagation.RadioHorizonMetres(heightA, heightB)
+            ? WorldTerrain.Between(a.Tile, b.Tile, heightA, heightB, metres, rules) : WorldTerrain.Blocking.None).Figure;
     }
 
     /// <summary>

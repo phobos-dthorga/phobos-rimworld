@@ -5,6 +5,28 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.545.0] - 2026-12-23 - Draft
+
+A listening post at a repeater mast (slice fa-s9; docs/development/rtg-carried.md, RC11 and RC17 to RC24), on the owner's go and four
+answers of 23 Dec 2026. The words players read, the costs and the watts are the agent's, for the owner to revise. No setting is added,
+removed or given a new default: it sits under **Enemies plan their raids**.
+
+### Added
+
+- **Hear an attack gather, far from home.** A caravan at a repeater mast can fit a listening post, run by a radioisotope generator left
+  there. When a hostile town in its reach talks far more than usual, your people get word that it is gathering for a raid. It tells who and where,
+  never the target.
+- **Two antennas to choose from, or both.** A tall antenna (50 steel, 3 components) hears the towns around, and further from high ground. A long wire
+  (30 steel, 4 components) hears far-off towns that use HF, wherever the mast stands. Each needs 10 W.
+- **The quiet afterwards is told too.** Once a post has heard a town gather, it notices the talk stop: the raid may be ready, or given up. Threats
+  you know of and the radio log say so.
+- **A listening post also hears a town that has lost many people**, as your own stations do.
+- **A mast's picture on the world map shows the antennas it carries.** Zoomed in close, every repeater mast now shows its own picture, not the game's plain marker.
+
+### Save compatibility
+
+- Safe to update mid-game. Masts you already have are as they were, with no listening post.
+
 ## [0.544.0] - 2026-12-23 - Draft
 
 Signals and Society's half of a warned raid on the world map (slice fa-s5; docs/development/faction-attacks.md, "Slice 5, move is the hold, as built"). It

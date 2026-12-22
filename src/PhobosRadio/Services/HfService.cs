@@ -81,7 +81,7 @@ public static class HfService
     static int aheadTicks;
 
     /// <summary>
-    /// Asks what a link would be this many ticks from now (Radio 0.137.0: the call menu's next opening), through the same sums as any link:
+    /// Asks what a link would be this many ticks from now, or was, by a figure below nought (Radio 0.137.0: the call menu's next opening), through the same sums as any link:
     /// the sky, the hour and the day's roll are that time's, and nothing is kept. Everything else (noise on the map, power) is as it is now.
     /// </summary>
     public static T Ahead<T>(int ticks, Func<T> ask)

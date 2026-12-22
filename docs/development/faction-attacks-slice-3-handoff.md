@@ -8,7 +8,7 @@ first step, then stopped and wrote this hand-off for the session that takes slic
 Steps 2 to 5 are built too, as far as the owner's cards allow (D'thorga Framework 0.714.0, Signals and Society 0.492.0;
 [as built](faction-attacks.md#slice-3-steps-2-to-5-as-built-15-dec-2026)). FA18's aim is built (card `fa-plan-aim`, owner's choice "Go for the stores, then assault"; D'thorga Framework 0.716.0, Signals and
 Society 0.494.0; [as built](faction-attacks.md#fa18s-aim-as-built-15-dec-2026)). **Left**: step 5's means
-lost, waiting for slice 4; the listening post at a repeater mast (RC11), now slice `fa-s9`, [planned on 22 Dec 2026](rtg-carried.md#the-listening-post-as-planned-rc11-slice-fa-s9), its cards answered and its go given on 23 Dec 2026;
+lost, waiting for slice 4; the listening post at a repeater mast (RC11), became slice `fa-s9` and was [built on 23 Dec 2026 in Signals and Society 0.545.0](rtg-carried.md#as-built-the-listening-post-rc11-rc17-to-rc24);
 and the perf recording, waiting for the owner's word.
 
 ## Read this first (gotchas)
@@ -35,7 +35,7 @@ and the perf recording, waiting for the owner's word.
 | 4 | FA119, FA18's aim | **One aiming step**, then the plan's aim: a prize aims at the stores they saw, hunger at food and fuel they know of | Step 1; the knowledge kit |
 | 5 | FA29, FA36 | **Spoiling a plan**: means lost at the sending town (a raid on it, its vehicles destroyed, fuel bought up) shrink, slip or stand the plan down. Needs slice 4's motor pool for "means"; until then, a town attacked or razed by the colony stands its plans down (FA5 already does for razed) | Slice 4 |
 
-**One more sensor waits for step 2** (the owner's card `rc-listening-post`, 15 Dec 2026, "Wait for slice 3 of faction attacks"): a **listening post at a relay mast**
+**One more sensor, built on 23 Dec 2026 in Signals and Society 0.545.0, waited for step 2** (the owner's card `rc-listening-post`, 15 Dec 2026, "Wait for slice 3 of faction attacks"): a **listening post at a relay mast**
 (RC11 of [rtg-carried.md](rtg-carried.md)), run by a radioisotope generator left there. Once a stage can be heard, a mast with a post and a working generator, within
 reach of the sending town, hears its stages as `TownRadios` does, and notes the fact for the colony. Build it with step 2 or just after; it is a small reader of the stages,
 not a warning system of its own.

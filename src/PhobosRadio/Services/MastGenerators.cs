@@ -98,8 +98,6 @@ public static class MastGenerators
     {
         if (!MastFittings.Pay(caravan, WeatherRefusal(caravan, mast), Rules.mastWeatherStationCosts)) return;
         mast.FitWeatherStation();
-        // F13: the station is fed before a beacon, so a beacon there may stop.
-        MastBeacons.Forget();
         Messages.Message("PhobosRadio_MastWeatherFitted".Translate(mast.LabelCap.Named("MAST")), mast, MessageTypeDefOf.TaskCompletion, historical: false);
     }
 

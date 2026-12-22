@@ -200,7 +200,9 @@
       "rows": [
         "RC11",
         "RC17-RC24"
-      ]
+      ],
+      "built": [{"mod": "D'thorga Signals and Society", "version": "0.545.0"}],
+      "tests": ["2998", "2999", "3000", "3001", "3002", "3003"]
     },
     {
       "id": "fa-s4",

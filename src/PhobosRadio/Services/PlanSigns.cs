@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Phobos.Framework.Knowledge;
 using Phobos.Framework.Operations;
 using Phobos.Framework.Rules;
 using Phobos.Radio.Physics;
@@ -16,12 +17,14 @@ namespace Phobos.Radio.Services;
 /// that began gathering after the picture is not in it.</item>
 /// <item>The town's net made out from home while it gathers, its traffic up (<see cref="Listen"/>): who, and where; a faint one tells nothing. Once a day for each plan gathering,
 /// through the one link budget, with someone on watch, as overheard raiders are heard.</item>
+/// <item>The same net made out by a listening post at a repeater mast (Radio 0.545.0; docs/development/rtg-carried.md, RC17 to RC24): the gathering, and then
+/// the lull once they are ready, which may as well mean they gave up.</item>
 /// <item>A raid's net overheard on its way in (<see cref="Overheard"/>): who, and which home it goes for.</item>
 /// </list>
 /// The rough size FA32 names for a gather waits for slice 4's motor pool: a plan holds no means yet, so there is nothing honest to tell.
 /// <para><b>False alarms are honest</b> (FA33): every line says a gathering was seen or heard, never that a raid will come.</para>
 /// <para>Cost: nothing per tick. A picture read, a look along the plans (a dozen at most afoot). Once a day, for each plan gathering by a faction that
-/// keeps radios, one budget for each of the colony's stations against the town.</para>
+/// keeps radios, one budget for each of the colony's stations against the town, and what a listening post costs (<see cref="MastListening"/>).</para>
 /// </summary>
 [StaticConstructorOnStartup]
 public static class PlanSigns
@@ -40,31 +43,58 @@ public static class PlanSigns
         return "PhobosRadioPlan_PicturedLine".Translate().Resolve();
     }
 
-    /// <summary>The day's look at a plan (Radio 0.492.0): while it gathers, its town's net is busy, and a home of the colony's that can hear it does.</summary>
+    /// <summary>
+    /// The day's look at a plan (Radio 0.492.0): while it gathers, its town's net is busy, and a home of the colony's that can hear it does. Since Radio
+    /// 0.545.0 (docs/development/rtg-carried.md, RC21) a listening post at a mast hears it too, and then the lull once they are ready.
+    /// </summary>
     static void Listen(PhobosAttackPlan plan)
     {
-        if (plan.stage != PlanStage.Gather || plan.faction is not { } faction || !SettlementRadios.KeepsRadio(faction)) return;
+        if (plan.stage is not (PlanStage.Gather or PlanStage.Ripe) || plan.faction is not { } faction || !SettlementRadios.KeepsRadio(faction)) return;
+        bool gathering = plan.stage == PlanStage.Gather;
+        NetBusyness? toTell = ListeningPostRule.News(gathering, plan.stage == PlanStage.Ripe, ToldByPost(plan));
+        if (!gathering && toTell == null) return;
         Settlement? town = null;
         foreach (Settlement each in Find.WorldObjects.Settlements)
             if (each.ID == plan.town && !each.Destroyed) town = each;
         if (town == null || SettlementRadios.EndOf(town) is not { } net) return;
-        RadioRulesDef rules = RadioRulesDef.Current;
-        foreach (Map map in Find.Maps)
+        int now = Find.TickManager.TicksGame;
+        // Only a net made out tells who gathers there (fault-read of 16 Dec 2026, E8, as the town-loss news splits it): one heard only faintly is
+        // busy talk nobody can follow, so it tells nothing, and another home with a better line may still make it out.
+        bool atHome = false;
+        if (gathering && TownEars.AtHome(net, NetworkRule.MadeOut) is { } home)
         {
-            if (!map.IsPlayerHome) continue;
-            LinkOutcome best = LinkOutcome.NoContact;
-            foreach (RelayNode station in FactionDoctors.StationEnds(map))
-                if (LinkBudgetService.EvaluateWorld(station, net, rules) is { } link && link.Outcome > best) best = link.Outcome;
-            // Only a net made out tells who gathers there (fault-read of 16 Dec 2026, E8, as the town-loss news splits it): one heard only faintly is
-            // busy talk nobody can follow, so it tells nothing, and another home with a better line may still make it out.
-            if (!NetworkRule.MadeOut(best) || RadioWatch.Reaches(map) is not { } listener) continue;
-            int now = Find.TickManager.TicksGame;
-            string line = "PhobosRadioPlan_HeardNotice".Translate(listener.LabelShort.Named("LISTENER"), faction.Name.Named("FACTION"), town.LabelCap.Named("TOWN")).Resolve();
+            atHome = true;
+            string line = "PhobosRadioPlan_HeardNotice".Translate(home.Listener.LabelShort.Named("LISTENER"), faction.Name.Named("FACTION"), town.LabelCap.Named("TOWN")).Resolve();
             if (PlanKnowledge.Learn(plan, RadioKnowledgeDefOf.PhobosRadio_WayTownNetHeard, PlanTold.Sender, PlanStage.Gather, now, line, town))
                 RadioLog.Add(RadioLogKind.World, line);
-            if (Seen.Wants("radio.plan-net-heard", listener)) Seen.Note("radio.plan-net-heard", listener, faction.Name + " at " + town.LabelCap + ", " + best);
-            return;
+            if (Seen.Wants("radio.plan-net-heard", home.Listener)) Seen.Note("radio.plan-net-heard", home.Listener, faction.Name + " at " + town.LabelCap + ", " + home.How);
         }
+        if (toTell is { } news && TownEars.AtPost(net, wholeDay: true) is { } post) HeardByPost(plan, faction, town, post, news, log: !atHome, now);
+    }
+
+    /// <summary>What the colony's listening posts have told of a plan so far.</summary>
+    static NetBusyness ToldByPost(PhobosAttackPlan plan)
+    {
+        foreach (PhobosKnownFact fact in PlanKnowledge.FactsOf(plan))
+            if (fact.way == RadioKnowledgeDefOf.PhobosRadio_WayPostHeard.defName) return PlanKnowledge.SeenBy(fact) == PlanStage.Ripe ? NetBusyness.Lull : NetBusyness.Busy;
+        return NetBusyness.Usual;
+    }
+
+    /// <summary>
+    /// A listening post made the net out, and its word came home (RC21, RC22): the first word of a plan is the quiet notice there is for any other; the lull
+    /// only goes in the log and the threats list. <paramref name="log"/>: false where a home heard the same today and the log has it already.
+    /// </summary>
+    static void HeardByPost(PhobosAttackPlan plan, Faction faction, Settlement town, PostHeard post, NetBusyness news, bool log, int now)
+    {
+        bool busy = news == NetBusyness.Busy;
+        string line = (busy
+            ? "PhobosRadioPlan_PostBusy".Translate(post.Listener.LabelShort.Named("LISTENER"), post.Mast.Label.Named("MAST"), faction.Name.Named("FACTION"), town.LabelCap.Named("TOWN"))
+            : "PhobosRadioPlan_PostLull".Translate(post.Listener.LabelShort.Named("LISTENER"), post.Mast.Label.Named("MAST"), faction.Name.Named("FACTION"), town.LabelCap.Named("TOWN"))).Resolve();
+        PlanKnowledge.Learn(plan, RadioKnowledgeDefOf.PhobosRadio_WayPostHeard, PlanTold.Sender, busy ? PlanStage.Gather : PlanStage.Ripe, now, line, town);
+        if (log) RadioLog.Add(RadioLogKind.World, line);
+        string kind = (busy ? "busy by " : "lull by ") + (post.By == ListeningAerial.Tall ? "tall" : "wire");
+        if (Seen.Wants("radio.mast-listening", null, kind))
+            Seen.Note("radio.mast-listening", null, faction.Name + " at " + town.LabelCap + " by " + post.Mast.LabelCap, kind, new[] { new KeyValuePair<string, double>("marginDb", post.MarginDb) });
     }
 
     /// <summary>A raid's net was made out on its way in (Radio 0.492.0): if the raid was a plan, the colony knows who sent it and which home it goes for.</summary>

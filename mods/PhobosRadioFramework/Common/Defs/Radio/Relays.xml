@@ -124,4 +124,81 @@
       </li>
     </comps>
   </ThingDef>
+
+  <!-- A listening post's two receivers (Radio 0.545.0; docs/development/rtg-carried.md, RC17 to RC20; Phobos.Radio.Services.MastListening), each on an antenna of
+       its own at a repeater mast. They only listen: the transmit power stands because every radio must name one, and nothing reads it. Authored: a plain base
+       station receiver's 6 dB. The tall antenna stands 25 m up, on VHF and UHF; the wire is the long wire a colony builds (HF.xml, PhobosRadio_HfLongWire),
+       and a test keeps its bands, gains, height and lie the same. -->
+  <ThingDef>
+    <defName>PhobosRadio_ListeningTallUnit</defName>
+    <label>listening receiver</label>
+    <description>The receiver of a listening post, on its tall antenna. It never stands on a map.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Phobos/Radio/World/RelayMastTall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <selectable>false</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_VHF</li>
+          <li>PhobosRadio_UHF</li>
+        </bands>
+        <mode>PhobosRadio_VoiceFM</mode>
+        <relayOnly>true</relayOnly>
+        <transmitPowerWatts>1</transmitPowerWatts>
+        <noiseFigureDb>6</noiseFigureDb>
+        <antennaGainDbi>0</antennaGainDbi>
+        <antennaHeightMetres>25</antennaHeightMetres>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>PhobosRadio_ListeningWireUnit</defName>
+    <label>HF listening receiver</label>
+    <description>The receiver of a listening post, on its long wire. It never stands on a map.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <graphicData>
+      <texPath>Phobos/Radio/World/RelayMastWire</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Never</tickerType>
+    <selectable>false</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+    <comps>
+      <li Class="Phobos.Radio.CompProperties_Radio">
+        <bands>
+          <li>PhobosRadio_HF160</li>
+          <li>PhobosRadio_HF80</li>
+          <li>PhobosRadio_HF40</li>
+          <li>PhobosRadio_HF30</li>
+          <li>PhobosRadio_HF20</li>
+          <li>PhobosRadio_HF17</li>
+          <li>PhobosRadio_HF15</li>
+          <li>PhobosRadio_HF12</li>
+          <li>PhobosRadio_HF10</li>
+        </bands>
+        <mode>PhobosRadio_VoiceSSB</mode>
+        <relayOnly>true</relayOnly>
+        <transmitPowerWatts>1</transmitPowerWatts>
+        <noiseFigureDb>6</noiseFigureDb>
+        <antennaGainDbi>-3</antennaGainDbi>
+        <gainByBand>
+          <li><band>PhobosRadio_HF160</band><gainDbi>-9</gainDbi></li>
+        </gainByBand>
+        <antennaHeightMetres>6</antennaHeightMetres>
+        <antennaHorizontal>true</antennaHorizontal>
+      </li>
+    </comps>
+  </ThingDef>
 </Defs>

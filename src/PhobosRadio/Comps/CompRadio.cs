@@ -31,6 +31,8 @@ public class CompProperties_Radio : CompProperties
         return antennaGainDbi;
     }
     public float antennaHeightMetres = 1.5f;
+    /// <summary>Its built-in antenna lies flat (Radio 0.545.0): a listening post's long wire. Whips and masts stand upright.</summary>
+    public bool antennaHorizontal;
 
     /// <summary>These figures with a town's own bands, modems, power and mast (Radio 0.199.0; <see cref="Services.TownRadios"/>): a copy, so the Def's own stay as they are.</summary>
     internal CompProperties_Radio For(List<BandDef> itsBands, List<ModeDef> itsModems, float watts, float mastMetres)

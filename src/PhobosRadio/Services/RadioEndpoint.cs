@@ -363,7 +363,7 @@ public sealed class RadioEndpoint
         return new(thing, cell, radio, bands, radio.Props.antennaHeightMetres, radio.Props.antennaGainDbi, NoFeedline,
             "PhobosRadio_AntennaBuiltIn".Translate())
         {
-            GainByBand = BuiltInGains(radio, bands),
+            GainByBand = BuiltInGains(radio, bands), Horizontal = radio.Props.antennaHorizontal,
         };
     }
 

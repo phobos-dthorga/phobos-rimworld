@@ -123,7 +123,10 @@ public class Dialog_PhobosColonyWars : KitDialog
         PlanTold told = PlanKnowledge.Told(plan);
         PlanStage stage = plan.stage is PlanStage.Struck or PlanStage.StoodDown || facts.Count == 0 ? plan.stage : PlanKnowledge.SeenBy(facts[0]);
         string ago = facts.Count > 0 ? (Find.TickManager.TicksGame - facts[0].learned).ToStringTicksToPeriod() : "";
-        string what = "PhobosRadioThreat_Row".Translate(PlanKnowledge.StageWords(stage).Named("STAGE"), plan.townName.Named("TOWN"), ago.Named("AGO")).Resolve();
+        // Radio 0.545.0 (RC21): the colony only ever sees the ready stage as a lull on their net, which may as well mean they gave up.
+        bool lull = stage == PlanStage.Ripe && facts.Count > 0;
+        string stageWords = lull ? "PhobosRadioThreat_Quiet".Translate().Resolve() : PlanKnowledge.StageWords(stage);
+        string what = "PhobosRadioThreat_Row".Translate(stageWords.Named("STAGE"), plan.townName.Named("TOWN"), ago.Named("AGO")).Resolve();
         if (told.HasFlag(PlanTold.Target) && Known.MapOf(plan.target)?.Parent is { } home)
             what += " " + "PhobosRadioThreat_Against".Translate(home.LabelCap.Named("HOME")).Resolve();
         if (told.HasFlag(PlanTold.Cause) && plan.cause.Length > 0) what += " " + "PhobosRadioThreat_For".Translate(plan.cause.Named("CAUSE")).Resolve();
@@ -133,7 +136,7 @@ public class Dialog_PhobosColonyWars : KitDialog
         return new Threat
         {
             who = plan.faction?.Name ?? "", what = what, town = town,
-            tip = what + "\n\n" + string.Join("\n", how) + "\n\n" + "PhobosRadioThreat_Honest".Translate().Resolve(),
+            tip = what + "\n\n" + string.Join("\n", how) + "\n\n" + (lull ? "PhobosRadioThreat_QuietTip".Translate().Resolve() + " " : "") + "PhobosRadioThreat_Honest".Translate().Resolve(),
         };
     }
 

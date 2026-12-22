@@ -42,6 +42,15 @@
     <newer>Replace</newer>
   </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
 
+  <!-- Radio 0.545.0 (docs/development/rtg-carried.md, RC24): the same net, made out by a listening post at a repeater mast. The stage it saw is the gathering,
+       or ready for the lull after it. -->
+  <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+    <defName>PhobosRadio_WayPostHeard</defName>
+    <label>their net heard by a listening post</label>
+    <description>A listening post at a repeater mast heard how busy their town's radio net was: who gathers, and where.</description>
+    <newer>Replace</newer>
+  </Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
+
   <Phobos.Framework.Knowledge.PhobosWayOfLearningDef>
     <defName>PhobosRadio_WayRaidNetOverheard</defName>
     <label>their raiders' net overheard</label>

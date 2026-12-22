@@ -39,7 +39,7 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     float watts;
     List<SitePower> powers = new();
     int powerTick = -999999;
-    Material? material;
+    Material? siteMaterial;
     int materialFor = -1;
 
     public PhobosRadarSiteExtension Site => def.GetModExtension<PhobosRadarSiteExtension>() ?? Defaults;
@@ -284,9 +284,9 @@ public class WorldObject_PhobosRadarSite : WorldObject_PhobosRelayMast
     {
         get
         {
-            if (material != null && materialFor == Done) return material;
+            if (siteMaterial != null && materialFor == Done) return siteMaterial;
             materialFor = Done;
-            return material = MaterialPool.MatFrom(ExpandingIcon, ShaderDatabase.WorldOverlayTransparentLit, Color.white, WorldMaterials.WorldObjectRenderQueue);
+            return siteMaterial = MaterialPool.MatFrom(ExpandingIcon, ShaderDatabase.WorldOverlayTransparentLit, Color.white, WorldMaterials.WorldObjectRenderQueue);
         }
     }
 

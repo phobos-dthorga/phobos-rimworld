@@ -178,7 +178,7 @@ D'thorga Framework adds four generators with nothing that moves and nothing to f
   and gives the people aboard a very small dose over time (with D'thorga Medical's radiation). A vehicle wrecked by an explosion can crack it, by the same setting as below.
 - **A caravan carrying one camps warmer at night**: about ten degrees warmer for a 300 W one, fifteen at most, and never above 20 degrees, so fewer
   cold injuries on a long trip through snow. A parked vehicle's generator also keeps a booster pack aboard charged.
-- **Left at a repeater mast** it runs the mast's amplifiers, a weather station and a radio beacon: [the repeater mast](supply-network.md).
+- **Left at a repeater mast** it runs the mast's amplifiers, a weather station, a listening post and a radio beacon: [the repeater mast](supply-network.md).
 - **They weaken slowly**, by 0.8% a year: after 20 years a 1,200 W one gives about 1,020 W. The pane says how much is left. One built anew from old fuel starts afresh.
 - **They make no radio noise**, so they are the one power source to put beside an [antenna](radio.md).
 - **With Dubs Rimatomics** they take its plutonium instead: 15, 30, 60 and 120. They are much lighter then.

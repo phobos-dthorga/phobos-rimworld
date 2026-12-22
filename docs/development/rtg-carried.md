@@ -1,6 +1,6 @@
 # A radioisotope generator that works where it is carried (15 Dec 2026)
 
-**Status (23 Dec 2026):** the vehicle part (RC1 to RC8) is built, in Framework 0.707.0 ([as built](#as-built-the-vehicle-rc1-to-rc8)), and the mast's first two extras, in Signals and Society 0.488.0 ([as built](#as-built-the-mast-step-7-rc9-rc10)), with the cavity combiner the owner then asked for in Signals and Society 0.490.0; RC11, the listening post, is planned and not built ([the plan](#the-listening-post-as-planned-rc11-slice-fa-s9), rows RC17 to RC24, slice `fa-s9`): its four cards are answered and it has the owner's go (23 Dec 2026: "You have permission to build afterwards too"). RC12, the beacon, is built for convoys (Signals and Society 0.495.0). The caravan (RC14, RC15) is built, in Framework 0.708.0 ([as built](#as-built-the-caravan-rc14-rc15)); RC16 waits, as the owner chose. Rows RC1 to RC24. The owner answered all five cards the same day ([their answers](#the-owners-answers)): RC1 to RC15
+**Status (23 Dec 2026):** the vehicle part (RC1 to RC8) is built, in Framework 0.707.0 ([as built](#as-built-the-vehicle-rc1-to-rc8)), and the mast's first two extras, in Signals and Society 0.488.0 ([as built](#as-built-the-mast-step-7-rc9-rc10)), with the cavity combiner the owner then asked for in Signals and Society 0.490.0; RC11, the listening post, is built, in Signals and Society 0.545.0 ([the plan](#the-listening-post-as-planned-rc11-slice-fa-s9), rows RC17 to RC24, slice `fa-s9`; [as built](#as-built-the-listening-post-rc11-rc17-to-rc24)), on the owner's go of 23 Dec 2026 ("You have permission to build afterwards too"); its one recording waits for the owner's word. RC12, the beacon, is built for convoys (Signals and Society 0.495.0). The caravan (RC14, RC15) is built, in Framework 0.708.0 ([as built](#as-built-the-caravan-rc14-rc15)); RC16 waits, as the owner chose. Rows RC1 to RC24. The owner answered all five cards the same day ([their answers](#the-owners-answers)): RC1 to RC15
 are to be built as one piece of work, vehicle, then mast, then caravan; RC16 waits until after the rest. [The hand-off](rtg-carried-handoff.md) says where to begin.
 
 **The owner's request**, 15 Dec 2026, with a picture of the relay mast at Crockett: "You should be given the option to setup an RTG of ours (provided it's in your vehicles' cargo for
@@ -252,6 +252,23 @@ change with plans afoot [O: card `rc-post-recording`]; a session asks the owner 
 (`KnowledgeDefs.cs`, `Knowledge.xml`); the words; the player guide; and test rows for fitted, no power, gathering heard, the lull heard, and no way home.
 
 **What a next game would need** [A]: the sum of which place hears which net is the radio's own. The knowledge kit it notes to is the shared part, already free of this feature.
+
+## As built: the listening post (RC11, RC17 to RC24)
+
+**Signals and Society 0.545.0, 23 Dec 2026.** Built as the rows say. D'thorga Framework did not change.
+
+- **Where it lives** [C]: `MastListening.cs` holds the fitting, the reach and the mast's line, and `TownEars`, the one place that says which of the colony's
+  places hears a town (homes first, then posts). `PlanSigns` asks it once a game day for each plan, `TownLossNews` once a game hour for each weakened town not
+  yet told of. `ListeningPostRule.cs` is the rule for what is new to tell, with tests of its own.
+- **One way** [C]: `LinkBudgetService.EvaluateOneWay` works out the town's sending and the post's hearing only, by the same sum as every other link.
+- **Its antennas are Defs** [D]: `PhobosRadio_ListeningTallUnit` and `PhobosRadio_ListeningWireUnit` in `Relays.xml`, never sold, bought or built.
+- **The figures** are in `Rules.xml` [authored]: both costs, 10 W, 150 tiles, four looks a day.
+- **The mast's picture** follows its antennas on the world map, close up and far off, and on the buttons
+  (`assets/phobos-radio/compose_listening_masts.py`).
+- **The lull** is remembered by the knowledge kit's fact, so nothing new is saved for it. The only new saved things are the mast's two flags.
+- **Seen in play**: `radio.mast-listening` (fitted, busy and lull by each antenna, no way home) and `radio.town-loss-news`, "by a listening post".
+  Test rows 2998 to 3003.
+- **Left**: the one recording [O: card `rc-post-recording`], which a session asks the owner for first.
 
 ## The agent's remaining choices, for the owner to revise
 
