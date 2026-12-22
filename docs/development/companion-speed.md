@@ -1,6 +1,7 @@
 # D'thorga Companion's own speed: pages kept in memory, and where else it can be faster (22 Dec 2026)
 
-**Status (22 Dec 2026):** design only; no slice has a go. Its slices are in `config/designs/sp.json`. **The owner answered all
+**Status (22 Dec 2026):** **`sp-s1.1` is built**, in phobos-scope 0.5.0 (the owner's go of 22 Dec 2026, for that piece alone);
+Companion's part, `sp-s1.2`, waits for its own. Its slices are in `config/designs/sp.json`. **The owner answered all
 eleven cards on 22 Dec 2026**, each as the agent leaned ([the answers](#the-cards)). First come `sp-s1.1` (a writer in Phobos
 Scope) and `sp-s2.1` (the page rules), side by side.
 
@@ -12,7 +13,7 @@ assumption, for the owner to revise.
 
 ## Read this first (gotchas)
 
-- **Nothing here is built, and no figure for a gain is measured.** Every gain is the agent's estimate until slice `sp-s1` measures
+- **Nothing in Companion is built from this record yet, and no figure for a gain is measured.** Every gain is the agent's estimate until slice `sp-s1` measures
   it. The findings F1 to F9 are observed.
 - **Two speed rounds are already built** [C] (phobos-companion's `docs/design-record.md`, "Speed: kept answers, a queue, reading
   ahead": Companion 0.116.0, 0.157.0, 0.158.0). This record is the third round, and does not repeat them.

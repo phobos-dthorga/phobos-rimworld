@@ -1,6 +1,7 @@
 # Dev-mode timing and Phobos Scope (20 Dec 2026)
 
-**Status (22 Dec 2026):** design only, nothing built. **The owner chose route 3** (card `timing-scope-route`, 22 Dec 2026): Phobos
+**Status (22 Dec 2026):** the game's part is designed and waits. **Scope's Rust recorder for D'thorga Companion is built** (slice
+`sp-s1.1`, phobos-scope 0.5.0; [as built](#as-built-phobos-scope-050)). **The owner chose route 3** (card `timing-scope-route`, 22 Dec 2026): Phobos
 Scope's recorder behind PhobosTiming's present calls. It is slice `ms-s9` in `config/designs/ms.json`, and waits until slice ms-s6's
 cost lines are taken. Routes 1 and 2, below, were the other two options.
 
@@ -93,7 +94,7 @@ What a next game would need under route 3: nothing in Scope; an adapter of its o
 
 ## A second asker: D'thorga Companion (22 Dec 2026)
 
-**Design only. The owner chose Scope's captures (card `sp-measure-format`, 22 Dec 2026).** [D'thorga Companion's own speed](companion-speed.md) wants to time how long
+**Scope's part is built ([below](#as-built-phobos-scope-050)). The owner chose Scope's captures (card `sp-measure-format`, 22 Dec 2026).** [D'thorga Companion's own speed](companion-speed.md) wants to time how long
 each of Companion's pages takes to open (its row SP1), and to compare a version with the one before. That is what Scope's captures
 and comparison are for, and a file of Companion's own would be a third timing format beside PhobosTiming's log block and the
 window's `timing.ts`. But Scope does not fit as it stands [checked 22 Dec 2026, phobos-scope's `docs/project-direction.md` and
@@ -116,3 +117,19 @@ The card's two main routes were: **Scope's captures**, at the price of a Rust wr
 first; or **a small file of Companion's own**, read by a kit report, with a note beside the kit's rule saying why a desktop
 program's timings are not Scope's. The agent leans to Scope's, less firmly than for the game: the comparison is exactly what a
 speed round needs, but the work in Scope comes first and is not small. This choice does not wait on, or hold up, the game's route 3.
+
+### As built (phobos-scope 0.5.0)
+
+Slice `sp-s1.1`, 22 Dec 2026. The contract is Scope's own to state
+([capture format, "Format 4 changes"](https://github.com/phobos-dthorga/phobos-scope/blob/main/docs/capture-format.md#format-4-changes));
+this is what `sp-s1.2` and the game's `ms-s9` need to know.
+
+- **`phobos_scope_core::recording`** is the recorder, in the crate that owns the format. Companion depends on the crate.
+- **Any thread may measure**, each on a track lent to it for its outermost scope. A scope stays on the thread that opened it. This
+  took a new capture format, 4; the C# recorder is unchanged and writes 3.
+- **A page's whole opening is not a scope**, since it starts in the window and ends there while host threads work: the window's
+  times go in as a gauge in `ms`, which Scope's comparison reads version against version.
+- **The recorder measures its own cost**, shown on a line of its own and left out of self times. On the owner's PC, in a synthetic
+  run: about 110 ns a scope, and about 1.4 microseconds with four threads doing nothing but measuring [measured 22 Dec 2026].
+- **Scope's C# recorder does not state its cost yet** [A: worth adding with `ms-s9`, since the shared rule asks it of a game's meter
+  first of all]. Its reports now say so.

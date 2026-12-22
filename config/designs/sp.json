@@ -10,8 +10,8 @@
       "id": "sp-s1",
       "name": "Measure: what each page costs to open (kit runs, waiting, reading, answer size, drawing, memory), kept as a trend across versions",
       "state": "firm",
-      "go": "waits",
-      "waits": ["a handoff written for its own repository needs ho-s7; building it by hand does not"],
+      "go": {"date": "2026-12-22", "words": "Build slice sp-s1.1 ... my starting this session is the go: record it in the slice's list"},
+      "waits": ["the owner's go for sp-s1.2: theirs of 22 Dec 2026 was for sp-s1.1 alone, with Companion's part a later session", "a handoff written for its own repository needs ho-s7; building it by hand does not"],
       "rows": ["SP1", "SP2"],
       "pieces": [
         {
@@ -22,7 +22,8 @@
             {"repository": "phobos-scope", "path": "crates/phobos-scope-core/"},
             {"repository": "phobos-scope", "path": "docs/"},
             {"repository": "phobos-scope", "path": "README.md"}
-          ]
+          ],
+          "built": [{"repository": "phobos-scope", "commit": "acce1e746a035101445c90b0f49933b45317e9af"}]
         },
         {
           "id": "sp-s1.2",
