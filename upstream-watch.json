@@ -1,8 +1,28 @@
 {
- "checked": "2026-12-21T23:00:12Z",
- "clonesRead": 24,
+ "checked": "2026-12-22T21:26:56Z",
+ "clonesRead": 46,
  "days": 30,
  "findings": [
+  {
+   "commit": "916a2b4",
+   "date": "2026-11-27",
+   "link": "https://github.com/AobaKuma/Fortified-Framework/commit/916a2b4",
+   "member": "WorldObject_Missile.PostAdd",
+   "mod": "Fortified Features Framework",
+   "ours": "src/PhobosRadio.Irbm/IrbmInterception.cs:148",
+   "repository": "https://github.com/AobaKuma/Fortified-Framework",
+   "subject": "BVR system migration"
+  },
+  {
+   "commit": "916a2b4",
+   "date": "2026-11-27",
+   "link": "https://github.com/AobaKuma/Fortified-Framework/commit/916a2b4",
+   "member": "WorldObject_Missile.OnArrived",
+   "mod": "Fortified Features Framework",
+   "ours": "src/PhobosRadio.Irbm/IrbmInterception.cs:166",
+   "repository": "https://github.com/AobaKuma/Fortified-Framework",
+   "subject": "BVR system migration"
+  },
   {
    "commit": "cf74d0d",
    "date": "2026-12-01",
@@ -212,6 +232,16 @@
    "ours": "src/PhobosFramework.Vehicles/Service/WeaponMounts.cs:34",
    "repository": "https://github.com/SmashPhil/Vehicle-Framework",
    "subject": "Fix ComponentRequirement subscribing to vehicle but never unsubscribing."
+  },
+  {
+   "commit": "3b63951",
+   "date": "2026-11-30",
+   "link": "https://github.com/Vanilla-Expanded/VanillaGravshipExpanded2/commit/3b63951",
+   "member": "WorldComponent_GravshipCombat.AddVisibility",
+   "mod": "Vanilla Gravship Expanded - Chapter 2",
+   "ours": "src/PhobosRadio/Services/TelescopeTies/TelescopeGravships.cs:25",
+   "repository": "https://github.com/Vanilla-Expanded/VanillaGravshipExpanded2",
+   "subject": "fixes"
   }
  ],
  "format": 1,
