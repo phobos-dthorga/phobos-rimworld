@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Incidents;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldLines;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -82,33 +83,25 @@ public static class PowerLineDangers
 
     // ---- Enemies ----
 
-    static bool Hostile(Settlement town) => town.Faction is { IsPlayer: false, defeated: false } faction && faction.HostileTo(Faction.OfPlayer);
-
-    /// <summary>Whether it comes to it today. Asked of the storyteller each time, so that what one town has just done keeps the next from doing it the same day.</summary>
-    static bool Comes(float everyDays) => Rand.Chance(StoryMercy.Share() / everyDays);
-
     /// <summary>One day of every hostile town near a line or a power place.</summary>
     internal static void Day(WorldComponent_PhobosPowerLines lines)
     {
         if (!Settings.powerLinesCut && !Settings.powerLinesTapped) return;
-        foreach (Settlement town in Find.WorldObjects.Settlements.Where(Hostile).ToList())
+        foreach (Settlement town in WorldLineEnemies.Towns)
         {
-            List<PowerSpan> near = lines.Spans.Where(span => span.Live && WorldPlaces.TilesApart(span.a, town.Tile) <= Rules.enemyTiles).ToList();
-            if (Settings.powerLinesCut && Comes(Rules.cutEveryDays) && Cut(lines, town, near)) StoryMercy.Note();
-            if (Settings.powerLinesTapped && Comes(Rules.tapEveryDays) && Tap(lines, town, near)) StoryMercy.Note();
+            List<PowerSpan> near = WorldLineEnemies.Near(lines.Works, town);
+            if (Settings.powerLinesCut && WorldLineEnemies.Comes(lines.Works.Kind.cutEveryDays) && Cut(lines, town, near)) StoryMercy.Note();
+            if (Settings.powerLinesTapped && WorldLineEnemies.Comes(Rules.tapEveryDays) && Tap(lines, town, near)) StoryMercy.Note();
         }
     }
-
-    /// <summary>Whether the colony's people are at a place, so that nobody dares to touch what stands there.</summary>
-    static bool Watched(PlanetTile tile) => Find.WorldObjects.ObjectsAt(tile).Any(static here => here.Faction == Faction.OfPlayer && here is Caravan or MapParent { HasMap: true });
 
     /// <summary>They cut a stretch, or pull down a power place nobody guards. False where they find neither.</summary>
     static bool Cut(WorldComponent_PhobosPowerLines lines, Settlement town, List<PowerSpan> near)
     {
-        List<PowerSpan> open = near.Where(static span => span.Live && !Watched(span.a) && !Watched(span.b)).ToList();
-        List<WorldObject_PhobosPowerStation> stations = lines.Stations.Where(station => station.WorthWrecking && WorldPlaces.TilesApart(station.Tile, town.Tile) <= Rules.enemyTiles).ToList();
+        List<PowerSpan> open = WorldLineEnemies.Unwatched(near);
+        List<WorldObject_PhobosPowerStation> stations = lines.Stations.Where(station => station.WorthWrecking && WorldPlaces.TilesApart(station.Tile, town.Tile) <= lines.Works.Kind.enemyTiles).ToList();
         if (stations.Count > 0 && (open.Count == 0 || Rand.Chance(Rules.wreckRatherThanCut))) stations.RandomElement().Wreck(town.Faction);
-        else if (open.Count > 0) lines.Fall(open.RandomElement(), town);
+        else if (open.Count > 0) lines.Works.Fall(open.RandomElement(), town);
         else return false;
         return true;
     }
@@ -139,7 +132,7 @@ public static class PowerLineDangers
     // ---- For trying them ----
 
     static string Dev(WorldComponent_PhobosPowerLines lines, System.Func<WorldComponent_PhobosPowerLines, Settlement, List<PowerSpan>, bool> what, string done, string none) =>
-        Find.WorldObjects.Settlements.Where(Hostile).TryRandomElement(out Settlement town) && what(lines, town, lines.Spans.Where(static span => span.Live).ToList()) ? done : none;
+        Find.WorldObjects.Settlements.Where(WorldLineEnemies.Hostile).TryRandomElement(out Settlement town) && what(lines, town, lines.Spans.Where(static span => span.Live).ToList()) ? done : none;
 
     internal static string DevCut(WorldComponent_PhobosPowerLines lines) => Dev(lines, Cut, "Cut.", "No enemy town, or no line away from your people.");
 
@@ -149,7 +142,7 @@ public static class PowerLineDangers
     internal static string DevBurn(WorldComponent_PhobosPowerLines lines)
     {
         if (!lines.Spans.Where(static span => span.Live).TryRandomElement(out PowerSpan span)) return "No line stands.";
-        lines.Fall(span, burns: true);
+        lines.Works.Fall(span, worst: true);
         return "Burning.";
     }
 }

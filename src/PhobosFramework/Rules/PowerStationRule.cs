@@ -68,40 +68,4 @@ public static class PowerLineLifeRule
         double hot = Math.Min(1, (hottestC - noneBelowC) / (mostAtC - noneBelowC));
         return Math.Max(0, Math.Min(1, most)) * hot * Math.Max(0.15, 1 - Math.Max(0, rainfallMm) / 2500);
     }
-
-    /// <summary>
-    /// Which places are joined by standing wire: the number of each place's net, the same for all that are joined. Power need not flow: a signal goes along a dead wire too.
-    /// </summary>
-    public static Dictionary<T, int> Nets<T>(IEnumerable<(T A, T B)> wires) where T : notnull
-    {
-        var beside = new Dictionary<T, List<T>>();
-        List<T> At(T place)
-        {
-            if (!beside.TryGetValue(place, out List<T>? list)) beside[place] = list = new List<T>();
-            return list;
-        }
-        foreach ((T a, T b) in wires)
-        {
-            At(a).Add(b);
-            At(b).Add(a);
-        }
-        var nets = new Dictionary<T, int>();
-        int net = 0;
-        foreach (T start in beside.Keys)
-        {
-            if (nets.ContainsKey(start)) continue;
-            var open = new Queue<T>();
-            open.Enqueue(start);
-            nets[start] = net;
-            while (open.Count > 0)
-                foreach (T next in beside[open.Dequeue()])
-                {
-                    if (nets.ContainsKey(next)) continue;
-                    nets[next] = net;
-                    open.Enqueue(next);
-                }
-            net++;
-        }
-        return nets;
-    }
 }

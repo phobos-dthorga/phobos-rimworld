@@ -1286,7 +1286,10 @@ saved keys begin with, call `Work` once an hour with whoever is there (`CaravanH
 
 **Whether wire joins two places** (0.457.0): `WorldComponent_PhobosPowerLines.Current?.Joined(a, b)`, whether power flows or not.
 
-**Every price, time, chance and goodwill** of the lines is in one Def, `PhobosFramework_PowerLineRules`: patch it. The voltage is `volts`.
+**Every price, chance and goodwill** of the power is in one Def, `PhobosFramework_PowerLineRules`: patch it. The voltage is `volts`. **From 0.853.0 the line's own figures are in another**, the `PhobosWorldLineDef` named
+`PhobosFramework_PowerLine`: the hours of each kind of work, what mending takes, how often it falls, and how often and from how near it is cut.
+
+**A line of your own that carries something else**, a pipe or a trail, is a Def too: [world lines](modding/world-lines.md) has the whole of it, with an example mod.
 
 **Whether a caravan stands or travels** is a question with two answers, as Vehicle Framework moves a convoy by a pather of its own. `CaravanTravel.Halted`, `UnderWay` and `SendTo` (`Phobos.Framework.WorldMap`) answer for both, and `CaravanHands.All` counts a convoy's crews, who sit in its vehicles.
 

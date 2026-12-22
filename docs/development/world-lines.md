@@ -1,6 +1,6 @@
 # World lines: one kit for everything laid across the world map (22 Dec 2026)
 
-**Status:** slice 1 is built (Framework 0.849.0): the crews' half of the kit, and a caravan's machines helping. Slices 2 to 5 are designs and wait for a go.
+**Status:** slices 1 and 2 are built. Slice 1 (Framework 0.849.0) is the crews' half of the kit, with a caravan's machines helping; slice 2 (Framework 0.853.0) is the rest of it, open to other modders. Slices 3 to 5 are designs and wait for a go; the owner has answered their cards.
 
 **Where it came from:** the owner, 22 Dec 2026, after an Osprey caravan laid a power line across the map by itself ("very surprised and happy"), asked for three things:
 
@@ -28,7 +28,7 @@
 
 ## Slice 1 as built (Framework 0.849.0)
 
-Every figure is in one Def, `PhobosWorldLineRulesDef` in `PowerLines.xml`.
+Every figure of the machines is in one Def, `PhobosWorldLineRulesDef` in `PowerLines.xml`.
 
 | Row | What |
 | --- | --- |
@@ -42,7 +42,9 @@ Every figure is in one Def, `PhobosWorldLineRulesDef` in `PowerLines.xml`.
 | **WL8** | **A caravan stuck on its way says why** after 1,000 ticks: too much weight, an empty tank, too few crew, or a fault of the vehicle's. It goes on by itself once that is put right |
 | **WL9** | **A switch, "Machines help"**, on each job, on by default [A]. Off, all is done by hand and no fuel goes into the work. Progress and the machines' part stand in the Stop button's text too, as some interface mods hide the caravan's own lines |
 
-### The figures [A]
+### The figures [A], kept by the owner [O]
+
+The owner, 22 Dec 2026, by card: "Keep it as built".
 
 | How the work divides by hand | Carry | Dig | Raise |
 | --- | --- | --- | --- |
@@ -65,21 +67,34 @@ Every figure is in one Def, `PhobosWorldLineRulesDef` in `PowerLines.xml`.
 
 **Cost in play:** nothing while nobody works on a line. Otherwise a look at each such caravan's vehicles every 250 ticks.
 
-## The next slices
+## Slice 2 as built (Framework 0.853.0)
 
-### Slice 2: the other half of the kit, for modders
+The owner's go is of 22 Dec 2026: "build slice wl-s2 of world lines: the second half of the kit, for our own mods and other modders". How it is cut into pieces is the agent's.
 
 | Row | What |
 | --- | --- |
-| **WL10** | **The store, the plan and the picture** as pieces of the kit: planning a route with its cost, drawing it, wear, and being cut. They are the power lines' own today |
-| **WL11** | **A kind of line in XML**: what it costs, its hours, its shares, where it may go, its texts and its pictures. Code only for what it does |
-| **WL12** | **A guide in `docs/modding`, an example mod, and the names promised** in the stability page. Until then the names may change |
+| **WL10** | **The store, the plan and the picture are pieces of the kit.** `WorldLineNet<TStretch>` keeps the stretches and the jobs, plans, wears, brings down and saves. `WorldLineRoutes` and `WorldLinePlanner` choose a way, `WorldLineEnemies` says who cuts it, and `WorldDrawLayer_PhobosWorldLines` draws every line there is. Power lines are the first user (`PowerLineWorks`), and Signals and Society's aerial wire with them, with no change to its Def |
+| **WL11** | **A kind of line is a Def**, `PhobosWorldLineDef`: hours, shares, what mending takes, wear, who cuts it, where it may go, texts, pictures and colours. What it is laid with is another, `PhobosWorldLineMaterialDef`, so a mod can add one to somebody else's line. Code is a `WorldLineWorker`, only for what the line does |
+| **WL12** | **[The guide](../modding/world-lines.md)**, an example mod (`examples/DthorgaLineExample`, a bell wire between homes), and the names promised in [the stability page](../modding/stability.md) |
+
+### What was chosen on the way [A]
+
+- **A line in XML has everything a power line has without a line of code**: the plan button, the crews and their machines, a window, an alert, wear, cutting and two dev actions. The world component `WorldComponent_PhobosWorldLines` keeps them all, and one tick a while serves every kind.
+- **Power lines keep their own component** (`keptElsewhere`), as who gets which power is theirs alone. Their window, their alert and all their words are as they were.
+- **Saved names did not change.** A test holds them (`tests/test_line_example.py`), and holds that power lines have a text of their own for all they show.
+- **Ten figures moved** from the power lines' rules Def to the line's own Def, `PhobosFramework_PowerLine`: the four hours, `mendCost`, `takeDownReturns`, `tendAfterDays`, `fallChancePerDay`, `cutEveryDays` and `enemyTiles`. None changed. A patch of another mod's on them must point at the new Def.
+- **The settings for wear and for cutting cover every line.** Their labels and defaults stay; their descriptions say so.
+- **Never falls and never cut unless its Def says so.** A modder who writes only a name and a cost gets a line that lasts.
+- **A text of the line's own wins over the kit's**, by one short name each, so that a line speaks for itself where it matters and nowhere else.
+- **Land only, and no leave asked of towns.** Routes over water come with slice 4. Asking a town for leave stays the power lines' own until another line wants it.
+
+## The next slices
 
 ### Slice 3: fuel lines
 
 | Row | What |
 | --- | --- |
-| **WL13** | A pipe between two homes, or from a far well to one, with a pump at the sending end that wants power. What arrives falls with length unless there are pumps on the way |
+| **WL13** | **It carries chemfuel and water** [O], card of 22 Dec 2026: "The rest can come later ^ ^". A pipe between two homes, or from a far well to one, with a pump at the sending end that wants power. What arrives falls with length unless there are pumps on the way |
 | **WL14** | Digging matters more: the pipe is buried, so a Fossor or a drill rig is worth more than a helicopter |
 | **WL15** | A cut pipe leaks and can burn. In RimWorld that is part of the game and needs no setting (the owner's rule of 16 Dec 2026) |
 
@@ -87,7 +102,7 @@ Every figure is in one Def, `PhobosWorldLineRulesDef` in `PowerLines.xml`.
 
 | Row | What |
 | --- | --- |
-| **WL16** | Routes over water, laid by boats and submersibles, from a shore end on each side |
+| **WL16** | **Both power and calls from the start, one cable each** [O], card of 22 Dec 2026. Routes over water, laid by boats and submersibles, from a shore end on each side |
 | **WL17** | A boat carries and lays; a submersible digs the cable in and mends it, as real cables are buried by a plough or a remote vehicle near the shore [unverified]. The strategic submarine and the Seabed Crawler would have a use here |
 | **WL18** | Power by sea, and Signals and Society's calls by cable, which nobody can jam or listen to without going down to it |
 
@@ -95,14 +110,14 @@ Every figure is in one Def, `PhobosWorldLineRulesDef` in `PowerLines.xml`.
 
 | Row | What |
 | --- | --- |
-| **WL19** | A hovering aircraft goes to the next tile by air, for its flight fuel, where the whole caravan fits aboard aircraft |
+| **WL19** | **It flies when the whole caravan is in aircraft** [O], card of 22 Dec 2026: a hovering aircraft goes to the next tile by air, for its flight fuel. With a truck or people on foot along, the caravan goes by ground as now |
 | **WL20** | A crew that runs short sends one vehicle home for more by itself, by the crewless supply runs that exist |
 | **WL21** | The same machines help build places on the world map in stages: radar sites and power places (`SiteBuild`) |
 
-## Open choices
+## Choices made
 
-The cards are in `config/decisions.json`, and each says what the agent leans to: what a fuel line carries, what an undersea cable carries first, whether aircraft fly between tiles, and whether the machines' figures suit.
+The owner answered all four cards on 22 Dec 2026: the machines' figures stay (WL6, WL7), aircraft fly when the whole caravan is aboard them (WL19), a fuel line carries chemfuel and water (WL13), and there is an undersea cable for power and one for calls (WL16). None is open.
 
 ## What a next game would need
 
-The sum of who helps how much (`LineCrewRule`) knows no game. The engine is RimWorld's: caravans, tiles and saving are its own. A game with a world map and travelling crews would write its own engine and keep the rule.
+The sums know no game: who helps how much (`LineCrewRule`), how often a line falls, how hard the country is and which places are joined (`WorldLineRule`), and the way itself (`TileRouteRule`). The engine is RimWorld's: caravans, tiles and saving are its own. A game with a world map and travelling crews would write its own engine and keep the rule.

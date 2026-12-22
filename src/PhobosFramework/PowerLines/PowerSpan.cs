@@ -9,22 +9,9 @@ using Verse;
 
 namespace Phobos.Framework.PowerLines;
 
-/// <summary>One stretch of a line, from a tile to the next: planned, standing, or fallen. Saved.</summary>
-public sealed class PowerSpan : IExposable, IWorldStretch
+/// <summary>One stretch of a power line. What every line's stretch keeps is <see cref="WorldStretch"/>'s; this adds who taps it, and what flows. Saved.</summary>
+public sealed class PowerSpan : WorldStretch
 {
-    public PlanetTile a = PlanetTile.Invalid;
-    public PlanetTile b = PlanetTile.Invalid;
-    public PhobosPowerWireDef? wire;
-    /// <summary>Whether it stands; otherwise it is only planned.</summary>
-    public bool built;
-    /// <summary>Whether it carries one of the parts that every so many stretches need.</summary>
-    public bool part;
-    public bool down;
-    /// <summary>Asked to be taken down: it carries on until somebody does it.</summary>
-    public bool takeDown;
-    /// <summary>When it was put up or last seen to.</summary>
-    public int tendedTick;
-
     /// <summary>Who takes power from it on the quiet, and how much they want, in watts (Framework 0.457.0, RP10).</summary>
     public Faction? tappedBy;
     public int tapWatts;
@@ -35,42 +22,12 @@ public sealed class PowerSpan : IExposable, IWorldStretch
     /// <summary>What it carries now; written by <see cref="WorldComponent_PhobosPowerLines.Settle"/>, never saved.</summary>
     public FlowSpan? flow;
 
-    PlanetTile IWorldStretch.A => a;
-    PlanetTile IWorldStretch.B => b;
+    /// <summary>The wire it is strung with.</summary>
+    public PhobosPowerWireDef? Wire => material as PhobosPowerWireDef;
 
-    public bool Live => built && !down;
-
-    public bool Touches(PlanetTile tile) => a == tile || b == tile;
-
-    public PlanetTile Other(PlanetTile tile) => a == tile ? b : a;
-
-    public bool Joins(PlanetTile one, PlanetTile other) => a == one && b == other || a == other && b == one;
-
-    public IEnumerable<ThingDefCountClass> Cost => wire == null ? Enumerable.Empty<ThingDefCountClass>() : wire.CostOf(part);
-
-    /// <summary>The years since anybody saw to it.</summary>
-    public float YearsUntended => (Find.TickManager.TicksGame - tendedTick) / (float)GenDate.TicksPerYear;
-
-    /// <summary>The chance that it falls today.</summary>
-    public double FallChance
+    public override void ExposeData()
     {
-        get
-        {
-            Tile? ground = Find.WorldGrid[a];
-            return PowerLineRule.FallChance(PhobosPowerLineRulesDef.Current.fallChancePerDay, YearsUntended, ground?.rainfall ?? 0f, ground?.PrimaryBiome is { TreeDensity: > 0.3f });
-        }
-    }
-
-    public void ExposeData()
-    {
-        Scribe_Values.Look(ref a, "PhobosLineA", PlanetTile.Invalid);
-        Scribe_Values.Look(ref b, "PhobosLineB", PlanetTile.Invalid);
-        Scribe_Defs.Look(ref wire, "PhobosLineWire");
-        Scribe_Values.Look(ref built, "PhobosLineBuilt");
-        Scribe_Values.Look(ref part, "PhobosLinePart");
-        Scribe_Values.Look(ref down, "PhobosLineDown");
-        Scribe_Values.Look(ref takeDown, "PhobosLineTakeDown");
-        Scribe_Values.Look(ref tendedTick, "PhobosLineTended");
+        base.ExposeData();
         Scribe_References.Look(ref tappedBy, "PhobosLineTappedBy");
         Scribe_Values.Look(ref tapWatts, "PhobosLineTapWatts");
     }
@@ -101,19 +58,17 @@ public sealed class PowerPlace
     public bool Reached;
 }
 
-/// <summary>A piece of line between two places, or two forks, all of one wire and in one state: what a list shows as one line.</summary>
-public sealed record PowerRun(List<PowerSpan> Spans, PlanetTile From, PlanetTile To)
+/// <summary>A piece of power line as a list shows it, with what flows along it.</summary>
+public sealed class PowerRun : WorldLineRun<PowerSpan>
 {
-    public PowerSpan First => Spans[0];
-    public bool Built => First.built;
-    public bool TakeDown => First.takeDown;
-    public int Fallen => Spans.Count(static span => span.down);
-    public double Ohms => Spans.Sum(static span => span.wire?.OhmsPerTile ?? 0);
-    public float Into => (float)Spans.Select(static span => span.flow?.Flow ?? 0).DefaultIfEmpty(0).Max();
+    public PowerRun(WorldLineRun<PowerSpan> run) : base(run.Stretches, run.From, run.To) { }
+
+    public double Ohms => Stretches.Sum(static span => span.Wire?.OhmsPerTile ?? 0);
+    public float Into => (float)Stretches.Select(static span => span.flow?.Flow ?? 0).DefaultIfEmpty(0).Max();
     /// <summary>What the wire itself turns to heat.</summary>
-    public float Warms => (float)Spans.Sum(static span => span.flow?.Lost ?? 0);
+    public float Warms => (float)Stretches.Sum(static span => span.flow?.Lost ?? 0);
     /// <summary>What goes in and does not come out: the wire's own, and what somebody takes on the way.</summary>
-    public float Lost => Warms + (float)Spans.Sum(static span => span.tap?.Gets ?? 0);
+    public float Lost => Warms + (float)Stretches.Sum(static span => span.tap?.Gets ?? 0);
 }
 
 /// <summary>
@@ -149,9 +104,6 @@ public static class PowerLinePlaces
         return wants;
     }
 
-    /// <summary>What stands at a tile, in words: a home, a town or another place by its name, or where it is.</summary>
-    public static string Name(PlanetTile tile) =>
-        Find.WorldObjects.ObjectsAt(tile).FirstOrDefault(static place => place is MapParent) is { } here ? here.LabelCap
-        : Find.WorldObjects.ObjectsAt(tile).FirstOrDefault(place => place is WorldObject_PhobosPowerStation || place is not Caravan && WantedAt(tile) > 0f) is { } far ? far.LabelCap
-        : WorldPlaces.Describe(tile).CapitalizeFirst();
+    /// <summary>What stands at a tile, in words: a home, a town, a power place or another that takes power by its name, or where it is.</summary>
+    public static string Name(PlanetTile tile) => WorldLineRoutes.PlaceName(tile, place => place is WorldObject_PhobosPowerStation || place is not Caravan && WantedAt(tile) > 0f);
 }

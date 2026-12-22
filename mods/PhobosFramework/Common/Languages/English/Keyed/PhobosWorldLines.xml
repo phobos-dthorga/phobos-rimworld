@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Anything laid across the world map (Framework 0.853.0; docs/modding/world-lines.md). These are what a line written in XML says where it has no text of its own: its own key is the beginning its Def gives
+       (texts) and the same name. LINE is the line's label, LINECAP the same with a capital; both are given to every text here but the last two. A "stretch" is the line from one tile to the next. -->
+
+  <!-- Planning. -->
+  <PhobosLines_Open>{LINECAP}: all of it</PhobosLines_Open>
+  <PhobosLines_OpenDesc>Every {LINE} of yours: where each goes, what state it is in, and what a planned one still takes.</PhobosLines_OpenDesc>
+  <PhobosLines_Plan>Plan new {LINE}</PhobosLines_Plan>
+  <PhobosLines_PlanDesc>Choose where it should go from here. The route is shown with what it takes before anything is decided. Then a caravan carrying the materials lays it.\n\nIt may end anywhere, to be carried on later. It follows what is there already for nothing.</PhobosLines_PlanDesc>
+  <PhobosLines_Research>This wants research first: {PROJECT}.</PhobosLines_Research>
+  <PhobosLines_NoGround>There is no ground here to lay it on.</PhobosLines_NoGround>
+  <PhobosLines_NoRoute>It cannot be laid to there: ground it cannot cross lies between.</PhobosLines_NoRoute>
+  <PhobosLines_LookAt>{TILES} tiles: {COST}</PhobosLines_LookAt>
+  <PhobosLines_RouteTitle>{LINECAP}</PhobosLines_RouteTitle>
+  <PhobosLines_Route>From {FROM} to {TO}: {DISTANCE}, and {TILES} tiles of new {LINE}. Three good builders lay it in about {DAYS} days of work, and the walk is on top of that.</PhobosLines_Route>
+  <PhobosLines_RouteWire>{WIRE}: {COST}.</PhobosLines_RouteWire>
+  <PhobosLines_RoutePlan>Plan it with {WIRE}</PhobosLines_RoutePlan>
+  <PhobosLines_RouteGoOn>Go on from there to another place</PhobosLines_RouteGoOn>
+  <PhobosLines_RouteDrop>Leave it</PhobosLines_RouteDrop>
+  <PhobosLines_Planned>{TILES} tiles of {LINE} planned. Send a caravan with the materials to lay it.</PhobosLines_Planned>
+
+  <!-- The work. -->
+  <PhobosLines_WorkLay>Lay the planned {LINE}</PhobosLines_WorkLay>
+  <PhobosLines_WorkLayDesc>The caravan goes to the nearest planned piece and lays it, tile after tile, with the materials it carries. Vehicles and aircraft with it help if they can. It rests at night as it always does, and can be stopped and go on later.</PhobosLines_WorkLayDesc>
+  <PhobosLines_WorkMend>Mend the {LINE}</PhobosLines_WorkMend>
+  <PhobosLines_WorkMendDesc>The caravan goes to the nearest broken piece and mends it, then to the next.</PhobosLines_WorkMendDesc>
+  <PhobosLines_WorkTend>Go over this {LINE}</PhobosLines_WorkTend>
+  <PhobosLines_WorkTendDesc>The caravan goes along it and sees to every tile of it. What has been seen to counts as new again, and seldom breaks. Nothing is used up.</PhobosLines_WorkTendDesc>
+  <PhobosLines_WorkTakeDown>Take up the {LINE}</PhobosLines_WorkTakeDown>
+  <PhobosLines_WorkTakeDownDesc>The caravan takes up what you have marked for it, and carries off what can be used again.</PhobosLines_WorkTakeDownDesc>
+  <PhobosLines_Stop>Stop work on the {LINE}</PhobosLines_Stop>
+  <PhobosLines_StopDesc>The caravan leaves it as it is. What is planned stays planned.</PhobosLines_StopDesc>
+  <PhobosLines_NobodyBuilds>Nobody in the caravan can build.</PhobosLines_NobodyBuilds>
+  <PhobosLines_Nothing>There is nothing left of this to do.</PhobosLines_Nothing>
+  <PhobosLines_NothingHere>Nothing here wants seeing to.</PhobosLines_NothingHere>
+  <PhobosLines_Short>The next tile takes {COST}, and the caravan carries less.</PhobosLines_Short>
+  <PhobosLines_HeldUp>{CARAVAN} waits at the {LINE}: {REASON}</PhobosLines_HeldUp>
+  <PhobosLines_NoWay>{CARAVAN} cannot get to where the {LINE} goes on, {PLACE}. The work stops here.</PhobosLines_NoWay>
+  <PhobosLines_Left>{CARAVAN} has left the {LINE}.</PhobosLines_Left>
+  <PhobosLines_DoneLay>{CARAVAN} has laid the planned {LINE}: {COUNT} tiles.</PhobosLines_DoneLay>
+  <PhobosLines_DoneMend>{CARAVAN} has mended the {LINE}: {COUNT} tiles.</PhobosLines_DoneMend>
+  <PhobosLines_DoneTend>{CARAVAN} has gone over the {LINE}: {COUNT} tiles.</PhobosLines_DoneTend>
+  <PhobosLines_DoneTakeDown>{CARAVAN} has taken up the {LINE}: {COUNT} tiles.</PhobosLines_DoneTakeDown>
+  <PhobosLines_Stuck>{CARAVAN} has stopped on its way along the {LINE}: {REASON}</PhobosLines_Stuck>
+  <PhobosLines_JobStuck>Stopped on its way along the {LINE}: {REASON}</PhobosLines_JobStuck>
+  <PhobosLines_JobGoing>On its way: {WORK}.</PhobosLines_JobGoing>
+  <PhobosLines_JobHeld>Waits at the {LINE}: {REASON}</PhobosLines_JobHeld>
+  <PhobosLines_JobLay>Laying the {LINE}: this tile {SHARE} done, {LEFT} to go.</PhobosLines_JobLay>
+  <PhobosLines_JobMend>Mending the {LINE}: this tile {SHARE} done, {LEFT} to go.</PhobosLines_JobMend>
+  <PhobosLines_JobTend>Going over the {LINE}: this tile {SHARE} done, {LEFT} to go.</PhobosLines_JobTend>
+  <PhobosLines_JobTakeDown>Taking up the {LINE}: this tile {SHARE} done, {LEFT} to go.</PhobosLines_JobTakeDown>
+
+  <!-- What befalls it. -->
+  <PhobosLines_FellLabel>{LINECAP} broken</PhobosLines_FellLabel>
+  <PhobosLines_Fell>Your {LINE} has broken {PLACE}. It is of no use beyond there until it is mended.\n\nSend a caravan with {COST}, select it on the world map and choose "Mend the {LINE}".</PhobosLines_Fell>
+  <PhobosLines_CutLabel>{LINECAP} cut</PhobosLines_CutLabel>
+  <PhobosLines_WasCut>People from {TOWN} ({FACTION}) have cut your {LINE} {PLACE}. It is of no use beyond there until it is mended.\n\nSend a caravan with {COST}, select it on the world map and choose "Mend the {LINE}". What keeps farther from them is left alone.</PhobosLines_WasCut>
+  <PhobosLines_AlertFallen>{LINE}, {PLACE}</PhobosLines_AlertFallen>
+
+  <!-- The window. -->
+  <PhobosLines_Title>{LINECAP}</PhobosLines_Title>
+  <PhobosLines_SectionLines>Where it goes</PhobosLines_SectionLines>
+  <PhobosLines_NoLines>None yet. Plan one from a home on the world map, or from a caravan.</PhobosLines_NoLines>
+  <PhobosLines_RunTitle>{FROM} to {TO}</PhobosLines_RunTitle>
+  <PhobosLines_RunPlanned>planned</PhobosLines_RunPlanned>
+  <PhobosLines_RunFallen>broken in {COUNT} place(s)</PhobosLines_RunFallen>
+  <PhobosLines_RunLeaving>to be taken up</PhobosLines_RunLeaving>
+  <PhobosLines_RunStands>whole</PhobosLines_RunStands>
+  <PhobosLines_TileWire>Length</PhobosLines_TileWire>
+  <PhobosLines_TileWireValue>{TILES} tiles, {WIRE}</PhobosLines_TileWireValue>
+  <PhobosLines_TileWireTip>{DISTANCE}.</PhobosLines_TileWireTip>
+  <PhobosLines_TileNeeds>Still takes</PhobosLines_TileNeeds>
+  <PhobosLines_TileNeedsTip>What a caravan must carry to lay all of it. It can also be laid a piece at a time.</PhobosLines_TileNeedsTip>
+  <PhobosLines_TileSeenTo>Last seen to</PhobosLines_TileSeenTo>
+  <PhobosLines_TileSeenToValue>{YEARS} years ago</PhobosLines_TileSeenToValue>
+  <PhobosLines_TileSeenToTip>How long ago somebody last saw to its oldest tile. The longer, the sooner it breaks.</PhobosLines_TileSeenToTip>
+  <PhobosLines_Drop>Drop the plan</PhobosLines_Drop>
+  <PhobosLines_DropTip>This plan is forgotten. Nothing has been spent on it.</PhobosLines_DropTip>
+  <PhobosLines_TakeDown>Take it up</PhobosLines_TakeDown>
+  <PhobosLines_TakeDownTip>Mark it to be taken up. It stays in use until a caravan does it, and {SHARE} of the materials come back.</PhobosLines_TakeDownTip>
+  <PhobosLines_KeepLine>Keep it</PhobosLines_KeepLine>
+  <PhobosLines_KeepLineTip>It is not to be taken up after all.</PhobosLines_KeepLineTip>
+  <PhobosLines_Show>Show</PhobosLines_Show>
+  <PhobosLines_ShowTip>Show it on the world map.</PhobosLines_ShowTip>
+
+  <!-- For every line of these together. -->
+  <PhobosLines_Alert>Broken on the world map</PhobosLines_Alert>
+  <PhobosLines_AlertText>These want mending. Send a caravan with the materials:</PhobosLines_AlertText>
+</LanguageData>

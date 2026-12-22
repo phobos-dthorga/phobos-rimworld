@@ -52,6 +52,8 @@ def comp_ticks() -> tuple[dict[str, str], dict[str, set[str]]]:
         all_of: set[str] = set()
         while name in own:
             all_of |= own[name]
+            if bases[name] == name:  # Net : Net<Stretch>, two classes of one name; followed by name alone, it never ends.
+                break
             name = bases[name]
         return all_of
 

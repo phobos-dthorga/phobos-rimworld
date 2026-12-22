@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The line: its work, its wear, where it may go and how it looks. Every figure is an example. -->
+  <Phobos.Framework.WorldLines.PhobosWorldLineDef>
+    <defName>DthorgaLineExample_BellWire</defName>
+    <label>bell wire</label>
+    <description>A thin wire on short posts. Pull it at one end, and a bell rings at the other.</description>
+    <!-- What it does. Leave this out for a line that is only laid. -->
+    <workerClass>DthorgaLineExample.BellWireWorker</workerClass>
+    <!-- What the keys of its own texts begin with. Any it does not have are the kit's. -->
+    <texts>DthorgaLineExample_</texts>
+    <researchPrerequisites>
+      <li>Electricity</li>
+    </researchPrerequisites>
+
+    <!-- Hours of one person of middling skill, by hand, on flat ground, for each tile. -->
+    <layHours>6</layHours>
+    <mendHours>2</mendHours>
+    <tendHours>1</tendHours>
+    <takeDownHours>2</takeDownHours>
+    <mendCost><Steel>5</Steel></mendCost>
+    <takeDownReturns>0.8</takeDownReturns>
+    <!-- Mostly walking: short posts want little digging. -->
+    <layShares><carry>0.6</carry><dig>0.1</dig><raise>0.3</raise></layShares>
+
+    <!-- It falls about as often as a power line does, and enemies cut it a little less often. -->
+    <fallChancePerDay>0.0004</fallChancePerDay>
+    <cutEveryDays>40</cutEveryDays>
+    <enemyTiles>4</enemyTiles>
+
+    <ground>
+      <steepest>LargeHills</steepest>
+      <neverIn>
+        <li>IceSheet</li>
+      </neverIn>
+    </ground>
+
+    <look>
+      <width>0.18</width>
+      <standing>(0.86, 0.62, 0.35, 0.95)</standing>
+    </look>
+  </Phobos.Framework.WorldLines.PhobosWorldLineDef>
+
+  <!-- What it can be laid with: one of these, or several to choose from. -->
+  <Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
+    <defName>DthorgaLineExample_SteelWire</defName>
+    <label>steel wire</label>
+    <description>Thin steel wire on wooden posts.</description>
+    <line>DthorgaLineExample_BellWire</line>
+    <order>0</order>
+    <cost>
+      <Steel>10</Steel>
+      <WoodLog>15</WoodLog>
+    </cost>
+    <!-- And at every tenth tile, a relay. -->
+    <partCost><ComponentIndustrial>1</ComponentIndustrial></partCost>
+    <partEvery>10</partEvery>
+  </Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
+</Defs>

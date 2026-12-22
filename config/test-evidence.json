@@ -992,6 +992,14 @@
     "2950": ["radio.launch-control-tab"],
     "2951": ["framework.line-machines"],
     "2952": ["framework.line-stuck"],
+    "2965": {"parts": {
+      "Plan a line": [{"key": "framework.power-line", "variant": "planned"}],
+      "lay, mend or go over": [{"key": "framework.power-line", "variant": "Lay"}, {"key": "framework.power-line", "variant": "Mend"}, {"key": "framework.power-line", "variant": "Tend"}]
+    }},
+    "2966": {"parts": {
+      "Plan a bell wire": [{"key": "framework.world-line", "variant": "planned"}],
+      "bring down a stretch": [{"key": "framework.world-line", "variant": "fell"}]
+    }},
     "2953": {"parts": {
       "Plan it": ["radio.strike-planned"],
       "two people are called": ["framework.strike-keys-called"],

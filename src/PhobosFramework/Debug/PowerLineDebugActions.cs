@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using System.Linq;
 using LudeonTK;
 using Phobos.Framework.PowerLines;
+using Phobos.Framework.WorldLines;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -10,6 +12,16 @@ namespace Phobos.Framework.Debug;
 /// <summary>For trying power lines without the weeks of work (Framework 0.455.0). Each changes the running game, as its name says.</summary>
 public static class PowerLineDebugActions
 {
+    [DebugAction(DebugCategory.Name, "World lines: finish every planned line and mend every fallen one, but power lines", allowedGameStates = AllowedGameStates.Playing)]
+    public static void FinishOthers() => Say((WorldComponent_PhobosWorldLines.Current?.Nets.Sum(static net => net.DevFinish()) ?? 0) + " stretches stand.");
+
+    [DebugAction(DebugCategory.Name, "World lines: bring down a stretch, but no power line", allowedGameStates = AllowedGameStates.Playing)]
+    public static void FallOthers()
+    {
+        if ((WorldComponent_PhobosWorldLines.Current?.Nets ?? new List<WorldLineNet>()).SelectMany(static net => net.All.Where(static stretch => stretch.Live).Select(stretch => (net, stretch))).TryRandomElement(out (WorldLineNet Net, WorldStretch Stretch) one)) one.Net.Fall(one.Stretch);
+        else Say("No line stands.");
+    }
+
     static void Say(string text) => Messages.Message(text, MessageTypeDefOf.TaskCompletion, historical: false);
 
     [DebugAction(DebugCategory.Name, "Power lines: finish every planned line and mend every fallen one", allowedGameStates = AllowedGameStates.Playing)]
@@ -25,7 +37,7 @@ public static class PowerLineDebugActions
     public static void Fall()
     {
         if (WorldComponent_PhobosPowerLines.Current is not { } lines) return;
-        if (lines.Spans.Where(static span => span.Live).TryRandomElement(out PowerSpan span)) lines.Fall(span);
+        if (lines.Spans.Where(static span => span.Live).TryRandomElement(out PowerSpan span)) lines.Works.Fall(span);
         else Say("No line stands.");
     }
 
@@ -38,12 +50,12 @@ public static class PowerLineDebugActions
             return;
         }
         Settlement? town = Find.WorldObjects.Settlements.Where(one => PowerTowns.Buys(one) && PowerTowns.ContractOf(lines, one) == null).OrderBy(one => WorldMap.WorldPlaces.TilesApart(home.Tile, one.Tile)).FirstOrDefault();
-        if (town == null || LineRoutes.Between(home.Tile, town.Tile) is not { } way)
+        if (town == null || WorldLineRoutes.Between(lines.Works.Kind, home.Tile, town.Tile) is not { } way)
         {
             Say("No town that would buy can be reached.");
             return;
         }
-        lines.Plan(way, PhobosPowerWireDef.All[0]);
+        lines.Works.Plan(way, PhobosPowerWireDef.All[0]);
         PowerTowns.Agree(lines, town, PowerTowns.WantsWatts(town));
         lines.Works.DevFinish();
         lines.Settle();
@@ -94,7 +106,7 @@ public static class PowerLineDebugActions
             Say("No ground for one within 25 tiles.");
             return;
         }
-        if (LineRoutes.Between(home.Tile, station.Tile) is { } way) lines.Plan(way, PhobosPowerWireDef.All[0]);
+        if (WorldLineRoutes.Between(lines.Works.Kind, home.Tile, station.Tile) is { } way) lines.Works.Plan(way, PhobosPowerWireDef.All[0]);
         lines.Works.DevFinish();
         lines.Settle();
         CameraJumper.TryJumpAndSelect(station);

@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.853.0] - 2026-12-22 - Draft
+
+Slice wl-s2 of world lines (docs/development/world-lines.md, WL10 to WL12), on the owner's go of 22 Dec 2026: power lines run on a kit that other mods can use, and behave as before. How the kit is
+cut into pieces is the agent's. No setting is added, removed or given a new default; the descriptions of "Power lines wear, and storms bring them down" and "Enemies cut power lines" now say that they
+cover any other line across the world map too.
+
+### For modders
+
+- **Lay something of your own across the world map**: a wire, a pipe or a trail, written in XML with PhobosWorldLineDef and PhobosWorldLineMaterialDef. It is planned, laid, mended, gone over and taken
+  up as a power line is, with vehicles and aircraft helping, and wears and is cut if you say so. Code, a WorldLineWorker, is only for what it does.
+- **A guide and an example mod**: docs/modding/world-lines.md, and a bell wire between homes in examples/DthorgaLineExample. The names of Phobos.Framework.WorldLines are promised from this version.
+- **Two dev actions** finish every planned line, or bring one down, for lines that are not power lines.
+- **Ten figures of power lines moved** from PhobosFramework_PowerLineRules to a Def of their own, PhobosFramework_PowerLine: layHours, mendHours, tendHours, takeDownHours, mendCost, takeDownReturns,
+  tendAfterDays, fallChancePerDay, cutEveryDays and enemyTiles. No value changed. Point a patch on them at the new Def.
+- **Moved in code**: LineRoutes is WorldLineRoutes, LinePlanner is WorldLinePlanner, RouteFigures is WorldLineFigures, and WorldDrawLayer_PhobosPowerLines is WorldDrawLayer_PhobosWorldLines, all in
+  Phobos.Framework.WorldLines. WorldLineIcons is gone, as a line's pictures are in its Def, and a PowerSpan's wire is now its Wire. The rules for falling, rough ground and joined places are in WorldLineRule.
+
+### Save compatibility
+
+- Safe to update mid-game: the names power lines are saved under did not change. Going back is safe too, but another mod's lines are then gone.
+
 ## [0.852.1] - 2026-12-22 - Draft
 
 From the owner's report of 22 Dec 2026: nine launch silos piped one to the next, of which only the first ever filled (docs/development/pipe-undersides.md, slice 5). Leaving the heated pipe

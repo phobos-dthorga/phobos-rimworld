@@ -21,9 +21,11 @@
       "name": "The other half of the kit, for modders: planning, keeping, drawing and wear as pieces; a kind of line written in XML; a guide, an example mod and the names promised",
       "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosFramework/PowerLines/", "docs/modding/", "examples/"],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-22", "words": "Pressing this button is the owner's go for wl-s2 only"},
       "after": ["wl-s1"],
-      "rows": ["WL10-WL12"]
+      "rows": ["WL10-WL12"],
+      "tests": ["2965", "2966"],
+      "built": [{"mod": "PhobosFramework", "version": "0.853.0"}]
     },
     {
       "id": "wl-s3",
@@ -32,7 +34,6 @@
       "state": "firm",
       "go": "waits",
       "after": ["wl-s2"],
-      "waits": ["the owner's card wl-fuel-carries"],
       "rows": ["WL13-WL15"]
     },
     {
@@ -42,7 +43,6 @@
       "state": "firm",
       "go": "waits",
       "after": ["wl-s2"],
-      "waits": ["the owner's card wl-sea-carries"],
       "rows": ["WL16-WL18"]
     },
     {
@@ -52,7 +52,6 @@
       "state": "firm",
       "go": "waits",
       "after": ["wl-s1"],
-      "waits": ["the owner's card wl-aircraft-fly"],
       "rows": ["WL19-WL21"]
     }
   ]

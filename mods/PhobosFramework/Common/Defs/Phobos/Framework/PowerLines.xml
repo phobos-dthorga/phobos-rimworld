@@ -18,16 +18,6 @@
       <li>15000</li>
       <li>25000</li>
     </transformerWatts>
-    <!-- Hours of one person of middling skill: three of them lay a stretch in about half a working day. -->
-    <layHours>18</layHours>
-    <mendHours>5</mendHours>
-    <tendHours>1.5</tendHours>
-    <takeDownHours>6</takeDownHours>
-    <mendCost><Steel>10</Steel></mendCost>
-    <takeDownReturns>0.6</takeDownReturns>
-    <tendAfterDays>5</tendAfterDays>
-    <!-- For a new stretch where a metre of rain falls in a year: a line of 20 falls about once in two years, sooner with age, rain and trees. -->
-    <fallChancePerDay>0.0004</fallChancePerDay>
     <!-- Near a town (the owner's card: within about 3 tiles, free from an ally, some silver from a neutral town). -->
     <townTiles>3</townTiles>
     <leaveSilverPerTile>15</leaveSilverPerTile>
@@ -60,13 +50,35 @@
     <fireSpots>4</fireSpots>
     <fireSize>0.6</fireSize>
     <fireGoodwill>-15</fireGoodwill>
-    <!-- Enemies who cut and tap (Framework 0.457.0; RP10), with their settings on: for each hostile town within so many tiles, in days on average where the storyteller allows all of it. -->
-    <enemyTiles>5</enemyTiles>
-    <cutEveryDays>30</cutEveryDays>
+    <!-- Enemies who tap (Framework 0.457.0; RP10), with their setting on: for each hostile town in reach, in days on average where the storyteller allows all of it. How near they must be, and how often they
+         cut a line, is with the line's own figures below. -->
     <tapEveryDays>45</tapEveryDays>
     <wreckRatherThanCut>0.2</wreckRatherThanCut>
     <tapWatts>500~2000</tapWatts>
   </Phobos.Framework.PowerLines.PhobosPowerLineRulesDef>
+
+  <!-- The line itself: its work, its wear and who cuts it (Framework 0.853.0; docs/development/world-lines.md, WL10 and WL11). Power lines are one kind of line among any that can be written so;
+       docs/modding/world-lines.md says how. Where it may go, its pictures and its colours are what every line has that says nothing else. -->
+  <Phobos.Framework.WorldLines.PhobosWorldLineDef>
+    <defName>PhobosFramework_PowerLine</defName>
+    <label>power line</label>
+    <description>Wire on poles, from tile to tile across the country.</description>
+    <texts>PhobosLine_</texts>
+    <keptElsewhere>true</keptElsewhere>
+    <!-- Hours of one person of middling skill: three of them lay a stretch in about half a working day. -->
+    <layHours>18</layHours>
+    <mendHours>5</mendHours>
+    <tendHours>1.5</tendHours>
+    <takeDownHours>6</takeDownHours>
+    <mendCost><Steel>10</Steel></mendCost>
+    <takeDownReturns>0.6</takeDownReturns>
+    <tendAfterDays>5</tendAfterDays>
+    <!-- For a new stretch where a metre of rain falls in a year: a line of 20 falls about once in two years, sooner with age, rain and trees. -->
+    <fallChancePerDay>0.0004</fallChancePerDay>
+    <!-- For each hostile town within so many tiles, with the setting on, in days on average where the storyteller allows all of it. -->
+    <cutEveryDays>30</cutEveryDays>
+    <enemyTiles>5</enemyTiles>
+  </Phobos.Framework.WorldLines.PhobosWorldLineDef>
 
   <!-- What a caravan's machines are worth along a line of any kind (Framework 0.849.0; docs/development/world-lines.md, WL6 and WL7). The shares are how the work divides by hand; the rest is how many
        times as fast a step goes. Every figure is authored; real lines are strung by helicopter, and their holes bored by a truck's auger. -->

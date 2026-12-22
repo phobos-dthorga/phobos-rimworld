@@ -122,18 +122,6 @@ public class PowerLineRuleTests
     }
 
     [Fact]
-    public void Age_rain_and_trees_bring_a_stretch_down_sooner()
-    {
-        double fresh = PowerLineRule.FallChance(0.0004, 0, 1000, false);
-        Assert.Equal(0.0004, fresh, 9);
-        Assert.True(PowerLineRule.FallChance(0.0004, 2, 1000, false) > fresh);
-        Assert.True(PowerLineRule.FallChance(0.0004, 0, 3000, false) > fresh);
-        Assert.Equal(2 * fresh, PowerLineRule.FallChance(0.0004, 0, 1000, true), 9);
-        Assert.Equal(0, PowerLineRule.FallChance(0, 5, 3000, true));
-        Assert.InRange(PowerLineRule.FallChance(5, 5, 9000, true), 1, 1);
-    }
-
-    [Fact]
     public void A_town_wants_by_its_people_pays_by_the_day_and_minds_by_how_long_it_relied_on_it()
     {
         Assert.Equal(3000, PowerContractRule.Wants(150, 20, 1000, 20000));

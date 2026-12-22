@@ -10,13 +10,17 @@ public class LineWorkShares
     public float dig;
     public float raise;
 
+    internal const string Error = "each kind of work needs shares of at least 0 that come to more than 0";
+
+    public bool Valid => carry >= 0f && dig >= 0f && raise >= 0f && carry + dig + raise > 0f;
+
     public double[] ToArray() => new double[] { carry, dig, raise };
 }
 
 /// <summary>What the machines in a caravan are worth along a line (Framework 0.849.0; docs/development/world-lines.md, WL6 and WL7). One Def; the first loaded wins. Every figure is authored.</summary>
 public class PhobosWorldLineRulesDef : PhobosRulesDef
 {
-    // ---- How each kind of work divides; a line of its own kind may say otherwise in code ----
+    // ---- How each kind of work divides; a kind of line may say otherwise in its own Def ----
     public LineWorkShares lay = new() { carry = 0.4f, dig = 0.3f, raise = 0.3f };
     public LineWorkShares mend = new() { carry = 0.5f, dig = 0.1f, raise = 0.4f };
     public LineWorkShares tend = new() { carry = 0.9f, raise = 0.1f };
@@ -48,7 +52,7 @@ public class PhobosWorldLineRulesDef : PhobosRulesDef
     {
         foreach (string error in base.ConfigErrors()) yield return error;
         foreach (LineWorkShares shares in new[] { lay, mend, tend, takeDown })
-            if (shares.carry < 0f || shares.dig < 0f || shares.raise < 0f || shares.carry + shares.dig + shares.raise <= 0f) yield return "each kind of work needs shares of at least 0 that come to more than 0";
+            if (!shares.Valid) yield return LineWorkShares.Error;
         if (walkingSpeed <= 0f) yield return "walkingSpeed must be above 0";
         if (fuelKept is < 0f or >= 1f) yield return "fuelKept must be from 0 to below 1";
     }

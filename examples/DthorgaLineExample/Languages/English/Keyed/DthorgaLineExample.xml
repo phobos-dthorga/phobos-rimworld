@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- What the code shows. -->
+  <DthorgaLineExample_Rings>The bell rings at {HOME}: {ATTACKED} is under attack.</DthorgaLineExample_Rings>
+  <DthorgaLineExample_Bells>Homes with a bell</DthorgaLineExample_Bells>
+  <DthorgaLineExample_BellsTip>How many of your homes this wire joins. When one is attacked, the bell rings at the others.</DthorgaLineExample_BellsTip>
+
+  <!-- In place of the kit's own: the name is the kit's, after the beginning the Def gives. All the rest are the kit's. -->
+  <DthorgaLineExample_PlanDesc>Choose where a bell wire should go from here. It is of use between two homes of yours: when one is attacked, the bell rings at the other.\n\nThe route is shown with what it takes before anything is decided. Then a caravan carrying steel and wood lays it.</DthorgaLineExample_PlanDesc>
+  <DthorgaLineExample_RunStands>rings</DthorgaLineExample_RunStands>
+</LanguageData>

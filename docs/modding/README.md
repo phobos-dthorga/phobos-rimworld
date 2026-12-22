@@ -22,6 +22,8 @@ each. Players start at [the player guide](../player-guide/README.md) instead.
   example mod in [`examples/DthorgaIdentityExample`](../../examples/DthorgaIdentityExample/README.md).
 - [The D'thorga satellite kit](satellite-kit.md): things in orbit of your own, on a real orbit, launched from a pad of yours, with no radio needed, and an
   example mod in [`examples/DthorgaSatelliteExample`](../../examples/DthorgaSatelliteExample/README.md).
+- [World lines](world-lines.md): a wire, a pipe or a trail of your own across the world map, written in XML, that caravans lay and mend with their vehicles' help, and an
+  example mod in [`examples/DthorgaLineExample`](../../examples/DthorgaLineExample/README.md).
 - [The D'thorga UI kit](ui-kit.md): windows, tabs and pages that look and behave like ours, with a gallery of every piece in the game and an
   example mod in [`examples/DthorgaUiExample`](../../examples/DthorgaUiExample/README.md).
 - [News for your players](news.md): your mod's big news on the main menu, once, and in an archive, written in XML with no code; an example mod

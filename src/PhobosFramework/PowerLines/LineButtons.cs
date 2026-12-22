@@ -43,7 +43,7 @@ public class WorldObjectComp_PhobosPowerLines : WorldObjectComp
         parent is Caravan caravan && WorldComponent_PhobosPowerLines.Current is { Jobs.Count: > 0 } lines && lines.Works.JobOf(caravan) is { } job ? lines.Works.JobText(job) : "";
 }
 
-/// <summary>The buttons of power lines. Presentation only: <see cref="PowerLineWorks"/>, <see cref="LineRoutes"/> and <see cref="PowerTowns"/> decide.</summary>
+/// <summary>The buttons of power lines. Presentation only: <see cref="PowerLineWorks"/> and <see cref="PowerTowns"/> decide.</summary>
 public static class LineButtons
 {
     public static Command_Action Open() => new()
@@ -54,32 +54,15 @@ public static class LineButtons
         action = Window_PhobosPowerLines.Open,
     };
 
-    public static Command_Action Plan(WorldComponent_PhobosPowerLines lines, PlanetTile from)
-    {
-        var command = new Command_Action
-        {
-            defaultLabel = "PhobosLine_Plan".Translate(),
-            defaultDesc = "PhobosLine_PlanDesc".Translate(),
-            icon = LineTextures.Plan,
-            action = () => LinePlanner.Begin(lines, from),
-        };
-        if (!WorldPlaces.OnSurface(from)) command.Disable("PhobosLine_NoGround".Translate());
-        return command;
-    }
+    public static Command_Action Plan(WorldComponent_PhobosPowerLines lines, PlanetTile from) => WorldLineButtons.Plan(lines.Works, from);
 
     /// <summary>Plan, greyed out, before any power place stands: it says what comes first (Framework 0.497.2).</summary>
-    public static Command_Action PlanBeforeAny(WorldComponent_PhobosPowerLines lines, PlanetTile from)
-    {
-        Command_Action command = Plan(lines, from);
-        command.Disable(PowerStationFounding.ResearchRefusal() ?? "PhobosLine_NoStationYet".Translate().Resolve());
-        return command;
-    }
-
-    static WorldLineIcons Icons => new(LineTextures.Lay, LineTextures.Mend, LineTextures.Tend, LineTextures.TakeDown, LineTextures.Stop);
+    public static Command_Action PlanBeforeAny(WorldComponent_PhobosPowerLines lines, PlanetTile from) =>
+        WorldLineButtons.Plan(lines.Works, from, PowerStationFounding.ResearchRefusal() ?? "PhobosLine_NoStationYet".Translate().Resolve());
 
     public static IEnumerable<Gizmo> ForCaravan(WorldComponent_PhobosPowerLines lines, Caravan caravan)
     {
-        foreach (Gizmo gizmo in WorldLineButtons.ForCaravan(lines.Works, caravan, Icons)) yield return gizmo;
+        foreach (Gizmo gizmo in WorldLineButtons.ForCaravan(lines.Works, caravan)) yield return gizmo;
         yield return Plan(lines, caravan.Tile);
         yield return Open();
         if (Find.WorldObjects.SettlementAt(caravan.Tile) is not { } town) yield break;
@@ -172,130 +155,4 @@ public static class PowerStationFounding
     }
 
     static float Round(float watts) => Mathf.Round(watts / 100f) * 100f;
-}
-
-/// <summary>
-/// Planning a line on the world map (Framework 0.455.0; RP1; the owner's card: "Plan a route, then lay it"): the route to the tile under the mouse is drawn with what it takes; a click says the whole of it, with
-/// each kind of wire, and lets the player plan it, or go on from there to steer it. Presentation only.
-/// </summary>
-public static class LinePlanner
-{
-    static readonly List<PlanetTile> settled = new();
-    static PlanetTile lookedAt = PlanetTile.Invalid;
-    static List<PlanetTile>? leg;
-    static string label = "";
-
-    public static void Begin(WorldComponent_PhobosPowerLines lines, PlanetTile from)
-    {
-        settled.Clear();
-        settled.Add(from);
-        Pick(lines);
-    }
-
-    /// <summary>The best route to a place from the nearest home or line of the colony's, with nothing to pick.</summary>
-    public static void PlanTo(WorldComponent_PhobosPowerLines lines, PlanetTile to)
-    {
-        List<PlanetTile> starts = lines.Spans.Where(static span => span.built).SelectMany(static span => new[] { span.a, span.b }).Concat(lines.Transformers.Select(static one => one.Tile))
-            .Where(tile => WorldPlaces.SameLayer(tile, to)).Distinct().OrderBy(tile => WorldPlaces.TilesApart(tile, to)).ToList();
-        if (starts.Count == 0 || LineRoutes.Between(starts[0], to) is not { } way)
-        {
-            Messages.Message("PhobosLine_NoRoute".Translate(), MessageTypeDefOf.RejectInput, historical: false);
-            return;
-        }
-        Show(lines, way);
-    }
-
-    static void Pick(WorldComponent_PhobosPowerLines lines)
-    {
-        (lookedAt, leg) = (PlanetTile.Invalid, null);
-        CameraJumper.TryShowWorld();
-        Find.WorldTargeter.BeginTargeting(target => Picked(lines, target), canTargetTiles: true, mouseAttachment: LineTextures.Plan, closeWorldTabWhenFinished: false, onUpdate: Draw,
-            extraLabelGetter: target => Look(lines, target.Tile), canSelectTarget: null, originForClosest: null, showCancelButton: true);
-    }
-
-    static string Look(WorldComponent_PhobosPowerLines lines, PlanetTile tile)
-    {
-        if (tile == lookedAt) return label;
-        (lookedAt, leg, label) = (tile, null, "");
-        if (!tile.Valid || tile == settled[settled.Count - 1]) return label;
-        leg = LineRoutes.Between(settled[settled.Count - 1], tile);
-        if (leg == null) return label = "PhobosLine_NoRoute".Translate().Resolve();
-        PhobosPowerWireDef wire = PhobosPowerWireDef.All[0];
-        RouteFigures figures = LineRoutes.Figures(lines, settled.Concat(leg.Skip(1)).ToList(), wire);
-        return label = "PhobosLine_LookAt".Translate(figures.Tiles.Named("TILES"), LineText.Cost(figures.Cost).Named("COST")).Resolve();
-    }
-
-    static void Draw()
-    {
-        Draw(settled);
-        if (leg != null) Draw(leg);
-    }
-
-    static void Draw(List<PlanetTile> way)
-    {
-        for (int i = 1; i < way.Count; i++)
-        {
-            Vector3 a = Find.WorldGrid.GetTileCenter(way[i - 1]), b = Find.WorldGrid.GetTileCenter(way[i]);
-            KitGlobe.Segment(a + a.normalized * 0.08f, b + b.normalized * 0.08f, LineTextures.Choosing, 1.2f);
-        }
-    }
-
-    static bool Picked(WorldComponent_PhobosPowerLines lines, GlobalTargetInfo target)
-    {
-        Look(lines, target.Tile);
-        if (leg == null)
-        {
-            Messages.Message("PhobosLine_NoRoute".Translate(), MessageTypeDefOf.RejectInput, historical: false);
-            return false;
-        }
-        settled.AddRange(leg.Skip(1));
-        Show(lines, settled.ToList());
-        return true;
-    }
-
-    /// <summary>The whole route in words, and what can be done with it.</summary>
-    static void Show(WorldComponent_PhobosPowerLines lines, List<PlanetTile> route)
-    {
-        List<(PhobosPowerWireDef Wire, RouteFigures Figures)> wires = PhobosPowerWireDef.All.Select(wire => (wire, LineRoutes.Figures(lines, route, wire))).ToList();
-        RouteFigures first = wires[0].Figures;
-        double volts = PhobosPowerLineRulesDef.Current.volts;
-        var text = new System.Text.StringBuilder("PhobosLine_Route".Translate(PowerLinePlaces.Name(route[0]).Named("FROM"), PowerLinePlaces.Name(route[route.Count - 1]).Named("TO"),
-            first.Tiles.Named("TILES"), WorldPlaces.DistanceText(route.Count - 1).Named("DISTANCE"), (first.Hours / HandsDay).ToString("0.#").Named("DAYS")).Resolve());
-        foreach ((PhobosPowerWireDef wire, RouteFigures figures) in wires)
-            if (!wire.carriesPower)
-                text.Append("\n\n").Append("PhobosLine_RouteWireNoPower".Translate(wire.LabelCap.Named("WIRE"), LineText.Cost(figures.Cost).Named("COST")).Resolve());
-            else
-                text.Append("\n\n").Append("PhobosLine_RouteWire".Translate(wire.LabelCap.Named("WIRE"), LineText.Cost(figures.Cost).Named("COST"),
-                    new[] { 1000, 5000, 20000 }.Select(sent => LineText.Watts(sent) + " → " + LineText.Watts((float)Rules.PowerLineRule.Arrives(sent, figures.Ohms, volts))).ToCommaList().Named("ARRIVES")).Resolve());
-        if (first.Neutral.Count > 0) text.Append("\n\n").Append("PhobosLine_RouteAsk".Translate(first.Neutral.Select(static town => (string)town.LabelCap).ToCommaList(useAnd: true).Named("TOWNS"),
-            (-PhobosPowerLineRulesDef.Current.crossedGoodwill).Named("GOODWILL")).Resolve());
-        if (first.Hostile.Count > 0) text.Append("\n\n").Append("PhobosLine_RouteHostile".Translate(first.Hostile.Select(static town => (string)town.LabelCap).ToCommaList(useAnd: true).Named("TOWNS")).Resolve());
-        var node = new DiaNode(text.ToString());
-        if (first.Tiles > 0)
-            foreach ((PhobosPowerWireDef wire, RouteFigures _) in wires)
-                node.options.Add(new DiaOption("PhobosLine_RoutePlan".Translate(wire.label.Named("WIRE"))) { resolveTree = true, action = () => Plan(lines, route, wire) });
-        node.options.Add(new DiaOption("PhobosLine_RouteGoOn".Translate())
-        {
-            resolveTree = true,
-            action = () =>
-            {
-                settled.Clear();
-                settled.AddRange(route);
-                Pick(lines);
-            },
-        });
-        node.options.Add(new DiaOption("PhobosLine_RouteDrop".Translate()) { resolveTree = true });
-        Find.WindowStack.Add(new Dialog_NodeTree(node, delayInteractivity: false, radioMode: false, "PhobosLine_RouteTitle".Translate()));
-    }
-
-    /// <summary>What three builders of middling skill do in a day, in hours: they sleep eight, and the caravan has its own chores.</summary>
-    const float HandsDay = 3f * 12f;
-
-    static void Plan(WorldComponent_PhobosPowerLines lines, List<PlanetTile> route, PhobosPowerWireDef wire)
-    {
-        int planned = lines.Plan(route, wire);
-        Messages.Message("PhobosLine_Planned".Translate(planned.Named("TILES")), new GlobalTargetInfo(route[0]), MessageTypeDefOf.TaskCompletion, historical: false);
-        if (Seen.Wants("framework.power-line", null, "planned")) Seen.Note("framework.power-line", null, planned + " stretches of " + wire.label, "planned");
-        if (PowerTowns.ToAsk(lines).Count > 0) Window_PhobosPowerLines.Open();
-    }
 }

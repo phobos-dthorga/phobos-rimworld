@@ -10,16 +10,10 @@ using Verse;
 namespace Phobos.Framework.WorldLines;
 
 /// <summary>
-/// The keys of a kind of line's texts (<c>PhobosPowerLines.xml</c>, "The work", has them all, with what each is given). <paramref name="Any"/> begins those with nothing about the kind of work
-/// (<c>Stop</c>, <c>HeldUp</c>); the others are followed by it: <c>WorkLay</c> and <c>WorkLayDesc</c>, <c>DoneLay</c>, <c>JobLay</c>. Written out one by one, so a search for a text finds who asks for it.
-/// </summary>
-public sealed record WorldLineTexts(string Any, string Work, string Done, string Job);
-
-/// <summary>
 /// Caravans working along something laid across the world map, whatever it is: laying, mending, going over and taking down (Framework 0.849.0; docs/development/world-lines.md, WL1 to WL9; the owner's request
 /// of 22 Dec 2026, "a first-class, unified, kit"). It was the power lines' own from 0.455.0. A caravan takes the nearest stretch that wants its work, along the line where it stands on one; works while
 /// it is halted and awake, with the machines it has; and is sent on to the next by itself. Sent anywhere else, it has left the work.
-/// <para>Subclass it for a kind of line, with what a stretch wants, takes and becomes. Whoever keeps the line saves <see cref="Jobs"/> and calls <see cref="AdvanceAll"/> every <see cref="Step"/> ticks.
+/// <para><see cref="WorldLineNet{TStretch}"/> says what a stretch of a <see cref="PhobosWorldLineDef"/> wants, takes and becomes, and is what to use; subclass this one only for a line with nothing of that Def about it. Whoever keeps the line saves <see cref="Jobs"/> and calls <see cref="AdvanceAll"/> every <see cref="Step"/> ticks.
 /// It saves nothing itself, and does nothing while nobody works.</para>
 /// </summary>
 public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStretch
@@ -45,8 +39,8 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
     /// <summary>The work at a stretch is done: change it. The caravan is null for a developer's click.</summary>
     protected abstract void Finish(TStretch stretch, LineWorkKind kind, Caravan? caravan);
 
-    /// <summary>The keys of its texts.</summary>
-    protected abstract WorldLineTexts Texts { get; }
+    /// <summary>Its texts.</summary>
+    public abstract WorldLineTexts Texts { get; }
 
     /// <summary>How the work divides into carrying, digging and raising.</summary>
     protected virtual LineWorkShares SharesOf(LineWorkKind kind) => PhobosWorldLineRulesDef.Current.SharesOf(kind);
@@ -72,17 +66,14 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
 
     public LineJob? JobOf(Caravan caravan) => Jobs.FirstOrDefault(job => job.caravan == caravan);
 
-    /// <summary>One of this line's own texts, with nothing to fill in.</summary>
-    public string Say(string what) => (Texts.Any + what).Translate().Resolve();
-
     /// <summary>What a caravan at work does now, in words.</summary>
     public string JobText(LineJob job)
     {
-        if (job.stuck != null) return (Texts.Any + "JobStuck").Translate(job.stuck.Named("REASON")).Resolve();
-        if (job.caravan!.Tile != job.stand) return (Texts.Any + "JobGoing").Translate((Texts.Work + job.kind).Translate().Named("WORK")).Resolve();
-        if (job.heldUp != null) return (Texts.Any + "JobHeld").Translate(job.heldUp.Named("REASON")).Resolve();
+        if (job.stuck != null) return Texts.Of("JobStuck", job.stuck.Named("REASON"));
+        if (job.caravan!.Tile != job.stand) return Texts.Of("JobGoing", Texts.Work(job.kind).Named("WORK"));
+        if (job.heldUp != null) return Texts.Of("JobHeld", job.heldUp.Named("REASON"));
         float share = Between(job) is { } stretch ? Mathf.Clamp01(job.done / HoursOf(job.kind, stretch)) : 0f;
-        string text = (Texts.Job + job.kind).Translate(share.ToStringPercent().Named("SHARE"), Stretches.Count(one => Wants(job, one)).Named("LEFT")).Resolve();
+        string text = Texts.Job(job.kind, share.ToStringPercent().Named("SHARE"), Stretches.Count(one => Wants(job, one)).Named("LEFT"));
         return job.machines == null ? text : text + "\n" + job.machines;
     }
 
@@ -96,19 +87,16 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
     {
         List<ThingDefCountClass> cost = CostOf(kind, stretch).ToList();
         return cost.Any(one => Stacks.Count(Carried(caravan, one.thingDef)) < one.count)
-            ? (Texts.Any + "Short").Translate(cost.Select(static one => one.count + " " + one.thingDef.label).ToCommaList(useAnd: true).Named("COST")).Resolve() : null;
+            ? Texts.Of("Short", WorldLineTexts.Cost(cost).Named("COST")) : null;
     }
 
     /// <summary>Why this caravan cannot begin this work, or null.</summary>
     public string? Refusal(Caravan caravan, LineWorkKind kind)
     {
-        if (CaravanHands.BuildingPace(caravan) <= 0f) return Say("NobodyBuilds");
-        if (Next(caravan.Tile, kind, Find.TickManager.TicksGame) is not { } next) return Say(kind == LineWorkKind.Tend ? "NothingHere" : "Nothing");
+        if (CaravanHands.BuildingPace(caravan) <= 0f) return Texts.Of("NobodyBuilds");
+        if (Next(caravan.Tile, kind, Find.TickManager.TicksGame) is not { } next) return Texts.Of(kind == LineWorkKind.Tend ? "NothingHere" : "Nothing");
         return Short(caravan, kind, next.Stretch);
     }
-
-    /// <summary>The name of a kind of work along this line, and what it does.</summary>
-    public (string Label, string Text) WorkText(LineWorkKind kind) => ((Texts.Work + kind).Translate().Resolve(), (Texts.Work + kind + "Desc").Translate().Resolve());
 
     // ---- What the player asks for ----
 
@@ -190,12 +178,12 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
         (job.done, job.heldUp, job.stuck, job.stuckSteps) = (0f, null, null, 0);
         if (Next(caravan.Tile, job.kind, job.startedTick) is not { } next)
         {
-            End(job, (Texts.Done + job.kind).Translate(caravan.LabelCap.Named("CARAVAN"), job.finished.Named("COUNT")).Resolve(), MessageTypeDefOf.TaskCompletion);
+            End(job, Texts.Done(job.kind, caravan.LabelCap.Named("CARAVAN"), job.finished.Named("COUNT")), MessageTypeDefOf.TaskCompletion);
             return;
         }
         (job.a, job.b, job.stand) = (next.Stretch.A, next.Stretch.B, next.Stand);
         if (job.stand == caravan.Tile || CaravanTravel.SendTo(caravan, job.stand)) return;
-        End(job, (Texts.Any + "NoWay").Translate(caravan.LabelCap.Named("CARAVAN"), WorldPlaces.Describe(job.stand).Named("PLACE")).Resolve(), MessageTypeDefOf.NegativeEvent);
+        End(job, Texts.Of("NoWay", caravan.LabelCap.Named("CARAVAN"), WorldPlaces.Describe(job.stand).Named("PLACE")), MessageTypeDefOf.NegativeEvent);
     }
 
     void End(LineJob job, string text, MessageTypeDef type, bool historical = true)
@@ -216,7 +204,7 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
         {
             // On its way there; halted anywhere else, or on its way elsewhere, it has been given something else to do.
             if (CaravanTravel.UnderWay(caravan)) LookIfStuck(job, caravan);
-            else End(job, (Texts.Any + "Left").Translate(caravan.LabelCap.Named("CARAVAN")).Resolve(), MessageTypeDefOf.NeutralEvent, historical: false);
+            else End(job, Texts.Of("Left", caravan.LabelCap.Named("CARAVAN")), MessageTypeDefOf.NeutralEvent, historical: false);
             return;
         }
         (job.stuck, job.stuckSteps) = (null, 0);
@@ -229,10 +217,10 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
         }
         if (caravan.NightResting) return;
         float pace = CaravanHands.BuildingPace(caravan);
-        string? held = pace <= 0f ? Say("NobodyBuilds") : Short(caravan, job.kind, stretch);
+        string? held = pace <= 0f ? Texts.Of("NobodyBuilds") : Short(caravan, job.kind, stretch);
         if (held != null)
         {
-            if (held != job.heldUp) Messages.Message((Texts.Any + "HeldUp").Translate(caravan.LabelCap.Named("CARAVAN"), held.Named("REASON")), caravan, MessageTypeDefOf.NeutralEvent, historical: false);
+            if (held != job.heldUp) Messages.Message(Texts.Of("HeldUp", caravan.LabelCap.Named("CARAVAN"), held.Named("REASON")), caravan, MessageTypeDefOf.NeutralEvent, historical: false);
             job.heldUp = held;
             return;
         }
@@ -263,7 +251,7 @@ public abstract class WorldLineWorks<TStretch> where TStretch : class, IWorldStr
         if (++job.stuckSteps < PhobosWorldLineRulesDef.Current.stuckSteps) return;
         if (job.stuck == null)
         {
-            Messages.Message((Texts.Any + "Stuck").Translate(caravan.LabelCap.Named("CARAVAN"), why.Named("REASON")), caravan, MessageTypeDefOf.CautionInput, historical: false);
+            Messages.Message(Texts.Of("Stuck", caravan.LabelCap.Named("CARAVAN"), why.Named("REASON")), caravan, MessageTypeDefOf.CautionInput, historical: false);
             if (Seen.Wants("framework.line-stuck")) Seen.Note("framework.line-stuck", null, why);
         }
         job.stuck = why;

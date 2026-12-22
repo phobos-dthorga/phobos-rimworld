@@ -66,15 +66,6 @@ public class PowerStationRuleTests
     }
 
     [Fact]
-    public void Places_on_one_wire_are_one_net()
-    {
-        Dictionary<int, int> nets = PowerLineLifeRule.Nets(new[] { (1, 2), (3, 2), (7, 8) });
-        Assert.Equal(nets[1], nets[3]);
-        Assert.NotEqual(nets[1], nets[7]);
-        Assert.False(nets.ContainsKey(5));
-    }
-
-    [Fact]
     public void A_place_that_only_makes_power_gives_before_a_home_does_however_near_the_home()
     {
         List<FlowSpan> line = Enumerable.Range(0, 10).Select(i => new FlowSpan { A = i, B = i + 1, Ohms = 330 }).ToList();
