@@ -185,6 +185,16 @@ public class TankFarmTests
     }
 
     [Fact]
+    public void Poisonous_gas_goes_by_the_kilograms_let_out_alone()
+    {
+        Assert.Equal(10, ToxicReleaseRule.Cells(50, 5), 9);
+        Assert.Equal(0, ToxicReleaseRule.Cells(50, 0));
+        Assert.Equal(0, ToxicReleaseRule.Cells(-1, 5));
+        Assert.Equal(2, ToxicReleaseRule.Radius(4 * System.Math.PI), 9);
+        Assert.Equal(0, ToxicReleaseRule.Radius(0));
+    }
+
+    [Fact]
     public void A_nearly_empty_sphere_of_ammonia_still_fills_the_urea_works()
     {
         PlantRun converter = ShippedPlants.Make("PhobosPlant_AmmoniaConverter"), urea = ShippedPlants.Make("PhobosPlant_UreaWorks"), sphere = ShippedPlants.Make("PhobosPlant_ColdSphere");

@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.859.0] - 2026-12-22 - Draft
+
+The owner's card ch-ammonia-leak of 22 Dec 2026, "Yes, always" (docs/development/tank-farm.md, "Ammonia poisons the air"). That letting a gas out by its button poisons too is the agent's choice. No setting is added, removed or given a new default.
+
+### Added
+
+- **A tank can let out poisonous gas** when it is holed, destroyed or let out by its button (D'thorga Chemistry's ammonia). With Biotech it is the game's tox gas: it spreads, fades, and gas masks keep it out. Without Biotech, people close by are poisoned directly. The tank's text, the Tank leaking alert and the question before letting it out all warn of it.
+
+### For modders
+
+- **toxicKilogramsPerCell** on a PhobosSubstanceDef makes it poisonous once let out.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.858.0] - 2026-12-22 - Draft
 
 The Framework's half of the cold sphere for ammonia, the owner's proposal of 22 Dec 2026 (docs/development/tank-farm.md, "The cold sphere for ammonia"). No setting is added, removed or given a new default.

@@ -2662,6 +2662,10 @@
       "and drives on once empty": [{"key": "vehicles.route-pump", "variant": "emptied"}]}},
     "539": {"parts": {"a turbine's compressor gets dirty": [{"key": "saved.vehicle-stage.compressorFouling", "variant": "0"}], "a mechanic washes it": ["saved.vehicle-service.PhobosVehicleSystem_CompressorWash"]}},
     "98": {"parts": {"the CIWS kills incoming shells": ["patches.ciws-shell"]}},
+    "2984": {"parts": {
+      "a holed sphere leaks gas": [{"key": "framework.toxic-release", "variant": "leak", "detail": "PhobosChemistry_ColdSphere", "expect": {"cells": "> 0"}}],
+      "split or let out, all at once": [{"key": "framework.toxic-release", "variant": "at once", "detail": "PhobosChemistry_ColdSphere", "expect": {"cells": "> 0"}}]
+    }},
     "2983": {"parts": {
       "kept for ammonia": [{"key": "framework.store-kept", "variant": "ammonia", "detail": "PhobosChemistry_ColdSphere"}],
       "ammonia taken in": [{"key": "framework.bulk-gas", "variant": "PhobosGas_Ammonia", "detail": "PhobosChemistry_ColdSphere"}],

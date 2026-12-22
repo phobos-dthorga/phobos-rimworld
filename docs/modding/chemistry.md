@@ -200,6 +200,8 @@ The tank farm's buildings (Chemistry's fuel tank, cold sphere, heated asphalt ta
   another rate (its ammonia).
 - **A store the player keeps for one good or another** (Framework 0.858.0) has a control whose options each give `keeps`, the store, and
   `keepsFor`, the substances it may then be given (the cold sphere's oxygen or ammonia). What it already holds stays until it is used or let out.
+- **A substance that poisons the air** gives its Def `toxicKilogramsPerCell` (Framework 0.859.0): let out by a breach or by hand, that many
+  kilograms fill a cell with the game's tox gas.
 - **A bulk store on the gas pipe** gives its port `<bulk>true</bulk>`: it takes only the gases its plant knows, and fills the machines on its
   pipe to full, where a gas holder is levelled with them.
 - **A store that leaks when holed** gives `breach`: `kind` `Spills` or `Vents`, `below` (a share of hit points), `fullPerHour`, and for a spill `spill` (a

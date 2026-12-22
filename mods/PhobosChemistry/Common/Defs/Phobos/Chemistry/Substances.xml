@@ -112,6 +112,9 @@
     <defName>PhobosMatter_LiquidAmmonia</defName>
     <label>liquid ammonia</label>
     <description>Ammonia pressed and cooled until it runs like water.</description>
+    <!-- Authored [A]: 5 kg fills a cell with the game's gas at its thickest, so a full sphere a quarter sound lets out about ten cells of it every 250 ticks,
+         which the game's own fading holds to a cloud some 8 or 9 cells round, and one that splits lets out 850 cells at once. -->
+    <toxicKilogramsPerCell>5</toxicKilogramsPerCell>
     <source>From the gas above and the heat of its boiling: 22.7 kJ/mol at 35 °C (Zander and Thomas, 1979, by the NIST WebBook), placed to boil at 239.7 K and 1 bar. Heat capacity and density: authored, near the published ones.</source>
     <colour>(240, 214, 120)</colour>
     <figures>

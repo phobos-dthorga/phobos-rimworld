@@ -120,7 +120,10 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
             BreachSpec breach = vessels[v].breach!;
             // Only what feeds fires does (Framework 0.858.0): oxygen, not ammonia.
             double feeding = plant.FeedsFires(v) * rates[v];
+            double toxic = ToxicRelease.CellsOf(plant, v, rates[v] * hours);
             double lost = plant.Drain(v, rates[v] * hours);
+            // Ammonia poisons the air round it (Framework 0.859.0).
+            ToxicRelease.Let(Parent, Parent.Map, toxic, atOnce: false);
             if (breach.kind == BreachKind.Spills) Spill(breach, lost);
             else if (feeding > 0) Feed(StoreBreachRule.FireRadius(feeding, breach), StoreBreachRule.FireGrowth(feeding, hours, breach));
             string kind = breach.kind == BreachKind.Spills ? "spills" : "vents";
@@ -187,7 +190,7 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
             double held = plant.Held(v);
             if (held <= PipeNetRule.Dregs) continue;
             string what = Holding(plant, v);
-            double feeding = plant.FeedsFires(v) * held;
+            double feeding = plant.FeedsFires(v) * held, toxic = ToxicRelease.CellsOf(plant, v, held);
             plant.Drain(v, held);
             if (breach.kind == BreachKind.Spills)
             {
@@ -210,7 +213,8 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
             else
             {
                 int grown = feeding > 0 ? Feed(map, centre, StoreBreachRule.FireRadius(feeding, breach), StoreBreachRule.FireGrowth(feeding, 1, breach)) : 0;
-                Tell((feeding > 0 ? "PhobosPlant_SphereSplit" : "PhobosPlant_SphereSplitPlain").Translate(Parent.LabelShort.Named("BUILDING"), what.Named("GOOD")), centre, map);
+                ToxicRelease.Let(Parent, map, toxic, atOnce: true);
+                Tell((toxic > 0 ? "PhobosPlant_SphereSplitToxic" : feeding > 0 ? "PhobosPlant_SphereSplit" : "PhobosPlant_SphereSplitPlain").Translate(Parent.LabelShort.Named("BUILDING"), what.Named("GOOD")), centre, map);
                 // Seen in play (row 2643, part "split"): a cold sphere destroyed with oxygen in it, and how many fires it fed.
                 if (Seen.Wants("framework.tank-split", Parent))
                     Seen.Note("framework.tank-split", Parent, Parent.def.defName, null, new[] { new KeyValuePair<string, double>("kg", held), new KeyValuePair<string, double>("fires", grown) });
@@ -286,7 +290,7 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
         {
             if (rates[v] <= 0 || plant.Spec.vessels[v].breach is not { } breach) continue;
             string rate = rates[v].ToString(rates[v] < 10 ? "0.0" : "N0");
-            yield return LineKey(breach, plant.Spec.vessels[v], plant.FeedsFires(v) > 0).Translate(rate.Named("KG"), Holding(plant, v).Named("GOOD")).Resolve();
+            yield return LineKey(breach, plant.Spec.vessels[v], plant.FeedsFires(v) > 0, ToxicRelease.CellsOf(plant, v, rates[v]) > 0).Translate(rate.Named("KG"), Holding(plant, v).Named("GOOD")).Resolve();
         }
     }
 
@@ -294,9 +298,9 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
     /// What a leak's line says it does (Framework 0.744.0): a vent feeds fires; a spill of something that catches can catch fire; a dry store spills dust; a hot
     /// store's spill sets hard as it cools; any other just runs out.
     /// </summary>
-    static string LineKey(BreachSpec breach, VesselSpec vessel, bool feedsFires)
+    static string LineKey(BreachSpec breach, VesselSpec vessel, bool feedsFires, bool toxic)
     {
-        if (breach.kind == BreachKind.Vents) return feedsFires ? "PhobosPlant_Venting" : "PhobosPlant_VentingPlain";
+        if (breach.kind == BreachKind.Vents) return toxic ? "PhobosPlant_VentingToxic" : feedsFires ? "PhobosPlant_Venting" : "PhobosPlant_VentingPlain";
         if (breach.dry) return "PhobosPlant_LeakingDust";
         if (vessel.heating != null) return "PhobosPlant_LeakingSets";
         return DefDatabase<ThingDef>.GetNamedSilentFail(breach.spill)?.thingClass is { } kind && typeof(LiquidFuel).IsAssignableFrom(kind) ? "PhobosPlant_Leaking" : "PhobosPlant_LeakingPlain";

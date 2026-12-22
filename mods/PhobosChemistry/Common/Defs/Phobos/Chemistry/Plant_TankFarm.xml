@@ -86,8 +86,8 @@
           <lossOf><li><substance>PhobosMatter_LiquidAmmonia</substance><amount>0.00014</amount></li></lossOf>
           <!-- Holed (TF4; Framework 0.742.0), it vents fast and never burns by itself. All authored: below half its hit points, up to 25 % of a full sphere an
                hour with none left (a quarter of its hit points, full: about 1,000 kg an hour). Air rich in oxygen makes fire fiercer [C]: fires within 4 cells
-               at a tonne an hour (as the cube root of the rate, 8 at most) grow by half a size an hour for each tonne. Destroyed, all it held goes at once. Ammonia vents as fast and feeds no fire; that it harms
-               nobody yet is a simplification (chemistry.md, CH17). -->
+               at a tonne an hour (as the cube root of the rate, 8 at most) grow by half a size an hour for each tonne. Destroyed, all it held goes at once. Ammonia vents as fast and feeds no fire, and
+               poisons the air round it (Framework 0.859.0; the owner's card ch-ammonia-leak, "Yes, always"). -->
           <breach><kind>Vents</kind><below>0.5</below><fullPerHour>0.25</fullPerHour><fireKilograms>1000</fireKilograms><fireRadius>4</fireRadius><fireMost>8</fireMost><fireGrowthPerTonne>0.5</fireGrowthPerTonne><feeds><li>PhobosMatter_LiquidOxygen</li></feeds></breach>
         </li>
       </vessels>

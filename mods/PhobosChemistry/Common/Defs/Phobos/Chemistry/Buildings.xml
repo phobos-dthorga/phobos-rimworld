@@ -351,7 +351,7 @@
   <ThingDef ParentName="PhobosChemistry_MachineBase">
     <defName>PhobosChemistry_ColdSphere</defName>
     <label>cold sphere</label>
-    <description>A lagged steel sphere for liquid oxygen or ammonia: choose which in its window. Its shape gives the heat little surface to come in by, so oxygen boils away far more slowly than in flasks, and ammonia hardly at all. Haulers bring flasks of oxygen in and take them out again by the levels set in its window. Ammonia comes and goes by the ammonia pipe, from the converters to the urea works. The gauge on its top shows how full it is.</description>
+    <description>A lagged steel sphere for liquid oxygen or ammonia: choose which in its window. Its shape gives the heat little surface to come in by, so oxygen boils away far more slowly than in flasks, and ammonia hardly at all. Haulers bring flasks of oxygen in and take them out again by the levels set in its window. Ammonia comes and goes by the ammonia pipe, from the converters to the urea works, and is poisonous if the sphere is holed. The gauge on its top shows how full it is.</description>
     <graphicData>
       <texPath>Phobos/Chemistry/Things/ColdSphere</texPath>
       <graphicClass>Graphic_Single</graphicClass>

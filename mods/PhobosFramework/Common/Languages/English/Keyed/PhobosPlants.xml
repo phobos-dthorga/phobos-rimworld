@@ -124,5 +124,7 @@
   <PhobosPipe_LetOut>Let the gas out</PhobosPipe_LetOut>
   <PhobosPipe_LetOutDesc>Let everything in it go to the open air, so that it can take something else.</PhobosPipe_LetOutDesc>
   <PhobosPipe_LetOutConfirm>It holds {HELD}. Let it all go?</PhobosPipe_LetOutConfirm>
+  <!-- Framework 0.859.0: ammonia. -->
+  <PhobosPipe_LetOutConfirmToxic>It holds {HELD}. The gas is poisonous and will spread from here: keep people away until it has gone. Let it all go?</PhobosPipe_LetOutConfirmToxic>
   <PhobosPipe_Unjoined>{PORT}: joined to nothing</PhobosPipe_Unjoined>
 </LanguageData>

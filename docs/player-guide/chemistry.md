@@ -139,7 +139,8 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
 - **It keeps the urea works full**, however little is in the sphere, but never goes below its **Keep at least**. A gas holder keeps only
   25 kg of ammonia; the sphere keeps about 4,260 kg.
 - **To change a sphere that is not empty**, press the other choice. It takes nothing more, and goes on giving what it holds to its pipe.
-  **Empty out** has haulers carry oxygen away; **Let the gas out** sends ammonia to the open air at once.
+  **Empty out** has haulers carry oxygen away; **Let the gas out** sends ammonia to the open air at once, as poisonous gas: clear people away first. A gas holder's
+  ammonia is the same, in a smaller puff.
 
 ### The liquid pipe
 
@@ -175,6 +176,9 @@ Tanks always leak and burn when they are badly hit, as a chemfuel stockpile burn
 - **A fuel tank's leak lies beside it as fuel puddles**, which can catch fire.
 - **A cold sphere vents fast**, about 1,000 kg of oxygen an hour full and at a quarter of its hit points, and **fires near it burn
   fiercer** while it does. It never burns by itself. Ammonia vents as fast, and feeds no fire.
+- **Ammonia poisons the air.** A holed sphere of it lets out tox gas until it is repaired: near full and badly holed, a cloud about 8 or 9
+  cells round. Destroyed, it lets it all go at once, and a full one fills a wide stretch of the map. **Gas masks help; walls and shut doors
+  stop it.** Build it away from bedrooms, and clear people off before mending. With D'thorga Medical it also burns eyes, lungs and skin.
 - **A warning comes first**: the tank's inspect text says it is leaking and how fast, and the **Tank leaking** alert names it.
 - **You can see a holed tank**: below half its hit points its shell shows tears, bullet holes and soot, and repaired past half they go.
   This holds for the fuel tank, the cold sphere, the bulk silo and the heated asphalt tank.
@@ -351,4 +355,4 @@ asphalt pipe against any side of the kiln, and light it when asked.
 ## Honest exaggerations
 
 The sums are real; what you see is helped a little. Iron at 450 °C does not glow to the eye, and ours does. One tower's turn at the separator takes a minute, and ours nine
-seconds. A hydrogen or ammonia leak harms nobody yet. The crude column's furnace is electric, and a real one burns some of its own gas and oil; a block of asphalt holds several logs' worth of heat, and burns as one. Where each figure comes from is in [the design record](../development/building-systems.md#where-the-figures-come-from).
+seconds. A hydrogen leak, and the small ammonia leak at a worn converter, harm nobody yet; ammonia from a holed tank does. The crude column's furnace is electric, and a real one burns some of its own gas and oil; a block of asphalt holds several logs' worth of heat, and burns as one. Where each figure comes from is in [the design record](../development/building-systems.md#where-the-figures-come-from).

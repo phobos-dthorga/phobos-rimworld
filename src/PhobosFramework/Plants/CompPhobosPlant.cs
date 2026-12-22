@@ -333,7 +333,10 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
                 if (Seen.Wants("framework.gas-let-out-seen", parent))
                     Seen.Note("framework.gas-let-out-seen", parent, null, VentLookRule.Look(vessel.Kelvin, SurroundingsKelvin()).ToString());
             }
+            int at = plant.Spec.Vessel(port.vessel);
+            double toxic = ToxicRelease.CellsOf(plant, at, plant.Held(at));
             Array.Clear(vessel.Moles);
+            if (parent.Spawned) ToxicRelease.Let(parent, parent.Map, toxic, atOnce: true);
         }
         plant.Touch();
         sounds?.Moment(PlantSoundKind.LetOut);
@@ -844,7 +847,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
                 icon = PlantPictures.LetOut,
                 Disabled = GoodAt(holder) == null,
                 disabledReason = "PhobosPipe_HolderEmpty".Translate(),
-                action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosPipe_LetOutConfirm".Translate(HeldText().Named("HELD")), LetGasOut, destructive: true)),
+                action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(LetOutQuestion(holder), LetGasOut, destructive: true)),
             };
         }
         // A holder has nothing at work to look into; a tank has its readings and its hatch's levels.
@@ -876,6 +879,13 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
             Disabled = !on && heldFor < 0,
             disabledReason = heldFor == OneGoodRule.None ? (LetOutPort != null ? "PhobosPlant_EmptyOutPiped".Translate() : "PhobosPlant_TankOther".Translate()).Resolve() : "PhobosPlant_EmptyOutNothing".Translate().Resolve(),
         };
+    }
+
+    /// <summary>The question before a gas is let out: one that poisons the air says so (Framework 0.859.0).</summary>
+    TaggedString LetOutQuestion(PlantPort holder)
+    {
+        bool toxic = Run is { } plant && ToxicRelease.CellsOf(plant, plant.Spec.Vessel(holder.vessel), 1) > 0;
+        return toxic ? "PhobosPipe_LetOutConfirmToxic".Translate(HeldText().Named("HELD")) : "PhobosPipe_LetOutConfirm".Translate(HeldText().Named("HELD"));
     }
 
     /// <summary>What a holder has, as "12 kg of nitrogen, 40% full".</summary>

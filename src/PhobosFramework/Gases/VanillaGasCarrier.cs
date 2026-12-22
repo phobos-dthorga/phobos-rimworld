@@ -35,6 +35,14 @@ public sealed class VanillaGasCarrier : IGasCarrier
         if (units > 0) GasUtility.AddGas(cell, map, type, units);
     }
 
+    /// <summary>What does not fit in the cell the game's grid floods into the cells round it, through open doors and never through walls.</summary>
+    public void AddCells(IntVec3 cell, Map map, GasKind kind, float cells)
+    {
+        if (!CanWrite(kind) || !TryGasType(kind, out GasType type)) return;
+        int units = (int)(cells * GasGrid.MaxGasPerCell + 0.5f);
+        if (units > 0) GasUtility.AddGas(cell, map, type, units);
+    }
+
     static bool TryGasType(GasKind kind, out GasType type)
     {
         switch (kind)

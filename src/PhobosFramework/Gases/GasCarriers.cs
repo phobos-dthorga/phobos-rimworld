@@ -36,6 +36,15 @@ public static class GasCarriers
         }
     }
 
+    /// <summary>Adds as much as fills this many cells to every carrier that accepts the kind (Framework 0.859.0).</summary>
+    public static void AddCells(IntVec3 cell, Map map, GasKind kind, float cells)
+    {
+        for (int i = 0; i < carriers.Count; i++)
+        {
+            if (carriers[i].CanWrite(kind)) carriers[i].AddCells(cell, map, kind, cells);
+        }
+    }
+
     public static string Describe()
     {
         var names = new List<string>();

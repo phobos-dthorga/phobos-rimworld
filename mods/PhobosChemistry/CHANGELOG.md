@@ -4,6 +4,18 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.27.0] - 2026-12-22 - Draft
+
+Needs D'thorga Framework 0.859.0. The owner's card ch-ammonia-leak of 22 Dec 2026, "Yes, always". The 5 kg that fills a cell is the agent's figure. No setting is new or changed.
+
+### Added
+
+- **Ammonia is poisonous when it gets out**: a cold sphere of it below half its hit points lets out tox gas until it is repaired, and one destroyed lets it all go at once. Letting the gas out by hand, from a sphere or a gas holder, does the same and asks first. Gas masks help, and D'thorga Medical adds burns to eyes, lungs and skin.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.26.0] - 2026-12-22 - Draft
 
 Needs D'thorga Framework 0.858.0. The owner's proposal of 22 Dec 2026: "the Cold Sphere be an option for this while it does double-duty for LOX as well, given a player choice" (docs/development/tank-farm.md, "The cold sphere for ammonia"). The loss of 0.014 % a day is worked out by the agent; oxygen as the starting choice is the agent's. No setting is new or changed.

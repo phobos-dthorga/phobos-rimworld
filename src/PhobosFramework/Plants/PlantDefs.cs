@@ -16,6 +16,11 @@ public class PhobosSubstanceDef : Def
     public SubstanceFigures figures = new();
     /// <summary>Its colour in pipes, in the building's window and through its porthole.</summary>
     public Color colour = Color.white;
+    /// <summary>
+    /// For what poisons whoever breathes it once it is let into the air (Framework 0.859.0, <see cref="ToxicRelease"/>): the kilograms that fill one cell as
+    /// thick as gas goes. 0, and it harms nobody. Ammonia.
+    /// </summary>
+    public float toxicKilogramsPerCell;
     /// <summary>Where the figures come from; one that is ours says "authored".</summary>
     [NoTranslate] public string source = "";
 
@@ -27,6 +32,7 @@ public class PhobosSubstanceDef : Def
         var problems = new List<string>();
         PlantCheck.Make(defName, figures, problems);
         foreach (string problem in problems) yield return problem;
+        if (toxicKilogramsPerCell < 0f) yield return "has a toxicKilogramsPerCell below nothing";
         if (source.NullOrEmpty()) yield return "does not say where its figures come from (source)";
     }
 }

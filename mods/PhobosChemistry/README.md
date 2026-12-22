@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.26.0, built 22 December 2026 for House D'thorga.
+Version 0.27.0, built 22 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -37,7 +37,7 @@ Version 0.26.0, built 22 December 2026 for House D'thorga.
 - **Liquid oxygen boils away**, 1.5 % a day in its flasks: make it near the time it is needed. In the silo's tank it keeps, and in a
   **cold sphere** it loses 0.2 % a day.
 - **A cold sphere holds oxygen or ammonia, never both**: choose under **Keep for** in its window (oxygen to start). Ammonia comes and
-  goes by the ammonia pipe alone.
+  goes by the ammonia pipe alone. **It is poisonous if the sphere is holed, destroyed or let out**: build it away from bedrooms.
 - **A fuel tank or cold sphere pulls its goods off the floor as soon as it is built**, leaving 25 about the colony. Set **Leave out**
   in its window before building one beside generators you refuel by hand; switch **Keep by levels** off to leave it alone.
 - **A tank holds one good at a time**: a fuel tank of rocket kerosene takes no chemfuel until it is empty. **A pipe of each liquid** fills them from the kerosene still, the crude column
@@ -122,8 +122,8 @@ the US Bureau of Mines), and so is the speed of making ammonia over iron. The si
 and a few speeds with no published figure are ours. Every one is named, with its source or the word "authored", in
 [the design record](../../docs/development/building-systems.md#where-the-figures-come-from).
 
-**What we made simpler:** each vessel has one heat all through, gases are ideal, gas flows down a pipe at once, and a hydrogen or
-ammonia leak harms nobody yet. Chemfuel is taken as three compounds, one for each cut, and a column's many trays are a few vessels,
+**What we made simpler:** each vessel has one heat all through, gases are ideal, gas flows down a pipe at once, and a hydrogen
+leak, or the small ammonia leak at a worn converter, harms nobody yet. Chemfuel is taken as three compounds, one for each cut, and a column's many trays are a few vessels,
 with the trays' work on the heaviest cut and on the nitrogen given as a share held back.
 
 ## Settings

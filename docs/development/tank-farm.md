@@ -682,12 +682,24 @@ unless marked. Card `tf9-line-rate`, "Keep it: no rate" [O], needs no build: a l
   tanks do on the liquid pipe (TF7), and keeps to **Keep at least**.
 - **It loses 0.014 % a day** [C, worked out]: ammonia boils at -33 °C, so on a 15 °C day 48 degrees drive the heat in against oxygen's 198, and a mole takes
   23.3 kJ to boil against 6.8: 0.07 of oxygen's 0.2 %. Real ammonia spheres have a refrigerator to win that back; ours has none, a simplification.
-- **Holed, it vents as fast as oxygen and feeds no fire** (`BreachSpec.feeds`). **It harms nobody yet**, though four tonnes of ammonia really would: that is
-  CH17's (`docs/development/chemistry.md`), and the owner's card `ch-ammonia-leak`.
+- **Holed, it vents as fast as oxygen and feeds no fire** (`BreachSpec.feeds`). It harmed nobody in 0.858.0; since 0.859.0 it does ([below](#ammonia-poisons-the-air-framework-08590-chemistry-0270)).
 - **Research is as it was**: rocket propellants, which itself needs nitrogen fixing.
 - **The four questions**: it **lets** a colony make ammonia ahead and run the urea works through a power cut or a repair at the converter; it **stops** the
   same sphere keeping oxygen; it **changes** where the sphere stands (between converter and urea works); it is **noticed by** haulers and the gauge.
 - **Test row** 2983 in `docs/development/in-game-test-pass.md`.
+
+### Ammonia poisons the air (Framework 0.859.0, Chemistry 0.27.0)
+
+- **Always, with no setting** [O, card `ch-ammonia-leak`, 22 Dec 2026: "Yes, always"], over the agent's lean of a setting that starts on.
+- **The game's own tox gas** [code, `ToxicRelease`], by the rule of existing effects first: it spreads, fades, stops at walls and shut doors, and masks
+  keep it out. D'thorga Medical already reads it as a caustic gas (eyes, throat, lungs, skin, wilting plants), which is what ammonia is [C].
+- **Without Biotech there is no tox gas**, so those near and in sight are given the game's toxic build-up directly.
+- **5 kg fills a cell** [A]. The game takes 3 of a cell's 255 units every 64 ticks in the open, so a sphere near full at a quarter of its hit points, about
+  530 kg an hour, holds a cloud of some 230 cells. One that splits full lets out 850 cells at once.
+- **The button poisons too** [A]: four tonnes let go harmlessly by hand would have made nonsense of the leak. The question before it says so.
+- **The warning first**: the leak starts only below half its hit points, with the **Tank leaking** alert and its own line in the inspect text.
+- **Not covered**: the converter's own small leak is still only seen and heard; that, and leaks from pipes, stay with CH17.
+- **Test row** 2984.
 
 ## A next game
 

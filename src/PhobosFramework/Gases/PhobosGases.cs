@@ -61,6 +61,9 @@ public static class PhobosGases
     /// <summary>Adds an existing gas kind at a cell through every carrier that takes it (the game's grid spreads it itself).</summary>
     public static void Add(IntVec3 cell, Map map, GasKind kind, float fraction) => GasCarriers.Add(cell, map, kind, fraction);
 
+    /// <summary>Adds as much of an existing gas kind as fills this many cells, which flows on from the cell it is let out at (Framework 0.859.0).</summary>
+    public static void AddCells(IntVec3 cell, Map map, GasKind kind, float cells) => GasCarriers.AddCells(cell, map, kind, cells);
+
     /// <summary>Adds a framework gas to the room at a cell. <paramref name="cells"/> is in cells of gas; a 20-cell room gains cells/20.</summary>
     public static void AddOwn(IntVec3 cell, Map map, PhobosGasDef gas, float cells) =>
         MapComponent_PhobosRoomGases.For(map)?.AddGas(cell, gas, cells);
