@@ -76,7 +76,7 @@ session would make it:
 | Key in `art_plan` | Means | When it is not given |
 | --- | --- | --- |
 | `pixels` | The shipped size along the shorter side, as `export_sprite.py --size` counts it; a 3:2 cutaway of `1024` ships 1536 by 1024. The Picks page's card is drawn at it too | `put` ships at the card's size; `ship_picks.py` at 128 px for a sprite, 1536 px wide for a cutaway |
-| `cut` | `sprite` (`export_sprite.py`, with the background AI's masks) or `painted_cutaway` (`painted_cutaway.py`: the flat magenta windows and the white outside made clear, by colour alone; `white_goods` keeps shut-in white, as `cut_sheet.py` reads it) | `sprite` |
+| `cut` | `sprite` (`export_sprite.py`, with the background AI's masks) or `painted_cutaway` (`painted_cutaway.py`: the flat magenta windows and the white outside made clear, by colour alone; `white_goods` keeps shut-in white, as `cut_sheet.py` reads it), or `ai`, which for a sheet of parts tells `cut_sheet.py` to cut by the background AI's masks and here means the same as `sprite` | `sprite` |
 | `all_white` | The tries cut with `--all-white`, every pale pixel cleared, for a lattice or a web of wire that shuts in white the background AI leaves (the first VLF station, 17 Dec 2026). White paint goes too: its insulators lost their white | The ordinary cut |
 | `threshold`, `soft` | The white cut's edge, as `export_sprite.py` takes them, where the default 235 and 30 leave a pale rim on thin lines (the same station's wires: 225 and 60, the edge check's fringe from 11% to 1%) | 235 and 30 |
 | `parts` | A picture the game draws as two buildings, cut in parts after export: each `{"as": PATH, "keep": [TOP, BOTTOM], "canvas": [TOP, BOTTOM]}` keeps those rows of the shipped picture on a canvas of those rows, clear elsewhere, with its own record and export record; the whole is not shipped (the VLF stations' halls and towers, 17 Dec 2026). The Companion's put refuses such a pick, as the shipped part is not the card: a session ships it | One picture |
@@ -86,6 +86,10 @@ session would make it:
 `ship_picks.py REQUEST.json NAME=TRY` then needs no flags (`--size` still overrides `pixels`), and
 `painted_cutaway.py REQUEST.json NAME=TRY` reads `pixels` too (`--width` overrides it). `tests/test_ship_picks.py` holds both cuts to
 the request, and the card to the shipped picture.
+
+**The cut is checked when it is planned, before anything is paid for**, and a picture that was paid for but can't be cut out is still kept and
+offered, saying so (23 Dec 2026, after the submarine's comforts were drawn twice and refused twice over their `"cut": "ai"`). A sheet's
+card is drawn at 512 px along its shorter side.
 
 **It commits nothing and knows nothing of Defs.** A session commits what is there, archives the originals, and makes something use a new
 picture. **What it leaves to a session, and says so**: vehicle bodies and anything with several views, what needs a paint mask, icons (they

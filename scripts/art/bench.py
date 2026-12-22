@@ -61,6 +61,7 @@ MAKER_TITLES = {
 LEAST_PIXELS = 655_360  # OpenAI's least; every other maker takes as much.
 CANVAS_PIXELS = 1024 * 1024
 DEFAULT_PIXELS = 128
+SHEET_PIXELS = 512  # A sheet of several objects is shown larger than one sprite, or none of them could be judged.
 # The longest line of a plan the Companion takes, in characters: each line of 'does' and a pick's title (phobos-companion,
 # plugin_file.rs, MAX_LINE). A longer one refuses the whole plan, as the submarine's air plant was (screen note of 17 Dec 2026).
 LONGEST_LINE = 200
@@ -325,6 +326,12 @@ def problems_of(entry: dict, root=ROOT) -> list[str]:
     if is_sound(entry):
         seconds = entry['seconds']
         return [] if 0.5 <= seconds <= 30 else [f'{seconds} seconds is not from 0.5 to 30.']
+    # How it will be cut is checked here, before it is paid for: two pictures were paid for and then refused (screen note of 23 Dec 2026).
+    import ship_picks
+    try:
+        ship_picks.cut_of(entry)
+    except ValueError as why:
+        return [f'{why}. Nothing was sent; a session must put the request right.']
     send = config(root).get('send', [])
     unsent = [path for path in art.reference_paths(entry) if not may_send(path, send) or not (Path(root) / path).is_file()]
     if unsent:
@@ -471,21 +478,28 @@ def made(said: dict, root=ROOT, backgrounds=look_at_backgrounds) -> dict:
     backgrounds([path for _, path in came])
     plan_ = entry.get('art_plan') or {}
     target = plan_.get('ships_as')
-    pixels = plan_.get('pixels') or min(record_of(target, root).get('size') or [DEFAULT_PIXELS] if target else [DEFAULT_PIXELS])
+    pixels = plan_.get('pixels') or (SHEET_PIXELS if plan_.get('sheet') else None) or min(record_of(target, root).get('size') or [DEFAULT_PIXELS] if target else [DEFAULT_PIXELS])
     across, up = entry['width'] // math.gcd(entry['width'], entry['height']), entry['height'] // math.gcd(entry['width'], entry['height'])
     tries = []
     for number, (seed, path) in enumerate(came, 1):
         say(f'Cutting out try {seed}', number, len(came))
-        if ship_picks.cut_of(entry) == 'painted_cutaway':
-            shown_as = cutaway_card(path, show / f'{seed}.png', entry, pixels)
-        else:
-            shown_as = review_cards.export(path, show / f'{seed}.png', pixels, f'{across}:{up}', review_cards.holes_of(entry, path), review_cards.ai_off(entry, path))
-        shown_as.with_suffix('.export.json').unlink(missing_ok=True)  # the record of an export that ships nothing
+        show.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, show / f'{seed}-original.png')
-        tries.append({'id': str(seed), 'label': f'Try {seed}', 'file': shown_as.name, 'note': review_cards.edge_note(shown_as),
+        try:
+            if ship_picks.cut_of(entry) == 'painted_cutaway':
+                shown_as = cutaway_card(path, show / f'{seed}.png', entry, pixels)
+            else:
+                shown_as = review_cards.export(path, show / f'{seed}.png', pixels, f'{across}:{up}', review_cards.holes_of(entry, path), review_cards.ai_off(entry, path))
+            note = review_cards.edge_note(shown_as)
+        except (Exception, SystemExit) as why:  # it is paid for by now, so whatever the cutting trips on, the picture is kept and offered
+            shown_as, note = show / f'{seed}-original.png', 'not cut out: a session must cut it'
+            notes.append(f'Try {seed} came and is kept, but could not be cut out: {why}'[:300])
+        shown_as.with_suffix('.export.json').unlink(missing_ok=True)  # the record of an export that ships nothing
+        tries.append({'id': str(seed), 'label': f'Try {seed}', 'file': shown_as.name, 'note': note,
                       'also': [{'label': 'As it was drawn', 'file': f'{seed}-original.png'}]})
-    many = f'{len(came)} of {len(said["answers"])} came' if notes else f'{len(came)} came'
-    return {'said': [f'{many}, cut out as they would be in the game.', *notes], 'kind': 'picture', 'tries': tries, **pick_places(entry, root)}
+    many = f'{len(came)} of {len(said["answers"])} came' if len(came) < len(said['answers']) else f'{len(came)} came'
+    how = 'cut out as they would be in the game' if all(one['file'] == f"{one['id']}.png" for one in tries) else 'but not every one could be cut out'
+    return {'said': [f'{many}, {how}.', *notes], 'kind': 'picture', 'tries': tries, **pick_places(entry, root)}
 
 
 def pick_places(entry: dict, root=ROOT) -> dict:

@@ -201,6 +201,33 @@ class MadeTests(Repository):
         self.assertTrue((out / 'assets/kettles/requests/own-a-copper-lid.json').is_file())
         self.assertFalse((self.root / 'assets/kettles/generated').exists(), 'the repository itself is never written in')
 
+    def made_of(self, entry_more, **patches):
+        """What comes of one try of a waiting request whose art_plan says more."""
+        self.write('assets/kettles/requests/left.json', [{'name': 'kettle', 'engine': 'openai', 'width': 1536, 'height': 1024, 'seeds': [1], 'prompt': 'Kettles.',
+                                                          'art_plan': {'ships_as': 'mods/Kettles/Textures/Kettles', **entry_more}}])
+        planned = self.plan(key='assets/kettles/requests/left.json#kettle', go_by=[], tries=1)
+        came = drawn(self.root / 'answer.png', (1536, 1024))
+        with mock.patch('sys.stdout', new=io.StringIO()):
+            return bench.made({'plan': planned['own'], 'out': str(self.root / 'out'), 'show': str(self.root / 'show'), 'answers': [{'try': 1, 'path': str(came)}]},
+                              self.root, backgrounds=lambda _: None)
+
+    def test_a_sheet_cut_by_the_ai_is_made_and_shown_large_enough_to_judge(self):
+        made = self.made_of({'cut': 'ai', 'sheet': [3, 2], 'pieces': []})
+        with Image.open(self.root / 'show' / made['tries'][0]['file']) as card:
+            self.assertEqual((card.size, card.convert('RGBA').getpixel((0, 0))[3]), ((768, 512), 0))
+
+    def test_a_picture_paid_for_is_kept_and_offered_when_cutting_it_fails(self):
+        import review_cards
+        with mock.patch.object(review_cards, 'export', side_effect=RuntimeError('the scissors broke')):
+            made = self.made_of({})
+        self.assertEqual([one['file'] for one in made['tries']], ['1-original.png'])
+        self.assertTrue((self.root / 'show/1-original.png').is_file() and (self.root / 'out/assets/kettles/generated/kettle/kettle-1.png').is_file())
+        self.assertIn('the scissors broke', ' '.join(made['said']))
+
+    def test_an_unknown_cut_is_refused_before_anything_is_paid_for(self):
+        with self.assertRaisesRegex(bench.Refused, 'scissors.*Nothing was sent'):
+            self.made_of({'cut': 'scissors'})
+
     def test_nothing_came_is_said(self):
         with self.assertRaises(bench.Refused):
             bench.made({'plan': self.plan()['own'], 'out': str(self.root / 'out'), 'show': str(self.root / 'show'), 'answers': [{'try': 1, 'problem': 'no'}]}, self.root)

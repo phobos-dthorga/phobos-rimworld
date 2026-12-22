@@ -34,7 +34,8 @@ import sort_rules  # noqa: E402
 
 
 DEFAULT_PIXELS = 128  # A sprite's shorter side when neither --size nor art_plan.pixels says.
-CUTS = ('sprite', 'painted_cutaway')  # How a picked try may be cut, as art_plan.cut names it; the first is the default.
+# How a picked try may be cut, as art_plan.cut names it; the first is the default. 'ai' is cut_sheet.py's word for the sprite exporter's cut.
+CUTS = ('sprite', 'painted_cutaway', 'ai')
 
 
 def cut_of(entry: dict) -> str:
@@ -113,6 +114,8 @@ def extra_arguments(entry: dict, pick: str) -> list[str]:
 def ship(entry: dict, pick: str, request: str, master: Path, size: int | None = None, note: str = '') -> Path:
     """Exports one picked try to where it ships, cut as its entry says, with its record. `size` overrides art_plan.pixels. The files land
     where art_paths.landing says; the place is returned."""
+    if (entry.get('art_plan') or {}).get('pieces'):
+        raise ValueError(f"{entry['name']}: a sheet of several pieces is shipped by scripts/art/cut_sheet.py, one file each")
     size = size_of(entry, size)
     if cut_of(entry) == 'painted_cutaway':
         import painted_cutaway  # imports this module, so it is imported only when needed
