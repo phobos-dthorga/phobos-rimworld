@@ -69,7 +69,7 @@
       "touches": ["src/PhobosFramework/Machines/", "record: docs/development/machine-systems.md"],
       "state": "firm",
       "go": {"date": "2026-12-20", "words": "Go: build ms-s6.1"},
-      "waits": ["the owner's timing run on their save, and one recording beside it (made with Framework 0.848.1 or newer, so the per-map meter does not slow it): a chipper at work, a running computer, a generator hall, a Chemistry works, the Fossor digging, a cold map"],
+      "waits": ["the owner's timing run on their save, with dev mode on: Machines: reset timing, about an in-game day with a chipper at work, the Fossor digging and the Chemistry works running (on a cold map if there is one), one 60 s recording during it, then Machines: timing report (a computer and a generator hall only if one is built)"],
       "rows": ["MS15"],
       "pieces": [
         {"id": "ms-s6.1", "name": "A timing label for each kind of machine, the missing sections, and one Framework report a tool reads", "rows": ["MS15"],

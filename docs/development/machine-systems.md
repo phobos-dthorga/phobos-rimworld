@@ -1,6 +1,6 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (20 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s9): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; slice 4 built (Framework 0.812.0: Chemistry's works as one kind of building machine, with one log, one alert and one mending rule: [as built](#step-3-as-built)); a works' readings made quantities of the model, with a Machine tab (Framework 0.831.0, the owner's card ms-plant-readings-as-quantities: [as built](#readings-as-quantities-as-built)); step 4, a cost line for each kind of machine, has its timing built (Framework 0.841.0, slice ms-s6.1: [as built](#step-4-first-piece-as-built-framework-08410)) and its cost lines wait for the owner's timing run; noise and slice 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
+**Status (20 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s9): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; slice 4 built (Framework 0.812.0: Chemistry's works as one kind of building machine, with one log, one alert and one mending rule: [as built](#step-3-as-built)); a works' readings made quantities of the model, with a Machine tab (Framework 0.831.0, the owner's card ms-plant-readings-as-quantities: [as built](#readings-as-quantities-as-built)); step 4, a cost line for each kind of machine, has its timing built (Framework 0.841.0, slice ms-s6.1: [as built](#step-4-first-piece-as-built-framework-08410)) and its cost lines wait for the owner's timing run, though the recordings of 22 Dec 2026 give the works and a ceiling for the rest ([the figures](#step-4-second-piece-what-the-recordings-of-22-dec-2026-say)); noise and slice 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
 agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring.
 
 **The owner's words**, 11 Dec 2026: "I wish to explore the idea of giving buildings the ability to work much like our vehicles do already with
@@ -626,6 +626,59 @@ What differs from the plan above, and what the owner needs for the timing run. [
   a job, a generator hall giving power, a Chemistry works at work, the Fossor digging, a cold map); click **"Machines: reset timing"** at the start
   and **"Machines: timing report"** after an in-game day or so; and once, a 60 s `perf.py` recording beside it, asked for first.
 - **Cost** [code]: outside dev mode, each new section is one bool test, as before; a machine's label is made once. Nothing is saved.
+
+#### Step 4, second piece: what the recordings of 22 Dec 2026 say
+
+**The cost line for each kind is still not measured.** The slice (ms-s6.2) waits for the timing run. This is what the recordings already made can
+say, read on 23 Dec 2026 with `perf.py mod` and `callers`, `timing read` and `query-save.py things`. No code ran for it.
+
+- **The recording half of the wait is partly met.** Three recordings of 22 Dec (11:44, 13:09 and 14:14) ran Framework 0.848.3, so the
+  meter's own weight is out of them: `GameMeterMaps.Add` fell from 2,869 ms at 10:15 (Framework 0.845.0) to 129, 80 and 91 ms.
+- **The timing half is not.** Neither `Player.log` nor `Player-prev.log` holds a timing block, and dev mode was off in `Prefs.xml` when this was read. **With
+  dev mode off nothing is timed**, however long the game runs.
+
+Figures are µs a tick on the main thread, so recordings at different speeds compare; the ms over the 60 s are in brackets.
+
+| Line | 10:15 (28 ticks a second) | 11:44 (31) | 13:09 (18) | 14:14 (15) |
+| --- | --- | --- | --- | --- |
+| Vehicles' look (`CompTickRare`), all of them | 82 (138) | 80 (149) | 88 (93) | 94 (85) |
+| Standby power (`MapComponent_PhobosStandby`) | 34 (58) | 59 (110) | 44 (46) | 53 (48) |
+| Chemistry's works (`CompPhobosPlant.SteadyLook`), all of them | 25 (43) | 24 (44) | 26 (28) | 30 (27) |
+| **Every other building machine together** (`CompPhobosMachine`'s `CompTick` and `CompTickRare`) | under 1 (1) | about 3 (6) | about 3 (3) | about 10 (9) |
+| Power-net ledger, a working machine digging | not seen | not seen | not seen | not seen |
+
+**How many stood on the map**, from the saves (PG5, saved 10:01 before the first recording; PG7, saved 21:35 after the last, so the counts at the
+recordings lie between):
+
+| Kind | PG5 | PG7 |
+| --- | --- | --- |
+| Chemistry's works, the launch silos' tanks included | 49 | 56 |
+| Radio stations with standby batteries (base station 2, HF station 5, terminal 6) | 13 | 13 |
+| Radioisotope generators | 3 | 11 |
+| Wood chippers | 3 | 3 |
+| Computers, server racks, generator halls, dry dock gates | none | none |
+
+- **One works costs about 105 to 150 µs a look** [worked out: the line's µs a tick, times 250 ticks between looks, over 49 to 56 works], at rest and
+  at work mixed. That fits the 158 µs measured outside the game for the busiest plant. All of them together take about half of the 0.05 ms a tick
+  the vehicles' budget allows.
+- **The 19 to 27 other building machines took at most about 10 µs a tick together**, so at most about half a µs a tick for one. **Read this as a ceiling,
+  not a cost**: it rests on 1 to 9 ms of samples a recording, too few to say more.
+- **Vehicles are flat** at 80 to 94 µs a tick, still nearly twice the budget.
+- **The basins' cut shows** (Framework 0.804.7): `PlantsOnMe`, 18 ms in both earlier recordings, is in none of these four.
+- **Half of standby power's 110 ms at 11:44** (54 ms) is the testing notes (`Seen.Note`), written as each building first wakes or idles in a session.
+- **The cold-start alert shows in none of the four**, against 192 ms on 20 Dec. That fits Framework 0.804.6's fix, but how cold the map was
+  is not known, so it is not proof.
+- **Found beside it: a selected caravan's jump-start button.** While a caravan of vehicles is selected on the world map, `JumpStarts.CaravanGizmo`
+  brings its vehicles' systems up to date each time the buttons are drawn: 365 ms at 13:09, about 1 ms a frame, and 231 ms at 10:15. It is more than every
+  vehicle's own look in the same minute. Not changed here; proposed as work of its own.
+
+**What these figures cannot say**: a cost for any one kind of building machine (a stack does not show the Def); a works at rest apart from one at work;
+a chipper chipping (nothing shows whether one was); a digging Fossor; a computer or a generator hall, which the save does not have; or what
+another mod's building would cost on the model, since it would carry systems of its own.
+
+**What the timing run needs, as the save stands** (PG7): dev mode on; the chippers chipping, the Fossor digging, the works running; **"Machines: reset
+timing"**, about an in-game day of play, one 60 s recording during it, then **"Machines: timing report"**. A computer and a generator hall get a line only if
+one is built and working; otherwise their line reads "not on the map".
 
 ### Looking a few generations ahead
 
