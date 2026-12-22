@@ -80,6 +80,11 @@ where it changes an outcome** (the vehicles' rule: every node moves a figure tha
 | VS22 | **A depth ladder and a reserve from real batteries** (added 16 Dec 2026, Framework 0.734.0; [her plant](strategic-submarine-plant.md), SF24) | — | — | — | — | No | A submarine whose rooms hold her plant shows its rung by the depth button and its reserve as the hours her batteries give at today's draw, and rises to charge before they are flat | The submersible comp's `depthLadder` and a `DiveReserves` reader for the hull. **Planned**: her own hull, `PhobosSubmarines_StrategicSubmarine` (D'thorga Submarines 0.8.0), names her ladder; no reader counts her batteries until her plant room's are (Part C) |
 | VS23 | **Tracks' wear and tension** (added 18 Dec 2026, Framework 0.788.0; the tracks and, since 0.790.0, the track pins; [tracks as built](vehicle-working-machines.md#tracks-as-built-18-dec-2026)) | Has, on every tracked vehicle | — | — | — | No | A tracked vehicle's pins wear and its tracks hang slack; crews take the slack up, and a slack track is thrown | `PhobosVehicleSystem_Tracks` and a **Tracks** role, brought by the running gear (`comesWith`) and left off any design with no track (`onlyWithRole`); the line is for tracked land vehicles only (`trackedOnly`, judged by the knock-out rules' track keys) |
 
+**Beyond the vehicle itself** (22 Dec 2026): another author's vehicle given a loadout also belongs in the raid lists, and an aircraft in the
+sky traffic, the cruise speeds and the parts bills too. `tests/test_vehicle_welcome.py` holds them to it, or to a written reason. **Our own
+vehicles are not held by it**: a new one (a jet or attack helicopter of ours, the low loader's prime mover) decides each of those lists in
+its own design.
+
 ## How the standard is kept
 
 - **Run `python scripts/vehicle-bindings.py`** after a game start (built in batch 2, the owner's card): its **Below the standard** section

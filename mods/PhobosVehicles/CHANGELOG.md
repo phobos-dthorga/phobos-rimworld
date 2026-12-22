@@ -17,6 +17,7 @@ The owner's request of 22 Dec 2026: Potemkin Villager's Apache and Alligator bro
 ### Save compatibility
 
 - Safe mid-game. An Apache or Alligator already built gains a main rotor gearbox at full health.
+- In a colony already under way, a town that already has its own vehicles keeps those. The new ones come with raids from towns that get theirs later.
 
 ## [0.170.0] - 2026-12-20 - Draft
 

@@ -110,7 +110,7 @@ The owner's go is of 22 Dec 2026: "build slice wl-s2 of world lines: the second 
 
 | Row | What |
 | --- | --- |
-| **WL19** | **It flies when the whole caravan is in aircraft** [O], card of 22 Dec 2026: a hovering aircraft goes to the next tile by air, for its flight fuel. With a truck or people on foot along, the caravan goes by ground as now |
+| **WL19** | **It flies when the whole caravan is in aircraft** [O], card of 22 Dec 2026: a hovering aircraft goes to the next tile by air, for its flight fuel. With a truck or people on foot along, the caravan goes by ground as now. **Ask how it flies, not how it takes off** (found 22 Dec 2026) [C]: `LineMachines.Hovers` knows our own flight, a cargo hook, or Vehicle Framework's `VTOLTakeoff`. The Apache and the Alligator have none of the three, so they count as aeroplanes. That suits carrying and raising, as they have no hook. For flying to the next tile, this slice asks the loadout's `cruise` lift (`Rotor`) as well [A] |
 | **WL20** | A crew that runs short sends one vehicle home for more by itself, by the crewless supply runs that exist |
 | **WL21** | The same machines help build places on the world map in stages: radar sites and power places (`SiteBuild`) |
 

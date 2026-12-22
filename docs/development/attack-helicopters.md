@@ -89,7 +89,27 @@ once the game has started with them on. A comparison of what each vehicle has be
 **Kept true by `tests/test_vehicle_welcome.py`:** a vehicle given a loadout from now on must also be in the raid, sky traffic, cruise speed
 and parts lists, or say why not.
 
+## What it changes in other designs
+
+Read against the designs under way, 22 Dec 2026. Each note sits in the row its slice reads, so that slice's handoff leads to it.
+
+| Design | What changed |
+| --- | --- |
+| [Factions' attacks](faction-attacks.md), the next slice (`fa-s5`) | FA30 and FA39: a road column takes only land vehicles; aircraft make the flight |
+| The same, already built | FA37: **a town whose vehicles were already rolled never gains a new mod's**, and its raids then leave them out |
+| The same, later | FA49 and FA54: air strikes and help that flies in can use aircraft a town really keeps |
+| [World lines](world-lines.md), `wl-s5` | WL19: ask how an aircraft flies, as the code misses how these two take off |
+| [Other factions' boats](strategic-submarine-other-boats.md), `sub-s11` | OB11: the C-130 and C-295 as aircraft that hunt her |
+| [New mods review](new-mods-review-2026-12-07.md) | NM3 to NM5: the C-130's hold and weights, airlift contracts, and the jets' rearming before his framework takes it over |
+| [Outstanding work](outstanding-work.md) | MV7, MV11 to MV13: whether an attack helicopter of our own is still wanted |
+| [Vehicle standard](vehicle-standard.md) | The lists a new vehicle joins, and that our own are not held to them |
+
+**Searched for the same subjects, with nothing to change:** launch control, world industry, the low loader's trailer, and airmanship.
+
 ## Still open
+
+- **Towns already rolled in a save get none of the new raid vehicles** (above). Until that changes, they come only from towns whose
+  vehicles are rolled from now on.
 
 - **The C-130's hold and airdrops beside ours** (NM3 in the [new-mods review](new-mods-review-2026-12-07.md)): study first, because his
   hold and ours change the same crew and cargo lists.

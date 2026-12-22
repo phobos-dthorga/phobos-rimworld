@@ -64,10 +64,10 @@ them ours.
 | --- | --- | --- |
 | Tiltrotor | none | **empty** |
 | Helicopter | Louie, Mosquito, Cherokee (Vanilla Vehicles Expanded); Hind; Mongoose; Ka-27PS and Mi-38 (Rimarrow) | well covered |
-| Attack helicopter | Hind (Mi-24), Mongoose (after the A129) | covered |
+| Attack helicopter | Hind (Mi-24), Mongoose (after the A129); since 22 Dec 2026 the Apache and Alligator | well covered |
 | Jet | Harrier (AV-8B) | thin |
-| Propeller aeroplane | Warbird (a piston fighter), Smuggler (a small cargo plane) | thin; no Hercules-class transport |
-| Side-firing gunship | none | **empty** |
+| Propeller aeroplane | Warbird (a piston fighter), Smuggler (a small cargo plane) | thin; no Hercules-class transport (the C-130 and C-295 came in December) |
+| Side-firing gunship | none; since December the C-130 has a gunship fit | covered by it |
 | Tanker or radar aircraft | none | **empty** |
 | Crewless aircraft or ground vehicle | none as vehicles (The Dead Man's Switch has drone pawns; IRBM has missiles) | **empty** |
 | Mobile air defence | none as vehicles (fixed guns and launchers from IRBM, The Dead Man's Switch and Combat Extended) | **empty** |

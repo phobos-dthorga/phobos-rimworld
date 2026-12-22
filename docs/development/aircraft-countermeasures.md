@@ -36,7 +36,8 @@ Markers: [O] the owner's words or choice; [A] the agent's default, for the owner
   chance; jamming only shortens how far their fire-control radar sees.
 - **Two flare systems on some aircraft today**: Potemkin Villager's own flares are fitted on his Prowler, Hind, Mongoose, Chinook,
   Caracal and Griffon (a "Self-Protection Suite" or flare dispenser upgrade). The Prowler has two flare buttons and the two dodge bonuses
-  stack; the Hind, Chinook and Caracal carry two stocks; **the Griffon is outside our tie-in altogether**.
+  stack; the Hind, Chinook and Caracal carry two stocks; **the Griffon is outside our tie-in altogether**. (As of 6 Dec 2026. Since then his is
+  the one stock on each of his aircraft we tie into, the Griffon, C-130, C-295, Apache and Alligator among them.)
 - **No record of ours planned better looks, luring on a map, chaff on radar or a sound.** Earlier records: `vehicle-effects.md` slice 3
   (built in Framework 0.326.0; test row 604, not yet passed), `archive/vehicle-avionics.md` A16 (the magazine), `air-defence-tie-ins.md`
   AD3 (The Dead Man's Switch's air defence), and RD12 and RD24 in [radar and air defence](radar-and-air-defence.md) (not built).

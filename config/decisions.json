@@ -57,6 +57,63 @@
       "why": "The gain is large and measured for the C-27J; the Osprey's main sounds are already real recordings",
       "from": "docs/development/sound-lora-pilot.md",
       "asked": "2026-12-21"
+    },
+    {
+      "id": "fa-pool-new-kinds",
+      "question": "When you add a vehicle mod to a running colony, should towns that already have their vehicles start keeping the new kinds?",
+      "context": "Each town's vehicles are picked once and then kept. A town picked before you add a mod never gains that mod's vehicles, so its raids leave them out: in your save, the Apache, Alligator, C-130 and garbage truck would come only from towns whose vehicles are picked later.",
+      "options": [
+        {
+          "id": "as-replaced",
+          "label": "As vehicles are replaced",
+          "detail": "When a town replaces a lost vehicle (one every 15 days), it picks from today's list. New kinds spread slowly, faster where there is fighting"
+        },
+        {
+          "id": "slow-swap",
+          "label": "As replaced, and a slow trade-in",
+          "detail": "As above, and a town also swaps one old vehicle for a new kind now and then, even in peace. Every town changes in time"
+        },
+        {
+          "id": "pick-again",
+          "label": "Pick again at once",
+          "detail": "When the mod list changes, every town picks all its vehicles again. Quick, but losses you caused are forgotten"
+        },
+        {
+          "id": "leave",
+          "label": "Leave it",
+          "detail": "New kinds come only from towns whose vehicles have not been picked yet"
+        }
+      ],
+      "lean": "slow-swap",
+      "why": "It keeps what you really destroyed, and a peaceful colony sees the new vehicles too; replacing alone changes nothing at a town that never loses one",
+      "from": "docs/development/faction-attacks.md",
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "mv-own-attack-helicopter",
+      "question": "Do you still want an attack helicopter of our own, now that four from other mods are on our systems?",
+      "context": "On 19 Nov 2026 you chose both the F-35B jump jet and a modern attack helicopter, jet first. The Hind, Mongoose, Apache and Alligator now have our engines, damage, parts and raids. Neither of ours is designed yet.",
+      "options": [
+        {
+          "id": "jet-first-ask-again",
+          "label": "Jet first, ask again after",
+          "detail": "The jet stays next; the helicopter is decided once the jet is flying"
+        },
+        {
+          "id": "still-both",
+          "label": "Still both",
+          "detail": "As you chose: ours would fly on our own flight and have our own art, which the four do not"
+        },
+        {
+          "id": "drop",
+          "label": "Drop ours",
+          "detail": "The four are enough; the work goes to other vehicles"
+        }
+      ],
+      "lean": "jet-first-ask-again",
+      "why": "The need is smaller now, but the four fly on another author's flight, so ours could still do things they cannot; nothing is lost by waiting",
+      "from": "docs/development/outstanding-work.md",
+      "asked": "2026-12-22"
     }
   ]
 }
