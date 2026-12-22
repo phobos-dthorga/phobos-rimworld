@@ -221,11 +221,15 @@ D'thorga's wind and landings**: D'thorga Framework, Aircraft, Airdrops, shown wh
   person's chance three times over: his drops always allow a crew inside, so our crew-inside setting does not stop them.
 - **It says so**: one message as a drop starts, with the wind and how far loads may land from their aim, since his targeter shows no wind.
 
+**The agent's four choices here were taken by the owner** on 22 Dec 2026 ("I go with your leans"): crates scatter but are never damaged;
+a message gives the wind and reach as a drop starts; loads are drawn falling straight down, with only the landing spot moved; and our
+crew-inside setting does not stop his drops.
+
 ### What stays his
 
 - His passes, loadmaster, choosing, pictures, prisoners set free on landing, and his own chance of a leg injury for someone who walks badly.
 - **Free parachutes** (not in the owner's answer), so our packer's skill plays no part. **Flares and anything dropped without a parachute** are
-  not touched. **Crates of cargo scatter but are never damaged** [agent's choice: the answer names people and vehicles].
+  not touched. **Crates of cargo scatter but are never damaged** [agent's choice, taken by the owner].
 - **His ejection seats.** Their canopy is built on his parachute and lands through the same method, so ours looks at the exact kind of load.
 
 ### How it hooks in
