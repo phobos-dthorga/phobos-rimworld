@@ -111,6 +111,19 @@
           "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.307.0"}]
         }
       ]
+    },
+    {
+      "id": "ho-s7",
+      "name": "A slice built wholly in another repository is handed to a session there: that repository's name, gate, changelog and release rule",
+      "state": "firm",
+      "go": "waits",
+      "after": ["ho-s1"],
+      "rows": ["HO10"],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_progress.py"},
+        {"repository": "phobos-modkit", "path": "docs/design-progress.md"},
+        {"repository": "phobos-modkit", "path": "tests/"}
+      ]
     }
   ]
 }

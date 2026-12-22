@@ -277,6 +277,27 @@ in Companion's `handoffs` folder; `queue-list`, `queue-take`).
 `ho-s6.2` comes after `ho-s6.1`, as it asks what `ho-s6.1` adds to the server. The agent's checks are a build of the `.vsix` and of
 the Visual Studio add-on, and the server's unit tests; how either looks in an editor is the owner's to say.
 
+### HO10. A slice built wholly in another repository (`ho-s7`)
+
+**Designed 22 Dec 2026, not built; no go yet.** Found while planning [D'thorga Companion's own speed](companion-speed.md), whose
+every slice is built in phobos-companion or phobos-modkit.
+
+- **What is wrong today** [C, the kit's `design_progress.py`]: a handoff takes its repository and its gate from the repository its
+  list is in (`gate_of(root)`; "A handoff for a session in {repository}"). So a slice whose `touches` all lie elsewhere is handed
+  to "a session in phobos-rimworld", told to run `python scripts/check-all.py`, and told to name the slice "in a mod's opening
+  paragraph". `ho-s4.2` and `ho-s6` were such slices, and were built by sessions that knew better.
+- **HO10** [A]: where every path in a slice's or a piece's `touches` names one other repository, the handoff says **"for a
+  session in"** that repository; gives **that repository's gate**, read from its `AGENTS.md` as now; says its changelog is that
+  repository's `CHANGELOG.md`, with `slice ID` in the version's opening paragraph as the gate's step expects; and adds its release
+  rule where it releases on GitHub (the shared rule: agents publish). **The list is still marked built here**, in this
+  repository, and the handoff says so as a second, small commit, with this repository's gate for it.
+- **Mixed slices** (some paths here, some there, as `sub-yd-s8`) stay handed to a session here, as now, and part 4 keeps telling
+  it to read the other repository's `AGENTS.md` [C].
+- **The queue** names the other repository as the handoff's own, so the editors' Handoffs view lists it under the right one.
+- **Where the other repository is not on the PC**, the handoff says so and names this repository's gate only [A].
+
+No setting, and nothing of a player's at risk: it changes only the words of a prompt.
+
 ## Slices of this design
 
 Listed in `config/designs/ho.json` [A]:

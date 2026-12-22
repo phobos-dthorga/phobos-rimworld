@@ -57,6 +57,318 @@
       "why": "The gain is large and measured for the C-27J; the Osprey's main sounds are already real recordings",
       "from": "docs/development/sound-lora-pilot.md",
       "asked": "2026-12-21"
+    },
+    {
+      "id": "sp-kept-start",
+      "question": "What should Companion's new setting, Pages kept in memory, start at?",
+      "context": "You chose buttons for 0, 1, 3 or 5 pages. This is only what a fresh install starts with; you can change it in Settings at any time. A kept page costs RAM; how much is measured before this is built.",
+      "options": [
+        {
+          "id": "one",
+          "label": "1 page",
+          "detail": "The page you just left stays alive: going back one step is instant. What you asked for, at a small cost in RAM"
+        },
+        {
+          "id": "three",
+          "label": "3 pages",
+          "detail": "Hopping between a few pages is instant from the start; more RAM held"
+        },
+        {
+          "id": "none",
+          "label": "0, off",
+          "detail": "Nothing changes until a person switches it on; a stranger on a small PC is never surprised"
+        }
+      ],
+      "lean": "one",
+      "why": "It is the thing you asked for, and one page is a small cost even on a modest PC",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-22",
+      "slices": [
+        "sp-s2"
+      ]
+    },
+    {
+      "id": "sp-kept-other-game",
+      "question": "When you change game in Companion, what happens to the pages kept for the game you left?",
+      "context": "A kept page is one page for one game. Changing game today redraws every page for the new game.",
+      "options": [
+        {
+          "id": "drop",
+          "label": "Let them go",
+          "detail": "Changing game starts clean; the count of kept pages stays simple and honest"
+        },
+        {
+          "id": "keep",
+          "label": "Keep them",
+          "detail": "Coming back to the first game finds its pages as left; they count against the same number"
+        }
+      ],
+      "lean": "drop",
+      "why": "Simplest, and changing game is rare next to changing page",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-22",
+      "slices": [
+        "sp-s2"
+      ]
+    },
+    {
+      "id": "sp-kept-plugin-pages",
+      "question": "Should a plugin's page be kept in memory too?",
+      "context": "A plugin's page runs another author's script inside a locked frame. Hidden, that script could still be running unless the frame is told to sleep and obeys.",
+      "options": [
+        {
+          "id": "not-yet",
+          "label": "Not at first",
+          "detail": "Plugin pages are let go on leaving, as now; kept later, once plugins are told shown and hidden and it is seen to work"
+        },
+        {
+          "id": "keep",
+          "label": "Keep them like any page",
+          "detail": "Going back to a plugin's page is instant; its script may keep running while hidden"
+        },
+        {
+          "id": "never",
+          "label": "Never",
+          "detail": "A plugin's page is always let go on leaving"
+        }
+      ],
+      "lean": "not-yet",
+      "why": "A hidden frame still runs someone else's script; better to keep our own pages first and learn from that",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-22",
+      "slices": [
+        "sp-s2"
+      ]
+    },
+    {
+      "id": "sp-kept-live-pages",
+      "question": "Should the pages that hold the running game (Memory, Performance, Explorer) be kept in memory?",
+      "context": "These pages watch or record the running game. The watch itself belongs to Companion's host and carries on whichever page is shown; the page only draws it.",
+      "options": [
+        {
+          "id": "asleep",
+          "label": "Kept, but asleep",
+          "detail": "The page stops redrawing while hidden and catches up on return; the watch or recording carries on as it does now"
+        },
+        {
+          "id": "never",
+          "label": "Never kept",
+          "detail": "They are let go on leaving and read again on return, as now"
+        },
+        {
+          "id": "awake",
+          "label": "Kept and still drawing",
+          "detail": "Charts stay live while hidden; the most work for the PC while you play"
+        }
+      ],
+      "lean": "asleep",
+      "why": "These are the pages you most often leave and come back to while playing, and asleep costs the game nothing",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-22",
+      "slices": [
+        "sp-s2"
+      ]
+    },
+    {
+      "id": "sp-measure-format",
+      "question": "How should Companion keep the timings of its own pages: as Phobos Scope captures, or in a small file of its own?",
+      "context": "Before building speed fixes, Companion would measure what each page costs to open, and compare versions. You chose Phobos Scope's recorder for RimWorld's timing two days ago. Scope gives before-and-after comparison for free, but its only recorder is C#, its rule is one thread, and its direction record says no Rust recorder yet; Companion's host is Rust and uses several threads. So Scope's route means work in phobos-scope first.",
+      "options": [
+        {
+          "id": "scope",
+          "label": "Phobos Scope captures",
+          "detail": "A Rust writer is added to phobos-scope (so the format stays in one place) and Scope's direction changes to allow a desktop program; Companion gets Scope's comparison and reports. More work, and it comes first"
+        },
+        {
+          "id": "own-file",
+          "label": "A small file of its own",
+          "detail": "Companion writes its own timings and a kit report reads and compares them; a note beside the kit's rule says why. Less work, and a third timing format"
+        },
+        {
+          "id": "own-then-scope",
+          "label": "Its own file now, Scope later",
+          "detail": "Start measuring at once with a small file; move to Scope when Scope gains a Rust writer for another reason"
+        }
+      ],
+      "lean": "scope",
+      "why": "The comparison is exactly what a speed round needs and it keeps one format, but I hold this less firmly than for the game: the Scope work is not small",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-22",
+      "slices": [
+        "sp-s1"
+      ]
+    },
+    {
+      "id": "sp-page-rules-order",
+      "question": "Which is built first: Companion's new page rules, or the submarine's Works in stages page?",
+      "context": "Kept pages give every Companion page three rules (its place holds still while hidden, it sleeps while hidden, it is never let go with unsaved work). The submarine's Companion page (slice sub-yd-s8) has your go and is not built. Built first, it is written the old way and reworked later.",
+      "options": [
+        {
+          "id": "rules-first",
+          "label": "The page rules first",
+          "detail": "Slice sp-s2.1 is built before the submarine's page, which is then written to the rules once"
+        },
+        {
+          "id": "page-first",
+          "label": "The submarine's page first",
+          "detail": "Nothing waits; the page is one more to bring over when the rules arrive, as the 35 existing pages are"
+        }
+      ],
+      "lean": "rules-first",
+      "why": "The rules are the smaller piece, and the submarine has seven other slices to go on with meanwhile",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-22",
+      "slices": [
+        "sp-s2",
+        "sub-yd-s8"
+      ]
+    },
+    {
+      "id": "sp-seen-on-screen",
+      "question": "How should a slice built in Companion show as seen on screen on the Designs page?",
+      "context": "The Designs page's last step, seen in play, reads the test list of the repository the design list is in. Companion has no test list, so a Companion slice can never reach that step today.",
+      "options": [
+        {
+          "id": "own-list",
+          "label": "Companion gets its own test list",
+          "detail": "Rows for things to see on screen, with your yes or no as for the game; a slice may name rows in another repository's list"
+        },
+        {
+          "id": "stop-at-built",
+          "label": "Stop at built",
+          "detail": "Companion slices show built as their last step; nothing new to keep"
+        },
+        {
+          "id": "rows-here",
+          "label": "Rows in RimWorld's test list",
+          "detail": "Companion rows sit among the game's rows; no new list, but a mixed one"
+        }
+      ],
+      "lean": "own-list",
+      "why": "The kit's test list is already game-free, and you do look at Companion every day",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-22",
+      "slices": [
+        "sp-s1",
+        "sp-s2"
+      ]
+    },
+    {
+      "id": "sp-speed-budget",
+      "question": "Should Companion's gate hold a speed and size budget, so a version cannot quietly get slower?",
+      "context": "On 28 Nov you said Companion had become more and more sluggish with each newer version. Nothing checks for that today: the gate has no speed or size check, and the start file grows with every page.",
+      "options": [
+        {
+          "id": "warn-then-refuse",
+          "label": "Warn first, refuse later",
+          "detail": "The gate reports the start file's size and page-ready times on fixtures; once the figures are steady, going over refuses the commit"
+        },
+        {
+          "id": "warn",
+          "label": "Warn only",
+          "detail": "Always a report, never a refusal"
+        },
+        {
+          "id": "none",
+          "label": "No budget",
+          "detail": "The trend is kept and looked at by hand"
+        }
+      ],
+      "lean": "warn-then-refuse",
+      "why": "A budget that refuses on unsteady figures teaches sessions to ignore it; a warning first lets the figures settle",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-22",
+      "slices": [
+        "sp-s8"
+      ]
+    },
+    {
+      "id": "sp-reopen-where-you-were",
+      "question": "After Companion closes, or the power cuts, should it reopen on the page you had, with what you had typed?",
+      "context": "The next step after keeping pages in memory: keeping the place and each page's draft on disk. Your PC has had sudden power cuts. Today Companion always opens on Home.",
+      "options": [
+        {
+          "id": "yes-later",
+          "label": "Yes, as a later slice",
+          "detail": "Sketched as slice sp-s9, built after kept pages, with a setting"
+        },
+        {
+          "id": "place-only",
+          "label": "The page only, not drafts",
+          "detail": "It reopens where you were; anything typed and not saved is still lost"
+        },
+        {
+          "id": "no",
+          "label": "No, always open on Home",
+          "detail": "As now"
+        }
+      ],
+      "lean": "yes-later",
+      "why": "It is the same wish carried one step further, and the page rules make it cheap to add later",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-22",
+      "slices": [
+        "sp-s9"
+      ]
+    },
+    {
+      "id": "sp-quiet-while-playing",
+      "question": "While a game is running, what should Companion's background readings do?",
+      "context": "Reading ahead (the slow pages read by themselves) does not look at whether a game runs today. Kept pages add quiet checks of their own. Your standing rule is nothing heavy while you play.",
+      "options": [
+        {
+          "id": "slow-down",
+          "label": "Slow down",
+          "detail": "One reading at a time and longer pauses while a game runs, as a setting that starts on"
+        },
+        {
+          "id": "stop",
+          "label": "Stop",
+          "detail": "No background reading at all while a game runs; pages read when you open them"
+        },
+        {
+          "id": "carry-on",
+          "label": "Carry on",
+          "detail": "As now"
+        }
+      ],
+      "lean": "slow-down",
+      "why": "Stopping makes every page slow just when you glance at Companion between pauses; slowing keeps it ready at little cost",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-22",
+      "slices": [
+        "sp-s10"
+      ]
+    },
+    {
+      "id": "sp-first-slice",
+      "question": "In which order should Companion's speed work begin?",
+      "context": "Measuring ranks every other fix by real figures and gives the RAM cost of a kept page. The page rules are the first half of kept pages and need no figure.",
+      "options": [
+        {
+          "id": "together",
+          "label": "Measuring and the page rules together",
+          "detail": "Two sessions side by side (they share few files), then the setting itself with its RAM figure known"
+        },
+        {
+          "id": "measure-first",
+          "label": "Measuring first",
+          "detail": "Nothing else starts until the figures are in"
+        },
+        {
+          "id": "kept-first",
+          "label": "Kept pages first",
+          "detail": "Your setting arrives soonest; its panel says the RAM cost later"
+        }
+      ],
+      "lean": "together",
+      "why": "Kept pages need the RAM figure only for the setting's panel, so the rules need not wait for it",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-22",
+      "slices": [
+        "sp-s1",
+        "sp-s2"
+      ]
     }
   ]
 }

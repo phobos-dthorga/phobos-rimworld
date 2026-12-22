@@ -89,3 +89,26 @@ without the timeline, at the price of a second copy of Scope's format to keep in
 comparing captures: the cost lines need nothing more.
 
 What a next game would need under route 3: nothing in Scope; an adapter of its own (start, stop, poll, export), as Ostranauts has.
+
+## A second asker: D'thorga Companion (22 Dec 2026)
+
+**Design only; the choice is card `sp-measure-format`.** [D'thorga Companion's own speed](companion-speed.md) wants to time how long
+each of Companion's pages takes to open (its row SP1), and to compare a version with the one before. That is what Scope's captures
+and comparison are for, and a file of Companion's own would be a third timing format beside PhobosTiming's log block and the
+window's `timing.ts`. But Scope does not fit as it stands [checked 22 Dec 2026, phobos-scope's `docs/project-direction.md` and
+`README.md`]:
+
+- **Scope's only recorder is C#**, for a game's mod. Companion's host is Rust and its window is a web page.
+- **Scope's direction says there is "no native Rust game DLL, background service"** in its present slice, and Lua adapters "wait
+  for a concrete consumer". A Rust writer for a desktop program is a new kind of user, so it is a change to Scope's direction
+  record, on the owner's word, not only a choice in Companion.
+- **One owning thread.** Scope's contract refuses calls from another thread, and says cross-thread recording "needs a deliberate
+  contract extension". Companion's host answers each request on a worker thread, several at once.
+- **What would keep the format in one place** [A]: the writer lives in phobos-scope, built on its Rust library
+  (`crates/phobos-scope-core`, which already owns validation), and Companion depends on it. Companion writing the JSON itself
+  would be route 2's fault again: a second copy kept in step by hand.
+
+So the card's two routes are: **Scope's captures**, at the price of a Rust writer and a several-threads contract in phobos-scope
+first; or **a small file of Companion's own**, read by a kit report, with a note beside the kit's rule saying why a desktop
+program's timings are not Scope's. The agent leans to Scope's, less firmly than for the game: the comparison is exactly what a
+speed round needs, but the work in Scope comes first and is not small. This choice does not wait on, or hold up, the game's route 3.
