@@ -78,7 +78,19 @@ public class PawnsArrivalModeWorker_PhobosAirAssault : PawnsArrivalModeWorker
 [StaticConstructorOnStartup]
 public static class RaiderAircraftPools
 {
-    static RaiderAircraftPools() => Phobos.Framework.WorldMap.MotorPools.AircraftMade = Made;
+    static RaiderAircraftPools()
+    {
+        Phobos.Framework.WorldMap.MotorPools.AircraftMade = Made;
+        Phobos.Framework.WorldMap.MotorPools.AircraftKinds = Kinds;
+    }
+
+    /// <summary>The kinds fit for the town's faction today, with their weights (Framework 0.856.0).</summary>
+    static IEnumerable<KeyValuePair<ThingDef, float>> Kinds(RimWorld.Planet.Settlement town)
+    {
+        if (town.Faction is not { def.humanlikeFaction: true } faction) yield break;
+        foreach (VehicleDef def in RaiderFlight.Fit(faction))
+            yield return new KeyValuePair<ThingDef, float>(def, def.GetModExtension<PhobosRaiderAircraftExtension>()!.weight);
+    }
 
     static IEnumerable<ThingDef> Made(RimWorld.Planet.Settlement town, int count)
     {

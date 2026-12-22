@@ -37,6 +37,8 @@ public static class MotorPoolPicks
     {
         town = On ? home : null;
         raid = forRaid;
+        // Whatever is due to come back or be traded is done now, before the first pick (Framework 0.856.0).
+        MotorPools.Of(town);
         (sent ??= new Dictionary<ThingDef, int>()).Clear();
     }
 

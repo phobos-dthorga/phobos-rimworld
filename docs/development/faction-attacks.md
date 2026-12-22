@@ -25,7 +25,7 @@ kept (FA37), is built in D'thorga Framework 0.799.0 and Signals and Society 0.52
 Framework 0.800.0; step 3, air assaults only from a town's aircraft in reach (FA46), in Framework 0.801.0; step 4, means lost
 slowing or ending a plan (FA29, FA36), in Framework 0.802.0. **Slice 6, the tools, is built** ([as built](#slice-6-the-tools-as-built-19-dec-2026)): the plans
 report and the save checks' new names in phobos-modkit 1.290.0, seven save checks, the attack plan replay, and the Plans page in D'thorga
-Companion 0.199.0; the replay is recorded as built under D'thorga Framework 0.804.3 (card `fa-s6-replay-mark`), which finishes slice 6, and a ripe plan waits 40 days, not 20, from the same version (card `fa-s6-figures`). Slice 4's five figures stay as built (card `fa-s4-figures`). No card of this record waits. **Slices 4 to 6
+Companion 0.199.0; the replay is recorded as built under D'thorga Framework 0.804.3 (card `fa-s6-replay-mark`), which finishes slice 6, and a ripe plan waits 40 days, not 20, from the same version (card `fa-s6-figures`). Slice 4's five figures stay as built (card `fa-s4-figures`). Towns that already keep vehicles take up new kinds from Framework 0.856.0 ([as built](#new-kinds-reach-old-towns-as-built-22-dec-2026)); one card waits, `fa-pool-trade-days`. **Slices 4 to 6
 (the motor pool and the way in, move is the hold, the tools) have the owner's go** (card `fa-later-slices-go`,
 19 Dec 2026: "They have my go", confirming that the overnight go of 15 Dec 2026, "Slices 2b to 6", covers them; [who chose
 what](#who-chose-what)). **The listening post at a repeater mast (RC11 of [rtg-carried.md](rtg-carried.md)) is no longer part of slice 3**
@@ -356,7 +356,7 @@ every day".** It tidies exceptions the owner has made more than it adds one.
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Rule | Risk and setting |
 | --- | --- | --- | --- | --- | --- |
-| FA37 | **A town's motor pool is kept** | Today a town's vehicles are a seeded guess that keeps nothing [C: `TownVehicles.Guess`]. They become kept facts: made once by the same seed (so every town starts with what it would have shown), then really lost (VR13), repaired and bought from the town's savings over time. **Gap found 22 Dec 2026** [C: `MotorPools.Fill`]: VehicleRaid's part is rolled **once per town**, so a pool already made never gains a vehicle mod added later, and FA38 then refuses that kind in raids from that town. Proposed [A]: a vehicle that comes back is picked from the faction's list as it is now, so pools change as they are used, and a kind whose mod is gone gives up its place the same way. Card `fa-pool-new-kinds` | **Lets** a motor pool be counted in a recon picture and struck. **Stops** a town fielding vehicles it lost last week. **Noticed by** `TownSavings`, the town's defenders (VR12) | In | Low |
+| FA37 | **A town's motor pool is kept** | Today a town's vehicles are a seeded guess that keeps nothing [C: `TownVehicles.Guess`]. They become kept facts: made once by the same seed (so every town starts with what it would have shown), then really lost (VR13), repaired and bought from the town's savings over time. **Gap found 22 Dec 2026** [C: `MotorPools.Fill`]: VehicleRaid's part is rolled **once per town**, so a pool already made never gains a vehicle mod added later, and FA38 then refuses that kind in raids from that town. **Closed in Framework 0.856.0** (card `fa-pool-new-kinds`, owner, 22 Dec 2026: "As replaced, and a slow trade-in"; [as built](#new-kinds-reach-old-towns-as-built-22-dec-2026)) | **Lets** a motor pool be counted in a recon picture and struck. **Stops** a town fielding vehicles it lost last week. **Noticed by** `TownSavings`, the town's defenders (VR12) | In | Low |
 | FA38 | **By road only with a road and a pool** | A plan's vehicles come from its sender's pool. A raid from a town with none brings none; a raid that drove far arrives short of fuel, as raid fuel already works (EM5, built). VehicleRaid Framework's own chance stays theirs: where it rolls vehicles in, ours are the town's real ones | **Lets** striking a pool change the next raid. **Stops** trucks from a town of tents | In | Low |
 | FA39 | **The column** | The move stage by road: for the hours a raid is held, one hostile party on the road, of the kind road parties already are. It can be seen by your aircraft, masts and friends, overheard on its net, and **met**, as you may already attack road traffic. Met, it is a map with its real vehicles on it. **Land vehicles only** [A]: a pool also holds other mods' aircraft, which `TownTruckRuns.TruckOf` already passes over. A raid with aircraft alone makes no column | **Lets** a forward defence, an ambush of your own, a strike from the air. **Changes** a warning into a place (FA30, FA31) | In | Low |
 | FA40 | **Convoys intercepted** | **Inside the rule:** the game's own caravan ambush, which the storyteller sends [C: `IncidentWorker_Ambush_EnemyFaction`], gains a sender in reach of that road, a cause, and that town's vehicles. **Needing the exception:** a column sent for a convoy whose road and days they have learned (FA25), on their own clock | **Lets** escorts, varied routes and air cover matter. **Stops** the same milk run for ever. **Noticed by** the convoy's destination | In, and **Ex** | High; off. **Reason:** a deed on that road, or a prize they saw. **Setting:** "Convoys may be intercepted". **The owner's word:** card 2 |
@@ -842,6 +842,23 @@ by the session "faction attacks slice 3", on the owner's card `fa-plan-aim` [O]:
 - **Cost**: when a pool is read, a look along the pools kept; when a vehicle of another faction leaves its group, the same; once a day,
   the pools of towns gone are dropped. Nothing per tick.
 - **Test rows** 2780 and 2781.
+
+### New kinds reach old towns, as built (22 Dec 2026)
+
+**Built** on the owner's card `fa-pool-new-kinds` [O]: "As replaced, and a slow trade-in". D'thorga Framework 0.856.0 (`MotorPools.cs`,
+`TownVehicles.PickOne`). Nothing here was watched in the game.
+
+- **What comes back is picked from today's list**, not always the kind that was lost.
+- **A trade in peace**: every 30 days [A] (`tradeDays` in `PhobosFramework_MotorPools`) a town gives up one vehicle at home for a kind it does
+  not keep. A kind whose mod is gone goes first. Card `fa-pool-trade-days` asks whether 30 days suits.
+- **No town grows stronger by it** [A]: a new kind must fit the room its place leaves in the town's budget, or cost no more than the old one
+  (`MotorPoolRule.Room`). Picked freely, five cheap trucks would have become five tanks over the years.
+- **Our raider aircraft are replaced by our raider aircraft**, of the kinds fit for the faction; everything else from VehicleRaid's list.
+- **No dice**: the pick is seeded by the town and the day, so it is the same whenever the pool is read.
+- **A trade waits while any group of the town's faction is on a map**, so a vehicle lost on a raid still comes off its town's pool.
+- **Older saves**: each town's trade clock starts when its pool is first read after the update.
+- **Limits** [A]: a town whose first roll gave it no vehicles still has none. Settings: none new. **Cost**: a date compared when a pool is read;
+  the lists only when something is due. **Test row** 2977.
 
 ### Step 2: by road only with a pool (FA38)
 

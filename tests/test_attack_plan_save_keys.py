@@ -25,7 +25,9 @@ LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+\s*,\s*"(\w+)"')
 # Framework 0.710.0, and the motor pools from 0.799.0 (FA37). Never to change.
 STORE_KEYS = {'PhobosOperations_Accounts', 'PhobosOperations_Plans', 'PhobosOperations_NextPlan', 'PhobosOperations_MotorPools'}
 POOL_KEYS = {'PhobosPoolTown', 'PhobosPoolDefs', 'PhobosPoolFull', 'PhobosPoolHome', 'PhobosPoolBackSince', 'PhobosPoolVehicleRaidMade',
-             'PhobosPoolAircraftMade'}
+             'PhobosPoolAircraftMade',
+             # Framework 0.856.0: the clock of a town's next trade.
+             'PhobosPoolTradeSince'}
 POOLS = ROOT / 'src' / 'PhobosFramework' / 'WorldMap' / 'MotorPools.cs'
 PLAN_KEYS = {'PhobosPlanId', 'PhobosPlanFaction', 'PhobosPlanTown', 'PhobosPlanTownName', 'PhobosPlanTargetKind', 'PhobosPlanTarget',
              'PhobosPlanReason', 'PhobosPlanCause', 'PhobosPlanStage', 'PhobosPlanSince', 'PhobosPlanTiles', 'PhobosPlanStages',

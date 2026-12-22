@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.856.0] - 2026-12-22 - Draft
+
+The owner's card fa-pool-new-kinds of 22 Dec 2026, "As replaced, and a slow trade-in" (docs/development/faction-attacks.md, FA37). The 30 days between trades are the agent's figure. No setting is added, removed or given a new default.
+
+### Added
+
+- **Towns take up the vehicles of a mod you add to a running colony**, little by little. A town that replaces a lost vehicle picks from today's list, and about every 30 days it trades one old vehicle for a kind it does not have. Vehicles of a mod you took out go first. No town grows stronger by trading.
+
+### For modders
+
+- **A new figure, tradeDays**, in PhobosFramework_MotorPools: the days between a town's trades, 0 for never.
+
+### Save compatibility
+
+- Safe to update mid-game. Each town's first trade comes about 30 days after it is first looked at in this version.
+
 ## [0.855.0] - 2026-12-22 - Draft
 
 The Framework's half of the C-130's and C-295's drops on the world map (docs/development/c130-airdrops-beside-ours.md), on the owner's card of 22 Dec 2026, "Yes, behind the C-17's setting"; D'thorga Vehicles 0.172.0 is the other half. No setting is added, removed or given a new default. One is renamed: "Other authors' aircraft use D'thorga airdrops (the C-17)" now reads "(the C-17, C-130 and C-295)".

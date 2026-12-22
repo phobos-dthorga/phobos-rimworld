@@ -19,6 +19,10 @@ public static class MotorPoolRule
         return Math.Min(missing, ticksSince / replaceTicks);
     }
 
+    /// <summary>The most a vehicle may cost to take another's place (Framework 0.856.0): what the town's budget leaves once its other vehicles are
+    /// counted, and never less than the old one cost. So replacing and trading never make a pool worth more than its budget, or than it was.</summary>
+    public static double Room(double budget, double othersCost, double oldCost) => Math.Max(oldCost, budget - othersCost);
+
     /// <summary>The raider aircraft a town keeps: one for each <paramref name="peoplePerAircraft"/> of its people, at most <paramref name="most"/>.
     /// None with no figure.</summary>
     public static int Aircraft(int people, int peoplePerAircraft, int most)

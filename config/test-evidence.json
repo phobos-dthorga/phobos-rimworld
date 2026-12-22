@@ -954,6 +954,7 @@
     "2782": {"parts": {"a raid brings what is at home": [{"key": "world.motor-pool-sent", "variant": "raid"}], "a kind not at home is refused": ["world.motor-pool-refused"]}},
     "2783": [{"key": "world.motor-pool-sent", "variant": "town"}],
     "2780": ["world.motor-pool-made"],
+    "2977": {"parts": {"a loss replaced by a new kind": [{"key": "world.motor-pool-changed", "variant": "replaced"}], "a trade in peace": [{"key": "world.motor-pool-changed", "variant": "traded"}]}},
     "2781": {"parts": {"lost": ["world.motor-pool-lost"], "back in time": ["world.motor-pool-back"]}},
     "2774": [{"key": "vehicles.hull-upgraded-lift", "expect": {"liftKg": "> 150000"}}],
     "2790": [{"key": "vehicles.faction-vessel-berthed"}],

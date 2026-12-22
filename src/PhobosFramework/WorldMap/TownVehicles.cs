@@ -36,7 +36,7 @@ public static class TownVehicles
 
     static bool read;
     static PropertyInfo? settings;
-    static MethodInfo? factionConfig, eligible, spawnList, budget;
+    static MethodInfo? factionConfig, eligible, spawnList, budget, cost, choose;
     static FieldInfo? settlementChance, naturalLord;
     static object? settlementContext;
 
@@ -52,6 +52,9 @@ public static class TownVehicles
                 eligible = AccessTools.Method("VehicleRaidFramework.VRF_ContextVehicleCandidates:GetEligible");
                 spawnList = AccessTools.Method("VehicleRaidFramework.Patch_CaravanAmbushVehicleInjector:BuildSpawnList");
                 budget = AccessTools.Method(Budget);
+                // Framework 0.856.0: only a changed vehicle's pick reads these two; without them the old kind comes back.
+                cost = AccessTools.Method("VehicleRaidFramework.VRF_ContextVehicleCandidates:GetCost");
+                choose = AccessTools.Method("VehicleRaidFramework.VRF_ContextVehicleCandidates:Choose");
                 settlementChance = AccessTools.Field("VehicleRaidFramework.VRF_ModSettings:SettlementVehicleSpawnChance");
                 naturalLord = AccessTools.Field("VehicleRaidFramework.LordJob_VehicleRaid:naturalRaidLord");
                 Type? context = AccessTools.TypeByName("VehicleRaidFramework.VRF_SpawnContext");
@@ -139,22 +142,68 @@ public static class TownVehicles
         return keeps ? defs : new List<ThingDef>();
     }
 
+    /// <summary>
+    /// The kind to stand in one vehicle's place in a town's pool, from VehicleRaid's settlement list as it is today (Framework 0.856.0, card fa-pool-new-kinds):
+    /// one whose cost fits the room the place leaves in the town's budget, or is no more than the old one's (<see cref="MotorPoolRule.Room"/>), picked by
+    /// VehicleRaid's own rule with the seed. Null without VehicleRaid, or when nothing fits.
+    /// </summary>
+    /// <param name="others">The Def names of the pool's other vehicles, one for each.</param>
+    internal static ThingDef? PickOne(Settlement town, List<string> others, string old, int seed, bool onlyNew)
+    {
+        if (!Ready() || cost == null || choose == null) return null;
+        try
+        {
+            if (Candidates(town, out _, out object? config) is not { } candidates) return null;
+            var costs = new Dictionary<string, float>();
+            foreach (object? each in candidates)
+                if (each is ITuple { Length: >= 3 } tuple && tuple[2] is ThingDef def) costs.TryAdd(def.defName, CostOf(tuple));
+            double kept = 0;
+            foreach (string other in others) kept += costs.GetValueOrDefault(other);
+            double size = TownVehicleRule.Size(TownKinds.Of(town)?.People ?? RaidHomeRule.UnknownPeople);
+            double room = MotorPoolRule.Room(BudgetOf(config) * size, kept, costs.GetValueOrDefault(old));
+            // The same kind of list as VehicleRaid's own, whose types are internal, for its own choice among them.
+            var fit = (IList)Activator.CreateInstance(candidates.GetType())!;
+            foreach (object? each in candidates)
+                if (each is ITuple { Length: >= 3 } tuple && tuple[2] is ThingDef def && CostOf(tuple) <= room
+                    && !(onlyNew && (def.defName == old || others.Contains(def.defName)))) fit.Add(each);
+            if (fit.Count == 0) return null;
+            Rand.PushState(seed);
+            try { return (choose.Invoke(null, new object[] { fit }) as ITuple)?[2] as ThingDef; }
+            finally { Rand.PopState(); }
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+    }
+
+    static float CostOf(ITuple candidate) => cost!.Invoke(null, new[] { candidate[0], candidate[1] }) is float each ? each : 0f;
+
+    static float BudgetOf(object? config) => budget!.Invoke(null, new object?[] { config, settlementContext, null, null }) is float each ? each : 0f;
+
+    /// <summary>VehicleRaid's settlement list for the town's faction, with its chance and its settings for the faction; null when it keeps none.</summary>
+    static IList? Candidates(Settlement town, out float chance, out object? config)
+    {
+        chance = 0f;
+        config = null;
+        if (town.Faction is not { IsPlayer: false } faction || settings!.GetValue(null) is not { } all
+            || settlementChance!.GetValue(all) is not float rolled || rolled <= 0f) return null;
+        chance = rolled;
+        config = factionConfig!.Invoke(all, new object[] { faction.def.defName });
+        return config != null && eligible!.Invoke(null, new[] { config, settlementContext! }) is IList { Count: > 0 } candidates ? candidates : null;
+    }
+
     static List<ThingDef>? Roll(Settlement town, out float chance, double? share = null)
     {
         chance = 0f;
-        if (town.Faction is not { IsPlayer: false } faction || !Ready()) return null;
+        if (!Ready()) return null;
         try
         {
-            object? all = settings!.GetValue(null);
-            if (all == null || settlementChance!.GetValue(all) is not float rolled || rolled <= 0f) return null;
-            chance = rolled;
-            object? config = factionConfig!.Invoke(all, new object[] { faction.def.defName });
-            if (config == null || eligible!.Invoke(null, new[] { config, settlementContext! }) is not IList candidates || candidates.Count == 0) return null;
-            float wealthBudget = budget!.Invoke(null, new object?[] { config, settlementContext, null, null }) is float b ? b : 0f;
-            float sized = (float)(wealthBudget * (share ?? (On ? ShareOf(town) : 1.0)));
+            if (Candidates(town, out chance, out object? config) is not { } candidates) return null;
+            float sized = (float)(BudgetOf(config) * (share ?? (On ? ShareOf(town) : 1.0)));
             Rand.PushState(Gen.HashCombineInt(town.ID, 7919));
             IList? list;
-            try { list = spawnList!.Invoke(null, new object[] { config, candidates, sized }) as IList; }
+            try { list = spawnList!.Invoke(null, new object[] { config!, candidates, sized }) as IList; }
             finally { Rand.PopState(); }
             if (list == null) return null;
             var defs = new List<ThingDef>();

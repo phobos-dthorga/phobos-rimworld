@@ -25,6 +25,16 @@ public class MotorPoolRuleTests
         Assert.Equal(0, MotorPoolRule.Back(2, -5, 15 * Day));
     }
 
+    /// <summary>Framework 0.856.0: a cheap truck's place takes no tank unless the budget has room for one.</summary>
+    [Fact]
+    public void A_new_kind_fits_the_room_the_old_one_leaves()
+    {
+        Assert.Equal(200.0, MotorPoolRule.Room(1000, 800, 200), 6);
+        Assert.Equal(700.0, MotorPoolRule.Room(1000, 300, 200), 6);
+        Assert.Equal(200.0, MotorPoolRule.Room(500, 800, 200), 6);
+        Assert.Equal(0.0, MotorPoolRule.Room(0, 0, 0), 6);
+    }
+
     [Fact]
     public void Aircraft_follow_the_people_up_to_a_limit()
     {

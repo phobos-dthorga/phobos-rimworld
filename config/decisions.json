@@ -33,37 +33,6 @@
       "asked": "2026-12-21"
     },
     {
-      "id": "fa-pool-new-kinds",
-      "question": "When you add a vehicle mod to a running colony, should towns that already have their vehicles start keeping the new kinds?",
-      "context": "Each town's vehicles are picked once and then kept. A town picked before you add a mod never gains that mod's vehicles, so its raids leave them out: in your save, the Apache, Alligator, C-130 and garbage truck would come only from towns whose vehicles are picked later.",
-      "options": [
-        {
-          "id": "as-replaced",
-          "label": "As vehicles are replaced",
-          "detail": "When a town replaces a lost vehicle (one every 15 days), it picks from today's list. New kinds spread slowly, faster where there is fighting"
-        },
-        {
-          "id": "slow-swap",
-          "label": "As replaced, and a slow trade-in",
-          "detail": "As above, and a town also swaps one old vehicle for a new kind now and then, even in peace. Every town changes in time"
-        },
-        {
-          "id": "pick-again",
-          "label": "Pick again at once",
-          "detail": "When the mod list changes, every town picks all its vehicles again. Quick, but losses you caused are forgotten"
-        },
-        {
-          "id": "leave",
-          "label": "Leave it",
-          "detail": "New kinds come only from towns whose vehicles have not been picked yet"
-        }
-      ],
-      "lean": "slow-swap",
-      "why": "It keeps what you really destroyed, and a peaceful colony sees the new vehicles too; replacing alone changes nothing at a town that never loses one",
-      "from": "docs/development/faction-attacks.md",
-      "asked": "2026-12-22"
-    },
-    {
       "id": "hd-his-map-drops",
       "question": "Should the C-130's and C-295's own parachute drops follow our rules?",
       "context": "Their drops have no wind, free parachutes, and never hurt a healthy person. Ours drift, use packed parachutes and carry a small risk. The two do not clash. They have no LAPES drop, so our LAPES accidents cannot apply.",
@@ -87,6 +56,32 @@
       "lean": "leave-to-author",
       "why": "They work, nothing is lost or doubled, and he updates often",
       "from": "docs/development/c130-airdrops-beside-ours.md",
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "fa-pool-trade-days",
+      "question": "How often should a town trade one old vehicle for a new kind?",
+      "context": "You chose the slow trade-in on 22 Dec 2026. It is built at one vehicle every 30 days for each town, which is my figure, not yours. A game year is 60 days.",
+      "options": [
+        {
+          "id": "keep-30",
+          "label": "Every 30 days",
+          "detail": "As built: two vehicles a year for each town"
+        },
+        {
+          "id": "every-15",
+          "label": "Every 15 days",
+          "detail": "As fast as a lost vehicle is replaced; new mods show in raids sooner"
+        },
+        {
+          "id": "every-60",
+          "label": "Once a year",
+          "detail": "Towns keep their character longer; a new mod may take years to show"
+        }
+      ],
+      "lean": "keep-30",
+      "why": "Slow enough that a town stays recognisable, quick enough to see a new mod within a year",
+      "from": "docs/development/faction-attacks.md",
       "asked": "2026-12-22"
     }
   ]
