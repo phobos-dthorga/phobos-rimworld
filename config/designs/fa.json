@@ -373,7 +373,8 @@
               "mod": "D'thorga Companion",
               "version": "0.199.1"
             }
-          ]
+          ],
+          "tests": [{"repository": "phobos-companion", "row": "9"}]
         }
       ]
     },

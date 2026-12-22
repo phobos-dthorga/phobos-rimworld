@@ -156,7 +156,7 @@ economy's "what if" page, the wars' look, the client states' look first, and the
 | # | Design | Gap [C] | The change |
 | --- | --- | --- | --- |
 | C1 | Handoffs | A handoff takes its repository and gate from the list's own repository, so a slice built wholly elsewhere is handed to the wrong place | **Written now**: slice `ho-s7` and [HO10](design-handoffs.md#ho10-a-slice-built-wholly-in-another-repository-ho-s7), no go |
-| C2 | Design progress | "Seen in play" reads the list's repository's test list. phobos-companion has none, so no `sp` slice could show as seen on screen | **Companion gets its own test list** [O], and a slice may name rows in another repository's: slice `dp-s6` |
+| C2 | Design progress | "Seen in play" reads the list's repository's test list. phobos-companion has none, so no `sp` slice could show as seen on screen | **Companion gets its own test list** [O], and a slice may name rows in another repository's: slice `dp-s6`, built 22 Dec 2026 (Companion 0.206.0). Each `sp` slice adds its rows to `docs/test-list.md` there and names them in its `tests` |
 | C3 | The submarine's yard | Its Companion page would be written before the page rules | **Written now**: a line under [YD31b](strategic-submarine-yard.md). The page rules go first [O] |
 | C4 | Timing and Phobos Scope | Scope's direction says no native Rust recorder; Companion's host is Rust | **Written now**: [a section there](timing-and-phobos-scope.md#a-second-asker-dthorga-companion-22-dec-2026) |
 

@@ -64,7 +64,8 @@
             {"repository": "phobos-companion", "path": "guide/page-designs.md"},
             {"repository": "phobos-companion", "path": "tests/accessibility/designs.spec.ts"}
           ],
-          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.202.0"}]
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.202.0"}],
+          "tests": [{"repository": "phobos-companion", "row": "3"}, {"repository": "phobos-companion", "row": "4"}, {"repository": "phobos-companion", "row": "5"}]
         }
       ]
     },

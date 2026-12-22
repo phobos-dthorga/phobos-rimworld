@@ -34,7 +34,8 @@
       "built": [
         {"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.285.0"},
         {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.197.0"}
-      ]
+      ],
+      "tests": [{"repository": "phobos-companion", "row": "1"}]
     },
     {
       "id": "dp-s4",
@@ -46,7 +47,8 @@
       "built": [
         {"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.286.0"},
         {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.198.0"}
-      ]
+      ],
+      "tests": [{"repository": "phobos-companion", "row": "2"}]
     },
     {
       "id": "dp-s5",
@@ -61,14 +63,27 @@
       "id": "dp-s6",
       "name": "Companion slices seen on screen: Companion gets a test list of its own, and a slice may name rows in another repository's test list",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-22", "words": "my starting this session is the go"},
       "after": ["dp-s4"],
       "rows": ["DP4"],
+      "tests": [{"repository": "phobos-companion", "row": "6"}, {"repository": "phobos-companion", "row": "7"}],
+      "built": [
+        {"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.310.0"},
+        {"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.206.0"}
+      ],
       "touches": [
         {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_progress.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/testpass_cli.py"},
         {"repository": "phobos-modkit", "path": "docs/design-progress.md"},
         {"repository": "phobos-modkit", "path": "tests/"},
         {"repository": "phobos-companion", "path": "config/test-evidence.json"},
+        {"repository": "phobos-companion", "path": "scripts/test-list.test.ts"},
+        {"repository": "phobos-companion", "path": "src/lib/designs/"},
+        {"repository": "phobos-companion", "path": "src/lib/tests/TestsPage.svelte"},
+        {"repository": "phobos-companion", "path": "src-tauri/src/designs_page.rs"},
+        {"repository": "phobos-companion", "path": "src-tauri/core/src/games.rs"},
+        {"repository": "phobos-companion", "path": "locales/en-AU.json"},
+        {"repository": "phobos-companion", "path": "guide/"},
         {"repository": "phobos-companion", "path": "docs/"}
       ]
     }

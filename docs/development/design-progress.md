@@ -1,6 +1,12 @@
 # Design progress: how far along each design record is (18 Dec 2026)
 
-**Status (19 Dec 2026):** **slice `dp-s4` is built** (the owner's go of 19 Dec 2026: "Create new sessions for the next lot of
+**Status (22 Dec 2026):** **slice `dp-s6` is built** (the owner's card `sp-seen-on-screen`, 22 Dec 2026: "Companion gets its own test
+list"; the go was starting its session the same day), in phobos-modkit 1.310.0 and D'thorga Companion 0.206.0. D'thorga Companion
+keeps a test list of its own, `docs/test-list.md` there, shown on its Tests page under D'thorga Tools, and **a slice's `tests` may
+name a row in another repository's list**, `{"repository": "phobos-companion", "row": "6"}`. A repository not on the PC is noted,
+never refused. Slices `dp-s3`, `dp-s4`, `ho-s4` and `fa-s6` name their Companion rows; a later slice built there names its own.
+
+**Slice `dp-s4` is built** (the owner's go of 19 Dec 2026: "Create new sessions for the next lot of
 work"), in phobos-modkit 1.286.0 and D'thorga Companion 0.198.0: "seen in play" is worked out from the owner's test-list verdicts,
 true once every test row a slice names has passed, with a count until then (card `dp-seen`). **A slice names its test rows in a new
 `tests` field** [A: the field's name, since `rows` already holds the record's rows], and the verdicts are read by the kit's
@@ -117,7 +123,7 @@ The owner's four steps [O], and how each is known [A]:
 | **Designed** | The slice is firm in the list | Yes: `firm` |
 | **Answered** | No open card names the slice: every card in `config/decisions.json` with this slice in its `slices` is gone (acted on) | No: worked out from the cards |
 | **Built** | Every piece names the mod versions it was built in, and each of those changelog versions names the slice | Yes: `built`, checked against the changelogs |
-| **Seen in play** | The owner's verdicts on the test rows the slice names in its `tests` (card `dp-seen`: when every one has passed, with a count until then) | No: worked out from the verdicts |
+| **Seen in play** | The owner's verdicts on the test rows the slice names in its `tests`, here or in another repository's test list (`dp-s6`; card `dp-seen`: when every one has passed, with a count until then) | No: worked out from the verdicts |
 
 **Only two things are typed, so the list can hardly drift.** "Answered" is the absence of open cards, and "seen in play" is the
 verdicts. Neither is ever written by a session [A].
