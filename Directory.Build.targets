@@ -12,7 +12,7 @@
     <VefAssemblies Condition="'$(VefAssemblies)' == ''">$(WorkshopRoot)\2023507013\$(GameVersion)\Assemblies</VefAssemblies>
     <DbhAssemblies Condition="'$(DbhAssemblies)' == ''">$(WorkshopRoot)\836308268\$(GameVersion)\Assemblies</DbhAssemblies>
     <RimefellerAssemblies Condition="'$(RimefellerAssemblies)' == ''">$(WorkshopRoot)\1321849735\$(GameVersion)\Assemblies</RimefellerAssemblies>
-    <!-- VFE Factory, Vehicle Framework and InterRim Ballistic Missile shipped only 1.6 for a while, and the game loads that on 1.7.
+    <!-- VFE Factory and Vehicle Framework shipped only 1.6 for a while, and the game loads that on 1.7.
          Each takes the game version's folder as soon as its author ships one, and 1.6 only while none exists, so we always build
          against what the game loads. A fixed 1.6 path went stale when Vehicle Framework shipped 1.7 on 14 November 2026: the
          gate kept building against the old assembly while the game ran the new one (audit of 16 November 2026). -->
@@ -22,8 +22,9 @@
     <VehicleFrameworkAssemblies Condition="'$(VehicleFrameworkAssemblies)' == ''">$(WorkshopRoot)\3014915404\1.6\Assemblies</VehicleFrameworkAssemblies>
     <!-- Useful Marks ships 1.5, 1.6 and 1.7 builds (checked 7 November 2026); D'thorga Medical's tie-in compiles against the 1.7 one. -->
     <UsefulMarksAssemblies Condition="'$(UsefulMarksAssemblies)' == ''">$(WorkshopRoot)\3506573327\$(GameVersion)\Assemblies</UsefulMarksAssemblies>
-    <IrbmAssemblies Condition="'$(IrbmAssemblies)' == '' And Exists('$(WorkshopRoot)\3682304832\$(GameVersion)\Assemblies')">$(WorkshopRoot)\3682304832\$(GameVersion)\Assemblies</IrbmAssemblies>
-    <IrbmAssemblies Condition="'$(IrbmAssemblies)' == ''">$(WorkshopRoot)\3682304832\1.6\Assemblies</IrbmAssemblies>
+    <!-- InterRim Ballistic Missile's 1.7 fork (Workshop 3854506822), which the owner moved to on 22 Dec 2026; the original (3682304832)
+         shares its package ID and is no longer installed (docs/development/mods-without-1.7-2026-12-22.md). -->
+    <IrbmAssemblies Condition="'$(IrbmAssemblies)' == ''">$(WorkshopRoot)\3854506822\$(GameVersion)\Assemblies</IrbmAssemblies>
     <!-- The Dead Man's Switch - Expedition ships a 1.7 build (12 November 2026); D'thorga Framework's air-defence tie-in compiles against it. -->
     <DmseAssemblies Condition="'$(DmseAssemblies)' == ''">$(WorkshopRoot)\3689879335\$(GameVersion)\Assemblies</DmseAssemblies>
     <!-- The Dead Man's Switch II (core) and the Fortified Features Framework it runs on ship 1.7 builds (checked 27 November 2026); the
