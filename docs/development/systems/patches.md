@@ -56,8 +56,8 @@ The parts, grouped by kind. Each names its folder (`mods/PhobosPatches/Mods/<Fol
 - **Row 6, Aircraft rearming.** The Harrier, Hind, Mongoose, Close Air Support and Prowler share one author's rearm code: with no
   kind chosen, a colonist fetches any kind and a different kind throws the load out. We fetch only the loaded kind, and refuse
   another unless the player chose it.
-- **Row 7, IRBM.** The strategic pass runs over a whole map in one frame. We spread it over frames (below). Its project looks
-  dormant, so this may be permanent in practice.
+- **Row 7, IRBM.** The strategic pass runs over a whole map in one frame. We spread it over frames (below). Its 1.7 fork has
+  the same fault.
 - **Row 13, Combat Extended.** A mod's ammo sets name ammo nothing defines, and Combat Extended's ammo setup throws. A prefix
   drops the empty entries once at start-up.
 - **Row 14, Vehicle Framework.** Its vehicle work never draws a progress bar. A postfix adds the bar; our own drivers draw their

@@ -566,8 +566,8 @@ Every HarmonyPatch attribute was read.
 | --- | --- | --- |
 | `Building_CIWS.FindBestTarget` | postfix | `Patches/CiwsAircraftPatches.cs`, `Patches/CiwsShellsPatches.cs` |
 | `Building_CIWS.HasSufficientPower` | prefix | `Patches/CiwsPowerPatch.cs` |
-| `Building_CIWS.InterceptionSuccess` | prefix, postfix | `Patches/CiwsAircraftPatches.cs`, `Patches/CiwsShellsPatches.cs` |
-| `Building_CIWS.IsTargetValid` | postfix | `Patches/CiwsAircraftPatches.cs`, `Patches/CiwsShellsPatches.cs` |
+| `Building_CIWS.InterceptionSuccess` | prefix, postfix | `Patches/CiwsAircraftPatches.cs`, `Patches/CiwsParachutePatches.cs`, `Patches/CiwsShellsPatches.cs` |
+| `Building_CIWS.IsTargetValid` | postfix | `Patches/CiwsAircraftPatches.cs`, `Patches/CiwsParachutePatches.cs`, `Patches/CiwsShellsPatches.cs` |
 | `FogGrid.FloodUnfogAdjacent` | prefix | `Patches/QuietRevealPatches.cs` |
 | `StrategicImpactCountdown.ApplyStrategicDamage` | prefix, finalizer | `Patches/QuietRevealPatches.cs`, `Patches/StrategicDamagePatches.cs` |
 | `StrategicImpactCountdown.OnWhiteScreenReached` | prefix | `Patches/WhiteScreenPatch.cs` |
@@ -829,7 +829,7 @@ has already derived those from `OutputPath` by the time the file is imported), t
 3 when a project sets `UsesHarmony`, and the Workshop folders `VefAssemblies`, `DbhAssemblies`, `RimefellerAssemblies` and
 `UsefulMarksAssemblies` (these mods ship 1.7 assemblies), `VfeFactoryAssemblies`, `VehicleFrameworkAssemblies` and `IrbmAssemblies` (each takes the
 mod's 1.7 folder when it exists and its 1.6 folder only until then; Vehicle Framework shipped 1.7 on 14 Nov 2026, while VFE Factory
-and IRBM still ship only 1.6, and the game loads those on 1.7). Override any of them with `-p:Name=...` or an environment
+still shipped only 1.6, and the game loads that on 1.7; `IrbmAssemblies` is IRBM's 1.7 fork). Override any of them with `-p:Name=...` or an environment
 variable, or `WorkshopRoot` for all of them.
 
 A project file that references another mod (D'thorga Radio Framework's):

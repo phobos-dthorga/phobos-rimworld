@@ -5,7 +5,7 @@
 Fixes and patches for other authors' mods, each switched on only while that mod is active. It copies nothing from them. It covers
 **Harrier VTOL Attack Aircraft**, **Close Air Support: A-10 Warthog & Su-25 Frogfoot**, **Transport Helicopters: Chinook & Caracal**, **Hind Helicopter Gunship**, **Mongoose Attack Helicopter**, **Attack
 Helicopters: AH-64 Apache and Ka-52 Alligator** and **Transport Aircraft: C-130 Hercules** by potemkinvillager, **UH-60M Black
-Hawk** and **C-17 Globemaster III** by z3nt3, **InterRim Ballistic Missile** by Psionic Zephyr, **RimPacts**, **Visit
+Hawk** and **C-17 Globemaster III** by z3nt3, **InterRim Ballistic Missile** by Psionic Zephyr (its 1.7 fork by 49C-10), **RimPacts**, **Visit
 Settlements** by Nina.Goblin, **Vehicle Framework**, **Vanilla Expanded Framework**'s outposts, **Vanilla Factions Expanded -
 Classical**, **Nice Research Tab** by Andromeda, **Apex Mechanoids** by Mortis, **Spaceship Turret Hull** by MK and **Combat Extended** (with **Simple sidearms**
 by PeteTimesSix), and RimThunder's heavy casting at The Dead Man's Switch's rotary forger. It also covers the **EA-6B Prowler**'s
@@ -15,7 +15,7 @@ Nutrient Paste Expanded**'s drippers.
 One of House D'thorga's mods (also spelt dthorga). It replaces two earlier mods, merged into it on 7 November 2026: **D'thorga
 Vehicle Patches** and **D'thorga Missile Patches** ([why](../../docs/development/mod-consolidation.md)).
 
-Version 0.66.0, built 22 December 2026 for House D'thorga. **Seen working in game:** the Vehicle Framework fires part (owner,
+Version 0.66.1, built 22 December 2026 for House D'thorga. **Seen working in game:** the Vehicle Framework fires part (owner,
 10 November 2026: the stuck fires went out), one missile strike on an earlier version (owner, 7 November 2026), the Prison Labor
 guard, drone platforms kept topped up and drones called home in time, soldiers going back to their own guns, sidearms that loop
 being stopped, mech rechargers drawing real power, and the Nice Research Tab guard.

@@ -2,32 +2,6 @@
   "schemaVersion": 1,
   "decisions": [
     {
-      "id": "mw-irbm-move",
-      "question": "The InterRim Ballistic Missile fork is checked. Do you stay on the fork, or go back to the original?",
-      "context": "You have been playing the fork since 22 Dec 2026, 5:09 pm: both copies are subscribed, they share a package ID, and the game took the fork and ignored the original. The fork leaves every method we patch as it was, so our missile patches still fit and are still needed. Two things need a session. On the fork, close-in guns no longer shoot at enemy parachute loads, though drop pods still work. And our mods are built against the original's folder, so do not unsubscribe from the original until that is changed.",
-      "options": [
-        {
-          "id": "move",
-          "label": "Move to the fork",
-          "detail": "A session makes our build look for the fork and lets the guns shoot at enemy parachute loads again. It tells you when that is pushed; only then do you unsubscribe from the original"
-        },
-        {
-          "id": "back",
-          "label": "Go back to the original",
-          "detail": "With RimWorld closed, you unsubscribe from the fork. Nothing of ours changes. A save made on the fork may log an error or two on its first load, and loses the fork's own settings for each silo"
-        },
-        {
-          "id": "both",
-          "label": "Leave both for now",
-          "detail": "The game keeps logging one error at start, and which copy it loads is not ours to choose. Our builds keep working, and parachute loads stay safe from the guns while the fork is the one loaded"
-        }
-      ],
-      "lean": "move",
-      "why": "It has a maintainer and 1.7 repairs, the original has neither, and our side is a small job",
-      "from": "docs/development/mods-without-1.7-2026-12-22.md",
-      "asked": "2026-12-22"
-    },
-    {
       "id": "sl-next",
       "question": "After listening, what should happen with the aircraft sound LoRA?",
       "context": "Trained 21 Dec 2026. On the default model, sounds turning at the real aircraft's rate went from 2 of 15 to 9 of 15: the C-27J 2 of 9 to 8 of 9, the Osprey 0 of 6 to 1 of 6. Nobody has listened yet. The page is C:\\AI\\lora-experiments\\sound-aircraft-v1\\comparison-1\\sound-review.html; compare folders ending distilled-plain and distilled-lora10.",

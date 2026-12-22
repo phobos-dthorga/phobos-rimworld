@@ -190,11 +190,12 @@ and part name only, in folders loaded only while each is active. Nothing from an
 ## InterRim Ballistic Missile, patched by D'thorga Missile Patches
 
 D'thorga Patches' missile part (`mods/PhobosPatches/Mods/IRBM`; D'thorga Missile Patches until 7 November 2026) loads only while
-[InterRim Ballistic Missile](https://steamcommunity.com/sharedfiles/filedetails/?id=3682304832) by Psionic Zephyr (`kazepsi.irbm`)
-is active. Its assembly references the installed `IRBM.dll` at build time (`Private=false`), never copied, and replaces one of its
+[InterRim Ballistic Missile](https://steamcommunity.com/sharedfiles/filedetails/?id=3682304832) by Psionic Zephyr (`kazepsi.irbm`), or its
+[1.7 fork](https://steamcommunity.com/sharedfiles/filedetails/?id=3854506822) by 49C-10 under the same package ID, is active. We build
+against the fork since 22 December 2026. Its assembly references the installed `IRBM.dll` at build time (`Private=false`), never copied, and replaces one of its
 methods with a Harmony prefix that queues the same work over several frames; the per-thing rules are written again in our own
-code so the outcome matches, and none of the mod's code, art or data is in this repository or a build. Its Workshop
-page and folder state no licence (read 22 December 2026); it ships its symbol
+code so the outcome matches, and none of the mod's code, art or data is in this repository or a build. The original's
+Workshop page and folder state no licence (read 22 December 2026); it shipped its symbol
 file (`IRBM.pdb`) beside the assembly, which is what the owner's log traces came from.
 
 ## Mods patched by name in XML

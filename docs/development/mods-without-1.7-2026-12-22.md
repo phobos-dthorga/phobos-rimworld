@@ -1,7 +1,8 @@
 # Mods we tie into that do not declare RimWorld 1.7 (22 Dec 2026)
 
-**Status (22 Dec 2026, evening):** the owner answered all three cards, and the IRBM fork is now checked ([below](#the-fork-checked)). No
-code changed. One card waits: `mw-irbm-move`, stay on the fork or go back.
+**Status (22 Dec 2026, evening):** the owner answered all three cards, and the IRBM fork is now checked ([below](#the-fork-checked)). **The
+owner then moved to the fork** (card `mw-irbm-move`), and the original is gone from their PC. Our side is done: the build looks for the
+fork, and D'thorga Patches 0.66.1 lets its guns shoot at enemy parachute loads again. No card waits.
 
 **The owner's answers (22 Dec 2026):**
 
@@ -21,8 +22,7 @@ them. **Not declaring 1.7 does not mean broken or abandoned**: the owner plays a
   faults within a day or so. **Its code is now read**: our patches still fit, with one gap ([below](#the-fork-checked)).
 - **Never subscribe to a fork and its original together, unless the fork has a package ID of its own.** Where two Workshop mods
   share one, the game logs an error and ignores one of them (`Verse.ModLister.TryAddMod`, read in the 1.7 code).
-- **Do not unsubscribe from the original IRBM yet**: our mods are built against its folder.
-- **None of the other 13 needs action from the owner today.** No missing-method or type-load error, and no Adaptive Storage colour
+- **None of the 14 needs action from the owner today.** No missing-method or type-load error, and no Adaptive Storage colour
   error, is in the owner's last two logs (22 Dec 2026, game 1.7.5041).
 - **Two look abandoned: Trains of the Rim and Spaceship Turret Hull.** The rest are active, or quiet with an author still about.
 - **Combat Extended is close**: its development branch already declares 1.7. Expect a large update; recheck our tie-ins then.
@@ -79,8 +79,8 @@ From the [tie-in register](tie-in-register.md), [temporary patches](temporary-pa
   "IRBM Vanilla Retexture", which the owner has on, was not checked against it.
 - **Our risk is in the parts it changed.** Our patches hook its close-in guns (`Building_CIWS`) and its strike
   (`StrategicImpactCountdown`), and the fork worked on both. Interceptors against satellites may also touch our own satellites.
-- **Until the owner moves, our patches stay as they are.** By AGENTS.md an abandoned project's faults are ours to patch. This one is
-  handed on, not dropped: a fault that is in the fork too has a maintainer to report it to; one only in the original stays ours.
+- **The owner has moved to it.** A fault in the fork has a maintainer to report it to, so the abandoned-project rule in AGENTS.md no
+  longer applies to IRBM.
 
 #### The fork, checked
 
@@ -97,13 +97,12 @@ again.
 - **The fork's own work is a second file, `IRBM17.dll`**, which patches the first with Harmony, as ours do.
 - **One real clash: enemy parachute loads.** Its `Interception.ValidateTarget` refuses every falling thing but drop pods, meteorites and
   debris, so that shuttles carrying prisoners are not shot. Our parachute loads (`PhobosParachuteFaller`) are refused with them, so
-  **IRBM's guns no longer shoot at enemy parachute drops** while the fork is loaded. A small patch of ours would let them through again.
+  **IRBM's guns no longer shoot at enemy parachute drops** while the fork is loaded. **D'thorga Patches 0.66.1 lets them through again** ([row 33](temporary-patches.md)).
 - **No clash found, by reading**: enemy aircraft and Combat Extended's shells pass through to the original code, and its satellite
   interceptors look only for IRBM's own satellites, not ours.
 - **Perhaps one small one**: its option to dry up lakes after a nuclear strike (off by default) hooks the same moment as our blast model,
   and may do nothing with ours on. Not settled.
-- **Our build finds only the original** (`Directory.Build.targets`, by Workshop number 3682304832), so **unsubscribing from it breaks
-  our build** until that line knows the fork.
+- **Our build now finds only the fork** (`Directory.Build.targets`, Workshop number 3854506822).
 - **Going back** after saving on the fork loses its per-silo satellite settings, and may log an error or two on the first load
   (inferred, not seen).
 - **Not checked**: "IRBM Vanilla Retexture" on the fork, and anything in play.

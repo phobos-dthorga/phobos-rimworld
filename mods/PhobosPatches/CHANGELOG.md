@@ -6,6 +6,18 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.66.1] - 2026-12-22 - Draft
+
+The owner's card mw-irbm-move of 22 Dec 2026, "Move to the fork" (docs/development/mods-without-1.7-2026-12-22.md; temporary-patches.md row 33). No setting is added, removed or given a new default.
+
+### Fixed
+
+- **InterRim Ballistic Missile's close-in guns shoot at enemy parachute loads again.** With its RimWorld 1.7 fork they ignored paratroopers and vehicles under canopies. Loads carrying only cargo, and your own side's, are still left alone.
+
+### Save compatibility
+
+- Safe mid-game: nothing of it is saved.
+
 ## [0.66.0] - 2026-12-22 - Draft
 
 The owner's request of 22 Dec 2026: Potemkin Villager's Apache and Alligator brought in line with our other aircraft, and every third-party vehicle checked (docs/development/attack-helicopters.md). The shells' steel, plasteel and components, and the Vikhr's recipe, are the agent's, for the owner to revise. No setting is added, removed or given a new default.

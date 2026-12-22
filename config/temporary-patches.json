@@ -29,6 +29,7 @@
     {"row": 31, "patch": "StuckReloadGuard", "mod": "Combat Extended", "file": "CombatExtended.dll", "members": ["Building_TurretGunCE.Tick", "JobDriver_ReloadTurret.MakeNewToils", "Building_AutoloaderCE.StartReload"]},
     {"row": 30, "patch": "RepairStationSearch", "mod": "Apex Mechanoids", "file": "ApexMechanoids.dll", "members": ["Building_RepairStation.IsPawnClaimedByAnyRepairStation"]},
     {"row": 32, "patch": "CiwsPowerPatch", "mod": "InterRim Ballistic Missile", "file": "IRBM.dll", "members": ["Building_CIWS.HasSufficientPower"]},
+    {"row": 33, "patch": "CiwsParachuteValidPatch", "mod": "InterRim Ballistic Missile", "file": "IRBM17.dll", "members": ["Interception.ValidateTarget", "Interception.ResolveTarget"]},
     {"row": 21, "patch": "GravshipLandingAlignment", "mod": "Vehicle Framework", "file": "Vehicles.dll", "members": ["Ext_Vehicles.AdjustForVehicleOccupiedRect"]},
     {"row": 22, "patch": "TurretQueueSavePatch", "mod": "Vehicle Framework", "file": "Vehicles.dll", "members": ["CompVehicleTurrets.PostExposeData"]},
     {"row": "23 (Nice Research Tab)", "patch": "ResearchUnlocksGuard", "mod": "Nice Research Tab", "file": "NiceResearchTab.dll", "members": ["ExtraCategoryDef.CacheAll", "NodeServer.*"]},

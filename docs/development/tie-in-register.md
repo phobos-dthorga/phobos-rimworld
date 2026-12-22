@@ -227,6 +227,7 @@ C# lives in `src/PhobosPatches.*`. Rows marked **fault** are in [patches for oth
 | Spaceship Turret Hull + Combat Extended (`MK.SpaceshipTurretHull`) | Combat Extended support for its turret hulls | XML | `Mods/SpaceshipTurretHull` |
 | Combat Extended | Guard against empty ammunition-set entries, Synthriada's fault (**fault**, temporary); its antigrain mortar shell gives a radiation dose (0.47.0) | C# + XML | `Mods/CombatExtended` |
 | InterRim Ballistic Missile (`kazepsi.irbm`) + Combat Extended | Its close-in weapon systems shoot down CE's shells (0.19.1, AD14; **fault**, temporary; a setting) | C# | `Mods/IRBM` |
+| InterRim Ballistic Missile (`kazepsi.irbm`), its 1.7 fork | Its close-in weapon systems shoot at enemy parachute loads (0.66.1; temporary, [row 33](temporary-patches.md)) | C# | `Mods/IRBM` |
 | InterRim Ballistic Missile (`kazepsi.irbm`) | Paced strategic sweep (**fault**); our blast model for the extinction, Surgical and Clean warheads; a radiation dose from the Mini-Nuke, antimatter and Gamma-Ray warheads and its antigrain trap (0.47.0); quiet "area revealed" letters; Rimatomics fallout and flash-blindness; Combat Extended wall fragments setting; RimPacts assault size after a strike | C# + XML | `Mods/IRBM` |
 | Vanilla Factions Expanded - Deserters (`OskarPotocki.VFE.Deserters`) | Its remote antigrain charge gives a radiation dose (0.47.0) | XML | `Mods/Deserters` |
 | Vanilla Gravship Expanded - Chapter 2 (`vanillaexpanded.gravship2`) | Its antigrain warpod gives a radiation dose (0.47.0) | XML | `Mods/GravshipExpanded2` |

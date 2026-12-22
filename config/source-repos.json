@@ -555,9 +555,9 @@
       "checked": "2026-11-20"
     },
     "kazepsi.irbm": {
-      "name": "InterRim Ballistic Missile",
+      "name": "[1.7]InterRim Ballistic Missile (Unofficial Fork)",
       "package_id": "kazepsi.irbm",
-      "workshop_id": "3682304832",
+      "workshop_id": "3854506822",
       "repository": "",
       "found": "",
       "confirmed": "",
@@ -565,16 +565,18 @@
       "licence": "",
       "archived": false,
       "issues": false,
-      "shipped": 0,
-      "updated": "2026-06-30",
+      "shipped": 17,
+      "updated": "2026-12-21",
       "candidates": [],
       "licence_read": {
-        "state": "none",
+        "state": "unclear",
+        "place": "Workshop page",
+        "words": "An unofficial continuation of IRBM, maintained by me with permission from the original author, @Psionic Ψ Zephyr.",
         "checked": "2026-12-22"
       },
       "checked": "2026-12-22",
       "notes": {
-        "note": "an unofficial RimWorld 1.7 fork, made with the original author's permission, is Workshop 3854506822 (22 Dec 2026)"
+        "note": "the 1.7 fork by 49C-10, made with the original author's permission; the original (Workshop 3682304832, by Psionic Zephyr) was replaced by it on the owner's PC on 22 Dec 2026. Its added part ships its own source, in its Source folder"
       }
     },
     "killerbot.jltv": {
