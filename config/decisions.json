@@ -88,32 +88,6 @@
       "why": "They work, nothing is lost or doubled, and he updates often",
       "from": "docs/development/c130-airdrops-beside-ours.md",
       "asked": "2026-12-22"
-    },
-    {
-      "id": "hd-world-drops",
-      "question": "Should the C-130 and C-295 also drop on the world map with our airdrops?",
-      "context": "Their own drops need an open map. Ours can also drop onto an empty tile (a caravan or a depot) or to a friendly town (a gift), and would sit beside theirs. They would use our packed parachutes, and the loadmaster would stay aboard.",
-      "options": [
-        {
-          "id": "later-slice",
-          "label": "Yes, after the weighing fix",
-          "detail": "A slice of its own, since a dropped vehicle should be weighed properly first"
-        },
-        {
-          "id": "with-setting",
-          "label": "Yes, behind the C-17's setting",
-          "detail": "Only when \"Other authors' aircraft use D'thorga airdrops\" is on, which is off by default"
-        },
-        {
-          "id": "no",
-          "label": "No",
-          "detail": "World-map drops stay with our own aircraft and the C-17"
-        }
-      ],
-      "lean": "later-slice",
-      "why": "It adds something they cannot do and overlaps with nothing of theirs",
-      "from": "docs/development/c130-airdrops-beside-ours.md",
-      "asked": "2026-12-22"
     }
   ]
 }

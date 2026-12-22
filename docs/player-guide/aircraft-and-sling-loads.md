@@ -176,7 +176,8 @@ comes out on landing. **Its Hold tab lists them**, with their weight (which the 
 still empties everything at once, people and goods too.
 
 **The C-130 and C-295 show the vehicle in their hold on the same tab**, once they have their own Cargo Configuration and Vehicle Airlift
-upgrade. Load it with their own button; **Unload** on the tab works only on the ground. **What its weight costs**, with a full tank:
+upgrade. Load it with their own button; **Unload** on the tab works only on the ground. With a setting on, they can also drop it, people and
+cargo [on the world map](air-drops-and-rescue.md#the-c-130-and-c-295-on-the-world-map). **What its weight costs**, with a full tank:
 
 | Aircraft and load | All engines running | Half the engines out |
 | --- | --- | --- |

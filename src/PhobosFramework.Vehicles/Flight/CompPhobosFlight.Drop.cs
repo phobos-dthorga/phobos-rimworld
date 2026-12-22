@@ -406,8 +406,7 @@ public partial class CompPhobosFlight
 
     /// <summary>The next vehicle in its hold it may drop: within its platform's weight, and empty unless the crew-inside setting is on.</summary>
     static VehiclePawn? DroppableVehicle(VehiclePawn v, PhobosAirdropExtension ext) =>
-        Airdrop.HeldVehicles(v).FirstOrDefault(h => Airdrop.VehicleKg(h) <= ext.heaviestPlatformKg
-            && (VehicleSystemsMod.Settings.airdropCrewInside || !h.AllPawnsAboard.Any()));
+        Airdrop.HeldVehicles(v).FirstOrDefault(h => Airdrop.MayDrop(h, ext));
 
     /// <summary>The height a load falls from: its planned height, or from where it hovers on a low drop.</summary>
     float Feet(AirdropRun run, ParachuteLoad kind) => run.low ? FeetNow() : (float)ParachuteRule.For(kind).PlannedFeet;

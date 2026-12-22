@@ -40,6 +40,11 @@ public class PhobosAirdropExtension : DefModExtension
     /// cannot. An aeroplane with a rear ramp that flies steadily a few feet up: a helicopter or tiltrotor does not.
     /// </summary>
     public float lapesKg;
+    /// <summary>
+    /// Keys of seats that do nothing to Vehicle Framework but are crew stations all the same, whose people never jump (Framework 0.855.0):
+    /// the C-130's Loadmaster. Left out, everyone in a seat that does nothing is a jumper.
+    /// </summary>
+    public List<string> crewRoles = new();
 
     public override IEnumerable<string> ConfigErrors()
     {
@@ -91,12 +96,15 @@ public static class Airdrop
         def == AirdropDefOf.Phobos_PersonnelParachute || def == AirdropDefOf.Phobos_CargoParachute || def == AirdropDefOf.Phobos_HeavyDropRig
         || def == AirdropDefOf.Phobos_GuidedCargoParachute;
 
-    /// <summary>People who jump: everyone in a seat that does nothing (passengers, a crew chief), awake.</summary>
+    /// <summary>People who jump: everyone awake in a seat that does nothing (passengers, a crew chief), but for the crew stations its
+    /// extension names (<see cref="PhobosAirdropExtension.crewRoles"/>).</summary>
     public static IEnumerable<Pawn> Jumpers(VehiclePawn v)
     {
+        List<string>? crew = v.def.GetModExtension<PhobosAirdropExtension>()?.crewRoles;
         foreach (VehicleRoleHandler handler in v.handlers)
         {
             if (handler.role.HandlingTypes != 0 || handler.thingOwner == null) continue;
+            if (crew != null && crew.Contains(handler.role.key)) continue;
             foreach (Pawn pawn in handler.thingOwner.InnerListForReading)
             {
                 if (!pawn.Downed && !pawn.Dead && pawn.RaceProps.Humanlike) yield return pawn;
@@ -111,11 +119,20 @@ public static class Airdrop
     /// <summary>The vehicles in its hold: ours (CompPhobosHold) and any other mod's named in the extension or loadout (<see cref="VehicleHolds.Held"/>).</summary>
     public static IEnumerable<VehiclePawn> HeldVehicles(VehiclePawn v) => VehicleHolds.Held(v);
 
+    /// <summary>Whether a held vehicle may go out under a canopy: within the platform's weight, and with nobody inside unless the player's
+    /// setting allows a crew to ride it down.</summary>
+    public static bool MayDrop(VehiclePawn held, PhobosAirdropExtension ext) =>
+        VehicleKg(held) <= ext.heaviestPlatformKg && (VehicleSystemsMod.Settings.airdropCrewInside || !held.AllPawnsAboard.Any());
+
+    /// <summary>Whether it has anything aboard that could be dropped, parachutes or not.</summary>
+    public static bool HasLoad(VehiclePawn v) => Jumpers(v).Any() || Cargo(v).Any() || HeldVehicles(v).Any();
+
     /// <summary>Takes a held vehicle out of whichever holder has it, ready to drop. False when nothing held it.</summary>
     public static bool TakeHeld(VehiclePawn v, VehiclePawn held)
     {
-        if (held.holdingOwner == null) return false;
-        return held.holdingOwner.Remove(held);
+        if (held.holdingOwner == null || !held.holdingOwner.Remove(held)) return false;
+        CarriedLoads.Changed(v);
+        return true;
     }
 
     /// <summary>How many of a parachute it carries.</summary>
@@ -197,8 +214,16 @@ public static class Airdrop
         summary = "";
         NamedArgument who = v.LabelShort.Named("VEHICLE");
         if (Ext(v) is not { } ext) return "PhobosAirdrop_RefuseCannot".Translate(who).Resolve();
-        int people = Jumpers(v).Count(), bundles = BundlesNeeded(v), vehicles = HeldVehicles(v).Count(h => VehicleKg(h) <= ext.heaviestPlatformKg);
-        if (people + bundles + vehicles == 0) return "PhobosAirdrop_RefuseNothing".Translate(who).Resolve();
+        int people = Jumpers(v).Count(), bundles = BundlesNeeded(v), vehicles = HeldVehicles(v).Count(h => MayDrop(h, ext));
+        if (people + bundles + vehicles == 0)
+        {
+            // Framework 0.855.0: a vehicle that must stay in the hold was counted as a load, so it flew there and dropped nothing.
+            if (HeldVehicles(v).FirstOrDefault() is not { } kept) return "PhobosAirdrop_RefuseNothing".Translate(who).Resolve();
+            return VehicleKg(kept) > ext.heaviestPlatformKg
+                ? "PhobosAirdrop_RefuseTooHeavy".Translate(kept.LabelShort.Named("LOAD"), VehicleKg(kept).ToString("N0").Named("KILOGRAMS"), who,
+                    ext.heaviestPlatformKg.ToString("N0").Named("LIMIT")).Resolve()
+                : "PhobosAirdrop_RefuseCrewInside".Translate(kept.LabelShort.Named("LOAD")).Resolve();
+        }
         int chutes = Count(v, AirdropDefOf.Phobos_PersonnelParachute), cargoChutes = CargoChutes(v),
             rigs = Count(v, AirdropDefOf.Phobos_HeavyDropRig);
         int goPeople = Math.Min(people, chutes), goBundles = Math.Min(bundles, cargoChutes), goVehicles = Math.Min(vehicles, rigs);

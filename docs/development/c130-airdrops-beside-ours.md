@@ -1,8 +1,8 @@
 # The C-130's hold and airdrops beside ours (22 Dec 2026)
 
 **Status (22 Dec 2026):** studied, and **HD1 is fixed** (Framework 0.854.1, Vehicles 0.171.1; [as built](#hd1-as-built)). The two holds and
-the two airdrops do not clash. HD2, a small fault of the author's, is left to him. The answers on his map drops and on ours over the world
-map are not built.
+the two airdrops do not clash. HD2, a small fault of the author's, is left to him. **Our world-map drops
+are built** (Framework 0.855.0, Vehicles 0.172.0; [as built](#world-map-drops-as-built)). The answer on his map drops is not built.
 
 The owner asked for it on 22 Dec 2026: "Go ahead and study the C-130's airdrops beside ours but as a new session". It answers row NM3 of
 the [new-mods review](new-mods-review-2026-12-07.md).
@@ -93,7 +93,7 @@ both.** The framework's copy is new in the build of 22 Dec; the builds of 7 and 
 Only his mods patch `VehiclePawn.GetStatValue` (cargo capacity) and `VehicleRole.Slots`. Nobody patches `VehiclePawn.RemovePawn`,
 `AllPawnsAboard` or `VehiclePawn.GetChildHolders`.
 
-- **The one overlap:** his framework rebuilds the list of places a fixed-wing aircraft may fly to, keeping only its own kinds. Our
+- **The one overlap in the choices:** his framework rebuilds the list of places a fixed-wing aircraft may fly to, keeping only its own kinds. Our
   [attack and land-here choices](aircraft-destinations.md) are added earlier, so they drop out for his aircraft **[I]**. His own sortie,
   raid and visit choices cover the same ground. Our airdrop choices are added last, so they would survive.
 - **Never add his bay to our `Pawn.GetChildHolders` patch.** People in a held vehicle would then be on two of the game's lists, and could
@@ -166,6 +166,32 @@ December. Each update could break them.
 twice. "Airdrop on" an open map must stay his, since that needs our own on-map flight. Two things to settle first: our drop would throw out
 his **loadmaster** (that role counts as a passenger to us), and it uses packed parachutes.
 
+## World-map drops as built
+
+Option D, on the owner's card `hd-world-drops` of 22 Dec 2026: **"Yes, behind the C-17's setting"** (not chosen: with no setting, after the
+weighing fix, which was the agent's lean; no). Framework 0.855.0, Vehicles 0.172.0.
+
+- **Where:** an empty tile (a caravan or a depot), a friendly settlement (a gift), and, as for our own aircraft, a convoy in radio reach.
+  Never "Airdrop on" a map: that needs our own on-map flight, which neither aircraft is given.
+- **What this study had missed** [code]: his framework refuses every destination that is not a place with a map or able to have one, for
+  any fixed-wing aircraft, in a check that runs before any choice is asked for (`Patch_VsfCanTarget17`, on
+  `CompVehicleLauncher.CanTarget`). An airdrop extension alone would have offered the gift and nothing else. `Patch_CanTarget_Airdrop`
+  passes an empty tile or a convoy only when our drop is on offer there, and otherwise adds why nothing can be dropped to his own words.
+  Space stays refused. With the setting off it does nothing.
+- **Our choices survive his rebuild** [code]: his runs at the normal priority, ours last. His settlement visits share the last priority,
+  and only add to the list, so their order does not matter.
+- **The flight** [code]: he keeps the arrival we give and saves it through his take-off; on the world map it is Vehicle Framework's own
+  journey. Home again, his own version of the landing takes over and finds a runway.
+- **Who stays aboard:** `crewRoles` names the loadmaster, and the C-295's two Anomaly operators, whose seats look like passengers' too.
+- **The heaviest vehicle:** C-130 19,051 kg, the 42,000 lb it may airdrop **[P]**
+  ([Air Mobility Command](https://www.amc.af.mil/About-Us/Fact-Sheets/Display/Article/2848932/c-130-hercules/)); C-295 8,000 kg, what it may
+  drop in one pass **[P]** ([Airbus](https://www.airbus.com/en/products-services/defence/military-aircraft/c295)). Both are for a whole drop;
+  taking them as one platform's is the **agent's choice**, since each hold takes one vehicle. No figure for a single platform was found.
+- **His cargo room after a drop** [code]: he corrects it every 60 ticks while the aircraft is on a map, so it is right soon after landing.
+- **A fault of ours found on the way and fixed:** a vehicle with people inside counted as a load, so with the crew-inside setting off an
+  aircraft could fly out and drop nothing, with no word. His hold keeps the crew in the vehicle, so it would have happened often.
+- `tests/test_named_holds.py` holds the extension's parts together. Test rows 2978 and 2979.
+
 ## The four design questions
 
 For the parts recommended here: the hold weighed and shown, then world-map drops.
@@ -204,4 +230,5 @@ that a held vehicle must weigh something in its carrier is any game's.
 
 ## Questions for the owner
 
-In `config/decisions.json`: `hd-his-map-drops`, `hd-world-drops`. Answered and done: `hd-weigh-hold` (row HD1), `hd-seat-report` (row HD2).
+In `config/decisions.json`: `hd-his-map-drops`. Answered and done: `hd-weigh-hold` (row HD1), `hd-seat-report` (row HD2), `hd-world-drops`
+(option D).

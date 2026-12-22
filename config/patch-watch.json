@@ -340,6 +340,30 @@
           "contains": "HoldRequest"
         }
       ]
+    },
+    {
+      "id": "vtolsupplemental-tile-targets",
+      "game": "rimworld",
+      "mod": "potemkinvillager.vtolsupplemental",
+      "name": "Supplemental Framework for VTOL Vehicle",
+      "ours": "src/PhobosFramework.Vehicles/Airdrop/AirdropArrival.cs (Patch_CanTarget_Airdrop)",
+      "waitsFor": "A way for a fixed-wing aircraft's Def to allow a world tile with no map as a destination",
+      "retiresAs": "That field on the C-130's and C-295's Defs, in mods/PhobosVehicles/Mods/C130Hercules/Patches",
+      "checked": "2026-12-22",
+      "signs": [
+        {
+          "kind": "field",
+          "contains": "allowEmptyTile"
+        },
+        {
+          "kind": "field",
+          "contains": "allowWorldTile"
+        },
+        {
+          "kind": "field",
+          "contains": "canTargetTile"
+        }
+      ]
     }
   ]
 }

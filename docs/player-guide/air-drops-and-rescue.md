@@ -17,7 +17,7 @@ ambulances.** Part of D'thorga Framework, on any Vehicle Framework aircraft that
 
 ## Dropping by parachute
 
-**Aircraft that can drop** (the Osprey and C-27J; the C-17 with its setting on) put people, cargo and vehicles down anywhere they can
+**Aircraft that can drop** (the Osprey and C-27J; the C-17, C-130 and C-295 with a setting on) put people, cargo and vehicles down anywhere they can
 fly, without landing. The design and its sources: [parachute airdrops](../development/airdrop.md).
 
 1. **Make the parachutes at a rigger's table** (Motor pool, after vehicle parts): a **personnel parachute** for each jumper, a **cargo
@@ -53,7 +53,24 @@ condition and crew; **Unload** on its row drives that one out, and **Unload all*
 
 **Settings** (Aircraft, Airdrops): **Airdrop landings can hurt and damage** (on); **Vehicles may drop with their crew inside** (off: high
 risk, after the Soviet drops of 1973 and 1976); **Packers' skill decides whether canopies fail** (off); **Other authors' aircraft use
-D'thorga airdrops** (off: replaces the C-17's own).
+D'thorga airdrops** (off: replaces the C-17's own, and gives the C-130 and C-295 drops on the world map).
+
+### The C-130 and C-295 on the world map
+
+**Off until you turn on Other authors' aircraft use D'thorga airdrops** (D'thorga Framework's settings, Aircraft, Airdrops). Needs
+D'thorga Vehicles.
+
+1. **Load packed parachutes into the cargo** from the rigger's table: their own free parachutes work only over a map.
+2. Load what goes: people in the **passenger** seats, goods in the cargo, a vehicle in the hold. **Keep fuel for the flight home.**
+3. **Launch to the world map and click an empty place**, then **Airdrop here**; or click a friendly settlement, then **Gift by airdrop**.
+   With D'thorga Signals and Society, a convoy of yours in radio reach can be dropped to as well.
+
+- **The crew stays aboard**: the pilots, gunners, loadmaster and the C-295's operators. Only passengers jump.
+- **Get everyone out of a vehicle in the hold first**, or it stays aboard (unless vehicles may drop with their crew inside).
+- **The heaviest vehicle it can drop**: 19,051 kg from the C-130, 8,000 kg from the C-295. A Fossor, at 21,300 kg, is too heavy.
+- **If it cannot drop, the words by the mouse say why.**
+- **It then flies home.** Without the fuel for it, it comes down where it is, as a caravan.
+- **Over a map, use its own Airdrop button**, as before: those drops are its author's.
 
 ## Supply drops from allies
 

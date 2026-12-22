@@ -4,6 +4,18 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.172.0] - 2026-12-22 - Draft
+
+Needs D'thorga Framework 0.855.0. The C-130's and C-295's drops on the world map (docs/development/c130-airdrops-beside-ours.md, option D), on the owner's card of 22 Dec 2026, "Yes, behind the C-17's setting". The heaviest vehicle each may drop is the agent's reading of the makers' and the US Air Force's figures, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **The C-130 Hercules and C-295 can drop people, cargo and a vehicle on the world map**: on an empty place, where people form a caravan and cargo waits at a depot, or cargo as a gift to a friendly settlement. Turn on "Other authors' aircraft use D'thorga airdrops" in D'thorga Framework's settings. It uses parachutes packed at the rigger's table, and the loadmaster stays aboard. Their own drops over a map are unchanged. Needs Transport Aircraft: C-130 Hercules.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.171.1] - 2026-12-22 - Draft
 
 Needs D'thorga Framework 0.854.1. Fault HD1 (docs/development/c130-airdrops-beside-ours.md), on the owner's card of 22 Dec 2026, "Weigh it and show it". No setting is added, removed or given a new default.

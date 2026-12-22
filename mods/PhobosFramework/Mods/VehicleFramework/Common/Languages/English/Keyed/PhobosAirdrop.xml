@@ -12,13 +12,15 @@
   <PhobosAirdrop_SettingPackerSkillDesc>Each parachute and drop rig is only as good as the person who packed it: its quality comes from their Crafting skill, and a badly packed one can fail. A jumper then lands roughly on the reserve, and cargo or a vehicle lands hard. Off, canopies never fail, whoever packed them.</PhobosAirdrop_SettingPackerSkillDesc>
   <PhobosAirdrop_SettingLapes>Aircraft may pull vehicles out low over a strip (LAPES)</PhobosAirdrop_SettingLapes>
   <PhobosAirdrop_SettingLapesDesc>An aircraft built for it, such as the C-27J Spartan, may fly a few feet over a clear strip and let its extraction parachute pull a vehicle out of the ramp on its platform, to slide to a stop: no wind drift and no parachute to wait for. High risk: the vehicle lands hard more often than by parachute, and now and then the aircraft strikes the ground and damages its landing gear and belly. Off, the order is not offered.</PhobosAirdrop_SettingLapesDesc>
-  <PhobosAirdrop_SettingStockAircraft>Other authors' aircraft use D'thorga airdrops (the C-17)</PhobosAirdrop_SettingStockAircraft>
-  <PhobosAirdrop_SettingStockAircraftDesc>Other authors' aircraft given D'thorga airdrops in XML, such as the C-17 Globemaster III, drop people, cargo and vehicles with real parachutes, wind and landings, in place of their own airdrop. Off, they work exactly as their authors made them. Any fault while one flies a drop on D'thorga's flight is D'thorga's, not its author's.</PhobosAirdrop_SettingStockAircraftDesc>
+  <PhobosAirdrop_SettingStockAircraft>Other authors' aircraft use D'thorga airdrops (the C-17, C-130 and C-295)</PhobosAirdrop_SettingStockAircraft>
+  <PhobosAirdrop_SettingStockAircraftDesc>Other authors' aircraft given D'thorga airdrops in XML, such as the C-17 Globemaster III, drop people, cargo and vehicles with real parachutes, wind and landings, in place of their own airdrop. The C-130 Hercules and C-295 keep their own drops over a map, and can also drop on the world map: on an empty place, or as a gift to a friendly settlement. Off, they work exactly as their authors made them. Any fault in a drop of D'thorga's is D'thorga's, not its author's.</PhobosAirdrop_SettingStockAircraftDesc>
 
   <!-- What it can drop -->
   <PhobosAirdrop_RefuseCannot>{VEHICLE} cannot drop by parachute.</PhobosAirdrop_RefuseCannot>
   <PhobosAirdrop_RefuseNothing>{VEHICLE} has nothing to drop: no passengers, no cargo and no vehicles in its hold.</PhobosAirdrop_RefuseNothing>
   <PhobosAirdrop_RefuseNoChutes>{VEHICLE} carries no parachutes for what it has aboard. Load personnel parachutes, cargo parachutes or heavy-drop rigs into its cargo.</PhobosAirdrop_RefuseNoChutes>
+  <PhobosAirdrop_RefuseTooHeavy>{LOAD} weighs {KILOGRAMS} kg, too heavy to drop from {VEHICLE}: its platform takes up to {LIMIT} kg.</PhobosAirdrop_RefuseTooHeavy>
+  <PhobosAirdrop_RefuseCrewInside>{LOAD} has people inside, so it stays in the hold. Get them out first.</PhobosAirdrop_RefuseCrewInside>
   <PhobosAirdrop_Summary>Jumpers: {PEOPLE}. Cargo bundles: {BUNDLES}. Vehicles: {VEHICLES}.</PhobosAirdrop_Summary>
   <PhobosAirdrop_SummaryHeldBack>Staying aboard for want of parachutes: {PEOPLE} people, {BUNDLES} bundles, {VEHICLES} vehicles.</PhobosAirdrop_SummaryHeldBack>
   <PhobosAirdrop_RefuseBusy>{VEHICLE} is already dropping.</PhobosAirdrop_RefuseBusy>

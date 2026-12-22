@@ -154,8 +154,7 @@ public static class AirdropOffMap
         var vehicles = new List<VehiclePawn>();
         foreach (VehiclePawn held in Airdrop.HeldVehicles(v).ToList())
         {
-            if (vehicles.Count >= ext.platforms || Airdrop.VehicleKg(held) > ext.heaviestPlatformKg) continue;
-            if (held.AllPawnsAboard.Any() && !VehicleSystemsMod.Settings.airdropCrewInside) continue;
+            if (vehicles.Count >= ext.platforms || !Airdrop.MayDrop(held, ext)) continue;
             if (!Airdrop.UseOne(v, AirdropDefOf.Phobos_HeavyDropRig) || !Airdrop.TakeHeld(v, held)) continue;
             vehicles.Add(held);
             spent.Add(ThingMaker.MakeThing(AirdropDefOf.Phobos_SpentDropPlatform));
@@ -168,7 +167,7 @@ public static class AirdropOffMap
             foreach (VehiclePawn vehicle in vehicles) into.AddPawn(vehicle, addCarriedPawnToWorldPawnsIfAny: true);
             foreach (Thing item in items) CaravanInventoryUtility.GiveThing(into, item);
             if (into is VehicleCaravan joined) joined.RecacheVehicles();
-            Seen.Note("airdrop.tile", v, variant: "convoy");
+            Seen.Note("airdrop.tile", v, v.def.defName, "convoy");
             Messages.Message("PhobosAirdrop_MsgIntoConvoy".Translate(v.LabelShort.Named("VEHICLE"), into.LabelCap.Named("CONVOY"), people.Count.Named("PEOPLE"),
                 bundles.Named("BUNDLES"), vehicles.Count.Named("VEHICLES")).Resolve(), into, MessageTypeDefOf.PositiveEvent);
             return;
@@ -179,7 +178,7 @@ public static class AirdropOffMap
             members.AddRange(vehicles);
             Caravan caravan = CaravanHelper.MakeVehicleCaravan(members, Faction.OfPlayer, tile, addToWorldPawnsIfNotAlready: true);
             foreach (Thing item in items) CaravanInventoryUtility.GiveThing(caravan, item);
-            Seen.Note("airdrop.tile", v, variant: "caravan");
+            Seen.Note("airdrop.tile", v, v.def.defName, "caravan");
             Messages.Message("PhobosAirdrop_MsgCaravanFormed".Translate(v.LabelShort.Named("VEHICLE"), people.Count.Named("PEOPLE"), bundles.Named("BUNDLES"),
                 vehicles.Count.Named("VEHICLES")).Resolve(), caravan, MessageTypeDefOf.PositiveEvent);
             return;
@@ -189,7 +188,7 @@ public static class AirdropOffMap
         PhobosSlingWreck depot = PhobosSlingWreck.MakeDepot(at.Valid ? at : tile);
         foreach (VehiclePawn vehicle in vehicles) depot.Keep(vehicle);
         foreach (Thing item in items) depot.Keep(item);
-        Seen.Note("airdrop.tile", v, variant: "depot");
+        Seen.Note("airdrop.tile", v, v.def.defName, "depot");
         Messages.Message("PhobosAirdrop_MsgDepotLaid".Translate(v.LabelShort.Named("VEHICLE"), bundles.Named("BUNDLES"), vehicles.Count.Named("VEHICLES")).Resolve(),
             depot, MessageTypeDefOf.PositiveEvent);
     }
@@ -201,7 +200,7 @@ public static class AirdropOffMap
         var pod = new ActiveTransporterInfo();
         foreach (Thing item in items) pod.innerContainer.TryAdd(item, canMergeWithExistingStacks: false);
         FactionGiftUtility.GiveGift(new List<ActiveTransporterInfo> { pod }, settlement);
-        Seen.Note("airdrop.tile", v, variant: "gift");
+        Seen.Note("airdrop.tile", v, v.def.defName, "gift");
         Messages.Message("PhobosAirdrop_MsgGiftDropped".Translate(v.LabelShort.Named("VEHICLE"), settlement.LabelCap.Named("PLACE")).Resolve(), settlement,
             MessageTypeDefOf.PositiveEvent);
     }
@@ -242,7 +241,7 @@ public static class Patch_GetArrivalOptions_Airdrop
                 historical: false));
     }
 
-    static IEnumerable<ArrivalOption> Options(VehiclePawn vehicle, GlobalTargetInfo target)
+    internal static IEnumerable<ArrivalOption> Options(VehiclePawn vehicle, GlobalTargetInfo target)
     {
         if (Airdrop.Refusal(vehicle, out _) != null) yield break;
         WorldObject? place = target.WorldObject;
@@ -261,7 +260,7 @@ public static class Patch_GetArrivalOptions_Airdrop
         }
         if (place is Settlement settlement && settlement.Faction is { } faction && faction != Faction.OfPlayer)
         {
-            if (!faction.HostileTo(Faction.OfPlayer) && Airdrop.Cargo(vehicle).Any())
+            if (!faction.HostileTo(Faction.OfPlayer) && Airdrop.Cargo(vehicle).Any() && Airdrop.CargoChutes(vehicle) > 0)
             {
                 yield return new ArrivalOption("PhobosAirdrop_OptionGift".Translate(settlement.LabelCap.Named("PLACE")),
                     data => vehicle.CompVehicleLauncher.Launch(data, new ArrivalAction_PhobosAirdrop(vehicle, AirdropDestination.Gift, settlement, IntVec3.Invalid)));
@@ -285,4 +284,37 @@ public static class Patch_GetArrivalOptions_Airdrop
         yield return new ArrivalOption("PhobosAirdrop_OptionOnTile".Translate(),
             data => vehicle.CompVehicleLauncher.Launch(data, new ArrivalAction_PhobosAirdrop(vehicle, AirdropDestination.Tile, null, IntVec3.Invalid)));
     }
+}
+
+/// <summary>
+/// Lets an aircraft whose own framework refuses every place without a map be sent to drop on one (Framework 0.855.0; the C-130 and C-295,
+/// docs/development/c130-airdrops-beside-ours.md). Supplemental Framework's check on a fixed-wing aircraft's destination stops an empty tile
+/// or a convoy before any choice is asked for, so ours was never seen. A postfix, which runs even where a prefix skipped the original: it
+/// passes such a target only when ours is on offer there, and otherwise adds to the refusal why nothing can be dropped. A place with a map
+/// of its own is left alone, and so is space.
+/// </summary>
+[HarmonyPatch(typeof(CompVehicleLauncher), nameof(CompVehicleLauncher.CanTarget))]
+public static class Patch_CanTarget_Airdrop
+{
+    public static void Postfix(CompVehicleLauncher __instance, GlobalTargetInfo target, ref TargetValidation __result)
+    {
+        if (__result.isValid || !target.IsValid || target.WorldObject is not (null or Caravan)) return;
+        if (__instance.Vehicle is not { Spawned: true } vehicle || Airdrop.Ext(vehicle) == null) return;
+        if (!__instance.SpaceFlight && (InSpace(target.Tile) || InSpace(vehicle.Map.Tile))) return;
+        List<ArrivalOption> ours = Patch_GetArrivalOptions_Airdrop.Options(vehicle, target).ToList();
+        if (ours.Count > 0)
+        {
+            __result = TargetValidation.Success with
+            {
+                Tooltip = ours.Count == 1 ? ours[0].label : "ClickToSeeAvailableOrders_Empty".Translate().Resolve(),
+            };
+            if (Seen.Wants("airdrop.tile-offered", vehicle)) Seen.Note("airdrop.tile-offered", vehicle, vehicle.def.defName);
+            return;
+        }
+        if (!Airdrop.HasLoad(vehicle) || Airdrop.Refusal(vehicle, out _) is not { } why) return;
+        if (Seen.Wants("airdrop.tile-refused-why", vehicle)) Seen.Note("airdrop.tile-refused-why", vehicle, vehicle.def.defName);
+        __result = TargetValidation.Failed with { Tooltip = __result.Tooltip.NullOrEmpty() ? why : __result.Tooltip + "\n" + why };
+    }
+
+    static bool InSpace(PlanetTile tile) => tile.Valid && tile.LayerDef is { isSpace: true };
 }

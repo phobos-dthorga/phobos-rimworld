@@ -2664,6 +2664,15 @@
     "2980": {"parts": {
       "It says the satellite is never in view": [{"key": "radio.satellite-windows", "variant": "never-in-view"}]
     }},
+    "2979": {"parts": {
+      "an empty place is offered": [{"key": "airdrop.tile-offered", "detail": "Hercules_Transport"}, {"key": "airdrop.tile-offered", "detail": "C295_Transport"}],
+      "the reason is given": [{"key": "airdrop.tile-refused-why", "detail": "Hercules_Transport"}, {"key": "airdrop.tile-refused-why", "detail": "C295_Transport"}]
+    }},
+    "2978": {"parts": {
+      "people form a caravan": [{"key": "airdrop.tile", "variant": "caravan", "detail": "Hercules_Transport"}, {"key": "airdrop.tile", "variant": "caravan", "detail": "C295_Transport"}],
+      "cargo waits at a depot": [{"key": "airdrop.tile", "variant": "depot", "detail": "Hercules_Transport"}, {"key": "airdrop.tile", "variant": "depot", "detail": "C295_Transport"}],
+      "a gift to a settlement": [{"key": "airdrop.tile", "variant": "gift", "detail": "Hercules_Transport"}, {"key": "airdrop.tile", "variant": "gift", "detail": "C295_Transport"}]
+    }},
     "2975": {"parts": {
       "the vehicle is weighed": [{"key": "vehicles.held-mass", "detail": "Hercules_Transport", "expect": {"kilograms": "> 100"}}, {"key": "vehicles.held-mass", "detail": "C295_Transport", "expect": {"kilograms": "> 100"}}],
       "the Hold tab shows": [{"key": "vehicle.hold-tab", "variant": "other", "detail": "Hercules_Transport"}, {"key": "vehicle.hold-tab", "variant": "other", "detail": "C295_Transport"}],

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    The C-130 and C-295 (potemkinvillager) also drop on the world map with D'thorga's airdrop: on an empty tile, to a convoy in radio reach,
+    or as a gift to a friendly settlement (Vehicles 0.172.0; docs/development/c130-airdrops-beside-ours.md, option D). Only with the player's
+    "Other authors' aircraft use D'thorga airdrops" setting, which starts off (the owner's card hd-world-drops of 22 Dec 2026: "Yes, behind
+    the C-17's setting"). Their author's own drops over a map are left alone: neither aircraft is given our flight (CompProperties_PhobosFlight),
+    and without it "Airdrop on" a map is never offered. No LAPES, for the same reason.
+
+    holdComps names both copies of the author's vehicle bay, as the loadouts do: Supplemental Framework swaps the C-130 mod's for its own at
+    start-up unless that is switched off. crewRoles names the crew stations that Vehicle Framework sees as plain seats, so they never jump.
+    jumpDoors and bundlesPerSecond are read only by a pass over a map, which these never make; they are the C-27J's.
+  -->
+
+  <!-- Loads up to 42,000 lb, 19,051 kg, by airdrop [P: Air Mobility Command's C-130 fact sheet]: the whole drop's figure, taken as one
+       platform's because its hold takes one vehicle [A]. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Hercules_Transport"]/modExtensions</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/Vehicles.VehicleDef[defName="Hercules_Transport"]</xpath>
+      <value>
+        <modExtensions />
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Vehicles.VehicleDef[defName="Hercules_Transport"]/modExtensions</xpath>
+    <value>
+      <li Class="Phobos.VehicleSystems.PhobosAirdropExtension">
+        <jumpDoors>2</jumpDoors>
+        <bundlesPerSecond>2</bundlesPerSecond>
+        <platforms>1</platforms>
+        <heaviestPlatformKg>19051</heaviestPlatformKg>
+        <holdComps>
+          <li>VTOLSupplemental.Roles.CompVehicleBay</li>
+          <li>C130Hercules.CompVehicleBay</li>
+        </holdComps>
+        <onlyWithStockSetting>true</onlyWithStockSetting>
+        <crewRoles>
+          <li>Loadmaster</li>
+        </crewRoles>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- Up to 8,000 kg in a single pass [P: Airbus's C295 page]: the whole pass's figure, taken as one platform's in the same way [A]. Its two
+       Anomaly upgrades each add an operator's station. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.VehicleDef[defName="C295_Transport"]/modExtensions</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/Vehicles.VehicleDef[defName="C295_Transport"]</xpath>
+      <value>
+        <modExtensions />
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Vehicles.VehicleDef[defName="C295_Transport"]/modExtensions</xpath>
+    <value>
+      <li Class="Phobos.VehicleSystems.PhobosAirdropExtension">
+        <jumpDoors>2</jumpDoors>
+        <bundlesPerSecond>2</bundlesPerSecond>
+        <platforms>1</platforms>
+        <heaviestPlatformKg>8000</heaviestPlatformKg>
+        <holdComps>
+          <li>VTOLSupplemental.Roles.CompVehicleBay</li>
+          <li>C130Hercules.CompVehicleBay</li>
+        </holdComps>
+        <onlyWithStockSetting>true</onlyWithStockSetting>
+        <crewRoles>
+          <li>Loadmaster</li>
+          <li>TargetingOperator</li>
+          <li>DetectionOperator</li>
+        </crewRoles>
+      </li>
+    </value>
+  </Operation>
+</Patch>

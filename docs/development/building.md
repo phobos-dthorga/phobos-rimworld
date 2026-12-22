@@ -322,7 +322,7 @@ Every HarmonyPatch attribute was read.
 | `CompUpgradeTree.PrerequisitesMet` | postfix | `Service/UpgradeAnyOf.cs`, `Service/UpgradeResearch.cs` |
 | `CompUpgradeTree.ResetUnlock` | prefix, finalizer | `Service/UpgradePricing.cs` |
 | `CompVehicleLauncher.CanLaunchWithCargoCapacity` | postfix | `Flight/FlightJourneys.cs`, `Service/Patches.cs`, `Sling/SlingPatches.cs` |
-| `CompVehicleLauncher.CanTarget` | postfix | `Flight/AircraftDestinations.cs` |
+| `CompVehicleLauncher.CanTarget` | postfix | `Airdrop/AirdropArrival.cs`, `Flight/AircraftDestinations.cs` |
 | `CompVehicleLauncher.FlightSpeed (getter)` | postfix | `Flight/FlightJourneys.cs`, `Service/CruiseHeightPatches.cs`, `Sling/SlingPatches.cs` |
 | `CompVehicleLauncher.FuelConsumptionWorldMultiplier (getter)` | postfix | `Service/CruiseHeightPatches.cs`, `Sling/SlingPatches.cs` |
 | `CompVehicleLauncher.Launch` | prefix | `Flight/EnemySkies.cs`, `Flight/FlightJourneys.cs` |

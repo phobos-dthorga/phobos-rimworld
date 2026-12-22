@@ -1299,11 +1299,12 @@ a world tile, as a gift to a friendly settlement, or to a convoy in radio reach.
   for each bundle, and a heavy drop rig (`Phobos_HeavyDropRig`) for each vehicle. With none, the drop is refused.
 - **A drop onto a map needs our flight on the aircraft** (`Phobos.VehicleSystems.CompProperties_PhobosFlight`; see the flight section).
   Drops onto a tile, a settlement or a convoy go through Vehicle Framework's own launch.
-- **Jumpers are everyone awake in a seat that does nothing** (passengers, a crew chief); drivers and gunners stay aboard.
+- **Jumpers are everyone awake in a seat that does nothing** (passengers, a crew chief); drivers and gunners stay aboard. **Name a crew
+  station that does nothing**, such as a loadmaster's, in `crewRoles`, or its people jump too (Framework 0.855.0).
 - **Vehicles drop from its hold**: our `CompProperties_PhobosHold` (see A hold for vehicles), or another mod's holder named in
-  `holdComps`. Only vehicles up to `heaviestPlatformKg` drop.
-- **Another author's aircraft drops on ours only with the player's setting** "Other authors' aircraft use D'thorga airdrops (the C-17)"
-  (off by default), when its extension sets `onlyWithStockSetting`.
+  `holdComps`. Only vehicles up to `heaviestPlatformKg` drop, and none with people inside unless the player's setting allows it.
+- **Another author's aircraft drops on ours only with the player's setting** "Other authors' aircraft use D'thorga airdrops (the C-17, C-130
+  and C-295)" (off by default), when its extension sets `onlyWithStockSetting`.
 
 From the Osprey (`mods/PhobosVehicles/Patches/Osprey/Airdrop_Osprey.xml`), which also gives it a hold:
 
@@ -1346,6 +1347,7 @@ Another author's aircraft with its own airdrop mode, from `mods/PhobosVehicles/M
 | `platforms` | Vehicles it drops on one pass, one after another (1, authored). |
 | `heaviestPlatformKg` | The heaviest vehicle it may drop on a platform, kilograms (9000). |
 | `holdComps` | Other mods' comps, by full type name, whose held vehicles are its hold; read by name, so no reference to that mod is needed (empty). |
+| `crewRoles` | (Framework 0.855.0) Keys of seats whose people never jump, for a crew station Vehicle Framework sees as a plain seat (empty). The C-130's is `Loadmaster`. |
 | `onlyWithStockSetting` | Another author's aircraft: it drops on ours only with the player's setting on (false). |
 | `stockModeComp` | Another author's own airdrop mode, replaced by ours while the setting is on: the comp's full type name (none: ours is offered beside the aircraft's other arrivals). |
 | `stockModeField` | That comp's field holding the mode (`mode`). |

@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.855.0] - 2026-12-22 - Draft
+
+The Framework's half of the C-130's and C-295's drops on the world map (docs/development/c130-airdrops-beside-ours.md), on the owner's card of 22 Dec 2026, "Yes, behind the C-17's setting"; D'thorga Vehicles 0.172.0 is the other half. No setting is added, removed or given a new default. One is renamed: "Other authors' aircraft use D'thorga airdrops (the C-17)" now reads "(the C-17, C-130 and C-295)".
+
+### Added
+
+- **The C-130 Hercules and C-295 can drop on the world map**, with "Other authors' aircraft use D'thorga airdrops" on (off by default) and D'thorga Vehicles: on an empty place, or as a gift to a friendly settlement.
+
+### Fixed
+
+- **An aircraft no longer flies out to drop a vehicle that has to stay in its hold.** One with people inside, or too heavy for the drop platform, is refused before launch, with the reason. A gift is offered only with a cargo parachute aboard.
+
+### For modders
+
+- **PhobosAirdropExtension has crewRoles**: the keys of seats whose people never jump, such as a loadmaster's. Vehicle Framework sees such a seat as a passenger's.
+- **An aircraft whose own framework refuses a tile with no map may still be sent there to drop**, where our airdrop is on offer.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.854.1] - 2026-12-22 - Draft
 
 The Framework's half of fault HD1 (docs/development/c130-airdrops-beside-ours.md), on the owner's card of 22 Dec 2026, "Weigh it and show it"; D'thorga Vehicles 0.171.1 is the other half. No setting is added, removed or given a new default.
