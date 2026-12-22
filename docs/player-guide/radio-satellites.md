@@ -43,6 +43,8 @@ world map**, or from a home's **Launch** tab on the world map.
   which silo it is kept to, or remove it.
 - **Pads**: every silo, and every boat with a satellite in a launch tube, as a tile grouped by place. Each has lights for being placed,
   loaded, fuelled, powered and under open sky, with the first problem in words; what it holds, or **empty**; and the time to its next launch.
+- **Strike and interceptor silos are there too** (from Radio 0.539.0). An interceptor silo's tile names the radar it fires on, and says **no
+  radar** when nothing watches your sky. It fires by itself, so there is nothing to plan.
 - **The Launch tab** on the world map lists a home's pads with their worst light and the time to the next launch. A satellite's tab gives
   its battery and about how many days until it wears out.
 
@@ -81,6 +83,23 @@ On the world map, choose **Plan a launch** in launch control (on a colony's map,
   for the same time tomorrow.
 - **A plan kept to a silo that holds something else turns amber** and says what is in there. **Move to silo 4** (or whichever holds the right
   one) puts it right; the satellite's path does not change, since every silo of a home launches from the same place.
+
+### Planning a strike
+
+With a [strike silo](radar.md#silos-our-own-missile-and-a-missile-defence), the first step offers **Satellite** or **Strike**.
+
+1. **What for**: choose **Strike**.
+2. **What**: the missile, with how far it reaches and how many are loaded, and which silo it goes from.
+3. **Where to**: click a town or camp on the flat map, or **Choose on the globe**. The ring is how far the missile reaches. You see the
+   distance, when it lands, and **how long before that their radar sees it**. Only industrial or more advanced towns with a radio have one.
+4. **When**: the time, and how long it may wait. **Plan it** asks first if the strike would start a war.
+
+- **It never leaves by itself.** At its time people are called to the silo to turn their launch keys: two, or one with **Two keys to
+  launch a strike** off. Sleepers are woken; drafted people are not called. **Keep someone fit and undrafted at home.**
+- **It waits for them for as long as you set**, at least 2 hours. After that it waits for the same time the next day.
+- **Stand down** at the silo stops it and keeps the plan. Click the plan on the timeline to change or remove it.
+- **If the target makes peace with you first**, the strike waits until you press **Strike anyway**.
+- **A submarine's missiles** are still launched from her own buttons.
 
 **While a satellite is over two stations, they talk through it**, however far apart. That includes a convoy beyond every horizon, and [a call to a far town](radio-people.md#calling-other-factions). Satellites in sight of each other pass calls on.
 

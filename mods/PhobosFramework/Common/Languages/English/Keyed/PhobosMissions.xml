@@ -28,4 +28,14 @@
   <PhobosMission_PadTakenDown>The silo kept for the planned launch of a {KIND} is gone. Any silo at {PLACE} that holds one launches it now.</PhobosMission_PadTakenDown>
   <PhobosMission_HomeGone>The planned launch of a {KIND} was dropped: the place it was to go from is gone.</PhobosMission_HomeGone>
   <PhobosMission_HullGone>The planned launch of a {KIND} was dropped: {PLACE} is no longer yours.</PhobosMission_HullGone>
+
+  <!-- A strike planned for a time (Framework 0.850.0; LC23): {TARGET} is the town or camp it is aimed at. -->
+  <PhobosMission_LetterStrike>The time you planned to launch a {KIND} at {TARGET} from {PLACE} is in {HOURS} hours. It does not leave by itself: people are called to the silo then to turn their launch keys ({KEYS} needed), and it waits for them for up to {LIMIT} hours.\n\n{STANDING}</PhobosMission_LetterStrike>
+  <PhobosMission_StrikeTime>It is time for the strike you planned on {TARGET} from {PLACE}. {WHY} It waits for up to {LIMIT} hours.</PhobosMission_StrikeTime>
+  <PhobosMission_KeysWaited>{PAD} is ready, and waits for its launch keys: {TURNED} of {NEEDED} turned.</PhobosMission_KeysWaited>
+  <PhobosMission_KeysElsewhere>The launch keys are being turned at {PAD}.</PhobosMission_KeysElsewhere>
+  <PhobosMission_KeysLate>The launch keys were not turned in time.</PhobosMission_KeysLate>
+  <PhobosMission_WouldStartWar>{FACTION} are not our enemies now, and this strike would start a war. Agree to it in launch control, or remove the plan.</PhobosMission_WouldStartWar>
+  <PhobosMission_TargetGone>The strike planned on {TARGET} was called off: nothing is left there.</PhobosMission_TargetGone>
+  <PhobosMission_TargetNotTheirs>The strike planned on {TARGET} was called off: no other faction holds it now.</PhobosMission_TargetNotTheirs>
 </LanguageData>

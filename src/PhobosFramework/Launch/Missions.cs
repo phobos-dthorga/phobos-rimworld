@@ -37,6 +37,8 @@ public class PhobosMissionKindDef : Def
 public static class PhobosMissionKindDefOf
 {
     public static PhobosMissionKindDef PhobosMission_Orbit = null!;
+    /// <summary>Striking a place (Framework 0.850.0, LC23).</summary>
+    public static PhobosMissionKindDef PhobosMission_Strike = null!;
     static PhobosMissionKindDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(PhobosMissionKindDefOf));
 }
 
@@ -167,8 +169,33 @@ public class MissionWorker
     /// <summary>Launches it from a point that holds the package and is ready; false when nothing went.</summary>
     public virtual bool Launch(PhobosMission mission, IPhobosLaunchPoint point) => point.LaunchFor(mission);
 
+    /// <summary>The least time a mission of this kind may be held, in hours, whatever limit it was given: 0 unless something must happen first (Framework 0.850.0).</summary>
+    public virtual int LeastHoldHours => 0;
+
+    /// <summary>How long a mission may be held, in hours: its own limit, never under its kind's least.</summary>
+    public int HoldHours(PhobosMission mission) => Math.Max(mission.holdLimitHours, LeastHoldHours);
+
+    /// <summary>
+    /// How the mission stands at a look once its time has come (Framework 0.850.0): as <see cref="Look"/> says, unless a kind must do something before it
+    /// may launch, such as calling for keys; it then says what it waits on, and the mission is held. <paramref name="withinLimit"/>: whether it may still
+    /// be held after this look.
+    /// </summary>
+    public virtual MissionStanding AtTime(PhobosMission mission, bool withinLimit) => Look(mission);
+
+    /// <summary>Why a mission can never go any more, as a sentence, so it is dropped and said (Framework 0.850.0); null while it can.</summary>
+    public virtual string? Ended(PhobosMission mission) => null;
+
+    /// <summary>The letter before a mission's time (Framework 0.850.0).</summary>
+    public virtual TaggedString LetterText(PhobosMission mission, float hours, MissionStanding standing) =>
+        (mission.order ? "PhobosMission_LetterOrdered" : "PhobosMission_Letter").Translate(mission.item!.label.Named("KIND"), mission.Place.Named("PLACE"),
+            hours.ToString("0.#").Named("HOURS"), standing.Says.Named("STANDING"), HoldHours(mission).Named("LIMIT"));
+
+    /// <summary>The message as a hold begins (Framework 0.850.0).</summary>
+    public virtual TaggedString HoldBeginsText(PhobosMission mission, MissionStanding standing) =>
+        "PhobosMission_HoldBegins".Translate(mission.item!.label.Named("KIND"), mission.Place.Named("PLACE"), standing.Says.Named("WHY"), HoldHours(mission).Named("LIMIT"));
+
     /// <summary>How the mission stands now.</summary>
-    public MissionStanding Look(PhobosMission mission)
+    public virtual MissionStanding Look(PhobosMission mission)
     {
         List<IPhobosLaunchPoint> points = mission.Points();
         NamedArgument place = mission.Place.Named("PLACE"), kind = (mission.item?.label ?? "?").Named("KIND");
@@ -246,9 +273,28 @@ public sealed class WorldComponent_PhobosMissions : WorldComponent
 
     void Sort() => missions.SortBy(static mission => mission.tick);
 
+    /// <summary>The planned strike whose keys are to be turned at a panel now, or null (Framework 0.850.0, LC23b).</summary>
+    public PhobosStrikeMission? StrikeWaitingAt(Thing panel)
+    {
+        for (int i = 0; i < missions.Count; i++)
+            if (missions[i] is PhobosStrikeMission strike && strike.WaitsAt(panel)) return strike;
+        return null;
+    }
+
+    /// <summary>A strike's keys were turned and its missile left: its plan is done.</summary>
+    internal void Struck(PhobosStrikeMission strike, IPhobosLaunchPoint from)
+    {
+        missions.Remove(strike);
+        if (Seen.Wants("framework.mission-launch", from.Owner, "strike"))
+            Seen.Note("framework.mission-launch", from.Owner, strike.item!.label + " from " + from.PadName + " at " + strike.TargetName, "strike",
+                new[] { new KeyValuePair<string, double>("keys", strike.Turned.Count) });
+    }
+
     /// <summary>Keeps a mission to one pad; null lets any pad of its home or hull serve.</summary>
     public void Pin(PhobosMission mission, IPhobosLaunchPoint? point)
     {
+        // Keys called for at another silo are turned back.
+        (mission as PhobosStrikeMission)?.TurnBack();
         mission.pinned = point?.Owner;
         mission.pinnedSlot = point?.Slot ?? 0;
         mission.unpinnedHeld = null;
@@ -285,6 +331,11 @@ public sealed class WorldComponent_PhobosMissions : WorldComponent
     static bool StillStands(PhobosMission mission)
     {
         if (mission.item == null || mission.kind == null) return false;
+        if (mission.kind.Worker.Ended(mission) is { } ended)
+        {
+            Messages.Message(ended, At(mission, null), MessageTypeDefOf.NeutralEvent, false);
+            return false;
+        }
         if (mission.hull != null)
         {
             if (!mission.hull.Destroyed && mission.hull.Faction == Faction.OfPlayer) return true;
@@ -311,9 +362,7 @@ public sealed class WorldComponent_PhobosMissions : WorldComponent
         mission.lettered = true;
         MissionStanding standing = mission.kind!.Worker.Look(mission);
         Find.LetterStack.ReceiveLetter("PhobosMission_LetterLabel".Translate(Kind(mission)),
-            (mission.order ? "PhobosMission_LetterOrdered" : "PhobosMission_Letter").Translate(Kind(mission), mission.Place.Named("PLACE"),
-                ((mission.tick - now) / (float)GenDate.TicksPerHour).ToString("0.#").Named("HOURS"), standing.Says.Named("STANDING"),
-                mission.holdLimitHours.Named("LIMIT")),
+            mission.kind.Worker.LetterText(mission, (mission.tick - now) / (float)GenDate.TicksPerHour, standing),
             LetterDefOf.NeutralEvent, At(mission, standing.Point));
         if (Seen.Wants("framework.mission-letter", standing.Point?.Owner)) Seen.Note("framework.mission-letter", standing.Point?.Owner, mission.item!.label);
     }
@@ -322,10 +371,10 @@ public sealed class WorldComponent_PhobosMissions : WorldComponent
     {
         if (now < mission.tick) return;
         MissionWorker worker = mission.kind!.Worker;
-        MissionStanding standing = mission.order ? worker.Look(mission) : default;
+        long limit = (long)worker.HoldHours(mission) * GenDate.TicksPerHour;
+        MissionStanding standing = mission.order ? worker.AtTime(mission, now - mission.tick < limit) : default;
         bool ready = mission.order && standing.State == MissionPads.Ready;
-        (MissionStep step, long time, long held) = MissionRule.Look(now, mission.tick, mission.order, ready, mission.heldSince,
-            (long)mission.holdLimitHours * GenDate.TicksPerHour, GenDate.TicksPerDay);
+        (MissionStep step, long time, long held) = MissionRule.Look(now, mission.tick, mission.order, ready, mission.heldSince, limit, GenDate.TicksPerDay);
         if (step == MissionStep.Launch)
         {
             // What the pad is called is read before the launch, which may change what it holds.
@@ -341,7 +390,7 @@ public sealed class WorldComponent_PhobosMissions : WorldComponent
             // Its checks passed and it still did not go: held like any other, so it is said and never lost.
             FrameworkMod.Logger.Info($"A planned launch of {mission.item!.defName} from {pad} did not go, though nothing held it.");
             standing = new MissionStanding(MissionPads.Blocked, standing.Point, "PhobosMission_DidNotGo".Translate(pad.CapitalizeFirst().Named("PAD")).Resolve());
-            (step, time, held) = MissionRule.Look(now, mission.tick, mission.order, false, mission.heldSince, (long)mission.holdLimitHours * GenDate.TicksPerHour, GenDate.TicksPerDay);
+            (step, time, held) = MissionRule.Look(now, mission.tick, mission.order, false, mission.heldSince, limit, GenDate.TicksPerDay);
         }
         if (time != mission.tick) mission.lettered = false;
         mission.tick = time;
@@ -349,12 +398,13 @@ public sealed class WorldComponent_PhobosMissions : WorldComponent
         string? key = step switch
         {
             MissionStep.BeginHold => "PhobosMission_HoldBegins",
-            MissionStep.GiveUp => mission.holdLimitHours > 0 ? "PhobosMission_GaveUp" : "PhobosMission_DidNotWait",
+            MissionStep.GiveUp => limit > 0 ? "PhobosMission_GaveUp" : "PhobosMission_DidNotWait",
             MissionStep.HoldAnotherDay => "PhobosMission_StillHeld",
             _ => null,
         };
         if (key == null) return;
-        Messages.Message(key.Translate(Kind(mission), mission.Place.Named("PLACE"), standing.Says.Named("WHY"), mission.holdLimitHours.Named("LIMIT")),
+        Messages.Message(step == MissionStep.BeginHold ? worker.HoldBeginsText(mission, standing)
+                : key.Translate(Kind(mission), mission.Place.Named("PLACE"), standing.Says.Named("WHY"), worker.HoldHours(mission).Named("LIMIT")),
             At(mission, standing.Point), step == MissionStep.BeginHold ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.NegativeEvent, false);
         if (Seen.Wants("framework.mission-hold", standing.Point?.Owner, step.ToString()))
             Seen.Note("framework.mission-hold", standing.Point?.Owner, mission.item!.label + ": " + standing.Says, step.ToString());

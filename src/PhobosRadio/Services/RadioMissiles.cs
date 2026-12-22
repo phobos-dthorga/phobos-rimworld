@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework.Launch;
+using Phobos.Framework.Rules;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -26,6 +28,7 @@ public static class RadioMissiles
     {
         RadarTargets.Register(new Targets());
         MissileDefence.Holds = Holds;
+        MissileDefence.RadarOn = RadarOn;
         // A boat's tube puts a small satellite up as our silo does (Signals and Society 0.516.0; TB19).
         OrbitLoads.PutUp = Satellites.LaunchFromTube;
         OrbitLoads.PutUpAimed = Satellites.LaunchFromTubeAimed;
@@ -43,6 +46,24 @@ public static class RadioMissiles
             if (contact.Key == key && !contact.Ais) return true;
         return false;
     }
+
+    /// <summary>A radar that gives this map its picture now, by name, for an interceptor silo's lamp and tile (Radio 0.539.0; LC23d in
+    /// docs/development/launch-control.md); null while nothing watches its sky.</summary>
+    static string? RadarOn(Map map)
+    {
+        if (map.GetComponent<MapComponent_PhobosRadar>() is not { AnyEyes: true } picture) return null;
+        return picture.Watching().FirstOrDefault()?.parent.LabelShort ?? "PhobosLaunchCtl_RadarElsewhere".Translate().Resolve();
+    }
+
+    /// <summary>
+    /// How many ticks before it lands the target's own radar would see a missile of ours (Radio 0.539.0; LC23c): null for a place with no radar, which is
+    /// any but an industrial or more advanced town with a radio, as the towns that report flights to us are judged. 0: it has one, and never sees it. The
+    /// town's radar is taken to reach <see cref="TownRadarReports.TownRadarTiles"/> tiles against an aircraft [A], as other factions' sites are written.
+    /// </summary>
+    public static int? WarningAt(PlanetTile target, PhobosLaunchLoadExtension figures, double groundKm) =>
+        Find.WorldObjects.SettlementAt(target) is { } town && TownRadarReports.HasRadar(town)
+            ? MissileWarningRule.Ticks(groundKm, figures.FlightTicks(groundKm), share => figures.HeightKm(groundKm, share), TownRadarReports.TownRadarTiles, MissileSquareMetres)
+            : null;
 
     sealed class Targets : IRadarTargetSource
     {

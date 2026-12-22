@@ -144,17 +144,27 @@ public sealed class LaunchBoard
             foreach (ThingComp comp in owner.AllComps)
                 if (comp is IPhobosLaunchNeeds need && meters.Count < KitPadTile.MostMeters)
                     meters.Add(new KitTileMeter("PhobosLaunchCtl_Propellant".Translate().Resolve(), need.Share, need.Ready ? KitColours.Good : KitColours.Caution, need.ShortSays()));
-        string? foot = null;
+        // An interceptor silo serves no plan (LC23d): it says it fires by itself, and which radar it waits on.
+        string? foot = null, radar = null;
+        if (point is CompPhobosLaunchBay { Props.loads: LaunchLoadKind.Intercept } bay)
+        {
+            foot = (bay.ReadyToIntercept && MissileDefence.Waiting(bay.parent.Map) == null ? "PhobosLaunchCtl_InterceptReady" : "PhobosLaunchCtl_InterceptNotReady").Translate().Resolve();
+            radar = MissileDefence.RadarOn?.Invoke(bay.parent.Map);
+            pills.Add(radar != null ? new KitTilePill(radar, KitColours.Quiet) : new KitTilePill("PhobosLaunchCtl_NoRadar".Translate().Resolve(), KitColours.Caution));
+            if (Seen.Wants("radio.launch-control-defence", bay.parent, radar != null ? "radar" : "none"))
+                Seen.Note("radio.launch-control-defence", bay.parent, foot + " " + radar, radar != null ? "radar" : "none");
+        }
         KitCountdown? countdown = null;
         if (next != null)
         {
             int toGame = Find.TickManager.TicksGame - (int)nowAbs;
-            foot = SiloLines.Package(next.item, next.fitted).CapitalizeFirst();
+            foot = SiloLines.Goes(next).CapitalizeFirst();
             countdown = next.heldSince >= 0
                 ? new KitCountdown((int)(next.tick + toGame), pad.Standing?.Says, (int)(next.heldSince + toGame), (int)(next.heldSince + (long)next.holdLimitHours * GenDate.TicksPerHour + toGame))
                 : new KitCountdown((int)(next.tick + toGame));
         }
-        string tip = point.PadName.CapitalizeFirst() + (mismatch != null ? "\n\n" + mismatch : "") + (pad.Standing is { } stands ? "\n\n" + stands.Says : "");
+        string tip = point.PadName.CapitalizeFirst() + (mismatch != null ? "\n\n" + mismatch : "") + (pad.Standing is { } stands ? "\n\n" + stands.Says : "")
+            + (radar != null ? "\n\n" + "PhobosLaunchCtl_InterceptRadar".Translate(radar.Named("RADAR")).Resolve() : "");
         return new KitPadTile(point.PadName.CapitalizeFirst(), point.Held?.uiIcon ?? point.Owner.def.uiIcon, lamps, meters, pills, foot ?? "PhobosLaunchCtl_NoMission".Translate().Resolve(), tip)
         {
             Countdown = countdown,

@@ -5,6 +5,29 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.539.0] - 2026-12-22 - Draft
+
+Slice lc-s6 of launch control (docs/development/launch-control.md, LC23), on the owner's go of 22 Dec 2026, with D'thorga Framework 0.850.0,
+which this version needs. No setting is added, removed or given a new default.
+
+### Added
+
+- **Plan a missile strike in launch control.** Choose Strike in the first step, then the missile, the target and the time. At its time people
+  are called to the silo to turn their launch keys; it never leaves by itself.
+- **See what a strike would do before you plan it**: how far the missile reaches, how long it flies, and how long before it lands the
+  target's radar sees it. Pick the target on the flat map or the globe.
+- **Interceptor silos show the radar they fire on**, or that they have none.
+- **Strike and interceptor silos have a Launch control button.**
+
+### Fixed
+
+- **Launch at the window can be switched off again**, for a planned launch and for a new one, and so can the talk and data of a planned
+  place.
+
+### Save compatibility
+
+- Safe to update mid-game. Remove any planned strike before going back to an older version, which does not know them.
+
 ## [0.538.1] - 2026-12-22 - Draft
 
 Small savings from the owner's recording of 22 Dec 2026 (docs/development/performance-savings.md, round five). No setting is added, removed

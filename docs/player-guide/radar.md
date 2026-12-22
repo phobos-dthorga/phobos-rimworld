@@ -273,6 +273,8 @@ plan and a working two-way radio to fly into one.
   far and how long. **Any faction's town or camp**, within the missile's reach. **Striking a faction you are not at war with starts a
   war**: the pointer warns you, and when the missile lands they become your enemy, as attacking their town would. A camp can be struck
   only while your people have its map open.
+- **Plan a strike for a time** in [launch control](radio-satellites.md#planning-a-strike): it shows how far, how long, and how much warning
+  the target would have. **It never leaves by itself**: people are called to turn their keys.
 - **The missile flies by honest sums**: about 7 minutes plus 2.3 for each 1,000 km, game time, so a strike at 3,000 km lands in about
   14 game minutes. You can follow it on the world map, and your radar sees it climb.
 - **What it does**: on an open map, a high-explosive warhead bursts in the map's middle, the game's bomb damage out to 8 cells.
@@ -314,7 +316,7 @@ plan and a working two-way radio to fly into one.
 - **Two keys** (setting **Two keys to launch a strike**, D'thorga Framework, General page, on by default): pressing Fire at a strike
   silo calls the two nearest colonists who are awake, calm and willing to do violence; the missile goes once both have turned their
   keys, and **Stand down** calls it off. A submarine fires only with two such people aboard. Interceptors still fire by themselves.
-  Off, a strike fires on your order alone.
+  Off, a strike fires on your order alone, and **a strike planned for a time still needs one**.
 - **Launch smoke** and **Launch backblasts hurt people** (D'thorga Framework, General page) apply as to every launch.
 
 ## Seeing over the horizon

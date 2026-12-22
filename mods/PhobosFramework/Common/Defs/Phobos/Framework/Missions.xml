@@ -10,4 +10,14 @@
     <workerClass>Phobos.Framework.Launch.MissionWorker_Orbit</workerClass>
     <letterHours>2</letterHours>
   </Phobos.Framework.Launch.PhobosMissionKindDef>
+
+  <!-- A strike planned for a time (Framework 0.850.0, LC23): people turn their launch keys at its time, or it does not go. -->
+  <Phobos.Framework.Launch.PhobosMissionKindDef>
+    <defName>PhobosMission_Strike</defName>
+    <label>strike</label>
+    <description>A missile launched at a town or camp at a planned time, once its launch keys are turned.</description>
+    <missionClass>Phobos.Framework.Launch.PhobosStrikeMission</missionClass>
+    <workerClass>Phobos.Framework.Launch.MissionWorker_Strike</workerClass>
+    <letterHours>2</letterHours>
+  </Phobos.Framework.Launch.PhobosMissionKindDef>
 </Defs>

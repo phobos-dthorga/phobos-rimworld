@@ -4,6 +4,40 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.850.0] - 2026-12-22 - Draft
+
+Slice lc-s6 of launch control (docs/development/launch-control.md, LC23a to LC23d), on the owner's go of 22 Dec 2026; D'thorga Signals and
+Society 0.539.0 shows it. That a planned strike always needs its keys is the owner's (card lc-strike-missions); the rest is the agent's. No
+setting is added, removed or given a new default.
+
+### Added
+
+- **A strike can be planned for a time, and never leaves by itself.** At its time people are called to the silo to turn their launch keys:
+  two, or one with "Two keys to launch a strike" off. Sleepers are woken, and drafted people are not called.
+- **A planned strike waits for its keys** for as long as you allow, and at least two hours. After that it waits for the same time the next
+  day. Stand down at the silo stops it and keeps the plan.
+- **A strike that would start a war is held until you agree to it**, also when the target makes peace with you after you planned it.
+
+### Changed
+
+- **An interceptor silo says when no radar watches your sky.** Without one it cannot fire.
+
+### Fixed
+
+- **A decoy missile no longer warns that it starts a war.** It never did; it only costs goodwill.
+
+### For modders
+
+- **New in Phobos.Framework.Launch**: PhobosStrikeMission, MissionWorker_Strike and IPhobosStrikePoint; TwoKeys.NeededPlanned, HereRefusal
+  and CallPlanned; MissileDefence.RadarOn; MissileOrders.WouldStartWar for one missile, and Pick with a choice to stay on the world map.
+- **A MissionWorker may say more**: LeastHoldHours, AtTime, Ended, LetterText and HoldBeginsText, and Look can be overridden.
+- **Phobos.Framework.Rules.MissileWarningRule**: how long before it lands a radar sees a missile.
+- **A launch bay's checks have two more ids**, Keys for a strike silo and Radar for an interceptor silo.
+
+### Save compatibility
+
+- Safe to update mid-game. Remove any planned strike before going back to an older version, which does not know them.
+
 ## [0.849.0] - 2026-12-22 - Draft
 
 Built as slice wl-s1 of world lines (docs/development/world-lines.md), on the owner's request of 22 Dec 2026: "It really needs to make use of the vehicles, aircraft, boats,

@@ -29,6 +29,11 @@ public static class SiloLines
     static string Parts(IEnumerable<string> parts) =>
         parts.Select(static name => DefDatabase<PhobosBuildingUpgradeDef>.GetNamedSilentFail(name)?.label ?? name).ToCommaList(useAnd: true);
 
+    /// <summary>What a mission sends up, in a few words: the package, and for a strike where it is aimed (Radio 0.539.0).</summary>
+    public static string Goes(PhobosMission mission) => mission is PhobosStrikeMission strike
+        ? "PhobosLaunchCtl_StrikeGoes".Translate(Package(strike.item, strike.fitted).Named("KIND"), strike.TargetName.Named("TARGET")).Resolve()
+        : Package(mission.item, mission.fitted);
+
     /// <summary>What a silo holds, and what it takes where that is not any satellite.</summary>
     public static string Contents(Building silo)
     {

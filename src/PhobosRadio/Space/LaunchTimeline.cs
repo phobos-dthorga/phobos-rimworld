@@ -69,13 +69,14 @@ public sealed class LaunchTimeline
         var holds = new List<KitTimeHold>();
         foreach (PhobosMission mission in WorldComponent_PhobosMissions.Current?.Missions.OrderBy(static mission => mission.tick) ?? Enumerable.Empty<PhobosMission>())
         {
-            int at = (int)(mission.tick + toGame), tail = mission.holdLimitHours > 0 ? at + mission.holdLimitHours * GenDate.TicksPerHour : -1;
-            string what = SiloLines.Package(mission.item, mission.fitted).CapitalizeFirst() + ", " + mission.Place;
+            int limit = mission.kind?.Worker.HoldHours(mission) ?? mission.holdLimitHours;
+            int at = (int)(mission.tick + toGame), tail = limit > 0 ? at + limit * GenDate.TicksPerHour : -1;
+            string what = SiloLines.Goes(mission).CapitalizeFirst() + ", " + mission.Place;
             marks.Add(new KitTimeMark(at, mission.order ? KitColours.Good : KitColours.Quiet, what, tail));
             if (mission.heldSince >= 0 && mission.kind != null)
             {
                 int held = (int)(mission.heldSince + toGame);
-                holds.Add(new KitTimeHold(held, held + mission.holdLimitHours * GenDate.TicksPerHour, mission.kind.Worker.Look(mission).Says));
+                holds.Add(new KitTimeHold(held, held + limit * GenDate.TicksPerHour, mission.kind.Worker.Look(mission).Says));
             }
             Missions.Add(mission);
         }

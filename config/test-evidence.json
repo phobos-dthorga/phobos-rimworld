@@ -992,6 +992,13 @@
     "2950": ["radio.launch-control-tab"],
     "2951": ["framework.line-machines"],
     "2952": ["framework.line-stuck"],
+    "2953": {"parts": {
+      "Plan it": ["radio.strike-planned"],
+      "two people are called": ["framework.strike-keys-called"],
+      "the missile leaves only once both keys are turned": [{"key": "framework.mission-launch", "variant": "strike", "expect": {"keys": ">= 1"}}]
+    }},
+    "2954": [{"key": "radio.strike-aimed", "expect": {"km": "> 0", "flightTicks": "> 0"}}],
+    "2955": {"parts": {"names the radar it fires on": [{"key": "radio.launch-control-defence", "variant": "radar"}], "with the radar off": [{"key": "radio.launch-control-defence", "variant": "none"}]}},
     "2947": [{"key": "framework.bund-held", "expect": {"cells": "> 0"}}],
     "2862": [{"key": "vehicles.loose-gathered", "variant": "Digging", "expect": {"kg": "> 0", "grabTicks": "120..120"}}],
     "2863": ["vehicles.tool-quick-swapped"],

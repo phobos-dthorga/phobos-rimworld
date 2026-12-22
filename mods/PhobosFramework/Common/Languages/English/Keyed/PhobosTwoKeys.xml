@@ -9,4 +9,11 @@
   <PhobosTwoKeys_CancelLabel>Stand down</PhobosTwoKeys_CancelLabel>
   <PhobosTwoKeys_CancelDesc>Call off the launch ordered here. Keys already turned are turned back.</PhobosTwoKeys_CancelDesc>
   <PhobosTwoKeys_Cancelled>The launch is called off.</PhobosTwoKeys_Cancelled>
+
+  <!-- A strike planned for a time (Framework 0.850.0; launch control, LC23b). -->
+  <PhobosTwoKeys_TooFew>Two people must turn their keys, and fewer than two here are fit, calm and willing to do violence.</PhobosTwoKeys_TooFew>
+  <PhobosTwoKeys_Coming>On the way to turn a launch key: {PEOPLE}. Keys turned: {TURNED} of {NEEDED}.</PhobosTwoKeys_Coming>
+  <PhobosTwoKeys_OneShort>Another person is needed.</PhobosTwoKeys_OneShort>
+  <PhobosTwoKeys_NobodyPlanned>Nobody can come to turn a launch key ({NEEDED} needed): it takes someone fit, calm, not drafted and willing to do violence who can reach the silo.</PhobosTwoKeys_NobodyPlanned>
+  <PhobosTwoKeys_PlanStoodDown>The strike planned on {TARGET} is stood down. Its plan stays in launch control: switch it on again there, or remove it.</PhobosTwoKeys_PlanStoodDown>
 </LanguageData>

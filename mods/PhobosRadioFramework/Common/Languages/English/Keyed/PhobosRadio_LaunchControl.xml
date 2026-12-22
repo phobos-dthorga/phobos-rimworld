@@ -51,4 +51,40 @@
   <PhobosLaunchCtl_Tab>Launch</PhobosLaunchCtl_Tab>
   <PhobosLaunchCtl_TabOpen>Open launch control</PhobosLaunchCtl_TabOpen>
   <PhobosLaunchCtl_TabWornIn>Wears out in about {DAYS} days</PhobosLaunchCtl_TabWornIn>
+
+  <!-- A strike (Radio 0.539.0; LC23): the same four steps, a missile and a target. {TARGET} is a town or a camp, {STRIKE} is "missile at town". -->
+  <PhobosLaunchCtl_ForSatellite>Satellite</PhobosLaunchCtl_ForSatellite>
+  <PhobosLaunchCtl_ForStrike>Strike</PhobosLaunchCtl_ForStrike>
+  <PhobosLaunchCtl_NoStrikeSilo>You have no strike silo to plan a strike from.</PhobosLaunchCtl_NoStrikeSilo>
+  <PhobosLaunchCtl_StrikeNote>Plan a missile strike on another faction's town or camp: choose the missile, the target, and the time. It never leaves by itself. At its time people are called to the silo to turn their launch keys ({KEYS} needed).</PhobosLaunchCtl_StrikeNote>
+  <PhobosLaunchCtl_StrikeWhatNote>Choose the missile and where it goes from. How far each reaches is beside its name.</PhobosLaunchCtl_StrikeWhatNote>
+  <PhobosLaunchCtl_Km>{KM} km</PhobosLaunchCtl_Km>
+  <PhobosLaunchCtl_StrikePick>Click a target on the map, or choose one on the globe.</PhobosLaunchCtl_StrikePick>
+  <PhobosLaunchCtl_StrikePickFirst>Choose a target first.</PhobosLaunchCtl_StrikePickFirst>
+  <PhobosLaunchCtl_StrikeAt>Target: {TARGET}</PhobosLaunchCtl_StrikeAt>
+  <PhobosLaunchCtl_StrikeOnGlobe>Choose on the globe</PhobosLaunchCtl_StrikeOnGlobe>
+  <PhobosLaunchCtl_StrikeFlight>{KM} km away. Lands {TIME} after launch.</PhobosLaunchCtl_StrikeFlight>
+  <PhobosLaunchCtl_Warning>Their radar sees it about {MINUTES} minutes before it lands.</PhobosLaunchCtl_Warning>
+  <PhobosLaunchCtl_WarningNever>They have a radar, but it does not see this missile coming.</PhobosLaunchCtl_WarningNever>
+  <PhobosLaunchCtl_WarningNone>They have no radar there, so nothing warns them.</PhobosLaunchCtl_WarningNone>
+  <PhobosLaunchCtl_WarningTip>Only the target's own radar is counted. An industrial or more advanced town with a radio is taken to have one. It sees a missile once it rises above the horizon, so one that flies high is seen sooner than one that flies low.</PhobosLaunchCtl_WarningTip>
+  <PhobosLaunchCtl_StrikeHours>Launches at {HOUR}:00, lands about {LANDS}:00</PhobosLaunchCtl_StrikeHours>
+  <PhobosLaunchCtl_StrikeHoldTip>How long the strike waits for its silo and its launch keys once its time comes. After that it waits for the same time the next day.</PhobosLaunchCtl_StrikeHoldTip>
+  <PhobosLaunchCtl_StrikeOrder>Call for the keys</PhobosLaunchCtl_StrikeOrder>
+  <PhobosLaunchCtl_StrikeOrderTip>On: at its time people are called to the silo to turn their launch keys, and the missile leaves once they have. Before that, colonists load one if no silo there holds it. Off: only a letter comes, and you order the strike at the silo yourself.</PhobosLaunchCtl_StrikeOrderTip>
+  <PhobosLaunchCtl_StrikeKeys>Launch keys needed: {KEYS}. People who are asleep are woken for it. Drafted people are not called.</PhobosLaunchCtl_StrikeKeys>
+  <PhobosLaunchCtl_StrikePlanned>A strike on {TARGET} is planned.</PhobosLaunchCtl_StrikePlanned>
+  <PhobosLaunchCtl_WarAsk>{FACTION} are not our enemies now. This strike will start a war with them. Do you agree?</PhobosLaunchCtl_WarAsk>
+  <PhobosLaunchCtl_StrikeAnyway>Strike anyway</PhobosLaunchCtl_StrikeAnyway>
+  <PhobosLaunchCtl_StrikeSiloTip>Which silo the strike goes from. Changing it turns back any launch key already turned.</PhobosLaunchCtl_StrikeSiloTip>
+  <PhobosLaunchCtl_StrikeGoes>{KIND} at {TARGET}</PhobosLaunchCtl_StrikeGoes>
+  <PhobosLaunchCtl_StrikeLine>{STRIKE}, from {PLACE}, in {HOURS} hours</PhobosLaunchCtl_StrikeLine>
+  <PhobosLaunchCtl_StrikeLineHeld>{STRIKE}, from {PLACE}: waiting, for {HOURS} more hours at most</PhobosLaunchCtl_StrikeLineHeld>
+
+  <!-- Interceptor silos on the board (Radio 0.539.0; LC23d). {RADAR} is the radar that watches this sky. -->
+  <PhobosLaunchCtl_InterceptReady>Ready. Fires by itself.</PhobosLaunchCtl_InterceptReady>
+  <PhobosLaunchCtl_InterceptNotReady>Not ready</PhobosLaunchCtl_InterceptNotReady>
+  <PhobosLaunchCtl_NoRadar>no radar</PhobosLaunchCtl_NoRadar>
+  <PhobosLaunchCtl_RadarElsewhere>radar picture</PhobosLaunchCtl_RadarElsewhere>
+  <PhobosLaunchCtl_InterceptRadar>It fires on what this radar sees: {RADAR}.</PhobosLaunchCtl_InterceptRadar>
 </LanguageData>

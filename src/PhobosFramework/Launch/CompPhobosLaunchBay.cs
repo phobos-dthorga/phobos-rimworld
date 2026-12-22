@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Phobos.Framework.Space;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -41,12 +42,13 @@ public class CompProperties_PhobosLaunchBay : CompProperties
 /// <see cref="WorldObject_PhobosMissile"/>; an interceptor stands ready and fires by itself through <see cref="MissileDefence"/>. The launch on the
 /// map is the launch kit's (<see cref="LaunchKit.PlayFrom"/>), so the hatch and backblast are its.
 /// <para>It is a launch point (<see cref="IPhobosLaunchPoint"/>, Framework 0.846.0, LC7a in docs/development/launch-control.md), numbered with the
-/// others of its home. No kind of mission fires a bay yet: a planned strike comes with its keys.</para>
+/// others of its home. Since Framework 0.850.0 a strike may be planned for a time
+/// (<see cref="PhobosStrikeMission"/>, LC23): the bay calls for its keys then, and launches as the last is turned.</para>
 /// <para>Saved: its number, the load it holds, the load chosen, and whether it is kept loaded. An older save's bay, loaded as fuel, is found holding its
 /// default load (an idempotent conversion: it reads the old "fuel" key only while loading).</para>
 /// <para>Cost: a strike bay, nothing between orders. An interceptor bay, a rare tick that asks one short list while nothing hostile flies.</para>
 /// </summary>
-public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobosLaunchPoint, INumberedPad
+public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobosStrikePoint, INumberedPad
 {
     ThingOwner<Thing> held;
     /// <summary>A strike ordered and waiting for its two keys (TB16), and who has turned one.</summary>
@@ -140,17 +142,39 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
     PlanetTile IPhobosLaunchPoint.Tile => parent.Map?.Tile ?? PlanetTile.Invalid;
     ThingDef? IPhobosLaunchPoint.Held => Held?.def;
     IReadOnlyCollection<string>? IPhobosLaunchPoint.HeldParts => null;
-    ThingDef? IPhobosLaunchPoint.ChosenLoad => Chosen;
-    // It always has a load chosen, by its Def or the player.
-    bool IPhobosLaunchPoint.FreeToAsk => false;
+    // What haulers are to bring it: nothing while it is not kept loaded.
+    ThingDef? IPhobosLaunchPoint.ChosenLoad => keepLoaded ? Chosen : null;
+    // One whose load the player chose is never changed (LC11a): only an empty one still on its Def's load, and kept loaded.
+    bool IPhobosLaunchPoint.FreeToAsk => chosen == null && keepLoaded && !Loaded && parent.Faction == Faction.OfPlayer;
     void IPhobosLaunchPoint.AskFor(ThingDef item) => Choose(item);
     public bool CanTake(ThingDef item) => PhobosLaunchLoadExtension.Of(item) is { } figures && figures.kind == Props.loads;
+    // A strike goes as its keys are turned (TurnKey), never because a plan's time came.
     bool IPhobosLaunchPoint.LaunchFor(PhobosMission mission) => false;
+
+    /// <summary>The id of the check its launch keys are; a planned strike does not count its own keys against it.</summary>
+    public const string KeysCheck = "Keys";
+
+    /// <summary>The planned strike whose keys are to be turned here now, or null.</summary>
+    public PhobosStrikeMission? WaitingFor => Props.loads == LaunchLoadKind.Strike ? WorldComponent_PhobosMissions.Current?.StrikeWaitingAt(parent) : null;
+
+    public string CallKeys(PhobosStrikeMission mission)
+    {
+        mission.keysAt = parent;
+        return TwoKeys.CallPlanned(parent, mission);
+    }
+
+    string KeysWaiting(PhobosStrikeMission? planned) => "PhobosTwoKeys_Waiting".Translate((planned?.Turned.Count ?? keys.Count).Named("TURNED"),
+        (planned != null ? TwoKeys.NeededPlanned : TwoKeys.Needed).Named("NEEDED")).Resolve();
 
     public IEnumerable<LaunchCheck> Checks()
     {
         yield return new LaunchCheck("NotLoaded", Loaded ? null : "PhobosLaunchBay_NotLoaded".Translate().Resolve(), "PhobosSpace_Check_NotLoaded".Translate().Resolve());
         yield return new LaunchCheck("NoPower", Powered ? null : "PhobosLaunchBay_NoPower".Translate().Resolve(), "PhobosSpace_Check_NoPower".Translate().Resolve());
+        // Its keys (LC20), or the radar an interceptor waits on (LC23d).
+        if (Props.loads == LaunchLoadKind.Strike)
+            yield return new LaunchCheck(KeysCheck, AwaitingKeys ? KeysWaiting(WaitingFor) : TwoKeys.HereRefusal(parent.Map), "PhobosLaunchBay_Check_Keys".Translate().Resolve());
+        else if (Props.loads == LaunchLoadKind.Intercept)
+            yield return new LaunchCheck("Radar", MissileDefence.Waiting(parent.Map), "PhobosLaunchBay_Check_Radar".Translate().Resolve());
     }
 
     /// <summary>Why a strike cannot be sent at this tile, or null: out of reach, nothing there to strike, or nobody there but us.</summary>
@@ -238,7 +262,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
     void Pick() => MissileOrders.Pick(() => parent.Map?.Tile ?? PlanetTile.Invalid, () => Figures, Order);
 
     /// <summary>Whether a strike waits for its keys now.</summary>
-    public bool AwaitingKeys => awaiting.Valid;
+    public bool AwaitingKeys => awaiting.Valid || WaitingFor != null;
 
     /// <summary>The player's order: at once, or, with two keys on, once two have turned theirs (TB16).</summary>
     public void Order(PlanetTile tile)
@@ -261,6 +285,11 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
 
     public void TurnKey(Pawn pawn)
     {
+        if (!awaiting.Valid && WaitingFor is { } planned)
+        {
+            TurnPlanned(planned, pawn);
+            return;
+        }
         if (!AwaitingKeys || keys.Contains(pawn)) return;
         keys.Add(pawn);
         keys.RemoveAll(static one => one == null || !TwoKeys.Able(one));
@@ -281,8 +310,37 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
         Strike(tile);
     }
 
+    /// <summary>A key turned for a planned strike (LC23b): the last one needed launches it. Something wrong by then turns the keys back, and the plan goes on
+    /// waiting, within its limit.</summary>
+    void TurnPlanned(PhobosStrikeMission planned, Pawn pawn)
+    {
+        planned.Turn(pawn);
+        if (planned.Turned.Count < TwoKeys.NeededPlanned)
+        {
+            Messages.Message("PhobosTwoKeys_OneTurned".Translate(pawn.LabelShort.Named("PAWN")), parent, MessageTypeDefOf.SilentInput, historical: false);
+            return;
+        }
+        MissionWorker worker = planned.kind!.Worker;
+        string? why = worker.Fit(planned, this) != PackageFit.Fits ? "PhobosLaunchBay_NotLoaded".Translate().Resolve() : worker.Why(planned, this);
+        if (why == null && Fire(planned.target))
+        {
+            WorldComponent_PhobosMissions.Current?.Struck(planned, this);
+            return;
+        }
+        planned.TurnBack();
+        Messages.Message(why ?? "PhobosLaunchBay_NotLoaded".Translate().Resolve(), parent, MessageTypeDefOf.RejectInput, historical: false);
+    }
+
     void CancelKeys()
     {
+        if (!awaiting.Valid && WaitingFor is { } planned)
+        {
+            // The plan stays, for the player to remove or set going again in launch control.
+            planned.TurnBack();
+            planned.order = false;
+            Messages.Message("PhobosTwoKeys_PlanStoodDown".Translate(planned.TargetName.Named("TARGET")), parent, MessageTypeDefOf.TaskCompletion, historical: false);
+            return;
+        }
         awaiting = PlanetTile.Invalid;
         keys.Clear();
         Messages.Message("PhobosTwoKeys_Cancelled".Translate(), parent, MessageTypeDefOf.TaskCompletion, historical: false);
@@ -291,7 +349,13 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
     /// <summary>Fires the strike load at a tile: spends it, plays the launch, and hands the missile to the world.</summary>
     public void Strike(PlanetTile tile)
     {
-        if (Refusal() != null || TargetRefusal(tile) != null || Held is not { } load || parent.Map is not { } map) return;
+        if (Refusal() == null) Fire(tile);
+    }
+
+    /// <summary>Fires what it holds at a tile; false, and nothing spent, when that cannot be struck or nothing is held. Its caller has asked its checks.</summary>
+    bool Fire(PlanetTile tile)
+    {
+        if (TargetRefusal(tile) != null || Held is not { } load || parent.Map is not { } map) return false;
         ThingDef def = load.def;
         held.ClearAndDestroyContents();
         Play();
@@ -302,6 +366,7 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
             Seen.Note("framework.launch-bay-other-load", parent, parent.LabelShort, def.defName);
         if (Seen.Wants("framework.missile-launch", parent, "strike"))
             Seen.Note("framework.missile-launch", parent, missile.ToName, "strike", new[] { new KeyValuePair<string, double>("km", missile.GroundKm) });
+        return true;
     }
 
     /// <summary>Spends the interceptor and plays its launch; <see cref="MissileDefence"/> decides when.</summary>
@@ -321,13 +386,13 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
     public override string? CompInspectStringExtra()
     {
         if (Figures is not { } figures) return null;
-        if (AwaitingKeys) return "PhobosTwoKeys_Waiting".Translate(keys.Count.Named("TURNED"), TwoKeys.Needed.Named("NEEDED")).Resolve();
+        if (AwaitingKeys) return KeysWaiting(WaitingFor);
         if (!Loaded)
             return keepLoaded ? "PhobosLaunchBay_WaitingFor".Translate((Chosen?.label ?? "").Named("LOAD")).Resolve() : "PhobosLaunchBay_NotLoaded".Translate().Resolve();
         if (Refusal() is { } why) return why;
         if (figures.kind == LaunchLoadKind.Strike)
             return "PhobosLaunchBay_ReadyStrike".Translate(Held!.LabelNoCount.Named("LOAD"), figures.reachKm.ToString("#,0").Named("REACH")).Resolve();
-        return MissileDefence.Waiting(parent.Map) ?? "PhobosLaunchBay_ReadyIntercept".Translate(figures.reachKm.ToString("#,0").Named("REACH")).Resolve();
+        return "PhobosLaunchBay_ReadyIntercept".Translate(figures.reachKm.ToString("#,0").Named("REACH")).Resolve();
     }
 
     public override void PostExposeData()

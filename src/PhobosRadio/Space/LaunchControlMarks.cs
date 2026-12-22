@@ -2,8 +2,12 @@ using System;
 using System.Collections.Generic;
 using Phobos.Framework;
 using Phobos.Framework.Kit;
+using Phobos.Framework.Launch;
+using Phobos.Framework.Rules;
 using Phobos.Framework.Space;
+using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
+using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
@@ -26,7 +30,8 @@ public static class LaunchControlMarks
     const int PointsPerLap = 120, Laps = 2;
 
     /// <summary>The keys of the marks, so both maps select the same thing.</summary>
-    public const string HomeKey = "launch-control-home", PlannedKey = "launch-control-planned", StationKey = "launch-control-station", SatelliteKey = "launch-control-satellite";
+    public const string HomeKey = "launch-control-home", PlannedKey = "launch-control-planned", StationKey = "launch-control-station", SatelliteKey = "launch-control-satellite",
+        TargetKey = "launch-control-target";
 
     static readonly List<KitGlobeLine> lines = new();
     static readonly List<KitGlobeMark> marks = new();
@@ -41,6 +46,66 @@ public static class LaunchControlMarks
         SpaceGlobe.Draw(SatelliteSky.Sky, open.Trial);
         if (Seen.Wants("radio.launch-control", null, "globe")) Seen.Note("radio.launch-control", null, SpaceGlobe.TracksDrawn + " tracks on the globe", "globe");
         foreach (KitGlobeMark mark in Places(open.ChosenPlace)) KitGlobe.Mark(mark);
+        // The strike being planned, or the planned one chosen (LC23c).
+        if (open.StrikeShown is { } strike) DrawStrike(strike.Home.Tile, strike.ReachKm, strike.Target, strike.TargetName);
+        else if (open.Chosen is PhobosStrikeMission { home: { } home, item: { } item } planned && PhobosLaunchLoadExtension.Of(item) is { } figures)
+            DrawStrike(home.Tile, figures.reachKm, planned.target, planned.TargetName);
+    }
+
+    /// <summary>A strike on the globe: how far its missile reaches, its way, and its target.</summary>
+    static void DrawStrike(PlanetTile from, double reachKm, PlanetTile target, string label)
+    {
+        if (!from.Valid) return;
+        if (Reach(from, reachKm) is { } ring) KitGlobe.Draw(ring);
+        if (!target.Valid) return;
+        KitGlobe.Draw(KitGlobeLine.Arc(from, target, KitColours.Bad));
+        KitGlobe.Mark(new KitGlobeMark((TargetKey, target), Find.WorldGrid.GetTileCenter(target), target)
+        {
+            Shape = KitMarkShape.Beside, Label = label, LabelShow = KitLabelShow.Always, Order = -1f,
+        });
+    }
+
+    /// <summary>The ring a missile reaches round where it stands. One that reaches past a quarter of the way round the planet is drawn round the far side
+    /// instead, since a ring is never wider than that; none where it reaches everywhere.</summary>
+    static KitGlobeLine? Reach(PlanetTile from, double km)
+    {
+        double degrees = km / WorldScaleRule.KilometresPerTile / WorldPlaces.TilesOfAngle(1f) * Mathf.Rad2Deg;
+        Vector3 centre = Find.WorldGrid.GetTileCenter(from);
+        return degrees >= 180.0 ? null : degrees <= 90.0 ? KitGlobeLine.Ring(centre, (float)degrees, KitColours.Caution) : KitGlobeLine.Ring(-centre, (float)(180.0 - degrees), KitColours.Caution);
+    }
+
+    static readonly List<KitGlobeLine> strikeLines = new();
+    static readonly List<KitGlobeMark> strikeMarks = new();
+    static int strikeTick = -99999, strikeRead = -1;
+    static StrikeTrial? strikeOf;
+
+    /// <summary>The flat map's lines and marks for a strike (LC23c), built again where due: its reach, its way, its home, and every place of another faction
+    /// that may be struck from there, in the colour of how it stands with us.</summary>
+    public static (IReadOnlyList<KitGlobeLine> Lines, IReadOnlyList<KitGlobeMark> Marks) ForStrike(StrikeTrial strike)
+    {
+        int now = Find.TickManager.TicksGame;
+        if (now - strikeTick < ReadEvery && now >= strikeTick && strike == strikeOf && strike.Version == strikeRead) return (strikeLines, strikeMarks);
+        (strikeTick, strikeOf, strikeRead) = (now, strike, strike.Version);
+        strikeLines.Clear();
+        strikeMarks.Clear();
+        PlanetTile from = strike.Home.Tile;
+        if (Reach(from, strike.ReachKm) is { } ring) strikeLines.Add(ring);
+        if (strike.Target.Valid) strikeLines.Add(KitGlobeLine.Arc(from, strike.Target, KitColours.Bad));
+        PhobosLaunchLoadExtension? figures = PhobosLaunchLoadExtension.Of(strike.Load);
+        foreach (WorldObject one in Find.WorldObjects.AllWorldObjects)
+        {
+            if (one is not MapParent { Faction: { IsPlayer: false } faction } place || MissileOrders.Refusal(from, figures, place.Tile) != null) continue;
+            bool target = place.Tile == strike.Target;
+            strikeMarks.Add(new KitGlobeMark((TargetKey, place.ID), Find.WorldGrid.GetTileCenter(place.Tile), place.Tile)
+            {
+                Label = place.LabelCap, LabelShow = target ? KitLabelShow.Always : KitLabelShow.OnHover,
+                Colour = target ? Color.white : faction.HostileTo(Faction.OfPlayer) ? KitColours.Bad : faction.PlayerRelationKind == FactionRelationKind.Ally ? KitColours.Good : KitColours.Quiet,
+                Size = target ? 16f : 8f,
+                Hover = () => place.LabelCap + "\n" + faction.Name + ", " + faction.PlayerRelationKind.GetLabelCap(),
+            });
+        }
+        if (strike.Home.Parent is { } home) strikeMarks.Add(Place(home, HomeKey, KitLabelShow.Always, Color.white));
+        return (strikeLines, strikeMarks);
     }
 
     /// <summary>The homes, the planned places, the far ground stations and the chosen place, as marks.</summary>

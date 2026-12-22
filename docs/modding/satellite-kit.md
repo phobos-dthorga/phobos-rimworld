@@ -465,6 +465,10 @@ public class CompBeaconPad : CompPhobosLauncher
   `WorldComponent_PhobosMissions.Add`. It names a place, and any launcher there that holds the item serves it; `Pin` keeps it to one.
 - **Your launcher is a launch point already** if it is a `CompPhobosLauncher`. Override `LaunchFor` where your launch does more than the kit's.
   Anything else that launches gives `IPhobosLaunchPoint` and adds itself with `LaunchPoints.Add` as it spawns, and `Remove` as it goes.
-- **A kind of mission of your own**: a `PhobosMissionKindDef` in XML and a class deriving from `MissionWorker`.
+- **A kind of mission of your own**: a `PhobosMissionKindDef` in XML and a class deriving from `MissionWorker`. From Framework 0.850.0 it may
+  also say its least hold (`LeastHoldHours`), what must happen first at its time (`AtTime`), when it can never go any more (`Ended`), and
+  its own letter and message (`LetterText`, `HoldBeginsText`).
+- **A strike** (Framework 0.850.0) is a `PhobosStrikeMission`: plan one with `MissionWorker_Strike.Plan`. It goes only from an
+  `IPhobosStrikePoint`, a launch point with a panel for its keys, and only as they are turned.
 - **Moving off the older plans**: `SpacePlannedLaunch` and `WorldComponent_PhobosSpacePlans<TLaunch, TPlace>` are obsolete and go with the
   next version that raises the first number. `WorldComponent_PhobosMissions.CarryOver` takes over a saved launch of yours.

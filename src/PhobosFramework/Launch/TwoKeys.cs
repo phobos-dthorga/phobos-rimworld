@@ -22,6 +22,10 @@ public static class TwoKeys
     /// <summary>How long turning a key takes, in ticks [authored: a few seconds of game time, for the two to check the order].</summary>
     public const int TurnTicks = 120;
 
+    /// <summary>How many keys a strike planned for a time needs: two with the setting on, and one even with it off (Framework 0.850.0; the owner's card
+    /// lc-strike-missions, 20 Dec 2026: it never leaves by the clock alone).</summary>
+    public static int NeededPlanned => On ? Needed : 1;
+
     /// <summary>Whether a strike needs two keys now: the setting.</summary>
     public static bool On => FrameworkMod.Settings.missilesNeedTwoKeys;
 
@@ -48,6 +52,36 @@ public static class TwoKeys
     /// <summary>Why the people aboard cannot launch, or null: fewer than two able and willing, counting sleepers, who are woken for it.</summary>
     public static string? AboardRefusal(IEnumerable<Pawn> aboard) =>
         !On || aboard.Count(AbleIfWoken) >= Needed ? null : "PhobosTwoKeys_NotAboard".Translate().Resolve();
+
+    /// <summary>Why the people on a panel's map could not launch by hand, or null: with the setting on, fewer than two able, counting sleepers.</summary>
+    public static string? HereRefusal(Map? map) =>
+        !On || map == null || map.mapPawns.FreeColonistsSpawned.Count(AbleIfWoken) >= Needed ? null : "PhobosTwoKeys_TooFew".Translate().Resolve();
+
+    /// <summary>
+    /// Calls whoever is still needed to turn the keys of a planned strike (Framework 0.850.0, LC23b): the nearest awake who can reach the panel, then the
+    /// nearest asleep, who are woken; nobody drafted, nor on the way to another panel. Those already coming are counted, so it may be asked at every look.
+    /// Says who is coming, or that nobody can.
+    /// </summary>
+    public static string CallPlanned(Thing panel, PhobosStrikeMission strike)
+    {
+        List<Pawn> all = panel.Map.mapPawns.FreeColonistsSpawned;
+        List<Pawn> coming = all.Where(pawn => pawn.CurJobDef == TwoKeysDefOf.PhobosFramework_TurnLaunchKey && pawn.CurJob.targetA.Thing == panel && !strike.Turned.Contains(pawn)).ToList();
+        int missing = NeededPlanned - strike.Turned.Count - coming.Count;
+        if (missing > 0)
+            foreach (Pawn pawn in all.Where(pawn => AbleIfWoken(pawn) && !pawn.Drafted && !strike.Turned.Contains(pawn) && pawn.CurJobDef != TwoKeysDefOf.PhobosFramework_TurnLaunchKey
+                         && pawn.CanReach(panel, PathEndMode.Touch, Danger.Some))
+                         .OrderBy(static pawn => pawn.Awake() ? 0 : 1).ThenBy(pawn => pawn.Position.DistanceToSquared(panel.Position)).Take(missing).ToList())
+            {
+                if (!pawn.Awake()) RestUtility.WakeUp(pawn);
+                if (!pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(TwoKeysDefOf.PhobosFramework_TurnLaunchKey, panel), JobTag.Misc)) continue;
+                coming.Add(pawn);
+                if (Seen.Wants("framework.strike-keys-called", panel)) Seen.Note("framework.strike-keys-called", panel, pawn.LabelShort + " for " + strike.TargetName);
+            }
+        if (coming.Count == 0) return "PhobosTwoKeys_NobodyPlanned".Translate(NeededPlanned.Named("NEEDED")).Resolve();
+        string says = "PhobosTwoKeys_Coming".Translate(coming.Select(static pawn => pawn.LabelShort).ToCommaList(useAnd: true).Named("PEOPLE"), strike.Turned.Count.Named("TURNED"),
+            NeededPlanned.Named("NEEDED")).Resolve();
+        return strike.Turned.Count + coming.Count < NeededPlanned ? says + " " + "PhobosTwoKeys_OneShort".Translate().Resolve() : says;
+    }
 
     /// <summary>Calls the two to the panel, each with an ordered job to turn a key. Messages who is going.</summary>
     public static void Call(Thing panel, List<Pawn> two)

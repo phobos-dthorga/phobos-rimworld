@@ -39,6 +39,9 @@ public static class MissileOrders
     public static Faction? WouldStartWar(PlanetTile to) =>
         Find.WorldObjects.MapParentAt(to)?.Faction is { IsPlayer: false } faction && !faction.HostileTo(Faction.OfPlayer) ? faction : null;
 
+    /// <summary>The same for one missile (Framework 0.850.0): a decoy carries nothing and starts no war.</summary>
+    public static Faction? WouldStartWar(PhobosLaunchLoadExtension? figures, PlanetTile to) => figures is { warhead: WarheadKind.Decoy } ? null : WouldStartWar(to);
+
     /// <summary>The ground distance between two tiles, in km.</summary>
     public static double Km(PlanetTile from, PlanetTile to) => WorldScaleRule.Kilometres(WorldPlaces.TilesApart(from, to));
 
@@ -48,7 +51,7 @@ public static class MissileOrders
         if (Refusal(from, figures, to) is { } why) return why;
         double km = Km(from, to);
         string line = "PhobosLaunchBay_TargetLine".Translate(km.ToString("#,0").Named("KM"), figures!.FlightTicks(km).ToStringTicksToPeriod().Named("TIME")).Resolve();
-        return WouldStartWar(to) is { } faction ? line + "\n" + "PhobosLaunchBay_StartsWar".Translate(faction.Name.Named("FACTION")).Resolve() : line;
+        return WouldStartWar(figures, to) is { } faction ? line + "\n" + "PhobosLaunchBay_StartsWar".Translate(faction.Name.Named("FACTION")).Resolve() : line;
     }
 
     /// <summary>
@@ -57,7 +60,7 @@ public static class MissileOrders
     /// </summary>
     static string LookAndMark(PlanetTile from, PhobosLaunchLoadExtension? figures, PlanetTile to)
     {
-        if (to.Valid && WouldStartWar(to) != null && Event.current is { type: EventType.Repaint })
+        if (to.Valid && WouldStartWar(figures, to) != null && Event.current is { type: EventType.Repaint })
         {
             Vector2 mouse = Event.current.mousePosition;
             GUI.DrawTexture(new Rect(mouse.x + 44f, mouse.y + 8f, 32f, 32f), LaunchIcons.ActOfWar);
@@ -66,7 +69,10 @@ public static class MissileOrders
     }
 
     /// <summary>Opens the world map's targeter for a strike from <paramref name="from"/>; <paramref name="fire"/> runs on a tile that passes.</summary>
-    public static void Pick(Func<PlanetTile> from, Func<PhobosLaunchLoadExtension?> figures, Action<PlanetTile> fire)
+    public static void Pick(Func<PlanetTile> from, Func<PhobosLaunchLoadExtension?> figures, Action<PlanetTile> fire) => Pick(from, figures, fire, closeWorldTab: true);
+
+    /// <summary>The same; <paramref name="closeWorldTab"/> false leaves the player on the world map, for a panel open there (Framework 0.850.0).</summary>
+    public static void Pick(Func<PlanetTile> from, Func<PhobosLaunchLoadExtension?> figures, Action<PlanetTile> fire, bool closeWorldTab)
     {
         CameraJumper.TryShowWorld();
         Find.WorldTargeter.BeginTargeting(target =>
@@ -78,7 +84,7 @@ public static class MissileOrders
                 }
                 fire(target.Tile);
                 return true;
-            }, canTargetTiles: true, mouseAttachment: TexCommand.Attack, closeWorldTabWhenFinished: true, onUpdate: null,
+            }, canTargetTiles: true, mouseAttachment: TexCommand.Attack, closeWorldTabWhenFinished: closeWorldTab, onUpdate: null,
             extraLabelGetter: target => LookAndMark(from(), figures(), target.Tile), canSelectTarget: null, originForClosest: null, showCancelButton: true);
     }
 }

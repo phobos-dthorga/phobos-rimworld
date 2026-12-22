@@ -398,6 +398,10 @@
         <loads>Strike</loads>
         <defaultLoad>PhobosRadio_StrikeMissile</defaultLoad>
       </li>
+      <!-- Launch control among its buttons (Signals and Society 0.539.0, LC15). -->
+      <li>
+        <compClass>Phobos.Radio.Services.CompLaunchControl</compClass>
+      </li>
     </comps>
   </ThingDef>
 
@@ -428,6 +432,10 @@
         <bodyTexPath>Phobos/Radio/Things/SkyGear/SatelliteMissile</bodyTexPath>
         <loads>Intercept</loads>
         <defaultLoad>PhobosRadio_Interceptor</defaultLoad>
+      </li>
+      <!-- Launch control among its buttons (Signals and Society 0.539.0, LC15). -->
+      <li>
+        <compClass>Phobos.Radio.Services.CompLaunchControl</compClass>
       </li>
     </comps>
   </ThingDef>

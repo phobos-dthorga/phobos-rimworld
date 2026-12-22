@@ -88,9 +88,11 @@
       "name": "Strike and defence on the screen: strike and interceptor silos on the board, reach, flight time and the target's warning, a strike planned for a time",
       "touches": ["src/PhobosFramework/Launch/", "src/PhobosRadio/Space/", "src/PhobosRadio/Services/RadioMissiles.cs"],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-22", "words": "Go ahead and build lc-s6"},
       "after": ["lc-s5"],
-      "rows": ["LC23"]
+      "rows": ["LC23", "LC23a-LC23d"],
+      "tests": ["2953", "2954", "2955"],
+      "built": [{"mod": "PhobosRadioFramework", "version": "0.539.0"}, {"mod": "PhobosFramework", "version": "0.850.0"}]
     },
     {
       "id": "lc-s7",

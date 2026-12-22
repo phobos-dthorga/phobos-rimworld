@@ -44,6 +44,10 @@ public static class MissileDefence
     /// <summary>Whether this map's radar holds this missile now. Filled by the Radio Framework; null: nothing is held, and no battery fires.</summary>
     public static Func<Map, object, bool>? Holds;
 
+    /// <summary>The name of a radar that gives this map its picture now, or null while none does (Framework 0.850.0; LC23d in
+    /// docs/development/launch-control.md). Filled by the Radio Framework beside <see cref="Holds"/>; null: nobody says, and only that is known.</summary>
+    public static Func<Map, string?>? RadarOn;
+
     static readonly List<IIncomingMissileSource> sources = new() { new OurMissiles() };
     static readonly Dictionary<Map, List<CompPhobosLaunchBay>> bays = new();
     static readonly Dictionary<Map, int> looked = new();
@@ -147,8 +151,9 @@ public static class MissileDefence
         FrameworkMod.Logger.Info($"A missile bound for {place} was stopped by {by}.");
     }
 
-    /// <summary>Why a ready interceptor bay is not firing now, for its inspect line; null when it has nothing to say.</summary>
-    public static string? Waiting(Map map) => Holds == null ? "PhobosMissile_NoRadar".Translate().Resolve() : null;
+    /// <summary>Why no interceptor of this map could fire now, whatever flew at it, for its inspect line and its lamp: no radar gives the map its picture.
+    /// Null while one does.</summary>
+    public static string? Waiting(Map? map) => Holds == null || map != null && RadarOn != null && RadarOn(map) == null ? "PhobosMissile_NoRadar".Translate().Resolve() : null;
 
     /// <summary>Our own missiles hostile to the player, flying.</summary>
     sealed class OurMissiles : IIncomingMissileSource

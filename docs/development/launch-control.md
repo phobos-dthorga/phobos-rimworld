@@ -1,6 +1,6 @@
 # Launch control: one screen for every launcher (20 Dec 2026)
 
-**Status (22 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)). `lc-s5`, the screen itself, is built too (22 Dec 2026, Framework 0.847.0, Radio 0.538.0; [as built](#lc-s5-as-built)), and the satellite planner with it is gone; the later slices say below how far each is. **`lc-s9`, filters, is designed and not built** (22 Dec 2026; [its plan](#part-g-filters-lc-s9)), and waits on its six cards and a go. Rows LC1 to LC58, nine slices (`lc-s1` to `lc-s9`) in
+**Status (22 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)). `lc-s5`, the screen itself, is built too (22 Dec 2026, Framework 0.847.0, Radio 0.538.0; [as built](#lc-s5-as-built)), and the satellite planner with it is gone; `lc-s6`, strikes and defence on it, is built the same day (Framework 0.850.0, Radio 0.539.0; [as built](#lc-s6-as-built)); the later slices say below how far each is. **`lc-s9`, filters, is designed and not built** (22 Dec 2026; [its plan](#part-g-filters-lc-s9)), and waits on its six cards and a go. Rows LC1 to LC58, nine slices (`lc-s1` to `lc-s9`) in
 `config/designs/lc.json`. **The owner answered all fifteen cards the same day** ([their answers](#the-owners-answers-to-the-cards)), and
 each slice's plan asks its own cards since. Every slice waits on a go, and each build is its own session. The first slice, `lc-s1`, is a fix for a fault the owner met in play and can go ahead of everything else.
 **`lc-s1` planned the same day** ([its plan](#lc-s1-planned)): the likely cause of the wrong package was found in the code (LC6), a row
@@ -563,6 +563,58 @@ sessions' half-done work in the owner's checkout broke the Radio's build there; 
 
 **Not measured yet:** the recording with the planner, then launch control, open on the world map over the fleet (ask first) is still owed.
 
+#### lc-s6, planned
+
+22 Dec 2026, planned from the code in the session that built it, on the owner's go of that day ("Go ahead and build lc-s6"). LC23 holds;
+these rows say how. Nothing in them changed the build enough to need a card, so each choice below is the agent's, for the owner to revise.
+
+| # | Row | What it is |
+| --- | --- | --- |
+| LC23a | **A strike is a mission** [A] | A kind of its own beside the orbit one: a missile, a home or one silo, a target and a time. Its letter, its hold and its asking for a load are the missions' own (LC10 to LC12) |
+| LC23b | **Its keys** [O, card `lc-strike-missions`; how, A] | At its time the silo calls people to its panel: two with **Two keys to launch a strike** on, one with it off. The strike is held until they turn, never less than two hours, and past its hold it waits for the same time next day. Sleepers are woken; drafted people are never called |
+| LC23c | **Aiming it** [A] | The same four steps. A target is picked on the globe or the flat map, and the screen shows the reach ring, the way, the distance, the flight time and the warning the target's own radar would have |
+| LC23d | **Interceptor silos** [A] | On the board with a radar lamp and the name of the radar they fire on. They take no plan: they fire by themselves |
+
+**The four questions.** Lets the player time a strike, or several to land together, and see beforehand who will be warned. Stops nothing
+they could do before. Changes a strike from a button at a silo into a plan with people in it. Noticed by: the people called from their
+beds, and, as before, whoever is struck.
+
+#### lc-s6, as built
+
+22 Dec 2026, Framework 0.850.0 and Signals and Society 0.539.0. Built in a worktree on K: (`worktrees/lc-s6`), since another session's
+half-done Framework version was in the owner's checkout.
+
+| Rows | Where |
+| --- | --- |
+| LC23a | `src/PhobosFramework/Launch/StrikeMissions.cs`: `PhobosStrikeMission`, `MissionWorker_Strike`, `IPhobosStrikePoint`; the kind `PhobosMission_Strike` in `Missions.xml` |
+| LC23b | `TwoKeys.NeededPlanned` and `CallPlanned`; `CompPhobosLaunchBay.CallKeys` and its keys lamp |
+| LC23c | The sums in `src/PhobosRadio/Space/StrikeTrial.cs` and `src/PhobosFramework/Rules/MissileWarningRule.cs`; the steps in `Window_LaunchControl.Strike.cs`; the rings and marks in `LaunchControlMarks.cs` |
+| LC23d | `MissileDefence.RadarOn`, given by `RadioMissiles`; the tile in `LaunchBoard.cs` |
+
+**Agent choices, for the owner to revise** [A]:
+
+- **A strike that would start a war asks you when you plan it.** If the target makes peace with you after that, the plan is held at its
+  time until you press **Strike anyway**.
+- **A plan is dropped, with a message, when nothing is left at its target** or no other faction holds it.
+- **Two strikes at one time use different silos and different people.** Two missiles in one silo's time need two silos.
+- **A strike's least hold is two hours**, whatever limit is chosen, since someone has to walk there.
+- **Only the target's own radar is counted for its warning**: an industrial or more advanced town with a radio, the same towns that
+  report flights to us, reaching 8 tiles against an aircraft, as ours are written. A missile is far smaller, and is seen as it clears the
+  horizon. High ground is left out.
+- **A decoy no longer shows the act-of-war warning**, on the globe or in launch control, since it starts no war (card `tb-decoy-war`).
+- **The strike and interceptor silos have the Launch control button** the satellite silo has.
+- **Fixed on the way**: the four switches that could be turned on and never off ([the fault](#filters-a-fault-found-on-the-way)).
+
+**Limits.** Nobody in the game acts on the warning yet: no other faction defends against missiles, so it is what they would have.
+Other radar stations of the target's faction are not counted. A boat's tubes take no planned strike until `lc-s7`; `IPhobosStrikePoint`
+is what they will give. The reach ring of a missile that reaches more than a quarter of the way round the planet is drawn round the far side.
+
+**Cost.** Nothing with no strike planned beyond one walk over the missions list when a silo's lamps are read. A planned strike costs what
+any mission does, and at its time one look over the home's people every 250 ticks until its keys are turned. While a strike's steps are on screen: one distance,
+one flight followed in 400 steps and one walk over the world's places, on each change and every 250 ticks.
+
+**What a next game would need.** `MissileWarningRule` knows no game. The rest is RimWorld's: its people, its world and its silos.
+
 ### Part D. The boat's page (`lc-s7`)
 
 | # | Row | What it is |
@@ -1010,7 +1062,7 @@ The numbers of kinds and of others' in these drawings are stand-ins; 17 and 7 ar
 **Four switches in launch control can be turned on and never off** [code]: a mission's **Launch at the window**, the same choice in
 **When**, and a planned place's **talk** and **data**. They use `KitRows.Toggle`, which ignores a press on a lit button, for what should be
 `KitRows.Switch`. Since **Launch at the window** starts on, a mission cannot be set to warn only. It is a fix of its own and need not wait
-for this slice.
+for this slice. **Fixed in Radio 0.539.0**, with `lc-s6`.
 
 #### Filters: the cards
 
@@ -1076,7 +1128,7 @@ In `config/designs/lc.json`. Each is its own session.
 | `lc-s3` | The kit map and the spare-time budget; the mail moved onto it; built (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)) | LC38 to LC44 | Nothing |
 | `lc-s4` | The other kit pieces (`lc-s4.1`, built 21 Dec 2026, Framework 0.843.0), then the Fleet tab's Board view on them (`lc-s4.2`, built the same day, Framework 0.845.0); [its plan](#lc-s4-planned) | LC32 to LC36, LC37a | Nothing |
 | `lc-s5` | The panel beside the globe and its short tab, the board, the timeline and the Orbit flow; the old planner retired; the kit map's names promised; every list on the kit (LC37); planned 22 Dec 2026 ([its plan](#lc-s5-planned)) | LC15 to LC22, LC37, LC14b, LC44 | A go; its seven `lc-s5-` cards |
-| `lc-s6` | Strike and defence | LC23 | A go; `lc-s5` |
+| `lc-s6` | Strike and defence; [built](#lc-s6-as-built) on 22 Dec 2026 | LC23, LC23a to LC23d | Done |
 | `lc-s7` | The boat's page | LC24 to LC31 | A go; `lc-s5`; her own slices |
 | `lc-s8` | Later: campaigns, the log, telemetry, the helper (a sketch) | LC45 to LC48 | The Orbit steps seen in play (`lc-s5`), then its own plan |
 | `lc-s9` | Filters for what is in orbit, on the globe, the flat map and the timeline; designed 22 Dec 2026 ([its plan](#part-g-filters-lc-s9)) | LC49 to LC58 | Its six `lc-s9-` cards; a go |

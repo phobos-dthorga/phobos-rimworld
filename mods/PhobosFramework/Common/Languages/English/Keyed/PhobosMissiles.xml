@@ -97,4 +97,8 @@
   <PhobosTubes_Check_Place>Position</PhobosTubes_Check_Place>
   <PhobosTubes_Check_Orbit>Orbit</PhobosTubes_Check_Orbit>
   <PhobosTubes_Check_Keys>Keys</PhobosTubes_Check_Keys>
+
+  <!-- The short words of a silo's lamps on launch control's board (Framework 0.850.0). -->
+  <PhobosLaunchBay_Check_Keys>Keys</PhobosLaunchBay_Check_Keys>
+  <PhobosLaunchBay_Check_Radar>Radar</PhobosLaunchBay_Check_Radar>
 </LanguageData>
