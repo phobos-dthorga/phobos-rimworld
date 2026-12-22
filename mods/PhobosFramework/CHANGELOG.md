@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.860.1] - 2026-12-23 - Draft
+
+Found in the owner's Player.log of 22 Dec 2026: the line named a message seen 34 times while another had come thousands of times (phobos-log 1.0.2). No setting is added, removed or given a new default.
+
+### Fixed
+
+- **The line in the log that names the loudest message names the right one**, when the game's log is turned back on after its 10,000-message limit. With a large mod list, a flood of errors that began after loading was not counted.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.860.0] - 2026-12-22 - Draft
 
 The Framework's half of towns' halls (slice wi-s3.4, slice wi-s3.5 and slice wi-s3.6; docs/development/world-industry-slice-3.md). Nothing here acts without

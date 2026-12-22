@@ -132,8 +132,8 @@ public static class GameLogKeeper
             .Append(HostLog.Unavailable == null ? "through the engine" : "through the game's log (" + HostLog.Unavailable + ")").Append('.');
         lock (gate)
         {
-            text.Append("\nCounted since the last time: ").Append(tally.Total).Append(" messages, ").Append(tally.Others).Append(" past the tally's ")
-                .Append(StormTally.DefaultCapacity).Append(" signatures.");
+            text.Append("\nCounted since the last time: ").Append(tally.Total).Append(" messages, ").Append(tally.Others).Append(" of them of kinds dropped as the rarest, to keep the count to ")
+                .Append(StormTally.DefaultCapacity).Append(" kinds.");
             foreach (var entry in tally.Top(5)) text.Append("\n  ").Append(entry.Value).Append("  ").Append(entry.Key);
         }
         return text.ToString();

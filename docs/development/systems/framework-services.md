@@ -79,7 +79,8 @@ its defaults.
 | `KitGuard` (the UI kit; `UiGuard` until 0.475.0, obsolete) | A tab, window or inspect text that throws is logged once in full, rests a few seconds showing one line, then tries again |
 
 - **The loudest message** is counted from the engine's public log stream, which carries every mod's messages: one signature and
-  one dictionary lookup per message.
+  one dictionary lookup per message. It holds 512 kinds of message; when full it drops the rarest half, so a storm that starts long
+  after loading is still counted (phobos-log 1.0.2, Framework 0.860.1).
 - **Error notes** read only errors, never informational lines (which on 1.7 carry a trace too). A note is queued on whichever
   thread logged the error and written on the main thread at the next frame of play, under our own category, so it never feeds
   itself; an error while a save loads is noted once the game runs. Each quotes up to 120 characters.
