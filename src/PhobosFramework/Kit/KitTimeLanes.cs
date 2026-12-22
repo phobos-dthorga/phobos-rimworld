@@ -16,7 +16,11 @@ public readonly record struct KitTimeMark(int AtTick, Color Colour, string? Tip 
 public readonly record struct KitTimeHold(int FromTick, int ToTick, string Reason);
 
 /// <summary>One lane: its label, and what it shows.</summary>
-public readonly record struct KitLane(string Label, IReadOnlyList<KitTimeStretch>? Spans = null, IReadOnlyList<KitTimeMark>? Marks = null, IReadOnlyList<KitTimeHold>? Holds = null);
+public readonly record struct KitLane(string Label, IReadOnlyList<KitTimeStretch>? Spans = null, IReadOnlyList<KitTimeMark>? Marks = null, IReadOnlyList<KitTimeHold>? Holds = null)
+{
+    /// <summary>Whether its label is drawn faint (Framework 0.851.0): there, but not what is looked at now.</summary>
+    public bool Faint { get; init; }
+}
 
 /// <summary>
 /// Several lanes over one stretch of time (LC34 in docs/development/launch-control.md, Framework 0.843.0): spans in their colours, holds hatched
@@ -41,6 +45,7 @@ public static class KitTimeLanes
     public static readonly IReadOnlyList<int> Spans = new[] { 1, 3, 10, 60 };
 
     static readonly Color Division = new(1f, 1f, 1f, 0.18f), Plate = new(0f, 0f, 0f, 0.6f);
+    static readonly Color FaintLabel = new(KitColours.Quiet.r, KitColours.Quiet.g, KitColours.Quiet.b, 0.4f);
     static readonly Color HoldFill = new(KitColours.Caution.r, KitColours.Caution.g, KitColours.Caution.b, 0.18f);
     static readonly Texture2D Hatch = MakeHatch();
 
@@ -84,9 +89,7 @@ public static class KitTimeLanes
         float x = rect.x;
         foreach (int span in Spans)
         {
-            string label = (span * GenDate.TicksPerDay).ToStringTicksToPeriod(allowYears: false);
-            float width;
-            using (new TextBlock(GameFont.Tiny)) width = Text.CalcSize(label).x + 20f;
+            float width = SpanWidth(span, out string label);
             if (KitRows.Toggle(new Rect(x, rect.y, width, Mathf.Min(rect.height, KitViews.Height)), label, days == span))
             {
                 days = span;
@@ -97,9 +100,23 @@ public static class KitTimeLanes
         return changed;
     }
 
+    /// <summary>How wide the buttons of <see cref="SpanChoice"/> are together, for a caller with more to put on their line (Framework 0.851.0).</summary>
+    public static float SpanChoiceWidth()
+    {
+        float width = -KitViews.Gap;
+        foreach (int span in Spans) width += SpanWidth(span, out _) + KitViews.Gap;
+        return width;
+    }
+
+    static float SpanWidth(int span, out string label)
+    {
+        label = (span * GenDate.TicksPerDay).ToStringTicksToPeriod(allowYears: false);
+        using (new TextBlock(GameFont.Tiny)) return Text.CalcSize(label).x + 20f;
+    }
+
     static void DrawLane(Rect row, KitLane lane, int from, int span)
     {
-        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, KitColours.Quiet))
+        using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, lane.Faint ? FaintLabel : KitColours.Quiet))
         {
             var label = new Rect(row.x, row.y, LabelWidth - 6f, row.height);
             string shown = lane.Label.Truncate(label.width);

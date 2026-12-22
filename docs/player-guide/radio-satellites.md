@@ -39,6 +39,16 @@ world map**, or from a home's **Launch** tab on the world map.
   satellite is over the chosen place; and a lane for each satellite, marked with **the day its battery will be worn**. Launch its
   replacement before then. Other factions' satellites you know of have lanes too, in red. On the world map, each satellite's track for its
   next two laps and its footprint now are drawn on the globe.
+- **Choose which satellites you see** (from Radio 0.540.0) at the right of the day buttons. **Show: 10 of 17** says how many are drawn on the
+  globe, the flat map and the timeline; it is amber while a satellite that still works is hidden. Press it for every choice, and hold the
+  mouse over any of them to read what it does.
+  - **Worn-out satellites are hidden at first.** One that starts to work again comes back by itself.
+  - **Each kind has its colour at its left edge**: the colour its tracks and marks are drawn in.
+  - **Faint if never over** your chosen place leaves the satellites that never pass over it in view, but faint.
+  - **The flat map starts without tracks and footprints**, apart from the launch you are planning. Switch them on under **Flat map**.
+  - **It never changes the hours of cover or the best times.** Those always count every satellite of yours that works.
+  - The satellites themselves always stay on the globe. Your choices are saved with the game; **As at first** sets them back.
+- **Click a satellite's lane** to select it on the globe. Its track and footprint are then drawn on both maps, whatever you have hidden.
 - **Click a planned launch** on the timeline to change it: **Launch at the window** on or off, **Hold up to 6 h** (0, 2, 6, 12 or 24 hours),
   which silo it is kept to, or remove it.
 - **Pads**: every silo, and every boat with a satellite in a launch tube, as a tile grouped by place. Each has lights for being placed,

@@ -21,6 +21,43 @@
   <PhobosLaunchCtl_LaneTheirs>{SATELLITE} (theirs, watching)</PhobosLaunchCtl_LaneTheirs>
   <PhobosLaunchCtl_NoMissions>No launches are planned. Choose Plan a launch to add one.</PhobosLaunchCtl_NoMissions>
 
+  <PhobosLaunchCtl_LanePickTip>Click to select {SATELLITE} on the world map. Its track and footprint are then drawn on both maps.</PhobosLaunchCtl_LanePickTip>
+
+  <!-- The filter for what is in orbit (Radio 0.540.0; LC49 to LC57). {PLACE} is the place chosen in What for. -->
+  <PhobosLaunchCtl_FilterShow>Show: {SHOWN} of {TOTAL}</PhobosLaunchCtl_FilterShow>
+  <PhobosLaunchCtl_FilterShowTip>Choose which satellites the globe, the flat map and this timeline show. It changes only what is drawn: the hours of cover and the best times always count every satellite of yours that works.</PhobosLaunchCtl_FilterShowTip>
+  <PhobosLaunchCtl_FilterWorkingHidden>Hidden satellites that still work: {COUNT}.</PhobosLaunchCtl_FilterWorkingHidden>
+  <PhobosLaunchCtl_FilterFaintNow>Shown faint, because they never pass over {PLACE}: {COUNT}.</PhobosLaunchCtl_FilterFaintNow>
+  <PhobosLaunchCtl_FilterWhose>Whose</PhobosLaunchCtl_FilterWhose>
+  <PhobosLaunchCtl_FilterOurs>Ours {COUNT}</PhobosLaunchCtl_FilterOurs>
+  <PhobosLaunchCtl_FilterOursTip>Show your own satellites.</PhobosLaunchCtl_FilterOursTip>
+  <PhobosLaunchCtl_FilterNoOurs>You have no satellites in orbit.</PhobosLaunchCtl_FilterNoOurs>
+  <PhobosLaunchCtl_FilterOthers>Others' {COUNT}</PhobosLaunchCtl_FilterOthers>
+  <PhobosLaunchCtl_FilterOthersTip>Show other factions' satellites that you know of.</PhobosLaunchCtl_FilterOthersTip>
+  <PhobosLaunchCtl_FilterNoOthers>You know of no other faction's satellites.</PhobosLaunchCtl_FilterNoOthers>
+  <PhobosLaunchCtl_FilterWorn>Worn out {COUNT}</PhobosLaunchCtl_FilterWorn>
+  <PhobosLaunchCtl_FilterWornTip>Show satellites whose battery has failed. One that starts to work again is shown whether this is on or off.</PhobosLaunchCtl_FilterWornTip>
+  <PhobosLaunchCtl_FilterNoWorn>No satellite is worn out.</PhobosLaunchCtl_FilterNoWorn>
+  <PhobosLaunchCtl_FilterKind>Kind</PhobosLaunchCtl_FilterKind>
+  <PhobosLaunchCtl_FilterKindCount>{KIND} {COUNT}</PhobosLaunchCtl_FilterKindCount>
+  <PhobosLaunchCtl_FilterKindTip>Show your satellites of this kind. The colour at the left is the colour they are drawn in.</PhobosLaunchCtl_FilterKindTip>
+  <PhobosLaunchCtl_FilterOursHidden>Your own satellites are hidden. Turn on Ours first.</PhobosLaunchCtl_FilterOursHidden>
+  <PhobosLaunchCtl_FilterPlace>Place</PhobosLaunchCtl_FilterPlace>
+  <PhobosLaunchCtl_FilterFaint>Faint if never over {PLACE}</PhobosLaunchCtl_FilterFaint>
+  <PhobosLaunchCtl_FilterFaintTip>Draw satellites that never pass over the chosen place faint, so the ones that do are easy to see. Choose the place in Plan a launch, What for.</PhobosLaunchCtl_FilterFaintTip>
+  <PhobosLaunchCtl_FilterFaintNoPlace>Faint if never over the chosen place</PhobosLaunchCtl_FilterFaintNoPlace>
+  <PhobosLaunchCtl_FilterNoPlace>No place is chosen. Choose one in Plan a launch, What for.</PhobosLaunchCtl_FilterNoPlace>
+  <PhobosLaunchCtl_FilterGlobe>Globe</PhobosLaunchCtl_FilterGlobe>
+  <PhobosLaunchCtl_FilterFlatMap>Flat map</PhobosLaunchCtl_FilterFlatMap>
+  <PhobosLaunchCtl_FilterTracks>Tracks</PhobosLaunchCtl_FilterTracks>
+  <PhobosLaunchCtl_FilterTracksTip>Draw the way each shown satellite goes over its next two laps. The launch you are planning and the satellite you select always have theirs.</PhobosLaunchCtl_FilterTracksTip>
+  <PhobosLaunchCtl_FilterFootprints>Footprints</PhobosLaunchCtl_FilterFootprints>
+  <PhobosLaunchCtl_FilterFootprintsTip>Draw a ring round the ground each shown satellite can be heard from now. The launch you are planning and the satellite you select always have theirs.</PhobosLaunchCtl_FilterFootprintsTip>
+  <PhobosLaunchCtl_FilterAll>Show all</PhobosLaunchCtl_FilterAll>
+  <PhobosLaunchCtl_FilterAllTip>Show every satellite, none of them faint. Tracks and footprints stay as you set them.</PhobosLaunchCtl_FilterAllTip>
+  <PhobosLaunchCtl_FilterReset>As at first</PhobosLaunchCtl_FilterReset>
+  <PhobosLaunchCtl_FilterResetTip>Hide only the worn out, and draw tracks and footprints on the globe but not on the flat map.</PhobosLaunchCtl_FilterResetTip>
+
   <!-- The pads. -->
   <PhobosLaunchCtl_NoPads>No pads or silos yet. Build a launch silo, or a launch bay, and it will be listed here.</PhobosLaunchCtl_NoPads>
   <PhobosLaunchCtl_Empty>empty</PhobosLaunchCtl_Empty>

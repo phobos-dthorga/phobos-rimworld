@@ -130,13 +130,12 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         Read();
         float y = body.y;
         // ---- One timeline, always at the top ----
-        if (KitTimeLanes.SpanChoice(new Rect(body.x, y, body.width, KitViews.Height), ref days)) timeline.Stale();
-        y += KitViews.Height + 4f;
+        y = DrawHead(new Rect(body.x, y, body.width, KitViews.Height));
         int shown = Mathf.Clamp(timeline.Lanes.Count, 1, LanesShown);
         var lanes = new Rect(body.x, y, body.width, KitTimeLanes.HeightOf(shown));
         int span = days * GenDate.TicksPerDay;
         KitTimeLanes.Draw(lanes, timeline.Lanes, timeline.FromTick, span, laneScroll);
-        ClickOnMissions(lanes, span);
+        ClickOnLanes(lanes, span);
         y = lanes.yMax + Gap;
         // ---- The mission chosen ----
         y = DrawChosen(new Rect(body.x, y, body.width, 3f * LineHeight + 8f)) + Gap;
@@ -172,18 +171,17 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
                     (ChosenPlace, placeLabel) = (map.Tile, map.Parent.LabelCap);
                     break;
                 }
-        timeline.Read(days, ChosenPlace, placeLabel, Trial);
+        if (LaunchControlFilter.Current is { } filter) timeline.Read(days, ChosenPlace, placeLabel, Trial, filter);
         if (chosen != null && WorldComponent_PhobosMissions.Current?.Missions.Contains(chosen) != true) chosen = null;
         chosen ??= timeline.Missions.FirstOrDefault();
         if (!OnWorld && Seen.Wants("radio.launch-control-narrow"))
             Seen.Note("radio.launch-control-narrow", null, board.All.Count() + " pads on " + (only?.Parent?.LabelCap ?? "?"));
     }
 
-    /// <summary>A click on the missions' lane chooses the mission nearest it (the lanes themselves only draw).</summary>
-    void ClickOnMissions(Rect lanes, int span)
+    /// <summary>A click on the missions' lane chooses the mission nearest it (the lanes themselves only draw); <paramref name="lane"/> is as wide as its strip.</summary>
+    void ClickOnMissions(Rect lane, int span)
     {
         Event now = Event.current;
-        var lane = new Rect(lanes.x + KitTimeLanes.LabelWidth, lanes.y + KitTimeLanes.HeadHeight - laneScroll.Position.y, lanes.width - KitTimeLanes.LabelWidth - (laneScroll.Scrolls ? 16f : 0f), KitTimeLanes.LaneHeight);
         if (now.type != EventType.MouseDown || now.button != 0 || !lane.Contains(now.mousePosition) || timeline.Missions.Count == 0) return;
         long toGame = Find.TickManager.TicksGame - Find.TickManager.TicksAbs;
         double at = timeline.FromTick + (now.mousePosition.x - lane.x) / lane.width * span;
@@ -645,8 +643,6 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
             else if (search is { Working: true } && search.Run() && Seen.Wants("radio.satellite-windows"))
                 Seen.Note("radio.satellite-windows", null, search.Found.Count + " windows for " + placeLabel);
         }
-        if (!trial.Geostationary && ChosenPlace.Valid && Widgets.ButtonText(new Rect(rect.xMax - 180f, y, 180f, 24f), "PhobosSatPlan_BestHeading".Translate()))
-            headingSearch = SpaceWindowSearch.ForHeading(trial, ChosenPlace, need, stepMinutes);
         IReadOnlyList<LaunchWindow> found = search?.Found ?? new List<LaunchWindow>();
         long now = Find.TickManager.TicksAbs;
         Vector2 longLat = Find.WorldGrid.LongLatOf(ChosenPlace.Valid ? ChosenPlace : trial.FromTile);
@@ -656,25 +652,27 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
             string when = "PhobosSatPlan_WindowLine".Translate(((best.Tick - now) / (float)GenDate.TicksPerHour).ToString("0.#").Named("HOURS"),
                 GenDate.HourOfDay(best.Tick, longLat.x).Named("HOUR"), best.CoveredHours.ToString("0.#").Named("COVERED"), best.GapHours.ToString("0.#").Named("GAP"),
                 best.OwnHours.ToString("0.#").Named("OWN")).Resolve();
-            var words = new Rect(rect.x, y + 3f, rect.width - 190f, 22f);
-            Widgets.Label(words, ("PhobosLaunchCtl_BestTime".Translate().Resolve() + " " + when).Truncate(words.width));
-            TooltipHandler.TipRegion(words, when);
-            y += 26f;
+            // The whole width and as many lines as it needs, never cut (LC58); the buttons stand under it.
+            string whole = "PhobosLaunchCtl_BestTime".Translate().Resolve() + " " + when;
+            float high = Text.CalcHeight(whole, rect.width);
+            Widgets.Label(new Rect(rect.x, y + 3f, rect.width, high), whole);
+            y += high + 6f;
             if (Widgets.ButtonText(new Rect(rect.x, y, 110f, 22f), "PhobosSatPlan_UseWindow".Translate())) trial.SetLaunch(best.Tick);
             if (found.Count > 1 && Widgets.ButtonText(new Rect(rect.x + 114f, y, 130f, 22f), "PhobosLaunchCtl_OtherTimes".Translate()))
                 Find.WindowStack.Add(new FloatMenu(found.Skip(1).Select(window => new FloatMenuOption("PhobosSatPlan_WindowLine".Translate(
                     ((window.Tick - now) / (float)GenDate.TicksPerHour).ToString("0.#").Named("HOURS"), GenDate.HourOfDay(window.Tick, longLat.x).Named("HOUR"),
                     window.CoveredHours.ToString("0.#").Named("COVERED"), window.GapHours.ToString("0.#").Named("GAP"), window.OwnHours.ToString("0.#").Named("OWN")).Resolve(),
                     () => trial.SetLaunch(window.Tick))).ToList()));
-            y += 26f;
         }
         else
         {
             using (new TextBlock(KitColours.Quiet))
-                Widgets.Label(new Rect(rect.x, y + 3f, rect.width - 190f, 22f), (ChosenPlace.Valid ? "PhobosLaunchCtl_Searching" : "PhobosSatPlan_WindowsPick").Translate());
+                Widgets.Label(new Rect(rect.x, y + 3f, rect.width, 22f), (ChosenPlace.Valid ? "PhobosLaunchCtl_Searching" : "PhobosSatPlan_WindowsPick").Translate());
             y += 26f;
         }
-        return y + 4f;
+        if (!trial.Geostationary && ChosenPlace.Valid && Widgets.ButtonText(new Rect(rect.xMax - 180f, y, 180f, 22f), "PhobosSatPlan_BestHeading".Translate()))
+            headingSearch = SpaceWindowSearch.ForHeading(trial, ChosenPlace, need, stepMinutes);
+        return y + 30f;
     }
 
     /// <summary>The flat map, a strip of the whole planet, made as it is first shown; the satellite's and the strike's third step share it.</summary>
@@ -687,7 +685,8 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         KitMap flat = FlatMap;
         var whole = new Rect(rect.x, rect.y, width, height);
         if (trial.FromTile.Valid) flat.Show(new[] { trial.FromTile });
-        (IReadOnlyList<KitGlobeLine> lines, IReadOnlyList<KitGlobeMark> marks) = LaunchControlMarks.ForFlatMap(trial, ChosenPlace);
+        if (LaunchControlFilter.Current is not { } filter) return;
+        (IReadOnlyList<KitGlobeLine> lines, IReadOnlyList<KitGlobeMark> marks) = LaunchControlMarks.ForFlatMap(trial, ChosenPlace, filter);
         flat.Draw(whole, (inside, click) =>
         {
             flat.Lines(lines, inside);

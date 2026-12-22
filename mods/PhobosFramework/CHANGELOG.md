@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.851.0] - 2026-12-22 - Draft
+
+Slice lc-s9 of launch control (docs/development/launch-control.md, LC49 to LC58), on the owner's go and card answers of 22 Dec 2026; D'thorga
+Signals and Society 0.540.0 shows it. No setting is added, removed or given a new default.
+
+### For modders
+
+- **Draw only some things in orbit on the globe.** SpaceGlobe.Draw also takes a list of SpaceGlobeLook: which things, in what colour, and with or
+  without their tracks and footprints. The older call still draws everything.
+- **Phobos.Framework.Rules.OrbitFilterRule**: which things in orbit a filter shows, and which it draws faint.
+- **Time lanes can be faint** (KitLane.Faint), and KitTimeLanes.SpanChoiceWidth says how much room the buttons for days take.
+
+### Save compatibility
+
+- Safe both ways: nothing is saved.
+
 ## [0.850.0] - 2026-12-22 - Draft
 
 Slice lc-s6 of launch control (docs/development/launch-control.md, LC23a to LC23d), on the owner's go of 22 Dec 2026; D'thorga Signals and

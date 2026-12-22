@@ -17,7 +17,7 @@ namespace Phobos.Radio.Services;
 /// Launch control's one timeline (LC21 in docs/development/launch-control.md, Radio 0.538.0): lanes over one stretch of time from now. <b>Missions</b>,
 /// each at its time with its hold limit as a tail and each hold hatched with its reason; <b>the chosen place's cover</b> by all our satellites, with the
 /// trial's beside it in pale; <b>a lane for each satellite of ours</b>, its passes over that place and its worn-by day; and <b>others' recon satellites
-/// known to the colony</b>, in red, with their passes over it. A service: it reads and builds, the window draws on <see cref="KitTimeLanes"/>.
+/// known to the colony</b>, in red, with their passes over it; of the satellites, those <see cref="LaunchControlFilter"/> shows. A service: it reads and builds, the window draws on <see cref="KitTimeLanes"/>.
 /// <para>Passes over more than a day repeat the kept day (<see cref="LaunchControlRule.Repeat"/>): every lap the settings offer divides a day, so a
 /// longer span costs no more sums.</para>
 /// <para>Cost: nothing while launch control is shut. Open, every <see cref="ReadEvery"/> ticks and on each change of the trial, the place or the span:
@@ -32,8 +32,7 @@ public sealed class LaunchTimeline
 
     readonly List<KitLane> lanes = new();
     readonly List<(int From, int To)> day = new(), repeated = new();
-    int readTick = -99999, trialRead = -1, daysRead = -1;
-    PlanetTile placeRead = PlanetTile.Invalid;
+    int filterRead = -1, trialRead = -1, daysRead = -1;
 
     /// <summary>The lanes as drawn; the missions' lane first.</summary>
     public IReadOnlyList<KitLane> Lanes => lanes;
@@ -47,16 +46,17 @@ public sealed class LaunchTimeline
     /// <summary>The tick the lanes start at, in the game's ticks: now, as last read.</summary>
     public int FromTick { get; private set; }
 
-    public void Stale() => readTick = -99999;
+    public void Stale() => filterRead = -1;
 
     /// <summary>Reads the lanes again where due: over <paramref name="days"/> days, the cover over <paramref name="place"/> (none: no cover lanes), with the
-    /// trial's beside it.</summary>
-    public void Read(int days, PlanetTile place, string placeLabel, TrialSatellite? trial)
+    /// trial's beside it, and a lane for each satellite the filter shows. Due with each reading of the filter: every 250 ticks, and where it changed.</summary>
+    public void Read(int days, PlanetTile place, string placeLabel, TrialSatellite? trial, LaunchControlFilter filter)
     {
+        filter.Read(place);
         int now = Find.TickManager.TicksGame;
         int trialVersion = trial?.Version ?? -1;
-        if (now - readTick < ReadEvery && now >= readTick && trialVersion == trialRead && days == daysRead && place == placeRead) return;
-        (readTick, trialRead, daysRead, placeRead) = (now, trialVersion, days, place);
+        if (filter.Version == filterRead && trialVersion == trialRead && days == daysRead) return;
+        (filterRead, trialRead, daysRead) = (filter.Version, trialVersion, days);
         FromTick = now;
         int span = days * GenDate.TicksPerDay;
         long toGame = now - Find.TickManager.TicksAbs;
@@ -91,27 +91,20 @@ public sealed class LaunchTimeline
         lanes.Add(new KitLane("PhobosLaunchCtl_LaneCover".Translate(placeLabel.Named("PLACE")).Resolve(), Spans: all));
         LaneThings.Add(null);
 
-        // Each satellite of ours: its passes over the place, its worn-by day; the dead dim.
-        foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())
+        // Each satellite the filter shows, ours first (LC49): its passes over the place, and the worn-by day of ours; the dead dim, and others' that the
+        // colony knows of in red. One the filter dims never rises here, so its lane is empty and its name faint (LC54).
+        foreach ((WorldObject_PhobosSpaceThing thing, OrbitShow show) in filter.Shown)
         {
-            List<KitTimeStretch> spans = satellite.Dead || satellite.TrackOver(place) is not { } track ? new List<KitTimeStretch>()
-                : Stretches(SpaceCover.SpansOver(track, satellite.Clock, double.NegativeInfinity, SpaceGlobe.ColourOf(satellite)), now, span, SpaceGlobe.ColourOf(satellite), satellite.Label);
+            Color colour = thing.Ours ? SpaceGlobe.ColourOf(thing) : Theirs;
+            List<KitTimeStretch> spans = thing.Dead || thing.TrackOver(place) is not { } track ? new List<KitTimeStretch>()
+                : Stretches(SpaceCover.SpansOver(track, thing.Clock, double.NegativeInfinity, colour), now, span, colour, thing.Label);
             var worn = new List<KitTimeMark>();
-            if (!satellite.Dead && satellite.Ages && satellite.WornInDays is var days_ and > 0 and < 10000)
-                worn.Add(new KitTimeMark(now + (int)(days_ * GenDate.TicksPerDay), KitColours.Caution, "PhobosLaunchCtl_WornBy".Translate(satellite.Label.Named("SATELLITE")).Resolve()));
-            string label = satellite.Dead ? "PhobosLaunchCtl_LaneDead".Translate(satellite.Label.Named("SATELLITE")).Resolve() : satellite.Label;
-            lanes.Add(new KitLane(label, Spans: spans, Marks: worn));
-            LaneThings.Add(satellite);
-        }
-
-        // Others' recon satellites the colony knows of, in red, with their passes over the place (the planner's Globe view listed them).
-        foreach (WorldObject_PhobosWatcherSatellite other in Watchers.Known())
-        {
-            List<KitTimeStretch> spans = other.TrackOver(place) is { } track
-                ? Stretches(SpaceCover.SpansOver(track, other.Clock, double.NegativeInfinity, Theirs), now, span, Theirs, other.Label)
-                : new List<KitTimeStretch>();
-            lanes.Add(new KitLane("PhobosLaunchCtl_LaneTheirs".Translate(other.Label.Named("SATELLITE")).Resolve(), Spans: spans));
-            LaneThings.Add(other);
+            if (thing.Ours && !thing.Dead && thing.Ages && thing.WornInDays is var days_ and > 0 and < 10000)
+                worn.Add(new KitTimeMark(now + (int)(days_ * GenDate.TicksPerDay), KitColours.Caution, "PhobosLaunchCtl_WornBy".Translate(thing.Label.Named("SATELLITE")).Resolve()));
+            string label = thing.Dead ? "PhobosLaunchCtl_LaneDead".Translate(thing.Label.Named("SATELLITE")).Resolve()
+                : thing.Ours ? thing.Label : "PhobosLaunchCtl_LaneTheirs".Translate(thing.Label.Named("SATELLITE")).Resolve();
+            lanes.Add(new KitLane(label, Spans: spans, Marks: worn) { Faint = show == OrbitShow.Faint });
+            LaneThings.Add(thing);
         }
         if (Seen.Wants("radio.launch-control-timeline"))
             Seen.Note("radio.launch-control-timeline", null, lanes.Count + " lanes over " + days + " days", null,

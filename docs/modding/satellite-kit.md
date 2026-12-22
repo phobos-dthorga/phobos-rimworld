@@ -67,7 +67,8 @@ All in the namespace `Phobos.Framework.Space`.
 | `SpaceNeeds`, `SpaceNeed` | A need a place may have of what is in orbit (the Radio registers talk and data); a label shows it under each place in launch control's What for step |
 | `SpaceWindows`, `LaunchWindow` | When a launch would serve a place's need soonest, and which heading serves it best. `SpaceWindowSearch` finds the same answers a little each frame, for a window that shows them (Framework 0.844.0, [promised](stability.md) from 0.847.0) |
 | `SpaceTrial` | A thing not yet launched, tried in launch control |
-| `SpaceCover`, `SpaceGlobe` | A place's cover over a day; every mod's things on launch control's globe |
+| `SpaceCover`, `SpaceGlobe` | A place's cover over a day; every mod's things on launch control's globe. From Framework 0.851.0 `SpaceGlobe.Draw` also takes a list of `SpaceGlobeLook`: only those things, each in its colour, with or without its track and footprint |
+| `OrbitFilterRule` | Which things in orbit a filter shows, faint or whole: the game-free rule under launch control's filter (Framework 0.851.0) |
 | `SpacePlannedPlace` | A place watched, saved under the names a mod gives |
 | `SpacePlannedLaunch`, `WorldComponent_PhobosSpacePlans` | **Obsolete** from Framework 0.846.0: a planned launch is a mission ([below](#a-planned-launch)) |
 | `SatelliteOrbitRule`, `SatelliteLifeRule`, `LaunchWindowRule`, `SkyPass` | The game-free sums under them, which you may call too |

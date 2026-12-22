@@ -5,6 +5,35 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.540.0] - 2026-12-22 - Draft
+
+Slice lc-s9 of launch control (docs/development/launch-control.md, LC49 to LC58), on the owner's go and card answers of 22 Dec 2026, with
+D'thorga Framework 0.851.0, which this version needs. No setting is added, removed or given a new default.
+
+### Added
+
+- **Choose which satellites launch control shows**: yours or others', by kind, and the worn out. One choice covers the globe's tracks, the flat map
+  and the timeline, and a button says how many are shown. The hours of cover and the best times still count every satellite of yours that works.
+- **Satellites that never pass over your chosen place can be drawn faint**, so the ones that do are easy to see.
+- **Tracks and footprints can be switched on or off** for the globe and for the flat map.
+- **Click a satellite's lane on the timeline to select it on the globe.** Its track and footprint are then drawn on both maps.
+- **Other factions' satellites you know of are on the flat map too.**
+
+### Changed
+
+- **Worn-out satellites are hidden at first**, with their tracks and empty lanes. One that starts to work again comes back by itself.
+- **The flat map starts without satellites' tracks and footprints**, except for the launch you are planning. Drawing them was most of what launch
+  control cost with many satellites in orbit.
+
+### Fixed
+
+- **The best time to launch is shown in full**, where its end was cut off.
+- **Another faction's worn-out satellite is no longer said to be watching.**
+
+### Save compatibility
+
+- Safe to update mid-game. An older version forgets which satellites you chose to show, and nothing else.
+
 ## [0.539.0] - 2026-12-22 - Draft
 
 Slice lc-s6 of launch control (docs/development/launch-control.md, LC23), on the owner's go of 22 Dec 2026, with D'thorga Framework 0.850.0,

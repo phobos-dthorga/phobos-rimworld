@@ -174,6 +174,18 @@ public sealed class WorldComponent_PhobosSatellitePlans : WorldComponent_PhobosS
     protected override string PlacesKey => "PhobosSatPlan_Places";
     protected override string LaunchesKey => "PhobosSatPlan_Launches";
 
+    LaunchControlFilter filter = new();
+
+    /// <summary>What launch control shows of what is in orbit, saved with the game (LC56, Radio 0.540.0).</summary>
+    public LaunchControlFilter Filter => filter;
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Deep.Look(ref filter, "PhobosLaunchCtl_Filter");
+        if (Scribe.mode == LoadSaveMode.PostLoadInit) filter ??= new LaunchControlFilter();
+    }
+
     public static WorldComponent_PhobosSatellitePlans? Current => Find.World?.GetComponent<WorldComponent_PhobosSatellitePlans>();
 
     /// <summary>Plans the trial satellite's launch at a window (SPL11, LC8): from its home or boat, with the parts the silo it would go from has on its

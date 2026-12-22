@@ -999,6 +999,18 @@
     }},
     "2954": [{"key": "radio.strike-aimed", "expect": {"km": "> 0", "flightTicks": "> 0"}}],
     "2955": {"parts": {"names the radar it fires on": [{"key": "radio.launch-control-defence", "variant": "radar"}], "with the radar off": [{"key": "radio.launch-control-defence", "variant": "none"}]}},
+    "2956": {"parts": {
+      "says how many are shown": [{"key": "radio.launch-control-filter", "variant": "shown", "expect": {"total": "> 0"}}],
+      "Worn out": [{"key": "radio.launch-control-filter", "variant": "WornOut"}],
+      "Others'": [{"key": "radio.launch-control-filter", "variant": "Others"}],
+      "a kind": [{"key": "radio.launch-control-filter", "variant": "kind"}]
+    }},
+    "2957": {"parts": {
+      "stay, faint": [{"key": "radio.launch-control-filter", "variant": "faint", "expect": {"faint": "> 0"}}],
+      "Flat map's Tracks": [{"key": "radio.launch-control-filter", "variant": "FlatTracks"}],
+      "Click a satellite's lane": ["radio.launch-control-lane-picked"]
+    }},
+    "2958": {"parts": {"as you left it": [{"key": "radio.launch-control-filter", "variant": "kept"}], "As at first": [{"key": "radio.launch-control-filter", "variant": "reset"}]}},
     "2947": [{"key": "framework.bund-held", "expect": {"cells": "> 0"}}],
     "2862": [{"key": "vehicles.loose-gathered", "variant": "Digging", "expect": {"kg": "> 0", "grabTicks": "120..120"}}],
     "2863": ["vehicles.tool-quick-swapped"],

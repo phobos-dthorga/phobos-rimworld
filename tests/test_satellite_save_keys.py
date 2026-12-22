@@ -151,7 +151,8 @@ class SatelliteSaveKeys(unittest.TestCase):
         plans = (ROOT / 'src' / 'PhobosRadio' / 'Space' / 'SatellitePlans.cs').read_text(encoding='utf-8')
         self.assertRegex(plans, r'(?m)^namespace\s+Phobos\.Radio\.Services\s*;')
         expected = {
-            'WorldComponent_PhobosSatellitePlans': {'PhobosSatPlan_Places', 'PhobosSatPlan_Launches'},
+            'WorldComponent_PhobosSatellitePlans': {'PhobosSatPlan_Places', 'PhobosSatPlan_Launches',
+                                                     'PhobosLaunchCtl_Filter'},  # The filter, new in Radio 0.540.0 (LC56).
             'PlannedLaunch': {'PhobosSatLaunch_Kind', 'PhobosSatLaunch_Silo', 'PhobosSatLaunch_Heading', 'PhobosSatLaunch_Slot',
                               'PhobosSatLaunch_Tick', 'PhobosSatLaunch_Order', 'PhobosSatLaunch_Lettered'},
             'PlannedPlace': {'PhobosSatPlace_Tile', 'PhobosSatPlace_Label', 'PhobosSatPlace_Voice', 'PhobosSatPlace_Data'},
@@ -165,6 +166,15 @@ class SatelliteSaveKeys(unittest.TestCase):
             self.assertEqual([], LOOK.findall(class_body(bases, base)), f'the kit\'s {base} must save by the names it is given, never a fixed one')
         # The lists are of the Radio's own classes, so a save writes no class name for an element, as before.
         self.assertRegex(plans, r'WorldComponent_PhobosSatellitePlans\s*:\s*WorldComponent_PhobosSpacePlans<PlannedLaunch,\s*PlannedPlace>')
+
+    def test_the_filters_switches_keep_their_saved_names(self):
+        """LC56 in docs/development/launch-control.md: each switch is saved under its enum name, so a renamed one would forget the player's choice."""
+        text = (ROOT / 'src' / 'PhobosRadio' / 'Space' / 'LaunchControlFilter.cs').read_text(encoding='utf-8')
+        names = [name.strip() for name in re.search(r'enum OrbitSwitch \{([^}]*)\}', text).group(1).split(',')]
+        for name in ('Ours', 'Others', 'WornOut', 'FaintElsewhere', 'GlobeTracks', 'GlobeFootprints', 'FlatTracks', 'FlatFootprints'):
+            self.assertIn(name, names)
+        self.assertIn('"PhobosLaunchCtl_Filter" + which', text)
+        self.assertIn('"PhobosLaunchCtl_FilterHiddenKinds"', text)
 
     def test_a_plans_unknown_parts_stay_unknown(self):
         """LC4 in docs/development/launch-control.md: a plan from before parts were kept has no such key and loads as null (unknown, any package of

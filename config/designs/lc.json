@@ -116,12 +116,14 @@
     },
     {
       "id": "lc-s9",
-      "name": "Filters: one choice of which satellites are shown, for the globe, the flat map and the timeline (whose, kind, worn out, over the chosen place), with tracks and footprints on or off for each map; a click on a lane picks its satellite; the best time shown in full",
+      "name": "Filters: one choice of which satellites are shown, for the globe, the flat map and the timeline (whose, kind, worn out, faint if never over the chosen place), with tracks and footprints on or off for each map; a click on a lane picks its satellite; the best time shown in full",
       "touches": ["src/PhobosRadio/Space/Window_LaunchControl.cs", "src/PhobosRadio/Space/LaunchTimeline.cs", "src/PhobosRadio/Space/LaunchControlMarks.cs", "src/PhobosRadio/Space/LaunchControlFilter.cs", "src/PhobosRadio/Space/SatellitePlans.cs", "src/PhobosFramework/Space/SpaceGlobe.cs", "src/PhobosFramework/Rules/", "tests/PhobosFramework.Rules.Tests/", "mods/PhobosRadioFramework/Common/Languages/English/Keyed/PhobosRadio_LaunchControl.xml", "docs/modding/satellite-kit.md", "docs/player-guide/radio-satellites.md"],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-22", "words": "I've given my answers but do everything as a new session."},
       "after": ["lc-s5"],
-      "rows": ["LC49-LC58"]
+      "rows": ["LC49-LC58"],
+      "tests": ["2956", "2957", "2958"],
+      "built": [{"mod": "PhobosRadioFramework", "version": "0.540.0"}, {"mod": "PhobosFramework", "version": "0.851.0"}]
     }
   ]
 }

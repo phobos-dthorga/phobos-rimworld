@@ -7,6 +7,9 @@ using Verse;
 
 namespace Phobos.Framework.Space;
 
+/// <summary>How one thing in orbit is drawn on the globe (Framework 0.851.0): its colour, and whether its track and its footprint are drawn.</summary>
+public readonly record struct SpaceGlobeLook(WorldObject_PhobosSpaceThing Thing, Color Colour, bool Track = true, bool Footprint = true);
+
 /// <summary>
 /// The planner's globe on the world map (slice 15 of the 6 Dec 2026 round, SPL5; the satellite kit's since Framework 0.605.0, SK10 in
 /// docs/development/satellite-kit.md), drawn with the UI kit's <see cref="KitGlobe"/>: each circling thing in orbit's track over the next two laps,
@@ -14,7 +17,7 @@ namespace Phobos.Framework.Space;
 /// planner colour; and a trial, pale, from its launch on. Every mod's things in orbit are drawn, so one planner shows them all. The mod whose
 /// planner is open calls <see cref="Draw"/> from the world map's update, and marks its own places.
 /// <para>Cost: nothing unless drawn. Drawn, each track's 240 points are worked out every 250 ticks and drawn as short lines each frame; a footprint is
-/// 72 short lines.</para>
+/// 72 short lines. A track that is not asked for is never worked out.</para>
 /// </summary>
 public static class SpaceGlobe
 {
@@ -50,14 +53,38 @@ public static class SpaceGlobe
     /// </summary>
     public static void Draw(SpaceSky sky, SpaceTrial? trial)
     {
+        everything.Clear();
+        foreach (WorldObject_PhobosSpaceThing thing in InOrbit()) everything.Add(new SpaceGlobeLook(thing, ColourOf(thing)));
+        Draw(sky, trial, everything);
+    }
+
+    static readonly List<SpaceGlobeLook> everything = new();
+
+    /// <summary>
+    /// Draws only the things given, each as its look says (Framework 0.851.0), and the trial. For a screen with a filter of its own; the caller keeps the
+    /// list between frames.
+    /// </summary>
+    public static void Draw(SpaceSky sky, SpaceTrial? trial, IReadOnlyList<SpaceGlobeLook> looks)
+    {
         float radius = Find.WorldGrid.Surface.Radius;
         int now = Find.TickManager.TicksGame;
-        if (now - readTick >= RefreshTicks || now < readTick) Read(radius);
-        foreach (WorldObject_PhobosSpaceThing thing in InOrbit())
+        if (now - readTick >= RefreshTicks || now < readTick)
         {
-            Material material = KitGlobe.LineMaterial(ColourOf(thing));
-            if (tracks.TryGetValue(thing, out Vector3[]? points))
+            readTick = now;
+            tracks.Clear();
+            trialVersion = -1;
+        }
+        for (int k = 0; k < looks.Count; k++)
+        {
+            (WorldObject_PhobosSpaceThing thing, Color colour, bool track, bool footprint) = looks[k];
+            if (thing.Destroyed) continue;
+            Material material = KitGlobe.LineMaterial(colour);
+            if (track && thing.Moves)
+            {
+                Vector3[] points = TrackOf(thing, radius);
                 for (int i = 1; i < points.Length; i++) KitGlobe.Segment(points[i - 1], points[i], material, TrackWidth);
+            }
+            if (!footprint) continue;
             SpaceSky own = thing.Sky ?? sky;
             float degrees = (float)(FootprintMetres(thing.HeightMetres, own) / own.PlanetRadiusMetres * Mathf.Rad2Deg);
             KitGlobe.Ring(thing.Direction * radius, degrees, radius, material, FootprintWidth);
@@ -70,7 +97,7 @@ public static class SpaceGlobe
             (float)(SkyTrack.WidestAngle(trial.Sky.PlanetRadiusMetres, trial.HeightMetres, trial.Sky.MinElevationRadians) * Mathf.Rad2Deg), radius, ghost, FootprintWidth);
     }
 
-    /// <summary>How many circling things' tracks are drawn now.</summary>
+    /// <summary>How many circling things' tracks are drawn, as last worked out.</summary>
     public static int TracksDrawn => tracks.Count;
 
     /// <summary>The trial's track from its launch (or now, once due) over the next laps.</summary>
@@ -90,21 +117,15 @@ public static class SpaceGlobe
         for (int i = 0; i < trialPoints.Length; i++) trialPoints[i] = trial.DirectionAt(from + (long)i * lap / PointsPerLap) * lifted;
     }
 
-    /// <summary>Each circling thing's track from now over the next laps, a little above the ground.</summary>
-    static void Read(float radius)
+    /// <summary>A circling thing's track from now over the next laps, a little above the ground; kept until the next refresh.</summary>
+    static Vector3[] TrackOf(WorldObject_PhobosSpaceThing thing, float radius)
     {
-        readTick = Find.TickManager.TicksGame;
-        tracks.Clear();
-        trialVersion = -1;
+        if (tracks.TryGetValue(thing, out Vector3[]? kept)) return kept;
         long now = Find.TickManager.TicksAbs;
+        int lap = thing.LapTicks;
         float lifted = radius + KitGlobe.Lift;
-        foreach (WorldObject_PhobosSpaceThing thing in InOrbit())
-        {
-            if (!thing.Moves) continue;
-            int lap = thing.LapTicks;
-            var points = new Vector3[PointsPerLap * Laps + 1];
-            for (int i = 0; i < points.Length; i++) points[i] = thing.DirectionAt(now + (long)i * lap / PointsPerLap) * lifted;
-            tracks[thing] = points;
-        }
+        var points = new Vector3[PointsPerLap * Laps + 1];
+        for (int i = 0; i < points.Length; i++) points[i] = thing.DirectionAt(now + (long)i * lap / PointsPerLap) * lifted;
+        return tracks[thing] = points;
     }
 }

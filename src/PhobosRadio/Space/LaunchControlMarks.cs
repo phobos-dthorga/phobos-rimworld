@@ -15,9 +15,9 @@ using Verse;
 namespace Phobos.Radio.UI;
 
 /// <summary>
-/// What launch control shows on both maps (LC18 in docs/development/launch-control.md, Radio 0.538.0): on the game's globe, every track and footprint and
+/// What launch control shows on both maps (LC18 in docs/development/launch-control.md, Radio 0.538.0): on the game's globe, the tracks and footprints and
 /// the trial's ghost (<see cref="SpaceGlobe"/>), with the homes and planned places marked, while launch control is open on the world map; and on its flat
-/// map, the same as lines and marks: each satellite of ours over its next two laps and its footprint, the trial's two laps and footprint, the homes, the
+/// map, the same as lines and marks: each satellite <see cref="LaunchControlFilter"/> shows, the trial's two laps and footprint, the homes, the
 /// planned places and the place chosen in the first step. A click on a mark on either selects the same thing (<see cref="KitGlobe.Select"/>).
 /// <para>Replaces the planner's globe (SatellitePlannerGlobe, Radio 0.238.0 to 0.537.0).</para>
 /// <para>Cost: nothing while launch control is shut or on a colony's map. Open on the world map, the globe's own (each track's 240 points every 250
@@ -35,15 +35,16 @@ public static class LaunchControlMarks
 
     static readonly List<KitGlobeLine> lines = new();
     static readonly List<KitGlobeMark> marks = new();
-    static int readTick = -99999, trialRead = -1;
-    static PlanetTile placeRead = PlanetTile.Invalid;
+    static int filterRead = -1, trialRead = -1;
 
     /// <summary>Draws launch control's marks on the globe, from the world map's update, while it is open there.</summary>
     public static void DrawGlobe()
     {
         if (Find.WindowStack.WindowOfType<Window_LaunchControl>() is not { OnWorld: true } open) return;
-        // The satellite kit draws every thing in orbit and the trial satellite (SK10).
-        SpaceGlobe.Draw(SatelliteSky.Sky, open.Trial);
+        // The satellite kit draws what the filter shows of what is in orbit, and the trial satellite (SK10, LC49).
+        if (LaunchControlFilter.Current is not { } filter) return;
+        filter.Read(open.ChosenPlace);
+        SpaceGlobe.Draw(SatelliteSky.Sky, open.Trial, filter.Globe);
         if (Seen.Wants("radio.launch-control", null, "globe")) Seen.Note("radio.launch-control", null, SpaceGlobe.TracksDrawn + " tracks on the globe", "globe");
         foreach (KitGlobeMark mark in Places(open.ChosenPlace)) KitGlobe.Mark(mark);
         // The strike being planned, or the planned one chosen (LC23c).
@@ -136,22 +137,28 @@ public static class LaunchControlMarks
         Real = new GlobalTargetInfo(place),
     };
 
-    /// <summary>The flat map's lines and marks, built again where due.</summary>
-    public static (IReadOnlyList<KitGlobeLine> Lines, IReadOnlyList<KitGlobeMark> Marks) ForFlatMap(TrialSatellite? trial, PlanetTile chosen)
+    /// <summary>The flat map's lines and marks, built again with each reading of the filter (every 250 ticks, and where it changed) and each change of the
+    /// trial: a mark for every satellite the filter shows, others' too, and its track and footprint where those are on or it is the one selected.</summary>
+    public static (IReadOnlyList<KitGlobeLine> Lines, IReadOnlyList<KitGlobeMark> Marks) ForFlatMap(TrialSatellite? trial, PlanetTile chosen, LaunchControlFilter filter)
     {
-        int now = Find.TickManager.TicksGame, version = trial?.Version ?? -1;
-        if (now - readTick < ReadEvery && now >= readTick && version == trialRead && chosen == placeRead) return (lines, marks);
-        (readTick, trialRead, placeRead) = (now, version, chosen);
+        filter.Read(chosen);
+        int version = trial?.Version ?? -1;
+        if (filter.Version == filterRead && version == trialRead) return (lines, marks);
+        (filterRead, trialRead) = (filter.Version, version);
         lines.Clear();
         marks.Clear();
         long abs = Find.TickManager.TicksAbs;
         float radius = Find.WorldGrid.Surface.Radius;
-        foreach (WorldObject_PhobosSatellite satellite in Satellites.InOrbit())
+        bool tracks = filter.Is(OrbitSwitch.FlatTracks), footprints = filter.Is(OrbitSwitch.FlatFootprints);
+        foreach ((WorldObject_PhobosSpaceThing satellite, OrbitShow show) in filter.Shown)
         {
-            Color colour = SpaceGlobe.ColourOf(satellite);
-            if (satellite.Moves) Track(satellite.LapTicks, ticks => satellite.DirectionAt(abs + ticks) * radius, colour);
-            float degrees = (float)(SpaceGlobe.FootprintMetres(satellite.HeightMetres, SatelliteSky.Sky) / SatelliteSky.Sky.PlanetRadiusMetres * Mathf.Rad2Deg);
-            lines.Add(KitGlobeLine.Ring(satellite.Direction * radius, degrees, colour));
+            Color colour = LaunchControlFilter.ColourOf(satellite, show);
+            if (satellite.Moves && OrbitFilterRule.Line(show, tracks)) Track(satellite.LapTicks, ticks => satellite.DirectionAt(abs + ticks) * radius, colour);
+            if (OrbitFilterRule.Line(show, footprints))
+            {
+                SpaceSky sky = satellite.Sky ?? SatelliteSky.Sky;
+                lines.Add(KitGlobeLine.Ring(satellite.Direction * radius, (float)(SpaceGlobe.FootprintMetres(satellite.HeightMetres, sky) / sky.PlanetRadiusMetres * Mathf.Rad2Deg), colour));
+            }
             marks.Add(new KitGlobeMark((SatelliteKey, satellite.ID), satellite.Direction * radius, PlanetTile.Invalid)
             {
                 Label = satellite.Label,
