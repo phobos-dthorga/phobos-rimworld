@@ -188,18 +188,15 @@
     {
       "id": "fa-s9",
       "name": "The listening post at a repeater mast (RC11 of rtg-carried.md): a post and a working generator at a mast hear a plan's stages",
-      "touches": ["src/PhobosRadio/Services/MastFittings.cs", "src/PhobosRadio/Services/MastGenerators.cs", "src/PhobosFramework/Operations/AttackPlans.cs", "mods/PhobosRadioFramework/Common/Defs/"],
+      "touches": ["src/PhobosRadio/Services/MastListening.cs", "src/PhobosRadio/Services/PlanSigns.cs", "src/PhobosRadio/Services/TownLossNews.cs", "src/PhobosRadio/Services/RelayNodes.cs", "src/PhobosRadio/Services/MastGenerators.cs", "src/PhobosRadio/Defs/", "mods/PhobosRadioFramework/Common/Defs/Radio/Rules.xml", "mods/PhobosRadioFramework/Common/Defs/Knowledge.xml", "record: docs/development/rtg-carried.md"],
       "state": "firm",
       "go": "waits",
       "after": [
         "fa-s3"
       ],
-      "waits": [
-        "a fitting at the mast, its picture and its draw (faction-attacks.md, slice 3 steps 2 to 5 as built)",
-        "the owner's word on a perf recording with plans afoot (faction-attacks-slice-3-handoff.md)"
-      ],
       "rows": [
-        "RC11"
+        "RC11",
+        "RC17-RC24"
       ]
     },
     {

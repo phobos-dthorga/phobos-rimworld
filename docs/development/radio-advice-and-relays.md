@@ -289,6 +289,9 @@ aircraft, goes straight, as guard calls do. It needs nothing new of them.
 
 **Leaned on by a generator at a mast** ([a generator where it is carried](rtg-carried.md#as-built-the-mast-step-7-rc9-rc10), built in Signals and Society 0.488.0): a radioisotope generator left at a mast drives its relay radios' amplifiers to make up the combiner's 3 dB, and runs a weather station whose readings reach home through the relays here (`RelayNodes.BestChain`). It changes only the combiner loss a mast's node carries.
 
+**Leaned on by a listening post at a mast** ([its plan](rtg-carried.md#the-listening-post-as-planned-rc11-slice-fa-s9), RC17 to RC24, designed 22 Dec 2026, not built): a receiver at a mast hears a hostile town's
+net grow busy, and its word reaches home through the relays here (`RelayNodes.BestChain`), as the weather station's readings do. It needs nothing new of them.
+
 **Leaned on by radar on the move** ([RMV7](radar-on-the-move.md#how-it-works), designed 6 Dec 2026, not built): a vehicle's radar
 picture reaches home only over a data link, through the relays here (`RelayNodes.BestChain`), as a colony's radar data link does; it needs
 nothing new of them.

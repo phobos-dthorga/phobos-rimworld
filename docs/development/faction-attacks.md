@@ -1,6 +1,6 @@
 # Factions that plan their attacks: a research record (15 Dec 2026)
 
-**Status (20 Dec 2026):** rows FA1 to FA124 designed. The owner's three card answers of 15 Dec 2026 are recorded
+**Status (22 Dec 2026):** rows FA1 to FA124 designed. The owner's three card answers of 15 Dec 2026 are recorded
 [below](#the-owners-choices-15-dec-2026), and so are the seven answers to the cards this record raised ([the cards](#the-cards)); no card
 waits. **Slice 1, the knowledge kit, is built** (the owner's go of 15 Dec 2026: "Create a handoff for another session to start slice 1";
 [the hand-off](faction-attacks-handoff.md); [as built](#slice-1-as-built-15-dec-2026)): D'thorga Framework 0.700.0 and Signals and Society
@@ -29,8 +29,8 @@ Companion 0.199.0; the replay is recorded as built under D'thorga Framework 0.80
 (the motor pool and the way in, move is the hold, the tools) have the owner's go** (card `fa-later-slices-go`,
 19 Dec 2026: "They have my go", confirming that the overnight go of 15 Dec 2026, "Slices 2b to 6", covers them; [who chose
 what](#who-chose-what)). **The listening post at a repeater mast (RC11 of [rtg-carried.md](rtg-carried.md)) is no longer part of slice 3**
-(the owner's yes of 19 Dec 2026, to move it out as its own session): it is a slice of its own, `fa-s9`, after slice 3, not built, waiting for
-its go, its fitting's picture and the owner's word on a perf recording ([the order of slices](#the-order-of-slices-for-generation-1)); slice 3 is
+(the owner's yes of 19 Dec 2026, to move it out as its own session): it is a slice of its own, `fa-s9`, after slice 3, not built, planned on 22 Dec 2026
+([the plan](rtg-carried.md#the-listening-post-as-planned-rc11-slice-fa-s9)), waiting for four cards and its go ([the order of slices](#the-order-of-slices-for-generation-1)); slice 3 is
 built without it, and slices 4 to 6 no longer wait on it. What comes after them (the four Ex rows and commanders) waits for the owner's go. **Since 19 Dec 2026 the slices and how far each has come are kept in `config/designs/fa.json`** (slice dp-s5), which `design-progress list` reads; this line stays for a person.
 
 Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for the owner to revise, **[C]** checked in code today (ours, or
@@ -1086,7 +1086,7 @@ the first is built to be added to and never reworked. **All five are the agent's
 | **4. A town's real motor pool, and the way in** | FA37, FA38, FA46: vehicles, aircraft and boats as kept facts of a town; the game's ways of arriving answer from them | Raids shaped by where they come from; a motor pool that can be scouted and struck | Slice 3 |
 | **5. Move is the hold** | FA30, FA31, FA39, the registry of holds | A warned raid is a column on the map that can be met | Slice 3 |
 | **6. The tools** | FA121 to FA124 | The replay that sets the figures | Slice 3 |
-| **The listening post at a repeater mast** (`fa-s9`) | RC11 of [rtg-carried.md](rtg-carried.md): a post and a working radioisotope generator at a mast, within reach of the sending town, hear a plan's stages as the town's radio does, and note the fact for the colony. Moved out of slice 3 on 19 Dec 2026 (the owner's yes, as its own session) | An early word of a plan gathering, from a mast far from home | Slice 3 (built). Waits for its go, a fitting at the mast with its picture and its draw, and the owner's word on a perf recording with plans afoot ([the slice 3 hand-off](faction-attacks-slice-3-handoff.md)) |
+| **The listening post at a repeater mast** (`fa-s9`) | RC11 of [rtg-carried.md](rtg-carried.md): a post and a working radioisotope generator at a mast, within reach of the sending town, hear a plan's stages as the town's radio does, and note the fact for the colony. Moved out of slice 3 on 19 Dec 2026 (the owner's yes, as its own session) | An early word of a plan gathering, from a mast far from home | Slice 3 (built). [Planned](rtg-carried.md#the-listening-post-as-planned-rc11-slice-fa-s9) on 22 Dec 2026 (RC17 to RC24); waits for its four cards, which settle its picture and the perf recording, and its go |
 | **Then** | The four Ex rows the owner chose (FA40, FA41, FA49, FA52), each behind its own setting, off; commanders (generation 2) | — | Slices 3 to 5 |
 
 **Slices 4 to 6 have the owner's go** (card `fa-later-slices-go`, 19 Dec 2026: "They have my go"): the overnight go of 15 Dec 2026 covers

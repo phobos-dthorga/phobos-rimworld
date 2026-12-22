@@ -31,6 +31,117 @@
       "why": "The gain is large and measured for the C-27J; the Osprey's main sounds are already real recordings",
       "from": "docs/development/sound-lora-pilot.md",
       "asked": "2026-12-21"
+    },
+    {
+      "id": "rc-post-antenna",
+      "question": "What should a listening post at a repeater mast listen with?",
+      "context": "The post would hear a hostile town's radio grow busy as an attack gathers. With the mast's own antenna it hears a town about 26 tiles off over flat ground, 56 from large hills and 85 from a mountain. One of your masts is 14 tiles from a town that gathered, and one of your plans' towns is 42 tiles from a mast.",
+      "options": [
+        {
+          "id": "mast-antenna",
+          "label": "The mast's own antenna",
+          "detail": "A receiver in the cabinet: no picture needed, and high ground gives the reach"
+        },
+        {
+          "id": "tall-antenna",
+          "label": "A taller antenna of its own",
+          "detail": "Hears about 34 tiles over flat ground from 25 m up; needs its own picture on the mast first"
+        },
+        {
+          "id": "hf-wire",
+          "label": "A long HF wire of its own",
+          "detail": "Hears far-off towns that use HF, wherever the mast stands; needs its own picture on the mast first"
+        }
+      ],
+      "lean": "mast-antenna",
+      "why": "It can be built with no picture to wait for, and it makes where you put a mast matter",
+      "from": "docs/development/rtg-carried.md",
+      "slices": [
+        "fa-s9"
+      ],
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "rc-post-stages",
+      "question": "Which stages of an enemy's plan should a listening post tell you?",
+      "context": "A plan looks at you, gathers at its town, then stands ready until a raid comes or it gives up. A home station that hears the town tells only of the gathering today.",
+      "options": [
+        {
+          "id": "gather-and-lull",
+          "label": "Gathering, then the quiet after it",
+          "detail": "A notice when their radio grows busy; later your threats list says it went quiet: ready, or given up"
+        },
+        {
+          "id": "gather-only",
+          "label": "Only the gathering",
+          "detail": "The same as a home station tells today, but from far away"
+        },
+        {
+          "id": "every-stage",
+          "label": "Every stage, the looking too",
+          "detail": "The earliest warning, though a few scouts give little for a radio to hear"
+        }
+      ],
+      "lean": "gather-and-lull",
+      "why": "Busy, then a lull, is what a real build-up sounds like, and the lull stays honest about not knowing which it means",
+      "from": "docs/development/rtg-carried.md",
+      "slices": [
+        "fa-s9"
+      ],
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "rc-post-weakened",
+      "question": "Should a listening post also hear a town that has lost many of its people?",
+      "context": "Your home stations already hear a town's radio when it is weakened by losses, but only from home. The post could use the same rule for that news.",
+      "options": [
+        {
+          "id": "yes-both",
+          "label": "Yes, both",
+          "detail": "One rule for every place of yours that listens, so weakened towns far from home are news too"
+        },
+        {
+          "id": "plans-only",
+          "label": "No, attack plans only",
+          "detail": "The smaller piece of work; weakened towns stay heard from home only"
+        }
+      ],
+      "lean": "yes-both",
+      "why": "It reuses the same listening, so it adds little work, and gives a post something to do between plans",
+      "from": "docs/development/rtg-carried.md",
+      "slices": [
+        "fa-s9"
+      ],
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "rc-post-recording",
+      "question": "When should the listening post's cost be recorded in your game?",
+      "context": "The post works once a game day, not every tick. Your recording of 22 Dec 2026 at 14:14 caught none of the plans' code, but a 60-second recording can easily miss a job that runs once a day.",
+      "options": [
+        {
+          "id": "after-built",
+          "label": "Once, after it is built",
+          "detail": "One recording that runs past a day's change with plans under way; a session asks you first"
+        },
+        {
+          "id": "before-and-after",
+          "label": "Before and after",
+          "detail": "Two recordings to compare, so the build waits for the first"
+        },
+        {
+          "id": "none",
+          "label": "No recording",
+          "detail": "Trust the design's count of the work, unless something feels slow"
+        }
+      ],
+      "lean": "after-built",
+      "why": "One recording that includes the daily job answers it, and nothing has to wait",
+      "from": "docs/development/rtg-carried.md",
+      "slices": [
+        "fa-s9"
+      ],
+      "asked": "2026-12-22"
     }
   ]
 }
