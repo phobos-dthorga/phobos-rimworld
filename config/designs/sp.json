@@ -48,7 +48,7 @@
       "name": "Pages kept in memory: the page rules every page follows, then the setting (0, 1, 3 or 5 pages)",
       "state": "firm",
       "go": {"date": "2026-12-22", "words": "Build slice sp-s2.1 in phobos-companion ... my starting this session is the go: record it in the slice's list"},
-      "waits": ["the owner's go for sp-s2.2: theirs of 22 Dec 2026 was for sp-s2.1 alone", "sp-s2.2 wants what a kept page costs in memory: sp-s1.2 measures it since Companion 0.208.0, and the figure comes from the owner's own use of it", "a handoff written for its own repository needs ho-s7; building it by hand does not"],
+      "waits": ["the owner's go for sp-s2.2: theirs of 22 Dec 2026 was for sp-s2.1 alone", "sp-s2.2 wants what a kept page costs in memory: sp-s1.2 measures it since Companion 0.208.0, and the figure comes from the owner's own use of it"],
       "rows": ["SP3", "SP4", "SP13"],
       "pieces": [
         {

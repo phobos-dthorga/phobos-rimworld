@@ -117,14 +117,16 @@
       "id": "ho-s7",
       "name": "A slice built wholly in another repository is handed to a session there: that repository's name, gate, changelog and release rule",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-22", "words": "Build slice ho-s7 ... My starting this session is the go: record it in the slice's list"},
       "after": ["ho-s1"],
       "rows": ["HO10"],
       "touches": [
         {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_progress.py"},
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_queue.py"},
         {"repository": "phobos-modkit", "path": "docs/design-progress.md"},
         {"repository": "phobos-modkit", "path": "tests/"}
-      ]
+      ],
+      "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.312.0"}]
     }
   ]
 }

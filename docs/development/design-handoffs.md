@@ -7,7 +7,7 @@ ahead with ho-s2 as a new session"): a slice's `touches` (HO3) and `design-progr
 (HO4), with the handoff's parts 4 and 5 reading from `touches` (the kit's `docs/design-progress.md`, "What a slice touches" and "The
 plan"). Slice `ho-s3` is **built** (phobos-modkit 1.291.0, the owner's go of 19 Dec 2026: "Can ho-s3 be run in unison with ho-s5?
 Propose it as a new session if it can then, please"): the git cross-check (HO5), in `plan` and the handoff (the kit's
-`docs/design-progress.md`, "The git cross-check"). Its slices are listed in `config/designs/ho.json` (`ho-s1` to `ho-s6`).
+`docs/design-progress.md`, "The git cross-check"). Its slices are listed in `config/designs/ho.json` (`ho-s1` to `ho-s7`).
 **The owner answered all five cards the same day, each as the agent leaned** ([the cards](#the-cards)), and added the IDE add-ons to
 how a handoff reaches a session: that is the new slice `ho-s6`. Slice `ho-s5` is **built** (the owner's go of 19 Dec 2026: "Go
 ahead with ho-s5 as a new session"): `touches` written by hand on the active lists, in commit 240f656e7, marked built by that
@@ -22,7 +22,9 @@ The same kit version says `plan`'s same-mod clash once per mod, rather than on n
 the agent leaned, and Claude Code's own panel rather than a terminal), and it is **built** (the owner's go, 22 Dec 2026: "Go ahead
 with ho-s6 as a new session"): `ho-s6.1` in phobos-modkit 1.306.0, the language server's three requests and VS Code's Handoffs
 view, Start in Claude Code included; `ho-s6.2` in 1.307.0, Visual Studio's D'thorga: Handoffs window
-([HO9](#ho9-the-handoffs-view-in-the-editors-ho-s6); the kit's `docs/editors.md`, "Handoffs").
+([HO9](#ho9-the-handoffs-view-in-the-editors-ho-s6); the kit's `docs/editors.md`, "Handoffs"). **`ho-s7` is built** (the owner's go,
+22 Dec 2026: "My starting this session is the go"): phobos-modkit 1.312.0 hands a slice built wholly in another repository to a
+session there ([HO10](#ho10-a-slice-built-wholly-in-another-repository-ho-s7)).
 
 **The answer first.** Each slice on D'thorga Companion's Designs page gets a **Hand off** button. It gives a ready prompt the
 owner pastes into a session here, naming the slice, its records and rows, what it still waits on, the rules files to read and the
@@ -279,10 +281,11 @@ the Visual Studio add-on, and the server's unit tests; how either looks in an ed
 
 ### HO10. A slice built wholly in another repository (`ho-s7`)
 
-**Designed 22 Dec 2026, not built; no go yet.** Found while planning [D'thorga Companion's own speed](companion-speed.md), whose
+**Designed and built 22 Dec 2026** (phobos-modkit 1.312.0; the kit's `docs/design-progress.md`, "A slice built wholly in another
+repository"). Found while planning [D'thorga Companion's own speed](companion-speed.md), whose
 every slice is built in phobos-companion or phobos-modkit.
 
-- **What is wrong today** [C, the kit's `design_progress.py`]: a handoff takes its repository and its gate from the repository its
+- **What was wrong before** [C, the kit's `design_progress.py`]: a handoff takes its repository and its gate from the repository its
   list is in (`gate_of(root)`; "A handoff for a session in {repository}"). So a slice whose `touches` all lie elsewhere is handed
   to "a session in phobos-rimworld", told to run `python scripts/check-all.py`, and told to name the slice "in a mod's opening
   paragraph". `ho-s4.2` and `ho-s6` were such slices, and were built by sessions that knew better.
@@ -295,6 +298,17 @@ every slice is built in phobos-companion or phobos-modkit.
   it to read the other repository's `AGENTS.md` [C].
 - **The queue** names the other repository as the handoff's own, so the editors' Handoffs view lists it under the right one.
 - **Where the other repository is not on the PC**, the handoff says so and names this repository's gate only [A].
+
+Settled while building it, each an agent choice for the owner to revise [A]:
+
+- **A planning handoff stays here**, even for a slice built elsewhere: its record, cards and list are here.
+- **A piece asked for by its ID is handed off alone** when its own paths all lie in one other repository and its slice's do not
+  (`sp-s5.2` is one). A slice spread over two other repositories stays here.
+- **The other repository is read from its own checkout first**, on the games list, and from a submodule here only when there is no
+  other: a pin can be versions behind, and the session works in the checkout. The second commit moves the pin.
+- **Its release rule is the sentence of its `AGENTS.md` that begins "Tag each version" or "Tag each release"**, quoted, with the
+  shared rule beside it.
+- **A queued handoff also keeps the repository its list is in** (`listRepository`), so Open the record still finds the rows.
 
 No setting, and nothing of a player's at risk: it changes only the words of a prompt.
 
@@ -310,6 +324,7 @@ Listed in `config/designs/ho.json` [A]:
 | `ho-s4` | Companion: Hand off, Run together, and Ask a session about these (HO6, HO8), with Copy and the queue (HO7), in two pieces: `ho-s4.1` the queue in the kit, `ho-s4.2` the Designs page | Built: `ho-s4.1` in phobos-modkit 1.295.0, `ho-s4.2` in D'thorga Companion 0.202.0 |
 | `ho-s5` | `touches` on the active lists: the submarine, world industry, faction attacks, low loader, machine model and Fossor | Built: commit 240f656e7 (the lists) and phobos-modkit 1.292.0 (a slice built by its commit) |
 | `ho-s6` | The queue in the IDE add-ons: a Handoffs view in D'thorga Editor Link for VS Code, and the same list in the Visual Studio add-on (HO7, HO9), in two pieces: `ho-s6.1` the server and VS Code, `ho-s6.2` Visual Studio | Built: `ho-s6.1` in phobos-modkit 1.306.0, `ho-s6.2` in 1.307.0 |
+| `ho-s7` | A slice built wholly in another repository is handed to a session there, with that repository's rules, gate, changelog and release rule (HO10) | Built: phobos-modkit 1.312.0 |
 
 ## The four questions
 

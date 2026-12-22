@@ -23,7 +23,7 @@ assumption, for the owner to revise.
 - **Keep an answer as low as it can live** [A]: in the tool kit first (sessions, hooks, the gate and the reports server gain too),
   in Companion's host second, in the window last. Pages kept in memory are the window's layer, and the smallest of the three.
 - **Every slice is built in phobos-companion or phobos-modkit, not here.** The list lives here because Companion's and the kit's
-  other designs do (`dp`, `ho`) [A]. A handoff for one of these slices names the wrong repository until `ho-s7` is built
+  other designs do (`dp`, `ho`) [A]. A handoff for one of these slices names the repository it is built in since phobos-modkit 1.312.0
   ([design handoffs, HO10](design-handoffs.md#ho10-a-slice-built-wholly-in-another-repository-ho-s7)).
 - **Kept pages give every Companion page three new rules** (SP3), in force since Companion 0.207.0. A page built before them is written to the old way and reworked:
   the submarine's "Works in stages" page (`sub-yd-s8`) is the first in line, so **the page rules are built before it** [O].
@@ -190,7 +190,7 @@ economy's "what if" page, the wars' look, the client states' look first, and the
 
 | # | Design | Gap [C] | The change |
 | --- | --- | --- | --- |
-| C1 | Handoffs | A handoff takes its repository and gate from the list's own repository, so a slice built wholly elsewhere is handed to the wrong place | **Written now**: slice `ho-s7` and [HO10](design-handoffs.md#ho10-a-slice-built-wholly-in-another-repository-ho-s7), no go |
+| C1 | Handoffs | A handoff takes its repository and gate from the list's own repository, so a slice built wholly elsewhere is handed to the wrong place | **Built** (22 Dec 2026, phobos-modkit 1.312.0): slice `ho-s7` and [HO10](design-handoffs.md#ho10-a-slice-built-wholly-in-another-repository-ho-s7) |
 | C2 | Design progress | "Seen in play" reads the list's repository's test list. phobos-companion has none, so no `sp` slice could show as seen on screen | **Companion gets its own test list** [O], and a slice may name rows in another repository's: slice `dp-s6`, built 22 Dec 2026 (Companion 0.206.0). Each `sp` slice adds its rows to `docs/test-list.md` there and names them in its `tests` |
 | C3 | The submarine's yard | Its Companion page would be written before the page rules | **Written now**: a line under [YD31b](strategic-submarine-yard.md). The page rules go first [O] |
 | C4 | Timing and Phobos Scope | Scope's direction says no native Rust recorder; Companion's host is Rust | **Written now**: [a section there](timing-and-phobos-scope.md#a-second-asker-dthorga-companion-22-dec-2026) |
