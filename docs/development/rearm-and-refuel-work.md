@@ -1,6 +1,6 @@
 # Rearm and refuel: a work type of its own
 
-**Status (27 Nov 2026):** built in D'thorga Patches 0.46.0 (the work type, its jobs, the uca) and D'thorga Framework 0.354.0 (starting
+**Status (22 Dec 2026):** the helicopters' copies ask their author's own Def for work (Patches 0.66.0, [below](#a-copy-that-gave-nothing-22-dec-2026)). **Earlier (27 Nov 2026):** built in D'thorga Patches 0.46.0 (the work type, its jobs, the uca) and D'thorga Framework 0.354.0 (starting
 priorities for a work type new to a save).
 
 ## Why
@@ -36,7 +36,9 @@ first.
 | Rearm turrets (the game) | `WorkGiver_Refuel_Turret` | root | 98 |
 | Refuel ammunition (Vanilla Expanded Framework) | `VEF.Buildings.WorkGiver_RefuelSecondary` | root, `MayRequire` | 97 |
 | Load vehicle turrets (Vehicle Framework) | `Vehicles.WorkGiver_RefuelVehicleTurret` | `Mods/VehicleFramework` | 90 |
-| Rearm the Harrier, A-10 and Su-25, Prowler, Hind, Mongoose | each mod's `WorkGiver_RearmVehicle` | each mod's folder | 85 |
+| Rearm the Harrier, A-10 and Su-25, Prowler | each mod's `WorkGiver_RearmVehicle` | each mod's folder | 85 |
+| Rearm the Hind, Mongoose, Apache, Alligator and C-130 gunship | our `WorkGiver_FollowsAuthor` | the Hind's and Mongoose's folders, `Mods/VtolSupplemental` | 85 |
+| Load flares, bomb and missile parts, jammer pods and spray (Supplemental Framework, Transport Helicopters) | our `WorkGiver_FollowsAuthor` | `Mods/VtolSupplemental`, `Mods/HelicopterFlares` | 83 to 84 |
 | Load bomb and missile parts (Harrier, A-10, Prowler) | each mod's bomb or missile parts giver | each mod's folder | 84 |
 | Refuel vehicles (Vehicle Framework) | `Vehicles.WorkGiver_RefuelVehicle` | `Mods/VehicleFramework` | 80 |
 | Refuel buildings (the game) | `WorkGiver_Refuel` | root | 70 |
@@ -50,6 +52,16 @@ first.
   has for **Hauling**, or, if it cannot haul at all, for **Construction** (the uca). A colonist whose Hauling the player switched off
   keeps it off. It happens once per save; later colonists and drones are set up by the game as for any work type (agent choice). The
   service is generic: any WorkTypeDef carrying `PhobosWorkTypeSeedExtension` gets it.
+
+## A copy that gave nothing (22 Dec 2026)
+
+Supplemental Framework for VTOL Vehicle takes over the Hind's, the Mongoose's and the transport helicopters' loading with classes of its
+own, and those give work only when their Def carries the name they expect [code]. Our copies have names of their own, so they gave none.
+Until 0.66.0 our `AuthorGivers` moved each copy onto the replacement class, which was the very class that refused.
+
+**The fix:** `WorkGiver_FollowsAuthor` carries none of the author's code. Its Def names the author's WorkGiverDef
+(`FollowsAuthorExtension`), and every question goes to that Def's own worker. It holds whichever class the author's Def carries, and does
+nothing where the Def is missing. The jets' copies still carry their authors' classes, which have no such check.
 
 ## The four questions
 
@@ -70,6 +82,6 @@ setting**; the player turns the work type down or off per pawn in the work tab, 
 - **Other authors' loaders left out** (agent choice): The Dead Man's Switch's missile launcher and AXF-12 loaders, and the wildcard
   ammo gantry. Each is one more WorkGiverDef if wanted.
 - **Only the uca** among drones and mechs gets the work type, by the owner's choice; another race is one more patch line.
-- **Untested**: whether every one of these classes behaves under a second Def is checked by reading their code only (no Hauling-only
-  or humans-only check in any of them); the game will tell.
+- **Whether every one of these classes behaves under a second Def** is read from their code only (no Hauling-only or humans-only check
+  in any of them as of 27 Nov 2026; the helicopters' later gained the check above).
 - **Another game**: the starting-priorities service is RimWorld's (work types are its engine); nothing here is generic beyond it.

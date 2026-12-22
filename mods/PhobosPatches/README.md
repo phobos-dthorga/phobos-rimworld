@@ -3,7 +3,8 @@
 ![A pilot walking towards a Harrier jet parked by a hangar at dusk](About/Preview.png)
 
 Fixes and patches for other authors' mods, each switched on only while that mod is active. It copies nothing from them. It covers
-**Harrier VTOL Attack Aircraft**, **Close Air Support: A-10 Warthog & Su-25 Frogfoot** and **Transport Helicopters: Chinook & Caracal** by potemkinvillager, **UH-60M Black
+**Harrier VTOL Attack Aircraft**, **Close Air Support: A-10 Warthog & Su-25 Frogfoot**, **Transport Helicopters: Chinook & Caracal**, **Hind Helicopter Gunship**, **Mongoose Attack Helicopter**, **Attack
+Helicopters: AH-64 Apache and Ka-52 Alligator** and **Transport Aircraft: C-130 Hercules** by potemkinvillager, **UH-60M Black
 Hawk** and **C-17 Globemaster III** by z3nt3, **InterRim Ballistic Missile** by Psionic Zephyr, **RimPacts**, **Visit
 Settlements** by Nina.Goblin, **Vehicle Framework**, **Vanilla Expanded Framework**'s outposts, **Vanilla Factions Expanded -
 Classical**, **Nice Research Tab** by Andromeda, **Apex Mechanoids** by Mortis, **Spaceship Turret Hull** by MK and **Combat Extended** (with **Simple sidearms**
@@ -14,7 +15,7 @@ Nutrient Paste Expanded**'s drippers.
 One of House D'thorga's mods (also spelt dthorga). It replaces two earlier mods, merged into it on 7 November 2026: **D'thorga
 Vehicle Patches** and **D'thorga Missile Patches** ([why](../../docs/development/mod-consolidation.md)).
 
-Version 0.65.0, built 19 December 2026 for House D'thorga. **Seen working in game:** the Vehicle Framework fires part (owner,
+Version 0.66.0, built 22 December 2026 for House D'thorga. **Seen working in game:** the Vehicle Framework fires part (owner,
 10 November 2026: the stuck fires went out), one missile strike on an earlier version (owner, 7 November 2026), the Prison Labor
 guard, drone platforms kept topped up and drones called home in time, soldiers going back to their own guns, sidearms that loop
 being stopped, mech rechargers drawing real power, and the Nice Research Tab guard.
@@ -47,8 +48,8 @@ in the [changelog](CHANGELOG.md).
   - **With Close Air Support, Realistic handling** (off). On, the A-10 is much slower and loses more speed with an engine out, and
     the Su-25 a little slower; it takes effect at the next start.
 - **Safe to add to a running colony.** A Harrier, A-10 or Su-25 you already built keeps working and gains its new parts at full
-  health, and a Black Hawk, C-17, Chinook or Caracal already built keeps working; only new builds pay the new cost. Bombs already made stay as they
-  are. **Finish or cancel a Harrier, Black Hawk, C-17, Chinook or Caracal frame before installing**: a frame keeps what was delivered and then asks
+  health, and any other aircraft already built keeps working; only new builds pay the new cost. Bombs already made stay as they
+  are. **Finish or cancel any half-built aircraft (a Harrier, Black Hawk, C-17, Chinook, Caracal, Hind, Mongoose, Apache, Alligator or C-130 frame) before installing or updating**: a frame keeps what was delivered and then asks
   for the new list.
 - **Before removing it:** delete any bomb or rocket bills you added at an ammunition fabricator and any heavy casting bills at a
   rotary forger; **with Combat Extended, use up or sell your bomb cases, bomb fills and missile seeker heads**, delete their
@@ -63,7 +64,7 @@ in the [changelog](CHANGELOG.md).
 - **A Harrier with avionics, hydraulics or wiring below about 35% cannot take off** until repaired, and on a hot day a heavy
   Harrier lands on a runway instead of hovering onto its pad (a D'thorga Framework setting). Keep **countermeasure cartridges** in
   storage for its **Chaff and flares** button.
-- **Rearming keeps to one kind of ammunition** (Harrier, Hind, Mongoose, A-10, Su-25). To change kind, choose it on the weapon.
+- **Rearming keeps to one kind of ammunition** (Harrier, Hind, Mongoose, Apache, Alligator, A-10, Su-25). To change kind, choose it on the weapon.
 - **With Combat Extended:** allow the two bomb cases in machining bay hoppers that used to take heavy castings, and **rebuild
   turret hulls built before**, while the ship is landed. **A colonist who already has no gun anywhere needs one handed to them
   once** to go back to their own gun after being downed.
@@ -82,8 +83,9 @@ One line each; the guide's [Patches chapter](../../docs/player-guide/patches.md)
   just above basic work instead of near the bottom with hauling; with The Dead Man's Switch, its ucas may do it too.
 - **Harrier VTOL Attack Aircraft**: built from real parts, fourteen parts with flight controls that ground it when damaged, loads
   fully beside RimPacts, its sortie's map stays open, and a temporary disassembly trace.
-- **UH-60M Black Hawk, C-17 Globemaster III, Close Air Support's A-10 and Su-25, the Chinook, the Caracal and the Griffon**: built from real
-  parts by role; the Chinook's, Caracal's and Griffon's flares are loaded under Rearm and refuel too.
+- **UH-60M Black Hawk, C-17 Globemaster III, Close Air Support's A-10 and Su-25, the Chinook, the Caracal, the Griffon, the Hind,
+  the Mongoose, the Apache, the Alligator, the C-130 and the C-295**: built from real parts by role; the helicopters' flares are loaded
+  under Rearm and refuel too.
 - **With Combat Extended**: bombs, missiles and jamming pods that cost what they weigh, each bomb on a steel bomb case; bombs and
   rockets at The Dead Man's Switch's ammunition fabricator; soldiers who go back to their own guns, and sidearms that stop looping
   with Simple Sidearms; a temporary guard for ammo sets that would stop Combat Extended's ammo setup; and turrets that were left

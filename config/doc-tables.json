@@ -87,6 +87,7 @@
           "oskarpotocki.vanillavehiclesexpandedtier3": "Vanilla Vehicles Expanded - Tier 3",
           "oskarpotocki.vfe.classical": "Vanilla Factions Expanded - Classical",
           "papito.medicinesplus.at": "Medicines+",
+          "potemkinvillager.attackhelicopters": "Attack Helicopters: AH-64 Apache and Ka-52 Alligator",
           "potemkinvillager.av8bharrier": "Harrier VTOL Attack Aircraft",
           "potemkinvillager.closeairsupport": "Close Air Support: A-10 Warthog & Su-25 Frogfoot",
           "potemkinvillager.ea6bprowler": "EA-6B Prowler Electronic Attack Aircraft",
@@ -576,6 +577,7 @@
           "Mk. 84 poison gas": "Harrier_Mk84Bomb_ToxGas"
         },
         "with": [
+          "potemkinvillager.attackhelicopters",
           "potemkinvillager.av8bharrier",
           "potemkinvillager.mi24hindhelicopter",
           "potemkinvillager.mongooseattackhelicopter",
@@ -601,6 +603,7 @@
           }
         },
         "with": [
+          "potemkinvillager.attackhelicopters",
           "potemkinvillager.av8bharrier",
           "potemkinvillager.mi24hindhelicopter",
           "potemkinvillager.mongooseattackhelicopter",
@@ -628,11 +631,13 @@
           "RBK-250 cluster bomb": "Warthog_ClusterBomb",
           "CBU-87 cluster bomb": "Warthog_HeavyClusterBomb",
           "9M114 Shturm": "Hind_Ammo_ShturmMissile",
+          "9K121 Vikhr": "Ka52_Ammo_Vikhr",
           "AGM-114 Hellfire": "Mongoose_Ammo_HellfireMissile",
           "AGM-88 HARM": "Prowler_Ammo_HARM",
           "AN/ALQ-99 jamming pod": "Prowler_EWPod"
         },
         "with": [
+          "potemkinvillager.attackhelicopters",
           "potemkinvillager.av8bharrier",
           "potemkinvillager.mi24hindhelicopter",
           "potemkinvillager.mongooseattackhelicopter",

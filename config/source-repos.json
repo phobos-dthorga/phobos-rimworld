@@ -1154,6 +1154,26 @@
       "candidates": [],
       "checked": "2026-11-19"
     },
+    "potemkinvillager.attackhelicopters": {
+      "name": "Attack Helicopters: AH-64 Apache and Ka-52 Alligator",
+      "package_id": "potemkinvillager.attackhelicopters",
+      "workshop_id": "3860721728",
+      "repository": "",
+      "found": "",
+      "confirmed": "",
+      "pushed": "",
+      "licence": "",
+      "archived": false,
+      "issues": false,
+      "shipped": 0,
+      "updated": "2026-12-22",
+      "candidates": [],
+      "licence_read": {
+        "state": "none",
+        "checked": "2026-12-22"
+      },
+      "checked": "2026-12-22"
+    },
     "potemkinvillager.av8bharrier": {
       "name": "Harrier VTOL Attack Aircraft",
       "package_id": "potemkinvillager.av8bharrier",

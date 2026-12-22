@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Flare loading under Rearm and refuel as well as Hauling, for every aircraft on the author's one flare job, Heli_LoadFlares: Transport
+       Helicopters' own, and Supplemental Framework for VTOL Vehicle's, whose Def has the same name (Patches 0.66.0; in
+       Mods/TransportHelicopters from 0.53.0). Loads with either. It asks the author's Def for its work, whichever class that carries. -->
+  <WorkGiverDef>
+    <defName>PhobosRearmRefuel_LoadFlaresTransportHelicopters</defName>
+    <label>load flares into an aircraft</label>
+    <giverClass>Phobos.AircraftRearmPatches.WorkGiver_FollowsAuthor</giverClass>
+    <workType>PhobosRearmRefuel</workType>
+    <verb>load flares into</verb>
+    <gerund>loading flares into</gerund>
+    <priorityInType>85</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <modExtensions>
+      <li Class="Phobos.AircraftRearmPatches.FollowsAuthorExtension">
+        <giver>Heli_LoadFlares</giver>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+</Defs>

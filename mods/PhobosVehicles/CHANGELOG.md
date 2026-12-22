@@ -4,6 +4,20 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.171.0] - 2026-12-22 - Draft
+
+The owner's request of 22 Dec 2026: Potemkin Villager's Apache and Alligator brought in line with our other aircraft, and every third-party vehicle checked (docs/development/attack-helicopters.md). The Alligator's gearbox limit, both radars' figures and the raid tiers are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **The Apache and the Alligator fly on their real engines**: two turboshafts through a rotor drive, so with one out the other carries on, running hot. They have full navigation, an autopilot, night sights, radar, a warning receiver and climate control. Needs Attack Helicopters: AH-64 Apache and Ka-52 Alligator.
+- **Their own flares protect them across the world map**, once their flare dispensers are fitted.
+- **More vehicles can come in raids**, with VehicleRaid Framework: the Apache, the Alligator, the C-130 and the C-295 in the largest, and Progression: Waste's garbage truck in small ones.
+
+### Save compatibility
+
+- Safe mid-game. An Apache or Alligator already built gains a main rotor gearbox at full health.
+
 ## [0.170.0] - 2026-12-20 - Draft
 
 Needs D'thorga Framework 0.813.0. Slice fossor-s3 of the Fossor excavator (docs/development/vehicle-excavator.md, "F3 as built"), on the owner's go of 20 Dec 2026 ("Go for F3 and F4"). The four tools' pictures are the owner's paid picks of the same day; the quick coupler and the tool rack are not drawn on the machine (the owner's card, "Not drawn for now"), and their icons borrow the Fossor's bucket pictures until their own are made. Every tool's rates, wear and cost are the agent's, for the owner to revise. No setting is new or changed.

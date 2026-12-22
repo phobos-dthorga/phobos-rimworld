@@ -1036,6 +1036,7 @@
       "sealed standing order": [{"key": "radio.launch-control-boat-order", "variant": "Sealed"}],
       "loud noise": ["radio.launch-control-boat-loud"]
     }},
+    "2970": ["patches.rearm-follows"],
     "2967": {"parts": {
       "kerosene": [{"key": "framework.pipe-through", "variant": "PhobosLiquid_RocketKerosene PhobosRadio_LaunchSilo"}],
       "oxygen": [{"key": "framework.pipe-through", "variant": "PhobosLiquid_LiquidOxygen PhobosRadio_LaunchSilo"}]

@@ -30,8 +30,9 @@ public static class RearmOneKind
         new("potemkinvillager.mi24hindhelicopter", "the Hind", "Mi24HindHelicopter", "Hind_RearmVehicle"),
         new("potemkinvillager.mongooseattackhelicopter", "the Mongoose", "MongooseAttackHelicopter", "Mongoose_RearmVehicle"),
         // Supplemental Framework for VTOL Vehicle takes over the Hind's and the Mongoose's ground rearm with its own copy and job
-        // (NF2 in the new-mods review, read 7 Dec 2026).
-        new("potemkinvillager.vtolsupplemental", "the Hind and Mongoose on the shared framework", "VTOLSupplemental.Rotorcraft", "VSF_RearmVehicle"),
+        // (NF2 in the new-mods review, read 7 Dec 2026), and rearms the Apache and the Alligator. In its build of 22 Dec 2026 it keeps to
+        // one kind by itself and no longer calls FindFallback, so our postfix there stands idle.
+        new("potemkinvillager.vtolsupplemental", "the helicopters on Supplemental Framework", "VTOLSupplemental.Rotorcraft", "VSF_RearmVehicle"),
     }.Concat(FixedWingCopies.All.Select(jet => new Aircraft(jet.PackageId, jet.Label, jet.Namespace, jet.RearmJob))).ToArray();
 
     static readonly Dictionary<Type, Func<Pawn, VehicleTurret, Predicate<ThingDef>, int, Thing?>> findAmmo = new();

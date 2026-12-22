@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    What the Mongoose is built from, by role (Patches 0.66.0; docs/development/attack-helicopters.md), as
+    the Black Hawk and Transport Helicopters' three are. The blueprint's cost is cut to its shell (Patches/Cost_MongooseHelicopter.xml); each role is filled
+    at start-up by an installed mod's part where it suits the helicopter's weight, and by ours otherwise. Counts follow the type's usual
+    layout [from memory, unverified]; the battery, wiring and tank counts are authored.
+  -->
+  <!--
+    Two turboshafts; the main gearbox and the tail drive; two rotors; four actuators; two hydraulic systems; three wheels; a generator on each
+    engine or gearbox side.
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleBillDef>
+    <defName>PhobosBill_Mongoose</defName>
+    <label>Mongoose parts</label>
+    <target>Mongoose_AttackHelicopter_Blueprint</target>
+    <tags>
+      <li>Turbine</li>
+    </tags>
+    <parts>
+      <Engine1>1</Engine1>
+      <Engine2>1</Engine2>
+      <RotorDrive>2</RotorDrive>
+      <RotorBlades>2</RotorBlades>
+      <Actuator>4</Actuator>
+      <HydraulicPump>2</HydraulicPump>
+      <HydraulicLines>1</HydraulicLines>
+      <LandingGear>3</LandingGear>
+      <FuelTank>2</FuelTank>
+      <Alternator>2</Alternator>
+      <Battery>1</Battery>
+      <Wiring>1</Wiring>
+      <Avionics>1</Avionics>
+    </parts>
+  </Phobos.VehicleSystems.PhobosVehicleBillDef>
+</Defs>

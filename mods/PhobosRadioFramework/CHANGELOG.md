@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.542.0] - 2026-12-22 - Draft
+
+The owner's request of 22 Dec 2026: Potemkin Villager's Apache and Alligator brought in line with our other aircraft, and every third-party vehicle checked (docs/development/attack-helicopters.md). No setting is added, removed or given a new default.
+
+### Added
+
+- **More kinds of aircraft in other factions' skies**: the C-130, C-295, Griffon, Apache and Alligator, and Vanilla Vehicles Expanded's Cherokee, Toad, Smuggler, Warbird, Goliath, Louie and Frog. Each flies only while its mod is on.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.541.0] - 2026-12-22 - Draft
 
 Slice lc-s7 of launch control (docs/development/launch-control.md, LC24 to LC31), on the owner's go of 22 Dec 2026, with

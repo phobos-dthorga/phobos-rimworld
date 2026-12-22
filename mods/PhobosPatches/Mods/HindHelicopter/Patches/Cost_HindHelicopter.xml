@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    The Hind's blueprint cost cut to its shell (Patches 0.66.0); the parts bill (Defs/Bill_HindHelicopter.xml) adds the engines, rotor drive, rotors, actuators, hydraulics,
+    landing gear, tanks, electrics and avionics at start-up. D'thorga Patches loads after the aircraft's mod, so this replaces whichever cost
+    its author's own patch left, with Vanilla Vehicles Expanded's engine blocks and car parts or without them. Shell figures authored. Steel
+    stays first: Vehicle Framework reads a vehicle's first cost for its destruction sound.
+  -->
+  <!-- Stock: 650 steel, 80 plasteel, 30 components, 3 engine blocks and 26 car parts (830, 145 and 45 without Vanilla Vehicles Expanded). -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleBuildDef[defName="Hind_Helicopter_Blueprint"]/costList</xpath>
+    <value>
+      <costList>
+        <Steel>560</Steel>
+        <Plasteel>80</Plasteel>
+        <ComponentIndustrial>14</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+</Patch>

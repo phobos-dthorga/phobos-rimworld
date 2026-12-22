@@ -119,8 +119,9 @@ this in the future. We actually might need a Companion page for this very abilit
 - **Which vehicles:** every land and air vehicle of the vehicle mods with a tie-in folder in D'thorga Vehicles: Vanilla Vehicles Expanded
   and its Tier 3, HUMVEE, RimThunder Core, Roaring Tiger and Desert Sabre, GTek's L-ATV and MaxxPro, Frontline Workshop, BMP-1, Harrier,
   Hind, Mongoose, Close Air Support, EA-6B Prowler, UH-60 Black Hawk, Transport Helicopters, C-17 Globemaster and RimArrow. Left out:
-  boats (VehicleRaid leaves sea vehicles out of raids too), Trains of the Rim (they need rails), and vehicle mods we don't tie into (the
-  C-130 Hercules, Progression: Waste's garbage truck).
+  boats (VehicleRaid leaves sea vehicles out of raids too), Trains of the Rim (they need rails), and vehicle mods we don't tie into.
+  **Added 22 Dec 2026 (Vehicles 0.171.0):** the Apache and Alligator, the C-130 and C-295 (all heavy), and Progression: Waste's garbage
+  truck (light, ambushes too).
 - **Agent choices [A], for the owner to revise:** each vehicle's tier: light 250 points from 800-point raids (cars, bikes, MRAPs, the
   HUMVEE, VVE's light armed cars), medium 350 from 1500 (APCs, the HEMTT, helicopters, VVE's armoured cars and transport aircraft),
   heavy 500 from 2500 (tanks, the howitzer, attack jets, the Hind, the Goliath, the C-17); helicopter or aeroplane flight for each

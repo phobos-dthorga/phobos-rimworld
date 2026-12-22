@@ -241,7 +241,7 @@ with the load on**.
 and can hurt people in its seats. **It comes down at a crash site only if it can no longer fly.**
 
 - **A prompt names the danger** before you send it near one.
-- **Warning receivers** (the Harrier, Hind, Mongoose, Chinook and Caracal) tell you when a radar tracks, locks on or launches.
+- **Warning receivers** (the Harrier, Hind, Mongoose, Apache, Alligator, Chinook and Caracal) tell you when a radar tracks, locks on or launches.
 - **Low flyers are seen later**: helicopters and the low cruise stay under the radar's horizon longer.
 - **The transponder** (button **Transponder answers everyone**, on the map and in flight): off, as it comes, it answers only your own and
   your allies' radars. On, as airliners fly, towns and stations that are not your enemies never fire at it by mistake, but **enemy radars
@@ -286,6 +286,7 @@ on the air band and 243.0 MHz on military UHF. The call needs the town's radio t
 - **Haulers load them into a parked aircraft's dispensers**, once ten or more are missing. **Never into its cargo**: cartridges there are
   not fired.
 - **60 in a Harrier, 128 in a Hind**; the Chinook (120) and Caracal (60) once their **Self-Protection Suite** is fitted.
+- **The Apache, Alligator and Griffon use their own flares instead**, once their flare dispensers are fitted. Ours are never loaded.
 - **Two go at every missile.** Each missile is then drawn off or not: **flares lure heat seekers, chaff lures radar-guided ones.**
   With a working warning receiver they go in time and work better; without, they go late and work half as well.
 - **The warning receiver sounds a tone** when a guided missile is launched at your aircraft, over a map you are looking at and on the

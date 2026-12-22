@@ -1,6 +1,6 @@
 # Aircraft munitions in line with the Mk. 82 (23 Nov 2026)
 
-**Status (23 Nov 2026):** built in D'thorga Patches 0.37.0: real weights, recipes and the two shared parts (the Mk. 82 bomb case for
+**Status (22 Dec 2026):** the Alligator's Vikhr joined (59 kg: 50 steel, 12 FSX, 50 chemfuel, 8 components; [its record](../attack-helicopters.md)), and the Hellfire's patch moved to `Mods/HellfireMissile`, for the Mongoose or the Apache (Patches 0.66.0). **Earlier (23 Nov 2026):** built in D'thorga Patches 0.37.0: real weights, recipes and the two shared parts (the Mk. 82 bomb case for
 three bombs, the new missile seeker head); 0.37.1 puts them at The Dead Man's Switch's automated benches. Not yet tested in game: rows
 380 and 381 of the [test pass](../in-game-test-pass.md).
 

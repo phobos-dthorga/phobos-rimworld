@@ -32,6 +32,12 @@
       <li>C17_Globemaster</li>
       <li>Chinook_Helicopter</li>
       <li>Caracal_Helicopter</li>
+      <li>Hercules_Transport</li>
+      <li>C295_Transport</li>
+      <li>Griffon_Helicopter</li>
+      <li>VVE_Cherokee</li>
+      <li>VVE_Toad</li>
+      <li>VVE_Smuggler</li>
     </vehicles>
     <craft>
       <li>cargo aeroplane</li>
@@ -67,6 +73,10 @@
       <li>Prowler_Jet</li>
       <li>Hind_Helicopter</li>
       <li>Mongoose_AttackHelicopter</li>
+      <li>AH64_Helicopter</li>
+      <li>Ka52_Helicopter</li>
+      <li>VVE_Warbird</li>
+      <li>VVE_Goliath</li>
     </vehicles>
     <craft>
       <li>jet fighter</li>
@@ -100,6 +110,9 @@
       <li>Prowler_Jet</li>
       <li>Hind_Helicopter</li>
       <li>Mongoose_AttackHelicopter</li>
+      <li>AH64_Helicopter</li>
+      <li>Ka52_Helicopter</li>
+      <li>VVE_Warbird</li>
     </vehicles>
     <craft>
       <li>reconnaissance jet</li>
@@ -130,6 +143,10 @@
       <li>UH60_Blackhawk</li>
       <li>Phobos_Osprey</li>
       <li>Caracal_Helicopter</li>
+      <li>Griffon_Helicopter</li>
+      <li>C295_Transport</li>
+      <li>VVE_Louie</li>
+      <li>VVE_Frog</li>
     </vehicles>
     <craft>
       <li>air ambulance</li>

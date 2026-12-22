@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    The Mongoose's blueprint cost cut to its shell (Patches 0.66.0); the parts bill (Defs/Bill_MongooseHelicopter.xml) adds the engines, rotor drive, rotors, actuators, hydraulics,
+    landing gear, tanks, electrics and avionics at start-up. D'thorga Patches loads after the aircraft's mod, so this replaces whichever cost
+    its author's own patch left, with Vanilla Vehicles Expanded's engine blocks and car parts or without them. Shell figures authored. Steel
+    stays first: Vehicle Framework reads a vehicle's first cost for its destruction sound.
+  -->
+  <!-- Stock: 520 steel, 60 plasteel, 26 components, 3 engine blocks and 25 car parts (700, 125 and 40 without Vanilla Vehicles Expanded). -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleBuildDef[defName="Mongoose_AttackHelicopter_Blueprint"]/costList</xpath>
+    <value>
+      <costList>
+        <Steel>450</Steel>
+        <Plasteel>60</Plasteel>
+        <ComponentIndustrial>12</ComponentIndustrial>
+      </costList>
+    </value>
+  </Operation>
+</Patch>

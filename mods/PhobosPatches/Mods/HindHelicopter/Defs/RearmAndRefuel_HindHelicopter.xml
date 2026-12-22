@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- The Hind's rearming under Rearm and refuel as well as Hauling (Patches 0.46.0; docs/development/rearm-and-refuel-work.md): the same
-       class as its own Hind_RearmVehicle, offered again so that armourers and drones keep the gunship armed without waiting on the haulers. -->
+  <!-- The Hind's rearming under Rearm and refuel as well as Hauling (Patches 0.46.0; docs/development/rearm-and-refuel-work.md). It asks the
+       author's own Def for its work (0.66.0), so it is right with or without Supplemental Framework for VTOL Vehicle: while that has taken
+       the Hind over, this one has nothing to give and the one in Mods/VtolSupplemental does the work. -->
   <WorkGiverDef>
     <defName>PhobosRearmRefuel_RearmHind</defName>
     <label>rearm Hind Gunship</label>
-    <giverClass>Mi24HindHelicopter.WorkGiver_RearmVehicle</giverClass>
+    <giverClass>Phobos.AircraftRearmPatches.WorkGiver_FollowsAuthor</giverClass>
     <workType>PhobosRearmRefuel</workType>
     <verb>rearm</verb>
     <gerund>rearming</gerund>
@@ -13,5 +14,10 @@
     <requiredCapacities>
       <li>Manipulation</li>
     </requiredCapacities>
+    <modExtensions>
+      <li Class="Phobos.AircraftRearmPatches.FollowsAuthorExtension">
+        <giver>Hind_RearmVehicle</giver>
+      </li>
+    </modExtensions>
   </WorkGiverDef>
 </Defs>

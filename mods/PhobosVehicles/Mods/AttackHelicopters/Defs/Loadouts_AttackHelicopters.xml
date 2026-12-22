@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Attack Helicopters: AH-64 Apache and Ka-52 Alligator by potemkinvillager (potemkinvillager.attackhelicopters, Workshop 3860721728),
+    taken in at the owner's request of 22 Dec 2026 (docs/development/attack-helicopters.md). Both fly on VTOL Vehicle and the author's
+    Supplemental Framework, as the Hind and the Mongoose do, and share those two's shape here: two turboshafts bound by their own parts, a
+    rotor gearbox, the helicopter flight profile. Their weapons, missiles, sights, ejection seats, flares and upgrade trees are their
+    author's and are left alone. Neither has a cabin or a cargo hook, so no hook, hoist, litter kit or fast rope of ours is offered.
+    P primary, S secondary, A authored.
+  -->
+
+  <!--
+    The Apache is the AH-64D Longbow, with two General Electric T700-GE-701C turboshafts: 1,662 shp maximum continuous, 1,800 for 30
+    minutes, 1,890 for 10 minutes and 1,940 for 2.5 minutes with one engine out [P: GE Aerospace's T700-401C/-701C datasheet, read through a
+    search of 22 Dec 2026], so shares of 1, 1.083, 1.137 and 1.167. Temperature limits are the -701C's, as recorded for the Black Hawk [S].
+    Rated speed and power a tonne are the Framework's. Empty mass 5,165 kg [S: Helis]. Full fuel 1,140 kg, 375 US gallons at 6.7 lb a
+    gallon [from memory, unverified; the mod's 380 fuel matches it].
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+    <defName>PhobosDrivetrain_T700C</defName>
+    <label>turboshafts</label>
+    <engine>
+      <kind>Turboshaft</kind>
+      <ratedRpm>20000</ratedRpm>
+      <kilowattsPerTonne>250</kilowattsPerTonne>
+      <idleFuelShare>0.2</idleFuelShare>
+      <turbine>
+        <idleSpeedPercent>60</idleSpeedPercent>
+        <ratings>
+          <li><name>maxContinuous</name><label>maximum continuous</label><share>1</share><speedPercent>100</speedPercent><temperatureLimit>810</temperatureLimit></li>
+          <li><name>intermediate</name><label>thirty-minute</label><share>1.083</share><speedPercent>101</speedPercent><temperatureLimit>851</temperatureLimit><minutes>30</minutes></li>
+          <li><name>takeoff</name><label>ten-minute</label><share>1.137</share><speedPercent>102</speedPercent><temperatureLimit>878</temperatureLimit><minutes>10</minutes></li>
+          <li><name>contingency</name><label>one engine out</label><share>1.167</share><speedPercent>104</speedPercent><temperatureLimit>903</temperatureLimit><minutes>2.5</minutes><engineOutOnly>true</engineOutOnly></li>
+        </ratings>
+      </turbine>
+    </engine>
+    <transmission>
+      <kind>None</kind>
+    </transmission>
+    <mass>
+      <emptyKilograms>5165</emptyKilograms>
+      <fuelKilogramsFull>1140</fuelKilogramsFull>
+    </mass>
+  </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+
+  <!--
+    The Ka-52 has two Klimov VK-2500 turboshafts, the TV3-117's successor: 1,750 shp maximum continuous, 2,400 for take-off and 2,700 with
+    one engine out [S: the Vertical Flight Society's powerplant table, read through a search of 22 Dec 2026; the ratings differ by variant],
+    so shares of 1, 1.371 and 1.543. The times, temperature limits and rated speed are authored. Empty mass 7,700 kg [S; sources give 7,692
+    to 7,800]. Full fuel 1,500 kg [S, one source].
+  -->
+  <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+    <defName>PhobosDrivetrain_VK2500</defName>
+    <label>turboshafts</label>
+    <engine>
+      <kind>Turboshaft</kind>
+      <ratedRpm>20000</ratedRpm>
+      <kilowattsPerTonne>250</kilowattsPerTonne>
+      <idleFuelShare>0.2</idleFuelShare>
+      <turbine>
+        <idleSpeedPercent>60</idleSpeedPercent>
+        <ratings>
+          <li><name>maxContinuous</name><label>maximum continuous</label><share>1</share><speedPercent>100</speedPercent><temperatureLimit>775</temperatureLimit></li>
+          <li><name>takeoff</name><label>take-off</label><share>1.371</share><speedPercent>103</speedPercent><temperatureLimit>830</temperatureLimit><minutes>5</minutes></li>
+          <li><name>contingency</name><label>one engine out</label><share>1.543</share><speedPercent>105</speedPercent><temperatureLimit>870</temperatureLimit><minutes>2.5</minutes><engineOutOnly>true</engineOutOnly></li>
+        </ratings>
+      </turbine>
+    </engine>
+    <transmission>
+      <kind>None</kind>
+    </transmission>
+    <mass>
+      <emptyKilograms>7700</emptyKilograms>
+      <fuelKilogramsFull>1500</fuelKilogramsFull>
+    </mass>
+  </Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
+
+  <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutAircraft">
+    <defName>PhobosVehicleLoadout_AH64</defName>
+    <label>attack helicopter (twin turboshaft)</label>
+    <priority>Vehicle</priority>
+    <!-- Grit thrown into the intakes on rough ground: 0.3 (authored: the T700 has a particle separator built into its inlet). Two fuel cells, each feeding its own engine, with a cross-feed (authored
+         layout, as the Hind's and the Mongoose's). -->
+    <intakeDebris>0.3</intakeDebris>
+    <sideTanks>true</sideTanks>
+    <selector>
+      <vehicleDefs>
+        <li>AH64_Helicopter</li>
+      </vehicleDefs>
+    </selector>
+    <systems>
+      <li><def>PhobosVehicleSystem_RotorDrive</def></li>
+    </systems>
+    <drivetrain>
+      <def>PhobosDrivetrain_T700C</def>
+      <!-- The main transmission takes about 2,828 shp [from memory of the AH-64, unverified] of both engines' 3,324 continuous: 0.85. -->
+      <set>
+        <transmissionLimit>0.85</transmissionLimit>
+      </set>
+    </drivetrain>
+    <flightProfile>PhobosFlightProfile_Helicopter</flightProfile>
+    <!-- Ceiling 6,400 m [S: Helis]. Built to cruise at 1,000 m, as every helicopter of ours (authored). -->
+    <cruise>
+      <designMetres>1000</designMetres>
+      <ceilingMetres>6400</ceilingMetres>
+      <lift>Rotor</lift>
+    </cruise>
+    <avionics>
+      <!-- Full navigation, an autopilot, the TADS/PNVS day and night sights (general). -->
+      <navigation>Full</navigation>
+      <autopilot>true</autopilot>
+      <sight>Full</sight>
+      <nightSight>true</nightSight>
+      <!-- The Longbow radar on the mast works near 35 GHz [general]. Its other figures are the D'thorga weather radar fitting's [authored, to revise]. The missiles' own targeting stays the author's. -->
+      <radar>true</radar>
+      <radarSet>
+        <kind>Weather</kind>
+        <megahertz>35000</megahertz>
+        <peakWatts>5000</peakWatts>
+        <gainDbi>28</gainDbi>
+        <bandwidthHz>1000000</bandwidthHz>
+        <noiseFigureDb>5</noiseFigureDb>
+        <sectorDegrees>120</sectorDegrees>
+        <mountMetres>4</mountMetres>
+        <aircraftMetres>15000</aircraftMetres>
+        <showsRain>true</showsRain>
+      </radarSet>
+      <!-- A warning receiver as standard. The dispensers come with the author's own Self-Protection Suite node
+           (Patches/SelfProtection_AttackHelicopters.xml), and his flares are then the one stock: ours never load. 72, his own capacity. -->
+      <warning>true</warning>
+      <countermeasures>true</countermeasures>
+      <countermeasuresByUpgrade>true</countermeasuresByUpgrade>
+      <countermeasureCartridges>72</countermeasureCartridges>
+      <oxygen>false</oxygen>
+      <!-- To another mod's air defence (DMS Expedition's scales, authored): as fast as the Hind and the Mongoose, its rotor (14.6 m) between theirs. -->
+      <airTrack>
+        <speed>10</speed>
+        <cruiseMetres>800</cruiseMetres>
+        <lowCruiseMetres>800</lowCruiseMetres>
+        <size>1.6</size>
+      </airTrack>
+    </avionics>
+    <partRoles>
+      <li>
+        <!-- The main rotor gearbox. The mod gives it no gearbox part, so one is appended among the engines, as on the Hind and the Mongoose. -->
+        <role>RotorDrive</role>
+        <all>true</all>
+        <find>
+          <li>
+            <keyContainsAny>
+              <li>Gearbox</li>
+              <li>Transmission</li>
+              <li>RotorMast</li>
+            </keyContainsAny>
+          </li>
+        </find>
+        <add>
+          <key>PhobosMainGearbox</key>
+          <label>main rotor gearbox</label>
+          <health>40</health>
+          <hitWeight>0.3</hitWeight>
+          <cellsOf>Engine1</cellsOf>
+        </add>
+      </li>
+      <li>
+        <role>Engine1</role>
+        <find>
+          <li>
+            <keyContains>EngineStarboard</keyContains>
+          </li>
+        </find>
+      </li>
+      <li>
+        <role>Engine2</role>
+        <find>
+          <li>
+            <keyContains>EnginePort</keyContains>
+          </li>
+        </find>
+      </li>
+    </partRoles>
+    <!-- The crew's air is conditioned with the avionics' (general, authored). -->
+    <cabin>
+      <climateControl>true</climateControl>
+    </cabin>
+  </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
+
+  <Phobos.VehicleSystems.PhobosVehicleLoadoutDef ParentName="PhobosVehicleLoadoutAircraft">
+    <defName>PhobosVehicleLoadout_Ka52</defName>
+    <label>attack helicopter (twin turboshaft, coaxial rotors)</label>
+    <priority>Vehicle</priority>
+    <!-- Grit thrown into the intakes on rough ground: 0.3 (authored: its intakes carry dust protection devices, as the Hind's do). Two fuel cells, each feeding its own engine, with a cross-feed (authored
+         layout, as the Hind's and the Mongoose's). -->
+    <intakeDebris>0.3</intakeDebris>
+    <sideTanks>true</sideTanks>
+    <selector>
+      <vehicleDefs>
+        <li>Ka52_Helicopter</li>
+      </vehicleDefs>
+    </selector>
+    <systems>
+      <li><def>PhobosVehicleSystem_RotorDrive</def></li>
+    </systems>
+    <drivetrain>
+      <def>PhobosDrivetrain_VK2500</def>
+      <!-- No published limit for its coaxial gearbox was found: both engines' maximum continuous, 1.0, is authored. -->
+      <set>
+        <transmissionLimit>1.0</transmissionLimit>
+      </set>
+    </drivetrain>
+    <flightProfile>PhobosFlightProfile_Helicopter</flightProfile>
+    <!-- Ceiling 5,500 m [S]. Built to cruise at 1,000 m, as every helicopter of ours (authored). -->
+    <cruise>
+      <designMetres>1000</designMetres>
+      <ceilingMetres>5500</ceilingMetres>
+      <lift>Rotor</lift>
+    </cruise>
+    <avionics>
+      <!-- Full navigation, an autopilot, day and night sights (general). -->
+      <navigation>Full</navigation>
+      <autopilot>true</autopilot>
+      <sight>Full</sight>
+      <nightSight>true</nightSight>
+      <!-- Its nose radar, given the D'thorga weather radar fitting's figures [authored, to revise]. -->
+      <radar>true</radar>
+      <radarSet>
+        <kind>Weather</kind>
+        <megahertz>9375</megahertz>
+        <peakWatts>5000</peakWatts>
+        <gainDbi>28</gainDbi>
+        <bandwidthHz>1000000</bandwidthHz>
+        <noiseFigureDb>5</noiseFigureDb>
+        <sectorDegrees>120</sectorDegrees>
+        <mountMetres>2</mountMetres>
+        <aircraftMetres>15000</aircraftMetres>
+        <showsRain>true</showsRain>
+      </radarSet>
+      <!-- A warning receiver as standard. The dispensers come with the author's own Self-Protection Suite node
+           (Patches/SelfProtection_AttackHelicopters.xml), and his flares are then the one stock: ours never load. 72, his own capacity. -->
+      <warning>true</warning>
+      <countermeasures>true</countermeasures>
+      <countermeasuresByUpgrade>true</countermeasuresByUpgrade>
+      <countermeasureCartridges>72</countermeasureCartridges>
+      <oxygen>false</oxygen>
+      <!-- To another mod's air defence (DMS Expedition's scales, authored): as fast as the Hind, its rotors (14.5 m) smaller. -->
+      <airTrack>
+        <speed>10</speed>
+        <cruiseMetres>800</cruiseMetres>
+        <lowCruiseMetres>800</lowCruiseMetres>
+        <size>1.7</size>
+      </airTrack>
+    </avionics>
+    <partRoles>
+      <li>
+        <!-- The coaxial rotors' one gearbox: no tail rotor to drive. The mod gives it no gearbox part, so one is appended among the engines, as on the Hind and the Mongoose. -->
+        <role>RotorDrive</role>
+        <all>true</all>
+        <find>
+          <li>
+            <keyContainsAny>
+              <li>Gearbox</li>
+              <li>Transmission</li>
+              <li>RotorMast</li>
+            </keyContainsAny>
+          </li>
+        </find>
+        <add>
+          <key>PhobosMainGearbox</key>
+          <label>main rotor gearbox</label>
+          <health>40</health>
+          <hitWeight>0.3</hitWeight>
+          <cellsOf>Engine1</cellsOf>
+        </add>
+      </li>
+      <li>
+        <role>Engine1</role>
+        <find>
+          <li>
+            <keyContains>EngineStarboard</keyContains>
+          </li>
+        </find>
+      </li>
+      <li>
+        <role>Engine2</role>
+        <find>
+          <li>
+            <keyContains>EnginePort</keyContains>
+          </li>
+        </find>
+      </li>
+    </partRoles>
+    <!-- The crew's air is conditioned with the avionics' (general, authored). -->
+    <cabin>
+      <climateControl>true</climateControl>
+    </cabin>
+  </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
+</Defs>

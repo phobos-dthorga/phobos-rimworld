@@ -19,6 +19,7 @@
     <li IfModActive="turbo.rimworld.bmp1ifv">Mods/BMP1</li>
     <li IfModActive="potemkinvillager.mi24hindhelicopter">Mods/HindHelicopter</li>
     <li IfModActive="potemkinvillager.mongooseattackhelicopter">Mods/MongooseHelicopter</li>
+    <li IfModActive="potemkinvillager.attackhelicopters">Mods/AttackHelicopters</li>
     <li IfModActive="potemkinvillager.CloseAirSupport">Mods/CloseAirSupport</li>
     <li IfModActive="potemkinvillager.ea6bprowler">Mods/EA6BProwler</li>
     <li IfModActive="z3nt3.uh60blackhawk">Mods/UH60Blackhawk</li>
@@ -58,5 +59,8 @@
     <li IfModActiveAll="gabrieel1482.raidvehicleframework,potemkinvillager.transporthelicopters">Mods/VehicleRaidTied/TransportHelicopters</li>
     <li IfModActiveAll="gabrieel1482.raidvehicleframework,z3nt3.c17globemaster">Mods/VehicleRaidTied/C17Globemaster</li>
     <li IfModActiveAll="gabrieel1482.raidvehicleframework,rimarrow.srt">Mods/VehicleRaidTied/RimArrowSearchRescue</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,potemkinvillager.attackhelicopters">Mods/VehicleRaidTied/AttackHelicopters</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,potemkinvillager.c130hercules">Mods/VehicleRaidTied/C130Hercules</li>
+    <li IfModActiveAll="gabrieel1482.raidvehicleframework,ferny.progressionwaste,OskarPotocki.VanillaVehiclesExpanded">Mods/VehicleRaidTied/ProgressionWaste</li>
   </v1.7>
 </loadFolders>

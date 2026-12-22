@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!--
+    The Alligator's Vikhr brought in line with the other aircraft missiles (Patches 0.66.0; docs/development/archive/aircraft-munitions.md). The item
+    exists only under Combat Extended, so the patch waits on it. Stock: 45 steel, 7 components, 6 FSX, 59 kg.
+
+    9M127 Vikhr: 45 kg as a missile, 59 kg in its launch container, as the item is [P: Rosoboronexport's Vikhr-M page gives 59 kg in the
+    container and an 8 kg explosive charge]. It rides a laser beam from the helicopter, so it carries no seeker head: 50 steel for the body,
+    the motor case and its longer container, 12 FSX for the larger charge and the motor's, 50 chemfuel for the propellant, 8 components for
+    the beam receiver and autopilot. AUTHORED, scaled from the Shturm's. The Hellfire's own patch is in Mods/HellfireMissile.
+  -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="Ka52_Ammo_Vikhr"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="Ka52_Ammo_Vikhr"]/costList</xpath>
+          <value>
+            <costList>
+              <Steel>50</Steel>
+              <FSX>12</FSX>
+              <Chemfuel>50</Chemfuel>
+              <ComponentIndustrial>8</ComponentIndustrial>
+            </costList>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="Ka52_Ammo_Vikhr"]/statBases/Mass</xpath>
+          <value>
+            <Mass>59</Mass>
+          </value>
+        </li>
+        <!-- At The Dead Man's Switch's ammunition stamping machine too, as the bombs are (0.37.1, the owner's report of 23 Nov 2026). -->
+        <li Class="PatchOperationConditional">
+          <success>Always</success>
+          <xpath>Defs/ThingDef[defName="DMS_TableAmmoPrinter"]</xpath>
+          <match Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="Ka52_Ammo_Vikhr"]/recipeMaker/recipeUsers</xpath>
+            <value>
+              <li>DMS_TableAmmoPrinter</li>
+            </value>
+          </match>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+
+</Patch>

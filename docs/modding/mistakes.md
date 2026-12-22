@@ -59,6 +59,7 @@ still waiting to be fixed when written up here.
 | A building that should turn into another thing is simply gone | It was destroyed before the new thing was placed, and placing it failed | Take it off the map first, keep it, and put it back if placing fails; try again later |
 | A thing costs two engines, or steel on top of steel, with another mod active | Both mods write its cost at start-up, and the second adds to the first | Copy the XML cost in `ResolveReferences`, check again once all start-up code has run |
 | Pressing 1, 2 or 3 in your window changes the game's speed instead of doing what your window says | The game's speed buttons use those keys before any window is drawn | Don't give the number keys a job in a window; use the arrows, Enter or a key binding of your own |
+| A copy of another mod's job, under a work type of yours, never gives anyone work | The other mod's work giver checks the name of its own Def | Ask the other mod's Def for the work, instead of using its class again |
 | Each of several alike buildings ends up holding a different item, seemingly at random | Its "fuel" filter allows several items, and haulers bring whichever they reach first | Let the player choose what each building takes, and show what each holds |
 
 ## Red errors when another mod is missing
@@ -798,6 +799,22 @@ the cost is not what you wrote, work it out again from your copy. Log what you p
 **Ours:** D'thorga Framework's parts bills for aircraft. The other mod was Supplemental Framework for VTOL Vehicle, after its update
 of 21 Dec 2026 began writing engines and steel into aircraft costs. The fault was found by reading both mods' code on 22 Dec 2026, and
 fixed in Framework 0.846.1.
+
+## A copied job that never gives work
+
+**What you see.** You add a second `WorkGiverDef` for another mod's job, so it also counts under your own work type. Nobody ever does it
+there, though the same job still gets done under Hauling. Nothing appears in the log.
+
+**Why.** Your Def names the other mod's class in `giverClass`, and that class checks which Def it belongs to: `def.defName` is not the
+name it expects, so it answers "no job". Authors write such a check when a mod replaces another's job and must not hand it out twice.
+
+**The fix.** Give your Def a small `WorkGiver_Scanner` of your own. It finds the other mod's Def by name, once, and passes every question
+(`ShouldSkip`, `PotentialWorkThingsGlobal`, `HasJobOnThing`, `JobOnThing` and the rest) to that Def's `Worker`. It then works with
+whichever class that Def carries, and does nothing when the Def is missing.
+
+**Ours:** D'thorga Patches' Rearm and refuel, for the Hind, the Mongoose and the transport helicopters' flares, once Supplemental
+Framework for VTOL Vehicle had taken their loading over. Found on 22 Dec 2026 by reading both mods' code while taking in the Apache, and
+fixed in Patches 0.66.0.
 
 ## Number keys a window never gets
 

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    The Apache's and the Alligator's blueprint costs cut to its shell (Patches 0.66.0); the parts bill (Defs/Bill_AttackHelicopters.xml) adds the engines, rotor drive, rotors, actuators, hydraulics,
+    landing gear, tanks, electrics and avionics at start-up. D'thorga Patches loads after the aircraft's mod, so this replaces whichever cost
+    its author's own patch left, with Vanilla Vehicles Expanded's engine blocks and car parts or without them. Shell figures authored. Steel
+    stays first: Vehicle Framework reads a vehicle's first cost for its destruction sound.
+  -->
+  <!-- Apache. Stock: 720 steel, 80 plasteel, 45 components, 8 advanced components, 3 engine blocks and 26 car parts (920, 145, 68 and 8 without Vanilla Vehicles Expanded). -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleBuildDef[defName="AH64_Helicopter_Blueprint"]/costList</xpath>
+    <value>
+      <costList>
+        <Steel>620</Steel>
+        <Plasteel>80</Plasteel>
+        <ComponentIndustrial>22</ComponentIndustrial>
+        <ComponentSpacer>5</ComponentSpacer>
+      </costList>
+    </value>
+  </Operation>
+
+  <!-- Alligator. Stock: 745 steel, 100 plasteel, 32 components, 6 advanced components, 3 engine blocks and 26 car parts (950, 180, 48 and 6). -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Vehicles.VehicleBuildDef[defName="Ka52_Helicopter_Blueprint"]/costList</xpath>
+    <value>
+      <costList>
+        <Steel>640</Steel>
+        <Plasteel>100</Plasteel>
+        <ComponentIndustrial>16</ComponentIndustrial>
+        <ComponentSpacer>4</ComponentSpacer>
+      </costList>
+    </value>
+  </Operation>
+</Patch>

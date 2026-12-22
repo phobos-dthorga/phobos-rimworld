@@ -49,7 +49,7 @@ avionics, nose radar, intakes, nozzles, hydraulics, wiring, alternator, landing 
 
 ### Rearming
 
-**Rearming tops up the kind already loaded**, for the Harrier, Hind, Mongoose, A-10 and Su-25. **To change kind, choose it on the
+**Rearming tops up the kind already loaded**, for the Harrier, Hind, Mongoose, Apache, Alligator, A-10 and Su-25. **To change kind, choose it on the
 weapon.** If that kind runs out, a part-full magazine waits.
 
 ### Hovering onto its pad
@@ -88,6 +88,10 @@ save, and stop there**: each attempt runs the first half of the removal again.
 | --- | --- |
 | **UH-60M Black Hawk** (z3nt3) | Two turbines, its rotor drive and rotors, servos, hydraulics, landing gear, tanks, electrics, avionics |
 | **Chinook and Caracal** (potemkinvillager) | Two turbines, rotor drives and rotors, actuators, hydraulics, gear, tanks, electrics, avionics. Their flares load under **Rearm and refuel** too |
+| **Griffon** (potemkinvillager) | Two power sections, rotor drives and rotors, actuators, hydraulics, landing skids, a tank, electrics, avionics |
+| **Hind and Mongoose** (potemkinvillager) | Two turbines, rotor drives and rotors, actuators, hydraulics, gear, tanks, electrics, avionics |
+| **Apache and Alligator** (potemkinvillager) | As the Hind's; the Alligator has one gearbox for both rotors, and no tail drive |
+| **C-130 Hercules and C-295** (potemkinvillager) | Four turboprops on the C-130, two on the C-295; actuators, landing gear, tanks, electrics, hydraulics, avionics |
 | **C-17 Globemaster III** (z3nt3) | Four turbofans with a generator each, four hydraulic systems, three landing gear, a tank in each wing, electrics, avionics, and silver for its wiring. Its fuel goes in its tanks, not into its build |
 | **A-10 and Su-25** (Close Air Support) | Turbines, landing gear, tanks, generators, hydraulics, avionics, wiring, pylons and the gun; Construction 10 |
 
@@ -142,7 +146,8 @@ changes.
 | RBK-250 cluster bomb (Su-25) | 273 kg | 1 Mk. 82 bomb case, 8 FSX, 115 chemfuel, 6 components |
 | CBU-87 cluster bomb (A-10) | 430 kg | 600 steel, 12 FSX, 185 chemfuel, 10 components |
 | 9M114 Shturm (Hind) | 46.5 kg | 40 steel, 8 FSX, 40 chemfuel, 8 components; no seeker: radio-guided |
-| AGM-114 Hellfire (Mongoose) | 45 kg | 1 missile seeker head, 40 steel, 10 FSX, 50 chemfuel, 6 components |
+| 9K121 Vikhr (Alligator) | 59 kg | 50 steel, 12 FSX, 50 chemfuel, 8 components; no seeker: rides a laser beam |
+| AGM-114 Hellfire (Mongoose, Apache) | 45 kg | 1 missile seeker head, 40 steel, 10 FSX, 50 chemfuel, 6 components |
 | AGM-88 HARM (Prowler) | 360 kg | 1 missile seeker head, 140 steel, 15 FSX, 150 chemfuel, 10 components, 1 advanced component |
 | AN/ALQ-99 jamming pod (Prowler) | 431 kg | 80 steel, 20 gold, 10 components, 2 advanced components |
 <!-- end generated -->

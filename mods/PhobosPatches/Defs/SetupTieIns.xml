@@ -31,14 +31,14 @@
   <!-- Mods/HindHelicopter, Mods/AircraftRearm -->
   <Phobos.Framework.Setup.PhobosTieInDef>
     <defName>PhobosTieIn_PatchesHind</defName>
-    <description>Its rearming keeps each weapon to one kind of ammunition. With Combat Extended, its Shturm missiles are built from parts at their real weight.</description>
+    <description>It is built from a bare shell plus engines, rotors, avionics and other parts made separately, and its rearming keeps each weapon to one kind of ammunition. With Combat Extended, its Shturm missiles are built from parts at their real weight.</description>
     <packageIds><li>potemkinvillager.mi24hindhelicopter</li></packageIds>
   </Phobos.Framework.Setup.PhobosTieInDef>
 
-  <!-- Mods/MongooseHelicopter, Mods/AircraftRearm -->
+  <!-- Mods/MongooseHelicopter, Mods/HellfireMissile, Mods/AircraftRearm -->
   <Phobos.Framework.Setup.PhobosTieInDef>
     <defName>PhobosTieIn_PatchesMongoose</defName>
-    <description>Its rearming keeps each weapon to one kind of ammunition. With Combat Extended, its Hellfire missiles are built around a seeker head, at their real weight.</description>
+    <description>It is built from a bare shell plus engines, rotors, avionics and other parts made separately, and its rearming keeps each weapon to one kind of ammunition. With Combat Extended, its Hellfire missiles are built around a seeker head, at their real weight.</description>
     <packageIds><li>potemkinvillager.mongooseattackhelicopter</li></packageIds>
   </Phobos.Framework.Setup.PhobosTieInDef>
 
@@ -58,6 +58,18 @@
     <defName>PhobosTieIn_PatchesTransportHelicopters</defName>
     <description>Its helicopters are built from a bare shell plus engines, rotors, avionics and other parts made separately.</description>
     <packageIds><li>potemkinvillager.transporthelicopters</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesAttackHelicopters</defName>
+    <description>Its Apache and Alligator are built from a bare shell plus engines, rotors, avionics and other parts made separately. With Combat Extended, their missiles are made from what they weigh.</description>
+    <packageIds><li>potemkinvillager.attackhelicopters</li></packageIds>
+  </Phobos.Framework.Setup.PhobosTieInDef>
+
+  <Phobos.Framework.Setup.PhobosTieInDef>
+    <defName>PhobosTieIn_PatchesHercules</defName>
+    <description>Its C-130 and C-295 are built from a bare shell plus engines, landing gear, avionics and other parts made separately.</description>
+    <packageIds><li>potemkinvillager.c130hercules</li></packageIds>
   </Phobos.Framework.Setup.PhobosTieInDef>
 
   <Phobos.Framework.Setup.PhobosTieInDef>

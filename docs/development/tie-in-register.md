@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **120 tie-in folders across ten mods** (recounted 17 Dec 2026: Vehicles 36, Patches 32, Factory Additions 16, Framework 12,
-  Medical 7, Farming 2, Chemistry 2, Signals and Society 11, Water Tap 1, Weather 1; 159 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **125 tie-in folders across ten mods** (recounted 22 Dec 2026: Vehicles 37, Patches 36, Factory Additions 16, Framework 12,
+  Medical 7, Farming 2, Chemistry 2, Signals and Society 11, Water Tap 1, Weather 1; 167 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -71,6 +71,7 @@ All XML; the code is in the Framework.
 | HUMVEE (`hmv.lunartika`) | Loadout | `Mods/HUMVEE` |
 | RimThunder Roaring Tiger (`aoba.rimthunder.roca`), Desert Sabre (`rimthunderteams.rimthunder.desertsabre`) | Loadouts | `Mods/RimThunderRoaringTiger`, `Mods/RimThunderDesertSabre` |
 | Harrier VTOL (`potemkinvillager.av8bharrier`), Hind (`potemkinvillager.mi24hindhelicopter`), Mongoose (`potemkinvillager.mongooseattackhelicopter`) | Aircraft loadouts | `Mods/HarrierVtol`, `Mods/HindHelicopter`, `Mods/MongooseHelicopter` |
+| Attack Helicopters: AH-64 Apache and Ka-52 Alligator (`potemkinvillager.attackhelicopters`) | Loadouts for both: real turboshafts, rotor drive, avionics, radar; our world-map side spends its flares once its dispensers are fitted (0.171.0) | `Mods/AttackHelicopters` |
 | EA-6B Prowler (`potemkinvillager.ea6bprowler`) | Aircraft loadout and its ICAP upgrades (0.99.0) | `Mods/EA6BProwler` |
 | Close Air Support (`potemkinvillager.CloseAirSupport`) | Loadouts for the A-10 and Su-25, which start as their early versions, and their service-life fittings | `Mods/CloseAirSupport` |
 | UH-60 Black Hawk (`z3nt3.uh60blackhawk`), C-17 Globemaster III (`z3nt3.c17globemaster`), C-130 Hercules and C-295 (`potemkinvillager.c130hercules`, 0.160.0) | Aircraft loadouts | `Mods/UH60Blackhawk`, `Mods/C17Globemaster`, `Mods/C130Hercules` |
@@ -91,7 +92,7 @@ All XML; the code is in the Framework.
 | The Dead Man's Switch (`aoba.deadmanswitch.core`) | The bulk bunker links to its automatic benches as a material source (0.63.0, UH2) | `Mods/DeadManSwitch` |
 | D'thorga Signals and Society (`PhobosDthorga.RadioFramework`) | The remote control kit's antenna on our five service trucks (0.117.0), shown while the Radio Framework's kit fitting is on; until 0.136.2 the kit was also an upgrade node there ([autonomous vehicles by radio](autonomous-vehicles.md), step 4) | `Mods/RadioFramework` |
 | VehicleRaid Framework (`gabrieel1482.raidvehicleframework`) | A preset it reads at start-up: the Osprey (0.144.0, VR5), and the armed Talus, Busbar, Kelly, Ullage and C-27J (0.145.0, VR7), for outlanders and pirates in its raid, settlement, outpost and ambush lists; copyable templates beside it. The Framework keeps our other vehicles out of its Auto-fill | `Mods/VehicleRaid` |
-| VehicleRaid Framework + each vehicle mod we tie into (Vanilla Vehicles Expanded and its Tier 3, HUMVEE, RimThunder Core, Roaring Tiger and Desert Sabre, GTek's L-ATV and MaxxPro, Frontline Workshop, BMP-1, Harrier, Hind, Mongoose, Close Air Support, EA-6B Prowler, UH-60 Black Hawk, Transport Helicopters, C-17 Globemaster, RimArrow) | One preset per mod with every land and air vehicle it adds, for outlanders and pirates in all four lists, loaded only beside that mod (0.146.0, VR10) | `Mods/VehicleRaidTied` (a folder per mod) |
+| VehicleRaid Framework + each vehicle mod we tie into (Vanilla Vehicles Expanded and its Tier 3, HUMVEE, RimThunder Core, Roaring Tiger and Desert Sabre, GTek's L-ATV and MaxxPro, Frontline Workshop, BMP-1, Harrier, Hind, Mongoose, Close Air Support, EA-6B Prowler, UH-60 Black Hawk, Transport Helicopters, C-17 Globemaster, RimArrow; from 0.171.0 Attack Helicopters, C-130 Hercules and Progression: Waste) | One preset per mod with every land and air vehicle it adds, for outlanders and pirates in all four lists, loaded only beside that mod (0.146.0, VR10) | `Mods/VehicleRaidTied` (a folder per mod) |
 | Vanilla Vehicles Expanded, VFE Power (`vanillaexpanded.vfepower`), RimThunder Core (`RimThunder.Core`) | `MayRequire` research prerequisites | `Defs/Phobos/Vehicles/Research.xml` |
 | RimThunder, Vanilla Vehicles Expanded, Rimefeller, Vanilla Gravship Expanded | Their engines, transmissions, tyres, wheels, radiators, batteries, alternators, tanks, suspension, wiring, exhausts, castings, synthylene and oxygen canisters stand in for our parts, by role | Framework's `PartSupplies.xml` |
 
@@ -213,10 +214,13 @@ C# lives in `src/PhobosPatches.*`. Rows marked **fault** are in [patches for oth
 | Harrier VTOL | Build cost (RimThunder's turbine where present), part list, Combat Extended bomb weights and cases, bombs and rockets at The Dead Man's Switch's ammunition printer and lathe; hover gate, sortie and flight-control rules, crew keeps a map open; its dodge chance follows its controls and warning receiver, with a chaff and flares button (0.21.0, A12, A16) | XML + C# | `Mods/HarrierVtol` |
 | Harrier, Hind, Mongoose | Rearm one ammunition kind at a time (**fault**) | C# | `Mods/AircraftRearm/1.7` |
 | Harrier, Close Air Support, EA-6B Prowler (their shared fixed-wing framework) | A sortie may strike a home map, the gravship's included (**fault**, 0.41.0); a strike needs its fuel there and back again on 1.7 (**fault**, 0.42.0) | C# | `Mods/AircraftRearm/1.7` |
-| Harrier, Hind, Mongoose, Close Air Support, EA-6B Prowler, with Combat Extended | Bombs and missiles built from parts at their real weight; the missile seeker head | XML (`Mods/AircraftMunitions`) | `Mods/HindHelicopter`, `Mods/MongooseHelicopter` (their missiles) |
+| Harrier, Hind, Mongoose, Close Air Support, EA-6B Prowler, with Combat Extended | Bombs and missiles built from parts at their real weight; the missile seeker head | XML (`Mods/AircraftMunitions`) | `Mods/HindHelicopter` (the Shturm), `Mods/HellfireMissile` (beside the Mongoose or Attack Helicopters) |
+| Hind, Mongoose | Shell cost and parts bill (0.66.0) | XML | `Mods/HindHelicopter`, `Mods/MongooseHelicopter` |
+| Attack Helicopters: AH-64 Apache and Ka-52 Alligator (`potemkinvillager.attackhelicopters`) | Shell cost and parts bill for both; the Vikhr missile at its real weight (0.66.0) | XML | `Mods/AttackHelicopters` |
+| Supplemental Framework for VTOL Vehicle (`potemkinvillager.vtolsupplemental`) | Its rearming and loading jobs also under Rearm and refuel, each asking its own Def for the work (0.66.0) | XML + C# | `Mods/VtolSupplemental`, `Mods/HelicopterFlares` (its flares, or Transport Helicopters') |
 | Close Air Support (`potemkinvillager.CloseAirSupport`) | Shell cost, parts and parts bill for the A-10 and Su-25; realistic handling, a setting (off) | XML + C# (its settings) | `Mods/CloseAirSupport` |
 | UH-60 Black Hawk, C-17 Globemaster III, C-130 Hercules and C-295 (Patches 0.63.0) | Shell cost and parts bill | XML | `Mods/UH60Blackhawk`, `Mods/C17Globemaster`, `Mods/C130Hercules` |
-| Transport Helicopters: Chinook & Caracal (`potemkinvillager.transporthelicopters`) | Shell cost and parts bill for both; its flare loading also under Rearm and refuel (0.53.0) | XML | `Mods/TransportHelicopters` |
+| Transport Helicopters: Chinook & Caracal (`potemkinvillager.transporthelicopters`) | Shell cost and parts bill for both; its flare loading also under Rearm and refuel (0.53.0) | XML | `Mods/TransportHelicopters`, `Mods/HelicopterFlares` |
 | EA-6B Prowler | Parts list, parts bill and shell cost; rearm one kind at a time; its dodge follows its controls and warning receiver, with a chaff and flares button; the ICAP upgrades widen its jamming field; realistic handling, off (0.33.0) | XML + C# | `Mods/EA6BProwler` |
 | RimThunder (`RimThunder.Core`) | Heavy castings in batches at DMS Expedition's lathe | XML | `Mods/RimThunder` |
 | Vehicle Framework | Fires a vehicle can never lose (**fault**, temporary); the game's progress bar on its work (**fault**) | C# | `Mods/VehicleFramework` |

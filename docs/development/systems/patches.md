@@ -93,7 +93,7 @@ Rows 13, 17, 19, 20, 22 and 30 stand down by themselves, in effect, once the fau
 
 ### Aircraft in the fold
 
-Six aircraft mods are brought into line with our vehicle systems. What our flight model does with them is on [flight](flight.md).
+Nine aircraft mods are brought into line with our vehicle systems. What our flight model does with them is on [flight](flight.md).
 
 | Aircraft (folder) | Cost to build (the shell; parts by bill) | Parts appended | Other |
 | --- | --- | --- | --- |
@@ -102,7 +102,9 @@ Six aircraft mods are brought into line with our vehicle systems. What our fligh
 | EA-6B Prowler (`EA6BProwler`) | 600 steel, 180 plasteel, 15 components, 10 advanced; skill 10 | Five, with jam receivers | Dodge, salvo, jamming |
 | UH-60 Black Hawk (`UH60Blackhawk`) | 350 steel, 120 plasteel, 10 components | None | Parts bill only |
 | C-17 Globemaster III (`C17Globemaster`) | 2,000 steel, 500 plasteel, 300 silver, 40 components | None | Parts bill only |
-| Mi-24 Hind, Mongoose (`HindHelicopter`, `MongooseHelicopter`) | Unchanged | None | Missiles at real weight (below) |
+| Mi-24 Hind, Mongoose (`HindHelicopter`, `MongooseHelicopter`) | 560/80/14; 450/60/12 | None | Missiles at real weight (below) |
+| Apache, Alligator (`AttackHelicopters`) | 620/80/22 + 5 advanced; 640/100/16 + 4 | None | Missiles at real weight (below) |
+| C-130 Hercules, C-295 (`C130Hercules`) | A shell and a parts bill | None | Parts bill only |
 
 Each cost is the airframe's shell; the engines, tanks, gear, hydraulics and avionics come from a parts bill by role
 (`PhobosVehicleBillDef`, [upgrades and fittings](upgrades-and-fittings.md)). Shell figures are authored against the stock costs.
@@ -128,7 +130,8 @@ With Combat Extended, the aircraft's bombs and missiles are built from parts at 
 | Mk. 82 (500 lb) | 227 kg | A Mk. 82 case (280 steel, 140 kg) and 10 kg FSX, 15 chemfuel, 2 components |
 | Mk. 84 and its incendiary, EMP, smoke and tox fills | | A Mk. 84 case (956 steel, 478 kg) and a fill |
 | Shturm (Hind) | 46.5 kg | 40 steel, 8 FSX, 40 chemfuel, 8 components |
-| Hellfire (Mongoose) | 45 kg | A seeker head and 40 steel, 10 FSX, 50 chemfuel, 6 components |
+| Vikhr (Alligator) | 59 kg | 50 steel, 12 FSX, 50 chemfuel, 8 components |
+| Hellfire (Mongoose, Apache) | 45 kg | A seeker head and 40 steel, 10 FSX, 50 chemfuel, 6 components |
 | FAB-250, RBK-250, CBU-87 (Close Air Support) | 250, 273, 430 kg | Case, FSX, chemfuel, components |
 | HARM (Prowler) | 360 kg | A seeker head and 140 steel, 15 FSX, 150 chemfuel, 10 components, 1 advanced |
 | ALQ-99 pod (Prowler) | 431 kg | 80 steel, 20 gold, 10 components, 2 advanced |

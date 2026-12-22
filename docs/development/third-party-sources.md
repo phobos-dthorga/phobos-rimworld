@@ -35,7 +35,7 @@ may stop part way; it leaves a row saying "not looked up yet" and carries on fro
 <!-- generated: table third-party-sources -->
 Generated from each mod's own files and `config/source-repos.json` by `python scripts/doc-tables.py --write`: change those files, not this table.
 
-70 mods: 33 with public source, 10 with source only in the mod's own folder, 1 with a repository of documents only, 22 with none found, 4 not installed here. The sources were last looked up on 2026-12-22.
+71 mods: 33 with public source, 10 with source only in the mod's own folder, 1 with a repository of documents only, 23 with none found, 4 not installed here. The sources were last looked up on 2026-12-22.
 
 | Mod | Used by | Which of ours | Its source | Licence | Last updated | Report a fault | Guides and notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -48,6 +48,7 @@ Generated from each mod's own files and `config/source-repos.json` by `python sc
 | [Rimefeller](https://steamcommunity.com/sharedfiles/filedetails/?id=1321849735) | 4 | D'thorga Chemistry, D'thorga Framework, D'thorga Patches, D'thorga Vehicles | [Dubwise56/Rimefeller](https://github.com/Dubwise56/Rimefeller) | none found | 2026-10-22 | [GitHub issues](https://github.com/Dubwise56/Rimefeller/issues) | - |
 | [The Dead Man's Switch](https://steamcommunity.com/sharedfiles/filedetails/?id=3819799478) | 3 | D'thorga Factory Additions, D'thorga Signals and Society, D'thorga Vehicles | [AobaKuma/Dead-Man-Switch](https://github.com/AobaKuma/Dead-Man-Switch) | none found | 2026-12-10 | [GitHub issues](https://github.com/AobaKuma/Dead-Man-Switch/issues) | - |
 | [Vanilla Furniture Expanded - Factory](https://steamcommunity.com/sharedfiles/filedetails/?id=3686924415) | 2 | D'thorga Factory Additions (needs it), D'thorga Water Tap | [Vanilla-Expanded/VanillaFurnitureExpanded-Factory](https://github.com/Vanilla-Expanded/VanillaFurnitureExpanded-Factory) | CC-BY-NC-ND-4.0 (Workshop page) | 2026-12-04 | [GitHub issues](https://github.com/Vanilla-Expanded/VanillaFurnitureExpanded-Factory/issues) | - |
+| [Attack Helicopters: AH-64 Apache and Ka-52 Alligator](https://steamcommunity.com/sharedfiles/filedetails/?id=3860721728) | 2 | D'thorga Patches, D'thorga Vehicles | none found | none found | 2026-12-22 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=3860721728) | - |
 | [C-17 Globemaster III (Vehicle Framework)](https://steamcommunity.com/sharedfiles/filedetails/?id=3841001179) | 2 | D'thorga Patches, D'thorga Vehicles | none found | none found | 2026-11-22 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=3841001179) | - |
 | [Close Air Support: A-10 Warthog & Su-25 Frogfoot](https://steamcommunity.com/sharedfiles/filedetails/?id=3842292130) | 2 | D'thorga Patches, D'thorga Vehicles | in the mod's own folder | none found | 2026-12-18 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=3842292130) | - |
 | [EA-6B Prowler Electronic Attack Aircraft](https://steamcommunity.com/sharedfiles/filedetails/?id=3835738691) | 2 | D'thorga Patches, D'thorga Vehicles | in the mod's own folder | none found | 2026-12-17 | [Workshop comments](https://steamcommunity.com/sharedfiles/filedetails/?id=3835738691) | - |

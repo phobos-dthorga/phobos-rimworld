@@ -2,9 +2,9 @@
 <Patch>
 
   <!--
-    The Mongoose's Hellfire brought in line with the Mk. 82 (0.37.0; owner's cards, 23 Nov 2026: real weights, intermediate parts;
+    The Mongoose's and the Apache's Hellfire brought in line with the Mk. 82 (0.37.0; owner's cards, 23 Nov 2026: real weights, intermediate parts;
     docs/development/aircraft-munitions.md). The item exists only under Combat Extended, so the patch waits on it. Stock, it was worth
-    about 410 silver.
+    about 410 silver. The Apache's mod carries the same item under the same name (read 22 Dec 2026), so this folder loads with either.
 
     AGM-114K Hellfire II: 45 kg (100 lb), a 9 kg tandem shaped charge, semi-active laser seeker (Wikipedia; designation-systems.net
     gives 45.7 kg; secondary); the author's 47 kg was near it. Its seeker is the missile seeker head (Mods/AircraftMunitions); 40 steel

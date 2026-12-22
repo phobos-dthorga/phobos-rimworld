@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    The Apache's and the Alligator's countermeasures come with their author's own flare dispenser node, as the Chinook's, the Caracal's and the
+    Griffon's do (Mods/TransportHelicopters): each loadout carries them only by upgrade, and this raises Phobos_Countermeasures on his node.
+    Nothing else in the node or the tree changes. If the node is renamed or gone, nothing happens.
+  -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.UpgradeTreeDef[defName="AH64_UpgradeTree"]/nodes/li[key="AH64_FlareDispensers"]/upgrades</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/Vehicles.UpgradeTreeDef[defName="AH64_UpgradeTree"]/nodes/li[key="AH64_FlareDispensers"]/upgrades</xpath>
+      <value>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>Phobos_Countermeasures</def>
+              <value>1</value>
+            </li>
+          </vehicleStats>
+        </li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/Vehicles.UpgradeTreeDef[defName="AH64_UpgradeTree"]/nodes/li[key="AH64_FlareDispensers"]</xpath>
+      <value>
+        <upgrades>
+          <li Class="Vehicles.StatUpgrade">
+            <vehicleStats>
+              <li>
+                <def>Phobos_Countermeasures</def>
+                <value>1</value>
+              </li>
+            </vehicleStats>
+          </li>
+        </upgrades>
+      </value>
+    </nomatch>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Ka52_UpgradeTree"]/nodes/li[key="Ka52_FlareDispensers"]/upgrades</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Ka52_UpgradeTree"]/nodes/li[key="Ka52_FlareDispensers"]/upgrades</xpath>
+      <value>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>Phobos_Countermeasures</def>
+              <value>1</value>
+            </li>
+          </vehicleStats>
+        </li>
+      </value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/Vehicles.UpgradeTreeDef[defName="Ka52_UpgradeTree"]/nodes/li[key="Ka52_FlareDispensers"]</xpath>
+      <value>
+        <upgrades>
+          <li Class="Vehicles.StatUpgrade">
+            <vehicleStats>
+              <li>
+                <def>Phobos_Countermeasures</def>
+                <value>1</value>
+              </li>
+            </vehicleStats>
+          </li>
+        </upgrades>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The loading jobs of Supplemental Framework for VTOL Vehicle under Rearm and refuel as well as Hauling (Patches 0.66.0;
+       docs/development/rearm-and-refuel-work.md). It rearms the Apache, the Alligator, the C-130 gunship, and the Hind and the Mongoose while
+       it has taken them over. Each of ours asks the author's own Def for its work (FollowsAuthorExtension), because his classes give no work
+       under any other Def's name. Flares are in Mods/HelicopterFlares. -->
+  <WorkGiverDef>
+    <defName>PhobosRearmRefuel_RearmVtolSupplemental</defName>
+    <label>rearm helicopter</label>
+    <giverClass>Phobos.AircraftRearmPatches.WorkGiver_FollowsAuthor</giverClass>
+    <workType>PhobosRearmRefuel</workType>
+    <verb>rearm</verb>
+    <gerund>rearming</gerund>
+    <priorityInType>85</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <modExtensions>
+      <li Class="Phobos.AircraftRearmPatches.FollowsAuthorExtension">
+        <giver>VSF_RearmVehicle</giver>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRearmRefuel_RearmVtolSupplementalFixedWing</defName>
+    <label>rearm aeroplane</label>
+    <giverClass>Phobos.AircraftRearmPatches.WorkGiver_FollowsAuthor</giverClass>
+    <workType>PhobosRearmRefuel</workType>
+    <verb>rearm</verb>
+    <gerund>rearming</gerund>
+    <priorityInType>85</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <modExtensions>
+      <li Class="Phobos.AircraftRearmPatches.FollowsAuthorExtension">
+        <giver>VSFW_RearmVehicle</giver>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRearmRefuel_VtolSupplementalBombParts</defName>
+    <label>load bomb parts</label>
+    <giverClass>Phobos.AircraftRearmPatches.WorkGiver_FollowsAuthor</giverClass>
+    <workType>PhobosRearmRefuel</workType>
+    <verb>load bomb parts into</verb>
+    <gerund>loading bomb parts into</gerund>
+    <priorityInType>84</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <modExtensions>
+      <li Class="Phobos.AircraftRearmPatches.FollowsAuthorExtension">
+        <giver>VSFW_LoadBombParts</giver>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRearmRefuel_VtolSupplementalMissileParts</defName>
+    <label>load missile parts</label>
+    <giverClass>Phobos.AircraftRearmPatches.WorkGiver_FollowsAuthor</giverClass>
+    <workType>PhobosRearmRefuel</workType>
+    <verb>load missile parts into</verb>
+    <gerund>loading missile parts into</gerund>
+    <priorityInType>84</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <modExtensions>
+      <li Class="Phobos.AircraftRearmPatches.FollowsAuthorExtension">
+        <giver>VSF_LoadMissileParts</giver>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRearmRefuel_VtolSupplementalPods</defName>
+    <label>mount jammer pods</label>
+    <giverClass>Phobos.AircraftRearmPatches.WorkGiver_FollowsAuthor</giverClass>
+    <workType>PhobosRearmRefuel</workType>
+    <verb>mount jammer pods on</verb>
+    <gerund>mounting jammer pods on</gerund>
+    <priorityInType>84</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <modExtensions>
+      <li Class="Phobos.AircraftRearmPatches.FollowsAuthorExtension">
+        <giver>VSF_LoadEWPods</giver>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRearmRefuel_VtolSupplementalFlareRack</defName>
+    <label>load illumination flares into an aircraft</label>
+    <giverClass>Phobos.AircraftRearmPatches.WorkGiver_FollowsAuthor</giverClass>
+    <workType>PhobosRearmRefuel</workType>
+    <verb>load flares into</verb>
+    <gerund>loading flares into</gerund>
+    <priorityInType>84</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <modExtensions>
+      <li Class="Phobos.AircraftRearmPatches.FollowsAuthorExtension">
+        <giver>VSF_LoadFlareRack</giver>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+
+  <WorkGiverDef>
+    <defName>PhobosRearmRefuel_VtolSupplementalSprayTank</defName>
+    <label>fill an aircraft's spray tank</label>
+    <giverClass>Phobos.AircraftRearmPatches.WorkGiver_FollowsAuthor</giverClass>
+    <workType>PhobosRearmRefuel</workType>
+    <verb>fill the spray tank of</verb>
+    <gerund>filling the spray tank of</gerund>
+    <priorityInType>83</priorityInType>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <modExtensions>
+      <li Class="Phobos.AircraftRearmPatches.FollowsAuthorExtension">
+        <giver>VSF_ServiceSprayTank</giver>
+      </li>
+    </modExtensions>
+  </WorkGiverDef>
+</Defs>

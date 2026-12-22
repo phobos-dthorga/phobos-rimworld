@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.854.0] - 2026-12-22 - Draft
+
+The owner's request of 22 Dec 2026: Potemkin Villager's Apache and Alligator brought in line with our other aircraft, and every third-party vehicle checked (docs/development/attack-helicopters.md). No setting is added, removed or given a new default.
+
+### Added
+
+- **The Apache and the Alligator cross the world map at their real cruise speeds**, about 265 and 260 km/h.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.853.0] - 2026-12-22 - Draft
 
 Slice wl-s2 of world lines (docs/development/world-lines.md, WL10 to WL12), on the owner's go of 22 Dec 2026: power lines run on a kit that other mods can use, and behave as before. How the kit is

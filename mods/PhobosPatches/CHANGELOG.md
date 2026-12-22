@@ -6,6 +6,25 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.66.0] - 2026-12-22 - Draft
+
+The owner's request of 22 Dec 2026: Potemkin Villager's Apache and Alligator brought in line with our other aircraft, and every third-party vehicle checked (docs/development/attack-helicopters.md). The shells' steel, plasteel and components, and the Vikhr's recipe, are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **The Apache and the Alligator are built from real parts**: engines, rotors, gearboxes, landing gear, tanks and avionics on a bare shell, with Attack Helicopters: AH-64 Apache and Ka-52 Alligator.
+- **The Hind and the Mongoose are built from real parts too**, in place of engine blocks and car parts.
+- **The Alligator's Vikhr missile costs what it weighs**, with Combat Extended, as the Hellfire and Shturm do. It weighs 59 kg, and can also be made at The Dead Man's Switch's ammunition fabricator.
+- **More loading jobs count as Rearm and refuel**, with Supplemental Framework for VTOL Vehicle: the Apache's, the Alligator's and the C-130 gunship's ammunition, bomb and missile parts, jammer pods, illumination flares and spray tanks.
+
+### Fixed
+
+- **Colonists set to Rearm and refuel load the Hind, the Mongoose and the transport helicopters' flares again.** With Supplemental Framework for VTOL Vehicle on, only haulers did.
+
+### Save compatibility
+
+- Safe mid-game. A Hind or Mongoose already built keeps working. **Finish or cancel a half-built Hind or Mongoose before updating**: it would ask for the new parts on top of what was delivered.
+
 ## [0.65.0] - 2026-12-19 - Draft
 
 No setting is new or changed. Which settings the setup wizard asks, its question's wording and how each play style answers it are the
