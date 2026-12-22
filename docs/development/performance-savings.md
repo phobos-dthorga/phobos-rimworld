@@ -442,7 +442,7 @@ thread with the mail open. The large change is to recordings themselves: about 2
   always lands on the same turns, so half the rare things and seven eighths of the long ones would never be timed themselves (fair on average,
   since the timed ones are scaled up, but which are timed would hang on their IDs). A figure that is no multiple of 2 or 5 reaches every turn.
   The old one in 4 had the same flaw. Asked by card in the session; the owner chose 7, 13, 19, 31.
-- **`measure-own-cost-rule`**: "Yes, a shared rule". It goes into phobos-modkit's `rules/`, and reaches this repository when the pin moves.
+- **`measure-own-cost-rule`**: "Yes, a shared rule". It is phobos-modkit's `rules/measuring.md` (kit 1.304.0), read here from the pin of the same day, before building or changing anything that measures the game.
 
 ## Measuring it
 
