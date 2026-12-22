@@ -90,6 +90,15 @@
       "touches": ["src/PhobosFramework/Machines/", "record: docs/development/machine-systems.md"],
       "state": "firm",
       "after": ["ms-s6"]
+    },
+    {
+      "id": "ms-s9",
+      "name": "Phobos Scope's recorder behind PhobosTiming's present calls: captures kept as files, runs compared, a short timeline",
+      "touches": ["src/PhobosFramework/Debug/", "Directory.Build.targets", "record: docs/development/timing-and-phobos-scope.md"],
+      "state": "firm",
+      "go": "waits",
+      "after": ["ms-s6"],
+      "rows": ["MS15"]
     }
   ]
 }

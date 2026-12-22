@@ -178,7 +178,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Vehicles at Work](vehicles-at-work-tie-ins.md) (19 Nov 2026): what we gain from it and learn from it, VW1 to VW7. VW1 to VW3 built; two faults fixed.
 - [The authors' override contract](vehicle-author-overrides.md) (13 Nov 2026): what another author can set for their vehicles. Record only.
 - [What four new mods teach us](four-mods-study-2026-11-21.md) (21 Nov 2026): Farm and Ranch, Moving Parts, Realistic Rain; LM1 to LM11. LM1, LM2 building.
-- [Mods we tie into without 1.7](mods-without-1.7-2026-12-22.md) (22 Dec 2026): who still looks after the 14, and forks. Three cards open.
+- [Mods we tie into without 1.7](mods-without-1.7-2026-12-22.md) (22 Dec 2026): who still looks after the 14, and forks. One card open.
 - [New mods since 23 Nov](new-mods-review-2026-12-07.md) (7 Dec 2026): checks on 20 new mods, six faults of ours (NF1 to NF6), tie-ins NM1 to NM16. Record only.
 - [Bug hunt, 11 to 14 Dec](bug-hunt-2026-12-14.md) (14 Dec 2026): 21 faults fixed, ten questions for the owner. Record only.
 - [VehicleRaid Framework tie-in](vehicleraid-tie-in.md) (8 Dec 2026): VehicleRaid with our radar, towns and radios (NM15). VR1-VR15 built but VR8.
@@ -386,14 +386,14 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [A new-mods review tool](mod-review-tool.md) (7 Dec 2026): one command and a Companion page for each new batch of mods. Design.
 - [Design progress](design-progress.md) (18 Dec 2026): each record's slices, designed to seen in play. dp-s1 built (kit 1.283.0); dp-s2 to dp-s5 not yet.
 - [Design handoffs](design-handoffs.md) (19 Dec 2026): a Hand off prompt per slice, and which slices can run together. Design only; cards answered.
-- [D'thorga Companion's own speed](companion-speed.md) (22 Dec 2026): pages kept in memory and other speed-ups, SP1 to SP13. Design only; eleven cards wait.
+- [D'thorga Companion's own speed](companion-speed.md) (22 Dec 2026): pages kept in memory and other speed-ups, SP1 to SP13. Design only; cards answered.
 - [RimWorld modding reference](rimworld-modding-reference.md) (18 Oct 2026): versions, About.xml, load folders, Ludeon's EULA. Reference.
 - [Mod installs](mod-installs.md) (18 Nov 2026): updates, going back, backups, builds and textures; Companion's Mods page.
 - [The AGENTS.md split](agents-split-2026-11-21.md) (21 Nov 2026): where each of the 99 rules went; the root 56 to 14 KB. Built.
 - [Smoke run on a lean profile](smoke-run-design.md) (18 Nov 2026): our mods alone on the quick-test map, spawned and ticked before an install. Design.
 - [Finding: patch XML kept in memory](patch-xml-kept-alive-2026-11-21.md) (21 Nov 2026): 453 MB held via VEF's settings code. Found; nothing changed.
 - [Performance savings](performance-savings.md) (18 Dec 2026): four rounds and the game's lock. Rounds one to three built, some in part; round four listed.
-- [Dev-mode timing and Phobos Scope](timing-and-phobos-scope.md) (20 Dec 2026): keep it, write Scope captures, or use Scope's recorder. Design.
+- [Dev-mode timing and Phobos Scope](timing-and-phobos-scope.md) (20 Dec 2026): Scope's recorder chosen, after ms-s6. Design.
 - [Desktop front end for the Phobos tools](tools-desktop-research.md) (9 Nov 2026): the research behind D'thorga Companion. Research.
 - [Third-party libraries](third-party-libraries-2026-12-06.md) (6 Dec 2026): NTIA P.528, FT8 and SSTV shapes, SSIM, chemistry, Companion. Chosen, not built.
 

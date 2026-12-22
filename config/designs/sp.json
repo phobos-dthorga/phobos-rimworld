@@ -13,12 +13,30 @@
       "go": "waits",
       "waits": ["a handoff written for its own repository needs ho-s7; building it by hand does not"],
       "rows": ["SP1", "SP2"],
-      "touches": [
-        {"repository": "phobos-companion", "path": "src/lib/shell/"},
-        {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"},
-        {"repository": "phobos-companion", "path": "src-tauri/core/src/lanes.rs"},
-        {"repository": "phobos-companion", "path": "docs/architecture.md"},
-        {"repository": "phobos-companion", "path": "docs/privacy.md"}
+      "pieces": [
+        {
+          "id": "sp-s1.1",
+          "name": "Phobos Scope's part: a Rust writer of its captures for a desktop program, several threads allowed by its contract, and its direction record changed",
+          "rows": ["SP1"],
+          "touches": [
+            {"repository": "phobos-scope", "path": "crates/phobos-scope-core/"},
+            {"repository": "phobos-scope", "path": "docs/"},
+            {"repository": "phobos-scope", "path": "README.md"}
+          ]
+        },
+        {
+          "id": "sp-s1.2",
+          "name": "Companion's part, after sp-s1.1: every page's opening timed and written as Scope captures, and compared version with version",
+          "rows": ["SP1", "SP2"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/shell/"},
+            {"repository": "phobos-companion", "path": "src-tauri/Cargo.toml"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/core/src/lanes.rs"},
+            {"repository": "phobos-companion", "path": "docs/architecture.md"},
+            {"repository": "phobos-companion", "path": "docs/privacy.md"}
+          ]
+        }
       ]
     },
     {
@@ -135,18 +153,21 @@
       "id": "sp-s8",
       "name": "A speed and size budget in Companion's gate: the start file's size, and page-ready time on fixtures",
       "state": "sketch",
+      "after": ["sp-s1"],
       "rows": ["SP10"]
     },
     {
       "id": "sp-s9",
       "name": "Reopen where you were: the place and drafts kept on disk, so a close or a power cut loses nothing",
       "state": "sketch",
+      "after": ["sp-s2"],
       "rows": ["SP11"]
     },
     {
       "id": "sp-s10",
       "name": "Quiet while playing: reading ahead and quiet checks slow down while a game runs",
       "state": "sketch",
+      "after": ["sp-s2"],
       "rows": ["SP12"]
     }
   ]

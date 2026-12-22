@@ -56,6 +56,21 @@
       "after": ["dp-s2"],
       "rows": ["DP11"],
       "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.287.0"}]
+    },
+    {
+      "id": "dp-s6",
+      "name": "Companion slices seen on screen: Companion gets a test list of its own, and a slice may name rows in another repository's test list",
+      "state": "firm",
+      "go": "waits",
+      "after": ["dp-s4"],
+      "rows": ["DP4"],
+      "touches": [
+        {"repository": "phobos-modkit", "path": "python/phobos_modkit/design_progress.py"},
+        {"repository": "phobos-modkit", "path": "docs/design-progress.md"},
+        {"repository": "phobos-modkit", "path": "tests/"},
+        {"repository": "phobos-companion", "path": "config/test-evidence.json"},
+        {"repository": "phobos-companion", "path": "docs/"}
+      ]
     }
   ]
 }

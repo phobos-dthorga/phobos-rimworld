@@ -1,12 +1,13 @@
 # Dev-mode timing and Phobos Scope (20 Dec 2026)
 
-**Status (20 Dec 2026):** design only, nothing built. The choice is the card `timing-scope-route` in `config/decisions.json`. The
-agent leans to Phobos Scope's recorder behind PhobosTiming's present calls, built after slice ms-s6's cost lines are taken.
+**Status (22 Dec 2026):** design only, nothing built. **The owner chose route 3** (card `timing-scope-route`, 22 Dec 2026): Phobos
+Scope's recorder behind PhobosTiming's present calls. It is slice `ms-s9` in `config/designs/ms.json`, and waits until slice ms-s6's
+cost lines are taken. Routes 1 and 2, below, were the other two options.
 
 ## Gotchas first
 
-- **Nothing changes until the owner answers the card**, and nothing should change while ms-s6 piece 2 (the owner's timing run) is
-  waiting: a timer swapped mid-measurement would give two runs that cannot be compared.
+- **Nothing should change while ms-s6 piece 2 (the owner's timing run) is
+  waiting**: a timer swapped mid-measurement would give two runs that cannot be compared.
 - **The Rust toolchain is already on the owner's PC** [checked 20 Dec 2026]: `cargo 1.97.0` and `rustup 1.29.0`, the very version
   Scope pins in `rust-toolchain.toml`. Only reading captures needs it; the game and players never do.
 - **Player.log is overwritten at every game start** (Unity keeps one `Player-prev.log`), so today's timing blocks are lost after two
@@ -92,7 +93,7 @@ What a next game would need under route 3: nothing in Scope; an adapter of its o
 
 ## A second asker: D'thorga Companion (22 Dec 2026)
 
-**Design only; the choice is card `sp-measure-format`.** [D'thorga Companion's own speed](companion-speed.md) wants to time how long
+**Design only. The owner chose Scope's captures (card `sp-measure-format`, 22 Dec 2026).** [D'thorga Companion's own speed](companion-speed.md) wants to time how long
 each of Companion's pages takes to open (its row SP1), and to compare a version with the one before. That is what Scope's captures
 and comparison are for, and a file of Companion's own would be a third timing format beside PhobosTiming's log block and the
 window's `timing.ts`. But Scope does not fit as it stands [checked 22 Dec 2026, phobos-scope's `docs/project-direction.md` and
@@ -108,7 +109,10 @@ window's `timing.ts`. But Scope does not fit as it stands [checked 22 Dec 2026, 
   (`crates/phobos-scope-core`, which already owns validation), and Companion depends on it. Companion writing the JSON itself
   would be route 2's fault again: a second copy kept in step by hand.
 
-So the card's two routes are: **Scope's captures**, at the price of a Rust writer and a several-threads contract in phobos-scope
+**Chosen: the first of these.** The Scope work is slice `sp-s1.1` and comes before Companion's own part (`sp-s1.2`); it changes Scope's
+direction record, now on the owner's word. The third option was a small file now and Scope later.
+
+The card's two main routes were: **Scope's captures**, at the price of a Rust writer and a several-threads contract in phobos-scope
 first; or **a small file of Companion's own**, read by a kit report, with a note beside the kit's rule saying why a desktop
 program's timings are not Scope's. The agent leans to Scope's, less firmly than for the game: the comparison is exactly what a
 speed round needs, but the work in Scope comes first and is not small. This choice does not wait on, or hold up, the game's route 3.

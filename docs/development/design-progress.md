@@ -223,6 +223,7 @@ Listed in the same form, so this record would be the first project, `dp` [A]:
 | `dp-s3` | The Companion's Designs page (DP10), and a Home "Needs you" row per slice waiting on the owner | `dp-s1` |
 | `dp-s4` | The verdict join, "seen in play" (DP4): every named row passed, a count until then | `dp-s1` |
 | `dp-s5` | Converting the records: the submarine, world industry and faction attacks first, the rest when next touched | `dp-s2` |
+| `dp-s6` | A slice built in D'thorga Companion can be seen on screen: Companion gets a test list of its own, and a slice may name rows in another repository's list (the owner, card `sp-seen-on-screen`, 22 Dec 2026; not chosen: stop at built, or rows in RimWorld's list) | A go |
 
 ## The four questions
 

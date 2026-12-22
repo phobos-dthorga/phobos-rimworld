@@ -1,7 +1,8 @@
 # D'thorga Companion's own speed: pages kept in memory, and where else it can be faster (22 Dec 2026)
 
-**Status (22 Dec 2026):** design only; no slice has a go. Its slices are in `config/designs/sp.json`, and eleven cards wait in
-`config/decisions.json` (the `sp-` cards). Three choices are already the owner's, by card (below).
+**Status (22 Dec 2026):** design only; no slice has a go. Its slices are in `config/designs/sp.json`. **The owner answered all
+eleven cards on 22 Dec 2026**, each as the agent leaned ([the answers](#the-cards)). First come `sp-s1.1` (a writer in Phobos
+Scope) and `sp-s2.1` (the page rules), side by side.
 
 This is about **how fast D'thorga Companion itself is**. How fast the *game* runs is Companion's Performance page
 (phobos-companion's `docs/performance.md`) and [performance savings](performance-savings.md).
@@ -21,7 +22,7 @@ assumption, for the owner to revise.
   other designs do (`dp`, `ho`) [A]. A handoff for one of these slices names the wrong repository until `ho-s7` is built
   ([design handoffs, HO10](design-handoffs.md#ho10-a-slice-built-wholly-in-another-repository-ho-s7)).
 - **Kept pages give every Companion page three new rules** (SP3). A page built before them is written to the old way and reworked:
-  the submarine's "Works in stages" page (`sub-yd-s8`) is the first in line, and card `sp-page-rules-order` asks which goes first.
+  the submarine's "Works in stages" page (`sub-yd-s8`) is the first in line, so **the page rules are built before it** [O].
 
 ## What the owner asked [O]
 
@@ -82,18 +83,18 @@ switch today; Companion's gate has no speed or size check; reading ahead does no
 
 | Row | What | Slice |
 | --- | --- | --- |
-| SP1 | **Measure each page's opening** [A]. For every page opened: kit runs made, time waiting a turn, time in the kit, the answer's size, time to draw, and the window's memory after. One table that ranks every other slice by the owner's real figures | `sp-s1` |
+| SP1 | **Measure each page's opening** [A]. For every page opened: kit runs made, time waiting a turn, time in the kit, the answer's size, time to draw, and the window's memory after. One table that ranks every other slice by the owner's real figures. **Kept as Phobos Scope captures** [O], so a Rust writer in phobos-scope comes first (`sp-s1.1`). The reading watchdog (Companion 0.205.0) keeps how long each kind of reading usually takes, in memory, for its time limit only: SP1 becomes that figure's source, never a second one beside it | `sp-s1` |
 | SP2 | **A trend across versions** [A], so a version that made a page slower shows as one. The owner, 28 Nov 2026: "more and more sluggish with each newer version" [O] | `sp-s1` |
 | SP3 | **The page rules** [A], which every page follows once kept pages exist: (1) **its place holds still while it is hidden**; (2) **it is asleep while hidden**; (3) **it is never let go while it holds unsaved work or a running job**. [In full](#sp3-the-page-rules) | `sp-s2.1` |
 | SP4 | **The setting, Pages kept in memory** [O]: 0, 1, 3 or 5. [In full](#sp4-pages-kept-in-memory) | `sp-s2.2` |
 | SP5 | **One "has anything changed" look** [A]: the Mods page's quick look (last commit, changed files, folder times) made general, and widened to Companion's own folders (the handoff queue, the claims file, each repository's `config/decisions.json`, screen notes), since sessions change those while Companion is open. The quiet check uses it, and any page can skip a reading when nothing moved | `sp-s4` |
 | SP6 | **More answers kept, low** [A]: in the kit where its inputs can be fingerprinted; in the host's memory for a run; on disk for the slow ones. **Every key carries the kit's fingerprint** (F9), and kept pages are let go when the manifest changes | `sp-s3` |
-| SP7 | **The kit stays running** [A]: readings answered by kit workers that stay up, on one of the three forms the kit has (F4), never a fourth. **A small pool, as many as the queue's lanes**: one Python answers one at a time, and readings run side by side today (7 Dec: four together 14.9 s, one after another 33 s [C]). Each worker is restarted when the kit's files change, recycled after a while, stopped before Companion updates, and a reading falls back to a run of its own when a worker fails | `sp-s5` |
+| SP7 | **The kit stays running** [A]: readings answered by kit workers that stay up, on one of the three forms the kit has (F4), never a fourth. **A small pool, as many as the queue's lanes**: one Python answers one at a time, and readings run side by side today (7 Dec: four together 14.9 s, one after another 33 s [C]). Each worker is restarted when the kit's files change, recycled after a while, stopped before Companion updates, and a reading falls back to a run of its own when a worker fails. **A worker keeps the reading watchdog's time limit** (Companion 0.205.0, which gives every read-only run one): past it, the worker is ended, its turn freed and another started | `sp-s5` |
 | SP8 | **Start-up** [A]: a page's script loaded when it is first opened, then quietly ahead; the manifest's key checked at most every few seconds (F6) | `sp-s6` |
 | SP9 | **Long lists** [A]: rows drawn only when in view, on pages SP1 shows slow to draw rather than slow to read | `sp-s7`, a sketch |
-| SP10 | **A budget in Companion's gate** [A]: the start file's size, and page-ready time on fixtures. Card `sp-speed-budget` | `sp-s8`, a sketch |
-| SP11 | **Reopen where you were** [A]: the place and each page's draft kept on disk, so a close or a power cut loses nothing. The next generation of the owner's own wish. Card `sp-reopen-where-you-were` | `sp-s9`, a sketch |
-| SP12 | **Quiet while playing** [A]: while a game runs, reading ahead and quiet checks slow down. Card `sp-quiet-while-playing` | `sp-s10`, a sketch |
+| SP10 | **A budget in Companion's gate** [A]: the start file's size, and page-ready time on fixtures. **It warns first, and refuses a commit once the figures are steady** [O] | `sp-s8`, a sketch |
+| SP11 | **Reopen where you were** [A]: the place and each page's draft kept on disk, so a close or a power cut loses nothing. The next generation of the owner's own wish. **Yes, after kept pages, with a setting** [O] | `sp-s9`, a sketch |
+| SP12 | **Quiet while playing** [A]: while a game runs, reading ahead and quiet checks slow down: **one reading at a time and longer pauses, as a setting that starts on** [O] | `sp-s10`, a sketch |
 | SP13 | **Let go early when memory runs short** [A]: pages hold very different amounts (a 3D globe against a list), so the count is a ceiling, not a promise. The status bar's own reading of Companion's memory (`src-tauri/core/src/activity.rs` [C]) lets kept pages go before the PC is short | `sp-s2.2` |
 
 **Estimated gains [A], none measured:** SP4, going back is instant. SP7, about 0.3 s off every kit run, the largest gain in the
@@ -105,7 +106,8 @@ structure and the most work. SP8 may be small on Windows, since WebView2 keeps c
    while the page is hidden. Today 31 components read the window's live place (F8), so a hidden page would follow the page in front.
    A code guard keeps new readers of the live place out of pages.
 2. **Asleep while hidden.** The same context says whether the page is shown. While it is not: timers, polls and window listeners
-   stop, its shortcuts are let go, charts do not redraw, and heavy graphics (the globe) are given up and drawn again on return.
+   stop, its shortcuts are let go, charts do not redraw, and heavy graphics (the globe) are given up and drawn again on return. Its waiting bar sleeps too: the bar that names a
+   reading in the way and offers Stop it (Companion 0.205.0) shows only on the page in front.
 3. **Never let go while it holds something.** A page says when it holds unsaved work or a running job (a build, a recording, a
    picture being made). Such a page is not counted against the setting, and it **stays listening to its own job** while hidden.
 
@@ -115,7 +117,7 @@ find a hidden twin. A change of language lets every kept page go. **Back and For
 back to an older place on it changes that page's choice in place, and it is never kept twice.
 
 **Plugins' pages** are told "shown" and "hidden" too, in phobos-companion's `docs/plugin-authors.md`, when this is built; whether
-they are kept at all is card `sp-kept-plugin-pages`.
+**not kept at first** [O]: let go on leaving, as now, until plugins are told and it is seen to work.
 
 **Where the rules are written for sessions:** once, in phobos-companion's `AGENTS.md`, in the commit that builds `sp-s2.1`. Every
 handoff that touches Companion already tells its session to read that file [C, `design-progress handoff`, part 4]. Pages still to
@@ -125,10 +127,12 @@ economy's "what if" page, the wars' look, the client states' look first, and the
 ### SP4. Pages kept in memory
 
 - **The setting** [O]: Settings, beside Reading ahead, **Pages kept in memory**: **0**, **1**, **3**, **5**, as buttons. The host
-  keeps the choice (as `reading-ahead.json` is kept). Its panel says what a kept page costs in RAM, from SP1. What it starts at is
-  card `sp-kept-start`.
+  keeps the choice (as `reading-ahead.json` is kept). Its panel says what a kept page costs in RAM, from SP1. It starts
+  at **1** [O].
 - **How** [A]: the page in front and up to that many left pages stay drawn, the left ones hidden and inert. The least recently used
-  is let go first. A kept page is one page for one game.
+  is let go first. A kept page is one page for one game, and **changing game lets every kept page go** [O].
+- **The pages that hold the running game** (Memory, Performance, Explorer) **are kept, but asleep** [O]: they stop redrawing while
+  hidden and catch up on return, while the host's watch or recording carries on.
 - **On return** [O]: as left, at once. The quiet check (SP5) reads again only if something changed, and buttons that change things
   stay locked until it lands, by the lock kept answers already use [C].
 - **Let go at once when** [A]: the setting goes down, the games list is read again, the manifest changes (SP6), the language
@@ -140,8 +144,8 @@ economy's "what if" page, the wars' look, the client states' look first, and the
 | Design | What it means here |
 | --- | --- |
 | **Design progress and handoffs** (`dp`, `ho`, built) | The slices are a list, `config/designs/sp.json`, with `touches` and `after`, so the Designs page shows them, Hand off fills a prompt and Run together finds clashes |
-| **The submarine's `sub-yd-s8`** (go given, not built) | Its `touches` name all of phobos-companion's `src/` [C], so it clashes with every Companion slice of any design, and its handoff claims the whole folder. Card `sp-page-rules-order` asks which is built first. Narrowing its `touches` to the page's own folders and `src/App.svelte` is for the `sub` list's next session |
-| **Dev-mode timing and Phobos Scope** (`timing-scope-route`, answered: Scope's recorder [O]) | SP1 must not become a third timing format. Card `sp-measure-format`; what it would ask of Scope is in [that record](timing-and-phobos-scope.md#a-second-asker-dthorga-companion-22-dec-2026) |
+| **The submarine's `sub-yd-s8`** (go given, not built) | Its `touches` name all of phobos-companion's `src/` [C], so it clashes with every Companion slice of any design, and its handoff claims the whole folder. **The page rules go first** [O], so it waits on `sp-s2.1`. Narrowing its `touches` to the page's own folders and `src/App.svelte` is for the `sub` list's next session |
+| **Dev-mode timing and Phobos Scope** (`timing-scope-route`, answered: Scope's recorder [O]) | SP1 must not become a third timing format. **It writes Scope's captures** [O]; what that asks of Scope is in [that record](timing-and-phobos-scope.md#a-second-asker-dthorga-companion-22-dec-2026) |
 | **The handoff queue, claims, decisions, screen notes** | SP5's look covers Companion's own folders, or a kept Designs page shows a handoff already taken |
 | **The machine model's `ms-s6`**, and three kit follow-ups proposed as sessions (a recording's own cost shown apart, the memory watch's counters, threads called "busy") | No file in common. SP1 measures Companion, never a game, and repeats none of them |
 | **The shared rules** | `measuring.md` holds for SP1 though it measures a program, not a game [A]: its record states what the measuring itself costs, and shows that apart. The setting is told to the owner when SP4 is built |
@@ -151,8 +155,8 @@ economy's "what if" page, the wars' look, the client states' look first, and the
 | # | Design | Gap [C] | The change |
 | --- | --- | --- | --- |
 | C1 | Handoffs | A handoff takes its repository and gate from the list's own repository, so a slice built wholly elsewhere is handed to the wrong place | **Written now**: slice `ho-s7` and [HO10](design-handoffs.md#ho10-a-slice-built-wholly-in-another-repository-ho-s7), no go |
-| C2 | Design progress | "Seen in play" reads the list's repository's test list. phobos-companion has none, so no `sp` slice could show as seen on screen | Card `sp-seen-on-screen` |
-| C3 | The submarine's yard | Its Companion page would be written before the page rules | **Written now**: a line under [YD31b](strategic-submarine-yard.md). Card `sp-page-rules-order` decides the order |
+| C2 | Design progress | "Seen in play" reads the list's repository's test list. phobos-companion has none, so no `sp` slice could show as seen on screen | **Companion gets its own test list** [O], and a slice may name rows in another repository's: slice `dp-s6` |
+| C3 | The submarine's yard | Its Companion page would be written before the page rules | **Written now**: a line under [YD31b](strategic-submarine-yard.md). The page rules go first [O] |
 | C4 | Timing and Phobos Scope | Scope's direction says no native Rust recorder; Companion's host is Rust | **Written now**: [a section there](timing-and-phobos-scope.md#a-second-asker-dthorga-companion-22-dec-2026) |
 
 No queued handoff needed changing: none waited, and the five taken (`lc-s1` to `lc-s4`, `ms-s6`) are all in the game [C].
@@ -198,12 +202,75 @@ Nothing. Every part is game-free: it is about pages, answers and the kit, and re
 
 ## The cards
 
-Eleven, in `config/decisions.json`, each with its options and the agent's lean: `sp-kept-start`, `sp-kept-other-game`,
-`sp-kept-plugin-pages`, `sp-kept-live-pages`, `sp-measure-format`, `sp-page-rules-order`, `sp-seen-on-screen`, `sp-speed-budget`,
-`sp-reopen-where-you-were`, `sp-quiet-while-playing`, `sp-first-slice`.
+Eleven, all answered by the owner in D'thorga Companion on 22 Dec 2026 [O], each as the agent leaned. Every option as put, the
+chosen one first.
+
+**What should Companion's new setting, Pages kept in memory, start at?** (`sp-kept-start`)
+
+- **Chosen: 1 page.** The page you just left stays alive: going back one step is instant. What you asked for, at a small cost in RAM.
+- 3 pages: Hopping between a few pages is instant from the start; more RAM held.
+- 0, off: Nothing changes until a person switches it on; a stranger on a small PC is never surprised.
+
+**When you change game in Companion, what happens to the pages kept for the game you left?** (`sp-kept-other-game`)
+
+- **Chosen: Let them go.** Changing game starts clean; the count of kept pages stays simple and honest.
+- Keep them: Coming back to the first game finds its pages as left; they count against the same number.
+
+**Should a plugin's page be kept in memory too?** (`sp-kept-plugin-pages`)
+
+- **Chosen: Not at first.** Plugin pages are let go on leaving, as now; kept later, once plugins are told shown and hidden and it is seen to work.
+- Keep them like any page: Going back to a plugin's page is instant; its script may keep running while hidden.
+- Never: A plugin's page is always let go on leaving.
+
+**Should the pages that hold the running game (Memory, Performance, Explorer) be kept in memory?** (`sp-kept-live-pages`)
+
+- **Chosen: Kept, but asleep.** The page stops redrawing while hidden and catches up on return; the watch or recording carries on as it does now.
+- Never kept: They are let go on leaving and read again on return, as now.
+- Kept and still drawing: Charts stay live while hidden; the most work for the PC while you play.
+
+**How should Companion keep the timings of its own pages: as Phobos Scope captures, or in a small file of its own?** (`sp-measure-format`)
+
+- **Chosen: Phobos Scope captures.** A Rust writer is added to phobos-scope (so the format stays in one place) and Scope's direction changes to allow a desktop program; Companion gets Scope's comparison and reports. More work, and it comes first.
+- A small file of its own: Companion writes its own timings and a kit report reads and compares them; a note beside the kit's rule says why. Less work, and a third timing format.
+- Its own file now, Scope later: Start measuring at once with a small file; move to Scope when Scope gains a Rust writer for another reason.
+
+**Which is built first: Companion's new page rules, or the submarine's Works in stages page?** (`sp-page-rules-order`)
+
+- **Chosen: The page rules first.** Slice sp-s2.1 is built before the submarine's page, which is then written to the rules once.
+- The submarine's page first: Nothing waits; the page is one more to bring over when the rules arrive, as the 35 existing pages are.
+
+**How should a slice built in Companion show as seen on screen on the Designs page?** (`sp-seen-on-screen`)
+
+- **Chosen: Companion gets its own test list.** Rows for things to see on screen, with your yes or no as for the game; a slice may name rows in another repository's list.
+- Stop at built: Companion slices show built as their last step; nothing new to keep.
+- Rows in RimWorld's test list: Companion rows sit among the game's rows; no new list, but a mixed one.
+
+**Should Companion's gate hold a speed and size budget, so a version cannot quietly get slower?** (`sp-speed-budget`)
+
+- **Chosen: Warn first, refuse later.** The gate reports the start file's size and page-ready times on fixtures; once the figures are steady, going over refuses the commit.
+- Warn only: Always a report, never a refusal.
+- No budget: The trend is kept and looked at by hand.
+
+**After Companion closes, or the power cuts, should it reopen on the page you had, with what you had typed?** (`sp-reopen-where-you-were`)
+
+- **Chosen: Yes, as a later slice.** Sketched as slice sp-s9, built after kept pages, with a setting.
+- The page only, not drafts: It reopens where you were; anything typed and not saved is still lost.
+- No, always open on Home: As now.
+
+**While a game is running, what should Companion's background readings do?** (`sp-quiet-while-playing`)
+
+- **Chosen: Slow down.** One reading at a time and longer pauses while a game runs, as a setting that starts on.
+- Stop: No background reading at all while a game runs; pages read when you open them.
+- Carry on: As now.
+
+**In which order should Companion's speed work begin?** (`sp-first-slice`)
+
+- **Chosen: Measuring and the page rules together.** Two sessions side by side (they share few files), then the setting itself with its RAM figure known.
+- Measuring first: Nothing else starts until the figures are in.
+- Kept pages first: Your setting arrives soonest; its panel says the RAM cost later.
 
 ## Agent choices, owner to revise
 
-The list living in this repository; the order of the slices; `sp-s2` not waiting on `sp-s1` (card `sp-first-slice`); the three
+The list living in this repository; the order of the slices; the split of `sp-s1` into Scope's part and Companion's; the three
 page rules and their wording; one kept page per page and game; kept pages let go on a language or manifest change; the pool's size
 following the lanes; the risk grade; `measuring.md` holding for a program that is not a game.
