@@ -1420,7 +1420,6 @@
     },
     {
       "id": "sub-yd-s8",
-      "waits": ["its Companion page waits on sp-s2.1, Companion's page rules (the owner, 22 Dec 2026: the page rules first); its other parts do not"],
       "name": "Tools: save reading and checks, a bill tree, stage pictures, a Companion page (Part six)",
       "touches": ["scripts/query-save.py", "config/checks.json", "scripts/art/", {"repository": "phobos-companion", "path": "src/"}],
       "state": "firm",

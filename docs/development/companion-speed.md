@@ -1,6 +1,8 @@
 # D'thorga Companion's own speed: pages kept in memory, and where else it can be faster (22 Dec 2026)
 
 **Status (22 Dec 2026):** **`sp-s1.1` is built**, in phobos-scope 0.5.0 (the owner's go of 22 Dec 2026, for that piece alone);
+**`sp-s2.1`, the page rules, is built** in Companion 0.207.0 (the owner's go of 22 Dec 2026, for that piece alone;
+[as built](#as-built-companion-02070)). No page is kept yet: the setting, `sp-s2.2`, waits for its own go and for `sp-s1.2`'s figure.
 Companion's part, `sp-s1.2`, waits for its own. Its slices are in `config/designs/sp.json`. **The owner answered all
 eleven cards on 22 Dec 2026**, each as the agent leaned ([the answers](#the-cards)). First come `sp-s1.1` (a writer in Phobos
 Scope) and `sp-s2.1` (the page rules), side by side.
@@ -13,7 +15,7 @@ assumption, for the owner to revise.
 
 ## Read this first (gotchas)
 
-- **Nothing in Companion is built from this record yet, and no figure for a gain is measured.** Every gain is the agent's estimate until slice `sp-s1` measures
+- **Companion holds the page rules from this record and nothing else yet, and no figure for a gain is measured.** Every gain is the agent's estimate until slice `sp-s1` measures
   it. The findings F1 to F9 are observed.
 - **Two speed rounds are already built** [C] (phobos-companion's `docs/design-record.md`, "Speed: kept answers, a queue, reading
   ahead": Companion 0.116.0, 0.157.0, 0.158.0). This record is the third round, and does not repeat them.
@@ -22,7 +24,7 @@ assumption, for the owner to revise.
 - **Every slice is built in phobos-companion or phobos-modkit, not here.** The list lives here because Companion's and the kit's
   other designs do (`dp`, `ho`) [A]. A handoff for one of these slices names the wrong repository until `ho-s7` is built
   ([design handoffs, HO10](design-handoffs.md#ho10-a-slice-built-wholly-in-another-repository-ho-s7)).
-- **Kept pages give every Companion page three new rules** (SP3). A page built before them is written to the old way and reworked:
+- **Kept pages give every Companion page three new rules** (SP3), in force since Companion 0.207.0. A page built before them is written to the old way and reworked:
   the submarine's "Works in stages" page (`sub-yd-s8`) is the first in line, so **the page rules are built before it** [O].
 
 ## What the owner asked [O]
@@ -104,7 +106,7 @@ structure and the most work. SP8 may be small on Windows, since WebView2 keeps c
 ### SP3. The page rules
 
 1. **A place that holds still.** A page reads its place (the tab, the thing chosen) from its own page context, which stops moving
-   while the page is hidden. Today 31 components read the window's live place (F8), so a hidden page would follow the page in front.
+   while the page is hidden. Until 0.207.0, 31 components read the window's live place (F8), so a hidden page would follow the page in front.
    A code guard keeps new readers of the live place out of pages.
 2. **Asleep while hidden.** The same context says whether the page is shown. While it is not: timers, polls and window listeners
    stop, its shortcuts are let go, charts do not redraw, and heavy graphics (the globe) are given up and drawn again on return. Its waiting bar sleeps too: the bar that names a
@@ -117,8 +119,20 @@ What else looks at "the page" and must look only at the one shown [C, each is a 
 find a hidden twin. A change of language lets every kept page go. **Back and Forward:** one kept page per page and game; going
 back to an older place on it changes that page's choice in place, and it is never kept twice.
 
-**Plugins' pages** are told "shown" and "hidden" too, in phobos-companion's `docs/plugin-authors.md`, when this is built; whether
-**not kept at first** [O]: let go on leaving, as now, until plugins are told and it is seen to work.
+**Plugins' pages** are **not kept at first** [O]: let go on leaving, as now, until plugins are told "shown" and "hidden" and it is
+seen to work. phobos-companion's `docs/plugin-authors.md` says so.
+
+#### As built (Companion 0.207.0)
+
+- **`thisPage()`** gives a page its place, its sleep and its hold (`src/lib/shell/thisPage.svelte.ts` in phobos-companion), and
+  **`PageFrame.svelte` takes a hidden page out of the document** [A]. So Go to anything, screen notes' picture, keys, screen readers
+  and the window checks cannot meet it, and none of them had to change.
+- **The program keeps no page yet.** One frame, always shown, goes round the page in front.
+- **What the owner chose to end on leaving a page still ends** [A]: Chat's agent, Explorer's snapshot, Memory's key in the game.
+  Whether Explorer's snapshot should last while its page is kept is for `sp-s2.2` to settle with the owner.
+- **The gate holds it**: four code guards, and a check that keeps every page alive at once and looks for anything a hidden one runs.
+- **Left for `sp-s2.2`**: the scroll of the whole page (boxes inside a page keep theirs), Back and Forward over kept pages, letting a
+  kept page go when the language or the game changes, and SP11's words of what a page let go still held.
 
 **Where the rules are written for sessions:** once, in phobos-companion's `AGENTS.md`, in the commit that builds `sp-s2.1`. Every
 handoff that touches Companion already tells its session to read that file [C, `design-progress handoff`, part 4]. Pages still to
