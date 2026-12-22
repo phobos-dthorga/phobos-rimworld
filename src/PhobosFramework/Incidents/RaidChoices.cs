@@ -1,3 +1,5 @@
+using System.Reflection;
+using HarmonyLib;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 
@@ -28,6 +30,23 @@ public readonly struct RaidChoices
 
     /// <summary>The raid's choices as they stand now.</summary>
     public static RaidChoices Of(IncidentParms? parms) => parms == null ? default : new RaidChoices(parms);
+
+    static readonly MethodInfo? resolveFaction = AccessTools.Method(typeof(IncidentWorker_Raid), "TryResolveRaidFaction");
+
+    /// <summary>
+    /// Has the game make the raid's three choices now, by its own methods in its own order; it keeps values already set when the raid comes. False if any
+    /// fails. One place since Framework 0.861.0 (it was the Radio Framework's radar's): whoever asks puts back what it chose (<see cref="PutBack"/>)
+    /// when it does not hold the raid.
+    /// </summary>
+    public static bool MakeNow(IncidentWorker_RaidEnemy worker, IncidentParms parms)
+    {
+        if (parms.faction == null
+            && (resolveFaction == null || resolveFaction.Invoke(worker, new object[] { parms }) is not true || parms.faction == null)) return false;
+        worker.ResolveRaidStrategy(parms, parms.pawnGroupKind ?? PawnGroupKindDefOf.Combat);
+        if (parms.raidStrategy == null) return false;
+        if (parms.raidArrivalMode == null && !worker.TryResolveRaidArriveMode(parms)) return false;
+        return parms.raidArrivalMode != null;
+    }
 
     /// <summary>
     /// Puts the raid's choices back as they were when taken, and forgets any home town given it since (<see cref="RaidHomes"/>), as that town

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- A raid you were warned of, on the road (Framework 0.861.0). -->
+  <PhobosColumn_Label>{FACTION} raiders</PhobosColumn_Label>
+  <PhobosColumn_LabelUnknown>unknown raiders</PhobosColumn_LabelUnknown>
+  <PhobosColumn_Panel>On the way from {FROM} to raid {COLONY}. Due in about {TIME}.</PhobosColumn_Panel>
+  <PhobosColumn_PanelUnknown>On the way to raid {COLONY}. Due in about {TIME}. A caravan beside them would see who they are.</PhobosColumn_PanelUnknown>
+  <PhobosColumn_Vehicles>Land vehicles at their town that may be with them: {COUNT}.</PhobosColumn_Vehicles>
+  <PhobosColumn_HowToMeet>A caravan stopped on their tile can attack them.</PhobosColumn_HowToMeet>
+  <PhobosColumn_AttackDesc>Fight these raiders here, before they reach {COLONY}. Those you beat never arrive. If you leave while some still stand, those go on to {COLONY}.</PhobosColumn_AttackDesc>
+  <PhobosColumn_NoRoom>There is another place on this tile, and no room for a fight. Meet them further along.</PhobosColumn_NoRoom>
+  <PhobosColumn_ReachedCaravan>{COLUMN} have reached {CARAVAN}. They will pass by unless you attack them.</PhobosColumn_ReachedCaravan>
+  <PhobosColumn_TurnedBackLabel>Raid turned back</PhobosColumn_TurnedBackLabel>
+  <PhobosColumn_TurnedBackText>You stopped the {FACTION} raiders on the road. Their raid will not reach {COLONY}.</PhobosColumn_TurnedBackText>
+  <PhobosColumn_GoesOnLabel>Raiders go on</PhobosColumn_GoesOnLabel>
+  <PhobosColumn_GoesOnThinned>The {FACTION} raiders still standing go on to {COLONY}. There are fewer of them now. They should arrive in about {TIME}.</PhobosColumn_GoesOnThinned>
+  <PhobosColumn_GoesOnWhole>The {FACTION} raiders go on to {COLONY}, as strong as before. They should arrive in about {TIME}.</PhobosColumn_GoesOnWhole>
+</LanguageData>

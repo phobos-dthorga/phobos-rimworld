@@ -337,6 +337,15 @@ public interface IRoadPartyVehicles
     /// <summary>One of the vehicles this town keeps, to ride with a party it sends, or null for none this time.</summary>
     ThingDef? RideAlong(Settlement town);
 
+    /// <summary>How many of the vehicles this town has at home go by land (Framework 0.861.0, FA39): those a raid's column may bring.</summary>
+    int LandAtHome(Settlement town) => 0;
+
+    /// <summary>Whether this vehicle goes by land (Framework 0.861.0, FA39): only those come with a raid met on the road.</summary>
+    bool ByLand(ThingDef vehicle) => true;
+
+    /// <summary>Whether this is a vehicle (Framework 0.861.0).</summary>
+    bool IsVehicle(Thing thing) => false;
+
     /// <summary>Puts the vehicle on the fight's map near this cell, empty and the faction's; null where it cannot.</summary>
     Thing? Park(ThingDef vehicle, Faction faction, Map map, IntVec3 near);
 }

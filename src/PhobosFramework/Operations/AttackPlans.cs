@@ -331,6 +331,22 @@ public static class AttackPlans
             Seen.Note("world.attack-plan-struck", null, plan.faction?.Name + " from " + plan.townName + ", planned since day " + (plan.stageTicks[0] / GenDate.TicksPerDay));
     }
 
+    /// <summary>The raid this plan became turned back before it came (Framework 0.861.0; FA31): the plan is over, told if the colony knew of it.</summary>
+    internal static void TurnedBack(int planId)
+    {
+        if (planId < 0 || GameComponent_PhobosOperations.Current is not { } store) return;
+        foreach (PhobosAttackPlan plan in store.Plans)
+        {
+            if (plan.id != planId) continue;
+            if (plan.stage != PlanStage.Ripe) return;
+            plan.Reach(PlanStage.StoodDown, Find.TickManager.TicksGame);
+            PlanKnowledge.Ended(plan);
+            if (Seen.Wants("world.attack-plan-stage", null, "turned back"))
+                Seen.Note("world.attack-plan-stage", null, plan.faction?.Name + " from " + plan.townName + ": its raid turned back", "turned back");
+            return;
+        }
+    }
+
     /// <summary>Forgets the plan a raid was linked to (its choices were put back, or it failed to come): the plan stays ripe for the raid that does.</summary>
     internal static void Forget(IncidentParms? parms)
     {

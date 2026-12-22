@@ -5,6 +5,24 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.544.0] - 2026-12-23 - Draft
+
+Signals and Society's half of a warned raid on the world map (slice fa-s5; docs/development/faction-attacks.md, "Slice 5, move is the hold, as built"). It
+needs D'thorga Framework 0.861.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **A raid your radios warn of can be met on the road.** One that walks in from a town is on the world map while you wait for it, and a caravan can fight
+  it there. It is named only where the warning told whose raid it is.
+
+### Changed
+
+- **A raid your missiles turn back is over for the town that planned it, too.** Before, that town could send your storyteller's next raid from the same plan.
+
+### Save compatibility
+
+- Safe to update mid-game. A raid already held when you update comes as it was told, with nothing on the road.
+
 ## [0.543.0] - 2026-12-22 - Draft
 
 Signals and Society's half of towns' halls (slice wi-s3.4, slice wi-s3.5 and slice wi-s3.6; docs/development/world-industry-slice-3.md). No setting is added,

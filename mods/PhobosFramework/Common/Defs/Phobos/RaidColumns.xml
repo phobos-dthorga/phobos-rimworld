@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- A raid one of our warnings holds back, on its way to the colony (Framework 0.861.0; slice fa-s5). RaidColumns.SetOut puts one on the world map. -->
+  <WorldObjectDef>
+    <defName>PhobosRoad_RaidColumn</defName>
+    <label>raiders on the road</label>
+    <description>Raiders on their way to a colony of yours. They arrive when their warning said, unless you stop them on the road.</description>
+    <worldObjectClass>Phobos.Framework.WorldMap.WorldObject_PhobosRaidColumn</worldObjectClass>
+    <texture>World/WorldObjects/Caravan</texture>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/WorldObjects/Expanding/Caravan</expandingIconTexture>
+    <expandingIconPriority>95</expandingIconPriority>
+    <expandMore>true</expandMore>
+  </WorldObjectDef>
+  <!-- The fight with it: the game's own ambush battlefield, but the player's people may leave it before it is won, and the raid then goes on. -->
+  <WorldObjectDef ParentName="StaticWorldObjectBase">
+    <defName>PhobosRoad_RaidMet</defName>
+    <label>raiders met on the road</label>
+    <description>A fight with raiders who were on their way to a colony of yours.</description>
+    <worldObjectClass>Phobos.Framework.WorldMap.WorldObject_PhobosColumnFight</worldObjectClass>
+    <texture>World/WorldObjects/Ambush</texture>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconTexture>World/WorldObjects/Expanding/Ambush</expandingIconTexture>
+    <expandingIconPriority>80</expandingIconPriority>
+    <expandMore>true</expandMore>
+    <isTempIncidentMapOwner>true</isTempIncidentMapOwner>
+    <comps>
+      <li Class="WorldObjectCompProperties_FormCaravan" />
+      <li Class="WorldObjectCompProperties_TimedDetectionRaids" />
+    </comps>
+  </WorldObjectDef>
+</Defs>

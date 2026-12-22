@@ -116,7 +116,7 @@ public static class ReconPictures
         Settlement => ReconSeenKind.Town,
         DestroyedSettlement => ReconSeenKind.Ruin,
         WorldObject_PhobosCrashSite => ReconSeenKind.Wreck,
-        WorldObject_PhobosRoadFight or WorldObject_PhobosRoadAmbush => ReconSeenKind.Fight,
+        WorldObject_PhobosRoadFight or WorldObject_PhobosRoadAmbush or WorldObject_PhobosColumnFight => ReconSeenKind.Fight,
         Site => ReconSeenKind.Camp,
         Caravan or WorldObject_PhobosRoadTraveller or WorldObject_PhobosPassage => ReconSeenKind.Convoy,
         _ => null,

@@ -100,7 +100,7 @@ public static class RaidNets
         int delay = Mathf.RoundToInt(rules.jammedRaidHoldHours * GenDate.TicksPerHour);
         int fireTick = Find.TickManager.TicksGame + delay;
         Find.Storyteller.incidentQueue.Add(fi.def, fireTick, fi.parms, GenDate.TicksPerDay);
-        RaidHolds.MarkHeld(fi, fireTick);
+        RaidHolds.MarkHeld(fi, fireTick, known: true);
         string text = "PhobosRaidNet_JammedText".Translate(faction.Name.Named("FACTION"), town.Named("TOWN"), Jammers.BandNames(drowned).Named("BANDS"),
             RadarWarning.CompassOf(bearing).Named("BEARING"), delay.ToStringTicksToPeriod().Named("TIME"), map.Parent.LabelCap.Named("COLONY")).Resolve();
         Find.LetterStack.ReceiveLetter("PhobosRaidNet_JammedLabel".Translate(), text, LetterDefOf.ThreatSmall, new LookTargets(map.Parent));

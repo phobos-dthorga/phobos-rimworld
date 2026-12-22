@@ -62,6 +62,8 @@ public static class MotorPoolPicks
     /// <summary>Whether VehicleRaid may prepare one more of this kind for the town in scope: true with no town in scope.</summary>
     internal static bool May(ThingDef? def)
     {
+        // Framework 0.861.0 (FA30, FA39): a raid met on the road is a column, and only what drives is in it.
+        if (def != null && RaidColumns.Meeting && RoadParties.Vehicles?.ByLand(def) == false) return false;
         if (town == null || def == null) return true;
         sent!.TryGetValue(def, out int already);
         if (already >= MotorPools.AtHome(town, def))

@@ -334,8 +334,8 @@ public static class RadioOverheardRaiders
         int delay = Mathf.RoundToInt(rules.overheardRaidHours * GenDate.TicksPerHour);
         int fireTick = Find.TickManager.TicksGame + delay;
         Find.Storyteller.incidentQueue.Add(fi.def, fireTick, fi.parms, GenDate.TicksPerDay);
-        RaidHolds.MarkHeld(fi, fireTick);
         bool madeOut = NetworkRule.MadeOut(best);
+        RaidHolds.MarkHeld(fi, fireTick, known: madeOut);
         string text;
         if (madeOut)
         {

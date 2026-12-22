@@ -34,6 +34,11 @@ PLAN_KEYS = {'PhobosPlanId', 'PhobosPlanFaction', 'PhobosPlanTown', 'PhobosPlanT
              'PhobosPlanStageTicks', 'PhobosPlanCampaign', 'PhobosPlanCommander',
              # Framework 0.802.0 (FA29, slice fa-s4 step 4): the means a plan gathered, and the share its town still had.
              'PhobosPlanMeansFighters', 'PhobosPlanMeansVehicles', 'PhobosPlanMeansLeft'}
+# Framework 0.861.0 (FA30, FA31, slice fa-s5): a held raid's place on the road, the raid while it is fought there, and that fight.
+HOLDS = ROOT / 'src' / 'PhobosFramework' / 'Incidents' / 'RaidHolds.cs'
+COLUMNS = ROOT / 'src' / 'PhobosFramework' / 'WorldMap' / 'RaidColumns.cs'
+HELD_KEYS = {'def', 'map', 'faction', 'points', 'fireTick', 'PhobosHome', 'PhobosPlan', 'PhobosKnown', 'PhobosRoad', 'PhobosMet', 'PhobosMetLeft'}
+FIGHT_KEYS = {'PhobosMet_Raiders', 'PhobosMet_CameWith', 'PhobosMet_Settled'}
 STAGES = {'Look', 'Gather', 'Ripe', 'Struck', 'StoodDown'}
 
 
@@ -75,6 +80,17 @@ class AttackPlanSaveKeys(unittest.TestCase):
         self.assertRegex(pools, r'(?m)^namespace\s+Phobos\.Framework\.WorldMap\s*;')
         self.assertRegex(pools, r'public sealed class PhobosMotorPool\s*:\s*IExposable')
         self.assertEqual(POOL_KEYS, set(LOOK.findall(class_body(pools, 'PhobosMotorPool'))))
+
+    def test_a_held_raid_saves_exactly_its_keys(self):
+        holds = HOLDS.read_text(encoding='utf-8')
+        self.assertRegex(holds, r'public sealed class PhobosHeldRaid\s*:\s*IExposable')
+        self.assertEqual(HELD_KEYS, set(LOOK.findall(class_body(holds, 'PhobosHeldRaid'))))
+
+    def test_the_road_a_save_names_is_still_there(self):
+        columns = COLUMNS.read_text(encoding='utf-8')
+        self.assertRegex(columns, r'(?m)^namespace\s+Phobos\.Framework\.WorldMap\s*;')
+        self.assertRegex(columns, r'public sealed class WorldObject_PhobosRaidColumn\s*:\s*WorldObject_PhobosRoadTraveller')
+        self.assertEqual(FIGHT_KEYS, set(LOOK.findall(class_body(columns, 'WorldObject_PhobosColumnFight'))))
 
     def test_every_stage_a_save_holds_is_still_a_stage(self):
         self.assertTrue(STAGES <= enum_members(self.rule, 'PlanStage'))

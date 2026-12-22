@@ -170,11 +170,11 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
         trader.Unmake();
     }
 
-    internal void Set(Settlement from, Settlement to, List<PlanetTile> route, float tilesPerDay, string reason)
+    internal void Set(Settlement from, Settlement? to, List<PlanetTile> route, float tilesPerDay, string reason, string? toName = null)
     {
-        (this.from, this.to, fromName, toName, this.tilesPerDay, this.reason) = (from, to, from.LabelCap, to.LabelCap, tilesPerDay, reason);
+        (this.from, this.to, fromName, this.toName, this.tilesPerDay, this.reason) = (from, to, from.LabelCap, to?.LabelCap ?? toName ?? "", tilesPerDay, reason);
         way = route.Select(static tile => tile.tileId).ToList();
-        trader.Choose(Faction);
+        if (Trades) trader.Choose(Faction);
         vehicle = TakesVehicle ? RoadParties.Vehicles?.RideAlong(from) : null;
         step = 0;
         along = 0f;
@@ -194,6 +194,15 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
 
     /// <summary>Whether one of its town's vehicles may ride with it (Framework 0.612.0: a ship takes none).</summary>
     protected virtual bool TakesVehicle => true;
+
+    /// <summary>Whether it carries goods to trade (Framework 0.861.0: a raid's column carries none).</summary>
+    protected virtual bool Trades => true;
+
+    /// <summary>Whether it waits a while for a caravan of the player's stopped with it (LR37; Framework 0.861.0: a raid's column never does).</summary>
+    protected virtual bool WaitsForCaravans => true;
+
+    /// <summary>Whether it stays at the end of its way, for its sender to take off the map (Framework 0.861.0: a raid's column, until the raid comes).</summary>
+    protected virtual bool StaysAtEnd => false;
 
     /// <summary>It reached the end of its way, before it leaves the map: a party on the ground tells <see cref="RoadTravellers.Arrived"/>; a ship
     /// tells her own (Framework 0.612.0).</summary>
@@ -246,7 +255,7 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
         nextStep = now + StepTicks;
         if (Holding) return;
         // LR37: it waits a while for a caravan of the player's that stopped with it, so the two can meet.
-        if (waited < RoadParties.MostWaitTicks && Shown && RoadParties.Met(Tile))
+        if (WaitsForCaravans && waited < RoadParties.MostWaitTicks && Shown && RoadParties.Met(Tile))
         {
             waited += StepTicks;
             return;
@@ -258,7 +267,7 @@ public class WorldObject_PhobosRoadTraveller : WorldObject, IThingHolder
             step++;
             Tile = TileOf(step);
         }
-        if (step < way.Count - 1) return;
+        if (step < way.Count - 1 || StaysAtEnd) return;
         ReachedEnd();
         if (!Destroyed) Destroy();
     }

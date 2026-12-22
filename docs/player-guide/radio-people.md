@@ -63,7 +63,7 @@ best doctor or mechanic.
 | **18:00** | The trade net: what each town in reach has plenty of, and what it is short of. Plan a caravan by it |
 | **19:00** | A guest from a faction in reach calls home, if a desk is free: 1 goodwill |
 | **About every 6 days** | **Other people's business.** A town calling for help becomes a [request you may answer](radio-towns.md#when-a-town-asks-for-help); a trader caravan setting out can be asked to come to you instead, for nothing |
-| **Any time** | **Weather two hours ahead** from a neighbour, up to 6 with more of them; solar flares; strangers on their way to you. And **raiders overheard**: the raid is held about two hours and you are told of it. Your own jammer deafens you to them |
+| **Any time** | **Weather two hours ahead** from a neighbour, up to 6 with more of them; solar flares; strangers on their way to you. And **raiders overheard**: the raid is held about two hours and you are told of it; if it walks in from a town, [a caravan can meet it on the road](help-from-other-factions.md#meeting-a-raid-on-the-road). Your own jammer deafens you to them |
 
 ### Standing orders
 

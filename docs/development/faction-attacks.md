@@ -25,7 +25,7 @@ kept (FA37), is built in D'thorga Framework 0.799.0 and Signals and Society 0.52
 Framework 0.800.0; step 3, air assaults only from a town's aircraft in reach (FA46), in Framework 0.801.0; step 4, means lost
 slowing or ending a plan (FA29, FA36), in Framework 0.802.0. **Slice 6, the tools, is built** ([as built](#slice-6-the-tools-as-built-19-dec-2026)): the plans
 report and the save checks' new names in phobos-modkit 1.290.0, seven save checks, the attack plan replay, and the Plans page in D'thorga
-Companion 0.199.0; the replay is recorded as built under D'thorga Framework 0.804.3 (card `fa-s6-replay-mark`), which finishes slice 6, and a ripe plan waits 40 days, not 20, from the same version (card `fa-s6-figures`). Slice 4's five figures stay as built (card `fa-s4-figures`). Towns that already keep vehicles take up new kinds from Framework 0.856.0 ([as built](#new-kinds-reach-old-towns-as-built-22-dec-2026)), trading one every 15 days from 0.857.1 (card `fa-pool-trade-days`). **Slices 4 to 6
+Companion 0.199.0; the replay is recorded as built under D'thorga Framework 0.804.3 (card `fa-s6-replay-mark`), which finishes slice 6, and a ripe plan waits 40 days, not 20, from the same version (card `fa-s6-figures`). Slice 4's five figures stay as built (card `fa-s4-figures`). Towns that already keep vehicles take up new kinds from Framework 0.856.0 ([as built](#new-kinds-reach-old-towns-as-built-22-dec-2026)), trading one every 15 days from 0.857.1 (card `fa-pool-trade-days`). **Slice 5, move is the hold, is built** ([as built](#slice-5-move-is-the-hold-as-built-23-dec-2026)): D'thorga Framework 0.861.0 and Signals and Society 0.544.0. **Slices 4 to 6
 (the motor pool and the way in, move is the hold, the tools) have the owner's go** (card `fa-later-slices-go`,
 19 Dec 2026: "They have my go", confirming that the overnight go of 15 Dec 2026, "Slices 2b to 6", covers them; [who chose
 what](#who-chose-what)). **The listening post at a repeater mast (RC11 of [rtg-carried.md](rtg-carried.md)) is no longer part of slice 3**
@@ -934,6 +934,46 @@ Built in Framework 0.802.0 (`src/PhobosFramework/Operations/AttackPlans.cs`, `At
 
 **The owner kept slice 4's five figures** (card `fa-s4-figures`, 20 Dec 2026: "Keep them" [O], the agent's lean), until play or the replay shows one is wrong: one vehicle back every 15 days and a raider aircraft for each 400 people, at most 3 (`PhobosFramework_MotorPools`); strike reach of half a full tank's flight (`MotorPoolRule.StrikeReach`); and a plan standing down below half its gathered means (`standDownBelow`, 0.5) and set back a quarter of its gathering when the colony comes to its town (`attackSlipShare`, 0.25), in `PhobosFramework_AttackPlans`. They remain authored [A]; nothing changed.
 
+## Slice 5, move is the hold, as built (23 Dec 2026)
+
+Slice `fa-s5` (FA30, FA31, FA39), on the owner's go of 19 Dec 2026 (card `fa-later-slices-go`, "They have my go"). D'thorga Framework 0.861.0
+(`src/PhobosFramework/WorldMap/RaidColumns.cs`, `Rules/RaidColumnRule.cs`, `Incidents/RaidHolds.cs`) and Signals and Society 0.544.0.
+
+- **What makes a column**: any hold that calls `RaidHolds.MarkHeld`. That is every raid warning we have. The raid must walk in, from a town of its faction with a way
+  by land to the colony. Its faction, strategy and way in are chosen when it is held, by the game's own methods (`RaidChoices.MakeNow`). They stay
+  with a raid that makes a column; one that does not gets back what it came with.
+- **Where it stands**: on the way from its town, as far out as the game's own caravan pace covers in the hours left (about 18 tiles a day), so
+  two or three tiles for a hold of two or three hours. It reaches the colony as the raid comes, then leaves the world map.
+- **Whose it is** (FA32): shown from the first, as the warning put it there, but named only when the warning told whose raid it is (overheard nets, a
+  town's word, a radio warning made out) or a caravan of the colony's is within 1.5 tiles [A].
+- **Met** (FA31): a caravan stopped on its tile may attack it. The held raid itself then comes, through the game's own raid worker, on a map of
+  that tile (150 cells a side [A]). So VehicleRaid Framework, Combat Extended, the town's losses and its motor pool act as in any raid, and only
+  vehicles that drive come. It always attacks at once there: a siege has nothing to besiege on the road.
+- **Afterwards**: the raid is worth the share of its combat power still standing. Downed, dead, captured, fleeing and leaving raiders do not
+  count. Nothing left, or less than its faction can send at all, turns it back: its plan ends, and its town's losses stand. Otherwise it goes on from there and arrives
+  later by the time the fight took. Its people are made anew at the colony, as many as its points then buy.
+- **A raid turned back by batteries ends its plan too.** Before, that plan stayed ripe and could send the storyteller's next raid from the same town.
+
+**The storyteller rule**: when a raid comes, who sends it and how large it is stay its own. Only the colony's own fighting thins, delays or ends one.
+
+| Question | Answer |
+| --- | --- |
+| Lets | A colony defend forward, with what it has on the road |
+| Stops | Nothing; a raid no warning holds comes as before |
+| Changes | A warning from a countdown into a place |
+| Who notices | The sender's town (its losses, its vehicles, its plan), and the colony |
+
+- **Settings**: none new. It is part of **Enemies plan their raids** (on).
+- **Saves**: a held raid's record gains `PhobosKnown`, `PhobosRoad`, `PhobosMet` and `PhobosMetLeft`; the fight saves `PhobosMet_Raiders`,
+  `PhobosMet_CameWith` and `PhobosMet_Settled`. A raid whose fight is no longer in the world goes back into the game's queue, so none is lost.
+- **Cost**: one search for a way for each raid held, then a few sums every 250 ticks for one world object, for the hours of the hold.
+- **Limits** [A]: the flight and the boats of FA30 are not columns. A raid by air is already a radar contact that batteries can thin, and nothing lands from the sea yet. A column is not
+  overheard on its net again, nor struck from the air, while it walks. The warnings are short, so a caravan must already be near.
+- **FA112's registry of holds was not built**: every hold already meets in `MarkHeld`, so nothing had to register.
+- **For trying it**: the dev action **Raids: hold one for 12 hours, on the road here** puts one a few tiles out, as the dev tools' own raids are never held.
+- **Test rows**: 2993 to 2997.
+- **What a next game would need**: `RaidColumnRule` is game-free (how far out, what is left, when it turns back). A game gives it a pace, a way and a fight.
+
 ## Slice 6, the tools, as built (19 Dec 2026)
 
 Slice fa-s6 (FA121 to FA124), on the owner's go of 19 Dec 2026 (card fa-later-slices-go, "They have my go"). The plans report and the save
@@ -1084,7 +1124,7 @@ the first is built to be added to and never reworked. **All five are the agent's
 | **2. Reasons and the account** | FA10 to FA20, FA82 to FA84: a raid's letter says why and from where; an account is kept | The first story: every raid from a town-holding enemy names its cause | Slice 1 |
 | **3. The plan and its stages** | FA1 to FA9, FA29 to FA36, the operations kit: look, gather, ripe, and the plan becoming the storyteller's raid | Plans that can be found gathering and spoiled; "Threats we know of" | Slices 1 and 2 |
 | **4. A town's real motor pool, and the way in** | FA37, FA38, FA46: vehicles, aircraft and boats as kept facts of a town; the game's ways of arriving answer from them | Raids shaped by where they come from; a motor pool that can be scouted and struck | Slice 3 |
-| **5. Move is the hold** | FA30, FA31, FA39, the registry of holds | A warned raid is a column on the map that can be met | Slice 3 |
+| **5. Move is the hold** (built, [as built](#slice-5-move-is-the-hold-as-built-23-dec-2026)) | FA30, FA31, FA39; the registry of holds (FA112) was not needed | A warned raid is a column on the map that can be met | Slice 3 |
 | **6. The tools** | FA121 to FA124 | The replay that sets the figures | Slice 3 |
 | **The listening post at a repeater mast** (`fa-s9`) | RC11 of [rtg-carried.md](rtg-carried.md): a post and a working radioisotope generator at a mast, within reach of the sending town, hear a plan's stages as the town's radio does, and note the fact for the colony. Moved out of slice 3 on 19 Dec 2026 (the owner's yes, as its own session) | An early word of a plan gathering, from a mast far from home | Slice 3 (built). [Planned](rtg-carried.md#the-listening-post-as-planned-rc11-slice-fa-s9) on 22 Dec 2026 (RC17 to RC24); its four cards are answered, and it has the owner's go (23 Dec 2026: "You have permission to build afterwards too") |
 | **Then** | The four Ex rows the owner chose (FA40, FA41, FA49, FA52), each behind its own setting, off; commanders (generation 2) | — | Slices 3 to 5 |

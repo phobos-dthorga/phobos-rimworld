@@ -36,7 +36,21 @@ public static class RaidHolds
     }
 
     /// <summary>Records a raid one of our mods held and queued to fire at <paramref name="fireTick"/>, so that nothing holds it again.</summary>
-    public static void MarkHeld(FiringIncident fi, int fireTick) => GameComponent_PhobosRaidHolds.Current?.Add(fi, fireTick);
+    public static void MarkHeld(FiringIncident fi, int fireTick) => MarkHeld(fi, fireTick, known: false);
+
+    /// <summary>
+    /// The same, saying whether the warning told whose raid it is (<paramref name="known"/>). Framework 0.861.0 (FA30, slice fa-s5): a held raid that walks in from
+    /// a town becomes a column on the world map (<see cref="RaidColumns"/>), so its faction and way in are chosen now where nothing chose them before.
+    /// </summary>
+    public static void MarkHeld(FiringIncident fi, int fireTick, bool known)
+    {
+        if (GameComponent_PhobosRaidHolds.Current is not { } holds) return;
+        // Before the record is made: it knows its raid by the faction chosen here.
+        bool walks = RaidColumns.Chosen(fi);
+        PhobosHeldRaid raid = holds.Add(fi, fireTick);
+        raid.known = known;
+        if (walks) RaidColumns.SetOut(raid);
+    }
 
     /// <summary>
     /// Changes a held raid's points while it waits (Framework 0.388.0; air defence thinning a raid on its way in): the raid's own points and
@@ -50,12 +64,46 @@ public static class RaidHolds
         return true;
     }
 
-    /// <summary>Drops a held raid's record (Framework 0.388.0): the raid was called off before it came. False when none matches it.</summary>
+    /// <summary>Drops a held raid's record (Framework 0.388.0): the raid was called off before it came, and the plan it became with it (Framework
+    /// 0.861.0). False when none matches it.</summary>
     public static bool Forget(FiringIncident fi)
     {
         if (fi?.parms == null || GameComponent_PhobosRaidHolds.Current is not { } holds || holds.Find(fi) is not { } record) return false;
         holds.Remove(record);
+        Operations.AttackPlans.TurnedBack(record.plan);
         return true;
+    }
+
+    static readonly FieldInfo? queuedIncidents = AccessTools.Field(typeof(IncidentQueue), "queuedIncidents");
+
+    /// <summary>Takes a raid out of the game's queue (Framework 0.861.0). False when it is no longer there; nothing is changed then.</summary>
+    static bool TakeOut(QueuedIncident queued) =>
+        queuedIncidents?.GetValue(Find.Storyteller.incidentQueue) is List<QueuedIncident> queue && queue.Remove(queued);
+
+    /// <summary>A held raid turns back before it comes (Framework 0.861.0): out of the game's queue, its record dropped. False when it is not in the queue.</summary>
+    public static bool CallOff(QueuedIncident queued)
+    {
+        if (!TakeOut(queued)) return false;
+        Forget(queued.FiringIncident);
+        return true;
+    }
+
+    /// <summary>Takes a held raid out of the game's queue to be met on the road (Framework 0.861.0): its firing, or null when it is not there.</summary>
+    internal static FiringIncident? TakeForMeeting(PhobosHeldRaid raid)
+    {
+        foreach (object entry in Find.Storyteller.incidentQueue)
+            if (entry is QueuedIncident { FiringIncident: { } fi } queued && queued.FireTick == raid.fireTick && raid.Matches(fi))
+                return TakeOut(queued) ? fi : null;
+        return null;
+    }
+
+    /// <summary>Puts a raid taken out to be met back in the game's queue, to come once the time it had left has passed (Framework 0.861.0).</summary>
+    internal static void PutBack(PhobosHeldRaid raid, FiringIncident firing)
+    {
+        raid.met = null;
+        raid.road = null;
+        raid.fireTick = Find.TickManager.TicksGame + Math.Max(1, raid.metLeft);
+        Find.Storyteller.incidentQueue.Add(firing.def, raid.fireTick, firing.parms, GenDate.TicksPerDay);
     }
 
     /// <summary>
@@ -85,6 +133,13 @@ public sealed class PhobosHeldRaid : IExposable
     /// <summary>The plan of attack the raid became, by its number, or -1 (the fault-read of 16 Dec 2026, D4): the link is kept by the raid's own
     /// choices, which a save and load makes anew, so the record carries it across and the release puts it back.</summary>
     public int plan = -1;
+    /// <summary>Whether the warning told whose raid it is (Framework 0.861.0, FA32).</summary>
+    public bool known;
+    /// <summary>Its place on the world map (Framework 0.861.0, slice fa-s5): the column on the road, or the fight with it; null for none.</summary>
+    public WorldObject? road;
+    /// <summary>While it is being fought on the road, the raid itself, out of the game's queue, and the ticks it had left to come; else null.</summary>
+    public FiringIncident? met;
+    public int metLeft;
 
     public PhobosHeldRaid() { }
 
@@ -103,7 +158,7 @@ public sealed class PhobosHeldRaid : IExposable
         fi.def == def && fi.parms != null && fi.parms.target == map && fi.parms.faction == faction && Math.Abs(fi.parms.points - points) <= PointsTolerance;
 
     /// <summary>The game's queue keeps trying a queued raid for a day after it is due (RetryDurationTicks); then it is gone.</summary>
-    public bool Expired(int now) => def == null || map == null || now > fireTick + GenDate.TicksPerDay + GenDate.TicksPerHour;
+    public bool Expired(int now) => def == null || map == null || met == null && now > fireTick + GenDate.TicksPerDay + GenDate.TicksPerHour;
 
     public void ExposeData()
     {
@@ -114,6 +169,10 @@ public sealed class PhobosHeldRaid : IExposable
         Scribe_Values.Look(ref fireTick, "fireTick");
         Scribe_References.Look(ref home, "PhobosHome");
         Scribe_Values.Look(ref plan, "PhobosPlan", -1);
+        Scribe_Values.Look(ref known, "PhobosKnown");
+        Scribe_References.Look(ref road, "PhobosRoad");
+        Scribe_Deep.Look(ref met, "PhobosMet");
+        Scribe_Values.Look(ref metLeft, "PhobosMetLeft");
     }
 }
 
@@ -126,10 +185,21 @@ public sealed class GameComponent_PhobosRaidHolds : GameComponent
 
     public static GameComponent_PhobosRaidHolds? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosRaidHolds>();
 
-    internal void Add(FiringIncident fi, int fireTick)
+    internal PhobosHeldRaid Add(FiringIncident fi, int fireTick)
     {
         Prune();
-        held.Add(new PhobosHeldRaid(fi, fireTick));
+        var raid = new PhobosHeldRaid(fi, fireTick);
+        held.Add(raid);
+        return raid;
+    }
+
+    /// <summary>The held raid this place on the world map stands for (Framework 0.861.0), or null once it has come or turned back.</summary>
+    internal PhobosHeldRaid? At(WorldObject place)
+    {
+        Prune();
+        foreach (PhobosHeldRaid raid in held)
+            if (raid.road == place) return raid;
+        return null;
     }
 
     /// <summary>The held raid this firing lets go, or null.</summary>
@@ -139,12 +209,17 @@ public sealed class GameComponent_PhobosRaidHolds : GameComponent
         Prune();
         foreach (PhobosHeldRaid raid in held)
         {
-            if (raid.Matches(fi)) return raid;
+            if (raid.met == null && raid.Matches(fi)) return raid;
         }
         return null;
     }
 
-    internal void Remove(PhobosHeldRaid raid) => held.Remove(raid);
+    internal void Remove(PhobosHeldRaid raid)
+    {
+        held.Remove(raid);
+        // Framework 0.861.0: a column whose raid has come or turned back leaves the world map with it.
+        if (raid.road is WorldObject_PhobosRaidColumn { Destroyed: false } column) column.Destroy();
+    }
 
     /// <summary>Whether a raid held now became the plan of this number (D1, D4): a walk along the few held.</summary>
     internal bool Names(int planId)
@@ -158,6 +233,9 @@ public sealed class GameComponent_PhobosRaidHolds : GameComponent
     void Prune()
     {
         int now = Verse.Find.TickManager.TicksGame;
+        // Framework 0.861.0: a raid being fought on the road whose fight is no longer in the world goes on to the colony; it is never lost.
+        foreach (PhobosHeldRaid raid in held)
+            if (raid is { met: { } firing, map: not null } && raid.road is not { Destroyed: false }) RaidHolds.PutBack(raid, firing);
         held.RemoveAll(raid => raid.Expired(now));
     }
 
@@ -169,6 +247,9 @@ public sealed class GameComponent_PhobosRaidHolds : GameComponent
         {
             held ??= new List<PhobosHeldRaid>();
             held.RemoveAll(raid => raid == null || raid.def == null || raid.map == null);
+            foreach (PhobosHeldRaid raid in held)
+                if (raid.road != null && Seen.Wants("world.raid-column-loaded", null, raid.met == null ? "on the road" : "in the fight"))
+                    Seen.Note("world.raid-column-loaded", null, raid.faction?.Name ?? "", raid.met == null ? "on the road" : "in the fight");
         }
     }
 }

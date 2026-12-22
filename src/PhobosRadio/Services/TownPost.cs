@@ -83,7 +83,7 @@ public static class TownPost
         int fireTick = Find.TickManager.TicksGame + delay;
         // Queued, it fires through the storyteller again, then as any raid does; RetryDurationTicks as the game queues its own.
         Find.Storyteller.incidentQueue.Add(fi.def, fireTick, fi.parms, GenDate.TicksPerDay);
-        RaidHolds.MarkHeld(fi, fireTick);
+        RaidHolds.MarkHeld(fi, fireTick, known: true);
         string text = "PhobosRadioTrust_RaidWarning".Translate(town.LabelCap.Named("TOWN"), raiders.Name.Named("FACTION"), map.Parent.LabelCap.Named("COLONY"),
             delay.ToStringTicksToPeriod().Named("TIME")).Resolve();
         Find.LetterStack.ReceiveLetter("PhobosRadioTrust_RaidWarningLabel".Translate(), text, LetterDefOf.ThreatSmall, new LookTargets(map.Parent));

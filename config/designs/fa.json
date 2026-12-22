@@ -296,6 +296,16 @@
         "FA30",
         "FA31",
         "FA39"
+      ],
+      "built": [
+        {
+          "mod": "D'thorga Framework",
+          "version": "0.861.0"
+        },
+        {
+          "mod": "D'thorga Signals and Society",
+          "version": "0.544.0"
+        }
       ]
     },
     {

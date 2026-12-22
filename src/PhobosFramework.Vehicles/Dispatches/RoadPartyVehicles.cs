@@ -1,3 +1,4 @@
+using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.WorldMap;
 using RimWorld;
@@ -29,6 +30,12 @@ public static class RoadPartyVehicles
             if (TownVehicles.Guess(town) is not { } guess || !Rand.Chance(guess.Chance)) return null;
             return TownTruckRuns.TruckOf(town);
         }
+
+        public int LandAtHome(Settlement town) => TownVehicles.Keeps(town).Count(ByLand);
+
+        public bool ByLand(ThingDef vehicle) => vehicle is VehicleDef { type: VehicleType.Land };
+
+        public bool IsVehicle(Thing thing) => thing is VehiclePawn;
 
         public Thing? Park(ThingDef vehicle, Faction faction, Map map, IntVec3 near)
         {

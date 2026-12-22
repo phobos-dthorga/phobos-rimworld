@@ -4,6 +4,37 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.861.0] - 2026-12-23 - Draft
+
+A warned raid is a column on the world map that can be met (slice fa-s5; docs/development/faction-attacks.md, "Slice 5, move is the hold, as built"), on the
+owner's go of 19 Dec 2026. No setting is added, removed or given a new default; the description of Enemies plan their raids says what is new.
+
+### Added
+
+- **A raid you were warned of is on the world map while you wait for it**, when it walks in from a town. Its pane says where it comes from, which colony
+  it is for and when it is due. It is part of **Enemies plan their raids** (on).
+- **A caravan can fight it there.** Stop a caravan in its way and press the attack button. Those you beat never arrive; beat enough and the raid turns
+  back. Those still standing when you leave go on to your colony. With VehicleRaid Framework, land vehicles may be with them.
+- **Unknown raiders** stay grey until the warning told whose they are, or a caravan of yours is beside them.
+
+### Changed
+
+- **A planned raid that turns back before it comes ends its plan.** That town must plan anew.
+
+### For modders
+
+- **RaidHolds.MarkHeld** takes whether the warning told whose raid it is, and **RaidHolds.CallOff** takes a held raid out of the game's queue.
+  **RaidChoices.MakeNow** has the game make a raid's choices early.
+- A dev action, **Raids: hold one for 12 hours, on the road here**, puts a raid on the road. It is a real raid: use a copy of a save.
+
+### Compatibility and limits
+
+- Raids nobody warned of, raids by air or drop pod, and raids with no way by land from their town are not on the world map.
+
+### Save compatibility
+
+- Safe to update mid-game. Removing the mod in the middle of a fight on the road loses that map, as with any place a mod adds.
+
 ## [0.860.1] - 2026-12-23 - Draft
 
 Found in the owner's Player.log of 22 Dec 2026: the line named a message seen 34 times while another had come thousands of times (phobos-log 1.0.2). No setting is added, removed or given a new default.

@@ -30,9 +30,7 @@ namespace Phobos.Radio.Services;
 /// </summary>
 public static class RadarWarning
 {
-    private static readonly MethodInfo? resolveFaction = AccessTools.Method(typeof(IncidentWorker_Raid), "TryResolveRaidFaction");
     private static readonly List<PlanetTile> scratch = new();
-    private static readonly FieldInfo? queuedIncidents = AccessTools.Field(typeof(IncidentQueue), "queuedIncidents");
 
     /// <summary>Holds a fresh storyteller drop or air raid a radar sees coming, and warns of it. True when it was held (the caller skips it).</summary>
     public static bool TryHold(FiringIncident fi)
@@ -151,9 +149,8 @@ public static class RadarWarning
         // Radio 0.486.0 (FA15): their people shot down are a wrong the colony did them, kept a year on the Framework's ledger; it changes nothing in play.
         if (raid.faction != null)
             GameComponent_PhobosWars.Current?.NoteColonyWrong(raid.faction, PhobosColonyWrongKind.ShotDown, raid.map.Tile, Find.TickManager.TicksGame);
-        if (left < least && queuedIncidents?.GetValue(Find.Storyteller.incidentQueue) is List<QueuedIncident> queue && queue.Remove(queued))
+        if (left < least && RaidHolds.CallOff(queued))
         {
-            RaidHolds.Forget(fi);
             string who = raid.identified && raid.faction != null ? raid.faction.Name : "PhobosRadar_UnknownContacts".Translate().Resolve();
             string text = "PhobosAirDefence_TurnedBackText".Translate(raid.map.Parent.LabelCap.Named("COLONY"), who.Named("WHO"),
                 raid.shotDown.Named("DOWN")).Resolve();
@@ -183,17 +180,7 @@ public static class RadarWarning
     public const string AirAssaultMode = "PhobosAirAssault";
 
     /// <summary>The raid's faction, strategy and arrival mode, chosen by the game's own methods in its own order. False if any fails.</summary>
-    internal static bool Resolve(IncidentWorker_RaidEnemy worker, IncidentParms parms)
-    {
-        if (parms.faction == null)
-        {
-            if (resolveFaction == null || resolveFaction.Invoke(worker, new object[] { parms }) is not true || parms.faction == null) return false;
-        }
-        worker.ResolveRaidStrategy(parms, parms.pawnGroupKind ?? PawnGroupKindDefOf.Combat);
-        if (parms.raidStrategy == null) return false;
-        if (parms.raidArrivalMode == null && !worker.TryResolveRaidArriveMode(parms)) return false;
-        return parms.raidArrivalMode != null;
-    }
+    internal static bool Resolve(IncidentWorker_RaidEnemy worker, IncidentParms parms) => RaidChoices.MakeNow(worker, parms);
 
     /// <summary>
     /// The bearing a raid comes from (Radio 0.232.0, LM2): its home town's (the Framework's <see cref="RaidHomes"/>, chosen now if it has none

@@ -192,6 +192,22 @@ savage tribes) and raids with no town keep their letter as it was.
   none lost, or is still under way.
 - **Nothing about the raid itself changes**: its cause is only told. Giving a town back, or the year running out on a wrong, ends that cause.
 
+## Meeting a raid on the road
+
+**A raid you were warned of that comes on foot from a town is on the world map while you wait for it.** With **Enemies plan their raids** on
+(the default), its raiders stand some tiles from your colony and walk in; they arrive when the warning said.
+
+- **Send a caravan into their way and stop there.** A message tells you when they reach it. Select the caravan and press the attack button:
+  the raid is fought there, on a map of that place, not at home.
+- **Those you beat never arrive.** Beat them all, or leave too few for a raid, and the raid turns back. Their town has lost those people, as after any raid.
+- **You may leave the map before the end.** Those still standing go on to your colony, later by the time the fight took.
+- **The warning is short, often two or three hours**, so they are only two or three tiles away when you hear of them. A caravan already near home can reach them; one that
+  still has to pack seldom can.
+- **You may not know who they are.** Where the warning did not say, they are grey "unknown raiders" until a caravan of yours is beside them.
+- **Vehicles may be with them** (with VehicleRaid Framework): their pane says how many land vehicles their town has.
+- **Not on the map**: raids nobody warned you of, those that come by air or drop pod, and those with no way by land from their town.
+- **When raids come, who sends them and how large they are stay your storyteller's.** Only your own fighting changes one.
+
 ## Who may raid your colony
 
 **Select one of your colonies on the world map and open its Who may raid tab.**
