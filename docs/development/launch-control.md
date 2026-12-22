@@ -1,6 +1,6 @@
 # Launch control: one screen for every launcher (20 Dec 2026)
 
-**Status (22 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)). `lc-s5`, the screen itself, is built too (22 Dec 2026, Framework 0.847.0, Radio 0.538.0; [as built](#lc-s5-as-built)), and the satellite planner with it is gone; the later slices say below how far each is. Rows LC1 to LC48, eight slices (`lc-s1` to `lc-s8`) in
+**Status (22 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)). `lc-s5`, the screen itself, is built too (22 Dec 2026, Framework 0.847.0, Radio 0.538.0; [as built](#lc-s5-as-built)), and the satellite planner with it is gone; the later slices say below how far each is. **`lc-s9`, filters, is designed and not built** (22 Dec 2026; [its plan](#part-g-filters-lc-s9)), and waits on its six cards and a go. Rows LC1 to LC58, nine slices (`lc-s1` to `lc-s9`) in
 `config/designs/lc.json`. **The owner answered all fifteen cards the same day** ([their answers](#the-owners-answers-to-the-cards)), and
 each slice's plan asks its own cards since. Every slice waits on a go, and each build is its own session. The first slice, `lc-s1`, is a fix for a fault the owner met in play and can go ahead of everything else.
 **`lc-s1` planned the same day** ([its plan](#lc-s1-planned)): the likely cause of the wrong package was found in the code (LC6), a row
@@ -878,6 +878,153 @@ revise]:
 | LC47 | **Ascent telemetry on the waterfall** [A; O for when, card `lc-telemetry`: later, starting switched off] | A launch already starts telemetry for the home's stations (`LaunchTelemetry`). The screen shows it on `KitWaterfall` while the rocket climbs. Off by default, by the radio's rule for costly pictures |
 | LC48 | **A constellation helper** [A] | "Cover this place N hours a day" proposes the fewest launches that give it, from the packages the colony holds, on the budget |
 
+### Part G. Filters (`lc-s9`)
+
+Designed on 22 Dec 2026, not built. The owner, the same day, with a screenshot of the flat map crowded with tracks and footprints and
+the timeline holding empty lanes for DO-2 to DO-4: "We need the ability to add filters, somewhere, I'm just not sure where they would best
+fit with the overall, lovely layout" [O]. Six `lc-s9-` cards ask the choices; the rows are written as the agent leans.
+
+#### Filters: read this first
+
+- **The crowd is real, and much of it is dead.** The owner's save has 17 satellites of the colony's in orbit, **7 of them dead**, and 13
+  recon satellites of other factions, of which the screen shows those the colony knows [save, PG7]. The timeline shows six lanes at once
+  (`LanesShown`) [code], so it can scroll through nearly twenty.
+- **The dead are drawn in full today** [code]. `LaunchControlMarks.ForFlatMap` and `SpaceGlobe.Draw` never ask whether a satellite is dead,
+  so each dead one that circles still gets two laps of track and a footprint, only dimmer. The timeline gives it a lane that is always empty.
+- **"Worn out" means dead here**, as the timeline's own label does ("DO-2 (worn out)") [code]. One whose battery is only worn still works
+  in sunlight, and one back from the dead works again: neither is hidden. A dead one may come back; the filter reads its state, so it
+  reappears by itself.
+- **A filter changes what is drawn, never what is counted** [A]. The chosen place's cover, the hours in **What for**, the best time and the
+  best heading go on counting every working satellite. Otherwise hiding one would seem to open a gap that is not there.
+- **What is hidden is always said** [A]: the button reads "Show: 10 of 17", in amber while anything but the worn out is hidden.
+- **No new kit piece is needed** [code]. `KitRows.Switch` is a button on or off by itself, lit while on. **Not `KitRows.Toggle`**, which
+  does nothing when a lit one is pressed (see the fault below).
+
+#### Filters: what it builds
+
+| # | Row | What it is |
+| --- | --- | --- |
+| LC49 | **One filter for everything in orbit** [A, card `lc-s9-shared`] | The globe, the flat map and the timeline show the same satellites, always. So a satellite seen on one is found on the others. **The pad board has none**: it shows pads, not satellites, and a pad out of sight is a launch forgotten |
+| LC50 | **Where it sits** [A, card `lc-s9-place`] | One button, **Show: 10 of 17**, at the right end of the timeline's span buttons. It costs the layout no height. A press unfolds the filter under that line and moves the lanes down; another press folds it away. It stays open while several are pressed, which the game's own menu (closing at each choice) would not |
+| LC51 | **What can be filtered** [A] | **Whose**: Ours, Others'. **Kind**: a switch for each kind of ours now in orbit, with its count and its colour at its edge, so the filter is also **the key to the colours**, which the screen lacks. Kinds hidden are remembered, not kinds shown, so a new kind always appears. **State**: Worn out. **Place**: Only over the chosen place (LC54). A switch with nothing behind it stays in view, greyed with its reason |
+| LC52 | **What starts hidden** [A, card `lc-s9-start`] | The worn out, and nothing else |
+| LC53 | **Tracks and footprints, for each map** [A, card `lc-s9-lines`] | Four switches: the globe's tracks and footprints, and the flat map's. They start on for the globe and **off for the flat map**, where every satellite is still a mark. **The trial, and the satellite picked, are always drawn whole on both.** The flat map also gains others' recon satellites, as the globe has, so that "Others'" means the same on both |
+| LC54 | **Only over the chosen place** [A, card `lc-s9-over`] | Keeps those that ever rise over the place chosen in **What for**. Each day's passes repeat, so this is a fixed answer, read from the kept passes (`TrackOver`, null when it never rises) [code]. The switch names the place. It will hide little at a home the satellites were launched from, and more for a place far north or south |
+| LC55 | **Never hidden** [A] | The trial, the missions' lane, the chosen place's cover lane, the homes and places, and the satellite picked, whatever the filter says. **A click on a satellite's lane picks it on the globe**: LC21 planned this and the build left it out (`LaunchTimeline.LaneThings` is filled and nothing reads it) [code], and LC53 needs it |
+| LC56 | **How long it is kept** [A, card `lc-s9-kept`] | Saved with the game, so it is set once. **Show all** and **As at first** are two buttons in the filter |
+| LC57 | **The narrow panel** [A] | At 420 px the button fits beside the four span buttons, and the unfolded filter wraps to more lines (about 170 px against 115 px at 640) [estimate]. The same switches show, since the filter is one: the map switches act when the world is next in view |
+| LC58 | **The best time in full** [A, from the `lc-s5` session's reading of the same screenshot] | The "Best time: In 18.5 h ..." line in **Where to** is cut off at 640 px, whole only in its tooltip. It takes two lines instead |
+
+#### Filters: the placements drawn
+
+**A. One button by the span buttons (the lean).** Folded, the layout is as it is today:
+
+```text
++ Launch control ------------------------------------------- X +
+| [1 day] [3 days] [10 days] [60 days]        [Show: 10 of 17 v]|
+| Missions       |      #---                                    |
+| Amber Eyrie    | ====   ======   ====    =====                |
+| DO-1           | ==          ==          ==                   |
+```
+
+Unfolded:
+
+```text
++ Launch control ------------------------------------------- X +
+| [1 day] [3 days] [10 days] [60 days]        [Show: 10 of 17 ^]|
+|  Whose   [Ours 17] [Others' 4]    [Worn out 7]                |
+|  Kind    [|Communications 9] [|Mail 5] [|Geostationary 3]     |
+|  Place   [Only over Amber Eyrie]                              |
+|  Globe   [Tracks] [Footprints]   Flat map [Tracks] [Footprints]|
+|                                  [Show all] [As at first]     |
+| Missions       |      #---                                    |
+```
+
+At 420 px, on a colony's map:
+
+```text
++ Launch control ------------------------ X +
+| [1 day] [3 days] [10 days] [60 days]      |
+|                       [Show: 10 of 17 v]  |   <- only if the words
+| Missions   |    #---                      |      do not fit one line
+```
+
+**B. A row always in view**, under the span buttons. One press fewer, but 28 px gone for good, and 56 px or more at 420:
+
+```text
+| [1 day] [3 days] [10 days] [60 days]                          |
+| [Ours] [Others'] [Worn out] [Over Amber Eyrie] [Kinds v]      |
+| Missions       |      #---                                    |
+```
+
+**C. A strip over the flat map.** Beside the worst of the crowd, but in view only in the third step of **Plan a launch**, so neither
+the globe nor the timeline could be filtered from the board or a colony's map:
+
+```text
+| Where to   | Heading 45  [-] [+]                              |
+|            | Best time: in 18.5 h ...                         |
+|            | [Ours] [Others'] [Worn out] [Tracks] [Footprints]|
+|            | +--------------- flat map ---------------------+ |
+```
+
+**D. The two commonest beside the button.** The worn out and others' in one press; at 420 px only the button shows:
+
+```text
+| [1 day] [3 days] [10 days] [60 days] [Worn out] [Others'] [Show: 10 of 17 v]|
+```
+
+The numbers of kinds and of others' in these drawings are stand-ins; 17 and 7 are the save's.
+
+#### Filters: what it does for the player
+
+- **Lets them**: read one satellite's track, find the living at a glance, and learn which colour is which kind.
+- **Stops them**: nothing. Every hidden thing is counted on the button and one press from view.
+- **Changes how they do things**: the flat map becomes a picture of the launch being planned, with the fleet as marks round it.
+- **What outside it notices**: nothing, by choice. It is a way of looking; no person, faction or letter knows of it.
+
+#### Filters: where it goes in the code
+
+- **The sums** (which are shown, from whose, kind, state, place and picked) are a pure rule in the Framework's `Rules/`, with tests.
+- **`SpaceGlobe.Draw` gains an overload** that takes what is shown and whether tracks and footprints are drawn. The name is promised
+  ([the satellite kit](../modding/satellite-kit.md)), so the present one stays and draws everything, for other mods.
+- **One service**, `LaunchControlFilter` in `src/PhobosRadio/Space/`, keeps the choice and the list of what is shown; `LaunchTimeline`,
+  `LaunchControlMarks` and the globe read it. The window draws switches and passes each press to it.
+- **A next game would need** its own list of what is in orbit; the rule asks only for facts about each.
+
+#### Filters: cost, risk and saves
+
+- **It should cost less than today, to be measured** [A]. A satellite's track on the flat map is 240 arcs. With 17 up, that is up to 4,080
+  arcs drawn each frame; with the worn out hidden 2,400; as LC53 starts, at most 480 (the trial and one picked). Geostationary ones have no
+  track and lower each figure.
+- **The filter itself**: the list of what is shown is made again every 250 ticks and on each press, and kept between. The globe then
+  draws from that list, where today it walks every world object each frame while open (`SpaceGlobe.InOrbit`) [code]. Shut, it costs nothing.
+- **Owed**: `lc-s5`'s recording with launch control open over the fleet has not been taken. Taking it first gives this slice its "before"
+  (ask first).
+- **Risk: low.** Nothing of the player's is touched. The worst is a satellite overlooked while hidden, which the count answers.
+- **Saves** (if LC56 stays as leaned): one small entry in `WorldComponent_PhobosSatellitePlans`, kinds by name, so a kind a removed mod
+  took with it is passed over. Safe to add and to remove mid-game.
+- **No setting of ours is added, removed or given a new default.**
+
+#### Filters: a fault found on the way
+
+**Four switches in launch control can be turned on and never off** [code]: a mission's **Launch at the window**, the same choice in
+**When**, and a planned place's **talk** and **data**. They use `KitRows.Toggle`, which ignores a press on a lit button, for what should be
+`KitRows.Switch`. Since **Launch at the window** starts on, a mission cannot be set to warn only. It is a fix of its own and need not wait
+for this slice.
+
+#### Filters: the cards
+
+Asked on 22 Dec 2026 in `config/decisions.json`; the agent's lean is marked (lean).
+
+| Card | Options | Rows |
+| --- | --- | --- |
+| `lc-s9-place` | One button by the span buttons (lean) · A row always in view · A strip over the flat map · Two switches and the button | LC50 |
+| `lc-s9-shared` | One for globe, flat map and timeline (lean) · Each its own · One for all, the pad board too | LC49 |
+| `lc-s9-start` | The worn out (lean) · Nothing · The worn out and others' | LC52 |
+| `lc-s9-lines` | Flat map light, globe full (lean) · Both light · Both full, as today | LC53 |
+| `lc-s9-over` | Those that ever rise over it (lean) · Dim the rest instead · Leave this one out | LC54 |
+| `lc-s9-kept` | Saved with the game (lean) · Until the game closes · Only while the window is open | LC56 |
+
 ### Advised against [A]
 
 - **Dice for a launch failing.** The stuck dish already rolls (`UnfoldingDish.stuckChance`); by the shared rule it follows honest
@@ -932,6 +1079,7 @@ In `config/designs/lc.json`. Each is its own session.
 | `lc-s6` | Strike and defence | LC23 | A go; `lc-s5` |
 | `lc-s7` | The boat's page | LC24 to LC31 | A go; `lc-s5`; her own slices |
 | `lc-s8` | Later: campaigns, the log, telemetry, the helper (a sketch) | LC45 to LC48 | The Orbit steps seen in play (`lc-s5`), then its own plan |
+| `lc-s9` | Filters for what is in orbit, on the globe, the flat map and the timeline; designed 22 Dec 2026 ([its plan](#part-g-filters-lc-s9)) | LC49 to LC58 | Its six `lc-s9-` cards; a go |
 
 ## The owner's answers to the cards
 

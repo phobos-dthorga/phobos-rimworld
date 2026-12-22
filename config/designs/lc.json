@@ -111,6 +111,15 @@
       "after": ["lc-s5"],
       "waits": ["the Orbit steps seen in play, the owner's answer of 20 Dec 2026 to cards lc-campaigns and lc-telemetry", "its own plan when opened"],
       "rows": ["LC45-LC48"]
+    },
+    {
+      "id": "lc-s9",
+      "name": "Filters: one choice of which satellites are shown, for the globe, the flat map and the timeline (whose, kind, worn out, over the chosen place), with tracks and footprints on or off for each map; a click on a lane picks its satellite; the best time shown in full",
+      "touches": ["src/PhobosRadio/Space/Window_LaunchControl.cs", "src/PhobosRadio/Space/LaunchTimeline.cs", "src/PhobosRadio/Space/LaunchControlMarks.cs", "src/PhobosRadio/Space/LaunchControlFilter.cs", "src/PhobosRadio/Space/SatellitePlans.cs", "src/PhobosFramework/Space/SpaceGlobe.cs", "src/PhobosFramework/Rules/", "tests/PhobosFramework.Rules.Tests/", "mods/PhobosRadioFramework/Common/Languages/English/Keyed/PhobosRadio_LaunchControl.xml", "docs/modding/satellite-kit.md", "docs/player-guide/radio-satellites.md"],
+      "state": "firm",
+      "go": "waits",
+      "after": ["lc-s5"],
+      "rows": ["LC49-LC58"]
     }
   ]
 }
