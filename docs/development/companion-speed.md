@@ -3,8 +3,9 @@
 **Status (22 Dec 2026):** **`sp-s1.1` is built**, in phobos-scope 0.5.0 (the owner's go of 22 Dec 2026, for that piece alone);
 **`sp-s2.1`, the page rules, is built** in Companion 0.207.0 (the owner's go of 22 Dec 2026, for that piece alone;
 [as built](#as-built-companion-02070)); and **`sp-s1.2`, every page's opening timed, is built** in Companion 0.208.0 (the owner's go of
-22 Dec 2026, for that piece alone; [as built](#sp1-and-sp2-as-built-companion-02080)). No page is kept yet: the setting, `sp-s2.2`, waits
-for its own go and for what the owner's own use says a page costs in memory. Its slices are in `config/designs/sp.json`. **The owner answered all
+22 Dec 2026, for that piece alone; [as built](#sp1-and-sp2-as-built-companion-02080)). **Pages kept
+in memory (`sp-s2.2`) and the look for changes (`sp-s4`) are built** in Companion 0.210.0 (the owner's go by card, 22 Dec 2026;
+[as built](#sp4-sp5-and-sp13-as-built-companion-02100)). Its slices are in `config/designs/sp.json`. **The owner answered all
 eleven cards on 22 Dec 2026**, each as the agent leaned ([the answers](#the-cards)). First come `sp-s1.1` (a writer in Phobos
 Scope) and `sp-s2.1` (the page rules), side by side.
 
@@ -16,7 +17,7 @@ assumption, for the owner to revise.
 
 ## Read this first (gotchas)
 
-- **Companion holds the page rules and the timing of its pages from this record, and no figure for a gain is measured yet.** Every
+- **Companion holds the page rules, the timing of its pages and pages kept in memory from this record, and no figure for a gain is measured yet.** Every
   gain below is the agent's estimate until the owner's own openings, under About, How fast pages open, say otherwise. The findings F1 to F9 are observed.
 - **Two speed rounds are already built** [C] (phobos-companion's `docs/design-record.md`, "Speed: kept answers, a queue, reading
   ahead": Companion 0.116.0, 0.157.0, 0.158.0). This record is the third round, and does not repeat them.
@@ -175,6 +176,26 @@ economy's "what if" page, the wars' look, the client states' look first, and the
   changes, memory runs short (SP13), or the page failed.
 - **Later, on the same rules, not designed here** [A]: two pages side by side; a page in a window of its own.
 
+### SP4, SP5 and SP13, as built (Companion 0.210.0)
+
+Slices `sp-s2.2` and `sp-s4`, 22 Dec 2026. How it works is phobos-companion's `docs/architecture.md`, "Pages kept in memory"; its rule
+for pages is the fourth page rule in that repository's `AGENTS.md`.
+
+- **One look, five parts**: the shown game's repositories, every listed repository, the installed mods' folders, the game's own files,
+  and Companion's own folder. A page names the parts it reads, so it is not read again for what it never shows. The Mods page's quick
+  look is now this one.
+- **What cannot be told counts as changed.** The look cannot see a program start or stop, or anything online.
+- **On return** the page takes no press until its look is in. If something changed it reads again with the old answer still shown, and
+  its change buttons wait. **Seven pages are made afresh instead** [A], having no quiet way to read again: Home, Code map, Saves,
+  Search, Publish, Mod list and Safe copies. **Five come back unchecked** [A]: Guide, Chat, Explorer, Performance and Memory.
+- **A page holding unsaved work is told that something changed, and is not read again** [A].
+- **Going to a kept page by its name returns to where it was left** [A]; pressing the name again goes to its start.
+- **Let go** as SP4 and SP13 say, under 10% free memory [O]. A move of the kit's pin alone lets nothing go: it shows as a change in its
+  repository, and SP6's keys (`sp-s3`) are where an old kit's answers are to be caught.
+- **For `sp-s6` and `sp-s9`:** which pages stay is `src/lib/shell/keep.ts` alone.
+- **For `sp-s10`:** the look runs once as a page opens and once on each return, never by a clock; free memory is asked for every 5
+  seconds, from the reading the status bar already takes.
+
 ## Fitted to the other designs
 
 | Design | What it means here |
@@ -304,6 +325,35 @@ chosen one first.
 - **Chosen: Measuring and the page rules together.** Two sessions side by side (they share few files), then the setting itself with its RAM figure known.
 - Measuring first: Nothing else starts until the figures are in.
 - Kept pages first: Your setting arrives soonest; its panel says the RAM cost later.
+
+### Four more, answered as `sp-s2.2` began (22 Dec 2026) [O]
+
+**May sp-s2.2 be built now, before the owner's own use says what a kept page costs in memory?**
+
+- **Chosen: Build it now** (the agent's lean). The panel shows the cost from the owner's own openings, and says it is not known yet until
+  there are enough. The design does not change with the figure, and pages are let go when memory runs short.
+- Wait for the figure.
+- Build it, starting at 0.
+
+**When you leave the Explorer page while it holds a snapshot of the running game, what should happen to the snapshot if the page is
+kept in memory?**
+
+- **Chosen: Let it go, as now** (the agent's lean).
+- Hold it while kept.
+
+**When should Companion let kept pages go early because the PC is running short of memory?**
+
+- **Chosen: Under 10% free** (the agent's lean).
+- Under 20% free.
+- Under 2 GB free.
+
+**The quiet check on return is a separate slice (sp-s4), not built yet. Until it is, what should a kept page do when you come back to
+it?**
+
+- **Chosen: Build sp-s4 with it.** The quiet check is built first, in the same run of work, so kept pages arrive complete. More work, and
+  it touches many pages.
+- Say its age, with a button (the agent's lean).
+- As above, but fresh after 5 minutes.
 
 ## Agent choices, owner to revise
 
