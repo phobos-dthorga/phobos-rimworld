@@ -2,7 +2,7 @@
 <!-- World industry (Signals and Society 0.518.0; docs/development/world-industry.md, slice 1, IN47; slice 2's piece 6 moves towns' fortunes, 0.520.0; piece 2 moves trade window prices, 0.528.0; piece 3 traders' stock and silver, 0.529.0). -->
 <LanguageData>
   <PhobosRadio_SettingWorldIndustry>World industry</PhobosRadio_SettingWorldIndustry>
-  <PhobosRadio_SettingWorldIndustryDesc>Each quadrum, works out what every town makes and lacks by kind of goods, from its people, size, level and ground, and the deals towns settle with their neighbours to cover what they lack. Shown on the Ledger's Industry page for the towns you have heard of. When a town's deals bring more or less than usual, its fortunes rise or fall with them, and a shortage passes along the deals to its partners. Towns and the caravans they send price their goods by it in the trade window and stock by it (How strongly prices move); it changes no trip yet. Needs the living economy.</PhobosRadio_SettingWorldIndustryDesc>
+  <PhobosRadio_SettingWorldIndustryDesc>Each quadrum, works out what every town makes and lacks by kind of goods, from its people, size, level and ground, and the deals towns settle with their neighbours to cover what they lack. Shown on the Ledger's Industry page for the towns you have heard of. When a town's deals bring more or less than usual, its fortunes rise or fall with them, and a shortage passes along the deals to its partners. Towns and the caravans they send price their goods by it in the trade window and stock by it (How strongly prices move), and trading parties near you travel by the deals. Needs the living economy.</PhobosRadio_SettingWorldIndustryDesc>
 
   <PhobosRadio_SettingWorldIndustryReach>How far unseen trade reaches</PhobosRadio_SettingWorldIndustryReach>
   <PhobosRadio_SettingWorldIndustryReachDesc>Which towns settle deals with each other for what they lack. Lowering it ends the deals beyond it at the next quadrum, told once in the radio log; those towns take that day as their usual, so the change brings no hard times by itself.</PhobosRadio_SettingWorldIndustryReachDesc>
@@ -46,7 +46,9 @@
   <PhobosIndustry_UsualSame>as usual</PhobosIndustry_UsualSame>
   <PhobosIndustry_UsualBetter>{SHARE} better met than usual</PhobosIndustry_UsualBetter>
   <PhobosIndustry_UsualWorse>{SHARE} worse met than usual</PhobosIndustry_UsualWorse>
-  <PhobosIndustry_WatchOnly>When a town's deals bring more or less than usual, its fortunes rise or fall with them. These figures change no price, no trader's stock and no trip yet: the price column is where this town's goods point its prices, and the trade window does not use it yet.</PhobosIndustry_WatchOnly>
+  <PhobosIndustry_Foot>Traders from the town price and stock their goods by these figures. When its deals bring more or less than usual, its fortunes rise or fall with them.</PhobosIndustry_Foot>
+  <PhobosIndustry_WorksPurseGiven>Of it, {SILVER} is left from your gifts.</PhobosIndustry_WorksPurseGiven>
+  <PhobosIndustry_WorksMore>{COUNT} more halls opened, grew, slowed or closed last quadrum in towns you know of.</PhobosIndustry_WorksMore>
 
   <PhobosIndustry_DealBroken>{BUYER} no longer buys {GOODS} from {SELLER}: {REASON}.</PhobosIndustry_DealBroken>
   <PhobosIndustry_DealsBrokenMore>{COUNT} more deals between towns you know of broke this quadrum.</PhobosIndustry_DealsBrokenMore>

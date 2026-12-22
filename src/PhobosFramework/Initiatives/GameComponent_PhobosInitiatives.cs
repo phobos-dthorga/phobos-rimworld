@@ -17,6 +17,8 @@ public sealed class PhobosInitiativeWork : IExposable
 {
     /// <summary>The choice's defName.</summary>
     public string choice = "";
+    /// <summary>What it is about, by the worker's own key (a hall's kind; Framework 0.860.0); empty where a choice has nothing to name.</summary>
+    public string subject = "";
     /// <summary>The key of the stage it is in.</summary>
     public string stage = "";
     /// <summary>The tick that stage began.</summary>
@@ -49,6 +51,7 @@ public sealed class PhobosInitiativeWork : IExposable
     public void ExposeData()
     {
         Scribe_Values.Look(ref choice, "PhobosInitiativeChoice", "");
+        Scribe_Values.Look(ref subject, "PhobosInitiativeSubject", "");
         Scribe_Values.Look(ref stage, "PhobosInitiativeStage", "");
         Scribe_Values.Look(ref since, "PhobosInitiativeSince", -1);
         Scribe_Values.Look(ref level, "PhobosInitiativeLevel", 0);
@@ -133,6 +136,11 @@ public sealed class GameComponent_PhobosInitiatives : GameComponent
     public const int PassOffset = 2333;
 
     List<PhobosInitiativeBook> books = new();
+    // The tick this world's first choice could be looked at (Framework 0.860.0), or -1: first starts are spread over one least gap from it.
+    int began = -1;
+
+    // Actors whose facts were not at hand on their day, looked at again the next. Not saved: a load asks them again on their next day.
+    readonly HashSet<int> askAgain = new();
 
     // The books by actor ID. Not saved: worked out again from books at load and as books are added.
     readonly Dictionary<int, PhobosInitiativeBook> byActor = new();
@@ -196,6 +204,7 @@ public sealed class GameComponent_PhobosInitiatives : GameComponent
     {
         List<PhobosInitiativeDef> all = Choices;
         if (all.Count == 0 && books.Count == 0) return;
+        if (all.Count > 0 && began < 0) began = now;
         int day = now / GenDate.TicksPerDay % InitiativeRule.DaysPerQuadrum;
         int gap = InitiativeRule.LeastGapTicks(InitiativePace.Current, GenDate.TicksPerYear);
         seen.Clear();
@@ -206,7 +215,9 @@ public sealed class GameComponent_PhobosInitiatives : GameComponent
             var actor = new InitiativeActor(town);
             PhobosInitiativeBook? book = BookOf(town.ID);
             if (book?.work != null) MoveOn(actor, book, now);
-            if (all.Count > 0 && InitiativeRule.DayOf(town.ID) == day) Look(actor, book, all, gap, now);
+            // Asked for first, so a town whose day it is does not stay on the list as well.
+            bool again = askAgain.Remove(town.ID);
+            if (all.Count > 0 && (again || InitiativeRule.DayOf(town.ID) == day)) Look(actor, book, all, gap, now);
         }
         for (int i = books.Count - 1; i >= 0; i--)
         {
@@ -246,41 +257,67 @@ public sealed class GameComponent_PhobosInitiatives : GameComponent
 
     void Look(InitiativeActor actor, PhobosInitiativeBook? book, List<PhobosInitiativeDef> all, int gap, int now)
     {
-        if (!InitiativeRule.MayStart(book?.work != null, book?.lastStart ?? -1, now, gap)) return;
+        // Off: nobody starts anything, closing among it.
+        if (book?.work != null || gap < 0) return;
+        int seed = TownKinds.SeedOf(actor.Town), lastStart = book?.lastStart ?? -1;
+        bool due = InitiativeRule.MayStart(false, lastStart, now, gap) && (lastStart >= 0 || now >= InitiativeRule.FirstStart(seed, began, gap));
+        foreach (PhobosInitiativeDef def in all)
+            if ((due || !def.paced) && !Worker(def, w => w.Ready(actor), true))
+            {
+                askAgain.Add(actor.Id);
+                return;
+            }
         scores.Clear();
         lines.Clear();
         foreach (PhobosInitiativeDef def in all)
         {
-            scores.Add(Worker(def, w => w.Score(actor), double.NaN));
+            scores.Add(due || !def.paced ? Worker(def, w => w.Score(actor), double.NaN) : double.NaN);
             lines.Add(def.line);
         }
-        int pick = InitiativeRule.Pick(scores, lines, TownKinds.SeedOf(actor.Town));
-        if (pick < 0)
+        // The best that clears its line and can be paid for: one the purse cannot pay says so, and the next best is tried.
+        bool told = false;
+        PhobosInitiativeDef? chosen = null;
+        PhobosInitiativeWork? work = null;
+        for (int pick = InitiativeRule.Pick(scores, lines, seed); pick >= 0; pick = InitiativeRule.Pick(scores, lines, seed))
         {
-            int best = Best(all);
+            PhobosInitiativeDef def = all[pick];
+            int cost = Math.Max(0, Worker(def, w => w.Cost(actor), int.MaxValue));
+            // Paid from the town's purse (Framework 0.824.0); without a keeper of purses, a choice that costs anything waits, short by all of it.
+            int shortBy = TownPurses.ShortBy(actor.Town, cost);
+            if (shortBy == 0)
+            {
+                // Its words before the silver goes, so a reason can name a gift that paid for it.
+                work = new PhobosInitiativeWork
+                {
+                    choice = def.defName,
+                    subject = Worker(def, w => w.Subject(actor), ""),
+                    level = Math.Max(0, Worker(def, w => w.Level(actor), 0)),
+                    reason = Worker(def, w => w.Why(actor), ""),
+                    startedAt = now,
+                };
+                if (TownPurses.Pay(actor.Town, cost))
+                {
+                    chosen = def;
+                    break;
+                }
+                shortBy = cost;
+            }
+            if (!told) Book(actor, ref book).SayWhyNot(def.defName, Worker(def, w => w.WhyNot(actor), ""), shortBy, now);
+            told = true;
+            scores[pick] = double.NaN;
+        }
+        if (chosen == null || work == null)
+        {
+            int best = told ? -1 : Best(all);
             if (best >= 0 && Worker(all[best], w => w.WhyNot(actor), "") is { Length: > 0 } lacks)
                 Book(actor, ref book).SayWhyNot(all[best].defName, lacks, 0, now);
+            else if (!told) book?.ClearWhyNot(); // Nothing it would do today, so last time's lack no longer holds.
             return;
         }
-        PhobosInitiativeDef chosen = all[pick];
-        book = Book(actor, ref book);
-        // Paid from the town's purse (Framework 0.824.0); without a keeper of purses, a choice that costs anything waits, short by all of it.
-        int shortBy = TownPurses.ShortBy(actor.Town, chosen.cost);
-        if (shortBy > 0 || !TownPurses.Pay(actor.Town, chosen.cost))
-        {
-            book.SayWhyNot(chosen.defName, Worker(chosen, w => w.WhyNot(actor), ""), Math.Max(shortBy, chosen.cost), now);
-            return;
-        }
-        var work = new PhobosInitiativeWork
-        {
-            choice = chosen.defName,
-            level = Math.Max(0, Worker(chosen, w => w.Level(actor), 0)),
-            reason = Worker(chosen, w => w.Why(actor), ""),
-            startedAt = now,
-        };
         work.Reach(chosen.stages[0].key, now);
+        book = Book(actor, ref book);
         book.work = work;
-        book.lastStart = now;
+        if (chosen.paced) book.lastStart = now;
         book.ClearWhyNot();
         Worker(chosen, w => { w.Begin(actor, work); return true; }, true);
     }
@@ -332,6 +369,7 @@ public sealed class GameComponent_PhobosInitiatives : GameComponent
     {
         base.ExposeData();
         Scribe_Collections.Look(ref books, "PhobosInitiatives_Books", LookMode.Deep);
+        Scribe_Values.Look(ref began, "PhobosInitiatives_Began", -1);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         books ??= new List<PhobosInitiativeBook>();
         books.RemoveAll(static each => each == null || each.actor < 0);

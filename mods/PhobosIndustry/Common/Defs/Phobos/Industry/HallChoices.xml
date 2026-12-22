@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What a town may do about its halls of its own accord (D'thorga Industry 0.2.0; docs/development/world-industry-slice-3.md, piece 4). The initiative kit
+       (D'thorga Framework) looks once a quadrum: closing scores before growing, and growing before building. The line and the days are the agent's proposals
+       [A], and tools/EconomyReplay/HallsReplay.cs plays by the same ones: change both. A stage's key is saved: never rename one. -->
+  <Phobos.Framework.Initiatives.PhobosInitiativeDef>
+    <defName>PhobosHallChoice_Build</defName>
+    <label>build a hall</label>
+    <workerClass>Phobos.Industry.Halls.BuildHallWorker</workerClass>
+    <line>0.35</line>
+    <stages>
+      <li><key>plans</key><label>drawing plans</label><days>5</days></li>
+      <li><key>builds</key><label>building</label><days>20</days></li>
+    </stages>
+  </Phobos.Framework.Initiatives.PhobosInitiativeDef>
+  <Phobos.Framework.Initiatives.PhobosInitiativeDef>
+    <defName>PhobosHallChoice_Grow</defName>
+    <label>enlarge a hall</label>
+    <workerClass>Phobos.Industry.Halls.GrowHallWorker</workerClass>
+    <line>1</line>
+    <stages>
+      <li><key>builds</key><label>building</label><days>20</days></li>
+    </stages>
+  </Phobos.Framework.Initiatives.PhobosInitiativeDef>
+  <Phobos.Framework.Initiatives.PhobosInitiativeDef>
+    <defName>PhobosHallChoice_Close</defName>
+    <label>close a hall</label>
+    <workerClass>Phobos.Industry.Halls.CloseHallWorker</workerClass>
+    <line>1</line>
+    <paced>false</paced>
+    <stages>
+      <li><key>winds</key><label>winding down</label><days>5</days></li>
+    </stages>
+  </Phobos.Framework.Initiatives.PhobosInitiativeDef>
+</Defs>

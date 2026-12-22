@@ -43,6 +43,22 @@ class SavedSums(unittest.TestCase):
         # Town 9 has fewer samples than the save has days, so it is left out; town 8 disagrees.
         self.assertEqual((compared, agree), (2, 1))
 
+    def test_a_towns_people_are_read_from_its_middle_quadrum(self):
+        self.assertEqual(replay.saved_people(['t7|0;0;0|900;2000;8000|||', 't8|0||', 'f3|0;0|900|', 't9|0|0;0;0|']), {7: 200})
+
+    def test_a_towns_size_is_that_of_the_nearest_kind_for_its_tech(self):
+        sizes = [replay.town_place(people, 4) for people in (20, 200, 1000, 100000)]
+        self.assertEqual(sizes, sorted(sizes))
+        self.assertEqual((sizes[0], sizes[-1]), (0, 3))
+
+    def test_every_kind_of_hall_is_read_with_its_parents_figures(self):
+        kinds = {kind['key']: kind for kind in replay.hall_kinds([{'family': 'PhobosGoods_Metals', 'workShare': 0.2, 'shares': {'PhobosGoods_Fuels': 1.0}}])}
+        self.assertEqual(len(kinds), 17)
+        for kind in kinds.values():
+            self.assertEqual((len(kind['goods']), len(kind['cost'])), (3, 3))
+        self.assertEqual(kinds['PhobosHall_Tannery']['inputs']['PhobosGoods_AnimalGoods'], 0.7)
+        self.assertEqual(kinds['PhobosHall_Foundry']['measuredWork'], 0.2)
+
 
 class Routes(unittest.TestCase):
     ROWS = [['PhobosRadio_GroundRoutes/li/faction', 'Faction_3'], ['PhobosRadio_GroundRoutes/li/fromTown', 'WorldObject_7'],

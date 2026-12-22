@@ -231,4 +231,17 @@ public class GazetteRuleTests
         Assert.Equal(4, old.number);
         Assert.Empty(old.wanted);
     }
+
+    [Fact]
+    public void AnIssueTellsTheThreeNearestHallsAndCountsTheRest()
+    {
+        static GazetteStory Hall(int day, double away, string town) => new(GazetteKind.HallOpened, day, town, "words", true, 100, 0, away);
+        var facts = new List<GazetteStory> { Hall(3, 40, "far"), Hall(4, 5, "near"), Hall(5, 20, "mid"), Hall(6, 90, "farthest"), Hall(6, 10, "next"), Hall(30, 1, "later"),
+            new(GazetteKind.Death, 4, "Ada", "", true, 0, 1, 0) };
+        List<GazetteStory> kept = GazetteRule.FewHalls(facts, 0, 15);
+        Assert.Equal(new[] { "near", "next", "mid" }, kept.Where(f => f.Kind == GazetteKind.HallOpened).Select(f => f.Subject));
+        Assert.Equal(2, kept.Single(f => f.Kind == GazetteKind.HallsMore).Figure);
+        Assert.Contains(kept, f => f.Kind == GazetteKind.Death);
+        Assert.DoesNotContain(GazetteRule.FewHalls(facts.Take(2).ToList(), 0, 15), f => f.Kind == GazetteKind.HallsMore);
+    }
 }

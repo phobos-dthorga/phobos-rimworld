@@ -66,4 +66,16 @@ public class PurseRuleTests
         Assert.Equal(800, PurseRule.ShortBy(-10, 800));
         Assert.Equal(0, PurseRule.ShortBy(0, 0));
     }
+
+    [Fact]
+    public void ATownsOwnSilverIsSpentBeforeAGift()
+    {
+        Assert.Equal(300, PurseRule.GivenAfter(500, 300, 200), 6);
+        Assert.Equal(100, PurseRule.GivenAfter(500, 300, 400), 6);
+        Assert.Equal(0, PurseRule.GivenAfter(500, 300, 500), 6);
+        Assert.True(PurseRule.NeedsGift(500, 300, 400));
+        Assert.False(PurseRule.NeedsGift(500, 300, 200));
+        Assert.False(PurseRule.NeedsGift(500, 300, 600));
+        Assert.False(PurseRule.NeedsGift(500, 0, 400));
+    }
 }

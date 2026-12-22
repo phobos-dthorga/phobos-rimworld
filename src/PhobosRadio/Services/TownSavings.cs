@@ -259,9 +259,16 @@ public static class TownSavings
         return nearest == null ? null : (nearest, false, false);
     }
 
+    /// <summary>A gift's worth, however it came: silver towards a radio, and a share of it to the town's purse for works (Radio 0.543.0).</summary>
+    internal static void Gifted(Settlement town, double value)
+    {
+        Given(town, value);
+        GameComponent_PhobosWorksPurses.Current?.Gift(town, value);
+    }
+
     /// <summary>A gift by drop pod, airdrop or supply run, before the game takes it.</summary>
     internal static void FromGift(List<ActiveTransporterInfo> pods, Settlement town) =>
-        Given(town, WithoutSets(town, pods.SelectMany(static pod => pod.innerContainer).Where(static thing => thing is not Pawn).Select(static thing => (KindOf(thing), thing.stackCount, thing.MarketValue)).ToList(), gift: true));
+        Gifted(town, WithoutSets(town, pods.SelectMany(static pod => pod.innerContainer).Where(static thing => thing is not Pawn).Select(static thing => (KindOf(thing), thing.stackCount, thing.MarketValue)).ToList(), gift: true));
 
     // ---- What its card says, and what gifts are for ----
 
@@ -338,7 +345,7 @@ public static class TownTradePatch
         if (!__result || __state is not { Town.Destroyed: false } deal) return;
         // A set sold to a visitor is their trade goods; one brought to a town goes up there.
         double value = deal.Away ? TownSavings.WithoutSets(deal.Town, deal.ToThem, deal.Gift) : deal.ToThem.Sum(static each => (double)each.Count * each.Worth);
-        if (deal.Gift) TownSavings.Given(deal.Town, value);
+        if (deal.Gift) TownSavings.Gifted(deal.Town, value);
         else TownSavings.Traded(deal.Town, value + deal.ToUs, deal.Away, deal.BySea);
     }
 }

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The kinds of hall a town may build inside its walls (D'thorga Industry 0.2.0; docs/development/world-industry-slice-3.md, piece 4). Every figure is
+       the agent's proposal [A], set with python scripts/economy-replay.py, for the owner to revise.
+         family      the goods family it makes (a PhobosGoodsFamilyDef). Crops, timber, animal goods and salvage have no hall: they come from the land.
+         leastPlace  the smallest town that holds one; leastTech the least tech level (none given: any).
+         goods       the worth in silver of what it turns out a quadrum with all its inputs, small, medium and large.
+         cost        what a town pays from its purse to reach each size from the one before.
+         workShare   the share of its goods' worth its work adds, only where the game's recipes give none or none worth the name; else theirs is used.
+         inputs      what it is made from, as shares, only where the recipes' own would mislead; else theirs is used. -->
+  <Phobos.Industry.PhobosHallKindDef Name="PhobosHallKindBase" Abstract="True">
+    <leastPlace>Village</leastPlace>
+    <goods><li>250</li><li>600</li><li>1200</li></goods>
+    <cost><li>200</li><li>500</li><li>1000</li></cost>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_PreservingHouse</defName>
+    <label>preserving house</label>
+    <description>Cooks, dries, salts and tins food so that it keeps, and can be carried to where it is wanted.</description>
+    <family>PhobosGoods_Meals</family>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_Brewhouse</defName>
+    <label>brewhouse</label>
+    <description>Brews, distils and cures: drink, smoke and stronger things.</description>
+    <family>PhobosGoods_DrinkAndDrugs</family>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_MasonsYard</defName>
+    <label>mason's yard</label>
+    <description>Cuts stone, burns brick and melts glass.</description>
+    <family>PhobosGoods_Stone</family>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_Joinery</defName>
+    <label>joinery</label>
+    <description>Makes furniture, and the finer things a home is glad of.</description>
+    <family>PhobosGoods_FurnitureArtBooks</family>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_Tannery</defName>
+    <label>tannery</label>
+    <description>Turns raw hides into leather, with bark and salts.</description>
+    <family>PhobosGoods_FibreAndLeather</family>
+    <workShare>0.15</workShare>
+    <inputs>
+      <li><family>PhobosGoods_AnimalGoods</family><share>0.7</share></li>
+      <li><family>PhobosGoods_Timber</family><share>0.15</share></li>
+      <li><family>PhobosGoods_Chemicals</family><share>0.15</share></li>
+    </inputs>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_WeavingMill</defName>
+    <label>weaving mill</label>
+    <description>Spins and weaves cotton and wool into cloth.</description>
+    <family>PhobosGoods_FibreAndLeather</family>
+    <leastPlace>Town</leastPlace>
+    <workShare>0.15</workShare>
+    <inputs>
+      <li><family>PhobosGoods_Crops</family><share>0.75</share></li>
+      <li><family>PhobosGoods_AnimalGoods</family><share>0.25</share></li>
+    </inputs>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_Foundry</defName>
+    <label>foundry</label>
+    <description>Melts ore and scrap, and casts metal in bars and sheets.</description>
+    <family>PhobosGoods_Metals</family>
+    <leastPlace>Town</leastPlace>
+    <leastTech>Medieval</leastTech>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_FuelWorks</defName>
+    <label>fuel works</label>
+    <description>Burns timber to charcoal, and draws fuel from crops and fats.</description>
+    <family>PhobosGoods_Fuels</family>
+    <leastPlace>Town</leastPlace>
+    <leastTech>Medieval</leastTech>
+    <workShare>0.15</workShare>
+    <inputs>
+      <li><family>PhobosGoods_Timber</family><share>0.5</share></li>
+      <li><family>PhobosGoods_Crops</family><share>0.3</share></li>
+      <li><family>PhobosGoods_AnimalGoods</family><share>0.2</share></li>
+    </inputs>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_ChemicalWorks</defName>
+    <label>chemical works</label>
+    <description>Makes acids, salts, explosives and the other things that trades quietly depend on.</description>
+    <family>PhobosGoods_Chemicals</family>
+    <leastPlace>Town</leastPlace>
+    <leastTech>Industrial</leastTech>
+    <workShare>0.15</workShare>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_TailorsHall</defName>
+    <label>tailors' hall</label>
+    <description>Cuts and sews clothes, for work and for weather.</description>
+    <family>PhobosGoods_Clothing</family>
+    <leastPlace>Town</leastPlace>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_Apothecary</defName>
+    <label>apothecary</label>
+    <description>Makes up medicines and dressings.</description>
+    <family>PhobosGoods_Medicine</family>
+    <leastPlace>Town</leastPlace>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_Armoury</defName>
+    <label>armoury</label>
+    <description>Beats and fits armour, from plate to modern vests.</description>
+    <family>PhobosGoods_Armour</family>
+    <leastPlace>Town</leastPlace>
+    <leastTech>Medieval</leastTech>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_Gunsmith</defName>
+    <label>gunsmith</label>
+    <description>Makes and mends firearms, and loads their ammunition.</description>
+    <family>PhobosGoods_Weapons</family>
+    <leastPlace>Town</leastPlace>
+    <leastTech>Industrial</leastTech>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_MachineShop</defName>
+    <label>machine shop</label>
+    <description>Turns, mills and fits the parts that larger machines are built from.</description>
+    <family>PhobosGoods_Parts</family>
+    <leastPlace>Town</leastPlace>
+    <leastTech>Industrial</leastTech>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_EngineeringWorks</defName>
+    <label>engineering works</label>
+    <description>Builds whole machines, from stoves to generators.</description>
+    <family>PhobosGoods_Machines</family>
+    <leastPlace>LargeTown</leastPlace>
+    <leastTech>Industrial</leastTech>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_ComponentWorks</defName>
+    <label>component works</label>
+    <description>Makes the small, exact pieces that every machine needs.</description>
+    <family>PhobosGoods_Components</family>
+    <leastPlace>LargeTown</leastPlace>
+    <leastTech>Industrial</leastTech>
+  </Phobos.Industry.PhobosHallKindDef>
+  <Phobos.Industry.PhobosHallKindDef ParentName="PhobosHallKindBase">
+    <defName>PhobosHall_ProstheticsWorkshop</defName>
+    <label>prosthetics workshop</label>
+    <description>Builds artificial limbs and organs, a few at a time and with great care.</description>
+    <family>PhobosGoods_BodyParts</family>
+    <leastPlace>City</leastPlace>
+    <leastTech>Industrial</leastTech>
+  </Phobos.Industry.PhobosHallKindDef>
+</Defs>

@@ -360,10 +360,17 @@ public sealed class IndustryDeals
     /// </summary>
     public List<IndustryDeal> EndOutside(Func<string, bool> inReach)
     {
+        List<IndustryDeal> ended = End(deal => !inReach(deal.buyer) || !inReach(deal.seller));
+        pending.RemoveAll(due => !inReach(due.Buyer));
+        return ended;
+    }
+
+    /// <summary>Ends the deals named, as no fault: no failure counted and no shortage passed on (Framework 0.860.0). Answers those ended.</summary>
+    public List<IndustryDeal> End(Func<IndustryDeal, bool> which)
+    {
         var ended = new List<IndustryDeal>();
         for (int i = 0; i < deals.Count; i++)
-            if (!inReach(deals[i].buyer) || !inReach(deals[i].seller)) { ended.Add(deals[i]); deals.RemoveAt(i--); }
-        pending.RemoveAll(due => !inReach(due.Buyer));
+            if (which(deals[i])) { ended.Add(deals[i]); deals.RemoveAt(i--); }
         return ended;
     }
 

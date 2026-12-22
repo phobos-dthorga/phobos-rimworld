@@ -4,12 +4,14 @@
   <name>D'thorga Industry</name>
   <author>Phobos A. D'thorga</author>
   <url>https://github.com/phobos-dthorga/phobos-rimworld</url>
-  <modVersion>0.1.1</modVersion>
+  <modVersion>0.2.0</modVersion>
   <description>Manufacturing, trade and enterprise across a living world.
 
-Towns of the world will look at what they make and need, and now and then build, grow or close a hall of their own (a tannery, a foundry, a gunsmith), paid for from their own purse, always with a reason you can read.
+Towns of the world look at what they make and need, and now and then build, enlarge or close a hall of their own (a tannery, a foundry, a gunsmith), paid for from their own purse, always with a reason you can read. Your gifts help a town pay.
 
-This first version is only the mod's frame: it adds nothing to a colony yet, and changes nothing in play. The towns' halls come in the versions after it.
+Read about it on the Ledger's Industry page, on the world map, in the radio log and in your colony's newspaper. Give it a year or two: towns save up first.
+
+Safe to add to a running colony, and safe to remove.
 
 Needs D'thorga Framework and D'thorga Signals and Society.
 

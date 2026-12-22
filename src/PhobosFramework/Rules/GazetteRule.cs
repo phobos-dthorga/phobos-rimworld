@@ -35,6 +35,13 @@ public enum GazetteKind
     Sky,
     /// <summary>A World War's prelude, its start or its end (Radio 0.428.0; WW11): its stage is the story's key, its sides the subject and detail.</summary>
     War,
+    /// <summary>A town's hall opened, grew, closed, or works short of its inputs (Radio 0.543.0; world industry IN46): its detail is the whole sentence, its figure how far away it is.</summary>
+    HallOpened,
+    HallGrew,
+    HallClosed,
+    HallShort,
+    /// <summary>How many more halls' stories there were than an issue prints: its figure.</summary>
+    HallsMore,
 }
 
 /// <summary>Where on the page a story is printed (GZ5).</summary>
@@ -301,6 +308,23 @@ public static class GazetteRule
     /// </summary>
     public static GazetteTotals Since(GazetteTotals was, GazetteTotals now) => new(
         Gained(was.RealGrowth, now.RealGrowth), Gained(was.OrdinaryGrowth, now.OrdinaryGrowth), Gained(was.FrostLost, now.FrostLost));
+
+    /// <summary>The most stories of towns' halls an issue prints (the owner, card wi3-gazette, 18 Dec 2026: "at most three hall stories an issue").</summary>
+    public const int HallStories = 3;
+
+    /// <summary>
+    /// The period's facts with its hall stories held to <see cref="HallStories"/>: the nearest first (by their figure, the way from home), then the later,
+    /// and the rest told as one count.
+    /// </summary>
+    public static List<GazetteStory> FewHalls(IReadOnlyList<GazetteStory> facts, int fromDay, int toDay)
+    {
+        static bool Hall(GazetteStory f) => f.Kind is GazetteKind.HallOpened or GazetteKind.HallGrew or GazetteKind.HallClosed or GazetteKind.HallShort;
+        List<GazetteStory> halls = facts.Where(f => Hall(f) && f.Day >= fromDay && f.Day < toDay).OrderBy(static f => f.Figure).ThenByDescending(static f => f.Day)
+            .ThenBy(static f => f.Subject, StringComparer.Ordinal).ThenBy(static f => f.Detail, StringComparer.Ordinal).ToList();
+        List<GazetteStory> kept = facts.Where(static f => !Hall(f)).Concat(halls.Take(HallStories)).ToList();
+        if (halls.Count > HallStories) kept.Add(new GazetteStory(GazetteKind.HallsMore, halls.Max(static f => f.Day), "", "", true, 0, 0, halls.Count - HallStories));
+        return kept;
+    }
 
     static double Gained(double was, double now) => now >= was ? now - was : now;
 

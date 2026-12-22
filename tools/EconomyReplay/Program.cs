@@ -232,7 +232,8 @@ public static class Program
     {
         var measured = towns.Where(town => town.Values.Count > period && !double.IsNaN(town.Values[period]))
             .Select(town => (town.Key, town.Place.Output, PeopleLeavingRule.People(town.Place, (int)At(town, "people", period, f.peopleUnknown)))).ToList();
-        var answer = industry.Turn(period, measured, f, out var felt);
+        var verdicts = towns.ToDictionary(static town => town.Key, static town => town.Place.run.Verdict);
+        var answer = industry.Turn(period, measured, f, out var felt, verdicts);
         var byKey = towns.ToDictionary(static town => town.Key);
         int? IdOf(string key) => byKey.TryGetValue(key, out Town? other) ? other.Id : null;
         foreach (var each in felt)

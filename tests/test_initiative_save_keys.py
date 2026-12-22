@@ -17,12 +17,12 @@ LEDGER = FOLDER / 'GameComponent_PhobosInitiatives.cs'
 DEF = FOLDER / 'PhobosInitiativeDef.cs'
 LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+\s*,\s*"(\w+)"')
 
-# Framework 0.820.0. Never to change.
-LEDGER_KEYS = {'PhobosInitiatives_Books'}
+# Framework 0.820.0, with PhobosInitiatives_Began and PhobosInitiativeSubject added in 0.860.0. Never to change.
+LEDGER_KEYS = {'PhobosInitiatives_Books', 'PhobosInitiatives_Began'}
 BOOK_KEYS = {'PhobosInitiativeActor', 'PhobosInitiativeWork', 'PhobosInitiativeLastStart', 'PhobosInitiativeLastChoice',
              'PhobosInitiativeLastReason', 'PhobosInitiativeLastEnded', 'PhobosInitiativeLastFinished', 'PhobosInitiativeWhyNotChoice',
              'PhobosInitiativeWhyNot', 'PhobosInitiativeShortBy', 'PhobosInitiativeWhyNotAt'}
-WORK_KEYS = {'PhobosInitiativeChoice', 'PhobosInitiativeStage', 'PhobosInitiativeSince', 'PhobosInitiativeLevel', 'PhobosInitiativeReason',
+WORK_KEYS = {'PhobosInitiativeChoice', 'PhobosInitiativeSubject', 'PhobosInitiativeStage', 'PhobosInitiativeSince', 'PhobosInitiativeLevel', 'PhobosInitiativeReason',
              'PhobosInitiativeStartedAt', 'PhobosInitiativeStages', 'PhobosInitiativeStageTicks'}
 THREAT_WORDS = re.compile(r'raid|threat|incident|storyteller|attack|assault|siege', re.I)
 FIELD = re.compile(r'(?m)^\s*public\s+(?!static|const|override|abstract|virtual|class|sealed|readonly\s+struct)[\w<>?,\[\] .]+?\s+(\w+)\s*(?:=|;)')

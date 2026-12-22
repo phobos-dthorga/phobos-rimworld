@@ -41,7 +41,7 @@ Generated from the project files by `python scripts/doc-tables.py --write`: chan
 | `PhobosFramework.Vehicles.Outposts` | `mods/PhobosFramework/Mods/VehiclesOutposts/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Outposts`, `Vehicles`, `SmashTools` | no | none |
 | `PhobosFramework.Vehicles.Pipes` | `mods/PhobosFramework/Mods/VehiclesPipes/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `PipeSystem` | no | none |
 | `PhobosFramework.Vehicles.Rimefeller` | `mods/PhobosFramework/Mods/VehiclesRimefeller/` | `PhobosFramework`, `PhobosFramework.Vehicles` | `Vehicles`, `SmashTools`, `Rimefeller` | yes | none |
-| `PhobosIndustry` | `mods/PhobosIndustry/` | `PhobosFramework` | none | no | none |
+| `PhobosIndustry` | `mods/PhobosIndustry/` | `PhobosFramework`, `PhobosRadio` | none | no | none |
 | `PhobosMedical` | `mods/PhobosMedical/` | `PhobosFramework` | `PipeSystem` | yes | `PhobosMedical.Rules.Tests` |
 | `PhobosMedical.Hygiene` | `mods/PhobosMedical/Mods/DubsBadHygiene/` | `PhobosMedical`, `PhobosFramework.Hygiene` | `BadHygiene` | yes | none |
 | `PhobosMedical.UsefulMarks` | `mods/PhobosMedical/Mods/UsefulMarks/` | `PhobosMedical` | `UsefulColonistBar` | no | none |

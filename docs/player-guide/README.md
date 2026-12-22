@@ -27,7 +27,7 @@ requirements and every setting and figure; its changelog says what changed and w
 
 ## The mods
 
-Ten mods. **Needs** is what must be switched on with it, or the mod does not work.
+Eleven mods. **Needs** is what must be switched on with it, or the mod does not work.
 
 | Mod | What it does | Needs | Chapter |
 | --- | --- | --- | --- |
@@ -41,6 +41,7 @@ Ten mods. **Needs** is what must be switched on with it, or the mod does not wor
 | [D'thorga Weather] | A barometer and a weather screen that tell the days ahead with honest odds, and frost the evening before | D'thorga Framework | [Weather] |
 | [D'thorga Water Tap] | Bottled water kept ready, refilled from your water towers | D'thorga Framework, Dubs Bad Hygiene | [Water tap] |
 | [D'thorga Signals and Society] | Hand-held radios and a base station; distance, walls and hills decide if calls get through | D'thorga Framework, VEF | [Radio] (twelve chapters) |
+| [D'thorga Industry](../../mods/PhobosIndustry/README.md) | The world's towns build, enlarge and close halls of their own, for reasons you can read | D'thorga Framework, D'thorga Signals and Society | [Towns' own halls](radio-towns.md#towns-own-halls) |
 
 VF is Vehicle Framework, VEF Vanilla Expanded Framework and VFE - Factory Vanilla Furniture Expanded - Factory. **The full
 list of what each mod needs, loads after and works with** is [in getting started](getting-started.md#what-each-mod-needs), made

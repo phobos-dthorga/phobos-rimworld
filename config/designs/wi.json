@@ -317,6 +317,20 @@
             "src/PhobosFramework/Rules/HallRule.cs",
             "src/PhobosFramework/WorldMap/IndustryHalls.cs",
             "src/PhobosRadio/Services/LivingEconomy/WorldIndustry.cs"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Industry",
+              "version": "0.2.0"
+            },
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.860.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.543.0"
+            }
           ]
         },
         {
@@ -330,6 +344,20 @@
             "src/PhobosRadio/UI/IndustryPage.cs",
             "src/PhobosRadio/Services/Gazette/Gazette.cs",
             "mods/PhobosIndustry/Common/Languages/"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Industry",
+              "version": "0.2.0"
+            },
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.860.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.543.0"
+            }
           ]
         },
         {
@@ -342,16 +370,27 @@
           "touches": [
             "src/PhobosIndustry/",
             "src/PhobosRadio/UI/IndustryPage.cs"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Industry",
+              "version": "0.2.0"
+            },
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.860.0"
+            },
+            {
+              "mod": "D'thorga Signals and Society",
+              "version": "0.543.0"
+            }
           ]
         },
         {
           "id": "wi-s3.7",
           "name": "The record's piece 0: the mod's frame, D'thorga Industry 0.1.0",
-          "touches": [
-            "src/PhobosIndustry/",
-            "mods/PhobosIndustry/",
-            "config/products.json"
-          ]
+          "state": "merged",
+          "into": "wi-s3.0"
         }
       ],
       "touches": [

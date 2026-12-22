@@ -14,6 +14,18 @@ public abstract class InitiativeWorker
     /// <summary>How much the actor wants this choice now, from facts already kept. Below the Def's line it waits.</summary>
     public abstract double Score(InitiativeActor actor);
 
+    /// <summary>
+    /// Whether the facts it scores from are at hand yet (Framework 0.860.0): some are worked out again after a load, over a day. While they are not, nothing
+    /// is scored, and the actor is asked again the next day instead of waiting for the next quadrum.
+    /// </summary>
+    public virtual bool Ready(InitiativeActor actor) => true;
+
+    /// <summary>What it costs this actor now, in silver (Framework 0.860.0): the Def's <see cref="PhobosInitiativeDef.cost"/>, unless what it would do sets it.</summary>
+    public virtual int Cost(InitiativeActor actor) => def.cost;
+
+    /// <summary>What the work is about, by a key the worker knows (a hall's kind; Framework 0.860.0): kept with the work and saved, so never a label.</summary>
+    public virtual string Subject(InitiativeActor actor) => "";
+
     /// <summary>The level of work it would start at (a hall's size), 0 for the first. Each stage takes its <see cref="PhobosInitiativeStage.daysPerLevel"/> more for each.</summary>
     public virtual int Level(InitiativeActor actor) => 0;
 

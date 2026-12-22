@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PURSE = ROOT / 'src' / 'PhobosRadio' / 'Services' / 'LivingEconomy' / 'WorksPurse.cs'
 LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+\s*,\s*"(\w+)"')
 
-# Signals and Society 0.532.0. Never to change.
-KEYS = {'PhobosWorksPurses_Lines', 'PhobosWorksPurses_FilledFor'}
+# Signals and Society 0.532.0, with PhobosWorksPurses_Given added in 0.543.0. Never to change.
+KEYS = {'PhobosWorksPurses_Lines', 'PhobosWorksPurses_FilledFor', 'PhobosWorksPurses_Given'}
 
 
 class WorksPurseSaveKeys(unittest.TestCase):

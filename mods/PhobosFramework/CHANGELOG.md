@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.860.0] - 2026-12-22 - Draft
+
+The Framework's half of towns' halls (slice wi-s3.4, slice wi-s3.5 and slice wi-s3.6; docs/development/world-industry-slice-3.md). Nothing here acts without
+D'thorga Industry. No setting is added, removed or given a new default.
+
+### Added
+
+- **What D'thorga Industry's halls in towns work by**: how a hall uses up goods and makes dearer ones, when a town builds, enlarges or closes
+  one, and how a gift helps it pay. Nothing changes without that mod.
+
+### For modders
+
+- **An initiative's worker** can say it is not ready yet (asked again the next day), set its own cost, and name the subject of its work; **paced**
+  set to false on a PhobosInitiativeDef lets a choice start without waiting for the least gap.
+- **Towns' first works are spread** over one least gap, so a mod added to a world does not set every town building at once.
+- **IndustryHalls** is the contract for a mod that keeps towns' halls.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.859.0] - 2026-12-22 - Draft
 
 The owner's card ch-ammonia-leak of 22 Dec 2026, "Yes, always" (docs/development/tank-farm.md, "Ammonia poisons the air"). That letting a gas out by its button poisons too is the agent's choice. No setting is added, removed or given a new default.

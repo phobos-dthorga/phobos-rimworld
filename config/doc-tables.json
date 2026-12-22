@@ -211,6 +211,19 @@
       "options": {
         "game": "rimworld",
         "sources": [
+          "src/PhobosIndustry"
+        ],
+        "mod": "mods/PhobosIndustry",
+        "listedIn": "mods/PhobosIndustry/README.md"
+      },
+      "name": "settings-PhobosIndustry"
+    },
+    {
+      "doc": "docs/development/settings-reference.md",
+      "kind": "mod-settings",
+      "options": {
+        "game": "rimworld",
+        "sources": [
           "src/PhobosSubmarines"
         ],
         "mod": "mods/PhobosSubmarines",

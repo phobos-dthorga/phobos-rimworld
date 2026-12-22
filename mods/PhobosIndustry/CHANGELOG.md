@@ -4,6 +4,37 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22 - Draft
+
+Pieces 4 to 6 of world industry's slice 3 (slice wi-s3.4, slice wi-s3.5 and slice wi-s3.6; docs/development/world-industry-slice-3.md), on the
+owner's go for the slice of 20 Dec 2026 and their answers of 18 Dec 2026. With them slice wi-s3 is whole. The kinds of hall, their
+figures and every text are agent-authored, held for the owner's review. Two settings are new, both under Towns act: Towns build halls (on)
+and How busy towns are (Ordinary).
+
+### Added
+
+- **Towns build halls of their own.** Other people's towns save up and build a tannery, a foundry, a gunsmith or one of fourteen other
+  halls inside their walls, where they have the makings and somebody near wants the goods. The town then offers more of them and wants
+  more of what they are made from. A village has room for one hall, a town for two and a city for three.
+- **Halls grow, slow down and close.** One that does well for three quadrums is made larger, up to twice. One short of its makings works
+  at a part of its strength. One that has too little to work with, or sells hardly anything, for three quadrums is closed.
+- **Every reason can be read.** The Ledger's Industry page shows a town's halls, why each opened, what it is at work on and what it would
+  build but cannot, with the silver it is short. The world map gives one line for the town you select. The radio log and your colony's
+  newspaper tell of halls in towns you have heard from.
+- **Your gifts help a town build.** A quarter of a gift's worth goes to its works. When it could not have paid without you, its reason
+  names your colony.
+- **Two settings**: Towns build halls (on), and How busy towns are (Ordinary: one work in two years at most for each town). The setup
+  wizard asks both.
+
+### For modders
+
+- **A PhobosHallKindDef adds a kind of hall** in XML alone: the goods it makes, the least town for it, and what it turns out and costs at each size.
+
+### Save compatibility
+
+- **Safe to add to a running colony, and safe to remove.** Without the mod the halls are gone, the deals that hung on them end as nobody's
+  fault, and their towns take that quadrum as usual, so none falls on hard times for it.
+
 ## [0.1.1] - 2026-12-22 - Draft
 
 The owner's pick of 22 Dec 2026: the mod's painted scene, made locally. No setting is new or changed.

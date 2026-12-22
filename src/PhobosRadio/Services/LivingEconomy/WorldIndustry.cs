@@ -21,6 +21,11 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
     internal int doneFor = -1, passFor = -1, step;
     List<string> usualKeys = new(), usualLines = new(), dealLines = new(), pendingLines = new(), priceKeys = new(), priceLines = new(), broughtKeys = new(),
         broughtLines = new(), heardKeys = new(), heardLines = new();
+    /// <summary>
+    /// The towns that had halls in the last quadrum worked out, with the families those made and used (Radio 0.543.0): saved, so that with the mod that
+    /// keeps halls removed, the next pass ends what hung on them without a slump. One line a town, "key=family;family".
+    /// </summary>
+    internal List<string> hallTowns = new();
 
     public GameComponent_PhobosIndustry(Game game)
     {
@@ -68,8 +73,10 @@ public sealed class GameComponent_PhobosIndustry : GameComponent
         // Ledger's Industry page reads the same after a load. An older save has none: the page fills again as towns are heard of.
         Scribe_Collections.Look(ref heardKeys!, "PhobosIndustry_HeardTowns", LookMode.Value);
         Scribe_Collections.Look(ref heardLines!, "PhobosIndustry_Heard", LookMode.Value);
+        Scribe_Collections.Look(ref hallTowns!, "PhobosIndustry_HallTowns", LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
+            hallTowns ??= new List<string>();
             world.Usual.Clear();
             for (int i = 0; i < System.Math.Min(usualKeys?.Count ?? 0, usualLines?.Count ?? 0); i++)
                 if (!string.IsNullOrEmpty(usualKeys![i])) world.Usual[usualKeys[i]] = GoodsUsual.FromLine(usualLines![i]);
@@ -128,6 +135,8 @@ public static class WorldIndustry
     static readonly Dictionary<string, Settlement> towns = new();
     static readonly Dictionary<string, IndustryHeard> heard = new();
     static World? session;
+    // The tick this session's first hour came, and how many towns' ground the last sum knew: both worked out again after a load.
+    static int sessionFrom, groundSummed;
 
     /// <summary>Raised when what the Ledger's Industry page shows changes, so it rebuilds only then.</summary>
     public static int Version { get; private set; }
@@ -139,6 +148,8 @@ public static class WorldIndustry
     internal static void NewGame()
     {
         session = null;
+        groundSummed = 0;
+        TownWorksNews.NewGame();
         ground.Clear();
         ways.Clear();
         factions.Clear();
@@ -197,6 +208,7 @@ public static class WorldIndustry
         if (session != Find.World)
         {
             session = Find.World;
+            sessionFrom = Find.TickManager.TicksGame;
             ground.Clear();
             ways.Clear();
             // What was heard stays (Radio 0.525.0): it was emptied as the game's store was made, and a load has filled it from the save since.
@@ -219,6 +231,87 @@ public static class WorldIndustry
         }
     }
 
+    // ---- Halls inside towns (slice 3, piece 4; Radio 0.543.0) ----
+
+    /// <summary>Which towns' halls the next pass must know of, in case the mod that keeps them is gone by then.</summary>
+    static void KeepHallTowns(GameComponent_PhobosIndustry store)
+    {
+        store.hallTowns.Clear();
+        IReadOnlyList<GoodsFamilyFigures> families = GoodsFamilies.Figures;
+        foreach (KeyValuePair<string, IndustryTownSums> each in store.world.Sums)
+            if (each.Value.Halls is { } halls)
+                store.hallTowns.Add(each.Key + "=" + string.Join(";", families.Where((_, i) => halls.Wants[i] > 0.0 || halls.Made[i] > 0.0).Select(static f => f.Key)));
+    }
+
+    /// <summary>
+    /// Halls gone all at once because the mod that kept them is (IN13): the deals that hung on them end as nobody's fault, and their towns take this
+    /// quadrum as their usual, so taking the mod out brings no hard times.
+    /// </summary>
+    static void ForgetHalls(GameComponent_PhobosIndustry store)
+    {
+        if (IndustryHalls.Kept || store.hallTowns.Count == 0) return;
+        var touched = new Dictionary<string, HashSet<string>>(System.StringComparer.Ordinal);
+        foreach (string line in store.hallTowns)
+            if (line.IndexOf('=') is > 0 and int at) touched[line.Substring(0, at)] = new HashSet<string>(line.Substring(at + 1).Split(';'), System.StringComparer.Ordinal);
+        int ended = store.world.ForgetHalls(touched).Count;
+        store.hallTowns.Clear();
+        Logger.Info($"No mod keeps towns' halls any more: {touched.Count} towns take this quadrum as their usual, and {ended} deals that hung on their halls ended.");
+        if (Seen.Wants("radio.halls-forgotten", null))
+            Seen.Note("radio.halls-forgotten", null, touched.Count + " towns", null, new[] { new KeyValuePair<string, double>("deals", ended) });
+    }
+
+    /// <summary>What each town's halls did, handed to the mod that keeps them, once the quadrum's deals are delivered.</summary>
+    static void HallsRan(GameComponent_PhobosIndustry store)
+    {
+        if (!IndustryHalls.Kept) return;
+        store.world.SellHalls(GoodsFamilies.Figures, GoodsFamilies.WorthPerKg);
+        var runs = new Dictionary<int, HallsRun>();
+        foreach (KeyValuePair<string, IndustryTownSums> each in store.world.Sums)
+            if (each.Value.Halls is { } halls && towns.TryGetValue(each.Key, out Settlement? town)) runs[town.ID] = halls;
+        TownWorksNews.Quadrum();
+        IndustryHalls.Ran(store.passFor, runs);
+    }
+
+    /// <summary>
+    /// The book settled and whole, for a town to weigh a hall by: every town's sums with its ground, and the partner lists; null while they are not at
+    /// hand, as on the first day after a load, while the ground sheets are worked out again (with Realistic Ore Generation, whose sheets come one an hour,
+    /// that day is all it waits: a town's ground not yet known counts as ordinary). Asked once a day; after a load it sums the towns again once more,
+    /// learning nothing.
+    /// </summary>
+    public static IndustryWorld? Settled()
+    {
+        if (GameComponent_PhobosIndustry.Current is not { step: 0 } store || Book() is not { } world) return null;
+        int known = 0;
+        bool cold = false;
+        foreach (Settlement town in towns.Values)
+            if (ground.ContainsKey(town.ID)) known++;
+            else cold = true;
+        if (cold && (!RealisticOres.Active || Find.TickManager.TicksGame - sessionFrom < GenDate.TicksPerDay)) return null;
+        if (known > groundSummed) Sum(store, learn: false);
+        world.UpdatePartners(Hostile, Way, Relations(), DealFigures);
+        return world;
+    }
+
+    /// <summary>A town's ground factors by family, as its sums use them, or null while they are not known.</summary>
+    public static IReadOnlyList<double>? GroundOf(Settlement town) => ground.TryGetValue(town.ID, out double[]? factors) ? factors : null;
+
+    /// <summary>The deals' figures (the rules Def's <c>industryDeals</c>), for what weighs the book as the settling does.</summary>
+    public static IndustryDealFigures DealRules => DealFigures;
+
+    /// <summary>The seller whose deal of a family with a town broke last quadrum, or null: why a hall there is short of it.</summary>
+    public static Settlement? BrokeWith(Settlement town, string family)
+    {
+        if (GameComponent_PhobosIndustry.Current is not { } store) return null;
+        string key = LivingEconomy.KeyOf(town);
+        foreach ((IndustryDeal deal, DealBreak _) in BrokenLately(store.world))
+            if (deal.buyer == key && deal.family == family && SettlementOf(deal.seller) is { } seller) return seller;
+        return null;
+    }
+
+    /// <summary>What a selected town's pane says of its works (the owner, card wi3-reasons-shown): only for a town the colony has heard from.</summary>
+    internal static string? MapLine(Settlement town) =>
+        IndustryHalls.Kept && Enabled && LivingEconomy.Counts(town) && LivingEconomy.Known(town) ? IndustryHalls.MapLine(town) : null;
+
     static void Step(GameComponent_PhobosIndustry store, GameComponent_PhobosEconomy economy)
     {
         IndustryWorld world = store.world;
@@ -227,7 +320,9 @@ public static class WorldIndustry
         switch (store.step)
         {
             case 1:
+                ForgetHalls(store);
                 Sum(store, learn: true);
+                KeepHallTowns(store);
                 store.step = 2;
                 break;
             case 2:
@@ -245,6 +340,7 @@ public static class WorldIndustry
             default:
                 IndustryDelivered delivered = world.Deliver(Hostile, Embargo, store.passFor, LivingEconomy.F, DealFigures);
                 TellBroken(delivered);
+                HallsRan(store);
                 GoodsPrices.Build(store);
                 // Slice 2, piece 6 (Radio 0.520.0): what the deals did to each town, felt in its next output, through the economy's one door.
                 LivingEconomy.Felt(economy, world.Felt(GoodsFamilies.Figures, GoodsFamilies.WorthPerKg, TownFigures));
@@ -275,7 +371,7 @@ public static class WorldIndustry
     internal static IndustryTown? TownOf(IndustryWorld world, string key) => world.Towns.Find(town => town.key == key);
 
     /// <summary>The town a key of the book names, as the last sum found it (slice 2, piece 5: which towns a deal's trip goes between), or null.</summary>
-    internal static Settlement? SettlementOf(string key) => towns.TryGetValue(key, out Settlement? town) && !town.Destroyed ? town : null;
+    public static Settlement? SettlementOf(string key) => towns.TryGetValue(key, out Settlement? town) && !town.Destroyed ? town : null;
 
     /// <summary>The deals the last two quadrums' deliveries broke (slice 2, piece 5: a weekly run ends with its deal, and says why).</summary>
     internal static IEnumerable<(IndustryDeal Deal, DealBreak Reason)> BrokenLately(IndustryWorld world) => world.BrokenLast.Concat(world.BrokenBefore);
@@ -301,9 +397,10 @@ public static class WorldIndustry
                 Key = key, Faction = faction, X = at.x, Y = at.y, Z = at.z, Output = place.Output, People = LivingEconomy.PeopleOf(town),
                 // A town of no known kind counts as a town, the middle of the sizes [A].
                 Place = (int)(TownKinds.Of(town)?.Size ?? TownSize.Town), Tech = (int)town.Faction.def.techLevel,
-                Ground = ground.TryGetValue(town.ID, out double[]? factors) ? factors : null,
+                Ground = ground.TryGetValue(town.ID, out double[]? factors) ? factors : null, Halls = IndustryHalls.At(town.ID),
             });
         }
+        groundSummed = facts.Count(static town => town.Ground != null);
         store.world.SumTowns(facts, GoodsFamilies.Figures, GoodsFamilies.WorthPerKg, store.passFor, TownFigures, learn);
     }
 

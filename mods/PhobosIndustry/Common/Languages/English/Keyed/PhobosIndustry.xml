@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D'thorga Industry 0.2.0: towns' halls (docs/development/world-industry-slice-3.md, pieces 4 to 6). The Industry page's own texts are Signals and Society's. -->
+<LanguageData>
+  <PhobosIndustry_SettingsCategory>D'thorga Industry</PhobosIndustry_SettingsCategory>
+  <PhobosIndustry_PageGeneral>General</PhobosIndustry_PageGeneral>
+  <PhobosIndustry_SectionTownsAct>Towns act</PhobosIndustry_SectionTownsAct>
+  <PhobosIndustry_SettingTownsBuildHalls>Towns build halls</PhobosIndustry_SettingTownsBuildHalls>
+  <PhobosIndustry_SettingTownsBuildHallsDesc>Other people's towns build halls inside their walls (a tannery, a foundry, a gunsmith), enlarge those that do well and close those that do badly, paid for from what they put by. Off: halls already standing stay and work, and nothing new is started. Needs world industry, in Signals and Society's settings.</PhobosIndustry_SettingTownsBuildHallsDesc>
+  <PhobosIndustry_SettingHowBusy>How busy towns are</PhobosIndustry_SettingHowBusy>
+  <PhobosIndustry_SettingHowBusyDesc>The least time between one town's new works. A town also needs a good reason, and the silver. Closing a hall does not wait for it.</PhobosIndustry_SettingHowBusyDesc>
+  <PhobosIndustry_PaceOff>Off</PhobosIndustry_PaceOff>
+  <PhobosIndustry_PaceOffDesc>No town builds, enlarges or closes a hall.</PhobosIndustry_PaceOffDesc>
+  <PhobosIndustry_PaceSlow>Slow</PhobosIndustry_PaceSlow>
+  <PhobosIndustry_PaceSlowDesc>At least four years between one town's works.</PhobosIndustry_PaceSlowDesc>
+  <PhobosIndustry_PaceOrdinary>Ordinary</PhobosIndustry_PaceOrdinary>
+  <PhobosIndustry_PaceOrdinaryDesc>At least two years between one town's works.</PhobosIndustry_PaceOrdinaryDesc>
+  <PhobosIndustry_PaceBusy>Busy</PhobosIndustry_PaceBusy>
+  <PhobosIndustry_PaceBusyDesc>At least one year between one town's works.</PhobosIndustry_PaceBusyDesc>
+
+  <PhobosIndustry_SizeSmall>small</PhobosIndustry_SizeSmall>
+  <PhobosIndustry_SizeMedium>medium</PhobosIndustry_SizeMedium>
+  <PhobosIndustry_SizeLarge>large</PhobosIndustry_SizeLarge>
+
+  <!-- Why a town does it. Each follows a colon, so it starts small and has no full stop of its own. -->
+  <PhobosIndustry_WhyBoth>{HAS}, and {WANTS}</PhobosIndustry_WhyBoth>
+  <PhobosIndustry_WhySpares>it has {INPUT} to spare</PhobosIndustry_WhySpares>
+  <PhobosIndustry_WhyNear>its neighbours have what the work needs</PhobosIndustry_WhyNear>
+  <PhobosIndustry_WhyBuyer>{TOWN} wants more {GOODS}</PhobosIndustry_WhyBuyer>
+  <PhobosIndustry_WhyNeighbour>a neighbour wants more {GOODS}</PhobosIndustry_WhyNeighbour>
+  <PhobosIndustry_WhyOwnShort>its own people want more {GOODS}</PhobosIndustry_WhyOwnShort>
+  <PhobosIndustry_WhyGift>, with silver from {COLONY}'s gifts</PhobosIndustry_WhyGift>
+  <PhobosIndustry_WhyGrow>for three quadrums it had what it needed and sold what it made</PhobosIndustry_WhyGrow>
+  <PhobosIndustry_WhyShort>too little {INPUT} for three quadrums</PhobosIndustry_WhyShort>
+  <PhobosIndustry_WhyUnsold>hardly anybody bought its {GOODS} for three quadrums</PhobosIndustry_WhyUnsold>
+  <PhobosIndustry_WhyIdle>the town had next to nothing to run it on</PhobosIndustry_WhyIdle>
+  <PhobosIndustry_WhyNewMaster>the town has a new master</PhobosIndustry_WhyNewMaster>
+  <PhobosIndustry_Lack>short of {INPUT}</PhobosIndustry_Lack>
+  <PhobosIndustry_LackSince>short of {INPUT} since its deal with {SELLER} broke</PhobosIndustry_LackSince>
+
+  <!-- The radio log and the colony's paper. -->
+  <PhobosIndustry_NewsOpened>{TOWN} opened {HALL}: {REASON}.</PhobosIndustry_NewsOpened>
+  <PhobosIndustry_NewsGrew>{TOWN} made its {HALL} larger, now {SIZE}: {REASON}.</PhobosIndustry_NewsGrew>
+  <PhobosIndustry_NewsClosed>{TOWN} closed its {HALL}: {REASON}.</PhobosIndustry_NewsClosed>
+  <PhobosIndustry_NewsSlowed>{TOWN}'s {HALL} is down to {SHARE} of its work: {REASON}.</PhobosIndustry_NewsSlowed>
+
+  <!-- The Ledger's Industry page and the world map. -->
+  <PhobosIndustry_PageHall>{HALL} ({SIZE}): {DOING}</PhobosIndustry_PageHall>
+  <PhobosIndustry_PageWhy>    Opened because {REASON}.</PhobosIndustry_PageWhy>
+  <PhobosIndustry_HallNew>just opened.</PhobosIndustry_HallNew>
+  <PhobosIndustry_HallFull>in full work.</PhobosIndustry_HallFull>
+  <PhobosIndustry_HallShort>at {SHARE} of its work, {REASON}.</PhobosIndustry_HallShort>
+  <PhobosIndustry_WorkBuild>New {HALL}, {STAGE}: {REASON}.</PhobosIndustry_WorkBuild>
+  <PhobosIndustry_WorkGrow>Enlarging its {HALL}, {STAGE}: {REASON}.</PhobosIndustry_WorkGrow>
+  <PhobosIndustry_WorkClose>Closing its {HALL}: {REASON}.</PhobosIndustry_WorkClose>
+  <PhobosIndustry_WouldBuild>would build {HALL}</PhobosIndustry_WouldBuild>
+  <PhobosIndustry_WouldBuildLacks>would build {HALL}, but there is too little {INPUT} near</PhobosIndustry_WouldBuildLacks>
+  <PhobosIndustry_WouldBuildNoBuyer>would build {HALL}, but few near want more {GOODS}</PhobosIndustry_WouldBuildNoBuyer>
+  <PhobosIndustry_WouldGrow>would make its {HALL} {SIZE}</PhobosIndustry_WouldGrow>
+  <PhobosIndustry_Cannot>It {WHAT}.</PhobosIndustry_Cannot>
+  <PhobosIndustry_CannotShort>It {WHAT}, but is {SILVER} short.</PhobosIndustry_CannotShort>
+  <PhobosIndustry_MapHall>Its {HALL} ({SIZE}) opened because {REASON}.</PhobosIndustry_MapHall>
+  <PhobosIndustry_MapShort>Its {HALL} is at {SHARE} of its work, {REASON}.</PhobosIndustry_MapShort>
+</LanguageData>

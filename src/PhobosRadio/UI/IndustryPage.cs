@@ -15,7 +15,7 @@ namespace Phobos.Radio.UI;
 /// <summary>
 /// The Ledger's Industry page (Radio 0.518.0; docs/development/world-industry.md, IN47, slice 1 "watch only"): what each town the colony has heard of makes
 /// and lacks, by family, its share met against its usual, and how many deals it buys and sells by. <b>Found out by listening</b>, as the Economy page is:
-/// a town's figures are those of the last quadrum the colony heard of it, so a far town's are old, and say how old. Your own halls join it in a later slice.
+/// a town's figures are those of the last quadrum the colony heard of it, so a far town's are old, and say how old. Its halls and works, why it started them and what it would build but cannot, come from the mod that keeps them (Radio 0.543.0). Your own halls join it in a later slice.
 /// Presentation only: rows are rebuilt when the pass or the colony's hearing changes (<see cref="WorldIndustry.Version"/>), never each frame.
 /// </summary>
 [StaticConstructorOnStartup]
@@ -104,12 +104,13 @@ static class IndustryPage
         IReadOnlyList<GoodsFamilyFigures> families = GoodsFamilies.Figures;
         IndustryTownSums sums = data.Heard.Sums;
         int count = System.Math.Min(families.Count, sums.Makes.Length);
-        var view = new Rect(0f, 0f, area.width - 16f, 32f + Line * (count + 6));
+        int old = (GameComponent_PhobosEconomy.Current?.Quadrum ?? data.Heard.Quadrum + 1) - data.Heard.Quadrum - 1;
+        IReadOnlyList<string> works = old <= 0 ? IndustryHalls.Lines(data.Town) : System.Array.Empty<string>();
+        var view = new Rect(0f, 0f, area.width - 16f, 32f + Line * (count + 9) + works.Sum(line => Text.CalcHeight(line, area.width - 16f)));
         Widgets.BeginScrollView(area, ref detailScroll, view);
         float y = 0f, w = view.width;
         using (new TextBlock(GameFont.Medium)) Widgets.Label(new Rect(0f, y, w, 32f), data.Name);
         y += 32f;
-        int old = (GameComponent_PhobosEconomy.Current?.Quadrum ?? data.Heard.Quadrum + 1) - data.Heard.Quadrum - 1;
         using (new TextBlock(GameFont.Small, KitColours.Quiet))
             Widgets.Label(new Rect(0f, y, w, Line), (old <= 0 ? "PhobosIndustry_HeardNow".Translate() : "PhobosIndustry_HeardOld".Translate(old.Named("QUADRUMS")))
                 + " " + "PhobosIndustry_Deals".Translate(data.Heard.Buys.Named("BUYS"), data.Heard.Sells.Named("SELLS")));
@@ -120,7 +121,21 @@ static class IndustryPage
             using (new TextBlock(GameFont.Small, KitColours.Quiet))
                 Widgets.Label(new Rect(0f, y, w, Line), "PhobosIndustry_WorksPurse".Translate(((float)Phobos.Framework.Initiatives.TownPurses.Has(data.Town)).ToStringMoney().Named("SILVER")));
             y += Line;
+            float given = (float)Phobos.Framework.Initiatives.TownPurses.Given(data.Town);
+            if (given >= 1f)
+            {
+                using (new TextBlock(GameFont.Small, KitColours.Quiet)) Widgets.Label(new Rect(0f, y, w, Line), "PhobosIndustry_WorksPurseGiven".Translate(given.ToStringMoney().Named("SILVER")));
+                y += Line;
+            }
         }
+        // Its halls and works (slice 3, piece 5), with the same quadrum's news: their words are the mod's that keeps them.
+        foreach (string line in works)
+        {
+            float tall = Text.CalcHeight(line, w);
+            Widgets.Label(new Rect(0f, y, w, tall), line);
+            y += tall;
+        }
+        if (works.Count > 0) y += 6f;
         float c1 = w * 0.26f, c2 = w * 0.13f, cu = w * 0.22f;
         bool priced = data.Heard.Prices is { Length: > 0 };
         using (new TextBlock(GameFont.Tiny, KitColours.Quiet))
@@ -153,7 +168,7 @@ static class IndustryPage
             y += Line;
         }
         y += 6f;
-        using (new TextBlock(GameFont.Tiny, KitColours.Quiet)) Widgets.Label(new Rect(0f, y, w, Line * 2), "PhobosIndustry_WatchOnly".Translate());
+        using (new TextBlock(GameFont.Tiny, KitColours.Quiet)) Widgets.Label(new Rect(0f, y, w, Line * 2), "PhobosIndustry_Foot".Translate());
         Widgets.EndScrollView();
         if (priced && Seen.Wants("radio.industry-prices", null))
             Seen.Note("radio.industry-prices", null, RadioMod.Settings.worldIndustryReach.ToString(), null, new[]

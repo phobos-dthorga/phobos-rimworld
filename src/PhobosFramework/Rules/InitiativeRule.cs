@@ -83,6 +83,17 @@ public static class InitiativeRule
         return lastStart < 0 || (long)now - lastStart >= leastGap;
     }
 
+    /// <summary>A salt for an actor's first start, apart from the tie's.</summary>
+    public const int FirstSalt = 9203;
+
+    /// <summary>
+    /// The first tick an actor that never started anything may (Framework 0.860.0): somewhere within one least gap of <paramref name="began"/>, when the
+    /// kit first looked at this world, by the actor's own <paramref name="seed"/>. So a mod added to a world of hundreds of towns does not have them all
+    /// build in the same season.
+    /// </summary>
+    public static int FirstStart(int seed, int began, int leastGap) =>
+        leastGap <= 0 ? began : began + (int)((long)leastGap * SeededPickRule.One(seed, FirstSalt, 1000) / 1000);
+
     /// <summary>A stage's ticks for work of a level: its days, and more days for each level above the first, never less than none.</summary>
     public static int StageTicks(float days, float daysPerLevel, int level, int ticksPerDay)
     {

@@ -1,8 +1,10 @@
 # World industry, slice 3: towns act (plan, 18 Dec 2026)
 
-**Status (20 Dec 2026):** **the owner gave the go for slice 3 on 20 Dec 2026** [O], by starting the session that builds piece 0 from
+**Status (22 Dec 2026):** **slice 3 is built, all seven pieces.** Pieces 4 to 6 came together on 22 Dec 2026 (slices `wi-s3.4` to `wi-s3.6`): D'thorga
+Industry 0.2.0, Framework 0.860.0 and Signals and Society 0.543.0; what was chosen in building them is under each piece. Its cost in the
+running game is not measured yet: that waits for the owner's yes. Earlier: **the owner gave the go for slice 3 on 20 Dec 2026** [O], by starting the session that builds piece 0 from
 its button; the go is recorded in `config/designs/wi.json`, which says piece by piece what is built. **Piece 0 is built**: D'thorga
-Industry 0.1.0, the mod's frame (slice `wi-s3.0`). **Piece 1 is built**: Framework 0.815.0, `PlanLifeRule` (slice `wi-s3.1`). **Piece 2 is built**: Framework 0.820.0, the initiative kit (slice `wi-s3.2`). **Piece 3 is built**: Framework 0.824.0 and Signals and Society 0.532.0, a town's purse (slice `wi-s3.3`). Pieces 4 to 7 are still to come; piece 4 changes play and waits for its own go. The plan was written on the owner's word of 18 Dec 2026: "Write a plan for world
+Industry 0.1.0, the mod's frame (slice `wi-s3.0`). **Piece 1 is built**: Framework 0.815.0, `PlanLifeRule` (slice `wi-s3.1`). **Piece 2 is built**: Framework 0.820.0, the initiative kit (slice `wi-s3.2`). **Piece 3 is built**: Framework 0.824.0 and Signals and Society 0.532.0, a town's purse (slice `wi-s3.3`). The plan was written on the owner's word of 18 Dec 2026: "Write a plan for world
 industry slice 3, 'Towns act' ... Plan only, no building". Each piece is built on the owner's go. **The owner answered all seven `wi3-`
 cards the same night** ([the answers](#the-owners-answers-18-dec-2026)): six as the agent leaned; **slice 3 is built after slice 2's
 pieces 1 and 6** (prices, and deals felt in towns' fortunes); and halls come in **small, medium and large**. **Both are built** (piece 1, Framework
@@ -275,6 +277,29 @@ medium and large, named so on its page and in its texts [A, the agent's reading 
 another. **A hall closes by itself** when its inputs are met under its line, or nobody buys its goods, three quadrums running (card
 `wi3-close-line`), and its reason is told.
 
+**Built** (22 Dec 2026: Industry 0.2.0, Framework 0.860.0, Signals and Society 0.543.0). The agent took the owner's go for slice 3 (20 Dec
+2026) and their starting the session for pieces 4 to 6 as piece 4's own go. Choices of the agent's [A], for the owner to revise:
+
+- **Seventeen kinds of hall**, none for crops, timber, animal goods or salvage: those come from the land, which is slice 4. Two kinds share fibre and leather (the
+  tannery and the weaving mill). **A kind names no single good yet**: nothing would read it.
+- **Only the work is new worth.** What a hall is made from leaves its families and comes back in the product (`HallRule.Run`), and its
+  own family is left out of its inputs. Where the recipes give no work worth the name (tannery, weaving mill, fuel works, chemical works), the Def says 15 in 100.
+- **People come first, then what the town's deals have promised, then its halls**, which share the rest. Without the second, halls tripled
+  the broken deals in the replay.
+- **A town's fortunes go by its people's basket alone, and by its halls' work against its usual.** So a new hall is never a shortage, its
+  first quadrums are a gain, and the gain wears off.
+- **Figures**: goods 250, 600 and 1,200 silver a quadrum; cost 200, 500 and 1,000; plans 5 days and building 20, enlarging 20, winding down 5.
+  The plan's 800 silver for a small hall was too dear: a middling town puts by about 160 a quadrum.
+- **The build score**: inputs within reach x how short somebody near is x payback x ground. **What a town buys in counts as short**, so towns
+  make for themselves what they used to import (import replacement: Jane Jacobs, *The Economy of Cities*, 1969; the weight is ours). A neighbour's hall of the same kind takes a quarter off each time,
+  so neighbours take up different trades. A kind whose main input nobody near has scores nothing.
+- **First works are spread over one least gap**, by each town's seed, or every town would build in the same season.
+- **Closing does not wait for the least gap**, but at **Off** nothing starts, closing included. An occupied town closes its halls.
+- **After a load**, a town whose facts are not worked out yet is asked again the next day.
+- **Removal**: Signals and Society saves which towns had halls (`PhobosIndustry_HallTowns`). With no mod keeping halls, their deals in those goods end as
+  nobody's fault and those towns start a new usual.
+- **The three workers are in one file** with their shared facts; the news and the page's words are in `HallNews.cs`, which the plan did not name.
+
 ### Piece 5: telling (IN5, IN46)
 
 **What it is:** every opening, growing, slowing and closing says why, and so does a town that would build and cannot.
@@ -291,11 +316,19 @@ with `words list --in mods/PhobosIndustry` (`external/phobos-modkit/rules/words.
 the world map**, as one line for the selected town (card `wi3-reasons-shown`); the gazette prints **heard towns only, at most three hall
 stories an issue**, the nearest first and the rest as a count (card `wi3-gazette`).
 
+**Built** (22 Dec 2026, the same versions). A hall slowing is told when its inputs fall below 70 in 100 after a quadrum above it [A]. The page
+shows a town's halls only when it was heard this quadrum; the map's line shows for any town the colony has heard from [A]. A buyer the colony has not heard from is "a
+neighbour", never named. The log's five lines a quadrum are apart from the broken deals' five [A].
+
 ### Piece 6: you can push (IN7, IN8)
 
 **What it is:** your gift can help a town towards a hall, and the reason it opens then names you. **IN7's other users** (radios, client
 works) move onto the kit later, one at a time with no change in behaviour, as the record says: not in slice 3 [A]. **A gift fills the town's purse** (the owner, card `wi3-push`, 18 Dec 2026): part of a gift goes to its purse for works, and a
 hall that opens sooner because of it names you in its reason. Choosing which hall waits for slice 6's offers.
+
+**Built** (22 Dec 2026, the same versions): **25 in 100 of a gift's worth** goes to the purse, up to the most it holds, and only while a mod
+keeps halls [A]. The town's own silver is spent first, so a reason names you only when the town could not have paid without you. What the
+gift does for its radio is untouched. The Industry page says how much of the purse came from you.
 
 ## Settings
 
@@ -359,6 +392,25 @@ choices through the same rules (`PurseRule`, `HallRule`, `InitiativeRule`), with
 | The world does not slump | The share of towns in hard times stays about where it is without halls (48 of 469 in the owner's world today [measured, the record]) |
 | Halls are not for ever | Some close, and each closing has a reason in the replay's list |
 | Removal | Dropping every hall at one quadrum moves no town into hard times |
+
+**What the replay said** (22 Dec 2026, the owner's save's past of 84 quadrums and 469 towns, through the same rules) [measured]:
+
+| Check | Without halls | With halls |
+| --- | --- | --- |
+| Towns in hard times, on average | 47.6 | 53.0 |
+| Halls standing at the end | - | 788: 563 small, 93 medium, 132 large |
+| Towns with 0, 1, 2 and 3 halls | - | 17, 188, 192 and 72 |
+| Halls' work, the most of any town's output | - | 7 in 100 (the cap is 25) |
+| Inputs met, and goods sold | - | 78 and 83 in 100 |
+| Halls that never had their inputs | - | 0 |
+| Deals in force at the end | 4,586 | 10,339 |
+
+- **Hard times rise a little**, by about five towns in 469: more deals mean more to break. The owner may want fewer; `industry.goodsScale`
+  and `industry.buildLine` are the figures to try.
+- **Removal** at quadrum 60 brought no slump: the average over the whole past was 51.9, and it went back to about what it is without halls.
+- **Fifteen of the seventeen kinds were built.** No armoury and no mason's yard, and one gunsmith: the replay's world is at peace and its
+  ground neutral, so few lack weapons and nobody lacks stone.
+- **Once towns are full, they rarely start anything** (7.6 years between one town's starts): the setting's pace rules only the first years.
 
 ## Test rows
 

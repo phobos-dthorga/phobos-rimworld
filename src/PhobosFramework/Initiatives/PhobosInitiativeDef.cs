@@ -32,6 +32,11 @@ public class PhobosInitiativeDef : Def
     public float line = 1f;
     /// <summary>Its cost in silver, paid from the actor's purse when it starts.</summary>
     public int cost;
+    /// <summary>
+    /// Whether it waits for the actor's pace (how busy towns are) and counts as its start (Framework 0.860.0). False for work that only gives something up,
+    /// as closing a hall does; with the pace off nothing starts either way.
+    /// </summary>
+    public bool paced = true;
     /// <summary>The stages its work runs through, in order; past the last, the work is done.</summary>
     public List<PhobosInitiativeStage> stages = new();
 

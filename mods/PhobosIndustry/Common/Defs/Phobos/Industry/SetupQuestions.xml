@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- D'thorga Industry's questions in the setup wizard, after Signals and Society's on world industry, which its towns build on. The settings are
+       registered in IndustryMod. -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_IndustryTownsBuildHalls</defName>
+    <label>Should towns build halls of their own?</label>
+    <description>Other people's towns put silver by and spend it on halls inside their walls: a tannery, a foundry, a gunsmith. They enlarge those that do well and close those that do badly. Gifts to a town help it pay.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>45</order>
+    <whenAnswers>
+      <li><question>PhobosSetupQ_TradeWorldIndustry</question><answers><li>true</li></answers></li>
+    </whenAnswers>
+    <setting>industry.townsBuildHalls</setting>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_IndustryHowBusy</defName>
+    <label>How busy should towns be?</label>
+    <description>The least time between one town's new works. A town also needs a good reason, and the silver.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>46</order>
+    <whenAnswers>
+      <li><question>PhobosSetupQ_IndustryTownsBuildHalls</question><answers><li>true</li></answers></li>
+    </whenAnswers>
+    <answers>
+      <li>
+        <key>slow</key>
+        <label>Slow</label>
+        <description>At least four years between one town's works.</description>
+        <styles><li>gentle</li></styles>
+        <sets><li><setting>industry.howBusy</setting><value>Slow</value></li></sets>
+      </li>
+      <li>
+        <key>ordinary</key>
+        <label>Ordinary</label>
+        <description>At least two years between one town's works.</description>
+        <styles><li>standard</li><li>harsh</li></styles>
+        <recommended>true</recommended>
+        <sets><li><setting>industry.howBusy</setting><value>Ordinary</value></li></sets>
+      </li>
+      <li>
+        <key>busy</key>
+        <label>Busy</label>
+        <description>At least one year between one town's works.</description>
+        <sets><li><setting>industry.howBusy</setting><value>Busy</value></li></sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+</Defs>

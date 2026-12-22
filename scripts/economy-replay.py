@@ -42,6 +42,9 @@ CHECK_DAYS = 15                   # daily samples asked for, to set against the 
 ROUNDING = 0.051                  # the save keeps a sum to one decimal place
 ECONOMY_LINES = ("SELECT value FROM component_view WHERE component LIKE '%GameComponent_PhobosEconomy' "
                  "AND path = 'PhobosEconomy_Places/li' ORDER BY id")
+HALL_KINDS = ROOT / 'mods' / 'PhobosIndustry' / 'Common' / 'Defs' / 'Phobos' / 'Industry' / 'HallKinds.xml'
+TOWN_KINDS = ROOT / 'mods' / 'PhobosFramework' / 'Common' / 'Defs' / 'Phobos' / 'TownKinds.xml'
+NEED_PER_PERSON = 10.0            # an ordinary quadrum's output a person (EconomyFigures: 4 of harvest and 6 of crafts)
 ROUTE_VALUES = ("SELECT path, value FROM component_view WHERE component LIKE '%GameComponent_PhobosGroundTraffic' "
                 "AND path LIKE 'PhobosRadio_GroundRoutes/li/%' ORDER BY id")
 
@@ -74,6 +77,33 @@ def saved_sums(lines):
             real, ordinary, days = fields[4].split(';')[:3]
             found[int(fields[0][1:])] = (float(real), float(ordinary), int(days))
     return found
+
+
+def saved_people(lines):
+    """{town ID: about how many live there} from the economy's saved lines: the middle of a town's kept outputs over what a person makes in an ordinary
+    quadrum. The save keeps no head count (TownKinds draws it from the town's number and its land), and a middle quadrum is an ordinary one."""
+    found = {}
+    for line in lines:
+        fields = line.split('|')
+        if not (fields[0].startswith('t') and fields[0][1:].isdigit()) or len(fields) < 3:
+            continue
+        outputs = sorted(float(v) for v in fields[2].split(';') if v)
+        if outputs and outputs[len(outputs) // 2] > 0:
+            found[int(fields[0][1:])] = max(10, round(outputs[len(outputs) // 2] / NEED_PER_PERSON))
+    return found
+
+
+def town_place(people, tech, path=None):
+    """A town's size, 0 a village to 3 a city, from its people: the size of the town kind of its tech level (TownKinds.xml) whose people are nearest, by
+    the ratio of the two."""
+    sizes, techs = ('Village', 'Town', 'LargeTown', 'City'), ('Undefined', 'Animal', 'Neolithic', 'Medieval', 'Industrial', 'Spacer', 'Ultra', 'Archotech')
+    best = (float('inf'), 1)
+    for kind in ElementTree.parse(path or TOWN_KINDS).getroot().iter('Phobos.Framework.WorldMap.PhobosTownKindDef'):
+        if not (techs.index(kind.findtext('minTechLevel') or 'Undefined') <= tech <= techs.index(kind.findtext('maxTechLevel') or 'Archotech')):
+            continue
+        typical = float(kind.findtext('people') or 100)
+        best = min(best, (max(typical / people, people / typical), sizes.index(kind.findtext('size') or 'Village')))
+    return best[1]
 
 
 def check(places, saved):
@@ -132,7 +162,7 @@ def build_inputs(climate, lines, route_rows, save_name):
     """The history the replay runs: every town the economy counts, its growth sums a quadrum, and the save's trade routes."""
     data = climate['data']
     game, quadrums = data['game'], data['quadrums']
-    saved = saved_sums(lines)
+    saved, people = saved_sums(lines), saved_people(lines)
     towns = [place for place in data['places'] if not place['factionDef'].startswith(PLAYER_FACTION_PREFIX)]
     if saved:
         # The game's own list of who counts (a people's town, its faction standing): better than a guess from the save.
@@ -148,7 +178,8 @@ def build_inputs(climate, lines, route_rows, save_name):
         'sample a day at the hour the game samples each town, each day through the rule\'s own Day, so a killing frost counts. **Not in it**: past volcanic winters and toxic fallout, pollution, '
         'wars, hits from the air, raids, changes of owner and the colony\'s own trades, none of which a save keeps a history of. '
         'A kept history (--keep, then --inputs) can be given them by hand.',
-        'Every town counts the rules\' people for a town of unknown size, so a faction\'s and the world\'s sums weigh every town alike.',
+        'A town\'s people are read back from the outputs the save keeps for it, the same through the whole past; one with none counts the rules\' people for '
+        'a town of unknown size.',
     ]
     if events:
         notes.append(f'{len({(e["from"], e["to"]) for e in events})} weekly trade routes the save holds are taken to have run through '
@@ -165,6 +196,7 @@ def build_inputs(climate, lines, route_rows, save_name):
         'places': [{'key': keys[place['id']], 'name': place['name'], 'group': place['factionName'] or place['factionDef'],
                     'measures': {'realGrowth': place['real'][:len(periods)], 'ordinaryGrowth': place['season'][:len(periods)],
                                  'days': place['days'][:len(periods)],
+                                 **({'people': people[place['id']]} if place['id'] in people else {}),
                                  **({'daily': place['daily'][:len(periods)]} if 'daily' in place else {})}} for place in towns],
         'arrivals': events,
         'check': {'compared': compared, 'agree': agree},
@@ -177,7 +209,8 @@ def inputs(save=None):
     lines = [row[0] for row in _rows(_save(['sql', ECONOMY_LINES, '--top', '100000'], save))]
     route_rows = _rows(_save(['sql', ROUTE_VALUES, '--top', '100000'], save))
     found = build_inputs(climate, lines, route_rows, climate['data'].get('save', save or ''))
-    industry, notes = industry_inputs(save, [int(place['key'][1:]) for place in found['places']])
+    people = {place['key']: place['measures']['people'] for place in found['places'] if 'people' in place['measures']}
+    industry, notes = industry_inputs(save, [int(place['key'][1:]) for place in found['places']], people)
     found['notes'] += notes
     if industry:
         found['industry'] = industry
@@ -192,6 +225,43 @@ def _script(name, module):
     return loaded
 
 
+def hall_kinds(table, path=None):
+    """The kinds of hall towns may build (D'thorga Industry's HallKinds.xml, each with its parent's fields), as tools/EconomyReplay reads them, with the
+    input table's row for each one's family; [] without the file."""
+    path = path or HALL_KINDS
+    if not path.is_file():
+        return []
+    root = ElementTree.parse(path).getroot()
+    parents = {e.get('Name'): e for e in root if e.get('Name')}
+    rows = {row['family']: row for row in table}
+    sizes, techs = ('Village', 'Town', 'LargeTown', 'City'), ('Undefined', 'Animal', 'Neolithic', 'Medieval', 'Industrial', 'Spacer', 'Ultra', 'Archotech')
+    kinds = []
+    for e in root:
+        if e.get('Abstract', '').lower() == 'true' or not isinstance(e.tag, str):
+            continue
+        parent = parents.get(e.get('ParentName'))
+
+        def of(tag):
+            found = e.find(tag)
+            return found if found is not None or parent is None else parent.find(tag)
+
+        def text(tag, default=''):
+            found = of(tag)
+            return default if found is None else (found.text or '').strip()
+
+        family = text('family')
+        row = rows.get(family, {})
+        kinds.append({
+            'key': text('defName'), 'family': family, 'leastPlace': sizes.index(text('leastPlace', 'Village')),
+            'leastTech': techs.index(text('leastTech', 'Undefined')),
+            'goods': [float(li.text) for li in of('goods')], 'cost': [int(li.text) for li in of('cost')],
+            'work': float(text('workShare', '0')),
+            'inputs': {li.findtext('family'): float(li.findtext('share')) for li in (e.find('inputs') if e.find('inputs') is not None else [])},
+            'measuredWork': row.get('workShare', 0), 'measuredInputs': row.get('shares', {}),
+        })
+    return kinds
+
+
 def industry_families(goods, worth):
     """The families as the rules know them, with each one's worth a kilogram as the goods report works it out."""
     return {'families': [{key: family[key] for key in ('key', 'makeShare', 'needShare', 'leastPlace', 'leastTech', 'groundYields')}
@@ -199,23 +269,25 @@ def industry_families(goods, worth):
             'worthPerKg': worth}
 
 
-def industry_inputs(save, ids):
+def industry_inputs(save, ids, people=None):
     """World industry's part of the history (Framework 0.772.0; docs/development/world-industry.md, watch only): the goods families, each family's
     worth a kilogram from the patched Defs (goods-report.py's own reading, through tools/GoodsReport), and each town's place on the planet in tiles,
     its owner and its owner's tech level, so the runner can run the same pass the game runs after each quadrum. Answers (industry or None, notes)."""
     notes = ['**World industry** runs after each quadrum as in the game, watch only. **Not in it**: the ground (every town\'s counts as neutral, '
-             'as no ground sheet is worked out here), relations (every faction at peace, so no deal breaks for war), and town sizes (each counts '
-             'as a town).']
+             'as no ground sheet is worked out here) and relations (every faction at peace, so no deal breaks for war). **Town sizes** are read back '
+             'from the people each town\'s own outputs speak for; one with none saved counts as a town.']
+    people = people or {}
     goods = _script('goods-report.py', 'goods_report')
     war = _script('war-replay.py', 'war_replay')
     from phobos_modkit.games.rimworld import paths
     dump = Path(paths.patched_defs_path(settings_file=deploy.SETTINGS_FILE))
-    worth = {}
+    worth, table = {}, []
     if dump.is_file():
         jf = goods._patched_defs()
         defs = jf.Defs(dump)
         extra = [defs.merged(goods.FAMILY_TAG, n) for n in defs.by_type.get(goods.FAMILY_TAG, {})]
-        worth = goods.run_tool(goods.World(defs, jf, goods.read_families(extra=extra)).input()).get('worthPerKg', {})
+        answer = goods.run_tool(goods.World(defs, jf, goods.read_families(extra=extra)).input())
+        worth, table = answer.get('worthPerKg', {}), answer.get('table', [])
     else:
         notes.append('No patched-Defs file, so no family has a worth a kilogram and no deal is settled; the towns\' goods are still summed.')
     try:
@@ -224,7 +296,10 @@ def industry_inputs(save, ids):
         notes.append(f'World industry is left out: {missing}')
         return None, notes
     towns, homes = towns
-    return {**industry_families(goods, worth), 'towns': towns, 'homes': homes}, notes
+    for key, town in towns.items():
+        if key in people:
+            town['place'] = town_place(people[key], town['tech'])
+    return {**industry_families(goods, worth), 'hallKinds': hall_kinds(table), 'towns': towns, 'homes': homes}, notes
 
 
 def industry_towns(war, save, ids):

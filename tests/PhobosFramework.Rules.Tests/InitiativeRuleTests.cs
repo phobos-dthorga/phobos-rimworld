@@ -1,3 +1,4 @@
+using System.Linq;
 using Phobos.Framework.Rules;
 using Xunit;
 
@@ -90,5 +91,15 @@ public class InitiativeRuleTests
         Assert.Equal(120_000, InitiativeRule.StageTicks(2f, 1f, -3, 60_000));
         Assert.Equal(0, InitiativeRule.StageTicks(-5f, 0f, 0, 60_000));
         Assert.True(InitiativeRule.StageTicks(1e9f, 0f, 0, 60_000) < PlanLifeRule.Forever);
+    }
+
+    [Fact]
+    public void FirstStartsAreSpreadOverOneGap()
+    {
+        var starts = Enumerable.Range(0, 400).Select(seed => InitiativeRule.FirstStart(seed, 1000, 2 * Year)).ToList();
+        Assert.All(starts, start => Assert.InRange(start, 1000, 1000 + 2 * Year));
+        Assert.True(starts.Count(start => start < 1000 + Year) is > 140 and < 260);
+        Assert.Equal(starts[7], InitiativeRule.FirstStart(7, 1000, 2 * Year));
+        Assert.Equal(1000, InitiativeRule.FirstStart(7, 1000, 0));
     }
 }

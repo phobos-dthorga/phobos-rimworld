@@ -260,6 +260,19 @@ Generated from the mod's source code and language files by `python scripts/doc-t
 Saved, but not found drawn in the window by the reader (kept by the window itself, or drawn by code it cannot follow): `PhobosFramework_VerboseTopics`, `PhobosFramework_NewsSeen`, `PhobosFramework_GuideRead`, `PhobosFramework_BuildingSigns`, `PhobosFramework_SetupSeen`, `PhobosFramework_SetupAnswers`, `PhobosFramework_SetupStyle`, `PhobosFramework_CorrespondenceSwitches`, `PhobosVehicleSystems_DisabledPackages`, `PhobosVehicleSystems_DisabledKinds`, `PhobosVehicleSystems_DisabledSystems`, `PhobosVehicleSystems_DisplayMode`.
 <!-- end generated -->
 
+## D'thorga Industry
+
+<!-- generated: table settings-PhobosIndustry -->
+Generated from the mod's source code and language files by `python scripts/doc-tables.py --write`: change those files, not this table.
+
+| Setting | What it does | Default | Section |
+| --- | --- | --- | --- |
+| Towns build halls | Other people's towns build halls inside their walls (a tannery, a foundry, a gunsmith), enlarge those that do well and close those that do badly, paid for from what they put by. Off: halls already standing stay and work, and nothing new is started. Needs world industry, in Signals and Society's settings. | On | Towns act |
+| How busy towns are | The least time between one town's new works. A town also needs a good reason, and the silver. Closing a hall does not wait for it. | `Ordinary` | Towns act |
+
+2 settings, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
+<!-- end generated -->
+
 ## D'thorga Medical
 
 <!-- generated: table settings-PhobosMedical -->
@@ -452,7 +465,7 @@ Generated from the mod's source code and language files by `python scripts/doc-t
 | Markets remember | Towns remember what you order from them. A town your orders have nearly emptied of something says so on the trade net, and towns near it sell that a little dearer for a while. A town you order from often counts you a regular: a little off its prices, and now and then a call by radio with what it has. | On | Calling other people | Other factions |
 | A living economy | Every town's trade, harvest and troubles are counted, and good and hard times follow from them, never from chance. Hard times make a town's loans dearer and its patience with late payers shorter; good times the reverse. Shown on the Ledger's Economy page. | On | Calling other people | Other factions |
 | Show every town's economy | Show how every town is faring on the Ledger, not only those your radio has heard, a letter has told of or you have traded with. | Off | Calling other people | Other factions |
-| World industry | Each quadrum, works out what every town makes and lacks by kind of goods, from its people, size, level and ground, and the deals towns settle with their neighbours to cover what they lack. Shown on the Ledger's Industry page for the towns you have heard of. When a town's deals bring more or less than usual, its fortunes rise or fall with them, and a shortage passes along the deals to its partners. Towns and the caravans they send price their goods by it in the trade window and stock by it (How strongly prices move); it changes no trip yet. Needs the living economy. | On | Calling other people | Other factions |
+| World industry | Each quadrum, works out what every town makes and lacks by kind of goods, from its people, size, level and ground, and the deals towns settle with their neighbours to cover what they lack. Shown on the Ledger's Industry page for the towns you have heard of. When a town's deals bring more or less than usual, its fortunes rise or fall with them, and a shortage passes along the deals to its partners. Towns and the caravans they send price their goods by it in the trade window and stock by it (How strongly prices move), and trading parties near you travel by the deals. Needs the living economy. | On | Calling other people | Other factions |
 | How far unseen trade reaches | Which towns settle deals with each other for what they lack. Lowering it ends the deals beyond it at the next quadrum, told once in the radio log; those towns take that day as their usual, so the change brings no hard times by itself. | Everywhere | Calling other people | Other factions |
 | How strongly prices move | How far a town's prices may go from the usual with what it makes and lacks: cheaper where it has goods to spare, dearer where it is short. A town's prices move a third of the way to where its goods point each quadrum. The trade window uses them at a town, and with a caravan from one, buying and selling alike; at one trader you still cannot buy a thing and sell it back for more. Trade ships in orbit keep the game's prices, and with RimPacts on, its prices are used instead of these. A trader's stock follows the same span, from half to one and a half times at Ordinary: fewer of what its town is short of, more of what it has plenty of, never none of a line it would have had; and its silver follows how its town is faring. Also shown on the Ledger's Industry page. | Ordinary | Calling other people | Other factions |
 | Years the almanac keeps | How many years the Ledger's almanac keeps. When you choose fewer, the oldest years are let go at the next year's end; a printed almanac on a shelf keeps its own year. | 20 | Calling other people | Other factions |

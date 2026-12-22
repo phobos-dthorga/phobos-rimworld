@@ -2662,6 +2662,14 @@
       "and drives on once empty": [{"key": "vehicles.route-pump", "variant": "emptied"}]}},
     "539": {"parts": {"a turbine's compressor gets dirty": [{"key": "saved.vehicle-stage.compressorFouling", "variant": "0"}], "a mechanic washes it": ["saved.vehicle-service.PhobosVehicleSystem_CompressorWash"]}},
     "98": {"parts": {"the CIWS kills incoming shells": ["patches.ciws-shell"]}},
+    "2992": ["radio.halls-forgotten"],
+    "2991": {"parts": {"a gift reaches the purse": [{"key": "radio.works-gift", "expect": {"silver": "> 0"}}], "the reason names you": ["industry.gift-helped"]}},
+    "2990": [{"key": "industry.why-not", "variant": "silver"}, {"key": "industry.why-not", "variant": "goods"}],
+    "2989": [{"key": "radio.gazette-halls", "expect": {"halls": "1..3"}}],
+    "2988": ["industry.map-line"],
+    "2987": {"parts": {"one grows": [{"key": "industry.hall", "variant": "grew"}], "one closes": [{"key": "industry.hall", "variant": "closed, by itself"}, {"key": "industry.hall", "variant": "closed, new master"}]}},
+    "2986": [{"key": "industry.hall", "variant": "slowed"}],
+    "2985": {"parts": {"a hall opens": [{"key": "industry.hall", "variant": "opened"}], "halls take part": [{"key": "industry.halls-ran", "expect": {"halls": "> 0"}}]}},
     "2984": {"parts": {
       "a holed sphere leaks gas": [{"key": "framework.toxic-release", "variant": "leak", "detail": "PhobosChemistry_ColdSphere", "expect": {"cells": "> 0"}}],
       "split or let out, all at once": [{"key": "framework.toxic-release", "variant": "at once", "detail": "PhobosChemistry_ColdSphere", "expect": {"cells": "> 0"}}]

@@ -243,7 +243,7 @@ for what went missing, and with vehicles the save may fail to load.
 | D'thorga Weather | Nothing: its barometers and weather screens go with it. Deconstruct them first to get part of the wood and steel back |
 | D'thorga Water Tap | Deconstruct every tap, and **lay a pipe back where each stood**, or the plumbing is cut in two |
 | D'thorga Patches | Delete bomb, rocket and heavy-casting bills it added. With Combat Extended: use up or sell bomb cases, bomb fills and missile seeker heads, and deconstruct turret hulls built under it |
-| D'thorga Industry | Nothing: version 0.1.0 saves nothing |
+| D'thorga Industry | Nothing: the towns' halls go with it, and their towns get used to it at once |
 | D'thorga Signals and Society | Deconstruct every radio building and drop every hand-held. Wait until no raid is on a home map: raiders it sent first for a radio or your stores would be left leaderless |
 
 ## When something goes wrong

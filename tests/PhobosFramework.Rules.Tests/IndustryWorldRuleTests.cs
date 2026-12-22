@@ -129,4 +129,60 @@ public class IndustryWorldRuleTests
         Assert.Equal(usual.Values.OrderBy(p => p.Key), back.Values.OrderBy(p => p.Key));
         Assert.Empty(GoodsUsual.FromLine("bad;=1;x=y").Values);
     }
+
+    static HallAt Smelter(double goods) => new(new HallKindFigures
+    {
+        Key = "Smelter", Family = "metals", Goods = new[] { goods, goods, goods }, Row = HallRule.RowOf("metals", null, 0.25, new Dictionary<string, double> { ["crops"] = 1.0 }),
+    }, HallSize.Small);
+
+    [Fact]
+    public void A_halls_goods_join_the_towns_and_a_new_hall_is_no_shortage_of_its_people()
+    {
+        double[] ground = GoodsTownRule.GroundFactors(Families(), new Dictionary<string, double> { ["Fields"] = 1.0 }, Town);
+        var world = new IndustryWorld();
+        IndustryTownFacts town = Facts("a", 0, ground, output: 5000, people: 40);
+        world.SumTowns(new[] { town }, Families(), Worth, 0, Town);
+        double metals = world.Sums["a"].Makes[0], crops = world.Sums["a"].Needs[1];
+        town.Halls = new[] { Smelter(400) };
+        world.SumTowns(new[] { town }, Families(), Worth, 1, Town);
+        IndustryTownSums sums = world.Sums["a"];
+        Assert.Equal(400, sums.Makes[0] - metals, 3);
+        Assert.Equal(300, sums.Needs[1] - crops, 3);
+        Assert.Equal(sums.Basket[1], crops, 6);
+        // Its first quadrum's work is a gain, the whole of it, and it wears off as the town grows used to it.
+        Assert.Equal(100, sums.HallChange, 3);
+        world.SumTowns(new[] { town }, Families(), Worth, 2, Town);
+        Assert.InRange(world.Sums["a"].HallChange, 1, 99);
+        Assert.True(world.Felt(Families(), Worth, Town)["a"].Silver > 0);
+    }
+
+    [Fact]
+    public void A_hall_leaves_what_the_towns_deals_promised()
+    {
+        var world = new IndustryWorld();
+        double[] ore = GoodsTownRule.GroundFactors(Families(), new Dictionary<string, double> { ["Ore"] = 1.0 }, Town);
+        double[] farm = GoodsTownRule.GroundFactors(Families(), new Dictionary<string, double> { ["Fields"] = 1.0 }, Town);
+        IndustryTownFacts mine = Facts("mine", 0, ore, output: 1000), fields = Facts("farm", 5, farm, output: 3000, people: 10);
+        world.SumTowns(new[] { mine, fields }, Families(), Worth, 0, Town);
+        world.UpdatePartners(Peace, null, 0, Deals);
+        world.Settle(Worth, 0, Deals);
+        double promised = world.Deals.Deals.Where(d => d.seller == "farm" && d.family == "crops").Sum(d => d.kilograms);
+        Assert.True(promised > 0);
+        fields.Halls = new[] { Smelter(1e6) };
+        world.SumTowns(new[] { mine, fields }, Families(), Worth, 1, Town);
+        Assert.True(world.Towns.First(t => t.key == "farm").Spare("crops") >= promised - 1e-6);
+        Assert.Empty(world.Deliver(Peace, null, 1, Economy, Deals).broken);
+        world.SellHalls(Families(), Worth);
+        Assert.InRange(world.Sums["farm"].Halls!.Runs[0].Sold, 0.0, 1.0);
+
+        // The mod gone: its towns' deals in those goods end as no fault, and they start a new usual.
+        List<IndustryDeal> ended = world.ForgetHalls(new Dictionary<string, HashSet<string>> { ["farm"] = new() { "crops", "metals" } });
+        Assert.NotEmpty(ended);
+        Assert.Empty(world.Deals.Deals);
+        Assert.False(world.Usual.ContainsKey("farm"));
+        Assert.False(world.BroughtUsual.ContainsKey("mine"));
+        fields.Halls = null;
+        world.SumTowns(new[] { mine, fields }, Families(), Worth, 2, Town);
+        Assert.All(world.Felt(Families(), Worth, Town).Values, felt => Assert.Equal(0.0, felt.Silver));
+    }
 }

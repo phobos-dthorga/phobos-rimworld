@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <loadFolders>
   <!-- RimWorld 1.7 only (owner, 8 November 2026; docs/development/building.md). Both dependencies are required (About.xml), so there are no
-       tie-in folders yet (docs/development/world-industry-slice-3.md, "Its setup (piece 0)"). 0.1.0 has no Defs or language files,
-       so Common is named here once it has its first. -->
+       tie-in folders yet (docs/development/world-industry-slice-3.md, "Its setup (piece 0)"). -->
   <v1.7>
     <li>/</li>
+    <li>Common</li>
     <li>1.7</li>
   </v1.7>
 </loadFolders>

@@ -52,6 +52,7 @@
   <PhobosGazette_Frost>Frost killed {SHARE} of the young crops at {PLACE}.</PhobosGazette_Frost>
   <PhobosGazette_Stormbound>A ship of {PLACE} turned back from rough seas.</PhobosGazette_Stormbound>
   <PhobosGazette_PartyArrived>Traders reached {PLACE} safely by road.</PhobosGazette_PartyArrived>
+  <PhobosGazette_HallsMore>Other towns you know of were at work too: {COUNT} more openings, enlargements, slowdowns and closings.</PhobosGazette_HallsMore>
   <PhobosGazette_Sky>Seen from the colony: {WHO}.</PhobosGazette_Sky>
 
   <PhobosGazette_BenefitFresh>Fresh news: a pleasure to read once</PhobosGazette_BenefitFresh>

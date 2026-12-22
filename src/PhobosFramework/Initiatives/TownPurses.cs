@@ -14,6 +14,9 @@ public interface ITownPurseKeeper
 
     /// <summary>Puts silver into a town's purse (a gift's share), up to the most it holds.</summary>
     void Put(Settlement town, double silver);
+
+    /// <summary>How much of what a town has put by came from the player's gifts (Framework 0.860.0): spent last, after its own.</summary>
+    double Given(Settlement town);
 }
 
 /// <summary>
@@ -39,11 +42,17 @@ public static class TownPurses
     /// <summary>What a town has put by for works, in silver; 0 without a keeper.</summary>
     public static double Has(Settlement town) => keeper?.Has(town) ?? 0.0;
 
+    /// <summary>What of a town's purse came as the colony's gifts and is not spent yet, in silver.</summary>
+    public static double Given(Settlement town) => keeper?.Given(town) ?? 0.0;
+
     /// <summary>How much silver a town is short of a cost: 0 when it can pay.</summary>
     public static int ShortBy(Settlement town, int cost) => PurseRule.ShortBy(Has(town), cost);
 
     /// <summary>Pays a cost from a town's purse; false, taking nothing, when it is short or nobody keeps purses. A cost of nothing always pays.</summary>
     public static bool Pay(Settlement town, int cost) => cost <= 0 || keeper != null && keeper.Pay(town, cost);
+
+    /// <summary>Whether a town could pay a cost only with what the player gave it (Framework 0.860.0), so the reason may name them.</summary>
+    public static bool NeedsGift(Settlement town, int cost) => keeper != null && PurseRule.NeedsGift(keeper.Has(town), keeper.Given(town), cost);
 
     /// <summary>Puts silver into a town's purse; nothing without a keeper.</summary>
     public static void Put(Settlement town, double silver)

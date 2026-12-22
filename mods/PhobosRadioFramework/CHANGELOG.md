@@ -5,6 +5,27 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.543.0] - 2026-12-22 - Draft
+
+Signals and Society's half of towns' halls (slice wi-s3.4, slice wi-s3.5 and slice wi-s3.6; docs/development/world-industry-slice-3.md). No setting is added,
+removed or given a new default; World industry's description is put right, as trips have gone by the deals since 0.531.0.
+
+### Added
+
+- **Towns' halls take part in world industry**, with D'thorga Industry on: their goods and needs join their town's, and its deals, prices and
+  fortunes follow. The Ledger's Industry page, a selected town on the world map, the radio log and the newspaper tell of them and why.
+- **A quarter of a gift's worth goes to a town's own works**, with D'thorga Industry on. The Industry page says how much of a town's purse came
+  from you. What a gift does for its radio is as before.
+
+### Fixed
+
+- **The foot of the Industry page said the figures changed nothing.** It now says what they do: traders price and stock by them, and a town's
+  fortunes follow its deals.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.542.1] - 2026-12-22 - Draft
 
 The owner's report of 22 Dec 2026: Where to went on looking for the best times when a geostationary satellite was tried for some towns. No

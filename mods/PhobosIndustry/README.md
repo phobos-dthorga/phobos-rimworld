@@ -2,28 +2,65 @@
 
 Manufacturing, trade and enterprise across a living world.
 
-One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. This first version saves
-nothing, so it is safe to add to a colony and safe to remove.
+One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
+running colony and safe to remove.
 
-Version 0.1.1, built 22 December 2026 for House D'thorga.
+Version 0.2.0, built 22 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Nothing to see in play yet.** This version is only the mod's frame: it loads and writes one line in the log. Towns' halls come in
-  the versions after it.
+- **It needs world industry on**, in D'thorga Signals and Society's settings (it is, unless you turned it off). Off, no town builds and
+  the halls that stand do no work.
+- **Give it a year or two.** Towns save up first, and no two start together: at the ordinary pace a town starts one work in two years
+  at most.
+- **You read about towns you have heard from.** Trade with a town, hear it on your radio or ask it for news; the others build unseen.
 - **Needs D'thorga Framework and D'thorga Signals and Society**, both loaded before it. **RimWorld 1.7 only.**
-- **Safe to add to a running colony, and safe to remove**: this version saves nothing in your save. Every mod's steps are in
+- **Safe to add to a running colony, and safe to remove**: the halls go with it, their towns get used to it at once, and nothing of
+  yours is ever in one. Every mod's steps are in
   [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
-- **No settings yet.**
+- **It never brings raids or other threats.**
 
-## What it will add
+## What it does
 
-The towns of the world will look at what they make and need once a quadrum, and now and then build, grow or close a **hall inside the
-town** (a tannery, a foundry, a gunsmith), paid for from a purse of their own, with the reason always kept and told: on the Ledger's
-Industry page, on the world map and in the gazette.
+Once a quadrum every other people's town looks at what it makes and lacks, and may start one work:
 
-How it is planned is in the design records: [world industry](../../docs/development/world-industry.md) and
-[its slice 3, "Towns act"](../../docs/development/world-industry-slice-3.md).
+| Work | When a town does it |
+| --- | --- |
+| **Build a hall** | It has the makings, or its neighbours do, and somebody near wants more of the goods |
+| **Enlarge a hall**, from small to medium to large | For three quadrums the hall had what it needed and sold what it made |
+| **Close a hall** | For three quadrums it had too little to work with, or hardly anybody bought its goods |
+
+- **Seventeen kinds of hall**: preserving house, brewhouse, mason's yard, joinery, tannery, weaving mill, foundry, fuel works, chemical
+  works, tailors' hall, apothecary, armoury, gunsmith, machine shop, engineering works, component works and prosthetics workshop. The
+  bigger and more advanced ones need a bigger or more advanced town.
+- **A village has room for one hall, a town for two, a city for three.**
+- **They pay from a purse of their own**, a little of what they make each quadrum. What they save for radios is never touched.
+- **A quarter of what your gifts are worth goes into that purse.** When a town could not have paid without you, its reason says so.
+- **A hall turns one kind of goods into dearer ones**, so its town offers more of them, wants more of what they are made from, and
+  strikes new deals. Short of its makings it works at a part of its strength, and says what it lacks.
+
+## Where to read it
+
+- **The Ledger's Industry page**: a town's halls, how each does and why it opened; what the town is at work on; and what it would build
+  but cannot, with the silver it is short.
+- **The world map**: one line for the town you select.
+- **The radio log and your colony's newspaper**: halls opening, growing, slowing down and closing, each with its reason. An issue
+  tells the three nearest and counts the rest.
+
+## Settings
+
+In **Options > Mod settings > D'thorga Industry**, under **Towns act**. Nothing has to be decided before you start a colony.
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| Towns build halls | Other people's towns build, enlarge and close halls. Off: halls already standing stay and work, and nothing new is started | On |
+| How busy towns are | The least time between one town's works: Off (none), Slow (four years), Ordinary (two years) or Busy (one year) | Ordinary |
+
+## For modders
+
+Another mod adds a kind of hall with a **PhobosHallKindDef** in XML alone; this mod's
+[HallKinds.xml](Common/Defs/Phobos/Industry/HallKinds.xml) says what each field does. How it is planned is in the design records:
+[world industry](../../docs/development/world-industry.md) and [its slice 3, "Towns act"](../../docs/development/world-industry-slice-3.md).
 
 ## Credits
 

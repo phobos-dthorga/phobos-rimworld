@@ -229,6 +229,17 @@ public static class Gazette
         Note(new GazetteStory(kind, Today, town.LabelCap, LivingEconomy.KeyOf(town), heard, lives, silver, figure, Way(town.Tile)));
     }
 
+    /// <summary>
+    /// A town's hall (IN46; Radio 0.543.0), for a town the colony has heard from: <paramref name="sentence"/> is the whole story with its reason, and
+    /// <paramref name="silver"/> the worth of the goods it is about.
+    /// </summary>
+    internal static void Hall(Settlement town, GazetteKind kind, string sentence, double silver)
+    {
+        Map? home = Find.Maps.FirstOrDefault(static m => m.IsPlayerHome);
+        double away = home == null ? 0.0 : Phobos.Framework.WorldMap.WorldPlaces.TilesApart(home.Tile, town.Tile);
+        Note(new GazetteStory(kind, Today, town.LabelCap, LivingEconomy.KeyOf(town), true, 0, silver, away, sentence));
+    }
+
     /// <summary>A town that has gone, from its tile: it has no name to give any more unless the colony had heard it.</summary>
     internal static void Gone(string name, PlanetTile tile, bool heard) =>
         Note(new GazetteStory(GazetteKind.TownFallen, Today, name, "", heard, 0, 0, 0, Way(tile)));
@@ -286,7 +297,10 @@ public static class Gazette
         People(store, to, facts);
         Harvests(store, to, facts);
         int skill = editor.skills?.GetSkill(SkillDefOf.Intellectual)?.Level ?? 0;
-        GazetteIssue issue = GazetteRule.Write(store.lastNumber + 1, from, to, facts, skill, editor.LabelShortCap);
+        GazetteIssue issue = GazetteRule.Write(store.lastNumber + 1, from, to, GazetteRule.FewHalls(facts, from, to), skill, editor.LabelShortCap);
+        int halls = issue.stories.Count(static s => s.Kind is GazetteKind.HallOpened or GazetteKind.HallGrew or GazetteKind.HallClosed or GazetteKind.HallShort);
+        if (halls > 0 && Seen.Wants("radio.gazette-halls", null))
+            Seen.Note("radio.gazette-halls", null, "issue " + issue.number, null, new[] { new KeyValuePair<string, double>("halls", halls) });
         GazetteTowns.Fill(issue);
         GazetteRule.Keep(store.issues, issue, RadioMod.Settings.almanacYears, GenDate.DaysPerYear);
         store.lastNumber = issue.number;

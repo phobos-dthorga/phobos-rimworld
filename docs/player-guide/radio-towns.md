@@ -275,6 +275,21 @@ small line. Click one to see it over the quadrums, with its booms and hard times
 below. **You hear of a town** from the week's market report on your radio (towns near you that your radio hears), from a news letter you
 ask it for, or by trading with it. A town heard of long ago says how old its news is.
 
+**The Ledger's Industry page** shows, for each town you have heard from, what it makes and lacks, its deals with other towns, and what it has put
+by for works of its own.
+
+### Towns' own halls
+
+With **D'thorga Industry**, other people's towns build **halls** inside their walls: a tannery, a foundry, a gunsmith and fourteen more kinds.
+
+- **A town builds** where it or its neighbours have the makings and somebody near wants the goods; **enlarges** a hall that did well for three
+  quadrums; and **closes** one that did badly for three.
+- **It takes time.** A town saves up first and starts one work in two years at most (the setting **How busy towns are**).
+- **The Industry page says why**, and what a town would build but cannot, with the silver it is short. Select a town on the world map for one
+  line of it. Openings and closings reach the radio log and your newspaper.
+- **To help one build, give it a gift.** A quarter of the gift's worth goes to its works, on top of what the gift does for its radio.
+- **A hall short of something slows down.** Its town wants more of that, and pays more for it: a good place to sell yours.
+
 **The Ledger's Almanac page** tells each year once it is over (and the year so far): its name, from what moved the towns most (**the Year of
 the Long Frost**, of the Burning Roads, of Plenty, or Quiet Fields when little did), the world's good and hard quadrums, the hardest-hit and
 best-off towns, the longest boom, the factions whose times turned, and towns lost to frost, fire from the sky or conquest. A town you never

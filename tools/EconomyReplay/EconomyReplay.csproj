@@ -24,6 +24,12 @@
     <Compile Include="../../src/PhobosFramework/Rules/CarriageRule.cs" Link="Rules/CarriageRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/IndustryDealRule.cs" Link="Rules/IndustryDealRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/IndustryWorldRule.cs" Link="Rules/IndustryWorldRule.cs" />
+    <!-- Halls inside towns (Framework 0.860.0): a town's purse, its choices and its halls, as the initiative kit runs them. -->
+    <Compile Include="../../src/PhobosFramework/Rules/HallRule.cs" Link="Rules/HallRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/PurseRule.cs" Link="Rules/PurseRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/InitiativeRule.cs" Link="Rules/InitiativeRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/PlanLifeRule.cs" Link="Rules/PlanLifeRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/SeededPickRule.cs" Link="Rules/SeededPickRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/GoodsManifestRule.cs" Link="Rules/GoodsManifestRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/TripDemandRule.cs" Link="Rules/TripDemandRule.cs" />
   </ItemGroup>

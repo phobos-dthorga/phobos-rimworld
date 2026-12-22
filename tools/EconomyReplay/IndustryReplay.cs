@@ -21,6 +21,7 @@ sealed class IndustryReplay
     readonly GoodsTownFigures town = new();
     readonly IndustryDealFigures deals = new();
     readonly Switches switches = new();
+    readonly HallsReplay halls = new();
 
     /// <summary>The replay's own switches, set by name as the figures are: <c>industry.feel=0</c> replays without slice 2's piece 6 (deals felt in
     /// fortunes), the run its pass is held against; 1 with it whole; 2 with the goods felt but no spill along deals; 3 with the spill along deals alone.</summary>
@@ -78,7 +79,7 @@ sealed class IndustryReplay
 
     /// <summary>Each figure by its name as set: the object holding it, and its field.</summary>
     IEnumerable<(string Name, object Owner, FieldInfo Field)> Fields() =>
-        Of(town).Concat(Of(deals)).Concat(Of(deals.carriage)).Concat(Of(deals.manifest)).Concat(Of(switches));
+        Of(town).Concat(Of(deals)).Concat(Of(deals.carriage)).Concat(Of(deals.manifest)).Concat(Of(switches)).Concat(Of(halls.Figures)).Concat(Of(halls.Play));
 
     static IEnumerable<(string, object, FieldInfo)> Of(object owner) => owner.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance)
         .Where(static f => f.FieldType == typeof(double) || f.FieldType == typeof(int)).OrderBy(static f => f.MetadataToken)
@@ -126,6 +127,7 @@ sealed class IndustryReplay
             if (node is JsonArray c && c.Count >= 3) homes.Add((c[0]!.GetValue<double>(), c[1]!.GetValue<double>(), c[2]!.GetValue<double>()));
         // The replay has no ground sheets: every family's ground factor is 1, as for a family no ground feeds. Learning goes on as in the game.
         neutral = Enumerable.Repeat(1.0, families.Count).ToArray();
+        halls.Read(given);
         return families.Count > 0;
     }
 
@@ -138,8 +140,9 @@ sealed class IndustryReplay
 
     /// <summary>As the other <c>Turn</c>, with what the deals did to each town's fortunes (slice 2, piece 6), none with the switch <c>industry.feel</c> off.</summary>
     public Dictionary<string, (double Met, double Fall, int Buys, int Sells)> Turn(int period, IEnumerable<(string Key, double Output, int People)> measured,
-        EconomyFigures economy, out Dictionary<string, IndustryTownFelt> felt)
+        EconomyFigures economy, out Dictionary<string, IndustryTownFelt> felt, IReadOnlyDictionary<string, EconomyVerdict>? verdicts = null)
     {
+        halls.Before(period, world);
         var facts = new List<IndustryTownFacts>();
         foreach (var (key, output, people) in measured)
         {
@@ -147,12 +150,15 @@ sealed class IndustryReplay
             facts.Add(new IndustryTownFacts
             {
                 Key = key, Faction = at.Faction, X = at.X, Y = at.Y, Z = at.Z, Output = output, People = people, Place = at.Place, Tech = at.Tech, Ground = neutral,
+                Halls = halls.At(key),
             });
         }
         world.SumTowns(facts, families, worth, period, town);
         world.UpdatePartners(static (a, b) => false, null, 0, deals);
         IndustrySettled settled = world.Settle(worth, period, deals);
         IndustryDelivered delivered = world.Deliver(static (a, b) => false, null, period, economy, deals);
+        world.SellHalls(families, worth);
+        halls.After(period, world, facts, families, worth, deals, verdicts);
         GoodsPriceSpan span = GoodsPriceRule.Span(GoodsPriceStrength.Ordinary);
         world.UpdatePrices(families, span);
         double[] all = world.Sums.Keys.SelectMany(key => world.Prices.Of(key) ?? Array.Empty<double>()).ToArray();
@@ -284,5 +290,6 @@ sealed class IndustryReplay
         ["spareTripSilver"] = new JsonArray(SpareTripSilver.Select(static v => (JsonNode)Math.Round(v, 1)).ToArray()),
         ["longestWaitDays"] = new JsonArray(LongestWaitDays.Select(static v => (JsonNode)Math.Round(v, 1)).ToArray()),
         ["waitedOverYear"] = WaitedOverYear,
+        ["halls"] = halls.Summary(),
     };
 }

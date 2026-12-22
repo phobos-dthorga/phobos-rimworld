@@ -110,12 +110,20 @@ public static class OrbitalHomes
     }
 }
 
-/// <summary>A circling home's inspect pane says what it is over and its next pass (Radio 0.261.0, OH6). With the setting off it reads one flag.</summary>
+/// <summary>
+/// A circling home's inspect pane says what it is over and its next pass (Radio 0.261.0, OH6). With the setting off it reads one flag. Another people's town
+/// says what it is building, and why (Radio 0.543.0, world industry IN5), while a mod keeps towns' halls.
+/// </summary>
 [HarmonyPatch(typeof(MapParent), nameof(MapParent.GetInspectString))]
 internal static class Patch_MapParent_GetInspectString_OrbitalHomes
 {
     public static void Postfix(MapParent __instance, ref string __result)
     {
+        if (__instance is Settlement town && Services.WorldIndustry.MapLine(town) is { } works)
+        {
+            __result = __result.NullOrEmpty() ? works : __result + "\n" + works;
+            return;
+        }
         if (!OrbitalHomes.On || OrbitalHomes.InspectText(__instance) is not { } line) return;
         __result = __result.NullOrEmpty() ? line : __result + "\n" + line;
     }

@@ -42,6 +42,15 @@ public static class PurseRule
     /// <summary>What part of a gift of <paramref name="silver"/> goes to the purse: <paramref name="share"/> of it, never less than none.</summary>
     public static double Gift(double silver, double share) => silver > 0 && share > 0 ? silver * Math.Min(1.0, share) : 0.0;
 
+    /// <summary>The share of a gift's worth that goes to a town's purse for works (Framework 0.860.0; the owner, card wi3-push: a gift fills it) [A].</summary>
+    public const double GiftShare = 0.25;
+
+    /// <summary>What is left of the gifts in a purse after it paid <paramref name="cost"/>: its own silver goes first.</summary>
+    public static double GivenAfter(double has, double given, double cost) => Math.Clamp(Math.Min(given, has - cost), 0.0, Math.Max(0.0, given));
+
+    /// <summary>Whether a purse can pay a cost, and could not without what was given to it.</summary>
+    public static bool NeedsGift(double has, double given, int cost) => given > 0 && has >= cost && has - given < cost;
+
     /// <summary>How much silver a purse is short of a cost, whole silver rounded up: 0 when it can pay.</summary>
     public static int ShortBy(double has, int cost) => cost <= 0 ? 0 : Math.Max(0, (int)Math.Ceiling(cost - Math.Max(0.0, has)));
 }

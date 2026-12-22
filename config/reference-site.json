@@ -51,6 +51,7 @@
     "src/PhobosFactory",
     "src/PhobosFactory.Hygiene",
     "src/PhobosFarming",
+    "src/PhobosIndustry",
     "src/PhobosRadio",
     "src/PhobosRadio.Vehicles",
     "src/PhobosWaterTap"

@@ -191,9 +191,10 @@ public static class GoodsTownRule
     /// <see cref="GoodsTownFigures.FeltGainMost"/> of <paramref name="output"/> above and <see cref="GoodsTownFigures.FeltLossMost"/> below. No dice, and
     /// nothing from nothing: a town whose deals bring what they always did feels nothing.
     /// </summary>
-    public static GoodsFelt OutputChange(IReadOnlyList<double> change, IReadOnlyList<double> needs, double output, GoodsTownFigures figures)
+    /// <param name="halls">What its halls' work came to above or below its usual, in silver (slice 3, piece 4): held with the rest.</param>
+    public static GoodsFelt OutputChange(IReadOnlyList<double> change, IReadOnlyList<double> needs, double output, GoodsTownFigures figures, double halls = 0.0)
     {
-        double sum = 0.0;
+        double sum = double.IsNaN(halls) || double.IsInfinity(halls) ? 0.0 : halls;
         int n = Math.Min(change.Count, needs.Count);
         var each = new double[n];
         for (int i = 0; i < n; i++)
@@ -250,6 +251,22 @@ public sealed class GoodsUsual
                 && !double.IsNaN(value)) made.usual[pair.Substring(0, at)] = Math.Clamp(value, 0.0, 1.0);
         }
         return made;
+    }
+
+    /// <summary>The key a town's halls' usual work is kept under, beside its families'; no family Def may be named so.</summary>
+    const string Halls = "halls";
+
+    /// <summary>
+    /// The change in a town's halls' work from its usual (slice 3, piece 4; Framework 0.860.0), both as shares of its output, then learns. A town with no
+    /// halls yet has a usual of none, so its first hall is a gain; a town that never had one keeps nothing.
+    /// </summary>
+    public double TurnHalls(double share, GoodsTownFigures figures)
+    {
+        double now = double.IsNaN(share) ? 0.0 : Math.Clamp(share, 0.0, 1.0), was = usual.TryGetValue(Halls, out double had) ? had : 0.0;
+        double next = was + (now - was) * Math.Clamp(figures.UsualLearn, 0.0, 1.0);
+        if (next < 0.0005) usual.Remove(Halls);
+        else usual[Halls] = next;
+        return now - was;
     }
 
     /// <summary>

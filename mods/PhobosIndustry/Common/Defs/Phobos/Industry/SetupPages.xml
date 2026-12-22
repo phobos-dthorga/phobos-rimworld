@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- This mod's card in the setup wizard's "What we found" step (docs/development/first-load-setup-wizard.md). Its choices are in SetupQuestions.xml. -->
+  <Phobos.Framework.Setup.PhobosSetupPageDef>
+    <defName>PhobosSetup_Industry</defName>
+    <label>D'thorga Industry</label>
+    <description>Other people's towns build halls inside their walls to work their goods into dearer ones, enlarge those that do well and close those that do badly, each for a reason you can read.</description>
+    <order>45</order>
+    <version>1</version>
+  </Phobos.Framework.Setup.PhobosSetupPageDef>
+</Defs>
