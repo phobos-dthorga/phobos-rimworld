@@ -24,6 +24,14 @@ public interface IPhobosStrikePoint : IPhobosLaunchPoint
     string CallKeys(PhobosStrikeMission mission);
 }
 
+/// <summary>A strike point whose crew is aboard already (Framework 0.852.0; LC28b in docs/development/launch-control.md), such as a boat's tube: nobody walks
+/// to a panel, and the mission launches from it itself once their keys are turned (<see cref="TwoKeys.TurnAboard"/>).</summary>
+public interface IPhobosCrewedStrikePoint : IPhobosStrikePoint
+{
+    /// <summary>Everyone aboard who might turn a key, those to be asked first in front.</summary>
+    IReadOnlyList<Pawn> KeyCrew { get; }
+}
+
 /// <summary>
 /// A strike planned for a time (Framework 0.850.0; LC23 in docs/development/launch-control.md): a missile, and the place it is to come down on. It never
 /// leaves by the clock alone (the owner's card lc-strike-missions): at its time people are called to turn their keys, and it goes as they do.
@@ -116,6 +124,7 @@ public class MissionWorker_Strike : MissionWorker
         bool waitsHere = point is IPhobosStrikePoint panel && panel.WaitingFor == strike;
         foreach (LaunchCheck check in point.Checks())
             if (!check.Passed && !(waitsHere && check.Id == CompPhobosLaunchBay.KeysCheck)) return check.Why;
+        if (PatrolBoxes.Refusal(strike) is { } away) return away;
         if (MissileOrders.Refusal(point.Tile, PhobosLaunchLoadExtension.Of(strike.item), strike.target) is { } refused) return refused;
         return !strike.warAccepted && MissileOrders.WouldStartWar(PhobosLaunchLoadExtension.Of(strike.item), strike.target) is { } faction ? "PhobosMission_WouldStartWar".Translate(faction.Name.Named("FACTION")).Resolve() : null;
     }
@@ -132,12 +141,22 @@ public class MissionWorker_Strike : MissionWorker
     {
         MissionStanding standing = base.Look(mission);
         if (standing.State != MissionPads.Ready || mission is not PhobosStrikeMission strike || standing.Point is not IPhobosStrikePoint point) return standing;
-        // Never ready by the clock alone: it stays held until the keys are turned, and the point launches it then.
+        // Never ready by the clock alone: it stays held until the keys are turned, and the point launches it then. From a hull her crew is at the panel, so
+        // the mission itself launches once their keys are turned (LC28b).
+        if (point is IPhobosCrewedStrikePoint crewed && withinLimit)
+        {
+            (bool turned, string says) = TwoKeys.TurnAboard(point.Owner, strike, crewed.KeyCrew);
+            return turned ? standing : new(MissionPads.Blocked, point, says);
+        }
         return new(MissionPads.Blocked, point, withinLimit ? point.CallKeys(strike) : "PhobosMission_KeysLate".Translate().Resolve());
     }
 
-    /// <summary>Only the keys launch a strike.</summary>
-    public override bool Launch(PhobosMission mission, IPhobosLaunchPoint point) => false;
+    /// <summary>Only the keys launch a strike: a silo's panel as the last is turned, and a hull's tube here, once her crew has turned theirs.</summary>
+    public override bool Launch(PhobosMission mission, IPhobosLaunchPoint point) =>
+        mission is PhobosStrikeMission strike && point is IPhobosCrewedStrikePoint && strike.WaitsAt(point.Owner) && strike.Turned.Count >= TwoKeys.NeededPlanned && point.LaunchFor(mission);
+
+    /// <summary>Decoys leave ahead of the warheads (LC29), as they do in a boat's standing order.</summary>
+    public override int OrderAtOnce(PhobosMission mission) => PhobosLaunchLoadExtension.Of(mission.item)?.warhead == WarheadKind.Decoy ? 0 : 1;
 
     public override string? Ended(PhobosMission mission)
     {
@@ -151,7 +170,7 @@ public class MissionWorker_Strike : MissionWorker
     public override TaggedString LetterText(PhobosMission mission, float hours, MissionStanding standing)
     {
         if (mission is not PhobosStrikeMission { order: true } strike) return base.LetterText(mission, hours, standing);
-        return "PhobosMission_LetterStrike".Translate(strike.item!.label.Named("KIND"), strike.TargetName.Named("TARGET"), strike.Place.Named("PLACE"), hours.ToString("0.#").Named("HOURS"),
+        return (strike.hull != null ? "PhobosMission_LetterStrikeAboard" : "PhobosMission_LetterStrike").Translate(strike.item!.label.Named("KIND"), strike.TargetName.Named("TARGET"), strike.Place.Named("PLACE"), hours.ToString("0.#").Named("HOURS"),
             TwoKeys.NeededPlanned.Named("KEYS"), HoldHours(strike).Named("LIMIT"), standing.Says.Named("STANDING"));
     }
 
@@ -160,12 +179,19 @@ public class MissionWorker_Strike : MissionWorker
         : base.HoldBeginsText(mission, standing);
 
     /// <summary>Plans a strike: a load of this kind from a home, at a place, at a time. Null when it may not be aimed there.</summary>
-    public static PhobosStrikeMission? Plan(ThingDef load, MapParent home, IPhobosLaunchPoint? only, PlanetTile target, long tick, bool warAccepted)
+    public static PhobosStrikeMission? Plan(ThingDef load, MapParent home, IPhobosLaunchPoint? only, PlanetTile target, long tick, bool warAccepted) =>
+        Plan(load, home, null, home.Tile, only, target, tick, warAccepted);
+
+    /// <summary>The same from a hull's tubes (Framework 0.852.0, LC28b), worked from her patrol box where she has one, else from where she is now.</summary>
+    public static PhobosStrikeMission? Plan(ThingDef load, Thing hull, IPhobosLaunchPoint? only, PlanetTile target, long tick, bool warAccepted) =>
+        Plan(load, null, hull, PatrolBoxes.PlaceOf(hull), only, target, tick, warAccepted);
+
+    static PhobosStrikeMission? Plan(ThingDef load, MapParent? home, Thing? hull, PlanetTile from, IPhobosLaunchPoint? only, PlanetTile target, long tick, bool warAccepted)
     {
-        if (WorldComponent_PhobosMissions.Current is not { } missions || MissileOrders.Refusal(home.Tile, PhobosLaunchLoadExtension.Of(load), target) != null) return null;
+        if (WorldComponent_PhobosMissions.Current is not { } missions || MissileOrders.Refusal(from, PhobosLaunchLoadExtension.Of(load), target) != null) return null;
         var mission = new PhobosStrikeMission
         {
-            kind = PhobosMissionKindDefOf.PhobosMission_Strike, item = load, home = home, target = target, warAccepted = warAccepted, tick = tick, order = true,
+            kind = PhobosMissionKindDefOf.PhobosMission_Strike, item = load, home = home, hull = hull, target = target, warAccepted = warAccepted, tick = tick, order = true,
             targetName = Find.WorldObjects.MapParentAt(target)?.LabelCap ?? WorldPlaces.Describe(target),
         };
         missions.Add(mission);

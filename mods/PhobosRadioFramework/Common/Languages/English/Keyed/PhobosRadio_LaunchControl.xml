@@ -65,6 +65,7 @@
   <PhobosLaunchCtl_Mismatch>holds something else</PhobosLaunchCtl_Mismatch>
   <PhobosLaunchCtl_Propellant>Propellant</PhobosLaunchCtl_Propellant>
   <PhobosLaunchCtl_NoMission>No launch planned</PhobosLaunchCtl_NoMission>
+  <PhobosLaunchCtl_InTube>{COUNT} in this tube</PhobosLaunchCtl_InTube>
 
   <!-- Planning a launch: the four steps. -->
   <PhobosLaunchCtl_StepWhatFor>What for</PhobosLaunchCtl_StepWhatFor>
@@ -92,7 +93,7 @@
   <!-- A strike (Radio 0.539.0; LC23): the same four steps, a missile and a target. {TARGET} is a town or a camp, {STRIKE} is "missile at town". -->
   <PhobosLaunchCtl_ForSatellite>Satellite</PhobosLaunchCtl_ForSatellite>
   <PhobosLaunchCtl_ForStrike>Strike</PhobosLaunchCtl_ForStrike>
-  <PhobosLaunchCtl_NoStrikeSilo>You have no strike silo to plan a strike from.</PhobosLaunchCtl_NoStrikeSilo>
+  <PhobosLaunchCtl_NoStrikeSilo>You have no strike silo and no boat with launch tubes to plan a strike from.</PhobosLaunchCtl_NoStrikeSilo>
   <PhobosLaunchCtl_StrikeNote>Plan a missile strike on another faction's town or camp: choose the missile, the target, and the time. It never leaves by itself. At its time people are called to the silo to turn their launch keys ({KEYS} needed).</PhobosLaunchCtl_StrikeNote>
   <PhobosLaunchCtl_StrikeWhatNote>Choose the missile and where it goes from. How far each reaches is beside its name.</PhobosLaunchCtl_StrikeWhatNote>
   <PhobosLaunchCtl_Km>{KM} km</PhobosLaunchCtl_Km>
@@ -124,4 +125,51 @@
   <PhobosLaunchCtl_NoRadar>no radar</PhobosLaunchCtl_NoRadar>
   <PhobosLaunchCtl_RadarElsewhere>radar picture</PhobosLaunchCtl_RadarElsewhere>
   <PhobosLaunchCtl_InterceptRadar>It fires on what this radar sees: {RADAR}.</PhobosLaunchCtl_InterceptRadar>
+
+  <!-- A boat's page (Radio 0.541.0; LC24 to LC31). {BOAT} is her name; {LOAD} is what leaves, such as "missile at town". -->
+  <PhobosLaunchCtl_ViewBoat>Boat</PhobosLaunchCtl_ViewBoat>
+  <PhobosLaunchCtl_ViewBoatTip>Your boat with launch tubes: whether she can launch, where she patrols, and what leaves her next.</PhobosLaunchCtl_ViewBoatTip>
+  <PhobosLaunchCtl_BoatGoTo>Go to her</PhobosLaunchCtl_BoatGoTo>
+  <PhobosLaunchCtl_FromBox>{BOAT}, from her patrol box</PhobosLaunchCtl_FromBox>
+  <PhobosLaunchCtl_FromHere>{BOAT}, from where she is now</PhobosLaunchCtl_FromHere>
+  <PhobosLaunchCtl_BoxNone>She has no patrol box. Her launches are planned from where she is now, and may leave from anywhere.</PhobosLaunchCtl_BoxNone>
+  <PhobosLaunchCtl_BoxInside>She is in her patrol box. Her launches are planned from its middle, and wait whenever she is outside it.</PhobosLaunchCtl_BoxInside>
+  <PhobosLaunchCtl_BoxAway>She is outside her patrol box, {KM} km from its middle. Her launches wait until she is inside it.</PhobosLaunchCtl_BoxAway>
+  <PhobosLaunchCtl_BoxNowhere>She has a patrol box, but is neither on a map nor at sea now.</PhobosLaunchCtl_BoxNowhere>
+  <PhobosLaunchCtl_BoxOnGlobe>Draw box on the globe</PhobosLaunchCtl_BoxOnGlobe>
+  <PhobosLaunchCtl_BoxOnMap>Draw box on this map</PhobosLaunchCtl_BoxOnMap>
+  <PhobosLaunchCtl_BoxTip>Click two opposite corners of the stretch of sea she is to launch from. Her launches are then planned from its middle, and wait until she is inside it. This does not send her there.</PhobosLaunchCtl_BoxTip>
+  <PhobosLaunchCtl_BoxStop>Stop drawing</PhobosLaunchCtl_BoxStop>
+  <PhobosLaunchCtl_BoxStopTip>Leave her patrol box as it was.</PhobosLaunchCtl_BoxStopTip>
+  <PhobosLaunchCtl_BoxRemove>Remove box</PhobosLaunchCtl_BoxRemove>
+  <PhobosLaunchCtl_BoxRemoveTip>Take her patrol box away. Her launches may then leave from anywhere.</PhobosLaunchCtl_BoxRemoveTip>
+  <PhobosLaunchCtl_BoxFirst>Click the first corner</PhobosLaunchCtl_BoxFirst>
+  <PhobosLaunchCtl_BoxSecond>Click the opposite corner</PhobosLaunchCtl_BoxSecond>
+  <PhobosLaunchCtl_BoxDrawn>{BOAT} has a new patrol box. Her launches wait until she is inside it.</PhobosLaunchCtl_BoxDrawn>
+  <PhobosLaunchCtl_BoxPartOut>The furthest corner of her patrol box is {KM} km from the target, and this missile reaches {REACH} km. From there the launch would wait.</PhobosLaunchCtl_BoxPartOut>
+  <PhobosLaunchCtl_SealedNone>She carries no standing order.</PhobosLaunchCtl_SealedNone>
+  <PhobosLaunchCtl_Sealed>She carries a sealed standing order, written on {DATE}.</PhobosLaunchCtl_Sealed>
+  <PhobosLaunchCtl_SealedUnknownDay>She carries a sealed standing order. The day it was written was not noted.</PhobosLaunchCtl_SealedUnknownDay>
+  <PhobosLaunchCtl_SealedOpen>Her standing order has been opened.</PhobosLaunchCtl_SealedOpen>
+  <PhobosLaunchCtl_LoudNone>She has made no loud noise lately that could still give her away.</PhobosLaunchCtl_LoudNone>
+  <PhobosLaunchCtl_LoudNow>She is loud for {TIME} more, and a typical listener hears her within {KM} km. Anyone who does may know where she was for up to {KNOWN}.</PhobosLaunchCtl_LoudNow>
+  <PhobosLaunchCtl_LoudBefore>She made a loud noise {TIME} ago. Anyone who heard it may still know where she was for up to {KNOWN}.</PhobosLaunchCtl_LoudBefore>
+  <PhobosLaunchCtl_NextNone>No launches from her are planned.</PhobosLaunchCtl_NextNone>
+  <PhobosLaunchCtl_NextTitle>What leaves her next, in order:</PhobosLaunchCtl_NextTitle>
+  <PhobosLaunchCtl_NextLine>{NUMBER}. {LOAD}, in {HOURS} hours</PhobosLaunchCtl_NextLine>
+  <PhobosLaunchCtl_NextWith>{NUMBER}. {LOAD}, straight after</PhobosLaunchCtl_NextWith>
+  <PhobosLaunchCtl_NextHeld>{NUMBER}. {LOAD}, waiting now</PhobosLaunchCtl_NextHeld>
+  <PhobosLaunchCtl_NextMore>and {COUNT} more</PhobosLaunchCtl_NextMore>
+
+  <!-- A strike from a boat: several at once, decoys first (LC28 and LC29). -->
+  <PhobosLaunchCtl_StrikeNoteBoat>Plan a missile strike on another faction's town or camp: choose the missile, the target, and the time. It never leaves by itself. At its time people aboard turn their launch keys ({KEYS} needed).</PhobosLaunchCtl_StrikeNoteBoat>
+  <PhobosLaunchCtl_StrikeHoldTipBoat>How long the strike waits for her to be ready and for the launch keys once its time comes. After that it waits for the same time the next day.</PhobosLaunchCtl_StrikeHoldTipBoat>
+  <PhobosLaunchCtl_StrikeKeysBoat>Launch keys needed: {KEYS}, turned by people aboard. Those who are asleep are woken for it.</PhobosLaunchCtl_StrikeKeysBoat>
+  <PhobosLaunchCtl_SalvoMissiles>Missiles: {COUNT}</PhobosLaunchCtl_SalvoMissiles>
+  <PhobosLaunchCtl_SalvoDecoys>Decoys: {COUNT}</PhobosLaunchCtl_SalvoDecoys>
+  <PhobosLaunchCtl_SalvoTip>How many leave together. Decoys carry no warhead: they leave first, so that defences fire at them. Each launch is planned on its own and can be removed on its own.</PhobosLaunchCtl_SalvoTip>
+  <PhobosLaunchCtl_SalvoOrder>Leaving first: {DECOYS} × {DECOY}. Then {COUNT} × {KIND}.</PhobosLaunchCtl_SalvoOrder>
+  <PhobosLaunchCtl_SalvoPlain>Leaving: {COUNT} × {KIND}.</PhobosLaunchCtl_SalvoPlain>
+  <PhobosLaunchCtl_SalvoPlanned>{COUNT} launches at {TARGET} are planned.</PhobosLaunchCtl_SalvoPlanned>
+  <PhobosLaunchCtl_DecoyRefused>The decoys cannot go there. {WHY}</PhobosLaunchCtl_DecoyRefused>
 </LanguageData>

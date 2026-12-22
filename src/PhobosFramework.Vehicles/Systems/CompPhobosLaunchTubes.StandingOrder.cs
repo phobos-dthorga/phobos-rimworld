@@ -26,6 +26,8 @@ public partial class CompPhobosLaunchTubes
     bool orderOpen;
     StandingAct orderAct;
     bool sailed;
+    /// <summary>When it was written, in the game's ticks (Framework 0.852.0, LC26); -1 for one written before that was kept.</summary>
+    int orderWritten = -1;
     /// <summary>Why the opened order waits, for her button's text; not saved, worked out again at the next hour.</summary>
     string? orderWaits;
 
@@ -39,6 +41,7 @@ public partial class CompPhobosLaunchTubes
     public void WriteOrder(StandingOrderKind kind, PlanetTile place)
     {
         order = kind;
+        orderWritten = kind == StandingOrderKind.None ? -1 : Find.TickManager.TicksGame;
         orderPlace = kind == StandingOrderKind.Retaliate ? place : PlanetTile.Invalid;
         orderOpen = false;
         sailed = false;
@@ -203,6 +206,7 @@ public partial class CompPhobosLaunchTubes
         Scribe_Values.Look(ref orderOpen, "PhobosStandingOrderOpen");
         Scribe_Values.Look(ref orderAct, "PhobosStandingOrderAct", StandingAct.Hold);
         Scribe_Values.Look(ref sailed, "PhobosStandingOrderSailed");
+        Scribe_Values.Look(ref orderWritten, "PhobosStandingOrderWritten", -1);
     }
 }
 

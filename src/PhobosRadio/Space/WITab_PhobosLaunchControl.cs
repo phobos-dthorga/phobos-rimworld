@@ -15,9 +15,9 @@ namespace Phobos.Radio.UI;
 /// <summary>
 /// Launch control's short tab on the world's info pane (LC16 in docs/development/launch-control.md, Radio 0.538.0): on a home with launch points, its pads
 /// by number, each with what it holds and its worst lamp, and its next mission with a countdown; on a satellite of ours, its kind, battery and worn-by day;
-/// and <b>Open launch control</b>. Nothing patched: it is put on the world objects' Defs at start-up, as the place tabs are. A boat's comes with her page
-/// (lc-s7).
-/// <para>Cost: nothing while it is not shown. Shown, it reads its home's board every 250 ticks.</para>
+/// and <b>Open launch control</b>. Since Radio 0.541.0 (LC31) a caravan with a boat that has launch tubes has it too: her tubes, and the way to her page.
+/// Nothing patched: it is put on the world objects' Defs at start-up, as the place tabs are.
+/// <para>Cost: nothing while it is not shown. Shown, it reads its home's or boat's board every 250 ticks.</para>
 /// </summary>
 public sealed class WITab_PhobosLaunchControl : KitWorldTab
 {
@@ -35,12 +35,23 @@ public sealed class WITab_PhobosLaunchControl : KitWorldTab
     {
         MapParent { HasMap: true } home => home.Faction == Faction.OfPlayer && LaunchPoints.On(home.Map).Count > 0,
         WorldObject_PhobosSatellite satellite => satellite.Ours,
+        Caravan caravan => BoatIn(caravan) != null,
         _ => false,
     };
+
+    /// <summary>The first boat with launch tubes in a caravan of ours, or null.</summary>
+    static Thing? BoatIn(Caravan caravan)
+    {
+        if (!caravan.IsPlayerControlled) return null;
+        foreach (Pawn pawn in caravan.PawnsListForReading)
+            if (LaunchPoints.HullOf(pawn) != null) return pawn;
+        return null;
+    }
 
     protected override void DrawTab(Rect rect)
     {
         float y = rect.y;
+        Thing? boat = SelObject is Caravan caravan ? BoatIn(caravan) : null;
         if (SelObject is WorldObject_PhobosSatellite satellite)
         {
             Widgets.Label(new Rect(rect.x, y, rect.width, RowHeight), satellite.LabelCap);
@@ -53,9 +64,10 @@ public sealed class WITab_PhobosLaunchControl : KitWorldTab
                     Widgets.Label(new Rect(rect.x, y, rect.width, RowHeight), "PhobosLaunchCtl_TabWornIn".Translate(((float)satellite.WornInDays).ToString("0").Named("DAYS")));
             y += RowHeight + 6f;
         }
-        else if (SelObject is MapParent { HasMap: true } home)
+        else if (boat != null || SelObject is MapParent { HasMap: true })
         {
-            board.Read(home.Map);
+            if (boat != null) board.ReadBoat(boat);
+            else board.Read(((MapParent)SelObject).Map);
             foreach (LaunchBoardPad pad in board.All)
             {
                 var row = new Rect(rect.x, y, rect.width, RowHeight);
@@ -73,13 +85,21 @@ public sealed class WITab_PhobosLaunchControl : KitWorldTab
                 y += RowHeight;
             }
             y += 6f;
-            if (Seen.Wants("radio.launch-control-tab")) Seen.Note("radio.launch-control-tab", null, board.All.Count() + " pads");
+            if (boat != null)
+            {
+                if (Seen.Wants("radio.launch-control-tab-boat", boat)) Seen.Note("radio.launch-control-tab-boat", boat, board.All.Count() + " tubes");
+            }
+            else if (Seen.Wants("radio.launch-control-tab")) Seen.Note("radio.launch-control-tab", null, board.All.Count() + " pads");
         }
-        if (Widgets.ButtonText(new Rect(rect.x, y, 200f, 28f), "PhobosLaunchCtl_TabOpen".Translate())) Window_LaunchControl.Open("tab");
+        if (Widgets.ButtonText(new Rect(rect.x, y, 200f, 28f), "PhobosLaunchCtl_TabOpen".Translate()))
+        {
+            if (boat != null) Window_LaunchControl.OpenFor(boat);
+            else Window_LaunchControl.Open("tab");
+        }
     }
 }
 
-/// <summary>Puts launch control's tab on homes and satellites, and its button among the world map's own (LC15, LC16). Once, at start-up.</summary>
+/// <summary>Puts launch control's tab on homes, satellites and caravans, its button among the world map's own, and the one a boat shows (LC15, LC16, LC31). Once, at start-up.</summary>
 [StaticConstructorOnStartup]
 public static class LaunchControlStartup
 {
@@ -89,9 +109,10 @@ public static class LaunchControlStartup
         foreach (WorldObjectDef def in DefDatabase<WorldObjectDef>.AllDefsListForReading)
         {
             if (def.worldObjectClass == null) continue;
-            if (!typeof(MapParent).IsAssignableFrom(def.worldObjectClass) && !typeof(WorldObject_PhobosSatellite).IsAssignableFrom(def.worldObjectClass)) continue;
+            if (!typeof(MapParent).IsAssignableFrom(def.worldObjectClass) && !typeof(WorldObject_PhobosSatellite).IsAssignableFrom(def.worldObjectClass) && !typeof(Caravan).IsAssignableFrom(def.worldObjectClass)) continue;
             if (!(def.inspectorTabsResolved ??= new List<InspectTabBase>()).Contains(tab)) def.inspectorTabsResolved.Add(tab);
         }
+        LaunchPoints.ControlButton = static () => Window_LaunchControl.Button();
         // Among the world map's own small buttons at its foot (the owner's card lc-s5-world-button), once there is something to launch from.
         KitWorldButtons.Add(new KitWorldButton("PhobosRadio_LaunchControl", SatelliteTextures.Planner, static () => "PhobosLaunchCtl_WorldButtonTip".Translate().Resolve(),
             static () =>
@@ -105,12 +126,12 @@ public static class LaunchControlStartup
     static int shownFrame = -1;
     static bool shown;
 
-    /// <summary>Whether the button shows: a home has launch points, or something of ours is in orbit. Worked out once a frame.</summary>
+    /// <summary>Whether the button shows: a home or a boat has launch points, or something of ours is in orbit. Worked out once a frame; the boats once an hour.</summary>
     static bool Shown()
     {
         if (shownFrame == Time.frameCount) return shown;
         shownFrame = Time.frameCount;
-        shown = Window_LaunchControl.Showing || Satellites.InOrbit().Any();
+        shown = Window_LaunchControl.Showing || Satellites.InOrbit().Any() || LaunchBoard.Boats().Count > 0;
         if (!shown)
             foreach (Map map in Find.Maps)
                 if (map.IsPlayerHome && LaunchPoints.On(map).Count > 0)

@@ -294,8 +294,9 @@ authored, as the radio's rules ask.
 **Part H has its own record, [her tubes, our missile and a missile defence](strategic-submarine-tubes.md)** (17 Dec 2026, TB1 to TB27,
 with SB62): a tube is one launch bay of the Framework's core, a land silo another, and the land half is built first.
 
-**Her tubes on one screen with the land silos** is [launch control](launch-control.md#part-d-the-boats-page-lc-s7) (20 Dec 2026, design only,
-LC24 to LC31): each tube a pad, her depth, fix, keys and damage as lamps, and a launch planned from where she will be.
+**Her tubes on one screen with the land silos** is [launch control](launch-control.md#lc-s7-as-built) (LC24 to LC31, built
+22 Dec 2026): each tube a pad, her depth, keys, ice and damage as lamps, and a launch planned from her patrol box or where she is. Her fix
+(SB46) shows as not modelled yet.
 
 | # | Row | What it is | Lets · Stops · Changes · Who notices | Risk |
 | --- | --- | --- | --- | --- |

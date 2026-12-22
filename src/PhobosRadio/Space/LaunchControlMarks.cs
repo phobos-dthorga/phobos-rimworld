@@ -31,7 +31,7 @@ public static class LaunchControlMarks
 
     /// <summary>The keys of the marks, so both maps select the same thing.</summary>
     public const string HomeKey = "launch-control-home", PlannedKey = "launch-control-planned", StationKey = "launch-control-station", SatelliteKey = "launch-control-satellite",
-        TargetKey = "launch-control-target";
+        TargetKey = "launch-control-target", BoatKey = "launch-control-boat";
 
     static readonly List<KitGlobeLine> lines = new();
     static readonly List<KitGlobeMark> marks = new();
@@ -48,9 +48,63 @@ public static class LaunchControlMarks
         if (Seen.Wants("radio.launch-control", null, "globe")) Seen.Note("radio.launch-control", null, SpaceGlobe.TracksDrawn + " tracks on the globe", "globe");
         foreach (KitGlobeMark mark in Places(open.ChosenPlace)) KitGlobe.Mark(mark);
         // The strike being planned, or the planned one chosen (LC23c).
-        if (open.StrikeShown is { } strike) DrawStrike(strike.Home.Tile, strike.ReachKm, strike.Target, strike.TargetName);
-        else if (open.Chosen is PhobosStrikeMission { home: { } home, item: { } item } planned && PhobosLaunchLoadExtension.Of(item) is { } figures)
-            DrawStrike(home.Tile, figures.reachKm, planned.target, planned.TargetName);
+        Thing? boat = null;
+        if (open.StrikeShown is { } strike)
+        {
+            DrawStrike(strike.FromTile, strike.ReachKm, strike.Target, strike.TargetName);
+            boat = strike.Hull;
+        }
+        else if (open.Chosen is PhobosStrikeMission { item: { } item } planned && PhobosLaunchLoadExtension.Of(item) is { } figures)
+        {
+            DrawStrike(planned.hull != null ? PatrolBoxes.PlaceOf(planned.hull) : planned.home?.Tile ?? PlanetTile.Invalid, figures.reachKm, planned.target, planned.TargetName);
+            boat = planned.hull;
+        }
+        // A boat's page: her box, and how far what she carries reaches (LC28).
+        if (open.BoatShown is { Boat: { } shown } page)
+        {
+            PlanetTile from = PatrolBoxes.PlaceOf(shown);
+            if (from.Valid)
+                foreach ((ThingDef _, int _, double km) in page.Strikes)
+                    if (Reach(from, km) is { } ring) KitGlobe.Draw(ring);
+            boat = shown;
+        }
+        boat ??= open.Trial?.Hull;
+        if (PatrolBoxes.BoatOf(boat)?.Patrol is { } box)
+            foreach (KitGlobeLine line in LaunchBoatPage.Outline(box)) KitGlobe.Draw(line);
+        if (open.BoxFirst is { Valid: true } corner)
+            KitGlobe.Mark(new KitGlobeMark((BoatKey, "corner"), Find.WorldGrid.GetTileCenter(corner), corner) { Colour = KitColours.Caution, Size = 12f });
+    }
+
+    static readonly List<KitGlobeLine> boatLines = new();
+    static readonly List<KitGlobeMark> boatMarks = new();
+
+    /// <summary>The flat map's lines and marks on a boat's page (LC28, Radio 0.541.0): her box, how far each kind of missile aboard reaches, where she is, the
+    /// homes, and the corner of a box being drawn. A few tens of lines, put together each time the map is drawn.</summary>
+    public static (IReadOnlyList<KitGlobeLine> Lines, IReadOnlyList<KitGlobeMark> Marks) ForBoat(LaunchBoatPage page, Thing boat, IPhobosLaunchBoat her, PlanetTile corner)
+    {
+        boatLines.Clear();
+        boatMarks.Clear();
+        PlanetTile from = PatrolBoxes.PlaceOf(boat), at = her.LaunchTile;
+        if (from.Valid)
+            foreach ((ThingDef _, int _, double km) in page.Strikes)
+                if (Reach(from, km) is { } ring) boatLines.Add(ring);
+        if (her.Patrol is { } box) boatLines.AddRange(LaunchBoatPage.Outline(box));
+        if (at.Valid) boatMarks.Add(BoatMark(boat, at));
+        foreach (Map map in Find.Maps)
+            if (map.IsPlayerHome && map.Parent != null && map.Tile != at) boatMarks.Add(Place(map.Parent, HomeKey, KitLabelShow.OnHover, Color.white));
+        if (corner.Valid) boatMarks.Add(new KitGlobeMark((BoatKey, "corner"), Find.WorldGrid.GetTileCenter(corner), corner) { Colour = KitColours.Caution, Size = 12f });
+        return (boatLines, boatMarks);
+    }
+
+    /// <summary>A boat where she is now; a click on her selects her on the world map, or the map she lies on.</summary>
+    static KitGlobeMark BoatMark(Thing boat, PlanetTile at)
+    {
+        var mark = new KitGlobeMark((BoatKey, boat.thingIDNumber), Find.WorldGrid.GetTileCenter(at), at)
+        {
+            Label = boat.LabelShortCap, LabelShow = KitLabelShow.Always, Colour = KitColours.Good, Size = 12f, Order = -1f,
+        };
+        if ((boat.MapHeld?.Parent ?? (WorldObject?)(boat as Pawn)?.GetCaravan()) is { } place) mark.Real = new GlobalTargetInfo(place);
+        return mark;
     }
 
     /// <summary>A strike on the globe: how far its missile reaches, its way, and its target.</summary>
@@ -89,7 +143,8 @@ public static class LaunchControlMarks
         (strikeTick, strikeOf, strikeRead) = (now, strike, strike.Version);
         strikeLines.Clear();
         strikeMarks.Clear();
-        PlanetTile from = strike.Home.Tile;
+        PlanetTile from = strike.FromTile;
+        if (!from.Valid) return (strikeLines, strikeMarks);
         if (Reach(from, strike.ReachKm) is { } ring) strikeLines.Add(ring);
         if (strike.Target.Valid) strikeLines.Add(KitGlobeLine.Arc(from, strike.Target, KitColours.Bad));
         PhobosLaunchLoadExtension? figures = PhobosLaunchLoadExtension.Of(strike.Load);
@@ -105,7 +160,12 @@ public static class LaunchControlMarks
                 Hover = () => place.LabelCap + "\n" + faction.Name + ", " + faction.PlayerRelationKind.GetLabelCap(),
             });
         }
-        if (strike.Home.Parent is { } home) strikeMarks.Add(Place(home, HomeKey, KitLabelShow.Always, Color.white));
+        if (strike.Hull is { } boat)
+        {
+            if (PatrolBoxes.BoatOf(boat)?.Patrol is { } box) strikeLines.AddRange(LaunchBoatPage.Outline(box));
+            if (LaunchPoints.HullOf(boat)?.LaunchTile is { Valid: true } at) strikeMarks.Add(BoatMark(boat, at));
+        }
+        else if (strike.Home?.Parent is { } home) strikeMarks.Add(Place(home, HomeKey, KitLabelShow.Always, Color.white));
         return (strikeLines, strikeMarks);
     }
 
@@ -174,6 +234,11 @@ public static class LaunchControlMarks
             if (!trial.Geostationary) Track(trial.LapTicks, ticks => trial.DirectionAt(from + ticks) * radius, SpaceGlobe.TrialColour);
             float degrees = (float)(Framework.Space.SkyTrack.WidestAngle(trial.Sky.PlanetRadiusMetres, trial.HeightMetres, trial.Sky.MinElevationRadians) * Mathf.Rad2Deg);
             lines.Add(KitGlobeLine.Ring(trial.DirectionAt(from) * radius, degrees, SpaceGlobe.TrialColour));
+        }
+        if (trial?.Hull is { } boat)
+        {
+            if (PatrolBoxes.BoatOf(boat)?.Patrol is { } box) lines.AddRange(LaunchBoatPage.Outline(box));
+            if (LaunchPoints.HullOf(boat)?.LaunchTile is { Valid: true } at) marks.Add(BoatMark(boat, at));
         }
         marks.AddRange(Places(chosen));
         return (lines, marks);

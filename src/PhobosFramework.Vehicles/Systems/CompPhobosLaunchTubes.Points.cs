@@ -10,9 +10,10 @@ namespace Phobos.VehicleSystems;
 /// Her tubes as launch points (Framework 0.846.0; LC7a, LC7b and LC13a in docs/development/launch-control.md): one each, numbered in the order she lists them, so a
 /// planned launch may go from her, and a satellite of hers takes the heading planned for it. A tube keeps its load as a kind and a count, so nothing
 /// fitted goes up from one, and a mission is matched to it by its kind alone. Her own Fire button still sends a satellite a random way.
+/// <para>Since Framework 0.852.0 (LC28b) each is a strike point as well: a planned strike leaves from her once her own crew has turned its keys.</para>
 /// <para>Nothing new is saved. Cost: nothing unless a mission goes from her, and then a short list of her tubes every 250 ticks once its time nears.</para>
 /// </summary>
-public partial class CompPhobosLaunchTubes : IPhobosLaunchHull
+public partial class CompPhobosLaunchTubes
 {
     PlanetTile IPhobosLaunchHull.LaunchTile => From;
 
@@ -43,7 +44,7 @@ public partial class CompPhobosLaunchTubes : IPhobosLaunchHull
     }
 
     /// <summary>One of her tubes. Made as it is asked for and never kept: what it says is read from her.</summary>
-    sealed class Tube : IPhobosLaunchPoint
+    sealed class Tube : IPhobosCrewedStrikePoint
     {
         readonly CompPhobosLaunchTubes boat;
 
@@ -71,16 +72,32 @@ public partial class CompPhobosLaunchTubes : IPhobosLaunchHull
             ThingDef? held = Held;
             yield return new LaunchCheck("NotLoaded", held != null ? null : "PhobosTubes_Empty".Translate().Resolve(), "PhobosSpace_Check_NotLoaded".Translate().Resolve());
             yield return new LaunchCheck("Depth", boat.DepthRefusal(), "PhobosTubes_Check_Depth".Translate().Resolve());
+            yield return new LaunchCheck("Steady", boat.SteadyRefusal(), "PhobosTubes_Check_Steady".Translate().Resolve());
+            yield return new LaunchCheck("Ice", boat.IceRefusal(), "PhobosTubes_Check_Ice".Translate().Resolve());
             yield return new LaunchCheck("Place", boat.From.Valid ? null : "PhobosLaunchBay_NotHere".Translate().Resolve(), "PhobosTubes_Check_Place".Translate().Resolve());
             if (Kind(held, LaunchLoadKind.Orbit))
                 yield return new LaunchCheck("Orbit", OrbitLoads.Refusal(boat.From) ?? (OrbitLoads.PutUpAimed == null ? "PhobosTubes_NoOrbit".Translate().Resolve() : null),
                     "PhobosTubes_Check_Orbit".Translate().Resolve());
             else if (Kind(held, LaunchLoadKind.Strike))
-                yield return new LaunchCheck("Keys", TwoKeys.AboardRefusal(HerWatch.KeyCandidates(boat.Vehicle)), "PhobosTubes_Check_Keys".Translate().Resolve());
+                yield return new LaunchCheck("Keys", TwoKeys.AboardRefusal(KeyCrew), "PhobosTubes_Check_Keys".Translate().Resolve());
         }
 
-        public bool LaunchFor(PhobosMission mission) =>
-            mission is PhobosOrbitMission orbit && Held is { } held && held == orbit.item && Kind(held, LaunchLoadKind.Orbit) && LaunchPoints.Why(this) == null
-            && boat.FireOrbitAimed(Slot, held, orbit.headingDegrees * Mathf.Deg2Rad, orbit.slotDegrees);
+        public IReadOnlyList<Pawn> KeyCrew => HerWatch.KeyCandidates(boat.Vehicle);
+
+        // Every tube is at one panel, so a salvo's strikes wait there together; this tube's is the first that wants what it holds.
+        public PhobosStrikeMission? WaitingFor => WorldComponent_PhobosMissions.Current?.StrikeWaitingAt(boat.Vehicle) is { } strike && strike.item == Held ? strike : null;
+
+        public string CallKeys(PhobosStrikeMission mission) => TwoKeys.TurnAboard(boat.Vehicle, mission, KeyCrew).Says;
+
+        public bool LaunchFor(PhobosMission mission)
+        {
+            if (Held is not { } held || held != mission.item || LaunchPoints.Why(this) != null) return false;
+            return mission switch
+            {
+                PhobosOrbitMission orbit => Kind(held, LaunchLoadKind.Orbit) && boat.FireOrbitAimed(Slot, held, orbit.headingDegrees * Mathf.Deg2Rad, orbit.slotDegrees),
+                PhobosStrikeMission strike => boat.Strike(held, strike.target, Slot),
+                _ => false,
+            };
+        }
     }
 }

@@ -1011,6 +1011,23 @@
       "Click a satellite's lane": ["radio.launch-control-lane-picked"]
     }},
     "2958": {"parts": {"as you left it": [{"key": "radio.launch-control-filter", "variant": "kept"}], "As at first": [{"key": "radio.launch-control-filter", "variant": "reset"}]}},
+    "2959": {"parts": {
+      "Her lights": ["radio.launch-control-boat"],
+      "flat map": ["radio.launch-control-boat-map"],
+      "Launch tab": ["radio.launch-control-tab-boat"]
+    }},
+    "2960": {"parts": {
+      "patrol box": [{"key": "framework.patrol-box", "variant": "drawn"}],
+      "Remove box": [{"key": "framework.patrol-box", "variant": "removed"}]
+    }},
+    "2961": {"parts": {
+      "decoys": [{"key": "radio.strike-planned-boat", "variant": "decoys", "expect": {"decoys": "> 0"}}],
+      "launch keys": ["framework.strike-keys-aboard"]
+    }},
+    "2962": {"parts": {
+      "sealed standing order": [{"key": "radio.launch-control-boat-order", "variant": "Sealed"}],
+      "loud noise": ["radio.launch-control-boat-loud"]
+    }},
     "2947": [{"key": "framework.bund-held", "expect": {"cells": "> 0"}}],
     "2862": [{"key": "vehicles.loose-gathered", "variant": "Digging", "expect": {"kg": "> 0", "grabTicks": "120..120"}}],
     "2863": ["vehicles.tool-quick-swapped"],

@@ -21,7 +21,7 @@ public sealed record LaunchBoardPad(IPhobosLaunchPoint Point, PhobosMission? Nex
 /// builds, and the window draws (<see cref="UI.Window_LaunchControl"/>).
 /// <para>Cost: nothing while launch control is shut. Open, every <see cref="ReadEvery"/> ticks: each shown point's checks once (nine silos: nine reads of a
 /// refuelable, a power comp, a roof check over the pad and the weather), and each mission's standing once. The boats are found again every
-/// <see cref="BoatsEvery"/> ticks, since that walks the player's pawns.</para>
+/// <see cref="BoatsEvery"/> ticks, once for everything that asks (<see cref="Boats"/>), since that walks the player's pawns.</para>
 /// </summary>
 public sealed class LaunchBoard
 {
@@ -32,10 +32,22 @@ public sealed class LaunchBoard
 
     readonly List<KitBoardGroup> groups = new();
     readonly List<List<LaunchBoardPad>> pads = new();
-    List<Thing> boats = new();
-    int readTick = -99999, boatsTick = -99999;
-    Map? readFor;
-    bool readAll;
+    int readTick = -99999;
+    /// <summary>The colony or boat it was last read for; null for everything.</summary>
+    object? readFor;
+    bool readOnce;
+
+    static List<Thing> boats = new();
+    static int boatsTick = -99999;
+    static Game? boatsOf;
+
+    /// <summary>The player's hulls with launch points, found again once an hour, or sooner with <paramref name="again"/> (as launch control opens).</summary>
+    public static IReadOnlyList<Thing> Boats(bool again = false)
+    {
+        int now = Find.TickManager.TicksGame;
+        if (again || boatsOf != Current.Game || now - boatsTick >= BoatsEvery || now < boatsTick) (boats, boatsTick, boatsOf) = (LaunchPoints.Hulls(), now, Current.Game);
+        return boats;
+    }
 
     /// <summary>The groups as the board draws them.</summary>
     public IReadOnlyList<KitBoardGroup> Groups => groups;
@@ -64,17 +76,17 @@ public sealed class LaunchBoard
     /// Reads the board again where it is due: with <paramref name="only"/>, that colony's pads alone (the narrow board on its map, LC17); otherwise every
     /// home's and every boat's.
     /// </summary>
-    public void Read(Map? only)
+    public void Read(Map? only) => Read(only, null);
+
+    /// <summary>The same with one boat's tubes alone, for the tab on her caravan (LC31).</summary>
+    public void ReadBoat(Thing boat) => Read(null, boat);
+
+    void Read(Map? only, Thing? hull)
     {
         int now = Find.TickManager.TicksGame;
-        bool all = only == null;
-        if (now - readTick < ReadEvery && now >= readTick && readFor == only && readAll == all) return;
-        (readTick, readFor, readAll) = (now, only, all);
-        if (all && (now - boatsTick >= BoatsEvery || now < boatsTick))
-        {
-            boatsTick = now;
-            boats = LaunchPoints.Hulls();
-        }
+        object? wanted = (object?)hull ?? only;
+        if (readOnce && now - readTick < ReadEvery && now >= readTick && readFor == wanted) return;
+        (readTick, readFor, readOnce) = (now, wanted, true);
         groups.Clear();
         pads.Clear();
         List<PhobosMission> missions = WorldComponent_PhobosMissions.Current?.Missions.OrderBy(static mission => mission.tick).ToList() ?? new List<PhobosMission>();
@@ -83,15 +95,15 @@ public sealed class LaunchBoard
             if (mission.kind != null) standings[mission] = mission.kind.Worker.Look(mission);
         foreach (Map map in Find.Maps)
         {
-            if (!map.IsPlayerHome || only != null && map != only) continue;
+            if (hull != null || !map.IsPlayerHome || only != null && map != only) continue;
             IReadOnlyList<IPhobosLaunchPoint> points = LaunchPoints.On(map);
             if (points.Count == 0) continue;
             Add(map.Parent?.LabelCap ?? "?", points.OrderBy(static point => point.PadNumber), missions, standings);
         }
-        if (all)
-            foreach (Thing boat in boats)
+        if (only == null)
+            foreach (Thing boat in hull != null ? new[] { hull } : Boats())
                 if (LaunchPoints.Of(boat).Any()) Add(boat.LabelShortCap, LaunchPoints.Of(boat).OrderBy(static point => point.PadNumber), missions, standings);
-        if (Seen.Wants("radio.launch-control-board") && pads.Sum(static group => group.Count) is > 0 and var count)
+        if (hull == null && Seen.Wants("radio.launch-control-board") && pads.Sum(static group => group.Count) is > 0 and var count)
             Seen.Note("radio.launch-control-board", null, count + " pads in " + pads.Count + " groups", null,
                 new[] { new KeyValuePair<string, double>("pads", count), new KeyValuePair<string, double>("groups", pads.Count) });
     }
@@ -135,6 +147,8 @@ public sealed class LaunchBoard
         {
             new(point.Held is { } held ? SiloLines.Package(held, point.HeldParts) : "PhobosLaunchCtl_Empty".Translate().Resolve(), point.Held != null ? KitColours.Good : KitColours.Quiet),
         };
+        // One tube may hold several of a load (LC24a).
+        if (PatrolBoxes.BoatOf(point.Owner)?.CountIn(point.Slot) is > 1 and var inside) pills.Add(new KitTilePill("PhobosLaunchCtl_InTube".Translate(inside.Named("COUNT")).Resolve(), KitColours.Good));
         if (point.ChosenLoad is { } takes) pills.Add(new KitTilePill("PhobosLaunchCtl_Takes".Translate(takes.label.Named("KIND")).Resolve(), KitColours.Quiet));
         // A pad a mission is kept to while it holds another kind (LC5): amber, with the mismatch in words.
         string? mismatch = next != null && next.IsPinned(point) ? SiloLines.Mismatch(next) : null;

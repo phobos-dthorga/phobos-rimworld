@@ -86,7 +86,7 @@ today, **[S]** a source says so ([sources](#sources)), **[I]** the agent's infer
 | TB12 | **Every launch is seen** [C: the radar's sources] | The missile is a radar target of kind Missile while it flies: on the colony's scope it is its own; flying at the colony, it is inbound, and the first radar to see it sends the warning letter, as for IRBM's [C: `IrbmRadar`] | **Noticed by** every radar, the watch, the defence | — |
 | TB13 | **From her tubes, on her measuring hull** [A, card `tb-hull-tubes`] | Eight bays on the boat (SB47's eight [A]), loaded from her hold by a button. She launches on the surface or at a depth her ladder marks for launching (the patrol ladder's launch depth, 50 m [C: `DepthLadders.xml`]), holding steady, on a map or from the world map | **Lets** the boat be armed now. **Stops** a launch from deep, or while changing depth | As TB3 |
 | TB14 | **Exposure** (SB40) [C: the finding sums' loud moment] | Every launch from her tubes is a loud moment of the finding sums (SF16's launch), so whoever listens may learn where she was | **Noticed by** her hunters | — |
-| TB15 | **Under ice, and without a fix** [A] | No launch under thick ice; no launch without a fix worth having (SB46). Both wait for their rows; until then she always has a fix and never sits under ice | — | — |
+| TB15 | **Under ice, and without a fix** [A] | No launch under thick ice (**built** in Framework 0.852.0, with **Boats can be trapped under ice** on); no launch without a fix worth having (SB46), which waits for its row: until then she always has a fix | — | — |
 
 ### Two keys, and a letter (SB50)
 
@@ -270,9 +270,10 @@ What each version delivered is in the mods' changelogs. Where the build differs 
 
 ## Her tubes on the launch screen
 
-**[Launch control](launch-control.md#part-d-the-boats-page-lc-s7)** (20 Dec 2026, design only) puts her tubes on one screen with the land
-silos: each tube a pad, her depth, fix, keys and damage as lamps, her standing order as a sealed letter (TB17), and a tube-launched
-satellite taking a planned heading. **The planned heading is built** (Framework 0.846.0, Signals and Society 0.537.0; LC13, card
+**[Launch control](launch-control.md#lc-s7-as-built)** puts her tubes on one screen with the land silos (built 22 Dec 2026, Framework 0.852.0,
+Signals and Society 0.541.0): each tube a pad, her depth, keys, ice and damage as lamps, her standing order as a sealed letter (TB17), a patrol
+box, and strikes and salvos planned from her, decoys first (TB19). Her fix (TB15, SB46) shows as not modelled yet. A tube-launched satellite takes a
+planned heading. **The planned heading is built** (Framework 0.846.0, Signals and Society 0.537.0; LC13, card
 `lc-tube-heading`): a satellite planned from her goes the way planned; her own button still sends one a random way.
 
 ## Sources

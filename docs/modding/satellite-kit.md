@@ -470,6 +470,11 @@ public class CompBeaconPad : CompPhobosLauncher
   also say its least hold (`LeastHoldHours`), what must happen first at its time (`AtTime`), when it can never go any more (`Ended`), and
   its own letter and message (`LetterText`, `HoldBeginsText`).
 - **A strike** (Framework 0.850.0) is a `PhobosStrikeMission`: plan one with `MissionWorker_Strike.Plan`. It goes only from an
-  `IPhobosStrikePoint`, a launch point with a panel for its keys, and only as they are turned.
+  `IPhobosStrikePoint`, a launch point with a panel for its keys, and only as they are turned. From Framework 0.852.0 it may go from a hull too:
+  `IPhobosCrewedStrikePoint` is a strike point whose crew is aboard, and `Plan` has a version that takes the hull. Several at one time go in the
+  order `MissionWorker.OrderAtOnce` gives, lowest first: decoys before warheads.
+- **A hull with a page of its own** (Framework 0.852.0, not promised yet) gives `IPhobosLaunchBoat`: its lamps, patrol box, sealed order and
+  what its noise gave away. `PatrolBoxes.PlaceOf` says where its plans are worked from, and `LaunchPoints.ControlButton` makes the button that opens
+  launch control, or is null without a screen for it.
 - **Moving off the older plans**: `SpacePlannedLaunch` and `WorldComponent_PhobosSpacePlans<TLaunch, TPlace>` are obsolete and go with the
   next version that raises the first number. `WorldComponent_PhobosMissions.CarryOver` takes over a saved launch of yours.

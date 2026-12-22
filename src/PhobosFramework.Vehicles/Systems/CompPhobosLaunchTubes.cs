@@ -18,6 +18,9 @@ public class CompProperties_PhobosLaunchTubes : VehicleCompProperties
     /// <summary>How a launch looks on a map; a cold look plays with no hatch, since a boat's tube cap is not drawn yet.</summary>
     public PhobosLaunchLookDef? look;
     [NoTranslate] public string bodyTexPath = "";
+    /// <summary>The key of the compartment they stand in, in the plan of a hull with rooms (Framework 0.852.0): launch control warns when it is shut or
+    /// flooded. A hull with no such compartment has no such warning.</summary>
+    [NoTranslate] public string tubeSpace = "tubes";
 
     public CompProperties_PhobosLaunchTubes() => compClass = typeof(CompPhobosLaunchTubes);
 
@@ -98,7 +101,7 @@ public partial class CompPhobosLaunchTubes : VehicleComp
     public string? Refusal(ThingDef? which = null)
     {
         if (Loaded == 0) return "PhobosTubes_Empty".Translate().Resolve();
-        if (DepthRefusal() is { } deep) return deep;
+        if ((DepthRefusal() ?? SteadyRefusal() ?? IceRefusal()) is { } deep) return deep;
         if (!From.Valid) return "PhobosLaunchBay_NotHere".Translate().Resolve();
         // Two keys (TB16): her crew is at the panel already, so two able and willing aboard suffice. A satellite needs no keys.
         bool strike = which != null ? Kind(which, LaunchLoadKind.Strike) : LoadedKinds.All(static def => Kind(def, LaunchLoadKind.Strike));
@@ -108,7 +111,13 @@ public partial class CompPhobosLaunchTubes : VehicleComp
     }
 
     /// <summary>Why her tubes may not launch at the depth she is at, or null.</summary>
-    string? DepthRefusal() => Submersibles.CompOf(Vehicle) is { TubesMayLaunch: false } ? "PhobosTubes_NotAtDepth".Translate().Resolve() : null;
+    string? DepthRefusal() => Submersibles.CompOf(Vehicle) is { LaunchRung: false } ? "PhobosTubes_NotAtDepth".Translate().Resolve() : null;
+
+    /// <summary>Why they may not while she changes depth, or null.</summary>
+    string? SteadyRefusal() => Submersibles.CompOf(Vehicle) is { MovingRungs: true } ? "PhobosTubes_NotSteady".Translate().Resolve() : null;
+
+    /// <summary>Why they may not for the ice over her, or null (TB15).</summary>
+    string? IceRefusal() => Submersibles.CompOf(Vehicle)?.LaunchIceRefusal;
 
     /// <summary>The kinds of load she can fire now, each once (Framework 0.751.0: she may carry several).</summary>
     public IEnumerable<ThingDef> LoadedKinds => Tubes.Where(Firable).Distinct()!;
@@ -191,11 +200,11 @@ public partial class CompPhobosLaunchTubes : VehicleComp
         Submersibles.CompOf(Vehicle)?.MakeLoud(LoudMoment.Launch);
     }
 
-    /// <summary>Fires the first tube holding this strike load at a tile.</summary>
-    public void Strike(ThingDef which, PlanetTile tile)
+    /// <summary>Fires the first tube holding this strike load at a tile, or the tube named; false when nothing went.</summary>
+    public bool Strike(ThingDef which, PlanetTile tile, int tube = -1)
     {
-        if (!Tubes.Contains(which) || Refusal(which) != null || MissileOrders.Refusal(From, PhobosLaunchLoadExtension.Of(which), tile) != null) return;
-        if (TakeOne(which) is not { } load) return;
+        if (!Tubes.Contains(which) || Refusal(which) != null || MissileOrders.Refusal(From, PhobosLaunchLoadExtension.Of(which), tile) != null) return false;
+        if (TakeOne(which, tube) is not { } load) return false;
         PlayLaunch();
         WorldObject_PhobosMissile missile = WorldObject_PhobosMissile.Send(load, From, tile, Faction.OfPlayer, Vehicle.LabelCap);
         Messages.Message("PhobosLaunchBay_Launched".Translate(missile.ToName.Named("PLACE"), (missile.Arrives - missile.Launched).ToStringTicksToPeriod().Named("TIME")),
@@ -209,6 +218,7 @@ public partial class CompPhobosLaunchTubes : VehicleComp
                 new KeyValuePair<string, double>("hours", (missile.Arrives - missile.Launched) / (double)GenDate.TicksPerHour),
                 new KeyValuePair<string, double>("metres", missile.HeightMetres),
             });
+        return true;
     }
 
     /// <summary>Why a satellite of hers cannot go up now, or null.</summary>
@@ -487,6 +497,8 @@ public partial class CompPhobosLaunchTubes : VehicleComp
             yield return aboard;
         }
         yield return OrderButton();
+        // The screen her tubes are on (LC31a), where the mod that has one is there.
+        if (LaunchPoints.ControlButton is { } control) yield return control();
     }
 
     /// <summary>With one kind of load aboard, straight on; with several, which first. A strike goes to the targeter, a satellite straight up.</summary>
@@ -551,6 +563,7 @@ public partial class CompPhobosLaunchTubes : VehicleComp
         Scribe_Values.Look(ref cycleStart, "PhobosTubesChamberCycle", -1);
         Scribe_Values.Look(ref cycleUsed, "PhobosTubesChamberUsed");
         ExposeOrder();
+        ExposePage();
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         tubes ??= new List<string>();
         // A save from before Framework 0.766.0 has no counts: each loaded tube holds one, as it did then.

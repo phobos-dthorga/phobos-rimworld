@@ -5,6 +5,33 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.541.0] - 2026-12-22 - Draft
+
+Slice lc-s7 of launch control (docs/development/launch-control.md, LC24 to LC31), on the owner's go of 22 Dec 2026, with
+D'thorga Framework 0.852.0, which this version needs. No setting is added, removed or given a new default.
+
+### Added
+
+- **A boat with launch tubes has her own page in launch control.** Her lights say whether she can launch: depth, holding steady, her launch keys,
+  ice above, water aboard, and what her damaged hull still allows. How sure she is of her own position is not modelled yet, and says so.
+- **Draw a patrol box for her on the globe or on the flat map**, with two clicks. Her launches are planned from its middle and wait until she is
+  inside it. Remove the box to plan from where she is.
+- **Plan a missile strike from a boat**, with several missiles and decoys at once. The decoys leave first, and the page lists what leaves
+  her next in order.
+- **See whether a loud noise may have given her away**: how long ago it was, and how long anyone who heard it may still know her place.
+- **Her standing order shows as a sealed letter**, with the day it was written. What it says stays between you and her captain.
+- **The Launch tab shows on a boat's caravan on the world map**, with her tubes and the way to her page.
+
+### Changed
+
+- **A satellite planned from a boat is worked out from her patrol box** where she has one, and the From button says which place is used.
+- **A tube that holds several of a missile says how many.**
+- **Launch control's small button on the world map also shows when a boat with launch tubes is all you have to launch from.**
+
+### Save compatibility
+
+- Safe to update mid-game. This mod saves nothing new.
+
 ## [0.540.0] - 2026-12-22 - Draft
 
 Slice lc-s9 of launch control (docs/development/launch-control.md, LC49 to LC58), on the owner's go and card answers of 22 Dec 2026, with

@@ -99,10 +99,11 @@
       "name": "The boat's page: her tubes as pads, a launch point that moves, her lamps and her damage, her patrol box, salvo order and exposure",
       "touches": ["src/PhobosFramework.Vehicles/Systems/CompPhobosLaunchTubes.cs", "src/PhobosSubmarines/", "src/PhobosRadio/Space/", "record: docs/development/strategic-submarine-tubes.md"],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-22", "words": "Go ahead and build lc-s7"},
       "after": ["lc-s5"],
-      "waits": ["her own slices for depth, fix and ice, in config/designs/sub.json"],
-      "rows": ["LC24-LC31"]
+      "rows": ["LC24-LC31", "LC24a-LC31a", "LC28b"],
+      "tests": ["2959", "2960", "2961", "2962"],
+      "built": [{"mod": "PhobosRadioFramework", "version": "0.541.0"}, {"mod": "PhobosFramework", "version": "0.852.0"}]
     },
     {
       "id": "lc-s8",

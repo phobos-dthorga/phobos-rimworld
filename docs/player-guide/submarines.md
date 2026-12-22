@@ -109,7 +109,24 @@ The strategic submarine and the measuring hull carry the same eight tubes.
   - **Put herself under an ally**: once at sea on the world map, she sails to the nearest allied town by the sea and waits there,
     still yours. With no ally in reach she holds fire.
   - A letter tells you when she opens it, and when she hears home again it is sealed once more.
+- **She cannot launch under ice too thick for her to break**, with **Boats can be trapped under ice** on. Her tubes say so.
 - What the missile does when it lands, and the missile defence, are in [radar and air defence](radar.md#silos-our-own-missile-and-a-missile-defence).
+
+### Her page in launch control
+
+With D'thorga Signals and Society, press **Launch control** among her buttons and choose **Boat** on the world map. Her tubes are also under
+**Pads**, and her caravan has a **Launch** tab.
+
+- **Her lights** say whether she can launch, and why not: her depth, holding steady, people to turn the launch keys, ice above. Others only warn:
+  water aboard, how deep her damaged hull still goes, and the space her tubes stand in. **Her position** always says it is not modelled yet.
+- **A patrol box** is the stretch of sea she is to launch from. Press **Draw box on the globe** or **Draw box on this map**, then click two
+  opposite corners. **Her planned launches then wait until she is inside it.** Drawing it does not send her there: sail her yourself.
+  Without a box, launches are planned from where she is, and leave from wherever she is at the time.
+- **Plan a strike from her** in [Plan a launch](radio-satellites.md#planning-a-strike): choose **Strike**, then her under **From**, then how many
+  missiles and decoys. **Decoys leave first.** At the time, two people aboard turn their launch keys (one with **Two keys to launch a strike** off).
+- **What leaves her next** is listed in order.
+- **Her sealed standing order** shows with the day it was written. What it says is only on her own button.
+- **After a loud noise**, such as a launch, the page says how long anyone who heard it may still know where she was. It cannot say whether anyone did.
 
 ## Building her in stages
 

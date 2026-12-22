@@ -18,7 +18,7 @@ namespace Phobos.Radio.Services;
 /// are what a launch then would give. This class keeps what is the Radio's: the item, the place and the radio rules' figures. Never saved: it lives
 /// while the planner is open [A]; saved plans are missions (LC8 in docs/development/launch-control.md).
 /// <para>Since Radio 0.537.0 it goes from a <see cref="Home"/>, whose silos share a tile, so its orbit is the same whichever launches it; the player may
-/// keep it to one <see cref="Silo"/>. Or it goes from a <see cref="Hull"/>, a boat with a satellite in a launch tube, from where she is.</para>
+/// keep it to one <see cref="Silo"/>. Or it goes from a <see cref="Hull"/>, a boat with a satellite in a launch tube, from her patrol box or where she is.</para>
 /// </summary>
 public sealed class TrialSatellite : SpaceTrial
 {
@@ -41,7 +41,8 @@ public sealed class TrialSatellite : SpaceTrial
     public PhobosSatellitePayload Payload => PhobosSatellitePayload.Of(Kind);
     public override bool Geostationary => Payload.Kind.geostationary;
     public override double HeightMetres => Payload.Kind.heightMetres > 0f ? Payload.Kind.heightMetres : RadioRulesDef.Current.orbitHeightMetres;
-    public override PlanetTile FromTile => Hull != null ? LaunchPoints.HullOf(Hull)?.LaunchTile ?? PlanetTile.Invalid : Home?.Tile ?? PlanetTile.Invalid;
+    /// <summary>Where it goes up: its home, or for a boat the middle of her patrol box where she has one, else where she is now (LC25a, Radio 0.541.0).</summary>
+    public override PlanetTile FromTile => Hull != null ? PatrolBoxes.PlaceOf(Hull) : Home?.Tile ?? PlanetTile.Invalid;
     public override int LapTicks => Satellites.LapTicks;
     public override SpaceSky Sky => SatelliteSky.Sky;
     public override float SlotReachDegrees => RadioRulesDef.Current.satelliteGeoSlotReachDegrees;
@@ -51,7 +52,7 @@ public sealed class TrialSatellite : SpaceTrial
 
     PlanetTile workedFrom = PlanetTile.Invalid;
 
-    /// <summary>Works its orbit out again where its boat has sailed on since (LC25): it goes from where she is.</summary>
+    /// <summary>Works its orbit out again where its boat has sailed on since, or has been given a patrol box (LC25).</summary>
     public void Follow()
     {
         if (Hull == null || FromTile is not { Valid: true } at || at == workedFrom) return;

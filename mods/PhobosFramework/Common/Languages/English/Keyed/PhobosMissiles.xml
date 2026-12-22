@@ -64,7 +64,9 @@
   <PhobosTubes_Empty>She has nothing in her tubes to fire.</PhobosTubes_Empty>
   <PhobosTubes_Full>Every tube is full.</PhobosTubes_Full>
   <PhobosTubes_NoneInHold>There is nothing in her hold that fits a tube.</PhobosTubes_NoneInHold>
-  <PhobosTubes_NotAtDepth>She can launch only on the surface or at launch depth, and not while changing depth.</PhobosTubes_NotAtDepth>
+  <PhobosTubes_NotAtDepth>She can launch only on the surface or at launch depth.</PhobosTubes_NotAtDepth>
+  <PhobosTubes_NotSteady>She is changing depth, and can launch once she holds steady.</PhobosTubes_NotSteady>
+  <PhobosTubes_UnderIce>The ice above her is about {ICE} m thick, too thick to launch through. Her hull breaks {BREAKS} m.</PhobosTubes_UnderIce>
   <PhobosTubes_NoOrbit>Nothing here knows how to put it in orbit.</PhobosTubes_NoOrbit>
   <PhobosTubes_OrbitNotHere>A satellite can go up only from the planet's surface.</PhobosTubes_OrbitNotHere>
   <PhobosChamber_LandLabel>Land a party</PhobosChamber_LandLabel>
@@ -97,6 +99,27 @@
   <PhobosTubes_Check_Place>Position</PhobosTubes_Check_Place>
   <PhobosTubes_Check_Orbit>Orbit</PhobosTubes_Check_Orbit>
   <PhobosTubes_Check_Keys>Keys</PhobosTubes_Check_Keys>
+  <PhobosTubes_Check_Steady>Steady</PhobosTubes_Check_Steady>
+  <PhobosTubes_Check_Ice>Ice</PhobosTubes_Check_Ice>
+
+  <!-- Framework 0.852.0: a boat's other lights on her page in launch control. They warn, and stop nothing by themselves. -->
+  <PhobosTubes_Lamp_Fix>Her position</PhobosTubes_Lamp_Fix>
+  <PhobosTubes_FixNotModelled>How sure she is of her own position is not worked out yet, so it does not stop a launch or change where a missile lands.</PhobosTubes_FixNotModelled>
+  <PhobosTubes_Lamp_Water>Water aboard</PhobosTubes_Lamp_Water>
+  <PhobosTubes_WaterAboard>{TONNES} t of water is aboard. She can lift {SPARE} t more before she has to come up.</PhobosTubes_WaterAboard>
+  <PhobosTubes_Holed>She is holed in {COUNT} place(s), with {TONNES} t of water aboard. She can lift {SPARE} t more before she has to come up.</PhobosTubes_Holed>
+  <PhobosTubes_WaterBlows>With {TONNES} t of water aboard she is too heavy, and will blow her tanks and come up by herself.</PhobosTubes_WaterBlows>
+  <PhobosTubes_Lamp_Hull>Hull</PhobosTubes_Lamp_Hull>
+  <PhobosTubes_HullShallow>Her damaged hull takes her no deeper than {LIMIT} m, and launch depth is {LAUNCH} m. Until it is mended she can launch only on the surface.</PhobosTubes_HullShallow>
+  <PhobosTubes_HullBlows>She is deeper than the {LIMIT} m her damaged hull allows, and will blow her tanks and come up by herself.</PhobosTubes_HullBlows>
+  <PhobosTubes_Lamp_Space>Tube space</PhobosTubes_Lamp_Space>
+  <PhobosTubes_SpaceShut>The space her tubes stand in is shut off. She can still launch, but nobody can get to her tubes.</PhobosTubes_SpaceShut>
+  <PhobosTubes_SpaceFlooded>There is water in the space her tubes stand in. She can still launch.</PhobosTubes_SpaceFlooded>
+
+  <!-- Framework 0.852.0: a boat's patrol box. -->
+  <PhobosPatrol_NotThere>{BOAT} is not in her patrol box yet.</PhobosPatrol_NotThere>
+  <PhobosPatrol_NoSea>There is no sea in that box.</PhobosPatrol_NoSea>
+  <PhobosPatrol_NotSurface>A patrol box must be on the planet's surface.</PhobosPatrol_NotSurface>
 
   <!-- The short words of a silo's lamps on launch control's board (Framework 0.850.0). -->
   <PhobosLaunchBay_Check_Keys>Keys</PhobosLaunchBay_Check_Keys>

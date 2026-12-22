@@ -173,7 +173,10 @@ public class CompPhobosSubmersible : VehicleComp
     public bool MovingRungs => rung != targetRung;
     /// <summary>Whether her tubes may fire now (docs/development/strategic-submarine-tubes.md, TB13): on the surface, or held at a rung the
     /// ladder marks for launching; never while changing depth.</summary>
-    public bool TubesMayLaunch => !MovingRungs && (rung == 0 || RungAt(rung).Launch);
+    public bool TubesMayLaunch => !MovingRungs && LaunchRung;
+
+    /// <summary>Whether the depth it is at, or is going to, is one its tubes launch from (Framework 0.852.0).</summary>
+    public bool LaunchRung => targetRung == 0 || RungAt(targetRung).Launch;
     /// <summary>Its ladder, or null for the two-rung default.</summary>
     public PhobosDepthLadderDef? Ladder => Props.depthLadder is { Count: >= 2 } ladder ? ladder : null;
     /// <summary>How many rungs it has.</summary>
@@ -821,6 +824,8 @@ public class CompPhobosSubmersible : VehicleComp
         Scribe_Values.Look(ref settled, "PhobosDiveSettled");
         Scribe_Values.Look(ref speedShare, "PhobosDiveSpeedShare", 1f);
         Scribe_Values.Look(ref riggedQuiet, "PhobosDiveRiggedQuiet");
+        Scribe_Values.Look(ref loudUntilTick, "PhobosDiveLoudUntil");
+        Scribe_Values.Look(ref loudDb, "PhobosDiveLoudDb", double.NegativeInfinity);
         Scribe_Values.Look(ref rung, "PhobosDiveRung", UnsetRung);
         Scribe_Values.Look(ref targetRung, "PhobosDiveRungTarget", UnsetRung);
         if (Scribe.mode == LoadSaveMode.PostLoadInit) ReadRungs();
@@ -906,14 +911,47 @@ public class CompPhobosSubmersible : VehicleComp
         double db = FindingRule.LoudMomentDb(moment, SeaFinding.Figures);
         int now = Find.TickManager.TicksGame;
         loudDb = now < loudUntilTick ? System.Math.Max(loudDb, db) : db;
-        loudUntilTick = now + GenDate.TicksPerHour;
+        loudUntilTick = now + LoudTicks;
     }
+
+    /// <summary>How long a loud moment is heard, in ticks: the sums look once an hour.</summary>
+    public const int LoudTicks = GenDate.TicksPerHour;
+
+    /// <summary>When its last loud moment ends or ended, in the game's ticks; 0 with none (Framework 0.852.0, LC30).</summary>
+    public int LoudUntil => loudUntilTick;
+
+    /// <summary>How loud that moment was, in dB.</summary>
+    public double LoudLevel => loudDb;
 
     /// <summary>The ice over it now, in metres: on sea ice on the world map, with the setting on, while it is under; else none (SF15).</summary>
     public double IceOverhead => Down ? IceAbove : 0;
 
     /// <summary>The ice over its tile on the world map, in metres, with the setting on, whatever its depth; else none.</summary>
     double IceAbove => VehicleSystemsMod.Settings.trappedUnderIce && Caravan is { } caravan ? SeaFinding.IceThicknessAt(caravan.Tile) : 0;
+
+    /// <summary>Why its tubes may not launch for the ice over it, or null (TB15, Framework 0.852.0): thicker than its hull can break, it is thicker than a
+    /// missile can pass. At launch depth it may have sailed in under the ice since it came up there.</summary>
+    public string? LaunchIceRefusal
+    {
+        get
+        {
+            double ice = IceOverhead;
+            return ice <= 0 || FindingRule.BreaksThrough(ice, Props.iceBreakingMetres) ? null
+                : "PhobosTubes_UnderIce".Translate(ice.ToString("0.0").Named("ICE"), Props.iceBreakingMetres.ToString("0.0").Named("BREAKS")).Resolve();
+        }
+    }
+
+    /// <summary>The deepest its ladder lets its tubes launch from, in metres; 0 where only the surface will do.</summary>
+    public double LaunchDepthMetres
+    {
+        get
+        {
+            double deepest = 0;
+            for (int i = 0; i < RungCount; i++)
+                if (RungAt(i).Launch) deepest = System.Math.Max(deepest, RungAt(i).DepthMetres);
+            return deepest;
+        }
+    }
 
     /// <summary>Whether going to this rung means coming up through the ice: the surface, or a rung that raises masts or launches (SF15).</summary>
     bool ComesUpThroughIce(int index) => index <= 0 || (Ladder != null && RungAt(index) is { } r && (r.Masts || r.Launch));

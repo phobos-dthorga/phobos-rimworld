@@ -31,6 +31,7 @@
 
   <!-- A strike planned for a time (Framework 0.850.0; LC23): {TARGET} is the town or camp it is aimed at. -->
   <PhobosMission_LetterStrike>The time you planned to launch a {KIND} at {TARGET} from {PLACE} is in {HOURS} hours. It does not leave by itself: people are called to the silo then to turn their launch keys ({KEYS} needed), and it waits for them for up to {LIMIT} hours.\n\n{STANDING}</PhobosMission_LetterStrike>
+  <PhobosMission_LetterStrikeAboard>The time you planned to launch a {KIND} at {TARGET} from {PLACE} is in {HOURS} hours. Her crew turns the launch keys then ({KEYS} needed), and she waits for up to {LIMIT} hours if she is not ready. To stop it, switch the plan off in launch control or remove it.\n\n{STANDING}</PhobosMission_LetterStrikeAboard>
   <PhobosMission_StrikeTime>It is time for the strike you planned on {TARGET} from {PLACE}. {WHY} It waits for up to {LIMIT} hours.</PhobosMission_StrikeTime>
   <PhobosMission_KeysWaited>{PAD} is ready, and waits for its launch keys: {TURNED} of {NEEDED} turned.</PhobosMission_KeysWaited>
   <PhobosMission_KeysElsewhere>The launch keys are being turned at {PAD}.</PhobosMission_KeysElsewhere>

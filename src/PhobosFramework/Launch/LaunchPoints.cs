@@ -80,6 +80,9 @@ public static class LaunchPoints
     static readonly Dictionary<Map, List<IPhobosLaunchPoint>> points = new();
     static readonly List<IPhobosLaunchPoint> none = new();
 
+    /// <summary>Makes the button that opens launch control, given by the mod whose screen it is (Framework 0.852.0); null without it. A hull shows it among her own.</summary>
+    public static System.Func<Gizmo>? ControlButton;
+
     /// <summary>Adds a building's point as it spawns (from PostSpawnSetup), and numbers it unless a save is loading, when the others are not all there yet.</summary>
     public static void Add(IPhobosLaunchPoint point, Map map, bool respawningAfterLoad)
     {

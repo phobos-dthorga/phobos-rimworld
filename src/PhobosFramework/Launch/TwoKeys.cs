@@ -83,6 +83,30 @@ public static class TwoKeys
         return strike.Turned.Count + coming.Count < NeededPlanned ? says + " " + "PhobosTwoKeys_OneShort".Translate().Resolve() : says;
     }
 
+    /// <summary>
+    /// The keys of a strike planned from a hull (Framework 0.852.0, LC28b): her crew has no walk to make, so at the first look whoever is needed goes to
+    /// her panel, sleepers woken, and at the next their keys count as turned. If one of them can no longer turn it, it begins again. Whether they are
+    /// turned, and else who is at it or that too few can.
+    /// </summary>
+    public static (bool Turned, string Says) TurnAboard(Thing hull, PhobosStrikeMission strike, IEnumerable<Pawn> crew)
+    {
+        List<Pawn> able = crew.Where(AbleIfWoken).ToList();
+        if (strike.WaitsAt(hull) && strike.Turned.Count(able.Contains) >= NeededPlanned) return (true, "");
+        strike.TurnBack();
+        if (able.Count < NeededPlanned) return (false, "PhobosTwoKeys_NobodyAboardPlanned".Translate(NeededPlanned.Named("NEEDED")).Resolve());
+        List<Pawn> called = able.Take(NeededPlanned).ToList();
+        foreach (Pawn pawn in called)
+        {
+            // Someone in a closed room is not on any map, and is woken by the order itself.
+            if (pawn.Spawned && !pawn.Awake()) RestUtility.WakeUp(pawn);
+            strike.Turn(pawn);
+        }
+        strike.keysAt = hull;
+        string people = called.Select(static pawn => pawn.LabelShort).ToCommaList(useAnd: true);
+        if (Seen.Wants("framework.strike-keys-aboard", hull)) Seen.Note("framework.strike-keys-aboard", hull, people + " for " + strike.TargetName);
+        return (false, "PhobosTwoKeys_AtHerPanel".Translate(people.Named("PEOPLE")).Resolve());
+    }
+
     /// <summary>Calls the two to the panel, each with an ordered job to turn a key. Messages who is going.</summary>
     public static void Call(Thing panel, List<Pawn> two)
     {

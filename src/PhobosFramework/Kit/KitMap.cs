@@ -113,6 +113,10 @@ public sealed class KitMap
         return click;
     }
 
+    /// <summary>The tile seen at a place in the map's rectangle, or invalid off the planet's edge (Framework 0.852.0): for a click that picks a place and no
+    /// mark. A walk over the tiles between: for a click, never a frame.</summary>
+    public PlanetTile TileAt(Vector2 at, Rect inside) => picture.TileAt((at.x - inside.x) / inside.width, (at.y - inside.y) / inside.height);
+
     // ---- Moving it ----
 
     /// <summary>The wheel, and the mouse held down. Where the player has clicked, as the button is let go without a drag; or null.</summary>

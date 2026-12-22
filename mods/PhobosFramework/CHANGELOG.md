@@ -4,6 +4,40 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.852.0] - 2026-12-22 - Draft
+
+Slice lc-s7 of launch control (docs/development/launch-control.md, LC24 to LC31), on the owner's go of 22 Dec 2026; D'thorga Signals
+and Society 0.541.0 shows it. How it works in detail is the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **A strike can be planned from a boat with launch tubes.** At its time people aboard turn their launch keys: two, or one with "Two keys to
+  launch a strike" off. Sleepers are woken. It leaves a few seconds after, so there is time to stop it.
+- **A boat can have a patrol box**, a stretch of sea she is to launch from. Her planned launches then wait until she is inside it. Without a box
+  they leave from wherever she is.
+- **Several launches from one boat at one time go in order, decoys first**, with one letter and one message for them all.
+- **Launch control has its button on a boat with launch tubes.**
+- **A sealed standing order notes the day it was written.** One written before this version says the day was not noted.
+
+### Changed
+
+- **A boat no longer launches under ice thicker than her hull can break**, with "Boats can be trapped under ice" on. The tubes say why.
+- **Each tube shows its depth, holding steady and the ice above as lamps of their own**, so launch control names the one that stops it.
+
+### For modders
+
+- **Phobos.Framework.Launch.IPhobosLaunchBoat** gives a hull with launch points a page in launch control: its lamps, its patrol box, its sealed
+  order and what its noise gave away. **PatrolBoxes** says where its plans are worked from. Not promised yet.
+- **IPhobosCrewedStrikePoint** is a strike point whose crew is aboard already: nobody walks to it. MissionWorker_Strike.Plan has a version for a hull.
+- **MissionWorker.OrderAtOnce** says which of several missions at one time goes first.
+- **KitMap.TileAt** says which tile is at a place on the flat map, for a click that picks one.
+- **LaunchPoints.ControlButton** makes the button that opens launch control, for a hull of yours.
+- **Phobos.Framework.Rules.LongLatBox**: a box between two corners on a globe, also across the date line.
+
+### Save compatibility
+
+- Safe to update mid-game. An older version forgets patrol boxes and the day an order was written, and drops strikes planned from a boat.
+
 ## [0.851.0] - 2026-12-22 - Draft
 
 Slice lc-s9 of launch control (docs/development/launch-control.md, LC49 to LC58), on the owner's go and card answers of 22 Dec 2026; D'thorga

@@ -19,7 +19,7 @@ namespace Phobos.Radio.UI;
 /// of the satellite planner. At the top, always, <b>one timeline</b> (<see cref="LaunchTimeline"/>) and under it <b>the mission chosen</b> with its buttons;
 /// then either <b>Pads</b>, the board of every home's and boat's launch points (<see cref="LaunchBoard"/>), or <b>Plan a launch</b>, four steps down its
 /// side: What for, What, Where to (with the flat map, a strip of the whole planet) and When. A strike is planned in the same four steps (Radio 0.539.0,
-/// LC23; Window_LaunchControl.Strike.cs). On a colony's map it is the same window, narrow, with that
+/// LC23; Window_LaunchControl.Strike.cs). With a boat that has launch tubes there is a third, her page (Radio 0.541.0, LC24; Window_LaunchControl.Boat.cs). On a colony's map it is the same window, narrow, with that
 /// colony's pads alone (LC17); it changes with the view, keeping the trial and the chosen mission. The game's globe draws the tracks while it is open on the
 /// world map (<see cref="LaunchControlMarks"/>).
 /// <para>Presentation only: every button is one call to <see cref="WorldComponent_PhobosSatellitePlans"/>, <see cref="WorldComponent_PhobosMissions"/> or
@@ -45,7 +45,7 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
     readonly LaunchBoard board = new();
     readonly LaunchTimeline timeline = new();
     readonly KitScroll boardScroll = new(), laneScroll = new(), stepsScroll = new(), listScroll = new();
-    KitView[]? views;
+    KitView[]? views, boatViews;
     string[]? stepLabels;
     int days = 1, step, needsTick = -99999, holdHours = MissionRule.DefaultHoldHours;
     bool order = true;
@@ -75,11 +75,34 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
 
     protected override string? Title => "PhobosLaunchCtl_Title".Translate();
 
-    KitView[] Views => views ??= new[]
+    /// <summary>The views offered: a boat's page only while there is a boat to show (LC24).</summary>
+    KitView[] Views
     {
-        new KitView("pads", "PhobosLaunchCtl_ViewPads".Translate(), "PhobosLaunchCtl_ViewPadsTip".Translate()),
-        new KitView("plan", "PhobosLaunchCtl_ViewPlan".Translate(), "PhobosLaunchCtl_ViewPlanTip".Translate()),
-    };
+        get
+        {
+            views ??= new[]
+            {
+                new KitView("pads", "PhobosLaunchCtl_ViewPads".Translate(), "PhobosLaunchCtl_ViewPadsTip".Translate()),
+                new KitView("plan", "PhobosLaunchCtl_ViewPlan".Translate(), "PhobosLaunchCtl_ViewPlanTip".Translate()),
+            };
+            if (PageBoats.Count == 0) return views;
+            return boatViews ??= views.Append(new KitView("boat", "PhobosLaunchCtl_ViewBoat".Translate(), "PhobosLaunchCtl_ViewBoatTip".Translate())).ToArray();
+        }
+    }
+
+    List<Thing> pageBoats = new();
+    int pageBoatsTick = -99999;
+
+    /// <summary>The boats with a page of their own, looked at again every 250 ticks among those the board found.</summary>
+    List<Thing> PageBoats
+    {
+        get
+        {
+            int now = Find.TickManager.TicksGame;
+            if (now - pageBoatsTick >= LaunchBoard.ReadEvery || now < pageBoatsTick) (pageBoatsTick, pageBoats) = (now, LaunchBoatPage.WithPage(LaunchBoard.Boats()));
+            return pageBoats;
+        }
+    }
 
     string[] StepLabels => stepLabels ??= StepKeys.Select(static key => key.Translate().Resolve()).ToArray();
 
@@ -102,6 +125,7 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         }
         // An older save's planned launches, where it is opened before the game has run (LC14a).
         WorldComponent_PhobosSatellitePlans.Current?.CarryOver();
+        LaunchBoard.Boats(again: true);
         Find.WindowStack.Add(new Window_LaunchControl());
         if (Seen.Wants("radio.launch-control", null, from)) Seen.Note("radio.launch-control", null, "opened from " + from, from);
     }
@@ -154,6 +178,7 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         string view = KitViews.Strip(new Rect(rest.x, rest.y, rest.width, KitViews.Height), ViewStrip, Views);
         rest = new Rect(rest.x, rest.y + KitViews.Height + Gap, rest.width, rest.height - KitViews.Height - Gap);
         if (view == "plan") DrawPlan(rest);
+        else if (view == "boat") DrawBoat(rest);
         else DrawBoard(rest);
     }
 
@@ -497,6 +522,7 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
     /// <summary>Picks a tile on the world map for a planned place.</summary>
     void PickPlace()
     {
+        StopBoxing();
         CameraJumper.TryShowWorld();
         Find.WorldTargeter.BeginTargeting(target =>
         {

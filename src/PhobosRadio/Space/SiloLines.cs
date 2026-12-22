@@ -81,9 +81,12 @@ public static class SiloLines
     public static List<Building> Matching(PhobosMission launch, IEnumerable<Building> silos) => silos
         .Where(silo => silo != launch.pinned && silo.Map.Parent == launch.home && SpacePlans.Matches(CompOf(silo), launch.item, launch.fitted)).ToList();
 
-    /// <summary>Where a trial goes from: "any silo at Amber Eyrie", "silo 3 at Amber Eyrie", or the boat's name.</summary>
-    public static string From(TrialSatellite trial) => trial.Hull is { } hull ? hull.LabelShortCap
+    /// <summary>Where a trial goes from: "any silo at Amber Eyrie", "silo 3 at Amber Eyrie", or a boat (<see cref="FromBoat"/>).</summary>
+    public static string From(TrialSatellite trial) => trial.Hull is { } hull ? FromBoat(hull)
         : trial.Silo is { } silo ? NameAndPlace(silo) : AnyAt(trial.Home);
+
+    /// <summary>A boat's name, and whether plans from her are worked from her patrol box or from where she is now (LC25a).</summary>
+    public static string FromBoat(Thing boat) => (PatrolBoxes.UsesBox(boat) ? "PhobosLaunchCtl_FromBox" : "PhobosLaunchCtl_FromHere").Translate(boat.LabelShortCap.Named("BOAT")).Resolve();
 
     /// <summary>"any silo at Amber Eyrie".</summary>
     public static string AnyAt(Map? home) => "PhobosSatSilo_AnyAt".Translate((home?.Parent?.LabelCap ?? "?").Named("PLACE")).Resolve();

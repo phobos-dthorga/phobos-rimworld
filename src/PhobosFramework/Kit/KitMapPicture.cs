@@ -200,6 +200,16 @@ public sealed class KitMapPicture
         return new Vector2(rect.x + (float)x * rect.width, rect.y + (float)y * rect.height);
     }
 
+    /// <summary>The tile at a place in it, in shares of its width and height; invalid off the planet's edge and before there is a picture (Framework 0.852.0).</summary>
+    public PlanetTile TileAt(double x, double y)
+    {
+        if (frame == null || layer == null) return PlanetTile.Invalid;
+        (double pictureX, double pictureY) = window.Under(x, y);
+        // A walker of its own: the painting's is in the middle of a row.
+        var finder = new KitNearestTile(layer);
+        return frame.From(pictureX, pictureY) is { } at && finder.Reach(at) ? new PlanetTile(finder.Tile, layer) : PlanetTile.Invalid;
+    }
+
     /// <summary>How wide a tile looks at the middle of the map, in pixels of a rectangle it is drawn in; 0 before there is a picture.</summary>
     public float TileWidth(Rect rect) => frame == null || layer == null ? 0f : (float)(layer.AverageTileSize / layer.Radius / (2 * frame.HalfWidth * window.Size) * rect.width);
 

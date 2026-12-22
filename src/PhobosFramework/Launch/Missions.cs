@@ -164,10 +164,13 @@ public class MissionWorker
     public virtual PackageFit Fit(PhobosMission mission, IPhobosLaunchPoint point) => LaunchPoints.Fit(point, mission.item, mission.fitted);
 
     /// <summary>Why a point that holds the package cannot launch it now, or null: the point's own checks; a kind adds its own after them.</summary>
-    public virtual string? Why(PhobosMission mission, IPhobosLaunchPoint point) => LaunchPoints.Why(point);
+    public virtual string? Why(PhobosMission mission, IPhobosLaunchPoint point) => LaunchPoints.Why(point) ?? PatrolBoxes.Refusal(mission);
 
     /// <summary>Launches it from a point that holds the package and is ready; false when nothing went.</summary>
     public virtual bool Launch(PhobosMission mission, IPhobosLaunchPoint point) => point.LaunchFor(mission);
+
+    /// <summary>Which goes first of missions planned for one time, the lowest first (Framework 0.852.0, LC29).</summary>
+    public virtual int OrderAtOnce(PhobosMission mission) => 0;
 
     /// <summary>The least time a mission of this kind may be held, in hours, whatever limit it was given: 0 unless something must happen first (Framework 0.850.0).</summary>
     public virtual int LeastHoldHours => 0;
@@ -271,7 +274,24 @@ public sealed class WorldComponent_PhobosMissions : WorldComponent
 
     public void Remove(PhobosMission mission) => missions.Remove(mission);
 
-    void Sort() => missions.SortBy(static mission => mission.tick);
+    // A stable sort: missions planned together for one time keep the order they were planned in.
+    void Sort() => missions = missions.OrderBy(static mission => mission.tick).ThenBy(static mission => mission.kind?.Worker.OrderAtOnce(mission) ?? 0).ToList();
+
+    /// <summary>Those of a hull's salvo behind its first (Framework 0.852.0, LC29a), found again at each look: the first speaks for them all.</summary>
+    readonly HashSet<PhobosMission> behind = new(); // not saved: worked out again at each look
+
+    void FindSalvos()
+    {
+        behind.Clear();
+        for (int i = 1; i < missions.Count; i++)
+            if (missions[i] is PhobosStrikeMission { hull: not null } strike)
+                for (int j = 0; j < i; j++)
+                    if (missions[j] is PhobosStrikeMission first && first.hull == strike.hull && first.tick == strike.tick && first.target == strike.target && first.order == strike.order)
+                    {
+                        behind.Add(strike);
+                        break;
+                    }
+    }
 
     /// <summary>The planned strike whose keys are to be turned at a panel now, or null (Framework 0.850.0, LC23b).</summary>
     public PhobosStrikeMission? StrikeWaitingAt(Thing panel)
@@ -313,6 +333,7 @@ public sealed class WorldComponent_PhobosMissions : WorldComponent
     {
         if (missions.Count == 0 || Find.TickManager.TicksGame % LookTicks != 0) return;
         long now = Find.TickManager.TicksAbs;
+        FindSalvos();
         foreach (PhobosMission mission in missions.ToList())
         {
             if (!StillStands(mission))
@@ -355,11 +376,12 @@ public sealed class WorldComponent_PhobosMissions : WorldComponent
         return false;
     }
 
-    static void Warn(PhobosMission mission, long now)
+    void Warn(PhobosMission mission, long now)
     {
         float hours = mission.letterHours >= 0f ? mission.letterHours : mission.kind!.letterHours;
         if (mission.lettered || now >= mission.tick || now < mission.tick - (long)(hours * GenDate.TicksPerHour)) return;
         mission.lettered = true;
+        if (behind.Contains(mission)) return;
         MissionStanding standing = mission.kind!.Worker.Look(mission);
         Find.LetterStack.ReceiveLetter("PhobosMission_LetterLabel".Translate(Kind(mission)),
             mission.kind.Worker.LetterText(mission, (mission.tick - now) / (float)GenDate.TicksPerHour, standing),
@@ -382,7 +404,8 @@ public sealed class WorldComponent_PhobosMissions : WorldComponent
             if (worker.Launch(mission, standing.Point))
             {
                 missions.Remove(mission);
-                if (mission.heldSince >= 0) Messages.Message("PhobosMission_HoldCleared".Translate(Kind(mission), pad.Named("PAD")), At(mission, standing.Point), MessageTypeDefOf.PositiveEvent, false);
+                // A strike from a hull is always held a moment for its keys, and says where it is bound by itself.
+                if (mission.heldSince >= 0 && mission is not PhobosStrikeMission) Messages.Message("PhobosMission_HoldCleared".Translate(Kind(mission), pad.Named("PAD")), At(mission, standing.Point), MessageTypeDefOf.PositiveEvent, false);
                 string how = mission.hull != null ? "hull" : mission.heldSince >= 0 ? "held" : "home";
                 if (Seen.Wants("framework.mission-launch", standing.Point.Owner, how)) Seen.Note("framework.mission-launch", standing.Point.Owner, mission.item!.label + " from " + pad, how);
                 return;
@@ -402,7 +425,7 @@ public sealed class WorldComponent_PhobosMissions : WorldComponent
             MissionStep.HoldAnotherDay => "PhobosMission_StillHeld",
             _ => null,
         };
-        if (key == null) return;
+        if (key == null || behind.Contains(mission)) return;
         Messages.Message(step == MissionStep.BeginHold ? worker.HoldBeginsText(mission, standing)
                 : key.Translate(Kind(mission), mission.Place.Named("PLACE"), standing.Says.Named("WHY"), worker.HoldHours(mission).Named("LIMIT")),
             At(mission, standing.Point), step == MissionStep.BeginHold ? MessageTypeDefOf.NeutralEvent : MessageTypeDefOf.NegativeEvent, false);

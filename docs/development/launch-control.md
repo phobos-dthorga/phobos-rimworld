@@ -1,6 +1,6 @@
 # Launch control: one screen for every launcher (20 Dec 2026)
 
-**Status (22 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)). `lc-s5`, the screen itself, is built too (22 Dec 2026, Framework 0.847.0, Radio 0.538.0; [as built](#lc-s5-as-built)), and the satellite planner with it is gone; `lc-s6`, strikes and defence on it, is built the same day (Framework 0.850.0, Radio 0.539.0; [as built](#lc-s6-as-built)); the later slices say below how far each is. **`lc-s9`, filters, is built** the same day (Framework 0.851.0, Radio 0.540.0; [as built](#lc-s9-as-built)). Rows LC1 to LC58, nine slices (`lc-s1` to `lc-s9`) in
+**Status (22 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)). `lc-s5`, the screen itself, is built too (22 Dec 2026, Framework 0.847.0, Radio 0.538.0; [as built](#lc-s5-as-built)), and the satellite planner with it is gone; `lc-s6`, strikes and defence on it, is built the same day (Framework 0.850.0, Radio 0.539.0; [as built](#lc-s6-as-built)); the later slices say below how far each is. **`lc-s9`, filters, is built** the same day (Framework 0.851.0, Radio 0.540.0; [as built](#lc-s9-as-built)), and so is **`lc-s7`, the boat's page** (Framework 0.852.0, Radio 0.541.0; [as built](#lc-s7-as-built)). Rows LC1 to LC58, nine slices (`lc-s1` to `lc-s9`) in
 `config/designs/lc.json`. **The owner answered all fifteen cards the same day** ([their answers](#the-owners-answers-to-the-cards)), and
 each slice's plan asks its own cards since. Every slice waits on a go, and each build is its own session. The first slice, `lc-s1`, is a fix for a fault the owner met in play and can go ahead of everything else.
 **`lc-s1` planned the same day** ([its plan](#lc-s1-planned)): the likely cause of the wrong package was found in the code (LC6), a row
@@ -553,7 +553,7 @@ sessions' half-done work in the owner's checkout broke the Radio's build there; 
 **Agent choices, for the owner to revise** [A]:
 
 - **A mission is chosen by a click on the timeline's launch lane**; the arrow keys move over the board's tiles, not the missions.
-- **No Launch tab on a boat yet**: her tubes show on the board, and her own page waits for `lc-s7`.
+- **No Launch tab on a boat yet**: her tubes show on the board. Both her tab and her own page came with [`lc-s7`](#lc-s7-as-built).
 - **The What for step keeps every line the planner's Needs view had**: the fast downlink under each home (RS7) and a line for each other
   mod's need (SK10), and their seen-in-play notes.
 - **The planner's words that are still shown keep their `PhobosSatPlan_` keys**; the 49 nothing shows any more are gone, and the panel's own
@@ -606,8 +606,7 @@ half-done Framework version was in the owner's checkout.
 - **Fixed on the way**: the four switches that could be turned on and never off ([the fault](#filters-a-fault-found-on-the-way)).
 
 **Limits.** Nobody in the game acts on the warning yet: no other faction defends against missiles, so it is what they would have.
-Other radar stations of the target's faction are not counted. A boat's tubes take no planned strike until `lc-s7`; `IPhobosStrikePoint`
-is what they will give. The reach ring of a missile that reaches more than a quarter of the way round the planet is drawn round the far side.
+Other radar stations of the target's faction are not counted. A boat's tubes take a planned strike since [`lc-s7`](#lc-s7-as-built). The reach ring of a missile that reaches more than a quarter of the way round the planet is drawn round the far side.
 
 **Cost.** Nothing with no strike planned beyond one walk over the missions list when a silo's lamps are read. A planned strike costs what
 any mission does, and at its time one look over the home's people every 250 ticks until its keys are turned. While a strike's steps are on screen: one distance,
@@ -631,6 +630,80 @@ one flight followed in 400 steps and one walk over the world's places, on each c
 **The four questions.** Lets the player command her tubes from the same screen as the silos. Stops a launch being planned from
 where she will not be. Changes her from a hull with buttons to a launch site that sails. Noticed by: her hunters, through the
 exposure her own rules already give.
+
+#### lc-s7, planned
+
+22 Dec 2026, planned from the code in the session that built it, on the owner's go of that day ("Go ahead and build lc-s7"). LC24 to LC31
+hold; these rows say how. None of them changed the build enough to need a card, so each choice below is the agent's, for the owner to revise.
+
+**Which of her slices are built** [code], as asked before starting:
+
+| Her slice | Built? | Her lamp |
+| --- | --- | --- |
+| Depth (TB13, the ladder) | Yes, Framework 0.729.0 | Real, in two: at a depth to launch from, and holding steady |
+| Being hit (SF18 to SF21) | Yes, Framework 0.833.0 | Real: water aboard, her hull's limit, her tube space |
+| Under ice (SF15) | Yes, Framework 0.731.0 | Real. **Nothing stopped a launch under thick ice yet** (TB15): a boat at launch depth may sail on beneath it. This slice adds that check |
+| Her fix (SB46, VL19) | **No** | **"Not modelled yet"**, and never green. It stops nothing |
+
+| # | Row | What it is |
+| --- | --- | --- |
+| LC24a | **Several in one tube** [A] | A tile says how many its tube holds where that is more than one |
+| LC25a | **Where a plan from her is worked from** [A] | One answer for satellites, strikes, both maps and her page: the middle of her patrol box where one is drawn, else where she is now. The screen names which |
+| LC26a | **When her order was written** [A] | Kept from this version on. An order written before it says that its day is not known. What it says stays on her own button |
+| LC27a | **Her lamps are on her page; what stops a launch is on her tubes too** [A] | Depth, holding steady, ice and keys stop a launch, so each tube shows them. The fix and her damage are on her page alone, since they stop nothing by themselves. Damage is amber while it only warns, and red once she is about to come up by herself |
+| LC28a | **Her box** [A] | Two corners, clicked on the globe or on the flat map; no dragging. One box a boat, saved with her, and it must hold some sea. **With a box drawn, every plan of hers waits until she is inside it**; removing the box lets them go from wherever she is |
+| LC28b | **A strike planned from her** [A] | The strike of `lc-s6` with a boat for a home. At its time two of her crew go to her panel (one with the two-keys setting off), sleepers woken, and it leaves at the next look, about six seconds later at normal speed, so there is time to switch it off |
+| LC29a | **A salvo** [A] | From a boat, choose how many of the missile and how many decoys. Each is a plan of its own at one time and target; decoys leave first. The salvo sends one letter and one message, not one for each |
+| LC30a | **Her exposure** [A] | From her loudest noise of the last hour: how long ago, how far a typical listener hears it, and until when anyone who heard may still know her place (an hour of noise, then the six hours a hearing at sea lasts). Never whether anybody did hear: her crew cannot know that |
+| LC31a | **Ways in** [A] | A Launch tab on her caravan, the Launch control button among her own, and the world map's small button with only a boat to launch from |
+
+**Cost, before building** [A]. Closed: nothing new, beyond two compares for a mission of hers at its look. Open on her page: her lamps every 250
+ticks (one walk over her crew for the keys, one over her holed compartments), her box's outline as at most 48 short lines a frame, and one reach
+ring for each kind of missile aboard. The middle of her box is found once as it is drawn or loaded. Finding her boats walks the player's pawns,
+so it stays once an hour.
+
+**Risk and settings.** No setting is added. A strike still needs people to turn keys. **New**: a launch is refused under ice thicker than her hull
+breaks, with **Boats can be trapped under ice** on.
+
+**What a next game would need.** `LongLatBoxRule` knows no game. Her lamps, her box and her exposure reach the screen through one interface
+(`IPhobosLaunchBoat`), so any hull that carries launchers gives the same page.
+
+#### lc-s7, as built
+
+22 Dec 2026, Framework 0.852.0 and Signals and Society 0.541.0. Finished in a worktree on K: (`worktrees/lc-s7`), since another session's
+half-done power lines kept the owner's checkout from building.
+
+| Rows | Where |
+| --- | --- |
+| LC24, LC24a | `LaunchBoard.cs`: a tile's pill for how many a tube holds |
+| LC25, LC25a, LC28a | `src/PhobosFramework/Launch/LaunchBoats.cs`: `PatrolBox`, `PatrolBoxes`; the sums in `Rules/LongLatBoxRule.cs` |
+| LC26, LC27, LC30 | `CompPhobosLaunchTubes.Page.cs` answers as `IPhobosLaunchBoat`; `src/PhobosRadio/Space/LaunchBoatPage.cs` puts it in words |
+| LC28, LC29 | `StrikeTrial.cs` plans the salvo; `TwoKeys.TurnAboard` and `MissionWorker_Strike` launch it; `MissionWorker.OrderAtOnce` puts decoys first |
+| The page | `Window_LaunchControl.Boat.cs`; her box and reach on both maps in `LaunchControlMarks.cs` |
+| LC31a | `WITab_PhobosLaunchControl.cs`; `LaunchPoints.ControlButton` for the button among her own |
+
+**Agent choices, for the owner to revise** [A]:
+
+- **Drawing a box sends her nowhere.** Sailing there is your order, and the button's words say so.
+- **From a boat you choose the missile, never the tube**: whichever tube holds one launches it. At most 20 missiles and 20 decoys in one salvo.
+- **Each launch of a salvo is a plan of its own**, so any one can be removed or changed alone.
+- **A target within reach from the middle of her box but not from its furthest corner** is allowed, with a warning in words. Launched
+  from out of reach, it would wait.
+- **The page lists the next five launches** and counts the rest.
+
+**Limits.**
+
+- **Her fix is not modelled** (SB46), and nothing about where a missile lands depends on it yet.
+- **Water aboard stands still while she is at sea on the world map**: flooding is only worked out on a map [code].
+- **A boat just built may take up to an hour of the game to show**, or until launch control is opened again: the search for boats walks every
+  colonist, animal and vehicle of yours.
+- **The page never says that somebody heard her.** Her crew cannot know.
+
+**Cost.** Shut: a list of boats once an hour for the world map's button, and two compares for each mission of hers at its look. On her page:
+her lamps, missions and words once every 250 ticks; her box's outline built once as it changes and drawn as at most 120 short lines; a
+ring for each kind of missile aboard. Checking a box for sea and finding its middle walk the globe's tiles once, as it is drawn.
+
+**What a next game would need.** `LongLatBoxRule` knows no game. A game with its own boats gives `IPhobosLaunchBoat`'s answers.
 
 ### Part E. Kit pieces (`lc-s4`)
 
@@ -1155,6 +1228,8 @@ By the radio's rule, a design states its cost before it is built, and each slice
   is seen, by the order built, and saved [O, card `lc-s1-pad-number`].
 - **Removing the Radio or the Framework** leaves the missions' entries behind, which the game drops, as the planner's do today.
 - **Nothing of the player's is moved or deleted** to fit a new rule: a plan pinned to a silo stays pinned.
+- **A boat saves three things more** (`lc-s7`): her patrol box by its two corners, the tick her standing order was written, and her last loud noise.
+  An older version drops all three.
 
 ## The slices
 
@@ -1168,7 +1243,7 @@ In `config/designs/lc.json`. Each is its own session.
 | `lc-s4` | The other kit pieces (`lc-s4.1`, built 21 Dec 2026, Framework 0.843.0), then the Fleet tab's Board view on them (`lc-s4.2`, built the same day, Framework 0.845.0); [its plan](#lc-s4-planned) | LC32 to LC36, LC37a | Nothing |
 | `lc-s5` | The panel beside the globe and its short tab, the board, the timeline and the Orbit flow; the old planner retired; the kit map's names promised; every list on the kit (LC37); planned 22 Dec 2026 ([its plan](#lc-s5-planned)) | LC15 to LC22, LC37, LC14b, LC44 | A go; its seven `lc-s5-` cards |
 | `lc-s6` | Strike and defence; [built](#lc-s6-as-built) on 22 Dec 2026 | LC23, LC23a to LC23d | Done |
-| `lc-s7` | The boat's page | LC24 to LC31 | A go; `lc-s5`; her own slices |
+| `lc-s7` | The boat's page; [built](#lc-s7-as-built) on 22 Dec 2026 | LC24 to LC31, LC24a to LC31a | Done; her fix (SB46) is still to come, and her lamp for it says so |
 | `lc-s8` | Later: campaigns, the log, telemetry, the helper (a sketch) | LC45 to LC48 | The Orbit steps seen in play (`lc-s5`), then its own plan |
 | `lc-s9` | Filters for what is in orbit, on the globe, the flat map and the timeline; [built](#lc-s9-as-built) on 22 Dec 2026 | LC49 to LC58 | Done |
 
@@ -1210,7 +1285,7 @@ in outline; passes, cover hours and the planet's coasts are stand-ins, and the p
 - **Homes on different tiles do give different orbits**, so a mission names its home; only pads within one home are interchangeable.
 - **A boat's place at a future time is a promise, not a fact** (LC25): the screen says which it used.
 - **The panel's fit beside other mods' world screens is reasoned from their patches, not seen** (LC16).
-- **`lc-s1` to `lc-s4` are built**, and no figure marked [authored] has been played.
+- **`lc-s1` to `lc-s7` and `lc-s9` are built**, and no figure marked [authored] has been played.
 - **The panel's 640 px and its fit on smaller screens are reasoned from the kit's figures, not seen** (`lc-s5`).
 
 ## Links
