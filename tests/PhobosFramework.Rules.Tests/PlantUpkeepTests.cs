@@ -135,7 +135,8 @@ public class PlantUpkeepTests
     [Fact]
     public void Every_plant_that_can_be_stopped_says_which_option_stops_it()
     {
-        Assert.All(ShippedPlants.Plants.Where(plant => plant.Value.controls.Count > 0), plant =>
+        // A tank whose control only says what it is kept for (Framework 0.858.0, the cold sphere) has nothing at work to stop.
+        Assert.All(ShippedPlants.Plants.Where(plant => plant.Value.controls.Count > 0 && plant.Value.devices.Count > 0), plant =>
         {
             PlantRun run = ShippedPlants.Make(plant.Key);
             Assert.False(run.ShutOff);

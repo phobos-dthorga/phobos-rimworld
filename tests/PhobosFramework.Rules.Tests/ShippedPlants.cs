@@ -37,6 +37,8 @@ public static class ShippedPlants
     public static readonly Dictionary<string, List<string>> Liquids = new();
     /// <summary>For each plant, the stores that join a liquid pipe or the heated pipe (TF8), and which liquid; "" for a holder's, which takes any its plant knows.</summary>
     public static readonly Dictionary<string, List<(string vessel, string liquid, PortRole role)>> LiquidPorts = new();
+    /// <summary>The plants with a bulk store on the gas pipe (Framework 0.858.0), which takes only the gases its plant knows.</summary>
+    public static readonly HashSet<string> BulkStores = new();
     /// <summary>For each plant, its hatches and wells: the store, the substance and whether goods come out of it.</summary>
     public static readonly Dictionary<string, List<(string vessel, string substance, bool gives)>> Hatches = new();
     /// <summary>For each plant, the parts that can be mended and the vessel each waits for to cool, or none.</summary>
@@ -105,6 +107,7 @@ public static class ShippedPlants
                 Plants[name] = Read<PlantSpec>(def.Element("plant")!);
                 bool Liquid(XElement li) => li.Element("liquid") != null || li.Element("pipe")?.Value is "Liquid" or "Heated";
                 Ports[name] = def.Elements("ports").Elements("li").Where(li => !Liquid(li)).Select(li => (li.Element("vessel")!.Value, li.Element("gas")?.Value ?? "", Enum.Parse<PortRole>(li.Element("role")!.Value))).ToList();
+                if (def.Elements("ports").Elements("li").Any(li => li.Element("bulk")?.Value == "true")) BulkStores.Add(name);
                 LiquidPorts[name] = def.Elements("ports").Elements("li").Where(Liquid).Select(li => (li.Element("vessel")!.Value, li.Element("liquid")?.Value ?? "", Enum.Parse<PortRole>(li.Element("role")!.Value))).ToList();
                 Hatches[name] = def.Elements("hatches").Concat(def.Elements("wells")).Elements("li")
                     .Select(li => (li.Element("vessel")!.Value, li.Element("substance")!.Value, li.Element("gives")?.Value == "true")).ToList();

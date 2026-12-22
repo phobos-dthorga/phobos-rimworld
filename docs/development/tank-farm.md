@@ -670,6 +670,25 @@ unless marked. Card `tf9-line-rate`, "Keep it: no rate" [O], needs no build: a l
   goes (on the asphalt line); it is **noticed by** colonists who light it, the tank's gauge and the kiln's window.
 - **Test row** 2704 in `docs/development/in-game-test-pass.md`.
 
+### The cold sphere for ammonia (Framework 0.858.0, Chemistry 0.26.0)
+
+- **The owner's proposal** [O, 22 Dec 2026]: ammonia had no bulk store, only the gas holder's 25 kg, so "the Cold Sphere be an option for this while it
+  does double-duty for LOX as well, given a player choice".
+- **The choice is a control** [code, `ControlOption.keeps`]: **Keep for**, oxygen or ammonia. It starts at oxygen [A], so spheres in older saves are
+  as they were. A sphere holding the other good only gives (`CompPhobosPlant.OnlyGives`) until it is empty; nothing is thrown away by the choice.
+- **The size needed no change** [C, worked out]: 250,000 mol is 4,258 kg of ammonia, 6,980 L at the 0.61 kg/L the pipes carry it at, in a 7,011 L sphere.
+- **Ammonia is on the gas pipe**, pressed to a liquid, so the sphere has a port on each kind of pipe. A gas holder is levelled with the machines on its
+  pipe by how full each is; a sphere under 1 % full would have left the urea works' 800 mol inlet as empty, so a port may be **bulk**: it fills them, as
+  tanks do on the liquid pipe (TF7), and keeps to **Keep at least**.
+- **It loses 0.014 % a day** [C, worked out]: ammonia boils at -33 °C, so on a 15 °C day 48 degrees drive the heat in against oxygen's 198, and a mole takes
+  23.3 kJ to boil against 6.8: 0.07 of oxygen's 0.2 %. Real ammonia spheres have a refrigerator to win that back; ours has none, a simplification.
+- **Holed, it vents as fast as oxygen and feeds no fire** (`BreachSpec.feeds`). **It harms nobody yet**, though four tonnes of ammonia really would: that is
+  CH17's (`docs/development/chemistry.md`), and the owner's card `ch-ammonia-leak`.
+- **Research is as it was**: rocket propellants, which itself needs nitrogen fixing.
+- **The four questions**: it **lets** a colony make ammonia ahead and run the urea works through a power cut or a repair at the converter; it **stops** the
+  same sphere keeping oxygen; it **changes** where the sphere stands (between converter and urea works); it is **noticed by** haulers and the gauge.
+- **Test row** 2983 in `docs/development/in-game-test-pass.md`.
+
 ## A next game
 
 The tanks are plant blueprints of the Framework's kind, with one store each [code]. A next game's mod would need only its own

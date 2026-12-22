@@ -155,6 +155,54 @@ public class TankFarmTests
     }
 
     [Fact]
+    public void A_cold_sphere_is_kept_for_oxygen_until_the_player_says_ammonia_and_only_its_oxygen_feeds_fires()
+    {
+        PlantRun sphere = ShippedPlants.Make("PhobosPlant_ColdSphere");
+        string[] oxygen = { "PhobosMatter_LiquidOxygen" }, ammonia = { "PhobosMatter_LiquidAmmonia" };
+        // A sphere from an older save has no such line in it, and stays an oxygen sphere.
+        PlantRecord.Read(sphere, new[] { "vessel cold kelvin 288 PhobosMatter_LiquidOxygen 1000" });
+        Assert.True(sphere.MayBeGiven("cold", oxygen));
+        Assert.False(sphere.MayBeGiven("cold", ammonia));
+        Assert.Equal(1, sphere.FeedsFires(0), 9);
+
+        int control = sphere.Spec.Control("keeps");
+        sphere.Choose(control, sphere.Spec.controls[control].options.FindIndex(option => option.key == "ammonia"));
+        Assert.False(sphere.MayBeGiven("cold", oxygen));
+        Assert.True(sphere.MayBeGiven("cold", ammonia));
+        // The choice moves nothing by itself, and is saved.
+        Assert.Equal(1000, sphere.VesselOf("cold").Moles[sphere.SubstanceOf("PhobosMatter_LiquidOxygen")], 9);
+        PlantRun loaded = ShippedPlants.Make("PhobosPlant_ColdSphere");
+        PlantRecord.Read(loaded, PlantRecord.Write(sphere));
+        Assert.True(loaded.MayBeGiven("cold", ammonia));
+
+        PlantRun full = ShippedPlants.Make("PhobosPlant_ColdSphere");
+        Assert.Equal(0, full.FeedsFires(0));
+        full.Put(0, full.SubstanceOf("PhobosMatter_LiquidAmmonia"), 4000);
+        Assert.Equal(0, full.FeedsFires(0));
+        Assert.True(full.LeakRate(0, 0.25) > 0);
+        // A store no control keeps takes whatever it knows.
+        Assert.True(ShippedPlants.Make("PhobosPlant_FuelTank").MayBeGiven("fuel", oxygen));
+    }
+
+    [Fact]
+    public void A_nearly_empty_sphere_of_ammonia_still_fills_the_urea_works()
+    {
+        PlantRun converter = ShippedPlants.Make("PhobosPlant_AmmoniaConverter"), urea = ShippedPlants.Make("PhobosPlant_UreaWorks"), sphere = ShippedPlants.Make("PhobosPlant_ColdSphere");
+        ProcessVessel outlet = converter.VesselOf("ammonia"), inlet = urea.VesselOf("ammonia"), cold = sphere.VesselOf("cold");
+        outlet.Moles[converter.SubstanceOf("PhobosMatter_LiquidAmmonia")] = 700;
+        // What is made reaches the works and the sphere.
+        PipeRunRule.Share(new[] { (outlet, PortRole.Gives), (cold, PortRole.Holds) }, null, null, true);
+        Assert.True(cold.AllMoles() > 690, "the sphere took " + cold.AllMoles());
+        cold.Moles[sphere.SubstanceOf("PhobosMatter_LiquidAmmonia")] = 1500;
+        var run = new[] { (cold, PortRole.Holds), (inlet, PortRole.Takes) };
+        // Levelled as a gas holder is, a sphere under a hundredth full would leave the inlet as empty.
+        PipeRunRule.Share(run);
+        Assert.True(inlet.AllMoles() < 10);
+        PipeRunRule.Share(run, null, null, true);
+        Assert.Equal(inlet.Room, inlet.AllMoles(), 6);
+    }
+
+    [Fact]
     public void The_shipped_cold_sphere_loses_a_fifth_of_a_percent_a_day_and_the_fuel_tank_nothing()
     {
         PlantRun sphere = ShippedPlants.Make("PhobosPlant_ColdSphere");
@@ -164,6 +212,12 @@ public class TankFarmTests
         Assert.InRange(full, 7990, 8010);
         Assert.Equal(full * 0.002, sphere.Lose(24), 6);
         Assert.Equal(full * 0.998, sphere.Stock(0, oxygen).held, 6);
+
+        // Ammonia (Framework 0.858.0) boils off at a fourteenth of that, and the same room holds about 4,260 kg of it.
+        PlantRun cold = ShippedPlants.Make("PhobosPlant_ColdSphere");
+        double ammonia = cold.Put(0, cold.SubstanceOf("PhobosMatter_LiquidAmmonia"), 9000);
+        Assert.InRange(ammonia, 4240, 4275);
+        Assert.Equal(ammonia * 0.00014, cold.Lose(24), 6);
 
         PlantRun tank = ShippedPlants.Make("PhobosPlant_FuelTank");
         int kerosene = tank.SubstanceOf("PhobosMatter_Kerosene");

@@ -176,11 +176,13 @@ public class PhobosPlantDef : Def
             if (port.gas != null && port.liquid != null) yield return "the port on " + port.vessel + " names a gas and a liquid, and a port joins one pipe";
             if (port.gas != null && port.pipe != PipeKind.Gas) yield return "the port on " + port.vessel + " names a gas but joins the " + port.pipe.ToString().ToLowerInvariant() + " pipe";
             if (port.liquid != null && port.pipe != PipeKind.Gas && port.pipe != port.Kind) yield return "the port on " + port.vessel + " names " + port.liquid.defName + ", which goes along the " + port.Kind.ToString().ToLowerInvariant() + " pipe, but says it joins the " + port.pipe.ToString().ToLowerInvariant() + " pipe";
+            if (port.bulk && (port.Good != null || port.Kind != PipeKind.Gas)) yield return "the port on " + port.vessel + " is a bulk store's, and only a holder of whatever gas comes may be";
             if (port.Good == null)
             {
                 if (port.role != PortRole.Holds) yield return "the port on " + port.vessel + " names no good, and only a holder's may";
                 // A liquid holder takes only the liquids its plant knows (a fuel tank no liquid oxygen); a gas holder takes every gas.
-                else if (port.Kind == PipeKind.Gas) foreach (PhobosGasDef gas in DefDatabase<PhobosGasDef>.AllDefsListForReading)
+                else if (port.bulk && !DefDatabase<PhobosGasDef>.AllDefsListForReading.Any(Knows)) yield return "the port on " + port.vessel + " is a bulk store's, but the plant knows no gas";
+                else if (port.Kind == PipeKind.Gas && !port.bulk) foreach (PhobosGasDef gas in DefDatabase<PhobosGasDef>.AllDefsListForReading)
                 {
                     if (!Knows(gas)) yield return "the port on " + port.vessel + " takes any gas, but the plant does not know all that comes in " + gas.defName;
                 }
@@ -358,6 +360,12 @@ public class PlantPort
     /// <summary>Which pipe a holder joins when it names no good: the gas pipe unless it says otherwise.</summary>
     public PipeKind pipe;
     public PortRole role;
+    /// <summary>
+    /// For a holder on the gas pipe, a bulk store beside the works (Framework 0.858.0): it takes only the gases its plant knows, and fills the machines on its pipe
+    /// to full, as a fuel tank does on the liquid pipe, where a gas holder is only levelled with them. A store hundreds of times a machine's inlet would
+    /// otherwise leave that inlet as empty as itself. A cold sphere of ammonia.
+    /// </summary>
+    public bool bulk;
     /// <summary>An upgrade the store joins its pipe only with (Framework 0.774.0): the lime kiln's oil burner takes asphalt only once it is fitted. None, always.</summary>
     [NoTranslate] public string needs = "";
 

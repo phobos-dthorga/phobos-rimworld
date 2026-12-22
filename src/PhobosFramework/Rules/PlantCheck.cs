@@ -37,6 +37,12 @@ public static class PlantCheck
         {
             if (vessel.litres <= 0) problems.Add("the vessel " + vessel.key + " has no size");
             if (vessel.lossPerDay < 0 || vessel.lossPerDay >= 1 || (vessel.lossPerDay > 0 && !vessel.store)) problems.Add("the vessel " + vessel.key + " loses a share a day that is not one, or is no store");
+            foreach (SubstanceAmount loss in vessel.lossOf)
+            {
+                CheckSubstance(spec, loss.substance, "the vessel " + vessel.key, problems);
+                if (!vessel.store || loss.amount < 0 || loss.amount >= 1) problems.Add("the vessel " + vessel.key + " loses a share a day of " + loss.substance + " that is not one, or is no store");
+            }
+            foreach (string feeds in vessel.breach?.feeds ?? new List<string>()) CheckSubstance(spec, feeds, "the breach of " + vessel.key, problems);
             if (StoreBreachRule.Problem(vessel) is { } breach) problems.Add("the vessel " + vessel.key + " " + breach);
             if (HeatedStoreRule.Problem(vessel) is { } heating) problems.Add("the vessel " + vessel.key + " " + heating);
             foreach (SubstanceAmount held in vessel.holds) CheckSubstance(spec, held.substance, "the vessel " + vessel.key, problems);
@@ -48,7 +54,14 @@ public static class PlantCheck
             string who = "the control " + control.key;
             if (control.options.Count < 2) problems.Add(who + " has nothing to choose between");
             if (!control.options.Exists(option => option.key == control.start)) problems.Add(who + " starts at no option of its own");
-            foreach (ControlOption option in control.options) CheckChanges(spec, option.changes, who, problems);
+            foreach (ControlOption option in control.options)
+            {
+                CheckChanges(spec, option.changes, who, problems);
+                if (option.keeps == "" && option.keepsFor.Count == 0) continue;
+                int kept = spec.Vessel(option.keeps);
+                if (kept < 0 || !spec.vessels[kept].store || option.keepsFor.Count == 0) problems.Add(who + "'s option " + option.key + " keeps no store of the plant, or keeps it for nothing");
+                foreach (string wanted in option.keepsFor) CheckSubstance(spec, wanted, who, problems);
+            }
         }
         foreach (ReadingSpec reading in spec.readings) CheckReading(spec, reading, problems);
         return problems;

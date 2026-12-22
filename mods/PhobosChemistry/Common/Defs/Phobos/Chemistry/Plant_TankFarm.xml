@@ -65,25 +65,42 @@
   <!-- 250,000 mol of oxygen is 8,000 kg of liquid oxygen (7,011 L at 1.141 kg/L). It boils off 0.2 % a day (authored), against a flask's 1.5 %: a big sphere has
        little surface for what it holds, and real spheres of this size lose a few tenths of a percent a day [C]. What boils off is vented to the open air, not
        added to any room's air: a simplification. A store keeps the weather's heat in the plant's sums, so the liquid is held as a liquid by its lagging, not by
-       a cold its sums work out. Liquid nitrogen is known to the store for a pipe later (TF3); no flask of it exists. -->
+       a cold its sums work out. Liquid nitrogen is known to the store for a pipe later (TF3); no flask of it exists.
+       Ammonia (Chemistry 0.26.0; the owner's proposal of 22 Dec 2026): kept for one or the other, by the player's choice. The same 250,000 mol is 4,258 kg of
+       it, 6,980 L at the 0.61 kg/L our pipes carry it at, so the sphere needs no other size. It comes and goes by the ammonia pipe alone, as no flask of it exists. It
+       boils at -33 °C, not -183, so on a 15 °C day a quarter of the heat comes in, and a mole takes 3.4 times as much heat to boil (23.3 against 6.8 kJ):
+       0.07 of the oxygen's loss, 0.014 % a day [C, worked out]. That the lagging alone keeps it, with no refrigerator, is a simplification. -->
   <Phobos.Framework.Plants.PhobosPlantDef>
     <defName>PhobosPlant_ColdSphere</defName>
     <label>cold sphere</label>
-    <description>A lagged sphere for liquid oxygen, which loses far less to boiling than its flasks do.</description>
+    <description>A lagged sphere for one cold liquid: oxygen, which loses far less to boiling here than in its flasks, or ammonia.</description>
     <plant>
       <substances>
         <li>PhobosMatter_LiquidOxygen</li>
         <li>PhobosMatter_LiquidNitrogen</li>
+        <li>PhobosMatter_LiquidAmmonia</li>
       </substances>
       <vessels>
         <li>
           <key>cold</key><label>sphere</label><litres>7011</litres><store>true</store><room>250000</room><lossPerDay>0.002</lossPerDay>
+          <lossOf><li><substance>PhobosMatter_LiquidAmmonia</substance><amount>0.00014</amount></li></lossOf>
           <!-- Holed (TF4; Framework 0.742.0), it vents fast and never burns by itself. All authored: below half its hit points, up to 25 % of a full sphere an
                hour with none left (a quarter of its hit points, full: about 1,000 kg an hour). Air rich in oxygen makes fire fiercer [C]: fires within 4 cells
-               at a tonne an hour (as the cube root of the rate, 8 at most) grow by half a size an hour for each tonne. Destroyed, all it held goes at once. -->
-          <breach><kind>Vents</kind><below>0.5</below><fullPerHour>0.25</fullPerHour><fireKilograms>1000</fireKilograms><fireRadius>4</fireRadius><fireMost>8</fireMost><fireGrowthPerTonne>0.5</fireGrowthPerTonne></breach>
+               at a tonne an hour (as the cube root of the rate, 8 at most) grow by half a size an hour for each tonne. Destroyed, all it held goes at once. Ammonia vents as fast and feeds no fire; that it harms
+               nobody yet is a simplification (chemistry.md, CH17). -->
+          <breach><kind>Vents</kind><below>0.5</below><fullPerHour>0.25</fullPerHour><fireKilograms>1000</fireKilograms><fireRadius>4</fireRadius><fireMost>8</fireMost><fireGrowthPerTonne>0.5</fireGrowthPerTonne><feeds><li>PhobosMatter_LiquidOxygen</li></feeds></breach>
         </li>
       </vessels>
+      <controls>
+        <li>
+          <key>keeps</key><label>keep for</label><description>What this sphere is for. Oxygen comes in flasks or by the liquid oxygen pipe, ammonia by the ammonia pipe alone. If it still holds the other, it takes nothing more until that is used, carried out or let out.</description>
+          <start>oxygen</start>
+          <options>
+            <li><key>oxygen</key><label>oxygen</label><keeps>cold</keeps><keepsFor><li>PhobosMatter_LiquidOxygen</li><li>PhobosMatter_LiquidNitrogen</li></keepsFor></li>
+            <li><key>ammonia</key><label>ammonia</label><keeps>cold</keeps><keepsFor><li>PhobosMatter_LiquidAmmonia</li></keepsFor></li>
+          </options>
+        </li>
+      </controls>
       <readings>
         <li><key>held</key><label>liquid held</label><kind>Kilograms</kind><vessel>cold</vessel><least>0</least><most>8000</most></li>
       </readings>
@@ -105,6 +122,8 @@
          it. It takes the first liquid that comes that it can keep and is then for that one until it is empty, as its hatch is. -->
     <ports>
       <li><vessel>cold</vessel><pipe>Liquid</pipe><role>Holds</role></li>
+      <!-- Ammonia goes along the gas pipes, pressed to a liquid; a bulk store fills the urea works however little it holds (Framework 0.858.0). -->
+      <li><vessel>cold</vessel><pipe>Gas</pipe><role>Holds</role><bulk>true</bulk></li>
     </ports>
   </Phobos.Framework.Plants.PhobosPlantDef>
 

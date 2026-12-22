@@ -7,7 +7,7 @@ chemistry that you can look inside.
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.25.0, built 20 December 2026 for House D'thorga.
+Version 0.26.0, built 22 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -36,6 +36,8 @@ Version 0.25.0, built 20 December 2026 for House D'thorga.
   and one from a cold sphere, against any side of the silo, and it fills itself again after every launch.
 - **Liquid oxygen boils away**, 1.5 % a day in its flasks: make it near the time it is needed. In the silo's tank it keeps, and in a
   **cold sphere** it loses 0.2 % a day.
+- **A cold sphere holds oxygen or ammonia, never both**: choose under **Keep for** in its window (oxygen to start). Ammonia comes and
+  goes by the ammonia pipe alone.
 - **A fuel tank or cold sphere pulls its goods off the floor as soon as it is built**, leaving 25 about the colony. Set **Leave out**
   in its window before building one beside generators you refuel by hand; switch **Keep by levels** off to leave it alone.
 - **A tank holds one good at a time**: a fuel tank of rocket kerosene takes no chemfuel until it is empty. **A pipe of each liquid** fills them from the kerosene still, the crude column
@@ -95,7 +97,7 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Kerosene still** | Chemfuel to rocket kerosene, about 21 kg a day; the rest back as chemfuel | 3 by 2 | 160 steel, 3 components | Rocket propellants |
 | **Cryogenic air plant** | Air to liquid oxygen, about 31 kg a day; its nitrogen to its pipe | 3 by 3 | 280 steel, 8 components | Rocket propellants |
 | **Fuel tank** | Keeps about 8,000 kg of rocket kerosene, or about 7,000 kg of chemfuel; haulers fill it and take it out by its levels | 4 by 4 | 400 steel, 2 components | Rocket propellants |
-| **Cold sphere** | Keeps about 8,000 kg of liquid oxygen, losing 0.2 % a day | 4 by 4 | 450 steel, 4 components | Rocket propellants |
+| **Cold sphere** | Keeps about 8,000 kg of liquid oxygen, losing 0.2 % a day, or about 4,260 kg of ammonia, by your choice | 4 by 4 | 450 steel, 4 components | Rocket propellants |
 | **Bulk silo** | Keeps about 8,000 kg of limestone or marble, as blocks or chunks, or about 4,500 kg of quicklime or 4,800 kg of urea | 3 by 3 | 250 steel | Lime burning |
 | **Heated asphalt tank** (with Rimefeller) | Keeps about 8,000 kg of asphalt hot, on about 2 kW | 4 by 4 | 420 steel, 3 components | Crude distillation |
 | **Heated asphalt pipe**, and one **under the floor** (with Rimefeller) | Asphalt from the crude column into the heated asphalt tank, kept warm by the column's spare heat, or about 45 W a length; sets solid without power | 1 | 4 or 5 steel | Crude distillation |

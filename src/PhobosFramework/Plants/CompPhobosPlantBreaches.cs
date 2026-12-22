@@ -118,9 +118,11 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
             rates[v] = vessels[v].breach == null || comp!.NotFlowing(vessels[v].key) != null ? 0 : plant.LeakRate(v, share);
             if (rates[v] <= 0 || hours <= 0) continue;
             BreachSpec breach = vessels[v].breach!;
+            // Only what feeds fires does (Framework 0.858.0): oxygen, not ammonia.
+            double feeding = plant.FeedsFires(v) * rates[v];
             double lost = plant.Drain(v, rates[v] * hours);
             if (breach.kind == BreachKind.Spills) Spill(breach, lost);
-            else Feed(StoreBreachRule.FireRadius(rates[v], breach), StoreBreachRule.FireGrowth(rates[v], hours, breach));
+            else if (feeding > 0) Feed(StoreBreachRule.FireRadius(feeding, breach), StoreBreachRule.FireGrowth(feeding, hours, breach));
             string kind = breach.kind == BreachKind.Spills ? "spills" : "vents";
             // Seen in play (row 2642): a holed store leaking, with its rate.
             if (Seen.Wants("framework.tank-leak", Parent, kind))
@@ -185,6 +187,7 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
             double held = plant.Held(v);
             if (held <= PipeNetRule.Dregs) continue;
             string what = Holding(plant, v);
+            double feeding = plant.FeedsFires(v) * held;
             plant.Drain(v, held);
             if (breach.kind == BreachKind.Spills)
             {
@@ -206,8 +209,8 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
             }
             else
             {
-                int grown = Feed(map, centre, StoreBreachRule.FireRadius(held, breach), StoreBreachRule.FireGrowth(held, 1, breach));
-                Tell("PhobosPlant_SphereSplit".Translate(Parent.LabelShort.Named("BUILDING"), what.Named("GOOD")), centre, map);
+                int grown = feeding > 0 ? Feed(map, centre, StoreBreachRule.FireRadius(feeding, breach), StoreBreachRule.FireGrowth(feeding, 1, breach)) : 0;
+                Tell((feeding > 0 ? "PhobosPlant_SphereSplit" : "PhobosPlant_SphereSplitPlain").Translate(Parent.LabelShort.Named("BUILDING"), what.Named("GOOD")), centre, map);
                 // Seen in play (row 2643, part "split"): a cold sphere destroyed with oxygen in it, and how many fires it fed.
                 if (Seen.Wants("framework.tank-split", Parent))
                     Seen.Note("framework.tank-split", Parent, Parent.def.defName, null, new[] { new KeyValuePair<string, double>("kg", held), new KeyValuePair<string, double>("fires", grown) });
@@ -283,7 +286,7 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
         {
             if (rates[v] <= 0 || plant.Spec.vessels[v].breach is not { } breach) continue;
             string rate = rates[v].ToString(rates[v] < 10 ? "0.0" : "N0");
-            yield return LineKey(breach, plant.Spec.vessels[v]).Translate(rate.Named("KG"), Holding(plant, v).Named("GOOD")).Resolve();
+            yield return LineKey(breach, plant.Spec.vessels[v], plant.FeedsFires(v) > 0).Translate(rate.Named("KG"), Holding(plant, v).Named("GOOD")).Resolve();
         }
     }
 
@@ -291,9 +294,9 @@ public sealed class CompPhobosPlantBreaches : ThingComp, ISteadyLook
     /// What a leak's line says it does (Framework 0.744.0): a vent feeds fires; a spill of something that catches can catch fire; a dry store spills dust; a hot
     /// store's spill sets hard as it cools; any other just runs out.
     /// </summary>
-    static string LineKey(BreachSpec breach, VesselSpec vessel)
+    static string LineKey(BreachSpec breach, VesselSpec vessel, bool feedsFires)
     {
-        if (breach.kind == BreachKind.Vents) return "PhobosPlant_Venting";
+        if (breach.kind == BreachKind.Vents) return feedsFires ? "PhobosPlant_Venting" : "PhobosPlant_VentingPlain";
         if (breach.dry) return "PhobosPlant_LeakingDust";
         if (vessel.heating != null) return "PhobosPlant_LeakingSets";
         return DefDatabase<ThingDef>.GetNamedSilentFail(breach.spill)?.thingClass is { } kind && typeof(LiquidFuel).IsAssignableFrom(kind) ? "PhobosPlant_Leaking" : "PhobosPlant_LeakingPlain";

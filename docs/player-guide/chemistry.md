@@ -114,7 +114,7 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
 | Tank | Keeps | Size | Costs |
 | --- | --- | --- | --- |
 | **Fuel tank** | About 8,000 kg of rocket kerosene, or about 7,000 kg of chemfuel | 4 by 4 | 400 steel, 2 components |
-| **Cold sphere** | About 8,000 kg of liquid oxygen, losing 0.2 % a day | 4 by 4 | 450 steel, 4 components |
+| **Cold sphere** | About 8,000 kg of liquid oxygen, losing 0.2 % a day, or about 4,260 kg of ammonia, losing 0.014 % | 4 by 4 | 450 steel, 4 components |
 
 - **A tank holds one thing at a time**, until it is empty: a fuel tank of kerosene takes no chemfuel.
 - **Choose what it takes with the switches in its window**, one for each good beside **Keep by levels** (on a fuel tank, **Rocket
@@ -130,6 +130,16 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
 - **It starts at fill to the top, keep nothing and leave out 25**, so a new tank pulls its goods off the floor at once. Switch **Keep by
   levels** off to have haulers leave it alone.
 - **The gauge in its picture** shows how full it is, in the colour of what it holds.
+
+### Storing ammonia in a cold sphere
+
+- **Choose under Keep for in the sphere's window**: **oxygen** (how every sphere starts) or **ammonia**.
+- **Lay an ammonia pipe** from the ammonia converter to the sphere, and on to the urea works, against any side of each. Ammonia comes
+  and goes by pipe alone: there is no flask of it to carry.
+- **It keeps the urea works full**, however little is in the sphere, but never goes below its **Keep at least**. A gas holder keeps only
+  25 kg of ammonia; the sphere keeps about 4,260 kg.
+- **To change a sphere that is not empty**, press the other choice. It takes nothing more, and goes on giving what it holds to its pipe.
+  **Empty out** has haulers carry oxygen away; **Let the gas out** sends ammonia to the open air at once.
 
 ### The liquid pipe
 
@@ -164,7 +174,7 @@ Tanks always leak and burn when they are badly hit, as a chemfuel stockpile burn
   is and the worse it is holed, the faster it goes: a full fuel tank at a quarter of its hit points loses about 40 kg of fuel an hour.
 - **A fuel tank's leak lies beside it as fuel puddles**, which can catch fire.
 - **A cold sphere vents fast**, about 1,000 kg of oxygen an hour full and at a quarter of its hit points, and **fires near it burn
-  fiercer** while it does. It never burns by itself.
+  fiercer** while it does. It never burns by itself. Ammonia vents as fast, and feeds no fire.
 - **A warning comes first**: the tank's inspect text says it is leaking and how fast, and the **Tank leaking** alert names it.
 - **You can see a holed tank**: below half its hit points its shell shows tears, bullet holes and soot, and repaired past half they go.
   This holds for the fuel tank, the cold sphere, the bulk silo and the heated asphalt tank.

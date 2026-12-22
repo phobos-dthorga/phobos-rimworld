@@ -108,6 +108,8 @@ public class VesselSpec
     public double room;
     /// <summary>For a store, the share of what it holds lost each day by itself (Framework 0.741.0): a cold sphere's boil-off, vented to the open air.</summary>
     public double lossPerDay;
+    /// <summary>The share lost each day of a substance that boils off at another rate than <see cref="lossPerDay"/> (Framework 0.858.0): a cold sphere's ammonia.</summary>
+    public List<SubstanceAmount> lossOf = new();
     /// <summary>For a store, what it does once holed (Framework 0.742.0, <see cref="StoreBreachRule"/>): leaks, or vents; none, and it loses nothing to blows.</summary>
     public BreachSpec? breach;
     /// <summary>For a store, a heater of its own that keeps it hot (Framework 0.744.0, <see cref="HeatedStoreRule"/>): an asphalt tank. None, and it keeps the weather's heat.</summary>
@@ -243,6 +245,12 @@ public class ControlOption
     /// </summary>
     public string needs = "";
     public List<PlantChange> changes = new();
+    /// <summary>
+    /// A store this option keeps for some goods only, and all it may then be given (Framework 0.858.0): a cold sphere kept for liquid oxygen or for ammonia. What
+    /// it already holds stays until it is used, carried out or let out. None, and the option says nothing of any store.
+    /// </summary>
+    public string keeps = "";
+    public List<string> keepsFor = new();
 }
 
 /// <summary>A setting the player chooses by a row of buttons.</summary>

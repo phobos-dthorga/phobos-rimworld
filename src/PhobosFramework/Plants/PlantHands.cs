@@ -89,7 +89,7 @@ public static class PlantHands
         for (int g = 0; g < hatch.goods.Count; g++)
         {
             PlantGood good = hatch.goods[g];
-            if (!comp.Uses(hatch, good) || !OneGoodRule.Allows(heldFor, g)) continue;
+            if (!comp.Uses(hatch, good) || !comp.KeptFor(hatch, good) || !OneGoodRule.Allows(heldFor, g)) continue;
             (double held, double room) = StockOf(comp, hatch, good);
             (double coming, int fetching) = Coming(comp, hatch, pawn);
             int count = TwoWayHatchRule.ToBring(held + coming, room - coming, good.Kilograms, levels.fillTo, Outside(pawn.Map, good.thing!) - fetching, levels.keepOut, forced);
@@ -217,7 +217,7 @@ public static class PlantHands
             {
                 if (hatch.gives || hatch.goods.Find(good => good.thing == carried.def) is not { } kind) continue;
                 // A store both ways that came to hold another good meanwhile takes none of this one.
-                if (hatch.both && !OneGoodRule.Allows(comp.HeldFor(hatch), hatch.goods.IndexOf(kind))) break;
+                if (hatch.both && (!comp.KeptFor(hatch, kind) || !OneGoodRule.Allows(comp.HeldFor(hatch), hatch.goods.IndexOf(kind)))) break;
                 moved = Math.Min(carried.stackCount, PlantGoodsRule.Whole((hatch.both ? StockOf(comp, hatch, kind) : Stock(comp, hatch)).room, kind.Kilograms));
                 if (moved <= 0) break;
                 Thing used = carried.SplitOff(moved);

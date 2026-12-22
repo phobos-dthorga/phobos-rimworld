@@ -340,7 +340,7 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         foreach (PhobosPipedDef good in goods)
         {
             bool gives = places.Where((place, i) => place.Gas == good.defName && ports[i].port.role != PortRole.Holds && ports[i].machine != machine).Any();
-            beside.Add(new PipeGoodBeside(good.index, good.substances.Count, machine.PipeTakes(good, port.vessel), store != null && good.Covers(store), gives));
+            beside.Add(new PipeGoodBeside(good.index, good.substances.Count, machine.PipeTakes(good, port.vessel) || machine.OnlyGives(good, port.vessel), store != null && good.Covers(store), gives));
         }
         int chosen = PipeLayerRule.HolderJoins(beside, holds);
         for (int i = 0; i < goods.Count; i++)
@@ -589,11 +589,15 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
             IReadOnlyCollection<string>? runGood = Good(run.Gas)?.substances;
             CompPhobosPlant? fed = null;
             double fedBefore = 0;
+            // A bulk store on a gas pipe (a cold sphere of ammonia, Framework 0.858.0) fills the machines on it, as a tank does on the liquid pipe.
+            bool fills = HoldersFillTakers || HasBulkStore(run);
             foreach (int i in run.Ports)
             {
                 if (ports[i].machine.Run is not { } plant) continue;
                 PlantPort port = ports[i].port;
-                (ProcessVessel store, PortRole role) end = (plant.VesselOf(port.vessel), port.role);
+                // A holder now kept for another good only gives what it still holds of this one (Framework 0.858.0), so its pipe can empty it.
+                PortRole role = port.role == PortRole.Holds && Good(run.Gas) is { } carried && ports[i].machine.OnlyGives(carried, port.vessel) ? PortRole.Gives : port.role;
+                (ProcessVessel store, PortRole role) end = (plant.VesselOf(port.vessel), role);
                 // A holder joined to one run at two of its sides is still one holder.
                 if (sharing.Contains(end)) continue;
                 sharing.Add(end);
@@ -606,14 +610,14 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
                     sharingWho.Add((ports[i].machine, port.vessel));
                     sharingBefore.Add(plant.Held(plant.Spec.Vessel(port.vessel)));
                 }
-                sharingFloors.Add(HoldersFillTakers && port.role == PortRole.Holds ? ports[i].machine.PipeFloor(port.vessel) : 0);
-                if (HoldersFillTakers && port.role == PortRole.Takes)
+                sharingFloors.Add(fills && port.role == PortRole.Holds ? ports[i].machine.PipeFloor(port.vessel) : 0);
+                if (fills && port.role == PortRole.Takes)
                 {
                     fed ??= ports[i].machine;
                     fedBefore += end.store.AllMoles();
                 }
             }
-            if (PipeRunRule.Share(sharing, sharingOnly, sharingFloors, HoldersFillTakers) <= 0) continue;
+            if (PipeRunRule.Share(sharing, sharingOnly, sharingFloors, fills) <= 0) continue;
             foreach (int i in run.Ports) ports[i].machine.Run?.Touch();
             for (int k = 0; k < sharingWho.Count; k++)
             {
@@ -635,6 +639,16 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
         {
             if (machine.HeldChanged(Kind)) Changed();
         }
+    }
+
+    /// <summary>Whether a bulk store is on a run (<see cref="PlantPort.bulk"/>).</summary>
+    bool HasBulkStore(PipeRun run)
+    {
+        foreach (int i in run.Ports)
+        {
+            if (ports[i].port.bulk) return true;
+        }
+        return false;
     }
 
     /// <summary>What a holder is for has changed, or a valve was turned.</summary>

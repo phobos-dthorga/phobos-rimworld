@@ -196,10 +196,15 @@ The tank farm's buildings (Chemistry's fuel tank, cold sphere, heated asphalt ta
 
 - **A hatch both ways** (`<both>true</both>`, with `keepOut`) takes goods in and gives them out by the player's levels. Its store holds one of its goods at a
   time. Goods made of the same substances (limestone blocks and chunks) are told apart by the one last put in, so what went in comes out.
-- **A store that loses by itself** gives `lossPerDay`, a share a day (the cold sphere's boil-off).
+- **A store that loses by itself** gives `lossPerDay`, a share a day (the cold sphere's boil-off), and `lossOf` for a substance that goes at
+  another rate (its ammonia).
+- **A store the player keeps for one good or another** (Framework 0.858.0) has a control whose options each give `keeps`, the store, and
+  `keepsFor`, the substances it may then be given (the cold sphere's oxygen or ammonia). What it already holds stays until it is used or let out.
+- **A bulk store on the gas pipe** gives its port `<bulk>true</bulk>`: it takes only the gases its plant knows, and fills the machines on its
+  pipe to full, where a gas holder is levelled with them.
 - **A store that leaks when holed** gives `breach`: `kind` `Spills` or `Vents`, `below` (a share of hit points), `fullPerHour`, and for a spill `spill` (a
   filth) and `kilogramsPerPuddle`; `bursts` with `burstKilograms`, `burstRadius` and `burstMost` for one that bursts into flame; `dry` for dry goods, which spill
-  as fast however full the store is. Add `Phobos.Framework.Plants.CompProperties_PhobosPlantBreaches` to the building.
+  as fast however full the store is; `feeds`, for a vent, the substances that make fires fiercer (none named: all). Add `Phobos.Framework.Plants.CompProperties_PhobosPlantBreaches` to the building.
 - **A store kept hot** (Framework 0.744.0) gives `heating`: `kilowatts`, `setCelsius`, `flowsCelsius` and `lossWattsPerKelvin`, with the vessel's `wallKj`.
   Add `Phobos.Framework.Plants.CompProperties_PhobosHeatedStore` and a power comp to the building. Below `flowsCelsius` its hatch gives nothing and a hole lets
   nothing out.

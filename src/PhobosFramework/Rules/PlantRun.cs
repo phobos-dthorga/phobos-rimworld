@@ -209,6 +209,28 @@ public sealed class PlantRun
         Tune();
     }
 
+    /// <summary>The option that keeps a store for some goods only, as the controls stand now (Framework 0.858.0), or null where none does.</summary>
+    public ControlOption? KeptBy(string vessel)
+    {
+        for (int c = 0; c < Chosen.Length; c++)
+        {
+            ControlOption option = Spec.controls[c].options[Chosen[c]];
+            if (option.keeps != "" && option.keeps == vessel) return option;
+        }
+        return null;
+    }
+
+    /// <summary>Whether a store may be given all of these substances, as the controls stand now: always, where no control keeps it for some goods only.</summary>
+    public bool MayBeGiven(string vessel, IEnumerable<string> substances)
+    {
+        if (KeptBy(vessel) is not { } option) return true;
+        foreach (string substance in substances)
+        {
+            if (!option.keepsFor.Contains(substance)) return false;
+        }
+        return true;
+    }
+
     /// <summary>A control stands at an option that shuts the plant down.</summary>
     public bool ShutOff
     {
@@ -469,12 +491,20 @@ public sealed class PlantRun
         double lost = 0;
         for (int v = 0; v < Spec.vessels.Count; v++)
         {
-            double share = Spec.vessels[v].store ? StoreLossRule.Share(Spec.vessels[v].lossPerDay, hours) : 0;
-            if (share <= 0) continue;
+            VesselSpec spec = Spec.vessels[v];
+            if (!spec.store || (spec.lossPerDay <= 0 && spec.lossOf.Count == 0)) continue;
+            double usual = StoreLossRule.Share(spec.lossPerDay, hours);
             ProcessVessel store = Plant.Vessels[v];
             for (int i = 0; i < store.Moles.Length; i++)
             {
-                if (store.Moles[i] > 0) lost += Plant.Substances[i].Kilograms(store.Take(i, store.Moles[i] * share));
+                if (store.Moles[i] <= 0) continue;
+                // A substance that boils off at its own rate (Framework 0.858.0), else the store's.
+                double share = usual;
+                for (int s = 0; s < spec.lossOf.Count; s++)
+                {
+                    if (spec.lossOf[s].substance == Spec.substances[i]) share = StoreLossRule.Share(spec.lossOf[s].amount, hours);
+                }
+                if (share > 0) lost += Plant.Substances[i].Kilograms(store.Take(i, store.Moles[i] * share));
             }
         }
         return lost;
@@ -493,6 +523,25 @@ public sealed class PlantRun
         ProcessVessel store = Plant.Vessels[vessel];
         double full = double.IsInfinity(store.Room) || store.Room <= 0 ? 0 : store.AllMoles() / store.Room;
         return StoreBreachRule.KilogramsPerHour(Held(vessel), full, holed, breach.fullPerHour, breach.dry);
+    }
+
+    /// <summary>
+    /// The share by weight of what a store holds that makes fires near it fiercer once it is let out (Framework 0.858.0, <see cref="BreachSpec.feeds"/>): all of
+    /// it where the breach names nothing, none for a cold sphere of ammonia or an empty store.
+    /// </summary>
+    public double FeedsFires(int vessel)
+    {
+        if (Spec.vessels[vessel].breach is not { } breach) return 0;
+        double held = Held(vessel);
+        if (held <= 0) return 0;
+        if (breach.feeds.Count == 0) return 1;
+        ProcessVessel store = Plant.Vessels[vessel];
+        double feeding = 0;
+        for (int i = 0; i < store.Moles.Length; i++)
+        {
+            if (store.Moles[i] > 0 && breach.feeds.Contains(Spec.substances[i])) feeding += Plant.Substances[i].Kilograms(store.Moles[i]);
+        }
+        return feeding / held;
     }
 
     /// <summary>

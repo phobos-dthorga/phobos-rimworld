@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Phobos.Framework.Rules;
 
@@ -37,6 +38,8 @@ public class BreachSpec
     public double fireKilograms = 1000, fireRadius = 4, fireMost = 8;
     /// <summary>How much bigger a fire near it grows in an hour, for each tonne an hour it vents (the game's fires run from 0.1 to 1.75).</summary>
     public double fireGrowthPerTonne = 0.5;
+    /// <summary>For a store that vents: the substances that feed fires, where it may hold others that do not (Framework 0.858.0): oxygen does, ammonia does not. None, all do.</summary>
+    public List<string> feeds = new();
 }
 
 /// <summary>

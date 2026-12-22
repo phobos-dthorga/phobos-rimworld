@@ -31,6 +31,37 @@
       "why": "The gain is large and measured for the C-27J; the Osprey's main sounds are already real recordings",
       "from": "docs/development/sound-lora-pilot.md",
       "asked": "2026-12-21"
+    },
+    {
+      "id": "ch-ammonia-leak",
+      "question": "Should ammonia venting from a holed cold sphere hurt people near it?",
+      "context": "A cold sphere can now hold about 4,260 kg of ammonia. Holed or destroyed, it vents it, and today that harms nobody. Really it is poisonous: people smell it long before it harms them.",
+      "options": [
+        {
+          "id": "yes-setting-on",
+          "label": "Yes, with a setting that starts on",
+          "detail": "The planned Chemical leaks setting: ammonia spreads as a gas, with a warning first"
+        },
+        {
+          "id": "yes-setting-off",
+          "label": "Yes, with a setting that starts off",
+          "detail": "The same, but only for players who ask for it"
+        },
+        {
+          "id": "always",
+          "label": "Yes, always",
+          "detail": "Like tanks leaking and burning, with no setting"
+        },
+        {
+          "id": "harmless",
+          "label": "Leave it harmless",
+          "detail": "As built: it vents, and only the ammonia is lost"
+        }
+      ],
+      "lean": "yes-setting-on",
+      "why": "It makes where the sphere stands matter, the smell gives a fair warning, and the design already planned that setting, on",
+      "from": "docs/development/tank-farm.md",
+      "asked": "2026-12-22"
     }
   ]
 }

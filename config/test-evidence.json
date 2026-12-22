@@ -2662,6 +2662,11 @@
       "and drives on once empty": [{"key": "vehicles.route-pump", "variant": "emptied"}]}},
     "539": {"parts": {"a turbine's compressor gets dirty": [{"key": "saved.vehicle-stage.compressorFouling", "variant": "0"}], "a mechanic washes it": ["saved.vehicle-service.PhobosVehicleSystem_CompressorWash"]}},
     "98": {"parts": {"the CIWS kills incoming shells": ["patches.ciws-shell"]}},
+    "2983": {"parts": {
+      "kept for ammonia": [{"key": "framework.store-kept", "variant": "ammonia", "detail": "PhobosChemistry_ColdSphere"}],
+      "ammonia taken in": [{"key": "framework.bulk-gas", "variant": "PhobosGas_Ammonia", "detail": "PhobosChemistry_ColdSphere"}],
+      "the urea works fed": [{"key": "framework.pipe-fed", "variant": "PhobosGas_Ammonia", "detail": "PhobosChemistry_UreaWorks"}]
+    }},
     "2982": {"parts": {
       "a person lands under the author's canopy": [{"key": "airdrop.author-landed", "variant": "person"}, {"key": "airdrop.author-landed", "variant": "person-hurt"}],
       "a vehicle lands": [{"key": "airdrop.author-landed", "variant": "vehicle"}, {"key": "airdrop.author-landed", "variant": "vehicle-hard"}]

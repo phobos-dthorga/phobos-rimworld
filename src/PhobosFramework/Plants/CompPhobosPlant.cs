@@ -251,7 +251,10 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
     public IEnumerable<PlantPort> PortsOf(PipeKind kind) => Ports.Where(port => port.Kind == kind);
 
     /// <summary>Its first port that takes whatever gas comes, or null: a gas holder's. A tank of liquids is no gas holder, and is never let out.</summary>
-    PlantPort? GasHolderPort => Ports.FirstOrDefault(port => port.Kind == PipeKind.Gas && port.Good == null);
+    PlantPort? GasHolderPort => Ports.FirstOrDefault(port => port.Kind == PipeKind.Gas && port.Good == null && !port.bulk);
+
+    /// <summary>The port whose gas the player may let out to the air: a gas holder's, or a bulk store's while it holds a gas (Framework 0.858.0); else null.</summary>
+    PlantPort? LetOutPort => GasHolderPort ?? Ports.FirstOrDefault(port => port.bulk && GoodAt(port) != null);
 
     /// <summary>It has ports for whatever gas comes: a gas holder.</summary>
     public bool HoldsAnyGas => GasHolderPort != null;
@@ -268,8 +271,24 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
         return port.Kind == PipeKind.Gas ? PhobosGasDef.Of(store) : PhobosLiquidDef.Of(store);
     }
 
-    /// <summary>Whether what its holder on one kind of pipe is for has changed since this was last asked.</summary>
+    /// <summary>
+    /// Whether what its holder on one kind of pipe is for has changed since this was last asked. Its other kinds of pipe are then joined again too: a cold sphere
+    /// that has run out of oxygen may take ammonia from the gas pipe now (Framework 0.858.0).
+    /// </summary>
     public bool HeldChanged(PipeKind kind)
+    {
+        if (!HeldMoved(kind)) return false;
+        if (parent.Spawned)
+        {
+            foreach (PipeKind other in PipeKinds)
+            {
+                if (other != kind) MapComponent_PhobosPipes.For(parent.Map, other).GasChanged();
+            }
+        }
+        return true;
+    }
+
+    bool HeldMoved(PipeKind kind)
     {
         PlantPort? holder = PortsOf(kind).FirstOrDefault(port => port.Good == null);
         if (holder == null) return false;
@@ -290,6 +309,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
         }
         if (now == heldGas) return false;
         heldGas = now;
+        // Seen in play (Framework 0.858.0): a bulk store took in a gas from its pipe, once for each gas.
+        if (holder.bulk && now != null && Seen.Wants("framework.bulk-gas", parent, now.defName)) Seen.Note("framework.bulk-gas", parent, parent.def.defName, now.defName);
         if (now != null && Seen.Wants("framework.gas-holder", parent, "takes a gas")) Seen.Note("framework.gas-holder", parent, now.label, "takes a gas");
         return true;
     }
@@ -300,7 +321,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
         if (Run is not { } plant) return;
         foreach (PlantPort port in PortsOf(PipeKind.Gas))
         {
-            if (port.Good != null) continue;
+            // A bulk store that holds a liquid, not a gas, keeps it.
+            if (port.Good != null || (port.bulk && GoodAt(port) == null)) continue;
             ProcessVessel vessel = plant.VesselOf(port.vessel);
             // FX3 (Framework 0.810.0): gas let out is seen as gas really is, fog if colder than the air, shimmer if hotter, a jet at its heat.
             double moles = 0;
@@ -404,8 +426,26 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
     /// <summary>Chooses a control's option, unless it needs an upgrade not fitted.</summary>
     public void Choose(int control, int option)
     {
-        if (Run is { } plant && Allows(plant.Spec.controls[control].options[option])) plant.Choose(control, option);
+        if (Run is not { } plant || !Allows(plant.Spec.controls[control].options[option])) return;
+        plant.Choose(control, option);
+        // An option that keeps a store for some goods changes what its pipes may bring (Framework 0.858.0).
+        if (!plant.Spec.controls[control].options.Any(each => each.keeps != "")) return;
+        PipesChanged();
+        string chosen = plant.Spec.controls[control].options[option].key;
+        if (Seen.Wants("framework.store-kept", parent, chosen)) Seen.Note("framework.store-kept", parent, parent.def.defName, chosen);
     }
+
+    /// <summary>Whether a store may be given one of its hatch's goods, as its controls keep it now (Framework 0.858.0).</summary>
+    public bool KeptFor(PlantHatch hatch, PlantGood good) =>
+        Run is { } plant && plant.MayBeGiven(hatch.vessel, hatch.MadeOf(plant, good).Select(at => plant.Spec.substances[at]));
+
+    /// <summary>
+    /// Whether a store still holds a good its controls no longer keep it for (Framework 0.858.0): it then gives that good to its pipe and takes no more, until it
+    /// is empty. Never while it is being emptied out by hand.
+    /// </summary>
+    public bool OnlyGives(PhobosPipedDef good, string vessel) =>
+        Run is { } plant && !plant.MayBeGiven(vessel, good.substances) && Knows(good) && PipeNetRule.HoldsAnything(plant.VesselOf(vessel))
+        && good.Covers(plant.VesselOf(vessel)) && !emptying.Contains(vessel);
 
     static string KeyOf(PlantHatch hatch, PlantGood good) => hatch.vessel + " " + good.thing!.defName;
 
@@ -438,7 +478,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
     /// </summary>
     public bool PipeTakes(PhobosPipedDef good, string vessel)
     {
-        if (!Knows(good)) return false;
+        if (!Knows(good) || Run?.MayBeGiven(vessel, good.substances) == false) return false;
         if (Run is not { } plant || Hatches.FirstOrDefault(each => each.both && each.vessel == vessel) is not { } hatch) return true;
         if (Emptying(hatch)) return false;
         var made = new List<IReadOnlyList<int>>();
@@ -795,14 +835,14 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
         if (parent.Faction != Faction.OfPlayer || Run == null) yield break;
-        if (HoldsAnyGas)
+        if (LetOutPort is { } holder)
         {
             yield return new Command_Action
             {
                 defaultLabel = "PhobosPipe_LetOut".Translate(),
                 defaultDesc = "PhobosPipe_LetOutDesc".Translate(),
                 icon = PlantPictures.LetOut,
-                Disabled = GoodAt(GasHolderPort!) == null,
+                Disabled = GoodAt(holder) == null,
                 disabledReason = "PhobosPipe_HolderEmpty".Translate(),
                 action = () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("PhobosPipe_LetOutConfirm".Translate(HeldText().Named("HELD")), LetGasOut, destructive: true)),
             };
@@ -834,14 +874,14 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
             isActive = () => Emptying(hatch),
             toggleAction = () => SwitchEmptying(hatch),
             Disabled = !on && heldFor < 0,
-            disabledReason = heldFor == OneGoodRule.None ? "PhobosPlant_TankOther".Translate().Resolve() : "PhobosPlant_EmptyOutNothing".Translate().Resolve(),
+            disabledReason = heldFor == OneGoodRule.None ? (LetOutPort != null ? "PhobosPlant_EmptyOutPiped".Translate() : "PhobosPlant_TankOther".Translate()).Resolve() : "PhobosPlant_EmptyOutNothing".Translate().Resolve(),
         };
     }
 
     /// <summary>What a holder has, as "12 kg of nitrogen, 40% full".</summary>
     string HeldText()
     {
-        if (Run is not { } plant || GasHolderPort is not { } holder || GoodAt(holder) is not { } gas) return "PhobosPipe_HolderEmpty".Translate().Resolve();
+        if (Run is not { } plant || LetOutPort is not { } holder || GoodAt(holder) is not { } gas) return "PhobosPipe_HolderEmpty".Translate().Resolve();
         ProcessVessel store = plant.VesselOf(holder.vessel);
         double kilograms = 0;
         for (int i = 0; i < store.Moles.Length; i++) kilograms += store.Substances[i].Kilograms(store.Moles[i]);
@@ -852,15 +892,30 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
     string TankText(PlantHatch hatch)
     {
         int heldFor = HeldFor(hatch);
-        if (heldFor == OneGoodRule.None) return "PhobosPlant_TankOther".Translate().Resolve();
+        if (heldFor == OneGoodRule.None)
+        {
+            // A good that comes and goes by pipe alone (Framework 0.858.0): a cold sphere's ammonia.
+            if (Run is not { } plant || LetOutPort is not { } piped || GoodAt(piped) is not { } gas) return "PhobosPlant_TankOther".Translate().Resolve();
+            return "PhobosPlant_TankHolds".Translate(plant.Held(plant.Spec.Vessel(piped.vessel)).ToString("N0").Named("KG"), gas.label.Named("GOOD"),
+                ((float)PlantReading.Full(plant.VesselOf(piped.vessel))).ToStringPercent().Named("FULL")).Resolve();
+        }
         if (heldFor == OneGoodRule.Any)
         {
+            if (Run?.KeptBy(hatch.vessel) is { } kept) return "PhobosPlant_TankEmptyKept".Translate(kept.label.Named("GOOD")).Resolve();
             List<string> takes = hatch.goods.Where(good => Uses(hatch, good)).Select(good => good.thing!.label).ToList();
             return takes.Count == 0 ? "PhobosPlant_TankEmptyNothing".Translate().Resolve() : "PhobosPlant_TankEmpty".Translate(takes.ToCommaListOr().Named("GOODS")).Resolve();
         }
         PlantGood held = hatch.goods[heldFor];
         (double kilograms, double room) = PlantHands.Stock(this, hatch);
         return "PhobosPlant_TankHolds".Translate(kilograms.ToString("N0").Named("KG"), held.thing!.label.Named("GOOD"), ((float)(kilograms / Math.Max(1e-6, kilograms + room))).ToStringPercent().Named("FULL")).Resolve();
+    }
+
+    /// <summary>The choice a store waits to change to, while it still holds something its controls no longer keep it for (Framework 0.858.0); or null.</summary>
+    ControlOption? ChangingTo(PlantHatch hatch)
+    {
+        if (Run is not { } plant || plant.KeptBy(hatch.vessel) is not { } kept) return null;
+        ProcessVessel store = plant.VesselOf(hatch.vessel);
+        return PipeNetRule.HoldsAnything(store) && !PipeNetRule.IsAll(store, kept.keepsFor) ? kept : null;
     }
 
     /// <summary>A good on a pipe at one of the store's ports that it will not take, because the player switched it off at its hatch; or null.</summary>
@@ -881,7 +936,7 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
         if (!parent.Spawned) return null;
         foreach (PlantPort port in Ports)
         {
-            if (port.vessel != hatch.vessel || port.Good != null || port.Kind == PipeKind.Gas) continue;
+            if (port.vessel != hatch.vessel || port.Good != null || (port.Kind == PipeKind.Gas && !port.bulk)) continue;
             if (MapComponent_PhobosPipes.For(parent.Map, port.Kind).GoodsBesideNotJoined(this, port).FirstOrDefault(good => HoldsOtherThan(good, port.vessel)) is { } good) return good;
         }
         return null;
@@ -904,7 +959,12 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
         {
             text.AppendLine(TankText(tank));
             if (Emptying(tank)) text.AppendLine("PhobosPlant_BeingEmptied".Translate().Resolve());
-            else if (RefusedOnPipe(tank) is { } refused) text.AppendLine("PhobosPlant_PipeGoodOff".Translate(refused.label.Named("GOOD")).Resolve());
+            else if (ChangingTo(tank) is { } next) text.AppendLine("PhobosPlant_TankChanging".Translate(next.label.Named("GOOD")).Resolve());
+            else if (RefusedOnPipe(tank) is { } refused)
+            {
+                text.AppendLine((Run?.KeptBy(tank.vessel) is { } kept && !plant.MayBeGiven(tank.vessel, refused.substances)
+                    ? "PhobosPlant_PipeKeptFor".Translate(refused.label.Named("GOOD"), kept.label.Named("KEPT")) : "PhobosPlant_PipeGoodOff".Translate(refused.label.Named("GOOD"))).Resolve());
+            }
             else if (ApartOnPipe(tank) is { } apart) text.AppendLine("PhobosPlant_PipeHoldsOther".Translate(apart.label.Named("GOOD")).Resolve());
         }
         if (Mending.InspectLine() is { } mending) text.AppendLine(mending);

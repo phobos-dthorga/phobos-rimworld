@@ -4,6 +4,22 @@ Maintained from 3 December 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-22 - Draft
+
+Needs D'thorga Framework 0.858.0. The owner's proposal of 22 Dec 2026: "the Cold Sphere be an option for this while it does double-duty for LOX as well, given a player choice" (docs/development/tank-farm.md, "The cold sphere for ammonia"). The loss of 0.014 % a day is worked out by the agent; oxygen as the starting choice is the agent's. No setting is new or changed.
+
+### Added
+
+- **A cold sphere can store ammonia**: choose oxygen or ammonia under Keep for in its window. It holds about 4,260 kg of ammonia, fills from the converters by the ammonia pipe, and keeps the urea works supplied. It loses 0.014 % a day. Let the gas out empties it to the air.
+
+### Compatibility and limits
+
+- Ammonia comes and goes by pipe alone, as there is no flask of it. A holed sphere vents it, and it harms nobody yet.
+
+### Save compatibility
+
+- Safe to update mid-game. Spheres already built stay kept for oxygen.
+
 ## [0.25.0] - 2026-12-20 - Draft
 
 Needs D'thorga Framework 0.810.0. Slice fx-s1 of docs/development/more-effects.md, on the owner's go of 20 Dec 2026 ("What slices can be run in unison? If you can propose them as new sessions") and their cards fx-s1-scope ("All of it, FX1 to FX11") and fx-vent-look ("Honest, and always something"). No setting is new.

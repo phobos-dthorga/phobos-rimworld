@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.858.0] - 2026-12-22 - Draft
+
+The Framework's half of the cold sphere for ammonia, the owner's proposal of 22 Dec 2026 (docs/development/tank-farm.md, "The cold sphere for ammonia"). No setting is added, removed or given a new default.
+
+### Added
+
+- **A tank can be kept for one good or another by a choice in its window** (D'thorga Chemistry's cold sphere: oxygen or ammonia). One still holding the other good gives it to its pipe and takes no more until it is empty, and its inspect text says so.
+
+### For modders
+
+- **A control's option can keep a store** for some substances only: keeps and keepsFor.
+- **A gas port marked bulk** is a large store that takes only the gases its plant knows and fills the machines on its pipe to full.
+- **lossOf** gives a substance its own loss a day, and a breach's **feeds** names what makes fires fiercer.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.857.1] - 2026-12-22 - Draft
 
 The owner's card fa-pool-trade-days of 22 Dec 2026, "Every 15 days" (docs/development/faction-attacks.md, FA37), in place of the agent's 30. No setting is added, removed or given a new default.

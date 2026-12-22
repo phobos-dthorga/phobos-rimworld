@@ -122,7 +122,7 @@
   <PhobosPipe_HolderEmpty>empty</PhobosPipe_HolderEmpty>
   <PhobosPipe_HolderUnjoined>Joined to no machine</PhobosPipe_HolderUnjoined>
   <PhobosPipe_LetOut>Let the gas out</PhobosPipe_LetOut>
-  <PhobosPipe_LetOutDesc>Let everything in it go to the open air, so that it can take another gas.</PhobosPipe_LetOutDesc>
+  <PhobosPipe_LetOutDesc>Let everything in it go to the open air, so that it can take something else.</PhobosPipe_LetOutDesc>
   <PhobosPipe_LetOutConfirm>It holds {HELD}. Let it all go?</PhobosPipe_LetOutConfirm>
   <PhobosPipe_Unjoined>{PORT}: joined to nothing</PhobosPipe_Unjoined>
 </LanguageData>

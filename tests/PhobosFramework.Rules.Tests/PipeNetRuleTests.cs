@@ -241,6 +241,12 @@ public class PipeNetRuleTests
             foreach ((string vessel, string gas, _) in ports)
             {
                 Assert.True(spec.vessels.Single(v => v.key == vessel).store, plant + ": " + vessel);
+                // A bulk store takes only the gases its plant knows, and must know one whole.
+                if (gas == "" && ShippedPlants.BulkStores.Contains(plant))
+                {
+                    Assert.Contains(ShippedPlants.Gases.Values, substances => substances.All(spec.substances.Contains));
+                    continue;
+                }
                 // A holder's port is for whatever comes, so its tank knows everything that may.
                 Assert.All(gas == "" ? ShippedPlants.Gases.Values.SelectMany(all => all) : ShippedPlants.Gases[gas], substance => Assert.Contains(substance, spec.substances));
             }
