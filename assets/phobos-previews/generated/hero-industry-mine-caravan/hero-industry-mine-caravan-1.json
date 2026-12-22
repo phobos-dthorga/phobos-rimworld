@@ -1,0 +1,21 @@
+{
+  "file": "hero-industry-mine-caravan-1.png",
+  "sha256": "c80e08a254f04e62ca0917f117b4d4c2dd032316ffb8896127c0aa8da8fafd23",
+  "date": "2026-12-21T02:16:48",
+  "generator": "ComfyUI 0.41.0, local, Flux.1-schnell fp8 (Comfy-Org packaging, Apache 2.0)",
+  "engine": "schnell",
+  "model": "flux1-schnell-fp8.safetensors",
+  "model_sha256": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+  "prompt": "Painted illustration: A timber and steel mine headframe with a big winding wheel above a dark shaft on a hillside, spoil heaps around it, a dusty road winding down past it with a laden caravan of pack animals and a cart piled with ore crates, low evening sun. Painterly but clean, flat shapes with dark outlines, dark and moody muted tones with amber and orange light, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "negative_prompt": "",
+  "seed": 1,
+  "steps": 4,
+  "cfg": 1.0,
+  "sampler": "euler/simple",
+  "request_file": "assets/phobos-previews/requests/night-40-industry-preview.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 13.3
+}

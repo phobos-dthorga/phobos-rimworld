@@ -1,0 +1,23 @@
+{
+  "file": "cmp-hf-wire-aerial-house-v3-alone-11.png",
+  "sha256": "553c3b541dbc6bb8ce8329b959e9580333b75b47a2ba5c6767f432d9058501a2",
+  "date": "2026-12-21T01:31:48",
+  "generator": "ComfyUI 0.41.0, local, FLUX.2 Klein 4B base fp8 (Black Forest Labs, Apache 2.0)",
+  "engine": "klein-base",
+  "model": "flux-2-klein-base-4b-fp8.safetensors",
+  "model_sha256": "44bab3a86fe98b85d21dd2a4729ebdc3ae51fb8a39f76e457e18c724219e6840",
+  "prompt": "phobosdthorga, A thin wire stretched tight between a short mast and a swept aircraft tail fin, with two small white egg-shaped insulators on it. A small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette. One object, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "negative_prompt": "",
+  "seed": 11,
+  "steps": 50,
+  "cfg": 4.0,
+  "sampler": "euler/flux2",
+  "request_file": "assets/phobos-radio/requests/house-v3-comparison.json",
+  "size": [
+    1024,
+    1024
+  ],
+  "seconds": 40.2,
+  "lora": "phobos-private-house-v3.safetensors",
+  "lora_strength": 1.0
+}

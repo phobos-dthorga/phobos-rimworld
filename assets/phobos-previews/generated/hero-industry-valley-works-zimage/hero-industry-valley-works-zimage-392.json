@@ -1,0 +1,21 @@
+{
+  "file": "hero-industry-valley-works-zimage-392.png",
+  "sha256": "d37224b0f92d9737625280247ce8ff1bfc7c20875acfcd1ccc57cb1d2002f50d",
+  "date": "2026-12-21T02:19:46",
+  "generator": "ComfyUI 0.41.0, local, Z-Image base int8 (Alibaba Tongyi lab, Apache 2.0; Comfy-Org packaging)",
+  "engine": "zimage",
+  "model": "z_image_int8_convrot.safetensors",
+  "model_sha256": "eb2b470694fbd9778f15efd309000ea0091312c018c10a352c120b1da9bf4279",
+  "prompt": "Painted illustration: A wide valley at dusk seen from a ridge: a mine head on one slope, a smoking foundry hall in the middle, a small town of lit windows beyond, a road and caravan linking them, haze and long shadows. Painterly but clean, flat shapes with dark outlines, dark and moody muted tones with amber and orange light, wide composition filling the whole picture to its edges, the main subject in the upper and right part, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "negative_prompt": "",
+  "seed": 392,
+  "steps": 25,
+  "cfg": 4.0,
+  "sampler": "res_multistep/simple",
+  "request_file": "assets/phobos-previews/requests/night-40-industry-preview.json",
+  "size": [
+    1280,
+    720
+  ],
+  "seconds": 20.4
+}
