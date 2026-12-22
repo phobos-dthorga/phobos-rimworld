@@ -190,7 +190,10 @@
       "name": "The listening post at a repeater mast (RC11 of rtg-carried.md): a post and a working generator at a mast hear a plan's stages",
       "touches": ["src/PhobosRadio/Services/MastListening.cs", "src/PhobosRadio/Services/PlanSigns.cs", "src/PhobosRadio/Services/TownLossNews.cs", "src/PhobosRadio/Services/RelayNodes.cs", "src/PhobosRadio/Services/MastGenerators.cs", "src/PhobosRadio/Defs/", "mods/PhobosRadioFramework/Common/Defs/Radio/Rules.xml", "mods/PhobosRadioFramework/Common/Defs/Knowledge.xml", "record: docs/development/rtg-carried.md"],
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-23",
+        "words": "You have permission to build afterwards too"
+      },
       "after": [
         "fa-s3"
       ],

@@ -1,6 +1,6 @@
 # A radioisotope generator that works where it is carried (15 Dec 2026)
 
-**Status (22 Dec 2026):** the vehicle part (RC1 to RC8) is built, in Framework 0.707.0 ([as built](#as-built-the-vehicle-rc1-to-rc8)), and the mast's first two extras, in Signals and Society 0.488.0 ([as built](#as-built-the-mast-step-7-rc9-rc10)), with the cavity combiner the owner then asked for in Signals and Society 0.490.0; RC11, the listening post, is planned and not built ([the plan](#the-listening-post-as-planned-rc11-slice-fa-s9), rows RC17 to RC24, slice `fa-s9`): it waits for four cards and the owner's go. RC12, the beacon, is built for convoys (Signals and Society 0.495.0). The caravan (RC14, RC15) is built, in Framework 0.708.0 ([as built](#as-built-the-caravan-rc14-rc15)); RC16 waits, as the owner chose. Rows RC1 to RC24. The owner answered all five cards the same day ([their answers](#the-owners-answers)): RC1 to RC15
+**Status (23 Dec 2026):** the vehicle part (RC1 to RC8) is built, in Framework 0.707.0 ([as built](#as-built-the-vehicle-rc1-to-rc8)), and the mast's first two extras, in Signals and Society 0.488.0 ([as built](#as-built-the-mast-step-7-rc9-rc10)), with the cavity combiner the owner then asked for in Signals and Society 0.490.0; RC11, the listening post, is planned and not built ([the plan](#the-listening-post-as-planned-rc11-slice-fa-s9), rows RC17 to RC24, slice `fa-s9`): its four cards are answered and it has the owner's go (23 Dec 2026: "You have permission to build afterwards too"). RC12, the beacon, is built for convoys (Signals and Society 0.495.0). The caravan (RC14, RC15) is built, in Framework 0.708.0 ([as built](#as-built-the-caravan-rc14-rc15)); RC16 waits, as the owner chose. Rows RC1 to RC24. The owner answered all five cards the same day ([their answers](#the-owners-answers)): RC1 to RC15
 are to be built as one piece of work, vehicle, then mast, then caravan; RC16 waits until after the rest. [The hand-off](rtg-carried-handoff.md) says where to begin.
 
 **The owner's request**, 15 Dec 2026, with a picture of the relay mast at Crockett: "You should be given the option to setup an RTG of ours (provided it's in your vehicles' cargo for
@@ -115,6 +115,15 @@ Four more, asked as the work was built and answered on 15 Dec 2026, by card. Her
 | `rc-listening-post` | How should a listening post (RC11) work? | An early raid warning · Wait for slice 3 of faction attacks · Not at all | Wait | **Wait for slice 3 of faction attacks**: built then, as a reader of a raid's stages |
 | `rc-beacon` | A beacon (RC12) has nothing to act on: build what it would shorten, or drop it? | Drop it · A night landing aid only · Build way-finding first | A night landing aid | **Build way-finding first**: a design of its own, then the beacon |
 
+Four on the listening post, asked 22 Dec 2026 and answered by card, recorded 23 Dec 2026:
+
+| Card | Question | Options, as put | Lean | Answer [O] |
+| --- | --- | --- | --- | --- |
+| `rc-post-antenna` | What should a listening post at a repeater mast listen with? | The mast's own antenna · A taller antenna of its own · A long HF wire of its own | The mast's own antenna | **A taller antenna of its own, or a long HF wire of its own, as two options**, in the owner's words: "How about: * A taller antenna of its own * A long HF wire of its own So two options!" |
+| `rc-post-stages` | Which stages of an enemy's plan should it tell you? | Gathering, then the quiet after it · Only the gathering · Every stage, the looking too | Gathering, then the quiet after it | **Gathering, then the quiet after it** |
+| `rc-post-weakened` | Should it also hear a town that has lost many of its people? | Yes, both · No, attack plans only | Yes, both | **Yes, both** |
+| `rc-post-recording` | When should its cost be recorded? | Once, after it is built · Before and after · No recording | Once, after it is built | **Once, after it is built** |
+
 ## As built: the vehicle (RC1 to RC8)
 
 Framework 0.707.0, 15 Dec 2026. What the built code does, and where it differs from the rows above.
@@ -198,7 +207,7 @@ Framework 0.708.0, 15 Dec 2026.
 
 ## The listening post, as planned (RC11, slice fa-s9)
 
-**Planned 22 Dec 2026; not built, and it has no go.** Its questions are four cards on the Decisions page ([below](#questions-for-the-owner)). Everything here is the agent's
+**Planned 22 Dec 2026; reworked 23 Dec 2026 to the owner's four answers** ([below](#the-owners-answers)), with their go the same day: "You have permission to build afterwards too". Everything here is the agent's
 proposal [A] unless marked. **The post is a small reader of a plan's stages**, as the owner chose [O: card `rc-listening-post`], never a warning system of its own.
 
 **What the owner's save shows** [measured: autosave of 22 Dec 2026, `scripts/query-save.py plans` and `world`, distances by the kit's planet geometry]:
@@ -209,33 +218,35 @@ proposal [A] unless marked. **The post is a small reader of a plan's stages**, a
 
 | Row | What | Notes |
 | --- | --- | --- |
-| RC17 | **The fitting**: a caravan fits a listening post at a mast from its goods, by the same button, price and refusals as the weather station (`MastFittings`) | 20 steel, 3 components [authored]. One a mast; never at a radar site. It counts as a fitting at a service. **One new saved key**, false in an older save |
-| RC18 | **Its draw: 10 W** from the mast's generators [authored; unverified] | Fed after the weather station and before the beacon, then the amplifiers. All three extras together draw 40 W, so one 150 W generator runs them with power over. With no generator it stands idle, and the mast says so. **The mast itself still needs no power** |
+| RC17 | **Two fittings, the player's choice** [O: card `rc-post-antenna`]: a **listening post with a tall antenna**, or a **listening post with a long HF wire**. A caravan fits either at a mast from its goods, by the same button and refusals as the weather station (`MastFittings`) | Tall: 50 steel, 3 components. Wire: 30 steel, 4 components [authored]. **A mast may have both** [A], as each hears what the other cannot. Never at a radar site. Each counts as a fitting at a service. **Two new saved keys**, false in an older save |
+| RC18 | **Its draw: 10 W each** from the mast's generators [authored; unverified] | Fed after the weather station and before the beacon, then the amplifiers. Every extra together draws 50 W, so one 150 W generator runs them with power over. With too little it stands idle, and the mast says so. **The mast itself still needs no power** |
 | RC19 | **What it hears: how busy a town's net is, never what is said** | Traffic analysis: a change in the amount of traffic can be a sign even when no word is read (Wikipedia's editors, [Chatter](https://en.wikipedia.org/wiki/Chatter_(signals_intelligence)) and [Traffic analysis](https://en.wikipedia.org/wiki/Traffic_analysis), read as search extracts). So it tells **who and where** (`PlanTold.Sender`), never the target, the cause or the size. A town with no radio is never heard |
-| RC20 | **How far: the one link budget, one way**, from the town to the mast, noise and jamming at the mast counted. Made out (workable or better), or nothing | One way because the post only listens, as the beacon is only heard (`MastBeacons.MarginAt`). On the mast's own VHF antenna the horizon decides, taking a 10 m aerial at the town and a kilometre a tile: **about 26 tiles over flat ground, 56 with the mast on large hills, 85 on a mountain** [worked out from `RadioHorizonMetres` and `SiteHeightMetres`]. Towns beyond 100 tiles are not looked at. So **where the mast stands is the choice** |
-| RC21 | **Which stages** (card `rc-post-stages`). The lean: gathering (the net far busier than usual), then the lull after it (ready) | The lull is told only by a post that heard the gathering, and its words say it may mean ready or given up: Grabo's "apparent lull" ([part D](faction-attacks.md#part-d-plans-you-can-find-and-spoil-fa29-to-fa36)). The first word of a plan is the quiet notice there is today; the lull changes its row in **Threats we know of** and the radio log, with no second notice |
+| RC20 | **How far: the one link budget, one way**, from the town to the post, noise and jamming at the mast counted. Made out (workable or better), or nothing | One way because the post only listens, as the beacon is only heard (`MastBeacons.MarginAt`). **The tall antenna** stands 25 m up and hears VHF and UHF, so the horizon decides: with a 10 m aerial at the town and a kilometre a tile, **about 34 tiles over flat ground, 44 from small hills, 59 from large hills and 87 from a mountain** [worked out from `RadioHorizonMetres` and `SiteHeightMetres`]; a town on a taller mast or a hill is heard further. Towns past 150 tiles are not looked at, as two mountains see each other at about 148. **The HF wire** has the figures of the long wire a colony builds (-3 dBi, 6 m up, flat), and hears by the sky: far-off towns that work HF, **wherever the mast stands**, while a band is open between them. It listens round the clock, so a day's look weighs four hours of that day, six hours apart. **It is poor at a town nearby**, whose ground wave is soon lost and whose sky wave passes over: the two antennas fill each other's gap |
+| RC21 | **Which stages** [O: card `rc-post-stages`]: gathering (the net far busier than usual), then the lull after it (ready) | The lull is told only by a post that heard the gathering and still makes the net out, and its words say it may mean ready or given up: Grabo's "apparent lull" ([part D](faction-attacks.md#part-d-plans-you-can-find-and-spoil-fa29-to-fa36)). The first word of a plan is the quiet notice there is today; the lull changes its row in **Threats you know of** and the radio log, with no second notice |
 | RC22 | **How word gets home**: by radio through the repeaters (`RelayNodes.BestChain`), as the weather station's readings do, to a home where somebody or a subpersona is listening (`RadioWatch.Reaches`) | No way home or nobody listening: nothing is told, and it tries again the next day. A plan gathers for three days or more, so a short gap costs little. Nothing is kept at the mast [a simplification] |
-| RC23 | **One place that hears towns**: the home stations' look in `PlanSigns.Listen` and the posts become one list of places that listen, homes first | No copy of the rule. It also lets a post hear a weakened town (card `rc-post-weakened`), and later take the hunters' listening posts ([SB58](strategic-submarine.md), OB11) and, once `fa-s5` is built, a column passing near a mast |
+| RC23 | **One place that hears towns**: the home stations' look in `PlanSigns.Listen` and `TownLossNews`, and the posts, ask one shared place, homes first | No copy of the rule. **A post hears a weakened town too** [O: card `rc-post-weakened`], and it can later take the hunters' listening posts ([SB58](strategic-submarine.md), OB11) and, once `fa-s5` is built, a column passing near a mast |
 | RC24 | **A way of learning of its own**, "their net heard by a listening post", in the knowledge kit | Shown in the threat's tooltip. No other store. **D'thorga Framework needs no change**: `PlanKnowledge.DayLooked` already calls once a day for every plan afoot, ready ones too |
 
 **The four questions**:
 
-- **Lets**: learn of an attack gathering far from home, by choosing where a mast stands.
+- **Lets**: learn of an attack gathering far from home, by choosing where a mast stands and what it listens with.
 - **Stops**: a generator and a caravan's trip go to it, and that generator stands unguarded.
-- **Changes**: masts are placed near enemies, on high ground, and not only along the road home.
+- **Changes**: masts are placed near enemies, on high ground, and not only along the road home; and the HF wire is worth having where no hill is near an enemy.
 - **What outside notices**: home, by a notice, the threats list and the radio log. **The enemy does not, by choice**: a receiver sends nothing. Raiders who knock the mast down take
   the post with it, by the existing setting.
 
 **Risk: low** [A]. It adds, moves and resizes no raid. **No new setting**: it sits under **Enemies plan their raids**.
 
 **Cost, stated before it is built** [not measured]: nothing each tick. Once a game day, for each plan gathering or ready (a dozen at most afoot): one link sum for each running
-post within 100 tiles of its town, stopping at the first that makes it out; then one search for a way home. A stage already known is skipped.
+tall antenna within 150 tiles of its town, and up to four for each running wire (four hours of the day), stopping at the first that makes it out; then one search for a way home. A stage
+already known is skipped. Once a game hour, for each weakened town whose news is not yet told (most often none): one link sum for each running post, and one search for a way home.
 
-**The picture**: with the mast's own antenna the post is a receiver in the cabinet, and gear inside a case needs no picture (the shared rule). Only an antenna of its own would need
-one (card `rc-post-antenna`).
+**The picture**: both antennas can be seen from outside, so the mast's picture on the world map shows whichever is fitted, or both, and so does the button that fits it (the shared rule: an
+upgrade and the picture agree). They are composed by script from our own shipped art (the repeater mast, the telescopic mast, the long wire's tuner), so nothing is generated or paid for.
 
 **The recording**: the owner's recording of 22 Dec 2026, 14:14, caught none of the plans' code (`perf.py callers`, `AttackPlans` and `PlanSigns`), though that day's save held four
-plans afoot. A pass that runs once a game day is easily missed by a 60-second sample, so this is no proof that it is cheap (card `rc-post-recording`).
+plans afoot. A pass that runs once a game day is easily missed by a 60-second sample, so this is no proof that it is cheap. **One recording is made once it is built**, running past a day's
+change with plans afoot [O: card `rc-post-recording`]; a session asks the owner first.
 
 **What building it touches**: a new `MastListening.cs` beside `MastBeacons.cs`; `PlanSigns.cs`; the mast in `RelayNodes.cs`; the rules (`RadioDefs.cs`, `Rules.xml`); the way of learning
 (`KnowledgeDefs.cs`, `Knowledge.xml`); the words; the player guide; and test rows for fitted, no power, gathering heard, the lull heard, and no way home.
@@ -250,11 +261,4 @@ plans afoot. A pass that runs once a game day is easily missed by a 60-second sa
 
 ## Questions for the owner
 
-The nine of 15 Dec 2026 are answered. **Four are open, on the listening post** (22 Dec 2026, in `config/decisions.json`):
-
-| Card | Question | The agent's lean |
-| --- | --- | --- |
-| `rc-post-antenna` | What does a listening post listen with? | The mast's own antenna |
-| `rc-post-stages` | Which stages of a plan can it tell? | Gathering, then the lull |
-| `rc-post-weakened` | Should it also hear a town that lost people? | Yes |
-| `rc-post-recording` | When is its cost recorded? | Once, after it is built |
+None is open. The nine of 15 Dec 2026 and the four of 22 Dec 2026 are answered ([their answers](#the-owners-answers)).
