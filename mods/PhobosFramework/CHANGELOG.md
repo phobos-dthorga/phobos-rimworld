@@ -4,6 +4,18 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.857.1] - 2026-12-22 - Draft
+
+The owner's card fa-pool-trade-days of 22 Dec 2026, "Every 15 days" (docs/development/faction-attacks.md, FA37), in place of the agent's 30. No setting is added, removed or given a new default.
+
+### Balance
+
+- **Towns trade for new kinds of vehicle twice as often**: one old vehicle about every 15 days, not 30, so the vehicles of a mod you add show up in raids sooner. No town grows stronger by trading, as before.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.857.0] - 2026-12-22 - Draft
 
 Our wind and landings on the C-130's and C-295's own map drops (docs/development/c130-airdrops-beside-ours.md, "Our rules on his drops"), on the owner's card of 22 Dec 2026, "Our wind and landings, as a setting". One setting is added, off by default: "The C-130's and C-295's own drops follow D'thorga's wind and landings", on the Aircraft and sling loads page under Airdrops. Crates scattering but never being damaged, and the message as a drop starts, are the agent's choices.

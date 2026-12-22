@@ -25,7 +25,7 @@ kept (FA37), is built in D'thorga Framework 0.799.0 and Signals and Society 0.52
 Framework 0.800.0; step 3, air assaults only from a town's aircraft in reach (FA46), in Framework 0.801.0; step 4, means lost
 slowing or ending a plan (FA29, FA36), in Framework 0.802.0. **Slice 6, the tools, is built** ([as built](#slice-6-the-tools-as-built-19-dec-2026)): the plans
 report and the save checks' new names in phobos-modkit 1.290.0, seven save checks, the attack plan replay, and the Plans page in D'thorga
-Companion 0.199.0; the replay is recorded as built under D'thorga Framework 0.804.3 (card `fa-s6-replay-mark`), which finishes slice 6, and a ripe plan waits 40 days, not 20, from the same version (card `fa-s6-figures`). Slice 4's five figures stay as built (card `fa-s4-figures`). Towns that already keep vehicles take up new kinds from Framework 0.856.0 ([as built](#new-kinds-reach-old-towns-as-built-22-dec-2026)); one card waits, `fa-pool-trade-days`. **Slices 4 to 6
+Companion 0.199.0; the replay is recorded as built under D'thorga Framework 0.804.3 (card `fa-s6-replay-mark`), which finishes slice 6, and a ripe plan waits 40 days, not 20, from the same version (card `fa-s6-figures`). Slice 4's five figures stay as built (card `fa-s4-figures`). Towns that already keep vehicles take up new kinds from Framework 0.856.0 ([as built](#new-kinds-reach-old-towns-as-built-22-dec-2026)), trading one every 15 days from 0.857.1 (card `fa-pool-trade-days`). **Slices 4 to 6
 (the motor pool and the way in, move is the hold, the tools) have the owner's go** (card `fa-later-slices-go`,
 19 Dec 2026: "They have my go", confirming that the overnight go of 15 Dec 2026, "Slices 2b to 6", covers them; [who chose
 what](#who-chose-what)). **The listening post at a repeater mast (RC11 of [rtg-carried.md](rtg-carried.md)) is no longer part of slice 3**
@@ -849,8 +849,9 @@ by the session "faction attacks slice 3", on the owner's card `fa-plan-aim` [O]:
 `TownVehicles.PickOne`). Nothing here was watched in the game.
 
 - **What comes back is picked from today's list**, not always the kind that was lost.
-- **A trade in peace**: every 30 days [A] (`tradeDays` in `PhobosFramework_MotorPools`) a town gives up one vehicle at home for a kind it does
-  not keep. A kind whose mod is gone goes first. Card `fa-pool-trade-days` asks whether 30 days suits.
+- **A trade in peace**: every 15 days [O] (`tradeDays` in `PhobosFramework_MotorPools`) a town gives up one vehicle at home for a kind it does
+  not keep. A kind whose mod is gone goes first. The owner chose "Every 15 days" on
+  card `fa-pool-trade-days` (Framework 0.857.1); it was built at 30 [A].
 - **No town grows stronger by it** [A]: a new kind must fit the room its place leaves in the town's budget, or cost no more than the old one
   (`MotorPoolRule.Room`). Picked freely, five cheap trucks would have become five tanks over the years.
 - **Our raider aircraft are replaced by our raider aircraft**, of the kinds fit for the faction; everything else from VehicleRaid's list.

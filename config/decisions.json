@@ -31,32 +31,6 @@
       "why": "The gain is large and measured for the C-27J; the Osprey's main sounds are already real recordings",
       "from": "docs/development/sound-lora-pilot.md",
       "asked": "2026-12-21"
-    },
-    {
-      "id": "fa-pool-trade-days",
-      "question": "How often should a town trade one old vehicle for a new kind?",
-      "context": "You chose the slow trade-in on 22 Dec 2026. It is built at one vehicle every 30 days for each town, which is my figure, not yours. A game year is 60 days.",
-      "options": [
-        {
-          "id": "keep-30",
-          "label": "Every 30 days",
-          "detail": "As built: two vehicles a year for each town"
-        },
-        {
-          "id": "every-15",
-          "label": "Every 15 days",
-          "detail": "As fast as a lost vehicle is replaced; new mods show in raids sooner"
-        },
-        {
-          "id": "every-60",
-          "label": "Once a year",
-          "detail": "Towns keep their character longer; a new mod may take years to show"
-        }
-      ],
-      "lean": "keep-30",
-      "why": "Slow enough that a town stays recognisable, quick enough to see a new mod within a year",
-      "from": "docs/development/faction-attacks.md",
-      "asked": "2026-12-22"
     }
   ]
 }

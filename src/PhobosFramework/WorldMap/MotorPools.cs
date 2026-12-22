@@ -24,7 +24,7 @@ public class PhobosMotorPoolsRulesDef : PhobosRulesDef
     public int mostAircraft = 3;
 
     /// <summary>Days between a town's trades of one old vehicle for a kind it does not keep (Framework 0.856.0); 0 for never.</summary>
-    public float tradeDays = 30f;
+    public float tradeDays = 15f;
 
     public int ReplaceTicks => replaceDays <= 0f ? 0 : (int)(replaceDays * GenDate.TicksPerDay);
     public int TradeTicks => tradeDays <= 0f ? 0 : (int)(tradeDays * GenDate.TicksPerDay);
