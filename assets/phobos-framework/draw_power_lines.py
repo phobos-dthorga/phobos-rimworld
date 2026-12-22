@@ -116,6 +116,17 @@ def stop(d):
     line(d, [(74, 72), (54, 92)], 6, (255, 244, 240), outline=0)
 
 
+def machines(d):
+    """A helicopter with a wire hanging from it, over a pole."""
+    line(d, [(26, 20), (102, 20)], 5, STEEL)
+    line(d, [(64, 20), (64, 32)], 5, STEEL)
+    line(d, [(80, 46), (116, 40)], 7, GO)
+    shapes.disc(d, (62, 48), 19, GO)
+    shapes.disc(d, (54, 46), 8, GLASS, lit=False)
+    wire(d, [(62, 68), (62, 84), (34, 90)])
+    pole(d, 34, 82, 116)
+
+
 def coin(d, x, y, r):
     shapes.disc(d, (x, y), r, SILVER)
     shapes.disc(d, (x, y), r - 9, (176, 184, 192), lit=False)
@@ -205,6 +216,7 @@ PICTURES = {
     "UI/PowerLines/TendPowerLine": (button(tend), "the button that has a caravan go over a line"),
     "UI/PowerLines/TakeDownPowerLine": (button(take_down), "the button that has a caravan take lines down"),
     "UI/PowerLines/StopPowerLine": (button(stop), "the button that stops a caravan's work on a line"),
+    "UI/PowerLines/LineMachines": (button(machines), "the button that says whether a caravan's machines help along a line"),
     "UI/PowerLines/PowerContract": (button(contract), "the button that offers a town power"),
     "UI/PowerLines/PowerSilver": (button(collect), "the button that takes the silver a town owes"),
     "UI/PowerLines/TransformerMode": (button(mode), "the button that has a transformer send or take"),

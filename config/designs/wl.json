@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "wl",
+    "title": "World lines",
+    "records": ["docs/development/world-lines.md"]
+  },
+  "slices": [
+    {
+      "id": "wl-s1",
+      "name": "One engine for the crews that lay, mend, go over and take down anything across the world map, power lines its first user; vehicles and aircraft help and burn fuel for it; a caravan stuck on its way says why",
+      "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosFramework/PowerLines/", "src/PhobosFramework/WorldMap/CaravanHands.cs", "src/PhobosFramework.Vehicles/Service/LineMachines.cs", "mods/PhobosFramework/Common/Defs/Phobos/Framework/PowerLines.xml"],
+      "state": "firm",
+      "go": {"date": "2026-12-22", "words": "It really needs to make use of the vehicles, aircraft, boats, submersibles, etc. that are already part of the caravan which it does not currently."},
+      "rows": ["WL1-WL9"],
+      "tests": ["2951", "2952"],
+      "built": [{"mod": "PhobosFramework", "version": "0.849.0"}]
+    },
+    {
+      "id": "wl-s2",
+      "name": "The other half of the kit, for modders: planning, keeping, drawing and wear as pieces; a kind of line written in XML; a guide, an example mod and the names promised",
+      "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosFramework/PowerLines/", "docs/modding/", "examples/"],
+      "state": "firm",
+      "go": "waits",
+      "after": ["wl-s1"],
+      "rows": ["WL10-WL12"]
+    },
+    {
+      "id": "wl-s3",
+      "name": "Fuel lines: a buried pipe between homes or from a far well, with pumps that want power, that leaks and burns where it is cut",
+      "touches": ["src/PhobosFramework/WorldLines/", "mods/PhobosFramework/Common/Defs/"],
+      "state": "firm",
+      "go": "waits",
+      "after": ["wl-s2"],
+      "waits": ["the owner's card wl-fuel-carries"],
+      "rows": ["WL13-WL15"]
+    },
+    {
+      "id": "wl-s4",
+      "name": "Undersea cables: routes over water, laid by boats and dug in and mended by submersibles, for power and calls",
+      "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosFramework.Vehicles/Service/LineMachines.cs", "src/PhobosRadio/"],
+      "state": "firm",
+      "go": "waits",
+      "after": ["wl-s2"],
+      "waits": ["the owner's card wl-sea-carries"],
+      "rows": ["WL16-WL18"]
+    },
+    {
+      "id": "wl-s5",
+      "name": "Aircraft that fly from tile to tile along a line, crews that send a vehicle home for more material, and machines that help build places on the world map",
+      "touches": ["src/PhobosFramework/WorldLines/", "src/PhobosFramework/WorldMap/SiteBuild.cs", "src/PhobosFramework.Vehicles/Service/"],
+      "state": "firm",
+      "go": "waits",
+      "after": ["wl-s1"],
+      "waits": ["the owner's card wl-aircraft-fly"],
+      "rows": ["WL19-WL21"]
+    }
+  ]
+}

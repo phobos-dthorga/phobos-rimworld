@@ -217,6 +217,9 @@ a save does not hold, for phobos-modkit's mood report. It runs while the game wr
   towns' contracts, and settles who gets what (`PowerFlowRule`, game-free) when something changed and once a game hour. **`CaravanTravel`** answers whether a
   caravan or a convoy stands or travels, and sends either on. From 0.457.0: **`SiteBuild`** (`WorldMap/`), a place on the world map built in stages from what caravans
   bring, for the power places and the radio's radar sites; `PowerStations` and `PowerLineDangers`.
+- **World lines** (0.849.0, `WorldLines/`, [the record](../world-lines.md)): `WorldLineWorks<TStretch>` is a caravan working by itself along anything laid across the world map; subclass it for a
+  kind of line, as `PowerLineWorks` does. `WorldLineButtons` gives its buttons. **`CaravanMachines.Register`** says which machines a caravan has for it, `LineCrew` what they make of the work
+  (`LineCrewRule`, game-free). `CaravanTravel.Stuck` says why a caravan on its way does not move. The names may still change until slice wl-s2.
 - **The dangers of the air** (0.458.0, `Skies/`, [the record](../faction-dispatches.md#the-way-there-and-what-is-on-it)): `SkyWay` is a way across the world map, `Skies.Along` says what threatens
   it, and `WorldComponent_PhobosSkies` holds the factions' radar stations and what the player knows of. `SkyRule` is the sum, game-free. `SkySight` (0.460.0) is where a fuller radar sum near the player's
   aircraft joins. **`CrashSites`** (0.459.0) puts the

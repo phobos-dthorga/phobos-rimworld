@@ -549,7 +549,7 @@ public static class RoadWork
     /// <summary>Why the rig cannot drill at all here now, or null: the bit, a hand, its fuel.</summary>
     static string? RigRefusal(Caravan caravan, VehiclePawn rig)
     {
-        if (Bit(rig) is { Health: <= 0f }) return "PhobosRoadWork_BoreBitWrecked".Translate(rig.LabelShort.Named("VEHICLE")).Resolve();
+        if (BitWrecked(rig)) return "PhobosRoadWork_BoreBitWrecked".Translate(rig.LabelShort.Named("VEHICLE")).Resolve();
         if (Hand(caravan, SkillDefOf.Mining, notDriving: false) == null) return "PhobosRoadWork_BoreNoHand".Translate().Resolve();
         if (rig.CompFueledTravel is { EmptyTank: true }) return "PhobosRoadWork_BoreNoFuel".Translate(rig.LabelShort.Named("VEHICLE")).Resolve();
         return null;
@@ -808,6 +808,9 @@ public static class RoadWork
     // ---- The water bore (EM34) ----
 
     static VehicleComponent? Bit(VehiclePawn rig) => rig.statHandler?.GetComponent(DrillBitKey);
+
+    /// <summary>Whether a rig's drill bit is past use.</summary>
+    public static bool BitWrecked(VehiclePawn rig) => Bit(rig) is { Health: <= 0f };
 
     /// <summary>The tile's yearly rainfall, in millimetres.</summary>
     public static float Rainfall(Caravan caravan) => Find.WorldGrid[caravan.Tile].rainfall;

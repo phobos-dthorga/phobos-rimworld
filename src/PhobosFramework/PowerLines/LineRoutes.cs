@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldLines;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -59,7 +60,7 @@ public static class LineRoutes
             var span = new PowerSpan { a = route[i - 1], b = route[i], wire = wire, part = lines.PartDue(wire, tiles) };
             tiles++;
             ohms += wire.OhmsPerTile;
-            hours += LineWork.HoursOf(LineWorkKind.Lay, span);
+            hours += PowerLineWorks.HoursFor(LineWorkKind.Lay, span);
             foreach (ThingDefCountClass one in span.Cost) cost[one.thingDef] = (cost.TryGetValue(one.thingDef, out int had) ? had : 0) + one.count;
             fresh.Add(span.a);
             fresh.Add(span.b);

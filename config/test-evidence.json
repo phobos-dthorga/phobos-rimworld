@@ -990,6 +990,8 @@
       "the flat map is a strip of the whole planet": ["radio.launch-control-flat-map"]
     }},
     "2950": ["radio.launch-control-tab"],
+    "2951": ["framework.line-machines"],
+    "2952": ["framework.line-stuck"],
     "2947": [{"key": "framework.bund-held", "expect": {"cells": "> 0"}}],
     "2862": [{"key": "vehicles.loose-gathered", "variant": "Digging", "expect": {"kg": "> 0", "grabTicks": "120..120"}}],
     "2863": ["vehicles.tool-quick-swapped"],

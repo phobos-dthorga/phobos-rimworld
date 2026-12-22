@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldLines;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -9,7 +10,7 @@ using Verse;
 namespace Phobos.Framework.PowerLines;
 
 /// <summary>One stretch of a line, from a tile to the next: planned, standing, or fallen. Saved.</summary>
-public sealed class PowerSpan : IExposable
+public sealed class PowerSpan : IExposable, IWorldStretch
 {
     public PlanetTile a = PlanetTile.Invalid;
     public PlanetTile b = PlanetTile.Invalid;
@@ -33,6 +34,9 @@ public sealed class PowerSpan : IExposable
 
     /// <summary>What it carries now; written by <see cref="WorldComponent_PhobosPowerLines.Settle"/>, never saved.</summary>
     public FlowSpan? flow;
+
+    PlanetTile IWorldStretch.A => a;
+    PlanetTile IWorldStretch.B => b;
 
     public bool Live => built && !down;
 

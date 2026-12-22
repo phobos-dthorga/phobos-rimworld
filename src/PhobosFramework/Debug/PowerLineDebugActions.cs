@@ -16,7 +16,7 @@ public static class PowerLineDebugActions
     public static void Finish()
     {
         if (WorldComponent_PhobosPowerLines.Current is not { } lines) return;
-        int count = LineWork.DevFinish(lines);
+        int count = lines.Works.DevFinish();
         lines.Settle();
         Say(count + " stretches stand.");
     }
@@ -45,7 +45,7 @@ public static class PowerLineDebugActions
         }
         lines.Plan(way, PhobosPowerWireDef.All[0]);
         PowerTowns.Agree(lines, town, PowerTowns.WantsWatts(town));
-        LineWork.DevFinish(lines);
+        lines.Works.DevFinish();
         lines.Settle();
         CameraJumper.TryJumpAndSelect(town);
         Say((way.Count - 1) + " tiles to " + town.LabelCap + ".");
@@ -95,7 +95,7 @@ public static class PowerLineDebugActions
             return;
         }
         if (LineRoutes.Between(home.Tile, station.Tile) is { } way) lines.Plan(way, PhobosPowerWireDef.All[0]);
-        LineWork.DevFinish(lines);
+        lines.Works.DevFinish();
         lines.Settle();
         CameraJumper.TryJumpAndSelect(station);
         Say(station.LabelCap + ", " + WorldMap.WorldPlaces.TilesApart(home.Tile, station.Tile).ToString("0") + " tiles away.");

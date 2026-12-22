@@ -68,6 +68,26 @@
     <tapWatts>500~2000</tapWatts>
   </Phobos.Framework.PowerLines.PhobosPowerLineRulesDef>
 
+  <!-- What a caravan's machines are worth along a line of any kind (Framework 0.849.0; docs/development/world-lines.md, WL6 and WL7). The shares are how the work divides by hand; the rest is how many
+       times as fast a step goes. Every figure is authored; real lines are strung by helicopter, and their holes bored by a truck's auger. -->
+  <Phobos.Framework.WorldLines.PhobosWorldLineRulesDef>
+    <defName>PhobosFramework_WorldLineRules</defName>
+    <label>line work rules</label>
+    <lay><carry>0.4</carry><dig>0.3</dig><raise>0.3</raise></lay>
+    <mend><carry>0.5</carry><dig>0.1</dig><raise>0.4</raise></mend>
+    <tend><carry>0.9</carry><dig>0</dig><raise>0.1</raise></tend>
+    <takeDown><carry>0.5</carry><dig>0</dig><raise>0.5</raise></takeDown>
+    <walkingSpeed>4.6</walkingSpeed>
+    <mostCarry>4</mostCarry>
+    <leastCargoKilograms>100</leastCargoKilograms>
+    <drillRigDigs>4</drillRigDigs>
+    <toolArmDigs>5</toolArmDigs>
+    <hoveringRaises>3</hoveringRaises>
+    <mostTogether>8</mostTogether>
+    <fuelKept>0.25</fuelKept>
+    <stuckSteps>4</stuckSteps>
+  </Phobos.Framework.WorldLines.PhobosWorldLineRulesDef>
+
   <Phobos.Framework.PowerLines.PhobosPowerWireDef>
     <defName>PhobosFramework_PowerWireSteel</defName>
     <label>steel wire</label>

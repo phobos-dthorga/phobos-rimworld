@@ -236,6 +236,110 @@
       "slices": [
         "lc-s9"
       ]
+    },
+    {
+      "id": "wl-machine-figures",
+      "question": "How much should a caravan's machines help along a power line?",
+      "context": "Built in Framework 0.849.0: an Osprey alone lays a tile about twice as fast as the same people by hand, and about three and a half times with a drill rig beside it. A machine stops helping when its tank is down to a quarter.",
+      "options": [
+        {
+          "id": "as-built",
+          "label": "Keep it as built",
+          "detail": "Twice as fast with an Osprey, a quarter of each tank kept"
+        },
+        {
+          "id": "stronger",
+          "label": "Make them stronger",
+          "detail": "Carrying and raising by aircraft and digging by machine about half as strong again"
+        },
+        {
+          "id": "gentler",
+          "label": "Make them gentler",
+          "detail": "Machines help, but the people still do most of it"
+        }
+      ],
+      "lean": "as-built",
+      "why": "Digging stays by hand for an aircraft alone, so each kind of machine is worth bringing, and no caravan makes the work vanish",
+      "from": "docs/development/world-lines.md",
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "wl-aircraft-fly",
+      "question": "Should an aircraft in a caravan fly from tile to tile along a line?",
+      "context": "Today Vehicle Framework moves a caravan on the ground, so an Osprey taxis on its wheels to the next tile. Only the work itself is done from the air.",
+      "options": [
+        {
+          "id": "fly-when-all-air",
+          "label": "Fly, when the whole caravan is in aircraft",
+          "detail": "It burns flight fuel for each tile; with a truck or people on foot along, it goes by ground as now"
+        },
+        {
+          "id": "always-ground",
+          "label": "Go by ground, as now",
+          "detail": "Slower between tiles and cheaper in fuel"
+        },
+        {
+          "id": "ask-each-job",
+          "label": "A button on each job",
+          "detail": "You choose for each line whether it flies"
+        }
+      ],
+      "lean": "fly-when-all-air",
+      "why": "It is what a tiltrotor crew would do, and the caravan stays together; fuel is the price",
+      "from": "docs/development/world-lines.md",
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "wl-fuel-carries",
+      "question": "What should a fuel line carry first?",
+      "context": "Slice wl-s3: a buried pipe between two homes, or from a far well to a home, with a pump that wants power. A cut pipe leaks and can burn.",
+      "options": [
+        {
+          "id": "chemfuel-first",
+          "label": "Chemfuel only, others later",
+          "detail": "The base game's own fuel, with no other mod needed; other liquids follow by the same Def"
+        },
+        {
+          "id": "any-liquid",
+          "label": "Any liquid with a tank from the start",
+          "detail": "Water, crude oil and chemicals too, where a mod has them; more to build and to check"
+        },
+        {
+          "id": "chemfuel-water",
+          "label": "Chemfuel and water",
+          "detail": "The two that homes run short of"
+        }
+      ],
+      "lean": "chemfuel-first",
+      "why": "It can be played soonest and needs nothing else installed, and the kind of liquid is only data afterwards",
+      "from": "docs/development/world-lines.md",
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "wl-sea-carries",
+      "question": "What should an undersea cable carry first?",
+      "context": "Slice wl-s4: a cable laid over water by boats, and dug in and mended by submersibles.",
+      "options": [
+        {
+          "id": "power",
+          "label": "Power",
+          "detail": "Joins homes on two shores, on the sums power lines already use"
+        },
+        {
+          "id": "calls",
+          "label": "Calls and data",
+          "detail": "For Signals and Society: nobody can jam it, or listen without going down to it"
+        },
+        {
+          "id": "both",
+          "label": "Both, one cable each",
+          "detail": "Two kinds of cable from the start"
+        }
+      ],
+      "lean": "power",
+      "why": "The sums, the transformer and the towns that buy exist already, so the new work is only the sea",
+      "from": "docs/development/world-lines.md",
+      "asked": "2026-12-22"
     }
   ]
 }

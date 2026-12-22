@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
+using Phobos.Framework.WorldLines;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -13,13 +14,13 @@ namespace Phobos.Framework.PowerLines;
 
 /// <summary>
 /// Power lines across the world map (Framework 0.455.0; docs/development/remote-power.md, RP1 to RP6; the owner's cards of 4 Dec 2026): every stretch, the caravans at work on them, the towns' leave and their
-/// contracts, and what each place sends and gets. The sums are <see cref="PowerFlowRule"/>'s; the work is <see cref="LineWork"/>'s; the towns are <see cref="PowerTowns"/>'.
+/// contracts, and what each place sends and gets. The sums are <see cref="PowerFlowRule"/>'s; the work is <see cref="PowerLineWorks"/>'; the towns are <see cref="PowerTowns"/>'.
 /// <para>Cost: nothing while there is no line. Otherwise a step of 250 ticks for the caravans at work and the batteries' levels; the whole sum when something has changed (at most once in those
 /// 250 ticks) and once a game hour; and a chance for each stretch once a day.</para>
 /// </summary>
 public sealed class WorldComponent_PhobosPowerLines : WorldComponent
 {
-    public const int Step = 250;
+    public const int Step = PowerLineWorks.Step;
 
     List<PowerSpan> spans = new();
     List<LineJob> jobs = new();
@@ -33,7 +34,10 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
     Dictionary<PlanetTile, int>? nets;
     bool changed = true;
 
-    public WorldComponent_PhobosPowerLines(World world) : base(world) { }
+    public WorldComponent_PhobosPowerLines(World world) : base(world) => Works = new PowerLineWorks(this);
+
+    /// <summary>The caravans' work along the lines.</summary>
+    public PowerLineWorks Works { get; }
 
     static readonly KeptWorldPart<WorldComponent_PhobosPowerLines> kept = new();
 
@@ -163,7 +167,7 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
     {
         int now = Find.TickManager.TicksGame;
         if (now % Step != 0 || contracts.Count == 0 && !InUse) return;
-        for (int i = jobs.Count - 1; i >= 0; i--) LineWork.Advance(this, jobs[i]);
+        Works.AdvanceAll();
         foreach (CompPhobosTransformer transformer in transformers)
             if (transformer.LookAtBatteries()) changed = true;
         bool hour = now % GenDate.TicksPerHour == 0;

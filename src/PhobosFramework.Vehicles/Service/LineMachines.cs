@@ -1,0 +1,93 @@
+using System.Collections.Generic;
+using Phobos.Framework.Rules;
+using Phobos.Framework.WorldLines;
+using Phobos.Framework.Vehicles.Rules;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Vehicles;
+using Vehicles.World;
+using Verse;
+
+namespace Phobos.VehicleSystems;
+
+/// <summary>
+/// What a convoy's vehicles do along a line across the world map (Framework 0.849.0; docs/development/world-lines.md, WL5 to WL8): one that drives carries, a drill rig or a digging arm digs, and an
+/// aircraft that can hover carries and raises. Boats and submersibles are for lines at sea. Another author's vehicle counts for what it is, whatever it is called. Each needs its crew and some
+/// fuel to spare; the figures are <see cref="PhobosWorldLineRulesDef"/>'s.
+/// </summary>
+[StaticConstructorOnStartup]
+public static class LineMachines
+{
+    static LineMachines() => CaravanMachines.Register(Of);
+
+    static IEnumerable<LineMachine> Of(Caravan caravan, bool atSea)
+    {
+        if (caravan is not VehicleCaravan convoy) yield break;
+        foreach (VehiclePawn vehicle in convoy.VehiclesListForReading)
+            if (Machine(vehicle, atSea) is { } machine) yield return machine;
+    }
+
+    static LineMachine? Machine(VehiclePawn vehicle, bool atSea)
+    {
+        var rules = PhobosWorldLineRulesDef.Current;
+        VehicleType type = vehicle.VehicleDef.type;
+        bool hovers = type == VehicleType.Air && Hovers(vehicle);
+        if (!hovers && atSea != (type == VehicleType.Sea) && type != VehicleType.Universal) return null;
+        var machine = new LineMachine(vehicle.LabelShortCap);
+        if (hovers) (machine.Carry, machine.Raise) = (rules.mostCarry, rules.hoveringRaises);
+        else machine.Carry = (float)LineCrewRule.Carries(vehicle.GetStatValue(VehicleStatDefOf.MoveSpeed) * vehicle.WorldSpeedMultiplier, rules.walkingSpeed, rules.mostCarry);
+        if (vehicle.GetStatValue(VehicleStatDefOf.CargoCapacity) < rules.leastCargoKilograms) machine.Carry = 1f;
+        if (!atSea) machine.Dig = Digs(vehicle, rules);
+        machine.Idle = Idle(vehicle, rules, hovers);
+        machine.Use = hours => Burn(vehicle, hours, flying: hovers);
+        return machine;
+    }
+
+    /// <summary>An aircraft that rises straight up: ours by its flight, any with a sling, and another author's by how it takes off.</summary>
+    static bool Hovers(VehiclePawn vehicle) => !FlightRules.NeverHovers(vehicle)
+        && (vehicle.GetComp<CompPhobosFlight>() != null || vehicle.GetComp<CompPhobosSling>() != null || vehicle.CompVehicleLauncher?.launchProtocol is VTOLTakeoff);
+
+    static float Digs(VehiclePawn vehicle, PhobosWorldLineRulesDef rules)
+    {
+        float best = 1f;
+        if (vehicle.GetComp<CompPhobosDrillRig>() != null && !RoadWork.BitWrecked(vehicle)) best = rules.drillRigDigs;
+        // A blunt tool digs slower, and a worn-out one not at all.
+        if (vehicle.GetComp<CompPhobosToolArm>() is { ToolFigures.WorksAnything: true } arm) best = Mathf.Max(best, 1f + (rules.toolArmDigs - 1f) * arm.Sharpness);
+        return best;
+    }
+
+    static string? Idle(VehiclePawn vehicle, PhobosWorldLineRulesDef rules, bool hovers)
+    {
+        if (!vehicle.HasEnoughOperators) return "PhobosLineMachine_NoCrew".Translate().Resolve();
+        if (MoveRefusals.For(vehicle) is { } refusal) return refusal;
+        if (vehicle.CompFueledTravel is { } fuel && fuel.Fuel <= fuel.FuelCapacity * rules.fuelKept)
+            return (fuel.Props.electricPowered ? "PhobosLineMachine_LowCharge" : "PhobosLineMachine_LowFuel").Translate().Resolve();
+        if (!vehicle.CanMoveFinal) return "PhobosLineMachine_Broken".Translate().Resolve();
+        if (hovers && !FlightRules.WouldHoverWith(vehicle, 0)) return "PhobosLineMachine_TooHeavy".Translate().Resolve();
+        return null;
+    }
+
+    /// <summary>What it burns for so many hours of work: an aircraft what it burns in flight, any other what it burns on the road. Never below what is kept to travel on.</summary>
+    static void Burn(VehiclePawn vehicle, float hours, bool flying)
+    {
+        if (vehicle.CompFueledTravel is not { } fuel) return;
+        float perTick = flying ? fuel.ConsumptionRatePerTick : fuel.ConsumptionRateWorldPerTick * (float)VehicleFuel.WorldMoveFactor(vehicle.GetComp<CompPhobosVehicleSystems>());
+        float spare = fuel.Fuel - fuel.FuelCapacity * PhobosWorldLineRulesDef.Current.fuelKept;
+        VehicleFuel.Burn(vehicle, Mathf.Min(spare, perTick * hours * GenDate.TicksPerHour), flying ? FuelUse.Flight : FuelUse.Work);
+    }
+
+    /// <summary>Why a convoy on its way stands still, or null: the first vehicle that holds it up, by name.</summary>
+    public static string? WhyStill(VehicleCaravan convoy)
+    {
+        foreach (VehiclePawn vehicle in convoy.VehiclesListForReading)
+        {
+            string? why = !vehicle.HasEnoughOperators ? "PhobosLineMachine_NoCrew".Translate().Resolve()
+                : vehicle.CompFueledTravel is { EmptyTank: true } fuel ? (fuel.Props.electricPowered ? "PhobosLineMachine_NoCharge" : "PhobosLineMachine_NoFuel").Translate().Resolve()
+                : MoveRefusals.For(vehicle) ?? (vehicle.CanMoveFinal ? null
+                    : VehicleStoppage.Of(vehicle) is { Causes.Count: > 0 } stoppage ? stoppage.Causes[0] : "PhobosLineMachine_Broken".Translate().Resolve());
+            if (why != null) return "PhobosLineMachine_Holds".Translate(vehicle.LabelShortCap.Named("VEHICLE"), why.Named("REASON")).Resolve();
+        }
+        return null;
+    }
+}

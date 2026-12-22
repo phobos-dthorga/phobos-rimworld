@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Vehicles that help along a line across the world map (Framework 0.849.0). Each reason follows the vehicle's name and a colon. -->
+  <PhobosLineMachine_NoCrew>it has too few people aboard to work it.</PhobosLineMachine_NoCrew>
+  <PhobosLineMachine_LowFuel>what fuel it has left is kept for travelling.</PhobosLineMachine_LowFuel>
+  <PhobosLineMachine_LowCharge>what charge it has left is kept for travelling.</PhobosLineMachine_LowCharge>
+  <PhobosLineMachine_NoFuel>its tank is empty.</PhobosLineMachine_NoFuel>
+  <PhobosLineMachine_NoCharge>it has no charge left.</PhobosLineMachine_NoCharge>
+  <PhobosLineMachine_Broken>it is too damaged to move.</PhobosLineMachine_Broken>
+  <PhobosLineMachine_TooHeavy>it is too heavy to hover here.</PhobosLineMachine_TooHeavy>
+  <PhobosLineMachine_Holds>{VEHICLE}: {REASON}</PhobosLineMachine_Holds>
+</LanguageData>

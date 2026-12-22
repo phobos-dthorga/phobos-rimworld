@@ -48,7 +48,7 @@ Framework 0.455.0 and Radio 0.206.0, 5 Dec 2026. **Everything here that is not m
 ### In code
 
 - **`Rules/PowerLineRule`, `PowerFlowRule`, `TileRouteRule`, `PowerContractRule`**: the loss, who gets what from whom, the route and the money. Game-free, with tests.
-- **`PowerLines/WorldComponent_PhobosPowerLines`**: the stretches, jobs, leaves and contracts, all saved. `LineWork` is the caravans' work, `PowerTowns` the towns, `LineRoutes` the planning, `CompPhobosTransformer` the end at home, `WorldDrawLayer_PhobosPowerLines` the picture.
+- **`PowerLines/WorldComponent_PhobosPowerLines`**: the stretches, jobs, leaves and contracts, all saved. `PowerLineWorks` is the caravans' work (on the shared engine of [world lines](world-lines.md) since 0.849.0, with vehicles and aircraft helping), `PowerTowns` the towns, `LineRoutes` the planning, `CompPhobosTransformer` the end at home, `WorldDrawLayer_PhobosPowerLines` the picture.
 - **`CaravanTravel`** asks whether a caravan or a convoy stands, and sends it on. The vehicles part fills it, as a convoy has a pather of its own. The radar sites use it now too.
 - **Radio**: `WorldObject_PhobosRadarSite.WantsFromLine` is what its other sources leave it short of its best, never less for what the line brings.
 

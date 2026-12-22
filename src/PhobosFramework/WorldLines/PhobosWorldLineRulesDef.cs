@@ -1,0 +1,55 @@
+using System.Collections.Generic;
+using Phobos.Framework.Defs;
+
+namespace Phobos.Framework.WorldLines;
+
+/// <summary>How the work at a stretch divides, by hand, into carrying, digging and raising or laying in place. Only the proportions count.</summary>
+public class LineWorkShares
+{
+    public float carry;
+    public float dig;
+    public float raise;
+
+    public double[] ToArray() => new double[] { carry, dig, raise };
+}
+
+/// <summary>What the machines in a caravan are worth along a line (Framework 0.849.0; docs/development/world-lines.md, WL6 and WL7). One Def; the first loaded wins. Every figure is authored.</summary>
+public class PhobosWorldLineRulesDef : PhobosRulesDef
+{
+    // ---- How each kind of work divides; a line of its own kind may say otherwise in code ----
+    public LineWorkShares lay = new() { carry = 0.4f, dig = 0.3f, raise = 0.3f };
+    public LineWorkShares mend = new() { carry = 0.5f, dig = 0.1f, raise = 0.4f };
+    public LineWorkShares tend = new() { carry = 0.9f, raise = 0.1f };
+    public LineWorkShares takeDown = new() { carry = 0.5f, raise = 0.5f };
+
+    // ---- How many times as fast as by hand ----
+    /// <summary>What a person walks, in cells a second: a vehicle carries as much faster as it is than this, up to the limit.</summary>
+    public float walkingSpeed = 4.6f;
+    public float mostCarry = 4f;
+    /// <summary>The least a vehicle must be able to carry, in kilograms, to be of use for carrying.</summary>
+    public float leastCargoKilograms = 100f;
+    public float drillRigDigs = 4f;
+    public float toolArmDigs = 5f;
+    public float hoveringRaises = 3f;
+    /// <summary>The most all machines together make of any one step.</summary>
+    public float mostTogether = 8f;
+
+    /// <summary>A machine stops helping when its tank is down to this share, so that it can still drive or fly on.</summary>
+    public float fuelKept = 0.25f;
+
+    /// <summary>How long a caravan stands still on its way before it is said, in steps of 250 ticks.</summary>
+    public int stuckSteps = 4;
+
+    public static PhobosWorldLineRulesDef Current => Current<PhobosWorldLineRulesDef>();
+
+    public LineWorkShares SharesOf(LineWorkKind kind) => kind switch { LineWorkKind.Lay => lay, LineWorkKind.Mend => mend, LineWorkKind.Tend => tend, _ => takeDown };
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        foreach (LineWorkShares shares in new[] { lay, mend, tend, takeDown })
+            if (shares.carry < 0f || shares.dig < 0f || shares.raise < 0f || shares.carry + shares.dig + shares.raise <= 0f) yield return "each kind of work needs shares of at least 0 that come to more than 0";
+        if (walkingSpeed <= 0f) yield return "walkingSpeed must be above 0";
+        if (fuelKept is < 0f or >= 1f) yield return "fuelKept must be from 0 to below 1";
+    }
+}

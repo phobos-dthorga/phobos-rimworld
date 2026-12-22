@@ -18,8 +18,21 @@ for it. [Back to the guide](README.md).
 1. **Research Batteries**, and build a **line transformer** (Architect, **D'thorga**; 150 steel, 3 components, Construction 5) on your power grid. It starts as **Sends power out**, up to 3,500 W.
 2. Select it and press **Plan a power line**. The world map opens. Move the mouse: the route is drawn to it, with its tiles and what it takes. Click where the line should end.
 3. **Read the window.** It says how long the line is, how many days the work takes, what would arrive with each wire, and which towns it passes. Choose a wire, or **Go on from there to another place** to steer it round something.
-4. **Send a caravan with the steel and somebody who can build**, on foot or in vehicles. Select it on the world map and press **Lay the planned line**. It walks to the line and lays it by itself, tile after tile.
+4. **Send a caravan with the steel and somebody who can build**, on foot or in vehicles. Select it on the world map and press **Lay the planned line**. It goes to the line and lays it by itself, tile after tile.
 5. **At the far end**: in a home of yours build another transformer and set it to **Takes power in**. A far radar site takes what it needs by itself. For a town, see below.
+
+**Bring machines, and it goes sooner** (Framework 0.849.0):
+
+| Machine | What it does | How much sooner a tile is laid |
+| --- | --- | --- |
+| **A truck** | Carries poles and wire along the way | Up to about 1.4 times as fast |
+| **A drill rig, or an excavator with a digging tool** | Digs the holes, and carries if it is quick enough | About 1.3 times by the digging alone |
+| **A helicopter or an Osprey** | Carries, and raises the wire | About **twice** as fast |
+
+- **They burn fuel for it**, and need their crew aboard. A machine whose tank is down to **a quarter** stops helping, so that it can still travel. The people go on by hand.
+- **Machines help** is a button on a caravan at work. Switch it off to save the fuel.
+- **Point at Stop the line work** to see how far the tile is, who helps, and why one does not.
+- **A caravan that stops on its way says why**: an empty tank, too few people to drive, too much weight, or a fault. Put it right, and it goes on by itself.
 
 **The caravan rests at night as always, and needs food for the trip.** Send it anywhere else and it leaves the line as it is; press the button again to go on. If it runs out of steel it waits there and says so.
 

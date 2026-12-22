@@ -53,7 +53,7 @@
 
   <!-- The work. -->
   <PhobosLine_WorkLay>Lay the planned line</PhobosLine_WorkLay>
-  <PhobosLine_WorkLayDesc>The caravan goes to the nearest planned piece of line and lays it, tile after tile, with the steel it carries. It rests at night as it always does, and can be stopped and go on later.</PhobosLine_WorkLayDesc>
+  <PhobosLine_WorkLayDesc>The caravan goes to the nearest planned piece of line and lays it, tile after tile, with the steel it carries. Vehicles and aircraft with it carry, dig and raise the wire if they can. It rests at night as it always does, and can be stopped and go on later.</PhobosLine_WorkLayDesc>
   <PhobosLine_WorkMend>Mend fallen lines</PhobosLine_WorkMend>
   <PhobosLine_WorkMendDesc>The caravan goes to the nearest fallen piece of line and puts it up again, then to the next.</PhobosLine_WorkMendDesc>
   <PhobosLine_WorkTend>Go over this line</PhobosLine_WorkTend>
@@ -73,6 +73,8 @@
   <PhobosLine_DoneMend>{CARAVAN} has mended the fallen power lines: {COUNT} tiles.</PhobosLine_DoneMend>
   <PhobosLine_DoneTend>{CARAVAN} has gone over the power line: {COUNT} tiles.</PhobosLine_DoneTend>
   <PhobosLine_DoneTakeDown>{CARAVAN} has taken the power line down: {COUNT} tiles.</PhobosLine_DoneTakeDown>
+  <PhobosLine_Stuck>{CARAVAN} has stopped on its way along the power line: {REASON}</PhobosLine_Stuck>
+  <PhobosLine_JobStuck>Stopped on its way along a power line: {REASON}</PhobosLine_JobStuck>
   <PhobosLine_JobGoing>On its way along a power line: {WORK}.</PhobosLine_JobGoing>
   <PhobosLine_JobHeld>Waits at a power line: {REASON}</PhobosLine_JobHeld>
   <PhobosLine_JobLay>Laying a power line: this tile {SHARE} done, {LEFT} to go.</PhobosLine_JobLay>
@@ -90,6 +92,16 @@
   <PhobosLine_FireTown>{TOWN} has had to fight it, and knows whose wire it was. Goodwill with {FACTION}: {GOODWILL}.</PhobosLine_FireTown>
   <PhobosLine_TapFoundLabel>Somebody took your power</PhobosLine_TapFoundLabel>
   <PhobosLine_TapFound>A wire that is not yours hung on the line {PLACE}: people of {FACTION} have been taking up to {WATTS}. It is off now.\n\nThey may try again, as long as the line passes close to them.</PhobosLine_TapFound>
+
+  <!-- The machines of a caravan, along a line of any kind (Framework 0.849.0). -->
+  <PhobosLines_Machines>Machines help</PhobosLines_Machines>
+  <PhobosLines_MachinesDesc>Vehicles and aircraft in this caravan help along the line: they carry, dig or raise, each what it can. That burns their fuel. One whose tank is down to {SHARE} stops helping, so that it can still travel.\n\nOff: the people do it all by hand, and no fuel is used for the work.</PhobosLines_MachinesDesc>
+  <PhobosLines_Helping>Machines: {MACHINES}. {TIMES} times as fast as by hand.</PhobosLines_Helping>
+  <PhobosLines_Idle>{MACHINE} does not help: {REASON}</PhobosLines_Idle>
+  <PhobosLines_Carries>carries</PhobosLines_Carries>
+  <PhobosLines_Digs>digs</PhobosLines_Digs>
+  <PhobosLines_Raises>raises</PhobosLines_Raises>
+  <PhobosLines_StuckMass>it carries more than it can move.</PhobosLines_StuckMass>
 
   <!-- Towns. -->
   <PhobosLine_NobodyThere>Nobody there speaks for the place.</PhobosLine_NobodyThere>

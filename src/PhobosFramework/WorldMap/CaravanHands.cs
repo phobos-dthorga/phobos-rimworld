@@ -54,6 +54,15 @@ public static class CaravanTravel
     public static Func<Caravan, bool?>? ConvoyUnderWay;
     public static Func<Caravan, PlanetTile, bool?>? SendConvoy;
 
+    /// <summary>For a convoy: why it stands though it is on its way, or null when nothing holds it (Framework 0.849.0).</summary>
+    public static Func<Caravan, string?>? ConvoyStuck;
+
+    /// <summary>Why a caravan that is on its way does not move, in the player's words (Framework 0.849.0); null while it moves, sleeps, or waits only because the player told it to.</summary>
+    public static string? Stuck(Caravan caravan) =>
+        !UnderWay(caravan) || !Halted(caravan) || caravan.NightResting ? null
+        : caravan.ImmobilizedByMass ? "PhobosLines_StuckMass".Translate().Resolve()
+        : ConvoyStuck?.Invoke(caravan);
+
     /// <summary>Whether it stands still now: halted, waiting, or asleep on its way.</summary>
     public static bool Halted(Caravan caravan) => !(ConvoyMoving?.Invoke(caravan) ?? caravan.pather is { MovingNow: true });
 

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Kit;
+using Phobos.Framework.WorldLines;
 using Phobos.Framework.WorldMap;
 using RimWorld;
 using RimWorld.Planet;
@@ -39,10 +40,10 @@ public class WorldObjectComp_PhobosPowerLines : WorldObjectComp
     }
 
     public override string CompInspectStringExtra() =>
-        parent is Caravan caravan && WorldComponent_PhobosPowerLines.Current is { Jobs.Count: > 0 } lines && LineWork.JobOf(lines, caravan) is { } job ? LineButtons.JobText(lines, job) : "";
+        parent is Caravan caravan && WorldComponent_PhobosPowerLines.Current is { Jobs.Count: > 0 } lines && lines.Works.JobOf(caravan) is { } job ? lines.Works.JobText(job) : "";
 }
 
-/// <summary>The buttons of power lines. Presentation only: <see cref="LineWork"/>, <see cref="LineRoutes"/> and <see cref="PowerTowns"/> decide.</summary>
+/// <summary>The buttons of power lines. Presentation only: <see cref="PowerLineWorks"/>, <see cref="LineRoutes"/> and <see cref="PowerTowns"/> decide.</summary>
 public static class LineButtons
 {
     public static Command_Action Open() => new()
@@ -74,37 +75,11 @@ public static class LineButtons
         return command;
     }
 
-    static Texture2D Icon(LineWorkKind kind) => kind switch { LineWorkKind.Lay => LineTextures.Lay, LineWorkKind.Mend => LineTextures.Mend, LineWorkKind.Tend => LineTextures.Tend, _ => LineTextures.TakeDown };
+    static WorldLineIcons Icons => new(LineTextures.Lay, LineTextures.Mend, LineTextures.Tend, LineTextures.TakeDown, LineTextures.Stop);
 
     public static IEnumerable<Gizmo> ForCaravan(WorldComponent_PhobosPowerLines lines, Caravan caravan)
     {
-        LineJob? busy = LineWork.JobOf(lines, caravan);
-        if (busy != null)
-            yield return new Command_Action
-            {
-                defaultLabel = "PhobosLine_Stop".Translate(),
-                defaultDesc = "PhobosLine_StopDesc".Translate(),
-                icon = LineTextures.Stop,
-                action = () => LineWork.Stop(lines, caravan),
-            };
-        foreach (LineWorkKind kind in LineWork.Open(lines))
-        {
-            if (busy?.kind == kind) continue;
-            var command = new Command_Action
-            {
-                defaultLabel = ("PhobosLine_Work" + kind).Translate(),
-                defaultDesc = ("PhobosLine_Work" + kind + "Desc").Translate(),
-                icon = Icon(kind),
-                action = () => LineWork.Begin(lines, caravan, kind),
-            };
-            if (LineWork.Refusal(lines, caravan, kind) is { } why)
-            {
-                // Going over a line is offered only where one is at hand: on any other tile it would be one more grey button.
-                if (kind == LineWorkKind.Tend) continue;
-                command.Disable(why);
-            }
-            yield return command;
-        }
+        foreach (Gizmo gizmo in WorldLineButtons.ForCaravan(lines.Works, caravan, Icons)) yield return gizmo;
         yield return Plan(lines, caravan.Tile);
         yield return Open();
         if (Find.WorldObjects.SettlementAt(caravan.Tile) is not { } town) yield break;
@@ -154,14 +129,6 @@ public static class LineButtons
     }
 
     static int Round(float watts) => Mathf.Max(250, Mathf.RoundToInt(watts / 250f) * 250);
-
-    public static string JobText(WorldComponent_PhobosPowerLines lines, LineJob job)
-    {
-        if (job.caravan!.Tile != job.stand) return "PhobosLine_JobGoing".Translate(("PhobosLine_Work" + job.kind).Translate().Named("WORK")).Resolve();
-        if (job.heldUp != null) return "PhobosLine_JobHeld".Translate(job.heldUp.Named("REASON")).Resolve();
-        float share = lines.Between(job.a, job.b) is { } span ? Mathf.Clamp01(job.done / LineWork.HoursOf(job.kind, span)) : 0f;
-        return ("PhobosLine_Job" + job.kind).Translate(share.ToStringPercent().Named("SHARE"), lines.Spans.Count(one => LineWork.Wants(job, one)).Named("LEFT")).Resolve();
-    }
 }
 
 /// <summary>

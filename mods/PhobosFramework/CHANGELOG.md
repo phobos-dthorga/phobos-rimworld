@@ -4,6 +4,29 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.849.0] - 2026-12-22 - Draft
+
+Built as slice wl-s1 of world lines (docs/development/world-lines.md), on the owner's request of 22 Dec 2026: "It really needs to make use of the vehicles, aircraft, boats,
+submersibles, etc. that are already part of the caravan". Every figure, the fuel that is kept and the switch being on at first are the agent's, for the owner to revise. The new
+button's picture is drawn by script. No setting is added, removed or given a new default.
+
+### Added
+
+- **Vehicles and aircraft help a caravan with a power line.** A truck carries, a drill rig or an excavator digs, and a helicopter or an Osprey carries and raises the wire: an Osprey's crew lays a
+  tile about twice as fast. They burn fuel for it and need their crew. One whose tank is down to a quarter stops helping, so that it can still travel. Mending, going over and taking down
+  a line go sooner too.
+- **A button, Machines help, on a caravan at work on a line.** Off, the people do it all by hand and no fuel goes into the work. It is on when a caravan begins.
+- **A caravan that stops on its way along a line says why**: an empty tank, too few people to drive, too much weight or a fault. It goes on by itself once that is put right.
+- **For modders: one engine for caravans working along anything laid across the world map.** Power lines are its first user. Its names may still change until the rest of the kit is built.
+
+### Changed
+
+- **The button that stops the line work says how far the tile is, and which machines help.**
+
+### Save compatibility
+
+- Safe both ways: a caravan at work goes on. An older version forgets that a caravan was told to work by hand.
+
 ## [0.848.3] - 2026-12-22 - Draft
 
 The owner's answer to card meter-thing-sample (22 Dec 2026: "One tick in 8, but divide further as there are further maps open, up to a
