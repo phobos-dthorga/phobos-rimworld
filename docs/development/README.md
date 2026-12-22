@@ -178,6 +178,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Vehicles at Work](vehicles-at-work-tie-ins.md) (19 Nov 2026): what we gain from it and learn from it, VW1 to VW7. VW1 to VW3 built; two faults fixed.
 - [The authors' override contract](vehicle-author-overrides.md) (13 Nov 2026): what another author can set for their vehicles. Record only.
 - [What four new mods teach us](four-mods-study-2026-11-21.md) (21 Nov 2026): Farm and Ranch, Moving Parts, Realistic Rain; LM1 to LM11. LM1, LM2 building.
+- [Mods we tie into without 1.7](mods-without-1.7-2026-12-22.md) (22 Dec 2026): who still looks after the 14, and forks. Three cards open.
 - [New mods since 23 Nov](new-mods-review-2026-12-07.md) (7 Dec 2026): checks on 20 new mods, six faults of ours (NF1 to NF6), tie-ins NM1 to NM16. Record only.
 - [Bug hunt, 11 to 14 Dec](bug-hunt-2026-12-14.md) (14 Dec 2026): 21 faults fixed, ten questions for the owner. Record only.
 - [VehicleRaid Framework tie-in](vehicleraid-tie-in.md) (8 Dec 2026): VehicleRaid with our radar, towns and radios (NM15). VR1-VR15 built but VR8.

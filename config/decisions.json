@@ -2,6 +2,84 @@
   "schemaVersion": 1,
   "decisions": [
     {
+      "id": "mw-irbm-fork",
+      "question": "InterRim Ballistic Missile has a RimWorld 1.7 fork, made with the original author's permission. What should we do about it?",
+      "context": "You play the original, last updated 30 Jun 2026. The fork (Workshop 3854506822, by 49C-10) came out on 12 Dec 2026 and its maintainer fixes faults within a day or so. It changed the close-in guns and the strike, which three of our patches and our radar and blast model hook. We cannot read it until it is on your PC. If both copies share a package ID, the game ignores one of them, so the original has to be unsubscribed while the fork is there.",
+      "options": [
+        {
+          "id": "check-first",
+          "label": "Check it, then decide",
+          "detail": "With RimWorld closed, you subscribe to the fork and tell a session. It copies the files and compares them with the original, and you go back to the original before playing. You then hear what would break and what the move needs"
+        },
+        {
+          "id": "stay",
+          "label": "Stay on the original",
+          "detail": "Nothing changes. Our three patches stay, and its other faults on 1.7 remain. Look again in about a month"
+        },
+        {
+          "id": "move",
+          "label": "Move to it now",
+          "detail": "You swap the two and a session fixes our side straight after. Until then our missile patches and radar tie-in may fail or not load. Keep a copy of your save first"
+        }
+      ],
+      "lean": "check-first",
+      "why": "The fork is where fixes will come from, but it changed the very parts we patch, and comparing the two first costs you only a subscription",
+      "from": "docs/development/mods-without-1.7-2026-12-22.md",
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "mw-trains-fork",
+      "question": "Trains of the Rim looks abandoned. Should we follow its new 1.7 continuation?",
+      "context": "The original was last updated on 26 Aug 2025 and its author is silent. The continuation (Workshop 3858574362) is three days old, marked work in progress and AI-assisted by its author's own notice, and adds a great deal: high-speed rail, handcars, train raids, station levels. Ours adds locomotive boilers and keeps steam engines running through an EMP.",
+      "options": [
+        {
+          "id": "wait",
+          "label": "Stay, look again in a month",
+          "detail": "You keep the original, which shows no error in your last two logs. We see whether the continuation settles"
+        },
+        {
+          "id": "study",
+          "label": "Study it now",
+          "detail": "A session reads its page and, once you subscribe, its files, and says what our boilers would need"
+        },
+        {
+          "id": "no",
+          "label": "Do not follow it",
+          "detail": "We tie into the original only, and drop the question"
+        }
+      ],
+      "lean": "wait",
+      "why": "It changes by the day; work against it now would soon be out of date",
+      "from": "docs/development/mods-without-1.7-2026-12-22.md",
+      "asked": "2026-12-22"
+    },
+    {
+      "id": "mw-abandoned",
+      "question": "Do Trains of the Rim and Spaceship Turret Hull count as abandoned, so that we may patch their faults ourselves?",
+      "context": "Your rule: another author's bug is theirs to fix, unless the project is abandoned; then we patch it. Neither has been updated for over a year (26 Aug and 27 Jul 2025), and neither author answers in the comments we read. No fault in either is known to us today, so this only settles what happens when one turns up.",
+      "options": [
+        {
+          "id": "both",
+          "label": "Yes, both",
+          "detail": "A fault you meet in either is ours to patch, and goes in the temporary patches register"
+        },
+        {
+          "id": "hull-only",
+          "label": "Only Spaceship Turret Hull",
+          "detail": "Trains has a continuation, so its faults wait on your answer about that"
+        },
+        {
+          "id": "neither",
+          "label": "Neither yet",
+          "detail": "We patch only faults that are extreme, as for an active project"
+        }
+      ],
+      "lean": "both",
+      "why": "Over a year of silence, and nobody to send a report to; a later update from either author would reverse it",
+      "from": "docs/development/mods-without-1.7-2026-12-22.md",
+      "asked": "2026-12-22"
+    },
+    {
       "id": "timing-scope-route",
       "question": "Should RimWorld's dev-mode timing keep its own timer, write Phobos Scope's capture files, or use Scope's recorder?",
       "context": "phobos-modkit's rules say in-game timing belongs to Phobos Scope (a recorder plus a Rust analyser with reports, before/after comparison and Perfetto timelines; only Ostranauts uses it). RimWorld has its own timer, PhobosTiming, whose log block kit 1.297.0's timing read turns into a cost line for each kind of machine (slice ms-s6.1). Player.log is overwritten at each game start, so blocks do not last. The Rust toolchain Scope pins (cargo 1.97.0) is already on your PC; only reading captures needs it. Whatever you choose waits until ms-s6's cost lines are taken. The comparison is docs/development/timing-and-phobos-scope.md.",

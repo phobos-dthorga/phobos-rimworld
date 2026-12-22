@@ -31,6 +31,10 @@ More Injuries and Medical Surgery Expanded 2 were not re-checked for this regist
   Harrier's, Hind's and Mongoose's new builds left their rearm code unchanged, so **row 6 stays**. Pipe System's `RegisterConnector` now
   skips a destroyed pipe network, which none of rows 8-11 depends on.
 
+- **InterRim Ballistic Missile has been handed on** (22 Dec 2026): an unofficial 1.7 fork, made with the original author's permission,
+  is maintained ([the review](mods-without-1.7-2026-12-22.md)). Rows 7, 16 and 32 were written for the original, which the owner
+  plays; "may be permanent in practice" holds only while they do. Whether the fork has the same faults is not known.
+
 ## Temporary: comes out when the author fixes it
 
 | # | Patch (mod, class) | Whose fault, and what | It can go when | Stands down by itself? | Report |

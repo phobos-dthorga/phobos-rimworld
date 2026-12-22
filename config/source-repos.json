@@ -572,7 +572,10 @@
         "state": "none",
         "checked": "2026-12-22"
       },
-      "checked": "2026-12-22"
+      "checked": "2026-12-22",
+      "notes": {
+        "note": "an unofficial RimWorld 1.7 fork, made with the original author's permission, is Workshop 3854506822 (22 Dec 2026)"
+      }
     },
     "killerbot.jltv": {
       "name": "GTek's Vehicles - Oshkosh L-ATV",
