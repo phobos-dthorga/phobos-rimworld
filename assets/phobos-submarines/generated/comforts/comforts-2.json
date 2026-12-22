@@ -1,0 +1,34 @@
+{
+  "file": "comforts-2.png",
+  "sha256": "f0b0408b4e00f382e0009a2a003e731cfc619a2bbc05124a301ee168244df257",
+  "date": "2026-12-23T01:34:08",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at TOP SURFACES ONLY. No perspective, no tilt.\n\nCreate FIVE ORIGINAL objects for the living space of a large steel ship, laid out in a grid of TWO ROWS, each object alone in its own cell, separated by wide bands of plain pure white. Image 1 is our approved machine building from the same game: match its camera, outline weight, shading and steel only; draw completely different things.\n\nTOP ROW, left to right: (1) PLUNGE POOL, one and a half times as long as wide: a rectangular steel-rimmed pool full of clear pale blue water with soft light ripples, a short steel ladder hooked over one long edge and a small grey pump box at one corner. (2) SAUNA, square: a small room seen from above with a flat roof of warm honey-coloured wooden planks, a short black stove pipe poking through near one corner, and a narrow door gap on one side. (3) GYM CORNER, square: on a dark rubber mat, a long rowing machine, a flat padded bench and a small rack of round black weights, all in grey steel and black.\n\nBOTTOM ROW: (4) FOREST PANEL, twice as long as wide: a long low wooden frame holding a painted landscape of green pine trees under a pale summer sky, seen from straight above as a narrow framed strip. (5) DAYLIGHT PANEL, square and small: a flat square light fitting with a thin grey steel rim and a glowing even cool-white face.\n\nMaterials: grey painted steel, honey-coloured wood, black rubber, clear blue water, cool white light, small accents of green.\n\nStyle: sprites for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, clean details, no texture noise. Not a photograph, not a 3D render, not pixel art. Each must read clearly when drawn small.\n\nNo people, floor outside the objects, walls, shadows outside the objects, text, letters, numbers, labels, logos, damage, rust, steam, fire or smoke. No perspective or tilt.",
+  "seed": 2,
+  "size": [
+    1536,
+    1024
+  ],
+  "request_file": "assets/phobos-submarines/requests/comforts-paid.json",
+  "generator": "OpenAI gpt-image-2.6-sunburst through the OpenAI image API (paid per image)",
+  "engine": "openai",
+  "model": "gpt-image-2.6-sunburst",
+  "seed_note": "an attempt number naming the file; the API takes no seed, so a rerun gives a different image",
+  "quality": "high",
+  "ai_disclosure": "Made with generative AI: OpenAI gpt-image-2.6-sunburst, prompted by the Phobos art scripts.",
+  "terms": "OpenAI Services Agreement, sections 4.1 and 4.4, as recorded in the Phobos Ostranauts repository on 2026-10-07 and summarised again on 2026-11-08: API customers own Output, OpenAI assigns any rights it has, and Output may not be unique; no use of Output to build competing models. Dated secondary records: the openai.com page refuses automated reads, so the owner confirms the current text.",
+  "asked_by": "D'thorga Companion's art and sound plugin, with the owner's own key",
+  "cost_usd": null,
+  "cost_is_estimate": true,
+  "cost_note": "what it cost is in the Companion, under what plugins did and in the month's sum",
+  "returned_size": [
+    1536,
+    1024
+  ],
+  "references": [
+    {
+      "image": "mods/PhobosFramework/Common/Textures/Phobos/Framework/GeneratorHall/Hall.png",
+      "sha256": "c2eee2929dcc7d4248d02900b9bb108ec99c564a9e2b8492c6ee3f418a3a35e1",
+      "role": "our approved machine building, the owner's pick of 16 Dec 2026, seen from straight above: match its camera, outline weight, shading and steel only; do not copy its shape or its parts"
+    }
+  ]
+}
