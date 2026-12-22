@@ -57,6 +57,8 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
     List<Thing> boats = new();
     SpaceWindowSearch? search, headingSearch;
     PlanetTile searchedFor = PlanetTile.Invalid;
+    /// <summary>Where the last search found the trial never in view: the nearest slot that would be, or null.</summary>
+    float? slotInView;
     KitMap? flat;
 
     /// <summary>The satellite being tried, while launch control is open; null until one is started.</summary>
@@ -630,19 +632,25 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         Widgets.Label(new Rect(rect.x, y + 3f, 170f, 24f), aim);
         if (Widgets.ButtonText(new Rect(rect.x + 172f, y, 32f, 24f), "-")) Aim(trial, -1);
         if (Widgets.ButtonText(new Rect(rect.x + 208f, y, 32f, 24f), "+")) Aim(trial, 1);
+        // One short line that fits beside the buttons; the whole of it in its tip.
+        var note = new Rect(rect.x + 248f, y + 3f, rect.width - 248f, 24f);
+        NamedArgument degrees = (trial.Geostationary ? trial.SlotReachDegrees : trial.InclinationDegrees).ToString("0").Named("DEGREES");
         using (new TextBlock(KitColours.Quiet))
-            Widgets.Label(new Rect(rect.x + 248f, y + 3f, rect.width - 248f, 24f), trial.Geostationary
-                ? "PhobosSatPlan_SlotReach".Translate(RadioRulesDef.Current.satelliteGeoSlotReachDegrees.ToString("0").Named("DEGREES")).Resolve()
-                : "PhobosSatPlan_Inclination".Translate(trial.InclinationDegrees.ToString("0").Named("DEGREES")).Resolve());
+            Widgets.Label(note, (trial.Geostationary ? "PhobosLaunchCtl_SlotReachShort".Translate(degrees) : "PhobosLaunchCtl_InclinationShort".Translate(degrees)).Resolve());
+        TooltipHandler.TipRegion(note, trial.Geostationary ? "PhobosSatPlan_SlotReach".Translate(degrees) : "PhobosSatPlan_Inclination".Translate(degrees));
         y += 30f;
         // What it gives the chosen place.
         if (needs.FirstOrDefault(line => line.Tile == ChosenPlace) is { } line)
         {
             string gives = (line.WantsVoice && line.VoiceTrial >= 0f ? "PhobosSatPlan_TrialAddsVoice".Translate(((line.VoiceTrial - line.Voice) * 24f).ToString("0.#").Named("HOURS")).Resolve() + " " : "")
                 + (line.WantsData && line.DataTrial >= 0f ? "PhobosSatPlan_TrialAddsData".Translate(((line.DataTrial - line.Data) * 24f).ToString("0.#").Named("HOURS")).Resolve() : "");
-            using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Color.white))
-                Widgets.Label(new Rect(rect.x, y, rect.width, 20f), (placeLabel + ": " + gives).Truncate(rect.width));
-            y += 22f;
+            // Nothing to say where it gives the place nothing: the lines under it then say why.
+            if (gives.Length > 0)
+            {
+                using (new TextBlock(GameFont.Tiny, TextAnchor.UpperLeft, Color.white))
+                    Widgets.Label(new Rect(rect.x, y, rect.width, 20f), (placeLabel + ": " + gives).Truncate(rect.width));
+                y += 22f;
+            }
         }
         y = DrawBestTime(new Rect(rect.x, y, rect.width, 60f), trial);
         DrawFlatMap(new Rect(rect.x, y, rect.width, rect.yMax - y), trial);
@@ -666,8 +674,16 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
                 trial.SetHeading(headingSearch.Heading);
                 if (Seen.Wants("radio.satellite-windows", null, "heading")) Seen.Note("radio.satellite-windows", null, "best heading " + trial.HeadingDegrees.ToString("0"), "heading");
             }
-            else if (search is { Working: true } && search.Run() && Seen.Wants("radio.satellite-windows"))
-                Seen.Note("radio.satellite-windows", null, search.Found.Count + " windows for " + placeLabel);
+            else if (search is { Working: true } && search.Run())
+            {
+                if (search.Found.Count == 0)
+                {
+                    slotInView = trial.SlotInViewOf(ChosenPlace, SlotStep);
+                    if (Seen.Wants("radio.satellite-windows", null, "never-in-view"))
+                        Seen.Note("radio.satellite-windows", null, placeLabel + " never in view, slot offered " + (slotInView?.ToString("0") ?? "none"), "never-in-view");
+                }
+                else if (Seen.Wants("radio.satellite-windows")) Seen.Note("radio.satellite-windows", null, search.Found.Count + " windows for " + placeLabel);
+            }
         }
         IReadOnlyList<LaunchWindow> found = search?.Found ?? new List<LaunchWindow>();
         long now = Find.TickManager.TicksAbs;
@@ -690,6 +706,8 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
                     window.CoveredHours.ToString("0.#").Named("COVERED"), window.GapHours.ToString("0.#").Named("GAP"), window.OwnHours.ToString("0.#").Named("OWN")).Resolve(),
                     () => trial.SetLaunch(window.Tick))).ToList()));
         }
+        // A search that has ended with nothing: the trial is never in view of the place, whenever it is launched.
+        else if (ChosenPlace.Valid && search is { Working: false } && headingSearch is not { Working: true }) y = DrawNeverInView(rect, y, trial);
         else
         {
             using (new TextBlock(KitColours.Quiet))
@@ -699,6 +717,21 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
         if (!trial.Geostationary && ChosenPlace.Valid && Widgets.ButtonText(new Rect(rect.xMax - 180f, y, 180f, 22f), "PhobosSatPlan_BestHeading".Translate()))
             headingSearch = SpaceWindowSearch.ForHeading(trial, ChosenPlace, need, stepMinutes);
         return y + 30f;
+    }
+
+    /// <summary>Says why no launch time serves the place, and what would: the nearest slot that sees it, with a button that moves it there, or another heading.</summary>
+    float DrawNeverInView(Rect rect, float y, TrialSatellite trial)
+    {
+        NamedArgument place = placeLabel.Named("PLACE");
+        string why = !trial.Geostationary ? "PhobosLaunchCtl_NeverOnHeading".Translate(place).Resolve()
+            : slotInView is { } slot ? "PhobosLaunchCtl_NeverFromSlot".Translate(place, Slot(slot).UncapitalizeFirst().Named("SLOT")).Resolve()
+            : "PhobosLaunchCtl_NeverFromAnySlot".Translate(place, trial.SlotReachDegrees.ToString("0").Named("DEGREES")).Resolve();
+        float high = Text.CalcHeight(why, rect.width);
+        Widgets.Label(new Rect(rect.x, y + 3f, rect.width, high), why);
+        y += high + 6f;
+        if (trial.Geostationary && slotInView is { } to && Widgets.ButtonText(new Rect(rect.x, y, 150f, 22f), "PhobosLaunchCtl_UseSlot".Translate()))
+            trial.Slide(to - trial.SlotDegrees);
+        return y;
     }
 
     /// <summary>The flat map, a strip of the whole planet, made as it is first shown; the satellite's and the strike's third step share it.</summary>

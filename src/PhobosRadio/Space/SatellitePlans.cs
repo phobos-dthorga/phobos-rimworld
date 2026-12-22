@@ -8,6 +8,7 @@ using Verse;
 using Phobos.Framework.Launch;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Space;
+using Phobos.Framework.WorldMap;
 
 namespace Phobos.Radio.Services;
 
@@ -49,6 +50,19 @@ public sealed class TrialSatellite : SpaceTrial
 
     /// <summary>Whether where it goes from is no longer there: its boat, its home, or the silo it is kept to.</summary>
     public bool Gone => Hull != null ? !FromTile.Valid : Home == null || !Find.Maps.Contains(Home) || Silo is { Spawned: false };
+
+    /// <summary>The slot nearest its own, in steps of so many degrees, that would stand in view of a place (Radio 0.542.1); null for a satellite that
+    /// circles, or where no slot within reach would. A few angles each: ask once, when it is wanted, not every frame.</summary>
+    public float? SlotInViewOf(PlanetTile place, float stepDegrees)
+    {
+        if (!Geostationary || !FromTile.Valid || !place.Valid || !SpaceTracks.InSpace(place) && !WorldPlaces.OnSurface(place)) return null;
+        Vector3 over = Find.WorldGrid.GetTileCenter(FromTile).normalized;
+        return SlotSearchRule.Nearest(SlotDegrees, stepDegrees, SlotReachDegrees, slot =>
+        {
+            var orbit = new SpaceOrbit(true, WorldObject_PhobosSpaceThing.GeoSlot(over, slot), default, default, HeightMetres, 0.0);
+            return (SpaceTracks.InSpace(place) ? SpaceTracks.FromOrbit(place, orbit, LapTicks, Sky) : SpaceTracks.Over(place, orbit, LapTicks, Sky)) != null;
+        });
+    }
 
     PlanetTile workedFrom = PlanetTile.Invalid;
 

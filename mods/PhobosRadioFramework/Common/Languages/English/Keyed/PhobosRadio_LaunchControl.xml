@@ -80,6 +80,13 @@
   <PhobosLaunchCtl_BestTime>Best time:</PhobosLaunchCtl_BestTime>
   <PhobosLaunchCtl_OtherTimes>Other times</PhobosLaunchCtl_OtherTimes>
   <PhobosLaunchCtl_Searching>Looking for the best times...</PhobosLaunchCtl_Searching>
+  <!-- The satellite is never in view of the place chosen. {SLOT} is PhobosSatPlan_SlotOver, _SlotEast or _SlotWest: "20 degrees east of the silo". -->
+  <PhobosLaunchCtl_NeverFromSlot>From here it is never in view of {PLACE}, whatever the launch time. The nearest position that works is {SLOT}.</PhobosLaunchCtl_NeverFromSlot>
+  <PhobosLaunchCtl_NeverFromAnySlot>It can never be in view of {PLACE}: no position within {DEGREES} degrees of the silo works. Try a satellite that circles the planet, or launch from another home.</PhobosLaunchCtl_NeverFromAnySlot>
+  <PhobosLaunchCtl_NeverOnHeading>On this heading it never passes in view of {PLACE}, whatever the launch time. Try another heading.</PhobosLaunchCtl_NeverOnHeading>
+  <PhobosLaunchCtl_UseSlot>Move it there</PhobosLaunchCtl_UseSlot>
+  <PhobosLaunchCtl_SlotReachShort>Up to {DEGREES} degrees either way</PhobosLaunchCtl_SlotReachShort>
+  <PhobosLaunchCtl_InclinationShort>Inclination {DEGREES} degrees</PhobosLaunchCtl_InclinationShort>
   <PhobosLaunchCtl_MapFitTip>Show the whole planet</PhobosLaunchCtl_MapFitTip>
   <PhobosLaunchCtl_HoldLabel>If it is not ready:</PhobosLaunchCtl_HoldLabel>
   <PhobosLaunchCtl_PlanIt>Plan it</PhobosLaunchCtl_PlanIt>

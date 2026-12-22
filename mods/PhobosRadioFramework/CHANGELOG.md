@@ -5,6 +5,22 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.542.1] - 2026-12-22 - Draft
+
+The owner's report of 22 Dec 2026: Where to went on looking for the best times when a geostationary satellite was tried for some towns. No
+setting is added, removed or given a new default.
+
+### Fixed
+
+- **Launch control no longer looks for the best times for ever.** Where a satellite would never be in view of the place you chose, it now says
+  so. For a geostationary satellite it names the nearest position that works, and **Move it there** takes it there; for any other it asks you to try
+  another heading.
+- **The note beside the heading and position buttons is no longer cut off.** It is one short line, and pointing at it shows the rest.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.542.0] - 2026-12-22 - Draft
 
 The owner's request of 22 Dec 2026: Potemkin Villager's Apache and Alligator brought in line with our other aircraft, and every third-party vehicle checked (docs/development/attack-helicopters.md). No setting is added, removed or given a new default.

@@ -2661,6 +2661,9 @@
       "and drives on once empty": [{"key": "vehicles.route-pump", "variant": "emptied"}]}},
     "539": {"parts": {"a turbine's compressor gets dirty": [{"key": "saved.vehicle-stage.compressorFouling", "variant": "0"}], "a mechanic washes it": ["saved.vehicle-service.PhobosVehicleSystem_CompressorWash"]}},
     "98": {"parts": {"the CIWS kills incoming shells": ["patches.ciws-shell"]}},
+    "2980": {"parts": {
+      "It says the satellite is never in view": [{"key": "radio.satellite-windows", "variant": "never-in-view"}]
+    }},
     "2975": {"parts": {
       "the vehicle is weighed": [{"key": "vehicles.held-mass", "detail": "Hercules_Transport", "expect": {"kilograms": "> 100"}}, {"key": "vehicles.held-mass", "detail": "C295_Transport", "expect": {"kilograms": "> 100"}}],
       "the Hold tab shows": [{"key": "vehicle.hold-tab", "variant": "other", "detail": "Hercules_Transport"}, {"key": "vehicle.hold-tab", "variant": "other", "detail": "C295_Transport"}],

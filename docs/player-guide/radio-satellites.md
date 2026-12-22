@@ -81,6 +81,8 @@ On the world map, choose **Plan a launch** in launch control (on a colony's map,
    The flat map below is a strip of the whole planet, with the trial satellite's track drawn pale.
    - **A place already covered all day says so**, naming any satellite that never sets there. A launch adds no hours there, so the times are
      ranked by the new satellite's own hours instead.
+   - **A place the satellite can never see says so.** A geostationary one stands still in the sky, so no launch time helps: it names the
+     nearest position that works, and **Move it there** takes it there. Places near the poles may have none.
 4. **When**: the launch time, how long it may be held, and **Launch at the window**. **Plan it** puts it on the timeline. **Nothing is
    launched before then**, and the trial is gone when launch control closes.
 
