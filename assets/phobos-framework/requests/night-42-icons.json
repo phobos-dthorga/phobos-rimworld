@@ -1,0 +1,745 @@
+[
+ {
+  "name": "n42-place-mine",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A grey rocky hill with a dark square tunnel mouth framed by three thick brown wooden beams, and a small iron cart heaped with orange-brown ore on two short rails in front of it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a grey rocky hill with a dark square tunnel mouth framed by three thick brown wooden beams, and a small iron cart heaped with orange-brown ore on two short rails in front of it",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4201,
+   4202,
+   4203,
+   4204
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/PlaceMine.png",
+   "why": "A picture for slice wi-s4 of D'thorga Industry (docs/development/world-industry-slice-4.md, piece 2), whose go the owner has not given. The mine. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-place-mine-tower",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A tall brown wooden tower of crossed beams with one big spoked wheel at its top, standing on a low mound of grey broken rock. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a tall brown wooden tower of crossed beams with one big spoked wheel at its top, standing on a low mound of grey broken rock",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4205,
+   4206,
+   4207,
+   4208
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/PlaceMine.png",
+   "why": "A picture for slice wi-s4 of D'thorga Industry (docs/development/world-industry-slice-4.md, piece 2), whose go the owner has not given. The mine, a second wording. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-place-farm",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A red-brown barn with a pale gambrel roof and a wide door, standing behind three thick rows of golden wheat on a strip of brown soil. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a red-brown barn with a pale gambrel roof and a wide door, standing behind three thick rows of golden wheat on a strip of brown soil",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4209,
+   4210,
+   4211,
+   4212
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/PlaceFarm.png",
+   "why": "A picture for slice wi-s4 of D'thorga Industry (docs/development/world-industry-slice-4.md, piece 2), whose go the owner has not given. The farm. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-place-mill",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small brown wooden building with a steep roof and one large wooden water wheel on its side, blue water running under the wheel, two cut logs lying in front. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small brown wooden building with a steep roof and one large wooden water wheel on its side, blue water running under the wheel, two cut logs lying in front",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4213,
+   4214,
+   4215,
+   4216
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/PlaceMill.png",
+   "why": "A picture for slice wi-s4 of D'thorga Industry (docs/development/world-industry-slice-4.md, piece 2), whose go the owner has not given. The mill, for timber and fibre. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-place-salvage-yard",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A heap of rusty scrap metal, a bent grey beam, a big cog and a crushed car body, behind a short fence of grey corrugated sheets. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a heap of rusty scrap metal, a bent grey beam, a big cog and a crushed car body, behind a short fence of grey corrugated sheets",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4217,
+   4218,
+   4219,
+   4220
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/PlaceSalvageYard.png",
+   "why": "A picture for slice wi-s4 of D'thorga Industry (docs/development/world-industry-slice-4.md, piece 2), whose go the owner has not given. The salvage yard. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-place-abandoned",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A grey rocky hill with a dark tunnel mouth whose wooden beams have broken and fallen across it, two crossed planks nailed over the opening, an empty rusty cart lying on its side. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a grey rocky hill with a dark tunnel mouth whose wooden beams have broken and fallen across it, two crossed planks nailed over the opening, an empty rusty cart lying on its side",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4221,
+   4222,
+   4223,
+   4224
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/PlaceAbandoned.png",
+   "why": "A picture for slice wi-s4 of D'thorga Industry (docs/development/world-industry-slice-4.md, piece 2), whose go the owner has not given. The abandoned place. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-place-being-built",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A square of bare brown soil with four wooden stakes joined by a pale rope, a stack of yellow planks and a small green tent. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a square of bare brown soil with four wooden stakes joined by a pale rope, a stack of yellow planks and a small green tent",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4225,
+   4226,
+   4227,
+   4228
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/PlaceBuilding.png",
+   "why": "A picture for slice wi-s4 of D'thorga Industry (docs/development/world-industry-slice-4.md, piece 2), whose go the owner has not given. A place being surveyed or built. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-fa-column-march",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Three plain white armed walkers in a line seen from the side as flat silhouettes, the first with a long rifle over the shoulder, the last with a tall pack, white and mid grey only. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "three plain white armed walkers in a line seen from the side as flat silhouettes, the first with a long rifle over the shoulder, the last with a tall pack, white and mid grey only",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4229,
+   4230,
+   4231,
+   4232
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/ColumnMarch.png",
+   "why": "Asked for by the session building slice fa-s5: a held raid walking to the colony. It ships now with the game's icon. Tinted by code, so white and mid grey only. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-fa-column-met",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A straight grey road narrowing to the top, crossed by one thick white barrier bar, with two short crossed white blades over it, white and mid grey only. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a straight grey road narrowing to the top, crossed by one thick white barrier bar, with two short crossed white blades over it, white and mid grey only",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4233,
+   4234,
+   4235,
+   4236
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/ColumnMet.png",
+   "why": "Asked for by the session building slice fa-s5: the fight with a raid met on the road. It ships now with the game's icon. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-fa-net-traffic",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Seven upright amber bars side by side on one dark ground line, the middle bars tall and the outer bars short. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "seven upright amber bars side by side on one dark ground line, the middle bars tall and the outer bars short",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4237,
+   4238,
+   4239,
+   4240
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/NetTraffic.png",
+   "why": "Ahead: nothing is built that shows it. Asked for by the session building slice fa-s9: a mark for a town's radio net in the threats list. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-ms5-hours-meter",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A round grey steel dial face with a thin steel rim and four small screws, and a small window in its lower half holding five plain white wheels on black. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a round grey steel dial face with a thin steel rim and four small screws, and a small window in its lower half holding five plain white wheels on black",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4241,
+   4242,
+   4243,
+   4244
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Machines/HoursMeter.png",
+   "why": "Ahead: nothing is built that shows it. Asked for by the session planning slice ms-s5: how long a building has worked. The owner has not chosen the idea. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-sp-kept-age",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A plain pale sheet of paper with one folded corner, and a small round clock face with two hands over its lower right corner. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a plain pale sheet of paper with one folded corner, and a small round clock face with two hands over its lower right corner",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4245,
+   4246,
+   4247,
+   4248
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "why": "Ahead: nothing is built that shows it. Asked for by the session planning slice sp-s3, for D'thorga Companion: a page showing its last answer while it reads again. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-treaty-non-aggression",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Two short swords pushed point down into a low mound of brown earth, side by side, a white ribbon tied round both. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "two short swords pushed point down into a low mound of brown earth, side by side, a white ribbon tied round both",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WarTensions.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4249,
+   4250,
+   4251,
+   4252
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Treaties/NonAggression.png",
+   "why": "Borrows a game icon today (art audit, 23 Dec 2026). PhobosTreaty_NonAggression. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-treaty-trade",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A brown wooden crate and a small sack of silver coins on the two pans of a plain brass balance scale, level with each other. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a brown wooden crate and a small sack of silver coins on the two pans of a plain brass balance scale, level with each other",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WarTensions.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4253,
+   4254,
+   4255,
+   4256
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Treaties/Trade.png",
+   "why": "Borrows a game icon today (art audit, 23 Dec 2026). PhobosTreaty_Trade. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-treaty-passage",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A pale road running through an open wooden gate between two stone posts, one post with a red flag and one with a blue flag. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a pale road running through an open wooden gate between two stone posts, one post with a red flag and one with a blue flag",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WarTensions.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4257,
+   4258,
+   4259,
+   4260
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Treaties/Passage.png",
+   "why": "Borrows a game icon today (art audit, 23 Dec 2026). PhobosTreaty_Passage. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-treaty-defence",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Two overlapping round-bottomed shields, one red and one blue, joined by a thick steel chain link. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "two overlapping round-bottomed shields, one red and one blue, joined by a thick steel chain link",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WarTensions.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4261,
+   4262,
+   4263,
+   4264
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Treaties/Defence.png",
+   "why": "Borrows a game icon today (art audit, 23 Dec 2026). PhobosTreaty_Defence. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-treaty-alliance",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Two flagpoles crossed in the middle, one red flag and one blue flag, tied together where they cross with a thick gold cord. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "two flagpoles crossed in the middle, one red flag and one blue flag, tied together where they cross with a thick gold cord",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/WarTensions.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/TreatyRecord.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4265,
+   4266,
+   4267,
+   4268
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Treaties/Alliance.png",
+   "why": "Borrows a game icon today (art audit, 23 Dec 2026). PhobosTreaty_Alliance. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-mail-road-report",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A folded paper map with a brown road drawn across it and a small red pin standing in the road. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a folded paper map with a brown road drawn across it and a small red pin standing in the road",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4269,
+   4270,
+   4271,
+   4272
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Mail/RoadReport.png",
+   "why": "Borrows a game icon today (art audit, 23 Dec 2026). PhobosRadio_RoadReport. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-mail-town-asks",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A pale envelope with a small brown wooden crate standing in front of it, the crate empty with its lid leaning on its side. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a pale envelope with a small brown wooden crate standing in front of it, the crate empty with its lid leaning on its side",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4273,
+   4274,
+   4275,
+   4276
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/Mail/TownAsks.png",
+   "why": "Borrows a game icon today (art audit, 23 Dec 2026). PhobosRadio_TownAsks. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-town-shops",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small shop front with a red and white striped awning over a wooden counter holding a loaf, a pot and a folded cloth. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small shop front with a red and white striped awning over a wooden counter holding a loaf, a pot and a folded cloth",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4277,
+   4278,
+   4279,
+   4280
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Trade/TownShops.png",
+   "why": "Borrows a game icon today (art audit, 23 Dec 2026). WorldObjectComp_PhobosTownShops. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-air-defence-hold-fire",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A dark green missile standing upright on a small launcher with a thick red bar laid across the front of it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a dark green missile standing upright on a small launcher with a thick red bar laid across the front of it",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4281,
+   4282,
+   4283,
+   4284
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/AirDefenceHoldFire.png",
+   "why": "Borrows a game icon today (art audit, 23 Dec 2026). AirDefence.HoldFireIcon. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-dock-flood",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A deep grey concrete basin seen from the front with its gate open and blue water pouring in, a thick white arrow pointing up above the water. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a deep grey concrete basin seen from the front with its gate open and blue water pouring in, a thick white arrow pointing up above the water",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4285,
+   4286,
+   4287,
+   4288
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/UI/Harbour/DockFlood.png",
+   "why": "Borrows a game icon today (art audit, 23 Dec 2026). DockIcons.Flood. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-dock-drain",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A deep grey concrete basin seen from the front with its gate shut and only a little blue water left at the bottom, a thick white arrow pointing down above it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a deep grey concrete basin seen from the front with its gate shut and only a little blue water left at the bottom, a thick white arrow pointing down above it",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4289,
+   4290,
+   4291,
+   4292
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/UI/Harbour/DockDrain.png",
+   "why": "Borrows a game icon today (art audit, 23 Dec 2026). DockIcons.Drain. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-boat-take-aboard",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A small grey boat hull seen from the side with a plank sloping up to its deck and a thick white arrow pointing up along the plank. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a small grey boat hull seen from the side with a plank sloping up to its deck and a thick white arrow pointing up along the plank",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4293,
+   4294,
+   4295,
+   4296
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFramework/Common/Textures/Phobos/Framework/UI/Launch/TakeAboard.png",
+   "why": "Borrows a game icon today (art audit, 23 Dec 2026). LaunchIcons.TakeAboard, which the code picks up by name. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-farm-paddock",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A square of green grass inside a brown wooden rail fence with its gate standing open, and one small water trough. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a square of green grass inside a brown wooden rail fence with its gate standing open, and one small water trough",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4297,
+   4298,
+   4299,
+   4300
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosFarming/Common/Textures/Phobos/Farming/UI/Paddock.png",
+   "why": "Borrows a game icon today (art audit, 23 Dec 2026). Paddocks.MachineIcon, which the code picks up by name. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-place-survey",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A brass surveyor's sighting tube on a wooden three-legged stand, planted on grey rock with a streak of orange ore. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a brass surveyor's sighting tube on a wooden three-legged stand, planted on grey rock with a streak of orange ore",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4301,
+   4302,
+   4303,
+   4304
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/UI/Survey.png",
+   "why": "A picture for slice wi-s4 of D'thorga Industry (docs/development/world-industry-slice-4.md, piece 2), whose go the owner has not given. Piece 7, the caravan's survey button. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-place-smoke",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A tall brick chimney with a thick dark grey plume of smoke bending sideways over a small green field. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a tall brick chimney with a thick dark grey plume of smoke bending sideways over a small green field",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4305,
+   4306,
+   4307,
+   4308
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/UI/Smoke.png",
+   "why": "A picture for slice wi-s4 of D'thorga Industry (docs/development/world-industry-slice-4.md, piece 2), whose go the owner has not given. Piece 8, smoke falling downwind. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-place-clean-up",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A wide broom with yellow bristles sweeping a dark grey patch off green ground, clean green left behind it. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a wide broom with yellow bristles sweeping a dark grey patch off green ground, clean green left behind it",
+  "references": [
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/CallFaction.png",
+   "mods/PhobosRadioFramework/Common/Textures/Phobos/Radio/UI/RadioLetter.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4309,
+   4310,
+   4311,
+   4312
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/UI/CleanUp.png",
+   "why": "A picture for slice wi-s4 of D'thorga Industry (docs/development/world-industry-slice-4.md, piece 2), whose go the owner has not given. Piece 8, a town cleaning up its land. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-own-hall",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A brick workshop hall with a saw-tooth roof of three glass slopes, one short chimney and a wide open door glowing orange. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a brick workshop hall with a saw-tooth roof of three glass slopes, one short chimney and a wide open door glowing orange",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4313,
+   4314,
+   4315,
+   4316
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/OwnHall.png",
+   "why": "Ahead: nothing is built that shows it. World industry slice 5, the colony's own hall (IN33). An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-quarry",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, A stepped pit cut into pale grey stone, three wide steps going down, with one big square cut block hanging from a short wooden crane. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "a stepped pit cut into pale grey stone, three wide steps going down, with one big square cut block hanging from a short wooden crane",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4317,
+   4318,
+   4319,
+   4320
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/PlaceQuarry.png",
+   "why": "Ahead: nothing is built that shows it. A further kind of place for stone and brick; slice 4 folds it into the mine. An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ },
+ {
+  "name": "n42-salt-works",
+  "engine": "klein-base",
+  "lora_comparison": false,
+  "prompt": "phobosdthorga, Three shallow square pans of pale blue water in a row with white salt heaped in a cone beside them and a wooden rake lying across. Draw it in exactly the art style of the reference images: a small game icon with a very thick near-black outline, bold simple shapes, flat cel shading and a muted palette, readable when shrunk to a thumbnail. One subject, centred, on a plain pure white background. No text, no letters, no numbers, no hands, no people.",
+  "subject": "three shallow square pans of pale blue water in a row with white salt heaped in a cone beside them and a wooden rake lying across",
+  "references": [
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/CrashSite.png",
+   "mods/PhobosFramework/Common/Textures/Phobos/Framework/World/PowerDam1.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   4321,
+   4322,
+   4323,
+   4324
+  ],
+  "lora": "phobos-private-house-v2.safetensors",
+  "art_plan": {
+   "ships_as": "mods/PhobosIndustry/Common/Textures/Phobos/Industry/World/PlaceSaltWorks.png",
+   "why": "Ahead: nothing is built that shows it. A further kind of place for chemicals on a dry lake (IN27). An icon, made locally (assets/AGENTS.md), for night 42. Candidates only: nothing is wired until the owner picks"
+  }
+ }
+]

@@ -1,13 +1,14 @@
 # World industry, slice 4: places (18 Dec 2026)
 
-**Status (18 Dec 2026):** a plan only; nothing of it is built (the owner, 18 Dec 2026: "Plan only, no building"). It plans slice 4 of
+**Status (23 Dec 2026):** a plan only; nothing of it is built, and **it waits for the owner's go**. It plans slice 4 of
 [world industry](world-industry.md#slices-proposed-a), **"Places"**: mines, farms, mills and salvage yards as places on the world map, and
-smoke (IN24, IN28 to IN32, IN42 to IN45). **It waits on slice 3** (the initiative kit and D'thorga Industry, [its plan](world-industry-slice-3.md))
-for everything, and **on slice 2** ([its plan](world-industry-slice-2.md)) for a place's goods to reach other towns. **The owner answered
-its six cards the same day** ([the owner's answers](#the-owners-answers-18-dec-2026)): five as the agent leaned, and one not: **at the cap,
-the weakest place closes for the better one**. With the first answer the owner asked for territory to fill in between towns.
+smoke (IN24, IN28 to IN32, IN42 to IN45). Planned 18 Dec 2026, when [the owner answered its six cards](#the-owners-answers-18-dec-2026);
+**checked against the built code on 23 Dec 2026**, which changed ten things
+([what the check changed](#what-the-check-of-23-dec-2026-changed)). **What it waited on is now built**: slice 3 (Industry 0.2.0, Framework
+0.860.0), slice 2's carried loads and trips (Framework 0.818.0 and 0.823.0), and territory filling in between towns (Framework 0.786.0
+and 0.791.0). Left are the owner's go, two cards (`wi4-near-share`, `wi4-smoke-fades`), and the owner's picks of the pictures.
 
-**The answer first.** Slice 4 is **nine pieces**, built in this order, after slice 3:
+**The answer first.** Slice 4 is **nine pieces**, built in this order:
 
 1. **The rule** (game-free, with tests): where a place may stand, what it gives, how it runs down, where its smoke goes.
 2. **Place kinds as Defs**: mine, farm, mill, salvage yard, and the abandoned place.
@@ -20,17 +21,15 @@ the weakest place closes for the better one**. With the first answer the owner a
 9. **Wasters' salvage** (IN44) and **what a caravan may do at a place**: see and trade [O, card `wi4-visit`].
 
 Labels: **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[C]** read in the game's code
-or ours on 18 Dec 2026; **[sum]** worked out by hand; **[I]** the agent's inference.
+or ours on 18 or 23 Dec 2026; **[sum]** worked out by hand; **[I]** the agent's inference.
 
 ## Read this first
 
-- **Nothing here is built, and it cannot start before slice 3.** A place is founded by a town's choice, and choices are slice 3's kit
-  (`PhobosInitiativeDef`, `InitiativeWorker`, `GameComponent_PhobosInitiatives`, in D'thorga Framework's `Initiatives/`, as slice 3's plan
-  names them [A, that plan's]). Place kinds, their art and the world object live in **D'thorga Industry** (`mods/PhobosIndustry`,
-  `src/PhobosIndustry`), which slice 3 starts.
-- **A place's goods reach other towns only once slice 2 is in.** Until then a place feeds its own town's sums (watch only, as slice 1 is),
-  and nothing moves a price, stock or trip. Slice 2 decides those from the town's sums; slice 4 never touches them (agreed with slice 2's
-  session, 18 Dec 2026).
+- **Nothing here is built.** A place is founded by a town's choice, through slice 3's kit (`PhobosInitiativeDef`, `InitiativeWorker`, in
+  D'thorga Framework's `Initiatives/`). Place kinds, their art and their marks on the map live in **D'thorga Industry** (`mods/PhobosIndustry`,
+  `src/PhobosIndustry`), beside its halls.
+- **Slice 2 is in, so a place's goods move prices, stock and trips from its first quadrum.** Slice 2 decides those from the town's
+  sums; slice 4 never touches them itself (agreed with slice 2's session, 18 Dec 2026).
 - **Places stand only on their faction's land** [the task, IN24]: `Territory.HolderAt(tile)` must be the town's faction. **With territory
   switched off or standing down for RimPacts** (`Territory.On` false), no place is founded at all [A]: there is no land to read, and a
   place on nobody's ground would be the very thing the rule forbids. The setting's text says so.
@@ -46,6 +45,23 @@ or ours on 18 Dec 2026; **[sum]** worked out by hand; **[I]** the agent's infere
 - **Nothing from nothing** (IN11, IN38). A place is where a town's own people work; it changes **what** the town makes, by the ground
   it stands on, not **how much** silver the world holds [O, card `wi4-output`].
 
+## What the check of 23 Dec 2026 changed
+
+Read in the built code and the game's own [C], or worked out over the owner's newest save [sum]. Each is written into its piece below.
+
+| What the plan of 18 Dec said | What is so | What the plan says now |
+| --- | --- | --- |
+| Places are saved as world objects; an uninstall step through the Framework's sweep removes them | The Framework's sweep (`CleanupService`) strips only health conditions and schedule hours; it touches no world object. The game leaves an object out of the save when its Def says `saved` is false (`WorldObjectsHolder.ExposeData`) | **Places are saved as lines** in Industry's own component, as halls are, and their marks on the map are made again after a load. Removing the mod needs no step (piece 3) |
+| Land is checked at the quadrum's pass | After a load, territory is not worked out yet (`Territory.WorkedOutAt` is -1, `HolderAt` answers nobody) and no ground sheet is kept | **Nothing is shut, passed on or founded until territory has been worked out** (pieces 3 and 4) |
+| Up to 12 sheeted tiles a look | Towns' own sheets are worked out 24 an hour, but 1 an hour with Realistic Ore Generation | Candidates are ranked by cheap facts first; **at most one new sheet a look** (piece 4) |
+| Halls and places share the 25 in 100 cap | Halls add work; places only move output | Places have **their own share**, taken only from what a town can spare (piece 5) |
+| No price named for a place | Halls cost 200, 500 and 1,000 silver; a middling town saves about 160 a quadrum | **600 silver** [A] (piece 4) |
+| A row a kind in `config/trade-stock.json` | That table is a row an item | A trader of our own, as town shops are; no row there (piece 9) |
+| "Halls pollute" is widened to places | It was never built | Slice 4 adds the setting, new (piece 8) |
+| Without Biotech, to check | `Tile.pollution` is the base game's and is saved without Biotech | One figure, with or without Biotech (piece 8) |
+| Smoke only adds up | The game takes world pollution away so slowly that any one tile's lasts about 10,000 days, 167 years | Card `wi4-smoke-fades` (piece 8) |
+| Forty places, wherever they are worth most | On the owner's save 8 of the 469 other towns are within 50 tiles of the colony, so about 0.7 of the forty would be | Card `wi4-near-share` (piece 3) |
+
 ## What slice 4 builds on [C]
 
 | Piece | Where | What slice 4 takes from it |
@@ -58,8 +74,9 @@ or ours on 18 Dec 2026; **[sum]** worked out by hand; **[I]** the agent's infere
 | Realistic Ore Generation | `WorldMap/RealisticOres.cs` | Its shares win; its own surveys and running-down, where present |
 | Places in stages | `WorldMap/SiteBuild.cs` | **Not used** for a town's place: its stages are slice 3's, by dates. Kept for your own (slice 5) |
 | A world object of ours with no map | `PowerLines/PowerStation.cs` (`WorldObject_PhobosPowerStation`) | The pattern: a Def's extension for the kind, a short saved state, nothing on the tick |
-| Slice 3's kit | `world-industry-slice-3.md` [A, not built] | Choices, scores, purses, stages, reasons kept and told; a choice's end hands over to us |
-| Slice 2's goods on the move | `world-industry-slice-2.md` [A, not built] | Deals carry a place's family onward; a lost shipment is an `IndustryShortfall` |
+| Slice 3's kit (built) | `src/PhobosFramework/Initiatives/`: `InitiativeWorker` (`Ready`, `Cost`, `Subject`, `Level`, `Why`, `WhyNot`, `StillHolds`, `Begin`, `OnStage`, `End`) | Choices, scores, purses, stages, reasons kept and told; a choice's `End` makes the place |
+| Halls (built) | `WorldMap/IndustryHalls.cs` (`IIndustryHallsKeeper`), `src/PhobosIndustry/Halls/` | The pattern to follow: Industry keeps the lines, the Framework reads them through a contract |
+| Slice 2's goods on the move (built) | `GoodsManifestRule`, `TripDemandRule` | Deals carry a place's family onward; a lost shipment is an `IndustryShortfall` |
 
 ## The pieces, in build order
 
@@ -125,9 +142,15 @@ Game-free, with tests in `tests/PhobosFramework.Rules.Tests/IndustryPlaceRuleTes
 
 `WorldObject_PhobosIndustryPlace` [A], one `WorldObjectDef` in Industry, after `WorldObject_PhobosPowerStation`'s pattern.
 
-- **Saved** (Scribe keys prefixed `PhobosIndustryPlace_`, pinned by a test as slice 3 pins its own): the kind, the owning town (its world
-  object), its faction, the stage reached and when, the deposit's size and quadrums worked, **the ore by name** (IN30), the tile's survey
-  state, and, once abandoned, the tick it was left. About 200 bytes a place [sum].
+- **Saved as a line, not as a world object** [C, after halls]: `GameComponent_PhobosPlaces` in Industry keeps one line a place: the kind, the
+  tile, the owning town, the stage reached and when, the deposit's size and quadrums worked, **the ore by name** (IN30), why it was
+  founded, and, once abandoned, the tick it was left. The world object's Def says `saved` is false, so the game never writes it; Industry makes
+  the marks again once the world is loaded. Keys are pinned by a test, as slice 3 pins its own. About 200 bytes a place [sum].
+- **What a save may still point at**: a caravan's order to visit a place, or a camera jump in a letter, refers to an object the save does
+  not hold, and loads as nothing. The arrival action keeps the **tile**, finds the place again by it, and ends quietly when there is none.
+- **A contract, `IndustryPlaces`** (Framework, `WorldMap/IndustryPlaces.cs`), beside `IndustryHalls`: what stands at a tile, a town's places
+  and what each gives, and a line for the Ledger. The economy's pass and the Ledger ask it and never name Industry; with Industry
+  absent it answers none.
 - **No work on the tick.** The game calls every world object each tick [C: `WorldObjectsHolderTick`]; ours overrides nothing there and
   carries no ticking comp. Every change happens on the quadrum's pass (piece 5) or on an event (land changes, a caravan arrives).
 - **What you see**: its icon, its name, its inspect text (kind, owner, stage, what it gives, how deep, the reason it was founded, kept
@@ -144,9 +167,15 @@ Game-free, with tests in `tests/PhobosFramework.Rules.Tests/IndustryPlaceRuleTes
   - **Told, with the reason**: "Evene closed its copper mine: Bonna's richer iron mine took its place in the world's forty." The closed
     place's town keeps the reason (IN5), and a town of yours or one you have heard from is told once in the radio log.
   - **Places over a lowered cap are not closed by this**: only a new place's founding closes one, one for one.
-- **Saves and removal**: the place is a world object of Industry's own Def, so **removing D'thorga Industry with places standing leaves
-  the game an object it cannot load**. Industry's uninstall step, through the Framework's uninstall sweep, removes every place first and
-  says how many; the README says to run it first. An older save of ours holds no places and loads unchanged.
+- **Near your home** [open, card `wi4-near-share`]. The world is wide: of the owner's 469 other towns, 1 is within 20 tiles of the
+  colony, 3 within 30, 8 within 50 and 14 within 75, the middle one 301 away [sum, distances measured straight and approximate]. Forty places spread evenly would
+  put **about one within a caravan's reach**, so most of the slice would go unseen. The lean: **a quarter of the cap (10 of 40) is
+  kept for towns within 75 tiles of a colony of yours** [A], and far towns share the other thirty. They must still
+  earn a place by the same rule; a kept spot nobody near can use stays empty. Weakest-makes-way then works within each
+  part. A colony that moves (a gravship) moves the circle; a place already standing counts where it now falls, and none closes for it.
+- **Saves and removal**: with no world object of ours in the save, **removing D'thorga Industry leaves nothing the game cannot load** but its
+  component's own lines, which the game drops with one message, as it does halls today. The towns that had places are kept by the
+  Framework as halls' towns are (`PhobosIndustry_HallTowns`). An older save of ours holds no places and loads unchanged.
 - **The save check**: `config/checks.json` gains `industry-place-on-held-land` (a standing place's tile is held by its faction, or the place
   is shut, piece 4) and `industry-place-has-town` (its town still exists, or it is abandoned), read by `query-save.py checks`.
 
@@ -158,14 +187,20 @@ One `PhobosInitiativeDef` per kind, `OpenPlace` [A], with an `InitiativeWorker` 
   its land holding ground for it (piece 1's siting). **Why not** is kept too: "would open a mine; 340 silver short", "no metal country on
   its land".
 - **Where**: **only on land the town itself holds** (`Territory.TownAt(tile)` is the town) [O, card `wi4-land`], not occupied
-  (`Territory.Occupied` false), not a tile with a settlement, site or place on it. Ground sheets are asked a few an hour, by the budget
-  the sheet already keeps (one an hour with Realistic Ore Generation); a choice whose sheets are not ready waits a quadrum and says so.
-- **Paid** from the town's purse (slice 3's `TownPurses`), one piece of work at a time (IN4). **Its stages are slice 3's**, by dates;
-  **its end spawns the place** (slice 3's suggestion: "the kit never needs to know about world objects"). Given up when its cause goes,
-  a war reaches it or its land is lost, with the reason told (IN1).
+  (`Territory.Occupied` false), not a tile with a settlement, site or place on it. **The search goes outward from the town**, at most 12
+  tiles away [A], ranking its land by facts that cost nothing (hills, biome, river, features); the best tile with no sheet yet has its
+  sheet asked for, **one a look**, and the choice waits for its next look and says so. So siting may take a few looks, and
+  costs little even with Realistic Ore Generation, whose sheets are the dear ones.
+- **What it costs**: **600 silver** [A], between a middling hall's 500 and a large one's 1,000. A middling town saves about 160 silver a
+  quadrum and holds at most two years of it (about 1,280) [sum], so it could afford one after about four quadrums of saving.
+- **Against its other choices**: a place is **one of a town's works, one at a time, at the same pace as halls** (`paced`). It is scored on the
+  scale of building a hall (at most 1), below growing a hall (2) and closing one (3). The replay says how many towns pick places over
+  halls, and the figure is set by that before anything ships.
+- **Not before land is known**: the worker's `Ready` is false until territory has been worked out since the load.
 - **When land moves** (`Territory.Changed`, or the version moving at the quadrum's pass): a place whose tile is no longer held by its
   faction **passes to the town that now holds the land**, as a town's capture does [O, card `wi4-land-lost`]; a tile held only until the
   peace shuts the place (it gives nothing) until the land returns or the peace settles it. Told once in the radio log, as broken deals are.
+  **Never judged until territory has been worked out after a load**: before that, every tile answers "nobody's", and every place would shut.
 - **Fallen town**: its places are abandoned at once (piece 6).
 
 ### 5. What a place gives (Framework sums; Signals and Society's pass)
@@ -174,14 +209,17 @@ One `PhobosInitiativeDef` per kind, `OpenPlace` [A], with an `InitiativeWorker` 
   of 8,000 silver moves up to the kind's figure (about 8 in 100 [A]) of that output into metals, at its stage's share and its depth. The
   town's total is the same, so the world holds no new silver (IN11, IN38). **The gain is the ground**: a town short of metal makes some of
   its own, and its lack (IN12) falls.
-- **Where**: `IndustryTownFacts` gains `Places`: each place's family and share, added by the pass's first step (`IndustryWorld.SumTowns`).
-  `GoodsTownRule.Makes` moves the share before the halls' cap is applied, so halls and places together stay within the 25 in 100 [A]. One sum
-  a place a quadrum.
-- **5b, beyond its town (waits on slice 2)**: a place's family is in its town's `Makes`, so slice 2's deals carry it to other towns with
+- **Taken only from what the town can spare** [A]: the families its people's own basket and its promised deals do not need. Otherwise a new
+  mine would read as a new shortage of food, and the town would open a farm to answer it. A town with nothing to spare gives less,
+  and its place says so.
+- **Where**: `IndustryTownFacts` gains `Places`: each place's family and share, read through `IndustryPlaces` by the pass's first step
+  (`SumTowns`), **after `GoodsTownRule.Makes` and before the halls run** (`HallRule.Run`), so a hall may use what a place gives the same quadrum.
+  Halls keep their own 25 in 100, for work they add; places have a cap of their own on output moved, 15 in 100 of a town [A]. One sum a place.
+- **5b, beyond its town** (slice 2's part is built): a place's family is in its town's `Makes`, so slice 2's deals carry it to other towns with
   no further code: its parties' manifests (`GoodsManifestRule`, `GoodsManifest`, slice 2's piece 4) and trips sent where deals are due
   (`TripDemandRule`, piece 5); a lost shipment is slice 2's `IndustryShortfall`. **Slice 4 adds no price, stock or trip of its own.**
-- **Watch only until slice 2**: before slice 2 is in, the place's share changes only the Ledger's Industry page and the replay.
-  `tests/test_world_industry_watch_only.py` stays true for slice 4's own code.
+- **So places move prices, stock and trips from the day they ship**, through slice 2's rules and only by them. The replay's checks below are run before the
+  figures are settled, not after.
 
 ### 6. Running down, abandoning, salvage (IN29, IN30, IN32)
 
@@ -203,27 +241,45 @@ One `PhobosInitiativeDef` per kind, `OpenPlace` [A], with an `InitiativeWorker` 
   caravan with someone of Mining 6 or more staying a day on the tile [A: the skill and the day]; **from the air**, an aircraft of
   ours or Vehicle Framework's passing over [A: read by name, optional]; **from a satellite picture**, where the satellites kit can take one
   (optional, through its own service). One button on the caravan, greyed with its reason (IN36).
-- **Saved**: the surveyed tiles, a list of tile numbers in Industry's game component. A survey of a tile never expires: the ground does
+- **Saved**: the surveyed tiles, a list of tile numbers in Industry's component. A survey of a tile never expires: the ground does
   not change (IN31 says the game decides it).
 - **With Realistic Ore Generation**, its own surveys stand in for ours (the record's rule): our button says so and opens nothing.
 
 ### 8. Smoke (IN42, IN43, IN45)
 
-- **Who smokes**: mines, mills and salvage yards, and slice 3's halls [O: "light"]. Farms do not. The setting **Halls pollute: off, light,
-  as the game's machines** (light) covers places too [A: one setting, renamed **Halls and places pollute**]; it is the record's, so the
-  owner is told of it with the build.
-- **How much**: light is a small figure on the place's tile each quadrum [A: 0.01 a quadrum at full work], so a mine dirties its own tile
-  over years, not quadrums. **Downwind** [O]: the tile's downwind neighbours take a share by `PrevailingWindRule.Downwind` of their bearing,
-  from the sheet's `WindFrom` (Planetsmith's where it has one, our latitude belts where not). A calm or a crosswind neighbour takes none.
-- **How it is written** [C, the gotcha above]: our own clamp on `Tile.pollution` and the game's `Notify_TilePollutionChanged`, never its
+- **Who smokes**: mines, mills and salvage yards, and slice 3's halls [O: "light"]. Farms do not. The setting **Halls and
+  places pollute: off, light, as the game's machines** (light) is new with this slice: slice 3 shipped its halls without smoke, and the
+  record's "Halls pollute" was never built. The owner is told of it with the build.
+- **How much**: a mine, mill or yard at full work puts out **0.01 of a tile's pollution a quadrum** [A], shared between its own tile and those downwind. **A small hall
+  0.0025, a medium 0.005, a large 0.01** [A]: at 0.01 for every hall, a town of two would be 0.80 polluted in ten years and lose 40 in
+  100 of its harvest, and a city of three would be wholly polluted and lose half [sum, from the harvest rule's 1 - 0.5 x pollution]. **Downwind** [O]: the tile's
+  downwind neighbours take a share by `PrevailingWindRule.Downwind` of their bearing, from the sheet's `WindFrom` (Planetsmith's where it
+  has one, our latitude belts where not). A calm or a crosswind neighbour takes none.
+- **Does it fade?** [open, card `wi4-smoke-fades`]. The game takes away a ten-thousandth of the world's whole pollution each day, from a run of tiles
+  starting at a random one [C, `TilePollutionComp.DoPollutionReduction`]. For any one tile that is about once in 10,000 days, or 167 years [sum], so within
+  a game **our smoke would only ever add up**. The lean: **five parts in a hundred of our own smoke fade each quadrum** [A]. Then it
+  settles instead of climbing [sum, all of it on one tile]:
+
+  | What smokes | After 10 years, no fading | Settles at, with fading | Harvest lost there |
+  | --- | --- | --- | --- |
+  | A mine, mill or yard | 0.40 | 0.20 | 10 in 100 |
+  | A town with two small halls | 0.20 | 0.10 | 5 in 100 |
+  | A city with three large halls | 1.00 (full after 8.3) | 0.60 | 30 in 100 |
+
+  **Only our own smoke fades**: Industry keeps what it put on each tile, so the game's pollution, a crashed ship's or your own is never
+  cleaned by it. When a tile holds less than we put there (you cleaned it), our figure drops to match. *The chemistry* [A, a
+  simplification]: soot and sulphur wash out within weeks to years, while lead, cadmium and arsenic stay in soil for centuries; one card option keeps a part for good.
+- **How it is written** [C, the gotcha above]: only on ground whose biome allows pollution (`PrimaryBiome.allowPollution`), with our own clamp on `Tile.pollution` and the game's `Notify_TilePollutionChanged`, never its
   flood or its messages. **A tile with a map of the player's is warned first** (the record's "told first"): once, a quadrum ahead, a
   letter saying which place and from which way; only then does the game's own `PolluteWorldAtTile` dirty that map, so its ground shows it as
-  the game would.
+  the game would. **It must go on the map**: a tile with a map has its world figure written over by the map's own total [C, `PollutionTick`].
+- **It can bring noxious haze to your home** [C]: with Biotech, the game counts pollution on the tiles **within 4 of a colony** and, from a small
+  amount up, lets noxious haze come now and then. So a place within 4 tiles of your home is warned of when it is founded, not only when
+  its smoke reaches your tile, and the setting's text says so. The game sends the haze, by its own rule; we send none.
 - **What follows, with no new code**: the living economy's harvest falls by its tile's pollution (`EconomyRule.HarvestShare`), so **a
   factory town can starve itself** (IN42), and land quality reads pollution already (`LandQualityRule`).
-- **Without Biotech** [the record: pollution needs Biotech to show]: the tile figure is still written and still read by the harvest, but
-  nothing is drawn. To check at the build whether the game keeps `Tile.pollution` without Biotech [I: the field is base-game, the drawing
-  Biotech's]; if not, Industry keeps its own figure per tile for the harvest alone.
+- **Without Biotech** the figure is the same [C]: `Tile.pollution` is the base game's and is saved; only its drawing and the haze need
+  Biotech. The harvest reads it either way.
 - **A clean-up is a choice** (IN45): a town whose harvest has fallen by a tenth to its tile's pollution may choose `CleanUp` [A: the figure],
   paid from its purse, taking a year, lowering its tile's figure by half. Told as any choice is.
 
@@ -234,7 +290,8 @@ One `PhobosInitiativeDef` per kind, `OpenPlace` [A], with an `InitiativeWorker` 
   (junkyards, stockpiles, abandoned places) [O, card `wi4-wasters`]; taking other towns' waste across hostility waits for slice 6's dealings.
 - **A caravan at a place** [O, card `wi4-visit`: "See and trade"]: **sees** it (survey, inspect), and **trades** with it as with a small settlement of its
   town's faction: the place's family only, at its town's price, from a stock by the place's output, through the game's own trade window
-  and our trade-stock rows (`config/trade-stock.json`, one row a kind). Goodwill and hostility are the town's. An abandoned place may be
+  and a trader of our own, as town shops have (`TownShopTrader`). It sells goods the game already has, so `config/trade-stock.json`,
+  a row an item, needs none. Goodwill and hostility are the town's. An abandoned place may be
   stripped for a share of its salvage, once. **Attacking a place, or walking it on a map, is slice 7.**
 
 ## Settings
@@ -244,7 +301,7 @@ Told to the owner with the build, as every setting change is (`scripts/mod-setti
 | Setting | Mod and section | Default | What it does | Label |
 | --- | --- | --- | --- | --- |
 | **Places on the world map** | D'thorga Industry, Places | 40 (0 to 100; buttons 20, 40, 80) | How many places every faction may have together. 0: none are founded | [O] |
-| **Halls and places pollute** (the record's "Halls pollute", widened) | D'thorga Industry, Smoke | Light (off, light, as the game's machines) | Whether, and how much, halls and places dirty their tile and downwind | [O] light; [A] one setting for both |
+| **Halls and places pollute** (new; the record's "Halls pollute" was never built) | D'thorga Industry, Smoke | Light (off, light, as the game's machines) | Whether, and how much, halls and places dirty their tile and downwind | [O] light; [A] one setting for both |
 | **Smoke warns before reaching your home** | D'thorga Industry, Smoke | On | The letter a quadrum before smoke falls on a tile with your map | [A] |
 
 No setting decides physics or identity; the cap is a player preference, the smoke a risk with its own switch, as the shared rule asks.
@@ -257,11 +314,12 @@ No setting decides physics or identity; the cap is a player preference, the smok
 | An older save of ours | Loads unchanged: no places, no surveys |
 | Cap lowered while playing | Places over it stay until they close by themselves; nothing new opens |
 | Territory switched off | Places stand but give nothing, shut, with the reason on their inspect text; none is founded |
-| Removing D'thorga Industry | **Run its uninstall step first**: it removes every place and says how many. Without it, the save names a world object Def that is gone |
+| Removing D'thorga Industry | Its places go with it: no world object of ours is in the save. Prices and trips go back to what towns make by themselves at the next quadrum |
+| Saved and loaded | The marks are made again from their lines; nothing is judged until territory is worked out |
 | Removing the Framework | Industry needs it; removed together |
 
-**Save growth** [sum]: 40 places at about 200 bytes, the surveyed tiles at 4 bytes each, and our own pollution figures without Biotech
-at most for the places' tiles and their downwind neighbours: under 20 KB, in a save of 372 MB.
+**Save growth** [sum]: 40 places at about 200 bytes, the surveyed tiles at 4 bytes each, and, if our smoke fades, our own part of
+each smoky tile (halls' towns and places, with their downwind neighbours: about 2,500 tiles at about 12 bytes): under 50 KB, in a save of 372 MB.
 
 ## Performance
 
@@ -272,10 +330,10 @@ at most for the places' tiles and their downwind neighbours: under 20 KB, in a s
 | --- | --- | --- |
 | Every tick, every frame, with the world map closed | Never | Nothing: no tick override, no ticking comp |
 | The world map open | Each frame, by the game | 40 icons more beside the owner's 577 world objects: the game's own drawing |
-| Siting a place | When a town's choice is scored: ordinary, every two years, so about 59 looks a quadrum, about one an in-game hour [sum: 469 towns / 8 quadrums] | Its land's tiles already sheeted, the rest asked a few an hour at the sheet's budget; at most 12 candidate tiles a look [A] |
+| Siting a place | When a town's choice is scored: ordinary, every two years, so about 59 looks a quadrum, about one an in-game hour [sum: 469 towns / 8 quadrums] | Its land within 12 tiles ranked by facts already in memory (at most about 470 tiles, each a few reads); at most one new sheet a look [A] |
 | What a place gives | The quadrum's pass, its first step | One sum a place: 40 |
 | Running down | The same pass | One subtraction a place |
-| Smoke | The same pass | A place's tile and at most its six neighbours: 280 tile writes at most, a quadrum |
+| Smoke | The same pass, spread over the hours after it [A] | Places: a tile and at most its six neighbours, 280 writes. **Halls: the larger part**, some 788 halls in the replay, so up to about 2,500 tiles. The renderer is told once a world layer, not once a tile, if the game allows it [to read at the build] |
 | Land moving | `Territory.Changed`, at most once a game hour | One `HolderAt` a place: 40 array reads |
 | A survey | On the player's order | One sheet, already kept |
 
@@ -294,9 +352,12 @@ the same rules (`IndustryPlaceRule`), before anything ships:
 | **Places founded** | By kind and faction, over the save's past; the cap reached or not, and when | `economy-replay.py totals`, a new places table |
 | **Places closed for better ones** | How many a quadrum once the cap is reached, and that none swaps back within a few years | The same table, with `--sweep` on the margin |
 | **No silver from nothing** | The world's total output with places equals it without, every quadrum | A replay check that fails the run |
-| **Hard times unchanged** | The share of towns in hard times stays where slice 1's replay has it (48 of 469 on the newest save) within a few towns | `--sweep` on the place share figure |
+| **Hard times unchanged** | The share of towns in hard times stays where slice 1's replay has it (48 of 469 when it was measured) within a few towns | `--sweep` on the place share figure |
 | **Running down** | Over 15 years of past or a run forward, mines close and abandon as their deposits say, warned four quadrums ahead | A run forward, `--set` the years |
-| **Smoke** | How much a town's harvest falls to its own and its neighbours' places, by setting (off, light, as the game's machines) | `--sweep` on the smoke figure |
+| **Smoke** | How much a town's harvest falls to its own and its neighbours' places and halls, by setting (off, light, as the game's machines), after 5, 10 and 20 years, with and without fading | `--sweep` on the smoke and fading figures |
+| **Places near home** | How many stand within 50 and 75 tiles of the colony, with and without a kept share | The places table, a distance column |
+| **Places against halls** | How many towns choose each, so that places do not crowd halls out, nor halls places | The works table, `--sweep` on the place's score and its 600 silver |
+| **No shortage made by a place** | A town's lack of any other family does not rise in the quadrum its place opens | A replay check that fails the run |
 | **Land moving** | `war-replay.py` counts how many places would have changed hands in the World War's replay | A column in its towns-changing-hands table |
 
 **A replay shows what a rule does with a history, never that it works in play** (the war replay's own warning).
@@ -316,6 +377,7 @@ Proposed for `docs/development/in-game-test-pass.md`, numbered when built, each 
 | F | **A survey**: a caravan with a miner stays a day; the tile shows its ore and years | `industry.place-surveyed` |
 | G | **Smoke falls downwind**, and the letter comes before it reaches your home's tile | `industry.place-smoke` |
 | H | **A caravan trades at a place**: only its family, at its town's price | `industry.place-trade` |
+| I | **Saved and loaded**: every place is back with its town, stage and years, none shut or passed on by the load; a caravan on its way to one still arrives | `industry.place-reloaded` |
 
 The owner's verdicts go in through `python scripts/test-pass.py apply`.
 
@@ -348,6 +410,18 @@ record](territories.md#filling-between-towns-and-factions-18-dec-2026): 86 land 
 (`war-replay.py land`), a wider join cannot fill between two factions, and TE18 (sharing each gap to the nearer town) and TE19 (enclosed
 ground and water) are answered by the owner's four `te-fill-` cards and wait for their go.
 
+## The two open cards (23 Dec 2026)
+
+In `config/decisions.json`, for D'thorga Companion's Decisions page.
+
+| Card | Question | The agent's lean, and why |
+| --- | --- | --- |
+| `wi4-near-share` | Should some of the world's 40 places be kept for towns near your colony? | **Keep 10 of 40 for towns near you**: by worth alone, about one in forty would be near enough to see, visit or trade with |
+| `wi4-smoke-fades` | Should the smoke from halls and places fade again? | **Yes, slowly**: without it our smoke only climbs, and a large factory town is wholly polluted in about eight years |
+
+**The pictures** are not a card there: the tries made in the night of 23 Dec 2026 (requests in
+`assets/phobos-framework/requests/night-42-icons.json` and `assets/phobos-sounds/requests/night-42-sounds.json`) go to the owner's Picks page.
+
 ## What another game would need
 
 The rule is game-free: places with a kind, a position, a size and an owner; a ground sheet; a land map; a wind. **A next game supplies**
@@ -358,10 +432,11 @@ farms and scrapyards around a survivor camp would fit it [A]; only the world obj
 
 | Piece | Waits on |
 | --- | --- |
-| 1, the rule | Nothing: can be built and tested first, after slice 3's go |
-| 2, 3, 4 | **Slice 3**: D'thorga Industry, the kit, purses, stages. Piece 4 also waits on **territory filling in between towns** (the owner's note with `wi4-land`) |
-| 5, its town's sums | Slice 3's pass; slice 1 (built) |
-| 5b, other towns | **Slice 2**'s pieces 4 and 5: `GoodsManifestRule` and `TripDemandRule` (the owner answered its six cards on 18 Dec 2026) |
-| 6 to 9 | Pieces 3 to 5 |
-| Art for 2 and 3 | The owner's go for the graphics card, then a card per picture |
+| 1, the rule | The owner's go for the slice |
+| 2, 3 | Piece 1; the owner's picks of the pictures before either is shown on screen |
+| 4 | Pieces 1 to 3. Slice 3's kit and territory filling in are built |
+| 5 | Piece 3. Slice 2's carried loads and trips are built |
+| 6, 7 and 9 | Pieces 3 to 5 |
+| 8 | Piece 3, and the answer to `wi4-smoke-fades` |
+| The cap's rule in piece 3 | The answer to `wi4-near-share` |
 | The recording | The owner's yes, the game saved first |

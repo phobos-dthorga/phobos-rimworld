@@ -1,0 +1,104 @@
+[
+ {
+  "name": "n42-net-busy",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   421,
+   422,
+   423,
+   424
+  ],
+  "loop": false,
+  "prompt": "A small radio speaker with several faint, thin, overlapping murmuring voices that cannot be understood, short clicks as each starts and stops, light steady hiss underneath, growing busier towards the end. Dry and clean, no music. Not loud, not alarming. Length: 6 seconds",
+  "art_plan": {
+   "group": "radio",
+   "why": "Asked for by the session building slice fa-s9: a town's radio net growing busy as it gathers. Not covered by night 41. For night 42. Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n42-net-lull",
+  "engine": "sa3-sfx",
+  "seconds": 6,
+  "seeds": [
+   421,
+   422,
+   423,
+   424
+  ],
+  "loop": false,
+  "prompt": "A small radio speaker going quiet: steady light hiss, two or three last short clicks and one faint murmur, then only thin soft hiss to the end. Dry and clean, no music. Not loud, not alarming. Length: 6 seconds",
+  "art_plan": {
+   "group": "radio",
+   "why": "Asked for by the session building slice fa-s9: the quiet after the gathering (RC21). For night 42. Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n42-worn-bearing",
+  "engine": "sa3-sfx",
+  "seconds": 8,
+  "seeds": [
+   421,
+   422,
+   423,
+   424
+  ],
+  "loop": true,
+  "prompt": "A steady electric motor hum close by indoors, with a dry metal squeal once every turn and a faint gritty rumble under it. Continuous. Dry and clean, no music. Not loud, not alarming. Length: 8 seconds",
+  "art_plan": {
+   "group": "machines",
+   "why": "Asked for by the session planning slice ms-s5: a building that sounds worn before it stops. The owner has not chosen the idea. For night 42. Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n42-water-mill",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   421,
+   422,
+   423,
+   424
+  ],
+  "loop": true,
+  "prompt": "A wooden water wheel turning slowly in a stream, water splashing off the paddles and a deep wooden creak each turn. Continuous. Dry and clean, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "industry",
+   "why": "Ahead: a mill of slice wi-s4. For night 42. Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n42-scrap-yard",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   421,
+   422,
+   423,
+   424
+  ],
+  "loop": true,
+  "prompt": "A scrap yard at work some way off: metal sheets dropped on a heap, a slow clank and scrape, light wind. Continuous. Dry and clean, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "industry",
+   "why": "Ahead: a salvage yard of slice wi-s4. For night 42. Not for the Picks page until a session builds a use for it"
+  }
+ },
+ {
+  "name": "n42-abandoned-mine",
+  "engine": "sa3-sfx",
+  "seconds": 10,
+  "seeds": [
+   421,
+   422,
+   423,
+   424
+  ],
+  "loop": true,
+  "prompt": "The mouth of an empty mine tunnel: slow hollow wind, single water drops echoing, a loose board creaking now and then. Continuous. Dry and clean, no music. Not loud, not alarming. Length: 10 seconds",
+  "art_plan": {
+   "group": "industry",
+   "why": "Ahead: an abandoned mine of slice wi-s4. For night 42. Not for the Picks page until a session builds a use for it"
+  }
+ }
+]
