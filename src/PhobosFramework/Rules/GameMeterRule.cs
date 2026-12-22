@@ -23,12 +23,33 @@ public static class GameMeterRule
 
     /// <summary>
     /// Each map's own time (Framework 0.725.0, M1 of docs/development/places-that-sleep.md): things' own ticks are timed on one game tick in
-    /// this many while a tool listens and there are two maps or more, so timing every thing costs a recording that much less; the sum is scaled
-    /// back up by the same figure (<see cref="Scaled"/>). An agent's choice, for the owner to revise (card <c>meter-thing-sample</c>): it was 4
-    /// until Framework 0.848.1, when the owner's recording of 22 Dec 2026 showed the timing itself as 9.4% of ticking. Sixteen still times about
-    /// 100 ticks in a minute's recording at the owner's usual pace, enough to tell two maps apart.
+    /// this many while a tool listens and there are two maps, so timing every thing costs a recording that much less; the sum is scaled back up by
+    /// the figure it was timed at. It was 4 until Framework 0.848.1, when the owner's recording of 22 Dec 2026 showed the timing itself as 9.4%
+    /// of ticking, and 16 in that version alone. **The owner's choice** (card <c>meter-thing-sample</c>, 22 Dec 2026: "One tick in 8, but divide
+    /// further as there are further maps open, up to a limit"), **then seven in place of eight** on the owner's second answer the same day: about
+    /// 240 timed ticks in a minute's recording at the owner's usual pace. With more maps see <see cref="ThingSampleFor"/>.
+    /// <para>Why seven and not eight: the game ticks rare things once in <see cref="RareTickTurns"/> ticks and long things once in
+    /// <see cref="LongTickTurns"/>, each in its own fixed turn. A figure that shares a factor with those (any multiple of 2 or 5) lands on the same
+    /// turns for ever, so half the rare things and most long ones would never be timed themselves. One that shares none reaches every turn.</para>
     /// </summary>
-    public const int ThingSampleEvery = 16;
+    public const int ThingSampleEvery = 7;
+
+    /// <summary>The fewest ticks timed however many maps are open: one in this many (an agent's figure, for the owner to revise).</summary>
+    public const int ThingSampleMost = 31;
+
+    /// <summary>How many turns the game's rare and long tick lists have: a thing on one ticks once in that many ticks, in its own turn.</summary>
+    public const int RareTickTurns = 250, LongTickTurns = 2000;
+
+    /// <summary>One tick in this many, by maps open from two: each shares no factor with <see cref="RareTickTurns"/> or
+    /// <see cref="LongTickTurns"/>, which the tests hold.</summary>
+    static readonly int[] sampleByMaps = { ThingSampleEvery, 13, 19, ThingSampleMost };
+
+    /// <summary>
+    /// One tick in how many is timed thing by thing with this many maps open (Framework 0.848.3, the owner's card): one in 7 with two, 13 with
+    /// three, 19 with four and 31 from five. More maps mean more things ticking, so this keeps a recording's own cost about level as maps are
+    /// added. The steps and the limit are the agent's, for the owner to revise.
+    /// </summary>
+    public static int ThingSampleFor(int maps) => sampleByMaps[System.Math.Clamp(maps - 2, 0, sampleByMaps.Length - 1)];
 
     /// <summary>How things' ticks are timed (Framework 0.848.1): not at all, all at once through the game's tick lists, or thing by thing.</summary>
     public enum ThingTiming { None, Lists, EachThing }
@@ -42,10 +63,16 @@ public static class GameMeterRule
         !listening || maps <= 0 ? ThingTiming.None : maps == 1 ? ThingTiming.Lists : ThingTiming.EachThing;
 
     /// <summary>What a sum of things' time is multiplied by to stand for every tick: 1 for the lists, which time every tick.</summary>
-    public static int ThingScale(ThingTiming timing) => timing == ThingTiming.EachThing ? ThingSampleEvery : 1;
+    public static int ThingScale(ThingTiming timing) => ThingScale(timing, ThingSampleEvery);
+
+    /// <summary>The same, for things timed on one tick in <paramref name="every"/> (<see cref="ThingSampleFor"/>).</summary>
+    public static int ThingScale(ThingTiming timing, int every) => timing == ThingTiming.EachThing && every > 0 ? every : 1;
 
     /// <summary>Whether things' ticks are timed on this game tick (<see cref="ThingSampleEvery"/>).</summary>
-    public static bool IsThingSampleTick(int tick) => tick % ThingSampleEvery == 0;
+    public static bool IsThingSampleTick(int tick) => IsThingSampleTick(tick, ThingSampleEvery);
+
+    /// <summary>Whether things' ticks are timed on this game tick, at one tick in <paramref name="every"/>.</summary>
+    public static bool IsThingSampleTick(int tick, int every) => every > 0 && tick % every == 0;
 
     /// <summary>A sum taken on one tick in <paramref name="every"/>, as the whole it stands for.</summary>
     public static double Scaled(double sampled, int every) => every > 0 ? sampled * every : 0.0;

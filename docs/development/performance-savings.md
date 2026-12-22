@@ -391,7 +391,7 @@ where else you can do optimizations from the latest recording ... many small opt
 | | Before | Now |
 | --- | --- | --- |
 | One map | A call before and after every thing's tick, on every tick; two timestamps a thing on one tick in 4 | **Nothing on a thing's tick.** The game's three tick lists (`TickList.Tick`) are timed whole: six timestamps a tick, every tick, no scaling |
-| Two maps or more | The same | The same calls, with timestamps on one tick in 16 [A, card `meter-thing-sample`] |
+| Two maps or more | The same | The same calls, with timestamps on one tick in 7 with two maps, 13 with three, 19 with four and 31 from five (Framework 0.848.3). **Thinning with more maps up to a limit is the owner's answer** to card `meter-thing-sample` (22 Dec 2026), **and so are the odd figures**, chosen over 8, 16, 24 and 32 the same day; the steps and the limit of 31 are [A]. It was one in 16 in 0.848.1 alone |
 
 - **Why the lists with one map**: timing thing by thing is only for sharing the time between maps. The "things" figure stays in the report.
   With one map it now also holds the little time the lists spend between things, and things on no map.
@@ -430,6 +430,19 @@ where else you can do optimizations from the latest recording ... many small opt
 
 **What round five saved in ordinary play** [A, from the recording, not measured again]: about 0.02 ms a tick, and about 0.2% of the main
 thread with the mail open. The large change is to recordings themselves: about 2 ms a tick.
+
+### The owner's two answers (22 Dec 2026)
+
+- **`meter-thing-sample`**: "One tick in 8, but divide further as there are further maps open, up to a limit? Would that be better, maybe?" Built as
+  asked in Framework 0.848.3 (`GameMeterRule.ThingSampleFor`). **My view, asked for** [A]: yes, it is better than one fixed figure. What a
+  recording pays grows with how many things tick, and each further map brings more of them, so thinning keeps the cost about level. Its price is
+  that a small map's figure gets rougher as maps are added: at five maps and 28 ticks a second a minute holds about 50 timed ticks. A count of
+  ticking things would follow the cost more closely than a count of maps, but it would change tick by tick; maps are steady and simple.
+  **Why 7 and not 8**: the game ticks rare things once in 250 ticks and long things once in 2,000, each in its own fixed turn. Every 8th tick
+  always lands on the same turns, so half the rare things and seven eighths of the long ones would never be timed themselves (fair on average,
+  since the timed ones are scaled up, but which are timed would hang on their IDs). A figure that is no multiple of 2 or 5 reaches every turn.
+  The old one in 4 had the same flaw. Asked by card in the session; the owner chose 7, 13, 19, 31.
+- **`measure-own-cost-rule`**: "Yes, a shared rule". It goes into phobos-modkit's `rules/`, and reaches this repository when the pin moves.
 
 ## Measuring it
 

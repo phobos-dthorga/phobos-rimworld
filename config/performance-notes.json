@@ -6,7 +6,7 @@
     },
     {
       "method": "GameMeterMaps.*",
-      "note": "Only while a tool is recording: the per-map meter's patches go in when a tool reads its counter and come out when it stops, so this is the recording's own cost and no part of ordinary play (src/PhobosFramework/Debug/GameMeterMaps.cs). Take it off our mods' share before comparing with a recording made before Framework 0.725.0. From Framework 0.848.1 it is far smaller: with one map the game's tick lists are timed whole (six timestamps a tick, nothing on each thing), and with two or more things are timed on one tick in 16, not 4; so a recording from 0.725.0 to 0.848.0 shows about 2 ms a tick here that a later one does not (docs/development/performance-savings.md, round five)."
+      "note": "Only while a tool is recording: the per-map meter's patches go in when a tool reads its counter and come out when it stops, so this is the recording's own cost and no part of ordinary play (src/PhobosFramework/Debug/GameMeterMaps.cs). Take it off our mods' share before comparing with a recording made before Framework 0.725.0. From Framework 0.848.1 it is far smaller: with one map the game's tick lists are timed whole (six timestamps a tick, nothing on each thing), and with two or more things are timed on one tick in 7 or fewer (16 in 0.848.1 alone), not 4; so a recording from 0.725.0 to 0.848.0 shows about 2 ms a tick here that a later one does not (docs/development/performance-savings.md, round five)."
     },
     {
       "method": "CompPhobosStandby.SetInUse",

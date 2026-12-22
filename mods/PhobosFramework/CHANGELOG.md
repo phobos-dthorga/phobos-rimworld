@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.848.3] - 2026-12-22 - Draft
+
+The owner's answer to card meter-thing-sample (22 Dec 2026: "One tick in 8, but divide further as there are further maps open, up to a
+limit"), and their choice the same day of 7, 13, 19 and 31 over 8, 16, 24 and 32 (docs/development/performance-savings.md, round five). The
+steps and the limit are the agent's. No setting is added, removed or given a new default.
+
+### Changed
+
+- **A performance recording times things more often with two maps, and less often as more maps are open.** One tick in 7 with two
+  maps, 13 with three, 19 with four and 31 from five, so a recording costs about the same however many maps there are. The figures are
+  chosen so that every thing that ticks only now and then gets its turn at being timed.
+
+### Save compatibility
+
+- Safe both ways: nothing is saved.
+
 ## [0.848.2] - 2026-12-22 - Draft
 
 Small savings from the owner's recording of 22 Dec 2026 (docs/development/performance-savings.md, round five). No setting is added, removed

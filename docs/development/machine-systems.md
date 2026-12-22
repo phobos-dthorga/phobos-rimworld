@@ -395,7 +395,7 @@ directly for what each call spends below it). **No new recording was made**: the
   machines that have hydraulics, at the same look, and a parked machine rests as before.
 - **The game meter** (`GameMeterMaps`) still costs about 2 ms a tick while a recording listens, and nothing when none does. **Cut in Framework
   0.848.1** (22 Dec 2026, [round five](performance-savings.md#round-five-the-recording-of-22-dec-2026)): with one map nothing is put on each thing's tick, and with
-  two or more things are timed on one tick in 16. Make ms-s6.2's recording with that version or newer.
+  two or more things are timed on one tick in 7, fewer with more maps (0.848.3). Make ms-s6.2's recording with that version or newer.
 
 #### Step 1, as built
 

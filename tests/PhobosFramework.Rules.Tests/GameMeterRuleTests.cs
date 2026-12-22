@@ -38,6 +38,41 @@ public class GameMeterRuleTests
     public void ThingsAreTimedByTheListsWithOneMap(bool listening, int maps, GameMeterRule.ThingTiming timing) =>
         Assert.Equal(timing, GameMeterRule.TimingOfThings(listening, maps));
 
+    [Theory]
+    [InlineData(1, 7)]
+    [InlineData(2, 7)]      // the owner's choice
+    [InlineData(3, 13)]     // fewer ticks for each map more
+    [InlineData(4, 19)]
+    [InlineData(5, 31)]
+    [InlineData(40, 31)]    // up to a limit
+    public void FewerTicksAreTimedAsMoreMapsAreOpen(int maps, int every) => Assert.Equal(every, GameMeterRule.ThingSampleFor(maps));
+
+    [Fact]
+    public void EverySampleFigureReachesEveryTurnOfTheRareAndLongLists()
+    {
+        static int Shared(int a, int b) => b == 0 ? a : Shared(b, a % b);
+        for (int maps = 2; maps <= 8; maps++)
+        {
+            int every = GameMeterRule.ThingSampleFor(maps);
+            Assert.Equal(1, Shared(every, GameMeterRule.RareTickTurns));
+            Assert.Equal(1, Shared(every, GameMeterRule.LongTickTurns));
+        }
+    }
+
+    [Theory]
+    [InlineData(39, 13, true)]
+    [InlineData(40, 13, false)]
+    [InlineData(42, 7, true)]
+    [InlineData(5, 0, false)]
+    public void ASampleTickFollowsItsFigure(int tick, int every, bool timed) => Assert.Equal(timed, GameMeterRule.IsThingSampleTick(tick, every));
+
+    [Fact]
+    public void ThingsAreScaledByTheFigureTheyWereTimedAt()
+    {
+        Assert.Equal(19, GameMeterRule.ThingScale(GameMeterRule.ThingTiming.EachThing, 19));
+        Assert.Equal(1, GameMeterRule.ThingScale(GameMeterRule.ThingTiming.Lists, 19));
+    }
+
     [Fact]
     public void OnlyThingByThingTimingIsScaledUp()
     {
