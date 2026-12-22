@@ -21,7 +21,8 @@
         }
       ],
       "checked": "2026-11-18",
-      "updated": "2025-06-14"
+      "updated": "2025-06-14",
+      "issues": true
     },
     "agentorange.passiveexoskeletons": {
       "name": "Passive Exoskeletons",
@@ -178,13 +179,13 @@
       "name": "RimThunder - Roaring Tiger",
       "package_id": "aoba.rimthunder.roca",
       "workshop_id": "3022258867",
-      "repository": "",
-      "found": "",
-      "confirmed": "",
-      "pushed": "",
+      "repository": "https://github.com/AobaKuma/RimThunder-Roaring-Tiger",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2025-07-13",
       "licence": "",
       "archived": false,
-      "issues": false,
+      "issues": true,
       "shipped": 0,
       "updated": "2025-07-13",
       "candidates": [
@@ -213,7 +214,8 @@
       "archived": false,
       "candidates": [],
       "checked": "2026-11-18",
-      "updated": "2026-12-12"
+      "updated": "2026-12-12",
+      "issues": true
     },
     "ceteam.combatextended": {
       "name": "Combat Extended",
@@ -227,7 +229,8 @@
       "archived": false,
       "candidates": [],
       "checked": "2026-11-18",
-      "updated": "2026-10-15"
+      "updated": "2026-10-15",
+      "issues": true
     },
     "ch4acko3.searchandrescue": {
       "name": "Search and Rescue",
@@ -247,7 +250,8 @@
         }
       ],
       "checked": "2026-11-18",
-      "updated": "2026-12-16"
+      "updated": "2026-12-16",
+      "issues": true
     },
     "changzhengcoop.power": {
       "name": "长征工业合作社——电力系统",
@@ -296,7 +300,8 @@
       "archived": false,
       "candidates": [],
       "checked": "2026-11-18",
-      "updated": "2026-10-26"
+      "updated": "2026-10-26",
+      "issues": true
     },
     "dubwise.rimatomics": {
       "name": "Dubs Rimatomics",
@@ -310,7 +315,8 @@
       "archived": false,
       "candidates": [],
       "checked": "2026-11-18",
-      "updated": "2026-10-23"
+      "updated": "2026-10-23",
+      "issues": true
     },
     "dubwise.rimefeller": {
       "name": "Rimefeller",
@@ -324,7 +330,8 @@
       "archived": false,
       "candidates": [],
       "checked": "2026-11-18",
-      "updated": "2026-10-22"
+      "updated": "2026-10-22",
+      "issues": true
     },
     "ferny.progressionwaste": {
       "name": "Progression: Waste",
@@ -449,7 +456,8 @@
         }
       ],
       "checked": "2026-11-18",
-      "updated": "2026-12-06"
+      "updated": "2026-12-06",
+      "issues": false
     },
     "juanlopez2008.lightsout": {
       "name": "LightsOut",
@@ -542,7 +550,8 @@
       "archived": false,
       "candidates": [],
       "checked": "2026-11-18",
-      "updated": "2026-06-03"
+      "updated": "2026-06-03",
+      "issues": true
     },
     "kongkim.farmableneutroamine": {
       "name": "Farmable Neutroamine",
@@ -636,7 +645,8 @@
       "archived": false,
       "candidates": [],
       "checked": "2026-11-18",
-      "updated": "2026-08-01"
+      "updated": "2026-08-01",
+      "issues": true
     },
     "mrhydralisk.glitterworldmedicineproduction": {
       "name": "Glitterworld Medicine Production",
@@ -682,7 +692,8 @@
       "archived": false,
       "candidates": [],
       "checked": "2026-11-18",
-      "updated": "2026-12-04"
+      "updated": "2026-12-04",
+      "issues": true
     },
     "ninagoblin.visitsettlements": {
       "name": "Visit Settlements",
@@ -771,7 +782,8 @@
         }
       ],
       "checked": "2026-11-18",
-      "updated": "2026-11-20"
+      "updated": "2026-11-20",
+      "issues": true
     },
     "oskarpotocki.vanillafactionsexpanded.core": {
       "name": "Vanilla Expanded Framework",
@@ -791,19 +803,20 @@
         }
       ],
       "checked": "2026-11-18",
-      "updated": "2026-12-12"
+      "updated": "2026-12-12",
+      "issues": true
     },
     "oskarpotocki.vanillavehiclesexpanded": {
       "name": "Vanilla Vehicles Expanded",
       "package_id": "oskarpotocki.vanillavehiclesexpanded",
       "workshop_id": "3014906877",
-      "repository": "",
-      "found": "",
-      "confirmed": "",
-      "pushed": "",
+      "repository": "https://github.com/Vanilla-Expanded/VanillaVehiclesExpanded",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-10-14",
       "licence": "",
       "archived": false,
-      "issues": false,
+      "issues": true,
       "shipped": 106,
       "updated": "2026-11-14",
       "candidates": [
@@ -844,13 +857,13 @@
       "name": "Vanilla Vehicles Expanded - Tier 3",
       "package_id": "oskarpotocki.vanillavehiclesexpandedtier3",
       "workshop_id": "3047892432",
-      "repository": "",
-      "found": "",
-      "confirmed": "",
-      "pushed": "",
+      "repository": "https://github.com/Vanilla-Expanded/VanillaVehiclesExpanded-Tier3",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-10-15",
       "licence": "",
       "archived": false,
-      "issues": false,
+      "issues": true,
       "shipped": 0,
       "updated": "2026-11-14",
       "candidates": [
@@ -1139,7 +1152,8 @@
         }
       ],
       "checked": "2026-11-18",
-      "updated": "2025-08-26"
+      "updated": "2025-08-26",
+      "issues": true
     },
     "rabiosus.vtolvehicle": {
       "name": "VTOL Vehicle",
@@ -1217,13 +1231,13 @@
       "name": "RimThunder - Core",
       "package_id": "rimthunder.core",
       "workshop_id": "3070495204",
-      "repository": "",
-      "found": "",
-      "confirmed": "",
-      "pushed": "",
+      "repository": "https://github.com/AobaKuma/RimThunder-Core",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-11-20",
       "licence": "",
       "archived": false,
-      "issues": false,
+      "issues": true,
       "shipped": 0,
       "updated": "2026-11-19",
       "candidates": [
@@ -1312,7 +1326,8 @@
         }
       ],
       "checked": "2026-11-18",
-      "updated": "2026-11-19"
+      "updated": "2026-11-19",
+      "issues": true
     },
     "shengchipangxieyaotuke.vehiclesatwork": {
       "name": "Vehicles at Work",
@@ -1354,7 +1369,8 @@
         }
       ],
       "checked": "2026-11-18",
-      "updated": "2026-11-18"
+      "updated": "2026-11-18",
+      "issues": true
     },
     "spdskatr.projectrimfactory": {
       "name": "Project RimFactory Revived",
@@ -1414,7 +1430,8 @@
       "archived": false,
       "candidates": [],
       "checked": "2026-11-18",
-      "updated": "2025-08-22"
+      "updated": "2025-08-22",
+      "issues": true
     },
     "turbo.rimworld.bmp1ifv": {
       "name": "turbo.rimworld.bmp1ifv",
@@ -1456,7 +1473,8 @@
         }
       ],
       "checked": "2026-11-18",
-      "updated": "2025-12-30"
+      "updated": "2025-12-30",
+      "issues": true
     },
     "vanillaexpanded.achievements": {
       "name": "vanillaexpanded.achievements",
@@ -1572,13 +1590,13 @@
       "name": "Vanilla Skills Expanded",
       "package_id": "vanillaexpanded.skills",
       "workshop_id": "3400246558",
-      "repository": "",
-      "found": "",
-      "confirmed": "",
-      "pushed": "",
+      "repository": "https://github.com/Vanilla-Expanded/VanillaSkillsExpanded",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2026-11-03",
       "licence": "",
       "archived": false,
-      "issues": false,
+      "issues": true,
       "shipped": 0,
       "updated": "2026-11-03",
       "candidates": [
@@ -1667,7 +1685,8 @@
         }
       ],
       "checked": "2026-11-18",
-      "updated": "2026-12-09"
+      "updated": "2026-12-09",
+      "issues": true
     },
     "vanillaexpanded.vfefactory": {
       "name": "Vanilla Furniture Expanded - Factory",
@@ -1781,13 +1800,13 @@
       "name": "Vanilla Plants Expanded - More Plants",
       "package_id": "vanillaexpanded.vplantsemore",
       "workshop_id": "2748889667",
-      "repository": "",
-      "found": "",
-      "confirmed": "",
-      "pushed": "",
+      "repository": "https://github.com/juanosarg/VanillaPlantsExpanded-MorePlants",
+      "found": "the author's other repositories",
+      "confirmed": "About/About.xml",
+      "pushed": "2022-07-20",
       "licence": "",
-      "archived": false,
-      "issues": false,
+      "archived": true,
+      "issues": true,
       "shipped": 0,
       "updated": "2026-10-14",
       "candidates": [
