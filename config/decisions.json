@@ -65,6 +65,64 @@
       "slices": [
         "sp-s5"
       ]
+    },
+    {
+      "id": "sp-follow-panel-turn",
+      "question": "When Companion's Follow along panel and the page you open both want to read, which goes first?",
+      "context": "The panel on the right shows what the program knows of the place your code editor is at. Its three questions take all three turns for slow readings, so just after the start a page can wait for them: Changes waited 5.6 to 6.7 s on 23 Dec 2026.",
+      "options": [
+        {
+          "id": "page-first",
+          "label": "The page",
+          "detail": "The panel's figures come a little later, but before anything read ahead"
+        },
+        {
+          "id": "one-turn",
+          "label": "The page, but for one turn",
+          "detail": "The panel asks one question at a time, so a page still has two turns at once"
+        },
+        {
+          "id": "as-now",
+          "label": "As now",
+          "detail": "Whichever asked first; a page may wait for the panel"
+        }
+      ],
+      "lean": "page-first",
+      "why": "You opened the page on purpose; the panel fills by itself",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "sp-s6"
+      ]
+    },
+    {
+      "id": "sp-pages-apart",
+      "question": "Should each Companion page's script be loaded only when you first open that page?",
+      "context": "This was the plan for a quicker start. Timed on your PC, running all the scripts takes about 0.04 s, so it would hardly show. The start's real wait is the tool kit's list of commands, 1.0 to 3.4 s, and another piece of the same slice removes that whatever you answer here.",
+      "options": [
+        {
+          "id": "not-now",
+          "label": "Not now",
+          "detail": "The whole start is timed first; it is built only if the scripts take over half a second on somebody's PC"
+        },
+        {
+          "id": "build",
+          "label": "Build it now",
+          "detail": "A smaller start file; each page's first opening loads its script, and can fail to"
+        },
+        {
+          "id": "never",
+          "label": "Never",
+          "detail": "The row is closed; only the start file's size is watched"
+        }
+      ],
+      "lean": "not-now",
+      "why": "A gain too small to see on your PC, and one more way for a page to fail; a slow PC may differ, and the timing will say",
+      "from": "docs/development/companion-speed.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "sp-s6"
+      ]
     }
   ]
 }

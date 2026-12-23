@@ -15,6 +15,9 @@ Scope) and `sp-s2.1` (the page rules), side by side.
 **`sp-s5` is planned (23 Dec 2026, rows SP20 to SP26, [in full](#sp7-the-kit-ready-before-it-is-asked-planned-23-dec-2026)), not built**: it waits on
 its card, `sp-ready-form`, and on the owner's go.
 
+**`sp-s6`, the start, is planned (23 Dec 2026, rows SP27 to SP30, [in full](#sp8-the-start-planned-23-dec-2026)), not built**: it waits on two
+cards, `sp-follow-panel-turn` and `sp-pages-apart`, and on the owner's go.
+
 This is about **how fast D'thorga Companion itself is**. How fast the *game* runs is Companion's Performance page
 (phobos-companion's `docs/performance.md`) and [performance savings](performance-savings.md).
 
@@ -107,7 +110,7 @@ switch today; Companion's gate has no speed or size check; reading ahead does no
 | SP18 | **The host's part** [A]: more pages show their last answer at once, held to the kit that made it; the same question is never run twice; an unchanged one is answered from memory | `sp-s3.5` |
 | SP19 | **The game stops noting what it has shown often enough** [O], in D'thorga Framework | `sp-s3.6` |
 | SP7 | **The kit, ready before it is asked** [A]. **Changed 23 Dec 2026**: it was a pool of workers that stay up, on one of the kit's three forms (F4). Timed, that saves about 0.1 to 0.2 s of a small reading and brings a danger of wrong answers, so the agent now leans to runs begun beforehand and used once. [In full](#sp7-the-kit-ready-before-it-is-asked-planned-23-dec-2026), as SP20 to SP26 | `sp-s5` |
-| SP8 | **Start-up** [A]: a page's script loaded when it is first opened, then quietly ahead; the manifest's key checked at most every few seconds (F6) | `sp-s6` |
+| SP8 | **The start** [A]. **Changed 23 Dec 2026**: it was pages' scripts loaded when first opened, and the manifest's key checked less often (F6). Timed, both are small, and the start waits 1.0 to 3.4 s for the manifest itself. [In full](#sp8-the-start-planned-23-dec-2026), as SP27 to SP30 | `sp-s6` |
 | SP9 | **Long lists** [A]: rows drawn only when in view, on pages SP1 shows slow to draw rather than slow to read | `sp-s7`, a sketch |
 | SP10 | **A budget in Companion's gate** [A]: the start file's size, and page-ready time on fixtures. **It warns first, and refuses a commit once the figures are steady** [O] | `sp-s8`, a sketch |
 | SP11 | **Reopen where you were** [A]: the place and each page's draft kept on disk, so a close or a power cut loses nothing. The next generation of the owner's own wish. **Yes, after kept pages, with a setting** [O] | `sp-s9`, a sketch |
@@ -115,7 +118,8 @@ switch today; Companion's gate has no speed or size check; reading ahead does no
 | SP13 | **Let go early when memory runs short** [A]: pages hold very different amounts (a 3D globe against a list), so the count is a ceiling, not a promise. The status bar's own reading of Companion's memory (`src-tauri/core/src/activity.rs` [C]) lets kept pages go before the PC is short | `sp-s2.2` |
 
 **Estimated gains [A], none measured:** SP4, going back is instant. SP7, about 0.1 to 0.2 s off a small kit run (timed 23 Dec 2026; this
-said 0.3 s, and the largest gain in the structure, which it is not). SP8 may be small on Windows, since WebView2 keeps compiled script.
+said 0.3 s, and the largest gain in the structure, which it is not). SP8, 1.0 to 3.4 s off each start, by
+keeping the manifest (timed 23 Dec 2026).
 
 ### SP1 and SP2, as built (Companion 0.208.0)
 
@@ -430,6 +434,102 @@ their own for a report or answer other questions [C].
 **Agent choices, owner to revise [A]:** used once and not again; three, and no setting for it; an hour; compiled files kept by
 Companion and not shipped in the installer.
 
+### SP8. The start (planned 23 Dec 2026)
+
+**Nothing of this is built, and `sp-s6` has no go.** Two cards wait: `sp-follow-panel-turn` and `sp-pages-apart`. Everything marked [C] was
+read or timed on 23 Dec 2026.
+
+**The answer first:** both things SP8 named turn out to be small. **The start waits for something else: one kit run, the manifest, made alone
+each time the program opens.** It took 1.0 to 3.4 s in the owner's seven timed starts, and every other kit run waited behind it. Keeping
+that answer between starts removes nearly all of it. So the plan is now four pieces, and the agent leans to leaving the page scripts as they are.
+
+#### What was timed for it [C]
+
+| What | Time | From |
+| --- | --- | --- |
+| **The manifest, first and alone** | **1.2, 1.0, 3.0, 2.2, 1.9, 1.1 and 3.4 s** | The owner's seven captured starts, 0.208.0 to 0.213.0 |
+| The window's scripts read and Home's frame drawn | About 0.15 s, of which 0.04 s is running script | The built window in Edge, without the program behind it, on the owner's PC with RimWorld running |
+| The same with the processor slowed four times | 0.8 to 1.0 s, of which 0.3 s is running script | As above |
+| The manifest's key (F6), one look | About 1.4 ms, for 258 files in 18 folders | The same walk written in Python, on the installed kit |
+| Readings by the Follow along panel, in the longest of the 0.213.0 starts | Three together, 39 to 44 s | The owner's capture |
+
+- **Home uses 547 KB of the start file's 1.61 MB** of script. The rest belongs to pages not opened, or to parts of Home not reached here.
+- **WebView2 does keep compiled script**: 35 MB of it in the program's own folder. This was an assumption until now.
+- **What no capture holds**: a start is timed from when the window chooses its first page. What comes before (the program itself, WebView2, the
+  scripts) is in no figure, so the 0.15 s above is a stand-in for it and not the program's own.
+
+#### SP27. The manifest kept between starts (`sp-s6.1`)
+
+- **Today** [C]: `whole_manifest` (`kit.rs`) keeps it in memory only, so each start asks the kit. `only_reads` needs it before any run may
+  begin, so all of them wait.
+- **Kept in one file** in Companion's data folder, written whole as its other files are, about 1 MB. It is **used only when its key matches**: the
+  kit's files (`kit_fingerprint`), the files of the games' own tools in use, the Python, and Companion's version. Anything else, a file
+  that will not read included, asks the kit as now.
+- **What it says cannot go stale under that key** [C]: two manifests made with different folders in the environment were the same throughout, and
+  it holds no path and no date.
+- **Plugins are still looked at each time**, after it is read: one switched off is refused at once, as now. The file never holds a plugin's commands.
+- **It decides which presses are allowed, so it is held strictly**: the kit's own words, never edited, and nothing else reads the file. Someone who
+  could change it could change the kit beside it, so it opens no new way in.
+- **Read from memory it is copied whole for every ask**, about 1 MB, at some hundred places in the code [C]. What that costs is not timed. The piece
+  times it first, and shares one copy if it is over a millisecond.
+- **The key is checked every time, as now.** SP8 would have checked it every few seconds, to save 1.4 ms at the price of a few seconds with an old
+  kit's list. **Dropped** [A].
+- **Proof:** a start with the file makes no `manifest` run; a changed, added or removed kit file, other tools, another Python or version, and a
+  damaged file each make one; the answer from the file and the kit's own are the same.
+
+#### SP28. The whole start timed (`sp-s6.2`)
+
+- **Two more gauges in the start's capture** [A]: from the program's beginning until its window's scripts began, and from there until the first page
+  was chosen. About's row for the start then says how long until there was a window, apart from how long until its answers were in.
+- They travel in a message the window already sends, so measuring costs nothing new.
+- **It settles SP30 with real figures**, from the owner's PC and anyone else's.
+
+#### SP29. The Follow along panel asks behind the page (`sp-s6.3`)
+
+- The panel's three questions hold all three turns for slow readings, so a page opened just after the start waits for them
+  ([what held Changes up](#what-held-changes-up-just-after-the-start-looked-at-23-dec-2026-nothing-changed)).
+- **They ask in the lane for readings ahead, at its front** [A]: never before a page, and before the start's own readings ahead, so the panel is not
+  left until last.
+- **They are not held to the Reading ahead setting** [A]: the panel is on screen, so it is not reading ahead. The host needs a word of its own for
+  this, as it refuses a reading ahead while the setting is off.
+- **They no longer count in a page's opening**, so About stops blaming Home for them. Versions before and after are not alike in this, and About says so.
+- Waits on `sp-follow-panel-turn`.
+
+#### SP30. Pages' scripts loaded when first opened (`sp-s6.4`)
+
+- **The agent leans to not building it now**: the most it could save on the owner's PC is a part of 0.04 s of script and of the reading of 1 MB,
+  and every page would gain a way to fail and a moment of nothing on its first opening.
+- **What would change that**: SP28 showing the scripts take over half a second on somebody's PC. A PC four times slower comes near it.
+- **If it is built**: each page's script loaded on its first opening, the rest one by one once Home is ready and nothing is being asked, and
+  a failure said on the page with Try again. The dialogs and the panel stay in the start file.
+- `sp-s8`'s budget watches the start file's size either way: it grew from 1.56 to 1.61 MB in a day [C].
+- Waits on `sp-pages-apart`.
+
+#### Order, and what else touches it
+
+`sp-s6.1` first: it is the gain. `sp-s6.2` may go beside it. `sp-s6.3` and `sp-s6.4` follow their cards.
+
+| Beside | What it means |
+| --- | --- |
+| `sp-s5` (the kit, ready before it is asked) | Both change `kit.rs`: **one after the other, never side by side**. SP25 makes the manifest quicker when it must be asked, and is carried by whichever slice is built first. SP22's ready runs begin once the first page is ready, so they never join the start's rush, and SP23 asks the same key before each question |
+| `sp-s8` (the budget) | Gains the window's own start as a figure |
+| `sp-s9` (reopen where you were) | Would open a page other than Home at the start: SP30, if built, then loads that page's script first |
+| `sp-s10` (quiet while playing) | Slows the lane SP29 moves the panel to, so the panel is slower while a game runs |
+
+| The four questions | Answer |
+| --- | --- |
+| What does it let the person do? | See Home fill 1 to 3 s sooner, and open a page just after the start without waiting for the panel |
+| What does it stop them doing? | Nothing |
+| How does it change the way they work? | Closing and opening Companion costs less |
+| What outside it notices? | One more file in Companion's folder; one fewer Python at each start |
+
+**Risk: low (agent's grade).** The one danger is an old list of commands allowing a press it should not, which the key covers.
+
+**What a next game needs:** nothing.
+
+**Agent choices, owner to revise [A]:** the four pieces and their order; the key checked every time; the panel at the front of the readings ahead;
+half a second as the mark for SP30.
+
 ### SP14 to SP17 and SP19, as built
 
 23 Dec 2026: `sp-s3.1` in kit 1.313.0; `sp-s3.2`, `sp-s3.3` and `sp-s3.4` in kit 1.314.0; `sp-s3.6` in D'thorga Framework 0.863.0. How each
@@ -539,7 +639,7 @@ What is easy to forget, and where each is caught.
 | G7 | Other code that looks at "the page" | SP3 |
 | G8 | Back and Forward over kept pages | SP3 |
 | G9 | Plugins, and strangers' privacy: timings hold repository names | SP3; SP1's files never leave the PC, said in phobos-companion's `docs/privacy.md` |
-| G10 | Linux: there the window is WebKitGTK, with other memory use and no WebView2 script cache [A, not checked] | Figures are measured on Windows only and say so; SP8 likely matters more there. No work now |
+| G10 | Linux: there the window is WebKitGTK, with other memory use and no WebView2 script cache [A, not checked] | Figures are measured on Windows only and say so; SP30 may matter more there, and SP28 would show it. No work now |
 | G11 | New files: where they live, who lists them, whether they are a record | SP1's files take their folder from a setting, are listed in `docs/architecture.md` and shown on Cleanup; the trend joins the records copy, since it cannot be made again |
 | G12 | Time alone will not rank the slices | SP1's full table |
 | G13 | Three repositories, one order: the kit first, then the pin, then Companion | Pieces split by repository in the list |

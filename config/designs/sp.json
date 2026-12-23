@@ -215,14 +215,55 @@
     },
     {
       "id": "sp-s6",
-      "name": "Start-up: pages loaded when first opened, then quietly ahead; the manifest's key checked less often",
+      "name": "The start: the manifest kept between starts, the whole start timed, and the Follow along panel behind the page",
       "state": "firm",
       "go": "waits",
       "after": ["sp-s1"],
-      "rows": ["SP8"],
-      "touches": [
-        {"repository": "phobos-companion", "path": "src/App.svelte"},
-        {"repository": "phobos-companion", "path": "src-tauri/core/src/kit.rs"}
+      "rows": ["SP8", "SP27", "SP28", "SP29", "SP30"],
+      "pieces": [
+        {
+          "id": "sp-s6.1",
+          "name": "The manifest kept between starts, used only while the kit, the games' tools, the Python and Companion are the ones that made it",
+          "rows": ["SP27"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src-tauri/core/src/kit.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/core/src/tests/kit.rs"},
+            {"repository": "phobos-companion", "path": "docs/architecture.md"}
+          ]
+        },
+        {
+          "id": "sp-s6.2",
+          "name": "The whole start timed: until there is a window, and until its first page is chosen",
+          "rows": ["SP28"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src-tauri/core/src/page_times.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"},
+            {"repository": "phobos-companion", "path": "src/lib/shell/openings.ts"},
+            {"repository": "phobos-companion", "path": "src/lib/about/"},
+            {"repository": "phobos-companion", "path": "locales/"}
+          ]
+        },
+        {
+          "id": "sp-s6.3",
+          "name": "The Follow along panel asks behind the page, and no longer counts in a page's opening",
+          "rows": ["SP29"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src-tauri/core/src/lanes.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"},
+            {"repository": "phobos-companion", "path": "src/lib/editors/FollowAlong.svelte"},
+            {"repository": "phobos-companion", "path": "src/lib/connections/"},
+            {"repository": "phobos-companion", "path": "src/lib/shell/openings.ts"}
+          ]
+        },
+        {
+          "id": "sp-s6.4",
+          "name": "Pages' scripts loaded when first opened, only if the owner's card says so",
+          "rows": ["SP30"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/App.svelte"},
+            {"repository": "phobos-companion", "path": "src/lib/shell/PageFrame.svelte"}
+          ]
+        }
       ]
     },
     {
