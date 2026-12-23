@@ -1,6 +1,6 @@
 # Launch control: one screen for every launcher (20 Dec 2026)
 
-**Status (22 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)). `lc-s5`, the screen itself, is built too (22 Dec 2026, Framework 0.847.0, Radio 0.538.0; [as built](#lc-s5-as-built)), and the satellite planner with it is gone; `lc-s6`, strikes and defence on it, is built the same day (Framework 0.850.0, Radio 0.539.0; [as built](#lc-s6-as-built)); the later slices say below how far each is. **`lc-s9`, filters, is built** the same day (Framework 0.851.0, Radio 0.540.0; [as built](#lc-s9-as-built)), and so is **`lc-s7`, the boat's page** (Framework 0.852.0, Radio 0.541.0; [as built](#lc-s7-as-built)). Rows LC1 to LC58, nine slices (`lc-s1` to `lc-s9`) in
+**Status (22 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)). `lc-s5`, the screen itself, is built too (22 Dec 2026, Framework 0.847.0, Radio 0.538.0; [as built](#lc-s5-as-built)), and the satellite planner with it is gone; `lc-s6`, strikes and defence on it, is built the same day (Framework 0.850.0, Radio 0.539.0; [as built](#lc-s6-as-built)); the later slices say below how far each is. **`lc-s9`, filters, is built** the same day (Framework 0.851.0, Radio 0.540.0; [as built](#lc-s9-as-built)), and so is **`lc-s7`, the boat's page** (Framework 0.852.0, Radio 0.541.0; [as built](#lc-s7-as-built)). **Designed on 23 Dec 2026 and not built: [Part H, reading the screen](#part-h-reading-the-screen-lc-s10-lc-s11-lc-s12)** (LC59 to LC86, slices `lc-s10` to `lc-s12`), after the owner found Plan a launch's steps confusing taken together; **the owner answered its nine cards the same day** ([their answers](#reading-the-owners-answers-23-dec-2026)): six as leaned, and three that rewrote rows (LC65, LC72, LC76). Each of its slices waits on a go. Rows LC1 to LC86, twelve slices (`lc-s1` to `lc-s12`) in
 `config/designs/lc.json`. **The owner answered all fifteen cards the same day** ([their answers](#the-owners-answers-to-the-cards)), and
 each slice's plan asks its own cards since. Every slice waits on a go, and each build is its own session. The first slice, `lc-s1`, is a fix for a fault the owner met in play and can go ahead of everything else.
 **`lc-s1` planned the same day** ([its plan](#lc-s1-planned)): the likely cause of the wrong package was found in the code (LC6), a row
@@ -1189,6 +1189,206 @@ So the flat map's lines were 85% of the panel's cost, and they are what LC53 tur
 
 **What a next game would need.** `OrbitFilterRule` knows no game: it asks five facts of each thing. The rest is RimWorld's world and window.
 
+### Part H. Reading the screen (`lc-s10`, `lc-s11`, `lc-s12`)
+
+Designed on 23 Dec 2026; **nothing in it is built**. The owner answered its nine cards the same day
+([their answers](#reading-the-owners-answers-23-dec-2026)), so each slice waits on a go alone. The owner, that day, with three
+pictures of **Plan a launch** (What for, Where to, When) from their game: "I feel these three windows, particularly when used in regard
+to each other, are quite confusing to the end-user, even to someone like me who is quite technical and has an intensive university
+education at that. What can we do to, maybe not take away from the information that is displayed, because I love how it looks
+currently, but help the end-user understand better what is there and how it works in relevance to each other and the next and
+following windows?" [O]. They asked for "a research and record purview" [O], then whether the plan had the other designs and their
+handoffs in mind, whether any of those must change, and to "think several generations ahead" [O].
+
+#### Reading: read this first
+
+- **Nothing is taken away** [O]. Every row adds a heading, a word, a key, an answer or a link. No figure, lane, button or map leaves.
+- **The centre of the confusion: two different things look like one** [code]. The block under the timeline is a launch **already
+  planned**; the steps under it plan a **new** one. Neither has a heading, and the last step shows the planned launch's own two
+  buttons again ("Launch at the window", "Hold up to 6 h").
+- **The steps hold answers and show none** [code]. A step turns green because it is earlier than the one shown, not because it was
+  answered (`KitSteps.List`). The place, the satellite and the heading chosen are written nowhere on the steps.
+- **Two steps disagree without a word** [code]. **Where to** says "Best time: in 9.5 h"; **When** says "Launch in 24 h". The one link
+  between them is a button called "Try it".
+- **No new setting and nothing new in a save** [A], but for LC78's draft, which is kept only while the game runs.
+- **The words change, so every text with the old words changes with them** (LC82), found with the words tool, never by eye.
+- **The words follow the display mode** [O] (LC65): Plain, Operator or Engineer, the Radio's setting that is there already
+  ("Display mode", Plain by default [code]). Within one mode, one thing still has one name.
+- **A kind of satellite is told by a letter and a shape, never by colour alone** [O] (LC76), so a player who mixes up letters
+  still has the shape.
+
+#### Reading: what confuses, and why
+
+From the owner's three pictures against `src/PhobosRadio/Space/Window_LaunchControl.cs` [code], unless another file is named.
+
+| # | What confuses | Why |
+| --- | --- | --- |
+| 1 | The planned launch and the new launch read as one thing, and the same two buttons stand in both | `DrawChosen` and `DrawWhen` draw the same switch and the same hold button; no band has a heading |
+| 2 | Green steps with no answers on them | `KitSteps.List` (`src/PhobosFramework/Kit/KitSteps.cs`): a step before the one shown is green |
+| 3 | "Best time: in 9.5 h", then "Launch in 24 h" | "Try it" (`PhobosSatPlan_UseWindow`) sets the launch time and does not say so; **When** shows the time with no word on where it came from |
+| 4 | "Thehatvix: data +0 h" over "3.9 h a day covered ... this one alone 1 h" | The first figure is for the time now set, the second for the best time; neither says which. **Read from the code, not yet confirmed in play** [A] |
+| 5 | One thing with four names: window, best time, launch time, trial; and "plan" for a place and for a launch | `PhobosRadio_Satellites.xml`, `PhobosRadio_LaunchControl.xml` |
+| 6 | The timeline has no key, and its two most useful lanes are out of sight | `LaunchTimeline.Read` puts **Launches** and **Over PLACE** first, in the same scroll as every satellite; six lanes show (`LanesShown`), and the picture starts at DO-13 |
+| 7 | The flat map has no key, over an empty black foot | `FlatMap.Draw` passes no key; `KitMap.Draw` takes one already (the kit gallery's sample uses it) |
+| 8 | The figures wanted most are cut: "Next window in ...", "Data: 24 h a day, longest gap 0 h With the ..." | The planned launch's line is cut to one line; a need's figure and the trial's share one 18 px line |
+| 9 | Nothing answers "what am I looking at?" | No page of the in-game guide is about the screen, and a window has no way to open one |
+
+#### Reading: what it builds
+
+All [A] unless marked, for the owner to revise. The words in quotes are proposals. Rows the owner's answers of 23 Dec 2026
+settled or rewrote are marked [O].
+
+| # | Row | What it is |
+| --- | --- | --- |
+| LC59 | **Three bands, each named** [O, card `lc-read-top-band`: headings only, nothing folded away] | A small heading on each: "In orbit and planned, next 1 day", "Planned launch 1 of 1", "New launch (not planned yet)" |
+| LC60 | **The new launch shows on the timeline** | A pale mark at its time on the **Launches** lane, labelled "new", beside its pale cover that is already there. The bottom band is then seen to feed the top |
+| LC61 | **After Plan it** | The new plan becomes the one chosen in the middle band, and the steps say "Planned. It is above." |
+| LC62 | **A step shows its answer** | Under each step's name, in small text: "Thehatvix (town)", "Mail satellite, silo 5", "Heading 45", "In 24 h, wait up to 6 h". Green then means answered. A new overload of `KitSteps.List`; the old one stays as it is, since the kit's names are promised |
+| LC63 | **The plan as one sentence** | The last step opens with the whole plan in words, built as the planned launch's line is, above **Plan it** |
+| LC64 | **Back and Next** | At the foot of each step; Next greyed with its reason ("Choose what to launch first") |
+| LC65 | **One name for one thing, in the words of the display mode** [O, card `lc-read-words`; rewritten 23 Dec 2026] | The owner: "Perhaps we change the language according to whether the end-user has chosen Plain, Operator, or Engineer, in the relevant areas?" [O]. So each thing has one name **in each mode**: plain words in Plain, the trade's words in Engineer, and Operator between. Only the words that name a term change; a button that names no term reads the same in all three. The names live in LC83's one table, so no text holds a word of its own. [The word table](#reading-the-words) |
+| LC66 | **A figure names its time** | "At the time set (in 24 h): data +0 h for Thehatvix", and "Best time: in 9.5 h ..." |
+| LC67 | **When says where its time came from** [O, card `lc-read-best-time`] | **A new launch takes the best time by itself until the player moves it** [O]. Then "Launch in 9.5 h (the best time for Thehatvix)"; once moved, "in 24 h (the best time is in 9.5 h)" with a button that takes it back |
+| LC68 | **The timeline's key** | **Launches** and **Over PLACE** stay above the scrolling lanes; a line "Passes over Thehatvix" heads the satellites; one line of key for the kinds shown, in the filter's colours (LC51); "now" at the left edge |
+| LC69 | **The flat map's key** | In its foot: this launch's track, satellites by kind, homes, places that want cover |
+| LC70 | **No figure is ever cut** | As LC58 did for the best time: the planned launch's line wraps; each need has a line of its own. A name may be shortened, a figure never |
+| LC71 | **Two column heads in What for** | "Now" and "With this launch", over the figures |
+| LC72 | **A page that explains the screen** [O, cards `lc-read-help`, `ig-window-page`] | A "?" on the panel's title opens a new page of the in-game guide, "Reading launch control"; the player guide's satellite chapter gets the same walk. No strip on first open [O]. It waits on [the guide's row](in-game-guide.md#a-window-names-its-page-23-dec-2026) IG16, which every window of ours may use [O]. **The owner had not known the guide was there** [O], so the "?" carries a tip that names it ("Opens the D'thorga Guide at this screen"), and the guide's record gains [rows to make it easy to find](in-game-guide.md#easy-to-find-23-dec-2026), IG17 to IG21 |
+| LC73 | **The strike's steps and the boat's page too** | Every row above, in `Window_LaunchControl.Strike.cs` and `.Boat.cs`: they share the steps and the switch, so satellites alone would leave two of three flows as they are |
+| LC74 | **It still fits** | A height budget at 420 px (LC17) and on a 1920 by 1080 screen, so the flat map is never squeezed out (under 80 px it is not drawn today [code]). Pictures taken at both sizes |
+| LC75 | **The keys are shown** | A quiet line at the panel's foot for the step shown: "Tab: next step. Arrows: turn the heading. Enter: plan". They work today and nothing says so [code] |
+| LC76 | **Never colour alone: a letter and a shape** [O, card `lc-read-colour`; rewritten 23 Dec 2026] | The owner: "Maybe both a letter for each kind and additionally a shape to further help those who are dyslexic?" [O]. Each kind of satellite has **one mark: a shape with its letter inside**, in the kind's colour. [How the mark is drawn](#reading-the-mark-of-a-kind). An amber or green edge carries a word |
+| LC77 | **Larger things to press** | The 28 by 20 px "<" and ">" and the 18 px switches grow to the kit's ordinary button height |
+| LC78 | **The draft survives closing the panel** | The new launch is kept while the game runs, never saved. Today it lives in the window, and closing it loses every answer [code] |
+| LC79 | **A figure says why and what for** | "data +0 h" says why (already covered then, or never in view). **Talk**, **Data** and **Pictures down** each have one tip saying what the colony gains from the hours |
+| LC80 | **First and empty states** | With no silo, no satellite or no place chosen, each band says the one next thing to do |
+| LC81 | **One sentence at the top** | "1 launch planned, in 9 h. Thehatvix has no cover." The answer first, the detail under it |
+| LC82 | **The words change everywhere at once** | In every display mode (LC65): each text takes its term from LC83's table, so a letter or an alert uses the word the screen uses. Letters, alerts, the silo's inspect text and buttons, the world tab, the satellite's pane, the passes window, both guides and first steps, found with `words list --shown-by`. Workshop pictures that show the old words are flagged by `workshop-cards check` and drawn again |
+| LC83 | **A term is defined once** [O, card `lc-read-terms`: one table, read by all three] | Heading, inclination, footprint, longest gap, slot, and LC65's words: one table feeds the tips, the guide page and the display modes (Plain may leave inclination out). **Each term holds its name in each mode and one explanation** [A, from the owner's answer to `lc-read-words`]; a term's tip says its other names ("Engineers call this the launch window"), so a player who changes mode, or reads a guide written in another, is not lost. A kit piece, `KitTerms`, with no game in it. **LC65's words need the table's lookup, so that much of it is built with `lc-s10`**; the tips, the guide page's list and the rest stay in `lc-s11` |
+| LC84 | **A kind of mission supplies its own answers** | Its step answers, its sentence and its key entries come from the kind's worker, with a default; the Satellite and Strike choice becomes a strip that takes a third. So another author's launcher, the anti-satellite launcher and LC45's campaigns arrive readable |
+| LC85 | **Cut text reports itself** (a sketch) | With dev mode on, the kit's text helper notes each label it had to cut, and a report lists them by window. No game in it: a next game's text helper calls the same note |
+| LC86 | **Our other screens, by the same list** (a sketch, a record of its own) | The Fleet board, Mail and Data, the calls window, the Ledger, radar and the boat's own window, each read against [the checklist](#reading-the-checklist). Proposed as a session once `lc-s10` is seen in play [O, card `lc-read-review-round`] |
+
+#### Reading: the words
+
+LC65, rewritten on the owner's answer of 23 Dec 2026: "Perhaps we change the language according to whether the end-user has chosen
+Plain, Operator, or Engineer, in the relevant areas?" [O]. English only: every language key, saved key and Def name stays.
+
+- **The mode is the Radio's "Display mode" setting**, which is there already and is Plain by default [code: `RadioMod.cs`]. **No
+  setting is added.** Today the mode changes how much working is shown; with this row it also chooses these words.
+- **"In the relevant areas"** [O], as the agent reads it [A]: only a word that names a term changes with the mode. The first three
+  rows below do; the last three name no term and read the same in every mode.
+- **The Engineer's words are today's**, which are the trade's: a player who has learned "window" loses nothing by choosing Engineer.
+- **Every word below is the agent's proposal** [A]. Taste is the owner's: the card `lc-read-mode-words` asks, and `lc-s10`'s build
+  takes this table unless the card says otherwise first. A word is one cell of LC83's table, so changing one later is one line.
+
+| The thing | Now | Plain [A] | Operator [A] | Engineer [A] |
+| --- | --- | --- | --- | --- |
+| The time that gives the most cover | Best time; window | Best time | Best time (launch window) | Launch window |
+| The switch for who launches | Launch at the window | Launch by itself | Launch by itself at the window | Launch at the window |
+| When a planned launch goes | next window in 9 h | launches in 9 h | launches in 9 h, at its window | next window in 9 h |
+| The launch being planned, in figures | With the trial satellite: 4 h | With this launch: 4 h | With this launch: 4 h | With the trial satellite: 4 h |
+| The button that takes the best time | Try it | Use this time | Use this time | Use this time |
+| A place the player wants covered | Add a planned place | Add a place to cover | Add a place to cover | Add a place to cover |
+| How long a launch waits if not ready | Hold up to 6 h | Wait up to 6 h | Hold up to 6 h | Hold up to 6 h |
+
+**Why "Try it" changes in every mode**: it sets the launch time, and "try" promises nothing. **Why "planned place" changes in every
+mode**: "plan" then means a launch only. "Hold" is launch crews' own word, so Operator and Engineer keep it.
+
+#### Reading: the mark of a kind
+
+LC76, rewritten on the owner's answer of 23 Dec 2026 [O]. All below is the agent's proposal [A].
+
+- **One mark for each kind: a shape with a capital letter inside**, in the kind's colour. Three signals for one fact, so any one
+  of them may fail a player and two remain.
+- **Where it is drawn**: at the head of the kind's lanes on the timeline, on the satellite's mark on the flat map, in both keys
+  (LC68, LC69) and beside the kind's switch in the filter (LC51). The pass bars on a lane stay plain colour: at 6 px high a letter
+  cannot be read, and the lane's head already says the kind.
+- **Never smaller than 14 px.** Under that, the shape alone is drawn and the letter is in its tip. This is why the agent leaned to
+  letters alone at first; a shape at the lane's head, not on each bar, answers it.
+- **Shapes that differ in outline, not in detail**: round, square, diamond, triangle, hexagon, and after those the same five with a
+  bar under them. They are told apart blurred or at a glance.
+- **Letters chosen so no two kinds can be mistaken for each other**: capitals only, and never both of a pair that mirror or look
+  alike (M and W, N and Z, O and Q, I and L, and none of b, d, p, q). A check in the tests holds the shipped kinds to it.
+- **The letter and the shape are fields of the kind's Def**, so another author's kind brings its own; a kind with none takes the
+  next free shape and the first free letter of its name. Our own kinds' letters are picked in `lc-s11`'s build and shown to the
+  owner in pictures before it is committed.
+- **Translation**: the letter is a language key, since "M for mail" means nothing in another language; the shape needs none.
+- **Cost**: a small texture drawn where a coloured edge is drawn today.
+- **Source for the reader's need**: the owner's own words [O]. No study is cited; that a shape helps where letters are confused is
+  the owner's judgement and the agent's inference, not a finding we have checked.
+
+#### Reading: the checklist
+
+What LC85 and LC86 hold a screen to [A]. **The owner said yes to its becoming a rule for every game** [O, card
+`lc-read-shared-rule`, 23 Dec 2026]: it goes into phobos-modkit's `rules/designs.md`, in a session of its own in that repository,
+in these words for the owner to revise. Until that session's commit it is this record's checklist only.
+
+1. Each part of the screen has a name.
+2. Every coloured picture has a key, and no meaning rests on colour alone: a shape, a letter or a word stands beside it.
+3. A figure is never cut, and says its time and its unit.
+4. A step shows its answer; the last step says the whole in one sentence.
+5. One thing has one name, on every screen and in every letter; where a game has display modes, one name in each mode.
+6. The keys that work are shown.
+7. An empty screen says the next thing to do.
+
+#### Reading: with the other designs
+
+Checked on 23 Dec 2026 with `design-progress brief` and `queue-brief`, `decisions brief`, every unbuilt slice's `touches`, the claims
+board and git's last two days [tool]. **No unbuilt slice of another design touches the screen, its timeline, the kit's steps, lanes or
+map, or the guide's code, and no handoff is saved.** What changes with this record:
+
+| Design | What changes | Why |
+| --- | --- | --- |
+| `lc-s8`, this record's sketch | It comes after `lc-s10`. LC45's campaign holds several new launches in the "New launch" band; LC48's helper fills the steps' answers | Else both are planned against the screen as it is today |
+| [The in-game guide](in-game-guide.md#a-window-names-its-page-23-dec-2026) | A new row, IG16: a window names its page, and its title draws a "?" (the owner's yes). Five more, IG17 to IG21: the guide made easy to find | A covers line names Defs only; LC72 needs a window to open its page. The owner had not known the guide existed |
+| [Her tubes](strategic-submarine-tubes.md#her-tubes-on-the-launch-screen) | A line: her page takes these rows (LC73) | She shares the steps |
+| [Remote mail and data](remote-mail-and-data.md#links-with-other-records) | A line: its maps and lists take the kit's key and LC70 | Its far screens are not built and stand on the same `KitMap` |
+| [The satellite kit](satellite-kit.md#what-a-next-game-would-need) | A line: another mod's need keeps a line of its own under LC71's heads | Other authors' needs are drawn in **What for** |
+| The setup wizard, world industry's places, world lines, signal delay | Nothing | The steps' answers are an overload the wizard need not call; the others draw on the globe, not in this panel |
+
+**Handoffs**: each slice below lists what it touches, so `design-progress handoff` and `plan` read it as they read any slice.
+
+#### Reading: cost
+
+Text only. Each new line is built at the reads the screen has already (every 250 ticks, and where the trial, the place or the span
+changes), and drawn as a label. LC60 adds one mark to a lane. LC78 keeps one small object while the game runs. LC85 costs nothing
+with dev mode off. **The recording the planner's record still owes, with the screen open over a fleet, is asked for by `lc-s10`'s
+build**, before and after (ask the owner first).
+
+#### Reading: the slices
+
+| Slice | Rows | Waits on |
+| --- | --- | --- |
+| `lc-s10`, reading the screen | LC59 to LC75, LC79 to LC82, and the lookup half of LC83 that LC65 needs | A go; IG16 for LC72 (the owner's yes is given; it is built with the slice) |
+| `lc-s11`, reach and other authors | LC76 to LC78, the rest of LC83, LC84 | `lc-s10`, a go |
+| `lc-s12`, cut text reports itself (a sketch) | LC85 | `lc-s10`; its kit half is proposed to phobos-modkit |
+
+#### Reading: the owner's answers (23 Dec 2026)
+
+Nine cards, asked on 23 Dec 2026 and answered the same day in D'thorga Companion [O]. Every option offered is listed; the agent's
+lean is marked (lean). **Six answers were the lean with no words added. Three came with the owner's own words, and each rewrote a
+row.**
+
+| Card | Options | Answer [O] | What it changes |
+| --- | --- | --- | --- |
+| `lc-read-words` | Take the table (lean) · Take it, but keep "window" · Decide word by word | **Their own**: "Perhaps we change the language according to whether the end-user has chosen Plain, Operator, or Engineer, in the relevant areas?" | **LC65 rewritten**: a name for each mode, from LC83's table; [the word table](#reading-the-words) has a column for each. LC82 and LC83 follow. One new card, `lc-read-mode-words`, for the words themselves |
+| `lc-read-best-time` | Yes, until I move it (lean) · No, keep 24 h and offer a button · No, start at "now" | **Yes, until I move it** | LC67 as leaned |
+| `lc-read-top-band` | Headings only (lean) · Fold the planned launch to one line · Move planned launches to the Pads view | **Headings only** | LC59 as written; nothing is folded or moved |
+| `lc-read-help` | A guide page and a ? on the title (lean) · That, and a short strip the first time · Neither | **A guide page and a ? on the title**, with: "Oh wow, there really is a Guide! I had no idea XD We gotta make it so much more obvious there's one than having to go all the way into the settings to find it. I quite like DMS Codex's approach to things when regarding this." | LC72 as leaned, and its "?" names the guide in its tip. **The guide's record gains IG17 to IG21**, [easy to find](in-game-guide.md#easy-to-find-23-dec-2026), from a study of DMS Mech Codex, with three `ig-find-` cards |
+| `ig-window-page` | Yes, every window may (lean) · Only Launch control · No ? on windows | **Yes, every window may** | IG16 as written, built in the UI kit with `lc-s10` |
+| `lc-read-colour` | A letter for each kind (lean) · A shape for each kind · Colour as now | **A letter for each kind**, with: "Maybe both a letter for each kind and additionally a shape to further help those who are dyslexic?" | **LC76 rewritten**: [a shape with its letter inside](#reading-the-mark-of-a-kind); the checklist's second line says so |
+| `lc-read-terms` | One table, read by all three (lean) · Tooltips only · Leave the terms as they are | **One table, read by all three** | LC83 as leaned; it now holds LC65's words too, and its lookup moves into `lc-s10` |
+| `lc-read-review-round` | After lc-s10 is seen in play (lean) · Start it now · Not as a round | **After lc-s10 is seen in play** | LC86 as written |
+| `lc-read-shared-rule` | Yes, for every game (lean) · Only here for now · Decide after lc-s10 is played | **Yes, for every game** | [The checklist](#reading-the-checklist) goes to phobos-modkit's `rules/designs.md`, proposed as a session of its own there |
+
+**Asked since, from these answers** (in `config/decisions.json`; none holds a slice back):
+
+| Card | Question | Lean [A] |
+| --- | --- | --- |
+| `lc-read-mode-words` | Which words does each display mode use on Launch control? | The table as written: three sets |
+| `ig-find-bar`, `ig-find-first-time`, `ig-find-tab` | How the D'thorga Guide is made easy to find | In [the guide's record](in-game-guide.md#easy-to-find-23-dec-2026) |
+
 ### Advised against [A]
 
 - **Dice for a launch failing.** The stuck dish already rolls (`UnfoldingDish.stuckChance`); by the shared rule it follows honest
@@ -1246,6 +1446,12 @@ In `config/designs/lc.json`. Each is its own session.
 | `lc-s7` | The boat's page; [built](#lc-s7-as-built) on 22 Dec 2026 | LC24 to LC31, LC24a to LC31a | Done; her fix (SB46) is still to come, and her lamp for it says so |
 | `lc-s8` | Later: campaigns, the log, telemetry, the helper (a sketch) | LC45 to LC48 | The Orbit steps seen in play (`lc-s5`), then its own plan |
 | `lc-s9` | Filters for what is in orbit, on the globe, the flat map and the timeline; [built](#lc-s9-as-built) on 22 Dec 2026 | LC49 to LC58 | Done |
+| `lc-s10` | Reading the screen: named bands, steps that show their answers, one name for one thing in each display mode, keys, uncut figures, a guide page; designed 23 Dec 2026 ([Part H](#part-h-reading-the-screen-lc-s10-lc-s11-lc-s12)), its cards answered the same day | LC59 to LC75, LC79 to LC82, LC83's lookup | A go; the guide's IG16 is built with it |
+| `lc-s11` | Reach and other authors: a letter and a shape for each kind, larger buttons, a kept draft, the rest of the table of terms, a mission kind's own answers | LC76 to LC78, LC83, LC84 | `lc-s10`; a go |
+| `lc-s12` | Cut text reports itself (a sketch) | LC85 | `lc-s10`; its own plan |
+
+`lc-s8` now comes after `lc-s10` as well, so campaigns and the helper are planned against the screen as Part H leaves it. LC86, the
+review of our other screens, is a record of its own when the owner asks for it.
 
 ## The owner's answers to the cards
 
@@ -1278,6 +1484,11 @@ owner; slug `e6d240ee-aba3-423c-b38d-8790928c83e4`). Its source is kept in the i
 **What it is not**: the game. The silos, loads and plan are the save's [save]; the orbit's track is drawn by the same rule's sums
 in outline; passes, cover hours and the planet's coasts are stand-ins, and the page says so on its face.
 
+**A second page, "Reading launch control"** (`reading.html` in the same artifact and folder), walks Part H: the screen as it is
+now beside the screen as proposed, with a numbered tag on each addition. Since the owner's answers of 23 Dec 2026 it has a
+Plain, Operator and Engineer switch that changes the words (LC65), and each kind's shape with its letter inside (LC76). Its
+names and best time are from the owner's three pictures; which kind each satellite is, and where passes fall, are stand-ins.
+
 ## Limits and unknowns
 
 - **How the owner's wrong package went up is reasoned from the code, not seen** (LC6): nothing in play recorded it. Haulers choosing
@@ -1287,6 +1498,11 @@ in outline; passes, cover hours and the planet's coasts are stand-ins, and the p
 - **The panel's fit beside other mods' world screens is reasoned from their patches, not seen** (LC16).
 - **`lc-s1` to `lc-s7` and `lc-s9` are built**, and no figure marked [authored] has been played.
 - **The panel's 640 px and its fit on smaller screens are reasoned from the kit's figures, not seen** (`lc-s5`).
+- **Part H rests on three pictures from one game and a reading of the code.** Why "data +0 h" stands over a best time that adds
+  hours (its row 4) is reasoned, not confirmed; `lc-s10`'s build confirms it before LC66 is written.
+- **Part H's words are proposals.** None is in the game. The owner chose that they follow the display mode [O]; which word each
+  mode uses is the agent's table, asked by the card `lc-read-mode-words`.
+- **That a shape with a letter reads at 14 px on the owner's screen is reasoned, not seen** (LC76): `lc-s11`'s build shows pictures first.
 
 ## Links
 

@@ -2,7 +2,10 @@
 
 **Status (15 Dec 2026):** slice 1 built (Framework 0.718.0, phobos-modkit 1.265.0): the covers lines on 15 pages (radio, radar,
 the vehicles, medical), the generator, the guide window, its key (Backslash since Framework 0.735.0; F1 clashed with the game's Work tab) and its marks. Slices 2 to 4 (the checks, more doors, "different
-from vanilla") wait for the owner's go. The owner answered all eight cards the same day (below).
+from vanilla") wait for the owner's go. The owner answered all eight cards the same day (below). **Designed on 23 Dec 2026, not built:**
+IG16, [a window names its page](#a-window-names-its-page-23-dec-2026), with the owner's yes the same day; and IG17 to IG21,
+[the guide made easy to find](#easy-to-find-23-dec-2026), after the owner said they had not known the guide existed, with three
+`ig-find-` cards asked.
 
 ## Read this first
 
@@ -96,9 +99,90 @@ default; card `ig-how-much`): `tested-in-game.md`, and any page or paragraph abo
 3. **More doors**: IG7, IG8, IG14 (the owner's yes) and IG15, the Guide gizmo.
 4. **Different from vanilla**: IG10, page by page as each is next touched.
 
+5. **A window names its page**: IG16 (below); the owner's yes of 23 Dec 2026 is given, and it is built with launch control's
+   slice `lc-s10`, its first user.
+6. **Easy to find**: IG17 to IG21 (below); it waits on its three `ig-find-` cards and a go.
+
+## A window names its page (23 Dec 2026)
+
+Proposed by the agent [A] from [launch control's Part H](launch-control.md#part-h-reading-the-screen-lc-s10-lc-s11-lc-s12), where the
+owner found a screen of ours hard to read and nothing on it could open its page. Not built. **The owner's answer to the card
+`ig-window-page`, 23 Dec 2026: "Yes, every window may"** [O] (the lean; the other options were "Only Launch control" and "No ? on
+windows").
+
+| # | Row | What it is | Where |
+| --- | --- | --- | --- |
+| IG16 | **A window names its page** [A] | A covers line may name a window as it names a Def (`<!-- guide covers: window NAME at ANCHOR -->`), and a window of the UI kit that gives that name draws a small "?" on its title, which opens the page at that section. A window that names no page draws nothing. The coverage report (IG11) then lists our windows with no page. Cost: one lookup when the window opens | the kit's window titles; the generator; `guide check` |
+
+**First user**: launch control's "Reading launch control" page (LC72). **A next game** needs its own windows to give a name; the
+covers line and the checks are game-free already.
+
 **What a next game needs** (the shared rule): the covers line, the generator's parsing and both checks are game-free. A next game
 needs its own renderer (as `games/rimworld/guide.py`), its own window, and its own idea of a "player-facing" thing for the coverage
 report.
+
+## Easy to find (23 Dec 2026)
+
+**Designed, not built.** Asked whether launch control should have a guide page, the owner answered (card `lc-read-help`, 23 Dec
+2026): "Oh wow, there really is a Guide! I had no idea XD We gotta make it so much more obvious there's one than having to go all the
+way into the settings to find it. I quite like DMS Codex's approach to things when regarding this." [O]
+
+### Easy to find: read this first
+
+- **The guide has two ways in today, and neither is seen** [code]. A key, Backslash (`Guide.xml`), which no screen names; and a
+  button, "Open the D'thorga Guide", in the Framework's settings (`FrameworkMod.cs`). The owner had met neither.
+- **The doors of slice 3 are not built** (IG7, IG8, IG14, IG15), so the News window, the setup cards and the first-steps letter do
+  not open it either.
+- **The fix is a button that is always in view**, as DMS Mech Codex has, and one line that says so once.
+- **One setting is new if the owner takes the lean**: a switch that hides the bottom-bar button, shown by default. The build that
+  adds it reports it to the owner by the settings rule.
+- **Nothing in a save, no ticking**: a button, a tab and a message cost nothing while the guide is closed.
+
+### Easy to find: what DMS Mech Codex does
+
+DMS 机械体图鉴 / DMS Mech Codex, by **fancy** (Steam Workshop item
+[3835110210](https://steamcommunity.com/sharedfiles/filedetails/?id=3835110210); updated 4 Dec 2026, RimWorld 1.7; in the owner's
+mod list). Studied on 23 Dec 2026 from its Def as the game loads it [tool: `query-defs.py`], and from its Workshop comments and the
+author's own notes [tool: `workshop-research.py`]. **Its code was not read**, and none of it is used: this is how it presents
+itself, in our own words.
+
+| What it does | How we know | What we take from it [A] |
+| --- | --- | --- |
+| **A button on the bottom bar**, "DMS Codex", beside Work, Research and the rest; one click opens it from anywhere in a colony | Its one Def, a `MainButtonDef` with a window of its own, placed late in the bar | IG17: the same for the D'thorga Guide. We ship one such button already (the Radio's Credit Union), so the way is known |
+| **A tab on a selected thing**: selecting a weapon, a modification or a module shows a "DMS Codex" tab listing what can use it | The author's note of 4 Dec 2026 on version 1.1.0; not seen in its files by us | IG19 asks: our things already have a key (IG6) and a chosen "?" on the main button (IG15), not yet built |
+| **Its name says what it is**, and its button's tip says what is inside | The Def's label and description | IG17's tip says what the guide holds and names the key |
+| **Built while the game loads**, after players said opening it stuttered | The author's note of 4 Dec 2026, answering a comment of 17 Nov 2026 | Ours is built when first opened and kept (IG5). Should the owner find that slow with 55 pages, this is the known cure |
+| A player asked for **a switch to hide the bottom-bar button** | A comment of 19 Dec 2026 | IG18: ours has the switch from the start. The owner's bottom bar carries many mods' buttons |
+| A player reported **a cost while the codex was closed** | A comment of 5 Dec 2026; one player's report, not measured by us | Ours does nothing while closed, and IG17 to IG21 keep it so |
+
+### Easy to find: the rows
+
+All [A], for the owner to revise; the cards ask the choices.
+
+| # | Row | What it is | Where |
+| --- | --- | --- | --- |
+| IG17 | **A button on the bottom bar** [card `ig-find-bar`] | "D'thorga Guide", a `MainButtonDef` that opens the guide's window: at the page of what is selected if it is ours, else at the page list. Its tip: what the guide holds, and "Backslash opens it at whatever you have selected" with the key as bound | a Def in the Framework; no code but the window's opening |
+| IG18 | **A switch to hide the button** | In the Framework's settings, "Show the D'thorga Guide on the bottom bar", on by default. With it off, the key, the "?" marks and the settings button remain | the Framework's settings; **a new setting** |
+| IG19 | **A way in from a selected thing** [card `ig-find-tab`] | The lean: no new tab. The "?" on the main button (IG15) and the info card's button (IG7) are built sooner, with this slice, so every one of our complex machines shows a way in when selected | slice 3's rows, moved forward |
+| IG20 | **Said once** [card `ig-find-first-time`] | The first time a colony is played with the guide present, one message at the top left: "The D'thorga Guide explains every machine of ours. Open it from the bottom bar, or press Backslash on anything selected." Kept in the mod's settings, as what was read is, so it is said once for the player, not once a save | the guide's game component |
+| IG21 | **Every "?" names the guide** | A window's "?" (IG16), the main button's "?" (IG15) and the info card's button (IG7) share one tip that names the D'thorga Guide and its key, so each use teaches where the rest is. The News window, each setup card and the first-steps letter get their "Read the guide" (IG8) with this slice | the kit's tip; the welcome kit's windows |
+
+**What the player can do with it**: find the guide without being told it exists. **What it stops**: nothing. **How it changes
+play**: the guide is one click from anywhere, as the owner's other reference mod is. **What else notices**: nothing in a colony.
+**Risk**: none (agent's grade); the one new setting only hides a button.
+
+**What a next game needs**: the tip's words and the "said once" rule are game-free; the button and its switch are that game's own
+way of putting a button in view.
+
+### Easy to find: the cards
+
+Asked on 23 Dec 2026 in `config/decisions.json`. Every option offered is in the card; the lean is the agent's.
+
+| Card | Question | Options | Lean [A] |
+| --- | --- | --- | --- |
+| `ig-find-bar` | Should the D'thorga Guide have a button on the bottom bar, as DMS Codex has? | Yes, with a switch to hide it · Yes, always shown · A small icon at the bottom right instead · No, the "?" marks are enough | Yes, with a switch: it is the way the owner said they like, and one player of DMS Codex has already asked for the switch |
+| `ig-find-first-time` | Should the game say once that the guide is there? | One message, once for the player · A line in the News window only · Nothing | One message: a button nobody has been told about is still easy to pass over |
+| `ig-find-tab` | When one of our things is selected, how is its page offered? | The "?" on its main button and the info card's button, built now · A "Guide" tab as well, as DMS Codex has · A tab instead of both | The "?" and the button: the owner chose the "?" already (card `gz-guide`), and a tab on every one of our things is one more tab among many mods' |
 
 ## The owner's answers (15 Dec 2026, by card)
 

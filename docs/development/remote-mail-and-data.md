@@ -248,6 +248,9 @@ Every record a cross-link names carries a line back to this one. Four more that 
 - **[Radio on the go](radio-on-the-go.md)** and **[radio everywhere](radio-everywhere.md)**: calls from wherever somebody is; RMD4 and RMD22 are their desk and text halves.
 - **[Radio from orbit](radio-from-orbit.md)**: the satellites a device may use or be pinned to (X38).
 - **[Radio links](systems/radio-links.md)**: the living page, which lists the way-finder as Planned.
+- **[Launch control, Part H](launch-control.md#part-h-reading-the-screen-lc-s10-lc-s11-lc-s12)** (23 Dec 2026, design only): the screens
+  of slices 3 to 5 that draw a map or a list of far devices take the kit's colour key (LC69) and never cut a figure (LC70), and are
+  read against [its checklist](launch-control.md#reading-the-checklist) when planned.
 
 ## Cost
 

@@ -276,6 +276,10 @@ box, and strikes and salvos planned from her, decoys first (TB19). Her fix (TB15
 planned heading. **The planned heading is built** (Framework 0.846.0, Signals and Society 0.537.0; LC13, card
 `lc-tube-heading`): a satellite planned from her goes the way planned; her own button still sends one a random way.
 
+**Her page is to read more plainly** (designed 23 Dec 2026, not built; [launch control's Part H](launch-control.md#part-h-reading-the-screen-lc-s10-lc-s11-lc-s12),
+LC73): named parts of the screen, steps that show their answers, one name for one thing and no figure cut, for her strikes and salvos
+as for the land silos. Her own window (SB8) is on the list for the later review of our screens (LC86).
+
 ## Sources
 
 - **Minimum-energy flight times**: the round figures (about 30 minutes for 10,000 km) are widely given in public explainers of ballistic

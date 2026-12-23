@@ -241,3 +241,8 @@ The numbering (`LaunchPadRule`) and the match are game-free; the map label and t
 
 **Linked from [launch control](launch-control.md)** (20 Dec 2026; its later slices are design only): the launcher part (SK8) becomes one kind of launch point, and a
 planned launch (SK10) one kind of mission; the promised names stay, marked obsolete where replaced (LC7, LC14).
+
+**Linked from [launch control's Part H](launch-control.md#part-h-reading-the-screen-lc-s10-lc-s11-lc-s12)** (23 Dec 2026, design only): a need
+another mod registers (SK10) keeps a line of its own in **What for**, never cut, under the heads "Now" and "With this launch" (LC70,
+LC71); and a kind of mission is to supply its own step answers, sentence and key entries, with a default (LC84). Both add to what the
+kit promises; neither renames anything.

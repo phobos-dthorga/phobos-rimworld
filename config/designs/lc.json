@@ -111,7 +111,7 @@
       "touches": ["src/PhobosRadio/Space/", "src/PhobosFramework/Kit/"],
       "state": "sketch",
       "go": "waits",
-      "after": ["lc-s5"],
+      "after": ["lc-s5", "lc-s10"],
       "waits": ["the Orbit steps seen in play, the owner's answer of 20 Dec 2026 to cards lc-campaigns and lc-telemetry", "its own plan when opened"],
       "rows": ["LC45-LC48"]
     },
@@ -125,6 +125,53 @@
       "rows": ["LC49-LC58"],
       "tests": ["2956", "2957", "2958"],
       "built": [{"mod": "PhobosRadioFramework", "version": "0.540.0"}, {"mod": "PhobosFramework", "version": "0.851.0"}]
+    },
+    {
+      "id": "lc-s10",
+      "name": "Reading the screen: named bands, steps that show their answers, one name for one thing in the words of the display mode (Plain, Operator, Engineer), keys for the timeline and the flat map, no figure cut, and a guide page; for satellites, strikes and the boat alike",
+      "state": "firm",
+      "go": "waits",
+      "after": ["lc-s5", "lc-s6", "lc-s7", "lc-s9"],
+      "rows": ["LC59-LC75", "LC79-LC82"],
+      "pieces": [
+        {
+          "id": "lc-s10.1",
+          "name": "Words that follow the display mode, read from one table of terms (the lookup half of LC83); named bands, figures that name their time and are never cut, first and empty states, the same words everywhere",
+          "rows": ["LC59-LC61", "LC65-LC67", "LC70", "LC71", "LC73", "LC79-LC82"],
+          "touches": ["src/PhobosFramework/Kit/", "src/PhobosRadio/Space/Window_LaunchControl.cs", "src/PhobosRadio/Space/Window_LaunchControl.Strike.cs", "src/PhobosRadio/Space/Window_LaunchControl.Boat.cs", "src/PhobosRadio/Space/LaunchTimeline.cs", "mods/PhobosRadioFramework/Common/Languages/English/Keyed/", "docs/player-guide/radio-satellites.md", "docs/player-guide/submarines.md"]
+        },
+        {
+          "id": "lc-s10.2",
+          "name": "The kit's steps that show answers and its colour key, on the timeline and the flat map; Back and Next; the keys shown; the fit at 420 px and 1920 by 1080",
+          "rows": ["LC62-LC64", "LC68", "LC69", "LC74", "LC75"],
+          "touches": ["src/PhobosFramework/Kit/", "src/PhobosRadio/Space/Window_LaunchControl.cs", "src/PhobosRadio/Space/Window_LaunchControl.Strike.cs", "src/PhobosRadio/Space/LaunchControlMarks.cs", "mods/PhobosFramework/Common/Languages/English/Keyed/", "docs/modding/ui-kit.md"]
+        },
+        {
+          "id": "lc-s10.3",
+          "name": "The guide page 'Reading launch control', and IG16 in the UI kit: a window names its page and its title draws a ? that opens it, with a tip that names the D'thorga Guide",
+          "rows": ["LC72"],
+          "touches": ["docs/player-guide/radio-satellites.md", "src/PhobosRadio/Space/Window_LaunchControl.cs", "src/PhobosFramework/Kit/", "src/PhobosFramework/Guide/", "docs/development/in-game-guide.md"]
+        }
+      ]
+    },
+    {
+      "id": "lc-s11",
+      "name": "Reach and other authors: a letter and a shape for each kind of satellite so nothing rests on colour alone, larger buttons, a draft that survives closing the panel, one table of terms for tips, guide and display modes, and a mission kind that supplies its own answers",
+      "touches": ["src/PhobosFramework/Kit/", "src/PhobosFramework/Launch/", "src/PhobosRadio/Space/", "mods/PhobosRadioFramework/Common/Languages/English/Keyed/", "docs/modding/ui-kit.md", "docs/modding/satellite-kit.md"],
+      "state": "firm",
+      "go": "waits",
+      "after": ["lc-s10"],
+      "rows": ["LC76-LC78", "LC83", "LC84"]
+    },
+    {
+      "id": "lc-s12",
+      "name": "Cut text reports itself: with dev mode on, each label the kit had to cut is noted, and a report lists them by window",
+      "touches": ["src/PhobosFramework/Kit/"],
+      "state": "sketch",
+      "go": "waits",
+      "after": ["lc-s10"],
+      "waits": ["its own plan when opened; its report's half is proposed to phobos-modkit"],
+      "rows": ["LC85"]
     }
   ]
 }
