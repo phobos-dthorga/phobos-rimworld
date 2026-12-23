@@ -393,14 +393,14 @@
     {
       "id": "fa-s10",
       "name": "How long a raid warning lasts: each source that hears raiders on foot has a most of its own",
-      "touches": ["src/PhobosFramework/Incidents/RaidHolds.cs", "src/PhobosFramework/WorldMap/RaidColumns.cs", "src/PhobosRadio/Services/RadioNews.cs", "src/PhobosRadio/Services/RadioNetwork.cs", "src/PhobosRadio/Services/TownPost.cs", "src/PhobosRadio/Services/MastListening.cs", "mods/PhobosRadioFramework/Common/Defs/Radio/Rules.xml", "record: docs/development/raid-warnings.md"],
+      "touches": ["src/PhobosFramework/Incidents/RaidHolds.cs", "src/PhobosFramework/WorldMap/RaidColumns.cs", "src/PhobosRadio/Services/RadioNews.cs", "src/PhobosRadio/Services/RadioNetwork.cs", "src/PhobosRadio/Services/TownPost.cs", "src/PhobosRadio/Services/MastListening.cs", "src/PhobosRadio/Services/RadarWarning.cs", "src/PhobosRadio/Services/RaidNets.cs", "mods/PhobosRadioFramework/Common/Defs/Radio/Rules.xml", "record: docs/development/raid-warnings.md"],
       "state": "firm",
       "after": [
         "fa-s5",
         "fa-s9"
       ],
       "rows": [
-        "RH1-RH11"
+        "RH1-RH18"
       ]
     },
     {

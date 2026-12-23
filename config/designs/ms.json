@@ -58,11 +58,10 @@
     {
       "id": "ms-s5",
       "name": "Then decide whether other mods' and the game's buildings follow",
-      "touches": ["record: docs/development/machine-systems.md"],
+      "touches": ["docs/modding/", "record: docs/development/machine-systems.md"],
       "state": "firm",
-      "after": ["ms-s6"],
-      "rows": ["MS16"],
-      "waits": ["the owner's word, with the figures"]
+      "go": {"date": "2026-12-23", "words": "Ours only, with the door open (card ms-others-join); handoff the rest to the appropriate sessions"},
+      "rows": ["MS16"]
     },
     {
       "id": "ms-s6",
@@ -103,10 +102,10 @@
     },
     {
       "id": "ms-s10",
-      "name": "Breakdowns follow use, not dice: running days, hard use, a spread of lives, and a service before failure",
+      "name": "Breakdowns follow use, not dice, for our own machines first: running days, hard use, a spread of lives, and a service before failure",
       "touches": ["src/PhobosFramework/Machines/", "src/PhobosFramework/Rules/", "record: docs/development/machine-systems.md"],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-23", "words": "Ours first: Keep this gated behind a setting, at least at first while we work out balancing issues. (card ms-breakdowns-by-use); handoff the rest to the appropriate sessions"},
       "after": ["ms-s2"],
       "rows": ["MS17-MS20"]
     }

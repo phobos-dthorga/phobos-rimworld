@@ -1,6 +1,6 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (20 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s10): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; slice 4 built (Framework 0.812.0: Chemistry's works as one kind of building machine, with one log, one alert and one mending rule: [as built](#step-3-as-built)); a works' readings made quantities of the model, with a Machine tab (Framework 0.831.0, the owner's card ms-plant-readings-as-quantities: [as built](#readings-as-quantities-as-built)); step 4, a cost line for each kind of machine, has its timing built (Framework 0.841.0, slice ms-s6.1: [as built](#step-4-first-piece-as-built-framework-08410)) and its cost lines wait for the owner's timing run, though the recordings of 22 Dec 2026 give the works and a ceiling for the rest ([the figures](#step-4-second-piece-what-the-recordings-of-22-dec-2026-say)); noise is design; slice 5 is planned (23 Dec 2026: [other authors' buildings](#slice-5-planned-other-mods-and-the-games-buildings-slice-ms-s5-23-dec-2026)), with breakdowns that follow use as slice ms-s10, nothing of either built. Rows MS1 to MS20. The owner answered its five questions on 12 Dec 2026, each the
+**Status (20 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s10): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; slice 4 built (Framework 0.812.0: Chemistry's works as one kind of building machine, with one log, one alert and one mending rule: [as built](#step-3-as-built)); a works' readings made quantities of the model, with a Machine tab (Framework 0.831.0, the owner's card ms-plant-readings-as-quantities: [as built](#readings-as-quantities-as-built)); step 4, a cost line for each kind of machine, has its timing built (Framework 0.841.0, slice ms-s6.1: [as built](#step-4-first-piece-as-built-framework-08410)) and its cost lines wait for the owner's timing run, though the recordings of 22 Dec 2026 give the works and a ceiling for the rest ([the figures](#step-4-second-piece-what-the-recordings-of-22-dec-2026-say)); noise is design; slice 5 is decided (23 Dec 2026: [other authors' buildings](#slice-5-planned-other-mods-and-the-games-buildings-slice-ms-s5-23-dec-2026) stay off the model, with a page for authors still to write), and breakdowns that follow use, slice ms-s10, are to be built for our own machines first ([the owner's answers](#slice-5s-cards)), nothing of either built. Rows MS1 to MS20. The owner answered its five questions on 12 Dec 2026, each the
 agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring.
 
 **The owner's words**, 11 Dec 2026: "I wish to explore the idea of giving buildings the ability to work much like our vehicles do already with
@@ -683,7 +683,7 @@ one is built and working; otherwise their line reads "not on the map".
 ### Slice 5 planned: other mods' and the game's buildings (slice ms-s5, 23 Dec 2026)
 
 **My lean: no, they do not join the full model. One small piece of it can reach nearly all of them: breakdowns that follow use, not dice** (slice
-ms-s10). Nothing here is built. Four cards wait for the owner ([below](#slice-5s-cards)). Everything in this section is [A] unless marked.
+ms-s10). Nothing here is built. **The owner answered its four cards on 23 Dec 2026** ([below](#slice-5s-cards)). Everything in this section is [A] unless marked.
 
 #### What stands in the colony
 
@@ -743,7 +743,7 @@ The shared rule is "honest data, not dice", and the dice here are the game's, so
   - Vanilla Gravship Expanded skips the dice for its maintained ship parts, which have upkeep of their own; those stay out of ours.
   - Breakdowns with a cause (a rough gravship landing, a storm, a reactor) are made directly, not by the dice, and stay as they are.
 - **Risk: low.** The loss is today's: one component and a builder's time, now with warning. So by the shared rule its setting, **"Machines break
-  down by use, not by chance"**, starts on. With it off, the game's dice return.
+  down by use, not by chance"**, would start on (the owner's answer changes this: [below](#slice-5s-cards)). With it off, the game's dice return.
 - **Removing our mod** leaves the game's own breakdowns, and nothing broken in the save.
 - **Cost to run** (worked out, not measured): the pass over these buildings already runs every 1,041 ticks. Nothing is added to any tick or look, so
   **ms-s10 does not wait for ms-s6's timing run**. Its own timing label is part of the build.
@@ -751,15 +751,25 @@ The shared rule is "honest data, not dice", and the dice here are the game's, so
 
 #### Slice 5's cards
 
-| Card | The question | My lean |
-| --- | --- | --- |
-| `ms-others-join` | Do the game's and other mods' buildings join the full model? | Ours only, with the door open to authors |
-| `ms-breakdowns-by-use` | Should machines break down by use? | Yes, everything that can break down |
-| `ms-breakdown-spread` | How should lives differ? | A wide, fixed spread |
-| `ms-breakdown-service` | What can be done before it fails? | Builders service it for a little steel |
+Answered on Companion's Decisions page, 23 Dec 2026.
 
-**What would change my lean on the first**: the timing run showing a small machine's look well under 20 µs, and a named machine whose author wants it.
-The owner set "with the figures" as this slice's condition: the works' line and the ceiling are in, the line for each kind is not.
+| Card | The question | My lean | The owner's answer [O] |
+| --- | --- | --- | --- |
+| `ms-others-join` | Do the game's and other mods' buildings join the full model? | Ours only, with the door open to authors | **Ours only, with the door open** |
+| `ms-breakdowns-by-use` | Should machines break down by use? | Yes, everything that can break down | **Ours first.** "Keep this gated behind a setting, at least at first while we work out balancing issues." |
+| `ms-breakdown-spread` | How should lives differ? | A wide, fixed spread | **A wide spread** |
+| `ms-breakdown-service` | What can be done before it fails? | Builders service it for a little steel | **Builders service it for a little steel** |
+
+**What the answers change:**
+
+- **Slice ms-s5 is decided (MS16).** What is left is the page in `docs/modding` for other authors. It needs no figures, so the slice no longer waits for ms-s6's timing run.
+- **MS17 to MS20 reach only our own buildings that can break down** (88 in PG7). The game's and other mods' 879 keep the game's dice. So the notes above on Vanilla Expanded Framework's
+  factor matter only where it touches a building of ours, and Vanilla Gravship Expanded's parts are never reached.
+- **Whose a building is must be asked in one place** [A], so letting the rest in later is one changed answer and not a second build.
+- **The setting starts off** [A]: "gated ... while we work out balancing issues" reads as something to be switched on to try. The rule for a low
+  risk would start it on, so the owner is asked: card `ms-breakdowns-start`. It blocks nothing, since the default is one value. The setting's words must say that it
+  is about our machines only.
+- **Turning it on and off must be harmless**: the running days are kept while it is off, or begun again by the existing-save rule. Which of the two is for the build to choose, and to record.
 
 ### Looking a few generations ahead
 

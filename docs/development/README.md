@@ -232,7 +232,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Fractional distillation](fractional-distillation.md) (13 Dec 2026): crude oil's cuts for rocket fuel, gas, asphalt and hydrogen. FD1 to FD4 built.
 - [The tank farm](tank-farm.md) (16 Dec 2026): Chemistry's tanks, cold sphere and bulk silo. TF1 to TF8 built; plants join pipes at any edge.
 - [Building systems](building-systems.md) (3 Dec 2026): works with parts, heat and real reactions. Built (Framework 0.438.0), untested.
-- [One systems model for vehicles and buildings](machine-systems.md) (11 Dec 2026): MS1-MS20. Part built; slice 5 and breakdowns by use planned.
+- [One systems model for vehicles and buildings](machine-systems.md) (11 Dec 2026): MS1-MS20. Part built; slice 5 decided, breakdowns by use to build.
 - [One pipe model for vehicles and buildings](pipe-undersides.md) (18 Dec 2026): machines clear pipes; tankers join; no load error. Slices 1-4 built.
 - [Damage marks](damage-marks.md) (17 Dec 2026): one damage-mark model for buildings and vehicles. Batches 1 to 3 built; batch 4 (machine parts) waits.
 - [The weather station](weather-station.md) (3 Dec 2026): forecasts with honest odds, frost warnings, WX1 to WX17. Slice 1 built (0.1.0), untested.
@@ -354,7 +354,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Territories of ours](territories.md) (15 Dec 2026): faction land, TE1 to TE19. Built: part (a) 0.695.0, TE17 0.718.0, TE18 0.786.0, TE19 0.791.0.
 - [Territories hand-off](territories-handoff.md) (15 Dec 2026): for the session that builds territories; where things are, gotchas. Part (a) built.
 - [Factions that plan their attacks](faction-attacks.md) (15 Dec 2026): attacks with a reason and stages; FA1 to FA124. Slices 1 to 6 and 9 built.
-- [How long a raid warning lasts](raid-warnings.md) (23 Dec 2026): a ladder of warnings for raids on foot, RH1 to RH11. Design only.
+- [How long a raid warning lasts](raid-warnings.md) (23 Dec 2026): a ladder of warnings for raids on foot, RH1 to RH18. Design only.
 - [Faction attacks hand-off](faction-attacks-handoff.md) (15 Dec 2026): for the session that starts slice 1, the knowledge kit; done.
 - [Faction attacks, slice 2 hand-off](faction-attacks-slice-2-handoff.md) (15 Dec 2026): slice 2's first half, a raid's cause in its letter; done.
 - [Faction attacks, slice 3 hand-off](faction-attacks-slice-3-handoff.md) (15 Dec 2026): the rest of slice 3, steps 2 to 5; built, as far as the cards allow.

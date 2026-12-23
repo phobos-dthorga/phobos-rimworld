@@ -1,7 +1,8 @@
 # How long a raid warning lasts (23 Dec 2026)
 
-**Status (23 Dec 2026):** design only, slice `fa-s10`; nothing is built, and it waits for the owner's answers to [three cards](#the-cards) and their go. It comes
-from the owner's answer to card `fa-s5-notice`.
+**Status (23 Dec 2026):** design only, slice `fa-s10`; nothing is built. The owner answered its first three cards the same day and asked for a wider balance
+([their words](#what-the-owner-answered)), so [every source has been counted](#every-source-counted) and rows RH12 to RH18 added. It waits for
+[three new cards](#the-cards) and the owner's go. It comes from the owner's answer to card `fa-s5-notice`.
 
 Labels: **[O]** the owner's words or choice, **[A]** the agent's proposal, for the owner to revise, **[C]** checked in our code, **[M]** measured in
 the owner's save, **[I]** the agent's inference.
@@ -19,10 +20,23 @@ three tiles away. The agent asked whether to lengthen them (keep · up to half a
 ## Read this first
 
 - **A warning holds the raid back.** The game decides on a raid at the moment it would arrive, so each hour of warning is an hour's grace. That is a real advantage, to be paid for.
-- **Walking raids and air raids are seen by different things.** Every radar, the over-the-horizon one too, warns only of raids by air and drop pod [C]. Everything here is
-  about raids on foot, so the two never compete for the same raid.
+- **Walking raids and air raids are seen by different things.** Every radar, the over-the-horizon one too, warns only of raids by air and drop pod today [C]. Everything here is
+  about raids on foot. RH12 would let radars at home see those too.
 - **The listening post hears a town, not a column.** It tells of a gathering days ahead, never of the day [C]. Today it adds nothing once the raid sets out.
 - **A colony with nothing gets nothing, as today.**
+
+## What the owner answered
+
+On Companion's Decisions page, 23 Dec 2026.
+
+| Card | Answer [O] |
+| --- | --- |
+| `rh-ladder`: should a warning's length follow from what heard the raiders? | "I forgot too, we also need to balance even further against these factors, additionally: All of the available RADAR types available at home. All of the available ways you can listen onto enemy communications from home. There's probably other things I'm missing even further as well XD So yeah ^ ^" |
+| `rh-most`: how long should the best of them give? | "Perhaps see my previous comment about further balancing types?" |
+| `rh-friends`: should friends warn sooner when the raiders pass close to them? | **Yes, up to 6 hours** |
+
+**As the agent reads it** [I]: yes to a ladder, with every radar and every way of listening on it, and anything else that was missed. How long the best
+gives is settled last, once they all stand side by side. So RH2 is decided, and the hours are asked again in card `rh-balance`.
 
 ## What warns of a raid today
 
@@ -60,6 +74,53 @@ All of it is in the code [C]. One raid is held once, by the first of these that 
   rule by distance would give nearly every raid the full time.
 - **The storyteller's large threats come a median of 2.6 days apart** [M, same save]. A hold of 12 hours is a fifth of that; one of 24 is two fifths, and raids would begin to crowd together.
 
+## Every source, counted
+
+Read in the code and the Defs on 23 Dec 2026 [C]. The question for each: what could it tell of raiders **on foot**?
+
+### The radars at home
+
+Worked out with our own radar sum for people on foot (2 m² of echo, 2.5 m tall, as the truck's mast takes them), a world tile of 30 km and the column's
+pace. Flat land, no rain, no jammer. **These are sums, not play.**
+
+| Radar | Sees people at | Which is | What stops it |
+| --- | --- | --- | --- |
+| Gap-filler | 8 km | 0.4 hours | Its power; a tower does not help |
+| Air search · on a 30 m tower | 22 km · 29 km | 1 · 1.3 hours | The curve of the world |
+| Long-range · on a 60 m tower | 29 km · 38 km | 1.3 · 1.7 hours | The curve of the world |
+| Air search · long-range, 300 m above the land around | 40 km · 81 km | 1.8 · 3.6 hours | Power · the curve of the world, and any ridge between |
+
+- **Radars at home already see trading parties on foot by this very sum** (`GroundTrafficTargets`). A raid's column is not on that list, so nothing on a scope shows it [C].
+- **Each needs the moving-target filter** (an upgrade we have). Without it the ground's own echo cuts these distances nearly in half, and hides much of what walks.
+- **They need no radio on the other side**, so they see savage tribes, whom nobody can overhear.
+- **The other radars cannot help.** The over-the-horizon radar loses people in the ground's echo, since they walk too slowly to stand out [I]. Passive radar hears echoes
+  off aircraft. A telescope's radar looks up. A battery's fire-control radar looks where it is told to. The weather radar looks for rain. A trusted town's radar report
+  lists what flies. Rimatomics' radar has a hold of its own, which stays its author's.
+
+### The ways to listen from home
+
+| Way | What it hears of raiders | On the ladder |
+| --- | --- | --- |
+| A base station, a radio terminal or a mast's receiver on VHF and UHF | Their hand-helds, by the link budget. A higher or better aerial, a preamplifier and a quiet site all count already | RH3 |
+| Another home of ours, or a repeater mast with a listening receiver | The same, from where it stands, if its word gets home | RH3, RH4 |
+| The direction-finding array on a mast | Which way they are; two that cross, where they are | RH15: it tells more, not sooner |
+| HF receivers | A raid's own HF set, if its town has one: heard by the sky, from no known distance | RH16: a name, no hours |
+| The town's net, busy before a raid | That they gather, days ahead | Built (`PlanSigns`), RH8 |
+| A recon satellite's signals receiver, camera or radar | A party's radios, or the party, where it passed at that hour | RH17: later |
+| VLF, NAVTEX, AIS, marine and air bands | Nothing: raiders on foot do not use them | None |
+
+### What else there is
+
+| Source | Today | On the ladder |
+| --- | --- | --- |
+| **Our own people beside their way**: a halted caravan or a convoy with a radio that reaches home | They see a column pass, but only once something else has warned of it | RH13 |
+| **A truck with its ground surveillance mast up** | Sees caravans and trading parties on foot within 8 km, so on its own tile. A raid's column is not one of its targets yet, and it starts no warning | RH13 |
+| **An aircraft with the early-warning dome** | Sees no ground targets at all. By its sum it would see people at 55 km | RH17: later |
+| **Geophones** ([ground listening](ground-listening.md), GL9) | Not built. Feet near the walls, minutes ahead | RH17: later |
+
+**A fault in how we model it, found on the way** [C]: a raid's radios are two different things. Jamming takes the bands of its home town's radios
+(`RaidNets.BandsOf`); overhearing always takes one VHF hand-held (`fieldSet`). RH16 makes them one.
+
 ## The proposal: a ladder
 
 **Each source warns from where the raiders first come within its reach, on the way they really take, up to a most of its own** [A]. None gives less than today.
@@ -67,11 +128,13 @@ All of it is in the code [C]. One raid is held once, by the first of these that 
 | # | Source | Most, today | Most, proposed [A] | Why |
 | --- | --- | --- | --- | --- |
 | RH1 | Word of mouth | 1.5 hours | **1.5 hours** | Costs nothing |
-| RH2 | An ally by radio, a trusted town by letter | 3 hours | **6 hours**, where the raiders' way passes within 8 tiles of a town of theirs; else 3 | Friends in the right place are worth more. Card `rh-friends` |
+| RH2 | An ally by radio, a trusted town by letter | 3 hours | **6 hours** [O], where the raiders' way passes within 8 tiles of a town of theirs; else 3 | Friends in the right place are worth more. Decided: card `rh-friends` |
 | RH3 | Their radios overheard at home | 2 hours | **6 hours**, on a good line, from as far out as they are heard; on a poor one, 2 | A better aerial and a manned desk earn something |
 | RH4 | **Their radios overheard by a listening post** | None | **12 hours**, where their way passes within its earshot and its word gets home | The dearest thing that listens for people on foot. Only its tall antenna: hand-helds do not work HF. RC23 left room for it |
 | RH5 | Jamming their net | 3 hours | **3 hours** | A delay, not a warning |
-| RH6 | Radars, the over-the-horizon radar | 4 and 24 hours | **As they are** | Another kind of raid. A day stays the longest warning there is |
+| RH6 | Radars, the over-the-horizon radar, for raids by air | 4 and 24 hours | **As they are** | Another kind of raid. A day stays the longest warning there is |
+| RH12 | **A radar at home with the moving-target filter, for raids on foot** | None | **4 hours**, by its own sum: half an hour to about two on flat land, more from a height | The most a radar at home gives for any raid. Sure, and blind to nobody, but short. Card `rh-ground-radar` |
+| RH13 | **A picket**: our own people halted beside their way, or a truck there with its mast up, with a radio that reaches home | None | **6 hours**, from where the picket stands | It costs people, or a truck, kept away from home. Card `rh-pickets` |
 
 - **RH7, how they add up** [A]: every source is asked, and the **longest** warning holds the raid, once. What the others know is told too: a side from one, a name from
   another. Hours are never added together.
@@ -81,12 +144,24 @@ All of it is in the code [C]. One raid is held once, by the first of these that 
 - **RH10, what a post's word tells** [A]: whose they are, about how many and which way they walk, as a net overheard at home does today (`PlanSigns.Overheard`). That is more than a post tells
   of a gathering (who and where only), because here it hears the raiders themselves.
 - **RH11, only walking raids with a way by land from their town.** All others keep today's figures.
+- **A column becomes a radar target** [A] with RH12 and RH13, beside the trading parties, so a scope and a warning agree.
+- **RH14, each source tells what it is good at** [A]. A radar tells how many and which side, never whose. A radio tells whose, and on a good line how many. A picket tells all of it.
+  With RH7, a colony with both a radar and a radio learns the most, which is a reason to keep both.
+- **RH15, the direction-finding array tells where, not sooner** [A]: with it, a raid overheard on a poor line still gives its side.
+- **RH16, one net for a raid** [A]: overhearing takes the same bands as jamming, so a raid from a town with better sets is heard as such. A net heard by the sky on HF
+  gives a name and no hours, since it could be anywhere.
+- **RH17, left for later** [A]: a satellite's pass, an aircraft with the dome on station, geophones. Each is one more row in the same table when it comes.
+- **RH18, the hours are data** [A]: every most in this table is a figure in `Rules.xml`, so balance after play is a changed number.
+
+**The whole ladder, for raids on foot, shortest first:** travellers 1.5 hours · jamming 3 · friends 3, or 6 beside their way · a radar at home by its sum, at most 4 · radios at home 2, or 6 on
+a good line · a picket 6 · a listening post 12. Raids by air keep 4, and 24 over the horizon.
 
 ```mermaid
 flowchart LR
   A["A raid sets out from its town"] --> B{"Who first hears it<br/>on its way?"}
   B -->|"A listening post"| C["Up to 12 hours"]
-  B -->|"Home's radios, or friends on the way"| D["Up to 6 hours"]
+  B -->|"Home's radios, friends or a picket on the way"| D["Up to 6 hours"]
+  B -->|"A radar at home"| G["Up to 4 hours, by its sum"]
   B -->|"A traveller"| E["1.5 hours"]
   B -->|"Nobody"| F["No warning"]
 ```
@@ -113,14 +188,18 @@ flowchart LR
 
 | Card | Question | The agent's lean |
 | --- | --- | --- |
-| `rh-ladder` | Should a warning's length follow from what heard the raiders? | A ladder, each source with a most of its own |
-| `rh-most` | How long should the best of them, a listening post on the raiders' way, give? | Up to 12 hours |
-| `rh-friends` | Should allies and trusted towns warn sooner when the raiders pass close to them? | Yes, up to 6 hours |
+| `rh-balance` | With every source counted, are these the right hours? | Yes, as in the table |
+| `rh-ground-radar` | Should radars at home see raiders who walk in? | Yes, with the moving-target filter |
+| `rh-pickets` | Should our own people or a radar truck beside their way warn home? | Yes, up to 6 hours |
+
+`rh-ladder`, `rh-most` and `rh-friends` are answered: [their words](#what-the-owner-answered). `rh-ground-radar` is asked because the owner's card of 28 Nov 2026 kept
+radar's warnings to raids by air (RD7 in [radar and air defence](radar-and-air-defence.md)).
 
 ## Limits and unknowns
 
 - **How far a hand-held is really heard is not worked out here**, only the horizon, which is the most it can be. The first step of building is to run the link budget for a home aerial
   and a post, before any figure is trusted.
 - **The save's figures are of 15 Dec 2026**, and are straight lines, not roads.
-- **A satellite's or an aircraft's picture does not find a column** today. It could name one, or start a warning; left for later [A].
-- **Raiders with no radio are never overheard** (savage tribes, mostly). Friends and travellers still see them.
+- **A satellite's or an aircraft's picture does not start a warning** today; left for later (RH17) [A].
+- **Raiders with no radio are never overheard** (savage tribes, mostly). Friends and travellers still see them, and a radar at home would (RH12).
+- **A column walks 22 km in a game hour** at 30 km to a tile. That is the game's own scale, not a real pace, and it is why a radar's kilometres buy so few hours.
