@@ -3,9 +3,9 @@
 ![A pilot walking towards a Harrier jet parked by a hangar at dusk](About/Preview.png)
 
 Fixes and patches for other authors' mods, each switched on only while that mod is active. It copies nothing from them. It covers
-**Harrier VTOL Attack Aircraft**, **Close Air Support: A-10 Warthog & Su-25 Frogfoot**, **Transport Helicopters: Chinook & Caracal**, **Hind Helicopter Gunship**, **Mongoose Attack Helicopter**, **Attack
+**Harrier VTOL Attack Aircraft**, **Close Air Support: A-10 Warthog & Su-25 Frogfoot**, **Transport Helicopters: Chinook, Caracal & Griffon**, **Hind Helicopter Gunship**, **Mongoose Attack Helicopter**, **Attack
 Helicopters: AH-64 Apache and Ka-52 Alligator** and **Transport Aircraft: C-130 Hercules** by potemkinvillager, **UH-60M Black
-Hawk** and **C-17 Globemaster III** by z3nt3, **InterRim Ballistic Missile** by Psionic Zephyr (its 1.7 fork by 49C-10), **RimPacts**, **Visit
+Hawk** and **C-17 Globemaster III** by z3nt3, **InterRim Ballistic Missile** by Psionic Zephyr (its 1.7 fork by 49C-10), **RimPacts**, **RimMarket**, **Visit
 Settlements** by Nina.Goblin, **Vehicle Framework**, **Vanilla Expanded Framework**'s outposts, **Vanilla Factions Expanded -
 Classical**, **Nice Research Tab** by Andromeda, **Apex Mechanoids** by Mortis, **Spaceship Turret Hull** by MK and **Combat Extended** (with **Simple sidearms**
 by PeteTimesSix), and RimThunder's heavy casting at The Dead Man's Switch's rotary forger. It also covers the **EA-6B Prowler**'s
@@ -30,8 +30,8 @@ Version 0.67.0, built 23 December 2026 for House D'thorga.
 - **RimWorld 1.7 only.**
 - **It replaces D'thorga Vehicle Patches and D'thorga Missile Patches: switch both off and this one on, in the same change.**
   RimSort warns if one is left on; your save needs nothing, and the missile settings carry over by themselves.
-- **Finish or cancel any half-built aircraft before installing or updating** (a Harrier, Black Hawk, C-17, Chinook, Caracal,
-  Hind, Mongoose, Apache, Alligator or C-130 frame): a frame keeps what was delivered and then asks for the new list.
+- **Finish or cancel any half-built aircraft before installing or updating** (a Harrier, Black Hawk, C-17, A-10, Su-25, Chinook,
+  Caracal, Griffon, Hind, Mongoose, Apache, Alligator, C-130 or C-295 frame): a frame keeps what was delivered and then asks for the new list.
 - **After a missile strike, wait for the message that the blast has spent itself before saving**: a blast still running when you
   save is forgotten on load.
 
@@ -105,9 +105,10 @@ One line each; the guide's [Patches chapter](../../docs/player-guide/patches.md)
   that mod's shells.
 - **The Dead Man's Switch - Legion**: its nuclear strike's radiation by distance and shelter, a setting (with D'thorga Medical's radiation
   model).
-- **Antigrain blasts and the nuclear boiler** (the game, Combat Extended, VFE Deserters, Vanilla Gravship Expanded 2, 长征工业合作社's
+- **Antigrain blasts, Dubs Rimatomics' nuke and the nuclear boiler** (the game, Combat Extended, VFE Deserters, Vanilla Gravship Expanded 2, 长征工业合作社's
   power system): a radiation dose at the flash, with D'thorga Medical's radiation model.
 - **RimPacts**: allies' assaults leave empty vehicles alone (temporary), and face a struck town's garrison from before the strike.
+- **RimMarket, with Vehicle Framework**: an aircraft in flight can help an ambushed trade convoy.
 - **Visit Settlements**: a visited settlement's map stays open while your people can still act there, and its food drops work.
 - **Biotech**, a setting: mech rechargers draw power by the size of the mech.
 - **Rimefeller**, with Biotech: mechanoids that craft also load and empty its autoclaves.

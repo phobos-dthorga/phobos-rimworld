@@ -11,7 +11,8 @@ from **D'thorga Submarines**, is a great missile boat, still being built out. Th
 
 ## The five-minute version
 
-**Steps 1 to 4 are the Fathom's**, for a colony that had already started on her research; nobody else can build her now.
+**Steps 1 to 4 are the Fathom's, and wait while she is set aside**: nobody can build her or her upgrade parts for now. Step 3 works
+on a boat you already have.
 
 1. Research **submersible hull** on the **D'thorga: Submarines** tab, after **vehicle parts** and Batteries.
 2. Build it in shallow water: 4 by 9 cells.
@@ -28,7 +29,7 @@ your boat away** for a minute.
 - **Set aside for now**: **the Fathom is not on the build menu**, and its upgrade parts are made at no bench. **The D'thorga:
   Submarines research tab shows only in a colony that has already put research into it.** **A boat already built keeps working**,
   as this page describes.
-- **Where you can still build her, research submersible hull** on the **D'thorga: Submarines** tab (after **vehicle parts** and Batteries). Each upgrade has its own
+- **Once she is back on the build menu, research submersible hull** on the **D'thorga: Submarines** tab (after **vehicle parts** and Batteries). Each upgrade has its own
   research and its own part from the vehicle parts bench.
 - **Build it in shallow water.** It is 4 by 9 cells. **A Crawler built at the old size, 3 by 8, keeps its old shape**: destroy it
   in dev mode and build a fresh one.

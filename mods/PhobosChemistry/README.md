@@ -123,6 +123,8 @@ How to build a works and what each reading means is in the player guide's [Chemi
 | **Cold separator refrigerator** | Ammonia converter | A third more ammonia, where there is hydrogen to spare | Works refinement |
 | **Longer iron bed** | Ammonia converter | A seventh more, under the same condition | Works refinement |
 | **Gas recovery pack** | Ammonia converter | A fifth more with the purge wide open and one cell; little otherwise | Works refinement |
+| **Oil burner** (with Rimefeller) | Lime kiln | Fires it on asphalt from a heated pipe, about 11 kg a day, with no wood | Lime burning |
+| **Taller column** (with Rimefeller) | Crude column | Cleaner kerosene, and firing up to triple | Crude distillation |
 
 **A whole works makes about 10 kg of urea a day on 5.3 kW**, and some 15 kg of quicklime from a kiln kept at full fire. The gains
 above come out of the sums; they were not set by hand.
