@@ -133,6 +133,9 @@ public interface IPhobosFittedParts
 {
     /// <summary>The parts fitted to it now.</summary>
     IEnumerable<Def> FittedParts { get; }
+    /// <summary>Fits again, to an item just taken out of a launcher, the parts it went in with, by their Def names (Framework 0.871.0). A comp puts back only
+    /// those that are its own; one that does not answer leaves them off.</summary>
+    void PutBack(IReadOnlyCollection<string> parts) { }
 }
 
 /// <summary>
@@ -225,6 +228,36 @@ public class CompPhobosLauncher : ThingComp, IRenameable, IPhobosLaunchPoint, IN
         icon = TexButton.Rename,
         action = () => Find.WindowStack.Add(new Dialog_RenameLaunchPad(this)),
     };
+
+    // ===== Taking the load out (Framework 0.871.0) =====
+
+    bool IPhobosLaunchPoint.CanTakeOut => true;
+
+    /// <summary>
+    /// Sets what it holds down beside it, with the parts fitted to it, and stops colonists loading it again until the player lets them. The game's refuel uses the
+    /// item up, so what comes out is one made anew: its wear is not remembered. Its words, or null when nothing came out.
+    /// </summary>
+    public string? TakeOut()
+    {
+        if (LoadedPayload is not { } payload || parent.Map is not { } map || parent.TryGetComp<CompRefuelable>() is not { } store) return null;
+        Thing item = ThingMaker.MakeThing(payload);
+        if (loadedFitted.Count > 0 && item is ThingWithComps withComps)
+            foreach (ThingComp comp in withComps.AllComps)
+                if (comp is IPhobosFittedParts fitted) fitted.PutBack(loadedFitted);
+        if (!GenPlace.TryPlaceThing(item, parent.Position, map, ThingPlaceMode.Near)) return null;
+        store.allowAutoRefuel = false;
+        store.ConsumeFuel(1f);
+        TakeLoaded();
+        return "PhobosSpace_TakenOut".Translate(payload.label.Named("LOAD"), PadName.Named("PAD")).Resolve();
+    }
+
+    /// <summary>A button that takes its load out, for a mod's launcher to show beside its own, with the mod's word for what it launches.</summary>
+    protected Command_Action TakeOutButton(string label, string desc)
+    {
+        var button = new Command_Action { defaultLabel = label, defaultDesc = desc, icon = LaunchIcons.Unload, action = () => LaunchPoints.TakeOut(this) };
+        if (LaunchPoints.TakeOutRefusal(this) is { } why) button.Disable(why);
+        return button;
+    }
 
     int INumberedPad.GivenNumber { get => number; set => number = value; }
 

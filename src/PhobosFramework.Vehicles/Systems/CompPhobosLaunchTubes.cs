@@ -163,14 +163,20 @@ public partial class CompPhobosLaunchTubes : VehicleComp
     {
         Fit();
         int took = 0;
-        for (int i = 0; i < tubes.Count; i++)
-        {
-            if (tubes[i].NullOrEmpty() || DefDatabase<ThingDef>.GetNamedSilentFail(tubes[i]) is not { } def) continue;
-            for (int n = 0; n < counts[i]; n++)
-                if (Vehicle.inventory.innerContainer.TryAdd(ThingMaker.MakeThing(def))) took++;
-            tubes[i] = "";
-            counts[i] = 0;
-        }
+        for (int i = 0; i < tubes.Count; i++) took += UnloadTube(i);
+        return took;
+    }
+
+    /// <summary>Takes everything in one tube out into her hold. How many came out.</summary>
+    int UnloadTube(int tube)
+    {
+        Fit();
+        if (tube >= tubes.Count || tubes[tube].NullOrEmpty() || DefDatabase<ThingDef>.GetNamedSilentFail(tubes[tube]) is not { } def) return 0;
+        int took = 0;
+        for (int n = 0; n < counts[tube]; n++)
+            if (Vehicle.inventory.innerContainer.TryAdd(ThingMaker.MakeThing(def))) took++;
+        tubes[tube] = "";
+        counts[tube] = 0;
         return took;
     }
 

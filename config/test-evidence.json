@@ -1031,6 +1031,10 @@
       "Once moved": [{"key": "radio.launch-control-reading", "variant": "moved"}],
       "a line says why": [{"key": "radio.launch-control-reading", "variant": "why-nothing"}]
     }},
+    "3025": {"parts": {
+      "The satellite is set down beside the silo": [{"key": "framework.launch-take-out", "variant": "PhobosRadio_LaunchSilo"}],
+      "carry the flasks out": ["framework.launch-fuel-unload", {"key": "framework.store-emptying", "variant": "PhobosRadio_LaunchSilo"}]
+    }},
     "2959": {"parts": {
       "Her lights": ["radio.launch-control-boat"],
       "flat map": ["radio.launch-control-boat-map"],

@@ -53,6 +53,10 @@ public interface IPhobosLaunchPoint
     void AskFor(ThingDef item);
     /// <summary>Launches what it holds as this mission wants; false, and nothing spent, when it cannot.</summary>
     bool LaunchFor(PhobosMission mission);
+    /// <summary>Whether what it holds can be taken out again (Framework 0.871.0). Not unless it says so.</summary>
+    bool CanTakeOut => false;
+    /// <summary>Takes out what it holds, unlaunched, and says where it went; null when nothing came out. Ask through <see cref="LaunchPoints.TakeOut"/>.</summary>
+    string? TakeOut() => null;
 }
 
 /// <summary>A comp on something that moves and carries launch points of its own (LC7c): a boat's tubes.</summary>
@@ -144,6 +148,21 @@ public static class LaunchPoints
         foreach (LaunchCheck check in point.Checks())
             if (!check.Passed) return check.Why;
         return null;
+    }
+
+    /// <summary>Why what a point holds cannot be taken out now, or null: it can (Framework 0.871.0).</summary>
+    public static string? TakeOutRefusal(IPhobosLaunchPoint point) => point.Held == null ? "PhobosSpace_NothingToTakeOut".Translate().Resolve()
+        : point.CanTakeOut ? null : "PhobosSpace_CannotTakeOut".Translate().Resolve();
+
+    /// <summary>The player's order to take out what a point holds, from its own button or launch control: done, and said.</summary>
+    public static bool TakeOut(IPhobosLaunchPoint point)
+    {
+        string? why = TakeOutRefusal(point), held = point.Held?.label;
+        string? says = why == null ? point.TakeOut() : null;
+        Messages.Message(says ?? why ?? "PhobosSpace_CannotTakeOut".Translate().Resolve(), point.Owner, says != null ? MessageTypeDefOf.TaskCompletion : MessageTypeDefOf.RejectInput, historical: false);
+        if (says != null && Seen.Wants("framework.launch-take-out", point.Owner, point.Owner.def.defName))
+            Seen.Note("framework.launch-take-out", point.Owner, held, point.Owner.def.defName);
+        return says != null;
     }
 
     /// <summary>Numbers every point of a map that has none yet, in the order they were built (LC1).</summary>

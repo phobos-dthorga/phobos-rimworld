@@ -238,4 +238,10 @@
   <PhobosLaunchCtl_KeysWhen>With the mouse over this panel: Enter plans it, Tab goes to the first step.</PhobosLaunchCtl_KeysWhen>
   <PhobosLaunchCtl_KeysStrikeWhere>With the mouse over this panel: up and down move the time, Tab goes on.</PhobosLaunchCtl_KeysStrikeWhere>
   <PhobosLaunchCtl_KeysStrikeWhen>With the mouse over this panel: up and down move the time, Enter plans it, Tab goes to the first step.</PhobosLaunchCtl_KeysStrikeWhen>
+  <!-- Pads: under the board, for the pad chosen on it (Radio 0.549.0). {LOAD} is the satellite or missile inside, {PAD} is "silo 3". -->
+  <PhobosLaunchCtl_UnloadChoose>Choose a pad to unload it.</PhobosLaunchCtl_UnloadChoose>
+  <PhobosLaunchCtl_UnloadSatellite>Unload satellite</PhobosLaunchCtl_UnloadSatellite>
+  <PhobosLaunchCtl_UnloadLoad>Take out its load</PhobosLaunchCtl_UnloadLoad>
+  <PhobosLaunchCtl_UnloadFuel>Unload fuel</PhobosLaunchCtl_UnloadFuel>
+  <PhobosLaunchCtl_UnloadTip>Take the {LOAD} out of {PAD}, unlaunched. From a silo it is set down beside it, and colonists do not load it again until you let them. From a boat's tube it goes into her hold.</PhobosLaunchCtl_UnloadTip>
 </LanguageData>

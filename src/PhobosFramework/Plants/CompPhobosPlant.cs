@@ -83,7 +83,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
     /// (limestone blocks and chunks), what is in it cannot say which went in.
     /// </summary>
     Dictionary<string, string> filledWith = new();
-    /// <summary>The stores with a hatch both ways the player has ordered emptied out, by their vessel (Framework 0.746.0): until each is empty.</summary>
+    /// <summary>The stores the player has ordered emptied out, by their vessel (Framework 0.746.0): one with a hatch both ways until it is empty, an inlet's until the
+    /// player takes the order back (Framework 0.871.0).</summary>
     List<string> emptying = new();
     /// <summary>What sibling comps say of whether a store's goods run now (a heated store's asphalt), found when it is set down, so not saved.</summary>
     List<IPlantStoreFlow> flows = new();
@@ -465,9 +466,13 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
     }
 
     /// <summary>Whether haulers are emptying this store out (Framework 0.746.0): every whole thing goes out, whatever the levels, and nothing comes in.</summary>
-    public bool Emptying(PlantHatch hatch) => emptying.Contains(hatch.vessel);
+    public bool Emptying(PlantHatch hatch) => Emptying(hatch.vessel);
 
-    /// <summary>Orders a store with a hatch both ways emptied out, or takes the order back.</summary>
+    /// <summary>The same by the store's key.</summary>
+    public bool Emptying(string vessel) => emptying.Contains(vessel);
+
+    /// <summary>Orders a store emptied out, or takes the order back. One with a hatch both ways ends the order itself once it is empty; an inlet's store (Framework
+    /// 0.871.0, a launch silo's propellant) stays empty until the order is taken back, or haulers and pipes would fill it again at once.</summary>
     public void SwitchEmptying(PlantHatch hatch)
     {
         if (!emptying.Remove(hatch.vessel)) emptying.Add(hatch.vessel);
@@ -482,8 +487,8 @@ public class CompPhobosPlant : ThingComp, ISteadyLook, IBuildingMachine
     public bool PipeTakes(PhobosPipedDef good, string vessel)
     {
         if (!Knows(good) || Run?.MayBeGiven(vessel, good.substances) == false) return false;
+        if (Emptying(vessel)) return false;
         if (Run is not { } plant || Hatches.FirstOrDefault(each => each.both && each.vessel == vessel) is not { } hatch) return true;
-        if (Emptying(hatch)) return false;
         var made = new List<IReadOnlyList<int>>();
         foreach (PlantGood each in hatch.goods) made.Add(hatch.MadeOf(plant, each));
         int at = OneGoodRule.Match(made, good.substances.Select(plant.SubstanceOf).ToList());

@@ -195,6 +195,9 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
         return held.TryDropAll(parent.Position, map, ThingPlaceMode.Near);
     }
 
+    bool IPhobosLaunchPoint.CanTakeOut => true;
+    string? IPhobosLaunchPoint.TakeOut() => Unload() ? "PhobosLaunchBay_Unloaded".Translate().Resolve() : null;
+
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
         foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
@@ -241,10 +244,9 @@ public class CompPhobosLaunchBay : ThingComp, IThingHolder, ITwoKeyPanel, IPhobo
             defaultLabel = "PhobosLaunchBay_UnloadLabel".Translate(),
             defaultDesc = "PhobosLaunchBay_UnloadDesc".Translate(),
             icon = LaunchIcons.Unload,
-            action = () => Messages.Message(Unload() ? "PhobosLaunchBay_Unloaded".Translate() : "PhobosLaunchBay_NotLoaded".Translate(), parent,
-                MessageTypeDefOf.TaskCompletion, historical: false),
+            action = () => LaunchPoints.TakeOut(this),
         };
-        if (!Loaded) unload.Disable("PhobosLaunchBay_NotLoaded".Translate());
+        if (LaunchPoints.TakeOutRefusal(this) is { } empty) unload.Disable(empty);
         yield return unload;
     }
 

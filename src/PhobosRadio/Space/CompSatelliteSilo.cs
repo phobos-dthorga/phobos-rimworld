@@ -144,6 +144,7 @@ public class CompSatelliteSilo : CompPhobosLauncher
             icon = LaunchIcons.ChooseLoad,
             action = OfferLoads,
         };
+        yield return TakeOutButton("PhobosSatSilo_UnloadLabel".Translate(), "PhobosSatSilo_UnloadDesc".Translate());
         yield return RenamePadButton();
         // Radio 0.103.0: when each satellite next passes over each home.
         yield return UI.Window_SatellitePasses.Button();
@@ -153,8 +154,15 @@ public class CompSatelliteSilo : CompPhobosLauncher
 
     void OfferLoads()
     {
-        var options = new List<FloatMenuOption> { new("PhobosSatSilo_Any".Translate().CapitalizeFirst(), () => Choose(null)) };
-        foreach (ThingDef kind in CouldTake) options.Add(new FloatMenuOption(kind.LabelCap, () => Choose(kind), kind));
+        var options = new List<FloatMenuOption> { new("PhobosSatSilo_Any".Translate().CapitalizeFirst(), () => Order(null)) };
+        foreach (ThingDef kind in CouldTake) options.Add(new FloatMenuOption(kind.LabelCap, () => Order(kind), kind));
         Find.WindowStack.Add(new FloatMenu(options));
+    }
+
+    /// <summary>The player's choice of load: colonists may bring it from now on, so a silo unloaded before (which stops them) is filled again.</summary>
+    void Order(ThingDef? kind)
+    {
+        Choose(kind);
+        if (parent.TryGetComp<CompRefuelable>() is { } store) store.allowAutoRefuel = true;
     }
 }

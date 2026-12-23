@@ -160,7 +160,7 @@ public static class PlantHands
     /// <summary>How many of a good an inlet (a hatch that only takes) wants brought now, beside what others are already bringing; 0 for none.</summary>
     static int Wants(Pawn pawn, CompPhobosPlant comp, PlantHatch hatch, PlantGood good, bool forced)
     {
-        if (!comp.Uses(hatch, good)) return 0;
+        if (!comp.Uses(hatch, good) || comp.Emptying(hatch)) return 0;
         (double held, double room) = Stock(comp, hatch);
         double coming = Coming(comp, hatch, pawn).kilograms;
         return PlantGoodsRule.WorthBringing(held + coming, room - coming, good.Kilograms, hatch.askBelow, forced) ? PlantGoodsRule.Whole(room - coming, good.Kilograms) : 0;
@@ -216,6 +216,8 @@ public static class PlantHands
             foreach (PlantHatch hatch in comp.Hatches)
             {
                 if (hatch.gives || hatch.goods.Find(good => good.thing == carried.def) is not { } kind) continue;
+                // Ordered emptied out while this was on its way: nothing goes in.
+                if (comp.Emptying(hatch)) break;
                 // A store both ways that came to hold another good meanwhile takes none of this one.
                 if (hatch.both && (!comp.KeptFor(hatch, kind) || !OneGoodRule.Allows(comp.HeldFor(hatch), hatch.goods.IndexOf(kind)))) break;
                 moved = Math.Min(carried.stackCount, PlantGoodsRule.Whole((hatch.both ? StockOf(comp, hatch, kind) : Stock(comp, hatch)).room, kind.Kilograms));
@@ -247,6 +249,8 @@ public static class PlantHands
                 if ((forced || comp.Keeps(hatch) || comp.Emptying(hatch)) && ToGive(comp, hatch, forced) > 0) return hatch;
                 continue;
             }
+            // An inlet's store gives only while it is being emptied out (Framework 0.871.0).
+            if (!hatch.gives && comp.Emptying(hatch) && PlantGoodsRule.Whole(Stock(comp, hatch).held, hatch.goods[0].Kilograms) > 0) return hatch;
             if (!hatch.gives || (!forced && !comp.Keeps(hatch))) continue;
             (double held, double room) = Stock(comp, hatch);
             if (PlantGoodsRule.WorthEmptying(held, room, hatch.goods[0].Kilograms, hatch.load, forced)) return hatch;
@@ -268,7 +272,7 @@ public static class PlantHands
         PlantSounds.Play(hatch.sound ?? good.thing.soundDrop, comp.parent);
         if (Seen.Wants("framework.plant-emptied", comp.parent)) Seen.Note("framework.plant-emptied", comp.parent, count + " " + good.thing.label, comp.parent.def.defName);
         if (hatch.both && Seen.Wants("framework.hatch-both", comp.parent, "out")) Seen.Note("framework.hatch-both", comp.parent, count + " " + good.thing.label, "out");
-        bool emptying = hatch.both && comp.Emptying(hatch);
+        bool emptying = comp.Emptying(hatch);
         // Seen in play (Framework 0.746.0): goods carried out of a store being emptied out, once for each kind of store.
         if (emptying && Seen.Wants("framework.store-emptying", comp.parent, comp.parent.def.defName))
             Seen.Note("framework.store-emptying", comp.parent, count + " " + good.thing.label, comp.parent.def.defName);

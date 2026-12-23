@@ -1419,6 +1419,29 @@ agent's [A], for the owner to revise.
 - **Not done here**: pictures at 420 px and 1920 by 1080 (LC74) need the game run, so the fit is reasoned, not seen; and the recording
   over a fleet, before and after, is the owner's.
 
+#### Bigger, and unloading (LC87 to LC89)
+
+Built on 23 Dec 2026 (Framework 0.871.0, Radio 0.549.0) from the owner's words that day, with a picture of the screen: "I think the window in
+general needs enlarging", "it should be possible to order the unloading of satellite launch silos, etc.", and "There should be separate buttons
+for the unloading of fuel and the unloading of the satellite itself" [O]. No setting is added. The figures and the ways below are the agent's [A], for the
+owner to revise.
+
+- **LC87, bigger.** The panel wants 820 px on the world map (it was 640) and 520 px on a colony's map (420), still at most 40 % of the screen. It now stands left of
+  the clock's block rather than above it (`KitEdgePanel.Tall`), so it runs down to the bar: the height was what the flat map and the board lacked. The steps'
+  column is 180 px (150). This replaces the sizes in LC15 and LC17, and for this window the card `lc-s4-edge-clear`'s "above the clock".
+- **LC88, the load comes out.** **Unload satellite** on the silo, and a button under the board in Pads for the pad chosen, for every launch point: a strike or
+  interceptor silo and a boat's tube could already be emptied at their own buttons, one tube at a time only here. It is at once, with no
+  hauler's walk, as those are. The silo's loading then stops until the player picks a load or switches it on, or haulers would put it straight back. **Its fitted parts
+  come out with it** (`IPhobosFittedParts.PutBack`); its wear does not, since the game's refuelling uses the item up.
+- **LC89, the fuel comes out, by its own order.** **Unload fuel** is a switch, not a press: haulers carry the flasks out by the tank farm's Empty out, and **while it is on
+  nothing comes in, by hand or by pipe, and nothing launches**. It does not end by itself, as a tank's does: a silo is kept full by haulers and pipes, which would fill it
+  again at once. Without D'thorga Chemistry a silo takes no propellant and has no such button.
+- **The four questions.** It lets the player change their mind about a loaded silo, or take its satellite and propellant back for another pad, a sale or a move. It stops a
+  silo launching while it is being unloaded. It changes planning: a wrong load costs a haul, not a launch. Outside the silo, haulers, the pipes and any plan
+  kept to that pad take notice; a plan says at once that its silo is empty (LC5).
+- **Risk**: low. Nothing is lost but the oxygen that boils from its flasks once they are out, 1.5 % a day.
+- **Cost**: nothing while nobody unloads; one short list looked up for each joined machine as a pipe shares.
+
 ### Advised against [A]
 
 - **Dice for a launch failing.** The stuck dish already rolls (`UnfoldingDish.stuckChance`); by the shared rule it follows honest

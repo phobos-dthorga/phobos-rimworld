@@ -3,6 +3,7 @@ using System.Linq;
 using Phobos.Framework;
 using Phobos.Framework.Kit;
 using Phobos.Framework.Launch;
+using Phobos.Framework.Plants;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Space;
 using Phobos.Radio.Physics;
@@ -32,7 +33,7 @@ namespace Phobos.Radio.UI;
 public sealed partial class Window_LaunchControl : KitEdgePanel
 {
     public const string ViewStrip = "launch-control";
-    const float WorldWidth = 640f, ColonyWidth = 420f, StepsWidth = 150f, LineHeight = 22f, Gap = 6f;
+    const float WorldWidth = 820f, ColonyWidth = 520f, StepsWidth = 180f, LineHeight = 22f, Gap = 6f;
     /// <summary>How many lanes the timeline shows before it scrolls (authored).</summary>
     const int LanesShown = 6;
     /// <summary>How far one press moves a geostationary slot, in degrees [authored], as the planner's did.</summary>
@@ -74,6 +75,9 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
     Window_LaunchControl() { }
 
     protected override float WantedWidth => OnWorld ? WorldWidth : ColonyWidth;
+
+    /// <summary>It stands left of the clock and runs down to the bar: the maps and the board need the height.</summary>
+    protected override bool Tall => true;
 
     protected override string? Title => "PhobosLaunchCtl_Title".Translate();
 
@@ -359,6 +363,8 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
             KitText.Empty(rect, "PhobosLaunchCtl_NoPads".Translate());
             return;
         }
+        DrawUnload(new Rect(rect.x, rect.yMax - UnloadHeight, rect.width, UnloadHeight));
+        rect.yMax -= UnloadHeight + Gap;
         KitBoardEvent did = KitBoard.Draw(rect, board.Groups, boardScroll, selected, keys: preventCameraMotion);
         if (did.Act == KitBoardAct.Nothing || board.At(did.Place) is not { } pad) return;
         selected = did.Place;
@@ -368,6 +374,54 @@ public sealed partial class Window_LaunchControl : KitEdgePanel
             // Jumped to on its map; launch control stays open and changes with the view.
             if (pad.Point.Owner is { Spawned: true } owner) CameraJumper.TryJumpAndSelect(owner);
             else CameraJumper.TryJumpAndSelect(pad.Point.Owner);
+        }
+    }
+
+    const float UnloadHeight = 26f, UnloadButton = 170f;
+
+    /// <summary>Under the board, for the pad chosen on it: its name, and a button each to take out what it holds and to unload its fuel. A pad whose launches take no
+    /// fuel has no second button (gear it lacks).</summary>
+    void DrawUnload(Rect rect)
+    {
+        if (board.At(selected) is not { } pad)
+        {
+            using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, KitColours.Quiet)) Widgets.Label(rect, "PhobosLaunchCtl_UnloadChoose".Translate());
+            return;
+        }
+        IPhobosLaunchPoint point = pad.Point;
+        float x = rect.xMax;
+        if (point.Owner.TryGetComp<CompPhobosLaunchPropellant>() is { } fuel)
+        {
+            x -= UnloadButton;
+            var at = new Rect(x, rect.y, UnloadButton, rect.height);
+            string label = "PhobosLaunchCtl_UnloadFuel".Translate();
+            if (fuel.UnloadRefusal is { } why) KitRows.Unusable(at, label, why);
+            else if (KitRows.Switch(at, label, fuel.Unloading, CompPhobosLaunchPropellant.UnloadTip))
+            {
+                fuel.SwitchUnloading();
+                board.Stale();
+            }
+            x -= Gap;
+        }
+        x -= UnloadButton;
+        var load = new Rect(x, rect.y, UnloadButton, rect.height);
+        string take = (point is CompSatelliteSilo ? "PhobosLaunchCtl_UnloadSatellite" : "PhobosLaunchCtl_UnloadLoad").Translate();
+        if (LaunchPoints.TakeOutRefusal(point) is { } refused) KitRows.Unusable(load, take, refused);
+        else
+        {
+            TooltipHandler.TipRegion(load, "PhobosLaunchCtl_UnloadTip".Translate(SiloLines.Package(point.Held, point.HeldParts).Named("LOAD"), point.PadName.Named("PAD")));
+            if (Widgets.ButtonText(load, take))
+            {
+                LaunchPoints.TakeOut(point);
+                board.Stale();
+            }
+        }
+        using (new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, Color.white))
+        {
+            var name = new Rect(rect.x, rect.y, x - Gap - rect.x, rect.height);
+            string whole = point.PadName.CapitalizeFirst(), shown = whole.Truncate(name.width);
+            Widgets.Label(name, shown);
+            if (shown != whole) TooltipHandler.TipRegion(name, whole);
         }
     }
 

@@ -466,6 +466,10 @@ public class CompBeaconPad : CompPhobosLauncher
   `WorldComponent_PhobosMissions.Add`. It names a place, and any launcher there that holds the item serves it; `Pin` keeps it to one.
 - **Your launcher is a launch point already** if it is a `CompPhobosLauncher`. Override `LaunchFor` where your launch does more than the kit's.
   Anything else that launches gives `IPhobosLaunchPoint` and adds itself with `LaunchPoints.Add` as it spawns, and `Remove` as it goes.
+- **What it holds can be taken out again** (Framework 0.871.0): the kit's launcher sets its load down beside it, and `TakeOutButton` makes the
+  button, with your words. A launch point of your own says `CanTakeOut` and does it in `TakeOut`; launch control then offers it too. Parts
+  fitted to the item go back on through `IPhobosFittedParts.PutBack`; a comp that does not answer it leaves them off.
+- **A `CompPhobosLaunchPropellant` brings its own Unload fuel button** (Framework 0.871.0), with nothing to write.
 - **A kind of mission of your own**: a `PhobosMissionKindDef` in XML and a class deriving from `MissionWorker`. From Framework 0.850.0 it may
   also say its least hold (`LeastHoldHours`), what must happen first at its time (`AtTime`), when it can never go any more (`Ended`), and
   its own letter and message (`LetterText`, `HoldBeginsText`).

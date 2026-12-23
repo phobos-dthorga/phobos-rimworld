@@ -13,6 +13,15 @@
   <PhobosSpace_PadName>pad {PAD}</PhobosSpace_PadName>
   <PhobosSpace_RenamePadLabel>Name this pad</PhobosSpace_RenamePadLabel>
   <PhobosSpace_RenamePadDesc>This is launch pad {NUMBER} of this place, a number it keeps as long as it stands. Give it a name to go beside the number, or leave the name empty for the number alone.</PhobosSpace_RenamePadDesc>
+  <!-- Taking out what a pad holds, and its propellant (Framework 0.871.0). {PAD} is "silo 3". -->
+  <PhobosSpace_NothingToTakeOut>There is nothing in it to take out.</PhobosSpace_NothingToTakeOut>
+  <PhobosSpace_CannotTakeOut>What is in it cannot be taken out.</PhobosSpace_CannotTakeOut>
+  <PhobosSpace_TakenOut>The {LOAD} is out, beside {PAD}. Colonists load nothing there until you let them again.</PhobosSpace_TakenOut>
+  <PhobosSpace_UnloadFuel>Unload fuel</PhobosSpace_UnloadFuel>
+  <PhobosSpace_UnloadFuelDesc>Haulers carry the rocket's propellant out to a stockpile, or set it down beside this where no stockpile will take it. While this is on, no propellant comes in, by hand or by pipe, and nothing launches from here. Switch it off to fill it again.\n\nWhat it is loaded with stays inside.</PhobosSpace_UnloadFuelDesc>
+  <PhobosSpace_NoFuelToUnload>There is no propellant in it to carry out.</PhobosSpace_NoFuelToUnload>
+  <PhobosSpace_FuelUnloading>Its propellant is being carried out, and none comes in.</PhobosSpace_FuelUnloading>
+  <PhobosSpace_FuelKeptOut>Its propellant is out. None comes in until Unload fuel is switched off.</PhobosSpace_FuelKeptOut>
   <PhobosSpace_NoPower>It has no power.</PhobosSpace_NoPower>
   <PhobosSpace_Roofed>It needs open sky: something roofs it over.</PhobosSpace_Roofed>
   <PhobosSpace_HoldLightning>Holding for lightning: no launch while lightning is about, nor for half an hour after the last of it. About {MINUTES} minutes to go.</PhobosSpace_HoldLightning>

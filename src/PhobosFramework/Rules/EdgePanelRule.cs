@@ -21,12 +21,14 @@ public static class EdgePanelRule
 
     /// <summary>
     /// From the screen's top to above the bar at its foot. On the right it stands left of the alerts' column, and where the clock's block
-    /// reaches in under it, it ends above that block. On the left it stands at the edge.
+    /// reaches in under it, it ends above that block. On the left it stands at the edge. With <paramref name="tall"/> (Framework 0.871.0) it stands left of
+    /// that block instead, so on the right too it runs down to the bar.
     /// </summary>
-    public static (float X, float Y, float Width, float Height) Place(float screenWidth, float screenHeight, float wantedWidth, bool right, ScreenKept kept)
+    public static (float X, float Y, float Width, float Height) Place(float screenWidth, float screenHeight, float wantedWidth, bool right, ScreenKept kept, bool tall = false)
     {
         float width = Math.Min(wantedWidth, screenWidth * MostShare);
-        float x = right ? Math.Max(0f, screenWidth - kept.Column - width) : 0f;
+        float beside = tall ? Math.Max(kept.Column, kept.FootWidth) : kept.Column;
+        float x = right ? Math.Max(0f, screenWidth - beside - width) : 0f;
         float foot = screenHeight - kept.Bar;
         if (x + width > screenWidth - kept.FootWidth) foot = Math.Min(foot, kept.FootTop);
         return (x, 0f, width, Math.Max(LeastHeight, foot));

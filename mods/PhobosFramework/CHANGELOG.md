@@ -4,6 +4,27 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.871.0] - 2026-12-23 - Draft
+
+What launch control in D'thorga Signals and Society needed to be bigger and to unload a silo (LC87 to LC89; docs/development/launch-control.md), on the owner's words of
+23 Dec 2026. The words players read are the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **Unload fuel on a launch silo**: haulers carry the rocket's propellant back out in flasks. While it is on, nothing comes in, by hand or by pipe, and nothing launches from
+  there. Switch it off to fill it again. It shows where a silo needs propellant, as with D'thorga Chemistry.
+
+### For modders
+
+- **A launcher's load can be taken out again**: IPhobosLaunchPoint has CanTakeOut and TakeOut, LaunchPoints.TakeOut gives the player's order, and CompPhobosLauncher does it, with
+  TakeOutButton for your button. IPhobosFittedParts has PutBack for the parts fitted to the item. All of them may be left out.
+- **CompPhobosPlant.SwitchEmptying works on an inlet's store too**: it is emptied by haulers and takes nothing until the order is taken back.
+- **KitEdgePanel has Tall**: the window stands left of the clock and runs down to the bar.
+
+### Save compatibility
+
+- Safe to update mid-game. An order to unload fuel is saved where a tank's order to empty out already is.
+
 ## [0.870.0] - 2026-12-23 - Draft
 
 The in-game guide made easy to find (IG17, IG19, IG20 and IG21, with IG7, IG8 and IG15; docs/development/in-game-guide.md), on the owner's go and card answers of

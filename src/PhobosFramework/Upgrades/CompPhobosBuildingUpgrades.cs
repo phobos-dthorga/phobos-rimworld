@@ -34,6 +34,12 @@ public class CompPhobosBuildingUpgrades : ThingComp, IBuildingWork, IPhobosFitte
 
     /// <summary>The upgrades fitted, for a launcher that takes this item up (Framework 0.617.0).</summary>
     IEnumerable<Def> IPhobosFittedParts.FittedParts => fitted;
+
+    void IPhobosFittedParts.PutBack(IReadOnlyCollection<string> parts)
+    {
+        foreach (string name in parts)
+            if (DefDatabase<PhobosBuildingUpgradeDef>.GetNamedSilentFail(name) is { } def) SetFitted(def, true);
+    }
     PhobosBuildingUpgradeDef? ordered;
     bool removing;
     float workDone;

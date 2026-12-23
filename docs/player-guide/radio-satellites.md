@@ -19,7 +19,12 @@
 3. Make a satellite at the **fabrication bench**. Colonists load it into the silo.
    - **With several kinds in store, tell each silo what it takes.** Press **Load** on the silo and pick a satellite: colonists then
      bring only that kind. On **any satellite**, as every silo starts, they bring whichever is nearest to them.
-   - One already inside stays until it is launched.
+   - One already inside stays until it is launched or unloaded.
+   - **Unload satellite** on the silo takes it out and sets it down beside it, with everything fitted to it (from Radio 0.549.0). Colonists then
+     load nothing there until you pick a load again under **Load**, or switch automatic refuelling back on.
+   - **Unload fuel** is a button of its own, where the rocket needs propellant (with [D'thorga Chemistry](chemistry.md)). Haulers carry the
+     flasks out. **While it is on, nothing comes in and nothing launches from that silo.** Switch it off to fill it again.
+   - Select several silos to unload them all with one press.
 4. Press **Launch satellite**. A lap takes 6 hours at first (mod settings, Radar page, Satellites: 1½, 3, 6 or 12). Each lap its path over the ground is further west, and each day the passes come back at the same times.
 
 **Select it on the world map** to see whom it hears now and when it next passes your homes. **Show passes** lists them all.
@@ -33,7 +38,7 @@ open launch control, and the numbers show over the silos on the map.
 with **Launch control** on a satellite, a silo or the passes window, with **the launch button among the small buttons at the foot of the
 world map**, or from a home's **Launch** tab on the world map.
 
-- **It stands at the right edge of the screen**: wide on the world map, narrow on a colony's map, and it changes as you switch. **While the
+- **It stands at the right of the screen**, left of the clock and as tall as the screen allows: wide on the world map, narrower on a colony's map, and it changes as you switch. **While the
   mouse is over it, the arrow keys are the panel's**, not the camera's.
 - **On top, a timeline of the coming days** (1, 3, 10 or 60): your planned launches, each with how long it may be held; the hours a
   satellite is over the chosen place; and a lane for each satellite, marked with **the day its battery will be worn**. Launch its
@@ -53,6 +58,7 @@ world map**, or from a home's **Launch** tab on the world map.
   which silo it is kept to, or remove it.
 - **Pads**: every silo, and every launch tube of a boat, as a tile grouped by place. Each has lights for being placed,
   loaded, fuelled, powered and under open sky, with the first problem in words; what it holds, or **empty**; and the time to its next launch.
+  **Click a pad to unload it**: under the board are **Unload satellite** (or **Take out its load**, for a missile or a boat's tube) and **Unload fuel**.
 - **Strike and interceptor silos are there too** (from Radio 0.539.0). An interceptor silo's tile names the radar it fires on, and says **no
   radar** when nothing watches your sky. It fires by itself, so there is nothing to plan.
 - **Boat**: a page for [a boat with launch tubes](submarines.md#her-page-in-launch-control), while you have one.

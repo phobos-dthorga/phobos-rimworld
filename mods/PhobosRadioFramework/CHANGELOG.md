@@ -5,6 +5,28 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.549.0] - 2026-12-23 - Draft
+
+Launch control is bigger, and a satellite silo can be unloaded (LC87 to LC89; docs/development/launch-control.md), on the owner's words of 23 Dec 2026. The sizes and the words
+players read are the agent's, for the owner to revise. It needs D'thorga Framework 0.871.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **A satellite can be taken out of its launch silo.** Press Unload satellite: it is set down beside the silo with everything fitted to it. Colonists load nothing there until
+  you pick a load again, or switch automatic refuelling back on.
+- **Fuel has its own button.** Unload fuel has haulers carry the propellant out, and the satellite stays inside. It shows where the rocket needs propellant, as with
+  D'thorga Chemistry.
+- **Both are in launch control too.** Choose a pad under Pads, and the buttons are under the board. They also take the missile out of a silo, or empty one tube of a boat.
+
+### Changed
+
+- **Launch control is wider and taller.** It stands beside the clock and runs down to the bottom bar, so the flat map and the pads have more room.
+- **Picking a load for a silo lets colonists load it again**, if that was switched off.
+
+### Save compatibility
+
+- Safe to update mid-game: nothing new is saved.
+
 ## [0.548.0] - 2026-12-23 - Draft
 
 The radio's machines in the in-game guide made easy to find (IG15 and IG19; docs/development/in-game-guide.md). It needs D'thorga Framework 0.870.0. Which machines

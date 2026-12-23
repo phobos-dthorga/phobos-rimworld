@@ -171,6 +171,10 @@ public abstract class KitEdgePanel : KitPanel
     /// <summary>How wide it would like to be; it never takes more than <see cref="EdgePanelRule.MostShare"/> of the screen.</summary>
     protected virtual float WantedWidth => 420f;
 
+    /// <summary>Whether it stands left of the clock's block rather than above it, and so runs the whole way down to the bar (Framework 0.871.0): for a window that
+    /// needs its height more than the strip beside the alerts. Of no matter on the left, where it does so anyway.</summary>
+    protected virtual bool Tall => false;
+
     /// <summary>False when it has no more business on the screen, and it closes itself: a window for the world map alone, once off it.</summary>
     protected virtual bool StillWanted => true;
 
@@ -191,13 +195,14 @@ public abstract class KitEdgePanel : KitPanel
         if (placed != windowRect) windowRect = placed;
     }
 
-    Rect Placed() => Place(new Vector2(Verse.UI.screenWidth, Verse.UI.screenHeight), WantedWidth, Side, ClockTop());
+    Rect Placed() => Place(new Vector2(Verse.UI.screenWidth, Verse.UI.screenHeight), WantedWidth, Side, ClockTop(), Tall);
 
-    /// <summary>Where such a window stands on a screen of a given size, with the top of the game's clock block at <paramref name="clockTop"/>.</summary>
-    public static Rect Place(Vector2 screen, float wantedWidth, KitEdge side, float clockTop)
+    /// <summary>Where such a window stands on a screen of a given size, with the top of the game's clock block at <paramref name="clockTop"/>, and
+    /// whether it stands beside that block (<see cref="Tall"/>).</summary>
+    public static Rect Place(Vector2 screen, float wantedWidth, KitEdge side, float clockTop, bool tall = false)
     {
         (float x, float y, float width, float height) = EdgePanelRule.Place(screen.x, screen.y, wantedWidth, side == KitEdge.Right,
-            new ScreenKept(AlertColumn, ClockWidth, clockTop, MainBar));
+            new ScreenKept(AlertColumn, ClockWidth, clockTop, MainBar), tall);
         return new Rect(x, y, width, height).Rounded();
     }
 

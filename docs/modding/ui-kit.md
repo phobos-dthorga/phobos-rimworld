@@ -56,7 +56,7 @@ copy it, rename it, build it, and see it in the game. Every example below is tak
 | `KitPadTile`, `KitTileMeter`, `KitTilePill`; `KitBoard`, `KitBoardGroup` | One machine as a tile, and a board of them in groups: it scrolls, draws only the tiles in view, and tells you which tile was selected or jumped to, by mouse, the arrow keys or Enter (Framework 0.843.0; no number keys since 0.846.2) |
 | `KitTimeLanes`, `KitLane`, `KitTimeStretch`, `KitTimeMark`, `KitTimeHold` | Several lanes over one stretch of time, given in the game's ticks: stretches in colour, moments with how long each may wait, hatched holds with their reasons, a line for now; `SpanChoice` offers 1, 3, 10 or 60 days (Framework 0.843.0), and `SpanChoiceWidth` is the room it takes; a lane's `Faint` draws its name faint (Framework 0.851.0) |
 | `KitCountdown` | The time to a moment, in the game's own words: to come, now, held with its reason and what its limit leaves, or held past it; large or as a line (Framework 0.843.0) |
-| `KitEdgePanel`, `KitEdge` | A `KitPanel` that takes a side of the screen, clear of the alerts, the letters, the clock and the bar at the foot (`Side`, `WantedWidth`; `StillWanted` closes it when its business is over) (Framework 0.843.0) |
+| `KitEdgePanel`, `KitEdge` | A `KitPanel` that takes a side of the screen, clear of the alerts, the letters, the clock and the bar at the foot (`Side`, `WantedWidth`; `StillWanted` closes it when its business is over) (Framework 0.843.0). With `Tall` it stands left of the clock and runs down to the bar (Framework 0.871.0) |
 
 ## What the pieces look like
 

@@ -106,6 +106,8 @@ flowchart LR
 - **A launch takes 40 flasks of kerosene and 100 of oxygen.** Colonists fill the silo's two tanks by themselves; the silo says which is short and by how much. One still
   and one air plant fill them in about three days.
 - **The flasks of oxygen boil away**, 1.5 % a day, so a stack of 100 loses one or two a day. In the silo's tank it keeps.
+- **Unload fuel** on the silo has haulers carry both propellants back out in flasks. While it is on, neither colonists nor pipes fill it, and it does not
+  launch. The satellite stays inside: it has its own button.
 
 ### Keeping fuel in bulk
 

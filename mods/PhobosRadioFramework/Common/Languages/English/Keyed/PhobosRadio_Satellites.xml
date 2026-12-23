@@ -140,7 +140,9 @@
   <PhobosSatSilo_TakesOnly>Takes only: {KIND}</PhobosSatSilo_TakesOnly>
   <PhobosSatSilo_Any>any satellite</PhobosSatSilo_Any>
   <PhobosSatSilo_LoadLabel>Load: {KIND}</PhobosSatSilo_LoadLabel>
-  <PhobosSatSilo_LoadDesc>Choose which satellite colonists bring to this silo. With any satellite, they bring whichever is nearest to them. One already inside stays until it is launched.</PhobosSatSilo_LoadDesc>
+  <PhobosSatSilo_LoadDesc>Choose which satellite colonists bring to this silo. With any satellite, they bring whichever is nearest to them. One already inside stays until it is launched or unloaded. Choosing here also lets colonists load the silo again after it was unloaded.</PhobosSatSilo_LoadDesc>
+  <PhobosSatSilo_UnloadLabel>Unload satellite</PhobosSatSilo_UnloadLabel>
+  <PhobosSatSilo_UnloadDesc>Take the satellite out and set it down beside the silo, with everything fitted to it. Colonists then load nothing here until you choose a load, or switch automatic refuelling back on.\n\nAny propellant stays inside.</PhobosSatSilo_UnloadDesc>
   <PhobosSatSilo_NoneInStock>no {KIND} within reach, and this silo takes nothing else</PhobosSatSilo_NoneInStock>
   <PhobosSatSilo_NoneHolds>No silo holds a {KIND}.</PhobosSatSilo_NoneHolds>
   <PhobosSatSilo_NoneAboard>None of her tubes holds a {KIND}.</PhobosSatSilo_NoneAboard>

@@ -595,6 +595,8 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
             {
                 if (ports[i].machine.Run is not { } plant) continue;
                 PlantPort port = ports[i].port;
+                // A machine's store being emptied out takes nothing from its pipe (Framework 0.871.0): a launch silo whose fuel is unloaded.
+                if (port.role == PortRole.Takes && ports[i].machine.Emptying(port.vessel)) continue;
                 // A holder now kept for another good only gives what it still holds of this one (Framework 0.858.0), so its pipe can empty it.
                 PortRole role = port.role == PortRole.Holds && Good(run.Gas) is { } carried && ports[i].machine.OnlyGives(carried, port.vessel) ? PortRole.Gives : port.role;
                 (ProcessVessel store, PortRole role) end = (plant.VesselOf(port.vessel), role);
@@ -776,7 +778,8 @@ public abstract class MapComponent_PhobosPipes : MapComponent, ISteadyLook
             {
                 (CompPhobosPlant machine, PlantPort port) = ports[i];
                 if (port.role == PortRole.Gives || machine.Run is not { } plant) continue;
-                if (port.role == PortRole.Holds ? !machine.PipeTakes(good, port.vessel) : port.Good != good) continue;
+                // A store being emptied out takes nothing in, whichever kind of port it has (Framework 0.871.0).
+                if (port.role == PortRole.Holds ? !machine.PipeTakes(good, port.vessel) : port.Good != good || machine.Emptying(port.vessel)) continue;
                 ProcessVessel store = plant.VesselOf(port.vessel);
                 if (stores.Contains(store)) continue;
                 stores.Add(store);

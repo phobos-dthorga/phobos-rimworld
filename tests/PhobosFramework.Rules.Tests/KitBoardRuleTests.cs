@@ -208,6 +208,14 @@ public class EdgePanelRuleTests
     }
 
     [Fact]
+    public void ATallOneStandsBesideTheClockAndRunsToTheBar()
+    {
+        var at = EdgePanelRule.Place(1920f, 1080f, 640f, right: true, Kept, tall: true);
+        Assert.Equal(1920f - 250f, at.X + at.Width);
+        Assert.Equal((640f, 0f, 1045f), (at.Width, at.Y, at.Height));
+    }
+
+    [Fact]
     public void OnTheLeftItRunsToTheBar() => Assert.Equal((0f, 0f, 420f, 1045f), EdgePanelRule.Place(1920f, 1080f, 420f, right: false, Kept));
 
     [Fact]

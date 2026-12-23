@@ -89,6 +89,9 @@ public partial class CompPhobosLaunchTubes
 
         public string CallKeys(PhobosStrikeMission mission) => TwoKeys.TurnAboard(boat.Vehicle, mission, KeyCrew).Says;
 
+        public bool CanTakeOut => true;
+        public string? TakeOut() => boat.UnloadTube(Slot) is > 0 and var count ? "PhobosTubes_Unloaded".Translate(count.Named("COUNT")).Resolve() : null;
+
         public bool LaunchFor(PhobosMission mission)
         {
             if (Held is not { } held || held != mission.item || LaunchPoints.Why(this) != null) return false;

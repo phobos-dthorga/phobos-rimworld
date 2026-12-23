@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using Phobos.Framework.Rules;
 using Phobos.Framework.Space;
+using RimWorld;
 using Verse;
 
 namespace Phobos.Framework.Plants;
@@ -64,8 +65,47 @@ public class CompPhobosLaunchPropellant : ThingComp, IPhobosLaunchNeeds
 
     double[] Needed() => Props.needs.Select(need => (double)need.kilograms).ToArray();
 
-    /// <summary>Whether it holds enough for a launch.</summary>
-    public bool Ready => LaunchPropellantRule.FirstShort(Held(), Needed()) < 0;
+    /// <summary>The hatches its propellant is brought in by.</summary>
+    IEnumerable<PlantHatch> Inlets(CompPhobosPlant plant) => plant.Hatches.Where(hatch => Props.needs.Any(need => need.vessel == hatch.vessel));
+
+    /// <summary>Whether the player has ordered its propellant unloaded (Framework 0.871.0): haulers carry it out, none comes in by hand or by pipe, and it does
+    /// not launch, until the order is taken back.</summary>
+    public bool Unloading => parent.TryGetComp<CompPhobosPlant>() is { } plant && Inlets(plant).Any(plant.Emptying);
+
+    /// <summary>Why its propellant cannot be ordered unloaded, or null. An order given can always be taken back.</summary>
+    public string? UnloadRefusal => Unloading || Held().Any(static kilograms => kilograms >= 1) ? null : "PhobosSpace_NoFuelToUnload".Translate().Resolve();
+
+    /// <summary>Orders its propellant unloaded, or takes the order back.</summary>
+    public void SwitchUnloading()
+    {
+        if (UnloadRefusal != null || parent.TryGetComp<CompPhobosPlant>() is not { } plant) return;
+        bool on = !Unloading;
+        foreach (PlantHatch hatch in Inlets(plant).ToList())
+            if (plant.Emptying(hatch) != on) plant.SwitchEmptying(hatch);
+        if (on && Seen.Wants("framework.launch-fuel-unload", parent)) Seen.Note("framework.launch-fuel-unload", parent, string.Join(", ", Held().Select(static kilograms => kilograms.ToString("0") + " kg")));
+    }
+
+    /// <summary>What unloading the propellant does, for its button wherever it stands.</summary>
+    public static string UnloadTip => "PhobosSpace_UnloadFuelDesc".Translate().Resolve();
+
+    public override IEnumerable<Gizmo> CompGetGizmosExtra()
+    {
+        foreach (Gizmo gizmo in base.CompGetGizmosExtra()) yield return gizmo;
+        if (parent.Faction != Faction.OfPlayer) yield break;
+        var unload = new Command_Toggle
+        {
+            defaultLabel = "PhobosSpace_UnloadFuel".Translate(),
+            defaultDesc = UnloadTip,
+            icon = PlantPictures.EmptyOut,
+            isActive = () => Unloading,
+            toggleAction = SwitchUnloading,
+        };
+        if (UnloadRefusal is { } why) unload.Disable(why);
+        yield return unload;
+    }
+
+    /// <summary>Whether it holds enough for a launch, and is not being unloaded.</summary>
+    public bool Ready => !Unloading && LaunchPropellantRule.FirstShort(Held(), Needed()) < 0;
 
     /// <summary>How full it is for a launch, from 0 to 1: its least full store (Framework 0.847.0, launch control's bar).</summary>
     public float Share => LaunchPropellantRule.Share(Held(), Needed());
@@ -85,6 +125,7 @@ public class CompPhobosLaunchPropellant : ThingComp, IPhobosLaunchNeeds
     /// <summary>The first propellant short, in words: its name, what is held and what a launch takes; null when it holds enough.</summary>
     public string? ShortSays()
     {
+        if (Unloading) return UnloadingSays();
         double[] held = Held();
         int i = LaunchPropellantRule.FirstShort(held, Needed());
         if (i < 0) return null;
@@ -92,6 +133,9 @@ public class CompPhobosLaunchPropellant : ThingComp, IPhobosLaunchNeeds
         if (Seen.Wants("framework.launch-not-fuelled", parent, need.substance)) Seen.Note("framework.launch-not-fuelled", parent, held[i].ToString("0") + " of " + need.kilograms + " kg", need.substance);
         return "PhobosSpace_NotFuelled".Translate(Label(need).Named("PROPELLANT"), held[i].ToString("0").Named("HELD"), need.kilograms.ToString("0").Named("NEED")).Resolve();
     }
+
+    /// <summary>That its propellant is on its way out, or is out and kept out.</summary>
+    string UnloadingSays() => (Held().Any(static kilograms => kilograms >= 1) ? "PhobosSpace_FuelUnloading" : "PhobosSpace_FuelKeptOut").Translate().Resolve();
 
     static string Label(LaunchPropellantNeed need) => need.good?.label ?? need.substance;
 
@@ -105,6 +149,7 @@ public class CompPhobosLaunchPropellant : ThingComp, IPhobosLaunchNeeds
             text.Append(i == 0 ? " " : ", ");
             text.Append("PhobosSpace_PropellantHeld".Translate(Label(need).Named("PROPELLANT"), held[i].ToString("0").Named("HELD"), need.kilograms.ToString("0").Named("NEED")).Resolve());
         }
+        if (Unloading) text.Append('\n').Append(UnloadingSays());
         return text.ToString();
     }
 }
