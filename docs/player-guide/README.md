@@ -14,6 +14,7 @@ requirements and every setting and figure; its changelog says what changed and w
 
 - **What the owner has seen working in a real colony is listed on [Tested in game](tested-in-game.md).** The owner plays more
   than they report, so a feature missing from that list may well work.
+- **Short of time?** Each mod's main chapter opens with **The five-minute version**: what it is, the first steps and what bites.
 - **Nothing is on the Steam Workshop yet.** Every mod installs from source today: see [getting started](getting-started.md).
 - **RimWorld 1.7 only.** No mod here supports 1.6.
 - **D'thorga Framework goes first.** Every other D'thorga mod needs it, loaded above them. Each mod's About file asks for the

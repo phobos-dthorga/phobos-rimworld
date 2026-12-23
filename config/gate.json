@@ -37,6 +37,7 @@
         {"name": "player guide figures", "run": ["{python}", "scripts/art/guide_figures.py", "--check"]},
         {"name": "art records", "run": ["{python}", "scripts/art-audit.py", "check"]},
         {"name": "doc tables", "run": ["{python}", "scripts/doc-tables.py"]},
+        {"name": "doc budget", "cwd": "external/phobos-modkit/python", "run": ["{python}", "-m", "phobos_modkit", "doc-budget", "check", "--root", "../../.."]},
         {"name": "game version in the docs", "advisory": true, "run": ["{python}", "scripts/doc-tables.py", "--advisory"]},
         {"name": "reference summaries", "run": ["{python}", "scripts/reference-site.py", "check"]},
         {"name": "reference site", "lane": "docfx", "requires": "docfx", "run": ["{python}", "scripts/reference-site.py", "verify"],

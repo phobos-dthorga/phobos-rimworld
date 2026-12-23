@@ -22,6 +22,16 @@ for word; the root's rules apply here too.
   the Defs by `python scripts/doc-tables.py --write`; its first line says which columns or cells. **Never type a fact into a filled
   cell**: change the Def and run the script. A note of your own goes after `"; "` in the cell, and is kept. A new table with facts
   from the Defs gets an entry in `config/doc-tables.json`; the rule in full is in [`scripts/AGENTS.md`](../scripts/AGENTS.md).
+- **Every reader page has a word budget, and the gate holds it** (owner, 23 Dec 2026, by card: "Budget in the gate", after the
+  clean-up in `docs/development/docs-clean-up.md`). `config/doc-budget.json` gives each page of `docs/`, `docs/player-guide/`,
+  `docs/modding/` and each mod's README a number; the gate's "doc budget" step fails a commit that takes one over it. **Tighten the
+  page first**: move a gotcha beside its step, turn a paragraph into a list or a table, cut what a screen says for itself. Raise the
+  number by hand only when the page truly needs the room, and say why in the commit. A new page takes 2,000 words until it has
+  a number of its own. `python -m phobos_modkit doc-budget list --root ../../..` (from `external/phobos-modkit/python`) shows which
+  pages have least room; generated tables, comments and code blocks are not counted.
+- **A mod's main chapter opens with "The five-minute version"** (owner, 23 Dec 2026, by card): what it is, the first steps and
+  what bites, in 150 words at most, drawn only from the page, directly after its opening and before its gotchas. Keep it true when
+  the chapter changes.
 - **A design record's status is one line at its top** (owner, 17 Nov 2026, after the documentation audit found about thirty records
   opening with "nothing is built" over a build): `**Status (date):**`, saying what is built and what is not, updated in the change that
   builds it. What a version delivered goes in its changelog; the record keeps only what differs from its design.

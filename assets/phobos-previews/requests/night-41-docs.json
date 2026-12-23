@@ -1,0 +1,342 @@
+[
+ {
+  "name": "n41-guide-client-states",
+  "engine": "schnell",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4101,
+   4102,
+   4103,
+   4104
+  ],
+  "prompt": "Painted illustration: Two small groups of people meet at a long wooden table under a canvas awning, outside the stone wall of a frontier town. A large paper map lies unrolled on the table with small markers on it. One person leans over the map and points; another sits with folded arms. Two rugged trucks are parked behind them. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/client-states.md: client states, towns of your own people under your protection",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-client-states-zimage",
+  "engine": "zimage",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4105,
+   4106
+  ],
+  "prompt": "Painted illustration: Two small groups of people meet at a long wooden table under a canvas awning, outside the stone wall of a frontier town. A large paper map lies unrolled on the table with small markers on it. One person leans over the map and points; another sits with folded arms. Two rugged trucks are parked behind them. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/client-states.md: client states, towns of your own people under your protection",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-radio-towns",
+  "engine": "schnell",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4107,
+   4108,
+   4109,
+   4110
+  ],
+  "prompt": "Painted illustration: A small frontier town of low houses with warm lit windows on a dry plain. A tall thin steel lattice mast stands at the edge of the town with one small red lamp at its top. A single box truck drives in along a dirt road towards the town, its headlamps lit, dust behind it. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/radio-towns.md: towns and neighbours on the radio",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-radio-towns-zimage",
+  "engine": "zimage",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4111,
+   4112
+  ],
+  "prompt": "Painted illustration: A small frontier town of low houses with warm lit windows on a dry plain. A tall thin steel lattice mast stands at the edge of the town with one small red lamp at its top. A single box truck drives in along a dirt road towards the town, its headlamps lit, dust behind it. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/radio-towns.md: towns and neighbours on the radio",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-computers",
+  "engine": "schnell",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4113,
+   4114,
+   4115,
+   4116
+  ],
+  "prompt": "Painted illustration: A dim machine room. Along the back wall stand four tall steel cabinets with rows of small amber lamps and two large tape reels each. In front, a person sits at a metal desk with a boxy screen glowing soft green, one hand on a keyboard. Thick cables run in a tray along the ceiling. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/computers.md: computers and their rooms",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-computers-zimage",
+  "engine": "zimage",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4117,
+   4118
+  ],
+  "prompt": "Painted illustration: A dim machine room. Along the back wall stand four tall steel cabinets with rows of small amber lamps and two large tape reels each. In front, a person sits at a metal desk with a boxy screen glowing soft green, one hand on a keyboard. Thick cables run in a tray along the ceiling. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/computers.md: computers and their rooms",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-harbour",
+  "engine": "schnell",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4119,
+   4120,
+   4121,
+   4122
+  ],
+  "prompt": "Painted illustration: A small working harbour at dawn. A timber jetty runs out over calm water. A small steel cargo boat with one funnel is tied alongside it. A simple crane on the quay lifts one wooden crate over the boat's deck. A flatbed truck waits on the quay with two more crates on its tray. Low hills across the water. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/harbour.md: the harbour and its boats",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-harbour-zimage",
+  "engine": "zimage",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4123,
+   4124
+  ],
+  "prompt": "Painted illustration: A small working harbour at dawn. A timber jetty runs out over calm water. A small steel cargo boat with one funnel is tied alongside it. A simple crane on the quay lifts one wooden crate over the boat's deck. A flatbed truck waits on the quay with two more crates on its tray. Low hills across the water. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/harbour.md: the harbour and its boats",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-journeys",
+  "engine": "schnell",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4125,
+   4126,
+   4127,
+   4128
+  ],
+  "prompt": "Painted illustration: Three rugged trucks drive in a line along a dirt road across a very wide dry plain, towards far blue mountains. The sun is low behind the mountains. Each truck throws a long shadow and a low trail of dust. The first truck is the largest and nearest. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/journeys.md: journeys on the world map",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-journeys-zimage",
+  "engine": "zimage",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4129,
+   4130
+  ],
+  "prompt": "Painted illustration: Three rugged trucks drive in a line along a dirt road across a very wide dry plain, towards far blue mountains. The sun is low behind the mountains. Each truck throws a long shadow and a low trail of dust. The first truck is the largest and nearest. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/journeys.md: journeys on the world map",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-radio-convoys",
+  "engine": "schnell",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4131,
+   4132,
+   4133,
+   4134
+  ],
+  "prompt": "Painted illustration: A rugged truck has stopped on a hill road at night. A long thin whip aerial rises from its cab roof. A person stands at the open cab door holding a radio handset on a coiled cord to their mouth. Far below in the valley, a small cluster of town lights. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/radio-convoys.md: radio on the road",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-radio-convoys-zimage",
+  "engine": "zimage",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4135,
+   4136
+  ],
+  "prompt": "Painted illustration: A rugged truck has stopped on a hill road at night. A long thin whip aerial rises from its cab roof. A person stands at the open cab door holding a radio handset on a coiled cord to their mouth. Far below in the valley, a small cluster of town lights. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/radio-convoys.md: radio on the road",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-trailers",
+  "engine": "schnell",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4137,
+   4138,
+   4139,
+   4140
+  ],
+  "prompt": "Painted illustration: A rugged work truck is coupled to a long flatbed trailer loaded with wooden crates under tied ropes, parked beside a corrugated iron workshop shed with an open door and a lamp inside. A person crouches at the coupling between truck and trailer, one hand on it. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/trailers.md: trailers (flatbed, bowsers and showers)",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-trailers-zimage",
+  "engine": "zimage",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4141,
+   4142
+  ],
+  "prompt": "Painted illustration: A rugged work truck is coupled to a long flatbed trailer loaded with wooden crates under tied ropes, parked beside a corrugated iron workshop shed with an open door and a lamp inside. A person crouches at the coupling between truck and trailer, one hand on it. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/trailers.md: trailers (flatbed, bowsers and showers)",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-joint-research",
+  "engine": "schnell",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4143,
+   4144,
+   4145,
+   4146
+  ],
+  "prompt": "Painted illustration: A lamp-lit workshop laboratory at night. One person wearing headphones sits at a long workbench covered with papers and glass flasks, writing in a notebook. Beside them on the bench sits a boxy radio set with a round dial and a small glowing lamp. Through a large window behind, far away across a dark plain, the lights of a small town. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/joint-research.md: research together, with a town's researcher by radio",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-joint-research-zimage",
+  "engine": "zimage",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4147,
+   4148
+  ],
+  "prompt": "Painted illustration: A lamp-lit workshop laboratory at night. One person wearing headphones sits at a long workbench covered with papers and glass flasks, writing in a notebook. Beside them on the bench sits a boxy radio set with a round dial and a small glowing lamp. Through a large window behind, far away across a dark plain, the lights of a small town. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/joint-research.md: research together, with a town's researcher by radio",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-field-kitchen",
+  "engine": "schnell",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4149,
+   4150,
+   4151,
+   4152
+  ],
+  "prompt": "Painted illustration: A camp at dusk. A long box trailer with one side opened upwards stands as a kitchen, a canvas tent pitched against its open side. Inside, two large steel pots on a burner with steam rising, and a short chimney pipe on the roof. One person stirs a pot with a ladle. Three people wait in a line holding bowls. A parked truck behind. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/field-kitchen.md: the Billy field kitchen",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-field-kitchen-zimage",
+  "engine": "zimage",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4153,
+   4154
+  ],
+  "prompt": "Painted illustration: A camp at dusk. A long box trailer with one side opened upwards stands as a kitchen, a canvas tent pitched against its open side. Inside, two large steel pots on a burner with steam rising, and a short chimney pipe on the roof. One person stirs a pot with a ladle. Three people wait in a line holding bowls. A parked truck behind. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/field-kitchen.md: the Billy field kitchen",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-trading",
+  "engine": "schnell",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4155,
+   4156,
+   4157,
+   4158
+  ],
+  "prompt": "Painted illustration: A walled yard in a frontier town. Wooden crates and cloth sacks are stacked beside a truck whose tail is open. At a small table with a brass set of scales, two people shake hands. A third person carries a sack on one shoulder towards the truck. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/trading.md: buying D'thorga goods from traders",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ },
+ {
+  "name": "n41-guide-trading-zimage",
+  "engine": "zimage",
+  "width": 1280,
+  "height": 720,
+  "seeds": [
+   4159,
+   4160
+  ],
+  "prompt": "Painted illustration: A walled yard in a frontier town. Wooden crates and cloth sacks are stacked beside a truck whose tail is open. At a small table with a brass set of scales, two people shake hands. A third person carries a sack on one shoulder towards the truck. Painterly but clean, flat shapes with dark outlines, dark and moody muted earth tones with amber light, dark teal dusk sky, wide composition filling the whole picture to its edges, the lower third darker and uncluttered. No text, no logos, no flags, no signs, no watermark.",
+  "art_plan": {
+   "for": "docs/player-guide/trading.md: buying D'thorga goods from traders",
+   "how_it_ships": "the owner picks one; titled with make_preview.py like the other chapter pictures; record beside it (docs/player-guide/banners/README.md, assets/AGENTS.md)",
+   "why": "the owner's documentation clean-up of 23 Dec 2026 (\"feel free to use all of the existing graphical assets we have, make requests for new ones by adding them to the GPU queues at night\"): ten chapters of the player guide that open with no picture. Candidates only; the wording of each scene is the agent's, for the owner to change"
+  }
+ }
+]

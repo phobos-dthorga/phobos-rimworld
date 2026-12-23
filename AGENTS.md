@@ -145,6 +145,7 @@ Use the tool before reading raw files; how to use each is in [`scripts/AGENTS.md
 | Which blocks of our code repeat, and which copies have drifted apart | `python -m phobos_modkit code repeats --root ../../..` (same folder; a report, never a gate failure) |
 | Which of our patches wait on another mod gaining a feature, and whether an update brought it | `python -m phobos_modkit patch-watch list --root ../../..` (same folder; the list is `config/patch-watch.json`: a patch that exists only because another mod can't say it in data gets a watch) |
 | What a mod of ours is called anywhere (folder, package ID, old names), and which version is installed | `python -m phobos_modkit products list --root ../../..`, `products installed` (same folder; the gate's "products") |
+| Which reader pages (the guide, the modder pages, the READMEs) have least room left in their word budget, and whether one is over | `python -m phobos_modkit doc-budget list --root ../../..` (same folder; the gate's "doc budget": `docs/AGENTS.md`) |
 | The generated tables in our docs (projects, Harmony patches, mod needs, settings, the player guide's fact columns) | `python scripts/doc-tables.py` (`--write`) |
 
 ## Git and publication boundaries
