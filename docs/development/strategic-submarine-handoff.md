@@ -7,8 +7,8 @@ This session has already grown quite large. In the meantime, I'll measure the pe
 **Status (15 Dec 2026):** steps 1 and 2 built (D'thorga Framework 0.706.0): the game-free rules with their tests, and the ledger
 service in the core, with the part's own record, [rooms that close](rooms-that-close.md) (RL1 to RL11), which settles the points
 below. **No host uses it yet, so nothing a player sees has changed.** **Step 3 is built** (Framework 0.713.0: the Osprey's cabin closes and opens), with the owner's go without the recording
-(CB0) (card `rooms-step3-without-cb0`, 15 Dec 2026: "Build it now"; the recording still comes before a room is promised open for
-weeks). **Step 6 is built** (kit 1.264.0) and **step 4's rule** (Framework 0.711.0); step 3's reading of the pocket map's source and of
+(CB0) (card `rooms-step3-without-cb0`, 15 Dec 2026: "Build it now"). **On 23 Dec 2026 the owner dropped both checks the slice still waited for**, the recording and the
+round-trip run, and the slice is built ([why](rooms-that-close.md#two-checks-dropped-23-dec-2026)). **Step 6 is built** (kit 1.264.0) and **step 4's rule** (Framework 0.711.0); step 3's reading of the pocket map's source and of
 who counts as aboard is done ([read before step 3](rooms-that-close.md#read-before-step-3-15-dec-2026)). Step 5 and step 4's settling
 come after step 3. The design is whole ([strategic-submarine.md](strategic-submarine.md), rows SB1 to
 SB74, every card answered). **The owner gave the go for the first slice** with the words above, and chose it by card: "Rooms that
@@ -25,7 +25,7 @@ close, on the workboat". The owner answered card `sb-first-host` the same day: *
   `sb-first-host`, 15 Dec 2026). Steps 1 and 2 below need no host, so start there.
 - **The owner recorded the Osprey's cabin on 16 Dec 2026** (row CB0 of [outstanding work](outstanding-work.md)): open, one person in it,
   27 and 31 ticks a second, but the cabin's own share cannot be told from the colony's yet
-  ([what was found](rooms-that-close.md#the-first-recording-cb0-16-dec-2026); next, by the owner's card `cb0-next`: a recording with the cabin closed, then the game meter timing each map). To read a recording: `python scripts/perf.py report` and `costs`, and point the owner to the Companion's Performance page instead of pasting tables.
+  ([what was found](rooms-that-close.md#the-first-recording-cb0-16-dec-2026); the owner closed CB0 on 23 Dec 2026). To read a recording: `python scripts/perf.py report` and `costs`, and point the owner to the Companion's Performance page instead of pasting tables.
   **Never record their game yourself without asking, and asking them to save first.**
 - **Only this slice has the go.** No mod folder for D'thorga Submarines, no hull, no reactor, no VLF, no missile. Rooms that close live
   in **D'thorga Framework's core** (`src/PhobosFramework`), for any host, and nothing in them names a submarine.
@@ -90,7 +90,7 @@ part gets a record when it is taken up. Give its rows the four questions and set
 | 2 | **The ledger service**, in the Framework's core: lift everything off a pocket map and hold it (things, people, and SB5's list), write and check, remove the map; later set it all down again. A version number and conversions from its first save. **A host is any thing with a list of rooms**, a vehicle or a building | Step 1. Built against a host interface, so the card does not block it |
 | 3 | **The first host, the Osprey's walk-in cabin** (the owner's card), with an order to open and an order to close, each a visible button with its own icon, and every refusal saying why | The owner's recording of the cabin read |
 | 4 | **Settling up**, the least that keeps closing honest: food spoils by the hours closed, so a closed room is never a free freezer (SB4). The stated list of what is frozen, shown to the player | Step 3 |
-| 5 | **The round trip** (SB6): a full room closed and opened a hundred times on a copy of the owner's save and compared thing by thing, run by `scripts/game-runs.py`. **No release of rooms that close without it.** A change to the shared tool goes to phobos-modkit first | Step 3. Starting the game is asked for first |
+| 5 | **The round trip** (SB6): a full room closed and opened a hundred times on a copy of the owner's save and compared thing by thing, run by `scripts/game-runs.py`. No release waits for it (the owner, 23 Dec 2026). A change to the shared tool goes to phobos-modkit first | Step 3. Starting the game is asked for first |
 | 6 | **The ledger read by `python scripts/query-save.py`**, and a check that nothing is in neither place (`query-save.py checks`) | Step 2 |
 
 Her sums while closed (SB3) and her window (SB8) come after this slice, with the workboat or the boat herself.

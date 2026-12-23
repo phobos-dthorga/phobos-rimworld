@@ -162,8 +162,9 @@ flowchart LR
   needs, and the room's floors, roofs, zones and marks ([why](rooms-that-close.md#step-5-read-again-before-its-first-run-23-dec-2026)).
   **Agent's defaults**, to revise: a hundred trips (SB6's figure), two frames
   between a closing and an opening, an hour's time-out.
-- **Why**: [rooms that close](rooms-that-close.md), RL8: no release of rooms that close goes without it, as a fault in lifting and
-  setting down could lose a colonist with a map.
+- **Why**: [rooms that close](rooms-that-close.md), RL8: a fault in lifting and setting down could lose a colonist with a map. **It has never
+  been run, and nothing waits for it** (the owner, 23 Dec 2026: ["Drop it"](rooms-that-close.md#two-checks-dropped-23-dec-2026)); it is kept
+  for a fault that looks like a loss.
 - **Findings**: phobos-modkit's `place-trips` (kit 1.274.0) compares each pair thing by thing (missing, extra, changed, moved) and the
   first print against the last; a changed trip, a refused one, drift, a cabin nobody could be put in, or no cabin at all is a finding, holding the Framework's
   commits and uploads as every run's does. The result's `trips` keeps each cabin's tally; `place-trips runs FILE` reads the file again.

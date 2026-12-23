@@ -3,13 +3,13 @@
 **Status (15 Dec 2026):** steps 1 and 2 of [the hand-off](strategic-submarine-handoff.md#the-steps-a-the-agents-proposal-for-you-and-the-owner-to-revise)
 built in D'thorga Framework 0.706.0 (the game-free rules with their tests, and the ledger service in the core), the first slice of
 [the strategic submarine](strategic-submarine.md#part-a-closed-first-sb1-to-sb8-and-sb74), with the owner's go of 15 Dec 2026
-("continue with the start of the implementation"); see [as built](#as-built). **Step 5 is ready to run** (Framework 0.732.0 and
+("continue with the start of the implementation"); see [as built](#as-built). **Slice sub-s1 is built** (23 Dec 2026): the owner
+dropped [the two checks it still waited for](#two-checks-dropped-23-dec-2026). **Step 5's tool is built and has never been run** (Framework 0.732.0 and
 phobos-modkit 1.274.0, 16 Dec 2026; the room filled first since 0.878.0, [why](#step-5-read-again-before-its-first-run-23-dec-2026)):
-`python scripts/game-runs.py take --kind round-trip --apply`, on the owner's yes.
+`python scripts/game-runs.py take --kind round-trip --apply`, should it ever be wanted, on the owner's yes.
 **Step 3 is built (Framework 0.713.0): the Osprey's cabin is the first host**, with **Close cabin** and **Open
 cabin** on the Osprey, built with the owner's go without the recording (card `rooms-step3-without-cb0`, 15 Dec 2026: "Build it now";
-[as built](#as-built)), so **a player can now close a room**; the recording (row CB0 of [outstanding work](outstanding-work.md)) still
-comes before anything promises a room open for weeks (SB74). Steps 4 and 5 come after step 3. **Step 6 is built** (15 Dec 2026,
+[as built](#as-built)), so **a player can now close a room**. Steps 4 and 5 come after step 3. **Step 6 is built** (15 Dec 2026,
 phobos-modkit 1.264.0): `query-save.py checks` reads every ledger, and finds none until a host closes a room. **Step 4's rule is
 built** (Framework 0.711.0, [below](#step-4s-rule-food-spoils-by-the-hours-closed-15-dec-2026)), its two figures kept by the owner's
 card ("As built"); its settling at opening comes with step 3. What step 3 must do about the map beneath an open room and who counts
@@ -44,7 +44,8 @@ the hand-off left open and says what is built.
 - **Things are lifted off and held as the game's gravship does it**, never packed: `PreSwapMap`, then `DeSpawn(DestroyMode.WillReplace)`;
   set down with `GenSpawn.Spawn`, then `PostSwapMap` [C: `GravshipUtility.GenerateGravship`, `GravshipPlacementUtility.PlaceGravshipInMap`].
   The code is our own: the game's gravship calls return early without Odyssey [C: `ModsConfig.OdysseyActive` at their start].
-- **The cost of an open room is still not known.** The owner recorded the Osprey's cabin open with someone in it on 16 Dec 2026
+- **The Osprey's cabin costs next to nothing open** [O, 23 Dec 2026, from their own regular recordings]; no figure for the cabin alone was
+  taken, and a room of about 1,500 cells is another size. The owner recorded the Osprey's cabin open with someone in it on 16 Dec 2026
   (CB0), but the recordings cannot tell the cabin's share from the colony's ([the first recording](#the-first-recording-cb0-16-dec-2026)).
   Nothing here states a figure for an open room yet.
 
@@ -62,7 +63,7 @@ else notices.
 | RL5 | **What makes closing wait** (WB35) [O for the list's first five, A for the rest] | A fire, a fight (a hostile who can still fight), a mental break, an operation under way, a birth, and a thing that may not be lifted (RL2). The first reason found is shown. **Abandoning waits for nothing** [O: WB35] | **Lets** the player see why. **Stops** closing pulling a patient off the table. **Noticed by** the order's button, greyed with its reason (step 3) | None |
 | RL6 | **The plan key** [A] | A room laid out from a plan (the cabin's rows) keeps a short key of the plan it was closed under. **Opened under the same plan, the map is made bare and everything is set down from the ledger**, the plan's own fixtures among them, so their state (a bed's owner, a door's hold-open) comes back too. **Under a changed plan** (a fitting added since), the plan is laid out afresh and only the free things and the people are set down; the old plan's own fixtures are not set down, since the new plan makes its own | **Lets** a fitting change the room without a lost thing. **Stops** two copies of a fixture. **Noticed by** the player, once fittings change rooms | Low: a free building in the way of a new fixture is set down nearby, packed if it can be, else held and named (RL7) |
 | RL7 | **Nothing is ever in neither place** (WB35) [O] | Written and checked before the map goes: every id lifted must be held, and nothing that should have been lifted may still stand on the map. On opening, **a building that no longer fits is packed (minified) and set down nearby if it can be; if not, it stays held and is named in a message**, never destroyed | **Lets** the owner trust closing. **Stops** the game reporting colonists lost with a map. **Noticed by** the player, by a message when something stayed held | None |
-| RL8 | **The round trip** (SB6) [A] | A room's print (each thing's def, id, cell, turn, stack, hit points and quality) before closing and after opening, compared thing by thing. The comparison is a game-free rule now; **the hundred-times run on a copy of the owner's save is step 5**, run by `scripts/game-runs.py` (its kind `round-trip`, built in Framework 0.732.0, compared by phobos-modkit 1.274.0's `place-trips`), and no release of rooms that close goes without it | **Lets** a fault be found before players find it. **Noticed by** the gate, through the run's findings, once it has been run | None |
+| RL8 | **The round trip** (SB6) [A] | A room's print (each thing's def, id, cell, turn, stack, hit points and quality) before closing and after opening, compared thing by thing. The comparison is a game-free rule now; **the hundred-times run on a copy of the owner's save is step 5**, run by `scripts/game-runs.py` (its kind `round-trip`, built in Framework 0.732.0, compared by phobos-modkit 1.274.0's `place-trips`), and **no release waits for it** (the owner, 23 Dec 2026: "Drop it") | **Lets** a fault be found before players find it. **Noticed by** the gate, through the run's findings, once it has been run | None |
 | RL9 | **The ledger in a save** (step 6) [A] | `python scripts/query-save.py checks` reads every ledger: the number held must match the number the ledger wrote when it closed, and a closed room must not also name an open map | **Lets** a lost thing be found from a save, without the game. **Noticed by** the Companion's Reports page | None |
 | RL10 | **A host gone with its mod** (the hub's "saves and removal") [A] | Ledgers are saved in the core's own game component, never on the host, so a save whose host mod has gone still loads them. At a game's start, a ledger whose host is not in the game is emptied onto the player's home: people and goods set down, buildings packed where they can be, the rest (walls of a fixed hull) named in a letter | **Lets** the host mod be removed without losing people. **Stops** a silent loss. **Noticed by** the player, by the letter | Low |
 | RL11 | **Another faction's room** (SB7, the vehicle rule) [A] | Only ever a ledger. The service needs no map to hold a room; a host of another faction never offers the order to open. Boarding one (SB59) is a later slice | **Lets** several hostile rooms cost almost nothing. **Stops** the player seeing inside a room their people have not entered | None |
@@ -137,9 +138,10 @@ Framework 0.870.0), was made with the cabin closed: its ledger says closed at ti
 listed three maps, none of them the cabin: Amber Anchorage 18.2 ms a tick, the logistic terminal 3.1 ms, the warplatform 0.3 ms. **A
 closed cabin has no map to tick**, as designed. It cannot be set beside the recordings of 16 Dec, made on another week's game and mods.
 
-**What is still missing is the cabin open with the meter running**: the recordings of 16 Dec were made on Framework 0.722.0, before the
+**The cabin was never recorded open with the meter running, and need not be** (the owner, 23 Dec 2026,
+[below](#two-checks-dropped-23-dec-2026)): the recordings of 16 Dec were made on Framework 0.722.0, before the
 meter (0.725.0). One 60-second recording, with the Osprey on a map and someone in its cabin, on Framework 0.848.3 or newer, gives the
-cabin's own milliseconds beside the colony's in the same recording, which is the hand-off's question. The owner's to make, saved first.
+cabin's own milliseconds beside the colony's in the same recording, if anyone ever wants the figure.
 
 ## Saves and removal
 
@@ -157,7 +159,7 @@ cabin's own milliseconds beside the colony's in the same recording, which is the
 | 2 | The ledger service in the core: lift, write, check, remove the map; set it all down again; the census read by effect; the print; orphans at a game's start | `src/PhobosFramework/Rooms/` (`RoomLedgers`, `PhobosRoomLedger`, `GameComponent_PhobosRooms`, `IPhobosRoomHost`, `RoomHosts`) | Built, Framework 0.706.0. No host calls it yet |
 | 3 | The Osprey's cabin as the first host, orders to open and close | `src/PhobosFramework.Vehicles/Cabins/CabinRooms.cs`, `CompPhobosVehicleCabin.cs` (`closes`), `VehicleCabins.cs`; the guard `src/PhobosFramework/Rooms/PocketSourceGuard.cs`; test row 2574 | **Built, Framework 0.713.0** (below) |
 | 4 | Settling up: food spoils by the hours closed (through the shared service since 0.728.0) | The rule: `src/PhobosFramework/Rules/RoomSpoilRule.cs` ([below](#step-4s-rule-food-spoils-by-the-hours-closed-15-dec-2026)); the cabin's settling in `CabinRooms.SetDown` | **Food built** (rule 0.711.0, settling 0.713.0); fuel, charge and stores wait for her sums (SB3) |
-| 5 | The round trip, a hundred times, on a copy of the owner's save | `scripts/game-runs.py` kind `round-trip` (`config/game-runs.json`); `src/PhobosFramework/Runs/RunTrips.cs`, `Rooms/RoomTrips.cs`; the cabin's `src/PhobosFramework.Vehicles/Cabins/CabinTrips.cs`; the kit's `place-trips` compares; since 0.878.0 `Rooms/RoomFill.cs` fills the room and `Rooms/RoomPrints.cs` prints it | **Built, Framework 0.732.0 and 0.878.0**: waits for the owner's yes to run ([game runs](game-runs.md)) |
+| 5 | The round trip, a hundred times, on a copy of the owner's save | `scripts/game-runs.py` kind `round-trip` (`config/game-runs.json`); `src/PhobosFramework/Runs/RunTrips.cs`, `Rooms/RoomTrips.cs`; the cabin's `src/PhobosFramework.Vehicles/Cabins/CabinTrips.cs`; the kit's `place-trips` compares; since 0.878.0 `Rooms/RoomFill.cs` fills the room and `Rooms/RoomPrints.cs` prints it | **Built, Framework 0.732.0 and 0.878.0**; never run, and not needed ([the owner's word](#two-checks-dropped-23-dec-2026)) |
 | 6 | The ledger read by `query-save.py checks` | `config/checks.json`: `room-held-count`, `room-closed-no-map` | **Built** (kit 1.264.0, 15 Dec 2026): both rules run, and read no ledger until a host closes a room |
 
 **How step 6 was built** (15 Dec 2026): a check's `select` took only things, and a ledger is saved in `GameComponent_PhobosRooms`.
@@ -189,6 +191,18 @@ cabin in three of them, closed once for 5.7 days with 61 held, nothing lost.
 - **The vehicle gone, or no longer the player's**: a closed cabin is emptied where it was, or at home, with a letter (RL10's way),
   from the vehicle's destruction or the cabins' hourly sweep.
 - **Seen in play**: `vehicles.cabin-room-closed` (by order, or empty) and `vehicles.cabin-room-opened`, against test row 2574.
+
+## Two checks dropped (23 Dec 2026)
+
+The slice waited on a recording with the cabin open (CB0) and on the round-trip run (RL8, SB6). The owner, of both: "I don't think they're necessary, I've been making performance recordings regularly, and the Osprey's cabin uses next-to-no resources". Asked again of the run alone, since it looks for lost people and goods rather than for speed, the
+owner answered by card: **"Drop it"** [O].
+
+- **CB0 is closed on the owner's word.** What was to come after it no longer waits for it.
+- **The round-trip run is no condition of any release.** The agent's rule that said so (SB6, RL8) is withdrawn.
+- **What this leaves unproved, said plainly**: no run has closed and opened a room with people in it many times over. In the saves and notes
+  read on 23 Dec 2026 the cabin had closed only empty. What guards a closing is the check before the map goes (RL7), the ledger's
+  save checks (RL9, `query-save.py checks` and `places --history`), and the rules' own tests.
+- **The tool stays**, for a fault that looks like a loss.
 
 ## Step 5, read again before its first run (23 Dec 2026)
 

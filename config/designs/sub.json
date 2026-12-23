@@ -38,10 +38,6 @@
         "date": "2026-12-15",
         "words": "continue with the start of the implementation"
       },
-      "waits": [
-        "the round trip run on a copy of the owner's save, on the owner's yes (step 5); it needs Framework 0.878.0 or newer installed, which fills the room first",
-        "one recording with the Osprey's cabin open and someone in it, row CB0, made with Framework 0.848.3 or newer, whose meter times each map (card cb0-next, answered \"Both\": the closed recording was made on 23 Dec 2026)"
-      ],
       "rows": [
         "SB1-SB8",
         "SB74",
@@ -109,6 +105,12 @@
           "rows": [
             "SB6",
             "RL8"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.878.0"
+            }
           ]
         },
         {

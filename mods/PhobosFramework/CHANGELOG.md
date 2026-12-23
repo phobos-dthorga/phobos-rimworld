@@ -42,9 +42,9 @@ setting is added, removed or given a new default.
 
 ## [0.878.0] - 2026-12-23 - Draft
 
-The round-trip run of rooms that close, made worth running before its first run (piece sub-s1.5, RL8 and SB6; docs/development/rooms-that-close.md). Read
-against the owner's saves, it would have met an empty cabin, or none. Who and what goes aboard are the agent's choices, for the owner to revise. The run itself
-still waits for the owner's yes. No setting is added, removed or given a new default.
+The round-trip run of rooms that close, made worth running before its first run, which completes rooms that close (slice sub-s1.5, RL8 and SB6; docs/development/rooms-that-close.md). Read
+against the owner's saves, it would have met an empty cabin, or none. Who and what goes aboard are the agent's choices, for the owner to revise. The owner decided
+on 23 Dec 2026 that the run is not needed, so nothing waits for it. No setting is added, removed or given a new default.
 
 ### Changed
 

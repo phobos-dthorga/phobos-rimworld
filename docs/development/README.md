@@ -156,7 +156,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Her people](strategic-submarine-people.md) (18 Dec 2026): the submarine's Part E, PE1-PE36: watches, comforts, daylight, mail, sickness. Design, answered.
 - [Loss, escape and raising her](strategic-submarine-loss.md) (18 Dec 2026): Part K, LS1-LS34: loss, escape, rescue, the wreck. Design, answered.
 - [What the world makes of her](strategic-submarine-world.md) (18 Dec 2026): Part I, WM1-WM38: deterrence, treaties, ports, strikes. Design; eight cards.
-- [Strategic submarine hand-off](strategic-submarine-handoff.md) (15 Dec 2026): starting rooms that close; steps 1 and 2 built, step 3 waits for CB0.
+- [Strategic submarine hand-off](strategic-submarine-handoff.md) (15 Dec 2026): starting rooms that close; every step built.
 - [Depth, being found and being hit](submarine-finding-and-depth.md) (15 Dec 2026): Part F: depth ladder, finding by sums. Built (0.729.0); the rest has cards.
 - [Signals and knowing where she is](submarine-signals.md) (15 Dec 2026): Part G: VLF, ELF, her fix; VL1 to VL20. Slices 1 to 3 built; the rest on cards.
 - [Places that sleep](places-that-sleep.md) (16 Dec 2026): far camps and second maps rest or sleep; PS1-PS16. Slices 1 and 2 built (rest, settling up).
