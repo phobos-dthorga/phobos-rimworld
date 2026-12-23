@@ -1321,8 +1321,10 @@ LC76, rewritten on the owner's answer of 23 Dec 2026 [O]. All below is the agent
 #### Reading: the checklist
 
 What LC85 and LC86 hold a screen to [A]. **The owner said yes to its becoming a rule for every game** [O, card
-`lc-read-shared-rule`, 23 Dec 2026]: it goes into phobos-modkit's `rules/designs.md`, in a session of its own in that repository,
-in these words for the owner to revise. Until that session's commit it is this record's checklist only.
+`lc-read-shared-rule`, 23 Dec 2026]. **It now lives in the shared rules** (kit 1.316.0, 23 Dec 2026):
+`external/phobos-modkit/rules/designs.md`, under "A screen reads clearly", read before designing or changing any screen, and
+D'thorga Companion's pages are held to it too. The rule there is the one to follow and to revise; the seven lines below are the
+words it was taken from, kept so LC85 and LC86 read whole.
 
 1. Each part of the screen has a name.
 2. Every coloured picture has a key, and no meaning rests on colour alone: a shape, a letter or a word stands beside it.
@@ -1380,7 +1382,7 @@ row.**
 | `lc-read-colour` | A letter for each kind (lean) · A shape for each kind · Colour as now | **A letter for each kind**, with: "Maybe both a letter for each kind and additionally a shape to further help those who are dyslexic?" | **LC76 rewritten**: [a shape with its letter inside](#reading-the-mark-of-a-kind); the checklist's second line says so |
 | `lc-read-terms` | One table, read by all three (lean) · Tooltips only · Leave the terms as they are | **One table, read by all three** | LC83 as leaned; it now holds LC65's words too, and its lookup moves into `lc-s10` |
 | `lc-read-review-round` | After lc-s10 is seen in play (lean) · Start it now · Not as a round | **After lc-s10 is seen in play** | LC86 as written |
-| `lc-read-shared-rule` | Yes, for every game (lean) · Only here for now · Decide after lc-s10 is played | **Yes, for every game** | [The checklist](#reading-the-checklist) goes to phobos-modkit's `rules/designs.md`, proposed as a session of its own there |
+| `lc-read-shared-rule` | Yes, for every game (lean) · Only here for now · Decide after lc-s10 is played | **Yes, for every game** | [The checklist](#reading-the-checklist) went to phobos-modkit's `rules/designs.md` in a session of its own there (kit 1.316.0, the same day) |
 
 **Asked since, from these answers** (none holds a slice back):
 
