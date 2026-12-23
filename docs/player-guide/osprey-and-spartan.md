@@ -58,8 +58,8 @@ exhaust may start a fire. **Floors, rock, wet ground and snow cost nothing.**
 
 ### Attack runs
 
-An aircraft with a gun that points ahead can fly an **attack run**: you lay a line on the map, and it joins the line, flies it low and
-straight, walks its shells down it and turns away.
+An aircraft with a gun that points ahead can fly an **attack run**: you lay a line on the map, and it flies the line low and
+straight, firing down it, and turns away.
 
 **No aircraft of ours carries such a gun yet**: the Osprey's comes with a later version. Until then the buttons below appear only on an
 aircraft given the practice gun, in dev mode (**Aircraft: fit a practice gun for attack runs**).
@@ -75,14 +75,13 @@ aircraft given the practice gun, in dev mode (**Aircraft: fit a practice gun for
 - **What is drawn is what is hit**: the way in, the bar marked **guns open**, each cell the rounds land on, and the run-out. Cells dim as
   their rounds go. A run stays drawn until it is over; **Show attack runs**, among the view toggles at the bottom right, hides them.
 - **Walls and roofs.** Shells come down at a slant from the aircraft's side of the line, so a wall takes them and the 3 to 4 cells behind
-  it are out of reach; come from the other side to hit those. A roof takes the round. Under a mountain the run is refused.
-- **Near the map's edge it turns in from outside**: it leaves the map, turns and comes back on the line. Nobody on the map can shoot at
-  it while it is out there.
-- **It fires only when lined up** (within 4 degrees and a cell of the line). Rounds it holds back stay aboard.
+  it are out of reach from that side. A roof takes the round. Under a mountain the run is refused.
+- **Near the map's edge it turns in from outside**, where nobody on the map can shoot at it.
+- **It fires only when lined up**, within 4 degrees and a cell of the line.
 - **Runs:** chooses **short and dense** or **long and thin** (the same rounds over twice the cells), and **once** or **again until
   empty**. **Break off**, any other order, low fuel or an empty gun ends a run.
-- **Several aircraft**: select them, press the button once and lay one run. They fly it one after another.
-- **A run costs more fuel than flying about**, and is refused when there is too little for it and for what the aircraft keeps back.
+- **Several aircraft** selected together fly one run, one after another.
+- **A run costs more fuel than flying about**, and is refused when there is too little.
 
 ### The cabin, ropes and hoist
 
