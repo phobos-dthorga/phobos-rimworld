@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "cg",
+    "title": "D'thorga Companion: seven things that built up",
+    "records": ["docs/development/companion-seven-things.md"]
+  },
+  "slices": [
+    {
+      "id": "cg-s1",
+      "name": "Look again reads the page in front of you, on every page, and a page keeps what it holds",
+      "state": "firm",
+      "go": {"date": "2026-12-23", "words": "Everything, in order (asked: does \"work as far as you can without me\" also give the go to build the three larger ones, each as its own new session?)"},
+      "rows": ["CG1", "CG2", "CG3", "CG4", "CG5", "CG6"],
+      "pieces": [
+        {
+          "id": "cg-s1.1",
+          "name": "One route for the button and the R key, a forced reading past kept answers and running readings, every page saying how it is read again, and Publish and Game files keeping what they hold",
+          "rows": ["CG1", "CG2", "CG3", "CG4", "CG6"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/App.svelte"},
+            {"repository": "phobos-companion", "path": "src/lib/shell/"},
+            {"repository": "phobos-companion", "path": "src/lib/shortcuts/"},
+            {"repository": "phobos-companion", "path": "src/lib/publish/"},
+            {"repository": "phobos-companion", "path": "src/lib/gamefiles/GameFilesPage.svelte"},
+            {"repository": "phobos-companion", "path": "src/lib/connections/CodeMapPage.svelte"},
+            {"repository": "phobos-companion", "path": "src/lib/search/SearchPage.svelte"},
+            {"repository": "phobos-companion", "path": "src/lib/codehealth/CodeHealthPage.svelte"},
+            {"repository": "phobos-companion", "path": "src/lib/texts/TextsPage.svelte"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/core/src/lanes.rs"},
+            {"repository": "phobos-companion", "path": "AGENTS.md"},
+            {"repository": "phobos-companion", "path": "docs/architecture.md"},
+            {"repository": "phobos-companion", "path": "docs/design-record.md"},
+            {"repository": "phobos-companion", "path": "guide/"},
+            {"repository": "phobos-companion", "path": "locales/"},
+            {"repository": "phobos-companion", "path": "tests/accessibility/"}
+          ]
+        },
+        {
+          "id": "cg-s1.2",
+          "name": "After cg-s1.1: the Mod list's Edit board reads again keeping unsaved changes, a mod gone from the disk leaves the draft with a line, and the look for changes sees a new Workshop subscription",
+          "rows": ["CG4", "CG5"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/modlist/"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/mod_list_page.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/core/src/changed.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/changed_look.rs"},
+            {"repository": "phobos-companion", "path": "guide/task-edit-mod-list.md"},
+            {"repository": "phobos-companion", "path": "guide/page-modlist.md"},
+            {"repository": "phobos-companion", "path": "tests/accessibility/modlist.spec.ts"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cg-s3",
+      "name": "The panel on the right stays in view and never makes a page longer",
+      "state": "firm",
+      "go": {"date": "2026-12-23", "words": "Everything, in order; and of the panel, by card: Stays in view"},
+      "after": ["cg-s1"],
+      "rows": ["CG7", "CG8"],
+      "touches": [
+        {"repository": "phobos-companion", "path": "src/App.svelte"},
+        {"repository": "phobos-companion", "path": "src/lib/editors/FollowAlong.svelte"},
+        {"repository": "phobos-companion", "path": "guide/task-follow-along.md"},
+        {"repository": "phobos-companion", "path": "tests/accessibility/shell.spec.ts"},
+        {"repository": "phobos-companion", "path": "tests/accessibility/connections.spec.ts"}
+      ]
+    },
+    {
+      "id": "cg-s2",
+      "name": "One mod, its copies and its IDs: every copy listed, a mod's links wherever it is named, both IDs shown, and a Workshop number or link finding it",
+      "state": "firm",
+      "go": {"date": "2026-12-23", "words": "Everything, in order; and of the Workshop page button, by card: All of them, where appropriate"},
+      "after": ["cg-s3"],
+      "rows": ["CG9", "CG10", "CG11", "CG12", "CG13"],
+      "pieces": [
+        {
+          "id": "cg-s2.1",
+          "name": "The kit's part: one row a mod with its copies, a two-copies finding, one place for the _steam rule, the remembered mods and the mod review keeping each copy, and each mod's links as data",
+          "rows": ["CG9", "CG10", "CG11", "CG12"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/mod_list.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/mod_list_cli.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/mod_sort.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/mod_lists.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/mod_review.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/games/rimworld/mod_list.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/games/rimworld/loading.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/games/zomboid/mod_list.py"},
+            {"repository": "phobos-modkit", "path": "docs/mod-list.md"},
+            {"repository": "phobos-modkit", "path": "tests/"}
+          ]
+        },
+        {
+          "id": "cg-s2.2",
+          "name": "Companion's part, after cg-s2.1 and the new pin: one host opener and one part for a mod's links (Steam, browser, copy), both IDs labelled, and filters and Go to anything matching a Workshop number or pasted link",
+          "rows": ["CG12", "CG13"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/modlist/"},
+            {"repository": "phobos-companion", "path": "src/lib/shell/filter.ts"},
+            {"repository": "phobos-companion", "path": "src/lib/navigation/goto.ts"},
+            {"repository": "phobos-companion", "path": "src/lib/gamefiles/"},
+            {"repository": "phobos-companion", "path": "src/lib/performance/WhoseCode.svelte"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/mod_list_page.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/publish_page.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/core/src/process.rs"},
+            {"repository": "phobos-companion", "path": "config/kept-answers.json"},
+            {"repository": "phobos-companion", "path": "AGENTS.md"},
+            {"repository": "phobos-companion", "path": "docs/cross-links.md"},
+            {"repository": "phobos-companion", "path": "docs/architecture.md"},
+            {"repository": "phobos-companion", "path": "docs/privacy.md"},
+            {"repository": "phobos-companion", "path": "docs/joined-statements.md"},
+            {"repository": "phobos-companion", "path": "guide/"},
+            {"repository": "phobos-companion", "path": "locales/"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cg-s5",
+      "name": "Copies and packing: packing made safe, earlier save copies packed each alone, old recordings harder, install backups and upload copies kept store-once, and Windows' own compression measured",
+      "state": "firm",
+      "go": {"date": "2026-12-23", "words": "Everything, in order; and by card: Pack each alone; Old recordings, harder; Install backups once; Upload copies once; Other games' saves too; Pack, and still offer"},
+      "after": ["cg-s2"],
+      "rows": ["CG14", "CG15", "CG16", "CG17", "CG18", "CG19", "CG20", "CG21", "CG22"],
+      "pieces": [
+        {
+          "id": "cg-s5.1",
+          "name": "The kit: packing flushes and checks before it removes, sweeps its leftovers, can pack again harder and checks the room first; the packing rules and the two reversed choices written into the docs",
+          "rows": ["CG14", "CG15"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/packed.py"},
+            {"repository": "phobos-modkit", "path": "docs/safe-copies.md"},
+            {"repository": "phobos-modkit", "path": "docs/records.md"},
+            {"repository": "phobos-modkit", "path": "docs/installs.md"},
+            {"repository": "phobos-modkit", "path": "tests/"}
+          ]
+        },
+        {
+          "id": "cg-s5.2",
+          "name": "The kit, after cg-s5.1: safe copies read both forms everywhere and keep a hash at packing; earlier save copies packed each alone inside the daily run, never while a game runs, for every game; the copies' own records packed; the real first run left to the owner's press",
+          "rows": ["CG16", "CG17"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/safe_copies.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/power_cut.py"},
+            {"repository": "phobos-modkit", "path": "config/safe-copies/"},
+            {"repository": "phobos-modkit", "path": "docs/safe-copies.md"},
+            {"repository": "phobos-modkit", "path": "rules/safe-copies.md"},
+            {"repository": "phobos-modkit", "path": "AGENTS.md"},
+            {"repository": "phobos-modkit", "path": "tests/"}
+          ]
+        },
+        {
+          "id": "cg-s5.3",
+          "name": "The kit, after cg-s5.1: recordings older than 14 days packed again at the strongest setting, their indexes packed, the folder's time put back so Clean up's clock is not reset",
+          "rows": ["CG18"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/games/rimworld/"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/cleanup.py"},
+            {"repository": "phobos-modkit", "path": "docs/rimworld-perf.md"}
+          ]
+        },
+        {
+          "id": "cg-s5.4",
+          "name": "The kit, after cg-s5.1: install backups kept store-once, read by going back, comparing and the peeks, with an export as a zip; the zips there converted only on the owner's press",
+          "rows": ["CG19"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/installs.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/backup_archive.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/install_checks.py"},
+            {"repository": "phobos-modkit", "path": "docs/installs.md"},
+            {"repository": "phobos-modkit", "path": "tests/"}
+          ]
+        },
+        {
+          "id": "cg-s5.5",
+          "name": "This repository, after cg-s5.4 and the new pin: the Clean up rule, the install script and the installs record follow backups kept store-once",
+          "rows": ["CG19"],
+          "touches": ["config/cleanup.json", "scripts/deploy.py", "docs/development/mod-installs.md"]
+        },
+        {
+          "id": "cg-s5.6",
+          "name": "The kit, after cg-s5.1: a mod's newest upload copy stays a plain folder, older ones go into a store apart from the candidates, and Send again rebuilds one that still matches its receipt",
+          "rows": ["CG20"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/steam/publish/stage.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/steam/publish/upload.py"},
+            {"repository": "phobos-modkit", "path": "docs/workshop-publishing.md"}
+          ]
+        },
+        {
+          "id": "cg-s5.7",
+          "name": "The kit: Windows' own file compression measured on copies in a scratch folder and reported, XPRESS16K and LZX; nothing uses it until card cg-windows-compression is answered",
+          "rows": ["CG21"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/file_compression.py"},
+            {"repository": "phobos-modkit", "path": "docs/safe-copies.md"}
+          ]
+        },
+        {
+          "id": "cg-s5.8",
+          "name": "Companion's part, after the kit's pieces and the new pin: packed and plain sizes on Safe copies and Clean up, the Mods page's backups read from the store, and the stale docs corrected",
+          "rows": ["CG22"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/mods/"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/"},
+            {"repository": "phobos-companion", "path": "README.md"},
+            {"repository": "phobos-companion", "path": "docs/release-audit.md"},
+            {"repository": "phobos-companion", "path": "docs/later.md"},
+            {"repository": "phobos-companion", "path": "docs/design-record.md"},
+            {"repository": "phobos-companion", "path": "guide/"},
+            {"repository": "phobos-companion", "path": "locales/"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cg-s4",
+      "name": "Settings in play: every mod's saved settings on the Mod list page, what changed and when, files left behind, and one file put back",
+      "state": "firm",
+      "go": {"date": "2026-12-23", "words": "Everything, in order; and by card: Show values; What changed, when; Put a file back; tabbed pages within the Mod List page as kind'a sub-pages; Offer filters, maybe?"},
+      "after": ["cg-s2", "cg-s5"],
+      "rows": ["CG23", "CG24", "CG25", "CG26", "CG27", "CG28", "CG29", "CG30"],
+      "pieces": [
+        {
+          "id": "cg-s4.1",
+          "name": "Companion: the Mod list's four views become real tabs, old addresses still working",
+          "rows": ["CG23"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/modlist/ModListPage.svelte"},
+            {"repository": "phobos-companion", "path": "src/lib/shell/tabs.ts"},
+            {"repository": "phobos-companion", "path": "docs/cross-links.md"},
+            {"repository": "phobos-companion", "path": "guide/page-modlist.md"},
+            {"repository": "phobos-companion", "path": "tests/accessibility/modlist.spec.ts"}
+          ]
+        },
+        {
+          "id": "cg-s4.2",
+          "name": "The kit: the settings reader declares a surface, answers for one mod, reads HugsLib's file, rebuilds each date from the dated copies and marks values that look like keys; a new safe-copies set for HugsLib's folder, its size told to the owner first",
+          "rows": ["CG24", "CG25", "CG26", "CG27"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/games/rimworld/settings.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/games/rimworld/settings_cli.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/safe_copies.py"},
+            {"repository": "phobos-modkit", "path": "config/safe-copies/rimworld.json"},
+            {"repository": "phobos-modkit", "path": "docs/rimworld-settings.md"},
+            {"repository": "phobos-modkit", "path": "tests/"}
+          ]
+        },
+        {
+          "id": "cg-s4.3",
+          "name": "The kit, after cg-s4.2: one settings file put back from a dated copy, as a preview and then an apply, refused while the game runs, the replaced file kept",
+          "rows": ["CG28"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/safe_copies.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/games/rimworld/settings_cli.py"},
+            {"repository": "phobos-modkit", "path": "AGENTS.md"},
+            {"repository": "phobos-modkit", "path": "docs/safe-copies.md"}
+          ]
+        },
+        {
+          "id": "cg-s4.4",
+          "name": "Companion, after cg-s4.1, cg-s4.2 and the new pin: the Settings in play tab with its sub-tabs Values, What changed and Left behind, and filters for our mods and other authors'",
+          "rows": ["CG27", "CG29"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/modlist/"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/"},
+            {"repository": "phobos-companion", "path": "src-tauri/core/src/changed.rs"},
+            {"repository": "phobos-companion", "path": "docs/online.md"},
+            {"repository": "phobos-companion", "path": "docs/later.md"},
+            {"repository": "phobos-companion", "path": "docs/release-audit.md"},
+            {"repository": "phobos-companion", "path": "guide/"},
+            {"repository": "phobos-companion", "path": "locales/"}
+          ]
+        },
+        {
+          "id": "cg-s4.5",
+          "name": "Companion, after cg-s4.3 and cg-s4.4: Put a file back, on a press and a yes naming the mod, the file and both dates, with the game closed",
+          "rows": ["CG30"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/modlist/"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/"},
+            {"repository": "phobos-companion", "path": "AGENTS.md"},
+            {"repository": "phobos-companion", "path": "guide/"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cg-s6",
+      "name": "Ask a session changes things: the AI proposes a text and the owner accepts it, a note may say the session may change files, and a note opens a session",
+      "state": "firm",
+      "go": {"date": "2026-12-23", "words": "Everything, in order; and by card: AI proposes, I accept; Note says 'may change'; Companion starts a session; Claude Code's panel first"},
+      "after": ["cg-s4"],
+      "rows": ["CG32", "CG33", "CG34", "CG35", "CG36", "CG37"],
+      "pieces": [
+        {
+          "id": "cg-s6.1",
+          "name": "The kit: the Workshop page write refuses a text changed since the editor began, and a screen note carries a may-change mark with the files it covers, shown by list, show and brief",
+          "rows": ["CG32", "CG35"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/steam/publish/editor.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/screen_notes.py"},
+            {"repository": "phobos-modkit", "path": "docs/screen-notes.md"},
+            {"repository": "phobos-modkit", "path": "docs/workshop-publishing.md"},
+            {"repository": "phobos-modkit", "path": "tests/"}
+          ]
+        },
+        {
+          "id": "cg-s6.2",
+          "name": "Companion, after cg-s6.1 and the new pin: where a page declares an editor, the window sends its source and says whether it is unsaved; the built handoffs moved to the history folder",
+          "rows": ["CG33"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/notes/"},
+            {"repository": "phobos-companion", "path": "src/lib/publish/"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/screen_notes.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/ai_help.rs"},
+            {"repository": "phobos-companion", "path": "AGENTS.md"},
+            {"repository": "phobos-companion", "path": "docs/privacy.md"},
+            {"repository": "phobos-companion", "path": "docs/"}
+          ]
+        },
+        {
+          "id": "cg-s6.3",
+          "name": "Companion, after cg-s6.2: on Publish, a proposed text checked by the kit, shown line by line against the present one, and put in the editor unsaved on Use this text",
+          "rows": ["CG34"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/publish/PageEditor.svelte"},
+            {"repository": "phobos-companion", "path": "src/lib/notes/"},
+            {"repository": "phobos-companion", "path": "src/lib/chat/presentation.ts"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/publish_page.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/ai_help.rs"},
+            {"repository": "phobos-companion", "path": "prompts/"},
+            {"repository": "phobos-companion", "path": "AGENTS.md"},
+            {"repository": "phobos-companion", "path": "docs/ai.md"},
+            {"repository": "phobos-companion", "path": "guide/"}
+          ]
+        },
+        {
+          "id": "cg-s6.4",
+          "name": "The kit and the shared rules, after cg-s6.1: a note with the owner's may-change mark may be acted on for the files it names, in the agent's wording for the owner to revise; the editor add-ons list such notes with Start in Claude Code",
+          "rows": ["CG35", "CG36"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "rules/every-session.md"},
+            {"repository": "phobos-modkit", "path": "rules/README.md"},
+            {"repository": "phobos-modkit", "path": "editors/vscode/"},
+            {"repository": "phobos-modkit", "path": "editors/visualstudio/"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/lsp/"},
+            {"repository": "phobos-modkit", "path": "docs/editors.md"}
+          ]
+        },
+        {
+          "id": "cg-s6.5",
+          "name": "Companion, after cg-s6.2 and cg-s6.4: the may-change tick, offered only where a page names the files it covers, and a note opened in Claude Code's own panel, filled in, not sent",
+          "rows": ["CG35", "CG36"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/notes/"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/screen_notes.rs"},
+            {"repository": "phobos-companion", "path": "AGENTS.md"},
+            {"repository": "phobos-companion", "path": "guide/"},
+            {"repository": "phobos-companion", "path": "locales/"}
+          ]
+        },
+        {
+          "id": "cg-s6.6",
+          "name": "Companion, after cg-s6.5: Ask a session opens the Chat page in that repository with the note filled in, behind its own setting, which starts off",
+          "rows": ["CG37"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/chat/"},
+            {"repository": "phobos-companion", "path": "src/lib/notes/"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/chat_page.rs"},
+            {"repository": "phobos-companion", "path": "docs/ai.md"},
+            {"repository": "phobos-companion", "path": "guide/"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cg-s7",
+      "name": "Editing single values in Settings in play, as an experimental feature behind its own switch: written down only",
+      "state": "sketch",
+      "after": ["cg-s4"],
+      "rows": ["CG31"]
+    },
+    {
+      "id": "cg-s8",
+      "name": "Files kept small in place: the file system's own compression on the caches our tools rebuild and the newest plain save copies, Windows' way and Linux's by file system, packed again at night where a file was rewritten",
+      "state": "firm",
+      "go": {"date": "2026-12-23", "words": "Caches and the newest save copies: We'll need to find an alternative for Linux which I know has its own solutions though it tends to be dependent on the filesystem of choice. (the owner's answer to card cg-windows-compression, read by the agent as the go, beside \"Everything, in order\" the same day)"},
+      "after": ["cg-s5", "cg-s6"],
+      "rows": ["CG21", "CG38", "CG39"],
+      "pieces": [
+        {
+          "id": "cg-s8.1",
+          "name": "The kit: a place is kept small by its file system's own compression where cg-s5.7's figures say it is worth it, by Windows' way on NTFS and by each Linux file system's own way, saying in words where there is none; the nightly run packs again what was rewritten; never a game's folder, a Workshop folder or a synced drive",
+          "rows": ["CG21", "CG38", "CG39"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/file_compression.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/safe_copies.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/cleanup.py"},
+            {"repository": "phobos-modkit", "path": "docs/safe-copies.md"},
+            {"repository": "phobos-modkit", "path": "docs/file-compression.md"},
+            {"repository": "phobos-modkit", "path": "tests/"}
+          ]
+        },
+        {
+          "id": "cg-s8.2",
+          "name": "Companion, after cg-s8.1 and the new pin: Safe copies and Clean up show the room a place takes on the disk beside its plain size, and one line says how it is kept small or why it cannot be",
+          "rows": ["CG38", "CG39"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/safecopies/"},
+            {"repository": "phobos-companion", "path": "src/lib/cleanup/"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/"},
+            {"repository": "phobos-companion", "path": "docs/design-record.md"},
+            {"repository": "phobos-companion", "path": "guide/"},
+            {"repository": "phobos-companion", "path": "locales/"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cg-s9",
+      "name": "The settings report offered to AI programs through the reports server, with marked values never sent, only plainly harmless values shown, and its own switch, which starts off",
+      "state": "firm",
+      "go": {"date": "2026-12-23", "words": "Offered, with marked values hidden (the owner's answer to card cg-settings-to-ai, read by the agent as the go, beside \"Everything, in order\" the same day)"},
+      "after": ["cg-s4", "cg-s8"],
+      "rows": ["CG27", "CG40", "CG41", "CG42"],
+      "pieces": [
+        {
+          "id": "cg-s9.1",
+          "name": "The kit: the reports server offers the settings report only when started with its own flag, a marked value is never sent, and on this route only true or false, a number or one short plain word is shown",
+          "rows": ["CG27", "CG40", "CG41"],
+          "touches": [
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/mcp.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/games/rimworld/settings.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/games/rimworld/settings_cli.py"},
+            {"repository": "phobos-modkit", "path": "docs/mcp.md"},
+            {"repository": "phobos-modkit", "path": "docs/rimworld-settings.md"},
+            {"repository": "phobos-modkit", "path": "tests/"}
+          ]
+        },
+        {
+          "id": "cg-s9.2",
+          "name": "Companion, after cg-s9.1 and the new pin: the switch on the AI page, off as shipped, the server's line written with the flag when it is on, and the privacy page saying what is offered and what is hidden",
+          "rows": ["CG42"],
+          "touches": [
+            {"repository": "phobos-companion", "path": "src/lib/ai/"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/ai_programs.rs"},
+            {"repository": "phobos-companion", "path": "src-tauri/src/ai_tools.rs"},
+            {"repository": "phobos-companion", "path": "docs/privacy.md"},
+            {"repository": "phobos-companion", "path": "docs/ai.md"},
+            {"repository": "phobos-companion", "path": "guide/"},
+            {"repository": "phobos-companion", "path": "locales/"}
+          ]
+        }
+      ]
+    }
+  ]
+}
