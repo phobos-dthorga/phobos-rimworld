@@ -1,7 +1,8 @@
 # Keeping the F-35B: her ground, her upkeep, her pilot and her wreck (23 Dec 2026)
 
-**Status (23 Dec 2026):** designed, rows JK1 to JK20; nothing is built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
-`f35-s8` (JK1 to JK9), `f35-s9` (JK10 to JK17) and `f35-s11` (fuel in the air) in `config/designs/f35.json`.
+**Status (23 Dec 2026):** designed, rows JK1 to JK22; nothing is built. A part of [the F-35B's record](vehicle-f35b.md); its slices are
+`f35-s2` (getting one: JK19, JK21), `f35-s5` (her helmet display: JK15), `f35-s8` (JK1 to JK9), `f35-s9` (JK10 to JK14, JK16, JK17), `f35-s10` (her
+colours: JK20) and `f35-s11` (fuel in the air) in `config/designs/f35.json`.
 
 Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[P]** maker's or government's page, **[S]** named source, **[C]** general
 knowledge, **[code]** read in code. **Unverified** means not read on its own page.
@@ -11,8 +12,10 @@ knowledge, **[code]** read in code. **Unverified** means not read on its own pag
 - **She costs more hours on the ground than in the air.** The real B takes about seven and a half hours of work for each hour flown
   ([Defense Daily](https://www.defensedaily.com/u-s-f-35-maintenance-man-hours-per-flight-hour-rate-improves-since-2018-but-mission-capable-rates-lag/air-force/)
   [S]). Ours wears by use, never by dice, and says what each flight cost.
-- **One seat: a lost jet can be a lost person.** Ejection, rescue and capture are designed, each graded, the two harshest **off** by default.
-- **A lost stealth jet is a prize.** Whoever reaches her wreck first may learn from it. The UK raised one from 2,000 m of sea in three weeks
+- **One seat: a lost jet can be a lost person.** Ejection, rescue and capture are designed and graded. **Capture
+  starts on** [O], and each has its switch.
+- **She is bought before she can be built** [O]: the first F-35B in a colony comes from somebody else (JK19).
+- **A lost stealth jet is a prize.** Whoever reaches her wreck first may learn from it, from the start [O]. The UK raised one from 2,000 m of sea in three weeks
   for that reason ([The Aviationist](https://theaviationist.com/2021/12/09/f-35b-wreckage-recovered/) [S]).
 - **She needs a place**: a pad that takes her heat, a strip to leave heavy from, and cover.
 
@@ -45,8 +48,9 @@ knowledge, **[code]** read in code. **Unverified** means not read on its own pag
   rounds. After a flight her log says what it cost. Work to put it right is an ordinary mend with parts, by people with the skill.
 - **JK7. Her skin** [A] is a part with a share of wear. It wears by flying hours, by rain and sand while parked in the open, and by each
   vertical landing. It is mended with **absorber sheet**, a new item made at a bench (plasteel and chemfuel products; with D'thorga Chemistry
-  in, from its goods as a tie-in). Mending takes hours and wants a dry place. Whether the skin is modelled at all, or left as a fixed
-  figure, is card `f35-skin`.
+  in, from its goods as a tie-in). Mending takes hours and wants a dry place. **Setting: "The F-35B's skin
+  wears"**, **on** [O, card `f35-skin`, 23 Dec 2026: "Yes, behind a setting, on"]. Off, the skin counts as sound whatever wear is saved, needs no
+  mending, and the wear already there comes back if it is switched on again.
 - **JK8. Ready or not** [A]: her bar shows one word, **ready**, **flyable with faults**, or **grounded**, and the reasons under it. The player
   may fly her with faults; the list says what each fault costs.
 - **JK9. Noise** [A]: a take-off or vertical landing is loud for people and animals near (a short mood note for those trying to sleep;
@@ -64,10 +68,17 @@ knowledge, **[code]** read in code. **Unverified** means not read on its own pag
 - **JK13. Fetching them** [A] (autonomous aircraft, UA14): any vehicle or caravan may go; the Osprey is the natural one. A survival radio
   in the seat pack gives the place while its battery lasts, on our radio model, to anyone listening on its band.
 - **JK14. Captured** [A]: if a hostile faction's people reach the site first, the pilot is their prisoner, and the game's own ransom and
-  rescue follow. Graded **high** (a person lost through no order of the player's): setting **"Downed pilots may be captured"**, **off** by
-  default. Off, the site simply waits until its days run out, and then the pilot walks home hurt.
-- **JK15. The helmet** [A]: worn apparel that shows her sensors' picture; without it she flies, and the all-round view and night runs are
-  not available. A small, real detail; whether it is worth an item is card `f35-helmet`.
+  rescue follow. Graded **high** (a person lost through no order of the player's): setting **"Downed pilots may be captured"**, **on** [O, card
+  `f35-pilot-loss`, 23 Dec 2026, against the high-risk rule's "off"]. **So the race is always shown** [A]: the letter names whose land the pilot is
+  on, how far the nearest hostile town is, and about how long its people need to get there, worked out from the distance and never rolled. Off,
+  the site simply waits until its days run out, and then the pilot walks home hurt.
+- **JK15. The helmet display is a vehicle fitting** [O, card `f35-helmet`, 23 Dec 2026, in their own words: "Make it part of the vehicle fittings though,
+  because I feel being apparel instead is something too messy for the player to manage, even for myself who loves these kinds of systems."].
+  It is fitted to her cockpit in the fittings window like any other, stays with the jet, and serves whoever flies her: nothing to make per
+  pilot, wear, swap or fetch back. With it her sensors' picture is shown to the pilot (JS16): the all-round view, and runs by night. Without it
+  she flies, and those two are greyed with the reason. [A]: one bought comes with it fitted; one built has it as her first fitting to add; it is
+  lost or saved with the cockpit, never with the pilot. It is inside, so it needs no overlay. Built with the sensors it shows (`f35-s5`), so it
+  never promises something nothing reads.
 
 ## Her wreck
 
@@ -77,28 +88,40 @@ knowledge, **[code]** read in code. **Unverified** means not read on its own pag
   "from a wreck". What it learns: her signature against **its** radars is lessened for good (they know what to look for), and it may in
   time build parts of its own. The player may deny it by recovering her, or by destroying the wreck (a strike on it counts). In deep water
   only a vessel that can reach the depth may recover her (the submarine's and working boats' records). Graded **high**: setting **"A lost
-  jet's secrets can be learned"**, **off** by default. The same holds the other way: a wreck of theirs teaches us.
+  jet's secrets can be learned"**, **on** [O, card `f35-wreck-prize`, 23 Dec 2026, against the high-risk rule's "off"]. Because it starts on [A], the
+  letter that tells of her loss says who is nearest the wreck and the day by which they will have learned from it, and what stops them. The same holds the other way: a wreck of theirs teaches us.
 
 ## Fuel in the air, and getting one
 
 - **JK18. Tanker** [A] (hub row JT15): the Osprey's tanker kit passes fuel to her probe, between places or circling over home. The load screen
   counts a planned top-up in her reach only when a tanker is assigned to the flight.
-- **JK19. How one is got** [A]: built at home from parts by role after her research, as our other aircraft are. Whether one may also be bought
-  whole, from whom, and at what standing, is card `f35-get`. The history parallel: real F-35s are sold only to trusted allies, with the
-  seller keeping hold of spares and software [C]; a seller who can ground a buyer's jet by withholding parts is a diplomacy lever
-  ([client states, wars and diplomacy](client-states-wars-diplomacy.md)).
-- **JK20. Her colours** [A]: her real greys as the default paint, and a House D'thorga scheme as a choice (card `f35-colours`). A bright
-  scheme does nothing to radar; the skin under it is the same.
+- **JK19. Bought first, built later** [O, card `f35-get`, 23 Dec 2026: "Research lets you keep one; more research lets you build one"; the agent had
+  leaned to either from the start]. The first one is bought whole. How [A]: the order is placed with the seller and paid for, half then and
+  half on delivery; she is flown in by the seller's pilot, who lands her on our pad or strip and goes home; she comes in her greys, with her
+  helmet display, no weapons, and the wear her hours say. **No pad or strip, no delivery**, and the order says so before it takes any silver. Who
+  sells one is card `f35-seller`. One captured (hub, other factions) is another way to have one, and needs the same first research to fly.
+- **JK21. Two researches** [O for the two; the rest A]. **The first, to keep one**: `PhobosResearch_F35B`, 5,000. It allows buying, flying, arming and mending
+  her, and making her spares. **The second, to build one**: `PhobosResearch_F35BBuild`, 12,000, after the first. It allows her shell and parts at
+  home, by role, as our other aircraft are built. Whether it needs, or is only helped by, a jet to study is card `f35-build-unlock`.
+- **JK22. A seller's hold** [A, later, in sketch `f35-s12`]: real F-35s are sold only to trusted allies, with the seller keeping hold of spares and software
+  [C]. A seller who falls out with us may stop selling spares, a lever in diplomacy
+  ([client states, wars and diplomacy](client-states-wars-diplomacy.md)); spares made at home, after the first research, are the way out of it.
+- **JK20. Her colours** [O, card `f35-colours`, 23 Dec 2026: "Her greys, with paint masks for any colour", with "Still include House D'thorga as a
+  template, if possible ^ ^"]. She comes in her real greys; her paint masks let the player give her any colours, as the fleet's repaint
+  does. **House D'thorga is a ready-made choice of colours on those same masks** [A: how], offered by name where she is painted, so it costs no
+  second set of pictures. **Not checked in code**: whether Vehicle Framework's paint window can offer a named set of colours by itself; if it cannot, one button
+  of ours sets the three. Which colours is card `f35-house-scheme`. Paint does nothing to radar; the skin under it is the same.
 
 ## Risk and settings
 
 | Behaviour | What can be lost | Grade | Setting, default |
 | --- | --- | --- | --- |
-| Skin and parts wear by use | Readiness, seen coming, mended | Low | On with her |
+| Parts wear by use | Readiness, seen coming, mended | Low | On with her |
+| Her skin wears | Stealth, slowly, seen coming, mended | Low | "The F-35B's skin wears", **on** [O] |
 | Noise | A little mood; a startled animal | Low | On with her |
-| The pilot ejects and is hurt | Health, mended | Medium | On with "Aircraft can be shot down over a map" |
-| Captured pilot | A person | High | "Downed pilots may be captured", off |
-| A wreck teaches a faction | Stealth against that faction, for good | High | "A lost jet's secrets can be learned", off |
+| The pilot ejects and is hurt | Health, mended | Medium | With "Aircraft can be shot down over a map", which starts on [O] |
+| Captured pilot | A person | High | "Downed pilots may be captured", **on** [O] |
+| A wreck teaches a faction | Stealth against that faction, for good | High | "A lost jet's secrets can be learned", **on** [O] |
 
 ## Other factions
 
@@ -112,5 +135,6 @@ tick.
 
 ## Who chose what
 
-**The owner**: the jet; leaks and fire need no setting. **Agent proposals**: every row, the grades and the defaults. Open choices are cards
-`f35-skin`, `f35-helmet`, `f35-get`, `f35-colours`, `f35-pilot-loss`, `f35-wreck-prize`.
+**The owner**: the jet; leaks and fire need no setting; and by card on 23 Dec 2026, the skin's wear behind a setting, on; the helmet as a vehicle
+fitting; bought first, built later; capture on; a wreck's secrets on; her greys with paint masks and a House D'thorga template. **Agent
+proposals**: every row, the grades, and how each answer is met. Still open: cards `f35-seller`, `f35-build-unlock`, `f35-house-scheme`.

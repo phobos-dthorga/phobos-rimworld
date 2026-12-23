@@ -11,7 +11,7 @@ knowledge, **[code]** read in code. **Unverified** means not read on its own pag
 
 - **How hard she is to see is a sum, not a switch** [O]. It is worked out from what she carries, whether a door is open and how worn her skin
   is, each time a radar asks.
-- **No real figure for her radar size is public.** Every number written about it is a claim in the press, **unverified**. Ours is authored,
+- **No real figure for her radar cross-section is public.** Every number written about it is a claim in the press, **unverified**. Ours is authored,
   and says so wherever players read it.
 - **Seeing costs being seen.** Her radar, her links and her jammer are transmitters on our radio model: each can be heard and located. A jet
   running silent sees only with her passive gear.
@@ -32,7 +32,7 @@ From general knowledge and web search summaries, 23 Dec 2026. **No maker's page 
 | MADL | A narrow-beam link between F-35s, hard to overhear. **Its band is not confirmed here** | [C], unverified |
 | Link 16 | The link everyone else uses, near 1 GHz, easy to hear | [C] |
 | Reflectors | Bolt-on radar reflectors worn in peacetime so she shows on ordinary radar | [C] |
-| Radar size | "A golf ball" and similar, in the press | **unverified claims**; not used as a figure |
+| Radar cross-section | "A golf ball" and similar, in the press | **unverified claims**; not used as a figure |
 
 ## The four questions
 
@@ -45,7 +45,7 @@ From general knowledge and web search summaries, 23 Dec 2026. **No maker's page 
 
 ## Signature
 
-- **JS1. The sum** [A]. Her radar size, in square metres, is: her clean figure, plus each store and pylon carried outside, plus an open-door
+- **JS1. The sum** [A]. Her radar cross-section, in square metres, is: her clean figure, plus each store and pylon carried outside, plus an open-door
   figure while a bay door is open, plus a share for worn skin (JS5), plus her reflectors if fitted. A new game-free rule beside `RadarRule`,
   with tests.
 - **JS2. Where it goes** [code]. `AirTrackSpec.radarSquareMetres` is one fixed figure on the loadout today. Its three readers (the sky's
@@ -54,15 +54,18 @@ From general knowledge and web search summaries, 23 Dec 2026. **No maker's page 
   her. A door jammed open stays so. The preview of a run from the bays says "seen while releasing".
 - **JS4. Figures, all authored** [A]: clean 0.01 m²; a pylon 0.5; a store outside 0.3 to 1.0 by its Def; doors open 1.0; reflectors 5; skin
   fully worn up to 0.5. A transport's default is 5 m² by its size [code]. Radar reach goes with the fourth root of size [C], so clean she is
-  seen at about a fifth of a transport's distance, and with four pylons and stores at about three quarters. **These are the figures the owner
-  should look at first** (card `f35-signature-figures`).
+  seen at about a fifth of a transport's distance, and with four pylons and stores at about three quarters. **The owner took them as
+  proposed** [O, card `f35-signature-figures`, 23 Dec 2026]; they are still authored, and the game says so.
 - **JS5. Her skin** wears with flying hours and with every vertical landing's heat, and is mended on the ground with its own material
   ([keeping her](vehicle-f35b-keeping.md), JK7). Its wear is shown as a share and as the kilometres it costs her.
+  **It has a setting, on** [O, card `f35-skin`, 23 Dec 2026]; off, or until slice `f35-s8` builds the wear, its share in the sum is nothing.
 - **JS6. Heat** [A]. A heat figure beside the radar one: low at cruise, higher at military power and in a hover, much higher in afterburner.
   Heat seekers and heat cameras read it (radar and air defence, RD12; avionics' hot-engine row AD5). So a clean jet in afterburner is unseen
   by radar and plain to a shoulder missile below.
-- **Seen as a figure, with its reason** [A]: her inspect pane and the load screen say "Radar size 0.81 m²: clean 0.01, two pylons 1.0,
-  skin 0.0 ... a search radar sees her at 38 km", in the display mode's words. One name for it everywhere (card `f35-signature-words`).
+- **Seen as a figure, with its reason**: it is called **"Radar cross-section"** everywhere and in every display mode, Plain too [O, card
+  `f35-signature-words`, 23 Dec 2026; the agent had leaned to showing only distances in Plain]. Her inspect pane and the load screen say
+  "Radar cross-section 1.01 m²: clean 0.01, two pylons 1.0, skin 0.0". **The distance it means always stands beside it** [A], "a search radar
+  sees her at ... km", so the term explains itself; its tip says in one sentence what it is.
 - **The Dead Man's Switch tie-in tells the truth** [code]: it reports every aircraft of ours as not stealthy today. It will pass a level
   worked out from the same sum, so that mod's defences are as blind to her as ours.
 - **Transponder** [code]: with it on she answers as a friend and is plain to everyone, as built. Off, our own batteries may treat her as
@@ -87,15 +90,18 @@ From general knowledge and web search summaries, 23 Dec 2026. **No maker's page 
 - **JS12. One picture of contacts** [A]. What her sensors find joins the shared contact picture that the submarine's slice `sub-s7` builds
   for vessels: one list, each contact with what found it, when, and how sure. Never a second picture. Whichever of `sub-s7` and `f35-s5` is
   built first builds it for both.
-- **JS13. Guidance signals** [A]. A satellite-guided bomb needs a navigation signal. No navigation satellite exists in our kit today [code]:
-  until one does, satellite guidance works wherever the satellite kit says a constellation is up, and card `f35-navigation` asks whether to
-  design that constellation (it can be jammed, and lost) or to treat the signal as always there.
+- **JS13. Guidance signals**. A satellite-guided bomb needs a navigation signal, and **a navigation constellation is to be designed for it** [O, card
+  `f35-navigation`, 23 Dec 2026: "Design a navigation constellation"], in **a record of its own** on the satellite kit: satellites to launch, a
+  signal that can be jammed and lost, and bombs that fall plain without it. No such satellite exists today [code]. **Until it is built the signal
+  counts as there** [A], so nothing of hers waits on it. Bombs and the preview ask one question, "is there a signal here?", which answers yes until
+  then and is the only thing that changes after (sketch `f35-s15`).
 - **JS14. Shared tracks** [A]. Two links, each a new kind of radio channel on our model with a real band and power: a **narrow link** between
   jets, short-ranged and hard to hear, and the **wide link** to home, ships and other aircraft, heard by anyone listening. What one jet sees,
   another may shoot at; home's radar picture gains her contacts (the radar picture sent home, RMV7, built for the Osprey).
 - **JS15. Honest fog** [A]. A strike's result is what was **seen**, not what happened: the report says "seen: two hits, one building burning"
   with the sensor that saw it, and a later picture may correct it. The place's own record holds the truth.
-- **JS16. The pilot's view** [A]: on a map her sensors reveal what a lookout at her height would see, through cloud and at night by heat. No
+- **JS16. The pilot's view** [A]: shown to the pilot by the helmet display, a vehicle fitting ([keeping her](vehicle-f35b-keeping.md), JK15) built in
+  the same slice. With it, on a map her sensors reveal what a lookout at her height would see, through cloud and at night by heat. No
   new fog system: the game's own, fed by her.
 
 ## Jamming and silence
@@ -112,7 +118,7 @@ From general knowledge and web search summaries, 23 Dec 2026. **No maker's page 
 
 | Behaviour | What can be lost | Grade | Setting |
 | --- | --- | --- | --- |
-| Skin wear raises her signature | Stealth, slowly, shown as a figure, mended on the ground | Low | On with her |
+| Skin wear raises her signature | Stealth, slowly, shown as a figure, mended on the ground | Low | "The F-35B's skin wears", **on** [O, card `f35-skin`] |
 | Our own batteries fire on a silent jet | The jet | High | The air zones' existing settings; none new |
 | A strike report may be wrong | A wasted second strike | Low | None |
 
@@ -136,5 +142,6 @@ Stated before anything is built, as the radio framework's rules ask.
 
 ## Who chose what
 
-**The owner**: stealth that changes with her load; all four roles designed. **Agent proposals**: every row [A] and every figure. Open choices
-are cards `f35-signature-figures`, `f35-signature-words`, `f35-navigation`.
+**The owner**: stealth that changes with her load; all four roles designed; and by card on 23 Dec 2026, the figures as proposed, "Radar cross-section" as its
+name, a navigation constellation, and her skin's wear behind a setting, on. **Agent proposals**: every row [A] and every figure. Nothing here is
+still open; the constellation's own questions belong to its record.

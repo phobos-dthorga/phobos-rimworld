@@ -158,6 +158,12 @@ that overturns an earlier one says so. Engine rows from the same records are in 
 | 23 Dec | Attack runs in their own shared record, inspired by potemkinvillager, in our own code and pictures; a run per kind of weapon; his Sortie adapted | owner's cards and notes | "He takes very close attention to detail" | [ar], The owner's choices |
 | 23 Dec | The wait for the Osprey's first test is met | owner | "I've been using the Osprey so, so much. It works fine" | [f35], The owner's choices |
 | 23 Dec | A run is an overlay on forward flight, never a new state; it may start beyond the map's edge; no flat chance to dodge | agent proposal | The drop pass is the pattern; a jet does not fit a home map | [ar], Flying the run |
+| 23 Dec | A run over our own people is warned of and counted, never asked about; a sortie asks before it opens a place's map | owner's cards | "Warn only"; "Yes, asking each time" | [ar], AR7, AR28 |
+| 23 Dec | Without Combat Extended, a fast aircraft is harder to hit by a share that follows her speed (overturns "no flat chance to dodge" only in adding this share) | owner's card | "A share that follows her speed" | [ar], AR35 |
+| 23 Dec | Shot down over a map, fights in the air, captured pilots and a wreck's secrets all start on, against the high-risk rule; duds start off | owner's cards | "On" | [ar], [f35], Risk and settings |
+| 23 Dec | The F-35B carries real loads only, every kind of weapon is in the kit; munitions get their own trade tag; a nuclear bomb is designed; a weapon against ships waits for boats at sea | owner's cards | "Yes, design it" | [f35], Open questions |
+| 23 Dec | The F-35B is bought first and built later; her helmet is a vehicle fitting; her skin's wear has a setting, on; greys with masks and a House D'thorga template | owner's cards | "too messy for the player to manage" (apparel) | [f35], Open questions |
+| 23 Dec | "Radar cross-section" in every display mode; a navigation constellation to be designed; the load screen as a page first; her strikes on launch control as marks only | owner's cards | As answered | [f35], Open questions |
 
 [fo]: ../archive/vehicle-flight-over-the-map.md
 [av]: ../archive/vehicle-avionics.md

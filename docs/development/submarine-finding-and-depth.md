@@ -360,4 +360,4 @@ opened** for them: they are marked [I] or [A] where used.
 (shows it), `BiomeWorker_SeaIce`. Ours: `DiveRule`, `ListeningRule`, `SonarRule`, `CompPhobosSubmersible`, `ChargeReserveRule`,
 `MachineShedding`, `SeaRule`, `GameComponent_PhobosSeaTraffic`, `RadarContact`, `BearingRule`, `KnowledgeRule`.
 
-**Linked from [the F-35B's signature and sensors](vehicle-f35b-signature-sensors.md)** (23 Dec 2026, design only): JS12: her sensors feed the one picture of contacts slice `sub-s7` builds, never a second; whichever of `sub-s7` and `f35-s5` is built first builds it for both. A weapon against vessels is card `f35-antiship`.
+**Linked from [the F-35B's signature and sensors](vehicle-f35b-signature-sensors.md)** (23 Dec 2026, design only): JS12: her sensors feed the one picture of contacts slice `sub-s7` builds, never a second; whichever of `sub-s7` and `f35-s5` is built first builds it for both. A weapon against vessels comes later, with other factions' boats at sea (the owner's answer of 23 Dec 2026).

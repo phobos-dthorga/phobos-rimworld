@@ -1,8 +1,8 @@
 # Attack runs and sorties, for any aircraft of ours (23 Dec 2026)
 
-**Status (23 Dec 2026):** designed, rows AR1 to AR44; nothing is built. This is tracker row MV10 (attack runs, damage and fire on a
-shoot-down, an emergency landing, wobble), designed as a shared kit in D'thorga Framework. Its slices are in `config/designs/ar.json`, and its
-open questions are cards on the Decisions page (`ar-` ids). Its first user is [the F-35B](vehicle-f35b.md).
+**Status (23 Dec 2026):** designed, rows AR1 to AR46; nothing is built. **The owner answered its five cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
+shoot-down, an emergency landing, wobble), designed as a shared kit in D'thorga Framework. Its slices are in `config/designs/ar.json`, and what is
+still open is a card on the Decisions page (`ar-` ids). Its first user is [the F-35B](vehicle-f35b.md).
 
 **How to read the marks:** **[O]** the owner's words or choice; **[A]** the agent's proposal or figure, for the owner to revise; **[S]** another
 named source; **[C]** general knowledge; **[code]** read in our code or another mod's, in our own words. **Not seen**: nothing here was watched
@@ -19,7 +19,7 @@ in the running game by the agent.
   code, no Def, no picture, no text. His names stay his; ours are our own.
 - **Our flight has no attack run today** [code]. The nearest thing is the cargo drop pass, which is the pattern this is built on.
 - **Nothing shoots one of our aircraft down over a map today** [code]: flight controls and the airframe are judged only between places. This
-  record adds that, and it is graded **high** risk with a setting.
+  record adds that, graded **high** risk, with a setting that **starts on** by the owner's word.
 - **One order sends her away**: "Fly a mission" (aircraft orders, AO1). This record says what she does when she gets there. It adds no second
   order.
 - **A fast jet does not fit on a home map.** A run may start and end beyond the map's edge, and the time spent out there is counted honestly.
@@ -33,6 +33,16 @@ By question card, 23 Dec 2026. Every option offered is listed.
 | **Where attack runs are designed** | Their own shared record · Inside the jet's record | **Their own shared record** |
 | **Ordering an attack run** | Pick the target, she plans it · Draw the line yourself · Both, by a toggle | Their own answer: "We should take inspiration from the author, `potemkinvillager`, when it comes to his mods and framework(s) but instead, use our own graphics and if possible, unique code. He does his attack runs in such a lovely manner" |
 | **A strike where no map is open** | Settled by sums on the town's record · Open maps only · Open the map for the strike | Their own answer: "Adapt the Sortie feature from the previously mentioned author but in our own style and code" |
+
+And by the Decisions page, the same day:
+
+| Card | Answer [O] | Against the agent's lean? |
+| --- | --- | --- |
+| `ar-friends`: our own people in a run's footprint | **Warn only** | Yes: the lean was to ask once |
+| `ar-duds`: bomblets that fail to go off | **Yes, behind a setting, off** | No |
+| `ar-map-opens`: a place with no map yet | **Yes, asking each time** | No |
+| `ar-speed-miss`: a fast aircraft without Combat Extended | **A share that follows her speed** | No |
+| `ar-shot-down`: where the setting starts | **On** | Yes: the lean was off, by the high-risk rule |
 
 And three notes the same day, which shaped the kinds below: "Potemkinvillager does it differently whether you are using like cannons or say,
 cluster bombs"; "It even differentiates differences between incindiary weapons and regular bombs"; "Oh yeah, rockets are again different! He
@@ -102,8 +112,11 @@ own fuel check for 1.7, so our small patch `SortieFuel` may now repeat his: that
 - **AR6. What refuses a run** [A], each with its reason in words: an aim point under a mountain roof; a run that cannot be joined or left
   inside the fuel she has; a weapon with nothing to fire. **The map's edge refuses nothing**: she flies in from beyond it (AR9). A thin roof
   does not refuse: the weapon meets the roof, as the game's falling shells do.
-- **AR7. Friends in the shape** [A]: warned and counted, and the order then asks once ("3 of ours are inside. Fly it anyway?"). Whether it
-  should only warn, as his does, is card `ar-friends`.
+- **AR7. Friends in the shape: warned, never asked** [O, card `ar-friends`, 23 Dec 2026: "Warn only"]. Our people, guests, prisoners, animals and
+  buildings in the shape are outlined and counted, and **the press gives the order**: no question follows. So the warning has to be seen
+  before the press [A]: the count stands beside the mouse in words ("3 of ours inside"), not in colour alone. They are counted once more as she
+  rolls out on the line, and a message says so if more are inside than when the run was ordered; **Break off** (AR12) is there for it. She
+  never holds fire for them by herself.
 - **AR8. Several aircraft, one run** [A]. With several aircraft selected, one placed run is flown by each in turn, spaced so no two are on the
   line together. This answers the complaint that several aircraft take too much steering.
 
@@ -156,7 +169,9 @@ built, at our map scale; his are named only to show that the kinds differ.
   preview shows the shortened strip**, because the weather is known when the run is placed. Roofed cells are not lit from above.
 - **AR23. Cluster bombs** [A]. The bomblets' places inside the oval are worked out when the run is ordered, evenly spread with a fixed pattern
   turned to her heading, so the preview can show every one. Only some play their full sound, so forty bangs do not become noise; each still has
-  its flash. **Bomblets that fail to go off and lie waiting** are a real thing [C]; whether we model them is card `ar-duds`.
+  its flash. **Bomblets that fail to go off and lie waiting** are a real thing [C], and are modelled behind a
+  setting that starts off [O, card `ar-duds`, 23 Dec 2026]. How [A]: the fixed pattern says which ones fail, a set share and never a roll; each
+  lies as a hazard anyone may set off by walking on it, drawn and named where it lies; a careful person clears them as a job.
 - **AR24. Guided bombs** [A]. Laser guidance needs something lighting the target (her own camera, another aircraft, a person with a designator)
   and a clear line to it until the bomb lands: smoke and heavy weather break it, and the preview says "no line to the target" before the order.
   Satellite guidance needs the navigation signal ([the jet's sensors](vehicle-f35b-signature-sensors.md), JS13); without it the bomb falls as a
@@ -181,7 +196,7 @@ Built on "Fly a mission" ([aircraft orders](aircraft-orders.md), AO1), which alr
   | Target | What happens |
   | --- | --- |
   | A place whose map is open | She arrives over it flying, at the edge nearest her way in, and circles the point the player picks |
-  | A place with no map yet (a faction's town, a site) | The map is opened for the strike, as walking in would open it, and she arrives over it. Card `ar-map-opens` |
+  | A place with no map yet (a faction's town, a site) | **She asks each time** [O, card `ar-map-opens`, 23 Dec 2026]: a line says the place's map will be opened, which may take the game a while, with **Go** and **Cancel**. On Go it is opened as walking in would open it, and she arrives over it. On Cancel she stays, and nothing is spent |
   | Our own colony, or a place we hold | Allowed: a mission over home is a mission |
   | An empty tile | Refused with its reason, unless something of ours or something found is there |
 
@@ -202,9 +217,11 @@ Built on "Fly a mission" ([aircraft orders](aircraft-orders.md), AO1), which alr
 
 ## Being shot at
 
-- **AR35. Hits are the game's own** [A]. No flat chance to dodge is added to any aircraft of ours: under Combat Extended a fast, high target is
-  already hard to hit by its own sums, and flares and jamming are things the crew does (the countermeasures already built). Whether a simple
-  share for speed should exist where Combat Extended is absent is card `ar-speed-miss`.
+- **AR35. Hits are the game's own, and speed counts** [O for the share, card `ar-speed-miss`, 23 Dec 2026: "A share that follows her speed"].
+  Under Combat Extended nothing is added: a fast, high target is already hard to hit by its own sums. **Without it**, a shot at an aircraft of
+  ours, or of anyone's, is less likely to hit by a share worked out from her speed **across the shooter's view** [A: the sum]: most when she
+  passes side-on, little when she flies straight at the gun, and nothing when she hovers. No flat share is ever given. Flares and jamming
+  stay things the crew does (the countermeasures already built).
 - **AR36. Disable before destroy** (autonomous aircraft, UA40, built here) [A]. Over a map, damage counts as it does between places today:
   flight controls and airframe under their limits [code: `AirCombatRule.StaysUp`], engines out, fuel gone, pilot down. Each leads to the same
   thing: she is coming down, and how depends on what still works.
@@ -220,8 +237,17 @@ Built on "Fly a mission" ([aircraft orders](aircraft-orders.md), AO1), which alr
 - **AR40. Signs** [A]: smoke from a hurt engine, flame from a burning one, a letter and a word on her bar for each state (hurt, coming down,
   down). Every warning tone has a sign to see.
 
-**Risk** [A]: losing an aircraft and its crew at once, with little warning for a new player, is **high**. Setting: **"Aircraft can be shot down
-over a map"**, **off** by default; off, a hurt aircraft over a map keeps today's behaviour. Whether it should start on is card `ar-shot-down`.
+- **AR45. Because it starts on, players are told first** [A]. The change reaches aircraft players already own (the Osprey, the C-27J), so the
+  update's in-game news and the setup card say it plainly, with where to switch it off. The first time in a game that a crewed aircraft of
+  the player's is fired at over a map, a letter says what may now happen and that she can break off or go home.
+
+### Risk and settings
+
+| Behaviour | What can be lost | Grade [A] | Setting, default |
+| --- | --- | --- | --- |
+| Shot down over a map (AR36 to AR40) | An aircraft and its crew at once | High | **"Aircraft can be shot down over a map"**, **on** [O, card `ar-shot-down`, 23 Dec 2026, against the high-risk rule's "off", as the C-27J's LAPES was]. Off, a hurt aircraft over a map keeps today's behaviour |
+| Bomblets that lie waiting (AR23) | A person maimed, days later, with little warning | High | **"Some cluster bomblets fail to go off"**, **off** [O, card `ar-duds`] |
+| A run over our own people (AR7) | People, by the player's own order, seen and counted before it | Medium | None: the owner chose a warning alone |
 
 ## Rearming
 
@@ -234,6 +260,9 @@ over a map"**, **off** by default; off, a hurt aircraft over a map keeps today's
 - **AR42. The Osprey and the C-27J** [A]: the Osprey's nose gun, already in her tree, takes the gun line; a side-firing fit takes AR26. Their
   cargo drop pass moves onto the same placer and preview, so one way of pointing a pass serves supplies, water and weapons.
 - **AR43. Other authors' aircraft flown by our flight** (tracker row MV12) take a kind in XML, once the owner opens that row.
+- **AR46. Who carries what the jet does not** [O for the split, card `f35-first-stores`, 23 Dec 2026: "Real loads on her; every kind built in the
+  kit"]. Rockets, incendiaries and cluster bombs are built as kinds in `ar-s2`, with test loads in dev mode, but the F-35B never carries them.
+  A kind becomes an item, with its bench and its trade row, when an aircraft carries it. Which one first is card `ar-other-carriers`.
 
 ## Other factions
 
@@ -273,9 +302,9 @@ In `config/designs/ar.json`; each is its own session.
 | `ar-s1` | The run kit: placer, preview, join (from beyond the edge too), firing limits, pull-out, fuel phase, the gun line, kinds as Defs (AR1 to AR19) | - |
 | `ar-s2` | Things that are released: rockets, plain bombs, incendiaries, cluster bombs, guided bombs, missiles at the ground (AR20 to AR25), against a small store interface the jet's stores then fill | `ar-s1` |
 | `ar-s3` | The sortie: reach rings, time over the target, over the target, going home (AR28 to AR34) | `ar-s1`, `ao-s2` |
-| `ar-s4` | Being shot at over a map: disable before destroy, the emergency landing, fire, wobble, behind its setting (AR35 to AR40) | `ar-s1` |
+| `ar-s4` | Being shot at over a map: disable before destroy, the emergency landing, fire, wobble, behind its setting, which starts on; players told first (AR35 to AR40, AR45) | `ar-s1` |
 | `ar-s5` | Rearming guns by many hands; the Osprey's gun and the drop pass on the new placer (AR41, AR42) | `ar-s1` |
-| `ar-s6` | Sketch: side guns in a circle, the dive, other authors' aircraft (AR26, AR27, AR43) | `ar-s2` |
+| `ar-s6` | Sketch: side guns in a circle, the dive, other authors' aircraft, and a carrier for the kinds the jet leaves (AR26, AR27, AR43, AR46) | `ar-s2` |
 
 ## What a next game would need
 
@@ -284,22 +313,24 @@ scale, its own flight and its own way of making a burst.
 
 ## Open questions, as cards
 
-Each is on the Decisions page; every option offered is listed, the agent's lean in bold [A].
+Every option offered is listed, the agent's lean in bold [A]; the last column is the owner's answer. One card still waits.
 
-| Card | Question | Options |
-| --- | --- | --- |
-| `ar-friends` | When an attack run's footprint holds our own people or buildings, what should the order do? | **Warn, then ask once** · Warn only · Refuse |
-| `ar-duds` | Should some cluster bomblets fail to go off and lie waiting? | No duds · **Yes, behind a setting, off** · Yes, behind a setting, on |
-| `ar-map-opens` | May a sortie open the map of a place that has no map yet? | Yes, as his does · **Yes, asking each time** · Open maps only |
-| `ar-speed-miss` | Without Combat Extended, should a fast aircraft be harder to hit? | **A share that follows her speed** · Nothing added · A flat share |
-| `ar-shot-down` | Should 'Aircraft can be shot down over a map' start on or off? | **Off, by the rule** · On |
+| Card | Question | Options | Answer [O], 23 Dec 2026 |
+| --- | --- | --- | --- |
+| `ar-friends` | When an attack run's footprint holds our own people or buildings, what should the order do? | **Warn, then ask once** · Warn only · Refuse | Warn only |
+| `ar-duds` | Should some cluster bomblets fail to go off and lie waiting? | No duds · **Yes, behind a setting, off** · Yes, behind a setting, on | Yes, behind a setting, off |
+| `ar-map-opens` | May a sortie open the map of a place that has no map yet? | Yes, as his does · **Yes, asking each time** · Open maps only | Yes, asking each time |
+| `ar-speed-miss` | Without Combat Extended, should a fast aircraft be harder to hit? | **A share that follows her speed** · Nothing added · A flat share | A share that follows her speed |
+| `ar-shot-down` | Should 'Aircraft can be shot down over a map' start on or off? | **Off, by the rule** · On | On |
+| `ar-other-carriers` | Which aircraft first carries the rockets, incendiaries and cluster bombs the jet does not? | **The Osprey, with rockets** · The C-27J · A later aircraft | Waiting |
 
 ## Who chose what
 
 - **The owner**: attack runs for our own flight; the shared record; inspired by potemkinvillager, in our own code and pictures; a kind per
-  weapon; the sortie adapted.
+  weapon; the sortie adapted; the five answers of 23 Dec 2026 (warn only; duds behind a setting, off; a map opened after asking; a share by speed;
+  shot down, on).
 - **Agent proposals**: every row marked [A], the kinds' details, the join from beyond the edge, the run as an overlay, the risk grade, the
-  slices. Open ones are cards `ar-friends`, `ar-duds`, `ar-map-opens`, `ar-speed-miss`, `ar-shot-down`.
+  slices, telling players first (AR45). The one still open is card `ar-other-carriers`.
 
 ## Sources
 

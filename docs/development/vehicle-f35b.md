@@ -1,7 +1,8 @@
 # The F-35B Lightning II: our multirole jet (23 Dec 2026)
 
-**Status (23 Dec 2026):** designed, rows JT1 to JT30; nothing is built. This is the hub; four part records hold her weapons, her signature and
-sensors, air to air, and keeping her. Her slices are in `config/designs/f35.json`, and her open questions are cards on the Decisions page
+**Status (23 Dec 2026):** designed, rows JT1 to JT32; nothing is built. **The owner answered her 17 cards the same day**
+([the answers](#open-questions-as-cards)); seven new questions the answers raised are cards (six here, one in attack runs). This is the hub; four part records hold her weapons, her signature and
+sensors, air to air, and keeping her. Her slices are in `config/designs/f35.json`, and what is still open is on the Decisions page
 (`f35-` ids). She stands on [attack runs and sorties](aircraft-attack-runs.md), which any aircraft of ours may use.
 
 **Where it came from** [O]: tracker row MV11, "Both, jet first" (19 Nov 2026) and "Jet first, ask again after" (22 Dec 2026, card
@@ -21,7 +22,8 @@ game's or another mod's, in our own words. A figure marked **unverified** was no
   life is on the world map. The design is built for that, not round it.
 - **She is not a helicopter.** She takes off with a short roll and lands straight down, light. She cannot hover with a full load, and the game
   says so before the flight, not at the end of it.
-- **One seat.** Losing her can mean losing a pilot. Every such risk is graded and has its setting ([keeping her](vehicle-f35b-keeping.md)).
+- **One seat.** Losing her can mean losing a pilot. Every such risk is graded and has its setting, and
+  **by the owner's word those settings start on** ([risk and settings](#risk-and-settings)).
 - **Our flight has gaps a jet falls through**, found in the code read of 23 Dec 2026 and listed [below](#what-our-flight-needs-first). They are
   built before her first Def, in the shared code, so every later jet has them.
 - **Nothing here copies another author.** The owner asked that attack runs and sorties take their inspiration from potemkinvillager's
@@ -32,7 +34,7 @@ game's or another mod's, in our own words. A figure marked **unverified** was no
 | Part | Rows | What it holds |
 | --- | --- | --- |
 | [Weapons and stores](vehicle-f35b-stores.md) | JW | Stations, bays, stores as things, loading by many hands, dropping stores, the first weapons |
-| [Signature and sensors](vehicle-f35b-signature-sensors.md) | JS | Radar size by load, heat, her radar, camera, all-round warning, listening gear, shared tracks, jamming |
+| [Signature and sensors](vehicle-f35b-signature-sensors.md) | JS | Radar cross-section by load, heat, her radar, camera, all-round warning, listening gear, shared tracks, jamming |
 | [Air to air](vehicle-f35b-air-to-air.md) | JA | Who she fights, meeting a raid in the air, guarding home, missiles against aircraft |
 | [Keeping her](vehicle-f35b-keeping.md) | JK | Pad, ramp and shelter, upkeep, her skin, her pilot, a lost jet as a prize, fuel in the air, how one is got |
 
@@ -50,6 +52,10 @@ By question card, 23 Dec 2026. Every option offered is listed; the answer is in 
 | **A strike where no map is open** | Settled by sums on the town's record · Open maps only · Open the map for the strike | Her own answer: "Adapt the Sortie feature from the previously mentioned author but in our own style and code" |
 | **Speed over a map** | Real proportion · Slowed on maps only · A setting, real by default | **Real proportion** |
 | **Footprint** | 3 by 7 · 5 by 7 · 5 by 9 | **3 by 7** |
+
+**And by the Decisions page, the same day**: 17 answers, listed with every option under [open questions](#open-questions-as-cards). Nine differ from
+or add to the agent's lean: a nuclear bomb designed, "Radar cross-section" in every mode, air fights on, her skin's wear behind a setting, her helmet as
+a vehicle fitting, bought before built, capture on, a wreck's secrets on, and a House D'thorga paint template.
 
 Earlier choices she stands on: our own flight over the map, real names, armed as the real machine, Combat Extended first with Vehicle Framework
 as the fallback, real proportions among our own aircraft (all 18 Nov 2026, [modern military vehicles](modern-military-vehicles.md)).
@@ -108,8 +114,8 @@ leaves heavy along a strip and comes back light, straight down.**
 | Fuel | Jet fuel, 6,125 kg real; the tank and burn set in the fleet's proportion when the Def is written | [A] |
 | Armour | Skin class (2 mm, 4 MPa under Combat Extended), as the Osprey's body | [A] |
 | Hit width | Her real 13 cells, through our width rule for Combat Extended | [code] |
-| Research | `PhobosResearch_F35B`, 12,000, after the C-27J's and the radar's | [A] |
-| Shell and work | Plasteel-heavy; 90,000 work; her parts by role, with the `Turbine` tag | [A] |
+| Research | Two projects [O, card `f35-get`]: `PhobosResearch_F35B`, 5,000, after the C-27J's and the radar's, to keep one; `PhobosResearch_F35BBuild`, 12,000, after it, to build one ([keeping her](vehicle-f35b-keeping.md), JK21) | The split [O]; figures and names [A] |
+| Shell and work, once she may be built | Plasteel-heavy; 90,000 work; her parts by role, with the `Turbine` tag | [A] |
 
 ## What our flight needs first
 
@@ -157,13 +163,13 @@ Each in its part record. In one line each:
 
 - **JT16. Stores** [A]: weapons are things loaded onto stations by hand, inside her two bays or under her wings; what is carried sets her
   weight, her reach and how she is seen ([stores](vehicle-f35b-stores.md)).
-- **JT17. Signature** [O, A]: her radar size is worked out from what she carries and whether her doors are open, each time it is asked
+- **JT17. Signature** [O, A]: her radar cross-section is worked out from what she carries and whether her doors are open, each time it is asked
   ([signature and sensors](vehicle-f35b-signature-sensors.md)).
 - **JT18. Sensors** [A]: a radar, a camera, an all-round heat warning and listening gear, joined into one list of contacts she can pass home
   and to other aircraft.
 - **JT19. Air to air** [A]: she meets what really flies: an air raid on its way, a look-see flight, an aircraft over the map
   ([air to air](vehicle-f35b-air-to-air.md)).
-- **JT20. Keeping her** [A]: a pad, a strip, upkeep by flying hours, a skin that wears, a pilot who can be lost and fetched
+- **JT20. Keeping her** [A]: bought first and built later, a pad, a strip, upkeep by flying hours, a skin that wears, a pilot who can be lost and fetched
   ([keeping her](vehicle-f35b-keeping.md)).
 
 ## Flying her
@@ -173,15 +179,21 @@ Each in its part record. In one line each:
   station, escort, scout round, bingo fuel and routes round threats [code].
 - **JT22. One screen before a flight** [A]: the load screen, where stations are filled and the flight's answers are shown as they change:
   weight, take-off (roll or vertical), reach, weight on return, and how far off each kind of radar would see her. Its design, and how it meets
-  the seven lines every screen is held to, is in [stores](vehicle-f35b-stores.md#the-load-screen). A mock-up page that runs the real sums
-  comes before any C# (card `f35-mockup`).
+  the seven lines every screen is held to, is in [stores](vehicle-f35b-stores.md#the-load-screen). A mock-up page comes
+  first (JT31).
+- **JT31. The load screen as a page first** [O, card `f35-mockup`, 23 Dec 2026: "Yes, a page first"]. A private, dark page on which stations are
+  filled and weight, roll, reach, weight on return and radar distances change at once. **It runs the real sums** [A: how]: those the Framework
+  has already (the roll, the radar's reach) are carried over as they are; those not written yet (stores, signature) are worked out there from
+  this record's figures, and the cases tried on the page become the tests of `StoresRule` and `SignatureRule`. The page says which figures
+  are authored. It has the keys the screen will have. Slice `f35-s13`, which waits on nothing but a go.
 - **JT23. What the pilot is told** [A]: in the words of the display mode (Plain, Operator, Engineer), one name for one thing on every screen
   and letter. Every warning tone has a sign to see, as every sound that warns does (slice `fx-s1`, built).
 
 ## The upgrade tree
 
 Planned whole before her first picture, as every vehicle's is. Most of her upgrades are inside her skin and need no overlay; those that show
-are listed under [art](#art). Stores, pylons and the gun pod are **not** nodes: they are stores, fitted and removed by hand. Node keys are
+are listed under [art](#art). Stores, pylons and the gun pod are **not** nodes: they are stores, fitted and removed by hand. Nor is her helmet
+display: it is a vehicle fitting ([keeping her](vehicle-f35b-keeping.md), JK15). Node keys are
 saved once built and never renamed.
 
 | Node | What it changes | Link | Real basis |
@@ -208,16 +220,23 @@ Its Mermaid diagram is drawn by `python scripts/check-upgrade-trees.py --write` 
 
 ## Risk and settings
 
-Each riskier behaviour is graded in its part record, with its setting. In brief [A, each for the owner to confirm]:
+Each riskier behaviour is graded in its part record, with its setting. In brief (grades [A], for the owner to confirm; defaults marked [O] are the
+owner's answers of 23 Dec 2026, four of them against the shared rule that a high risk starts off):
 
 | Behaviour | What can be lost | Grade | Setting, default |
 | --- | --- | --- | --- |
 | Hot exhaust wears floors (JT14) | Floors, slowly, seen coming | Low | None of its own |
-| Shot down over a map (attack runs, AR rows) | The jet and her pilot at once | High | The attack runs record's |
-| The pilot ejects and may be taken (JK) | A person | High | "Downed pilots may be captured", off |
-| A wreck teaches whoever reaches it (JK) | Her stealth against that faction, for good | High | "A lost jet's secrets can be learned", off |
-| Her skin wears (JK) | Her stealth, slowly, shown as a figure | Low | On, with her |
+| Shot down over a map (attack runs, AR rows) | The jet and her pilot at once | High | "Aircraft can be shot down over a map", **on** [O, card `ar-shot-down`] |
+| A fight in the air between places (JA) | The same, far from home | High | "Aircraft may fight in the air", **on** [O, card `f35-air-fight-default`] |
+| The pilot ejects and may be taken (JK) | A person | High | "Downed pilots may be captured", **on** [O, card `f35-pilot-loss`] |
+| A wreck teaches whoever reaches it (JK) | Her stealth against that faction, for good | High | "A lost jet's secrets can be learned", **on** [O, card `f35-wreck-prize`] |
+| Her skin wears (JK) | Her stealth, slowly, shown as a figure | Low | "The F-35B's skin wears", **on** [O, card `f35-skin`] |
+| A nuclear bomb of ours (JW18, JW23 to JW28) | The jet and pilot in their own burst; our own ground, if dropped there | High | "The F-35B may carry a nuclear bomb"; its default is card `f35-nuclear-default` |
 | Our own batteries may fire on a silent jet (air zones) | The jet | High | The air zones' existing settings |
+
+**What the four together mean** [A, said plainly]: from the start, with nothing switched, one bad flight can cost the jet, her pilot to a prison, and
+her stealth against the faction that holds the wreck. Each switches off by itself. So the warnings carry the weight: the load screen and the
+flight's order say which of these can happen on this flight, and players are told before any of it reaches a save (attack runs, AR45).
 
 **No setting is added, removed or given a new default by this record**: it is a design. Each build slice reports its own.
 
@@ -235,7 +254,7 @@ stand-in body. The body is bare: no stores, no pylons, no pilot, no damage, door
 | Effects | Afterburner flame; heat shimmer under a hover; scorch on the ground |
 | Upgrade overlays | The reflector mounts. The rest are inside her skin |
 | Icons | One per button, per store and per upgrade node, drawn locally |
-| Colours | Her greys, and a House D'thorga scheme, as paint choices (card `f35-colours`) |
+| Colours | Her greys as drawn, with paint masks for any colour, and a House D'thorga template on those masks ([keeping her](vehicle-f35b-keeping.md), JK20) [O]. No second picture set |
 
 **Canvas** [A]: about 13 by 18 cells at 128 px a cell, generated at one and a half times that, inside the services' 4K limit (the C-27J did not
 fit and ships at 120 px). **The pictures agree both ways**: a store is drawn when carried and gone when released; nothing is drawn that is not aboard.
@@ -254,17 +273,20 @@ In `config/designs/f35.json`; each is its own session. Order and waits:
 | Slice | What it builds | After |
 | --- | --- | --- |
 | `f35-s1` | The flight gaps (JT1 to JT8) and the engine's three ways of running (JT9, JT10), in the Framework, with rules tests | `ms-s10` |
-| `f35-s2` | The aircraft: Def, lift system, parts bill, research, tree, short take-off and vertical landing (JT11 to JT14), the standard's lines | `f35-s1`; the body's pictures |
-| `f35-s3` | Stores: stations, loading, the load screen, the first strike weapons (JW) | `f35-s2`, `ar-s2` |
+| `f35-s2` | The aircraft: Def, lift system, parts bill, two researches, buying one, tree, short take-off and vertical landing (JT11 to JT14, JK19, JK21), the standard's lines | `f35-s1`; the body's pictures; cards `f35-seller`, `f35-build-unlock` |
+| `f35-s3` | Stores: stations, loading, the load screen, the first strike weapons (JW) | `f35-s2`, `ar-s2`, `f35-s13` |
 | `f35-s4` | Signature by load, heat, and the Dead Man's Switch tie-in told the truth (JS1 to JS6) | `f35-s3` |
-| `f35-s5` | Sensors and shared tracks (JS7 to JS16) | `f35-s2` |
+| `f35-s5` | Sensors and shared tracks, and the helmet display that shows them (JS7 to JS16, JK15) | `f35-s2` |
 | `f35-s6` | Jamming and quiet running (JS17 to JS19) | `f35-s5` |
 | `f35-s7` | Air to air (JA) | `f35-s3`, `f35-s5` |
 | `f35-s8` | Keeping her: pad, ramp, shelter, upkeep, skin (JK1 to JK9) | `f35-s2` |
-| `f35-s9` | Her pilot and her wreck (JK10 to JK17) | `f35-s2`, `ar-s4` |
-| `f35-s10` | Art and sound | Its spending cap; card `sl-next` |
+| `f35-s9` | Her pilot and her wreck, their settings on (JK10 to JK14, JK16, JK17) | `f35-s2`, `ar-s4` |
+| `f35-s10` | Art and sound | Its spending cap; cards `sl-next`, `f35-house-scheme` |
 | `f35-s11` | Fuel in the air, with the Osprey's tanker kit (JT15) | `f35-s2` |
 | `f35-s12` | Sketch: what comes after her | `f35-s3` |
+| `f35-s13` | The load screen as a private page that runs the real sums (JT31). **Numbered late, built early**: before `f35-s3` | - |
+| `f35-s14` | A nuclear bomb, behind its setting and keys (JW18, JW23 to JW28) | `f35-s3`, `ar-s2`; cards `f35-nuclear-place`, `f35-nuclear-keys`, `f35-nuclear-default` |
+| `f35-s15` | Sketch: satellite guidance reads a real navigation signal (JS13) | `f35-s5`; the navigation constellation's own record |
 
 ## Generations ahead
 
@@ -281,6 +303,9 @@ In `config/designs/f35.json`; each is its own session. Order and waits:
 - **JT28. Air power in the world**: holding the sky over a region; air defences beaten down before a strike; airspace in
   [territories](territories.md); overflight in diplomacy; treaties that count aircraft, as the submarine's count tubes (`sub-wm-s6`);
   campaigns that mix silos and aircraft ([launch control](launch-control.md), `lc-s8`).
+- **JT32. Marks on launch control** [O, card `f35-launch-control`, 23 Dec 2026: "As marks only"]. A planned sortie shows on
+  [launch control](launch-control.md)'s maps and timeline as a mark: her target, and the time she is due over it, so silos and aircraft can be
+  timed together. She is never ordered, armed or changed from there; a click opens her own orders. Its letter and shape follow `lc-s11`.
 - **JT29. Tools**: an air replay (what the defences would have made of a save's past flights, and what a changed figure would); a Companion
   page; gate checks so faults cannot return (a store with no trade row, a station with no picture, a state with no fuel phase).
 
@@ -299,32 +324,38 @@ tests. A next game supplies data (its aircraft, stores and radars as rows) and a
 
 ## Open questions, as cards
 
-Each is on the Decisions page; every option offered is listed, the agent's lean in bold [A].
+Every option offered is listed, the agent's lean in bold [A]; the last column is the owner's answer. Those marked waiting are on the Decisions page.
 
-| Card | Question | Options |
-| --- | --- | --- |
-| `f35-first-stores` | Which weapons does the F-35B carry first? | Her real loads only · Real loads, plus rockets, incendiaries and cluster bombs · **Real loads on her; every kind built in the kit** |
-| `f35-munitions-tag` | Should munitions get a trade tag of their own, beside your eight? | **Yes, their own tag** · Use an existing tag · Never sold |
-| `f35-nuclear` | Should she be able to carry a nuclear bomb? | **No** · Left room for, not designed · Yes, design it |
-| `f35-antiship` | Should she get a weapon against ships and boats? | **Later, with other factions' boats** · Design it now · No |
-| `f35-mockup` | Should the load screen be made first as a private page that runs the real sums? | **Yes, a page first** · No, straight to the game |
-| `f35-signature-figures` | Are the authored radar sizes about right? | **As proposed** · Less stealthy clean · More stealthy |
-| `f35-signature-words` | What is her radar size called on screen? | Radar size · **How far she is seen** · Radar cross-section |
-| `f35-navigation` | What do satellite-guided bombs need? | The signal is always there · **Design a navigation constellation** · Any of our satellites overhead will do |
-| `f35-air-to-air-depth` | How much of air to air is built before a rival air force exists? | **The first part, then see** · All of it · Hold it all |
-| `f35-air-fight-default` | Should 'Aircraft may fight in the air' start on or off? | **Off, by the rule** · On |
-| `f35-skin` | Is her radar-absorbing skin modelled as a part that wears? | **Yes, it wears** · No, a fixed figure · Yes, behind a setting, on |
-| `f35-helmet` | Is her helmet an item of its own? | **No** · Yes |
-| `f35-get` | How is an F-35B got? | Built at home only · **Built, or bought from a close ally** · Bought first, built later |
-| `f35-pilot-loss` | A pilot who ejects away from home: what may happen to them? | **Rescue; capture behind a setting, off** · Rescue; capture behind a setting, on · No site |
-| `f35-wreck-prize` | May a faction learn from her wreck? | **Yes, behind a setting, off** · Yes, behind a setting, on · No |
-| `f35-colours` | Which paint does she come in? | Her real greys, and a House D'thorga scheme · Her real greys only · **Her greys, with paint masks for any colour** |
-| `f35-launch-control` | Should an aircraft's planned strike show on launch control? | **As marks only** · In full · No |
+| Card | Question | Options | Answer [O], 23 Dec 2026 |
+| --- | --- | --- | --- |
+| `f35-first-stores` | Which weapons does the F-35B carry first? | Her real loads only · Real loads, plus rockets, incendiaries and cluster bombs · **Real loads on her; every kind built in the kit** | Real loads on her; every kind built in the kit |
+| `f35-munitions-tag` | Should munitions get a trade tag of their own, beside your eight? | **Yes, their own tag** · Use an existing tag · Never sold | Yes, their own tag |
+| `f35-nuclear` | Should she be able to carry a nuclear bomb? | **No** · Left room for, not designed · Yes, design it | Yes, design it |
+| `f35-antiship` | Should she get a weapon against ships and boats? | **Later, with other factions' boats** · Design it now · No | Later, with other factions' boats |
+| `f35-mockup` | Should the load screen be made first as a private page that runs the real sums? | **Yes, a page first** · No, straight to the game | Yes, a page first |
+| `f35-signature-figures` | Are the authored radar sizes about right? | **As proposed** · Less stealthy clean · More stealthy | As proposed |
+| `f35-signature-words` | What is her radar size called on screen? | Radar size · **How far she is seen** · Radar cross-section | Radar cross-section |
+| `f35-navigation` | What do satellite-guided bombs need? | The signal is always there · **Design a navigation constellation** · Any of our satellites overhead will do | Design a navigation constellation |
+| `f35-air-to-air-depth` | How much of air to air is built before a rival air force exists? | **The first part, then see** · All of it · Hold it all | The first part, then see |
+| `f35-air-fight-default` | Should 'Aircraft may fight in the air' start on or off? | **Off, by the rule** · On | On |
+| `f35-skin` | Is her radar-absorbing skin modelled as a part that wears? | **Yes, it wears** · No, a fixed figure · Yes, behind a setting, on | Yes, behind a setting, on |
+| `f35-helmet` | Is her helmet an item of its own? | **No** · Yes | Their own answer: "Make it part of the vehicle fittings though, because I feel being apparel instead is something too messy for the player to manage, even for myself who loves these kinds of systems." |
+| `f35-get` | How is an F-35B got? | Built at home only · **Built, or bought from a close ally** · Bought first, built later | Bought first, built later |
+| `f35-pilot-loss` | A pilot who ejects away from home: what may happen to them? | **Rescue; capture behind a setting, off** · Rescue; capture behind a setting, on · No site | Rescue; capture behind a setting, on |
+| `f35-wreck-prize` | May a faction learn from her wreck? | **Yes, behind a setting, off** · Yes, behind a setting, on · No | Yes, behind a setting, on |
+| `f35-colours` | Which paint does she come in? | Her real greys, and a House D'thorga scheme · Her real greys only · **Her greys, with paint masks for any colour** | Her greys, with paint masks for any colour: "Still include House D'thorga as a template, if possible ^ ^" |
+| `f35-launch-control` | Should an aircraft's planned strike show on launch control? | **As marks only** · In full · No | As marks only |
+| `f35-nuclear-place` | Where does she carry her nuclear bomb? | **Under a wing only** · Inside a bay · Either | Waiting |
+| `f35-nuclear-keys` | When are the two keys turned for it? | **At home, before she leaves** · By radio, over the target · As the two-keys setting says | Waiting |
+| `f35-nuclear-default` | Should 'The F-35B may carry a nuclear bomb' start on or off? | **Off, by the rule** · On · No setting of its own | Waiting |
+| `f35-seller` | Who sells an F-35B? | **A close ally only** · Any friendly town with an arsenal · An arms dealer | Waiting |
+| `f35-build-unlock` | What does learning to build one need? | **Research; faster with one to study** · Research alone · One of our own first | Waiting |
+| `f35-house-scheme` | Which colours is the House D'thorga template? | **The crest's** · The Dragonself's · Greys with house trim | Waiting |
 
 ## Who chose what
 
 - **The owner**: the jet and its place in the order; real names; armed as the real machine; our own flight; real proportions; all eight
-  answers in [the owner's choices](#the-owners-choices).
+  answers in [the owner's choices](#the-owners-choices); the 17 answers of 23 Dec 2026 under [open questions](#open-questions-as-cards).
 - **Agent proposals, for the owner to accept or change**: every row marked [A]; every figure in "the aircraft in game"; the tree; the build
   order; the risk grades. Open ones are cards.
 - **Agent defaults**: the row letters, the file layout, the hub and its parts.

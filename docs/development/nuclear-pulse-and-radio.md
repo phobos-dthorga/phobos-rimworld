@@ -310,4 +310,4 @@ The owner, 7 Dec 2026: **"Okay, let's implement Slices #1 and #2"**, meaning the
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X13: after a pulse the paper chart at the bed is the copy that survives; the file is the copy that travels.
 
-**Linked from [the F-35B's stores](vehicle-f35b-stores.md)** (23 Dec 2026, design only): JW18 and card `f35-nuclear`: no nuclear bomb is designed for her; the agent's lean is no.
+**Linked from [the F-35B's stores](vehicle-f35b-stores.md)** (23 Dec 2026, design only): JW18 and JW23 to JW28: a nuclear bomb is designed for her (the owner's answer of 23 Dec 2026, "Yes, design it"), making the same strike and pulse as our missile's warhead, never a second model.

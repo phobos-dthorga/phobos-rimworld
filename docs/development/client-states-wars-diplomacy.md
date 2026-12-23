@@ -1364,4 +1364,4 @@ Each slice waits for the owner's word.
 
 **Linked from [mail and data from anywhere](remote-mail-and-data.md#cross-links)** (14 Dec 2026, design only): X20: orders to client states from any desk on the data network; in a war, a cut cable or a taken desk matters.
 
-**Linked from [keeping the F-35B](vehicle-f35b-keeping.md)** (23 Dec 2026, design only): JK19 and card `f35-get`: a close ally may sell a jet and hold its spares; CS9's landing field is a forward base (JT26); overflight by a jet nobody can see is left to row JT28.
+**Linked from [keeping the F-35B](vehicle-f35b-keeping.md)** (23 Dec 2026, design only): JK19, JK21 and JK22: a jet is bought before one can be built (the owner's answer of 23 Dec 2026), from whom is card `f35-seller`, and a seller may later hold back spares; CS9's landing field is a forward base (JT26); overflight by a jet nobody can see is left to row JT28.

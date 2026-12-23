@@ -32,13 +32,15 @@
     },
     {
       "id": "f35-s2",
-      "name": "The aircraft: her Def, lift system and parts, research, upgrade tree, short take-off and vertical landing by weight, hot exhaust, the vehicle standard's lines",
+      "name": "The aircraft: her Def, lift system and parts, one research to keep her and one to build her, buying the first one, upgrade tree, short take-off and vertical landing by weight, hot exhaust, the vehicle standard's lines",
       "state": "firm",
       "touches": [
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/F35B/",
         "mods/PhobosVehicles/Languages/",
         "src/PhobosFramework.Vehicles/Flight/",
-        "record: docs/development/vehicle-f35b.md"
+        "src/PhobosFramework.Vehicles/World/",
+        "record: docs/development/vehicle-f35b.md",
+        "record: docs/development/vehicle-f35b-keeping.md"
       ],
       "go": "waits",
       "after": [
@@ -50,12 +52,14 @@
       "rows": [
         "JT11-JT14",
         "JT21",
-        "JT23"
+        "JT23",
+        "JK19",
+        "JK21"
       ]
     },
     {
       "id": "f35-s3",
-      "name": "Stores for any aircraft: stations and bays as data, stores as things, arming by many hands, saved loads, the load screen, dropping stores, the first strike weapons with their trade rows",
+      "name": "Stores for any aircraft: stations and bays as data, stores as things, arming by many hands, saved loads, the load screen, dropping stores, the first strike weapons with their own trade tag and rows",
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Stores/",
@@ -67,20 +71,19 @@
       "go": "waits",
       "after": [
         "f35-s2",
-        "ar-s2"
-      ],
-      "waits": [
-        "cards f35-first-stores, f35-munitions-tag and f35-mockup"
+        "ar-s2",
+        "f35-s13"
       ],
       "rows": [
-        "JW1-JW22",
+        "JW1-JW17",
+        "JW20-JW22",
         "JT16",
         "JT22"
       ]
     },
     {
       "id": "f35-s4",
-      "name": "How she is seen: radar size as a sum of load, doors and skin; heat; the figure shown with its reason; the Dead Man's Switch tie-in told the truth",
+      "name": "How she is seen: radar cross-section as a sum of load, doors and skin; heat; the figure shown with its reason; the Dead Man's Switch tie-in told the truth",
       "state": "firm",
       "touches": [
         "src/PhobosFramework/Rules/SignatureRule.cs",
@@ -92,9 +95,6 @@
       "after": [
         "f35-s3"
       ],
-      "waits": [
-        "card f35-signature-figures"
-      ],
       "rows": [
         "JS1-JS6",
         "JT17"
@@ -102,25 +102,27 @@
     },
     {
       "id": "f35-s5",
-      "name": "Sensors as a list: her radar, camera, all-round heat warning, listening gear, the one picture of contacts, shared tracks, honest strike reports",
+      "name": "Sensors as a list: her radar, camera, all-round heat warning, listening gear, the one picture of contacts, shared tracks, honest strike reports, and the helmet display as a vehicle fitting",
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Sensors/",
         "src/PhobosRadio/Services/",
         "mods/PhobosVehicles/Defs/Phobos/Vehicles/F35B/",
-        "record: docs/development/vehicle-f35b-signature-sensors.md"
+        "record: docs/development/vehicle-f35b-signature-sensors.md",
+        "config/fitting-depth.json",
+        "record: docs/development/vehicle-f35b-keeping.md"
       ],
       "go": "waits",
       "after": [
         "f35-s2"
       ],
       "waits": [
-        "card f35-navigation",
         "the timing report, for its cost with one jet and with six"
       ],
       "rows": [
         "JS7-JS16",
-        "JT18"
+        "JT18",
+        "JK15"
       ]
     },
     {
@@ -142,7 +144,7 @@
     },
     {
       "id": "f35-s7",
-      "name": "Air to air, first part: guard the home sky, stand ready, meet a flight, escort, a meeting settled by who sees whom, a raid thinned, behind its setting",
+      "name": "Air to air, first part: guard the home sky, stand ready, meet a flight, escort, a meeting settled by who sees whom, a raid thinned, behind its setting, which starts on",
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Sky/",
@@ -154,9 +156,6 @@
         "f35-s3",
         "f35-s5"
       ],
-      "waits": [
-        "cards f35-air-to-air-depth and f35-air-fight-default"
-      ],
       "rows": [
         "JA1-JA11",
         "JT19"
@@ -164,7 +163,7 @@
     },
     {
       "id": "f35-s8",
-      "name": "Keeping her: the heat-proof pad, the ramp, the shelter, wear by flying hours, her skin and its mending, ready or not, noise",
+      "name": "Keeping her: the heat-proof pad, the ramp, the shelter, wear by flying hours, her skin's wear behind its setting, on, and its mending, ready or not, noise",
       "state": "firm",
       "touches": [
         "mods/PhobosVehicles/Defs/Phobos/Buildings/",
@@ -176,9 +175,6 @@
       "after": [
         "f35-s2"
       ],
-      "waits": [
-        "card f35-skin"
-      ],
       "rows": [
         "JK1-JK9",
         "JT20"
@@ -186,7 +182,7 @@
     },
     {
       "id": "f35-s9",
-      "name": "Her pilot and her wreck: ejection, the pilot on the ground, fetching them, capture and a wreck's secrets each behind its own setting, off",
+      "name": "Her pilot and her wreck: ejection, the pilot on the ground, fetching them, capture and a wreck's secrets each behind its own setting, on",
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
@@ -199,27 +195,26 @@
         "f35-s2",
         "ar-s4"
       ],
-      "waits": [
-        "cards f35-pilot-loss, f35-wreck-prize and f35-helmet"
-      ],
       "rows": [
-        "JK10-JK17"
+        "JK10-JK14",
+        "JK16",
+        "JK17"
       ]
     },
     {
       "id": "f35-s10",
-      "name": "Her pictures and sounds: the bare body in three facings, moving parts, stores, damage looks, effects, icons, colours; her own sound set",
+      "name": "Her pictures and sounds: the bare body in three facings, moving parts, stores, damage looks, effects, icons, her greys with paint masks and a House D'thorga template; her own sound set",
       "state": "firm",
       "touches": [
         "mods/PhobosVehicles/Textures/",
         "mods/PhobosVehicles/Sounds/",
         "assets/",
-        "record: docs/development/vehicle-f35b.md"
+        "record: docs/development/vehicle-f35b.md",
+        "record: docs/development/vehicle-f35b-keeping.md"
       ],
       "go": "waits",
       "waits": [
         "the owner's spending cap for paid pictures",
-        "card f35-colours",
         "card sl-next, the aircraft sound model",
         "the owner's go before any generating, as they may be playing"
       ],
@@ -248,15 +243,69 @@
     },
     {
       "id": "f35-s12",
-      "name": "What comes after her: the stores contract for every aircraft, the A and the C, decks and forward bases, wingmen, air power in the world, tools; a rival air force for air to air",
+      "name": "What comes after her: the stores contract for every aircraft, the A and the C, decks and forward bases, wingmen, air power in the world, tools; a rival air force for air to air; a weapon against ships; a seller's hold on spares; her planned strikes as marks on launch control",
       "state": "sketch",
       "after": [
         "f35-s3"
       ],
       "rows": [
         "JT24-JT30",
+        "JT32",
         "JA12-JA14",
-        "JK19"
+        "JW19",
+        "JK22"
+      ],
+      "waits": [
+        "for the weapon against ships: other factions' boats at sea, piece sub-s11.3"
+      ]
+    },
+    {
+      "id": "f35-s13",
+      "name": "The load screen as a private page first, running the real sums: stations filled, and weight, roll, reach, weight on return and radar distances changing at once; its cases become the rules' tests",
+      "state": "firm",
+      "touches": [
+        "record: docs/development/vehicle-f35b.md",
+        "record: docs/development/vehicle-f35b-stores.md"
+      ],
+      "go": "waits",
+      "rows": [
+        "JT31"
+      ]
+    },
+    {
+      "id": "f35-s14",
+      "name": "A nuclear bomb, behind its setting and two keys: the store, permission, its run and preview, the same strike as our missile's warhead, and what happens when she is lost with it",
+      "state": "firm",
+      "touches": [
+        "src/PhobosFramework.Vehicles/Stores/",
+        "src/PhobosFramework.Vehicles/Flight/",
+        "src/PhobosFramework/Launch/",
+        "mods/PhobosVehicles/Defs/Phobos/Vehicles/F35B/",
+        "config/trade-stock.json",
+        "record: docs/development/vehicle-f35b-stores.md"
+      ],
+      "go": "waits",
+      "after": [
+        "f35-s3",
+        "ar-s2"
+      ],
+      "rows": [
+        "JW18",
+        "JW23-JW28"
+      ]
+    },
+    {
+      "id": "f35-s15",
+      "name": "Satellite guidance reads a real navigation signal, which can be jammed and lost",
+      "state": "sketch",
+      "after": [
+        "f35-s5"
+      ],
+      "waits": [
+        "the navigation constellation's own record and build"
+      ],
+      "rows": [
+        "JS13"
       ]
     }
   ]

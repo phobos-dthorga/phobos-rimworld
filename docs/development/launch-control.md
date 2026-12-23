@@ -1545,4 +1545,4 @@ names and best time are from the owner's three pictures; which kind each satelli
 - [Radio advice and relays](radio-advice-and-relays.md#relays): satellites are repeaters in orbit; this record needs nothing new
   from them, only their cover through the day, as the planner's record did.
 
-**Linked from [the F-35B](vehicle-f35b.md)** (23 Dec 2026, design only): card `f35-launch-control`: whether an aircraft's planned strike shows here as marks, for timing with silos (`lc-s8`); her own screens follow `lc-s11`'s letters and shapes.
+**Linked from [the F-35B](vehicle-f35b.md)** (23 Dec 2026, design only): JT32: an aircraft's planned strike shows here as marks only, for timing with silos (`lc-s8`), and is never ordered from here (the owner's answer of 23 Dec 2026); a nuclear bomb of hers needs two keys (JW25); her own screens follow `lc-s11`'s letters and shapes.

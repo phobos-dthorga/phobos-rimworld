@@ -458,4 +458,4 @@ Read on 17 Dec 2026. Wikipedia's pages are community-edited and stand for the te
 **The 1,200 silver** [sum]: nine working hours is 22,500 ticks; at ordinary speed and 0.0036 silver for each unit of work that is 81 silver a day,
 1,215 a quadrum of 15 days.
 
-**Linked from [the F-35B's stores](vehicle-f35b-stores.md)** (23 Dec 2026, design only): JW20 and JW21: munitions are made from parts by role and each has its trade row; card `f35-munitions-tag` asks for a goods tag of their own, which this record's halls would then make and sell.
+**Linked from [the F-35B's stores](vehicle-f35b-stores.md)** (23 Dec 2026, design only): JW20 and JW21: munitions are made from parts by role and each has its trade row; they get a goods tag of their own, `DThorga_Munitions` (the owner's answer of 23 Dec 2026), which this record's halls can then make and sell.

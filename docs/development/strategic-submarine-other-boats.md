@@ -115,4 +115,4 @@ Labels: **[O]** the owner's choice, **[A]** the agent's default or choice, for t
   part of the berths' own slice ([Part B](strategic-submarine-hull.md#her-berth-and-anchoring-sb10-sb11)).
 - **Her fortune is the economy's last verdict**; with no living economy every town reads as ordinary.
 
-**Linked from [the F-35B's stores](vehicle-f35b-stores.md)** (23 Dec 2026, design only): JW19: striking other factions' boats from the air waits for them to exist (card `f35-antiship`).
+**Linked from [the F-35B's stores](vehicle-f35b-stores.md)** (23 Dec 2026, design only): JW19: striking other factions' boats from the air waits for them to sail (piece `sub-s11.3`; the owner's answer of 23 Dec 2026: "Later, with other factions' boats").

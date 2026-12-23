@@ -37,9 +37,6 @@
       "after": [
         "ar-s1"
       ],
-      "waits": [
-        "cards ar-duds and ar-friends"
-      ],
       "rows": [
         "AR20-AR25"
       ]
@@ -59,16 +56,13 @@
         "ar-s1",
         "ao-s2"
       ],
-      "waits": [
-        "card ar-map-opens"
-      ],
       "rows": [
         "AR28-AR34"
       ]
     },
     {
       "id": "ar-s4",
-      "name": "Shot at over a map, behind its setting: disable before destroy, the emergency landing and slide, fire, wobble, signs (builds UA32 and UA40, and MV10's half of AM1)",
+      "name": "Shot at over a map, behind its setting, which starts on, players told first: disable before destroy, the emergency landing and slide, fire, wobble, signs (builds UA32 and UA40, and MV10's half of AM1)",
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",
@@ -82,11 +76,9 @@
       "after": [
         "ar-s1"
       ],
-      "waits": [
-        "cards ar-shot-down and ar-speed-miss"
-      ],
       "rows": [
-        "AR35-AR40"
+        "AR35-AR40",
+        "AR45"
       ]
     },
     {
@@ -110,7 +102,7 @@
     },
     {
       "id": "ar-s6",
-      "name": "Side guns in a circle, the dive, and other authors' aircraft taking a kind in XML",
+      "name": "Side guns in a circle, the dive, other authors' aircraft taking a kind in XML, and a carrier for the kinds of weapon the F-35B leaves to others",
       "state": "sketch",
       "after": [
         "ar-s2"
@@ -118,7 +110,8 @@
       "rows": [
         "AR26",
         "AR27",
-        "AR43"
+        "AR43",
+        "AR46"
       ]
     }
   ]

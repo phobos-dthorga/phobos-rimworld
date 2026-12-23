@@ -10,8 +10,8 @@ Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[C]** general kn
 - **She fights only what really flies** [A]. No enemy aircraft is invented for her to shoot. Today that is: air assaults flown from a town's
   kept airfield (faction attacks, FA46, built), look-see flights by other factions' aircraft, raiders' aircraft over a map, and helicopters
   from a town's motor pool (FA37, built).
-- **That is enough for a first slice and thin for a whole role.** A rival air force waits on faction attacks' slice `fa-s7`. The agent's
-  candid recommendation: build JA1 to JA9, see whether it is used, and hold the rest (card `f35-air-to-air-depth`).
+- **That is enough for a first slice and thin for a whole role.** A rival air force waits on faction attacks' slice `fa-s7`. **The owner
+  chose the first part, then see** [O, card `f35-air-to-air-depth`, 23 Dec 2026]: JA1 to JA11 are built, and JA12 to JA14 are held.
 - **Meeting a raid in the air is allowed by the storyteller's rule**: the player's own defences may thin a raid or turn it back on its way in.
   She never cancels a raid that was not flying.
 - **Who sees whom first decides most fights**, and that is sums on what each side carries and emits. The missile's own hit is a weapon's shot,
@@ -40,7 +40,7 @@ Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[C]** general kn
 ## How a meeting is settled
 
 - **JA6. Between places, by steps** [A]. A meeting is worked out in short steps of game time between two flights on the world map:
-  1. **Who sees whom**: each side's sensors against the other's radar size and heat as they are at that moment
+  1. **Who sees whom**: each side's sensors against the other's radar cross-section and heat as they are at that moment
      ([signature and sensors](vehicle-f35b-signature-sensors.md)), with jamming and silence counted. Home's radar and the links may see for
      her.
   2. **Who may shoot**: a missile needs its target inside its reach, and its seeker needs what it homes on: a radar missile a track, a heat
@@ -72,12 +72,16 @@ Marks as in the hub: **[O]** owner, **[A]** agent's proposal, **[C]** general kn
 
 | Behaviour | What can be lost | Grade | Setting |
 | --- | --- | --- | --- |
-| A fight between places can lose her and her pilot | Both, far from home | High | **"Aircraft may fight in the air"**, off by default [A]; off, her air to air orders are shown greyed with the reason |
-| Standing ready launches her without an order | Fuel; the jet, if the first row is on | Medium | Her own switch, per aircraft, off until set |
+| A fight between places can lose her and her pilot | Both, far from home | High | **"Aircraft may fight in the air"**, **on** [O, card `f35-air-fight-default`, 23 Dec 2026, against the high-risk rule's "off"]; off, her air to air orders are shown greyed with the reason |
+| Standing ready launches her without an order | Fuel; and, as the first row starts on, the jet and her pilot with no order given that day | High | Her own switch, per aircraft, off until set: the player asks for it, jet by jet |
+
+**Because fights start on** [A]: an order to meet a flight says first what is known of it (its kind, whether it is armed, how far from home the
+meeting would be) and what may be lost. An aircraft of ours with no weapons against aircraft never turns towards a fight by itself: it goes
+round or home.
 
 ## Other factions
 
-The same rules both ways. A faction's armed aircraft may meet ours on the same sums, only with the setting on. A faction never learns where
+The same rules both ways. A faction's armed aircraft may meet ours on the same sums, while the setting is on, as it is from the start. A faction never learns where
 she is except by its own sensors and listeners.
 
 ## Its cost
@@ -87,5 +91,5 @@ an aircraft costs what a run costs. Nothing runs when nobody hostile is flying.
 
 ## Who chose what
 
-**The owner**: all four roles designed, strike built first. **Agent proposals**: every row; the recommendation to build the first nine rows and
-hold the rest. Open choices are cards `f35-air-to-air-depth` and `f35-air-fight-default`.
+**The owner**: all four roles designed, strike built first; and by card on 23 Dec 2026, the first part and then see, and fights in the air on from the
+start. **Agent proposals**: every row, and the grades. Nothing here is still open.
