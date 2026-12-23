@@ -31,7 +31,8 @@ public static class RoomLedgers
     static HediffDef? labour, pushing;
     static bool birthsLooked;
 
-    static bool GivingBirth(Pawn pawn)
+    /// <summary>Whether this person is in labour, which holds a room open (RL5).</summary>
+    internal static bool GivingBirth(Pawn pawn)
     {
         if (!ModsConfig.BiotechActive || pawn.health?.hediffSet == null) return false;
         if (!birthsLooked)
@@ -653,12 +654,4 @@ public static class RoomLedgers
         Find.LetterStack.ReceiveLetter("PhobosRooms_SetAshoreLabel".Translate(),
             "PhobosRooms_SetAshoreText".Translate(reason.Named("REASON"), lost.Named("LEFT")), LetterDefOf.NeutralEvent, new LookTargets(near, map));
     }
-
-    // ---- The print, for the round trip (RL8) ----
-
-    /// <summary>A room's print: every thing closing would lift, as the round trip compares it.</summary>
-    public static List<PrintedThing> Print(Map map) =>
-        map.listerThings.AllThings.Where(static thing => Choose(thing) == LiftChoice.Lift).Select(static thing => new PrintedThing(
-            thing.thingIDNumber, thing.def.defName, thing.Position.x, thing.Position.z, thing.Rotation.AsInt, thing.stackCount,
-            thing.HitPoints, thing.TryGetQuality(out QualityCategory quality) ? (int)quality : -1, thing is Pawn)).ToList();
 }

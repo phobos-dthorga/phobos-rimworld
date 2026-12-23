@@ -4,7 +4,8 @@
 built in D'thorga Framework 0.706.0 (the game-free rules with their tests, and the ledger service in the core), the first slice of
 [the strategic submarine](strategic-submarine.md#part-a-closed-first-sb1-to-sb8-and-sb74), with the owner's go of 15 Dec 2026
 ("continue with the start of the implementation"); see [as built](#as-built). **Step 5 is ready to run** (Framework 0.732.0 and
-phobos-modkit 1.274.0, 16 Dec 2026): `python scripts/game-runs.py take --kind round-trip --apply`, on the owner's yes.
+phobos-modkit 1.274.0, 16 Dec 2026; the room filled first since 0.878.0, [why](#step-5-read-again-before-its-first-run-23-dec-2026)):
+`python scripts/game-runs.py take --kind round-trip --apply`, on the owner's yes.
 **Step 3 is built (Framework 0.713.0): the Osprey's cabin is the first host**, with **Close cabin** and **Open
 cabin** on the Osprey, built with the owner's go without the recording (card `rooms-step3-without-cb0`, 15 Dec 2026: "Build it now";
 [as built](#as-built)), so **a player can now close a room**; the recording (row CB0 of [outstanding work](outstanding-work.md)) still
@@ -130,7 +131,15 @@ Framework's game meter counts maps without timing each (`GameMeter`: `rimworld.m
 `perf.py report` shows them in its section "Each map's own cost" (kit 1.273.0), the cabin named by its vehicle ("cabin of Osprey",
 Framework 0.727.0). **From Framework 0.848.1** the meter costs a recording far less: with two maps or more, as with a cabin, things are timed
 on one tick in 7 (it was 4; Framework 0.848.3, the owner's choice), so make the closed recording with 0.848.3 or newer.
-The closed recording is the owner's to make, saved first.
+
+**The closed recording exists** (read 23 Dec 2026) [measured]: the owner's recording of 23 Dec 2026, 18:57 (made for another question, on
+Framework 0.870.0), was made with the cabin closed: its ledger says closed at tick 73,190,743 in the saves before and after it. The meter
+listed three maps, none of them the cabin: Amber Anchorage 18.2 ms a tick, the logistic terminal 3.1 ms, the warplatform 0.3 ms. **A
+closed cabin has no map to tick**, as designed. It cannot be set beside the recordings of 16 Dec, made on another week's game and mods.
+
+**What is still missing is the cabin open with the meter running**: the recordings of 16 Dec were made on Framework 0.722.0, before the
+meter (0.725.0). One 60-second recording, with the Osprey on a map and someone in its cabin, on Framework 0.848.3 or newer, gives the
+cabin's own milliseconds beside the colony's in the same recording, which is the hand-off's question. The owner's to make, saved first.
 
 ## Saves and removal
 
@@ -148,7 +157,7 @@ The closed recording is the owner's to make, saved first.
 | 2 | The ledger service in the core: lift, write, check, remove the map; set it all down again; the census read by effect; the print; orphans at a game's start | `src/PhobosFramework/Rooms/` (`RoomLedgers`, `PhobosRoomLedger`, `GameComponent_PhobosRooms`, `IPhobosRoomHost`, `RoomHosts`) | Built, Framework 0.706.0. No host calls it yet |
 | 3 | The Osprey's cabin as the first host, orders to open and close | `src/PhobosFramework.Vehicles/Cabins/CabinRooms.cs`, `CompPhobosVehicleCabin.cs` (`closes`), `VehicleCabins.cs`; the guard `src/PhobosFramework/Rooms/PocketSourceGuard.cs`; test row 2574 | **Built, Framework 0.713.0** (below) |
 | 4 | Settling up: food spoils by the hours closed (through the shared service since 0.728.0) | The rule: `src/PhobosFramework/Rules/RoomSpoilRule.cs` ([below](#step-4s-rule-food-spoils-by-the-hours-closed-15-dec-2026)); the cabin's settling in `CabinRooms.SetDown` | **Food built** (rule 0.711.0, settling 0.713.0); fuel, charge and stores wait for her sums (SB3) |
-| 5 | The round trip, a hundred times, on a copy of the owner's save | `scripts/game-runs.py` kind `round-trip` (`config/game-runs.json`); `src/PhobosFramework/Runs/RunTrips.cs`, `Rooms/RoomTrips.cs`; the cabin's `src/PhobosFramework.Vehicles/Cabins/CabinTrips.cs`; the kit's `place-trips` compares | **Built, Framework 0.732.0**: waits for the owner's yes to run ([game runs](game-runs.md)) |
+| 5 | The round trip, a hundred times, on a copy of the owner's save | `scripts/game-runs.py` kind `round-trip` (`config/game-runs.json`); `src/PhobosFramework/Runs/RunTrips.cs`, `Rooms/RoomTrips.cs`; the cabin's `src/PhobosFramework.Vehicles/Cabins/CabinTrips.cs`; the kit's `place-trips` compares; since 0.878.0 `Rooms/RoomFill.cs` fills the room and `Rooms/RoomPrints.cs` prints it | **Built, Framework 0.732.0 and 0.878.0**: waits for the owner's yes to run ([game runs](game-runs.md)) |
 | 6 | The ledger read by `query-save.py checks` | `config/checks.json`: `room-held-count`, `room-closed-no-map` | **Built** (kit 1.264.0, 15 Dec 2026): both rules run, and read no ledger until a host closes a room |
 
 **How step 6 was built** (15 Dec 2026): a check's `select` took only things, and a ledger is saved in `GameComponent_PhobosRooms`.
@@ -180,6 +189,30 @@ cabin in three of them, closed once for 5.7 days with 61 held, nothing lost.
 - **The vehicle gone, or no longer the player's**: a closed cabin is emptied where it was, or at home, with a letter (RL10's way),
   from the vehicle's destruction or the cabins' hourly sweep.
 - **Seen in play**: `vehicles.cabin-room-closed` (by order, or empty) and `vehicles.cabin-room-opened`, against test row 2574.
+
+## Step 5, read again before its first run (23 Dec 2026)
+
+The run had been built and never started. Read against the owner's saves before asking for it [measured, `query-save.py` on PG8]:
+
+| What the run would have met | Why it mattered |
+| --- | --- |
+| **The cabin was empty**: 61 things held, which are 36 walls, 24 seats and the way out | SB6 asks for a **full** room. A hundred clean trips of seats and walls say nothing of a colonist or their goods |
+| **On the newest save the Osprey stood on no map** | The run takes vehicles standing on a map, so it would have found nothing |
+| **The stored standard save was of 12 Dec 2026**, before any cabin closed | Its cabin would have opened new, with only its fittings |
+| **The print showed a person's place and hit points only** | Lost clothes, a lost weapon or changed health would have passed; so would lost floors, roofs, zones and marks (RL3) |
+
+**So, since Framework 0.878.0** [A, for the owner to revise]:
+
+- **The run fills the room first** (`RoomFill`): up to four of the colony's own people, one of them drafted, and one small animal; and
+  steel, food that rots, a worn weapon, forbidden medicine on a stockpile, and a packed stool marked to be hauled.
+- **It makes an Osprey at home** when none stands on a map, so any save will do.
+- **The print holds more** (`RoomPrints`): what each thing holds, by id; its state (rot, fuel, charge, forbidden; a person's health,
+  needs, memories, bed and whether drafted); and the room's floors, foundations, colours, roofs, gases, zones, areas and marks.
+- **A room nobody could be put in is a finding**, never a pass.
+
+All of it happens on the run's own copy of a save, which is never saved again. **Not covered**: storage groups, bills and power switches,
+since a cabin has none of the things that carry them; the air's temperature, which a cabin takes from its vehicle at opening; and a
+person's allowed area on the closed map.
 
 ## As built: the bridges
 

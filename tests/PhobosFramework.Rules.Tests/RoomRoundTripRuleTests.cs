@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Phobos.Framework.Rules;
 using Xunit;
@@ -47,6 +48,34 @@ public class RoomRoundTripRuleTests
         Assert.Equal("{\"format\": 1, \"place\": \"cabins: cabin of \\\"Osprey\\\"\", \"trip\": 3, \"taken\": \"before\", \"tick\": 120000, \"things\": ["
                      + "{\"id\": 1, \"def\": \"Bed\", \"cell\": [2, 3], \"turn\": 0, \"stack\": 1, \"hitPoints\": 100, \"quality\": 2, \"person\": false}, "
                      + "{\"id\": 9, \"def\": \"Human\", \"cell\": [1, 1], \"turn\": 2, \"stack\": 1, \"hitPoints\": 80, \"quality\": -1, \"person\": true}]}", line);
+    }
+
+    [Fact]
+    public void APersonWhoCameBackWithoutTheirCoatOrWithNewHealthHasChanged()
+    {
+        var person = new PrintedThing(3, "Human", 5, 5, 2, 1, 0, -1, true, "Apparel_Parka#7 x1 hp 90", "drafted; needs Food 0.5");
+        Assert.Empty(RoomRoundTripRule.Compare(new[] { person }, new[] { person }));
+        Assert.Contains("Parka", Assert.Single(RoomRoundTripRule.Compare(new[] { person }, new[] { person with { Holds = "" } })).Detail);
+        var undrafted = Assert.Single(RoomRoundTripRule.Compare(new[] { person }, new[] { person with { State = "needs Food 0.5" } }));
+        Assert.Equal(RoundTripChange.Changed, undrafted.Change);
+        Assert.Contains("drafted", undrafted.Detail);
+    }
+
+    [Fact]
+    public void WhatAThingHoldsItsStateAndTheLayersAreWrittenWhereThereAreAny()
+    {
+        string line = RoomRoundTripRule.PrintLine("deck", 1, RoomRoundTripRule.After, 0,
+            new[] { new PrintedThing(3, "Human", 5, 5, 2, 1, 0, -1, true, "Gun#7", "drafted") },
+            layers: new[] { new KeyValuePair<string, string>("roofs", "-*4"), new KeyValuePair<string, string>("zones", "") });
+        Assert.EndsWith("\"person\": true, \"holds\": \"Gun#7\", \"state\": \"drafted\"}], \"layers\": {\"roofs\": \"-*4\", \"zones\": \"\"}}", line);
+    }
+
+    [Fact]
+    public void ALayerSharesOneWordAcrossCellsInARowAndKeepsTheirOrder()
+    {
+        Assert.Equal("Wood*3 Steel Wood", RoomRoundTripRule.Runs(new[] { "Wood", "Wood", "Wood", "Steel", "Wood" }));
+        Assert.Equal("", RoomRoundTripRule.Runs(new string[0]));
+        Assert.NotEqual(RoomRoundTripRule.Runs(new[] { "Wood", "Steel", "Wood" }), RoomRoundTripRule.Runs(new[] { "Wood", "Wood", "Steel" }));
     }
 
     [Fact]

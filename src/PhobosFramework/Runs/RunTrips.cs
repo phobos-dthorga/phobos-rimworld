@@ -14,6 +14,8 @@ namespace Phobos.Framework.Runs;
 /// player's orders would, with a print of the place before each closing and after each opening written to <c>trips.jsonl</c>.
 /// The tools (phobos-modkit's place-trips, through game-runs) compare them; this only takes them. The game stays paused, so no hours
 /// pass and opening settles nothing: a difference is the round trip's own.
+/// <para>Each place is <b>filled first</b> with people and goods (<see cref="RoomFill"/>, Framework 0.878.0), and one is made where the save has
+/// none standing on a map: an empty room, or no room, would pass and prove nothing. A place nobody could be put in is a refused trip.</para>
 /// </summary>
 public static class RunTrips
 {
@@ -37,6 +39,12 @@ public static class RunTrips
             try
             {
                 places = RoomTrips.Matching(trip.Select);
+                if (places.Count == 0)
+                {
+                    foreach (string refused in RoomTrips.Make(trip.Select)) Logger.Warn("The round trip " + trip.Key + " could not make a place: " + refused);
+                    places = RoomTrips.Matching(trip.Select);
+                    if (places.Count > 0) Logger.Info("The round trip " + trip.Key + " found no place on the save, so one was made on this copy.");
+                }
             }
             catch (Exception e)
             {
@@ -53,6 +61,12 @@ public static class RunTrips
                     place.Open(out _);
                     for (int f = 0; f < SettleFrames; f++) yield return null;
                 }
+                if (place.OpenMap is { } room)
+                {
+                    string? empty = Filled(room, name);
+                    if (empty != null) writer.WriteLine(RoomRoundTripRule.PrintLine(name, 0, RoomRoundTripRule.Before, Now(), null, empty));
+                    for (int f = 0; f < SettleFrames; f++) yield return null;
+                }
                 for (int number = 1; number <= trip.Times; number++)
                 {
                     Map? map = place.OpenMap;
@@ -61,7 +75,7 @@ public static class RunTrips
                         writer.WriteLine(RoomRoundTripRule.PrintLine(name, number, RoomRoundTripRule.Before, Now(), null, "it was not open"));
                         continue;
                     }
-                    writer.WriteLine(RoomRoundTripRule.PrintLine(name, number, RoomRoundTripRule.Before, Now(), RoomLedgers.Print(map)));
+                    writer.WriteLine(RoomRoundTripRule.PrintLine(name, number, RoomRoundTripRule.Before, Now(), RoomPrints.Things(map), layers: RoomPrints.Layers(map)));
                     string? why = Guard(place.Close);
                     if (why != null)
                     {
@@ -82,10 +96,26 @@ public static class RunTrips
                     for (int f = 0; f < SettleFrames; f++) yield return null;
                     writer.WriteLine(back == null
                         ? RoomRoundTripRule.PrintLine(name, number, RoomRoundTripRule.After, Now(), null, "it would not open: " + (openWhy ?? "no reason given"))
-                        : RoomRoundTripRule.PrintLine(name, number, RoomRoundTripRule.After, Now(), RoomLedgers.Print(back)));
+                        : RoomRoundTripRule.PrintLine(name, number, RoomRoundTripRule.After, Now(), RoomPrints.Things(back), layers: RoomPrints.Layers(back)));
                 }
                 writer.Flush();
             }
+        }
+    }
+
+    /// <summary>Fills a room, and says why its trips would prove nothing of people, or null.</summary>
+    static string? Filled(Map room, string name)
+    {
+        try
+        {
+            (int people, int goods) = RoomFill.Fill(room);
+            Logger.Info("The round trip of " + name + " goes with " + people + " people and " + goods + " goods put in.");
+            return people > 0 ? null : "nobody could be put in it, so its trips prove nothing of people";
+        }
+        catch (Exception e)
+        {
+            Logger.Error("The round trip of " + name + " could not fill its room: " + e);
+            return "filling it threw " + e.GetType().Name + ": " + e.Message;
         }
     }
 

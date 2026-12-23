@@ -4,6 +4,28 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.878.0] - 2026-12-23 - Draft
+
+The round-trip run of rooms that close, made worth running before its first run (piece sub-s1.5, RL8 and SB6; docs/development/rooms-that-close.md). Read
+against the owner's saves, it would have met an empty cabin, or none. Who and what goes aboard are the agent's choices, for the owner to revise. The run itself
+still waits for the owner's yes. No setting is added, removed or given a new default.
+
+### Changed
+
+- **The game run that closes and opens every cabin a hundred times fills each cabin first**: up to four colonists, one of them drafted, a small animal, and goods
+  on a stockpile. If no aircraft with such a cabin stands on a map, it makes one at home. It all happens on a copy of the save, which is never saved again.
+- **The run also compares what people carry, their health and needs, and the room itself**: its floors, roofs, zones, areas and marks. A cabin nobody could be
+  put in is reported as a fault.
+
+### For modders
+
+- **RoomTrips.Register takes a third, optional part**: a function that sets down a place of your kind when the save has none, giving null, or why it could not.
+- **RoomPrints replaces RoomLedgers.Print**: Things gives a room's things with what each holds and its state, and Layers what the room holds that is no thing.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.877.0] - 2026-12-23 - Draft
 
 The file of features seen working says what went wrong too (slice ta-s3 and slice ta-s2.3; docs/development/accepting-tests.md, TA5 and TA8), so a test row

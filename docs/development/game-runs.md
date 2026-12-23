@@ -157,15 +157,18 @@ flowchart LR
   every cabin that closes on the save a hundred times, as the Osprey's **Close cabin** and **Open cabin** buttons do, and prints the
   cabin before each closing and after each opening into `trips.jsonl` (`RunTrips`; a place kind registered with `RoomTrips`, the
   cabin's in `CabinTrips`). A cabin closed on the save is opened first. The game stays paused, so no hours pass and opening spoils
-  nothing: any difference is the round trip's own. **Agent's defaults**, to revise: a hundred trips (SB6's figure), two frames
+  nothing: any difference is the round trip's own. **Since Framework 0.878.0 the cabin is filled first** with the colony's own people, an
+  animal and goods, an Osprey is made at home when the save has none on a map, and the prints hold what people carry, their health and
+  needs, and the room's floors, roofs, zones and marks ([why](rooms-that-close.md#step-5-read-again-before-its-first-run-23-dec-2026)).
+  **Agent's defaults**, to revise: a hundred trips (SB6's figure), two frames
   between a closing and an opening, an hour's time-out.
 - **Why**: [rooms that close](rooms-that-close.md), RL8: no release of rooms that close goes without it, as a fault in lifting and
   setting down could lose a colonist with a map.
 - **Findings**: phobos-modkit's `place-trips` (kit 1.274.0) compares each pair thing by thing (missing, extra, changed, moved) and the
-  first print against the last; a changed trip, a refused one, drift, or no cabin on the save is a finding, holding the Framework's
+  first print against the last; a changed trip, a refused one, drift, a cabin nobody could be put in, or no cabin at all is a finding, holding the Framework's
   commits and uploads as every run's does. The result's `trips` keeps each cabin's tally; `place-trips runs FILE` reads the file again.
-- **When**: on the owner's word, on a standard save with a cabin on the map (the standard save of 16 Dec 2026, Autosave-3 of
-  12 Dec, holds the Osprey; `game-runs standard --apply` takes a newer one). It starts RimWorld: **never while they play, and only once they have said yes**:
+- **When**: on the owner's word, on any standard save with a colony (the one stored is Autosave-3 of 12 Dec 2026;
+  `game-runs standard --apply` takes a newer one). It starts RimWorld: **never while they play, and only once they have said yes**:
   `python scripts/game-runs.py take --kind round-trip --apply`.
 - **Not yet**: places that rest (PS11), a kind of their own once a place is registered with `RoomTrips`.
 

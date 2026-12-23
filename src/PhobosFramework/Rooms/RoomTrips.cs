@@ -32,9 +32,34 @@ public interface IPhobosRoomTrip
 public static class RoomTrips
 {
     static readonly Dictionary<string, Func<IEnumerable<IPhobosRoomTrip>>> kinds = new(StringComparer.OrdinalIgnoreCase);
+    static readonly Dictionary<string, Func<string?>> makers = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>Registers a kind of place, or replaces its finder. Called once, from the host assembly's start-up.</summary>
-    public static void Register(string kind, Func<IEnumerable<IPhobosRoomTrip>> find) => kinds[kind] = find;
+    /// <summary>
+    /// Registers a kind of place, or replaces its finder. Called once, from the host assembly's start-up. <paramref name="make"/> (Framework
+    /// 0.878.0) sets a place of the kind down on the run's copy of a save that has none, and gives null, or why it could not.
+    /// </summary>
+    public static void Register(string kind, Func<IEnumerable<IPhobosRoomTrip>> find, Func<string?>? make = null)
+    {
+        kinds[kind] = find;
+        if (make != null) makers[kind] = make;
+        else makers.Remove(kind);
+    }
+
+    /// <summary>
+    /// Sets down one place of each kind matching <paramref name="pattern"/> that can be made; why each other could not. Only for the run's own copy
+    /// of a save, never a player's game.
+    /// </summary>
+    internal static List<string> Make(string pattern)
+    {
+        var refused = new List<string>();
+        foreach (string kind in Kinds)
+        {
+            if (!GameRunRule.Matches(kind, pattern)) continue;
+            string? why = makers.TryGetValue(kind, out Func<string?>? make) ? make() : "nothing here can make one";
+            if (why != null) refused.Add(kind + ": " + why);
+        }
+        return refused;
+    }
 
     /// <summary>The kinds registered, in name order.</summary>
     public static IEnumerable<string> Kinds => kinds.Keys.OrderBy(static k => k, StringComparer.OrdinalIgnoreCase);
