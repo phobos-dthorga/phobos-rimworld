@@ -401,7 +401,10 @@
       "id": "wi-s4",
       "name": "Places: mines, farms, mills and salvage yards on the world map, and smoke",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-23",
+        "words": "Go ahead with slice wi-s4, starting with the rules"
+      },
       "after": [
         "wi-s3"
       ],
@@ -422,6 +425,12 @@
             "IN25",
             "IN29",
             "IN42"
+          ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.866.0"
+            }
           ],
           "touches": [
             "src/PhobosFramework/Rules/IndustryPlaceRule.cs",

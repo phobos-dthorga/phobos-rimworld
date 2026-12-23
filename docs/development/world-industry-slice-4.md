@@ -1,6 +1,7 @@
 # World industry, slice 4: places (18 Dec 2026)
 
-**Status (23 Dec 2026):** a plan only; nothing of it is built, and **it waits for the owner's go**. It plans slice 4 of
+**Status (23 Dec 2026):** building, on the owner's go of 23 Dec 2026 ("Go ahead with slice wi-s4, starting with the rules"). **Piece 1, the
+rule, is built** (Framework 0.866.0; [what it settled](#what-piece-1-settled)); nothing in the game uses it yet. It plans slice 4 of
 [world industry](world-industry.md#slices-proposed-a), **"Places"**: mines, farms, mills and salvage yards as places on the world map, and
 smoke (IN24, IN28 to IN32, IN42 to IN45). Planned 18 Dec 2026, when [the owner answered its six cards](#the-owners-answers-18-dec-2026);
 **checked against the built code on 23 Dec 2026**, which changed ten things
@@ -8,7 +9,7 @@ smoke (IN24, IN28 to IN32, IN42 to IN45). Planned 18 Dec 2026, when [the owner a
 0.860.0), slice 2's carried loads and trips (Framework 0.818.0 and 0.823.0), and territory filling in between towns (Framework 0.786.0
 and 0.791.0). **The owner answered the two cards of 23 Dec 2026 the same day**
 ([the answers](#the-two-cards-of-23-dec-2026)): 10 of the 40 places are kept for towns near you, and soot fades while metals stay. No card is
-open. Left are the owner's go and the owner's picks of the pictures.
+open. Left are the owner's picks of the pictures, most of which are still to be drawn.
 
 **The answer first.** Slice 4 is **nine pieces**, built in this order:
 
@@ -27,7 +28,7 @@ or ours on 18 or 23 Dec 2026; **[sum]** worked out by hand; **[I]** the agent's 
 
 ## Read this first
 
-- **Nothing here is built.** A place is founded by a town's choice, through slice 3's kit (`PhobosInitiativeDef`, `InitiativeWorker`, in
+- **Only the rule is built** (piece 1). A place is founded by a town's choice, through slice 3's kit (`PhobosInitiativeDef`, `InitiativeWorker`, in
   D'thorga Framework's `Initiatives/`). Place kinds, their art and their marks on the map live in **D'thorga Industry** (`mods/PhobosIndustry`,
   `src/PhobosIndustry`), beside its halls.
 - **Slice 2 is in, so a place's goods move prices, stock and trips from its first quadrum.** Slice 2 decides those from the town's
@@ -117,8 +118,24 @@ Game-free, with tests in `tests/PhobosFramework.Rules.Tests/IndustryPlaceRuleTes
 
 - **The score** [A]: the kind's yield on the tile times its ground sheet share, less a step for each tile of distance from the town, so a
   place stands near its town on good ground. A tie falls to the lower tile number, so nothing is rolled (IN3).
-- **Every figure on a rules Def**, `PhobosIndustryPlaceRulesDef`, as territory's are, so a pack of Defs can tune them. Tests hold the
-  edges: no land, every tile taken, a deposit at its last quadrum, a calm wind, a place on the colony's border.
+- **Every figure on a rules Def**, `PhobosIndustryPlaceRulesDef`, as territory's are, so a pack of Defs can tune them (the Def comes with
+  piece 2; the figures are `IndustryPlaceFigures`). Tests hold the
+  edges: no land, every tile taken, a deposit at its last quadrum, a calm wind.
+
+#### What piece 1 settled
+
+Built 23 Dec 2026, Framework 0.866.0. Each is the agent's [A], for the owner to revise.
+
+| Question | What the rule does |
+| --- | --- |
+| **Metal or stone?** Every tile's rock gives a full share of stone [C], so read plainly almost every mine would be a quarry | A kind says how much each yield counts. A mine's stone counts half, so **flat land digs stone and small hills upwards dig metal**. Piece 2's Defs carry the figure |
+| **Timber and grazing** have no yield on the ground sheet [C] | The kinds name yields of their own ("Forest", "Grassland"), which **piece 2's game side adds from the tile's biome** |
+| **The score** | The ground (0 to 1), times how short the family is, less 0.02 for each tile from the town. Ground under 0.3 is never used |
+| **No place, and why** | One of: no land within reach, some of it not known yet, all its good ground taken, no ground good enough, not worth it |
+| **What the town can spare** | Past what its people need and what its deals promise, and **never from a family another of its places works for**, so two places never undo each other |
+| **Going deeper** | A step down each year, evenly, to three quarters in the last year |
+| **Where smoke falls** | Half on its own tile, half shared by the neighbours downwind. In a calm, or with nobody downwind, all of it stays. **Smoke blown out to sea is gone** |
+| **Left for piece 3** | The cap: the weakest place making way, the quarter's margin, and the ten kept near you |
 
 ### 2. Place kinds as Defs (D'thorga Industry)
 
@@ -430,8 +447,9 @@ Answered by the owner on D'thorga Companion's Decisions page the same day [O]. T
 | `wi4-near-share` | Should some of the world's 40 places be kept for towns near your colony? | **Keep 10 of the 40 for towns near you** (a quarter of whatever the cap is) | The best places win, wherever they are; no kept share but 80 places |
 | `wi4-smoke-fades` | Should the smoke that halls and places put on the land slowly fade again? | **The soot fades, the metals stay** (the agent leaned to all of it fading) | It all slowly fades; it stays until cleaned up; it stays, but only places smoke |
 
-**The pictures** are not a card: the tries made in the night of 23 Dec 2026 (requests in
-`assets/phobos-framework/requests/night-42-icons.json` and `assets/phobos-sounds/requests/night-42-sounds.json`) go to the owner's Picks page.
+**The pictures** are not a card: they go to the owner's Picks page (requests in
+`assets/phobos-framework/requests/night-42-icons.json` and `assets/phobos-sounds/requests/night-42-sounds.json`). **The run of 23 Dec 2026 stopped
+early**: both wordings of the mine are drawn, and one of the farm's four. The other 31 wait for the graphics card to be free.
 
 ## What another game would need
 
@@ -443,7 +461,7 @@ farms and scrapyards around a survivor camp would fit it [A]; only the world obj
 
 | Piece | Waits on |
 | --- | --- |
-| 1, the rule | The owner's go for the slice |
+| 1, the rule | Built, Framework 0.866.0 |
 | 2, 3 | Piece 1; the owner's picks of the pictures before either is shown on screen |
 | 4 | Pieces 1 to 3. Slice 3's kit and territory filling in are built |
 | 5 | Piece 3. Slice 2's carried loads and trips are built |

@@ -344,7 +344,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [World industry](world-industry.md) (17 Dec 2026): halls, mines and towns that act for themselves; IN1 to IN54. Slice 1 built; the rest waits.
 - [World industry slice 2, "Goods matter"](world-industry-slice-2.md) (18 Dec 2026): prices, stock, loads and trips by goods, six pieces. Piece 1 built.
 - [World industry slice 3, "Towns act"](world-industry-slice-3.md) (18 Dec 2026): the initiative kit and halls in towns. Built whole (Industry 0.2.0).
-- [World industry slice 4, "Places"](world-industry-slice-4.md) (18 Dec 2026): mines, farms, mills, salvage yards and smoke, in nine pieces. Plan only.
+- [World industry slice 4, "Places"](world-industry-slice-4.md) (18 Dec 2026): mines, farms, mills, yards and smoke; piece 1 of 9 built.
 - [Our goods at the world's traders](trade-stock.md) (14 Dec 2026): who sells each good; tags, traders, our merchants. Slices 1 to 5 built.
 - [Trade merchants hand-off](trade-merchants-handoff.md) (15 Dec 2026): slice 5 of trade stock, our three merchants; done 15 Dec 2026.
 - [Client states, wars and diplomacy](client-states-wars-diplomacy.md) (12 Dec 2026): replacing RimPacts. Slices 1-4, 6 (to step 5) and 7's step 1 built.
@@ -354,7 +354,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Territories of ours](territories.md) (15 Dec 2026): faction land, TE1 to TE19. Built: part (a) 0.695.0, TE17 0.718.0, TE18 0.786.0, TE19 0.791.0.
 - [Territories hand-off](territories-handoff.md) (15 Dec 2026): for the session that builds territories; where things are, gotchas. Part (a) built.
 - [Factions that plan their attacks](faction-attacks.md) (15 Dec 2026): attacks with a reason and stages; FA1 to FA124. Slices 1 to 6 and 9 built.
-- [How long a raid warning lasts](raid-warnings.md) (23 Dec 2026): a ladder of warnings for raids on foot, RH1 to RH18. Design only.
+- [How long a raid warning lasts](raid-warnings.md) (23 Dec 2026): a ladder of warnings for raids on foot, RH1 to RH18. Built (Radio 0.546.0).
 - [Faction attacks hand-off](faction-attacks-handoff.md) (15 Dec 2026): for the session that starts slice 1, the knowledge kit; done.
 - [Faction attacks, slice 2 hand-off](faction-attacks-slice-2-handoff.md) (15 Dec 2026): slice 2's first half, a raid's cause in its letter; done.
 - [Faction attacks, slice 3 hand-off](faction-attacks-slice-3-handoff.md) (15 Dec 2026): the rest of slice 3, steps 2 to 5; built, as far as the cards allow.

@@ -429,7 +429,7 @@ For the owner to pick over; none is in a slice.
 3. **Towns act**: the kit, with halls inside towns (IN1 to IN9, IN46). **D'thorga Industry begins here.** Its build plan:
    [world-industry-slice-3.md](world-industry-slice-3.md) (18 Dec 2026).
 4. **Places**: mines, farms, mills and salvage yards; smoke (IN24, IN28 to IN32, IN42 to IN45). Its build plan:
-   [world-industry-slice-4.md](world-industry-slice-4.md) (checked against the built code 23 Dec 2026; waits for the owner's go).
+   [world-industry-slice-4.md](world-industry-slice-4.md) (the owner's go, 23 Dec 2026; piece 1, the rule, is built).
 5. **Your halls** as ledgers, the four ways to found (IN33 to IN36, IN38, IN39), with each hall's workers and
    share set in the Ledger.
 6. **Dealings**: offers, shares, undercutting, the kits' other users (IN37, IN41, IN48 to IN54).

@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.866.0] - 2026-12-23 - Draft
+
+The rule for mines, farms, mills and salvage yards on the world map (slice wi-s4.1; docs/development/world-industry-slice-4.md). Nothing in the game uses it
+yet: the places themselves come with D'thorga Industry. No setting is added, removed or given a new default.
+
+### For modders
+
+- **IndustryPlaceRule** works out where a town may open a mine, farm, mill or salvage yard on its own land, what the place gives, how its ground runs down,
+  and where its smoke falls. A place moves part of its town's output into the goods it works for and never adds to it.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.865.0] - 2026-12-23 - Draft
 
 What D'thorga Signals and Society 0.546.0's longer warnings need (slice fa-s10; docs/development/raid-warnings.md). No setting is added, removed or given a new default.
