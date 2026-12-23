@@ -230,6 +230,11 @@
           "touches": [
             "config/test-evidence.json",
             "docs/development/in-game-test-pass.md"
+          ],
+          "built": [
+            {
+              "commit": "a98e76ba7"
+            }
           ]
         },
         {
@@ -238,6 +243,11 @@
           "touches": [
             "config/test-evidence.json",
             "docs/development/in-game-test-pass.md"
+          ],
+          "built": [
+            {
+              "commit": "a98e76ba7"
+            }
           ]
         },
         {
