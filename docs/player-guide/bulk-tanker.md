@@ -18,7 +18,7 @@ in bulk at settlements.** Part of D'thorga Vehicles. [Back to working vehicles](
 ## How to use it
 
 1. **Research bulk tanker** (after Electricity) and build it.
-2. **Fit a tank**: a general, insulated or high-volume liquid tank, or a **pressure vessel** with Vanilla Gravship Expanded. One at a
+2. **Fit a tank**: a general, insulated or high-volume liquid tank, or a **pressure vessel** with Vanilla Gravship Expanded or Combat Extended. One at a
    time. The compartments need a liquid tank; the electric pump and second hose reel need any tank.
 3. **Choose contents.**
 4. **Park it on or beside** the pipes, stacks or vehicle you want, with someone aboard and the engine running, and press **Set up**.
@@ -52,16 +52,18 @@ in bulk at settlements.** Part of D'thorga Vehicles. [Back to working vehicles](
 | Napalm (Rimefeller) | Stacks and barrels | |
 
 **Toxic sludge, fecal sludge, FSX and prometheum are counted in whole items**: the tank reads "104 of 1,000 wastepacks", not
-units of liquid. A full tank of any of them weighs about the same, 6 tonnes in the high-volume tank:
+units of liquid. A full high-volume tank of any in the table weighs 6 tonnes:
 
 | Load | High-volume tank (3,300) | General tank (3,000) | Insulated tank (2,700) |
 | --- | --- | --- | --- |
 | Wastepacks (6 kg each) | 1,000 | 909 | 818 |
 | Fecal sludge barrels (20 kg each) | 300 | 272 | 245 |
-| FSX or prometheum (0.5 kg each) | 12,000 | 10,909 | 9,818 |
+| FSX (0.5 kg each) | 12,000 | 10,909 | 9,818 |
 
-**With Rimefeller**, park it with its engine off against a pipeline, a compartment set to crude oil or chemfuel: it lays hidden
-pipeline beneath itself and pumps to and from Rimefeller's tanks.
+**Prometheum** (0.5 kg each) goes only in a pressure vessel: 4,363 in the standard one, 3,636 heavy-wall, 2,909 light.
+
+**With Rimefeller**, park it against a pipeline, a compartment set to crude oil or chemfuel: it lays hidden pipeline beneath
+itself while it stands still, and once set up it pumps to and from Rimefeller's tanks.
 
 **Tank to tank**: one tank on **Unload**, another within reach of its hose on **Load**, both holding the same fluid. The tanker fills
 a [bowser](trailers.md#pintle-bowsers) this way, and a bowser fills the tanker.
@@ -85,7 +87,7 @@ a [bowser](trailers.md#pintle-bowsers) this way, and a bowser fills the tanker.
 untreated water through its membrane, **about 470 litres an hour**, and it comes out **clean to drink**.
 
 - **A quarter of what passes runs off as reject**, so you end with less than you started with.
-- **It draws 1,500 W from the truck's electrics**, about 62 A beside the electric pump. With the engine off it runs the battery down, then switches itself off in time to keep enough to start the engine.
+- **It draws 1,500 W from the truck's electrics**, about 62 A, on top of the electric pump's 40 A. With the engine off it runs the battery down, then switches itself off in time to keep enough to start the engine.
 - **The membrane wears.** A mechanic fits a new **membrane cartridge** (made at the vehicle parts bench). The button says how much is
   left to treat and how much membrane is left.
 

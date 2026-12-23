@@ -79,8 +79,8 @@ With the **electric pump** fitted, it runs off:
 | **Reverse-osmosis kit** (water bowser) | Makes untreated water clean to drink (below) |
 
 **Reverse-osmosis kit**: **Treat water** passes the tank's untreated water through a membrane, **about 470 litres an hour**, and it
-comes out **clean to drink**. **A quarter runs off as reject.** It draws **1,500 W**, from a conduit touching the parked bowser or
-from the lead of the vehicle towing it (a 12-volt vehicle's battery runs down fast while it stands). **A mechanic fits a new membrane
+comes out **clean to drink**. **A quarter runs off as reject.** It needs no setting up. It draws **1,500 W**: from a conduit
+touching the parked bowser or, while hitched, from the towing vehicle (a 12-volt one's battery runs down fast while it stands). **A mechanic fits a new membrane
 cartridge** (vehicle parts bench) when it is spent.
 
 ## Pintle shower trailer

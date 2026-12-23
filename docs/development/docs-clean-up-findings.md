@@ -1,6 +1,6 @@
 # Lines that looked wrong in the documentation clean-up of 23 Dec 2026
 
-**Status (23 Dec 2026):** a work list; checked against the code row by row since, and a row leaves when it is dealt with. 82 rows.
+**Status (23 Dec 2026):** a work list; checked against the code row by row since, and a row leaves when it is dealt with. 75 rows.
 
 While the pages were tightened ([the clean-up](docs-clean-up.md)), these places were noticed where a page disagrees with itself or
 with another page, or says something a reader could not follow. Each was left exactly as written.
@@ -12,17 +12,10 @@ with another page, or says something a reader could not follow. Each was left ex
 - **Pages named without a folder are chapters of `docs/player-guide/`.** Section names are as they stood before the clean-up; a
   few moved inside their page.
 
-## Player guide (45)
+## Player guide (38)
 
 | Page | Where | What looks wrong |
 | --- | --- | --- |
-| `bulk-tanker.md` | What it carries | The row says prometheum needs the pressure vessel; the whole-items table gives "FSX or prometheum" counts for the three liquid tanks only |
-| `bulk-tanker.md` | How to use it; What it carries | The pressure vessel needs Vanilla Gravship Expanded, so prometheum (Combat Extended) would need both mods; the page does not say so |
-| `bulk-tanker.md` | What it carries | The Rimefeller paragraph says park "with its engine off"; step 4 says Set up needs someone aboard and the engine running |
-| `bulk-tanker.md` | Reverse-osmosis kit | "about 62 A beside the electric pump": unclear what the 62 A is measured against |
-| `trailers.md` | Upgrades; Power for the pump | The reverse-osmosis kit can draw from "the lead of the vehicle towing it", but a bowser must be unhitched to set up, and the power section gives the towing vehicle's battery to the shower trailer only |
-| `generator-set.md` | The jammer mast | The Radios row says "400 W of noise"; the section says jamming takes 800 W of output |
-| `field-kitchen.md` | Read this first | No "Tested in game" line, unlike its sister pages |
 | `submarines.md` | Opening; Read this first | The first gotcha says the Fathom is set aside and not on the build menu; the next two say to research and build it. The opening never names D'thorga Submarines or the strategic submarine, though half the page is hers |
 | `submarines.md` | Her tubes | "the measuring hull" is named once and never explained |
 | `harbour.md` | The harbour board | "The sea does not slow or harm boats yet" against Passage by sea (the skipper waits out a sea above 2.5 m), Sea forecasts (a coaster caught out loses a quarter of her cargo) and Ships that call (a boat turns back) |
