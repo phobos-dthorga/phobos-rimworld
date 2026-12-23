@@ -8,7 +8,9 @@ namespace Phobos.Framework.Rules;
 /// A family a kind of place may work for, and the ground it wants (Framework 0.866.0): each yield by its name, with how much that yield counts. Rock gives
 /// stone everywhere, so a mine's stone counts for less than its ore, and ore wins wherever there is a fair amount of it.
 /// </summary>
-public sealed record PlaceWant(string Family, IReadOnlyDictionary<string, double> Yields);
+/// <param name="MetalsShare">The share of its smoke that is metals, which never fade, while it works for this family (the owner, card wi4-smoke-fades: a
+/// tenth for a mine that digs metal, so not for one that digs stone).</param>
+public sealed record PlaceWant(string Family, IReadOnlyDictionary<string, double> Yields, double MetalsShare = 0.0);
 
 /// <summary>A kind of place as the game-free rules know it (world industry IN24): what it works for, how long its ground lasts, and its smoke.</summary>
 public sealed class PlaceKindFigures
@@ -21,8 +23,6 @@ public sealed class PlaceKindFigures
     public double LeastYears, MostYears;
     /// <summary>The part of a tile's pollution it puts out in a quadrum of full work; 0 for none.</summary>
     public double Smoke;
-    /// <summary>The share of its smoke that is metals, which never fade (the owner, card wi4-smoke-fades: a tenth for a mine that digs metal).</summary>
-    public double MetalsShare;
 }
 
 /// <summary>The places' figures (world industry IN24, IN29, IN42). Every one is the agent's proposal [A], for the owner to revise and the replay to tune.</summary>
@@ -45,6 +45,11 @@ public sealed class IndustryPlaceFigures
     public double sootFades = 0.05;
     /// <summary>What a clean-up takes of both.</summary>
     public double cleanUpTakes = 0.5;
+    /// <summary>
+    /// How thick a biome's trees, and the plants grazing animals eat, must stand to count as a full share of forest and of grassland, in the game's own
+    /// plant density (Framework 0.867.0). The game's boreal forest has 0.11 of trees and its temperate forest 0.07; its grasslands have 1 of grazing.
+    /// </summary>
+    public double fullForest = 0.1, fullGrazing = 0.6;
 }
 
 /// <summary>A tile a town might open a place on. Every tile given is the town's own land; who holds what is the game side's to know.</summary>
@@ -94,6 +99,31 @@ public readonly record struct PlaceSmoke(double Soot, double Metals)
 public static class IndustryPlaceRule
 {
     public const int QuadrumsPerYear = 4;
+
+    /// <summary>The two yields the ground sheet does not have, which come from a tile's biome (<see cref="Yields"/>). A kind's Def names them so.</summary>
+    public const string ForestYield = "Forest", GrasslandYield = "Grassland";
+
+    /// <summary>
+    /// What a tile's ground gives a place, by name: its ground sheet's yields, and its biome's forest and grassland (Framework 0.867.0). Grassland is what
+    /// grazes where no trees stand, so thick forest is no pasture.
+    /// </summary>
+    /// <param name="trees">How thick the biome's trees stand, in the game's plant density.</param>
+    /// <param name="grazing">How thick its other plants that animals eat stand.</param>
+    public static Dictionary<string, double> Yields(IEnumerable<GroundYield> sheet, double trees, double grazing, IndustryPlaceFigures f)
+    {
+        var yields = new Dictionary<string, double>(StringComparer.Ordinal);
+        void Give(string name, double share)
+        {
+            if (share > 0.0 && (!yields.TryGetValue(name, out double had) || share > had)) yields[name] = share;
+        }
+        foreach (GroundYield one in sheet) Give(one.Yield, Share(one.Share));
+        double forest = Full(trees, f.fullForest);
+        Give(ForestYield, forest);
+        Give(GrasslandYield, Full(grazing, f.fullGrazing) * (1.0 - forest));
+        return yields;
+    }
+
+    static double Full(double density, double full) => full > 0.0 ? Share(Clean(density) / full) : 0.0;
 
     /// <summary>
     /// The best of a town's tiles for a kind of place. A tile's score is its ground, times how short the family is, less a step for each tile from the town;

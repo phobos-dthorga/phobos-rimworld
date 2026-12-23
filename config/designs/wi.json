@@ -443,9 +443,20 @@
           "rows": [
             "IN24"
           ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.867.0"
+            },
+            {
+              "mod": "D'thorga Industry",
+              "version": "0.3.0"
+            }
+          ],
           "touches": [
-            "mods/PhobosIndustry/Common/Defs/Phobos/Industry/",
-            "src/PhobosIndustry/Places/"
+            "mods/PhobosIndustry/Common/Defs/Phobos/Industry/PlaceKinds.xml",
+            "src/PhobosIndustry/Places/",
+            "tests/PhobosFramework.Rules.Tests/ShippedPlaceKindsTests.cs"
           ]
         },
         {

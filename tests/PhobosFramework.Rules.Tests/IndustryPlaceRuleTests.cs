@@ -13,8 +13,8 @@ public class IndustryPlaceRuleTests
 
     static readonly PlaceKindFigures Mine = new()
     {
-        Key = "Mine", LeastYears = 5, MostYears = 15, Smoke = 0.01, MetalsShare = 0.1,
-        Wants = new[] { new PlaceWant("metals", Of(("Ore", 1))), new PlaceWant("stone", Of(("Stone", 0.5))) },
+        Key = "Mine", LeastYears = 5, MostYears = 15, Smoke = 0.01,
+        Wants = new[] { new PlaceWant("metals", Of(("Ore", 1)), 0.1), new PlaceWant("stone", Of(("Stone", 0.5))) },
     };
 
     static readonly PlaceKindFigures Farm = new() { Key = "Farm", Wants = new[] { new PlaceWant("crops", Of(("Fields", 1))) } };
@@ -203,9 +203,10 @@ public class IndustryPlaceRuleTests
     [Fact]
     public void SootFadesAndMetalsStayAsTheRecordsTableSays()
     {
-        PlaceSmoke mine = After(default, 15, Mine.Smoke, Mine.MetalsShare);
-        Assert.Equal(0.14, After(default, 5, Mine.Smoke, Mine.MetalsShare).All, 2);
-        Assert.Equal(0.20, After(default, 10, Mine.Smoke, Mine.MetalsShare).All, 2);
+        double metals = Mine.Wants[0].MetalsShare;
+        PlaceSmoke mine = After(default, 15, Mine.Smoke, metals);
+        Assert.Equal(0.14, After(default, 5, Mine.Smoke, metals).All, 2);
+        Assert.Equal(0.20, After(default, 10, Mine.Smoke, metals).All, 2);
         Assert.Equal(0.23, mine.All, 2);
         PlaceSmoke left = After(mine, 10, 0, 0);
         Assert.Equal(0.08, left.All, 2);

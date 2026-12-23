@@ -46,7 +46,7 @@
     "PhobosFramework.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.866.0",
+      "value": "0.867.0",
       "description": "D'thorga Framework's version: About.xml, every project of the mod, its ModVersion constants and both READMEs and its Workshop page",
       "targets": [
         {
@@ -366,7 +366,7 @@
     "PhobosIndustry.version": {
       "type": "version",
       "parts": 3,
-      "value": "0.2.0",
+      "value": "0.3.0",
       "description": "D'thorga Industry's version: About.xml, its project, its ModVersion constant, both READMEs and its Workshop page",
       "targets": [
         {

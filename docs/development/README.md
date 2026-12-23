@@ -232,7 +232,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Fractional distillation](fractional-distillation.md) (13 Dec 2026): crude oil's cuts for rocket fuel, gas, asphalt and hydrogen. FD1 to FD4 built.
 - [The tank farm](tank-farm.md) (16 Dec 2026): Chemistry's tanks, cold sphere and bulk silo. TF1 to TF8 built; plants join pipes at any edge.
 - [Building systems](building-systems.md) (3 Dec 2026): works with parts, heat and real reactions. Built (Framework 0.438.0), untested.
-- [One systems model for vehicles and buildings](machine-systems.md) (11 Dec 2026): MS1-MS20. Part built; slice 5 built, breakdowns by use wait for a go.
+- [One systems model for vehicles and buildings](machine-systems.md) (11 Dec 2026): MS1-MS20. Part built; slice 5 built, breakdowns by use have their go.
 - [One pipe model for vehicles and buildings](pipe-undersides.md) (18 Dec 2026): machines clear pipes; tankers join; no load error. Slices 1-4 built.
 - [Damage marks](damage-marks.md) (17 Dec 2026): one damage-mark model for buildings and vehicles. Batches 1 to 3 built; batch 4 (machine parts) waits.
 - [The weather station](weather-station.md) (3 Dec 2026): forecasts with honest odds, frost warnings, WX1 to WX17. Slice 1 built (0.1.0), untested.
@@ -321,7 +321,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [One launch kit](launch-kit.md) (12 Dec 2026): one look and drawer for every missile and rocket, learning from DMS's launches; LK1-LK10. Built.
 - [Recon satellites](recon-satellites.md) (10 Dec 2026): pictures as files down a real link; RS1 to RS24. Built to the dazzler (Radio 0.416.0).
 - [The satellite kit](satellite-kit.md) (10 Dec 2026): the orbit core in the Framework, open to modders; SK1 to SK14, all built; names promised.
-- [Launch control](launch-control.md) (20 Dec 2026): one screen for every launcher; LC1 to LC58. Built: `lc-s1` to `lc-s7`, and filters (`lc-s9`).
+- [Launch control](launch-control.md) (20 Dec 2026): one screen for every launcher; LC1 to LC86. Built: `lc-s1` to `lc-s7`, `lc-s9`. Designed: `lc-s10` on.
 - [One notice layer for all](notices.md) (13 Dec 2026): one way to tell the player, loudness per kind on Senders; NT1 to NT6. Built (Framework 0.646.0).
 - [The computers kit, and heat for any machine](computers-kit.md) (10 Dec 2026): CK1 to CK39, MH1 to MH8. Built to shared work (Framework 0.659.0).
 - [The computers kit's figures against the real world](computers-kit-sources.md) (12 Dec 2026): the figures against named sources. Research note.
@@ -344,7 +344,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [World industry](world-industry.md) (17 Dec 2026): halls, mines and towns that act for themselves; IN1 to IN54. Slice 1 built; the rest waits.
 - [World industry slice 2, "Goods matter"](world-industry-slice-2.md) (18 Dec 2026): prices, stock, loads and trips by goods, six pieces. Piece 1 built.
 - [World industry slice 3, "Towns act"](world-industry-slice-3.md) (18 Dec 2026): the initiative kit and halls in towns. Built whole (Industry 0.2.0).
-- [World industry slice 4, "Places"](world-industry-slice-4.md) (18 Dec 2026): mines, farms, mills, yards and smoke; piece 1 of 9 built.
+- [World industry slice 4, "Places"](world-industry-slice-4.md) (18 Dec 2026): mines, farms, mills, yards and smoke; pieces 1 and 2 of 9 built.
 - [Our goods at the world's traders](trade-stock.md) (14 Dec 2026): who sells each good; tags, traders, our merchants. Slices 1 to 5 built.
 - [Trade merchants hand-off](trade-merchants-handoff.md) (15 Dec 2026): slice 5 of trade stock, our three merchants; done 15 Dec 2026.
 - [Client states, wars and diplomacy](client-states-wars-diplomacy.md) (12 Dec 2026): replacing RimPacts. Slices 1-4, 6 (to step 5) and 7's step 1 built.

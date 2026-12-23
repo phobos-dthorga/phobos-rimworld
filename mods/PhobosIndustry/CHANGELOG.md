@@ -4,6 +4,24 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-23 - Draft
+
+The kinds of place a town will open on the world map (slice wi-s4.2; docs/development/world-industry-slice-4.md, piece 2), on the owner's go of 23 Dec
+2026. Nothing opens one yet: the place itself comes next. The kinds, their figures and every text are agent-authored, held for the owner's review. Their
+pictures are not in: they are being drawn, and the owner picks them. No setting is added, removed or given a new default. Needs D'thorga Framework
+0.867.0.
+
+### For modders
+
+- **A PhobosPlaceKindDef adds a kind of place** in XML alone: the goods it works for, the ground it wants, how long that ground lasts, its smoke, its
+  stages and what it leaves behind. The mine, farm, mill, salvage yard and abandoned place are in PlaceKinds.xml, which says what each field does.
+- **PhobosIndustryPlaceRulesDef** holds the figures every place goes by, for a pack of Defs to tune.
+- **A dev action, "Industry: what places would suit the selected tile"**, lists in the log what a tile gives and which kinds it would do for.
+
+### Save compatibility
+
+- Safe to update mid-game: nothing new is saved.
+
 ## [0.2.0] - 2026-12-22 - Draft
 
 Pieces 4 to 6 of world industry's slice 3 (slice wi-s3.4, slice wi-s3.5 and slice wi-s3.6; docs/development/world-industry-slice-3.md), on the

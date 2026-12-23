@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony and safe to remove.
 
-Version 0.2.0, built 22 December 2026 for House D'thorga.
+Version 0.3.0, built 23 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -59,8 +59,10 @@ In **Options > Mod settings > D'thorga Industry**, under **Towns act**. Nothing 
 ## For modders
 
 Another mod adds a kind of hall with a **PhobosHallKindDef** in XML alone; this mod's
-[HallKinds.xml](Common/Defs/Phobos/Industry/HallKinds.xml) says what each field does. How it is planned is in the design records:
-[world industry](../../docs/development/world-industry.md) and [its slice 3, "Towns act"](../../docs/development/world-industry-slice-3.md).
+[HallKinds.xml](Common/Defs/Phobos/Industry/HallKinds.xml) says what each field does. A kind of place on the world map (a mine, a farm) is a
+**PhobosPlaceKindDef**, in [PlaceKinds.xml](Common/Defs/Phobos/Industry/PlaceKinds.xml); no town opens one yet. How it is planned is in the design records:
+[world industry](../../docs/development/world-industry.md), [its slice 3, "Towns act"](../../docs/development/world-industry-slice-3.md), and
+[its slice 4, "Places"](../../docs/development/world-industry-slice-4.md).
 
 ## Credits
 

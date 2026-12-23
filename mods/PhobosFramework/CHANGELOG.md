@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.867.0] - 2026-12-23 - Draft
+
+What D'thorga Industry 0.3.0's kinds of place need (slice wi-s4.2; docs/development/world-industry-slice-4.md). Nothing in the game uses it yet. No setting
+is added, removed or given a new default.
+
+### For modders
+
+- **IndustryPlaceRule.Yields** puts a biome's forest and grassland beside what the ground sheet gives a tile, so a mill can want forest and a farm open grazing.
+- **A place's metals now go with what it digs**: PlaceWant has the MetalsShare that PlaceKindFigures had, so a mine that cuts stone leaves none.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.866.0] - 2026-12-23 - Draft
 
 The rule for mines, farms, mills and salvage yards on the world map (slice wi-s4.1; docs/development/world-industry-slice-4.md). Nothing in the game uses it

@@ -1,7 +1,8 @@
 # World industry, slice 4: places (18 Dec 2026)
 
 **Status (23 Dec 2026):** building, on the owner's go of 23 Dec 2026 ("Go ahead with slice wi-s4, starting with the rules"). **Piece 1, the
-rule, is built** (Framework 0.866.0; [what it settled](#what-piece-1-settled)); nothing in the game uses it yet. It plans slice 4 of
+rule, is built** (Framework 0.866.0; [what it settled](#what-piece-1-settled)), **and so is piece 2, the place kinds as Defs** (Industry 0.3.0,
+Framework 0.867.0; [what it settled](#what-piece-2-settled)), without their pictures. No place stands in the game yet: that is piece 3. It plans slice 4 of
 [world industry](world-industry.md#slices-proposed-a), **"Places"**: mines, farms, mills and salvage yards as places on the world map, and
 smoke (IN24, IN28 to IN32, IN42 to IN45). Planned 18 Dec 2026, when [the owner answered its six cards](#the-owners-answers-18-dec-2026);
 **checked against the built code on 23 Dec 2026**, which changed ten things
@@ -28,7 +29,7 @@ or ours on 18 or 23 Dec 2026; **[sum]** worked out by hand; **[I]** the agent's 
 
 ## Read this first
 
-- **Only the rule is built** (piece 1). A place is founded by a town's choice, through slice 3's kit (`PhobosInitiativeDef`, `InitiativeWorker`, in
+- **Only the rule and the kinds are built** (pieces 1 and 2). A place is founded by a town's choice, through slice 3's kit (`PhobosInitiativeDef`, `InitiativeWorker`, in
   D'thorga Framework's `Initiatives/`). Place kinds, their art and their marks on the map live in **D'thorga Industry** (`mods/PhobosIndustry`,
   `src/PhobosIndustry`), beside its halls.
 - **Slice 2 is in, so a place's goods move prices, stock and trips from its first quadrum.** Slice 2 decides those from the town's
@@ -156,6 +157,26 @@ Built 23 Dec 2026, Framework 0.866.0. Each is the agent's [A], for the owner to 
   icons. IN53's example mod is slice 6.
 - **Names players read stay plain**: "Mine", "Farm", "Mill", "Salvage yard", "Abandoned mine". A place is named after its town and its
   ground, in the language file: "Bonna's iron mine", "Evene's salvage yard".
+
+#### What piece 2 settled
+
+Built 23 Dec 2026, Industry 0.3.0 and Framework 0.867.0: `PlaceKinds.xml`, `PhobosPlaceKindDef` and `PlaceGround` in Industry's `Places/`, with tests that put
+the shipped Defs through piece 1's rule (`ShippedPlaceKindsTests`). Each is the agent's [A], for the owner to revise.
+
+| Question | What the Defs say |
+| --- | --- |
+| **Forest** | A biome's trees, in the game's plant density, against 0.1: boreal forest and rainforest full, temperate forest two thirds, shrubland and grasslands almost none [sum, from the owner's patched Defs of 22 Dec 2026] |
+| **Grassland** | The biome's other plants that animals eat, against 0.6, less where trees stand: grasslands full; temperate forest and arid shrubland just enough to graze; tundra and desert not. **Biomes are read by their plants, never by name**, so another mod's biome works |
+| **Mine** | Ore in full for metals; stone at half and obsidian at three quarters for stone |
+| **Farm** | Fields in full; good soil alone 0.6 and river water 0.8 of their share, since neither replaces the weather. Grassland for animal goods |
+| **Mill** | Forest in full; a river's power at 0.6 for fibre and leather, so a river through a forest still saws timber |
+| **Salvage yard** | Salvage in full; components at half, so it breaks for parts only where parts are what is short |
+| **Stages** | Surveying 5 days, building 20, opening 5, the same for all four. The keys (`surveys`, `builds`, `opens`) are saved from piece 3 on |
+| **Metals in smoke** | Kept on the family, not the kind: a mine that digs metal leaves a tenth, one that cuts stone none, as the owner's answer says |
+| **Abandoned place** | A kind no town opens, which every other kind names as what it leaves. It gives its old town nothing |
+| **One picture a kind** | Fields for a near and a far picture, empty until the owner picks. A picture for each stage can be added then |
+| **Left for piece 3** | A place's own name ("Bonna's iron mine"), which needs its town and its ore; saying so where a kind has no picture |
+| **Not read** | A tile's features that thicken or thin its plants: only the main biome counts |
 
 ### 3. The place on the world map (D'thorga Industry, with one Framework contract)
 
@@ -462,7 +483,8 @@ farms and scrapyards around a survivor camp would fit it [A]; only the world obj
 | Piece | Waits on |
 | --- | --- |
 | 1, the rule | Built, Framework 0.866.0 |
-| 2, 3 | Piece 1; the owner's picks of the pictures before either is shown on screen |
+| 2, the kinds | Built, Industry 0.3.0; their pictures wait for the owner's picks |
+| 3 | Piece 2; the owner's picks of the pictures before it is shown on screen |
 | 4 | Pieces 1 to 3. Slice 3's kit and territory filling in are built |
 | 5 | Piece 3. Slice 2's carried loads and trips are built |
 | 6, 7 and 9 | Pieces 3 to 5 |

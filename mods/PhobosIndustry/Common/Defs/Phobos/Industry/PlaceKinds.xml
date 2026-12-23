@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The kinds of place a town may open on its own land (D'thorga Industry 0.3.0; docs/development/world-industry-slice-4.md, piece 2). Nothing opens one yet:
+       the place on the world map is piece 3. Every figure is the agent's proposal [A], for the owner to revise, but for a mine's 5 to 15 years, an abandoned
+       place's one year, light smoke and a metal mine's tenth of metals, which are the owner's.
+         works        the families it may work for. Each names a family (a PhobosGoodsFamilyDef), the yields of the ground it wants with how much each
+                      counts (0 to 1; the best one decides), and metalsShare, the share of its smoke that is metals and never fades.
+                      Yields are the ground sheet's (GroundSheet.xml in D'thorga Framework, and Ore, Fields and Water power) and two of the biome's:
+                      Forest and Grassland.
+         movesMost    the most of its town's output it moves into its family. It adds none.
+         years        how long its ground lasts, on the barest and on the richest. None given: it never runs out.
+         smoke        the part of a tile's pollution it puts out in a quadrum of full work.
+         stages       what it opens in, in order. A stage's key is saved: never rename one.
+         leaves       the abandoned place it becomes. abandoned marks such a kind, which no town opens.
+         texture, expandingTexture   its pictures on the world map. Not given yet: they are being drawn, and the owner picks them. -->
+  <Phobos.Industry.PhobosIndustryPlaceRulesDef>
+    <defName>PhobosIndustryPlaceRules</defName>
+    <label>places' figures</label>
+    <figures>
+      <!-- How far from its town a place may stand, in tiles, and what each tile takes off its score. -->
+      <farthest>12</farthest>
+      <tileStep>0.02</tileStep>
+      <!-- The least its ground must give, as the kind counts it. -->
+      <leastGround>0.3</leastGround>
+      <!-- The most of a town's output all its places move together. -->
+      <movedMost>0.15</movedMost>
+      <!-- What a place still gives in the last year of its ground, and how many quadrums before its end its town is warned. -->
+      <lastYear>0.75</lastYear>
+      <warnQuadrums>4</warnQuadrums>
+      <!-- The share of its smoke that stays on its own tile, the soot gone each quadrum, and what a clean-up takes. -->
+      <smokeStays>0.5</smokeStays>
+      <sootFades>0.05</sootFades>
+      <cleanUpTakes>0.5</cleanUpTakes>
+      <!-- How thick trees and grazing must stand, in the game's plant density, for a full share of Forest and of Grassland. -->
+      <fullForest>0.1</fullForest>
+      <fullGrazing>0.6</fullGrazing>
+    </figures>
+  </Phobos.Industry.PhobosIndustryPlaceRulesDef>
+
+  <Phobos.Industry.PhobosPlaceKindDef Name="PhobosPlaceKindBase" Abstract="True">
+    <movesMost>0.08</movesMost>
+    <stages>
+      <li><key>surveys</key><label>surveying</label><days>5</days></li>
+      <li><key>builds</key><label>building</label><days>20</days></li>
+      <li><key>opens</key><label>opening</label><days>5</days></li>
+    </stages>
+    <leaves>PhobosPlace_Abandoned</leaves>
+  </Phobos.Industry.PhobosPlaceKindDef>
+
+  <Phobos.Industry.PhobosPlaceKindDef ParentName="PhobosPlaceKindBase">
+    <defName>PhobosPlace_Mine</defName>
+    <label>mine</label>
+    <description>Digs ore out of the hills, or cuts stone where the ore is poor. Its ground runs out in the end.</description>
+    <works>
+      <li>
+        <family>PhobosGoods_Metals</family>
+        <yields>
+          <li><yield>Ore</yield></li>
+        </yields>
+        <metalsShare>0.1</metalsShare>
+      </li>
+      <!-- Rock gives a full share of stone on every tile: counted in full, nearly every mine would be a quarry. -->
+      <li>
+        <family>PhobosGoods_Stone</family>
+        <yields>
+          <li><yield>Stone</yield><counts>0.5</counts></li>
+          <li><yield>Obsidian</yield><counts>0.75</counts></li>
+        </yields>
+      </li>
+    </works>
+    <years>5~15</years>
+    <smoke>0.01</smoke>
+  </Phobos.Industry.PhobosPlaceKindDef>
+
+  <Phobos.Industry.PhobosPlaceKindDef ParentName="PhobosPlaceKindBase">
+    <defName>PhobosPlace_Farm</defName>
+    <label>farm</label>
+    <description>Grows crops where rain and warmth allow, and keeps animals on open grassland.</description>
+    <works>
+      <!-- Good soil and river water help a field; they do not replace the weather, so alone they count for less. -->
+      <li>
+        <family>PhobosGoods_Crops</family>
+        <yields>
+          <li><yield>Fields</yield></li>
+          <li><yield>Fertile soil</yield><counts>0.6</counts></li>
+          <li><yield>Irrigation</yield><counts>0.8</counts></li>
+        </yields>
+      </li>
+      <li>
+        <family>PhobosGoods_AnimalGoods</family>
+        <yields>
+          <li><yield>Grassland</yield></li>
+        </yields>
+      </li>
+    </works>
+  </Phobos.Industry.PhobosPlaceKindDef>
+
+  <Phobos.Industry.PhobosPlaceKindDef ParentName="PhobosPlaceKindBase">
+    <defName>PhobosPlace_Mill</defName>
+    <label>mill</label>
+    <description>Saws timber where there is forest. By a river elsewhere, its wheel beats cloth and works hides.</description>
+    <works>
+      <li>
+        <family>PhobosGoods_Timber</family>
+        <yields>
+          <li><yield>Forest</yield></li>
+        </yields>
+      </li>
+      <!-- Counted low, so a river through a forest still saws timber. -->
+      <li>
+        <family>PhobosGoods_FibreAndLeather</family>
+        <yields>
+          <li><yield>Water power</yield><counts>0.6</counts></li>
+        </yields>
+      </li>
+    </works>
+    <smoke>0.01</smoke>
+  </Phobos.Industry.PhobosPlaceKindDef>
+
+  <Phobos.Industry.PhobosPlaceKindDef ParentName="PhobosPlaceKindBase">
+    <defName>PhobosPlace_SalvageYard</defName>
+    <label>salvage yard</label>
+    <description>Takes apart what others left behind, for scrap and for the parts that still work. In time there is nothing left to take.</description>
+    <works>
+      <li>
+        <family>PhobosGoods_Salvage</family>
+        <yields>
+          <li><yield>Salvage</yield></li>
+        </yields>
+      </li>
+      <li>
+        <family>PhobosGoods_Components</family>
+        <yields>
+          <li><yield>Salvage</yield><counts>0.5</counts></li>
+        </yields>
+      </li>
+    </works>
+    <years>3~8</years>
+    <smoke>0.01</smoke>
+  </Phobos.Industry.PhobosPlaceKindDef>
+
+  <!-- What any of them leaves: a year of salvage for whoever comes, then nothing (the owner, IN32). It works for no town, so it moves nothing. -->
+  <Phobos.Industry.PhobosPlaceKindDef>
+    <defName>PhobosPlace_Abandoned</defName>
+    <label>abandoned place</label>
+    <description>Its people have gone. What they left behind can still be salvaged, until the weather has it.</description>
+    <works>
+      <li><family>PhobosGoods_Salvage</family></li>
+    </works>
+    <movesMost>0</movesMost>
+    <years>1~1</years>
+    <abandoned>true</abandoned>
+  </Phobos.Industry.PhobosPlaceKindDef>
+</Defs>

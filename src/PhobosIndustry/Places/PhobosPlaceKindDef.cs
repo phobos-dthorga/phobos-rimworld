@@ -1,0 +1,105 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Defs;
+using Phobos.Framework.Initiatives;
+using Phobos.Framework.Rules;
+using Phobos.Framework.WorldMap;
+using Verse;
+
+// The mod's root namespace, not Places: other mods' XML names these types.
+namespace Phobos.Industry;
+
+/// <summary>The places' figures as a Def (D'thorga Industry 0.3.0; world industry IN24, IN29, IN42), so a pack of Defs can tune them. One Def; the first loaded wins.</summary>
+public class PhobosIndustryPlaceRulesDef : PhobosRulesDef
+{
+    public IndustryPlaceFigures figures = new();
+}
+
+/// <summary>One thing the ground gives that a kind of place wants, by its name on the ground sheet, and how much it counts, above 0 to 1.</summary>
+public sealed class PlaceYield
+{
+    public string yield = "";
+    public float counts = 1f;
+}
+
+/// <summary>A family of goods a kind of place may work for, the ground it wants for it, and the share of its smoke that is metals while it does.</summary>
+public sealed class PlaceWork
+{
+    public PhobosGoodsFamilyDef? family;
+    public List<PlaceYield> yields = new();
+    public float metalsShare;
+}
+
+/// <summary>
+/// A kind of place a town may open on its own land (D'thorga Industry 0.3.0; world industry IN24, IN29, IN32; piece 2 of
+/// docs/development/world-industry-slice-4.md): what it works for, the ground it wants, how long that ground lasts, its smoke, the stages it opens in and
+/// what it leaves behind. Another mod adds a kind in XML alone. <b>Nothing in the game opens one yet</b>: the place itself is piece 3.
+/// </summary>
+public class PhobosPlaceKindDef : Def
+{
+    /// <summary>What it may work for. The ground, and who is short of what, decide which (<see cref="IndustryPlaceRule.Site"/>).</summary>
+    public List<PlaceWork> works = new();
+    /// <summary>The most of its town's output it moves into its family, on the best ground, new and at full work.</summary>
+    public float movesMost = 0.08f;
+    /// <summary>How many years its ground lasts, on the barest and on the richest; 0 for a kind that never runs out.</summary>
+    public FloatRange years = FloatRange.Zero;
+    /// <summary>The part of a tile's pollution it puts out in a quadrum of full work.</summary>
+    public float smoke;
+    /// <summary>The stages it opens in, in order. A stage's key is saved: never rename one.</summary>
+    public List<PhobosInitiativeStage> stages = new();
+    /// <summary>The kind it becomes when it is worked out or left; null to leave nothing.</summary>
+    public PhobosPlaceKindDef? leaves;
+    /// <summary>What is left of a place nobody works: no town opens one.</summary>
+    public bool abandoned;
+    /// <summary>Its pictures on the world map, near and far; null until they are drawn and picked.</summary>
+    [NoTranslate] public string? texture;
+    [NoTranslate] public string? expandingTexture;
+
+    /// <summary>The figures every place goes by.</summary>
+    public static IndustryPlaceFigures F => PhobosRulesDef.Current<PhobosIndustryPlaceRulesDef>().figures;
+
+    static List<PhobosPlaceKindDef>? opened;
+
+    /// <summary>Every kind a town may open, in defName order.</summary>
+    public static IReadOnlyList<PhobosPlaceKindDef> Opened => opened ??= DefDatabase<PhobosPlaceKindDef>.AllDefsListForReading
+        .Where(static kind => !kind.abandoned).OrderBy(static kind => kind.defName, StringComparer.Ordinal).ToList();
+
+    [Unsaved] PlaceKindFigures? figures;
+
+    /// <summary>The kind as the game-free rules know it, worked out on first use.</summary>
+    public PlaceKindFigures Figures => figures ??= new PlaceKindFigures
+    {
+        Key = defName, MovesMost = movesMost, LeastYears = years.min, MostYears = years.max, Smoke = smoke,
+        Wants = works.Where(static work => work.family != null).Select(static work => new PlaceWant(work.family!.defName,
+            work.yields.GroupBy(static one => one.yield).ToDictionary(static one => one.Key, static one => (double)one.Max(static y => y.counts)), work.metalsShare)).ToList(),
+    };
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (works.Count == 0) yield return "works for no family of goods";
+        foreach (PlaceWork work in works)
+        {
+            if (work.family == null) yield return "one of its works has no family of goods";
+            if (!abandoned && work.yields.Count == 0) yield return "wants no ground for " + work.family + ": no town could ever open one for it";
+            foreach (PlaceYield one in work.yields)
+                if (one.yield.NullOrEmpty() || one.counts is <= 0f or > 1f) yield return "a yield it wants has no name, or counts " + one.counts + ": give a share above 0, to 1";
+            if (work.metalsShare is < 0f or > 1f) yield return "metalsShare " + work.metalsShare + " is not a share from 0 to 1";
+        }
+        if (works.Where(static work => work.family != null).GroupBy(static work => work.family).Any(static group => group.Count() > 1)) yield return "names one family of goods twice";
+        if (movesMost is < 0f or > 1f) yield return "movesMost " + movesMost + " is not a share from 0 to 1";
+        if (years.min < 0f || years.max < years.min) yield return "years " + years + " is not a range from 0 up, least first";
+        if (smoke is < 0f or > 1f) yield return "smoke " + smoke + " is not a part of a tile's pollution, 0 to 1";
+        if (abandoned)
+        {
+            if (stages.Count > 0 || leaves != null) yield return "is an abandoned place, so it has no stages and leaves nothing";
+            if (years.min <= 0f) yield return "is an abandoned place, so it needs the years it stands before it is gone";
+            yield break;
+        }
+        if (stages.Count == 0) yield return "has no stages: it could never open";
+        if (stages.Any(static stage => stage.key.NullOrEmpty() || stage.days < 0f)) yield return "a stage has no key, or fewer than no days";
+        if (stages.GroupBy(static stage => stage.key).Any(static group => group.Count() > 1)) yield return "gives one stage key twice";
+        if (leaves is { abandoned: false }) yield return "leaves " + leaves.defName + ", which is not an abandoned place";
+    }
+}
