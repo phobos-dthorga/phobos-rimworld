@@ -9,17 +9,14 @@ neither is required.
 One of House D'thorga's mods (also spelt dthorga). **How to play it is in the player guide's [medical
 chapter](../../docs/player-guide/medical.md)**; this README holds the gotchas, the settings and the links.
 
-Version 0.56.1, built 22 December 2026 for House D'thorga. **Seen working in game:** the owner has tested radiation control on
-D'thorga Medical (11 November 2026), burns, dosing, the oxygen concentrator, the burn unit bed and the save bridge on the five
-mods it replaced (3 to 6 November 2026), and, on D'thorga Medical itself, doctors' work with many wounded, field care giving way to
-the carry, and, with Rimatomics, radiation sickness running its real course and converting once.
+Version 0.56.1, built 22 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
-- **Seen working in game.** Besides the items on the version line above, the owner has passed doctors' work with many wounded,
-  field care giving way to the carry, and, with Rimatomics, radiation sickness running its real course and converting once, all on
-  D'thorga Medical itself. The list, with dates and what passed only in part, is on the guide's [Tested in
-  game](../../docs/player-guide/tested-in-game.md#medical) page.
+- **Seen working in game**: on the five mods it replaced, burns, dosing, the oxygen concentrator, the burn unit bed and the save
+  bridge; on D'thorga Medical itself, radiation control, doctors' work with many wounded, field care giving way to the carry,
+  and, with Rimatomics, radiation sickness running its real course and converting once. The list, with dates and what passed
+  only in part, is on the guide's [Tested in game](../../docs/player-guide/tested-in-game.md#medical) page.
 - **Needs Harmony, D'thorga Framework 0.442.0 or later and Vanilla Expanded Framework, loaded before it.** Its About file asks for
   that order, so RimSort and the game's sorter get it right.
 - **RimWorld 1.7 only.**
@@ -30,36 +27,52 @@ the carry, and, with Rimatomics, radiation sickness running its real course and 
   Useful Marks and Hospitality. None is needed.
 - **It replaces five older mods** (D'thorga Burns and Smoke, Emergency Dosing, Triage, Medical Equipment and Medical Save Bridge).
   **Switch all five off and this one on, in the same change**, then load your colony and accept the game's warning that the mod
-  list changed. Your colony and your settings carry over; RimSort warns if one is left on, and running one beside this loads the
-  same part twice.
-- **Settings to decide before a colony:**
-  - **People in pain fetch their own painkillers** (on), by their drug policies. **Check your drug policies first**: addiction and
-    overdose are real.
-  - **Tox gas is slow-acting** (the default): the harm comes from about 4 hours later, over two or three days. A setting makes it
-    act at once.
-  - **How far the doctors may operate without orders**: to save life, by default, for colonists, slaves and prisoners; never for
-    guests. Each person also has a button.
-  - **Replacing missing body parts is off for everyone** until you switch it on by group (Triage settings) or with each
-    person's own button. Then the doctors fit prosthetic grade or better from stock by default.
-  - **How much to show** is Plain: no percentages or hours. Operator or Engineer show the figures.
-- **Safe to add to a running colony.** A colony that had already done the research one of this mod's projects replaced gets that
-  project free, once.
+  list changed. Your colony and your settings carry over; RimSort warns if one is left on.
+
+### Settings to decide before a colony
+
+- **People in pain fetch their own painkillers** (on), by their drug policies. **Check your drug policies first**: addiction and
+  overdose are real.
+- **Tox gas is slow-acting** (the default): the harm comes from about 4 hours later, over two or three days. A setting makes it
+  act at once.
+- **How far the doctors may operate without orders**: to save life, by default, for colonists, slaves and prisoners; never for
+  guests. Each person also has a button.
+- **Replacing missing body parts is off for everyone** until you switch it on by group (Triage settings) or with each person's
+  own button.
+- **How much to show** is Plain: no percentages or hours. Operator or Engineer show the figures.
+
+### Adding it to a colony
+
+- **Safe to add to a running colony.**
 - **Adding More Injuries (or another mod that adds body parts) to a running colony asks first**: **Convert now**, **Not now** or
   **Never for this save**. **Back up the save first**, and **if you choose Not now, don't save that colony**: whatever went wrong
   on that load (wounds on the wrong parts, lost limbs back, the dead standing up) is kept when you save.
 - **With Rimatomics, our radiation model takes Rimatomics' radiation for people and converts anyone's existing radiation once.**
   Switching the model off, or removing this mod, does not bring Rimatomics' conditions back. The late effects that use the game's
   own carcinoma, cataract and sterilized stay when the mod is removed.
-- **What bites in play:** **carbon monoxide ignores gas masks**, and a patient on oxygen still breathes the room's air, so move
-  patients out of a burning room. **Fires in the open are hot**: heatstroke and burns beside a blaze (with Atmosphere Overhaul or
-  Celsius this stands down by itself). **Oxygen canisters, and kits made from them, explode when they burn**, and a badly damaged
-  liquid oxygen store bursts into a fireball. **No surgery in the hyperbaric chamber.** **With Search and Rescue, give your medics
-  kits to carry**: its restocking never fetches ours, and its responders need Doctor work on to use them.
-- **Taking it out of a colony:** press **Remove every condition this mod adds, from every pawn** in its settings, deconstruct its
-  machines and burn unit beds, sell, destroy or use up its items, save, then switch the mod off. The next load prints a harmless
-  line for each missing component and research project; the save after that is clean. Operations triage queued stay as ordinary
-  bills. Taking Vanilla Gravship Expanded out later removes the six oxygen pieces the same way. Every mod's steps are in [Removing
-  a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
+
+### What bites in play
+
+- **Carbon monoxide ignores gas masks**, and a patient on oxygen still breathes the room's air: move patients out of a burning
+  room.
+- **Fires in the open are hot**: heatstroke and burns beside a blaze. With Atmosphere Overhaul or Celsius this stands down by
+  itself.
+- **Oxygen canisters, and kits made from them, explode when they burn**, and a badly damaged liquid oxygen store bursts into a
+  fireball.
+- **No surgery in the hyperbaric chamber.**
+- **With Search and Rescue, give your medics kits to carry**: its restocking never fetches ours, and its responders need Doctor
+  work on to use them.
+
+### Taking it out of a colony
+
+1. Press **Remove every condition this mod adds, from every pawn** in its settings.
+2. Deconstruct its machines and burn unit beds.
+3. Sell, destroy or use up its items.
+4. Save, then switch the mod off.
+
+The next load prints a harmless line for each missing component and research project. Taking Vanilla Gravship Expanded out later
+removes the six oxygen pieces the same way. Every mod's steps are in [Removing a
+mod](../../docs/player-guide/getting-started.md#removing-a-mod).
 
 ## What it adds
 
@@ -70,36 +83,34 @@ Each part has a page in the settings window and a section in the [player guide](
   rooms.
 - **Tox gas and acid**: tox gas injures eyes, throat, lungs and skin; acid keeps burning until a safety shower washes it off.
 - **Emergency dosing**: doctors give painkillers, sedatives, disease-fighting drugs and cures on their own, chosen by what each
-  item does; people in pain fetch their own by drug policy, and when a disease strikes the unprotected take a preventive. People
+  item does. People in pain fetch their own by drug policy, the unprotected take a preventive when a disease strikes, people
   taking in toxins take AntiTox, and someone caught in vacuum takes a vacsop they carry.
 - **Long-term care, each off until you turn it on**: steadying someone close to a major break, easing an addiction being quit,
   healing old wounds, regrowing a missing part and refilling an artificial part's reservoir.
-- **Protective-gear lines**: a toxic controlled area, and with Rimatomics a radiation one, where colonists take a preventive and
-  put on gear at the edge.
-- **Triage**: a tag on every patient, the operation a killing condition needs queued by itself, and the worst case first; the
-  nearest helper goes to a patient, not one from across the map; and, once you switch it on, a replacement part fitted from stock
-  where a body part is missing.
+- **Protective-gear lines**: a toxic controlled area, and with Rimatomics a radiation one (**radiation control**), where
+  colonists take a preventive (potassium iodide for radiation) and put on gear at the edge.
+- **Triage**: a tag on every patient, the operation a killing condition needs queued by itself, the worst case first, and the
+  nearest helper sent. Once you switch it on, a replacement part is fitted from stock where a body part is missing.
 - **Equipment**: oxygen at the bedside, in the field and in a pressure chamber; ventilator, nebuliser, anaesthesia machine,
   steriliser, burn unit bed, safety shower, gas alarm, field kits; making and keeping oxygen.
 - **Radiation**: radiation sickness in its real course, where care decides who lives; a doctor's estimate of a dose, or the exact
   dose after Rimatomics' detectors; late effects, each a setting; fallout dust; three medicines doctors give by themselves.
-- **Radiation control**, with Rimatomics: a line colonists suit up at, and potassium iodide before going in.
 - **The save bridge**: converts a colony's wounds, lost limbs and bionics when More Injuries is added, so nothing lands on the
   wrong part.
 
 ## Settings
 
 One entry, **D'thorga Medical**, in **Options > Mod settings**, with a page per part down the left. **Type in the search box to
-find a setting on any page**, tick **Changed only** to see just what you have changed (each marked with a dot), and use **Reset
-this page to defaults** at the bottom of a page.
+find a setting on any page**, tick **Changed only** to see just what you have changed, and use **Reset this page to defaults** at
+the bottom of a page.
 
 | Setting, as the window shows it | What it does | Default |
 | --- | --- | --- |
 | ***General*** | | |
-| **How much to show** (Plain, Operator, Engineer) | How many figures this mod's text shows. Plain shows no percentages and no hours | Plain |
+| **How much to show** (Plain, Operator, Engineer) | How many figures this mod's text shows: Plain, no percentages and no hours | Plain |
 | *Medical equipment* | No settings: a line says whether Vanilla Gravship Expanded is active and which pieces are off without it | |
 | *Sunlight* | | |
-| Vitamin D without sun | Weeks without an hour under open sky in daylight slowly run people low on vitamin D: their rest falls faster, then they move a little slower; never deadly. Sun brings it back, a vitamin D tablet a day holds it, a lamp or daylight panel does nothing for it | Off |
+| Vitamin D without sun | Weeks without an hour of daylight under open sky run people low: rest falls faster, then they move a little slower; never deadly. Sun brings it back, a vitamin D tablet a day holds it, a lamp or daylight panel does nothing | Off |
 | ***Burns and smoke*** | | |
 | Burned body fraction | Adds every burn on the skin into one condition | On |
 | Burn shock | Large burns can kill within days unless treated | On |
@@ -110,13 +121,13 @@ this page to defaults** at the bottom of a page.
 | Carbon monoxide | Fires in closed rooms make carbon monoxide | On |
 | Animals and insects suffer too | Animals take smoke, carbon monoxide, burn shock, burned throats and tightening limbs as people do; insects choke on thick smoke and used-up air | On |
 | Also apply this mod's smoke inhalation with Combat Extended | Shown only with Combat Extended. Off: Combat Extended's own condition is the one that applies | Off |
-| Coughing | People with smoke, burned or stung airways cough now and then. Stays quiet by itself while another mod gives coughs, and names it | On |
+| Coughing | People with smoke, burned or stung airways cough now and then. Quiet while another mod gives coughs | On |
 | Fires heat the air around them in the open | Each fire in the open heats the cells around it | On |
 | Fires heat the air around them in large rooms | The same in a room larger than 30 cells | On |
 | People and animals move away from heat that would burn them | Anyone not drafted sprints to cooler air; firefighters stay | On |
 | ***Caustic gas*** | | |
 | Tox gas does lasting harm | Tox gas is caustic; the settings below appear while it is on | On |
-| Tox gas acts fast | On: the harm comes at once, closer to the game's feel. Off: it comes hours later | Off |
+| Tox gas acts fast | On: the harm comes at once. Off: it comes hours later | Off |
 | Tox gas: injures the eyes / can swell the throat / injures the lungs / burns the skin | Each kind of harm on its own | On |
 | Tox gas: a heavy dose weakens immunity | Only when tox gas is slow-acting | On |
 | Tox gas: badly injured lungs can stay irritable | Irritable airways after severe lung injury | On |
@@ -141,7 +152,7 @@ this page to defaults** at the bottom of a page.
 | Who gives a stimulant to someone who can barely breathe | Nobody, or doctors: breathing at 30% or less, as a bridge to oxygen or an operation | Doctors only |
 | Who gives a cure that is in stock | Nobody, or doctors: a patient in bed with a condition something removes outright is given it | Doctors only |
 | Who gives a preventive when a disease strikes | Nobody, doctors, or doctors and people taking their own | Doctors, and people take their own |
-| Who gives a vaccine | Nobody, doctors, or doctors and people taking their own: anyone without a vaccine's protection, when that vaccine is in stock, about once a year | Doctors, and people take their own |
+| Who gives a vaccine | Nobody, doctors, or doctors and people taking their own: anyone without its protection, when it is in stock, about once a year | Doctors, and people take their own |
 | Preventives always kept in stock | Prevention never takes one below this many of a kind: 0, 5, 10 or 20 | 5 |
 | Alert when nothing in stock answers a need | Names anyone who needs something your colony can make and has none of | On |
 | A medicine is rare, and kept for saving a life, from | A slider, 0 to 2,000 silver; at zero no medicine is kept back | 300 silver |
@@ -154,7 +165,7 @@ this page to defaults** at the bottom of a page.
 | ... Guests | The same, for people of other factions staying with you | Never without orders |
 | Highest chance of death on the table the doctors may accept alone | Riskier operations wait for your order | 5% |
 | May use rare tools | Operations that use a costly instrument | On |
-| May give a healer serum to the dying | For someone dying whom no operation here can save, a healer mech serum from stock, only if it would mend that very condition; a letter says when | Off |
+| May give a healer serum to the dying | A healer mech serum from stock for someone dying whom no operation here can save, only if it would mend that very condition; a letter says when | Off |
 | May operate where it would wrong another faction | Off: such operations wait for your order | Off |
 | Doctors take the worst case first | Off: the nearest patient, the game's order | On |
 | The nearest helper goes | Someone far from a patient leaves them to a person clearly nearer who does the same work; before long, anyone may go | On |
@@ -165,7 +176,7 @@ this page to defaults** at the bottom of a page.
 | The lowest grade of part they may fit | Anything that fills the gap, prosthetic, bionic or archotech; the grade you set goes first, and a better one only when you have none of it | Prosthetic or better |
 | Respect beliefs against artificial parts | Someone whose beliefs object (a body purist) gets only natural parts | On |
 | ***Radiation*** | | |
-| Radiation sickness runs its real course | Off: Dubs Rimatomics' own radiation sickness, as before | On |
+| Radiation sickness runs its real course | Off: Dubs Rimatomics' own radiation sickness | On |
 | How harsh radiation is | Gentle, Moderate, Realistic, Harsh: the dose that kills half without care, and how far care moves it | Moderate |
 | A doctor estimates a dose until it can be measured | Off: every dose shows exactly | On |
 | What is worn shields a little | Heavy clothing and armour cut radiation from outside by their weight: plate armour about a sixth | On |

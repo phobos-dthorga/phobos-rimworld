@@ -1,38 +1,35 @@
 # Vehicle features for modders
 
-How to give your own Vehicle Framework vehicles D'thorga Framework's vehicle features (RimWorld 1.7): walk-in cabins, camps, hitches
-and trailers, sling loads, litters, field kitchens, work rigs, aircraft over the map, remote control, fire-fighting and the rest. Most
-need little or no XML: the Framework adds them by what your vehicle has. **The systems schema** (batteries, coolant, fittings, tunes,
-inputs, conditions and effects) **has its own page**: [vehicle systems for modders](vehicle-systems-modding.md). The services outside
-vehicles are on [D'thorga Framework for modders](framework-modding.md).
+**How to give your own Vehicle Framework vehicles D'thorga Framework's vehicle features (RimWorld 1.7)**: walk-in cabins, camps,
+hitches and trailers, sling loads, litters, field kitchens, work rigs, aircraft over the map, remote control, fire-fighting and the
+rest. Most need little or no XML: the Framework adds them by what your vehicle has.
 
-**Status (28 Nov 2026):** new, written from the code of D'thorga Framework 0.365.0 and the shipped XML; every comp and Def extension of
-the vehicle features has a section. as another modder's vehicle would use it, and names may still change
-before the first public release. For every field of every class, see the reference site's
-[XML types](https://phobos-dthorga.github.io/phobos-rimworld/xml-types.html) page, rebuilt from the code on every change.
+- **The systems schema** (batteries, coolant, fittings, tunes, inputs, conditions and effects) **has its own page**:
+  [vehicle systems for modders](vehicle-systems-modding.md).
+- The services outside vehicles are on [D'thorga Framework for modders](framework-modding.md).
+- Every field of every class is on the reference site's
+  [XML types](https://phobos-dthorga.github.io/phobos-rimworld/xml-types.html) page.
+- **Figures marked "authored" are balance choices**, not measurements. Use your own.
 
 ## Read this first (gotchas)
 
-- These features are built and shipped, but nothing here has been played by the owner as a modder's
-  vehicle would use it. The schema may change before the first public release.
-- **Several of these comps are added for you.** D'thorga Framework adds the hitch, the camp, the sling, the litters and the deck tent
-  to a vehicle while Defs load, **only when the vehicle has a loadout** (see [How a vehicle gets its systems](vehicle-systems-modding.md#how-a-vehicle-gets-its-systems)).
-  Every Vehicle Framework vehicle gets a default loadout by what it does, so usually you write nothing. The player can switch a mod's
-  vehicles off in the settings, and then none of these comps is added.
+- **Names may still change before the first public release.**
+- **Several of these comps are added for you, only when the vehicle has a loadout** (see
+  [How a vehicle gets its systems](vehicle-systems-modding.md#how-a-vehicle-gets-its-systems)). Every Vehicle Framework vehicle gets
+  a default loadout by what it does, so usually you write nothing. The player can switch a mod's vehicles off in the settings, and
+  then none of these comps is added. The table below lists each comp, and when to write one yourself.
 - **Most features wait for a fitting or an upgrade node.** A comp on the Def gives the vehicle the button; the player still fits the
   awning, the cargo hook, the litter kit or the deck tent from the fittings window, or buys the node in Vehicle Framework's upgrade
-  tree. A "node" in the tables below is always the `key` of a node in the vehicle's own upgrade tree (`Vehicles.CompProperties_UpgradeTree`).
+  tree. A fire tank, a grab, a laboratory, a sensor are 0 until a node's `StatUpgrade` raises their stat. A "node" in the tables
+  below is always the `key` of a node in the vehicle's own upgrade tree (`Vehicles.CompProperties_UpgradeTree`). Keys are saved in
+  the game: **never rename or remove one once players have it.**
 - **Classes are named in full**: `Class="Phobos.VehicleSystems.CompProperties_PhobosHold"`. A Def name (a coupling, a fitting, a
   sound) is written bare.
-- **Load after D'thorga Framework.** Its vehicle Defs (couplings, fittings, canvas walls, parachutes) live in its Vehicle Framework
-  folder, so they exist only while Vehicle Framework is active. Put XML that names another mod's vehicles in an `IfModActive` folder.
-- **Figures marked "authored" are balance choices**, not measurements. Use your own.
+- **Load after D'thorga Framework.** Its vehicle Defs (couplings, fittings, canvas walls, parachutes) exist only while Vehicle
+  Framework is active. Put XML that names another mod's vehicles in an `IfModActive` folder.
 - **A work stat that starts at 0 must be given a value in `vehicleStats`**, or the work never happens: `Phobos_DrillRate`,
   `Phobos_DrillReach`, `Phobos_TipRate` and `Phobos_GeneratorOutput` all start at 0. List each stat in the `categories` of the parts
   that feed it, as the shipped trucks do.
-- **Upgrades turn most features on**: a fire tank, a grab, a laboratory, a sensor are 0 until a node's `StatUpgrade` raises their stat.
-  Node keys are saved in the game: never rename or remove one once players have it.
-- **The table below lists every comp the Framework adds by itself**, and when to write one yourself.
 
 ## What D'thorga Framework adds by itself
 
@@ -62,31 +59,25 @@ already has one keeps its own and gets no second.
 | `CompProperties_PhobosVehicleCabin` (a deck tent) | A Def with `PhobosFlatDeckExtension` and no cabin of its own | **Yes, for a walk-in cabin** (see [Walk-in cabins](#walk-in-cabins-and-deck-tents)). |
 
 Every land loadout that inherits `PhobosVehicleLoadoutLandBase` (all the shipped land defaults do) appends the parts behind the
-`RemoteKitMount` (a control radio bay) and `RouteKitMount` (a sensor bar) roles, so every land vehicle with a default loadout gets the
-remote control, mech link, route and supply run comps. They stay idle until the player fits a kit.
+`RemoteKitMount` (a control radio bay) and `RouteKitMount` (a sensor bar) roles. Their comps stay idle until the player fits a kit.
 
 ## Walk-in cabins and deck tents
 
-A walk-in cabin is a small room inside the vehicle that colonists walk into by right-clicking the vehicle. It is a pocket map made when
-the first person goes in and removed once nobody is inside. A deck tent is the same kind of room, standing on a flat load bed while the
-deck tent fitting is fitted. Types: `CompProperties_PhobosVehicleCabin` (the cabin) and `PhobosFlatDeckExtension` (a flat deck).
+A walk-in cabin is a small room inside the vehicle that colonists walk into by right-clicking the vehicle. A deck tent is the same
+kind of room, standing on a flat load bed while the deck tent fitting is fitted. Types: `CompProperties_PhobosVehicleCabin` (the
+cabin) and `PhobosFlatDeckExtension` (a flat deck).
 
 **Gotchas first:**
 
-- **The cabin is behind the player's "Walk-in cabins" setting** (on by default), and only the player's own vehicles offer it.
-- **Rows are written nose first**: the first row is the front of the cabin, the top of its map. Every row must be the same width.
+- **The cabin is behind the player's setting "Walk-in cabins"** (on by default), and only the player's own vehicles offer it.
+- **Rows are written nose first**: the first row is the front of the cabin. Every row must be the same width.
 - **Exactly one `E`** (the way out). A litter or a bed is two cells: the head (`L`, `B`) directly above its foot (`l`, `b`).
 - **Most particular layout first.** The first layout whose `whenFitted` fittings are all fitted and whose `whenGranted` abilities are
-  all granted is used. **The last layout must name no fittings**: it is the cabin as built (the game reports a config error otherwise).
+  all granted is used. **The last layout must name no fittings**: it is the cabin as built (a config error otherwise).
 - **A cabin shares the passenger seats' limit.** People seated and people in the cabin are counted together against the vehicle's
   passenger seats (seats that neither drive nor man a weapon); the cabin also holds no more than its own seats, litters and beds. With no
-  passenger seats, only the cabin's places count. A deck tent does not share the seats' limit.
+  passenger seats, only the cabin's places count.
 - **Nobody goes in while the vehicle is towed, off a map, or in the air on the map.** People inside count as aboard for its weight.
-- **A flat deck only becomes a deck tent if nothing else gave the vehicle a cabin.** If your Def has its own cabin comp, the flat deck
-  extension adds no tent.
-- **A deck tent needs a roof mount.** The deck tent fittings (`PhobosFitting_DeckTent`, `PhobosFitting_DeckTentRoomy`) go on the
-  `RoofMount` part role and are offered only on a Def carrying `PhobosFlatDeckExtension`. Every land vehicle's default loadout appends a
-  roof mount; a trailer gets one only with `campDeck` on its trailer comp.
 
 ### A cabin with layouts
 
@@ -136,7 +127,7 @@ fitted, a ferry tank's cells blocked while that is fitted, and seats as built.
 | Field | What it does (default) |
 | --- | --- |
 | `layouts` | The layouts, most particular first (empty; at least one is required). |
-| `deckTent` | The cabin is a tent on the deck: it exists only while a layout's conditions hold (there is no "as built"), its air follows the outside, it does not share the passenger seats' limit, and danger outside wakes and empties it (false). You rarely set this: `PhobosFlatDeckExtension` makes one for you. |
+| `deckTent` | The cabin is a tent on the deck: it exists only while a layout's conditions hold (no "as built"), its air follows the outside, it does not share the passenger seats' limit, and danger outside wakes and empties it (false). Rarely set: `PhobosFlatDeckExtension` makes one for you. |
 
 Each layout (`Phobos.VehicleSystems.CabinLayoutSpec`):
 
@@ -146,14 +137,21 @@ Each layout (`Phobos.VehicleSystems.CabinLayoutSpec`):
 | `whenGranted` | Abilities the vehicle's fittings must grant, by name: `Litter`, `DeckTent` (empty). |
 | `rows` | The cabin's cells, nose first: `S` seat, `L` over `l` a litter, `B` over `b` a bed, `T` a tank (blocks the cell), `E` the way out, `.` floor (empty). |
 
-**Layouts keyed by fittings need a loadout.** Fittings exist only on a vehicle with our systems. A cabin with only an as-built layout
-works without them.
+**Layouts keyed by fittings need a loadout**: fittings exist only on a vehicle with our systems. A cabin with only an as-built layout
+works without one.
 
 ### A flat deck for a deck tent
 
-Mark an open load bed and the Framework does the rest: it adds a deck-tent cabin whose one layout needs the `DeckTent` ability. From
-`mods/PhobosVehicles/Mods/VanillaVehiclesExpanded/Patches/FlatDecks_VanillaVehiclesExpanded.xml` (another author's truck, marked by a
-patch; nothing else of it changes):
+Mark an open load bed and the Framework adds a deck-tent cabin whose one layout needs the `DeckTent` ability.
+
+- **A flat deck only becomes a deck tent if nothing else gave the vehicle a cabin.** If your Def has its own cabin comp, the flat deck
+  extension adds no tent.
+- **A deck tent needs a roof mount.** The deck tent fittings (`PhobosFitting_DeckTent`, `PhobosFitting_DeckTentRoomy`) go on the
+  `RoofMount` part role and are offered only on a Def carrying `PhobosFlatDeckExtension`. Every land vehicle's default loadout appends a
+  roof mount; a trailer gets one only with `campDeck` on its trailer comp.
+
+From `mods/PhobosVehicles/Mods/VanillaVehiclesExpanded/Patches/FlatDecks_VanillaVehiclesExpanded.xml` (another author's truck,
+marked by a patch):
 
 ```xml
 <Operation Class="PatchOperationAddModExtension">
@@ -177,9 +175,9 @@ D'thorga Vehicles' flatbed trailer does (`Vehicle_FlatbedTrailer.xml`).
 | --- | --- |
 | `rows` | The tent's inside, as a cabin layout: `B` over `b` a bed, `E` the flap, `.` floor (`B.B`, `b.b`, `.E.`: two beds). |
 
-**In play**: the player fits the deck tent kit, chooses who sleeps there on the vehicle, and they walk in at bedtime. Its warmth follows
-the air where the vehicle stands, a little warmer (authored figures in the rules Def). **The vehicle does not drive off while anyone
-is inside.**
+**In play**: the player fits the deck tent kit, chooses who sleeps there on the vehicle, and they walk in at bedtime. It is a little
+warmer than the air where the vehicle stands (authored figures in the rules Def). **The vehicle does not drive off while anyone is
+inside.**
 
 ---
 
@@ -196,9 +194,8 @@ lanterns and other camp gear packed in its cargo. A colonist sets it out and pac
   out.
 - **Camp gear must be a minifiable building.** The camp looks for packed buildings (`MinifiedThing`) in the vehicle's cargo whose inner
   Def carries `PhobosCampGearExtension`. Give your building a `minifiedDef`, as the game's bedroll has.
-- **The vehicle will not drive off with its camp out.** Packing never deletes anything: a bed in use waits for its sleeper.
-- **A bed memory works on any bed anywhere**, not only at a camp. It is given after the game's own bed thoughts, so it can answer the
-  game's "slept outside". Wild people never get it.
+- **The vehicle will not drive off with its camp out.** A bed in use waits for its sleeper before it is packed.
+- **A bed memory works on any bed anywhere**, not only at a camp. It can answer the game's "slept outside".
 
 ### Your own camp gear
 
@@ -280,9 +277,8 @@ and the recovery winch drags in things marked as winchable. Types: `CompProperti
   D'thorga Farming's implements and the Thane T400's rear half do.
 - **Towing needs our drivetrain.** A vehicle whose loadout gives it no ground drivetrain is refused, unless the player turns on
   **Vehicles without the drivetrain model can tow** (off by default), which tows on a plain rule.
-- **A trailer is any vehicle with `Phobos.VehicleSystems.CompProperties_PhobosTrailer`** (see [A trailer](#a-trailer)). Its
-  `hitchToAxle` and `axleToCentre` say where its drawbar's eye and axle sit; measure them from the picture so the eye sits on the hitch.
-- **Couplings are enforced, but a side that names none joins anything.** Every hitch and trailer built before couplings stays universal.
+- **A trailer is any vehicle with `Phobos.VehicleSystems.CompProperties_PhobosTrailer`** (see [A trailer](#a-trailer)).
+- **Couplings are enforced, but a side that names none joins anything.**
 - **A permanent coupling joins only a hitch that names it**, never a universal hitch, never by an adapter. A hitch that names only
   permanent couplings takes nothing else.
 
@@ -314,7 +310,7 @@ your trailer's own Def**; nothing adds it. From D'thorga Vehicles' flatbed trail
 | `campSide` | Its side takes camp gear: a side rail for an awning or a tent, and the camp order; nothing on top. For a tank, a kitchen or a shower trailer (false) |
 
 - **Measure `hitchToAxle` and `axleToCentre` from the picture**, so the drawbar's eye sits on the hitch.
-- A trailer has none of our vehicle systems, but a parked one still lays its own pipes beneath it, and takes them up when hitched.
+- A trailer has none of our vehicle systems.
 - **A loadout claims a trailer only when its selector says `<trailer>Yes</trailer>` or `Any`** (see
   [Loadout fields](vehicle-systems-modding.md#loadout-fields)).
 
@@ -376,7 +372,7 @@ A vehicle names its couplings in `PhobosCouplingsExtension`. From D'thorga Farmi
 | --- | --- |
 | `hitch` | The couplings its hitch has (empty: it takes any trailer). |
 | `towedBy` | The coupling it is towed by, as a trailer (none: any hitch takes it). |
-| `adapters` | Adapters fitted to its hitch by upgrades (empty). Each is a `node` (the upgrade node that fits it) and `takes` (the coupling it then takes). Both are required. No shipped vehicle uses one yet. |
+| `adapters` | Adapters fitted to its hitch by upgrades (empty). Each is a `node` (the upgrade node that fits it) and `takes` (the coupling it then takes). Both are required. No shipped vehicle uses one. |
 
 ### Articulated vehicles
 
@@ -427,11 +423,13 @@ again every 250 ticks. From the Thane T400 (`Vehicle_TractorT400.xml`), trimmed:
 | --- | --- |
 | `rearHalf` | The rear half's `VehicleDef`: a trailer of ours, towed by a permanent coupling this vehicle's hitch has (none; required). |
 
-**Needs:** the front half's own hitch (from its loadout) naming the permanent coupling; the rear half's `CompProperties_PhobosTrailer`
-(with `drivenAxle` on, so its weight counts as grip, not towed weight) and `towedBy` naming the same coupling. **If the front half has
-no hitch, no rear half is made**, and a log warning says so once, naming the vehicle and why: the player switching the front half's
-vehicles off in the settings, or a loadout with `noHitch`, does it. A later load with a hitch makes it. Check the pair in dev mode after
-any change to the loadout.
+**Needs:**
+
+- The front half's own hitch (from its loadout), naming the permanent coupling.
+- The rear half's `CompProperties_PhobosTrailer` with `drivenAxle` on, and `towedBy` naming the same coupling.
+- **If the front half has no hitch, no rear half is made**, and a log warning says so once. The player switching the front half's
+  vehicles off in the settings, or a loadout with `noHitch`, does it. A later load with a hitch makes it. **Check the pair in dev mode
+  after any change to the loadout.**
 
 ### Things the recovery winch can drag
 
@@ -452,7 +450,7 @@ wrecks, chunks of rock and carcasses already. Mark any other building it may dra
 
 | Field | What it does (default) |
 | --- | --- |
-| `kilograms` | Its weight on the winch, in kilograms (1000). The shipped 3,000 kg for a ship chunk is the agent's figure, for the owner to revise. |
+| `kilograms` | Its weight on the winch, in kilograms (1000). The shipped 3,000 kg for a ship chunk is authored. |
 
 **Use it for things the game gives no useful mass.** Anything not marked is weighed by the game's own mass for the whole stack. Nothing
 alive can be winched.
@@ -681,11 +679,10 @@ them back aboard. Types: `CompProperties_PhobosSetOut` (what it sets out), `Comp
 
 **Gotchas first:**
 
-- **A set-out needs a set-up to follow.** It is one part of the trailer's set-up: either its tank's (`CompProperties_PhobosTank`, as the
-  shower trailer does) or, for a trailer with no tank or rig, `CompProperties_PhobosTrailerSetUp` (as the Billy does). With neither,
-  nothing ever sets it out.
-- **It is for trailers.** A colonist sets a trailer up by hand, at the trailer comp's `setUpWork` and `packUpWork` (1500 and 1000,
-  authored). Nothing is set up while the trailer is towed.
+- **A set-out needs a set-up to follow**: either the trailer's tank's (`CompProperties_PhobosTank`, as the shower trailer does) or,
+  for a trailer with no tank or rig, `CompProperties_PhobosTrailerSetUp` (as the Billy does). With neither, nothing ever sets it out.
+- **It is for trailers.** A colonist sets one up by hand, at the trailer comp's `setUpWork` and `packUpWork`. Nothing is set up while
+  it is towed.
 - **Cells are in the trailer's own frame.** `x` counts out from the side the pieces go (0 is the column touching the trailer); `z` runs
   along the trailer towards its front, in the trailer's own cells (a 3 by 8 trailer's run from -3 to 4). It tries the driver's left first,
   and the right if the left is blocked.
@@ -696,8 +693,6 @@ them back aboard. Types: `CompProperties_PhobosSetOut` (what it sets out), `Comp
   **`PhobosVehicles_TrailerTentPitch` is D'thorga Vehicles' sound**, not the Framework's: name your own unless you depend on it.
 - **Make pieces that cannot be built or taken down by hand** (`<deconstructible>false</deconstructible>`), as the Billy's do: the
   trailer pitches them and holds them while packed, so a range keeps its fuel and bills and a cold box its contents.
-- **Nothing of the player's is deleted.** What lies inside a room stays on the ground; a trailer destroyed while set up leaves its pieces
-  standing as ordinary buildings.
 
 From the Billy field kitchen (`mods/PhobosVehicles/Defs/Phobos/Vehicles/FieldKitchen/Vehicle_FieldKitchen.xml`), trimmed:
 
@@ -765,7 +760,7 @@ From the Billy field kitchen (`mods/PhobosVehicles/Defs/Phobos/Vehicles/FieldKit
 | --- | --- |
 | `pieces` | The buildings it sets out (empty). It must have pieces or rooms. |
 | `rooms` | Canvas rooms: walls on the edge of each rectangle, one door, a roof over the inside (empty). Rooms may share a wall; a door in either wins there. |
-| `wallDef`, `doorDef`, `roofDef` | The walls, door and roof of its rooms (none; all three needed with any room). Made new each time. |
+| `wallDef`, `doorDef`, `roofDef` | The walls, door and roof of its rooms (none; all three needed with any room). |
 | `powerPointDef` | A power point set out with the pieces, for pieces that take power (none). |
 | `powerPointCell` | Where the power point goes, in the trailer's frame ((1, 5)). |
 | `idleWatts` | What the pieces draw with nothing working, in watts: lights, a cold box (0, authored). |
@@ -807,12 +802,14 @@ Billy's range (`mods/PhobosVehicles/Defs/Phobos/Vehicles/FieldKitchen/Buildings_
 | `speedWhenPowered` | The piece's work-table speed is multiplied by this while its trailer is plugged in (1; the Billy's 1.25 is authored). |
 | `wattsWorking` | What it draws while working, in watts (0, authored). |
 
-- **`speedWhenPowered` works on any work table** set out by a trailer: the Framework adds it to the game's work-table speed stat, so the
-  bill's speed and its explanation agree.
-- **`wattsWorking` counts only for a piece that reports its draw**: the Framework's `Building_PhobosFieldStove` (only while it cooks) and
-  `Building_PhobosColdBox` (always), or a piece carrying `Phobos.VehicleSystems.Hygiene.CompProperties_PhobosHeaterPowerSaving` (only
-  while Dubs' boiler is heating, while set out; see [Water and waste with Dubs Bad Hygiene](#water-and-waste-with-dubs-bad-hygiene)). Anything else needs C#
-  (`ISetOutLoad`, on the building class or on one of its comps).
+**`speedWhenPowered` works on any work table** set out by a trailer. **`wattsWorking` counts only for a piece that reports its draw:**
+
+| Piece | When it draws |
+| --- | --- |
+| The Framework's `Building_PhobosFieldStove` | Only while it cooks. |
+| The Framework's `Building_PhobosColdBox` | Always. |
+| A piece carrying `Phobos.VehicleSystems.Hygiene.CompProperties_PhobosHeaterPowerSaving` | Only while Dubs' boiler is heating, while set out (see [Water and waste with Dubs Bad Hygiene](#water-and-waste-with-dubs-bad-hygiene)). |
+| Anything else | Needs C#: `ISetOutLoad`, on the building class or on one of its comps. |
 
 ### A lamp lit by the trailer's power
 
@@ -828,8 +825,8 @@ Billy's range (`mods/PhobosVehicles/Defs/Phobos/Vehicles/FieldKitchen/Buildings_
 </comps>
 ```
 
-`CompProperties_PhobosSetOutLight` has no fields. **The lamp needs a `CompProperties_Glower` and a rare ticker**: it checks on each rare
-tick whether its trailer is plugged in, and lights only then.
+`CompProperties_PhobosSetOutLight` has no fields. **The lamp needs a `CompProperties_Glower` and a rare ticker**: it lights only while
+its trailer is plugged in.
 
 ---
 
@@ -842,13 +839,13 @@ cooks raw food from its packs into meals once a night. Types: `PhobosCopyStoveRe
 **Gotchas first:**
 
 - **`PhobosFieldStoveSoundsExtension` needs `<thingClass>Phobos.VehicleSystems.Building_PhobosFieldStove</thingClass>`**: only that class
-  plays the sounds. The same class gives the trailer's power point its working draw.
+  plays the sounds.
 - **`PhobosRecipeNodeExtension` needs `<workerClass>Phobos.VehicleSystems.RecipeWorker_PhobosNeedsNode</workerClass>`** on the same
   recipe. Without it the recipe is always offered.
-- **Recipe copying runs once at start-up**, from the tables the game's cooking work giver lists (`DoBillsCook`), found by that list,
-  never by name. A recipe a table lists for itself stays its own; the stove is only added to who may cook it.
-- **Caravan cooking needs both `meal` and `recipe`**: their defaults are none, and with either missing nothing is cooked. It is behind
-  the player's **Field kitchens cook in a caravan** setting (on by default).
+- **Recipe copying runs once at start-up**, from the tables the game's cooking work giver lists (`DoBillsCook`), never by name. A
+  recipe a table lists for itself stays its own; the stove is only added to who may cook it.
+- **Caravan cooking needs both `meal` and `recipe`**: with either missing nothing is cooked. It is behind the player's setting
+  **Field kitchens cook in a caravan** (on by default).
 
 ### A stove that cooks what a stove cooks
 
@@ -922,8 +919,6 @@ From the Billy's twenty-meal batch (`Recipes_FieldKitchen.xml`) and the fine pas
 | `node` | The upgrade node the trailer that set out this table must have unlocked (empty: no gate). |
 | `anywhereElse` | Also offered at any table no trailer set out, such as a stove at home: the node then gates it on a trailer only (false). |
 
-The bill menu says which upgrade is missing.
-
 ### Meals made from meals
 
 `PhobosKeepsIngredientsExtension` has no fields. On a recipe whose ingredients are meals, it passes what those meals were made from into
@@ -967,8 +962,7 @@ minifiable building carried packed in the cargo (the kitchen box). A field kitch
 | `mealHaltTicks` | How long a meal halt holds a caravan that drives through the night, in ticks (2500, an hour; authored). |
 | `waterPerMeal` | Litres a meal takes from the caravan's tanks (1, authored). Asked only where water means something (with Dubs Bad Hygiene). |
 
-**The cooks reach** the caravan's packs, the cargo of every vehicle it tows, and what a packed cold box holds. Nothing patches the game's
-caravan food: meals join the packs.
+**The cooks reach** the caravan's packs, the cargo of every vehicle it tows, and what a packed cold box holds. Meals join the packs.
 
 ---
 
@@ -976,30 +970,25 @@ caravan food: meals join the packs.
 
 With Dubs Bad Hygiene, water on a vehicle is real: a trailer's showers and toilets run on its own tank and fill its own waste tank, a
 field kettle takes water for each batch, and a vehicle's crew water tank is drunk from on the road. All four types live in a tie-in
-assembly that loads only while both Vehicle Framework and Dubs Bad Hygiene are active (`Mods/VehiclesHygiene/`). Types:
-`CompProperties_PhobosTrailerPlumbing` (a trailer's water and waste tanks), `CompProperties_PhobosHeaterPowerSaving` (a chemfuel water
-heater that burns less on power), `CompProperties_PhobosKettleWater` (water for each batch at a field stove) and
-`CompProperties_PhobosCrewWater` (the crew water tank, added for you).
+assembly that loads only while both Vehicle Framework and Dubs Bad Hygiene are active (`Mods/VehiclesHygiene/`). Types, each with a
+section below: `CompProperties_PhobosTrailerPlumbing`, `CompProperties_PhobosHeaterPowerSaving`, `CompProperties_PhobosKettleWater`
+and `CompProperties_PhobosCrewWater` (added for you).
 
 **Gotchas first:**
 
 - **Put these in a folder that loads only with Dubs Bad Hygiene** (`IfModActive="Dubwise.DubsBadHygiene"` in your `LoadFolders.xml`, or a
   `MayRequire` patch). The classes do not exist without it, and the game reports a config error for an unknown class.
-- **Dubs' lite mode has no plumbing, so all four stand down there**: nothing is laid, no water is asked for, no line is shown. Mark Defs
-  that make sense only with plumbing `DBHLite="true"`, as the shower trailer is, so Dubs drops them in lite mode.
-- **Water is never made.** Every litre a shower, a flush, a kettle or a drink uses comes off a tank, and only the player's people fill
-  the tanks (plumbing or a water bowser beside the vehicle). The one exception is Dubs' own "unlimited pumping" option: its hidden towers
-  are then filled from nothing, and that water is never given back to the trailer's tank.
-- **The stand-in towers and waste tanks are your own Defs.** Dubs' fixtures draw only from water towers on their pipes, so the trailer
-  lays hidden buildings of Dubs' own kinds beneath itself. The Framework ships only the crew tank's stand-in (`Phobos_CrewWaterStandIn`);
-  the shower trailer's and the Billy's stand-ins, their abstract base `PhobosTrailerStandInBase` and the water load `PhobosTank_Water` are
-  **D'thorga Vehicles'**. Copy them into your own mod unless you depend on it.
+- **Dubs' lite mode has no plumbing, so all four stand down there.** Mark Defs that make sense only with plumbing `DBHLite="true"`, as
+  the shower trailer is, so Dubs drops them in lite mode.
+- **Water is never made.** Every litre used comes off a tank, and only the player's people fill the tanks (plumbing or a water bowser
+  beside the vehicle). The one exception is Dubs' own "unlimited pumping" option, which fills the hidden towers from nothing.
+- **The stand-in towers and waste tanks are your own Defs.** The trailer lays hidden buildings of Dubs' own kinds beneath itself. The
+  Framework ships only the crew tank's stand-in (`Phobos_CrewWaterStandIn`); the shower trailer's and the Billy's stand-ins, their
+  abstract base `PhobosTrailerStandInBase` and the water load `PhobosTank_Water` are **D'thorga Vehicles'**. Copy them into your own
+  mod unless you depend on it.
 - **A waste tank's `DubsBadHygiene.CompProperties_SepticTank` must rank below all of Dubs' own** (`<priority>-1</priority>`, as shipped).
-  Dubs sends a pipe net's sewage to its highest priority, so a waste tank level with Dubs' septic tank takes the whole colony's waste once
-  the trailer stands on the colony's pipes. Give it `<TreatedPerDay>0</TreatedPerDay>` for a holding tank.
-- **A field stove with `CompProperties_PhobosKettleWater` also needs Dubs' pipe comp** (`DubsBadHygiene.CompProperties_Pipe`, mode
-  `Sewage`) and the class `Phobos.VehicleSystems.Building_PhobosFieldStove`. Without the pipe it finds no plumbing, and its bills wait for
-  ever.
+  A waste tank level with Dubs' septic tank takes the whole colony's waste once the trailer stands on the colony's pipes. Give it
+  `<TreatedPerDay>0</TreatedPerDay>` for a holding tank.
 - **A patch that adds `<comps>` to a Def whose comps come only from its parent must add the whole `<comps>` node**, not a `li` into a node
   that is not there: patches run before inheritance. The Billy's kettle patch (`FieldKitchen_Water.xml`) shows how.
 
@@ -1010,24 +999,26 @@ hidden waste tank beneath it, and hidden plumbing under everything it set out, s
 among its pieces join its pipes. It works in one of two ways:
 
 - **Fed from the trailer's tank** (the shower trailer): the trailer has a `CompProperties_PhobosTank` holding the `water` load, and the
-  hidden tower is kept topped up to `workingLitres` from it on every rare tick. Packing up puts the tower's water back into the tank.
+  hidden tower is kept topped up to `workingLitres` from it. Packing up puts the tower's water back into the tank.
 - **Its own water** (`ownWater` true, the Billy field kitchen): the trailer has no tank comp. Its water lives in the hidden tower whenever
   it stands parked (unhitched, the player's), set up or not, and aboard the trailer while it is towed. A water bowser or plumbing beside it
   fills the tower as it fills any tower. On the road it counts as the caravan's water.
 
 The waste tank (when `septicDef` is given) stays beneath the trailer whenever it is parked, set up or not, so it can be emptied without
-setting up. It is emptied four ways: Dubs' own colonists empty it into sludge drums at the player's level (buttons for 10, 25, 50 and 75 %,
-or never; Dubs' 50 % until the player chooses); a sludge tanker pumps it out from beside it; while its pipes join a colony septic tank,
-treatment plant or outlet, it drains into them by gravity at `drainPerHour`; and the player may open its dump valve, which runs the waste
-onto the ground beside it as Dubs' sewage, within `dumpRadius`. **The dump valve is behind the player's setting "Trailers can dump waste
-on the ground"** (on by default). Hitched, the valve closes and the waste rides along; destroyed while laid, the waste spills as Dubs
-spills any broken septic tank.
+setting up. It is emptied four ways:
+
+- **Dubs' own colonists** empty it into sludge drums at the level the player sets on it (Dubs' 50 % until the player chooses).
+- **A sludge tanker** pumps it out from beside it.
+- **By gravity**, at `drainPerHour`, while its pipes join a colony septic tank, treatment plant or outlet.
+- **The dump valve**, opened by the player, runs the waste onto the ground beside it as Dubs' sewage, within `dumpRadius`. It is
+  behind the player's setting **Trailers can dump waste on the ground** (on by default).
+
+Hitched, the valve closes and the waste rides along; destroyed while laid, the waste spills as Dubs spills any broken septic tank.
 
 **Gotchas:**
 
-- **It needs a set-up.** The tower and the pipes are laid when a colonist finishes setting the trailer up by hand: through its tank
-  (`CompProperties_PhobosTank`) or, for a trailer with none, `CompProperties_PhobosTrailerSetUp` (see [Setting out a trailer](#setting-out-a-trailer)).
-  A trailer with its own water also lays its tower whenever it is parked.
+- **It needs a set-up**: its tank's (`CompProperties_PhobosTank`) or, for a trailer with none, `CompProperties_PhobosTrailerSetUp` (see
+  [Setting out a trailer](#setting-out-a-trailer)).
 - **Cells are in the trailer's own frame, facing north**, as a part's hitbox is: `towerCell` and `septicCell` default to the rear row
   of a 3-wide trailer, `(-1, -3)` and `(1, -3)`.
 - **Keep `workingLitres` within the tower Def's `WaterStorageCap`**: the tower is a working amount, never the whole tank (the shower
@@ -1099,8 +1090,8 @@ place of the septic tank. A trailer with its own water, from the Billy (`mods/Ph
 ### A water heater that burns less on power
 
 `CompProperties_PhobosHeaterPowerSaving` goes on a set-out water heater built from Dubs' own boiler. While the trailer that set it out is
-plugged in, it puts back `savedShare` of the fuel the heater burned since the last rare tick: the electric element doing part of the work,
-in the one form Dubs' boiler allows (it cannot heat faster than its store fills). It also plays `workingSound` while the boiler is heating.
+plugged in, it puts back `savedShare` of the fuel the heater burned: the electric element doing part of the work. It also plays
+`workingSound` while the boiler is heating.
 
 **Gotchas:**
 
@@ -1146,15 +1137,17 @@ The shipped heater also carries Dubs' `DubCore.CompProperties_HeatStore` (its ho
 
 | Field | What it does (default) |
 | --- | --- |
-| `savedShare` | The share of the fuel burned that is put back while the trailer is plugged in (0.5: half, the owner's "power a bonus"). |
+| `savedShare` | The share of the fuel burned that is put back while the trailer is plugged in (0.5: half). |
 | `workingSound` | The burner's loop, while Dubs' boiler is heating (none). |
 
 ### Water for a field stove's batch
 
 `CompProperties_PhobosKettleWater` makes a field stove take water for each batch from the plumbing it stands on: a trailer's own tank
 through the pipes it lays under its pieces, a water bowser or shower trailer beside it, or a colony's plumbing. Without enough water on
-its pipes, its bills wait, and its inspect pane says why. It is not tied to a trailer: any `Building_PhobosFieldStove` with Dubs' pipe comp
-can carry it.
+its pipes, its bills wait, and its inspect pane says why. It is not tied to a trailer.
+
+- **The stove also needs Dubs' pipe comp** (`DubsBadHygiene.CompProperties_Pipe`, mode `Sewage`) and the class
+  `Phobos.VehicleSystems.Building_PhobosFieldStove`. Without the pipe it finds no plumbing, and its bills wait for ever.
 
 From the Billy's kettle (`FieldKitchen_Water.xml`), added whole because the kettle's comps come from its parent:
 
@@ -1176,17 +1169,19 @@ From the Billy's kettle (`FieldKitchen_Water.xml`), added whole because the kett
 
 | Field | What it does (default) |
 | --- | --- |
-| `litresPerBatch` | Litres each batch takes when it starts (10, the owner's authored figure). A bill waits while the stove's pipes have no water tower, or hold less than this. |
+| `litresPerBatch` | Litres each batch takes when it starts (10, authored). A bill waits while the stove's pipes have no water tower, or hold less than this. |
 
 ### The crew water tank
 
-`CompProperties_PhobosCrewWater` is **added for you** to every vehicle with a camp that is not a trailer (see the table above), and does
-nothing until the player fits the crew water tank (`PhobosFitting_CrewWaterTank`, made from a kit, granting `CrewWater`). The tank goes
-on the `WaterTankBay` part role, which every land loadout inheriting `PhobosVehicleLoadoutLandBase` appends. Fitted, it holds water as
-cargo weight (a kilogram a litre); riders drink from it aboard a vehicle on a map, and the caravan drinks and washes from it on the road.
-Parked with its engine off, it stands in a hidden tower (`Phobos_CrewWaterStandIn`) beneath the vehicle, so plumbing or a water bowser
-beside it fills it, and with its camp pitched the vehicle lays pipes under the camp too, so a basin and a shower set out with the camp
-draw from it. A message says when it is down to a quarter. Taking the tank off lets its water out.
+`CompProperties_PhobosCrewWater` is **added for you** to every vehicle with a camp that is not a trailer, and does nothing until the
+player fits the crew water tank (`PhobosFitting_CrewWaterTank`, made from a kit, granting `CrewWater`). The tank goes on the
+`WaterTankBay` part role, which every land loadout inheriting `PhobosVehicleLoadoutLandBase` appends. Fitted:
+
+- It holds water as cargo weight (a kilogram a litre).
+- Riders drink from it on a map, and the caravan drinks and washes from it on the road.
+- Parked with its engine off, it stands in a hidden tower (`Phobos_CrewWaterStandIn`) beneath the vehicle, so plumbing or a water
+  bowser beside it fills it, and a basin and a shower set out with its camp draw from it.
+- A message says when it is down to a quarter. **Taking the tank off lets its water out.**
 
 **You write nothing for it.** To change its figures, patch the vehicle rules Def (`PhobosVehicleRulesDef`): `crewTankLitres` (120, authored:
 one of Dubs' showers takes 65 L), `crewTankLowShare` (0.25) and `caravanDrinkLitres` (1.5, a drink's worth). The stand-in tower's own
@@ -1205,21 +1200,21 @@ it while it stands within the tank's hose reach, carrying what the load was made
 - **It fills only from a load whose contents Def lists the reservoir port**: `<li Class="Phobos.VehicleSystems.Port_Reservoirs" />` in
   the `PhobosTankContentsDef`'s `ports` (see [Bulk tanks](vehicle-systems-modding.md#bulk-tanks)). A tank pumps into the nearest
   reservoir with room that belongs to the tank's own faction.
-- **What draws on it**: a building whose `thingClass` is `Phobos.VehicleSystems.Building_PhobosPasteTap` serves meals from it as the
-  game's paste dispenser does, to hungry colonists, prisoners and patients alike: one unit a meal, of the dispenser's meal (the game's
-  paste meal), carrying what the load was made from, so give it a paste load. It needs no hoppers and no power, but **it must carry a
-  `CompProperties_Power` with `compClass` `CompPowerTrader` (0 W; the tap keeps it on) and an interaction cell**: the game's food search
-  reads both, and the Framework offers a dispenser of another class than the game's own to that search only when it has them. Any
-  building whose own `CompRefuelable` burns the load's item (its contents' `Port_Items` thing) is topped up from it at each rare tick, in
-  whole items, while the player has its refuelling on; a caravan eats from a packed paste tap. Anything else calls `Take`, `TakeMeal` or
-  `MealOf` from C#.
+- **A paste tap needs no hoppers and no power, but must carry a `CompProperties_Power` with `compClass` `CompPowerTrader`** (0 W; the
+  tap keeps it on) **and an interaction cell**: without both, the game's food search is never offered the tap.
 - **`node`, `capacityWithNode` and `PhobosNodeGraphicExtension` work only on a set-out piece**: the node is an upgrade of the trailer
-  that set the piece out, or holds it packed.
-- **It fills from a pipe line** through a `Port_PipeNet` on the same contents Def (needs Vanilla Expanded Framework): a set-out piece
-  through the tent or the packed trailer; a building standing on its own lays its load's hidden pipe beneath it when placed, so a run
-  touching any side joins it, and fills from a run with storage at each rare tick.
-- **Its building must tick rarely** (`<tickerType>Rare</tickerType>`): spoiling, filling, refuelling and the picture run on the rare
-  tick; anything else is a config error.
+  that set the piece out, or holds it packed. A building standing on its own keeps its plain picture.
+- **It also fills from a pipe line** through a `Port_PipeNet` on the same contents Def (needs Vanilla Expanded Framework): a set-out
+  piece through the tent or the packed trailer; a building standing on its own from a run with storage touching any side.
+- **Its building must tick rarely** (`<tickerType>Rare</tickerType>`); anything else is a config error.
+
+**What draws on it:**
+
+| What | How |
+| --- | --- |
+| A paste tap: a building whose `thingClass` is `Phobos.VehicleSystems.Building_PhobosPasteTap` | Serves meals from it as the game's paste dispenser does, to hungry colonists, prisoners and patients alike: one unit a meal, of the game's paste meal, carrying what the load was made from, so give it a paste load. A caravan eats from a packed paste tap. |
+| Any building whose own `CompRefuelable` burns the load's item (its contents' `Port_Items` thing) | Topped up from it in whole items, while the player has its refuelling on. |
+| Anything else | Calls `Take`, `TakeMeal` or `MealOf` from C#. |
 
 From the Billy's paste tap (`mods/PhobosVehicles/Mods/VanillaNutrientPasteExpanded/Defs/FieldKitchen_PasteTap.xml`), trimmed:
 
@@ -1281,9 +1276,7 @@ From the Billy's paste tap (`mods/PhobosVehicles/Mods/VanillaNutrientPasteExpand
 | `node` | The trailer upgrade that swaps the picture (empty). |
 | `graphicData` | The picture shown while it is unlocked (none). |
 
-**`PhobosNodeGraphicExtension` works on any set-out piece carrying a `CompProperties_PhobosReservoir`**: the comp shows the picture as
-the trailer sets out, and within a rare tick of the upgrade changing. A building standing on its own has no trailer, so it keeps its
-plain picture.
+**`PhobosNodeGraphicExtension` works on any set-out piece carrying a `CompProperties_PhobosReservoir`.**
 
 ---
 
@@ -1300,11 +1293,11 @@ a world tile, as a gift to a friendly settlement, or to a convoy in radio reach.
 - **A drop onto a map needs our flight on the aircraft** (`Phobos.VehicleSystems.CompProperties_PhobosFlight`; see the flight section).
   Drops onto a tile, a settlement or a convoy go through Vehicle Framework's own launch.
 - **Jumpers are everyone awake in a seat that does nothing** (passengers, a crew chief); drivers and gunners stay aboard. **Name a crew
-  station that does nothing**, such as a loadmaster's, in `crewRoles`, or its people jump too (Framework 0.855.0).
+  station that does nothing**, such as a loadmaster's, in `crewRoles`, or its people jump too.
 - **Vehicles drop from its hold**: our `CompProperties_PhobosHold` (see A hold for vehicles), or another mod's holder named in
   `holdComps`. Only vehicles up to `heaviestPlatformKg` drop, and none with people inside unless the player's setting allows it.
-- **Another author's aircraft drops on ours only with the player's setting** "Other authors' aircraft use D'thorga airdrops (the C-17, C-130
-  and C-295)" (off by default), when its extension sets `onlyWithStockSetting`.
+- **Another author's aircraft drops on ours only with the player's setting "Other authors' aircraft use D'thorga airdrops (the C-17,
+  C-130 and C-295)"** (off by default), when its extension sets `onlyWithStockSetting`.
 
 From the Osprey (`mods/PhobosVehicles/Patches/Osprey/Airdrop_Osprey.xml`), which also gives it a hold:
 
@@ -1347,7 +1340,7 @@ Another author's aircraft with its own airdrop mode, from `mods/PhobosVehicles/M
 | `platforms` | Vehicles it drops on one pass, one after another (1, authored). |
 | `heaviestPlatformKg` | The heaviest vehicle it may drop on a platform, kilograms (9000). |
 | `holdComps` | Other mods' comps, by full type name, whose held vehicles are its hold; read by name, so no reference to that mod is needed (empty). |
-| `crewRoles` | (Framework 0.855.0) Keys of seats whose people never jump, for a crew station Vehicle Framework sees as a plain seat (empty). The C-130's is `Loadmaster`. |
+| `crewRoles` | Keys of seats whose people never jump, for a crew station Vehicle Framework sees as a plain seat (empty). The C-130's is `Loadmaster`. |
 | `onlyWithStockSetting` | Another author's aircraft: it drops on ours only with the player's setting on (false). |
 | `stockModeComp` | Another author's own airdrop mode, replaced by ours while the setting is on: the comp's full type name (none: ours is offered beside the aircraft's other arrivals). |
 | `stockModeField` | That comp's field holding the mode (`mode`). |
@@ -1361,12 +1354,14 @@ Another author's aircraft with its own airdrop mode, from `mods/PhobosVehicles/M
 
 ## The systems comp
 
-`CompProperties_PhobosVehicleSystems` is the comp that carries a vehicle's systems. **It is built in code from the loadout, never written
-in XML**: [How a vehicle gets its systems](vehicle-systems-modding.md#how-a-vehicle-gets-its-systems) says how a vehicle gets one, and
-[A loadout for your vehicle](vehicle-systems-modding.md#a-loadout-for-your-vehicle) how to change what it holds. Its figures
-(`batteryAmpHours`, `alternatorAmps`, `engineHeatAtFullLoad` and the rest) are what the player sees in Vehicle Framework's per-vehicle
-settings window: see [Tuning in Vehicle Framework's window](vehicle-systems-modding.md#tuning-in-vehicle-frameworks-window). The other
-fields (`loadout`, `systems`, `roleKeys`, `addedKeys` and so on) are filled in by the service and mean nothing in XML.
+`CompProperties_PhobosVehicleSystems` carries a vehicle's systems. **It is built in code from the loadout, never written in XML.**
+
+- How a vehicle gets one: [How a vehicle gets its systems](vehicle-systems-modding.md#how-a-vehicle-gets-its-systems).
+- How to change what it holds: [A loadout for your vehicle](vehicle-systems-modding.md#a-loadout-for-your-vehicle).
+- Its figures (`batteryAmpHours`, `alternatorAmps`, `engineHeatAtFullLoad` and the rest) are what the player sees in Vehicle
+  Framework's per-vehicle settings window: see
+  [Tuning in Vehicle Framework's window](vehicle-systems-modding.md#tuning-in-vehicle-frameworks-window).
+- The other fields (`loadout`, `systems`, `roleKeys`, `addedKeys` and so on) mean nothing in XML.
 
 ## Work vehicles
 
@@ -1381,12 +1376,10 @@ names no comp class, and its comp is abstract. Use `CompProperties_PhobosSurveyT
 every field below.
 
 - **Give the vehicle `Phobos_RigStability` and `Phobos_RigControl`** in `vehicleStats` (both start at 1) and list them in the
-  `categories` of the outriggers and the valves or wiring, as the shipped rigs do. Below `stabilityFloor` it will not set up; below
-  `controlFloor` it will not set up; below `workControlFloor` it will not work.
-- **`powerPointDef` makes it a real load on a grid.** The game's power code only takes buildings, so setting up places a small building
-  of ours under it. Use the Framework's `Phobos_PowerPoint` and `Phobos_PowerPointLarge`; left out, it never joins a grid.
-- **Overdrive** is a player switch: the work runs `overdriveFactor` times as fast, burns `overdriveFuelFactor` times the fuel and wears
-  the working parts.
+  `categories` of the outriggers and the valves or wiring, as the shipped rigs do. The floors in the table stop the set-up and the work.
+- **`powerPointDef` makes it a real load on a grid.** Use the Framework's `Phobos_PowerPoint` and `Phobos_PowerPointLarge`; left out,
+  it never joins a grid.
+- **Overdrive** is a player switch: faster work for more fuel and wear on the working parts.
 
 | Field | What it does (default) |
 | --- | --- |
@@ -1465,7 +1458,7 @@ Every field of [the shared rig fields](#shared-fields-of-the-set-up-rigs), and:
 ### Survey truck
 
 A truck that sets up and finds deep resources as the game's ground-penetrating and long-range scanners do, on a colonist's Intellectual
-work, ten times as fast (the owner's order of magnitude). Each find on a map slows the next.
+work, ten times as fast. Each find on a map slows the next.
 
 - **Needs** `Phobos_ScanRate` (starts at 1). Upgrades set `Phobos_SurveyLongRange`, `Phobos_SurveyFastFactor` (the faster array) and
   `Phobos_BatteryCapacity` (runs the console on its battery with the engine off; 0 to start).
@@ -1507,7 +1500,7 @@ Every field of [the shared rig fields](#shared-fields-of-the-set-up-rigs), and:
 | --- | --- |
 | `mtbDays`, `guaranteedDays` | Mean days between finds, and the days after which one is certain (0.3 and 0.6: a tenth of the game's scanners). |
 | `longRangeMtbDays`, `longRangeGuaranteedDays` | The same with the long-range sensor (0.4 and 0.8). |
-| `curveStep`, `curveCap` | How much each find on the map slows the next, and the most it can (1.5 and 8; the owner's curve). |
+| `curveStep`, `curveCap` | How much each find on the map slows the next, and the most it can (1.5 and 8). |
 | `consoleWatts` | Watts from a grid for the console (700, authored). |
 | `arrayWatts` | Watts with the fast array fitted and switched on (1000, authored). |
 | `idleFuelPerDay` | Fuel a day with the engine idling for it (8, authored). |
@@ -1517,8 +1510,8 @@ Every field of [the shared rig fields](#shared-fields-of-the-set-up-rigs), and:
 
 ### Generator set
 
-`CompProperties_PhobosGeneratorSet` makes a generator truck: set up beside a grid (or over power conduits) and it feeds the grid from its engine, with a cable end, a battery
-buffer, recovered heat and a service lead to another vehicle.
+`CompProperties_PhobosGeneratorSet` makes a generator truck: set up beside a grid (or over power conduits), it feeds the grid from its
+engine, with a cable end, a battery buffer, recovered heat and a service lead to another vehicle.
 
 - **Needs `Phobos_GeneratorOutput` in `vehicleStats`** (starts at 0): that, not `baseWatts`, is the power it makes. `baseWatts` only
   scales the fuel: full-output fuel follows the watts on offer. Upgrades raise `Phobos_CableReach` (0 to start), `Phobos_GeneratorBuffer`,
@@ -1568,8 +1561,8 @@ From `mods/PhobosVehicles/Defs/Phobos/Vehicles/GeneratorSet/Vehicle_GeneratorSet
 
 ### Tipper
 
-`CompProperties_PhobosTipper` makes a truck that tips its whole load in a fan behind it, or into storage it backs up to, and with its loading grab fitted lifts loose things
-or goods from storage into its cargo. The grab is also the worker of a [gathering run](vehicle-systems-modding.md#gathering-runs).
+`CompProperties_PhobosTipper` makes a truck that tips its whole load in a fan behind it, or into storage it backs up to, and with its
+loading grab fitted lifts loose things or goods from storage into its cargo. The grab is also the worker of a [gathering run](vehicle-systems-modding.md#gathering-runs).
 
 - **Needs `Phobos_TipRate` in `vehicleStats`** (things a second; starts at 0) and `Phobos_RigControl`. The grab needs `Phobos_GrabLift`
   from an upgrade (kilograms; 0 to start, so no grab).
@@ -1593,13 +1586,13 @@ From `mods/PhobosVehicles/Defs/Phobos/Vehicles/Tipper/Vehicle_Tipper.xml`:
 | `controlFloor` | Below this `Phobos_RigControl`, it will not tip or grab (0.5). |
 | `hoistPowerShare` | Share of the engine's rated power the hoist takes while raising a load (0.12, authored). |
 | `grabPowerShare` | The same for the grab lifting (0.08, authored). |
-| `idlePumpShare` | The same while the pump waits for a gathering run's next job (0: the pump's drag is on the engine's ledger since 0.249.0). |
-| `engineDemand` | **No longer read** (0.5); kept so old patches load. |
+| `idlePumpShare` | The same while the pump waits for a gathering run's next job (0). |
+| `engineDemand` | **Not read** (0.5); kept so old patches load. |
 
 ### Research aboard
 
-`CompProperties_PhobosFieldLab` gives a vehicle a laboratory: each able, skilled person in its scientist seats adds to research as at a bench, at half rate while
-it moves. Shipped only on the Seabed Crawler, a submarine (submarine work is on hold by the owner's choice).
+`CompProperties_PhobosFieldLab` gives a vehicle a laboratory: each able, skilled person in its scientist seats adds to research as at a
+bench, at half rate while it moves. Shipped only on the Seabed Crawler, a submarine.
 
 - **The seats come from an upgrade** that adds the `roleKey` role; the same upgrade sets `Phobos_FieldLabFactor` (the research multiplier)
   and `Phobos_FieldLabGrade`, which decides which projects it can take on (both 0 to start).
@@ -1640,11 +1633,10 @@ These comps go on **buildings** (a `ThingDef`'s `comps`), not on vehicles.
 
 ### Loading chute
 
-`CompProperties_PhobosLoadingChute` makes a one-cell storage building whose goods drop into the cargo of a vehicle of its side parked across its spout, the cell it faces. Belts and
-haulers fill it as any storage.
+`CompProperties_PhobosLoadingChute` makes a one-cell storage building whose goods drop into the cargo of a vehicle of its side parked
+across its spout, the cell it faces. Belts and haulers fill it as any storage.
 
-- **The building must be a `Building_Storage` with `tickerType` Rare** and `rotatable` true: the comp works on the rare tick, and the spout is
-  the facing cell.
+- **The building must be a `Building_Storage` with `tickerType` Rare** and `rotatable` true.
 
 From `mods/PhobosVehicles/Defs/Phobos/Vehicles/BulkBunker/LoadingChute.xml`, trimmed:
 
@@ -1670,8 +1662,8 @@ From `mods/PhobosVehicles/Defs/Phobos/Vehicles/BulkBunker/LoadingChute.xml`, tri
 
 ### Depot bay
 
-`CompProperties_PhobosDepotBay` makes a building a vehicle's home: one vehicle is assigned to it; parked on the pad in front, it is refuelled with no one attending and mechanics work on it
-faster.
+`CompProperties_PhobosDepotBay` makes a building a vehicle's home: one vehicle is assigned to it; parked on the pad in front, it is
+refuelled with no one attending and mechanics work on it faster.
 
 - **The building needs a `CompProperties_Refuelable`** (the tank the pump draws from; it fills only vehicles burning the fuel its filter
   allows) and, for power, a `CompPowerTrader`; with power off, the pump stops. A `Phobos.Framework.Upgrades.CompProperties_PhobosBuildingUpgrades`
@@ -1713,8 +1705,8 @@ From `Stations.xml`, trimmed:
 
 ### Service yard fuel pump
 
-`CompProperties_PhobosFuelPump` makes a pump with its own tank that fills the vehicles standing in its service yard, emptiest first; with its charging cable fitted (a building
-upgrade), it also charges electric vehicles from the grid.
+`CompProperties_PhobosFuelPump` makes a pump with its own tank that fills the vehicles standing in its service yard, emptiest first;
+with its charging cable fitted (a building upgrade), it also charges electric vehicles from the grid.
 
 - **It works only as yard equipment**: the building needs `PhobosYardEquipmentExtension`, and must stand in or touch a service yard zone
   that has a dyno. It needs a `CompProperties_Refuelable` for its tank and `tickerType` Rare; a `CompPowerTrader` is optional (without one
@@ -1731,8 +1723,8 @@ upgrade), it also charges electric vehicles from the grid.
 ### Flight over the map
 
 `CompProperties_PhobosFlight` gives a Vehicle Framework aircraft our own flight over a map: it takes off, flies, circles, hovers and lands
-there, rolls along a strip when too heavy to lift straight up, and (if it hovers) works fast ropes, a rescue hoist and a sling. It stays an
-ordinary Vehicle Framework vehicle on the cell beneath it. In play: [Aircraft and sling loads](player-guide/aircraft-and-sling-loads.md).
+there, rolls along a strip when too heavy to lift straight up, and (if it hovers) works fast ropes, a rescue hoist and a sling. In play:
+[Aircraft and sling loads](player-guide/aircraft-and-sling-loads.md).
 
 - **Engine loads come from its flight profile.** For a hover check and fuel that follow our flight, replace the profile's `reader` with
   `Phobos.VehicleSystems.PhaseReader_OwnFlight` and give it the phases the Osprey's patch lists (`Hover`, `Forward`, `TakeoffRoll`,
@@ -1741,7 +1733,7 @@ ordinary Vehicle Framework vehicle on the cell beneath it. In play: [Aircraft an
 - **An aeroplane** sets `canHover` false and `maxTakeoffKilograms`: it rolls to take off and land, circles where a rotorcraft would hold,
   and never slings, hoists or ropes.
 - **Another author's helicopter**: set `onlyWithStockSetting` true, so it flies as its author made it unless the player turns on
-  "Stock helicopters fly over the map". `onlyInDrops` is for another author's aeroplane given our airdrop (see [Airdrops](#airdrops)).
+  **Stock helicopters fly over the map**. `onlyInDrops` is for another author's aeroplane given our airdrop (see [Airdrops](#airdrops)).
 - **The game refuses bad figures at load**: speeds and times must be positive, `fullRollCells` no shorter than `shortestRollCells`,
   `workHeightMetres` no higher than `flightHeightMetres`, and `orbitRadiusCells` no tighter than it can turn at its circling speed.
 - It also gets [rounds between places](#rounds-between-places) by itself.
@@ -1800,7 +1792,7 @@ The Osprey's (`Patches/Osprey/Flight_Osprey.xml`) is the rotorcraft example, wit
 | `hoistEmptyMetresPerSecond` | Hoist speed with the hook empty (1.2). |
 | `hoistHookSeconds` | Seconds to strap a person in (10, authored). |
 | `hoistReachCells` | How far from the hoist's foot it reaches someone on the ground (3, authored). |
-| `onlyWithStockSetting` | Idle unless the player's "Stock helicopters fly over the map" is on: for another author's helicopter (false). |
+| `onlyWithStockSetting` | Idle unless the player's **Stock helicopters fly over the map** is on: for another author's helicopter (false). |
 | `onlyInDrops` | Flies on our flight only on a parachute drop pass: for another author's aeroplane given our airdrop (false). |
 | `flightSound` | Its sound in the air (left out: its Def's Vehicle Framework launch sound, if any). |
 | `cabinSound` | Sound inside it while the player follows it on the world map (none). |
@@ -1817,10 +1809,10 @@ fields.
 
 ### Propellers
 
-`CompProperties_PhobosPropellers` draws an aeroplane's propellers from straight above, as thin bars across the nacelles' noses: still while they stand, a see-through blur
-while they turn, after our flight's spin-up and run-down. Vehicle Framework's own propeller overlay turns a disc, which suits rotors only.
+`CompProperties_PhobosPropellers` draws an aeroplane's propellers from straight above, as thin bars across the nacelles' noses: still
+while they stand, a see-through blur while they turn. Vehicle Framework's own propeller overlay turns a disc, which suits rotors only.
 
-- Needs `CompProperties_PhobosFlight` for the spin; without it they stay still.
+- **Needs `CompProperties_PhobosFlight` for the spin**; without it they stay still.
 
 From `mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/Vehicle_C27J.xml`:
 
@@ -1846,9 +1838,9 @@ From `mods/PhobosVehicles/Defs/Phobos/Vehicles/C27J/Vehicle_C27J.xml`:
 
 ### Tiltrotor nacelles
 
-`CompProperties_PhobosTiltrotor` draws a tiltrotor's nacelles and rotors: the nacelles tip from upright to forward with our flight's speed (and through Vehicle
-Framework's own take-off and landing), and each rotor is still blades with the engines off and a spinning disc with them on.
-Presentation only.
+`CompProperties_PhobosTiltrotor` draws a tiltrotor's nacelles and rotors: the nacelles tip from upright to forward with our flight's
+speed (and through Vehicle Framework's own take-off and landing), and each rotor is still blades with the engines off and a spinning
+disc with them on. Presentation only.
 
 - **Pictures are found by name**: `<nacellePath><angle><suffix>` for each angle (`Osprey_Nacelle0`, `Osprey_Nacelle30`...), each with
   its paint mask beside it (Vehicle Framework's `m` suffix), and `<nacellePath><angle>Damage<Left|Right>` for the damage marks.
@@ -1898,8 +1890,9 @@ From `mods/PhobosVehicles/Defs/Phobos/Vehicles/Osprey/Vehicle_Osprey.xml`, trimm
 
 ### Fire-fighting tank
 
-`CompProperties_PhobosFireTank` gives an aircraft a roll-on tank: on the ground, a colonist pumps it full from open water within reach; in the air, a water drop pass
-empties it along a line and puts out the fires beneath. In play: [Fighting a fire from the air](player-guide/air-drops-and-rescue.md#fighting-a-fire-from-the-air).
+`CompProperties_PhobosFireTank` gives an aircraft a roll-on tank: on the ground, a colonist pumps it full from open water within
+reach; in the air, a water drop pass empties it along a line and puts out the fires beneath. In play:
+[Fighting a fire from the air](player-guide/air-drops-and-rescue.md#fighting-a-fire-from-the-air).
 
 - **Its size is the stat `Phobos_FireTankLitres`**, which an upgrade node raises; at 0 (the start) the comp does nothing.
 - **The drop pass is our flight's**: the aircraft needs `CompProperties_PhobosFlight`.
@@ -1933,8 +1926,8 @@ upgrade raises `Phobos_Countermeasures`, as on the C-27J. **Write the avionics, 
 
 ### Raiders by air
 
-`PhobosRaiderAircraftExtension` on a VehicleDef lets raiders arrive aboard it, with the player's "Raiders arrive by air" setting on: it
-comes in over the edge, puts them down and leaves the way it came. Up to three aircraft a raid; whoever does not fit walks in.
+`PhobosRaiderAircraftExtension` on a VehicleDef lets raiders arrive aboard it, with the player's setting **Raiders arrive by air** on:
+it comes in over the edge, puts them down and leaves the way it came. Up to three aircraft a raid; whoever does not fit walks in.
 
 - **The aircraft needs `CompProperties_PhobosFlight`.** One that cannot hover also needs `PhobosAirdropExtension` (not marked
   `onlyWithStockSetting`), so it can drop its raiders by parachute.
@@ -1960,8 +1953,8 @@ From `mods/PhobosVehicles/Patches/Osprey/Flight_Osprey.xml`:
 
 ### Side guns
 
-`PhobosSideGunExtension` on a `VehicleTurretDef` marks a side-firing gun: an aircraft with one fitted circles toward the gun's side, as a
-gunship flies its pylon turn, so the gun faces the circle's centre. Its arc is the turret's own (`angleRestricted`). Shipped on the
+`PhobosSideGunExtension` on a `VehicleTurretDef` marks a side-firing gun: an aircraft with one fitted circles toward the gun's side,
+so the gun faces the circle's centre. Its arc is the turret's own (`angleRestricted`). Shipped on the
 C-27J's gun kit (`Turrets_C27J.xml`).
 
 ```xml
@@ -1978,15 +1971,15 @@ C-27J's gun kit (`Turrets_C27J.xml`).
 
 ## Remote control and routes
 
-None of these comps take figures, and **the Framework gives them out by itself** (see the table at the top): a modder's work is to keep
-the land loadout's `RemoteKitMount` and `RouteKitMount` parts, which the default land loadouts already append. The figures live in
+None of these comps take figures, and **the Framework gives them out by itself**: a modder's work is to keep the land loadout's
+`RemoteKitMount` and `RouteKitMount` parts, which the default land loadouts already append. The figures live in
 `PhobosRemoteControlRulesDef`. How it plays: [Vehicles on the road](player-guide/convoys-and-remote.md#driven-from-a-station).
 
 ### Remote control
 
-`CompProperties_PhobosRemoteControl` lets a vehicle be driven from afar: its **Drive from a station** button, the lost-link choice (hold,
-come back, carry on) and the letters. **It needs a source**: D'thorga Radio Framework's stations and its remote control kit fitting, which
-goes on the `RemoteKitMount` part. The route kit uses its lost-link choice too. No fields.
+`CompProperties_PhobosRemoteControl` lets a vehicle be driven from afar: its **Drive from a station** button and the lost-link choice
+(hold, come back, carry on), which the route kit uses too. **It needs a source**: D'thorga Radio Framework's stations and its remote
+control kit fitting, which goes on the `RemoteKitMount` part. No fields.
 
 ### Mech link
 
@@ -2001,9 +1994,8 @@ route kit fitting is on its `RouteKitMount` part. No fields.
 
 ### Supply runs
 
-`CompProperties_PhobosSupplyRun` gives a land vehicle a supply run: a round of stops on the world map (depots, open ground, the player's
-colonies), driven again and again with a driver, or with nobody by its route kit. With D'thorga Radio Framework a crewless run answers to
-radio reach. **Added by the Framework** to every land vehicle that can take the route kit; another mod's vehicle without that part may name
+`CompProperties_PhobosSupplyRun` gives a land vehicle a supply run: a round of stops on the world map, driven again and again with a
+driver, or with nobody by its route kit. With D'thorga Radio Framework a crewless run answers to radio reach. **Added by the Framework** to every land vehicle that can take the route kit; another mod's vehicle without that part may name
 it in its comps. No fields.
 
 ```xml
@@ -2013,8 +2005,8 @@ it in its comps. No fields.
 ### Remote guns
 
 `PhobosRemoteGunExtension` on a `VehicleTurretDef` marks a remote weapon station: on any vehicle, kit or not, it fires only while a radio
-station's operator has the vehicle's picture, or with the player's setting "Remote guns fire on their own" on. **Without D'thorga Radio
-Framework there is no picture**, so it fires only with that setting. A turret without the marker keeps its own way. No fields.
+station's operator has the vehicle's picture, or with the player's setting **Remote guns fire on their own** on. **Without D'thorga Radio
+Framework there is no picture**, so it fires only with that setting. No fields.
 
 From `mods/PhobosVehicles/Defs/Phobos/Vehicles/Turrets_RemoteWeaponStation.xml`:
 
@@ -2029,8 +2021,8 @@ From `mods/PhobosVehicles/Defs/Phobos/Vehicles/Turrets_RemoteWeaponStation.xml`:
 ### Bay trips
 
 `CompProperties_PhobosBayTrip` lets a land vehicle be taken to a [dyno bay](#dyno-bay) for repair without being told, towed by a winch
-truck or pushed if it cannot drive, and put away afterwards. The player's settings and the vehicle's own switch on the Fleet board decide
-whether it goes. **Added by the Framework** to every land vehicle with a loadout, trailers apart. No fields. In play:
+truck or pushed if it cannot drive, and put away afterwards. **Added by the Framework** to every land vehicle with a loadout, trailers
+apart. No fields. In play:
 [Trips to the dyno bay](player-guide/fleet-and-yard.md#trips-to-the-dyno-bay).
 
 ### Fire-fighting
@@ -2056,7 +2048,7 @@ From `mods/PhobosVehicles/Defs/Phobos/Vehicles/BulkTanker/UpgradeTree_BulkTanker
 
 ### Hulls
 
-`CompProperties_PhobosHull` makes a vehicle's frame (its `VehicleBuildDef`) a hull: with the setting "Destroyed vehicles leave a hull" on,
+`CompProperties_PhobosHull` makes a vehicle's frame (its `VehicleBuildDef`) a hull: with the setting **Destroyed vehicles leave a hull** on,
 a destroyed vehicle leaves its frame where it fell, and taking it apart gives salvaged parts, not materials. **Added by the Framework** to
 every `VehicleBuildDef`. No fields.
 
@@ -2066,8 +2058,7 @@ every `VehicleBuildDef`. No fields.
 
 Smoke dischargers are Vehicle Framework fixed (`Static`) turrets, one bank a side under one `groupKey`, so one button fires both.
 `PhobosSmokeDischargerExtension` on the turret Def marks them as ours: the vehicle then gets `CompProperties_PhobosSmoke` by itself, which
-gives the **Pop smoke when hit** switch and lets other factions' trucks pop smoke too (Vehicle Framework never fires a fixed turret for
-anyone but the player).
+gives the **Pop smoke when hit** switch and lets other factions' trucks pop smoke too.
 
 - The marker counts on the vehicle's own turrets or on any turret its upgrade tree fits (`TurretUpgrade`).
 - **`PhobosTurret_SmokeDischarger` is D'thorga Vehicles'**, not the Framework's: to reuse it, depend on D'thorga Vehicles; otherwise write
@@ -2096,8 +2087,8 @@ From `mods/PhobosVehicles/Defs/Phobos/Vehicles/Turrets_SmokeDischargers.xml`, tr
 
 ### Upgrade research (retired)
 
-`PhobosEnforceUpgradeResearch` **does nothing** since Framework 0.137.2: Vehicle Framework enforces the research on every upgrade tree's
-nodes itself (since 1.7.2537). It is kept so older trees that name it still load. **Leave it out.** See
+`PhobosEnforceUpgradeResearch` **does nothing**: Vehicle Framework enforces the research on every upgrade tree's nodes itself. It is
+kept so older trees that name it still load. **Leave it out.** See
 [the authors' override contract](development/vehicle-author-overrides.md).
 
 ## Sounds
@@ -2169,7 +2160,7 @@ From `Vehicle_DrillRig.xml`:
 
 ## Listening and sonar
 
-Submarine work is on hold by the owner's choice; these are shipped only on the Seabed Crawler. In play:
+Shipped only on the Seabed Crawler. In play:
 [Listening and sonar](player-guide/submarines.md#listening-and-sonar); the boat itself is under
 [Submersibles](vehicle-systems-modding.md#submersibles).
 

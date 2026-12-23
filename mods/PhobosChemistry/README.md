@@ -13,67 +13,79 @@ Version 0.27.0, built 22 December 2026 for House D'thorga.
 
 - **Needs D'thorga Framework** (0.777.0 or later), loaded before it. **RimWorld 1.7 only.**
 - **The lime kiln stands alone and needs no electricity.** The other four are one chain: none of them is worth building by itself.
-- **The kiln's carbon dioxide is the urea works' feed**, and only its blower draws it off, which does need electricity. A works
-  with no working kiln makes no urea.
+- **A works with no working kiln makes no urea**: the kiln's carbon dioxide is the urea works' feed, and only its blower, which
+  needs electricity, draws it off.
 - **A cold works takes about half a day to come to its best.** Switching it off each night wastes it: use **banked** and
   **idling**.
+- **A fuel tank or cold sphere pulls its goods off the floor as soon as it is built**, leaving 25 about the colony. Set **Leave out**
+  in its window before building one beside generators you refuel by hand; switch **Keep by levels** off to leave it alone. The
+  bulk silo does the same with stone and lime.
+- **Tanks leak and burn, always; there is no setting.** Below half its hit points a tank leaks until it is repaired, and the
+  **Tank leaking** alert names it. **A fuel tank destroyed with fuel in it bursts into flame**, about 9 cells round when full:
+  keep the tank farm in the home area, away from the colony, and spaced apart.
+
+The rest are below, by part. The steps and figures for each are in the player guide's [Chemistry
+chapter](../../docs/player-guide/chemistry.md).
+
+### The works
+
 - **The hydrogen cell sets the pace.** More of the others gains nothing until it has its second stack.
-- **The hottest parts can be mended only once they are cold.** The machine's window says which, and an alert names a machine that
-  is badly worn and still hot.
-- **Every gas and every liquid has its own pipe**, as the game has one conduit for power: a hydrogen pipe, a chemfuel pipe and so
-  on, each in its colour, under one button each in the Chemistry tab (pipe, pipe under the floor, valve). A pipe joins only its own
-  good's pipes and machines, so **pipes of different goods may run side by side or cross**, and nothing is refused for what it would
-  join. **Pipes laid before 0.24.0 turn into the pipe of what they carried** when the save is played; one that carried nothing is
-  taken up and its steel left where it lay.
+- **The hottest parts can be mended only once they are cold.** The machine's window says which.
 - **Parts wear** by default. To play without it, switch off **Parts of working machines wear** (D'thorga Framework's settings,
   General page).
 - **Quicklime and urea are for D'thorga Farming's fields.** Without that mod they are goods to sell. Rain spoils both: store them
   under a roof.
 - **With Dubs Bad Hygiene, the hydrogen cell needs plumbing** joined to a water tower. Without it, it has a shallow well of its
   own.
-- **With D'thorga Signals and Society, the launch silo needs propellant**: 40 kg of rocket kerosene and 100 kg of liquid oxygen a launch,
-  from the kerosene still and the cryogenic air plant. Without this mod the rocket needs none. **Pipe it from the tank farm**: a pipe from a fuel tank
-  and one from a cold sphere, against any side of the silo, and it fills itself again after every launch.
+
+### Pipes
+
+- **Every gas and every liquid has its own pipe**, under one button each in the Chemistry tab. A pipe joins only its own good's
+  pipes and machines, so **pipes of different goods may run side by side or cross**.
+- **Pipes laid before 0.24.0 turn into the pipe of what they carried** when the save is played; one that carried nothing is
+  taken up and its steel left where it lay.
+
+### Propellants, tanks and silos
+
+- **With D'thorga Signals and Society, the launch silo needs propellant**: 40 kg of rocket kerosene and 100 kg of liquid oxygen a
+  launch. Without this mod the rocket needs none. **Pipe it from the tank farm**: a pipe from a fuel tank and one from a cold
+  sphere, against any side of the silo, and it fills itself again after every launch.
 - **Liquid oxygen boils away**, 1.5 % a day in its flasks: make it near the time it is needed. In the silo's tank it keeps, and in a
   **cold sphere** it loses 0.2 % a day.
-- **A cold sphere holds oxygen or ammonia, never both**: choose under **Keep for** in its window (oxygen to start). Ammonia comes and
-  goes by the ammonia pipe alone. **It is poisonous if the sphere is holed, destroyed or let out**: build it away from bedrooms.
-- **A fuel tank or cold sphere pulls its goods off the floor as soon as it is built**, leaving 25 about the colony. Set **Leave out**
-  in its window before building one beside generators you refuel by hand; switch **Keep by levels** off to leave it alone.
-- **A tank holds one good at a time**: a fuel tank of rocket kerosene takes no chemfuel until it is empty. **A pipe of each liquid** fills them from the kerosene still, the crude column
-  and the cryogenic air plant; a tank beside a pipe of something it cannot keep does not join it.
-- **Tanks leak and burn, always; there is no setting.** Below half its hit points a tank leaks until it is repaired: a fuel tank
-  spills fuel puddles that can catch, a cold sphere vents oxygen that makes fires near it fiercer. Its inspect text says how fast,
-  and the **Tank leaking** alert names it. **A fuel tank destroyed with fuel in it bursts into flame**, about 9 cells round when
-  full: keep the tank farm in the home area, away from the colony, and spaced apart.
-- **The heated asphalt tank needs power all the time** (with Rimefeller only): about 2 kW while it warms, about 1.6 kW to hold it
-  hot. **Without power it cools over days, and below 100 °C nothing can be drawn off** until it is warm again, which takes about
-  twelve days for a full tank. Its inspect text says how long. **D'thorga Framework's setting "Heaters in heated tanks and pipes"** makes its
-  heater (and the heated pipe's cable) up to five times as strong (10 kW): a full tank then warms in about two days, and still draws about 1.6 kW once hot. Holed, it leaks slowly while hot and the spill sets hard.
-- **The heated asphalt pipe needs power too** (with Rimefeller only): about 45 W a length once warm, drawn through the crude column
-  and the tanks it joins, but only for what the working column's spare heat does not give: a line from a working column usually
-  draws nothing. **A new line takes about ten hours to warm before asphalt runs, and without power it sets solid in about
-  eight**: nothing runs along it until it is powered and warm again, which it does by itself. Keep the column's and the tank's power
-  steady. A line holds about 2 kg of asphalt a length and fills before any reaches the tank; a length broken while it runs spills it.
-  The heat the tank and the line lose warms the rooms they are in.
-- **Generator halls burn asphalt** (with Rimefeller only), by hand as blocks or from a heated asphalt pipe laid against any side, counted
-  by its heat: a column at full firing keeps nearly four large halls running.
-- **The lime kiln's oil burner** (an upgrade, with Rimefeller only) fires it on asphalt from a heated pipe, about 11 kg a day, with no
-  wood. It takes asphalt only once fitted.
-- **The bulk silo holds one dry good at a time**: quicklime, urea, or limestone or marble as blocks or chunks. What goes in as blocks
-  comes out as blocks. **It pulls stone and lime off the floor as soon as it is built**, leaving 25 about the colony, as the tanks do.
-  What the colony runs short of is carried straight to a lime kiln that wants it.
-- **The crude column needs Rimefeller**, and is not there without it. It takes crude from Rimefeller's oil pipeline and gives chemfuel
-  back to it; **Rimefeller's own refinery is untouched**, and both can work on one pipeline.
-- **A fuel tank on Rimefeller's pipeline evens out with Rimefeller's own tanks** (with Rimefeller only): lay a Rimefeller pipe to it,
-  and choose in the tank's window under **Pipeline**: **Even out** (as it starts) takes while they are fuller and gives while they
-  run low, **Overflow** keeps only what they have no room for, **Only give** never takes; all within its **Fill to** and **Keep at
-  least** levels. **An empty tank fills with chemfuel from the pipeline**: untick chemfuel in its window, or keep the pipe
-  away, to keep it for rocket kerosene. A tank of rocket kerosene keeps apart. **Rimefeller's machines draw only on Rimefeller's
-  tanks**, so keep at least one of them on the pipeline.
-- **The column's gas is flared when no bottled gas pipe takes it**, and the column goes on working.
+- **A cold sphere holds oxygen or ammonia, never both**: choose under **Keep for** in its window (oxygen to start). **Ammonia is
+  poisonous if the sphere is holed, destroyed or let out**: build it away from bedrooms.
+- **A tank holds one good at a time**: a fuel tank of rocket kerosene takes no chemfuel until it is empty.
+- **The bulk silo holds one dry good at a time**: quicklime, urea, or limestone or marble as blocks or chunks.
+
+### With Rimefeller only
+
+- **The crude column needs Rimefeller**, and is not there without it. It takes crude from Rimefeller's oil pipeline and gives
+  chemfuel back to it; **Rimefeller's own refinery is untouched**, and both can work on one pipeline.
+- **The column's gas is flared when no bottled gas pipe takes it.**
 - **The column's firing goes up to double**, for twice the crude and power, **and to triple once its taller column upgrade is fitted**.
   **Half saves power but makes little kerosene.**
+- **A fuel tank on Rimefeller's pipeline evens out with Rimefeller's own tanks**: lay a Rimefeller pipe to it, and choose in the
+  tank's window under **Pipeline**, all within its **Fill to** and **Keep at least** levels:
+  - **Even out** (as it starts) takes while they are fuller and gives while they run low.
+  - **Overflow** keeps only what they have no room for.
+  - **Only give** never takes.
+- **An empty tank fills with chemfuel from the pipeline**: untick chemfuel in its window, or keep the pipe away, to keep it for
+  rocket kerosene.
+- **Rimefeller's machines draw only on Rimefeller's tanks**, so keep at least one of them on the pipeline.
+- **The heated asphalt tank needs power all the time**: about 2 kW while it warms, about 1.6 kW to hold it hot. **Without power it
+  cools over days, and below 100 °C nothing can be drawn off** until it is warm again, about twelve days for a full tank.
+  **D'thorga Framework's setting "Heaters in heated tanks and pipes"** makes its heater (and the heated pipe's cable) up to five
+  times as strong (10 kW): a full tank then warms in about two days.
+- **The heated asphalt pipe needs power too**: about 45 W a length once warm, though a line from a working column usually draws
+  nothing. **A new line takes about ten hours to warm before asphalt runs, and without power it sets solid in about eight**;
+  powered again, it warms and runs by itself. Keep the column's and the tank's power steady.
+- **Generator halls burn asphalt**, as blocks by hand or from a heated asphalt pipe laid against any side: a column at full firing
+  keeps nearly four large halls running.
+- **The lime kiln's oil burner** (an upgrade) fires it on asphalt from a heated pipe, about 11 kg a day, with no wood. It takes
+  asphalt only once fitted.
+
+### Adding and removing it
+
 - **Safe to add to a running colony.**
 - **Removing it** takes its machines, pipes, holders and tanks and all that is in them. Quicklime and urea stay, as they are D'thorga
   Framework's. Every mod's steps are in [Removing a mod](../../docs/player-guide/getting-started.md#removing-a-mod).
@@ -122,9 +134,12 @@ the US Bureau of Mines), and so is the speed of making ammonia over iron. The si
 and a few speeds with no published figure are ours. Every one is named, with its source or the word "authored", in
 [the design record](../../docs/development/building-systems.md#where-the-figures-come-from).
 
-**What we made simpler:** each vessel has one heat all through, gases are ideal, gas flows down a pipe at once, and a hydrogen
-leak, or the small ammonia leak at a worn converter, harms nobody yet. Chemfuel is taken as three compounds, one for each cut, and a column's many trays are a few vessels,
-with the trays' work on the heaviest cut and on the nitrogen given as a share held back.
+**What we made simpler:**
+
+- Each vessel has one heat all through, gases are ideal, and gas flows down a pipe at once.
+- A hydrogen leak, or the small ammonia leak at a worn converter, harms nobody.
+- Chemfuel is taken as three compounds, one for each cut.
+- A column's many trays are a few vessels, with the trays' work on the heaviest cut and on the nitrogen given as a share held back.
 
 ## Settings
 

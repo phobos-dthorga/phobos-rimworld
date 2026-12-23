@@ -1,19 +1,22 @@
 # Vehicle systems for modders
 
-How to give your Vehicle Framework vehicles their own batteries, coolant, air brakes or anything else, and how to add systems of
-your own, with D'thorga Framework's vehicle systems (RimWorld 1.7). Everything is XML; C# only when you want a new kind of
-input, condition or effect. **Not yet tested in game**: the schema may change before the first public release, and this page will
-say so when it does.
+**How to give your Vehicle Framework vehicles their own batteries, coolant, air brakes or anything else, and how to add systems of
+your own, with D'thorga Framework's vehicle systems (RimWorld 1.7).** Everything is XML; C# only when you want a new kind of
+input, condition or effect. The schema may change before the first public release, and this page will say so when it does.
 
-**What this page covers (28 Nov 2026):** the systems schema, checked against Framework 0.369.0: every input, condition and effect
-class has a row in its table, and the vehicle systems' own Defs (fittings, tunes, grades, families, fit sets, the rules Defs, bills,
-schematics, shaft loads, contracts and visits) have sections, all written from the code and the shipped XML. **The vehicle features**
-(cabins, camps, hitches and trailers, the sling, litters, work rigs, aircraft, remote control and the rest) **are on their own page**:
-[vehicle features for modders](vehicle-features-modding.md). **Every loadout field** has a row under [Loadout fields](#loadout-fields), and its nested blocks are covered where they are explained. For every field of every class, see the reference site's
-[XML types](https://phobos-dthorga.github.io/phobos-rimworld/xml-types.html) page, rebuilt from the code on every change; the shipped
-Defs under `mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/` show them in use, and
-[the authors' override contract](development/vehicle-author-overrides.md) describes one of them. **Parts bills**
-(what a vehicle is built from, by role) are core Framework services, on [D'thorga Framework for modders](framework-modding.md#parts-bills).
+**What this page covers:**
+
+- **Here**: the systems schema (every input, condition and effect class has a row in its table) and the vehicle systems' own Defs:
+  fittings, tunes, grades, families, fit sets, the rules Defs, bills, schematics, shaft loads, contracts and visits.
+  **Every loadout field** has a row under [Loadout fields](#loadout-fields).
+- **The vehicle features** (cabins, camps, hitches and trailers, the sling, litters, work rigs, aircraft, remote control and the
+  rest): [vehicle features for modders](vehicle-features-modding.md).
+- **Every field of every class**: the reference site's
+  [XML types](https://phobos-dthorga.github.io/phobos-rimworld/xml-types.html) page, rebuilt from the code on every change.
+- **The fields in use**: the shipped Defs under `mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/`;
+  [the authors' override contract](development/vehicle-author-overrides.md) describes one of them.
+- **Parts bills** (what a vehicle is built from, by role): core Framework services, on
+  [D'thorga Framework for modders](framework-modding.md#parts-bills).
 
 ## Read this first (gotchas)
 
@@ -21,8 +24,8 @@ Defs under `mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framew
   loadout to give a vehicle different figures or different systems. A vehicle you name beats a whole mod, which beats a match by
   effect.
 - **Parts are appended, never reordered.** Vehicle Framework saves a vehicle's parts as healths in order. The service appends its
-  parts after the vehicle's own and drops saved extras on load, so a design may lose or gain appended parts between versions, but
-  **never insert or reorder parts in your own vehicle's list** for this.
+  parts after the vehicle's own and drops saved extras on load, so a design may lose or gain appended parts between versions.
+  **Never insert or reorder parts in your own vehicle's list.**
 - **Load after D'thorga Framework**, and put your loadouts in an `IfModActive` folder if they name another mod's vehicles.
 - **Check your files offline**: download [`check-vehicle-schemas.py`](https://phobos-dthorga.github.io/phobos-rimworld/check-vehicle-schemas.py) and run `python check-vehicle-schemas.py --mod
   "<your mod's folder>"` (Python 3.9 or newer; it finds the installed D'thorga Framework itself). It resolves inheritance like the
@@ -41,8 +44,7 @@ flowchart LR
     Comp --> Tick["Every 250 ticks and on the vehicle's events:<br/>flows move quantities, stages apply effects"]
 ```
 
-This happens while Defs load, before Vehicle Framework resolves the design, so Vehicle Framework builds the appended parts'
-hitboxes itself. The settings window lets the player switch vehicles, kinds and systems off.
+This happens while Defs load. The settings window lets the player switch vehicles, kinds and systems off.
 
 ## A loadout for your vehicle
 
@@ -75,8 +77,8 @@ The smallest useful loadout inherits a default and changes figures. This gives `
 </Phobos.VehicleSystems.PhobosVehicleLoadoutDef>
 ```
 
-Without `Inherit="False"` a list adds to the parent's; with it, it replaces it. To exclude a vehicle entirely, give it a
-`Vehicle`-priority loadout with no systems (D'thorga Vehicles did this for steam locomotives until they got a boiler).
+Without `Inherit="False"` a list adds to the parent's; with it, it replaces it. **To exclude a vehicle entirely**, give it a
+`Vehicle`-priority loadout with no systems.
 
 ### Loadout fields
 
@@ -85,38 +87,47 @@ Without `Inherit="False"` a list adds to the parent's; with it, it replaces it. 
 | `priority` | `Vehicle`, `Mod`, `Effect` (the defaults) or `Default`. Among equals the higher `rank` wins, then the last loaded, with a warning in the log. |
 | `rank` | A whole number (default 0) that breaks ties within a priority: the shipped tracked loadout has 1, so it beats the light, medium and heavy ones. |
 | `kind` | The settings window's group: `CombustionLand`, `CombustionHeavy`, `CombustionTracked`, `Boat`, `Aircraft`, or your own word. |
-| `selector` | Which vehicles. Every condition given must hold: `vehicleDefs`, `packageIds`, `vehicleTypes` (Land, Sea, Air, Universal), `thingClasses` (the design's code class, or a class it is built on, by full name: how the shipped aircraft loadouts find every aircraft of a flight framework without naming each one), `fuelled`, `electricPowered`, `flies` (each `Yes`, `No` or `Any`), `trailer` (a design with `CompProperties_PhobosTrailer`; **`No` unless given**, so a loadout claims a trailer only with `<trailer>Yes</trailer>` or `Any`), `campDeck` and `campSide` (a trailer whose trailer comp has that camp setting on; `Any` unless given), `fuelTypes`, `excludeFuelTypes`, `massMin`, `massMax`, `partTags`, `partKeySuffixes` (a part key ends in one of them, as tracks end in `Track`). |
-| `cabin` | `closed` (default true): whether the vehicles have a closed cab that shelters everyone aboard (the Cabin system gives it a temperature). `climateControl` (false): the cab has automatic climate control fitted, which holds it near a set temperature (see [Climate control](#climate-control)). A vehicle overrides either with a `Phobos.VehicleSystems.PhobosVehicleCabinExtension` on its VehicleDef (`closed` false for motorcycles and open boats). Since Framework 0.268.0, a ground vehicle whose author marked every seat exposed counts as open unless an extension says otherwise; aircraft are left out, as their exposed seats sit under a canopy. A closed cab gets the glass part. |
-| `glass` | The glass's kind: `Ordinary` (default), `Armoured`, `VisionBlocks`, or `Windscreen` (since 0.268.0): a windscreen alone on an open vehicle, which still gets the glass part, reaches its open front seats with splinters and takes one laminated pane to re-glaze. A VehicleDef's `PhobosFittedEquipmentExtension` sets it for one design. |
-| `empHardening` | What kind of vehicle this is, for EMP and for everything that asks whether it is military: `ByClass` (default: military if a gun is on the design as built, civilian otherwise), `Civilian`, `Military` or `Mechanical`. See [Vehicle class and EMP hardening](#vehicle-class-and-emp-hardening). |
-| `noHitch` | (Framework 0.101.0) The loadout's land vehicles get no hitch, for a design that should never tow (false). A trailer gets none anyway. The shipped trailer loadout sets it. See the features page, [Hitches, couplings and trailers](vehicle-features-modding.md#hitches-couplings-and-trailers). |
+| `selector` | Which vehicles. Every condition given must hold: `vehicleDefs`, `packageIds`, `vehicleTypes` (Land, Sea, Air, Universal), `thingClasses` (the design's code class, or a class it is built on, by full name: it finds every aircraft of a flight framework without naming each one), `fuelled`, `electricPowered`, `flies` (each `Yes`, `No` or `Any`), `trailer` (a design with `CompProperties_PhobosTrailer`; **`No` unless given**, so a loadout claims a trailer only with `<trailer>Yes</trailer>` or `Any`), `campDeck` and `campSide` (a trailer whose trailer comp has that camp setting on; `Any` unless given), `fuelTypes`, `excludeFuelTypes`, `massMin`, `massMax`, `partTags`, `partKeySuffixes` (a part key ends in one of them, as tracks end in `Track`). |
+| `cabin` | `closed` (default true): a closed cab shelters everyone aboard, and the Cabin system gives it a temperature. `climateControl` (false): automatic climate control holds the cab near a set temperature (see [Climate control](#climate-control)). A vehicle overrides either with a `Phobos.VehicleSystems.PhobosVehicleCabinExtension` on its VehicleDef (`closed` false for motorcycles and open boats). A ground vehicle whose author marked every seat exposed counts as open unless an extension says otherwise; aircraft are left out, as their exposed seats sit under a canopy. A closed cab gets the glass part. |
+| `glass` | The glass's kind: `Ordinary` (default), `Armoured`, `VisionBlocks`, or `Windscreen`: a windscreen alone on an open vehicle, which still gets the glass part, reaches its open front seats with splinters and takes one laminated pane to re-glaze. A VehicleDef's `PhobosFittedEquipmentExtension` sets it for one design. |
+| `empHardening` | The vehicle's class, for EMP and for everything that asks whether it is military: `ByClass` (default), `Civilian`, `Military` or `Mechanical`. See [Vehicle class and EMP hardening](#vehicle-class-and-emp-hardening). |
+| `noHitch` | The loadout's land vehicles get no hitch, for a design that should never tow (false). A trailer gets none anyway. The shipped trailer loadout sets it. See the features page, [Hitches, couplings and trailers](vehicle-features-modding.md#hitches-couplings-and-trailers). |
 | `drivetrain` | The engine and drivetrain: a `def` (a `PhobosVehicleDrivetrainDef`) and an optional `set` of overrides (`kilowattsPerTonne`, `drivenShare`, `wheelRadius`, `dragArea`, `kilogramsPerVehicleMass`, `emptyKilograms`, `fuelKilogramsFull`, `idleFuelShare`, `efficiency`). See [Engines and drivetrains](#engines-and-drivetrains). |
 | `flightProfile` | An aircraft's `PhobosVehicleFlightProfileDef`: its phases and what each asks of the engines. |
 | `avionics` | An aircraft's instruments, sensors and defences, and how it looks to an air defence. See [Avionics](#avionics). |
-| `cruise` | (Framework 0.141.0) How the aircraft flies between tiles, in place of its flight profile's own `cruise` block (none: the profile's, and with neither, every leg is flown as its author made it). `designMetres` and `ceilingMetres` are **required, both above 0, the design height no higher than the ceiling** (a config error otherwise): the height its author's speed and fuel rate hold at, and its published service ceiling at its heaviest weight with every engine (above 11,000 m reads as 11,000). `lift` is `Rotor` (default), `Jet` or `Propeller`; `oxygenLineMetres` (3,810 m, 12,500 ft) is the height above which anyone aboard without oxygen keeps it down; `pressurised` (false) means nobody aboard needs oxygen while the canopy holds. Each leg is flown at the design height, brought down by the weight, lost engines or someone without oxygen, and refused where the ground and its clearance stand above what it can climb to. A jet or propeller aircraft flown lower is slower and thirstier; a rotor craft flown higher burns more. It governs only the player's aircraft with the player's **Cruising height between places** setting on (the default) and the full engine model. Shipped: the C-17's (`Mods/C17Globemaster/Defs/Loadouts_C17.xml`, sourced in its comment) and the profiles in `FlightProfiles.xml` (authored). |
-| `engineOutYaw` | (Framework 0.247.0) How hard lopsided thrust pulls the aircraft round with one side's engines out, 0 to 1 (0: none, the default, right where one gearbox or a cross-shaft shares the engines' work, as on helicopters and the Osprey). With the player's **Lopsided thrust unsettles twin jets** setting on (the default), its dodge in the air is multiplied by 1 − `engineOutYaw` × how lopsided the thrust is now, and a player's turbine aircraft whose fuel follows its engines burns 1 + `engineOutYaw` × 0.5 × the same (the 0.5 is authored). Read only with two or more engine roles bound (`Engine1`, `Engine2` and on); where they sit comes from `engineArms` or the engine parts. Shipped figures, all authored: 0.15 on the A-10, Su-25 and Prowler, 0.2 on the C-17 and C-27J, 0.25 on Vanilla Vehicles Expanded's three-thruster pod. |
-| `engineArms` | (Framework 0.255.0) Where each engine sits across the craft, `Engine1` first, for a design whose engine parts do not say, such as thrusters that each cover the whole body (empty: a twin's one each side by its order; with more engines, from where each engine part's hit area sits). Positive one side, negative the other, 0 on the centreline; only the signs and the sizes against each other matter, not the unit. **Give exactly one entry for each engine role the loadout binds** (`Engine1` and on, or the one `Engine`): any other length is a config error naming the loadout, and a design on which a role finds no part is named in the log's vehicle systems problems; either way the list is ignored for that design. `engineOutYaw` and `sideTanks` read it. Shipped: `<li>-1</li><li>1</li><li>0</li>` for Vanilla Vehicles Expanded's three-thruster pod (`Mods/VanillaVehiclesExpanded/Defs/Loadouts_VVE_Aircraft.xml`), its two outer thrusters either side and the third on the centreline. |
-| `sideTanks` | (Framework 0.250.0) A fuel tank each side, each feeding the engines on its side, with a cross-feed between them (false). The vehicle keeps its one fuel figure; this tracks how it is split. A holed tank leaks from one side, picked at random; with the cross-feed shut, that side's engines starve once it runs dry, and the leak stops. The player's vehicle gets a cross-feed button: automatic (the default: the crew opens it when a side runs dry while the other holds fuel, and shuts it once the leak is gone and the tanks are level), open or shut. Refuelling fills the emptier side first; an engine on the centreline draws on both. **Needs a fuelled vehicle and engines on both sides** (`Engine1` and `Engine2` bound, or `engineArms`): with one `Engine` role it does nothing. Any faction's aircraft. Shipped on most of our twin and multi-engined aircraft. |
-| `intakeDebris` | (Framework 0.250.0) How exposed the engines' intakes are to stones and grit off rough ground, 0 (none) to 1 (a low intake close behind the wheels). The shipped aircraft loadout gives 0.5, so **every aircraft loadout inherits 0.5 unless it says otherwise**. It drives grit strikes on take-off and landing and how fast a turbine's compressor fouls. See [Grit in the intakes](#grit-in-the-intakes). |
-| `heldMassComps` | (Framework 0.254.0) Another mod's comps whose held things count as carried weight, by their **full type names, exactly** (namespace included; a subclass does not match). Each must be a comp that holds things (an `IThingHolder`). Everything it holds adds to the weight our engine model works with, as cargo does: a vehicle by its weight in kilograms, a person by their mass, anything else by its mass times its count. Read by name, so your mod needs no reference to the other mod, and a comp a later version drops simply weighs nothing. Shipped: `C17Globemaster.CompC17Airlifter`, the C-17's hold of vehicles (`Mods/C17Globemaster/Defs/Loadouts_C17.xml`), and the C-130's and C-295's `VTOLSupplemental.Roles.CompVehicleBay` and `C130Hercules.CompVehicleBay` (`Mods/C130Hercules/Defs/Loadouts_C130Hercules.xml`). A named hold also shows on the **Hold** tab. If your mod takes a held thing's mass off the cargo room by patching `VehiclePawn.GetStatValue`, the aircraft's heaviest weight is not lowered by it (Framework 0.854.1). |
-| `authorWork` | (Framework 0.740.0) Another mod's comps whose buttons do work our systems must feed. Each entry names the `comp` by its **full type name, exactly**, a `label` for the reason ("the compactor"), the `roles` whose parts must still work, and a `feed` as a fitting's (`quantity` and `atLeast`, `load`, `engineRunning`). While a part of those roles is wrecked, or the feed is short, every button that comp shows is greyed out with the reason; the comp's own code runs unchanged. Read by name, so your mod needs no reference to the other mod. Shipped: `GarbageTruckCompactor.CompTruckCompactor`, Progression: Waste's compactor (`Mods/ProgressionWaste/Defs/Loadouts_GarbageTruck.xml`). |
-| `sling` | (Framework 0.92.0) A helicopter's cargo hook: `ratedKilograms` and `standDownIfActive` (none: no hook). See the features page, [Sling loads](vehicle-features-modding.md#sling-loads). |
+| `cruise` | How the aircraft flies between tiles, in place of its flight profile's own `cruise` block (none: the profile's; with neither, every leg is flown as its author made it). `designMetres` and `ceilingMetres` are **required, both above 0, the design height no higher than the ceiling** (a config error otherwise): the height its author's speed and fuel rate hold at, and its published service ceiling at its heaviest weight with every engine (above 11,000 m reads as 11,000). `lift` is `Rotor` (default), `Jet` or `Propeller`; `oxygenLineMetres` (3,810 m, 12,500 ft) is the height above which anyone aboard without oxygen keeps it down; `pressurised` (false) means nobody aboard needs oxygen while the canopy holds. Each leg is flown at the design height, brought down by the weight, lost engines or someone without oxygen, and refused where the ground and its clearance stand above what it can climb to. A jet or propeller aircraft flown lower is slower and thirstier; a rotor craft flown higher burns more. It governs only the player's aircraft with the player's **Cruising height between places** setting on (the default) and the full engine model. Shipped: the C-17's (`Mods/C17Globemaster/Defs/Loadouts_C17.xml`, sourced in its comment) and the profiles in `FlightProfiles.xml` (authored). |
+| `engineOutYaw` | How hard lopsided thrust pulls the aircraft round with one side's engines out, 0 to 1 (0: none, the default, right where one gearbox or a cross-shaft shares the engines' work, as on helicopters and the Osprey). With the player's **Lopsided thrust unsettles twin jets** setting on (the default), its dodge in the air is multiplied by 1 − `engineOutYaw` × how lopsided the thrust is now, and a player's turbine aircraft whose fuel follows its engines burns 1 + `engineOutYaw` × 0.5 × the same (the 0.5 is authored). Read only with two or more engine roles bound (`Engine1`, `Engine2` and on); where they sit comes from `engineArms` or the engine parts. Shipped figures, all authored: 0.15 on the A-10, Su-25 and Prowler, 0.2 on the C-17 and C-27J, 0.25 on Vanilla Vehicles Expanded's three-thruster pod. |
+| `engineArms` | Where each engine sits across the craft, `Engine1` first, for a design whose engine parts do not say, such as thrusters that each cover the whole body (empty: a twin's one each side by its order; with more engines, from where each engine part's hit area sits). Positive one side, negative the other, 0 on the centreline; only the signs and the sizes against each other matter, not the unit. **Give exactly one entry for each engine role the loadout binds** (`Engine1` and on, or the one `Engine`): any other length is a config error naming the loadout, and a design on which a role finds no part is named in the log's vehicle systems problems; either way the list is ignored for that design. `engineOutYaw` and `sideTanks` read it. Shipped: `<li>-1</li><li>1</li><li>0</li>` for Vanilla Vehicles Expanded's three-thruster pod (`Mods/VanillaVehiclesExpanded/Defs/Loadouts_VVE_Aircraft.xml`), its two outer thrusters either side and the third on the centreline. |
+| `sideTanks` | A fuel tank each side, each feeding the engines on its side, with a cross-feed between them (false). The vehicle keeps its one fuel figure; this tracks how it is split. A holed tank leaks from one side, picked at random; with the cross-feed shut, that side's engines starve once it runs dry, and the leak stops. The player's vehicle gets a cross-feed button: automatic (the default), open or shut. Refuelling fills the emptier side first; an engine on the centreline draws on both. **Needs a fuelled vehicle and engines on both sides** (`Engine1` and `Engine2` bound, or `engineArms`): with one `Engine` role it does nothing. Any faction's aircraft. Shipped on most of our twin and multi-engined aircraft. |
+| `intakeDebris` | How exposed the engines' intakes are to stones and grit off rough ground, 0 (none) to 1 (a low intake close behind the wheels). The shipped aircraft loadout gives 0.5, so **every aircraft loadout inherits 0.5 unless it says otherwise**. It drives grit strikes on take-off and landing and how fast a turbine's compressor fouls. See [Grit in the intakes](#grit-in-the-intakes). |
+| `heldMassComps` | Another mod's comps whose held things count as carried weight, by their **full type names, exactly** (namespace included; a subclass does not match). Each must be a comp that holds things (an `IThingHolder`). Everything it holds adds to the weight our engine model works with, as cargo does: a vehicle by its weight in kilograms, a person by their mass, anything else by its mass times its count. Read by name, so your mod needs no reference to the other mod, and a comp a later version drops weighs nothing. Shipped: `C17Globemaster.CompC17Airlifter`, the C-17's hold of vehicles (`Mods/C17Globemaster/Defs/Loadouts_C17.xml`), and the C-130's and C-295's `VTOLSupplemental.Roles.CompVehicleBay` and `C130Hercules.CompVehicleBay` (`Mods/C130Hercules/Defs/Loadouts_C130Hercules.xml`). A named hold also shows on the **Hold** tab. If your mod takes a held thing's mass off the cargo room by patching `VehiclePawn.GetStatValue`, the aircraft's heaviest weight is not lowered by it. |
+| `authorWork` | Another mod's comps whose buttons do work our systems must feed. Each entry names the `comp` by its **full type name, exactly**, a `label` for the reason ("the compactor"), the `roles` whose parts must still work, and a `feed` as a fitting's (`quantity` and `atLeast`, `load`, `engineRunning`). While a part of those roles is wrecked, or the feed is short, every button that comp shows is greyed out with the reason; the comp's own code runs unchanged. Read by name, so your mod needs no reference to the other mod. Shipped: `GarbageTruckCompactor.CompTruckCompactor`, Progression: Waste's compactor (`Mods/ProgressionWaste/Defs/Loadouts_GarbageTruck.xml`). |
+| `sling` | A helicopter's cargo hook: `ratedKilograms` and `standDownIfActive` (none: no hook). See the features page, [Sling loads](vehicle-features-modding.md#sling-loads). |
 | `systems` | Each `def` (a system) with an optional `set` of parameter overrides, written as elements: `<set><batteryAmpHours>90</batteryAmpHours></set>`. |
 | `partRoles` | Each `role` with `find` rules and an optional `add`. `all` binds every match (wheels). |
-| `cellsOfRemap` | (Framework 0.166.0) Moves parts the loadout adds: each `li` gives a `from` role and a `to` role, and every added part whose `cellsOf` names `from` takes the cells (and armour) of the part bound to `to` instead (empty). A role cannot be bound twice, so this is how a child loadout moves an inherited part. A child adds entries to its parent's; the first entry with a matching `from` wins. `to` must name a role bound on that design, or the moved parts get no cells. A part with its own `cells` is not moved. Shipped: the Osprey and the C-27J send `Engine` to `Cabin`, because the aircraft loadout puts the generator, battery, starter and cabin fittings on the engine's cells, and their `Engine` is the left nacelle out on the wing. |
+| `cellsOfRemap` | Moves parts the loadout adds: each `li` gives a `from` role and a `to` role, and every added part whose `cellsOf` names `from` takes the cells (and armour) of the part bound to `to` instead (empty). A role cannot be bound twice, so this is how a child loadout moves an inherited part. A child adds entries to its parent's; the first entry with a matching `from` wins. `to` must name a role bound on that design, or the moved parts get no cells. A part with its own `cells` is not moved. Shipped: the Osprey and the C-27J send `Engine` to `Cabin`, because the aircraft loadout puts the generator, battery, starter and cabin fittings on the engine's cells, and their `Engine` is the left nacelle out on the wing. |
 | `loads` | Electrical consumers, each with a `name` (unique in the loadout), `amps` and a `when`. See [Electrical loads](#electrical-loads) for every field, the shedding order and keeping the start. |
-| `factoryFittings` | (Framework 0.356.0) Fittings every vehicle of the loadout leaves the factory with: each given once, free, on the first free part it suits, to new vehicles and ones already in a save, and remembered by name so one the player takes off stays off. A child adds to its parent's list. Use `MayRequire` for another mod's fitting, as the aircraft loadout does for the Radio Framework's aviation radio. |
-| `factoryFittingsMilitary` | (Framework 0.356.0) The same, only for a vehicle that counts as military: armed, or a loadout whose `empHardening` is military. |
-| `fittedOnOlderSaves` | Fittings given once, free, on the first free part each suits, to a vehicle from an older save, so it keeps what its loadout no longer starts with (empty). For an aircraft that now starts as a plainer version: the Harrier lists its night sight and radar (`Mods/HarrierVtol/Defs/Loadouts_Harrier.xml`). A vehicle made since is given none. **Each vehicle remembers, per fitting, which entries it has had** (by Def name, as `factoryFittings` are), so an entry you add later reaches every vehicle already made, once, whether it fitted or found no room; a vehicle with no bay for it gets it once a bay is added. A vehicle made after an entry is listed counts it as had. A vehicle saved before the per-fitting record counts the entries listed when it first loads with it as had. For a fitting every vehicle should have, new or saved, use `factoryFittings`. |
+| `factoryFittings` | Fittings every vehicle of the loadout leaves the factory with: each given once, free, on the first free part it suits, to new vehicles and ones already in a save, and remembered by name so one the player takes off stays off. A child adds to its parent's list. Use `MayRequire` for another mod's fitting, as the aircraft loadout does for the Radio Framework's aviation radio. |
+| `factoryFittingsMilitary` | The same, only for a vehicle that counts as military: armed, or a loadout whose `empHardening` is military. |
+| `fittedOnOlderSaves` | Fittings given once, free, on the first free part each suits, to a vehicle from an older save, so it keeps what its loadout no longer starts with (empty). For an aircraft that starts as a plainer version: the Harrier lists its night sight and radar (`Mods/HarrierVtol/Defs/Loadouts_Harrier.xml`). A vehicle made after an entry is listed is given none. **Each vehicle remembers, per fitting, which entries it has had** (by Def name, as `factoryFittings` are), so an entry you add later reaches every vehicle already made, once, whether it fitted or found no room; a vehicle with no bay for it gets it once a bay is added. For a fitting every vehicle should have, new or saved, use `factoryFittings`. |
 
 ### Part roles
 
 A role is a name a system reads (`Engine`, `Alternator`, `Battery`, `Starter`, `Radiator`, `OilPump`, `Transmission`, `Clutch`,
 `Wheels`, `Brakes`, `Compressor`, `HydraulicPump`, `HydraulicLines`; `Engine1` and `Engine2` for twin engines, which the
 drivetrain counts instead of `Engine` when they are bound). The first `find` rule that matches any of the vehicle's own parts binds
-the role. A finder may ask for a `key`, a `keyContains` hint, `keyContainsAny` (several hints, any of which will do: one role
-made of several kinds of part), `keyNotContainsAny` (hints that rule a part out whatever else matches, so `FrontEngine` is found without `FrontEngineCover`), `categories` (stats the part feeds), a `depth`, `priority` (`Yes` or
-`No`) and a `tag`, all of which must hold. If nothing matches and the role has an `add`, the service appends that part:
+the role. Everything a finder asks must hold:
+
+| `find` field | Asks for |
+| --- | --- |
+| `key` | The part's key. |
+| `keyContains` | A hint in the key. |
+| `keyContainsAny` | Several hints, any of which will do: one role made of several kinds of part. |
+| `keyNotContainsAny` | Hints that rule a part out whatever else matches, so `FrontEngine` is found without `FrontEngineCover`. |
+| `categories` | Stats the part feeds. |
+| `depth`, `priority`, `tag` | A depth, a priority (`Yes` or `No`) and a tag. |
+
+If nothing matches and the role has an `add`, the service appends that part:
 
 | `add` field | Meaning |
 | --- | --- |
@@ -125,27 +136,29 @@ made of several kinds of part), `keyNotContainsAny` (hints that rule a part out 
 | `hitWeightCE` | The weight under Combat Extended, which sorts the other way (a smaller weight is hit more); left out, `hitWeight` is inverted there. **Leave it out** unless the part should be hit less than that: a radio bay at 0.05 and 2 was hit first of almost everything inside (2 is under the inverse, 20). |
 | `cells` or `cellsOf` | Explicit hitbox cells, or the cells (and armour) of the part bound to another role, usually `Engine`, so Combat Extended's shots can reach it. |
 | `categories`, `armor`, `tags` | As Vehicle Framework's own parts. |
-| `last` | (Framework 0.366.0) Appended at the very end, after every part the code adds. **Vehicle Framework saves parts by position, so any part added to a design that saves already hold takes `last`**; added in the middle, it would hand its place's saved health to the next part. |
+| `last` | Appended at the very end, after every part the code adds. **Vehicle Framework saves parts by position, so any part added to a design that saves already hold takes `last`**; added in the middle, it would hand its place's saved health to the next part. |
 | `countsTowardDestruction` | Whether the part counts toward the vehicle's destruction (true). Vehicle Framework destroys a vehicle when its parts' health together falls under 1%. Give `false` to an empty mounting point for a fitting (a bay, a bracket, tie-downs): it can still be hit and broken, but it neither keeps a wreck alive nor brings the vehicle closer to destruction. |
-| `eachOf` | (Framework 0.250.0) A role name: one part for each part bound to that role, rather than one in all, as one brake per wheel. The first keeps `key` and takes the first such part's cells; the others are keyed `key_` plus that part's key, each at its own part, appended after the other added parts. With fewer than two such parts, one part as usual. |
+| `eachOf` | A role name: one part for each part bound to that role, rather than one in all, as one brake per wheel. The first keeps `key` and takes the first such part's cells; the others are keyed `key_` plus that part's key, each at its own part, appended after the other added parts. With fewer than two such parts, one part as usual. |
 | `eachLabel` | The label of each part `eachOf` makes, with `{PART}` for the part it sits at ("{PART} brake") (empty: `label`). |
-| `late` | (Framework 0.258.0) Appended after the other added parts, in the order of the loadout's list. **Superseded by `last` for anything new**: code appends further parts after the late ones, so a late part added today would still shift those in a saved vehicle. |
+| `late` | Appended after the other added parts, in the order of the loadout's list. **Use `last` for anything new**: code appends further parts after the late ones, so a late part added today would still shift those in a saved vehicle. |
 
-On the role itself (beside `role` and `find`): `notOnSubmersibles` (Framework 0.359.0) leaves it off a design that dives;
-`onlyWithRole` (Framework 0.366.0, with `last`) adds it only where another role is bound, as the searchlight turret needs a rotor
-drive; `notOnMilitary` (Framework 0.368.0) takes the part out of a military design (armed, or rated military), recording its place so a
-saved vehicle drops its entry at the first load and the other parts keep their wear. A system may list `optionalRoles` (Framework
-0.368.0): roles of its `roles` a vehicle may rightly lack, which the schema check then does not warn of.
+On the role itself (beside `role` and `find`):
+
+- `notOnSubmersibles` leaves it off a design that dives.
+- `onlyWithRole` adds it only where another role is bound, as the searchlight turret needs a rotor drive.
+- `notOnMilitary` takes the part out of a military design (armed, or rated military). A saved vehicle drops its entry at the first
+  load, and the other parts keep their wear.
+
+A system may list `optionalRoles`: roles of its `roles` a vehicle may rightly lack, which the schema check then does not warn of.
 
 A role nothing binds reads as a sound part (efficiency 1) and its effects do nothing. Every bound part reports its hits to the
 systems, so `onPartHit` rules work on the vehicle's own parts too.
 
 ### Weapon mounts
 
-**You write nothing for this.** While Defs load, every weapon on a design a loadout claims is tied to one part, its mount: the weapon stops
-while that part is at or under a tenth of its health, and works again once it is repaired. It uses Vehicle Framework's own part
-requirement (`VehicleTurret.component`), set on each weapon's template, so it acts on every faction's vehicles, costs nothing between hits
-and is never saved: without D'thorga Framework the weapons work as their authors made them. The knock-out rules Def
+**You write nothing for this.** Every weapon on a design a loadout claims is tied to one part, its mount: the weapon stops
+while that part is at or under a tenth of its health, and works again once it is repaired. It acts on every faction's vehicles,
+through Vehicle Framework's own part requirement (`VehicleTurret.component`), and is never saved. The knock-out rules Def
 (`PhobosKnockOutRulesDef`, see [Rules Defs for vehicles](#rules-defs-for-vehicles)) holds every figure.
 
 **Gotchas first:**
@@ -154,14 +167,14 @@ and is never saved: without D'thorga Framework the weapons work as their authors
   (it stops with its parent) and a fixed weapon (`turretType` `Static`, such as smoke dischargers). Weapons added by upgrade nodes
   (`Vehicles.TurretUpgrade`) are tied too.
 - **To use your own turret part as the mount, add its key to `authorMountKeys`** with a patch (the example under
-  [Rules Defs for vehicles](#rules-defs-for-vehicles) does exactly this). Keys match whole, case aside, and the first key in the list that
+  [Rules Defs for vehicles](#rules-defs-for-vehicles) does this). Keys match whole, case aside, and the first key in the list that
   the design has wins. Shipped: `MainTurret` (RimThunder's and others' turret part) and `PhobosPylons` (D'thorga Patches' Harrier pylons).
 - **Otherwise a mount part is appended**, key `PhobosWeaponMount`: a "turret ring" of 60 health on a ground vehicle, or "weapon pylons" of
   40 on an aircraft (a design with Vehicle Framework's `CompProperties_VehicleLauncher`). It is internal, and sits on the cells of the seat
   that works the first weapon (the vehicle's centre cell if no seat names one), so hits there reach it. Healths and labels are authored, and
   patchable: `turretRingHealth`, `pylonHealth`, `turretRingLabel`, `pylonLabel`.
 - **One mount per design.** Every tied weapon on a vehicle shares the same part.
-- **Off for everyone with `<weaponMounts>false</weaponMounts>`**; `stopsAtOrBelow` (0.1, the owner's figure) moves the line.
+- **Off for everyone with `<weaponMounts>false</weaponMounts>`**; `stopsAtOrBelow` (0.1) moves the line.
 
 **A weapon's drive.** The same Def decides how each weapon is turned, by its key or its turret Def's name (parts of names, case aside):
 
@@ -180,7 +193,7 @@ such load the weapon never loses power. Power, hand cranking and a cranked turre
 
 A load is something the vehicle's electrics feed: lights, a heater, a winch, the avionics. A loadout lists them in `loads`; a fitting
 brings its own the same way while it is fitted ([Fitting fields](#fitting-fields-phobosvehiclesystemsphobosvehiclefittingdef)). Each load
-draws `amps` while its conditions hold, and the electrical system adds them up against the alternator and the battery.
+draws `amps` while its conditions hold, against the alternator and the battery.
 
 **Gotchas first:**
 
@@ -188,14 +201,14 @@ draws `amps` while its conditions hold, and the electrical system adds them up a
   its parent's, so **to change one of the parent's loads, write the list again with `Inherit="False"`**. A fitting's load whose name the
   loadout already has is ignored.
 - **`shedOrder` 0 is essential and never shed.** Give every comfort, light and work load a rank of 1 or more, or it runs the battery
-  flat with the generator lost. The shipped comforts (the air conditioner, the cab stereo, the reading light) take 1, shed first.
-- **The charge reserve keeps a parked vehicle startable** (Framework 0.563.0). Whether the engine runs or not, every load with a
+  flat with the generator lost.
+- **The charge reserve keeps a parked vehicle startable.** Whether the engine runs or not, every load with a
   `shedOrder` of 1 or more that draws on the starting battery goes out in rank order as the starting power falls toward the top of its
-  "barely enough to start" stage, the last rank out before it gets there, and comes back once charging lifts it again, or at once while
-  a grid or the running engine's working generator carries the loads (Framework 0.573.2, `ElectricsRule.SupplyCarries`)
-  (`ChargeReserveRule`, in D'thorga Framework's core, game-free; the band and margin are the rules Def's `reserveHeadroom` and
-  `reserveRecoveryMargin`). Electrics with no starter that refuses a start keep `reserveFloorCharge` of the charge instead. **So a rank is
-  all a load of yours needs**; `startReserve` still works for a load that must go out at the line itself.
+  "barely enough to start" stage, the last rank out before it gets there. It comes back once charging lifts it again, or at once while
+  a grid or the running engine's working generator carries the loads (`ChargeReserveRule`, `ElectricsRule.SupplyCarries`). The band and
+  margin are the rules Def's `reserveHeadroom` and `reserveRecoveryMargin`; electrics with no starter that refuses a start keep
+  `reserveFloorCharge` of the charge instead. **So a rank is all a load of yours needs**; `startReserve` is for a load that must go
+  out at the line itself.
 - **`keepWhileAboard`**: a load that keeps people aboard alive or safe (cabin oxygen) is never put out by the reserve while anyone is
   aboard; the player is warned instead. A winch or hoist working with someone on it needs nothing: give it `shedOrder` 0.
 - **The other factions' vehicles run no loads**: their electrics are on the light tier. Headlights alone still burn on them at night
@@ -291,13 +304,14 @@ by itself. Shipped ranks, for matching yours (examples, not every load):
 | 7 | Turret drive |
 | 9 | Route kit, uncrewed kit |
 
-**Keeping the start.** `startReserve` names a quantity (the shipped loads use `startingPower`). The line is read from that quantity's own
-stages, never a figure on the load: the top of the stage just above the highest stage whose effects refuse a start (`Effect_RefuseDraft`),
-which is the electrical system's "barely enough to start" band. The load goes out as the reading falls below that line, and comes back
-only once the battery is charging and the reading is past the line again, so a warming day alone does not bring it back; while a grid or
-the running engine's working generator carries the loads, it is never held (Framework 0.573.2). A message names
-the loads kept out. With a house battery fitted, a `campLoad` is never held. A quantity with no stage refusing a start gives no line, and
-the load is never held.
+**Keeping the start.** `startReserve` names a quantity (the shipped loads use `startingPower`).
+
+- **The line is read from that quantity's own stages, never a figure on the load**: the top of the stage just above the highest stage
+  whose effects refuse a start (`Effect_RefuseDraft`), which is the electrical system's "barely enough to start" band.
+- The load goes out as the reading falls below that line, and comes back only once the battery is charging and the reading is past
+  the line again, so a warming day alone does not bring it back. A message names the loads kept out.
+- **Never held**: while a grid or the running engine's working generator carries the loads; a `campLoad` with a house battery
+  fitted; a load whose quantity has no stage refusing a start (it gives no line).
 
 **Lamps.** Each `li` of `lamps` is one glow, the game's fire glow tinted, turning with the vehicle. Every figure is authored.
 
@@ -313,8 +327,8 @@ the load is never held.
 
 ### Vehicle class and EMP hardening
 
-Every design has a class, worked out once at start-up from its loadout's `empHardening` and its guns. The Systems tab shows it
-("Class: military"), and EMP, the factory radios and the civilian fittings all read the same answer, so they never disagree.
+Every design has a class, from its loadout's `empHardening` and its guns. The Systems tab shows it ("Class: military"); EMP, the
+factory radios and the civilian fittings all read it.
 
 **Gotchas first:**
 
@@ -331,19 +345,19 @@ Every design has a class, worked out once at start-up from its loadout's `empHar
 | `Military` | Military | The military EMP rating (less harm); it gets `factoryFittingsMilitary`; part roles marked `notOnMilitary` (a stereo, a sleeper berth, camping mounts) are taken out of the design. |
 | `Mechanical` | Mechanical | Nothing electronic keeps the engine running: an EMP never stalls it, though its electrics still take the civilian rating's harm. Not military. The steam locomotives use it (`Mods/TrainsOfTheRim/Defs/Loadouts_TrainsOfTheRim.xml`). |
 
-**How the EMP part works.** Vehicle Framework already stalls a vehicle and harms its parts on an EMP hit, but only on a part its author
-gave an EMP rating, and few authors do. So D'thorga Framework rates the parts bound to the rules Def's `empRoles` (`Battery`, `Alternator`,
-`Starter`, `TractionBattery`, `TractionMotor`): `empSeverityCivilian` (`Moderate`) or `empSeverityMilitary` (`Minor`), both on
-`PhobosVehicleRulesDef` and authored. **A rating the vehicle's author gave a part is kept.** Mods listed in `empNoStunPackages` (the
-RimThunder ones, as shipped) are harmed but never stalled. The EMP hardening kit upgrade lowers a fitted vehicle's ratings to the military
-one. Under Combat Extended, whose armour setting skips Vehicle Framework's EMP step, the Framework runs that step itself.
+**How the EMP part works.** Vehicle Framework stalls a vehicle and harms its parts on an EMP hit only on a part with an EMP rating.
+D'thorga Framework rates the parts bound to the rules Def's `empRoles` (`Battery`, `Alternator`, `Starter`, `TractionBattery`,
+`TractionMotor`): `empSeverityCivilian` (`Moderate`) or `empSeverityMilitary` (`Minor`), both on `PhobosVehicleRulesDef` and authored.
+
+- **A rating the vehicle's author gave a part is kept.**
+- Mods listed in `empNoStunPackages` (the RimThunder ones, as shipped) are harmed but never stalled.
+- The EMP hardening kit upgrade lowers a fitted vehicle's ratings to the military one.
+- Under Combat Extended, whose armour setting skips Vehicle Framework's EMP step, the Framework runs that step itself.
 
 ### Avionics
 
 An aircraft's `avionics` block says what it carries: flight instruments, navigation, sights, radar, a warning receiver, chaff and flares,
-crew oxygen, and how it looks to another mod's air defence. Each capability it carries then works while its part is sound and the battery
-has charge, and draws its share of the avionics loads. Every aircraft has attitude instruments and basic navigation unless its loadout says
-otherwise.
+crew oxygen, and how it looks to another mod's air defence.
 
 **Gotchas first:**
 
@@ -403,7 +417,7 @@ A transport helicopter, for contrast (the UH-60's, `Mods/UH60Blackhawk/Defs/Load
 | `airTrack` | How the aircraft looks in flight to The Dead Man's Switch - Expedition's air defence (none: the defaults below). |
 | `mapEvasion` | The chance, 0 to 1, that a shot at it misses while it is in the air on a map, for an aircraft whose own mod gives it no dodge (0: shots left alone). Scaled by its flight controls and warning receiver, with a salvo's bonus. It also gives the aircraft the salvo button. Any faction's aircraft. |
 
-`airTrack`, on The Dead Man's Switch - Expedition's own scales (read from its code and its missiles' Defs; every figure authored for play):
+`airTrack`, on The Dead Man's Switch - Expedition's own scales (every figure authored for play):
 
 | Field | What it does (default) |
 | --- | --- |
@@ -414,12 +428,19 @@ A transport helicopter, for contrast (the UH-60's, `Mods/UH60Blackhawk/Defs/Load
 
 The Radio Framework reads the same cruise height for an aircraft that relays radio, so a high cruise reaches further there too.
 
-**What a capability needs to work.** Each reads as working at 0.6 or more of its quantity in the avionics system: the capability carried
-(by the fit, or raised for one aircraft by an avionics kit's `parameterFloors`), its part sound (the `Avionics` role for most, the
-`AutopilotMount`, `SensorMount` and `RadarMount` roles for the autopilot, night sight and radar), and charge in the battery. A hostile
-jamming field blinds a radar and a warning receiver. The draw is authored at 24 V: the essentials (attitude 2 A, basic navigation 2,
-basic sight 1, warning receiver 2, dispensers 1, oxygen 2) stay on the battery with the generator lost; the rest (full navigation 4 more,
-full sight 4 more, autopilot 4, radar 20, night sight 4) are shed with the comforts.
+**What a capability needs to work.** Each reads as working at 0.6 or more of its quantity in the avionics system:
+
+- **The capability carried**, by the fit, or raised for one aircraft by an avionics kit's `parameterFloors`.
+- **Its part sound**: the `Avionics` role for most; the `AutopilotMount`, `SensorMount` and `RadarMount` roles for the autopilot,
+  night sight and radar.
+- **Charge in the battery.**
+
+A hostile jamming field blinds a radar and a warning receiver. The draw is authored at 24 V:
+
+| Draw | Capabilities (amps) | With the generator lost |
+| --- | --- | --- |
+| Essentials | attitude 2, basic navigation 2, basic sight 1, warning receiver 2, dispensers 1, oxygen 2 | Stay on the battery. |
+| The rest | full navigation 4 more, full sight 4 more, autopilot 4, radar 20, night sight 4 | Shed with the comforts. |
 
 ### Grit in the intakes
 
@@ -435,8 +456,8 @@ that is neither a floor nor water). It does two things, on any faction's aircraf
   `Input_CompressorFouling` under [Inputs](#inputs)), under the player's **Turbine compressors get dirty** setting.
 
 An inlet barrier upgrade keeps four fifths of the grit out at a lift-off or touch-down and stops strikes in a phase in the same
-measure; an intake separator, while on, keeps half out. Every figure is authored for play (`LandingSurface.xml`): foreign-object damage is
-the real reason rough-strip aircraft carry high or guarded intakes, but no measured rate stands behind these.
+measure; an intake separator, while on, keeps half out. Every figure is authored for play (`LandingSurface.xml`): no measured rate
+stands behind these.
 
 | Shipped `intakeDebris` (all authored) | Aircraft |
 | --- | --- |
@@ -504,58 +525,56 @@ pump empties, with a stage that stops the vehicle starting when it runs dry.
 | `parameters` | Named figures with their defaults, as elements. Loadouts override them; flows and effects name them. |
 | `quantities` | State variables: `name`, `label`, `unit` (`Plain`, `Celsius`, `Fraction`, `Hours`), `min`, `max`, `startsAt` (`Ambient`, `Full`, `Empty`, `Value` with `startValue`), `hidden` (no figure shown; notable stages still show), `stages`. A quantity with `derivedFrom` is not integrated: each interval it is the product of those inputs. |
 | `showOnDashboard` | The quantity gets a gauge on the vehicle's Dashboard tab (not for a hidden quantity). |
-| `stages` | Ranges `from` (inclusive) and `to` (exclusive), either open-ended, in rising order: `label`, `notable` (Plain mode names it), `logged` (Framework 0.290.0: kept in the vehicle's event log and noted as seen in play, with no inspect line, lamp or chime; a notable stage is logged anyway), `effects`. A value in a gap is in no stage. |
+| `stages` | Ranges `from` (inclusive) and `to` (exclusive), either open-ended, in rising order: `label`, `notable` (Plain mode names it), `logged` (kept in the vehicle's event log and noted as seen in play, with no inspect line, lamp or chime; a notable stage is logged anyway), `effects`. A value in a gap is in no stage. |
 | `flows` | Rate rules on one quantity: `kind` `Into` and `From` (units per hour) or `Toward` a `target` input (the share of the gap closed per hour, done exactly, so it never overshoots). The rate is `factor`, times `factorParameter`, over `divideByParameter`, times every input. `openAbove` or `openAboveParameter` (and `openBelow`) with a `band` gate it like a thermostat. `when` limits it to a condition. |
 | `onEvents` | Effects run once on one of Vehicle Framework's events (`IgnitionOn`, `IgnitionOff`, `MoveStart`, `MoveStop`, `Refueled`, `OutOfFuel` and the rest). |
 | `onPartHit` | When a part playing `role` is hit, `quantity` changes by `perHealthLost` for each hit point lost and `perShareLost` for each share of the part's whole health lost (prefer it: a small part and a big one then agree), or the part gets `condition` with that much severity ([Part conditions](#part-conditions)). `armorCategories` (Sharp, Blunt, Heat) and `damageDefs` limit a rule to kinds of damage, `exceptDamageDefs` rules kinds out; with no filter any hit counts. |
-| `service` | What a mechanic does: `label`, due when `dueQuantity` passes `dueAbove` or `dueBelow`, or when one of `alsoDue` holds (each a `quantity` of any running system on the vehicle with `above` or `below`, and an optional player `setting` that must be on; a quantity the vehicle lacks never trips it) (or while the vehicle has a condition in `clearsConditions`, which the service then clears), `supplies` loaded into the cargo first (and `rawSupplies`, taken instead while the colony still accepts raw materials: Framework 0.74.0's service kits keep their old materials there, and a save from before kits starts with raw materials accepted), `waterLitres` (or `waterLitresParameter`, a system parameter each loadout can set; `scaledWaterLitresParameter`, a scaled figure used unless the player's `realisticWaterSetting` is on, `realisticFeedWater` by default; and `waterForShortfall`, to draw only what the due quantity is short of) drawn from the registered water source when the work ends (free when none is registered; see [Water](#water-for-services)), `work` (ticks at construction speed 1), then `restores` (any system's quantities). |
+| `service` | What a mechanic does: `label`, due when `dueQuantity` passes `dueAbove` or `dueBelow`, or when one of `alsoDue` holds (each a `quantity` of any running system on the vehicle with `above` or `below`, and an optional player `setting` that must be on; a quantity the vehicle lacks never trips it) (or while the vehicle has a condition in `clearsConditions`, which the service then clears), `supplies` loaded into the cargo first (and `rawSupplies`, taken instead while the colony still accepts raw materials: the service kits keep their old materials there), `waterLitres` (or `waterLitresParameter`, a system parameter each loadout can set; `scaledWaterLitresParameter`, a scaled figure used unless the player's `realisticWaterSetting` is on, `realisticFeedWater` by default; and `waterForShortfall`, to draw only what the due quantity is short of) drawn from the registered water source when the work ends (free when none is registered; see [Water](#water-for-services)), `work` (ticks at construction speed 1), then `restores` (any system's quantities). |
 | `jumpStart` | How a colonist jump-starts the vehicle from another: `quantity` (raised to `raiseTo` when below it), `capacityParameter` (the unit the charge moves in), `donorMinimum` (or a running engine), `reach` in cells, `work` in ticks. The player orders it from the flat vehicle's right-click menu. |
 | `workerClass` | A `VehicleSystemWorker` subclass for maths XML cannot say. |
 
-The service runs every 250 ticks (the rare tick Vehicle Framework calls on every comp), in steps of at most 0.025 game hours, and
-catches up on up to 24 hours after a vehicle has been away. Quantities are saved by system and name, so you may add quantities to a
-system freely; renaming one loses its saved value.
+The service runs every 250 ticks, in steps of at most 0.025 game hours, and catches up on up to 24 hours after a vehicle has been
+away. Quantities are saved by system and name: add quantities to a system freely, but **renaming one loses its saved value**.
 
 ### Inputs
 
-Every input, condition and effect is named in full: `Class="Phobos.VehicleSystems.<name>"`.
-
-Every input takes an optional `curve` (points `(x, y)` mapping the raw reading) and `factor`.
+Every input, condition and effect is named in full: `Class="Phobos.VehicleSystems.<name>"`. Every input takes an optional `curve`
+(points `(x, y)` mapping the raw reading) and `factor`.
 
 | Input | Reads |
 | --- | --- |
-| `Input_AirCooling` | how well the air carries a radiator's heat away, as a share of sea level's: 1 at the sea, less at height (the rules Def's `airCoolingExponent`), and 1 with the player's `thinAir` setting off. The cooling system's radiator flow multiplies by it |
-| `Input_AlternatorOutput` | the alternator's output as a share of its rating now, from the rules Def's one curve on the alternator's own speed; for a turbine, the generator's spool curve, shared among the engines still working. Use it rather than copying the curves into each system that charges a battery (the electrical and house battery systems do) |
+| `Input_AirCooling` | how well the air carries a radiator's heat away, as a share of sea level's: 1 at the sea, less at height (the rules Def's `airCoolingExponent`), and 1 with the player's `thinAir` setting off |
+| `Input_AlternatorOutput` | the alternator's output as a share of its rating now, from the rules Def's one curve on the alternator's own speed; for a turbine, the generator's spool curve, shared among the engines still working. Use it rather than copying the curves into each system that charges a battery |
 | `Input_Ambient` | the temperature around the vehicle, °C (its room on a map, the weather on the world map) |
-| `Input_BarrierDust` | the share of rough ground under a running aircraft that its inlet barrier filter stops (0 to 1); 0 with no barrier fitted, the engines stopped, or the player's `intakeSeparators` setting off. The turbine system uses it |
+| `Input_BarrierDust` | the share of rough ground under a running aircraft that its inlet barrier filter stops (0 to 1); 0 with no barrier fitted, the engines stopped, or the player's `intakeSeparators` setting off |
 | `Input_BatteryTemperature` | the battery's temperature, °C: the air's, or at least `warmTo` (5) while a battery warmer is fitted (the system's `batteryWarmerAbsent` parameter below 0.5), the engine is off and the vehicle has shore power. It drops to the air's at once when unplugged (a simplification) |
-| `Input_Bleed` | bleed air from the engines (Framework 0.119.0): the share of engines turning while they run, and 1 while they are off, so a parked aircraft reads ready; 1 with no engine count |
+| `Input_Bleed` | bleed air from the engines: the share of engines turning while they run, and 1 while they are off, so a parked aircraft reads ready; 1 with no engine count |
 | `Input_BrakeHeat` | what the service brakes take on a descent on the world map: `reading` `DegreesPerHour` (the default; °C an hour by the vehicle's and any trailer's mass, and 0 with the player's `brakeFade` setting off) or `Kilowatts`. 0 off a descent, without the full ground drivetrain model, or on a local map |
-| `Input_BrakeWork` | what the move asks of brakes and clutch, by `reading`: `Mass` (the default; everything aboard and behind the hitch against the empty mass, from 1 up to `most`, 3), `Speed` (the square of the last moving speed against the design speed, between `least`, 0.25, and `mostSpeed`, 1.5; 1 off the map) or `Work` (the two multiplied). 1 without a ground drivetrain model. The chassis system's brake wear uses it |
+| `Input_BrakeWork` | what the move asks of brakes and clutch, by `reading`: `Mass` (the default; everything aboard and behind the hitch against the empty mass, from 1 up to `most`, 3), `Speed` (the square of the last moving speed against the design speed, between `least`, 0.25, and `mostSpeed`, 1.5; 1 off the map) or `Work` (the two multiplied). 1 without a ground drivetrain model |
 | `Input_CampLightAmps` | what the camp's pole lights draw now, in amps at the vehicle's voltage: the watts of each one set out from this vehicle's camp that wants to be lit; 0 with none. The rules Def's `campLights` camp load uses it |
-| `Input_CampLoadAmps` | what the camp loads draw from the house battery now, in amps; 0 without a house battery fitted or with it below its cut-off. The house battery systems use it |
-| `Input_Comms` | (Framework 0.356.0) the vehicle's radios through `VehicleComms`, which a radio mod answers: `reading` `Link` (the default; 0 no radio, 1 jammed, 2 out of touch, 3 faint, 4 in touch, 5 away from the map) or `Radio` (0 none, 1 fitted but dead, 2 working). With no radio mod, 0. The Radio Framework's Comms system uses it |
+| `Input_CampLoadAmps` | what the camp loads draw from the house battery now, in amps; 0 without a house battery fitted or with it below its cut-off |
+| `Input_Comms` | the vehicle's radios through `VehicleComms`, which a radio mod answers: `reading` `Link` (the default; 0 no radio, 1 jammed, 2 out of touch, 3 faint, 4 in touch, 5 away from the map) or `Radio` (0 none, 1 fitted but dead, 2 working). With no radio mod, 0 |
 | `Input_CompressorFouling` | how fast a turbine's compressor fouls, per hour: the rules Def's `compressorFoulingPerHour` (0.01), raised on rough ground by `compressorFoulingRoughFactor` (2) times the loadout's `intakeDebris` (an intake separator that is on keeps half the rough ground out). 0 with the engine stopped or the player's `compressorFouling` setting off; off the map the ground counts as paving |
 | `Input_Condition` | 1 when `condition` holds, else 0; 1 when no `condition` is given |
 | `Input_Constant` | `value` (0) |
 | `Input_DarkDriving` | 1 while the vehicle is on a map, moving, with its headlights off, over ground whose light is below `darkBelow` (0.3, the game's own line between dark and lit), else 0. A trailer reads 0: the vehicle towing it sees the way |
 | `Input_DrivePower` | power at the driven wheels, kW (0 without a drivetrain) |
 | `Input_Driver` | the person at the wheel: the fittest one in a driving seat, not in a mental break, while the vehicle is driven (the player's while the engine runs, another faction's while it moves on the map). `reading` `Fitness` (the default) gives their fitness to drive, 0 to 1, from the game's consciousness, sight and manipulation and whether they are tired; `Tired` gives 1 while they are tired; `Experience` gives the best practice share at this kind of vehicle among the player's people in a driving seat, 0 to just under 1 (0 for another faction's vehicle). With nobody at the wheel it reads fit (1), rested (0) and unpractised (0) |
-| `Input_Dust` | how dusty the air the engine breathes is, as a multiple of the ordinary: by the place's yearly rainfall (about 3 in a desert, 1 in wet country) and, on a map, the weather's sand while the vehicle stands in the open. On the world map, the caravan's tile; 1 with no caravan. The air filter (service system) and the turbocharger use it |
+| `Input_Dust` | how dusty the air the engine breathes is, as a multiple of the ordinary: by the place's yearly rainfall (about 3 in a desert, 1 in wet country) and, on a map, the weather's sand while the vehicle stands in the open. On the world map, the caravan's tile; 1 with no caravan |
 | `Input_ElectricalBalance` | `side` `Surplus` (the default) or `Deficit`, in amps: the supply (while the engine runs, the `supplyParameter` (`alternatorAmps`) times `supplyRole`'s (`Alternator`) efficiency, times the optional `drivenByRole`'s drive share (the drive belt) and the optional `supplyFactor` input) against what the loads draw. `fromSystem` reads the supply's figures from another system on the vehicle (0 if it has none). On the `Deficit` side a grid carrying the parked vehicle's loads adds the rules Def's `hookUpRatingAmps` (60) to the supply |
-| `Input_EngineElectronics` | how much electricity the engine needs against a modern electronically controlled one: its drivetrain Def's `electronicsShare` (a quarter or so for an old mechanical diesel); 1 without a drivetrain model. The default loadouts' "engine electronics and instruments" load multiplies by it |
-| `Input_EngineFeed` | the worst engine's reading, 0 to 1, by `reading`: `fuelFeed` (the default; its fuel pump's work), `oilPressure` or `oilLevel`. 1 on a vehicle with no engines. The engine feed system's quantities are derived from it. Any other reading is a config error at load (it would read the oil level) |
+| `Input_EngineElectronics` | how much electricity the engine needs against a modern electronically controlled one: its drivetrain Def's `electronicsShare` (a quarter or so for an old mechanical diesel); 1 without a drivetrain model |
+| `Input_EngineFeed` | the worst engine's reading, 0 to 1, by `reading`: `fuelFeed` (the default; its fuel pump's work), `oilPressure` or `oilLevel`. 1 on a vehicle with no engines. Any other reading is a config error at load (it would read the oil level) |
 | `Input_EngineHeat` | heat into the coolant as a share of the heat at full load: with the full ground drivetrain model, the model's share plus the electrical loads' share while running (0 off); otherwise, and while set-up work turns the engine, the engine load |
 | `Input_EngineLoad` | how hard the engine works, 0 to 1: 0 off, 0.5 idling, 1 moving or flying; with the player's drivetrain mode on full, the model's load. Set-up work that turns the engine raises it to that work's demand; a hybrid running on its battery reads 0 |
 | `Input_EngineRpm` | engine speed in rpm, times `multiplier` (1; an alternator's pulley). With a drivetrain or turbine model (drivetrain mode not off) and the engine running, the model's speed, or from idle to rated by the load while set-up work turns it; without one, `idle` (800) standing or `cruise` (2000) moving. 0 with the engine off. `alternatorSpeed` gives the alternator's speed instead: times the drivetrain's own alternator ratio where there is one, else times `multiplier` |
 | `Input_EngineRunning` | `running` (1) or `off` (0): fuel aboard and the vehicle drafted, moving in a caravan or flying; an aircraft on a map by its flight phase; running while set-up work turns the engine; off while a hybrid runs on its battery |
 | `Input_Fire` | how fiercely the vehicle burns: its biggest attached fire on its own map as a share of a full-grown fire (0 to 1); 0 under water or off the map |
 | `Input_Fording` | 1 while a land vehicle whose kerb mass is under `lowIntakeBelowKg` (2,000 kg) has its engine running on a river's terrain, times the system's `intakeExposure` parameter (a snorkel sets it to 0); else 0 |
-| `Input_FuelAir` | the air an aircraft's fuel tanks meet, °C: the air around it, except on a leg flown at a cruising height between tiles, where it is the air at that height warmed by the aircraft's speed (the system's `cruiseMach`, or `rotorMach` for a design with a rotor drive). The engine feed system's fuel temperature follows it |
+| `Input_FuelAir` | the air an aircraft's fuel tanks meet, °C: the air around it, except on a leg flown at a cruising height between tiles, where it is the air at that height warmed by the aircraft's speed (the system's `cruiseMach`, or `rotorMach` for a design with a rotor drive) |
 | `Input_GearboxWork` | the share of a gearbox's full-work heat: 0 off, `stopped` (0.1) standing; on the move `flatOut` (1) without the full ground drivetrain model, and with it from `cruising` (0.7) at no load to `flatOut` at full load |
 | `Input_GeneratorDrive` | the share of its output the alternator or generator gives at the engine's speed: a turbine's follows its spool speed through `turbineSpool`, shared among the engines still working; any other engine, or a turbine with no `turbineSpool`, reads the `piston` input (1 without one). Used as an `Input_ElectricalBalance`'s `supplyFactor` |
 | `Input_GroundPathCost` | the path cost of the ground under the vehicle (0 road or floor, 2 soil, 14 mud or soft sand, more with snow; the caravan's tile on the world map, open soil (2) when unknown; 0 on rails or in flight); with `setting` named and off, 0 |
-| `Input_HeaterCore` | the heat the cab's heater core takes from the coolant, as a share of the engine's full-load heat: the system parameter named by `kilowattsParameter` (`heaterCoreKw`) over the drivetrain model's full-load heat. 0 without the full ground model. The cooling system uses it |
+| `Input_HeaterCore` | the heat the cab's heater core takes from the coolant, as a share of the engine's full-load heat: the system parameter named by `kilowattsParameter` (`heaterCoreKw`) over the drivetrain model's full-load heat. 0 without the full ground model |
 | `Input_LoadAmps` | the amps the starting battery's loads draw now: switched on, their conditions holding, and not shorted, shed or held back to save the start; nothing on a flat battery. Camp loads on a fitted house battery are not counted here (`Input_CampLoadAmps`) |
 | `Input_LoadShedding` | 1 while the electrics are switching loads off to save a failing battery, else 0 |
 | `Input_Moving` | `moving` (1) or `stopped` (0): moving on the map, in a caravan, in flight, or (a trailer) behind a moving vehicle. `stoppedBonusStat`, when named, adds the vehicle's value of that stat to `stopped` while parked, never past `moving` (a heavy-duty fan) |
@@ -565,7 +584,7 @@ Every input takes an optional `curve` (points `(x, y)` mapping the raw reading) 
 | `Input_PartEfficiency` | the average efficiency of the parts bound to `role`, or `missing` (1). The drive belt's role also counts its grip, so a slipping belt passes less |
 | `Input_PartHealth` | the average share of full health of the parts bound to `role` (how worn they are), or `missing` (1) |
 | `Input_Quantity` | another `quantity` of the vehicle, in any running system, or the `fallback` input (the `curve` maps the fallback too), or 0 with neither. A system switched off in the settings, or the cab system on an open vehicle, reads as absent; `When_QuantityAbove` and `When_QuantityBelow` are then false |
-| `Input_RatedPower` | the engine's rated power, kW, from the drivetrain model; 100 without one, so a figure written for an ordinary car is used as written. The default loadouts' engine electronics load scales by it through a curve |
+| `Input_RatedPower` | the engine's rated power, kW, from the drivetrain model; 100 without one, so a figure written for an ordinary car is used as written |
 | `Input_Setting` | 1 when the player's setting of that name is on, else 0 (the names `When_Setting` takes; an unknown name is a config error naming the Def, and reads 0) |
 | `Input_ShorePower` | 1 when the parked vehicle has shore power: a generator set's service lead feeds it, or its grid hook-up delivers (a powered grid under its meter, and the power outlet not giving); 0 while it moves |
 | `Input_SolarAmps` | what the fitted solar panels give now, in amps at the vehicle's voltage: their watts times the daylight on them times `efficiency` (0.85, the charge controller). On a map the daylight is the sky's glow times the share of the vehicle's cells under open sky; on the world map, the sun at its tile. 0 with no panels. No panel angle, heat or partial shade (a simplification) |
@@ -579,7 +598,7 @@ Every input takes an optional `curve` (points `(x, y)` mapping the raw reading) 
 | `Input_Turbine` | a turbine `reading`: `Temperature` (the default; °C), `OverContinuous` and `OverTop` (degrees past those limits), `SpeedPercent`, `LifePerHour` (0 with the engine off), `Demand`, `EnginesOut`, `OverTorque` (demand over the rotor drive's limit, minus 1; −1 with the engine off). Without a turbine model: the air's temperature, −1000 for the two limits, −1 for `OverTorque`, the engines out where there is a drivetrain, else 0 |
 | `Input_TwelveVoltShare` | 12 over the vehicle's voltage (its systems' `systemVolts`, 12 when none says), so a load written in amps at 12 V draws half as many on a 24 V truck for the same watts; 1 if the voltage reads 0 |
 | `Input_VehicleStat` | one of Vehicle Framework's vehicle stats on this vehicle, named by `stat`, as Vehicle Framework works it out from its parts (`FlightControl`, for example); 0 with no `stat` |
-| `Input_Wading` | 1 while a vehicle on a map moves over the game's water terrain (shallow water, marsh, a river), else 0. The chassis system's wet brakes use it |
+| `Input_Wading` | 1 while a vehicle on a map moves over the game's water terrain (shallow water, marsh, a river), else 0 |
 
 ### Conditions
 
@@ -604,7 +623,7 @@ Every condition takes `invert`, which turns it round.
 | `When_CruiseHeight` | the cruising height between tiles governs this aircraft: the player's `cruiseHeight` setting is on, the drivetrain mode is full, the aircraft is the player's, breathes air, and its loadout has cruising figures. Inverted, for figures that stand only where it does not (the avionics system's low flight) | |
 | `When_Dark` | on a map, the sky's light at the vehicle is below `darkBelow` (night, dusk, an eclipse, a dark storm), read from the sky alone; off a map, night by the clock (as `When_Night`). Under a thick roof at midday it still reads bright | `darkBelow` (0.3) |
 | `When_ElectricPumpFitted` | the tanker's electric pump is fitted | |
-| `When_EngineRunning` | the engine runs (as `Input_EngineRunning`: drafted, moving in a caravan or flying with fuel aboard; an aircraft by its flight phase; turned by set-up work; never while a hybrid runs on its battery) | |
+| `When_EngineRunning` | the engine runs (as `Input_EngineRunning`) | |
 | `When_FieldWorkerFitted` | the vehicle has a field run and an implement of its own that works fields (a combine's front and drum), never one it carries or tows | |
 | `When_FieldWorking` | the vehicle is driving a row of a field run, its implement working | |
 | `When_FittingGrants` | a fitting on a part that is not destroyed grants `ability` (shipped: `ExhaustBrake`, `HouseBattery`, `RecoveryWinch`, `Turbocharger`). The same test as `When_Granted` | `ability` |
@@ -613,16 +632,16 @@ Every condition takes `invert`, which turns it round.
 | `When_Granted` | a fitting on a part that is not destroyed grants `ability` (shipped: `WorkLights`). The same test as `When_FittingGrants`, kept so older XML loads; use `When_FittingGrants` in new XML | `ability` |
 | `When_HasPoweredWeapon` | the vehicle carries a weapon with a powered drive; never while the knock-out rules Def's `turretPower` is off | |
 | `When_HasQuantity` | some running system on the vehicle has `quantity` (an engine with coolant: `coolantTemperature`; inverted, one without) | `quantity` |
-| `When_Falling` | the stage being entered was entered on the way down, from a higher value, not climbing back up from a worse stage (Framework 0.383.1: a warning message given only as something runs low); holds at every other time | none |
+| `When_Falling` | the stage being entered was entered on the way down, from a higher value, not climbing back up from a worse stage (for a warning message given only as something runs low); holds at every other time | none |
 | `When_Hoisting` | the aircraft's rescue hoist is running | |
 | `When_InstrumentWorking` | a submersible's `instrument` is at work: `Lab` researching, `Sonar` manned, `Listening` someone listening; any other name is false | `instrument` |
 | `When_LitterInUse` | someone lies on one of the vehicle's litters | |
 | `When_LoadActive` | the loadout's load named `load` is running: switched on (when it has a switch), its automatic switch and `available` and `when` conditions holding, not shorted, and powered (a camp load on a fitted house battery above its cut-off; any other load not shed, not held back to save the start, and the battery not flat) | `load` |
-| `When_Moving` | the vehicle moves (as `Input_Moving`: on the map, in a caravan, in flight, or a trailer behind a moving vehicle) | |
+| `When_Moving` | the vehicle moves (as `Input_Moving`) | |
 | `When_Night` | night by the clock where the vehicle is: from the rules Def's `nightStartsHour` (19) to `nightEndsHour` (6) | |
 | `When_OnGrid` | a powered grid carries the parked vehicle's loads through its hook-up: never while the engine runs or the power outlet is giving | |
 | `When_ParameterBelow` | the system's `parameter`, after the loadout's overrides, is below `value` (a boiler without a fusible plug: `fusiblePlugFitted` 0) | `parameter`, `value` (0) |
-| `When_PeopleNear` | someone of the vehicle's own faction (a person or a mechanoid, not an animal, not someone inside a vehicle) stands within `radius` cells of it on its map, or did within the last `holdHours`. The default loadouts' work lamps switch by it | `radius` (8), `holdHours` (1) |
+| `When_PeopleNear` | someone of the vehicle's own faction (a person or a mechanoid, not an animal, not someone inside a vehicle) stands within `radius` cells of it on its map, or did within the last `holdHours` | `radius` (8), `holdHours` (1) |
 | `When_PoorVisibility` | poor visibility for flying: night by the clock, or, on a map, weather whose accuracy multiplier is below the rules Def's `poorVisibilityAccuracy` (0.8; fog and heavy rain in the base game). Off a map only night counts | |
 | `When_PoweredWeaponManned` | someone mans a weapon with a powered drive (when the turret drive draws); never while `turretPower` is off | |
 | `When_QuantityAbove` | the vehicle's `quantity`, in any running system, is above `value`; false when no running system has it | `quantity`, `value` (0) |
@@ -682,7 +701,7 @@ effect is a consequence unless its class overrides `Consequential` to false.
 | `Effect_LimitCharge` | holds the tank or battery to a share of its capacity while the stage lasts: `quantity`'s value, or with `remaining` (true) 1 minus it (a wear figure), never below `floor` (0.05). Charge above it is lost | yes |
 | `Effect_Message` | a message on entry (`message` key with `{VEHICLE}`, `type`, a negative event by default), on the player's vehicles, at most once in the rules Def's `messageCooldownHours` (6); `hotAirMessage`, optional, is said instead while the air around the vehicle is fire-hot, for a part that heats toward the air and would otherwise blame its work | no |
 | `Effect_NoBrakes` | the vehicle still drives but overruns where it meant to stop. The player's vehicles on the full detail tier only | yes |
-| `Effect_PushGas` | puts `gas` (a `PhobosGasDef`) into the room the vehicle stands in, `gramsPerHour` times `scaleBy`, by its real weight; only in a closed room, only where the framework carries that gas itself, and only with `setting` on when one is named. The cooling system's carbon monoxide in a closed garage. A consequence by the owner's choice: figures only stops it too | yes |
+| `Effect_PushGas` | puts `gas` (a `PhobosGasDef`) into the room the vehicle stands in, `gramsPerHour` times `scaleBy`, by its real weight; only in a closed room, only where the framework carries that gas itself, and only with `setting` on when one is named. The cooling system's carbon monoxide in a closed garage. Figures only stops it too | yes |
 | `Effect_PushHeat` | `heatPerSecond` into the room the vehicle stands in, times `scaleBy`, through the game's temperature system; only on a map | no |
 | `Effect_RateQuantity` | `perHour` added to `quantity` while the stage lasts | no |
 | `Effect_RefuseDraft` | the vehicle will not start; `reason` is a key with `{VEHICLE}`. Turning the key plays `sound` (or `soundPetrol` for a petrol engine) and puffs `crankPuffs` (0) of `crankTint` (`Steam`) from the exhaust | yes |
@@ -696,10 +715,10 @@ effect is a consequence unless its class overrides `Consequential` to false.
 
 ## Engines and drivetrains
 
-A `PhobosVehicleDrivetrainDef` is a vehicle's engine, gearbox, running gear and mass. The service works backwards from the speed
-the vehicle is moving at to the gear, rpm, load, fuel power and heat, and caps the speed only where the engine's power or the
-tyres' grip runs out (never below 15%: "Wheels spinning"). The design is in
-[the drivetrain record](development/archive/vehicle-drivetrain-design.md). Vehicle Framework still decides every speed below the cap.
+A `PhobosVehicleDrivetrainDef` is a vehicle's engine, gearbox, running gear and mass. The service works back from the vehicle's
+speed to the gear, rpm, load, fuel power and heat, and caps the speed only where the engine's power or the tyres' grip runs out
+(never below 15%: "Wheels spinning"). Vehicle Framework still decides every speed below the cap. The design is in
+[the drivetrain record](development/archive/vehicle-drivetrain-design.md).
 
 ```xml
 <Phobos.VehicleSystems.PhobosVehicleDrivetrainDef>
@@ -729,36 +748,49 @@ tyres' grip runs out (never below 15%: "Wheels spinning"). The design is in
 | `running` | `wheelRadius` (0.38 m), `drivenShare` (0.5: the share of weight on driven wheels), `dragArea` |
 | `mass` | `kilogramsPerVehicleMass` (12), `emptyKilograms` (a real kerb mass, used instead), `fuelKilogramsFull` |
 
-`engine` also takes `ratedKilowatts`, a real engine's rated power used instead of `kilowattsPerTonne`. A `DieselElectric`
-transmission adds `maxTractiveEffortKilonewtons` (the traction motors' most pull) and `continuousTractiveEffortKilonewtons` (what
-they hold indefinitely; above it the `PhobosVehicleSystem_TractionMotors` system heats them, through `Input_TractionLoad`).
-`running` takes `fixedRollingResistance` and `fixedGrip` for running gear on its own surface (rails). A loadout binds `Engine1` to
-`Engine8` for several engines; each below 20% health is out.
+Beyond the table:
 
-A gas turbine adds a `turbine` block to the engine: `idleSpeedPercent` (60), `idleTemperatureAboveAmbient` (363), `deratePerDegree`
-(0.007 above 15 degrees C), `startSpeedPercent` (15), and `ratings`, each with `name`, `share` of maximum continuous output,
-`speedPercent`, `temperatureLimit`, `minutes` (every rating above the first needs one), `thrustKilonewtons` (every rating or none:
-a jet's hover check uses them) and `wet` (one rating may be the water-injected one). A wet rating needs a `waterInjection` block
-(`tankKilograms`, `kilogramsPerSecond`) and a system holding the `injectionWater` quantity in the loadout
-(`PhobosVehicleSystem_WaterInjection`); add `PhobosVehicleSystem_Turbine` for temperature, hot-section wear and starts. The
-shipped archetypes are in `Drivetrains.xml`, every figure labelled. The turbine block also takes `transmissionLimit` (what a
-helicopter's rotor drive accepts, as a share of all engines' maximum-continuous output, scaled by the `RotorDrive` parts' condition;
-demand above it is over-torque, which `PhobosVehicleSystem_RotorDrive` turns into wear) and `liftToWeightAtMaxGross` (for the
-`Thruster` engine kind: thrust as a multiple of empty mass plus full cargo and fuel). A loadout may override either in its
-drivetrain `set`. See [the power and lift record](development/archive/vehicle-power-and-lift-design.md). The design is in
+- `engine` takes `ratedKilowatts`, a real engine's rated power, used instead of `kilowattsPerTonne`.
+- A `DieselElectric` transmission adds `maxTractiveEffortKilonewtons` (the traction motors' most pull) and
+  `continuousTractiveEffortKilonewtons` (what they hold indefinitely; above it the `PhobosVehicleSystem_TractionMotors` system heats
+  them, through `Input_TractionLoad`).
+- `running` takes `fixedRollingResistance` and `fixedGrip` for running gear on its own surface (rails).
+- A loadout binds `Engine1` to `Engine8` for several engines; each below 20% health is out.
+
+**A gas turbine** adds a `turbine` block to the engine:
+
+- `idleSpeedPercent` (60), `idleTemperatureAboveAmbient` (363), `deratePerDegree` (0.007 above 15 degrees C) and
+  `startSpeedPercent` (15).
+- `ratings`, each with `name`, `share` of maximum continuous output, `speedPercent`, `temperatureLimit`, `minutes` (every rating
+  above the first needs one), `thrustKilonewtons` (every rating or none: a jet's hover check uses them) and `wet` (one rating may be
+  the water-injected one).
+- `transmissionLimit`: what a helicopter's rotor drive accepts, as a share of all engines' maximum-continuous output, scaled by the
+  `RotorDrive` parts' condition. Demand above it is over-torque, which `PhobosVehicleSystem_RotorDrive` turns into wear.
+- `liftToWeightAtMaxGross`: for the `Thruster` engine kind, thrust as a multiple of empty mass plus full cargo and fuel.
+
+A loadout may override `transmissionLimit` or `liftToWeightAtMaxGross` in its drivetrain `set`.
+
+- **A wet rating needs** a `waterInjection` block (`tankKilograms`, `kilogramsPerSecond`) and a system holding the `injectionWater`
+  quantity in the loadout (`PhobosVehicleSystem_WaterInjection`).
+- **Add `PhobosVehicleSystem_Turbine`** for temperature, hot-section wear and starts.
+
+The shipped archetypes are in `Drivetrains.xml`, every figure labelled. The designs are in
+[the power and lift record](development/archive/vehicle-power-and-lift-design.md) and
 [the turbine record](development/archive/vehicle-turbine-design.md).
 
 ### Flight profiles
 
-Vehicle Framework gives no throttle, so an aircraft's load comes from its phase. A `PhobosVehicleFlightProfileDef` lists the
-`phases` (`phase`, `label` for the inspect line, `demand` as a share of maximum continuous output, or `hover` true to work it out
-from the aircraft's weight; `running` and `moving`, default true) and a `reader` that tells them apart.
-`Phobos.VehicleSystems.PhaseReader_Members` reads members by name, so your flight framework needs no reference to ours: each rule
-gives a `phase`, an optional `comp` (a comp's class name), a `member` (a field or property, dotted for a path) and `equals` (text,
-compared with the value's name) or `atLeast` (a number). The first matching rule wins. `hoverPowerAtMaxGross` (0.9) is a
-helicopter's hover power at maximum gross weight. `liftCheckAtLaunch` checks an aircraft that launches through Vehicle
-Framework itself against its weight before it lifts off (the shipped `PhobosFlightProfile_StockRotorcraft` and
-`PhobosFlightProfile_StockThrustLift` do). Write your own reader by subclassing `PhaseReader`.
+Vehicle Framework gives no throttle, so an aircraft's load comes from its phase. A `PhobosVehicleFlightProfileDef` holds:
+
+- `phases`: each a `phase`, a `label` for the inspect line, `demand` as a share of maximum continuous output (or `hover` true to
+  work it out from the aircraft's weight), and `running` and `moving` (default true).
+- `reader`: tells the phases apart. `Phobos.VehicleSystems.PhaseReader_Members` reads members by name, so your flight framework
+  needs no reference to ours: each rule gives a `phase`, an optional `comp` (a comp's class name), a `member` (a field or property,
+  dotted for a path) and `equals` (text, compared with the value's name) or `atLeast` (a number). The first matching rule wins.
+  Write your own reader by subclassing `PhaseReader`.
+- `hoverPowerAtMaxGross` (0.9): a helicopter's hover power at maximum gross weight.
+- `liftCheckAtLaunch`: checks an aircraft that launches through Vehicle Framework itself against its weight before it lifts off
+  (the shipped `PhobosFlightProfile_StockRotorcraft` and `PhobosFlightProfile_StockThrustLift` do).
 
 ### The hover check for flight mods
 
@@ -769,11 +801,14 @@ Harrier's pad landings. "Allow at a cost" and "warn only" need nothing from a fl
 
 ## Water for services
 
-A service's `waterLitres` comes from the one registered water source. None is registered by default, so water is free, as the
-game treats it. With Dubs Bad Hygiene, D'thorga Framework registers its plumbing: a pipe with a water tower under or beside the
-parked vehicle, and the service waits with the reason until one is there. Another mod may register its own source by
-implementing `VehicleWater.ISource` (`CanDraw` with an in-world reason, `TryDraw`) and calling `VehicleWater.Register` at startup;
-the last one registered is used, and a source that throws is dropped (water is free again until restart).
+A service's `waterLitres` comes from the one registered water source.
+
+- **None is registered by default, so water is free.**
+- **With Dubs Bad Hygiene**, D'thorga Framework registers its plumbing: a pipe with a water tower under or beside the parked
+  vehicle, and the service waits with the reason until one is there.
+- **Another mod registers its own source** by implementing `VehicleWater.ISource` (`CanDraw` with an in-world reason, `TryDraw`)
+  and calling `VehicleWater.Register` at startup. The last one registered is used, and a source that throws is dropped (water is
+  free again until restart).
 
 A service's `suppliesWithoutWaterSource` are taken from the cargo, on top of `supplies`, only while no source is registered: the shipped
 coolant top-up uses them so that chemfuel stands in for the water without Dubs Bad Hygiene.
@@ -781,19 +816,15 @@ coolant top-up uses them so that chemfuel stands in for the water without Dubs B
 ## The world map and the cab
 
 The systems keep running while a vehicle travels in a caravan: wear, charge, heat and fuel, with the engine counted as running
-only while the caravan moves (a caravan rests from 22:00 to 06:00, engine off). The drivetrain's speed cap slows the caravan
-(Vehicle Framework's ticks per move, with an explanation line), and a `RefuseMove` effect stops it, through the caravan comp the
-Framework adds to Vehicle Framework's vehicle caravan (`Common/Patches/Phobos/Framework/VehicleSystems/VehicleCaravan.xml`), whose
-inspect text carries the reason. Services, water stops and shore charging need a map.
+only while the caravan moves (a caravan rests from 22:00 to 06:00, engine off). The drivetrain's speed cap slows the caravan,
+and a `RefuseMove` effect stops it; the caravan's inspect text carries the reason (the comp added by
+`Common/Patches/Phobos/Framework/VehicleSystems/VehicleCaravan.xml`). **Services, water stops and shore charging need a map.**
 
-A closed cab's temperature (the Cabin system's `cabTemperature`) reaches the game through the Framework core's held-temperature
-registry (`Phobos.Framework.Environment.HeldTemperature`): the game asks a held pawn's holders for a fixed temperature before the
-cell or the tile, and the vehicle part registers Vehicle Framework's role handler with the cab's reading. Any mod can register a
-reader for its own holder type the same way. A jump-start needs a `PhobosVehicleSystems_JumpStartKit` in stock or aboard when the
-player's setting says so (`JumpStarts.NeedsKit`), found through the core's `Phobos.Framework.Items.ItemFinder`.
-
-**From 0.18.0** (`docs/development/vehicle-world-map-design.md`):
-
+- **The cab's temperature.** A closed cab's temperature (the Cabin system's `cabTemperature`) reaches the game through the Framework
+  core's held-temperature registry (`Phobos.Framework.Environment.HeldTemperature`). Any mod can register a reader for its own
+  holder type the same way.
+- **Jump-starts.** A jump-start needs a `PhobosVehicleSystems_JumpStartKit` in stock or aboard when the player's setting says so
+  (`JumpStarts.NeedsKit`), found through the core's `Phobos.Framework.Items.ItemFinder`.
 - **The ground on the world map.** A caravan's drivetrain reads the tile through the core's `Phobos.Framework.WorldMap.BiomeGround`:
   the biome's typical terrain (its `terrainsByFertility` entry at fertility 0.5), its `movementDifficulty`, the game's winter offset
   and the road. `WorldGroundRules.PathCost` turns them into a path cost for the same ground curves a map cell uses. **A biome of
@@ -807,34 +838,47 @@ player's setting says so (`JumpStarts.NeedsKit`), found through the core's `Phob
 - **RimHUD.** `Mods/VehiclesRimHUD/Common` holds a `RimHUD.CustomValueDef` naming `Phobos.VehicleSystems.RimHudVehicleValue`, loaded
   only with both Vehicle Framework and RimHUD. RimHUD calls its `GetParameters(Pawn)` by reflection.
 
+The design of the last four is in `docs/development/vehicle-world-map-design.md`.
+
 ## How a system appears in the tabs
 
 Every vehicle with systems gets two inspector tabs (`Presentation/ITab_VehicleDashboard.cs`, `ITab_VehicleSystems.cs`), added to
-the design beside Vehicle Framework's own. The **Dashboard** shows a gauge for each quantity with `showOnDashboard`, coloured by its
-stage (green; amber for a `notable` stage; red when the stage refuses, damages or explodes), a warning light for every notable
-stage, the waiting line (a refusal, or the due service and what it lacks), a button for each `toggle` load with its `iconPath`,
-and the service button. The **Systems** tab lists every system that runs on the vehicle: each quantity that is not `hidden` (Engineer
-mode shows hidden ones too) with its figure, stage and a bar for Fraction and Celsius units; each role's parts; the drivetrain and
-turbine figures; and in Engineer mode a graph of the last day (the comp keeps one sample per rare tick of every shown quantity,
-saved with the vehicle) and the flows an hour. The widgets are the Framework core's `Phobos.Framework.Interface.PhobosWidgets` (in the core's `UI/` folder), so a tab
-of your own can draw the same gauges and graphs; `KitTabState<T>` (the UI kit; `TabState<T>` until Framework 0.475.0, obsolete) holds per-thing state for a shared tab instance. From 0.23.0 both tabs
-also show on a vehicle caravan and an aircraft in flight on the world map, drawn by the same code (`ITab_VehicleDashboard.Draw` and
-`ITab_VehicleSystems.Draw`), with a vehicle list when there are several.
+the design beside Vehicle Framework's own. Both also show on a vehicle caravan and an aircraft in flight on the world map
+(`ITab_VehicleDashboard.Draw` and `ITab_VehicleSystems.Draw`).
+
+| What you write | Where it shows |
+| --- | --- |
+| A quantity with `showOnDashboard` | **Dashboard**: a gauge, coloured by its stage (green; amber for a `notable` stage; red when the stage refuses, damages or explodes). |
+| A `notable` stage | Dashboard: a warning light. |
+| A refusal, or a due service and what it lacks | Dashboard: the waiting line. The service button is there too. |
+| A `toggle` load | Dashboard: a button, with its `iconPath`. |
+| A quantity that is not `hidden` | **Systems** tab: its figure, stage and a bar for Fraction and Celsius units. Engineer mode shows hidden ones too, with a graph of the last day and the flows an hour. |
+| A role | Systems tab: its parts, with the drivetrain and turbine figures. |
+
+The widgets are the Framework core's `Phobos.Framework.Interface.PhobosWidgets` (in the core's `UI/` folder), so a tab of your own
+can draw the same gauges and graphs. `KitTabState<T>` (the UI kit; `TabState<T>` is obsolete) holds per-thing state for a shared tab
+instance.
 
 ## Dev actions
 
-With dev mode on, the debug actions menu's D'thorga category holds, for the selected vehicles: **log selected** (every system's
-quantities, stages and parts), **set a quantity** (any non-derived quantity to 0, 25, 50, 75 or 100% of its range), **request a
-service**, **remove from this colony** (the sweep before removing the mod), **hit a part** (a 20-point hit on a role's first part
-through Vehicle Framework's own damage path, which Combat Extended replaces, so part-hit rules can be checked under both), **log
-part health memory** (what the systems last saw of each part's health), **explode the boiler now** (runs a system's explosion
-effect whatever the player's setting, after a confirmation: destructive), **toggle a load**, **give a jump-start kit**, **give a
-booster pack** (full, one start left, or flat), **flatten the battery**, **log cab comfort** (the cab, the outside, and each person
-aboard with their comfortable range and the mood it gives), and on the world map with a vehicle caravan selected **log caravan
-state** (now with the tile's ground: biome, typical terrain, road, winter and the path cost) and **set caravan cap** (half, crawl
-or clear, to see the caravan slow and its explanation). The cab's temperature is set through **set a quantity**. For the tabs:
-**fill history with a test curve** (a day of sine waves in every graph), **open the Dashboard tab**, **open the Systems tab** and
-**log tab state** (how many vehicles' tab state is held; it should be none after the tab closes).
+With dev mode on, the debug actions menu's D'thorga category holds these, for the selected vehicles:
+
+| Action | What it does |
+| --- | --- |
+| **log selected** | Every system's quantities, stages and parts. |
+| **set a quantity** | Any non-derived quantity to 0, 25, 50, 75 or 100% of its range. The cab's temperature is set this way. |
+| **request a service**, **toggle a load**, **flatten the battery**, **give a jump-start kit** | As named. |
+| **give a booster pack** | Full, one start left, or flat. |
+| **remove from this colony** | The sweep before removing the mod. |
+| **hit a part** | A 20-point hit on a role's first part through Vehicle Framework's own damage path, which Combat Extended replaces, so part-hit rules can be checked under both. |
+| **log part health memory** | What the systems last saw of each part's health. |
+| **explode the boiler now** | Runs a system's explosion effect whatever the player's setting, after a confirmation. **Destructive.** |
+| **log cab comfort** | The cab, the outside, and each person aboard with their comfortable range and the mood it gives. |
+| **log caravan state** | On the world map, with a vehicle caravan selected: its state, with the tile's ground (biome, typical terrain, road, winter and the path cost). |
+| **set caravan cap** | On the world map, with a vehicle caravan selected: half, crawl or clear, to see the caravan slow and its explanation. |
+| **fill history with a test curve** | For the tabs: a day of sine waves in every graph. |
+| **open the Dashboard tab**, **open the Systems tab** | As named. |
+| **log tab state** | How many vehicles' tab state is held; it should be none after the tab closes. |
 
 Two checks need no vehicle selected:
 
@@ -860,18 +904,23 @@ Vehicle Framework's `Mass` is not comparable between mods, so a vehicle can carr
 </Operation>
 ```
 
-Empty mass, most specific first: the player's tuning in Vehicle Framework's window; this extension; the loadout's or drivetrain's
-`emptyKilograms`; `Mass` times `kilogramsPerVehicleMass` (12), never below 50 kg. Engine power: this extension; the loadout's or
-drivetrain's `ratedKilowatts`; power per tonne times the empty mass. A quantity that counts what is used up can carry a
-`remainingLabel` ("tread"): the tabs' gauges then show what is left, full when new.
+Which figure is used, most specific first:
+
+- **Empty mass**: the player's tuning in Vehicle Framework's window; this extension; the loadout's or drivetrain's
+  `emptyKilograms`; `Mass` times `kilogramsPerVehicleMass` (12), never below 50 kg.
+- **Engine power**: this extension; the loadout's or drivetrain's `ratedKilowatts`; power per tonne times the empty mass.
+
+A quantity that counts what is used up can carry a `remainingLabel` ("tread"): the tabs' gauges then show what is left, full when new.
 
 ## The Health tab
 
 `ITab_PhobosVehicleHealth` replaces `Vehicles.ITab_Vehicle_Health` in each fitted design's `inspectorTabs` (a setting keeps VF's).
-It shows every part of the vehicle, bound or not, grouped External then Internal. **A system's stages appear under the parts of its
-first role** (`roles[0]`): put the role the condition belongs to first. A stage shows when it is `notable` or carries effects; a
-hidden quantity's stage shows only when it carries effects (a refusal, say). The tab rebuilds its rows when the comp's
-`HealthViewVersion` changes (a hit, a repair, an update) and never otherwise.
+It shows every part of the vehicle, bound or not.
+
+- **A system's stages appear under the parts of its first role** (`roles[0]`): put the role the condition belongs to first.
+- A stage shows when it is `notable` or carries effects; a hidden quantity's stage shows only when it carries effects (a refusal,
+  say).
+- The tab rebuilds its rows only when the comp's `HealthViewVersion` changes (a hit, a repair, an update).
 
 ## Pipes beneath a vehicle
 
@@ -921,10 +970,9 @@ cooling system's `coolantLevel`; a fault is an `Effect_StatFactor` or an `Effect
   switched off in the settings.
 - Conditions are saved by the part's key, never its position. One whose part has gone (a removed mod's part, a changed design) is
   dropped on the next update with a line in the log; the uninstall sweep drops them all.
-- The Health tab shows each condition under its part ("Holed: leaking", with the severity in Operator and Engineer); clicking it
-  opens the Systems tab at the system that gave it.
+- The Health tab shows each condition under its part; clicking it opens the Systems tab at the system that gave it.
 - The dev action **Vehicle systems: give a part condition** sets any condition on the selected vehicle's part of a role, to see
-  each stage without arranging a hit; **Vehicle systems: hit a part** hits it through Vehicle Framework's damage path.
+  each stage without arranging a hit.
 
 ## Parts and repairs
 
@@ -960,40 +1008,54 @@ A condition can also need a job of its own: `needsServiceFrom` (the severity fro
 
 ## Detail tiers
 
-Every fitted vehicle has a tier, read on the rare tick from the Framework core's `DetailTierRule`: the player's own vehicles are
-`Full` wherever they are; another faction's are `Lite` on a map (hits are counted through the reactor and the rare-tick sweep;
-no system advances, no event effects, no drivetrain samples) and `Off` elsewhere, unless the player's setting gives everyone full
-detail. `comp.Tier` says which. Effects and inputs of your own need no change: they are simply not evaluated on a Lite vehicle.
+Every fitted vehicle has a tier (the Framework core's `DetailTierRule`); `comp.Tier` says which.
+
+| Tier | Which vehicles |
+| --- | --- |
+| `Full` | The player's own, wherever they are; everyone's when the player's setting gives everyone full detail. |
+| `Lite` | Another faction's, on a map: hits are counted; no system advances, no event effects, no drivetrain samples. |
+| `Off` | Another faction's, elsewhere. |
+
+Effects and inputs of your own need no change: they are not evaluated on a Lite vehicle.
 
 ## Climate control
 
-A loadout's electrical load may carry `available`, a condition saying whether the vehicle has it fitted at all: while it does not hold,
-the load never runs and its switch is not shown. The shipped `climateControl` load uses `When_ClimateControl`, which holds when the
-vehicle's `PhobosVehicleCabinExtension` or its loadout's `cabin` block says `climateControl`, when the design is spacer tech or later,
-or when the player's setting gives it to every closed cab. The Cabin system then holds the cab near `climateTarget` (21), and the
-manual heater and air conditioner stand down (their `when` holds only while `climateControl` is not active).
+The shipped `climateControl` load's `available` is `When_ClimateControl`: while it does not hold, the load never runs and its switch
+is not shown. It holds when the vehicle's `PhobosVehicleCabinExtension` or its loadout's `cabin` block says `climateControl`, when
+the design is spacer tech or later, or when the player's setting gives it to every closed cab.
+
+The Cabin system then holds the cab near `climateTarget` (21), and the manual heater and air conditioner stand down (their `when`
+holds only while `climateControl` is not active).
 
 ## Bleed air on a flight profile
 
-`reactionControlBleed` (the extra share of the engine's work its puffer jets take in a hover phase), `gustBleedFactor` (how much strong
-wind raises it; 0.5 is half as much again) and `cabinBleed` (the share while the cab heater or climate control runs). Each raises the
-engine's demand for the same thrust (`BleedRule`), so the turbine runs hotter and the hover margin shrinks by as much. All default to
-0, except the gust factor.
+| Flight profile field | What it is |
+| --- | --- |
+| `reactionControlBleed` | The extra share of the engine's work its puffer jets take in a hover phase. |
+| `gustBleedFactor` | How much strong wind raises it; 0.5 is half as much again. |
+| `cabinBleed` | The share while the cab heater or climate control runs. |
+
+Each raises the engine's demand for the same thrust (`BleedRule`), so the turbine runs hotter and the hover margin shrinks by as
+much. All default to 0, except the gust factor.
 
 ## Electric vehicles
 
 `PhobosVehicleLoadout_LandElectric` (kind `Electric`) claims every land vehicle Vehicle Framework runs on electricity. Its systems use
-four schema pieces any system may: `Effect_ChargeFactor` (`factor`: how fast the vehicle charges from the grid while the stage lasts;
-the stages' factors multiply), `Effect_LimitCharge` (`quantity`, `remaining`, `floor`: holds the charge to a share of capacity),
-`When_Charging`, and `ofCapacity` on `Effect_ConsumeFuel` (the rate is a share of capacity an hour, since mods' units of charge
-differ). A mod can make a vehicle electric for players who want it with the core's `PatchOperationPhobosFlag` (`flag`, `operations`),
+four schema pieces any system may, each in its table above:
+
+- `Effect_ChargeFactor` (the stages' factors multiply).
+- `Effect_LimitCharge`.
+- `When_Charging`.
+- `ofCapacity` on `Effect_ConsumeFuel` (a share of capacity an hour, since mods' units of charge differ).
+
+A mod can make a vehicle electric for players who want it with the core's `PatchOperationPhobosFlag` (`flag`, `operations`),
 which applies only while a setting flag its mod registered with `PatchFlags.Register` is on (see the Lightning in D'thorga Vehicles).
 
 ## Tuning in Vehicle Framework's window
 
 Players can change some of the shipped systems' parameters per vehicle in Vehicle Framework's own settings: battery capacity,
 alternator output, starter draw, engine heat, radiator cooling, thermostat, oil use, tyre wear, gearbox heat, the air
-brakes' compressor and leak, and (0.19.0) the empty mass. Each field starts at the vehicle's figure after its loadout's overrides, and the player's change
+brakes' compressor and leak, and the empty mass. Each field starts at the vehicle's figure after its loadout's overrides, and the player's change
 wins over the loadout. Vehicle Framework shows fields, not lists, so your own systems' parameters are tuned in loadouts only.
 
 ## A class of your own
@@ -1026,11 +1088,25 @@ is active.
 
 ## Bulk tanks
 
-Give a vehicle a `Phobos.VehicleSystems.CompProperties_PhobosTank` listing its `fittings`: each names an upgrade node, the phase it holds (`Liquid` or `Gas`), `maxCompartments`, how many hours its contents take to reach the outside temperature (`hoursToOutside`), `spoilRate` and `loadWeight`. The node's `StatUpgrade` sets `Phobos_TankCapacity`, and the vehicle's parts feed `Phobos_PumpRate`, `Phobos_TankIntegrity` and `Phobos_RigControl`.
+1. Give a vehicle a `Phobos.VehicleSystems.CompProperties_PhobosTank` listing its `fittings`: each names an upgrade node, the phase
+   it holds (`Liquid` or `Gas`), `maxCompartments`, how many hours its contents take to reach the outside temperature
+   (`hoursToOutside`), `spoilRate` and `loadWeight`.
+2. The node's `StatUpgrade` sets `Phobos_TankCapacity`, and the vehicle's parts feed `Phobos_PumpRate`, `Phobos_TankIntegrity` and
+   `Phobos_RigControl`.
+3. List `compartmentNodes` (each a `node` and how many `compartments` it gives) to let the tree divide a tank.
 
-List `compartmentNodes` (each a `node` and how many `compartments` it gives) to let the tree divide a tank.
+A fluid is a `Phobos.VehicleSystems.PhobosTankContentsDef`:
 
-A fluid is a `Phobos.VehicleSystems.PhobosTankContentsDef`: `phase`, `foodStatus` (`Auto` reads the nutrition of its item, `Food` and `NotFood` are the whitelist and blacklist), `unitLabel`, `kilogramsPerUnit`, `flammable`, `spillFilth`, the optional limits `freezesBelow`, `thickensBelow` with `thickestAt`, `spoilsAfterDays` (with `spoilWord`) and `ventsAbove`, what it does when things go wrong (`detonatesOnHit`, `explosionDamage`, `explosionRadiusFactor`, `ignitesWhenSpilled`, `pollutionCellsPerUnit`), and its `ports`. Shipped ports: `Port_Items` (with `unitsPerItem`), `Port_VehicleFuel`, `Phobos.VehicleSystems.Pipes.Port_PipeNet` (with `net`, needs Vanilla Expanded Framework) and `Phobos.VehicleSystems.Hygiene.Port_DubsPlumbing` and `Port_DubsSeptic` (need Dubs Bad Hygiene). Subclass `TankPort` for your own: `Draw` and `Give` return the units moved. See D'thorga Vehicles' bulk tanker for a worked example.
+- **What it is**: `phase`, `foodStatus` (`Auto` reads the nutrition of its item, `Food` and `NotFood` are the whitelist and
+  blacklist), `unitLabel`, `kilogramsPerUnit`, `flammable`, `spillFilth`.
+- **Optional limits**: `freezesBelow`, `thickensBelow` with `thickestAt`, `spoilsAfterDays` (with `spoilWord`) and `ventsAbove`.
+- **When things go wrong**: `detonatesOnHit`, `explosionDamage`, `explosionRadiusFactor`, `ignitesWhenSpilled`,
+  `pollutionCellsPerUnit`.
+- **Its `ports`.** Shipped: `Port_Items` (with `unitsPerItem`), `Port_VehicleFuel`, `Phobos.VehicleSystems.Pipes.Port_PipeNet`
+  (with `net`, needs Vanilla Expanded Framework) and `Phobos.VehicleSystems.Hygiene.Port_DubsPlumbing` and `Port_DubsSeptic` (need
+  Dubs Bad Hygiene). Subclass `TankPort` for your own: `Draw` and `Give` return the units moved.
+
+See D'thorga Vehicles' bulk tanker for a worked example.
 
 ## Submersibles
 
@@ -1052,25 +1128,30 @@ Vehicles' trees (`UpgradeTree_BulkTanker.xml` and the others) opt in.
 Vehicle Framework's `prerequisiteNodes` all have to be fitted. For "any one of" (alternatives such as the tanker's tanks), put
 `Phobos.VehicleSystems.PhobosUpgradeAnyOf` in the tree's `modExtensions` with one `links` entry per node: its `node`, the keys in
 `anyOf`, and `holdsParent` true when the fitted parent cannot come off while the node is on (the compartments inside a tank) or left
-false when the parents may swap under it (a hose reel on the truck). The Upgrades tab draws each link as a branch from every parent
-to a bar and down to the node, and its buttons say what to fit or take off first. A key the tree does not have (one added only by a
-tie-in patch) is never fitted and not drawn, so a link may name optional nodes. Vehicle Framework's random upgrades for other
-factions' vehicles respect it too. `UpgradeTree_BulkTanker.xml` is the worked example.
+false when the parents may swap under it (a hose reel on the truck). The Upgrades tab draws each link, and its buttons say what to
+fit or take off first. A key the tree does not have (one added only by a tie-in patch) is never fitted and not drawn, so a link may
+name optional nodes. Vehicle Framework's random upgrades for other factions' vehicles respect it too. `UpgradeTree_BulkTanker.xml`
+is the worked example.
 
 ## Armour by class
 
-Give each part of a vehicle one armour class's Vehicle Framework rating in its `armor` (both `ArmorRating_Sharp` and
-`ArmorRating_Blunt`), and in a folder that loads only with Combat Extended replace the same parts' `armor` with that class's
-millimetres and megapascals. The classes are `Phobos.VehicleSystems.PhobosArmourClassDef` (`ArmourClasses.xml`), named by the threat
-each stops; the Health tab shows a part's class when its figures are one. Put `Phobos.VehicleSystems.PhobosArmourExtension` in the
-VehicleDef's `modExtensions`: `hitWidthCells` is the width Combat Extended shoots at (it otherwise tests one cell), and
-`appendedPartsInside` (on by default) puts the parts our systems append inside, so each cell keeps one outer part.
-`python scripts/check-vehicle-armour.py` checks every vehicle carrying the extension. D'thorga Vehicles' service trucks and their
-`Mods/CombatExtended/Patches/*_Armour.xml` are the worked example ([the design](development/archive/vehicle-armour.md)).
+The classes are `Phobos.VehicleSystems.PhobosArmourClassDef` (`ArmourClasses.xml`), named by the threat each stops; the Health tab
+shows a part's class when its figures are one.
+
+1. Give each part of a vehicle one armour class's Vehicle Framework rating in its `armor` (both `ArmorRating_Sharp` and
+   `ArmorRating_Blunt`).
+2. In a folder that loads only with Combat Extended, replace the same parts' `armor` with that class's millimetres and megapascals.
+3. Put `Phobos.VehicleSystems.PhobosArmourExtension` in the VehicleDef's `modExtensions`: `hitWidthCells` is the width Combat
+   Extended shoots at (it otherwise tests one cell), and `appendedPartsInside` (on by default) puts the parts our systems append
+   inside, so each cell keeps one outer part.
+4. Run `python scripts/check-vehicle-armour.py`: it checks every vehicle carrying the extension.
+
+D'thorga Vehicles' service trucks and their `Mods/CombatExtended/Patches/*_Armour.xml` are the worked example
+([the design](development/archive/vehicle-armour.md)).
 
 ## Gathering runs
 
-A vehicle can fetch loose things about the map by itself (Framework 0.143.0; [the design](development/vehicle-gathering-runs.md)). Give it
+A vehicle can fetch loose things about the map by itself ([the design](development/vehicle-gathering-runs.md)). Give it
 two comps: a worker that picks things up where it stands, and `Phobos.VehicleSystems.CompProperties_PhobosGatherRun`, which drives it
 and decides what is wanted.
 
@@ -1080,7 +1161,7 @@ and decides what is wanted.
 - **The run** takes `defaultFilter` (what it gathers until the player chooses) and `choosableFilter` (what may be chosen), both written as
   a stockpile's `ThingFilter` is; `thingsPerLook`, `stuckTicks`, `failedDrivesToGiveUp`, `stopForEnemies`; and `runIconPath` and
   `filterIconPath` for its two buttons. D'thorga Vehicles' Talus (`Vehicle_Tipper.xml`) is the worked example.
-- **Unloading** (Framework 0.144.0): a comp implementing `Phobos.VehicleSystems.IVehicleUnloadWorker` puts the load down over the
+- **Unloading**: a comp implementing `Phobos.VehicleSystems.IVehicleUnloadWorker` puts the load down over the
   vehicle's tail (the tipper's tip is the worked example); with one, the run's **Gather what** window offers **Unload at**, and the run
   backs up to the chosen place when full. Put `<li Class="Phobos.VehicleSystems.PhobosBackUpSideExtension"><side>Back</side></li>` in a
   storage building's `modExtensions` to have vehicles back up only to that side (`Front` or `Back` of the way it faces), as the bulk
@@ -1094,11 +1175,16 @@ and decides what is wanted.
 
 ## Fittings, families, grades and tunes
 
-**Fittings are the vehicle systems' upgrades, and another mod adds its own in XML.** A fitting is bolted onto one part of one vehicle
-(a bigger radiator, a cargo hook, a cab fridge). A tune is a named setting of the engine, the gearing or the boost, chosen per vehicle.
-A grade says how well a part is made (salvaged, standard, heavy-duty). A family is a button that orders several fittings at once. A fit set
-is what another faction's vehicle may be found with. The player orders all of them from the vehicle's fittings window, and a mechanic does
-the work with the Construction skill.
+**Fittings are the vehicle systems' upgrades, and another mod adds its own in XML.** The player orders them from the vehicle's
+fittings window, and a mechanic does the work with the Construction skill.
+
+| Thing | What it is |
+| --- | --- |
+| Fitting | Bolted onto one part of one vehicle (a bigger radiator, a cargo hook, a cab fridge). |
+| Tune | A named setting of the engine, the gearing or the boost, chosen per vehicle. |
+| Grade | How well a part is made (salvaged, standard, heavy-duty). |
+| Family | A button that orders several fittings at once. |
+| Fit set | What another faction's vehicle may be found with. |
 
 Gotchas first:
 
@@ -1110,18 +1196,12 @@ Gotchas first:
 - **A fitting must move something the vehicle has, or it is not offered.** The offer check counts a stat factor, a power or fuel factor,
   a grant, a turbine or cartridge factor (only where the vehicle has a turbine or dispensers), a parameter floor above what the vehicle
   has, a parameter factor on a parameter one of the vehicle's systems has, electrical `loads` or `solarWatts` (where the vehicle has
-  the main or auxiliary electrical system; since Framework 0.368.1), or a `fuelCapacityFactor` (where it carries fuel; since
-  0.368.1). So a radiator fitting is not offered on a vehicle whose loadout dropped the cooling system. A fitting whose only effect is
-  `kilograms` is never offered.
+  the main or auxiliary electrical system), or a `fuelCapacityFactor` (where it carries fuel). So a radiator fitting is not offered
+  on a vehicle whose loadout dropped the cooling system. A fitting whose only effect is `kilograms` is never offered.
 - **Factors are shared across a role's parts.** A fitting on one of four wheels gives the fourth root of its factor, so fitting all four
   gives exactly the factor written (`FittingRule.PartShare`). Fitting one engine of two gives half the effect, by the same rule.
-- **Tunes only appear where engine power reaches the road**: a piston engine under the player's full drivetrain model, with an automatic,
-  direct or diesel-electric transmission. Gearing tunes need an automatic or direct transmission; boost tunes need a turbocharger, fitted
-  or built in.
 - **Tunes and changes of grade wait for a dyno bay** while the player's setting **Tunes, changes of grade and heavy overhauls need a dyno
   bay** is on (the default). Fittings are worked anywhere.
-- **Exactly one grade is the default, and one tune on each axis.** The code takes the first loaded `isDefault` grade as a part as built,
-  and the first `isDefault` tune of an axis (in `order`) as the setting as built. A second one is a config error naming the Def and the default used.
 - **Costs grow with the vehicle.** The listed `materials` and `work` are for a 5-tonne vehicle at the Standard presets; the player's
   settings **Time to fit and tune**, **Materials to fit and tune** and **Bigger vehicles cost more to fit and tune** move them. Only bulk
   materials grow with weight: a packed machine or a part counted in ones (a turbine assembly) stays one. The same rule prices trees that
@@ -1212,8 +1292,8 @@ loadouts bind them. Naming one of these puts your fitting on every vehicle that 
 | `jamRadiusFactor` | A factor on the vehicle's electronic jamming reach (1). Several multiply. |
 | `cartridgeFactor` | A factor on the countermeasure dispensers' magazine (1). |
 | `grants` | Abilities the vehicle gains, by name (none): see below. A fitting that grants something need move no figure. |
-| `feed` | What a granted ability needs to work (none): an electrical `load`, a `quantity` with `atLeast`, and `engineRunning`. **Read only by the code behind the ability**, today the rescue hoist, the recovery winch, cabin oxygen, the route kit, the optionally piloted kit, the mech control link, and the Radio's aviation, marine and dual-band radios, remote control kit and repeater kit. See [What a fitting needs to work](#what-a-fitting-needs-to-work). |
-| `loads` | Electrical loads it brings while fitted, written as a loadout's `loads` are ([Electrical loads](#electrical-loads)). **Names must not repeat a loadout's load.** An ability that asks for power through `comp.Fittings.GrantsPowered(ability)` (the jamming pod does) works only while all the fitting's loads run. |
+| `feed` | What a granted ability needs to work (none): an electrical `load`, a `quantity` with `atLeast`, and `engineRunning`. **Read only by the code behind the ability**: the abilities that ask are listed under [What a fitting needs to work](#what-a-fitting-needs-to-work). |
+| `loads` | Electrical loads it brings while fitted, written as a loadout's `loads` are ([Electrical loads](#electrical-loads)). **Names must not repeat a loadout's load.** An ability read through `comp.Fittings.GrantsPowered(ability)` works only while all of them run. |
 | `kilograms` | Cargo capacity it takes while fitted, a flat weight (0). No drag or speed change. |
 | `givesBack` | What taking it off puts into the vehicle's cargo (nothing): the kit, not its brackets. |
 | `unitVolts` | The voltage of one unit (0: one unit on any vehicle). A vehicle whose electrics run at a multiple takes that many in series, and pays for, carries and gets back that many: a 12-volt house battery is two on a 24-volt truck. |
@@ -1230,7 +1310,7 @@ loadouts bind them. Naming one of these puts your fitting on every vehicle that 
 | `kinds` | Only vehicles whose loadout is of one of these kinds, such as `Aircraft` (any). |
 | `alsoLoadouts` | With `kinds`: loadouts, by defName, that may take it whatever their kind (none). Names, not Def references, so a loadout of a mod that is not loaded is never matched and never an error. The litter kits name five land vehicles built as ambulances. |
 | `flatDeckOnly` | Only vehicles whose VehicleDef carries `PhobosFlatDeckExtension` (false). |
-| `replacesUpgradeNodes` | Keys of upgrade nodes this fitting has replaced (none). A vehicle saved with such a node done, whose tree no longer has it, is given the fitting free at its next load, once; an upgrade half-built for it is called off and its materials set down. Nothing changes while a tree still has a node by that key. Framework 0.395.0; the remote control kit names the service trucks' old node. |
+| `replacesUpgradeNodes` | Keys of upgrade nodes this fitting has replaced (none). A vehicle saved with such a node done, whose tree no longer has it, is given the fitting free at its next load, once; an upgrade half-built for it is called off and its materials set down. Nothing changes while a tree still has a node by that key. The remote control kit names the service trucks' old node. |
 
 **Grants** are words that our code, or your own, reads. Ours include `CargoHook` (a helicopter lifts a vehicle on a sling), `Litter`,
 `FastRope`, `RescueHoist`, `CabinOxygen`, `RecoveryWinch`, `WorkLights`, `Boost` (opens the boost tune), `Turbocharger`, `Fridge`,
@@ -1252,10 +1332,8 @@ Gotchas for fittings:
 ### What a fitting needs to work
 
 A powered fitting says what it uses up with a `feed`: an electrical load, a system quantity it draws on, or the engine running. When the
-player asks it to work and it cannot, the order is refused with the reason in the player's words, the engine first, then power, then
-supply ("{VEHICLE}'s engine must be running for {WHAT} to work", "{VEHICLE} has no power for {WHAT}: the battery is flat, or the load
-has been shed", "{VEHICLE} has too little {SUPPLY} for {WHAT}", where the supply is the quantity's label). From the recovery winch and the cabin oxygen kit
-(`Fittings.xml`), trimmed:
+player asks it to work and it cannot, the order is refused with the reason in the player's words: the engine first, then power, then
+supply (named by the quantity's label). From the recovery winch and the cabin oxygen kit (`Fittings.xml`), trimmed:
 
 ```xml
 <!-- The winch's own load is on the land loadouts (winch, 150 A, never shed). -->
@@ -1298,7 +1376,7 @@ has been shed", "{VEHICLE} has too little {SUPPLY} for {WHAT}", where the supply
 ### A device a vehicle carries
 
 A device is a fitting that works where the vehicle is: a radar, a jammer, a radio, an instrument. `Phobos.VehicleSystems.VehicleDevices`
-keeps once what every such device needs (D'thorga Framework, the 6 Dec 2026 round's GAT9):
+keeps once what every such device needs:
 
 - **Where it is**: `VehicleDevices.PlaceOf(vehicle, mountMetres)` returns a `DevicePlace`. Standing on a map: the map, its cell and the
   mount's height (in the air over its map, the cruising height). In flight on the world map: the tile beneath (or the centre of a station
@@ -1307,8 +1385,7 @@ keeps once what every such device needs (D'thorga Framework, the 6 Dec 2026 roun
 - **Whether it works**: `VehicleDevices.Works(vehicle, "MyGrant")` and `WhyNot(vehicle, "MyGrant", "my radar")`, the [feed](#what-a-fitting-needs-to-work)
   rules: its fitting on a standing part, its load able to run.
 - **What it costs**: give it a `toggle` load with its real `amps`, so its switch is its on/standby switch and its power comes out of the
-  battery, and through the alternator out of the fuel, by the electrical model. Add `wearRole` and `wearSharePerHour` to the load for
-  wear by running hours. A load that is off, on standby, shed or without power wears nothing.
+  battery. Add `wearRole` and `wearSharePerHour` to the load for wear by running hours. A load that is off, on standby, shed or without power wears nothing.
 - **What it sends out**: `VehicleDevices.AsEmitter(vehicle, place, use, watts, mhz, gainDbi, on)` gives the [emitter](modding/radio-framework.md)
   to list from your `EmitterList.Register` (on a map) or `RegisterWorld` (over the world map) source.
 
@@ -1334,8 +1411,13 @@ reads at the intervals its own code keeps (for ours, its colony twin's). The wea
 
 A tune is one named setting on an axis: `Engine`, `Gearing` or `Boost`. The fittings window shows every tune of an axis left to right
 by `order`, and the vehicle keeps one per axis. The one marked `isDefault` is the vehicle as built: it moves nothing, never waits for
-research, and choosing it again puts the vehicle back. A boost tune stands down while no turbocharger is fitted. From `Fittings.xml`,
-figures authored:
+research, and choosing it again puts the vehicle back. A boost tune stands down while no turbocharger is fitted.
+
+- **Tunes only appear where engine power reaches the road**: a piston engine under the player's full drivetrain model, with an
+  automatic, direct or diesel-electric transmission.
+- Gearing tunes need an automatic or direct transmission; boost tunes need a turbocharger, fitted or built in.
+
+From `Fittings.xml`, figures authored:
 
 ```xml
 <Phobos.VehicleSystems.PhobosVehicleTuneDef>
@@ -1362,7 +1444,7 @@ figures authored:
 | Field (`Phobos.VehicleSystems.PhobosVehicleTuneDef`) | What it does (default) |
 | --- | --- |
 | `axis` | `Engine`, `Gearing` or `Boost` (`Engine`). |
-| `isDefault` | The setting as built (false). One to an axis. A second is a config error. |
+| `isDefault` | The setting as built (false). **One to an axis**: the first of an axis (in `order`) is used, and a second is a config error naming the Def and the default used. |
 | `order` | Left to right in the window (0). |
 | `materials`, `work`, `minSkill` | As a fitting's (none, 1000, 0). |
 | `researchPrerequisites` | Research it needs, all of it (none). The default never needs any. |
@@ -1377,8 +1459,8 @@ The load-time check refuses a tune that is not the default and moves no figure, 
 
 ### Part grades
 
-A grade says how well a part is made. The player chooses one when a destroyed part is replaced, or orders a refit of a working part,
-which costs what replacing the part at that grade costs and uses the old part up. Any part with a replacement cost (a
+The player chooses a grade when a destroyed part is replaced, or orders a refit of a working part, which costs what replacing the
+part at that grade costs and uses the old part up. Any part with a replacement cost (a
 `PhobosVehiclePartSupplyDef` covers it: see [Parts and repairs](#parts-and-repairs)) can be graded; the spall liner cannot. From
 `PartGrades.xml`, figures authored:
 
@@ -1399,7 +1481,7 @@ which costs what replacing the part at that grade costs and uses the old part up
 
 | Field (`Phobos.VehicleSystems.PhobosVehiclePartGradeDef`) | What it does (default) |
 | --- | --- |
-| `isDefault` | A part as built (false). **Exactly one grade**; ours is `PhobosPartGrade_Standard`. A second is a config error. |
+| `isDefault` | A part as built (false). **Exactly one grade**; ours is `PhobosPartGrade_Standard`. The first loaded is used, and a second is a config error naming the Def and the default used. |
 | `order` | Top to bottom in the menu (0). |
 | `costFactor` | A factor on what our own replacement materials cost (1). Must be above 0. |
 | `healthFactor` | A factor on the part's maximum health, added as a health modifier and put back after every load (1). Must be above 0. |
@@ -1414,9 +1496,8 @@ salvaged (cost 0.7, health 0.7, faults 1.5, holds no fitting, paid with salvage)
 
 ### Families
 
-A family is one button in the fittings window that orders several fittings at once: each on every part of this vehicle it suits and
-does not already carry, one fitting to a part, in the family's own list order. It is offered wherever any of its fittings suits a part,
-never by a list of vehicles. From `Families.xml`:
+A family orders each of its fittings on every part of this vehicle it suits and does not already carry, one fitting to a part, in
+the family's own list order. It is offered wherever any of its fittings suits a part, never by a list of vehicles. From `Families.xml`:
 
 ```xml
 <Phobos.VehicleSystems.PhobosVehicleFamilyDef>
@@ -1446,12 +1527,15 @@ never by a list of vehicles. From `Families.xml`:
 | `order` | Top to bottom in the window (0). |
 | `iconPath` | The button's picture (none). |
 
-Gotchas: **the list order matters when two fittings share a role.** The cold-weather pack lists the deep-cycle battery before the
-battery warmer, so the battery takes the deep-cycle one and the warmer goes only where the player chooses it by hand. A part that already
-carries one of the family's fittings is left alone. A part that carries a different fitting is fitted over, and the window says which.
-Parts refused (destroyed, salvaged, research missing) are passed over, and the first reason is shown. The family can also replace one
-fitting on a land vehicle and another on an aircraft, as the long-range family does with its auxiliary and ferry tanks: each vehicle has
-only the mount for its own.
+Gotchas:
+
+- **The list order matters when two fittings share a role.** The cold-weather pack lists the deep-cycle battery before the
+  battery warmer, so the battery takes the deep-cycle one and the warmer goes only where the player chooses it by hand.
+- A part that already carries one of the family's fittings is left alone. **A part that carries a different fitting is fitted over**,
+  and the window says which.
+- Parts refused (destroyed, salvaged, research missing) are passed over, and the first reason is shown.
+- A family can replace one fitting on a land vehicle and another on an aircraft, as the long-range family does with its auxiliary
+  and ferry tanks: each vehicle has only the mount for its own.
 
 ### Fit sets for other factions
 
@@ -1489,9 +1573,9 @@ after a load. Aircraft sets beside the truck ones are fine: a set with nothing f
 ## Rules Defs for vehicles
 
 **Rules Defs are patched, not added.** Each holds the authored figures for one feature as a single Def: the first loaded wins, so patch
-its figures rather than adding a second. With none loaded, the code falls back to its built-in defaults and warns in the log. All
-nine are D'thorga Framework's, in `mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/`, and every
-figure in them is authored, a gameplay choice to tune in play, unless its file's comment names a source. The reference site's
+its figures rather than adding a second. With none loaded, the code uses its built-in defaults and warns in the log. All
+nine are D'thorga Framework's, in `mods/PhobosFramework/Mods/VehicleFramework/Common/Defs/Phobos/Framework/VehicleSystems/`. Every
+figure in them is authored unless its file's comment names a source. The reference site's
 [XML types](https://phobos-dthorga.github.io/phobos-rimworld/xml-types.html) page lists every field with its default.
 
 | Def type | Shipped defName (file) | What it governs | Key figures, as shipped |
@@ -1571,17 +1655,22 @@ How bills work in general (role supplies, substitutes, the player's **Parts for 
 | `tags` | Words a role supply may ask for or refuse, such as `Turbine` (none). |
 | `nodes` | Upgrade-tree nodes filled from the same roles: each `key` (a node of the vehicle's own tree) and its `parts` (none). The node's own `ingredients` in XML are its shell. |
 
-Gotchas: **a node's parts are each part's own materials, not a kit for a whole vehicle**, since an upgrade adds to a vehicle already built.
-A node key the tree lacks, or a bill with nodes on a vehicle with no tree, is named by the load-time check. If the VehicleDef itself
-carries a `costList`, the bill writes the same cost there too. Node keys are only read; the tree is never changed otherwise.
+Gotchas:
+
+- **A node's parts are each part's own materials, not a kit for a whole vehicle**, since an upgrade adds to a vehicle already built.
+- A node key the tree lacks, or a bill with nodes on a vehicle with no tree, is named by the load-time check.
+- If the VehicleDef itself carries a `costList`, the bill writes the same cost there too.
+- Node keys are only read; the tree is never changed otherwise.
 
 ### Schematic pages
 
-The schematic is a live flow sheet of a vehicle's systems (Framework 0.363.0): parts as plain symbols joined by pipes in the colour of what
+The schematic is a live flow sheet of a vehicle's systems: parts as plain symbols joined by pipes in the colour of what
 they carry, each part tinted by its reading and its health. The player opens it from a button on the Dashboard tab, in the Operator and
-Engineer display modes, on their own vehicles. Pointing at a part lights it on the vehicle; clicking opens the Systems tab at its system.
-A page is a `PhobosVehicleSchematicDef`, and one serves every vehicle of a kind: a node whose role or system the vehicle lacks is left out, with its
-pipes. Our one page, `PhobosVehicleSchematic_PistonLand` (`Schematics.xml`), trimmed to two nodes and a pipe; its layout is authored:
+Engineer display modes, on their own vehicles.
+
+A page is a `PhobosVehicleSchematicDef`, and one serves every vehicle of a kind: a node whose role or system the vehicle lacks is
+left out, with its pipes. Our one page, `PhobosVehicleSchematic_PistonLand` (`Schematics.xml`), trimmed to two nodes and a pipe;
+its layout is authored:
 
 ```xml
 <Phobos.VehicleSystems.PhobosVehicleSchematicDef>
@@ -1630,15 +1719,17 @@ pipes. Our one page, `PhobosVehicleSchematic_PistonLand` (`Schematics.xml`), tri
 | `loadoutKinds` | The loadout `kind`s it serves. **At least one.** |
 | `engineKinds` | `Piston`, `Electric`, `Turboshaft`, `Turbofan` or `Thruster` (any). |
 | `size` | The page in drawing units, x to the right and y down (`(720, 360)`); the window fits it without stretching. |
-| `nodes` | Each: `key` (unique on the page), `label`, `shape` (`Box`, `Tank`, `Pump`, `Radiator` or `Filter`; `Box`), `rect` (`(x, y, width, height)`), `role` (its health tints it), `system` (left out when the vehicle lacks it or it is switched off), `quantity` (its stage tints it, and a tank fills to it), `fuelLevel` (a tank showing Vehicle Framework's own fuel), `holds` (a tank's colour: `Fuel`, `Oil`, `Coolant`, `Air`, `Exhaust`, `Electric`, and since Framework 0.382.0 `Water`, `Steam` and `Drive`, a turning shaft; `Fuel`). |
-| `pipes` | Each: `medium` (as `holds`), `points` (at least two, joined by straight runs), `from`, `to` (empty: open air, as an exhaust), `drivenBy` (the node whose work lets it flow; empty: `from`), `flow` (`EngineRunning`, or `Never` for a line that only shows what joins what), `onlyWithout` (drawn only while that node is left out: air straight to an engine with no turbocharger), `when` (since Framework 0.382.0: a condition, as a system's `when`, judged in the system of the node it leaves; the pipe flows while it holds instead of while the engine runs, such as power in at a charging socket with `When_Charging`). |
+| `nodes` | Each: `key` (unique on the page), `label`, `shape` (`Box`, `Tank`, `Pump`, `Radiator` or `Filter`; `Box`), `rect` (`(x, y, width, height)`), `role` (its health tints it), `system` (left out when the vehicle lacks it or it is switched off), `quantity` (its stage tints it, and a tank fills to it), `fuelLevel` (a tank showing Vehicle Framework's own fuel), `holds` (a tank's colour: `Fuel`, `Oil`, `Coolant`, `Air`, `Exhaust`, `Electric`, `Water`, `Steam` and `Drive`, a turning shaft; `Fuel`). |
+| `pipes` | Each: `medium` (as `holds`), `points` (at least two, joined by straight runs), `from`, `to` (empty: open air, as an exhaust), `drivenBy` (the node whose work lets it flow; empty: `from`), `flow` (`EngineRunning`, or `Never` for a line that only shows what joins what), `onlyWithout` (drawn only while that node is left out: air straight to an engine with no turbocharger), `when` (a condition, as a system's `when`, judged in the system of the node it leaves; the pipe flows while it holds instead of while the engine runs, such as power in at a charging socket with `When_Charging`). |
 
-Gotchas: **the first page that matches wins**, by loadout kind and then engine kind, so a page of yours for `CombustionLand` piston
-vehicles never shows while ours loads first. Give your vehicles a loadout `kind` of your own, or patch our page. A node reading a quantity
-must name its system, and the system must have that quantity; every pipe end, driver and `onlyWithout` must be a node on the page. The
-load-time check names each of these.
+Gotchas:
 
-**Shared parents** (Framework 0.382.0): our pages that share most of their parts inherit from an abstract parent,
+- **The first page that matches wins**, by loadout kind and then engine kind, so a page of yours for `CombustionLand` piston
+  vehicles never shows while ours loads first. Give your vehicles a loadout `kind` of your own, or patch our page.
+- A node reading a quantity must name its system, and the system must have that quantity; every pipe end, driver and `onlyWithout`
+  must be a node on the page. The load-time check names each of these.
+
+**Shared parents**: our pages that share most of their parts inherit from an abstract parent,
 `PhobosVehicleSchematicPistonBase` (land and boat piston pages) and `PhobosVehicleSchematicTurbineAircraftBase` (turboshaft and turbofan
 aircraft). A child's `nodes` and `pipes` are added to the parent's, so a page of yours can take `ParentName` of one, give its own
 `loadoutKinds` and add a node under every key the parent's pipes name (`cooler` for the piston pages; `compressor`, `hotSection` and
@@ -1646,8 +1737,8 @@ aircraft). A child's `nodes` and `pipes` are added to the parent's, so a page of
 
 **Cutaway layers** (`layers` on a node, each a white picture tinted live): `tint` is `Tone` (the node's green, amber or red), `Flow` (its
 `medium`'s colour while its `node` works and the engine runs), `Fixed` (its `colour`), `Heat` (the gas's heat at its `position` along a
-turbine's path) or, since Framework 0.382.0, `Level` (its `medium` while its `node`'s level, a tank's fill, is at or above its `position`,
-else its `colour`: the boiler's water and steam). Media since 0.382.0 also include `Fire`. Draw the pictures by script from one list of
+turbine's path) or `Level` (its `medium` while its `node`'s level, a tank's fill, is at or above its `position`,
+else its `colour`: the boiler's water and steam). Media also include `Fire`. Draw the pictures by script from one list of
 shapes (`scripts/art/cutaway_shapes.py`), so the layers fit exactly.
 
 ### Shaft loads
@@ -1683,16 +1774,19 @@ Systems tab lists it. The alternator is not a Def: it is worked out from the ele
 | `inputs` | [Inputs](#a-system-of-your-own) multiplied with its size: a fan's engagement by coolant temperature (none: 1). |
 | `order` | Its place in the Systems tab's list, lowest first (0). |
 
-Gotchas: **a `baseline` load is steady**: it may have `available`, but the load-time check refuses `when` or `inputs` on it. Use
-`available` to keep a load off vehicles it cannot be on; without it the load goes on every ground vehicle with an engine. Our shipped loads
-(`ShaftLoads.xml` in the Framework) cite their sources in the file's opening comment.
+Gotchas:
+
+- **A `baseline` load is steady**: it may have `available`, but the load-time check refuses `when` or `inputs` on it.
+- **Use `available` to keep a load off vehicles it cannot be on**; without it the load goes on every ground vehicle with an engine.
+
+Our shipped loads (`ShaftLoads.xml` in the Framework) cite their sources in the file's opening comment.
 
 ## Contracts and visits
 
 ### Contracts
 
-A contract is work a settlement asks of the player's vehicles, offered as a quest shaped like the game's own trade request. **Not yet
-tested in game.** `PhobosContractDef` is one kind of work; the quest offers it only while the player owns a vehicle that can do it,
+A contract is work a settlement asks of the player's vehicles, offered as a quest shaped like the game's own trade request.
+`PhobosContractDef` is one kind of work; the quest offers it only while the player owns a vehicle that can do it,
 chosen by what it carries (a comp, or a tank that can hold the fluid), never by its name. Other mods add kinds in XML. From D'thorga
 Vehicles (`mods/PhobosVehicles/Defs/Phobos/Vehicles/Contracts.xml`); amounts and worth are authored:
 
@@ -1727,9 +1821,14 @@ Vehicles (`mods/PhobosVehicles/Defs/Phobos/Vehicles/Contracts.xml`); amounts and
 | `minTechLevel` | The asking faction's least tech level (`Undefined`). |
 | `request`, `howTo`, `working` | Player text: what is asked (with `{AMOUNT}` and `{THING}`; **required**), how to do it, and the settlement's line while work goes on (**required for `WorkOnSite`**). |
 
-Gotchas: **`WorkOnSite`, `TowVehicle` and `Casualty` need a `valuePerUnit`**, and the load-time check says so. **So does a delivery by
-`thingCategory` alone** (no `things`): the load-time check says so; without one its reward would be 0. A `TowVehicle` contract is offered only where the asking faction could own one of our land vehicles. How often the
-quest comes is a player setting. The design is in [the contracts record](development/vehicle-contracts.md).
+Gotchas:
+
+- **`WorkOnSite`, `TowVehicle` and `Casualty` need a `valuePerUnit`. So does a delivery by `thingCategory` alone** (no `things`):
+  without one its reward would be 0. The load-time check says so.
+- A `TowVehicle` contract is offered only where the asking faction could own one of our land vehicles.
+- How often the quest comes is a player setting.
+
+The design is in [the contracts record](development/vehicle-contracts.md).
 
 ### Visits to parked vehicles
 
@@ -1754,12 +1853,16 @@ they may stay, and a worker class that says what the vehicle offers and when the
 | `workerClass` | A `Phobos.VehicleSystems.VisitWorker` subclass (the base, which offers nothing). |
 | `logEntry` | A `PhobosLogEntryDef` for the vehicle's logbook, written for the first such visit of the day (none). |
 
-**A new reason needs a little C#**: a `VisitWorker` subclass overriding `Offers(comp, pawn)` (cheap: read on every recreation choice),
-`Done(comp, visit)` (null to stay, "" to climb out quietly, or a Keyed message key) and, for a nap, `Asleep`. For a recreation reason, give
-it a `JoyGiverDef` whose `giverClass` is `Phobos.VehicleSystems.JoyGiver_PhobosVehicleVisit` and whose `jobDef` is the visit's job, as
-`Visits.xml` does for the radio and the hotbox; otherwise call `VehicleVisits.JobFor(pawn, def)` from your own code. Visits happen only on
-the player's parked vehicles open to the colony (the vehicle's switch), within `visitReachCells` (60) on `PhobosVehicleRulesDef`, never
-with danger on the map, and never for someone who should be in a sick bed. The design is in
+**A new reason needs a little C#:**
+
+1. Write a `VisitWorker` subclass overriding `Offers(comp, pawn)` (keep it cheap: it is read on every recreation choice),
+   `Done(comp, visit)` (null to stay, "" to climb out quietly, or a Keyed message key) and, for a nap, `Asleep`.
+2. For a recreation reason, give it a `JoyGiverDef` whose `giverClass` is `Phobos.VehicleSystems.JoyGiver_PhobosVehicleVisit` and
+   whose `jobDef` is the visit's job, as `Visits.xml` does for the radio and the hotbox. Otherwise call
+   `VehicleVisits.JobFor(pawn, def)` from your own code.
+
+Visits happen only on the player's parked vehicles open to the colony (the vehicle's switch), within `visitReachCells` (60) on
+`PhobosVehicleRulesDef`, never with danger on the map, and never for someone who should be in a sick bed. The design is in
 [the parked-use record](development/vehicle-parked-use.md).
 
 ## The shipped systems

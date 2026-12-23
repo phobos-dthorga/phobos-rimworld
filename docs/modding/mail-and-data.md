@@ -1,21 +1,17 @@
 # Mail and data for modders
 
-How another mod adds to the radio station's mail and its lists. It covers D'thorga Radio Framework and the parts of D'thorga Framework it stands on (also spelt
+**How another mod adds to the radio station's mail and its lists.** It covers D'thorga Radio Framework and the parts of D'thorga Framework it stands on (also spelt
 dthorga). Players start at [the player guide](../player-guide/radio-mail.md#the-inbox); the designs and their reasons are in
 [radio mail](../development/radio-mail.md) and [care, friends and frenemies by mail](../development/radio-care-mail.md).
 
 ## Read this first (gotchas)
 
-- **There is a whole example mod to copy**: [`examples/DthorgaMailExample`](../../examples/DthorgaMailExample/README.md). The examples here that name a file are from it, word for word, and
-  our own checks build it and hold the two together.
+- **There is a whole example mod to copy**: [`examples/DthorgaMailExample`](../../examples/DthorgaMailExample/README.md). The examples here that name a file are from it, word for word.
 - **Your own code needs a reference to both DLLs**, `PhobosFramework.dll` and `PhobosRadio.dll`, and never ships them. The example's project file is set up so.
 - **A worker that throws is named once in the log, and rests until a save is loaded.** The rest of the mail goes on ([more](#when-something-goes-wrong)).
-- **Add an order or a filter once, at start-up**, before any window is opened. A bar reads the orders added to its list when it is first made.
+- **Add an order or a filter once, at start-up**, before any window is opened. A bar reads its list's orders when it is first made.
 - **The type you give must be the list's row type**, from the table below. With another type your order or filter is kept and never shown, with no error.
-- **A list's name and its row type are stable once released** ([stability](stability.md)); what a row's members hold may gain members, never lose them.
-- **Your lists' code runs while a window draws.** An order's comparison runs many times in one sort, and a filter's test once for each row, but only when the list
-  changes. Read fields; never search the map or work out a link in them.
-- **Keys are yours to keep unique.** Start an order's key and a filter's group with your mod's name. The player's choice is saved under them.
+- **Your lists' code runs while a window draws.** Read fields; never search the map or work out a link in them.
 
 ## The lists
 
@@ -24,7 +20,7 @@ Each is a constant on its window, in `Phobos.Radio.UI`.
 | List | Its name | Row type |
 | --- | --- | --- |
 | The inbox | `Window_RadioMail.InboxList`, `PhobosRadio.Mail.Inbox` | `PhobosMessage` (D'thorga Framework) |
-| A folder of the mail (from 0.220.0) | `Window_RadioMail.InboxListOf(folder)`: the inbox's name, a dot and the folder's defName, as in `PhobosRadio.Mail.Inbox.PhobosRadio_Care` | `PhobosMessage` |
+| A folder of the mail | `Window_RadioMail.InboxListOf(folder)`: the inbox's name, a dot and the folder's defName, as in `PhobosRadio.Mail.Inbox.PhobosRadio_Care` | `PhobosMessage` |
 | Towns to write to and to ask | `Window_RadioMail.TownsList`, `PhobosRadio.Mail.Towns` | `MailTownRow` |
 | What can be sent | `Window_RadioMail.SendList`, `PhobosRadio.Mail.Send` | `Window_RadioMail.KindRow` |
 | What can be asked | `Window_RadioMail.AskList`, `PhobosRadio.Mail.Ask` | `Window_RadioMail.AskRow` |
@@ -38,7 +34,7 @@ Each is a constant on its window, in `Phobos.Radio.UI`.
 | QSL album | `Dialog_QslAlbum.CardsList`, `PhobosRadio.Station.QslCards` | `QslCard` |
 | Picture album | `Dialog_SstvAlbum.PicturesList`, `PhobosRadio.Station.Pictures` | `SstvPicture` |
 | Papers not in a folder | `Window_PapersAndFolders.PapersList`, `PhobosRadio.Papers.Loose` | `PaperRow` |
-| Tapes (D'thorga Framework 0.466.0) | `Window_PhobosTapes.TapesList`, `PhobosFramework.Tapes` | `TapeRow` (`Phobos.Framework.Interface`) |
+| Tapes (D'thorga Framework) | `Window_PhobosTapes.TapesList`, `PhobosFramework.Tapes` | `TapeRow` (`Phobos.Framework.Interface`) |
 
 ## Add an order or a filter
 
@@ -70,11 +66,13 @@ public static class MyMailLists
 }
 ```
 
-- **Two ticks that are opposites** (industrial or later, earlier than that) are made in one call with `ListViewRule.AddPair`, into a list you then add one by one.
+- **Keys are yours to keep unique.** Start an order's key and a filter's group with your mod's name. The player's choice is saved under them.
 - **Adding again with the same key replaces** what was added before.
-- **An order is a comparison of two rows.** Rows it calls equal keep the list's own second order, so nothing jumps about.
+- **Two ticks that are opposites** (industrial or later, earlier than that) are made in one call with `ListViewRule.AddPair`, into a list you then add one by one.
+- **An order is a comparison of two rows.** Rows it calls equal keep the list's own second order.
+- **Keep both cheap**: an order's comparison runs many times in one sort, and a filter's test once for each row, but only when the list changes.
 
-## A folder of your own (Radio 0.220.0, Framework 0.465.0)
+## A folder of your own
 
 A folder is a Def, and a kind of mail names its folder. Both are D'thorga Framework's, so no code is needed:
 
@@ -95,18 +93,18 @@ A folder is a Def, and a kind of mail names its folder. Both are D'thorga Framew
 ```
 
 - **A kind with no folder is in the inbox.** To put one of our kinds in a folder of yours, patch its `folder`.
-- **A message's folder is read from its kind each time**, so messages already kept move with it, and nothing is saved.
+- **A message's folder is read from its kind each time**, so messages already kept move with it.
 - **A quiet folder's message that cannot wait** is delivered with `PhobosMail.Deliver(message, loud: true)`. It then tells the player as its grade says.
 - **A sender the player set to "not kept" stays not kept**, in any folder and however loud.
 - **When the mailbox is full, read mail of a quiet folder goes first.**
 - **`PhobosMail.UnreadIn(folder)`** is a folder's unread count, and `UnreadIn(null)` the inbox's. Quiet mail counts there and nowhere else.
 
-## A kind of mail that takes goodwill of its own (Radio 0.220.0)
+## A kind of mail that takes goodwill of its own
 
 What a kind's Def costs (`goodwillCost`) comes back by itself when a piece is called back before it has left. A worker that takes more, or by its own rule,
 overrides `SatelliteMailWorker.Sent(SatelliteMailItem item, Map home, Settlement town)` and writes what it took in `item.goodwillSpent`; that comes back in the same way.
 
-## A kind of mail whose answer is not always the same (Radio 0.222.0)
+## A kind of mail whose answer is not always the same
 
 A counsellor sends a letter, a voice or a video, whichever the link brings in time. Any kind of mail can do the same:
 
@@ -160,7 +158,7 @@ It knows nothing of radio. A counsellor and a patient are one kind, [friends by 
 | Never to say one thing twice | `pair.told`, a saved set of words of your own |
 | To end it by a rule of yours | Override `Ends(pair)`. A death, or leaving the colony, always ends it |
 
-**For people to take it up with nobody asking** (Framework 0.469.0), add to the Def:
+**For people to take it up with nobody asking**, add to the Def:
 
 ```xml
   <byThemselves>true</byThemselves>
@@ -180,7 +178,7 @@ It knows nothing of radio. A counsellor and a patient are one kind, [friends by 
 - **The player can always do it by hand.** The switch is only for what happens by itself.
 - `CounsellingWorker` and `CareWriters` in the Radio Framework are a whole example.
 
-**For two who write letters that travel** (Framework 0.470.0):
+**For two who write letters that travel**:
 
 | You want | Use |
 | --- | --- |
@@ -192,11 +190,11 @@ It knows nothing of radio. A counsellor and a patient are one kind, [friends by 
 | To keep something with the pair | `pair.SetFact("name", "value")` and `pair.Fact("name")`; for a time, `SetWhen`, `When` and `DaysSince` |
 | One kind to become another | `Correspondences.Become(pair, def)`. What is between them stays |
 
-**A way of your own for letters to travel**, such as a pigeon, is an `IMailCarrier`, registered once with `MailCarriers.Register(new MyPigeons())`. Its `Order` says when it is asked: a note at the same home is 0, the radio 100.
-When a letter is there, call `Correspondences.Arrived(id, letter, fromOurs, home)`, or `Lost(id, fromOurs)`.
+**A way of your own for letters to travel**, such as a pigeon, is an `IMailCarrier`, registered once with `MailCarriers.Register(new MyPigeons())`.
 
+- Its `Order` says when it is asked: a note at the same home is 0, the radio 100.
+- When a letter is there, call `Correspondences.Arrived(id, letter, fromOurs, home)`, or `Lost(id, fromOurs)`.
 - **`Due` and `Ends` are asked in turn, four pairs each game hour.** With 40 pairs, one may wait ten hours. Do not count on the hour.
-- **A worker that throws** is named once in the log, and its kind rests until a save is loaded again.
 
 ## Friends by letter of your own (Radio 0.225.0)
 
@@ -267,7 +265,7 @@ When a letter is there, call `Correspondences.Arrived(id, letter, fromOurs, home
 `PhobosRadio_PenPals` in the Radio Framework's `PenPals.xml` is the kind we ship, and the comment at its top says what a line of the words may ask and use.
 
 - **`topics`** are things worth writing about, each with the game's tales that are it, by name. A tale that is not in somebody's game is no error, so tales of any mod can stand there.
-- **`strangers`, `love` and `joins`** turn those parts off for your kind. Love is always held to our own rule first: both 18 or more, and never with a counsellor.
+- **`strangers`, `love` and `joins`** turn those parts off for your kind. **Love is always held to our own rule first, for every kind**: both 18 or more, and never with a counsellor.
 - **Every state needs a line.** With ours taken in, every state has one. With words wholly your own, copy `tests/test_pen_letters.py`: the game says so only in the log when nothing fits.
 
 **Other people to write to** take a small worker:
@@ -297,10 +295,13 @@ Its Def names that worker, and is otherwise as above:
 
 - **How they know each other** is one of `stranger`, `healed`, `freed`, `traded`, `radio`, `visitor`, `family`, `partner` and `ours`. It sets how much they trust each other at first, and how the first letter begins.
 - **To keep ours too**, give back `base.Partners(ours, home)` as well.
-- **Everything else is as ours, on purpose** ([why](#what-stays-closed)): who writes when, how a letter goes, love and its limits.
+- **Everything else is as ours, on purpose** ([why](#what-stays-closed)).
 
-**Frenemies of your own** (Radio 0.226.0) are the same again with `Phobos.Radio.Services.FrenemyWorker` and a `Phobos.Radio.FrenemyExtension`, which adds `noteDays`, `interaction` (what the social log has of a note that was left) and `friends` (what two who have made it up go on as).
-`PhobosRadio_Frenemies` in `Frenemies.xml` is the example. **The mood of a note needs one stage for each sort**, in this order: Barb, Good, Dare, Kind, Grumble, Thanks. On a friendship, `fallsTo` names the kind that some who part go on as.
+**Frenemies of your own** are the same again with `Phobos.Radio.Services.FrenemyWorker` and a `Phobos.Radio.FrenemyExtension`. `PhobosRadio_Frenemies` in `Frenemies.xml` is the example.
+
+- The extension adds `noteDays`, `interaction` (what the social log has of a note that was left) and `friends` (what two who have made it up go on as).
+- **The mood of a note needs one stage for each sort**, in this order: Barb, Good, Dare, Kind, Grumble, Thanks.
+- On a friendship, `fallsTo` names the kind that some who part go on as.
 
 ## A button under somebody else's letters (Framework 0.471.0)
 
@@ -430,8 +431,12 @@ public class LostMule : WorldLetterWorker
 | To send one now, from code of your own | `WorldPost.Write(def, home)`, with a faction where it must be theirs. Give it a `weight` of 0 if only your code should send it |
 | Somebody to write about something that happened | `WorldPost.Happened(def)`. It is written in a day or so, as soon as somebody can, and `Write` only now or never |
 
-**Also open**: what a town can be asked (`TownPrices.Learn`, `TownLeads.Make`), what may come to a home (`ComesHere`), and posting to the inbox in our form (`RadioMail.Letter`, `Picture`, `Book`, `Parcel`, `HomeLetter`). **Our own workers for kinds of mail are no
-longer sealed**, so yours can begin from one of them and change a part.
+**Also open**:
+
+- What a town can be asked: `TownPrices.Learn`, `TownLeads.Make`.
+- What may come to a home: `ComesHere`.
+- Posting to the inbox in our form: `RadioMail.Letter`, `Picture`, `Book`, `Parcel`, `HomeLetter`.
+- **Our own workers for kinds of mail are not sealed**: yours can begin from one of them and change a part.
 
 ## How somebody writes: manners (open to code from Radio 0.227.0)
 
@@ -473,17 +478,16 @@ In XML it is then `<MyMod.SailorsManner>` in place of `<Phobos.Radio.LetterManne
 
 ## What stays closed
 
-Some of our code is still for one letter of ours alone. It would break for you with every change we make, so it is not offered:
+Some of our code is for one letter of ours alone. It would break for you with every change we make, so it is not offered:
 
-- **The inner steps of friends by letter** (who writes when, how a letter is made, love and its limits). A kind of your own changes the figures in XML and the people in `Partners`. **Love is held to 18 or more for both, and never with a counsellor, for every kind.**
+- **The inner steps of friends by letter** (who writes when, how a letter is made, love and its limits, which hold for every kind). A kind of your own changes the figures in XML and the people in `Partners`.
 - **The last steps of some answers**: what a town's prices, news, leads and week of HF do when they arrive, work run again and lessons in joint research, and the empty message that comes back to say how long the way is.
 
 **Do you need one of them?** Say so in an issue, with what you want to make.
 
 ## Tapes (Framework 0.466.0)
 
-Tapes are D'thorga Framework's, in `Phobos.Framework.Tapes`, with nothing about radio in them. The Radio Framework brings the recording and the playing, through the
-same doors your mod has. **A tape is a `Book`**, so the game's bookcases and haulers take it, and nobody picks one up to read.
+Tapes are D'thorga Framework's, in `Phobos.Framework.Tapes`; the Radio Framework brings the recording and the playing. **A tape is a `Book`**, so the game's bookcases and haulers take it, and nobody picks one up to read.
 
 **Something of yours that plays or records tapes** needs one comp, and no code:
 
@@ -494,8 +498,8 @@ same doors your mod has. **A tape is a `Book`**, so the game's bookcases and hau
 </li>
 ```
 
-It must have its power on, if it takes any, and not be broken down. **Gotcha:** colonists are sent to it by the Radio Framework, which seats them as at a station, so
-give it an interaction cell.
+- It must have its power on, if it takes any, and not be broken down.
+- **Give it an interaction cell**: the Radio Framework sends colonists to it and seats them as at a station.
 
 **A kind of tape of your own** is a Def, and a worker if hearing it does something new:
 
@@ -534,14 +538,14 @@ PhobosTape tape = PhobosTape.Make(MyDefOf.MyMod_Sermon, "MyMod|" + speaker.Thing
 | A book nobody should read, of your own | Implement `IPhobosNotRead` on its class |
 
 - **A giver that throws** is named once in the log and not asked again. The rest of the window goes on.
-- **The voice of somebody who has died** (`tape.SpeakerDied`) is never played by itself unless your worker's `PlaysByItself` says otherwise. Please leave it so.
+- **The voice of somebody who has died** (`tape.SpeakerDied`) is never played by itself unless your worker's `PlaysByItself` says otherwise. Leave it so.
 
-### A shelf for hundreds of books (Framework 0.468.0)
+### A shelf for hundreds of books
 
 Give your `ThingDef`, made from the game's `BookcaseBase`, the class `Phobos.Framework.Tapes.Building_PhobosTapeShelf`, and set `drawerType` to `MapMeshOnly`. `maxItemsInCell` is how many places a
 cell has. D'thorga Radio Framework's `TapeHardware.xml` is a whole example.
 
-- **It costs nothing while it stands, however full.** The game asks of each thing in a bookcase, again and again, whether it should be hauled away; this one is left out of that.
+- **It costs nothing while it stands, however full**: it is left out of the game's repeated check of whether each thing in a bookcase should be hauled away.
 - **So haulers only bring.** Things leave by the tapes window, `ITab_PhobosTapeShelf` (put it in `inspectorTabs` in place of the game's) or a job of yours.
 - **Gotcha:** `BookcaseBase` takes the whole category of books. Write `<categories Inherit="False" />` in both filters to take only your own.
 - **Pictures by fullness**: the extension `PhobosTapeShelfExtension` names them without their step (`Shelf` for `Shelf1_south` and `Shelf1_east`), and how many steps there are. Only the empty one
@@ -549,11 +553,13 @@ cell has. D'thorga Radio Framework's `TapeHardware.xml` is a whole example.
 
 ### A thing that holds books, as a folder or a wallet does
 
-The manila folder for research papers and the tape wallet share one base, `PhobosBookHolder<T>` in `Phobos.Framework.Items`. Give it how many it holds, its saved names and
-what it is called. Gathering, taking out, naming, and fetching by haulers come with it, through `BookHolders`. **Saved names are yours to choose and to keep**
-(`SavedHeld`, `SavedWanted`, `SavedName`).
+The manila folder for research papers and the tape wallet share one base, `PhobosBookHolder<T>` in `Phobos.Framework.Items`.
 
-## What counts as a screen (Framework 0.466.0)
+- Give it how many it holds, its saved names and what it is called.
+- Gathering, taking out, naming, and fetching by haulers come with it, through `BookHolders`.
+- **Saved names are yours to choose and to keep** (`SavedHeld`, `SavedWanted`, `SavedName`).
+
+## What counts as a screen
 
 A recording with pictures is worth more where there is a working screen in the same room. **By data alone**, either way:
 
@@ -591,12 +597,12 @@ float used = bar.Draw(new Rect(x, y, width, 0f));
 foreach (MyRow row in bar.Shown) { /* draw it */ }
 ```
 
-- **`rowsVersion` is a number you change whenever the rows do.** With the same number the rows are not looked at again, which is what keeps a long list cheap.
+- **`rowsVersion` is a number you change whenever the rows do.** With the same number the rows are not looked at again.
 - **Say how many are hidden** with `bar.Hidden`, or leave it to the bar: it shows the count and a button to show all.
 - **The player's choice is saved with the game**, under the list's name.
 - **`ListTicks<TKey>`** keeps tick boxes for many rows at once: one, a range to a second with Shift, all shown, and only those still shown.
 
 ## What may change
 
-Nothing is released yet. A list's name, its row type and the public members of each row are meant to stay; say so in an issue if you rely on one, and it is
-kept in mind. More in [stability](stability.md).
+Nothing is released yet. A list's name, its row type and the public members of each row are meant to stay, and a row may gain members, never lose them. Say so in
+an issue if you rely on one, and it is kept in mind. More in [stability](stability.md).

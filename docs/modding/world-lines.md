@@ -2,28 +2,23 @@
 
 **D'thorga Framework lays things across the world map from tile to tile, and your mod can use it too**: a wire, a pipe, a trail of
 posts. The player plans a route, caravans lay it with what they carry, their vehicles and aircraft help, and it wears, falls, is mended
-and is taken up again. Our power lines run on it. **You write the line in XML, and code only for what it does.** This guide follows the example mod
-[`examples/DthorgaLineExample`](../../examples/DthorgaLineExample/README.md), a bell wire between homes: copy it, rename it, build it, and
-see it in the game. Every example below is taken word for word from its files. The design is
+and is taken up again. Our power lines run on it. **You write the line in XML, and code only for what it does.**
+
+This guide follows the example mod [`examples/DthorgaLineExample`](../../examples/DthorgaLineExample/README.md), a bell wire between
+homes: copy it, rename it, build it, and see it in the game. Every example below is taken word for word from its files. The design is
 [docs/development/world-lines.md](../development/world-lines.md). [Back to the modders' guides](README.md).
 
 ## Read this first (gotchas)
 
 - **Your mod needs D'thorga Framework 0.853.0 or later** (also spelt dthorga; load your mod after it). With code, add a reference to
   `PhobosFramework.dll` with `Private=false`. **Never ship our DLL with your mod**: the example's project leaves it out already.
-- **The names are promised from Framework 0.853.0** ([stability](stability.md)): the Defs and their fields, and the classes in the
-  table below.
 - **A save holds the `defName` of your line and of what it is laid with.** Never rename either once you publish. If your mod is taken out
   of a save, its lines are gone from it.
 - **A line needs at least one material Def** that names it in `<line>`. Without one the game says so in red at load.
 - **A line that can fall or be cut needs a `mendCost`**, for the same reason: the letter tells the player what to bring.
 - **It never falls and is never cut unless you say so**: `fallChancePerDay` and `cutEveryDays` start at 0. With them set, the player's
   own settings still decide: **Power lines wear, and storms bring them down**, and **Enemies cut power lines**, which starts off.
-- **Going over a line** is offered only for one that can fall.
-- **It is laid over land only.** Open water comes with a later version of the kit.
-- **You need no texts and no pictures to begin with.** The kit has its own for both. Its texts call the line by its `label`, so make that
-  a plain lower-case noun: "bell wire".
-- **The towns whose land it crosses do not mind.** Asking leave and losing goodwill are the power lines' own.
+- **It is laid over land only.**
 
 ## The line
 
@@ -70,6 +65,11 @@ see it in the game. Every example below is taken word for word from its files. T
 </Phobos.Framework.WorldLines.PhobosWorldLineDef>
 ```
 
+- **Make `label` a plain lower-case noun** ("bell wire"): the kit's texts call the line by it.
+- **You need no texts and no pictures to begin with.** The kit has its own for both.
+- **Going over a line** is offered only for one that can fall.
+- **The towns whose land it crosses do not mind.** Asking leave and losing goodwill are the power lines' own.
+
 | Field | What it is | If you leave it out |
 | --- | --- | --- |
 | `texts` | What the keys of your own texts begin with ([below](#texts-of-your-own)) | The kit's texts |
@@ -108,9 +108,10 @@ see it in the game. Every example below is taken word for word from its files. T
 </Phobos.Framework.WorldLines.PhobosWorldLineMaterialDef>
 ```
 
-`cost` is for each tile. **Give several, and the player chooses as the route is planned**, in their `order`. The one that comes first is
-shown under the mouse. Another mod can add one to your line, or to ours: a wire for power lines is a `PhobosPowerWireDef`, which has `ohmsPerKilometre` as well and
-needs no `<line>` ([power lines](../framework-modding.md#power-lines-across-the-world-map-framework-04550)).
+- `cost` is for each tile.
+- **Give several, and the player chooses as the route is planned**, in their `order`. The one that comes first is shown under the mouse.
+- **Another mod can add one to your line, or to ours.** A wire for power lines is a `PhobosPowerWireDef`, which has `ohmsPerKilometre` as
+  well and needs no `<line>` ([power lines](../framework-modding.md#power-lines-across-the-world-map-framework-04550)).
 
 ## What it does
 
@@ -165,9 +166,11 @@ public class BellWireWorker : WorldLineWorker
 - `Version`: goes up by one whenever a stretch or a job changes. Keep what you worked out until it does.
 - `Fall(stretch)`: brings one down, with the letter.
 
-**One worker is made for each world, and nothing of it is saved.** What a tile must remember goes in a `stretchClass` of yours; call the
-base's `ExposeData`, and give your keys names of your own. If your code throws, the log names your Def once, your code rests until a save
-is loaded, and the line stays.
+What a worker keeps:
+
+- **One worker is made for each world, and nothing of it is saved.**
+- What a tile must remember goes in a `stretchClass` of yours. Call the base's `ExposeData`, and give your keys names of your own.
+- If your code throws, the log names your Def once, your code rests until a save is loaded, and the line stays.
 
 ## Texts of your own
 
@@ -197,7 +200,8 @@ For a line that is part of something larger, as power lines are part of who gets
 
 ## The pieces
 
-All in the namespace `Phobos.Framework.WorldLines`.
+All in the namespace `Phobos.Framework.WorldLines`. **The names are promised from Framework 0.853.0** ([stability](stability.md)): the
+Defs and their fields, and the classes in this table.
 
 | Piece | What it is for |
 | --- | --- |
