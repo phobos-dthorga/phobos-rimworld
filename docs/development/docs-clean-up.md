@@ -1,8 +1,8 @@
 # The documentation clean-up of 23 Dec 2026
 
 **Status (23 Dec 2026):** done for this repository and for D'thorga Companion's reader pages; phobos-modkit's own tool pages were
-not rewritten. Page budgets are in the gate. Ten chapter pictures wait for a night run. The lines that looked wrong here
-were checked against the code the same day; D'thorga Companion's twelve wait ([the list](docs-clean-up-findings.md)).
+not rewritten. Page budgets are in the gate. Ten chapter pictures wait for a night run. The lines that looked wrong,
+here and in D'thorga Companion, were checked against the code the same day ([the list](docs-clean-up-findings.md), now empty).
 
 The owner asked (23 Dec 2026) for the documentation of phobos-rimworld, D'thorga Companion and phobos-modkit to be "cleaned-up
 again": "far too many words spread thinly across far too many, disparate and individual documents", to be made "more readable and
@@ -88,8 +88,6 @@ the owner to pick. They wait for a night run on the owner's go with the game clo
 
 ## Still open
 
-- **The lines that looked wrong** ([the list](docs-clean-up-findings.md)): the 95 in this repository are dealt with; D'thorga Companion's 12
-  wait for a session there.
 - **A later archive round**: the 46 records waiting on open work, and the five hard calls.
 - **phobos-modkit's tool pages and D'thorga Companion's `AGENTS.md`** (about 12,000 words) had no pass.
 - **Agent's choices, for the owner to revise**: the 2,000-word line for which chapters were tightened; a quarter as the headroom;

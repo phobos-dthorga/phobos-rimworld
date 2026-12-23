@@ -21,7 +21,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Writing READMEs and in-game text](player-language.md): plain words for players with no radio, engineering or coding knowledge. Living.
 - [Documentation audit](docs-audit-2026-11-17.md) (17 Nov 2026): the checklist for cleaning up these documents, in the owner's order. Living.
 - [Documentation clean-up](docs-clean-up.md) (23 Dec 2026): pages tightened, 38 records archived, word budgets in the gate. Done.
-- [Clean-up: lines that looked wrong](docs-clean-up-findings.md) (23 Dec 2026): places a page disagrees with itself. Dealt with here; twelve wait in Companion.
+- [Clean-up: lines that looked wrong](docs-clean-up-findings.md) (23 Dec 2026): places a page disagrees with itself. All dealt with, Companion's too.
 
 ## Status and trackers
 
