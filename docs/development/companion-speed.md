@@ -12,8 +12,9 @@ three cards are answered, and it has the owner's go (23 Dec 2026, all six pieces
 eleven cards on 22 Dec 2026**, each as the agent leaned ([the answers](#the-cards)). First come `sp-s1.1` (a writer in Phobos
 Scope) and `sp-s2.1` (the page rules), side by side.
 
-**`sp-s5` is planned (23 Dec 2026, rows SP20 to SP26, [in full](#sp7-the-kit-ready-before-it-is-asked-planned-23-dec-2026)), not built**: it waits on
-its card, `sp-ready-form`, and on the owner's go.
+**`sp-s5` is planned (23 Dec 2026, rows SP20 to SP26, [in full](#sp7-the-kit-ready-before-it-is-asked-planned-23-dec-2026)), not built**: its card is
+answered (runs started ahead, each used once, with the compiled files kept too), and it has the
+owner's go (23 Dec 2026, both pieces, as a new session).
 
 **`sp-s6`, the start, is planned (23 Dec 2026, rows SP27 to SP30, [in full](#sp8-the-start-planned-23-dec-2026)), not built**: it waits on two
 cards, `sp-follow-panel-turn` and `sp-pages-apart`, and on the owner's go.
@@ -109,7 +110,7 @@ switch today; Companion's gate has no speed or size check; reading ahead does no
 | SP17 | **Code guards read only the files that changed, and walk the folders once** [A] | `sp-s3.4` |
 | SP18 | **The host's part** [A]: more pages show their last answer at once, held to the kit that made it; the same question is never run twice; an unchanged one is answered from memory | `sp-s3.5` |
 | SP19 | **The game stops noting what it has shown often enough** [O], in D'thorga Framework | `sp-s3.6` |
-| SP7 | **The kit, ready before it is asked** [A]. **Changed 23 Dec 2026**: it was a pool of workers that stay up, on one of the kit's three forms (F4). Timed, that saves about 0.1 to 0.2 s of a small reading and brings a danger of wrong answers, so the agent now leans to runs begun beforehand and used once. [In full](#sp7-the-kit-ready-before-it-is-asked-planned-23-dec-2026), as SP20 to SP26 | `sp-s5` |
+| SP7 | **The kit, ready before it is asked** [A]. **Changed 23 Dec 2026**: it was a pool of workers that stay up, on one of the kit's three forms (F4). Timed, that saves about 0.1 to 0.2 s of a small reading and brings a danger of wrong answers, so the owner chose runs begun beforehand and used once [O]. [In full](#sp7-the-kit-ready-before-it-is-asked-planned-23-dec-2026), as SP20 to SP26 | `sp-s5` |
 | SP8 | **The start** [A]. **Changed 23 Dec 2026**: it was pages' scripts loaded when first opened, and the manifest's key checked less often (F6). Timed, both are small, and the start waits 1.0 to 3.4 s for the manifest itself. [In full](#sp8-the-start-planned-23-dec-2026), as SP27 to SP30 | `sp-s6` |
 | SP9 | **Long lists** [A]: rows drawn only when in view, on pages SP1 shows slow to draw rather than slow to read | `sp-s7`, a sketch |
 | SP10 | **A budget in Companion's gate** [A]: the start file's size, and page-ready time on fixtures. **It warns first, and refuses a commit once the figures are steady** [O] | `sp-s8`, a sketch |
@@ -356,11 +357,11 @@ own line; no gain promised as a figure until each piece is timed as built.
 
 ### SP7. The kit, ready before it is asked (planned 23 Dec 2026)
 
-**Nothing of this is built, and `sp-s5` has no go.** One card waits: `sp-ready-form`. Everything marked [C] was read or timed on 23 Dec 2026.
+**Nothing of this is built yet; `sp-s5` has the owner's go (23 Dec 2026).** Its card, `sp-ready-form`, is answered ([below](#one-more-for-sp-s5-answered-23-dec-2026-o)). Everything marked [C] was read or timed on 23 Dec 2026.
 
 **The answer first:** a kit worker that stays up would save **about 0.1 to 0.2 s of each small reading, not the 0.3 s this record gave**, and
 nothing worth seeing of a slow page. Nearly all of that can be had more safely by **a run begun beforehand and used once** (a *ready run*):
-Python started and the kit's opening read, waiting for its question. It answers one, as any run does, and ends. The agent leans to it.
+Python started and the kit's opening read, waiting for its question. It answers one, as any run does, and ends. The owner chose it [O].
 
 #### What was timed for it [C]
 
@@ -405,10 +406,10 @@ their own for a report or answer other questions [C].
 | --- | --- | --- |
 | SP20 | **The kit's part: a run that waits for its words** [A]. The kit's entry (`__main__.py`) started with a switch reads its opening and what every report uses, then waits for one line, a JSON list of the words an ordinary run is given. It closes its input, runs them by the same `main`, prints the same answer and ends with the same code. Its input ending first ends it, so none outlives Companion. A switch and not a command: it is no report, so the manifest does not list it | `sp-s5.1` |
 | SP21 | **Who is given one** [A]: only a run the manifest says reads (`only_reads`, as now), with no input of its own and not a plugin's. What writes, builds or is the owner's to press always starts afresh. The manifest itself is always an ordinary run | `sp-s5.2` |
-| SP22 | **Three ready** [A], as many as the slow readings' turns. Begun once the first page is ready, so they never join the start's rush (the `sp-s6` session's point: its SP27 has the manifest in almost at once); one taken is replaced at once. When none is ready, an ordinary run starts and nobody waits. **All are ended** when Companion closes and **before an update installs** (Windows will not write over a Python that is running, and the installer would ask the person about it), when games' own tools come or go, and when memory runs short (SP13). One older than an hour is replaced. About 12 MB each [C] | `sp-s5.2` |
+| SP22 | **Three ready** [O], as many as the slow readings' turns. Begun once the first page is ready, so they never join the start's rush (the `sp-s6` session's point: its SP27 has the manifest in almost at once); one taken is replaced at once. When none is ready, an ordinary run starts and nobody waits. **All are ended** when Companion closes and **before an update installs** (Windows will not write over a Python that is running, and the installer would ask the person about it), when games' own tools come or go, and when memory runs short (SP13). One older than an hour is replaced. About 12 MB each [C] | `sp-s5.2` |
 | SP23 | **Never an old kit** [A]. Companion notes the kit's key (`kit_fingerprint`) before it begins a ready run, and looks again before giving it its words: if the key moved, the run is ended unasked and an ordinary one starts. The look takes about 1.4 ms (timed by the `sp-s6` session, 23 Dec 2026) [C], so it is made every time | `sp-s5.2` |
 | SP24 | **When one fails** [A]: gone before it was given its words, an ordinary run is started. Any other failure is the reading's own and is said as now, never tried twice. The watchdog, Stop it, the turn, progress and `page_times` follow it as they follow any run, timed from when it was given its words | `sp-s5.2` |
-| SP25 | **The kit's compiled files are kept** [A], in a folder of Companion's own and never in the kit's: `-X pycache_prefix`, which the installed Python was seen to honour [C]. The kit lets itself write there, while what it starts still writes none, so no repository gains any. The folder is left out of records and named on Clean up. It helps every run, a press too, and the first start after an update most | both |
+| SP25 | **The kit's compiled files are kept** [O], in a folder of Companion's own and never in the kit's: `-X pycache_prefix`, which the installed Python was seen to honour [C]. The kit lets itself write there, while what it starts still writes none, so no repository gains any. The folder is left out of records and named on Clean up. It helps every run, a press too, and the first start after an update most | both |
 | SP26 | **Proof and figures** [A]. A test asks a set of reports both ways and holds the answers to be the same; others change the kit while a run waits, close its input early and start a program inside a reading. Each opening's capture counts the ready runs it used, so About's own figures show the gain | both |
 
 #### Beside the other slices
@@ -431,7 +432,7 @@ their own for a report or answer other questions [C].
 
 **What a next game needs:** nothing.
 
-**Agent choices, owner to revise [A]:** used once and not again; three, and no setting for it; an hour; compiled files kept by
+**Agent choices, owner to revise [A]:** no setting for it; an hour; compiled files kept by
 Companion and not shipped in the installer.
 
 ### SP8. The start (planned 23 Dec 2026)
@@ -782,6 +783,16 @@ again?** (`sp-kept-old-kit`)
 - **Chosen: Every page that usually takes over a second** (the agent's lean), judged from the owner's own page timings.
 - Every page: Quick pages would flash an old answer and locked buttons for a moment.
 - No more pages: Only the four of today.
+
+### One more, for `sp-s5`, answered 23 Dec 2026 [O]
+
+**How should D'thorga Companion save the time its tool kit takes to start for each small reading?** (`sp-ready-form`)
+
+- **Chosen: Three started ahead, each used once** (the agent's lean). Saves most of that time; each answer still comes from a fresh start.
+  The owner added: "Make use of the compiled files too in addition to my choice?" **Yes: SP25 is part of the slice.**
+- Three that stay up and answer again and again: Saves all of it; something left over from one answer could make a later one wrong.
+- Only keep the kit's compiled files: The smallest job; it helps the first readings after an update.
+- Leave it as it is: Nothing is built.
 
 ## Agent choices, owner to revise
 

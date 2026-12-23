@@ -182,7 +182,7 @@
       "id": "sp-s5",
       "name": "The kit, ready before it is asked: runs begun beforehand and used once, and the kit's compiled files kept",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-23", "words": "Yup ^ ^ (asked: do you give sp-s5 its go, so that a new session can build both parts?)"},
       "after": ["sp-s1"],
       "rows": ["SP7", "SP20", "SP21", "SP22", "SP23", "SP24", "SP25", "SP26"],
       "pieces": [
