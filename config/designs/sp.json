@@ -39,7 +39,7 @@
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/"}
           ],
           "tests": [{"repository": "phobos-companion", "row": "13"}],
-          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.208.0"}]
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.208.0"}, {"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.311.0"}]
         }
       ]
     },
@@ -101,7 +101,8 @@
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/testpass.py"},
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/testpass_cli.py"},
             {"repository": "phobos-modkit", "path": "docs/test-pass.md"}
-          ]
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.313.0"}]
         },
         {
           "id": "sp-s3.2",
@@ -110,7 +111,8 @@
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/connections/"},
             {"repository": "phobos-modkit", "path": "docs/connections.md"}
-          ]
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.314.0"}]
         },
         {
           "id": "sp-s3.3",
@@ -122,7 +124,8 @@
             {"repository": "phobos-modkit", "path": "docs/installs.md"},
             {"repository": "phobos-rimworld", "path": "scripts/mod-settings.py"},
             {"repository": "phobos-rimworld", "path": "config/installs.json"}
-          ]
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.314.0"}]
         },
         {
           "id": "sp-s3.4",
@@ -131,7 +134,8 @@
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/code/guards.py"},
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/code/checks.py"}
-          ]
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.314.0"}]
         },
         {
           "id": "sp-s3.5",
@@ -150,10 +154,10 @@
           "rows": ["SP19"],
           "touches": [
             {"repository": "phobos-rimworld", "path": "src/PhobosFramework/Debug/"},
-            {"repository": "phobos-rimworld", "path": "src/PhobosFramework/Power/CompPhobosStandby.cs"},
-            {"repository": "phobos-rimworld", "path": "src/PhobosRadio/Services/NoiseService.cs"},
+            {"repository": "phobos-rimworld", "path": "src/PhobosFramework/Rules/SeenSampleRule.cs"},
             {"repository": "phobos-rimworld", "path": "tests/test_test_evidence.py"}
-          ]
+          ],
+          "built": [{"mod": "D'thorga Framework", "version": "0.863.0"}]
         }
       ]
     },

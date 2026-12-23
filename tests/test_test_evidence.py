@@ -112,6 +112,17 @@ class TestEvidenceMapTests(unittest.TestCase):
         self.assertEqual([], sorted(mods - set(products.row_names(products.load(ROOT)))),
                          'mods with no inRows in config/products.json: a sighting from before their row changed would not be told apart')
 
+    def test_a_sampled_key_expects_no_figures_and_stands_in_no_order_rule(self):
+        """SP19 (Framework 0.863.0): a session notes only the first ten things of a sampled key, so the one left out must never be the
+        fault. When a piece of evidence gains another word that can fail (a planned "must"), it belongs here beside "expect"."""
+        source = read('src/PhobosFramework/Rules/SeenSampleRule.cs')
+        sampled = set(re.findall(r'^\s+"([^"]+)",$', source, re.MULTILINE))
+        self.assertTrue(sampled)
+        figures = {item.key for parts in testpass.parse_mapping(self.map).values() for part in parts for item in part.items if item.expect}
+        ordered = {item.key for rule in testpass.parse_order(self.map) for item in (rule.first, rule.then)}
+        self.assertEqual(set(), sampled & (figures | ordered), 'take these off SeenSampleRule.Keys: a note left out could be the fault')
+        self.assertEqual(set(), sampled - self.mapped, 'sampled keys no row of config/test-evidence.json names')
+
     def test_no_two_rows_share_a_number(self):
         rows = testpass.parse_rows(read('docs/development/in-game-test-pass.md'))
         self.assertEqual([], testpass.row_problems(rows))

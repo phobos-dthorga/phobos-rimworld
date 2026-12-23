@@ -165,6 +165,35 @@ class SettingLabelTests(unittest.TestCase):
                 settings.window_labels(root)
                 self.assertEqual(2, len(reads), 'a changed source is read again')
 
+    def test_only_the_named_mods_are_read_and_another_mods_edit_reads_nothing_again(self):
+        import tempfile
+        from types import SimpleNamespace
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            root, reads = settings.Path(tmp), []
+            (root / 'config').mkdir()
+            (root / 'config' / 'doc-tables.json').write_text(json.dumps({'tables': [
+                {'kind': 'mod-settings', 'options': {'game': 'rimworld', 'sources': [f'src/{name}', f'src/{name}.*'], 'mod': f'mods/{name}'}}
+                for name in ('One', 'Two')]}), encoding='utf-8')
+            for folder in ('src/One', 'src/One.Part', 'src/Two', 'mods/One/Languages/English/Keyed', 'mods/Two'):
+                (root / folder).mkdir(parents=True)
+
+            def reader(where, options):
+                reads.append(options['mod'][5:])
+                return SimpleNamespace(settings=[SimpleNamespace(key='k', label=options['mod'][5:])])
+
+            with mock.patch('phobos_modkit.doc_tables.settings_reader', lambda game: reader), \
+                    mock.patch.object(settings, '_labels_store', lambda root=None: settings.Path(tmp) / 'labels.json'):
+                self.assertEqual({'One': {'k': 'One'}}, settings.window_labels(root, mods={'One', None}))
+                self.assertEqual({'One': {'k': 'One'}, 'Two': {'k': 'Two'}}, settings.window_labels(root))
+                self.assertEqual(['One', 'Two'], reads)
+                (root / 'src' / 'One.Part' / 'A.cs').write_text('class A {}', encoding='utf-8')
+                settings.window_labels(root)
+                self.assertEqual(['One', 'Two', 'One'], reads)
+                (root / 'mods/One/Languages/English/Keyed/A.xml').write_text('<LanguageData/>', encoding='utf-8')
+                settings.window_labels(root)
+                self.assertEqual(['One', 'Two', 'One', 'One'], reads)
+
     def test_each_class_is_given_the_mod_its_project_builds_into(self):
         found = settings.class_mods([source(A)], root=ROOT)
         self.assertEqual({}, {k: v for k, v in found.items() if k.endswith('TestSettings')})  # src/Test is no real project

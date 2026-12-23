@@ -98,9 +98,9 @@ def class_mods(sources_list, root=ROOT):
     return mods_of_paths([class_paths(sources) for sources in sources_list], root)
 
 
-def class_paths(sources):
-    """{settings class name: the file it is written in}."""
-    return {name: cls.path for name, cls in _csharp.read_settings_classes(sources).items()}
+def class_paths(sources, classes=None):
+    """{settings class name: the file it is written in}. `classes`, when they are read already."""
+    return {name: cls.path for name, cls in (classes or _csharp.read_settings_classes(sources)).items()}
 
 
 def mods_of_paths(paths_list, root=ROOT):
@@ -146,7 +146,8 @@ def _read_once(question, depends, sources, root):
     if isinstance(kept, dict) and 'document' in kept and 'paths' in kept:
         return kept
     found = sources()
-    read = {'document': defaults_document(sources=found), 'paths': class_paths(found)}
+    classes = _csharp.read_settings_classes(found)
+    read = {'document': defaults_document(classes=classes), 'paths': class_paths(found, classes)}
     if store:
         store.put(question, depends, read)
     return read
@@ -178,13 +179,17 @@ def keyed_texts(root=ROOT):
     return texts
 
 
-def _label_fingerprint(root, tables):
-    """A digest of every file the settings reader reads (our C# and the mods' Keyed files, by path, size and time) and of the
-    tables it is asked for: the same digest means the same labels."""
-    root = Path(root)
-    files = sorted(p for p in Path(root, 'src').rglob('*.cs') if is_source(p.as_posix()))
-    files += sorted(Path(root, 'mods').glob('*/**/Languages/*/Keyed/*.xml'))
-    return _files_digest(root, files, json.dumps(tables, sort_keys=True))
+def _label_fingerprint(root, options, reader=None):
+    """A digest of what one mod's labels are read from: the C# files its table names and the mod's Keyed files (by path, size and
+    time), the table's options, and the reader's own code. The same digest means the same labels."""
+    root, files = Path(root), []
+    for pattern in options.get('sources') or ['.']:
+        for base in sorted(root.glob(pattern)):
+            files += [base] if base.is_file() else sorted(p for p in base.rglob('*.cs') if is_source(p.as_posix()))
+    files += sorted((root / options['mod']).glob('**/Languages/*/Keyed/*.xml'))
+    code = getattr(sys.modules.get(getattr(reader, '__module__', None)), '__file__', None)
+    read_by = hashlib.sha1(Path(code).read_bytes()).hexdigest() if code else ''
+    return _files_digest(root, files, json.dumps(options, sort_keys=True) + read_by)
 
 
 def _files_digest(root, files, also=''):
@@ -199,39 +204,45 @@ def _files_digest(root, files, also=''):
     return digest.hexdigest()
 
 
-def window_labels(root=ROOT, progress=None):
+def window_labels(root=ROOT, progress=None, mods=None):
     """{mod folder: {saved key: label}} as each settings window shows it, read from the window's drawing code by the kit's
-    settings reader (the one that writes docs/development/settings-reference.md) for every mod config/doc-tables.json lists. It
-    finds the labels of mods whose keys do not follow the Prefix_SettingThing naming (D'thorga Radio Framework's terminalNoise,
-    D'thorga Farming's). The read takes seconds, so its answer is kept in the kit's cache until a C# or language file changes.
-    {} when the kit has no reader or the config cannot be read."""
+    settings reader (the one that writes docs/development/settings-reference.md) for every mod config/doc-tables.json lists, or
+    only for the mod folders in `mods`. It finds the labels of mods whose keys do not follow the Prefix_SettingThing naming
+    (D'thorga Radio Framework's terminalNoise, D'thorga Farming's). D'thorga Framework's alone take nine seconds, so each mod's are
+    kept in the kit's cache until one of its own files changes. {} when the kit has no reader or the config cannot be read."""
     try:
         from phobos_modkit.doc_tables import settings_reader
         config = json.loads(Path(root, 'config', 'doc-tables.json').read_text(encoding='utf-8'))
     except (ImportError, OSError, ValueError):
         return {}
     tables = [t.get('options') or {} for t in config.get('tables', []) if t.get('kind') == 'mod-settings']
-    fingerprint = _label_fingerprint(root, tables)
+    tables = [t for t in tables if t.get('mod') and (mods is None or Path(t['mod']).name in mods)]
     store = _labels_store(root)
     try:
         kept = json.loads(store.read_text(encoding='utf-8'))
-        if kept.get('format') == LABELS_FORMAT and kept.get('fingerprint') == fingerprint:
-            return kept['labels']
+        kept = kept['mods'] if kept.get('format') == LABELS_FORMAT else {}
     except (OSError, ValueError, AttributeError, KeyError):
-        pass
-    labels = {}
+        kept = {}
+    labels, fresh = {}, False
     for position, options in enumerate(tables, 1):
-        reader = settings_reader(options.get('game'))
-        if reader is None or not options.get('mod'):
+        name, reader = Path(options['mod']).name, settings_reader(options.get('game'))
+        if reader is None:
             continue
-        if progress:
-            progress(f'Reading the settings window labels of {Path(options["mod"]).name}', position, len(tables))
-        found = labels.setdefault(Path(options['mod']).name, {})
-        for setting in reader(Path(root), options).settings:
-            if setting.label:
-                found.setdefault(setting.key, setting.label)
-    store.parent.mkdir(parents=True, exist_ok=True)
-    store.write_text(json.dumps({'format': LABELS_FORMAT, 'fingerprint': fingerprint, 'labels': labels}), encoding='utf-8')
+        fingerprint = _label_fingerprint(root, options, reader)
+        was = kept.get(options['mod'])
+        if not was or was.get('fingerprint') != fingerprint:
+            if progress:
+                progress(f'Reading the settings window labels of {name}', position, len(tables))
+            found = {}
+            for setting in reader(Path(root), options).settings:
+                if setting.label:
+                    found.setdefault(setting.key, setting.label)
+            was = kept[options['mod']] = {'fingerprint': fingerprint, 'labels': found}
+            fresh = True
+        labels[name] = {**was['labels'], **labels.get(name, {})}
+    if fresh:
+        store.parent.mkdir(parents=True, exist_ok=True)
+        store.write_text(json.dumps({'format': LABELS_FORMAT, 'mods': kept}), encoding='utf-8')
     return labels
 
 
@@ -268,9 +279,10 @@ def report_changes(argv, out=None):
     new = read_tree()
     found = changes(old['document'], new['document'])
     if as_json:
-        # The labels take a second or more to read, so they are read only when there is something to label.
-        mods, texts, window = ((mods_of_paths([new['paths'], old['paths']]), keyed_texts(), window_labels()) if found
-                               else ({}, {}, {}))
+        # The labels take seconds to read, so they are read only for the mods with something to label.
+        mods = mods_of_paths([new['paths'], old['paths']]) if found else {}
+        texts = keyed_texts() if found else {}
+        window = window_labels(mods={mods.get(change[0]) for change in found}) if found else {}
         json.dump([{'mod': mods.get(cls), 'class': cls, 'key': key,
                     'label': setting_label(key, texts, window.get(mods.get(cls) or '')), 'what': what,
                     'before': before, 'after': after} for cls, key, what, before, after in found], out)
@@ -292,7 +304,7 @@ SETTINGS_TOUCHED = r'Scribe_Values\.Look|:\s*ModSettings'
 HISTORY_CACHE = 'mod-settings-history'
 HISTORY_FORMAT = 1
 LABELS_CACHE = 'mod-settings-labels'
-LABELS_FORMAT = 1
+LABELS_FORMAT = 2
 
 
 def history_commits(root=ROOT):
@@ -381,10 +393,11 @@ def report_history(argv, out=None):
     return 0
 
 
-def defaults_document(root=ROOT, sources=None):
+def defaults_document(root=ROOT, sources=None, classes=None):
     """{schemaVersion, classes: {settings class: {key: {default, initial, field}}}} from every ModSettings class in src/, or in the
-    sources given."""
-    classes = _csharp.read_settings_classes(sources if sources is not None else sources_now(root))
+    sources given, or from the classes already read."""
+    if classes is None:
+        classes = _csharp.read_settings_classes(sources if sources is not None else sources_now(root))
     document = {'schemaVersion': 1, 'classes': {}}
     for name, cls in sorted(classes.items()):
         entries = {}

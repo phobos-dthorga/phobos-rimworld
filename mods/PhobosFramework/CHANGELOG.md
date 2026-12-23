@@ -4,6 +4,20 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.863.0] - 2026-12-23 - Draft
+
+The file of features seen working grows more slowly (slice sp-s3.6; docs/development/companion-speed.md, SP19), on the owner's card of 23 Dec 2026. No
+setting is added, removed or given a new default.
+
+### Changed
+
+- **The file of features seen working grows more slowly in a large colony.** When Note when features are seen working is on, a machine going to standby,
+  waking, or making radio noise is noted for the first ten machines of each kind of note in a session, no longer for every one.
+
+### For modders
+
+- **SeenSampleRule** names the keys a session only samples. Everything else is still noted once a session for each thing.
+
 ## [0.862.0] - 2026-12-23 - Draft
 
 People drawn using what they use, for D'thorga Submarines 0.25.0's gym corner and sauna, on the owner's words with their pick of 23 Dec 2026. No setting is

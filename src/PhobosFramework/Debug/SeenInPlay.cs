@@ -16,7 +16,7 @@ namespace Phobos.Framework.Debug;
 /// "seen working, awaiting the owner's word": a line proves the code ran without error, never that the result looked right, so only the
 /// owner's verdict passes a row. Off by default: one boolean is read and nothing else happens. Never saved with a game.
 /// Framework 0.138.0 (docs/development/seen-in-play-checks.md): a note says what it was seen on, which case and its figures, is new
-/// once a session per key, case and thing, and with dev mode and the second setting on, a message says when a listed test happened.
+/// once a session per key, case and thing (a few keys only for the first ten things of a case, Framework 0.863.0), and with dev mode and the second setting on, a message says when a listed test happened.
 /// </summary>
 public static class SeenInPlay
 {
@@ -28,6 +28,8 @@ public static class SeenInPlay
     /// <summary>Read without a lock (Framework 0.442.1): code that runs every tick asks <see cref="Wants"/>, hundreds of times a second in a large
     /// colony, and nearly always about something already seen.</summary>
     static readonly ConcurrentDictionary<(string Key, string Variant, int Thing), bool> seenThisSession = new();
+    /// <summary>How many things each case of a sampled key was noted on this session (Framework 0.863.0; <see cref="SeenSampleRule"/>).</summary>
+    static readonly ConcurrentDictionary<(string Key, string Variant), int> sampledThisSession = new();
     static readonly HashSet<string> rowsSaidThisSession = new();
     static readonly object gate = new();
     static bool failureLogged;
@@ -43,9 +45,14 @@ public static class SeenInPlay
     /// </summary>
     public static bool Wants(string key, string? variant = null, Thing? on = null)
     {
-        if (!FrameworkMod.Settings.noteSeenInPlay) return false;
+        if (!FrameworkMod.Settings.noteSeenInPlay || SampledEnough(key, variant)) return false;
         return !seenThisSession.ContainsKey(SeenLineRule.Identity(key, variant, on?.thingIDNumber));
     }
+
+    /// <summary>Whether this session has noted all it needs of a sampled key's case. A note that must always be written (one saying something
+    /// went wrong, should notes ever say so) is asked about before this, never after.</summary>
+    static bool SampledEnough(string key, string? variant) => SeenSampleRule.Sampled(key)
+        && sampledThisSession.TryGetValue((key, variant ?? ""), out int noted) && SeenSampleRule.Enough(noted);
 
     /// <summary>
     /// Notes that a feature was seen working, once a session per key, case and thing. <paramref name="key"/> is stable and dotted
@@ -56,8 +63,9 @@ public static class SeenInPlay
     public static void Note(string mod, string version, string key, string? detail = null, Thing? on = null, string? variant = null,
         IReadOnlyList<KeyValuePair<string, double>>? values = null)
     {
-        if (!FrameworkMod.Settings.noteSeenInPlay) return;
+        if (!FrameworkMod.Settings.noteSeenInPlay || SampledEnough(key, variant)) return;
         if (!seenThisSession.TryAdd(SeenLineRule.Identity(key, variant, on?.thingIDNumber), true)) return;
+        if (SeenSampleRule.Sampled(key)) sampledThisSession.AddOrUpdate((key, variant ?? ""), 1, (_, noted) => noted + 1);
         // Built only for a sighting that is new: a thing's ID is text the game puts together each time it is asked.
         string? id = on?.ThingID;
         string line = SeenLineRule.Line(DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture), key, mod, version, detail,

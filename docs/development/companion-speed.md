@@ -6,7 +6,7 @@
 22 Dec 2026, for that piece alone; [as built](#sp1-and-sp2-as-built-companion-02080)). **Pages kept
 in memory (`sp-s2.2`) and the look for changes (`sp-s4`) are built** in Companion 0.210.0 (the owner's go by card, 22 Dec 2026;
 [as built](#sp4-sp5-and-sp13-as-built-companion-02100)). Its slices are in `config/designs/sp.json`. **`sp-s3`, more
-answers kept, is planned in six pieces** (23 Dec 2026, rows SP14 to SP19, [in full](#sp6-more-answers-kept-planned-23-dec-2026)): its
+answers kept, is built but for Companion's own piece, `sp-s3.5`** ([as built](#sp14-to-sp17-and-sp19-as-built)). It was planned in six pieces (23 Dec 2026, rows SP14 to SP19, [in full](#sp6-more-answers-kept-planned-23-dec-2026)): its
 three cards are answered, and it has the owner's go (23 Dec 2026, all six pieces, `sp-s3.1` first, as a new session). **The owner answered all
 eleven cards on 22 Dec 2026**, each as the agent leaned ([the answers](#the-cards)). First come `sp-s1.1` (a writer in Phobos
 Scope) and `sp-s2.1` (the page rules), side by side.
@@ -206,7 +206,7 @@ for pages is the fourth page rule in that repository's `AGENTS.md`.
 
 ### SP6. More answers kept (planned 23 Dec 2026)
 
-**Nothing of `sp-s3` is built.** This is its plan; the owner gave it the go on 23 Dec 2026. Everything marked [C] was read or timed on 23 Dec 2026.
+**Built: all but `sp-s3.5`** ([as built](#sp14-to-sp17-and-sp19-as-built)). This is its plan; the owner gave it the go on 23 Dec 2026. Everything marked [C] was read or timed on 23 Dec 2026.
 
 **The answer first:** the slow pages are slow because of **four pieces of work in the kit**, each of which reads everything again when
 a little has changed. Keeping whole answers would not help them: what they depend on changes many times an hour while sessions work
@@ -345,6 +345,26 @@ looks right**. So each piece has its proof above as a test, and each command can
 
 **Agent choices, owner to revise [A]:** the four pieces and their order; tallies rather than notes; ten things a session, and which keys; `settingsInputs` as a repository's
 own line; no gain promised as a figure until each piece is timed as built.
+
+### SP14 to SP17 and SP19, as built
+
+23 Dec 2026: `sp-s3.1` in kit 1.313.0; `sp-s3.2`, `sp-s3.3` and `sp-s3.4` in kit 1.314.0; `sp-s3.6` in D'thorga Framework 0.863.0. How each
+works is in the kit's `docs/test-pass.md`, `connections.md`, `installs.md` and `code-guards.md`. **Every answer matched the one made with
+nothing kept.** Times are single runs on the owner's PC, on phobos-rimworld, with other sessions working [C].
+
+| Reading | Before | After | The first time, or after a change to how it reads |
+| --- | --- | --- | --- |
+| `test-pass report` | 41 s | 5 s | About 20 s |
+| `test-pass code`, after one file changed | 16.1 s | 9.7 s | As before |
+| `installs status` | 17.1 s | 4.8 s | 7.3 s |
+| `code guards` | 18.4 s | 0.65 s | About as before |
+
+- **The code graph gained least**: what is left is putting the graph together from its pieces, which every change needs.
+- **One store for the last three** [A]: `filepieces.py` keeps what was read from each file by its size and time. `--fresh`, or
+  `PHOBOS_MODKIT_FRESH=1`, reads everything again; the gate has the same switch.
+- **The kit's own version is in no key**: each kind of kept piece has a number of its own, raised when how it is read changes.
+- **SP19 needed no change where the notes are made**: the count is inside `SeenInPlay`, so the standby and radio code is untouched. How much
+  slower the file grows is to be read from the owner's next sessions; nothing is promised here.
 
 ## Fitted to the other designs
 
