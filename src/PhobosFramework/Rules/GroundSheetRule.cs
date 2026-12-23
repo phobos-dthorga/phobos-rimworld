@@ -128,6 +128,9 @@ public static class GroundSheetRule
     /// <summary>The mountains' figure, which counts as a full share of ore for the sheet's "Ore" line.</summary>
     public const double FullOre = 15;
 
+    /// <summary>The sheet's two lines every tile's rock and ore give, by name: a place that digs is named after what it digs by them (Framework 0.868.0).</summary>
+    public const string StoneYield = "Stone", OreYield = "Ore";
+
     /// <summary>
     /// How sharply the seed's field picks a leading ore [A]: the field's value is raised to this power, so where one ore's field stands high it takes
     /// most of the share and the country reads as that ore's, while every ore keeps a little.
@@ -205,10 +208,10 @@ public static class GroundSheetRule
         if (deepShares is { Count: > 0 }) sheet.DeepOres = Normalised(deepShares.Select(pair => (pair.Key, pair.Value)));
 
         var yields = new List<GroundYield>();
-        foreach (string rock in facts.Rocks) yields.Add(new GroundYield(GroundUse.Dig, "Stone", 1, rock));
+        foreach (string rock in facts.Rocks) yields.Add(new GroundYield(GroundUse.Dig, StoneYield, 1, rock));
         foreach (GroundListing listing in rockListings.Concat(featureListings))
             foreach ((GroundUse use, string yield, double share) in listing.Gives) yields.Add(new GroundYield(use, yield, share, listing.Name));
-        if (sheet.LeadingOre != null) yields.Add(new GroundYield(GroundUse.Dig, "Ore", Math.Min(1, sheet.OreRichness.Value / FullOre), "hills"));
+        if (sheet.LeadingOre != null) yields.Add(new GroundYield(GroundUse.Dig, OreYield, Math.Min(1, sheet.OreRichness.Value / FullOre), "hills"));
         if (FieldsShare(sheet.Dryness.Value, sheet.SummerMaxC.Value) is var fields and > 0) yields.Add(new GroundYield(GroundUse.Grow, "Fields", fields, "climate"));
         if (sheet.Water.Value > MillWater) yields.Add(new GroundYield(GroundUse.Power, "Water power", Math.Min(1, (sheet.Water.Value - MillWater) / (1 - MillWater)), "water"));
         sheet.Yields = Merged(yields);

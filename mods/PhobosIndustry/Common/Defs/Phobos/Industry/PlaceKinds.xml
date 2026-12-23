@@ -34,6 +34,12 @@
       <!-- How thick trees and grazing must stand, in the game's plant density, for a full share of Forest and of Grassland. -->
       <fullForest>0.1</fullForest>
       <fullGrazing>0.6</fullGrazing>
+      <!-- The cap (the setting Places on the world map): the share of it kept for towns near a colony of yours, and how many tiles off is still near
+           (the owner: 10 of 40). How much more a new place must be worth for the weakest to make way, and the most that make way in a quadrum. -->
+      <nearShare>0.25</nearShare>
+      <nearTiles>75</nearTiles>
+      <betterBy>0.25</betterBy>
+      <closingsAQuadrum>2</closingsAQuadrum>
     </figures>
   </Phobos.Industry.PhobosIndustryPlaceRulesDef>
 

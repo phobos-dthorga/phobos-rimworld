@@ -4,6 +4,25 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.868.0] - 2026-12-23 - Draft
+
+What D'thorga Industry 0.4.0's places on the world map need (slice wi-s4.3; docs/development/world-industry-slice-4.md, piece 3): the cap's rule and the
+contract others ask places through. The rule's figures are agent-authored, but for the quarter kept near a colony and the weakest making way, which are the
+owner's. Nothing reads the contract yet. No setting is added, removed or given a new default.
+
+### For modders
+
+- **IndustryPlaces answers what stands on a world tile and which places a town has**, without naming the mod that keeps them. It is empty until a mod
+  registers a keeper, as D'thorga Industry does.
+- **IndustryPlaceRule.Room says whether the world has room for one more place.** At the cap the weakest place makes way for one a quarter better, an
+  abandoned one first, two a quadrum at most, and a quarter of the cap is kept for towns near a colony.
+- **IndustryPlaceRule.Leading** names the yield a place's ground is counted by, so a mine can be named after its ore or its rock; the ground sheet's Stone
+  and Ore lines have names in code, GroundSheetRule.StoneYield and OreYield.
+
+### Save compatibility
+
+- Safe to update mid-game: nothing new is saved.
+
 ## [0.867.0] - 2026-12-23 - Draft
 
 What D'thorga Industry 0.3.0's kinds of place need (slice wi-s4.2; docs/development/world-industry-slice-4.md). Nothing in the game uses it yet. No setting

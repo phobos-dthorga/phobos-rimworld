@@ -227,4 +227,135 @@ public class IndustryPlaceRuleTests
         Assert.Equal(new PlaceSmoke(0.15, 0.05), IndustryPlaceRule.Held(new PlaceSmoke(0.15, 0.05), 0.5));
         Assert.Equal(0, IndustryPlaceRule.Held(new PlaceSmoke(0.15, 0.05), 0).All);
     }
+
+    // ---- The cap (Framework 0.868.0; piece 3; the owner's cards wi4-cap-full and wi4-near-share) ----
+
+    static List<PlaceStanding> Standing(int near, int far, double score = 0.5)
+    {
+        var standing = new List<PlaceStanding>();
+        for (int i = 0; i < near; i++) standing.Add(new PlaceStanding(100 + i, true, score, false));
+        for (int i = 0; i < far; i++) standing.Add(new PlaceStanding(200 + i, false, score, false));
+        return standing;
+    }
+
+    [Fact]
+    public void AQuarterOfTheCapIsKeptForTownsNearAColony()
+    {
+        Assert.Equal(10, IndustryPlaceRule.Kept(40, F));
+        Assert.Equal(20, IndustryPlaceRule.Kept(80, F));
+        Assert.Equal(5, IndustryPlaceRule.Kept(20, F));
+        Assert.Equal(0, IndustryPlaceRule.Kept(1, F));
+        Assert.Equal(0, IndustryPlaceRule.Kept(0, F));
+        Assert.Equal(0, IndustryPlaceRule.Kept(-3, F));
+    }
+
+    [Fact]
+    public void ThereIsRoomBelowTheCapButFarTownsShareOnlyTheirPart()
+    {
+        Assert.Equal(PlaceRoom.Free, IndustryPlaceRule.Room(40, Standing(0, 29), near: false, 0.4, 0, F).Room);
+        // Thirty far places stand: the other ten are kept, so a far town's waits on a better score, and a near town's goes in.
+        Assert.Equal(PlaceRoom.NotBetter, IndustryPlaceRule.Room(40, Standing(0, 30), near: false, 0.5, 0, F).Room);
+        Assert.Equal(PlaceRoom.Free, IndustryPlaceRule.Room(40, Standing(0, 30), near: true, 0.1, 0, F).Room);
+        // A near town may take any free spot, past the ten kept for it.
+        Assert.Equal(PlaceRoom.Free, IndustryPlaceRule.Room(40, Standing(15, 20), near: true, 0.1, 0, F).Room);
+    }
+
+    [Fact]
+    public void ACapOfNoneOpensNoneAndASmallCapKeepsNoneForNearTowns()
+    {
+        Assert.Equal(PlaceRoom.None, IndustryPlaceRule.Room(0, Standing(0, 0), near: true, 1, 0, F).Room);
+        Assert.Equal(PlaceRoom.Free, IndustryPlaceRule.Room(1, Standing(0, 0), near: false, 0.4, 0, F).Room);
+        Assert.Equal(PlaceRoom.Free, IndustryPlaceRule.Room(1, Standing(0, 0), near: true, 0.4, 0, F).Room);
+        // All of the cap kept for near towns: a far town has no spot at all.
+        var allKept = new IndustryPlaceFigures { nearShare = 1 };
+        Assert.Equal(PlaceRoom.None, IndustryPlaceRule.Room(4, Standing(0, 0), near: false, 1, 0, allKept).Room);
+    }
+
+    [Fact]
+    public void AtTheCapTheWeakestMakesWayOnlyForOneAQuarterBetter()
+    {
+        List<PlaceStanding> standing = Standing(10, 29);
+        standing.Add(new PlaceStanding(77, false, 0.4, false));
+        Assert.Equal(new PlaceRoomFor(PlaceRoom.MakesWay, 77), IndustryPlaceRule.Room(40, standing, near: false, 0.5, 0, F));
+        Assert.Equal(new PlaceRoomFor(PlaceRoom.MakesWay, 77), IndustryPlaceRule.Room(40, standing, near: false, 0.9, 0, F));
+        // 0.49 is not a quarter more than 0.4, so the two never swap back and forth.
+        Assert.Equal(PlaceRoom.NotBetter, IndustryPlaceRule.Room(40, standing, near: false, 0.49, 0, F).Room);
+        Assert.Equal(PlaceRoom.NotBetter, IndustryPlaceRule.Room(40, standing, near: false, 0.4, 0, F).Room);
+        // A weakest worth nothing still makes way only for one worth something.
+        standing[^1] = new PlaceStanding(77, false, 0, false);
+        Assert.Equal(PlaceRoom.NotBetter, IndustryPlaceRule.Room(40, standing, near: false, 0, 0, F).Room);
+        Assert.Equal(PlaceRoom.MakesWay, IndustryPlaceRule.Room(40, standing, near: false, 0.01, 0, F).Room);
+    }
+
+    [Fact]
+    public void WeakestMakesWayWithinEachPart()
+    {
+        // Full: ten near, thirty far. The weakest of all is a near town's, but a far town's new place closes a far one.
+        List<PlaceStanding> standing = Standing(9, 29);
+        standing.Add(new PlaceStanding(11, true, 0.1, false));
+        standing.Add(new PlaceStanding(22, false, 0.3, false));
+        Assert.Equal(new PlaceRoomFor(PlaceRoom.MakesWay, 22), IndustryPlaceRule.Room(40, standing, near: false, 0.6, 0, F));
+        Assert.Equal(new PlaceRoomFor(PlaceRoom.MakesWay, 11), IndustryPlaceRule.Room(40, standing, near: true, 0.6, 0, F));
+        // Far towns holding more than their thirty (the colony moved, or the cap was lowered): a near town's new place closes a far one.
+        List<PlaceStanding> farOver = Standing(5, 34);
+        farOver.Add(new PlaceStanding(22, false, 0.3, false));
+        Assert.Equal(new PlaceRoomFor(PlaceRoom.MakesWay, 22), IndustryPlaceRule.Room(40, farOver, near: true, 0.6, 0, F));
+        // Near towns holding more than their ten while far towns have room: a far town's new place closes a near one.
+        List<PlaceStanding> nearOver = Standing(19, 20);
+        nearOver.Add(new PlaceStanding(11, true, 0.1, false));
+        Assert.Equal(new PlaceRoomFor(PlaceRoom.MakesWay, 11), IndustryPlaceRule.Room(40, nearOver, near: false, 0.6, 0, F));
+    }
+
+    [Fact]
+    public void AnAbandonedPlaceGoesFirstAndATieFallsToTheLowerTile()
+    {
+        List<PlaceStanding> standing = Standing(10, 28);
+        standing.Add(new PlaceStanding(300, false, 0.05, false));
+        standing.Add(new PlaceStanding(301, false, 0.9, true));
+        // The abandoned one goes for any new place, however poor, though a worked one is weaker by its score.
+        Assert.Equal(new PlaceRoomFor(PlaceRoom.MakesWay, 301), IndustryPlaceRule.Room(40, standing, near: false, 0.01, 0, F));
+        List<PlaceStanding> tied = Standing(10, 30, 0.2);
+        Assert.Equal(new PlaceRoomFor(PlaceRoom.MakesWay, 200), IndustryPlaceRule.Room(40, tied, near: false, 0.5, 0, F));
+    }
+
+    [Fact]
+    public void AtMostTwoMakeWayInAQuadrum()
+    {
+        List<PlaceStanding> standing = Standing(10, 30, 0.2);
+        Assert.Equal(PlaceRoom.MakesWay, IndustryPlaceRule.Room(40, standing, near: false, 0.9, 1, F).Room);
+        Assert.Equal(PlaceRoom.ClosedEnough, IndustryPlaceRule.Room(40, standing, near: false, 0.9, 2, F).Room);
+        // Free room is never held back by it.
+        Assert.Equal(PlaceRoom.Free, IndustryPlaceRule.Room(40, Standing(0, 3), near: false, 0.9, 2, F).Room);
+    }
+
+    [Fact]
+    public void OverALoweredCapOneClosesForOneAndNoneOtherwise()
+    {
+        // Forty stand and the cap is now twenty: nothing closes by itself, and a better place still takes the weakest's spot, one for one.
+        List<PlaceStanding> standing = Standing(10, 29);
+        standing.Add(new PlaceStanding(77, false, 0.1, false));
+        Assert.Equal(new PlaceRoomFor(PlaceRoom.MakesWay, 77), IndustryPlaceRule.Room(20, standing, near: false, 0.6, 0, F));
+        Assert.Equal(PlaceRoom.NotBetter, IndustryPlaceRule.Room(20, standing, near: false, 0.11, 0, F).Room);
+    }
+
+    [Fact]
+    public void AStandingPlaceIsWorthItsGroundItsDepthAndItsTownsLack()
+    {
+        Assert.Equal(0.6, IndustryPlaceRule.Standing(0.6, 1, 1), 9);
+        Assert.Equal(0.6 * 0.75 * 0.5, IndustryPlaceRule.Standing(0.6, 0.75, 0.5), 9);
+        Assert.Equal(0, IndustryPlaceRule.Standing(0.6, 0, 1));
+        Assert.Equal(0, IndustryPlaceRule.Standing(double.NaN, 1, 1));
+        Assert.Equal(1, IndustryPlaceRule.Standing(4, 2, 9));
+    }
+
+    [Fact]
+    public void APlaceIsNamedAfterTheYieldItsGroundIsCountedBy()
+    {
+        // Ore in the hills: counted by the ore. Flat land: by the stone, at half.
+        Assert.Equal("Ore", IndustryPlaceRule.Leading(Mine.Wants[0], Ore(0.8)));
+        Assert.Equal("Stone", IndustryPlaceRule.Leading(Mine.Wants[1], Ore(0.1)));
+        Assert.Null(IndustryPlaceRule.Leading(Farm.Wants[0], Ore(0.8)));
+        var either = new PlaceWant("stone", Of(("Stone", 0.5), ("Obsidian", 0.5)));
+        Assert.Equal("Obsidian", IndustryPlaceRule.Leading(either, Of(("Stone", 1), ("Obsidian", 1))));
+    }
 }

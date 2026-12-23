@@ -465,6 +465,16 @@
           "rows": [
             "IN24"
           ],
+          "built": [
+            {
+              "mod": "D'thorga Framework",
+              "version": "0.868.0"
+            },
+            {
+              "mod": "D'thorga Industry",
+              "version": "0.4.0"
+            }
+          ],
           "touches": [
             "src/PhobosIndustry/Places/",
             "src/PhobosFramework/WorldMap/IndustryPlaces.cs"

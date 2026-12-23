@@ -50,7 +50,44 @@ public sealed class IndustryPlaceFigures
     /// plant density (Framework 0.867.0). The game's boreal forest has 0.11 of trees and its temperate forest 0.07; its grasslands have 1 of grazing.
     /// </summary>
     public double fullForest = 0.1, fullGrazing = 0.6;
+    /// <summary>
+    /// The cap (Framework 0.868.0; the owner, cards wi4-cap-full and wi4-near-share): the share of the world's places kept for towns near a colony, and how
+    /// many tiles off a town still counts as near.
+    /// </summary>
+    public double nearShare = 0.25;
+    public int nearTiles = 75;
+    /// <summary>How much more a new place must be worth than the weakest standing for that one to make way: a quarter more.</summary>
+    public double betterBy = 0.25;
+    /// <summary>The most places that make way for better ones in one quadrum, so the world's places change slowly.</summary>
+    public int closingsAQuadrum = 2;
 }
+
+/// <summary>A place standing, as the cap weighs it: its tile, whether its town is near a colony, what it is worth now, and whether nobody works it.</summary>
+public readonly record struct PlaceStanding(int Tile, bool Near, double Score, bool Abandoned);
+
+/// <summary>Whether the world has room for one more place (<see cref="IndustryPlaceRule.Room"/>).</summary>
+public enum PlaceRoom
+{
+    /// <summary>There is room.</summary>
+    Free,
+    /// <summary>The cap is reached, and the weakest place closes for it.</summary>
+    MakesWay,
+    /// <summary>The cap is reached, and it is not a quarter better than the weakest standing.</summary>
+    NotBetter,
+    /// <summary>The cap is reached, and enough places have made way this quadrum.</summary>
+    ClosedEnough,
+    /// <summary>No place of its part may stand at all: the cap is 0, or all of it is kept for towns near a colony.</summary>
+    None,
+}
+
+/// <summary>The cap's answer, and the tile of the place that makes way (-1 for none).</summary>
+public readonly record struct PlaceRoomFor(PlaceRoom Room, int Closes);
+
+/// <summary>
+/// A place as others ask for it (Framework 0.868.0; the contract is <c>IndustryPlaces</c>): its kind, where it stands, the family it works for, its ground as
+/// its kind counts it, its deposit and how much of it is worked, and how far it is open (0 while it is being built, shut or abandoned; 1 at full work).
+/// </summary>
+public sealed record PlaceAt(PlaceKindFigures Kind, int Tile, string Family, double Ground, int Deposit, int Worked, double Open);
 
 /// <summary>A tile a town might open a place on. Every tile given is the town's own land; who holds what is the game side's to know.</summary>
 /// <param name="Tile">The tile's number, which settles a tie.</param>
@@ -211,6 +248,64 @@ public static class IndustryPlaceRule
             made[into[p]] += moved[p];
         }
         return new PlacesMoved(made, moved);
+    }
+
+    /// <summary>How many of the world's places are kept for towns near a colony (the owner, card wi4-near-share: 10 of 40, a quarter of whatever the cap is).</summary>
+    public static int Kept(int cap, IndustryPlaceFigures f) => cap <= 0 ? 0 : Math.Min(cap, (int)Math.Round(cap * Share(f.nearShare), MidpointRounding.AwayFromZero));
+
+    /// <summary>
+    /// What a standing place is worth now, on the scale of <see cref="Site"/>'s score: its ground, by how deep it is (<see cref="Depth"/>) and by how short
+    /// its town is of its family (0 to 1).
+    /// </summary>
+    public static double Standing(double ground, double depth, double lack) => Share(ground) * Share(depth) * Share(lack);
+
+    /// <summary>
+    /// Whether one more place may stand (the owner, cards wi4-cap-full and wi4-near-share). <see cref="Kept"/> of the cap is kept for towns near a colony:
+    /// far towns share the rest, and a near town may take any free spot. At the cap, the weakest place of the new one's part makes way if the new one is
+    /// worth <see cref="IndustryPlaceFigures.betterBy"/> more: an abandoned place first, then the lowest score, then the lower tile. One closes for one, so
+    /// places over a lowered cap never grow in number, and none closes but for a better one.
+    /// </summary>
+    /// <param name="near">Whether the new place's town is near a colony.</param>
+    /// <param name="score">What the new place is worth (<see cref="PlaceSite.Score"/>).</param>
+    /// <param name="closedThisQuadrum">How many places have already made way this quadrum.</param>
+    public static PlaceRoomFor Room(int cap, IReadOnlyList<PlaceStanding> standing, bool near, double score, int closedThisQuadrum, IndustryPlaceFigures f)
+    {
+        if (cap <= 0) return new PlaceRoomFor(PlaceRoom.None, -1);
+        int farMost = cap - Kept(cap, f), far = 0;
+        foreach (PlaceStanding one in standing)
+            if (!one.Near) far++;
+        if (standing.Count < cap && (near || far < farMost)) return new PlaceRoomFor(PlaceRoom.Free, -1);
+        if (!near && farMost <= 0) return new PlaceRoomFor(PlaceRoom.None, -1);
+        // Whose part gives way: the part that holds more than its share, else the new place's own.
+        bool fromFar = near ? far > farMost || far == standing.Count : far >= farMost;
+        PlaceStanding? weakest = null;
+        foreach (PlaceStanding one in standing)
+        {
+            if (one.Near == fromFar) continue;
+            if (weakest is not { } so || Weaker(one, so)) weakest = one;
+        }
+        if (weakest is not { } least) return new PlaceRoomFor(PlaceRoom.None, -1);
+        if (closedThisQuadrum >= f.closingsAQuadrum) return new PlaceRoomFor(PlaceRoom.ClosedEnough, -1);
+        double worth = Clean(score), than = Clean(least.Score);
+        bool better = least.Abandoned || (worth > than && worth >= than * (1.0 + Clean(f.betterBy)));
+        return better ? new PlaceRoomFor(PlaceRoom.MakesWay, least.Tile) : new PlaceRoomFor(PlaceRoom.NotBetter, -1);
+    }
+
+    static bool Weaker(PlaceStanding a, PlaceStanding b) =>
+        a.Abandoned != b.Abandoned ? a.Abandoned : a.Score != b.Score ? a.Score < b.Score : a.Tile < b.Tile;
+
+    /// <summary>The yield of the ground a want is counted by on a tile: the best, as <see cref="Ground"/> counts it; a tie falls to the name first in order. Null for none.</summary>
+    public static string? Leading(PlaceWant want, IReadOnlyDictionary<string, double> yields)
+    {
+        string? leading = null;
+        double best = 0.0;
+        foreach (KeyValuePair<string, double> wanted in want.Yields.OrderBy(static one => one.Key, StringComparer.Ordinal))
+        {
+            if (!yields.TryGetValue(wanted.Key, out double share)) continue;
+            double counted = Share(share) * Share(wanted.Value);
+            if (counted > best) (leading, best) = (wanted.Key, counted);
+        }
+        return leading;
     }
 
     /// <summary>How many quadrums of work a place's ground holds, fixed when it is founded: more on richer ground. 0 for a kind that never runs out.</summary>

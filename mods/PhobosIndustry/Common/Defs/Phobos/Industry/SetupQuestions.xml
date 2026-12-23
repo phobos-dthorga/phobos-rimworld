@@ -47,4 +47,45 @@
       </li>
     </answers>
   </Phobos.Framework.Setup.PhobosSetupQuestionDef>
+
+  <!-- How many places on the world map (0.4.0). The settings window has a slider for any figure from 0 to 100. Every label and line is the agent's [A]. -->
+  <Phobos.Framework.Setup.PhobosSetupQuestionDef>
+    <defName>PhobosSetupQ_IndustryPlacesOnMap</defName>
+    <label>How many mines, farms, mills and salvage yards should the world have?</label>
+    <description>Towns open them on their own land, on the world map. When that many stand, a new one opens only if it is clearly better than the weakest, which then closes. A quarter are kept for towns near your colony.</description>
+    <topic>PhobosSetupTopic_Trade</topic>
+    <order>47</order>
+    <whenAnswers>
+      <li><question>PhobosSetupQ_TradeWorldIndustry</question><answers><li>true</li></answers></li>
+    </whenAnswers>
+    <answers>
+      <li>
+        <key>none</key>
+        <label>None</label>
+        <description>No town opens one.</description>
+        <sets><li><setting>industry.placesOnMap</setting><value>0</value></li></sets>
+      </li>
+      <li>
+        <key>few</key>
+        <label>20</label>
+        <description>Fewer marks on the world map.</description>
+        <styles><li>gentle</li></styles>
+        <sets><li><setting>industry.placesOnMap</setting><value>20</value></li></sets>
+      </li>
+      <li>
+        <key>ordinary</key>
+        <label>40</label>
+        <description>Ten of them kept for towns near you.</description>
+        <styles><li>standard</li><li>harsh</li></styles>
+        <recommended>true</recommended>
+        <sets><li><setting>industry.placesOnMap</setting><value>40</value></li></sets>
+      </li>
+      <li>
+        <key>many</key>
+        <label>80</label>
+        <description>A busier world map, with twenty kept for towns near you.</description>
+        <sets><li><setting>industry.placesOnMap</setting><value>80</value></li></sets>
+      </li>
+    </answers>
+  </Phobos.Framework.Setup.PhobosSetupQuestionDef>
 </Defs>

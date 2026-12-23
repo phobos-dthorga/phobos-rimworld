@@ -4,6 +4,37 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-23 - Draft
+
+The place on the world map, with the cap (slice wi-s4.3; docs/development/world-industry-slice-4.md, piece 3), on the owner's go of 23 Dec 2026 and their
+answers to cards wi4-cap-full and wi4-near-share. No town opens a place by itself yet: that comes next. The kinds have no pictures yet (they are being
+drawn, and the owner picks them), so a place's mark draws nothing; no other picture stands in. Every text and the rule's other figures are agent-authored,
+held for the owner's review. One setting is new, under Places: Places on the world map (40). Needs D'thorga Framework 0.868.0.
+
+### Added
+
+- **A setting for how many mines, farms, mills and salvage yards the world may have.** Places on the world map, from 0 to 100 with buttons for 20, 40 and
+  80, is 40 to begin with; find it in Options, Mod settings, D'thorga Industry, under Places, and in the setup wizard. Towns do not open places by
+  themselves yet, so it changes nothing you see until they do.
+- **When that many stand, the weakest makes way.** A new place then opens only if it is clearly better than the weakest, which closes; the radio log says
+  so for a town you have heard from. A quarter of the places are kept for towns near your colony.
+- **A place has a name of its own**, after its town and what it works, such as Bonna's steel mine. Select it on the world map to read how it does and why
+  it was opened; its town's entry on the Ledger's Industry page lists it too.
+
+### For modders
+
+- **Places are kept in the mod's own record, never as saved world objects.** GameComponent_PhobosIndustryPlaces saves them and makes their marks on the
+  world map again after a load, so a save holds no world object of this mod's. Its Open is the one call that founds a place: it asks the land, the tile
+  and the cap, and answers with the place or the reason.
+- **A kind with no texture draws nothing.** A PhobosPlaceKindDef's texture and expandingTexture are its pictures on the world map, near and far.
+- **Two dev actions**: "Industry: open a place here" opens one on the selected tile for the town whose land it is, and "Industry: list places" lists
+  every place in the log.
+
+### Save compatibility
+
+- Safe to update mid-game. Places are saved from this version on, in the mod's own record.
+- Safe to remove: the places go with the mod, and the game says once that it dropped the record.
+
 ## [0.3.0] - 2026-12-23 - Draft
 
 The kinds of place a town will open on the world map (slice wi-s4.2; docs/development/world-industry-slice-4.md, piece 2), on the owner's go of 23 Dec

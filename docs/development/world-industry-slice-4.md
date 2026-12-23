@@ -2,7 +2,9 @@
 
 **Status (23 Dec 2026):** building, on the owner's go of 23 Dec 2026 ("Go ahead with slice wi-s4, starting with the rules"). **Piece 1, the
 rule, is built** (Framework 0.866.0; [what it settled](#what-piece-1-settled)), **and so is piece 2, the place kinds as Defs** (Industry 0.3.0,
-Framework 0.867.0; [what it settled](#what-piece-2-settled)), without their pictures. No place stands in the game yet: that is piece 3. It plans slice 4 of
+Framework 0.867.0; [what it settled](#what-piece-2-settled)), without their pictures, **and piece 3, the place on the world map with the cap** (Industry
+0.4.0, Framework 0.868.0; [what it settled](#what-piece-3-settled)). No town opens a place by itself yet: that is piece 4; until then only a dev action
+does. **Until a kind has its picture, a place's mark draws nothing.** It plans slice 4 of
 [world industry](world-industry.md#slices-proposed-a), **"Places"**: mines, farms, mills and salvage yards as places on the world map, and
 smoke (IN24, IN28 to IN32, IN42 to IN45). Planned 18 Dec 2026, when [the owner answered its six cards](#the-owners-answers-18-dec-2026);
 **checked against the built code on 23 Dec 2026**, which changed ten things
@@ -29,7 +31,7 @@ or ours on 18 or 23 Dec 2026; **[sum]** worked out by hand; **[I]** the agent's 
 
 ## Read this first
 
-- **Only the rule and the kinds are built** (pieces 1 and 2). A place is founded by a town's choice, through slice 3's kit (`PhobosInitiativeDef`, `InitiativeWorker`, in
+- **The rule, the kinds and the place itself are built** (pieces 1 to 3); nothing founds one in play yet. A place is founded by a town's choice, through slice 3's kit (`PhobosInitiativeDef`, `InitiativeWorker`, in
   D'thorga Framework's `Initiatives/`). Place kinds, their art and their marks on the map live in **D'thorga Industry** (`mods/PhobosIndustry`,
   `src/PhobosIndustry`), beside its halls.
 - **Slice 2 is in, so a place's goods move prices, stock and trips from its first quadrum.** Slice 2 decides those from the town's
@@ -218,6 +220,34 @@ the shipped Defs through piece 1's rule (`ShippedPlaceKindsTests`). Each is the 
   Framework as halls' towns are (`PhobosIndustry_HallTowns`). An older save of ours holds no places and loads unchanged.
 - **The save check**: `config/checks.json` gains `industry-place-on-held-land` (a standing place's tile is held by its faction, or the place
   is shut, piece 4) and `industry-place-has-town` (its town still exists, or it is abandoned), read by `query-save.py checks`.
+
+#### What piece 3 settled
+
+Built 23 Dec 2026, Industry 0.4.0 and Framework 0.868.0: `GameComponent_PhobosIndustryPlaces`, `IndustryPlace`, `WorldObject_PhobosIndustryPlace` and
+`PlaceWords` in Industry's `Places/`, `WorldObjects.xml`, the contract `IndustryPlaces`, and the cap in `IndustryPlaceRule.Room`, with tests
+(`IndustryPlaceRuleTests`, `tests/test_place_save_keys.py`). Each is the agent's [A], for the owner to revise, where it differs from the plan above.
+
+| Question | What was built |
+| --- | --- |
+| **The record's name** | `GameComponent_PhobosIndustryPlaces`, not `GameComponent_PhobosPlaces`: the Framework already has one of that name, for places that sleep |
+| **A line, or keyed values?** | **One saved item a place, each value under its own key** (`PhobosIndustryPlace_Town` and thirteen more), not one text line as halls are. A save check cannot split a line, and could not have read a place's town. The keys are pinned by `tests/test_place_save_keys.py`. About 300 bytes a place [sum] |
+| **One call founds a place** | `Open`, on the record. It refuses, in this order: a cap of 0; no land kept; **land not worked out since the load**; not the town's own land; land held until the peace; something on the tile; the cap. Piece 4's choice calls it, and the dev action does today |
+| **Nothing is judged before the land is known** | `Open` refuses while `Territory.WorkedOutAt` is -1. Nothing else in piece 3 reads the land: no place is shut, passed on or closed for it. That is piece 4's |
+| **The cap's two parts** | A quarter of the cap is kept for near towns, rounded (10 of 40, 5 of 20, none of 1). **Far towns share the rest; a near town may take any free spot**, so the kept spots are a least, not a most. At the cap, the part holding more than its share gives way, else the new place's own |
+| **Over a lowered cap** | One closes for one: a clearly better place still takes the weakest's spot, so the number never grows and falls only as places close by themselves. The saves table's "nothing new opens" meant no added place |
+| **A standing place's worth** | Its ground, by its depth, by how short its town is of its family (`IndustryPlaceRule.Standing`). Piece 3 has no reading of a town's lack, so every place counts in full; piece 4 gives it |
+| **Two a quadrum** | Counted by the game's own quadrums and saved, so a load does not allow two more. Abandoned places making way count too |
+| **Told** | The radio log, for a town the colony has heard from. An abandoned place goes without a word. **Not yet kept on the closed place's town** (IN5): the kit's book is piece 4's to write |
+| **Near** | A town within 75 tiles of a map that is a colony home now. A home that moves, moves the circle |
+| **A place's name** | "Bonna's steel mine": its town, what it digs and its kind. What it digs is the tile's leading ore where its ground is counted by the ore, its first rock where by the stone ("Bonna's granite mine"), and nothing for a farm, mill or yard ("Bonna's mill"). The game's own names are used, so its metal is steel, not iron. An abandoned place has no town's name ("Abandoned steel mine") |
+| **No picture** | A clear material and a clear icon: nothing is drawn, and nothing stands in. The mark is still selected by its tile. The log says once a load which kinds stand unmarked, and the dev lines say so |
+| **The Ledger** | A town's places are listed with its halls, through the halls' own lines (`IndustryHalls.Lines`), so Signals and Society needed no change. The contract has no line of its own |
+| **The world map's tab** | Not built: it would repeat the mark's lines until a survey gives a deposit's years (piece 7), which is when it comes |
+| **Years and depth** | Not shown to players (piece 7's survey); in dev mode the mark and the list give them |
+| **Save checks** | `industry-place-has-town` (worth a look until piece 6 abandons a fallen town's places) and `industry-place-figures`. **`industry-place-on-held-land` is not built**: territory saves nothing, so a save cannot say who holds a tile. Piece 4, which shuts a place, can save that it is shut, and the check can read that |
+| **Towns that had places** (`PhobosIndustry_HallTowns`' like) | Not built: a place gives nothing until piece 5, so removing the mod changes no town's sums yet. Piece 5's |
+| **Dev actions** | "Open a place here" and "list places". "Age this place a year" waits for piece 6, which is what a worked-out place needs |
+| **Test rows** | 3010 (a place stands), 3011 (the cap), 3012 (back after a load). The plan's rows A to H come with their pieces |
 
 ### 4. Towns found places (D'thorga Industry: a choice in slice 3's kit)
 
@@ -484,7 +514,7 @@ farms and scrapyards around a survivor camp would fit it [A]; only the world obj
 | --- | --- |
 | 1, the rule | Built, Framework 0.866.0 |
 | 2, the kinds | Built, Industry 0.3.0; their pictures wait for the owner's picks |
-| 3 | Piece 2; the owner's picks of the pictures before it is shown on screen |
+| 3, the place and the cap | Built, Industry 0.4.0 and Framework 0.868.0; shown on screen once the owner has picked the pictures |
 | 4 | Pieces 1 to 3. Slice 3's kit and territory filling in are built |
 | 5 | Piece 3. Slice 2's carried loads and trips are built |
 | 6, 7 and 9 | Pieces 3 to 5 |

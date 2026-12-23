@@ -5,6 +5,7 @@ using Phobos.Framework.Defs;
 using Phobos.Framework.Initiatives;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
+using UnityEngine;
 using Verse;
 
 // The mod's root namespace, not Places: other mods' XML names these types.
@@ -34,7 +35,8 @@ public sealed class PlaceWork
 /// <summary>
 /// A kind of place a town may open on its own land (D'thorga Industry 0.3.0; world industry IN24, IN29, IN32; piece 2 of
 /// docs/development/world-industry-slice-4.md): what it works for, the ground it wants, how long that ground lasts, its smoke, the stages it opens in and
-/// what it leaves behind. Another mod adds a kind in XML alone. <b>Nothing in the game opens one yet</b>: the place itself is piece 3.
+/// what it leaves behind. Another mod adds a kind in XML alone. The place itself is <c>WorldObject_PhobosIndustryPlace</c>, kept by
+/// <c>GameComponent_PhobosIndustryPlaces</c> (0.4.0); no town opens one by itself yet.
 /// </summary>
 public class PhobosPlaceKindDef : Def
 {
@@ -55,6 +57,41 @@ public class PhobosPlaceKindDef : Def
     /// <summary>Its pictures on the world map, near and far; null until they are drawn and picked.</summary>
     [NoTranslate] public string? texture;
     [NoTranslate] public string? expandingTexture;
+
+    // Its pictures as the game holds them, looked for once, on the main thread. Not saved: content is found again each session.
+    [Unsaved] Texture2D? near, far;
+    [Unsaved] bool looked;
+
+    void Look()
+    {
+        if (looked) return;
+        looked = true;
+        near = texture.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(texture, reportFailure: false);
+        far = expandingTexture.NullOrEmpty() ? null : ContentFinder<Texture2D>.Get(expandingTexture, reportFailure: false);
+    }
+
+    /// <summary>Its picture on the world map up close; null while it has none, and then its mark draws nothing: no picture ever stands in for it.</summary>
+    public Texture2D? Picture
+    {
+        get
+        {
+            Look();
+            return near ?? far;
+        }
+    }
+
+    /// <summary>Its picture from far off; its near one where it has only that; null while it has none.</summary>
+    public Texture2D? ExpandingPicture
+    {
+        get
+        {
+            Look();
+            return far ?? near;
+        }
+    }
+
+    /// <summary>The kind of a defName a save holds, or null where its mod is gone.</summary>
+    public static PhobosPlaceKindDef? Of(string defName) => defName.NullOrEmpty() ? null : DefDatabase<PhobosPlaceKindDef>.GetNamedSilentFail(defName);
 
     /// <summary>The figures every place goes by.</summary>
     public static IndustryPlaceFigures F => PhobosRulesDef.Current<PhobosIndustryPlaceRulesDef>().figures;

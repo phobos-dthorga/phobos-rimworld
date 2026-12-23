@@ -16,6 +16,10 @@
   <PhobosIndustry_PaceOrdinaryDesc>At least two years between one town's works.</PhobosIndustry_PaceOrdinaryDesc>
   <PhobosIndustry_PaceBusy>Busy</PhobosIndustry_PaceBusy>
   <PhobosIndustry_PaceBusyDesc>At least one year between one town's works.</PhobosIndustry_PaceBusyDesc>
+  <PhobosIndustry_SectionPlaces>Places</PhobosIndustry_SectionPlaces>
+  <PhobosIndustry_SettingPlacesOnMapName>Places on the world map</PhobosIndustry_SettingPlacesOnMapName>
+  <PhobosIndustry_SettingPlacesOnMap>Places on the world map: {COUNT}</PhobosIndustry_SettingPlacesOnMap>
+  <PhobosIndustry_SettingPlacesOnMapDesc>How many mines, farms, mills and salvage yards all the world's towns may have on the world map together, abandoned ones counted. When that many stand, a new one opens only if it is clearly better than the weakest, which then closes. A quarter are kept for towns near your colony. 0: none are opened. Lowered below what stands, places stay until they close by themselves. A place stands only on its town's own land, so with Factions hold land off (D'thorga Framework's settings) none is opened.</PhobosIndustry_SettingPlacesOnMapDesc>
 
   <PhobosIndustry_SizeSmall>small</PhobosIndustry_SizeSmall>
   <PhobosIndustry_SizeMedium>medium</PhobosIndustry_SizeMedium>
@@ -56,6 +60,17 @@
   <PhobosIndustry_WouldBuildLacks>would build {HALL}, but there is too little {INPUT} near</PhobosIndustry_WouldBuildLacks>
   <PhobosIndustry_WouldBuildNoBuyer>would build {HALL}, but few near want more {GOODS}</PhobosIndustry_WouldBuildNoBuyer>
   <PhobosIndustry_WouldGrow>would make its {HALL} {SIZE}</PhobosIndustry_WouldGrow>
+  <!-- Places on the world map (0.4.0): a place's name, the lines of its mark and of the Ledger's Industry page, and the radio log. -->
+  <PhobosIndustry_PlaceName>{TOWN}'s {PLACE}</PhobosIndustry_PlaceName>
+  <PhobosIndustry_PlaceDigs>{WHAT} {KIND}</PhobosIndustry_PlaceDigs>
+  <PhobosIndustry_PlaceAbandoned>abandoned {PLACE}</PhobosIndustry_PlaceAbandoned>
+  <PhobosIndustry_PlaceAtWork>At work, for {GOODS}.</PhobosIndustry_PlaceAtWork>
+  <PhobosIndustry_PlaceStage>Not open yet: {STAGE}.</PhobosIndustry_PlaceStage>
+  <PhobosIndustry_PlaceShut>Shut: no borders are kept, so nobody can say whose ground it stands on.</PhobosIndustry_PlaceShut>
+  <PhobosIndustry_PlaceLeft>Its people have gone.</PhobosIndustry_PlaceLeft>
+  <PhobosIndustry_PlaceWhy>Opened because {REASON}.</PhobosIndustry_PlaceWhy>
+  <PhobosIndustry_PagePlace>{PLACE}: {DOING}</PhobosIndustry_PagePlace>
+  <PhobosIndustry_PlaceMadeWay>{TOWN} closed its {PLACE}: {BETTER} took its place among the world's {CAP} places.</PhobosIndustry_PlaceMadeWay>
   <PhobosIndustry_Cannot>It {WHAT}.</PhobosIndustry_Cannot>
   <PhobosIndustry_CannotShort>It {WHAT}, but is {SILVER} short.</PhobosIndustry_CannotShort>
   <PhobosIndustry_MapHall>Its {HALL} ({SIZE}) opened because {REASON}.</PhobosIndustry_MapHall>

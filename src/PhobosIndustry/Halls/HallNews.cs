@@ -112,7 +112,7 @@ static class HallNews
         return mapLine = MakeMapLine(town);
     }
 
-    /// <summary>The page's lines: each hall with its size, how it does and why it opened; the work afoot; what it would do and cannot.</summary>
+    /// <summary>The page's lines: each hall with its size, how it does and why it opened; each place on the world map likewise; the work afoot; what it would do and cannot.</summary>
     static IReadOnlyList<string> MakeLines(Settlement town)
     {
         var lines = new List<string>();
@@ -122,6 +122,7 @@ static class HallNews
                 Doing(town, hall).Named("DOING")).Resolve());
             if (hall.Why.Length > 0) lines.Add("PhobosIndustry_PageWhy".Translate(hall.Why.Named("REASON")).Resolve());
         }
+        Places.PlaceWords.PageLines(town, lines);
         PhobosInitiativeBook? book = GameComponent_PhobosInitiatives.Current?.BookOf(town.ID);
         if (Working(book) is { } work) lines.Add(work);
         else if (Cannot(book) is { } cannot)

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The mark of a place on the world map (D'thorga Industry 0.4.0; docs/development/world-industry-slice-4.md, piece 3): a mine, farm, mill or salvage
+       yard. One Def for every kind: the kind (a PhobosPlaceKindDef, in PlaceKinds.xml) gives its name, its lines and its pictures.
+       Never saved: the game leaves an object whose Def has saved false out of the save. The places are kept by the mod's own record, and their marks are
+       made again after a load, so a save holds no world object of ours and loads without this mod.
+       No texture is given here on purpose: a kind's pictures are its own, and a kind with none draws nothing. -->
+  <WorldObjectDef>
+    <defName>PhobosIndustry_Place</defName>
+    <label>place</label>
+    <description>A place where a town's people work the ground: a mine, a farm, a mill or a salvage yard.</description>
+    <worldObjectClass>Phobos.Industry.Places.WorldObject_PhobosIndustryPlace</worldObjectClass>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconPriority>40</expandingIconPriority>
+    <selectable>true</selectable>
+    <saved>false</saved>
+  </WorldObjectDef>
+</Defs>

@@ -269,8 +269,9 @@ Generated from the mod's source code and language files by `python scripts/doc-t
 | --- | --- | --- | --- |
 | Towns build halls | Other people's towns build halls inside their walls (a tannery, a foundry, a gunsmith), enlarge those that do well and close those that do badly, paid for from what they put by. Off: halls already standing stay and work, and nothing new is started. Needs world industry, in Signals and Society's settings. | On | Towns act |
 | How busy towns are | The least time between one town's new works. A town also needs a good reason, and the silver. Closing a hall does not wait for it. | `Ordinary` | Towns act |
+| Places on the world map: ... | How many mines, farms, mills and salvage yards all the world's towns may have on the world map together, abandoned ones counted. When that many stand, a new one opens only if it is clearly better than the weakest, which then closes. A quarter are kept for towns near your colony. 0: none are opened. Lowered below what stands, places stay until they close by themselves. A place stands only on its town's own land, so with Factions hold land off (D'thorga Framework's settings) none is opened. | 40 | Places |
 
-2 settings, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
+3 settings, in the order the settings window draws them. **Default** is what the game uses until the setting is changed. A setting the window shows only in some games (another mod active, another setting on) is listed all the same.
 <!-- end generated -->
 
 ## D'thorga Medical

@@ -645,6 +645,30 @@
       "fault": "(until != None and until != -1 and until < learned) or (sure != None and (sure < 0 or sure > 1))",
       "says": "a fact of {way} learned at {learned} ends at {until}, {sure} sure",
       "why": "Faction attacks, FA122 (docs/development/faction-attacks.md): the knowledge kit keeps a fact's end after its learning, or -1 for one that lasts until replaced, and how sure as a share (KnowledgeRule, FA97); the game leaves out an end of -1, a learning at 0 and a sureness of 1."
+    },
+    {
+      "id": "industry-place-has-town",
+      "title": "A place at work belongs to a town still on the world map",
+      "source": "save",
+      "level": "look",
+      "select": {"component": "Phobos.Industry.Places.GameComponent_PhobosIndustryPlaces", "list": "PhobosIndustryPlaces_Places"},
+      "read": {"kind": "PhobosIndustryPlace_Kind", "tile": "PhobosIndustryPlace_Tile", "town": "PhobosIndustryPlace_Town", "left": "PhobosIndustryPlace_Left"},
+      "when": "left == None or left < 0",
+      "fault": "town == None or not contains(worldObjects, town)",
+      "says": "a {kind} on tile {tile} belongs to town {town}, which is not on the world map",
+      "row": "3012",
+      "why": "World industry slice 4, piece 3 (docs/development/world-industry-slice-4.md): a place is a town's, and a place nobody works is abandoned (the game leaves out a Left of -1, so none saved means worked). Worth a look, not a fault, until piece 6 abandons a fallen town's places: before then a town razed leaves its places standing."
+    },
+    {
+      "id": "industry-place-figures",
+      "title": "A place stands on a tile, on ground between none and full, and has worked no more than its deposit",
+      "source": "save",
+      "select": {"component": "Phobos.Industry.Places.GameComponent_PhobosIndustryPlaces", "list": "PhobosIndustryPlaces_Places"},
+      "read": {"kind": "PhobosIndustryPlace_Kind", "tile": "PhobosIndustryPlace_Tile", "ground": "PhobosIndustryPlace_Ground", "deposit": "PhobosIndustryPlace_Deposit", "worked": "PhobosIndustryPlace_Worked"},
+      "fault": "kind == None or tile == None or tile < 0 or (ground != None and (isnan(ground) or ground < 0 or ground > 1)) or (deposit != None and deposit < 0) or (worked != None and (worked < 0 or (deposit != None and deposit > 0 and worked > deposit)))",
+      "says": "a {kind} on tile {tile}: ground {ground}, {worked} of {deposit} quadrums worked",
+      "row": "3012",
+      "why": "World industry slice 4, piece 3: a place's ground is its kind's count of the tile, 0 to 1, and its deposit is fixed when it is founded (IndustryPlaceRule.Deposit; 0 for a kind that never runs out, which the game leaves out, as it does a ground or a count of 0). A place with no kind or no tile could not be marked on the map."
     }
   ]
 }

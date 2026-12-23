@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony and safe to remove.
 
-Version 0.3.0, built 23 December 2026 for House D'thorga.
+Version 0.4.0, built 23 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -49,18 +49,20 @@ Once a quadrum every other people's town looks at what it makes and lacks, and m
 
 ## Settings
 
-In **Options > Mod settings > D'thorga Industry**, under **Towns act**. Nothing has to be decided before you start a colony.
+In **Options > Mod settings > D'thorga Industry**, under **Towns act** and **Places**. Nothing has to be decided before you start a colony.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Towns build halls | Other people's towns build, enlarge and close halls. Off: halls already standing stay and work, and nothing new is started | On |
 | How busy towns are | The least time between one town's works: Off (none), Slow (four years), Ordinary (two years) or Busy (one year) | Ordinary |
+| Places on the world map | How many mines, farms, mills and salvage yards all the world's towns may have on the world map together, from 0 to 100, with buttons for 20, 40 and 80. When that many stand, a new one opens only if it is clearly better than the weakest, which then closes. A quarter are kept for towns near your colony. 0: none are opened. **No town opens one by itself yet** | 40 |
 
 ## For modders
 
 Another mod adds a kind of hall with a **PhobosHallKindDef** in XML alone; this mod's
 [HallKinds.xml](Common/Defs/Phobos/Industry/HallKinds.xml) says what each field does. A kind of place on the world map (a mine, a farm) is a
-**PhobosPlaceKindDef**, in [PlaceKinds.xml](Common/Defs/Phobos/Industry/PlaceKinds.xml); no town opens one yet. How it is planned is in the design records:
+**PhobosPlaceKindDef**, in [PlaceKinds.xml](Common/Defs/Phobos/Industry/PlaceKinds.xml). A place is kept in this mod's own record and marked on the world
+map; no town opens one by itself yet, and the kinds have no pictures yet, so a place's mark draws nothing. How it is planned is in the design records:
 [world industry](../../docs/development/world-industry.md), [its slice 3, "Towns act"](../../docs/development/world-industry-slice-3.md), and
 [its slice 4, "Places"](../../docs/development/world-industry-slice-4.md).
 
