@@ -190,7 +190,11 @@ It opens the guide's page for her (the in-game guide's rule that a window names 
 between `RULES-BEGIN` and `RULES-END`, with nothing of the page in them, ready to be carried into C#. It offers the first weapons and her
 later real loads, and no rockets, incendiaries, cluster bombs or nuclear bomb (that one waits on its three cards).
 
-**How it was checked, outside the browser**: 527 weights through the take-off sum and 36 radar distances were run through the shipped `RollRule`
+**Changed the same day on the owner's two answers** [O, cards `f35-outside-sizes`: "Smaller figures, so each store counts", and `f35-heavy-bomb`:
+"Yes, in the first batch"]: the page now has the smaller outside sizes and the GBU-31. The findings below say what was found first and what the
+change did; the figures and cases are the new ones.
+
+**How it was checked, outside the browser**, and again after that change: 527 weights through the take-off sum and 36 radar distances were run through the shipped `RollRule`
 and `RadarRule` compiled as they stand, and all 563 answers were the same. The parts with no rule yet were worked out a second time by a
 separate script that burns the fuel step by step, for the nine cases below; landing weights agreed to well under a gram. In a browser: the
 keys, a phone's width (390) and a pane's (760), the empty stock and all three display modes.
@@ -200,8 +204,8 @@ keys, a phone's width (390) and a pane's (760), the empty stock and all three di
 1. **Four loaded pylons do not leave her at three quarters of a transport's distance.** It is nine tenths or more, and a full load outside shows
    further than the transport. Radar distance goes with the fourth root, so **the first thing hung outside costs nearly everything and
    the rest almost nothing**: one GBU-32 under a wing takes a town's radar station from 53 km to 177; everything outside, to 267. The choice
-   "how much outside?" collapses to "anything outside, or nothing". The owner took the sizes on the wrong sentence, so it is asked again: card
-   `f35-outside-sizes`.
+   "how much outside?" collapsed to "anything outside, or nothing". **With the smaller sizes it is a choice again**: the same station sees her at 53 km
+   clean, 119 with one GBU-32 outside, 141 with two, 177 with four GBU-31, and 189 with everything.
 2. **Her speed between places** stood on an old scale and would have been about 2,500 km/h. Hub, "The aircraft in game".
 3. **"Weight on return" has no answer without a distance and a fuel load.** The design had neither on the screen. The page has both, and the game's
    screen needs both. **With full tanks and a near target she always comes back too heavy to land straight down**: at 90 km, with two bombs
@@ -218,8 +222,9 @@ keys, a phone's width (390) and a pane's (760), the empty stock and all three di
 
 **Dull, or missing**:
 
-8. **Nothing is ever too heavy to leave.** The heaviest load the stores allow is 25,165 kg with full tanks, against 27,200. No store comes near the inner
-   station's limit, so neither refusal can happen in play. A 2,000 lb bomb would fill that gap: card `f35-heavy-bomb`.
+8. **Nothing was ever near too heavy to leave.** The heaviest load the first stores allowed was 25,165 kg with full tanks, against 27,200. No store comes near the inner
+   station's limit, so neither refusal could happen in play. **The GBU-31 brings her to 26,985 kg and a full 24-cell roll**, her reach down to 491 km:
+   she still always gets off the ground, but a full load now costs what it should. The "too heavy to leave" answer stays for a heavier store later.
 9. **The best plain load is always the same**: two GBU-32 and two AIM-120 inside cost only 57 km of reach against flying empty, and no stealth. What makes
    the choice live is a target that needs more than two bombs, so runs must ask for that.
 10. **Fitting a pylon by hand first was a chore**: the page fits it with the store, and Delete leaves it hanging, as JW3 wants (a second Delete takes it
@@ -227,16 +232,19 @@ keys, a phone's width (390) and a pane's (760), the empty stock and all three di
 11. **Taking off straight up is a real choice**: two bombs and two missiles inside, 2,210 kg of fuel, 337 km out and back.
 12. **The radar that matters is the town's, not ours.** The sentence names a town's radar station; ours are listed below it. The fire-control
     radars' own sums are not on the page: they hold no frequency in their Defs. The missile batteries stand in for them.
+13. **An open bay door is now plainer than four bombs outside** (found by the session that wrote up the answers): the door adds 1.0 m², two GBU-32 and
+    two GBU-12 under the wings 0.88. It lasts seconds, but over a defended town those are the seconds that count. `f35-s4` should look at the
+    door's figure again beside the smaller ones.
 
 **Figures the records lack, authored for the page** [A], each for `f35-s1`, `f35-s3` or `f35-s4` to keep or change:
 
 | Figure | On the page |
 | --- | --- |
 | Shortest and full roll | 6 and 24 cells |
-| Pylon; outer rail | 120 kg; 45 kg. Each 0.5 m², as JS4's pylon |
+| Pylon; outer rail | 120 kg; 45 kg. Each 0.10 m² |
 | Most a station holds | Bay roof 500 kg, bay door 170, centreline 450 (the wings' are in the table above) |
-| Radar cross-section outside, each | GBU-12, Mk 82: 0.5 m². GBU-32, AGM-88G: 0.7. AIM-120: 0.4. AIM-9X, gun pod: 0.3 |
-| Reach lost outside | Pylon, bomb or AGM-88G 3 %, gun pod 4 %, AIM-120 1.5 %, rail or AIM-9X 1 %, added up |
+| Radar cross-section outside, each | GBU-31: 0.20 m². GBU-32, AGM-88G, four GBU-53/B: 0.14. GBU-12, Mk 82: 0.10. AIM-120: 0.08. AIM-9X, gun pod: 0.06 |
+| Reach lost outside | Pylon, bomb or AGM-88G 3 %, GBU-31 or gun pod 4 %, AIM-120 1.5 %, rail or AIM-9X 1 %, added up |
 | Cruise height | 9,000 m |
 | Pilot and kit | 150 kg together |
 | Landing roll | None: the page says only "needs a strip" |
@@ -253,11 +261,11 @@ Weights in kg, distances in km. "Lands" is the weight at home with the bombs rel
 | 2+2 | 6,125 | 600 | 22,215 | 16 cells | 833 | 17,401 S; 18,235 S | 4,250 | 0.01, 1.01 | 53.3, 10.5 |
 | 2+2 | 6,125 | 90 | 22,215 | 16 cells | 833 | 20,660 D; 21,567 D | 625 | 0.01, 1.01 | 53.3, 10.5 |
 | 2+2 | 2,210 | 300 | 18,300 | Straight up | 337 | 15,704 S; 16,580 S | 2,000 | 0.01, 1.01 | 53.3, 10.5 |
-| One GBU-32, inner left wing | 6,125 | 600 | 21,555 | 14 cells | 814 | 17,121 S; 17,485 S | 4,375 | 1.21, 2.21 | 176.9, 35.0 |
-| Four empty pylons | 6,125 | 600 | 21,455 | 14 cells | 774 | 17,199 S; the same | 4,625 | 2.01, 3.01 | 200.9, 39.7 |
-| GBU-32 inner, GBU-12 middle, both wings | 6,125 | 600 | 22,835 | 17 cells | 651 | 16,854 S; 17,876 S | 5,625 | 4.41, 5.41 | 244.5, 48.3 |
-| The same, 2+2, AIM-9X on both rails, gun pod | 6,125 | 450 | 24,665 | 20 cells | 560 | 18,362 D; 20,286 R | 4,875 | 6.31, 7.31 | 267.4, 52.8 |
-| The same with an AGM-88G on all four pylons | 6,125 | 450 | 25,165 | 21 cells | 547 | 18,320 D; 20,697 R | 5,000 | 6.71, 7.71 | 271.5, 53.7 |
+| One GBU-32, inner left wing | 6,125 | 600 | 21,555 | 14 cells | 814 | 17,121 S; 17,485 S | 4,375 | 0.25, 1.25 | 119.3, 23.6 |
+| Four empty pylons | 6,125 | 600 | 21,455 | 14 cells | 774 | 17,199 S; the same | 4,625 | 0.41, 1.41 | 135.0, 26.7 |
+| GBU-32 inner, GBU-12 middle, both wings | 6,125 | 600 | 22,835 | 17 cells | 651 | 16,854 S; 17,876 S | 5,625 | 0.89, 1.89 | 163.9, 32.4 |
+| The same, 2+2, AIM-9X on both rails, gun pod | 6,125 | 450 | 24,665 | 20 cells | 560 | 18,362 D; 20,286 R | 4,875 | 1.27, 2.27 | 179.1, 35.4 |
+| The same with a GBU-31 on all four pylons | 6,125 | 450 | 26,985 | 24 cells | 491 | 18,099 S; 22,063 R | 5,625 | 1.59, 2.59 | 189.4, 37.4 |
 
 A gun pod and air-to-air missiles are counted as brought home; bombs and an AGM-88G as released. "Least fuel" goes in steps of 125 kg. A bay
 door only opens where a bay holds something; the open figure is the sum's, for the test.
