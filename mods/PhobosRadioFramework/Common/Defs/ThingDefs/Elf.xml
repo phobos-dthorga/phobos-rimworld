@@ -2,8 +2,8 @@
 <Defs>
   <!-- The ELF line (Radio 0.508.0; docs/development/submarine-signals.md, VL14 to VL16; the owner's cards of 16 Dec 2026, and vl-elf-when, "With the
        boat's first receiver"). Not a building on its own: its aerial is a line running out from the hut's home, as D'thorga Framework lays power
-       lines across the world map, earthed at its far end (CompElfTransmitter, ElfLines): a power line, or the ELF aerial wire below, which carries
-       no power [O, by card elf-own-line, 17 Dec 2026: "Either: a power line, or a line of its own"]. Its rock sets how deep the bell is
+       lines across the world map, earthed at its far end (CompElfTransmitter, ElfLines): a power line, or the ELF aerial wire below, which has a
+       power cable on the same poles [O, by card elf-own-line, 17 Dec 2026: "Either: a power line, or a line of its own"; the cable, O, 23 Dec 2026]. Its rock sets how deep the bell is
        heard, about 300 m over all-granite [O, by card]. Its power comes two ways, the player's choice [O, by card: "Offer both a hut and fuel as two
        choices to the player?"]: the home's grid, or fuel the hut burns while it sends. -->
   <ResearchProjectDef>
@@ -143,16 +143,18 @@
 
   <!-- A line of its own for the ELF transmitter's aerial (Radio 0.511.0; the owner's card elf-own-line, 17 Dec 2026: "Either: a power line, or a
        line of its own"). Laid on the world map with D'thorga Framework's line tools, as a power line is; it stands, costs goodwill where it
-       crosses a town's land and can be cut, but carries no power (carriesPower). One copper wire on wooden poles, as the real Clam Lake and
-       Republic lines ran on [S]; its cost is authored [A], under the steel wire's since it carries no current to speak of. Its ohms only fill
-       the field: no power sum reads them. -->
+       crosses a town's land and can be cut. One copper wire on wooden poles, as the real Clam Lake and Republic lines ran on [S].
+       It carries power too since Radio 0.546.1, by a second cable slung below the aerial on the same poles [O, 23 Dec 2026: "through the lore that
+       there's an 'additional cable'"], as real lines share poles. The cable is the aluminium wire of the Framework's PowerLines.xml: its ohms [A], and its
+       100 steel and component every fifth tile on top of the aerial's own 30 steel and 20 wood [O, 23 Dec 2026: "Let's add the extra materials"], so it never undercuts a plain power line. -->
   <Phobos.Framework.PowerLines.PhobosPowerWireDef>
     <defName>PhobosRadio_ElfAerialWire</defName>
     <label>ELF aerial wire</label>
-    <description>A single wire on wooden poles, earthed at its far end, for an ELF transmitter to drive as its aerial. It carries no power.</description>
+    <description>A single wire on wooden poles, earthed at its far end, for an ELF transmitter to drive as its aerial. A second cable of aluminium hangs below it on the same poles and carries power, losing as little as an aluminium power line.</description>
     <order>50</order>
-    <carriesPower>false</carriesPower>
-    <ohmsPerKilometre>11</ohmsPerKilometre>
-    <cost><Steel>30</Steel><WoodLog>20</WoodLog></cost>
+    <ohmsPerKilometre>2.75</ohmsPerKilometre>
+    <cost><Steel>130</Steel><WoodLog>20</WoodLog></cost>
+    <partCost><ComponentIndustrial>1</ComponentIndustrial></partCost>
+    <partEvery>5</partEvery>
   </Phobos.Framework.PowerLines.PhobosPowerWireDef>
 </Defs>

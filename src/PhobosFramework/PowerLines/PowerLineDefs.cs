@@ -12,7 +12,7 @@ namespace Phobos.Framework.PowerLines;
 public class PhobosPowerWireDef : PhobosWorldLineMaterialDef
 {
     public float ohmsPerKilometre = 11f;
-    /// <summary>Whether power flows along it (Framework 0.756.0). False for a wire that is only an aerial, as Signals and Society's ELF aerial wire: it stands,
+    /// <summary>Whether power flows along it (Framework 0.756.0). False for a wire that is only an aerial (Signals and Society's ELF aerial wire was one until Radio 0.546.1): it stands,
     /// costs goodwill where it crosses a town's land and can be cut like any line, but the power sums leave it out.</summary>
     public bool carriesPower = true;
 

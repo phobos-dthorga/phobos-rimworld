@@ -5,6 +5,26 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.546.1] - 2026-12-23 - Draft
+
+The owner's word of 23 Dec 2026, after ELF aerial wire from home fed neither a town nor a radar site: the wire carries power, by "an 'additional cable'"
+(docs/development/submarine-signals.md, "The ELF line as built"). The cost is the owner's choice ("Let's add the extra materials"); that the cable is aluminium is the agent's, for the owner to revise.
+No setting is added, removed or given a new default.
+
+### Fixed
+
+- **ELF aerial wire now carries power as well**: a second cable hangs below the aerial on the same poles. One line from home can feed a town or a far
+  radar site and serve your ELF transmitter at once. Before, a power line planned along it stayed dead and nothing said why.
+
+### Balance
+
+- **ELF aerial wire costs more to lay**: 130 steel and 20 wood a tile, and a component every fifth tile, instead of 30 steel and 20 wood. It loses as little
+  power as aluminium wire.
+
+### Save compatibility
+
+- Safe to update mid-game. ELF aerial wire already laid carries power by itself, at no cost. A line still waiting to be laid takes the new cost.
+
 ## [0.546.0] - 2026-12-23 - Draft
 
 How long a warning of a raid on foot lasts now follows from what knows of the raiders (slice fa-s10; docs/development/raid-warnings.md, RH1 to RH18), on the

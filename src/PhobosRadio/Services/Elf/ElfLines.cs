@@ -38,7 +38,7 @@ public sealed class ElfAntenna
 
 /// <summary>
 /// The colony's ELF transmitters, and the aerial each has (Radio 0.508.0; VL14, VL15). <b>The line is any line of the colony's</b> [O, by card <c>elf-own-line</c>, 17 Dec 2026:
-/// "Either: a power line, or a line of its own"; Radio 0.511.0]: a power line, or the ELF aerial wire, which carries no power; the longest unbroken run of standing wire out from the hut's home, as D'thorga Framework's power lines lay it, earthed at its
+/// "Either: a power line, or a line of its own"; Radio 0.511.0]: a power line, or the ELF aerial wire, which carries power too (Radio 0.546.1); the longest unbroken run of standing wire out from the hut's home, as D'thorga Framework's power lines lay it, earthed at its
 /// far end. So it is laid, mended, cut by enemies and objected to by the towns whose land it crosses as every power line is, and a fallen stretch shortens it.
 /// <para>Cost: the walk follows at most <see cref="ElfFigures.mostTiles"/> stretches out from one tile, and reads two or three rocks a tile; it is kept for each home
 /// until the power lines change (their version) or the rules do. Nothing runs by the tick.</para>

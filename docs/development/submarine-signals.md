@@ -343,9 +343,12 @@ day. VL14 to VL16, with what is not built named at the end.
 - **The aerial is a line of the colony's: a power line, or a wire of its own** [O, by card `elf-own-line`, 17 Dec 2026: "Either: a power
   line, or a line of its own"; the power line alone in 0.508.0, the wire of its own in Signals and Society 0.511.0 with Framework 0.756.0]:
   the transmitter uses the longest run of live D'thorga Framework line leading out from its home tile (`ElfLines`), at least **2 tiles** and
-  counted to at most **12** [A]. **The ELF aerial wire** (`PhobosRadio_ElfAerialWire`) is a wire of the Framework's line tools that carries
-  no power (the wire Def's new `carriesPower`, false): the power sums leave it out, the route says so, and it costs 30 steel and 20 wood a
-  tile [A], under the steel wire's. Both kinds cost goodwill where they cross a town's land and can be cut, so VL16's objecting towns and
+  counted to at most **12** [A]. **The ELF aerial wire** (`PhobosRadio_ElfAerialWire`) is a wire of the Framework's line tools.
+  **It carries power too since 0.546.1** [O, 23 Dec 2026: "I would rather fix it so that ELF wire also transmits power either through itself or
+  through the lore that there's an 'additional cable'"]: a second, aluminium cable hangs below the aerial on the same poles, with the aluminium
+  power wire's ohms [A] and its price on top of the aerial's own [O, 23 Dec 2026: "Let's add the extra materials"], so a tile costs 130 steel and 20 wood, and a component every fifth tile. Until then it carried none
+  (`carriesPower`, false; 30 steel and 20 wood), and as only one wire stands between two tiles, a power line planned over it silently
+  kept it and fed nothing: the owner's line to Toxo and to a radar site, 23 Dec 2026. Wire laid before carries power with nothing to re-lay. Both kinds cost goodwill where they cross a town's land and can be cut, so VL16's objecting towns and
   anyone who cuts the line come with it, and the data that rides power lines (`WireWays`) rides it too [A]. **With an ELF transmitter
   built, the world map offers Plan before any power place stands** (`RegisterLineUser`). Worked out once for each change to the lines
   (their `Version`), by a walk held to 512 steps.

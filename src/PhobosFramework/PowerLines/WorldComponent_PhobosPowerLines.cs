@@ -58,7 +58,7 @@ public sealed class WorldComponent_PhobosPowerLines : WorldComponent
     public List<WorldObject_PhobosPowerStation> Stations => stations ??= Find.WorldObjects.AllWorldObjects.OfType<WorldObject_PhobosPowerStation>().Where(static station => !station.Destroyed).ToList();
 
     /// <summary>Whether there is anything to do with lines: one stands or is planned, or a transformer or a power place is there to begin one, or another
-    /// mod has something that drives a line (Framework 0.756.0: Signals and Society's ELF transmitter, whose aerial may be a line that carries no power).</summary>
+    /// mod has something that drives a line (Framework 0.756.0: Signals and Society's ELF transmitter, whose aerial is a line).</summary>
     public bool InUse => Spans.Count > 0 || transformers.Count > 0 || Stations.Count > 0 || lineUsers.Exists(static wants => wants());
 
     static readonly List<System.Func<bool>> lineUsers = new();
