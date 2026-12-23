@@ -193,9 +193,10 @@
           "touches": [
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/__main__.py"},
             {"repository": "phobos-modkit", "path": "python/phobos_modkit/ready.py"},
-            {"repository": "phobos-modkit", "path": "python/phobos_modkit/cleanup.py"},
+            {"repository": "phobos-modkit", "path": "python/phobos_modkit/cleanup_cli.py"},
             {"repository": "phobos-modkit", "path": "docs/architecture.md"}
-          ]
+          ],
+          "built": [{"repository": "phobos-modkit", "mod": "Phobos ModKit", "version": "1.318.0"}]
         },
         {
           "id": "sp-s5.2",
@@ -209,7 +210,9 @@
             {"repository": "phobos-companion", "path": "src-tauri/core/src/page_times.rs"},
             {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"},
             {"repository": "phobos-companion", "path": "docs/architecture.md"}
-          ]
+          ],
+          "tests": [{"repository": "phobos-companion", "row": "20"}, {"repository": "phobos-companion", "row": "21"}],
+          "built": [{"repository": "phobos-companion", "mod": "D'thorga Companion", "version": "0.215.0"}]
         }
       ]
     },

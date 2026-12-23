@@ -12,9 +12,8 @@ three cards are answered, and it has the owner's go (23 Dec 2026, all six pieces
 eleven cards on 22 Dec 2026**, each as the agent leaned ([the answers](#the-cards)). First come `sp-s1.1` (a writer in Phobos
 Scope) and `sp-s2.1` (the page rules), side by side.
 
-**`sp-s5` is planned (23 Dec 2026, rows SP20 to SP26, [in full](#sp7-the-kit-ready-before-it-is-asked-planned-23-dec-2026)), not built**: its card is
-answered (runs started ahead, each used once, with the compiled files kept too), and it has the
-owner's go (23 Dec 2026, both pieces, as a new session).
+**`sp-s5`, the kit ready before it is asked, is built, both pieces** (23 Dec 2026, rows SP20 to SP26; phobos-modkit 1.318.0 and Companion
+0.215.0; the owner's go of the same day; [as built](#sp20-to-sp26-as-built)).
 
 **`sp-s6`, the start, is planned (23 Dec 2026, rows SP27 to SP30, [in full](#sp8-the-start-planned-23-dec-2026)), not built**: its two
 cards are answered ([the answers](#two-more-for-sp-s6-answered-23-dec-2026-o)), and it waits on the owner's go.
@@ -357,7 +356,7 @@ own line; no gain promised as a figure until each piece is timed as built.
 
 ### SP7. The kit, ready before it is asked (planned 23 Dec 2026)
 
-**Nothing of this is built yet; `sp-s5` has the owner's go (23 Dec 2026).** Its card, `sp-ready-form`, is answered ([below](#one-more-for-sp-s5-answered-23-dec-2026-o)). Everything marked [C] was read or timed on 23 Dec 2026.
+**Built the same day** ([as built](#sp20-to-sp26-as-built)); this is the plan it was built from. Its card, `sp-ready-form`, is answered ([below](#one-more-for-sp-s5-answered-23-dec-2026-o)). Everything marked [C] was read or timed on 23 Dec 2026.
 
 **The answer first:** a kit worker that stays up would save **about 0.1 to 0.2 s of each small reading, not the 0.3 s this record gave**, and
 nothing worth seeing of a slow page. Nearly all of that can be had more safely by **a run begun beforehand and used once** (a *ready run*):
@@ -435,6 +434,38 @@ their own for a report or answer other questions [C].
 **Agent choices, owner to revise [A]:** no setting for it; an hour; compiled files kept by
 Companion and not shipped in the installer.
 
+#### SP20 to SP26, as built
+
+phobos-modkit 1.318.0 (`ready.py`) and D'thorga Companion 0.215.0 (`src-tauri/core/src/ready.rs`), 23 Dec 2026. How it works is in each
+repository's `docs/architecture.md`.
+
+Timed again with the installer's own Python and a kit with no compiled files beside it, middle figures of four runs each on the owner's
+PC, other work running [C]. The plan's figures above were another hour's, so compare along a row, not between the tables:
+
+| Reading | As before | Compiled files kept | Begun beforehand too |
+| --- | --- | --- | --- |
+| `claims list` | 0.13 s | 0.12 s | 0.02 s |
+| `decisions list` | 0.15 s | 0.11 s | 0.03 s |
+| `settings list` | 0.39 s | 0.26 s | 0.16 s |
+| `manifest`, never begun beforehand | 1.40 s | 0.69 s | |
+
+**These are the kit's runs, not pages.** What pages gain shows on About, How fast pages open, against 0.214.0, once the owner has opened some.
+
+- **The variable that stops compiled files is obeyed by the installed Python** though it ignores the environment otherwise [C]. So the kit
+  allows its own again, only when it was given a folder by `-X`; the variable still holds for what it starts.
+
+**What differs from the plan [A]:**
+
+- **The program's environment is in a run's key**, beside the kit's files and the games' tools: Companion's Setup page reads the PATH
+  afresh after a program was installed, and a run begun before would not have found it.
+- **The compiled files are in the tools' cache** (`companion-compiled/<version>`), not in Companion's data folder: that is where the owner
+  put what can be made again, so the records need no exception and Clean up lists it already. By Companion's version, since Python tells
+  a changed file only by its size and time.
+- **Three gone in a row, before they had their words, stop new ones for ten minutes.**
+- **The count of ready runs is in each capture** (`kit.ready`), with no column of its own on About.
+
+**For `sp-s6`:** SP25 is carried here, so the manifest already takes about half as long where compiled files were missing. `kit.rs` is free.
+
 ### SP8. The start (planned 23 Dec 2026)
 
 **Nothing of this is built, and `sp-s6` has no go.** Its two cards are answered ([the answers](#two-more-for-sp-s6-answered-23-dec-2026-o)). Everything marked [C] was
@@ -511,7 +542,7 @@ that answer between starts removes nearly all of it. So the plan is now three pi
 
 | Beside | What it means |
 | --- | --- |
-| `sp-s5` (the kit, ready before it is asked) | Both change `kit.rs`: **one after the other, never side by side**, and `sp-s5` goes first: it has the go (23 Dec 2026). SP25 makes the manifest quicker when it must be asked, and is carried by whichever slice is built first. SP22's ready runs begin once the first page is ready, so they never join the start's rush, and SP23 asks the same key before each question |
+| `sp-s5` (the kit, ready before it is asked) | Both change `kit.rs`: **`sp-s5` is built** (23 Dec 2026), so `kit.rs` is free. SP25 makes the manifest quicker when it must be asked. SP22's ready runs begin once the first page is ready, so they never join the start's rush, and SP23 asks the same key before each question |
 | `sp-s8` (the budget) | Gains the window's own start as a figure |
 | `sp-s9` (reopen where you were) | Would open a page other than Home at the start: SP30, if built, then loads that page's script first |
 | `sp-s10` (quiet while playing) | Slows the lane SP29 moves the panel to, so the panel is slower while a game runs |
