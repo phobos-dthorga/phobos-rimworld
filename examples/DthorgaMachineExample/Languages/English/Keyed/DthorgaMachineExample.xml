@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- {MACHINE} is the building's own name. -->
+  <DthorgaMachineExample_Seized>{MACHINE}: the engine has seized. It gives no power until a builder overhauls it.</DthorgaMachineExample_Seized>
+</LanguageData>

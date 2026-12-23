@@ -14,6 +14,8 @@ each. Players start at [the player guide](../player-guide/README.md) instead.
 - **The shared library**: [D'thorga Framework for modders](../framework-modding.md) (rooms, gases, health, parts bills, settings,
   logging) and [vehicle systems for modders](../vehicle-systems-modding.md) (batteries, coolant, fittings and tunes on your own vehicles) and
   [vehicle features for modders](../vehicle-features-modding.md) (cabins, camps, hitches, the sling, work rigs, aircraft and more).
+- [Machines](machines.md): a building of your own that wears, warms and is looked after by builders, with a tab of graphs, written in XML with no code, and an
+  example mod in [`examples/DthorgaMachineExample`](../../examples/DthorgaMachineExample/README.md).
 - [Dispatches](dispatches.md): goods, parts and mechanics sent by other factions, with loads, tasks and carriers of your own.
 - [D'thorga Chemistry](chemistry.md): substances, reactions and machines of your own, gas pipes, upgrades and wear, in XML.
 - [D'thorga Factory Additions](factory-additions.md): factory bills, automating a bench, storage that feeds belts, piped water.

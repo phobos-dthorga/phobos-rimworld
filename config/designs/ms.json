@@ -60,7 +60,7 @@
       "name": "Then decide whether other mods' and the game's buildings follow",
       "touches": ["docs/modding/", "record: docs/development/machine-systems.md"],
       "state": "firm",
-      "go": {"date": "2026-12-23", "words": "Ours only, with the door open (card ms-others-join); handoff the rest to the appropriate sessions"},
+      "go": {"date": "2026-12-23", "words": "Go to build, by card: Page for other authors"},
       "rows": ["MS16"]
     },
     {
@@ -105,7 +105,7 @@
       "name": "Breakdowns follow use, not dice, for our own machines first: running days, hard use, a spread of lives, and a service before failure",
       "touches": ["src/PhobosFramework/Machines/", "src/PhobosFramework/Rules/", "record: docs/development/machine-systems.md"],
       "state": "firm",
-      "go": {"date": "2026-12-23", "words": "Ours first: Keep this gated behind a setting, at least at first while we work out balancing issues. (card ms-breakdowns-by-use); handoff the rest to the appropriate sessions"},
+      "go": "waits",
       "after": ["ms-s2"],
       "rows": ["MS17-MS20"]
     }

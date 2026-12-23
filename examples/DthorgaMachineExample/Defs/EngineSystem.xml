@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What the generator does: three readings, what moves them, what each stage does, and the builders' two services. Every figure is an example. -->
+  <Phobos.Framework.Machines.PhobosBuildingSystemDef>
+    <!-- Saves hold this name, and each reading's name. -->
+    <defName>DthorgaMachineExample_Engine</defName>
+    <label>engine</label>
+    <parameters>
+      <!-- Degrees an hour the engine warms at full load, and the share of the gap to the room's air it closes in an hour: 120 / 1.5 is 80 degrees over the room. -->
+      <warmingPerHour>120</warmingPerHour>
+      <coolingPerHour>1.5</coolingPerHour>
+    </parameters>
+    <quantities>
+      <li>
+        <name>exampleFilterClog</name>
+        <wears>Rises</wears>
+        <label>filter clogged</label>
+        <description>How much of the air filter is blocked by dust. It clogs only while the generator gives power. Clogged, the engine gives less and wears faster.</description>
+        <unit>Fraction</unit>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.6</from>
+            <label>clogged</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_PowerOutput"><factor>0.85</factor></li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+      <li>
+        <name>exampleEngineWear</name>
+        <wears>Rises</wears>
+        <label>engine wear</label>
+        <description>How worn the engine is. It wears only while it gives power: faster with a clogged filter, and much faster when it runs hot.</description>
+        <unit>Fraction</unit>
+        <startsAt>Empty</startsAt>
+        <stages>
+          <li>
+            <from>0.6</from>
+            <to>0.95</to>
+            <label>worn</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_PowerOutput"><factor>0.8</factor></li>
+            </effects>
+          </li>
+          <li>
+            <from>0.95</from>
+            <label>seized</label>
+            <notable>true</notable>
+            <effects>
+              <li Class="Phobos.Framework.Machines.Effect_StopMachine" />
+              <li Class="Phobos.VehicleSystems.Effect_Message"><message>DthorgaMachineExample_Seized</message></li>
+            </effects>
+          </li>
+        </stages>
+      </li>
+      <li>
+        <name>exampleEngineTemperature</name>
+        <label>engine temperature</label>
+        <description>How hot the engine is. It follows the air around it and how much of its power is used, so a hot, closed room makes it run hot.</description>
+        <unit>Celsius</unit>
+        <min>-100</min>
+        <max>300</max>
+        <startsAt>Ambient</startsAt>
+        <stages>
+          <li>
+            <from>120</from>
+            <label>running hot</label>
+            <notable>true</notable>
+          </li>
+        </stages>
+      </li>
+    </quantities>
+    <flows>
+      <!-- Into adds this much an hour: 1% of the filter, times the share of its rated power it gives. -->
+      <li>
+        <name>dust</name>
+        <quantity>exampleFilterClog</quantity>
+        <kind>Into</kind>
+        <factor>0.01</factor>
+        <inputs>
+          <li Class="Phobos.Framework.Machines.Input_Generating" />
+        </inputs>
+      </li>
+      <!-- Every input is multiplied together. A curve turns a reading into a factor. -->
+      <li>
+        <name>running</name>
+        <quantity>exampleEngineWear</quantity>
+        <kind>Into</kind>
+        <factor>0.001</factor>
+        <inputs>
+          <li Class="Phobos.Framework.Machines.Input_Generating" />
+          <li Class="Phobos.VehicleSystems.Input_Quantity">
+            <quantity>exampleFilterClog</quantity>
+            <curve><points><li>(0,1)</li><li>(0.6,1)</li><li>(1,2)</li></points></curve>
+          </li>
+          <li Class="Phobos.VehicleSystems.Input_Quantity">
+            <quantity>exampleEngineTemperature</quantity>
+            <curve><points><li>(0,1)</li><li>(120,1)</li><li>(160,4)</li></points></curve>
+          </li>
+        </inputs>
+      </li>
+      <!-- It warms by the share of its net's power that is used, never less than three tenths of its full warmth while it runs. -->
+      <li>
+        <name>warming</name>
+        <quantity>exampleEngineTemperature</quantity>
+        <kind>Into</kind>
+        <factorParameter>warmingPerHour</factorParameter>
+        <inputs>
+          <li Class="Phobos.Framework.Machines.Input_Generating" />
+          <li Class="Phobos.Framework.Machines.Input_NetLoad">
+            <curve><points><li>(0,0.3)</li><li>(1,1)</li></points></curve>
+          </li>
+        </inputs>
+      </li>
+      <!-- Toward closes the gap to its target: the air of the room. -->
+      <li>
+        <name>cooling</name>
+        <quantity>exampleEngineTemperature</quantity>
+        <kind>Toward</kind>
+        <factorParameter>coolingPerHour</factorParameter>
+        <target Class="Phobos.VehicleSystems.Input_Ambient" />
+      </li>
+    </flows>
+    <services>
+      <!-- Builders do the first one wanted, in this order. The label finishes "A builder is wanted to ...". -->
+      <li>
+        <quantity>exampleFilterClog</quantity>
+        <above>0.6</above>
+        <value>0</value>
+        <label>clean the filter</label>
+        <work>300</work>
+      </li>
+      <li>
+        <quantity>exampleEngineWear</quantity>
+        <above>0.6</above>
+        <value>0</value>
+        <label>overhaul the engine</label>
+        <work>1500</work>
+        <constructionSkill>5</constructionSkill>
+        <costList><Steel>20</Steel><ComponentIndustrial>1</ComponentIndustrial></costList>
+      </li>
+    </services>
+  </Phobos.Framework.Machines.PhobosBuildingSystemDef>
+</Defs>

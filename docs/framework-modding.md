@@ -314,6 +314,11 @@ public override void ReceiveCompSignal(string signal)
 A building of yours may have vessels, heat, reactions, parts that wear, gas pipes and a window that shows it cut open, all from XML. The code is here and the data is D'thorga
 Chemistry's: [D'thorga Chemistry for modders](modding/chemistry.md) shows how.
 
+## Machines that wear, warm and are looked after
+
+Readings that move as a building works, stages that act on it, builders who put it right, and a Machine tab: one system Def and a comp, in
+XML. [Machines](modding/machines.md) has every field and an example mod with no code.
+
 ## Linking like another building (Framework 0.257.0)
 
 Many mods add their bedside facilities to the game's hospital bed by its name, so a new bed built on it misses them all. Give your

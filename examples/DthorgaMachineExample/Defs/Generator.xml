@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    A small chemfuel generator on D'thorga Framework's machine model. The building is the game's own chemfuel generator with three changes: its power comp, its heat comp and
+    the machine comp. What it does is in EngineSystem.xml beside this file. Guide: docs/modding/machines.md.
+  -->
+  <ThingDef ParentName="BuildingBase">
+    <!-- Rename the prefix to your own. Saves hold this name. -->
+    <defName>DthorgaMachineExample_Generator</defName>
+    <label>example generator</label>
+    <description>A small chemfuel generator. It burns less fuel when little of its power is used. Its air filter clogs and its engine wears as it runs, so builders clean the one and overhaul the other.</description>
+    <thingClass>Building</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <!-- The game's own generator picture, so the example ships no art. Use your own texture in your mod. -->
+      <texPath>Things/Building/Power/ChemfuelPoweredGenerator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.9</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <!-- Normal or Rare. A generator is Normal, as the game's are. Never Long: the machine would not run. -->
+    <tickerType>Normal</tickerType>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>Power</designationCategory>
+    <constructEffect>ConstructMetal</constructEffect>
+    <researchPrerequisites>
+      <li>Electricity</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>2500</WorkToBuild>
+      <Flammability>1.0</Flammability>
+      <Beauty>-20</Beauty>
+    </statBases>
+    <costList>
+      <Steel>100</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <comps>
+      <!-- The Framework's power plant: it gives what the machine says. The figure is outputWatts, below, as a negative number. -->
+      <li Class="CompProperties_Power">
+        <compClass>Phobos.Framework.Machines.CompPowerPlantPhobosMachine</compClass>
+        <basePowerConsumption>-1000</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <!-- consumeFuelOnlyWhenUsed is required: the machine burns the fuel, by how much of the power is used. -->
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>4.5</fuelConsumptionRate>
+        <fuelCapacity>30</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <initialFuelPercent>0</initialFuelPercent>
+      </li>
+      <!-- The Framework's heat pusher: it warms the room only while the generator gives power, by the fuel it burns. -->
+      <li Class="CompProperties_HeatPusher">
+        <compClass>Phobos.Framework.Machines.CompHeatPusherPhobosMachine</compClass>
+        <heatPerSecond>6</heatPerSecond>
+      </li>
+      <li Class="CompProperties_Breakdownable" />
+      <!-- The machine: its rated output, the share of its fuel it burns with nothing used, and its systems. -->
+      <li Class="Phobos.Framework.Machines.CompProperties_PhobosMachine">
+        <outputWatts>1000</outputWatts>
+        <idleBurnShare>0.3</idleBurnShare>
+        <systems>
+          <li>DthorgaMachineExample_Engine</li>
+        </systems>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>
