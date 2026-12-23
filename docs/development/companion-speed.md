@@ -16,8 +16,8 @@ Scope) and `sp-s2.1` (the page rules), side by side.
 answered (runs started ahead, each used once, with the compiled files kept too), and it has the
 owner's go (23 Dec 2026, both pieces, as a new session).
 
-**`sp-s6`, the start, is planned (23 Dec 2026, rows SP27 to SP30, [in full](#sp8-the-start-planned-23-dec-2026)), not built**: it waits on two
-cards, `sp-follow-panel-turn` and `sp-pages-apart`, and on the owner's go.
+**`sp-s6`, the start, is planned (23 Dec 2026, rows SP27 to SP30, [in full](#sp8-the-start-planned-23-dec-2026)), not built**: its two
+cards are answered ([the answers](#two-more-for-sp-s6-answered-23-dec-2026-o)), and it waits on the owner's go.
 
 This is about **how fast D'thorga Companion itself is**. How fast the *game* runs is Companion's Performance page
 (phobos-companion's `docs/performance.md`) and [performance savings](performance-savings.md).
@@ -437,12 +437,12 @@ Companion and not shipped in the installer.
 
 ### SP8. The start (planned 23 Dec 2026)
 
-**Nothing of this is built, and `sp-s6` has no go.** Two cards wait: `sp-follow-panel-turn` and `sp-pages-apart`. Everything marked [C] was
+**Nothing of this is built, and `sp-s6` has no go.** Its two cards are answered ([the answers](#two-more-for-sp-s6-answered-23-dec-2026-o)). Everything marked [C] was
 read or timed on 23 Dec 2026.
 
 **The answer first:** both things SP8 named turn out to be small. **The start waits for something else: one kit run, the manifest, made alone
 each time the program opens.** It took 1.0 to 3.4 s in the owner's seven timed starts, and every other kit run waited behind it. Keeping
-that answer between starts removes nearly all of it. So the plan is now four pieces, and the agent leans to leaving the page scripts as they are.
+that answer between starts removes nearly all of it. So the plan is now three pieces, and the page scripts stay as they are for now [O].
 
 #### What was timed for it [C]
 
@@ -494,25 +494,24 @@ that answer between starts removes nearly all of it. So the plan is now four pie
 - **They are not held to the Reading ahead setting** [A]: the panel is on screen, so it is not reading ahead. The host needs a word of its own for
   this, as it refuses a reading ahead while the setting is off.
 - **They no longer count in a page's opening**, so About stops blaming Home for them. Versions before and after are not alike in this, and About says so.
-- Waits on `sp-follow-panel-turn`.
+- **The page goes first** [O].
 
-#### SP30. Pages' scripts loaded when first opened (`sp-s6.4`)
+#### SP30. Pages' scripts loaded when first opened (`sp-s11`, a sketch)
 
-- **The agent leans to not building it now**: the most it could save on the owner's PC is a part of 0.04 s of script and of the reading of 1 MB,
+- **Not now** [O], so it left `sp-s6` (it was `sp-s6.4`): the most it could save on the owner's PC is a part of 0.04 s of script and of the reading of 1 MB,
   and every page would gain a way to fail and a moment of nothing on its first opening.
 - **What would change that**: SP28 showing the scripts take over half a second on somebody's PC. A PC four times slower comes near it.
 - **If it is built**: each page's script loaded on its first opening, the rest one by one once Home is ready and nothing is being asked, and
   a failure said on the page with Try again. The dialogs and the panel stay in the start file.
 - `sp-s8`'s budget watches the start file's size either way: it grew from 1.56 to 1.61 MB in a day [C].
-- Waits on `sp-pages-apart`.
 
 #### Order, and what else touches it
 
-`sp-s6.1` first: it is the gain. `sp-s6.2` may go beside it. `sp-s6.3` and `sp-s6.4` follow their cards.
+`sp-s6.1` first: it is the gain. `sp-s6.2` may go beside it. `sp-s6.3` stands alone.
 
 | Beside | What it means |
 | --- | --- |
-| `sp-s5` (the kit, ready before it is asked) | Both change `kit.rs`: **one after the other, never side by side**. SP25 makes the manifest quicker when it must be asked, and is carried by whichever slice is built first. SP22's ready runs begin once the first page is ready, so they never join the start's rush, and SP23 asks the same key before each question |
+| `sp-s5` (the kit, ready before it is asked) | Both change `kit.rs`: **one after the other, never side by side**, and `sp-s5` goes first: it has the go (23 Dec 2026). SP25 makes the manifest quicker when it must be asked, and is carried by whichever slice is built first. SP22's ready runs begin once the first page is ready, so they never join the start's rush, and SP23 asks the same key before each question |
 | `sp-s8` (the budget) | Gains the window's own start as a figure |
 | `sp-s9` (reopen where you were) | Would open a page other than Home at the start: SP30, if built, then loads that page's script first |
 | `sp-s10` (quiet while playing) | Slows the lane SP29 moves the panel to, so the panel is slower while a game runs |
@@ -528,7 +527,7 @@ that answer between starts removes nearly all of it. So the plan is now four pie
 
 **What a next game needs:** nothing.
 
-**Agent choices, owner to revise [A]:** the four pieces and their order; the key checked every time; the panel at the front of the readings ahead;
+**Agent choices, owner to revise [A]:** the pieces and their order; the key checked every time; the panel at the front of the readings ahead;
 half a second as the mark for SP30.
 
 ### SP14 to SP17 and SP19, as built
@@ -793,6 +792,21 @@ again?** (`sp-kept-old-kit`)
 - Three that stay up and answer again and again: Saves all of it; something left over from one answer could make a later one wrong.
 - Only keep the kit's compiled files: The smallest job; it helps the first readings after an update.
 - Leave it as it is: Nothing is built.
+
+### Two more, for `sp-s6`, answered 23 Dec 2026 [O]
+
+**When Companion's Follow along panel and the page you open both want to read, which goes first?** (`sp-follow-panel-turn`)
+
+- **Chosen: The page** (the agent's lean). The panel's figures come a little later, but before anything read ahead.
+- The page, but for one turn: The panel asks one question at a time, so a page still has two turns at once.
+- As now: Whichever asked first; a page may wait for the panel.
+
+**Should each Companion page's script be loaded only when you first open that page?** (`sp-pages-apart`)
+
+- **Chosen: Not now** (the agent's lean). The whole start is timed first; it is built only if the scripts take over half a second on
+  somebody's PC.
+- Build it now: A smaller start file; each page's first opening loads its script, and can fail to.
+- Never: The row is closed; only the start file's size is watched.
 
 ## Agent choices, owner to revise
 

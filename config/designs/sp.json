@@ -219,7 +219,7 @@
       "state": "firm",
       "go": "waits",
       "after": ["sp-s1"],
-      "rows": ["SP8", "SP27", "SP28", "SP29", "SP30"],
+      "rows": ["SP8", "SP27", "SP28", "SP29"],
       "pieces": [
         {
           "id": "sp-s6.1",
@@ -257,12 +257,9 @@
         },
         {
           "id": "sp-s6.4",
-          "name": "Pages' scripts loaded when first opened, only if the owner's card says so",
-          "rows": ["SP30"],
-          "touches": [
-            {"repository": "phobos-companion", "path": "src/App.svelte"},
-            {"repository": "phobos-companion", "path": "src/lib/shell/PageFrame.svelte"}
-          ]
+          "name": "Pages' scripts loaded when first opened, put off by the owner's card until the whole start is timed",
+          "state": "merged",
+          "into": "sp-s11"
         }
       ]
     },
@@ -292,6 +289,13 @@
       "state": "sketch",
       "after": ["sp-s2"],
       "rows": ["SP12"]
+    },
+    {
+      "id": "sp-s11",
+      "name": "Pages' scripts loaded when first opened: only if the timed start shows the scripts over half a second on somebody's PC",
+      "state": "sketch",
+      "after": ["sp-s6"],
+      "rows": ["SP30"]
     }
   ]
 }
