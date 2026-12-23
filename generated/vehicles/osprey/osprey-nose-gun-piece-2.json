@@ -1,0 +1,39 @@
+{
+  "file": "osprey-nose-gun-piece-2.png",
+  "sha256": "b38b9dc2fc4a4e855477850fe34cedd9df3924dbb037a42e300fcf00bd430d8e",
+  "date": "2026-12-23T21:42:28",
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nThe background is one plain pure white area with nothing else on it.\n\nCreate an ORIGINAL game sprite of one long metal object lying flat and pointing STRAIGHT UP the canvas, centred left to right. Image 1 is our own approved art: match its outline weight, shading, gunmetal palette and finish only. Do NOT redraw it.\n\nThe object, from top to bottom: three straight, slim, dark steel tubes side by side, close together and equal in length, reaching from about 8 percent below the top edge to the middle of the canvas; one narrow steel band across all three tubes near their top ends, and a second band halfway down; below them a round-shouldered dark steel housing about twice as wide as the three tubes together, with four small bolts; at the bottom a smooth, rounded, light grey metal fairing, a little wider than the housing, closed at its lower end. A short curved ribbed metal chute joins the housing on its right side.\n\nThe tubes together about 12 percent of the canvas wide; the fairing about 28 percent.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo handles, stand, post, box, wheels, people, smoke, flame, damage, dirt, text, letters, numbers, logos or symbols. No shadow outside the object, no perspective, no tilt. Top surfaces only.",
+  "seed": 2,
+  "size": [
+    1024,
+    1024
+  ],
+  "request_file": "assets/phobos-vehicles/requests/osprey-nose-gun-paid.json",
+  "generator": "Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai (paid per image)",
+  "engine": "fal",
+  "model": "fal-ai/nano-banana-pro/edit",
+  "seed_note": "an attempt number naming the file, also sent to the model as its seed",
+  "ai_disclosure": "Made with generative AI: Google Nano Banana Pro (Gemini 3 Pro Image), with references, through fal.ai, prompted by the Phobos art scripts.",
+  "terms": "fal Terms of Service (last updated 8 Sep 2026) and API Services Terms, read in part on 2026-11-18: the customer keeps its inputs; the part read has no sentence saying the customer owns outputs, and says fal does not warrant that outputs are original; access is \"for your own personal or internal business use\". fal's FAQ: \"Most models on fal are available for commercial use and are marked with a Commercial use badge on the model page\". API Services Terms 2(d): fal \"will not use Client Content to create, train, develop\" its products. Inputs and outputs are kept on the platform for 90 days by default. Each model also falls under its maker's own terms, not read. The owner confirms the current text.",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "request_id": "01a2a27e-7134-7113-8612-52c45144adfb",
+  "usage": null,
+  "cost_usd": 0.15,
+  "cost_is_estimate": true,
+  "cost_note": "the table's ceiling for this model and size; fal's answers carry no price",
+  "returned_size": [
+    1024,
+    1024
+  ],
+  "asked_resolution": "1K",
+  "asked_aspect_ratio": "1:1",
+  "sent_seed": 2,
+  "seconds": 24.4,
+  "references": [
+    {
+      "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Osprey_RampGun50.png",
+      "sha256": "95f382afe9f97aa05ec8991063ba164163ac056201dd8b52566af3d06db50cdb",
+      "role": "Image 1 is our own approved gun picture from the same set: match its outline weight, shading, gunmetal palette and finish only; do not copy its shape"
+    }
+  ]
+}
