@@ -27,21 +27,21 @@
     </value>
   </Operation>
 
-  <!-- The .50. -->
+  <!-- The two .50 guns: on the ramp, and beneath the nose. -->
   <Operation Class="PatchOperationReplace">
-    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_Osprey_RampM2HB"]/projectile</xpath>
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_Osprey_RampM2HB" or defName="Phobos_Osprey_NoseGun"]/projectile</xpath>
     <value>
       <projectile>Bullet_50BMG_FMJ</projectile>
     </value>
   </Operation>
   <Operation Class="PatchOperationReplace">
-    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_Osprey_RampM2HB"]/maxRange</xpath>
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_Osprey_RampM2HB" or defName="Phobos_Osprey_NoseGun"]/maxRange</xpath>
     <value>
       <maxRange>75</maxRange>
     </value>
   </Operation>
   <Operation Class="PatchOperationReplace">
-    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_Osprey_RampM2HB"]/shotSound</xpath>
+    <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_Osprey_RampM2HB" or defName="Phobos_Osprey_NoseGun"]/shotSound</xpath>
     <value>
       <shotSound>HeavyMG</shotSound>
     </value>

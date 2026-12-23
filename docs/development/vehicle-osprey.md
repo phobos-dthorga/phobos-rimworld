@@ -240,6 +240,7 @@ a width of 5, and the armour kit adds Skin to Rifle by `Add` (0.35 and 0.27; 6 m
 | --- | --- | --- |
 | **Ramp gun, 7.62 mm** | M240, 7.62x51 mm, 650 to 950 rounds a minute **[S]** | A turret facing aft with an arc of 60 degrees each side **[A]**, worked by the crew chief. Combat Extended: `AmmoSet_762x51mmNATO` |
 | **Ramp gun, .50** | The M2 on the ramp **[S]**; a GAU-21 in a Marine Corps photograph **[P]**, "1,100 rpm" **[S]** | The same mount, either this or the 7.62 mm. `AmmoSet_50BMG` |
+| **Nose gun** | GAU-19/A, three barrels, .50, 1,000 or 2,000 rounds a minute, 63 kg; chosen for a turret under the nose in 2000 and never fitted **[S]** | Fixed ahead, for attack runs alone; 600 rounds; 210 kg off the cargo **[A]**; `AmmoSet_50BMG` ([how it was built](aircraft-attack-runs.md#the-nose-gun-ar-s52)) |
 | **Belly gun** | GAU-17 minigun, 7.62x51 mm, 2,000 or 4,000 rounds a minute selectable on other installations **[S]**; remotely worked; 360 kg | A turret no seat names, all round, firing by itself under our weapon-station power rule; 360 kg off the cargo |
 
 Every turret Def sets its Combat Extended recoil outright (the armour record). Without Combat Extended each fires a base-game
@@ -307,6 +308,7 @@ overlay. Node keys are fixed here, before the first picture.
 | | ~~`RescueHoist`~~ | One person up or down in a hover. **Built as a fitting instead** (Framework 0.155.0, see below) | | 2 |
 | | ~~`FastRopes`~~ | People down ropes in a hover. **Built as a fitting instead** | | 2 |
 | Belly | `BellyGun` | The remote minigun; 360 kg | | 1 |
+| Nose | `NoseGun` | A fixed .50 for attack runs; 210 kg. Goes with `TerrainRadar` (owner, 23 Dec 2026) | | Vehicles 0.175.0 |
 | Protection | `ArmourKit` | Cockpit and cabin to the Rifle class; 360 kg | | 1 |
 | | `InfraredJammer` | Countermeasures | | 1 |
 | Flying | `CabinOxygen` | Troops at the design cruise height | | 1 |
@@ -339,6 +341,7 @@ flowchart TB
   TerrainRadar["Terrain-following radar"]
   InletBarrier["Inlet barrier"]
   BellyGun["Belly minigun"]
+  NoseGun["Nose gun, .50"]
   PhobosSpallLiner["Spall liner (tie-in: CombatExtended)"]
   ArmourKit --> PhobosSpallLiner
   classDef tiein stroke-dasharray: 5 5
@@ -549,4 +552,4 @@ Web pages were read by a research helper on 18 Nov 2026.
 - Jet fuel's density as 0.80 kg a litre for the fuel it actually uses.
 - A fuel-flow or endurance figure for the aircraft itself: only Bell's "five hours or more" with extra tanks and refuelling.
 
-**Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026): AR42: her belly minigun flies the gun line and her drop pass is laid on the same placer (built, Vehicles 0.174.0, Framework 0.879.0); a fixed .50 nose gun waits for its picture; her tanker kit and probe are the jet's (JT15). The owner, 23 Dec 2026: "I've been using the Osprey so, so much. It works fine".
+**Linked from [attack runs and sorties](aircraft-attack-runs.md)** (23 Dec 2026): AR42: her belly minigun flies the gun line and her drop pass is laid on the same placer (built, Vehicles 0.174.0, Framework 0.879.0); a fixed .50 nose gun flies it too (built, Vehicles 0.175.0); her tanker kit and probe are the jet's (JT15). The owner, 23 Dec 2026: "I've been using the Osprey so, so much. It works fine".

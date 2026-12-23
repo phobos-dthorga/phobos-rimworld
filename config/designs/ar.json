@@ -112,8 +112,10 @@
         },
         {
           "id": "ar-s5.2",
-          "name": "A fixed .50 nose gun as a new upgrade, with its own button, weight and rounds; waits for its picture",
-          "rows": ["AR42"]
+          "name": "A fixed .50 nose gun as a new upgrade, with its own button, weight and rounds",
+          "rows": ["AR42"],
+          "tests": ["3064", "3065"],
+          "built": [{"mod": "PhobosFramework", "version": "0.879.1"}, {"mod": "PhobosVehicles", "version": "0.175.0"}, {"mod": "PhobosRadioFramework", "version": "0.550.1"}]
         },
         {
           "id": "ar-s5.3",

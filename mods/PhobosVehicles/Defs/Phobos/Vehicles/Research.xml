@@ -174,7 +174,7 @@
     <description>A powered roof mount for a heavy machine gun, aimed through a camera, for the Talus and Busbar: a truck that defends itself with nobody aboard.</description>
     <baseCost>2000</baseCost>
     <researchViewX>3</researchViewX>
-    <researchViewY>5.4</researchViewY>
+    <researchViewY>5.37</researchViewY>
     <prerequisites>
       <li>PhobosResearch_TruckGuns</li>
       <li>GunTurrets</li>
@@ -263,14 +263,14 @@
   <!-- The C-27J Spartan (docs/development/vehicle-c27j.md): after the Osprey's research [A], whose turbines and airframe it builds on; 4,000
        [A], below the tiltrotor's 6,000, as a conventional aeroplane is the simpler machine. Its defensive aids share the Osprey's infrared
        jammer project. Place authored: the column of the Osprey's upgrades is full, and a line further right would cross one of them, so it
-       sits at the foot of that column. -->
+       sits near the foot of that column, over the Osprey's nose gun. -->
   <ResearchProjectDef ParentName="PhobosResearchTruckBase">
     <defName>PhobosResearch_C27J</defName>
     <label>turboprop transport</label>
     <description>A twin-turboprop transport aeroplane that takes off and lands on rough strips, carries a small vehicle in its hold and drops by parachute. Unlocks the C-27J Spartan.</description>
     <baseCost>4000</baseCost>
     <researchViewX>3</researchViewX>
-    <researchViewY>6.0</researchViewY>
+    <researchViewY>5.93</researchViewY>
     <prerequisites>
       <li>PhobosResearch_Osprey</li>
     </prerequisites>
@@ -389,6 +389,25 @@
     <baseCost>2000</baseCost>
     <researchViewX>3</researchViewX>
     <researchViewY>4.2</researchViewY>
+    <prerequisites>
+      <li>PhobosResearch_Osprey</li>
+      <li>MultibarrelWeapons</li>
+    </prerequisites>
+    <modExtensions>
+      <li Class="Phobos.Framework.Research.ResearchReplacesExtension">
+        <replaces />
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <!-- The nose gun (D'thorga Vehicles 0.175.0, slice ar-s5.2): after the belly gun's multi-barrel weapons. Cost and place authored: the foot of the column, since a line to anywhere further right would cross a box. -->
+  <ResearchProjectDef ParentName="PhobosResearchTruckBase">
+    <defName>PhobosResearch_OspreyNoseGun</defName>
+    <label>nose gun</label>
+    <description>A three-barrelled .50 gun fixed beneath the V-22 Osprey's nose, pointing straight ahead, for attack runs.</description>
+    <baseCost>1800</baseCost>
+    <researchViewX>3</researchViewX>
+    <researchViewY>6.5</researchViewY>
     <prerequisites>
       <li>PhobosResearch_Osprey</li>
       <li>MultibarrelWeapons</li>

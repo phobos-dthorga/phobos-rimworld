@@ -4,6 +4,19 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.175.0] - 2026-12-23 - Draft
+
+Needs D'thorga Framework 0.879.1. The Osprey's fixed nose gun (slice ar-s5.2; docs/development/aircraft-attack-runs.md, "The nose gun"), on the owner's go of 23 Dec 2026. The owner picked its picture and chose that it goes with the terrain-following radar; the figures and the words players read are the agent's, for the owner to revise. Its button shows the gun's picture until the owner picks one. No setting is added, removed or given a new default.
+
+### Added
+
+- **A heavy .50 nose gun for the Osprey**, as an upgrade after its own research. It points straight ahead and fires on attack runs only: press Run: Nose gun, .50 and lay a line. Its 600 rounds last about eight passes, and it weighs 210 kg as cargo.
+- **It goes with the terrain-following radar and the belly minigun**: all three can be fitted, and each gun has its own Run: button.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.174.0] - 2026-12-23 - Draft
 
 Needs D'thorga Framework 0.879.0. The Osprey's belly minigun on attack runs, and guns filled by hand (slice ar-s5.1 and slice ar-s5.3; docs/development/aircraft-attack-runs.md), on the owner's go of 23 Dec 2026. Her fixed nose gun waits for its picture. No setting is added, removed or given a new default.

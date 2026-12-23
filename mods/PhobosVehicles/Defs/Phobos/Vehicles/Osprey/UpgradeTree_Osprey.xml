@@ -399,6 +399,60 @@
         <ComponentSpacer>1</ComponentSpacer>
       </ingredients>
     </li>
+    <li>
+      <!-- The fixed .50 under the nose (D'thorga Vehicles 0.175.0, slice ar-s5.2; Turrets_Osprey.xml). 210 kg [A]: the gun 63 kg [S], 600 rounds
+           and their links about 78 kg, and the mount, feed chutes and fairing the rest; carried as cargo (owner's rule of 19 Nov 2026). It goes
+           with the terrain-following radar: that sits in the top of the nose and this beneath it (owner, 23 Dec 2026). No seat names it, as
+           the pilots fire it on a run; it stops with the cockpit it hangs under [A]. -->
+      <key>NoseGun</key>
+      <label>Nose gun, .50</label>
+      <displayLabel>true</displayLabel>
+      <description>A three-barrelled .50 gun fixed beneath the nose. It points straight ahead and fires on attack runs only, eight or so passes to a full load. It weighs 210 kg with its rounds, carried as cargo would be.</description>
+      <icon>Phobos/Vehicles/Osprey/Upgrades/NoseGun</icon>
+      <work>3500</work>
+      <gridCoordinate>(39, 7)</gridCoordinate>
+      <drawSize>(80, 80)</drawSize>
+      <researchPrerequisites>
+        <li>PhobosResearch_OspreyNoseGun</li>
+      </researchPrerequisites>
+      <upgrades>
+        <li Class="Vehicles.TurretUpgrade">
+          <turrets>
+            <li>
+              <key>NoseGun</key>
+              <def>Phobos_Osprey_NoseGun</def>
+              <gizmoLabel>Nose gun, .50</gizmoLabel>
+              <component>
+                <key>Cockpit</key>
+                <healthPercent>0</healthPercent>
+              </component>
+              <!-- Under the body, whose own layer is 0: the housing is hidden and the barrels stand 0.8 cells ahead of the nose. -->
+              <drawLayer>-1</drawLayer>
+              <renderProperties>
+                <north>(0, 10.227)</north>
+              </renderProperties>
+            </li>
+          </turrets>
+        </li>
+        <li Class="Vehicles.StatUpgrade">
+          <vehicleStats>
+            <li>
+              <def>CargoCapacity</def>
+              <value>-210</value>
+            </li>
+            <li>
+              <def>Phobos_KitKilograms</def>
+              <value>210</value>
+            </li>
+          </vehicleStats>
+        </li>
+        <li Class="Phobos.VehicleSystems.PhobosSystemsUpgrade" />
+      </upgrades>
+      <ingredients>
+        <Steel>100</Steel>
+        <ComponentIndustrial>7</ComponentIndustrial>
+      </ingredients>
+    </li>
     </nodes>
   </Vehicles.UpgradeTreeDef>
 </Defs>

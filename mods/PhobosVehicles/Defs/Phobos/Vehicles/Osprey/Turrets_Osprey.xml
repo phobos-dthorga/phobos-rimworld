@@ -4,7 +4,7 @@
        the upgrade tree, never standing on the Def. Figures [S] sourced, [A] authored. Without Combat Extended each fires a base-game bullet
        of its calibre's size and is fed from steel, as Vehicle Framework's own generic ammunition is: a twentieth of a steel for a 7.62 mm
        round and a quarter for a .50 [A: about 25 g and 115 g of cartridge against steel's half kilogram], so a 200-round belt is 10 or 50
-       steel and the belly gun's 1,500 rounds 75 (it was one steel a round until 0.82.0, fault-read W5). With Combat Extended's ammunition
+       steel, the belly gun's 1,500 rounds 75 and the nose gun's 600 rounds 150 (it was one steel a round until 0.82.0, fault-read W5). With Combat Extended's ammunition
        system on, Combat Extended itself gives each its real cartridges from the ammunition set named below, one a round; our patch in
        Mods/CombatExtended/Patches gives the bullet, the reach and the sound. Every Def sets its Combat Extended recoil outright (vehicle-armour.md: it defaults to -1 and is always
        added). The fire-mode pictures are ours: Vehicle Framework no longer loads its own on RimWorld 1.7. -->
@@ -189,6 +189,62 @@
         <sway>0.6</sway>
         <spread>0.06</spread>
         <recoil>0.97</recoil>
+        <shotHeight>1</shotHeight>
+      </li>
+    </modExtensions>
+  </Vehicles.VehicleTurretDef>
+  <!-- The nose gun (D'thorga Vehicles 0.175.0, slice ar-s5.2; docs/development/aircraft-attack-runs.md, "The nose gun"): the three-barrelled
+       .50 GAU-19/A that General Dynamics was chosen to put under the V-22's nose in 2000, put off for its cost [S]. Ours is fixed, not
+       turreted [O, card ar-osprey-gun]: it points straight ahead and fires on attack runs alone (its restrictionType). The gun fires 1,000 or
+       2,000 rounds a minute [S]; 2 ticks between shots is 1,800, the nearest whole tick to its high rate. 600 rounds aboard [A]. Drawn beneath
+       the nose (its node's drawLayer), so only the barrels show from above. -->
+  <Vehicles.VehicleTurretDef ParentName="VehicleTurretBase">
+    <defName>Phobos_Osprey_NoseGun</defName>
+    <label>.50 nose gun</label>
+    <turretType>Static</turretType>
+    <restrictionType>Phobos.VehicleSystems.TurretRestrictions_PhobosRunsOnly</restrictionType>
+    <graphicData>
+      <texPath>Phobos/Vehicles/Osprey/Osprey_NoseGun</texPath>
+      <graphicClass>Vehicles.Graphic_Turret</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(2, 2)</drawSize>
+    </graphicData>
+    <matchParentColor>false</matchParentColor>
+    <gizmoIconTexPath>Phobos/Vehicles/Osprey/Upgrades/NoseGun</gizmoIconTexPath>
+    <magazineCapacity>600</magazineCapacity>
+    <chargePerAmmoCount>0.25</chargePerAmmoCount>
+    <genericAmmo>true</genericAmmo>
+    <ammunition>
+      <thingDefs>
+        <li>Steel</li>
+      </thingDefs>
+    </ammunition>
+    <reloadTimer>15</reloadTimer>
+    <warmUpTimer>1</warmUpTimer>
+    <minRange>2</minRange>
+    <maxRange>36</maxRange>
+    <projectile>Bullet_SniperRifle</projectile>
+    <shotSound>Shot_Minigun</shotSound>
+    <fireModes>
+      <li>
+        <label>Automatic</label>
+        <shotsPerBurst>30</shotsPerBurst>
+        <ticksBetweenShots>2</ticksBetweenShots>
+        <ticksBetweenBursts>90</ticksBetweenBursts>
+        <texPath>Phobos/VehicleSystems/FireMode/Auto</texPath>
+      </li>
+    </fireModes>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosAttackRunExtension">
+        <kind>PhobosAttackRun_GunLine</kind>
+      </li>
+      <!-- Combat Extended's own .50 BMG muzzle speed (163); a run reads no sway, spread or recoil. -->
+      <li Class="Vehicles.CETurretDataDefModExtension">
+        <ammoSet>AmmoSet_50BMG</ammoSet>
+        <speed>163</speed>
+        <sway>0</sway>
+        <spread>0</spread>
+        <recoil>0</recoil>
         <shotHeight>1</shotHeight>
       </li>
     </modExtensions>

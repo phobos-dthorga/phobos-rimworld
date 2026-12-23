@@ -1,0 +1,29 @@
+[
+ {
+  "name": "osprey-nose-gun-piece",
+  "engine": "fal",
+  "model": "fal-ai/nano-banana-pro/edit",
+  "width": 1024,
+  "height": 1024,
+  "seeds": [
+   1,
+   2
+  ],
+  "references": [
+   {
+    "image": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Osprey_RampGun50.png",
+    "role": "Image 1 is our own approved gun picture from the same set: match its outline weight, shading, gunmetal palette and finish only; do not copy its shape"
+   }
+  ],
+  "art_plan": {
+   "title": "The Osprey's nose gun, seen from above",
+   "item": "The Osprey's nose gun",
+   "vehicle": "Phobos_Osprey",
+   "upgrade_node": "NoseGun",
+   "ships_as": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Osprey_NoseGun.png",
+   "this_request": "drawn alone on white, two tries; the owner picks one card. Laid on by script under the nose, so that the barrels show ahead of it; about 1.4 m long, some 210 pixels on the body, so 1K is well over 1.5 times its drawn size",
+   "design": "docs/development/aircraft-attack-runs.md, AR42; slice ar-s5.2 (the owner's yes of 23 Dec 2026 to a price check for this picture first)"
+  },
+  "prompt": "ORTHOGRAPHIC VERTICAL OVERHEAD PLAN VIEW. Camera directly above, looking straight down at the object's TOP SURFACE ONLY. Show no vertical front or side faces.\n\nThe background is one plain pure white area with nothing else on it.\n\nCreate an ORIGINAL game sprite of one long metal object lying flat and pointing STRAIGHT UP the canvas, centred left to right. Image 1 is our own approved art: match its outline weight, shading, gunmetal palette and finish only. Do NOT redraw it.\n\nThe object, from top to bottom: three straight, slim, dark steel tubes side by side, close together and equal in length, reaching from about 8 percent below the top edge to the middle of the canvas; one narrow steel band across all three tubes near their top ends, and a second band halfway down; below them a round-shouldered dark steel housing about twice as wide as the three tubes together, with four small bolts; at the bottom a smooth, rounded, light grey metal fairing, a little wider than the housing, closed at its lower end. A short curved ribbed metal chute joins the housing on its right side.\n\nThe tubes together about 12 percent of the canvas wide; the fairing about 28 percent.\n\nStyle: a top-down sprite for the game RimWorld: a thick near-black outline around every shape, soft flat cel shading with two or three tones per material, rounded corners, a few small clean details, no texture noise. Not a photograph, not a 3D render, not pixel art.\n\nNo handles, stand, post, box, wheels, people, smoke, flame, damage, dirt, text, letters, numbers, logos or symbols. No shadow outside the object, no perspective, no tilt. Top surfaces only."
+ }
+]

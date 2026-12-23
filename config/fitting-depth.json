@@ -683,6 +683,11 @@
       "note": "never runs out",
       "code": "src/PhobosFramework.Vehicles/Service/AirCombat.cs"
     },
+    "Phobos_Osprey_UpgradeTree/NoseGun": {
+      "depth": "full",
+      "note": "its own rounds, weight and part; fires on attack runs through the run kit; its electric drive draws nothing of its own",
+      "code": "src/PhobosFramework.Vehicles/Flight/RunGuns.cs"
+    },
     "Phobos_Osprey_UpgradeTree/TerrainRadar": {
       "depth": "nothing",
       "note": "draws power only; its words promise flying low and blind",

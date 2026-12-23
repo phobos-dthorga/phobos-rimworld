@@ -1,0 +1,24 @@
+{
+  "target": "mods/PhobosVehicles/Textures/Phobos/Vehicles/Osprey/Osprey_NoseGun.png",
+  "source": "assets/phobos-vehicles/generated/osprey-nose-gun-piece/osprey-nose-gun-piece-1.png",
+  "source_sha256": "9df6d3b5085a43fbf50276d9936b3eca582a2d0fe840b44b57911560a4038176",
+  "target_sha256": "b418237ad1534b4ee0c7e2a810aa643d445c756d0dd37b81d99288551686069b",
+  "size": [
+    256,
+    256
+  ],
+  "white_threshold": 235,
+  "soft_edge": 30,
+  "all_white": false,
+  "silhouette": false,
+  "ai_mask": "9df6d3b5085a43fbf50276d9936b3eca582a2d0fe840b44b57911560a4038176",
+  "holes": [],
+  "centre": [
+    507,
+    514
+  ],
+  "margin": 0.1066,
+  "white_left": [],
+  "date": "2026-12-23T21:56:49",
+  "tool": "export_sprite.py: background white to alpha, crop, pad, Lanczos downscale"
+}

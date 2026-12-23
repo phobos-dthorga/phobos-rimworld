@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.879.1] - 2026-12-23 - Draft
+
+What the Osprey's nose gun needed of the run kit (slice ar-s5.2, AR42; docs/development/aircraft-attack-runs.md). No setting is added, removed or given a new default.
+
+### Fixed
+
+- **On an attack run, a gun fixed to point ahead flashes at its muzzle.** Before, on an aircraft drawn longer than the ground it takes up, the flash showed over its cockpit.
+
+### For modders
+
+- **The seen-in-play notes name the gun a run fired** (aircraft.attack-run-gun-fired), so an aircraft with two of them shows each.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.879.0] - 2026-12-23 - Draft
 
 A turning gun on attack runs, guns filled by many hands, and the drop pass on the same placer (slice ar-s5.1, slice ar-s5.3 and slice ar-s5.4, AR41 and AR42;

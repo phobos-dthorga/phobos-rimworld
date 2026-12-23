@@ -1,6 +1,6 @@
 # Attack runs and sorties, for any aircraft of ours (23 Dec 2026)
 
-**Status (23 Dec 2026):** slice `ar-s1` is built (Framework 0.876.0, Vehicles 0.173.0): the run kit and the gun line, AR1 to AR19 ([what was built and what differs](#what-ar-s1-built-and-how-it-differs-from-the-design)). **Three of `ar-s5`'s four pieces are built** (Framework 0.879.0, Vehicles 0.174.0, Patches 0.67.0): the Osprey's belly minigun flies the gun line, guns are filled by many hands, and the drop pass is laid on the same placer ([what was built](#what-ar-s5-built-and-how-it-differs-from-the-design)). Its fixed nose gun, `ar-s5.2`, waits for its picture. AR20 to AR40 and AR43 to AR46 are designed, not built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
+**Status (23 Dec 2026):** slice `ar-s1` is built (Framework 0.876.0, Vehicles 0.173.0): the run kit and the gun line, AR1 to AR19 ([what was built and what differs](#what-ar-s1-built-and-how-it-differs-from-the-design)). **`ar-s5` is built** (Framework 0.879.0 and 0.879.1, Vehicles 0.174.0 and 0.175.0, Patches 0.67.0): the Osprey's belly minigun flies the gun line, so does a fixed .50 nose gun as a new upgrade, guns are filled by many hands, and the drop pass is laid on the same placer ([what was built](#what-ar-s5-built-and-how-it-differs-from-the-design)). AR20 to AR40 and AR43 to AR46 are designed, not built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
 shoot-down, an emergency landing, wobble), designed as a shared kit in D'thorga Framework. Its slices are in `config/designs/ar.json`, and what is
 still open is a card on the Decisions page (`ar-` ids). Its first user is [the F-35B](vehicle-f35b.md).
 
@@ -309,7 +309,7 @@ In `config/designs/ar.json`; each is its own session.
 | `ar-s2` | Things that are released: rockets, plain bombs, incendiaries, cluster bombs, guided bombs, missiles at the ground (AR20 to AR25), against a small store interface the jet's stores then fill | `ar-s1` |
 | `ar-s3` | The sortie: reach rings, time over the target, over the target, going home (AR28 to AR34) | `ar-s1`, `ao-s2` |
 | `ar-s4` | Being shot at over a map: disable before destroy, the emergency landing, fire, wobble, behind its setting, which starts on; players told first (AR35 to AR40, AR45) | `ar-s1` |
-| `ar-s5` | **Built but for one piece** (Framework 0.879.0). Rearming guns by many hands; the Osprey's belly gun on the gun line; the drop pass on the new placer (AR41, AR42). **Waits:** the fixed nose gun, for its picture | `ar-s1` |
+| `ar-s5` | **Built** (Framework 0.879.0 and 0.879.1). Rearming guns by many hands; the Osprey's belly gun on the gun line, then her fixed nose gun; the drop pass on the new placer (AR41, AR42) | `ar-s1` |
 | `ar-s6` | Sketch: side guns in a circle, the dive, other authors' aircraft, and the kinds the jet leaves: rockets on the Osprey, incendiaries and cluster bombs on the C-27J (AR26, AR27, AR43, AR46) | `ar-s2` |
 
 ## What ar-s1 built, and how it differs from the design
@@ -363,7 +363,8 @@ the dev-mode timing report is the owner's click.
 ## What ar-s5 built, and how it differs from the design
 
 Pieces `ar-s5.1`, `ar-s5.3` and `ar-s5.4` (Framework 0.879.0, Vehicles 0.174.0, Patches 0.67.0; the owner's go of 23 Dec 2026: "build slice
-ar-s5"). **Not seen**: none of it was watched in the running game by the agent. Test rows 3060 to 3063.
+ar-s5"), then `ar-s5.2` the same evening (Framework 0.879.1, Vehicles 0.175.0). **Not seen**: none of it was watched in the running game by the
+agent. Test rows 3060 to 3065.
 
 ### The belly minigun on the gun line (`ar-s5.1`)
 
@@ -404,14 +405,40 @@ ar-s5"). **Not seen**: none of it was watched in the running game by the agent. 
 - **Not moved**: a pass flown straight in from another place, raiders' and allies' passes, the low extraction and the water drop pass keep their own
   pointing, and the first two still measure from her middle. The water pass can join as one more class (`PlacedPass`).
 
-### The nose gun (`ar-s5.2`) waits
+### The nose gun (`ar-s5.2`)
 
-It can be seen from outside, so it waits for its picture (the owner asked to be asked before any art is made). What was found for it [S]: in 2000 General
+A fixed three-barrelled .50 beneath the Osprey's nose, as an upgrade of its own: **Run: Nose gun, .50**.
+
+| Question | Answer |
+| --- | --- |
+| **What does it let the player do?** | Fly gun runs with a heavy round, for 150 kg less than the belly gun |
+| **What does it stop?** | Nothing that was possible before. It never fires but on a run, so it is no help in a hover |
+| **What does it change?** | The belly gun guards and strafes; the nose gun only strafes, and hits harder. Both may be fitted, each with its button |
+| **Who outside notices?** | Everyone under the run, as for any run; the colonists who carry its rounds |
+
+- **It shares the nose with the terrain-following radar** [O, 23 Dec 2026, by card: "Both can be fitted"; offered too: either one or the other, and
+  both with the gun spoiling the radar]. The radar's picture covers the top panel; the gun is drawn under the body, so the two never meet.
+- **What is seen from above is the barrels**, 0.8 cells ahead of the nose [A]. The picture is try 1 of two [O, by card, the same day]; 1.65 cells
+  long for the real 1.4 m or so [A].
+- **Figures** [A but where marked]: 210 kg as cargo (the gun 63 kg [S], 600 rounds and links about 78 kg, the mount and feed the rest); 1,800 rounds
+  a minute, the whole tick nearest its high rate; 100 steel and 7 components; research "nose gun", 1,800, after the belly gun's multi-barrel
+  weapons and at the foot of the Osprey's column, the only place left where no line crosses a box.
+- **A pass uses about 71 rounds**, not 120: at her 16.8 cells a second the gun lays 1.8 to a cell, and the longest line is 40 cells. So a full load
+  is about eight passes. A heavy load slows her and packs them closer. The belly gun, at the same rate, is alike.
+- **It hangs under the cockpit** [A], and stops when that is wrecked. The real gun is driven by electricity; ours draws nothing, since it fires only
+  in flight, with her generators turning.
+- **Its flash is at its muzzle** (Framework 0.879.1). A fixed gun's flash was put at half the length of the cells she takes, and her picture is much
+  longer than those.
+- **Its button in the bar and on the upgrade is the gun's own picture for now** [O, by card: "Ship now, swap later"], until the owner picks one of
+  eight tries made in the night of 23 to 24 Dec 2026.
+- **Other factions**: a raid's Osprey comes with no upgrade, and only the player orders a run. One on another faction's aircraft would never fire.
+
+What it stands on [S]: in 2000 General
 Dynamics was chosen to develop a turreted 12.7 mm GAU-19/A under the V-22's nose, put off for its cost in favour of a ramp gun
 ([globalsecurity.org](https://www.globalsecurity.org/military/library/news/2000/09/mil-000912-general-dynamics01.htm),
 [FlightGlobal](https://www.flightglobal.com/interim-solution-found-to-v-22-gun-turret-expense-concerns-/45711.article)). The gun has three barrels, fires
 1,000 or 2,000 rounds a minute and weighs about 63 kg ([Wikipedia](https://en.wikipedia.org/wiki/GAU-19)). The mounting's weight and the rounds
-carried were not found, so ours will be authored.
+carried were not found, so ours are authored. **Ours is fixed, not turreted** [O, card `ar-osprey-gun`: "a new fixed nose gun"].
 
 **Its cost (AR44)**: one more look at the gun a tick for an aircraft on a run, and nothing for any other. **Not measured**.
 

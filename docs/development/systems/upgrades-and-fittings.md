@@ -125,8 +125,8 @@ flag next spawns. One ships: the Harrier's night sight and radar.
 
 ### Upgrade trees as we shape them
 
-- **22 trees, 135 nodes, 14 of them tie-in nodes**: 12 in D'thorga Vehicles (the tanker 20 nodes, the drill rig 17, the
-  generator set and survey truck 16, the tipper 14, the Osprey 9, the Seabed Crawler 8, and five trailers) and 10 in D'thorga
+- **22 trees, 136 nodes, 14 of them tie-in nodes**: 12 in D'thorga Vehicles (the tanker 20 nodes, the drill rig 17, the
+  generator set and survey truck 16, the tipper 14, the Osprey 10, the Seabed Crawler 8, and five trailers) and 10 in D'thorga
   Farming. Tie-ins: Combat Extended's spall liners, Dubs Bad Hygiene, gas vessels, Rimefeller and Vanilla Chemfuel Expanded.
 - **Four links, each for its own reason**: either/or for things that fill the same place (Vehicle Framework's exclusion list, on
   both nodes); needs all of (`prerequisiteNodes`) for building on one earlier upgrade; needs any one of (`PhobosUpgradeAnyOf`,
@@ -138,7 +138,7 @@ flag next spawns. One ships: the Harrier's night sight and radar.
   and its armour and weapon kits in columns 29, 34 and 39. Vehicle Framework's tab is a fixed 880 × 520; a tree past it is drawn
   in our scroll view.
 - **Armour kits** are nodes in five trucks' trees. **Weapon kits on the trucks are designed, not built**: only the Osprey's tree
-  adds guns (two ramp guns, either/or, and a belly gun whose automatic aim `PhobosAutoTargetUpgrade` switches on). A gun added by
+  adds guns (two ramp guns, either/or, a nose gun for attack runs alone, and a belly gun whose automatic aim `PhobosAutoTargetUpgrade` switches on). A gun added by
   a node is tied to a weapon mount with no extra XML ([damage](vehicle-damage.md)).
 - **Node stats that switch our systems**: sling kilograms, infrared jammer, terrain radar, inlet barrier loss, kit kilograms and
   soft-ground grip (tractor dual wheels).

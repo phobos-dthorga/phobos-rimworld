@@ -5,6 +5,18 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.550.1] - 2026-12-23 - Draft
+
+Joint research and the Osprey's nose gun, a new project of D'thorga Vehicles 0.175.0 (slice ar-s5.2; docs/development/aircraft-attack-runs.md). No setting is added, removed or given a new default.
+
+### Changed
+
+- **Joint research puts the Osprey's nose gun with arms**, beside its other guns.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.550.0] - 2026-12-23 - Draft
 
 Launch control easier to read and to press, and open to other mods' launches (slice lc-s11, LC76 to LC78, LC83 and LC84; docs/development/launch-control.md), on the owner's go

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Phobos.Framework.Rules;
 using RimWorld;
+using SmashTools;
 using UnityEngine;
 using Vehicles;
 using Verse;
@@ -471,12 +472,24 @@ public partial class CompPhobosFlight
                     // What the gun's own count went down by, against what was fired: none for a gun fed from nothing.
                     new("countOff", weapon.Gun.ammunition == null ? 0 : countBefore - weapon.Rounds - (r.fired - firedBefore)) });
         }
+        // The same by gun, so an aircraft with two of them shows each (Framework 0.879.1): the note above is written once for the aircraft.
+        if (may && Seen.Wants("aircraft.attack-run-gun-fired", v, variant: weapon.Key))
+        {
+            Seen.Note("aircraft.attack-run-gun-fired", v, variant: weapon.Key,
+                values: new List<KeyValuePair<string, double>> { new("rounds", r.fired - firedBefore), new("planned", r.rounds), new("aboard", weapon.Rounds),
+                    new("countOff", weapon.Gun.ammunition == null ? 0 : countBefore - weapon.Rounds - (r.fired - firedBefore)) });
+        }
     }
 
-    /// <summary>Where a gun's flash shows: at her nose for one fixed ahead, beneath her middle for one in a turret.</summary>
+    /// <summary>Where a gun's flash shows: at the muzzle of one fixed ahead, where it is drawn (her picture is longer than the cells she takes,
+    /// Framework 0.879.1), at her nose for one with no picture, and beneath her middle for one in a turret.</summary>
     Vector3 MuzzlePoint(RunWeapon weapon)
     {
-        double ahead = weapon.Turret is { IsTargetable: false } ? Vehicle.VehicleDef.Size.z / 2.0 : 0;
+        double ahead = 0;
+        if (weapon.Turret is { IsTargetable: false } gun)
+        {
+            ahead = gun.def.graphicData is { } drawn ? gun.renderProperties.OffsetFor(Rot8.North).y + drawn.drawSize.y / 2.0 : Vehicle.VehicleDef.Size.z / 2.0;
+        }
         FlightPose at = Pose.Ahead(ahead);
         return new Vector3((float)at.X, 0f, (float)at.Z);
     }

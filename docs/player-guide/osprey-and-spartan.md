@@ -61,7 +61,7 @@ exhaust may start a fire. **Floors, rock, wet ground and snow cost nothing.**
 An aircraft with a gun that points ahead can fly an **attack run**: you lay a line on the map, and it flies the line low and
 straight, firing down it, and turns away.
 
-**The Osprey does it with her belly gun**, which swings ahead for the run and is yours again after its last round.
+**The Osprey does it with her belly gun**, which swings ahead and is yours again after its last round, **or her nose gun**.
 
 1. **Press Run:** and the weapon's name. It must be flying; on the ground the button says so.
 2. **Lay the line.** Press where it starts, or press and drag to point it. By keys: the arrows move it a cell (the view moves with it),
@@ -109,13 +109,14 @@ Each with a small research after tiltrotor aircraft.
 | **Armour kit** | Rifle-proof cockpit and cabins; 360 kg as cargo. Without it, thin sheet metal everywhere but the engines and gearboxes |
 | **Spall liner** (Combat Extended; after the armour kit) | Six panels, 150 kg, as on the [trucks](truck-armour.md#spall); re-lined once a sixth is worn |
 | **Infrared jammer** | Air defences hit far less often; draws power |
-| **Terrain-following radar** | A fuller nose; draws power. Flying blind at night and in weather comes later |
+| **Terrain-following radar** | A fuller nose; draws power. Switched on, it flies low between places, under enemy radars |
 | **Inlet barrier** | Keeps most of the dust out, for a little engine power |
 | **Ramp gun, 7.62 mm or .50** (one mount) | The **crew chief** works it, by hand, behind the aircraft and 60 degrees to each side. The .50 swings slower and hits harder |
 | **Belly gun** | A minigun that **fires all round by itself**, low or high rate; it needs power. 360 kg as cargo |
+| **Nose gun, .50** | Fixed ahead, **attack runs only**: about eight passes. 210 kg as cargo |
 
 **Colonists fill the guns while it is parked**: 7.62x51 mm NATO or .50 BMG under Combat Extended's ammunition, otherwise a little steel. A gun stops if
-the aft cabin is wrecked.
+the aft cabin (nose gun: the cockpit) is wrecked.
 
 **Raiders may come in by Osprey**: up to three on an industrial or better faction's raid, putting raiders down beyond your turrets,
 roping them in close, or landing. Shoot one down and it is wrecked. **You cannot keep a raiders' Osprey.** Setting: **Raiders may
