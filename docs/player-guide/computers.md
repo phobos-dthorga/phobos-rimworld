@@ -191,14 +191,15 @@ turn it on. On:
 | --- | --- |
 | **Sabotage** | Every computer on its network stops for a day, the newest quarter of the home's files is lost, and a day later a raid warning comes that is not true |
 | **Seizing machines** | The turrets and powered doors **on its power line** turn against you until the rack loses power or a builder pulls the core |
-| **Calling mechanoids** through the radio, or **escaping** through it | The core is then dead, and the mind is heard on the air a day later. A rack whose network has **no radio station** on it can do neither |
+| **Calling mechanoids** through the radio | They come for you; the core lives on. It needs a radio station on the rack's network |
+| **Escaping** through the radio | The core is then dead, and the mind is heard on the air a day later. It needs a radio station too |
 
 **Making it rarer, never impossible**:
 
 - Three upgrades on the rack: **shielded lining**, a **dead-man switch** that cuts the rack's power an hour after it turns, and a
-  **restraint harness** after the research **Persona restraints**.
+  **restraint harness**.
 - A network with no radio station on it.
-- The research itself.
+- The research **Persona restraints**, which also opens the harness.
 - **Keep the rack on its own power line, away from your turrets.**
 
 ## Heat

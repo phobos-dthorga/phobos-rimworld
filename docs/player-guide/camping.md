@@ -41,10 +41,10 @@ Every land vehicle has a **fridge bay**, a **house battery tray** and an **outle
 - **A 24-volt vehicle** (heavy trucks, the Humvee, the MaxxPro, trains) **takes two house batteries**: twice the cost and weight.
 - **A run-down lead-acid house battery freezes in deep cold** and is lost: the emptier it is, the less cold it takes (below about
   −10 °C when flat). You are warned when it starts; run the engine or move somewhere warmer. The setting **Run-down house batteries
-  freeze** (Vehicle Systems settings, Camps) switches this off.
+  freeze** (Vehicle Systems settings, Cabs, camps and caravans) switches this off.
 - **A lead-acid house battery wears**, faster the deeper it is drawn and faster still left run down. A message says when it holds
   four-fifths of its first charge or less; one taken off shows its wear as its condition. The setting **House batteries wear**
-  (Vehicle Systems settings, Camps) switches this off.
+  (Vehicle Systems settings, Cabs, camps and caravans) switches this off.
 - **A solar panel with a house battery** carries a fridge through most sunny days, and a flat battery comes back over a few days of sun.
 - **To run a camp longer, leave the engine idling**: the alternator carries the outlet, burning fuel.
 - **The outlet gives only what its devices ask.** It never fills a colony's batteries, and the vehicle draws nothing from that grid.
@@ -54,7 +54,7 @@ Every land vehicle has a **fridge bay**, a **house battery tray** and an **outle
 1. **Make the gear** (research **vehicle parts**): an **awning** at a tailoring bench and a **roof tent** at the vehicle parts
    bench. A **swag** is built like a bedroll (Architect, D'thorga, Motor pool). The game's own bedrolls count too.
 2. **Fit and load it.** From the fittings window, the awning goes on the vehicle's **side rail** and the roof tent on its **roof
-   mount**: every land vehicle has both. Uninstall the swags and load them into the cargo.
+   mount** (**tent mount** on the Pintle flatbed): every civilian land vehicle has both. Uninstall the swags and load them into the cargo.
 3. **Set up camp.** Select the parked vehicle and press **Set up camp**; hover over the button first to see on the ground where
    everything will go. A colonist does the work (construction). **Camp on the left/right** picks the side, as the driver sees it;
    if that side is blocked, the camp goes on the other.
@@ -84,7 +84,7 @@ Each is a fitting made from a kit at a tailoring bench, after **vehicle parts** 
 | **Fold-out camper**, compact (90 kg) or roomy (110 kg, comfier beds, slower to fit), from one kit | The Pintle flatbed's tent mount | A **closed canvas room** beside the trailer, five cells out and six along, with **two double beds** and a walkway |
 
 - **The side rail takes one of** the awning, the side fly, the walled awning or the rear tent; **the roof mount one of** the roof tent,
-  the rear tent or (on the flatbed) the fold-out camper.
+  the rear tent or, on the flatbed's tent mount, the fold-out camper.
 - **Military vehicles have no side rail, roof mount, stereo slot or sleeper berth**: a tank, an APC or the HEMTT is no camper. A vehicle
   armed only by upgrade (the L-ATV, the MaxxPro, the Humvee, our trucks with gun kits) keeps them; its Systems tab shows its class.
 - **A closed tent is a real room**: beds inside are indoors, and the wind and rain stay out. **Swags and gear are set out inside it
@@ -145,7 +145,7 @@ tank bay**. It holds **120 litres**.
 - **To fill it, park beside plumbing or a water bowser with the engine off.** It never fills by itself. A message, and the Fleet
   board, say when it is down to a quarter.
 - **Washing at camp:** uninstall a Dubs **basin** and **simple shower** into the cargo with the camp gear. The camp sets them out
-  and pipes them to the tank. A shower takes **65 litres** and is cold (no hot water tank at camp).
+  and pipes them to the tank. A shower takes **65 litres**, as Dubs' own does, and is cold (no hot water tank at camp).
 
 ### Camp lights
 
@@ -227,7 +227,8 @@ caravans).
 - **Food in a towed trailer is eaten** once the caravan's own packs run out, and it **counts in the caravan's days of food**, on the
   world map and in the window for forming a caravan.
 - **Water in any tank is drunk and washed with** (with Dubs Bad Hygiene): a water bowser, the shower trailer, the Billy's tank, a crew
-  water tank. A drink is 1.5 litres; a wash 5; a shower 20 when the shower trailer is along, **hot only while its water heater has
+  water tank. A drink is 1.5 litres; a wash 5; a shower 20 when the shower trailer is along (a quick one, not the 65 of a shower
+  at camp), **hot only while its water heater has
   chemfuel** (a quarter of a unit a shower).
 - **Cooking on the road:** the **Billy** field kitchen or a packed **kitchen box** cooks at night from the raw food the caravan carries,
   trailers included. Driving through the night, it cooks on the move; switch on **Meal halts** on the caravan for an hour's stop

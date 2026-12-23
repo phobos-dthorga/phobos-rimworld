@@ -57,7 +57,7 @@ a short stop. The fuel line and the reach count the cans. World map only. Aircra
 
 - **Spread grit** (a Talus in winter, with stone aboard): 2 chunks a snowy tile, and that tile is **easier going for every convoy of
   yours for five days**.
-- **Heavy vehicles bog on soft ground** (Camps, on) turns bogging off.
+- **Heavy vehicles bog on soft ground** (Vehicle Systems settings, Cabs, camps and caravans; on) turns bogging off.
 
 ### Ambushes
 
@@ -73,7 +73,8 @@ a short stop. The fuel line and the reach count the cans. World map only. Aircra
 - **If a chance fails, the ambush goes ahead.** A convoy with a vehicle that cannot move can only fight or pay.
 - **With D'thorga Signals and Society**, both chances are **10 points better** when home is in radio reach, and **10 more** when home sees
   the road through a [road camera](radio-convoys.md#road-cameras). None goes over 90%.
-- **A convoy at a halt or camped** is caught standing and fights. **Choose how to meet an ambush** (Camps, on) turns the choice off.
+- **A convoy at a halt or camped** is caught standing and fights. **Choose how to meet an ambush** (on the same page, on) turns the
+  choice off.
 
 ## Depots
 
@@ -83,7 +84,7 @@ a short stop. The fuel line and the reach count the cans. World map only. Aircra
    the cargo. **Keep one vehicle to drive on**; riders of those left behind walk.
 2. Later, a convoy there can **Leave and take** cargo, **Refuel from the depot**, or **Hook up from the depot** (a trailer straight
    onto a free hitch).
-3. **Aircraft refuel there by themselves** with **Refuel from cargo on the way** on, below half a tank.
+3. **Aircraft refuel there by themselves** with **Refuel *aircraft* from cargo** on, below half a tank.
 4. **To take the vehicles back, right-click the depot with a caravan and visit it.**
 
 | Time works on it | When |

@@ -29,7 +29,7 @@ would suit **each of your boats on this map**.
 | Signal mast (upgrade) | 24 hours | Complex furniture | Warns the whole colony when a gale is due, naming the coasters you know of out on its waters |
 | Powered display (upgrade) | 2 days | Microelectronics, and 60 W of power | Warns of a gale too. Without power it is dark and reads 12 hours |
 
-- **The sea does not slow or harm boats yet.**
+- **The sea does not slow or harm your own boats yet.** Others' wait it out, turn back or are caught out in it.
 - **The waves follow the wind of the last 12 hours**, so a storm builds, travels and passes. Land to windward shelters the water, and a lake
   never gets very rough.
 

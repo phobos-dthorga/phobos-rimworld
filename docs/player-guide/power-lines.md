@@ -62,9 +62,9 @@ for it. [Back to the guide](README.md).
 | **5,000 W** | 4,540 W | 3,310 W | 4,880 W | 4,430 W |
 | **20,000 W** | 14,190 W | 6,570 W | 18,140 W | 13,230 W |
 
-**The ELF aerial wire** (D'thorga Signals and Society) is a third choice, for an ELF transmitter's aerial. A second cable on the same poles carries power as well as aluminium wire does. Each tile takes 130 steel and 20 wood, and every fifth a component.
+**The ELF aerial wire** (D'thorga Signals and Society) is a third choice, for an ELF transmitter's aerial. It is one wire that carries two cables on its poles: the aerial, and one that carries power as well as aluminium wire does. Each tile takes 130 steel and 20 wood, and every fifth a component.
 
-- **Only one wire fits between two tiles.** A new line planned along an old one keeps the wire that is there. Any of the three carries power, and any of them serves as the aerial.
+- **Only one of the three wires fits between two tiles.** A new line planned along an old one keeps the wire that is there. Any of the three carries power, and any of them serves as the aerial.
 - **Twice the power loses about four times as much.** Twice the distance loses twice as much.
 - **No place is brought more than the wire can give it without losing more than half.** Over 10 tiles of steel that is 24,000 W, over 50 tiles about 4,900 W.
 - **If there is not enough for all**: towns that pay come first, then far places, then your own homes that take power. Among those of a kind, the nearer is served first.

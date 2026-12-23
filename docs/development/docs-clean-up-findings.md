@@ -1,6 +1,6 @@
 # Lines that looked wrong in the documentation clean-up of 23 Dec 2026
 
-**Status (23 Dec 2026):** a work list; checked against the code row by row since, and a row leaves when it is dealt with. 75 rows.
+**Status (23 Dec 2026):** a work list; checked against the code row by row since, and a row leaves when it is dealt with. 59 rows.
 
 While the pages were tightened ([the clean-up](docs-clean-up.md)), these places were noticed where a page disagrees with itself or
 with another page, or says something a reader could not follow. Each was left exactly as written.
@@ -12,24 +12,12 @@ with another page, or says something a reader could not follow. Each was left ex
 - **Pages named without a folder are chapters of `docs/player-guide/`.** Section names are as they stood before the clean-up; a
   few moved inside their page.
 
-## Player guide (38)
+## Player guide (22)
 
 | Page | Where | What looks wrong |
 | --- | --- | --- |
 | `submarines.md` | Opening; Read this first | The first gotcha says the Fathom is set aside and not on the build menu; the next two say to research and build it. The opening never names D'thorga Submarines or the strategic submarine, though half the page is hers |
 | `submarines.md` | Her tubes | "the measuring hull" is named once and never explained |
-| `harbour.md` | The harbour board | "The sea does not slow or harm boats yet" against Passage by sea (the skipper waits out a sea above 2.5 m), Sea forecasts (a coaster caught out loses a quarter of her cargo) and Ships that call (a boat turns back) |
-| `aircraft-and-sling-loads.md` | Hulls, packed buildings, stacks and cargo nets | "Do not release a hull in flight: it breaks up" against the last bullet: these loads, let go in flight, fall as a depot a caravan can collect from |
-| `journeys.md`, `aircraft-and-sling-loads.md` | Depots step 3; Refuelling on the way | **Refuel from cargo on the way** in one, **Refuel *aircraft* from cargo** in the other |
-| `journeys.md`, `vehicles-on-the-road.md` | Settings | Three settings are placed under "Camps" (**Heavy vehicles bog on soft ground**, **Choose how to meet an ambush**, **Trailers on wrecked gear crawl**): possibly the wrong settings page |
-| `computers.md` | Jobs and research help (persona core) | "Making it rarer ... and the research itself" does not say which research: the **Persona restraints** project, or a colonist at the core |
-| `computers.md` | The same | "**Calling mechanoids** through the radio, or **escaping** through it: the core is then dead" does not say whether the core also dies after calling mechanoids |
-| `patches-aircraft.md` | Gotchas; Hovering onto its pad; Sorties | The gotcha says a Harrier "takes off only from a beacon runway"; hovering has it hover onto a pad, and Sorties offers "land" on an open map |
-| `patches-aircraft.md` | Sorties | The line "Read from the code, not seen in play" was taken out under the no-"untested" rule: say if it should come back |
-| `power-lines.md` | Which wire | The ELF aerial wire has "a second cable on the same poles"; the next bullet says "Only one wire fits between two tiles" |
-| `radio.md` | Gotchas; Channels, and the station's tabs | The message is **Radio: net busy** in one, **net busy** in the other |
-| `radio-convoys.md` | Calling a loop vehicle for a load | "with 4 or more loose stacks it gathers round them" reads as a broken sentence |
-| `weather.md` | The station's page | "The frost calendar (from D'thorga Framework 0.591.0)" carries a version a reader does not need |
 | `vehicle-systems.md` | Gotcha 3; When the charging fails; Headlights and work lamps | The gotcha says a parked vehicle switches lights, radios and comforts off before the battery is too low to start; later sections say "With the engine stopped nothing is switched off" and lights left on all night can flatten it |
 | `vehicle-systems.md` | What wears out and what fixes it | The table names "the **cold fuel** setting"; elsewhere it is **Fuel thickens in deep cold** |
 | `vehicle-systems.md` | The three tabs | Says three tabs of ours, but the page also describes **Schematic**, **Logbook** and Fittings tabs |
@@ -41,10 +29,6 @@ with another page, or says something a reader could not follow. Each was left ex
 | `getting-started.md` | Removing a mod | The table has no row for **D'thorga Farming** or **D'thorga Submarines**, though "What each mod needs" lists both |
 | `getting-started.md` | Research | The **D'thorga: Submarines** tab is "set aside for now", while the needs table lists D'thorga Submarines as a mod |
 | `getting-started.md` | Removing a mod, D'thorga Framework | "whatever is left in them goes with the mod" does not say which of the listed things it covers; the tightened page reads it as steps 1 to 5 |
-| `camping.md` | Camping | The flatbed's mount is **tent mount** in the tents table and **roof mount** in two bullets |
-| `camping.md` | Settings | The settings page is "Cabs, camps and caravans" in two places and "Vehicle Systems settings, Camps" in two others |
-| `camping.md` | Camping | "every land vehicle has" a side rail and a roof mount, yet military vehicles have neither |
-| `camping.md` | Crew water tank; Food and water | A shower is **65 litres** at camp and **20** on the road with the shower trailer; the page does not say why |
 | `help-from-other-factions.md` | A supply drop from an ally | The link reads "aircraft and sling loads" but points to `air-drops-and-rescue.md` |
 | `help-from-other-factions.md` | Meeting a raid on the road | **Enemies plan their raids** is called the default, but has no row in the page's settings table |
 | `farming.md` | Read this first | "Build it away from bedrooms, or with a wall between" sits under the pulp vat's plumbing, but reads as the wood chipper's noise advice |

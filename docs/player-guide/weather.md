@@ -83,7 +83,7 @@ Open it by the card, or select an instrument and press **Forecast**.
 - **The glass**: a dial with the outlook (fair, changing or stormy) and the hours in which the weather changes next. That stretch of hours is always true, unless something nobody could see hurries it.
 - **The bands**: how likely each sky is, hour by hour. A wide blue band at four tomorrow afternoon is likely rain then. Rest the mouse on an hour for its figures.
 - **The temperature to come**, with the part below freezing in blue. Your own crops' limits are in the frost warning.
-- **The frost calendar** (from D'thorga Framework 0.591.0): when killing frost usually ends and returns at this home, as dates, how many days that
+- **The frost calendar**: when killing frost usually ends and returns at this home, as dates, how many days that
   leaves to grow in the open, and this year's frosts against it. See [the frost calendar](#the-frost-calendar) below. With D'thorga Signals and Society's
   living economy on, its **Almanac** button opens the Ledger's Almanac page.
 - **The last 30 days**: a bar for the chance it gave the evening before, with what came under each, and how often it was right. **This is how you learn what it is worth.**

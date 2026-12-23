@@ -141,7 +141,7 @@ The game picks the fastest band that heavy rain does not cut. **Change band...**
 
 ## Calling a loop vehicle for a load
 
-**A colonist with a hand-held calls the nearest loop vehicle with a loading grab** when they are at least **60 cells** from its drop-off with **4 or more loose stacks** it gathers round them.
+**A colonist with a hand-held calls the nearest loop vehicle with a loading grab** when they are at least **60 cells** from its drop-off and **4 or more loose stacks** of what it gathers lie round them.
 
 - It finishes at its stop, comes, loads, and goes back to its loop.
 - Once a day for each colonist.

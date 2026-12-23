@@ -241,12 +241,12 @@ with the load on**.
 ### Hulls, packed buildings, stacks and cargo nets
 
 - **A destroyed vehicle's hull**: **Lift with the sling** and click it. Set down at home, take it apart for parts. It weighs what the
-  vehicle did empty. **Do not release a hull in flight**: it breaks up.
+  vehicle did empty. **Do not release a hull in flight on the world map**: it breaks up and nothing is left.
 - **A packed building, or one stack of anything**, by its weight.
 - **A cargo net** for many stacks (Motor pool, after turbines: 60 cloth, 20 steel, 2 by 2). Set what it holds and haulers fill it; the
   sling takes the net and **everything in it**, let out onto its cells where it is set down. It can be uninstalled and carried folded.
-- **The crew hooks these up at once**, on take-off or from a hover. **On a round, the sling works by itself.** Let go in flight, they
-  fall as a depot a caravan can collect from.
+- **The crew hooks these up at once**, on take-off or from a hover. **On a round, the sling works by itself.** Let go in flight, all
+  but a hull fall as a depot a caravan can collect from.
 
 **Each part is a setting** under **Sling loads**: hot days, ground crew, weather, slower flight, release and drops.
 

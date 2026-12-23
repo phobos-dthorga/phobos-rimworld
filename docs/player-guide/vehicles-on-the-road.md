@@ -152,7 +152,7 @@ Any land vehicle can tow a trailer such as the [Pintle flatbed](trailers.md#pint
   the axles.
 - **A towing or towed vehicle cannot be slung**, and **a set-up trailer or vehicle cannot be hitched**.
 - **A trailer on wrecked gear can still be towed**, after a warning: the vehicle crawls at a quarter of its speed and the gear wears
-  further. **Trailers on wrecked gear crawl** (Camps, on) turns the crawl off.
+  further. **Trailers on wrecked gear crawl** (Vehicle Systems settings, Cabs, camps and caravans; on) turns the crawl off.
 
 ## Recovering a stuck vehicle
 

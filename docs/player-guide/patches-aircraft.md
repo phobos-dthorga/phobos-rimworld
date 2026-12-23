@@ -9,7 +9,7 @@ bombs and missiles cost what they weigh under Combat Extended.** [Back to Patche
 - **Finish or cancel an aircraft frame before installing a version that changes its cost**: a frame keeps what was delivered, then
   asks for the new list.
 - **Avionics, hydraulics or wiring below about 35% ground a jet.** Repair them; the launch and sortie buttons say which.
-- **Don't land a Harrier on a sortie map**: it takes off only from a beacon runway.
+- **Don't land a Harrier on a sortie map**: it can come down on a pad, but takes off only from a beacon runway.
 - **Under Combat Extended, make the bomb cases and seeker heads first**, and allow the cases in any bay hoppers that took heavy castings.
 - **Incendiary and smoke fills burn**: keep a store of them away from heat.
 
@@ -57,7 +57,6 @@ weapon.** If that kind runs out, a part-full magazine waits.
 **A Harrier too heavy to hover in the day's heat will not hover onto its pad.**
 
 - The button says why.
-- An automatic return home uses a runway.
 - A landing that runs out of injection water is called off.
 - D'thorga Framework's setting **When an aircraft is too heavy or too hot to lift off, hover onto its pad or land at a journey's end**
   chooses: use the runway (the default), allow it at a cost to the engine, or warn only

@@ -223,7 +223,7 @@ It is about 50 degrees wide, and does not see over the horizon: height helps mor
 
 **Radios share channels by taking turns, five to a channel.** The desk has one channel and the terminal four.
 
-- **At a full station**, a colonist reads **net busy** and misses the good mood. Build a second station, or fit the second set.
+- **At a full station**, a colonist reads **Radio: net busy** and misses the good mood. Build a second station, or fit the second set.
 - **Urgent calls push in**: a call for help or a sighting takes a channel from people who are only chatting.
 - **Driving a vehicle by radio holds a channel**, and needs a colonist with **Remote operation** at the station, one for every two vehicles
   ([driven from a station](convoys-and-remote.md#driven-from-a-station)).
