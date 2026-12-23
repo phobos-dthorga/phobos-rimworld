@@ -407,6 +407,14 @@ public sealed class GroundTrafficTargets : IRadarTargetSource
 
     public void Collect(List<RadarTarget> into)
     {
+        // Radio 0.546.0 (docs/development/raid-warnings.md, RH12 and RH13): raiders on the road too, by the same sum, so a scope and a warning agree. Their label is
+        // the column's own, which names nobody until the colony knows them.
+        foreach (WorldObject_PhobosRaidColumn column in RaidColumns.OnRoad())
+            if (column.Tile.Valid)
+                into.Add(new RadarTarget(column, column.Tile, HeightMetres, OnFootSquareMetres, column.Faction, column.Label, RadarContactKind.Ground, Transponder: false)
+                {
+                    Unknown = "PhobosRadioGround_RadarUnknown".Translate().Resolve(), At = column.DrawPos,
+                });
         if (GameComponent_PhobosGroundTraffic.Current is not { Parties.Count: > 0 } traffic) return;
         foreach (WorldObject_PhobosRoadTraveller party in traffic.Parties)
         {

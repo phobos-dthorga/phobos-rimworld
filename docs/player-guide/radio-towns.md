@@ -326,7 +326,7 @@ Settings: **Traders call ahead by radio**, on; **Traders ask for help on the roa
 
 **Neighbours with no radio, or out of reach, still help, more slowly and in person.** A repeater that brings them into reach is quicker and surer.
 
-- **Raids**: about one time in three, visitors, or a town within 8 tiles, saw the raiders coming and warn you. Setting: **Travellers and neighbours warn of raids in person** (on).
+- **Raids**: about one time in three, visitors, or a town within 8 tiles, saw the raiders coming and warn you an hour and a half ahead. Setting: **Travellers and neighbours warn of raids in person** (on).
 - **News**: traders, visitors and travellers tell it, and warn of a hostile town close by. It goes in the Log.
 - **Pen friends**: a colonist who gets on with a visitor gets a **letter** with their people's next caravan (**+3**), or the **friend in person** (**+5**).
 - **Ask a caravan to send another**: select a colonist and **right-click the trader**. An ally, 15 goodwill, about two days.

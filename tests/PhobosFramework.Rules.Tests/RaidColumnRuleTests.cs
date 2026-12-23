@@ -7,11 +7,13 @@ namespace Phobos.Framework.Rules.Tests;
 public class RaidColumnRuleTests
 {
     [Theory]
-    [InlineData(18.0, 0.125, 40, 3)]   // three hours' walk, 2.25 tiles: a part counts as one
+    [InlineData(18.0, 0.125, 40, 2)]   // three hours' walk, 2.25 tiles: a part counts as one, and the last step is into the colony
     [InlineData(18.0, 0.125, 2, 2)]    // the town is nearer than that: it is only just setting out
     [InlineData(18.0, 0.01, 40, 1)]    // nearly here
     [InlineData(18.0, 0.0, 40, 1)]
-    [InlineData(18.0, 1.0, 40, 18)]
+    [InlineData(18.0, 1.0, 40, 17)]
+    [InlineData(18.0, 1.0, 17, 17)]
+    [InlineData(18.0, 5.0, 17, 17)]
     [InlineData(18.0, 0.125, 0, 0)]    // no way between them
     public void It_is_as_far_out_as_it_walks_in_the_time_left(double tilesPerDay, double days, int way, int steps) =>
         Assert.Equal(steps, RaidColumnRule.Steps(tilesPerDay, days, way));

@@ -168,6 +168,10 @@ Click empty ground to bring it to the middle, or drag the map. It then stays whe
   <PhobosRadioTrust_RaidWarning>{TOWN}, who trust you by your letters, send word at once: raiders of {FACTION} have set out near them, bound for {COLONY}.
 
 They should be there in about {TIME}.</PhobosRadioTrust_RaidWarning>
+  <!-- Radio 0.546.0. Agent-authored, for the owner's review. -->
+  <PhobosRadioTrust_RaidWarningPassing>{TOWN}, who trust you by your letters, send word at once: raiders of {FACTION} are walking past them, bound for {COLONY}.
+
+They should be there in about {TIME}.</PhobosRadioTrust_RaidWarningPassing>
   <!-- Towns that write truly, and answers that change them (Radio 0.269.0; docs/development/radio-mail-answers.md, MA17 to MA20). -->
   <PhobosRadioTownLetter_Subject>{TOWN} writes</PhobosRadioTownLetter_Subject>
   <PhobosRadioTownLetter_Words>We wanted you to hear it from us. {WHAT}</PhobosRadioTownLetter_Words>

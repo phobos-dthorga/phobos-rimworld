@@ -42,13 +42,6 @@ public class WorldRuleTests
     // Word of mouth, the rest of group G (Radio 0.81.0).
 
     [Theory]
-    [InlineData(3f, 3750)]
-    [InlineData(1f, 2500)]
-    [InlineData(0f, 2500)]
-    public void WordOnFootHoldsARaidHalfAsLongAsTheRadioAtLeastAnHour(float radioHours, int ticks) =>
-        Assert.Equal(ticks, WorldRule.WordOfMouthHoldTicks(radioHours, 2500));
-
-    [Theory]
     [InlineData(false, false, true)]
     [InlineData(false, true, true)]
     [InlineData(true, false, true)]

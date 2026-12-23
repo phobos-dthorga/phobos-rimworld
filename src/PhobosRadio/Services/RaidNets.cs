@@ -38,13 +38,32 @@ public static class RaidNets
     public static List<BandDef> BandsOf(IncidentParms parms)
     {
         var bands = new List<BandDef>();
-        if (RaidHomes.For(parms) is { } home)
-            foreach (PhobosTownRadioPartDef part in TownRadios.PartsOf(home))
-                if (!part.receiveOnly)
-                    foreach (BandDef band in part.bands)
-                        if (!band.Microwave && !bands.Contains(band)) bands.Add(band);
-        if (bands.Count == 0 && RadioRulesDef.Current.callOutBand is { } callOut) bands.Add(callOut);
+        foreach (PhobosTownRadioPartDef part in PartsOf(parms))
+            foreach (BandDef band in part.bands)
+                if (!band.Microwave && !bands.Contains(band)) bands.Add(band);
+        // Radio 0.546.0 (RH16): with nothing but HF at home, they still talk to one another on the call-out band.
+        if (!bands.Exists(static band => band.path != BandPath.Hf) && RadioRulesDef.Current.callOutBand is { } callOut) bands.Add(callOut);
         return bands;
+    }
+
+    /// <summary>What of its home town's radios a raid has with it: what sends, and for people on foot nothing meant for aircraft or boats (Radio 0.546.0, RH16).</summary>
+    static IEnumerable<PhobosTownRadioPartDef> PartsOf(IncidentParms parms)
+    {
+        if (RaidHomes.For(parms) is not { } home) return Enumerable.Empty<PhobosTownRadioPartDef>();
+        bool onFoot = parms.raidArrivalMode is { walkIn: true };
+        return TownRadios.PartsOf(home).Where(part => !part.receiveOnly && (part.onFoot || !onFoot));
+    }
+
+    /// <summary>
+    /// The set a raid on foot talks by, for whoever listens (Radio 0.546.0; docs/development/raid-warnings.md, RH16): the rules' field set, on the bands its home town
+    /// works, so the net overheard is the net that is jammed. <paramref name="hf"/>: its HF set instead, heard by the sky from no known distance, or null where the town has none.
+    /// Both are as strong as a hand-held [A].
+    /// </summary>
+    internal static RadioEndpoint? SetOf(IncidentParms parms, bool hf)
+    {
+        if (RadioRulesDef.Current.fieldSet is not { } fieldSet) return null;
+        List<PhobosTownRadioPartDef> parts = PartsOf(parms).Where(part => hf ? part.bands.Exists(static band => band.path == BandPath.Hf) : part.Near).ToList();
+        return parts.Count > 0 ? TownRadios.Make(fieldSet, parts, people: -1) : hf ? null : SettlementRadios.EndFor(fieldSet);
     }
 
     /// <summary>Of these bands, those our jammers flying over the tile drown now.</summary>
@@ -82,33 +101,44 @@ public static class RaidNets
             if (!next.Valid) break;
             tile = next;
         }
-        if (tile == map.Tile) return false;
-        List<BandDef> bands = BandsOf(fi.parms);
+        if (tile == map.Tile || Drowned(fi.parms, map, faction, tile) is not { } jammed) return false;
+        RaidWarnings.Hold(fi, map, jammed);
+        return true;
+    }
+
+    /// <summary>
+    /// What our aircraft over this tile do to a raid's net there: a hold where every band of it is drowned, else null. Some bands drowned: they are heard moving to
+    /// the rest, told once. Shared by a raid with no way by land (<see cref="TryHold"/>) and one on its way on foot (<see cref="RaidWarnings"/>, RH5).
+    /// </summary>
+    internal static RaidWarned? Drowned(IncidentParms parms, Map map, Faction faction, PlanetTile tile)
+    {
+        if (!RadioMod.Settings.jammingReachesRadios || !EmitterList.AnyOverhead || !SettlementRadios.KeepsRadio(faction)) return null;
+        List<BandDef> bands = BandsOf(parms);
         List<BandDef> drowned = DrownedOver(tile, bands);
-        if (drowned.Count == 0) return false;
-        string town = RaidHomes.For(fi.parms)?.LabelCap ?? faction.Name;
+        if (drowned.Count == 0) return null;
+        string town = RaidHomes.For(parms)?.LabelCap ?? faction.Name;
         if (drowned.Count < bands.Count)
         {
-            if (told.TryGetValue(fi.parms, out _)) return false;
-            told.Add(fi.parms, fi.parms);
+            if (told.TryGetValue(parms, out _)) return null;
+            told.Add(parms, parms);
             string left = Jammers.BandNames(bands.Where(band => !drowned.Contains(band)));
             Messages.Message("PhobosRaidNet_Switched".Translate(faction.Name.Named("FACTION"), town.Named("TOWN"), Jammers.BandNames(drowned).Named("FROM"),
                 left.Named("TO")), new LookTargets(map.Parent), MessageTypeDefOf.NeutralEvent);
             if (Seen.Wants("radio.raid-net-switched", null)) Seen.Note("radio.raid-net-switched", null, faction.Name + ": " + left);
-            return false;
+            return null;
         }
-        int delay = Mathf.RoundToInt(rules.jammedRaidHoldHours * GenDate.TicksPerHour);
-        int fireTick = Find.TickManager.TicksGame + delay;
-        Find.Storyteller.incidentQueue.Add(fi.def, fireTick, fi.parms, GenDate.TicksPerDay);
-        RaidHolds.MarkHeld(fi, fireTick, known: true);
-        string text = "PhobosRaidNet_JammedText".Translate(faction.Name.Named("FACTION"), town.Named("TOWN"), Jammers.BandNames(drowned).Named("BANDS"),
-            RadarWarning.CompassOf(bearing).Named("BEARING"), delay.ToStringTicksToPeriod().Named("TIME"), map.Parent.LabelCap.Named("COLONY")).Resolve();
-        Find.LetterStack.ReceiveLetter("PhobosRaidNet_JammedLabel".Translate(), text, LetterDefOf.ThreatSmall, new LookTargets(map.Parent));
-        RadioLog.Add(RadioLogKind.Diplomacy, text);
-        if (Seen.Wants("radio.raid-net-jammed", null))
-            Seen.Note("radio.raid-net-jammed", null, faction.Name + ", " + Jammers.BandNames(drowned), null,
-                new[] { new KeyValuePair<string, double>("hours", rules.jammedRaidHoldHours) });
-        return true;
+        float hours = RadioRulesDef.Current.jammedRaidHoldHours;
+        string bandNames = Jammers.BandNames(drowned);
+        return new RaidWarned("jamming", hours, RaidTells.Whose | RaidTells.Side, "PhobosRaidNet_JammedLabel".Translate(),
+            time => "PhobosRaidNet_JammedText".Translate(faction.Name.Named("FACTION"), town.Named("TOWN"), bandNames.Named("BANDS"),
+                RadarWarning.CompassOf(RadarWarning.BearingOf(map, parms, out _)).Named("BEARING"), time, map.Parent.LabelCap.Named("COLONY")).Resolve())
+        {
+            Noted = _ =>
+            {
+                if (Seen.Wants("radio.raid-net-jammed", null))
+                    Seen.Note("radio.raid-net-jammed", null, faction.Name + ", " + bandNames, null, new[] { new KeyValuePair<string, double>("hours", hours) });
+            },
+        };
     }
 
     /// <summary>

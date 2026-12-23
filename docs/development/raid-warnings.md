@@ -1,9 +1,10 @@
 # How long a raid warning lasts (23 Dec 2026)
 
-**Status (23 Dec 2026):** design only, slice `fa-s10`; nothing is built. The owner answered its first three cards the same day and asked for a wider balance
+**Status (23 Dec 2026):** slice `fa-s10` is **built** in D'thorga Signals and Society 0.546.0 and D'thorga Framework 0.865.0, on the owner's go of the same day (by card):
+[as built](#as-built) says how, and what the agent chose on the way. The rest of this record is the design as it stood before. The owner answered its first three cards the same day and asked for a wider balance
 ([their words](#what-the-owner-answered)), so [every source has been counted](#every-source-counted) and rows RH12 to RH18 added. The first step, how far a
-hand-held is really heard, [is worked out](#how-far-a-hand-held-is-heard): 6 and 12 hours hold. It waits for
-[three new cards](#the-cards) and the owner's go. It comes from the owner's answer to card `fa-s5-notice`.
+hand-held is really heard, [is worked out](#how-far-a-hand-held-is-heard): 6 and 12 hours hold. The three cards
+that raised [are answered](#the-cards) too. It comes from the owner's answer to card `fa-s5-notice`.
 
 Labels: **[O]** the owner's words or choice, **[A]** the agent's proposal, for the owner to revise, **[C]** checked in our code, **[M]** measured in
 the owner's save, **[I]** the agent's inference.
@@ -210,15 +211,57 @@ flowchart LR
   `MastFittings.WithGenerators`; and `TownEars`' search for a way home and a listener split out for both, never copied. It is asked once a raid, not each hour.
 - **What a next game would need**: a pace, a way, and each source's reach and most. The sum is game-free.
 
+## As built
+
+23 Dec 2026, in D'thorga Signals and Society 0.546.0 and D'thorga Framework 0.865.0. All of RH1 to RH18 [C].
+
+**How it works.** When the storyteller sends a raid that walks in by land from its town, each source is asked once how far out along that very way it would first
+know of them. It gives the walk from there, up to its own most. The longest holds the raid, once; hours are never added together. What the others know goes in the same letter.
+
+| Part | Where |
+| --- | --- |
+| The sum: places on the way, the walk from one, how far out to look | `src/PhobosFramework/Rules/RaidWarningRule.cs`, game-free, with its tests |
+| The way, the pace, and the column a held raid became | `src/PhobosFramework/WorldMap/RaidColumns.cs` (`WayOf`, `TilesPerHour`, `ColumnOf`) |
+| Every source asked, and the one letter | `src/PhobosRadio/Services/RaidWarnings.cs` |
+| People beside the way (`IRaidPicketSource`) | Halted caravans in the core, radar trucks in `src/PhobosRadio.Vehicles/CarriedRadarLink.cs` |
+| Every most and reach | `RadioRulesDef`, in `Rules.xml` |
+
+- **Places are counted from the colony**: 1 is the tile beside it, and the last step into the colony counts as a tile walked. The Framework's column now counts that step too, so the time a
+  letter gives and the column on the world map agree.
+- **Two sources that give the same hours**: the one asked first speaks. They are asked in this order: our jamming, listening posts, this home's radios, other homes, pickets, radars, towns
+  by letter, an ally, word of mouth. The rest is told as extra lines.
+- **Raids by air, by drop pod, by water, or with no way by land** keep the holds they had.
+
+**What the agent chose** [A], for the owner to revise:
+
+- **Overhearing at home is one-way now**: only their set and our ears count, as at a listening post. A poor line still gives the old two hours.
+- **Another home of ours warns only when it makes out the words**, has somebody listening, and can get word here by radio.
+- **People beside the way have no switch.** The player put them there. A caravan resting for the night counts as one.
+- **An ally is asked only where the call would be the first word**, as somebody has to take it.
+- **Word of mouth is asked only when nothing else has warned**, so its one time in three never shortens anything.
+- **A trusted town beside their way warns even when it is far from the raiders' own town.** The old 30 tiles hold for one that only sees them set out.
+- **A column on the world map is a radar target**, as other walkers on the road are.
+
+**Settings**: none new. "Radar warns of drop and air raids" is now named **Radar warns of raids**, as it covers both; its saved name and its default are unchanged.
+
+**Saves**: nothing new.
+
+**Cost**: once for each such raid and nothing in between: a radio sum for each station at up to 5 places, for each other home and post at up to 10, a few distances for the rest, and a
+search for a way home only for what heard them. It has not been measured in a recording; a raid is sent too seldom for one to be likely to catch it.
+
+**For trying it**: the dev action **Raids: send one on foot past every warning** sends one and says what each source gave.
+
+**Test rows**: 3004 to 3009.
+
 ## The cards
 
-| Card | Question | The agent's lean |
+| Card | Question | The agent's lean, and the owner's answer [O], 23 Dec 2026 |
 | --- | --- | --- |
-| `rh-balance` | With every source counted, are these the right hours? | Yes, as in the table |
-| `rh-ground-radar` | Should radars at home see raiders who walk in? | Yes, with the moving-target filter |
-| `rh-pickets` | Should our own people or a radar truck beside their way warn home? | Yes, up to 6 hours |
+| `rh-balance` | With every source counted, are these the right hours? | **Yes, these hours**: the table as it stands |
+| `rh-ground-radar` | Should radars at home see raiders who walk in? | **Yes, with the moving-target filter** |
+| `rh-pickets` | Should our own people or a radar truck beside their way warn home? | **Yes, both, up to 6 hours** |
 
-`rh-ladder`, `rh-most` and `rh-friends` are answered: [their words](#what-the-owner-answered). `rh-ground-radar` is asked because the owner's card of 28 Nov 2026 kept
+`rh-ladder`, `rh-most` and `rh-friends` are answered: [their words](#what-the-owner-answered). `rh-ground-radar` was asked because the owner's card of 28 Nov 2026 kept
 radar's warnings to raids by air (RD7 in [radar and air defence](radar-and-air-defence.md)).
 
 ## Limits and unknowns

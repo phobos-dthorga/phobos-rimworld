@@ -286,6 +286,14 @@
     <fieldSet>PhobosRadio_HandheldVHF</fieldSet>
     <overheardRaidTiles>3</overheardRaidTiles>
     <overheardRaidHours>2</overheardRaidHours>
+    <!-- How long raiders on foot are warned of, at most, by each source (hours); docs/development/raid-warnings.md. Friends warn from where the raiders pass within raidFriendTiles of a town of theirs. -->
+    <raidFriendTiles>8</raidFriendTiles>
+    <raidFriendMostHours>6</raidFriendMostHours>
+    <raidRadioMostHours>6</raidRadioMostHours>
+    <raidPostMostHours>12</raidPostMostHours>
+    <raidFootRadarMostHours>4</raidFootRadarMostHours>
+    <raidPicketMostHours>6</raidPicketMostHours>
+    <wordOfMouthRaidHours>1.5</wordOfMouthRaidHours>
     <!-- NR9 (Radio 0.339.0): a trader caravan calls ahead from this many tiles out, this many hours before it comes [authored]. -->
     <traderCallTiles>3</traderCallTiles>
     <traderCallHours>3</traderCallHours>

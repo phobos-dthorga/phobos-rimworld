@@ -249,6 +249,9 @@ The owner's cards are 11 to 14 in [the cards as put](#the-cards-as-put).
 
 ## Relays
 
+**Leaned on by the warnings of raids on foot** ([RH3, RH4 and RH13](raid-warnings.md#as-built), built in Radio 0.546.0): a listening post, another home, a halted
+caravan and a radar truck each get their word home through the repeaters, by the one search the listening post had (`TownEars.CarriesHome`). It needs nothing new of them.
+
 **Leaned on by the submarine's signals** ([VL18](submarine-signals.md#part-four-the-other-side-and-the-boat-sb44-to-sb46), design only,
 15 Dec 2026): a repeater in the air re-sends a VLF station's broadcast from a circling aircraft with a trailed wire, built on the flying
 repeater. It needs one new thing of them: a VLF fitting with its own mode.

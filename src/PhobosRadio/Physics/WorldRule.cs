@@ -54,8 +54,6 @@ public static class WorldRule
 
     /// <summary>A raid is warned of by word of mouth this share of the time, when someone could have seen it (RN45).</summary>
     public const float WordOfMouthWarnChance = 1f / 3f;
-    /// <summary>A raid warned of by word of mouth is held this share of the radio's warning: word on foot comes later.</summary>
-    public const float WordOfMouthWarnShare = 0.5f;
     /// <summary>A runner comes from a settlement within this many tiles of the colony (RN46).</summary>
     public const int RunnerTiles = 12;
     /// <summary>A runner's request may be answered within this many ticks: ten days.</summary>
@@ -68,10 +66,6 @@ public static class WorldRule
     public const int PenFriendOpinion = 20;
     /// <summary>A visitor with Medicine at this level or more may be asked to advise the colony's doctors (RN49).</summary>
     public const int HealerSkill = 6;
-
-    /// <summary>How long a raid warned of by word of mouth is held, in ticks: a share of the radio's warning, at least an hour.</summary>
-    public static int WordOfMouthHoldTicks(float radioWarningHours, int ticksPerHour) =>
-        Math.Max(ticksPerHour, (int)Math.Round(radioWarningHours * WordOfMouthWarnShare * ticksPerHour));
 
     /// <summary>Whether word of mouth stands in for the radio with a faction: when it keeps no radio, or none of the colony's stations reaches it.</summary>
     public static bool ByWordOfMouth(bool keepsRadio, bool inRadioReach) => !keepsRadio || !inRadioReach;

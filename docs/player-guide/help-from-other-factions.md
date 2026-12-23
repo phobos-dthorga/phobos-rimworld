@@ -192,6 +192,27 @@ savage tribes) and raids with no town keep their letter as it was.
   none lost, or is still under way.
 - **Nothing about the raid itself changes**: its cause is only told. Giving a town back, or the year running out on a wrong, ends that cause.
 
+## Who warns you of a raid on foot
+
+**Everything you have that could know of them is asked, and the longest warning counts.** What the others know is added to the same letter: a radar's count, a radio's
+name for them.
+
+| Who knows of them | How long before they arrive | What you are told |
+| --- | --- | --- |
+| **Travellers or a near town**, one time in three | 1.5 hours | That they come |
+| **Your aircraft jamming** their radios on the way | 3 hours | Who, and from which side |
+| **An ally by radio, or a town that trusts you by letter** | 3 hours; **up to 6** if they walk within 8 tiles of a town of theirs | That they come; by letter, who |
+| **A radar with the moving-target filter** | [half an hour to 4](radar.md#raiders-on-foot) | How many, from which side |
+| **Your radios at home**, or at another colony of yours | On a good line up to 6; on a poor one 2 | Who, how many, from which side; on a poor line only that they come |
+| **Your own people on the way**: a caravan that has halted within a tile of it, or a truck with its ground surveillance mast up | Up to 6 | Everything |
+| **[A listening post](supply-network.md)** with the tall antenna | **Up to 12** | Everything |
+
+- **Your people on the way, a post and another colony need a way home by radio**, and somebody listening there.
+- **A better antenna earns its keep in a noisy home or behind hills.** A direction-finding array on a mast gives their side even on a poor line.
+- **Raiders with no radios, as most tribes, are never overheard.** Friends, people on the way and radar still see them.
+- **You know who they are from the start** when you had already heard that town gather for this very raid.
+- **Raids by air or drop pod** are [the radars' work](radar.md), as before.
+
 ## Meeting a raid on the road
 
 **A raid you were warned of that comes on foot from a town is on the world map while you wait for it.** With **Enemies plan their raids** on
@@ -201,8 +222,8 @@ savage tribes) and raids with no town keep their letter as it was.
   the raid is fought there, on a map of that place, not at home.
 - **Those you beat never arrive.** Beat them all, or leave too few for a raid, and the raid turns back. Their town has lost those people, as after any raid.
 - **You may leave the map before the end.** Those still standing go on to your colony, later by the time the fight took.
-- **The warning is short, often two or three hours**, so they are only two or three tiles away when you hear of them. A caravan already near home can reach them; one that
-  still has to pack seldom can.
+- **The longer the warning, the farther out they stand**: about three quarters of a tile for each hour. After two or three hours' warning only a caravan already near home
+  can reach them; [a listening post](#who-warns-you-of-a-raid-on-foot) gives time to pack one.
 - **You may not know who they are.** Where the warning did not say, they are grey "unknown raiders" until a caravan of yours is beside them.
 - **Vehicles may be with them** (with VehicleRaid Framework): their pane says how many land vehicles their town has.
 - **Not on the map**: raids nobody warned you of, those that come by air or drop pod, and those with no way by land from their town.

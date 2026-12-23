@@ -89,8 +89,8 @@
   <!-- Settings. -->
   <PhobosRadio_PageRadar>Radar</PhobosRadio_PageRadar>
   <PhobosRadio_SectionRadarWarning>Early warning</PhobosRadio_SectionRadarWarning>
-  <PhobosRadio_SettingRadarHoldsRaids>Radar warns of drop and air raids</PhobosRadio_SettingRadarHoldsRaids>
-  <PhobosRadio_SettingRadarHoldsRaidsDesc>When a radar sees a drop-pod or air raid coming, the raid arrives later, by how far out the radar saw it, and a letter warns of it. An ordinary radar gives up to 4 hours' warning, one that sees over the horizon up to a day's. Raids that walk in are not held. Off, raids arrive as usual and the radars still show what they see.</PhobosRadio_SettingRadarHoldsRaidsDesc>
+  <PhobosRadio_SettingRadarHoldsRaids>Radar warns of raids</PhobosRadio_SettingRadarHoldsRaids>
+  <PhobosRadio_SettingRadarHoldsRaidsDesc>When a radar sees a drop-pod or air raid coming, the raid arrives later, by how far out the radar saw it, and a letter warns of it. An ordinary radar gives up to 4 hours' warning, one that sees over the horizon up to a day's. A radar with the moving-target filter also warns of raids on foot: about half an hour to two hours on low ground, up to 4 from high ground. Off, raids arrive as usual and the radars still show what they see.</PhobosRadio_SettingRadarHoldsRaidsDesc>
   <!-- Slice 11 of the 6 Dec 2026 round (RMV9): carried radars heard. -->
   <PhobosRadio_SettingCarriedRadarHeard>Other factions hear our carried radars</PhobosRadio_SettingCarriedRadarHeard>
   <PhobosRadio_SettingCarriedRadarHeardDesc>A radar carried by one of your aircraft or vehicles is heard while it transmits by enemy radar sites within their own reach, where the horizon from its height allows and no high ground stands between. A site that hears it warns its faction's missile sites of that vehicle for a few hours, and a message says so. Its faction also sends an aircraft to look where it was heard: a vehicle still there when it comes is found, and stays marked for longer. Switch the radar to standby to stay quiet. An aircraft flying with nobody aboard is heard the same way while its radio is in touch with home, as it answers every order; told to go quiet, it only listens. It acts only with D'thorga Framework's enemy skies on. Off, nobody hears them.</PhobosRadio_SettingCarriedRadarHeardDesc>
@@ -102,7 +102,7 @@
 
   <!-- The radar slice of the upgrades (Radio 0.192.0; RU23 and RU26 to RU28). Agent-authored, for the owner's review. -->
   <PhobosRadar_TowerNote>Here: an aircraft coming in {HEIGHT} m up is seen {BEFORE} out without it, {AFTER} with it.</PhobosRadar_TowerNote>
-  <PhobosRadar_MovingTargetNote>Here: an aircraft only {HEIGHT} m up is seen {BEFORE} out without it, {AFTER} with it.</PhobosRadar_MovingTargetNote>
+  <PhobosRadar_MovingTargetNote>Here: an aircraft only {HEIGHT} m up is seen {BEFORE} out without it, {AFTER} with it. With it, it also warns of raiders on foot, from {FOOT} out.</PhobosRadar_MovingTargetNote>
   <PhobosRadar_HoppingNote>Jammed as it is now: it sees through to {BEFORE} without it, {AFTER} with it.</PhobosRadar_HoppingNote>
   <PhobosRadarNet_WatchAlarm>The radar console's bell woke {NAME}: something in the sky the radars don't know, and nobody watching.</PhobosRadarNet_WatchAlarm>
   <PhobosRadar_ScopePassive>Listening by others' broadcasts: {COUNT} here.</PhobosRadar_ScopePassive>

@@ -65,6 +65,8 @@
 
   <PhobosRadioNews_RaidWarningLabel>Raid warning by radio</PhobosRadioNews_RaidWarningLabel>
   <PhobosRadioNews_RaidWarning>{FACTION} calls from {SETTLEMENT}: raiders are heading for {COLONY}. They should arrive in about {TIME}. Get ready.</PhobosRadioNews_RaidWarning>
+  <!-- Raiders on foot who pass a town of the caller's (Radio 0.546.0). Agent-authored, for the owner's review. -->
+  <PhobosRadioNews_RaidWarningPassing>{FACTION} calls from {SETTLEMENT}: raiders on foot are passing a town of theirs, heading for {COLONY}. They should arrive in about {TIME}. Get ready.</PhobosRadioNews_RaidWarningPassing>
 
   <!-- Favours owed (Radio 0.159.0). Agent-authored, for the owner's review. -->
   <PhobosRadioFavour_LetterNote>{FACTION} can hardly think better of us than it does. Goodwill there is no room for is not lost: every {WORTH} of it is a favour owed to us: a trader caravan sent for nothing when we ask, or part of the price of something else they send.</PhobosRadioFavour_LetterNote>
@@ -85,7 +87,7 @@
   <PhobosRadioLog_FactionCall>{COLONIST} called {FACTION} at {SETTLEMENT}.</PhobosRadioLog_FactionCall>
 
   <PhobosRadio_SettingAlliesWarnOfRaids>Allies warn of raids by radio</PhobosRadio_SettingAlliesWarnOfRaids>
-  <PhobosRadio_SettingAlliesWarnOfRaidsDesc>When raiders head for your colony and an ally's settlement is in reach of your radio stations, the ally calls to warn you, and the raid arrives a few hours later.</PhobosRadio_SettingAlliesWarnOfRaidsDesc>
+  <PhobosRadio_SettingAlliesWarnOfRaidsDesc>When raiders head for your colony and an ally's settlement is in reach of your radio stations, the ally calls to warn you, and the raid arrives about 3 hours later. When the raiders walk past a town of theirs on the way, they warn you sooner, up to 6 hours ahead.</PhobosRadio_SettingAlliesWarnOfRaidsDesc>
   <PhobosRadio_SettingListenersAmbushTraders>Hostile listeners can ambush a trader you ask for</PhobosRadio_SettingListenersAmbushTraders>
   <PhobosRadio_SettingListenersAmbushTradersDesc>A hostile settlement in reach of your radio stations may hear you ask for a trader caravan by radio and ambush it on its way: it arrives hurt, or not at all, with the goodwill spent.</PhobosRadio_SettingListenersAmbushTradersDesc>
 

@@ -8,7 +8,7 @@
 ## Read this first (gotchas)
 
 - **Any roof over a radar, a launcher or a dish stops it.** An alert says so.
-- **Raids that walk in are not seen or held.**
+- **Raids that walk in are seen only by a radar with the moving-target filter**, and not far out: see [raiders on foot](#raiders-on-foot).
 - **The radar console needs no cable.** It sees every working radar on its map.
 - **A battery fires only at what the radar has identified as hostile.** Give somebody **Radar watch**.
 - **Put jammers off while your own trucks or aircraft are out.** They drown your radios too.
@@ -40,7 +40,20 @@ fight take cover. People who heard it feel **ready** (+3); those caught outdoors
 - **The last track**: something that falls alone is followed down, and a message says where.
 - **Rain shortens a small radar's reach** and hardly touches the large one. Snow does not. A hostile jammer blinds it beyond a certain range, shorter the nearer the jammer.
 
-Setting: **Radar warns of drop and air raids**, on. Off, raids come as usual.
+Setting: **Radar warns of raids**, on. Off, raids come as usual.
+
+### Raiders on foot
+
+**Fit the moving-target filter and the radar also warns of raids that walk in**, by how far out it sees people. It counts them and says from which side, never who
+they are. It needs no radio on their side, so it sees tribes too.
+
+| Radar with the filter | On low ground | From high ground |
+| --- | --- | --- |
+| Gap-filler | under half an hour | the same: its power stops it |
+| Air-search | about an hour | up to about two |
+| Long-range | an hour to an hour and a half | up to about three and a half, 4 at most |
+
+Radio hears raiders much farther out: [who warns you first](help-from-other-factions.md#who-warns-you-of-a-raid-on-foot).
 
 ### Upgrades
 
@@ -49,7 +62,7 @@ Setting: **Radar warns of drop and air raids**, on. Off, raids come as usual.
 | **Lattice tower**, **tall tower** | Sees further. The window says how much, at that very station |
 | **Automatic plot extractor** | Identifies as a skilled watch would |
 | **Frequency agility** | Sees 1.4 times as far through a jammer. Fire-control radars take it too |
-| **Moving-target filter** | Sees aircraft below 100 m. **Little flies that low, so buy it last** |
+| **Moving-target filter** | Sees aircraft below 100 m, and **warns of [raiders on foot](#raiders-on-foot)** |
 | **Radar data link** | Shares its picture with another colony your stations reach |
 | **Watch alarm** (on the console) | Wakes whoever has Radar watch highest for an unidentified aircraft, missile or shell. **Held raids ring without it** |
 

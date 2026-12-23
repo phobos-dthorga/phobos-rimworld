@@ -9,7 +9,7 @@
   <PhobosRadio_SettingForewarnings>Neighbours and strangers call ahead</PhobosRadio_SettingForewarnings>
   <PhobosRadio_SettingForewarningsDesc>Neighbours in reach warn of a cold snap, a heat wave, fallout, a flashstorm or a solar flare a few hours before it comes (sooner with more neighbours, and a flare also by the colony's own HF station), and a stranger coming to the colony calls first. Someone must be listening. The event itself is only later, never different. Off, everything comes as the game sends it.</PhobosRadio_SettingForewarningsDesc>
   <PhobosRadio_SettingOverhearRaiders>Raiders' radios can be overheard</PhobosRadio_SettingOverhearRaiders>
-  <PhobosRadio_SettingOverhearRaidersDesc>Raiders from a faction that keeps radios talk on them as they come. When the colony's stations can hear them and someone is on watch, the raid is held back about two hours with a warning: how many and from which side on a good line, only that something is coming on a poor one. Raiders dropping from orbit are left to radar. Off, raids come as the game sends them.</PhobosRadio_SettingOverhearRaidersDesc>
+  <PhobosRadio_SettingOverhearRaidersDesc>Raiders from a faction that keeps radios talk on them as they come. When the colony's stations can hear them and someone is on watch, you are warned of the raid: up to 6 hours ahead, with who, how many and from which side, on a good line; about 2 hours ahead, and only that something is coming, on a poor one. Another colony of yours, or a listening post with a tall antenna at a repeater mast, can hear them too and send word; a post warns up to 12 hours ahead. Raiders dropping from orbit are left to radar. Off, nobody overhears a raid on its way.</PhobosRadio_SettingOverhearRaidersDesc>
 
   <PhobosRadio_SettingCallForLoad>Colonists call a loop vehicle for a load</PhobosRadio_SettingCallForLoad>
   <PhobosRadio_SettingCallForLoadDesc>A colonist with a hand-held in touch, working far from a loop vehicle's drop-off with several loose stacks around them that the vehicle gathers, calls it on the radio. Once done at its stop, the vehicle drives over, lifts what it gathers there, and goes back to its loop. Needs a vehicle running a loop with a loading grab. Off, loops run only between their own stops.</PhobosRadio_SettingCallForLoadDesc>
@@ -45,6 +45,18 @@
   <PhobosRaidNet_Switched>{FACTION} from {TOWN} lost {FROM} to our jamming overhead and moved to {TO}. They keep coming.</PhobosRaidNet_Switched>
   <PhobosRaidNet_Deafened>{LISTENER} heard nothing of raiders on the way to {COLONY}: our own jammer drowns the bands they would use.</PhobosRaidNet_Deafened>
   <PhobosRadioOverheard_Text>{LISTENER} overheard raiders of {FACTION} talking on the radio: {COUNT} of them, coming from the {BEARING}. They will reach {COLONY} in about {TIME}.</PhobosRadioOverheard_Text>
+  <!-- Raiders on foot, by whichever source knew of them first (Radio 0.546.0; docs/development/raid-warnings.md). Agent-authored, for the owner's review. -->
+  <PhobosRaidLadder_OtherHome>{LISTENER} has word by radio from {HOME}: they overheard raiders of {FACTION}, {COUNT} of them, bound for {COLONY} from the {BEARING}. They will be here in about {TIME}.</PhobosRaidLadder_OtherHome>
+  <PhobosRaidLadder_Post>{LISTENER} has word by radio from the listening post at {MAST}: it overheard raiders of {FACTION}, {COUNT} of them, bound for {COLONY} from the {BEARING}. They will be here in about {TIME}.</PhobosRaidLadder_Post>
+  <PhobosRaidLadder_PicketLabel>Raiders seen on the road</PhobosRaidLadder_PicketLabel>
+  <PhobosRaidLadder_Picket>{PICKET} calls {LISTENER} by radio: raiders of {FACTION} are walking past, {COUNT} of them, bound for {COLONY} from the {BEARING}. They will be here in about {TIME}.</PhobosRaidLadder_Picket>
+  <PhobosRaidLadder_RadarLabel>Radar contact on the ground</PhobosRaidLadder_RadarLabel>
+  <PhobosRaidLadder_Radar>{RADAR} sees people on foot coming towards {COLONY}: {COUNT} of them, from the {BEARING}. They will be here in about {TIME}.</PhobosRaidLadder_Radar>
+  <PhobosRaidLadder_WhoseFrom>They are people of {FACTION}, from {TOWN}.</PhobosRaidLadder_WhoseFrom>
+  <PhobosRaidLadder_Whose>They are people of {FACTION}.</PhobosRaidLadder_Whose>
+  <PhobosRaidLadder_Count>There are {COUNT} of them.</PhobosRaidLadder_Count>
+  <PhobosRaidLadder_Side>They come from the {BEARING}.</PhobosRaidLadder_Side>
+  <PhobosRaidLadder_NobodyKnows>Nobody can say yet who they are.</PhobosRaidLadder_NobodyKnows>
   <PhobosRadioOverheard_Faint>{LISTENER} caught strange voices on the radio, broken up and faint, but clearly armed people on the move. Something is coming to {COLONY}, in about {TIME}.</PhobosRadioOverheard_Faint>
 
 

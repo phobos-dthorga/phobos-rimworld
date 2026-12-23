@@ -969,7 +969,7 @@ Slice `fa-s5` (FA30, FA31, FA39), on the owner's go of 19 Dec 2026 (card `fa-lat
 - **Cost**: one search for a way for each raid held, then a few sums every 250 ticks for one world object, for the hours of the hold.
 - **Limits** [A]: the flight and the boats of FA30 are not columns. A raid by air is already a radar contact that batteries can thin, and nothing lands from the sea yet. A column is not
   overheard on its net again, nor struck from the air, while it walks. The warnings are short, so a caravan must already be near:
-  [how long a raid warning lasts](raid-warnings.md) is designed for that.
+  [how long a raid warning lasts](raid-warnings.md#as-built) was built for that the same day.
 - **FA112's registry of holds was not built**: every hold already meets in `MarkHeld`, so nothing had to register.
 - **For trying it**: the dev action **Raids: hold one for 12 hours, on the road here** puts one a few tiles out, as the dev tools' own raids are never held.
 - **Test rows**: 2993 to 2997.
@@ -1128,7 +1128,7 @@ the first is built to be added to and never reworked. **All five are the agent's
 | **5. Move is the hold** (built, [as built](#slice-5-move-is-the-hold-as-built-23-dec-2026)) | FA30, FA31, FA39; the registry of holds (FA112) was not needed | A warned raid is a column on the map that can be met | Slice 3 |
 | **6. The tools** | FA121 to FA124 | The replay that sets the figures | Slice 3 |
 | **The listening post at a repeater mast** (`fa-s9`) | RC11 of [rtg-carried.md](rtg-carried.md): a post and a working radioisotope generator at a mast, within reach of the sending town, hear a plan's stages as the town's radio does, and note the fact for the colony. Moved out of slice 3 on 19 Dec 2026 (the owner's yes, as its own session) | An early word of a plan gathering, from a mast far from home | Slice 3 (built). [Built](rtg-carried.md#as-built-the-listening-post-rc11-rc17-to-rc24) on 23 Dec 2026 (RC17 to RC24, Signals and Society 0.545.0), on the owner's go that day ("You have permission to build afterwards too") |
-| **How long a warning lasts** (`fa-s10`) | [raid-warnings.md](raid-warnings.md), RH1 to RH18: each source of warning for a raid on foot has a most of its own. From the owner's answer to card `fa-s5-notice` | Time to go out and meet a column, for a colony that built the ears | Slice 5 and `fa-s9` (both built). Design only: three cards wait, then its go |
+| **How long a warning lasts** (`fa-s10`) | [raid-warnings.md](raid-warnings.md), RH1 to RH18: each source of warning for a raid on foot has a most of its own. From the owner's answer to card `fa-s5-notice` | Time to go out and meet a column, for a colony that built the ears | Slice 5 and `fa-s9` (both built). **Built** 23 Dec 2026 (Signals and Society 0.546.0, Framework 0.865.0) |
 | **Then** | The four Ex rows the owner chose (FA40, FA41, FA49, FA52), each behind its own setting, off; commanders (generation 2) | — | Slices 3 to 5 |
 
 **Slices 4 to 6 have the owner's go** (card `fa-later-slices-go`, 19 Dec 2026: "They have my go"): the overnight go of 15 Dec 2026 covers

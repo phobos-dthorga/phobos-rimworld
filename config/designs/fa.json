@@ -393,6 +393,7 @@
     {
       "id": "fa-s10",
       "name": "How long a raid warning lasts: each source that hears raiders on foot has a most of its own",
+      "go": {"date": "2026-12-23", "words": "Go to build, by card: Raid warnings"},
       "touches": ["src/PhobosFramework/Incidents/RaidHolds.cs", "src/PhobosFramework/WorldMap/RaidColumns.cs", "src/PhobosRadio/Services/RadioNews.cs", "src/PhobosRadio/Services/RadioNetwork.cs", "src/PhobosRadio/Services/TownPost.cs", "src/PhobosRadio/Services/MastListening.cs", "src/PhobosRadio/Services/RadarWarning.cs", "src/PhobosRadio/Services/RaidNets.cs", "mods/PhobosRadioFramework/Common/Defs/Radio/Rules.xml", "record: docs/development/raid-warnings.md"],
       "state": "firm",
       "after": [
@@ -401,7 +402,9 @@
       ],
       "rows": [
         "RH1-RH18"
-      ]
+      ],
+      "built": [{"mod": "D'thorga Signals and Society", "version": "0.546.0"}, {"mod": "D'thorga Framework", "version": "0.865.0"}],
+      "tests": ["3004", "3005", "3006", "3007", "3008", "3009"]
     },
     {
       "id": "fa-s7",

@@ -414,7 +414,7 @@
   <Phobos.Framework.Upgrades.PhobosBuildingUpgradeDef>
     <defName>PhobosRadio_UpgradeRadarMovingTarget</defName>
     <label>moving-target filter</label>
-    <description>Listens for what moves and forgets what stands still, by the small change in pitch a moving thing gives its echo. Hills, trees and buildings fade off the scope, so an aircraft skimming the ground is seen as well as one in clear sky. It changes nothing for anything flying higher.</description>
+    <description>Listens for what moves and forgets what stands still, by the small change in pitch a moving thing gives its echo. Hills, trees and buildings fade off the scope, so an aircraft skimming the ground is seen as well as one in clear sky. It also picks out people walking, so the radar warns of raiders on foot. It changes nothing for anything flying higher.</description>
     <buildings>
       <li>PhobosRadio_RadarGapFiller</li>
       <li>PhobosRadio_RadarAirSearch</li>

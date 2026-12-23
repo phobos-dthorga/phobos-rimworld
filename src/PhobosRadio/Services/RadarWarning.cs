@@ -315,6 +315,16 @@ public static class RadarWarning
         return pick;
     }
 
+    /// <summary>How many raiders a warning counts, blurred to a range: "7-13" (Radio 0.546.0: one place).</summary>
+    internal static string CountOf(float points)
+    {
+        RadioRulesDef rules = RadioRulesDef.Current;
+        int count = Mathf.Max(1, Mathf.RoundToInt(points / Mathf.Max(1f, rules.radarPointsPerRaider)));
+        int low = Mathf.Max(1, Mathf.FloorToInt(count * (1f - rules.radarCountBlur * PulsarClock.BlurShare)));
+        int high = Mathf.Max(low, Mathf.CeilToInt(count * (1f + rules.radarCountBlur * PulsarClock.BlurShare)));
+        return low == high ? low.ToString() : low + "-" + high;
+    }
+
     /// <summary>A bearing as a compass point: "north-east".</summary>
     public static string CompassOf(float bearing)
     {

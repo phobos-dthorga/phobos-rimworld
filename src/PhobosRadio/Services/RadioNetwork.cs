@@ -330,40 +330,40 @@ public static class RadioOverheardRaiders
         }
         // Nobody on watch: nobody heard, and nothing is logged; the raid comes as the game sends it.
         if (RadioWatch.Reaches(map, matters: true) is not { } listener) return false;
-
-        int delay = Mathf.RoundToInt(rules.overheardRaidHours * GenDate.TicksPerHour);
-        int fireTick = Find.TickManager.TicksGame + delay;
-        Find.Storyteller.incidentQueue.Add(fi.def, fireTick, fi.parms, GenDate.TicksPerDay);
-        bool madeOut = NetworkRule.MadeOut(best);
-        RaidHolds.MarkHeld(fi, fireTick, known: madeOut);
-        string text;
-        if (madeOut)
-        {
-            // Radio 0.492.0 (FA32): a raid that was a plan gives away who sent it and which home it goes for.
-            if (RaidHomes.For(fi.parms) != null) PlanSigns.Overheard(fi.parms);
-            int count = Mathf.Max(1, Mathf.RoundToInt(fi.parms.points / Mathf.Max(1f, rules.radarPointsPerRaider)));
-            int low = Mathf.Max(1, Mathf.FloorToInt(count * (1f - rules.radarCountBlur * PulsarClock.BlurShare)));
-            int high = Mathf.Max(low, Mathf.CeilToInt(count * (1f + rules.radarCountBlur * PulsarClock.BlurShare)));
-            text = "PhobosRadioOverheard_Text".Translate(listener.LabelShort.Named("LISTENER"), faction.Name.Named("FACTION"),
-                (low + "-" + high).Named("COUNT"), RadarWarning.CompassOf(bearing).Named("BEARING"), delay.ToStringTicksToPeriod().Named("TIME"),
-                map.Parent.LabelCap.Named("COLONY")).Resolve();
-            // Framework 0.534.0 (VR2): what was made out of their talk says they may have vehicles with them.
-            // Radio 0.332.0 (VR14): with the raid's home town known (LM1), the talk names where its vehicles set out from.
-            if (RaidVehicles.MayBring(faction))
-                text += "\n\n" + (RaidHomes.For(fi.parms) is { } home
-                    ? "PhobosRadio_RaidVehiclesFromTown".Translate(faction.Name.Named("FACTION"), home.LabelCap.Named("TOWN"))
-                    : "PhobosRadio_RaidMayBringVehicles".Translate(faction.Name.Named("FACTION"))).Resolve();
-        }
-        else
-        {
-            text = "PhobosRadioOverheard_Faint".Translate(listener.LabelShort.Named("LISTENER"), delay.ToStringTicksToPeriod().Named("TIME"),
-                map.Parent.LabelCap.Named("COLONY")).Resolve();
-        }
-        Find.LetterStack.ReceiveLetter("PhobosRadioOverheard_Label".Translate(), text, LetterDefOf.ThreatSmall, new LookTargets(map.Parent));
-        RadioLog.Add(RadioLogKind.Diplomacy, text);
-        string variant = madeOut ? "made out" : "faint";
-        if (Seen.Wants("radio.raid-overheard", listener, variant)) Seen.Note("radio.raid-overheard", listener, faction.Name + ", " + best, variant);
+        RaidWarnings.Hold(fi, map, Talk(fi.parms, map, faction, listener, best, rules.overheardRaidHours));
         return true;
+    }
+
+    /// <summary>What a listener at home made of the raiders' talk (Radio 0.546.0: shared with <see cref="RaidWarnings"/>): on a workable line or better who, how many and from
+    /// which side; on a poor one, only that something comes.</summary>
+    internal static RaidWarned Talk(IncidentParms parms, Map map, Faction faction, Pawn listener, LinkOutcome how, float hours)
+    {
+        bool madeOut = NetworkRule.MadeOut(how);
+        NamedArgument colony = map.Parent.LabelCap.Named("COLONY"), who = listener.LabelShort.Named("LISTENER");
+        return new RaidWarned(madeOut ? "radio at home" : "radio at home, faint", hours, madeOut ? RaidTells.All : RaidTells.None, "PhobosRadioOverheard_Label".Translate(), time => madeOut
+            ? "PhobosRadioOverheard_Text".Translate(who, faction.Name.Named("FACTION"), RadarWarning.CountOf(parms.points).Named("COUNT"),
+                RadarWarning.CompassOf(RadarWarning.BearingOf(map, parms, out _)).Named("BEARING"), time, colony).Resolve() + MadeOutToo(parms, faction)
+            : "PhobosRadioOverheard_Faint".Translate(who, time, colony).Resolve())
+        {
+            Noted = _ =>
+            {
+                string variant = madeOut ? "made out" : "faint";
+                if (Seen.Wants("radio.raid-overheard", listener, variant)) Seen.Note("radio.raid-overheard", listener, faction.Name + ", " + how, variant);
+            },
+        };
+    }
+
+    /// <summary>What talk made out gives away besides: the plan the raid was, which the colony then knows, and that they may have vehicles with them (words for the letter).</summary>
+    internal static string MadeOutToo(IncidentParms parms, Faction faction)
+    {
+        // Radio 0.492.0 (FA32): a raid that was a plan gives away who sent it and which home it goes for.
+        if (RaidHomes.For(parms) != null) PlanSigns.Overheard(parms);
+        // Framework 0.534.0 (VR2): what was made out of their talk says they may have vehicles with them.
+        // Radio 0.332.0 (VR14): with the raid's home town known (LM1), the talk names where its vehicles set out from.
+        if (!RaidVehicles.MayBring(faction)) return "";
+        return "\n\n" + (RaidHomes.For(parms) is { } home
+            ? "PhobosRadio_RaidVehiclesFromTown".Translate(faction.Name.Named("FACTION"), home.LabelCap.Named("TOWN"))
+            : "PhobosRadio_RaidMayBringVehicles".Translate(faction.Name.Named("FACTION"))).Resolve();
     }
 }
 

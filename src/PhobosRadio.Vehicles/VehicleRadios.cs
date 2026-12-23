@@ -53,6 +53,8 @@ public static class VehicleRadios
         ConvoyRadio.Register(new ConvoyReachSource());
         // Radio 0.136.0: a caravan's own vehicle set answers trade duties before a hand-held does.
         RadioDuties.CaravanEnds = ConvoyReachSource.ConvoyEnds;
+        // Radio 0.546.0 (RH13): a radar truck beside the raiders' way warns home.
+        RaidWarnings.Register(new RadarTruckPickets());
         // Radio 0.149.0: a slow-scan console's camera serves as the camera kit does.
         RadioAdvice.FittedAid = SlowScan.AtHand;
         // Radio 0.22.0: halted convoys and vehicles parked at depots relay calls on.

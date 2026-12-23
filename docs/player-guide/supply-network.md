@@ -69,7 +69,10 @@ Your colony is in the hills; a mining outpost (or a depot) is 35 tiles away, pas
   - **Fit a listening post: long wire** (30 steel, 4 components) hears far-off towns that use HF, wherever the mast stands. It is poor at towns nearby.
 - **What a listening post tells you**: who is gathering and from which town, never where they will strike. Later it may say the town has **gone
   quiet**: they are ready, or they gave it up. Read it in **Threats you know of** and the radio log.
-- **A listening post needs a way home by radio**, and somebody listening at a station there. It works with **Enemies plan their raids** on.
+- **It also hears raiders on the road.** With the tall antenna, a post beside the way they walk makes out their hand-held radios and warns up to
+  **12 hours** ahead: who, how many and from which side. [Nothing else warns so early of a raid on foot](help-from-other-factions.md#who-warns-you-of-a-raid-on-foot).
+- **A listening post needs a way home by radio**, and somebody listening at a station there. Hearing a town gather needs **Enemies plan their raids** on; hearing raiders on
+  the road needs **Raiders' radios can be overheard**.
 - **Put the repeater on a hill.** Select it on the world map: the ring shows how far it reaches. Select the convoy: its chain home is drawn
   hop by hop, **the weakest hop in amber**.
 - **With Repeater masts and radar sites wear and can be raided on**, a mast wears out over a year until a convoy on its tile presses **Service the repeater

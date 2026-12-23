@@ -46,7 +46,7 @@ public static class WordOfMouth
 /// <summary>
 /// The held warning by word of mouth (RN45): when the storyteller sends raiders against a home map and neither a radar nor an ally's radio held
 /// them, a friendly group on that map, or a friendly town within the warning distance that the radio does not reach, may have seen them on the
-/// road. One time in three the raid is held back half as long as the radio's warning, through the same queue and the same one-hold rule
+/// road. One time in three the raid is held back the rules' hour and a half, through the same queue and the same one-hold rule
 /// (<see cref="RaidHolds.MarkHeld"/>). Behind the setting "Travellers and neighbours warn of raids in person", on by default (a benefit).
 /// <para>Cost: nothing until the storyteller fires a raid at a home map; then a walk over the map's groups (a handful) and over the world's
 /// settlements, with a reach search (kept a while) only for a radio faction within 8 tiles.</para>
@@ -64,25 +64,31 @@ public static class RadioWordOfMouthWarning
         if (fi.def.Worker is not IncidentWorker_RaidEnemy || fi.parms.forced || fi.parms.quest != null) return false;
         if (fi.parms.target is not Map map || !map.IsPlayerHome) return false;
         if (!fi.def.Worker.CanFireNow(fi.parms)) return false;
-        if (Warner(map, fi.parms.faction) is not { } warner) return false;
-        if (!Rand.Chance(WorldRule.WordOfMouthWarnChance)) return false;
-        int delay = WorldRule.WordOfMouthHoldTicks(RadioRulesDef.Current.radioRaidWarningHours, GenDate.TicksPerHour);
-        int fireTick = Find.TickManager.TicksGame + delay;
-        // Queued, it fires through the storyteller again, then as any raid does; RetryDurationTicks as the game queues its own.
-        Find.Storyteller.incidentQueue.Add(fi.def, fireTick, fi.parms, GenDate.TicksPerDay);
-        RaidHolds.MarkHeld(fi, fireTick);
-        NamedArgument colony = map.Parent.LabelCap.Named("COLONY"), time = delay.ToStringTicksToPeriod().Named("TIME");
-        string text = warner.visitor != null
+        if (Word(map, fi.parms.faction) is not { } word) return false;
+        RaidWarnings.Hold(fi, map, word);
+        return true;
+    }
+
+    /// <summary>Whether somebody on the road saw this raid, one time in three when anybody could have, and what they say (Radio 0.546.0: shared with <see cref="RaidWarnings"/>,
+    /// which asks only once nothing else has warned).</summary>
+    internal static RaidWarned? Word(Map map, Faction? raiders)
+    {
+        if (Warner(map, raiders) is not { } warner || !Rand.Chance(WorldRule.WordOfMouthWarnChance)) return null;
+        NamedArgument colony = map.Parent.LabelCap.Named("COLONY");
+        return new RaidWarned("word of mouth", RadioRulesDef.Current.wordOfMouthRaidHours, RaidTells.None, "PhobosRadioWoM_RaidWarningLabel".Translate(), time => warner.visitor != null
             ? "PhobosRadioWoM_RaidWarningVisitor".Translate(warner.visitor.LabelShort.Named("NAME"), warner.faction.Name.Named("FACTION"), colony, time).Resolve()
             : "PhobosRadioWoM_RaidWarningRunner".Translate(warner.faction.Name.Named("FACTION"), (warner.settlement?.LabelCap ?? "?").Named("SETTLEMENT"),
-                colony, time).Resolve();
-        Find.LetterStack.ReceiveLetter("PhobosRadioWoM_RaidWarningLabel".Translate(), text, LetterDefOf.ThreatSmall,
-            warner.visitor != null ? new LookTargets(warner.visitor) : new LookTargets(map.Parent));
-        RadioLog.Add(RadioLogKind.World, text);
-        string variant = warner.visitor != null ? "visitors" : "runner";
-        if (Seen.Wants("radio.word-of-mouth-warning", warner.visitor, variant))
-            Seen.Note("radio.word-of-mouth-warning", warner.visitor, warner.faction.Name + ", " + delay.ToStringTicksToPeriod(), variant);
-        return true;
+                colony, time).Resolve())
+        {
+            Kind = RadioLogKind.World,
+            At = warner.visitor != null ? new LookTargets(warner.visitor) : null,
+            Noted = time =>
+            {
+                string variant = warner.visitor != null ? "visitors" : "runner";
+                if (Seen.Wants("radio.word-of-mouth-warning", warner.visitor, variant))
+                    Seen.Note("radio.word-of-mouth-warning", warner.visitor, warner.faction.Name + ", " + time, variant);
+            },
+        };
     }
 
     /// <summary>Who could have seen the raid: a friendly group on the map, else the nearest friendly town within the warning distance; in each

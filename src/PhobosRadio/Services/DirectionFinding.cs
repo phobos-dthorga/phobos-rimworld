@@ -108,6 +108,14 @@ public static class DirectionFinding
     public static bool Works(Thing building) =>
         building.Spawned && building.Faction == Faction.OfPlayer && building.TryGetComp<CompPhobosBuildingUpgrades>() is { } upgrades && upgrades.Grants(Grant);
 
+    /// <summary>A mast on this map with a working array, or null (Radio 0.546.0, RH15).</summary>
+    public static Thing? ArrayOn(Map map)
+    {
+        foreach (Thing mast in masts)
+            if (Works(mast) && mast.Map == map) return mast;
+        return null;
+    }
+
     /// <summary>A mast was built, lost, or had an upgrade fitted or taken off: kept in the list while its array works.</summary>
     public static void MastChanged(Thing mast)
     {

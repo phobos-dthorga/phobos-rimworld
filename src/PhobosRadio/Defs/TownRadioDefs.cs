@@ -37,6 +37,8 @@ public class PhobosTownRadioPartDef : Def
     public bool receiveOnly;
     /// <summary>Only for a town by the sea.</summary>
     public bool needsCoast;
+    /// <summary>Whether people on foot carry a set for it (Radio 0.546.0): not one meant for aircraft or boats.</summary>
+    public bool onFoot = true;
     /// <summary>The chances, by tech level: those of the highest level a faction has reached are used.</summary>
     public List<TownRadioOdds> odds = new();
     /// <summary>What is added to the chance by the sea, in large hills and mountains, and where no other town is near.</summary>

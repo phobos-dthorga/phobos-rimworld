@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Phobos.Framework.Incidents;
 using Phobos.Framework.Operations;
 using Phobos.Framework.Rules;
@@ -40,6 +41,9 @@ public static class RaidColumns
     /// <summary>Tiles a day, at the pace of the game's own caravans on foot.</summary>
     const float TilesPerDay = (float)GenDate.TicksPerDay / CaravanTicksPerMoveUtility.DefaultTicksPerMove;
 
+    /// <summary>How fast raiders on foot walk the world, in tiles an hour, day and night (Framework 0.865.0).</summary>
+    public static float TilesPerHour => TilesPerDay / GenDate.HoursPerDay;
+
     static bool On => FrameworkMod.Settings.factionsPlanAttacks;
 
     /// <summary>True while a raid is coming on the map its column is met on: only vehicles that drive come with it (FA39). One call's scope, never saved.</summary>
@@ -63,6 +67,20 @@ public static class RaidColumns
         }
         return false;
     }
+
+    /// <summary>
+    /// The way a raid whose choices are made walks to the colony (Framework 0.865.0; RH11, slice fa-s10), from its town to the tile beside the colony, or null for one that
+    /// does not walk in, has no town, or has no way by land. For a warning, so it does not ask whether columns are shown. It gives the raid its town where
+    /// it had none: a caller who then holds nothing puts back what it chose (<see cref="RaidChoices"/>).
+    /// </summary>
+    public static List<PlanetTile>? WayOf(IncidentParms? parms) =>
+        parms is { quest: null, target: Map map, raidArrivalMode.walkIn: true } && RaidHomes.For(parms) is { } home ? WayFrom(home.Tile, map) : null;
+
+    /// <summary>The columns now on the road (Framework 0.865.0), for what looks along the ground. A walk along the few raids held.</summary>
+    public static IEnumerable<WorldObject_PhobosRaidColumn> OnRoad() => GameComponent_PhobosRaidHolds.Current?.Columns() ?? Enumerable.Empty<WorldObject_PhobosRaidColumn>();
+
+    /// <summary>The column a raid just held became (Framework 0.865.0), or null: for its letter to point at.</summary>
+    public static WorldObject_PhobosRaidColumn? ColumnOf(FiringIncident fi) => GameComponent_PhobosRaidHolds.Current?.Find(fi)?.road as WorldObject_PhobosRaidColumn;
 
     /// <summary>The way by land to the colony, up to the tile before it; null where there is none of two tiles or more.</summary>
     static List<PlanetTile>? WayFrom(PlanetTile from, Map map)
@@ -271,6 +289,16 @@ public sealed class WorldObject_PhobosRaidColumn : WorldObject_PhobosRoadTravell
         };
         if (RaidColumns.WhyNoMeeting(this, caravan) is { } why) attack.Disable(why);
         yield return attack;
+    }
+
+    /// <summary>Whether the player knows whose they are (Framework 0.865.0; FA32).</summary>
+    public bool Known
+    {
+        get
+        {
+            Fresh();
+            return known;
+        }
     }
 
     /// <summary>Read at once when it is made or loaded, so its first pane is right.</summary>

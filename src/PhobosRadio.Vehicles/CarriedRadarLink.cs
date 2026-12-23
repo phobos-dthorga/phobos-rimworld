@@ -168,11 +168,25 @@ public sealed class CarriedPictureSource : ISentPictureSource
     }
 
     /// <summary>The radios the vehicle sends from: its flight's, its convoy's, or its own where it stands on a map.</summary>
-    static List<RelayNode> Ends(VehiclePawn vehicle)
+    internal static List<RelayNode> Ends(VehiclePawn vehicle)
     {
         if (VehicleDevices.FlightOf(vehicle) is { } flight) return FlightRadio.Ends(flight);
         if (vehicle.GetVehicleCaravan() is { } convoy) return ConvoyReachSource.ConvoyEnds(convoy, ConvoyRadio.Mast(convoy));
         return vehicle.Spawned ? ParkedRadio.Ends(vehicle) : new List<RelayNode>();
+    }
+}
+
+/// <summary>
+/// A truck with its ground surveillance mast up beside a road (Radio 0.546.0; docs/development/raid-warnings.md, RH13): it sees raiders on foot pass, and calls home
+/// by its own radios. Not one standing at the home the raid goes for: that home's own radars are asked.
+/// </summary>
+public sealed class RadarTruckPickets : IRaidPicketSource
+{
+    public IEnumerable<RaidPicket> Pickets(Map home)
+    {
+        foreach (VehiclePawn vehicle in CarriedRadarFleet.Transmitting())
+            if (CarriedRadars.Of(vehicle) is { seesGround: true } radar && !(vehicle.Spawned && vehicle.Map == home) && CarriedRadars.Place(vehicle, radar) is { Valid: true } place)
+                yield return new RaidPicket(vehicle, vehicle.LabelCap, place.tile, tile => CarriedRadarPictures.SeesOnFoot(vehicle, tile), () => CarriedPictureSource.Ends(vehicle));
     }
 }
 

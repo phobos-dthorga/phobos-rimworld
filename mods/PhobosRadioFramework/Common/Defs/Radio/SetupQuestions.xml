@@ -59,7 +59,7 @@
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_RadioAlliesWarn</defName>
     <label>Should allies warn you of raids by radio?</label>
-    <description>When raiders head for your colony and an ally is in reach of your radio stations, the ally calls to warn you, and the raid arrives a few hours later.</description>
+    <description>When raiders head for your colony and an ally is in reach of your radio stations, the ally calls to warn you, and the raid arrives a few hours later. They warn sooner when the raiders walk past a town of theirs.</description>
     <topic>PhobosSetupTopic_Radio</topic>
     <order>20</order>
     <setting>radio.alliesWarnOfRaids</setting>
@@ -67,8 +67,8 @@
 
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_RadioRadarHolds</defName>
-    <label>Should radar give warning of drop-pod and air raids?</label>
-    <description>A raid the radar sees coming arrives later, by how far out it was seen, and a letter warns of it. Raids that walk in are not held.</description>
+    <label>Should radar give warning of raids?</label>
+    <description>A raid the radar sees coming arrives later, by how far out it was seen, and a letter warns of it. Raids that walk in are seen only by a radar with the moving-target filter.</description>
     <topic>PhobosSetupTopic_Radio</topic>
     <order>30</order>
     <setting>radio.radarHoldsRaids</setting>

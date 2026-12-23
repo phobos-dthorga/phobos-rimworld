@@ -202,6 +202,13 @@ public sealed class GameComponent_PhobosRaidHolds : GameComponent
         return null;
     }
 
+    /// <summary>The columns of the raids held now (Framework 0.865.0).</summary>
+    internal IEnumerable<WorldObject_PhobosRaidColumn> Columns()
+    {
+        foreach (PhobosHeldRaid raid in held)
+            if (raid.road is WorldObject_PhobosRaidColumn { Destroyed: false } column) yield return column;
+    }
+
     /// <summary>The held raid this firing lets go, or null.</summary>
     internal PhobosHeldRaid? Find(FiringIncident fi)
     {

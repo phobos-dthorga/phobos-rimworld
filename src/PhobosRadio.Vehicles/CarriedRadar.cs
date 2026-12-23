@@ -353,6 +353,22 @@ public static class CarriedRadarPictures
             Seen.Note("radio.carried-radar-lost", null, picture.Lost.Count + " lost");
     }
 
+    /// <summary>
+    /// Whether a vehicle's ground surveillance radar sees people on foot at a tile now (Radio 0.546.0; docs/development/raid-warnings.md, RH13): the scope's own sum
+    /// for them, with the rain where it stands and the high ground between.
+    /// </summary>
+    public static bool SeesOnFoot(VehiclePawn vehicle, PlanetTile tile)
+    {
+        if (CarriedRadars.Of(vehicle) is not { seesGround: true } radar || CarriedRadars.Place(vehicle, radar) is not { Valid: true } place || !WorldPlaces.SameLayer(place.tile, tile)) return false;
+        RadioRulesDef rules = RadioRulesDef.Current;
+        CarriedRadarPicture? picture = Look(vehicle);
+        double floor = NoiseFloor.ThermalDbm(radar.bandwidthHz, radar.noiseFigureDb), peak = Decibels.FromWatts(radar.peakWatts);
+        double metres = place.tile == tile ? 0.0 : WorldPlaces.TilesApart(place.tile, tile) * rules.radarMetresPerWorldTile;
+        if (metres > Reach(radar, peak, floor, OnFootSquareMetres, GroundTargetMetres, place.heightMetres, picture?.RainMmPerHour ?? 0.0, rules,
+            picture?.ThroughMetres ?? double.PositiveInfinity)) return false;
+        return metres <= 0.0 || !MapComponent_PhobosRadar.Shadowed(place.tile, tile, place.heightMetres, GroundTargetMetres, metres, rules);
+    }
+
     /// <summary>How far it sees a target of this size at this height, in metres: the sum, clutter, rain, the horizon and its own limit.</summary>
     static double Reach(CarriedRadarExtension radar, double peakDbm, double floorDbm, double squareMetres, double targetMetres, double radarMetres,
         double rainMmPerHour, RadioRulesDef rules, double throughMetres)

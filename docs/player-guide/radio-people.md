@@ -40,7 +40,7 @@ where they stand.
 - **Silver is paid only if they agree**, and must lie near a powered **orbital trade beacon**. A better negotiator has the better chance.
 - The setting **Dare hostile factions to attack** (off) adds a choice that **brings their raid within a day**.
 
-**They call you too.** Allies in reach **warn of raids**, about three hours ahead. **Far factions call you** by HF about every 10 days (a setting), with news, a trader for nothing, or a request for your
+**They call you too.** Allies in reach **warn of raids**, about three hours ahead, or up to six when the raiders walk past a town of theirs. **Far factions call you** by HF about every 10 days (a setting), with news, a trader for nothing, or a request for your
 best doctor or mechanic.
 
 ## Radio watch
@@ -63,7 +63,7 @@ best doctor or mechanic.
 | **18:00** | The trade net: what each town in reach has plenty of, and what it is short of. Plan a caravan by it |
 | **19:00** | A guest from a faction in reach calls home, if a desk is free: 1 goodwill |
 | **About every 6 days** | **Other people's business.** A town calling for help becomes a [request you may answer](radio-towns.md#when-a-town-asks-for-help); a trader caravan setting out can be asked to come to you instead, for nothing |
-| **Any time** | **Weather two hours ahead** from a neighbour, up to 6 with more of them; solar flares; strangers on their way to you. And **raiders overheard**: the raid is held about two hours and you are told of it; if it walks in from a town, [a caravan can meet it on the road](help-from-other-factions.md#meeting-a-raid-on-the-road). Your own jammer deafens you to them |
+| **Any time** | **Weather two hours ahead** from a neighbour, up to 6 with more of them; solar flares; strangers on their way to you. And **raiders overheard**: you are told up to 6 hours ahead on a good line, about 2 on a poor one ([who warns you first](help-from-other-factions.md#who-warns-you-of-a-raid-on-foot)); if it walks in from a town, [a caravan can meet it on the road](help-from-other-factions.md#meeting-a-raid-on-the-road). Your own jammer deafens you to them |
 
 ### Standing orders
 

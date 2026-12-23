@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 using Phobos.Framework.WorldMap;
 using Phobos.Framework.Incidents;
@@ -13,7 +15,8 @@ namespace Phobos.Radio.Services;
 /// warning"): when the storyteller sends raiders against a colony with an ally whose settlement its stations reach, the ally calls with a
 /// warning, and the raid arrives the rules' few hours later, through the game's own incident queue. A raid a quest or the dev tools start,
 /// or one already queued, is never held. Behind the setting "Allies warn of raids by radio", on by default (a benefit, no risk).
-/// <para>Simplification [A]: any ally in reach warns, wherever the raiders come from; their path is not worked out.</para>
+/// <para>Simplification [A]: any ally in reach warns, wherever the raiders come from. Since Radio 0.546.0 one whose town lies beside the way of raiders on foot warns
+/// sooner (<see cref="RaidWarnings"/>, RH2).</para>
 /// <para>Cost: one look at the incident each time the storyteller fires one; for a raid on a colony, one reach search per ally faction,
 /// kept a game hour.</para>
 /// </summary>
@@ -29,32 +32,40 @@ public static class RadioNews
         if (fi.def.Worker is not IncidentWorker_RaidEnemy || fi.parms.forced || fi.parms.quest != null) return false;
         if (fi.parms.target is not Map map || !WorldPlaces.PlayersPlace(map)) return false;
         if (!fi.def.Worker.CanFireNow(fi.parms)) return false;
-        if (WarningAlly(map) is not { } ally) return false;
-        // Radio 0.73.0 (RN4b; docs/development/radio-life-on-the-air.md): an ally's warning is heard only if someone listens; one nobody hears is missed (logged), and the raid comes as the game sends it.
-        if (RadioWatch.Hear(map, ally.Faction.Name, "PhobosRadioWatch_WhatRaid".Translate().Resolve(), "raid warning", matters: true) == null) return false;
-        int delay = Mathf.RoundToInt(RadioRulesDef.Current.radioRaidWarningHours * GenDate.TicksPerHour);
-        // Queued, it fires through the storyteller again, then as any raid does; RetryDurationTicks as the game queues its own.
-        int fireTick = Find.TickManager.TicksGame + delay;
-        Find.Storyteller.incidentQueue.Add(fi.def, fireTick, fi.parms, GenDate.TicksPerDay);
-        // When it fires, D'thorga Framework lets it through Rimatomics' and Fortified's holds (Framework 0.383.0).
-        RaidHolds.MarkHeld(fi, fireTick);
-        string text = "PhobosRadioNews_RaidWarning".Translate(ally.Faction.Name.Named("FACTION"), ally.Settlement.LabelCap.Named("SETTLEMENT"),
-            map.Parent.LabelCap.Named("COLONY"), delay.ToStringTicksToPeriod().Named("TIME")).Resolve();
-        Find.LetterStack.ReceiveLetter("PhobosRadioNews_RaidWarningLabel".Translate(), text, LetterDefOf.ThreatSmall, new LookTargets(map.Parent));
-        RadioLog.Add(RadioLogKind.Diplomacy, text);
-        if (Seen.Wants("radio.raid-warning", null)) Seen.Note("radio.raid-warning", null, ally.Faction.Name + ", " + delay.ToStringTicksToPeriod());
+        if (WarningAlly(map) is not { } ally || !Heard(map, ally)) return false;
+        RaidWarnings.Hold(fi, map, Call(map, ally, RadioRulesDef.Current.radioRaidWarningHours, passing: false));
         return true;
     }
 
-    /// <summary>An ally whose settlement this colony's stations reach, or null.</summary>
-    static FactionDoctorLink? WarningAlly(Map map)
+    /// <summary>Whether anybody hears an ally's warning call: one nobody hears is missed (logged), and the raid comes as the game sends it (Radio 0.73.0, RN4b;
+    /// docs/development/radio-life-on-the-air.md).</summary>
+    internal static bool Heard(Map map, FactionDoctorLink ally) =>
+        RadioWatch.Hear(map, ally.Faction.Name, "PhobosRadioWatch_WhatRaid".Translate().Resolve(), "raid warning", matters: true) != null;
+
+    /// <summary>An ally's warning call (Radio 0.546.0: shared with <see cref="RaidWarnings"/>). <paramref name="passing"/>: the raiders were seen near a town of theirs.</summary>
+    internal static RaidWarned Call(Map map, FactionDoctorLink ally, float hours, bool passing)
+    {
+        NamedArgument faction = ally.Faction.Name.Named("FACTION"), from = ally.Settlement.LabelCap.Named("SETTLEMENT"), colony = map.Parent.LabelCap.Named("COLONY");
+        return new RaidWarned("ally by radio", hours, RaidTells.None, "PhobosRadioNews_RaidWarningLabel".Translate(),
+            time => (passing ? "PhobosRadioNews_RaidWarningPassing".Translate(faction, from, colony, time) : "PhobosRadioNews_RaidWarning".Translate(faction, from, colony, time)).Resolve())
+        {
+            Noted = time =>
+            {
+                if (Seen.Wants("radio.raid-warning", null)) Seen.Note("radio.raid-warning", null, ally.Faction.Name + ", " + time);
+            },
+        };
+    }
+
+    static FactionDoctorLink? WarningAlly(Map map) => Allies(map).FirstOrDefault();
+
+    /// <summary>Each ally with a settlement this colony's stations reach.</summary>
+    internal static IEnumerable<FactionDoctorLink> Allies(Map map)
     {
         foreach (Faction faction in Find.FactionManager.AllFactionsListForReading)
         {
             if (faction.IsPlayer || faction.PlayerRelationKind != FactionRelationKind.Ally) continue;
-            if (RadioDiplomacy.Reach(map, faction) is { } link) return link;
+            if (RadioDiplomacy.Reach(map, faction) is { } link) yield return link;
         }
-        return null;
     }
 }
 
@@ -88,7 +99,10 @@ internal static class Patch_Storyteller_TryFire_RaidWarning
         // What falls from the sky, and a flare, while a huge telescope watches (Radio 0.193.0, HT10 and HT16).
         // A town that trusts the colony by letter sends word too (Radio 0.268.0, MA14), after an ally's and before word of mouth.
         // Radio 0.335.0 (NR2, VR6): first, a raid whose net our aircraft overhead drown stops to regroup.
-        if (!RaidNets.TryHold(fi) && !RadarWarning.TryHold(fi) && !RadioOverheardRaiders.TryHold(fi) && !RadioNews.TryHold(fi) && !TownPost.TryHold(fi) && !RadioWordOfMouthWarning.TryHold(fi)
+        // Radio 0.546.0 (slice fa-s10): a raid that walks in by land from its town is asked of every source at once, and the longest warning holds it
+        // (docs/development/raid-warnings.md). The six holds after it are then only for the raids that do not.
+        if (!RaidWarnings.TryHold(fi, out bool walks)
+            && (walks || !RaidNets.TryHold(fi) && !RadarWarning.TryHold(fi) && !RadioOverheardRaiders.TryHold(fi) && !RadioNews.TryHold(fi) && !TownPost.TryHold(fi) && !RadioWordOfMouthWarning.TryHold(fi))
             && !SkyRocks.TryHoldFlare(fi) && !RadioForewarnings.TryHold(fi) && !OrbitShips.TryHold(fi) && !SkyRocks.TryHold(fi) && !TraderCalls.TryHold(fi))
         {
             before.PutBack(fi.parms);

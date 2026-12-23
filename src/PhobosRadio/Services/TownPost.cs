@@ -79,31 +79,43 @@ public static class TownPost
         if (fi.parms.target is not Map map || !map.IsPlayerHome) return false;
         if (!fi.def.Worker.CanFireNow(fi.parms)) return false;
         if (fi.parms.faction is not { IsPlayer: false } raiders || Warner(raiders) is not { } town) return false;
-        int delay = Mathf.RoundToInt(RadioRulesDef.Current.radioRaidWarningHours * GenDate.TicksPerHour);
-        int fireTick = Find.TickManager.TicksGame + delay;
-        // Queued, it fires through the storyteller again, then as any raid does; RetryDurationTicks as the game queues its own.
-        Find.Storyteller.incidentQueue.Add(fi.def, fireTick, fi.parms, GenDate.TicksPerDay);
-        RaidHolds.MarkHeld(fi, fireTick, known: true);
-        string text = "PhobosRadioTrust_RaidWarning".Translate(town.LabelCap.Named("TOWN"), raiders.Name.Named("FACTION"), map.Parent.LabelCap.Named("COLONY"),
-            delay.ToStringTicksToPeriod().Named("TIME")).Resolve();
-        Find.LetterStack.ReceiveLetter("PhobosRadioTrust_RaidWarningLabel".Translate(), text, LetterDefOf.ThreatSmall, new LookTargets(map.Parent));
-        RadioLog.Add(RadioLogKind.Diplomacy, text);
-        if (Seen.Wants("radio.trust-raid-warning", null)) Seen.Note("radio.trust-raid-warning", null, town.LabelCap + ", " + raiders.Name + ", " + delay.ToStringTicksToPeriod());
+        RaidWarnings.Hold(fi, map, Word(map, raiders, town, RadioRulesDef.Current.radioRaidWarningHours, passing: false));
         return true;
     }
+
+    /// <summary>A trusted town's word of a raid (Radio 0.546.0: shared with <see cref="RaidWarnings"/>). <paramref name="passing"/>: they saw the raiders go by.</summary>
+    internal static RaidWarned Word(Map map, Faction raiders, Settlement town, float hours, bool passing) =>
+        new("friend by letter", hours, RaidTells.Whose, "PhobosRadioTrust_RaidWarningLabel".Translate(),
+            time => (passing ? "PhobosRadioTrust_RaidWarningPassing".Translate(town.LabelCap.Named("TOWN"), raiders.Name.Named("FACTION"), map.Parent.LabelCap.Named("COLONY"), time)
+                : "PhobosRadioTrust_RaidWarning".Translate(town.LabelCap.Named("TOWN"), raiders.Name.Named("FACTION"), map.Parent.LabelCap.Named("COLONY"), time)).Resolve())
+        {
+            Noted = time =>
+            {
+                if (Seen.Wants("radio.trust-raid-warning", null)) Seen.Note("radio.trust-raid-warning", null, town.LabelCap + ", " + raiders.Name + ", " + time);
+            },
+        };
 
     /// <summary>A town that trusts the colony, of another faction than the raiders' and not at war with it, within <see cref="WarnTiles"/> of one of the raiders' towns.</summary>
     static Settlement? Warner(Faction raiders)
     {
-        List<Settlement> theirs = Find.WorldObjects.Settlements.Where(each => each.Faction == raiders).ToList();
-        if (theirs.Count == 0) return null;
+        List<Settlement> theirs = TownsOf(raiders);
+        return theirs.Count == 0 ? null : Trusted(raiders).FirstOrDefault(town => SeesThemGo(town, theirs));
+    }
+
+    internal static List<Settlement> TownsOf(Faction faction) => Find.WorldObjects.Settlements.Where(each => each.Faction == faction).ToList();
+
+    /// <summary>Whether a town is near enough one of the raiders' towns to see them set out.</summary>
+    internal static bool SeesThemGo(Settlement town, List<Settlement> theirs) => theirs.Any(each => WorldPlaces.TilesApart(each.Tile, town.Tile) <= WarnTiles);
+
+    /// <summary>The towns that would warn the colony of these raiders: they trust it by letter, are not the raiders' own, and are not at war with it.</summary>
+    internal static IEnumerable<Settlement> Trusted(Faction raiders)
+    {
         foreach (MailTie tie in MailTies.All)
         {
             if (tie.b != null || tie.a is not Settlement { Destroyed: false, Faction: { IsPlayer: false } faction } town || faction == raiders || faction.HostileTo(Faction.OfPlayer)) continue;
             if (MailTies.Stage(tie) < WarnsFrom || !FactionDoctors.Talks(faction)) continue;
-            if (theirs.Any(each => WorldPlaces.TilesApart(each.Tile, town.Tile) <= WarnTiles)) return town;
+            yield return town;
         }
-        return null;
     }
 
     /// <summary>Whether a town holds the colony's mail whatever its faction's goodwill (MA14, trusted).</summary>

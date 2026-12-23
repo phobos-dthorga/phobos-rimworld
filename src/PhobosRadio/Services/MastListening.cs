@@ -55,12 +55,17 @@ public static class TownEars
             if (mast.Node() is not { } node) continue;
             homes ??= Listening();
             foreach ((Pawn listener, List<RelayNode> ends) in homes)
-                if (RelayNodes.BestChain(ends, new[] { node }, RelayNodes.All(), leaseHolder: (mast, "PhobosRadioMastListening")) != null)
+                if (CarriesHome(ends, new[] { node }, (mast, "PhobosRadioMastListening")))
                     return new PostHeard(mast, heard.By, listener, heard.MarginDb);
             if (Seen.Wants("radio.mast-listening", null, "no way home")) Seen.Note("radio.mast-listening", null, mast.LabelCap + " heard " + net.Label, "no way home");
         }
         return null;
     }
+
+    /// <summary>Whether word from far off gets to a home by radio, through the repeaters (Radio 0.546.0: one search for a post, a picket and another home of ours).</summary>
+    /// <param name="leaseHolder">Whose places at the repeaters it takes (<see cref="RelayNodes"/>).</param>
+    internal static bool CarriesHome(IReadOnlyList<RelayNode> homeEnds, IReadOnlyList<RelayNode> farEnds, object leaseHolder) =>
+        homeEnds.Count > 0 && farEnds.Count > 0 && RelayNodes.BestChain(homeEnds, farEnds, RelayNodes.All(), leaseHolder) != null;
 
     /// <summary>The homes with a station and somebody, or a subpersona, listening.</summary>
     static List<(Pawn Listener, List<RelayNode> Ends)> Listening()
@@ -104,12 +109,12 @@ public static class MastListening
     }
 
     /// <summary>What the town has to spare at the post, in dB, where its net is made out; or null.</summary>
-    static double? Heard(RelayNode net, RelayNode post) =>
+    internal static double? Heard(RelayNode net, RelayNode post) =>
         LinkBudgetService.EvaluateOneWay(net, post, Rules) is { } link && NetworkRule.MadeOut(Rules.MarginBands.Classify(link.Budget.Forward.MarginDb))
             ? link.Budget.Forward.MarginDb : null;
 
     /// <summary>The post's receiver at this mast, on one of its antennas.</summary>
-    static RelayNode? End(WorldObject_PhobosRelayMast mast, ListeningAerial by) =>
+    internal static RelayNode? End(WorldObject_PhobosRelayMast mast, ListeningAerial by) =>
         SettlementRadios.EndFor(by == ListeningAerial.Tall ? RelayDefOf.PhobosRadio_ListeningTallUnit : RelayDefOf.PhobosRadio_ListeningWireUnit) is { } end
             ? new RelayNode(end, mast.Tile, mast.LabelCap, mast, SiteMetres: RelayNode.SiteOf(mast.Tile)) : null;
 
@@ -145,7 +150,8 @@ public static class MastListening
         if (!caravan.IsPlayerControlled || mast is WorldObject_PhobosRadarSite) yield break;
         NamedArgument where = mast.LabelCap.Named("MAST"), watts = Rules.mastListeningWatts.ToString("0").Named("WATTS");
         yield return MastFittings.Button("PhobosRadio_MastListeningTallFit".Translate(),
-            "PhobosRadio_MastListeningTallFitDesc".Translate(where, watts, MastFittings.CostText(Costs(ListeningAerial.Tall)).Named("COST")),
+            "PhobosRadio_MastListeningTallFitDesc".Translate(where, watts, MastFittings.CostText(Costs(ListeningAerial.Tall)).Named("COST"),
+                Rules.raidPostMostHours.ToString("0.#").Named("HOURS")),
             () => Fit(caravan, mast, ListeningAerial.Tall), Refusal(caravan, mast, ListeningAerial.Tall), Picture(true, mast.HasAerial(ListeningAerial.Wire)));
         yield return MastFittings.Button("PhobosRadio_MastListeningWireFit".Translate(),
             "PhobosRadio_MastListeningWireFitDesc".Translate(where, watts, MastFittings.CostText(Costs(ListeningAerial.Wire)).Named("COST")),

@@ -5,6 +5,45 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.546.0] - 2026-12-23 - Draft
+
+How long a warning of a raid on foot lasts now follows from what knows of the raiders (slice fa-s10; docs/development/raid-warnings.md, RH1 to RH18), on the
+owner's go and six answers of 23 Dec 2026. The words players read are the agent's, for the owner to revise. It needs D'thorga Framework 0.865.0. No setting is
+added, removed or given a new default. **Radar warns of drop and air raids** is now called **Radar warns of raids**.
+
+### Added
+
+- **More to hear raiders with, so more time before they arrive.** For raiders who walk to you from their town, everything you have that could know of them is
+  asked, and the longest warning counts. One letter tells what all of them know.
+- **A listening post warns up to 12 hours ahead.** With its tall antenna, a post at a repeater mast beside the raiders' way makes out their hand-held radios
+  and sends word home: who, how many and from which side.
+- **Your own people on the way warn you.** A caravan that has halted beside the raiders' way, or a truck there with its ground surveillance mast up, calls
+  home by radio up to 6 hours ahead.
+- **A radar with the moving-target filter sees raiders on foot**, half an hour to 4 hours ahead, more from high ground. It counts them and never says who they are. It
+  sees tribes, who have no radios to overhear.
+- **Another colony of yours can overhear raiders bound for this one**, and sends word by radio.
+- **Raiders on the road show on a radar scope** that sees people on the ground.
+
+### Changed
+
+- **Your radios warn of raiders on foot up to 6 hours ahead on a good line**, instead of 2. On a poor line it is still 2.
+- **Friends warn up to 6 hours ahead when the raiders walk past a town of theirs**, whether an ally by radio or a town that trusts you by letter. Otherwise it is still 3.
+- **Raiders you already heard gathering are named from the start**, if this is the raid they gathered for.
+- **A direction-finding array gives the raiders' side even when nobody can follow what they say.**
+- **Raiders on foot talk on the bands their town uses**, so what your radios overhear and what your aircraft jam is the same. They no longer carry their
+  town's aircraft and boat radios.
+
+### For modders
+
+- **How long each source warns, at most, is a figure in the radio rules**: raidRadioMostHours, raidPostMostHours, raidFriendMostHours, raidFriendTiles,
+  raidFootRadarMostHours, raidPicketMostHours and wordOfMouthRaidHours.
+- **RaidWarnings.Register adds your own lookouts beside a road** (IRaidPicketSource): what they see, and the radios they call home with.
+- **A town radio part may set onFoot to false** when people walking would not carry its set.
+
+### Save compatibility
+
+- Safe to update mid-game. A raid already held comes when its warning said.
+
 ## [0.545.0] - 2026-12-23 - Draft
 
 A listening post at a repeater mast (slice fa-s9; docs/development/rtg-carried.md, RC11 and RC17 to RC24), on the owner's go and four

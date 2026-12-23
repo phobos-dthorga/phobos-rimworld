@@ -1068,6 +1068,11 @@ public class RadioRulesDef : Def
     public float overheardRaidTiles = 3f;
     /// <summary>How long an overheard raid is held, in game hours (RN30).</summary>
     public float overheardRaidHours = 2f;
+    /// <summary>How long raiders on foot are warned of, at most, by each source that knows of them (Radio 0.546.0; docs/development/raid-warnings.md, RH18), in game hours
+    /// [the owner's card rh-balance, "Yes, these hours"]: a friend whose town they pass, within so many tiles; our radios at home on a good line; a listening post;
+    /// a radar at home that tells people from the ground; our own people beside their way; and travellers.</summary>
+    public float raidFriendTiles = 8f;
+    public float raidFriendMostHours = 6f, raidRadioMostHours = 6f, raidPostMostHours = 12f, raidFootRadarMostHours = 4f, raidPicketMostHours = 6f, wordOfMouthRaidHours = 1.5f;
     /// <summary>How far out, in tiles, a trader caravan's call ahead comes from, towards its faction's nearest town (NR9, Radio 0.339.0) [A].</summary>
     public float traderCallTiles = 3f;
     /// <summary>How many game hours before it comes a trader caravan calls ahead, and so how long a storyteller's caravan is held (NR9) [A].</summary>

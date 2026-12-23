@@ -313,7 +313,8 @@ public class CompRadar : ThingComp, IPhobosUpgradePicture, IPhobosUpgradeNote
         {
             double low = rules.radarClutterMetres * 0.5;
             return "PhobosRadar_MovingTargetNote".Translate(AirDefence.Distance(SeenAt(without, low)).Named("BEFORE"),
-                AirDefence.Distance(SeenAt(with, low)).Named("AFTER"), low.ToString("0").Named("HEIGHT")).Resolve();
+                AirDefence.Distance(SeenAt(with, low)).Named("AFTER"), low.ToString("0").Named("HEIGHT"),
+                AirDefence.Distance(SeesMetres(GroundTrafficTargets.OnFootSquareMetres, GroundTrafficTargets.HeightMetres, HeightWith(with.Figure(TowerFigure, Props.mastMetres)), true)).Named("FOOT")).Resolve();
         }
         return RadarJamming.HoppingNote(parent, burnThroughMetres, without, with);
     }

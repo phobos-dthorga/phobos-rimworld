@@ -237,6 +237,7 @@
       <li>PhobosRadio_Airband</li>
       <li>PhobosRadio_MilitaryUHF</li>
     </bands>
+    <onFoot>false</onFoot>
     <setLabel>air band set</setLabel>
     <price>4000</price>
     <odds>
@@ -273,6 +274,7 @@
     <bands>
       <li>PhobosRadio_Marine</li>
     </bands>
+    <onFoot>false</onFoot>
     <needsCoast>true</needsCoast>
     <setLabel>marine VHF set</setLabel>
     <price>900</price>

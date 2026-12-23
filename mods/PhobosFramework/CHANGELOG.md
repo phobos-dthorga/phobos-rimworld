@@ -4,6 +4,24 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.865.0] - 2026-12-23 - Draft
+
+What D'thorga Signals and Society 0.546.0's longer warnings need (slice fa-s10; docs/development/raid-warnings.md). No setting is added, removed or given a new default.
+
+### Fixed
+
+- **Raiders you were warned of start where the warning says they are.** They stood up to a tile too far out on the world map for the time they had left, and
+  walked a little fast to make up for it.
+
+### For modders
+
+- **RaidWarningRule** works out how far ahead a raid on foot is known of: where its way first comes within a reach, and the hours from there.
+- **RaidColumns.WayOf** gives the way a raid walks from its town, **TilesPerHour** its pace, and **OnRoad** and **ColumnOf** the raiders now on the world map.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.863.0] - 2026-12-23 - Draft
 
 The file of features seen working grows more slowly (slice sp-s3.6; docs/development/companion-speed.md, SP19), on the owner's card of 23 Dec 2026. No
