@@ -1,6 +1,6 @@
 # One systems model for vehicles and buildings (11 Dec 2026)
 
-**Status (20 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s9): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; slice 4 built (Framework 0.812.0: Chemistry's works as one kind of building machine, with one log, one alert and one mending rule: [as built](#step-3-as-built)); a works' readings made quantities of the model, with a Machine tab (Framework 0.831.0, the owner's card ms-plant-readings-as-quantities: [as built](#readings-as-quantities-as-built)); step 4, a cost line for each kind of machine, has its timing built (Framework 0.841.0, slice ms-s6.1: [as built](#step-4-first-piece-as-built-framework-08410)) and its cost lines wait for the owner's timing run, though the recordings of 22 Dec 2026 give the works and a ceiling for the rest ([the figures](#step-4-second-piece-what-the-recordings-of-22-dec-2026-say)); noise and slice 5 are design. Rows MS1 to MS15. The owner answered its five questions on 12 Dec 2026, each the
+**Status (20 Dec 2026):** partly carried out; its slices are listed in `config/designs/ms.json` (ms-s1 to ms-s10): [an audit of every machine of ours and the plan to finish](#the-audit-of-18-dec-2026). Slice 1 built (Framework 0.625.0: [as built](#slice-1-as-built-framework-06250)); slice 2's first part built (Framework 0.629.0, the wood chipper: [as built](#slice-2-first-part-as-built-framework-06290)); slice 2's second part built (Framework 0.631.0: parts by role, a building's own draw, shedding, the one alert, a tab for every machine: [as built](#slice-2-second-part-as-built-framework-06310)); slice 3's first part built (Framework 0.722.0: the power-net ledger and the generator hall: [as built](#slice-3-first-part-as-built-framework-07220)); slice 3 finished (Framework 0.795.0, Signals and Society 0.523.0: radioisotope generators, standby batteries, upgrades that move a machine's parameters: [as built](#step-2-as-built)); a second recording read for step 4 (20 Dec 2026: [the figures](#the-recording-of-20-dec-2026-after-steps-1-and-2)), the kinds it lacks still wanting one; slice 4 built (Framework 0.812.0: Chemistry's works as one kind of building machine, with one log, one alert and one mending rule: [as built](#step-3-as-built)); a works' readings made quantities of the model, with a Machine tab (Framework 0.831.0, the owner's card ms-plant-readings-as-quantities: [as built](#readings-as-quantities-as-built)); step 4, a cost line for each kind of machine, has its timing built (Framework 0.841.0, slice ms-s6.1: [as built](#step-4-first-piece-as-built-framework-08410)) and its cost lines wait for the owner's timing run, though the recordings of 22 Dec 2026 give the works and a ceiling for the rest ([the figures](#step-4-second-piece-what-the-recordings-of-22-dec-2026-say)); noise is design; slice 5 is planned (23 Dec 2026: [other authors' buildings](#slice-5-planned-other-mods-and-the-games-buildings-slice-ms-s5-23-dec-2026)), with breakdowns that follow use as slice ms-s10, nothing of either built. Rows MS1 to MS20. The owner answered its five questions on 12 Dec 2026, each the
 agent's lean ([answered](#answered-on-the-decisions-page)): power and the chipper first, heat as a system of the model, a cost limit set after measuring.
 
 **The owner's words**, 11 Dec 2026: "I wish to explore the idea of giving buildings the ability to work much like our vehicles do already with
@@ -223,7 +223,7 @@ listed in [performance savings, round two](performance-savings.md#what-one-syste
 | **2. The building comp** | MS4 to MS8, MS11 | One machine of ours runs on it, measured |
 | **3. The first machines** | MS14 (power and the chipper), MS13 | Each measured, with a cost line here |
 | **4. Reactions inside** | MS12: Chemistry's works run as one system kind; one window, log and alert | The plant tests pass unchanged |
-| **5. Then decide** | The owner chooses, with the figures, whether other mods' and the game's buildings follow | The owner's word |
+| **5. Then decide** ([planned](#slice-5-planned-other-mods-and-the-games-buildings-slice-ms-s5-23-dec-2026)) | The owner chooses, with the figures, whether other mods' and the game's buildings follow | The owner's word |
 
 ## Slice 1, as built (Framework 0.625.0)
 
@@ -679,6 +679,87 @@ another mod's building would cost on the model, since it would carry systems of 
 **What the timing run needs, as the save stands** (PG7): dev mode on; the chippers chipping, the Fossor digging, the works running; **"Machines: reset
 timing"**, about an in-game day of play, one 60 s recording during it, then **"Machines: timing report"**. A computer and a generator hall get a line only if
 one is built and working; otherwise their line reads "not on the map".
+
+### Slice 5 planned: other mods' and the game's buildings (slice ms-s5, 23 Dec 2026)
+
+**My lean: no, they do not join the full model. One small piece of it can reach nearly all of them: breakdowns that follow use, not dice** (slice
+ms-s10). Nothing here is built. Four cards wait for the owner ([below](#slice-5s-cards)). Everything in this section is [A] unless marked.
+
+#### What stands in the colony
+
+Counted on 23 Dec 2026 from the owner's save PG7 (one map), its Defs read as patched on 22 Dec: every building that draws or gives power, or burns fuel.
+
+| Whose | Standing | The largest groups |
+| --- | --- | --- |
+| Ours | about 230 | works, stations, radars |
+| The game's and its DLCs' | about 400 | 141 lights, 61 trade beacons, 47 gene banks, 22 autodoors, 22 benches, 17 sun lamps |
+| Other mods' | about 2,670 | 643 hydroponics basins, 534 lights, 218 coolers and heaters, 126 feeding tubes, 98 generators and transformers, 70 benches |
+
+#### Can the full model carry them?
+
+A look comes once every 250 ticks, so the cost a tick is **the number of machines × the cost of one look ÷ 250**. A works' look costs 105 to 150 µs
+([measured](#step-4-second-piece-what-the-recordings-of-22-dec-2026-say)); a small machine's is known only as a ceiling.
+
+| If one look costs | All 3,070 of theirs | 100 of them |
+| --- | --- | --- |
+| 4 µs | 0.05 ms a tick | 0.002 ms |
+| 20 µs | 0.25 ms | 0.008 ms |
+| 100 µs (about a works) | 1.2 ms | 0.04 ms |
+
+- **All of them: no.** It fits the vehicles' whole budget (0.05 ms) only at 4 µs a look, which nothing of ours has been shown to reach. About 870 of them never
+  tick today, so joining would also give them a tick they do not have.
+- **A short list: affordable, but it gains little.** The best candidates have their own simulation already (Rimatomics' reactors, Rimefeller's wells and
+  refiners), or belong to authors still changing them. Two models of one machine would disagree, and each update of theirs could break ours.
+- **They are not left out today.** The power-net ledger already counts every generator, battery and load on a net, whoever made it, so our machines
+  already answer to theirs.
+
+#### Breakdowns that follow use (slice ms-s10)
+
+**What the game does** [code, RimWorld 1.7, 23 Dec 2026]: every 1,041 ticks it rolls dice for each powered building that can break down, at an average of
+one failure in 228 days (13,680,000 ticks). Age, work and heat count for nothing: a cooler built this morning is as likely to fail as one twenty years old.
+**967 buildings in PG7 can break down** (722 other mods', 157 the game's, 88 ours), so at most about four fail a day.
+
+The shared rule is "honest data, not dice", and the dice here are the game's, so replacing them is the owner's choice.
+
+| # | Row | What it is | Lets · Stops · Changes · Noticed by | Kind and cost | Risk |
+| --- | --- | --- | --- | --- | --- |
+| MS16 | **Ours only, and the door open** | The full model stays on our buildings. A page in `docs/modding` shows another author how to put the machine comp on a building of their own | **Lets** an author opt in. **Stops** two models of one machine. **Changes** nothing in play. **Noticed by** nothing in play, by choice | A page; no code | None |
+| MS17 | **Running days** | Each building that can break down counts the time it runs with power, and fails when it has used up its life. The average life stays the game's 228 running days, through the figure other mods adjust | **Lets** the player see a failure coming. **Stops** a new machine failing on its first day. **Changes** what is kept running: a machine switched off does not age. **Noticed by** builders and the power net, as a breakdown is today | A comp with no tick, given at start-up; a few sums each 1,041 ticks in place of the dice; two numbers saved for each building | Low |
+| MS18 | **Hard use ages faster** | A room above 40 °C ages it half as fast again. Our own machines on the model use their wear instead, so nothing is worn twice | **Lets** cooling a machine room pay. **Changes** where machines are put. **Noticed by** the room | One temperature read each 1,041 ticks | Low |
+| MS19 | **Not all on one day** | Each life differs from the average, and each repair or service begins a new one | **Stops** 153 wall coolers built together from failing together | One number, worked out from the building's ID and how often it has been put right | Low |
+| MS20 | **Looked after before it fails** | Near the end of its life the building's text says so, and a builder can service it, which starts its count again | **Lets** the player choose the day. **Changes** breakdowns into planned work. **Noticed by** builders | The builders' service jobs the machines already use | Low |
+
+- **Gotcha, a new colony**: with lives all near the average, a colony would see almost no failures for its first three years or so, then
+  many. So lives are spread **from a quarter to one and three quarters of the average**: the first failures come after about 57 running days, and
+  the first two years bring about a third of today's failures (simulated). In an ordinary room the
+  long-run rate stays the game's. **Each repair must begin a new life**: one fixed life for each building would make about a quarter more failures than today
+  (simulated outside the game, 23 Dec 2026), because the short-lived ones fail over and over.
+- **An existing save**: nothing records how long a machine has run. Each starts part-way through its life, spread evenly: about a fifth more failures than
+  today for the first two years, then today's rate (simulated).
+- **The spread is not honest data, and its reason is stated**: the game keeps no record of how well a machine was made. It is worked out, never rolled,
+  so loading a save again changes nothing.
+- **What it must leave alone** [code]:
+  - Vanilla Expanded Framework scales the average by a building's own breakdown factor, so ours takes the average after that change.
+  - Vanilla Gravship Expanded skips the dice for its maintained ship parts, which have upkeep of their own; those stay out of ours.
+  - Breakdowns with a cause (a rough gravship landing, a storm, a reactor) are made directly, not by the dice, and stay as they are.
+- **Risk: low.** The loss is today's: one component and a builder's time, now with warning. So by the shared rule its setting, **"Machines break
+  down by use, not by chance"**, starts on. With it off, the game's dice return.
+- **Removing our mod** leaves the game's own breakdowns, and nothing broken in the save.
+- **Cost to run** (worked out, not measured): the pass over these buildings already runs every 1,041 ticks. Nothing is added to any tick or look, so
+  **ms-s10 does not wait for ms-s6's timing run**. Its own timing label is part of the build.
+- **What a next game would need**: the ageing sum is game-free (time run, average life, hard use, spread). A game brings what counts as running, and its repair job.
+
+#### Slice 5's cards
+
+| Card | The question | My lean |
+| --- | --- | --- |
+| `ms-others-join` | Do the game's and other mods' buildings join the full model? | Ours only, with the door open to authors |
+| `ms-breakdowns-by-use` | Should machines break down by use? | Yes, everything that can break down |
+| `ms-breakdown-spread` | How should lives differ? | A wide, fixed spread |
+| `ms-breakdown-service` | What can be done before it fails? | Builders service it for a little steel |
+
+**What would change my lean on the first**: the timing run showing a small machine's look well under 20 µs, and a named machine whose author wants it.
+The owner set "with the figures" as this slice's condition: the works' line and the ceiling are in, the line for each kind is not.
 
 ### Looking a few generations ahead
 

@@ -61,6 +61,7 @@
       "touches": ["record: docs/development/machine-systems.md"],
       "state": "firm",
       "after": ["ms-s6"],
+      "rows": ["MS16"],
       "waits": ["the owner's word, with the figures"]
     },
     {
@@ -99,6 +100,15 @@
       "go": "waits",
       "after": ["ms-s6"],
       "rows": ["MS15"]
+    },
+    {
+      "id": "ms-s10",
+      "name": "Breakdowns follow use, not dice: running days, hard use, a spread of lives, and a service before failure",
+      "touches": ["src/PhobosFramework/Machines/", "src/PhobosFramework/Rules/", "record: docs/development/machine-systems.md"],
+      "state": "firm",
+      "go": "waits",
+      "after": ["ms-s2"],
+      "rows": ["MS17-MS20"]
     }
   ]
 }

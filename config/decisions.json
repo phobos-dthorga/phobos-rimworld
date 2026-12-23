@@ -113,6 +113,122 @@
       "slices": [
         "fa-s10"
       ]
+    },
+    {
+      "id": "ms-others-join",
+      "question": "Should the game's and other mods' buildings run on our full machine model (readings, wear, a Machine tab)?",
+      "context": "Your save PG7 has about 3,070 powered or fuelled buildings that are not ours, and about 230 that are. If one look costs what a Chemistry works' does, all of theirs would add about 1.2 ms a tick, against a vehicle budget of 0.05. A line for each kind of small machine still waits for your timing run.",
+      "options": [
+        {
+          "id": "ours-only",
+          "label": "Ours only, with the door open",
+          "detail": "Our model stays on our buildings; a page shows other authors how to use it on theirs"
+        },
+        {
+          "id": "short-list",
+          "label": "A short list, after your timing run",
+          "detail": "A few kinds you name, such as generators; each must then be kept working through its author's updates"
+        },
+        {
+          "id": "every-machine",
+          "label": "Every powered building",
+          "detail": "The deepest colony, at a cost far over the budget"
+        }
+      ],
+      "lean": "ours-only",
+      "why": "Most are lights, basins and coolers with little to show, and the deep ones (reactors, refineries) already have their author's own simulation",
+      "from": "docs/development/machine-systems.md",
+      "slices": [
+        "ms-s5"
+      ],
+      "asked": "2026-12-23"
+    },
+    {
+      "id": "ms-breakdowns-by-use",
+      "question": "Should machines break down by how long they have run, in place of the game's dice?",
+      "context": "Today every powered building that can break down has the same chance, new or old: one failure in 228 days on average. 967 buildings in PG7 can, so at most about four fail a day. By use, a machine that is switched off does not age, and a hot room ages it faster. In an ordinary room the average stays the game's. A setting turns it off.",
+      "options": [
+        {
+          "id": "all-that-can",
+          "label": "Yes, every building that can break down",
+          "detail": "The game's, other mods' and ours, through the game's own breakdown; gravship parts keep their own upkeep"
+        },
+        {
+          "id": "ours-first",
+          "label": "Ours first",
+          "detail": "Our 88 change now; the rest follow if you like it in play"
+        },
+        {
+          "id": "keep-dice",
+          "label": "No, keep the game's dice",
+          "detail": "Nothing changes, and ms-s10 is dropped"
+        }
+      ],
+      "lean": "all-that-can",
+      "why": "It follows your rule of honest data, not dice, reaches nearly every machine, and adds nothing to any tick",
+      "from": "docs/development/machine-systems.md",
+      "slices": [
+        "ms-s10"
+      ],
+      "asked": "2026-12-23"
+    },
+    {
+      "id": "ms-breakdown-spread",
+      "question": "If machines break down by use, how should their lives differ from one another?",
+      "context": "PG7 has 153 wall coolers. Built together and run together, they would all fail within days of each other if every life were the same. The game keeps no record of how well a machine was made, so any difference has to be given to it. It would be worked out, never rolled, and each repair begins a new life.",
+      "options": [
+        {
+          "id": "wide-fixed",
+          "label": "A wide spread",
+          "detail": "Lives from a quarter to one and three quarters of the average; first failures after about 57 running days"
+        },
+        {
+          "id": "narrow-fixed",
+          "label": "A narrow spread",
+          "detail": "Within a quarter of the average; a new colony sees almost none for about three years, then many"
+        },
+        {
+          "id": "use-only",
+          "label": "No spread, only how each was used",
+          "detail": "The most honest, but machines built together fail together"
+        }
+      ],
+      "lean": "wide-fixed",
+      "why": "It keeps failures coming at about the game's pace in both a new colony and an old one",
+      "from": "docs/development/machine-systems.md",
+      "slices": [
+        "ms-s10"
+      ],
+      "asked": "2026-12-23"
+    },
+    {
+      "id": "ms-breakdown-service",
+      "question": "If machines break down by use, what can you do before one fails?",
+      "context": "A breakdown costs one component and a builder's time, and the machine is off until it is mended. Near the end of its life a machine's text would say that it is tired.",
+      "options": [
+        {
+          "id": "builders-service",
+          "label": "Builders service it for a little steel",
+          "detail": "They do it by themselves once it is tired, as they sharpen the chipper's blades; its count starts again"
+        },
+        {
+          "id": "on-order",
+          "label": "Only when you order it",
+          "detail": "The same service, with a button on each machine"
+        },
+        {
+          "id": "show-only",
+          "label": "Nothing, only the warning",
+          "detail": "You see it coming and keep a component ready"
+        }
+      ],
+      "lean": "builders-service",
+      "why": "With hundreds of machines, ordering each one by hand would be a chore",
+      "from": "docs/development/machine-systems.md",
+      "slices": [
+        "ms-s10"
+      ],
+      "asked": "2026-12-23"
     }
   ]
 }
