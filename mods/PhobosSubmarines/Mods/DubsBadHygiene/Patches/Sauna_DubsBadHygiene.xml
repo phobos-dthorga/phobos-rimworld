@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- With Dubs Bad Hygiene, her sauna is one of its own (0.25.0; the owner, 23 Dec 2026: "make it a tie-in with the Dub's Hygiene one, if so, but meant for
+       our submarine"): the same research, the same kind of recreation, and what its saunas do for a body, through D'thorga Framework's tie-in. Hers stays a cabin
+       of 2 by 2 cells, since Dubs' own needs a whole room round its heater. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/JobDef[defName="PhobosSubmarines_SitInSauna"]/driverClass</xpath>
+    <value>
+      <driverClass>Phobos.Framework.Hygiene.JobDriver_PhobosHydrotherapy</driverClass>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/JobDef[defName="PhobosSubmarines_SitInSauna"]/joyKind</xpath>
+    <value>
+      <joyKind>Hydrotherapy</joyKind>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/JoyGiverDef[defName="PhobosSubmarines_SitInSauna"]/joyKind</xpath>
+    <value>
+      <joyKind>Hydrotherapy</joyKind>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PhobosSubmarines_Sauna"]/researchPrerequisites</xpath>
+    <value>
+      <li>Saunas</li>
+    </value>
+  </Operation>
+</Patch>

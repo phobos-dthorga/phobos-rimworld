@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <loadFolders>
-  <!-- RimWorld 1.7 only (owner, 8 November 2026; docs/development/building.md). Every dependency is required (About.xml), so there are no
-       tie-in folders yet; the optional mods in docs/development/strategic-submarine.md, "Her own mod", will each get an IfModActive folder. -->
+  <!-- RimWorld 1.7 only (owner, 8 November 2026; docs/development/building.md). Optional mods each get an
+       IfModActive folder (docs/development/strategic-submarine.md, "Her own mod"); Dubs Bad Hygiene's is patches alone (0.25.0). -->
   <v1.7>
     <li>/</li>
     <li>Common</li>
     <li>1.7</li>
+    <li IfModActive="Dubwise.DubsBadHygiene">Mods/DubsBadHygiene</li>
   </v1.7>
 </loadFolders>

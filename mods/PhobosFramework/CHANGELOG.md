@@ -4,6 +4,17 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.862.0] - 2026-12-23 - Draft
+
+People drawn using what they use, for D'thorga Submarines 0.25.0's gym corner and sauna, on the owner's words with their pick of 23 Dec 2026. No setting is
+new or changed.
+
+### For modders
+
+- **A person can be drawn on a building or inside it while they use it.** Give the building PhobosUsedInPlaceExtension (where the body is, and how it moves
+  for something like a rowing machine), the job JobDriver_PhobosUseInPlace and the joy giver JoyGiver_PhobosUseInPlace. It is all XML.
+- **JobDriver_PhobosHydrotherapy** gives a one-piece sauna the effects of Dubs Bad Hygiene's own. It is loaded only with that mod.
+
 ## [0.861.0] - 2026-12-23 - Draft
 
 A warned raid is a column on the world map that can be met (slice fa-s5; docs/development/faction-attacks.md, "Slice 5, move is the hold, as built"), on the

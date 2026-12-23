@@ -5,7 +5,7 @@ missile tubes ahead of the sail. She lies at a berth, modest outside and large i
 
 One of House D'thorga's mods (also spelt dthorga).
 
-Version 0.24.0, built 20 December 2026 for House D'thorga.
+Version 0.25.0, built 23 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -36,7 +36,7 @@ Version 0.24.0, built 20 December 2026 for House D'thorga.
 | **Candle furnace** and **canister bed**, with **chlorate candles** and **lithium hydroxide canisters** | Air for a bad day, with no power: used only when the plant falls short | Development mode only: the spawner |
 | **Strategic submarine on the blocks** | Her first four building stages in a drained dry dock of D'thorga Vehicles: laying down, her pressure hulls, her outer hull with the sail and tubes, and her fixed pieces inside. Each stage's goods are brought, then up to twelve builders work on her at once; a hit undoes only some of the stage being worked on. Once all four stand she becomes the strategic submarine, lying in the drained dock | Development mode only: the button **DEV: Lay down strategic submarine on the blocks** on a dry dock's gate |
 | **Her watches** | On the measuring hull, her stations are posts her crew stand in the **Watch** hour on the Schedule tab. **Fill the watches** splits her crew into three watches of eight hours (fewer and longer with too few hands) and paints them into the Schedule tab; **Name her captain** picks who commands her and stands no watch. She will not go deeper with nobody able to stand her helm or her ballast panel | The two buttons on the measuring hull |
-| **Plunge pool**, **sauna** and **gym corner** | Recreation of their own kinds, aboard her or on land: swimming (the pool's 16 tonnes of water count in her weight), a sauna that heats its room and draws 6,000 W, and a corner for working out that trains melee a little | The Joy tab of the build menu, after Electricity for the pool and sauna |
+| **Sauna** and **gym corner** | Recreation of their own kinds, aboard her or on land: a wooden cabin for two that heats its room and draws 6,000 W, and a rowing machine that trains melee a little. With Dubs Bad Hygiene the sauna counts as one of its saunas, and heals and rests people as they do. For a pool or hot tub, build that mod's | The Joy tab of the build menu; the sauna after Electricity, and after Dubs' **saunas** research with that mod |
 | **Forest panel** | A painted forest for a mess or a lounge: beauty only | The Furniture tab |
 | **Daylight panel** | A bright, cool light of 1,200 W. People standing in its light, in its own room, recover from cabin fever as if outdoors under a roof, aboard her or under a mountain. It does nothing for vitamin D | The Furniture tab, after Electricity |
 | **Air monitor** | Says how many days of food, oxygen, carbon dioxide, fuel, charge and water are left, and which runs out first | Development mode only: the spawner |
@@ -60,5 +60,5 @@ In **Options > Mod settings > D'thorga Submarines**.
 ## Credits
 
 Code and Defs by Phobos A. D'thorga (House D'thorga), MIT; art and sound CC BY 4.0 (the repository's
-[LICENSE](../../LICENSE)). Her hull, structure and air plant pictures were made with AI image generation (OpenAI's image model), picked
+[LICENSE](../../LICENSE)). Her hull, structure, air plant and comforts pictures were made with AI image generation (OpenAI's image model), picked
 by the owner and cut apart by script; how each was made is in its record under `assets/records/PhobosSubmarines/`.

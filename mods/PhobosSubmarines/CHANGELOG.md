@@ -4,6 +4,28 @@ Maintained from 16 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-23 - Draft
+
+The owner's pick of the paid sheet comforts (try 1) and the words with it: no pool of ours, a gym used properly, and the sauna tied to Dubs Bad Hygiene
+(docs/development/strategic-submarine-people.md, PE13). With D'thorga Framework 0.862.0. No setting is new or changed. How far the rower slides, how fast,
+and that two fit in the sauna are the agent's choices.
+
+### Added
+
+- **The sauna, gym corner, forest panel and daylight panel have pictures of their own.** Until now each borrowed one of the game's.
+- **With Dubs Bad Hygiene, the sauna counts as one of its saunas.** It needs the same research, gives the same kind of recreation, and heals and rests people
+  as those do.
+
+### Changed
+
+- **People row on the gym corner's rowing machine**, sliding on its seat, instead of standing in front of it.
+- **People go inside the sauna**, out of sight under its roof, two at a time.
+- **The plunge pool is gone.** Other mods, such as Dubs Bad Hygiene, make better pools and hot tubs, and you can build theirs aboard.
+
+### Save compatibility
+
+- Safe to add. A plunge pool built with 0.14.0 to 0.24.0 disappears when the save loads, with an error in the log: take it down first to get its steel back.
+
 ## [0.24.0] - 2026-12-20 - Draft
 
 The owner's answer to card sub-sister-plant ("Her sister follows her"), as the agent leaned, toward slice sub-s12 of her plant

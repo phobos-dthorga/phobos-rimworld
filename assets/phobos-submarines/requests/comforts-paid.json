@@ -21,19 +21,14 @@
    "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Comforts",
    "size": "pieces of 1 by 1 to 3 by 2 cells, 64 px a cell in game at normal zoom",
    "why": "they stand on her free floor and on land, so in the game world and the paid route (assets/AGENTS.md)",
-   "note": "five on one sheet, two tries, the owner picking one; a script cuts them apart. Until then each borrows one of the game's own pictures, tinted (config/art-audit.json)",
+   "note": "The owner picked try 1 on 23 Dec 2026 and left the pool out: other mods, Dubs Bad Hygiene above all, do pools better. A script cuts the other four apart (cut_sheet.py); each ships where its piece says",
    "cut": "ai",
    "sheet": [
     3,
     2
    ],
    "pieces": [
-    {
-     "name": "Pool",
-     "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Comforts/Pool.png",
-     "size": 384,
-     "square": false
-    },
+    null,
     {
      "name": "Sauna",
      "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Comforts/Sauna.png",
@@ -46,6 +41,7 @@
      "size": 256,
      "square": true
     },
+    null,
     {
      "name": "LoungeWall",
      "ships_as": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Comforts/LoungeWall.png",

@@ -7,8 +7,8 @@ read from each mod's `LoadFolders.xml`, the `MayRequire` entries in our Defs and
 
 ## Read this first
 
-- **125 tie-in folders across ten mods** (recounted 22 Dec 2026: Vehicles 37, Patches 36, Factory Additions 16, Framework 12,
-  Medical 7, Farming 2, Chemistry 2, Signals and Society 11, Water Tap 1, Weather 1; 167 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
+- **126 tie-in folders across eleven mods** (recounted 23 Dec 2026: Vehicles 37, Patches 36, Factory Additions 16, Framework 12,
+  Medical 7, Farming 2, Chemistry 2, Signals and Society 11, Water Tap 1, Weather 1, Submarines 1; 168 entries in the `LoadFolders.xml` lists, because a folder and its `1.7` or
   `Common` subfolder are listed as separate entries), all switched on by `IfModActive` or `IfModActiveAll` in the mod's
   `LoadFolders.xml`, plus a handful of tie-ins in C# that check for a mod by name. D'thorga Radio Framework's first, Vehicle
   Framework, came in its 0.10.0 (Vanilla Expanded Framework's pipe system is a hard dependency there, not a tie-in).
@@ -204,6 +204,12 @@ The mod needs D'thorga Framework alone. Its code is there.
 | Other mod (packageId) | What the tie-in does | Where |
 | --- | --- | --- |
 | Vehicle Framework (`SmashPhil.VehicleFramework`) | The weather mast, a fitting for land vehicles and boats that counts as the barometer wherever its vehicle stands (FDP8, Weather 0.2.0) | `Mods/VehicleFramework` |
+
+## D'thorga Submarines
+
+| Other mod (packageId) | What the tie-in does | Where |
+| --- | --- | --- |
+| Dubs Bad Hygiene (`Dubwise.DubsBadHygiene`) | Our sauna counts as one of its saunas: its research, its hydrotherapy recreation, and its rest and healing (0.25.0). Without it, the sauna is recreation alone | `Mods/DubsBadHygiene`; `SaunaTherapy.cs` in `src/PhobosFramework.Hygiene` |
 
 ## D'thorga Patches
 

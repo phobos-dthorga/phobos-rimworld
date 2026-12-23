@@ -1,0 +1,13 @@
+{
+  "target": "mods/PhobosSubmarines/Common/Textures/Phobos/Submarines/Comforts/Gym.png",
+  "source": "assets/phobos-submarines/generated/comforts/comforts-1.png",
+  "source_sha256": "b22acf55a7c559f44e97f3dd00c1a00503e15ced4a16ecbcb2911da50bce6be6",
+  "target_sha256": "0d362e84045839fc20877e941df93e65ed5387095111505202fb4ac4a4c776a0",
+  "size": [
+    256,
+    256
+  ],
+  "square": 3,
+  "date": "2026-12-23T01:58:54",
+  "tool": "cut_sheet.py: one object of a sheet, by its own transparency"
+}

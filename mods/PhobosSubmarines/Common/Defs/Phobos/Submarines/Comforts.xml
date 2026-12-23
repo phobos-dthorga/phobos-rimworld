@@ -4,15 +4,13 @@
     Her comforts and the daylight panel (Submarines 0.14.0; docs/development/strategic-submarine-people.md, PE13 and PE19, slice sub-pe-s4).
     Things the player builds on her free floor, or anywhere else: the slice is "on land too". Each comfort is a recreation source of the game's
     own kind (a JoyKindDef with a JoyGiverDef), so the game's own recreation and its tolerance for one kind work with them as with a chess
-    table. Sizes, costs, power and the joy figures are the agent's [A], for the owner to revise; the pool's water is 4 by 2 by 2 metres of the
-    Typhoon's pool, as given [S, disputed], so about 16 tonnes, counted in her weight by her census.
-    Pictures: each borrows one of the game's own, tinted, until the owner picks paid art (assets/phobos-submarines/requests/comforts-paid.json).
+    table. Sizes, costs, power and the joy figures are the agent's [A], for the owner to revise.
+    There is no pool (Submarines 0.25.0; the owner, 23 Dec 2026): other mods, Dubs Bad Hygiene above all, do pools better, and theirs can be built
+    aboard. With Dubs Bad Hygiene the sauna is one of its hydrotherapies (Mods/DubsBadHygiene/Patches).
+    People are drawn using these, not standing before them: PhobosUsedInPlaceExtension gives the place, in cells from the building's middle, read off
+    the picture (assets/phobos-submarines/requests/comforts-paid.json, try 1, the owner's pick).
   -->
 
-  <JoyKindDef>
-    <defName>PhobosSubmarines_Swimming</defName>
-    <label>swimming</label>
-  </JoyKindDef>
   <JoyKindDef>
     <defName>PhobosSubmarines_Sauna</defName>
     <label>sauna</label>
@@ -23,27 +21,18 @@
   </JoyKindDef>
 
   <JobDef>
-    <defName>PhobosSubmarines_Swim</defName>
-    <driverClass>JobDriver_WatchBuilding</driverClass>
-    <reportString>swimming.</reportString>
-    <joyDuration>3000</joyDuration>
-    <joyMaxParticipants>2</joyMaxParticipants>
-    <joyKind>PhobosSubmarines_Swimming</joyKind>
-    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
-  </JobDef>
-  <JobDef>
     <defName>PhobosSubmarines_SitInSauna</defName>
-    <driverClass>JobDriver_WatchBuilding</driverClass>
+    <driverClass>Phobos.Framework.Buildings.JobDriver_PhobosUseInPlace</driverClass>
     <reportString>sitting in the sauna.</reportString>
     <joyDuration>3000</joyDuration>
-    <joyMaxParticipants>3</joyMaxParticipants>
+    <joyMaxParticipants>2</joyMaxParticipants>
     <joyKind>PhobosSubmarines_Sauna</joyKind>
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
   <JobDef>
     <defName>PhobosSubmarines_WorkOut</defName>
-    <driverClass>JobDriver_WatchBuilding</driverClass>
-    <reportString>working out.</reportString>
+    <driverClass>Phobos.Framework.Buildings.JobDriver_PhobosUseInPlace</driverClass>
+    <reportString>rowing.</reportString>
     <joyDuration>3000</joyDuration>
     <joyMaxParticipants>1</joyMaxParticipants>
     <joySkill>Melee</joySkill>
@@ -53,21 +42,8 @@
   </JobDef>
 
   <JoyGiverDef>
-    <defName>PhobosSubmarines_Swim</defName>
-    <giverClass>JoyGiver_InteractBuildingInteractionCell</giverClass>
-    <baseChance>2</baseChance>
-    <thingDefs>
-      <li>PhobosSubmarines_Pool</li>
-    </thingDefs>
-    <jobDef>PhobosSubmarines_Swim</jobDef>
-    <joyKind>PhobosSubmarines_Swimming</joyKind>
-    <requiredCapacities>
-      <li>Moving</li>
-    </requiredCapacities>
-  </JoyGiverDef>
-  <JoyGiverDef>
     <defName>PhobosSubmarines_SitInSauna</defName>
-    <giverClass>JoyGiver_InteractBuildingInteractionCell</giverClass>
+    <giverClass>Phobos.Framework.Buildings.JoyGiver_PhobosUseInPlace</giverClass>
     <baseChance>2</baseChance>
     <thingDefs>
       <li>PhobosSubmarines_Sauna</li>
@@ -77,7 +53,7 @@
   </JoyGiverDef>
   <JoyGiverDef>
     <defName>PhobosSubmarines_WorkOut</defName>
-    <giverClass>JoyGiver_InteractBuildingInteractionCell</giverClass>
+    <giverClass>Phobos.Framework.Buildings.JoyGiver_PhobosUseInPlace</giverClass>
     <baseChance>2</baseChance>
     <thingDefs>
       <li>PhobosSubmarines_Gym</li>
@@ -108,55 +84,16 @@
   </ThingDef>
 
   <ThingDef ParentName="PhobosSubmarines_ComfortBase">
-    <defName>PhobosSubmarines_Pool</defName>
-    <label>plunge pool</label>
-    <description>A small steel-lined pool, two metres deep, with a pump that keeps its water moving and clean. Someone who swims a few lengths comes out feeling better. Its water weighs about sixteen tonnes, which matters aboard a boat.</description>
-    <graphicData>
-      <texPath>Things/Building/Production/HydroponicsBasin</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(3, 2)</drawSize>
-      <color>(90, 150, 190)</color>
-    </graphicData>
-    <size>(3, 2)</size>
-    <fillPercent>0.3</fillPercent>
-    <researchPrerequisites>
-      <li>Electricity</li>
-    </researchPrerequisites>
-    <costList>
-      <Steel>150</Steel>
-      <ComponentIndustrial>2</ComponentIndustrial>
-    </costList>
-    <statBases>
-      <MaxHitPoints>200</MaxHitPoints>
-      <WorkToBuild>6000</WorkToBuild>
-      <Flammability>0</Flammability>
-      <Beauty>4</Beauty>
-      <Mass>16000</Mass>
-      <JoyGainFactor>1.1</JoyGainFactor>
-    </statBases>
-    <comps>
-      <li Class="CompProperties_Power">
-        <compClass>CompPowerTrader</compClass>
-        <basePowerConsumption>200</basePowerConsumption>
-      </li>
-      <li Class="CompProperties_Flickable" />
-      <li Class="Phobos.Framework.Sounds.CompProperties_PhobosLoud">
-        <!-- A small circulation pump [A]: quiet, but she hears it. -->
-        <decibels>55</decibels>
-      </li>
-    </comps>
-  </ThingDef>
-
-  <ThingDef ParentName="PhobosSubmarines_ComfortBase">
     <defName>PhobosSubmarines_Sauna</defName>
     <label>sauna</label>
-    <description>A small wood-lined room with a hot stove and slatted benches. A few people sweat in it together and come out at ease. Its heater draws a great deal of power, and its heat goes into the room around it.</description>
+    <description>A small wood-lined cabin with a hot stove and slatted benches. Two people at a time sweat in it and come out at ease. Its heater draws a great deal of power, and its heat goes into the room around it.</description>
     <graphicData>
-      <texPath>Things/Building/Furniture/Shelf</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
+      <texPath>Phobos/Submarines/Comforts/Sauna</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2, 2)</drawSize>
-      <color>(170, 120, 80)</color>
     </graphicData>
+    <!-- Its roof is drawn over the people inside; the game reads this layer for drawing alone. -->
+    <altitudeLayer>PawnUnused</altitudeLayer>
     <size>(2, 2)</size>
     <fillPercent>1</fillPercent>
     <researchPrerequisites>
@@ -186,6 +123,12 @@
         <heatPerSecond>6</heatPerSecond>
       </li>
     </comps>
+    <modExtensions>
+      <li Class="Phobos.Framework.Buildings.PhobosUsedInPlaceExtension">
+        <near>(0, 0)</near>
+        <easeTicks>60</easeTicks>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="PhobosSubmarines_ComfortBase">
@@ -193,10 +136,9 @@
     <label>gym corner</label>
     <description>A rowing machine, a bench and a rack of weights bolted to the deck. Someone who works out here keeps their strength and their temper.</description>
     <graphicData>
-      <texPath>Things/Building/Furniture/Table2x2</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
+      <texPath>Phobos/Submarines/Comforts/Gym</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2, 2)</drawSize>
-      <color>(120, 120, 130)</color>
     </graphicData>
     <size>(2, 2)</size>
     <fillPercent>0.4</fillPercent>
@@ -210,6 +152,14 @@
       <Mass>250</Mass>
       <JoyGainFactor>1</JoyGainFactor>
     </statBases>
+    <modExtensions>
+      <li Class="Phobos.Framework.Buildings.PhobosUsedInPlaceExtension">
+        <!-- The seat's run along the rail, from knees up to legs out: 0.35 cells [A]. 150 ticks a stroke is 24 a minute, watched at normal speed [A]. -->
+        <near>(-0.49, -0.10)</near>
+        <far>(-0.49, -0.45)</far>
+        <strokeTicks>150</strokeTicks>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="BuildingBase">
@@ -217,10 +167,9 @@
     <label>forest panel</label>
     <description>A long painted panel of a forest in summer, for a mess or a lounge where nobody has seen a tree for months.</description>
     <graphicData>
-      <texPath>Things/Building/Furniture/Shelf</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(2, 1)</drawSize>
-      <color>(90, 140, 90)</color>
+      <texPath>Phobos/Submarines/Comforts/LoungeWall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2, 0.58)</drawSize>
     </graphicData>
     <altitudeLayer>Building</altitudeLayer>
     <rotatable>true</rotatable>
@@ -247,9 +196,9 @@
     <label>daylight panel</label>
     <description>A bright panel of cool white light, as strong as an overcast sky. People who spend some of their day under it feel less shut in, though it is no substitute for real sunshine on the skin. It draws a lot of power.</description>
     <graphicData>
-      <texPath>Things/Building/Production/LampSun</texPath>
+      <texPath>Phobos/Submarines/Comforts/DaylightPanel</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(230, 235, 245)</color>
+      <drawSize>(1, 1)</drawSize>
     </graphicData>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
