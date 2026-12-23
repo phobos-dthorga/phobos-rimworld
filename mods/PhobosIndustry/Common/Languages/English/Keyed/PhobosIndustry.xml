@@ -7,9 +7,9 @@
   <PhobosIndustry_SettingTownsBuildHalls>Towns build halls</PhobosIndustry_SettingTownsBuildHalls>
   <PhobosIndustry_SettingTownsBuildHallsDesc>Other people's towns build halls inside their walls (a tannery, a foundry, a gunsmith), enlarge those that do well and close those that do badly, paid for from what they put by. Off: halls already standing stay and work, and nothing new is started. Needs world industry, in Signals and Society's settings.</PhobosIndustry_SettingTownsBuildHallsDesc>
   <PhobosIndustry_SettingHowBusy>How busy towns are</PhobosIndustry_SettingHowBusy>
-  <PhobosIndustry_SettingHowBusyDesc>The least time between one town's new works. A town also needs a good reason, and the silver. Closing a hall does not wait for it.</PhobosIndustry_SettingHowBusyDesc>
+  <PhobosIndustry_SettingHowBusyDesc>The least time between one town's new works: a hall built or enlarged, or a mine, farm, mill or salvage yard opened on its land. A town also needs a good reason, and the silver. Closing a hall does not wait for it.</PhobosIndustry_SettingHowBusyDesc>
   <PhobosIndustry_PaceOff>Off</PhobosIndustry_PaceOff>
-  <PhobosIndustry_PaceOffDesc>No town builds, enlarges or closes a hall.</PhobosIndustry_PaceOffDesc>
+  <PhobosIndustry_PaceOffDesc>No town builds, enlarges or closes a hall, or opens a place on the world map.</PhobosIndustry_PaceOffDesc>
   <PhobosIndustry_PaceSlow>Slow</PhobosIndustry_PaceSlow>
   <PhobosIndustry_PaceSlowDesc>At least four years between one town's works.</PhobosIndustry_PaceSlowDesc>
   <PhobosIndustry_PaceOrdinary>Ordinary</PhobosIndustry_PaceOrdinary>
@@ -19,7 +19,7 @@
   <PhobosIndustry_SectionPlaces>Places</PhobosIndustry_SectionPlaces>
   <PhobosIndustry_SettingPlacesOnMapName>Places on the world map</PhobosIndustry_SettingPlacesOnMapName>
   <PhobosIndustry_SettingPlacesOnMap>Places on the world map: {COUNT}</PhobosIndustry_SettingPlacesOnMap>
-  <PhobosIndustry_SettingPlacesOnMapDesc>How many mines, farms, mills and salvage yards all the world's towns may have on the world map together, abandoned ones counted. When that many stand, a new one opens only if it is clearly better than the weakest, which then closes. A quarter are kept for towns near your colony. 0: none are opened. Lowered below what stands, places stay until they close by themselves. A place stands only on its town's own land, so with Factions hold land off (D'thorga Framework's settings) none is opened.</PhobosIndustry_SettingPlacesOnMapDesc>
+  <PhobosIndustry_SettingPlacesOnMapDesc>How many mines, farms, mills and salvage yards all the world's towns may have on the world map together, abandoned ones counted. Towns open them by themselves, on their own land, where the ground holds what they or a neighbour are short of. When that many stand, a new one opens only if it is clearly better than the weakest, which then closes. A quarter are kept for towns near your colony. 0: none are opened. Lowered below what stands, places stay until they close by themselves. A place stands only on its town's own land, so with Factions hold land off (D'thorga Framework's settings) none is opened.</PhobosIndustry_SettingPlacesOnMapDesc>
 
   <PhobosIndustry_SizeSmall>small</PhobosIndustry_SizeSmall>
   <PhobosIndustry_SizeMedium>medium</PhobosIndustry_SizeMedium>
@@ -38,6 +38,18 @@
   <PhobosIndustry_WhyUnsold>hardly anybody bought its {GOODS} for three quadrums</PhobosIndustry_WhyUnsold>
   <PhobosIndustry_WhyIdle>the town had next to nothing to run it on</PhobosIndustry_WhyIdle>
   <PhobosIndustry_WhyNewMaster>the town has a new master</PhobosIndustry_WhyNewMaster>
+  <!-- What a town's ground holds, for a place on it (0.5.0): the first half of a reason, as WhySpares is. -->
+  <PhobosIndustry_GroundOre>its hills hold ore</PhobosIndustry_GroundOre>
+  <PhobosIndustry_GroundStone>its hills give good stone</PhobosIndustry_GroundStone>
+  <PhobosIndustry_GroundObsidian>there is obsidian on its land</PhobosIndustry_GroundObsidian>
+  <PhobosIndustry_GroundFields>crops grow well on its land</PhobosIndustry_GroundFields>
+  <PhobosIndustry_GroundSoil>it has rich soil</PhobosIndustry_GroundSoil>
+  <PhobosIndustry_GroundIrrigation>it has river water for its fields</PhobosIndustry_GroundIrrigation>
+  <PhobosIndustry_GroundGrassland>it has good grazing land</PhobosIndustry_GroundGrassland>
+  <PhobosIndustry_GroundForest>it has forest to cut</PhobosIndustry_GroundForest>
+  <PhobosIndustry_GroundWaterPower>it has a river to turn a wheel</PhobosIndustry_GroundWaterPower>
+  <PhobosIndustry_GroundSalvage>there are ruins on its land to take apart</PhobosIndustry_GroundSalvage>
+  <PhobosIndustry_GroundOther>its land suits the work</PhobosIndustry_GroundOther>
   <PhobosIndustry_Lack>short of {INPUT}</PhobosIndustry_Lack>
   <PhobosIndustry_LackSince>short of {INPUT} since its deal with {SELLER} broke</PhobosIndustry_LackSince>
 
@@ -60,6 +72,13 @@
   <PhobosIndustry_WouldBuildLacks>would build {HALL}, but there is too little {INPUT} near</PhobosIndustry_WouldBuildLacks>
   <PhobosIndustry_WouldBuildNoBuyer>would build {HALL}, but few near want more {GOODS}</PhobosIndustry_WouldBuildNoBuyer>
   <PhobosIndustry_WouldGrow>would make its {HALL} {SIZE}</PhobosIndustry_WouldGrow>
+  <!-- What a town would open and cannot (0.5.0). Each follows "It", and has no full stop of its own. -->
+  <PhobosIndustry_WouldOpen>would open {PLACE}</PhobosIndustry_WouldOpen>
+  <PhobosIndustry_WouldOpenLooking>would open {PLACE}, and is still looking for the right ground</PhobosIndustry_WouldOpenLooking>
+  <PhobosIndustry_WouldOpenTaken>would open {PLACE}, but all its good ground is in use</PhobosIndustry_WouldOpenTaken>
+  <PhobosIndustry_WouldOpenNoGround>would open {PLACE}, but none of its land is good enough for one</PhobosIndustry_WouldOpenNoGround>
+  <PhobosIndustry_WouldOpenFull>would open {PLACE}, but other towns have better ones and the world has no room for more</PhobosIndustry_WouldOpenFull>
+  <PhobosIndustry_WorkPlace>New {PLACE}, {STAGE}: {REASON}.</PhobosIndustry_WorkPlace>
   <!-- Places on the world map (0.4.0): a place's name, the lines of its mark and of the Ledger's Industry page, and the radio log. -->
   <PhobosIndustry_PlaceName>{TOWN}'s {PLACE}</PhobosIndustry_PlaceName>
   <PhobosIndustry_PlaceDigs>{WHAT} {KIND}</PhobosIndustry_PlaceDigs>
@@ -67,10 +86,26 @@
   <PhobosIndustry_PlaceAtWork>At work, for {GOODS}.</PhobosIndustry_PlaceAtWork>
   <PhobosIndustry_PlaceStage>Not open yet: {STAGE}.</PhobosIndustry_PlaceStage>
   <PhobosIndustry_PlaceShut>Shut: no borders are kept, so nobody can say whose ground it stands on.</PhobosIndustry_PlaceShut>
+  <PhobosIndustry_PlaceShutHeld>Shut until the peace: the ground it stands on is held by an enemy.</PhobosIndustry_PlaceShutHeld>
+  <PhobosIndustry_PlaceShutNobodys>Shut: nobody holds the ground it stands on now.</PhobosIndustry_PlaceShutNobodys>
+  <PhobosIndustry_PlaceShutYours>Shut: the ground it stands on is yours now.</PhobosIndustry_PlaceShutYours>
   <PhobosIndustry_PlaceLeft>Its people have gone.</PhobosIndustry_PlaceLeft>
   <PhobosIndustry_PlaceWhy>Opened because {REASON}.</PhobosIndustry_PlaceWhy>
   <PhobosIndustry_PagePlace>{PLACE}: {DOING}</PhobosIndustry_PagePlace>
   <PhobosIndustry_PlaceMadeWay>{TOWN} closed its {PLACE}: {BETTER} took its place among the world's {CAP} places.</PhobosIndustry_PlaceMadeWay>
+  <!-- The land under a place moved (0.5.0): the radio log. -->
+  <PhobosIndustry_PlacePassed>{TOWN} took over the {PLACE} that was {BEFORE}'s: the land it stands on changed hands.</PhobosIndustry_PlacePassed>
+  <PhobosIndustry_PlacePassedOn>{TOWN} took over a {PLACE}: the land it stands on changed hands.</PhobosIndustry_PlacePassedOn>
+  <PhobosIndustry_PlaceHeldNews>{TOWN}'s {PLACE} is shut until the peace: an enemy holds the land it stands on.</PhobosIndustry_PlaceHeldNews>
+  <PhobosIndustry_PlaceYoursNews>{TOWN}'s {PLACE} is shut: the land it stands on is yours now.</PhobosIndustry_PlaceYoursNews>
+  <PhobosIndustry_PlaceOpenAgain>{TOWN}'s {PLACE} is at work again: the land it stands on is its own once more.</PhobosIndustry_PlaceOpenAgain>
+  <PhobosIndustry_PlaceDroppedNews>{TOWN} gave up its new {PLACE}: it lost the land before the work was done.</PhobosIndustry_PlaceDroppedNews>
+  <!-- The last place a town closed or lost, kept on its page for a year (0.5.0), and why: each follows a colon. -->
+  <PhobosIndustry_PagePlaceGone>It lost its {PLACE} {AGO} ago: {REASON}.</PhobosIndustry_PagePlaceGone>
+  <PhobosIndustry_PlaceWhyMadeWay>{BETTER} took its place</PhobosIndustry_PlaceWhyMadeWay>
+  <PhobosIndustry_PlaceWhyPassed>{TOWN} holds the land it stands on now</PhobosIndustry_PlaceWhyPassed>
+  <PhobosIndustry_PlaceWhyLand>it lost the land before the work was done</PhobosIndustry_PlaceWhyLand>
+  <PhobosIndustry_PlaceWhyStopped>the work was given up before it opened</PhobosIndustry_PlaceWhyStopped>
   <PhobosIndustry_Cannot>It {WHAT}.</PhobosIndustry_Cannot>
   <PhobosIndustry_CannotShort>It {WHAT}, but is {SILVER} short.</PhobosIndustry_CannotShort>
   <PhobosIndustry_MapHall>Its {HALL} ({SIZE}) opened because {REASON}.</PhobosIndustry_MapHall>

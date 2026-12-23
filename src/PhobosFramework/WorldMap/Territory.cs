@@ -52,6 +52,25 @@ public static class Territory
     /// </summary>
     public static Func<int>? FacingSteps { get; set; }
 
+    /// <summary>
+    /// Whose land is whose was worked out again (Framework 0.875.0): raised on the main thread every time, the first after a load among them, once every
+    /// question here answers by it. For whatever stands on the land and goes by whose it is.
+    /// </summary>
+    public static event Action? WorkedOut;
+
+    internal static void TellWorkedOut()
+    {
+        try
+        {
+            WorkedOut?.Invoke();
+        }
+        catch (Exception e)
+        {
+            // A listener's fault must not leave the land half told: what comes after it still runs.
+            FrameworkMod.Logger.ErrorOnce("Territory: something that goes by whose land is whose failed: " + e);
+        }
+    }
+
     internal static void Tell(Faction faction, bool grew, WorldObject? town) => Changed?.Invoke(faction, grew, town);
 
     const string RimPactsComponent = "RimPacts.WorldComponent_RimPacts";
@@ -117,6 +136,21 @@ public static class Territory
 
     /// <summary>Whether a tile's land is a town's held against its owner until the peace.</summary>
     public static bool Occupied(PlanetTile tile) => Map?.SeedAt(Node(tile)) is { Occupied: true };
+
+    /// <summary>
+    /// A town's own land within so many steps of it (Framework 0.875.0), nearest first: only ground somebody could stand on, never water or impassable. Empty
+    /// where it holds none, and before the land is worked out. A few hundred array reads.
+    /// </summary>
+    public static void LandOf(WorldObject town, int steps, List<(int Tile, int Steps)> into)
+    {
+        into.Clear();
+        if (Store is { Map: { } map } store && store.SeedOfPlace(town) is var seed and >= 0 && GameComponent_PhobosTerritory.Graph is { } graph)
+            TerritoryRule.LandOf(graph, map, seed, steps, into);
+    }
+
+    /// <summary>Whether a tile is ground somebody could stand on: neither water nor impassable (Framework 0.875.0). False until the world is read.</summary>
+    public static bool IsLand(PlanetTile tile) => Node(tile) is var node and >= 0 && GameComponent_PhobosTerritory.Graph is { } graph && node < graph.Count
+        && graph.Ground[node] == TerritoryGround.Land;
 
     /// <summary>How many tiles a faction holds, land and coastal water.</summary>
     public static int Area(Faction faction) => Map?.AreaOf(faction.loadID) ?? 0;
@@ -257,6 +291,7 @@ public sealed class GameComponent_PhobosTerritory : GameComponent
     }
 
     internal TerritoryMap? Map => map;
+    internal static TerritoryGraph? Graph => graph;
     internal TerritoryFacing? Facing => facing;
     internal TerritoryBeneath Beneath => beneath;
 
@@ -347,6 +382,7 @@ public sealed class GameComponent_PhobosTerritory : GameComponent
         version++;
         workedAt = Find.TickManager.TicksGame;
         if (before != null) News(before, placesBefore, fresh, places);
+        Territory.TellWorkedOut();
         if (Seen.Wants("world.territory-worked-out", null, before == null ? "first" : "again"))
             Seen.Note("world.territory-worked-out", null, fresh.Held + " tiles held by " + fresh.Area.Count + " holders from " + fresh.Seeds.Length + " seeds",
                 before == null ? "first" : "again",

@@ -1,4 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
+using Phobos.Framework.Initiatives;
+using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
 using RimWorld;
@@ -37,8 +40,98 @@ static class PlaceWords
         if (place.Abandoned) return "PhobosIndustry_PlaceLeft".Translate().Resolve();
         if (place.stage.Length > 0) return "PhobosIndustry_PlaceStage".Translate((StageLabel(place) ?? place.stage).Named("STAGE")).Resolve();
         if (!Territory.On) return "PhobosIndustry_PlaceShut".Translate().Resolve();
-        string family = DefDatabase<PhobosGoodsFamilyDef>.GetNamedSilentFail(place.family)?.label ?? place.family;
-        return "PhobosIndustry_PlaceAtWork".Translate(family.Named("GOODS")).Resolve();
+        if (place.Shut) return Shut(place);
+        return "PhobosIndustry_PlaceAtWork".Translate(Goods(place.family)).Resolve();
+    }
+
+    static NamedArgument Goods(string family) => (DefDatabase<PhobosGoodsFamilyDef>.GetNamedSilentFail(family)?.label ?? family).Named("GOODS");
+
+    static string Shut(IndustryPlace place) => place.shut switch
+    {
+        nameof(PlaceLand.Held) => "PhobosIndustry_PlaceShutHeld".Translate().Resolve(),
+        nameof(PlaceLand.Colonys) => "PhobosIndustry_PlaceShutYours".Translate().Resolve(),
+        _ => "PhobosIndustry_PlaceShutNobodys".Translate().Resolve(),
+    };
+
+    // ---- Why a town opens one, or does not (0.5.0) ----
+
+    /// <summary>What the ground holds, as the first half of a reason: after its leading yield, so it says "its hills hold ore" and never a figure.</summary>
+    static string Holds(PhobosPlaceKindDef kind, string family, IReadOnlyDictionary<string, double>? yields)
+    {
+        PlaceWant? want = kind.Figures.Wants.FirstOrDefault(each => each.Family == family);
+        return (want == null || yields == null ? null : IndustryPlaceRule.Leading(want, yields)) switch
+        {
+            GroundSheetRule.OreYield => "PhobosIndustry_GroundOre".Translate().Resolve(),
+            GroundSheetRule.StoneYield => "PhobosIndustry_GroundStone".Translate().Resolve(),
+            "Obsidian" => "PhobosIndustry_GroundObsidian".Translate().Resolve(),
+            GroundSheetRule.FieldsYield => "PhobosIndustry_GroundFields".Translate().Resolve(),
+            "Fertile soil" => "PhobosIndustry_GroundSoil".Translate().Resolve(),
+            "Irrigation" => "PhobosIndustry_GroundIrrigation".Translate().Resolve(),
+            IndustryPlaceRule.GrasslandYield => "PhobosIndustry_GroundGrassland".Translate().Resolve(),
+            IndustryPlaceRule.ForestYield => "PhobosIndustry_GroundForest".Translate().Resolve(),
+            GroundSheetRule.WaterPowerYield => "PhobosIndustry_GroundWaterPower".Translate().Resolve(),
+            "Salvage" => "PhobosIndustry_GroundSalvage".Translate().Resolve(),
+            _ => "PhobosIndustry_GroundOther".Translate().Resolve(),
+        };
+    }
+
+    /// <summary>Why a town opens a place: what its ground holds, who wants more of it, and the player's gifts where they paid for part.</summary>
+    public static string Why(Settlement town, PhobosPlaceKindDef kind, PlaceAnswer answer, int cost) => Halls.TownWorkWords.Both(
+        Holds(kind, answer.Site.Family, PlaceGround.Of(new PlanetTile(answer.Site.Tile, Find.WorldGrid.Surface))), answer.Site.Family, answer.Lack.Buyer) + Halls.TownWorkWords.Gift(town, cost);
+
+    /// <summary>What a town would open and why it does not; only what it would open where the silver alone is missing. Follows "It", with no full stop.</summary>
+    public static string WhyNot(PhobosPlaceKindDef kind, PlaceAnswer answer)
+    {
+        NamedArgument place = Find.ActiveLanguageWorker.WithIndefiniteArticle(kind.label).Named("PLACE");
+        return answer.Site.Why switch
+        {
+            PlaceSiting.NotKnownYet => "PhobosIndustry_WouldOpenLooking".Translate(place).Resolve(),
+            PlaceSiting.AllTaken => "PhobosIndustry_WouldOpenTaken".Translate(place).Resolve(),
+            PlaceSiting.NoGround => "PhobosIndustry_WouldOpenNoGround".Translate(place).Resolve(),
+            PlaceSiting.Found when answer.Refusal is PlaceRefusal.NotBetter or PlaceRefusal.ClosedEnough or PlaceRefusal.CapNone => "PhobosIndustry_WouldOpenFull".Translate(place).Resolve(),
+            PlaceSiting.Found when answer.Refusal == PlaceRefusal.None => "PhobosIndustry_WouldOpen".Translate(place).Resolve(),
+            _ => "",
+        };
+    }
+
+    // ---- The news (IN5, IN46) ----
+
+    /// <summary>A town's place is open: told in the radio log and the colony's paper with its reason, as a hall is.</summary>
+    public static void Opened(Settlement town, IndustryPlace place)
+    {
+        string sentence = "PhobosIndustry_NewsOpened".Translate(town.LabelCap.Named("TOWN"), Find.ActiveLanguageWorker.WithIndefiniteArticle(What(place)).Named("HALL"),
+            place.why.Named("REASON")).Resolve();
+        double worth = place.Kind is { } kind && WorldIndustry.Settled()?.Sums.TryGetValue(LivingEconomy.KeyOf(town), out IndustryTownSums? sums) == true
+            ? IndustryPlaceRule.Gives(kind.Figures, place.ground, sums.Output, 1.0, 1.0) : 0.0;
+        bool told = TownWorksNews.Tell(town, GazetteKind.HallOpened, sentence, worth);
+        if (Seen.Wants("industry.place-opened"))
+            Seen.Note("industry.place-opened", null, sentence, null, new[] { new KeyValuePair<string, double>("told", told ? 1 : 0) });
+    }
+
+    /// <summary>
+    /// What became of a place when its land moved (the owner, card wi4-land-lost), told once in the radio log for a town the colony has heard from. Land that
+    /// goes to nobody, or comes back from nobody, is not told: the edges of the land move with a town's people, so it would be told often and mean little.
+    /// </summary>
+    /// <param name="how">Which of its cases it is; empty for one that is only noted, not told.</param>
+    public static void LandMoved(IndustryPlace place, Settlement? from, Settlement? to, PlaceLand land, string how)
+    {
+        NamedArgument what = What(place).Named("PLACE");
+        static bool Heard(Settlement? town) => town != null && LivingEconomy.Counts(town) && LivingEconomy.Known(town);
+        string sentence = how switch
+        {
+            "passed" when from != null && Heard(from) => "PhobosIndustry_PlacePassed".Translate(to!.Label.Named("TOWN"), what, from.Label.Named("BEFORE")).Resolve(),
+            "passed" => "PhobosIndustry_PlacePassedOn".Translate(to!.Label.Named("TOWN"), what).Resolve(),
+            "open again" when from != null => "PhobosIndustry_PlaceOpenAgain".Translate(from.Label.Named("TOWN"), what).Resolve(),
+            "shut" when from != null && land == PlaceLand.Held => "PhobosIndustry_PlaceHeldNews".Translate(from.Label.Named("TOWN"), what).Resolve(),
+            "shut" when from != null => "PhobosIndustry_PlaceYoursNews".Translate(from.Label.Named("TOWN"), what).Resolve(),
+            "dropped" when from != null => "PhobosIndustry_PlaceDroppedNews".Translate(from.Label.Named("TOWN"), what).Resolve(),
+            _ => "",
+        };
+        bool told = sentence.Length > 0 && (Heard(from) || Heard(to));
+        if (told) RadioLog.Add(RadioLogKind.World, sentence);
+        string variant = land.ToString();
+        if (Seen.Wants("industry.place-land-moved", null, variant))
+            Seen.Note("industry.place-land-moved", null, sentence.Length > 0 ? sentence : Name(place), variant, new[] { new KeyValuePair<string, double>("told", told ? 1 : 0) });
     }
 
     /// <summary>The lines its mark shows: how it does, and why it was opened.</summary>
@@ -56,6 +149,10 @@ static class PlaceWords
             lines.Add("PhobosIndustry_PagePlace".Translate(What(place).CapitalizeFirst().Named("PLACE"), Doing(place).Named("DOING")).Resolve());
             if (place.why.Length > 0 && !place.Abandoned) lines.Add("PhobosIndustry_PageWhy".Translate(place.why.Named("REASON")).Resolve());
         }
+        if (GameComponent_PhobosIndustryPlaces.Current?.LastClosed(town.ID) is not { } gone) return;
+        lines.Add("PhobosIndustry_PagePlaceGone".Translate(gone.what.Named("PLACE"),
+            (Find.TickManager.TicksGame - gone.when).ToStringTicksToPeriod(allowSeconds: false).Named("AGO"), gone.why.Named("REASON")).Resolve());
+        if (Seen.Wants("industry.place-closed-kept")) Seen.Note("industry.place-closed-kept", null, town.LabelCap + ": " + gone.what + ": " + gone.why);
     }
 
     /// <summary>

@@ -14,7 +14,7 @@ namespace Phobos.Framework.WorldMap;
 /// IN27, IN30, IN31), from four layers, each working without the next: the base game; tile features by name (<see cref="PhobosGroundSheetDef"/>);
 /// Planetsmith's climate (<see cref="PlanetsmithClimate"/>); and [SR]Realistic Ore Generation's ore (<see cref="RealisticOres"/>). The sums are
 /// <see cref="GroundSheetRule"/>'s.
-/// <para>**Watch only**: nothing acts on a sheet yet. **Cost**: worked out for a tile when first asked and kept for the session; nothing saved, and never
+/// <para>**Who acts on it**: towns choosing where to open a place (D'thorga Industry). **Cost**: worked out for a tile when first asked and kept for the session; nothing saved, and never
 /// for all tiles. A new world clears it.</para>
 /// <para>**Rocks are the game's answer** (IN31): <c>World.NaturalRockTypesIn</c>, which Worldbuilder may replace, so the sheet never disagrees with the map
 /// you land on. **A mine founded later saves what it digs by name** (IN30): an ore's name here is the defName of the thing mined (Steel, Silver), which a
@@ -27,15 +27,57 @@ public static class GroundSheets
     static List<GroundOre>? ores;
     static Dictionary<string, string>? oreNames;
 
+    static void SameWorld()
+    {
+        if (world == Find.World) return;
+        world = Find.World;
+        planetsmith = null;
+        sheets.Clear();
+    }
+
+    // Whether Planetsmith made this world, asked once for the quick reading of many tiles; null until then.
+    static bool? planetsmith;
+    // The one set of facts the quick reading fills again for each tile. Not saved.
+    static readonly GroundTileFacts quick = new();
+    static readonly List<string> quickFeatures = new();
+
+    /// <summary>A tile's sheet where it is worked out already; null where it is not, and none is worked out for asking (Framework 0.875.0).</summary>
+    public static GroundSheet? Known(PlanetTile tile)
+    {
+        SameWorld();
+        return sheets.TryGetValue(tile, out GroundSheet? known) ? known : null;
+    }
+
+    /// <summary>
+    /// What a surface tile's ground gives, near enough to choose between many (Framework 0.875.0; <see cref="GroundSheetRule.Rough"/>): from figures the game
+    /// holds in memory, with no sheet worked out and nothing kept. Its rocks are never asked for, which is what makes a sheet dear.
+    /// </summary>
+    /// <param name="into">Yield name to share: added to.</param>
+    public static void Quick(PlanetTile tile, IDictionary<string, double> into)
+    {
+        if (!tile.Valid || Find.WorldGrid?.Surface is not { } surface || tile.Layer != surface) return;
+        SameWorld();
+        planetsmith ??= PlanetsmithClimate.Valid;
+        Tile data = surface[tile.tileId];
+        quickFeatures.Clear();
+        foreach (TileMutatorDef feature in data.Mutators) quickFeatures.Add(feature.defName);
+        quick.Features = quickFeatures;
+        quick.Hills = (int)data.HillinessForOreGeneration;
+        quick.River = data is SurfaceTile { Rivers.Count: > 0 };
+        quick.RainfallMm = data.rainfall;
+        quick.AverageTempC = data.temperature;
+        quick.Swampiness = data.swampiness;
+        quick.ElevationM = data.elevation;
+        // The year's warmest by the season's swing alone: the sheet's own reading takes 134 samples of the year.
+        quick.SummerMaxC = data.temperature + System.Math.Abs(GenTemperature.SeasonalShiftAmplitudeAt(tile));
+        GroundSheetRule.Rough(quick, PhobosGroundSheetDef.Features, PlanetsmithClimate.Quick(tile.tileId, surface.TilesCount, planetsmith.Value), into);
+    }
+
     /// <summary>A tile's ground sheet; null in orbit, in space, or where the tile has no biome.</summary>
     public static GroundSheet? Of(PlanetTile tile)
     {
         if (!tile.Valid || Find.World == null || Find.WorldGrid == null || tile.LayerDef == null || tile.LayerDef.isSpace) return null;
-        if (world != Find.World)
-        {
-            world = Find.World;
-            sheets.Clear();
-        }
+        SameWorld();
         if (sheets.TryGetValue(tile, out GroundSheet? known)) return known;
         Tile? data = Find.WorldGrid[tile];
         if (data?.PrimaryBiome == null) return null;

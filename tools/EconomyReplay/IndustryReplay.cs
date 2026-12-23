@@ -79,11 +79,12 @@ sealed class IndustryReplay
 
     /// <summary>Each figure by its name as set: the object holding it, and its field.</summary>
     IEnumerable<(string Name, object Owner, FieldInfo Field)> Fields() =>
-        Of(town).Concat(Of(deals)).Concat(Of(deals.carriage)).Concat(Of(deals.manifest)).Concat(Of(switches)).Concat(Of(halls.Figures)).Concat(Of(halls.Play));
+        Of(town).Concat(Of(deals)).Concat(Of(deals.carriage)).Concat(Of(deals.manifest)).Concat(Of(switches)).Concat(Of(halls.Figures)).Concat(Of(halls.Play))
+        .Concat(Of(halls.Places.Figures, "places.")).Concat(Of(halls.Places.Play, "places."));
 
-    static IEnumerable<(string, object, FieldInfo)> Of(object owner) => owner.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance)
+    static IEnumerable<(string, object, FieldInfo)> Of(object owner, string part = "") => owner.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance)
         .Where(static f => f.FieldType == typeof(double) || f.FieldType == typeof(int)).OrderBy(static f => f.MetadataToken)
-        .Select(f => (Prefix + char.ToLowerInvariant(f.Name[0]) + f.Name.Substring(1), owner, f));
+        .Select(f => (Prefix + part + char.ToLowerInvariant(f.Name[0]) + f.Name.Substring(1), owner, f));
 
     public List<KeyValuePair<string, double>> Figures() =>
         Fields().Where(static f => f.Field.Name != nameof(IndustryDealFigures.seed))
@@ -128,6 +129,7 @@ sealed class IndustryReplay
         // The replay has no ground sheets: every family's ground factor is 1, as for a family no ground feeds. Learning goes on as in the game.
         neutral = Enumerable.Repeat(1.0, families.Count).ToArray();
         halls.Read(given);
+        halls.Places.Read(given, homes, key => places.TryGetValue(key, out var at) ? (at.X, at.Y, at.Z) : null);
         return families.Count > 0;
     }
 
@@ -291,5 +293,6 @@ sealed class IndustryReplay
         ["longestWaitDays"] = new JsonArray(LongestWaitDays.Select(static v => (JsonNode)Math.Round(v, 1)).ToArray()),
         ["waitedOverYear"] = WaitedOverYear,
         ["halls"] = halls.Summary(),
+        ["places"] = halls.Places.Summary(),
     };
 }

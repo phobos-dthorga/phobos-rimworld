@@ -350,7 +350,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [World industry](world-industry.md) (17 Dec 2026): halls, mines and towns that act for themselves; IN1 to IN54. Slice 1 built; the rest waits.
 - [World industry slice 2, "Goods matter"](world-industry-slice-2.md) (18 Dec 2026): prices, stock, loads and trips by goods, six pieces. Piece 1 built.
 - [World industry slice 3, "Towns act"](world-industry-slice-3.md) (18 Dec 2026): the initiative kit and halls in towns. Built whole (Industry 0.2.0).
-- [World industry slice 4, "Places"](world-industry-slice-4.md) (18 Dec 2026): mines, farms, mills, yards and smoke; pieces 1 to 3 of 9 built.
+- [World industry slice 4, "Places"](world-industry-slice-4.md) (18 Dec 2026): mines, farms, mills, yards and smoke; pieces 1 to 4 of 9 built.
 - [Our goods at the world's traders](trade-stock.md) (14 Dec 2026): who sells each good; tags, traders, our merchants. Slices 1 to 5 built.
 - [Trade merchants hand-off](trade-merchants-handoff.md) (15 Dec 2026): slice 5 of trade stock, our three merchants; done 15 Dec 2026.
 - [Client states, wars and diplomacy](client-states-wars-diplomacy.md) (12 Dec 2026): replacing RimPacts. Slices 1-4, 6 (to step 5) and 7's step 1 built.

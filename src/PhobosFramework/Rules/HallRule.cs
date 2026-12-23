@@ -220,6 +220,32 @@ public sealed class HallMarket
     /// <summary>What a town's deals bring it of a family, in silver a quadrum.</summary>
     public double Bought(string town, string family) => (bought.TryGetValue((town, family), out double kg) ? kg : 0.0) * Worth(family);
 
+    /// <summary>
+    /// What a town and the partners its goods can reach want of a family beyond what they make themselves, in silver a quadrum (Framework 0.875.0): each
+    /// one's lack, and <paramref name="boughtIn"/> of what its deals bring in; and the partner that wants most, "" where the town itself does.
+    /// </summary>
+    public (double Silver, string Buyer) Wanted(string town, string family, double boughtIn)
+    {
+        double all = Lack(town, family) + Bought(town, family) * boughtIn, most = all;
+        string buyer = "";
+        foreach (string partner in Reach(town, family))
+        {
+            double wants = Lack(partner, family) + Bought(partner, family) * boughtIn;
+            all += wants;
+            if (wants > most) (most, buyer) = (wants, partner);
+        }
+        return (all, buyer);
+    }
+
+    /// <summary>What a town has to spare of every family but one, in silver a quadrum (Framework 0.875.0): what a place working for that one could move.</summary>
+    public double FreeBut(string town, string family)
+    {
+        double all = 0.0;
+        foreach (string each in worth.Keys)
+            if (each != family) all += Free(town, each);
+        return all;
+    }
+
     /// <summary>A town's partners a family can be carried to or from.</summary>
     public IEnumerable<string> Reach(string town, string family)
     {
@@ -375,14 +401,8 @@ public static class HallRule
             else if (!missing && wants[i] * (1.0 - cover) > worst) (worst, plan.Lacks) = (wants[i] * (1.0 - cover), family);
         }
         plan.Inputs = missing ? 0.0 : all > 0.0 ? got / all : 1.0;
-        double lack = market.Lack(town, kind.Family) + market.Bought(town, kind.Family) * f.boughtIn, dearest = lack;
-        foreach (string partner in market.Reach(town, kind.Family))
-        {
-            double short_ = market.Lack(partner, kind.Family) + market.Bought(partner, kind.Family) * f.boughtIn;
-            lack += short_;
-            if (short_ > dearest) (dearest, plan.Buyer) = (short_, partner);
-        }
-        plan.Market = Math.Min(1.0, lack / goods);
+        (double wanted, plan.Buyer) = market.Wanted(town, kind.Family, f.boughtIn);
+        plan.Market = Math.Min(1.0, wanted / goods);
         int cost = kind.CostAt(HallSize.Small);
         double pays = cost <= 0 ? 1.0 : Math.Min(1.0, work * Math.Max(0.0, f.paybackQuadrums) / cost);
         int at = IndexOf(families, kind.Family);

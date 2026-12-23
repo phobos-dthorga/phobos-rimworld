@@ -36,7 +36,7 @@ public sealed class PlaceWork
 /// A kind of place a town may open on its own land (D'thorga Industry 0.3.0; world industry IN24, IN29, IN32; piece 2 of
 /// docs/development/world-industry-slice-4.md): what it works for, the ground it wants, how long that ground lasts, its smoke, the stages it opens in and
 /// what it leaves behind. Another mod adds a kind in XML alone. The place itself is <c>WorldObject_PhobosIndustryPlace</c>, kept by
-/// <c>GameComponent_PhobosIndustryPlaces</c> (0.4.0); no town opens one by itself yet.
+/// <c>GameComponent_PhobosIndustryPlaces</c> (0.4.0), and a town opens one by the choice that names the kind (<see cref="PhobosPlaceChoice"/>, 0.5.0).
 /// </summary>
 public class PhobosPlaceKindDef : Def
 {
@@ -138,5 +138,27 @@ public class PhobosPlaceKindDef : Def
         if (stages.Any(static stage => stage.key.NullOrEmpty() || stage.days < 0f)) yield return "a stage has no key, or fewer than no days";
         if (stages.GroupBy(static stage => stage.key).Any(static group => group.Count() > 1)) yield return "gives one stage key twice";
         if (leaves is { abandoned: false }) yield return "leaves " + leaves.defName + ", which is not an abandoned place";
+    }
+}
+
+/// <summary>
+/// Which kind of place a town's choice opens (D'thorga Industry 0.5.0), on a <see cref="PhobosInitiativeDef"/> whose worker is
+/// <see cref="Places.OpenPlaceWorker"/>. The choice's stages are the kind's own, taken from it as the game loads, so they are written once.
+/// </summary>
+public sealed class PhobosPlaceChoice : DefModExtension
+{
+    public PhobosPlaceKindDef? kind;
+
+    public override void ResolveReferences(Def parentDef)
+    {
+        base.ResolveReferences(parentDef);
+        if (parentDef is PhobosInitiativeDef choice && choice.stages.Count == 0 && kind != null) choice.stages = kind.stages;
+    }
+
+    public override IEnumerable<string> ConfigErrors()
+    {
+        foreach (string error in base.ConfigErrors()) yield return error;
+        if (kind == null) yield return "PhobosPlaceChoice names no kind of place";
+        else if (kind.abandoned) yield return "PhobosPlaceChoice names " + kind.defName + ", an abandoned place, which no town opens";
     }
 }

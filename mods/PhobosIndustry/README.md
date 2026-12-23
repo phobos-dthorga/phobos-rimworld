@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony and safe to remove.
 
-Version 0.4.1, built 23 December 2026 for House D'thorga.
+Version 0.5.0, built 23 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
@@ -28,6 +28,7 @@ Once a quadrum every other people's town looks at what it makes and lacks, and m
 | --- | --- |
 | **Build a hall** | It has the makings, or its neighbours do, and somebody near wants more of the goods |
 | **Enlarge a hall**, from small to medium to large | For three quadrums the hall had what it needed and sold what it made |
+| **Open a mine, farm, mill or salvage yard** | Its own land holds what it or somebody near is short of |
 | **Close a hall** | For three quadrums it had too little to work with, or hardly anybody bought its goods |
 
 - **Seventeen kinds of hall**: preserving house, brewhouse, mason's yard, joinery, tannery, weaving mill, foundry, fuel works, chemical
@@ -38,6 +39,14 @@ Once a quadrum every other people's town looks at what it makes and lacks, and m
 - **A quarter of what your gifts are worth goes into that purse.** When a town could not have paid without you, its reason says so.
 - **A hall turns one kind of goods into dearer ones**, so its town offers more of them, wants more of what they are made from, and
   strikes new deals. Short of its makings it works at a part of its strength, and says what it lacks.
+
+### Places on the world map
+
+- **Only on the town's own land**, at most 12 tiles from it. With **Factions hold land** off, in D'thorga Framework's settings, no town opens any.
+- **They cost a town 600 silver**, and take it a month.
+- **A place goes with its land.** Another people that takes the land takes the place; while an enemy holds the land, it is shut until the peace.
+- **The world has room for 40** (a setting), a quarter of them kept for towns near your colony, and no more than three in ten of one kind.
+- **A place gives its town nothing yet, and has no picture yet**, so its mark on the world map cannot be seen. Both are being made.
 
 ## Where to read it
 
@@ -54,15 +63,16 @@ In **Options > Mod settings > D'thorga Industry**, under **Towns act** and **Pla
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Towns build halls | Other people's towns build, enlarge and close halls. Off: halls already standing stay and work, and nothing new is started | On |
-| How busy towns are | The least time between one town's works: Off (none), Slow (four years), Ordinary (two years) or Busy (one year) | Ordinary |
-| Places on the world map | How many mines, farms, mills and salvage yards all the world's towns may have on the world map together, from 0 to 100, with buttons for 20, 40 and 80. When that many stand, a new one opens only if it is clearly better than the weakest, which then closes. A quarter are kept for towns near your colony. 0: none are opened. **No town opens one by itself yet** | 40 |
+| How busy towns are | The least time between one town's works, a hall or a place on its land: Off (none), Slow (four years), Ordinary (two years) or Busy (one year) | Ordinary |
+| Places on the world map | How many mines, farms, mills and salvage yards all the world's towns may have on the world map together, from 0 to 100, with buttons for 20, 40 and 80. When that many stand, a new one opens only if it is clearly better than the weakest, which then closes. A quarter are kept for towns near your colony. 0: none are opened. Towns open them by themselves, on their own land | 40 |
 
 ## For modders
 
 Another mod adds a kind of hall with a **PhobosHallKindDef** in XML alone; this mod's
 [HallKinds.xml](Common/Defs/Phobos/Industry/HallKinds.xml) says what each field does. A kind of place on the world map (a mine, a farm) is a
 **PhobosPlaceKindDef**, in [PlaceKinds.xml](Common/Defs/Phobos/Industry/PlaceKinds.xml). A place is kept in this mod's own record and marked on the world
-map; no town opens one by itself yet, and the kinds have no pictures yet, so a place's mark draws nothing. How it is planned is in the design records:
+map. A town opens a kind by the choice that names it, in [PlaceChoices.xml](Common/Defs/Phobos/Industry/PlaceChoices.xml): a kind with none is never opened. The
+kinds have no pictures yet, so a place's mark draws nothing. How it is planned is in the design records:
 [world industry](../../docs/development/world-industry.md), [its slice 3, "Towns act"](../../docs/development/world-industry-slice-3.md), and
 [its slice 4, "Places"](../../docs/development/world-industry-slice-4.md).
 

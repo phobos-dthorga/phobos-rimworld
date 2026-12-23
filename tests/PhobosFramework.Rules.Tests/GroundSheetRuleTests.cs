@@ -197,6 +197,28 @@ public class GroundSheetRuleTests
         Assert.Contains(Sheet(riverside).Yields, one => one is { Use: GroundUse.Power, Yield: "Water power", Share: 1 });
     }
 
+    /// <summary>The near-enough yields (Framework 0.875.0) are the sheet's own, but for what a rock gives by its name.</summary>
+    [Fact]
+    public void TheRoughYieldsAreTheSheetsWithoutItsRocks()
+    {
+        var features = new Dictionary<string, GroundListing>
+        {
+            ["Rich"] = new("Rich", new[] { (GroundUse.Salvage, "Salvage", 0.75), (GroundUse.Power, GroundSheetRule.WaterPowerYield, 0.5) }, NoLean, 1.5),
+        };
+        foreach (int hills in new[] { GroundSheetRule.Flat, GroundSheetRule.LargeHills, GroundSheetRule.Mountainous })
+            foreach (bool river in new[] { false, true })
+                foreach (string[] has in new[] { Array.Empty<string>(), new[] { "Rich", "Unknown" } })
+                    foreach (GroundClimate climate in new[] { GroundClimate.None, new GroundClimate { Aridity = 0.4, Flow = 0.9, SummerMaxC = 5 } })
+                    {
+                        GroundTileFacts facts = Tile(hills, features: has);
+                        facts.River = river;
+                        var rough = new Dictionary<string, double>();
+                        GroundSheetRule.Rough(facts, features, climate, rough);
+                        Dictionary<string, double> sheet = Sheet(facts, features: features, climate: climate).Yields.ToDictionary(static one => one.Yield, static one => one.Share);
+                        Assert.Equal(sheet.OrderBy(static one => one.Key), rough.OrderBy(static one => one.Key));
+                    }
+    }
+
     [Theory]
     // Air moving east is a wind from the west, anywhere off the poles.
     [InlineData(0, 0, 270)]

@@ -2688,6 +2688,20 @@
       "and drives on once empty": [{"key": "vehicles.route-pump", "variant": "emptied"}]}},
     "539": {"parts": {"a turbine's compressor gets dirty": [{"key": "saved.vehicle-stage.compressorFouling", "variant": "0"}], "a mechanic washes it": ["saved.vehicle-service.PhobosVehicleSystem_CompressorWash"]}},
     "98": {"parts": {"the CIWS kills incoming shells": ["patches.ciws-shell"]}},
+    "3029": [{"key": "industry.place-closed-kept"}],
+    "3028": {"parts": {
+      "the silver it is short": [{"key": "industry.why-not", "variant": "place, silver"}],
+      "what stands in the way": [{"key": "industry.why-not", "variant": "place, goods"}]
+    }},
+    "3027": {"parts": {
+      "takes the place over": [{"key": "industry.place-land-moved", "variant": "Passes"}],
+      "shut until the peace": [{"key": "industry.place-land-moved", "variant": "Held"}],
+      "at work again": [{"key": "industry.place-land-moved", "variant": "Kept"}]
+    }},
+    "3026": {"parts": {
+      "is being opened": [{"key": "industry.place-founded", "variant": "town", "expect": {"places": ">= 1"}}],
+      "is at work": ["industry.place-opened"]
+    }},
     "3012": [{"key": "industry.place-reloaded", "expect": {"places": ">= 1", "marks": ">= 1"}}],
     "3011": [{"key": "industry.place-made-way", "variant": "worked"}],
     "3010": [{"key": "industry.place-founded", "variant": "dev", "expect": {"places": ">= 1"}}],

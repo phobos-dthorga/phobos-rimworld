@@ -75,6 +75,69 @@ public class IndustryPlaceRuleTests
         Assert.Equal(PlaceSiting.Found, IndustryPlaceRule.Site(Farm, new PlaceTile[] { new(1, 1, Of(("Fields", 1))), new(2, 1, null) }, F).Why);
     }
 
+    [Fact]
+    public void ASearchTileByTileAnswersAsTheListDoesAndSaysWhenItWentByRoughGround()
+    {
+        var land = new PlaceTile[] { new(9, 4, Ore(1), Rough: true), new(7, 2, Ore(0.6)), new(3, 1, Ore(1), true) };
+        var search = new PlaceSearch(Mine, F);
+        foreach (PlaceTile tile in land) search.Look(tile.Tile, tile.Distance, tile.Yields, tile.Taken, tile.Rough);
+        Assert.Equal(IndustryPlaceRule.Site(Mine, land, F), search.Best);
+        Assert.Equal((9, true), (search.Best.Tile, search.Best.Rough));
+        Assert.False(IndustryPlaceRule.Site(Mine, land.Skip(1), F).Rough);
+    }
+
+    // ---- Who is short of it ----
+
+    // A miners' town with plenty of metal, and farmers near with much food to spare and hardly any metal.
+    static HallMarket Market()
+    {
+        var families = new List<GoodsFamilyFigures> { new() { Key = "crops", MakeShare = 0.9, NeedShare = 0.5 }, new() { Key = "metals", MakeShare = 0.1, NeedShare = 0.5 } };
+        var worth = new Dictionary<string, double> { ["crops"] = 1, ["metals"] = 2 };
+        var world = new IndustryWorld();
+        IndustryTownFacts Town(string key, double x, int people) => new() { Key = key, Faction = key, X = x, Output = 4000, People = people, Place = 1, Tech = 4, Ground = new[] { 1.0, 1.0 } };
+        world.SumTowns(new[] { Town("farmers", 0, 100), Town("crowded", 5, 4000) }, families, worth, 0, new GoodsTownFigures());
+        world.UpdatePartners(static (_, _) => false, null, 0, new IndustryDealFigures());
+        return new HallMarket(world, worth, new IndustryDealFigures());
+    }
+
+    [Fact]
+    public void ATownIsWorthAPlaceByWhatIsWantedNearAndWhatItCanSpareForIt()
+    {
+        HallMarket market = Market();
+        PlaceLack lack = IndustryPlaceRule.LackOf("farmers", Mine, "metals", 4000, market, F);
+        Assert.InRange(lack.Share, 0.5, 1.0);
+        Assert.Equal("crowded", lack.Buyer);
+        // It moves output and adds none, so a town with nothing to spare gains nothing by one, however short it is.
+        Assert.True(market.Lack("crowded", "metals") > 0);
+        Assert.Equal(0.0, market.FreeBut("crowded", "metals"));
+        Assert.Equal(0.0, IndustryPlaceRule.LackOf("crowded", Mine, "metals", 4000, market, F).Share);
+        Assert.Equal(0.0, IndustryPlaceRule.LackOf("farmers", Mine, "metals", 0, market, F).Share);
+    }
+
+    [Fact]
+    public void ATownOpensOnePlaceAFamilyAndNoMoreThanItsMost()
+    {
+        HallMarket market = Market();
+        Assert.Equal(new[] { "metals", "stone" }, IndustryPlaceRule.Lacks("farmers", Mine, 4000, Array.Empty<string>(), market, F).Keys.Order());
+        Assert.Equal(new[] { "stone" }, IndustryPlaceRule.Lacks("farmers", Mine, 4000, new[] { "metals" }, market, F).Keys);
+        Assert.Empty(IndustryPlaceRule.Lacks("farmers", Mine, 4000, new[] { "crops", "salvage" }, market, F));
+        Assert.True(F.mostATown * Mine.MovesMost >= F.movedMost, "a town with its most places may move all it is allowed to");
+    }
+
+    // ---- When its land changes hands ----
+
+    [Theory]
+    [InlineData(5, false, false, 5, PlaceLand.Kept)]
+    [InlineData(6, false, false, 5, PlaceLand.Passes)]
+    [InlineData(6, false, false, TerritoryMap.Nobody, PlaceLand.Passes)]
+    [InlineData(6, true, false, 5, PlaceLand.Held)]
+    [InlineData(6, true, true, 5, PlaceLand.Held)]
+    [InlineData(1, false, true, 5, PlaceLand.Colonys)]
+    [InlineData(TerritoryMap.Nobody, false, false, 5, PlaceLand.Nobodys)]
+    [InlineData(TerritoryMap.Nobody, false, false, TerritoryMap.Nobody, PlaceLand.Nobodys)]
+    public void APlaceGoesWithItsLand(int holder, bool occupied, bool colony, int ownHolder, PlaceLand becomes) =>
+        Assert.Equal(becomes, IndustryPlaceRule.LandUnder(holder, occupied, colony, ownHolder));
+
     // ---- What it gives ----
 
     [Fact]
@@ -285,6 +348,45 @@ public class IndustryPlaceRuleTests
         standing[^1] = new PlaceStanding(77, false, 0, false);
         Assert.Equal(PlaceRoom.NotBetter, IndustryPlaceRule.Room(40, standing, near: false, 0, 0, F).Room);
         Assert.Equal(PlaceRoom.MakesWay, IndustryPlaceRule.Room(40, standing, near: false, 0.01, 0, F).Room);
+    }
+
+    static List<PlaceStanding> OfKinds(int near, int far, int farms, double score = 0.5)
+    {
+        List<PlaceStanding> standing = Standing(near, far, score);
+        for (int i = 0; i < standing.Count; i++) standing[i] = standing[i] with { Kind = standing.Count - i <= farms ? "Farm" : "Mine" };
+        return standing;
+    }
+
+    [Fact]
+    public void NoKindTakesMoreThanItsShareOfTheCap()
+    {
+        Assert.Equal(12, IndustryPlaceRule.KindMost(40, F));
+        Assert.Equal(1, IndustryPlaceRule.KindMost(1, F));
+        Assert.Equal(0, IndustryPlaceRule.KindMost(0, F));
+        Assert.Equal(40, IndustryPlaceRule.KindMost(40, new IndustryPlaceFigures { kindShare = 1 }));
+        // Eleven farms: a twelfth has a free spot. Twelve: a thirteenth has none, though the world is half empty; a mill still does.
+        Assert.Equal(PlaceRoom.Free, IndustryPlaceRule.Room(40, OfKinds(0, 20, 11), false, 0.5, 0, F, "Farm").Room);
+        Assert.Equal(PlaceRoom.NotBetter, IndustryPlaceRule.Room(40, OfKinds(0, 20, 12), false, 0.5, 0, F, "Farm").Room);
+        Assert.Equal(PlaceRoom.Free, IndustryPlaceRule.Room(40, OfKinds(0, 20, 12), false, 0.4, 0, F, "Mill").Room);
+        // A better farm takes the weakest farm's spot, never the weaker mine's.
+        List<PlaceStanding> standing = OfKinds(0, 20, 12);
+        standing[0] = standing[0] with { Score = 0.1 };
+        standing[^1] = standing[^1] with { Score = 0.3 };
+        Assert.Equal(new PlaceRoomFor(PlaceRoom.MakesWay, standing[^1].Tile), IndustryPlaceRule.Room(40, standing, false, 0.9, 0, F, "Farm"));
+        Assert.Equal(PlaceRoom.ClosedEnough, IndustryPlaceRule.Room(40, standing, false, 0.9, F.closingsAQuadrum, F, "Farm").Room);
+        // An abandoned farm is no farm a town works, so it does not count.
+        standing[^1] = standing[^1] with { Abandoned = true };
+        Assert.Equal(PlaceRoom.Free, IndustryPlaceRule.Room(40, standing, false, 0.5, 0, F, "Farm").Room);
+    }
+
+    [Fact]
+    public void AFarTownsFarmNeverTakesANearTownsSpot()
+    {
+        // All twelve farms are near towns': a far town's better one waits, and a near town's takes the weakest.
+        var standing = new List<PlaceStanding>();
+        for (int i = 0; i < 12; i++) standing.Add(new PlaceStanding(100 + i, true, 0.2, false, "Farm"));
+        Assert.Equal(PlaceRoom.NotBetter, IndustryPlaceRule.Room(40, standing, near: false, 0.9, 0, F, "Farm").Room);
+        Assert.Equal(new PlaceRoomFor(PlaceRoom.MakesWay, 100), IndustryPlaceRule.Room(40, standing, near: true, 0.9, 0, F, "Farm"));
     }
 
     [Fact]

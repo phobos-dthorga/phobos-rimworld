@@ -3,8 +3,8 @@
 **Status (23 Dec 2026):** building, on the owner's go of 23 Dec 2026 ("Go ahead with slice wi-s4, starting with the rules"). **Piece 1, the
 rule, is built** (Framework 0.866.0; [what it settled](#what-piece-1-settled)), **and so is piece 2, the place kinds as Defs** (Industry 0.3.0,
 Framework 0.867.0; [what it settled](#what-piece-2-settled)), without their pictures, **and piece 3, the place on the world map with the cap** (Industry
-0.4.0, Framework 0.868.0; [what it settled](#what-piece-3-settled)). No town opens a place by itself yet: that is piece 4; until then only a dev action
-does. **Until a kind has its picture, a place's mark draws nothing.** It plans slice 4 of
+0.4.0, Framework 0.868.0; [what it settled](#what-piece-3-settled)), **and piece 4, towns found places** (Industry 0.5.0, Framework 0.875.0;
+[what it settled](#what-piece-4-settled)). A place gives its town nothing yet: that is piece 5. **Until a kind has its picture, a place's mark draws nothing.** It plans slice 4 of
 [world industry](world-industry.md#slices-proposed-a), **"Places"**: mines, farms, mills and salvage yards as places on the world map, and
 smoke (IN24, IN28 to IN32, IN42 to IN45). Planned 18 Dec 2026, when [the owner answered its six cards](#the-owners-answers-18-dec-2026);
 **checked against the built code on 23 Dec 2026**, which changed ten things
@@ -31,7 +31,7 @@ or ours on 18 or 23 Dec 2026; **[sum]** worked out by hand; **[I]** the agent's 
 
 ## Read this first
 
-- **The rule, the kinds and the place itself are built** (pieces 1 to 3); nothing founds one in play yet. A place is founded by a town's choice, through slice 3's kit (`PhobosInitiativeDef`, `InitiativeWorker`, in
+- **The rule, the kinds, the place itself and towns founding them are built** (pieces 1 to 4); a place gives nothing yet. A place is founded by a town's choice, through slice 3's kit (`PhobosInitiativeDef`, `InitiativeWorker`, in
   D'thorga Framework's `Initiatives/`). Place kinds, their art and their marks on the map live in **D'thorga Industry** (`mods/PhobosIndustry`,
   `src/PhobosIndustry`), beside its halls.
 - **Slice 2 is in, so a place's goods move prices, stock and trips from its first quadrum.** Slice 2 decides those from the town's
@@ -272,6 +272,47 @@ One `PhobosInitiativeDef` per kind, `OpenPlace` [A], with an `InitiativeWorker` 
   peace shuts the place (it gives nothing) until the land returns or the peace settles it. Told once in the radio log, as broken deals are.
   **Never judged until territory has been worked out after a load**: before that, every tile answers "nobody's", and every place would shut.
 - **Fallen town**: its places are abandoned at once (piece 6).
+
+#### What piece 4 settled
+
+Built 23 Dec 2026, Industry 0.5.0 and Framework 0.875.0: `OpenPlaceWorker` and `PlaceScores` in Industry's `Places/`, `PlaceChoices.xml`, `Territory.WorkedOut` and
+`LandOf`, `GroundSheets.Quick`, and the replay's places (`tools/EconomyReplay/PlacesReplay.cs`). Each is the agent's [A], for the owner to revise, where it
+differs from the plan above.
+
+| Question | What was built |
+| --- | --- |
+| **The figures** | 600 silver, a line of 0.35, 30 days in the kind's own stages. **The score is the best tile's ground, by how short the town and the partners it reaches are of the family, less 0.02 a tile.** The replay bore them out ([below](#what-the-replay-showed-23-dec-2026)) |
+| **No kind past its share** (new) | `kindShare`, 0.3 of the cap: 12 of 40. **Without it 35 of the 40 were farms and none was a mill**, as good fields are common and ore and rivers are not. Past its share a kind opens another only in place of the weakest of its own |
+| **"Short for two quadrums"** | Not kept: the lack is the book of deals' own, worked out each quadrum, and a town looks once a quadrum and starts a work every two years at most, so a passing lack rarely opens anything |
+| **What a town can spare counts** | Its lack is taken by how much of its other goods it has free, since a place moves output and adds none (piece 5). A town with nothing to spare opens none |
+| **At most two places a town** | Two at their most already move the 15 in 100 a town's places may move together (`mostATown`), and never two for one family |
+| **Its land, looked over cheaply** | `Territory.LandOf` gives the town's own tiles within 12 steps, about 260 on average, and `GroundSheets.Quick` reads each from what the game holds, with no sheet. **One new sheet a look**, for the best tile only, when the town can pay and the world has room. If the sheet falls more than 2 in 100 short of the quick reading, the town is still looking, and the next look knows that tile |
+| **"Why not"** | The score sits just under the line where only the cap or an unknown sheet stands in the way, and at half the wish where no ground will do, so the kit's own rule for the reason kept picks among halls and places alike |
+| **Land that moves** | Judged each time `Territory` is worked out, by `IndustryPlaceRule.LandUnder`. Another people's: passes to the town holding it. Held until the peace: shut. Nobody's: shut, **and not told**, as the edges of the land move with a town's people. The colony's own: shut. **Between two towns of one people nothing moves** |
+| **A place still being opened** | Is given up if its land goes, and its silver is spent |
+| **Saved** | Two more values a place, `PhobosIndustryPlace_Shut` (by `PlaceLand`'s names) and `PhobosIndustryPlace_Holder`, and the last place each town lost within a year (`PhobosIndustryPlaces_Closed`), for IN5 |
+| **Save check** | `industry-place-on-held-land`, worth a look: a worked place that is not shut must have a holder still in the world |
+| **A shut place under the cap** | Counts as worth nothing, so it is the first to make way; one still being opened counts in full |
+| **A bug found on the way** | **No town could start a hall from Industry 0.2.0 on**: the question "is this town occupied?" was answered with the town's own people when nobody occupied it. Fixed in 0.4.1 |
+| **Left for piece 5** | **Add a place's own gift back when working out its standing lack**, or a place that meets its town's want will look worthless and close. The line may need setting again then, as places give nothing in the replay yet |
+
+##### What the replay showed (23 Dec 2026)
+
+Over the save PG8, 84 quadrums (21 years), 469 towns, of which 14 are within 75 tiles of the colony. Halls are played beside places, from the same purses.
+
+| | Without `kindShare` | As built (0.3) |
+| --- | --- | --- |
+| Standing at the end | 40: 35 farms, 5 mines | 38: 12 farms, 12 mines, 9 mills, 5 salvage yards |
+| Opened over the whole past | 65 | 85 |
+| Made way for a better one | 25, none within a year | 47, none within a year |
+| Near the colony (75 tiles, 50 tiles) | 10, 6 | 8, 6 |
+| Reaches 10, 28 and 36 standing after | about 2 years, 3 years, 6 years | about 2 years, 6 years, 10 years |
+
+- **Places do not crowd halls out**: 781 halls stand at the end, against 788 with no places at all, and lacks met are the same (0.78).
+- **The cost hardly matters** between 400 and 800 silver: 83 to 86 places opened. **The line matters at the near towns**: at 0.45 one place stands near the
+  colony, at 0.35 eight, at 0.25 ten.
+- **Not yet shown**: no silver from nothing, and no shortage made by a place. Both wait for piece 5, when a place first gives something. Neither does the
+  replay move land: every town keeps its own through the whole past.
 
 ### 5. What a place gives (Framework sums; Signals and Society's pass)
 
@@ -515,7 +556,7 @@ farms and scrapyards around a survivor camp would fit it [A]; only the world obj
 | 1, the rule | Built, Framework 0.866.0 |
 | 2, the kinds | Built, Industry 0.3.0; their pictures wait for the owner's picks |
 | 3, the place and the cap | Built, Industry 0.4.0 and Framework 0.868.0; shown on screen once the owner has picked the pictures |
-| 4 | Pieces 1 to 3. Slice 3's kit and territory filling in are built |
+| 4 | Built, Industry 0.5.0 and Framework 0.875.0 |
 | 5 | Piece 3. Slice 2's carried loads and trips are built |
 | 6, 7 and 9 | Pieces 3 to 5 |
 | 8 | Piece 3 |

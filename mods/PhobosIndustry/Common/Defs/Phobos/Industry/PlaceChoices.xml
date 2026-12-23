@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- What a town may open on its own land of its own accord (D'thorga Industry 0.5.0; docs/development/world-industry-slice-4.md, piece 4): one choice a kind of
+       place, looked at with its halls' (HallChoices.xml), one work at a time and at the same pace. Every kind a town may open needs a choice here: another
+       mod's kind brings its own, with the same worker and a PhobosPlaceChoice naming the kind.
+       The stages are the kind's own (PlaceKinds.xml) and are taken from it as the game loads, so none is written here. A score is the best tile's ground, by how
+       short somebody is of what it would give, less a little for each tile from the town. The cost and the line are the agent's proposals [A], and
+       tools/EconomyReplay/PlacesReplay.cs plays by the same ones: change both. -->
+  <Phobos.Framework.Initiatives.PhobosInitiativeDef Name="PhobosPlaceChoiceBase" Abstract="True">
+    <workerClass>Phobos.Industry.Places.OpenPlaceWorker</workerClass>
+    <line>0.35</line>
+    <cost>600</cost>
+  </Phobos.Framework.Initiatives.PhobosInitiativeDef>
+  <Phobos.Framework.Initiatives.PhobosInitiativeDef ParentName="PhobosPlaceChoiceBase">
+    <defName>PhobosPlaceChoice_Mine</defName>
+    <label>open a mine</label>
+    <modExtensions>
+      <li Class="Phobos.Industry.PhobosPlaceChoice"><kind>PhobosPlace_Mine</kind></li>
+    </modExtensions>
+  </Phobos.Framework.Initiatives.PhobosInitiativeDef>
+  <Phobos.Framework.Initiatives.PhobosInitiativeDef ParentName="PhobosPlaceChoiceBase">
+    <defName>PhobosPlaceChoice_Farm</defName>
+    <label>open a farm</label>
+    <modExtensions>
+      <li Class="Phobos.Industry.PhobosPlaceChoice"><kind>PhobosPlace_Farm</kind></li>
+    </modExtensions>
+  </Phobos.Framework.Initiatives.PhobosInitiativeDef>
+  <Phobos.Framework.Initiatives.PhobosInitiativeDef ParentName="PhobosPlaceChoiceBase">
+    <defName>PhobosPlaceChoice_Mill</defName>
+    <label>open a mill</label>
+    <modExtensions>
+      <li Class="Phobos.Industry.PhobosPlaceChoice"><kind>PhobosPlace_Mill</kind></li>
+    </modExtensions>
+  </Phobos.Framework.Initiatives.PhobosInitiativeDef>
+  <Phobos.Framework.Initiatives.PhobosInitiativeDef ParentName="PhobosPlaceChoiceBase">
+    <defName>PhobosPlaceChoice_SalvageYard</defName>
+    <label>open a salvage yard</label>
+    <modExtensions>
+      <li Class="Phobos.Industry.PhobosPlaceChoice"><kind>PhobosPlace_SalvageYard</kind></li>
+    </modExtensions>
+  </Phobos.Framework.Initiatives.PhobosInitiativeDef>
+</Defs>

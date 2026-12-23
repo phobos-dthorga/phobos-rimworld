@@ -1096,6 +1096,32 @@ public static class TerritoryRule
     }
 
     /// <summary>
+    /// The land a seed holds within so many steps of it (Framework 0.875.0), each node with its steps from the seed, nearest first: over any ground, as a bird
+    /// flies, so land across a bay is found; water and impassable ground are crossed but never given.
+    /// </summary>
+    public static void LandOf(TerritoryGraph graph, TerritoryMap map, int seed, int most, List<(int Node, int Steps)> into)
+    {
+        into.Clear();
+        int start = map.Seeds[seed].Node;
+        if (start < 0 || start >= graph.Count) return;
+        var seen = new HashSet<int> { start };
+        var edge = new List<int> { start };
+        var next = new List<int>();
+        for (int steps = 0; edge.Count > 0; steps++)
+        {
+            foreach (int node in edge)
+            {
+                if (map.SeedOf[node] == seed && graph.Ground[node] == TerritoryGround.Land) into.Add((node, steps));
+                if (steps >= most) continue;
+                for (int i = graph.Offsets[node], end = graph.Offsets[node + 1]; i < end; i++)
+                    if (seen.Add(graph.Neighbours[i])) next.Add(graph.Neighbours[i]);
+            }
+            (edge, next) = (next, edge);
+            next.Clear();
+        }
+    }
+
+    /// <summary>
     /// Whether a holder's land changed enough to be told (TE13): by <see cref="TerritoryFigures.newsShare"/> of what it held, either way. A holder that
     /// held nothing before, or holds nothing now, is told by its towns' own news, not here.
     /// </summary>

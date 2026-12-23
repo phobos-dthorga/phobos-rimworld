@@ -131,6 +131,9 @@ public static class GroundSheetRule
     /// <summary>The sheet's two lines every tile's rock and ore give, by name: a place that digs is named after what it digs by them (Framework 0.868.0).</summary>
     public const string StoneYield = "Stone", OreYield = "Ore";
 
+    /// <summary>The two lines its climate and its water give, by name.</summary>
+    public const string FieldsYield = "Fields", WaterPowerYield = "Water power";
+
     /// <summary>
     /// How sharply the seed's field picks a leading ore [A]: the field's value is raised to this power, so where one ore's field stands high it takes
     /// most of the share and the country reads as that ore's, while every ore keeps a little.
@@ -211,12 +214,43 @@ public static class GroundSheetRule
         foreach (string rock in facts.Rocks) yields.Add(new GroundYield(GroundUse.Dig, StoneYield, 1, rock));
         foreach (GroundListing listing in rockListings.Concat(featureListings))
             foreach ((GroundUse use, string yield, double share) in listing.Gives) yields.Add(new GroundYield(use, yield, share, listing.Name));
-        if (sheet.LeadingOre != null) yields.Add(new GroundYield(GroundUse.Dig, OreYield, Math.Min(1, sheet.OreRichness.Value / FullOre), "hills"));
-        if (FieldsShare(sheet.Dryness.Value, sheet.SummerMaxC.Value) is var fields and > 0) yields.Add(new GroundYield(GroundUse.Grow, "Fields", fields, "climate"));
-        if (sheet.Water.Value > MillWater) yields.Add(new GroundYield(GroundUse.Power, "Water power", Math.Min(1, (sheet.Water.Value - MillWater) / (1 - MillWater)), "water"));
+        if (sheet.LeadingOre != null) yields.Add(new GroundYield(GroundUse.Dig, OreYield, OreShare(sheet.OreRichness.Value), "hills"));
+        if (FieldsShare(sheet.Dryness.Value, sheet.SummerMaxC.Value) is var fields and > 0) yields.Add(new GroundYield(GroundUse.Grow, FieldsYield, fields, "climate"));
+        if (MillShare(sheet.Water.Value) is var mill and > 0) yields.Add(new GroundYield(GroundUse.Power, WaterPowerYield, mill, "water"));
         sheet.Yields = Merged(yields);
         return sheet;
     }
+
+    /// <summary>
+    /// What a tile gives, near enough to choose between many tiles without a sheet for each (Framework 0.875.0): the sheet's own sums from its hills, climate,
+    /// water and features. It leaves out only what needs the tile's rocks or its ores by name: a rock's own gifts (lime, oil), and which ore it holds.
+    /// </summary>
+    /// <param name="facts">The tile's facts; its rocks, coast, place and winter are not read.</param>
+    /// <param name="into">Yield name to share: added to, the larger share kept. The caller clears it.</param>
+    public static void Rough(GroundTileFacts facts, IReadOnlyDictionary<string, GroundListing> features, GroundClimate climate, IDictionary<string, double> into)
+    {
+        void Give(string name, double share)
+        {
+            if (share > 0 && (!into.TryGetValue(name, out double had) || share > had)) into[name] = share;
+        }
+        double digging = 1;
+        foreach (string name in facts.Features)
+        {
+            if (!features.TryGetValue(name, out GroundListing? listing)) continue;
+            digging = Math.Max(digging, listing.Digging);
+            foreach ((_, string yield, double share) in listing.Gives) Give(yield, share);
+        }
+        Give(StoneYield, 1);
+        Give(OreYield, OreShare(OreLumpsAt(facts.Hills) * digging));
+        Give(FieldsYield, FieldsShare(climate.Aridity ?? Dryness(facts.RainfallMm, facts.AverageTempC), climate.SummerMaxC ?? facts.SummerMaxC));
+        Give(WaterPowerYield, MillShare(climate.Flow ?? Water(facts.River, facts.Swampiness, facts.ElevationM)));
+    }
+
+    /// <summary>The ore line's share, from the lumps for every 10,000 cells: full at the mountains' figure.</summary>
+    static double OreShare(double lumps) => Math.Min(1, lumps / FullOre);
+
+    /// <summary>What the water is worth to a mill, 0 to 1: nothing up to <see cref="MillWater"/>, all along a major river.</summary>
+    static double MillShare(double water) => water > MillWater ? Math.Min(1, (water - MillWater) / (1 - MillWater)) : 0;
 
     /// <summary>The fallback for dryness: rain against what the warmth would dry, at most <see cref="DrynessCap"/>.</summary>
     public static double Dryness(double rainfallMm, double averageTempC) =>

@@ -4,7 +4,7 @@
   Rocks and features are named by defName: one that no mod has is simply nothing, so nothing here needs a DLC or a mod.
   Another mod adds its own with a PhobosGroundSheetDef of its own. Every share and digging figure is authored [A], for the
   owner to revise; the geology behind the rocks is the record's "Real geology, where it fits".
-  Nothing acts on the sheet yet: this slice only watches.
+  Towns choose where to open a mine, a farm, a mill or a salvage yard by the sheet (D'thorga Industry).
 -->
 <Defs>
   <Phobos.Framework.WorldMap.PhobosGroundSheetDef>

@@ -434,6 +434,25 @@ public class TerritoryRuleTests
     [InlineData(50, 0, 0)]
     public void OnlyATenthOrMoreIsNews(int before, int now, int news) => Assert.Equal(news, TerritoryRule.NewsWorthy(before, now, F));
 
+    // ---- A town's own land, for a place on it (Framework 0.875.0) ----
+
+    [Fact]
+    public void ATownsOwnLandIsGivenNearestFirstAndOnlyItsOwn()
+    {
+        TerritorySeed[] seeds = { new(3, 1, 1, 1, 3f), new(9, 1, 1, 2, 3f) };
+        TerritoryGraph graph = Line(13, water: new[] { 4 });
+        TerritoryMap map = TerritoryRule.Spread(graph, seeds, F);
+        var land = new List<(int Node, int Steps)>();
+        TerritoryRule.LandOf(graph, map, 0, 12, land);
+        Assert.Equal((3, 0), land[0]);
+        Assert.All(land, one => Assert.True(map.SeedOf[one.Node] == 0 && graph.Ground[one.Node] == TerritoryGround.Land && one.Steps == System.Math.Abs(one.Node - 3)));
+        Assert.Equal(land.Select(static one => one.Steps).OrderBy(static s => s), land.Select(static one => one.Steps));
+        // Water it holds is never given, and another town's land is not its own, though the same people hold both.
+        Assert.DoesNotContain(land, static one => one.Node is 4 or 9);
+        TerritoryRule.LandOf(graph, map, 0, 1, land);
+        Assert.All(land, static one => Assert.True(one.Steps <= 1));
+    }
+
     // ---- TE18, sharing the gap (the owner's go of 18 Dec 2026) ----
 
     /// <summary>

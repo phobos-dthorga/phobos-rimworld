@@ -17,6 +17,8 @@ sealed class HallsReplay
     /// <summary>The halls' rule figures, set as <c>industry.NAME</c>.</summary>
     public readonly HallFigures Figures = new();
     public readonly Playing Play = new();
+    /// <summary>The towns' other choice (Framework 0.875.0): a place on their own land, from the same purse, one work at a time.</summary>
+    public readonly PlacesReplay Places = new();
 
     /// <summary>What a player's setting and the choices' Defs say: no halls (0) or halls, the pace, the line a build must clear, and the stages' days.</summary>
     public sealed class Playing
@@ -110,6 +112,7 @@ sealed class HallsReplay
                 open++;
             }
             else if (town.Work == "grow" && hall != null) { hall.Size++; larger++; }
+            else if (town.Work == "place") Places.Finished(town.Kind);
             else if (town.Work == "close" && hall != null) { town.Halls.Remove(hall); Count(closings, town.Why + ": " + (town.Why == HallClosing.Inputs ? hall.Lacks : hall.Kind)); shut++; }
             town.Work = "";
         }
@@ -154,12 +157,14 @@ sealed class HallsReplay
         sold.Add(runs == 0 ? 0 : soldSum / runs);
         workShare.Add(output > 0 ? work / output : 0);
         int poor = 0;
+        Places.Begin();
         if (Play.hallsGoneAt < 0 || period < Play.hallsGoneAt)
         {
             var market = new HallMarket(world, worth, deals, towns.SelectMany(static t => t.Value.Halls.Select(h => (t.Key, h.Kind))
                 .Concat(t.Value.Work == "build" ? new[] { (t.Key, t.Value.Kind) } : Array.Empty<(string, string)>())));
             int day = (period + 1) * InitiativeRule.DaysPerQuadrum, leastGap = InitiativeRule.LeastGapTicks((InitiativePaceKind)Play.pace, 60);
             if (firstDay < 0) firstDay = day;
+            Dictionary<string, double> outputs = facts.ToDictionary(static t => t.Key, t => world.Sums[t.Key].Output, StringComparer.Ordinal);
             if (period % 20 == 19) Weigh(market, facts, families);
             foreach (IndustryTownFacts town in facts)
             {
@@ -180,13 +185,26 @@ sealed class HallsReplay
                     if (had.Purse >= more) { Start(had, "grow", had.Halls[grow].Kind, look + Play.growDays, more); had.LastStart = look; continue; }
                 }
                 HallPlan plan = HallRule.Build(town.Key, town.Place, town.Tech, town.Ground, had.Halls.Select(static h => h.Kind).ToList(), market, kinds, families, id, Figures);
-                if (plan.Kind == null || !InitiativeRule.Clears(plan.Score, Play.buildLine)) continue;
-                int cost = plan.Kind.CostAt(HallSize.Small);
-                if (had.Purse < cost) { poor++; startsWaited++; continue; }
-                Start(had, "build", plan.Kind.Key, look + Play.buildDays, cost);
+                bool hall = plan.Kind != null && InitiativeRule.Clears(plan.Score, Play.buildLine);
+                PlacesReplay.Plan place = Places.PlanFor(town, market, outputs);
+                bool open = Places.May(place);
+                if (!hall && !open) continue;
+                // As the kit picks: the higher score first, and the other where the purse cannot pay for that one.
+                bool placeFirst = open && (!hall || place.Site.Score > plan.Score);
+                int hallCost = plan.Kind?.CostAt(HallSize.Small) ?? 0;
+                if (open && had.Purse >= Places.Play.cost && (placeFirst || had.Purse < hallCost))
+                {
+                    Places.Open(town.Key, place, period);
+                    Start(had, "place", town.Key, look + Places.Play.days, Places.Play.cost);
+                    had.LastStart = look;
+                    continue;
+                }
+                if (!hall || had.Purse < hallCost) { poor++; startsWaited++; continue; }
+                Start(had, "build", plan.Kind!.Key, look + Play.buildDays, hallCost);
                 had.LastStart = look;
             }
         }
+        Places.End(period);
         tooPoor.Add(poor);
     }
 

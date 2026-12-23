@@ -60,10 +60,20 @@ public sealed class IndustryPlaceFigures
     public double betterBy = 0.25;
     /// <summary>The most places that make way for better ones in one quadrum, so the world's places change slowly.</summary>
     public int closingsAQuadrum = 2;
+    /// <summary>
+    /// The most of the cap one kind may hold (Framework 0.875.0). Good fields are far commoner than ore or a mill's river, so without it nearly every
+    /// place in the world was a farm (the replay of 23 Dec 2026: 35 of 40). 1 sets no limit.
+    /// </summary>
+    public double kindShare = 0.3;
+    /// <summary>The most places one town may have (Framework 0.875.0): two at their most already move all that <see cref="movedMost"/> lets a town's places move.</summary>
+    public int mostATown = 2;
+    /// <summary>How much of what a town buys in by its deals counts as a want its own place would answer, as for halls (<see cref="HallFigures.boughtIn"/>).</summary>
+    public double boughtIn = 1.0;
 }
 
-/// <summary>A place standing, as the cap weighs it: its tile, whether its town is near a colony, what it is worth now, and whether nobody works it.</summary>
-public readonly record struct PlaceStanding(int Tile, bool Near, double Score, bool Abandoned);
+/// <summary>A place standing, as the cap weighs it: its tile, whether its town is near a colony, what it is worth now, whether nobody works it, and its
+/// kind's key.</summary>
+public readonly record struct PlaceStanding(int Tile, bool Near, double Score, bool Abandoned, string Kind = "");
 
 /// <summary>Whether the world has room for one more place (<see cref="IndustryPlaceRule.Room"/>).</summary>
 public enum PlaceRoom
@@ -94,7 +104,8 @@ public sealed record PlaceAt(PlaceKindFigures Kind, int Tile, string Family, dou
 /// <param name="Distance">How many tiles from the town.</param>
 /// <param name="Yields">What its ground gives, yield name to share (0 to about 1), or null where its sheet is not worked out yet.</param>
 /// <param name="Taken">Whether something already stands there.</param>
-public sealed record PlaceTile(int Tile, int Distance, IReadOnlyDictionary<string, double>? Yields, bool Taken = false);
+/// <param name="Rough">Whether its yields are the near-enough ones (<see cref="GroundSheetRule.Rough"/>), its sheet not worked out yet.</param>
+public sealed record PlaceTile(int Tile, int Distance, IReadOnlyDictionary<string, double>? Yields, bool Taken = false, bool Rough = false);
 
 /// <summary>Why a town has, or has not, a tile for a kind of place: the first that holds.</summary>
 public enum PlaceSiting
@@ -112,8 +123,78 @@ public enum PlaceSiting
     NotWorthIt,
 }
 
-/// <summary>The best tile for a kind of place (-1 for none), the family it would work for there, its ground as the kind counts it, and its score.</summary>
-public readonly record struct PlaceSite(PlaceSiting Why, int Tile, string Family, double Ground, double Score);
+/// <summary>
+/// The best tile for a kind of place (-1 for none), the family it would work for there, its ground as the kind counts it, its score, and whether that goes
+/// by rough yields: then its sheet is worked out before anything is opened there.
+/// </summary>
+public readonly record struct PlaceSite(PlaceSiting Why, int Tile, string Family, double Ground, double Score, bool Rough = false);
+
+/// <summary>
+/// How much a place working for a family would be worth to a town (<see cref="IndustryPlaceRule.LackOf"/>), 0 to 1, and the trading partner that wants it
+/// most, "" where the town's own people do.
+/// </summary>
+public readonly record struct PlaceLack(double Share, string Buyer);
+
+/// <summary>What becomes of a place when whose land is whose is worked out again (<see cref="IndustryPlaceRule.LandUnder"/>). A shut place's reason is saved by
+/// these names: never rename one.</summary>
+public enum PlaceLand
+{
+    /// <summary>Its town's people hold the land: it stays its town's, and is open.</summary>
+    Kept,
+    /// <summary>Another people holds the land now, or its own town is gone: it goes to the town whose land it is.</summary>
+    Passes,
+    /// <summary>The land is held against its owner: shut until the peace.</summary>
+    Held,
+    /// <summary>Nobody holds the land now: shut until somebody does.</summary>
+    Nobodys,
+    /// <summary>The land is the colony's own now: shut while it is.</summary>
+    Colonys,
+}
+
+/// <summary>
+/// A town's land looked over for a place of one kind, a tile at a time (Framework 0.875.0), so a search over hundreds of tiles needs no list of them. The
+/// answer is <see cref="IndustryPlaceRule.Site"/>'s, whatever the order.
+/// </summary>
+public sealed class PlaceSearch
+{
+    readonly PlaceKindFigures kind;
+    readonly IndustryPlaceFigures f;
+    readonly IReadOnlyDictionary<string, double>? shortOf;
+    bool any, unknown, good, free;
+    PlaceSite best = new(PlaceSiting.NoLand, -1, "", 0.0, 0.0);
+
+    /// <param name="shortOf">How short somebody is of each family, 0 to 1; a family not named counts 0. Null weighs every family in full.</param>
+    public PlaceSearch(PlaceKindFigures kind, IndustryPlaceFigures f, IReadOnlyDictionary<string, double>? shortOf = null) => (this.kind, this.f, this.shortOf) = (kind, f, shortOf);
+
+    /// <summary>One tile of the town's own land; the parameters are <see cref="PlaceTile"/>'s. The yields are only read, never kept.</summary>
+    public void Look(int tile, int distance, IReadOnlyDictionary<string, double>? yields, bool taken = false, bool rough = false)
+    {
+        if (distance > f.farthest) return;
+        any = true;
+        if (yields == null)
+        {
+            unknown |= !taken;
+            return;
+        }
+        foreach (PlaceWant want in kind.Wants)
+        {
+            double ground = IndustryPlaceRule.Ground(want, yields);
+            if (ground <= 0.0 || ground < f.leastGround) continue;
+            good = true;
+            if (taken) continue;
+            free = true;
+            double lack = shortOf == null ? 1.0 : shortOf.TryGetValue(want.Family, out double s) ? IndustryPlaceRule.Share(s) : 0.0;
+            double score = ground * lack - IndustryPlaceRule.Clean(f.tileStep) * Math.Max(0, distance);
+            if (score <= 0.0 || score < best.Score || (score == best.Score && tile >= best.Tile)) continue;
+            best = new PlaceSite(PlaceSiting.Found, tile, want.Family, ground, score, rough);
+        }
+    }
+
+    public PlaceSite Best => best.Tile >= 0 ? best : best with
+    {
+        Why = !any ? PlaceSiting.NoLand : unknown ? PlaceSiting.NotKnownYet : free ? PlaceSiting.NotWorthIt : good ? PlaceSiting.AllTaken : PlaceSiting.NoGround,
+    };
+}
 
 /// <summary>What a place would move of its town's output into a family, in silver a quadrum (<see cref="IndustryPlaceRule.Gives"/>).</summary>
 public readonly record struct PlaceGift(string Family, double Silver);
@@ -149,15 +230,22 @@ public static class IndustryPlaceRule
     public static Dictionary<string, double> Yields(IEnumerable<GroundYield> sheet, double trees, double grazing, IndustryPlaceFigures f)
     {
         var yields = new Dictionary<string, double>(StringComparer.Ordinal);
-        void Give(string name, double share)
-        {
-            if (share > 0.0 && (!yields.TryGetValue(name, out double had) || share > had)) yields[name] = share;
-        }
-        foreach (GroundYield one in sheet) Give(one.Yield, Share(one.Share));
-        double forest = Full(trees, f.fullForest);
-        Give(ForestYield, forest);
-        Give(GrasslandYield, Full(grazing, f.fullGrazing) * (1.0 - forest));
+        foreach (GroundYield one in sheet) Give(yields, one.Yield, Share(one.Share));
+        Grown(yields, trees, grazing, f);
         return yields;
+    }
+
+    /// <summary>Adds a biome's forest and grassland to a tile's yields, as <see cref="Yields"/> does.</summary>
+    public static void Grown(IDictionary<string, double> yields, double trees, double grazing, IndustryPlaceFigures f)
+    {
+        double forest = Full(trees, f.fullForest);
+        Give(yields, ForestYield, forest);
+        Give(yields, GrasslandYield, Full(grazing, f.fullGrazing) * (1.0 - forest));
+    }
+
+    static void Give(IDictionary<string, double> yields, string name, double share)
+    {
+        if (share > 0.0 && (!yields.TryGetValue(name, out double had) || share > had)) yields[name] = share;
     }
 
     static double Full(double density, double full) => full > 0.0 ? Share(Clean(density) / full) : 0.0;
@@ -169,33 +257,50 @@ public static class IndustryPlaceRule
     /// <param name="shortOf">How short somebody is of each family, 0 to 1; a family not named counts 0. Null weighs every family in full.</param>
     public static PlaceSite Site(PlaceKindFigures kind, IEnumerable<PlaceTile> land, IndustryPlaceFigures f, IReadOnlyDictionary<string, double>? shortOf = null)
     {
-        bool any = false, unknown = false, good = false, free = false;
-        var best = new PlaceSite(PlaceSiting.NoLand, -1, "", 0.0, 0.0);
-        foreach (PlaceTile tile in land)
-        {
-            if (tile.Distance > f.farthest) continue;
-            any = true;
-            if (tile.Yields == null)
-            {
-                unknown |= !tile.Taken;
-                continue;
-            }
-            foreach (PlaceWant want in kind.Wants)
-            {
-                double ground = Ground(want, tile.Yields);
-                if (ground <= 0.0 || ground < f.leastGround) continue;
-                good = true;
-                if (tile.Taken) continue;
-                free = true;
-                double lack = shortOf == null ? 1.0 : shortOf.TryGetValue(want.Family, out double s) ? Share(s) : 0.0;
-                double score = ground * lack - Clean(f.tileStep) * Math.Max(0, tile.Distance);
-                if (score <= 0.0 || score < best.Score || (score == best.Score && tile.Tile >= best.Tile)) continue;
-                best = new PlaceSite(PlaceSiting.Found, tile.Tile, want.Family, ground, score);
-            }
-        }
-        if (best.Tile >= 0) return best;
-        return best with { Why = !any ? PlaceSiting.NoLand : unknown ? PlaceSiting.NotKnownYet : free ? PlaceSiting.NotWorthIt : good ? PlaceSiting.AllTaken : PlaceSiting.NoGround };
+        var search = new PlaceSearch(kind, f, shortOf);
+        foreach (PlaceTile tile in land) search.Look(tile.Tile, tile.Distance, tile.Yields, tile.Taken, tile.Rough);
+        return search.Best;
     }
+
+    /// <summary>
+    /// How much a town would gain by a place of a kind working for a family (Framework 0.875.0), 0 to 1: how much of what the place could move at its most
+    /// the town and the partners it can reach want (<see cref="HallMarket.Wanted"/>), times how much of it the town has to spare of its other goods, since a
+    /// place moves output and adds none.
+    /// </summary>
+    /// <param name="output">The town's output a quadrum, in silver.</param>
+    public static PlaceLack LackOf(string town, PlaceKindFigures kind, string family, double output, HallMarket market, IndustryPlaceFigures f)
+    {
+        double most = Share(kind.MovesMost) * Clean(output);
+        if (most <= 0.0) return new PlaceLack(0.0, "");
+        (double wanted, string buyer) = market.Wanted(town, family, Clean(f.boughtIn));
+        return new PlaceLack(Share(wanted / most) * Share(market.FreeBut(town, family) / most), buyer);
+    }
+
+    /// <summary>
+    /// How short a town and its partners are of each family a kind may work for (<see cref="LackOf"/>), leaving out those one of the town's places works for
+    /// already; empty for a town with as many places as it may have.
+    /// </summary>
+    /// <param name="has">The family of each place the town has.</param>
+    public static Dictionary<string, PlaceLack> Lacks(string town, PlaceKindFigures kind, double output, IReadOnlyCollection<string> has, HallMarket market, IndustryPlaceFigures f)
+    {
+        var lacks = new Dictionary<string, PlaceLack>(StringComparer.Ordinal);
+        if (has.Count >= f.mostATown) return lacks;
+        foreach (PlaceWant want in kind.Wants)
+            if (!has.Contains(want.Family)) lacks[want.Family] = LackOf(town, kind, want.Family, output, market, f);
+        return lacks;
+    }
+
+    /// <summary>
+    /// What becomes of a place for the land under it (Framework 0.875.0; the owner, card wi4-land-lost: it passes to the land's new holder). Asked only once
+    /// whose land is whose has been worked out: before that every tile answers "nobody's". Land that passes between two towns of one people moves no place:
+    /// the place stays with the town that opened it.
+    /// </summary>
+    /// <param name="holder">Who holds the tile, by the game's number for a people; <see cref="TerritoryMap.Nobody"/> for nobody.</param>
+    /// <param name="occupied">Whether the tile's land is held against its owner until the peace.</param>
+    /// <param name="colony">Whether the tile is the colony's own land.</param>
+    /// <param name="ownHolder">Who holds the place's own town now; <see cref="TerritoryMap.Nobody"/> where that town is gone.</param>
+    public static PlaceLand LandUnder(int holder, bool occupied, bool colony, int ownHolder) =>
+        holder == TerritoryMap.Nobody ? PlaceLand.Nobodys : occupied ? PlaceLand.Held : colony ? PlaceLand.Colonys : holder == ownHolder ? PlaceLand.Kept : PlaceLand.Passes;
 
     /// <summary>What a tile's ground gives of a want, 0 to 1: the best of its yields, each by how much the kind counts it.</summary>
     public static double Ground(PlaceWant want, IReadOnlyDictionary<string, double> yields)
@@ -263,33 +368,43 @@ public static class IndustryPlaceRule
     /// Whether one more place may stand (the owner, cards wi4-cap-full and wi4-near-share). <see cref="Kept"/> of the cap is kept for towns near a colony:
     /// far towns share the rest, and a near town may take any free spot. At the cap, the weakest place of the new one's part makes way if the new one is
     /// worth <see cref="IndustryPlaceFigures.betterBy"/> more: an abandoned place first, then the lowest score, then the lower tile. One closes for one, so
-    /// places over a lowered cap never grow in number, and none closes but for a better one.
+    /// places over a lowered cap never grow in number, and none closes but for a better one. A kind that holds its most (<see cref="KindMost"/>) opens
+    /// another only in place of the weakest of its own.
     /// </summary>
     /// <param name="near">Whether the new place's town is near a colony.</param>
     /// <param name="score">What the new place is worth (<see cref="PlaceSite.Score"/>).</param>
     /// <param name="closedThisQuadrum">How many places have already made way this quadrum.</param>
-    public static PlaceRoomFor Room(int cap, IReadOnlyList<PlaceStanding> standing, bool near, double score, int closedThisQuadrum, IndustryPlaceFigures f)
+    /// <param name="kind">The new place's kind; "" for one no kind's share limits.</param>
+    public static PlaceRoomFor Room(int cap, IReadOnlyList<PlaceStanding> standing, bool near, double score, int closedThisQuadrum, IndustryPlaceFigures f, string kind = "")
     {
         if (cap <= 0) return new PlaceRoomFor(PlaceRoom.None, -1);
-        int farMost = cap - Kept(cap, f), far = 0;
+        int farMost = cap - Kept(cap, f), far = 0, ofKind = 0;
         foreach (PlaceStanding one in standing)
+        {
             if (!one.Near) far++;
-        if (standing.Count < cap && (near || far < farMost)) return new PlaceRoomFor(PlaceRoom.Free, -1);
+            if (kind != "" && one.Kind == kind && !one.Abandoned) ofKind++;
+        }
+        bool kindFull = kind != "" && ofKind >= KindMost(cap, f);
+        if (!kindFull && standing.Count < cap && (near || far < farMost)) return new PlaceRoomFor(PlaceRoom.Free, -1);
         if (!near && farMost <= 0) return new PlaceRoomFor(PlaceRoom.None, -1);
         // Whose part gives way: the part that holds more than its share, else the new place's own.
         bool fromFar = near ? far > farMost || far == standing.Count : far >= farMost;
         PlaceStanding? weakest = null;
         foreach (PlaceStanding one in standing)
         {
-            if (one.Near == fromFar) continue;
+            // For its own kind's: a far town's may close only a far one, so the spots kept for near towns stay theirs; a near town's may close either.
+            if (kindFull ? one.Kind != kind || one.Abandoned || (one.Near && !near) : one.Near == fromFar) continue;
             if (weakest is not { } so || Weaker(one, so)) weakest = one;
         }
-        if (weakest is not { } least) return new PlaceRoomFor(PlaceRoom.None, -1);
+        if (weakest is not { } least) return new PlaceRoomFor(kindFull ? PlaceRoom.NotBetter : PlaceRoom.None, -1);
         if (closedThisQuadrum >= f.closingsAQuadrum) return new PlaceRoomFor(PlaceRoom.ClosedEnough, -1);
         double worth = Clean(score), than = Clean(least.Score);
         bool better = least.Abandoned || (worth > than && worth >= than * (1.0 + Clean(f.betterBy)));
         return better ? new PlaceRoomFor(PlaceRoom.MakesWay, least.Tile) : new PlaceRoomFor(PlaceRoom.NotBetter, -1);
     }
+
+    /// <summary>The most places of one kind the cap allows (Framework 0.875.0): at least one, so a small cap still opens every kind.</summary>
+    public static int KindMost(int cap, IndustryPlaceFigures f) => cap <= 0 ? 0 : Math.Max(1, (int)Math.Round(cap * Share(f.kindShare), MidpointRounding.AwayFromZero));
 
     static bool Weaker(PlaceStanding a, PlaceStanding b) =>
         a.Abandoned != b.Abandoned ? a.Abandoned : a.Score != b.Score ? a.Score < b.Score : a.Tile < b.Tile;
@@ -386,7 +501,7 @@ public static class IndustryPlaceRule
         return -1;
     }
 
-    static double Clean(double value) => double.IsNaN(value) || double.IsInfinity(value) ? 0.0 : Math.Max(0.0, value);
+    internal static double Clean(double value) => double.IsNaN(value) || double.IsInfinity(value) ? 0.0 : Math.Max(0.0, value);
 
-    static double Share(double value) => Math.Min(1.0, Clean(value));
+    internal static double Share(double value) => Math.Min(1.0, Clean(value));
 }

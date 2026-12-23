@@ -42,6 +42,8 @@ CHECK_DAYS = 15                   # daily samples asked for, to set against the 
 ROUNDING = 0.051                  # the save keeps a sum to one decimal place
 ECONOMY_LINES = ("SELECT value FROM component_view WHERE component LIKE '%GameComponent_PhobosEconomy' "
                  "AND path = 'PhobosEconomy_Places/li' ORDER BY id")
+PLACE_KINDS = ROOT / 'mods' / 'PhobosIndustry' / 'Common' / 'Defs' / 'Phobos' / 'Industry' / 'PlaceKinds.xml'
+GROUND_SHEET = ROOT / 'mods' / 'PhobosFramework' / 'Common' / 'Defs' / 'Phobos' / 'WorldIndustry' / 'GroundSheet.xml'
 HALL_KINDS = ROOT / 'mods' / 'PhobosIndustry' / 'Common' / 'Defs' / 'Phobos' / 'Industry' / 'HallKinds.xml'
 TOWN_KINDS = ROOT / 'mods' / 'PhobosFramework' / 'Common' / 'Defs' / 'Phobos' / 'TownKinds.xml'
 NEED_PER_PERSON = 10.0            # an ordinary quadrum's output a person (EconomyFigures: 4 of harvest and 6 of crafts)
@@ -281,7 +283,7 @@ def industry_inputs(save, ids, people=None):
     war = _script('war-replay.py', 'war_replay')
     from phobos_modkit.games.rimworld import paths
     dump = Path(paths.patched_defs_path(settings_file=deploy.SETTINGS_FILE))
-    worth, table = {}, []
+    worth, table, defs = {}, [], None
     if dump.is_file():
         jf = goods._patched_defs()
         defs = jf.Defs(dump)
@@ -299,7 +301,157 @@ def industry_inputs(save, ids, people=None):
     for key, town in towns.items():
         if key in people:
             town['place'] = town_place(people[key], town['tech'])
-    return {**industry_families(goods, worth), 'hallKinds': hall_kinds(table), 'towns': towns, 'homes': homes}, notes
+    found = {**industry_families(goods, worth), 'hallKinds': hall_kinds(table), 'towns': towns, 'homes': homes}
+    if defs is not None:
+        try:
+            found.update(place_inputs(war, defs, save, set(towns)))
+            notes.append('**Places on the world map** stand on each town\'s own land as the game\'s rules share it out now, each town held by its owner, through the '
+                         'whole past; what the ground gives is near enough (Planetsmith\'s climate is not in a save). They give their towns nothing yet.')
+        except war.ReplayInputsError as missing:
+            notes.append(f'Places on the world map are left out: {missing}')
+    return found, notes
+
+
+# ---- Places on the world map (Framework 0.875.0) ----
+
+PLACE_KIND_TAG = 'Phobos.Industry.PhobosPlaceKindDef'
+PLACE_REACH = 12                  # steps from its town a place may stand (IndustryPlaceFigures.farthest)
+PLACE_CATEGORY = 'Plant'
+
+
+def place_kinds(path=None):
+    """The kinds of place a town may open (D'thorga Industry's PlaceKinds.xml), as tools/EconomyReplay reads them; [] without the file."""
+    path = path or PLACE_KINDS
+    if not path.is_file():
+        return []
+    kinds = []
+    for e in ElementTree.parse(path).getroot().iter(PLACE_KIND_TAG):
+        if e.get('Abstract', '').lower() == 'true' or (e.findtext('abandoned') or '').strip().lower() == 'true':
+            continue
+        least, _, most = (e.findtext('years') or '0~0').partition('~')
+        base = next((b for b in ElementTree.parse(path).getroot().iter(PLACE_KIND_TAG) if b.get('Name') == e.get('ParentName')), None)
+        moves = e.findtext('movesMost') or (base.findtext('movesMost') if base is not None else None) or '0.08'
+        kinds.append({
+            'key': e.findtext('defName'), 'movesMost': float(moves), 'leastYears': float(least), 'mostYears': float(most or least),
+            'smoke': float(e.findtext('smoke') or 0),
+            'wants': [{'family': li.findtext('family'),
+                       'yields': {y.findtext('yield'): float(y.findtext('counts') or 1) for y in li.findall('yields/li')}} for li in e.findall('works/li')],
+        })
+    return kinds
+
+
+def ground_features(path=None):
+    """What each tile feature gives and how much it raises digging, from D'thorga Framework's ground sheet: {name: {digging, gives}}."""
+    path = path or GROUND_SHEET
+    return {li.findtext('defName'): {'digging': float(li.findtext('digging') or 1),
+                                     'gives': [{'yield': g.findtext('yield'), 'share': float(g.findtext('share') or 1)} for g in li.findall('gives/li')]}
+            for li in ElementTree.parse(path).getroot().findall('.//features/li')}
+
+
+def biome_plants(biome, plants):
+    """(how thick a biome's trees stand, how thick its other plants that animals eat), as the game sums them (BiomeDef.TreeDensity) and as D'thorga Industry's
+    PlaceGround does: plants is {name: (is a tree, is grazed, {biome: how common})}."""
+    name, density = (biome.findtext('defName') or '').strip(), float(biome.findtext('plantDensity') or 0)
+    common = {}
+    for li in biome.find('wildPlants') if biome.find('wildPlants') is not None else []:
+        plant, share = (li.findtext('plant'), li.findtext('commonality')) if li.tag == 'li' else (li.tag, li.text)
+        if plant in plants:
+            common[plant] = float(share or 0)
+    for plant, (_, _, wild) in plants.items():
+        if name in wild:
+            common[plant] = (common[plant] + wild[name]) / 2 if plant in common else wild[name]
+    everything = sum(common.values())
+    if everything <= 0:
+        return 0.0, 0.0
+    trees = sum(share for plant, share in common.items() if plants[plant][0])
+    grazed = sum(share for plant, share in common.items() if share > 0 and plants[plant][1])
+    return round(trees / everything * density, 5), round(grazed / everything * density, 5)
+
+
+def _plants(defs):
+    """Every plant of the patched Defs: {name: (is a tree, is grazed, {biome: how common})}."""
+    found = {}
+    for name in defs.by_type['ThingDef']:
+        thing = defs.merged('ThingDef', name)
+        plant = thing.find('plant') if thing is not None else None
+        if plant is None or (thing.findtext('category') or '').strip() != PLACE_CATEGORY:
+            continue
+        wild = {}
+        for li in plant.find('wildBiomes') if plant.find('wildBiomes') is not None else []:
+            biome, share = (li.findtext('biome'), li.findtext('commonality')) if li.tag == 'li' else (li.tag, li.text)
+            wild[(biome or '').strip()] = float(share or 0)
+        food = {word.strip() for word in (thing.findtext('ingestible/foodType') or '').split(',')}
+        tree = (plant.findtext('treeCategory') or 'None').strip() != 'None'
+        found[name] = (tree, bool(food & {'Plant', 'VegetarianRoughAnimal', 'OmnivoreRoughAnimal'}), wild)
+    return found
+
+
+def steps_from(shape, start, most):
+    """{tile: steps} within so many steps of a tile, over any ground."""
+    found, edge = {start: 0}, [start]
+    for step in range(1, most + 1):
+        following = []
+        for tile in edge:
+            for beside in shape.around(tile):
+                if beside not in found:
+                    found[beside] = step
+                    following.append(beside)
+        edge = following
+    return found
+
+
+def place_inputs(war, defs, save, keys):
+    """Each town's own land within reach, and what a place needs to know of it: worked out by the war replay's runner (TerritoryRule), every town held by its
+    owner. keys are the towns the replay counts."""
+    from phobos_modkit.games.rimworld import atlas, climate, planet
+    world, _, layers, biomes, _ = war.world_part(save)
+    owner = war.town_land(world)
+    shape, elevation, hills, biome = layers['shape'], layers['elevation'], layers['hills'], layers['biome']
+    raw = {}
+    wanted = ('tileTemperature', 'tileRainfall', 'tileSwampiness', 'tileRiverOrigins', 'tileRiverAdjacency', 'tileMutatorTiles', 'tileMutatorDefs')
+    codes = {'tileSwampiness': 'B', 'tileRiverAdjacency': 'B', 'tileRiverOrigins': 'i', 'tileMutatorTiles': 'i'}
+    names = ', '.join(f"'{name}', '{name}Deflate'" for name in wanted)
+    for element, data in war._sql(f'SELECT element, data FROM planet_grid WHERE element IN ({names}) ORDER BY id', save):
+        name = element.removesuffix('Deflate')
+        raw.setdefault(name, planet.decode(data, element.endswith('Deflate'), codes.get(name, 'H')))
+    if any(name not in raw for name in wanted[:3]):
+        raise war.ReplayInputsError("this save holds no temperature, rainfall or swampiness layer for its planet's surface.")
+    rivers = set()
+    for origin, position in zip(raw.get('tileRiverOrigins', ()), raw.get('tileRiverAdjacency', ())):
+        around = shape.around(origin)
+        rivers.add(origin)
+        if position < len(around):
+            rivers.add(around[position])
+    by_hash = atlas.short_hashes(list(defs.by_type['TileMutatorDef']))
+    listed = ground_features()
+    feature_names = sorted(listed)
+    features = {}
+    for tile, value in zip(raw.get('tileMutatorTiles', ()), raw.get('tileMutatorDefs', ())):
+        name = by_hash.get(value)
+        if name in listed:
+            features.setdefault(tile, []).append(feature_names.index(name))
+    plants = _plants(defs)
+    order = sorted(biomes)
+    at = {value: i for i, value in enumerate(order)}
+    elements = {value: defs.merged('BiomeDef', biomes[value][0]) if biomes[value][0] in defs.by_type['BiomeDef'] else None for value in order}
+    grown = [biome_plants(elements[value], plants) if elements[value] is not None else (0.0, 0.0) for value in order]
+    taken = {int(str(tile).partition(',')[0]) for (tile,) in war._sql('SELECT tile FROM world_object_view', save) if str(tile or '').partition(',')[0].isdigit()
+             and (str(tile).partition(',')[2] or '0') == '0'}
+    land = {}
+    for town in world['towns']:
+        key = f"t{town['id']}"
+        if key not in keys:
+            continue
+        tiles = []
+        for tile, steps in sorted(steps_from(shape, town['tile'], PLACE_REACH).items()):
+            if owner[tile] != town['id'] or elevation[tile] <= war.ELEVATION_OFFSET or hills[tile] >= 5 or biomes[biome[tile]][2]:
+                continue
+            average = raw['tileTemperature'][tile] / 10 - climate.TEMPERATURE_OFFSET
+            tiles.append([tile, steps, int(tile in taken), hills[tile], int(tile in rivers), at[biome[tile]], round(average, 1),
+                          round(average + climate.swing(abs(shape.ys[tile])), 1), raw['tileRainfall'][tile], round(raw['tileSwampiness'][tile] / 255, 3),
+                          elevation[tile] - war.ELEVATION_OFFSET, features.get(tile, [])])
+        land[key] = tiles
+    return {'placeKinds': place_kinds(), 'groundFeatures': listed, 'featureNames': feature_names, 'placeBiomes': grown, 'townLand': land}
 
 
 def industry_towns(war, save, ids):

@@ -13,7 +13,7 @@ namespace Phobos.Industry.Places;
 
 /// <summary>
 /// Dev actions for places (D'thorga Industry 0.3.0 and 0.4.0): what the selected tile's ground would suit; opening a place there for the town whose land it
-/// is, through the same call a town's choice will make, so the land, the tile and the cap are all asked; and every place standing, in the log.
+/// is, through the same call a town's choice makes, so the land, the tile and the cap are all asked; and every place standing, in the log.
 /// </summary>
 public static class PlaceDebugActions
 {
@@ -55,6 +55,7 @@ public static class PlaceDebugActions
         PlaceRefusal.NoLand => "no land is kept in this game (Factions hold land is off, or stands down for another mod)",
         PlaceRefusal.LandNotKnown => "whose land is whose is not worked out yet since the load: try again in a moment",
         PlaceRefusal.NotItsLand => "the tile is not that town's own land",
+        PlaceRefusal.BadGround => "the tile is water, or ground nobody can stand on",
         PlaceRefusal.HeldUntilPeace => "the town's land is held against it until the peace",
         PlaceRefusal.Taken => "something already stands on the tile",
         PlaceRefusal.NotBetter => "the world's places are at the cap, and this one is not a quarter better than the weakest",
@@ -111,9 +112,9 @@ public static class PlaceDebugActions
         text.AppendLine($"{IndustryMod.LogPrefix} {book.All.Count} places of {cap} allowed, {IndustryPlaceRule.Kept(cap, f)} of those kept for towns within {f.nearTiles} tiles of a colony home."
             + (Territory.WorkedOutAt < 0 ? " Whose land is whose is not worked out yet." : ""));
         foreach (IndustryPlace place in book.All)
-            text.AppendLine($"  {PlaceWords.Name(place)} (tile {place.tile}, {place.kind}): {(place.Abandoned ? "abandoned" : place.stage.Length > 0 ? "stage " + place.stage : "at work")}, for {place.family}, "
+            text.AppendLine($"  {PlaceWords.Name(place)} (tile {place.tile}, {place.kind}): {(place.Abandoned ? "abandoned" : place.stage.Length > 0 ? "stage " + place.stage : place.Shut ? "shut, " + place.shut : "at work")}, for {place.family}, "
                 + $"ground {place.ground:0.00}, {(place.deposit > 0 ? place.worked + " of " + place.deposit + " quadrums worked" : "never runs out")}, "
-                + $"worth {IndustryPlaceRule.Standing(place.ground, IndustryPlaceRule.Depth(place.deposit, place.worked, f), 1.0):0.00}, {(GameComponent_PhobosIndustryPlaces.Near(place) ? "near" : "far")}"
+                + $"worth {IndustryPlaceRule.Standing(place.ground, IndustryPlaceRule.Depth(place.deposit, place.worked, f), PlaceScores.LackNow(place)):0.00}, {(GameComponent_PhobosIndustryPlaces.Near(place) ? "near" : "far")}"
                 + (book.MarkOf(place) == null ? ", NO MARK" : "") + (place.Kind is { Picture: null } ? ", no picture" : ""));
         Log.Message(text.ToString().TrimEnd());
     }

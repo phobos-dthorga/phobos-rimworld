@@ -84,7 +84,8 @@ public static class Program
             return 0;
         }
         var world2 = new World(inputs, territory);
-        if ((string?)inputs["mode"] == "tension") Tension(world2, territory, world, wars, answer);
+        if ((string?)inputs["mode"] == "townLand") answer["townLand"] = TownLand(world2, territory);
+        else if ((string?)inputs["mode"] == "tension") Tension(world2, territory, world, wars, answer);
         else Fight(world2, inputs, periods, f["byLand"] > 0.5, territory, world, wars, answer);
         Console.Out.WriteLine(answer.ToJsonString());
         return 0;
@@ -334,6 +335,21 @@ public static class Program
         {
             ["values"] = new JsonArray(wholeValues), ["trends"] = new JsonArray(wholeTrends), ["states"] = new JsonArray(wholeStates), ["series"] = seriesObject,
         };
+    }
+
+    // ---- Whose land each tile is ----
+
+    /// <summary>The number of the town, home or outpost whose land each tile is, -1 for none, as packed 32-bit numbers: each town held by its owner. For
+    /// scripts/economy-replay.py, which gives each town's places its own land (Framework 0.875.0).</summary>
+    static string TownLand(World world, TerritoryFigures territory)
+    {
+        List<TerritorySeed> seeds = world.Seeds(world.Towns.Select(static t => t.Owner).ToArray(), territory, new int[world.Towns.Count]);
+        TerritoryMap land = TerritoryRule.Spread(world.Graph, seeds, territory);
+        var towns = new int[land.SeedOf.Length];
+        for (int t = 0; t < towns.Length; t++) towns[t] = land.SeedOf[t] < 0 ? -1 : land.Seeds[land.SeedOf[t]].Age;
+        var bytes = new byte[towns.Length * 4];
+        Buffer.BlockCopy(towns, 0, bytes, 0, bytes.Length);
+        return Convert.ToBase64String(bytes);
     }
 
     // ---- Tension's border part now ----

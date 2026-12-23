@@ -3,6 +3,7 @@ figures only; nothing here reads a save or the game, and the replay itself is te
 import importlib.util
 import os
 import unittest
+from xml.etree import ElementTree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -130,6 +131,41 @@ class Own(unittest.TestCase):
 
 class IndustryInputsTests(unittest.TestCase):
     """World industry's part of the history (Framework 0.772.0): the families as the rules know them, with the ground yields that feed them."""
+
+    def test_every_kind_of_place_a_town_opens_is_read_and_the_abandoned_one_is_not(self):
+        kinds = {kind['key']: kind for kind in replay.place_kinds()}
+        self.assertEqual(sorted(kinds), ['PhobosPlace_Farm', 'PhobosPlace_Mill', 'PhobosPlace_Mine', 'PhobosPlace_SalvageYard'])
+        self.assertEqual({kind['movesMost'] for kind in kinds.values()}, {0.08})
+        self.assertEqual((kinds['PhobosPlace_Mine']['leastYears'], kinds['PhobosPlace_Mine']['mostYears']), (5, 15))
+        self.assertEqual((kinds['PhobosPlace_Farm']['leastYears'], kinds['PhobosPlace_Farm']['mostYears']), (0, 0))
+        crops = kinds['PhobosPlace_Farm']['wants'][0]
+        self.assertEqual((crops['family'], crops['yields']), ('PhobosGoods_Crops', {'Fields': 1, 'Fertile soil': 0.6, 'Irrigation': 0.8}))
+
+    def test_the_grounds_features_are_read_with_what_they_give(self):
+        features = replay.ground_features()
+        self.assertEqual(features['MineralRich'], {'digging': 1.5, 'gives': []})
+        self.assertEqual(features['ObsidianDeposits']['gives'], [{'yield': 'Obsidian', 'share': 1.0}])
+
+    def test_a_biomes_trees_and_grazing_are_shares_of_its_plants(self):
+        biome = ElementTree.fromstring('<BiomeDef><defName>Wood</defName><plantDensity>0.5</plantDensity><wildPlants><Oak>1</Oak><Grass>3</Grass></wildPlants></BiomeDef>')
+        # The rose names the biome itself, and the cactus another; neither is a tree or eaten.
+        plants = {'Oak': (True, False, {}), 'Grass': (False, True, {}), 'Rose': (False, False, {'Wood': 1.0}), 'Cactus': (False, False, {'Sand': 9.0})}
+        self.assertEqual(replay.biome_plants(biome, plants), (0.1, 0.3))
+        self.assertEqual(replay.biome_plants(ElementTree.fromstring('<BiomeDef><defName>Ice</defName></BiomeDef>'), plants), (0.0, 0.0))
+
+    def test_the_land_around_a_town_is_counted_in_steps(self):
+        class Line:
+            def around(self, tile):
+                return [beside for beside in (tile - 1, tile + 1) if 0 <= beside < 10]
+        self.assertEqual(replay.steps_from(Line(), 1, 2), {1: 0, 0: 1, 2: 1, 3: 2})
+
+    def test_the_replay_opens_places_at_the_games_own_cost_and_line(self):
+        choices = ElementTree.parse(os.path.join(ROOT, 'mods/PhobosIndustry/Common/Defs/Phobos/Industry/PlaceChoices.xml')).getroot()
+        base = next(e for e in choices if e.get('Name') == 'PhobosPlaceChoiceBase')
+        with open(os.path.join(ROOT, 'tools/EconomyReplay/PlacesReplay.cs'), encoding='utf-8') as file:
+            text = file.read()
+        self.assertIn(f"cost = {base.findtext('cost')}", text)
+        self.assertIn(f"line = {base.findtext('line')};", text)
 
     def test_the_families_carry_their_shares_and_ground_yields(self):
         goods = replay._script('goods-report.py', 'goods_report_for_test')

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- The kinds of place a town may open on its own land (D'thorga Industry 0.3.0; docs/development/world-industry-slice-4.md, piece 2). Nothing opens one yet:
-       the place on the world map is piece 3. Every figure is the agent's proposal [A], for the owner to revise, but for a mine's 5 to 15 years, an abandoned
+  <!-- The kinds of place a town may open on its own land (D'thorga Industry 0.3.0; docs/development/world-industry-slice-4.md, piece 2). A town opens one
+       through a choice that names the kind (PlaceChoices.xml): another mod's kind needs a choice of its own there. Every figure is the agent's proposal [A], for the owner to revise, but for a mine's 5 to 15 years, an abandoned
        place's one year, light smoke and a metal mine's tenth of metals, which are the owner's.
          works        the families it may work for. Each names a family (a PhobosGoodsFamilyDef), the yields of the ground it wants with how much each
                       counts (0 to 1; the best one decides), and metalsShare, the share of its smoke that is metals and never fades.
@@ -40,6 +40,11 @@
       <nearTiles>75</nearTiles>
       <betterBy>0.25</betterBy>
       <closingsAQuadrum>2</closingsAQuadrum>
+      <!-- The most of the cap one kind may hold. Good fields are common and ore is not: without it nearly every place would be a farm. -->
+      <kindShare>0.3</kindShare>
+      <!-- The most places one town may have, and how much of what a town buys in by its deals counts as a want its own place would answer. -->
+      <mostATown>2</mostATown>
+      <boughtIn>1</boughtIn>
     </figures>
   </Phobos.Industry.PhobosIndustryPlaceRulesDef>
 

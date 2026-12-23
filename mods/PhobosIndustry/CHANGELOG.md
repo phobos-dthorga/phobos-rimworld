@@ -4,6 +4,37 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-23 - Draft
+
+Towns open places of their own (slice wi-s4.4; docs/development/world-industry-slice-4.md, piece 4), on the owner's go of 23 Dec 2026 and their answers to
+cards wi4-land and wi4-land-lost. A place gives its town nothing yet: that comes next. The kinds have no pictures yet, so a place's mark draws nothing.
+Every text and figure here is agent-authored, held for the owner's review. No setting is added, removed or given a new default; How busy towns are and
+Places on the world map now govern the places towns open as well. Needs D'thorga Framework 0.875.0.
+
+### Added
+
+- **Towns open mines, farms, mills and salvage yards of their own**, on their own land and nowhere else, where the ground holds what they or a neighbour
+  are short of. A town pays 600 silver from its own purse, and it is one of its works, as a hall is. Each says why.
+- **You can read why a town opens none.** Its page on the Ledger's Industry page says what it would open and what stands in the way: the silver, no good
+  ground, its good ground in use, or better places elsewhere in the world.
+- **A place goes with its land.** When the land under it changes hands, the town that holds it now takes the place over. Where an enemy holds it, the place
+  is shut until the peace. The radio log tells you, for a town you have heard from.
+- **A town's page keeps the last place it lost**, and why, for a year.
+
+### Changed
+
+- **No one kind takes more than three in ten of the places**, so the world has mines, mills and yards as well as farms. Past that, a new farm opens only
+  in place of a weaker one.
+
+### For modders
+
+- **A kind of place needs a choice before a town opens it**: a PhobosInitiativeDef with the worker OpenPlaceWorker and a PhobosPlaceChoice naming your
+  kind; PlaceChoices.xml has four. Its stages are taken from the kind.
+
+### Save compatibility
+
+- Safe to update mid-game. A place saves two more values, why it is shut and whose land it is on, and a town's last lost place is saved for a year.
+
 ## [0.4.1] - 2026-12-23 - Draft
 
 A fix to the halls of 0.2.0, found by reading the code while building the next piece of world industry's slice 4. No setting is added, removed or given a

@@ -4,6 +4,22 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.875.0] - 2026-12-23 - Draft
+
+What towns need to choose a place on their own land in D'thorga Industry (slice wi-s4.4; docs/development/world-industry-slice-4.md, piece 4), on the owner's go of
+23 Dec 2026. No setting is added, removed or given a new default.
+
+### For modders
+
+- **Territory.WorkedOut is raised each time whose land is whose is worked out**, the first after a load among them, for anything that stands on land and goes by it.
+- **Territory.LandOf lists a town's own land** within so many steps, nearest first, and Territory.IsLand says whether a tile is ground to stand on.
+- **GroundSheets.Quick reads what a tile's ground gives without working out its sheet**, near enough to choose between hundreds; GroundSheets.Known gives a sheet only if there is one.
+- **IndustryPlaceRule weighs a town's want of a place** and what becomes of one when its land moves, and holds each kind to a share of the world's places (kindShare).
+
+### Save compatibility
+
+- Nothing saved changes.
+
 ## [0.873.0] - 2026-12-23 - Draft
 
 What launch control in D'thorga Signals and Society needed for marks, explained words and other mods' launches (slice lc-s11, LC76, LC83 and LC84;

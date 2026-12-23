@@ -206,14 +206,15 @@ def _packed(values, code):
     return base64.b64encode(array(code, values).tobytes()).decode('ascii')
 
 
-def build_inputs(save=None):
+def world_part(save=None):
+    """The world the replays share, war or no war: (what the runner reads of it, the game's clock, its layers and shape, the biomes by hash, what the
+    installed Defs' reader said). scripts/economy-replay.py asks for it too, for the land each town holds."""
     from phobos_modkit import cache
     from phobos_modkit.games.rimworld import planet
     game = _sql('SELECT ticks_game, game_start_abs_tick, world_seed, starting_year FROM game', save)
     if not game:
         raise ReplayInputsError('This save holds no game clock.')
-    ticks_game, start_tick, seed_text, first_year = (_number(game[0][0]), _number(game[0][1]), str(game[0][2]), int(_number(game[0][3] or 5500)))
-    war = world_war(save)
+    clock, seed_text = (_number(game[0][0]), _number(game[0][1]), int(_number(game[0][3] or 5500))), str(game[0][2])
     layers = _sql("SELECT element, data FROM planet_grid WHERE element IN ('tileElevation', 'tileElevationDeflate', 'tileBiome', "
                   "'tileBiomeDeflate', 'tileHilliness', 'tileHillinessDeflate') ORDER BY id", save)
 
@@ -257,6 +258,35 @@ def build_inputs(save=None):
             (homes if faction['player'] else towns).append(place)
         elif faction['player'] and OUTPOST.search(str(cls)):
             homes.append(place)
+    found = {
+        'tiles': {
+            'count': count,
+            'offsets': _packed(shape.start, 'i'), 'neighbours': _packed(shape.neighbours, 'i'),
+            'water': base64.b64encode(bytes(1 if e - ELEVATION_OFFSET <= 0 else 0 for e in elevation)).decode('ascii'),
+            'hills': base64.b64encode(bytes(hills)).decode('ascii'),
+            'biome': _packed([biome_at[b] for b in biome], 'H'),
+        },
+        'biomes': [{'name': biomes[b][0], 'difficulty': biomes[b][1], 'impassable': biomes[b][2]} for b in biome_order],
+        'tileSize': shape.tile_size(), 'worldSeed': stable_hash(seed_text),
+        'kinds': town_kinds(), 'territoryFigures': territory_figures(),
+        'factions': factions, 'towns': towns, 'homes': homes,
+    }
+    return found, clock, {'shape': shape, 'elevation': elevation, 'biome': biome, 'hills': hills}, biomes, def_notes
+
+
+def town_land(world):
+    """The number of the town, home or outpost whose land each surface tile is now, -1 for none: worked out by the game's own rules (TerritoryRule),
+    each town held by its owner."""
+    answer = _run_runner({'figures': {}, 'inputs': {**world, 'mode': 'townLand', 'periods': []}})
+    land = array('i')
+    land.frombytes(base64.b64decode(answer['townLand']))
+    return land
+
+
+def build_inputs(save=None):
+    war = world_war(save)
+    world, (ticks_game, start_tick, first_year), _, _, def_notes = world_part(save)
+    factions, towns, count = world['factions'], world['towns'], world['tiles']['count']
     begun = _number(war['begun'])
     periods, first_quadrum = period_names(start_tick + begun, start_tick + ticks_game, first_year)
     sides = {ref: 1 for ref in war['first']['members']} | {ref: 2 for ref in war['second']['members']}
@@ -284,18 +314,8 @@ def build_inputs(save=None):
     return {
         'facts': facts, 'notes': notes, 'periods': periods,
         'places': [{'key': str(town['id']), 'name': town['name'], 'group': factions[town['owner']]['name'], 'measures': {}} for town in on_side],
-        'tiles': {
-            'count': count,
-            'offsets': _packed(shape.start, 'i'), 'neighbours': _packed(shape.neighbours, 'i'),
-            'water': base64.b64encode(bytes(1 if e - ELEVATION_OFFSET <= 0 else 0 for e in elevation)).decode('ascii'),
-            'hills': base64.b64encode(bytes(hills)).decode('ascii'),
-            'biome': _packed([biome_at[b] for b in biome], 'H'),
-        },
-        'biomes': [{'name': biomes[b][0], 'difficulty': biomes[b][1], 'impassable': biomes[b][2]} for b in biome_order],
-        'tileSize': shape.tile_size(), 'worldSeed': stable_hash(seed_text),
-        'kinds': town_kinds(), 'territoryFigures': territory_figures(),
+        **world,
         'factions': {ref: {k: f[k] for k in ('id', 'name', 'tech', 'permanentEnemy', 'humanlike', 'player')} for ref, f in factions.items()},
-        'towns': towns, 'homes': homes,
         'war': {'first': war['first'], 'second': war['second'], 'occupiers': war['occupiers'], 'realOccupied': real_occupied},
         'firstQuadrum': first_quadrum,
     }

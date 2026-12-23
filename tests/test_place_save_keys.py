@@ -17,9 +17,14 @@ SETTINGS = ROOT / 'src' / 'PhobosIndustry' / 'IndustryMod.cs'
 LOOK = re.compile(r'Scribe_\w+\.Look\(\s*ref\s+\w+!?\s*,\s*"(\w+)"')
 
 # Industry 0.4.0. A new key is added here; one released is never taken out or renamed.
-BOOK_KEYS = {'PhobosIndustryPlaces_Places', 'PhobosIndustryPlaces_ClosedQuadrum', 'PhobosIndustryPlaces_ClosedCount'}
+# 0.5.0: Closed, Shut, Holder, and the last place each town closed.
+BOOK_KEYS = {'PhobosIndustryPlaces_Places', 'PhobosIndustryPlaces_ClosedQuadrum', 'PhobosIndustryPlaces_ClosedCount', 'PhobosIndustryPlaces_Closed'}
+CLOSED_KEYS = {'PhobosIndustryClosed_' + name for name in ('Town', 'What', 'Why', 'When')}
+# Why a place is shut is saved by these names (PlaceLand), and the choices by theirs, in the initiative kit's ledger.
+SHUT_NAMES = ['Kept', 'Passes', 'Held', 'Nobodys', 'Colonys']
+CHOICES = {'PhobosPlaceChoice_' + name: 'PhobosPlace_' + name for name in ('Mine', 'Farm', 'Mill', 'SalvageYard')}
 PLACE_KEYS = {'PhobosIndustryPlace_' + name for name in (
-    'Kind', 'Tile', 'Town', 'Family', 'Ground', 'Digs', 'Stage', 'StageSince', 'Founded', 'Deposit', 'Worked', 'Left', 'Was', 'Why')}
+    'Kind', 'Tile', 'Town', 'Family', 'Ground', 'Digs', 'Stage', 'StageSince', 'Founded', 'Deposit', 'Worked', 'Left', 'Was', 'Why', 'Shut', 'Holder')}
 
 
 def class_body(text, declaration):
@@ -37,6 +42,24 @@ class PlaceSaveKeys(unittest.TestCase):
         book = class_body(text, 'public sealed class GameComponent_PhobosIndustryPlaces : GameComponent')
         self.assertEqual(PLACE_KEYS, set(LOOK.findall(place)))
         self.assertEqual(BOOK_KEYS, set(LOOK.findall(book)))
+        self.assertEqual(CLOSED_KEYS, set(LOOK.findall(class_body(text, 'public sealed class ClosedPlace : IExposable'))))
+
+    def test_why_a_place_is_shut_keeps_its_names(self):
+        rule = (ROOT / 'src' / 'PhobosFramework' / 'Rules' / 'IndustryPlaceRule.cs').read_text(encoding='utf-8')
+        body = re.sub(r'///.*', '', re.search(r'public enum PlaceLand\s*\{(.*?)\}', rule, re.S).group(1))
+        self.assertEqual(SHUT_NAMES, re.findall(r'\w+', body))
+
+    def test_every_kind_a_town_may_open_has_its_choice(self):
+        # Without one no town would ever open the kind; the choice's stages are the kind's own, so none is written with it.
+        text = (DEFS / 'PlaceChoices.xml').read_text(encoding='utf-8')
+        found = {}
+        for body in re.findall(r'<Phobos\.Framework\.Initiatives\.PhobosInitiativeDef ParentName="PhobosPlaceChoiceBase">(.*?)</Phobos\.', text, re.S):
+            found[re.search(r'<defName>(\w+)<', body).group(1)] = re.search(r'<li Class="Phobos\.Industry\.PhobosPlaceChoice"><kind>(\w+)</kind>', body).group(1)
+        self.assertEqual(CHOICES, found)
+        self.assertNotIn('<stages>', text)
+        kinds = (DEFS / 'PlaceKinds.xml').read_text(encoding='utf-8')
+        opened = {re.search(r'<defName>(\w+)<', body).group(1) for body in re.findall(r'<Phobos\.Industry\.PhobosPlaceKindDef ParentName="PhobosPlaceKindBase">(.*?)</Phobos\.', kinds, re.S)}
+        self.assertEqual(opened, set(found.values()))
 
     def test_the_mark_on_the_world_map_is_never_saved(self):
         defs = (DEFS / 'WorldObjects.xml').read_text(encoding='utf-8')
@@ -62,9 +85,18 @@ class PlaceSaveKeys(unittest.TestCase):
     def test_nothing_is_opened_before_the_land_is_known(self):
         # After a load territory is not worked out yet (Territory.WorkedOutAt is -1) and every tile answers "nobody's".
         book = BOOK.read_text(encoding='utf-8')
-        opens = book[book.index('public PlaceOpened Open('):]
+        opens = book[book.index('public PlaceRefusal May('):]
         self.assertLess(opens.index('Territory.WorkedOutAt < 0'), opens.index('Territory.TownAt('))
         self.assertLess(opens.index('Territory.TownAt('), opens.index('new IndustryPlace'))
+        self.assertIn('PlaceRefusal refusal = May(', opens[opens.index('public PlaceOpened Open('):opens.index('new IndustryPlace')])
+
+    def test_no_place_shuts_or_moves_before_the_land_is_known(self):
+        book = BOOK.read_text(encoding='utf-8')
+        judged = book[book.index('internal void GoByTheLand()'):]
+        self.assertLess(judged.index('Territory.WorkedOutAt < 0'), judged.index('Territory.HolderIdAt('))
+        # The land's own signal calls it, and nothing else: not a load, not a tick.
+        self.assertEqual(2, book.count('GoByTheLand()'))
+        self.assertIn('Territory.WorkedOut += static () => GameComponent_PhobosIndustryPlaces.Current?.GoByTheLand();', book)
 
     def test_the_cap_setting_keeps_its_key_and_its_default(self):
         text = SETTINGS.read_text(encoding='utf-8')

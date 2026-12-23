@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using Phobos.Framework.Initiatives;
 using Phobos.Framework.Rules;
 using Phobos.Framework.WorldMap;
 using Phobos.Radio.Services;
@@ -40,10 +42,17 @@ public sealed class IndustryPlace : IExposable
     public string was = "";
     /// <summary>Why it was opened, in the words told then.</summary>
     public string why = "";
+    /// <summary>Why it is shut for the land under it, by <see cref="PlaceLand"/>'s name (0.5.0); empty while its town's people hold the ground.</summary>
+    public string shut = "";
+    /// <summary>Whose land it stood on when that was last looked at, as the game names a faction in a save ("Faction_12"); empty for nobody's (0.5.0).</summary>
+    public string holder = "";
 
     public PhobosPlaceKindDef? Kind => PhobosPlaceKindDef.Of(kind);
     public bool Abandoned => left >= 0;
-    public bool AtWork => !Abandoned && stage.Length == 0;
+    public bool Shut => shut.Length > 0;
+    /// <summary>Whether its town still opens it.</summary>
+    public bool Opening => !Abandoned && stage.Length > 0;
+    public bool AtWork => !Abandoned && !Shut && stage.Length == 0;
 
     public void ExposeData()
     {
@@ -61,12 +70,41 @@ public sealed class IndustryPlace : IExposable
         Scribe_Values.Look(ref left, "PhobosIndustryPlace_Left", -1);
         Scribe_Values.Look(ref was, "PhobosIndustryPlace_Was", "");
         Scribe_Values.Look(ref why, "PhobosIndustryPlace_Why", "");
+        Scribe_Values.Look(ref shut, "PhobosIndustryPlace_Shut", "");
+        Scribe_Values.Look(ref holder, "PhobosIndustryPlace_Holder", "");
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         kind ??= "";
         family ??= "";
         digs ??= "";
         stage ??= "";
         was ??= "";
+        why ??= "";
+        shut ??= "";
+        holder ??= "";
+    }
+}
+
+/// <summary>
+/// The last place a town closed or lost (D'thorga Industry 0.5.0; world industry IN5: a reason is kept on the town as well as told), one a town, for a year.
+/// <b>Every key here is in saves: never rename one.</b>
+/// </summary>
+public sealed class ClosedPlace : IExposable
+{
+    /// <summary>The town's ID, as the game numbers world objects.</summary>
+    public int town = -1;
+    /// <summary>What it was ("steel mine") and why it closed, in the words told then.</summary>
+    public string what = "", why = "";
+    /// <summary>The game tick it closed.</summary>
+    public int when;
+
+    public void ExposeData()
+    {
+        Scribe_Values.Look(ref town, "PhobosIndustryClosed_Town", -1);
+        Scribe_Values.Look(ref what, "PhobosIndustryClosed_What", "");
+        Scribe_Values.Look(ref why, "PhobosIndustryClosed_Why", "");
+        Scribe_Values.Look(ref when, "PhobosIndustryClosed_When");
+        if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
+        what ??= "";
         why ??= "";
     }
 }
@@ -83,6 +121,8 @@ public enum PlaceRefusal
     LandNotKnown,
     /// <summary>The tile is not the town's own land.</summary>
     NotItsLand,
+    /// <summary>The tile is water, or ground nobody can stand on.</summary>
+    BadGround,
     /// <summary>The town's land is held against it until the peace.</summary>
     HeldUntilPeace,
     /// <summary>Something already stands on the tile.</summary>
@@ -101,17 +141,21 @@ public readonly record struct PlaceOpened(IndustryPlace? Place, PlaceRefusal Ref
 /// farm, mill and salvage yard, whose it is and how far along. <b>The book is what is saved, not the marks on the map</b>: the world object's Def says it is
 /// never saved, and the marks are made again from the book once a game is loaded, so a save holds no world object of ours and loads without this mod.
 /// It holds the cap (the setting "Places on the world map"): at the cap, the weakest place makes way for a better one, and a quarter of the cap is kept for
-/// towns near a colony. No town opens a place by itself yet: that is piece 4, which calls <see cref="Open"/>.
-/// <para><b>Nothing is judged before the land is known</b>: after a load whose land is whose is not worked out yet, and <see cref="Open"/> refuses until
-/// it is. Nothing here shuts or moves a place for the land under it; that too is piece 4's.</para>
+/// towns near a colony. A town opens a place by its own choice (<see cref="OpenPlaceWorker"/>), which calls <see cref="Open"/>.
+/// <para><b>A place goes by the land under it</b> (0.5.0; the owner, cards wi4-land and wi4-land-lost): each time whose land is whose is worked out, a place
+/// passes to the town now holding its tile, or shuts until the peace, or until somebody holds it (<see cref="GoByTheLand"/>). <b>Nothing is judged before the
+/// land is known</b>: after a load whose land is whose is not worked out yet, so <see cref="Open"/> refuses until it is, and no place shuts or moves.</para>
 /// <para>Cost: nothing per tick and nothing per frame. A lookup by tile or town when asked. Opening a place looks once at every place (40 by default)
-/// and every colony home. Saved: about 14 short values a place.</para>
+/// and every colony home; the land worked out again, at most once a game hour and only when a town changed, reads one tile a place. Saved: about 16 short
+/// values a place, and four for each town that lost one within the year.</para>
 /// </summary>
 public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
 {
     List<IndustryPlace> places = new();
     // How many places made way for better ones in which quadrum, so that at most a few do in any one.
     int closedQuadrum = -1, closedCount;
+    // The last place each town closed or lost, for a year.
+    List<ClosedPlace> closed = new();
 
     // The places by tile and by town, and their marks on the world map by tile. Not saved: worked out again from the places after a load.
     readonly Dictionary<int, IndustryPlace> byTile = new();
@@ -120,7 +164,7 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
     // Whether this game came from a save, for the note that every place is back. Not saved.
     bool loaded;
 
-    public GameComponent_PhobosIndustryPlaces(Game game) { }
+    public GameComponent_PhobosIndustryPlaces(Game game) => PlaceScores.NewGame();
 
     /// <summary>The book of the game in play, or null.</summary>
     public static GameComponent_PhobosIndustryPlaces? Current => Verse.Current.Game?.GetComponent<GameComponent_PhobosIndustryPlaces>();
@@ -141,6 +185,39 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
     // ---- Opening and closing ----
 
     /// <summary>
+    /// Whether a place of <paramref name="kind"/> worth <paramref name="score"/> may be opened for a town on a tile now: the land, the tile and the cap, asked in that order. Changes
+    /// nothing, so a town's choice asks it before it pays; <paramref name="room"/> says which place would make way. <paramref name="lack"/> as for
+    /// <see cref="Open"/>.
+    /// </summary>
+    public PlaceRefusal May(PhobosPlaceKindDef kind, Settlement town, PlanetTile tile, double score, Func<IndustryPlace, double>? lack, out PlaceRoomFor room)
+    {
+        room = default;
+        if (Cap <= 0) return PlaceRefusal.CapNone;
+        if (!Territory.On) return PlaceRefusal.NoLand;
+        if (Territory.WorkedOutAt < 0) return PlaceRefusal.LandNotKnown;
+        if (tile.Layer != Find.WorldGrid.Surface || Territory.TownAt(tile) != town) return PlaceRefusal.NotItsLand;
+        if (Territory.Occupied(tile)) return PlaceRefusal.HeldUntilPeace;
+        if (!Territory.IsLand(tile)) return PlaceRefusal.BadGround;
+        if (byTile.ContainsKey(tile.tileId) || Find.WorldObjects.AnyWorldObjectAt(tile)) return PlaceRefusal.Taken;
+        IndustryPlaceFigures f = PhobosPlaceKindDef.F;
+        List<PlanetTile> homes = Homes();
+        var standing = new List<PlaceStanding>(places.Count);
+        foreach (IndustryPlace each in places)
+            standing.Add(new PlaceStanding(each.tile, Near(TownOf(each), homes, f),
+                IndustryPlaceRule.Standing(each.ground, IndustryPlaceRule.Depth(each.deposit, each.worked, f), lack?.Invoke(each) ?? 1.0), each.Abandoned, each.kind));
+        room = IndustryPlaceRule.Room(Cap, standing, Near(town, homes, f), score, Quadrum == closedQuadrum ? closedCount : 0, f, kind.defName);
+        return room.Room switch
+        {
+            PlaceRoom.None => PlaceRefusal.CapNone,
+            PlaceRoom.NotBetter => PlaceRefusal.NotBetter,
+            PlaceRoom.ClosedEnough => PlaceRefusal.ClosedEnough,
+            _ => PlaceRefusal.None,
+        };
+    }
+
+    static int Quadrum => Find.TickManager.TicksGame / GenDate.TicksPerQuadrum;
+
+    /// <summary>
     /// Opens a place of <paramref name="kind"/> for <paramref name="town"/> on <paramref name="tile"/>, where the land, the tile and the cap allow it.
     /// <paramref name="site"/> is the rule's answer for the tile (its family, ground and score); <paramref name="stage"/> the key of the stage it starts
     /// at, empty for one at work at once; <paramref name="lack"/> how short a standing place's town is of its family now, 0 to 1 (null: every place counts
@@ -149,34 +226,15 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
     public PlaceOpened Open(PhobosPlaceKindDef kind, Settlement town, PlanetTile tile, PlaceSite site, string why, string stage = "", Func<IndustryPlace, double>? lack = null,
         string how = "town")
     {
-        if (Cap <= 0) return new PlaceOpened(null, PlaceRefusal.CapNone, null);
-        if (!Territory.On) return new PlaceOpened(null, PlaceRefusal.NoLand, null);
-        if (Territory.WorkedOutAt < 0) return new PlaceOpened(null, PlaceRefusal.LandNotKnown, null);
-        if (tile.Layer != Find.WorldGrid.Surface || Territory.TownAt(tile) != town) return new PlaceOpened(null, PlaceRefusal.NotItsLand, null);
-        if (Territory.Occupied(tile)) return new PlaceOpened(null, PlaceRefusal.HeldUntilPeace, null);
-        if (byTile.ContainsKey(tile.tileId) || Find.WorldObjects.AnyWorldObjectAt(tile)) return new PlaceOpened(null, PlaceRefusal.Taken, null);
-
-        IndustryPlaceFigures f = PhobosPlaceKindDef.F;
-        int quadrum = Find.TickManager.TicksGame / GenDate.TicksPerQuadrum;
-        if (quadrum != closedQuadrum) (closedQuadrum, closedCount) = (quadrum, 0);
-        List<PlanetTile> homes = Homes();
-        var standing = new List<PlaceStanding>(places.Count);
-        foreach (IndustryPlace each in places)
-            standing.Add(new PlaceStanding(each.tile, Near(TownOf(each), homes, f),
-                IndustryPlaceRule.Standing(each.ground, IndustryPlaceRule.Depth(each.deposit, each.worked, f), lack?.Invoke(each) ?? 1.0), each.Abandoned));
-        PlaceRoomFor room = IndustryPlaceRule.Room(Cap, standing, Near(town, homes, f), site.Score, closedCount, f);
-        switch (room.Room)
-        {
-            case PlaceRoom.None: return new PlaceOpened(null, PlaceRefusal.CapNone, null);
-            case PlaceRoom.NotBetter: return new PlaceOpened(null, PlaceRefusal.NotBetter, null);
-            case PlaceRoom.ClosedEnough: return new PlaceOpened(null, PlaceRefusal.ClosedEnough, null);
-        }
-
+        PlaceRefusal refusal = May(kind, town, tile, site.Score, lack, out PlaceRoomFor room);
+        if (refusal != PlaceRefusal.None) return new PlaceOpened(null, refusal, null);
+        if (Quadrum != closedQuadrum) (closedQuadrum, closedCount) = (Quadrum, 0);
         int now = Find.TickManager.TicksGame;
         var place = new IndustryPlace
         {
             kind = kind.defName, tile = tile.tileId, town = town.ID, family = site.Family, ground = (float)site.Ground, digs = Digs(kind, tile, site.Family),
             stage = stage, stageSince = now, founded = now, deposit = IndustryPlaceRule.Deposit(kind.Figures, site.Ground), why = why.Replace('\n', ' '),
+            holder = HolderKey(Territory.HolderIdAt(tile)),
         };
         string? madeWay = null;
         if (room.Room == PlaceRoom.MakesWay && At(room.Closes) is { } weakest)
@@ -184,6 +242,7 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
             madeWay = PlaceWords.Name(weakest);
             closedCount++;
             PlaceWords.MadeWay(weakest, place, Cap);
+            if (!weakest.Abandoned) Remember(weakest, "PhobosIndustry_PlaceWhyMadeWay".Translate(PlaceWords.Name(place).Named("BETTER")).Resolve());
             Remove(weakest);
         }
         Add(place);
@@ -204,6 +263,94 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
     {
         Remove(place);
         Redraw();
+    }
+
+    /// <summary>A place its town has finished opening: it is at work from now, and told.</summary>
+    public void Finish(IndustryPlace place)
+    {
+        (place.stage, place.stageSince) = ("", Find.TickManager.TicksGame);
+        if (TownOf(place) is { } town) PlaceWords.Opened(town, place);
+    }
+
+    /// <summary>A place given up before it was open: gone, with why kept on its town. What was paid for it is spent.</summary>
+    public void Drop(IndustryPlace place, string why)
+    {
+        Remember(place, why);
+        Close(place);
+    }
+
+    void Remember(IndustryPlace place, string why)
+    {
+        int now = Find.TickManager.TicksGame;
+        closed.RemoveAll(each => each.town == place.town || now - each.when > GenDate.TicksPerYear);
+        if (place.town >= 0) closed.Add(new ClosedPlace { town = place.town, what = PlaceWords.What(place), why = why, when = now });
+    }
+
+    /// <summary>The last place a town closed or lost within the year, or null.</summary>
+    public ClosedPlace? LastClosed(int town) => closed.Find(each => each.town == town && Find.TickManager.TicksGame - each.when <= GenDate.TicksPerYear);
+
+    // ---- The land under them (the owner, cards wi4-land and wi4-land-lost) ----
+
+    static string HolderKey(int holder) => holder < 0 ? "" : "Faction_" + holder.ToString(CultureInfo.InvariantCulture);
+
+    /// <summary>
+    /// Every place set right by whose land is whose, each time that is worked out, the first after a load among them (<see cref="Territory.WorkedOut"/>):
+    /// what becomes of each is <see cref="IndustryPlaceRule.LandUnder"/>'s. One still being opened does not outlive its land.
+    /// </summary>
+    internal void GoByTheLand()
+    {
+        if (places.Count == 0 || Territory.WorkedOutAt < 0 || Find.WorldGrid?.Surface is not { } surface) return;
+        foreach (IndustryPlace place in places.ToList())
+        {
+            if (place.Abandoned || place.tile < 0 || place.tile >= surface.TilesCount) continue;
+            var tile = new PlanetTile(place.tile, surface);
+            int holder = Territory.HolderIdAt(tile);
+            Settlement? town = TownOf(place);
+            int own = town == null ? TerritoryMap.Nobody : TownHolders.Of(town)?.loadID ?? TerritoryMap.Nobody;
+            PlaceLand land = IndustryPlaceRule.LandUnder(holder, Territory.Occupied(tile), Territory.FactionOfHolder(holder) is { IsPlayer: true }, own);
+            // An outpost's or a home's land has no town to pass a place to.
+            Settlement? next = land == PlaceLand.Passes ? Territory.TownAt(tile) as Settlement : null;
+            if (land == PlaceLand.Passes && next == null) land = PlaceLand.Nobodys;
+            // Its work is gone from the town's ledger, as when the choice that opens its kind was taken out: nobody would ever finish it.
+            bool left = place.Opening && !BeingOpened(place);
+            if (left || place.Opening && land != PlaceLand.Kept)
+            {
+                if (!left) PlaceWords.LandMoved(place, town, null, land, "dropped");
+                Drop(place, left ? "PhobosIndustry_PlaceWhyStopped".Translate().Resolve() : "PhobosIndustry_PlaceWhyLand".Translate().Resolve());
+                continue;
+            }
+            place.holder = HolderKey(holder);
+            switch (land)
+            {
+                case PlaceLand.Kept when place.Shut:
+                    string was = place.shut;
+                    place.shut = "";
+                    PlaceWords.LandMoved(place, town, null, land, was == nameof(PlaceLand.Nobodys) ? "" : "open again");
+                    break;
+                case PlaceLand.Passes:
+                    PlaceWords.LandMoved(place, town, next, land, "passed");
+                    if (town != null) Remember(place, "PhobosIndustry_PlaceWhyPassed".Translate(next!.Label.Named("TOWN")).Resolve());
+                    place.shut = "";
+                    Pass(place, next!);
+                    break;
+                case PlaceLand.Held or PlaceLand.Nobodys or PlaceLand.Colonys when place.shut != land.ToString():
+                    place.shut = land.ToString();
+                    PlaceWords.LandMoved(place, town, null, land, land == PlaceLand.Nobodys ? "" : "shut");
+                    break;
+            }
+            if (MarkOf(place) is { } mark && TownOf(place)?.Faction is { } faction && mark.Faction != faction) mark.SetFaction(faction);
+        }
+    }
+
+    static bool BeingOpened(IndustryPlace place) => GameComponent_PhobosInitiatives.Current?.BookOf(place.town)?.work is { } work
+        && work.Def?.Worker is OpenPlaceWorker && work.subject == place.tile.ToString(CultureInfo.InvariantCulture);
+
+    void Pass(IndustryPlace place, Settlement town)
+    {
+        if (byTown.TryGetValue(place.town, out List<IndustryPlace>? had) && had.Remove(place) && had.Count == 0) byTown.Remove(place.town);
+        place.town = town.ID;
+        if (!byTown.TryGetValue(place.town, out had)) byTown[place.town] = had = new List<IndustryPlace>();
+        had.Add(place);
     }
 
     void Add(IndustryPlace place)
@@ -308,9 +455,12 @@ public sealed class GameComponent_PhobosIndustryPlaces : GameComponent
         Scribe_Collections.Look(ref places, "PhobosIndustryPlaces_Places", LookMode.Deep);
         Scribe_Values.Look(ref closedQuadrum, "PhobosIndustryPlaces_ClosedQuadrum", -1);
         Scribe_Values.Look(ref closedCount, "PhobosIndustryPlaces_ClosedCount");
+        Scribe_Collections.Look(ref closed, "PhobosIndustryPlaces_Closed", LookMode.Deep);
         if (Scribe.mode != LoadSaveMode.PostLoadInit) return;
         loaded = true;
         places ??= new List<IndustryPlace>();
+        closed ??= new List<ClosedPlace>();
+        closed.RemoveAll(static each => each == null || each.town < 0);
         byTile.Clear();
         byTown.Clear();
         // A place whose kind is no longer installed, or that shares its tile with an earlier one, is dropped: the game could not show it.
@@ -332,11 +482,15 @@ public static class IndustryDefOf
     static IndustryDefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(IndustryDefOf));
 }
 
-/// <summary>Registers the book with the Framework at start-up, so others ask for places without naming this mod.</summary>
+/// <summary>Registers the book with the Framework at start-up, so others ask for places without naming this mod, and has it hear of land that moves.</summary>
 [StaticConstructorOnStartup]
 static class PlacesStartup
 {
-    static PlacesStartup() => IndustryPlaces.Register(new PlacesKeeper());
+    static PlacesStartup()
+    {
+        IndustryPlaces.Register(new PlacesKeeper());
+        Territory.WorkedOut += static () => GameComponent_PhobosIndustryPlaces.Current?.GoByTheLand();
+    }
 
     // Asks the game in play's book each time, as a new game brings a new one.
     sealed class PlacesKeeper : IIndustryPlacesKeeper
@@ -357,7 +511,7 @@ static class PlacesStartup
             return at;
         }
 
-        // A place being built, abandoned, or standing where nobody's land is kept gives nothing.
+        // A place being built, shut, abandoned, or standing where nobody's land is kept gives nothing.
         static PlaceAt? As(IndustryPlace place) => place.Kind is { } kind
             ? new PlaceAt(kind.Figures, place.tile, place.family, place.ground, place.deposit, place.worked, place.AtWork && Territory.On ? 1.0 : 0.0) : null;
     }

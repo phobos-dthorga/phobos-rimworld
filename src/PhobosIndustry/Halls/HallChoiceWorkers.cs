@@ -59,8 +59,14 @@ static class HallScores
 }
 
 /// <summary>What the three choices share: whether they may be scored, and the hall they are about.</summary>
-abstract class HallWorker : InitiativeWorker
+abstract class HallWorker : InitiativeWorker, ITownWork
 {
+    bool ITownWork.On => HallScores.On;
+
+    string? ITownWork.Working(PhobosInitiativeWork work, string stage) => WorkingLine(Label(work.subject).Named("HALL"), stage.Named("STAGE"), work.reason.Named("REASON"));
+
+    protected virtual string WorkingLine(NamedArgument hall, NamedArgument stage, NamedArgument reason) => "PhobosIndustry_WorkBuild".Translate(hall, stage, reason).Resolve();
+
     /// <summary>Scores that put closing before growing, and growing before building, whose own score is at most 1 (a town grows a hall before it builds another).</summary>
     protected const double CloseScore = 3.0, GrowScore = 2.0;
 
@@ -70,9 +76,7 @@ abstract class HallWorker : InitiativeWorker
 
     protected static string Label(string kind) => PhobosHallKindDef.LabelOf(kind);
 
-    /// <summary>The words added to a reason when the town could not have paid without the player's gifts (IN8).</summary>
-    protected static string Gift(InitiativeActor actor, int cost) =>
-        TownPurses.NeedsGift(actor.Town, cost) ? "PhobosIndustry_WhyGift".Translate(Faction.OfPlayer.Name.Named("COLONY")).Resolve() : "";
+    protected static string Gift(InitiativeActor actor, int cost) => TownWorkWords.Gift(actor.Town, cost);
 
     public override bool StillHolds(InitiativeActor actor, PhobosInitiativeWork work) =>
         !TownHolders.Occupied(actor.Town) && PhobosHallKindDef.Of(work.subject) != null && Book?.Of(actor.Id, work.subject) != null;
@@ -95,15 +99,9 @@ sealed class BuildHallWorker : HallWorker
     {
         HallPlan plan = Plan(actor);
         if (plan.Kind == null) return "";
-        NamedArgument goods = WorldIndustry.FamilyLabel(plan.Kind.Family).Named("GOODS");
         string has = plan.Spares.Length > 0 ? "PhobosIndustry_WhySpares".Translate(WorldIndustry.FamilyLabel(plan.Spares).Named("INPUT")).Resolve()
             : "PhobosIndustry_WhyNear".Translate().Resolve();
-        Settlement? buyer = plan.Buyer.Length > 0 ? WorldIndustry.SettlementOf(plan.Buyer) : null;
-        // A town the colony never heard of is not named (AL5).
-        string wants = plan.Buyer.Length == 0 ? "PhobosIndustry_WhyOwnShort".Translate(goods).Resolve()
-            : buyer != null && LivingEconomy.Known(buyer) ? "PhobosIndustry_WhyBuyer".Translate(buyer.LabelCap.Named("TOWN"), goods).Resolve()
-            : "PhobosIndustry_WhyNeighbour".Translate(goods).Resolve();
-        return "PhobosIndustry_WhyBoth".Translate(has.Named("HAS"), wants.Named("WANTS")).Resolve() + Gift(actor, Cost(actor));
+        return TownWorkWords.Both(has, plan.Kind.Family, plan.Buyer) + Gift(actor, Cost(actor));
     }
 
     public override string WhyNot(InitiativeActor actor)
@@ -131,6 +129,8 @@ sealed class BuildHallWorker : HallWorker
 /// <summary>Makes a hall larger that met its inputs and sold its goods three quadrums running.</summary>
 sealed class GrowHallWorker : HallWorker
 {
+    protected override string WorkingLine(NamedArgument hall, NamedArgument stage, NamedArgument reason) => "PhobosIndustry_WorkGrow".Translate(hall, stage, reason).Resolve();
+
     static HallState? Which(InitiativeActor actor)
     {
         List<HallState> halls = HallScores.States(actor);
@@ -162,6 +162,8 @@ sealed class GrowHallWorker : HallWorker
 /// <summary>Closes a hall whose inputs were hardly met, or whose goods hardly sold, three quadrums running (the owner, card wi3-close-line).</summary>
 sealed class CloseHallWorker : HallWorker
 {
+    protected override string WorkingLine(NamedArgument hall, NamedArgument stage, NamedArgument reason) => "PhobosIndustry_WorkClose".Translate(hall, reason).Resolve();
+
     static (HallState Hall, HallClosing Why)? Which(InitiativeActor actor)
     {
         List<HallState> halls = HallScores.States(actor);

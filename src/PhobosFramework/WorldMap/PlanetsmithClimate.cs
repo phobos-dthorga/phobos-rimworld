@@ -28,6 +28,24 @@ public static class PlanetsmithClimate
     /// <summary>Whether the world in play was made by Planetsmith 1.3.0 or later, so its figures can be read.</summary>
     public static bool Valid => OptionalMods.StaticMember(CacheType, "IsValid").value is true;
 
+    /// <summary>
+    /// The three of its figures a quick reading of many tiles needs (Framework 0.875.0): dryness, water and the warmest. <paramref name="valid"/> is
+    /// <see cref="Valid"/>, asked once for them all.
+    /// </summary>
+    internal static GroundClimate Quick(int tile, int count, bool valid)
+    {
+        if (!valid) return GroundClimate.None;
+        try
+        {
+            return new GroundClimate { Aridity = Figure("AridityIndex", tile, count), Flow = Figure("FlowAccumulation", tile, count), SummerMaxC = Figure("SummerMaximumTemperature", tile, count) };
+        }
+        catch (Exception e)
+        {
+            Logger.WarnOnce("Planetsmith's climate figures could not be read, so the ground sheet uses the game's own: " + e.Message);
+            return GroundClimate.None;
+        }
+    }
+
     /// <summary>Planetsmith's figures for a surface tile, each null where it has none; <see cref="GroundClimate.None"/> without it.</summary>
     public static GroundClimate At(PlanetTile tile)
     {

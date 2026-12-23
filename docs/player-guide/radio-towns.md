@@ -290,6 +290,16 @@ With **D'thorga Industry**, other people's towns build **halls** inside their wa
 - **To help one build, give it a gift.** A quarter of the gift's worth goes to its works, on top of what the gift does for its radio.
 - **A hall short of something slows down.** Its town wants more of that, and pays more for it: a good place to sell yours.
 
+### Towns' mines, farms, mills and salvage yards
+
+With **D'thorga Industry**, a town may also open a place on its own land, where the ground holds what it or a neighbour is short of.
+
+- **It pays 600 silver and takes a month**, and it is one of the town's works: a town builds a hall or opens a place, one at a time.
+- **The Industry page lists a town's places**, why each was opened, what the town would open but cannot, and the last place it lost.
+- **A place goes with its land.** Another people that takes the land takes the place. While an enemy holds the land, it is shut until the peace.
+- **The world has room for 40** (the setting **Places on the world map**, from 0 to 100). When that many stand, a clearly better one closes the weakest.
+- **They give their towns nothing yet**, and have no pictures on the world map yet.
+
 **The Ledger's Almanac page** tells each year once it is over (and the year so far): its name, from what moved the towns most (**the Year of
 the Long Frost**, of the Burning Roads, of Plenty, or Quiet Fields when little did), the world's good and hard quadrums, the hardest-hit and
 best-off towns, the longest boom, the factions whose times turned, and towns lost to frost, fire from the sky or conquest. A town you never

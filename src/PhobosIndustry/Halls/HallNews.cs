@@ -10,6 +10,36 @@ using Verse;
 
 namespace Phobos.Industry.Halls;
 
+/// <summary>A choice of a town's that its page and the world map tell of (0.5.0): a hall's, or a place's on its own land.</summary>
+interface ITownWork
+{
+    /// <summary>Whether towns may take it at all now, so that what they lack for it is worth saying.</summary>
+    bool On { get; }
+
+    /// <summary>The work afoot, as a line: what, at which stage, and why. Null for nothing to say.</summary>
+    string? Working(PhobosInitiativeWork work, string stage);
+}
+
+/// <summary>The words of a reason that halls and places share (0.5.0): what a town has, who wants what it would give, and the player's gifts.</summary>
+static class TownWorkWords
+{
+    /// <summary>"It has hides to spare, and Bonna wants more leather": <paramref name="has"/>, and who is short of the family; the town itself for no buyer.</summary>
+    public static string Both(string has, string family, string buyerKey)
+    {
+        NamedArgument goods = WorldIndustry.FamilyLabel(family).Named("GOODS");
+        Settlement? buyer = buyerKey.NullOrEmpty() ? null : WorldIndustry.SettlementOf(buyerKey);
+        // A town the colony never heard of is not named (AL5).
+        string wants = buyerKey.NullOrEmpty() ? "PhobosIndustry_WhyOwnShort".Translate(goods).Resolve()
+            : buyer != null && LivingEconomy.Known(buyer) ? "PhobosIndustry_WhyBuyer".Translate(buyer.LabelCap.Named("TOWN"), goods).Resolve()
+            : "PhobosIndustry_WhyNeighbour".Translate(goods).Resolve();
+        return "PhobosIndustry_WhyBoth".Translate(has.Named("HAS"), wants.Named("WANTS")).Resolve();
+    }
+
+    /// <summary>The words added to a reason when the town could not have paid without the player's gifts (IN8).</summary>
+    public static string Gift(Settlement town, int cost) =>
+        TownPurses.NeedsGift(town, cost) ? "PhobosIndustry_WhyGift".Translate(Faction.OfPlayer.Name.Named("COLONY")).Resolve() : "";
+}
+
 /// <summary>
 /// What is said of towns' halls (world industry IN5 and IN46, slice 3 piece 5): the news of one opening, growing, slowing or closing, each with its reason;
 /// the lines the Ledger's Industry page shows for a town; and the one line the world map gives. Words only: nothing here changes a hall.
@@ -73,15 +103,14 @@ static class HallNews
     /// <summary>What a town is at work on, with its stage and reason; null for nothing.</summary>
     static string? Working(PhobosInitiativeBook? book)
     {
-        if (book?.work is not { Def: { } def } work || def.Worker is not HallWorker || def.StageIndex(work.stage) is not (>= 0 and int at)) return null;
-        string key = def.Worker switch { GrowHallWorker => "PhobosIndustry_WorkGrow", CloseHallWorker => "PhobosIndustry_WorkClose", _ => "PhobosIndustry_WorkBuild" };
-        return key.Translate(PhobosHallKindDef.LabelOf(work.subject).Named("HALL"), def.stages[at].label.Named("STAGE"), work.reason.Named("REASON")).Resolve();
+        if (book?.work is not { Def: { } def } work || def.Worker is not ITownWork own || def.StageIndex(work.stage) is not (>= 0 and int at)) return null;
+        return own.Working(work, def.stages[at].label);
     }
 
     /// <summary>What a town would do and cannot, with the silver it is short; null for nothing.</summary>
     static string? Cannot(PhobosInitiativeBook? book)
     {
-        if (book == null || book.whyNot.Length == 0 || !HallScores.On || InitiativePace.Current == InitiativePaceKind.Off || DefDatabase<PhobosInitiativeDef>.GetNamedSilentFail(book.whyNotChoice)?.Worker is not HallWorker) return null;
+        if (book == null || book.whyNot.Length == 0 || InitiativePace.Current == InitiativePaceKind.Off || DefDatabase<PhobosInitiativeDef>.GetNamedSilentFail(book.whyNotChoice)?.Worker is not ITownWork { On: true }) return null;
         return (book.shortBy > 0 ? "PhobosIndustry_CannotShort".Translate(book.whyNot.Named("WHAT"), ((float)book.shortBy).ToStringMoney().Named("SILVER"))
             : "PhobosIndustry_Cannot".Translate(book.whyNot.Named("WHAT"))).Resolve();
     }
@@ -128,8 +157,9 @@ static class HallNews
         else if (Cannot(book) is { } cannot)
         {
             lines.Add(cannot);
-            if (Seen.Wants("industry.why-not", null, book!.shortBy > 0 ? "silver" : "goods"))
-                Seen.Note("industry.why-not", null, town.LabelCap + ": " + cannot, book.shortBy > 0 ? "silver" : "goods",
+            string about = DefDatabase<PhobosInitiativeDef>.GetNamedSilentFail(book!.whyNotChoice)?.Worker is HallWorker ? "" : "place, ";
+            if (Seen.Wants("industry.why-not", null, about + (book.shortBy > 0 ? "silver" : "goods")))
+                Seen.Note("industry.why-not", null, town.LabelCap + ": " + cannot, about + (book.shortBy > 0 ? "silver" : "goods"),
                     new[] { new KeyValuePair<string, double>("short", book.shortBy) });
         }
         return lines;

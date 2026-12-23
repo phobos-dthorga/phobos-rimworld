@@ -17,11 +17,12 @@
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_IndustryHowBusy</defName>
     <label>How busy should towns be?</label>
-    <description>The least time between one town's new works. A town also needs a good reason, and the silver.</description>
+    <description>The least time between one town's new works, a hall or a place on its land. A town also needs a good reason, and the silver.</description>
     <topic>PhobosSetupTopic_Trade</topic>
     <order>46</order>
+    <!-- Asked with halls off too: it paces the places towns open on the world map as well (0.5.0). -->
     <whenAnswers>
-      <li><question>PhobosSetupQ_IndustryTownsBuildHalls</question><answers><li>true</li></answers></li>
+      <li><question>PhobosSetupQ_TradeWorldIndustry</question><answers><li>true</li></answers></li>
     </whenAnswers>
     <answers>
       <li>
@@ -52,7 +53,7 @@
   <Phobos.Framework.Setup.PhobosSetupQuestionDef>
     <defName>PhobosSetupQ_IndustryPlacesOnMap</defName>
     <label>How many mines, farms, mills and salvage yards should the world have?</label>
-    <description>Towns open them on their own land, on the world map. When that many stand, a new one opens only if it is clearly better than the weakest, which then closes. A quarter are kept for towns near your colony.</description>
+    <description>Towns open them by themselves, on their own land on the world map, where the ground holds what somebody is short of. When that many stand, a new one opens only if it is clearly better than the weakest, which then closes. A quarter are kept for towns near your colony.</description>
     <topic>PhobosSetupTopic_Trade</topic>
     <order>47</order>
     <whenAnswers>

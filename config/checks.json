@@ -660,6 +660,19 @@
       "why": "World industry slice 4, piece 3 (docs/development/world-industry-slice-4.md): a place is a town's, and a place nobody works is abandoned (the game leaves out a Left of -1, so none saved means worked). Worth a look, not a fault, until piece 6 abandons a fallen town's places: before then a town razed leaves its places standing."
     },
     {
+      "id": "industry-place-on-held-land",
+      "title": "A place at work stands on land somebody holds, or is shut",
+      "source": "save",
+      "level": "look",
+      "select": {"component": "Phobos.Industry.Places.GameComponent_PhobosIndustryPlaces", "list": "PhobosIndustryPlaces_Places"},
+      "read": {"kind": "PhobosIndustryPlace_Kind", "tile": "PhobosIndustryPlace_Tile", "town": "PhobosIndustryPlace_Town", "left": "PhobosIndustryPlace_Left", "shut": "PhobosIndustryPlace_Shut", "holder": "PhobosIndustryPlace_Holder"},
+      "when": "left == None or left < 0",
+      "fault": "(shut == None and (holder == None or not contains(factions, holder))) or (shut != None and shut != 'Held' and shut != 'Nobodys' and shut != 'Colonys')",
+      "says": "a {kind} on tile {tile} of town {town}: on land of {holder}, shut: {shut}",
+      "row": "3027",
+      "why": "World industry slice 4, piece 4 (docs/development/world-industry-slice-4.md; the owner, cards wi4-land and wi4-land-lost): a place stands only on its town's people's land. Who holds a tile is never saved, so each place keeps whose land it stood on when that was last worked out, and why it is shut (IndustryPlaceRule.LandUnder's names). Worth a look, not a fault: a place opened by the dev action before Industry 0.5.0 has no holder until the land is next worked out."
+    },
+    {
       "id": "industry-place-figures",
       "title": "A place stands on a tile, on ground between none and full, and has worked no more than its deposit",
       "source": "save",

@@ -32,5 +32,11 @@
     <Compile Include="../../src/PhobosFramework/Rules/SeededPickRule.cs" Link="Rules/SeededPickRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/GoodsManifestRule.cs" Link="Rules/GoodsManifestRule.cs" />
     <Compile Include="../../src/PhobosFramework/Rules/TripDemandRule.cs" Link="Rules/TripDemandRule.cs" />
+    <!-- Places on the world map (Framework 0.875.0): the ground of a town's own land, and the choice of a place on it beside the halls. -->
+    <Compile Include="../../src/PhobosFramework/Rules/IndustryPlaceRule.cs" Link="Rules/IndustryPlaceRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/GroundSheetRule.cs" Link="Rules/GroundSheetRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/OreFieldRule.cs" Link="Rules/OreFieldRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/PrevailingWindRule.cs" Link="Rules/PrevailingWindRule.cs" />
+    <Compile Include="../../src/PhobosFramework/Rules/TerritoryRule.cs" Link="Rules/TerritoryRule.cs" />
   </ItemGroup>
 </Project>

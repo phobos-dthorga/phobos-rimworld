@@ -25,6 +25,26 @@ public static class PlaceGround
         return IndustryPlaceRule.Yields(sheet.Yields, trees, grazing, PhobosPlaceKindDef.F);
     }
 
+    /// <summary>
+    /// A surface tile's yields for a look over many: its sheet's where it is worked out, else near enough (<see cref="GroundSheets.Quick"/>), written over
+    /// <paramref name="into"/>. Answers whether they are the near-enough ones.
+    /// </summary>
+    public static bool Quick(PlanetTile tile, Dictionary<string, double> into)
+    {
+        into.Clear();
+        bool known = GroundSheets.Known(tile) != null;
+        if (known && Of(tile) is { } exact)
+            foreach (KeyValuePair<string, double> one in exact) into[one.Key] = one.Value;
+        else
+        {
+            GroundSheets.Quick(tile, into);
+            if (Find.WorldGrid[tile].PrimaryBiome is not { } biome) return true;
+            (double trees, double grazing) = Plants(biome);
+            IndustryPlaceRule.Grown(into, trees, grazing, PhobosPlaceKindDef.F);
+        }
+        return !known;
+    }
+
     static (double Trees, double Grazing) Plants(BiomeDef biome)
     {
         if (biomes.TryGetValue(biome, out (double, double) known)) return known;
