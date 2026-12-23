@@ -64,7 +64,7 @@ abstract class HallWorker : InitiativeWorker
     /// <summary>Scores that put closing before growing, and growing before building, whose own score is at most 1 (a town grows a hall before it builds another).</summary>
     protected const double CloseScore = 3.0, GrowScore = 2.0;
 
-    protected static bool MayAct(InitiativeActor actor) => HallScores.On && LivingEconomy.Counts(actor.Town) && TownHolders.OfOthers(actor.Town) == null;
+    protected static bool MayAct(InitiativeActor actor) => HallScores.On && LivingEconomy.Counts(actor.Town) && !TownHolders.Occupied(actor.Town);
 
     protected static GameComponent_PhobosHalls? Book => GameComponent_PhobosHalls.Current;
 
@@ -75,7 +75,7 @@ abstract class HallWorker : InitiativeWorker
         TownPurses.NeedsGift(actor.Town, cost) ? "PhobosIndustry_WhyGift".Translate(Faction.OfPlayer.Name.Named("COLONY")).Resolve() : "";
 
     public override bool StillHolds(InitiativeActor actor, PhobosInitiativeWork work) =>
-        TownHolders.OfOthers(actor.Town) == null && PhobosHallKindDef.Of(work.subject) != null && Book?.Of(actor.Id, work.subject) != null;
+        !TownHolders.Occupied(actor.Town) && PhobosHallKindDef.Of(work.subject) != null && Book?.Of(actor.Id, work.subject) != null;
 }
 
 /// <summary>Builds a small hall of a kind the town has none of, where its inputs are at hand and somebody near is short of its goods.</summary>
@@ -118,7 +118,7 @@ sealed class BuildHallWorker : HallWorker
     }
 
     public override bool StillHolds(InitiativeActor actor, PhobosInitiativeWork work) =>
-        TownHolders.OfOthers(actor.Town) == null && PhobosHallKindDef.Of(work.subject) != null;
+        !TownHolders.Occupied(actor.Town) && PhobosHallKindDef.Of(work.subject) != null;
 
     public override void End(InitiativeActor? actor, PhobosInitiativeWork work, bool finished)
     {

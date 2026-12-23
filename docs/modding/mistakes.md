@@ -57,6 +57,7 @@ still waiting to be fixed when written up here.
 | An order given while a colonist was busy is forgotten after a load: they go, and do nothing | What the job is for was held in its driver, and the game saves a queued job without one | Save it yourself, by the job's `loadID`, and hand it back after the load |
 | A letter's "Yes" still works after what it asks about is gone, and then nothing happens | The answer never looks again at what it asks about | Grey the answer with the reason, and refuse in the service as well |
 | Something saved inside your object is `null` for a moment during a load, in a save from before you added it | The game reads a missing node as `null`, and your fallback runs only after the load | Make the fallback while loading, right after the `Scribe_Deep` line |
+| A feature never happens for anyone, with no error and a clean log | A question that always has an answer was compared with `null` | Ask the yes-or-no question by its own name |
 | A building that should turn into another thing is simply gone | It was destroyed before the new thing was placed, and placing it failed | Take it off the map first, keep it, and put it back if placing fails; try again later |
 | A thing costs two engines, or steel on top of steel, with another mod active | Both mods write its cost at start-up, and the second adds to the first | Copy the XML cost in `ResolveReferences`, check again once all start-up code has run |
 | Pressing 1, 2 or 3 in your window changes the game's speed instead of doing what your window says | The game's speed buttons use those keys before any window is drawn | Don't give the number keys a job in a window; use the arrows, Enter or a key binding of your own |
@@ -851,6 +852,20 @@ costs the player their speed keys whenever the window is open.
 **Ours:** D'thorga Framework's `KitBoard`, and the Fleet tab's Board view built on it (Framework 0.843.0 and 0.845.0), said 1 to 9 picked the
 first nine tiles. A session planning launch control found the fault by reading the code on 22 Dec 2026, before anyone saw it in play. The
 owner chose to drop the number keys, and Framework 0.846.2 took them out.
+
+## A test for "nobody" that is never true
+
+**What you see.** A whole feature never happens, for anyone. There is no error and nothing in the log, and the rules behind it pass every test.
+
+**Why.** The code asks "who has this town now?" and takes `null` to mean "nobody has occupied it". But that question falls back to the owner when
+there is no occupier, so it answers for every town and the test for `null` is never true. The name reads as if it answered the other question, and
+a condition that is always false looks just like a patient world.
+
+**The fix.** Ask the yes-or-no question by its own name (`Occupied(town)`), and keep "who has it" for when you want a name. When a feature waits on
+several conditions at once, log which of them said no, so "always no" shows up.
+
+**Ours:** D'thorga Industry's halls. No town could start one from 0.2.0 on, and any hall made another way would have closed at the next quadrum. Found on
+23 Dec 2026 by reading the code before copying it, and fixed in Industry 0.4.1; `tests/test_town_occupied_question.py` refuses the pattern.
 
 ## Catching these before players do
 

@@ -83,7 +83,7 @@ public sealed class GameComponent_PhobosHalls : GameComponent
                 halls.Remove(id);
                 continue;
             }
-            if (TownHolders.OfOthers(town) != null)
+            if (TownHolders.Occupied(town))
             {
                 foreach (TownHall hall in halls[id])
                     HallNews.Closed(town, hall, "PhobosIndustry_WhyNewMaster".Translate().Resolve(), "new master");

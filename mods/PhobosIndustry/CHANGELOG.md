@@ -4,6 +4,20 @@ Maintained from 20 December 2026. Draft entries record preparation, not Steam pu
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-23 - Draft
+
+A fix to the halls of 0.2.0, found by reading the code while building the next piece of world industry's slice 4. No setting is added, removed or given a
+new default.
+
+### Fixed
+
+- **Towns can build halls again.** Since halls came in (0.2.0) no town could start one: each was taken for a town under occupation, and an occupied town
+  starts no works. Towns now begin at their next look, once a quadrum, as they were meant to. Only a town that really is occupied waits for the peace.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing saved changes.
+
 ## [0.4.0] - 2026-12-23 - Draft
 
 The place on the world map, with the cap (slice wi-s4.3; docs/development/world-industry-slice-4.md, piece 3), on the owner's go of 23 Dec 2026 and their

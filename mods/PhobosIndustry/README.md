@@ -5,7 +5,7 @@ Manufacturing, trade and enterprise across a living world.
 One of House D'thorga's mods (also spelt dthorga). Needs D'thorga Framework and D'thorga Signals and Society. It is safe to add to a
 running colony and safe to remove.
 
-Version 0.4.0, built 23 December 2026 for House D'thorga.
+Version 0.4.1, built 23 December 2026 for House D'thorga.
 
 ## Read this first (gotchas)
 
