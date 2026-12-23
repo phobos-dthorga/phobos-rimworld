@@ -35,7 +35,7 @@
     {
       "id": "rh-balance",
       "question": "For raids that walk in, are these the right longest warnings for each thing that can notice them?",
-      "context": "You asked for every radar and every way of listening to be balanced together. Proposed: travellers 1.5 hours; friends 3, or 6 when the raiders pass near their town; a radar at home up to 4; your radios at home 2, or 6 on a good line; your own people or a radar truck beside their way 6; a listening post beside their way 12. The longest one counts; they never add up. Raids by air keep 4 hours, and 24 from the over-the-horizon radar. A warned raid waits that much longer, and in your save of 15 Dec large threats came about 2.6 days apart.",
+      "context": "You asked for every radar and every way of listening to be balanced together. Proposed: travellers 1.5 hours; friends 3, or 6 when the raiders pass near their town; a radar at home up to 4; your radios at home 2, or 6 on a good line; your own people or a radar truck beside their way 6; a listening post beside their way 12. The longest one counts; they never add up. Worked out since: on flat, quiet land a 10 m mast hears raiders' hand-helds clearly 18 tiles off and a listening post 25, so 6 hours (4.5 tiles) and 12 hours (9 tiles) are both within reach; noise at home, hills and mountains cut it down. Raids by air keep 4 hours, and 24 from the over-the-horizon radar. A warned raid waits that much longer, and in your save of 15 Dec large threats came about 2.6 days apart.",
       "options": [
         {
           "id": "as-proposed",
@@ -69,7 +69,7 @@
         {
           "id": "with-filter",
           "label": "Yes, with the moving-target filter",
-          "detail": "The upgrade earns its keep; without it the ground's echo cuts the distance nearly in half, and we count that as not seen in time"
+          "detail": "True to life: a real radar loses slow walkers in the ground's own echo. In our sum the filter adds much only to the gap-filler (8 km, not 4.5) and some to a tall air-search radar"
         },
         {
           "id": "every-radar",

@@ -1,7 +1,8 @@
 # How long a raid warning lasts (23 Dec 2026)
 
 **Status (23 Dec 2026):** design only, slice `fa-s10`; nothing is built. The owner answered its first three cards the same day and asked for a wider balance
-([their words](#what-the-owner-answered)), so [every source has been counted](#every-source-counted) and rows RH12 to RH18 added. It waits for
+([their words](#what-the-owner-answered)), so [every source has been counted](#every-source-counted) and rows RH12 to RH18 added. The first step, how far a
+hand-held is really heard, [is worked out](#how-far-a-hand-held-is-heard): 6 and 12 hours hold. It waits for
 [three new cards](#the-cards) and the owner's go. It comes from the owner's answer to card `fa-s5-notice`.
 
 Labels: **[O]** the owner's words or choice, **[A]** the agent's proposal, for the owner to revise, **[C]** checked in our code, **[M]** measured in
@@ -67,12 +68,35 @@ All of it is in the code [C]. One raid is held once, by the first of these that 
 | 12 hours | 9 tiles |
 | 24 hours | 18 tiles |
 
-- **Earshot alone would not balance it.** By the radio horizon, a hand-held on the road is over the edge of the world at about 18 tiles from a 10 m aerial, and about 26 from the
-  listening post's tall antenna (25 m). That is the most there could be; the link budget gives less. Even 18 tiles is a day's walk, so a plain aerial at home could match the
+- **Earshot alone would not balance it.** On flat, quiet land a hand-held on the road is made out right to the edge of the world: 18 tiles from a 10 m mast, 25 from the
+  listening post's tall antenna ([the sums](#how-far-a-hand-held-is-heard)). Eighteen tiles is a day's walk, so a plain mast at home could match the
   over-the-horizon radar. **Each source needs a most of its own.**
 - **Distance alone would not balance it either.** The nearest hostile town to the owner's home is 27 tiles off, then two more within 80 [M, 15 Dec 2026]: a day and a half's walk or more. A
   rule by distance would give nearly every raid the full time.
 - **The storyteller's large threats come a median of 2.6 days apart** [M, same save]. A hold of 12 hours is a fifth of that; one of 24 is two fifths, and raids would begin to crowd together.
+
+## How far a hand-held is heard
+
+Worked out on 23 Dec 2026 with our own rules (`Propagation`, `TerrainRule`, `NoiseFloor`) and the figures in the Defs [C]: a raider's VHF hand-held (5 W, 1.5 m up), FM voice,
+a tile of 1 km as all our VHF takes it, 1 dB lost in the home's cable. **These are sums, not play.** The figure is how many tiles off it is on a **good line** (6 dB to spare: whose, how many, which side).
+
+| The ear | Quiet, flat land | Some machine noise | A noisy home | Quiet, one low hill (30 m) between | One large hill (100 m) between |
+| --- | --- | --- | --- | --- | --- |
+| Compact ground-plane, 3 m | 9 | 4.5 | 2.5 | 4 | 2 |
+| Full-size ground-plane, 5 m pole | 13 | 6.5 | 4 | 6.5 | 3 |
+| Mast, 10 m | 18 | 10 | 6 | 11 | 6 |
+| Mast with its extension, 15 m | 21 | 12 | 7 | 14 | 8 |
+| **Listening post, 25 m** | **25** | (far from machines) | (far from machines) | **16** | **9.5** |
+
+"Some" and "noisy" are −115 and −105 dBm of machine noise at the aerial, picked by the agent to show the range [A]; the hill stands halfway. Behind a mountain (300 m) none of them reaches past
+about 4 tiles. A home or a post on high ground hears much farther.
+
+**What it says:**
+
+- **6 hours at home (4.5 tiles) holds.** Every aerial gives it on quiet, flat land; in a noisy home, or behind a large hill, only a mast does.
+- **12 hours from a post (9 tiles) holds**, even with a large hill between. A mountain stops it.
+- **On quiet, flat land the most decides, not the aerial** [I]: a 3 m ground-plane gives the same 6 hours as a mast. A better aerial earns its keep through noise and hills.
+- **The radio outreaches the radar partly by scale** [C]: our VHF counts a tile as 1 km, our radars as 30 km. Both are choices made earlier, and the reason a radar's hours are short beside a radio's.
 
 ## Every source, counted
 
@@ -91,7 +115,9 @@ pace. Flat land, no rain, no jammer. **These are sums, not play.**
 | Air search · long-range, 300 m above the land around | 40 km · 81 km | 1.8 · 3.6 hours | Power · the curve of the world, and any ridge between |
 
 - **Radars at home already see trading parties on foot by this very sum** (`GroundTrafficTargets`). A raid's column is not on that list, so nothing on a scope shows it [C].
-- **Each needs the moving-target filter** (an upgrade we have). Without it the ground's own echo cuts these distances nearly in half, and hides much of what walks.
+- **The moving-target filter** (an upgrade we have) counts for less in our sum than this record first said (corrected 23 Dec 2026). Without it the gap-filler sees 4.5 km, not 8, and the
+  air-search radar 22 km from any height; the long-range radar loses nothing, as the curve of the world stops it first. The filter is asked for because a real radar loses slow walkers in
+  the ground's own echo [I].
 - **They need no radio on the other side**, so they see savage tribes, whom nobody can overhear.
 - **The other radars cannot help.** The over-the-horizon radar loses people in the ground's echo, since they walk too slowly to stand out [I]. Passive radar hears echoes
   off aircraft. A telescope's radar looks up. A battery's fire-control radar looks where it is told to. The weather radar looks for rain. A trusted town's radar report
@@ -197,8 +223,8 @@ radar's warnings to raids by air (RD7 in [radar and air defence](radar-and-air-d
 
 ## Limits and unknowns
 
-- **How far a hand-held is really heard is not worked out here**, only the horizon, which is the most it can be. The first step of building is to run the link budget for a home aerial
-  and a post, before any figure is trusted.
+- **The hand-held's distances are for made-up ground** (flat, or one hill halfway), with no weather and no jammer. The owner's own map and noise were not read; the game works each case out by
+  itself.
 - **The save's figures are of 15 Dec 2026**, and are straight lines, not roads.
 - **A satellite's or an aircraft's picture does not start a warning** today; left for later (RH17) [A].
 - **Raiders with no radio are never overheard** (savage tribes, mostly). Friends and travellers still see them, and a radar at home would (RH12).
