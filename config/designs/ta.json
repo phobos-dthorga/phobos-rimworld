@@ -210,7 +210,11 @@
       "id": "ta-s4",
       "name": "Claims read for the 402 rows seen often",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-23",
+        "words": "The owner's go is my starting this session; it covers these two pieces only (ta-s4.1 and ta-s4.2)"
+      },
+      "waits": ["a go of its own for ta-s4.3, once the owner has read the measure in the record"],
       "after": [
         "ta-s2"
       ],

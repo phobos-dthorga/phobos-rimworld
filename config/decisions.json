@@ -31,6 +31,35 @@
       "why": "The gain is large and measured for the C-27J; the Osprey's main sounds are already real recordings",
       "from": "docs/development/sound-lora-pilot.md",
       "asked": "2026-12-21"
+    },
+    {
+      "id": "ta-after-measure",
+      "question": "Tests that accept themselves: reading 156 rows' claims proved none of them. What should come next?",
+      "context": "23 Dec 2026. 41 more rows left your list as seen often, and 87 now say what they want you to look at or hear. But half of what the rows claim (304 of 606) has no note that shows it, because most notes say what our code meant to do, not what the game then held. 40 rows lack only one such note. About 250 rows seen often are still unread.",
+      "options": [
+        {
+          "id": "notes-first",
+          "label": "Finish the 40 rows one note short",
+          "detail": "A session adds that one note to each, reading the result back from the game. Raises our mods' versions; the rows prove themselves as you play"
+        },
+        {
+          "id": "read-the-rest",
+          "label": "Read the other rows first",
+          "detail": "Writes down what each claims, with no code. Finds what really needs your eyes, and will probably prove very few"
+        },
+        {
+          "id": "seen-often-is-enough",
+          "label": "Leave them as seen often",
+          "detail": "Stop here. Only new rows, and rows a fault takes back, get claims and proof"
+        }
+      ],
+      "lean": "notes-first",
+      "why": "It is the smallest work that gives real proofs, and shows whether proof is worth its cost before anybody reads hundreds more rows",
+      "from": "docs/development/accepting-tests.md",
+      "slices": [
+        "ta-s4"
+      ],
+      "asked": "2026-12-23"
     }
   ]
 }

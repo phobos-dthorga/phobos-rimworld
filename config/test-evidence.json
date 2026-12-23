@@ -42,7 +42,9 @@
     "1793": ["radio.radar-trails"],
     "1794": ["radio.radar-rewind"],
     "1795": ["radio.sky-world-map"],
-    "1796": ["radio.sky-heard"],
+    "1796": {"claims": "c84f77c30a", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a pilot is overheard": {"proof": "result", "evidence": ["radio.sky-heard"]},
+      "the scope names its towns from then on": {"needs": "a note as the scope names them"}}},
     "1797": {"parts": {
       "it did not come": [{"key": "radio.sky-route", "variant": "missed"}],
       "it is back": [{"key": "radio.sky-route", "variant": "back"}]
@@ -72,15 +74,21 @@
     "1810": [{"key": "radio.town-years", "expect": {"marks": ">= 1"}}],
     "1815": [{"key": "radio.signal-past", "variant": "town", "expect": {"hours": ">= 3"}}],
     "1817": [{"key": "radio.heard-by-hour", "expect": {"bands": ">= 1"}}],
-    "1818": {"parts": {
-      "on the road": [{"key": "radio.signal-past", "variant": "road"}],
-      "a microwave link": [{"key": "radio.signal-past", "variant": "microwave"}]
-    }},
+    "1818": {"claims": "ee4f0ed67d", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a caravan's signals are drawn": {"proof": "result", "evidence": [{"key": "radio.signal-past", "variant": "road"}]},
+      "a microwave link's are drawn": {"proof": "result", "evidence": [{"key": "radio.signal-past", "variant": "microwave"}]},
+      "the caravan's falls as it drives off": {"needs": "the signal beside the distance"},
+      "the link's dips in rain": {"needs": "the signal beside the rain"},
+      "red where it was out of reach": {"owner": "look"}}},
     "1820": [{"key": "radio.price-past", "variant": "sell", "expect": {"lists": ">= 2"}}],
     "1821": [{"key": "radio.price-past", "variant": "pay", "expect": {"lists": ">= 2"}}],
     "1823": [{"key": "radio.log-strip", "expect": {"kinds": ">= 1"}}],
     "1825": ["radio.mail-map-moved"],
-    "1826": ["radio.mail-map-slow"],
+    "1826": {"claims": "7d7fb93e08", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the box is shown while the ground is painted": {"proof": "result", "evidence": ["radio.mail-map-slow"]},
+      "paused, the ground comes much faster": {"needs": "the pace, paused and not"},
+      "the box goes with the last of it": {"needs": "a note as it goes"},
+      "it does not come too early, too late or too often": {"owner": "feel"}}},
     "1839": [{"key": "radio.mail-folder", "variant": "PhobosRadio_Care"}],
     "1840": [{"key": "radio.mail-goodwill-back", "expect": {"goodwill": ">= 1"}}],
     "1841": ["radio.tape-recorded"],
@@ -92,13 +100,24 @@
     "1848": ["framework.tape-brought"],
     "1851": ["radio.tape-sent-home"],
     "1853": ["radio.therapy-answer"],
-    "1854": [{"key": "radio.therapy-reached", "variant": "read", "expect": {"mood": "> 0"}}],
+    "1854": {"claims": "050f9d4ab6", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "somebody reads one and feels better": {"proof": "result", "evidence": [{"key": "radio.therapy-reached", "variant": "read", "expect": {"mood": "> 0"}}]},
+      "they sit down by themself for half an hour": {"needs": "the job, and how long"},
+      "they feel better for four days": {"needs": "the memory's length read back"}}},
     "1855": ["radio.therapy-brought"],
-    "1856": [{"key": "radio.therapy-reached", "variant": "heard", "expect": {"mood": "> 0"}}],
+    "1856": {"claims": "da4c1da470", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "somebody hears one and feels better": {"proof": "result", "evidence": [{"key": "radio.therapy-reached", "variant": "heard", "expect": {"mood": "> 0"}}]},
+      "the second hears it over their radio with nobody near": {"needs": "how it was heard, in the note"},
+      "to the third the words are read out": {"needs": "a note of the words read out"}}},
     "1857": [{"key": "radio.therapy-reached", "variant": "from a distance"}],
     "1858": {"parts": {"The breakdown ends": [{"key": "radio.therapy-breakthrough", "variant": "breakdown"}], "their worst memory is gone": [{"key": "radio.therapy-breakthrough", "variant": "low"}]}},
-    "1860": [{"key": "radio.therapy-answer", "variant": "Voice"}],
-    "1861": [{"key": "radio.therapy-answer", "variant": "Video"}],
+    "1860": {"claims": "0cc965df85", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the answer is a voice": {"proof": "result", "evidence": [{"key": "radio.therapy-answer", "variant": "Voice"}]},
+      "nobody is sent to hear it": {"needs": "a note that it is kept for a bad day"},
+      "the tape is in their list on the bad day": {"needs": "the list, in a note"}}},
+    "1861": {"claims": "10fe4e8e85", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the answer is a video": {"proof": "result", "evidence": [{"key": "radio.therapy-answer", "variant": "Video"}]},
+      "the one with a screen feels clearly better, about +10 against +7": {"needs": "both moods read back"}}},
     "1863": [{"key": "radio.therapy-reached", "variant": "read out", "expect": {"hoursOffComa": "> 0"}}],
     "1867": [{"key": "framework.tape-shelf", "variant": "step 1"}, {"key": "framework.tape-shelf", "variant": "step 6"}],
     "1869": [{"key": "framework.tape-shelf-packed", "expect": {"tapes": "> 8"}}],
@@ -159,15 +178,22 @@
     "1945": ["framework.raid-choices-back"],
     "1948": {"parts": {"its people noted": ["world.raid-watched"], "a loss counted": ["world.town-losses"], "the pane says so": ["world.town-losses-pane"]}},
     "1949": [{"key": "world.town-defenders-thinned", "expect": {"share": "0.5..0.999"}}],
-    "1950": [{"key": "radio.town-savings-lost", "expect": {"silver": "> 0"}}],
+    "1950": {"claims": "b458797a5a", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a town's savings fall for the fighters it lost": {"proof": "result", "evidence": [{"key": "radio.town-savings-lost", "expect": {"silver": "> 0"}}]},
+      "15 silver each": {"needs": "the silver beside the fighters lost"},
+      "never below nothing": {"needs": "the savings read afterwards"},
+      "its tab's line may drop back a step": {"needs": "the step before and after"}}},
     "1951": {"parts": {
       "from the scope": ["radio.radar-scope-goto"],
       "its pane": ["radio.radar-mark-selected"]
     }},
-    "1952": {"parts": {
-      "a salvo": [{"key": "aircraft.fx-flares", "variant": "short"}, {"key": "aircraft.fx-flares", "variant": "long"}],
-      "on the world map": ["aircraft.fx-world-flash"]
-    }},
+    "1952": {"claims": "eac5601cca", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a salvo is fired": {"proof": "result", "evidence": [{"key": "aircraft.fx-flares", "variant": "short"}, {"key": "aircraft.fx-flares", "variant": "long"}]},
+      "the aircraft flashes on the world map": {"proof": "result", "evidence": ["aircraft.fx-world-flash"]},
+      "it takes four cartridges, eight for the transports": {"needs": "the count before and after"},
+      "they keep falling when she flies on or the view leaves": {"needs": "a note as the last goes out"},
+      "the flares, their light on the ground, and the chaff": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
     "1953": {"parts": {
       "come out of the dispensers": ["aircraft.magazine-to-cargo"],
       "spends one of his salvos": ["aircraft.author-flares-spent"]
@@ -175,9 +201,11 @@
     "1955": {"parts": {
       "One letter": ["radio.satellite-turning"]
     }},
-    "1983": {"parts": {
-      "the mast says it passes calls on 4 channels": [{"key": "radio.second-relay-radio", "expect": {"channels": "= 4"}}]
-    }},
+    "1983": {"claims": "459dd1b8d3", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the mast passes calls on 4 channels": {"proof": "figure", "evidence": [{"key": "radio.second-relay-radio", "must": {"channels": "= 4"}}]},
+      "the caravan pays what the button named": {"needs": "the goods before and after"},
+      "the button stays, greyed, saying it has two": {"needs": "a note of the reason shown"},
+      "a data relay asks for two data modems": {"needs": "the cost named, in the note"}}},
     "1985": [{"key": "radio.call-through", "variant": "None"}],
     "1986": {"parts": {
       "Call a faction": [{"key": "radio.calls-group", "variant": "Factions"}],
@@ -186,13 +214,21 @@
     }},
     "1987": [{"key": "radio.calls-group", "variant": "AtDesk"}],
     "1988": [{"key": "radio.calls-group", "variant": "Pictures"}],
-    "1992": [{"key": "radio.calls-window"}],
+    "1992": {"claims": "6358a7693a", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the window opens": {"proof": "result", "evidence": [{"key": "radio.calls-window"}]},
+      "it opens without pausing": {"needs": "whether the game ran on"},
+      "each town in reach has its line, and each out of reach its reason": {"needs": "the lists checked as they open"},
+      "clicking a town picks its row, and the search and order work": {"needs": "a note as each is used"},
+      "the front panel, the pips and the map": {"owner": "look"}}},
     "1993": [{"key": "radio.on-air-now"}],
     "1994": [{"key": "radio.calls-window-call"}],
     "1989": [{"key": "world.town-losses-shot-down", "expect": {"count": "> 0"}}],
     "2107": [{"key": "world.town-vehicles-sized", "expect": {"share": "> 0"}}],
     "2108": [{"key": "world.town-losses-crew", "expect": {"felt": "> 0"}}],
-    "2114": [{"key": "radio.carried-radar-over-map"}],
+    "2114": {"claims": "efa608e6eb", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a carried radar shows a flier over the map": {"proof": "result", "evidence": [{"key": "radio.carried-radar-over-map"}]},
+      "the C-17's or C-27J's has a picture with nothing fitted": {"needs": "the aircraft and its fittings, in the note"},
+      "no red error": {"proof": "clean"}}},
     "2113": [{"key": "world.town-losses-returned", "expect": {"felt": ">= 0"}}],
     "2115": {"parts": {
       "held to regroup": [{"key": "radio.raid-net-jammed", "expect": {"hours": "> 0"}}],
@@ -223,10 +259,13 @@
     }},
     "2042": [{"key": "radio.mail-did"}],
     "2041": [{"key": "radio.town-sheet"}],
-    "2040": {"parts": {
-      "How it came is a strip": [{"key": "radio.mail-journey"}],
-      "a pale part before a hop": [{"key": "radio.mail-journey", "variant": "waited"}]
-    }},
+    "2040": {"claims": "8ea252d7f9", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the journey is drawn as a strip": {"proof": "result", "evidence": [{"key": "radio.mail-journey"}]},
+      "a wait is drawn before a hop": {"proof": "result", "evidence": [{"key": "radio.mail-journey", "variant": "waited"}]},
+      "the hours are those the letter took": {"needs": "the strip's hours beside the postmarks'"},
+      "In words shows the old line, and Drawn the strip again": {"needs": "a note as it is switched"},
+      "the hops in their colours with the hours inside": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
     "2039": {"parts": {
       "The label beside the slider names a season and year": [{"key": "radio.mail-ties", "variant": "seasons"}]
     }},
@@ -257,11 +296,13 @@
       "Tell them how it went": [{"key": "radio.mail-answer", "variant": "told"}],
       "Send something with the next one": [{"key": "radio.mail-answer", "variant": "gift"}]
     }},
-    "2032": {"parts": {
-      "a level (N) doctor's advice": [{"key": "framework.mail-result", "variant": "PhobosRadioResult_Advice"}],
-      "both opinions are added": [{"key": "framework.mail-result", "variant": "PhobosMailResult_Opinion"}],
-      "hours less in a coma": [{"key": "framework.mail-result", "variant": "PhobosRadioResult_Care"}]
-    }},
+    "2032": {"claims": "0579001106", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a doctor's advice is listed": {"proof": "result", "evidence": [{"key": "framework.mail-result", "variant": "PhobosRadioResult_Advice"}]},
+      "both opinions are listed": {"proof": "result", "evidence": [{"key": "framework.mail-result", "variant": "PhobosMailResult_Opinion"}]},
+      "a counsellor's care is listed": {"proof": "result", "evidence": [{"key": "framework.mail-result", "variant": "PhobosRadioResult_Care"}]},
+      "the advice, trust and mood are what the lines say": {"needs": "each read back"},
+      "the small square and the green dot": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
     "2031": {"parts": {
       "A town writes": [{"key": "radio.town-letter", "variant": "other"}],
       "one that broke something comes as urgent": [{"key": "radio.town-letter", "variant": "broke"}],
@@ -282,11 +323,14 @@
       "a reply to a town's news": [{"key": "framework.mail-reply", "variant": "PhobosRadio_TownNews"}],
       "a reply to a letter": [{"key": "framework.mail-reply", "variant": "PhobosRadio_Letter"}]
     }},
-    "2028": {"parts": {
-      "after a small diamond": [{"key": "framework.mail-result", "variant": "PhobosMailResult_Goodwill"}],
-      "mood +6 for 3 days": [{"key": "framework.mail-result", "variant": "PhobosMailResult_Mood"}],
-      "as Answered, Arrived, Lost or Called back": [{"key": "framework.mail-sent"}]
-    }},
+    "2028": {"claims": "1387133032", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "goodwill is written under a letter": {"proof": "result", "evidence": [{"key": "framework.mail-result", "variant": "PhobosMailResult_Goodwill"}]},
+      "mood is written under a letter": {"proof": "result", "evidence": [{"key": "framework.mail-result", "variant": "PhobosMailResult_Mood"}]},
+      "a piece is listed as sent": {"proof": "result", "evidence": [{"key": "framework.mail-sent"}]},
+      "the goodwill and the mood are what the line says": {"needs": "both read back"},
+      "silver paid shows, and Show the answer opens it": {"needs": "a note of each"},
+      "the diamond and the green dot": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
     "2027": {"parts": {
       "each as \"Toxo (a village, 120 km south)\"": [{"key": "radio.mail-news-neighbour", "variant": "Kind"}],
       "Days, sums and counts are in the letter's own ink": [{"key": "radio.mail-paper-ink"}]
@@ -371,9 +415,11 @@
       "A note arrives in your mail with what was fixed": [{"key": "radio.fix-note", "variant": "written"}],
       "Send it on to them** gives goodwill": [{"key": "radio.fix-note", "variant": "sent-on"}]
     }},
-    "2062": {"parts": {
-      "The radio log says the town sent its radar picture": [{"key": "radio.town-radar"}]
-    }},
+    "2062": {"claims": "67f8807497", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a town sends its radar picture": {"proof": "result", "evidence": [{"key": "radio.town-radar"}]},
+      "selecting a mark says which radar reported it, and its age": {"needs": "a note of the line"},
+      "the marks near the town": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
     "2061": {"parts": {
       "The town writes back about it": [{"key": "radio.radar-report", "variant": "town"}],
       "The other home gets a letter listing what was seen": [{"key": "radio.radar-report", "variant": "home"}]
@@ -461,11 +507,13 @@
       "the link back sends it on": [{"key": "aircraft.control-link", "variant": "Linked"}]
     }},
     "2123": [{"key": "radio.hop-unheard", "variant": "overhear"}],
-    "2124": {"parts": {
-      "the call heard": ["radio.trader-call-heard"],
-      "the answer sent": ["radio.trader-call-answer"],
-      "they came in as asked": ["radio.trader-call-came"]
-    }},
+    "2124": {"claims": "a8efbfef52", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "traders call ahead": {"proof": "result", "evidence": ["radio.trader-call-heard"]},
+      "an answer is sent": {"proof": "result", "evidence": ["radio.trader-call-answer"]},
+      "they come in as asked": {"proof": "result", "evidence": ["radio.trader-call-came"]},
+      "a few hours before they come": {"needs": "the hours from the call to the edge"},
+      "greyed choices say why": {"needs": "a note of the reason shown"},
+      "no red error": {"proof": "clean"}}},
     "2125": [{"key": "radio.trader-call-missed"}],
     "2126": [{"key": "radio.trader-wanted-sold"}],
     "2127": {"parts": {
@@ -573,10 +621,12 @@
       "by hand": [{"key": "framework.bill-made", "variant": "PhobosRadio_MakeCarbonPaperByHand"}],
       "at the bench": [{"key": "framework.bill-made", "variant": "PhobosRadio_CoatCarbonPaper"}]
     }},
-    "2296": {"parts": {
-      "a town's trade": [{"key": "radio.gazette-noted", "variant": "Trade"}],
-      "a town hit": [{"key": "radio.gazette-noted", "variant": "TownHit"}]
-    }},
+    "2296": {"claims": "3421fe7bce", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a town's trade is noted": {"proof": "result", "evidence": [{"key": "radio.gazette-noted", "variant": "Trade"}]},
+      "a town hit is noted": {"proof": "result", "evidence": [{"key": "radio.gazette-noted", "variant": "TownHit"}]},
+      "nothing is made up": {"needs": "each story beside the event it came from"},
+      "a far unheard town comes only when something big happened": {"needs": "the size of what happened to unheard towns"},
+      "the region's and the sky's own sections": {"owner": "look"}}},
     "2297": [{"key": "radio.gazette-read"}],
     "2298": [{"key": "radio.gazette-pride"}],
     "2303": [{"key": "framework.fuel-per-unit"}],
@@ -654,10 +704,18 @@
     }},
     "2351": [{"key": "radio.client-call", "variant": "medicine", "expect": {"needed": ">= 3"}}],
     "2339": [{"key": "radio.fast-downlink"}],
-    "2341": [{"key": "radio.sky-part-upgrade"}],
+    "2341": {"claims": "9c9b72136a", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the feed chosen for the dish is drawn": {"proof": "result", "evidence": [{"key": "radio.sky-part-upgrade"}]},
+      "the satellite's text names the station, or says the feed is needed": {"needs": "the reason shown, in the note"},
+      "the horn at the focus, turning with the head": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
     "2342": [{"key": "radio.watcher-launch"}],
     "2343": [{"key": "radio.watcher-overhead"}],
-    "2344": [{"key": "radio.watcher-picture"}],
+    "2344": {"claims": "e419643935", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a hostile satellite pictures a home": {"proof": "result", "evidence": [{"key": "radio.watcher-picture"}]},
+      "once a pass, and never at night": {"needs": "the hour, and the time since the last by that satellite"},
+      "a roof or thick smoke hides what is under it": {"needs": "those counted beside those under a roof"},
+      "no red error": {"proof": "clean"}}},
     "2345": [{"key": "radio.watcher-raid"}],
     "2353": [{"key": "radio.recon-turn"}],
     "2360": [{"key": "machines.tab"}],
@@ -683,7 +741,11 @@
     "2446": [{"key": "radio.treaty-record", "expect": {"treaties": "> 0"}}],
     "2447": [{"key": "radio.rimpacts-moved", "variant": "clean", "expect": {"mercenaries": "> 0"}}, {"key": "radio.rimpacts-wars-moved", "variant": "keep"}],
     "2448": [{"key": "radio.rimpacts-moved", "variant": "clean"}, {"key": "radio.rimpacts-wars-moved", "variant": "end"}],
-    "2449": [{"key": "radio.rimpacts-gone", "expect": {"clients": "> 0"}}],
+    "2449": {"claims": "c692947d6b", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the client states are there after the load": {"proof": "figure", "evidence": [{"key": "radio.rimpacts-gone", "must": {"clients": ">= 1"}}]},
+      "no faction is missing or unnamed": {"needs": "the factions checked after the load"},
+      "wars and occupied towns stand as moved": {"needs": "both counted before and after the move"},
+      "no red error": {"proof": "clean"}}},
     "2429": [{"key": "radio.rimpacts-look", "expect": {"towns": "> 0"}}],
     "2430": [{"key": "framework.rimpacts-bloc-war"}],
     "2431": [{"key": "framework.notice", "variant": "PhobosRadio_WorldWarNews"}],
@@ -722,7 +784,10 @@
     "2464": {"parts": {"measured": [{"key": "radio.war-tension", "expect": {"pairs": "> 0"}}], "a loss noted": ["framework.war-loss-noted"]}},
     "2465": ["radio.war-tension-told"],
     "2466": [{"key": "radio.mf-sends"}],
-    "2467": [{"key": "radio.mf-receiver"}],
+    "2467": {"claims": "e3c5cfca2a", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the MF receiver is on": {"proof": "result", "evidence": [{"key": "radio.mf-receiver"}]},
+      "it lists 518 kHz and 2 MHz beside its own bands": {"needs": "the bands, in the note"},
+      "nothing new on its picture": {"owner": "look"}}},
     "2497": [{"key": "radio.mf-whip", "expect": {"gainDbi": "= -20"}}],
     "2499": ["radio.network-desk"],
     "2500": [{"key": "radio.network-desk-use", "variant": "call"}],
@@ -736,7 +801,12 @@
     "2534": {"parts": {"cost": [{"key": "radio.client-war-cost", "expect": {"share": "= 0.1", "cost": "> 0"}}], "leaves": [{"key": "radio.client-war-told", "variant": "leaves"}]}},
     "2535": {"parts": {"called": ["radio.client-war-called"], "folded": ["radio.client-war-folded", {"key": "radio.client-war-weighed", "variant": "Defending"}]}},
     "2536": ["radio.client-war-ordered"],
-    "2541": [{"key": "world.territory-worked-out", "variant": "first", "expect": {"tiles": "> 0", "holders": "> 0"}}],
+    "2541": {"claims": "eec969f82b", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "land is held, and by somebody": {"proof": "figure", "evidence": [{"key": "world.territory-worked-out", "variant": "first", "must": {"tiles": "> 0", "holders": "> 0"}}]},
+      "your homes and outposts hold land of their own": {"needs": "the player's tiles, in the note"},
+      "the button's tip says how many and when": {"needs": "the tip's figure beside the count"},
+      "a tile's text names whose land it is": {"needs": "the text beside the tile's holder"},
+      "the shading, its edges, and the land left clear": {"owner": "look"}}},
     "2542": [{"key": "world.territory-shown", "variant": "hidden"}],
     "2543": {"parts": {"land worked out again": [{"key": "world.territory-worked-out", "variant": "again"}], "world news": ["world.territory-news"]}},
     "2544": [{"key": "radio.air-zone-declared", "variant": "on"}],
@@ -765,7 +835,11 @@
     "2574": {"parts": {"closed by order": [{"key": "vehicles.cabin-room-closed", "variant": "order"}], "opened": [{"key": "vehicles.cabin-room-opened", "variant": "same-plan"}], "the empty cabin closes": [{"key": "vehicles.cabin-room-closed", "variant": "empty"}]}},
     "2581": ["world.lost-way"],
     "2585": [{"key": "radio.mast-beacon", "variant": "fitted"}],
-    "2586": [{"key": "radio.mast-beacon", "variant": "caravan"}],
+    "2586": {"claims": "2d5af2fe49", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a caravan finds its way by the beacon": {"proof": "result", "evidence": [{"key": "radio.mast-beacon", "variant": "caravan"}]},
+      "it arrives as by day": {"needs": "the arrival by night beside by day"},
+      "with no radio, the line shows": {"needs": "a note of a caravan without one"},
+      "no red error": {"proof": "clean"}}},
     "2590": {"parts": {"the hall": [{"key": "machines.generator", "variant": "PhobosFramework_GeneratorHall", "expect": {"watts": "> 0", "fuelPerDay": "> 0"}}],
       "the large hall": [{"key": "machines.generator", "variant": "PhobosFramework_GeneratorHallLarge", "expect": {"watts": "> 0", "fuelPerDay": "> 0"}}]}},
     "2591": [{"key": "framework.fuel-by-energy", "variant": "PhobosRocketKerosene", "expect": {"unitsEach": "> 1"}}],
@@ -790,7 +864,12 @@
     "2612": [{"key": "radio.vlf-heard", "variant": "home", "expect": {"marginDb": ">= 0", "km": "> 0"}}],
     "2670": [{"key": "radio.vlf-heard", "variant": "boat", "expect": {"marginDb": ">= 0", "aerialMetres": "<= 60"}}],
     "2680": [{"key": "framework.power-line", "variant": "planned", "detail": "*ELF aerial wire*"}],
-    "2681": [{"key": "framework.heated-shared", "variant": "PhobosLiquid_Asphalt"}],
+    "2681": {"claims": "c912c893bd", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "asphalt runs down the heated line": {"proof": "result", "evidence": [{"key": "framework.heated-shared", "variant": "PhobosLiquid_Asphalt"}]},
+      "it takes about ten hours to warm, on the column's spare heat": {"needs": "the hours and the power, in a note as it warms"},
+      "a message says the line is warm enough": {"needs": "a note as it is sent"},
+      "the tank stays at 150 C": {"needs": "its heat read back"},
+      "the line in light brown and the gauge climbing": {"owner": "look"}}},
     "2693": [{"key": "framework.heated-spare", "variant": "spare-only", "detail": "PhobosChemistry_HeatedPipe*", "expect": {"spareWatts": "> 0", "gridWatts": "= 0"}}],
     "2713": [{"key": "framework.pipe-old-taken-up", "variant": "Liquid"}, {"key": "framework.pipe-old-taken-up", "variant": "Gas"}],
     "2714": [{"key": "framework.pipe-redrawn-later"}],
@@ -809,10 +888,13 @@
     }},
     "2842": [{"key": "aircraft.fx-turbine-start"}],
     "2843": [{"key": "aircraft.fx-vortices"}],
-    "2844": {"parts": {
-      "hazard lamps flash on a breakdown": [{"key": "vehicles.fx-lamps", "variant": "hazardLamps"}],
-      "the battery warning": ["vehicles.reserve-kept-as-safety"]
-    }},
+    "2844": {"claims": "10eb59fd2e", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the hazard lamps flash on a breakdown": {"proof": "result", "evidence": [{"key": "vehicles.fx-lamps", "variant": "hazardLamps"}]},
+      "the battery warning is given": {"proof": "result", "evidence": ["vehicles.reserve-kept-as-safety"]},
+      "they draw about 2 A": {"needs": "the load read back"},
+      "out once it can move again": {"needs": "a note as they go out"},
+      "none in the garage, on a trailer, or on one that simply will not start": {"needs": "a check of lamps lit there"},
+      "all four amber lamps flash together": {"owner": "look"}}},
     "2845": {"parts": {
       "right": [{"key": "vehicles.fx-indicators", "variant": "right"}],
       "left": [{"key": "vehicles.fx-indicators", "variant": "left"}]
@@ -830,7 +912,10 @@
       "red for carbon monoxide": [{"key": "medical.alarm-strobe", "variant": "CarbonMonoxide"}],
       "white for smoke": [{"key": "medical.alarm-strobe", "variant": "Smoke"}]
     }},
-    "2810": [{"key": "framework.plant-trip-lamp"}],
+    "2810": {"claims": "fc312c15ee", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the lamp lights as a machine trips": {"proof": "result", "evidence": [{"key": "framework.plant-trip-lamp"}]},
+      "it goes out once the reading is fine, or the power is cut": {"needs": "a note as it goes out, and why"},
+      "flashing for about ten seconds, then steady": {"owner": "look"}}},
     "2811": {"parts": {
       "fog from a cold holder": [{"key": "framework.gas-let-out-seen", "variant": "Fog"}],
       "shimmer from a hot one": [{"key": "framework.gas-let-out-seen", "variant": "Shimmer"}],
@@ -881,11 +966,14 @@
       "blocks": [{"key": "framework.heated-giveback", "variant": "blocks", "detail": "PhobosChemistry_HeatedPipe*", "expect": {"blocks": ">= 1"}}]
     }},
     "2703": [{"key": "framework.piped-fuel", "detail": "PhobosFramework_GeneratorHall*", "expect": {"kilograms": "> 0"}}],
-    "2704": {"parts": {
-      "fitted": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosChemistry_UpgradeOilBurner"}],
-      "drawn": [{"key": "framework.upgrade-look", "variant": "PhobosChemistry_UpgradeOilBurner"}],
-      "joined": [{"key": "framework.upgrade-port", "variant": "PhobosChemistry_LimeKiln"}]
-    }},
+    "2704": {"claims": "f36ed5813c", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the burner is fitted": {"proof": "result", "evidence": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosChemistry_UpgradeOilBurner"}]},
+      "the burner is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosChemistry_UpgradeOilBurner"}]},
+      "the pipe joins the kiln": {"proof": "result", "evidence": [{"key": "framework.upgrade-port", "variant": "PhobosChemistry_LimeKiln"}]},
+      "before it, the kiln takes no asphalt": {"needs": "a check of a kiln without one"},
+      "lime is made on asphalt alone, about 11 kg a day": {"needs": "the asphalt burnt in a day, and the lime"},
+      "banked it burns about half, and out it stops": {"needs": "the same by how it is fired"},
+      "the burner over the fire door, and in the window": {"owner": "look"}}},
     "2701": {"parts": {
       "tank": [{"key": "framework.heated-room", "variant": "store", "detail": "PhobosChemistry_AsphaltTank", "expect": {"watts": "> 0"}}],
       "line": [{"key": "framework.heated-room", "variant": "line", "detail": "PhobosChemistry_HeatedPipe*", "expect": {"watts": "> 0"}}]
@@ -895,10 +983,13 @@
       "page": [{"key": "radio.industry-page", "expect": {"towns": "> 0"}}]
     }},
     "2706": [{"key": "radio.industry-broken"}],
-    "2707": {"parts": {
-      "loads": [{"key": "factory.hand-load", "expect": {"count": "> 0"}}],
-      "gathers": [{"key": "factory.hand-load", "expect": {"stacks": "> 1"}}]
-    }},
+    "2707": {"claims": "73f8d3a597", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a hauler loads what is missing": {"proof": "figure", "evidence": [{"key": "factory.hand-load", "must": {"count": "> 0"}}]},
+      "several stacks are gathered into one load": {"proof": "result", "evidence": [{"key": "factory.hand-load", "expect": {"stacks": "> 1"}}]},
+      "off, nothing is carried": {"needs": "a check of loads with the button off"},
+      "nobody brings what the hopper already holds": {"needs": "the hopper's content beside the load"},
+      "nothing is taken from another machine's input hopper": {"needs": "where each stack came from"},
+      "the machine starts once it has everything": {"needs": "a note as it starts after a load"}}},
     "2708": [{"key": "factory.hand-load-together", "expect": {"others": "> 0"}}],
     "2709": [{"key": "vehicles.dry-dock.flooded", "expect": {"cells": "> 0"}}],
     "2710": [{"key": "vehicles.dry-dock.drained"}],
@@ -1276,12 +1367,16 @@
       "regular": [{"key": "radio.market-memory", "variant": "regular"}],
       "offer": [{"key": "radio.market-memory", "variant": "offer"}]
     }},
-    "2149": {"parts": {
-      "sent": [{"key": "radio.ground-traffic", "variant": "sent"}],
-      "heard": [{"key": "radio.ground-traffic", "variant": "radio"}],
-      "seen": [{"key": "radio.ground-traffic", "variant": "seen"}],
-      "radar": [{"key": "radio.ground-traffic", "variant": "radar"}]
-    }},
+    "2149": {"claims": "6344995a76", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a party sets out": {"proof": "result", "evidence": [{"key": "radio.ground-traffic", "variant": "sent"}]},
+      "one is heard on the radio": {"proof": "result", "evidence": [{"key": "radio.ground-traffic", "variant": "radio"}]},
+      "one is seen": {"proof": "result", "evidence": [{"key": "radio.ground-traffic", "variant": "seen"}]},
+      "one is found by radar": {"proof": "result", "evidence": [{"key": "radio.ground-traffic", "variant": "radar"}]},
+      "each moves along the roads, tile by tile": {"needs": "the tiles with a road on the way"},
+      "with the game's own way, trips leave the roads": {"needs": "the same with that setting"},
+      "the game runs as smoothly as before": {"needs": "the parties' cost, measured"},
+      "their marks in their faction's colour": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
     "2148": {"parts": {
       "call": [{"key": "radio.town-goods-rescue", "variant": "call"}],
       "site in time": [{"key": "road.ambush-map", "variant": "in time"}],
@@ -1357,10 +1452,13 @@
       "they came": [{"key": "radio.town-order", "variant": "collect came"}]
     }},
     "2120": [{"key": "radio.radar-bursts"}],
-    "2122": {"parts": {
-      "speed and heading": ["radio.carried-radar-track"],
-      "lost kept": ["radio.carried-radar-lost"]
-    }},
+    "2122": {"claims": "a9f96b4198", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a contact's speed and heading are worked out": {"proof": "result", "evidence": ["radio.carried-radar-track"]},
+      "a lost one is kept": {"proof": "result", "evidence": ["radio.carried-radar-lost"]},
+      "the speed and heading are the contact's own": {"needs": "both beside its true ones"},
+      "it goes after three hours": {"needs": "a note as it goes"},
+      "greyed as lost": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
     "2119": {"parts": {
       "a message says they have a bearing": [{"key": "radio.emitter-hunted", "variant": "bearing"}],
       "a letter says they found it": [{"key": "radio.emitter-hunted", "variant": "fixed"}],
@@ -1456,7 +1554,13 @@
     "1965": {"parts": {"Within a few seconds the patient shows": ["medical.litter-oxygen"]}},
     "1964": {"parts": {"Near the edge the aircraft still dodges": ["vehicles.warning-burn-through"]}},
     "1963": {"parts": {"Behind the rack set the whip and the wire get through less well": [{"key": "radio.vehicle-hf-untuned", "expect": {"lossDb": "1..12"}}], "the halt wire still works on 80 and 40 m": ["radio.vehicle-hf-beyond-tuner"]}},
-    "1962": {"parts": {"a message says the warning receiver hears a radar": ["aircraft.warning-receiver-heard"]}},
+    "1962": {"claims": "8389f1166a", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the warning receiver hears a radar": {"proof": "result", "evidence": ["aircraft.warning-receiver-heard"]},
+      "well before any tracking warning": {"needs": "the time from one to the other"},
+      "its direction points at the site": {"needs": "the direction told beside the true one"},
+      "each site is told once while it stays heard": {"needs": "the time since the last for that site"},
+      "flying low or behind a ridge it is heard later": {"needs": "the distance beside the height"},
+      "no red error": {"proof": "clean"}}},
     "1961": {"parts": {
       "Up to three windows are listed": ["radio.satellite-windows"],
       "The plan is listed": ["radio.satellite-plan-added"],
@@ -1481,11 +1585,15 @@
       "The home's scope shows them too": ["radio.carried-radar-home"]
     }},
     "2003": [{"key": "radio.satellite-needs-more", "variant": "Town"}, {"key": "radio.satellite-needs-more", "variant": "Aircraft"}, {"key": "radio.satellite-needs-more", "variant": "Telescope"}],
-    "1960": {"parts": {
-      "Needs lists your settlements": ["radio.satellite-needs"],
-      "The planned place is marked": ["radio.satellite-planned-place"],
-      "The trial satellite is drawn pale": ["radio.satellite-trial"]
-    }},
+    "1960": {"claims": "6cf614dc50", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the settlements' needs are listed": {"proof": "result", "evidence": ["radio.satellite-needs"]},
+      "the planned place is marked": {"proof": "result", "evidence": ["radio.satellite-planned-place"]},
+      "the trial satellite is drawn": {"proof": "result", "evidence": ["radio.satellite-trial"]},
+      "the planned place is still there after loading": {"needs": "the place read after loading"},
+      "the Try view says what it adds to each place": {"needs": "the hours before and after"},
+      "nothing is launched": {"needs": "the satellites counted before and after"},
+      "the pale satellite and the pale bars": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
     "1958": {"parts": {
       "a message says its chaff and flares drew the missile off": ["radio.sam-lured"]
     }},
@@ -1528,20 +1636,30 @@
     "1691": [{"key": "radio.mail-step", "variant": "PhobosRadio_ByWire"}],
     "1692": [{"key": "radio.over-horizon-home", "variant": "Wire"}],
     "1693": [{"key": "radio.line-hum", "expect": {"db": "> 0"}}],
-    "1297": [{"key": "radio.beacon", "variant": "convoy"}],
-    "1298": {"parts": {
-      "on foot": [{"key": "radio.beacon", "variant": "foot"}],
-      "in the air": [{"key": "radio.beacon", "variant": "flight"}]
-    }},
-    "1299": ["radio.trail-drawn"],
+    "1297": {"claims": "e265abcd2e", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a convoy's position is heard": {"proof": "result", "evidence": [{"key": "radio.beacon", "variant": "convoy"}]},
+      "the pane says heard within the hour": {"needs": "the age shown, in the note"},
+      "a click on the mark opens Write at them": {"needs": "a note as it is clicked"},
+      "the blue diamond on the mail's map": {"owner": "look"}}},
+    "1298": {"claims": "18c19a98b6", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "people on foot are heard": {"proof": "result", "evidence": [{"key": "radio.beacon", "variant": "foot"}]},
+      "an aircraft is heard": {"proof": "result", "evidence": [{"key": "radio.beacon", "variant": "flight"}]},
+      "each shows in its pane as a convoy does": {"needs": "a note of the line"},
+      "their marks on the map": {"owner": "look"}}},
+    "1299": {"claims": "d34870ef34", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the trail is drawn": {"proof": "result", "evidence": ["radio.trail-drawn"]},
+      "through the places home heard them from, and no further": {"needs": "the trail's points beside the places heard"},
+      "neither too faint nor too much": {"owner": "look"}}},
     "1300": {"parts": {
       "overdue": [{"key": "radio.overdue", "expect": {"silentHours": ">= 6"}}],
       "heard again": ["radio.heard-again"]
     }},
-    "1301": {"parts": {
-      "written": [{"key": "radio.road-report", "variant": "ordinary"}],
-      "home": [{"key": "radio.own-post", "variant": "PhobosRadio_RoadReport"}]
-    }},
+    "1301": {"claims": "eb8785d9c2", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a report is written on the road": {"proof": "result", "evidence": [{"key": "radio.road-report", "variant": "ordinary"}]},
+      "it reaches home": {"proof": "result", "evidence": [{"key": "radio.own-post", "variant": "PhobosRadio_RoadReport"}]},
+      "all it says is so": {"needs": "its place, distance, hurt, fuel and food beside the convoy's own"},
+      "the convoy is first under Who writes, set to daily": {"needs": "a note of the list"},
+      "how it reads": {"owner": "words"}}},
     "1302": [{"key": "radio.road-report", "variant": "trouble"}],
     "1303": {"parts": {
       "written": ["radio.road-written"],
@@ -1551,10 +1669,12 @@
       "fetched": [{"key": "radio.road-read", "variant": "fetched", "expect": {"people": "> 0"}}],
       "left there": [{"key": "radio.road-left", "expect": {"letters": "> 0"}}]
     }},
-    "1305": {"parts": {
-      "written home": ["radio.letter-home"],
-      "read at home": ["radio.letter-read"]
-    }},
+    "1305": {"claims": "b063c01ad9", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "somebody writes home": {"proof": "result", "evidence": ["radio.letter-home"]},
+      "it is read at home": {"proof": "result", "evidence": ["radio.letter-read"]},
+      "the reader is happier for days and writes back by themself": {"needs": "the mood read back, and the letter they send"},
+      "it is about where they really are and how they are": {"needs": "its facts beside the writer's own"},
+      "no line sounds wrong or repeats": {"owner": "words"}}},
     "1306": {"parts": {
       "read out to all": [{"key": "radio.letter-read", "variant": "all"}],
       "from one who is lent": ["radio.letter-lent"]
@@ -1582,12 +1702,17 @@
     }},
     "1314": [{"key": "radio.mailed-advice", "variant": "home"}],
     "1316": [{"key": "radio.mail-asked", "expect": {"sent": "> 1"}}],
-    "1317": [{"key": "radio.mail-prices", "expect": {"sells": "> 0"}}],
+    "1317": {"claims": "bf2b9f20c3", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a town's price list comes": {"proof": "result", "evidence": [{"key": "radio.mail-prices", "expect": {"sells": "> 0"}}]},
+      "the prices are what the town asks and pays": {"needs": "a price beside the town's own at a visit"},
+      "the two columns with their pictures": {"owner": "look"}}},
     "1319": {"parts": {
       "what they sell": [{"key": "radio.price-compare", "variant": "sell", "expect": {"towns": "> 1"}}],
       "what they pay": [{"key": "radio.price-compare", "variant": "pay", "expect": {"towns": "> 1"}}]
     }},
-    "1321": [{"key": "radio.mail-news", "expect": {"lines": "> 1"}}],
+    "1321": {"claims": "9a3a1a63f2", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a letter of news comes with its lines": {"proof": "result", "evidence": [{"key": "radio.mail-news", "expect": {"lines": "> 1"}}]},
+      "each line is so": {"needs": "each fact beside the world's own"}}},
     "1322": [{"key": "radio.mail-openings", "expect": {"places": "> 0"}}],
     "1324": {"parts": {
       "the quest": ["radio.mail-lead"],
@@ -1598,7 +1723,11 @@
       "ordered": [{"key": "radio.mail-order", "variant": "set"}],
       "sent by itself": [{"key": "radio.mail-order", "variant": "sent"}]
     }},
-    "1491": [{"key": "radio.world-letter"}],
+    "1491": {"claims": "7798687aed", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a letter from the world comes": {"proof": "result", "evidence": [{"key": "radio.world-letter"}]},
+      "whole, with no square brackets and nothing missing": {"needs": "the text checked as it is written"},
+      "the log lists them": {"needs": "a note of the line"},
+      "which lines are liked": {"owner": "words"}}},
     "1493": [{"key": "radio.world-answer"}],
     "1494": [{"key": "radio.world-goods", "variant": "caravan"}],
     "1495": [{"key": "radio.world-goods", "variant": "gift"}],
@@ -1683,14 +1812,21 @@
       "a mix of its own": ["radio.town-mix"]
     }},
     "1564": [{"key": "radio.town-kept", "expect": {"kept": ">= 1"}}],
-    "1565": ["radio.town-heard"],
-    "1566": [{"key": "radio.town-told", "variant": "visitors"}],
+    "1565": {"claims": "daf77a00e8", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a band is found out by listening": {"proof": "result", "evidence": ["radio.town-heard"]},
+      "the rest still says not heard yet": {"needs": "what is not heard, in the note"}}},
+    "1566": {"claims": "5443009d84", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "visitors tell of their town": {"proof": "result", "evidence": [{"key": "radio.town-told", "variant": "visitors"}]},
+      "the town's tab has nothing left as not heard yet": {"needs": "what is left, in the note"}}},
     "1567": [{"key": "radio.town-told", "variant": "friend"}],
     "1568": [{"key": "radio.town-told", "variant": "seen on a visit"}],
     "1577": [{"key": "radio.town-past", "variant": "both times"}],
     "1578": [{"key": "radio.town-past-told", "variant": "visitors"}],
     "1579": [{"key": "radio.town-past-told", "variant": "friend"}],
-    "1580": [{"key": "radio.town-past-told", "variant": "call"}],
+    "1580": {"claims": "fefebd9ad5", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a story is told after a call": {"proof": "result", "evidence": [{"key": "radio.town-past-told", "variant": "call"}]},
+      "after about one call in three": {"needs": "the calls with and without one"},
+      "never twice in a day from one town": {"needs": "the hours since the last from that town"}}},
     "1581": [{"key": "radio.town-past-told", "variant": "visit"}],
     "1731": {"parts": {
       "a storm": [{"key": "radio.town-happening", "variant": "PhobosRadio_PastPlayStorm"}],
@@ -1756,7 +1892,9 @@
     }},
     "1641": [{"key": "framework.forecast-page"}],
     "1642": [{"key": "framework.weather-read"}],
-    "1643": [{"key": "framework.forecast-judged"}],
+    "1643": {"claims": "0f54f53447", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a day's forecast is judged": {"proof": "result", "evidence": [{"key": "framework.forecast-judged"}]},
+      "the bands, the temperature and the dial are easy to read": {"owner": "look"}}},
     "1644": [{"key": "framework.frost-warning"}],
     "1645": {"parts": {
       "a held weather came": [{"key": "framework.forecast-held"}],
@@ -1792,17 +1930,27 @@
     "1709": [{"key": "radio.radar-bands-map", "expect": {"lines": ">= 1"}}],
     "1710": [{"key": "radio.radar-job", "variant": "Bands for hours"}],
     "1712": ["radio.radar-clear-channel"],
-    "1273": [{"key": "radio.mail-hf-hours", "variant": "open"}],
-    "1274": {"parts": {
-      "crossed by HF": [{"key": "radio.mail-step", "variant": "PhobosRadio_ByHF"}],
-      "shown on the strip": ["radio.mail-strip"],
-      "the answer home": [{"key": "radio.mail-across", "variant": "PhobosRadio_MailLetter", "expect": {"hours": "> 0"}}]
-    }},
+    "1273": {"claims": "d5c6324c79", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the hours HF is open are worked out": {"proof": "result", "evidence": [{"key": "radio.mail-hf-hours", "variant": "open"}]},
+      "they fill in while the game is paused too": {"needs": "a note while paused"},
+      "the hours lit are those HF really runs": {"needs": "an hour lit beside a crossing in it"},
+      "the boxes are easy to read": {"owner": "look"}}},
+    "1274": {"claims": "9505e8c39c", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a letter crosses by HF": {"proof": "result", "evidence": [{"key": "radio.mail-step", "variant": "PhobosRadio_ByHF"}]},
+      "its blocks are drawn on the strip": {"proof": "result", "evidence": ["radio.mail-strip"]},
+      "the answer comes home": {"proof": "result", "evidence": [{"key": "radio.mail-across", "variant": "PhobosRadio_MailLetter", "expect": {"hours": "> 0"}}]},
+      "Under way says what it waits for": {"needs": "the reason shown, in the note"},
+      "the answer's postmark says HF, and the log has a line for each crossing": {"needs": "both read back"},
+      "the amber blocks and the bright column": {"owner": "look"}}},
     "1275": {"parts": {
       "a town chosen": [{"key": "radio.mail-holder", "variant": "town"}],
       "other hours set": [{"key": "radio.mail-set-hours", "expect": {"hours": "<= 4"}}]
     }},
-    "1276": [{"key": "radio.mail-held", "variant": "town", "expect": {"stops": "1..3"}}],
+    "1276": {"claims": "5768337a15", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a letter is held at a town on the way": {"proof": "result", "evidence": [{"key": "radio.mail-held", "variant": "town", "expect": {"stops": "1..3"}}]},
+      "Under way says where, what it goes on by and when": {"needs": "the line beside what came"},
+      "the answer names every place in order": {"needs": "the postmarks beside the way it took"},
+      "the envelope at the town and the dotted way ahead": {"owner": "look"}}},
     "1277": {"parts": {
       "fitted at a mast": [{"key": "radio.mailbox", "variant": "mast"}],
       "fitted at a post": [{"key": "radio.mailbox", "variant": "post"}],
@@ -1811,7 +1959,10 @@
     "1278": ["radio.mail-operator"],
     "1279": ["radio.mail-echo"],
     "1281": ["radio.mail-held-lost"],
-    "1282": ["radio.mail-hf-drawn"],
+    "1282": {"claims": "09ca9cde6c", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a crossing's line is drawn": {"proof": "result", "evidence": ["radio.mail-hf-drawn"]},
+      "it is gone once the letter is across": {"needs": "a check of lines with no crossing"},
+      "it stays long enough to be seen": {"owner": "look"}}},
     "1283": [{"key": "radio.home-data-way", "variant": "steps"}],
     "1291": {"parts": {
       "150 W": [{"key": "framework.radioisotope.gives", "variant": "PhobosFramework_Radioisotope150W", "expect": {"watts": "> 140"}}],
@@ -1820,15 +1971,21 @@
       "1,200 W": [{"key": "framework.radioisotope.gives", "variant": "PhobosFramework_Radioisotope1200W", "expect": {"watts": "> 1100"}}]
     }},
     "1294": [{"key": "framework.radioisotope.cracked", "variant": "generator", "expect": {"cells": "> 0"}}],
-    "1391": {"parts": {
-      "a small or middle radar on its tower": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeRadarTower"}],
-      "the long-range radar on its tower": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeRadarTowerTall"}]
-    }},
-    "1392": {"parts": {
-      "a flat array": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradePhasedArray"}],
-      "a camera": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeOpticalTracker"}]
-    }},
-    "1393": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeReadyRack"}],
+    "1391": {"claims": "42c4b0375a", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a radar is drawn on its tower": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeRadarTower"}]},
+      "the long-range radar is drawn on its tower": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeRadarTowerTall"}]},
+      "the window tells how far off a low aircraft is seen, without and with it": {"needs": "both figures, in a note"},
+      "no antenna floats, sinks or goes under anything": {"owner": "look"}}},
+    "1392": {"claims": "f29836c512", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the flat array is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradePhasedArray"}]},
+      "the camera is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeOpticalTracker"}]},
+      "the camera swings to what is shot at": {"needs": "its bearing beside the target's"},
+      "it reads as an antenna": {"owner": "look"}}},
+    "1393": {"claims": "d0ca40f31f", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the rack is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeReadyRack"}]},
+      "the launcher holds 8, 6 or 2 for 4, 3 or 1": {"needs": "its room read back"},
+      "the rails fill first, then the rack": {"needs": "the order of loading"},
+      "the missiles are seen on it": {"owner": "look"}}},
     "1394": {"parts": {
       "short-range": [{"key": "radio.rack-reload", "variant": "PhobosRadio_LauncherShortRange"}],
       "medium-range": [{"key": "radio.rack-reload", "variant": "PhobosRadio_LauncherMediumRange"}],
@@ -1849,12 +2006,18 @@
       "cold coils": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeColdCoils"}],
       "a laser": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeDishLaser"}]
     }},
-    "1452": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeAntennaPreamp"}],
-    "1454": [{"key": "radio.adaptive-array", "expect": {"gainDbi": "> 9"}}],
-    "1457": {"parts": {
-      "on light": [{"key": "radio.laser-link", "variant": "on", "expect": {"megabits": "> 600"}}],
-      "back to the radio in bad weather or smoke": [{"key": "radio.laser-link", "variant": "back to the radio"}]
-    }},
+    "1452": {"claims": "16df1a84e5", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the box is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeAntennaPreamp"}]},
+      "it sits on its pole or strut": {"owner": "look"}}},
+    "1454": {"claims": "c4b39a33f3", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the array gives the station 10 dBi or a little more": {"proof": "result", "evidence": [{"key": "radio.adaptive-array", "expect": {"gainDbi": "> 9"}}]},
+      "the colony's own noise there is 10 dB less": {"needs": "the noise with and without it"},
+      "nothing changes on the aviation or marine bands, or toward satellites": {"needs": "a note of those links"}}},
+    "1457": {"claims": "fc701e8fb2", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a link runs on light": {"proof": "result", "evidence": [{"key": "radio.laser-link", "variant": "on", "expect": {"megabits": "> 600"}}]},
+      "bad weather puts it back on the radio": {"proof": "result", "evidence": [{"key": "radio.laser-link", "variant": "back to the radio"}]},
+      "the reason is the weather there": {"needs": "the reason beside the weather"},
+      "no call is cut by it": {"needs": "a check of calls as it changes over"}}},
     "1458": {"parts": {
       "a call answered, and nobody woken": [{"key": "radio.watch-heard", "variant": "operator"}],
       "somebody woken for danger": [{"key": "radio.watch-heard", "variant": "operator woke"}]
@@ -1864,14 +2027,24 @@
     "1295": [{"key": "framework.radioisotope.dose"}],
     "1263": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeLinkBeam"}],
     "1264": [{"key": "radio.link-beam", "expect": {"moreDb": "> 0"}}],
-    "1265": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeDishTower"}],
+    "1265": {"claims": "5d367e491e", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the dish is drawn on its tower": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeDishTower"}]},
+      "the dish does not float, sink or go under anything, and the window shows the same": {"owner": "look"}}},
     "1267": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeDishRadio"}],
     "1268": [{"key": "radio.backbone-link", "variant": "PhobosRadio_Microwave4Scatter", "expect": {"megabitsPerSecond": "> 0"}}],
-    "1269": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeTroposcatter"}],
+    "1269": {"claims": "2d38cd5fb2", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the troposcatter cabinet is drawn": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeTroposcatter"}]},
+      "it draws 1,080 W on troposcatter and 80 W otherwise, within seconds": {"needs": "the pad's power read back"},
+      "where the cabinet and its cable stand": {"owner": "look"}}},
     "1255": [{"key": "framework.standby-battery.steady", "variant": "alone"}],
     "1256": [{"key": "framework.standby-battery.steady", "variant": "with battery"}],
-    "1259": [{"key": "radio.speech-processor", "expect": {"helpDb": "= 3"}}],
-    "1260": [{"key": "radio.diversity", "expect": {"helpDb": "= 3"}}],
+    "1259": {"claims": "3235eff871", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a speech processor helps by its 3 dB": {"proof": "result", "evidence": [{"key": "radio.speech-processor", "expect": {"helpDb": "= 3"}}]},
+      "what you hear of them does not change, nor does Morse": {"needs": "both links read with and without it"}}},
+    "1260": {"claims": "e3b7f9d32f", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "two antennas on one band help by 3 dB": {"proof": "result", "evidence": [{"key": "radio.diversity", "expect": {"helpDb": "= 3"}}]},
+      "with no shared band the pane says so and nothing changes": {"needs": "a note of a station with none"},
+      "the band named is one both antennas work": {"needs": "both antennas' bands beside it"}}},
     "1261": [{"key": "radio.harmonic-filter"}],
     "1238": {"parts": {
       "fed": [{"key": "framework.plant-fed", "variant": "PhobosChemistry_LimeKiln"}],
@@ -1914,12 +2087,19 @@
       "the valve shut": [{"key": "framework.gas-valve", "variant": "shut"}],
       "the valve opened": [{"key": "framework.gas-valve", "variant": "opened"}]
     }},
-    "1247": [{"key": "framework.plant-power-lost"}],
-    "2640": {"parts": {
-      "fuel brought in": [{"key": "framework.hatch-both", "variant": "in"}],
-      "fuel given out": [{"key": "framework.hatch-both", "variant": "out"}],
-      "the window": [{"key": "framework.plant-window", "variant": "PhobosChemistry_FuelTank"}]
-    }},
+    "1247": {"claims": "9b23027926", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the works stop as the power goes": {"proof": "result", "evidence": [{"key": "framework.plant-power-lost"}]},
+      "the kiln burns on": {"needs": "the kiln read back in the cut"},
+      "all starts again by itself, and the grid does not flicker": {"needs": "a note as the power comes back, and how often it switched"},
+      "one sound of cutting out": {"owner": "sound"}}},
+    "2640": {"claims": "3817e2667f", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "fuel is brought in": {"proof": "result", "evidence": [{"key": "framework.hatch-both", "variant": "in"}]},
+      "fuel is given out": {"proof": "result", "evidence": [{"key": "framework.hatch-both", "variant": "out"}]},
+      "the tank's window is opened": {"proof": "result", "evidence": [{"key": "framework.plant-window", "variant": "PhobosChemistry_FuelTank"}]},
+      "about 25 flasks are left out, or what Leave out says": {"needs": "the flasks lying about beside the setting"},
+      "the same flasks are not carried in and out again": {"needs": "what went in and out in an hour"},
+      "no chemfuel goes into a tank of kerosene": {"needs": "a check of what each tank holds"},
+      "the gauge climbs in the kerosene's colour": {"owner": "look"}}},
     "2641": {"parts": {
       "boil-off": [{"key": "framework.store-loss", "variant": "PhobosChemistry_ColdSphere"}],
       "the window": [{"key": "framework.plant-window", "variant": "PhobosChemistry_ColdSphere"}]
@@ -2029,12 +2209,13 @@
       "another warhead fired": [{"key": "framework.launch-bay-other-load"}],
       "old silo kept its missile": [{"key": "framework.launch-bay-converted"}]
     }},
-    "2644": {"parts": {
-      "kerosene piped": [{"key": "framework.liquid-shared", "variant": "PhobosLiquid_RocketKerosene"}],
-      "oxygen piped": [{"key": "framework.liquid-shared", "variant": "PhobosLiquid_LiquidOxygen"}],
-      "fuel tank takes kerosene": [{"key": "framework.liquid-holder", "variant": "PhobosLiquid_RocketKerosene"}],
-      "cold sphere takes oxygen": [{"key": "framework.liquid-holder", "variant": "PhobosLiquid_LiquidOxygen"}]
-    }},
+    "2644": {"claims": "29654d0d32", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "kerosene moves down the pipe": {"proof": "result", "evidence": [{"key": "framework.liquid-shared", "variant": "PhobosLiquid_RocketKerosene"}]},
+      "liquid oxygen moves down the pipe": {"proof": "result", "evidence": [{"key": "framework.liquid-shared", "variant": "PhobosLiquid_LiquidOxygen"}]},
+      "the fuel tank takes kerosene": {"proof": "result", "evidence": [{"key": "framework.liquid-holder", "variant": "PhobosLiquid_RocketKerosene"}]},
+      "the cold sphere takes liquid oxygen": {"proof": "result", "evidence": [{"key": "framework.liquid-holder", "variant": "PhobosLiquid_LiquidOxygen"}]},
+      "no chemfuel goes into the kerosene tank, and the naphtha stays": {"needs": "a check of what each holds"},
+      "each gauge climbs in its liquid's colour": {"owner": "look"}}},
     "1249": [{"key": "hygiene.plant-water"}],
     "1251": [{"key": "farming.soil-tested"}],
     "1252": {"parts": {
@@ -2042,14 +2223,20 @@
       "fertiliser": [{"key": "farming.soil-spread", "variant": "PhobosUrea"}, {"key": "farming.soil-spread", "variant": "PhobosPotash"}]
     }},
     "1253": [{"key": "farming.soil-harvest"}],
-    "886": {"parts": {
-      "launch": [{"key": "radio.satellite-launch"}]
-    }},
-    "891": {"parts": {
-      "worn, quiet in shadow": [{"key": "radio.satellite-age", "variant": "worn"}],
-      "dead": [{"key": "radio.satellite-age", "variant": "dead"}],
-      "back from the dead": [{"key": "radio.satellite-age", "variant": "revived"}]
-    }},
+    "886": {"claims": "09a7ad2cc3", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a satellite is launched": {"proof": "result", "evidence": [{"key": "radio.satellite-launch"}]},
+      "the button is greyed with a reason while unloaded, unpowered or roofed": {"needs": "a note of the reason shown"},
+      "the pane says when it next passes each home": {"needs": "the time told beside the pass that came"},
+      "the rocket's rise, flame, smoke and flash, and its slow way round the planet": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
+    "891": {"claims": "1294c6ddd0", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a worn one goes quiet in shadow": {"proof": "result", "evidence": [{"key": "radio.satellite-age", "variant": "worn"}]},
+      "one dies": {"proof": "result", "evidence": [{"key": "radio.satellite-age", "variant": "dead"}]},
+      "a dead one comes back": {"proof": "result", "evidence": [{"key": "radio.satellite-age", "variant": "revived"}]},
+      "its battery is seen falling": {"needs": "the battery's figure read over quadrums"},
+      "a geostationary one never goes quiet in shadow": {"needs": "a check over the geostationary ones"},
+      "with the setting off nothing ages": {"needs": "the age read with it off"},
+      "no red error": {"proof": "clean"}}},
     "890": {"parts": {
       "linear launched": [{"key": "radio.satellite-kind", "variant": "linear"}],
       "geostationary launched": [{"key": "radio.satellite-kind", "variant": "geostationary"}]
@@ -2059,24 +2246,29 @@
       "with tracking": [{"key": "radio.satellite-doppler", "variant": "tracked"}]
     }},
     "888": [{"key": "radio.satellite-passes"}],
-    "887": {"parts": {
-      "ground to satellite": [{"key": "radio.satellite-hop", "variant": "up"}],
-      "satellite to satellite": [{"key": "radio.satellite-hop", "variant": "crosslink"}]
-    }},
+    "887": {"claims": "55b6f1fa7a", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a call goes up through a satellite": {"proof": "result", "evidence": [{"key": "radio.satellite-hop", "variant": "up"}]},
+      "a call passes from satellite to satellite": {"proof": "result", "evidence": [{"key": "radio.satellite-hop", "variant": "crosslink"}]},
+      "after the pass the convoy is out of reach": {"needs": "a note as the pass ends"},
+      "the link sheet marks the hop between satellites with its picture": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
     "885": {"parts": {
       "VHF or UHF": [{"key": "radio.space-path", "variant": "vhf-up"}],
       "HF from 20 m up": [{"key": "radio.space-path", "variant": "hf"}]
     }},
     "2481": [{"key": "radio.round-trip", "variant": "map", "expect": {"seconds": "0..0.001"}}],
-    "2482": {"parts": {
-      "felt": [{"key": "radio.round-trip", "variant": "felt", "expect": {"seconds": "0.2..1"}}],
-      "short": [{"key": "radio.round-trip", "variant": "short", "expect": {"seconds": "0..0.2"}}]
-    }},
-    "884": {"parts": {
-      "Plain": [{"key": "radio.world-sheet-look", "variant": "Plain"}],
-      "Operator": [{"key": "radio.world-sheet-look", "variant": "Operator"}],
-      "Engineer": [{"key": "radio.world-sheet-look", "variant": "Engineer"}]
-    }},
+    "2482": {"claims": "b1a632b331", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a call through a far satellite says its round trip": {"proof": "result", "evidence": [{"key": "radio.round-trip", "variant": "felt", "expect": {"seconds": "0.2..1"}}]},
+      "a short way says a few milliseconds": {"proof": "result", "evidence": [{"key": "radio.round-trip", "variant": "short", "expect": {"seconds": "0..0.2"}}]},
+      "Plain says nothing of the short way": {"needs": "a note in Plain"},
+      "nothing reaches, fails or slows any differently": {"needs": "the link read with and without it"}}},
+    "884": {"claims": "9c1ac8a8af", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "drawn in Plain": {"proof": "result", "evidence": [{"key": "radio.world-sheet-look", "variant": "Plain"}]},
+      "drawn in Operator": {"proof": "result", "evidence": [{"key": "radio.world-sheet-look", "variant": "Operator"}]},
+      "drawn in Engineer": {"proof": "result", "evidence": [{"key": "radio.world-sheet-look", "variant": "Engineer"}]},
+      "out of reach, the reason is given": {"needs": "the reason shown, in the note"},
+      "each hop's heading, side view, band and tiles": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
     "1038": {"parts": {
       "Plain": [{"key": "radio.hf-board-look", "variant": "Plain"}],
       "Operator": [{"key": "radio.hf-board-look", "variant": "Operator"}],
@@ -2094,11 +2286,13 @@
       "Engineer": [{"key": "radio.net-tab-look", "variant": "Engineer"}],
       "the on-air lamp lit": [{"key": "radio.net-tab-on-air"}]
     }},
-    "883": {"parts": {
-      "Plain": [{"key": "radio.link-sheet-look", "variant": "Plain"}],
-      "Operator": [{"key": "radio.link-sheet-look", "variant": "Operator"}],
-      "Engineer": [{"key": "radio.link-sheet-look", "variant": "Engineer"}]
-    }},
+    "883": {"claims": "b45a33834b", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "drawn in Plain": {"proof": "result", "evidence": [{"key": "radio.link-sheet-look", "variant": "Plain"}]},
+      "drawn in Operator": {"proof": "result", "evidence": [{"key": "radio.link-sheet-look", "variant": "Operator"}]},
+      "drawn in Engineer": {"proof": "result", "evidence": [{"key": "radio.link-sheet-look", "variant": "Engineer"}]},
+      "no \"+-0.0\" anywhere": {"needs": "the drawn figures checked"},
+      "the band, tiles, tables and charts, with nothing printed over anything": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
     "877": {"parts": {
       "a card's report read off their S-meter": [{"key": "radio.qsl-report-meter"}],
       "advice by another faction in the logbook's columns": [{"key": "radio.log-contact", "variant": "Advice"}],
@@ -2111,14 +2305,20 @@
       "the front panel": ["radio.log-tab-panel"],
       "power through an amplifier": [{"key": "radio.log-tab-power", "expect": {"peakWatts": "> 0"}}]
     }},
-    "875": {"parts": {
-      "an S-meter below S9": [{"key": "radio.log-tab-smeter", "variant": "below-s9"}],
-      "an S-meter at S9 or over": [{"key": "radio.log-tab-smeter", "variant": "over-s9"}]
-    }},
-    "876": {"parts": {
-      "the log by day": [{"key": "radio.log-tab-view", "variant": "by-day"}],
-      "the logbook's columns": [{"key": "radio.log-tab-view", "variant": "columns"}]
-    }},
+    "875": {"claims": "f234b2bc97", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a meter under S9 is drawn": {"proof": "result", "evidence": [{"key": "radio.log-tab-smeter", "variant": "below-s9"}]},
+      "a meter at S9 or over is drawn": {"proof": "result", "evidence": [{"key": "radio.log-tab-smeter", "variant": "over-s9"}]},
+      "Plain shows a word and no decibels": {"needs": "a note of the meter in Plain"},
+      "clicking opens the world map on it": {"needs": "a note as it is clicked"},
+      "the rows, their pills and bars": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
+    "876": {"claims": "f58773e3a8", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the log is drawn by day": {"proof": "result", "evidence": [{"key": "radio.log-tab-view", "variant": "by-day"}]},
+      "the log is drawn as a logbook": {"proof": "result", "evidence": [{"key": "radio.log-tab-view", "variant": "columns"}]},
+      "the new QSL card's entry fills its call, band, mode, report and power": {"needs": "the cells filled, in the note"},
+      "the choice is remembered": {"needs": "the choice read after loading"},
+      "both views, and that a long log scrolls smoothly": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
     "560": [{"key": "aircraft.aeroplane-roll", "expect": {"cells": ">= 12"}}],
     "562": {"parts": {
       "still bars": [{"key": "vehicles.propellers-drawn", "variant": "still"}],
@@ -2139,7 +2339,10 @@
     "423": {"parts": {"grit at a stock launch or landing": [{"key": "aircraft.strip-debris", "variant": "stock"}]}},
     "191": {"parts": {"a batch takes Billy's water": ["trailers.kettle-water-drawn"]}},
     "180": {"parts": {"an accessory comes back off": [{"key": "vehicles.accessory-returned", "variant": "removed"}]}},
-    "119": {"parts": {"a wreck falls when its own parts are gone": [{"key": "vehicles.wreck-own-parts-gone", "expect": {"own parts": "< 0.01"}}]}},
+    "119": {"claims": "00682e0f62", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a wreck falls with its own parts gone and its mount still whole": {"proof": "result", "evidence": [{"key": "vehicles.wreck-own-parts-gone", "expect": {"own parts": "< 0.01"}}]},
+      "nobody has to smash the bracket": {"needs": "a note that it was destroyed, with what was left of the bracket"},
+      "a parked truck still reads as before on its Health tab": {"needs": "the part healths shown for a whole vehicle"}}},
     "105": {"parts": {"the bowser set up by hand": [{"key": "vehicles.bowser-transfer", "variant": "set-up"}], "it loads": [{"key": "vehicles.bowser-transfer", "variant": "load"}], "it unloads": [{"key": "vehicles.bowser-transfer", "variant": "unload"}]}},
     "99": {"parts": {"a blind take-off refused": [{"key": "aircraft.blind-launch", "variant": "refused"}], "with the setting on, warned only": [{"key": "aircraft.blind-launch", "variant": "warned"}]}},
     "93": {"parts": {"the tanker fills a generator": [{"key": "vehicles.tank-to-generator", "variant": "filled"}]}},
@@ -2180,9 +2383,13 @@
       "other cargo spilled into it reads as overloaded": [{"key": "vehicles.ammo-locker", "variant": "spilled"}]}},
     "576": {"parts": {"a fitted turbo becomes a part": [{"key": "vehicles.turbo-part-set", "variant": "fitted"}],
       "it builds boost and wears on it": [{"key": "vehicles.stage.turboBoost", "variant": "on boost"}]}},
-    "577": {"parts": {"a worn turbo": [{"key": "vehicles.stage.turboCondition", "variant": "worn"}],
-      "a failed turbo": [{"key": "vehicles.stage.turboCondition", "variant": "failed"}],
-      "low oil starves it": [{"key": "vehicles.stage.turboOilFeed", "variant": "starved"}]}},
+    "577": {"claims": "8c39402ba0", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a turbo reads worn": {"proof": "result", "evidence": [{"key": "vehicles.stage.turboCondition", "variant": "worn"}]},
+      "a turbo reads failed": {"proof": "result", "evidence": [{"key": "vehicles.stage.turboCondition", "variant": "failed"}]},
+      "low oil starves it": {"proof": "result", "evidence": [{"key": "vehicles.stage.turboOilFeed", "variant": "starved"}]},
+      "the engine loses its boost, and takes a 15% knock with the setting on": {"needs": "the boost and the engine's health read back"},
+      "a mechanic replaces the dead turbo": {"needs": "a note as the new one goes on"},
+      "a worn turbo smokes blue": {"owner": "look"}}},
     "578": {"parts": {"steam from an overheating engine": [{"key": "vehicles.fx-sign", "variant": "Steam"}],
       "blue oil smoke": [{"key": "vehicles.fx-sign", "variant": "OilSmoke"}],
       "black smoke": [{"key": "vehicles.fx-sign", "variant": "RichSmoke"}],
@@ -2213,7 +2420,9 @@
       "navigation lights": [{"key": "vehicles.fx-lamps", "variant": "navigationLights"}],
       "recovery beacons": [{"key": "vehicles.fx-lamps", "variant": "recoveryBeacons"}]}},
     "603": {"parts": {"shimmer behind a turboshaft": [{"key": "vehicles.fx-shimmer", "variant": "Turboshaft"}]}},
-    "604": {"parts": {"a salvo's flares": ["aircraft.fx-flares"]}},
+    "604": {"claims": "abf3498b03", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a salvo's flares are thrown": {"proof": "result", "evidence": ["aircraft.fx-flares"]},
+      "six bright flares in pairs behind and to both sides with smoke, and a glitter of chaff": {"owner": "look"}}},
     "594": {"parts": {"the read ore is laid on a new map": ["vehicles.read-ground"]}},
     "595": {"parts": {"a quarry gives chunks": ["vehicles.road-quarry"]}},
     "596": {"parts": {"a trailer is hooked up from a depot": ["vehicles.depot-hook"]}},
@@ -2242,8 +2451,13 @@
     "990": {"parts": {"a far town heard by HF": ["radio.hf-planet"]}},
     "992": {"parts": {"a beam turning for a call": ["radio.call-beam"]}},
     "993": {"parts": {"a call worked by Morse": ["radio.faction-morse"]}},
-    "1000": {"parts": {"home by the dual-band radio": [{"key": "radio.road-radio", "variant": "dual-band"}],
-      "at home by the dual-band radio": ["radio.dual-band-station"]}},
+    "1000": {"claims": "56b868a063", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "on the road, home is reached by the dual-band radio": {"proof": "result", "evidence": [{"key": "radio.road-radio", "variant": "dual-band"}]},
+      "at home, the station works the dual-band radio": {"proof": "result", "evidence": ["radio.dual-band-station"]},
+      "the line says how much there is to spare": {"needs": "the figure shown, in the note"},
+      "the convoy has its Radio and Call a faction buttons": {"needs": "a note of the buttons"},
+      "its way home is drawn": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
     "1002": {"parts": {"home from the air by voice": ["radio.flight-radio"]}},
     "1003": {"parts": {"a faction called from the air": ["radio.flight-call"]}},
     "1004": {"parts": {"home from the air through a satellite": [{"key": "radio.flight-satellite", "variant": "aviation"}]}},
@@ -2273,7 +2487,10 @@
       "a dish fitted at a relay post": [{"key": "radio.backbone-fitted", "variant": "post"}],
       "a link up": [{"key": "radio.backbone-link", "expect": {"megabitsPerSecond": "> 0"}}]
     }},
-    "1046": [{"key": "radio.backbone-call", "expect": {"links": "> 0"}}],
+    "1046": {"claims": "eb2ba65882", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a call crosses by microwave links": {"proof": "result", "evidence": [{"key": "radio.backbone-call", "expect": {"links": "> 0"}}]},
+      "the convoy is in touch through the mast with plenty to spare": {"needs": "the margin, in the note"},
+      "the window shows two hops": {"needs": "the hops drawn, in the note"}}},
     "1047": {"parts": {
       "slowed by rain": [{"key": "radio.backbone-rain", "variant": "slowed", "expect": {"rainMm": "> 0"}}],
       "cut by rain": [{"key": "radio.backbone-rain", "variant": "cut", "expect": {"rainMm": "> 0"}}]
@@ -2296,33 +2513,69 @@
     "1109": {"parts": {"the taller tower": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeYagiTower"}], "the longer boom": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeYagiBoom"}]}},
     "1108": {"parts": {"one of the wire upgrades fitted": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeReflectorWires"}, {"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeRadialField"}, {"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeCapacityHats"}, {"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeCounterpoise"}]}},
     "1107": ["radio.upright-feed"],
-    "1106": {"parts": {"the mast with what it has": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeMastExtension"}, {"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeLongerCollinear"}, {"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeAviationAntennas"}, {"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeMarineAntenna"}], "a ground-plane on its taller pole": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeWhipTallerPole"}]}},
+    "1106": {"claims": "9e750f1cb1", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the mast is drawn with what it has": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeMastExtension"}, {"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeLongerCollinear"}, {"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeAviationAntennas"}, {"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeMarineAntenna"}]},
+      "a ground-plane is drawn on its taller pole": {"proof": "result", "evidence": [{"key": "framework.upgrade-look", "variant": "PhobosRadio_UpgradeWhipTallerPole"}]},
+      "nothing floats or is drawn twice, and the red light sits on top": {"owner": "look"}}},
     "1096": {"parts": {"the second software radio": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeSecondSoftwareRadio"}],
       "a Morse key": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeMorseKey"}]}},
     "1095": [{"key": "radio.chokes-noise", "expect": {"cutDb": "= 3"}}],
     "1094": [{"key": "radio.notch-filter", "expect": {"cutDb": "= 15"}}],
     "1093": [{"key": "radio.noise-canceller", "expect": {"quieterDb": "> 0"}}],
-    "1065": [{"key": "radio.noise-culprit"}],
-    "1066": [{"key": "radio.joint-started"}],
+    "1065": {"claims": "85065a7448", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "an antenna names the machine that makes the most of its noise": {"proof": "result", "evidence": [{"key": "radio.noise-culprit"}]},
+      "that machine really stands there and is on": {"needs": "the machine read back as it is named"},
+      "at the cursor the line changes, and says a quiet spot far away": {"needs": "a note while placing"},
+      "the terminal hears less of the console than the desk does": {"needs": "both levels"},
+      "the game does not stutter while placing": {"needs": "the line's cost, measured"}}},
+    "1066": {"claims": "8729018fc1", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a project is shared with a town": {"proof": "result", "evidence": [{"key": "radio.joint-started"}]},
+      "the work gathered grows as people research": {"needs": "the work read twice"},
+      "no project is listed that could not be begun": {"needs": "the list checked as it opens"},
+      "the time told is believable, and no text is cut off": {"owner": "words"}}},
     "1067": {"parts": {
       "the papers sent": [{"key": "radio.joint-sent", "expect": {"work": "> 0", "part": "> 0"}}],
       "a letter back": ["radio.joint-letter"]
     }},
-    "1068": [{"key": "radio.joint-read", "expect": {"points": "> 0"}}],
-    "1069": [{"key": "radio.joint-ask-done", "variant": "PhobosRadio_AskBench", "expect": {"points": "> 0"}}],
-    "1071": [{"key": "radio.joint-finished", "expect": {"theirShare": "> 0"}}],
-    "1074": [{"key": "radio.joint-field", "expect": {"extra": "> 0"}}],
-    "1075": {"parts": {
-      "the first findings": [{"key": "radio.joint-paper-written", "variant": "Findings"}],
-      "the method": [{"key": "radio.joint-paper-written", "variant": "Method"}],
-      "the results": [{"key": "radio.joint-paper-written", "variant": "Results"}],
-      "one printed, its author pleased": ["radio.joint-paper-printed"]
-    }},
-    "1076": [{"key": "radio.joint-paper-start", "expect": {"points": "> 0"}}],
-    "1077": {"parts": {
-      "put together": [{"key": "radio.joint-folder", "expect": {"papers": "> 1"}}],
-      "taken out": [{"key": "radio.joint-paper-out", "expect": {"papers": "> 0"}}]
-    }},
+    "1068": {"claims": "b0d3041919", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "notes read in add points": {"proof": "result", "evidence": [{"key": "radio.joint-read", "expect": {"points": "> 0"}}]},
+      "the project gains exactly what the message says, once": {"needs": "the project's points before and after"},
+      "before any other research": {"needs": "the job chosen while other research waits"},
+      "their part of the bar in another colour": {"owner": "look"}}},
+    "1069": {"claims": "b011be1540", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the town's problem is worked and done": {"proof": "result", "evidence": [{"key": "radio.joint-ask-done", "variant": "PhobosRadio_AskBench", "expect": {"points": "> 0"}}]},
+      "its bar goes on from where it was left": {"needs": "the progress read as the work is taken up again"},
+      "your own project gains nothing from it": {"needs": "its points before and after"},
+      "only then does the next round go": {"needs": "the order of the two"}}},
+    "1071": {"claims": "ffaae0b682", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a project is finished with a share of theirs": {"proof": "result", "evidence": [{"key": "radio.joint-finished", "expect": {"theirShare": "> 0"}}]},
+      "goodwill rises by 6, once": {"needs": "goodwill read before and after"},
+      "the letters, their trust and points left over are as they were after loading": {"needs": "all three read after loading"}}},
+    "1074": {"claims": "157f948b85", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a town's own field makes the plan better": {"proof": "result", "evidence": [{"key": "radio.joint-field", "expect": {"extra": "> 0"}}]},
+      "its fields are the same in both places and after loading": {"needs": "the fields read again after loading"},
+      "its own kind of project stands first": {"needs": "the list's order, in the note"},
+      "the coloured edge": {"owner": "look"},
+      "the fields look sensible, and no project is in the wrong one": {"owner": "words"}}},
+    "1075": {"claims": "c574dfe40d", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a paper of first findings is written": {"proof": "result", "evidence": [{"key": "radio.joint-paper-written", "variant": "Findings"}]},
+      "a paper of the method is written": {"proof": "result", "evidence": [{"key": "radio.joint-paper-written", "variant": "Method"}]},
+      "a paper of the results is written": {"proof": "result", "evidence": [{"key": "radio.joint-paper-written", "variant": "Results"}]},
+      "one is printed": {"proof": "result", "evidence": ["radio.joint-paper-printed"]},
+      "it is shelved, and the colonist named on it has a mood for it": {"needs": "the shelf and the mood read back"},
+      "both authors are right, and the figure does what the summary says": {"needs": "the paper read beside the project"},
+      "the papers read well": {"owner": "words"}}},
+    "1076": {"claims": "63caaef1e6", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a paper gives a project its start": {"proof": "result", "evidence": [{"key": "radio.joint-paper-start", "expect": {"points": "> 0"}}]},
+      "the project gains 2% of its cost": {"needs": "its points before and after, beside its cost"},
+      "the second reading gives nothing": {"needs": "a note of a second reading"},
+      "with other research in hand it gives nothing, and waits": {"needs": "a note of it waiting"}}},
+    "1077": {"claims": "781cdd2f6e", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "papers are in the folder": {"proof": "figure", "evidence": [{"key": "radio.joint-folder", "must": {"papers": ">= 1"}}]},
+      "papers are taken out": {"proof": "result", "evidence": [{"key": "radio.joint-paper-out", "expect": {"papers": "> 0"}}]},
+      "every paper comes out whole, and back on the shelf if there is room": {"needs": "each paper read before and after"},
+      "an empty folder is gone": {"needs": "a check of empty folders"},
+      "the window is easy to follow": {"owner": "feel"}}},
     "1078": ["radio.joint-paper-brought"],
     "1079": ["radio.joint-folder-read"],
     "1080": {"parts": {
@@ -2331,7 +2584,11 @@
       "a radar log kept": [{"key": "radio.joint-ask-done", "variant": "PhobosRadio_AskRadar"}],
       "a log of the HF bands kept": [{"key": "radio.joint-ask-done", "variant": "PhobosRadio_AskSoundings"}]
     }},
-    "1081": [{"key": "radio.joint-ask-done", "variant": "PhobosRadio_AskPicture"}],
+    "1081": {"claims": "fa61b90448", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the picture asked for is taken": {"proof": "result", "evidence": [{"key": "radio.joint-ask-done", "variant": "PhobosRadio_AskPicture"}]},
+      "it names one real thing of yours": {"needs": "the thing read back"},
+      "an animal does not make them chase it for long": {"needs": "how long the walk took"},
+      "the asking reads well": {"owner": "words"}}},
     "1082": {"parts": {
       "from a caravan": [{"key": "radio.joint-samples", "variant": "caravan", "expect": {"count": "> 0"}}],
       "as a gift": [{"key": "radio.joint-samples", "variant": "gift", "expect": {"count": "> 0"}}]
@@ -2340,7 +2597,10 @@
       "bench work instead": ["radio.joint-ask-instead"],
       "said no": [{"key": "radio.joint-ask-refused", "expect": {"goodwill": "> 0"}}]
     }},
-    "1084": ["radio.joint-thanked"],
+    "1084": {"claims": "b23dad021c", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a letter thanks you for what you sent": {"proof": "result", "evidence": ["radio.joint-thanked"]},
+      "it names who did it, or what the sky did, rightly": {"needs": "the name beside the record"},
+      "it reads as one letter": {"owner": "words"}}},
     "1085": [{"key": "radio.joint-helper", "expect": {"levels": "> 0"}}],
     "1125": {"parts": {
       "begun with an elder": ["radio.joint-elder"],
@@ -2365,7 +2625,12 @@
       "left unanswered": [{"key": "radio.joint-offer", "variant": "lapsed"}]
     }},
     "1152": ["radio.joint-lesson"],
-    "1187": [{"key": "radio.joint-net", "expect": {"towns": ">= 2"}}],
+    "1187": {"claims": "d6fb711877", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the weekly net is held with its towns": {"proof": "result", "evidence": [{"key": "radio.joint-net", "expect": {"towns": ">= 2"}}]},
+      "at 21:00": {"needs": "the hour, in the note"},
+      "one town opens it and the same one closes it, each taking its turn": {"needs": "the order of the turns"},
+      "whoever listened gains a little Intellectual": {"needs": "the skill read before and after"},
+      "the lines read well, fit the researcher and do not repeat": {"owner": "words"}}},
     "1188": {"parts": {
       "a town asked": [{"key": "radio.joint-net", "variant": "asked"}],
       "begun in time": [{"key": "radio.joint-net-taken", "variant": "asked"}]
@@ -2389,10 +2654,15 @@
       "they asked": [{"key": "radio.joint-quiet", "variant": "asked", "expect": {"days": "> 0"}}],
       "they closed the file": [{"key": "radio.joint-quiet", "variant": "closed"}]
     }},
-    "1064": {"parts": {"a door standing by": [{"key": "radio.machine-standby", "variant": "Mostly"}],
-      "a bench with nobody at it": [{"key": "radio.machine-standby", "variant": "Unattended"}],
-      "a turret with no target": [{"key": "radio.machine-standby", "variant": "NoTarget"}],
-      "a worn machine": ["radio.machine-worn"]}},
+    "1064": {"claims": "b8c27a6cdb", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a door stands by": {"proof": "result", "evidence": [{"key": "radio.machine-standby", "variant": "Mostly"}]},
+      "a bench with nobody at it stands by": {"proof": "result", "evidence": [{"key": "radio.machine-standby", "variant": "Unattended"}]},
+      "a turret with no target stands by": {"proof": "result", "evidence": [{"key": "radio.machine-standby", "variant": "NoTarget"}]},
+      "a worn machine is louder": {"proof": "result", "evidence": ["radio.machine-worn"]},
+      "the bench in use is louder": {"needs": "its level in use beside its level standing by"},
+      "repairing takes the wear's noise away": {"needs": "its level after the repair"},
+      "the game does not slow": {"needs": "the noise's cost, measured"},
+      "no machine's noise looks badly wrong, and links are not too easy": {"owner": "words"}}},
     "1063": [{"key": "radio.coax-replaced"}],
     "1062": [{"key": "framework.upgraded-moved", "variant": "PhobosRadio_BaseStation"}, {"key": "framework.upgraded-moved", "variant": "PhobosRadio_RadioTerminal"},
       {"key": "framework.upgraded-moved", "variant": "PhobosRadio_HfStation"}],
@@ -2401,24 +2671,40 @@
     "1133": [{"key": "radio.sky-standing", "variant": "manpack"}],
     "1134": [{"key": "radio.sky-standing", "variant": "beam"}],
     "1135": [{"key": "radio.sky-road", "variant": "dome"}],
-    "1136": [{"key": "vehicles.fitting-picture", "variant": "PhobosFitting_SatelliteDome"}],
+    "1136": {"claims": "c4c00229ba", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the dome is drawn on a vehicle": {"proof": "result", "evidence": [{"key": "vehicles.fitting-picture", "variant": "PhobosFitting_SatelliteDome"}]},
+      "taken off, it goes": {"needs": "a check of the picture after it is taken off"},
+      "its size and place on each vehicle": {"owner": "look"}}},
     "1161": {"parts": {
       "it follows a satellite": [{"key": "radio.sky-mount", "detail": "satellite dish*"}],
       "a link through it": [{"key": "radio.sky-antenna", "variant": "Even", "detail": "satellite dish*", "expect": {"marginDb": "> 0"}}]
     }},
     "1162": [{"key": "radio.sky-mount", "variant": "bounce"}],
-    "1138": [{"key": "framework.turning-part", "expect": {"largestStepDegrees": "0.001..12"}}],
+    "1138": {"claims": "d4d012ab1c", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "what turns moves in small steps": {"proof": "result", "evidence": [{"key": "framework.turning-part", "expect": {"largestStepDegrees": "0.001..12"}}]},
+      "at about the same pace at every speed": {"needs": "the pace by game speed"},
+      "paused or switched off, it stands still": {"needs": "the angle read twice while paused"},
+      "nothing turns too slowly or too fast": {"owner": "feel"}}},
     "1087": [{"key": "radio.sky-antenna", "variant": "Domed", "detail": "large sky antenna*", "expect": {"marginDb": "> 0"}}],
     "1088": {"parts": {
       "it follows a satellite": [{"key": "radio.sky-mount", "detail": "heavy tracking beam*"}],
       "a link through it": [{"key": "radio.sky-antenna", "variant": "Even", "detail": "heavy tracking beam*", "expect": {"marginDb": "> 0"}}]
     }},
-    "1058": {"parts": {
-      "followed one that passes": [{"key": "radio.sky-mount", "variant": "passing"}],
-      "rested on one that stands still": [{"key": "radio.sky-mount", "variant": "geostationary"}]
-    }},
-    "1059": [{"key": "radio.upright-overhead", "expect": {"lossDb": ">= 3"}}],
-    "1060": [{"key": "radio.sky-antenna", "expect": {"preampDb": "> 0"}}],
+    "1058": {"claims": "86a16f15e3", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "it is aimed at one that passes": {"proof": "result", "evidence": [{"key": "radio.sky-mount", "variant": "passing"}]},
+      "it is rested on one that stands still": {"proof": "result", "evidence": [{"key": "radio.sky-mount", "variant": "geostationary"}]},
+      "with no power it stands still and says why": {"needs": "a note as it loses power"},
+      "it turns and tilts smoothly, and looks right from every side": {"owner": "look"}}},
+    "1059": {"claims": "cd81778a2e", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "overhead, an upright antenna loses 3 dB or more": {"proof": "result", "evidence": [{"key": "radio.upright-overhead", "expect": {"lossDb": ">= 3"}}]},
+      "low in the sky it loses less": {"needs": "the loss beside the satellite's height, small ones too"},
+      "a geostationary satellite is out of reach": {"needs": "a note of that link refused for it"},
+      "on One speed both are as they were": {"needs": "a note with that setting"},
+      "the reason says the antenna looks along the ground": {"owner": "words"}}},
+    "1060": {"claims": "6e0ac2fe90", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a sky antenna hears better for its preamplifier": {"proof": "result", "evidence": [{"key": "radio.sky-antenna", "expect": {"preampDb": "> 0"}}]},
+      "clearly better on 70 cm and a little on 2 m": {"needs": "the gain by band, in the note"},
+      "what the satellite hears of you is the same": {"needs": "the way up read with and without it"}}},
     "1061": [{"key": "radio.bounce-town-beam", "expect": {"marginDb": "> 0"}}],
     "1050": {"parts": {
       "a letter there": [{"key": "radio.home-data", "variant": "PhobosRadio_HomeLetter"}],
@@ -2492,10 +2778,14 @@
       "its way drawn on the world map": ["radio.data-way-drawn"]
     }},
     "1176": [{"key": "radio.sstv-data", "variant": "relays", "expect": {"ticks": "241..624"}}],
-    "1177": [{"key": "radio.radar-as-data", "expect": {"bps": ">= 100"}}],
+    "1177": {"claims": "90497d5964", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "another colony's picture comes at the speed of its data line": {"proof": "result", "evidence": [{"key": "radio.radar-as-data", "expect": {"bps": ">= 100"}}]},
+      "the scope says every minute or less, and about every 3 minutes over speech only": {"needs": "the time between pictures, both ways"}}},
     "1178": [{"key": "radio.mail-radio", "variant": "PhobosRadio_MailLetter"}, {"key": "radio.mail-radio", "variant": "PhobosRadio_MailPicture"},
       {"key": "radio.mail-radio", "variant": "PhobosRadio_MailBook"}],
-    "1181": [{"key": "radio.advice-words", "expect": {"words": "0.5..0.99", "pace": "0.5..0.77"}}],
+    "1181": {"claims": "45b64bd8ac", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "advice over a weak line lifts less and works slower": {"proof": "result", "evidence": [{"key": "radio.advice-words", "expect": {"words": "0.5..0.99", "pace": "0.5..0.77"}}]},
+      "the lift is under half the gap": {"needs": "the lift beside the gap"}}},
     "1196": {"parts": {
       "a mast or post is set up": [{"key": "radio.ground-station"}],
       "mail crosses by it": [{"key": "radio.ground-station-mail", "expect": {"links": "1..12"}}]
@@ -2533,17 +2823,29 @@
       "the dish opened": [{"key": "radio.satellite-dish", "variant": "opened"}]
     }},
     "1213": [{"key": "radio.sky-road", "variant": "flat"}],
-    "1215": {"parts": {
-      "one waits with the lamp": [{"key": "framework.mail-told", "variant": "Lamp"}],
-      "one comes as a letter at the side": [{"key": "framework.mail-told", "variant": "Letter"}],
-      "one opens by itself": [{"key": "framework.mail-told", "variant": "PopUp"}]
-    }},
-    "1216": ["radio.mail-lamp"],
-    "1217": {"parts": {
-      "read, having come by satellite": [{"key": "radio.mail-read", "variant": "high", "expect": {"marks": ">= 3"}}],
-      "read, having come by the ground": [{"key": "radio.mail-read", "variant": "ground", "expect": {"marks": ">= 2"}}]
-    }},
-    "1218": ["radio.mail-map"],
+    "1215": {"claims": "006eeb09c6", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a routine letter waits with the lamp": {"proof": "result", "evidence": [{"key": "framework.mail-told", "variant": "Lamp"}]},
+      "a priority letter comes at the side": {"proof": "result", "evidence": [{"key": "framework.mail-told", "variant": "Letter"}]},
+      "an immediate one opens the mail by itself": {"proof": "result", "evidence": [{"key": "framework.mail-told", "variant": "PopUp"}]},
+      "a flash pauses the game if your own options would": {"needs": "whether it paused beside the option"},
+      "a stranger's is marked, and only lights the lamp": {"needs": "a note of a stranger's letter"},
+      "the paper-coloured letter at the side": {"owner": "look"}}},
+    "1216": {"claims": "3c13f37dab", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the lamp is lit for unread mail": {"proof": "result", "evidence": ["radio.mail-lamp"]},
+      "dark with no power, and still while paused": {"needs": "a note as it goes dark, and why"},
+      "all read, the lamp and the alert both go": {"needs": "a note as both go"},
+      "where the lamp sits on each station": {"owner": "look"}}},
+    "1217": {"claims": "6e466d9978", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "one that came by satellite is read, with its postmarks": {"proof": "result", "evidence": [{"key": "radio.mail-read", "variant": "high", "expect": {"marks": ">= 3"}}]},
+      "one that came by the ground is read, with its postmarks": {"proof": "result", "evidence": [{"key": "radio.mail-read", "variant": "ground", "expect": {"marks": ">= 2"}}]},
+      "How it came is the way it really went": {"needs": "the postmarks beside the way the letter took"},
+      "the stamp and postmarks, at any interface size": {"owner": "look"}}},
+    "1218": {"claims": "83175399bf", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the map is painted": {"proof": "result", "evidence": ["radio.mail-map"]},
+      "it appears within a second or so of opening": {"needs": "the time from opening to painted"},
+      "a town clicked opens Write with it picked": {"needs": "a note as it is clicked"},
+      "land, sea, night, homes, and what is under way": {"owner": "look"},
+      "the game does not stutter as the window opens": {"owner": "feel"}}},
     "1219": {"parts": {
       "something done with a letter": [{"key": "radio.mail-action", "variant": "PhobosRadio_Letter"}],
       "something done with a picture": [{"key": "radio.mail-action", "variant": "PhobosRadio_Picture"}]
@@ -2643,8 +2945,12 @@
       "a child asks alone": [{"key": "radio.ship-talk", "variant": "alone"}],
       "others listen": [{"key": "radio.ship-talk", "variant": "together", "expect": {"listeners": ">= 1"}}]
     }},
-    "1193": [{"key": "radio.faint-home", "expect": {"marginDb": "0..6"}}],
-    "1195": [{"key": "radio.urgent-lost", "expect": {"marginDb": "0..14"}}],
+    "1193": {"claims": "79f9bba522", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a convoy's way home is faint and still in touch": {"proof": "result", "evidence": [{"key": "radio.faint-home", "expect": {"marginDb": "0..6"}}]},
+      "the pane says how many words in 100 get through": {"needs": "the number shown beside the margin"}}},
+    "1195": {"claims": "2b753ffebc", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a call reaches home with its detail lost": {"proof": "result", "evidence": [{"key": "radio.urgent-lost", "expect": {"marginDb": "0..14"}}]},
+      "the line says who called but not what is wrong, or not on which side": {"needs": "the line's words, in the note"}}},
     "1182": [{"key": "radio.faint-call", "expect": {"marginDb": "0..6", "words": "0.8..0.96"}}],
     "1179": [{"key": "radio.mail-radio", "variant": "PhobosRadio_MailResearch"}],
     "1171": [{"key": "radio.radar-age", "expect": {"everyTicks": "31..2500"}}],
@@ -2669,9 +2975,18 @@
       "a burned throat": ["medical.animal-airway"],
       "a tightening limb": ["medical.animal-eschar"]
     }},
-    "984": {"parts": {"an insect chokes": ["medical.insect-in-smoke"]}},
-    "985": {"parts": {"a place near a fire is refused": ["vehicles.vaw-fire-parking"],
-      "a trip is sent elsewhere": ["vehicles.vaw-fire-redirected"]}},
+    "984": {"claims": "077cb60e6e", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "an insect chokes in smoke": {"proof": "result", "evidence": ["medical.insect-in-smoke"]},
+      "they weaken, and can die of it in about an hour or more": {"needs": "the time from the first smoke to a death"},
+      "they stay by the hive": {"needs": "where they are when they choke"},
+      "mechanoids in smoke get nothing": {"needs": "a check of mechanoids with it"},
+      "no red error": {"proof": "clean"}}},
+    "985": {"claims": "82177b1d65", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a place near a fire is refused": {"proof": "result", "evidence": ["vehicles.vaw-fire-parking"]},
+      "a trip is sent elsewhere": {"proof": "result", "evidence": ["vehicles.vaw-fire-redirected"]},
+      "it stops at least about ten cells from the flames": {"needs": "the distance to the nearest fire as it stops"},
+      "with no clear place they walk": {"needs": "a note as they set off on foot"},
+      "no red error": {"proof": "clean"}}},
     "980": {"parts": {"a far helper leaves a patient to someone nearer": ["medical.nearest-left"],
       "the nearer helper is called off ordinary work": ["medical.nearest-called"]}},
     "979": {"parts": {"a card's back shows real km": ["radio.qsl-card-km"],
@@ -2808,7 +3123,12 @@
     "107": {"parts": {"hitching a set-up bowser refused": ["vehicles.hitch.refused-set-up"], "setting up a hitched bowser refused": [{"key": "vehicles.set-up-refused", "variant": "towed"}]}},
     "81": {"parts": {"set up refused without crew or engine": [{"key": "vehicles.set-up-refused", "variant": "no-crew"}, {"key": "vehicles.set-up-refused", "variant": "engine-off"}], "keeps feeding with nobody aboard": [{"key": "vehicles.generator-set.feeding", "variant": "unattended"}], "stops when dry": [{"key": "vehicles.generator-set.stopped-dry"}]}},
     "72": {"parts": {"moves on the battery": [{"key": "vehicles.battery-drive", "variant": "moving"}], "stops, or the engine takes over, when flat": [{"key": "vehicles.battery-drive", "variant": "flat-stopped"}, {"key": "vehicles.battery-drive", "variant": "engine"}]}},
-    "36": {"parts": {"a part fitted at the rig comes back near 60%": [{"key": "vehicles.part-replaced-at-rig", "expect": {"share": "0.59..0.61"}}]}},
+    "36": {"claims": "454cc49040", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the part fitted at the rig comes back near 60%": {"proof": "figure", "evidence": [{"key": "vehicles.part-replaced-at-rig", "must": {"share": "0.59..0.61"}}]},
+      "a letter lists every part, tune, reading and fault": {"needs": "a note as the letter is sent, with how much it lists"},
+      "the other part comes back at 25%": {"needs": "the field repair's note read here beside the rig's"},
+      "the bench works 15% faster with the pit linked": {"needs": "the bench's work speed read back with the pit linked"},
+      "its placing shows the link": {"owner": "look"}}},
     "35": {"parts": {"worn tread bogs sooner in mud": ["vehicles.tread-grip"]}},
     "20": {"parts": {"a set-up truck refuses a move order": ["vehicles.move-refused-set-up"]}},
     "18": {"parts": {"overdrive drops out by itself": [{"key": "vehicles.overdrive-stopped", "variant": "worn"}, {"key": "vehicles.overdrive-stopped", "variant": "hot"}]}},
@@ -2851,11 +3171,13 @@
       "they climb out when someone comes near": [{"key": "vehicles.base-defenders-out", "variant": "near"}],
       "they climb out when the truck is hit": [{"key": "vehicles.base-defenders-out", "variant": "hit"}]
     }},
-    "523": {"parts": {
-      "a visit's line in the logbook": [{"key": "vehicles.logbook", "variant": "PhobosLog_VisitRadio"}, {"key": "vehicles.logbook", "variant": "PhobosLog_VisitHotbox"}, {"key": "vehicles.logbook", "variant": "PhobosLog_VisitNap"}],
-      "food from the fridge first": [{"key": "vehicles.visit-food", "variant": "chilled"}],
-      "riders chat aboard": ["vehicles.visit-chat"]
-    }},
+    "523": {"claims": "3dcf537e22", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a visit is written in the logbook": {"proof": "result", "evidence": [{"key": "vehicles.logbook", "variant": "PhobosLog_VisitRadio"}, {"key": "vehicles.logbook", "variant": "PhobosLog_VisitHotbox"}, {"key": "vehicles.logbook", "variant": "PhobosLog_VisitNap"}]},
+      "chilled food is taken from the fridge": {"proof": "result", "evidence": [{"key": "vehicles.visit-food", "variant": "chilled"}]},
+      "riders chat aboard": {"proof": "result", "evidence": ["vehicles.visit-chat"]},
+      "the logbook has one line a day for each kind of visit": {"needs": "a count of a day's lines by kind"},
+      "the fridge's stack is taken before others": {"needs": "what else was in reach"},
+      "the chat gives the game's own memories, and no sleeper chats": {"needs": "the memory read back, and whether both were awake"}}},
     "522": {"parts": {
       "a visitor climbs out to make room for a boarding order": [{"key": "vehicles.visit-end", "variant": "PhobosVisit_OutMakeRoom"}]
     }},
@@ -2971,14 +3293,16 @@
       "drawn while open": [{"key": "radio.laptop.drawn"}],
       "shut before flat": [{"key": "radio.laptop.shut"}]
     }},
-    "2163": {"parts": {
-      "Every row shows its times": [{"key": "radio.economy-quadrum"}],
-      "Trade with a town": [{"key": "radio.economy-measured", "variant": "traded"}]
-    }},
-    "2164": {"parts": {
-      "The letter has a line on how times are in the town": [{"key": "radio.economy-heard"}],
-      "the week's market report": [{"key": "radio.economy-report"}]
-    }},
+    "2163": {"claims": "b70bbea15f", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a quadrum is counted": {"proof": "result", "evidence": [{"key": "radio.economy-quadrum"}]},
+      "a trade is counted": {"proof": "result", "evidence": [{"key": "radio.economy-measured", "variant": "traded"}]},
+      "towns you have not heard of are counted at the foot, not shown": {"needs": "the rows beside the towns heard"},
+      "the rows, the graph and its marks": {"owner": "look"}}},
+    "2164": {"claims": "19fc533bed", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a town's times are heard in a letter": {"proof": "result", "evidence": [{"key": "radio.economy-heard"}]},
+      "the week's market report comes": {"proof": "result", "evidence": [{"key": "radio.economy-report"}]},
+      "the times told are the town's own": {"needs": "what is told beside what is so"},
+      "the page says how long ago it was heard": {"needs": "the age shown, in the note"}}},
     "2199": [{"key": "radio.economy-frost"}],
     "2200": [{"key": "radio.almanac-year"}],
     "2201": {"parts": {
@@ -2986,7 +3310,9 @@
       "land": [{"key": "aircraft.destination-added", "variant": "land"}]
     }},
     "2633": [{"key": "aircraft.destination-added", "variant": "beside"}],
-    "2202": [{"key": "aircraft.destination-refused-why"}],
+    "2202": {"claims": "745bd5627d", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a refused place gives its reason": {"proof": "result", "evidence": [{"key": "aircraft.destination-refused-why"}]},
+      "no click is refused with no reason shown": {"needs": "a check of refusals with none"}}},
     "2203": [{"key": "radio.almanac-book"}],
     "2204": [{"key": "radio.almanac-on-air"}],
     "2208": {"parts": {
@@ -2999,7 +3325,10 @@
       "its saving counted": [{"key": "radio.forecast-saved", "variant": "subscriber"}],
       "a wrong forecast counted": [{"key": "radio.forecast-missed"}]
     }},
-    "2217": [{"key": "radio.joint-stretch", "expect": {"part": "< 1", "worth": "> 0"}}],
+    "2217": {"claims": "719676d51b", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a stretch beyond every town is worth part of a round": {"proof": "result", "evidence": [{"key": "radio.joint-stretch", "expect": {"part": "< 1", "worth": "> 0"}}]},
+      "it is offered, and the tooltip says 50%": {"needs": "a note of the offer and the figure shown"},
+      "the notes add about half of a usual round": {"needs": "the points beside a usual round's"}}},
     "2213": [{"key": "framework.held-after-load"}],
     "2214": {"parts": {
       "a warning stage leaves its message to the alert": [{"key": "vehicles.attention-alert"}],
@@ -3045,7 +3374,10 @@
       "back on the air": [{"key": "aircraft.emission-control", "variant": "on"}]
     }},
     "2181": [{"key": "radio.carried-radar-burn-through", "expect": {"metres": ">= 0"}}],
-    "2182": [{"key": "radio.carried-radar-world-rain", "expect": {"mm": "> 0"}}],
+    "2182": {"claims": "00aaaced3a", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the rain beneath is measured on the scope": {"proof": "result", "evidence": [{"key": "radio.carried-radar-world-rain", "expect": {"mm": "> 0"}}]},
+      "none over snow": {"needs": "a note over snow"},
+      "the radar sees less far in heavy rain": {"needs": "the reach beside the rain"}}},
     "2183": [{"key": "framework.setup-wizard", "variant": "preset", "detail": "PhobosSetupQ_FarmingSoilRules*"}],
     "2185": [{"key": "framework.setup-wizard", "variant": "opened", "detail": "new questions or mods"}],
     "2186": {"parts": {
@@ -3249,30 +3581,74 @@
     "857": ["framework.standby-battery.solar"],
     "860": [{"key": "radio.fan-dipole", "variant": "PhobosRadio_Dipole40Flat"}],
     "861": ["radio.digital-reach"],
-    "862": ["radio.digital-faction"],
+    "862": {"claims": "ead333ba29", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a digital-only town is called": {"proof": "result", "evidence": ["radio.digital-faction"]},
+      "the call offers the trader, aid and check-in only": {"needs": "the choices offered, in the note"},
+      "a town voice reaches is called as before": {"needs": "a note of a voice call beside it"},
+      "no red error": {"proof": "clean"}}},
     "863": [{"key": "framework.building-upgrade.fitted", "variant": "PhobosRadio_UpgradeAllModeTransceiver"}],
     "864": ["radio.beacon-monitor"],
     "865": ["radio.rf-in-shack"],
-    "866": [{"key": "radio.operator-ear", "expect": {"shiftDb": "-3..3"}}],
+    "866": {"claims": "528b2ded0a", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "an operator's ear shifts the margin by up to 3 dB": {"proof": "result", "evidence": [{"key": "radio.operator-ear", "expect": {"shiftDb": "-3..3"}}]},
+      "with nobody on watch nothing changes": {"needs": "a note of a link with nobody on watch"},
+      "digital is not changed": {"needs": "a note of a digital link with an operator on watch"},
+      "no red error": {"proof": "clean"}}},
     "880": [{"key": "radio.swr-meter", "variant": "TunedBySet"}],
     "1723": [{"key": "radio.swr-meter", "variant": "AtAntenna"}],
     "1724": [{"key": "radio.swr-meter", "variant": "Matched"}],
     "893": {"parts": {"it turns to the latest call": [{"key": "radio.yagi-turned", "variant": "LatestCall"}],
       "it turns to the weakest call": [{"key": "radio.yagi-turned", "variant": "StrongestNeed"}]}},
-    "894": [{"key": "radio.yagi-gain", "expect": {"gainDbi": "-14..7.5"}}],
+    "894": {"claims": "25409c9f30", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "pointed at it, the link is weighed at the beam's full gain": {"proof": "result", "evidence": [{"key": "radio.yagi-gain", "expect": {"gainDbi": "6.5..10.5"}}]},
+      "turned away, at much less": {"proof": "result", "evidence": [{"key": "radio.yagi-gain", "expect": {"gainDbi": "-16.5..-5"}}]},
+      "the far call may be lost for it": {"needs": "a note of a link lost with the beam turned away"},
+      "calls inside the map and to satellites do not change with where it points": {"needs": "both gains read at two bearings"},
+      "no red error": {"proof": "clean"}}},
     "895": [{"key": "radio.tvi", "expect": {"watts": ">= 100"}}],
     "913": {"parts": {"announced": ["radio.contest-announced"], "contacts made": [{"key": "radio.contest-contact", "expect": {"contacts": ">= 1"}}],
       "placed": [{"key": "radio.contest-result", "expect": {"placing": ">= 1"}}]}},
     "914": {"parts": {"call for help passed on": [{"key": "radio.person-relay", "variant": "help"}], "sighting passed on": [{"key": "radio.person-relay", "variant": "sighting"}]}},
-    "915": [{"key": "radio.regional-net", "expect": {"goodwill": ">= 1"}}],
-    "916": [{"key": "radio.trade-net", "expect": {"settlements": ">= 1"}}],
-    "917": {"parts": {"a guest calls home": [{"key": "radio.guest-call", "expect": {"goodwill": ">= 1"}}], "a prisoner calls their people": [{"key": "radio.prisoner-call", "expect": {"hours": ">= 6"}}]}},
+    "915": {"claims": "d004be0977", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a message is passed on and goodwill rises": {"proof": "result", "evidence": [{"key": "radio.regional-net", "expect": {"goodwill": ">= 1"}}]},
+      "both factions' goodwill is up by 2": {"needs": "both read before and after"},
+      "the two think a little better of each other": {"needs": "their goodwill read before and after"},
+      "a letter asks, and with Answer neighbours ticked none does": {"needs": "a note of how it was agreed"},
+      "no red error": {"proof": "clean"}}},
+    "916": {"claims": "597d6b91da", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "settlements speak on the net": {"proof": "result", "evidence": [{"key": "radio.trade-net", "expect": {"settlements": ">= 1"}}]},
+      "the Log names three goods in plenty and up to three short": {"needs": "the line's goods, in the note"},
+      "with nobody listening the Log says it was missed": {"needs": "a note of a missed net"},
+      "the trader order asks a faction heard on the net first": {"needs": "a note of whom it asked"},
+      "no red error": {"proof": "clean"}}},
+    "917": {"claims": "adc2d6338d", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a guest calls home": {"proof": "result", "evidence": [{"key": "radio.guest-call", "expect": {"goodwill": ">= 1"}}]},
+      "a prisoner calls their people": {"proof": "result", "evidence": [{"key": "radio.prisoner-call", "expect": {"hours": ">= 6"}}]},
+      "the guest's faction gains 1 goodwill and they have the mood": {"needs": "both read back"},
+      "a raid of that faction arrives about when the letter said": {"needs": "the hours from the call to the raid"},
+      "with no repeater, the action says none hears their set": {"needs": "a note of the refusal"},
+      "no red error": {"proof": "clean"}}},
     "918": {"parts": {"a numbers station": [{"key": "radio.strange-signal", "variant": "numbers"}], "a dead band or the dead": [{"key": "radio.strange-signal", "variant": "deadband"}, {"key": "radio.strange-signal", "variant": "thedead"}]}},
     "920": [{"key": "radio.watch-roster"}],
-    "921": {"parts": {"the alarm": ["radio.radar-alarm"], "called on the net": [{"key": "radio.radar-net", "variant": "held"}], "landing called": [{"key": "radio.radar-net", "variant": "landing"}], "memories": ["radio.radar-memories"]}},
-    "922": [{"key": "radio.band-report"}],
+    "921": {"claims": "2b32845914", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the radar gives its alarm": {"proof": "result", "evidence": ["radio.radar-alarm"]},
+      "the contact is called on the net": {"proof": "result", "evidence": [{"key": "radio.radar-net", "variant": "held"}]},
+      "the landing is called": {"proof": "result", "evidence": [{"key": "radio.radar-net", "variant": "landing"}]},
+      "those who heard and those caught unawares are given their memories": {"proof": "result", "evidence": ["radio.radar-memories"]},
+      "the alarm wakes a sleeper": {"needs": "the sleeper read back"},
+      "non-fighters in touch go indoors": {"needs": "a note as they are sent in"},
+      "no red error": {"proof": "clean"}}},
+    "922": {"claims": "4458200c53", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the morning band report is given": {"proof": "result", "evidence": [{"key": "radio.band-report"}]},
+      "nobody listening, nothing": {"needs": "a note of a morning with nobody listening"},
+      "each band's distance and way are what the sky gives": {"needs": "the report beside a link's own weighing that hour"},
+      "no red error": {"proof": "clean"}}},
     "923": ["radio.sick-radio"],
-    "924": [{"key": "radio.campfire", "expect": {"people": ">= 2"}}],
+    "924": {"claims": "9c4c30f73a", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the campfire's listeners are given the memory": {"proof": "result", "evidence": [{"key": "radio.campfire", "expect": {"people": ">= 2"}}]},
+      "each gets it once that night, at +3": {"needs": "the memory's count and mood read back"},
+      "the Log names the caravan": {"needs": "a note of the line"},
+      "no red error": {"proof": "clean"}}},
     "925": {"parts": {"the Elmer": ["radio.elmer"], "a radio hog": ["radio.radio-hog"]}},
     "926": ["radio.last-track"],
     "927": [{"key": "radio.sky-watch", "expect": {"satellites": ">= 1"}}],
@@ -3287,11 +3663,23 @@
     "938": {"parts": {"placed": ["radio.found-placed"], "read": ["radio.found-read"]}},
     "939": {"parts": {"open": ["radio.bounce-open"], "worked": ["radio.bounce-worked"]}},
     "942": {"parts": {"a map shot sent": [{"key": "radio.sstv-swap", "variant": "map shot"}], "a portrait sent": [{"key": "radio.sstv-swap", "variant": "portrait"}]}},
-    "943": ["radio.sstv-friend"],
+    "943": {"claims": "745c25c963", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a friend sends a picture": {"proof": "result", "evidence": ["radio.sstv-friend"]},
+      "it is in the album": {"needs": "the album read back"},
+      "no red error": {"proof": "clean"}}},
     "944": ["radio.sstv-print"],
-    "945": {"parts": {"a pirate station": [{"key": "radio.propaganda", "variant": "pirate"}], "propaganda": [{"key": "radio.propaganda", "variant": "propaganda"}]}},
+    "945": {"claims": "51db3ceb9e", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a pirate station is on the air": {"proof": "result", "evidence": [{"key": "radio.propaganda", "variant": "pirate"}]},
+      "a station of another ideoligion is on the air": {"proof": "result", "evidence": [{"key": "radio.propaganda", "variant": "propaganda"}]},
+      "those who heard lose certainty, and those jammed do not": {"needs": "certainty read before and after, for both"},
+      "the message counts who heard and who was spared": {"needs": "the counts beside the people"},
+      "no red error": {"proof": "clean"}}},
     "946": [{"key": "radio.propaganda", "variant": "countered"}],
-    "1025": [{"key": "radio.data-speed", "expect": {"sendingBps": "> 0"}}],
+    "1025": {"claims": "ee08c6bdd2", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a data speed is worked out for the sheet": {"proof": "result", "evidence": [{"key": "radio.data-speed", "expect": {"sendingBps": "> 0"}}]},
+      "1.2 kbit/s by hand-held, faster with a modem, slower farther out": {"needs": "the speed beside the radio, modem and distance"},
+      "a voice satellite or relay mast says none, and why": {"needs": "a note of a link that carries no data"},
+      "no red error": {"proof": "clean"}}},
     "1026": {"parts": {"as clear as the signal": [{"key": "radio.data-speed", "variant": "Shannon"}], "in steps": [{"key": "radio.data-speed", "variant": "Steps"}], "one speed": [{"key": "radio.data-speed", "variant": "Fixed"}]}},
     "1027": {"parts": {
       "the mail satellite launched": [{"key": "radio.satellite-kind", "variant": "mail"}],
@@ -3331,10 +3719,14 @@
     "962": ["vehicles.errand-on-battery"],
     "947": {"parts": {"found": ["radio.propaganda-fixed"], "silenced": ["radio.propaganda-silenced"]}},
     "912": {"parts": {"announced": ["radio.expedition-announced"], "worked through the pile-up": ["radio.expedition-worked"]}},
-    "897": {"parts": {"the chain is chosen": ["radio.beacon-chain"],
-      "beacons heard with their steps": [{"key": "radio.beacon-steps", "expect": {"weakestWatts": "0.1..100"}}],
-      "a beacon logged": ["radio.beacon-logged"],
-      "marked on the world map": ["radio.beacon-marks"]}},
+    "897": {"claims": "596bd35544", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the chain is chosen": {"proof": "result", "evidence": ["radio.beacon-chain"]},
+      "a beacon is heard, with its weakest step": {"proof": "result", "evidence": [{"key": "radio.beacon-steps", "expect": {"weakestWatts": "0.1..100"}}]},
+      "a beacon is logged the first time": {"proof": "result", "evidence": ["radio.beacon-logged"]},
+      "beacons are marked on the world map": {"proof": "result", "evidence": ["radio.beacon-marks"]},
+      "the steps heard change with the hours": {"needs": "one beacon's step at two hours"},
+      "the rings in band colours, wider for weaker dashes": {"owner": "look"},
+      "no red error": {"proof": "clean"}}},
     "867": {"parts": {"home by HF voice": [{"key": "radio.vehicle-hf-reach", "variant": "voice"}],
       "home by Morse on HF": [{"key": "radio.vehicle-hf-reach", "variant": "morse"}],
       "home by digital on HF": [{"key": "radio.vehicle-hf-reach", "variant": "digital"}]}},
@@ -3366,14 +3758,18 @@
       "a lost friend is mourned": ["radio.friend-lost"]}},
     "656": {"parts": {"a repair at home": [{"key": "radio.advice", "variant": "PhobosVehicleRepair-faction"}],
       "a repair from a convoy": [{"key": "radio.advice", "variant": "PhobosVehicleRepair-faction-road"}]}},
-    "665": {"parts": {"a hand-held squelches as it comes into touch": [{"key": "radio.engage-squelch", "variant": "handheld"}],
-      "a vehicle squelches as it comes into touch": [{"key": "radio.engage-squelch", "variant": "vehicle"}],
-      "a base station squelches as it comes into use": [{"key": "radio.engage-squelch", "variant": "station"}],
-      "a station's knob turns as it moves a radio": ["radio.channel-knob"],
-      "a repeater station's courtesy tail": ["radio.repeater-courtesy"],
-      "a coax run screws home": ["framework.sound-on-built"],
-      "a radio kit screws home as it is fitted": ["vehicles.fitted-sound"],
-      "a remote link locks and is lost": [{"key": "vehicles.remote-link-sound", "variant": "lock"}, {"key": "vehicles.remote-link-sound", "variant": "lost"}]}},
+    "665": {"claims": "d45ab93b74", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a hand-held squelches as it comes into touch": {"proof": "result", "evidence": [{"key": "radio.engage-squelch", "variant": "handheld"}]},
+      "a vehicle squelches as it comes into touch": {"proof": "result", "evidence": [{"key": "radio.engage-squelch", "variant": "vehicle"}]},
+      "the base station squelches as it comes into use": {"proof": "result", "evidence": [{"key": "radio.engage-squelch", "variant": "station"}]},
+      "the station's knob clicks as it moves a radio": {"proof": "result", "evidence": ["radio.channel-knob"]},
+      "the repeater sends its courtesy tail": {"proof": "result", "evidence": ["radio.repeater-courtesy"]},
+      "a coax piece screws home": {"proof": "result", "evidence": ["framework.sound-on-built"]},
+      "a radio kit screws home": {"proof": "result", "evidence": ["vehicles.fitted-sound"]},
+      "a remote link's lock and loss are heard": {"proof": "result", "evidence": [{"key": "vehicles.remote-link-sound", "variant": "lock"}, {"key": "vehicles.remote-link-sound", "variant": "lost"}]},
+      "stepping out and back does not squelch again for a while": {"needs": "the time since the last one for the same radio"},
+      "loading a save plays none of them": {"needs": "a count of them in the first moments after loading"},
+      "all quiet, none startling, each fits what it is for": {"owner": "sound"}}},
     "666": ["vehicles.sling-hover-thing"],
     "667": ["radio.cross-band-serving"],
     "668": {"parts": {"it lifts at a stop": [{"key": "aircraft.round-sling", "variant": "lift"}],
@@ -3382,18 +3778,35 @@
       "a deep-cycle battery keeps the charge, not the share": [{"key": "vehicles.amount-kept", "variant": "batteryAmpHours", "expect": {"after": "> 0"}}]}},
     "672": {"parts": {"a worn battery says so": [{"key": "vehicles.stage.houseCapacity", "variant": "worn"}],
       "a worn battery moved keeps its wear": [{"key": "vehicles.kit-health.fitted", "variant": "PhobosFitting_HouseBattery", "expect": {"health": "< 1", "kitsRead": "> 0"}}]}},
-    "673": {"parts": {"the panel charges a house battery": [{"key": "vehicles.solar-charging", "variant": "house", "expect": {"amps": "> 0"}}],
-      "without one, the starting battery": [{"key": "vehicles.solar-charging", "variant": "starting", "expect": {"amps": "> 0"}}]}},
+    "673": {"claims": "e22c37bdd6", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the panel charges the house battery": {"proof": "result", "evidence": [{"key": "vehicles.solar-charging", "variant": "house", "expect": {"amps": "> 0"}}]},
+      "without one, the panel charges the starting battery": {"proof": "result", "evidence": [{"key": "vehicles.solar-charging", "variant": "starting", "expect": {"amps": "> 0"}}]},
+      "nothing at night, under a roof or with the engine running": {"needs": "a note of the panel giving nothing, and why"},
+      "less under cloud or a low sun": {"needs": "the amps beside the light"},
+      "a lithium battery takes nothing below freezing": {"needs": "a note as it refuses"},
+      "both batteries never charge at once": {"needs": "both read together"}}},
     "670": {"parts": {"a uca, which cannot haul, brings a fitting's supplies": [{"key": "vehicles.builders-bring-supplies", "variant": "non-hauler"}]}},
     "675": [{"key": "aircraft.round-sling", "variant": "collect"}],
     "676": {"parts": {"worn out": [{"key": "radio.relay-mast-lost", "variant": "worn"}],
       "raided": [{"key": "radio.relay-mast-lost", "variant": "raided"}],
       "serviced": [{"key": "radio.relay-mast-lost", "variant": "serviced"}]}},
-    "677": ["radio.reach-drawn"],
+    "677": {"claims": "0ca4c09c6f", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the reach is drawn on the world map": {"proof": "result", "evidence": ["radio.reach-drawn"]},
+      "the ring is wider on a hill": {"needs": "the ring's size beside the ground's height"},
+      "nothing is drawn when nothing is selected": {"needs": "a check of what is drawn"},
+      "the chain home shows hop by hop, the weakest in amber": {"owner": "look"}}},
     "699": ["radio.terrain-blocked"],
-    "700": ["radio.world-cover"],
+    "700": {"claims": "59a33b49f3", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the coverage is counted and painted on the world map": {"proof": "result", "evidence": ["radio.world-cover"]},
+      "a convoy on a bright tile is in reach and one on a dark tile is not": {"needs": "the painted tile beside the convoy's real link"},
+      "the mast-up picture reaches further": {"needs": "the tiles in reach with the mast up and down"},
+      "the game runs as before": {"needs": "the drawing's cost, measured"},
+      "bright near the colony, dark red where too weak, darker behind a range": {"owner": "look"}}},
     "701": [{"key": "radio.world-cover-network", "variant": "PhobosRadioCover_Vehicle"}],
-    "712": ["radio.world-link-sheet"],
+    "712": {"claims": "a2c34dc177", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the window opens on a path": {"proof": "result", "evidence": ["radio.world-link-sheet"]},
+      "the words name the ground that decides and how far off it is": {"needs": "the ground named beside the path's own"},
+      "hills as columns, the line between the aerials, and the deciding ground in orange": {"owner": "look"}}},
     "720": {"parts": {"sits on a chair at the desk": [{"key": "radio.desk-seat", "variant": "chair"}],
       "stands with no chair": [{"key": "radio.desk-seat", "variant": "standing"}]}},
     "721": ["radio.desk-call-busy"],
@@ -3411,18 +3824,34 @@
     "727": {"parts": {"arrives hurt": [{"key": "radio.trader-ambushed", "variant": "hurt"}],
       "lost": [{"key": "radio.trader-ambushed", "variant": "lost"}]}},
     "728": ["radio.raid-warning"],
-    "729": ["radio.contact-arcs"],
+    "729": {"claims": "47b04a3cd4", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "lines are drawn to the settlements in reach": {"proof": "result", "evidence": ["radio.contact-arcs"]},
+      "a line to each settlement the logbook lists": {"needs": "the lines counted beside the list"},
+      "they go when something else is selected": {"needs": "a check of what is drawn"},
+      "the arcs in the lines' colours": {"owner": "look"}}},
     "730": ["radio.radiotalk-at-station"],
     "731": [{"key": "radio.faction-call", "variant": "dispatch"}],
     "749": [{"key": "radio.qsl-card-drawn"}],
-    "750": [{"key": "radio.qsl-card-front"}],
+    "750": {"claims": "64e0bce516", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a card's front is painted": {"proof": "result", "evidence": [{"key": "radio.qsl-card-front"}]},
+      "each picture is painted once": {"needs": "how often one card was painted"},
+      "the sender's home at the hour of the contact, and the turned card's back": {"owner": "look"}}},
     "764": [{"key": "radio.qsl-card-band"}],
     "781": ["radio.hf-skywave"],
     "782": ["radio.console-needs-reach"],
-    "783": ["radio.hf-mast"],
+    "783": {"claims": "1c24c7e833", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a dipole is drawn on its mast": {"proof": "result", "evidence": ["radio.hf-mast"]},
+      "a higher dipole reaches far places better and near ones less": {"needs": "both reaches before and after"},
+      "the map does not slow where several stand": {"needs": "the drawing's cost, measured"},
+      "each stands right on its pole, mast or tower, its wires from the tops": {"owner": "look"}}},
     "788": ["radio.carried-handheld"],
     "796": ["framework.raid-hold-once"],
-    "808": ["radio.radar-scope", "radio.radar-contact"],
+    "808": {"claims": "2cdbe9788f", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the scope is opened": {"proof": "result", "evidence": ["radio.radar-scope"]},
+      "a contact in reach is found": {"proof": "result", "evidence": ["radio.radar-contact"]},
+      "under a roof the radar sees nothing, says so, and the alert names it": {"needs": "a note as a roof blinds it"},
+      "the map does not slow while the scope is open": {"needs": "the scope's cost, measured"},
+      "the antenna turns, and the scope sweeps with its rings and diamonds": {"owner": "look"}}},
     "809": {"parts": {
       "a drop raid held": [{"key": "radio.radar-hold", "variant": "drop"}],
       "an air raid held": [{"key": "radio.radar-hold", "variant": "air"}]
@@ -3442,15 +3871,36 @@
     "848": ["radio.sam-raid-turned-back"],
     "882": ["radio.orbit-found"],
     "881": {"parts": {"the game's own turrets": [{"key": "radio.radar-gun", "variant": "game"}], "Combat Extended's turrets": [{"key": "radio.radar-gun", "variant": "Combat Extended"}]}},
-    "814": [{"key": "radio.jam-pod", "variant": "over a map"}],
+    "814": {"claims": "aa76013bcb", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a pod jams over a map": {"proof": "result", "evidence": [{"key": "radio.jam-pod", "variant": "over a map"}]},
+      "off or landed, it does nothing": {"needs": "a note as it stops, and why"},
+      "hand-helds near it read jamming drowns the signal": {"needs": "the reason shown, in the note"},
+      "no HF band is touched": {"needs": "the bands jammed, in the note"},
+      "the picture changes only now and then as she crosses": {"needs": "the time between paintings"}}},
     "815": {"parts": {"radios": [{"key": "vehicles.aircraft-jam-choice", "variant": "Radios"}], "both": [{"key": "vehicles.aircraft-jam-choice", "variant": "Both"}]}},
     "816": {"parts": {"a jammed end": [{"key": "radio.jamming-world", "variant": "near end"}, {"key": "radio.jamming-world", "variant": "far end"}], "a pod overhead": [{"key": "radio.jam-pod", "variant": "holding"}, {"key": "radio.jam-pod", "variant": "transit"}]}},
     "784": ["radio.qsl-card-area"],
     "905": ["vehicles.trailer-arrival-room"],
     "904": {"parts": {"the engines run at a halt": [{"key": "vehicles.caravan-run-engines", "variant": "on"}], "the convoy sets off by itself": [{"key": "vehicles.caravan-run-engines", "variant": "set-off"}]}},
-    "903": {"parts": {"the button stays, greyed out with the kit's reason": [{"key": "vehicles.remote-why", "variant": "kit"}], "the inspect text names the missing link": [{"key": "vehicles.remote-why", "variant": "link"}], "a draft refused with the reason": [{"key": "vehicles.remote-why", "variant": "draft"}]}},
+    "903": {"claims": "1056fa1f8b", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the kit's own fault is given as the reason": {"proof": "result", "evidence": [{"key": "vehicles.remote-why", "variant": "kit"}]},
+      "the missing link is named as the reason": {"proof": "result", "evidence": [{"key": "vehicles.remote-why", "variant": "link"}]},
+      "a draft is refused with the reason": {"proof": "result", "evidence": [{"key": "vehicles.remote-why", "variant": "draft"}]},
+      "the reason given is the true one": {"needs": "the reason beside the state read back"},
+      "with an operator it drafts and drives": {"needs": "a note as it drives"},
+      "the button stays greyed and never flickers": {"owner": "look"}}},
     "911": [{"key": "radio.colony-noise-world", "variant": "hf"}],
-    "902": {"parts": {"a named machine": [{"key": "radio.machine-noise", "variant": "named"}], "a machine judged by what it does": [{"key": "radio.machine-noise", "variant": "function"}], "a machine judged by its build menu": [{"key": "radio.machine-noise", "variant": "group"}], "a stray by its power": [{"key": "radio.machine-noise", "variant": "stray"}], "machines close together counted as one": ["radio.machine-noise-merged"]}},
+    "902": {"claims": "7c8c47cc94", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a named machine makes its noise": {"proof": "result", "evidence": [{"key": "radio.machine-noise", "variant": "named"}]},
+      "a machine is judged by what it does": {"proof": "result", "evidence": [{"key": "radio.machine-noise", "variant": "function"}]},
+      "a machine is judged by its build menu": {"proof": "result", "evidence": [{"key": "radio.machine-noise", "variant": "group"}]},
+      "a stray is judged by its power": {"proof": "result", "evidence": [{"key": "radio.machine-noise", "variant": "stray"}]},
+      "machines close together are counted as one": {"proof": "result", "evidence": ["radio.machine-noise-merged"]},
+      "a machine at rest is quiet, and one with no power makes none": {"needs": "its level at rest and at work"},
+      "the game does not slow in a big colony": {"needs": "the noise's cost, measured"},
+      "the coverage is darker near busy machinery": {"owner": "look"},
+      "no machine's noise looks badly wrong for what it is": {"owner": "words"},
+      "no red error": {"proof": "clean"}}},
     "901": {"parts": {"hung facing north": [{"key": "radio.qsl-wall-hung", "variant": "north"}], "hung facing east": [{"key": "radio.qsl-wall-hung", "variant": "east"}], "hung facing south": [{"key": "radio.qsl-wall-hung", "variant": "south"}], "hung facing west": [{"key": "radio.qsl-wall-hung", "variant": "west"}]}},
     "797": {"parts": {
       "the wall shows its cards": ["radio.qsl-wall"],
@@ -3466,10 +3916,11 @@
       "the HF bands tab in dev mode": ["radio.hf-band-panel"],
       "the band rose on the world map in dev mode": ["radio.hf-band-rose"]
     }},
-    "778": {"parts": {
-      "a lone worker chats on the air": [{"key": "radio.air-chat", "variant": "lone"}],
-      "a colonist with others near chats on the air": [{"key": "radio.air-chat", "variant": "company"}]
-    }},
+    "778": {"claims": "0dcbf63561", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a colonist working alone chats on the air": {"proof": "result", "evidence": [{"key": "radio.air-chat", "variant": "lone"}]},
+      "a colonist with others near chats on the air": {"proof": "result", "evidence": [{"key": "radio.air-chat", "variant": "company"}]},
+      "the station's lamp lights and its text names both while they talk": {"needs": "a note of the lamp and the line as a chat starts"},
+      "with the setting off, nobody chats": {"needs": "a count of chats with it off"}}},
     "779": {"parts": {
       "an evening call goes through": ["radio.air-evening-call"],
       "an evening call cannot get through": ["radio.air-no-answer"]
@@ -3498,8 +3949,13 @@
     "742": ["framework.song-choice"],
     "743": {"parts": {"landing lights burn on an aircraft": [{"key": "vehicles.fx-lamps", "variant": "landingLights"}],
       "a dark, unlit landing comes down hard": [{"key": "aircraft.rough-landing", "variant": "dark"}]}},
-    "744": {"parts": {"lit over the map": [{"key": "vehicles.searchlight-lit", "variant": "airborne"}],
-      "lit on the ground": [{"key": "vehicles.searchlight-lit", "variant": "on the ground"}]}},
+    "744": {"claims": "742ef2af0d", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "lit in the air": {"proof": "result", "evidence": [{"key": "vehicles.searchlight-lit", "variant": "airborne"}]},
+      "lit on the ground": {"proof": "result", "evidence": [{"key": "vehicles.searchlight-lit", "variant": "on the ground"}]},
+      "out by day or switched off": {"needs": "a note as it goes out, and why"},
+      "it draws on the generator": {"needs": "the load read back"},
+      "no light is left behind when she leaves": {"needs": "a check of lights with no aircraft"},
+      "the pool stands just ahead of the nose and follows": {"owner": "look"}}},
     "745": [{"key": "vehicles.galley-caravan", "expect": {"meals": ">= 1"}}],
     "762": [{"key": "aircraft.control-held", "variant": "TakeoffRoll"}],
     "790": {"parts": {"each engine its own heat": [{"key": "vehicles.schematic.engine-heat", "variant": "differs"}]}},
@@ -3516,8 +3972,20 @@
     "820": ["radio.carry-radio-set"],
     "822": {"parts": {"a friend calls first": [{"key": "radio.friend-life", "variant": "leader"}, {"key": "radio.friend-life", "variant": "troubles"}, {"key": "radio.friend-life", "variant": "everyday"}], "not heard from": [{"key": "radio.friend-life", "variant": "not heard"}], "a friend flees to the colony": [{"key": "radio.friend-life", "variant": "fled"}]}},
     "823": {"parts": {"the air opens with news": ["radio.gossip-hour"], "listening at a station": [{"key": "radio.gossip-listened", "variant": "station"}], "listening on a hand-held": [{"key": "radio.gossip-listened", "variant": "handheld"}]}},
-    "824": {"parts": {"a broadcast": [{"key": "radio.broadcast", "variant": "home"}, {"key": "radio.broadcast", "variant": "heard away"}], "listening on a hand-held": ["radio.broadcast-heard"], "heard in a caravan": [{"key": "radio.broadcast", "variant": "heard away"}]}},
-    "825": {"parts": {"a rant": [{"key": "radio.break-on-air", "variant": "rant"}], "the lonely call": [{"key": "radio.break-on-air", "variant": "lonely"}, {"key": "radio.break-on-air", "variant": "lonely answered"}, {"key": "radio.break-on-air", "variant": "lonely joined"}]}},
+    "824": {"claims": "69c0c04dd6", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a broadcast is made": {"proof": "result", "evidence": [{"key": "radio.broadcast", "variant": "home"}, {"key": "radio.broadcast", "variant": "heard away"}]},
+      "a colonist listens on a hand-held": {"proof": "result", "evidence": ["radio.broadcast-heard"]},
+      "a broadcast is heard away from home": {"proof": "result", "evidence": [{"key": "radio.broadcast", "variant": "heard away"}]},
+      "the Log says how many away heard it": {"needs": "the line's count beside those who did"},
+      "listeners have the memory": {"needs": "the memory read back"},
+      "no red error": {"proof": "clean"}}},
+    "825": {"claims": "5d4635374b", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a rant on the air": {"proof": "result", "evidence": [{"key": "radio.break-on-air", "variant": "rant"}]},
+      "a lonely call, answered or not": {"proof": "result", "evidence": [{"key": "radio.break-on-air", "variant": "lonely"}, {"key": "radio.break-on-air", "variant": "lonely answered"}, {"key": "radio.break-on-air", "variant": "lonely joined"}]},
+      "others in touch have heard a rant on the radio": {"needs": "the memory read back"},
+      "the colonist wanders sadly": {"needs": "their state read back"},
+      "the Log says whether anyone answered": {"needs": "a note of the line"},
+      "no red error": {"proof": "clean"}}},
     "826": {"parts": {"a silent key": ["radio.silent-key"], "the memorial net": ["radio.memorial-net"]}},
     "832": {"parts": {"a group with a radio": [{"key": "radio.word-of-mouth", "variant": "radio faction"}], "a group without one": [{"key": "radio.word-of-mouth", "variant": "no radio"}]}},
     "835": {"parts": {"warned by visitors": [{"key": "radio.word-of-mouth-warning", "variant": "visitors"}], "warned by a runner": [{"key": "radio.word-of-mouth-warning", "variant": "runner"}]}},
@@ -3543,8 +4011,11 @@
     "765": {"parts": {"the aircraft page opens": [{"key": "vehicles.schematic.opened", "detail": "PhobosVehicleSchematic_Turb*Aircraft"}], "an engine's tab is pressed": ["vehicles.schematic.engine-tab"]}},
     "713": [{"key": "radio.world-cover-network", "variant": "PhobosRadioCover_RelayMast"}],
     "714": ["radio.world-cover-full-relay"],
-    "704": {"parts": {"finished while not selected": [{"key": "radio.coverage-finished", "variant": "background"}],
-      "finished while shown": [{"key": "radio.coverage-finished", "variant": "shown"}]}},
+    "704": {"claims": "417179c054", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "it is finished in the background": {"proof": "result", "evidence": [{"key": "radio.coverage-finished", "variant": "background"}]},
+      "it is finished while shown": {"proof": "result", "evidence": [{"key": "radio.coverage-finished", "variant": "shown"}]},
+      "coming back, it never starts again at 0%": {"needs": "the share done as it is looked at again"},
+      "after a wall the old picture stays painted until the new one is done": {"owner": "look"}}},
     "715": {"parts": {"ordered to hold": [{"key": "flight.hold-station", "variant": "ordered"}],
       "holding over the place": [{"key": "flight.hold-station", "variant": "holding"}],
       "turned for home on fuel": [{"key": "flight.hold-station", "variant": "fuel"}],
@@ -3556,8 +4027,11 @@
     "718": {"parts": {"an antigrain blast doses people": [{"key": "health.radiation-burst", "variant": "Antimatter", "detail": "*Antigrain*"}],
       "the nuclear boiler doses people": [{"key": "health.radiation-burst", "variant": "Nuclear", "detail": "RefuseNuclearBoiler*"}]}},
     "719": {"parts": {"Legion's strike doses by distance": [{"key": "health.radiation-burst", "variant": "Nuclear", "detail": "DMSL_AerialSupport_NuclearStrike*"}]}},
-    "710": {"parts": {"a station works the aviation bands": [{"key": "radio.aviation-bands", "variant": "station"}],
-      "a mast works the aviation bands": [{"key": "radio.aviation-bands", "variant": "antenna"}]}},
+    "710": {"claims": "7efe0f4c67", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a station's aviation kit adds its bands": {"proof": "result", "evidence": [{"key": "radio.aviation-bands", "variant": "station"}]},
+      "a mast's aviation antennas add their bands": {"proof": "result", "evidence": [{"key": "radio.aviation-bands", "variant": "antenna"}]},
+      "the built-in whip does not work the new bands with the coax cut": {"needs": "a note of an aircraft not heard for that reason"},
+      "the Waterfall tab's title lists the new bands": {"owner": "words"}}},
     "711": {"parts": {"a vehicle came with its radio": ["vehicles.factory-fitted"],
       "an aircraft is in touch on the aviation bands": ["radio.aviation-link"]}},
     "709": {"parts": {"the reinforcement uplink's call is drowned": [{"key": "radio.uplink-jammed", "variant": "reinforcements"}],
@@ -3566,9 +4040,14 @@
       "radios": [{"key": "vehicles.jammer-mode", "variant": "Radios"}],
       "radar and radios": [{"key": "vehicles.jammer-mode", "variant": "Both"}],
       "off": [{"key": "vehicles.jammer-mode", "variant": "Off"}]}},
-    "707": {"parts": {"the colony's own jammer is heard by the radio": [{"key": "radio.jamming", "variant": "ours"}],
-      "a radio close by burns through": [{"key": "radio.jammed-link", "variant": "burns through"}],
-      "a radio further out is lost": [{"key": "radio.jammed-link", "variant": "lost"}]}},
+    "707": {"claims": "1195856a07", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the colony's own jammer is heard by a radio": {"proof": "result", "evidence": [{"key": "radio.jamming", "variant": "ours"}]},
+      "a radio close by burns through": {"proof": "result", "evidence": [{"key": "radio.jammed-link", "variant": "burns through"}]},
+      "a radio further out is lost": {"proof": "result", "evidence": [{"key": "radio.jammed-link", "variant": "lost"}]},
+      "the reason reads jamming drowns the signal": {"needs": "the reason shown, in the note"},
+      "the Engineer sheet has its jamming line": {"needs": "a note of the line drawn"},
+      "touch comes back within a second or two of switching off": {"needs": "the time from off to back in touch"},
+      "the coverage picture dims across the map": {"owner": "look"}}},
     "708": ["radio.vehicle-jammed"],
     "702": {"parts": {"a worn hand-held": [{"key": "radio.caravan-handheld", "variant": "worn"}],
       "a packed hand-held": [{"key": "radio.caravan-handheld", "variant": "packed"}]}},
@@ -3609,11 +4088,16 @@
       "the tank hands them on": [{"key": "vehicles.tank-ingredients", "variant": "out"}]
     }},
     "448": ["vehicles.set-up-over-pipes"],
-    "447": {"parts": {
-      "the belt snaps": ["vehicles.sound.belt-snap"],
-      "the dyno bay's hoist": ["vehicles.sound.hoist"]
-    }},
-    "443": ["framework.logbook.day-headings"],
+    "447": {"claims": "927219ea59", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the belt's sound is started as it snaps": {"proof": "result", "evidence": ["vehicles.sound.belt-snap"]},
+      "the hoist's sound is started as the work starts": {"proof": "result", "evidence": ["vehicles.sound.hoist"]},
+      "the worn clutch, the exhaust brake and the low-battery turbine start each play theirs": {"needs": "a note as each is started"},
+      "each sounds right, at the game's own loudness, and none repeats or drowns out the game": {"owner": "sound"}}},
+    "443": {"claims": "47dd169195", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the entries are drawn under a heading a day": {"proof": "result", "evidence": ["framework.logbook.day-headings"]},
+      "no entry is under the wrong day, and no day is headed twice": {"needs": "the headings and entries checked as they are laid out"},
+      "the world map's tab reads the same": {"needs": "a note from the world map's tab"},
+      "the list does not jump or flicker as it scrolls": {"owner": "look"}}},
     "446": {"parts": {
       "Dubs Bad Hygiene's irrigation fills in the rain": [{"key": "fields.rainSoaks", "variant": "keeper"}],
       "without Dubs, open ground grows more fertile": [{"key": "fields.rainSoaks", "variant": "own"}]
@@ -3623,7 +4107,9 @@
       "its windscreen cracks or goes": [{"key": "vehicles.glass", "detail": "*Windscreen*"}]
     }},
     "444": ["vehicles.hot-air-message"],
-    "442":["vehicles.health-tab.figure-column"],
+    "442":{"claims": "08bf6a65ce", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a condition's figure is drawn in its own column": {"proof": "result", "evidence": ["vehicles.health-tab.figure-column"]},
+      "the Health tab's figures line up, and none overlaps its words": {"owner": "look"}}},
     "441": ["vehicles.hitch.drawn-in-place"],
     "440": {"parts": {
       "the roof tent takes a sleep machine": [{"key": "framework.links-like.linked", "variant": "PhobosCamp_RoofTent"}],
@@ -3632,12 +4118,19 @@
     "439": ["vehicles.litter-monitor"],
     "438": ["vehicles.bunk-accelerator"],
     "437": ["vehicles.dashboard.tow-rows"],
-    "436": {"parts": {
-      "the turbine card": ["vehicles.systems-tab.turbine-rows"],
-      "the weapons card": ["vehicles.systems-tab.weapon-rows"],
-      "the part-by-part table": ["vehicles.systems-tab.part-table"]
-    }},
-    "435": ["vehicles.systems-tab.loads-total"],
+    "436": {"claims": "9b1e0af9ca", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the turbine's rows are drawn": {"proof": "result", "evidence": ["vehicles.systems-tab.turbine-rows"]},
+      "the weapons' rows are drawn": {"proof": "result", "evidence": ["vehicles.systems-tab.weapon-rows"]},
+      "the part-by-part table is drawn": {"proof": "result", "evidence": ["vehicles.systems-tab.part-table"]},
+      "the towing, whole train and speed held to rows": {"needs": "a note of the truck's rows"},
+      "only a Harrier or a helicopter shows a hover row": {"needs": "a note of the hover row with the aircraft"},
+      "no word runs into its figure and no line overlaps the next": {"owner": "look"}}},
+    "435": {"claims": "19a43d4229", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the card adds up all that are running": {"proof": "result", "evidence": ["vehicles.systems-tab.loads-total"]},
+      "the last row equals the rows above it": {"needs": "the last row's figure read beside the sum of the rows drawn"},
+      "Operator mode shows no amps and no last row": {"needs": "a note of the card in Operator mode"},
+      "a load with no power says what it wants and is not counted": {"needs": "a note of such a row"},
+      "nothing runs into the amps and no long state is cut short": {"owner": "look"}}},
     "434": ["vehicles.systems-tab.ledger-rows"],
     "432": {"parts": {
       "the chamber takes medical facilities": [{"key": "framework.links-like.linked", "variant": "PhobosMedical_HyperbaricChamber"}],
@@ -3689,10 +4182,14 @@
       "re-glazed": [{"key": "vehicles.glass", "variant": "reglazed"}],
       "the alert": ["vehicles.glass-alert"]
     }},
-    "374": {"parts": {
-      "a doctor sets off with a medicine": [{"key": "radiation.medicine", "variant": "given"}],
-      "a marrow stimulant in the body during the course": [{"key": "radiation.medicine", "variant": "marrow"}]
-    }},
+    "374": {"claims": "a7cb9dbf28", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a doctor sets off with a medicine": {"proof": "result", "evidence": [{"key": "radiation.medicine", "variant": "given"}]},
+      "a marrow stimulant is in the body during the course": {"proof": "result", "evidence": [{"key": "radiation.medicine", "variant": "marrow"}]},
+      "the tablets stop the vomiting": {"needs": "the sickness read before and after"},
+      "Prussian blue makes the dose inside fall faster": {"needs": "the dose inside read before and after"},
+      "the right-click says why where no medicine is in reach": {"needs": "a note of the reason shown"},
+      "no doctor brings the same medicine again and again": {"needs": "a count of the same medicine to one patient in a day"},
+      "no red error": {"proof": "clean"}}},
     "373": {"parts": {
       "dust gathered and breathed": ["radiation.dust"],
       "a dose from inside": ["radiation.inside"],
@@ -3931,7 +4428,11 @@
     "301": {"parts": {
       "our own sub-tab buttons, in a game without Vanilla Gravship Expanded": ["framework.architect.sub-tab"]
     }},
-    "300": [{"key": "vehicles.wet-ground-grip", "variant": "after-rain", "expect": {"wetness": "> 0", "grip": "< 1"}}],
+    "300": {"claims": "ad8d4e6a93", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "just after rain, wet ground takes grip away": {"proof": "result", "evidence": [{"key": "vehicles.wet-ground-grip", "variant": "after-rain", "expect": {"wetness": "> 0", "grip": "< 1"}}]},
+      "grip comes back over about ten hours, by sun, frost, heat and wind": {"needs": "the hours from soaked to dry"},
+      "inside a building grip is never short": {"needs": "a figure of grip under a roof"},
+      "an Osprey on wet ground raises no dust and starts no fire": {"needs": "a note as she lands on wet ground"}}},
     "299": {"parts": {
       "an A-10 or Su-25 dodges shots in the air": ["aircraft.own-evasion"]
     }},
@@ -3988,9 +4489,10 @@
     "285": {"parts": {
       "the front half puts its rear half together behind it": ["vehicles.articulated.assembled"]
     }},
-    "283": {"parts": {
-      "the frame's hay limited to straw crops": [{"key": "farming.frame-hay.limited", "expect": {"plants": ">= 1"}}]
-    }},
+    "283": {"claims": "c5d71ec9cd", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the frame's hay is limited to straw crops at start-up": {"proof": "result", "evidence": [{"key": "farming.frame-hay.limited", "expect": {"plants": ">= 1"}}]},
+      "hay drops beside rice or corn and none beside cabbages": {"needs": "a note at a harvest with the crop and the hay"},
+      "with the setting off, cabbages give hay again without a restart": {"needs": "the same note with the setting off"}}},
     "282": [{"key": "vehicles.aircraft-fuel-upgrade", "expect": {"factor": ">= 1.1"}}],
     "281": {"parts": {
       "a colonist fetches seed before sowing": ["farming.hand-seed.fetch"],
@@ -4062,7 +4564,12 @@
     "121": ["vehicles.track-thrown", {"key": "vehicles.stopped-by-damage", "detail": "*track*"}],
     "122": ["vehicles.crew-bailed-out", "vehicles.crew-in-danger-alert"],
     "123": ["vehicles.weapon-slowed-by-damage", "vehicles.weapon-slowed-by-gunner"],
-    "124": ["vehicles.turret-hand-cranked"],
+    "124": {"claims": "9c8a551913", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a turret with no power is turned by hand": {"proof": "result", "evidence": ["vehicles.turret-hand-cranked"]},
+      "the turret drive draws on the Systems tab": {"needs": "the drive's load read back while it turns"},
+      "flat, it turns at a crawl": {"needs": "the turn rate read back"},
+      "the pane says it is turned by hand": {"needs": "a note of the line shown"},
+      "the top machine gun is unaffected": {"needs": "its turn rate read back beside the turret's"}}},
     "125": ["vehicles.feed-refused.winch"],
     "126": ["vehicles.turret-popped"],
     "127": ["vehicles.field-refit"],
@@ -4079,17 +4586,20 @@
     }},
     "141": ["aircraft.launch-warning"],
     "142": ["aircraft.closed-sky"],
-    "143": {"parts": {
-      "a damaged Harrier dodges less": ["aircraft.evasion-reduced"],
-      "the salvo button": ["aircraft.map-salvo"]
-    }},
+    "143": {"claims": "889c7978b7", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "damaged, she dodges less": {"proof": "result", "evidence": ["aircraft.evasion-reduced"]},
+      "the button fires a salvo in the air": {"proof": "result", "evidence": ["aircraft.map-salvo"]},
+      "sound, she dodges as before": {"needs": "a note of a dodge with nothing damaged"},
+      "a salvo uses two cartridges and says how many are left": {"needs": "the count before and after"},
+      "disabled, the button says why": {"needs": "a note of the reason shown"}}},
     "145": ["aircraft.altitude-hypoxia"],
     "146": ["vehicles.cranked-turret-aims-worse", "vehicles.cranked-sway-widened"],
     "147": ["aircraft.systems-run-in-flight"],
-    "149": {"parts": {
-      "the turret on the grid": [{"key": "vehicles.grid-hook-up", "expect": {"loadsA": ">= 20", "W": ">= 500"}}],
-      "charging": [{"key": "vehicles.grid-hook-up", "expect": {"chargingA": ">= 1"}}]
-    }},
+    "149": {"claims": "21948f36b2", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "the grid carries the turret's load": {"proof": "result", "evidence": [{"key": "vehicles.grid-hook-up", "expect": {"loadsA": ">= 20", "W": ">= 500"}}]},
+      "the grid charges the battery": {"proof": "result", "evidence": [{"key": "vehicles.grid-hook-up", "expect": {"chargingA": ">= 1"}}]},
+      "the battery holds or charges instead of running down": {"needs": "its charge read over a few hours on the grid"},
+      "cut the grid's power and the battery takes over": {"needs": "a note as the hook-up loses its power"}}},
     "150": ["vehicles.autonomous-turret-no-power"],
     "152": ["trailers.set-out", "trailers.pack-up"],
     "166": ["medical.dose-job-made", "medical.device-job-made"],
@@ -4123,7 +4633,11 @@
     "182": ["vehicles.engine-power-lost"],
     "183": ["vehicles.fuel-rates"],
     "184": ["vehicles.engine-loads"],
-    "186": ["vehicles.belt-slipping"],
+    "186": {"claims": "6430f8c56b", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "a worn belt slips under load": {"proof": "result", "evidence": ["vehicles.belt-slipping"]},
+      "a message says so": {"needs": "a note as the message is sent"},
+      "the battery charges less and the engine runs warmer than with a sound belt": {"needs": "both read beside a sound belt's figures"},
+      "switching the air conditioner off stops the slipping": {"needs": "a note as the slipping stops, and why"}}},
     "187": ["vehicles.aircraft-fuel"],
     "188": ["vehicles.thin-air"],
     "189": ["vehicles.trailer-towed", "vehicles.trailer-towed-world"],
@@ -4177,12 +4691,13 @@
       "wrecked where it cannot land": [{"key": "aircraft.flight-forced", "variant": "wrecked"}],
       "its cargo set down beside the wreck": ["aircraft.wreck-cargo-dropped"]
     }},
-    "206": {"parts": {
-      "it flies off the edge": ["aircraft.flight-departed"],
-      "it arrives over a spot it lands on": [{"key": "aircraft.flight-arrived", "variant": "Land"}],
-      "it arrives over a map it attacks or explores": [{"key": "aircraft.flight-arrived", "variant": "Centre"},
-        {"key": "aircraft.flight-arrived", "variant": "Edge"}, {"key": "aircraft.flight-arrived", "variant": "Targeted"}]
-    }},
+    "206": {"claims": "4a6f9c435b", "read": "Phobos-rimworld ta-s4.1 and ta-s4.2 claims", "parts": {
+      "she flies off the edge": {"proof": "result", "evidence": ["aircraft.flight-departed"]},
+      "she comes in to a spot she lands on": {"proof": "result", "evidence": [{"key": "aircraft.flight-arrived", "variant": "Land"}]},
+      "she comes in over a map she attacks or explores": {"proof": "result", "evidence": [{"key": "aircraft.flight-arrived", "variant": "Centre"}, {"key": "aircraft.flight-arrived", "variant": "Edge"}, {"key": "aircraft.flight-arrived", "variant": "Targeted"}]},
+      "she leaves and comes in on the journey's side": {"needs": "the edge used beside the way of the journey"},
+      "a save on the way out loses nothing": {"needs": "a note as she loads on the way out, with what is aboard"},
+      "there is no lift-off animation": {"owner": "look"}}},
     "213": {"parts": {
       "the Hind lifts from a hover": [{"key": "vehicles.sling-hover-vtol", "variant": "lifted"}],
       "the Hind sets down from a hover": [{"key": "vehicles.sling-hover-vtol", "variant": "set-down"}]
