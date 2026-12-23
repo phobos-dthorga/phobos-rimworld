@@ -21,7 +21,7 @@ research or design with nothing built; **living** means kept current by every ch
 - [Writing READMEs and in-game text](player-language.md): plain words for players with no radio, engineering or coding knowledge. Living.
 - [Documentation audit](docs-audit-2026-11-17.md) (17 Nov 2026): the checklist for cleaning up these documents, in the owner's order. Living.
 - [Documentation clean-up](docs-clean-up.md) (23 Dec 2026): pages tightened, 38 records archived, word budgets in the gate. Done.
-- [Clean-up: lines that looked wrong](docs-clean-up-findings.md) (23 Dec 2026): 107 places a page disagrees with itself. Work list.
+- [Clean-up: lines that looked wrong](docs-clean-up-findings.md) (23 Dec 2026): places a page disagrees with itself. Dealt with here; twelve wait in Companion.
 
 ## Status and trackers
 
@@ -365,6 +365,7 @@ Five mods until 7 November 2026; each record keeps its own mod's name and scope.
 - [Tests that accept themselves](accepting-tests.md) (23 Dec 2026): by proof, or seen often with no fault; TA1 to TA9. Built up to ta-s4.2; the rest waits.
 - [Design handoffs](design-handoffs.md) (19 Dec 2026): a Hand off prompt per slice, and which slices can run together. Design only; cards answered.
 - [D'thorga Companion's own speed](companion-speed.md) (22 Dec 2026): SP1-SP30. Built up to SP7 and SP14-SP26; the start planned.
+- [D'thorga Companion: seven things that built up](companion-seven-things.md) (23 Dec 2026): CG1-CG42, eight slices to build. Record only.
 - [RimWorld modding reference](rimworld-modding-reference.md) (18 Oct 2026): versions, About.xml, load folders, Ludeon's EULA. Reference.
 - [Mod installs](mod-installs.md) (18 Nov 2026): updates, going back, backups, builds and textures; Companion's Mods page.
 - [Smoke run on a lean profile](smoke-run-design.md) (18 Nov 2026): our mods alone on the quick-test map, spawned and ticked before an install. Design.

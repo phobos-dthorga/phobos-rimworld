@@ -297,6 +297,9 @@ page opened. What asked again is not found yet.
 
 #### SP18. The host's part (`sp-s3.5`), after the kit's pieces and its pin
 
+- **Look again is to be made a forced reading** (23 Dec 2026; [seven things](companion-seven-things.md), CG1 to CG5, slice `cg-s1`): the
+  top bar's button reads the page in front past a kept answer and past a reading already running, and SP5's look gains a "workshop" part.
+
 - **Held to the kit that made it** (F9): a kept answer is stored with the kit's fingerprint. One from an older kit
   is **still shown, unless that answer's layout changed** [O]: each reading has a layout number, raised when its layout changes. A test
   holds each reading's shape to its number, so a change without a raise is refused [A].
@@ -517,6 +520,9 @@ that answer between starts removes nearly all of it. So the plan is now three pi
 - **It settles SP30 with real figures**, from the owner's PC and anyone else's.
 
 #### SP29. The Follow along panel asks behind the page (`sp-s6.3`)
+
+- **`sp-s6` is built after `cg-s1` and `cg-s3`** (23 Dec 2026; [seven things](companion-seven-things.md), CG7): they have the owner's
+  go and change the same files (`lib.rs`, `lanes.rs`, `FollowAlong.svelte`). `cg-s3` is the panel's height and scrolling; this is its turn to read.
 
 - The panel's three questions hold all three turns for slow readings, so a page opened just after the start waits for them
   ([what held Changes up](#what-held-changes-up-just-after-the-start-looked-at-23-dec-2026-nothing-changed)).

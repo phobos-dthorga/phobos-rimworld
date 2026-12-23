@@ -221,7 +221,7 @@
       "name": "The start: the manifest kept between starts, the whole start timed, and the Follow along panel behind the page",
       "state": "firm",
       "go": "waits",
-      "after": ["sp-s1"],
+      "after": ["sp-s1", "cg-s1", "cg-s3"],
       "rows": ["SP8", "SP27", "SP28", "SP29"],
       "pieces": [
         {
