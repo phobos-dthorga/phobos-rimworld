@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22T21:26:56Z",
+ "checked": "2026-12-23T21:18:49Z",
  "clonesRead": 46,
  "days": 30,
  "findings": [
@@ -192,46 +192,6 @@
    "ours": "src/PhobosFramework.Vehicles/Camp/NightDriving.cs:305",
    "repository": "https://github.com/SmashPhil/Vehicle-Framework",
    "subject": "VF-416: Refactor world pathfinder to waylith jobs."
-  },
-  {
-   "commit": "bd1052b4",
-   "date": "2026-11-22",
-   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/bd1052b4",
-   "member": "ITab_Vehicle_Upgrades.Vehicle",
-   "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Presentation/UpgradeTabScroll.cs:28",
-   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
-   "subject": "VF-418: Add research prerequisite list to upgrade node panel."
-  },
-  {
-   "commit": "a09bcb11",
-   "date": "2026-11-22",
-   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/a09bcb11",
-   "member": "VehicleTurret.OnDestroy",
-   "mod": "Vehicle Framework",
-   "ours": "src/PhobosPatches.Harrier/DisassemblyTrace.cs:278",
-   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
-   "subject": "Fix ComponentRequirement subscribing to vehicle but never unsubscribing."
-  },
-  {
-   "commit": "a09bcb11",
-   "date": "2026-11-22",
-   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/a09bcb11",
-   "member": "ComponentRequirement.key",
-   "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Service/WeaponMounts.cs:33",
-   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
-   "subject": "Fix ComponentRequirement subscribing to vehicle but never unsubscribing."
-  },
-  {
-   "commit": "a09bcb11",
-   "date": "2026-11-22",
-   "link": "https://github.com/SmashPhil/Vehicle-Framework/commit/a09bcb11",
-   "member": "ComponentRequirement.healthPercent",
-   "mod": "Vehicle Framework",
-   "ours": "src/PhobosFramework.Vehicles/Service/WeaponMounts.cs:34",
-   "repository": "https://github.com/SmashPhil/Vehicle-Framework",
-   "subject": "Fix ComponentRequirement subscribing to vehicle but never unsubscribing."
   },
   {
    "commit": "3b63951",
