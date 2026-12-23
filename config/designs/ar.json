@@ -85,7 +85,7 @@
     },
     {
       "id": "ar-s5",
-      "name": "Rearming guns by many hands; one of the Osprey's guns on the gun line (card ar-osprey-gun: she has no nose gun); the cargo drop pass moved onto the new placer and preview",
+      "name": "Rearming guns by many hands; the Osprey's belly minigun on the gun line, then a fixed nose gun as a new upgrade with its own button (card ar-osprey-gun, answered Both); the cargo drop pass moved onto the new placer and preview",
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",

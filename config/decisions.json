@@ -31,35 +31,6 @@
       "why": "The gain is large and measured for the C-27J; the Osprey's main sounds are already real recordings",
       "from": "docs/development/sound-lora-pilot.md",
       "asked": "2026-12-21"
-    },
-    {
-      "id": "ar-osprey-gun",
-      "question": "Which gun should the Osprey fly the gun line with?",
-      "context": "Attack runs are built (slice ar-s1), but no aircraft of ours has a gun that points ahead, so today they fly only with a dev-mode practice gun. The record said the Osprey had a nose gun; she does not. Her tree holds two ramp guns and a belly minigun. The real V-22's belly gun turns all round, so it can point ahead; a fixed nose gun was tried on the real aircraft and never fielded.",
-      "options": [
-        {
-          "id": "belly",
-          "label": "Her belly minigun",
-          "detail": "Pointed ahead for the run; no new upgrade, picture or weight. On a run it fires from her 1,500 rounds"
-        },
-        {
-          "id": "nose",
-          "label": "A new fixed nose gun",
-          "detail": "A new upgrade node with its own picture, weight and rounds; the belly gun stays a turret only"
-        },
-        {
-          "id": "both",
-          "label": "Both",
-          "detail": "The belly gun now, and a nose gun as a later upgrade with its own button"
-        }
-      ],
-      "lean": "belly",
-      "why": "It is the gun she really has, it already carries 7.62 mm rounds and a calibre on its button, and it makes attack runs playable without dev mode in one small slice",
-      "from": "docs/development/aircraft-attack-runs.md",
-      "asked": "2026-12-23",
-      "slices": [
-        "ar-s5"
-      ]
     }
   ]
 }

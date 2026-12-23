@@ -257,7 +257,7 @@ Built on "Fly a mission" ([aircraft orders](aircraft-orders.md), AO1), which alr
 
 ## What our other aircraft gain
 
-- **AR42. The Osprey and the C-27J** [A]: one of the Osprey's guns takes the gun line (**corrected 23 Dec 2026**: she has no nose gun, as this row first said; her tree holds two ramp guns and a belly minigun, so which gun it is, is card `ar-osprey-gun`); a side-firing fit takes AR26. Their
+- **AR42. The Osprey and the C-27J** [A]: one of the Osprey's guns takes the gun line (**corrected 23 Dec 2026**: she has no nose gun, as this row first said; her tree holds two ramp guns and a belly minigun). **Both** [O, card `ar-osprey-gun`, 23 Dec 2026]: her belly minigun, pointed ahead for the run, comes first, and a fixed nose gun follows as a new upgrade with its own button; that both sit in slice `ar-s5`, belly gun first, is the agent's choice [A]; a side-firing fit takes AR26. Their
   cargo drop pass moves onto the same placer and preview, so one way of pointing a pass serves supplies, water and weapons.
 - **AR43. Other authors' aircraft flown by our flight** (tracker row MV12) take a kind in XML, once the owner opens that row.
 - **AR46. Who carries what the jet does not** [O for the split, card `f35-first-stores`, 23 Dec 2026: "Real loads on her; every kind built in the
@@ -321,7 +321,8 @@ watched in the running game by the agent. Test rows 3034 to 3039.
 the C-27J's a side gun, and the stock helicopters on our flight carry none. So the kit ships with a **practice gun**, fitted by a dev-mode
 action (**Aircraft: fit a practice gun for attack runs**) to any aircraft on our flight: 1,200 rounds that cost nothing, counted by the
 aircraft's flight. Everything in the slice runs with it. The path for a real gun, a Vehicle Framework turret whose Def names a run kind,
-is built and first runs in play with `ar-s5`, once the owner has answered card `ar-osprey-gun`.
+is built and first runs in play with `ar-s5`: the Osprey's belly minigun first, then a fixed nose gun as a new upgrade (card `ar-osprey-gun`,
+answered "Both" on 23 Dec 2026).
 
 | Row | What was built | What differs, or was simplified [A] |
 | --- | --- | --- |
@@ -376,7 +377,7 @@ Every option offered is listed, the agent's lean in bold [A]; the last column is
 | `ar-map-opens` | May a sortie open the map of a place that has no map yet? | Yes, as his does · **Yes, asking each time** · Open maps only | Yes, asking each time |
 | `ar-speed-miss` | Without Combat Extended, should a fast aircraft be harder to hit? | **A share that follows her speed** · Nothing added · A flat share | A share that follows her speed |
 | `ar-shot-down` | Should 'Aircraft can be shot down over a map' start on or off? | **Off, by the rule** · On | On |
-| `ar-osprey-gun` | Which gun does the Osprey fly the gun line with? (asked 23 Dec 2026, by slice ar-s1) | **Her belly minigun, pointed ahead for the run** · A new fixed nose gun, as an upgrade · Both | Waiting |
+| `ar-osprey-gun` | Which gun does the Osprey fly the gun line with? (asked 23 Dec 2026, by slice ar-s1) | **Her belly minigun, pointed ahead for the run** · A new fixed nose gun, as an upgrade · Both | Both (23 Dec 2026) |
 | `ar-other-carriers` | Which aircraft first carries the rockets, incendiaries and cluster bombs the jet does not? | **The Osprey, with rockets** · The C-27J · A later aircraft | Their own answer: "Both the Osprey and C-27J as suggested each by you?" |
 
 ## Who chose what
