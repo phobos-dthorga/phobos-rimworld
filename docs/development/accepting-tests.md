@@ -328,7 +328,26 @@ written, has 9 dBi and 25 dB, so −16. The row now gives both, and its claims p
 **Worth knowing about the 41** [A]: "seen often" does not ask whether every claim has evidence, and each of the 41 has at least one that
 nothing shows. That is the weaker way as the owner chose it, and it still says so.
 
-**All 156 wait for a second reader**, who must be another session: it reads each row beside its code and writes `checked`.
+**The second reading, done the same night** by another session, each row beside its notes and the code that writes them [C]. **It agreed with
+100 of the 156 rows and corrected 56.** A corrected row waits for another reader, as nobody checks their own claims.
+
+| What was wrong (a row can have two) | Rows |
+| --- | --- |
+| **Something the row says had no claim** | 577, 704, 712, 778, 808, 814, 875, 883, 902, 1066, 1071, 1076, 1077, 1317, 1457, 1565, 1643, 1856, 1962, 1983, 1992, 2149, 2217, 2296, 2449 |
+| **A claim said more than its note shows** | 119, 149, 374, 677, 707, 710, 862, 887, 915, 1025, 1060, 1065, 1860, 2164, 2344, 2704, 2810 |
+| **One claim stood for several things, or was met by notes of others** | 921, 1058, 1068, 1215, 1265, 1391, 1392, 1393, 2640 |
+| **The row's own words were out of date** since Framework 0.479.0 | 143, 604 |
+| **A plain fact was left to the owner**, though a note could carry it | 710, 1059 |
+| **A `must` that could never miss** | 2707: its note is written only when something was carried |
+| **A feel was called a look** | 876 |
+
+- **The other five `must` figures can miss**: 36, 1077, 1983, 2449 and 2541. 2449 would also call a fault if the owner let their last client
+  state go.
+- **677's note shows nothing of its ring**: it is written for anything selected on the world map, before the ring is drawn.
+- **1215's "an immediate letter opens the mail"** had 93 notes, and only 3 were of an immediate letter; the rest were senders the owner set to open it.
+- **Of the six that came close, 442, 1106 and 1452 stand** and are the first accepted by proof, with the look left for the owner. 604, 1265 and 1643 were corrected; for 1265 no
+  note yet shows the small dish on its tower.
+- **710 and 1059 are now accepted as seen often**, as neither has a claim left for the owner.
 
 **The agent's advice** [A]: do not read the remaining rows for proof yet. Give notes to the 40 rows one claim short first, and write new
 notes to read the result back from the game. The choice is card `ta-after-measure`.
