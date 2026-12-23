@@ -161,6 +161,7 @@ public sealed class GameComponent_PhobosFrameWork : GameComponent
     {
         FrameWorkQueue.Run();
         Logging.GameLogKeeper.Update();
+        Debug.OwnErrors.Update();
         Debug.GameMeter.OnFrame();
     }
 }

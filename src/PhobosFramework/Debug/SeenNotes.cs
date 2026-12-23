@@ -43,6 +43,19 @@ public sealed class SeenNotes
         SeenInPlay.Note(mod, version, key, Detail(on, what), on, variant, values);
     }
 
+    /// <summary>Whether this result would be written now: one that did not hold is, even after a good one (Framework 0.877.0).</summary>
+    public bool WantsResult(string key, bool held, Thing? on = null, string? variant = null) => SeenInPlay.WantsResult(key, held, variant, on);
+
+    /// <summary>Notes how something the code can check turned out: seen working when it <paramref name="held"/>, and otherwise that it went wrong,
+    /// which takes an accepted test row back (Framework 0.877.0; docs/development/accepting-tests.md, TA5). Read what it judges back from the
+    /// game, never from what was just set. It is worked out at every event, so it suits what happens now and then.</summary>
+    public void Result(string key, bool held, Thing? on = null, string? what = null, string? variant = null,
+        IReadOnlyList<KeyValuePair<string, double>>? values = null)
+    {
+        if (!SeenInPlay.WantsResult(key, held, variant, on)) return;
+        SeenInPlay.Note(mod, version, key, Detail(on, what), on, variant, values, !held);
+    }
+
     /// <summary>A note's few words: the thing's short label, then what was seen, either alone when the other is missing.</summary>
     public static string? Detail(Thing? on, string? what) =>
         on == null ? what : what == null ? on.LabelShort : on.LabelShort + ": " + what;

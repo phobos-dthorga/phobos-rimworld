@@ -375,7 +375,7 @@ and each README. Two mods have a button:
 ## Tests
 
 **Three kinds, all run by the gate: rule tests in C#, Python tests, and offline checkers.** None is a test in game:
-**nothing counts as tested in game until the owner says so.**
+**only the owner's word makes a thing tested or passed.**
 
 - **Rule tests** (xunit): seven projects in `tests/`, each compiling a project's `Rules/` files from `src/` with no game
   reference (the Radio's `Physics/`). The two big ones are `PhobosFramework.Rules.Tests` and

@@ -18,7 +18,8 @@ is written once, in phobos-modkit's docs, linked below as each is built.
 
 ## Read this first (gotchas)
 
-- **Nothing here passes a test row.** The shared rule stands: nothing counts as tested until the owner says so. These tools find
+- **Nothing here passes a test row.** The shared rule stands: only the owner's word makes a thing tested or passed. A save check's
+  figures may help a row be [accepted](accepting-tests.md), and its fault takes that back. These tools find
   faults, and give the test list more evidence to put before the owner; the verdict stays theirs.
 - **A live check pauses the game for about half a second**, as every heap snapshot does. **Agents ask before every one**, and ask
   the owner to save first; D'thorga Companion shows its card before every snapshot.

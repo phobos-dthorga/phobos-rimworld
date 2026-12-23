@@ -1,7 +1,8 @@
 # In-game test pass (8 Nov 2026, refreshed 9 Nov 2026)
 
 A short list of the checks that matter most among what is built and not yet tested in game, for the owner to run in their colony
-(owner's request of 8 November 2026). The most consequential come first. Nothing here counts as tested until the owner says so; each
+(owner's request of 8 November 2026). The most consequential come first. Only the owner's word makes a row tested or passed; one
+marked **Accepted** says on what, and is not a pass ([tests that accept themselves](accepting-tests.md)). Each
 result goes into that mod's changelog.
 
 ## Read this first

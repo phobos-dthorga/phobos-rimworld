@@ -14,10 +14,20 @@ for word; the root's rules apply here too.
   a `Seen.Note("area.what", thing, detail)` where the behaviour happens (D'thorga Framework's `SeenInPlay`, behind its setting, off by
   default), and the key against its row in `config/test-evidence.json`, in the same change; `tests/test_test_evidence.py` holds the two
   together. A note says the code ran without an error, never that the result looked right: **a row it flags is "seen working, awaiting
-  the owner's word"** until the owner passes or fails it (D'thorga Companion's Tests page). **Answer what the test list is waiting for
+  the owner's word"** until the owner passes or fails it (D'thorga Companion's Tests page), or test-pass accepts it, which is never a pass. **Answer what the test list is waiting for
   with `python scripts/test-pass.py report`**, and write the owner's verdicts and new sightings into it with `apply --apply` (phobos-modkit's
   test-pass; a preview without the flag), never by hand-copying them. **A verdict the owner gives in conversation** goes in the same way:
-  `apply --verdict "ROW:WORD:NOTE" --apply`, WORD `passed`, `partial` (part of the row, the note saying which) or `failed`.
+  `apply --verdict "ROW:WORD:NOTE" --apply`, WORD `passed`, `partial` (part of the row, the note saying which), `failed` or `taken-back` (never accept it without them).
+- **A new test row comes with its claims, in the same commit** (owner's go, 23 Dec 2026; `docs/development/accepting-tests.md`, TA1 and TA8):
+  from the number `claimsFrom` names in `config/test-evidence.json`, every thing "what passes" says is a part of its own, with how it is settled:
+  `{"proof": "figure" | "result" | "saved" | "absence", "evidence": [...]}`, `{"proof": "clean"}` for "no red error", or `{"owner": "look" | "sound" | "words" |
+  "feel"}` for what only the owner can judge. `python scripts/test-pass.py claims --rows ID` prints the `claims` fingerprint; `read` names your
+  session. **Never write your own row's `checked`**: another session reads the row and the code afresh, and signs it.
+- **A figure that must hold every time goes under `must`**, and `expect` only picks which notes count. **Where the code can tell that it went
+  wrong, use `Seen.Result("key", held, thing, ...)` behind `Seen.WantsResult("key", held, thing)`** (Framework 0.877.0): a result that did not
+  hold is written even after a good one, and takes the row back. Read the figure back from the game, never the number just set. It works out
+  `held` at every event, so it suits what happens now and then, not every tick. **A row a fault took back is a session's work**: find the
+  cause; only a newer version proves it again.
 - **A note carries what makes it evidence** (owner, 18 Nov 2026: `docs/development/seen-in-play-checks.md`): pass the thing it was seen on,
   the case (`variant`) where one feature has several (a stage, a warning level), and its figures (`values`) where the row expects an amount.
   **A note that builds its text or key at the call sits behind `Seen.Wants("key", thing)`** (or `Seen.On` for a built key), so it costs

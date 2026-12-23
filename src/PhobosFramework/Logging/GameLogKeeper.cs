@@ -63,8 +63,14 @@ public static class GameLogKeeper
     /// <summary>Every message any mod logs, on whichever thread logged it.</summary>
     static void OnMessage(LogLevel level, string category, string message, string? stackTrace)
     {
-        if (category == Category) return;
+        // An error under our own category is ours too, for the test list's notes (Framework 0.877.0); everything else there is only our own talk.
+        if (category == Category)
+        {
+            if (level >= LogLevel.Error && Debug.SeenInPlay.On) Debug.OwnErrors.Consider(message, stackTrace, LogSignature.Of(message));
+            return;
+        }
         string signature = LogSignature.Of(message);
+        if (level >= LogLevel.Error) Debug.OwnErrors.Consider(message, stackTrace, signature);
         if (level >= LogLevel.Error) ErrorNotes.Consider(category, message, stackTrace, signature);
         lock (gate)
         {

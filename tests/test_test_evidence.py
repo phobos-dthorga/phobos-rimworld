@@ -29,12 +29,12 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import _modkit  # noqa: E402  (the shared tools' import path)
 
 _modkit.ensure()
-from phobos_modkit import products, testpass  # noqa: E402
+from phobos_modkit import products, testpass, testpass_accept  # noqa: E402
 from phobos_modkit.gate import tree  # noqa: E402
 
 FILES = tree.at(ROOT)
 
-NOTE = re.compile(r'\bSeen\.Note\(\s*"([^"]+)"')
+NOTE = re.compile(r'\bSeen\.(?:Note|Result)\(\s*"([^"]+)"')
 ROW = re.compile(r'^\| (\w+) \|', re.M)
 
 
@@ -114,14 +114,26 @@ class TestEvidenceMapTests(unittest.TestCase):
 
     def test_a_sampled_key_expects_no_figures_and_stands_in_no_order_rule(self):
         """SP19 (Framework 0.863.0): a session notes only the first ten things of a sampled key, so the one left out must never be the
-        fault. When a piece of evidence gains another word that can fail (a planned "must"), it belongs here beside "expect"."""
+        fault. A figure that must hold every time ("must") counts here beside "expect"."""
         source = read('src/PhobosFramework/Rules/SeenSampleRule.cs')
         sampled = set(re.findall(r'^\s+"([^"]+)",$', source, re.MULTILINE))
         self.assertTrue(sampled)
-        figures = {item.key for parts in testpass.parse_mapping(self.map).values() for part in parts for item in part.items if item.expect}
+        figures = {item.key for parts in testpass.parse_mapping(self.map).values() for part in parts for item in part.items if item.expect or item.must}
         ordered = {item.key for rule in testpass.parse_order(self.map) for item in (rule.first, rule.then)}
         self.assertEqual(set(), sampled & (figures | ordered), 'take these off SeenSampleRule.Keys: a note left out could be the fault')
         self.assertEqual(set(), sampled - self.mapped, 'sampled keys no row of config/test-evidence.json names')
+
+    def test_a_new_row_comes_with_its_claims(self):
+        """docs/development/accepting-tests.md, TA8: from the map's claimsFrom on, each thing a row says passes is a part, with what settles it."""
+        self.assertIsInstance(self.map.get('claimsFrom'), int)
+        rows = testpass.parse_rows(read('docs/development/in-game-test-pass.md'))
+        self.assertEqual([], testpass_accept.new_row_problems(self.map, rows))
+        self.assertEqual(['31a', 'P1', 'P2', 'P3', 'P4'], sorted({r.id for r in rows if not r.id.isdigit()}), 'only these old rows have no plain number: give a new one the next number')
+
+    def test_the_games_notes_about_itself_are_named_as_it_writes_them(self):
+        source = read('src/PhobosFramework/Debug/OwnErrors.cs')
+        self.assertEqual({'errors': re.search(r'ErrorKey = "([^"]+)"', source)[1], 'sessions': re.search(r'SessionKey = "([^"]+)"', source)[1]},
+                         testpass_accept.parse_watch(self.map))
 
     def test_no_two_rows_share_a_number(self):
         rows = testpass.parse_rows(read('docs/development/in-game-test-pass.md'))

@@ -160,7 +160,8 @@ the file the message is not shown. *Limit:* the map is as fresh as the last inst
 
 ## Limits
 
-- **A note still never passes a row.** Only the owner's word does; every check here only says a sighting is weaker than it looked.
+- **A note still never passes a row.** Only the owner's word does (since 23 Dec 2026 notes may lead to a row being
+  [accepted](accepting-tests.md), which is not a pass); every check here only says a sighting is weaker than it looked.
 - **"Looked right" is not automated**: a light's pool, a sound's level and a message's wording stay the owner's judgement.
 - Notes written before N1 have no `on`, `variant` or `values`; they still count as sightings, but cannot meet an expectation or be
   checked for order.

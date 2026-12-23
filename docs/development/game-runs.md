@@ -35,8 +35,9 @@ so an upload is refused only for the mod at fault, and for every mod only by a f
   matter.) The picture run moves to its own folder in slice 1.
 - **A run that finds a fault never fails the gate.** It shows as a note, and **a Workshop upload of that mod is refused** until the
   fault is fixed or the owner accepts it (card 3).
-- **Nothing a run finds marks a test passed.** The owner's word stays the only test (shared rule).
-- **Not yet tested in game**: everything below is a design.
+- **Nothing a run finds marks a test passed.** Only the owner's word does (shared rule). A run may help a row be **accepted** by proof,
+  and the row says it was a run (the owner's card `ta-runs`; [tests that accept themselves](accepting-tests.md), slice `ta-s8`).
+- **Everything below is a design.**
 
 ## Where it came from
 
@@ -230,8 +231,8 @@ flowchart LR
 ### GR8, evidence
 
 - A test row may name its dev actions in `config/test-evidence.json`; the run performs them in the save copy and records what the
-  game saw as notes marked "seen by a run", which `test-pass.py` shows apart from the owner's own play. Rows stay waiting for the
-  owner's word.
+  game saw as notes marked "seen by a run", which `test-pass.py` shows apart from the owner's own play. A run never passes a row;
+  it may count toward accepting one, marked as shown by a run ([tests that accept themselves](accepting-tests.md), TA8).
 
 ## Where the results show (card 8)
 

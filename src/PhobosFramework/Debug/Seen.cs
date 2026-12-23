@@ -21,4 +21,11 @@ static class Seen
     /// <summary>Notes a feature seen working, with the thing it was seen on, which case and its figures.</summary>
     public static void Note(string key, Thing? on = null, string? what = null, string? variant = null,
         IReadOnlyList<KeyValuePair<string, double>>? values = null) => Notes.Note(key, on, what, variant, values);
+
+    /// <summary>Whether this result would be written now: check it before building its text or figures at the call.</summary>
+    public static bool WantsResult(string key, bool held, Thing? on = null, string? variant = null) => Notes.WantsResult(key, held, on, variant);
+
+    /// <summary>Notes how something the code can check turned out; one that did not hold is written even after a good one.</summary>
+    public static void Result(string key, bool held, Thing? on = null, string? what = null, string? variant = null,
+        IReadOnlyList<KeyValuePair<string, double>>? values = null) => Notes.Result(key, held, on, what, variant, values);
 }

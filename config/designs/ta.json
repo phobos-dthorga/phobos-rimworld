@@ -12,7 +12,10 @@
       "id": "ta-s1",
       "name": "The shared testing rule in the owner's wording, in every place that states it",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-23",
+        "words": "Yes to the wording, and go ahead and start building, all as a new session though"
+      },
       "rows": [
         "TA9"
       ],
@@ -45,15 +48,22 @@
           "path": "docs/test-list.md"
         }
       ],
-      "waits": [
-        "the owner's yes to the exact words in the record's TA9"
+      "built": [
+        {
+          "repository": "phobos-modkit",
+          "mod": "Phobos ModKit",
+          "version": "1.315.0"
+        }
       ]
     },
     {
       "id": "ta-s2",
       "name": "The kit: accepted by proof or as seen often, and taken back; claims and figures that must hold; a new row comes with its claims",
       "state": "firm",
-      "go": "waits",
+      "go": {
+        "date": "2026-12-23",
+        "words": "Yes to the wording, and go ahead and start building, all as a new session though"
+      },
       "after": [
         "ta-s1"
       ],
@@ -77,11 +87,26 @@
             },
             {
               "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/testpass_accept.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/testpass_tally.py"
+            },
+            {
+              "repository": "phobos-modkit",
               "path": "docs/test-pass.md"
             },
             {
               "repository": "phobos-modkit",
               "path": "tests/"
+            }
+          ],
+          "built": [
+            {
+              "repository": "phobos-modkit",
+              "mod": "Phobos ModKit",
+              "version": "1.315.0"
             }
           ]
         },
@@ -99,6 +124,10 @@
             },
             {
               "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/testpass_accept.py"
+            },
+            {
+              "repository": "phobos-modkit",
               "path": "python/phobos_modkit/testpass_cli.py"
             },
             {
@@ -107,11 +136,26 @@
             },
             {
               "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/checks.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/games/rimworld/saved_notes.py"
+            },
+            {
+              "repository": "phobos-modkit",
               "path": "docs/test-pass.md"
             },
             {
               "repository": "phobos-modkit",
               "path": "tests/"
+            }
+          ],
+          "built": [
+            {
+              "repository": "phobos-modkit",
+              "mod": "Phobos ModKit",
+              "version": "1.315.0"
             }
           ]
         },
@@ -125,6 +169,12 @@
             "tests/test_test_evidence.py",
             "config/test-evidence.json",
             "src/AGENTS.md"
+          ],
+          "built": [
+            {
+              "mod": "PhobosFramework",
+              "version": "0.877.0"
+            }
           ]
         }
       ]
@@ -133,17 +183,27 @@
       "id": "ta-s3",
       "name": "The game writes failures too: a failed result always, an error of ours, and each session's start",
       "state": "firm",
-      "go": "waits",
-      "waits": [
-        "turns agreed with piece sp-s3.6, which changes SeenInPlay.cs too"
-      ],
+      "go": {
+        "date": "2026-12-23",
+        "words": "Yes to the wording, and go ahead and start building, all as a new session though"
+      },
       "rows": [
         "TA5"
       ],
       "touches": [
         "src/PhobosFramework/Debug/",
+        "src/PhobosFramework/Logging/GameLogKeeper.cs",
+        "src/PhobosFramework/Rules/OurErrorRule.cs",
+        "src/PhobosFramework/Rules/SeenLineRule.cs",
+        "src/PhobosFramework/Items/StackedApparel.cs",
         "tests/test_test_evidence.py",
         "tests/test_seen_note_cost.py"
+      ],
+      "built": [
+        {
+          "mod": "PhobosFramework",
+          "version": "0.877.0"
+        }
       ]
     },
     {

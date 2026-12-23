@@ -2,6 +2,8 @@
   "description": "Which 'seen in play' notes the game writes (D'thorga Framework's Seen.Note, with its setting on) stand as evidence for which rows of docs/development/in-game-test-pass.md. A note says a feature ran without an error, never that it looked right: a row it flags waits for the owner's word. tests/test_test_evidence.py holds every key here to a note in the source and every note in the source to a row.",
   "doc": "docs/development/in-game-test-pass.md",
   "game": "rimworld",
+  "watch": {"errors": "framework.own-error", "sessions": "framework.session-started"},
+  "claimsFrom": 3040,
   "rows": {
     "3034": {"parts": {"a run is ordered from the placer": [{"key": "aircraft.attack-run-ordered", "variant": "first", "expect": {"rounds": "> 0", "cells": "> 0"}}]}},
     "3035": {"parts": {"she fires inside the limits": [{"key": "aircraft.attack-run-fired", "variant": "fired", "expect": {"degreesOff": "<= 4"}}], "outside them she holds fire": [{"key": "aircraft.attack-run-fired", "variant": "held"}], "the pass is flown out": [{"key": "aircraft.attack-run-ended", "variant": "Done", "expect": {"fired": "> 0"}}]}},
@@ -3472,7 +3474,7 @@
       "company for a colonist in bed": [{"key": "radio.air-company", "variant": "bed-colonist"}],
       "drafted colonists on the guard net": ["radio.guard-net"]
     }},
-    "751": [{"key": "framework.stacked-apparel-worn"}],
+    "751": ["framework.stacked-apparel-worn", {"key": "framework.stacked-apparel-worn", "must": {"worn": "= 1", "lost": "= 0"}}],
     "752": [{"key": "factory.machining-fills-stack"}],
     "732": [{"key": "framework.setup-wizard", "variant": "opened"}],
     "733": {"parts": {

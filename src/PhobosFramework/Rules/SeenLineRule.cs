@@ -9,6 +9,7 @@ namespace Phobos.Framework.Rules;
 /// test-pass tool and D'thorga Companion's Tests page. Fields: format, time (UTC), key, mod, version and an optional detail; since
 /// Framework 0.138.0 (docs/development/seen-in-play-checks.md, N1) also, when given, what it was seen on (on), what kind of thing that is
 /// (kind), which case of the feature (variant) and its figures (values). Readers ignore fields they do not know, so the format stays 1.
+/// Since Framework 0.877.0 a note may say it went wrong (failed), and an error of ours the methods it passed through (through).
 /// Game-free.
 /// </summary>
 public static class SeenLineRule
@@ -18,7 +19,8 @@ public static class SeenLineRule
 
     /// <summary>The line for one sighting, without its line ending. A figure that is not a finite number is left out.</summary>
     public static string Line(string timeUtc, string key, string mod, string version, string? detail, string? on = null, string? kind = null,
-        string? variant = null, IReadOnlyList<KeyValuePair<string, double>>? values = null)
+        string? variant = null, IReadOnlyList<KeyValuePair<string, double>>? values = null, bool failed = false,
+        IReadOnlyList<string>? through = null)
     {
         var text = new StringBuilder(160);
         text.Append("{\"format\":").Append(Format.ToString(CultureInfo.InvariantCulture));
@@ -43,6 +45,17 @@ public static class SeenLineRule
                 text.Append(':').Append(value.Value.ToString("R", CultureInfo.InvariantCulture));
             }
             text.Append('}');
+        }
+        if (failed) text.Append(",\"failed\":true");
+        if (through != null && through.Count > 0)
+        {
+            text.Append(",\"through\":[");
+            for (int i = 0; i < through.Count; i++)
+            {
+                if (i > 0) text.Append(',');
+                Quote(text, through[i]);
+            }
+            text.Append(']');
         }
         return text.Append('}').ToString();
     }

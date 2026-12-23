@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -50,10 +51,13 @@ public static class StackedApparel
         {
             if (wearer.MapHeld != null) GenPlace.TryPlaceThing(rest, wearer.PositionHeld, wearer.MapHeld, ThingPlaceMode.Near);
         }
-        if (!rest.Spawned && rest.holdingOwner == null && !rest.Destroyed)
+        bool lost = !rest.Spawned && rest.holdingOwner == null && !rest.Destroyed;
+        if (lost)
             FrameworkMod.Logger.Warn(wearer.LabelShort + " put on one " + worn.def.label + " from a stack of " + (restCount + 1) + ", and the other "
                 + restCount + " could not be put anywhere.");
-        else if (Seen.Wants("framework.stacked-apparel-worn", worn))
-            Seen.Note("framework.stacked-apparel-worn", worn, restCount + " left " + (rest.Spawned ? "on the map" : "in a container"));
+        bool held = !lost && worn.stackCount == 1;
+        if (Seen.WantsResult("framework.stacked-apparel-worn", held, worn))
+            Seen.Result("framework.stacked-apparel-worn", held, worn, restCount + " left " + (lost ? "nowhere" : rest.Spawned ? "on the map" : "in a container"),
+                values: new KeyValuePair<string, double>[] { new("worn", worn.stackCount), new("lost", lost ? restCount : 0) });
     }
 }

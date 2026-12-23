@@ -80,8 +80,11 @@ Every script is run as `python scripts/<script>`. The third column is the kit do
   caught a fault goes there in the change that fixes it**. Live checks (`perf.py look-check`) take a snapshot: **ask first**; on the
   owner's game a snapshot has no room (error 1450), so add `--freeze` (the game stands still while it is read, 120 s at most). A
   finding is something to look at, never a test (`docs/development/test-automation.md`).
-- **test-pass shows "seen often" apart from "seen working"** (kit 1.293.0, the owner's "Both" on card rv-judging-pace): a step
-  before a verdict, never one, and never written into the test list. **`python scripts/test-pass.py brief --since REV`** (REV the
+- **test-pass accepts rows by itself, and that is never a pass** (kit 1.315.0; `docs/development/accepting-tests.md`): **by proof**, when every
+  claim a machine can check was shown, or the weaker **seen often**, with no fault noted. It is worked out at every reading, so never write or
+  edit an accepted sentence by hand: `apply --apply` does. **A row it lists as taken back is a session's work, not the owner's.**
+  `python scripts/test-pass.py claims --rows ID` gives the fingerprints; the session that wrote a row's claims never checks them itself.
+- **A session's own rows are shown to the owner as it ends.** **`python scripts/test-pass.py brief --since REV`** (REV the
   commit the work started from) gives the short list for a session's end: at most five of its own rows, for the owner's yes or no
   in a line; write each answer with `apply --verdict ROW:passed --apply`. Every session that wrote or changed rows shows it at its end:
   the shared rule (kit 1.294.0, card rv-brief-rule).

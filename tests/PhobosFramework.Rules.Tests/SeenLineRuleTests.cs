@@ -24,6 +24,11 @@ public class SeenLineRuleTests
         Assert.EndsWith("\"detail\":\"\\u0001\"}", SeenLineRule.Line("t", "k", "m", "v", "\u0001"));
 
     [Fact]
+    public void AResultThatWentWrongAndAnErrorsPathFollowTheFigures() => Assert.Equal(
+        "{\"format\":1,\"time\":\"t\",\"key\":\"k\",\"mod\":\"m\",\"version\":\"v\",\"values\":{\"lost\":1},\"failed\":true,\"through\":[\"A.B\",\"C.D\"]}",
+        SeenLineRule.Line("t", "k", "m", "v", null, values: new[] { Pair("lost", 1) }, failed: true, through: new[] { "A.B", "C.D" }));
+
+    [Fact]
     public void TheLineIsOneLine() => Assert.DoesNotContain("\n", SeenLineRule.Line("t", "k", "m", "v", "x\ny"));
 
     [Fact]

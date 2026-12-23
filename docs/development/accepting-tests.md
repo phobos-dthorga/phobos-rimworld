@@ -1,7 +1,10 @@
 # Tests that accept themselves (23 Dec 2026)
 
-**Status (23 Dec 2026):** designed; the owner answered all six cards the same day ([the answers](#the-cards)). It waits for their go, and
-for their yes to the rule's exact words. No code is changed. Slices: `config/designs/ta.json`.
+**Status (23 Dec 2026):** **slices `ta-s1`, `ta-s2` and `ta-s3` are built** (phobos-modkit 1.315.0 and D'thorga Framework 0.877.0), on the
+owner's word of the same day: "Yes to the wording, and go ahead and start building, all as a new session though". The yes is to the exact
+words in [TA9](#ta9-the-shared-rule). [What was built, and what differs from the plan](#as-built-ta-s1-to-ta-s3). Slices `ta-s4` to `ta-s9`
+wait for a go of their own. The owner answered all six cards on the day it was designed ([the answers](#the-cards)). Slices:
+`config/designs/ta.json`.
 
 **The answer first.** A test row leaves the owner's list by itself in one of two ways, each with a label of its own, and neither is ever
 called "tested" or "passed":
@@ -20,12 +23,12 @@ Labels: **[O]** the owner's words; **[A]** the agent's proposal, for the owner t
 
 ## Read this first
 
-- **Nothing changes until the shared rule does.** "Nothing counts as tested until the owner says so" stands until slice `ta-s1` puts
-  the owner's new wording in its place ([the rule](#ta9-the-shared-rule)).
+- **The shared rule has changed**, in the owner's words ([the rule](#ta9-the-shared-rule)): a row may be accepted without them, and only
+  their word makes it tested or passed.
 - **"Seen often" is never called proof.** It says the code ran many times and nothing complained.
-- **"Off" figures are not faults today.** `expect` picks which notes count. Faults need a second word, `must` (TA3).
-- **The game never writes a failure that follows a success** in the same session. Until that is mended (TA5), "no fault noted" is a
-  weak statement, so `ta-s3` should come early.
+- **"Off" figures are not faults.** `expect` picks which notes count. Faults need a second word, `must` (TA3).
+- **Most of our code still notes only success.** Since Framework 0.877.0 a note can say something went wrong, even after a good one, but
+  each place in the code has to be changed to say it. Until then "no fault noted" stays a weak statement for that row.
 - **The tallies this builds on are in phobos-modkit 1.313.0** (slice `sp-s3.1`, pushed 23 Dec 2026).
 
 ## What the owner asked [O]
@@ -218,7 +221,8 @@ phobos-modkit's `rules/every-session.md` says today: "**Nothing counts as tested
 owner has not reported: a build, a unit test, a run on a fixture or a browser audit is never a test in the game or on screen."
 
 **Only the owner changes it.** They chose "Two words, kept apart" [O]. That card spoke only of proof, and they also chose to accept rows
-seen often, so the wording below names both. **It waits for the owner's yes to these exact words:**
+seen often, so the wording below names both. **The owner said yes to these exact words on 23 Dec 2026**, and they stand in the shared rules
+since phobos-modkit 1.315.0:
 
 > **Only the owner's word makes a thing tested or passed.** A repository's test list may also **accept** a row without it, and always says
 > on what: **by proof**, when every claim a machine can check was shown true in the running game by figures or checked results; or
@@ -230,6 +234,47 @@ The rest of the rule, that nothing is labelled "untested", stays.
 
 The same change then reaches every place that repeats the rule: this repository's `AGENTS.md` and `src/AGENTS.md`, the kit's
 `docs/test-pass.md`, `docs/checks.md` and `docs/design-progress.md`, [game runs](game-runs.md), and Companion's `docs/test-list.md`.
+
+## As built: `ta-s1` to `ta-s3`
+
+**On the day it was built, 281 rows are accepted as seen often and none by proof** [C, the owner's list of 23 Dec 2026]. None by proof,
+because no row's claims are written yet; that is `ta-s4`. Nothing was written into the test list: `test-pass apply` does that, and the
+report works acceptance out at each reading.
+
+| Of the 416 rows seen often that evening (402 when this was designed) | Rows |
+| --- | --- |
+| Accepted, seen often | 281 |
+| Held back: their words may ask for a look, a sound or wording | 128 |
+| The owner has already passed part of the row, so their word stands and the row waits for the rest of it | 7 |
+
+**What differs from the plan, all agent choices for the owner to revise** [A]:
+
+- **The word search is wider than the design's**, which would have let 12 more through. It also stops at "you see", "visible", "flash",
+  "flicker", "blink", "flame", "smoke", "glitter", "trail" and "spark".
+- **Figures that a claim needs but a note does not carry make the note "off"**, neither shown nor a fault.
+- **The gate asks for claims from row 3040 on** (`claimsFrom`); the highest row was 3039 when it went in.
+- **An error is ours only when the first method on its path that is not the engine's is ours.** One raised inside another mod's
+  code that we called takes nothing back. Stricter than the log's own "our code was on the path".
+- **At most 1,000 kinds of error are looked at in a session, and 100 noted.** A storm of the same error costs one look-up a line.
+- **A session's start is noted once for each of our mods running**, and only when the game's log can be heard.
+- **After a fault, another mod's notes for the row count only where they went on after it**; the mod at fault needs a newer version.
+- **The first code to use it is row 751** (one hand-held worn, the rest put back): it reads the stack back and says when any was lost.
+
+**What "no error in so many sessions" cannot see** (found by a second session's reading of the code, 23 Dec 2026):
+
+- **Two different errors can count as one kind**: the same first line, starting in the same method of the engine's. If another mod's comes
+  first, ours is not read that session.
+- **A session counts as watched from its start**, even if it later stops hearing errors: past the 1,000 kinds or 100 notes, when the
+  game's log stops for good, or when the setting was switched on part-way.
+- **An error while a save loads is written at the first frame of play.** Quitting before that loses it, and that session's start too.
+
+**Left for later slices:** the spot check and the rule that stops the weaker way (TA7) come with the Tests page, `ta-s5`. Companion
+0.213.0 already shows a part whose notes say something went wrong under "Look into this"; `ta-s5` adds each row's standing, the accepted
+counts and our own errors to its types, and `npx vitest run src/lib/shell/keptLayouts.test.ts` there then says what to write in
+`config/kept-answers.json`.
+
+**How code says something went wrong**: `Seen.WantsResult(key, held, on)`, then `Seen.Result(...)`, in D'thorga Framework's own `Seen`
+classes. Other mods' `Seen` classes gain it when they first need it.
 
 ## What the owner would see
 

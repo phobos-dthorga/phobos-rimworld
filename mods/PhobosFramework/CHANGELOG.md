@@ -4,6 +4,30 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.877.0] - 2026-12-23 - Draft
+
+The file of features seen working says what went wrong too (slice ta-s3 and slice ta-s2.3; docs/development/accepting-tests.md, TA5 and TA8), so a test row
+accepted without the owner's word can be taken back by a later fault. No setting is added, removed or given a new default.
+
+### Added
+
+These are written only while Note features as they are seen working is on.
+
+- **A result that did not hold is noted**, once a session for each case and thing, even after a good one. The first to say it is a stack of hand-helds put on
+  one at a time: its note says how many are worn and how many were lost (test row 751).
+- **An error that came from our own code is noted**, with the mod, its version and the methods it passed through. One raised inside another mod's code is not
+  counted as ours. The same error is read once a session, and at most 100 different ones are noted.
+- **Each session's start is noted**, with every D'thorga mod running and its version, so a row can say how many sessions ran without an error of ours.
+
+### For modders
+
+- **Seen.Result and Seen.WantsResult** note how something turned out, held or not. Work it out from what the game holds afterwards, never from what was just set.
+- **A new test row comes with its claims**, from row 3040 on: each thing it says passes, and how that is settled. The gate refuses one without them.
+
+### Save compatibility
+
+- Safe to update mid-game: nothing saved changes.
+
 ## [0.876.0] - 2026-12-23 - Draft
 
 Attack runs for any aircraft of ours (slice ar-s1, AR1 to AR19; docs/development/aircraft-attack-runs.md), on the owner's go of 23 Dec 2026. Inspired by

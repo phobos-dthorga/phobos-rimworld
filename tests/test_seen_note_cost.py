@@ -11,9 +11,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CALL = re.compile(r'\b(?:Medical\.)?Seen\.Note\(')
+CALL = re.compile(r'\b(?:Medical\.)?Seen\.(?:Note|Result)\(')
 BUILDS = re.compile(r'\+|\.ToString\(|ToStringPercent\(|string\.Join\(|\$"')
-GUARD = re.compile(r'\bSeen\.Wants\(|\bSeen\.On\b|\bSeenInPlay\.On\b')
+GUARD = re.compile(r'\bSeen\.Wants(?:Result)?\(|\bSeen\.On\b|\bSeenInPlay\.On\b')
 STRING = re.compile(r'"(?:[^"\\]|\\.)*"')
 
 
