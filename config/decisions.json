@@ -31,6 +31,32 @@
       "why": "The gain is large and measured for the C-27J; the Osprey's main sounds are already real recordings",
       "from": "docs/development/sound-lora-pilot.md",
       "asked": "2026-12-21"
+    },
+    {
+      "id": "ms-machine-names-promised",
+      "question": "Should we promise other authors that the machine model's names won't change?",
+      "context": "docs/modding/machines.md now shows other authors how to put our machine model on their own buildings. It says the names may still change before the first public release. The satellite kit, the UI kit and world lines already have a promise in docs/modding/stability.md. Breakdowns by use (ms-s10) and the cost lines (ms-s6) are still to come, and could want a field renamed.",
+      "options": [
+        {
+          "id": "after-ms-s10",
+          "label": "Promise after breakdowns by use",
+          "detail": "The page keeps its warning until ms-s10 is built or set aside, then the names are promised"
+        },
+        {
+          "id": "now",
+          "label": "Promise now",
+          "detail": "Authors can build on it today; from now on we only add to it, and an old name stays beside a new one"
+        },
+        {
+          "id": "at-release",
+          "label": "Leave it until the first release",
+          "detail": "No promise of its own; everything is frozen at release anyway"
+        }
+      ],
+      "lean": "after-ms-s10",
+      "why": "Breakdowns by use adds to the same comp, so its names are likeliest to settle once that is built; nobody else uses them yet, so waiting costs little",
+      "from": "docs/development/machine-systems.md",
+      "asked": "2026-12-23"
     }
   ]
 }

@@ -61,7 +61,8 @@
       "touches": ["docs/modding/", "record: docs/development/machine-systems.md"],
       "state": "firm",
       "go": {"date": "2026-12-23", "words": "Go to build, by card: Page for other authors"},
-      "rows": ["MS16"]
+      "rows": ["MS16"],
+      "built": [{"commit": "c813f8708"}]
     },
     {
       "id": "ms-s6",
