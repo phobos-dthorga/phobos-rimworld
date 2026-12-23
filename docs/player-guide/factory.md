@@ -222,8 +222,8 @@ synthesizer) or Basic factories (refinery, oven) as well. Values are each mod's 
 a **batch of four**, four times the lab's work per unit, no skill.
 
 - **Some outputs stack small** (hemogen packs to 10, vaccines and antiserums to 15, medicine to 25): empty the output hopper.
-- **Glitterworld medicine needs five input hoppers**: the usual three plus the two behind the granulator's corners. If the corner
-  cells don't light up as input slots, feed the fourth ingredient by belt into one of the three.
+- **Glitterworld medicine needs four input hoppers**, one more than the usual three: the granulator has five input cells for it, the
+  extra two behind its corners. If those don't light up as input slots, feed the fourth ingredient by belt into one of the three.
 - **The infusions need both Deep Pills and Medicines+.** A reproduction pill bill makes one pill at a time, one sample per hopper cell.
 
 ### Neutroamine
@@ -356,7 +356,8 @@ With Vanilla Chemfuel Expanded these draw their chemfuel from the pipes, as the 
 
 The conveyor oven's wet bills use water from your plumbing as they work. **Run a pipe that touches any side of the oven, connected to
 a water tower**; a run can pass through the oven. With no water the oven pauses, keeps its batch and still uses power; its inspect
-text says what is missing. Both options are under **Options, Mod settings, D'thorga Factory Additions**.
+text says what is missing. The two options, **Factory bills need piped water** and **Contaminated
+water can poison food**, are under **Options, Mod settings, D'thorga Factory Additions**.
 
 | Bill | Water a batch | A day at base speed | A batch made with contaminated water |
 | --- | --- | --- | --- |

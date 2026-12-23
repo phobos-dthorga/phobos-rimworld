@@ -1,6 +1,6 @@
 # Lines that looked wrong in the documentation clean-up of 23 Dec 2026
 
-**Status (23 Dec 2026):** a work list; checked against the code row by row since, and a row leaves when it is dealt with. 49 rows.
+**Status (23 Dec 2026):** a work list; checked against the code row by row since, and a row leaves when it is dealt with. 37 rows.
 
 While the pages were tightened ([the clean-up](docs-clean-up.md)), these places were noticed where a page disagrees with itself or
 with another page, or says something a reader could not follow. Each was left exactly as written.
@@ -12,22 +12,10 @@ with another page, or says something a reader could not follow. Each was left ex
 - **Pages named without a folder are chapters of `docs/player-guide/`.** Section names are as they stood before the clean-up; a
   few moved inside their page.
 
-## Player guide (12)
+## Player guide (0)
 
 | Page | Where | What looks wrong |
 | --- | --- | --- |
-| `getting-started.md` | Removing a mod | The table has no row for **D'thorga Farming** or **D'thorga Submarines**, though "What each mod needs" lists both |
-| `getting-started.md` | Research | The **D'thorga: Submarines** tab is "set aside for now", while the needs table lists D'thorga Submarines as a mod |
-| `getting-started.md` | Removing a mod, D'thorga Framework | "whatever is left in them goes with the mod" does not say which of the listed things it covers; the tightened page reads it as steps 1 to 5 |
-| `help-from-other-factions.md` | A supply drop from an ally | The link reads "aircraft and sling loads" but points to `air-drops-and-rescue.md` |
-| `help-from-other-factions.md` | Meeting a raid on the road | **Enemies plan their raids** is called the default, but has no row in the page's settings table |
-| `farming.md` | Read this first | "Build it away from bedrooms, or with a wall between" sits under the pulp vat's plumbing, but reads as the wood chipper's noise advice |
-| `chemistry.md` | The heated asphalt tank; pipe | One D'thorga Framework setting is named **Heaters in heated tanks** in one place and **Heaters in heated tanks and pipes** in the other |
-| `chemistry.md` | Rocket propellants | A launch is "40 kg of rocket kerosene and 100 kg of liquid oxygen" in one place and "40 flasks ... and 100" in another; the page never says a flask is 1 kg |
-| `chemistry.md` | The crude column | The table's 28 kg of kerosene and 139 blocks of asphalt a day do not say which firing they are for |
-| `chemistry.md` | The liquid pipe | The **heavy cut pipe** is the only liquid pipe with no machine named as its source |
-| `factory.md` | New bills | "Glitterworld medicine needs five input hoppers", but its bill lists four ingredients and the next sentence speaks of "the fourth ingredient" |
-| `factory.md` | Piped water and food poisoning | "Both options are under ... D'thorga Factory Additions", but the page names only one option |
 
 ## Modder pages (18)
 

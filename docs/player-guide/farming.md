@@ -157,8 +157,8 @@ what a full cover adds there.
    units of **wood pulp**, slowly. Or build a **pulp vat** under **Architect > D'thorga > Farming** (no research, no power): its
    **Beat pulp** bill grinds 10 units of wood chips into 9 of pulp. A colonist turns its crank; the **vat motor** upgrade (after
    Electricity) turns it two and a half times as fast while it has power, and the crank takes over when the power goes. **With Dubs Bad
-   Hygiene the vat needs plumbing with a water tower**, beneath it or against its side: its bills wait without water. Build it away
-   from bedrooms, or with a wall between: another room hears much less of it.
+   Hygiene the vat needs plumbing with a water tower**, beneath it or against its side: its bills wait without water. The vat can be
+   heard too: build it away from bedrooms, or with a wall between.
 2. **Press it.** Build a **paper press** under **Architect > D'thorga > Radio**: **Press paper** turns 10 units of pulp into 10 of
    **wet paper**.
 3. **Hang it to dry.** Build a **drying rack** (3 by 1). Haulers bring wet paper to it and take the newsprint to storage by

@@ -106,7 +106,7 @@ Laying the pipes:
 | **Cryogenic air plant** | Air | **Liquid oxygen**, about 31 kg a day; nitrogen to its pipe | About 4.2 kW | 280 steel, 8 components |
 
 - **With D'thorga Signals and Society, the launch silo needs propellant**: 40 kg of rocket kerosene and 100 kg of liquid oxygen for
-  each launch, as 40 flasks of kerosene and 100 of oxygen. Without this mod it needs none.
+  each launch, as 40 flasks of kerosene and 100 of oxygen (a flask is 1 kg). Without this mod it needs none.
 - **Colonists fill the silo's two tanks by themselves**; the silo says which is short and by how much. One still and one air plant
   fill them in about three days. A liquid pipe from a fuel tank, and one from a cold sphere, refill it after every launch.
 - **Haulers bring chemfuel to the still** and carry the flasks and the chemfuel away. About 140 kg of chemfuel a day goes in, and most of it comes back out.
@@ -160,7 +160,7 @@ Two tanks, also under rocket propellants, keep the flasks off the stockpile floo
 
 - **Each liquid has its own pipe** (rocket propellants; 3 steel, or 4 under the floor): a **rocket kerosene pipe** from the kerosene
   still's blue drum and the crude column, a **chemfuel pipe** from the still's red drum, a **liquid oxygen pipe** from the cryogenic
-  air plant, and a **heavy cut pipe**, into a fuel tank or a cold sphere. A pipe against any side of a tank or a machine joins it.
+  air plant, and a **heavy cut pipe**, which no machine fills yet, into a fuel tank or a cold sphere. A pipe against any side of a tank or a machine joins it.
   Each liquid has a **valve** too.
 - **Pipes of different goods never join**, so they may run side by side or cross on one cell. Asphalt goes along a heated pipe of
   its own (below), and bottled gas along the bottled gas pipe.
@@ -226,7 +226,7 @@ and emptied by haulers, by its levels, and by a heated asphalt pipe laid against
 - **Without power it cools over days**: about nine days from 150 to 100 °C when full, sooner when less full or in the cold. Its inspect
   text says how long until it sets.
 - **Warming takes days too**: about twelve days to bring a full tank from cold to 100 °C. D'thorga Framework's setting **Heaters in
-  heated tanks** makes the heater twice, three or five times as strong: at five times (10 kW) a full tank warms in about two days, and
+  heated tanks and pipes** makes the heater twice, three or five times as strong: at five times (10 kW) a full tank warms in about two days, and
   once hot it still draws only about 1.6 kW.
 - **Blocks brought in cold take their share of its heat**, so filling it fast cools it. Fill it as the column makes asphalt, rather
   than all at once from a stockpile.
@@ -275,7 +275,7 @@ both on one pipeline.
 
 | Takes | Gives | Power | Size | Costs |
 | --- | --- | --- | --- | --- |
-| About 405 units of crude a day, from the pipeline | About 188 units of chemfuel a day back into the pipeline; 28 kg of **rocket kerosene**; 139 blocks of **asphalt**; 6.5 kg of **bottled gas** | About 5 kW | 6 by 4 | 450 steel, 10 components |
+| At full firing, about 405 units of crude a day, from the pipeline | About 188 units of chemfuel a day back into the pipeline; 28 kg of **rocket kerosene**; 139 blocks of **asphalt**; 6.5 kg of **bottled gas** | About 5 kW | 6 by 4 | 450 steel, 10 components |
 
 - **Chemfuel goes back into the pipeline**, to Rimefeller's tanks. With no tank to take it, haulers carry it out as chemfuel.
 - **Rimefeller's own refinery makes more chemfuel from the same crude** (about 202 units from 405, at its default 2 to 1). The column

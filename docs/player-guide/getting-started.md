@@ -202,8 +202,8 @@ A home's power can be sent across the world map, to other homes of yours, far ra
 
 ## Research
 
-Our research projects sit on their own **D'thorga** tab in the research window, and submarines on **D'thorga: Submarines**, which is
-set aside for now and shows only in a colony that has already researched some of it ([submarines](submarines.md)). An
+Our research projects sit on their own **D'thorga** tab in the research window, and the Fathom seabed crawler's on **D'thorga: Submarines**,
+which is set aside for now with her and shows only in a colony that has already researched some of it ([submarines](submarines.md)). An
 existing colony that had already researched what one of our projects replaced gets that project free, once, when it loads.
 
 <!-- generated: table research -->
@@ -246,7 +246,9 @@ for what went missing, and with vehicles the save may fail to load.
 | Mod | Before you remove it |
 | --- | --- |
 | D'thorga Framework | Remove the mods that need it first. If vehicles used the systems, do the numbered steps under this table |
-| D'thorga Vehicles | **Scrap every one of our vehicles** (tipper, tanker, drill rig, survey truck, generator set, seabed crawler, every trailer, the Osprey): they go with the mod. Pack up a set-up generator set first, or its cable end is left behind. **Take every vehicle out of every garage**, and **empty and deconstruct every bulk bunker and loading chute**, or their goods are left on the ground. Other mods' vehicles go back to the general systems |
+| D'thorga Vehicles | **Scrap every one of our vehicles** (tipper, tanker, drill rig, survey truck, generator set, excavator, seabed crawler, every trailer and field kitchen, the Osprey, the C-27J): they go with the mod. Pack up a set-up generator set first, or its cable end is left behind. **Take every vehicle out of every garage**, and **empty and deconstruct every bulk bunker and loading chute**, or their goods are left on the ground. Other mods' vehicles go back to the general systems |
+| D'thorga Farming | **Empty every bin, silo, combine and drill**: the machines go with the mod, with the grain and seed in them, and so do wood chips. Paddocks become plain growing zones |
+| D'thorga Submarines | Put her crew ashore and unload her: the strategic submarine, her sisters and a frame in dock go with the mod |
 | D'thorga Medical | In its settings press **Remove every condition this mod adds, from every pawn**. Deconstruct its machines and burn unit beds; sell, use or destroy its items |
 | D'thorga Factory Additions | Remove the bills it added from each machine's Processes tab and let running batches finish. Deconstruct every deep factory hopper and fabrication bay |
 | D'thorga Chemistry | Let haulers empty its bins, then deconstruct every machine, gas holder, valve and pipe: you get part of the steel back. Quicklime and urea stay, as they are D'thorga Framework's |
@@ -267,7 +269,7 @@ for what went missing, and with vehicles the save may fail to load.
 7. Sell or use up jump-start kits and booster packs for a clean log: they vanish with an error line each.
 8. Press **Remove the added parts from this colony's vehicles** in **D'thorga Vehicle Systems** settings, then save.
 
-Whatever is left in them at steps 1 to 5 goes with the mod. A line per missing map component on the next load is harmless.
+Whatever you leave in place at steps 1 to 5 goes with the mod, with what is in it. A line per missing map component on the next load is harmless.
 
 ## When something goes wrong
 
