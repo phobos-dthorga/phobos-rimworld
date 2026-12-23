@@ -5,6 +5,20 @@ from your water towers. Nobody has to stand at a basin filling bottles. [Back to
 
 ![A colonist filling a bottle from a tap under a water tower at night](../../mods/PhobosWaterTap/About/Preview.png)
 
+## The five-minute version
+
+**What it is**: a small **Dubs Bad Hygiene** fixture that keeps a stack of bottled water ready and refills it by itself from your
+water towers.
+
+1. **Have Dubs Bad Hygiene with its thirst option on**: without thirst the tap doesn't appear.
+2. **Research plumbing.** Find the tap under **Architect > Hygiene** (20 steel).
+3. **Build it on a pipe or next to one**, with **a water tower on that pipe network**. It needs no power.
+4. Press **Fewer bottles** or **More bottles** for how many this tap keeps ready, 0 to 10.
+5. Press **Colony limit +10** for a big colony or before a long caravan: the map's limit starts at 50.
+
+**What bites**: **it changes every water bottle in your game**, so colonists on untreated water can get sick from bottles.
+**Deconstructing a tap: lay a pipe back on its cell**, or your plumbing may be cut in two.
+
 ## Read this first (gotchas)
 
 - **Needs Dubs Bad Hygiene with its thirst option on**, and D'thorga Framework. Without thirst there are no water bottles, so the tap

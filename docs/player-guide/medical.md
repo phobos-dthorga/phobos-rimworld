@@ -12,6 +12,20 @@ Rescue**, which handle care where a colonist falls; it handles what happens in b
 | [Doctors who dose](medical-doses.md) | Painkillers, cures, preventives, vaccines and long-term care, given by doctors on their own |
 | [Radiation](medical-radiation.md) | Doses, radiation sickness, late effects, medicines, fallout dust, radiation control |
 
+## The five-minute version
+
+**What it is**: burns, smoke, gas and radiation matter, doctors dose and operate on their own, patients are sorted by how urgently they
+need help, and hospital and field equipment treats it all.
+
+1. Give someone at each end of your base **Doctor work**.
+2. Research **Respiratory care** on the D'thorga tab, and build an **oxygen concentrator** touching your hospital beds.
+3. Hang a **smoke and carbon monoxide alarm** in each bedroom and hospital.
+4. Build a **burn unit bed** if fire is a threat, and a **safety shower** if you fight with acid or gas.
+5. Make or buy medicine, painkillers, oxygen and kits: **stock decides everything**.
+
+**What bites**: **people in pain fetch their own painkillers by default**, so check your drug policies first. **Carbon monoxide ignores
+gas masks** and lingers in a shut room for hours: open a door or a vent.
+
 ## Read this first (gotchas)
 
 - **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#medical), for this chapter.
@@ -43,9 +57,8 @@ flowchart TD
     Surgery --> Recover
 ```
 
-**A bed is where most of it happens**, and **stock decides everything**: medicine, painkillers, oxygen and kits have to be made or bought.
-Search and Rescue and More Injuries treat a patient where they fell and carry them to bed; D'thorga Medical takes over there. **Our
-doctors never hold someone on the ground against a carrier**: what they started goes on at the bed.
+- **Stock decides everything**: medicine, painkillers, oxygen and kits have to be made or bought.
+- **Our doctors never hold someone on the ground against a carrier**: what they started goes on at the bed.
 
 ## Triage
 
@@ -69,7 +82,6 @@ first**.
   at the table no higher than the setting (5%). **Bills you added are never withdrawn.**
 - **How far the doctors may go**, a button on each person and beside the medicine setting: never without orders; to save life (the
   default for colonists, slaves and prisoners); to save life or a limb; any repair. Guests start at never.
-- **When nobody can do an operation a patient needs, a message says what is missing**: skill, a tool, research or risk.
 - **A healer mech serum for the dying** (Settings, Triage; off): for an expectant patient whose killing condition it would mend. A letter
   tells you.
 - **Replacement parts for missing body parts** (Settings, Triage; off for everyone): by group, and with a button on each person. Doctors
@@ -83,12 +95,12 @@ first**.
 
 ![Medical machines: oxygen concentrator, bedside oxygen stand, oxygen cylinder trolley, ventilator, nebuliser, anaesthesia machine, steriliser, safety shower, smoke and carbon monoxide alarm, burn unit bed, hyperbaric chamber, oxygen electrolyser and liquid oxygen store](images/medical-machines.png)
 
-**Bedside machines go touching a hospital bed**, as a vitals monitor does; one can serve two beds. **Nobody has to be told**: a patient
-who needs oxygen gets it, and doctors use the kits as Doctor work. A patient set to no care is left alone. The research is on the D'thorga
-tab.
-
-**What to build first:** an **oxygen concentrator** by your hospital beds, a **smoke and carbon monoxide alarm** in each bedroom and
-hospital, a **burn unit bed** if fire is a threat, and a **safety shower** if you fight with acid or gas.
+- **Bedside machines go touching a hospital bed**, as a vitals monitor does; one can serve two beds.
+- **Nobody has to be told**: a patient who needs oxygen gets it, and doctors use the kits as Doctor work. A patient set to no care is
+  left alone.
+- **The research is on the D'thorga tab.**
+- **What to build first**: an **oxygen concentrator** by your hospital beds, a **smoke and carbon monoxide alarm** in each bedroom and
+  hospital, a **burn unit bed** if fire is a threat, and a **safety shower** if you fight with acid or gas.
 
 <!-- generated: table medical-equipment -->
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: the Needs column, the Research column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
@@ -136,8 +148,8 @@ chamber or with the hand pump), never above normal. With More Injuries it also h
 
 ## Adding More Injuries to an old colony
 
-More Injuries adds body parts, which scrambles old wounds, lost limbs and bionics in a save written without it. D'thorga Medical puts them
-back, for any mod that adds body parts.
+**More Injuries adds body parts, which scrambles old wounds, lost limbs and bionics in a save written without it.** D'thorga Medical puts
+them back, for any mod that adds body parts.
 
 1. **Back up the save** and load the copy.
 2. **Switch on More Injuries and D'thorga Medical in the same step.**

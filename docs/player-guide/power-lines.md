@@ -1,6 +1,6 @@
 # Power lines across the world map
 
-**D'thorga Framework** lets you send a home's power across the country: to another home of yours, to a far radar site, and to towns that pay
+**D'thorga Framework lets you send a home's power across the country**: to another home of yours, to a far radar site, and to towns that pay
 for it. [Back to the guide](README.md).
 
 ![A lineworker up a pole stringing wires across the hills at dusk, a lit settlement beyond](banners/power-lines.png)
@@ -16,12 +16,24 @@ for it. [Back to the guide](README.md).
 ## Your first line
 
 1. **Research Batteries**, and build a **line transformer** (Architect, **D'thorga**; 150 steel, 3 components, Construction 5) on your power grid. It starts as **Sends power out**, up to 3,500 W.
-2. Select it and press **Plan a power line**. The world map opens. Move the mouse: the route is drawn to it, with its tiles and what it takes. Click where the line should end.
-3. **Read the window.** It says how long the line is, how many days the work takes, what would arrive with each wire, and which towns it passes. Choose a wire, or **Go on from there to another place** to steer it round something.
+2. Select it and press **Plan a power line**. The world map opens and draws the route to your mouse. Click where the line should end.
+3. **Read the window**: the line's length, the days of work, what would arrive with each wire, and the towns it passes. Choose a wire, or **Go on from there to another place** to steer it round something.
 4. **Send a caravan with the steel and somebody who can build**, on foot or in vehicles. Select it on the world map and press **Lay the planned line**. It goes to the line and lays it by itself, tile after tile.
-5. **At the far end**: in a home of yours build another transformer and set it to **Takes power in**. A far radar site takes what it needs by itself. For a town, see below.
+5. **At the far end**: a home of yours needs another transformer, set to **Takes power in**. A far radar site takes what it needs by itself. For a town, see below.
 
-**Bring machines, and it goes sooner** (Framework 0.849.0):
+**On the way:**
+
+- **The caravan rests at night as always, and needs food for the trip.**
+- **Send it anywhere else and it leaves the line as it is.** Press the button again to go on.
+- **If it runs out of steel**, it waits there and says so.
+
+| | |
+| --- | --- |
+| **Work for a tile** | 18 hours of one builder of middling skill: three of them do it in half a working day. Hills and mountains take longer |
+| **Where it cannot go** | Open water, and mountains nobody can cross |
+| **Forks** | A line may start from, join or cross another. Where wire is already there, nothing is paid twice |
+
+**Bring machines, and it goes sooner:**
 
 | Machine | What it does | How much sooner a tile is laid |
 | --- | --- | --- |
@@ -32,15 +44,7 @@ for it. [Back to the guide](README.md).
 - **They burn fuel for it**, and need their crew aboard. A machine whose tank is down to **a quarter** stops helping, so that it can still travel. The people go on by hand.
 - **Machines help** is a button on a caravan at work. Switch it off to save the fuel.
 - **Point at Stop the line work** to see how far the tile is, who helps, and why one does not.
-- **A caravan that stops on its way says why**: an empty tank, too few people to drive, too much weight, or a fault. Put it right, and it goes on by itself.
-
-**The caravan rests at night as always, and needs food for the trip.** Send it anywhere else and it leaves the line as it is; press the button again to go on. If it runs out of steel it waits there and says so.
-
-| | |
-| --- | --- |
-| **Work for a tile** | 18 hours of one builder of middling skill: three of them do it in half a working day. Hills and mountains take longer |
-| **Where it cannot go** | Open water, and mountains nobody can cross |
-| **Forks** | A line may start from, join or cross another. Where wire is already there, nothing is paid twice |
+- **A caravan that stops on its way says why.** Put it right, and it goes on by itself.
 
 ## Which wire
 
@@ -73,11 +77,11 @@ for it. [Back to the guide](README.md).
 | **Up to ...** | The most it sends or takes, from 500 to 25,000 W. Sending, it draws only what the far ends use and what is lost on the way |
 | **Always sends / Home first below ...** | With home first, it stops while your batteries hold less than 25%, 50% or 75%, and starts again a tenth above that. A town in the dark does not care why |
 
-**If your home cannot spare what the line would draw**, the transformer goes off and comes on again by itself once it can, as any machine does.
+**If your home cannot spare what the line would draw**, the transformer goes off and comes on again by itself once it can.
 
 ## Selling power to a town
 
-**Who buys**: towns of people with industry who are not your enemies. The **Power lines** window lists the nearer ones, with how far they are, what they would take and what they would pay.
+**Who buys**: towns of people with industry who are not your enemies. The **Power lines** window lists the nearer ones, with what they would take and pay.
 
 1. **Agree.** Press **Offer power** at a caravan there, or in the window. You need a caravan at the town, a powered comms console at home, or a radio that reaches them. Choose all they want, half or a quarter.
 2. **Lay the line** to the town, if it is not there yet. They wait for it for a year (60 days).
@@ -111,7 +115,12 @@ Three settings beside it, all **off** until you turn them on:
 | **Enemies cut power lines** | A hostile town within **5 tiles** cuts one about once in 30 days, or pulls down a power place nobody is at | Plan the line farther off. People on the spot keep them away |
 | **Enemies tap power lines** | They take 500 to 2,000 W, and **nobody tells you** | In the **Power lines** window, **Lost on the way** turns amber when the wire cannot explain it. **Go over this line** finds it |
 
-**Your storyteller has a say in what enemies do.** After a cut or a tap there is as much peace as yours leaves between two large threats, and some leave none. It is less often after losses of your own, as far as your difficulty allows for them. A storyteller who has sent no large threat in the first 60 days brings neither until they do, and nor does a difficulty without large threats. Falling and burning lines go by age, weather and country alone.
+**Your storyteller has a say in what enemies do:**
+
+- **After a cut or a tap there is as much peace as yours leaves between two large threats**, and some leave none.
+- It is less often after losses of your own, as far as your difficulty allows for them.
+- A storyteller who has sent no large threat in the first 60 days brings neither until they do, and nor does a difficulty without large threats.
+- Falling and burning lines go by age, weather and country alone.
 
 ## Places that make power
 
@@ -138,7 +147,7 @@ Three settings beside it, all **off** until you turn them on:
 
 ## The window
 
-Press **Power lines** at a transformer, at a home on the world map or at a caravan. It has your transformers, the places that make power, the towns to ask, every line with what goes in and what is lost on the way, the towns that take your power and those that would. **Show** moves the world map there.
+**Press Power lines** at a transformer, at a home on the world map or at a caravan. It lists your transformers, the places that make power, the towns to ask, every line with what goes in and what is lost on the way, and the towns that take your power or would. **Show** moves the world map there.
 
 On the world map a line that stands is drawn with its poles, a planned one broken and blue, a fallen one red, and one to be taken down orange.
 

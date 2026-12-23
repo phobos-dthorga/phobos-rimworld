@@ -11,6 +11,18 @@ from it; without the mods it patches, it does nothing. [Back to the guide](READM
 | [Nuclear strikes and radiation](patches-nuclear.md) | InterRim Ballistic Missile's blast, the extinction-class warhead, radiation from other weapons, RimPacts |
 | [Colony work](patches-colony.md) | Rearm and refuel, soldiers who keep their guns, drone platforms, mech rechargers, autoclaves, drippers, turret hulls, heavy castings |
 
+## The five-minute version
+
+**What it is**: fixes and adjustments to other authors' mods, each switched on only while that mod is active.
+
+1. **Switch it on yourself**: nothing else requires it. It needs Harmony and D'thorga Framework.
+2. **Load it after the mods it patches**; RimSort does this from its About file.
+3. Find each mod you play with in the table **What it changes, mod by mod**, and do what its last column says.
+4. Open **Mod settings, D'thorga Patches**: a page for each patched mod, shown only while that mod is active.
+
+**What bites**: **after a missile strike, wait for the message that the blast has spent itself before saving**: a blast still running
+is forgotten on load. **Before removing it**, delete the bomb, rocket and heavy-casting bills it added.
+
 ## Read this first (gotchas)
 
 - **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#patches), for this chapter.

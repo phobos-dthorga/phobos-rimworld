@@ -6,17 +6,31 @@ oven, and other mods' drug lab recipes as factory bills. [Back to the guide](REA
 
 ![A brick factory with a conveyor running up to it at dusk](../../mods/PhobosFactoryAdditions/About/Preview.png)
 
+## The five-minute version
+
+**What it is**: additions to Vanilla Furniture Expanded - Factory: belts that take from any storage, a machine that makes bionics and
+spacer gear by itself, and a deeper hopper.
+
+1. Select a shelf or other storage, click **Belts may take from here**, and build a belt next to it with its arrow pointing away.
+2. Feed each machine's input hoppers: by belt, by raising their priority, or by switching on its **Bring missing materials** button.
+3. **Tick the ingredient in the hopper's storage filter.**
+4. **Run a belt out of every output hopper.**
+5. For bionics and spacer gear, research **Complex factories** and **Fabrication** and build the **automated fabrication bay**, with
+   **deep factory hoppers** on its input cells.
+
+**What bites**: a machine draws only from its three input cells, and nobody stocks them unless you arrange it. A machine waits when
+its output hopper is full.
+
 ## Read this first (gotchas)
 
 - **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#factory), for this chapter.
 - **Needs Harmony, D'thorga Framework, Vanilla Expanded Framework and VFE - Factory**, loaded before it.
-- **A machine draws only from its three input cells, and nobody stocks them for it**, unless you switch on its **Bring missing
-  materials** button ([below](#bring-missing-materials)), which starts off. Otherwise a hopper at its default **Low** priority is
+- **A machine draws only from its three input cells, and nobody stocks them for it**: a hopper at its default **Low** priority is
   never stocked from better storage. **Feed an ingredient by belt, raise the input hoppers' priority** (Critical works) so
-  colonists fill them, **or switch Bring missing materials on**. A bill reads "Missing inputs" until fed.
+  colonists fill them, **or switch on its Bring missing materials button** ([below](#bring-missing-materials)), which starts off.
+  A bill reads "Missing inputs" until fed.
 - **Tick the ingredient in the hopper's storage filter.**
-- **Machines wait when their output hopper is full**, instead of destroying the batch. They may sit idle where they used to eat
-  inputs silently: **run a belt out of every output hopper.**
+- **Machines wait when their output hopper is full**, instead of destroying the batch: **run a belt out of every output hopper.**
 - **With Dubs Bad Hygiene, the conveyor oven's wet bills need water**: a pipe touching the oven, reaching a water tower. Turn it off
   under Options, Mod settings, D'thorga Factory Additions.
 
@@ -37,15 +51,14 @@ flowchart LR
 
 ## Belts that take from any storage
 
-VFE Factory's belts normally pull only from factory hoppers. With this mod:
+VFE Factory's belts pull only from factory hoppers. With this mod:
 
 1. **Select a shelf, pallet, fridge or any mod's storage building** and click **Belts may take from here** (the belt icon). It
-   starts **off** on every storage, including what you have already built. Select several to switch them together; a message says
-   what changed, and the inspect text says "Belts may take from here."
+   starts **off** on every storage, including what you have already built. Select several to switch them together.
 2. **Build a belt on a cell next to it, with its arrow pointing away.** Only a belt pointing straight away takes; belts that run past
    leave it alone.
-3. The belt takes **one whole stack at a time**, and **only what the storage's own filter allows**, whatever the belt's own filter
-   says. If a belt ignores something, tick it in that storage's filter.
+3. **Tick what the belt should take in the storage's own filter.** The belt takes only what that filter allows, whatever the belt's
+   own filter says.
 
 | Where switched-on storage is | What happens |
 | --- | --- |
@@ -55,12 +68,11 @@ VFE Factory's belts normally pull only from factory hoppers. With this mod:
 | **On a factory machine's input cell** | The machine takes ingredients from it. Storage holding several stacks on one cell (most Adaptive Storage shelves) works like a deep factory hopper |
 | **On a factory machine's output cell** | Nothing changes: machines put finished goods only into factory hoppers |
 
+- **Don't point a belt back into storage it takes from**, or items go round for ever.
 - **Which buildings get the switch:** every storage building whose items lie on its cells, about 150 types on a large mod list:
   vanilla shelves, VFE furniture, Vanilla Gravship Expanded, The Dead Man's Switch, **Rimefeller's refinery unloading bays**, and
-  every Adaptive Storage building ([sbz] mods, Warehouse Storage, Cargo Holds and others). Graves, sarcophagi, growth vats,
-  biosculpter pods, outfit stands, bookcases and sealed crates keep their contents inside, where belts can't reach. The startup log
-  says how many got it.
-- **Don't point a belt back into storage it takes from**, or items go round for ever.
+  every Adaptive Storage building ([sbz] mods, Warehouse Storage, Cargo Holds and others). The startup log says how many got it.
+- **Which do not:** graves, sarcophagi, growth vats, biosculpter pods, outfit stands, bookcases and sealed crates.
 - **Rimefeller under Combat Extended:** an unloading bay can hold FSX but a new bay's filter doesn't tick it. If a belt leaves the
   FSX, tick it in the bay's filter.
 - A belt beside switched-on storage looks for a stack every 10 ticks, so it runs a little slower than one fed from a hopper.
@@ -84,16 +96,15 @@ given. Hoppers and chemfuel taps hand belts whatever is on them, whatever their 
 
 ### Stuck belts, and the corpse fridge
 
-- **Stuck belts start again by themselves.** A VFE Factory belt could stick empty and never move again, even after a reload; now it
-  wakes, and the log says where ("Woke a stuck conveyor at ...", up to 10 a session). **A belt holding an item the storage ahead
-  refuses still waits**: right-click it with a colonist and pick **Haul from conveyor**.
+- **Stuck empty belts start again by themselves**, and the log says where ("Woke a stuck conveyor at ...", up to 10 a session). **A
+  belt holding an item the storage ahead refuses still waits**: right-click it with a colonist and pick **Haul from conveyor**.
 - **With "[sbz] Fridge"**, the corpse fridge (Architect, Temperature) counts as a factory hopper: a belt behind it or at either side
   pulls one corpse at a time whenever it has room, and an automated mincer whose input cell lands on the fridge takes corpses straight
-  from it. It hands out only what the fridge's filter allows, so a stray item stays for your haulers. **A belt touching the fridge
-  empties it**: keep other belts away from its four cells, or switch **Belts may take from here** off on the fridge.
+  from it. It hands out only what the fridge's filter allows. **A belt touching the fridge empties it**: keep other belts away from
+  its four cells, or switch **Belts may take from here** off on the fridge.
 - **With Vanilla Chemfuel Expanded**, the chemfuel tap works as a factory hopper (a belt touching it pulls chemfuel; a machine whose
   input cell sits on it takes chemfuel directly), and the refinery's astrofuel bill runs on piped chemfuel, even with Combat Extended
-  and Vanilla Factions Expanded - Deserters active, whose clash had switched both off.
+  and Vanilla Factions Expanded - Deserters active.
 
 ## Bring missing materials
 
@@ -101,26 +112,26 @@ A button on every factory machine that takes from hoppers: VFE Factory's, the au
 the same way. **It starts off on every machine**, including those you have already built.
 
 - **On, haulers carry the machine what its current bill still needs**, less what its input hoppers already hold and what other
-  haulers are already carrying, so nobody brings what a hopper has. It is ordinary **Hauling** work.
-- **Several haulers can carry to one machine at once**: up to 2 on a small machine, 3 on a medium one and 4 on a large one (the
-  same counts every task of ours uses). Each gathers a full load from stacks lying close together.
-- **They never take from a hopper or other storage on any factory machine's input cell**, where it waits for that machine. Output
-  hoppers and ordinary stockpiles are fair game, so one machine's output can feed the next.
+  haulers are already carrying. It is ordinary **Hauling** work.
+- **Several haulers can carry to one machine at once**: up to 2 on a small machine, 3 on a medium one and 4 on a large one. Each
+  gathers a full load from stacks lying close together.
+- **They never take from a hopper or other storage on any factory machine's input cell.** Output hoppers and ordinary stockpiles are
+  open to them, so one machine's output can feed the next.
 - **A bill set to repeat forever is never started by hand.** VFE Factory runs such a bill only while its hoppers hold some of every
-  material; once they do, haulers top it up. This keeps haulers from carrying off a whole stockpile for an endless bill.
+  material; once they do, haulers top it up.
 - **A machine switched off is left alone**, and so is one marked for deconstruction.
-- **The machine says what is happening**: "Haulers bring missing materials", with how many are on the way. Right-click the machine
-  with a colonist to see why none comes (no such material they may take, or enough haulers there already).
+- **The machine says "Haulers bring missing materials"**, with how many are on the way. If none comes, right-click the machine with a
+  colonist to see why (no such material they may take, or enough haulers there already).
 
 ## Machines and their output
 
-- **A full output hopper makes the machine wait** and say "Output factory hopper too full", instead of destroying the batch or part
-  of it. **Run a belt out of each output hopper.** A different item sitting in it blocks it too.
+- **A full output hopper makes the machine wait** and say "Output factory hopper too full". **Run a belt out of each output hopper.**
+  A different item sitting in it blocks it too.
+- The "max N units" in the too-full message is the bill's limit in Vanilla Expanded's wording, not what the hopper holds.
 - **Bills with no output limit drop a batch beside the machine** when it doesn't fit (VFE's stock neutroamine bill, Kimoju's drill and
-  neutroamine bills): Pipe System's own fallback.
-- **A batch bigger than one stack comes out in parts.** A corpse gives its meat once: 140 for a human, 301 for a grizzly, put down as
-  the hopper makes room; the mincer takes the next corpse only when the last one's meat is all out. **A line that lived on endless
-  meat from one corpse now needs real corpses.**
+  neutroamine bills).
+- **A batch bigger than one stack comes out in parts**, put down as the hopper makes room. **A corpse gives its meat once**, and the
+  mincer takes the next corpse only when the last one's meat is all out: a line needs real corpses.
 
 | Corpse | Meat | Stacks of 75 | Fits one hopper? | Fits a deep factory hopper (300)? |
 | --- | --- | --- | --- | --- |
@@ -128,37 +139,16 @@ the same way. **It starts off on every machine**, including those you have alrea
 | Human | 140 | 2 | No, comes out in parts | Yes |
 | Grizzly bear | 301 | 5 | No, comes out in parts | No, by 1: comes out in parts |
 
-- **A bill whose recipe changed brings itself up to date** after an update: it is rebuilt the first time it ticks after a load (or
-  when it finishes its batch), what it had counted is set down beside the machine, and a message says so.
+- **A bill whose recipe changed brings itself up to date** after an update: what it had counted is set down beside the machine, and a
+  message says so.
 - **A bill whose recipe no longer exists** (another mod stopped defining it) is set aside with its settings, and comes back with a
   message at the next load where the recipe exists again.
 - **The machining bay fills a whole stack of anything that stacks**, such as hand-held radios (ten to a stack), before it waits.
-  Vanilla Expanded stops it at two for every item; guns and other things that never stack still leave one at a time.
-- The "max N units" in the too-full message is the bill's limit in Vanilla Expanded's wording, not what the hopper holds.
+  Guns and other things that never stack still leave one at a time.
 
 ## The automated fabrication bay
 
-Makes what a **fabrication bench** makes (bionics and other artificial parts, spacer weapons and armour), and with Anomaly or Dubs
-Rimatomics what a **bioferrite shaper** or a **Rimatomics machining table** makes. With Vehicle Framework, it also makes what the
-**vehicle parts bench** makes: kits and assemblies for services and fittings.
-
-- **Research Complex factories and Fabrication.** It is under Architect, Factories, and must stand on factory floor. It costs **300
-  steel, 150 plasteel, 12 components and 10 advanced components**, 7,000 work (the machining bay: 440 steel, 18 components, 5 advanced
-  components). Everything else is the machining bay's: size, three input cells behind and beside it, output in front, power, heat,
-  overclocking, piped chemfuel.
-- **It looks exactly like the automated machining bay** until it has art of its own. Select it to tell them apart.
-- **A bill appears only once its bench recipe is unlocked**: the bench's research plus the item's own, Ideology memes, Rimatomics' own
-  research. Until then it is not in the Add process menu.
-- **Each bill is the item's own recipe**: its cost as ingredients (an item made of a material takes **steel** for metal, any
-  **textile** for fabric, any **leather** for leather), four times the bench's work, no skill, always **normal quality**. Chemfuel
-  comes from the pipes with Vanilla Chemfuel Expanded.
-- **Not automated:** anything a machine already makes, buildings, and items made of a material plus parts (Pandora's Exopack and
-  helmets, Anomaly's ceremonial hood): those could come out made of components. The startup log names every item skipped and how many
-  bills each bench gave.
-- **Many spacer items need four to six ingredients** and the bay has three input cells. Use **deep factory hoppers** on the input
-  cells.
-- **Bionics, weapons and armour leave one at a time**: the bay waits while an identical item is still in the output hopper ("Output
-  factory hopper too full (max 1 units)"). **Run a belt out of the output hopper.**
+A factory machine that makes by itself what these benches make:
 
 | Bench it takes over | Needs | Bills on a large mod list |
 | --- | --- | --- |
@@ -167,12 +157,32 @@ Rimatomics what a **bioferrite shaper** or a **Rimatomics machining table** make
 | Rimatomics machining table | Dubs Rimatomics | 27: reactor and weapon upgrade parts, warheads, sabot rounds, MOPP and radiation suits |
 | Vehicle parts bench | Vehicle Framework | every part, kits and assemblies included |
 
+1. **Research Complex factories and Fabrication.**
+2. **Build it** under Architect, Factories, on factory floor: **300 steel, 150 plasteel, 12 components and 10 advanced components**,
+   7,000 work (the machining bay: 440 steel, 18 components, 5 advanced components). **It looks exactly like the automated machining
+   bay**: select it to tell them apart.
+3. **Put deep factory hoppers on its input cells.** Many spacer items need four to six ingredients and the bay has three input cells.
+4. **Run a belt out of the output hopper.** Bionics, weapons and armour leave one at a time: the bay waits while an identical item
+   is still in the output hopper ("Output factory hopper too full (max 1 units)").
+
+- **Everything else is the machining bay's**: size, three input cells behind and beside it, output in front, power, heat,
+  overclocking, piped chemfuel.
+- **A bill appears only once its bench recipe is unlocked**: the bench's research plus the item's own, Ideology memes, Rimatomics' own
+  research. Until then it is not in the Add process menu.
+- **Each bill is the item's own recipe**: its cost as ingredients (an item made of a material takes **steel** for metal, any
+  **textile** for fabric, any **leather** for leather), four times the bench's work, no skill, always **normal quality**. Chemfuel
+  comes from the pipes with Vanilla Chemfuel Expanded.
+- **Not automated:** anything a machine already makes, buildings, and items made of a material plus parts (Pandora's Exopack and
+  helmets, Anomaly's ceremonial hood). The startup log names every item skipped and how many bills each bench gave.
+
 ## The deep factory hopper
 
-A factory hopper that holds **four stacks** on its one cell, so one hopper can feed several ingredients: a belt carrying mixed
-ingredients no longer jams it. **35 steel and 1 component**, 800 work, under Architect, Factories, beside the ordinary hopper (Basic
-factories). **It looks exactly like the ordinary one**; select it to tell. It starts at **Low** priority like every hopper, and can
-share a storage group with ordinary ones.
+A factory hopper that holds **four stacks** on its one cell, so one hopper can feed several ingredients, and a belt carrying mixed
+ingredients does not jam it.
+
+- **35 steel and 1 component**, 800 work, under Architect, Factories, beside the ordinary hopper (Basic factories).
+- **It looks exactly like the ordinary one**; select it to tell.
+- It starts at **Low** priority like every hopper, and can share a storage group with ordinary ones.
 
 | Use | What to expect |
 | --- | --- |
@@ -181,8 +191,8 @@ share a storage group with ordinary ones.
 | **Output** of items that don't stack (weapons, bionics, armour) | Holds up to four finished items, identical ones included; the machine waits once all four places are full |
 | **Output** of items that stack | Fills all four places: up to four full stacks (300 canned soups) before the machine waits. The too-full message's "max 75 units" is per stack |
 
-For the machining or fabrication bay (three input cells, up to four solid ingredients plus chemfuel), put deep hoppers on the input
-cells; chemfuel needs no hopper with Vanilla Chemfuel Expanded.
+The machining and fabrication bays take up to four solid ingredients plus chemfuel on three input cells: put deep hoppers there.
+Chemfuel needs no hopper with Vanilla Chemfuel Expanded.
 
 ## Belts that refuel buildings
 
@@ -195,8 +205,7 @@ waits. A vehicle is not a building, so a belt cannot refuel one: use the tanker'
 With **The Dead Man's Switch** active, each mod's hoppers feed the other's machines:
 
 - **A factory hopper or deep factory hopper within 6 cells of its automatic benches** (auto mill, furnace, reaction chamber, machine
-  printer) links to them like its own feed hopper, so **a belt can fill a hopper that such a bench draws from with no colonist**. Its
-  plain benches may link too, which does nothing.
+  printer) links to them like its own feed hopper, so **a belt can fill a hopper that such a bench draws from with no colonist**.
 - **Its feed hopper is a factory hopper**: a belt pointing away from it takes what its storage settings allow, and a VFE Factory
   machine's input cell on it reads it, so its chunks can feed the **automated masonry saw** and **smelter**. Belts and machines take
   from it whether or not its auger has power; its own benches still need power.
@@ -230,10 +239,10 @@ a **batch of four**, four times the lab's work per unit, no skill.
 | **Synthesize neutroamine from neutroaleaves** | 25 neutroaleaves | 5 | 5,000 ticks | **This mod**, with Farmable Neutroamine |
 <!-- end generated -->
 
-Human meat comes from VFE Factory's automated mincer ("Mince human corpses") or a butcher table. **No Ideology thought fires**:
-rendering fat for chemistry is not eating. The yield of 6 is an authored nod to how much fattier a human body is than lean game meat.
-Human meat already in a hopper for the stock bill stays there until you add the human-meat bill or move it. With Vanilla Chemfuel
-Expanded the chemfuel can come from the pipes.
+- Human meat comes from VFE Factory's automated mincer ("Mince human corpses") or a butcher table. **No Ideology thought fires.**
+- The yield of 6 is an authored figure.
+- Human meat already in a hopper for the stock bill stays there until you add the human-meat bill or move it.
+- With Vanilla Chemfuel Expanded the chemfuel can come from the pipes.
 
 ### Medicine from synthread
 
@@ -251,9 +260,12 @@ neutroamine and herbal medicine**.
 
 ### Soup on the conveyor oven (Vanilla Cooking Expanded)
 
-**Cook simple soup** puts finished soup in the output hopper, with no pot and no colonist. Remove **Prepare simple soup** and add it;
-needs **Soup cooking** and **Basic factories**. **Tick "simple soup" in the filter of any storage a belt carries it into**, or the
-belt waits for ever, and clear any uncooked soup out of the output hopper first.
+**Cook simple soup** puts finished soup in the output hopper, with no pot and no colonist. Needs **Soup cooking** and **Basic
+factories**.
+
+1. Remove **Prepare simple soup** and add **Cook simple soup**.
+2. Clear any uncooked soup out of the output hopper.
+3. **Tick "simple soup" in the filter of any storage a belt carries it into**, or the belt waits for ever.
 
 <!-- generated: table soup-bill -->
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: cells in the rows Cook simple soup (this bill). Write the rest by hand; in a filled cell, words after "; " are kept. -->
@@ -266,8 +278,8 @@ belt waits for ever, and clear any uncooked soup out of the output hopper first.
 | Stock oven bill and cannery | 40 meat, 40 plant food, 1 steel | 10 canned soups | 9.0 | 4,800 ticks, then 15,200 ticks |
 <!-- end generated -->
 
-**The stock Prepare simple soup makes 1 uncooked soup a batch** (VFE Factory's formula gave 8, sixteen times the food in), and a pot
-still turns it into 10. **A cannery needs about three ovens to stay busy**, and steel.
+**The stock Prepare simple soup makes 1 uncooked soup a batch**, and a pot still turns it into 10. **A cannery needs about three
+ovens to stay busy**, and steel.
 
 ### Drug lab recipes on the medicine granulator
 
@@ -342,9 +354,9 @@ With Vanilla Chemfuel Expanded these draw their chemfuel from the pipes, as the 
 
 ## Piped water and food poisoning (Dubs Bad Hygiene)
 
-The conveyor oven's wet bills use water from your plumbing as they work. **The oven has its own pipes beneath it: run a pipe that
-touches any side, connected to a water tower**, and a run can pass through. With no water the oven pauses, keeps its batch and still
-uses power; its inspect text says what is missing. Both options are under **Options, Mod settings, D'thorga Factory Additions**.
+The conveyor oven's wet bills use water from your plumbing as they work. **Run a pipe that touches any side of the oven, connected to
+a water tower**; a run can pass through the oven. With no water the oven pauses, keeps its batch and still uses power; its inspect
+text says what is missing. Both options are under **Options, Mod settings, D'thorga Factory Additions**.
 
 | Bill | Water a batch | A day at base speed | A batch made with contaminated water |
 | --- | --- | --- | --- |
@@ -356,19 +368,22 @@ uses power; its inspect text says what is missing. Both options are under **Opti
 
 - Kibble, pemmican and survival meals need no water. For scale, a shower uses 50 L and a bath 190 L. Overclocking uses more water a
   day but the same a batch. The figures are authored.
-- **Treated and untreated water are safe**, because these bills cook the food (a simplification). **Contaminated water** gives a batch
-  made entirely with it a 25% chance of food poisoning; half its water, 12.5%. It is the game's own food poisoning, blended through
-  the stack, times your storyteller's setting, and the game's message names contaminated water.
+- **Treated and untreated water are safe**, because these bills cook the food (a simplification).
+- **Contaminated water** gives a batch made entirely with it a 25% chance of food poisoning; half its water, 12.5%. It is the game's
+  own food poisoning, times your storyteller's setting, and the game's message names contaminated water.
 - **Nothing on the food warns you**: watch Dubs Bad Hygiene's contaminated tower alert and the oven's inspect text.
 - Dubs Bad Hygiene's **lite mode** has no plumbing, so bills need no water there. Food already poisoned stays poisoned.
 
 ## Where to find things
 
-- Machines are under Architect, Factories (Basic factories, Complex factories). Open a machine's **Processes** tab and click **Add
-  process**; bills whose research is not done are not listed yet.
-- The **deep factory hopper** sits beside the factory hopper; the **automated fabrication bay** beside the machining bay.
-- The **Belts may take from here** switch is among a storage building's buttons when you select it (only on your own storage).
-- The **corpse fridge** is under Architect, Temperature, after Air conditioning ("[sbz] Fridge").
+| What | Where |
+| --- | --- |
+| Machines | Architect, Factories (Basic factories, Complex factories) |
+| Bills | A machine's **Processes** tab, **Add process**; bills whose research is not done are not listed |
+| **Deep factory hopper** | Beside the factory hopper |
+| **Automated fabrication bay** | Beside the machining bay |
+| **Belts may take from here** switch | Among a storage building's buttons when you select it (only on your own storage) |
+| **Corpse fridge** | Architect, Temperature, after Air conditioning ("[sbz] Fridge") |
 
 ## Where to read more
 

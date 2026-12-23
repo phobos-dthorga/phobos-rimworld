@@ -26,7 +26,6 @@ Framework vehicle from any mod**, with D'thorga Framework. [Back to the guide](R
   dyno bay or home.
 - **A vehicle parked in the wild is lost after a while**: a letter warns three days ahead. Bring it home, or leave it at a garage or
   a depot.
-- **Hitch first, then form the caravan.** A trailer that is not hitched never leaves with one.
 
 ## Ground and grip
 
@@ -34,8 +33,8 @@ Framework vehicle from any mod**, with D'thorga Framework. [Back to the guide](R
 - **Grip only matters where grip holds a vehicle back**: hills, mud and towing. A laden truck may crawl or stall in a blizzard or on
   ice that it would pull through in the dry. **All-terrain tyres help** (a family in the fittings window).
 - **Light vehicles and rivers**: a car, buggy or light utility vehicle under 2 tonnes, engine running in a river, can draw water into
-  its engine; the **Vehicles need attention** alert warns while it is in the water. **A short crossing is a small gamble; driving along a river is asking for it.** Fit a
-  **snorkel**. Heavier vehicles ford shallow rivers.
+  its engine. The **Vehicles need attention** alert warns while it is in the water. **A short crossing is a small risk; driving along
+  a river is a large one.** Fit a **snorkel**. Heavier vehicles ford shallow rivers.
 - **Wet brakes**: after water, a vehicle is a little slower until a short drive dries them.
 - **In the dark, with headlights off, a land vehicle goes at 85%**, and its warning lamp says **no lights**. Lamps and lit roads count
   as light. Lights switch themselves by default ([headlights](vehicle-systems.md#headlights-and-work-lamps)).
@@ -62,9 +61,8 @@ faster. Nothing is ever crashed for it. The Systems tab shows how fit the driver
 ## Traps and raiders
 
 - **Your traps leave alone the vehicles you did not send**: one driving itself (to the dyno bay, gathering, delivering, towed, pushed
-  or leaving with a caravan) rolls over them. **A drive you order sets one off now and then**, as a colonist who knows it is there
-  does: **keep your own driving clear of trap lines.** Enemy vehicles still set them off. Setting: **Vehicles you did not send pass
-  over your traps** (on).
+  or leaving with a caravan) rolls over them. **A drive you order sets one off now and then: keep your own driving clear of trap
+  lines.** Enemy vehicles still set them off. Setting: **Vehicles you did not send pass over your traps** (on).
 - **Raiders arrive with the fuel their journey left them**: from far away with tanks low. **Hole a raid truck's fuel tank** and it
   leaks until dry. **A stranded raid truck is soon blown up by its own crew: keep clear.**
 
@@ -88,18 +86,17 @@ faster. Nothing is ever crashed for it. The Systems tab shows how fit the driver
 ## Fuel, and what the engine drives
 
 With **Fuel use follows engine load** on (the default), a vehicle with the full drivetrain model burns for what its engine does.
+**Switch it off** for flat rates.
 
 - **At an ordinary cruise it burns its author's rate.** Climbing, towing and soft ground burn more; an empty run on a road less.
   **Idling burns a quarter.**
-- **Whatever the engine drives costs fuel and a little power**: the alternator always, the air conditioner while it cools, the
-  radiator fan when hot, the air brakes' compressor, a tanker's pump (10 kW).
+- **Whatever the engine drives costs fuel and a little power** (the table below). A tanker's pump takes 10 kW.
 - **You feel it most standing still**: an idling heavy truck with its air conditioner on burns a third to two-thirds more. On a road
   the same loads are a few per cent. **On a climb or in mud, switching loads off gets a little speed back.**
 - **A worn drive belt slips under a heavy load**: the battery charges less and the engine cools less. Have the belt replaced.
 - **Working vehicles burn by the work**: a drill rig drilling takes half its engine.
 - **The Systems tab lists what the engine drives** (Operator and Engineer modes), biggest first. **The inspect pane says about how much
   fuel the vehicle burns a day.**
-- **Switch Fuel use follows engine load off** for flat rates.
 
 | What | When it works | What it takes |
 | --- | --- | --- |
@@ -118,36 +115,39 @@ tanks, **30 chemfuel an hour**, and a message says when it is full. **The depot 
 **The higher a place, the thinner its air**, and an engine that breathes it has less to give. The world map's terrain tab shows each
 tile's elevation.
 
-| Height | No turbocharger | Turbocharged | Gas turbine | A helicopter needs, to hover |
-| --- | --- | --- | --- | --- |
-| 500 m | 95% | All | 94% | 2% more |
-| 1,000 m | 89% | All | 89% | 5% more |
-| 1,500 m | 85% | All | 83% | 8% more |
-| 2,500 m | 75% | 89% | 74% | 13% more |
-| 4,000 m | 63% | 74% | 61% | 22% more |
+| Height | No turbocharger | Turbocharged | Gas turbine |
+| --- | --- | --- | --- |
+| 500 m | 95% | All | 94% |
+| 1,000 m | 89% | All | 89% |
+| 1,500 m | 85% | All | 83% |
+| 2,500 m | 75% | 89% | 74% |
+| 4,000 m | 63% | 74% | 61% |
 
 - **You only feel it where power holds the vehicle back**: a climb, mud, sand, a heavy tow. On a road it keeps its speed.
 - **Trucks, modern tanks and locomotives have a turbocharger**; the HMMWV, M113, T-54 and BMP-1 do not. **Fitting one** gives the same
   hold.
 - **The inspect pane says "The air is thin up here"** and how much power is left. Electric vehicles and other factions' are not
-  affected. Helicopters: [thin air and hot days](aircraft-and-sling-loads.md#thin-air-and-hot-days).
+  affected.
+- **Helicopters also need more power to hover**: [thin air and hot days](aircraft-and-sling-loads.md#thin-air-and-hot-days).
 
 ## Towing a trailer
 
 Any land vehicle can tow a trailer such as the [Pintle flatbed](trailers.md#pintle-flatbed-trailer).
 
-- **Press Hitch a trailer** and pick one within 8 cells; a colonist couples it. **Unhitch** lets it go.
-- **Before you hitch, read the label beside the mouse**: it forecasts the tow on the ground where the vehicle stands (full speed,
-  slowed, a crawl, too heavy) or says why it cannot hitch. Hills and mud on the way can make it worse.
+1. **Press Hitch a trailer** and pick one within 8 cells; a colonist couples it. **Unhitch** lets it go. **Before you hitch, read the
+   label beside the mouse**: it forecasts the tow on the ground where the vehicle stands (full speed, slowed, a crawl, too heavy)
+   or says why it cannot hitch. Hills and mud on the way can make it worse.
+2. **Load a hitched trailer as any vehicle**; haulers walk to it wherever it stands.
+3. **Hitch first, then form the caravan.** A trailer that is not hitched never leaves with one. In the Form caravan window a hitched
+   trailer is ticked with its vehicle, and its cargo room counts. It goes with its vehicle, cargo and all, and is set down behind
+   it on arrival.
+
 - **A towing vehicle takes a wider way round**, keeping off walls, fences and rock, and checks each route for its trailer. **If the
   trailer would still hit something, it stops and says so**: choose a more open way, or unhitch. **Vehicles that tow take a wider way
   round** (Towing settings, on) turns the wider way off.
 - **The engine pulls the trailer and load too**: lower gears, more heat, more fuel. The trailer adds no grip. The inspect panel,
   Dashboard and Systems tab say what holds it back.
 - **Only vehicles the drivetrain model works out can tow**, unless you turn on **Vehicles without the drivetrain model can tow**.
-- **Load a hitched trailer as any vehicle**; haulers walk to it wherever it stands.
-- **A trailer goes on journeys with its vehicle**, cargo and all, and is set down behind it on arrival. In the Form caravan window a
-  hitched trailer is ticked with its vehicle, and its cargo room counts.
 - **A trailer's tyres wear like a vehicle's.** A **tyre set** and a constructor renew them; worn-through tyres can burst and damage
   the axles.
 - **A towing or towed vehicle cannot be slung**, and **a set-up trailer or vehicle cannot be hitched**.
@@ -156,17 +156,17 @@ Any land vehicle can tow a trailer such as the [Pintle flatbed](trailers.md#pint
 
 ## Recovering a stuck vehicle
 
-**Fit the recovery winch** (the **Recovery** family in the fittings window) to a land vehicle.
+1. **Fit the recovery winch** (the **Recovery** family in the fittings window) to a land vehicle.
+2. **Park on firm ground and run the engine.** The winch runs on the battery (about 150 amps), and pulls up to 5,443 kg, but
+   **never more than your vehicle holds on its brakes**. Deep mud and wrecked wheels make a pull far harder. A refusal says both
+   figures.
+3. **Press Winch something in** and pick a stuck, broken or empty vehicle within 12 cells, or **a wreck, a chunk of rock, a crashed
+   ship's chunk or a carcass**. **Someone must be aboard.** It drags it a cell at a time and stops beside you. **Stop winching** ends it.
+4. **Then tow it home**: with the winch fitted, **Hitch a trailer or vehicle** takes an ordinary land vehicle. **Undraft it first.**
+   Up to 1.5 times your vehicle's weight is a fair tow; heavier goes slowly with a warning and wears brakes and clutch fast.
 
-- **Press Winch something in** and pick a stuck, broken or empty vehicle within 12 cells, or **a wreck, a chunk of rock, a crashed
-  ship's chunk or a carcass**. **Someone must be aboard.** It drags it a cell at a time and stops beside you. **Stop winching** ends it.
-- **The winch pulls up to 5,443 kg, but never more than your vehicle holds on its brakes: park on firm ground.** Deep mud and wrecked
-  wheels make a pull far harder. A refusal says both figures.
-- **It runs on the battery** (about 150 amps). **Run the engine while winching.**
-- **Then tow it home**: with the winch fitted, **Hitch a trailer or vehicle** takes an ordinary land vehicle. **Undraft it first.**
-  Up to 1.5 times your vehicle's weight is a fair tow; heavier goes slowly with a warning and wears brakes and clutch fast.
-- **Another faction's vehicle can be winched** when nobody is aboard and none of theirs stands armed nearby. **Claim it before
-  towing it home** ([other factions' vehicles](vehicle-damage-and-repairs.md#other-factions-vehicles)).
+**Another faction's vehicle can be winched** when nobody is aboard and none of theirs stands armed nearby. **Claim it before
+towing it home** ([other factions' vehicles](vehicle-damage-and-repairs.md#other-factions-vehicles)).
 
 How it works underneath: [engines and drivetrain](../development/systems/engines-and-drivetrain.md),
 [hitches and trailers](../development/systems/hitches-and-trailers.md).

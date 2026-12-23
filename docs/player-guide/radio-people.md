@@ -18,10 +18,10 @@
 **Select a colonist and right-click a station, then Call a faction.** With a hand-held in touch, the **Radio calls** button does the same from
 where they stand.
 
-- **The menu lists every faction your radio reaches now**, with the distance and how good the line is; the hostile come after the rest.
+- **The menu lists every faction your radio reaches**, with the distance and how good the line is; the hostile come after the rest.
   **Point at a line** for the band, the antenna and the station that carries the call. Those you cannot reach are under **Out of reach**,
   each with the reason.
-- **They may take up to two hours to answer**: a beam antenna turns, or a weak line needs things said again. Then the call's window opens.
+- **They may take up to two hours to answer**: a beam antenna turns, or a weak line needs things said again.
 - **A poor line costs more and may be misheard** ([words that get through](radio.md#words-that-get-through)). Raise a mast or use a repeater first.
 - **On the world map**, select your colony: a line runs to each town your radio reaches, in the colour of how good it is.
 
@@ -40,8 +40,11 @@ where they stand.
 - **Silver is paid only if they agree**, and must lie near a powered **orbital trade beacon**. A better negotiator has the better chance.
 - The setting **Dare hostile factions to attack** (off) adds a choice that **brings their raid within a day**.
 
-**They call you too.** Allies in reach **warn of raids**, about three hours ahead, or up to six when the raiders walk past a town of theirs. **Far factions call you** by HF about every 10 days (a setting), with news, a trader for nothing, or a request for your
-best doctor or mechanic.
+**They call you too:**
+
+- **Allies in reach warn of raids**, about three hours ahead, or up to six when the raiders walk past a town of theirs.
+- **Far factions call you** by HF about every 10 days (a setting), with news, a trader for nothing, or a request for your best doctor or
+  mechanic.
 
 ## Radio watch
 
@@ -117,20 +120,17 @@ Settings: **Radio advice during surgery** and **Other factions' doctors and mech
 
 - **Advising and teaching split their attention**: they work about 15% slower meanwhile. Chats cost nothing.
 - **The Radio calls button** opens a short menu: **Call a faction**, **On the air now** (a rare station, an expedition, a contest), **Hail a
-  ship**, **Send a picture** and **Go on the air**. Each opens its own list, saying which station carries the call. A grey line says why it
-  cannot be used now. It hangs up too.
+  ship**, **Send a picture** and **Go on the air**. A grey line says why it cannot be used. The button hangs up too.
 - **Right-clicking a station** gives the same lines, and **At the desk** for what only a desk does: a bounce, a lesson, a tape, a code book.
-- **The Radio calls window** (a station's **Radio calls** button, or **Open the calls window** at the foot of its right-click) shows it all
-  at once: the bands open now, a map with a line to each faction in reach in the colour of how good it is, what is on the air now with the
-  time it has left, and every faction in reach, hostile, or out of reach with the reason. Choose who calls at its foot; **Call** sends them
-  to that station. It stays open while you play.
-- **From a hand-held too**: **Open the calls window** at the foot of a colonist's Radio calls menu. **They call from where they stand**,
-  carrying on with their work, through the station their radio reaches; its foot names that station, or says why none can.
+- **The Radio calls window** shows it all at once and stays open while you play. Open it with a station's **Radio calls** button, or with
+  **Open the calls window** at the foot of a station's right-click or of a colonist's Radio calls menu. Choose who calls at its foot;
+  **Call** sends them to that station.
+- **Opened from a hand-held, they call from where they stand**, carrying on with their work, through the station their radio reaches. The
+  window's foot names that station, or says why none can.
 - **Stations in one room work as one.** An HF station beside your desk lets a hand-held work HF.
 - **Stations in different rooms** need the **cross-band link** (15 steel, 2 components) on the one your hand-helds reach.
-- **A call to a faction goes out from the station that carries it**, and pointing at its line names that station. The same holds at a desk:
-  its own antennas, a station in its room, or with the cross-band link any station on the map. If only a station the call cannot reach
-  would do, the line says so and what would let it.
+- **A call to a faction goes out from the station that carries it**: a desk's own antennas, a station in its room, or with the cross-band
+  link any station on the map. If only a station the call cannot reach would do, the line says so and what would let it.
 - **At a camp**, through a vehicle's **dual-band radio**, they can call a faction or go on the air. What they ask for goes to the home they reach.
 - **Sending a picture** needs the slow-scan camera kit at hand.
 - **People riding in a vehicle** are not on the radio themselves.
@@ -177,7 +177,7 @@ Setting: **Colonists trade for and send crewless vehicles by radio**, on.
 
 ### Getting good at it
 
-- **A callsign of their own** comes after about 12 hours on the air. It is needed to [call by Morse](radio-hf.md#morse), and a practised voice is misheard less. It is kept once earned, on their radio licence in the [Identity tab](identity.md), so it stays the same if you later leave that home.
+- **A callsign of their own** comes after about 12 hours on the air. It is needed to [call by Morse](radio-hf.md#morse), and a practised voice is misheard less. It is kept once earned, on their radio licence in the [Identity tab](identity.md), even if you later leave that home.
 - **The Elmer**: a newcomer who talks with somebody who has a callsign learns twice as fast towards theirs.
 - **Tinkering**: somebody with a callsign who can craft may spend their leisure tuning a station up, for +1 dB for three days.
 - **Abrasive** people sour a chat and hog the channel. **Kind** ones smooth it over.

@@ -40,13 +40,10 @@
 
 ![An old doctor in a cardigan at a desk by lamplight, speaking into a microphone as a tape turns, a radio mast outside](banners/care-and-tapes-counsellor.png)
 
-**Above the inbox's list are two folders: Inbox and Care.** The number beside each is how many letters there you have not read.
+**Above the inbox's list are two folders: Inbox and Care.** Care holds letters about your people's health, body and mind. The number beside each folder is how many letters there you have not read.
 
-- **Care holds letters about your people's health**, body and mind.
-- **Care is quiet**: no lamp, no letter at the side of the screen, no alert.
-- **You are still told when it cannot wait**: an answer that comes when the patient has died, or is in danger of their life.
+- **Care is quiet, but you are still told when it cannot wait**: an answer that comes when the patient has died, or is in danger of their life.
 - **When the mailbox is full, read Care letters go first.** Pin one to keep it.
-- **Each folder has its own order and ticks.**
 
 ### A patient's readings
 
@@ -151,10 +148,9 @@ All three are built or fitted from the radio's own build menu.
 
 ### Keeping tapes
 
-**A tape stands on any bookcase**, and nobody reads it. Press **Tapes** on a tape, a wallet, a station or a bookcase to see every tape at that home.
+**A tape stands on any bookcase**, and nobody reads it. Press **Tapes** on a tape, a wallet, a station or a bookcase to see every tape at that home, and to search, order and filter them.
 
-- **Search, order and filter them** by who it is for, who speaks, how fresh, and where.
-- **A tape wallet holds 24 and takes one place on a shelf.** Tick two or more and press **New wallet**. It costs nothing, names itself, and an empty one is gone.
+- **A tape wallet holds 24 and takes one place on a shelf.** Tick two or more and press **New wallet**. It costs nothing, and an empty one is gone.
 - **All of one person's together** puts every tape for them in one wallet. Tapes nearby go in at once; the others are hauled.
 - **A tape in a wallet plays like any other.**
 - **The keyboard does it all**: Up and Down, Home and End, Space ticks.

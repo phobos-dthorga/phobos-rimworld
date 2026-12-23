@@ -1,39 +1,39 @@
 # Client states
 
 **Found towns of your own people out in the world, or take beaten towns for them, and keep them as client states: their own factions under your
-protection, loyal for as long as you treat them well. They grow, rise from tribe to federation as you teach them, and give goods and people when
-asked.** Part of D'thorga Signals and Society. [Back to Radio](radio.md).
+protection, loyal for as long as you treat them well.** They grow, rise from tribe to federation as you teach them, and give goods and people
+when asked. Part of D'thorga Signals and Society. [Back to Radio](radio.md).
 
 ## Read this first (gotchas)
 
 - **Research Statecraft first** (medieval, 1,200, no prerequisite). Until then the caravan button is greyed and says so.
-- **The setting is Client states** (Signals and Society settings), **on**. It is new: **try it in a temporary game first**, not your main colony.
-- **With RimPacts installed, a beaten town is never taken for a client of ours**: RimPacts keeps its own. Founding works with or without it.
-  RimPacts may also treat our clients as factions to war or trade with.
-- **The people who stay to found a town leave your colony for good.** They become the client's people. A governor stays as one of yours, and can
-  be called home.
-- **Founding uses up food and building stuff**: food for 15 days for each who stays, and 150 pieces of anything walls are built of.
-- **Loyalty is measured, never rolled.** Below 20 a client gives nothing. Asking too much, razing towns and hard times lower it.
-- **Orders take time unless your radio reaches the client** (since 0.411.0). Without radio, a rider carries each order, and it happens only when
-  the rider arrives. A **radio station** built in one of its towns fixes that.
-- **Answer its calls for help in time.** A call left unanswered lowers its loyalty; bringing what it needs raises it, and letting it fetch the
-  goods by radio raises it by half as much.
+- **The setting is Client states** (Signals and Society settings), **on**. **Try it in a temporary game first**, not your main colony.
 - **A client is a faction of its own in your save.** With one founded or taken, removing D'thorga Signals and Society leaves a faction whose type no
   longer exists, and the save may not load.
-- **Breaking away is not in yet.** A disloyal client gives nothing, but stays your client for now.
-- **Treaties need trust as well as goodwill** ([below](#treaties-and-trust)), on the Ledger's **Diplomacy** page. **Ending one early, or
-  declaring war on its partner, is a break of your word** that every faction you have met hears of.
-- **A world war can grow out of a war between neighbours** ([below](#a-world-war)), without RimPacts. **Joining a side makes half the world
-  your enemy.** You get seven days' warning and may stay out; no answer is staying out. The setting is **World wars may begin**, on.
+- **The people who stay to found a town leave your colony for good.** They become the client's people. A governor stays as one of yours, and can
+  be called home.
+- **With RimPacts installed, a beaten town is never taken for a client of ours**: RimPacts keeps its own. Founding works with or without it.
+  RimPacts may also treat our clients as factions to war or trade with.
+- **Joining a side in a world war makes half the world your enemy** ([below](#a-world-war)), and **ending a treaty early is a break of your
+  word** that every faction you have met hears of ([below](#treaties-and-trust)).
 
 ## Founding a client town
+
+| What a founding needs | How much |
+| --- | --- |
+| Research | **Statecraft** |
+| People who stay | **2** at least |
+| Food | **15 days** for each who stays, at 1.6 nutrition a day: 48 for two |
+| Building stuff | **150** pieces of wood, stone blocks, steel or anything else walls are built of |
+
+**The food and the building stuff are used up.**
 
 **From a caravan**, on empty ground where a town could stand:
 
 1. Stop the caravan and press **Found a client town**.
 2. Tick **Stays** for at least two people. Pick one other as **Governs** if you want a governor of your own (grown, free colonists only).
 3. Choose **A new client state**, or one of your clients for the town to join. Name it, and the town, or leave the town's name blank.
-4. Press **Found the town**. What is still missing is said in words, in the window.
+4. Press **Found the town**. The window says what is still missing.
 
 **From the Ledger**, before anyone sets out:
 
@@ -42,30 +42,28 @@ asked.** Part of D'thorga Signals and Society. [Back to Radio](radio.md).
 3. Pack the food and building stuff, and send them. **The town is founded as soon as they stop on the tile.** If they arrive short of something, a
    message says what, once. **Call off** on the page cancels the plan.
 
-| What a founding needs | How much |
-| --- | --- |
-| People who stay | **2** at least |
-| Food | **15 days** for each who stays, at 1.6 nutrition a day: 48 for two |
-| Building stuff | **150** pieces of wood, stone blocks, steel or anything else walls are built of |
-| Research | **Statecraft** |
-
 ## Taken in battle
 
 **Beat a town while you have a client, and a letter asks who takes it**: each of your clients that could, nearest first, or **Raze it**, as the
-game always does. Until you answer, the town is neither taken nor razed, so answer before your people leave it: if they leave first, it stays
-its old faction's. Given to a client, it goes with its people, and a second letter says so. The town's enemies
-thank you as they would for a razed town, and if it was its faction's last, that faction is beaten. On the client's page, **Hand on** gives a town to
-another of your clients once your people have left it.
+game always does.
 
-In a world war of ours, with your colony on a side, the letter also offers **Hold it for** your side, even with no client: see
-[A world war](#a-world-war).
-
-Without a client, or with RimPacts installed, a beaten town is razed as the game always does. **A town your colony razes lowers every client's
-loyalty for two years.**
+- **Answer before your people leave the town.** Until you answer, it is neither taken nor razed; if they leave first, it stays its old
+  faction's.
+- **Given to a client**, it goes with its people, and a second letter says so. The town's enemies thank you as they would for a razed town,
+  and if it was its faction's last, that faction is beaten.
+- **Hand on**, on the client's page, gives a town to another of your clients once your people have left it.
+- **In a world war of ours, with your colony on a side**, the letter also offers **Hold it for** your side, even with no client: see
+  [A world war](#a-world-war).
+- **Without a client, or with RimPacts installed**, a beaten town is razed as the game always does.
+- **A town your colony razes lowers every client's loyalty for two years.**
 
 ## Loyalty
 
-One figure from 0 to 100, summed each day from what really happened. The page shows each part, with the reason on hover.
+**One figure from 0 to 100, summed each day from what really happened.** The client's page shows each part, with the reason on hover, and a
+graph with a point each quadrum.
+
+- **Below 20 a client gives nothing.**
+- **Breaking away is not in yet**: a disloyal client stays your client.
 
 | Part | What moves it |
 | --- | --- |
@@ -76,8 +74,6 @@ One figure from 0 to 100, summed each day from what really happened. The page sh
 | Your name | Its goodwill towards you (**+0.15** a point), and **−5** for each town you razed in two years (**−20** at most) |
 | Old ties | **+3** a year since it was founded, **+15** at most |
 | Protection | Calls for help answered or ignored. Clients do not call yet |
-
-Its loyalty is drawn on a graph, a point each quadrum.
 
 ## What you can ask
 
@@ -114,15 +110,21 @@ Its loyalty is drawn on a graph, a point each quadrum.
 
 ## How your orders reach it
 
-Every order (an ask, a town handed on, a work, the governor called home, a carrier sent for) goes **by radio** when your stations reach one of its
-towns: the best colonist goes to a radio desk, and the order is given when they sit. **Otherwise a rider of theirs carries it**, at about twice a
-caravan's pace, and it happens when the rider arrives, if it still can: a message says so either way. The client's page says which, and lists the
-orders on their way.
+**Orders take time unless your radio reaches the client.** An order is an ask, a town handed on, a work, the governor called home or a
+carrier sent for. The client's page says which way orders go, and lists those on their way.
+
+- **By radio**, when your stations reach one of its towns: the best colonist goes to a radio desk, and the order is given when they sit.
+  A **Radio station** work in one of its towns brings it into reach.
+- **Otherwise by a rider of theirs**, at about twice a caravan's pace: the order happens when the rider arrives, if it still can. A message
+  says so either way.
 
 ## Works in its towns
 
-On the client's page, each town has **Start a work**. A work is paid from the goods the client could still give you this year (so it leaves less
-to ask for, but it is not a burden on its loyalty), and its own people build it, a tenth of them working each day.
+On the client's page, each town has **Start a work**.
+
+- **It is paid from the goods the client could still give you this year**: it leaves less to ask for, but is not a burden on its loyalty.
+- **Its own people build it**, a tenth of them working each day.
+- **Each town has each work once.**
 
 | Work | Cost | Labour | What it does |
 | --- | --- | --- | --- |
@@ -132,54 +134,69 @@ to ask for, but it is not a burden on its loyalty), and its own people build it,
 | Roads office | 500 silver | 150 person-days | Its caravans, riders and carriers take three quarters of the time |
 | Barracks | 400 silver | 90 person-days | At full loyalty, one in twenty more of its people can be lent |
 
-Each town has each work once. A town handed on keeps its works, and **takes its open calls for help and the goods set aside there** to its
-new client: they count against the new client's year.
+A town handed on keeps its works, and **takes its open calls for help and the goods set aside there** to its new client: they count against
+the new client's year.
 
 ## Calls for help
 
-A client town calls on you when something real happens to it:
+**Answer a client town's call in time.** It calls when something real happens to it:
 
-- **Struck in the war in the air** (factions at war firing missiles): it calls for medicine, a twentieth of its people's number, 3 at least. This
-  takes the place of the plea a town of another faction makes.
-- **Hard times**, by the economy's verdict: it calls for 5 days' food for its people, at most once a month.
+| It calls when | It asks for |
+| --- | --- |
+| **Struck in the war in the air** (factions at war firing missiles) | Medicine: a twentieth of its people's number, 3 at least. This takes the place of the plea a town of another faction makes |
+| **Hard times**, by the economy's verdict | 5 days' food for its people, at most once a month |
 
-You hear at once if your radio reaches the client; otherwise its rider brings the word, and some of the 15 days are gone. **Bring it there** (a
-caravan's **Bring help**, a gift in its trade window, drop pods, or a vehicle or aircraft): a full answer. **Or, if your radio reaches it, let it
-fetch the goods**: its carrier comes to your colony and you hand the goods over from storage, for half the credit. A call left until its time runs
-out is remembered against you. Each answered or ignored call counts for two years.
+You hear at once if your radio reaches the client; otherwise its rider brings the word, and some of the 15 days are gone.
+
+| Your answer | How | What it does |
+| --- | --- | --- |
+| **Bring it there** | A caravan's **Bring help**, a gift in its trade window, drop pods, or a vehicle or aircraft | A full answer: it raises its loyalty |
+| **Let it fetch the goods** | Only if your radio reaches it. Its carrier comes to your colony and you hand the goods over from storage | Half the credit |
+| **Leave it until its time runs out** | | It is remembered against you, and lowers its loyalty |
+
+Each answered or ignored call counts for two years.
 
 ## A world war
 
 **Only without RimPacts**: with RimPacts installed, its own world war runs and ours stands down.
 
-**How one begins.** Once a quadrum, two factions that are hostile to each other, could ever make peace (not pirates or other sworn
-enemies), and have towns within about 40 tiles of each other count as at war. Their friends are drawn in: a faction with goodwill of 75 or
-more towards one side, or allied to it, joins that side; one friendly to both stays out. When the two sides rule more than two in five of
-the world's towns, **a letter says a world war looms**, and it begins **seven days later**. If the quarrel cools first, a letter says it
-will not come.
+**How one begins.**
 
-**Your part.** The letter asks you to **Join** either side or **Stay out of it**, until the war begins:
+- **It grows out of a war between neighbours**: two hostile factions that could ever make peace (not pirates or other sworn enemies), with
+  towns within about 40 tiles of each other.
+- **Their friends are drawn in**: a faction with goodwill of 75 or more towards one side, or allied to it, joins that side. One friendly to
+  both stays out.
+- When the two sides rule more than two in five of the world's towns, **a letter says a world war looms**. It begins **seven days later**.
+  If the quarrel cools first, a letter says it will not come.
 
-- **Join a side**: everyone on the other side becomes hostile to you, and everyone on yours friendly, until the peace. Your client states
+**Your part.** Until the war begins, the letter asks you to choose:
+
+- **Join** a side: everyone on the other side becomes hostile to you, and everyone on yours friendly, until the peace. Your client states
   join with you. A side whose leader is hostile to you will not have you, and its button says so.
 - **Stay out of it**, or leave the letter unanswered: you keep your own friends and enemies.
 
-**The war.** Each quadrum, towns near the front may fall to the side that is stronger there, by its people, its tech, how its economy is
-doing and its towns nearby; an attack in deep winter is weaker. There are no dice. Towns you know by radio tell you when they change
-hands. A town of the other side your people beat may be **held for your side** (it needs the Client states setting on).
+**The war.**
 
-**The end.** A side that has lost half of what it held, or had two years of hard times, asks for peace; holding nine in ten of the
-other's towns is total victory; two worn-out sides whose fronts have not moved for a year stop where they stand. After a victory the
-winners keep the towns they hold; after a ceasefire each side keeps what it holds. The two sides then keep a truce for two years, and
-goodwill goes back to what it was before the war. **A war of your colony's own with a faction on the other side ends with it**, in a close
-peace: every town goes back, goodwill returns, and a letter says so. **A faction your colony is at war with is never drawn to your side.**
+- Each quadrum, towns near the front may fall to the side that is stronger there. There are no dice.
+- Towns you know by radio tell you when they change hands.
+- A town of the other side your people beat may be **held for your side** (it needs the Client states setting on).
+- **A client state whose towns are all occupied is still your client** until the peace hands them back; it ends only when none of its
+  settlements is left.
 
-**A client state whose towns are all occupied is still your client** until the peace hands them back; it ends only when none of its
-settlements is left.
+**The end.**
 
-**Towns your colony holds at the peace** are never your homes: a letter opens a window where each goes to your nearest client state, to
-the nearest ally of your side, or back to its owner, one at a time or all at once. A town where your people still are waits until they
-leave.
+| How it ends | When |
+| --- | --- |
+| A side asks for peace | It has lost half of what it held, or had two years of hard times |
+| Total victory | A side holds nine in ten of the other's towns |
+| Both stop where they stand | Two worn-out sides whose fronts have not moved for a year |
+
+- After a victory the winners keep the towns they hold; after a ceasefire each side keeps what it holds.
+- The two sides then keep a truce for two years, and goodwill goes back to what it was before the war.
+- **A war of your colony's own with a faction on the other side ends with it**: every town goes back, goodwill returns, and a letter says
+  so. **A faction your colony is at war with is never drawn to your side.**
+- **Towns your colony holds at the peace** are never your homes: a letter opens a window where each goes to your nearest client state, to
+  the nearest ally of your side, or back to its owner. A town where your people still are waits until they leave.
 
 **The news.** The coming war, its start and its peace are in the radio log's world news and in your gazette.
 
@@ -199,9 +216,12 @@ other have a **tension** from 0 to 1. There are no dice: it is made of five thin
 | **Faith** | Two different faiths, one of them a faith of conquest (supremacist or raider) | 0.1 |
 | **Goodwill** | Hostile goodwill adds; allied goodwill takes as much away | 0.1 |
 
-**Past half**, two other factions lose 5 goodwill with each other each quadrum, and the radio log's world news and your gazette tell of
-their quarrel once, the quadrum it first passes half. A faction quarrelling with **your colony** is told too, but your goodwill with anyone
-never moves from tension. Pirates and others who never make peace are left out, and so are your client states with you.
+**Past half:**
+
+- Two other factions lose 5 goodwill with each other each quadrum.
+- The radio log's world news and your gazette tell of their quarrel once, the quadrum it first passes half.
+- A faction quarrelling with **your colony** is told too, but your goodwill with anyone never moves from tension.
+- Pirates and others who never make peace are left out, and so are your client states with you.
 
 ### When a war begins
 
@@ -214,9 +234,11 @@ has **hope**:
   the enemy in any other war).
 
 The stronger declares, over the largest part of their tension. Their goodwill falls to -100, so they turn hostile. You hear of it in a
-**war news** notice, the radio log and the gazette ("War on the border"). Pirates never start one. No war begins this way with your
-colony; a faction may now go to war with one of your client states this way, but a client never begins one by itself (see
-[Your client states in your wars](#your-client-states-in-your-wars)).
+**war news** notice, the radio log and the gazette ("War on the border").
+
+- Pirates never start one, and no war begins this way with your colony.
+- A faction may go to war with one of your client states this way (see
+  [Your client states in your wars](#your-client-states-in-your-wars)).
 
 **The line is a setting**, **How warlike the world is**, in Signals and Society's settings (Calling other people, under Other factions):
 
@@ -235,20 +257,20 @@ RimPacts already worked this way.
 
 ### How a war is fought
 
-Each quadrum, every war moves as a world war does. Towns of the two sides within 40 tiles of each other are a **front**. A town falls
-when the enemy near it is **half again as strong** as the town and its own side's help near it. A town won is **held by its taker until
-the peace**; nothing is razed, and its people stay.
+Each quadrum, every war moves as a world war does.
 
+- **A front** is the towns of the two sides within 40 tiles of each other.
+- **A town falls** when the enemy near it is **half again as strong** as the town and its own side's help near it.
+- **A town won is held by its taker until the peace**; nothing is razed, and its people stay.
 - **A faction at several wars splits its strength**, the world war among them, by how many of its towns face each.
 - **A town besieged**: a town that holds for **two quadrums in a row** while pressed (attacked by at least its own defence) or cut off from
   its supplies is besieged. It counts for three quarters until relieved, so it falls the sooner. The radio and the gazette tell of it.
 - **Pirates** defend their towns but never take one. **Your own homes are never fronts.**
-- **Wars carried across from RimPacts move too**, from this version on.
+- **Wars carried across from RimPacts move too.**
 
 ### How a war ends
 
-Each quadrum, after the fronts move, each side of a war between two other factions is weighed. Nothing is rolled: a war ends when the
-facts say so.
+Each quadrum, after the fronts move, each side of a war between two other factions is weighed.
 
 | What happens | When | Terms |
 | --- | --- | --- |
@@ -262,38 +284,39 @@ facts say so.
 - **over their border, hunger, their faiths or old ill will**: it holds a quarter of the enemy's towns that face its own;
 - **over towns lost to each other**: it has back every town it lost to the enemy, and the enemy holds none of its towns.
 
-A town kept goes to its new owner for good. A faction left with no towns at all is gone from the world. A town given back is not counted as
-a loss against anyone. Their **goodwill from before the war returns** (a war carried across from RimPacts leaves goodwill to the game), and
-they are at **truce for 60 days** (a year): no war begins between them until it ends. You hear of it in a **war news** notice, the radio log and the gazette ("Peace on the border").
+**After the peace:**
+
+- A town kept goes to its new owner for good. A faction left with no towns at all is gone from the world.
+- A town given back is not counted as a loss against anyone.
+- Their **goodwill from before the war returns** (a war carried across from RimPacts leaves goodwill to the game).
+- They are at **truce for 60 days** (a year): no war begins between them until it ends.
+- You hear of it in a **war news** notice, the radio log and the gazette ("Peace on the border").
 
 **Gotcha:** your colony's own wars do not end this way. You make peace at the radio desk, which comes in a later version.
 
 ### The window
 
 On the Ledger's **Client states** page, press **Tensions between neighbours** for every pair, the tensest first, with its five parts.
-Hover over a column heading for what it counts, and over a row for the facts: towns on the border, how many are in hard times, towns lost
-each way, their faiths and goodwill, and which side is stronger along the border. The **War** column says whether they are at war, or go
-to war at the next quadrum's turn (**soon**), and if not, why not; hover over it for the reason.
+Hover over a column heading or a row for the facts behind it. The **War** column says whether they are at war, or go to war at the next
+quadrum's turn (**soon**), and if not, why not.
 
 ## Treaties and trust
 
 **Gotchas first:**
 
-- **A treaty needs both goodwill and trust.** Goodwill is the game's own figure. Trust is new: it is what a faction remembers of your
-  word, from -100 to 100, and a faction you have never dealt with starts at nought.
+- **A treaty needs both goodwill and trust.** Goodwill is the game's own figure. Trust is what a faction remembers of your word, from -100
+  to 100, and a faction you have never dealt with starts at nought.
 - **Ending a treaty early is a break of your word.** Their trust in you falls by 30, and every other faction you have met hears of it and
   trusts you less too. A break is remembered twice as long as anything else.
 - **Declaring war on a faction you have a treaty with ends the treaty as your break**, at the same cost. You cannot declare war on a
   faction while a non-aggression pact, defence pact or alliance with it holds: end it first.
-- **Without a passage treaty, crossing a faction's land is slower.** Your caravans, convoys and boats take each step there a fifth longer and wait
-  2 hours at the border each time they enter. A passage treaty or an alliance lifts both; your own client states' land is free.
+- **Without a passage treaty or an alliance, crossing a faction's land is slower** (the figures are under Territory).
 - **RimPacts' own treaties stay RimPacts'.** With RimPacts installed, its treaties button is still on the page, and treaties of ours bind
   only what our own mods run.
 
-**Where.** The Ledger's **Diplomacy** page lists every faction you could treat with: its goodwill, its trust in you and how many treaties you
-have with it. Pick one for its figures, the treaties in force, a button to propose each kind, and **why they trust you as they do**, entry by
-entry, both ways. Pirates and other sworn enemies never treat. Your own client states are listed but never proposed to: they already
-answer to you.
+**Where.** The Ledger's **Diplomacy** page lists every faction you could treat with. Pick one for its goodwill, its trust in you and
+**why they trust you as they do**, the treaties in force, and a button to propose each kind. Pirates and other sworn enemies never treat.
+Your own client states are never proposed to: they already answer to you.
 
 **The treaties.**
 
@@ -308,19 +331,19 @@ answer to you.
 **Terms.** One year, two or five; an alliance may also be **until ended**. A longer term needs more trust: two years 5 more, five years 10
 more, until ended 15 more.
 
-**How you ask.** Each way has its own choice, and each says beforehand whether they would sign, and if not, what is short:
+**How you ask.** Each way says beforehand whether they would sign, and if not, what is short:
 
 - **At a radio desk** whose radio reaches them. The best talker free goes to the desk; their **Social** skill moves the trust needed by half
   a point for each level from 10, at most 5 either way.
 - **By an envoy**: a caravan of yours on the tile of one of their towns. Its best talker speaks, as at a desk.
-- **By a courier's letter**, to their nearest town from your home. It takes as long as a rider's journey, and a letter needs 5 more trust
-  than talk.
+- **By a courier's letter**, to their nearest town from your home. It takes as long as a rider's journey, and **a letter needs 5 more trust
+  than talk**.
 
 If they refuse, a notice says which line is short and by how much. A treaty signed is in the radio log and the gazette, and the speaker
 learns from it.
 
-**How trust grows and falls.** Nothing is rolled. Each thing done is an entry, and every entry counts half as much every two years (a break
-every four), until it no longer counts at all.
+**How trust grows and falls.** Each thing done is an entry, and every entry counts half as much every two years (a break every four),
+until it no longer counts at all.
 
 | What happened | Their trust in you |
 | --- | --- |
@@ -333,9 +356,11 @@ every four), until it no longer counts at all.
 
 Your trust in them is kept the same way, from what they do to you: a raid on your colony -10, another attack -8, a war they declare -15, a treaty they break -30, a promise of theirs kept +3 or broken -6.
 
-**A treaty ending.** A notice comes 15 days before the end, when it may be **renewed** with the same choices. A treaty that reaches its end
-is kept and counts in your favour. One whose partner turns hostile to you, or is gone from the world, **lapses**: nobody broke it, and nobody
-pays for it.
+**A treaty ending.**
+
+- A notice comes 15 days before the end, when it may be **renewed** with the same choices.
+- A treaty that reaches its end is kept and counts in your favour.
+- One whose partner turns hostile to you, or is gone from the world, **lapses**: nobody broke it, and nobody pays for it.
 
 ### Your client states in your wars
 
@@ -355,41 +380,52 @@ begins a war by itself.
 
 ## Territory
 
-Every faction's land is shaded on the world map in its colour, with a stronger line along its edges. It is part of D'thorga Framework, so it works
-without Signals and Society too.
+**Every faction's land is shaded on the world map in its colour, with a stronger line along its edges.** It is part of D'thorga Framework,
+so it works without Signals and Society too.
 
-- **Who holds land.** Every town of a faction with people, pirates included, and **your own homes and outposts**. A client state's towns hold
-  land in its own colour. Sites, camps and caravans hold none.
-- **How far.** A town reaches a few tiles round it: a village 4 steps of flat ground, a town 6, a large town 7, a city 8. **A town with twice
-  its usual people reaches a step further**, one with half a step less, at most 2 either way. With Signals and Society its people are counted
-  as they are now; without it, as the town was founded. Your homes and outposts reach as a village. A client state's towns reach by its
-  tier: a tribe as a village, a realm or a state as a town, a commonwealth as a large town, a federation as a city.
-- **Ground matters past the first steps.** The first 3 steps cost the same over any ground; after that, hills, mountains and rough country
-  shorten a town's reach, as they slow a caravan (winter does not, so land does not shift with the seasons). Impassable ground is never held.
-- **Where two towns' land meets**, the one that reaches more easily holds the tile; a tie goes to the older town. Land beyond every town's reach
-  is **nobody's**, wild land between nations. The **sea within 2 tiles of a coastal town's land** is its holder's too.
-- **The land between towns fills in.** A gap of wild land up to **30 tiles across** between two pieces of land is shared out: each tile goes to
-  the nearer side, so a faction's towns become one land, and **two neighbouring factions meet at a line halfway**, the border drawn between
-  them. A tile exactly halfway goes to the older town. A town held until the peace stays a piece of its own, sharing the gap with its holder's
-  land rather than joining it.
-- **Pirates never grow this way.** A faction sworn to be everyone's enemy keeps only the land its towns reach, and its neighbour takes the whole
-  gap up to it. Between two such factions the gap stays wild.
-- **Wild land stays wild.** Land beyond the 30 tiles, and land near one faction's edge with nobody across from it, is nobody's. Impassable
-  ground and the open sea are never filled, and a gap is never filled across them.
+**Crossing someone's land costs time.** Your caravans, vehicle convoys and boats on another faction's land, or within 2 tiles of its coast,
+go **a fifth slower**, and **wait 2 hours at the border** each time they enter it, unless you have a **passage treaty** or an alliance with
+them.
+
+- Nobody's land, your own and your client states' land cost nothing.
+- The caravan's pane says when it is paying, and its arrival time counts it. **Routes are not planned round it.**
+- **Crossing others' land is slower** in D'thorga Framework's settings, under Territory, turns it off.
+- **A home of yours on their land**: a faction whose land your home stands on may count it as a reason to attack. The land beneath a home
+  or outpost is still read as whoever would hold it without you.
+
+**Who holds land.** Every town of a faction with people, pirates included, and **your own homes and outposts**. A client state's towns hold
+land in its own colour. Sites, camps and caravans hold none.
+
+**How far a town reaches**, in steps of flat ground:
+
+| Whose | Steps |
+| --- | --- |
+| A village; your homes and outposts; a client tribe's town | 4 |
+| A town; a client realm's or client state's town | 6 |
+| A large town; a client commonwealth's town | 7 |
+| A city; a client federation's town | 8 |
+
+- **A town with twice its usual people reaches a step further**, one with half a step less, at most 2 either way.
+- **Ground matters past the first 3 steps.** After them, hills, mountains and rough country shorten a town's reach, as they slow a caravan.
+  Impassable ground is never held.
+- **Where two towns' land meets**, the one that reaches more easily holds the tile; a tie goes to the older town.
+- **The sea within 2 tiles of a coastal town's land** is its holder's too.
+- **The land between towns fills in.** A gap of wild land up to **30 tiles across** between two pieces of land is shared out, each tile to
+  the nearer side: a faction's towns become one land, and **two neighbouring factions meet at a line halfway**.
+- **Pirates never grow this way**: they keep only the land their towns reach, and a neighbour takes the whole gap up to it.
+- **Nobody's land** is wild land beyond the 30 tiles, and land near one faction's edge with nobody across from it. Impassable ground and the
+  open sea are never filled.
 - **Land follows its town.** A town taken changes the land round it within a game hour. **A town held until the peace** keeps its owner's
-  border line, with its land shaded in the holder's colour, paler and faintly cross-hatched, so you see who has it now and whose it was.
+  border line, with its land shaded in the holder's colour, paler and faintly cross-hatched.
+
+**On the map:**
+
 - **Select a tile** and its text says whose land it is: "Land of (faction), from (town)", "Waters of ...", or "Nobody's land".
-- **Hide or show it** with the territory button among the world map's buttons, bottom right; its tip says how many tiles are held. Hiding it
-  once keeps it hidden. **Territory shading** in D'thorga Framework's settings sets how strongly it is shaded, and **Factions hold land**
-  turns it off altogether. Nothing is saved, so either is safe to change at any time.
+- **Hide or show it** with the territory button among the world map's buttons, bottom right. Hiding it once keeps it hidden.
+- **Territory shading** in D'thorga Framework's settings sets how strongly it is shaded, and **Factions hold land** turns it off altogether.
+  Nothing is saved, so either is safe to change at any time.
 - **With RimPacts**, its own territory is used instead, and the button is not shown, until you move off RimPacts.
 - **The news**: when a faction's land grows or shrinks by a tenth, the gazette and the radio log tell of it once.
-- **Crossing someone's land.** Your caravans, vehicle convoys and boats on another faction's land, or within 2 tiles of its coast, go **a fifth
-  slower**, and **wait 2 hours at the border** each time they enter it, unless you have a **passage treaty** or an alliance with them. Nobody's
-  land, your own and your client states' land cost nothing. The caravan's pane says when it is paying, and its arrival time counts it; routes
-  are not planned round it. **Crossing others' land is slower** in D'thorga Framework's settings, under Territory, turns it off.
-- **A home of yours on their land.** A home or outpost holds land of its own, but the land beneath it is still read as whoever would hold it
-  without you. A faction whose land your home stands on may count it as a reason to attack.
 
 ## Moving off RimPacts
 
@@ -402,29 +438,28 @@ without Signals and Society too.
   runs, and could start wars of its own that ours no longer reads, or put its conditions back on people.
 - **A mercenary of RimPacts' on a map, travelling or in a quest stops the move**, with its name, until they have gone home.
 
-**Only while RimPacts is on.** On the Ledger's **Client states** page, press **Moving off RimPacts** to see what moving your save from
-RimPacts to ours would carry across, and what it would lose. **Looking changes nothing.** At the foot of the window, **Move** (or, in a
-World War, **Move, keeping the World War** and **Move, ending the World War**) makes the move after asking first; if something stops it,
-the reason is shown beside the buttons.
+**Only while RimPacts is on:**
 
-What the look lists:
+1. On the Ledger's **Client states** page, press **Moving off RimPacts** to see what the move would carry across, and what it would lose.
+   **Looking changes nothing.**
+2. At the foot of the window, press **Move**. In a World War the buttons are **Move, keeping the World War** and **Move, ending the World
+   War**. It asks first; if something stops it, the reason is shown beside the buttons.
 
-- **Your client state**: it becomes a client state of ours at the same tier, with its towns and its governor.
-- **Its works**: barracks and the immigration bureau become ours in one town for each level, the largest towns first. The fortress, the
-  arsenal and the labour office have no form of ours: the silver they cost comes back to you.
-- **Wars, truces and alliances**, as they stand.
-- **Your treaties**: kept as a record, with when each ends. They do nothing in ours: sign them again as treaties of ours
-  ([Treaties and trust](#treaties-and-trust)); goodwill and allies stay
-  as they are.
-- **The World War**: its two sides, your side and the towns occupied. When you move, you choose to keep it going or end it.
-- **What has no form of ours**: RimPacts' two mercenary factions (ended cleanly) and its conditions on people (taken off).
+| What the look lists | What becomes of it |
+| --- | --- |
+| **Your client state** | A client state of ours at the same tier, with its towns and its governor |
+| **Its works** | Barracks and the immigration bureau become ours in one town for each level, the largest towns first. The fortress, the arsenal and the labour office have no form of ours: the silver they cost comes back to you |
+| **Wars, truces and alliances** | As they stand |
+| **Your treaties** | Kept as a record, with when each ends. They do nothing in ours: sign them again as treaties of ours ([Treaties and trust](#treaties-and-trust)); goodwill and allies stay as they are |
+| **The World War** | Its two sides, your side and the towns occupied. When you move, you choose to keep it going or end it |
+| **What has no form of ours** | RimPacts' two mercenary factions (ended cleanly) and its conditions on people (taken off) |
 
-**Ending the World War** is a ceasefire on the present lines: your client state's own towns held by the enemy are its own again, other
-occupied towns go to the factions holding them, and the towns your colony holds wait in one window, each to a client, an ally or back to
-its owner. Goodwill between factions goes back to what it was before the war. **Keeping it**, the war goes on under our rules.
-
-**Old treaties.** Once your treaties have been carried across, **Old treaties** on the Client states page lists them: what each was, with
-whom, when it began and when it would have ended. They bind nobody now.
+- **Ending the World War** is a ceasefire on the present lines: your client state's own towns held by the enemy are its own again, other
+  occupied towns go to the factions holding them, and the towns your colony holds wait in one window, each to a client, an ally or back to
+  its owner. Goodwill between factions goes back to what it was before the war.
+- **Keeping it**, the war goes on under our rules.
+- **Old treaties** on the Client states page lists the treaties carried across: what each was, with whom, when it began and when it would
+  have ended. They bind nobody.
 
 ## What is coming
 

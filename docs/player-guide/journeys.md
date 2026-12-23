@@ -17,14 +17,14 @@ road](vehicles-on-the-road.md).
 ## On the way
 
 - **Select a vehicle caravan to see its reach** on the fuel aboard, outlined in amber on the globe, and the hours of driving left.
-- **A convoy is told when the snow comes**: its inspect pane says in how many days snow reaches it, or lifts, there and where it is
-  going. Snow makes the going slower and thirstier.
+- **Snow makes the going slower and thirstier.** A convoy's inspect pane says in how many days snow reaches it, or lifts, there and
+  where it is going.
 - **Run engines**, on a stopped caravan held back by its air brakes or hydraulics, idles every engine until the air is up; a convoy
   with somewhere to go then sets off by itself.
 - **The vehicle's systems keep running**: the three tabs work on a caravan, wear goes on, and a night heater keeps an engine warm at
   camp ([cold starts](vehicle-systems.md#cold-starts)).
 - **Repair**, in a stopped caravan with a mechanic: the parts can be anywhere in the convoy's cargo.
-- **A trailer stays hitched when a convoy goes into a map**: the vehicle is moved forward until the trailer stands behind it.
+- **A trailer stays hitched when a convoy goes into a map**, and stands behind its vehicle.
 
 ### Refuelling from cargo
 
@@ -34,8 +34,8 @@ a short stop. The fuel line and the reach count the cans. World map only. Aircra
 
 ## When a journey goes wrong
 
-- **Convoy stranded** (an alert) names the vehicle, why it cannot go on, what could fix it with what the convoy carries, and how far
-  home is. **Fix it there, camp and wait, send for parts or a tow, or leave it.**
+- **Convoy stranded** (an alert) names the vehicle, why it cannot go on, what the convoy carries that could fix it, and how far home
+  is. **Fix it there, camp and wait, send for parts or a tow, or leave it.**
 - **A friendly faction can bring parts or fuel**, for goodwill: call one at a comms console
   ([help from other factions](help-from-other-factions.md#a-vehicle-or-an-aircraft-that-is-stuck)).
 - **A lost convoy stays where it stopped**: when its last colonist dies on the road, its vehicles, cargo and anyone else aboard wait on
@@ -116,7 +116,7 @@ stationed there mends them from steel and components you bring.
 3. **Work: press Start the work** and leave the caravan there. The settlement's line counts the hours; the better the hand, the
    faster. **Leaving stops it and keeps what is done.**
 4. **Cargo by sea**: sail a convoy with a boat to the town the quest names, press **Take aboard** there, then bring the goods back and
-   press **Fulfil contract**. The goods are the asking town's: taken aboard and never brought, they cost goodwill.
+   press **Fulfil contract**. The goods are the asking town's: **taken aboard and never brought, they cost goodwill.**
 5. It pays the game's usual rewards and **12 goodwill** (at 100, with D'thorga Signals and Society, [a favour owed](radio-towns.md#favours-owed-to-you)).
 
 **Some contracts wait at a place on the world map**, with 7 to 15 days and the reward by drop pod:
@@ -131,7 +131,7 @@ stationed there mends them from steel and components you bring.
 
 ## Work on the road
 
-**The working vehicles earn their keep on a journey.** Each has a button on the world map. **Work at a halt needs the convoy stopped
+**The working vehicles can work on a journey.** Each has a button on the world map. **Work at a halt needs the convoy stopped
 away from towns, one job a vehicle at a time; driving on ends it.**
 
 | Button | Vehicle | What it does |
@@ -153,8 +153,11 @@ away from towns, one job a vehicle at a time; driving on ends it.**
 
 ## Help from a friendly town
 
-**The people of a friendly town work on your vehicles there, for nothing but time.** Select a convoy there and press **Ask the
-townsfolk**. Somebody must ask: anyone aboard who can talk, or with nobody aboard, press **Call** first (D'thorga Signals and Society).
+**The people of a friendly town work on your vehicles there, for nothing but time.**
+
+1. **Somebody must ask**: anyone aboard who can talk. With nobody aboard, press **Call** first (D'thorga Signals and Society).
+2. Select the convoy there and press **Ask the townsfolk**, then pick a job. The list says why a job cannot be done now.
+3. **Keep the vehicles there until it is done**: driving one off stops the work with nothing done. The same button stops work in hand.
 
 | Job | How long |
 | --- | --- |
@@ -164,5 +167,4 @@ townsfolk**. Somebody must ask: anyone aboard who can talk, or with nobody aboar
 | **Pump between tankers** (an empty compartment that held something else must be purged first) | About a game hour for 10,000 kg |
 | **Repair** the first job whose parts are aboard, by a mechanic with Construction 10 (not tuning-rig work) | A game hour; ask again for the next |
 
-- **The vehicles must stay until it is done**; driving one off stops the work with nothing done. A supply run waits by itself.
-- **The same button stops work in hand**, and the list says why a job cannot be done now.
+A supply run waits by itself.

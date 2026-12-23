@@ -20,7 +20,7 @@ bombs and missiles cost what they weigh under Combat Extended.** [Back to Patche
 ### Building it
 
 **Built from real parts by role**, as Close Air Support's jets are: RimThunder's where installed and suited to the jet's weight, D'thorga
-Framework's otherwise. The counts follow the real AV-8B.
+Framework's otherwise.
 
 | What | Count |
 | --- | --- |
@@ -37,15 +37,15 @@ The **Drop Tanks** upgrade costs 2 fuel tanks, 20 steel and 2 components.
 
 ### Its parts
 
-**The Health tab lists fourteen parts**, each taking hits and needing repair: airframe, cockpit, engine, wing fuel tanks, canopy,
-avionics, nose radar, intakes, nozzles, hydraulics, wiring, alternator, landing gear and wing pylons.
+**The Health tab lists fourteen parts**, each taking hits and needing repair.
 
 - **Avionics, hydraulics and wiring are the flight controls**: damaged, it flies slower; below about 35%, it cannot take off. With the
   Framework's vehicle systems off for the Harrier, nothing grounds it.
 - **The engine drives move and flight speed**; the intakes and nozzles slow it; the landing gear slows it on the ground.
 - **The plasteel armour upgrade** covers the nozzles, gear, pylons and intakes too.
-- **In the air its dodge follows its flight controls and warning receiver.** **Chaff and flares** makes it harder to hit for ten
-  seconds: keep **countermeasure cartridges** (D'thorga Framework's parts bench) in storage, and haulers load them while it is parked.
+- **In the air its dodge follows its flight controls and warning receiver.**
+- **Chaff and flares** makes it harder to hit for ten seconds: keep **countermeasure cartridges** (D'thorga Framework's parts bench)
+  in storage, and haulers load them while it is parked.
 
 ### Rearming
 
@@ -54,20 +54,22 @@ weapon.** If that kind runs out, a part-full magazine waits.
 
 ### Hovering onto its pad
 
-**A Harrier too heavy to hover in the day's heat will not hover onto its pad.** The button says why, an automatic return home uses a
-runway, and a landing that runs out of injection water is called off. D'thorga Framework's setting **When an aircraft is too heavy or
-too hot to lift off, hover onto its pad or land at a journey's end** chooses: use the runway (the default), allow it at a cost to the
-engine, or warn only ([aircraft](aircraft-and-sling-loads.md#before-take-off)).
+**A Harrier too heavy to hover in the day's heat will not hover onto its pad.**
+
+- The button says why.
+- An automatic return home uses a runway.
+- A landing that runs out of injection water is called off.
+- D'thorga Framework's setting **When an aircraft is too heavy or too hot to lift off, hover onto its pad or land at a journey's end**
+  chooses: use the runway (the default), allow it at a cost to the engine, or warn only
+  ([aircraft](aircraft-and-sling-loads.md#before-take-off)).
 
 ### Sorties
-
-The Harrier mod runs sorties; this mod keeps the map open under the jet and explains refusals. **Read from the code, not seen in play.**
 
 - **Sortie** opens the world map. Pick a site or settlement: an open map gives "fly to" and "land"; a closed one is entered from the edge.
   **Your own maps can be struck too** (the Harrier, A-10, Su-25 and Prowler), the gravship's included.
 - **Fuel decides time on station.** About 0.16 fuel and a minute a tile; over a map it burns 250 fuel in about 6 hours. **A strike is
   refused unless the tank holds the trip there and back, about an hour and a half over the target and a 10% reserve**; the picker
-  says what it needs and draws the line red.
+  says what it needs.
 - **It comes home by itself** when its rockets and bombs are spent or fuel runs low, to a home map with a runway.
 - **Home needs a full beacon runway**, 24 cells by 5: four beacons on a rectangle's corners, 23 cells apart along it and at least 4
   across. With none, the jet circles and says so.
@@ -78,9 +80,11 @@ The Harrier mod runs sorties; this mod keeps the map open under the jet and expl
 
 ### Taking it apart
 
-**The Harrier cannot be disassembled yet**: the work stops near the end. To help find why, tick **D'thorga Patches: Harrier
-disassembly** on D'thorga Framework's **Detailed logs** page; each step then goes to the log. **Try one disassembly, on a copy of your
-save, and stop there**: each attempt runs the first half of the removal again.
+**The Harrier cannot be disassembled yet**: the work stops near the end.
+
+1. To help find why, tick **D'thorga Patches: Harrier disassembly** on D'thorga Framework's **Detailed logs** page; each step then goes
+   to the log.
+2. **Try one disassembly, on a copy of your save, and stop there**: each attempt runs the first half of the removal again.
 
 ## Other aircraft built from real parts
 
@@ -100,9 +104,8 @@ flies the A-10 and Su-25 at their real speeds.
 
 ## Bombs under Combat Extended
 
-**Under Combat Extended, bombs are made from what they weigh**: each starts as an empty steel **bomb case**, then is filled. The fuel and
-explosive fills stop short of their real weight on purpose, or they would take far too long to make. Without Combat Extended nothing here
-changes.
+**Under Combat Extended, bombs are made from what they weigh**: each starts as an empty steel **bomb case**, then is filled. Without
+Combat Extended nothing here changes.
 
 <!-- generated: table cas-bombs -->
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: the Made from column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
@@ -129,10 +132,8 @@ changes.
 | Tox bomb fill (Biotech) | 9 toxic wastepacks | 500, Crafting 5; after tox gas | As above |
 <!-- end generated -->
 
-- **Cases stack to 4**, so a hopper slot holds four; **allow them in bay hoppers** that took heavy castings. They have no research of
-  their own and can be smelted back to steel.
-- **A fill in its own short bill** means three hauls a bomb instead of fourteen or more, so the ammunition fabricator, which drops its
-  load when a haul is interrupted, finishes them.
+- **Cases stack to 4**, so a hopper slot holds four; **allow them in bay hoppers** that took heavy castings.
+- Cases have no research of their own and can be smelted back to steel.
 
 ### The other aircraft's bombs, missiles and pods
 

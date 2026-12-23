@@ -16,13 +16,10 @@ guide](README.md).
 ## Read this first (gotchas)
 
 - **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#aircraft-and-sling-loads), for this chapter.
-- **Aircraft are checked before they lift off.** Too heavy for the day's heat, engines out, flight controls wrecked, or blind at night
-  or in fog: **the launch button refuses and says why.** Unload, repair, or wait for cooler air or daylight.
+- **Aircraft are checked before they lift off**: too heavy for the day's heat, engines out, flight controls wrecked, or blind at night
+  or in fog. **The launch button refuses and says why.** Unload, repair, or wait for cooler air or daylight.
 - **An aircraft idling on the ground with its pilot aboard burns fuel**, and a hover burns more. **Take the pilot out, or undraft it.**
-- **Each stretch between places is flown at its own height**, over the highest ground on the way. A stretch over mountains too high
-  for it is refused before launch.
-- **To carry a vehicle, fit a cargo hook and put a sling set in the cargo.** A heavier load or a lift in a gale strains the hook's
-  mount: **repair the mount before it gives way.**
+- **A sling load that is too heavy, or lifted in a gale, strains the hook's mount: repair the mount before it gives way.**
 - **Cut the engines drops the aircraft where it is.** Switch the engines off the ordinary way to land first.
 - **A long sea crossing needs the fuel in the tank**: aircraft refuel from cargo only by landing.
 
@@ -41,10 +38,10 @@ guide](README.md).
 
 **Every aircraft has flight instruments and navigation**, on its instrument panel or an added **avionics bay**.
 
-- **Broken or flat, it will not take off at night or in fog.** **Blind take-offs: warn only** lets it go anyway.
+- **Blind take-offs: warn only** lets an aircraft with broken or flat avionics take off at night or in fog anyway.
 - **Without navigation, or with only basic navigation in the dark**, a flight across the world map is slower and thirstier. Military
   aircraft fly straight in anything.
-- **Rough landings** (on): landing in poor visibility with the instruments out, with controls shot about, or **in the dark with no
+- **Rough landings** (on): landing in poor visibility with the instruments out, with damaged controls, or **in the dark with no
   landing lights and nothing lighting the ground**, may come down hard and damage the landing gear. Never the crew.
 - **Aim in the air** (on): a damaged or basic sight misses more, and every aircraft misses more at night without a night sight and in
   bad weather without radar.
@@ -56,17 +53,15 @@ guide](README.md).
 | **Night sight** | Aims at night as by day |
 | **Radar** | Gives back half of what rain, fog and snow take from the aim, **while switched on**; finds aircraft ahead on its own scope |
 | **Weather radar** | Instead of the radar: shows the rain where the aircraft is, and aircraft within 15 km. No help with aim |
-| **Early-warning dome** (big transports only: the C-17 and the C-27J) | Instead of the radar: a turning dome over the fuselage that sees aircraft all round and far, looking down past the ground's echo; a target standing still is lost. Made at the parts bench, fitted from its part. Draws a great deal of power. No help with aim |
+| **Early-warning dome** (big transports only: the C-17 and the C-27J) | Instead of the radar: sees aircraft all round and far, but loses a target standing still. Made at the parts bench, fitted from its part. Draws a great deal of power. No help with aim |
 
 **An aircraft's own radar** (with Signals and Society, for its scope):
 
-- **It starts on standby.** Switch it on with its load's switch. **On standby it sees nothing**, and the radar's help with aim goes too.
+- **It starts on standby, and on standby it sees nothing**: the radar's help with aim goes too. Switch it on with its load's switch.
 - **Running costs**: it draws its power (the battery with the engines off), and slowly wears its mount.
-- **Radar scope** (on the aircraft, and on its flight on the world map) shows what it sees from where it is: a sector ahead for the radar,
-  close round for the weather radar, all round and far for the early-warning dome. Click a blip or a row to go there.
-- **What it sees is marked on the world map**, as a home's radar contacts are: click one to see which aircraft sees it.
-- **Home sees it too, over the radio.** While the aircraft's radio reaches a home's station, directly or through repeaters, that home's
-  scope shows what its radar sees. Out of reach, home loses it.
+- **Radar scope** (on the aircraft, and on its flight on the world map) shows what it sees: click a blip or a row to go there. The
+  same contacts are marked on the world map: click one to see which aircraft sees it.
+- **Home sees it too, over the radio**, while the aircraft's radio reaches a home's station, directly or through repeaters.
 - **Other factions can hear it.** With **Enemy air defences fire at your aircraft** on, an enemy radar site that hears it gets its
   faction's missiles ready for that aircraft for 6 hours, and a message says so. **Put it on standby to stay quiet** (setting **Other
   factions hear our carried radars**, on).
@@ -78,8 +73,8 @@ guide](README.md).
 - **Every aircraft has landing lights**, lighting the ground ahead at night while the engines run. A hit can put them out: fit them
   again from the fittings window.
 - **Every aircraft and boat has a lamp bracket** for **work lamps**, to light a parked aircraft or a deck for night work.
-- **Helicopters can carry a searchlight** (the Osprey and C-27J on their searchlight turret): a pool of light ahead of the nose that
-  follows it. People work in it as by day, and under Combat Extended your shooters see who stands in it. It draws heavily.
+- **Helicopters can carry a searchlight** (the Osprey and C-27J on their searchlight turret), lighting the ground ahead of the nose.
+  People work in it as by day, and under Combat Extended your shooters see who stands in it. It draws heavily.
 
 ## Engines, controls and fuel tanks
 
@@ -92,8 +87,13 @@ guide](README.md).
 - **With every engine stopped on the world map**, it glides down and lands below; over water or impassable mountains it crashes.
 - **A twin jet with an engine out** (A-10, Su-25, Prowler) dodges up to 15% less fire and burns up to 7.5% more. **A twin helicopter's
   emergency power opens only with an engine out**, so a very heavy hover in hot or thin air may strain both.
-- **Twins keep a tank on each side, with a cross-feed button**: **Automatic** (opens when one side runs dry), **Shut** (a holed tank
-  empties only its side, and that engine stops) or **Open** (both run, but a leak drains all).
+- **Twins keep a tank on each side, with a cross-feed button**:
+
+| Cross-feed | What it does |
+| --- | --- |
+| **Automatic** | Opens when one side runs dry |
+| **Shut** | A holed tank empties only its side, and that engine stops |
+| **Open** | Both engines run, but a leak drains all |
 
 ### Gas turbines
 
@@ -105,8 +105,9 @@ guide](README.md).
   after about 50 hours on paving, or 25 on rough ground**: a mechanic, where it is parked, with about 20 litres of water an engine
   (from plumbing with Dubs Bad Hygiene; free without).
 - **Intake separator** (turboprops and helicopters, a Dashboard switch): keeps out half the dust and dirt for about 3% more asked of
-  the engines. **Automatic** turns it on over rough ground. Hold it off for a heavy hover on a hot day. An aircraft with an **inlet
-  barrier filter** has none: the barrier clogs instead, a lamp lights at 70%, and a compressor wash cleans it.
+  the engines. **Automatic** turns it on over rough ground. Hold it off for a heavy hover on a hot day.
+- **An aircraft with an inlet barrier filter has no separator**: the barrier clogs instead, a lamp lights at 70%, and a compressor
+  wash cleans it.
 
 ## Fuel and height
 
@@ -145,7 +146,7 @@ says when it is not the aircraft's best, and why:
 | 2,500 m | 74% | 13% more |
 | 4,000 m | 61% | 22% more |
 
-- **A helicopter is hit twice**: its engines give less and its rotor needs more. **Lighten it, or wait for cooler air.**
+- **Thin air costs a helicopter twice**: its engines give less and its rotor needs more. **Lighten it, or wait for cooler air.**
 - **Where it lands counts too**: a line warns if it would arrive too heavy to hover there, and by default it **comes in for a rolling
   landing**, which wears its undercarriage a little.
 - Land vehicles: [thin air in high country](vehicles-on-the-road.md#thin-air-in-high-country). **Thin air at height** turns it off.
@@ -154,26 +155,26 @@ says when it is not the aircraft's best, and why:
 
 - **In flight its systems keep running**: the cab heated or cooled, the battery charged, wear and faults in the air.
 - **Select it in flight** to see how many more tiles its fuel flies; zoom out for the amber circle.
-- **Where an aircraft cannot go, the text beside the mouse says why** (mountains or water, a place left too lately, nothing it can do
-  there), rather than the click only making a sound.
+- **Where an aircraft cannot go, the text beside the mouse says why.**
 
 ### Aircraft kept off the ground (the C-17, the Warbird, the Smuggler)
 
-Some authors make their aircraft so they never travel the world map on the ground. Vehicle Framework then offers them no attack on a
-town and no landing on open ground. **D'thorga gives both back**:
+Their authors made them so they never travel the world map on the ground, and Vehicle Framework then offers them no attack on a town
+and no landing on open ground. **D'thorga gives both back**, except over mountains or water:
 
 - **At another faction's town**: attack it, landing at its **edge**, in its **centre**, or **where you choose**.
 - **On open ground**: **Land here and wait**. It stands there as a caravan that cannot drive; take off again to move on, or make camp.
-- Quest sites, camps, your colony and friendly towns worked already and are unchanged. Not over mountains or water.
 - **Any aircraft, at a place it has no other way into** (a travelling merchants' caravan from Vanilla Factions Expanded - Medieval 2):
   **Land beside it and wait**. Once down, the landed caravan has that place's own buttons, such as **Trade** and **Attack**. A
   travelling caravan may move on while the aircraft is in the air: it then lands where the caravan was.
 - **Aircraft kept off the ground may attack and land** (aircraft settings, on) turns it off.
 
-**The C-17 carries vehicles in a hold of its own**: loaded with its own **Load inside**, they are not in the Cargo tab, and nothing
-comes out on landing. **Its Hold tab lists them**, with their weight (which the aircraft does carry), fuel, condition and crew:
-**Unload** on a row drives that one out behind the tail, and **Unload all** puts out every vehicle. The C-17's own **Unload cargo**
-still empties everything at once, people and goods too.
+**The C-17 carries vehicles in a hold of its own**, loaded with its own **Load inside**:
+
+- **They are not in the Cargo tab, and nothing comes out on landing.** The aircraft does carry their weight.
+- **Its Hold tab lists them**, with their weight, fuel, condition and crew. **Unload** on a row drives that one out behind the tail;
+  **Unload all** puts out every vehicle.
+- The C-17's own **Unload cargo** still empties everything at once, people and goods too.
 
 **The C-130 and C-295 show the vehicle in their hold on the same tab**, once they have their own Cargo Configuration and Vehicle Airlift
 upgrade. Load it with their own button; **Unload** on the tab works only on the ground. With a setting on, they can also drop it, people and
@@ -216,7 +217,7 @@ air-defence sites were found while it searched. **End scouting** sends it home a
 ## Cut the engines
 
 **Cut the engines**, in the air: **it falls where it is.** Everyone aboard is hurt, a load on the hook drops, and over a building,
-rough ground or water it is wrecked. **To land and switch off safely, switch the engines off the ordinary way.**
+rough ground or water it is wrecked. **To land safely, switch the engines off the ordinary way.**
 
 ## Carrying on a sling
 
@@ -239,8 +240,8 @@ with the load on**.
 
 ### Hulls, packed buildings, stacks and cargo nets
 
-- **A destroyed vehicle's hull**: **Lift with the sling** and click it; the crew hooks it up at once. Set down at home, take it apart for
-  parts. It weighs what the vehicle did empty. **Do not release a hull in flight**: it breaks up.
+- **A destroyed vehicle's hull**: **Lift with the sling** and click it. Set down at home, take it apart for parts. It weighs what the
+  vehicle did empty. **Do not release a hull in flight**: it breaks up.
 - **A packed building, or one stack of anything**, by its weight.
 - **A cargo net** for many stacks (Motor pool, after turbines: 60 cloth, 20 steel, 2 by 2). Set what it holds and haulers fill it; the
   sling takes the net and **everything in it**, let out onto its cells where it is set down. It can be uninstalled and carried folded.
@@ -255,11 +256,17 @@ with the load on**.
 and can hurt people in its seats. **It comes down at a crash site only if it can no longer fly.**
 
 - **A prompt names the danger** before you send it near one.
-- **Warning receivers** (the Harrier, Hind, Mongoose, Apache, Alligator, Chinook and Caracal) tell you when a radar tracks, locks on or launches.
+- **Warning receivers** (the Harrier, Hind, Mongoose, Apache, Alligator, Chinook and Caracal) tell you when a radar tracks, locks on or
+  launches, and **sound a tone** when a guided missile is launched at your aircraft.
 - **Low flyers are seen later**: helicopters and the low cruise stay under the radar's horizon longer.
-- **The transponder** (button **Transponder answers everyone**, on the map and in flight): off, as it comes, it answers only your own and
-  your allies' radars. On, as airliners fly, towns and stations that are not your enemies never fire at it by mistake, but **enemy radars
-  find it as far as they reach, however small or low it is**. Turn it on through neutral skies, and off over enemy ground.
+- **The transponder** (button **Transponder answers everyone**, on the map and in flight) comes switched off. **Turn it on through
+  neutral skies, and off over enemy ground**:
+
+| Transponder | What it does |
+| --- | --- |
+| Off | It answers only your own and your allies' radars |
+| On | Towns and stations that are not your enemies never fire at it by mistake, but **enemy radars find it as far as they reach, however small or low it is** |
+
 - **The Dead Man's Switch - Expedition's air defence sees aircraft** turns it off.
 
 **Enemy towns' own missiles** (setting **Enemy air defences fire at your aircraft**, off to start): some larger enemy towns fire at
@@ -270,44 +277,50 @@ aircraft within about 40, 90 or 150 km ([where they are](help-from-other-faction
   takes** (5% to start), and stays otherwise, saying which sites; **Crewless aircraft ignore air defences** (off to start) sends it regardless.
 - **Fly low and use the hills.** **Destroy the radar station** that warns them, and their missiles reach less far and hit half as often.
 
-**Before a town fires, it calls you on guard** (with D'thorga Signals and Society): the open frequency every aircraft radio keeps, 121.5 MHz
-on the air band and 243.0 MHz on military UHF. The call needs the town's radio to reach your aircraft's, so distance, hills and jamming count.
+**Before a town fires, it calls you on guard** (with D'thorga Signals and Society): 121.5 MHz on the air band and 243.0 MHz on military
+UHF. The call needs the town's radio to reach your aircraft's, so distance, hills and jamming count.
 
 - **Somebody must answer.** A colonist aboard who can talk does it. **With nobody aboard**, whoever keeps radio watch at home answers
   through the aircraft's radio, or a station's **subpersona operator** does it by itself; if nobody can, the best colonist is sent to a radio desk.
 - **A friend that hears an answer holds its fire.** (Friends fire at all only with **Air defences sometimes fire at friends by mistake** on.)
-- **Some friends know you without calling.** Your **allies** and your **client states** keep your flights on their lists, so they
-  never call you or fire at you by mistake. **The town you took off from** knows your aircraft for the rest of the flight, and so does
-  every town of its faction, until you land again. If that faction is your enemy, it knows you as an enemy.
+- **Some friends know you without calling.** Your **allies** and your **client states** never call you or fire at you by mistake.
+  **The town you took off from** knows your aircraft until you land again, and so does every town of its faction. If that faction is
+  your enemy, it knows you as an enemy.
 - **Your crew keeps radio silence to an enemy**, as it comes. An enemy knows you only by a transponder answering everyone, or by
   your own radar if it heard it.
-- **Or it bluffs.** Turn on **Bluff when enemies call** (beside the transponder's button, on the map and in flight), and whoever
-  answers claims to be flying for another faction, one the enemy is not at war with, preferably one with aircraft near by.
-  - **They are believed if their Social skill reaches the bar**: 6 against an industrial enemy, 10 against a spacer one, 14 against
-    an ultra-tech one; **3 more** with guns or missiles aboard, **4 more** coming in close. Believed, the town holds its fire.
-  - **Nobody is believed** once the enemy heard your radar, your transponder answers everyone, or you are jamming.
-  - **Seen through, it fires as at any enemy**, even where silence might have let you pass, and **the faction you claimed loses 10
-    goodwill with you** (once for each town that catches you).
-  - A subpersona answers friends but never bluffs.
 - **A town that cannot tell whose you are judges by what you do.** **Jamming** or **coming in close** (getting nearer, well inside
-  its reach; flying away or holding where you are doesn't count) looks hostile to anyone, and
-  **guns** to an enemy: it fires, and its message says why. Otherwise it lets you pass and says so. A quiet, unarmed aircraft can slip
-  past an enemy this way, if it keeps its radar off and stays out of close reach.
+  its reach; flying away or holding where you are doesn't count) looks hostile to anyone, and **guns** to an enemy: it fires, and its
+  message says why. Otherwise it lets you pass and says so. A quiet, unarmed aircraft can pass an enemy this way, if it keeps its
+  radar off and stays out of close reach.
+
+**Or it bluffs.** Turn on **Bluff when enemies call** (beside the transponder's button, on the map and in flight), and whoever
+answers claims to be flying for another faction, one the enemy is not at war with, preferably one with aircraft near by.
+
+| Enemy | Social skill to be believed |
+| --- | --- |
+| Industrial | 6 |
+| Spacer | 10 |
+| Ultra-tech | 14 |
+
+- **3 more** with guns or missiles aboard, **4 more** coming in close. Believed, the town holds its fire.
+- **Nobody is believed** once the enemy heard your radar, your transponder answers everyone, or you are jamming.
+- **Seen through, it fires as at any enemy**, even where silence might have let you pass, and **the faction you claimed loses 10
+  goodwill with you** (once for each town that catches you).
+- A subpersona answers friends but never bluffs.
 
 **Chaff and flares:**
 
-- **Make countermeasure cartridges** at the vehicle parts bench: ten for 10 steel and 20 chemfuel, after turbines.
-- **Haulers load them into a parked aircraft's dispensers**, once ten or more are missing. **Never into its cargo**: cartridges there are
-  not fired.
+1. **Make countermeasure cartridges** at the vehicle parts bench: ten for 10 steel and 20 chemfuel, after turbines.
+2. **Haulers load them into a parked aircraft's dispensers**, once ten or more are missing. **Never into its cargo**: cartridges there are
+   not fired.
+3. **Two go at every missile.** Each missile is then drawn off or not: **flares lure heat seekers, chaff lures radar-guided ones.** With a working warning
+   receiver they go in time and work better; without, they go late and work half as well.
+
 - **60 in a Harrier, 128 in a Hind**; the Chinook (120) and Caracal (60) once their **Self-Protection Suite** is fitted.
 - **The Apache, Alligator and Griffon use their own flares instead**, once their flare dispensers are fitted. Ours are never loaded.
-- **Two go at every missile.** Each missile is then drawn off or not: **flares lure heat seekers, chaff lures radar-guided ones.**
-  With a working warning receiver they go in time and work better; without, they go late and work half as well.
-- **The warning receiver sounds a tone** when a guided missile is launched at your aircraft, over a map you are looking at and on the
-  world map. A missile drawn off is seen flying at the flare or chaff it went for.
 - **Over a map, press the salvo button, or switch on "Automatic chaff and flares"** (off to start): it fires a salvo whenever anything
-  is fired at the aircraft, unless one is already in the air, so it uses cartridges fast. A missile fired while the salvo is in the air
-  may go for it, a rocket may go for a flare, and bullets are only dodged. Every aircraft with dispensers has the buttons.
+  is fired at the aircraft, unless one is already in the air, so **it uses cartridges fast**. A missile fired while the salvo is in the
+  air may go for it, a rocket may go for a flare, and bullets are only dodged.
 - **Enemy aircraft fire theirs by themselves**, and one you capture keeps what is left.
 - **Flares can start fires** where they land on dry grass, a setting that is off to start.
 

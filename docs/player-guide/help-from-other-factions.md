@@ -1,7 +1,9 @@
 # Help from other factions
 
-**D'thorga Framework** lets you ask other factions for goods at a comms console: a supply drop from an ally, and parts or fuel for a
-gravship, a vehicle, an aircraft or a convoy that cannot go on. With **D'thorga Signals and Society** you can ask by radio too, for less. [Back to the guide](README.md).
+**D'thorga Framework lets you ask other factions for goods at a comms console**: a supply drop from an ally, and parts or fuel for a
+gravship, a vehicle, an aircraft or a convoy that cannot go on. With **D'thorga Signals and Society** you can ask by radio too, for
+less. The page also covers raids: where one came from, why, who warns you, and meeting it on the road.
+[Back to the guide](README.md).
 
 ![A colonist sitting by a broken-down truck in the desert as a helicopter lands and a man walks over with a part](banners/help-from-other-factions.png)
 
@@ -9,8 +11,8 @@ gravship, a vehicle, an aircraft or a convoy that cannot go on. With **D'thorga 
 
 - **Any comms console will do**, a gravship's own too. A gravship needs no vehicles and no radio of ours.
 - **It costs goodwill, never silver.** The price is shown before you choose.
-- **Two ways to be helped.** They send the parts and your people do the work, or they **send a mechanic**, who costs more and does it for you.
-- **With the parts alone**, keep somebody who can do construction work for a breakdown, and a hauler for fuel.
+- **Two ways to be helped.** They **send a mechanic**, who costs more and does it for you, or they send the parts alone: then keep
+  somebody who can do construction work for a breakdown, and a hauler for fuel.
 - **Parts you already have on that map are not brought.** Parts you have **forbidden** do not count as yours, so unforbid them first.
 
 ## A gravship that cannot lift off
@@ -21,14 +23,13 @@ offers **Ask for help with** it, by its name. With several in trouble it opens a
 | What holds the ship | What they bring | What your people then do |
 | --- | --- | --- |
 | **Too little fuel** for any flight | Fuel for about 15 tiles, or what the tanks have room for | Fill the tanks |
-| **No working pilot console** | A component for each that broke down, and one to spare | Repair the breakdown |
+| **No working pilot console** | A component for each that broke down, and one to spare: a repair can go wrong and use one up | Repair the breakdown |
 | **No working thruster** | The same | The same |
 | **A thruster is blocked or indoors** | Nothing: the call says so | Clear the space behind it |
 | **A part is not yours yet** | Nothing: the call says so | **Claim** it |
 | **Cooling down after a flight** | Nothing: it only needs time | Wait |
 
-- **Why one to spare:** a repair can go wrong and use up its component.
-- **A ship still being built is left alone**: it needs a pilot console and a thruster on its deck before anybody can be called out to it.
+- **A ship still being built** needs a pilot console and a thruster on its deck before anybody can be called out to it.
 - **With Vanilla Gravship Expanded they bring its own fuel**, astrofuel, which your people put into the tanks by hand.
 
 ## A vehicle or an aircraft that is stuck
@@ -46,15 +47,15 @@ something they can bring would help.
 | **Work for the dyno bay** | The parts, and the call says that the work waits for the bay |
 
 - **They bring what stops it, and the destroyed parts with it.** Worn tyres and other work that can wait are left out.
-- **The goods do not go into the vehicle by themselves** on a map: haulers load the supplies and a mechanic fits them, as for any repair
+- **On a map, the goods do not go into the vehicle by themselves**: haulers load the supplies and a mechanic fits them, as for any repair
   ([vehicle damage and repairs](vehicle-damage-and-repairs.md)).
-- **On the road they go straight into the convoy's cargo**, and its people repair there as they do with supplies of their own.
+- **On the road they go straight into the convoy's cargo**, and its people repair there.
 - **Parts cost what they are worth.** A gas turbine is about 31 goodwill, and two reach the most there is, 40.
 
 ## A mechanic who comes and does it
 
-**Send a mechanic** is the dearer offer on the same page, which lists what they would do. They bring what the work takes, land near, get
-out, walk over and work through it one thing at a time, then leave the way they came. A letter says what was done and what was not.
+**Send a mechanic** is the dearer offer on the same page, which lists what they would do. They bring what the work takes, land near,
+work through it one thing at a time, then leave the way they came. A letter says what was done and what was not.
 
 - **They come** in their own helicopter (with Vehicle Framework), or a shuttle. **Keep some open ground within about 20 cells.** With none, they walk in
   from the map's edge.
@@ -67,9 +68,9 @@ out, walk over and work through it one thing at a time, then leave the way they 
   only after the call, they do not land: the parts come down alone, and the mechanic's part of the price returns.
 - **If what they came in is destroyed, it costs you 15 goodwill more.**
 - **In orbit** they need open deck for the shuttle, 5 by 3 cells, that your people can walk to.
-- **Before you launch a gravship**, the window names a mechanic who is still aboard, so you don't carry them off by accident.
+- **Before you launch a gravship**, the window names a mechanic who is still aboard.
 - **If you mend it first**, they turn back and half the goodwill returns.
-- **For a convoy on the road** nobody is seen: they meet it, and the convoy's own text names the work and the time left. **Keep it where it is** until
+- **For a convoy on the road** nobody is seen: the convoy's own text names the work and the time left. **Keep it where it is** until
   they are done; if it moves on, what is done stays done.
 
 ## What it costs, and how long it takes
@@ -108,17 +109,19 @@ them on the way to you, and a mechanic on the way home as well.
 - **You choose the way.** **Go round** takes longer and is safer; it is offered only where it helps much. **Go straight there** is quicker.
 - **If they are lost, so is what you paid.** If you knew and sent them straight, it costs 15 goodwill more.
 - **Whom you ask matters**: their enemies are not yours, and another faction may have a clear way. By radio it counts from the town you talk to.
-- **How kind it is depends on your storyteller.** After a loss there is as much peace as yours leaves between two large threats, whoever they are and
-  whichever mod they come from. Some leave days. Some leave none, and it can happen again at once. One who sends no large threats brings none of this.
+- **After a loss, your storyteller sets the peace**: as much as yours leaves between two large threats. Some leave days. Some leave none,
+  and it can happen again at once. One who sends no large threats brings none of this.
 - **After a bad time the chances are lower**, as raids are smaller; the harder your difficulty, the less so. A peaceful difficulty has none of it.
 
 ### Your own missiles
 
-With **D'thorga Signals and Society**'s missile batteries and **Air defences sometimes fire at friends by mistake** on, **a battery of yours may take a friend for
-an enemy** as they fly in: about 6 times in 100. **A working search radar makes it a quarter of that, and somebody at its console half again.** Put the
-batteries on **Hold fire** until they have come, and it can't happen. If it does, it costs 15 goodwill.
-**A station with the aviation transceiver and somebody, or its subpersona, on radio watch** calls them on guard as they come, and they
-answer: then your batteries never fire at them.
+Needs **D'thorga Signals and Society**'s missile batteries, and **Air defences sometimes fire at friends by mistake** on.
+
+- **A battery of yours may take a friend for an enemy** as they fly in: about 6 times in 100. **A working search radar makes it a quarter
+  of that, and somebody at its console half again.** If it happens, it costs 15 goodwill.
+- **Put the batteries on Hold fire** until they have come, and it can't happen.
+- **A station with the aviation transceiver and somebody, or its subpersona, on radio watch** calls them on guard as they come, and they
+  answer: then your batteries never fire at them.
 
 ### Where they came down
 
@@ -128,7 +131,7 @@ answer: then your batteries never fire at them.
 - **Each one you save is worth 10 goodwill.** Treating all their wounds is enough; they need not come with you.
 - **In a hurry?** Right-click one and choose **Carry ... to the edge, for their own people**, or put them on a vehicle's stretcher rack and drive off.
 - **What you asked for is partly still there**, and yours.
-- **With Enemies may go after those who came down on**, whoever fired may come too, some hours after you. You are told as you arrive.
+- **With Enemies may go after those who came down** on, whoever fired may come too, some hours after you. You are told as you arrive.
 
 ### Missiles and radar stations on the world map
 
@@ -139,9 +142,10 @@ answer: then your batteries never fire at them.
 | **Long-range missiles** | Half the cities | Reach about 150 km |
 | **Radar station** | On high ground away from towns; not every faction has one | No missiles. It **warns its faction's missiles** within about 300 km: they reach further and hit more often |
 
-- **You find out about them**: when somebody you ask names one, when a caravan or a colony is within 2 tiles, when a working radar of yours or an aircraft's warning receiver hears it, or when it fires. A town's missiles
-  are then in the town's own text with a ring for their reach, and a radar station comes onto the map.
-- **A radar station can be attacked.** Destroy the radar that stands by the buildings. If you leave it standing, the station is still there
+- **You find out about them** when somebody you ask names one, when a caravan or a colony is within 2 tiles, when a working radar of yours
+  or an aircraft's warning receiver hears it, or when it fires. A town's missiles are then in the town's own text with a ring for their
+  reach, and a radar station comes onto the map.
+- **A radar station can be attacked.** Destroy the radar that stands by the buildings: leave it standing, and the station is still there
   afterwards. They put up another somewhere else in about 60 days.
 
 ## How it comes down
@@ -152,50 +156,57 @@ answer: then your batteries never fire at them.
 | In orbit | The game's drop pods, **only onto open deck that your people can walk to** | The same |
 | In a convoy on the road | Straight into what the convoy carries | |
 
-**In orbit, keep a bit of deck without a roof.** A pod through the roof would let your air out, so with no such spot the offer is greyed out.
+**In orbit, keep a bit of deck without a roof.** With no such spot the offer is greyed out.
 
 ## A supply drop from an ally
 
 **An ally of industrial level or later offers Request a supply drop**: about 800 silver's worth of food, medicine or materials, for 15
-goodwill, once a day for each ally. How it comes down is the same as above, but at your drop zone marker or trade drop spot. More is in
+goodwill, once a day for each ally. It comes down as in the table above, but at your drop zone marker or trade drop spot. More is in
 [aircraft and sling loads](air-drops-and-rescue.md#supply-drops-from-allies).
 
 ## A raid you beat weakens its town
 
-**A raid's letter names the town it came from.** Down, kill or capture its people, and that town has lost them; those who flee got
-home and cost it nothing.
+**A raid's letter names the town it came from.** Down, kill or capture its people, and that town has lost them; those who flee cost it
+nothing.
 
 - **Its pane on the world map says so**: about how many fighters it lost lately, and when it will be at full strength again, **30 days after
-  its last loss**. The number falls day by day.
+  its last loss**.
 - **Attack or visit it before then and it has fewer defenders**, never fewer than half its usual. A big town feels the same losses less.
-- **With D'thorga Signals and Society, its radio savings take a share**, so its radios grow more slowly ([towns and neighbours](radio-towns.md#how-a-town-gets-a-new-radio)).
-- **With D'thorga Signals and Society, raiders your missiles shoot down on their way in count too**, before they ever land. A raid that
-  turns back says in its letter which town will feel it, once your radar has made out who they are.
-- **With D'thorga Signals and Society, you may hear of it on the air**: from six hours after its last loss, for two days, a town with a
-  radio talks of the fighters who did not come back. If one of your stations reaches it and somebody is listening, you get a message,
-  with about how many on a good line. A friendly town's news by mail also names a weakened town near it.
 - **Nothing about the raid itself changes.** When raids come, who sends them and how many stay your storyteller's.
+
+With **D'thorga Signals and Society**:
+
+- **Its radio savings take a share**, so its radios grow more slowly ([towns and neighbours](radio-towns.md#how-a-town-gets-a-new-radio)).
+- **Raiders your missiles shoot down on their way in count too.** A raid that turns back says in its letter which town will feel it,
+  once your radar has made out who they are.
+- **You may hear of it on the air**: from six hours after its last loss, for two days, a town with a radio talks of it. If one of your
+  stations reaches it and somebody is listening, you get a message, with about how many on a good line. A friendly town's news by
+  mail also names a weakened town near it.
 
 ## Why a raid came
 
-**A raid's letter also says why they came**, right after the town: "They came from Red Brook, about 12 tiles to the north. They come for
-Crockett." When they hold nothing against you that you know of, it says "No cause we know of." Raiders who live by raiding (pirates,
-savage tribes) and raids with no town keep their letter as it was.
+**A raid's letter also says why they came**, right after the town: "They come for Crockett." When they hold nothing against you that
+you know of, it says "No cause we know of." Raiders who live by raiding (pirates, savage tribes) and raids with no town keep their
+letter as it was.
 
-- **What they may hold against you**, strongest first: a town of theirs you took or hold; the war between you (with D'thorga Signals
-  and Society); something your people did to them in the last year (traders you fell on, a ship you boarded, their people your
-  missiles shot down on the way in); one of your client states that took a town of theirs or is at war with them; a home or outpost
-  of yours on their land; and hunger in the town they came from, only when you have heard how its economy is doing.
-- **A fresh grudge weighs more than an old one**: each fades to half by the end of its time. Where two weigh the same, the one nearer
-  their town is named, then the older.
-- **The town's pane on the world map tells their last raid on you**: the day, what it was for, and whether it was beaten off, left with
-  none lost, or is still under way.
-- **Nothing about the raid itself changes**: its cause is only told. Giving a town back, or the year running out on a wrong, ends that cause.
+**What they may hold against you**, strongest first:
+
+1. A town of theirs you took or hold.
+2. The war between you (with D'thorga Signals and Society).
+3. Something your people did to them in the last year: traders you fell on, a ship you boarded, their people your missiles shot down on
+   the way in.
+4. One of your client states that took a town of theirs or is at war with them.
+5. A home or outpost of yours on their land.
+6. Hunger in the town they came from, only when you have heard how its economy is doing.
+
+- **A fresh grudge weighs more than an old one**: each fades to half by the end of its time.
+- **The town's pane on the world map tells their last raid on you**: the day, what it was for and how it ended.
+- **The cause is only told**: the raid itself does not change. Giving a town back, or the year running out on a wrong, ends that cause.
 
 ## Who warns you of a raid on foot
 
-**Everything you have that could know of them is asked, and the longest warning counts.** What the others know is added to the same letter: a radar's count, a radio's
-name for them.
+**Everything you have that could know of them is asked, and the longest warning counts.** What the others know is added to the same
+letter: a radar's count, a radio's name for them.
 
 | Who knows of them | How long before they arrive | What you are told |
 | --- | --- | --- |
@@ -208,18 +219,19 @@ name for them.
 | **[A listening post](supply-network.md)** with the tall antenna | **Up to 12** | Everything |
 
 - **Your people on the way, a post and another colony need a way home by radio**, and somebody listening there.
-- **A better antenna earns its keep in a noisy home or behind hills.** A direction-finding array on a mast gives their side even on a poor line.
+- **A better antenna helps most in a noisy home or behind hills.** A direction-finding array on a mast gives their side even on a poor line.
 - **Raiders with no radios, as most tribes, are never overheard.** Friends, people on the way and radar still see them.
 - **You know who they are from the start** when you had already heard that town gather for this very raid.
-- **Raids by air or drop pod** are [the radars' work](radar.md), as before.
+- **Raids by air or drop pod** are [the radars' work](radar.md).
 
 ## Meeting a raid on the road
 
 **A raid you were warned of that comes on foot from a town is on the world map while you wait for it.** With **Enemies plan their raids** on
 (the default), its raiders stand some tiles from your colony and walk in; they arrive when the warning said.
 
-- **Send a caravan into their way and stop there.** A message tells you when they reach it. Select the caravan and press the attack button:
-  the raid is fought there, on a map of that place, not at home.
+1. **Send a caravan into their way and stop there.** A message tells you when they reach it.
+2. **Select the caravan and press the attack button**: the raid is fought there, on a map of that place, not at home.
+
 - **Those you beat never arrive.** Beat them all, or leave too few for a raid, and the raid turns back. Their town has lost those people, as after any raid.
 - **You may leave the map before the end.** Those still standing go on to your colony, later by the time the fight took.
 - **The longer the warning, the farther out they stand**: about three quarters of a tile for each hour. After two or three hours' warning only a caravan already near home
@@ -233,10 +245,9 @@ name for them.
 
 **Select one of your colonies on the world map and open its Who may raid tab.**
 
-- **It lists your enemies' towns whose raids may come there, most likely first.** A raid sets out from a town of its faction, and bigger
-  and nearer towns send more, so each line gives that town's share of its faction's raids on this colony.
-- **Each line also says** how big the town is, how far and which way, and whether it is still short of fighters after a raid you beat.
-- **A line runs on the globe to each town while the tab is open.** Click a town in the list to see it on the map.
+- **It lists your enemies' towns whose raids may come there, most likely first.** Bigger and nearer towns send more: each line gives
+  that town's share of its faction's raids on this colony, and whether it is still short of fighters after a raid you beat.
+- **Click a town in the list to see it on the map.**
 - **It only tells you.** When raids come and who sends them stay your storyteller's.
 
 ## Good land grows bigger towns
@@ -246,7 +257,7 @@ name for them.
 - **Good land** is a long growing season, rain, mild warmth, plenty of plants, a river, a coast or a road; pollution and mountains make it
   worse. A town's pane on the world map says its land: poor, meagre, fair, good or rich.
 - **Towns on rich land are more often large towns and cities**, and have somewhat more people; on poor land, more often villages.
-- **A town another mod plans keeps its own size**, and nothing changes for towns in orbit.
+  A town another mod plans keeps its own size, and so do towns in orbit.
 - **A world you were already playing is not changed** unless you also turn on **Also in worlds already under way**: then towns you know
   may grow or shrink. Turn it off again and their sizes are back.
 

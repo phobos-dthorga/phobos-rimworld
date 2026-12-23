@@ -6,6 +6,20 @@ counterparts have. Looking after any vehicle starts at [vehicle systems](vehicle
 
 ![A drill rig truck with its mast up and a bulk tanker on a ridge at dusk, a colonist reading a sheet beside them](../../mods/PhobosVehicles/About/Preview.png)
 
+## The five-minute version
+
+**What it is**: trucks that do a job (find ore, drill it, haul it, move fluids, power a camp), five trailers any of them can tow, and
+two aircraft.
+
+1. Research **vehicle parts**, then the vehicle's own research on the D'thorga tab (the trailers after **towing and trailers**).
+2. Make the engine assembly, transmission and kits at the **vehicle parts bench**.
+3. Build the vehicle from the Architect's **motor pool** tab, **from parts**.
+4. Put someone aboard, start the engine and press **Set up**. A colonist with construction work sets up a trailer.
+5. Press **Pack up** before it drives, or before a trailer is hitched.
+
+**What bites**: **if the engine stops, the work stops**, and stays stopped after refuelling until someone aboard starts it again.
+**Before removing the mod, scrap every one of these vehicles**, and pack up the Busbar.
+
 ## Read this first (gotchas)
 
 - **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#working-vehicles), for this chapter.

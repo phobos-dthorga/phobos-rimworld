@@ -1,14 +1,25 @@
 # Radio
 
-**D'thorga Signals and Society** gives colonists hand-held radios and a base station, joined to antennas by coax. Distance, walls, rock, roofs and your own machines'
-noise decide who hears whom, as with real radios. From that first mast you can go on to towns, convoys, the far side of the planet, satellites, radar and mail.
-[Back to the guide](README.md).
+**D'thorga Signals and Society gives colonists hand-held radios and a base station, joined to antennas by coax.** Distance, walls, rock, roofs and your own machines'
+noise decide who hears whom, as with real radios. [Back to the guide](README.md).
 
 ![A colonist calling on a hand-held radio beside an old truck with a whip aerial, a lattice mast and a lit settlement far off at sunset](../../mods/PhobosRadioFramework/About/Preview.png)
 
+## The five-minute version
+
+**What it is**: hand-held radios and a base station, joined to antennas by coax. Distance, walls, rock and your own machines' noise decide who hears whom.
+
+1. Research **local radio** (after Microelectronics).
+2. Build the **desk** indoors, with power and a chair: Architect's D'thorga tab, under Radio.
+3. Lay **coax** outside to a **mast**, well away from machines.
+4. Make **hand-helds** at the machining table and give them out, worn or carried in the pack.
+5. **Select the station**: the map shows its coverage.
+
+**What bites**: **every powered machine makes radio noise**, so keep antennas away from the workshop and the solar field. **Rock blocks almost everything**: a mountain base needs coax out to an antenna on the surface.
+
 ## Where to go next
 
-**This page is the first station: what to build, and how to make it reach further.** Everything else has its own page:
+**This page is the first station.** Everything else has its own page:
 
 | You want to | Read |
 | --- | --- |
@@ -63,7 +74,7 @@ Research **local radio** (after Microelectronics). The buildings are in the Arch
 1. Build the **desk** indoors, with power. **Put a chair where its seat shows**; with no chair they stand.
 2. Lay **coax** outside to a **mast**, well away from machines.
 3. Make **hand-helds** and give them out: worn, or carried in the pack. In the **Assign** tab, set **Carry radio** to 1 and colonists fetch their own.
-4. **Select the station.** The map shows its coverage: bright where a hand-held would reach it well, dark red where it would not. Build a wall and watch its shadow appear.
+4. **Select the station.** The map shows its coverage: bright where a hand-held would reach it well, dark red where it would not.
 5. Select a colonist with a hand-held. A line runs to the antenna they use, with a mark on everything in the way: **orange square**, a wall that costs signal; **hollow ring**, a wall the line passes
    over; **red diamond**, rock.
 
@@ -88,13 +99,15 @@ Research **local radio** (after Microelectronics). The buildings are in the Arch
 
 **Each link uses whichever antenna on the station's coax is best for it.** Antennas do not add up.
 
-**How much of the working you see** is a setting. **Plain** shows bars and one reason in words. **Operator** adds the band, the signal and what is to spare. **Engineer** shows every gain and loss. The
-window behind a Radio button can switch between the three.
+**How much of the working you see** is a setting. The window behind a Radio button can switch between the three:
 
-**The round trip** is how long a signal takes to get there and back. On one map it is under a millisecond, shown in Operator and Engineer
-only. A call between tiles says it above its hops, naming the one that adds most: about **0.48 s through a geostationary satellite**,
-a few milliseconds through a low pass or a ground repeater. Plain says it only past 0.2 s. It changes nothing yet; a later version will make
-aiming by hand through long links feel it.
+- **Plain**: bars and one reason in words.
+- **Operator**: adds the band, the signal and what is to spare.
+- **Engineer**: every gain and loss.
+
+**The round trip** is how long a signal takes to get there and back. A call between tiles says it above its hops, naming the one that
+adds most: about **0.48 s through a geostationary satellite**, a few milliseconds through a low pass or a ground repeater. It changes
+nothing yet.
 
 ### Words that get through
 
@@ -111,7 +124,7 @@ aiming by hand through long links feel it.
 - **Orders to a vehicle with nobody aboard want 6 dB**: an order is heard whole or not at all.
 - **A faint call for help can lose its detail**: you hear who called, but not what is wrong, and nobody is sent by themselves.
 - **Morse loses no words.** It is slower, and the better choice on a weak line.
-- The setting **How fast a data link runs** decides this. On its other two choices a line is simply marginal, workable or clean.
+- The setting **How fast a data link runs** decides this. On its other two choices a line is only marginal, workable or clean.
 
 ## Noise, and how to cure it
 
@@ -174,8 +187,11 @@ aiming by hand through long links feel it.
 
 It is about 50 degrees wide, and does not see over the horizon: height helps more there.
 
-**The adaptive array** (spacer research **adaptive arrays**) points a beam by itself at everyone the mast talks to on 2 m and 70 cm, and makes your own noise and any jammer a tenth as strong. It draws
-150 W up the coax. It does nothing for satellites, aviation or marine bands, and makes the link beam and longer collinear nearly pointless.
+**The adaptive array** (spacer research **adaptive arrays**) points a beam by itself at everyone the mast talks to on 2 m and 70 cm, and makes your own noise and any jammer a tenth as strong.
+
+- **It draws 150 W up the coax.**
+- It does nothing for satellites, aviation or marine bands.
+- It makes the link beam and longer collinear nearly pointless.
 
 ### Moving a station or an antenna
 
@@ -216,18 +232,16 @@ It is about 50 degrees wide, and does not see over the horizon: height helps mor
 
 <a id="the-net-tab"></a>
 
-**The Net tab** (or the **Net** button) shows who is on the air:
-
-- **The front panel**: callsign, radios, antennas, power sent. **ON AIR** lights red while somebody talks through it.
-- **The channels**: teal for colonists, amber for a fight's guard net, red for urgent calls, orange for vehicles' orders, violet for their pictures, pink for a road camera, pale blue for data, grey when free.
-- **The radios**, in three lists: on a channel, in reach but waiting, and out of reach with the reason. **Click a row** for that link; **click the portrait** to find them.
+**The Net tab** (or the **Net** button) shows who is on the air: **ON AIR** lights red while somebody talks through the station, each channel is
+coloured by what holds it, and the radios are in three lists: on a channel, in reach but waiting, and out of reach with the reason.
+**Click a row** for that link; **click the portrait** to find them.
 
 <a id="the-waterfall-tab"></a>
 
 **The Waterfall tab** shows what the station hears. It is on the terminal, and on the desk and HF station with the setting **Show the waterfall on the radio desk** (off).
 
-- **Left to right are the channels.** The curve is right now. **Above the dashed line a voice can be understood.**
-- **The picture under it** is the last 13 seconds, newest at the top. Each bright streak is somebody talking.
+- **Above the dashed line a voice can be understood.** Left to right are the channels.
+- **The picture under the curve** is the last 13 seconds: each bright streak is somebody talking.
 - **Noise here**: how much it hears when nobody talks. Less is better.
 
 ## Station batteries and solar
@@ -248,18 +262,20 @@ It is about 50 degrees wide, and does not see over the horizon: height helps mor
 
 ## A nuclear blast's pulse
 
-**A nuclear blast on your map knocks radios off the air for a while. Nothing is broken.** Its pulse surges through antennas, feed lines
-and power cables: sets cut out, fuses blow. A letter lists what went off.
+**A nuclear blast on your map knocks radios off the air for a while. Nothing is broken.** A letter lists what went off.
 
-- **Stations, amplifiers, radars and jammers** are hit most: nearly all near the blast, about half at the map's far side. **Hand-helds**
-  rarely: their carrier switches them on again within the hour. **A vehicle's radio** only while its engine runs; parked, it is spared.
-- **Back on the air**: a colonist on **radio watch** resets a set in a quarter of an hour, before any other radio watch work; or it comes
-  back by itself within a day. The station's pane says which it waits for.
-- **Unplug antennas** on a station takes it off the air and keeps it safe from the pulse; **Unplug every antenna** does every station at
-  once, before a strike, and then **Plug every antenna back in**.
+| What | How it is hit |
+| --- | --- |
+| **Stations, amplifiers, radars and jammers** | Most: nearly all near the blast, about half at the map's far side |
+| **Hand-helds** | Rarely: their carrier switches them on again within the hour |
+| **A vehicle's radio** | Only while its engine runs; parked, it is spared |
+
+- **Back on the air**: a colonist on **radio watch** resets a set in a quarter of an hour, or it comes back by itself within a day.
+- **Before a strike**: **Unplug antennas** on a station takes it off the air and keeps it safe from the pulse. **Unplug every antenna** does
+  every station at once; afterwards press **Plug every antenna back in**.
 - **An EMP grenade or shell** knocks a set off the air the same way, once.
-- **Large blasts reach the region too**: see [towns](radio-towns.md#towns-that-change). To try it, the dev menu's **Nuclear pulse here
-  (radios only)** strikes nothing and doses nobody.
+- **Large blasts reach the region too**: see [towns](radio-towns.md#towns-that-change).
+- **To try it**, the dev menu's **Nuclear pulse here (radios only)** strikes nothing and doses nobody.
 
 ## Try it
 

@@ -11,8 +11,6 @@
 - **A wire antenna needs its whole length clear**, and turns as you place it.
 - **An HF antenna carries one call at a time.** A second is worth having if your colonists like contests.
 - **In a vehicle, a set with no antenna does nothing.**
-- **A rare station's letter or a DX expedition's**: a colonist calls it from their **Radio calls** or by right-clicking the HF station
-  ([how](radio-log.md#how-to-work-a-rare-station)).
 - **At 100 W or more**, an antenna within 10 cells of the radio room locks up the digital computer, and one within 15 cells of a television annoys whoever watches it. Move it, or fit **ferrite chokes** for the first and a
   **harmonic filter** for the second.
 
@@ -23,7 +21,9 @@
 3. Open the **HF bands** tab.
 4. Right-click the station with a colonist to call whoever you reach. **Towns answer anywhere on the planet.**
 
-**Roughly, with 100 W and a beam**: a town 500 to 3,000 km away most of the day; 4,000 to 8,000 km only at good hours, and better when the sun is busy. [Morse](#morse) reaches much further than speech.
+- **Roughly, with 100 W and a beam**: a town 500 to 3,000 km away most of the day; 4,000 to 8,000 km only at good hours, and better when the sun is busy. [Morse](#morse) reaches much further than speech.
+- **A rare station's letter or a DX expedition's**: a colonist calls it from their **Radio calls** or by right-clicking the HF station
+  ([how](radio-log.md#how-to-work-a-rare-station)).
 
 ## Which antenna
 
@@ -48,8 +48,8 @@
 - **Along the ground, only an upright antenna reaches**, a tile or two, much further over sea.
 - **Height**: on the short bands a low dipole serves the region and a high one far places. On 160 m and 80 m every metre helps everywhere.
 - **The station's pane shows each antenna's SWR** by band. Beyond the tuner, power comes back and is lost.
-- **Damage**: below half its hit points, a wire antenna shows soot and tears on its masts, its tuner and its feed box, gone again once it is
-  repaired past half. Damage does not weaken its signal; a destroyed antenna is gone, and its link with it.
+- **Damage does not weaken an antenna's signal.** Below half its hit points a wire antenna shows soot and tears until it is repaired past
+  half. A destroyed antenna is gone, and its link with it.
 - **The manpack radio** is worn like a hand-held: 20 W and a tall whip. Fair on 20 m to 10 m, weak on 40 m, hardly there below.
 
 ### Antenna upgrades
@@ -89,7 +89,7 @@
 | **MF receiver** (also on the base station and radio terminal) | Hears ships' medium waves, 518 kHz and 2 MHz, through an **MF whip** on a mast on its coax ([the coast station](#the-coast-station-and-the-medium-waves)) | 10 steel, 2 components |
 <!-- end generated -->
 
-There is no receive preamplifier for HF: the sky's own hiss is louder than any set.
+There is no receive preamplifier for HF.
 
 ## Is the band open
 
@@ -106,12 +106,15 @@ beacons heard**.
 
 **A solar flare** blacks out HF by the sky on the sunlit side. The night side, the ground and VHF carry on.
 
-**A large nuclear blast darkens the sky over it for hours.** Only the biggest do it: Dubs Rimatomics' high yield, and the missile mod's
-extinction-class warhead. HF by the sky through the area (about 400 km round the first, 800 km round the second) grows weak, then fails;
-**the low bands are hit hardest and come back last**: 80 m after about 7 to 13 hours, 20 m after about 1 to 5. A letter says where. The HF
-bands tab says when this station's lowest and highest bands come back, and mail held on the way says it waits for the sky. **Nothing is
-broken, and nothing is lost**: it all clears by itself. Small nukes leave the sky alone, as real ones near the ground do. To try it, the
-dev menu's **Nuclear sky blackout over this home** darkens the sky without striking anything.
+**A large nuclear blast darkens the sky over it for hours.**
+
+- **Only the biggest do it**: Dubs Rimatomics' high yield (about 400 km round it), and the missile mod's extinction-class warhead
+  (about 800 km). Small nukes leave the sky alone.
+- **HF by the sky through the area grows weak, then fails.** A letter says where.
+- **The low bands are hit hardest and come back last**: 80 m after about 7 to 13 hours, 20 m after about 1 to 5. The HF bands tab says
+  when this station's lowest and highest bands come back.
+- **Nothing is broken, and nothing is lost**: mail held on the way waits for the sky, and it all clears by itself.
+- **To try it**, the dev menu's **Nuclear sky blackout over this home** darkens the sky without striking anything.
 
 **An over-the-horizon radar can look at the true sky for you, or fill the bands with noise**: see [its job](radar.md#its-job-the-air-or-the-hf-bands).
 
@@ -120,14 +123,15 @@ dev menu's **Nuclear sky blackout over this home** darkens the sky without strik
 **Ships listen on two medium waves**: 518 kHz, where coast stations send forecasts and warnings, and the 2 MHz marine calling band.
 
 - **To hear them, fit the MF receiver** to a base station, a radio terminal or the HF station, **and the MF whip to a mast on its coax**
-  (after HF radio; 10 steel, 1 component): a short fibreglass whip on a side arm, low on the mast. **Both only listen.**
+  (after HF radio; 10 steel, 1 component). **Both only listen.**
 - **To send on them, build a coast station** (after HF radio): a tall mast on a 2 by 2 pad, with its transmitter hut and a desk. It sends a
-  kilowatt. **By day its signal runs along the sea for hundreds of kilometres**, much less far over land, so build it near the shore. **By
-  night it also comes down from the sky, farther away.**
+  kilowatt.
+- **Build it near the shore.** By day its signal runs along the sea for hundreds of kilometres, much less far over land. By night it
+  also comes down from the sky, farther away.
 - **It sends your sea forecast to the ports nearby, every 4 hours**, reading as far ahead as your best harbour board
-  ([the harbour](harbour.md#sea-forecasts-for-the-ports)). With only the chalkboard it sends nothing: a skipper sees as far by herself.
+  ([the harbour](harbour.md#sea-forecasts-for-the-ports)). With only the chalkboard it sends nothing.
 - Ships' distress calls come later.
-- 518 kHz has no row on the HF bands board: the board's forecast does not cover it.
+- 518 kHz has no row on the HF bands board.
 
 ## HF in a vehicle
 
@@ -155,11 +159,13 @@ dev menu's **Nuclear sky blackout over this home** darkens the sky without strik
 - **The convoy tries its ordinary radio first**, then HF by voice, Morse and digital. Its Radio button names the band.
 - **Somebody aboard must be able to talk**, unless the set is the compact one.
 - **From a camp**, the vehicle passes on a hand-held's call by HF where its dual-band radio cannot reach. Somebody must sit in it, unless the set is the compact one.
+- **Call a faction** from the road: select the convoy on the world map. A trader, aid or a supply drop goes to your nearest colony; **help with a breakdown goes to whatever is stuck**.
 
-**Call a faction** from the road: select the convoy on the world map. A trader, aid or a supply drop goes to your nearest colony; **help with a breakdown goes to whatever is stuck**.
+**A parked vehicle is a small radio station**, on any map, with an HF set, dual-band, aviation or marine radio.
 
-**A parked vehicle is a small radio station.** With an HF set, dual-band, aviation or marine radio, on any map, people aboard use its **Call a faction** button, or **right-click the vehicle** with a colonist. It runs on its own battery:
-**keep one such truck for a power cut**, parked away from machinery. If it is greyed out and says its radio is gone, fit one on the Fittings tab.
+- People aboard use its **Call a faction** button, or **right-click the vehicle** with a colonist.
+- It runs on its own battery: **keep one such truck for a power cut**, parked away from machinery.
+- If the button is greyed out and says its radio is gone, fit one on the Fittings tab.
 
 ## Morse
 

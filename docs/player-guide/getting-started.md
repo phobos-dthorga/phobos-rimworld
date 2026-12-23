@@ -1,30 +1,29 @@
 # Getting started
 
-Install the mods, pick the settings that are hard to change later, and know how to take a mod out again.
+**Install the mods, pick the settings that are hard to change later, and know how to take a mod out again.**
 [Back to the guide](README.md).
 
 ![A colonist reading a map spread on a truck's bonnet at sunset, crates of supplies at their feet](banners/getting-started.png)
+
+**This guide is in the game too**, as the **D'thorga Guide** on the bottom bar. To open it at the right page, select one of our
+things and press **Backslash**, the **?** on its main button, or **Guide** on its info card.
 
 ## Read this first (gotchas)
 
 - **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#getting-started), for this chapter.
 - **RimWorld 1.7 only.** No mod here supports 1.6.
 - **Close RimWorld before installing or updating.** The install script refuses while the game runs, or while a File Explorer window
-  is open inside an installed mod's folder, so a half-copied mod never loads.
+  is open inside an installed mod's folder.
 - **Back up your save first**, every time you add, remove or update a mod. Saves are in
   `%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Saves`, which most cloud sync tools skip.
-- **Update every D'thorga mod together.** They are built as a set: D'thorga Vehicles, for example, needs a recent D'thorga
-  Framework, and an older Framework beside a newer Vehicles is not supported.
+- **Update every D'thorga mod together.** An older D'thorga Framework beside a newer D'thorga Vehicles is not supported.
 - **Finish or cancel any vehicle or depot bay under construction before you update.** What they are built from can change
-  between versions; a frame keeps what was already delivered and then asks for the new list.
-- **The install script never edits your mod list.** Switch the mods on yourself in the game's Mods menu or in RimSort.
-- **This guide is in the game too**, as the **D'thorga Guide** on the bottom bar. Select one of our things and press **Backslash**, press the **?** on its main
-  button, or press **Guide** on its info card, and it opens at the right page.
+  between versions.
 
 ## Installing
 
-**Nothing is on the Steam Workshop yet.** Today every mod is built from source and copied into the game. You need Git, Python 3
-and a .NET SDK that builds `net10.0`.
+**Nothing is on the Steam Workshop yet.** Every mod is built from source and copied into the game. You need Git, Python 3
+and a .NET SDK that builds `net10.0`. Close RimWorld, then:
 
 ```text
 git clone https://github.com/phobos-dthorga/phobos-rimworld.git
@@ -34,16 +33,16 @@ python scripts/deploy.py --build --apply PhobosMedical  build and copy one mod (
 python scripts/deploy.py --all                          only list what would be copied
 ```
 
-**Code → Download ZIP on GitHub gives you source, not a working mod**: the built files are not kept on GitHub.
-
+- **Code → Download ZIP on GitHub gives you source, not a working mod**: the built files are not kept on GitHub.
 - **Where the game is.** The script looks in this order: `--game <folder>`, the `RIMWORLD_PATH` environment variable,
   `"rimworldPath"` in `.local/install-settings.json`, then the usual Steam folder.
 - **Backups.** Whatever it replaces is copied to `.local/deploy-backups/` first.
-- **Textures.** If RimSort is installed, the script also prepares our textures the way RimSort would, so you can skip RimSort's
-  texture step for our mods. Without RimSort the mods still work.
+- **Textures.** If RimSort is installed, the script also prepares our textures, so you can skip RimSort's texture step for our
+  mods. Without RimSort the mods still work.
 - **More detail** for building: [building, testing and deploying](../development/building.md).
 
-Then start RimWorld, open **Mods**, switch on what you want with what it needs, and let the sorter order them:
+**The install script never edits your mod list.** Start RimWorld, open **Mods**, switch on what you want with what it needs, and
+let the sorter order them:
 
 1. Harmony, Core and the DLCs (the game puts these first).
 2. **Vanilla Expanded Framework, Vehicle Framework, Dubs Bad Hygiene, VFE - Factory**: whichever of these the D'thorga mods you
@@ -53,16 +52,14 @@ Then start RimWorld, open **Mods**, switch on what you want with what it needs, 
 
 **From the Steam Workshop, once the pages exist:**
 
-1. **Subscribe to the mod, and to what it needs** (Harmony, D'thorga Framework, Vanilla Expanded Framework and so on). Its README
-   says which.
+1. **Subscribe to the mod, and to what it needs**: its README says which.
 2. **Turn it on** in the Mods menu or in RimSort, in the order above.
 3. **Read the settings below before loading a save.**
 
 ## What each mod needs
 
-**Switch on everything in a mod's Needs column too**, or the game warns and the mod does not work. The rest is optional: Loads
-after and Loads before only set the order when those mods are on, and Works with names the mods that switch on extra content of
-ours when they are on. This table is made from each mod's own files, so it is always current.
+**Switch on everything in a mod's Needs column too**, or the game warns and the mod does not work. The other columns are optional:
+the line under the table says what each means.
 
 <!-- generated: table mod-requirements -->
 Generated from each mod's own files by `python scripts/doc-tables.py --write`: change those files, not this table.
@@ -87,26 +84,22 @@ Generated from each mod's own files by `python scripts/doc-tables.py --write`: c
 
 ## Settings to decide before a colony
 
-**The setup wizard asks these for you**: the first time the game starts with D'thorga mods, a window on the main menu shows what it
-found (each D'thorga mod, and what ours does with the other mods you have), asks how you like to play (Gentle, Standard or Harsh),
-then asks a few questions by topic, only those about mods you have. When you add a mod later, it opens again with only what that mod
-brings. **Skip setup** keeps your settings; **Setup and introduction** (D'thorga Framework's settings, General) opens all of it again.
+**The setup wizard asks these for you.** Four things ask or tell you at the start:
 
-**Starting a new colony offers the same questions again**, on a page after the storyteller: the play style and every topic, so you
-can set them for the colony ahead. **Next** goes through its steps and on to the world; **Keep my settings** goes on and changes
-nothing. **Your answers take effect only once the colony starts**: go back to the main menu, or load a save, and they are put back. The settings are the same for every colony. Answers that need a restart are greyed there: set them from the main menu.
-**Offer the D'thorga setup when starting a colony** turns the page off.
+| What | When | What it does | Its buttons and its setting |
+| --- | --- | --- | --- |
+| **The setup wizard** | On the main menu, the first time the game starts with D'thorga mods; again when you add a mod, with only what that mod brings | Asks how you like to play (Gentle, Standard or Harsh), then a few questions by topic, only about mods you have | **Skip setup** keeps your settings. **Setup and introduction** (D'thorga Framework's settings, General) opens all of it again |
+| **The same questions for a new colony** | On a page after the storyteller | Sets the play style and every topic for the colony ahead | **Next** goes through its steps and on to the world; **Keep my settings** changes nothing. **Offer the D'thorga setup when starting a colony** turns the page off |
+| **The First steps letter** | Once, a couple of hours after landing | Says what is worth building or watching for in the first days, a line for each D'thorga mod you have | **Send a first-steps letter in a new colony** turns it off |
+| **A mod's big news** | On the main menu once, after the setup wizard, when a mod you have brings some | Tells of a new feature, or something to do before you carry on with a colony | **News** on the main menu, and **Read the news** beside **Setup and introduction**, show it again. **Show a mod's big news when it updates** turns the window off |
 
-**A new colony gets one letter, First steps**, a couple of hours after landing: a line for each D'thorga mod you have, saying what is
-worth building or watching for in the first days. It never comes again, and **Send a first-steps letter in a new colony** turns it off.
+- **Answers on the new colony page take effect only once the colony starts**: go back to the main menu, or load a save, and they are
+  put back. The settings are the same for every colony.
+- **Answers that need a restart are greyed there**: set them from the main menu.
 
-**A mod's big news opens on the main menu once**, after the setup wizard, when a mod you have brings some: a new feature, or something to
-do before you carry on with a colony. **News** on the main menu, and **Read the news** beside **Setup and introduction**, show every
-mod's news again at any time, and **Show a mod's big news when it updates** turns the window off.
-
-Most settings can change at any time; these are awkward to change mid-colony, or worth knowing before your colonists meet them.
-They are under **Options > Mod settings**, one entry per mod. **Type in the search box to find a setting on any page**; a setting
-that needs a restart says so beside its name.
+The settings in the table below are awkward to change mid-colony, or worth knowing before your colonists meet them; most others
+can change at any time. They are under **Options > Mod settings**, one entry per mod. **Type in the search box to find a setting
+on any page**; a setting that needs a restart says so beside its name.
 
 <!-- generated: table settings-before-a-colony -->
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: the Starts as column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
@@ -128,24 +121,31 @@ that needs a restart says so beside its name.
 | D'thorga Signals and Society | Metres per map cell | 1 | **Changes which links work.** Changing it mid-colony changes every contact's range |
 <!-- end generated -->
 
-Three settings you may never touch, but should know about:
+Three D'thorga Framework settings you may never touch, but should know about:
 
-- **D'thorga sounds volume** (D'thorga Framework, 100%): one slider for every D'thorga sound, from silent to twice as loud.
-- **Keep the game's log going after its message limit** (D'thorga Framework, on): RimWorld stops logging after 10,000
-  messages; this restarts it, up to 25 times a session, so a report still has the end of the story.
-- **Say when D'thorga code was part of an error** (D'thorga Framework, on): after an error that passed through D'thorga's code,
-  the log says so in one line, so you know to tell D'thorga about it too, and not only the other mod's author.
+- **D'thorga sounds volume** (100%): one slider for every D'thorga sound, from silent to twice as loud.
+- **Keep the game's log going after its message limit** (on): RimWorld stops logging after 10,000 messages; this restarts it, up
+  to 25 times a session, so a report still has the end of the log.
+- **Say when D'thorga code was part of an error** (on): after an error that passed through D'thorga's code, one line in the log
+  says so. Tell D'thorga about it too, and not only the other mod's author.
 
 ## Standby power
 
 D'thorga Framework makes idle buildings use less power, and puts indoor lights out when no one is in the room. It is on by default.
 
-- **Lights:** an indoor light goes dark about ten seconds after no one awake is left in its room, so people passing through do not flick it, and comes on within about a second when someone walks in.
-  A sleeping colonist doesn't need it. Outdoor lights and sun lamps stay as they are.
-- **Machines:** a workbench, research bench or television draws its full power only while someone works at it or watches it; a
-  turret only while it has a target; a hydroponics basin only while something grows in it; a vitals monitor only while a bed beside
-  it is occupied; a powered door only while it stands open. Idle, each draws **10%** of its power. Its power line shows the lower
-  figure, and its description says it is on standby.
+- **Lights:** an indoor light goes dark about ten seconds after no one awake is left in its room, and comes on within about a second
+  when someone walks in. Outdoor lights and sun lamps stay as they are.
+- **Machines:** idle, each of these draws **10%** of its power. Its power line shows the lower figure, and its description says it
+  is on standby.
+
+| Building | Draws its full power only while |
+| --- | --- |
+| Workbench, research bench, television | Someone works at it or watches it |
+| Turret | It has a target |
+| Hydroponics basin | Something grows in it |
+| Vitals monitor | A bed beside it is occupied |
+| Powered door | It stands open |
+
 - **Nothing stops working.** A turret on standby still fires, a door still opens at once, and a bench starts at full power the
   moment someone starts work.
 - **Find it under Options > Mod settings > D'thorga Framework > General, Standby power**: a switch for each kind, and how much an
@@ -156,7 +156,8 @@ D'thorga Framework makes idle buildings use less power, and puts indoor lights o
 
 ## Radioisotope generators
 
-D'thorga Framework adds four generators with nothing that moves and nothing to fill (Architect, **D'thorga**). Something radioactive inside keeps itself hot, and a little of that heat becomes power, day and night.
+D'thorga Framework adds four generators with nothing that moves and nothing to fill (Architect, **D'thorga**). They give power day
+and night.
 
 <!-- generated: table radioisotope-generators -->
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: the Cost column, the After column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
@@ -168,25 +169,32 @@ D'thorga Framework adds four generators with nothing that moves and nothing to f
 | Large, 1,200 W | 2 by 2 | 200 steel, 60 plasteel, 680 uranium, 4 components, 1 advanced component | Four heaters | Advanced fabrication |
 <!-- end generated -->
 
-- **They cannot be switched off, and they warm the room in summer too.** Put one in a frozen hall or a greenhouse, never in a cold store. Outdoors the heat is lost.
-- **Keep them away from fighting.** Whole, they give no radiation. An explosion that destroys one, or damages it below a third of its health, can crack the capsule one
-  time in ten. Then radioactive dust lies round it, and its fuel is lost.
-- **To clean the dust up**: put the place in the home area, send one person **in a gas mask**, and keep everyone else out with an allowed area. It takes a while, rain does not wash it off
-  and it does not fade. Lingering in it without a mask is a small dose an hour, which adds up (needs [D'thorga Medical's radiation](medical-radiation.md); without it the dust is only dirt).
-- **The fuel comes back whole** when you take one down, or when one is destroyed and its capsule holds. They can be packed up and moved, and are heavy.
-- **Packed up and carried in a vehicle, a small one keeps working.** Its trickle of power charges the vehicle's batteries day and night. Fit a
-  **radioisotope generator cradle** (Vehicle workshop, Living aboard) and the strongest small one aboard is strapped in under the body: its heat also keeps
-  the parked engine and the batteries warm, and warms the cab, which grows hot in hot country. Loose in the cargo without a cradle, it warms only the cargo
-  and gives the people aboard a very small dose over time (with D'thorga Medical's radiation). A vehicle wrecked by an explosion can crack it, by the same setting as below.
-- **A caravan carrying one camps warmer at night**: about ten degrees warmer for a 300 W one, fifteen at most, and never above 20 degrees, so fewer
-  cold injuries on a long trip through snow. A parked vehicle's generator also keeps a booster pack aboard charged.
-- **Left at a repeater mast** it runs the mast's amplifiers, a weather station, a listening post and a radio beacon: [the repeater mast](supply-network.md).
-- **They weaken slowly**, by 0.8% a year: after 20 years a 1,200 W one gives about 1,020 W. The pane says how much is left. One built anew from old fuel starts afresh.
+- **They cannot be switched off, and they warm the room in summer too.** Put one in a frozen hall or a greenhouse, never in a cold
+  store. Outdoors the heat is lost.
+- **Keep them away from fighting.** Whole, they give no radiation. An explosion that destroys one, or damages it below a third of
+  its health, can crack the capsule one time in ten. Then radioactive dust lies round it, and its fuel is lost.
+- **To clean the dust up**: put the place in the home area, send one person **in a gas mask**, and keep everyone else out with an
+  allowed area. Rain does not wash it off and it does not fade. Lingering in it without a mask is a small dose an hour, which adds
+  up (needs [D'thorga Medical's radiation](medical-radiation.md); without it the dust is only dirt).
+- **What a break does is a setting**: Options > Mod settings > D'thorga Framework > General, Radiation, **When a radioisotope
+  generator or cell is broken**. A vehicle wrecked by an explosion can crack the one it carries, by the same setting.
+- **The [cell in a radio station](radio.md#station-batteries-and-solar) follows the same setting**: a station destroyed, or damaged
+  below a third of its health, can crack it. That leaves dust in a cell or two, and a station still standing needs another cell.
+- **The fuel comes back whole** when you take one down, or when one is destroyed and its capsule holds. They can be packed up and
+  moved, and are heavy.
+- **They weaken slowly**, by 0.8% a year: after 20 years a 1,200 W one gives about 1,020 W. The pane says how much is left. One
+  built anew from old fuel starts afresh.
 - **They make no radio noise**, so they are the one power source to put beside an [antenna](radio.md).
 - **With Dubs Rimatomics** they take its plutonium instead: 15, 30, 60 and 120. They are much lighter then.
-- **What a break does is a setting**: Options > Mod settings > D'thorga Framework > General, Radiation, **When a radioisotope generator or cell is broken**.
-- **The [cell in a radio station](radio.md#station-batteries-and-solar) follows the same setting**: a station destroyed, or damaged below a third of its health, can crack it. That leaves dust in a cell or two,
-  and a station still standing has lost the cell: fit another.
+
+Away from home:
+
+| Where it is | What it does |
+| --- | --- |
+| A small one, packed up in a vehicle's cargo | Keeps working: it charges the vehicle's batteries day and night, and a booster pack aboard while parked. It warms only the cargo, and gives the people aboard a very small dose over time (with D'thorga Medical's radiation) |
+| A small one in a **radioisotope generator cradle** (Vehicle workshop, Living aboard) | The strongest small one aboard is strapped in under the body. Its heat also keeps the parked engine and the batteries warm, and warms the cab, which grows hot in hot country |
+| In a caravan | The caravan camps warmer at night: about ten degrees for a 300 W one, fifteen at most, and never above 20 degrees, so fewer cold injuries on a long trip through snow |
+| Left at a repeater mast | Runs the mast's amplifiers, a weather station, a listening post and a radio beacon: [the repeater mast](supply-network.md) |
 
 ## Power lines
 
@@ -217,7 +225,7 @@ existing colony that had already researched what one of our projects replaced ge
 <!-- end generated -->
 
 **Vehicle upgrades wait for the research they name**, on every vehicle, ours or another mod's (the Harrier's incendiary and EMP
-bombs, for two). Select the upgrade and the **Upgrade** button names the project still to finish; pressing it says the same.
+bombs, for two). Select the upgrade: the **Upgrade** button names the project still to finish.
 
 ## Adding a mod to a running colony
 
@@ -237,7 +245,7 @@ for what went missing, and with vehicles the save may fail to load.
 
 | Mod | Before you remove it |
 | --- | --- |
-| D'thorga Framework | Remove the mods that need it first. If vehicles used the systems, load the colony, press **Remove the added parts from this colony's vehicles** in **D'thorga Vehicle Systems** settings, then save. Before that, **delete every vehicle park and service yard zone**, **take every vehicle out of every garage**, **recover every sling wreck, lost convoy and depot** on the world map, **let a water drop run land and unload every litter** (switch off **Take casualties aboard** first, or carriers keep bringing more),, **take any extra fuel tank off** and **open every closed cabin** (Open cabin on the Osprey): whatever is left in them goes with the mod. **Finish or let run out every open contract from a settlement**: its quest would not load. Jump-start kits and booster packs vanish with an error line each, so sell or use them up for a clean log. A line per missing map component on the next load is harmless |
+| D'thorga Framework | Remove the mods that need it first. If vehicles used the systems, do the numbered steps under this table |
 | D'thorga Vehicles | **Scrap every one of our vehicles** (tipper, tanker, drill rig, survey truck, generator set, seabed crawler, every trailer, the Osprey): they go with the mod. Pack up a set-up generator set first, or its cable end is left behind. **Take every vehicle out of every garage**, and **empty and deconstruct every bulk bunker and loading chute**, or their goods are left on the ground. Other mods' vehicles go back to the general systems |
 | D'thorga Medical | In its settings press **Remove every condition this mod adds, from every pawn**. Deconstruct its machines and burn unit beds; sell, use or destroy its items |
 | D'thorga Factory Additions | Remove the bills it added from each machine's Processes tab and let running batches finish. Deconstruct every deep factory hopper and fabrication bay |
@@ -248,12 +256,25 @@ for what went missing, and with vehicles the save may fail to load.
 | D'thorga Industry | Nothing: the towns' halls go with it, and their towns get used to it at once |
 | D'thorga Signals and Society | Deconstruct every radio building and drop every hand-held. Wait until no raid is on a home map: raiders it sent first for a radio or your stores would be left leaderless |
 
+**D'thorga Framework, if vehicles used the systems.** Load the colony and do these in order:
+
+1. **Delete every vehicle park and service yard zone.**
+2. **Take every vehicle out of every garage.**
+3. **Recover every sling wreck, lost convoy and depot** on the world map.
+4. **Let a water drop run land and unload every litter.** Switch off **Take casualties aboard** first, or carriers keep bringing more.
+5. **Take any extra fuel tank off** and **open every closed cabin** (Open cabin on the Osprey).
+6. **Finish or let run out every open contract from a settlement**: its quest would not load.
+7. Sell or use up jump-start kits and booster packs for a clean log: they vanish with an error line each.
+8. Press **Remove the added parts from this colony's vehicles** in **D'thorga Vehicle Systems** settings, then save.
+
+Whatever is left in them at steps 1 to 5 goes with the mod. A line per missing map component on the next load is harmless.
+
 ## When something goes wrong
 
 - **Read [help and troubleshooting](../../SUPPORT.md).** It says where the game's log is, and what a useful report needs.
-- **Several other mods quietly stopped working at once since 17 November 2026?** That is a bug in Harmony 3.0.3.0 with Loading
-  Progress, not in our mods; [the fix](../../SUPPORT.md#harmony-3030-and-loading-progress) is one launch option. Our mods don't need it.
-- **Every D'thorga mod writes one line to the log as it loads**, naming its version and the optional mods it found. That line is
-  the first thing to check.
+- **Several other mods quietly stopped working at once?** That is a bug in Harmony 3.0.3.0 with Loading Progress, not in our
+  mods; [the fix](../../SUPPORT.md#harmony-3030-and-loading-progress) is one launch option. Our mods don't need it.
+- **Every D'thorga mod writes one line to the log as it loads**, naming its version and the optional mods it found. Check that
+  line first.
 - **Every button of ours that refuses says why**: rest the mouse on it. A building's inspect pane names the one thing it waits
   for.

@@ -8,22 +8,36 @@ upgrades let it rest on the bottom, listen, ping, and carry a laboratory. The di
 
 ![The Fathom as built, the F1-S sensor refit with bottoming wheels, listening array and sonar dome, and the F1-L laboratory refit](images/crawler-refits.png)
 
+## The five-minute version
+
+**What it is**: the Fathom seabed crawler is a small submarine that can dive, hide and come home; its upgrades let it rest on the
+bottom, listen, ping and carry a laboratory.
+
+1. Research **submersible hull** on the **D'thorga: Submarines** tab, after **vehicle parts** and Batteries.
+2. Build it in shallow water: 4 by 9 cells.
+3. Press **Dive** over deep water. **Surface** brings it up.
+4. Research each upgrade and make its part at the vehicle parts bench: bottoming wheels, the listening array, the sonar set, the
+   laboratories.
+5. On the strategic submarine, put strike missiles in her hold, press **Load tubes from the hold**, then **Launch from a tube**.
+
+**What bites**: **the Fathom is not on the build menu for now.** **Stay down** left on kills the crew. **Every sonar ping gives
+your boat away** for a minute.
+
 ## Read this first (gotchas)
 
-- **Set aside for now** (20 November 2026): submarines are on the back burner. **The Fathom is not on the build menu**, and its upgrade parts are made at no bench. **The D'thorga: Submarines
-  research tab shows only in a colony that has already put research into it**; elsewhere it is out of sight. **A boat already built
-  keeps working**, with everything below. What follows is how it works when it is in play.
+- **Set aside for now**: **the Fathom is not on the build menu**, and its upgrade parts are made at no bench. **The D'thorga:
+  Submarines research tab shows only in a colony that has already put research into it.** **A boat already built keeps working**,
+  as this page describes.
 - **Research submersible hull** on the **D'thorga: Submarines** tab (after **vehicle parts** and Batteries). Each upgrade has its own
   research and its own part from the vehicle parts bench.
-- **Build it in shallow water.** It is 4 by 9 cells. **A Crawler built before it grew** (it was 3 by 8) keeps its old shape: destroy it
+- **Build it in shallow water.** It is 4 by 9 cells. **A Crawler built at the old size, 3 by 8, keeps its old shape**: destroy it
   in dev mode and build a fresh one.
 - **Stay down kills the crew if you leave it on.** Past the end of the air, the crew breathes stale air. You can call it off while
   anyone aboard can still work the boat; **after that the order stands and the boat is lost.**
-- **The laboratories, the sonar set and the listening array run on the boat's battery.** Each draws while it works and stops, saying
-  why, when the battery is flat. If the charging fails, the laboratories go off first, then the sonar, and the listening array last
+- **The laboratories, the sonar set and the listening array run on the boat's battery.** Each stops, saying why, when the battery is
+  flat. If the charging fails, the laboratories go off first, then the sonar, and the listening array last
   ([when the charging fails](vehicle-systems.md#when-the-charging-fails)).
 - **Every sonar ping gives your boat away** for a minute.
-- **Enemy boats dive too**, and ping now and then while they hunt.
 
 ## Diving and surfacing
 
@@ -33,10 +47,10 @@ upgrades let it rest on the bottom, listen, ping, and carry a laboratory. The di
   charge in reserve. A refusal says which is missing. **Surface** brings it up.
 - **Under the water nobody can aim at it until it is spotted.** Only explosions reach it, most guns hold fire, and nobody can get
   out.
-- **The reserve** of air and charge runs down while under, faster on the move, and refills on the surface. **The boat comes up by
-  itself** if the reserve runs out, the water gets shallow, a vital part is badly damaged, or nobody aboard can work it (unless it was
-  ordered to stay down).
-- **Diving puts out a fire**: once a burning boat is fully under, the fire goes out.
+- **The reserve** of air and charge runs down while under, faster on the move, and refills on the surface.
+- **The boat comes up by itself** if the reserve runs out, the water gets shallow, a vital part is badly damaged, or nobody aboard
+  can work it (unless it was ordered to stay down).
+- **Diving puts out a fire**, once a burning boat is fully under.
 - **A caravan of nothing but submersibles can dive together** over water tiles on the world map, and is then safe from ambushes,
   demands and meetings.
 
@@ -49,12 +63,12 @@ upgrades let it rest on the bottom, listen, ping, and carry a laboratory. The di
 
 ### Resting on the bottom
 
-With **bottoming wheels** (research **seabed running gear**), press **Settle on bottom**. It uses half the air and charge and is far
-harder to find. **It must lift off before it can move.** An **air scrubber** (research **air purification**) gives six more hours
-under, and a crew told to stay down past empty suffers more slowly.
-
-**Under the water, you hear only your own boats**: their creaks, air scrubber, laboratory and contacts. A hidden enemy boat makes no
-sound you can hear, so its noise never gives it away.
+- **Bottoming wheels** (research **seabed running gear**): press **Settle on bottom**. It uses half the air and charge and is far
+  harder to find. **It must lift off before it can move.**
+- **An air scrubber** (research **air purification**) gives six more hours under, and a crew told to stay down past empty suffers
+  more slowly.
+- **Under the water, you hear only your own boats.** A hidden enemy boat makes no sound you can hear, so its noise never gives it
+  away.
 
 ## Listening and sonar
 
@@ -70,7 +84,8 @@ sound you can hear, so its noise never gives it away.
   close enough to spot your boat**.
 - **Select the boat** to see its range as a ring, with a line to each contact, fog or not.
 - **Another boat under the water that you hear or ping is spotted**, so it can be fired on.
-- **Your boats are told the direction of any ping they hear**, with or without a set.
+- **Enemy boats dive too**, and ping now and then while they hunt. **Your boats are told the direction of any ping they hear**,
+  with or without a set.
 - **It hears only as well as the best ears aboard among those awake.** Damage to the hydrophones at the bow, or the transducer
   under it, shortens the range.
 - Neither works on the world map.
@@ -78,8 +93,8 @@ sound you can hear, so its noise never gives it away.
 ## Research at sea
 
 - **The wet laboratory** (research **marine science**) adds two scientist's seats. **Put colonists with Intellectual 7 or more in
-  them**, awake and on a work shift, and they carry on the colony's current research project: three quarters of a simple research
-  bench's speed while still, half that on the move. It takes any project that needs no particular bench.
+  them**, awake and on a work shift. They carry on the colony's current research project, if it needs no particular bench: three
+  quarters of a simple research bench's speed while still, half that on the move.
 - **The advanced laboratory** comes after it and is made from one analyser bench. It takes anything a hi-tech research bench can,
   at a hi-tech bench's speed.
 - **The boat's inspect pane says who is at work, or why nobody is.** Research goes on in a caravan on the world map too.
@@ -89,28 +104,31 @@ sound you can hear, so its noise never gives it away.
 
 ## Her tubes
 
-The strategic submarine and the measuring hull carry the same eight tubes.
+The strategic submarine and the measuring hull carry the same **eight tubes**, loaded from her hold.
 
+1. **Put strike missiles in her hold**: any warhead, made at the fabrication bench (research from D'thorga Signals and Society).
+2. Press **Load tubes from the hold**. **Empty tubes into the hold** takes them back out.
+3. Press **Launch from a tube** and pick a town or camp on the world map, as a strike silo does: any faction's, within the
+   missile's reach. With more than one kind of missile aboard, it asks which to fire first. It works on a map and from the world
+   map while she travels.
 
-- **Eight tubes, loaded from her hold**: put strike missiles of any warhead (made at the fabrication bench, research from D'thorga Signals and
-  Society) in her hold, then press **Load tubes from the hold**. **Empty tubes into the hold** takes them back out.
-- **Launch from a tube** picks a town or camp on the world map, as a strike silo does: any faction's, within the missile's reach, and
-  a faction you are not at war with becomes your enemy when it lands. With more than one kind of missile aboard, it asks which to fire
-  first. It works on a map and from the world map while she travels.
+- **A faction you are not at war with becomes your enemy when the missile lands.**
 - **She launches only on the surface or at launch depth (50 m)**, holding steady: deep, or while changing depth, the button is greyed
-  and says why. **Every launch is loud**: listeners nearby can hear where she is.
-- **Standing order** (her button, on a map or at sea): the sealed order she carries for a silent home, opened only once her crew has
-  heard nothing from home by radio for 3 days (home's ELF bell and long-wave traffic, with D'thorga Signals and Society). Choose one:
-  - **Retaliate**: you name a town or camp on the world map as you write it (load a strike missile first); she fires everything she
-    can at it, through the same tubes, depth and two keys as by hand, and keeps trying each hour until she can.
-  - **Hold fire**: she waits at sea for word.
-  - **The captain's judgement**: whoever has her helm decides. A kind captain, or one low enough to break, holds fire; one with
-    bloodlust or a psychopath fires on the named place, if you named one; any other captain puts her under an ally.
-  - **Put herself under an ally**: once at sea on the world map, she sails to the nearest allied town by the sea and waits there,
-    still yours. With no ally in reach she holds fire.
-  - A letter tells you when she opens it, and when she hears home again it is sealed once more.
+  and says why.
+- **Every launch is loud**: listeners nearby can hear where she is.
 - **She cannot launch under ice too thick for her to break**, with **Boats can be trapped under ice** on. Her tubes say so.
 - What the missile does when it lands, and the missile defence, are in [radar and air defence](radar.md#silos-our-own-missile-and-a-missile-defence).
+
+**Standing order** (her button, on a map or at sea) is the sealed order she carries for a silent home. It opens only once her crew
+has heard nothing from home by radio for 3 days (home's ELF bell and long-wave traffic, with D'thorga Signals and Society). A letter
+tells you when she opens it; when she hears home again it is sealed once more. Choose one:
+
+| Order | What she does |
+| --- | --- |
+| **Retaliate** | You name a town or camp on the world map as you write it (**load a strike missile first**). She fires everything she can at it, through the same tubes, depth and two keys as by hand, and keeps trying each hour until she can |
+| **Hold fire** | She waits at sea for word |
+| **The captain's judgement** | Whoever has her helm decides. A kind captain, or one low enough to break, holds fire; one with bloodlust or a psychopath fires on the named place, if you named one; any other captain puts her under an ally |
+| **Put herself under an ally** | Once at sea on the world map, she sails to the nearest allied town by the sea and waits there, still yours. With no ally in reach she holds fire |
 
 ### Her page in launch control
 
@@ -120,12 +138,12 @@ With D'thorga Signals and Society, press **Launch control** among her buttons an
 - **Her lights** say whether she can launch, and why not: her depth, holding steady, people to turn the launch keys, ice above. Others only warn:
   water aboard, how deep her damaged hull still goes, and the space her tubes stand in. **Her position** always says it is not modelled yet.
 - **A patrol box** is the stretch of sea she is to launch from. Press **Draw box on the globe** or **Draw box on this map**, then click two
-  opposite corners. **Her planned launches then wait until she is inside it.** Drawing it does not send her there: sail her yourself.
-  Without a box, launches are planned from where she is, and leave from wherever she is at the time.
+  opposite corners. **Her planned launches then wait until she is inside it.** Drawing it does not send her there: **sail her yourself.**
+  Without a box, launches leave from wherever she is at the time.
 - **Plan a strike from her** in [Plan a launch](radio-satellites.md#planning-a-strike): choose **Strike**, then her under **From**, then how many
   missiles and decoys. **Decoys leave first.** At the time, two people aboard turn their launch keys (one with **Two keys to launch a strike** off).
-- **What leaves her next** is listed in order.
-- **Her sealed standing order** shows with the day it was written. What it says is only on her own button.
+- The page also lists **what leaves her next**, in order, and **her sealed standing order** with the day it was written. What the order
+  says is only on her own button.
 - **After a loud noise**, such as a launch, the page says how long anyone who heard it may still know where she was. It cannot say whether anyone did.
 
 ## Building her in stages
@@ -136,35 +154,30 @@ button **DEV: Lay down strategic submarine on the blocks**, which lays her frame
 - **Four stages, one after another**: laying down, her pressure hulls, her outer hull with the sail and tubes, and her fixed pieces
   inside. The inspect pane names the stage and the one thing it waits for: its goods, or its builders.
 - **Goods first, then work.** Haulers bring each stage's steel, plasteel and components; once all of it is there, **up to twelve
-  builders** work on her at once, from Construction 6 for the first stage and 8 after it. The work is kept on her, so a builder
-  called away loses nothing.
-- **A hit undoes only some of the stage being worked on**, never a finished stage, and she cannot be destroyed. She is not repaired
-  as a building: the lost work is built again as stage work. Steel does not burn.
-- **Once the fourth stage stands she becomes the strategic submarine**, her own boat, lying in the drained dock where the frame was,
-  facing the same way. Name her, go aboard and fit her out while she lies there; she cannot move until the dock is flooded. Her
-  **Upgrades** tab has **Larger ballast tanks**, which let her carry 40 tonnes more before she is too heavy to dive.
-- **Her sister boat** is another hull of her class, drawn as her own (her propellers in ducts, a broad cross of stern planes), with
-  every figure, room, tube and depth of hers. Both read by her class's name; tell them apart by the names you give them. No dock of
-  yours builds her: other factions do (below). In development mode she is **PhobosSubmarines_SisterBoat** in **Vehicle systems: spawn a
-  submersible**.
-- **The name you give your first boat becomes her class's**: name her Audeamus and she and every sister, other factions' included, read
-  "Audeamus-class submarine". Until then both read "strategic submarine". Rename her while she is yours and the class follows; once she is
-  lost, the class keeps her name, whatever you call the boats after her. Only a boat your own dock builds names the class: a sister you
-  take from another faction never does.
+  builders** work on her at once, from Construction 6 for the first stage and 8 after it. A builder called away loses nothing.
+- **A hit undoes only some of the stage being worked on**, never a finished stage, and she cannot be destroyed. The lost work is
+  built again as stage work, not repaired as a building. Steel does not burn.
 - **The dock will not flood while her frame lies in it**: she would sink. Taking her down gives back what was brought for the stage under
   way, and part of what the finished stages used.
 - **How long**: ten builders of middling skill take about two quadrums for the whole boat, benches included. The setting **Submarine
   build work** halves or doubles it.
+- **Once the fourth stage stands she becomes the strategic submarine**, her own boat, lying in the drained dock where the frame was.
+  Name her, go aboard and fit her out there; **she cannot move until the dock is flooded.** Her **Upgrades** tab has **Larger ballast
+  tanks**, which let her carry 40 tonnes more before she is too heavy to dive.
+- **The name you give your first boat becomes her class's**: name her Audeamus and she and every sister, other factions' included, read
+  "Audeamus-class submarine". Until then both read "strategic submarine". Rename her while she is yours and the class follows; once she is
+  lost, the class keeps her name. A sister you take from another faction never names the class.
+- **Her sister boat** is another hull of her class, with every figure, room, tube and depth of hers. Tell them apart by the names you
+  give them. No dock of yours builds her: other factions do (below). In development mode she is **PhobosSubmarines_SisterBoat** in
+  **Vehicle systems: spawn a submersible**.
 
 ## Her window
 
-**Press Her window** on her, or on her sister once she is yours, to run her without going aboard:
+**Press Her window** on her, or on her sister once she is yours, to run her without going aboard. It shows:
 
-- **Each room drawn from end to end**, her bow to the right, each compartment in its own shade, with a dot for each person aboard,
-  whether the room is open or closed. Point at a compartment for its name and who is in it.
+- **Each room drawn from end to end**, with a dot for each person aboard. Point at a compartment for its name and who is in it.
 - **Her rooms**, each open, closed with everything kept, or not yet opened, with a **Look inside** button for each.
-- **How she stands**: her weight, trim, list, power, heat and air as gauges, green, amber near a limit and red past it, with the hourly
-  count's lines beneath them.
+- **How she stands**: her weight, trim, list, power, heat and air as gauges.
 
 ## Other factions' boats
 

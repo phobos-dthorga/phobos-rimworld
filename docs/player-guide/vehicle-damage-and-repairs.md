@@ -1,6 +1,6 @@
 # Vehicle damage and repairs
 
-What hits, fire and wear do to a vehicle, how it is knocked out before it is a wreck, and how your mechanics put it right. It
+**What hits, fire and wear do to a vehicle, how it is knocked out before it is a wreck, and how your mechanics put it right.** It
 works on **every Vehicle Framework vehicle from any mod**, with D'thorga Framework. The tabs and lamps that show all this are in
 [vehicle systems](vehicle-systems.md); the parts bench that makes the replacement parts is in [the vehicle
 workshop](vehicle-workshop.md). [Back to the guide](README.md).
@@ -10,12 +10,11 @@ workshop](vehicle-workshop.md). [Back to the guide](README.md).
 ## Read this first
 
 - **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#vehicle-damage-and-repairs), for this chapter.
-1. **A destroyed part needs replacing before the vehicle is whole again.** At 0% it waits for its supplies, which haulers bring to it, and
-   a mechanic. **An engine or transmission costs the whole part**, made at the vehicle parts bench, and **a vehicle whose engine
-   is destroyed cannot move** until it has a new one.
-2. **Put a vehicle fire out fast.** A small one put out at once costs little. Put a big one out within an in-game hour or expect a
-   hot engine and a radiator to repair; left two hours, the engine boils over. **Fit a vehicle extinguisher** (after
-   **Firefoam**).
+1. **A destroyed part needs replacing before the vehicle is whole again.** At 0% it waits for its supplies and a mechanic. **An
+   engine or transmission costs the whole part**, made at the vehicle parts bench, and **a vehicle whose engine is destroyed
+   cannot move** until it has a new one.
+2. **Put a vehicle fire out fast.** Put a big one out within an in-game hour or expect a hot engine and a radiator to repair; left
+   two hours, the engine boils over. **Fit a vehicle extinguisher** (after **Firefoam**).
 3. **Carry components.** Away from a base a mechanic patches leaks and shorts, and re-fits a thrown track or a wrecked wheel, with
    a component from the cargo: enough to limp home, not a repair.
 4. **Keep the engine running in a long fight.** A powered turret on a flat battery is cranked round by hand: a fifth of the speed,
@@ -28,22 +27,20 @@ workshop](vehicle-workshop.md). [Back to the guide](README.md).
 **On our service trucks every part has an armour class, named by what it stops.** The part's line on the Health tab says it in
 every display mode: "skin armour: stops nothing aimed at it: thin sheet metal".
 
-- **All five service trucks are skin today**: they are civilian trucks, and rifle fire goes through them.
+- **All five service trucks are skin**: they are civilian trucks, and rifle fire goes through them.
 - **Each cell of a truck has one outside part** (the cab, the body, a wheel, the chassis), so a shot at the cab strikes the cab,
   and what sits inside is hurt once the outside part over it is holed.
-- **With Combat Extended**, shots strike a truck across its whole width. The parts our systems add take the engine's cells and
-  armour, so shots can reach them, and a hit counts only the health the part really lost: a round the armour stopped drains
-  nothing.
-- Armour kits for our working trucks, and what comes through a beaten plate, are in [truck
-  armour](truck-armour.md).
+- **With Combat Extended**, shots strike a truck across its whole width, and can reach the parts our systems add, which take the
+  engine's cells and armour. A round the armour stopped drains nothing.
+- Armour kits for our working trucks, and what comes through a beaten plate, are in [truck armour](truck-armour.md).
 
 ## What damage does
 
 - **Parts carry conditions**, shown under the part on the Health tab: a holed radiator keeps leaking coolant, a shot battery
   drains itself, a boiled-over engine has a warped head and runs hotter (badly warped, it also loses power and labours on hills
   and under load). **Repair the part to full health to clear them.**
-- **Every fault says what caused it**: a grey line under the fault, and in a diagnosis report, reads
-  "Cause: a bullet hit, 2 hours ago, at Amber Anchorage", or names the reading that strained it ("coolant temperature (boiling)").
+- **Every fault says what caused it**, in a grey line under the fault and in a diagnosis report: see [diagnosing a
+  vehicle](vehicle-systems.md#diagnosing-a-vehicle).
 - **A shot-through fuel tank leaks fuel**, even parked, wherever the vehicle's maker did not already make its tank leak.
 - **A hit on the battery or alternator can short the wiring**: a message names what stopped working (the headlights, a heater...),
   and the Systems tab says it is dead. Repair the part, or patch it in the field.
@@ -61,8 +58,8 @@ every display mode: "skin armour: stops nothing aimed at it: thin sheet metal".
 ## Repairs
 
 - **Field repairs**: away from a base, a mechanic can **patch leaks and shorts** with a component from the cargo. A patch slows
-  the damage so the vehicle can limp home; it is not a repair. **Field repairs also re-fit a thrown track or a wrecked wheel**
-  with a component, back to a quarter of its health: enough to drive home slowly. It still needs replacing properly.
+  the damage; it is not a repair. **Field repairs also re-fit a thrown track or a wrecked wheel** with a component, back to a
+  quarter of its health. It still needs replacing properly.
 - **In a caravan**, select it on the world map and press **Repair** for a vehicle that needs it. The caravan must have stopped and
   have a mechanic. **The parts can be anywhere in the convoy's cargo**, not only in the broken vehicle.
 - **Serious work waits for a dyno bay**: machining a badly warped cylinder head, a turbine's hot-section overhaul, and tunes and
@@ -71,10 +68,13 @@ every display mode: "skin armour: stops nothing aimed at it: thin sheet metal".
 
 ### A destroyed part
 
-At 0% a part waits for supplies and a mechanic. **Haulers bring the supplies from your stores and lay them out beside the
-vehicle**, so a vehicle with little or no cargo room is repaired like any other; a caravan away from home uses what its cargo
-carries. Supplies already in another vehicle's cargo are not taken: unload them first. Once fitted it comes back at **25%** health
-(**60%** when it is fitted within reach of a dyno bay), and ordinary repair carries on from there.
+At 0% a part waits for supplies and a mechanic.
+
+- **Haulers bring the supplies from your stores and lay them out beside the vehicle**, so it needs no cargo room.
+  Supplies already in another vehicle's cargo are not taken: **unload them first**.
+- **A caravan away from home uses what its cargo carries.**
+- **Once fitted it comes back at 25% health** (**60%** when it is fitted within reach of a dyno bay), and ordinary repair carries
+  on from there.
 
 | Destroyed part | What replaces it |
 | --- | --- |
@@ -91,12 +91,11 @@ All of these are made at the vehicle parts bench: see [the vehicle workshop](veh
 another mod that makes a suitable part (RimThunder, Vanilla Vehicles Expanded), its part is accepted too.
 
 **A salvaged-grade part is cheaper**: order the salvaged grade for a destroyed part in **Fittings and tunes**, and **salvaged
-vehicle parts** in the cargo pay for it as new materials would. It takes less punishment and faults more easily, as that grade
-does.
+vehicle parts** in the cargo pay for it as new materials would. It takes less punishment and faults more easily.
 
 ## Knocked out, not destroyed
 
-A vehicle loses its jobs before it is a wreck, and every faction's vehicles do, yours and theirs alike.
+A vehicle loses its jobs before it is a wreck, yours and other factions' alike.
 
 - **A weapon stops when its mount is shot to pieces**: at a tenth of the mount's health or less. The mount is the vehicle's own
   turret part, or a **turret ring** (ground vehicles) or **weapon pylons** (aircraft) added at the gunner's seat. **Repair the
@@ -108,29 +107,26 @@ A vehicle loses its jobs before it is a wreck, and every faction's vehicles do, 
 - **A tank's turret can be blown off** when its ammunition rack goes up: a hit on a badly damaged rack, or ammunition cooking off
   in a fire. Only tanks with an ammunition rack part (RimThunder's), and only while ammunition cook-off is on. The crew rarely
   survives.
-- **The Systems tab shows all of this**: the **Weapons** card (each weapon, its mount's health, ready or out and why), the
-  **Running gear** card (tracks, and why the vehicle cannot move), the **Electrical loads** card, and a red **Crew** card when
-  people are aboard a burning or dead vehicle.
+- **The Systems tab shows all of this** on its **Weapons**, **Running gear**, **Electrical loads** and red **Crew** cards: see
+  [the three tabs](vehicle-systems.md#the-three-tabs).
 
 ### Powered turrets
 
 - **On your vehicles, a powered turret needs power.** The **turret drive** draws from the battery while someone mans it.
 - **With the battery flat, or the load shed when the charging fails, the crew cranks it round by hand**: a fifth of the speed and
-  aiming twice as slowly, but it never stops.
-- **A turret cranked by hand also aims worse**: it has no stabiliser and no powered sights, so it hits
-  less often on the move and at night, and worst of all moving at night.
+  aiming twice as slowly, but it never stops. With no stabiliser and no powered sights it also hits less often on the move and at
+  night, and worst of all moving at night. **Keep the engine running in a long fight.**
 - **Machine guns on their own ring or pintle need no power**, including a commander's gun on top of a turret; a coaxial gun goes
   with its turret. Aircraft have no turret drive.
-- **Keep the engine running in a long fight.**
 
 ### Crews in danger
 
-**Crews leave a burning vehicle or a dead hull** (one that can neither move nor fire). Raiders and other factions climb out by
-themselves, leaving the vehicle for you to claim.
+**Crews leave a burning vehicle or a dead hull** (one that can neither move nor fire).
 
-- **Yours get out of a burning vehicle by themselves once it stops** (the setting **Your crews get out of a burning vehicle**, on
-  by default), never while it drives or flies.
-- **In a dead hull they wait for your order**, and the **Crew in danger** alert lists them.
+| Whose crew | A burning vehicle | A dead hull |
+| --- | --- | --- |
+| Raiders and other factions | Climb out by themselves, leaving the vehicle for you to claim | The same |
+| Yours | Get out by themselves once it stops, never while it drives or flies (the setting **Your crews get out of a burning vehicle**, on by default) | Wait for your order; the **Crew in danger** alert lists them |
 
 ## Glass
 
@@ -147,10 +143,10 @@ it.
   **Breaking glass cuts the people behind it** (on by default) switches it.
 - **The driver slows** with cracked glass in the dark or in bad weather, and a tank with broken vision blocks crawls with the
   driver head-out. **An aircraft with a cracked canopy** loses its pressure: it flies low unless everyone aboard has oxygen.
-- **Re-glazing:** **cracked glass is mended for free** with the rest of the vehicle, like any damaged part. **Glass that is gone needs
-  its panes**, as a destroyed part needs its supplies (and needs nothing with **Destroyed parts need replacing** off): haulers bring them
-  from your stores, lay them out beside the vehicle (no cargo room is needed) and a mechanic re-glazes it. **Gone ordinary glass
-  takes a laminated pane and three glass panes**, so make glass panes at an electric smelter first.
+- **Cracked glass is mended for free** with the rest of the vehicle, like any damaged part.
+- **Glass that is gone needs its panes**, as a destroyed part needs its supplies (and needs nothing with **Destroyed parts need
+  replacing** off): haulers bring them from your stores and lay them out beside the vehicle, and a mechanic re-glazes it. **Gone
+  ordinary glass takes a laminated pane and three glass panes**, so make glass panes at an electric smelter first.
 
 | Glass | Mended with |
 | --- | --- |
@@ -178,8 +174,8 @@ Our vehicles' glass is made from the ground up.
 
 **A fire on a vehicle cooks it from the inside**: the cab grows stifling, the coolant heats, and the radiator, the tyres, the
 battery, the belts, the hydraulic lines, the fuel tank and the brakes burn, and the wiring shorts. **A bigger fire burns faster**;
-a small one put out at once costs little. Put a big one out within an in-game hour or expect a hot engine and a radiator to
-repair; left two hours, the engine boils over.
+a small one put out at once costs little. A big one costs a hot engine and a radiator after an in-game hour, and the engine boils
+over after two.
 
 ### Where it starts and how it spreads
 
@@ -194,10 +190,13 @@ message says when it reaches the crew.
 
 ### Putting it out
 
-- **A vehicle extinguisher** (after **Firefoam** research; made at the vehicle parts bench, fitted in **Fittings and tunes**)
-  holds three charges. **Press Use the extinguisher** on a burning vehicle: someone aboard uses it at once, or, with nobody
-  aboard, **the nearest free colonist runs over**. To choose who, select a colonist and right-click the vehicle. Each use knocks
-  the fire down and puts a small one out.
+**A vehicle extinguisher** holds three charges. Each use knocks the fire down and puts a small one out.
+
+1. Research **Firefoam**.
+2. Make the extinguisher at the vehicle parts bench, and fit it in **Fittings and tunes**.
+3. **Press Use the extinguisher** on a burning vehicle: someone aboard uses it at once, or, with nobody aboard, **the nearest
+   free colonist runs over**. To choose who, select a colonist and right-click the vehicle.
+
 - **A mechanic refills it at the vehicle** with an **extinguisher refill** from the parts bench, without being told, as a repair.
 - **Taken off, the kit keeps the charges it has left**, shown on its inspect line, and brings them to the next vehicle. Only kits
   holding the same charges stack together.
@@ -206,8 +205,7 @@ message says when it reaches the crew.
   truck, puts it out, and is **spent** until a mechanic recharges it with another bottle. **Another author's armoured vehicle** (a
   tank, an armoured car) takes both as fittings.
 - **The Fire protection spent** alert names vehicles whose systems are spent or whose extinguisher is empty.
-- **Firefoam works on a burning vehicle with Combat Extended**: foam that lands on the vehicle shrinks the fire on it, as it does
-  without Combat Extended.
+- **Firefoam that lands on a burning vehicle shrinks the fire on it**, with Combat Extended too.
 - **A helicopter can drop water on a fire**: see [aircraft and sling
   loads](air-drops-and-rescue.md#fighting-a-fire-from-the-air).
 
@@ -228,19 +226,19 @@ message says when it reaches the crew.
 - **Other factions' vehicles burn as yours do**, so fire is a way to stop a raider's truck.
 - **Some vehicles never catch fire** (tanks and trains among them, as their makers built them), but **a ground fire under one
   still burns its tyres or tracks, belts and hoses**.
-- **Leaking fuel feeds the fire** (off by default): with it on, once the fire has worn the fuel tank into
-  leaking, the fuel catches as a **pool of fire on the ground** beneath the vehicle, which spreads and can set it alight again
-  after an extinguisher. **Keep people and other vehicles clear.**
-- **Burnt tyres can light again**: a fire that reached a wheeled vehicle's tyres leaves them
-  **smouldering for about two game hours** once it is out, and they may catch again; rain puts them out. Tracked vehicles have no
-  tyres.
+- **Leaking fuel feeds the fire** (off by default): with it on, once the fire has worn the fuel tank into leaking, the fuel
+  catches as a **pool of fire on the ground** beneath the vehicle, which spreads and can set it alight again after an
+  extinguisher. **Keep people and other vehicles clear.**
+- **Burnt tyres can light again**: a fire that reached a wheeled vehicle's tyres leaves them **smouldering for about two game
+  hours** once it is out, and they may catch again; rain puts them out. Tracked vehicles have no tyres.
 - **Burning tyres can burst** (off by default): a small blast that hurts anyone within about two cells.
 - **Ammunition in a burning vehicle can go off** (with Combat Extended's ammunition in use). Each blast uses part of what is
   aboard and grows with it. **Get the ammunition out or the fire out quickly, and keep people clear.**
 
 ## Hulls and wrecks
 
-- **A destroyed vehicle leaves its hull** (the setting **Destroyed vehicles leave a hull**, on by default): yours or anyone's, where it fell. A raiders' aircraft brought down leaves nothing.
+- **A destroyed vehicle leaves its hull** (the setting **Destroyed vehicles leave a hull**, on by default): yours or anyone's,
+  where it fell. A raiders' aircraft brought down leaves nothing.
 - **Mark it to Deconstruct**: it gives **salvaged vehicle parts**, worth a quarter of the vehicle, on top of the quarter of its
   materials Vehicle Framework drops where it is destroyed.
 - **A vehicle that dies burning leaves a burnt-out hull**, named so, which gives **half** the salvaged parts.

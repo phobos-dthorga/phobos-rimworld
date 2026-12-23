@@ -5,6 +5,20 @@
 
 ![A colonist opening a white slatted weather screen on its tall legs as a storm with lightning comes over the valley at dusk](../../mods/PhobosWeather/About/Preview.png)
 
+## The five-minute version
+
+**What it is**: a small weather station, a barometer and a weather screen that somebody reads each morning, which tells you the days
+ahead with odds that are true.
+
+1. **Build a barometer** (Architect, **D'thorga**; 15 wood, 10 steel). It needs no research and no power, and works indoors.
+2. **Research Complex furniture, and build a weather screen** (60 wood, 20 steel) on open grass: no walls, roofs or big buildings for
+   **4 cells** round it, and nothing hot within **6**.
+3. **Give somebody Research work.** They read the screen between eight and noon, once a day.
+4. **Click the card** at the top right for the station's page.
+
+**What bites**: **it can be wrong, and that is meant**. Of all the days it gives 70%, about seven in ten are wet. **Each missed
+morning takes one off its record of three.**
+
 ## Read this first (gotchas)
 
 - **Needs D'thorga Framework.** RimWorld 1.7 only.

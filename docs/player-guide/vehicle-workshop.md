@@ -1,6 +1,6 @@
 # The vehicle workshop
 
-Where your vehicles' parts and kits are made, and how a vehicle is fitted out: fittings, families, tunes, grades and our
+**Where your vehicles' parts and kits are made, and how a vehicle is fitted out**: fittings, families, tunes, grades and our
 buildings' own upgrades. It works on **every Vehicle Framework vehicle from any mod** that has a loadout, with D'thorga Framework.
 What wears out and when a service is due is in [vehicle systems](vehicle-systems.md); replacing a destroyed part is in [damage and
 repairs](vehicle-damage-and-repairs.md); parks, the service yard and trips to the dyno bay are in [vehicles on the
@@ -13,15 +13,14 @@ road](vehicles-on-the-road.md). [Back to the guide](README.md).
 - **What the owner has seen working** is listed on [Tested in game](tested-in-game.md#the-vehicle-workshop), for this chapter.
 1. **Build a vehicle parts bench early**: research **vehicle parts**, then find it in the Architect's **D'thorga** tab, under
    **Motor pool**. Every part, service kit, booster pack and refill of ours is made only there.
-2. **Tick Vehicle parts in at least one stockpile or shelf.** Kits and parts have a storage category of their own, and stockpiles
-   made before you installed the mod do not take it by themselves. Without one, "Do until you have X" counts nothing and the bench
-   keeps making more than you asked for.
+2. **Tick Vehicle parts in at least one stockpile or shelf.** Stockpiles made before you installed the mod do not take it by
+   themselves. Without one, "Do until you have X" counts nothing and the bench keeps making more than you asked for.
 3. **The bench works its bills from the top.** Move the part you need most to the top of the list.
 4. **Tunes, changes of grade and the two heavy overhauls need a powered dyno bay within 5 cells** (research **vehicle tuning**). A
    replacement part fitted there goes in at 60% health instead of 25%.
 5. **Fitting is real work**: materials are brought, a mechanic works for hours, and demanding work needs a minimum Construction
-   skill. **Each part takes one fitting, and a fitting is lost if its part is destroyed.**
-   Once the part is whole again, the fitting is ordered again by itself; cancel it on the Fittings tab.
+   skill. **Each part takes one fitting, and a fitting is lost if its part is destroyed.** Once the part is whole again, the
+   fitting is ordered again by itself; cancel it on the Fittings tab.
 6. **In Fittings and tunes, every row is a part, not a fitting.** The route kit is under **sensor bar**, the remote control kit under
    **control radio bay**, the house battery under **house battery tray**. [Which part takes which fitting](#which-part-takes-which-fitting)
    lists them all.
@@ -43,19 +42,18 @@ All of them, the fuel pump and the service yard's tool too, are in the Architect
 | **Fuel pump** | Vehicle depots | Beside a service yard, fills the yard's vehicles with chemfuel |
 <!-- end generated -->
 
-**The dyno bay:**
+**The dyno bay** works on a vehicle **within 5 cells, while the bay is powered**. Select it for **Vehicles in reach**.
 
-- **Diagnose**: a report with every part, tune, reading and fault, the vehicle's tinted picture and, in Operator and Engineer
-  display modes, a graph of its last day.
+- **Diagnose**: a report on every part, tune, reading and fault ([diagnosing a vehicle](vehicle-systems.md#diagnosing-a-vehicle)).
 - **Needed for tunes and changes of grade on a working part**, and for the two **heavy overhauls**: machining a badly warped
-  cylinder head, and a turbine's hot-section overhaul. The vehicle must be **within 5 cells, and the bay powered**.
+  cylinder head, and a turbine's hot-section overhaul.
 - **Replacement parts fitted here go in at 60% health** instead of 25%.
-- Select it for **Vehicles in reach**.
-- With a second roller set (an upgrade, below) it takes two vehicles at once from its service yard's line.
 
 **The depot bay:**
 
-- Press **Assign vehicle** on the bay, then **Go to bay** on the vehicle (it needs a driver aboard).
+1. Press **Assign vehicle** on the bay.
+2. Press **Go to bay** on the vehicle (it needs a driver aboard).
+
 - **On the pad it refuels by itself** (chemfuel, while the bay has power), from a chemfuel pipe touching the bay or from what
   haulers bring, and **mechanics need 70% of the usual work**.
 - The vehicle moves when you tell it to, when it comes home from a dyno bay, or, **with Vehicles at Work**, when a colonist parks
@@ -67,13 +65,15 @@ road](fleet-and-yard.md#the-service-yard).
 
 ## Building upgrades
 
-Some of our buildings take upgrades. **Select one and press Upgrades.** The window lists each upgrade
-with what it does, what it costs and needs, and a **Fit** button that says why when it cannot be pressed. Builders bring the
-materials and fit it under **Construction**. **Take off** gives back about half the materials; **Cancel the work** puts down
-whatever was brought.
+Some of our buildings take upgrades.
 
-**A building that can be packed up keeps its fitted upgrades**, and weighs them too: its information card lists them
-under Mass. **Packing one up while an upgrade is being fitted cancels that work** and leaves what was brought on the ground.
+1. **Select the building and press Upgrades.** The window lists each upgrade with what it does, what it costs and needs.
+2. Press **Fit**. The button says why when it cannot be pressed.
+3. Builders bring the materials and fit it under **Construction**.
+
+- **Take off** gives back about half the materials; **Cancel the work** puts down whatever was brought.
+- **A building that can be packed up keeps its fitted upgrades**, and weighs them too: its information card lists them under Mass.
+- **Packing one up while an upgrade is being fitted cancels that work** and leaves what was brought on the ground.
 
 <!-- generated: table yard-building-upgrades -->
 <!-- Filled from the files by `python scripts/doc-tables.py --write`: the Needs column. Write the rest by hand; in a filled cell, words after "; " are kept. -->
@@ -84,8 +84,8 @@ under Mass. **Packing one up while an upgrade is being fitted cancels that work*
 | Depot bay | **Faster pump** | none | Fills its vehicle at 60 an hour, where it fills at 30 |
 <!-- end generated -->
 
-The charging cable shows on the pump, and the grid pays for what it gives. D'thorga Signals and Society's desk and antennas use the
-same upgrades window: see [radio](radio.md).
+The grid pays for what the charging cable gives. D'thorga Signals and Society's desk and antennas use the same upgrades window:
+see [radio](radio.md).
 
 ## Parts and kits
 
@@ -117,11 +117,9 @@ in the settings changes that, after a restart.
 
 ### Making parts
 
-- **Bills run from the top.** The parts bench works its bills in order, top to bottom. A bill low in the list may wait a long time
-  while the ones above keep the bench busy. **Move the part you need most to the top.**
-- **Give the parts somewhere to go.** Kits and parts go in a storage category of their own, **Vehicle parts**. Stockpiles you made
-  before installing don't accept new categories by themselves, so **tick Vehicle parts in at least one stockpile or shelf**. "Do
-  until you have X" only counts parts in storage, so without one the bench keeps making more than you asked for.
+- **Bills run from the top.** A bill low in the list may wait a long time while the ones above keep the bench busy.
+- **Give the parts somewhere to go.** Kits and parts have a storage category of their own, **Vehicle parts**, and "Do until you
+  have X" only counts parts in storage.
 - **Keep materials close.** A stockpile of steel and components beside the bench saves a long walk for every part.
 - **An inspection pit** linked to the bench speeds its work by 15%; its placing shows the link.
 
@@ -131,20 +129,18 @@ in the settings changes that, after a restart.
 
 **Open Fittings and tunes** from the vehicle's Dashboard, from a right-click with a colonist selected, or from the button a
 vehicle shows while a dyno bay is in reach. **Rest the mouse on any choice** to see what it would change ("engine power up, fuel
-burned up" in Plain mode). Its details stay in the strip at the foot of the window until you rest on another choice, so you can
-move down and scroll them.
+burned up" in Plain mode); its details stay in the strip at the foot of the window.
 
 ### Fittings
 
 **A fitting goes on one part. An engine, a battery and every other part take one fitting each**, so choose: a snorkel or a
-heavy-duty air filter, a deep-cycle battery or a battery warmer. **A fitting is lost if its part is destroyed**, and ordered again once the
-part is whole.
+heavy-duty air filter, a deep-cycle battery or a battery warmer.
 
 | Fitting | Goes on | What it does |
 | --- | --- | --- |
 | **Uprated radiator** | Radiator | The engine sheds heat faster, so it is slower to boil on a long pull |
 | **Oil cooler** | Engine | Cooler oil burns away more slowly, so the engine goes further between services |
-| **Turbocharger** | Engine | More power, more heat and more fuel; holds its power in high country; adds a **Boost** tune. It becomes a part of its own, with a row on the Health tab and a card on the Systems tab |
+| **Turbocharger** | Engine | More power, more heat and more fuel; holds its power in high country; adds a **Boost** tune. See [looking after a turbocharger](#looking-after-a-turbocharger) |
 | **Heavy-duty alternator** | Alternator | The battery charges faster, and heavy electrical loads are easier to carry |
 | **Deep-cycle battery** | Battery | Holds more charge, so the vehicle runs its loads longer with the engine off |
 | **Block heater** | Engine | Parked beside power, engine off, it stays warm: an easy cold start, less wear, a warm cab at once. The grid pays: 750 W while it heats |
@@ -172,21 +168,22 @@ part is whole.
 
 - **Wheels are grouped into axles**; a choice on an axle is ordered for each of its wheels. **Tyres, heavy-duty springs and
   heavy-duty brakes go on both wheels of an axle together**, even when ordered from one wheel's own menu, and an axle gains
-  nothing until both are done (each wheel has its own brake).
+  nothing until both are done.
 - **New tyres renew the tread**: each wheel fitted takes away its share of the wear.
 - **Cab insulation** needs a vehicle with a cab part.
-- **A twin-engined aircraft's new engines are a matched pair**: ordering them on one engine orders both,
-  one new engine and one job each, and nothing changes in flight until both are in, so the aircraft never flies with one engine
-  stronger than the other. Cancelling or taking them off does both too.
+- **A twin-engined aircraft's new engines are a matched pair**: ordering, cancelling or taking them off on one engine does both
+  (one new engine and one job each), and nothing changes in flight until both are in.
 - **Other mods' vehicles keep their own upgrades and costs**; our fittings go on any vehicle with a loadout.
 
 ### Which part takes which fitting
 
-**Look for the part, not the fitting.** The window lists a vehicle's parts, and each part's choices sit on its row. Where two
-fittings share a part (a fridge bay takes one fridge; a control radio bay takes the remote control kit or the mech control link),
-**only one fits at a time**. A vehicle without the part is never offered the fitting. **A fitting you cannot order yet still shows**,
-greyed, with the reason (research not done, the part destroyed). Parts of **other mods' vehicles keep that mod's names**: an
-"Engine", a "Gearbox", a "generator" for the alternator.
+**Look for the part, not the fitting**: each part's choices sit on its row.
+
+- **Only one fits at a time** where two fittings share a part (a fridge bay takes one fridge; a control radio bay takes the remote
+  control kit or the mech control link).
+- A vehicle without the part is never offered the fitting.
+- **A fitting you cannot order yet still shows**, greyed, with the reason (research not done, the part destroyed).
+- Parts of **other mods' vehicles keep that mod's names**: an "Engine", a "Gearbox", a "generator" for the alternator.
 
 #### Keeping it running
 
@@ -307,7 +304,6 @@ Each row also has **stock** (standard boost for the turbocharger): the engine as
 
 Medium and heavy diesel trucks come with a turbocharger built in; any piston engine can have one fitted. Either way it is a part of
 its own: a **turbocharger** row on the Health tab and a **turbocharger** card on the Systems tab, with its **boost** and **turbo heat**.
-A vehicle without one shows neither.
 
 - **Keep the oil up.** The turbo runs on the engine's oil, and low oil wears it out within a day of driving, far faster than the engine.
 - **Service the air filter in dusty country.** A clogged filter lets grit into the turbo, worst in deserts and sandstorms.
@@ -329,8 +325,8 @@ Choose a grade when a part is destroyed, or to refit a working part (a working p
 
 ## Families
 
-**Above the parts, Fit all orders a whole family in one go, on every part it suits**. Each piece can
-still be fitted on its own below.
+**Above the parts, Fit all orders a whole family in one go, on every part it suits**. Each piece can still be fitted on its own
+below.
 
 | Family | What it fits |
 | --- | --- |
@@ -342,9 +338,8 @@ still be fitted on its own below.
 
 - **The cold-weather pack** puts a block heater in every engine, and switches the night heater on. **Ordering it again orders only
   what is missing.** A battery warmer goes on a battery only when you choose it there yourself.
-- **Work lamps** light the ground round the vehicle at night while it stands still, so work there goes at daylight pace, drawing
-  on the battery. They light by themselves when your people are near, or by their button (see [headlights and work
-  lamps](vehicle-systems.md#headlights-and-work-lamps)). The drill rig's and survey truck's own work light upgrade gives them too.
+- **Work lamps** let work round a standing vehicle go at daylight pace at night, drawing on the battery: see [headlights and work
+  lamps](vehicle-systems.md#headlights-and-work-lamps). The drill rig's and survey truck's own work light upgrade gives them too.
 - **Long range**: an auxiliary tank holds half as much fuel again, and a ferry tank three quarters as much again. Either costs
   cargo space, and the range on the world map grows with the fuel aboard. Taking one off drains the extra fuel into containers
   beside the vehicle.
@@ -359,24 +354,22 @@ still be fitted on its own below.
 - **Bigger vehicles cost more bulk materials** (steel, plasteel, components), but **a part counted in ones, such as a new engine,
   is one whatever the vehicle**.
 - **Demanding work needs a minimum Construction skill**; a mechanic below it is told why.
-- **Builders bring the supplies for fittings, tunes, repairs and services as well as haulers**, so construction drones such as
-  the uca can fetch and fit them on their own, and two people never fetch the same part.
-- **What haulers bring is laid out beside the vehicle, not loaded into it**: it takes no cargo room and
-  adds no weight, so a jet with a small hold can be refitted, and services and repairs work the same way. The vehicle's inspect
-  line lists what is laid out. Supplies already in the hold that the work needs are taken out of it and laid out too. Anything
-  beyond what the waiting work needs (an order called off, or something to spare) is set down beside the vehicle.
+- **Builders bring the supplies for fittings, tunes, repairs, services and upgrades as well as haulers**, so construction drones
+  such as the uca can fetch and fit them on their own, and two people never fetch the same part.
+- **What haulers bring is laid out beside the vehicle, not loaded into it**: it takes no cargo room and adds no weight, so a jet
+  with a small hold can be refitted, and services and repairs work the same way. The vehicle's inspect line lists what is laid
+  out. Supplies already in the hold that the work needs are taken out and laid out too.
 - **Serious work waits for the dyno bay**: a tune, a change of grade on a working part, or a heavy overhaul ordered away from one
   waits, and says so. Your land vehicles can be taken there by themselves: see [trips to the dyno
   bay](fleet-and-yard.md#trips-to-the-dyno-bay).
 - **Our own vehicles' upgrades cost the same way**, under the same three settings: **Time to fit and tune**, **Materials to fit
   and tune** and **Bigger vehicles cost more to fit and tune**. Taking one off refunds a share of what it cost. Other mods'
-  upgrades keep their own costs.
-- **Several colonists can work on one job at once and share it**: a service, a diagnosis, a repair with supplies, setting up camp
-  or a trailer, hitching up or hooking on a sling load, on any vehicle, and an upgrade or an ordinary repair on our own. Two finish
-  in about half the time. A survey or drill rig takes the same number of operators. A small vehicle takes 2, a medium one 3 and a large one 4; the setting **Colonists on one vehicle job**
-  adds or takes away up to two. Vehicle Framework's own setting for more than one colonist per job must be on (it is by default).
-- **An upgrade starts once all its materials are in the vehicle, and builders bring them as well as haulers**, so construction
-  drones such as the uca can fetch and fit upgrades on their own.
+  upgrades keep their own costs. **An upgrade starts once all its materials are in the vehicle.**
+- **Several colonists can share one job**: a service, a diagnosis, a repair with supplies, setting up camp or a trailer, hitching
+  up or hooking on a sling load, on any vehicle, and an upgrade or an ordinary repair on our own. Two finish in about half the
+  time. A small vehicle takes 2, a medium one 3 and a large one 4; the setting **Colonists on one vehicle job** adds or takes
+  away up to two. A survey or drill rig takes the same number of operators. Vehicle Framework's own setting for more than one
+  colonist per job must be on (it is by default).
 - **An upgrade waiting for research refuses, and names the project.** In **Fittings and tunes**, a fitting, grade or tune your
   research has not reached shows faded with **Needs research** across its foot; rest the mouse on it for the project's name.
 

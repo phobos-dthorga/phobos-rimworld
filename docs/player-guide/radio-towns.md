@@ -1,6 +1,6 @@
 # Towns and neighbours
 
-**Every town has its own radios, its own past and its own troubles. What you give, mend and answer comes back as goodwill, favours and calls.** Part of D'thorga Signals and Society. [Back to Radio](radio.md).
+**Every town has its own radios, its own past and its own troubles, and what you give, mend and answer comes back as goodwill, favours and calls.** Part of D'thorga Signals and Society. [Back to Radio](radio.md).
 
 ## Read this first (gotchas)
 
@@ -8,6 +8,8 @@
 - **Tribes and medieval towns keep no radio**, until [you bring one](#how-a-town-gets-a-new-radio).
 - **What you know of a town is on its Radio tab**: select it on the world map.
 - **At 100 goodwill, further help is not wasted**: they [owe you a favour](#favours-owed-to-you).
+- **A production order you accept is a promise**: missed, it costs **8 goodwill**.
+- **Silver kept at a town's credit union is partly or wholly lost if the town falls.**
 
 ## Which radios a town has
 
@@ -64,10 +66,11 @@ The **Radio** tab lists them by year, and the station's Log keeps them. These ol
 - **Call its faction** with someone good at **Construction** at home, and talk them through it for an hour. They are back within a day.
 - **Go there with 2 components** and someone good at Construction, and press the button on the **Radio** tab. They are back at once, for up to 8 goodwill.
 
-**A large nuclear blast silences towns near it** (within about a quarter of the area its sky darkens): every radio they send on goes
-quiet for one to four days, then comes back, mended as any other. A town you share research or mail with is silent three days at most.
-Towns further off remember seeing the flash. Your repeater masts and repeater sites nearby are knocked out for a day, or until a caravan
-there uses **Reset the repeater**.
+**A large nuclear blast silences towns near it** (within about a quarter of the area its sky darkens):
+
+- Every radio they send on goes quiet for one to four days, then comes back, mended as any other. A town you share research or mail with is
+  silent three days at most.
+- **Your repeater masts and repeater sites nearby are knocked out for a day**, or until a caravan there uses **Reset the repeater**.
 
 ### How a town gets a new radio
 
@@ -94,8 +97,8 @@ RimPacts and other mods let factions take each other's towns. **Nothing of ours 
 
 ### How it went over the years
 
-**A strip of time at the foot of the tab**, with now at the right: when they were **silent**, which **radios** came (blue bought, green with your help, red lost), their **owners**, what fell on them **from the air**, what came
-**from you**, and their **savings** as a line. Hold the mouse over a mark to read it. Only what you know is there.
+**A strip of time at the foot of the tab** shows when they were **silent**, which **radios** came and went, their **owners**, what fell on
+them **from the air**, what came **from you**, and their **savings**. Hold the mouse over a mark to read it. Only what you know is there.
 
 **Settings** (Calling other people, under Other factions): **How often towns' radios change by themselves** (Sometimes at first) and **Follow towns that change hands** (on). With Never, your gifts still count.
 
@@ -147,20 +150,22 @@ Setting: **Towns send production orders**, on.
 
 ## Ordering goods from a town
 
-**Buy from a town's stock without going there.** On a radio call to a friendly town choose **Order goods from ...**, or press **Order goods
-by radio** on the town's page on the world map. **The town must be in reach of a station, and someone must sit at its desk.**
+**Buy from a town's stock without going there. The town must be in reach of a station, and someone must sit at its desk.**
 
-- **Pick from what they have for sale now.** The window shows the price for one of each, the delivery charge and the total **before you
-  order**. What you order is set aside for you at once and leaves their shop.
-- **Nothing is paid when you order.** You pay in the **trade window**, at the price agreed; any delivery charge is added to the goods'
-  prices there, so buying them all pays the total you were shown.
+1. On a radio call to a friendly town choose **Order goods from ...**, or press **Order goods by radio** on the town's page on the world map.
+2. **Pick from what they have for sale now.** The window shows the price for one of each, the delivery charge and the total **before you
+   order**.
+3. Choose how it comes: the table below. What you order is set aside for you at once and leaves their shop.
+4. **Pay in the trade window**, at the price agreed. **Nothing is paid when you order.** Any delivery charge is added to the goods' prices
+   there, so buying them all pays the total you were shown.
 
-| Way | What happens |
-| --- | --- |
-| **Their caravan** | It sets out at once and calls ahead before it comes. **Charge: 2 silver a tile, at least 20.** Trade with them to buy your order. Raiders can stop it on the road: the town writes to tell you, and you lose nothing you paid. Greyed, with the reason, for a town that sends no caravans or in weather they will not travel in |
-| **Their truck** | **Faster and dearer: 4 silver a tile, at least 20, about half the caravan's time.** It calls ahead, drives in, parks near your colony, and **its driver sells you your order beside it**; once you have bought it all, or after 12 hours, it drives home. Raiders can stop it on the road, as a caravan. Greyed, with the reason, for a town that keeps no vehicle (towns keep vehicles only with Vehicle Framework and VehicleRaid Framework) |
-| **You collect** | **No charge.** The town holds the goods **15 days, 30 if it trusts you by letter**. Send a caravan there and buy them in its trade window. **Not collected in time: back on sale, -2 goodwill** |
+| Way | Charge | What happens |
+| --- | --- | --- |
+| **Their caravan** | **2 silver a tile, at least 20** | It sets out at once and calls ahead before it comes. Trade with them to buy your order. Greyed, with the reason, for a town that sends no caravans or in weather they will not travel in |
+| **Their truck** | **4 silver a tile, at least 20** | **About half the caravan's time.** It calls ahead, drives in, parks near your colony, and **its driver sells you your order beside it**; once you have bought it all, or after 12 hours, it drives home. Greyed, with the reason, for a town that keeps no vehicle (towns keep vehicles only with Vehicle Framework and VehicleRaid Framework) |
+| **You collect** | **None** | The town holds the goods **15 days, 30 if it trusts you by letter**. Send a caravan there and buy them in its trade window. **Not collected in time: back on sale, -2 goodwill** |
 
+- **Raiders can stop a caravan or truck on the road.** The town writes to tell you, and you lose nothing you paid.
 - **A caravan or truck that leaves before you buy everything** takes the rest home: it goes back on sale there.
 
 Setting: **Order goods from towns**, on.
@@ -168,31 +173,35 @@ Setting: **Order goods from towns**, on.
 ### Couriers attacked on the road
 
 **When raiders stop the caravan or truck bringing your order, and your radios hear its town, the town calls for help.** A letter names
-the attackers and the place, about halfway along the road, and **its couriers can hold out for about 6 hours**. Send a caravan there and
-fight beside them:
+the attackers and the place, about halfway along the road. **Its couriers can hold out for about 6 hours**: send a caravan there and
+fight beside them.
 
-- **Beat the attackers while a courier still stands**: they go on to you with whatever of the goods is still on the ground (what you
-  picked up yourselves is yours), in about half the trip's time, and **the town thanks you with 5 goodwill**.
-- **Too late, or every courier falls**: the order is lost. **About half the goods stay there for 3 days, guarded** by some of the
-  attackers, and what you take is yours. Anything you paid ahead comes back to your account.
-- **Nobody goes**: the order is lost, and the town writes that help never came.
+| What happens | What comes of it |
+| --- | --- |
+| **You beat the attackers while a courier still stands** | They go on to you with whatever of the goods is still on the ground (what you picked up yourselves is yours), in about half the trip's time. **The town thanks you with 5 goodwill** |
+| **Too late, or every courier falls** | The order is lost. **About half the goods stay there for 3 days, guarded** by some of the attackers, and what you take is yours. Anything you paid ahead comes back to your account |
+| **Nobody goes** | The order is lost, and the town writes that help never came |
 
-**Colonists you send can be hurt or killed.** Setting: **Save ambushed couriers**, on. Off, an ambushed order is simply lost.
+**Colonists you send can be hurt or killed.** Setting: **Save ambushed couriers**, on. Off, an ambushed order is lost.
 
 ### Markets that remember
 
-**Towns remember what you order.** Order most of a good a town has and, from the next day, **it says on the trade net it is short of
-it**, and **towns within 10 tiles sell that good about 10% dearer** (20% at most) for 15 days. **Order from the same town three times
-within 30 days and it counts you a regular** for 60 days: **5% off its prices**, and about once a quadrum a radio call with what it has
-for sale, where your stations reach it.
+**Towns remember what you order.**
+
+| You do | The town does |
+| --- | --- |
+| **Order most of a good a town has** | From the next day **it says on the trade net it is short of it**, and **towns within 10 tiles sell that good about 10% dearer** (20% at most) for 15 days |
+| **Order from the same town three times within 30 days** | **It counts you a regular** for 60 days: **5% off its prices**, and about once a quadrum a radio call with what it has for sale, where your stations reach it |
 
 Setting: **Markets remember**, on.
 
 ## Keeping silver at a town: credit unions
 
-**A friendly town that knows you by letter lets your colony join its credit union.** Send a caravan there with at least **50 silver**, open
-the town's page on the world map and press **Credit union**, then **Join**. **The joining share of 50 silver stays in the account until you
-leave.**
+**A friendly town that knows you by letter lets your colony join its credit union.**
+
+1. Send a caravan there with at least **50 silver**.
+2. Open the town's page on the world map and press **Credit union**, then **Join**. **The joining share of 50 silver stays in the account
+   until you leave.**
 
 - **Your caravan at the town pays silver in or takes it out.** Silver kept there is **out of your colony's wealth and out of raiders' reach**.
 - **You know your balance only as of the last statement.** The town writes after every change: **by radio within the hour** where you have
@@ -200,15 +209,14 @@ leave.**
 - **Members are paid a dividend**: 2% a year, a quarter of it each quadrum (15 days).
 - **If the town falls**, its faction's nearest town honours **half** your account, **three quarters** if the town trusted you, and opens an
   account for you there. **The rest is lost**; with no town of theirs left, all of it is.
-
 - **Pay an order ahead**: ordering goods from a town where you have an account and that **knows you well** by letter, tick **Pay from
-  your account**. The total is taken now and **the goods are free to take** in the trade window; **anything you don't take is paid back**.
+  your account**. The total is taken at once and **the goods are free to take** in the trade window; **anything you don't take is paid back**.
   You can't leave that credit union until the order is done.
 - **Send silver between your accounts**: **Transfer** on an account in the Ledger. **Fee: half a silver a tile between the towns, at least
   5.** It travels as a letter at a caravan's pace; if the other account is gone when it comes, it goes back.
 
-**The Ledger**, on the bottom bar, shows every account: totals, each balance as last heard (faint, with its date, when something changed
-since), its last 60 days on a strip, and where the silver came from. Click an account to go to its town.
+**The Ledger**, on the bottom bar, shows every account: its balance as last heard, its last 60 days and where the silver came from. Click
+an account to go to its town.
 
 Setting: **Town credit unions**, on.
 
@@ -218,65 +226,82 @@ Setting: **Town credit unions**, on.
 output is worked out from:
 
 - **Its people**, by the size of the town.
-- **Its harvest**: how well crops grew in the weather its own ground really had that quadrum, against an ordinary year there. A cold
-  spring there really was cold; toxic fallout halves it; pollution lowers it.
+- **Its harvest**: how well crops grew in the weather its own ground had that quadrum, against an ordinary year there. Toxic fallout halves
+  it; pollution lowers it. **A killing frost takes a town's crops** as the game's own frost kills yours, but only a frost worse than its
+  usual is hard on it.
 - **Its trade**: traders that reached it, your own trades with it, less traders robbed on the road.
 - **What hurt it**: strikes from the air, a change of rulers, people lost to a beaten raid, war, a nuclear strike, a neighbour fallen.
 
-That output is set against **its usual** (the average of its last two years). **Well above its usual is a boom; falling
-for two quadrums by more than a little, or well below, is hard times.** Where the growing season is too short to matter, the weather
-does not count, and a town's trade is counted over two quadrums so one caravan more or fewer changes little.
-**A killing frost takes a town's crops** as the game's own frost kills yours (each crop dies somewhere between -10 and -18 C at night), but
-**each town knows its own seasons**: the frost it has every spring is the season, so only a frost worse than usual is hard on it, and a mild
-spring is good for it. A town's times reach **its trading partners a quadrum later**, a little weaker at each step.
-Each faction's towns are summed, and the whole world's. **The world is also in hard times when towns making a fair share of all the
-world's output are**, and booming likewise, so trouble that spreads is felt everywhere. Climbing back to the usual after a disaster
-is a recovery, not a boom.
+| A town's times | When |
+| --- | --- |
+| **A boom** | Output well above **its usual** (the average of its last two years). Climbing back to the usual after a disaster is a recovery, not a boom |
+| **Hard times** | Output well below its usual, or falling for two quadrums by more than a little |
+
+- **A town's times reach its trading partners a quadrum later**, a little weaker at each step.
+- **The world is in hard times when towns making a fair share of all the world's output are**, and booming likewise.
+
+**What a town's times do:**
 
 - **Loans follow a town's times**: in hard times a town lends less, charges more and presses late payers sooner; in a boom, the reverse.
 - **A besieged town** (its people at war, struck from the air in the last ten days, and no traders through for ten) **freezes its credit
   union** until the roads open.
-- **People leave long hard times** (from Signals and Society 0.386.0): once a town has been in hard times for two quadrums, some of its people
-  leave each quadrum, more the deeper and the longer it lasts (about 2 in 100 a quadrum at a fifth below its usual, rising), at most a tenth
-  a quadrum. Most go to the nearest towns of their own faction that are doing better, and the town shrinks: its usual is then a smaller
-  town's, so it is not held in hard times for having fewer people. **When its hard times end, a quarter of those living elsewhere come home
-  each quadrum.** Your radio log says when a town you know of loses people, and when they come back.
+- **People leave long hard times.** After two quadrums of hard times, some of a town's people leave each quadrum: about 2 in 100 at a fifth
+  below its usual, more the deeper and the longer it lasts, at most a tenth. Most go to the nearest towns of their own faction that are
+  doing better. **When its hard times end, a quarter of those living elsewhere come home each quadrum.** Your radio log tells of both.
 - **A few may come to your door**: a town within reach of one of your homes, and not hostile to you, sends some of its leavers your way. Each
-  whole person comes as the game's own wanderer who asks to join, with a letter naming the town they left. **Never as a threat.** The
-  setting **People who may come to your door from hard times, a year** caps it (2; 0 for none).
-- **Crop insurance** (from Signals and Society 0.391.0): **Insure** on an account in the Ledger (with a picture of rice) insures your colony's
-  harvest at that town's credit union. Choose the cover with the slider; its text gives **the premium a quadrum**, the line (your land's
-  growing weather at **85% of its usual**), how often your land fell below it and by how much. **Each quadrum's premium is taken in advance**
-  from the account, the first when you take it, and **the cover starts next quadrum**. When a quadrum's growing weather at home falls below
-  the line, the union pays the shortfall on your cover, with a letter; **a town short of silver after a hard season pays only part**. The
-  price comes from your own land's past, worked out from the game's own weather, so there is no wait; it measures the weather, not your
-  fields, so planting less changes nothing. Drop a policy from the same button: the quadrum already paid for stays covered.
-- **Towns insure each other**: after a year of harvests, a town in ordinary or good times joins its people's pool and pays a little each
-  quadrum; a town whose harvest fails is paid from it, and recovers sooner. A pool keeps two years of premiums and hands the rest back.
-  Setting: **Crop insurance**, on.
-- **Supply contracts** (from Signals and Society 0.392.0): after a hard quadrum, **a town you have heard of may write to ask for medicine,
-  lime, fertiliser or fuel**, with how much silver's worth, **15 days** to bring it, and the price. Say yes and it is a promise in your mail;
-  say no and that is the end of it. At most three towns ask a quadrum, the nearest first. **Any goods that do the job count**: anything that
-  is medicine, lime or fertiliser for fields, fuel a chemfuel generator burns. Bring it by **a caravan's trade or gift at the town, a sale
-  by radio, or drop pods** (what visitors buy at your colony does not count). Once all of it has come, **the town pays what is left after
-  what it paid you in trade**: to your caravan there, into your account with its people, or it owes you. Half its worth helps the town
-  recover the next quadrum. **Fuel to a town at war costs 3 goodwill with each of its enemies**, said in the letter before you choose;
-  medicine and lime never do. Setting: **Supply contracts**, on.
-- **Ports and trade by sea** (from Signals and Society 0.396.0): a town by the sea or a lake is **a port**, and with Odyssey one on a bay, an
-  archipelago, a fjord and the like has **a sheltered harbour**; its card on the economy page says so. **What you trade with the skipper of
-  a ship that calls counts for her own home port**, as trade by sea, and the card says how much of its trade came by sea. **When the sea is
-  too rough for a ship to come in, her port loses half of what a trading party brings (75 silver)**, the trip sailed for nothing; a ship
-  turned back for want of a berth costs it nothing, as that is your harbour. Ports whose ships sail between them become **partners across
-  the water**, so their good and hard times reach each other by ship; no ships sail between towns yet, so for now a port's sea trade is
-  what its ships trade at your jetty.
+  comes as the game's own wanderer who asks to join, with a letter naming the town they left. **Never as a threat.** The setting **People
+  who may come to your door from hard times, a year** caps it (2; 0 for none).
 
-**The Ledger's Economy page** shows the world, each faction and every town you have heard of: its times, its figure against its usual and a
-small line. Click one to see it over the quadrums, with its booms and hard times shaded and named, and what moved it each quadrum written
-below. **You hear of a town** from the week's market report on your radio (towns near you that your radio hears), from a news letter you
-ask it for, or by trading with it. A town heard of long ago says how old its news is.
+**Crop insurance** insures your colony's harvest at a town's credit union:
 
-**The Ledger's Industry page** shows, for each town you have heard from, what it makes and lacks, its deals with other towns, and what it has put
-by for works of its own.
+1. Press **Insure** on an account in the Ledger (with a picture of rice).
+2. Choose the cover with the slider. Its text gives **the premium a quadrum**, the line (your land's growing weather at **85% of its
+   usual**), how often your land fell below it and by how much.
+
+- **Each quadrum's premium is taken in advance** from the account, the first when you take it, and **the cover starts next quadrum**.
+- **When a quadrum's growing weather at home falls below the line**, the union pays the shortfall on your cover, with a letter. **A town
+  short of silver after a hard season pays only part.**
+- **It measures the weather, not your fields**, so planting less changes nothing.
+- **Drop a policy** from the same button: the quadrum already paid for stays covered.
+- **Towns insure each other**: a town whose harvest fails is paid from its people's pool, and recovers sooner.
+- Setting: **Crop insurance**, on.
+
+**Supply contracts**: after a hard quadrum, **a town you have heard of may write to ask for medicine, lime, fertiliser or fuel**, with how
+much silver's worth, **15 days** to bring it, and the price. At most three towns ask a quadrum, the nearest first.
+
+- **Yes is a promise** in your mail. No is the end of it.
+- **Any goods that do the job count**: anything that is medicine, lime or fertiliser for fields, fuel a chemfuel generator burns.
+- **Bring it** by a caravan's trade or gift at the town, a sale by radio, or drop pods. What visitors buy at your colony does not count.
+- **Once all of it has come, the town pays what is left after what it paid you in trade**: to your caravan there, into your account with its
+  people, or it owes you. Half its worth helps the town recover the next quadrum.
+- **Fuel to a town at war costs 3 goodwill with each of its enemies**, said in the letter before you choose; medicine and lime never do.
+- Setting: **Supply contracts**, on.
+
+**Ports and trade by sea:**
+
+- **A town by the sea or a lake is a port**, and with Odyssey one on a bay, an archipelago, a fjord and the like has **a sheltered
+  harbour**. Its card on the economy page says so, and how much of its trade came by sea.
+- **What you trade with the skipper of a ship that calls counts for her own home port**, as trade by sea. No ships sail between towns yet,
+  so a port's sea trade is what its ships trade at your jetty.
+- **When the sea is too rough for a ship to come in, her port loses half of what a trading party brings (75 silver).** A ship turned back
+  for want of a berth costs it nothing, as that is your harbour.
+
+**The Ledger's pages:**
+
+- **Economy**: the world, each faction and every town you have heard of. Click one to see it over the quadrums, and what moved it.
+  **You hear of a town** from the week's market report on your radio (towns near you that your radio hears), from a news letter you ask it
+  for, or by trading with it.
+- **Industry**: for each town you have heard from, what it makes and lacks, its deals with other towns, and what it has put by for works
+  of its own.
+- **Almanac**: each year once it is over, and the year so far, named from what moved the towns most (**the Year of the Long Frost**, of the
+  Burning Roads, of Plenty, or Quiet Fields when little did). **Rename** gives a year your own name for it; leave it empty for its own
+  back. The last 20 years are kept.
+
+**At the year's end, a home whose radio hears a nearby town** hears the year read out on its radio log, and has the year's **almanac** to
+print at a radio desk, with 10 cloth or 6 wood. The almanac is a book: it goes on a shelf and is read for pleasure, and it keeps the year
+as it was printed.
+
+Settings: **A living economy**, on; **Show every town's economy**, off; **People who may come to your door from hard times, a year**, 2.
 
 ### Towns' own halls
 
@@ -300,18 +325,6 @@ With **D'thorga Industry**, a town may also open a place on its own land, where 
 - **The world has room for 40** (the setting **Places on the world map**, from 0 to 100). When that many stand, a clearly better one closes the weakest.
 - **They give their towns nothing yet**, and have no pictures on the world map yet.
 
-**The Ledger's Almanac page** tells each year once it is over (and the year so far): its name, from what moved the towns most (**the Year of
-the Long Frost**, of the Burning Roads, of Plenty, or Quiet Fields when little did), the world's good and hard quadrums, the hardest-hit and
-best-off towns, the longest boom, the factions whose times turned, and towns lost to frost, fire from the sky or conquest. A town you never
-heard from is a far-off town. **Rename** gives a year your own name for it; leave it empty for its own back. The last 20 years are kept.
-Each year has a graph of the world's output against its usual, its hard and good times shaded.
-
-**At the year's end, a home whose radio hears a nearby town** hears the year read out on its radio log, and has the year's **almanac** to
-print at a radio desk, with 10 cloth or 6 wood. The almanac is a book: it goes on a shelf and is read for pleasure, and it keeps the year
-as it was printed.
-
-Settings: **A living economy**, on; **Show every town's economy**, off; **People who may come to your door from hard times, a year**, 2.
-
 ## When a trader calls ahead
 
 **A trader caravan from a town that keeps radios calls a few hours before it arrives**, whether the storyteller sends it or you asked for it.
@@ -319,11 +332,9 @@ Settings: **A living economy**, on; **Show every town's economy**, off; **People
 
 - **Heard:** a letter asks where they should come in: an edge of the map, the edge nearest your **caravan packing spot**, or their own way.
   A choice that cannot work is greyed and says why.
-- **Your answer goes out only when a colonist sits at a working radio station**, and it must go before they arrive. The radio log shows
-  the call, who sent the answer, their reply, and where they came in.
-- **A faint call** may mean they never hear your answer: the log says "no reply heard".
+- **Your answer goes out only when a colonist sits at a working radio station**, and it must go before they arrive.
+- **A faint call** may mean they never hear your answer: the radio log says "no reply heard".
 - **Nobody heard?** The caravan tells you on arrival that it called and nobody answered.
-
 - **Goods they want:** a call may name up to three things they are looking for. **They pay up to a quarter more for those while they
   are here**, in the trade window, never more than they sell the same thing for.
 - **Help on the road:** now and then a guard is hurt or a pack animal lame. Press **We will meet you with medicine** before you answer

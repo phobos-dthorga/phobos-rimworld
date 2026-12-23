@@ -36,10 +36,10 @@
 
 | Press or select | You see |
 | --- | --- |
-| **A convoy or a repeater** | A ring for how far it reaches on level ground, and a convoy's way home, hop by hop, **the weakest in amber** |
-| **Radio** on a convoy or caravan | Each hop from the side: the hills, and **the ground that decides in orange**. **Show that ground** goes to it |
-| **Radio coverage**, then the radio at the far end | Every tile coloured by how well it would reach this place: brighter is stronger, dark red too weak, unpainted past the horizon |
-| **Radio coverage**, **Home, through repeaters** | Everywhere a call could get home from, through all your repeaters. A full repeater is marked **pink** |
+| **A convoy or a repeater** | A ring for its reach on level ground, and a convoy's way home, hop by hop, **the weakest in amber** |
+| **Radio** on a convoy or caravan | Each hop from the side, with **the ground that decides in orange**. **Show that ground** goes to it |
+| **Radio coverage**, then the radio at the far end | How well every tile would reach this place: brighter is stronger, dark red too weak, unpainted past the horizon |
+| **Radio coverage**, **Home, through repeaters** | Everywhere a call could get home from, through all your repeaters. **Pink** marks a full repeater |
 | **Radio coverage**, **Planner** | Every tile where a new repeater mast or site would itself reach home |
 
 ## Repeaters
@@ -59,18 +59,22 @@
 
 ### Talking home from a camp
 
-**Fit the dual-band radio** (12 steel, 2 components; after local radio) to a vehicle. **Any colonist's hand-held on that map then talks home through it.** On your colonies' own maps the station serves, and you do not need it.
+**Fit the dual-band radio** (12 steel, 2 components; after local radio) to a vehicle. **Any colonist's hand-held on that map then talks home through it.** Your colonies' own maps do not need it: the station serves.
 
 ## Microwave links
 
-**Two dishes aimed at each other join two of your places by a narrow beam.** A chain of them reaches as far as you care to build, and carries calls, [mail](radio-mail.md) and pictures.
+**Two dishes aimed at each other join two of your places by a narrow beam.** A chain of them reaches as far as you build it, and carries calls, [mail](radio-mail.md) and pictures.
 
 1. Research **microwave links** (after software radio).
 2. Build a **microwave dish** at each home, under open sky, with power (60 W). The **large dish** (80 W) is four times as strong each way.
 3. Press **Microwave links**, then **Aim it at...** and pick the other place. The list says how fast it would run, or what is in the way.
 4. Wait an hour.
 
-**To go further**, put dishes on a **repeater mast** (four) or a **repeater site** (eight) between them: uninstall one at home, send it with a caravan, press **Fit a microwave dish** there. It needs no power there.
+**To go further**, put dishes on a **repeater mast** (four) or a **repeater site** (eight) between them:
+
+1. Uninstall a dish at home.
+2. Send it with a caravan.
+3. Press **Fit a microwave dish** there. It needs no power there.
 
 - **One dish serves one other dish.** A place in the middle of a chain needs two.
 - **They see only to the horizon**: about 25 tiles between masts on flat ground, more from hills.
@@ -97,18 +101,20 @@ The game picks the fastest band that heavy rain does not cut. **Change band...**
 | **Laser head** (spacer research **laser links**) | Both ends of a working link | Up to 10 Gbit/s in clear air. Rain, snow, fog or smoke sends it back to its band, so it is never worse. The dishes must truly see each other. **Calls and mail do not need it** | 15 steel, 3 components, 2 advanced components; 60 W |
 <!-- end generated -->
 
-**Past the horizon, by troposcatter:** fit a set to a **large dish at each end** and aim them as usual. It reaches about **120 tiles** over flat ground. Hills weaken it and do not stop it. It is slow (1 to 6 Mbit/s: plenty for
-calls, mail and a camera) and draws **1,000 W more at each home**. A repeater site can use one; a repeater mast cannot.
+**Past the horizon, by troposcatter:** fit a set to a **large dish at each end** and aim them as usual.
+
+- It reaches about **120 tiles** over flat ground. Hills weaken it and do not stop it.
+- It is slow: 1 to 6 Mbit/s, plenty for calls, mail and a camera.
+- It draws **1,000 W more at each home**.
+- A repeater site can use one; a repeater mast cannot.
 
 ## Road cameras
 
-**See the road through a convoy's own camera, live.** Select a convoy on the world map and press **Road camera**. The vehicle needs the **remote control kit** or a [slow-scan console](#the-slow-scan-console); there is nothing more
-to fit.
+**See the road through a convoy's own camera, live.** Select a convoy on the world map and press **Road camera**. The vehicle needs the **remote control kit** or a [slow-scan console](#the-slow-scan-console).
 
 - **While home sees the road**, getting away from an ambush is **10 points likelier**, besides the 10 for a warning by radio. You need not have the window open.
 - **At a halt it serves as the slow-scan camera kit** for [advice](radio-people.md#advice-by-radio), on a clean line.
 - **While the window is open it holds its channels. Close it to free them.** Urgent calls, fights and orders to vehicles push it aside.
-- **A weak signal** makes it coarse and jerky before it goes.
 
 **It needs a clear signal and two channels at once.** The window says which way it comes, or what is missing:
 
@@ -135,8 +141,11 @@ to fit.
 
 ## Calling a loop vehicle for a load
 
-**A colonist with a hand-held calls the nearest loop vehicle with a loading grab** when they are at least **60 cells** from its drop-off with **4 or more loose stacks** it gathers round them. It finishes at its stop, comes, loads, and
-goes back to its loop. Once a day for each colonist. Setting: **Colonists call a loop vehicle for a load**, on.
+**A colonist with a hand-held calls the nearest loop vehicle with a loading grab** when they are at least **60 cells** from its drop-off with **4 or more loose stacks** it gathers round them.
+
+- It finishes at its stop, comes, loads, and goes back to its loop.
+- Once a day for each colonist.
+- Setting: **Colonists call a loop vehicle for a load**, on.
 
 ## Aircraft and boats
 
