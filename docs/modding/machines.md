@@ -312,5 +312,5 @@ builder come. A time away from the map is caught up when it returns, up to 24 ho
 
 ## What you can rely on
 
-Names a save holds are kept, as everywhere in our mods. The rest of the machine model's names **may still change before the first public
-release**, and the Framework's changelog says so under "For modders" ([stability](stability.md)).
+Names a save holds are kept, as everywhere in our mods. The rest of the machine model's names **may still change until breakdowns that follow
+use are built**, and the Framework's changelog says so under "For modders". After that they are promised, in [stability](stability.md).

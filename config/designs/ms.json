@@ -106,7 +106,7 @@
       "name": "Breakdowns follow use, not dice, for our own machines first: running days, hard use, a spread of lives, and a service before failure",
       "touches": ["src/PhobosFramework/Machines/", "src/PhobosFramework/Rules/", "record: docs/development/machine-systems.md"],
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-23", "words": "go ahead with ms-s10, but as a new session"},
       "after": ["ms-s2"],
       "rows": ["MS17-MS20"]
     }
