@@ -1,0 +1,345 @@
+# Tests that accept themselves (23 Dec 2026)
+
+**Status (23 Dec 2026):** designed; the owner answered all six cards the same day ([the answers](#the-cards)). It waits for their go, and
+for their yes to the rule's exact words. No code is changed. Slices: `config/designs/ta.json`.
+
+**The answer first.** A test row leaves the owner's list by itself in one of two ways, each with a label of its own, and neither is ever
+called "tested" or "passed":
+
+- **Accepted by proof**: every claim it makes that a machine can check was shown true by a figure or a checked result.
+- **Accepted, seen often**: it ran many times on several days with no fault noted. This is weaker, and says so.
+
+**How a thing looks, sounds and reads stays the owner's**, and is brought to them as pictures, a few at a time. A later fault takes
+either acceptance back by itself.
+
+**The limit, found by looking:** being seen often shows less than it seems ([why](#what-a-count-shows-c)). The owner knows this and
+chose it, to clear the bulk; sessions then turn those rows into proven ones over time.
+
+Labels: **[O]** the owner's words; **[A]** the agent's proposal, for the owner to revise; **[C]** read or measured here on 23 Dec 2026;
+**[I]** the agent's inference.
+
+## Read this first
+
+- **Nothing changes until the shared rule does.** "Nothing counts as tested until the owner says so" stands until slice `ta-s1` puts
+  the owner's new wording in its place ([the rule](#ta9-the-shared-rule)).
+- **"Seen often" is never called proof.** It says the code ran many times and nothing complained.
+- **"Off" figures are not faults today.** `expect` picks which notes count. Faults need a second word, `must` (TA3).
+- **The game never writes a failure that follows a success** in the same session. Until that is mended (TA5), "no fault noted" is a
+  weak statement, so `ta-s3` should come early.
+- **The tallies this builds on are in phobos-modkit 1.313.0** (slice `sp-s3.1`, pushed 23 Dec 2026).
+
+## What the owner asked [O]
+
+On card `sp-seen-log`, 23 Dec 2026: "We need to automate the checking and accepting for the bulk of it, somehow. It's grown way too big
+for me to manage the testing of everything :("
+
+## Where the list stands [C]
+
+From `python scripts/test-pass.py report --json --all`: 2,604 rows, 93 judged (85 passed, 8 in part), **2,511 waiting**. The list began on
+8 Nov 2026. Of the rows with a verdict given in D'thorga Companion, 49 were judged in November and 6 in December.
+
+| Waiting rows | Number | With expected figures on every part |
+| --- | --- | --- |
+| Seen often (10 notes, 3 days, 2 saves or things) | 402 | 44; 19 more on some parts; 339 on none |
+| Seen, but not often | 558 | 56 |
+| Evidence mapped, no note that counts yet | 1,037 | 157 |
+| No evidence mapped | 514 | none |
+
+A rough search for words of looking, listening or wording finds them in 565 of the 2,511. It is a word search, not a reading.
+
+## What a count shows [C]
+
+Two readings by the agent, against the code that writes each note. **These are one reader's judgement of small samples.**
+
+**24 of the 339 rows seen often with no figures**, drawn at random:
+
+| What the notes prove | Rows | Example |
+| --- | --- | --- |
+| Everything the row claims | 4 | 751: one hand-held worn, the rest of the stack put back |
+| Some of its claims | 15 | 482: the camp lights went off; not that the engine still starts, nor that the lights come back |
+| Nothing on its main claim, which is a look | 4 | 750: a QSL card's painted front |
+| Only that the code ran | 1 | 339: the vehicle counts as burning; the row says a sleeper wakes and a valve opens |
+
+**The 44 seen often with figures on every part** are better, but most figures cover one claim of several, or are looser than the row.
+Row 915 says goodwill rises by 2, and its figure asks for 1 or more. Row 1074 asks whether the fields "look sensible". By the
+agent's reading, only about three (119, 1046 and 1068) come near covering their whole row.
+
+**So a row accepted for being seen often is accepted for more than was shown**, in most of the first sample. The agent leaned against it
+for that reason. **The owner chose it** [O], and it does what they asked: it clears the bulk. What makes it fair is its own label, the
+spot check, and that a fault takes it back.
+
+## The design
+
+### TA1. A row is a list of claims
+
+"What passes" is prose that makes several claims. A session reads the row and the code and writes each claim as a part in
+`config/test-evidence.json`, where parts already exist. Each claim says how it is settled:
+
+| Kind | What settles it | Whose |
+| --- | --- | --- |
+| **Figure** | A number the game reads back afterwards, which must meet a bound | The machine's |
+| **Result** | A note written only after the game's own state shows the thing done; with the reason, naming the code | The machine's |
+| **Saved** | A save check in `config/checks.json` that applied to real things and found no fault | The machine's |
+| **Absence** ("no red error", "watch for X") | No error of ours from that row's code (TA5), or a figure or check that would show X | The machine's |
+| **Look, sound, words, feel** | The owner's eyes, ears and judgement | **The owner's, always** |
+
+```json
+"751": {"claims": "3f9a1c", "parts": {
+  "one is worn, the rest stay together": {"proof": "figure",
+     "evidence": [{"key": "framework.stacked-apparel-worn", "must": {"worn": "= 1", "lost": "= 0"}}]},
+  "nothing red": {"proof": "clean"},
+  "the gear tab reads well": {"owner": "words"}
+}}
+```
+
+- **`claims` is a fingerprint** of the row's "what to do" and "what passes", without its verdict sentences. When the words change, the
+  fingerprint no longer fits, and the row waits until its claims are read again.
+- **A row with no `claims` can never be accepted by proof.** It may still be accepted as seen often (TA2).
+- **A figure must be read back from the game, never the number our code has just set** [A]. "We set 2%, and noted 2%" proves nothing.
+
+### TA2. When a row is accepted
+
+**By proof**, all of these [A]:
+
+1. Its claims are written, checked by a second reader (TA7), and still fit the row's words.
+2. Every machine's claim is shown at least **3 times on 2 days**, and the row as a whole reaches the seen-often bar (10 notes, 3
+   days, 2 saves or things).
+3. Only notes from the version the row names, or newer, count. That is so today.
+4. No fault stands against it (TA4).
+
+**If the row also has an owner's claim, the machine's part is accepted and only the look is left**: "Accepted by proof but for its
+look". It leaves the main list and joins the looks (TA6).
+
+**As seen often** [O], all of these [A]:
+
+1. It reaches the seen-often bar: 10 notes, on 3 days, from 2 saves or things, with every part seen.
+2. No fault stands against it: no order rule broken, no save check's finding, no `must` missed and no error of ours from its code.
+3. **It asks for no look, sound or wording.** Until a session has read its claims, the kit goes by a word search, and a row with such a
+   word waits to be read. That search finds one in 114 of the 402 rows seen often, so **about 288 could be accepted on the first
+   day** [C, a rough search].
+
+A row accepted as seen often moves up to accepted by proof once its claims are written and shown. If reading its claims shows that its
+notes prove nothing of what it says (as with row 339), it goes back to waiting.
+
+### TA3. `must`: a figure that has to hold every time
+
+`expect` says which notes count. Row 1060 expects a preamplifier's gain above 0, and an antenna with none notes 0. That is another
+case, not a fault. **`must` is judged on every matching note, and a miss is a fault.** A note may carry both: `expect` or a case
+picks the notes, then `must` judges them.
+
+**One lead to look at now** [C]: row 894, a Yagi beam's gain noted at −16 dBi where the row says "down to about −13". Either the row's
+bound or the code is wrong.
+
+### TA4. Kept apart, and taken back
+
+- **Its own word and sentence**: `**Accepted by proof, 4 Jan 2027 (D'thorga Framework 0.870.0): 3 of 3 claims; 14 notes, 5 days.**` The test
+  list, the report, its JSON and the page each show it apart from **Passed: the owner**. It is never counted as a pass.
+- **The weaker one says what it is**: `**Accepted, seen often, 4 Jan 2027 (...): 14 notes, 5 days, no fault noted.**`
+- **The owner's verdict always stands over it**, either way.
+- **It is worked out again at every reading**, never a flag somebody set. So it cannot outlive its evidence.
+
+| What takes it back | What happens then |
+| --- | --- |
+| A `must` missed, or an order rule broken, in the accepted version or newer | Only notes from versions **newer than the fault's** count from then on, so a fix has to prove itself afresh |
+| A save check with that row finds a fault | The same |
+| An error of ours from the row's own code (TA5) | The same |
+| The row's words, its version or its evidence change | Its claims are read again, then it is judged on what counts |
+| The owner says no, or presses **Take back** | It waits for the owner's own word, and proof no longer moves it |
+
+**A row taken back is work for a session, not for the owner.** It heads the report and is listed as a session starts, with the note
+that did it. An error of ours that fits no row is listed by itself and takes back nothing.
+
+**A row whose code changed later stays accepted, and says the version it was proven on** [A]. Asking for a new proof at every change
+would send rows back and forth with each day's versions.
+
+### TA5. The game writes failures too
+
+Today a note is written once a session for each key, case and thing (`SeenInPlay.Wants` [C]), so a good first result hides a bad
+second one. Three changes in D'thorga Framework, all behind its present seen-in-play setting, so **no new setting**:
+
+- **A failed result is always written**, once a session for each key, case and thing, even after a good one.
+- **An error of ours writes a note**: the mod, its version and the method it came from. phobos-modkit's `test-pass code` already knows
+  which row's notes sit in which method.
+- **A session's start writes a note** with the versions, so "no error of ours in 5 sessions" can be said. A silent log with the
+  setting off then proves nothing, as it should.
+
+**Cost**: to catch a later failure, the bound has to be worked out at every event, not only the first. That suits things that happen now
+and then; code that runs every tick keeps to once a session unless its cost is measured. How errors are caught without slowing a log
+flood is settled when the slice is planned. Keys with `must` are never among those the game notes only a sample of (`sp-s3.6`, agreed).
+
+### TA6. What stays the owner's, made small
+
+- **A sheet of looks** [O]: one picture at a time, the row's question above it in plain words, and **Y**, **N** or **skip**
+  on the keyboard. A sound has a play button; wording is shown as text. Ten at a sitting, most consequential first.
+- **The pictures are taken by the overnight game runs**, which photograph screens already ([game runs](game-runs.md), GR3).
+- **A screen that did not change is not asked about again**: GR3 compares each with the last one accepted.
+- **Nothing else is asked.** Rows waiting for play wait silently, with no count to work down.
+
+### TA7. Guards on the machine's own word
+
+- **A second reader** [A]: the session that wrote a row's claims never confirms them. Another reads the row and the code afresh and
+  agrees or sends it back. Both names are kept with the claims.
+- **A small spot check by the owner** [O]: three accepted rows a week, at random. A "no" takes that row back, and every row accepted
+  on the same note with it. **Rows accepted as seen often are drawn first** [A], being the weaker.
+- **If the spot check goes badly, the weaker way stops** [A]: with 3 or more "no" among the last 12 rows seen often, no more are
+  accepted that way until the owner has been asked.
+- **A proof must be able to fail** [A]: for each `must`, a test feeds the tool a bad figure and sees the row taken back.
+
+### TA8. Figures and evidence without the owner
+
+**Rows seen often with no figures (339).** They may be accepted as seen often meanwhile; this turns them into proven
+ones, in order of least work:
+
+1. **44 of them already carry figures on every key noted** [C]; nobody wrote what they should be. This needs the map only.
+   (It is a different 44 from the rows that have figures.)
+2. The rest need a figure in the note itself: sessions change them in batches by area. They prove themselves as the owner plays.
+
+**Rows with no evidence (514).** Each is read once and sorted. The word search only hints at the shares: 306 speak of a window, tab,
+button or setting, 129 of a look or sound, 73 of a dev action and 23 of a copy of a save, with overlaps.
+
+| Sorted as | What a session does |
+| --- | --- |
+| The game can note it | A note with a figure or a result |
+| A save shows it | A save check |
+| Only a dev action or a copy of a save shows it | A script for the overnight runs (GR8) |
+| It is a look, a sound or words | Straight to the looks (TA6) |
+| Another row covers it, or its feature has gone | Closed, naming the row or version; never counted as accepted |
+
+**Rows mapped but never seen (1,037).** Some need rare events, some a dev action. **The overnight runs are the only way to most of
+them** [I]: GR8 does a row's dev actions on a copy of a save, with nobody at the PC. **A run may prove a row, and the
+row says it was a run** [O].
+
+**The list must stop growing faster than it shrinks**: from slice `ta-s2`, a new row comes with its claims and their evidence in the same
+commit, or the gate refuses it.
+
+### TA9. The shared rule
+
+phobos-modkit's `rules/every-session.md` says today: "**Nothing counts as tested until the owner says so**, so never claim a test the
+owner has not reported: a build, a unit test, a run on a fixture or a browser audit is never a test in the game or on screen."
+
+**Only the owner changes it.** They chose "Two words, kept apart" [O]. That card spoke only of proof, and they also chose to accept rows
+seen often, so the wording below names both. **It waits for the owner's yes to these exact words:**
+
+> **Only the owner's word makes a thing tested or passed.** A repository's test list may also **accept** a row without it, and always says
+> on what: **by proof**, when every claim a machine can check was shown true in the running game by figures or checked results; or
+> **seen often**, when it ran there many times, on several days, with no fault noted, which is weaker. Say "accepted", which of the
+> two, and the version; never "tested" or "passed". A later fault takes it back. How a thing looks, sounds, reads or feels is only
+> ever the owner's. A build, a unit test, a run on a fixture or a browser audit is never proof.
+
+The rest of the rule, that nothing is labelled "untested", stays.
+
+The same change then reaches every place that repeats the rule: this repository's `AGENTS.md` and `src/AGENTS.md`, the kit's
+`docs/test-pass.md`, `docs/checks.md` and `docs/design-progress.md`, [game runs](game-runs.md), and Companion's `docs/test-list.md`.
+
+## What the owner would see
+
+The Tests page in D'thorga Companion, in this order:
+
+| Shelf | What it asks |
+| --- | --- |
+| **Yours to look at** | A few pictures, sounds or lines: Y or N |
+| **Accepted** | Nothing but three a week as a spot check. Proven and seen often are marked apart; each row opens to its evidence, with **Take back** |
+| **Taken back** | Nothing. Says what went wrong; a session looks into it |
+| **Waiting for play** | Nothing |
+
+```mermaid
+flowchart LR
+  P[The owner plays] --> N[Notes with figures, and failures]
+  G[Game runs overnight, on a copy] --> N
+  S[Save checks] --> J
+  N --> J{Every machine's claim shown, no fault?}
+  J -->|yes| A[Accepted by proof]
+  J -->|not all, but seen often| O2[Accepted, seen often]
+  O2 -->|its claims shown| A
+  O2 -->|a later fault| T
+  J -->|not yet| W[Waiting, asks nothing]
+  A -->|a later fault, or changed words| T[Taken back: a session's work]
+  T -->|a newer version proves itself| A
+  L[Looks, sounds, words] --> O[The owner: Y or N]
+```
+
+## The design rule's questions
+
+| Question | Answer |
+| --- | --- |
+| What does it let the owner do? | Play, and let rows settle themselves; judge looks from a sheet of pictures |
+| What does it stop them doing? | Nothing: any row can still be judged, and their word stands over the proof |
+| How does it change the way they test? | They are asked only what a machine cannot see |
+| What outside notices? | Nothing in the game. The Designs page, with a count of its own beside "seen in play" [O], and sessions' starting lists |
+
+**Risk to a colony: none** [A]; notes are written behind the present setting. **The real risk is a false acceptance**: a claim missed
+when a row was read, a figure that cannot fail, or a row seen often that never did what it says. TA7 is there for that, and will not catch everything.
+
+## Slices
+
+| Slice | What | Waits for |
+| --- | --- | --- |
+| `ta-s1` | The shared rule in the owner's wording, everywhere it is stated | Their yes to the words in TA9 |
+| `ta-s2` | The kit: both ways of being accepted, taken back, claims and `must`; the gate holds new rows to claims | `ta-s1` |
+| `ta-s3` | The game writes failures, errors of ours and session starts | Agreed turns with `sp-s3.6` on `SeenInPlay.cs` |
+| `ta-s4` | Claims read for the 402 rows seen often: those with a look word first, then the 44 with figures, then the rest | `ta-s2`; its last piece `ta-s3` |
+| `ta-s5` | The Tests page's four shelves, Take back, the spot check | `ta-s2` |
+| `ta-s6` | The 514 rows with no evidence: sorted, then given notes and checks | `ta-s2`, `ta-s3` |
+| `ta-s7` | The sheet of looks, a sketch | `ta-s5`; game runs' pictures |
+| `ta-s8` | Overnight runs that prove rows (GR8), a sketch | `ta-s2`, `ta-s3` |
+| `ta-s9` | The 1,595 rows seen seldom or never yet, a sketch | What `ta-s4` teaches |
+
+`ta-s3` can start beside `ta-s1`: it changes no rule, and every day it runs gathers better evidence.
+
+**The first measure of success** is the 44 rows with figures: how many are proven once read, and how many claims were missing. If that is
+poor, stop and rethink before reading 2,000 more. **The relief comes sooner**: `ta-s2` alone clears the rows seen often.
+
+## Fitted to the other designs
+
+| Design | What it means |
+| --- | --- |
+| [Companion's own speed](companion-speed.md), `sp-s3.1` | Its session agreed, 23 Dec 2026: tallies kept for each part, mod, version and source, with days, saves and things as sets, room for a "fault" group, and the version of an order rule's breaking note. Built in phobos-modkit 1.313.0, and its files are free |
+| The same, `sp-s3.6` | The game samples three loud keys. Never one with `must`; it leaves room in `SeenInPlay.cs` for failures |
+| [Seen-in-play checks](seen-in-play-checks.md) | Its limit "a note still never passes a row" stands: notes may lead to a row being accepted, and only the owner passes one |
+| [Test automation](test-automation.md) | Its save checks and saved histories become proof as they are |
+| [Game runs](game-runs.md), GR3 and GR8 | Pictures for the looks, and runs that prove rows. GR8's "never marks a row passed" stands |
+| [Design progress](design-progress.md) | "Seen in play" is the owner's verdicts only, by card `dp-seen`; accepted rows get a count of their own beside it [O] |
+
+**What a next game needs:** its mod writing notes with figures and failures, and its own map. The kit's and Companion's parts are
+game-free.
+
+## The cards
+
+Asked and answered in conversation, 23 Dec 2026 [O], so they were never put in `config/decisions.json`. Every option as offered, the
+chosen one first.
+
+1. **What may a test row be accepted on without you?** (`ta-what-counts`)
+   - **Chosen: Also seen often with no fault.** Clears the most at once, but by the agent's sample most would be accepted for more than
+     was shown. (With figures and checked results, not instead of them.)
+   - Figures and checked results (the agent's lean).
+   - Figures only.
+2. **Which wording should the shared testing rule take?** (`ta-rule-wording`)
+   - **Chosen: Two words, kept apart** (the lean). Only the owner's word makes a thing tested or passed.
+   - Accepted counts as tested, saying which of the two it was.
+   - Keep the rule as it is; acceptance only hides rows.
+3. **How should looks, sounds and wording reach you?** (`ta-looks`)
+   - **Chosen: A sheet, ten at a time** (the lean).
+   - Taken as fine after 30 days with no complaint, under a label of its own.
+   - As now, on the Tests page.
+4. **May the game running by itself overnight, on a copy of a save, prove a test row?** (`ta-runs`)
+   - **Chosen: Yes, marked as shown by a run** (the lean).
+   - It helps, but the owner's own play must show it once.
+   - No.
+5. **How many accepted rows as a spot check?** (`ta-spot-check`)
+   - **Chosen: Three a week** (the lean).
+   - Ten a month.
+   - None.
+6. **What should an accepted row do to a slice's "seen in play" on Designs?** (`ta-slices-seen`)
+   - **Chosen: A count of its own beside it** (the lean).
+   - Count as seen.
+   - Not show at all.
+
+## Agent choices, owner to revise [A]
+
+- The bar: 3 showings on 2 days for each claim, over the present 10 notes, 3 days and 2 saves or things.
+- A row seen often with a look word waits to be read; the weaker way stops at 3 "no" in the last 12 spot checks.
+- A second session confirms each row's claims.
+- Later code changes do not take a row back; the version it was proven on is shown.
+- After a fault, only versions newer than the fault's count.
+- Rows waiting for play ask nothing and show no target.
+- The order of the slices, and stopping to rethink after the first 44.

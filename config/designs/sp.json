@@ -89,9 +89,9 @@
       "id": "sp-s3",
       "name": "More answers kept, as low as they can live: the kit first, then the host's memory, each by what it depends on",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-23", "words": "Go ahead and build sp-s3, starting with sp-s3.1 and then the rest, but I would like you to do this as a new session"},
       "after": ["sp-s1"],
-      "rows": ["SP6", "SP14", "SP15", "SP16", "SP17", "SP18"],
+      "rows": ["SP6", "SP14", "SP15", "SP16", "SP17", "SP18", "SP19"],
       "pieces": [
         {
           "id": "sp-s3.1",
@@ -142,6 +142,17 @@
             {"repository": "phobos-companion", "path": "src-tauri/src/lib.rs"},
             {"repository": "phobos-companion", "path": "src-tauri/core/src/lanes.rs"},
             {"repository": "phobos-companion", "path": "src/lib/"}
+          ]
+        },
+        {
+          "id": "sp-s3.6",
+          "name": "The game's part, at any time: notes that need only a sample are written for the first ten things of each case a session",
+          "rows": ["SP19"],
+          "touches": [
+            {"repository": "phobos-rimworld", "path": "src/PhobosFramework/Debug/"},
+            {"repository": "phobos-rimworld", "path": "src/PhobosFramework/Power/CompPhobosStandby.cs"},
+            {"repository": "phobos-rimworld", "path": "src/PhobosRadio/Services/NoiseService.cs"},
+            {"repository": "phobos-rimworld", "path": "tests/test_test_evidence.py"}
           ]
         }
       ]

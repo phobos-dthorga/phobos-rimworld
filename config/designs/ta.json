@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "ta",
+    "title": "Tests that accept themselves",
+    "records": [
+      "docs/development/accepting-tests.md"
+    ]
+  },
+  "slices": [
+    {
+      "id": "ta-s1",
+      "name": "The shared testing rule in the owner's wording, in every place that states it",
+      "state": "firm",
+      "go": "waits",
+      "rows": [
+        "TA9"
+      ],
+      "touches": [
+        {
+          "repository": "phobos-modkit",
+          "path": "rules/every-session.md"
+        },
+        {
+          "repository": "phobos-modkit",
+          "path": "rules/README.md"
+        },
+        {
+          "repository": "phobos-modkit",
+          "path": "docs/test-pass.md"
+        },
+        {
+          "repository": "phobos-modkit",
+          "path": "docs/checks.md"
+        },
+        {
+          "repository": "phobos-modkit",
+          "path": "docs/design-progress.md"
+        },
+        "AGENTS.md",
+        "src/AGENTS.md",
+        "docs/development/game-runs.md",
+        {
+          "repository": "phobos-companion",
+          "path": "docs/test-list.md"
+        }
+      ],
+      "waits": [
+        "the owner's yes to the exact words in the record's TA9"
+      ]
+    },
+    {
+      "id": "ta-s2",
+      "name": "The kit: accepted by proof or as seen often, and taken back; claims and figures that must hold; a new row comes with its claims",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "ta-s1"
+      ],
+      "rows": [
+        "TA1-TA4",
+        "TA7"
+      ],
+      "pieces": [
+        {
+          "id": "ta-s2.1",
+          "name": "Claims and must in the evidence map, with the fingerprint of the row's words and the second reader's name",
+          "rows": [
+            "TA1",
+            "TA3",
+            "TA7"
+          ],
+          "touches": [
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/testpass.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "docs/test-pass.md"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "tests/"
+            }
+          ]
+        },
+        {
+          "id": "ta-s2.2",
+          "name": "Accepted by proof, accepted as seen often, and taken back, in report, apply, brief and the JSON",
+          "rows": [
+            "TA2",
+            "TA4"
+          ],
+          "touches": [
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/testpass.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/testpass_cli.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "python/phobos_modkit/testpass_brief.py"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "docs/test-pass.md"
+            },
+            {
+              "repository": "phobos-modkit",
+              "path": "tests/"
+            }
+          ]
+        },
+        {
+          "id": "ta-s2.3",
+          "name": "The gate refuses a new row with no claims",
+          "rows": [
+            "TA8"
+          ],
+          "touches": [
+            "tests/test_test_evidence.py",
+            "config/test-evidence.json",
+            "src/AGENTS.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ta-s3",
+      "name": "The game writes failures too: a failed result always, an error of ours, and each session's start",
+      "state": "firm",
+      "go": "waits",
+      "waits": [
+        "turns agreed with piece sp-s3.6, which changes SeenInPlay.cs too"
+      ],
+      "rows": [
+        "TA5"
+      ],
+      "touches": [
+        "src/PhobosFramework/Debug/",
+        "tests/test_test_evidence.py",
+        "tests/test_seen_note_cost.py"
+      ]
+    },
+    {
+      "id": "ta-s4",
+      "name": "Claims read for the 402 rows seen often",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "ta-s2"
+      ],
+      "rows": [
+        "TA1",
+        "TA7",
+        "TA8"
+      ],
+      "pieces": [
+        {
+          "id": "ta-s4.1",
+          "name": "The rows seen often whose words speak of a look, a sound or wording: read, and their looks set apart",
+          "touches": [
+            "config/test-evidence.json",
+            "docs/development/in-game-test-pass.md"
+          ]
+        },
+        {
+          "id": "ta-s4.2",
+          "name": "The 44 rows with figures on every part; then stop and measure",
+          "touches": [
+            "config/test-evidence.json",
+            "docs/development/in-game-test-pass.md"
+          ]
+        },
+        {
+          "id": "ta-s4.3",
+          "name": "The rest, in batches by area: figures already noted first, then figures added to notes (after ta-s3)",
+          "touches": [
+            "config/test-evidence.json",
+            "docs/development/in-game-test-pass.md",
+            "src/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ta-s5",
+      "name": "The Tests page's four shelves, Take back, and the spot check",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "ta-s2"
+      ],
+      "rows": [
+        "TA4",
+        "TA7"
+      ],
+      "touches": [
+        {
+          "repository": "phobos-companion",
+          "path": "src/lib/tests/"
+        },
+        {
+          "repository": "phobos-companion",
+          "path": "src/lib/designs/"
+        },
+        {
+          "repository": "phobos-companion",
+          "path": "docs/test-list.md"
+        }
+      ]
+    },
+    {
+      "id": "ta-s6",
+      "name": "The 514 rows with no evidence: sorted by reading, then given notes and save checks",
+      "state": "firm",
+      "go": "waits",
+      "after": [
+        "ta-s2",
+        "ta-s3"
+      ],
+      "rows": [
+        "TA8"
+      ],
+      "pieces": [
+        {
+          "id": "ta-s6.1",
+          "name": "Each row read once and sorted: a note, a save check, a run, a look, or closed",
+          "touches": [
+            "config/test-evidence.json",
+            "docs/development/in-game-test-pass.md"
+          ]
+        },
+        {
+          "id": "ta-s6.2",
+          "name": "The notes and save checks, in batches by area",
+          "touches": [
+            "config/test-evidence.json",
+            "config/checks.json",
+            "src/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ta-s7",
+      "name": "The sheet of looks: pictures, sounds and wording, a few at a time",
+      "state": "sketch",
+      "after": [
+        "ta-s5"
+      ],
+      "rows": [
+        "TA6"
+      ]
+    },
+    {
+      "id": "ta-s8",
+      "name": "Overnight game runs that prove rows on a copy of a save (GR8)",
+      "state": "sketch",
+      "after": [
+        "ta-s2",
+        "ta-s3"
+      ],
+      "rows": [
+        "TA8"
+      ]
+    },
+    {
+      "id": "ta-s9",
+      "name": "The 1,595 rows seen seldom or never yet, by what the first batches taught",
+      "state": "sketch",
+      "after": [
+        "ta-s4"
+      ],
+      "rows": [
+        "TA8"
+      ]
+    }
+  ]
+}

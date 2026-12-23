@@ -6,8 +6,8 @@
 22 Dec 2026, for that piece alone; [as built](#sp1-and-sp2-as-built-companion-02080)). **Pages kept
 in memory (`sp-s2.2`) and the look for changes (`sp-s4`) are built** in Companion 0.210.0 (the owner's go by card, 22 Dec 2026;
 [as built](#sp4-sp5-and-sp13-as-built-companion-02100)). Its slices are in `config/designs/sp.json`. **`sp-s3`, more
-answers kept, is planned in five pieces** (23 Dec 2026, rows SP14 to SP18, [in full](#sp6-more-answers-kept-planned-23-dec-2026)): it waits for the
-owner's go and three cards. **The owner answered all
+answers kept, is planned in six pieces** (23 Dec 2026, rows SP14 to SP19, [in full](#sp6-more-answers-kept-planned-23-dec-2026)): its
+three cards are answered, and it has the owner's go (23 Dec 2026, all six pieces, `sp-s3.1` first, as a new session). **The owner answered all
 eleven cards on 22 Dec 2026**, each as the agent leaned ([the answers](#the-cards)). First come `sp-s1.1` (a writer in Phobos
 Scope) and `sp-s2.1` (the page rules), side by side.
 
@@ -95,12 +95,13 @@ switch today; Companion's gate has no speed or size check; reading ahead does no
 | SP3 | **The page rules** [A], which every page follows once kept pages exist: (1) **its place holds still while it is hidden**; (2) **it is asleep while hidden**; (3) **it is never let go while it holds unsaved work or a running job**. [In full](#sp3-the-page-rules) | `sp-s2.1` |
 | SP4 | **The setting, Pages kept in memory** [O]: 0, 1, 3 or 5. [In full](#sp4-pages-kept-in-memory) | `sp-s2.2` |
 | SP5 | **One "has anything changed" look** [A]: the Mods page's quick look (last commit, changed files, folder times) made general, and widened to Companion's own folders (the handoff queue, the claims file, each repository's `config/decisions.json`, screen notes), since sessions change those while Companion is open. The quiet check uses it, and any page can skip a reading when nothing moved | `sp-s4` |
-| SP6 | **More answers kept, low** [A]: in the kit where its inputs can be fingerprinted; in the host's memory for a run; on disk for the slow ones. **Changed 23 Dec 2026: only the host's answers are held to the kit that made them, never the kit's own** ([why](#two-things-this-plan-changes)). Planned as SP14 to SP18 | `sp-s3` |
+| SP6 | **More answers kept, low** [A]: in the kit where its inputs can be fingerprinted; in the host's memory for a run; on disk for the slow ones. **Changed 23 Dec 2026: only the host's answers are held to the kit that made them, never the kit's own** ([why](#two-things-this-plan-changes)). Planned as SP14 to SP19 | `sp-s3` |
 | SP14 | **The test list reads only what the game wrote since** [A] | `sp-s3.1` |
 | SP15 | **The code graph reads only the files that changed** [A] | `sp-s3.2` |
 | SP16 | **The settings an install would change are kept by the files that decide them** [A] | `sp-s3.3` |
 | SP17 | **Code guards read only the files that changed, and walk the folders once** [A] | `sp-s3.4` |
 | SP18 | **The host's part** [A]: more pages show their last answer at once, held to the kit that made it; the same question is never run twice; an unchanged one is answered from memory | `sp-s3.5` |
+| SP19 | **The game stops noting what it has shown often enough** [O], in D'thorga Framework | `sp-s3.6` |
 | SP7 | **The kit stays running** [A]: readings answered by kit workers that stay up, on one of the three forms the kit has (F4), never a fourth. **A small pool, as many as the queue's lanes**: one Python answers one at a time, and readings run side by side today (7 Dec: four together 14.9 s, one after another 33 s [C]). Each worker is restarted when the kit's files change, recycled after a while, stopped before Companion updates, and a reading falls back to a run of its own when a worker fails. **A worker keeps the reading watchdog's time limit** (Companion 0.205.0, which gives every read-only run one): past it, the worker is ended, its turn freed and another started | `sp-s5` |
 | SP8 | **Start-up** [A]: a page's script loaded when it is first opened, then quietly ahead; the manifest's key checked at most every few seconds (F6) | `sp-s6` |
 | SP9 | **Long lists** [A]: rows drawn only when in view, on pages SP1 shows slow to draw rather than slow to read | `sp-s7`, a sketch |
@@ -205,11 +206,12 @@ for pages is the fourth page rule in that repository's `AGENTS.md`.
 
 ### SP6. More answers kept (planned 23 Dec 2026)
 
-**Nothing of `sp-s3` is built.** This is its plan, for the owner's go. Everything marked [C] was read or timed on 23 Dec 2026.
+**Nothing of `sp-s3` is built.** This is its plan; the owner gave it the go on 23 Dec 2026. Everything marked [C] was read or timed on 23 Dec 2026.
 
 **The answer first:** the slow pages are slow because of **four pieces of work in the kit**, each of which reads everything again when
 a little has changed. Keeping whole answers would not help them: what they depend on changes many times an hour while sessions work
-and the game runs. So the kit keeps **the pieces an answer is made of**, and only the last piece, `sp-s3.5`, is in Companion.
+and the game runs. So the kit keeps **the pieces an answer is made of**, only `sp-s3.5` is in
+Companion, and `sp-s3.6` makes the game write less.
 
 #### What was timed [C]
 
@@ -246,10 +248,13 @@ page opened. What asked again is not found yet.
   whose read part differs, is read whole again.
 - What is kept is **the tally, not the notes**: per part, how many notes count, are off or are stale, the days, saves and things
   they were seen on, the first and last, and the few last ones the report shows. So it stays small.
-- A part's tally depends on **its own words in `config/test-evidence.json` and its row's versions**. Changing one row reads the log
-  again for that row; the others stand. Order rules keep the notes they name: 1,123 of the 996,569 [C].
-- **Three keys are 76% of all notes** [C]: `radio.machine-noise`, `framework.standby.idle` and `framework.standby.woke`. Whether the
-  game should stop writing what it has shown often enough is the card `sp-seen-log`.
+- **The tally is kept for each version of the mod** [A], with the time and version of the newest note that was off. So a row whose
+  version changes is judged again without reading the log, and the later work on accepting tests by itself can tell a fault long mended
+  from one that came after the row was accepted.
+- A part's tally depends on **its own words in `config/test-evidence.json`**. Changing one row's words reads the log again for that
+  row; the others stand. Order rules keep the notes they name: 1,123 of the 996,569 [C].
+- **Three keys are 76% of all notes** [C]: `radio.machine-noise`, `framework.standby.idle` and `framework.standby.woke`. The owner
+  chose both to read only the new lines and to write fewer [O]: SP19.
 - **Proof it is right:** the report from kept tallies and the report with nothing kept are the same, word for word, over a log cut
   at many places, a line half written, a rule changed and a log replaced.
 
@@ -284,9 +289,11 @@ page opened. What asked again is not found yet.
 
 #### SP18. The host's part (`sp-s3.5`), after the kit's pieces and its pin
 
-- **Held to the kit that made it** (F9): a kept answer is stored with the kit's fingerprint. What the page does with one from an
-  older kit is the card `sp-kept-old-kit`.
-- **More pages show their last answer at once**, by the lock kept answers already use. Which ones is the card `sp-kept-which-pages`.
+- **Held to the kit that made it** (F9): a kept answer is stored with the kit's fingerprint. One from an older kit
+  is **still shown, unless that answer's layout changed** [O]: each reading has a layout number, raised when its layout changes. A test
+  holds each reading's shape to its number, so a change without a raise is refused [A].
+- **More pages show their last answer at once**, by the lock kept answers already use. **Every
+  page that usually takes over a second** [O], by the owner's own timings (`page_times::usual`).
 - **The same question is never run twice**: a page's reading joins the same one already running or waiting for a page. Today it
   joins only one read ahead (`lanes.rs`, `Readings::page` [C]). **A reading asked after a press that changed something never joins one
   begun before it.** What asks twice on the Mods page is found first.
@@ -295,16 +302,32 @@ page opened. What asked again is not found yet.
   can see: **never one that says whether a program runs, or that goes online**. **Read again** always reads.
 - **A ceiling** on the memory these answers hold, let go oldest first, and all of them when memory runs short (SP13).
 
+#### SP19. The game stops noting what it has shown often enough (`sp-s3.6`)
+
+- **Today** [C] a note is written once a session for each key, case and thing (`SeenInPlay.Wants`). With hundreds of machines, each is
+  noted again in every session: that is the 76%.
+- **A key may be named as one that needs only a sample** [A]: each session then notes the first **ten** things of each case, and no
+  more. The three keys above are named first; ten is an authored value.
+- **What a verdict needs is kept**: every session still writes, so the days, the saves, the versions and several things are all there.
+  Only the true number of things is lost, for those keys.
+- **Never named**: a key whose rows expect figures, or that an order rule reads. A fault must not be the note that was skipped, and a
+  missing first note would look like one out of order. `tests/test_test_evidence.py` holds this: a key that gains expected figures
+  later is refused until its name is taken off the list.
+- **The 256 MB already written stay as they are**, since the owner chose to keep it all. SP14 is what makes them quick.
+- No setting of ours is added: the notes are behind the Framework's own testing setting, off by default.
+
 #### Order, and what else touches it
 
 `sp-s3.1`, `sp-s3.2`, `sp-s3.3` and `sp-s3.4` share no file and may run side by side; each stands alone and gains the gate, the sessions
-and the reports server as well as Companion. `sp-s3.5` comes last, with the new pin. By time saved for the owner: `sp-s3.1`, then
+and the reports server as well as Companion. `sp-s3.6` is phobos-rimworld's
+alone and may go at any time. `sp-s3.5` comes last, with the new pin. By time saved for the owner: `sp-s3.1`, then
 `sp-s3.3`, `sp-s3.2`, `sp-s3.4`.
 
 | Beside | What it means |
 | --- | --- |
 | `sp-s5` (the kit stays running) | Saves the start of each run, about 0.2 s of a small reading and nothing much of these four. **`sp-s3` first** is the bigger gain [A]. A worker that stays up must ask the kept answers each time, never hold its own copy |
 | `sp-s8` (the budget) | These four readings are its first figures |
+| Checking and accepting tests by itself | The owner's own words with the answer on the log [O], **taken up by a session of its own**, not here. It would read the tallies SP14 keeps, so what it needs from them is agreed before `sp-s3.1` is built |
 | Clean up | The kit's cache is already listed there. Nothing kept here is a record: deleting it only makes the next reading slow |
 
 | The four questions | Answer |
@@ -320,7 +343,7 @@ looks right**. So each piece has its proof above as a test, and each command can
 **What a next game needs:** nothing for SP14, SP17 and SP18. SP15 is per language, not per game. For SP16, one line in its
 `config/installs.json`.
 
-**Agent choices, owner to revise [A]:** the four pieces and their order; tallies rather than notes; `settingsInputs` as a repository's
+**Agent choices, owner to revise [A]:** the four pieces and their order; tallies rather than notes; ten things a session, and which keys; `settingsInputs` as a repository's
 own line; no gain promised as a figure until each piece is timed as built.
 
 ## Fitted to the other designs
@@ -482,10 +505,27 @@ it?**
 - Say its age, with a button (the agent's lean).
 - As above, but fresh after 5 minutes.
 
-### Three more, for `sp-s3` (23 Dec 2026), waiting for the owner
+### Three more, for `sp-s3`, answered 23 Dec 2026 [O]
 
-In `config/decisions.json`: `sp-seen-log` (the game's seen-in-play log of 256 MB), `sp-kept-old-kit` (a kept answer from an older tool
-kit) and `sp-kept-which-pages` (which pages show their last answer at once).
+**Your game's seen-in-play log has grown to 256 MB. What should happen to it?** (`sp-seen-log`)
+
+- **Chosen: Both.** Quick to read and slow to grow; the most work, in two repositories. The owner added: "We need to automate the
+  checking and accepting for the bulk of it, somehow. It's grown way too big for me to manage the testing of everything :("
+- Keep it all, read only the new lines (the agent's lean): Tests opens quickly and no evidence is lost; the file keeps growing.
+- The game stops noting what it has shown often enough: The file nearly stops growing; a D'thorga Framework change too.
+
+**When the tool kit has been updated since a page's last answer was kept, should Companion still show that answer while it reads
+again?** (`sp-kept-old-kit`)
+
+- **Chosen: Show it, unless that answer's layout changed** (the agent's lean). Pages stay quick after an update.
+- Never show one from an older kit: Always safe; every slow page makes you wait once after each update.
+- Always show it, as now: A page may now and then look wrong until the fresh answer lands.
+
+**Which more pages should show their last answer at once while they read again?** (`sp-kept-which-pages`)
+
+- **Chosen: Every page that usually takes over a second** (the agent's lean), judged from the owner's own page timings.
+- Every page: Quick pages would flash an old answer and locked buttons for a moment.
+- No more pages: Only the four of today.
 
 ## Agent choices, owner to revise
 

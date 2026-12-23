@@ -391,6 +391,19 @@
       ]
     },
     {
+      "id": "fa-s10",
+      "name": "How long a raid warning lasts: each source that hears raiders on foot has a most of its own",
+      "touches": ["src/PhobosFramework/Incidents/RaidHolds.cs", "src/PhobosFramework/WorldMap/RaidColumns.cs", "src/PhobosRadio/Services/RadioNews.cs", "src/PhobosRadio/Services/RadioNetwork.cs", "src/PhobosRadio/Services/TownPost.cs", "src/PhobosRadio/Services/MastListening.cs", "mods/PhobosRadioFramework/Common/Defs/Radio/Rules.xml", "record: docs/development/raid-warnings.md"],
+      "state": "firm",
+      "after": [
+        "fa-s5",
+        "fa-s9"
+      ],
+      "rows": [
+        "RH1-RH11"
+      ]
+    },
+    {
       "id": "fa-s7",
       "name": "Attacks of their own choosing, each behind its own setting, off: far sites, convoys, aircraft on the ground, air strikes",
       "state": "sketch",
