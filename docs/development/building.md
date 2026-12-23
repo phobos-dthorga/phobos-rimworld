@@ -154,14 +154,14 @@ Generated from the projects' C# source by `python scripts/doc-tables.py --write`
 | `PhobosPatches.Prowler` | 0 | 2 | 0 | 0 |
 | `PhobosPatches.RimMarket` | 1 | 0 | 0 | 0 |
 | `PhobosPatches.RimPacts` | 0 | 0 | 1 | 0 |
-| `PhobosPatches.VehicleFramework` | 5 | 0 | 0 | 0 |
+| `PhobosPatches.VehicleFramework` | 7 | 0 | 0 | 0 |
 | `PhobosPatches.VisitSettlements` | 0 | 0 | 3 | 0 |
 | `PhobosRadio` | 37 | 3 | 0 | 0 |
 | `PhobosRadio.CombatExtended` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.DeadMansSwitch` | 1 | 0 | 0 | 0 |
 | `PhobosRadio.Irbm` | 5 | 0 | 0 | 0 |
 
-324 patched methods named in attributes, 50 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
+326 patched methods named in attributes, 50 patch classes that find their target by name (`TargetMethod`), and 31 manual `.Patch(` calls, whose targets are found at run time and are not listed. Read from the source text, never from a build: a method a patch names but the game or the mod no longer has still shows here.
 
 Every HarmonyPatch attribute was read.
 
@@ -609,11 +609,13 @@ Every HarmonyPatch attribute was read.
 
 </details>
 
-<details><summary><code>PhobosPatches.VehicleFramework</code>: 5 patched methods</summary>
+<details><summary><code>PhobosPatches.VehicleFramework</code>: 7 patched methods</summary>
 
 | Patched method | Kinds | Where (in `src/PhobosPatches.VehicleFramework/`) |
 | --- | --- | --- |
+| `AerialVehicleInFlight.ExposeData` | prefix | `FlightSunkOnLoad.cs` |
 | `CompVehicleTurrets.PostExposeData` | prefix, finalizer | `TurretQueueSave.cs` |
+| `FlightNode.GetCenter` | postfix | `FlightSunkOnLoad.cs` |
 | `JobDriver_WorkVehicle.MakeNewToils` | postfix | `VehicleFrameworkPatchesMod.cs` |
 | `VehiclePawn.DeSpawn` | prefix | `VehicleFrameworkPatchesMod.cs` |
 | `VehiclePawn.TickRare` | postfix | `VehicleFrameworkPatchesMod.cs` |

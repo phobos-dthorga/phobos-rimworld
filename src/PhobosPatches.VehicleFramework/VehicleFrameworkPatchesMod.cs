@@ -22,6 +22,7 @@ public class VehicleFrameworkPatchesMod : Mod
     const string BarFeature = "Vehicle Framework's own vehicle work (repairs, upgrades) shows the game's progress bar";
     const string PictureFeature = "a turret's picture asked for while a save loads is resolved once it has loaded, not left blank (temporary)";
     const string QueueFeature = "a vehicle saved mid-burst keeps itself and its crew in the save; the burst ends on loading (temporary)";
+    const string FlightFeature = "an aircraft flying to a caravan keeps its place over a save and load, and one already pulled underground is put back (temporary)";
 
     /// <summary>Whether the turret queue's save guard applied: Vehicle Framework still saves the queue by reference (TurretQueueSavePatch).</summary>
     internal static bool TurretQueueGuardOn;
@@ -39,6 +40,7 @@ public class VehicleFrameworkPatchesMod : Mod
         report.On(BarFeature);
         report.On(PictureFeature);
         if (TurretQueueGuardOn) report.On(QueueFeature);
+        report.On(FlightFeature);
         report.Log();
     }
 }

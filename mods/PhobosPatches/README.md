@@ -15,7 +15,7 @@ Nutrient Paste Expanded**'s drippers.
 One of House D'thorga's mods (also spelt dthorga). It replaces two earlier mods, merged into it on 7 November 2026: **D'thorga
 Vehicle Patches** and **D'thorga Missile Patches** ([why](../../docs/development/mod-consolidation.md)).
 
-Version 0.66.1, built 22 December 2026 for House D'thorga. **Seen working in game:** the Vehicle Framework fires part (owner,
+Version 0.66.2, built 23 December 2026 for House D'thorga. **Seen working in game:** the Vehicle Framework fires part (owner,
 10 November 2026: the stuck fires went out), one missile strike on an earlier version (owner, 7 November 2026), the Prison Labor
 guard, drone platforms kept topped up and drones called home in time, soldiers going back to their own guns, sidearms that loop
 being stopped, mech rechargers drawing real power, and the Nice Research Tab guard.
@@ -113,7 +113,8 @@ One line each; the guide's [Patches chapter](../../docs/player-guide/patches.md)
 - **Apex Mechanoids**: its search for a mech's repair station looks at the repair stations, not at every building on the map, so a big
   base with many mechs runs a little faster (temporary).
 - **Vehicle Framework**: fires a vehicle could never put out are put out, repairs and upgrades show a progress bar, and a vehicle
-  saved mid-burst keeps itself, its crew and its cargo (temporary). **With Vanilla Expanded Framework**, a caravan with vehicles
+  saved mid-burst keeps itself, its crew and its cargo (temporary). An aircraft flying to a caravan keeps its place on the world
+  map when a save is loaded, where it used to sink into the planet (temporary). **With Vanilla Expanded Framework**, a caravan with vehicles
   can't found an outpost and lose them.
 
 **Is it working?** The parts that patch another mod's code write a load line naming what is on; where that code has changed, the

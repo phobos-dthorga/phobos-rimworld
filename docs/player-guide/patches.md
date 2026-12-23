@@ -64,7 +64,8 @@ they are safe to add or remove.
 - **Apex Mechanoids**: its search for a mech's repair station looks at the repair stations, not every building, so a big base with
   many mechs runs a little faster.
 - **Vehicle Framework**: fires a vehicle could never put out are put out within seconds; a vehicle leaving a map takes no fire with
-  it; repairs and upgrades show the game's progress bar; a vehicle saved mid-burst keeps itself, its crew and its cargo.
+  it; repairs and upgrades show the game's progress bar; a vehicle saved mid-burst keeps itself, its crew and its cargo; an
+  aircraft flying to a caravan keeps its place on the world map when a save is loaded.
 - **Vanilla Expanded Framework outposts with Vehicle Framework**: "create outpost" refuses a caravan holding a vehicle, which could
   lose them. **Leave the vehicles and come on foot.** **Refuse to found an outpost from a caravan with vehicles** turns this off.
 - **RimMarket with Vehicle Framework**: **an aircraft in flight can help an ambushed trade convoy**. Send it to the convoy and pick

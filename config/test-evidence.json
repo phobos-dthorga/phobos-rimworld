@@ -2744,6 +2744,10 @@
       "one of its guns hits a load": ["patches.ciws-parachute"],
       "the load comes down hit": [{"key": "airdrop.intercepted", "variant": "shredded"}, {"key": "airdrop.intercepted", "variant": "holed"}]
     }},
+    "3023": {"parts": {
+      "a sunk aircraft is put back as the save loads": ["patches.flight-lifted-on-load"],
+      "a flight to a caravan keeps its place over a load": ["patches.flight-aim-on-load"]
+    }},
     "95": {"parts": {"a drip stand gives burn-shock fluids": ["medical.bedside-fluids"]}},
     "535": ["vehicles.turret-follow"],
     "507": {"parts": {"a dry loop vehicle waits and carries on": ["vehicles.route-waiting"]}},

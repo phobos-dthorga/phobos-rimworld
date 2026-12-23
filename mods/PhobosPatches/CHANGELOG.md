@@ -6,6 +6,18 @@ says the owner tested it.
 
 ## [Unreleased]
 
+## [0.66.2] - 2026-12-23 - Draft
+
+The owner's report of 23 Dec 2026: the Osprey and its icon followed the screen round the world map. A fault of Vehicle Framework's, read from its public source and the owner's save PG8 (docs/development/temporary-patches.md row 34). No setting is added, removed or given a new default.
+
+### Fixed
+
+- **An aircraft flying to a caravan no longer sinks into the planet when a save is loaded.** With Vehicle Framework, an aircraft on its way to land beside a caravan, a merchant guild or anything else that moves on the world map was pulled further underground at every load, until its icon sat in the middle of the screen wherever you looked. It now keeps its place, and an aircraft already sunk is put back above where it truly was the next time the save loads.
+
+### Save compatibility
+
+- Safe mid-game. An aircraft already sunk is mended as the save loads, and stays mended once you save again.
+
 ## [0.66.1] - 2026-12-22 - Draft
 
 The owner's card mw-irbm-move of 22 Dec 2026, "Move to the fork" (docs/development/mods-without-1.7-2026-12-22.md; temporary-patches.md row 33). No setting is added, removed or given a new default.

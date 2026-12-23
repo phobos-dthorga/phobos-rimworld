@@ -12,6 +12,7 @@ still waiting to be fixed when written up here.
 | --- | --- | --- |
 | Red "Could not resolve cross-reference" errors at start-up, only when another mod is missing | Your XML names that mod's Defs | `MayRequire` on the line, or move the line into that mod |
 | The wrong text, with blank placeholders, in a letter or message | Two language entries with the same key | One key, one text; prefix every key with your mod's name |
+| After a load, a thing on the world map sits in the middle of the screen and follows the camera | Its place was worked out during `PostLoadInit` from another object's `DrawPos`, which is still (0, 0, 0) then | Read other objects at the first tick; while loading, use the tile's centre |
 | Something works until a save is loaded, then quietly forgets | A field with no `Scribe` line | Add the `Scribe` line in `ExposeData` |
 | "Collection was modified; enumeration operation may not execute" | A list changed while `foreach` went through it | Loop by index, or loop over a copy |
 | "Inspect string for ... contains empty lines" | One `AppendLine` too many | `Append`, like the lines beside it |
@@ -502,6 +503,23 @@ which other mods may change. Adding to `RotProgress` yourself skips both.
 **The fix.** Write from the simulation: the tick or step where the thing happens. Screen code only reads.
 
 **Ours:** a convoy's logbook and a place's "last visited" hour in D'thorga Framework (16 Dec 2026).
+
+## Another object's place read while the world still loads
+
+**What you see.** After a load, something on the world map sits in the middle of the screen and follows the camera, or is nowhere to be
+seen. Each load makes it worse.
+
+**Why.** While a save loads, the game runs every object's `ExposeData` in its last pass (`PostLoadInit`) first, and only then calls
+`SpawnSetup` on each world object. A caravan's drawn place (`DrawPos`) comes from a small helper that `SpawnSetup` fills in; before that it
+is (0, 0, 0), the planet's middle. Code in `PostLoadInit` that reads another object's `DrawPos` and keeps the answer keeps the planet's
+middle. The world camera always looks at the middle, so a point there is drawn at the centre of the screen from every side.
+
+**The fix.** In `PostLoadInit`, set up only what is your own. Work that reads other objects waits for the first tick. Your own
+`SpawnSetup` is not late enough: the game calls it on world objects from the end of its list, so an object made after the one you read is
+set up before it. If you must read a place while loading, use the tile's centre (`Find.WorldGrid.GetTileCenter`), which is ready.
+
+**Ours:** a fault in Vehicle Framework, patched by D'thorga Patches (23 Dec 2026): an aircraft flying to a caravan was restarted during
+`PostLoadInit` from a place mixed with the caravan's, and sank a little further into the planet at every load.
 
 ## State set only at spawn
 
