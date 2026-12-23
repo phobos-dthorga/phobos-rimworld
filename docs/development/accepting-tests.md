@@ -2,8 +2,9 @@
 
 **Status (23 Dec 2026):** **slices `ta-s1`, `ta-s2` and `ta-s3` are built** (phobos-modkit 1.315.0 and D'thorga Framework 0.877.0), on the
 owner's word of the same day: "Yes to the wording, and go ahead and start building, all as a new session though". The yes is to the exact
-words in [TA9](#ta9-the-shared-rule). [What was built, and what differs from the plan](#as-built-ta-s1-to-ta-s3). Slices `ta-s4` to `ta-s9`
-wait for a go of their own. The owner answered all six cards on the day it was designed ([the answers](#the-cards)). Slices:
+words in [TA9](#ta9-the-shared-rule). [What was built, and what differs from the plan](#as-built-ta-s1-to-ta-s3). **Pieces `ta-s4.1` and
+`ta-s4.2` are built too**: 156 rows' claims are written, and [the measure is poor](#as-built-ta-s41-and-ta-s42-and-the-measure): none
+could be proven today. `ta-s4.3` and slices `ta-s5` to `ta-s9` wait for a go of their own. The owner answered all six cards on the day it was designed ([the answers](#the-cards)). Slices:
 `config/designs/ta.json`.
 
 **The answer first.** A test row leaves the owner's list by itself in one of two ways, each with a label of its own, and neither is ever
@@ -276,6 +277,62 @@ counts and our own errors to its types, and `npx vitest run src/lib/shell/keptLa
 **How code says something went wrong**: `Seen.WantsResult(key, held, on)`, then `Seen.Result(...)`, in D'thorga Framework's own `Seen`
 classes. Other mods' `Seen` classes gain it when they first need it.
 
+## As built: `ta-s4.1` and `ta-s4.2`, and the measure
+
+On the owner's go for these two pieces only (23 Dec 2026). **The answer: reading clears the list, and proves almost nothing.** Every figure
+here was measured on the owner's own notes that evening [C].
+
+- **No row can be proven today**, even once a second reader agrees with every claim.
+- **Six come close**: 442, 604, 1106, 1265, 1452 and 1643 lack only the second reader, and then the owner's look. All six come from the
+  rows with a look word. **None of the 45 rows with figures comes close**, though they were expected to be the easiest.
+- **41 more rows are accepted as seen often**: their look word was no request for a look ("draws" a current, "heard" on the radio).
+  Two rows (1077, 1276) lost it, as they do ask for one. The total goes from 281 to 320.
+- **87 of the 128 held rows really do ask for the owner**, and now say for what: a look, a sound, words or feel.
+
+| | Held for a look word | Figures on every part | Together |
+| --- | --- | --- | --- |
+| Rows read (17 are in both) | 128 | 45 | 156 |
+| Claims for a machine | 504 | 159 | 606 |
+| Shown at least once by a note | 227 | 53 | 260 (43%) |
+| **Nothing shows them** | **240** | **98** | **304 (50%)** |
+| "No red error", which waits for watched sessions | 37 | 8 | 42 (7%) |
+| Claims for the owner | 90 | 12 | 93 |
+
+Row 282 was left out: it has figures, but the owner has already passed it.
+
+**Why the figures proved so little:**
+
+- **Most figures are our own sums, noted as we make them.** They show the code ran, not that the game took the result: "goodwill rises by 2"
+  is noted from the rule's 2, never read back from the faction. Only six rows have a figure read back, and so a `must`: 36, 1077, 1983,
+  2449, 2541 and 2707.
+- **Some could never have failed.** A note written only when a loss is 3 dB or more cannot show a smaller one (1059); the same holds for
+  119, 1193, 1195, 1259 and 1260. Their claims are marked as results, not figures.
+- **A row says four to six things, and its note shows one or two of them.**
+- **"No red error" can be shown by nobody yet**: no session has been played on Framework 0.877.0, which notes each session's start.
+- **22 of the claims shown were seen only once or twice**, and proof asks for three times on two days.
+
+| What the 304 claims need | Claims |
+| --- | --- |
+| Something read back after the change, or compared with what is true | 171 |
+| A note of its own (a refusal's reason, something going out, a setting switched off) | 86 |
+| One more thing in a note that is written now | 25 |
+| A check that finds none wrong | 15 |
+| A cost, measured | 7 |
+
+**40 rows lack evidence for one claim only.** They are the cheapest to finish. The groups in the table are sorted by the words of each `needs` [A].
+
+**Row 894 (the Yagi beam's gain) was out of date; the code is right** [C]. The row said about 7 dBi pointed and −13 behind, and the game
+noted 9 and −16. The beam as built has 7 dBi and 20 dB front to back, so −13. Its longer boom, added in Radio 0.167.0 after the row was
+written, has 9 dBi and 25 dB, so −16. The row now gives both, and its claims pick the two ends apart.
+
+**Worth knowing about the 41** [A]: "seen often" does not ask whether every claim has evidence, and each of the 41 has at least one that
+nothing shows. That is the weaker way as the owner chose it, and it still says so.
+
+**All 156 wait for a second reader**, who must be another session: it reads each row beside its code and writes `checked`.
+
+**The agent's advice** [A]: do not read the remaining rows for proof yet. Give notes to the 40 rows one claim short first, and write new
+notes to read the result back from the game. The choice is card `ta-after-measure`.
+
 ## What the owner would see
 
 The Tests page in D'thorga Companion, in this order:
@@ -322,7 +379,7 @@ when a row was read, a figure that cannot fail, or a row seen often that never d
 | `ta-s1` | The shared rule in the owner's wording, everywhere it is stated | Their yes to the words in TA9 |
 | `ta-s2` | The kit: both ways of being accepted, taken back, claims and `must`; the gate holds new rows to claims | `ta-s1` |
 | `ta-s3` | The game writes failures, errors of ours and session starts | Agreed turns with `sp-s3.6` on `SeenInPlay.cs` |
-| `ta-s4` | Claims read for the 402 rows seen often: those with a look word first, then the 44 with figures, then the rest | `ta-s2`; its last piece `ta-s3` |
+| `ta-s4` | Claims read for the 402 rows seen often: those with a look word first, then the 44 with figures (both [built](#as-built-ta-s41-and-ta-s42-and-the-measure)), then the rest | `ta-s2`; its last piece `ta-s3` and a go |
 | `ta-s5` | The Tests page's four shelves, Take back, the spot check | `ta-s2` |
 | `ta-s6` | The 514 rows with no evidence: sorted, then given notes and checks | `ta-s2`, `ta-s3` |
 | `ta-s7` | The sheet of looks, a sketch | `ta-s5`; game runs' pictures |
