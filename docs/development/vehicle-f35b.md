@@ -1,6 +1,7 @@
 # The F-35B Lightning II: our multirole jet (23 Dec 2026)
 
-**Status (23 Dec 2026):** designed, rows JT1 to JT32; nothing is built. **The owner answered her 17 cards the same day**
+**Status (23 Dec 2026):** designed, rows JT1 to JT32; nothing of her is in the game. **Her load screen exists as a private page** (slice `f35-s13`):
+[the page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy), and [what it showed](vehicle-f35b-stores.md#what-the-page-showed). **The owner answered her 17 cards the same day**
 ([the answers](#open-questions-as-cards)); seven new questions the answers raised are cards (six here, one in attack runs). This is the hub; four part records hold her weapons, her signature and
 sensors, air to air, and keeping her. Her slices are in `config/designs/f35.json`, and what is still open is on the Decisions page
 (`f35-` ids). She stands on [attack runs and sorties](aircraft-attack-runs.md), which any aircraft of ours may use.
@@ -104,7 +105,7 @@ leaves heavy along a strip and comes back light, straight down.**
 | Def | `Phobos_F35B`, label "F-35B Lightning II", in D'thorga Vehicles | [A]; the real name by the owner's rule of 18 Nov 2026 |
 | Footprint | 3 by 7 | [O] |
 | Picture | about 13 by 18 cells, at the Osprey's 1.175 cells a metre | [A], by the owner's scale for the C-27J |
-| Speed between places | 33 (about 900 km/h at the fleet's 27 km/h a point; the C-27J is 22, the Osprey 17.5) | [A] |
+| Speed between places | 900 km/h, written as `cruiseKmh` in the fleet's `AircraftCruise.xml` (12 points of flight speed at 75 km/h a point). **Corrected 23 Dec 2026**: this said 33 at 27 km/h a point, a scale the Framework has since corrected, which would have flown her at about 2,500 km/h | [A]; the scale [code: `WorldFlightSpeedRule`] |
 | Speed over a map | 14 cells a second (the C-27J: 9); 10 when circling | [O: real proportion]; the figures [A] |
 | Turn, tightest circle | 20 degrees a second; 30 cells | [A] |
 | Flight height over a map | 60 m in transit, as the fleet's; a run's own height is the run's | [A] |
@@ -185,7 +186,8 @@ Each in its part record. In one line each:
   filled and weight, roll, reach, weight on return and radar distances change at once. **It runs the real sums** [A: how]: those the Framework
   has already (the roll, the radar's reach) are carried over as they are; those not written yet (stores, signature) are worked out there from
   this record's figures, and the cases tried on the page become the tests of `StoresRule` and `SignatureRule`. The page says which figures
-  are authored. It has the keys the screen will have. Slice `f35-s13`, which waits on nothing but a go.
+  are authored. It has the keys the screen will have. Slice `f35-s13`, made 23 Dec 2026: [the page](https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy)
+  (private to the owner), its [findings and test cases](vehicle-f35b-stores.md#what-the-page-showed).
 - **JT23. What the pilot is told** [A]: in the words of the display mode (Plain, Operator, Engineer), one name for one thing on every screen
   and letter. Every warning tone has a sign to see, as every sound that warns does (slice `fx-s1`, built).
 
@@ -284,7 +286,7 @@ In `config/designs/f35.json`; each is its own session. Order and waits:
 | `f35-s10` | Art and sound | Its spending cap; cards `sl-next`, `f35-house-scheme` |
 | `f35-s11` | Fuel in the air, with the Osprey's tanker kit (JT15) | `f35-s2` |
 | `f35-s12` | Sketch: what comes after her | `f35-s3` |
-| `f35-s13` | The load screen as a private page that runs the real sums (JT31). **Numbered late, built early**: before `f35-s3` | - |
+| `f35-s13` | The load screen as a private page that runs the real sums (JT31). **Numbered late, built early**: before `f35-s3`. **Made** 23 Dec 2026 | - |
 | `f35-s14` | A nuclear bomb, behind its setting and keys (JW18, JW23 to JW28) | `f35-s3`, `ar-s2`; cards `f35-nuclear-place`, `f35-nuclear-keys`, `f35-nuclear-default` |
 | `f35-s15` | Sketch: satellite guidance reads a real navigation signal (JS13) | `f35-s5`; the navigation constellation's own record |
 
@@ -351,6 +353,8 @@ Every option offered is listed, the agent's lean in bold [A]; the last column is
 | `f35-seller` | Who sells an F-35B? | **A close ally only** · Any friendly town with an arsenal · An arms dealer | Waiting |
 | `f35-build-unlock` | What does learning to build one need? | **Research; faster with one to study** · Research alone · One of our own first | Waiting |
 | `f35-house-scheme` | Which colours is the House D'thorga template? | **The crest's** · The Dragonself's · Greys with house trim | Waiting |
+| `f35-outside-sizes` | Should what hangs outside add less to her radar cross-section? | **Smaller figures, so each store counts** · Keep them as they are | Waiting |
+| `f35-heavy-bomb` | Should she carry a 2,000 lb bomb under her wings? | **Yes, in the first batch** · Later · No | Waiting |
 
 ## Who chose what
 

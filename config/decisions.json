@@ -234,6 +234,59 @@
       "slices": [
         "f35-s10"
       ]
+    },
+    {
+      "id": "f35-outside-sizes",
+      "question": "Should what hangs outside add less to her radar cross-section?",
+      "context": "You took the authored sizes as proposed, but the record told you wrongly what they do: it said four loaded pylons show her at three quarters of a transport's distance. The load screen page shows nine tenths or more, and one bomb outside already gives seven tenths. So the first store outside costs nearly all her stealth and the rest almost nothing. Try it on the page: https://claude.ai/artifact/VWSVYCQXh7xuvAqrzU9LCy",
+      "options": [
+        {
+          "id": "smaller",
+          "label": "Smaller figures, so each store counts",
+          "detail": "A pylon 0.1 m², a store 0.06 to 0.2: one bomb outside shows her at about half a transport's distance, four at about two thirds"
+        },
+        {
+          "id": "keep",
+          "label": "Keep them as they are",
+          "detail": "Inside only, or plain to everyone: a simple, hard choice"
+        }
+      ],
+      "lean": "smaller",
+      "why": "One bomb, two or four outside become three different choices instead of one. Both sets are authored; no real figure is public",
+      "from": "docs/development/vehicle-f35b-stores.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s4"
+      ]
+    },
+    {
+      "id": "f35-heavy-bomb",
+      "question": "Should she carry a 2,000 lb bomb under her wings?",
+      "context": "On the load screen page no load is ever too heavy to leave: the heaviest is 25,165 kg against her 27,200. A 2,000 lb satellite-guided bomb, the GBU-31 (about 925 kg, not checked on a maker's page), would weigh on that choice. It is too big for her bays.",
+      "options": [
+        {
+          "id": "first",
+          "label": "Yes, in the first batch",
+          "detail": "On the inner and middle wing stations; one more store to make, draw and trade"
+        },
+        {
+          "id": "later",
+          "label": "Later",
+          "detail": "With the second batch; until then she is never too heavy to leave"
+        },
+        {
+          "id": "no",
+          "label": "No",
+          "detail": "Her weight limit stays, and never bites"
+        }
+      ],
+      "lean": "first",
+      "why": "Four of them with the rest bring her to about 27,000 kg, so a full load at last costs fuel, and it gives a reason to go loaded outside",
+      "from": "docs/development/vehicle-f35b-stores.md",
+      "asked": "2026-12-23",
+      "slices": [
+        "f35-s3"
+      ]
     }
   ]
 }
