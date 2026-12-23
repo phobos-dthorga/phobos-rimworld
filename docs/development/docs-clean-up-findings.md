@@ -1,6 +1,6 @@
 # Lines that looked wrong in the documentation clean-up of 23 Dec 2026
 
-**Status (23 Dec 2026):** a work list; no line here has been checked against the code or changed. 107 rows.
+**Status (23 Dec 2026):** a work list; checked against the code row by row since, and a row leaves when it is dealt with. 82 rows.
 
 While the pages were tightened ([the clean-up](docs-clean-up.md)), these places were noticed where a page disagrees with itself or
 with another page, or says something a reader could not follow. Each was left exactly as written.
@@ -12,7 +12,7 @@ with another page, or says something a reader could not follow. Each was left ex
 - **Pages named without a folder are chapters of `docs/player-guide/`.** Section names are as they stood before the clean-up; a
   few moved inside their page.
 
-## Player guide (65)
+## Player guide (45)
 
 | Page | Where | What looks wrong |
 | --- | --- | --- |
@@ -23,20 +23,6 @@ with another page, or says something a reader could not follow. Each was left ex
 | `trailers.md` | Upgrades; Power for the pump | The reverse-osmosis kit can draw from "the lead of the vehicle towing it", but a bowser must be unhitched to set up, and the power section gives the towing vehicle's battery to the shower trailer only |
 | `generator-set.md` | The jammer mast | The Radios row says "400 W of noise"; the section says jamming takes 800 W of output |
 | `field-kitchen.md` | Read this first | No "Tested in game" line, unlike its sister pages |
-| `radio-mail.md` | The world writes to you | "Said yes and nobody came: -3" does not say goodwill or mood |
-| `radio-mail.md` | The world writes to you; Promises | A town short of something is answered two ways with different rewards (Hand over: 7 goodwill and a fifth over worth; Send: +3 goodwill); the page does not say how they relate |
-| `radio-mail.md` | Answer a letter | "Another home needs a doctor": +3 has "for 5 days"; -3 and +1 have no length |
-| `radio-mail.md` | Answer a letter; The world writes to you | "pen friend" in one, "pen pal" in the other |
-| `radio-mail.md` | Towns write to you | Hiring vehicles: "the contracts setting at 0%" does not name the setting |
-| `radio-mail.md` | Between your own homes | **Researchers read copied schematics at work** is placed "in the settings (Data links)"; **How fast a data link runs** is placed "mod settings, Radar page, Data links" |
-| `radio-mail.md` | Which way does mail go | The satellite row lacks the gotcha's exception: satellites do not reach a home in orbit |
-| `client-states.md` | Loyalty | The Protection row says "Clients do not call yet"; "Calls for help" describes clients calling |
-| `client-states.md` | Loyalty; What you can ask | "Below 20 a client gives nothing" against "nothing at 20 or below": they differ at exactly 20 |
-| `client-states.md`, `radio-people.md` | How a war ends; Calling other factions | client-states says peace at the radio desk "comes in a later version"; radio-people lists **Ask for peace**, up to 2,000 silver, today |
-| `client-states.md` | Calls for help | "at most once a month": the game has no month; the page counts in quadrums elsewhere |
-| `client-states.md` | Taken in battle | "Without a client ... a beaten town is razed" beside "Hold it for your side, even with no client" in a world war |
-| `client-states.md` | Moving off RimPacts | "the immigration bureau" here, "Immigration office" under Works in its towns |
-| `client-states.md` | Treaties and trust | "Your trust in them" has figures, but nothing says what it changes |
 | `submarines.md` | Opening; Read this first | The first gotcha says the Fathom is set aside and not on the build menu; the next two say to research and build it. The opening never names D'thorga Submarines or the strategic submarine, though half the page is hers |
 | `submarines.md` | Her tubes | "the measuring hull" is named once and never explained |
 | `harbour.md` | The harbour board | "The sea does not slow or harm boats yet" against Passage by sea (the skipper waits out a sea above 2.5 m), Sea forecasts (a coaster caught out loses a quarter of her cargo) and Ships that call (a boat turns back) |
@@ -49,12 +35,6 @@ with another page, or says something a reader could not follow. Each was left ex
 | `patches-aircraft.md` | Sorties | The line "Read from the code, not seen in play" was taken out under the no-"untested" rule: say if it should come back |
 | `power-lines.md` | Which wire | The ELF aerial wire has "a second cable on the same poles"; the next bullet says "Only one wire fits between two tiles" |
 | `radio.md` | Gotchas; Channels, and the station's tabs | The message is **Radio: net busy** in one, **net busy** in the other |
-| `radio-hf.md`, `radar.md` | The coast station; Coasters at sea | "Ships' distress calls come later" against a coaster's Pan-Pan and Mayday heard on the marine channel |
-| `radar.md` | Silos | Both silos "throw their missile out cold, so nobody nearby is burnt", yet **Launch backblasts hurt people** applies "as to every launch" |
-| `radar.md` | Silos | Two buttons named **Keep loaded** and **Keep it loaded**, the second said to switch the first off: possibly a slip in one name |
-| `radar.md` | Settings lines | One section places its settings under "Radar, under The sky over the region"; two others say "Radio, under The sky over the region" |
-| `radar.md` | Looking back | A subsection of "Coasters at sea", but about the radar scope's history |
-| `radar.md` | Jammers you build | "a friendly or neutral town whose radios you drown ... is warned of after 6 hours" does not say who is warned |
 | `radio-convoys.md` | Calling a loop vehicle for a load | "with 4 or more loose stacks it gathers round them" reads as a broken sentence |
 | `weather.md` | The station's page | "The frost calendar (from D'thorga Framework 0.591.0)" carries a version a reader does not need |
 | `vehicle-systems.md` | Gotcha 3; When the charging fails; Headlights and work lamps | The gotcha says a parked vehicle switches lights, radios and comforts off before the battery is too low to start; later sections say "With the engine stopped nothing is switched off" and lights left on all night can flatten it |
@@ -82,7 +62,7 @@ with another page, or says something a reader could not follow. Each was left ex
 | `factory.md` | New bills | "Glitterworld medicine needs five input hoppers", but its bill lists four ingredients and the next sentence speaks of "the fourth ingredient" |
 | `factory.md` | Piped water and food poisoning | "Both options are under ... D'thorga Factory Additions", but the page names only one option |
 
-## Modder pages (23)
+## Modder pages (18)
 
 | Page | Where | What looks wrong |
 | --- | --- | --- |
@@ -94,11 +74,6 @@ with another page, or says something a reader could not follow. Each was left ex
 | `docs/vehicle-features-modding.md` | "What D'thorga Framework adds by itself" against "Rounds between places" | The table gives `CompProperties_PhobosRound` to any flying vehicle not `onlyInDrops`; the section adds "when the aircraft has a loadout" |
 | `docs/vehicle-features-modding.md` | Depot bay, Dyno bay, Service yard fuel pump | `PhobosVehicles_DepotBay` and `PhobosVehicles_FuelPump` ship in D'thorga Framework's folder, while the page warns `PhobosVehicles_...` names belong to D'thorga Vehicles |
 | `docs/vehicle-features-modding.md` | `onlyWithStockSetting` | One field name answers to two different player settings (airdrops; stock helicopters over the map) |
-| `docs/modding/medical.md` | Medical equipment | "A bedside machine's pass ... up to two" against `maxPatients` default 1 elsewhere; both are called bedside machines |
-| `docs/modding/medical.md` | Carbon monoxide half-life | 5.3 hours in one table, 5.33 in another, both "about 320 minutes" |
-| `docs/modding/medical.md` | Burns and smoke, worked case | "heads for stage 1 untreated", where every other mention names the stages |
-| `docs/modding/medical.md` | A sound while an operation is under way | The example is said to come from `Buildings_Nebuliser.xml`, but is described as the anaesthesia machine's |
-| `docs/modding/medical.md` | Safety showers | `eyewashLitres` 22.7 against "about 1.5 litres a minute for 15 minutes" (22.5) |
 | `docs/modding/mail-and-data.md` | When something goes wrong against Tapes | A worker that throws "rests until a save is loaded again"; a tapes giver that throws is "not asked again" |
 | `docs/framework-modding.md` | Radiation bursts, `falloutPattern` row | No default in brackets, unlike every other row |
 | `docs/framework-modding.md` | Standby power | "no shipped Def uses the extension yet" may have aged |

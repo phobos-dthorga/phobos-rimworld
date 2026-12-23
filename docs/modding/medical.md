@@ -78,7 +78,7 @@ flowchart TD
 
 **A worked case:** a 40-year-old with a quarter of the body burned.
 
-- **No inhalation injury**: scores 65 and heads for stage 1 untreated.
+- **No inhalation injury**: scores 65 and heads for the shock stage untreated.
 - **With an airway burn**: scores 82 and heads for the severe stage. Burns tended and in bed, it settles at compensated with the
   shock tended with industrial medicine, and at the shock stage with no medicine.
 
@@ -413,8 +413,8 @@ set](../development/archive/medical-equipment-2.md).
 | Under hyperbaric oxygen (chamber) | +30 points, up to normal | About 22 minutes | While in the chamber |
 | Hand-ventilated (resuscitator) | +30 points, up to normal | No change: it is room air | While a doctor pumps |
 
-A bedside machine's pass runs every 250 ticks: switched on, powered or fuelled and touching a bed, it treats the patients in its
-linked beds who need oxygen, worst breathing first, up to two. The treatment lapses about 10 seconds after the last pass.
+An oxygen machine's pass runs every 250 ticks: switched on, powered or fuelled and touching a bed, it treats the patients in its
+linked beds who need oxygen, worst breathing first, up to its `maxPatients` (2 unless its Def says otherwise). The treatment lapses about 10 seconds after the last pass.
 
 ### The medical rules Def
 
@@ -499,7 +499,7 @@ same clock with a carbon monoxide line in its tooltip. From `Common/Defs/Phobos/
 | Field | What it does (default) |
 | --- | --- |
 | `lingerTicks` | Ticks the condition lasts after its last refresh; a machine passes every 250 (600) |
-| `roomAirHalfLifeHours` | Carbon monoxide's half-life on room air, **for the tooltip's comparison only** (5.33, about 320 minutes: Weaver and colleagues, 2000, as cited) |
+| `roomAirHalfLifeHours` | Carbon monoxide's half-life on room air, **for the tooltip's comparison only** (5.33, about 320 minutes: Weaver and colleagues, 2000, as cited). The condition itself clears by its own [`halfLifeHoursRoofed`](#conditions-that-clear-swell-cough-or-explain-themselves), the same figure rounded to 5.3 |
 
 - **Use the hediff class `Phobos.Medical.Comps.Hediff_PhobosOnOxygen` with two stages**: the code picks the stage, the first leaving
   breathing alone and the second raising it (`minSeverity` only keeps the stages in order). It raises breathing only for a patient below
@@ -798,7 +798,7 @@ there for a patient lying down and rinses them. From `Common/Defs/Phobos/Medical
   fetching water goes any distance.
 - **Water is assumed** unless another comp on the same building supplies it (with Dubs Bad Hygiene, [Water from Dubs Bad
   Hygiene](#water-from-dubs-bad-hygiene)). A failed draw ends the rinse with a message, and the station is skipped while it looks dry.
-- The litres are the ANSI/ISEA Z358.1 figures as reported by ISHN (a drench shower 75.7 litres a minute, an eyewash about 1.5, each for
+- The litres are the ANSI/ISEA Z358.1 figures as reported by ISHN (a drench shower 75.7 litres a minute, an eyewash about 1.51, each for
   15 minutes), approximate.
 - With Dubs Bad Hygiene, we add this comp to Dubs' shower and bath bases, so every shower and bath is a safety shower too
   (`Mods/DubsBadHygiene/Patches/Phobos/Medical/Showers_DubsBadHygiene.xml`).
@@ -847,8 +847,8 @@ From `Mods/DubsBadHygiene/Patches/Phobos/Medical/SafetyShower_DubsBadHygiene.xml
 ### A sound while an operation is under way
 
 `Phobos.Medical.Comps.CompProperties_PhobosSurgerySound` loops a sound from a bed's facility while a doctor, standing beside them, works
-a bill on a patient in a bed it links to. Presentation only: the anaesthesia machine's bellows. From
-`Common/Defs/Phobos/Medical/Buildings_Nebuliser.xml`:
+a bill on a patient in a bed it links to. Presentation only: the anaesthesia machine's bellows. From its Def,
+which shares `Common/Defs/Phobos/Medical/Buildings_Nebuliser.xml` with the nebuliser:
 
 ```xml
 <li Class="Phobos.Medical.Comps.CompProperties_PhobosSurgerySound">

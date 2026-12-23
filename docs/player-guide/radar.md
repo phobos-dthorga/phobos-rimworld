@@ -93,7 +93,7 @@ Radio hears raiders much farther out: [who warns you first](help-from-other-fact
 - **A lost pilot** may ask the way. Somebody at a radio talks them home, for goodwill. **A radar that sees them makes it certain.**
 - **Two factions at war** may send missiles or an air strike at each other's towns, **never at you**. A town that is hit may ask for **5 medicine of any kind within 10 days**, as a gift.
 
-**Settings** (Radar, under The sky over the region): **Other factions' flights** (Some at first) and **Enemies of each other exchange missiles** (on).
+**Settings** (Signals and Society settings, Radar page, The sky over the region): **Other factions' flights** (Some at first) and **Enemies of each other exchange missiles** (on).
 
 ## Traders on the ground
 
@@ -126,7 +126,7 @@ know of it**:
   it does not come**, and why, when the run is back, and when it stops for good.
 - **A run between towns with a trade deal lasts as long as the deal.**
 
-**Settings** (Radio, under The sky over the region):
+**Settings** (Signals and Society settings, Radar page, The sky over the region):
 
 - **Traders on the ground**: Few at first, up to three at once.
 - **Show every trader on the ground and at sea**: off.
@@ -191,10 +191,10 @@ You hear her call on the marine channel (or see her from the shore), in a letter
 
 **If your boats were within 3 tiles, could have come, and didn't**, and she survives, her crew tell: her side thinks **10 worse** of you.
 
-**Settings** (Radio, under The sky over the region): **Coasters at sea** (Few at first: up to two at once), and **Show every trader on the
+**Settings** (Signals and Society settings, Radar page, The sky over the region): **Coasters at sea** (Few at first: up to two at once), and **Show every trader on the
 ground and at sea** (off), shared with the traders on the ground.
 
-### Looking back
+## Looking back on the scope
 
 - **A trail** behind each contact is its last three hours.
 - **The slider below the scope winds the sky back, up to a day.** The world map shows the same moment.
@@ -286,9 +286,9 @@ an enemy's scout over your zone. Tribal and medieval factions never do. **Whoeve
 
 - **Both are in the Radio menu, hold one missile each, and need power and the open sky.** Craft their missiles at the fabrication
   bench. Both throw their missile out cold, so nobody nearby is burnt.
-- **Choose what each silo keeps loaded** with its **Keep loaded** button: haulers bring that missile whenever the silo is empty.
-  **Keep it loaded** switches that off; **Take the missile out** sets it down beside the silo.
-- **Launch smoke** and **Launch backblasts hurt people** (D'thorga Framework, General page) apply as to every launch.
+- **Two buttons**: **Keep loaded: ...** picks which missile, and **Keep it loaded** is the switch: while on, haulers bring that one whenever
+  the silo is empty. **Take the missile out** sets it down beside the silo.
+- **Launch smoke** (D'thorga Framework, General page) applies as to every launch. **Launch backblasts hurt people** does not: these have none.
 
 **To strike:**
 
@@ -451,7 +451,7 @@ Your own things, places you have a map on and quest sites always show.
 - **Each starts on standby**, silent and drawing a tenth of its power.
 - **It heats while it sends.** At its limit it stops to cool, and starts again by itself. The light models last longer.
 - **Allies take offence.** A friendly or neutral town whose radios you drown (its nearby radios within about a tile, its shortwave much
-  further) is warned of after 6 hours; then its faction thinks less of you, a point every 6 hours, never below zero.
+  further) writes to you, and a message warns you, after 6 hours; then its faction thinks less of you, a point every 6 hours, never below zero.
 
 **The console**: press **Open console** on the desk. It shows every band (your stations as green peaks, each jammer as a red bar, amber
 for allied towns drowned), a **waterfall** of the band you pick, your jammers, and **who is drowned**.

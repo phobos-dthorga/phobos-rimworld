@@ -8,7 +8,7 @@
 ## Read this first (gotchas)
 
 - **Mail needs a way between the two places**: data radio, a satellite, microwave, HF or a power line. The window picks the soonest and says how long it takes.
-- **From a home in orbit**, mail goes by **data radio** only, to towns and homes in sight below (about 3,400 km of ground across) and on through any place holding your mail. With **Enemies may read plain mail** on, any enemy town below can hear its plain reports.
+- **From a home in orbit**, mail goes by **data radio** to towns and homes in sight below (about 3,400 km of ground across), or by a **mail satellite** while it is in view, and on through any place holding your mail. **HF does not reach it.** With **Enemies may read plain mail** on, any enemy town below can hear its plain reports.
 - **Ordinary mail is quiet**: one alert, and an amber lamp on your stations. **Care** and **Machines** letters show only as the number on their folder. The colony's own **Reports** come as a line at the top of the screen.
 - **Your calls come first.** On a busy desk mail is slow. The **radio terminal**, with four channels, is the better home for it.
 - **What a satellite or a far mailbox holds is lost** if it fails or is destroyed.
@@ -75,7 +75,7 @@
 | A town's news | **Good wishes**. **Ask after** each neighbour it names asks that town for its own news |
 | A town's answer to your letter | **Write on** |
 | A letter from another of your homes | **Good news** |
-| Another home needs a doctor | **Send our doctor**: your best doctor here (Medicine 6 or more) goes until everyone there is well. Their mood: +3 for 5 days where someone dear is there, -3 where someone dear stays behind, +1 otherwise. The caravan window opens with them chosen; **nothing leaves until you send it**. **Not now** answers it too |
+| Another home needs a doctor | **Send our doctor**: your best doctor here (Medicine 6 or more) goes until everyone there is well. Their mood, for 5 days: +3 where someone dear is there, -3 where someone dear stays behind, +1 otherwise. The caravan window opens with them chosen; **nothing leaves until you send it**. **Not now** answers it too |
 | A town's prices | **Hold this for us**: its prices are 3% kinder for you for 10 days, until your caravan comes. One hold at a time with each town |
 | A lesson from another home | **Thank the teacher**: +3 mood for 5 days for whoever recorded it |
 | A counsellor's answer | **Tell them how it went**: the two trust each other more, and the counsellor's next answer is better |
@@ -116,6 +116,7 @@ Its parts: **Its land**, **On the air**, **What it saves for**, **With us**, **I
 | **Promise a visit**, to a letter from another home | Somebody from here within 15 days | Anybody who was here then stands there |
 
 - **At one of your homes**: a promise read out, +2 mood. Kept, +5 for 5 days. **Broken, -4 for 5 days.**
+- **A shortage in a town's news is not a request.** You offer, for +3 goodwill. A town that [writes asking for something](#the-world-writes-to-you) pays a fifth over its worth and gives 7.
 - **Broken, the town or home trusts you a stage less.** With **Promises by mail can be broken** off (D'thorga Framework's settings, Mail), a promise whose day passes only ends.
 - **A town keeps its word too.** Keep a promise of goods to a town that knows you (familiar or closer) and it promises **100 silver within 10 days**, by drop pod beside your station. Your people are let down if it does not come: a town that falls, turns on you or stops talking breaks it, and now and then one cannot pay.
 - **Not now**, to another home's report: -1 mood for 2 days there, and no promise to break later.
@@ -142,7 +143,7 @@ Its parts: **Its land**, **On the air**, **What it saves for**, **With us**, **I
 | A notice: **somebody missing**, **goods lost on the road** or **outlaws wanted** | Friendly, within 20 tiles of a home. Every 8 days at most | **We will look** makes it one of the game's own quests (a downed refugee, an item stash or a bandit camp). **If it ends well, +5 goodwill** |
 | Its doctor asks yours for advice | Friendly, within 30 tiles of a home, and your best doctor knows **at least 3 levels more** of Medicine. Every 12 days at most | **Send our advice**: your doctor **learns 800 Medicine experience**, and the reply shows the patient's chance. **3 to 6 days later** the town writes how they fared: **if they lived, 4 goodwill**; if not, nothing lost |
 | It asks for its people back | 1 to 10 days after you beat its raid, while you hold any of them prisoner. Needs D'thorga Framework's setting **A beaten raid weakens the town it came from** (on by default) | You answer by doing, not by letter. **For silver**: they walk out, and the town sends **half their worth** by drop pod. **For goodwill**: **4 goodwill each, 15 at most**, beside what setting a prisoner free brings. **One for one**, only when that faction holds one of yours: theirs walk out and **yours comes home** |
-| It would hire your vehicles: a load of chemfuel, water or stone, spare parts, or hours of work on site | Friendly, within 32 tiles of a home. Every 10 days at most. **Never without a vehicle that can do the work**, or with the contracts setting at 0% | **Yes** takes the work, as accepting it in the Quests tab would, and the pay is shown there. **No** costs nothing |
+| It would hire your vehicles: a load of chemfuel, water or stone, spare parts, or hours of work on site | Friendly, within 32 tiles of a home. Every 10 days at most. **Never without a vehicle that can do the work**, or with **How often settlements offer contracts** at **never** (Vehicle Systems settings, Cabs, camps and caravans) | **Yes** takes the work, as accepting it in the Quests tab would, and the pay is shown there. **No** costs nothing |
 | A city or large town offers to teach one of yours a trade (crafting, construction, medicine, cooking, plants, intellectual or artistic) | It knows you. At most every 60 days | **We will send someone** promises a caravan there within **20 days**. **Each day a caravan of yours stays at the town**, its colonist keenest on that trade (the least able first) learns it, for up to **15 days**. Nobody coming breaks the promise |
 | A village asks to send a youngster to learn here | The same | **Yes, send them** brings friendly visitors from the village, and **+6 goodwill** |
 | Your jammers drown its radios | Friendly, and it talks by radio. It writes to your home nearest it | See the three answers below |
@@ -223,8 +224,8 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 | **A town** | News, thanks, a new leader | Send good wishes: a little goodwill |
 | **A town, after a raid on you** | Are you alive? | Say so: 2 goodwill |
 | **A town** | It needs something, and pays a fifth over its worth | **Load a caravan**, then **Hand over** there: 7 goodwill. A gift by pod counts too, unpaid |
-| **A town** | Come to our feast or fair, 11 to 16 days off | Have a caravan there that day: 8 goodwill and a good mood. **We will come** is a promise in your ledger. **Said yes and nobody came: -3** |
-| **A pen pal's town, when they die** | Come to the funeral, 3 to 6 days off | Have a caravan there that day: 6 goodwill and a small lift in mood. **We will come** is a promise, as above |
+| **A town** | Come to our feast or fair, 11 to 16 days off | Have a caravan there that day: 8 goodwill and a good mood. **We will come** is a promise in your ledger. **Said yes and nobody came: -3 goodwill**, and a broken promise |
+| **A pen friend's town, when they die** | Come to the funeral, 3 to 6 days off | Have a caravan there that day: 6 goodwill and a small lift in mood. **We will come** is a promise, as above |
 | **A town** | It has fallen out with another | Stand by it, urge peace, or stay out |
 | **Somebody you healed, let go or traded with** | What became of them. Perhaps a present, or: may I come and live with you? | **Yes** brings that very person. **Who is ...?** shows what they can do |
 | **A colonist's family** | A letter to them | Nothing. They are glad |
@@ -364,7 +365,7 @@ Press **Ask**, pick a town, tick what you want, then **Ask for what is ticked**.
 - **Lessons are read at work too**: whoever does a work that uses the lesson's skill (Cooking for a cooking lesson; Crafting, Smithing and Tailoring for a crafting one) reads it first, **one sitting of up to about an hour and a half a day**. The task is **Read up on** that work, in each work's list. An Intellectual lesson is read at a research bench. A lesson in a skill no work uses is read for fun only.
 - **The teacher can record that skill again** after gaining a level.
 
-**Copied schematics are read for fun only**, unless you turn on **Researchers read copied schematics at work** in the settings (Data links). Then a researcher reads one at a bench, but only while a project it helps is the research in hand.
+**Copied schematics are read for fun only**, unless you turn on **Researchers read copied schematics at work** (mod settings, Radar page, Data links). Then a researcher reads one at a bench, but only while a project it helps is the research in hand.
 
 **Drawings**: right-click with **Crafting or Construction 8 or more**, and pick **Draw up a masterwork...** Each masterwork or legendary piece can be drawn once, ever, works of art aside. **They do nothing where they were drawn.** At another home, whoever next makes such a piece has its quality **rolled twice and the better kept**.
 

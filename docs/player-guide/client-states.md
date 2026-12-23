@@ -54,7 +54,7 @@ game always does.
 - **Hand on**, on the client's page, gives a town to another of your clients once your people have left it.
 - **In a world war of ours, with your colony on a side**, the letter also offers **Hold it for** your side, even with no client: see
   [A world war](#a-world-war).
-- **Without a client, or with RimPacts installed**, a beaten town is razed as the game always does.
+- **With no client and no side to hold it for, or with RimPacts installed**, a beaten town is razed as the game always does.
 - **A town your colony razes lowers every client's loyalty for two years.**
 
 ## Loyalty
@@ -62,7 +62,7 @@ game always does.
 **One figure from 0 to 100, summed each day from what really happened.** The client's page shows each part, with the reason on hover, and a
 graph with a point each quadrum.
 
-- **Below 20 a client gives nothing.**
+- **At 20 or below a client gives nothing.**
 - **Breaking away is not in yet**: a disloyal client stays your client.
 
 | Part | What moves it |
@@ -73,7 +73,7 @@ graph with a point each quadrum.
 | Kinship | Your colony's beliefs as its own (**+10**), and **+1** for each point of a governor's Social skill |
 | Your name | Its goodwill towards you (**+0.15** a point), and **−5** for each town you razed in two years (**−20** at most) |
 | Old ties | **+3** a year since it was founded, **+15** at most |
-| Protection | Calls for help answered or ignored. Clients do not call yet |
+| Protection | [Calls for help](#calls-for-help) in the last two years: **+6** for each answered, **−10** for each ignored |
 
 ## What you can ask
 
@@ -144,7 +144,7 @@ the new client's year.
 | It calls when | It asks for |
 | --- | --- |
 | **Struck in the war in the air** (factions at war firing missiles) | Medicine: a twentieth of its people's number, 3 at least. This takes the place of the plea a town of another faction makes |
-| **Hard times**, by the economy's verdict | 5 days' food for its people, at most once a month |
+| **Hard times**, by the economy's verdict | 5 days' food for its people, at most every 30 days for each town |
 
 You hear at once if your radio reaches the client; otherwise its rider brings the word, and some of the 15 days are gone.
 
@@ -292,7 +292,13 @@ Each quadrum, after the fronts move, each side of a war between two other factio
 - They are at **truce for 60 days** (a year): no war begins between them until it ends.
 - You hear of it in a **war news** notice, the radio log and the gazette ("Peace on the border").
 
-**Gotcha:** your colony's own wars do not end this way. You make peace at the radio desk, which comes in a later version.
+**Gotcha:** your colony's own wars do not end this way. On the Ledger's **Client states** page, press **Your colony's wars**, then **Ask for
+peace**. The word goes from a radio desk that reaches them, or by a courier.
+
+- **They accept once the war's score is 30 or more either way, or once they are worn out**, never by chance. At +30 they offer it themselves.
+- **At +30 or more** they pay you, and the towns you hold are yours to place. **At -30 or less** you give yours back and pay them. Between, every
+  town goes back.
+- **A faction only hostile to you**, with no war on that list, is asked [by radio](radio-people.md#calling-other-factions), for silver.
 
 ### The window
 
@@ -354,7 +360,7 @@ until it no longer counts at all.
 | A gift or help | +2, once a day at most |
 | You declared war on them | -15 |
 
-Your trust in them is kept the same way, from what they do to you: a raid on your colony -10, another attack -8, a war they declare -15, a treaty they break -30, a promise of theirs kept +3 or broken -6.
+**Your trust in them** is a record for you to read: nothing is decided by it. It is kept the same way, from what they do to you: a raid on your colony -10, another attack -8, a war they declare -15, a treaty they break -30, a promise of theirs kept +3 or broken -6.
 
 **A treaty ending.**
 
@@ -448,7 +454,7 @@ land in its own colour. Sites, camps and caravans hold none.
 | What the look lists | What becomes of it |
 | --- | --- |
 | **Your client state** | A client state of ours at the same tier, with its towns and its governor |
-| **Its works** | Barracks and the immigration bureau become ours in one town for each level, the largest towns first. The fortress, the arsenal and the labour office have no form of ours: the silver they cost comes back to you |
+| **Its works** | RimPacts' barracks and immigration bureau become our barracks and **immigration office**, in one town for each level, the largest towns first. The fortress, the arsenal and the labour office have no form of ours: the silver they cost comes back to you |
 | **Wars, truces and alliances** | As they stand |
 | **Your treaties** | Kept as a record, with when each ends. They do nothing in ours: sign them again as treaties of ours ([Treaties and trust](#treaties-and-trust)); goodwill and allies stay as they are |
 | **The World War** | Its two sides, your side and the towns occupied. When you move, you choose to keep it going or end it |
@@ -463,4 +469,4 @@ land in its own colour. Sites, camps and caravans hold none.
 
 ## What is coming
 
-Fronts and tension read from territory, peace made at the radio desk, towns that ask to join, breaking away and independence are designed in [the client states record](../development/client-states-wars-diplomacy.md), each built in turn.
+Fronts and tension read from territory, towns that ask to join, breaking away and independence are designed in [the client states record](../development/client-states-wars-diplomacy.md), each built in turn.

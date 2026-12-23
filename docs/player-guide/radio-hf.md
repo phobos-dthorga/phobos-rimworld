@@ -130,7 +130,7 @@ beacons heard**.
   also comes down from the sky, farther away.
 - **It sends your sea forecast to the ports nearby, every 4 hours**, reading as far ahead as your best harbour board
   ([the harbour](harbour.md#sea-forecasts-for-the-ports)). With only the chalkboard it sends nothing.
-- Ships' distress calls come later.
+- **No distress calls come on these two.** A [coaster in trouble](radar.md#coasters-at-sea) calls on the marine channel (VHF).
 - 518 kHz has no row on the HF bands board.
 
 ## HF in a vehicle
