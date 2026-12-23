@@ -295,6 +295,8 @@ public static class FlightGizmos
             };
             if (flight.TakeOffRefusal() is { } refused) takeOff.Disable(refused);
             yield return takeOff;
+            // Framework 0.876.0 (AR1): her run buttons are shown on the ground too, greyed with the reason.
+            foreach (Gizmo gizmo in RunGizmos(flight)) yield return gizmo;
             yield break;
         }
         var flyTo = new Command_Action
@@ -341,6 +343,7 @@ public static class FlightGizmos
 
         foreach (Gizmo gizmo in LineGizmos(flight)) yield return gizmo;
         foreach (Gizmo gizmo in AirdropGizmos(flight)) yield return gizmo;
+        foreach (Gizmo gizmo in RunGizmos(flight)) yield return gizmo;
         // Framework 0.329.0: a fire-fighting tank's water drop pass, with the helicopter bucket's picture: the same act, water on a fire.
         if (flight.CanWaterPass)
         {
@@ -375,6 +378,60 @@ public static class FlightGizmos
         };
         if (flight.LandRefusal() is { } landRefused) land.Disable(landRefused);
         yield return land;
+    }
+
+    /// <summary>
+    /// Attack runs (Framework 0.876.0; docs/development/aircraft-attack-runs.md, AR1): one button for each weapon that takes a run, shown on
+    /// the ground too, greyed with its reason; Break off while a run is ordered; and the line's density and whether she comes round again.
+    /// Nothing is shown on an aircraft with no such weapon.
+    /// </summary>
+    static IEnumerable<Gizmo> RunGizmos(CompPhobosFlight flight)
+    {
+        VehiclePawn vehicle = flight.Vehicle;
+        NamedArgument who = vehicle.LabelShort.Named("VEHICLE");
+        bool any = false;
+        foreach (RunWeapon weapon in AttackRunWeapons.Of(flight))
+        {
+            any = true;
+            string key = weapon.Key;
+            var runButton = new Command_Action
+            {
+                defaultLabel = "PhobosAttackRun_Button".Translate(weapon.Label.CapitalizeFirst().Named("WEAPON")),
+                defaultDesc = "PhobosAttackRun_ButtonDesc".Translate(who, weapon.Kind.label.Named("KIND"), weapon.Label.Named("WEAPON"),
+                    weapon.Rounds.Named("ROUNDS"), weapon.Kind.roundsAPass.Named("PASS")),
+                icon = weapon.Icon,
+                action = () => AttackRunTargeter.Begin(flight, key),
+                onHover = () => AttackRunView.Example(flight, key),
+            };
+            if (flight.RunRefusal(weapon) is { } refused) runButton.Disable(refused);
+            yield return runButton;
+        }
+        if (!any) yield break;
+        if (flight.Run != null)
+        {
+            yield return new Command_Action
+            {
+                defaultLabel = "PhobosAttackRun_BreakOff".Translate(),
+                defaultDesc = "PhobosAttackRun_BreakOffDesc".Translate(who),
+                icon = Icon("BreakOff"),
+                action = flight.BreakOff,
+            };
+        }
+        string density = flight.RunDense ? "PhobosAttackRun_Dense".Translate().Resolve() : "PhobosAttackRun_Thin".Translate().Resolve();
+        string repeat = flight.RunAgain ? "PhobosAttackRun_Again".Translate().Resolve() : "PhobosAttackRun_Once".Translate().Resolve();
+        yield return new Command_Action
+        {
+            defaultLabel = "PhobosAttackRun_Settings".Translate(density.Named("DENSITY"), repeat.Named("REPEAT")),
+            defaultDesc = "PhobosAttackRun_SettingsDesc".Translate(who),
+            icon = Icon("RunSettings"),
+            action = () => Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>
+            {
+                new("PhobosAttackRun_OptionDense".Translate(), () => flight.SetRunDense(true)),
+                new("PhobosAttackRun_OptionThin".Translate(), () => flight.SetRunDense(false)),
+                new("PhobosAttackRun_OptionOnce".Translate(), () => flight.SetRunAgain(false)),
+                new("PhobosAttackRun_OptionAgain".Translate(), () => flight.SetRunAgain(true)),
+            })),
+        };
     }
 
     /// <summary>Parachute drops (Framework 0.288.0; docs/development/airdrop.md): shown only on an aircraft that can drop. A drop pass over a

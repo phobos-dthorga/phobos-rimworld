@@ -1258,6 +1258,24 @@ public sealed class Powertrain
     /// <summary>The factor the last look carried a flight mod's own on-map rate by (derived, never saved; the seen-in-play note reads it).</summary>
     double flatRateFactor = 1;
 
+    /// <summary>
+    /// The fuel a second its engines burn on a map in a named phase of its flight profile (Framework 0.876.0, for an attack run's fuel check):
+    /// by the phase's authored demand, as <see cref="OweFuel"/> charges. Vehicle Framework's own rate where the engines' burn does not follow the model, the
+    /// phase is not the profile's, or a flight mod's rate cannot be read.
+    /// </summary>
+    public double MapFuelPerSecond(VehiclePawn vehicle, string? phase)
+    {
+        if (vehicle.CompFueledTravel is not { } fuel) return 0;
+        double plain = fuel.ConsumptionRatePerTickRaw * 60.0;
+        if (!AircraftFuelFollows || Profile?.Phase(phase) is not { demand: > 0 } spec) return plain;
+        double perTick = MapFuelPerTick(vehicle, fuel);
+        FlightPhaseSpec? reference = Profile.Phase(Profile.mapFuelPhase.NullOrEmpty() ? Profile.worldFuelPhase : Profile.mapFuelPhase);
+        if (double.IsNaN(perTick) || reference == null || reference.demand <= 0) return plain;
+        // An estimate, by the phase's authored demand: what the engines really ask moves with her weight and the air.
+        double demand = spec.demand;
+        return perTick * 60.0 * TurbineModel.FuelShare(Spec.IdleFuelShare, demand, reference.demand, MaxFuelDemand, WearFuel);
+    }
+
     /// <summary>The fuel the flight framework itself burns each tick while flying on a map (the author's on-map rate), or Vehicle
     /// Framework's own for an aircraft with none; NaN when the profile names a place for it that cannot be read.</summary>
     double MapFuelPerTick(VehiclePawn vehicle, CompFueledTravel fuel)

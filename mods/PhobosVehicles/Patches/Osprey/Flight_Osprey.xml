@@ -154,6 +154,8 @@
         <li><phase>Hover</phase><label>hovering</label><hover>true</hover></li>
         <!-- The figure the on-map fuel rate stands for: the forward demand at its heaviest in sea-level air at 15 C (1.055 x 0.6). -->
         <li><phase>Forward</phase><label>flying over the map</label><demand>0.63</demand><forwardFlight>true</forwardFlight></li>
+        <!-- An attack run (Vehicles 0.173.0; Framework's attack run kit): low and fast along a line, near the top of what its engines give for long [A]. -->
+        <li><phase>AttackRun</phase><label>on an attack run</label><demand>0.85</demand></li>
         <li><phase>WorldFlight</phase><label>cruising as an aeroplane</label><demand>0.6</demand></li>
         <!-- A take-off roll runs the engines flat out; a rolling landing asks less as it slows (both authored). -->
         <li><phase>TakeoffRoll</phase><label>rolling to take off</label><demand>1.0</demand></li>

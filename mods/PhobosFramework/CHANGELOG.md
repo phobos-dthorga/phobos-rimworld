@@ -4,6 +4,43 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.876.0] - 2026-12-23 - Draft
+
+Attack runs for any aircraft of ours (slice ar-s1, AR1 to AR19; docs/development/aircraft-attack-runs.md), on the owner's go of 23 Dec 2026. Inspired by
+potemkinvillager's aircraft; the code, pictures and words are our own. The run's figures, the four button pictures and the words players read are the agent's, for
+the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **An aircraft with a gun that points ahead can fly an attack run**: press Run: and the weapon's name, lay a line on the map, and it joins the line, flies it
+  low and straight, fires down it and turns away. No aircraft of ours carries such a gun yet; in dev mode, "Aircraft: fit a practice gun for attack runs" fits one.
+- **What is drawn is what is hit**: the way in, where the guns open, each cell the rounds land on, and the run-out, before you order it and until it is over.
+  Walls and roofs take rounds, and the cells behind a wall are out of reach from that side.
+- **Your own people and buildings on the line are outlined and counted.** The press gives the order: nothing asks again, and the aircraft never holds fire for them.
+- **Lay the line by mouse or by keys**: press and drag to point it, or use the arrows, the rotate keys and Enter. Shift and a press lays it on a target, which it
+  then follows until the last turn.
+- **Near the map's edge it turns in from outside**, where nobody on the map can shoot at it.
+- **Runs: chooses short and dense or long and thin, and once or again until empty.** Break off, any other order, low fuel or an empty gun ends a run.
+- **Show attack runs**, among the view toggles at the bottom right, hides the drawn runs. It is not saved.
+
+### Changed
+
+- **A run burns more fuel than flying about**, and is refused when there is too little for it and for what the aircraft keeps back.
+
+### For modders
+
+- **PhobosAttackRunKindDef is a kind of run**: its lead-in, run-out, height, speed, firing limits, rounds a pass and fuel phase. PhobosAttackRun_GunLine is the first.
+- **A fixed turret with PhobosAttackRunExtension gets a run button**, on any aircraft that flies by our own flight. Its flight profile needs the kind's fuel phase, AttackRun.
+- **Powertrain.MapFuelPerSecond gives what a phase would burn**, before it is flown.
+
+### Save compatibility
+
+- Safe to update mid-game. A run being flown is saved; going back to an older version in the middle of one drops it, and the aircraft flies on.
+
+### Compatibility and limits
+
+- With Combat Extended the rounds are its own, flown from the aircraft; without it they land where drawn. Either way they land in the drawn cells.
+- A run is flown only over a map, never on the world map, and never under a mountain roof.
 ## [0.875.0] - 2026-12-23 - Draft
 
 What towns need to choose a place on their own land in D'thorga Industry (slice wi-s4.4; docs/development/world-industry-slice-4.md, piece 4), on the owner's go of

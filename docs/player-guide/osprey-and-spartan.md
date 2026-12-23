@@ -56,6 +56,34 @@ and **Land here** touches down and rolls on 20 cells. Heavier still, the button 
 trips wear a new engine right down. Rolling halves it, and the **inlet barrier** stops most of it. Over **dry grass or bushes** its
 exhaust may start a fire. **Floors, rock, wet ground and snow cost nothing.**
 
+### Attack runs
+
+An aircraft with a gun that points ahead can fly an **attack run**: you lay a line on the map, and it joins the line, flies it low and
+straight, walks its shells down it and turns away.
+
+**No aircraft of ours carries such a gun yet**: the Osprey's comes with a later version. Until then the buttons below appear only on an
+aircraft given the practice gun, in dev mode (**Aircraft: fit a practice gun for attack runs**).
+
+1. **Press Run:** and the weapon's name. It must be flying; on the ground the button says so.
+2. **Lay the line.** Press where it starts, or press and drag to point it. By keys: the arrows move it a cell (the view moves with it),
+   the rotate keys turn it 15 degrees, **Enter** orders it, **Escape** leaves. Hold **Shift** and press on a person, animal or building to
+   lay it on that target; it then follows the target until the aircraft's last turn.
+3. **Read the label before you press.** It says how many rounds go over how many cells, when the guns open, and **how many of yours are
+   inside**. Your own people and buildings on the line are outlined. **The press gives the order: nothing asks again, and the aircraft
+   never holds fire for them.**
+
+- **What is drawn is what is hit**: the way in, the bar marked **guns open**, each cell the rounds land on, and the run-out. Cells dim as
+  their rounds go. A run stays drawn until it is over; **Show attack runs**, among the view toggles at the bottom right, hides them.
+- **Walls and roofs.** Shells come down at a slant from the aircraft's side of the line, so a wall takes them and the 3 to 4 cells behind
+  it are out of reach; come from the other side to hit those. A roof takes the round. Under a mountain the run is refused.
+- **Near the map's edge it turns in from outside**: it leaves the map, turns and comes back on the line. Nobody on the map can shoot at
+  it while it is out there.
+- **It fires only when lined up** (within 4 degrees and a cell of the line). Rounds it holds back stay aboard.
+- **Runs:** chooses **short and dense** or **long and thin** (the same rounds over twice the cells), and **once** or **again until
+  empty**. **Break off**, any other order, low fuel or an empty gun ends a run.
+- **Several aircraft**: select them, press the button once and lay one run. They fly it one after another.
+- **A run costs more fuel than flying about**, and is refused when there is too little for it and for what the aircraft keeps back.
+
 ### The cabin, ropes and hoist
 
 - **A walk-in cabin** (setting **Walk-in cabins**, on): right-click the Osprey with colonists selected and choose **Go into the

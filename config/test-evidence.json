@@ -3,6 +3,12 @@
   "doc": "docs/development/in-game-test-pass.md",
   "game": "rimworld",
   "rows": {
+    "3034": {"parts": {"a run is ordered from the placer": [{"key": "aircraft.attack-run-ordered", "variant": "first", "expect": {"rounds": "> 0", "cells": "> 0"}}]}},
+    "3035": {"parts": {"she fires inside the limits": [{"key": "aircraft.attack-run-fired", "variant": "fired", "expect": {"degreesOff": "<= 4"}}], "outside them she holds fire": [{"key": "aircraft.attack-run-fired", "variant": "held"}], "the pass is flown out": [{"key": "aircraft.attack-run-ended", "variant": "Done", "expect": {"fired": "> 0"}}]}},
+    "3036": {"parts": {"she is beyond the map's edge on a run": ["aircraft.attack-run-beyond-edge"]}},
+    "3037": {"parts": {"Break off ends it": [{"key": "aircraft.attack-run-ended", "variant": "BrokenOff"}], "another order ends it": [{"key": "aircraft.attack-run-ended", "variant": "Order"}], "she comes round again": [{"key": "aircraft.attack-run-again", "expect": {"pass": ">= 1"}}], "an empty gun ends it": [{"key": "aircraft.attack-run-ended", "variant": "Empty"}]}},
+    "3038": {"parts": {"the second waits its turn": [{"key": "aircraft.attack-run-ordered", "variant": "waiting"}], "and follows once the line is clear": [{"key": "aircraft.attack-run-followed", "expect": {"onLine": "> 0"}}], "low fuel ends a run": [{"key": "aircraft.attack-run-ended", "variant": "Bingo"}]}},
+    "3039": {"parts": {"more of ours on the line is said": [{"key": "aircraft.attack-run-more-friends", "expect": {"now": "> 0"}}], "a run on a target is fixed at her last turn": ["aircraft.attack-run-target-fixed"]}},
     "2937": {"parts": {"a tile is chosen": ["vehicles.fleet-tiles"]}},
     "2896": [{"key": "radio.industry-trip", "variant": "deal", "expect": {"silver": "> 0"}}],
     "2897": [{"key": "radio.industry-trip", "variant": "run ended"}],

@@ -932,6 +932,8 @@
       <li><phase>Idle</phase><label>engines turning</label><demand>0.15</demand><moving>false</moving></li>
       <li><phase>Hover</phase><label>climbing or coming down</label><demand>0.8</demand></li>
       <li><phase>Forward</phase><label>flying over the map</label><demand>0.6</demand></li>
+      <!-- An attack run (Vehicles 0.173.0; Framework's attack run kit): low and fast along a line [A]. -->
+      <li><phase>AttackRun</phase><label>on an attack run</label><demand>0.85</demand></li>
       <li><phase>WorldFlight</phase><label>cruising</label><demand>0.6</demand></li>
       <!-- A take-off roll runs the engines flat out; a rolling landing asks less as it slows (both authored, as the Osprey's). -->
       <li><phase>TakeoffRoll</phase><label>rolling to take off</label><demand>1.0</demand></li>

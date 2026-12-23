@@ -4,6 +4,18 @@ Maintained from 8 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.173.0] - 2026-12-23 - Draft
+
+Needs D'thorga Framework 0.876.0. What the Osprey and the Spartan burn on an attack run (slice ar-s1; docs/development/aircraft-attack-runs.md), on the owner's go of 23 Dec 2026. The figure is the agent's, for the owner to revise. No setting is added, removed or given a new default.
+
+### Added
+
+- **The Osprey and the C-27J Spartan can fly attack runs**, once they carry a gun that points ahead. Neither does yet. A run asks 85% of their engines' power, more than flying about.
+
+### Save compatibility
+
+- Safe to update mid-game.
+
 ## [0.172.0] - 2026-12-22 - Draft
 
 Needs D'thorga Framework 0.855.0. The C-130's and C-295's drops on the world map (docs/development/c130-airdrops-beside-ours.md, option D), on the owner's card of 22 Dec 2026, "Yes, behind the C-17's setting". The heaviest vehicle each may drop is the agent's reading of the makers' and the US Air Force's figures, for the owner to revise. No setting is added, removed or given a new default.

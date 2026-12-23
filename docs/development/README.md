@@ -79,7 +79,7 @@ research or design with nothing built; **living** means kept current by every ch
 
 - [Engines and drivetrains](systems/engines-and-drivetrain.md) (23 Nov 2026): how engines, gears, loads and fuel work now. Living.
 - [Flight](systems/flight.md) (23 Nov 2026): how aircraft fly, lift, refuel, see, dodge and jam now. Living.
-- [Attack runs and sorties](aircraft-attack-runs.md) (23 Dec 2026): a run for each kind of weapon, the sortie, shoot-downs; AR1 to AR46. Designed, not built.
+- [Attack runs and sorties](aircraft-attack-runs.md) (23 Dec 2026): a run for each kind of weapon, the sortie, shoot-downs; AR1 to AR46. Slice ar-s1 built.
 - [The F-35B Lightning II](vehicle-f35b.md) (23 Dec 2026): our multirole jet, the hub; JT1 to JT32, tracker row MV11. Designed, not built.
 - [The F-35B's weapons and stores](vehicle-f35b-stores.md) (23 Dec 2026): stations, stores, nuclear bomb, load screen; JW1 to JW30. Designed, not built.
 - [The F-35B's signature and sensors](vehicle-f35b-signature-sensors.md) (23 Dec 2026): radar signature, sensors, jamming; JS1 to JS19. Designed, not built.

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Attack runs (D'thorga Framework 0.876.0, slice ar-s1; docs/development/aircraft-attack-runs.md, AR18 and AR19). A kind of run is
+       data: a weapon names its kind with Phobos.VehicleSystems.PhobosAttackRunExtension on its turret Def, and another modder adds a kind
+       or a weapon here in XML (docs/vehicle-systems-modding.md, "Attack runs"). Every figure is authored [A], at our map scale. -->
+
+  <!-- The gun line (AR19): guns that point ahead of her and down, walked along a line at her speed. She flies it at 15 m, her guns
+       pointing 18 cells ahead, so shells come down at about 29 degrees and a 3 m wall shades the 3.6 cells behind it. A pass fires up to
+       120 rounds: six to a cell over 20 cells (short and dense), or two to a cell over the longest line, 40 cells, where the rest stay
+       aboard (long and thin). She fires only within 4 degrees and a cell of the line. -->
+  <Phobos.VehicleSystems.PhobosAttackRunKindDef>
+    <defName>PhobosAttackRun_GunLine</defName>
+    <label>gun line</label>
+    <description>The aircraft flies low and straight along a line, its forward guns walking shells down it. Shells come down from its side of the line, so the ground just behind a wall is out of reach.</description>
+    <iconPath>Phobos/VehicleSystems/Flight/GunLine</iconPath>
+    <leavesLabel>guns open</leavesLabel>
+    <leadInCells>14</leadInCells>
+    <runOutCells>12</runOutCells>
+    <heightMetres>15</heightMetres>
+    <speedShare>0.8</speedShare>
+    <maxDegreesOff>4</maxDegreesOff>
+    <maxCellsAside>1</maxCellsAside>
+    <aimAheadCells>18</aimAheadCells>
+    <roundsAPass>120</roundsAPass>
+    <denseRoundsPerCell>6</denseRoundsPerCell>
+    <thinRoundsPerCell>2</thinRoundsPerCell>
+    <longestCells>40</longestCells>
+    <wallHeightMetres>3</wallHeightMetres>
+    <gapSeconds>3</gapSeconds>
+    <fuelPhase>AttackRun</fuelPhase>
+    <fuelReserveSeconds>60</fuelReserveSeconds>
+  </Phobos.VehicleSystems.PhobosAttackRunKindDef>
+
+  <!-- The practice gun: no vehicle lists it. A dev action fits it to any aircraft on our flight (Aircraft: fit a practice gun for attack
+       runs), so the run kit can be flown before an aircraft has a forward gun of its own. The run reads this Def's bullet, sound and rate
+       of fire (2 ticks between shots is 30 rounds a second); its rounds are counted by the aircraft's flight and cost nothing. With Combat
+       Extended it fires that mod's 7.62x51 mm ball round (Patches/AttackRuns_CombatExtended.xml). -->
+  <Vehicles.VehicleTurretDef ParentName="VehicleTurretBase">
+    <defName>Phobos_PracticeRunGun</defName>
+    <label>practice gun, 7.62 mm</label>
+    <turretType>Static</turretType>
+    <gizmoIconTexPath>Phobos/VehicleSystems/Flight/GunLine</gizmoIconTexPath>
+    <magazineCapacity>1200</magazineCapacity>
+    <chargePerAmmoCount>0.05</chargePerAmmoCount>
+    <genericAmmo>true</genericAmmo>
+    <ammunition>
+      <thingDefs>
+        <li>Steel</li>
+      </thingDefs>
+    </ammunition>
+    <reloadTimer>15</reloadTimer>
+    <warmUpTimer>1</warmUpTimer>
+    <minRange>2</minRange>
+    <maxRange>30.9</maxRange>
+    <projectile>Bullet_Minigun</projectile>
+    <shotSound>Shot_Minigun</shotSound>
+    <fireModes>
+      <li>
+        <label>Automatic</label>
+        <shotsPerBurst>30</shotsPerBurst>
+        <ticksBetweenShots>2</ticksBetweenShots>
+        <ticksBetweenBursts>90</ticksBetweenBursts>
+        <texPath>Phobos/VehicleSystems/FireMode/Auto</texPath>
+      </li>
+    </fireModes>
+    <modExtensions>
+      <li Class="Phobos.VehicleSystems.PhobosAttackRunExtension">
+        <kind>PhobosAttackRun_GunLine</kind>
+      </li>
+      <!-- Combat Extended's own 7.62x51 mm muzzle speed; the other figures are never read on a run (a fixed forward gun). -->
+      <li Class="Vehicles.CETurretDataDefModExtension">
+        <ammoSet>AmmoSet_762x51mmNATO</ammoSet>
+        <speed>156</speed>
+        <sway>0</sway>
+        <spread>0</spread>
+        <recoil>0</recoil>
+        <shotHeight>1</shotHeight>
+      </li>
+    </modExtensions>
+  </Vehicles.VehicleTurretDef>
+</Defs>

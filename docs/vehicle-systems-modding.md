@@ -1865,6 +1865,53 @@ Visits happen only on the player's parked vehicles open to the colony (the vehic
 `PhobosVehicleRulesDef`, never with danger on the map, and never for someone who should be in a sick bed. The design is in
 [the parked-use record](development/vehicle-parked-use.md).
 
+## Attack runs
+
+An aircraft on our flight (`CompPhobosFlight`) can fly an attack run with any Vehicle Framework turret whose Def names a **run kind**: it
+then gets a **Run:** button, a placer with a preview, and flies the line. The design is in
+[the attack runs record](development/aircraft-attack-runs.md). From `AttackRuns.xml`:
+
+```xml
+<Phobos.VehicleSystems.PhobosAttackRunKindDef>
+  <defName>PhobosAttackRun_GunLine</defName>
+  <label>gun line</label>
+  <leavesLabel>guns open</leavesLabel>
+  <aimAheadCells>18</aimAheadCells>
+  <roundsAPass>120</roundsAPass>
+  <fuelPhase>AttackRun</fuelPhase>
+</Phobos.VehicleSystems.PhobosAttackRunKindDef>
+```
+
+To give your own forward gun a run, add the extension to its `Vehicles.VehicleTurretDef`:
+
+```xml
+<modExtensions>
+  <li Class="Phobos.VehicleSystems.PhobosAttackRunExtension">
+    <kind>PhobosAttackRun_GunLine</kind>
+  </li>
+</modExtensions>
+```
+
+| Field of the kind | What it does (default) |
+| --- | --- |
+| `label`, `leavesLabel` | The kind's name on the button and the label, and the word drawn where the weapon leaves (`guns open`). |
+| `iconPath` | The run button's picture (`Phobos/VehicleSystems/Flight/GunLine`). |
+| `leadInCells`, `runOutCells` | The straight before the guns open (14) and after the line's end (12). |
+| `heightMetres`, `speedShare` | The height flown on the line (15, never above the aircraft's own) and the speed, as a share of its top speed (0.8). |
+| `maxDegreesOff`, `maxCellsAside` | The limits it fires inside (4, 1); outside them rounds are held and stay aboard. |
+| `aimAheadCells` | How far ahead of the aircraft the guns point (18). With the height, this is the dive angle. |
+| `roundsAPass`, `denseRoundsPerCell`, `thinRoundsPerCell`, `longestCells` | The most rounds a pass fires (120), the two densities the player chooses between (6, 2), and the longest line (40). |
+| `wallHeightMetres` | How tall a wall stands against the shells (3): with the dive angle, the cells it shades. |
+| `gapSeconds` | With several aircraft on one run, the gap between them on the line (3). |
+| `fuelPhase` | The flight profile phase the engines are in on the run (`AttackRun`). **Required.** A profile that does not list it flies the run as forward flight. |
+| `fuelReserveSeconds` | The fuel kept back, as seconds of forward flight (60): below it a run is refused or ends. |
+
+- **The run reads the turret's own Def**: its rounds (`shellCount`; a gun with no `ammunition` fires a full pass each time), its first
+  fire mode's `ticksBetweenShots`, its `projectile` (or the loaded round's) and its `shotSound`. With Combat Extended it reads
+  `Vehicles.CETurretDataDefModExtension` for the ammunition set and the muzzle speed.
+- **Give your flight profile the phase**: `<li><phase>AttackRun</phase><label>on an attack run</label><demand>0.8</demand></li>`.
+- **This slice's kinds are gun lines.** Rockets and bombs come with later versions, with their own figures on the same Def.
+
 ## The shipped systems
 
 | System | Quantities | Roles | Notes |

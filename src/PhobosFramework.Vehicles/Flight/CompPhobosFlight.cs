@@ -311,6 +311,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         ExposeLines();
         ExposeRaider();
         ExposeDrop();
+        ExposeRun();
         if (Scribe.mode == LoadSaveMode.PostLoadInit && departNodes is { Count: 0 }) departNodes = null;
     }
 
@@ -363,6 +364,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         ResetToGround();
         raider = null;
         drop = null;
+        EndRun(RunEnd.Quiet);
         StopTicking();
     }
 
@@ -612,6 +614,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         {
             return;
         }
+        // Framework 0.876.0 (AR12): a journey ends an attack run.
+        EndRun(RunEnd.Order);
         // Fault-read W4 (Framework 0.167.0): sent to land on a spot on the map it is on, it flies there.
         if (FlightArrival.SameMapSpot(v, nodes, arrivalAction, out IntVec3 spot, out Rot4 spotRot))
         {
@@ -660,6 +664,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     /// <summary>A new order on the map ends a departure under way, and says so.</summary>
     void CancelDeparture()
     {
+        // Framework 0.876.0 (AR12): any other order ends an attack run.
+        if (run != null) EndRun(RunEnd.Order);
         if (!Departing) return;
         departNodes = null;
         departAction = null;
@@ -698,6 +704,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         departAction = null;
         // Framework 0.288.0: a drop cut short by the edge ends here; what did not go stays aboard for home.
         EndDrop(null);
+        EndRun(RunEnd.Quiet);
         ResetToGround();
         StopTicking();
         Seen.Note("aircraft.flight-departed", v);
@@ -999,6 +1006,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (v.vehiclePather.Moving) v.vehiclePather.StopDead();
         if ((now + v.thingIDNumber) % IdleResetTicks == 0) v.ResetIdleTicks();
         if (state != FlightState.ComingDown && Engines(v)) Judge(v, now);
+        // Framework 0.876.0: an attack run is flown in forward flight only; anything that took her out of it ended it.
+        if (run is { waiting: false } && state != FlightState.Moving) EndRun(RunEnd.Quiet);
         switch (state)
         {
             case FlightState.TakeoffRoll:
@@ -1027,6 +1036,12 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
                 if (HasTarget) state = FlightState.Moving;
                 break;
             case FlightState.Moving:
+                // Framework 0.876.0 (AR13): on an attack run she is steered along its path, not at a point.
+                if (run is { waiting: false })
+                {
+                    RunStep(dt);
+                    break;
+                }
                 // After a roll it climbs as it flies on.
                 if (climb < 1f) climb = Mathf.Min(1f, climb + dt / Props.climbSeconds);
                 Step(dt);
@@ -1044,6 +1059,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         if (v.Spawned) HoverPathCost(v);
         // Framework 0.288.0: a parachute drop under way.
         if (drop != null && v.Spawned && Airborne) DropStep(dt);
+        // Framework 0.876.0: once a second with a run ordered, her fuel, and her turn on a run several fly.
+        if (run != null && v.Spawned && Airborne && (now + v.thingIDNumber) % AttackRunFigures.LookEveryTicks == 0) RunLook();
         if (raider != null && v.Spawned && Airborne && (now + v.thingIDNumber) % RaiderThinkTicks == 0) RaiderThink();
         // Framework 0.161.0: a load to lift or set down from a hover.
         if (v.Spawned && Airborne && (now + v.thingIDNumber) % RaiderThinkTicks == 15) v.GetComp<CompPhobosSling>()?.FlightThink(this);
@@ -1161,6 +1178,8 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             if (state == FlightState.Moving) state = FlightState.Hover;
             return;
         }
+        // Framework 0.876.0 (AR9): beyond the map's edge after an attack run she flies back in, and is not put on the edge at once.
+        bool inside = InsideBounds(x, z);
         float dx = targetX - x, dz = targetZ - z;
         float distance = Mathf.Sqrt(dx * dx + dz * dz);
         double wanted = FlightPathRule.HeadingTo(dx, dz, heading);
@@ -1183,7 +1202,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
             x += dx / distance * move;
             z += dz / distance * move;
         }
-        (x, z) = Clamped(x, z);
+        if (inside) (x, z) = Clamped(x, z);
         SyncPosition();
     }
 
@@ -1374,7 +1393,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     void MoveAlongHeading(float distance)
     {
         double rad = heading * Math.PI / 180;
-        (x, z) = Clamped(x + (float)Math.Sin(rad) * distance, z + (float)Math.Cos(rad) * distance);
+        float nx = x + (float)Math.Sin(rad) * distance, nz = z + (float)Math.Cos(rad) * distance;
+        // Framework 0.876.0 (AR9): beyond the edge after an attack run she circles back in; inside, she is held inside as ever.
+        (x, z) = InsideBounds(x, z) ? Clamped(nx, nz) : (nx, nz);
         SyncPosition();
     }
 
@@ -1424,6 +1445,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     {
         if (state == FlightState.ComingDown) return;
         VehiclePawn v = Vehicle;
+        EndRun(RunEnd.Quiet);
         if (!HasTarget && speed > 0f)
         {
             // Framework 0.153.0: circling, it has no point ahead; it glides on along its course while it comes down.
@@ -1456,6 +1478,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     void ForcedLanding()
     {
         VehiclePawn v = Vehicle;
+        // Framework 0.876.0: one that began to fall beyond the map's edge comes down at the edge (a simplification: there is no ground
+        // of ours out there).
+        (x, z) = Clamped(x, z);
         Rot4 rot = FlightRules.Rot4For(heading);
         IntVec3 cell = FlightRules.CellFor(v, x, z, new Rot8(rot));
         // Framework 0.185.0 (EM29): with its engines cut there is no power left to soften the fall.
@@ -1667,7 +1692,9 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
         CellRect was = v.OccupiedRect();
         Rot8 rot = FlightRules.RotFor(FlightPathRule.NearestOfEight(heading));
         if (v.FullRotation != rot) v.FullRotation = rot;
-        IntVec3 cell = FlightRules.CellFor(v, x, z, v.FullRotation);
+        // Framework 0.876.0 (AR9): beyond the edge on an attack run her body stays on the map, at the nearest place it may stand.
+        (float cx, float cz) = Clamped(x, z);
+        IntVec3 cell = FlightRules.CellFor(v, cx, cz, v.FullRotation);
         if (cell != v.Position && cell.InBounds(v.Map))
         {
             v.Position = cell;
@@ -1737,7 +1764,7 @@ public partial class CompPhobosFlight : VehicleComp, IKeepsTicking
     public override string CompInspectStringExtra()
     {
         if (!Airborne) return base.CompInspectStringExtra();
-        return FlightText.Inspect(this);
+        return RunInspect() is { } onRun ? FlightText.Inspect(this) + "\n" + onRun : FlightText.Inspect(this);
     }
 
     /// <summary>Draws its shadow on the ground beneath it while it is up.</summary>

@@ -341,7 +341,8 @@ public class PhaseReader_OwnFlight : PhaseReader
         return flight.State switch
         {
             FlightState.Ground => vehicle.Drafted ? Idle : null,
-            FlightState.Moving => Forward,
+            // Framework 0.876.0 (AR13): on an attack run, the run's own phase where the profile lists it.
+            FlightState.Moving => flight.RunFuelPhase ?? Forward,
             FlightState.Orbit => Forward,
             FlightState.TakeoffRoll => TakeoffRoll,
             FlightState.RollingLanding => RunwayLanding,
@@ -372,7 +373,7 @@ public class PhaseReader_OwnFlightOr : PhaseReader
         if (vehicle.CompVehicleLauncher is not { inFlight: true } && vehicle.GetComp<CompPhobosFlight>() is { Airborne: true } flight)
         {
             return flight.State is FlightState.Moving or FlightState.Orbit or FlightState.TakeoffRoll or FlightState.RollingLanding
-                ? PhaseReader_OwnFlight.Forward : PhaseReader_OwnFlight.Hover;
+                ? flight.RunFuelPhase ?? PhaseReader_OwnFlight.Forward : PhaseReader_OwnFlight.Hover;
         }
         return fallback?.Read(vehicle);
     }

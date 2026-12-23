@@ -18,10 +18,12 @@
         "src/PhobosFramework.Vehicles/Defs/",
         "record: docs/development/aircraft-attack-runs.md"
       ],
-      "go": "waits",
+      "go": {"date": "2026-12-23", "words": "In phobos-rimworld, build slice ar-s1 (config/designs/ar.json): the attack run kit in D'thorga Framework, for any aircraft of ours. My starting this session is the go; record it in the slice's go."},
       "rows": [
         "AR1-AR19"
-      ]
+      ],
+      "tests": ["3034", "3035", "3036", "3037", "3038", "3039"],
+      "built": [{"mod": "PhobosFramework", "version": "0.876.0"}, {"mod": "PhobosVehicles", "version": "0.173.0"}]
     },
     {
       "id": "ar-s2",
@@ -83,7 +85,7 @@
     },
     {
       "id": "ar-s5",
-      "name": "Rearming guns by many hands; the Osprey's nose gun on the gun line; the cargo drop pass moved onto the new placer and preview",
+      "name": "Rearming guns by many hands; one of the Osprey's guns on the gun line (card ar-osprey-gun: she has no nose gun); the cargo drop pass moved onto the new placer and preview",
       "state": "firm",
       "touches": [
         "src/PhobosFramework.Vehicles/Flight/",

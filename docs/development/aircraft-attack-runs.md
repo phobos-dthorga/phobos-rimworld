@@ -1,6 +1,6 @@
 # Attack runs and sorties, for any aircraft of ours (23 Dec 2026)
 
-**Status (23 Dec 2026):** designed, rows AR1 to AR46; nothing is built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
+**Status (23 Dec 2026):** slice `ar-s1` is built (Framework 0.876.0, Vehicles 0.173.0): the run kit and the gun line, AR1 to AR19, flown today with a practice gun ([what was built and what differs](#what-ar-s1-built-and-how-it-differs-from-the-design)). Rows AR20 to AR46 are designed, not built. **The owner answered its six cards the same day** ([the answers](#open-questions-as-cards)). This is tracker row MV10 (attack runs, damage and fire on a
 shoot-down, an emergency landing, wobble), designed as a shared kit in D'thorga Framework. Its slices are in `config/designs/ar.json`, and what is
 still open is a card on the Decisions page (`ar-` ids). Its first user is [the F-35B](vehicle-f35b.md).
 
@@ -257,7 +257,7 @@ Built on "Fly a mission" ([aircraft orders](aircraft-orders.md), AO1), which alr
 
 ## What our other aircraft gain
 
-- **AR42. The Osprey and the C-27J** [A]: the Osprey's nose gun, already in her tree, takes the gun line; a side-firing fit takes AR26. Their
+- **AR42. The Osprey and the C-27J** [A]: one of the Osprey's guns takes the gun line (**corrected 23 Dec 2026**: she has no nose gun, as this row first said; her tree holds two ramp guns and a belly minigun, so which gun it is, is card `ar-osprey-gun`); a side-firing fit takes AR26. Their
   cargo drop pass moves onto the same placer and preview, so one way of pointing a pass serves supplies, water and weapons.
 - **AR43. Other authors' aircraft flown by our flight** (tracker row MV12) take a kind in XML, once the owner opens that row.
 - **AR46. Who carries what the jet does not** [O for the split, card `f35-first-stores`, 23 Dec 2026: "Real loads on her; every kind built in the
@@ -305,12 +305,60 @@ In `config/designs/ar.json`; each is its own session.
 
 | Slice | What it builds | After |
 | --- | --- | --- |
-| `ar-s1` | The run kit: placer, preview, join (from beyond the edge too), firing limits, pull-out, fuel phase, the gun line, kinds as Defs (AR1 to AR19) | - |
+| `ar-s1` | **Built** (Framework 0.876.0). The run kit: placer, preview, join (from beyond the edge too), firing limits, pull-out, fuel phase, the gun line, kinds as Defs (AR1 to AR19) | - |
 | `ar-s2` | Things that are released: rockets, plain bombs, incendiaries, cluster bombs, guided bombs, missiles at the ground (AR20 to AR25), against a small store interface the jet's stores then fill | `ar-s1` |
 | `ar-s3` | The sortie: reach rings, time over the target, over the target, going home (AR28 to AR34) | `ar-s1`, `ao-s2` |
 | `ar-s4` | Being shot at over a map: disable before destroy, the emergency landing, fire, wobble, behind its setting, which starts on; players told first (AR35 to AR40, AR45) | `ar-s1` |
 | `ar-s5` | Rearming guns by many hands; the Osprey's gun and the drop pass on the new placer (AR41, AR42) | `ar-s1` |
 | `ar-s6` | Sketch: side guns in a circle, the dive, other authors' aircraft, and the kinds the jet leaves: rockets on the Osprey, incendiaries and cluster bombs on the C-27J (AR26, AR27, AR43, AR46) | `ar-s2` |
+
+## What ar-s1 built, and how it differs from the design
+
+Slice `ar-s1` (Framework 0.876.0, Vehicles 0.173.0; the owner's go of 23 Dec 2026: "build slice ar-s1"). **Not seen**: none of it was
+watched in the running game by the agent. Test rows 3034 to 3039.
+
+**How it is seen in play today.** No aircraft of ours has a gun that points ahead: the Osprey's guns are two ramp guns and a belly minigun,
+the C-27J's a side gun, and the stock helicopters on our flight carry none. So the kit ships with a **practice gun**, fitted by a dev-mode
+action (**Aircraft: fit a practice gun for attack runs**) to any aircraft on our flight: 1,200 rounds that cost nothing, counted by the
+aircraft's flight. Everything in the slice runs with it. The path for a real gun, a Vehicle Framework turret whose Def names a run kind,
+is built and first runs in play with `ar-s5`, once the owner has answered card `ar-osprey-gun`.
+
+| Row | What was built | What differs, or was simplified [A] |
+| --- | --- | --- |
+| AR1 | One **Run:** button per weapon, on the ground too, greyed with its reason; **Break off** while a run is ordered; **Runs:** for the line and the repeat | - |
+| AR2 | Press, press and drag, the rotate keys (15 degrees), arrows, Enter, Escape; Shift and a press lays it on a target | **The arrow keys also move the view**, as they always do in the game: the line and the view move together. A gun line has no gap to stretch, so the drag's length does nothing here |
+| AR3 | Resting on the button draws an example 30 cells ahead of her nose, on the ground too | - |
+| AR4 | One layout (`RunLayout`) is drawn by the placer, judged by the order and drawn in flight; one function (`GunLineLanding.Where`) says where each round lands, for the drawing and for the shot | The test that holds the two together is on the game-free half (the plan's rounds and the wall's shade); the game half is one function, not two. **Refused is drawn as every cell crossed**, not hatched. Her turn away is an arrowhead at the run-out's end |
+| AR5 | Runs under way are drawn whether she is selected or not; a switch in the map's view toggles hides them | The switch is **not saved**: it is on at each start, and shown only while an aircraft of ours is in the air |
+| AR6 | Refused with the reason: a line that starts off the map, an aim point under a mountain roof, too little fuel, nothing to fire (and what to load) | Fuel is an **estimate**: the pass's cells at the run's speed, by the run phase's authored demand, plus 15 per cent, plus what she keeps back (60 seconds of forward flight) |
+| AR7 | Our people, guests, prisoners, animals and buildings on the cells rounds land on are outlined and counted; the press orders; counted again as she rolls out, with a message if more | Counted on the cells the rounds land on, not beside them |
+| AR8 | One run for all selected: the soonest onto the line first, each of the rest once the one ahead will be off the line and a gap gone | Looked at once a second |
+| AR9 | The shortest turn, straight, turn onto the line (L. E. Dubins, 1957), inside the map unless that is a full circle longer; then over the edge | **Beyond the edge her body stands on the nearest cell of the map** while her picture and her place are outside; nobody targets her there (a patch); one that falls out there comes down at the edge. She does not make a run with a load on the hook |
+| AR10 | Fires only within the kind's degrees and cells of the line; a round held stays aboard | - |
+| AR11, AR12 | Run-out, then her circle (or she holds); round again while ticked; Break off, any order, a journey, bingo fuel or an empty gun end it | Bingo is what she keeps back: 60 seconds of forward flight |
+| AR13 | A saved overlay (`AttackRun`) on forward flight; no new state. The run's fuel phase `AttackRun` is read where the flight profile lists it | A profile that does not list it flies the run as forward flight. Listed on the Osprey (0.85), the C-27J (0.85) and the stock rotorcraft profile (0.7) |
+| AR14 | A run laid on a target moves with it | **Fixed as she starts her last turn**, not when she rolls out: a line moved after that could not be flown. Moved only if she can still roll out on it without a longer way round |
+| AR18 | `PhobosAttackRunKindDef`; a weapon names its kind with `PhobosAttackRunExtension` on its turret Def | - |
+| AR19 | Rounds evenly along the line; short and dense (6 a cell) or long and thin (2 a cell, 40 cells at most); a wall on her side shades the ground behind it by its height and her dive angle | See "How a shell is fired" below |
+
+**The gun line's figures** [A], in `AttackRuns.xml`: lead-in 14 cells, run-out 12, height 15 m, speed 0.8 of her top speed, limits 4 degrees
+and 1 cell, guns pointing 18 cells ahead (a dive of about 29 degrees), 120 rounds a pass, a 3 m wall (3.6 cells of shade), a 3 second gap.
+
+**How a shell is fired** [A, code]. The game's own bullet, put into the world 4.4 cells up its slope, inside the distance at which the
+game lets nothing stop a bullet in flight, so that only our wall and roof rule decides what it meets on the way.
+
+- **Without Combat Extended** it is aimed at the wall it meets, or at the ground. The game then hits her enemies in the cell by its own
+  chance, but spares everyone else from a shooter so close; so for our own and for neutrals the kit applies the game's same chance itself
+  (half, by body size, times the difficulty's friendly fire figure). **Our own are not spared.**
+- **With Combat Extended** the shell flies its real path from just above wall height, and meets what stands in it.
+- **A roof takes the round**: over the aim point, or over where the shell comes down through roof height. A mountain roof refuses the run.
+- Not modelled: gun heat, recoil, spent cases, the turret's own sway. One round in four plays the gun's sound and flash.
+
+**Its cost (AR44)**: nothing until a run is placed; the placer works its layout out again when the cell, the heading or the choice changes
+and once a second; in flight one steer and one firing check a tick for an aircraft on a run, and a look once a second. **Not measured**:
+the dev-mode timing report is the owner's click.
+
+**Other factions**: only the player orders a run in this slice. A raid's aircraft flies as before.
 
 ## What a next game would need
 
@@ -328,6 +376,7 @@ Every option offered is listed, the agent's lean in bold [A]; the last column is
 | `ar-map-opens` | May a sortie open the map of a place that has no map yet? | Yes, as his does · **Yes, asking each time** · Open maps only | Yes, asking each time |
 | `ar-speed-miss` | Without Combat Extended, should a fast aircraft be harder to hit? | **A share that follows her speed** · Nothing added · A flat share | A share that follows her speed |
 | `ar-shot-down` | Should 'Aircraft can be shot down over a map' start on or off? | **Off, by the rule** · On | On |
+| `ar-osprey-gun` | Which gun does the Osprey fly the gun line with? (asked 23 Dec 2026, by slice ar-s1) | **Her belly minigun, pointed ahead for the run** · A new fixed nose gun, as an upgrade · Both | Waiting |
 | `ar-other-carriers` | Which aircraft first carries the rockets, incendiaries and cluster bombs the jet does not? | **The Osprey, with rockets** · The C-27J · A later aircraft | Their own answer: "Both the Osprey and C-27J as suggested each by you?" |
 
 ## Who chose what

@@ -173,6 +173,8 @@
       <li><phase>WorldFlight</phase><label>cruising</label><demand>0.7</demand></li>
       <li><phase>Hover</phase><label>hovering</label><hover>true</hover></li>
       <li><phase>Forward</phase><label>flying over the map</label><demand>0.51</demand><forwardFlight>true</forwardFlight></li>
+      <!-- Framework 0.876.0 (attack runs, AR13): low, fast and straight along a line asks more of the engines than flying about the map [A]. -->
+      <li><phase>AttackRun</phase><label>on an attack run</label><demand>0.7</demand></li>
     </phases>
   </Phobos.VehicleSystems.PhobosVehicleFlightProfileDef>
 

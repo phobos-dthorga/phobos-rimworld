@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- The practice gun for attack runs with Combat Extended (D'thorga Framework 0.876.0; docs/development/aircraft-attack-runs.md): it
+       fires Combat Extended's 7.62x51 mm ball round with that mod's machine gun sound, as the Osprey's 7.62 mm guns do. Only with Combat
+       Extended active. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Combat Extended</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_PracticeRunGun"]/projectile</xpath>
+          <value>
+            <projectile>Bullet_762x51mmNATO_FMJ</projectile>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/Vehicles.VehicleTurretDef[defName="Phobos_PracticeRunGun"]/shotSound</xpath>
+          <value>
+            <shotSound>MediumMG</shotSound>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>
