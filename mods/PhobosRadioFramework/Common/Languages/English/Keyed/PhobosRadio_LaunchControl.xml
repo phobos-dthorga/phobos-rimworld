@@ -77,7 +77,6 @@
   <PhobosLaunchCtl_Loaded>{COUNT} loaded</PhobosLaunchCtl_Loaded>
   <PhobosLaunchCtl_NoneLoaded>none loaded</PhobosLaunchCtl_NoneLoaded>
   <PhobosLaunchCtl_ChooseWhatFirst>Choose what to launch first.</PhobosLaunchCtl_ChooseWhatFirst>
-  <PhobosLaunchCtl_BestTime>Best time:</PhobosLaunchCtl_BestTime>
   <PhobosLaunchCtl_OtherTimes>Other times</PhobosLaunchCtl_OtherTimes>
   <PhobosLaunchCtl_Searching>Looking for the best times...</PhobosLaunchCtl_Searching>
   <!-- The satellite is never in view of the place chosen. {SLOT} is PhobosSatPlan_SlotOver, _SlotEast or _SlotWest: "20 degrees east of the silo". -->
@@ -179,4 +178,64 @@
   <PhobosLaunchCtl_SalvoPlain>Leaving: {COUNT} × {KIND}.</PhobosLaunchCtl_SalvoPlain>
   <PhobosLaunchCtl_SalvoPlanned>{COUNT} launches at {TARGET} are planned.</PhobosLaunchCtl_SalvoPlanned>
   <PhobosLaunchCtl_DecoyRefused>The decoys cannot go there. {WHY}</PhobosLaunchCtl_DecoyRefused>
+
+  <!-- Reading the screen (Radio 0.547.0): the sentence at its top, the bands' headings, the keys of its colours, and why a figure is what it is. -->
+  <PhobosLaunchCtl_SentenceNone>No launch is planned.</PhobosLaunchCtl_SentenceNone>
+  <PhobosLaunchCtl_SentenceNext>Launches planned: {COUNT}, the next in {HOURS} h.</PhobosLaunchCtl_SentenceNext>
+  <PhobosLaunchCtl_SentenceWaiting>Launches planned: {COUNT}, the next waiting now.</PhobosLaunchCtl_SentenceWaiting>
+  <PhobosLaunchCtl_SentenceNoCover>{PLACE} has no satellite overhead over the next day.</PhobosLaunchCtl_SentenceNoCover>
+  <PhobosLaunchCtl_SentenceCover>{PLACE} has a satellite overhead for {HOURS} h of the next day.</PhobosLaunchCtl_SentenceCover>
+  <PhobosLaunchCtl_BandOrbit>In orbit and planned, next {SPAN}</PhobosLaunchCtl_BandOrbit>
+  <PhobosLaunchCtl_BandChosen>Planned launch {NUMBER} of {COUNT}</PhobosLaunchCtl_BandChosen>
+  <PhobosLaunchCtl_BandChosenNone>Planned launches</PhobosLaunchCtl_BandChosenNone>
+  <PhobosLaunchCtl_BandNew>New launch (not planned yet)</PhobosLaunchCtl_BandNew>
+  <PhobosLaunchCtl_PassesOver>Passes over {PLACE}</PhobosLaunchCtl_PassesOver>
+  <PhobosLaunchCtl_PassesNone>No satellites to show here. Launch one, or change what Show hides.</PhobosLaunchCtl_PassesNone>
+  <PhobosLaunchCtl_PassesNoPlace>Choose a place in Plan a launch, What for, to see what passes over it.</PhobosLaunchCtl_PassesNoPlace>
+  <PhobosLaunchCtl_NewMark>new</PhobosLaunchCtl_NewMark>
+  <PhobosLaunchCtl_NewMarkTip>The launch you are planning below. It is not planned yet.</PhobosLaunchCtl_NewMarkTip>
+  <PhobosLaunchCtl_KeyCover>a satellite of yours overhead</PhobosLaunchCtl_KeyCover>
+  <PhobosLaunchCtl_KeyPlanned>planned launch</PhobosLaunchCtl_KeyPlanned>
+  <PhobosLaunchCtl_KeyTheirs>theirs, watching</PhobosLaunchCtl_KeyTheirs>
+  <PhobosLaunchCtl_KeyWorn>wears out</PhobosLaunchCtl_KeyWorn>
+  <PhobosLaunchCtl_KeyChosen>chosen place</PhobosLaunchCtl_KeyChosen>
+  <PhobosLaunchCtl_KeyPlaces>homes and stations</PhobosLaunchCtl_KeyPlaces>
+  <PhobosLaunchCtl_KeyAdded>places you added</PhobosLaunchCtl_KeyAdded>
+  <PhobosLaunchCtl_KeyHomes>your homes</PhobosLaunchCtl_KeyHomes>
+  <PhobosLaunchCtl_KeyFlight>the missile's way</PhobosLaunchCtl_KeyFlight>
+  <PhobosLaunchCtl_KeyReach>how far it reaches</PhobosLaunchCtl_KeyReach>
+  <PhobosLaunchCtl_KeyTarget>target and home</PhobosLaunchCtl_KeyTarget>
+  <PhobosLaunchCtl_KeyEnemy>enemies</PhobosLaunchCtl_KeyEnemy>
+  <PhobosLaunchCtl_KeyAlly>allies</PhobosLaunchCtl_KeyAlly>
+  <PhobosLaunchCtl_KeyOthers>others</PhobosLaunchCtl_KeyOthers>
+  <PhobosLaunchCtl_KeyBoat>the boat</PhobosLaunchCtl_KeyBoat>
+  <PhobosLaunchCtl_KeyBox>her patrol box</PhobosLaunchCtl_KeyBox>
+  <!-- A step's answer, under its name. {HOLD} is "wait up to 6 h", by the display mode. -->
+  <PhobosLaunchCtl_AnswerWhat>{KIND}, {PLACE}</PhobosLaunchCtl_AnswerWhat>
+  <PhobosLaunchCtl_AnswerWhen>In {HOURS} h, {HOLD}</PhobosLaunchCtl_AnswerWhen>
+  <PhobosLaunchCtl_AnswerWhenNow>Now, {HOLD}</PhobosLaunchCtl_AnswerWhenNow>
+  <PhobosLaunchCtl_Planned>Planned. It is above.</PhobosLaunchCtl_Planned>
+  <PhobosLaunchCtl_ChoosePlaceFirst>Choose a place first.</PhobosLaunchCtl_ChoosePlaceFirst>
+  <PhobosLaunchCtl_NoPlaces>No place wants a satellite yet. Add a place to cover.</PhobosLaunchCtl_NoPlaces>
+  <!-- What for: its two columns. The second's head is PhobosLaunchTerm_WithLaunch. -->
+  <PhobosLaunchCtl_ColumnNow>Now</PhobosLaunchCtl_ColumnNow>
+  <PhobosLaunchCtl_NeedNow>{HOURS} h a day, longest gap {GAP} h</PhobosLaunchCtl_NeedNow>
+  <PhobosLaunchCtl_NeedWith>{HOURS} h a day</PhobosLaunchCtl_NeedWith>
+  <PhobosLaunchCtl_TalkTip>While a satellite that passes on calls is overhead, people here can talk by radio with far places, beyond the reach of any mast.</PhobosLaunchCtl_TalkTip>
+  <PhobosLaunchCtl_DataTip>While a satellite that carries data is overhead, mail and other data go between this place and your homes. A long gap means a long wait.</PhobosLaunchCtl_DataTip>
+  <PhobosLaunchCtl_PicturesTip>While a recon satellite is overhead, it can send down the pictures it has taken.</PhobosLaunchCtl_PicturesTip>
+  <!-- What the launch gives the chosen place at the time set. {GIVES} is "talk +2 h, data +2 h". -->
+  <PhobosLaunchCtl_AtTimeSet>At the time set (in {HOURS} h): {GIVES} a day for {PLACE}</PhobosLaunchCtl_AtTimeSet>
+  <PhobosLaunchCtl_AtTimeSetNow>If launched now: {GIVES} a day for {PLACE}</PhobosLaunchCtl_AtTimeSetNow>
+  <PhobosLaunchCtl_WhyCovered>It adds nothing: whenever it would be over {PLACE}, another satellite of yours already is.</PhobosLaunchCtl_WhyCovered>
+  <PhobosLaunchCtl_WhyNever>It adds nothing: it never comes into view of {PLACE} as it is aimed now.</PhobosLaunchCtl_WhyNever>
+  <PhobosLaunchCtl_WhyNeverShared>It adds nothing: it is never in view of {PLACE} and {HOME} at the same time as it is aimed now, and it must be, to join them.</PhobosLaunchCtl_WhyNeverShared>
+  <!-- The keys that work, at the foot of each view. -->
+  <PhobosLaunchCtl_KeysPads>With the mouse over this panel: arrows choose a pad, Enter goes to it.</PhobosLaunchCtl_KeysPads>
+  <PhobosLaunchCtl_KeysSteps>With the mouse over this panel: Tab goes to the next step.</PhobosLaunchCtl_KeysSteps>
+  <PhobosLaunchCtl_KeysWhere>With the mouse over this panel: left and right turn the heading, up and down move the time, Tab goes on.</PhobosLaunchCtl_KeysWhere>
+  <PhobosLaunchCtl_KeysWhereSlot>With the mouse over this panel: left and right move its position, up and down move the time, Tab goes on.</PhobosLaunchCtl_KeysWhereSlot>
+  <PhobosLaunchCtl_KeysWhen>With the mouse over this panel: Enter plans it, Tab goes to the first step.</PhobosLaunchCtl_KeysWhen>
+  <PhobosLaunchCtl_KeysStrikeWhere>With the mouse over this panel: up and down move the time, Tab goes on.</PhobosLaunchCtl_KeysStrikeWhere>
+  <PhobosLaunchCtl_KeysStrikeWhen>With the mouse over this panel: up and down move the time, Enter plans it, Tab goes to the first step.</PhobosLaunchCtl_KeysStrikeWhen>
 </LanguageData>

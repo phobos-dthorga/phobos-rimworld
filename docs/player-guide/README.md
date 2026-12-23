@@ -181,6 +181,7 @@ the same way; each mod's README lists its own.
 | [HF radio](radio-hf.md) | D'thorga Signals and Society | Round the world: antennas, bands, HF in vehicles, Morse and digital |
 | [Radar, missiles and jamming](radar.md) | D'thorga Signals and Society | Early warning, missile batteries, the over-the-horizon radar, jammers |
 | [Satellites and orbit](radio-satellites.md) | D'thorga Signals and Society | Satellites, antennas for the sky, ships overhead, bouncing off orbit |
+| [Reading launch control](reading-launch-control.md) | D'thorga Signals and Society | What each part of the launch control screen means |
 | [Radio telescopes](radio-telescopes.md) | D'thorga Signals and Society | The great telescopes and the one in orbit: research, finds, falling rocks |
 | [Computers](computers.md) | D'thorga Signals and Society | A desktop computer and a server rack, the parts you make and fit in them, their heat and wear |
 | [Mail and data](radio-mail.md) | D'thorga Signals and Society | The inbox, writing and asking, reports from your own people, code books |

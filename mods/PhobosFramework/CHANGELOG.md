@@ -4,6 +4,35 @@ Maintained from 4 November 2026. Draft entries record preparation, not Steam pub
 
 ## [Unreleased]
 
+## [0.869.0] - 2026-12-23 - Draft
+
+The pieces launch control needed to be read easily, for every window (slice lc-s10, all of it: slice lc-s10.1, slice lc-s10.2 and slice lc-s10.3; docs/development/launch-control.md, Part H; IG16 in
+docs/development/in-game-guide.md), on the owner's go of 23 Dec 2026. The words players read are the agent's, for the owner to revise. No setting is added,
+removed or given a new default.
+
+### Added
+
+- **A window can open its own page of the D'thorga Guide.** Where a page explains the screen in front of you, a small ? stands after its title. Launch
+  control in D'thorga Signals and Society is the first.
+
+### Changed
+
+- **Letters about a planned launch say it is waiting**, where they said it was held.
+
+### For modders
+
+- **KitWindow.GuideName names a window for the guide**, and a covers line in a guide page, window NAME at ANCHOR, answers it.
+- **KitSteps takes KitStep, a step with its answer**, and KitSteps.BackNext draws Back and Next. The list of plain labels works as before.
+- **KitKey draws the key of a coloured picture**, wrapped or on one line.
+- **KitTerm keeps one name for a thing in each display mode**, for a table of terms that every text asks.
+- **KitTimeLanes can draw lanes without their line of times**, so some stay in view over others that scroll. A mark may carry a word, and a strip that
+  starts now says so.
+- **LaunchWindowRule.SteadyClock** gives a launch's clock for a whole day once it is up.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.868.0] - 2026-12-23 - Draft
 
 What D'thorga Industry 0.4.0's places on the world map need (slice wi-s4.3; docs/development/world-industry-slice-4.md, piece 3): the cap's rule and the

@@ -40,7 +40,9 @@ copy it, rename it, build it, and see it in the game. Every example below is tak
 | `KitColours` | The palette: `Quiet`, `Dim`, `Good`, `Caution`, `Bad` |
 | `KitIcons` | Picture lookups that show our mark, never the game's red X, when a file is missing |
 | `KitGuard` | The guard the bases use, for a screen of another kind |
-| `KitSteps` | A list of steps down the side of a window: those done, the one you are on lit, those to come; a click returns the step chosen (Framework 0.571.0) |
+| `KitSteps` | A list of steps down the side of a window: those done, the one you are on lit, those to come; a click returns the step chosen (Framework 0.571.0). With `KitStep`s instead of labels, each shows its answer under its name and green means answered; `BackNext` draws Back and Next at a step's foot, with the reason Next is grey (Framework 0.869.0) |
+| `KitKey`, `KitKeyEntry` | What each colour of a picture means: a sample drawn as the picture draws it (a bar, a line or a mark) and its words. `Draw` takes as many lines as it needs; `Line` keeps to one and counts the rest (Framework 0.869.0) |
+| `KitTerm`, `KitWording` | One term with its name in each display mode, each a language key; keep a screen's terms in one table and ask it from every text (Framework 0.869.0) |
 | `KitChoice`, `KitMark` | Answers to a question: `Card`, a card with a title, a line of text, marks such as "recommended" and the game's own radio button, edged in gold when chosen (`HeightOf` sizes it); `Strip`, short answers side by side (`StripHeight`) (Framework 0.571.0); `Card`'s `refused` greys a card that cannot be picked, its reason in the tooltip (0.682.0) |
 | `KitRestart` | The one prompt for settings that need a restart: at the main menu it offers to restart now, in a game it says to save first (Framework 0.571.0) |
 | `ChoiceLetter_PhobosOffer` | A letter that asks the player something, with the game's own countdown |

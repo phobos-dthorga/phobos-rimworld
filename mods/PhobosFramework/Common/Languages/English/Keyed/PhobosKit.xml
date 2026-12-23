@@ -51,6 +51,9 @@
   <PhobosKit_PieceSteps>Steps worked through in order: done, here and ahead</PhobosKit_PieceSteps>
   <PhobosKit_PieceChoices>Answers to choose from: cards with a line each, or a strip of short ones</PhobosKit_PieceChoices>
   <PhobosKit_SampleStep>Step {NUMBER}</PhobosKit_SampleStep>
+  <PhobosKit_PieceStepAnswers>Steps that show what was chosen in each, with Back and Next</PhobosKit_PieceStepAnswers>
+  <PhobosKit_SampleAnswer>What was chosen here, on as many lines as it needs</PhobosKit_SampleAnswer>
+  <PhobosKit_PieceKey>A picture's key: what each colour means, and the same on one short line</PhobosKit_PieceKey>
   <PhobosKit_SampleChoice>Answer {NUMBER}</PhobosKit_SampleChoice>
   <PhobosKit_SampleChoiceText>A line or two saying what this answer means.</PhobosKit_SampleChoiceText>
   <PhobosKit_SampleMark>recommended</PhobosKit_SampleMark>
@@ -105,6 +108,13 @@
   <PhobosKit_SampleEdgeAlerts>Alerts, letters</PhobosKit_SampleEdgeAlerts>
   <PhobosKit_SampleEdgeClock>Clock, date</PhobosKit_SampleEdgeClock>
   <PhobosKit_SampleEdgeAbout>The screen, drawn small.</PhobosKit_SampleEdgeAbout>
+  <!-- Steps with Back and Next, a picture's key, the lanes' start, and the "?" that opens the guide (Framework 0.869.0). -->
+  <PhobosKit_StepBack>Back</PhobosKit_StepBack>
+  <PhobosKit_StepNext>Next</PhobosKit_StepNext>
+  <PhobosKit_StepFirst>This is the first step.</PhobosKit_StepFirst>
+  <PhobosKit_KeyMore>+{COUNT}</PhobosKit_KeyMore>
+  <PhobosKit_LanesNow>now</PhobosKit_LanesNow>
+  <PhobosKit_GuideMarkTip>Opens the D'thorga Guide at this screen.</PhobosKit_GuideMarkTip>
   <!-- The restart prompt (KitRestart), shared by the settings window and the setup wizard. -->
   <PhobosKit_RestartAtMenu>These changes take effect when the game next starts:\n\n{SETTINGS}\n\nRestart the game now?</PhobosKit_RestartAtMenu>
   <PhobosKit_RestartInGame>These changes take effect when the game next starts:\n\n{SETTINGS}\n\nSave your game and restart it when it suits you. Until then, the game carries on as before.</PhobosKit_RestartInGame>

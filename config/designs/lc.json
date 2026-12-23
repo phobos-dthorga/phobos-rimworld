@@ -130,27 +130,31 @@
       "id": "lc-s10",
       "name": "Reading the screen: named bands, steps that show their answers, one name for one thing in the words of the display mode (Plain, Operator, Engineer), keys for the timeline and the flat map, no figure cut, and a guide page; for satellites, strikes and the boat alike",
       "state": "firm",
-      "go": "waits",
+      "go": {"date": "2026-12-23", "words": "Go, build lc-s10"},
       "after": ["lc-s5", "lc-s6", "lc-s7", "lc-s9"],
       "rows": ["LC59-LC75", "LC79-LC82"],
+      "tests": ["3013", "3020", "3021", "3022"],
       "pieces": [
         {
           "id": "lc-s10.1",
           "name": "Words that follow the display mode, read from one table of terms (the lookup half of LC83); named bands, figures that name their time and are never cut, first and empty states, the same words everywhere",
           "rows": ["LC59-LC61", "LC65-LC67", "LC70", "LC71", "LC73", "LC79-LC82"],
-          "touches": ["src/PhobosFramework/Kit/", "src/PhobosRadio/Space/Window_LaunchControl.cs", "src/PhobosRadio/Space/Window_LaunchControl.Strike.cs", "src/PhobosRadio/Space/Window_LaunchControl.Boat.cs", "src/PhobosRadio/Space/LaunchTimeline.cs", "mods/PhobosRadioFramework/Common/Languages/English/Keyed/", "docs/player-guide/radio-satellites.md", "docs/player-guide/submarines.md"]
+          "touches": ["src/PhobosFramework/Kit/", "src/PhobosRadio/Space/Window_LaunchControl.cs", "src/PhobosRadio/Space/Window_LaunchControl.Strike.cs", "src/PhobosRadio/Space/Window_LaunchControl.Boat.cs", "src/PhobosRadio/Space/LaunchTimeline.cs", "mods/PhobosRadioFramework/Common/Languages/English/Keyed/", "docs/player-guide/radio-satellites.md", "docs/player-guide/submarines.md"],
+          "built": [{"mod": "PhobosRadioFramework", "version": "0.547.0"}, {"mod": "PhobosFramework", "version": "0.869.0"}]
         },
         {
           "id": "lc-s10.2",
           "name": "The kit's steps that show answers and its colour key, on the timeline and the flat map; Back and Next; the keys shown; the fit at 420 px and 1920 by 1080",
           "rows": ["LC62-LC64", "LC68", "LC69", "LC74", "LC75"],
-          "touches": ["src/PhobosFramework/Kit/", "src/PhobosRadio/Space/Window_LaunchControl.cs", "src/PhobosRadio/Space/Window_LaunchControl.Strike.cs", "src/PhobosRadio/Space/LaunchControlMarks.cs", "mods/PhobosFramework/Common/Languages/English/Keyed/", "docs/modding/ui-kit.md"]
+          "touches": ["src/PhobosFramework/Kit/", "src/PhobosRadio/Space/Window_LaunchControl.cs", "src/PhobosRadio/Space/Window_LaunchControl.Strike.cs", "src/PhobosRadio/Space/LaunchControlMarks.cs", "mods/PhobosFramework/Common/Languages/English/Keyed/", "docs/modding/ui-kit.md"],
+          "built": [{"mod": "PhobosRadioFramework", "version": "0.547.0"}, {"mod": "PhobosFramework", "version": "0.869.0"}]
         },
         {
           "id": "lc-s10.3",
           "name": "The guide page 'Reading launch control', and IG16 in the UI kit: a window names its page and its title draws a ? that opens it, with a tip that names the D'thorga Guide",
           "rows": ["LC72"],
-          "touches": ["docs/player-guide/radio-satellites.md", "src/PhobosRadio/Space/Window_LaunchControl.cs", "src/PhobosFramework/Kit/", "src/PhobosFramework/Guide/", "docs/development/in-game-guide.md"]
+          "touches": ["docs/player-guide/radio-satellites.md", "src/PhobosRadio/Space/Window_LaunchControl.cs", "src/PhobosFramework/Kit/", "src/PhobosFramework/Guide/", "docs/development/in-game-guide.md"],
+          "built": [{"mod": "PhobosRadioFramework", "version": "0.547.0"}, {"mod": "PhobosFramework", "version": "0.869.0"}]
         }
       ]
     },

@@ -57,6 +57,17 @@ public static class ModGuide
     /// <summary>Where the guide opens for a Def, or null when no page covers it.</summary>
     public static GuidePlace? PlaceFor(Def def) => GuideRule.PlaceFor(Covers, def.defName);
 
+    /// <summary>How a covers line names a window: "window " and the name the window gives (IG16).</summary>
+    public const string WindowPrefix = "window ";
+
+    /// <summary>
+    /// Where the guide opens for a window of the UI kit that gives <paramref name="name"/> (Framework 0.869.0; IG16): the page and section of
+    /// the covers line that names it, <c>window NAME</c>. With no name, or no loaded page that names it, its page is null.
+    /// </summary>
+    public static GuidePlaceOfWindow PlaceForWindow(string? name) =>
+        !name.NullOrEmpty() && GuideRule.PlaceFor(Covers, WindowPrefix + name) is { } place && Page(place.Page) != null
+            ? new GuidePlaceOfWindow(place.Page, place.Section) : default;
+
     /// <summary>The Def a thing is read as: what a blueprint or frame will become, what a packed-up thing holds, else its own.</summary>
     public static Def DefOf(Thing thing)
     {
@@ -156,3 +167,6 @@ public static class ModGuide
         Open(notice: "PhobosGuide_NotCovered".Translate(def.LabelCap.Named("THING")));
     }
 }
+
+/// <summary>The answer of <see cref="ModGuide.PlaceForWindow"/>: a window's page and section, or a null page where no page names the window.</summary>
+public readonly record struct GuidePlaceOfWindow(string? Page, string? Section);

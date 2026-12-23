@@ -41,6 +41,15 @@ public static class LaunchWindowRule
         return new LaunchWindow(now + at, covered * 24f, gap * 24f, own * 24f);
     }
 
+    /// <summary>
+    /// The clock a trial is read at for "a whole day once it is up" (Framework 0.869.0; LC66 in docs/development/launch-control.md): launched
+    /// at <paramref name="launchTick"/>, its passes over a day as they will stand each day, set against the day from <paramref name="now"/>, as
+    /// <see cref="Try"/> sets a window's. So a figure for the time set is measured as a best time's is, and the two can be compared. Before this
+    /// a launch not yet up was counted only for what was left of the next day, and one a day ahead added nothing anywhere.
+    /// </summary>
+    public static double SteadyClock(long now, long launchTick, int dayTicks) =>
+        launchTick <= now ? now - launchTick : dayTicks - (launchTick - now) % dayTicks;
+
     /// <summary>The best of the times tried, best first, so far apart, so many at most.</summary>
     internal static List<LaunchWindow> Pick(List<LaunchWindow> all, int apartTicks, int most)
     {

@@ -10,7 +10,11 @@ namespace Phobos.Framework.Kit;
 public readonly record struct KitTimeStretch(int FromTick, int ToTick, Color Colour, string? Tip = null);
 
 /// <summary>A moment on a lane, in the game's ticks, with an optional tail to a later one (how long it may be put off).</summary>
-public readonly record struct KitTimeMark(int AtTick, Color Colour, string? Tip = null, int TailToTick = -1);
+public readonly record struct KitTimeMark(int AtTick, Color Colour, string? Tip = null, int TailToTick = -1)
+{
+    /// <summary>A word drawn beside the mark, in its colour (Framework 0.869.0): "new" for one that is not settled yet.</summary>
+    public string? Label { get; init; }
+}
 
 /// <summary>A stretch in which something is held back, in the game's ticks, and why.</summary>
 public readonly record struct KitTimeHold(int FromTick, int ToTick, string Reason);
@@ -60,10 +64,20 @@ public static class KitTimeLanes
     /// Draws the lanes in <paramref name="rect"/>, from <paramref name="fromTick"/> for <paramref name="spanTicks"/>: the times across the top,
     /// counted from the strip's start, and the lanes under them, scrolled where there are more than fit.
     /// </summary>
-    public static void Draw(Rect rect, IReadOnlyList<KitLane> lanes, int fromTick, int spanTicks, KitScroll scroll)
+    public static void Draw(Rect rect, IReadOnlyList<KitLane> lanes, int fromTick, int spanTicks, KitScroll scroll) =>
+        Draw(rect, lanes, fromTick, spanTicks, scroll, times: true);
+
+    /// <summary>
+    /// The same, with or without the line of times across the top (Framework 0.869.0; LC68 in docs/development/launch-control.md): a screen
+    /// that keeps some lanes in view above others that scroll draws the first set with the times and the second without, over the same stretch.
+    /// Without the times the lanes fill the whole of <paramref name="rect"/>. Give both sets the same width, less the scroll bar's where the
+    /// scrolled set has one (<see cref="KitScroll.Scrolls"/>), so their strips line up.
+    /// </summary>
+    public static void Draw(Rect rect, IReadOnlyList<KitLane> lanes, int fromTick, int spanTicks, KitScroll scroll, bool times)
     {
         TimeLaneRule.Divisions(spanTicks, divisions);
-        Rect view = scroll.Begin(new Rect(rect.x, rect.y + HeadHeight, rect.width, rect.height - HeadHeight));
+        float head = times ? HeadHeight : 0f;
+        Rect view = scroll.Begin(new Rect(rect.x, rect.y + head, rect.width, rect.height - head));
         for (int i = 0; i < lanes.Count; i++)
         {
             float y = i * LaneHeight;
@@ -71,8 +85,13 @@ public static class KitTimeLanes
         }
         scroll.End(lanes.Count * LaneHeight);
 
+        if (!times) return;
         // After the lanes, so the scrollbar's room is known and each time stands over its line.
         float width = view.width - LabelWidth, room = width / (divisions.Count + 1);
+        // Where the strip starts is now, when it starts there: said in a word, at its left edge.
+        if (Mathf.Abs(fromTick - KitCountdown.NowTick) <= GenDate.TicksPerHour)
+            using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, KitColours.Quiet))
+                Widgets.Label(new Rect(rect.x + LabelWidth, rect.y, room / 2f, HeadHeight), "PhobosKit_LanesNow".Translate());
         using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleCenter, KitColours.Quiet))
             foreach (int at in divisions)
                 Widgets.Label(new Rect(rect.x + LabelWidth + width * (float)TimeLaneRule.Share(at, 0, spanTicks) - room / 2f, rect.y, room, HeadHeight),
@@ -179,6 +198,14 @@ public static class KitTimeLanes
         if (!TimeLaneRule.InView(mark.AtTick, from, span)) return;
         float x = strip.x + strip.width * (float)TimeLaneRule.Share(mark.AtTick, from, span);
         Widgets.DrawBoxSolid(new Rect(x - MarkWidth / 2f, strip.y - 1f, MarkWidth, strip.height + 2f), mark.Colour);
+        if (mark.Label is { } label)
+            using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, mark.Colour))
+            {
+                // To the right of the mark, or to its left where the strip ends first.
+                float wide = Text.CalcSize(label).x;
+                bool fits = x + MarkWidth + 2f + wide <= strip.xMax;
+                Widgets.Label(new Rect(fits ? x + MarkWidth + 1f : x - MarkWidth - 1f - wide, strip.y - 3f, wide + 2f, strip.height + 6f), label);
+            }
         if (mark.Tip != null) TooltipHandler.TipRegion(new Rect(x - MarkReach / 2f, strip.y, MarkReach, strip.height), mark.Tip);
     }
 

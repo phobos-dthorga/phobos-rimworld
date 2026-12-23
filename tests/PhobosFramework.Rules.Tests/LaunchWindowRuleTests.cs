@@ -86,4 +86,33 @@ public class LaunchWindowRuleTests
         Assert.True(LaunchWindowRule.Beats(new LaunchWindow(0, 24f, 0f, 3f), 24f, 0f, 2f));
         Assert.False(LaunchWindowRule.Beats(new LaunchWindow(0, 24f, 0f, 2.02f), 24f, 0f, 2f));
     }
+
+    [Fact]
+    public void ALaunchSetAheadIsMeasuredAsItsWindowIs()
+    {
+        // The figure for the time set is a whole day once it is up: the same sum a window tried at that time gives (LC66).
+        SkyTrack track = Circling();
+        var others = new List<(double, double)> { (0.10, 0.20) };
+        const long now = 1_000_000;
+        foreach (int at in new[] { 0, Step, 9 * Hour + Step, Day - Step })
+        {
+            LaunchWindow window = LaunchWindowRule.Try(others, track, now, Day, at);
+            (float covered, _, float own) = LaunchWindowRule.With(others, track, LaunchWindowRule.SteadyClock(now, now + at, Day), Day);
+            Assert.Equal(window.CoveredHours, covered * 24f, 3);
+            Assert.Equal(window.OwnHours, own * 24f, 3);
+        }
+    }
+
+    [Fact]
+    public void ALaunchADayAheadStillAddsItsHours()
+    {
+        // Counted only within the next day, a launch a day ahead added nothing at any place: the fault LC66 names.
+        SkyTrack track = Circling();
+        const long now = 1_000_000;
+        (_, _, float own) = LaunchWindowRule.With(new List<(double, double)>(), track, LaunchWindowRule.SteadyClock(now, now + Day, Day), Day);
+        Assert.True(own > 0f);
+        // More than a day ahead is the same time of day; once launched, its real clock.
+        Assert.Equal(LaunchWindowRule.SteadyClock(now, now + Day + 3 * Hour, Day), LaunchWindowRule.SteadyClock(now, now + 3 * Hour, Day));
+        Assert.Equal(5.0 * Hour, LaunchWindowRule.SteadyClock(now, now - 5 * Hour, Day));
+    }
 }

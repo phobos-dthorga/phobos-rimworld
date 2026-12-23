@@ -1021,6 +1021,16 @@
       "Click a satellite's lane": ["radio.launch-control-lane-picked"]
     }},
     "2958": {"parts": {"as you left it": [{"key": "radio.launch-control-filter", "variant": "kept"}], "As at first": [{"key": "radio.launch-control-filter", "variant": "reset"}]}},
+    "3013": {"parts": {
+      "sentence at the top": [{"key": "radio.launch-control-reading", "variant": "sentence"}],
+      "hours in columns": [{"key": "radio.launch-control-reading", "variant": "columns"}],
+      "planned above": [{"key": "radio.launch-control-reading", "variant": "planned"}]
+    }},
+    "3020": {"parts": {
+      "best time for the place": [{"key": "radio.launch-control-reading", "variant": "best-taken"}],
+      "Once moved": [{"key": "radio.launch-control-reading", "variant": "moved"}],
+      "a line says why": [{"key": "radio.launch-control-reading", "variant": "why-nothing"}]
+    }},
     "2959": {"parts": {
       "Her lights": ["radio.launch-control-boat"],
       "flat map": ["radio.launch-control-boat-map"],

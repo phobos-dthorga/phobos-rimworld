@@ -92,17 +92,12 @@
   <PhobosSatPlan_NeedTelescopeName>{NAME} (telescope)</PhobosSatPlan_NeedTelescopeName>
   <PhobosSatPlan_NeedWith>Shared with {HOME}</PhobosSatPlan_NeedWith>
   <PhobosSatPlan_NeedTelescope>Its memory lasts {DAYS} days with no home overhead</PhobosSatPlan_NeedTelescope>
-  <PhobosSatPlan_AddPlace>Add a planned place</PhobosSatPlan_AddPlace>
-  <PhobosSatPlan_PlannedLabel>Planned place {NUMBER}</PhobosSatPlan_PlannedLabel>
+  <PhobosSatPlan_AddPlace>Add a place to cover</PhobosSatPlan_AddPlace>
+  <PhobosSatPlan_PlannedLabel>Place to cover {NUMBER}</PhobosSatPlan_PlannedLabel>
   <PhobosSatPlan_RemovePlace>Remove</PhobosSatPlan_RemovePlace>
-  <PhobosSatPlan_NeedVoice>Talk: {HOURS} h a day, longest gap {GAP} h</PhobosSatPlan_NeedVoice>
-  <PhobosSatPlan_NeedData>Data: {HOURS} h a day, longest gap {GAP} h</PhobosSatPlan_NeedData>
-  <!-- A need another mod adds through the satellite kit (Radio 0.395.0, SK10): its own name first. -->
-  <PhobosSatPlan_NeedOther>{NEED}: {HOURS} h a day, longest gap {GAP} h</PhobosSatPlan_NeedOther>
   <PhobosSatPlan_NeedFast>Fast downlink: about {SIZE} a day, by {STATION}</PhobosSatPlan_NeedFast>
   <PhobosSatPlan_NeedVoiceShort>Talk</PhobosSatPlan_NeedVoiceShort>
   <PhobosSatPlan_NeedDataShort>Data</PhobosSatPlan_NeedDataShort>
-  <PhobosSatPlan_NeedWithTrial>With the trial satellite: {HOURS} h</PhobosSatPlan_NeedWithTrial>
   <PhobosSatPlan_TrialNoSilo>Build a launch silo, or load a satellite into a boat's launch tube, to try a satellite from it.</PhobosSatPlan_TrialNoSilo>
   <!-- {PLACE} here and in a plan's line, letters and messages is PhobosSatSilo_NameAt: "silo 3 at Amber Eyrie". -->
   <PhobosSatPlan_TrialSilo>From {PLACE}</PhobosSatPlan_TrialSilo>
@@ -112,29 +107,23 @@
   <PhobosSatPlan_TrialLaunchIn>Launch in {HOURS} h</PhobosSatPlan_TrialLaunchIn>
   <PhobosSatPlan_TrialAddsVoice>talk +{HOURS} h</PhobosSatPlan_TrialAddsVoice>
   <PhobosSatPlan_TrialAddsData>data +{HOURS} h</PhobosSatPlan_TrialAddsData>
-  <PhobosSatPlan_TrialShort>trial</PhobosSatPlan_TrialShort>
   <!-- Radio 0.240.0 (SPL9, SPL11 to SPL13). -->
   <PhobosSatPlan_Inclination>Inclination {DEGREES} degrees: never less than the silo's latitude, least when heading due east.</PhobosSatPlan_Inclination>
   <PhobosSatPlan_SlotOver>Over the silo's longitude</PhobosSatPlan_SlotOver>
   <PhobosSatPlan_SlotEast>{DEGREES} degrees east of the silo</PhobosSatPlan_SlotEast>
   <PhobosSatPlan_SlotWest>{DEGREES} degrees west of the silo</PhobosSatPlan_SlotWest>
   <PhobosSatPlan_SlotReach>A geostationary satellite stands over the equator, up to {DEGREES} degrees east or west of its silo.</PhobosSatPlan_SlotReach>
-  <PhobosSatPlan_WindowsPick>Launch windows for a place...</PhobosSatPlan_WindowsPick>
+  <PhobosSatPlan_WindowsPick>Choose a place in What for to see its best launch times.</PhobosSatPlan_WindowsPick>
   <PhobosSatPlan_BestHeading>Choose the best heading</PhobosSatPlan_BestHeading>
   <PhobosSatPlan_WindowLine>In {HOURS} h (about {HOUR}:00 there): {COVERED} h a day covered, longest gap {GAP} h; this one alone {OWN} h</PhobosSatPlan_WindowLine>
-  <PhobosSatPlan_UseWindow>Try it</PhobosSatPlan_UseWindow>
+  <PhobosSatPlan_UseWindow>Use this time</PhobosSatPlan_UseWindow>
   <PhobosSatPlan_Planned>A launch of a {KIND} is planned. It is on launch control's timeline.</PhobosSatPlan_Planned>
-  <PhobosSatPlan_PlanLine>{KIND} from {PLACE}, {WHERE}: next window in {HOURS} h</PhobosSatPlan_PlanLine>
-  <PhobosSatPlan_PlanLineHeld>{KIND} from {PLACE}, {WHERE}: held, for {HOURS} h more at most</PhobosSatPlan_PlanLineHeld>
   <PhobosSatPlan_Unpinned>It was kept to {SILO}, which held a {KIND}, so any silo there may launch it now.</PhobosSatPlan_Unpinned>
   <PhobosSatPlan_AnySilo>From any silo there</PhobosSatPlan_AnySilo>
   <PhobosSatPlan_OnlySilo>Only from {SILO}</PhobosSatPlan_OnlySilo>
   <PhobosSatPlan_SiloTip>Any silo there that holds the satellite may launch it, the lowest number first. Or keep the plan to one silo.</PhobosSatPlan_SiloTip>
-  <PhobosSatPlan_HoldHours>Hold up to {HOURS} h</PhobosSatPlan_HoldHours>
-  <PhobosSatPlan_HoldNot>Do not hold</PhobosSatPlan_HoldNot>
-  <PhobosSatPlan_HoldTip>How long the launch may be held at its window, for weather, power, propellant or a satellite still being loaded. It goes as soon as that clears. After this long it waits for the same window the next day. A later launch only moves its passes later in the day.</PhobosSatPlan_HoldTip>
-  <PhobosSatPlan_Order>Launch at the window</PhobosSatPlan_Order>
-  <PhobosSatPlan_OrderTip>On: it launches by itself at the window, and colonists are asked to load one if no silo there holds it. Off: only a letter comes, and you launch it yourself.</PhobosSatPlan_OrderTip>
+  <PhobosSatPlan_HoldTip>How long the launch may wait once its time comes, for weather, power, propellant or a satellite still being loaded. It goes as soon as that clears. After this long it waits for the same time the next day. A later launch only moves its passes later in the day.</PhobosSatPlan_HoldTip>
+  <PhobosSatPlan_OrderTip>On: it launches by itself when its time comes, and colonists are asked to load one if no silo there holds it. Off: only a letter comes, and you launch it yourself.</PhobosSatPlan_OrderTip>
   <PhobosSatPlan_LaunchGone>A launch planned in an older version was dropped: its silo is gone.</PhobosSatPlan_LaunchGone>
 
   <!-- A launch silo by its number, what it holds and what it takes, in the planner and on the silo. {PAD}: "3", or "3 · Gamma" with its name. -->

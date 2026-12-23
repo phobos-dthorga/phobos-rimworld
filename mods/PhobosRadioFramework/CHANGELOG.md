@@ -5,6 +5,43 @@ published yet. unless an entry says the owner tested it.
 
 ## [Unreleased]
 
+## [0.547.0] - 2026-12-23 - Draft
+
+Launch control is easier to read (slice lc-s10, all of it: slice lc-s10.1, slice lc-s10.2 and slice lc-s10.3; docs/development/launch-control.md, Part H, LC59 to LC75, LC79 to LC82 and the lookup half of LC83), on the
+owner's go and answers of 23 Dec 2026. The words players read, the guide page among them, are the agent's, for the owner to revise; the owner took the
+three sets of terms as proposed. It needs D'thorga Framework 0.869.0. No setting is added, removed or given a new default.
+
+### Added
+
+- **Launch control says what each part of it shows.** One sentence at the top gives the answer first, and each part has a heading: what is in orbit and
+  planned, the planned launch you are looking at, and the new launch that is not planned yet.
+- **Each planning step shows your answer under its name**, and is green once it has one. Back and Next move between the steps, and Next says what is missing.
+- **The launch you are planning is on the timeline**, as a pale mark called new. After Plan it, it moves up to the planned launches and the steps say so.
+- **The timeline and the flat maps have a key** that says what each colour means. Your launches and the chosen place's cover stay in view while the
+  satellites scroll.
+- **The last step says the whole plan in one sentence** before you press Plan it.
+- **Where a launch adds nothing, the screen says why**: another satellite is already there, or it never comes into view.
+- **Talk, Data and Pictures down say what their hours are for** when you hold the mouse over them.
+- **The keys that work are shown** at the foot of the screen.
+- **A ? on the title opens a new guide page**, Reading launch control.
+
+### Changed
+
+- **A new launch takes the best time by itself until you move it.** After that the best time is still shown, and Use this time takes it back.
+- **The words follow your Display mode.** Plain says Launch by itself and Wait up to 6 h; Engineer keeps Launch at the window and Hold up to 6 h.
+- **Try it is now Use this time, and Add a planned place is now Add a place to cover**, in every mode.
+- **What for has two columns**: what each place has now, and what it would have with this launch.
+- **Figures are no longer cut short.** Long lines go on to the next line instead.
+
+### Fixed
+
+- **A launch set for a day ahead no longer says it adds 0 hours everywhere.** The hours it adds are now for a whole day once it is up, as the best time's
+  are, and they change at once with the time you set, even while the game is paused.
+
+### Save compatibility
+
+- Safe to update mid-game. Nothing new is saved.
+
 ## [0.546.1] - 2026-12-23 - Draft
 
 The owner's word of 23 Dec 2026, after ELF aerial wire from home fed neither a town nor a radar site: the wire carries power, by "an 'additional cable'"

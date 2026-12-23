@@ -1,6 +1,6 @@
 # Launch control: one screen for every launcher (20 Dec 2026)
 
-**Status (22 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)). `lc-s5`, the screen itself, is built too (22 Dec 2026, Framework 0.847.0, Radio 0.538.0; [as built](#lc-s5-as-built)), and the satellite planner with it is gone; `lc-s6`, strikes and defence on it, is built the same day (Framework 0.850.0, Radio 0.539.0; [as built](#lc-s6-as-built)); the later slices say below how far each is. **`lc-s9`, filters, is built** the same day (Framework 0.851.0, Radio 0.540.0; [as built](#lc-s9-as-built)), and so is **`lc-s7`, the boat's page** (Framework 0.852.0, Radio 0.541.0; [as built](#lc-s7-as-built)). **Designed on 23 Dec 2026 and not built: [Part H, reading the screen](#part-h-reading-the-screen-lc-s10-lc-s11-lc-s12)** (LC59 to LC86, slices `lc-s10` to `lc-s12`), after the owner found Plan a launch's steps confusing taken together; **the owner answered its nine cards the same day** ([their answers](#reading-the-owners-answers-23-dec-2026)): six as leaned, and three that rewrote rows (LC65, LC72, LC76). Each of its slices waits on a go. Rows LC1 to LC86, twelve slices (`lc-s1` to `lc-s12`) in
+**Status (22 Dec 2026):** `lc-s1`, the silo fix, is built (Radio 0.535.0, Framework 0.842.0; [as built](#lc-s1-as-built)); so are `lc-s3`, the kit map (Framework 0.844.0, Radio 0.536.0; [as built](#lc-s3-as-built)), and `lc-s4.1`, the UI kit's five pieces (Framework 0.843.0; [as built](#lc-s41-as-built)). `lc-s2`, launch points and missions, is built since (22 Dec 2026, Framework 0.846.0, Radio 0.537.0; [as built](#lc-s2-as-built)). `lc-s5`, the screen itself, is built too (22 Dec 2026, Framework 0.847.0, Radio 0.538.0; [as built](#lc-s5-as-built)), and the satellite planner with it is gone; `lc-s6`, strikes and defence on it, is built the same day (Framework 0.850.0, Radio 0.539.0; [as built](#lc-s6-as-built)); the later slices say below how far each is. **`lc-s9`, filters, is built** the same day (Framework 0.851.0, Radio 0.540.0; [as built](#lc-s9-as-built)), and so is **`lc-s7`, the boat's page** (Framework 0.852.0, Radio 0.541.0; [as built](#lc-s7-as-built)). **Designed on 23 Dec 2026: [Part H, reading the screen](#part-h-reading-the-screen-lc-s10-lc-s11-lc-s12)** (LC59 to LC86, slices `lc-s10` to `lc-s12`), after the owner found Plan a launch's steps confusing taken together; **the owner answered its nine cards the same day** ([their answers](#reading-the-owners-answers-23-dec-2026)): six as leaned, and three that rewrote rows (LC65, LC72, LC76). **`lc-s10`, its first slice, is built** the same day (Framework 0.869.0, Radio 0.547.0; [as built](#lc-s10-as-built)); `lc-s11` and `lc-s12` each wait on a go. Rows LC1 to LC86, twelve slices (`lc-s1` to `lc-s12`) in
 `config/designs/lc.json`. **The owner answered all fifteen cards the same day** ([their answers](#the-owners-answers-to-the-cards)), and
 each slice's plan asks its own cards since. Every slice waits on a go, and each build is its own session. The first slice, `lc-s1`, is a fix for a fault the owner met in play and can go ahead of everything else.
 **`lc-s1` planned the same day** ([its plan](#lc-s1-planned)): the likely cause of the wrong package was found in the code (LC6), a row
@@ -1191,8 +1191,8 @@ So the flat map's lines were 85% of the panel's cost, and they are what LC53 tur
 
 ### Part H. Reading the screen (`lc-s10`, `lc-s11`, `lc-s12`)
 
-Designed on 23 Dec 2026; **nothing in it is built**. The owner answered its nine cards the same day
-([their answers](#reading-the-owners-answers-23-dec-2026)), so each slice waits on a go alone. The owner, that day, with three
+Designed on 23 Dec 2026; **`lc-s10` is built** ([as built](#lc-s10-as-built)). The owner answered its nine cards the same day
+([their answers](#reading-the-owners-answers-23-dec-2026)), so each later slice waits on a go alone. The owner, that day, with three
 pictures of **Plan a launch** (What for, Where to, When) from their game: "I feel these three windows, particularly when used in regard
 to each other, are quite confusing to the end-user, even to someone like me who is quite technical and has an intensive university
 education at that. What can we do to, maybe not take away from the information that is displayed, because I love how it looks
@@ -1226,7 +1226,7 @@ From the owner's three pictures against `src/PhobosRadio/Space/Window_LaunchCont
 | 1 | The planned launch and the new launch read as one thing, and the same two buttons stand in both | `DrawChosen` and `DrawWhen` draw the same switch and the same hold button; no band has a heading |
 | 2 | Green steps with no answers on them | `KitSteps.List` (`src/PhobosFramework/Kit/KitSteps.cs`): a step before the one shown is green |
 | 3 | "Best time: in 9.5 h", then "Launch in 24 h" | "Try it" (`PhobosSatPlan_UseWindow`) sets the launch time and does not say so; **When** shows the time with no word on where it came from |
-| 4 | "Thehatvix: data +0 h" over "3.9 h a day covered ... this one alone 1 h" | The first figure is for the time now set, the second for the best time; neither says which. **Read from the code, not yet confirmed in play** [A] |
+| 4 | "Thehatvix: data +0 h" over "3.9 h a day covered ... this one alone 1 h" | The first figure is for the time now set, the second for the best time; neither says which. **Confirmed in the code by `lc-s10`'s build**: the first counted only the next day, in which a launch 24 h ahead has no hours left ([as built](#lc-s10-as-built)) |
 | 5 | One thing with four names: window, best time, launch time, trial; and "plan" for a place and for a launch | `PhobosRadio_Satellites.xml`, `PhobosRadio_LaunchControl.xml` |
 | 6 | The timeline has no key, and its two most useful lanes are out of sight | `LaunchTimeline.Read` puts **Launches** and **Over PLACE** first, in the same scroll as every satellite; six lanes show (`LanesShown`), and the picture starts at DO-13 |
 | 7 | The flat map has no key, over an empty black foot | `FlatMap.Draw` passes no key; `KitMap.Draw` takes one already (the kit gallery's sample uses it) |
@@ -1362,7 +1362,7 @@ build**, before and after (ask the owner first).
 
 | Slice | Rows | Waits on |
 | --- | --- | --- |
-| `lc-s10`, reading the screen | LC59 to LC75, LC79 to LC82, and the lookup half of LC83 that LC65 needs | A go; IG16 for LC72 (the owner's yes is given; it is built with the slice) |
+| `lc-s10`, reading the screen | LC59 to LC75, LC79 to LC82, and the lookup half of LC83 that LC65 needs | **Built 23 Dec 2026** ([as built](#lc-s10-as-built)), with IG16 |
 | `lc-s11`, reach and other authors | LC76 to LC78, the rest of LC83, LC84 | `lc-s10`, a go |
 | `lc-s12`, cut text reports itself (a sketch) | LC85 | `lc-s10`; its kit half is proposed to phobos-modkit |
 
@@ -1389,7 +1389,35 @@ row.**
 | Card | Options | Answer [O] | What it changes |
 | --- | --- | --- | --- |
 | `lc-read-mode-words` | Three sets, as proposed (lean) · Two sets (Operator and Engineer keep today's words) · Two sets, the other way · I will give the words myself | **Three sets, as proposed** (23 Dec 2026) | [The word table](#reading-the-words) stands as written |
-| `ig-find-bar`, `ig-find-first-time`, `ig-find-tab` | In [the guide's record](in-game-guide.md#easy-to-find-23-dec-2026) | The first is answered there; two wait | The guide's rows IG17 to IG21 |
+| `ig-find-bar`, `ig-find-first-time`, `ig-find-tab` | In [the guide's record](in-game-guide.md#easy-to-find-23-dec-2026) | All three are answered there (23 Dec 2026) | The guide's rows IG17 to IG21 |
+
+#### lc-s10, as built
+
+Built on 23 Dec 2026 (Framework 0.869.0, Radio 0.547.0), on the owner's card that day: "Go, build lc-s10" [O]. All of LC59 to LC75,
+LC79 to LC82 and the lookup half of LC83. **No setting was added and nothing new is saved.** The parts Part H did not settle are the
+agent's [A], for the owner to revise.
+
+- **Why "data +0 h" stood over a best time that adds hours (row 4), found in the code** [code]: the "+" figure counted the next day from
+  now, and the new satellite only after its launch. A launch set 24 h ahead, as a new one always was, had no hours left in that day,
+  so it read +0 at every place. The best time's figure counts a whole day once it is up. **The owner's card, 23 Dec 2026: "A whole day
+  once it is up"** [O]. Both now count so (`LaunchWindowRule.SteadyClock`, held by two rule tests).
+- **One difference is left**: for a town or an aircraft the "+" needs home and the place in view together, and the best time looks at
+  the place alone. The reason under a "+0" says so there. The timeline's pale part still shows only the next day.
+- **Words** (LC65, LC83): `KitTerm` in the kit, one table in `LaunchTerms`, its texts in `PhobosRadio_LaunchTerms.xml`;
+  `tests/test_launch_terms.py` holds each term to three texts with the same placeholders. "Do not wait" (Plain) is the agent's word.
+  Letters from the Framework's missions serve every mod, so they say "waiting" in every mode rather than following the Radio's [A].
+- **The best time taken by itself** (LC67): the search runs in every step once a place and a satellite are chosen, on the same budget. A change of
+  the time alone never restarts it. Once the player moves the time, or picks one of Other times, it is theirs until **Use this time**.
+- **Lanes** (LC68): four satellites' lanes show before they scroll, two on a panel under 800 px or with the filter open [authored],
+  so the flat map keeps its room (LC74).
+- **Why it adds nothing** (LC79) is one of three: already covered whenever it passes, never in view, or never in view of the place and
+  home together.
+- **IG16** needed no change in phobos-modkit: a covers line takes `window LaunchControl` as a name like any other.
+- **Against [the checklist](#reading-the-checklist)**: 1 bands headed; 2 keys on the timeline and the three flat maps, with words
+  (letters and shapes are `lc-s11`'s, so **some meaning still rests on colour**); 3 figures wrap; 4 answers and the sentence; 5 the
+  table; 6 the keys' line; 7 a next thing to do where a band is empty.
+- **Not done here**: pictures at 420 px and 1920 by 1080 (LC74) need the game run, so the fit is reasoned, not seen; and the recording
+  over a fleet, before and after, is the owner's.
 
 ### Advised against [A]
 
@@ -1448,7 +1476,7 @@ In `config/designs/lc.json`. Each is its own session.
 | `lc-s7` | The boat's page; [built](#lc-s7-as-built) on 22 Dec 2026 | LC24 to LC31, LC24a to LC31a | Done; her fix (SB46) is still to come, and her lamp for it says so |
 | `lc-s8` | Later: campaigns, the log, telemetry, the helper (a sketch) | LC45 to LC48 | The Orbit steps seen in play (`lc-s5`), then its own plan |
 | `lc-s9` | Filters for what is in orbit, on the globe, the flat map and the timeline; [built](#lc-s9-as-built) on 22 Dec 2026 | LC49 to LC58 | Done |
-| `lc-s10` | Reading the screen: named bands, steps that show their answers, one name for one thing in each display mode, keys, uncut figures, a guide page; designed 23 Dec 2026 ([Part H](#part-h-reading-the-screen-lc-s10-lc-s11-lc-s12)), its cards answered the same day | LC59 to LC75, LC79 to LC82, LC83's lookup | A go; the guide's IG16 is built with it |
+| `lc-s10` | Reading the screen: named bands, steps that show their answers, one name for one thing in each display mode, keys, uncut figures, a guide page; designed 23 Dec 2026 ([Part H](#part-h-reading-the-screen-lc-s10-lc-s11-lc-s12)), its cards answered the same day | LC59 to LC75, LC79 to LC82, LC83's lookup | **Built 23 Dec 2026** ([as built](#lc-s10-as-built)) |
 | `lc-s11` | Reach and other authors: a letter and a shape for each kind, larger buttons, a kept draft, the rest of the table of terms, a mission kind's own answers | LC76 to LC78, LC83, LC84 | `lc-s10`; a go |
 | `lc-s12` | Cut text reports itself (a sketch) | LC85 | `lc-s10`; its own plan |
 
@@ -1498,11 +1526,11 @@ names and best time are from the owner's three pictures; which kind each satelli
 - **Homes on different tiles do give different orbits**, so a mission names its home; only pads within one home are interchangeable.
 - **A boat's place at a future time is a promise, not a fact** (LC25): the screen says which it used.
 - **The panel's fit beside other mods' world screens is reasoned from their patches, not seen** (LC16).
-- **`lc-s1` to `lc-s7` and `lc-s9` are built**, and no figure marked [authored] has been played.
+- **`lc-s1` to `lc-s7`, `lc-s9` and `lc-s10` are built**, and no figure marked [authored] has been played.
 - **The panel's 640 px and its fit on smaller screens are reasoned from the kit's figures, not seen** (`lc-s5`).
-- **Part H rests on three pictures from one game and a reading of the code.** Why "data +0 h" stands over a best time that adds
-  hours (its row 4) is reasoned, not confirmed; `lc-s10`'s build confirms it before LC66 is written.
-- **Part H's words are proposals.** None is in the game. The owner chose that they follow the display mode [O]; which word each
+- **Part H rests on three pictures from one game and a reading of the code.** Why "data +0 h" stood over a best time that adds
+  hours (its row 4) is now known from the code ([as built](#lc-s10-as-built)).
+- **Part H's words are in the game since `lc-s10`.** The owner chose that they follow the display mode [O]; which word each
   mode uses is the agent's table, which the owner took as proposed [O, card `lc-read-mode-words`].
 - **That a shape with a letter reads at 14 px on the owner's screen is reasoned, not seen** (LC76): `lc-s11`'s build shows pictures first.
 

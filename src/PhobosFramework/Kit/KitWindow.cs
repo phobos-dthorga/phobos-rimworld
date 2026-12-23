@@ -42,6 +42,19 @@ public abstract class KitWindow : Window
     /// <summary>Room the title leaves at its right for the window's own buttons in that line, beyond the close X.</summary>
     protected virtual float TitleRightReserve => 0f;
 
+    /// <summary>
+    /// The name the window's page of the in-game guide knows it by, or null for none (Framework 0.869.0; IG16 in
+    /// docs/development/in-game-guide.md). A page of the player guide names the window in a covers line at its foot,
+    /// <c>&lt;!-- guide covers: window NAME at ANCHOR --&gt;</c>, and a window with a title that gives the same name draws a small "?" after
+    /// its title, which opens the guide at that section. With no page that names it, nothing is drawn. Looked up once, as the window opens.
+    /// </summary>
+    protected virtual string? GuideName => null;
+
+    /// <summary>How wide the "?" after a title is, with its gap.</summary>
+    const float GuideMark = 24f;
+
+    Guide.GuidePlaceOfWindow? guidePlace;
+
     /// <summary>The size the window would like; the kit keeps it on the screen.</summary>
     protected abstract Vector2 WantedSize { get; }
 
@@ -60,13 +73,32 @@ public abstract class KitWindow : Window
         }
         try
         {
-            Rect body = Title is { } title ? KitText.Title(inRect, title, TitleRightReserve + (doCloseX ? KitText.CloseXRoom : 0f)) : inRect;
+            Rect body = inRect;
+            if (Title is { } title)
+            {
+                float reserve = TitleRightReserve + (doCloseX ? KitText.CloseXRoom : 0f);
+                guidePlace ??= Guide.ModGuide.PlaceForWindow(GuideName);
+                bool guide = guidePlace.Value.Page != null;
+                body = KitText.Title(inRect, title, reserve + (guide ? GuideMark : 0f));
+                if (guide) GuideButton(inRect, title, reserve);
+            }
             DrawBody(body, inRect);
         }
         catch (Exception e)
         {
             KitGuard.Report(GuardKey, e);
         }
+    }
+
+    /// <summary>The "?" just after the title's words, or at the end of the title's room where the title fills it.</summary>
+    void GuideButton(Rect inRect, string title, float reserve)
+    {
+        float wide;
+        using (new TextBlock(GameFont.Medium)) wide = Text.CalcSize(title).x;
+        float x = Mathf.Min(inRect.x + wide + 6f, inRect.xMax - reserve - GuideMark + 4f);
+        var mark = new Rect(x, inRect.y + (KitText.TitleHeight - 20f) / 2f, 20f, 20f);
+        TooltipHandler.TipRegion(mark, "PhobosKit_GuideMarkTip".Translate());
+        if (Widgets.ButtonText(mark, "?")) Guide.ModGuide.Open(guidePlace!.Value.Page, guidePlace.Value.Section);
     }
 
     /// <summary>Draws the window under its title. <paramref name="whole"/> is the whole window, title line included, for a window that

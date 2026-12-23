@@ -25,6 +25,11 @@ public sealed class SatelliteNeed
     public string Note = "";
     public bool WantsVoice = true, WantsData = true;
     public float Voice, VoiceGap, Data, DataGap, VoiceTrial = -1f, DataTrial = -1f;
+    /// <summary>With a trial: whether it never comes into view here as it is aimed (for a town or an aircraft, never while its home sees it too),
+    /// so it adds nothing whenever it is launched (Radio 0.547.0, LC79).</summary>
+    public bool TrialNever;
+    /// <summary>The home a town or an aircraft shares its satellites with, by name; empty for every other line.</summary>
+    public string SharedHome = "";
     /// <summary>The longest gap it bears, as a share of the day: a telescope's memory fills after that; 1 for every other.</summary>
     public float GapLimit = 1f;
     /// <summary>
@@ -83,7 +88,7 @@ public static class SatelliteNeeds
             if (satellite.Dead || SatelliteSky.Track(satellite, line.Tile) is not { } track) continue;
             Add(satellite.Payload, SpansOver(track, SatelliteSky.Clock(satellite), double.NegativeInfinity, Color.white), talk, data);
         }
-        List<KitSpan>? ghost = trial?.Track(line.Tile) is { } trialTrack ? SpansOver(trialTrack, trial.Clock(Find.TickManager.TicksAbs), 0.0, Color.white) : null;
+        List<KitSpan>? ghost = trial?.Track(line.Tile) is { } trialTrack ? SpansOver(trialTrack, SteadyClock(trial), double.NegativeInfinity, Color.white) : null;
         return Sum(line, talk, data, trial, ghost);
     }
 
@@ -151,6 +156,7 @@ public static class SatelliteNeeds
 
     static SatelliteNeed Shared(SatelliteNeed line, WorldObject home, TrialSatellite? trial)
     {
+        line.SharedHome = home.LabelCap;
         line.Note = "PhobosSatPlan_NeedWith".Translate(home.LabelCap.Named("HOME")).Resolve();
         var talk = new List<KitSpan>();
         var data = new List<KitSpan>();
@@ -161,9 +167,16 @@ public static class SatelliteNeeds
             Add(satellite.Payload, Both(there, here, clock, double.NegativeInfinity), talk, data);
         }
         List<KitSpan>? ghost = trial?.Track(line.Tile) is { } trialThere && trial.Track(home.Tile) is { } trialHere
-            ? Both(trialThere, trialHere, trial.Clock(Find.TickManager.TicksAbs), 0.0) : null;
+            ? Both(trialThere, trialHere, SteadyClock(trial), double.NegativeInfinity) : null;
         return Sum(line, talk, data, trial, ghost);
     }
+
+    /// <summary>
+    /// The trial's clock for what it would give in a whole day once it is up (Radio 0.547.0; LC66 in docs/development/launch-control.md, the
+    /// owner's card of 23 Dec 2026: "A whole day once it is up"), as a best time's hours are measured (<see cref="LaunchWindowRule.SteadyClock"/>).
+    /// Before, a trial was counted only after its launch within the next day, so one set a day ahead read "+0 h" at every place.
+    /// </summary>
+    static double SteadyClock(TrialSatellite trial) => LaunchWindowRule.SteadyClock(Find.TickManager.TicksAbs, trial.LaunchTick, GenDate.TicksPerDay);
 
     static List<KitSpan> Both(SkyTrack there, SkyTrack here, double clock, double earliest) =>
         KitTimeStrip.Overlap(SpansOver(there, clock, earliest, Color.white), SpansOver(here, clock, earliest, Color.white), Color.white);
@@ -207,7 +220,12 @@ public static class SatelliteNeeds
     {
         (line.Voice, line.VoiceGap) = (KitTimeStrip.Covered(talk), KitTimeStrip.LongestGap(talk));
         (line.Data, line.DataGap) = (KitTimeStrip.Covered(data), KitTimeStrip.LongestGap(data));
-        if (trial == null || ghost == null) return line;
+        if (trial == null) return line;
+        if (ghost == null)
+        {
+            line.TrialNever = true;
+            return line;
+        }
         if (trial.Payload.relaysCalls) line.VoiceTrial = KitTimeStrip.Covered(talk.Concat(ghost).ToList());
         if (trial.Payload.CarriesData) line.DataTrial = KitTimeStrip.Covered(data.Concat(ghost).ToList());
         return line;

@@ -158,19 +158,15 @@ public sealed partial class Window_LaunchControl
         else if (KitRows.Switch(rect, label, filter.Is(OrbitSwitch.Others), "PhobosLaunchCtl_FilterOthersTip".Translate())) filter.Press(OrbitSwitch.Others);
     }
 
-    /// <summary>A click on the lanes: on the launches' lane, the mission nearest it; on a satellite's, that satellite, on the globe (LC55).</summary>
-    void ClickOnLanes(Rect lanes, int span)
+    /// <summary>A click on a satellite's lane picks that satellite, on the globe (LC55). The launches' lane is <see cref="ClickOnMissions"/>'s.</summary>
+    void ClickOnLanes(Rect lanes)
     {
-        var under = new Rect(lanes.x, lanes.y + KitTimeLanes.HeadHeight, lanes.width - (laneScroll.Scrolls ? GenUI.ScrollBarWidth : 0f), lanes.height - KitTimeLanes.HeadHeight);
+        var under = new Rect(lanes.x, lanes.y, lanes.width - (laneScroll.Scrolls ? GenUI.ScrollBarWidth : 0f), lanes.height);
         Event now = Event.current;
         if (!Mouse.IsOver(under)) return;
         int at = Mathf.FloorToInt((now.mousePosition.y - under.y + laneScroll.Position.y) / KitTimeLanes.LaneHeight);
         if (at < 0 || at >= timeline.LaneThings.Count) return;
-        if (timeline.LaneThings[at] is not { } thing)
-        {
-            if (at == 0) ClickOnMissions(new Rect(under.x + KitTimeLanes.LabelWidth, under.y, under.width - KitTimeLanes.LabelWidth, under.height), span);
-            return;
-        }
+        WorldObject_PhobosSpaceThing thing = timeline.LaneThings[at];
         float top = under.y + at * KitTimeLanes.LaneHeight - laneScroll.Position.y;
         var row = new Rect(under.x, Mathf.Max(top, under.y), under.width, 0f) { yMax = Mathf.Min(top + KitTimeLanes.LaneHeight, under.yMax) };
         Widgets.DrawHighlight(row);

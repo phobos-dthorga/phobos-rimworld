@@ -48,6 +48,9 @@ public static class KitGallery
         new("waterfall", "PhobosKit_PieceWaterfall", 120f, Waterfall),
         // Round two of the setup wizard (10 Dec 2026): its step list and its answers, for any window worked through in order.
         new("steps", "PhobosKit_PieceSteps", 4f * (KitSteps.RowHeight + 2f), Steps),
+        // Launch control's lc-s10 (Framework 0.869.0): steps that show their answers, with Back and Next; and a picture's key.
+        new("stepanswers", "PhobosKit_PieceStepAnswers", 4f * (KitSteps.RowHeight + 2f) + 40f + KitSteps.FootHeight, StepAnswers),
+        new("key", "PhobosKit_PieceKey", 3f * KitKey.LineHeight, Key),
         new("choices", "PhobosKit_PieceChoices", 200f, Choices),
         // Launch control's lc-s3 (Framework 0.844.0): the mail's map, for any window.
         new("map", "PhobosKit_PieceMap", KitGalleryMap.Height, KitGalleryMap.Draw),
@@ -227,6 +230,34 @@ public static class KitGallery
         var labels = new List<string>();
         for (int i = 1; i <= 4; i++) labels.Add("PhobosKit_SampleStep".Translate(i.Named("NUMBER")));
         KitSteps.List(new Rect(rect.x, rect.y, 220f, rect.height), labels, 1, stepsSample);
+    }
+
+    static readonly KitScroll answersSample = new();
+    static int answerStep = 1;
+
+    static void StepAnswers(Rect rect)
+    {
+        var steps = new KitStep[4];
+        for (int i = 0; i < steps.Length; i++)
+            steps[i] = new KitStep("PhobosKit_SampleStep".Translate((i + 1).Named("NUMBER")), i < 2 ? "PhobosKit_SampleAnswer".Translate().Resolve() : null);
+        float list = rect.height - KitSteps.FootHeight - 6f;
+        int clicked = KitSteps.List(new Rect(rect.x, rect.y, 220f, list), steps, answerStep, answersSample);
+        int to = KitSteps.BackNext(new Rect(rect.x, rect.y + list + 6f, rect.width, KitSteps.FootHeight), answerStep, steps.Length,
+            answerStep == 2 ? "PhobosKit_SampleRefused".Translate().Resolve() : null);
+        if (clicked >= 0 || to >= 0) answerStep = clicked >= 0 ? clicked : to;
+    }
+
+    static void Key(Rect rect)
+    {
+        var entries = new[]
+        {
+            new KitKeyEntry(KitColours.Good, "PhobosKit_SampleLaneCover".Translate().Resolve()),
+            new KitKeyEntry(KitColours.Caution, "PhobosKit_SampleLaneHolds".Translate().Resolve(), KitKeyShape.Line),
+            new KitKeyEntry(Color.white, "PhobosKit_SampleLaneMissions".Translate().Resolve(), KitKeyShape.Mark),
+        };
+        float used = KitKey.Draw(rect, entries);
+        // The one-line form, in too little room: the rest is counted, and the whole key is in its tip.
+        KitKey.Line(new Rect(rect.x, rect.y + used + 6f, 150f, KitKey.LineHeight), entries);
     }
 
     static int chosenSample;

@@ -19,11 +19,11 @@
   <PhobosMission_NoneFree>None there is empty and free to take any load, so load one yourself.</PhobosMission_NoneFree>
   <!-- Messages. -->
   <PhobosMission_Asked>{PAD} now takes a {KIND}, for the launch you planned. Colonists bring one when there is one in stock.</PhobosMission_Asked>
-  <PhobosMission_HoldBegins>The planned launch of a {KIND} from {PLACE} is held. {WHY} It goes when that clears, within {LIMIT} hours.</PhobosMission_HoldBegins>
-  <PhobosMission_HoldCleared>The hold cleared: the planned {KIND} went up from {PAD}.</PhobosMission_HoldCleared>
-  <PhobosMission_GaveUp>The planned launch of a {KIND} from {PLACE} was held for {LIMIT} hours and did not go. {WHY} It waits for the same time tomorrow.</PhobosMission_GaveUp>
+  <PhobosMission_HoldBegins>The planned launch of a {KIND} from {PLACE} is waiting. {WHY} It goes when that clears, within {LIMIT} hours.</PhobosMission_HoldBegins>
+  <PhobosMission_HoldCleared>The wait is over: the planned {KIND} went up from {PAD}.</PhobosMission_HoldCleared>
+  <PhobosMission_GaveUp>The planned launch of a {KIND} from {PLACE} waited {LIMIT} hours and did not go. {WHY} It waits for the same time tomorrow.</PhobosMission_GaveUp>
   <PhobosMission_DidNotWait>The planned launch of a {KIND} from {PLACE} did not go. {WHY} It waits for the same time tomorrow.</PhobosMission_DidNotWait>
-  <PhobosMission_StillHeld>The planned launch of a {KIND} from {PLACE} has been held for a whole day, and is still waiting. {WHY}</PhobosMission_StillHeld>
+  <PhobosMission_StillHeld>The planned launch of a {KIND} from {PLACE} has waited a whole day, and is still waiting. {WHY}</PhobosMission_StillHeld>
   <PhobosMission_DidNotGo>{PAD} did not launch it.</PhobosMission_DidNotGo>
   <PhobosMission_PadTakenDown>The silo kept for the planned launch of a {KIND} is gone. Any silo at {PLACE} that holds one launches it now.</PhobosMission_PadTakenDown>
   <PhobosMission_HomeGone>The planned launch of a {KIND} was dropped: the place it was to go from is gone.</PhobosMission_HomeGone>

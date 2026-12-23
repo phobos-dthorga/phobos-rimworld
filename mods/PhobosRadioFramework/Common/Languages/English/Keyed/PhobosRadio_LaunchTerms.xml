@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Launch control's one table of terms (Radio 0.547.0; LC65 and LC83 in docs/development/launch-control.md). Each thing has one name in each
+       display mode: _Plain, _Operator and _Engineer, chosen by the Radio's "Display mode" setting. The three texts of a term take the same
+       placeholders. Translators: keep the three apart only where your language has a plain word and a trade word for the thing. -->
+
+  <!-- The time of day at which a launch fills the most of a place's gaps. The head of its line. -->
+  <PhobosLaunchTerm_BestTime_Plain>Best time:</PhobosLaunchTerm_BestTime_Plain>
+  <PhobosLaunchTerm_BestTime_Operator>Best time (launch window):</PhobosLaunchTerm_BestTime_Operator>
+  <PhobosLaunchTerm_BestTime_Engineer>Launch window:</PhobosLaunchTerm_BestTime_Engineer>
+
+  <!-- Under the launch's time: that it is the best one, or when the best one is once the player has moved it. -->
+  <PhobosLaunchTerm_IsBest_Plain>The best time for {PLACE}.</PhobosLaunchTerm_IsBest_Plain>
+  <PhobosLaunchTerm_IsBest_Operator>The best time (launch window) for {PLACE}.</PhobosLaunchTerm_IsBest_Operator>
+  <PhobosLaunchTerm_IsBest_Engineer>The launch window for {PLACE}.</PhobosLaunchTerm_IsBest_Engineer>
+  <PhobosLaunchTerm_BestIs_Plain>The best time is in {HOURS} h.</PhobosLaunchTerm_BestIs_Plain>
+  <PhobosLaunchTerm_BestIs_Operator>The best time (launch window) is in {HOURS} h.</PhobosLaunchTerm_BestIs_Operator>
+  <PhobosLaunchTerm_BestIs_Engineer>The launch window is in {HOURS} h.</PhobosLaunchTerm_BestIs_Engineer>
+
+  <!-- The switch for whether a planned satellite launches without the player. -->
+  <PhobosLaunchTerm_Order_Plain>Launch by itself</PhobosLaunchTerm_Order_Plain>
+  <PhobosLaunchTerm_Order_Operator>Launch by itself at the window</PhobosLaunchTerm_Order_Operator>
+  <PhobosLaunchTerm_Order_Engineer>Launch at the window</PhobosLaunchTerm_Order_Engineer>
+
+  <!-- A planned satellite launch in one line. {WHERE} is its heading or its slot. -->
+  <PhobosLaunchTerm_PlanLine_Plain>{KIND} from {PLACE}, {WHERE}: launches in {HOURS} h</PhobosLaunchTerm_PlanLine_Plain>
+  <PhobosLaunchTerm_PlanLine_Operator>{KIND} from {PLACE}, {WHERE}: launches in {HOURS} h, at its window</PhobosLaunchTerm_PlanLine_Operator>
+  <PhobosLaunchTerm_PlanLine_Engineer>{KIND} from {PLACE}, {WHERE}: next window in {HOURS} h</PhobosLaunchTerm_PlanLine_Engineer>
+  <PhobosLaunchTerm_PlanLineHeld_Plain>{KIND} from {PLACE}, {WHERE}: waiting, for {HOURS} h more at most</PhobosLaunchTerm_PlanLineHeld_Plain>
+  <PhobosLaunchTerm_PlanLineHeld_Operator>{KIND} from {PLACE}, {WHERE}: held, for {HOURS} h more at most</PhobosLaunchTerm_PlanLineHeld_Operator>
+  <PhobosLaunchTerm_PlanLineHeld_Engineer>{KIND} from {PLACE}, {WHERE}: held, for {HOURS} h more at most</PhobosLaunchTerm_PlanLineHeld_Engineer>
+
+  <!-- The launch being planned: the head of the column of what it would give, and two words for a tip and a key. -->
+  <PhobosLaunchTerm_WithLaunch_Plain>With this launch</PhobosLaunchTerm_WithLaunch_Plain>
+  <PhobosLaunchTerm_WithLaunch_Operator>With this launch</PhobosLaunchTerm_WithLaunch_Operator>
+  <PhobosLaunchTerm_WithLaunch_Engineer>With the trial satellite</PhobosLaunchTerm_WithLaunch_Engineer>
+  <PhobosLaunchTerm_ThisLaunch_Plain>this launch</PhobosLaunchTerm_ThisLaunch_Plain>
+  <PhobosLaunchTerm_ThisLaunch_Operator>this launch</PhobosLaunchTerm_ThisLaunch_Operator>
+  <PhobosLaunchTerm_ThisLaunch_Engineer>trial</PhobosLaunchTerm_ThisLaunch_Engineer>
+
+  <!-- How long a launch waits past its time if it is not ready. -->
+  <PhobosLaunchTerm_Hold_Plain>Wait up to {HOURS} h</PhobosLaunchTerm_Hold_Plain>
+  <PhobosLaunchTerm_Hold_Operator>Hold up to {HOURS} h</PhobosLaunchTerm_Hold_Operator>
+  <PhobosLaunchTerm_Hold_Engineer>Hold up to {HOURS} h</PhobosLaunchTerm_Hold_Engineer>
+  <PhobosLaunchTerm_HoldNot_Plain>Do not wait</PhobosLaunchTerm_HoldNot_Plain>
+  <PhobosLaunchTerm_HoldNot_Operator>Do not hold</PhobosLaunchTerm_HoldNot_Operator>
+  <PhobosLaunchTerm_HoldNot_Engineer>Do not hold</PhobosLaunchTerm_HoldNot_Engineer>
+</LanguageData>

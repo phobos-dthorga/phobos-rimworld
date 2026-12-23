@@ -49,7 +49,7 @@ world map**, or from a home's **Launch** tab on the world map.
   - **It never changes the hours of cover or the best times.** Those always count every satellite of yours that works.
   - The satellites themselves always stay on the globe. Your choices are saved with the game; **As at first** sets them back.
 - **Click a satellite's lane** to select it on the globe. Its track and footprint are then drawn on both maps, whatever you have hidden.
-- **Click a planned launch** on the timeline to change it: **Launch at the window** on or off, **Hold up to 6 h** (0, 2, 6, 12 or 24 hours),
+- **Click a planned launch** on the timeline to change it: **Launch by itself** on or off, **Wait up to 6 h** (0, 2, 6, 12 or 24 hours),
   which silo it is kept to, or remove it.
 - **Pads**: every silo, and every launch tube of a boat, as a tile grouped by place. Each has lights for being placed,
   loaded, fuelled, powered and under open sky, with the first problem in words; what it holds, or **empty**; and the time to its next launch.
@@ -61,13 +61,16 @@ world map**, or from a home's **Launch** tab on the world map.
 
 ### Planning a launch
 
+**New to the screen?** Press the **?** on its title, or read [Reading launch control](reading-launch-control.md). The names here are those of
+the Plain display mode; the other modes' names are listed there.
+
 On the world map, choose **Plan a launch** in launch control (on a colony's map, press **Plan on the world map**). Four steps, in order;
 **Tab** moves to the next.
 
-1. **What for**: what each settlement and ground station gets over the next day, talk and data apart, with the longest gaps. Click one to
-   plan for it. **Add a planned place** on the world map for somewhere you mean to settle or reach, and tick what it will need.
+1. **What for**: what each settlement and ground station gets over the next day, talk and data apart, with the longest gaps, and what
+   it would get with this launch. Click one to plan for it. **Add a place to cover** on the world map for somewhere you mean to settle or reach, and tick what it will need.
    - **Towns you order mail from**, where no ground link reaches them, and **your aircraft in flight** count only the hours one
-     satellite sees both them and home. Pick a town as a planned place to see it too.
+     satellite sees both them and home. Add a town as a place to cover to see it too.
    - **Each radio telescope in orbit** shows the hours it passes over a home or a ground station to send what it hears, and how many
      days its memory lasts without one.
    - **Pictures down**: the hours a day a [recon satellite](#recon-pictures) passes over each place to send its pictures, and each home's
@@ -76,23 +79,24 @@ On the world map, choose **Plan a launch** in launch control (on a colony's map,
    pick one silo under **From** to keep it to that one, or **a boat** with a tube-launched satellite aboard. The menu says what each silo
    holds and takes; one that cannot launch now is grey and says why, and you can still plan from it.
 3. **Where to**: the heading (the arrow keys turn it), or for a **geostationary** satellite its slot, up to 60 degrees east or west of its
-   silo. **The best time** for the chosen place is the time of day when a launch fills the most of its gaps between your other satellites;
+   silo. It says what the launch adds at the time set, and why where it adds nothing. **The best time** for the chosen place is the time of day when a launch fills the most of its gaps between your other satellites;
    **Other times** lists the next best, each with the hours **this one alone** would cover there. **Choose the best heading** tries them all.
-   The flat map below is a strip of the whole planet, with the trial satellite's track drawn pale.
+   The flat map below is a strip of the whole planet, with this launch's track drawn pale.
    - **A place already covered all day says so**, naming any satellite that never sets there. A launch adds no hours there, so the times are
      ranked by the new satellite's own hours instead.
    - **A place the satellite can never see says so.** A geostationary one stands still in the sky, so no launch time helps: it names the
      nearest position that works, and **Move it there** takes it there. Places near the poles may have none.
-4. **When**: the launch time, how long it may be held, and **Launch at the window**. **Plan it** puts it on the timeline. **Nothing is
-   launched before then**, and the trial is gone when launch control closes.
+4. **When**: the launch time, how long it may wait, and **Launch by itself**. **A new launch takes the best time until you move it**;
+   **Use this time** takes the best time back. **Plan it** puts it on the timeline. **Nothing is
+   launched before then**, and a launch not planned yet is gone when launch control closes.
 
 **At its time:**
 
-- A letter comes before the window. With **Launch at the window** on, **it launches by itself** from the lowest-numbered silo there that
+- A letter comes before its time. With **Launch by itself** on, **it launches by itself** from the lowest-numbered silo there that
   holds the satellite you planned, with the same parts fitted.
 - **Nothing holds one? Colonists bring it**, up to a day before, to the lowest-numbered empty silo that takes any satellite. **Keep machines
   and mechanoids topped up** must be on in the Framework's settings. That silo keeps the choice; one you set yourself is never changed.
-- **Held by weather, power, propellant or a missing satellite, it goes as soon as that clears**, within its hold. Past it, the plan waits
+- **Kept waiting by weather, power, propellant or a missing satellite, it goes as soon as that clears**, within the wait you set. Past it, the plan waits
   for the same time tomorrow.
 - **A plan kept to a silo that holds something else turns amber** and says what is in there. **Move to silo 4** (or whichever holds the right
   one) puts it right; the satellite's path does not change, since every silo of a home launches from the same place.

@@ -164,16 +164,16 @@ public sealed partial class Window_LaunchControl
         for (int i = 0; i < boatPage.Next.Count && i < NextShown; i++)
         {
             PhobosMission mission = boatPage.Next[i];
-            var row = new Rect(rect.x, y, rect.width, LineHeight);
-            KitRows.Row(row, i, selected: mission == chosen);
             NamedArgument what = SiloLines.Goes(mission).Named("LOAD"), number = (i + 1).Named("NUMBER");
             string line = (boatPage.WithLast(i) ? "PhobosLaunchCtl_NextWith".Translate(number, what)
                 : mission.heldSince >= 0 ? "PhobosLaunchCtl_NextHeld".Translate(number, what)
                 : "PhobosLaunchCtl_NextLine".Translate(number, what, (Mathf.Max(0f, mission.tick - now) / GenDate.TicksPerHour).ToString("0.#").Named("HOURS"))).Resolve();
-            Widgets.Label(new Rect(row.x + 6f, row.y + 1f, row.width - 12f, LineHeight), line.Truncate(row.width - 12f));
-            TooltipHandler.TipRegion(row, line);
+            // As many lines as it needs: a time at its end is never cut (LC70).
+            var row = new Rect(rect.x, y, rect.width, Mathf.Max(LineHeight, Text.CalcHeight(line, rect.width - 12f)));
+            KitRows.Row(row, i, selected: mission == chosen);
+            Widgets.Label(new Rect(row.x + 6f, row.y + 1f, row.width - 12f, row.height), line);
             if (Widgets.ButtonInvisible(row)) chosen = mission;
-            y += LineHeight;
+            y += row.height;
         }
         if (boatPage.Next.Count > NextShown)
         {
@@ -205,7 +205,11 @@ public sealed partial class Window_LaunchControl
             return true;
         }, legend: foot =>
         {
-            if (!boxing) return;
+            if (!boxing)
+            {
+                MapKey(foot, boatKey);
+                return;
+            }
             using (new TextBlock(GameFont.Tiny, TextAnchor.MiddleLeft, KitColours.Caution)) Widgets.Label(new Rect(foot.x + 6f, foot.y, foot.width - 180f, foot.height), CornerWords());
         });
         if (Seen.Wants("radio.launch-control-boat-map", boat)) Seen.Note("radio.launch-control-boat-map", boat, lines.Count + " lines, " + marks.Count + " marks");
